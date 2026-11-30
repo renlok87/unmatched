@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Charlie-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "35b13ab6b3eb91d858d5b71c7355d5e6b65251fb3b5691920dfe738738c5778b",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-14.9 dBFS) and Y (-15.7 dBFS) fail silent audio (> -60 dBFS). Y provides a compact timing_cue_only strike/aim shape in f12-f44 with clean tail hold (f44-f93 <= 2.79), though early (f12, peak f24) with f24 pedestal/boot shift (3.87 / 4.69); X breaks out at the tail (f93 6.45, lo_S 5.69)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-14.9 dBFS) and Y (-15.7 dBFS) fail silent audio (> -60 dBFS), both break early (f20 / f12) with pedestal shift (maxPedestalVsStart 3.21 / 3.87) and early peaks (f22 / f24 vs f35), and X breaks out at the tail (f93 up_E 6.45, lo_S 5.69)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 (startHoldF0_16_maxUpS 2.15), breaks early at f20 (up_S 4.86) into an early revolver raise peaking at f22 (maxUpperVsStart 9.27, maxPedestalVsStart 3.21, lo_S 4.67), returns around f44-f88 (2.69-3.50), then breaks out badly at the tail (f92 5.84, f93 up_E 6.45, lo_S 5.69, ped_S 2.71, tailF72_end_maxUpE 6.45). Loud audio (-14.9 dBFS).",
+    "Y": "Breaks start hold very early at f12-f16 (up_S 6.59-6.61; startHoldF0_16_maxUpS 7.03) with blurred revolver swing at f16, peaks early at f24 (maxUpperVsStart 11.09, maxLowerVsStart 4.69, maxPedestalVsStart 3.87), then recovers cleanly by f44 (2.42) and holds motionless through f93 (tailF72_end_maxUpE 2.79, tailF85_end_maxPedS 2.07, tailF85_end_maxLoS 2.17). Loud audio (-15.7 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Charlie_LungeAttack remains authority. Both variants fail silent audio (-14.9 / -15.7 dBFS) and break/peak early (f20-f22 / f12-f24 vs f26-f35) with pedestal shift (3.21 / 3.87); X also breaks out at the tail (f93 up_E 6.45, lo_S 5.69). Primary noted Y f12-f44 strike/aim cue as timing_cue_only, while adversarial rejected due to f12 early break (7.03), f16 revolver blur, f24 early peak, and 3.87 pedestal / 4.69 lower-body shift."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/A/ref.mp4",
+      "sha256": "e7da8fd0058e12678633015fd85691c04ed8eb57eb1c406901691ffe430a3c16"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/B/ref.mp4",
+      "sha256": "5643ff46612ca7ae884522a3dc88b2b23c2673563dbf9208ca0ca4b8ed1d250f"
+    }
+  ],
+  "packet": {
+    "packetId": "35b13ab6b3eb91d858d5b71c7355d5e6b65251fb3b5691920dfe738738c5778b",
+    "clipId": "Charlie-LungeAttack",
+    "variantMapSha256": "ae21bdaac3c127de6c09f53f44be34d853112fb74f995fd84b463309291a2db7",
+    "payloadSha256": {
+      "brief.md": "3bc01054ae35d7343bc3cb76c248a18ed196be0e6287981d38ad53acfd9ef2b2",
+      "end.png": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+      "figure.png": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+      "metrics.json": "b694e3b9bf0ff28f76e38ed2dd73398c8398f97b5f2ffc92962f4bd6e0e996a8",
+      "native-f7.png": "7806bee03a2eae533031fc670017ae0c7eed369c50252ca1e18df67214dde630",
+      "profile.png": "35e2f9efb14b519d64a9e12ec7d7449dec28b9894dbb2a11991c67a1046d486c",
+      "X-dense.jpg": "fc9198e5a2ffb04122157dbf58cd8d898270cde189920e34cce40ad10d9f5a77",
+      "X-frames.jpg": "95998393c2554a0a131783e6fd5501422917f1e76a8f702b2e36330bf6db5c7c",
+      "X.mp4": "ebef576a4aa9f7ebfb803e819c4950fec00971c003087aed832244adcd262b11",
+      "Y-dense.jpg": "5cab8e6a551770aa387f33906cca515569f33ed2458ab862c91df76c357ee161",
+      "Y-frames.jpg": "bb5bdfc63e4ffc45c5ad51d5edaab3d0cc5cde3154556fd8dadec3b70c84bc9f",
+      "Y.mp4": "ed0fd43c21bcb1985470e5c36012d64cd26897feee423b4f88dc5539b09d212a"
+    }
+  }
+}

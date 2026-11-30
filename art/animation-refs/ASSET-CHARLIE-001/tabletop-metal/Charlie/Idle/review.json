@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Charlie-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "618cf1cdbdbbf25e84a6ab7f0c1d28aee423dcb19e925007649ef1c4c49f7254",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-48.7 dBFS) and Y (-10.1 dBFS) fail silent audio (> -60 dBFS). X breaks at f4 into a full turntable yaw (lo_S 9.16) and rebounds at f93 (7.0); Y hallucinates 2D curved motion lines around his shoulders at f30-f36 and shifts pedestal (2.96)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-48.7 dBFS) and Y (-10.1 dBFS) fail silent audio (> -60 dBFS). X is a full turntable yaw breaking at f4 with unheld tail (f93 up_E 7.00); Y hallucinates floating comic motion arcs around the shoulders (f30-f36) with pedestal drift (2.96)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks start hold immediately at f4 (up_S 5.53, lo_S 4.44; startHoldF0_16_maxUpS 8.11) into a ~90-degree turntable yaw across f32-f72 peaking at f44 (maxUpperVsStart 11.65, maxLowerVsStart 9.16, maxPedestalVsStart 2.47), briefly nears Start at f88 (3.22), and rebounds unreturned at f92-f93 (f93 up_E 7.00, lo_S 5.40, tailF72_end_maxUpE 10.54). Non-silent audio (-48.7 dBFS).",
+    "Y": "Holds f0-f12 (2.09-2.58), breaks slightly early at f16 (up_S 3.15), and hallucinates 2D curved comic motion-line arcs beside both shoulders at f30-f36 with pedestal/camera shift peaking at f40-f44 (maxUpperVsStart 7.09, maxPedestalVsStart 2.96) before recovering late at f76-f93 (2.91-2.85, tailF72_end_maxUpE 3.57). Loud audio (-10.1 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Charlie_Idle remains authority. Both variants fail silent audio (-48.7 / -10.1 dBFS); X performs a full turntable yaw breaking at f4 (lo_S 9.16) with unheld tail (f93 up_E 7.00), while Y hallucinates floating 2D curved comic motion lines beside the shoulders (f30-f36) with pedestal drift (2.96)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/A/ref.mp4",
+      "sha256": "24f12e7370c022d9143f2bd5838a7657af7a1456443d2eeeb386c8b679130ff9"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/B/ref.mp4",
+      "sha256": "803d238aac957fdf4d10ecf6b890b80661a6dffb354ec981ead5b2303926f0f6"
+    }
+  ],
+  "packet": {
+    "packetId": "618cf1cdbdbbf25e84a6ab7f0c1d28aee423dcb19e925007649ef1c4c49f7254",
+    "clipId": "Charlie-Idle",
+    "variantMapSha256": "1acc7f113500fbd4ca2aabb0689225b0b559ad660bc1acdcc236071aed9ce5b5",
+    "payloadSha256": {
+      "brief.md": "ccd47a0058d0f1112446c53c3fd6ca28205079afab586c193f0fd29509b1b708",
+      "end.png": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+      "figure.png": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+      "metrics.json": "b93778e5493d325d37ccc8187c7180c2777ae722770d3a7a04d5daf237b00968",
+      "native-f15.png": "8c1e0f782ac1454beaa69dcbed559c986783ab15e712dd9ec7386f7757b0654b",
+      "profile.png": "35e2f9efb14b519d64a9e12ec7d7449dec28b9894dbb2a11991c67a1046d486c",
+      "X-dense.jpg": "ea5a2fc3a2b172834943a5ccc79d0795437cb64f4fc63f30eac1e8a5089ee9a3",
+      "X-frames.jpg": "59a683d51f536f7868e5ad14b2ee1f0f8a7df4ec285c5a3ad52af4edfc9ce7ef",
+      "X.mp4": "616f233d05856ba51e8b85eb9433bcba16fd063560c912af1700f74f70971472",
+      "Y-dense.jpg": "91bbee09fec9a85f6bb5d73e98a3361df2b83fda45533e15d507e3d881a5a7a9",
+      "Y-frames.jpg": "008498f57cc97fc22c958b153b7d31d49fa3eece4fd11c3b0dd92d861c983d4a",
+      "Y.mp4": "a76849ae150e88c3887e8eb76a16456873953d40e88cd4a3f19299a86c8fed7d"
+    }
+  }
+}

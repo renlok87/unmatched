@@ -2,20 +2,150 @@
   "id": "Charlie-Idle-B",
   "clip": "Charlie-Idle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
     "sha256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
-    "profileCheck": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/side.png"
+    "endPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
+    "endSHA256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/side.png",
+    "profileCheckSHA256": "35e2f9efb14b519d64a9e12ec7d7449dec28b9894dbb2a11991c67a1046d486c",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.json",
+      "sha256": "8bd3f85d7d823d96370ec0ffce088903e3a1501ec5ff7e27f6c01df837d45103"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Компактный пистолет справа, левая ладонь пустая. Присматривается, чуть поднимая пустую ладонь. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature in the identical supplied Start and End images. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/88eab111-e7c2-4853-bfb0-76c8e47a7bb5",
+  "runtimeBaseline": {
+    "fighterKey": "Charlie",
+    "assetId": "ASSET-CHARLIE-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Charlie/H2Anim/AM_Charlie_Idle.AM_Charlie_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Charlie/H2Anim/AM_Charlie_Idle.uasset",
+      "sha256": "4414533a08613c15a3fe341b52347d54bf196bdae4b65c7f4d8e839ffa631d3a"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261129-combat-motion-source/AM_Charlie_Idle.fbx",
+      "sha256": "1f3b347fe2c7b03ce813fca70bc9c0c72c8cf33a2dc65412625a66f3549b40eb"
+    }
+  },
+  "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+  "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/B/ref.mp4",
+    "sha256": "803d238aac957fdf4d10ecf6b890b80661a6dffb354ec981ead5b2303926f0f6"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/B/run.json",
+    "sha256": "a8b3afc48908b8048432e629d32f7c72981600739a420f7d78459efdbb7c2f9b"
+  },
+  "submittedAt": "2026-11-30T03:13:00.994Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "bc7b8b83",
+  "mediaUrl": "https://flow.google.com/project/88eab111-e7c2-4853-bfb0-76c8e47a7bb5/edit/cd2343c1-d03d-46c4-9364-e604555242df",
+  "downloadRequestedAt": "2026-11-30T03:14:11.589Z",
+  "downloadedAt": "2026-11-30T03:14:10.490169+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/B/ref.mp4",
+    "sha256": "803d238aac957fdf4d10ecf6b890b80661a6dffb354ec981ead5b2303926f0f6",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "295128"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 20,
+        "seconds": 0.833
+      },
+      {
+        "frame": 32,
+        "seconds": 1.333
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 62,
+        "seconds": 2.583
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_crewman_breathing_anim…_bc7b8b83.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -52.9,
+      "max_volume": -10.1
+    }
+  },
+  "verifiedAt": "2026-11-30T03:15:14.529Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "618cf1cdbdbbf25e84a6ab7f0c1d28aee423dcb19e925007649ef1c4c49f7254",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Компактный пистолет справа, левая ладонь пустая. Присматривается, чуть поднимая пустую ладонь. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/88eab111-e7c2-4853-bfb0-76c8e47a7bb5"
 }

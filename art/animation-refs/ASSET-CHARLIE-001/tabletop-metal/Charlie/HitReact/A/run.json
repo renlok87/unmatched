@@ -2,20 +2,150 @@
   "id": "Charlie-HitReact-A",
   "clip": "Charlie-HitReact",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
     "sha256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
-    "profileCheck": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/side.png"
+    "endPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
+    "endSHA256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/side.png",
+    "profileCheckSHA256": "35e2f9efb14b519d64a9e12ec7d7449dec28b9894dbb2a11991c67a1046d486c",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.json",
+      "sha256": "8bd3f85d7d823d96370ec0ffce088903e3a1501ec5ff7e27f6c01df837d45103"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Компактный пистолет справа, левая ладонь пустая. Сжимает оружейный локоть, пустая кисть ловит баланс. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature in the identical supplied Start and End images. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/dacfd05b-5bdd-4141-8ce3-62c6b4e7efd3",
+  "runtimeBaseline": {
+    "fighterKey": "Charlie",
+    "assetId": "ASSET-CHARLIE-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Charlie/H2Anim/AM_Charlie_HitReact.AM_Charlie_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Charlie/H2Anim/AM_Charlie_HitReact.uasset",
+      "sha256": "47fee088749511b281ec4ce80089a468a40f888f1ef175bd7884d46d6fffebd8"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261129-combat-motion-source/AM_Charlie_HitReact.fbx",
+      "sha256": "3ebc9e9bbf71e22dc7e3039fecc39cb6b3735e265665634567d61332e104dc09"
+    }
+  },
+  "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+  "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/A/ref.mp4",
+    "sha256": "e1cfb0edc21f37f4c81f0f716815cc6dd77f42f401e4119b9af0913a15ec99f5"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/A/run.json",
+    "sha256": "602dd3b2d688db72a8f6b94fdf1163bc3c3a21fa9110afc83de31c072a3c1988"
+  },
+  "submittedAt": "2026-11-30T03:20:43.640Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "23ece226",
+  "mediaUrl": "https://flow.google.com/project/dacfd05b-5bdd-4141-8ce3-62c6b4e7efd3/edit/e0d4ac28-ffda-48b1-a23e-aa78c4d6b76e",
+  "downloadRequestedAt": "2026-11-30T03:22:47.300Z",
+  "downloadedAt": "2026-11-30T03:22:46.215515+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/A/ref.mp4",
+    "sha256": "e1cfb0edc21f37f4c81f0f716815cc6dd77f42f401e4119b9af0913a15ec99f5",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "310556"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 20,
+        "seconds": 0.833
+      },
+      {
+        "frame": 34,
+        "seconds": 1.417
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 62,
+        "seconds": 2.583
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_crewman_performing_rec…_23ece226.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -56.3,
+      "max_volume": -17.4
+    }
+  },
+  "verifiedAt": "2026-11-30T03:24:16.810Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "fd67381258ce25d71fc5697d4954ccd06ce90b738e11bb833d41e0ac16d2e209",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Компактный пистолет справа, левая ладонь пустая. Сжимает оружейный локоть, пустая кисть ловит баланс. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/dacfd05b-5bdd-4141-8ce3-62c6b4e7efd3"
 }

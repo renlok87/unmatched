@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Charlie-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "fd67381258ce25d71fc5697d4954ccd06ce90b738e11bb833d41e0ac16d2e209",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-6.6 dBFS) and Y (-17.4 dBFS) fail silent audio (> -60 dBFS). X breaks early at f12 (startHoldF0_16_maxUpS 9.56) with an aim/lean pose instead of a recoil; Y hallucinates 2D comic shock lines around his head at f24 with pedestal shift (3.12)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-6.6 dBFS) and Y (-17.4 dBFS) fail silent audio (> -60 dBFS). X breaks early at f12 (startHoldF0_16_maxUpS 9.56) with oversized stagger; Y breaks early at f20 (8.44), shifts pedestal (3.12), and hallucinates 2D comic shock lines around the head at f24."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks start hold very early at f12 (up_S 8.64; startHoldF0_16_maxUpS 9.56) into an oversized backward stagger/revolver-raise pose across f16-f36 peaking at f30 (maxUpperVsStart 12.37, maxLowerVsStart 4.07, maxPedestalVsStart 2.05), recovering at f44-f48 (3.19-2.25) and holding through f93 (tailF72_end_maxUpE 2.91). Very loud audio (-6.6 dBFS).",
+    "Y": "Holds f0-f16 (startHoldF0_16_maxUpS 2.14), breaks early at f20 (up_S 8.44), peaks early at f24 (maxUpperVsStart 11.62, maxPedestalVsStart 3.12) while hallucinating 2D white comic impact/shock lines radiating around his head at f24, then recovers by f36-f44 (2.72-2.45) and holds through f93 (tailF72_end_maxUpE 2.87). Loud audio (-17.4 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Charlie_HitReact remains authority. Both variants fail silent audio (-6.6 / -17.4 dBFS); X breaks very early at f12 (startHoldF0_16_maxUpS 9.56) into an oversized stagger/revolver-raise, while Y breaks early at f20 (8.44), shifts pedestal (3.12), and hallucinates 2D comic shock lines around the head at f24."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/A/ref.mp4",
+      "sha256": "e1cfb0edc21f37f4c81f0f716815cc6dd77f42f401e4119b9af0913a15ec99f5"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/B/ref.mp4",
+      "sha256": "630f089112d139b2c8c9e7f589d80c396fc9e61f726207072b8379cacd46102a"
+    }
+  ],
+  "packet": {
+    "packetId": "fd67381258ce25d71fc5697d4954ccd06ce90b738e11bb833d41e0ac16d2e209",
+    "clipId": "Charlie-HitReact",
+    "variantMapSha256": "ab86c9ae35c768fa089393596b7f515232ae524c452adcbf3e945175394f6e48",
+    "payloadSha256": {
+      "brief.md": "563bf9e853d828f3db8c9219077fd7d1b6274006484dd1fc2c9c737f51c00943",
+      "end.png": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+      "figure.png": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+      "metrics.json": "4c240475f4fd6787e4c1bf5f4ab9b78fc65200af038e6e571f4be89f4c9befec",
+      "native-f2.png": "14d57f795a23624b6d0e67c71336a4ccd1eff03dc5b2125f2d58d41f2cd9e34f",
+      "profile.png": "35e2f9efb14b519d64a9e12ec7d7449dec28b9894dbb2a11991c67a1046d486c",
+      "X-dense.jpg": "e346f50d6ae0a8f368db6b94e287f537e1e592e6b1af52c311d9fbe22d3aef2f",
+      "X-frames.jpg": "b275e68405dbbcf0ea5cd4c0dc56d362b0bde160f883a4f90b21843289648214",
+      "X.mp4": "64286698c93ca026b02687e6d5c075f3ea342a1ca92bf4798ef8752ff5e89442",
+      "Y-dense.jpg": "cd891a7a6bab517fbb6b4fa0f3df1e6756c1aaaceafa52dddc879ff3822ea023",
+      "Y-frames.jpg": "68af32ff3928afd9a94e174547d3c83f85e7cbad615644ba3adef9252fa664a6",
+      "Y.mp4": "97060ac91ff2bf19af93f2e9ed2e39bf4e7b8b5bf2226eb05f09d6ffbfd1d967"
+    }
+  }
+}

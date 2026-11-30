@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Charlie-DeathSettle",
+  "projectTitle": "Unmatched — Charlie DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
+    "sha256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+    "endPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/charlie-death-f21.png",
+    "endSHA256": "1881a261813d27c457c087b6d50a86d08eba2d0065f10ccc25748d3ad2961286",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "charlie-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/side.png",
+    "profileCheckSHA256": "35e2f9efb14b519d64a9e12ec7d7449dec28b9894dbb2a11991c67a1046d486c",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.json",
+      "sha256": "8bd3f85d7d823d96370ec0ffce088903e3a1501ec5ff7e27f6c01df837d45103"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Charlie",
+    "assetId": "ASSET-CHARLIE-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Charlie/H2Anim/AM_Charlie_DeathSettle.AM_Charlie_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Charlie/H2Anim/AM_Charlie_DeathSettle.uasset",
+      "sha256": "58f83b0d40c13da0eebba80f574fbef0e4fbcf71b24f58c2bd419d956a1bd4f5"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261129-combat-motion-source/AM_Charlie_DeathSettle.fbx",
+      "sha256": "acc9bdbef29092c014f67999b64e80cc6e15208b3ab38a823187e375b211d631"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "Charlie-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/A/run.json",
+        "sha256": "559e4b6cf9abe755b676dccc53098c3a03652b71ef827e427c5fc0ea61e9c3c8"
+      }
+    },
+    {
+      "id": "Charlie-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/B/run.json",
+        "sha256": "387ae2f577a13d2960347967dad615e12a223ae59f13dc899fc18c9414266abc"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/charlie-death-f21.png",
+    "sha256": "1881a261813d27c457c087b6d50a86d08eba2d0065f10ccc25748d3ad2961286",
+    "proof": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/flow-native-death-settle.json",
+    "proofSHA256": "d563265b26572b7fa0d8c1515ffaf878f938c6c2ec7338d1c47d39d887982004",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

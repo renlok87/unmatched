@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-30T03:12:44+00:00",
+  "updatedAt": "2026-11-30T03:25:30+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -50467,9 +50467,816 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Charlie-Idle",
+      "projectTitle": "Unmatched — Charlie Idle A-B",
+      "projectUrl": "https://flow.google.com/project/88eab111-e7c2-4853-bfb0-76c8e47a7bb5",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
+        "sha256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+        "endPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
+        "endSHA256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/side.png",
+        "profileCheckSHA256": "35e2f9efb14b519d64a9e12ec7d7449dec28b9894dbb2a11991c67a1046d486c",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.json",
+          "sha256": "8bd3f85d7d823d96370ec0ffce088903e3a1501ec5ff7e27f6c01df837d45103"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Charlie",
+        "assetId": "ASSET-CHARLIE-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Charlie/H2Anim/AM_Charlie_Idle.AM_Charlie_Idle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 56,
+        "runtimeKeys": 57,
+        "runtimeLoop": true,
+        "durationSeconds": 2.3333333333333335,
+        "nativeBoardFrame": 15,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Charlie/H2Anim/AM_Charlie_Idle.uasset",
+          "sha256": "4414533a08613c15a3fe341b52347d54bf196bdae4b65c7f4d8e839ffa631d3a"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261129-combat-motion-source/AM_Charlie_Idle.fbx",
+          "sha256": "1f3b347fe2c7b03ce813fca70bc9c0c72c8cf33a2dc65412625a66f3549b40eb"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "oneAccentAround": 1.4,
+        "exactEndFrom": 2.25,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/review.json",
+      "variants": [
+        {
+          "id": "Charlie-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+          "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature in the identical supplied Start and End images. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+          "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/A/ref.mp4",
+            "sha256": "24f12e7370c022d9143f2bd5838a7657af7a1456443d2eeeb386c8b679130ff9"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/A/run.json",
+            "sha256": "bd171bf1eaec1f20af22a8cc427f712eb6b0a95454af9f77543cb041bb17dadb"
+          },
+          "submittedAt": "2026-11-30T03:11:57.942Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "a7c166c5",
+          "mediaUrl": "https://flow.google.com/project/88eab111-e7c2-4853-bfb0-76c8e47a7bb5/edit/716ad6a5-61f2-4339-8506-47874135016b",
+          "downloadRequestedAt": "2026-11-30T03:13:55.602Z",
+          "downloadedAt": "2026-11-30T03:13:54.399230+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/A/ref.mp4",
+            "sha256": "24f12e7370c022d9143f2bd5838a7657af7a1456443d2eeeb386c8b679130ff9",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "451912"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_riverboat_crewman_turn…_a7c166c5.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.2,
+              "max_volume": -48.7
+            }
+          },
+          "verifiedAt": "2026-11-30T03:15:14.529Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "618cf1cdbdbbf25e84a6ab7f0c1d28aee423dcb19e925007649ef1c4c49f7254",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/review.json"
+          }
+        },
+        {
+          "id": "Charlie-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+          "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature in the identical supplied Start and End images. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/B/ref.mp4",
+            "sha256": "803d238aac957fdf4d10ecf6b890b80661a6dffb354ec981ead5b2303926f0f6"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/B/run.json",
+            "sha256": "a8b3afc48908b8048432e629d32f7c72981600739a420f7d78459efdbb7c2f9b"
+          },
+          "submittedAt": "2026-11-30T03:13:00.994Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "bc7b8b83",
+          "mediaUrl": "https://flow.google.com/project/88eab111-e7c2-4853-bfb0-76c8e47a7bb5/edit/cd2343c1-d03d-46c4-9364-e604555242df",
+          "downloadRequestedAt": "2026-11-30T03:14:11.589Z",
+          "downloadedAt": "2026-11-30T03:14:10.490169+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/B/ref.mp4",
+            "sha256": "803d238aac957fdf4d10ecf6b890b80661a6dffb354ec981ead5b2303926f0f6",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "295128"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_crewman_breathing_anim…_bc7b8b83.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -52.9,
+              "max_volume": -10.1
+            }
+          },
+          "verifiedAt": "2026-11-30T03:15:14.529Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "618cf1cdbdbbf25e84a6ab7f0c1d28aee423dcb19e925007649ef1c4c49f7254",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/charlie-idle-f15.png",
+        "sha256": "8c1e0f782ac1454beaa69dcbed559c986783ab15e712dd9ec7386f7757b0654b",
+        "proof": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/flow-native-idle.json",
+        "proofSHA256": "b7374916d1d6a33a43663af87c38a02d52a7ecb433f7cad7d482334d67eca742",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "618cf1cdbdbbf25e84a6ab7f0c1d28aee423dcb19e925007649ef1c4c49f7254",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Charlie-LungeAttack",
+      "projectTitle": "Unmatched — Charlie LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/e50f0502-13cc-4f52-a738-ee8fb2511cc8",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
+        "sha256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+        "endPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
+        "endSHA256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/side.png",
+        "profileCheckSHA256": "35e2f9efb14b519d64a9e12ec7d7449dec28b9894dbb2a11991c67a1046d486c",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.json",
+          "sha256": "8bd3f85d7d823d96370ec0ffce088903e3a1501ec5ff7e27f6c01df837d45103"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Charlie",
+        "assetId": "ASSET-CHARLIE-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Charlie/H2Anim/AM_Charlie_LungeAttack.AM_Charlie_LungeAttack",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 14,
+        "runtimeKeys": 15,
+        "runtimeLoop": false,
+        "durationSeconds": 0.5833333333333334,
+        "nativeBoardFrame": 7,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Charlie/H2Anim/AM_Charlie_LungeAttack.uasset",
+          "sha256": "46146189fcc7d64b68a5d09eb1e81f6f0493243a17ac0665cb1bf3affc6c8140"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261129-combat-motion-source/AM_Charlie_LungeAttack.fbx",
+          "sha256": "e6053641c81ddc85f5e26550d884b8f5330bb0f9df1e8bc26077faf01034c31d"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.45,
+        "exactEndFrom": 1.9,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/review.json",
+      "variants": [
+        {
+          "id": "Charlie-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+          "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature in the identical supplied Start and End images. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+          "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/A/ref.mp4",
+            "sha256": "e7da8fd0058e12678633015fd85691c04ed8eb57eb1c406901691ffe430a3c16"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/A/run.json",
+            "sha256": "81a0a80d6f7eabf0a8ccdfea512c0bdcb3434a4c7a9fa8bd161b67095f0e4443"
+          },
+          "submittedAt": "2026-11-30T03:15:56.852Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "0f3bb304",
+          "mediaUrl": "https://flow.google.com/project/e50f0502-13cc-4f52-a738-ee8fb2511cc8/edit/76cd9e80-db72-402f-b541-d7ec454c1e33",
+          "downloadRequestedAt": "2026-11-30T03:18:02.236Z",
+          "downloadedAt": "2026-11-30T03:18:00.761373+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/A/ref.mp4",
+            "sha256": "e7da8fd0058e12678633015fd85691c04ed8eb57eb1c406901691ffe430a3c16",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "318446"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_crewman_performing_wea…_0f3bb304.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -51.7,
+              "max_volume": -14.9
+            }
+          },
+          "verifiedAt": "2026-11-30T03:19:29.420Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "35b13ab6b3eb91d858d5b71c7355d5e6b65251fb3b5691920dfe738738c5778b",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/review.json"
+          }
+        },
+        {
+          "id": "Charlie-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+          "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature in the identical supplied Start and End images. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/B/ref.mp4",
+            "sha256": "5643ff46612ca7ae884522a3dc88b2b23c2673563dbf9208ca0ca4b8ed1d250f"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/B/run.json",
+            "sha256": "a4f9ae03184958d334a1ddb7fd37863f5bdd961a179813faff2794e032130862"
+          },
+          "submittedAt": "2026-11-30T03:17:02.650Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "69e4abc1",
+          "mediaUrl": "https://flow.google.com/project/e50f0502-13cc-4f52-a738-ee8fb2511cc8/edit/b241f7a7-a88c-40d9-8801-37bc79fc55bd",
+          "downloadRequestedAt": "2026-11-30T03:18:17.257Z",
+          "downloadedAt": "2026-11-30T03:18:16.048737+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/B/ref.mp4",
+            "sha256": "5643ff46612ca7ae884522a3dc88b2b23c2673563dbf9208ca0ca4b8ed1d250f",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "319682"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_crewman_striking_forwa…_69e4abc1.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -54.7,
+              "max_volume": -15.7
+            }
+          },
+          "verifiedAt": "2026-11-30T03:19:29.420Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "35b13ab6b3eb91d858d5b71c7355d5e6b65251fb3b5691920dfe738738c5778b",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/charlie-lunge-f7.png",
+        "sha256": "7806bee03a2eae533031fc670017ae0c7eed369c50252ca1e18df67214dde630",
+        "proof": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/flow-native-lunge.json",
+        "proofSHA256": "23e2e6038f3161a7fdadf12da514439f503cec6d2d9f8776ba24a8754a5cc3b3",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "35b13ab6b3eb91d858d5b71c7355d5e6b65251fb3b5691920dfe738738c5778b",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/LungeAttack/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Charlie-HitReact",
+      "projectTitle": "Unmatched — Charlie HitReact A-B",
+      "projectUrl": "https://flow.google.com/project/dacfd05b-5bdd-4141-8ce3-62c6b4e7efd3",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
+        "sha256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+        "endPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
+        "endSHA256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/side.png",
+        "profileCheckSHA256": "35e2f9efb14b519d64a9e12ec7d7449dec28b9894dbb2a11991c67a1046d486c",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.json",
+          "sha256": "8bd3f85d7d823d96370ec0ffce088903e3a1501ec5ff7e27f6c01df837d45103"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Charlie",
+        "assetId": "ASSET-CHARLIE-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Charlie/H2Anim/AM_Charlie_HitReact.AM_Charlie_HitReact",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 10,
+        "runtimeKeys": 11,
+        "runtimeLoop": false,
+        "durationSeconds": 0.4166666666666667,
+        "nativeBoardFrame": 2,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Charlie/H2Anim/AM_Charlie_HitReact.uasset",
+          "sha256": "47fee088749511b281ec4ce80089a468a40f888f1ef175bd7884d46d6fffebd8"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261129-combat-motion-source/AM_Charlie_HitReact.fbx",
+          "sha256": "3ebc9e9bbf71e22dc7e3039fecc39cb6b3735e265665634567d61332e104dc09"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.35,
+        "exactEndFrom": 1.85,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/review.json",
+      "variants": [
+        {
+          "id": "Charlie-HitReact-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+          "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature in the identical supplied Start and End images. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/A/ref.mp4",
+            "sha256": "e1cfb0edc21f37f4c81f0f716815cc6dd77f42f401e4119b9af0913a15ec99f5"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/A/run.json",
+            "sha256": "602dd3b2d688db72a8f6b94fdf1163bc3c3a21fa9110afc83de31c072a3c1988"
+          },
+          "submittedAt": "2026-11-30T03:20:43.640Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "23ece226",
+          "mediaUrl": "https://flow.google.com/project/dacfd05b-5bdd-4141-8ce3-62c6b4e7efd3/edit/e0d4ac28-ffda-48b1-a23e-aa78c4d6b76e",
+          "downloadRequestedAt": "2026-11-30T03:22:47.300Z",
+          "downloadedAt": "2026-11-30T03:22:46.215515+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/A/ref.mp4",
+            "sha256": "e1cfb0edc21f37f4c81f0f716815cc6dd77f42f401e4119b9af0913a15ec99f5",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "310556"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_crewman_performing_rec…_23ece226.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -56.3,
+              "max_volume": -17.4
+            }
+          },
+          "verifiedAt": "2026-11-30T03:24:16.810Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "fd67381258ce25d71fc5697d4954ccd06ce90b738e11bb833d41e0ac16d2e209",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/review.json"
+          }
+        },
+        {
+          "id": "Charlie-HitReact-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+          "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature in the identical supplied Start and End images. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/B/ref.mp4",
+            "sha256": "630f089112d139b2c8c9e7f589d80c396fc9e61f726207072b8379cacd46102a"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/B/run.json",
+            "sha256": "3745e0988b288ec25239047f452ba3eb50ad4bee90cf5bfa36a1cabf0bffd689"
+          },
+          "submittedAt": "2026-11-30T03:21:49.731Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "205567d2",
+          "mediaUrl": "https://flow.google.com/project/dacfd05b-5bdd-4141-8ce3-62c6b4e7efd3/edit/7efc82c9-72ac-400d-82fc-36cb16356e08",
+          "downloadRequestedAt": "2026-11-30T03:23:02.652Z",
+          "downloadedAt": "2026-11-30T03:23:01.562426+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/B/ref.mp4",
+            "sha256": "630f089112d139b2c8c9e7f589d80c396fc9e61f726207072b8379cacd46102a",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "343390"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_crewman_flinching_from…_205567d2.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -45.6,
+              "max_volume": -6.6
+            }
+          },
+          "verifiedAt": "2026-11-30T03:24:16.810Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "fd67381258ce25d71fc5697d4954ccd06ce90b738e11bb833d41e0ac16d2e209",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/charlie-hit-f2.png",
+        "sha256": "14d57f795a23624b6d0e67c71336a4ccd1eff03dc5b2125f2d58d41f2cd9e34f",
+        "proof": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/flow-native-hit-react.json",
+        "proofSHA256": "2b4b567f251e092a19b61f2359d6a3d000e96ebbeb1b3c266f6cfcaf59c0df78",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "fd67381258ce25d71fc5697d4954ccd06ce90b738e11bb833d41e0ac16d2e209",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Charlie-Idle-A",
+  "nextGenerationVariant": "Charlie-DeathSettle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -50485,17 +51292,17 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "Charlie-Idle",
-    "projectTitle": "Unmatched — Charlie Idle A-B",
+    "clip": "Charlie-DeathSettle",
+    "projectTitle": "Unmatched — Charlie DeathSettle A-B",
     "projectUrl": null,
     "status": "prepared",
     "input": {
       "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
       "sha256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
-      "endPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
-      "endSHA256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+      "endPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/charlie-death-f21.png",
+      "endSHA256": "1881a261813d27c457c087b6d50a86d08eba2d0065f10ccc25748d3ad2961286",
       "flowAssetName": "gemini-landscape.png",
-      "flowEndAssetName": "gemini-landscape.png",
+      "flowEndAssetName": "charlie-death-f21.png",
       "profileCheck": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/side.png",
       "profileCheckSHA256": "35e2f9efb14b519d64a9e12ec7d7449dec28b9894dbb2a11991c67a1046d486c",
       "studioReceipt": {
@@ -50515,71 +51322,71 @@
       "fighterKey": "Charlie",
       "assetId": "ASSET-CHARLIE-001",
       "sourceGate": "source_identified",
-      "runtimeAsset": "/Game/PipelineCandidates/Charlie/H2Anim/AM_Charlie_Idle.AM_Charlie_Idle",
+      "runtimeAsset": "/Game/PipelineCandidates/Charlie/H2Anim/AM_Charlie_DeathSettle.AM_Charlie_DeathSettle",
       "runtimeFPS": 24,
-      "runtimeIntervals": 56,
-      "runtimeKeys": 57,
-      "runtimeLoop": true,
-      "durationSeconds": 2.3333333333333335,
-      "nativeBoardFrame": 15,
+      "runtimeIntervals": 21,
+      "runtimeKeys": 22,
+      "runtimeLoop": false,
+      "durationSeconds": 0.875,
+      "nativeBoardFrame": 18,
       "installedAnimation": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Charlie/H2Anim/AM_Charlie_Idle.uasset",
-        "sha256": "4414533a08613c15a3fe341b52347d54bf196bdae4b65c7f4d8e839ffa631d3a"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Charlie/H2Anim/AM_Charlie_DeathSettle.uasset",
+        "sha256": "58f83b0d40c13da0eebba80f574fbef0e4fbcf71b24f58c2bd419d956a1bd4f5"
       },
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261129-combat-motion-source/AM_Charlie_Idle.fbx",
-        "sha256": "1f3b347fe2c7b03ce813fca70bc9c0c72c8cf33a2dc65412625a66f3549b40eb"
-      }
+        "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261129-combat-motion-source/AM_Charlie_DeathSettle.fbx",
+        "sha256": "acc9bdbef29092c014f67999b64e80cc6e15208b3ab38a823187e375b211d631"
+      },
+      "terminalFrame": 21
     },
     "referenceTimingSeconds": {
       "holdStartUntil": 0.7,
-      "oneAccentAround": 1.4,
-      "exactEndFrom": 2.25,
+      "exactEndFrom": 2.2,
       "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/review.json",
     "variants": [
       {
-        "id": "Charlie-Idle-A",
+        "id": "Charlie-DeathSettle-A",
         "variant": "A",
         "status": "prepared",
-        "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
-        "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature in the identical supplied Start and End images. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
-        "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/A/run.json",
+        "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+        "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+        "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/A/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/A/run.json",
-          "sha256": "bd171bf1eaec1f20af22a8cc427f712eb6b0a95454af9f77543cb041bb17dadb"
+          "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/A/run.json",
+          "sha256": "559e4b6cf9abe755b676dccc53098c3a03652b71ef827e427c5fc0ea61e9c3c8"
         }
       },
       {
-        "id": "Charlie-Idle-B",
+        "id": "Charlie-DeathSettle-B",
         "variant": "B",
         "status": "prepared",
-        "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
-        "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature in the identical supplied Start and End images. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
-        "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/B/run.json",
+        "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+        "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+        "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/B/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/Idle/B/run.json",
-          "sha256": "a8b3afc48908b8048432e629d32f7c72981600739a420f7d78459efdbb7c2f9b"
+          "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/B/run.json",
+          "sha256": "387ae2f577a13d2960347967dad615e12a223ae59f13dc899fc18c9414266abc"
         }
       }
     ],
-    "peakControl": {
+    "terminalControl": {
       "status": "control_prepared",
-      "frame": 15,
+      "frame": 21,
       "fps": 24,
-      "timeSeconds": 0.625,
-      "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/charlie-idle-f15.png",
-      "sha256": "8c1e0f782ac1454beaa69dcbed559c986783ab15e712dd9ec7386f7757b0654b",
-      "proof": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/flow-native-idle.json",
-      "proofSHA256": "b7374916d1d6a33a43663af87c38a02d52a7ecb433f7cad7d482334d67eca742",
-      "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      "timeSeconds": 0.875,
+      "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/charlie-death-f21.png",
+      "sha256": "1881a261813d27c457c087b6d50a86d08eba2d0065f10ccc25748d3ad2961286",
+      "proof": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/flow-native-death-settle.json",
+      "proofSHA256": "d563265b26572b7fa0d8c1515ffaf878f938c6c2ec7338d1c47d39d887982004",
+      "use": "Upload this exact rendering for Flow End. Original stock is Start."
     }
   },
   "retainedGeminiDownloads": [
@@ -53044,6 +53851,48 @@
         "proof": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/flow-native-death-settle.json",
         "proofSHA256": "e32ec28fce462e2b4583501c8854e165f6e98807e38564eb488be641b5ceaa44",
         "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      }
+    },
+    "Charlie-Idle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/charlie-idle-f15.png",
+        "sha256": "8c1e0f782ac1454beaa69dcbed559c986783ab15e712dd9ec7386f7757b0654b",
+        "proof": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/flow-native-idle.json",
+        "proofSHA256": "b7374916d1d6a33a43663af87c38a02d52a7ecb433f7cad7d482334d67eca742",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "Charlie-LungeAttack": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/charlie-lunge-f7.png",
+        "sha256": "7806bee03a2eae533031fc670017ae0c7eed369c50252ca1e18df67214dde630",
+        "proof": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/flow-native-lunge.json",
+        "proofSHA256": "23e2e6038f3161a7fdadf12da514439f503cec6d2d9f8776ba24a8754a5cc3b3",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "Charlie-HitReact": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/charlie-hit-f2.png",
+        "sha256": "14d57f795a23624b6d0e67c71336a4ccd1eff03dc5b2125f2d58d41f2cd9e34f",
+        "proof": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/flow-native-hit-react.json",
+        "proofSHA256": "2b4b567f251e092a19b61f2359d6a3d000e96ebbeb1b3c266f6cfcaf59c0df78",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
       }
     }
   },

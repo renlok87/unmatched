@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Charlie-HitReact",
+  "projectTitle": "Unmatched — Charlie HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
+    "sha256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+    "endPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.png",
+    "endSHA256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/side.png",
+    "profileCheckSHA256": "35e2f9efb14b519d64a9e12ec7d7449dec28b9894dbb2a11991c67a1046d486c",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/gemini-landscape.json",
+      "sha256": "8bd3f85d7d823d96370ec0ffce088903e3a1501ec5ff7e27f6c01df837d45103"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Charlie",
+    "assetId": "ASSET-CHARLIE-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Charlie/H2Anim/AM_Charlie_HitReact.AM_Charlie_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Charlie/H2Anim/AM_Charlie_HitReact.uasset",
+      "sha256": "47fee088749511b281ec4ce80089a468a40f888f1ef175bd7884d46d6fffebd8"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261129-combat-motion-source/AM_Charlie_HitReact.fbx",
+      "sha256": "3ebc9e9bbf71e22dc7e3039fecc39cb6b3735e265665634567d61332e104dc09"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/review.json",
+  "variants": [
+    {
+      "id": "Charlie-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature in the identical supplied Start and End images. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/A/run.json",
+        "sha256": "602dd3b2d688db72a8f6b94fdf1163bc3c3a21fa9110afc83de31c072a3c1988"
+      }
+    },
+    {
+      "id": "Charlie-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver riverboat crewman tabletop miniature in the identical supplied Start and End images. Keep his peaked captain cap, sculpted face, closed mouth, buttoned vest over rolled-sleeve shirt with neckerchief, belted work trousers and cuffed boots planted on their marks, single small revolver held downward in his right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/HitReact/B/run.json",
+        "sha256": "3745e0988b288ec25239047f452ba3eb50ad4bee90cf5bfa36a1cabf0bffd689"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/charlie-hit-f2.png",
+    "sha256": "14d57f795a23624b6d0e67c71336a4ccd1eff03dc5b2125f2d58d41f2cd9e34f",
+    "proof": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/flow-native-hit-react.json",
+    "proofSHA256": "2b4b567f251e092a19b61f2359d6a3d000e96ebbeb1b3c266f6cfcaf59c0df78",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}
