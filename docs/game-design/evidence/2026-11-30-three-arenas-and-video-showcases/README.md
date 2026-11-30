@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | **Baskerville Manor** | `c925f5c36344a7239262d4c44` | Живой матч 2 клиентов (`Sherlock Holmes` vs `Jekyll & Hyde`, `35` PNG, `fighters=3/3 v2`) | `MUS-MAP-BASKERVILLEMANOR l1=ok l2=ok`, `AMB map=BASKERVILLEMANOR beds=2 spots=3` | [baskerville-manor-live-hud.png](baskerville-manor-live-hud.png), [baskerville-manor-live-combat.png](baskerville-manor-live-combat.png) |
 | **Sherwood Forest** | `c21e8cafc978d16d3f55accd4` | Живой матч 2 клиентов (`Robin Hood` vs `Bigfoot`, `25` PNG, `fighters=7/7 v2`) | `MUS-MAP-SHERWOODFOREST l1=ok l2=ok`, `AMB map=SHERWOODFOREST beds=2 spots=3` | [sherwood-forest-live-robin-hood.png](sherwood-forest-live-robin-hood.png), [sherwood-forest-live-bigfoot.png](sherwood-forest-live-bigfoot.png) |
-| **Soho** | `cc92745cc858c94223a24c9be` | `-Bench` (`S08BenchSoho.json`, `143.14 FPS`, `0` hitches, `profile=soho-night`) + живой матч после интеграции `default-board.ts` | `MUS-MAP-SOHO l1=ok l2=ok`, `AMB map=SOHO beds=2 spots=3` | [lobby-five-arenas-2row.png](lobby-five-arenas-2row.png) |
+| **Soho** | `cc92745cc858c94223a24c9be` | Живой матч 2 клиентов (`Jekyll & Hyde` vs `Sherlock Holmes`, `28` PNG, `fighters=3/3 v2`) + `-Bench` (`143.14 FPS`, `0` hitches, `profile=soho-night`) | `MUS-MAP-SOHO l1=ok l2=ok`, `AMB map=SOHO beds=2 spots=3` | [soho-live-hud.png](soho-live-hud.png), [lobby-five-arenas-2row.png](lobby-five-arenas-2row.png) |
 
 ## 2. Видео-витрины 9 героев без `showcaseMeshPath` (Фаза 4)
 
