@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "DrJillTrent-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "c764c1dc303ad373196694d93a392fa91ddc0d6e2b47b0eb7ce7d9af1d873956",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-37.2 dBFS) and Y (-22.5 dBFS) exceed -60 dBFS. Both also break early (f16 / f12), pivot 90 degrees with heavy lower-body rotation (8.14 / 7.58), hold long plateaus past f46, and fail tail hold (tailF72_end_maxUpE 12.85 / 9.38; f93 up_E 3.70 / 7.09)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -37.2 dBFS, Y -22.5 dBFS > -60 dBFS), both break early (f16 / f12) into 90-degree sideways yaw with heavy lower-body shift (8.14 / 7.58), and both fail recovery by f46 and in the tail (tailF72_end_maxUpE X=12.85, Y=9.38; f93 up_E X=3.70, Y=7.09)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks early at f16 (startHoldF0_16_maxUpS 5.87), pivots 90 degrees sideways holding the ray-emitter extended in a long flat plateau across f36-f64 peaking at f56 (maxUpperVsStart 16.70, maxLowerVsStart 8.14), lingers far past f46 through f84 (f72 up_E 12.85), briefly passes near Start at f88 (up_E 3.13), and ends at f93 up_E 3.70 (tailF72_end_maxUpE 12.85). Non-silent audio (-37.2 dBFS).",
+    "Y": "Breaks very early at f12-f16 (f12 up_S 7.33; startHoldF0_16_maxUpS 9.27), pivots 90 degrees sideways at f24-f32 peaking at f32 (maxUpperVsStart 16.18, maxLowerVsStart 7.58, maxPedestalVsStart 2.53) with ray-emitter ring mutation, lingers sideways in a long plateau across f36-f76 (9.02-10.66), briefly passes 3.20 at f88, and ends unreturned at f92-f93 (f93 up_E 7.09, lo_S 4.13, tailF72_end_maxUpE 9.38). Loud audio (-22.5 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_DrJillTrent_LungeAttack remains authority. Both variants fail silent audio (-37.2 / -22.5 dBFS), break early (f16 / f12) into 90-degree sideways yaw with heavy lower-body shift (8.14 / 7.58), hold long plateaus far past f46, and fail tail recovery (tailF72_end_maxUpE 12.85 / 9.38; f93 up_E 3.70 / 7.09)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/LungeAttack/A/ref.mp4",
+      "sha256": "aff4ed1713725a4bbd77bb76b381398ff0e8cc49eef38d5008aee7759d441e27"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/LungeAttack/B/ref.mp4",
+      "sha256": "8d9d4f52d6efead3c5da6482b2e4b8a5f2866d991da30a7985d30ff7a34d006b"
+    }
+  ],
+  "packet": {
+    "packetId": "c764c1dc303ad373196694d93a392fa91ddc0d6e2b47b0eb7ce7d9af1d873956",
+    "clipId": "DrJillTrent-LungeAttack",
+    "variantMapSha256": "95ea30b4c5d4cf9aef0a9d46ece91c7268a17dc7f334f00232a87385adacf657",
+    "payloadSha256": {
+      "brief.md": "d369f10cbd8cbc3e6ddc723a13c89f7ed5628f153a573bcb2db4db50bb7526c7",
+      "end.png": "b7d5bdc13576837ae6f7f9c6783768bba0d0cdc8c4a0acd1c6a3eaf9d8fe4d6c",
+      "figure.png": "b7d5bdc13576837ae6f7f9c6783768bba0d0cdc8c4a0acd1c6a3eaf9d8fe4d6c",
+      "metrics.json": "2363eedd2be42ff85ca7f9d3af829829094eb9ba6579195a87f1bc2d36c99975",
+      "native-f7.png": "e59f09e7b9c0e4c2b6ab1b3d4810a23d4de9be9e17ef5251c67d0b0f5fae2449",
+      "profile.png": "d640945fb598d17f73cd3fde2a18f3d76243764dd2e889bddfcf04443b52b2c3",
+      "X-dense.jpg": "0f490c1a28d8abecb0a144b5e444a4dd4bfadc1edb54d4f48768a24478222106",
+      "X-frames.jpg": "c85fd4134e5c9888c7aca595f10550569a05ed7db0a9fd9fe7f2c3b1660137aa",
+      "X.mp4": "e6989db3b2dfde1847e39b1584b731992346d364bcf2d05eb3dc9a7c83eff197",
+      "Y-dense.jpg": "4a827c81872c9a997e844734cfb5e38ec4e6e96fcac5511faab9dca077982a9a",
+      "Y-frames.jpg": "ca951d2c13da50de6dee097adf7aef47d6e3218acf2998336be671c54feabd62",
+      "Y.mp4": "06188756c6e1f2cc6e77429446b889bd88c1c821538f649c471004a4b0d87920"
+    }
+  }
+}

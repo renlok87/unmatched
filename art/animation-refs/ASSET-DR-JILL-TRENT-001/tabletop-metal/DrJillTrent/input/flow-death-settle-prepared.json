@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "DrJillTrent-DeathSettle",
+  "projectTitle": "Unmatched — DrJillTrent DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/gemini-landscape.png",
+    "sha256": "b7d5bdc13576837ae6f7f9c6783768bba0d0cdc8c4a0acd1c6a3eaf9d8fe4d6c",
+    "endPath": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/dr-jill-trent-death-f21.png",
+    "endSHA256": "d31e0dcb83107af76924653b70a99d13a1d7a98eef40d85c0abdc8c505573031",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "dr-jill-trent-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/side.png",
+    "profileCheckSHA256": "d640945fb598d17f73cd3fde2a18f3d76243764dd2e889bddfcf04443b52b2c3",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/gemini-landscape.json",
+      "sha256": "446e72d6271741f05746ce1d8f886576232d63b25341bbc5dc122f4754c35f2f"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "DrJillTrent",
+    "assetId": "ASSET-DR-JILL-TRENT-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/DrJillTrent/H2Anim/AM_DrJillTrent_DeathSettle.AM_DrJillTrent_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/DrJillTrent/H2Anim/AM_DrJillTrent_DeathSettle.uasset",
+      "sha256": "1d59081ee275c3682e20fa01ce375e11e68e8148a44083f40ef128811c8668da"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261129-combat-motion-source/AM_DrJillTrent_DeathSettle.fbx",
+      "sha256": "c4a1f99c79e27c56115511151b26194d5241f493d23cbd81bb78b8a6a1f74eae"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "DrJillTrent-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver retro pulp scientist tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her curled 1940s hairstyle, sculpted face, closed mouth, belted lab coat with tool-filled side pockets over pleated midi skirt, heeled ankle-strap shoes planted on their marks, single retro ringed ray-emitter gadget in her raised right hand, single wrench tool in her left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/DeathSettle/A/run.json",
+        "sha256": "3d222e8f66c239b6aa097bd8e5859f2b34e5a3d3c1bf3adc9aee1352a56de817"
+      }
+    },
+    {
+      "id": "DrJillTrent-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver retro pulp scientist tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her curled 1940s hairstyle, sculpted face, closed mouth, belted lab coat with tool-filled side pockets over pleated midi skirt, heeled ankle-strap shoes planted on their marks, single retro ringed ray-emitter gadget in her raised right hand, single wrench tool in her left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/DeathSettle/B/run.json",
+        "sha256": "fef8791427eb4394bc44ba4835a923173269880f54c3e0b5387529a2951a5e4a"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/dr-jill-trent-death-f21.png",
+    "sha256": "d31e0dcb83107af76924653b70a99d13a1d7a98eef40d85c0abdc8c505573031",
+    "proof": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/flow-native-death-settle.json",
+    "proofSHA256": "1f69d511cb726ce20041769e74b4f2c58aaf00e362e9d85f6f3ee57d1f7f963a",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

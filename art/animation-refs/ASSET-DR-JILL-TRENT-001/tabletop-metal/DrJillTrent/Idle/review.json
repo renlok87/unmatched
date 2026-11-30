@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "DrJillTrent-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "dc81ef1c2630e0d2a50122443c5d66aa76ab1c9cd65304c8c5896d7a7d70291e",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-59.9 dBFS) and Y (-35.7 dBFS) exceed -60 dBFS. Both are continuous turntable rotations breaking at f4-f8 (startHoldF0_16_maxUpS 6.85 / 7.86) with lower-body rotation (6.10 / 5.48) and unheld tails (f93 up_E 4.82 / 6.05)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -59.9 dBFS, Y -35.7 dBFS > -60 dBFS), and both are continuous turntable rotations breaking at f4-f8 (startHoldF0_16_maxUpS 6.85 / 7.86) with heavy lower-body rotation (6.10 / 5.48) and unreturned tails (tailF72_end_maxUpE 7.86 / 6.17; f93 up_E 4.82 / 6.05)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks immediately at f4 (up_S 3.65; startHoldF0_16_maxUpS 6.85) into a continuous slow turntable yaw peaking at f48 (maxUpperVsStart 9.78, maxLowerVsStart 6.10), briefly passes near Start at f88 (up_E 3.11) then drifts unreturned at f92-f93 (f93 up_E 4.82, tailF72_end_maxUpE 7.86, tailF85_end_maxLoS 3.12). Non-silent audio (-59.9 dBFS).",
+    "Y": "Breaks immediately at f8 (up_S 5.26, lo_S 3.06; startHoldF0_16_maxUpS 7.86) into a continuous slow turntable yaw peaking at f42 (maxUpperVsStart 10.56, maxLowerVsStart 5.48), double-beats at f80 (6.17), passes near Start at f88 (up_E 3.00), then drifts unreturned at f92-f93 (f93 up_E 6.05, lo_S 3.69, tailF72_end_maxUpE 6.17). Non-silent audio (-35.7 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_DrJillTrent_Idle remains authority. Both variants fail silent audio (-59.9 / -35.7 dBFS) and perform continuous turntable rotations breaking at f4-f8 (startHoldF0_16_maxUpS 6.85 / 7.86) with heavy lower-body rotation (6.10 / 5.48) and unreturned tails (f93 up_E 4.82 / 6.05)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/Idle/A/ref.mp4",
+      "sha256": "c8ba8e8137b748c548ef2dcffa25f1a66b3791876736ee443f29884db1c6a8e8"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/Idle/B/ref.mp4",
+      "sha256": "cf85d0e7a91ca4bed75ad9915eb9f2e257ae0bea0f1f56904325fb2ae406b72e"
+    }
+  ],
+  "packet": {
+    "packetId": "dc81ef1c2630e0d2a50122443c5d66aa76ab1c9cd65304c8c5896d7a7d70291e",
+    "clipId": "DrJillTrent-Idle",
+    "variantMapSha256": "57319ee6f1e26dbe51e6687a3e1d90edd338c7c8aefce638568d8d4ae5eb0f5e",
+    "payloadSha256": {
+      "brief.md": "aa9780d4d22063b2583284fd3d28bde1cbf38149953d4ddbcdeceabe5bbb7c02",
+      "end.png": "b7d5bdc13576837ae6f7f9c6783768bba0d0cdc8c4a0acd1c6a3eaf9d8fe4d6c",
+      "figure.png": "b7d5bdc13576837ae6f7f9c6783768bba0d0cdc8c4a0acd1c6a3eaf9d8fe4d6c",
+      "metrics.json": "d13a81cf5fc774ed299451f2a4bd6642bf5af6a170c32e53b42de411f553d103",
+      "native-f15.png": "96070dcfe841aa9b660b7dbd0033c6d47c03b839692f5640900d5b05b8e109bf",
+      "profile.png": "d640945fb598d17f73cd3fde2a18f3d76243764dd2e889bddfcf04443b52b2c3",
+      "X-dense.jpg": "39d1aff402356e74ead0637145f6010dd2535706ce478c4067420c2faf75eea2",
+      "X-frames.jpg": "234107c96e9f2888eca7266dd4de335140d2c987146423b4a32c32439922bfea",
+      "X.mp4": "6e56e3237db7b3a84ed7f7c995f773c52d4430c470e1f548adf1f775c41f3b28",
+      "Y-dense.jpg": "f1e886ad1d95b0f8676ec024604861aaecfa02b292c2e21f4d87d086a17a11ac",
+      "Y-frames.jpg": "01cf98b8bb38cc41c4a7d8a504fc6900907043c7d155c07f756a9d421b1b9ba4",
+      "Y.mp4": "5787edf830bf4b49a9b2047d465dae25b7246c8cc4f3b34f32cc069c64c21d2a"
+    }
+  }
+}

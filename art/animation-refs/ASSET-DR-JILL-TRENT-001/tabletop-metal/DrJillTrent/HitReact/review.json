@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "DrJillTrent-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "a8a658247c0dd100f34c0f63a7eecc6408fb8d9fa48f7e35862eeb827e927566",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-27.9 dBFS) and Y (-23.3 dBFS) exceed -60 dBFS. Both also severely mutate the ray-emitter into a giant floating ring with added radial spikes/beams (X f30-f62, Y f24-f36), with X failing tail recovery (f93 7.69) and Y breaking/peaking early (f20-f24)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -27.9 dBFS, Y -23.3 dBFS > -60 dBFS), both mutate the ray-emitter into a giant ring with radial spikes/sparks (f24-f62), X fails tail recovery (tailF72_end_maxUpE 7.69, f93 lo_S 4.51), and Y breaks/peaks early at f20-f24 (17.52)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f20 (startHoldF0_16_maxUpS 2.22, f20 up_S 2.07), breaks at f24 (up_S 6.59) peaking at f28 (maxUpperVsStart 12.94, maxPedestalVsStart 3.48) while mutating the ray-emitter into a giant floating ring with radial spark spikes at f30-f36, holds the mutated ring across f40-f64 (8.48-10.15), briefly touches f88 (3.18), and fails tail recovery at f92-f93 (f93 up_E 7.69, lo_S 4.51, tailF72_end_maxUpE 7.69). Non-silent audio (-27.9 dBFS).",
+    "Y": "Holds f0-f16 (startHoldF0_16_maxUpS 2.24), breaks early at f20 (up_S 13.08) and peaks early at f24 (maxUpperVsStart 17.52, maxLowerVsStart 5.10) while mutating the ray-emitter into a huge spiked ring/starburst, lingers past f44 (6.54) before recovering at f48-f93 (tailF72_end_maxUpE 2.96). Loud audio (-23.3 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_DrJillTrent_HitReact remains authority. Both variants fail silent audio (-27.9 / -23.3 dBFS) and severely mutate the ray-emitter gadget into a giant ring with radial spikes/sparks (f24-f62); X fails tail recovery (f93 up_E 7.69, lo_S 4.51), while Y breaks/peaks early at f20-f24 (mad 17.52)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/HitReact/A/ref.mp4",
+      "sha256": "63adbc715a4cef5e39b4dcdd9914f5b1f92c61665c9bbf2ed336d2954a459066"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/HitReact/B/ref.mp4",
+      "sha256": "637ad5993caa22db0f7fc8df107fe2311e0f090834488d928c662fec1b766821"
+    }
+  ],
+  "packet": {
+    "packetId": "a8a658247c0dd100f34c0f63a7eecc6408fb8d9fa48f7e35862eeb827e927566",
+    "clipId": "DrJillTrent-HitReact",
+    "variantMapSha256": "73155cd55f79a6c2a20fe5d485fedcfd4d5beb26589d1ad527c3917a1a9112f1",
+    "payloadSha256": {
+      "brief.md": "1e05b52c815dc7749ddcc6efae26bb8354cffefc1cc085ad9606b0c16f51b600",
+      "end.png": "b7d5bdc13576837ae6f7f9c6783768bba0d0cdc8c4a0acd1c6a3eaf9d8fe4d6c",
+      "figure.png": "b7d5bdc13576837ae6f7f9c6783768bba0d0cdc8c4a0acd1c6a3eaf9d8fe4d6c",
+      "metrics.json": "a4cbbe571374d9cfe753ee0c880395fbe05b6f9f478c3e828dd219183481623f",
+      "native-f2.png": "301c42dc562aafa20c8bd9e0ba2db3dfff9e6234f27856930b647498633223d1",
+      "profile.png": "d640945fb598d17f73cd3fde2a18f3d76243764dd2e889bddfcf04443b52b2c3",
+      "X-dense.jpg": "49b3acf3f9578113a88abc9bbb5505f48275f393ed09ffb51727053e589e4bb7",
+      "X-frames.jpg": "6a218fafe508a829c523cf897d8d842e8c72ba98a177040ebaabf6f45114cf86",
+      "X.mp4": "9acc053f91396ae48b7078acefebffef7b5a26eeb675f0908671468660883f8e",
+      "Y-dense.jpg": "0884dfe971833da97b9632813ec0402b90a4a652a60d9e60e1253e752de60263",
+      "Y-frames.jpg": "f45f7e20378e6067c40be057373c772c8cb012218939e11a41e133928a33d7d4",
+      "Y.mp4": "9fb6e7973f6824241ef4bba2cd645666c1b8f895ff768d366abbce3e23eeb1e2"
+    }
+  }
+}

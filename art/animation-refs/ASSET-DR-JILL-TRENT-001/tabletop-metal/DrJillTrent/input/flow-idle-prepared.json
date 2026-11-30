@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "DrJillTrent-Idle",
+  "projectTitle": "Unmatched — DrJillTrent Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/gemini-landscape.png",
+    "sha256": "b7d5bdc13576837ae6f7f9c6783768bba0d0cdc8c4a0acd1c6a3eaf9d8fe4d6c",
+    "endPath": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/gemini-landscape.png",
+    "endSHA256": "b7d5bdc13576837ae6f7f9c6783768bba0d0cdc8c4a0acd1c6a3eaf9d8fe4d6c",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/side.png",
+    "profileCheckSHA256": "d640945fb598d17f73cd3fde2a18f3d76243764dd2e889bddfcf04443b52b2c3",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/gemini-landscape.json",
+      "sha256": "446e72d6271741f05746ce1d8f886576232d63b25341bbc5dc122f4754c35f2f"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "DrJillTrent",
+    "assetId": "ASSET-DR-JILL-TRENT-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/DrJillTrent/H2Anim/AM_DrJillTrent_Idle.AM_DrJillTrent_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/DrJillTrent/H2Anim/AM_DrJillTrent_Idle.uasset",
+      "sha256": "4b4af8a41eddc36c9ad52f3fe956e397be5339e7b7ef9fbb35ebf87028b085da"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261129-combat-motion-source/AM_DrJillTrent_Idle.fbx",
+      "sha256": "b14984fdfa0eaa8974381b71e19d5be383627d622acbd9b08076edbfaa409d72"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/Idle/review.json",
+  "variants": [
+    {
+      "id": "DrJillTrent-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver retro pulp scientist tabletop miniature in the identical supplied Start and End images. Keep her curled 1940s hairstyle, sculpted face, closed mouth, belted lab coat with tool-filled side pockets over pleated midi skirt, heeled ankle-strap shoes planted on their marks, single retro ringed ray-emitter gadget in her raised right hand, single wrench tool in her left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/Idle/A/run.json",
+        "sha256": "4ed293a72a969962302db2216139a6cfc8f3d11b09e88154d02c163ef1f3517c"
+      }
+    },
+    {
+      "id": "DrJillTrent-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver retro pulp scientist tabletop miniature in the identical supplied Start and End images. Keep her curled 1940s hairstyle, sculpted face, closed mouth, belted lab coat with tool-filled side pockets over pleated midi skirt, heeled ankle-strap shoes planted on their marks, single retro ringed ray-emitter gadget in her raised right hand, single wrench tool in her left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/Idle/B/run.json",
+        "sha256": "955c3fc5d8151ba9af31f86112dec83e80bf4e274d64b0fcd6065060ed2b8f2d"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/dr-jill-trent-idle-f15.png",
+    "sha256": "96070dcfe841aa9b660b7dbd0033c6d47c03b839692f5640900d5b05b8e109bf",
+    "proof": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/flow-native-idle.json",
+    "proofSHA256": "389dea05a9e429d10e773d859c4d3a1e28fe527964aa6b06cc33731b31e3c62f",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}
