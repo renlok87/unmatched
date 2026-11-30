@@ -5,6 +5,7 @@
 
 #include "CoreMinimal.h"
 
+class FJsonValue;
 struct FS09LastMovement;
 struct FS08RoomState;
 
@@ -18,6 +19,9 @@ UNMATCHED_API int32 HeroSelectVoiceDelayMs(const FString& Key);
 
 /** Half of fresh matches use the matchup intro when one is available. Both clients use the same match ID. */
 UNMATCHED_API bool UseMatchupIntro(const FString& GameId);
+
+/** The voice key of a confirmed expansion ability at this sequence, or empty. */
+UNMATCHED_API FString ConfirmedExpansionVoice(const TSharedPtr<FJsonValue>& Metadata, int32 Sequence);
 
 /** BRD-PUSH: the figures an EFFECT trail moved that do not belong to the player whose effect moved them. A maneuver
  *  trail, an invalid trail or an unknown owner gives none (the plain BRD-STEP plays). */

@@ -1834,7 +1834,8 @@ export class CardEffectExecutorService {
         if (candidates.length === 0) {
           return { state, result: ok({ message: 'Нет поверженных бойцов для возврата' }) };
         }
-        const text = effect.text ?? `Return a defeated ${effect.fighterName}`;
+        const fallbackText = reserves.length ? 'Верните поверженного помощника' : 'Переместите помощника';
+        const text = effect.text ?? (effect.repositionIfAllAlive ? fallbackText : `Return a defeated ${effect.fighterName}`);
         const ids = value > 1 ? candidates.map(fighter => [fighter.id]) : [candidates.map(fighter => fighter.id)];
         const pendings: PendingEffect[] = ids.map((fighterIds, index) => ({
           id: `${effect.id}-p${(state.metadata.pendingEffects?.length ?? 0) + index}`,

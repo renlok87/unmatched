@@ -820,6 +820,26 @@ describe('CardEffectExecutorService (A3)', () => {
       expect(after.state.fighters.find((f) => f.id === 'f1b')!.isDefeated).toBe(true);
     });
 
+    it.each([
+      [false, 'Переместите помощника', ['dog-1', 'dog-2']],
+      [true, 'Верните поверженного помощника', ['dog-2']],
+    ])('describes the legal sidekick placement when one dog is defeated: %s', async (defeated, text, fighterIds) => {
+      const dog = {
+        id: 'dog-1', ownerId: 'p1', heroId: 'h1', name: 'Seadog', type: FighterType.MINION,
+        health: 1, maxHealth: 1, isDefeated: false, position: { x: 0, y: 1 }, effects: [], hasSidekick: false,
+      };
+      const base = makeState();
+      const state = makeState({ fighters: [...base.fighters, dog, {
+        ...dog, id: 'dog-2', isDefeated: defeated, health: defeated ? 0 : 1, position: { x: 1, y: 1 },
+      }] });
+      const result = await service.executeChosenEffects(state, [eff({
+        type: EffectType.RETURN_DEFEATED, fighterName: 'Sea Dog', repositionIfAllAlive: true,
+      })], 'p1');
+      expect(result.state.metadata.pendingEffects).toEqual([expect.objectContaining({
+        type: 'PLACE', playerId: 'p1', fighterIds, text,
+      })]);
+    });
+
     it('RETURN_DEFEATED: нет поверженных («if any») → skip без pending и без manual', async () => {
       const atk = card('atk', [
         eff({ type: EffectType.RETURN_DEFEATED, fighterName: 'Harpy', text: 'Return a defeated Harpy' }),

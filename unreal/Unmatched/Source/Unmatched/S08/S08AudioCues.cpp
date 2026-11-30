@@ -3,6 +3,7 @@
 #include "../S09/S09OpponentView.h"
 #include "S08FlowController.h"
 #include "S08AudioBank.h"
+#include "Dom/JsonObject.h"
 #include "Math/RandomStream.h"
 
 bool S08AudioCues::IsMedusaGazeHead(const FString& HeadId) {
@@ -22,6 +23,26 @@ int32 S08AudioCues::HeroSelectVoiceDelayMs(const FString& Key) {
 
 bool S08AudioCues::UseMatchupIntro(const FString& GameId) {
   return !GameId.IsEmpty() && FRandomStream(static_cast<int32>(GetTypeHash(GameId))).GetFraction() < 0.5f;
+}
+
+FString S08AudioCues::ConfirmedExpansionVoice(const TSharedPtr<FJsonValue>& Metadata, int32 Sequence) {
+  const TSharedPtr<FJsonObject>* Object = nullptr;
+  const TSharedPtr<FJsonObject>* Ability = nullptr;
+  if (!Metadata || !Metadata->TryGetObject(Object) || !Object->IsValid() ||
+      !(*Object)->TryGetObjectField(TEXT("lastExpansionAbility"), Ability) || !Ability->IsValid()) {
+    return FString();
+  }
+  int32 ConfirmedSequence = 0;
+  bool bPresent = false;
+  if (!FS08Contracts::ReadIntLike(Ability->ToSharedRef(), TEXT("sequenceNumber"), ConfirmedSequence, bPresent) ||
+      !bPresent || ConfirmedSequence != Sequence) {
+    return FString();
+  }
+  FString HeroSlug;
+  (*Ability)->TryGetStringField(TEXT("heroSlug"), HeroSlug);
+  if (HeroSlug == TEXT("blackbeard")) return TEXT("BLACKBEARD");
+  if (HeroSlug == TEXT("pandora")) return TEXT("PANDORA");
+  return FString();
 }
 
 TArray<FString> S08AudioCues::PushedFighters(const FS09LastMovement& Trail,

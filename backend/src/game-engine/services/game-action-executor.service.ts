@@ -1523,7 +1523,14 @@ export class GameActionExecutorService {
           applyDamagePacket(changed, packet.fighterId, packet.amount, allocation));
       }
     }
-    const gameState = await this.drainAfterChoice(changed, context);
+    const drained = await this.drainAfterChoice(changed, context);
+    const abilityHero = pending.pandoraChoice === 'OPEN' ? 'pandora'
+      : pending.expansionTurnChoice === 'blackbeard-action' && index === 1 ? 'blackbeard' : undefined;
+    const gameState: GameState = abilityHero ? {
+      ...drained, metadata: { ...drained.metadata, lastExpansionAbility: {
+        heroSlug: abilityHero, playerId: userId, sequenceNumber: drained.sequenceNumber,
+      } },
+    } : drained;
     return { success: true, gameState, metadata: {
       action: 'resolvePendingEffect', performedAt: actionNow(context), performedBy: userId,
       sequenceNumber: gameState.sequenceNumber, effectText: pending.options?.[index]?.label,

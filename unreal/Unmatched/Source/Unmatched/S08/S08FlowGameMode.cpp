@@ -1137,6 +1137,9 @@ void AS08FlowGameMode::HandleCues(const TArray<FS08Cue>& InCues) {
       // VS-6 F3 FX-28: the gaze staging started at the apply (S08FxAbilityCues); its damage cue below waits for it
       Line = FString::Printf(TEXT("CUE ability-cue hero=%s fighter=%s target=%s -%d seq=%d"), *Cue.HeroKey.ToLower(),
                              *Cue.FighterId, *Cue.TargetId, Cue.Damage, Cue.SequenceNumber);
+    } else if (Cue.Type == ES08CueType::HeroAbilityVoice) {
+      Line = FString::Printf(TEXT("CUE ability-voice hero=%s seq=%d"), *Cue.HeroKey, Cue.SequenceNumber);
+      OfferVoLine(TEXT("ABILITY"), Cue.HeroKey);
     } else if (Cue.Type == ES08CueType::FighterHealed) {
       Line = FString::Printf(TEXT("CUE heal %s +%d seq=%d"), *Cue.FighterId, Cue.Damage, Cue.SequenceNumber);
       S08FxHealCue(Cue.FighterId, Cue.Damage, Cue.SequenceNumber);  // VS-6 F2 FX-25: CUE-012 (+200 or stage=end)

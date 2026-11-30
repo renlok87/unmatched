@@ -59,6 +59,8 @@ FString SpeakerName(const FString& Key, bool bRu) {
   if (Key == TEXT("TITANIA")) return bRu ? TEXT("Титания") : TEXT("Titania");
   if (Key == TEXT("LOKI")) return bRu ? TEXT("Локи") : TEXT("Loki");
   if (Key == TEXT("CHUPACABRA")) return bRu ? TEXT("Чупакабра") : TEXT("Chupacabra");
+  if (Key == TEXT("BLACKBEARD")) return bRu ? TEXT("Чёрная Борода") : TEXT("Blackbeard");
+  if (Key == TEXT("PANDORA")) return bRu ? TEXT("Пандора") : TEXT("Pandora");
   if (Key == TEXT("WILLIAMSHAKESPEARE")) return bRu ? TEXT("Уильям Шекспир") : TEXT("William Shakespeare");
   if (S08AudioBank::IsWaywardSister(Key)) {
     const TCHAR Number = Key == TEXT("WAYWARDSISTER") ? TEXT('1') : Key[Key.Len() - 1];
@@ -126,6 +128,11 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
        TEXT("DAISY")},
       {TEXT("Hypnotist"), TEXT("DRJILLTRENT"), TEXT("CARD-HYPNOTIST"), TEXT(""), true,
        TEXT("DAISY")},
+      {TEXT("Queen Anne's Revenge"), TEXT("BLACKBEARD"), TEXT("CARD-REVENGE"), TEXT(""), true},
+      {TEXT("Scourge of the Seven Seas"), TEXT("BLACKBEARD"), TEXT("CARD-RANSOM"), TEXT(""), true},
+      {TEXT("Parley"), TEXT("BLACKBEARD"), TEXT("CARD-RANSOM"), TEXT(""), true},
+      {TEXT("Hera's Curiosity"), TEXT("PANDORA"), TEXT("CARD-CURIOSITY"), TEXT(""), true},
+      {TEXT("Zeus's Mischief"), TEXT("PANDORA"), TEXT("CARD-TROUBLE"), TEXT(""), true},
       {TEXT("Feint"), TEXT(""), TEXT(""), TEXT("CRD-CANCEL")},
       {TEXT("Clutching Claws"), TEXT(""), TEXT(""), TEXT("FX-CLAWS")},
   };

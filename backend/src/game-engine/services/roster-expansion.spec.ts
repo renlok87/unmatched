@@ -154,6 +154,10 @@ describe('Legends and Tales turn choices', () => {
     const saved = deserializeGameState(serializeGameState(offered));
     const pendingId = saved.metadata.pendingEffects?.[0].id!;
     const answer = { gameId: saved.gameId, effectId: pendingId, optionIndex: 1 };
+    expect(saved.metadata.lastExpansionAbility).toBeUndefined();
+    const kept = await executor.executeResolvePendingEffect({ ...answer, optionIndex: 0 }, ctx(saved, 'a'));
+    expect(kept.success).toBe(true);
+    expect(kept.gameState?.metadata.lastExpansionAbility).toBeUndefined();
     const wrongOwner = await executor.executeResolvePendingEffect(answer, ctx(saved, 'b'));
     expect(wrongOwner.success).toBe(false);
     const paid = await executor.executeResolvePendingEffect(answer, ctx(saved, 'a'));
@@ -161,6 +165,10 @@ describe('Legends and Tales turn choices', () => {
     const state = paid.gameState!;
     expect(state.metadata.actionsRemaining).toBe(2);
     expect(expansionCounter(state.fighters[0], 'doubloons')).toBe(1);
+    const restored = deserializeGameState(serializeGameState(state));
+    expect(stateService.filterPrivateData(restored, 'b').metadata.lastExpansionAbility).toEqual({
+      heroSlug: 'blackbeard', playerId: 'a', sequenceNumber: state.sequenceNumber,
+    });
     const duplicate = await executor.executeResolvePendingEffect(answer, ctx(state, 'a'));
     expect(duplicate.success).toBe(false);
     const scratched = damageFighter(state.fighters[0], 1);
@@ -185,6 +193,7 @@ describe('Legends and Tales turn choices', () => {
     const offered = startExpansionTurn({ ...base, metadata: { ...base.metadata,
       pandoraBoxes: { a: { revealed: [], remaining: ['hope', 'misfortune', 'toil', 'greed'] } },
     } });
+    expect(offered.metadata.lastExpansionAbility).toBeUndefined();
     const opening = offered.metadata.pendingEffects![0];
     const answer = { gameId: offered.gameId, effectId: opening.id, optionIndex: 0 };
     expect((await executor.executeResolvePendingEffect(answer, ctx(offered, 'b'))).success).toBe(false);
@@ -196,6 +205,14 @@ describe('Legends and Tales turn choices', () => {
     const opponent = stateService.filterPrivateData(restored, 'b').metadata;
     expect(opponent.pendingEffects![0].options).toBeUndefined();
     expect(opponent.pandoraBoxes).toBeUndefined();
+    expect(opponent.lastExpansionAbility).toEqual({
+      heroSlug: 'pandora', playerId: 'a', sequenceNumber: restored.sequenceNumber,
+    });
+    const continued = await executor.executeResolvePendingEffect(
+      { ...answer, effectId: next.id, optionIndex: 1 }, ctx(restored, 'a'));
+    expect(continued.success).toBe(true);
+    expect(continued.gameState?.sequenceNumber).toBe(restored.sequenceNumber + 1);
+    expect(continued.gameState?.metadata.lastExpansionAbility).toEqual(opponent.lastExpansionAbility);
     expect((await executor.executeResolvePendingEffect(answer, ctx(restored, 'a'))).success).toBe(false);
   });
 

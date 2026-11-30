@@ -56,7 +56,7 @@ struct FS08HeroEntry {
  *  previous applied state is gone from metadata.pendingEffects and one of its targets lost HP; FighterId = Medusa's
  *  fighter, TargetId = the target, Damage = the HP it lost, HeroKey = Medusa. Before the damage cues of the seq. A
  *  decline (no HP lost) or no pending gives none. */
-enum class ES08CueType : uint8 { FighterMoved, FighterDamaged, FighterHealed, AbilityTriggered };
+enum class ES08CueType : uint8 { FighterMoved, FighterDamaged, FighterHealed, AbilityTriggered, HeroAbilityVoice };
 
 /** MS-T-15 (move-selection 04 §4.6): how a FighterMoved cue travels - Move
  *  step by step along Path, Place as one jump to the last cell (steps = 1). */
@@ -75,7 +75,7 @@ struct UNMATCHED_API FS08Cue {
   int32 Damage = 0;                             // health decrease
   // ---- VS-6 F3 FX-28: AbilityTriggered only ----
   FString TargetId;                             // the fighter the ability damaged
-  FString HeroKey;                              // S08HeroesV2 key of the hero (Medusa)
+  FString HeroKey;                              // hero key for AbilityTriggered or HeroAbilityVoice
   int32 TargetHpBefore = -1;                    // FromX / FromY carry the target's cell before the blow
   // ---- MS-T-15: FighterMoved only ----
   /** Cells WITH the start: Path[0] = from, Path.Last() = to. Place: [from, to]. */

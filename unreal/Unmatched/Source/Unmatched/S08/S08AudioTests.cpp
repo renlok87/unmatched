@@ -13,6 +13,8 @@
 #if WITH_AUTOMATION_TESTS
 
 #include "Misc/AutomationTest.h"
+#include "Dom/JsonObject.h"
+#include "Dom/JsonValue.h"
 #include "../S09/S09OpponentView.h"
 #include "S08Ambience.h"
 #include "S08AudioCues.h"
@@ -43,7 +45,7 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   TestEqual("five step variants", S08AudioBank::Find(TEXT("BRD-STEP")) ? S08AudioBank::Find(TEXT("BRD-STEP"))->Num() : 0,
             5);
   const TArray<FS08VoLine>& VoiceLines = S08AudioBank::VoLines();
-  TestEqual("605 registered VO lines", VoiceLines.Num(), 605);
+  TestEqual("689 registered VO lines", VoiceLines.Num(), 689);
   struct FVoiceCounts {
     const TCHAR* Key;
     int32 Lines;
@@ -56,6 +58,7 @@ bool FS08AudioBankTest::RunTest(const FString&) {
       {TEXT("WAYWARDSISTER2"), 14, 1}, {TEXT("WAYWARDSISTER3"), 14, 1},
       {TEXT("LOKI"), 42, 4}, {TEXT("CHUPACABRA"), 42, 4},
       {TEXT("ANNIECHRISTMAS"), 42, 4}, {TEXT("DRJILLTRENT"), 42, 4},
+      {TEXT("BLACKBEARD"), 42, 4}, {TEXT("PANDORA"), 42, 4},
   };
   for (const FVoiceCounts& Expected : Counts) {
     const TCHAR* Fighter = Expected.Key;
@@ -431,6 +434,27 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
               S08AudioCues::HeroSelectVoiceDelayMs(Key), 2260);
   }
   TestEqual("no selection voice for an unknown hero", S08AudioCues::HeroSelectVoiceDelayMs(FString()), INDEX_NONE);
+
+  const TSharedRef<FJsonObject> PublicMetadata = MakeShared<FJsonObject>();
+  const TSharedPtr<FJsonValue> PublicBody = MakeShared<FJsonValueObject>(PublicMetadata);
+  const TSharedRef<FJsonObject> Receipt = MakeShared<FJsonObject>();
+  const TSharedPtr<FJsonValue> Fighters = MakeShared<FJsonValueArray>(TArray<TSharedPtr<FJsonValue>>{});
+  TArray<FS08Cue> Cues;
+  FS08FlowController::ComputeCues(9, Fighters, Fighters, FS08BoardModel(), PublicBody, nullptr, Cues);
+  TestTrue("no cue before confirming the ability", Cues.IsEmpty());
+  PublicMetadata->SetObjectField(TEXT("lastExpansionAbility"), Receipt);
+  Receipt->SetStringField(TEXT("heroSlug"), TEXT("pandora"));
+  Receipt->SetNumberField(TEXT("sequenceNumber"), 9);
+  FS08FlowController::ComputeCues(9, Fighters, Fighters, FS08BoardModel(), PublicBody, nullptr, Cues);
+  TestTrue("Pandora speaks after the opening is confirmed", Cues.Num() == 1 &&
+      Cues[0].Type == ES08CueType::HeroAbilityVoice && Cues[0].HeroKey == TEXT("PANDORA"));
+  FS08FlowController::ComputeCues(10, Fighters, Fighters, FS08BoardModel(), PublicBody, nullptr, Cues);
+  TestTrue("a retained receipt does not fire on subsequent reveals", Cues.IsEmpty());
+  Receipt->SetStringField(TEXT("heroSlug"), TEXT("blackbeard"));
+  Receipt->SetNumberField(TEXT("sequenceNumber"), 10);
+  FS08FlowController::ComputeCues(10, Fighters, Fighters, FS08BoardModel(), PublicBody, nullptr, Cues);
+  TestTrue("Blackbeard speaks after the purchase is confirmed", Cues.Num() == 1 &&
+      Cues[0].Type == ES08CueType::HeroAbilityVoice && Cues[0].HeroKey == TEXT("BLACKBEARD"));
 
   // Medusa's gaze head and the placement cascade
   TestTrue("gaze head", S08AudioCues::IsMedusaGazeHead(TEXT("ability-medusa-target-p3")));

@@ -393,6 +393,12 @@ export interface GameStateMetadata {
   readonly cauldronSpellOwner?: string;
   readonly glamours?: Readonly<Record<string, import('../engine/titania').GlamourState>>;
   readonly pandoraBoxes?: Readonly<Record<string, import('../engine/pandora').PandoraBox>>;
+  /** Public confirmation for audio. It carries no card or pending-choice data. */
+  readonly lastExpansionAbility?: {
+    readonly heroSlug: 'blackbeard' | 'pandora';
+    readonly playerId: string;
+    readonly sequenceNumber: number;
+  };
   readonly fixedTurnCardValue?: { readonly playerId: string; readonly value: number };
   readonly lastHandShield?: { readonly playerId: string; readonly cardName: string; readonly sequenceNumber: number };
   /** Maneuver has drawn and spent its action; movement/boost still await the owner. */

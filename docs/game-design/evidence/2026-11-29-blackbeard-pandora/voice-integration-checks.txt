@@ -1,0 +1,25 @@
+PASS src/game-engine/services/roster-expansion.spec.ts (14.278 s)
+PASS src/games/game-state.service.spec.ts
+PASS src/game-engine/effects/card-effect-executor.service.spec.ts
+PASS src/games/game-state.topology-serialization.spec.ts
+Test Suites: 4 passed, 4 total
+Tests:       206 passed, 206 total
+Snapshots:   0 total
+Ran all test suites matching roster-expansion.spec.ts|game-state.service.spec.ts|game-state.topology-serialization.spec.ts|card-effect-executor.service.spec.ts.
+TypeScript: tsc -p tsconfig.build.json --noEmit --incremental false (exit 0).
+Voice data: 84 unique lines and paths in 38 event banks. Per hero: 38 bilingual lines, 4 wordless reactions.
+Voice source check: Blackbeard 0/42 WAV, Pandora 0/42 WAV.
+UnmatchedEditor Win64 Development: Result: Succeeded (exit 0).
+Unreal Audio: 7/7 passed (exit 0).
+  Ambience
+  Bank
+  Cues
+  Limiter
+  Music
+  Settings
+  Vo
+Unreal Recovery: 28/28 passed (exit 0).
+  barrier body with a contiguous move fires no cues
+  HTTP read does not close the first-WS-frame barrier
+  pending choice lock holds until the guarded choice settles
+  WS ordering: barrier frame silent, then live cues, gaps muted

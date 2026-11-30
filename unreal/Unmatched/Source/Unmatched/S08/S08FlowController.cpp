@@ -2,6 +2,7 @@
 #include "Fx/S08CombatFx.h"
 #include "Fx/S08AbilityCues.h"
 #include "S08MoveAnim.h"
+#include "S08AudioCues.h"
 #include "Algo/StableSort.h"
 #include "Dom/JsonObject.h"
 #include "Misc/CommandLine.h"
@@ -1659,6 +1660,13 @@ void FS08FlowController::ComputeCues(int32 Seq, const TSharedPtr<FJsonValue>& Ol
   S08AbilityCues::Append(Seq, OldFighters, NewFighters, Metadata, OldMetadata, DamageCues, OutCues);  // VS-6 F3 FX-28
   OutCues.Append(MoveTemp(DamageCues));
   OutCues.Append(MoveTemp(HealCues));
+  FString Voice = S08AudioCues::ConfirmedExpansionVoice(Metadata, Seq);
+  if (!Voice.IsEmpty()) {
+    FS08Cue& Cue = OutCues.AddDefaulted_GetRef();
+    Cue.Type = ES08CueType::HeroAbilityVoice;
+    Cue.SequenceNumber = Seq;
+    Cue.HeroKey = MoveTemp(Voice);
+  }
 }
 
 void FS08FlowController::MoveCueTraceLines(const TArray<FS08Cue>& Cues, const FS08BoardModel& Board,
