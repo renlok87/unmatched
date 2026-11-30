@@ -2,7 +2,7 @@
   "provider": "Google Gemini",
   "browser": null,
   "client": "Gemini desktop app",
-  "updatedAt": "2026-11-30T05:31:29+00:00",
+  "updatedAt": "2026-11-30T06:16:40+00:00",
   "pilotOrder": [
     "Medusa",
     "Merlin",
@@ -69,7 +69,7 @@
   "verifiedPairs": 200,
   "lastCompletePair": "Merlin-DeathSettle",
   "nextVariant": "TheGenie-LungeAttack-A",
-  "nextGenerationVariant": "COMPLETE-A",
+  "nextGenerationVariant": null,
   "awaitingDownload": [
     "TheGenie-LungeAttack-A",
     "TheGenie-LungeAttack-B"
@@ -85,6 +85,10 @@
     },
     {
       "id": "RobinHood-LungeAttack-B",
+      "message": "I can't generate the video you requested right now due to interests of third-party content providers. Please edit your prompt and try again."
+    },
+    {
+      "id": "LittleRed-HitReact-B",
       "message": "I can't generate the video you requested right now due to interests of third-party content providers. Please edit your prompt and try again."
     },
     {
@@ -1118,13 +1122,21 @@
     },
     {
       "id": "LittleRed-HitReact-A",
-      "status": "prepared",
-      "meta": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/A/run.json"
+      "status": "file_verified",
+      "meta": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/A/run.json",
+      "client": "Google Flow in Chrome",
+      "video": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/A/ref.mp4"
     },
     {
       "id": "LittleRed-HitReact-B",
-      "status": "prepared",
-      "meta": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/B/run.json"
+      "status": "blocked",
+      "meta": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/B/run.json",
+      "client": "Google Flow in Chrome",
+      "providerObservation": {
+        "state": "failed",
+        "reasonCode": "third_party_content_provider",
+        "observedAt": "2026-11-29T12:35:00Z"
+      }
     },
     {
       "id": "LittleRed-DeathSettle-A",
