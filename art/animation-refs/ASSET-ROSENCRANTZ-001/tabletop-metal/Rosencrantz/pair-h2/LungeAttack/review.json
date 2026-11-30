@@ -1,0 +1,54 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Rosencrantz-H2-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) delivered before unblinding.",
+  "framesPerSecond": 24,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "6ae7da928491111c98689ea52c83ee64f25298d023e37c8fa969911fe49c8e59",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Independent Blind Reviewer",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-26.5 dBFS) and Y (-53.7 dBFS) breach the <= -60.0 dBFS silent-audio hard gate, and both fail the motion/timing rubric. X is preferredConcept over Y because it achieves a legible single-accent right-hand dagger strike, preserved prop ownership, locked pedestal (2.36), and clean closed-loop return/tail hold (f44-f93, tailF72_end_maxUpE 3.07), whereas Y has zero lunge/strike action and fails tail hold (5.12). However, transferStatus is none (candidateCues []) because X has no clean attack sub-window to transfer even as a timing cue: its active window (f4-f44) starts without a start hold, peaks too early (f25/1.042s), breaches the inter-courtier air gap on cross-body wind-up (f13-f18), slashes wide sideways to viewer-left with heavy hand smear (f20) and 1px Guildenstern/pedestal jitter (f14-29) instead of a compact paired forward lunge, and has a rebound twitch at f40."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Independent Adversarial Reviewer",
+      "decision": "retake",
+      "evidence": "Hard-rubric failures in both variants require retake: X violates silent audio (-57.7 mean / -26.5 max dBFS), breaks start hold (startHoldF0_16_maxUpS=9.88), bridges the inter-figure air gap with dagger intrusion at f13-f18, whips only Rosencrantz's arm off-axis left with heavy motion smear (f20, f32) while strobing Guildenstern and rocking the pedestal/boots (maxPedestalVsStart=2.36, maxLowerVsStart=2.70), twitches at f40, and drifts in tail f72-f93 (tailF72_end_maxUpE=3.07, maxBgVsStart=2.08). Y violates silent audio (max -53.7 dBFS), contains zero character articulation/lunge (frozen statues under rigid camera/turntable yaw drift peaking f52, maxLowerVsStart=3.34, maxPedestalVsStart=2.25), breaks start hold (3.94), returns late (tailF72_end_maxUpE=5.12), and rebounds in the tail (f88 3.12 -> f93 3.41, tailF85_end_maxPedS=2.24). Neither variant delivers clean paired attack choreography (preferredConcept=none) nor any planted, drift-free active sub-window suitable for timing transfer (transferStatus=none)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Primary: Fails silent audio hard gate (max_volume -26.5 dBFS, mean -57.7 dBFS; audible metallic blade/clink foley at 0.5-1.5s and rustle at 3.0-3.9s). Rosencrantz performs a crisp single-beat right-hand dagger strike and returns cleanly to exact Start with a steady tail hold (f44-f93, tailF72_end_maxUpE 3.07 <= 3.2), locked pedestal metric (maxPedestalVsStart 2.36 <= 2.5), 4 planted boots (maxLowerVsStart 2.70), and rigid props kept in original hands (dagger in Rosencrantz right hand, sealed dispatch in Guildenstern left hand). However, motion fails multiple rubric gates: zero start hold (moves immediately by f4, startHoldF0_16_maxUpS 9.88) and peaks ~10 frames too early at f25 (1.042s, mad 11.41) vs ~1.45s (f35); during the cross-body wind-up (f13-f18, visible in X-dense.jpg f16), the horizontal dagger blade visibly crosses the narrow air gap right onto Guildenstern's right arm/hip edge; the strike then whips wide sideways out to viewer-left (~10 o'clock, X-dense.jpg f24) with heavy hand/dagger motion smear at f20 (X-frames.jpg panel 2, step_up 9.54) rather than a compact paired forward lunge; Guildenstern has no intentional paired reaction and instead exhibits erratic 1px single/two-frame jitter (f14-15, f19, f21-22, f24-25, f29) with minor 1px boot/pedestal micro-shifts at peak and a brief settle twitch at f40 (up_S 3.71, step_up 3.57). | Adversarial: Fails hard audio rubric (mean -57.7 dBFS, max -26.5 dBFS; loud metallic clinks/scrapes during action and tail clicks at 3.00-3.75s). Severe early start-hold break (startHoldF0_16_maxUpS=9.88; motion starts by f4 up_S=3.26, arm already lifting at f8 in X-dense p2, full cross-body windup by f13-f16). During windup f13-f18 (X-dense p3=f16), Rosencrantz leans right (+5 to +7 px) and brings the dagger horizontally across his torso, breaching the air gap (13-14 bridged rows at y=231-245) so the blade intrudes into Guildenstern's silhouette. At f20-f28 (X-frames p2=f20, X-dense p4=f24, maxUpperVsStart=11.41 at f25), Rosencrantz executes a solo sideways arm-whip out to viewer's left (~135 px off-axis rather than a forward paired lunge) with severe motion smear/ghosting on the arm/dagger at f20 and return f32 (X-frames p3). Guildenstern has no purposeful paired attack (dispatch stays idle) yet suffers violent 1-2 px frame-to-frame torso strobing/jitter across f14-f40 and a post-return twitch at f40 (up_S=3.71, step_up=3.57 after settling at f37-f38). Peak recoil rocks the pedestal (~1.1 px peak-to-peak, maxPedestalVsStart=2.36) and shifts/lifts boots (Rosencrantz boots ~1.5 px peak-to-peak, Guildenstern boots -0.89 px vertical lift at f25, maxLowerVsStart=2.70). Tail f72-f93 drifts darker globally (tailF72_end_maxUpE=3.07, tailF85_end_maxPedS=2.17, tailF85_end_maxLoS=2.20, maxBgVsStart=2.08).",
+    "Y": "Primary: Fails silent audio hard gate (max_volume -53.7 dBFS, mean -67.0 dBFS; continuous low room noise). Performs no lunge or dagger attack whatsoever across all 94 frames (Y-frames.jpg, Y-dense.jpg, Y.mp4): Rosencrantz never raises his arm or moves the dagger off his side, and Guildenstern makes no attack/reaction pose. The smooth full-clip excursion (maxUpperVsStart 7.41 at f52/2.167s, maxLowerVsStart 3.34, all sampled step_up <= 0.80) is solely a slow, continuous, symmetrical ~2-3px in-place torso/shading micro-sway across both statues equally while outer silhouettes stay nearly frozen. Fails start hold (continuous drift from f4, startHoldF0_16_maxUpS 3.94), peaks far too late (f52/2.167s vs ~1.45s/f35), and fails tail hold (tailF72_end_maxUpE 5.12 > 3.2, still 3.41 at f93). Pedestal metric (maxPedestalVsStart 2.25 <= 2.5), 4 boots, air gap, and props stay intact only because neither courtier executes any action. | Adversarial: Fails hard audio rubric (max -53.7 dBFS > -60.0 dBFS continuous noise floor; mean -67.0 dBFS). Completely frozen figures with zero lunge or attack choreography across all 94 frames (Y-frames and Y-dense show static statues; dagger arm stays fixed at x=475 on every frame, both props and limbs unarticulated). The entire slow excursion peaking at f52 (maxUpperVsStart=7.41) is a rigid whole-miniature/camera yaw drift around the vertical axis (left-side dagger/boot shifting +1..+3 dx, +1 dy; right-side dispatch/boot shifting 0..+2 dx, -1..-2 dy), causing simultaneous lower-body/foot drift (maxLowerVsStart=3.34) and pedestal shift (maxPedestalVsStart=2.25). Breaks start hold immediately (startHoldF0_16_maxUpS=3.94), returns very late (tailF72_end_maxUpE=5.12; still 3.81 at f80), and exhibits a tail rebound plus global darkening from f88 (up_S=3.12) back up to f93 (up_S=3.41, tailF85_end_maxPedS=2.24, tailF85_end_maxLoS=2.22, maxBgVsStart=2.01)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Primary proposed preferred=X/transfer=none; Adversarial proposed preferred=none/transfer=none. Unblinded aliases={'X': 'A', 'Y': 'B'}."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/LungeAttack/A/ref.mp4",
+      "sha256": "c168ba8a94f75f20153d35653b0ea4f416a9fa1fac9267ed0f7f6f28c857fd60"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/LungeAttack/B/ref.mp4",
+      "sha256": "30f2073052f02e8d36164b5db633a5f98e2f9db23227197bddf73e83fc53713e"
+    }
+  ],
+  "packet": {
+    "packetId": "6ae7da928491111c98689ea52c83ee64f25298d023e37c8fa969911fe49c8e59"
+  }
+}

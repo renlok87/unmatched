@@ -1,0 +1,54 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Rosencrantz-H2-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) delivered before unblinding.",
+  "framesPerSecond": 24,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "fe24d328a711a1de2c4961179e267bd0d880880ffb6ae2400e6238910ac54185",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Independent Blind Reviewer",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-20.9 dBFS) and Y (-24.9 dBFS) violate the <= -60.0 dBFS silent audio gate, exceed maxPedestalVsStart <= 2.5 (X 5.95, Y 6.45, compounded by late f84-f93 drift), break start hold before f16 (X 10.90, Y 14.84), settle late past f53/2.20s (~f68-f72), deform Guildenstern's sealed dispatch across his left knee, and exhibit late-tail rebound in f84-f93 (X step_up 0.41->1.51; Y 0.89->1.98->1.81). X is clearly the preferredConcept for its grounded paired one-knee kneel silhouette, wide preserved air gap, cleaner start hold, calmer f72-f80 stillness trough, and milder tail drift, qualifying X f12-f76 for timing_cue_only."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Independent Adversarial Reviewer",
+      "decision": "retake",
+      "evidence": "Retake required because both X and Y violate multiple hard rubrics: non-silent audio (X max -20.9 / mean -57.8 dBFS; Y max -24.9 dBFS vs <= -60.0 dBFS limit), early f0-16 start-hold break (X 10.9, Y 14.84), late settlement well past 2.20s/f53 (both active through f68-72+), unplanted/sliding feet (maxLoS X 16.03, Y 15.6), morphed dispatch prop on Guildenstern, and a f76-93 tail camera-orbit/turntable rotation with pedestal drift (maxPedS X 5.95, Y 6.45) and re-accelerating tail motion (step_up rising to 1.51 in X and 1.98/1.81 in Y). preferredConcept is set to X solely because its separated paired one-knee defeat kneels keep both courtiers distinct throughout and reach a brief stillness trough (f72-75), whereas Y's wide-legged squat never stills, pops Rosencrantz's head 11px back up, and merges the two silhouettes in the tail. transferStatus is none (candidateCues empty) because neither clip contains a clean, planted, pedestal-locked sub-window suitable for timing transfer."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Primary: Fails silent audio hard gate (max_volume -20.9 dBFS, mean -57.8 dBFS vs <= -60.0 dBFS) and numeric pedestal gate (maxPedestalVsStart 5.95 vs <= 2.5, crossing 2.5 at f32 as kneeling knees/shadows enter the top surface and rising further from 4.97 at f72 to 5.95 at f92-f93 despite sub-pixel-locked outer pedestal rim and maxBgVsStart 1.34). Start hold breaks early around f12 (up_S 7.07, step_up 3.40; f16 up_S 10.90) as Rosencrantz initiates while Guildenstern lags ~0.6s (still upright around f24 and mid-crouch around f56/2.33s), delaying full paired settle until ~f68-f72 (2.83-3.00s; step_up 3.53 at f52, 2.79 at f56, 2.02 at f60, 1.08 at f68). Strongest defeat silhouette: both courtiers execute grounded, parallel one-knee kneels (right knee to pedestal, left foot planted) preserving a wide, crisp vertical air gap with zero body merging. Rosencrantz's right-hand dagger stays rigid in hand; Guildenstern keeps his prop in his left hand but the flat square sealed dispatch deforms into a wider horizontal rolled-scroll shape across his raised left knee. Achieves a calm stillness trough at f72-f80 (step_up 0.50, 0.41, 0.68), then suffers late-tail rebound/drift in f84-f93 (step_up climbs 0.72 -> 1.02 -> 1.06 -> 1.51; up_S retreats 34.11 -> 33.39) with slight upward/inward torso, dagger, and scroll shift. | Adversarial: Hard-fails audio silence (mean -57.8 dBFS, max -20.9 dBFS > -60.0 dBFS, audible metallic scraping/clinking). Breaks start hold early (startHoldF0_16_maxUpS 10.9; up_S 7.07 at f12/0.50s, 10.9 at f16/0.67s) as Rosencrantz unplants and steps his right boot back/outward to kneel while Guildenstern stays frozen upright until ~f28-32. Excessive stagger causes late settlement past 2.20s/f53 (step_up 3.53 at f52, 2.79 at f56, 2.02 at f60, 1.78 at f64, 1.08 at f68; Guildenstern finishes kneeling only around f68-72/2.83-3.00s). Unplanted feet/knees drive maxLowerVsStart 16.03 (tailF85_end_maxLoS 15.95). After only a brief ~4-frame stillness trough at f72-75 (step_up 0.50 at f72, 0.41 at f76), the tail breaks hold and re-accelerates through f93 (step_up 0.68 f80 -> 1.02 f88 -> 1.51 f93; up_S reverses 34.16 -> 33.39) via a slow clockwise camera-orbit/turntable rotation (feet shift -7px left while heads shift +3..+7px right), pushing maxPedestalVsStart/tailF85_end_maxPedS to 5.95 (pedestal front-bottom wall shift dy=+1). Prop defect: Guildenstern's compact vertical sealed rectangular dispatch morphs/enlarges into a thick horizontal rolled scroll resting across his raised left knee. Positives: paired one-knee defeat kneels read cleanly as courtier defeat and maintain crisp silhouette separation throughout (zero middle-gap overlap through f93).",
+    "Y": "Primary: Fails silent audio hard gate (max_volume -24.9 dBFS, mean -63.3 dBFS vs <= -60.0 dBFS) and numeric pedestal gate (maxPedestalVsStart 6.45 vs <= 2.5, crossing 2.5 at f36 and climbing sharply from 4.86 at f72 to 6.45 at f93 despite locked outer rim and maxBgVsStart 1.30). Breaks start hold earlier and harder than X with both courtiers already sinking by f12 (up_S 8.75, step_up 3.87) and f16 (up_S 14.84, step_up 4.92). Descends synchronously, but settles into awkward wide-kneed double-foot frog-squats (neither knee resting on the pedestal) rather than a grounded defeat settle, and splayed sleeves/elbows and knees pinch the center air gap nearly shut (narrowing to ~1 px in settled frames and touching at dense p12). Still fails to finish settling by f53/2.20s (step_up 2.93 at f52, 2.85 at f56, 1.51-1.76 across f60-f72) and never reaches X's stillness (brief trough only 0.89-0.94 at f76-f80). Suffers a stronger late-tail rebound in f84-f93 (step_up 1.28 -> 1.47 -> 1.98 -> 1.81; up_S retreats 33.24 at f72 -> 32.23 at f93) as Rosencrantz visibly rises/shifts inward and pulls his right-hand dagger back from outside the pedestal rim. Guildenstern's left-hand dispatch likewise stretches/flattens horizontally across his lap/tunic. | Adversarial: Hard-fails audio silence (mean -63.3 dBFS, max -24.9 dBFS > -60.0 dBFS, audible metallic clatter peaks). Severe early start-hold break (startHoldF0_16_maxUpS 14.84; both courtiers flex by f8-12 with up_S 8.75 at f12, 14.84 at f16, step_up 4.92). Choreography drops both figures synchronously into awkward wide-splayed bow-legged two-footed squats with heavily pivoting/sliding soles (maxLowerVsStart/tailF85_end_maxLoS 15.6). Settles late and never achieves true tail stillness: step_up stays 2.93 at f52, 2.85 at f56, 1.51-1.76 across f60-72, never drops below 0.89 (f76), then re-accelerates sharply through f93 (step_up 0.94 f80 -> 1.28 f84 -> 1.47 f88 -> 1.98 f92 -> 1.81 f93; up_S rebounds 33.24 -> 32.23). In f72-93 Rosencrantz's hunched head/plume pops 11px back upward and shifts +10px rightward into Guildenstern alongside a tail camera/turntable rotation (G_feet -6px left, maxPedestalVsStart/tailF85_end_maxPedS 6.45, pedestal wall shift dx=+1 dy=+1), causing the two silhouettes to crowd and merge/overlap across the center gap at f93 (and intermittently at f48-56). Prop defects: Guildenstern's vertical sealed dispatch morphs into a bloated wavy horizontal parchment flap across his lap/left knee; Rosencrantz's dagger shifts/elongates steeply down toward the pedestal rim."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Primary proposed preferred=X/transfer=timing_cue_only; Adversarial proposed preferred=X/transfer=none. Unblinded aliases={'X': 'A', 'Y': 'B'}."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/DeathSettle/A/ref.mp4",
+      "sha256": "158f1fba077be24d46d14dd5eac754b71a390cb92e24e6c5fd3f85213fffabea"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/DeathSettle/B/ref.mp4",
+      "sha256": "dd43585b0f804e863bcdc155b91ecb6f3692f6ea8ef48ddd34d1b26a377a9237"
+    }
+  ],
+  "packet": {
+    "packetId": "fe24d328a711a1de2c4961179e267bd0d880880ffb6ae2400e6238910ac54185"
+  }
+}

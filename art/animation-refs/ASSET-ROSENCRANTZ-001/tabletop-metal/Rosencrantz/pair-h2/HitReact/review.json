@@ -1,0 +1,54 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Rosencrantz-H2-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) delivered before unblinding.",
+  "framesPerSecond": 24,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "8e2c654ee058284572304e6a76d649f312ef5447d28ca06b8df73bfcaff107db",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Independent Blind Reviewer",
+      "decision": "retake",
+      "evidence": "Mandatory retake because both variants fail the <= -60.0 dBFS silent audio gate (X max -0.8 dBFS; Y max -31.5 dBFS) and both break the ~1.10s (f26) Start hold early to peak around 0.96-1.00s (X f24, Y f23) instead of a crisp ~1.35s (f32) flinch. X also fails pedestal lock (3.30 > 2.5), planted boots (lo_S 7.30 with lifted boot), dagger rigidity, and inter-figure air gap (shoulder clip at f16, merged inner arms at f32). Y is the preferredConcept relative to X solely for preserving tabletop grounding (locked pedestal 2.25, 4 planted boots 2.19, rigid dispatch, restrained upper-body scale, clean f40-f93 closed-loop return), though it needs sharper torso/head hit recoil, delayed onset to ~1.10s / peak ~1.35s, visible rigid dagger throughout, unobstructed air gap, and true silence. transferStatus is none (candidateCues empty) because neither variant contains a visually clean, crisp hit-recoil sub-window: X's f8-f44 stagger breaks pedestal/boots/props/gap over 1.50s, while Y's f8-f40 window is a slow 1.33s symmetric arm-raise lacking recoil impulse and exhibiting peak dagger loss and sleeve-bridge contact."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Independent Adversarial Reviewer",
+      "decision": "retake",
+      "evidence": "Both X and Y fail the hard audio silence gate (X max -0.8 dBFS; Y max -31.5 dBFS vs <= -60.0 dBFS), both break start hold well before f16 (X startHoldF0_16_maxUpS 35.58 breaking f10-f11; Y 7.91 breaking f5-f8), both fuse silhouettes across the mandatory center air gap (X at f11-f18 and f25-f36 including clasped hands at f32; Y continuously across f12-f35 including Guildenstern's arm merging into Rosencrantz's shoulder at f20), both corrupt/lose Rosencrantz's dagger (X warps into curved upward blade f20-f24 then clips away at f32; Y vanishes completely f16-f28), both show post-return micro-rebounds (X f40-f41; Y f41-f43) and gradual late tail luminance drift (tailF72_end_maxUpE 3.02 on both), and X additionally lifts Rosencrantz's inner boot off the pedestal (~7.5 px, maxLowerVsStart 7.3) and emits background debris (f39-f68). Neither has clean paired HitReact recoil choreography (X is an off-balance outward split with frozen peak; Y has frozen torsos/heads with stiff arm fidgeting), and neither contains a clean, planted recoil timing sub-window worthy of transfer, requiring full retake with preferredConcept=none and transferStatus=none."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Primary: Fails silent audio hard gate severely (max_volume -0.8 dBFS, mean -27.2 dBFS). Breaks Start hold far too early after f8 (f12 up_S 19.74, startHoldF0_16_maxUpS 35.58) and peaks at f24 (1.00s, up_S 43.23) rather than ~1.35s (f32), spanning a broad 36-frame stagger (f8-f44) with a f20-f28 plateau before returning by f40-f44 (up_S 3.86 to 3.01) and holding through f93 (tailF72_end_maxUpE 3.02). Violates tabletop grounding and silhouette rules: pedestal unlocks (maxPedestalVsStart 3.30 > 2.5 at f24), lower body shifts heavily (maxLowerVsStart 7.30) with Rosencrantz's inner left boot visibly lifting/tilting off the base as he tips sideways, Rosencrantz's dagger warps/curves upward at peak (X-frames tile 2, X-dense tile 4) and occludes on return (f32), and the air gap collapses when Rosencrantz's left arm clips Guildenstern's right shoulder on onset (X-dense tile 3) and their inner hands/arms merge across the center gap during recovery (X-frames tile 3, X-dense tile 5). Guildenstern's sealed dispatch stays in his left hand. | Adversarial: Multiple hard failures: (1) loud non-silent metallic clanging audio (mean -27.2 dBFS, max -0.8 dBFS, remaining above -40 dBFS through f93, violating <= -60.0 dBFS); (2) severe early start-hold break at f10-f11 (up_S 19.74 at f12, startHoldF0_16_maxUpS 35.58); (3) severe foot lifting/sliding with Rosencrantz's inner left boot lifting ~7.5 px off the pedestal at peak (f20-f24, maxLowerVsStart 7.3, maxPedestalVsStart 3.3 from heavy moving shadows on pedestal top) while both figures lean sharply apart like bowling pins pushed from between them (R_head -75 px, G_head +91 px); (4) silhouette merging/broken air gap both on entry (f11-f18; Rosencrantz's left hand touches Guildenstern's right shoulder at f16) and on return (f25-f36; hands visibly clasp/fuse across the gap at f32); (5) prop corruption—Rosencrantz's straight downward dagger warps into a curved upward saber-like blade at f20-f24 and disappears/clips into his sleeve/cloak at f32; (6) stiff 5-frame frozen plateau mid-tilt (f20-f24), post-return rebound/twitch at f40-f41, hallucinated flying dark/bright debris speck across upper-right background f39-f68 (visible at top-right of X-frames.jpg f62), and gradual tail darkening (bg_S 1.20->1.98, ped_S 1.82->2.32, lo_S 1.64->2.21 by f93).",
+    "Y": "Primary: Fails silent audio hard gate (max_volume -31.5 dBFS > -60.0 dBFS, mean -61.5 dBFS). Breaks Start hold too early by f8 (up_S 3.78, f12 5.91, startHoldF0_16_maxUpS 7.91) and peaks at f23 (0.958s, up_S 12.25), ~0.39s before the ~1.35s (f32) target, via a slow symmetric 32-frame arm-raise (f8-f40, max step_up 3.96-4.30) rather than a crisp short paired hit-recoil flinch; returns cleanly by f40-f44 (up_S 2.91 to 2.86) and holds through f93 (tailF72_end_maxUpE 3.02). Preserves tabletop miniature discipline well: pedestal stays locked (maxPedestalVsStart 2.25 <= 2.5; 1.49-1.72 during action), all 4 boots remain solidly planted (maxLowerVsStart 2.19; 1.55-1.86 during action; tail maxes reflect minor global brightness drift matching bg_S 2.14), and Guildenstern's sealed dispatch stays rigid in his left hand. However, torso and head recoil are minimal, Rosencrantz's right-hand dagger disappears/occludes when his arm lifts at peak (Y-frames tile 2, Y-dense tiles 3-4) before reappearing on recovery (Y-frames tile 3, Y-dense tile 5), and Guildenstern's raised right arm briefly bridges the air gap to touch Rosencrantz's left sleeve (Y-frames tile 2). | Adversarial: Multiple hard failures despite locked pedestal edges (<=0.14 px) and planted boots (<=0.60 px shift, maxLowerVsStart 2.19): (1) non-silent audio (mean -61.5 dBFS, max -31.5 dBFS > -60.0 dBFS hard limit, with recurring audible tap/click/creak transients across f06-f90); (2) early start-hold break starting by f5-f8 (up_S 3.78 at f8, 5.91 at f12, startHoldF0_16_maxUpS 7.91); (3) severe air-gap collapse/silhouette merging across 24 consecutive frames (f12-f35)—at f20 Guildenstern's right arm visibly reaches across and fuses into Rosencrantz's left shoulder/upper arm; (4) severe prop disappearance/morphing—Rosencrantz's right-hand dagger completely vanishes into a rounded hand/stiff rectangular cape flap during f16-f28 before re-materializing thickened at f32; (5) frozen non-HitReact choreography—both heads (<=2.6 px shift) and torsos remain bolt-upright and static (maxUpperVsStart 12.25 at f23), reading as a sluggish stiff arm-fidget/wave with double-peak hesitation (f22-f23 dip at f25, second peak f27), post-return shudder at f41-f43 (peaking f42), and gradual tail darkening (bg_S 1.22->2.14, ped_S 1.52->2.25, lo_S 1.48->2.19, tailF72_end_maxUpE 3.02)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Primary proposed preferred=Y/transfer=none; Adversarial proposed preferred=none/transfer=none. Unblinded aliases={'X': 'B', 'Y': 'A'}."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/HitReact/A/ref.mp4",
+      "sha256": "73f7fdc2c904e964da3e857ead23bc2120fbf031129d8ec112b9174ee0514c44"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/HitReact/B/ref.mp4",
+      "sha256": "41b295c1e14757d7d6d04c6f2ffd697070833905c5bc22014f22a8c0c024ec95"
+    }
+  ],
+  "packet": {
+    "packetId": "8e2c654ee058284572304e6a76d649f312ef5447d28ca06b8df73bfcaff107db"
+  }
+}

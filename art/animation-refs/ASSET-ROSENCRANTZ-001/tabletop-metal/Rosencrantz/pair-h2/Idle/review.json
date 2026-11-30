@@ -1,0 +1,54 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Rosencrantz-H2-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) delivered before unblinding.",
+  "framesPerSecond": 24,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "f635b1a40878469f92ba75816ff1446c46cad2bec7f28507c6bfe170ecf02db5",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Independent Blind Reviewer",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-14.2 dBFS) and Y (-15.8 dBFS) fail the <= -60.0 dBFS silent audio gate by >44 dB. Visually and temporally, X breaks Start hold (8.02 vs f0..f16), leaves Rosencrantz static (max diff 1.43 vs Guildenstern 14.31), and adds a late f52..f76 head turn (tailF72_end_maxUpE 3.23). Y nails Start hold (2.49) and paired onset (f17..f32, verified in Y-frames panels 1-3 and Y-dense f0..f32), making Y the preferred concept and providing a clean timing-cue-only sub-window (Y f0..f32), but Y fails on severe dispatch-into-coat vanishing (f40..f72) and bloated late return (peak f60/2.50s, settle f88/3.67s, tailF72_end_maxUpE 5.86)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Independent Adversarial Reviewer",
+      "decision": "retake",
+      "evidence": "Both X and Y fail hard silence (<= -60.0 dBFS: X max -14.2 / mean -51.9 dBFS; Y max -15.8 / mean -52.8 dBFS) plus critical motion/prop/timing defects, mandating retake. X fails start hold (startHoldF0_16_maxUpS=8.02), freezes Rosencrantz (R_head/body MAD <=1.92), collapses the air gap to 0px (f11-f15, f36-f43; <=2px f9-f45), unfolds the rigid dispatch two-handed, and adds a second head-turn beat into f72 (tailF72_end_maxUpE=3.23). Y has the clearly cleaner paired concept (clean f0-f16 hold 2.49, staggered two-figure glance/reply, intact >=6px air gap, outer-hand-only response, planted boots/pedestal), earning preferredConcept=Y, but fails retake due to Guildenstern's sealed dispatch vanishing completely (f44-f68), Rosencrantz's feathered hat collapsing into a wide brim (f24-f68), and severe late return dragging to f88 (peak f60, tailF72_end_maxUpE=5.86). No sub-window merits timing_cue_only (transferStatus=none): X breaks at f5-f6 with gap merge and frozen partner, while Y's active motion already morphs the plume by f24-f32, breaks -60 dBFS audio by 0.75-1.0s, vanishes the dispatch by f44, and overruns tail return to f88 alongside tail tone/pedestal metric drift (ped_S 2.11-2.21, lo_S 2.16-2.24)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Primary: Fails silent audio hard gate (max_volume -14.2 dBFS, mean_volume -51.9 dBFS; audible paper/cloth/click foley). Fails Start hold immediately (startHoldF0_16_maxUpS 8.02; Guildenstern surges by f8 and reaches peak plateau by f16). Not a paired idle: Rosencrantz stays virtually frozen throughout (left-courtier max diff vs f0 only 1.43) while only Guildenstern animates. Splits into two beats: (1) Guildenstern raises both hands across his chest to read the dispatch (f4..f52, peak f30/1.25s mad 8.21, brief waist/sash overlap around f40 while lowering, though dispatch remains visible), followed by (2) an unwanted late sideways head turn toward Rosencrantz across f52..f76 that breaks exact return by f54 and fails tail hold marginally (tailF72_end_maxUpE 3.23 > 3.2; settles only at f76). Pedestal locked (maxPedestalVsStart 2.21 <= 2.5), 4 boots planted (maxLowerVsStart 2.24), air gap preserved, right-hand dagger rigid, no body merging or prop handoff. | Adversarial: Fails hard audio rubric (mean -51.9 dBFS, max -14.2 dBFS; audible paper-rustling/clicking foley across 0.25-2.25s). Breaks start hold immediately after f4 (startHoldF0_16_maxUpS=8.02; up_S jumps 2.67 at f4 to 5.26 at f8 and 8.02 at f16, peaking 8.21 at f30). Not a paired idle: Rosencrantz stays virtually frozen throughout (R_head max MAD 1.88, R_body max MAD 1.92) while only Guildenstern moves (G_head 19.67, G_body 18.86). Severe silhouette merging: Guildenstern's right elbow swings across the central air gap (7px at f0) into Rosencrantz's left sleeve, collapsing the gap to 0px on 13 frames (f11-f15, f36-f43) and <=2px across 37 frames (f9-f45). Prop violation: Guildenstern brings both hands together (f12-f40) and unfolds/flattens the rigid left-hand sealed dispatch into a two-handed reading sheet. Appends an unrequested second beat after lowering the letter: Guildenstern holds a sideways head turn toward Rosencrantz across f52-f72 (tailF72_end_maxUpE=3.23, only returning around f76). Pedestal rim (x=439..839, 0.00px shift) and boots (<=1.0px shift) stay geometrically planted, but subtle global green/tone drift in the tail (BG RGB delta [-2.03,-0.16,-1.50]) pushes maxBgVsStart=2.07, tailF85_end_maxPedS=2.21, tailF85_end_maxLoS=2.24, and up_E creeping from 2.85 (f76) to 3.01 (f93).",
+    "Y": "Primary: Fails silent audio hard gate (max_volume -15.8 dBFS, mean_volume -52.8 dBFS; audible cloth/paper rustle foley). Passes Start hold cleanly (startHoldF0_16_maxUpS 2.49 across f0..f16) and delivers a genuinely paired duo concept: Rosencrantz smoothly turns his head toward Guildenstern (f17..f30) with Guildenstern responding slightly staggered (f26..f36). However, execution suffers two severe failures after f36: (1) Prop clipping/disappearance—as Guildenstern lifts his left forearm across his torso (f36..f48), the sealed dispatch clips into his sash/coat and completely vanishes across f48..f64 (leaving an empty curled left hand near his chest in Y-frames panels 4-5, Y-dense f48-f64, and Y.mp4 00:02) before re-materializing out of his sash during f72..f80; (2) Severe timing bloat and tail hold failure—both courtiers hold an overlong plateau to f60/2.50s (mad 8.26), Rosencrantz returns f64..f72, and Guildenstern slowly lowers his arm through f68..f88, giving tailF72_end_maxUpE 5.86 (>> 3.2) and only ~5 frames of tail hold. Mild hat-plume silhouette broadening during Rosencrantz's prolonged hold resolves on return. Pedestal locked (maxPedestalVsStart 2.11 <= 2.5), 4 boots planted (maxLowerVsStart 2.16), air gap preserved, right-hand dagger rigid, no body merging or prop handoff. | Adversarial: Fails hard audio rubric (mean -52.8 dBFS, max -15.8 dBFS; audible rustling/scraping foley across 1.0-2.25s and 2.75-3.75s). Clean start hold f0-f16 (startHoldF0_16_maxUpS=2.49), genuine staggered paired concept (Rosencrantz glances f18-f30, Guildenstern replies with outer left hand f28-f40), preserved central air gap (min 6px across all 94 frames, zero merging), and planted pedestal (x=439..839, <=0.07px shift) and boots (<=0.5px shift). However, severe execution and timing failures force retake: (1) Catastrophic prop vanishing — as Guildenstern lifts his left hand to his chest (f44-f68, clearly visible in Y-frames f46/f62 and Y-dense f48/f56/f64), the rigid sealed dispatch completely disappears into his chest, leaving an empty curled hand before magically re-materializing during lowering (f70-f84); (2) Severe hat/feather morphing and facial distortion — Rosencrantz's over-rotated profile turn (f20-f68, R_head max MAD 27.78 at f60) collapses his tall arching plume into a flattened wide-brimmed hat silhouette with warped mid-turn face (Y-frames f32/f46/f62, Y-dense f24-f64); (3) Severe late return blowing the tail hold — bloated plateau f40-f60 peaking at f60 (t=2.50s, mad=8.26), with Guildenstern's arm still actively returning through f86 (tailF72_end_maxUpE=5.86; up_E 5.84 at f72, 5.60 at f76, 4.87 at f80, 4.06 at f84, settling only at f88 with ~5 tail-hold frames); (4) Tail global tone/chroma drift (BG RGB delta [-1.92,-0.10,-1.46]) pushing maxBgVsStart=1.98, tailF85_end_maxPedS=2.11, tailF85_end_maxLoS=2.16, and up_E=3.05 at f93."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Primary proposed preferred=Y/transfer=timing_cue_only; Adversarial proposed preferred=Y/transfer=none. Unblinded aliases={'X': 'B', 'Y': 'A'}."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/Idle/A/ref.mp4",
+      "sha256": "fdcaea35fa94b84b500ae2bbc6f464be98766d5634a4842796e867663991dd12"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/Idle/B/ref.mp4",
+      "sha256": "0fea8038345ad5b104d1e2ac008eb92a138518b4209f32f5345b710d585c1f65"
+    }
+  ],
+  "packet": {
+    "packetId": "f635b1a40878469f92ba75816ff1446c46cad2bec7f28507c6bfe170ecf02db5"
+  }
+}
