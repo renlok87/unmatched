@@ -129,15 +129,18 @@ export class FileCache {
   }
 
   readText(abs: string, maxBytes = 256 * 1024): string | undefined {
-    const key = this.key(abs);
-    if (key === null) return undefined;
+    const baseKey = this.key(abs);
+    if (baseKey === null) return undefined;
+    const totalBytes = this.stat(abs).bytes ?? maxBytes;
+    const effectiveBytes = Math.min(maxBytes, totalBytes);
+    const key = `${baseKey}:${effectiveBytes}`;
     const hit = this.textCache.get(abs);
     if (hit && hit.key === key) return hit.value;
     let value: string | undefined;
     try {
       const fd = fs.openSync(abs, 'r');
       try {
-        const buf = Buffer.alloc(Math.min(maxBytes, this.stat(abs).bytes ?? maxBytes));
+        const buf = Buffer.alloc(effectiveBytes);
         const n = fs.readSync(fd, buf, 0, buf.length, 0);
         value = buf.subarray(0, n).toString('utf8').replace(/^﻿/, '');
       } finally {

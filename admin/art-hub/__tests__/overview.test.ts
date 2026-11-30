@@ -3,7 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ArtHubAggregator, aggregate } from '../aggregate';
-import { parseVoScript, uePatternRe } from '../audio';
+import { audioForCharacter, parseVoScript, uePatternRe } from '../audio';
+import { FileCache } from '../fs-utils';
 import { heroSlug, latestLayerOf, newestDate } from '../overview';
 import type { ArtHubData, AssetPage, LayerView } from '../types';
 import { AUDIO_LONG_NOTE, HERO, addAudioFixtures, addOverviewFixtures, makeFixtureRepo, type FixtureRepo } from './fixture-repo';
@@ -47,10 +48,11 @@ describe('overview helpers', () => {
     expect(heroSlug('ASSET-MEDUSA-001')).toBe('medusa');
   });
 
-  it('counts VO lines per fighter: text rows, wordless rows, cry ranges', () => {
+  it('counts VO lines per fighter: text rows, wordless rows, cry ranges, and numbered fighters', () => {
     const md = [
       '| ARTHUR-ATTACK-01 | For Camelot! | За Камелот! | [firm] |',
       '| ARTHUR-HURT-01 | — | — | [grunts] |',
+      '| WAYWARDSISTER2-SELECT-01 | Stir the pot. | Помешай зелье. | [select] |',
       '| King Arthur | голос | пробы |',
       '| HARPY-ATTACK-01…03 | визг | коротко |',
       '| HARPY-HURT-01..02 | клёкот | 0,2 с |',
@@ -58,8 +60,59 @@ describe('overview helpers', () => {
     ].join('\r\n');
     expect(parseVoScript(md)).toEqual([
       { fighter: 'ARTHUR', lines: 2, wordless: 1 },
+      { fighter: 'WAYWARDSISTER2', lines: 1, wordless: 0 },
       { fighter: 'HARPY', lines: 6, wordless: 6 },
     ]);
+  });
+
+  it('matches multi-word and numbered roster heroes via compact keys and asset IDs', () => {
+    const mockAudio = {
+      registry: {
+        file: { path: '03.csv', root: 'repo', kind: 'text', exists: true, servable: true },
+        units: [
+          { id: 'VO-BRUCELEE-SELECT', category: 'vo', owner: 'Bruce Lee', status: 'in-game' },
+          { id: 'STG-SELECT-MUHAMMADALI', category: 'sting', owner: 'Muhammad Ali', status: 'in-game' },
+          { id: 'VO-WAYWARDSISTER2-ATTACK', category: 'vo', owner: 'Wayward Sister 2', status: 'in-game' },
+          { id: 'VO-LITTLERED-SELECT', category: 'vo', owner: 'Little Red', status: 'in-game' },
+        ],
+      },
+      vo: {
+        script: { path: '04.md', root: 'repo', kind: 'markdown', exists: true, servable: true },
+        log: { path: '07.md', root: 'repo', kind: 'markdown', exists: true, servable: true },
+        fighters: [
+          { fighter: 'BRUCELEE', lines: 42, wordless: 4 },
+          { fighter: 'MUHAMMADALI', lines: 42, wordless: 4 },
+          { fighter: 'WAYWARDSISTER2', lines: 14, wordless: 1 },
+          { fighter: 'LITTLERED', lines: 42, wordless: 4 },
+        ],
+      },
+    } as unknown as ArtHubData['audio'];
+
+    expect(audioForCharacter(mockAudio, 'Lee', ['Bruce Lee', 'ASSET-BRUCE-LEE-001']).vo?.fighter).toBe('BRUCELEE');
+    expect(audioForCharacter(mockAudio, 'Lee', ['Bruce Lee', 'ASSET-BRUCE-LEE-001']).units.map((u) => u.id)).toEqual(['VO-BRUCELEE-SELECT']);
+    expect(audioForCharacter(mockAudio, 'Ali', ['Muhammad Ali', 'ASSET-MUHAMMAD-ALI-001']).vo?.fighter).toBe('MUHAMMADALI');
+    expect(audioForCharacter(mockAudio, 'WaywardSisterTwo', ['WaywardSisterTwo', 'ASSET-WAYWARD-SISTER-2-001']).vo?.fighter).toBe('WAYWARDSISTER2');
+    expect(audioForCharacter(mockAudio, 'LittleJohn', ['LittleJohn', 'ASSET-LITTLE-JOHN-001']).units).toEqual([]);
+  });
+
+  it('does not reuse a truncated FileCache.readText slice when a larger maxBytes is requested', () => {
+    const tmp = makeFixtureRepo();
+    try {
+      const rel = 'docs/game-design/audio/large-test.md';
+      const body = `${'A'.repeat(70_000)}\nTAIL_MARKER`;
+      tmp.write(rel, body);
+      const abs = path.join(tmp.root, ...rel.split('/'));
+      const cache = new FileCache();
+      cache.beginRun();
+      const short = cache.readText(abs, 64 * 1024)!;
+      expect(short.length).toBe(64 * 1024);
+      expect(short).not.toContain('TAIL_MARKER');
+      const full = cache.readText(abs, 4 * 1024 * 1024)!;
+      expect(full).toContain('TAIL_MARKER');
+      expect(full.length).toBe(body.length);
+    } finally {
+      tmp.cleanup();
+    }
   });
 
   it('turns registry UE paths into asset patterns', () => {
@@ -428,11 +481,30 @@ describe('overview sections on the real repo', () => {
     expect(a.spends.entries.length).toBeGreaterThan(0);
     expect(a.spends.spent).toBeGreaterThan(0);
     expect(d.credits.unattributed.some((e) => /^AUC-/.test(e.cue ?? ''))).toBe(false);
-    if (a.ue.found) expect(a.ue.soundWaves).toBeGreaterThan(100);
-    for (const id of ['ASSET-MEDUSA-001', 'ASSET-KING-ARTHUR-001', 'ASSET-MERLIN-001', 'ASSET-HARPY-001']) {
+    if (a.ue.found) {
+      expect(a.ue.soundWaves).toBeGreaterThanOrEqual(1713);
+      expect(a.registry.missingInUe).toEqual([]);
+      expect(a.ue.unregistered).toEqual([]);
+    }
+    expect(a.vo.total).toBeGreaterThanOrEqual(1373);
+    for (const id of [
+      'ASSET-MEDUSA-001', 'ASSET-KING-ARTHUR-001', 'ASSET-MERLIN-001', 'ASSET-HARPY-001',
+      'ASSET-BRUCE-LEE-001', 'ASSET-SHERLOCK-HOLMES-001', 'ASSET-SINBAD-001', 'ASSET-MUHAMMAD-ALI-001',
+      'ASSET-ACHILLES-001', 'ASSET-BEOWULF-001', 'ASSET-LITTLE-RED-001', 'ASSET-ROBIN-HOOD-001',
+      'ASSET-BLOODY-MARY-001', 'ASSET-BLACKBEARD-001', 'ASSET-PANDORA-001', 'ASSET-NIKOLA-TESLA-001',
+      'ASSET-GOLDEN-BAT-001', 'ASSET-DR-JEKYLL-001', 'ASSET-MR-HYDE-001', 'ASSET-WAYWARD-SISTER-2-001',
+    ]) {
       const s = page(d, id).sounds!;
       expect(s.units.length).toBeGreaterThan(5);
       expect(s.vo?.lines).toBeGreaterThan(5);
+    }
+    for (const id of [
+      'ASSET-BRUCE-LEE-001', 'ASSET-SHERLOCK-HOLMES-001', 'ASSET-SINBAD-001', 'ASSET-MUHAMMAD-ALI-001',
+      'ASSET-ACHILLES-001', 'ASSET-BEOWULF-001', 'ASSET-LITTLE-RED-001', 'ASSET-ROBIN-HOOD-001',
+      'ASSET-BLOODY-MARY-001',
+    ]) {
+      const stings = page(d, id).sounds!.units.filter((u) => u.category === 'sting');
+      expect(stings.length).toBeGreaterThanOrEqual(3);
     }
     expect(d.warnings.filter((w) => /audio|AUDIO|звук/.test(w))).toEqual([]);
   });

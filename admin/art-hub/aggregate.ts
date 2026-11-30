@@ -702,8 +702,10 @@ export class ArtHubAggregator {
   }
 }
 
+const SOUND_SCAN_MAX = 50_000;
+
 function findAudio(repoRoot: string, rel: string, out: string[], depth: number) {
-  if (depth > 12 || out.length > 2000) return;
+  if (depth > 12 || out.length >= SOUND_SCAN_MAX) return;
   let entries: fs.Dirent[];
   try {
     entries = fs.readdirSync(path.join(repoRoot, ...rel.split('/')), { withFileTypes: true });
@@ -1888,12 +1890,19 @@ function buildV2M(ctx: Ctx, b: PageBuild, doc: string | undefined, vocab: Vocabu
 
 function buildSounds(ctx: Ctx, b: PageBuild, soundFiles: string[], cueRows: Record<string, string>[], audio: AudioOverview): SoundSection {
   const id = b.page.id.toLowerCase();
+  const idSlug = id.replace(/^asset-/, '').replace(/-\d+$/, '');
+  const idCompact = idSlug.replace(/[^a-z0-9]+/g, '');
+  const shortCompact = b.page.shortName.toLowerCase().replace(/[^a-z0-9]+/g, '');
   const key = (b.charKey ?? b.page.shortName).toLowerCase();
   const prefix = b.page.cuePrefix ? `${b.page.cuePrefix.toLowerCase()}-` : undefined;
+  const matchTokens = new Set([id, key, shortCompact, idCompact].filter((t) => t.length >= 4));
   const files = soundFiles
     .filter((f) => {
       const l = f.toLowerCase();
-      return l.includes(id) || (key.length >= 4 && l.includes(key)) || (prefix !== undefined && path.posix.basename(l).startsWith(prefix));
+      for (const tok of matchTokens) {
+        if (l.includes(tok)) return true;
+      }
+      return prefix !== undefined && path.posix.basename(l).startsWith(prefix);
     })
     .map((f) => makeRef(ctx, f, { role: 'звук', origin: 'scan' }));
   const slotCues = new Set((b.page.clips?.slots ?? []).flatMap((s) => s.cue).filter((c) => /^CUE-/.test(c)));
@@ -1913,7 +1922,7 @@ function buildSounds(ctx: Ctx, b: PageBuild, soundFiles: string[], cueRows: Reco
     cues,
     cueSource: makeRef(ctx, SOURCES.cueTable, { role: 'таблица CUE 07' }),
     searchedRoots: SOUND_SCAN_ROOTS,
-    ...audioForCharacter(audio, b.charKey ?? b.page.shortName),
+    ...audioForCharacter(audio, b.charKey ?? b.page.shortName, [b.page.shortName, b.page.id]),
   };
 }
 

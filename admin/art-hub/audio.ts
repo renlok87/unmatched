@@ -50,9 +50,9 @@ const TABLE_ROLES: Record<string, string> = {
 };
 
 /** Hero line with a text column: `| ARTHUR-ATTACK-01 | EN | RU | [tags] |` (tools/audio/vo_batch.py, any fighter). */
-const VO_LINE_RE = /^\| ([A-Z]+-[A-Z-]+-\d\d) \| ([^|]*?) \| ([^|]*?) \| ([^|]*?) \|$/;
+const VO_LINE_RE = /^\| ([A-Z0-9]+-[A-Z0-9-]+-\d\d) \| ([^|]*?) \| ([^|]*?) \| ([^|]*?) \|$/;
 /** Cry without a text column: `| HARPY-ATTACK-01…03 | что | направление |` (range or single number). */
-const VO_CRY_RE = /^\| ([A-Z]+-[A-Z-]+)-(\d\d)(?:(?:…|\.{2,3})(\d\d))? \| ([^|]*?) \| ([^|]*?) \|$/;
+const VO_CRY_RE = /^\| ([A-Z0-9]+-[A-Z0-9-]+)-(\d\d)(?:(?:…|\.{2,3})(\d\d))? \| ([^|]*?) \| ([^|]*?) \|$/;
 const MIX_RE = /^(.+?)-(host|joiner|client\d*)-mix\.json$/i;
 
 const cut = (s: string | undefined, max: number): string | undefined =>
@@ -247,7 +247,7 @@ export function buildAudio(
   }
 
   // ---- VO
-  const voText = h.cache.readText(abs(h, AUDIO_SOURCES.voScript), 1024 * 1024);
+  const voText = h.cache.readText(abs(h, AUDIO_SOURCES.voScript), 4 * 1024 * 1024);
   const fighters = voText ? parseVoScript(voText) : [];
 
   // ---- production log summary
@@ -343,22 +343,49 @@ export function buildAudio(
 
 /**
  * Registry units and VO lines of one character. `key` is the clip-manifest
- * character (Arthur, Medusa…) or the last word of the short name. A unit
- * belongs to the character by its owner column or by the key as an id token
- * (VO-ARTHUR-ATTACK, DTH-MEDUSA, FX-ARTHUR-BOOST).
+ * character (Arthur, Medusa…) or short name; `aliases` may pass the full short
+ * name or asset id (`ASSET-BRUCE-LEE-001` → `BRUCELEE`, `ASSET-WAYWARD-SISTER-2-001` → `WAYWARDSISTER2`).
+ * A unit belongs to the character by its owner column or by the key as an id token
+ * (VO-ARTHUR-ATTACK, DTH-MEDUSA, FX-ARTHUR-BOOST, STG-SELECT-BRUCELEE).
  */
-export function audioForCharacter(audio: AudioOverview, key: string | undefined): Pick<SoundSection, 'units' | 'registry' | 'vo'> {
-  const keys = new Set(
-    [key, key?.split(/\s+/).pop()]
-      .filter((k): k is string => Boolean(k && k.trim()))
-      .map((k) => k.trim().toUpperCase().replace(/[^A-Z0-9]+/g, '-')),
-  );
+export function audioForCharacter(
+  audio: AudioOverview,
+  key: string | undefined,
+  aliases: (string | undefined)[] = [],
+): Pick<SoundSection, 'units' | 'registry' | 'vo'> {
+  const keys = new Set<string>();
+  const addForms = (raw: string | undefined, allowLastWord: boolean) => {
+    if (!raw || !raw.trim()) return;
+    const stripped = /^ASSET-[A-Z0-9-]+-\d+$/i.test(raw.trim())
+      ? raw.trim().replace(/^ASSET-/i, '').replace(/-\d+$/, '')
+      : raw.trim();
+    const hyph = stripped.toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const compact = stripped.toUpperCase().replace(/[^A-Z0-9]+/g, '');
+    if (hyph) keys.add(hyph);
+    if (compact) keys.add(compact);
+    if (allowLastWord) {
+      const last = stripped.split(/\s+/).pop();
+      if (last && last.length >= 4) {
+        const lh = last.toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const lc = last.toUpperCase().replace(/[^A-Z0-9]+/g, '');
+        if (lh) keys.add(lh);
+        if (lc) keys.add(lc);
+      }
+    }
+  };
+  addForms(key, true);
+  for (const a of aliases) addForms(a, false);
+
   const units: CharacterAudioUnit[] = [];
   if (keys.size) {
     for (const u of audio.registry.units) {
-      const owner = u.owner?.toUpperCase().replace(/[^A-Z0-9]+/g, '-');
-      if (owner && keys.has(owner)) units.push({ ...u, via: 'владелец (owner)' });
-      else if (u.id.split('-').some((t) => keys.has(t))) units.push({ ...u, via: 'ключ в id' });
+      const ownerHyphen = u.owner?.toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const ownerCompact = u.owner?.toUpperCase().replace(/[^A-Z0-9]+/g, '');
+      if ((ownerHyphen && keys.has(ownerHyphen)) || (ownerCompact && keys.has(ownerCompact))) {
+        units.push({ ...u, via: 'владелец (owner)' });
+      } else if (u.id.split('-').some((t) => keys.has(t))) {
+        units.push({ ...u, via: 'ключ в id' });
+      }
     }
   }
   const f = audio.vo.fighters.find((x) => keys.has(x.fighter));

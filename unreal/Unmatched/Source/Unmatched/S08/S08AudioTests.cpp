@@ -114,12 +114,17 @@ bool FS08AudioBankTest::RunTest(const FString&) {
     }
   };
   for (const TCHAR* Hero : {TEXT("BLACKBEARD"), TEXT("CHUPACABRA"), TEXT("LOKI"), TEXT("PANDORA"),
-                            TEXT("ANNIECHRISTMAS"), TEXT("DRJILLTRENT"), TEXT("NIKOLATESLA"), TEXT("GOLDENBAT")}) {
+                            TEXT("ANNIECHRISTMAS"), TEXT("DRJILLTRENT"), TEXT("NIKOLATESLA"), TEXT("GOLDENBAT"),
+                            TEXT("BRUCELEE"), TEXT("SHERLOCKHOLMES"), TEXT("SINBAD"), TEXT("MUHAMMADALI"),
+                            TEXT("ACHILLES"), TEXT("BEOWULF"), TEXT("LITTLERED"), TEXT("ROBINHOOD"),
+                            TEXT("BLOODYMARY")}) {
     for (const TCHAR* Event : {TEXT("SELECT"), TEXT("WIN"), TEXT("LOSE")}) {
       TestExpansionCue(FString::Printf(TEXT("STG-%s-%s"), Event, Hero));
     }
   }
-  for (const TCHAR* Hero : {TEXT("BLACKBEARD"), TEXT("PANDORA"), TEXT("ANNIECHRISTMAS"), TEXT("DRJILLTRENT")}) {
+  for (const TCHAR* Hero : {TEXT("BLACKBEARD"), TEXT("PANDORA"), TEXT("ANNIECHRISTMAS"), TEXT("DRJILLTRENT"),
+                            TEXT("SHERLOCKHOLMES"), TEXT("SINBAD"), TEXT("ACHILLES"), TEXT("BEOWULF"),
+                            TEXT("LITTLERED"), TEXT("ROBINHOOD")}) {
     TestExpansionCue(FString(TEXT("STG-SIDEKICK-DOWN-")) + Hero);
   }
   TestEqual("Tomoe's ranged attack sound", S08AudioBank::HitType(TEXT("TOMOEGOZEN")), FString(TEXT("ARROW")));
@@ -255,6 +260,14 @@ bool FS08AudioMusicTest::RunTest(const FString&) {
             FString(TEXT("STG-WIN-DRJEKYLL")));
   TestEqual("Yennenga defeat motif", N.Result(ES08MatchOutcome::Lose, TEXT("YENNENGA"), 0, Lines),
             FString(TEXT("STG-LOSE-YENNENGA")));
+  for (const TCHAR* Hero : {TEXT("BRUCELEE"), TEXT("SHERLOCKHOLMES"), TEXT("SINBAD"), TEXT("MUHAMMADALI"),
+                            TEXT("ACHILLES"), TEXT("BEOWULF"), TEXT("LITTLERED"), TEXT("ROBINHOOD"),
+                            TEXT("BLOODYMARY")}) {
+    TestEqual(FString(Hero) + TEXT(" victory motif"), N.Result(ES08MatchOutcome::Win, Hero, 0, Lines),
+              FString(TEXT("STG-WIN-")) + Hero);
+    TestEqual(FString(Hero) + TEXT(" defeat motif"), N.Result(ES08MatchOutcome::Lose, Hero, 0, Lines),
+              FString(TEXT("STG-LOSE-")) + Hero);
+  }
   TestEqual("fallback sting", N.Result(ES08MatchOutcome::Win, TEXT("ROBIN"), 0, Lines), FString(TEXT("STG-WIN")));
   TestEqual("aborted", N.Result(ES08MatchOutcome::Aborted, TEXT("ARTHUR"), 0, Lines), FString(TEXT("STG-ABORTED")));
   FS08MusicDirector Sidekicks;
@@ -438,13 +451,11 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
     TestEqual(FString(Name) + TEXT(" selection voice follows the sting"),
               S08AudioCues::HeroSelectVoiceDelayMs(Key), 2000);
   }
-  for (const TCHAR* Key : {TEXT("BLOODYMARY"), TEXT("ACHILLES"), TEXT("BEOWULF"), TEXT("LITTLERED"), TEXT("ROBINHOOD"),
-                           TEXT("BRUCELEE"), TEXT("MUHAMMADALI"), TEXT("SHERLOCKHOLMES"), TEXT("SINBAD")}) {
-    TestEqual(FString(Key) + TEXT(" selection voice plays without personal sting"),
-              S08AudioCues::HeroSelectVoiceDelayMs(Key), 150);
-  }
   for (const TCHAR* Name : {TEXT("Loki"), TEXT("Chupacabra"), TEXT("Annie Christmas"), TEXT("Dr. Jill Trent"),
-                            TEXT("Blackbeard"), TEXT("Pandora"), TEXT("Nikola Tesla"), TEXT("Golden Bat")}) {
+                            TEXT("Blackbeard"), TEXT("Pandora"), TEXT("Nikola Tesla"), TEXT("Golden Bat"),
+                            TEXT("Bruce Lee"), TEXT("Sherlock Holmes"), TEXT("Sinbad"), TEXT("Muhammad Ali"),
+                            TEXT("Achilles"), TEXT("Beowulf"), TEXT("Little Red"), TEXT("Robin Hood"),
+                            TEXT("Bloody Mary")}) {
     const FString Key = S08AudioBank::CharacterKey(Name);
     TestEqual(FString(Name) + TEXT(" selection voice follows the longer sting"),
               S08AudioCues::HeroSelectVoiceDelayMs(Key), 2260);

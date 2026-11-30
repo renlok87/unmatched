@@ -16,7 +16,12 @@ int32 S08AudioCues::HeroSelectVoiceDelayMs(const FString& Key) {
   const bool bLongSelectionSting = Key == TEXT("LOKI") || Key == TEXT("CHUPACABRA") ||
                                    Key == TEXT("ANNIECHRISTMAS") || Key == TEXT("DRJILLTRENT") ||
                                    Key == TEXT("BLACKBEARD") || Key == TEXT("PANDORA") ||
-                                   Key == TEXT("NIKOLATESLA") || Key == TEXT("GOLDENBAT");
+                                   Key == TEXT("NIKOLATESLA") || Key == TEXT("GOLDENBAT") ||
+                                   Key == TEXT("BRUCELEE") || Key == TEXT("SHERLOCKHOLMES") ||
+                                   Key == TEXT("SINBAD") || Key == TEXT("MUHAMMADALI") ||
+                                   Key == TEXT("ACHILLES") || Key == TEXT("BEOWULF") ||
+                                   Key == TEXT("LITTLERED") || Key == TEXT("ROBINHOOD") ||
+                                   Key == TEXT("BLOODYMARY");
   if (bLongSelectionSting) return 2260;  // These selection stings run for 2160 ms.
   const bool bStandardSelectionSting = Key == TEXT("DRACULA") || Key == TEXT("INVISIBLEMAN") ||
                                        Key == TEXT("WILLIAMSHAKESPEARE") || Key == TEXT("WAYWARDSISTER") ||

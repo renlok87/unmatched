@@ -10,12 +10,12 @@
 | Слой | Статус | Где |
 |---|---|---|
 | Музыка: меню, Marmoreal, Sarpedon (по 2 слоя, петля 32 такта) | в игре | `/Game/Audio/Music/SW_MUS_*_L1/_L2` |
-| Стинги (14) и логотип | в игре; логотип и стинги выбора героя — в банке (экранов нет, §9) | `/Game/Audio/Stings/`, `/Game/Audio/UI/SW_UI_BOOT_LOGO` |
-| Реплики героев: Arthur 42, Merlin 17, Medusa 42; крики гарпий 12 × 3 высоты; 3 голосовых слоя эффектов | в игре, субтитры RU/EN | `/Game/Audio/VO/` |
-| SFX: UI 28, карты 13, поле 5, бой 23, смерть 6, эффекты 16 | в игре | `/Game/Audio/{UI,Cards,Board,Combat,Death,FX}/` |
+| Стинги (123: общие + персональные для 32/32 героев) и логотип | в игре; 32/32 героев имеют `SELECT`/`WIN`/`LOSE`, герои с помощниками — `SIDEKICK-DOWN` | `/Game/Audio/Stings/`, `/Game/Audio/UI/SW_UI_BOOT_LOGO` |
+| Реплики героев: все 32/32 выпущенных героя (по 42 реплики, включая раздельные `DRJEKYLL` 23 + `MRHYDE` 19 и 3×14 `WAYWARDSISTER*`), Merlin 17, крики гарпий 12 × 3 высоты; 3 голосовых слоя эффектов | в игре, субтитры RU/EN (`1 361` строка в `S08VoLinesData.inl`, `1 397` VO SoundWave) | `/Game/Audio/VO/` |
+| SFX: UI 28, карты 13, поле 5, бой 23 + beast/blunt, смерть 6 + template, эффекты 16 + 3 голосовых слоя | в игре | `/Game/Audio/{UI,Cards,Board,Combat,Death,FX}/` |
 | Окружение: Marmoreal (постель + 4 вида точек), Sarpedon (5 постелей + 3 вида точек) | в игре | `/Game/Audio/Amb/` |
-| Код UE: шины и громкости, банк, музыкальный директор, директор VO и субтитры, окружение, все звуковые CUE | влито в `fix/admin-panel`, тесты UE 380/380 (AU-S5) | `unreal/Unmatched/Source/Unmatched/S08/` |
-| Реестр | 162 `in-game`, 13 `in-bank` (ассет есть, экрана или сигнала нет — §9), 3 мотива `done-source`, 6 шаблонов, 3 `none-by-design` | 03 |
+| Код UE: шины и громкости, банк (`898` банков), музыкальный директор, директор VO и субтитры, окружение, все звуковые CUE | влито в `fix/admin-panel`, тесты UE `141/141` (Audio + HeroesV2 + S09 + S10) | `unreal/Unmatched/Source/Unmatched/S08/` |
+| Реестр | `893` единицы (`871` `in-game`, `13` `in-bank`, `3` `done-source`, `3` `template`, `3` `none-by-design`); `1 713` SoundWave в UE (`0` незарегистрированных, `0` отсутствующих) | 03 |
 | Траты SYNTX | 478 → 173,8 токена (≈ 304; план 380–570; из них 36,4 — перекастинг Артура 2026-10-06, §8) | `credits-ledger.json`, 23 записи `AUC-*` |
 
 Прослушивание человеком **не проводилось**: агент не слышит. Все выборы сделаны по объективным метрикам ниже; приёмка
@@ -310,3 +310,9 @@ RMS-окнам 10 мс, если это снимает больше 100 мс. И
 ## 12. Аудиопак Sun’s Origin (2026-11-29)
 
 У Оды Нобунаги и Томоэ Годзэн зарегистрировано по 42 записи Gemini Lyria. У каждой пары из 38 речевых реплик есть субтитры EN/RU. Ещё четыре записи на героя содержат дыхание и реакции без слов. У каждого героя свой лейтмотив в стингах выбора, победы и поражения. У Оды есть отдельный стинг гибели Почётной стражи. [Источники и импорт всех 91 SoundWave](../evidence/2026-11-29-suns-origin/audio/README.md)
+
+## 13. Закрытие ростера 32/32: ElevenLabs VO и 9 музыкальных стинг-наборов (2026-11-30)
+
+- **Озвучка 18 недостающих героев (`756` моно SoundWave 48 кГц, ElevenLabs `eleven_v4`):** Blackbeard, Pandora, Nikola Tesla, Golden Bat, Harry Houdini, The Genie, Sun Wukong, Jekyll & Hyde (раздельные голоса `DRJEKYLL` 23 + `MRHYDE` 19), Yennenga, Bloody Mary, Achilles, Beowulf, Little Red, Robin Hood, Bruce Lee, Muhammad Ali, Sherlock Holmes, Sinbad. `19/19` уникальных голосов, `-19.0 LUFS-I`, `TP <= -3.0 dBTP`, медиана верификации Wav2Vec2 `1.0000`, `756/756` уникальных PCM SHA-256. [Отчёт озвучки](../evidence/2026-11-30-elevenlabs-vo/README.md)
+- **Музыкальные стинги 9 героев (`33` стерео SoundWave 48 кГц, Google Flow Music):** 9 индивидуальных инструментальных сессий (`Bruce Lee`, `Sherlock Holmes`, `Sinbad`, `Muhammad Ali`, `Achilles`, `Beowulf`, `Little Red`, `Robin Hood`, `Bloody Mary`, `40` кредитов Flow Music), нарезаны и сведены в `27` стингов (`SELECT` 2,16 с / `WIN` 2,85 с / `LOSE` 2,45 с) и `6` стингов `SIDEKICK-DOWN` (1,65 с), `-18.0 LUFS-I`, `TP <= -3.0 dBTP`, запас разборчивости VO `+5 дБ`, `HeroSelectVoiceDelayMs = 2260 мс`. [Отчёт стингов](../evidence/2026-11-30-roster-stings/README.md)
+- **Арт-хаб:** синхронизированы `03-sound-registry.csv` (`893` единицы, `0` отсутствующих в UE, `0` незарегистрированных из `1 713` SoundWave), `04-vo-script.md` (`1 361` реплика + `12` криков гарпии = `1 373` строк по `37` бойцам), `hero-links.json` (`golden-bat`) и снимок `docs/art-pipeline/art-hub-snapshot.json`.
