@@ -544,6 +544,8 @@ private:
   int32 AudioOwnTurns = 0;
   int32 AudioOwnHand = -1;
   int32 AudioOppHand = -1;
+  int32 AudioOwnDeck = -1;
+  int32 AudioOppDeck = -1;
   int64 AudioLastInputMs = 0;
   int64 AudioHandLimitMs = MIN_int64 / 2;
   int64 SubtitleUntilMs = 0;

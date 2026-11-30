@@ -118,6 +118,12 @@ bool S09CombatEffectLog::IsLineOutcome(const FString& Outcome) {
   return Outcome == TEXT("APPLIED") || Outcome == TEXT("CHOICE") || Outcome == TEXT("MANUAL");
 }
 
+bool S09CombatEffectLog::IsValueChangeKind(const FString& Kind) {
+  return Kind == TEXT("SET_VALUE") || Kind == TEXT("MODIFY_VALUE") || Kind == TEXT("MODIFY_ATTACK") ||
+         Kind == TEXT("MODIFY_DEFENSE") || Kind == TEXT("VALUE_PER_COUNT") || Kind == TEXT("DISCARD_FOR_VALUE") ||
+         Kind == TEXT("SET_OPPONENT_CARD_VALUE") || Kind == TEXT("FIX_TURN_CARD_VALUE");
+}
+
 TArray<FS09CombatEffectLine> S09CombatEffectLog::Lines(const FS09LastCombat& Log) {
   TArray<FS09CombatEffectLine> Out;
   TMap<int32, int32> LineOfEntry;  // log `i` -> index in Out
@@ -127,6 +133,7 @@ TArray<FS09CombatEffectLine> S09CombatEffectLog::Lines(const FS09LastCombat& Log
     if (Entry.Parent >= 0) {
       if (const int32* ParentLine = LineOfEntry.Find(Entry.Parent)) {
         Out[*ParentLine].Text += FString::Printf(TEXT(" -> %s"), *EntryText(Entry));
+        if (IsValueChangeKind(Entry.Kind)) Out[*ParentLine].Kind = Entry.Kind;
         LineOfEntry.Add(Entry.I, *ParentLine);
         continue;
       }
@@ -135,6 +142,7 @@ TArray<FS09CombatEffectLine> S09CombatEffectLog::Lines(const FS09LastCombat& Log
     Line.EntryIndex = Entry.I;
     Line.bAttackerSide = Entry.Side != TEXT("DEFENDER");
     Line.CardName = Entry.CardName;
+    Line.Kind = Entry.Kind;
     Line.Text = EntryText(Entry);
     Line.bPrintedText = !Entry.Text.IsEmpty();
     Line.Outcome = Entry.Outcome;

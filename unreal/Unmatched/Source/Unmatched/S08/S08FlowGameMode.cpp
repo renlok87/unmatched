@@ -1401,6 +1401,7 @@ void AS08FlowGameMode::StartCombatStage(const FS08Snapshot& Closing, const FS08S
       if (Bonus <= 0) return;
       FS09CombatEffectLine& Line = In.Effects.AddDefaulted_GetRef();
       Line.bAttackerSide = bAttacker;
+      Line.Kind = TEXT("MODIFY_VALUE");
       Line.Outcome = TEXT("APPLIED");
       Line.CardName = UmCardMedia::PreferredLang() == TEXT("en") ? TEXT("Master Strategist") : TEXT("Великий стратег");
       Line.Text = FString::Printf(TEXT("%s +%d"), *Line.CardName, Bonus);
@@ -8196,22 +8197,13 @@ void AS08FlowGameMode::UpdatePlate(bool bActive) {
     UmWorldLayer::FillPlateTexts(Texts, *Fighter, bOwn, bPlateTarget);  // VS-4 HB-46: name, role, side, «ЦЕЛЬ»
     const FString* Resource = Fighter->Effects.FindByPredicate([](const FString& Effect) {
       return Effect.StartsWith(TEXT("RAGE ")) || Effect.StartsWith(TEXT("BASKET ")) ||
+             Effect.StartsWith(TEXT("DOUBLOONS ")) || Effect.StartsWith(TEXT("COILS ")) ||
+             Effect == TEXT("HYPNORAY BLASTER") || Effect == TEXT("ULTRABIOTIC TONIC") ||
+             Effect == TEXT("BIG") || Effect == TEXT("SMALL") ||
              Effect.StartsWith(TEXT("glamour-")) || Effect.StartsWith(TEXT("verse-")) || Effect.StartsWith(TEXT("brew-"));
     });
     const bool bRussianUi = UmCardMedia::PreferredLang() != TEXT("en");
-    FString Status = Resource ? *Resource : Stance;
-    if (Status.RemoveFromStart(TEXT("verse-"))) {
-      Status = FString::Printf(TEXT("%s %s/10"), bRussianUi ? TEXT("Строка") : TEXT("Line"), *Status);
-    } else if (Status.RemoveFromStart(TEXT("brew-"))) {
-      if (bRussianUi) {
-        Status.ReplaceInline(TEXT("bat"), TEXT("мышь"));
-        Status.ReplaceInline(TEXT("lizard"), TEXT("ящерица"));
-        Status.ReplaceInline(TEXT("snake"), TEXT("змея"));
-      }
-      Status = (bRussianUi ? TEXT("Котёл ") : TEXT("Brew ")) + (Status.IsEmpty() ? FString(TEXT("—")) : Status.Replace(TEXT(","), TEXT(", ")));
-    } else if (Status.RemoveFromStart(TEXT("glamour-"))) {
-      Status = (bRussianUi ? TEXT("Гламур · ") : TEXT("Glamour · ")) + UmText::GlamourName(Status, bRussianUi);
-    }
+    const FString Status = UmText::HeroStatusText(Resource ? *Resource : Stance, bRussianUi);
     if (!Status.IsEmpty()) Texts.Role = FText::FromString(Texts.Role.ToString() + TEXT(" · ") + Status);
     for (const TSharedPtr<IS08ArtPlateView>& View : ArtHud.PlateViews) View->ApplyTexts(Texts);
     FS08Trace::Write(FString::Printf(

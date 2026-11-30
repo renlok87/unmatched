@@ -499,7 +499,26 @@ FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Kn
   }
   if (Head.Id.StartsWith(TEXT("loki-return:"))) {
     if (OutText && !bRu) *OutText = TEXT("Choose where to return the discarded TRICK.");
-    return bRu ? TEXT("Локи · Возврат TRICK") : TEXT("Loki · Recover TRICK");
+    return bRu ? TEXT("Локи · Возврат трюка") : TEXT("Loki · Recover TRICK");
+  }
+  if (Head.Id.StartsWith(TEXT("jekyll-form:"))) {
+    if (OutText) *OutText = bRu ? TEXT("Выберите форму") : TEXT("Choose your form");
+    return bRu ? TEXT("Джекил и Хайд") : TEXT("Jekyll & Hyde");
+  }
+  if (Head.Id.StartsWith(TEXT("blackbeard-action:"))) {
+    return bRu ? TEXT("Чёрная Борода") : TEXT("Blackbeard");
+  }
+  if (Head.Id.StartsWith(TEXT("pandora:"))) {
+    return bRu ? TEXT("Ящик Пандоры") : TEXT("Pandora's Box");
+  }
+  if (Head.Id.StartsWith(TEXT("sisters-spell:"))) {
+    return bRu ? TEXT("Вещие сёстры") : TEXT("The Wayward Sisters");
+  }
+  if (Head.Id.StartsWith(TEXT("yennenga-damage:"))) {
+    return bRu ? TEXT("Йенненга") : TEXT("Yennenga");
+  }
+  if (Head.Id.StartsWith(TEXT("tesla-overflow:"))) {
+    return bRu ? TEXT("Никола Тесла") : TEXT("Nikola Tesla");
   }
   if (Head.Id.StartsWith(TEXT("ability-chupacabra-draw-"))) {
     if (OutText) *OutText = bRu ? TEXT("Взять карту после атаки?") : TEXT("Draw a card after attacking?");
@@ -560,6 +579,10 @@ FString ChoiceLabel(const FS08PendingEffect& Effect, const FS08PendingOption& Op
   if (bRu && Effect.Id.StartsWith(TEXT("ability-chupacabra-draw-"))) {
     if (Option.Index == 0) return TEXT("Не брать карту");
     if (Option.Index == 1) return TEXT("Взять 1 карту");
+  }
+  if (bRu && Effect.Id.StartsWith(TEXT("jekyll-form:"))) {
+    if (Option.Label.Equals(TEXT("Dr. Jekyll"), ESearchCase::IgnoreCase)) return TEXT("Доктор Джекил");
+    if (Option.Label.Equals(TEXT("Mr. Hyde"), ESearchCase::IgnoreCase)) return TEXT("Мистер Хайд");
   }
   if (!bRu && IsHamletQuestion(Effect)) {
     if (Option.Index == 0) return TEXT("To be");

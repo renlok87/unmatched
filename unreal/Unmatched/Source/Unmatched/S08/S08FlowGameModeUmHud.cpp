@@ -2355,6 +2355,7 @@ bool AS08FlowGameMode::UmPendingEscape() {
       CommandUi.PendingOptionIndex = -1;
     }
     FS08Trace::Write(FString::Printf(TEXT("HUD-PENDING back id=%s"), *CommandUi.PendingChoice.Id));
+    PlayScreenSound(FName(TEXT("UI-BTN-BACK")));
     RefreshHud();
     return true;
   }
@@ -2662,7 +2663,10 @@ void AS08FlowGameMode::TickUmFeed() {
       Spec.Text = UmText::Format(EUmTable::Hud, TEXT("hud.toast.reconnected"), Args);
       Spec.Key = FName(TEXT("hud.toast.reconnected"));
       Spec.HoldSec = 3.0f;
+      UUmToastStack* Stack = R.Feed.GetToasts();
+      const bool bFreshToast = !Stack || !Stack->Has(Spec.Key);
       R.Feed.PushToast(Spec, Now);
+      if (bFreshToast) PlayScreenSound(FName(TEXT("UI-TOAST")));
     }
     FS08Trace::Write(FString::Printf(TEXT("TOAST hud=hud.toast.reconnected missed=%d seqBefore=%d seq=%d shown=%d"), Missed,
                                      R.ReconnectSeq, Hud.SequenceNumber, bDue ? 1 : 0));
@@ -2956,7 +2960,11 @@ void AS08FlowGameMode::UmHudToastReason(const FS09Reason& Reason, float Seconds)
   Spec.HoldSec = Seconds;
   Spec.Key = Reason.Key;
   UmHud->KeyedToastEn = Reason.Text();
+  UUmToastStack* Stack = UmHud->Feed.GetToasts();
+  const bool bFreshToast = !Stack || !Stack->Has(Spec.Key);
   UmHud->Feed.PushToast(Spec, static_cast<double>(NowMs()));
+  // 08-screen-audio-hooks SC-41 / 03-sound-registry: refusal toasts sound UI-REJECT via CUE-004; hints & server notices play UI-TOAST.
+  if (bFreshToast && Spec.Kind != EUmToastKind::Error) PlayScreenSound(FName(TEXT("UI-TOAST")));
 }
 
 FString AS08FlowGameMode::UmHudSlateToast(const FString& Shown) const {
@@ -2997,6 +3005,7 @@ bool AS08FlowGameMode::UmHudSyncHandLimit() {
     Spec.Key = Key;
     Spec.bSticky = true;
     UmHud->Feed.PushToast(Spec, Now);
+    PlayScreenSound(FName(TEXT("UI-TOAST")));
   } else if (!HandLimitHint.IsVisible() && T && T->Has(Key)) {
     UmHud->Feed.DismissToast(Key, Now);
   }

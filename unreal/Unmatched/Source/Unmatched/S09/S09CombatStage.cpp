@@ -151,13 +151,15 @@ FString FS09CombatStage::Prefix(const TCHAR* Stage, int64 TMs) const {
   return FString::Printf(TEXT("CUE combat seq=%d stage=%s t=%lld"), Input.Seq, Stage, static_cast<long long>(TMs));
 }
 
-void FS09CombatStage::Release(ES09CombatEvent Type, int64 AtMs, TArray<FS09CombatStageEvent>& OutEvents) {
+void FS09CombatStage::Release(ES09CombatEvent Type, int64 AtMs, TArray<FS09CombatStageEvent>& OutEvents,
+                              int32 EffectIndex) {
   if (Type == ES09CombatEvent::Hp) Hold.bHpHeld = false;
   if (Type == ES09CombatEvent::Fall) Hold.bAliveHeld = false;
   if (Type == ES09CombatEvent::End) Hold.Reset();
   FS09CombatStageEvent Event;
   Event.Type = Type;
   Event.AtMs = AtMs;
+  Event.EffectIndex = EffectIndex;
   OutEvents.Add(Event);
 }
 
@@ -249,7 +251,7 @@ void FS09CombatStage::Tick(int64 NowMs, FS08CueDispatcher& Cues, TArray<FString>
         Phase = ES09CombatStagePhase::Effects;
         OutLines.Add(Prefix(TEXT("effect"), T) + FString::Printf(TEXT(" i=%d ms=%d skipped=%d"), B.Index + 1,
                                                                  EffectMs[B.Index], EffectSkipped[B.Index] ? 1 : 0));
-        Release(ES09CombatEvent::Effect, T, OutEvents);
+        Release(ES09CombatEvent::Effect, T, OutEvents, B.Index);
         break;
       case EBoundary::Slam: {
         Phase = ES09CombatStagePhase::Slam;

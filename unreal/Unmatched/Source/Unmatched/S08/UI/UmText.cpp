@@ -72,6 +72,54 @@ FString GlamourName(const FString& Id, bool bRu) {
   return Id;
 }
 
+FString HeroStatusText(const FString& Raw, bool bRu) {
+  FString Status = Raw;
+  if (Status.RemoveFromStart(TEXT("verse-"))) {
+    return FString::Printf(TEXT("%s %s/10"), bRu ? TEXT("Строка") : TEXT("Line"), *Status);
+  }
+  if (Status.RemoveFromStart(TEXT("brew-"))) {
+    if (bRu) {
+      Status.ReplaceInline(TEXT("bat"), TEXT("мышь"));
+      Status.ReplaceInline(TEXT("lizard"), TEXT("ящерица"));
+      Status.ReplaceInline(TEXT("snake"), TEXT("змея"));
+    }
+    return (bRu ? TEXT("Котёл ") : TEXT("Brew ")) +
+           (Status.IsEmpty() ? FString(TEXT("—")) : Status.Replace(TEXT(","), TEXT(", ")));
+  }
+  if (Status.RemoveFromStart(TEXT("glamour-"))) {
+    return (bRu ? TEXT("Гламур · ") : TEXT("Glamour · ")) + GlamourName(Status, bRu);
+  }
+  if (Status.RemoveFromStart(TEXT("RAGE "))) {
+    return (bRu ? TEXT("Ярость ") : TEXT("Rage ")) + Status;
+  }
+  if (Status.RemoveFromStart(TEXT("DOUBLOONS "))) {
+    return (bRu ? TEXT("Дублоны ") : TEXT("Doubloons ")) + Status;
+  }
+  if (Status.RemoveFromStart(TEXT("COILS "))) {
+    return (bRu ? TEXT("Катушки ") : TEXT("Coils ")) + Status;
+  }
+  if (Status.RemoveFromStart(TEXT("BASKET "))) {
+    const FString Sym = Status.TrimStartAndEnd().ToUpper();
+    FString Label = Status;
+    if (Sym == TEXT("WILD")) Label = bRu ? TEXT("универсал") : TEXT("Wild");
+    else if (Sym == TEXT("PELT")) Label = bRu ? TEXT("шкура") : TEXT("Pelt");
+    else if (Sym == TEXT("WOLFSBANE")) Label = bRu ? TEXT("волчий корень") : TEXT("Wolfsbane");
+    else if (Sym == TEXT("KNIFE")) Label = bRu ? TEXT("нож") : TEXT("Knife");
+    return (bRu ? TEXT("Корзина: ") : TEXT("Basket: ")) + Label;
+  }
+  if (Status.Equals(TEXT("HYPNORAY BLASTER"), ESearchCase::IgnoreCase)) {
+    return bRu ? TEXT("Гипнолучевой бластер") : TEXT("Hypnoray Blaster");
+  }
+  if (Status.Equals(TEXT("ULTRABIOTIC TONIC"), ESearchCase::IgnoreCase)) {
+    return bRu ? TEXT("Ультрабиотический тоник") : TEXT("Ultrabiotic Tonic");
+  }
+  if (Status.Equals(TEXT("BIG"), ESearchCase::IgnoreCase)) return bRu ? TEXT("Большая") : TEXT("Big");
+  if (Status.Equals(TEXT("SMALL"), ESearchCase::IgnoreCase)) return bRu ? TEXT("Маленькая") : TEXT("Small");
+  if (Status.Equals(TEXT("FLOAT"), ESearchCase::IgnoreCase)) return bRu ? TEXT("Порхай") : TEXT("Float");
+  if (Status.Equals(TEXT("STING"), ESearchCase::IgnoreCase)) return bRu ? TEXT("Жаль") : TEXT("Sting");
+  return Raw;
+}
+
 FString Pseudo(const FString& Text) {
   // ВР-VS5-SC26-03 in the engine (ВР-VS7-45): "~" is about as wide as an average letter of Roboto, the brackets add the rest
   const int32 K = FMath::Max(1, FMath::CeilToInt(0.3f * Text.Len()));

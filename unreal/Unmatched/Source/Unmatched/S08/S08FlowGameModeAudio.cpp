@@ -598,7 +598,8 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
         StartAmbience(AudioMapKey, Lines);
         StartAudioRecording();
         if (bPlayIntro) {
-          // BRD-SETUP: the figures take their cells, one placement sound each.
+          // CRD-SHUFFLE + BRD-SETUP: opening deck preparation, then the figures take their cells.
+          DelaySound(150, TEXT("CRD-SHUFFLE"), TEXT("SFX"), TEXT("setup"));
           for (const int32 Ms : S08AudioCues::SetupDelays(Fighters.Num())) {
             DelaySound(Ms, TEXT("BRD-SETUP"), TEXT("SFX"), TEXT("setup"));
           }
@@ -617,21 +618,28 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
       AudioLastInputMs = Now;
     }
   }
-  // own hand grows: the draw (CUE-005; the starting hand cascades, at most 2 at once - the concurrency of the row)
+  // own hand grows: the draw (CUE-005; the starting hand cascades, at most 2 at once - the concurrency of the row);
+  // deck grows mid-match: cards shuffled / returned into a deck (CRD-SHUFFLE).
+  bool bDeckShuffled = false;
   if (const FS09PlayerPanel* Own = Hud.ViewerPanel()) {
     if (AudioOwnHand >= 0 && Own->HandCount > AudioOwnHand) {
       const int32 N = FMath::Min(Own->HandCount - AudioOwnHand, 6);
       PlayCueBank(TEXT("CUE-005"), TEXT("hand.own"), Snapshot.SequenceNumber, FString());
       for (int32 I = 1; I < N; ++I) DelaySound(I * 170, TEXT("CRD-DRAW"), TEXT("SFX"), TEXT("draw"));
     }
+    if (bContinuingMatch && AudioOwnDeck >= 0 && Own->DeckCount > AudioOwnDeck) bDeckShuffled = true;
     AudioOwnHand = Own->HandCount;
+    AudioOwnDeck = Own->DeckCount;
   }
   if (const FS09PlayerPanel* Opp = Hud.OpponentPanel()) {
     if (AudioOppHand >= 0 && Opp->HandCount > AudioOppHand) {
       PlayCueBank(TEXT("CUE-005"), TEXT("hand.opp"), Snapshot.SequenceNumber, FString());
     }
+    if (bContinuingMatch && AudioOppDeck >= 0 && Opp->DeckCount > AudioOppDeck) bDeckShuffled = true;
     AudioOppHand = Opp->HandCount;
+    AudioOppDeck = Opp->DeckCount;
   }
+  if (bDeckShuffled && !bBench) PlayBankSfx(TEXT("CRD-SHUFFLE"), TEXT("SFX"), TEXT("shuffle"));
   // Announce new public hero effects and heals. The starting snapshot is announced by the match intro.
   for (const FS08BoardFighter& After : Fighters) {
     const FS08BoardFighter* B =
@@ -769,9 +777,12 @@ void AS08FlowGameMode::AudioOnCombatEvent(const FS09CombatStageEvent& Event) {
       PlayCueBank(TEXT("CUE-010"), TEXT("card.defense"), In.Seq,
                   R.bNoDefense ? TEXT("CMB-NO-DEFENSE") : TEXT("CRD-FLIP"));
       break;
-    case ES09CombatEvent::Effect:
-      PlayBankSfx(TEXT("CMB-EFFECT-LINE"), TEXT("SFX"), TEXT("effect"));
+    case ES09CombatEvent::Effect: {
+      const bool bValueChange = In.Effects.IsValidIndex(Event.EffectIndex) &&
+                                S09CombatEffectLog::IsValueChangeKind(In.Effects[Event.EffectIndex].Kind);
+      PlayBankSfx(bValueChange ? TEXT("CRD-VALUE-CHANGE") : TEXT("CMB-EFFECT-LINE"), TEXT("SFX"), TEXT("effect"));
       break;
+    }
     case ES09CombatEvent::Slam: {
       PlayCueBank(TEXT("CUE-010"), TEXT("slam"), In.Seq, TEXT("CMB-SLAM"));
       if (bAudioBoostFizzle) {  // the attack card was cancelled: its boost goes out without effect
@@ -1065,6 +1076,8 @@ void AS08FlowGameMode::ResetAudioMatch() {
   AudioOwnTurns = 0;
   AudioOwnHand = -1;
   AudioOppHand = -1;
+  AudioOwnDeck = -1;
+  AudioOppDeck = -1;
   AudioLastHp.Reset();
   AudioLowHpDone.Reset();
   bIdleOffered = false;

@@ -770,6 +770,17 @@ bool FUmPendingSourceTest::RunTest(const FString&) {
   TestEqual(TEXT("the text fallback in the owner's discard"), UmHudPending::SourceName(H, {}, Heroes, Known, false), FString(TEXT("Hiss and Slither")));
   H.Text = TEXT("nothing like it");
   TestEqual(TEXT("unknown: ''"), UmHudPending::SourceName(H, {}, Heroes, Known, false), FString());
+  H.Id = TEXT("jekyll-form:f1:1:1");
+  TestEqual(TEXT("jekyll-form title RU"), UmHudPending::SourceName(H, {}, Heroes, {}, true), FString(TEXT("Джекил и Хайд")));
+  FS08PendingOption OptJ;
+  OptJ.Index = 0;
+  OptJ.Label = TEXT("Dr. Jekyll");
+  TestEqual(TEXT("jekyll-form option RU"), UmHudPending::ChoiceLabel(H, OptJ, true), FString(TEXT("Доктор Джекил")));
+  OptJ.Index = 1;
+  OptJ.Label = TEXT("Mr. Hyde");
+  TestEqual(TEXT("hyde option RU"), UmHudPending::ChoiceLabel(H, OptJ, true), FString(TEXT("Мистер Хайд")));
+  H.Id = TEXT("loki-return:c1:7");
+  TestEqual(TEXT("loki-return title RU"), UmHudPending::SourceName(H, {}, Heroes, {}, true), FString(TEXT("Локи · Возврат трюка")));
   TestEqual(TEXT("first sentence"), UmHudPending::FirstSentence(TEXT("Choose any space in Merlin's zone. Deal 2 damage.")),
             FString(TEXT("Choose any space in Merlin's zone.")));
   return true;

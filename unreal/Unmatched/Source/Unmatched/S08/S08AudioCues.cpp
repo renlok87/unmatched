@@ -25,14 +25,17 @@ int32 S08AudioCues::HeroSelectVoiceDelayMs(const FString& Key) {
                                    Key == TEXT("BIGFOOT") || Key == TEXT("ANCIENTLESHEN") ||
                                    Key == TEXT("ANGEL");
   if (bLongSelectionSting) return 2260;  // These selection stings run for 2160 ms.
-  const bool bStandardSelectionSting = Key == TEXT("DRACULA") || Key == TEXT("INVISIBLEMAN") ||
+  const bool bStandardSelectionSting = Key == TEXT("ARTHUR") || Key == TEXT("MEDUSA") ||
+                                       Key == TEXT("ODANOBUNAGA") || Key == TEXT("TOMOEGOZEN") ||
+                                       Key == TEXT("HAMLET") || Key == TEXT("TITANIA") ||
+                                       Key == TEXT("DRACULA") || Key == TEXT("INVISIBLEMAN") ||
                                        Key == TEXT("WILLIAMSHAKESPEARE") || Key == TEXT("WAYWARDSISTER") ||
                                        Key == TEXT("HARRYHOUDINI") || Key == TEXT("THEGENIE") ||
                                        Key == TEXT("SUNWUKONG") || Key == TEXT("DRJEKYLL") ||
                                        Key == TEXT("YENNENGA");
-  if (bStandardSelectionSting) return 2000;  // These selection stings run for 1900 ms.
-  if (!S08AudioBank::Find(TEXT("STG-SELECT-") + Key)) return 150;  // Voiced hero without personal sting yet.
-  return INDEX_NONE;
+  if (bStandardSelectionSting) return 2000;  // These selection stings run for 1500-2000 ms.
+  if (S08AudioBank::Find(TEXT("STG-SELECT-") + Key)) return 2000;  // Any other hero sting uses the standard 2 s gap.
+  return 150;  // Voiced hero without personal sting yet.
 }
 
 bool S08AudioCues::UseMatchupIntro(const FString& GameId) {

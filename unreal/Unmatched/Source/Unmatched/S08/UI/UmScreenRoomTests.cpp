@@ -510,6 +510,10 @@ bool FUmScreensRoomSelectTest::RunTest(const FString& Parameters) {
   R->ApplyModel(M);
   if (UUmSelectTile* B = R->GetBoardTile(1); B && B->OnClick) B->OnClick();
   TestTrue(TEXT("guest board click ignored"), Board.IsEmpty());
+  // ---- the back button from board step plays UI-BTN-BACK
+  SoundBanks.Reset();
+  R->SimulatePress(FName(TEXT("screens.sel.back.hero")));
+  TestTrue(TEXT("back to hero step uses UI-BTN-BACK"), SoundBanks == TArray<FName>{FName(TEXT("UI-BTN-BACK"))});
   // ---- the gate line names the look
   TestTrue(TEXT("gate look=sel"), R->ShotExtra().Contains(TEXT(" look=sel step=hero")));
   return true;

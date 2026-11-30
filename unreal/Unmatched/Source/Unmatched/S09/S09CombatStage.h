@@ -91,6 +91,7 @@ enum class ES09CombatEvent : uint8 { Lunge, HitReact, Minus, Hp, Fall, End, Flip
 struct UNMATCHED_API FS09CombatStageEvent {
   ES09CombatEvent Type = ES09CombatEvent::End;
   int64 AtMs = 0;
+  int32 EffectIndex = -1;  // 0-based index into FS09CombatStageInput::Effects on ES09CombatEvent::Effect
 };
 UNMATCHED_API const TCHAR* S09CombatEventName(ES09CombatEvent Event);
 
@@ -212,5 +213,5 @@ private:
   int64 BoundaryTime(uint8 Kind, int32 Index) const;
   int64 EffectLineStartMs(int32 Index) const;
   FString Prefix(const TCHAR* Stage, int64 TMs) const;
-  void Release(ES09CombatEvent Type, int64 AtMs, TArray<FS09CombatStageEvent>& OutEvents);
+  void Release(ES09CombatEvent Type, int64 AtMs, TArray<FS09CombatStageEvent>& OutEvents, int32 EffectIndex = -1);
 };

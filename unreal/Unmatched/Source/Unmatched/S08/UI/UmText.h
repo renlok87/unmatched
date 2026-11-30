@@ -40,6 +40,8 @@ bool IsPseudo();
 FString Pseudo(const FString& Text);
 
 FString GlamourName(const FString& Id, bool bRu);
+/** Localizes a hero's resource or stance badge for the hover plate (keeps raw trace tokens unchanged). */
+FString HeroStatusText(const FString& Raw, bool bRu);
 /** Tests: switch the pseudo-locale and drop the text caches. */
 void SetPseudoForTest(bool bOn);
 }  // namespace UmText

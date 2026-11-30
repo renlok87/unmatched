@@ -158,7 +158,7 @@ void AS08FlowGameMode::BuildUmFlowScreens() {
       In.OnLobby = [WeakThis]() {
         AS08FlowGameMode* Self = WeakThis.Get();
         if (!Self || !Self->UmFlowScreens.IsValid()) return;
-        Self->PlayScreenSound(FName(TEXT("UI-BTN-CLICK")));
+        Self->PlayScreenSound(FName(TEXT("UI-BTN-BACK")));
         Self->UmFlowScreens->Model.bResume = false;
         Self->UmFlowScreens->bPassDone = true;  // the match stays on the server (no leave)
         FS08Trace::Write(TEXT("BOOT resume declined: lobby, the match stays IN_PROGRESS"));

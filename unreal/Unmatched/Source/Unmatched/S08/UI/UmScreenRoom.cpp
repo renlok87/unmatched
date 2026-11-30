@@ -703,7 +703,7 @@ void UUmScreenRoom::OnPressOutcome(FName Id, const FS09HudPressOutcome& Outcome)
   } else if (S == TEXT("screens.room.start")) {
     if (IsStartEnabled() && Input.OnStart) Input.OnStart();
   } else if (S == TEXT("screens.sel.back.hero")) {
-    Sound(TEXT("UI-BTN-CLICK"));
+    Sound(TEXT("UI-BTN-BACK"));
     bForceHeroStep = true;
     Layout();
   } else if (S.StartsWith(TEXT("screens.room.hero.pick."))) {

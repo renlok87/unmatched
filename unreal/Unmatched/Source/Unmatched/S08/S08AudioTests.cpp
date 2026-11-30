@@ -466,9 +466,10 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
   Trail.bValid = false;
   TestEqual("no trail, no push", S08AudioCues::PushedFighters(Trail, OwnerOf).Num(), 0);
 
-  for (const TCHAR* Name : {TEXT("Dracula"), TEXT("Invisible Man"), TEXT("Shakespeare"),
-                           TEXT("The Wayward Sisters"), TEXT("Harry Houdini"), TEXT("The Genie"),
-                           TEXT("Sun Wukong"), TEXT("Jekyll & Hyde"), TEXT("Yennenga")}) {
+  for (const TCHAR* Name : {TEXT("King Arthur"), TEXT("Medusa"), TEXT("Oda Nobunaga"), TEXT("Tomoe Gozen"),
+                            TEXT("Hamlet"), TEXT("Titania"), TEXT("Dracula"), TEXT("Invisible Man"),
+                            TEXT("Shakespeare"), TEXT("The Wayward Sisters"), TEXT("Harry Houdini"), TEXT("The Genie"),
+                            TEXT("Sun Wukong"), TEXT("Jekyll & Hyde"), TEXT("Yennenga")}) {
     const FString Key = S08AudioBank::CharacterKey(Name);
     TestEqual(FString(Name) + TEXT(" selection voice follows the sting"),
               S08AudioCues::HeroSelectVoiceDelayMs(Key), 2000);

@@ -157,6 +157,15 @@ bool FUmTextKeysTest::RunTest(const FString&) {
   TestEqual(TEXT("missing key is visible"), UmText::Get(EUmTable::Hud, TEXT("hud.no.such.key")).ToString(),
             FString(TEXT("?hud.no.such.key")));
 
+  TestEqual(TEXT("RU rage status"), UmText::HeroStatusText(TEXT("RAGE 2/3"), true), FString(TEXT("Ярость 2/3")));
+  TestEqual(TEXT("EN rage status"), UmText::HeroStatusText(TEXT("RAGE 2/3"), false), FString(TEXT("Rage 2/3")));
+  TestEqual(TEXT("RU doubloons status"), UmText::HeroStatusText(TEXT("DOUBLOONS 3/3"), true), FString(TEXT("Дублоны 3/3")));
+  TestEqual(TEXT("RU coils status"), UmText::HeroStatusText(TEXT("COILS 1/2"), true), FString(TEXT("Катушки 1/2")));
+  TestEqual(TEXT("RU basket pelt"), UmText::HeroStatusText(TEXT("BASKET PELT"), true), FString(TEXT("Корзина: шкура")));
+  TestEqual(TEXT("RU alice big"), UmText::HeroStatusText(TEXT("BIG"), true), FString(TEXT("Большая")));
+  TestEqual(TEXT("RU ali float"), UmText::HeroStatusText(TEXT("FLOAT"), true), FString(TEXT("Порхай")));
+  TestEqual(TEXT("RU jill gadget"), UmText::HeroStatusText(TEXT("HYPNORAY BLASTER"), true), FString(TEXT("Гипнолучевой бластер")));
+
   FTextLocalizationManager::Get().DisableGameLocalizationPreview();
   FTextLocalizationManager::Get().WaitForAsyncTasks();
   FInternationalization::Get().RestoreCultureState(Snapshot);

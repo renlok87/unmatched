@@ -153,6 +153,26 @@ bool FS09CombatEffectLogParseTest::RunTest(const FString&) {
   }
   TestFalse("NO_TARGETS is no line", S09CombatEffectLog::IsLineOutcome(TEXT("NO_TARGETS")));
   TestFalse("FAILED is no line", S09CombatEffectLog::IsLineOutcome(TEXT("FAILED")));
+  TestTrue("SET_VALUE is value-change kind", S09CombatEffectLog::IsValueChangeKind(TEXT("SET_VALUE")));
+  TestTrue("MODIFY_VALUE is value-change kind", S09CombatEffectLog::IsValueChangeKind(TEXT("MODIFY_VALUE")));
+  TestTrue("VALUE_PER_COUNT is value-change kind", S09CombatEffectLog::IsValueChangeKind(TEXT("VALUE_PER_COUNT")));
+  TestFalse("CANCEL_EFFECTS is not value-change kind", S09CombatEffectLog::IsValueChangeKind(TEXT("CANCEL_EFFECTS")));
+  {
+    FS09LastCombat Shift;
+    Shift.Seq = 50;
+    FS09CombatEffectEntry E;
+    E.I = 0;
+    E.Side = TEXT("ATTACKER");
+    E.CardName = TEXT("Momentous Shift");
+    E.Kind = TEXT("SET_VALUE");
+    E.Outcome = TEXT("APPLIED");
+    E.Text = TEXT("The value of this card is 5 instead.");
+    Shift.Entries.Add(E);
+    const TArray<FS09CombatEffectLine> ShiftLines = S09CombatEffectLog::Lines(Shift);
+    TestTrue("Momentous Shift carries SET_VALUE kind on line",
+             ShiftLines.Num() == 1 && ShiftLines[0].Kind == TEXT("SET_VALUE") &&
+                 S09CombatEffectLog::IsValueChangeKind(ShiftLines[0].Kind));
+  }
 
   // Privacy: both seats print the same public lines; the owner-only note never reaches a line.
   const TArray<FS09CombatEffectLine> OppLines = S09CombatEffectLog::Lines(Opponent);
@@ -231,6 +251,12 @@ bool FS09CombatStageEffectLinesTest::RunTest(const FString&) {
     TestEqual("line 2 lit", Stage.HighlightedEffectLine(2300), 1);
     TestEqual("slam at 2820", Stage.GetSlamStartMs(), static_cast<int64>(2820));
     TestEqual("lines stay after the slam", Stage.EffectLinesShown(3000), 2);
+    Stage.Tick(3000, Cues, Lines, Events);
+    TArray<int32> EffectIndices;
+    for (const FS09CombatStageEvent& Ev : Events) {
+      if (Ev.Type == ES09CombatEvent::Effect) EffectIndices.Add(Ev.EffectIndex);
+    }
+    TestTrue("effect events carry 0-based line indices", EffectIndices == TArray<int32>{0, 1});
   }
   // Speed fast: highlight 200, step 400 (holds are not scaled: 400 x 0.5 + 200).
   {

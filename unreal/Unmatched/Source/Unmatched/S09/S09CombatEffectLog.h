@@ -77,6 +77,7 @@ struct UNMATCHED_API FS09CombatEffectLine {
   int32 EntryIndex = -1;   // `i` of the log entry that opened the line
   bool bAttackerSide = true;
   FString CardName;
+  FString Kind;            // EffectType of the entry (e.g. SET_VALUE / MODIFY_VALUE for CRD-VALUE-CHANGE)
   FString Text;            // what the panel prints: the printed sentence (+ "-> option"), or kind and value
   FString Outcome;
   bool bPrintedText = false;  // VS-3 HB-33: Text is the printed sentence (not the kind / value fallback)
@@ -85,6 +86,8 @@ struct UNMATCHED_API FS09CombatEffectLine {
 namespace S09CombatEffectLog {
 /** True for the outcomes that make a line of their own (APPLIED, CHOICE, MANUAL). */
 UNMATCHED_API bool IsLineOutcome(const FString& Outcome);
+/** True for combat effect kinds that change a card's attack/defense value (CRD-VALUE-CHANGE). */
+UNMATCHED_API bool IsValueChangeKind(const FString& Kind);
 /** The effect lines of a combat, in the server's order (see the header comment for the rule). */
 UNMATCHED_API TArray<FS09CombatEffectLine> Lines(const FS09LastCombat& Log);
 /** The COMBAT-LOG trace line. Src: log (the record matched; lines from it), none (no record), other (a record of
