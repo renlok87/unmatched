@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Charlie-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "363447ba837e214fc922767c6368cc3215cf44738279ef978ebce53f827fdb74",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-23.7 dBFS) and Y (-38.5 dBFS) fail silent audio (> -60 dBFS). Neither settles cleanly into end.png by f53 and holds through f95: both overshoot into deep bows peaking at f72 (up_E 9.61 / 9.46) and rebound back toward Start at f92-f93 (f93 up_E 6.47 / 6.29)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-23.7 dBFS) and Y (-38.5 dBFS) fail silent audio (> -60 dBFS). Both also overshoot end.png severely (tailF72_end_maxUpE 9.61 / 9.46) and rebound back toward Start at the tail (f93 up_E 6.47 / 6.29)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 cleanly (startHoldF0_16_maxUpS 2.12), passes near end.png at f28-f32 (up_E 3.81-4.50), overshoots into a deep forward waist bow across f44-f76 peaking at f72 (up_S 11.39, up_E 9.61, tailF72_end_maxUpE 9.61), briefly touches f88 (up_E 3.05), and rebounds back up at f92-f93 (f93 up_E 6.47). Loud audio (-23.7 dBFS).",
+    "Y": "Holds f0-f16 (startHoldF0_16_maxUpS 2.29), shifts lower body across f24-f72 (maxLowerVsStart 5.39 at f44) and overshoots End into a deep bow peaking at f72 (up_S 11.18, up_E 9.46, tailF72_end_maxUpE 9.46), briefly touches f88 (up_E 3.12), and rebounds back up at f92-f93 (f93 up_E 6.29, tailF85_end_maxLoS 3.96). Non-silent audio (-38.5 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Charlie_DeathSettle remains authority. Both variants fail silent audio (-23.7 / -38.5 dBFS), overshoot end.png into deep bows peaking at f72 (up_E 9.61 / 9.46), only touch near End at f88 (3.05 / 3.12), and rebound back toward Start at f92-f93 (f93 up_E 6.47 / 6.29)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/A/ref.mp4",
+      "sha256": "149d1b31997e8622ee715b3d548a85ede8028b851feb9e64c1880ef02540215d"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/DeathSettle/B/ref.mp4",
+      "sha256": "7bd75c52351b82d39064b605070d0934eb29631c327c86c9cbc542c7ee05fb53"
+    }
+  ],
+  "packet": {
+    "packetId": "363447ba837e214fc922767c6368cc3215cf44738279ef978ebce53f827fdb74",
+    "clipId": "Charlie-DeathSettle",
+    "variantMapSha256": "35c6fe98573533ffcac9eeb7c4214f597b8b58de2fc4da83bcb8d51da014f166",
+    "payloadSha256": {
+      "brief.md": "9df3d0984c59679dead78ec14213291accdb1485e07acd2a27519ebb9c8b52d3",
+      "end.png": "1881a261813d27c457c087b6d50a86d08eba2d0065f10ccc25748d3ad2961286",
+      "figure.png": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377",
+      "metrics.json": "877f4077a2f8e4ec3176b4fa5624dccf03e91b1801370df67df0eb296b94a36b",
+      "profile.png": "35e2f9efb14b519d64a9e12ec7d7449dec28b9894dbb2a11991c67a1046d486c",
+      "X-dense.jpg": "0a66a11da5dd68ea4c9b9a9664887893c571ddc65a1bf246edd1b740fa3fdede",
+      "X-frames.jpg": "c3accb713775cbff2fc71741815ba799b0d63d90e46233e86a06d09b3bbd84ed",
+      "X.mp4": "6aa92a9b3ccf027b2bab3478e59e3f914e4d28273a62164c1a4ab80cbf5d8b82",
+      "Y-dense.jpg": "aac7127b8b175c5b1e88dd9b77e51907eafd0557ecb63cdde73d1bec8176bc6e",
+      "Y-frames.jpg": "992b8f8e6c98ebdf0c8cc38ef7ea3a82a05e9741eb98ca73963b97fa24855ece",
+      "Y.mp4": "ea378d0b4dcb7c24483ab7ef88b70243f3758671253fce4c7cd8e9289fb9f76f"
+    }
+  }
+}
