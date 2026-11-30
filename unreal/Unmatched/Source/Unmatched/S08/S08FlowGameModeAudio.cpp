@@ -130,7 +130,7 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
        TEXT("DAISY")},
       {TEXT("Queen Anne's Revenge"), TEXT("BLACKBEARD"), TEXT("CARD-REVENGE"), TEXT(""), true},
       {TEXT("Scourge of the Seven Seas"), TEXT("BLACKBEARD"), TEXT("CARD-RANSOM"), TEXT(""), true},
-      {TEXT("Parley"), TEXT("BLACKBEARD"), TEXT("CARD-RANSOM"), TEXT(""), true},
+      {TEXT("Parley"), TEXT("BLACKBEARD"), TEXT("CARD-RANSOM"), TEXT(""), true, TEXT("PIRATECREWMAN")},
       {TEXT("Hera's Curiosity"), TEXT("PANDORA"), TEXT("CARD-CURIOSITY"), TEXT(""), true},
       {TEXT("Zeus's Mischief"), TEXT("PANDORA"), TEXT("CARD-TROUBLE"), TEXT(""), true},
       {TEXT("Feint"), TEXT(""), TEXT(""), TEXT("CRD-CANCEL")},
@@ -345,6 +345,7 @@ void AS08FlowGameMode::TickAudioRuntime() {
 
 void AS08FlowGameMode::OfferVoLine(const FString& Event, const FString& SpeakerKey, bool bAnswer, int32 HarpyIndex) {
   if (SpeakerKey.IsEmpty() || bBench) return;
+  if (!S08AudioCues::HasVoBankAsset(SpeakerKey, Event, HarpyIndex)) return;
   FS08VoOffer Offer;
   Offer.Event = Event;
   Offer.Speaker = SpeakerKey;
@@ -352,19 +353,25 @@ void AS08FlowGameMode::OfferVoLine(const FString& Event, const FString& SpeakerK
   Offer.TMs = NowMs();
   Offer.SpeedMul = CombatSpeedMul();
   Offer.bAnswer = bAnswer;
+  const FS08VoDirector VoBefore = Vo;
   TArray<FString> Lines;
   const FS08VoDecision D = Vo.Offer(Offer, Lines);
   WriteCueLines(Lines);
   if (!D.bPlay) return;
   USoundBase* Sound = LoadAudio(D.Path);
+  if (!Sound) {
+    Vo = VoBefore;
+    return;
+  }
   const float Gain = CueSound.ClassGain(TEXT("VO"));
-  if (!Sound || Gain <= 0.0f) {
-    Vo.Finished(NowMs());
+  if (Gain <= 0.0f) {
+    if (!bVoPlaying) Vo.Finished(NowMs());
     return;
   }
   if (VoAudio) VoAudio->Stop();
   VoAudio = UGameplayStatics::CreateSound2D(this, Sound, Gain, 1.0f, 0.0f, nullptr, false, false);
   if (!VoAudio) {
+    bVoPlaying = false;
     Vo.Finished(NowMs());
     return;
   }
@@ -478,6 +485,7 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
       if (!bBench && bPlayIntro) {
         const FString Matchup = OppKey.IsEmpty() ? FString() : FString::Printf(TEXT("MATCHUP-%s"), *OppKey);
         const bool bMatchup = !Matchup.IsEmpty() && S08AudioCues::UseMatchupIntro(GameId) &&
+                              S08AudioCues::HasVoBankAsset(AudioOwnHeroKey, Matchup) &&
                               S08AudioBank::VoLines().ContainsByPredicate([&](const FS08VoLine& L) {
                                 return L.Fighter == AudioOwnHeroKey && L.Event == Matchup;
                               });

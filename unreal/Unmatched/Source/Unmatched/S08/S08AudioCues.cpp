@@ -5,6 +5,7 @@
 #include "S08AudioBank.h"
 #include "Dom/JsonObject.h"
 #include "Math/RandomStream.h"
+#include "Misc/PackageName.h"
 
 bool S08AudioCues::IsMedusaGazeHead(const FString& HeadId) {
   return HeadId.StartsWith(TEXT("ability-medusa-target"), ESearchCase::IgnoreCase);
@@ -43,6 +44,19 @@ FString S08AudioCues::ConfirmedExpansionVoice(const TSharedPtr<FJsonValue>& Meta
   if (HeroSlug == TEXT("blackbeard")) return TEXT("BLACKBEARD");
   if (HeroSlug == TEXT("pandora")) return TEXT("PANDORA");
   return FString();
+}
+
+bool S08AudioCues::HasVoBankAsset(const FString& SpeakerKey, const FString& Event, int32 HarpyIndex) {
+  if (SpeakerKey.IsEmpty() || Event.IsEmpty()) return false;
+  const FString BankId = SpeakerKey == TEXT("HARPY")
+                             ? FString::Printf(TEXT("VO-HARPY-%s-H%d"), *Event, FMath::Clamp(HarpyIndex, 1, 3))
+                             : FString::Printf(TEXT("VO-%s-%s"), *SpeakerKey, *Event);
+  const TArray<FString>* Variants = S08AudioBank::Find(BankId);
+  if (!Variants || !Variants->Num()) return false;
+  return Variants->ContainsByPredicate([](const FString& Path) {
+    const FString Package = FPackageName::ObjectPathToPackageName(Path);
+    return !Package.IsEmpty() && FPackageName::DoesPackageExist(Package);
+  });
 }
 
 TArray<FString> S08AudioCues::PushedFighters(const FS09LastMovement& Trail,

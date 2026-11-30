@@ -1658,8 +1658,6 @@ void FS08FlowController::ComputeCues(int32 Seq, const TSharedPtr<FJsonValue>& Ol
     OutCues.Add(MoveTemp(Cue));
   }
   S08AbilityCues::Append(Seq, OldFighters, NewFighters, Metadata, OldMetadata, DamageCues, OutCues);  // VS-6 F3 FX-28
-  OutCues.Append(MoveTemp(DamageCues));
-  OutCues.Append(MoveTemp(HealCues));
   FString Voice = S08AudioCues::ConfirmedExpansionVoice(Metadata, Seq);
   if (!Voice.IsEmpty()) {
     FS08Cue& Cue = OutCues.AddDefaulted_GetRef();
@@ -1667,6 +1665,8 @@ void FS08FlowController::ComputeCues(int32 Seq, const TSharedPtr<FJsonValue>& Ol
     Cue.SequenceNumber = Seq;
     Cue.HeroKey = MoveTemp(Voice);
   }
+  OutCues.Append(MoveTemp(DamageCues));
+  OutCues.Append(MoveTemp(HealCues));
 }
 
 void FS08FlowController::MoveCueTraceLines(const TArray<FS08Cue>& Cues, const FS08BoardModel& Board,

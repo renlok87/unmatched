@@ -23,3 +23,19 @@ Unreal Recovery: 28/28 passed (exit 0).
   HTTP read does not close the first-WS-frame barrier
   pending choice lock holds until the guarded choice settles
   WS ordering: barrier frame silent, then live cues, gaps muted
+
+--- Post-port & adversarial review verification on fix/admin-panel (base b2974c951, 2026-11-30) ---
+Backend build: tsc --noEmit && nest build (exit 0).
+Backend targeted Jest (4 suites): 4 passed, 221 passed (roster-expansion, card-effect-executor, game-state, topology-serialization).
+Backend full Jest (109 suites, --maxWorkers=2): 104 passed + 4 skipped without scraped-data (2120 passed); attack-type-backfill re-run with scraped-data: 8/8 passed (total 105/105 runnable suites, 2128 passed).
+Voice data: 689 total VO lines in S08VoLinesData.inl (84 Blackbeard/Pandora lines, 38 banks, 0 mismatches vs voice-script.tsv).
+Nanite showcase materials (UE5.9 MaterialEditingLibrary MATUSAGE_NANITE): 4/4 loaded and true (Blackbeard P1/P2, Pandora P1/P2).
+Selection stings duration check (UE5.9): SW_STG_SELECT_BLACKBEARD 2.16s, SW_STG_SELECT_PANDORA 2.16s (2160 ms).
+Adversarial review fixes applied:
+  - S08FlowGameModeAudio.cpp: added PIRATECREWMAN AlternateFighter on Any-banner signature card Parley.
+  - S08AudioCues.{h,cpp} + S08FlowGameModeAudio.cpp: added HasVoBankAsset guard and Vo rollback on failed SoundWave load so unrecorded VO banks never poison global LastLineMs/Recent or desync active opponent audio.
+  - S08FlowController.cpp: ordered HeroAbilityVoice before DamageCues so Pandora OPEN does not get suppressed by same-sequence HURT.
+  - S08FlowGameMode.cpp: guarded HeroAbilityVoice with !Hud.bGameOver.
+  - card-effect-executor.service.ts: set restoreFullHealth: reserves.length > 0 when repositioning living sidekicks.
+UnmatchedEditor Win64 Development (post-fix): Result: Succeeded (exit 0).
+Unreal Automation (post-fix, Audio + HeroesV2 + CueFx + CombatFx + HeroMaterials + Move + Phase2 + S09 + S10): 231/231 passed (exit 0).

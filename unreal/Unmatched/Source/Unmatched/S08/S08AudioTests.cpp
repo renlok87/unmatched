@@ -13,6 +13,7 @@
 #if WITH_AUTOMATION_TESTS
 
 #include "Misc/AutomationTest.h"
+#include "Misc/PackageName.h"
 #include "Dom/JsonObject.h"
 #include "Dom/JsonValue.h"
 #include "../S09/S09OpponentView.h"
@@ -455,6 +456,37 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
   FS08FlowController::ComputeCues(10, Fighters, Fighters, FS08BoardModel(), PublicBody, nullptr, Cues);
   TestTrue("Blackbeard speaks after the purchase is confirmed", Cues.Num() == 1 &&
       Cues[0].Type == ES08CueType::HeroAbilityVoice && Cues[0].HeroKey == TEXT("BLACKBEARD"));
+
+  // HeroAbilityVoice precedes DamageCues on the same seq (e.g. Pandora Pain opening does not get suppressed by enemy HURT)
+  auto MakeFighterJson = [](const TCHAR* Id, int32 Hp) -> TSharedPtr<FJsonValue> {
+    TSharedRef<FJsonObject> Obj = MakeShared<FJsonObject>();
+    Obj->SetStringField(TEXT("id"), Id);
+    Obj->SetNumberField(TEXT("health"), Hp);
+    Obj->SetBoolField(TEXT("isDefeated"), false);
+    return MakeShared<FJsonValueObject>(Obj);
+  };
+  const TSharedPtr<FJsonValue> OldHurt = MakeShared<FJsonValueArray>(TArray<TSharedPtr<FJsonValue>>{MakeFighterJson(TEXT("e1"), 10)});
+  const TSharedPtr<FJsonValue> NewHurt = MakeShared<FJsonValueArray>(TArray<TSharedPtr<FJsonValue>>{MakeFighterJson(TEXT("e1"), 9)});
+  Receipt->SetStringField(TEXT("heroSlug"), TEXT("pandora"));
+  Receipt->SetNumberField(TEXT("sequenceNumber"), 11);
+  FS08FlowController::ComputeCues(11, OldHurt, NewHurt, FS08BoardModel(), PublicBody, nullptr, Cues);
+  TestTrue("HeroAbilityVoice precedes FighterDamaged on the same sequence",
+           Cues.Num() == 2 && Cues[0].Type == ES08CueType::HeroAbilityVoice && Cues[0].HeroKey == TEXT("PANDORA") &&
+               Cues[1].Type == ES08CueType::FighterDamaged && Cues[1].FighterId == TEXT("e1"));
+
+  // HasVoBankAsset gates unrecorded VO banks without blocking voiced heroes
+  TestTrue("voiced hero bank reports available asset", S08AudioCues::HasVoBankAsset(TEXT("ARTHUR"), TEXT("ATTACK")));
+  TestTrue("voiced harpy bank reports available asset", S08AudioCues::HasVoBankAsset(TEXT("HARPY"), TEXT("DEATH"), 3));
+  TestFalse("unregistered hero bank reports no asset", S08AudioCues::HasVoBankAsset(TEXT("UNREGISTERED"), TEXT("ATTACK")));
+  TestFalse("empty event reports no asset", S08AudioCues::HasVoBankAsset(TEXT("ARTHUR"), FString()));
+  for (const TCHAR* Hero : {TEXT("BLACKBEARD"), TEXT("PANDORA")}) {
+    const TArray<FString>* Bank = S08AudioBank::Find(FString::Printf(TEXT("VO-%s-ATTACK"), Hero));
+    const bool bOnDisk = Bank && Bank->ContainsByPredicate([](const FString& Path) {
+      return FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(Path));
+    });
+    TestEqual(FString(Hero) + TEXT(" HasVoBankAsset matches package presence"),
+              S08AudioCues::HasVoBankAsset(Hero, TEXT("ATTACK")), bOnDisk);
+  }
 
   // Medusa's gaze head and the placement cascade
   TestTrue("gaze head", S08AudioCues::IsMedusaGazeHead(TEXT("ability-medusa-target-p3")));

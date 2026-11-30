@@ -23,6 +23,9 @@ UNMATCHED_API bool UseMatchupIntro(const FString& GameId);
 /** The voice key of a confirmed expansion ability at this sequence, or empty. */
 UNMATCHED_API FString ConfirmedExpansionVoice(const TSharedPtr<FJsonValue>& Metadata, int32 Sequence);
 
+/** True if at least one SoundWave package in the speaker/event VO bank exists on disk or in IoStore. */
+UNMATCHED_API bool HasVoBankAsset(const FString& SpeakerKey, const FString& Event, int32 HarpyIndex = 1);
+
 /** BRD-PUSH: the figures an EFFECT trail moved that do not belong to the player whose effect moved them. A maneuver
  *  trail, an invalid trail or an unknown owner gives none (the plain BRD-STEP plays). */
 UNMATCHED_API TArray<FString> PushedFighters(const FS09LastMovement& Trail,

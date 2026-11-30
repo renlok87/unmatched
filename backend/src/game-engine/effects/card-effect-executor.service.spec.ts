@@ -836,7 +836,7 @@ describe('CardEffectExecutorService (A3)', () => {
         type: EffectType.RETURN_DEFEATED, fighterName: 'Sea Dog', repositionIfAllAlive: true,
       })], 'p1');
       expect(result.state.metadata.pendingEffects).toEqual([expect.objectContaining({
-        type: 'PLACE', playerId: 'p1', fighterIds, text,
+        type: 'PLACE', playerId: 'p1', fighterIds, text, restoreFullHealth: defeated,
       })]);
     });
 

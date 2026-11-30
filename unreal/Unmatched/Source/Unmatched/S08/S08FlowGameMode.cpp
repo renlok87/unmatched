@@ -1139,7 +1139,7 @@ void AS08FlowGameMode::HandleCues(const TArray<FS08Cue>& InCues) {
                              *Cue.FighterId, *Cue.TargetId, Cue.Damage, Cue.SequenceNumber);
     } else if (Cue.Type == ES08CueType::HeroAbilityVoice) {
       Line = FString::Printf(TEXT("CUE ability-voice hero=%s seq=%d"), *Cue.HeroKey, Cue.SequenceNumber);
-      OfferVoLine(TEXT("ABILITY"), Cue.HeroKey);
+      if (!Hud.bGameOver) OfferVoLine(TEXT("ABILITY"), Cue.HeroKey);
     } else if (Cue.Type == ES08CueType::FighterHealed) {
       Line = FString::Printf(TEXT("CUE heal %s +%d seq=%d"), *Cue.FighterId, Cue.Damage, Cue.SequenceNumber);
       S08FxHealCue(Cue.FighterId, Cue.Damage, Cue.SequenceNumber);  // VS-6 F2 FX-25: CUE-012 (+200 or stage=end)

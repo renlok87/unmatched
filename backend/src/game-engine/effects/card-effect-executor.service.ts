@@ -1840,7 +1840,7 @@ export class CardEffectExecutorService {
         const pendings: PendingEffect[] = ids.map((fighterIds, index) => ({
           id: `${effect.id}-p${(state.metadata.pendingEffects?.length ?? 0) + index}`,
           type: 'PLACE', playerId: context.playerId, fighterIds, zoneFighterName: effect.zoneFighterName,
-          allowedCells, reviveAsAttacker: effect.reviveAsAttacker, restoreFullHealth: true,
+          allowedCells, reviveAsAttacker: effect.reviveAsAttacker, restoreFullHealth: reserves.length > 0,
           optional: effect.optional ?? value <= 1, text,
         }));
         const next: GameState = {

@@ -37,7 +37,7 @@
 | Nikola Tesla | Сосредоточенный голос изобретателя. Накопление и разряд катушки. |
 | Golden Bat | Мрачный голос защитника. Возвращение карты из сброса и усиление после схемы. |
 
-Сценарии Blackbeard и Pandora подготовлены в `011a6226a`. На момент проверки он не содержит записей SoundWave для этих героев.
+Сценарии, банки (`38` групп, `84` строки EN/RU), маршруты событий и исправленные Nanite-материалы Blackbeard и Pandora перенесены из `codex/blackbeard-pandora-voice` в `fix/admin-panel` (с защитой `HasVoBankAsset` до импорта WAV и привязкой `PIRATECREWMAN` для `Parley`). Записей SoundWave для этих героев пока нет — при импорте 84 WAV (ElevenLabs) также нужно добавить `BLACKBEARD` и `PANDORA` в `S08AudioCues::HeroSelectVoiceDelayMs` (`2260 мс` под стинги `2,16 с`).
 
 ## Музыка
 
