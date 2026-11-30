@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "ShakespeareActor-DeathSettle",
+  "projectTitle": "Unmatched — ShakespeareActor DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/gemini-landscape.png",
+    "sha256": "211e08029e43a0e0ff105d41285267cbfd9323aa8c73e1d095001dad8ddc0a6b",
+    "endPath": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/shakespeare-actor-death-f21.png",
+    "endSHA256": "656e89fac45053a2ca3e7fdd0aa5e6c28912f20445c7670ae2d53e6cdd7b0c48",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "shakespeare-actor-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/side.png",
+    "profileCheckSHA256": "485138296f8325df9ae2de8bd29584eba6b204bfff26b8610afeffc3253cce7a",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/gemini-landscape.json",
+      "sha256": "0577428a52904de6255099d66c7ed7b84f0a77b08a1f2417225125a249e4c8c6"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "ShakespeareActor",
+    "assetId": "ASSET-SHAKESPEARE-ACTOR-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/ShakespeareActor/H2Anim/AM_ShakespeareActor_DeathSettle.AM_ShakespeareActor_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/ShakespeareActor/H2Anim/AM_ShakespeareActor_DeathSettle.uasset",
+      "sha256": "5593f5af75311a720fa47428a5b1526800194bf59977d335cb85e85c094e2584"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261129-combat-motion-source/AM_ShakespeareActor_DeathSettle.fbx",
+      "sha256": "e889c3cb5b65889155a0cc208c71ad8661027c4348028ac0144db00eaf406b51"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "ShakespeareActor-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver Renaissance stage actor tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his tilted velvet beret, curly hair, sculpted face, closed mouth, pleated ruff collar, buttoned doublet with tabbed peplum, fitted hose and buckled shoes planted on their marks, empty right hand, single sculpted theater mask hanging downward in his left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/DeathSettle/A/run.json",
+        "sha256": "d4598bee21631fb5a298d546e5a51d2dce511222da5b4406667df9af125f6810"
+      }
+    },
+    {
+      "id": "ShakespeareActor-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver Renaissance stage actor tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his tilted velvet beret, curly hair, sculpted face, closed mouth, pleated ruff collar, buttoned doublet with tabbed peplum, fitted hose and buckled shoes planted on their marks, empty right hand, single sculpted theater mask hanging downward in his left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/DeathSettle/B/run.json",
+        "sha256": "4b7b33e562e0800359d2d7244435d2bea496fd2019a5816034a92792678e96a0"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/shakespeare-actor-death-f21.png",
+    "sha256": "656e89fac45053a2ca3e7fdd0aa5e6c28912f20445c7670ae2d53e6cdd7b0c48",
+    "proof": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/flow-native-death-settle.json",
+    "proofSHA256": "e32ec28fce462e2b4583501c8854e165f6e98807e38564eb488be641b5ceaa44",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

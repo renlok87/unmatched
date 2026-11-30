@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "ShakespeareActor-HitReact",
+  "projectTitle": "Unmatched — ShakespeareActor HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/gemini-landscape.png",
+    "sha256": "211e08029e43a0e0ff105d41285267cbfd9323aa8c73e1d095001dad8ddc0a6b",
+    "endPath": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/gemini-landscape.png",
+    "endSHA256": "211e08029e43a0e0ff105d41285267cbfd9323aa8c73e1d095001dad8ddc0a6b",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/side.png",
+    "profileCheckSHA256": "485138296f8325df9ae2de8bd29584eba6b204bfff26b8610afeffc3253cce7a",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/gemini-landscape.json",
+      "sha256": "0577428a52904de6255099d66c7ed7b84f0a77b08a1f2417225125a249e4c8c6"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "ShakespeareActor",
+    "assetId": "ASSET-SHAKESPEARE-ACTOR-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/ShakespeareActor/H2Anim/AM_ShakespeareActor_HitReact.AM_ShakespeareActor_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/ShakespeareActor/H2Anim/AM_ShakespeareActor_HitReact.uasset",
+      "sha256": "5e51c58df3fe20508dd0a8e6a466fffb35313b2262cb98293152df7424fd8949"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261129-combat-motion-source/AM_ShakespeareActor_HitReact.fbx",
+      "sha256": "ad27e6179cecb2fa963953ea6cacff44db174668939eb73edf4acdca63583c62"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/HitReact/review.json",
+  "variants": [
+    {
+      "id": "ShakespeareActor-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver Renaissance stage actor tabletop miniature in the identical supplied Start and End images. Keep his tilted velvet beret, curly hair, sculpted face, closed mouth, pleated ruff collar, buttoned doublet with tabbed peplum, fitted hose and buckled shoes planted on their marks, empty right hand, single sculpted theater mask hanging downward in his left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/HitReact/A/run.json",
+        "sha256": "c0efa34cafd131db048ed73fb91db59e92c4f281971bd5cb0a2eda77a8743eb2"
+      }
+    },
+    {
+      "id": "ShakespeareActor-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver Renaissance stage actor tabletop miniature in the identical supplied Start and End images. Keep his tilted velvet beret, curly hair, sculpted face, closed mouth, pleated ruff collar, buttoned doublet with tabbed peplum, fitted hose and buckled shoes planted on their marks, empty right hand, single sculpted theater mask hanging downward in his left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/HitReact/B/run.json",
+        "sha256": "280db6878e73f6596fba516de1252cc6af204b5b23e27d133e292763b987baf4"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/shakespeare-actor-hit-f2.png",
+    "sha256": "3e6dd4316affe491ab7b6b8bcad9f0ea7561b19dff117e52c378d0de974a9560",
+    "proof": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/flow-native-hit-react.json",
+    "proofSHA256": "3182b3df191bc974af6ccb8356fa46e20f63347908723b5da2e28053b5dd1deb",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

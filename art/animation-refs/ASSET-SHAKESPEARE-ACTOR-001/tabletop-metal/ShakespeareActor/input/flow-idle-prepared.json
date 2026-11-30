@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "ShakespeareActor-Idle",
+  "projectTitle": "Unmatched — ShakespeareActor Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/gemini-landscape.png",
+    "sha256": "211e08029e43a0e0ff105d41285267cbfd9323aa8c73e1d095001dad8ddc0a6b",
+    "endPath": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/gemini-landscape.png",
+    "endSHA256": "211e08029e43a0e0ff105d41285267cbfd9323aa8c73e1d095001dad8ddc0a6b",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/side.png",
+    "profileCheckSHA256": "485138296f8325df9ae2de8bd29584eba6b204bfff26b8610afeffc3253cce7a",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/gemini-landscape.json",
+      "sha256": "0577428a52904de6255099d66c7ed7b84f0a77b08a1f2417225125a249e4c8c6"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "ShakespeareActor",
+    "assetId": "ASSET-SHAKESPEARE-ACTOR-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/ShakespeareActor/H2Anim/AM_ShakespeareActor_Idle.AM_ShakespeareActor_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/ShakespeareActor/H2Anim/AM_ShakespeareActor_Idle.uasset",
+      "sha256": "80eeec4af8c718effc43ec051efd98516a256f83767929b6a4b7fb0264b80419"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261129-combat-motion-source/AM_ShakespeareActor_Idle.fbx",
+      "sha256": "fec7a38fa2cdad8c25344e85c93433f45192eb7fb2b3ed4ca31d2889241c0c3d"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/Idle/review.json",
+  "variants": [
+    {
+      "id": "ShakespeareActor-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver Renaissance stage actor tabletop miniature in the identical supplied Start and End images. Keep his tilted velvet beret, curly hair, sculpted face, closed mouth, pleated ruff collar, buttoned doublet with tabbed peplum, fitted hose and buckled shoes planted on their marks, empty right hand, single sculpted theater mask hanging downward in his left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/Idle/A/run.json",
+        "sha256": "d0c8450a5ae30b6b051321b017fc70ef0148e650a18cb4ef214bec2c658c6f45"
+      }
+    },
+    {
+      "id": "ShakespeareActor-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver Renaissance stage actor tabletop miniature in the identical supplied Start and End images. Keep his tilted velvet beret, curly hair, sculpted face, closed mouth, pleated ruff collar, buttoned doublet with tabbed peplum, fitted hose and buckled shoes planted on their marks, empty right hand, single sculpted theater mask hanging downward in his left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/Idle/B/run.json",
+        "sha256": "fd1d110b35a938c302d6cb761838c5d8127edb4a97977222716cc8b4d63059cf"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/shakespeare-actor-idle-f15.png",
+    "sha256": "1a45db4b3908d01b174922448ecf7f388dcc5e5050e64d8856559d577e9d52e9",
+    "proof": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/flow-native-idle.json",
+    "proofSHA256": "efdb92aad1350b2eb1c290eb125f619306078762fd2ebeb98413b63101ebf1b0",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

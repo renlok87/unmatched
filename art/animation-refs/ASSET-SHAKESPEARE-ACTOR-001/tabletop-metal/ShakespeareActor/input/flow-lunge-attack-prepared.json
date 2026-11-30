@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "ShakespeareActor-LungeAttack",
+  "projectTitle": "Unmatched — ShakespeareActor LungeAttack A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/gemini-landscape.png",
+    "sha256": "211e08029e43a0e0ff105d41285267cbfd9323aa8c73e1d095001dad8ddc0a6b",
+    "endPath": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/gemini-landscape.png",
+    "endSHA256": "211e08029e43a0e0ff105d41285267cbfd9323aa8c73e1d095001dad8ddc0a6b",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/side.png",
+    "profileCheckSHA256": "485138296f8325df9ae2de8bd29584eba6b204bfff26b8610afeffc3253cce7a",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/gemini-landscape.json",
+      "sha256": "0577428a52904de6255099d66c7ed7b84f0a77b08a1f2417225125a249e4c8c6"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "ShakespeareActor",
+    "assetId": "ASSET-SHAKESPEARE-ACTOR-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/ShakespeareActor/H2Anim/AM_ShakespeareActor_LungeAttack.AM_ShakespeareActor_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/ShakespeareActor/H2Anim/AM_ShakespeareActor_LungeAttack.uasset",
+      "sha256": "63594dcabc51e57fbdaf7d53147abc10ad6f44834d0a64d3055933c281d76538"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261129-combat-motion-source/AM_ShakespeareActor_LungeAttack.fbx",
+      "sha256": "7f152bac00778583f7ac8993e078d3b8bf906f4320d75970830a8add67f6d34b"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.45,
+    "exactEndFrom": 1.9,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/LungeAttack/review.json",
+  "variants": [
+    {
+      "id": "ShakespeareActor-LungeAttack-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+      "prompt": "Four seconds of the exact silver Renaissance stage actor tabletop miniature in the identical supplied Start and End images. Keep his tilted velvet beret, curly hair, sculpted face, closed mouth, pleated ruff collar, buttoned doublet with tabbed peplum, fitted hose and buckled shoes planted on their marks, empty right hand, single sculpted theater mask hanging downward in his left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+      "resultReceipt": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/LungeAttack/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/LungeAttack/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/LungeAttack/A/run.json",
+        "sha256": "5bd5a74a8b91e5d829117e3750ddbb374caca5ab120ccc1f120df1fb3a6a5bef"
+      }
+    },
+    {
+      "id": "ShakespeareActor-LungeAttack-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+      "prompt": "Four seconds of the exact silver Renaissance stage actor tabletop miniature in the identical supplied Start and End images. Keep his tilted velvet beret, curly hair, sculpted face, closed mouth, pleated ruff collar, buttoned doublet with tabbed peplum, fitted hose and buckled shoes planted on their marks, empty right hand, single sculpted theater mask hanging downward in his left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/LungeAttack/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/LungeAttack/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/LungeAttack/B/run.json",
+        "sha256": "0d777ead5cccef8644107ee557faebd51de825bcaba9b0d46a5a01327e8bb084"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 7,
+    "fps": 24,
+    "timeSeconds": 0.2916666666666667,
+    "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/shakespeare-actor-lunge-f7.png",
+    "sha256": "0e61ae1afc6f78bf7db0022067304f88c012e5832d1a8a552cb2370767818c45",
+    "proof": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/flow-native-lunge.json",
+    "proofSHA256": "df1cf287210f9b60c41ca0014896552628ad1a5c1af0e96b0d053c5a7eb4168e",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "ShakespeareActor-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "58db8108ab3486bbf5440f6333edb12ecb74db02a3c15074ae12998bf31dc819",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-23.3 dBFS) and Y (-0.0 dBFS) fail silent audio (> -60 dBFS). Neither is clean for timing_cue_only: X has severe pedestal shift (4.51) and head blur at f30 with early break (f20); Y breaks early at f12-f16 (4.77), shifts pedestal (2.95), and spawns sparkle artifacts at f52."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-23.3 dBFS) and Y (-0.0 dBFS) fail silent audio (> -60 dBFS), and both break early (f20 / f12-f16) with pedestal shift (maxPedestalVsStart 4.51 / 2.95) and early peak (f26 / f24 vs f32)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 (startHoldF0_16_maxUpS 2.12), breaks early at f20 (up_S 8.88) and peaks early at f26 (maxUpperVsStart 13.15, maxLowerVsStart 4.16) with severe pedestal/camera shift (maxPedestalVsStart 4.51, f24-f28 ped_S 4.49-4.50) and head motion blur at f24-f30; recovers cleanly by f44 (2.47) and holds through f93 (tailF72_end_maxUpE 2.80, tailF85_end_maxLoS 1.98). Loud audio (-23.3 dBFS).",
+    "Y": "Breaks start hold early at f12-f16 (up_S 4.28-4.77; startHoldF0_16_maxUpS 4.77), peaks early at f24 (maxUpperVsStart 11.47, maxLowerVsStart 3.37, maxPedestalVsStart 2.95), recovers by f36-f44 (2.85-2.36) and holds through f93 (tailF72_end_maxUpE 2.78) with faint white sparkle/speckle artifacts around the head at f52. Extremely loud audio (-0.0 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_ShakespeareActor_HitReact remains authority. Both variants fail silent audio (-23.3 / -0.0 dBFS) and break/peak early (f20-f26 / f12-f24 vs f26-f32) with pedestal shift (maxPedestalVsStart 4.51 / 2.95); X also shows head motion blur at f24-f30, and Y shows faint head sparkle artifacts at f52."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/HitReact/A/ref.mp4",
+      "sha256": "701d7b83ba8468356a1f4f5c4e052d8a60d84f774308a737756e716e4413d05c"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/HitReact/B/ref.mp4",
+      "sha256": "5ed788043adc75e5bc39dcd7ae607f3a3c6b98e034a445c760a7c763ee2b5e20"
+    }
+  ],
+  "packet": {
+    "packetId": "58db8108ab3486bbf5440f6333edb12ecb74db02a3c15074ae12998bf31dc819",
+    "clipId": "ShakespeareActor-HitReact",
+    "variantMapSha256": "5c4bd2b8ce2deddf192b7c4ce4759957a442f9b7341511cc9300017ce2562771",
+    "payloadSha256": {
+      "brief.md": "366be7e7a36bc4e4f55b43eb960b0f9bfc7c560c1181b84abf7cea46192a8934",
+      "end.png": "211e08029e43a0e0ff105d41285267cbfd9323aa8c73e1d095001dad8ddc0a6b",
+      "figure.png": "211e08029e43a0e0ff105d41285267cbfd9323aa8c73e1d095001dad8ddc0a6b",
+      "metrics.json": "d2280dab2714160e22f0033108909e89c3a582ab2f93333eead72ec300c33964",
+      "native-f2.png": "3e6dd4316affe491ab7b6b8bcad9f0ea7561b19dff117e52c378d0de974a9560",
+      "profile.png": "485138296f8325df9ae2de8bd29584eba6b204bfff26b8610afeffc3253cce7a",
+      "X-dense.jpg": "2cfcc1d07c1ab7752b0a7c32d15b7278e0dc257ea9953d8ec42abec4591f0f98",
+      "X-frames.jpg": "130589a103281ed40e9cb3a909ae29c32df491c96318d728289fba689303d319",
+      "X.mp4": "afe9ace3c4454d9d1db32cff10be438c8142f4ecd57cdeffef909faa9e51ca04",
+      "Y-dense.jpg": "1bddda2b4adf95bfb49090c7f72cbb041ba67773ad0e77a5f89992977a77cfea",
+      "Y-frames.jpg": "fb92bcb5a55adbf11aac01d11aee03660d4d54a77f23e577ba18bf51ff04a8c1",
+      "Y.mp4": "143ff5f9ac51016df20a8d65c306b18d1a2d022c62bf227a3b9e6135849ce97a"
+    }
+  }
+}

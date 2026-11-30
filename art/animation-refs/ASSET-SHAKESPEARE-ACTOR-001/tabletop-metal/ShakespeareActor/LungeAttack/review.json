@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "ShakespeareActor-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "e30cd5340ab07457f521c4cc82430d7b67703ad2d7279a79a0ba447cc6aecc41",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-24.1 dBFS) and Y (-25.4 dBFS) fail silent audio (> -60 dBFS). Neither produces a compact forward strike peaking ~f35 with return by f46: X breaks at f12 with a pedestal glitch (4.65) and tail rebound (f93 4.82); Y performs a late profile turn peaking at f56 (mad 15.82, tailF72_end_maxUpE 6.53) and drifts at f93 (3.78)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-24.1 dBFS) and Y (-25.4 dBFS) fail silent audio (> -60 dBFS). X breaks early at f12 with pedestal shift (4.65) and double-beat tail break (f93 4.82); Y is an oversized multi-beat profile turn peaking late at f56 (15.82, tailF72_end_maxUpE 6.53)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks start hold early at f12 (up_S 4.65; startHoldF0_16_maxUpS 5.92) into an early arm-lift peak at f19 (maxUpperVsStart 8.88) with a severe pedestal glitch (maxPedestalVsStart 4.65, f20 ped_S 4.13), then shifts into a secondary yaw/stance plateau across f40-f76 (f56 up_S 6.48, maxLowerVsStart 4.37, tailF72_end_maxUpE 5.62) and breaks out/rebounds at the tail (f92-f93 up_E 4.53-4.82, lo_S 3.28). Loud audio (-24.1 dBFS).",
+    "Y": "Holds f0-f20 (startHoldF0_16_maxUpS 2.15), breaks at f24 (4.28) into an oversized multi-beat arm-cross (f30-f36 up_S 8.30-9.36) followed by a ~90-degree right-profile lunge/point across f44-f62 peaking very late at f56 (maxUpperVsStart 15.82, maxLowerVsStart 3.71, maxPedestalVsStart 2.35), recovering late at f84 (2.75) and drifting at the tail (f92-f93 up_E 3.28-3.78, tailF72_end_maxUpE 6.53). Loud audio (-25.4 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_ShakespeareActor_LungeAttack remains authority. Both variants fail silent audio (-24.1 / -25.4 dBFS) and fail f46 recovery/tail hold (tailF72_end_maxUpE 5.62 / 6.53; f93 up_E 4.82 / 3.78); X breaks early at f12 with a pedestal glitch (4.65), while Y performs an oversized multi-beat profile turn peaking late at f56 (mad 15.82)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/LungeAttack/A/ref.mp4",
+      "sha256": "cec6e1c95a7481c07b08ca70d913fe700ed4a344db1b2ed6043f496f9008d20a"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/LungeAttack/B/ref.mp4",
+      "sha256": "53dd507071649e9aa72bd09c6410402719c18efaac25689b9ffa600fde7dc1ba"
+    }
+  ],
+  "packet": {
+    "packetId": "e30cd5340ab07457f521c4cc82430d7b67703ad2d7279a79a0ba447cc6aecc41",
+    "clipId": "ShakespeareActor-LungeAttack",
+    "variantMapSha256": "31a727d561e787458b5cde9fbe5898c9020d6837d907fb47ba0f6b4df4d3f411",
+    "payloadSha256": {
+      "brief.md": "ecda7f24801ff954d0ba5363a0c198cf69ffb7501614e40a96be717c0f073c6b",
+      "end.png": "211e08029e43a0e0ff105d41285267cbfd9323aa8c73e1d095001dad8ddc0a6b",
+      "figure.png": "211e08029e43a0e0ff105d41285267cbfd9323aa8c73e1d095001dad8ddc0a6b",
+      "metrics.json": "07bbcd89a8b1ed03850c1fa8dca033f5072c2364dfbadce558c5de88f4f66cc6",
+      "native-f7.png": "0e61ae1afc6f78bf7db0022067304f88c012e5832d1a8a552cb2370767818c45",
+      "profile.png": "485138296f8325df9ae2de8bd29584eba6b204bfff26b8610afeffc3253cce7a",
+      "X-dense.jpg": "ef3d4b9a181efa7542e2d9811453f53b07a26aff4575951e1a4c111e3deeddfe",
+      "X-frames.jpg": "5bc626c8864e8dbd70442660aece1fb0cea3c2c497f1a5bad031757160f9cc02",
+      "X.mp4": "c4185cee1090c851244b6a34219bcfbf1aef30738247ff5ce5175503c279fc3e",
+      "Y-dense.jpg": "c816c7895add3b9e1abd11ecba7040a1a609844b98a1938607e5db255e575495",
+      "Y-frames.jpg": "a76a9cd2511066a2b853ec302523665d6e756ce04838edf1ce7a47fc15707e68",
+      "Y.mp4": "5615c6809c3ef361a2aae64f87df33f642c3c9de6d565790b2ecd8bf920cdf49"
+    }
+  }
+}

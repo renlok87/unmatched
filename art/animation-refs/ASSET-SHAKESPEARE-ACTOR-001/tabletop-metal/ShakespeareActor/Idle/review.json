@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "ShakespeareActor-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "ecb3c6fbbca725ccb4f50b63e9ee34b219235b7d98f9e806c65c7cfa526a5721",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-38.1 dBFS) and Y (-49.8 dBFS) fail silent audio (> -60 dBFS). X provides a clean timing_cue_only idle accent in f32-f84 (mad 5.12, lo_S <= 2.02, stable f84-f93 2.79-2.91), shifted ~26 frames late (tailF72_end_maxUpE 4.17); Y breaks at f4 (startHoldF0_16_maxUpS 5.58), shifts lower body (5.69), and rebounds at f93 (4.75)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-38.1 dBFS) and Y (-49.8 dBFS) fail silent audio (> -60 dBFS). X peaks 26 frames late at f60 (5.12) with late return (tailF72_end_maxUpE 4.17); Y breaks at f4 into a yaw (maxLowerVsStart 5.69) and breaks out at the tail (f93 up_E 4.75)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f28 cleanly (startHoldF0_16_maxUpS 2.14, f28 up_S 1.96), breaks late at f32-f40 and performs a subtle calm head/torso idle accent peaking ~26 frames late at f60 (maxUpperVsStart 5.12, maxLowerVsStart 2.02, maxPedestalVsStart 2.03, maxBgVsStart 3.07), returning late at f84-f93 (2.79-2.91, tailF72_end_maxUpE 4.17). Non-silent audio (-38.1 dBFS).",
+    "Y": "Breaks start hold immediately at f4 (up_S 3.40; startHoldF0_16_maxUpS 5.58) into a slow full-body yaw peaking late at f48 (maxUpperVsStart 7.62, maxLowerVsStart 5.69, maxPedestalVsStart 2.27), briefly nears Start at f88 (3.04), and breaks out/rebounds at f92-f93 (f93 up_E 4.75, lo_S 3.26, tailF72_end_maxUpE 6.26). Non-silent audio (-49.8 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_ShakespeareActor_Idle remains authority. Both variants fail silent audio (-38.1 / -49.8 dBFS); Y breaks immediately at f4 into a yaw (lo_S 5.69) and breaks out at the tail (f93 up_E 4.75). Primary noted X f32-f84 subtle idle accent (mad 5.12, lo_S <= 2.02) as timing_cue_only, while adversarial rejected due to 26-frame late f60 peak and late return past f72 (tailF72_end_maxUpE 4.17)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/Idle/A/ref.mp4",
+      "sha256": "43ca8a773f04f87aed06f690cdecfc2633498c9cc1ef63f8ab72146802112cf5"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/Idle/B/ref.mp4",
+      "sha256": "0fb0229a34a5418f9fd9b2aea50205e40b6553e2c1bc262c96ebfab06f306528"
+    }
+  ],
+  "packet": {
+    "packetId": "ecb3c6fbbca725ccb4f50b63e9ee34b219235b7d98f9e806c65c7cfa526a5721",
+    "clipId": "ShakespeareActor-Idle",
+    "variantMapSha256": "67e94fd0322fd6f6bbb9507a3372bef449da6a85dce04a514e5f5439ee9405a1",
+    "payloadSha256": {
+      "brief.md": "eeb4adf6550453dbe631aff066a3ccd400c917198422ad0c9dd0ed170bbf3b53",
+      "end.png": "211e08029e43a0e0ff105d41285267cbfd9323aa8c73e1d095001dad8ddc0a6b",
+      "figure.png": "211e08029e43a0e0ff105d41285267cbfd9323aa8c73e1d095001dad8ddc0a6b",
+      "metrics.json": "d38a258955c6d1481485bbf0a1d98d0beedd545dca826992c2ae93f30d70544c",
+      "native-f15.png": "1a45db4b3908d01b174922448ecf7f388dcc5e5050e64d8856559d577e9d52e9",
+      "profile.png": "485138296f8325df9ae2de8bd29584eba6b204bfff26b8610afeffc3253cce7a",
+      "X-dense.jpg": "e1c8154b5efdb61384973568b2f78454d50708f115da5e89e9c07c343fe707fa",
+      "X-frames.jpg": "3d328b771386acad99c7308ca9f165a37cca490021b4de43ecb1c03a59557768",
+      "X.mp4": "c49f0a8bd91a70109901d66a0921f9ce74f5eb3b1ed9634b2d1d1a3895d2f08f",
+      "Y-dense.jpg": "61b6f4a8208b273774b2f5d76a35ab5219e77b63daaa43cb065ef1f7e9471ff4",
+      "Y-frames.jpg": "0a22546ed40794148886f747e3ece44370b86a79737548e5352a5ab121ecfb52",
+      "Y.mp4": "61897c5a72969532d07c70e8f14250a5101d0e7b3415f5e1f709938047f5302a"
+    }
+  }
+}
