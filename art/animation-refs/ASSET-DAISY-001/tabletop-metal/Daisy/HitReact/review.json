@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Daisy-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "34d8bba961df09b9cb22904c091a643ab5b6dd7e4613e67ac757e8de559ae9e8",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-0.2 dBFS) and Y (-26.6 dBFS) fail silent audio (> -60 dBFS). X provides a crisp timing_cue_only recoil shape in f20-f40 with clean recovery/tail hold (f40-f93 <= 2.77), though 6 frames early (f20, peak f26) with pedestal shift (3.08)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-0.2 dBFS) and Y (-26.6 dBFS) fail silent audio (> -60 dBFS), and both break start hold early at f20 and peak early (f26 / f24 vs f32) with pedestal shift (maxPedestalVsStart 3.08 / 3.03)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 (startHoldF0_16_maxUpS 2.09), breaks 6 frames early at f20 (up_S 5.61) into a deep forward double-over recoil peaking early at f26 (maxUpperVsStart 12.06, maxLowerVsStart 4.20, maxPedestalVsStart 3.08), recovers cleanly by f40-f44 (2.13-2.16) and holds motionless through f93 (tailF72_end_maxUpE 2.77, tailF85_end_maxPedS 2.01, tailF85_end_maxLoS 2.27). Extremely loud audio (-0.2 dBFS).",
+    "Y": "Holds f0-f16 (startHoldF0_16_maxUpS 2.09), breaks early at f20 (up_S 11.52) and peaks early at f24 (maxUpperVsStart 12.79, maxLowerVsStart 3.75, maxPedestalVsStart 3.03 at f36), recovers cleanly by f40-f44 (2.64-2.68) and holds through f93 (tailF72_end_maxUpE 2.83). Non-silent audio (-26.6 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Daisy_HitReact remains authority. Both variants fail silent audio (-0.2 / -26.6 dBFS), break start hold early at f20, and peak early (f26 / f24 vs f32) with pedestal shift (maxPedestalVsStart 3.08 / 3.03). Primary noted X f20-f40 recoil flinch as timing_cue_only, while adversarial rejected due to f20 early break, f26 early peak, and 3.08 pedestal shift."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/HitReact/A/ref.mp4",
+      "sha256": "2735ad8833355516482c628ebb42fa6cf1645b1eceeb85cfd4f351979c0ca022"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/HitReact/B/ref.mp4",
+      "sha256": "2ed039b333456a5bf331148e4851c98ec665434928706dd0e76b7cd7f712c336"
+    }
+  ],
+  "packet": {
+    "packetId": "34d8bba961df09b9cb22904c091a643ab5b6dd7e4613e67ac757e8de559ae9e8",
+    "clipId": "Daisy-HitReact",
+    "variantMapSha256": "a9565ce853319fd9ae64c297ae2b831402aefd69b5164cb93eba963ca5112417",
+    "payloadSha256": {
+      "brief.md": "fcbe89fb811453757c5572ad24115668436fde5ccdae666713ccad959ad3a2ad",
+      "end.png": "8aec68d9ad60c29a246d847cc8ad1a6e644d0b130597592d11f3c390619d1369",
+      "figure.png": "8aec68d9ad60c29a246d847cc8ad1a6e644d0b130597592d11f3c390619d1369",
+      "metrics.json": "a0efb8573ff2feadab0652f22afdbae759df253ab41a966121755265e05d26d9",
+      "native-f2.png": "3c7ea4d54b81667c9ff6e7204b5093a6baca71d7ef28b426da3538c057f68c27",
+      "profile.png": "852af7383096ebfaedaae806e141850b44140a053be186673edba7716f33ff55",
+      "X-dense.jpg": "8e2f058aaea8beae76387686eeb26f03775fbf716fbab35ddc94a876fdf6fa55",
+      "X-frames.jpg": "cf8cfe2d23a4718000bdc2fd9d95b9f78c81990e6650d50fee1ddefb99107fe2",
+      "X.mp4": "8b751b945764e347b114f686ed07f63c203ab1eeb0dbaaef0d9ebc0a2027fb81",
+      "Y-dense.jpg": "4bc3fd7cda234c3576cea279e3e03cbd8c043685b36a5aef86c151465ca0ad24",
+      "Y-frames.jpg": "95b0a7f977aed4e044e89c33c468c9144954ab17359a4ba2006e126ea1866d0c",
+      "Y.mp4": "222cf77e57f05109dfc797cb6881cda539a95a2d2fbf7aa4e31572971a73a28e"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Daisy-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "89f1eabbf09d7df017e30841b74a9e1b96691d89c99903a248a0162add1ccf7d",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-23.9 dBFS) and Y (-31.5 dBFS) fail silent audio (> -60 dBFS). Neither settles cleanly into end.png by f53 and holds through f95: both overshoot into deep bows (up_E 12.26 at f64 / 11.37 at f72) and rebound back toward Start at f92-f93 (f93 up_E 6.34 / 6.95)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-23.9 dBFS) and Y (-31.5 dBFS) fail silent audio (> -60 dBFS). Both also overshoot end.png severely (tailF72_end_maxUpE 11.84 / 11.37) and rebound back toward Start at the tail (f93 up_E 6.34 / 6.95)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks start hold early at f16 (up_S 4.40; startHoldF0_16_maxUpS 4.40), passes near end.png at f24 (up_E 5.46), overshoots into a deep forward waist bow across f36-f76 peaking at f64 (up_S 13.48, up_E 12.26, tailF72_end_maxUpE 11.84), briefly touches f88 (up_E 3.16), and rebounds back up at f92-f93 (f93 up_E 6.34, lo_S 4.37). Loud audio (-23.9 dBFS).",
+    "Y": "Holds f0-f20 cleanly (startHoldF0_16_maxUpS 2.10), passes near end.png at f36 (up_E 4.61), overshoots into a deep forward waist bow across f44-f76 peaking at f72 (up_S 12.75, up_E 11.37, tailF72_end_maxUpE 11.37), briefly touches f88 (up_E 3.16), and rebounds back up at f92-f93 (f93 up_E 6.95). Non-silent audio (-31.5 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Daisy_DeathSettle remains authority. Both variants fail silent audio (-23.9 / -31.5 dBFS), overshoot end.png severely into deep bows (up_E 12.26 at f64 / 11.37 at f72), only touch near End at f88 (3.16 / 3.16), and rebound back toward Start at f92-f93 (f93 up_E 6.34 / 6.95)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/DeathSettle/A/ref.mp4",
+      "sha256": "43ae4ade815a9e2009841947d8bc2e18115b84e9396d4cb64e712777a27da1c7"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/DeathSettle/B/ref.mp4",
+      "sha256": "60a7b3178cc5cec9d7e7f4cdd93e38619202c40ff00a1d3d2af127ca845e7493"
+    }
+  ],
+  "packet": {
+    "packetId": "89f1eabbf09d7df017e30841b74a9e1b96691d89c99903a248a0162add1ccf7d",
+    "clipId": "Daisy-DeathSettle",
+    "variantMapSha256": "a7c5b80686e6dc770a8869833c24ff53e0ad169e765957d9c5f366760233c585",
+    "payloadSha256": {
+      "brief.md": "cb28f5405a7cb311b5ae7ee23ed5a7d68ea66b76e9b3f73fe2cb16ab0c14850f",
+      "end.png": "6cfba64fcc44400079f36dd3bfc66ddb3ba666f81413c438d64c1f09eaf46e60",
+      "figure.png": "8aec68d9ad60c29a246d847cc8ad1a6e644d0b130597592d11f3c390619d1369",
+      "metrics.json": "e25d5ab7dcdc2db3176c0d743da0dbea8bcb6f3b32244416da7d1f1a7eddbab9",
+      "profile.png": "852af7383096ebfaedaae806e141850b44140a053be186673edba7716f33ff55",
+      "X-dense.jpg": "a37d7f39a3deaeab37cc0c9ac71b58e3c6e62ea1fea9e0f8189bf78ebff93737",
+      "X-frames.jpg": "002b86858b07de334c84c9e0efc7a1c6fabe36d0f75e915a266d4387614171cc",
+      "X.mp4": "86d2e98618147c18e1d21fc3024c5ca8834e99a3c6c7af61ffd4f71e9fc432d6",
+      "Y-dense.jpg": "842e9fc12fde3d0e3abe0013a630f79d6196422688cbb2075dc558ad95bea19a",
+      "Y-frames.jpg": "c8fa2cac59cdf879317e0234bc65ca87ace868b0aef3f9de22f2de24735d48df",
+      "Y.mp4": "ace2d7c45a7c5d8bf4005b700ac19f265aac301838d83980e666dbc8971139e3"
+    }
+  }
+}

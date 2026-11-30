@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Daisy-DeathSettle",
+  "projectTitle": "Unmatched — Daisy DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/input/gemini-landscape.png",
+    "sha256": "8aec68d9ad60c29a246d847cc8ad1a6e644d0b130597592d11f3c390619d1369",
+    "endPath": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/input/daisy-death-f21.png",
+    "endSHA256": "6cfba64fcc44400079f36dd3bfc66ddb3ba666f81413c438d64c1f09eaf46e60",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "daisy-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/input/side.png",
+    "profileCheckSHA256": "852af7383096ebfaedaae806e141850b44140a053be186673edba7716f33ff55",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/input/gemini-landscape.json",
+      "sha256": "7b48851d24cfa650fa9ce0799f1d8dc8e0b14004383a429781ee624959b994eb"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Daisy",
+    "assetId": "ASSET-DAISY-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Daisy/H2Anim/AM_Daisy_DeathSettle.AM_Daisy_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Daisy/H2Anim/AM_Daisy_DeathSettle.uasset",
+      "sha256": "52dfc5c6269d18e7973eb7ce8895454c696519f11b6dfa9a54862042ea60106c"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-DAISY-001/20261129-combat-motion-source/AM_Daisy_DeathSettle.fbx",
+      "sha256": "c0e0f5fd50691983e2bb9348057f016a4304b9a5f686d959e2515a9888449c24"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "Daisy-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver retro mechanic woman tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her short wavy hair, sculpted face, closed mouth, rolled-sleeve collared shirt under bib work overalls, laced work boots planted on their marks, single open-end mechanic wrench held downward in her right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/DeathSettle/A/run.json",
+        "sha256": "770013fbe288815912ede891fc651a6e78cd1286bf145ad7ca59bde1d06990f1"
+      }
+    },
+    {
+      "id": "Daisy-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver retro mechanic woman tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her short wavy hair, sculpted face, closed mouth, rolled-sleeve collared shirt under bib work overalls, laced work boots planted on their marks, single open-end mechanic wrench held downward in her right hand, empty left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/DeathSettle/B/run.json",
+        "sha256": "11a69e21f4db4fe28435083f95a9d78cee522b0bf2655fea9ee59ded23cadcf3"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/input/daisy-death-f21.png",
+    "sha256": "6cfba64fcc44400079f36dd3bfc66ddb3ba666f81413c438d64c1f09eaf46e60",
+    "proof": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/input/flow-native-death-settle.json",
+    "proofSHA256": "844249ab022b365b420426546959d1d51ca7c4c65d7171d98501d2430933a35f",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

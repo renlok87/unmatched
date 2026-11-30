@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Daisy-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "55541f3a23f8ffbadeab68e1e9c7d8b0843e303e3ee0af1a88fcd4209ce66c44",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-44.6 dBFS) and Y (-54.6 dBFS) fail silent audio (> -60 dBFS). X provides a clean timing_cue_only Idle beat in f16-f52 (peak f32 4.22, return f52 2.57) despite second-beat tail drift (f72 4.98, f93 4.64); Y breaks at f4 into a turntable yaw (lo_S 8.60) and rebounds at f93 (4.41)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-44.6 dBFS) and Y (-54.6 dBFS) fail silent audio (> -60 dBFS). X double-beats into a late f72 peak (4.98) and breaks out at f93 (up_E 4.64); Y breaks at f4 into a turntable yaw (maxLowerVsStart 8.60) and fails tail return (f93 up_E 4.41)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 (startHoldF0_16_maxUpS 2.64), performs a subtle Idle accent peaking at f32 (4.22, lo_S 2.12, ped_S 2.09) and returning at f52 (2.57), then double-beats into a larger second sway across f56-f93 peaking at f72 (maxUpperVsStart 4.98, maxLowerVsStart 3.79, tailF72_end_maxUpE 4.98) and breaks out at the tail (f88 2.89 -> f93 up_E 4.64, lo_S 3.39). Non-silent audio (-44.6 dBFS).",
+    "Y": "Breaks start hold immediately at f4 (up_S 3.35, lo_S 2.94; startHoldF0_16_maxUpS 6.16) into a slow full-body turntable yaw peaking late at f48 (maxUpperVsStart 9.27, maxLowerVsStart 8.60, maxPedestalVsStart 2.32), briefly touches f88 (2.98), and fails tail return at f92-f93 (f93 up_E 4.41, lo_S 3.82, tailF72_end_maxUpE 7.00). Non-silent audio (-54.6 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Daisy_Idle remains authority. Both variants fail silent audio (-44.6 / -54.6 dBFS); Y breaks at f4 into a full turntable yaw (lo_S 8.60) with unheld tail (f93 up_E 4.41). Primary noted X f16-f52 subtle Idle beat (peak f32 4.22, return f52 2.57) as timing_cue_only, while adversarial rejected due to the larger second sway peaking at f72 (4.98, lo_S 3.79) and tail break at f93 (up_E 4.64, lo_S 3.39)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/Idle/A/ref.mp4",
+      "sha256": "891eb90bec0995935f0616cf60cd577f48094cd83d2aae37cedea3ae0ccdd1a9"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/Idle/B/ref.mp4",
+      "sha256": "8e3cb3a1c393f37b960626dff3a122946d858d58214d69654467d5a4bcc75ca0"
+    }
+  ],
+  "packet": {
+    "packetId": "55541f3a23f8ffbadeab68e1e9c7d8b0843e303e3ee0af1a88fcd4209ce66c44",
+    "clipId": "Daisy-Idle",
+    "variantMapSha256": "1f32d53788be0b7963dda42189941c28e81dbca7b67aa72cf723901b850a1f88",
+    "payloadSha256": {
+      "brief.md": "1ebfd7344b7e5b883287088fb8fe0b6d3c147fa03f57048ce07c9025cc79995b",
+      "end.png": "8aec68d9ad60c29a246d847cc8ad1a6e644d0b130597592d11f3c390619d1369",
+      "figure.png": "8aec68d9ad60c29a246d847cc8ad1a6e644d0b130597592d11f3c390619d1369",
+      "metrics.json": "c400edfeb81ad2ff06fd572dece27ca73a23ab217f26ded53a5a4384ceb81fec",
+      "native-f15.png": "3e5b604b853fc9f332cd0fc38de50a9a29620efd9fcc6549f420d94882988766",
+      "profile.png": "852af7383096ebfaedaae806e141850b44140a053be186673edba7716f33ff55",
+      "X-dense.jpg": "6249d4f9f3352df9cc80ff9c15dfd87aa9661714ab275a189123605aaf38cb83",
+      "X-frames.jpg": "e02910399a2e7e113912e2c969844342f14567aafe4fb4475b0a4e6e0d158b36",
+      "X.mp4": "26633bc0b4bc3bd9d97a9517d155db31c3ea94fdfd7f837f4703308870bcdb9d",
+      "Y-dense.jpg": "9d246893d811781cd2d537711fefe81e45b741653471215301f3ed6e293ce042",
+      "Y-frames.jpg": "11bc3c736d91fd6c947e8750fc2f52e71f775835ddbcac5a42fb7696098b3c03",
+      "Y.mp4": "4c0a00d9db4e700e5b7e7a71b51048ce117be289b40eead86277148aae6d31dc"
+    }
+  }
+}

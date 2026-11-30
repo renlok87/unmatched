@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Daisy-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "a9e2b4ffd8df20886ceceeba9a3bab23b0bf7f73e9c7dd4053ce22bf91442499",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-26.3 dBFS) and Y (-26.4 dBFS) fail silent audio (> -60 dBFS). Both also execute oversized late profile punches where the wrench vanishes (f44-f52 / f44-f62), shift pedestal (4.08 / 3.06) and boots (5.27 / 9.90), and miss f46 return (tailF72_end_maxUpE 7.36 / 9.92), with X breaking out at f93 (5.48)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-26.3 dBFS) and Y (-26.4 dBFS) fail silent audio (> -60 dBFS). Both also break early at f20, execute oversized multi-beat profile punches with wrench disappearance and pedestal/foot displacement (ped_S 4.08 / 3.06, lo_S 5.27 / 9.90), and fail f46 recovery (tailF72_end_maxUpE 7.36 / 9.92)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 (startHoldF0_16_maxUpS 2.26), breaks early at f20 (up_S 6.12) into a multi-beat windup and ~90-degree profile punch peaking late at f42 (maxUpperVsStart 14.06, maxPedestalVsStart 4.08, maxLowerVsStart 5.27) where the wrench vanishes at f44-f52, misses f46 return (tailF72_end_maxUpE 7.36), recovers briefly at f80-f88 (3.05-2.97), and breaks out at the tail (f92-f93 up_E 4.82-5.48, lo_S 4.84, ped_S 2.55). Non-silent audio (-26.3 dBFS).",
+    "Y": "Holds f0-f16 (startHoldF0_16_maxUpS 2.25), breaks early at f20 (up_S 7.77) into an oversized multi-beat wrench-raise and ~90-degree wide-stride profile punch peaking late at f43 (maxUpperVsStart 17.08, maxLowerVsStart 9.90, maxPedestalVsStart 3.06) where the wrench vanishes at f44-f62, recovering only at f84-f93 (3.21-3.03, tailF72_end_maxUpE 9.92). Non-silent audio (-26.4 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Daisy_LungeAttack remains authority. Both variants fail silent audio (-26.3 / -26.4 dBFS), break early at f20 into oversized late profile punches (f42 / f43) with wrench disappearance (f44-f52 / f44-f62) and pedestal/boot displacement (ped_S 4.08 / 3.06, lo_S 5.27 / 9.90), and fail f46 recovery (tailF72_end_maxUpE 7.36 / 9.92; X breaks out at f93 up_E 5.48)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/LungeAttack/A/ref.mp4",
+      "sha256": "c0e458d3026f2b8d85fa77164aa5c28e0f61adcd0f39b87df35b48d5000fcc79"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/LungeAttack/B/ref.mp4",
+      "sha256": "94dda6a7247ff34a20e022fe94815ab0d09fb6c3b3cc5b8baec31412de708bea"
+    }
+  ],
+  "packet": {
+    "packetId": "a9e2b4ffd8df20886ceceeba9a3bab23b0bf7f73e9c7dd4053ce22bf91442499",
+    "clipId": "Daisy-LungeAttack",
+    "variantMapSha256": "f5be0ba5f3e0762cb5b278c7eaafb950fc2b7f4ac3cf815090c885e127cc1e3b",
+    "payloadSha256": {
+      "brief.md": "8093e176a00c18e64d5f13d12b9bf6c4041feff821802a9dca2b3f3a76e15453",
+      "end.png": "8aec68d9ad60c29a246d847cc8ad1a6e644d0b130597592d11f3c390619d1369",
+      "figure.png": "8aec68d9ad60c29a246d847cc8ad1a6e644d0b130597592d11f3c390619d1369",
+      "metrics.json": "6f00039cc915068babc8b5837fec3215ba0b96d7e667b729710fd71ecdf7c2a6",
+      "native-f7.png": "8758f40c1b62255fca9796a89a0a8b48fc391fc293166aae680031d0d9a09333",
+      "profile.png": "852af7383096ebfaedaae806e141850b44140a053be186673edba7716f33ff55",
+      "X-dense.jpg": "7fba7406610f45886d6a7650604c28b8e56379422eaed49f21e553cd2698d825",
+      "X-frames.jpg": "34bf03b6c7caf6584cdd08d866df4d0e5d01590509079b0651d645ccb662d16c",
+      "X.mp4": "7ac768250712ed185dc6bd6cc7f1367b6724caa813fb63aa02a6740f395c88e7",
+      "Y-dense.jpg": "2392354aee343165dc0dc7f146251eb93be4bb77021ea6035c2d5a9f12f59841",
+      "Y-frames.jpg": "811f5328f1b04573465199659193eb0c9f762f870105740ffe1db126597db9d3",
+      "Y.mp4": "282e0744e69fc356bb6afb7eaa6d0f9b33459af5fb3432a6803a429ca1655dcb"
+    }
+  }
+}
