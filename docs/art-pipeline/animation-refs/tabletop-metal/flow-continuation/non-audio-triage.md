@@ -18,8 +18,8 @@
 
 | Sub-Queue | Total Clips | Verified Pairs | Status Breakdown |
 | --- | ---: | ---: | --- |
-| `merlin-cast-preview-r2` | 4 | 0 | planned: 4 |
-| `rosencrantz-pair-h2` | 4 | 0 | planned: 4 |
+| `merlin-cast-preview-r2` | 4 | 4 | retake: 4 |
+| `rosencrantz-pair-h2` | 4 | 4 | retake: 4 |
 | `pilot-retakes` | 6 | 0 | planned: 6 |
 | `wolf-jabberwock-h2` | 14 | 6 | planned: 8, retake: 6 |
 | `jackalope-kakodaemon-h2` | 8 | 8 | retake: 8 |
