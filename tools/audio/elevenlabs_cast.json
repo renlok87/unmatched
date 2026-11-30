@@ -1,0 +1,256 @@
+{
+  "schema": "unmatched.elevenlabs-voice-cast/1",
+  "default_model": "eleven_v4",
+  "fallback_model": "eleven_multilingual_v2",
+  "output_format": "pcm_48000",
+  "terms_url": "https://elevenlabs.io/terms-of-use",
+  "voices": {
+    "BLACKBEARD": {
+      "voice_id": "6VgigPFWF0sNZy1BthVg",
+      "voice_name": "Captain Blackbeard - Gritty Pirate Voice",
+      "folder": "Blackbeard",
+      "voice_settings": {"stability": 0.45, "similarity_boost": 0.80, "style": 0.25},
+      "style_tag": "[gruff, commanding pirate captain]",
+      "effort_prompts": {
+        "ATTACK": ["[short low exertion grunt] Hngh!", "[sharp physical grunt] Hah!", "[forceful strike grunt] Ugh!"],
+        "HURT": ["[brief sharp pain grunt] Gah!", "[short pained grunt] Ugh!", "[sharp wince] Ngh!"],
+        "HURT-BIG": ["[heavy winded impact groan] Uughh!", "[rough heavy pain groan] Aaaargh!", "[knocked-out breath] Huugh!"],
+        "DEATH": ["[low failing exhale groan] Aaaagh...", "[fading final groan] Uuugh...", "[heavy dying sigh] Haaah..."]
+      }
+    },
+    "PANDORA": {
+      "voice_id": "Z3R5wn05IrDiVCyEkUrK",
+      "voice_name": "Arabella - Mysterious and Emotive",
+      "folder": "Pandora",
+      "voice_settings": {"stability": 0.50, "similarity_boost": 0.80, "style": 0.20},
+      "style_tag": "[calm, cautious, expressive]",
+      "effort_prompts": {
+        "ATTACK": ["[brief forceful breath] Hah!", "[sharp exertion] Hngh!", "[quick effort] Huh!"],
+        "HURT": ["[short startled gasp] Ah!", "[brief pained wince] Oh!", "[sharp inhale gasp] Ngh!"],
+        "HURT-BIG": ["[strained sharp yelp] Aah!", "[pained breathless gasp] Uugh!", "[sharp winded cry] Ohh!"],
+        "DEATH": ["[fading uneven exhale] Aaaah...", "[weak fading sigh] Ohhh...", "[dying breath] Haaah..."]
+      }
+    },
+    "NIKOLATESLA": {
+      "voice_id": "Xh5OictnmgRO4dff7pLm",
+      "voice_name": "Viktor - Bold, Slavic and Impatient",
+      "folder": "NikolaTesla",
+      "voice_settings": {"stability": 0.50, "similarity_boost": 0.80, "style": 0.20},
+      "style_tag": "[focused, intense inventor]",
+      "effort_prompts": {
+        "ATTACK": ["[sharp exertion] Hah!", "[quick effort grunt] Hngh!", "[tense strike] Tsk!"],
+        "HURT": ["[brief sharp grunt] Ngh!", "[short pained grunt] Agh!", "[sharp shock gasp] Gah!"],
+        "HURT-BIG": ["[heavy strained groan] Uughh!", "[sharp pained cry] Aaagh!", "[winded impact] Huugh!"],
+        "DEATH": ["[failing exhausted exhale] Aaaah...", "[fading groan] Uuugh...", "[quiet dying breath] Haaah..."]
+      }
+    },
+    "GOLDENBAT": {
+      "voice_id": "bwCXcoVxWNYMlC6Esa8u",
+      "voice_name": "Matthew Schmitz - Gravel, Deep Anti-Hero",
+      "folder": "GoldenBat",
+      "voice_settings": {"stability": 0.45, "similarity_boost": 0.82, "style": 0.30},
+      "style_tag": "[deep, grim, resonant protector]",
+      "effort_prompts": {
+        "ATTACK": ["[deep forceful exertion] Hah!", "[heavy strike grunt] Hngh!", "[booming effort] Rrah!"],
+        "HURT": ["[deep terse grunt] Grh!", "[low pained grunt] Ugh!", "[sharp impact grunt] Ngh!"],
+        "HURT-BIG": ["[deep staggering groan] Uuuugh!", "[heavy dark groan] Aaaargh!", "[deep winded exhale] Huugh!"],
+        "DEATH": ["[deep fading groan] Aaaagh...", "[low echoing exhale] Uuuugh...", "[fading final breath] Haaah..."]
+      }
+    },
+    "HARRYHOUDINI": {
+      "voice_id": "Hsmirri4X6khvaZNtgT5",
+      "voice_name": "Chris - Charismatic, Warm, Confident",
+      "folder": "HarryHoudini",
+      "voice_settings": {"stability": 0.48, "similarity_boost": 0.80, "style": 0.25},
+      "style_tag": "[charismatic, poised stage showman]",
+      "effort_prompts": {
+        "ATTACK": ["[nimble sharp exertion] Hah!", "[quick effort] Hngh!", "[swift strike] Hup!"],
+        "HURT": ["[sharp terse grunt] Ugh!", "[quick wince] Ngh!", "[brief impact grunt] Gah!"],
+        "HURT-BIG": ["[winded heavy grunt] Uughh!", "[pained groan] Aaagh!", "[breathless impact] Huugh!"],
+        "DEATH": ["[fading exhausted exhale] Aaaah...", "[weak collapsing sigh] Uuugh...", "[quiet final breath] Haaah..."]
+      }
+    },
+    "THEGENIE": {
+      "voice_id": "6cQk8ev1tWWjRhE1DpR8",
+      "voice_name": "Pharaoh - Deep Middle Eastern",
+      "folder": "TheGenie",
+      "voice_settings": {"stability": 0.48, "similarity_boost": 0.80, "style": 0.25},
+      "style_tag": "[resonant, unhurried, enigmatic]",
+      "effort_prompts": {
+        "ATTACK": ["[resonant sharp exertion] Hah!", "[booming strike effort] Hngh!", "[forceful breath] Hraah!"],
+        "HURT": ["[low surprised grunt] Ugh!", "[brief pained grunt] Agh!", "[sharp wince] Ngh!"],
+        "HURT-BIG": ["[deep resonant groan] Uuuugh!", "[heavy pained roar] Aaaagh!", "[winded breath] Huugh!"],
+        "DEATH": ["[echoing fading exhale] Aaaaah...", "[deep vanishing groan] Uuugh...", "[long fading sigh] Haaah..."]
+      }
+    },
+    "SUNWUKONG": {
+      "voice_id": "S0ypc51SmsvcKXTWvjqJ",
+      "voice_name": "Kai - Energetic Anime Hero",
+      "folder": "SunWukong",
+      "voice_settings": {"stability": 0.42, "similarity_boost": 0.80, "style": 0.30},
+      "style_tag": "[lively, cheeky, agile]",
+      "effort_prompts": {
+        "ATTACK": ["[sharp agile martial yell] Hah!", "[quick playful exertion] Hya!", "[swift strike grunt] Hup!"],
+        "HURT": ["[sharp startled grunt] Agh!", "[quick wince] Ngh!", "[brief impact grunt] Ugh!"],
+        "HURT-BIG": ["[winded strained groan] Uughh!", "[sharp pained yell] Aaagh!", "[staggered gasp] Gah!"],
+        "DEATH": ["[fading defeated groan] Aaaagh...", "[weak breathless exhale] Uuugh...", "[fading sigh] Haaah..."]
+      }
+    },
+    "DRJEKYLL": {
+      "voice_id": "zVEeCjaqbVNAOw2IcbnA",
+      "voice_name": "Lex - Englishman",
+      "folder": "DrJekyll",
+      "voice_settings": {"stability": 0.55, "similarity_boost": 0.82, "style": 0.15},
+      "style_tag": "[composed, articulate Victorian physician]",
+      "effort_prompts": {
+        "ATTACK": ["[restrained sharp exertion] Hah!", "[tense effort] Hngh!", "[brief strike breath] Huh!"],
+        "HURT": ["[sharp restrained wince] Agh!", "[brief pained gasp] Ngh!", "[terse grunt] Ugh!"],
+        "HURT-BIG": ["[strained pained groan] Uughh!", "[winded gasp] Aaagh!", "[sharp stagger] Ohh!"],
+        "DEATH": ["[fading weak exhale] Aaaah...", "[quiet collapsing sigh] Uuugh...", "[final breath] Haaah..."]
+      }
+    },
+    "MRHYDE": {
+      "voice_id": "wXvR48IpOq9HACltTmt7",
+      "voice_name": "Dante - Growly and Menacing Monster",
+      "folder": "MrHyde",
+      "voice_settings": {"stability": 0.38, "similarity_boost": 0.82, "style": 0.35},
+      "style_tag": "[feral, snarling, guttural]",
+      "effort_prompts": {
+        "ATTACK": ["[feral guttural snarl] Rrah!", "[brutal exertion grunt] Graah!", "[heavy strike snarl] Hngh!"],
+        "HURT": ["[guttural pained snarl] Grh!", "[rough impact grunt] Agh!", "[feral growl] Ngh!"],
+        "HURT-BIG": ["[heavy monstrous roar of pain] Rraaagh!", "[deep staggered groan] Uuuugh!", "[brutal winded snarl] Gaaah!"],
+        "DEATH": ["[guttural collapsing groan] Aaaargh...", "[fading monstrous growl] Uuuugh...", "[heavy dying exhale] Rraah..."]
+      }
+    },
+    "YENNENGA": {
+      "voice_id": "8B4Pfz8BwZh0sAFOespj",
+      "voice_name": "Ira Queen - Natural, Boomy Narrator",
+      "folder": "Yennenga",
+      "voice_settings": {"stability": 0.50, "similarity_boost": 0.80, "style": 0.25},
+      "style_tag": "[resolute, commanding warrior queen]",
+      "effort_prompts": {
+        "ATTACK": ["[strong warrior exertion] Hah!", "[sharp battle effort] Hya!", "[forceful strike grunt] Hngh!"],
+        "HURT": ["[terse tough grunt] Ngh!", "[brief sharp wince] Agh!", "[short impact grunt] Ugh!"],
+        "HURT-BIG": ["[heavy winded groan] Uughh!", "[strained fierce cry] Aaagh!", "[sharp stagger] Gah!"],
+        "DEATH": ["[dignified fading exhale] Aaaah...", "[weak final groan] Uuugh...", "[fading breath] Haaah..."]
+      }
+    },
+    "BLOODYMARY": {
+      "voice_id": "1rnYMVDXZksVr6x7pZPX",
+      "voice_name": "Veda Sky - Suspense & Horror Storyteller",
+      "folder": "BloodyMary",
+      "voice_settings": {"stability": 0.48, "similarity_boost": 0.80, "style": 0.25},
+      "style_tag": "[quiet, eerie, ghostly whisper]",
+      "effort_prompts": {
+        "ATTACK": ["[sharp chilling hiss-exhale] Hah!", "[eerie swift breath] Hss!", "[cold exertion] Ngh!"],
+        "HURT": ["[chilling startled gasp] Ah!", "[quiet eerie wince] Oh!", "[sharp hollow gasp] Ngh!"],
+        "HURT-BIG": ["[haunting strained cry] Aaaah!", "[hollow pained gasp] Uugh!", "[eerie shuddering breath] Ohhh!"],
+        "DEATH": ["[fading ghostly sigh] Haaaah...", "[hollow vanishing exhale] Aaaah...", "[whispering fade] Ohhh..."]
+      }
+    },
+    "ACHILLES": {
+      "voice_id": "dnHIANkC4u76O6OE22jT",
+      "voice_name": "Clive - Inspiring and Determined Hero",
+      "folder": "Achilles",
+      "voice_settings": {"stability": 0.45, "similarity_boost": 0.80, "style": 0.25},
+      "style_tag": "[stern, fierce Achaean warrior]",
+      "effort_prompts": {
+        "ATTACK": ["[fierce warrior shout] Hah!", "[sharp spear-thrust grunt] Hngh!", "[strong strike effort] Rrah!"],
+        "HURT": ["[sharp warrior grunt] Agh!", "[terse impact grunt] Ngh!", "[brief pained grunt] Ugh!"],
+        "HURT-BIG": ["[heavy battle groan] Uughh!", "[fierce pained roar] Aaaagh!", "[winded stagger] Gah!"],
+        "DEATH": ["[heavy heroic final exhale] Aaaagh...", "[fading warrior groan] Uuugh...", "[quiet dying breath] Haaah..."]
+      }
+    },
+    "BEOWULF": {
+      "voice_id": "ljo9gAlSqKOvF6D8sOsX",
+      "voice_name": "Viking Bjorn - Epic Medieval Raider",
+      "folder": "Beowulf",
+      "voice_settings": {"stability": 0.45, "similarity_boost": 0.82, "style": 0.25},
+      "style_tag": "[deep, weathered Nordic warrior]",
+      "effort_prompts": {
+        "ATTACK": ["[heavy deep strike grunt] Hah!", "[booming exertion] Rrah!", "[rough effort] Hngh!"],
+        "HURT": ["[deep rough grunt] Grh!", "[low impact grunt] Ugh!", "[terse wince] Ngh!"],
+        "HURT-BIG": ["[deep booming groan] Uuuugh!", "[heavy pained roar] Aaaargh!", "[winded impact] Huugh!"],
+        "DEATH": ["[deep failing exhale] Aaaagh...", "[low fading groan] Uuuugh...", "[final breath] Haaah..."]
+      }
+    },
+    "LITTLERED": {
+      "voice_id": "i4CzbCVWoqvD0P1QJCUL",
+      "voice_name": "Ivy - Spirited, Lively, Daring",
+      "folder": "LittleRed",
+      "voice_settings": {"stability": 0.48, "similarity_boost": 0.80, "style": 0.22},
+      "style_tag": "[young, focused, sharp-witted]",
+      "effort_prompts": {
+        "ATTACK": ["[quick sharp exertion] Hah!", "[spirited strike effort] Hya!", "[brief swing grunt] Hup!"],
+        "HURT": ["[short startled gasp] Ah!", "[quick wince] Ngh!", "[sharp impact grunt] Ugh!"],
+        "HURT-BIG": ["[strained winded cry] Aaah!", "[sharp pained gasp] Uugh!", "[knocked-back breath] Ohh!"],
+        "DEATH": ["[fading exhausted sigh] Aaaah...", "[weak uneven exhale] Ohhh...", "[quiet final breath] Haaah..."]
+      }
+    },
+    "ROBINHOOD": {
+      "voice_id": "uk7wwhXdWYHKKZ8KTCVw",
+      "voice_name": "Miles - Youthful, Bright and Charming",
+      "folder": "RobinHood",
+      "voice_settings": {"stability": 0.46, "similarity_boost": 0.80, "style": 0.25},
+      "style_tag": "[brisk, nimble English outlaw]",
+      "effort_prompts": {
+        "ATTACK": ["[quick crisp exertion] Hah!", "[sharp bowstring release] Hup!", "[swift effort] Hngh!"],
+        "HURT": ["[quick startled grunt] Agh!", "[sharp wince] Ngh!", "[brief impact] Ugh!"],
+        "HURT-BIG": ["[winded groan] Uughh!", "[strained pained grunt] Aaagh!", "[sharp stagger] Gah!"],
+        "DEATH": ["[fading breathless exhale] Aaaah...", "[weak collapsing groan] Uuugh...", "[final sigh] Haaah..."]
+      }
+    },
+    "BRUCELEE": {
+      "voice_id": "rOVKXrU0YcQMzmTNwaDq",
+      "voice_name": "Louis - Asian, Conversation & Casual",
+      "folder": "BruceLee",
+      "voice_settings": {"stability": 0.50, "similarity_boost": 0.80, "style": 0.20},
+      "style_tag": "[restrained, crisp, disciplined martial artist]",
+      "effort_prompts": {
+        "ATTACK": ["[crisp sharp martial kiai] Hah!", "[fast snapping strike] Hya!", "[focused short exertion] Hup!"],
+        "HURT": ["[tight disciplined grunt] Ngh!", "[brief impact grunt] Ugh!", "[sharp breath] Agh!"],
+        "HURT-BIG": ["[heavy winded impact] Uughh!", "[strained gasp] Aaagh!", "[sharp forced exhale] Huugh!"],
+        "DEATH": ["[quiet failing exhale] Aaaah...", "[controlled fading groan] Uuugh...", "[final breath] Haaah..."]
+      }
+    },
+    "SHERLOCKHOLMES": {
+      "voice_id": "Ioq2c1GJee5RyqeoBIH3",
+      "voice_name": "Dan - Clean, Neutral and Sharp",
+      "folder": "SherlockHolmes",
+      "voice_settings": {"stability": 0.55, "similarity_boost": 0.80, "style": 0.15},
+      "style_tag": "[collected, crisp, analytical British detective]",
+      "effort_prompts": {
+        "ATTACK": ["[crisp measured exertion] Hah!", "[sharp clipped effort] Hngh!", "[brief strike breath] Hup!"],
+        "HURT": ["[clipped sharp wince] Ngh!", "[brief startled grunt] Agh!", "[terse impact] Ugh!"],
+        "HURT-BIG": ["[strained winded groan] Uughh!", "[sharp pained exhale] Aaagh!", "[heavy stagger] Gah!"],
+        "DEATH": ["[composed fading exhale] Aaaah...", "[weak final sigh] Uuugh...", "[quiet breath] Haaah..."]
+      }
+    },
+    "SINBAD": {
+      "voice_id": "uEs4hyGRdNLLJMFsxCkz",
+      "voice_name": "Mekawy - calm, clear Middle easterner",
+      "folder": "Sinbad",
+      "voice_settings": {"stability": 0.48, "similarity_boost": 0.80, "style": 0.25},
+      "style_tag": "[confident, warm, seasoned voyager]",
+      "effort_prompts": {
+        "ATTACK": ["[bold sharp exertion] Hah!", "[swift cutlass effort] Hya!", "[strong strike grunt] Hngh!"],
+        "HURT": ["[sharp impact grunt] Agh!", "[brief wince] Ngh!", "[short grunt] Ugh!"],
+        "HURT-BIG": ["[heavy winded groan] Uughh!", "[strained battle cry] Aaagh!", "[rough stagger] Gah!"],
+        "DEATH": ["[fading heavy exhale] Aaaagh...", "[weary final groan] Uuugh...", "[fading sigh] Haaah..."]
+      }
+    },
+    "MUHAMMADALI": {
+      "voice_id": "rdDUoCO1RjwdMmNjmhHV",
+      "voice_name": "Jon Paul - Charismatic and Flowy",
+      "folder": "MuhammadAli",
+      "voice_settings": {"stability": 0.45, "similarity_boost": 0.80, "style": 0.28},
+      "style_tag": "[energetic, rhythmic, confident boxer]",
+      "effort_prompts": {
+        "ATTACK": ["[sharp boxing punch exhale] Hah!", "[crisp jab exhale] Hss!", "[quick heavy punch] Hup!"],
+        "HURT": ["[tight body-shot grunt] Ugh!", "[sharp breath] Ngh!", "[brief impact grunt] Agh!"],
+        "HURT-BIG": ["[heavy knockdown groan] Uughh!", "[winded boxer gasp] Aaagh!", "[rough stagger] Huugh!"],
+        "DEATH": ["[exhausted fading exhale] Aaaah...", "[heavy collapsing groan] Uuugh...", "[final breath] Haaah..."]
+      }
+    }
+  }
+}

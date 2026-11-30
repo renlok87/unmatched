@@ -32,12 +32,12 @@
 | Sun Wukong | Подвижная интонация и короткие насмешки. Призыв клона после завершения выбора. |
 | Harry Houdini | Речь сценического исполнителя. Побег после усиления и сигнал Бесс. |
 | The Genie | Звучный и неторопливый голос. Условие сделки, расход карты и дополнительное действие. |
-| Blackbeard | Готовы тексты и привязки расходов дублонов и выкупа. Требуются записи и импорт. |
-| Pandora | Готовы тексты и привязки открытия. Реплика не сообщает закрытый результат предпросмотра. Требуются записи и импорт. |
+| Blackbeard | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки расходов дублонов и выкупа, `HeroSelectVoiceDelayMs` (`2260 мс`). [voice-production.json](../2026-11-29-blackbeard-pandora/voice-production.json) |
+| Pandora | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки открытия без раскрытия закрытого предпросмотра, `HeroSelectVoiceDelayMs` (`2260 мс`). [voice-production.json](../2026-11-29-blackbeard-pandora/voice-production.json) |
 | Nikola Tesla | Сосредоточенный голос изобретателя. Накопление и разряд катушки. |
 | Golden Bat | Мрачный голос защитника. Возвращение карты из сброса и усиление после схемы. |
 
-Сценарии, банки (`38` групп, `84` строки EN/RU), маршруты событий и исправленные Nanite-материалы Blackbeard и Pandora перенесены из `codex/blackbeard-pandora-voice` в `fix/admin-panel` (с защитой `HasVoBankAsset` до импорта WAV и привязкой `PIRATECREWMAN` для `Parley`). Записей SoundWave для этих героев пока нет — при импорте 84 WAV (ElevenLabs) также нужно добавить `BLACKBEARD` и `PANDORA` в `S08AudioCues::HeroSelectVoiceDelayMs` (`2260 мс` под стинги `2,16 с`).
+Сценарии, банки (`38` групп, `84` строки EN/RU), маршруты событий, исправленные Nanite-материалы и все `84` SoundWave Blackbeard и Pandora (ElevenLabs `eleven_v4`, `48 kHz mono`, `-19.4..-18.9 LUFS-I`, `TP <= -3.0 dBTP`, Wav2Vec2 `min 0.9091 / median 1.00`, `84/84` уникальных PCM) импортированы и интегрированы в `fix/admin-panel`, включая `HeroSelectVoiceDelayMs` (`2260 мс` под стинги `2,16 с`).
 
 ## Музыка
 

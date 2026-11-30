@@ -429,7 +429,8 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
     TestEqual(FString(Name) + TEXT(" selection voice follows the sting"),
               S08AudioCues::HeroSelectVoiceDelayMs(Key), 2000);
   }
-  for (const TCHAR* Name : {TEXT("Loki"), TEXT("Chupacabra"), TEXT("Annie Christmas"), TEXT("Dr. Jill Trent")}) {
+  for (const TCHAR* Name : {TEXT("Loki"), TEXT("Chupacabra"), TEXT("Annie Christmas"), TEXT("Dr. Jill Trent"),
+                            TEXT("Blackbeard"), TEXT("Pandora")}) {
     const FString Key = S08AudioBank::CharacterKey(Name);
     TestEqual(FString(Name) + TEXT(" selection voice follows the longer sting"),
               S08AudioCues::HeroSelectVoiceDelayMs(Key), 2260);
@@ -480,12 +481,8 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
   TestFalse("unregistered hero bank reports no asset", S08AudioCues::HasVoBankAsset(TEXT("UNREGISTERED"), TEXT("ATTACK")));
   TestFalse("empty event reports no asset", S08AudioCues::HasVoBankAsset(TEXT("ARTHUR"), FString()));
   for (const TCHAR* Hero : {TEXT("BLACKBEARD"), TEXT("PANDORA")}) {
-    const TArray<FString>* Bank = S08AudioBank::Find(FString::Printf(TEXT("VO-%s-ATTACK"), Hero));
-    const bool bOnDisk = Bank && Bank->ContainsByPredicate([](const FString& Path) {
-      return FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(Path));
-    });
-    TestEqual(FString(Hero) + TEXT(" HasVoBankAsset matches package presence"),
-              S08AudioCues::HasVoBankAsset(Hero, TEXT("ATTACK")), bOnDisk);
+    TestTrue(FString(Hero) + TEXT(" HasVoBankAsset reports available asset"),
+             S08AudioCues::HasVoBankAsset(Hero, TEXT("ATTACK")));
   }
 
   // Medusa's gaze head and the placement cascade
