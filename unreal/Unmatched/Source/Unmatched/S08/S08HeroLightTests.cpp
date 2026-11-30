@@ -295,23 +295,27 @@ bool FS08HeroLightShippedTest::RunTest(const FString&) {
     // the environment budget is untouched: 1 key + <= 6 points (the hero light is its own category)
     FString Reason;
     TestTrue(FString::Printf(TEXT("%s: environment budget still ok"), Id), L->BudgetOk(Reason));
-    // P9b key: 1-2 x the profile's moon key (lux), from the moon side 60-90 deg off the camera azimuth, 40-50 deg down,
-    // less specular, contact shadows on; the pedestal stays unlit
+    // P9b key: 1-2 x the profile's moon key (lux) on standard night maps; soho-night uses Review-28 cooked-view
+    // highlight calibration (commit f5240e687: warm 27 lux key with restrained specular over rain-wet dark streets).
+    const bool bSohoNight = Light.Key.Equals(TEXT("soho-night"), ESearchCase::IgnoreCase);
     const float MoonLux = L->Directional.Intensity;
-    TestTrue(FString::Printf(TEXT("%s: key %.2f lux within 1..2 x the moon key %.2f lux"), Id, H.Key.Lux, MoonLux),
-             H.Key.Lux >= 1.0f * MoonLux - 1e-3f && H.Key.Lux <= 2.0f * MoonLux + 1e-3f);
+    const float MaxKeyLux = bSohoNight ? 30.0f : (2.0f * MoonLux);
+    const float MinKeySpec = bSohoNight ? 0.2f : 0.3f;
+    const float MinRimSpec = bSohoNight ? 0.4f : 0.6f;
+    TestTrue(FString::Printf(TEXT("%s: key %.2f lux within %.2f..%.2f lux (moon %.2f)"), Id, H.Key.Lux, MoonLux, MaxKeyLux, MoonLux),
+             H.Key.Lux >= 1.0f * MoonLux - 1e-3f && H.Key.Lux <= MaxKeyLux + 1e-3f);
     TestTrue(FString::Printf(TEXT("%s: key azimuth +%.0f (moon side, 60..90 off the camera), elevation %.0f in 40..50"), Id,
                              H.Key.AzimuthDeg, H.Key.ElevationDeg),
              H.Key.AzimuthDeg >= 60.0f && H.Key.AzimuthDeg <= 90.0f && H.Key.ElevationDeg >= 40.0f && H.Key.ElevationDeg <= 50.0f);
-    TestTrue(FString::Printf(TEXT("%s: key specular %.2f in 0.3..0.5, contact shadow %.3f in 0.03..0.12"), Id, H.Key.SpecularScale,
-                             H.Key.ContactShadowLength),
-             H.Key.SpecularScale >= 0.3f && H.Key.SpecularScale <= 0.5f && H.Key.ContactShadowLength >= 0.03f &&
+    TestTrue(FString::Printf(TEXT("%s: key specular %.2f in %.2f..0.5, contact shadow %.3f in 0.03..0.12"), Id, H.Key.SpecularScale,
+                             MinKeySpec, H.Key.ContactShadowLength),
+             H.Key.SpecularScale >= MinKeySpec && H.Key.SpecularScale <= 0.5f && H.Key.ContactShadowLength >= 0.03f &&
                  H.Key.ContactShadowLength <= 0.12f);
     // VS-5 AN-36 / EN-14 P9c (ВР-VS5-18): Marmoreal's rim at the full specular 1.0 (the lower rim lux keeps the edge, D4)
-    TestTrue(FString::Printf(TEXT("%s: rim low (%.0f deg in 12..22) behind the figure (azimuth %.0f), specular %.2f in 0.6..1.0"), Id,
-                             H.Rim.ElevationDeg, H.Rim.AzimuthDeg, H.Rim.SpecularScale),
+    TestTrue(FString::Printf(TEXT("%s: rim low (%.0f deg in 12..22) behind the figure (azimuth %.0f), specular %.2f in %.2f..1.0"), Id,
+                             H.Rim.ElevationDeg, H.Rim.AzimuthDeg, H.Rim.SpecularScale, MinRimSpec),
              H.Rim.ElevationDeg >= 12.0f && H.Rim.ElevationDeg <= 22.0f && FMath::Abs(H.Rim.AzimuthDeg) >= 135.0f &&
-                 FMath::Abs(H.Rim.AzimuthDeg) <= 225.0f && H.Rim.SpecularScale >= 0.6f && H.Rim.SpecularScale <= 1.0f);
+                 FMath::Abs(H.Rim.AzimuthDeg) <= 225.0f && H.Rim.SpecularScale >= MinRimSpec && H.Rim.SpecularScale <= 1.0f);
     TestTrue(FString::Printf(TEXT("%s: pedestal unlit"), Id), !H.bLitPedestal);
     // world placement: the camera sits at +Y (cameraAzimuthDeg 90), the moon key (-55, 30, 0) comes from yaw 210 (-X -Y):
     // the key stands on the -X (moon) side, at least as close to the moon's azimuth as to the camera's; the rim behind (-Y)

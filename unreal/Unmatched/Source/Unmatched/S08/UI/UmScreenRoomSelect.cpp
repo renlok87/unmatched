@@ -633,31 +633,33 @@ void UUmScreenRoom::SelLayout() {
   Vis(BoardRow, bBoard, true);
   Vis(BackButton, bBoard, true);
   if (!bBoard) {
-    const float Medal = 140.0f * K;
-    P(VsMedal, Mid - 0.5f * Medal, SelTop + 96.0f * K, Medal, Medal);
-    const float CardW = FMath::Min(CW, 680.0f * K);
-    const float CardH = 268.0f * K + 40.0f;
-    const float CardX = Mid - 0.5f * CardW;
-    const float CardY = SelTop + 248.0f * K;
-    P(InfoCard, CardX, CardY, CardW, CardH);
-    P(InfoName, CardX + 24.0f, CardY + 16.0f * K, CardW - 48.0f, 40.0f);
-    P(InfoStats, CardX + 24.0f, CardY + 64.0f * K, CardW - 48.0f, 24.0f);
-    P(InfoSide, CardX + 24.0f, CardY + 94.0f * K, CardW - 48.0f, 24.0f);
-    P(AbilityScroll, CardX + 24.0f, CardY + 130.0f * K, CardW - 48.0f,
-      FMath::Max(24.0f, CardH - 130.0f * K - 60.0f));
-    if (InfoAbility) InfoAbility->SetWrapTextAt(CardW - 64.0f);
-    // Keep hero tiles and Random above the room footer at every supported viewport height.
     const int32 N = GetTileCount();
-    const float G = SelGap * K;
+    const bool bLargeRoster = N > 14;
+    const float Medal = (bLargeRoster ? 102.0f : 140.0f) * K;
+    P(VsMedal, Mid - 0.5f * Medal, SelTop + (bLargeRoster ? 94.0f : 96.0f) * K, Medal, Medal);
+    const float CardW = FMath::Min(CW, 680.0f * K);
+    const float CardH = (bLargeRoster ? 204.0f : 268.0f) * K + 40.0f;
+    const float CardX = Mid - 0.5f * CardW;
+    const float CardY = SelTop + (bLargeRoster ? 208.0f : 248.0f) * K;
+    P(InfoCard, CardX, CardY, CardW, CardH);
+    P(InfoName, CardX + 24.0f, CardY + 14.0f * K, CardW - 48.0f, 38.0f);
+    P(InfoStats, CardX + 24.0f, CardY + 58.0f * K, CardW - 48.0f, 24.0f);
+    P(InfoSide, CardX + 24.0f, CardY + 86.0f * K, CardW - 48.0f, 24.0f);
+    P(AbilityScroll, CardX + 24.0f, CardY + 118.0f * K, CardW - 48.0f,
+      FMath::Max(24.0f, CardH - 118.0f * K - 56.0f));
+    if (InfoAbility) InfoAbility->SetWrapTextAt(CardW - 64.0f);
+    // Keep hero tiles and Random readable above the room footer at every supported viewport height.
+    const float G = (bLargeRoster ? 8.0f : SelGap) * K;
+    const float Aspect = bLargeRoster ? 1.06f : (SelTileH / SelTileW);
     const int32 DefaultPerRow = FMath::Max(1, FMath::FloorToInt((CW + G) / (SelTileW * K + G)));
-    const int32 MaxRows = N > 22 ? 3 : 2;
+    const int32 MaxRows = N > 24 ? 4 : (N > 12 ? 3 : 2);
     const int32 PerRow = N > 0 && N <= 7 ? N : FMath::Max(DefaultPerRow, FMath::DivideAndRoundUp(N, MaxRows));
     const int32 Rows = FMath::DivideAndRoundUp(FMath::Max(1, N), PerRow);
     const float RowY = CardY + CardH + (Rows > 1 ? 12.0f : 40.0f) * K;
     const float FooterY = UmRoom::Layout(CanvasSu, bClassS).Bottom.Y;
-    const float RowH = FMath::Max(40.0f, (FooterY - RowY - Rows * G) / Rows);
-    const float TW = FMath::Min3(SelTileW * K, (CW + G) / PerRow - G, RowH * SelTileW / SelTileH);
-    const float TH = TW * SelTileH / SelTileW;
+    const float RowH = FMath::Max(44.0f, (FooterY - RowY - Rows * G) / Rows);
+    const float TW = FMath::Min3(SelTileW * K, (CW + G) / PerRow - G, RowH / Aspect);
+    const float TH = TW * Aspect;
     P(TileRow, CX0, RowY, CW, Rows * TH + (Rows - 1) * G);
     for (int32 I = 0; I < N; ++I) {
       const int32 R = I / PerRow, C = I % PerRow;

@@ -1824,19 +1824,37 @@ bool FS08BoardArtMapAssetsTest::RunTest(const FString&) {
     ++Checked;
     UTexture2D* Bc = LoadObject<UTexture2D>(nullptr, *M.BaseColorPath);
     UTexture2D* Mask = LoadObject<UTexture2D>(nullptr, *M.MaskPath);
-    UTexture2D* Sdf = LoadObject<UTexture2D>(nullptr, *M.SdfPath);
-    UTexture2D* Id = LoadObject<UTexture2D>(nullptr, *M.SpaceIdPath);
     UMaterialInstance* Mi = LoadObject<UMaterialInstance>(nullptr, *M.MaterialInstancePath);
-    if (!TestTrue(B.Id + TEXT(": four textures and the MI load"), Bc && Mask && Sdf && Id && Mi)) continue;
+    if (!TestTrue(B.Id + TEXT(": base color, mask and MI load"), Bc && Mask && Mi)) continue;
     TestTrue(B.Id + TEXT(": BC sRGB, default compression"), Bc->SRGB && Bc->CompressionSettings == TC_Default);
     TestTrue(B.Id + TEXT(": mask linear grayscale"), !Mask->SRGB && Mask->CompressionSettings == TC_Grayscale);
-    TestTrue(B.Id + TEXT(": SDF linear HDR (RGBA16F, 16-bit codes kept)"), !Sdf->SRGB && Sdf->CompressionSettings == TC_HDR);
-    TestTrue(B.Id + TEXT(": space ID linear half float, nearest"), !Id->SRGB && Id->CompressionSettings == TC_HalfFloat &&
-                                                                       Id->Filter == TF_Nearest);
 #if WITH_EDITORONLY_DATA
-    TestTrue(B.Id + TEXT(": space ID without mips"), Id->MipGenSettings == TMGS_NoMipmaps);
     TestTrue(B.Id + TEXT(": 4096 source"), Bc->Source.GetSizeX() == 4096 && Bc->Source.GetSizeY() == 4096);
 #endif
+    // Optional non-cooked data textures (GameSDF / SpaceID): validated strictly whenever imported.
+    if (!M.SdfPath.IsEmpty() && FPackageName::DoesPackageExist(M.SdfPath)) {
+      UTexture2D* Sdf = LoadObject<UTexture2D>(nullptr, *M.SdfPath);
+      if (TestNotNull(B.Id + TEXT(": SDF loads"), Sdf)) {
+        TestTrue(B.Id + TEXT(": SDF linear HDR (RGBA16F, 16-bit codes kept)"), !Sdf->SRGB && Sdf->CompressionSettings == TC_HDR);
+      }
+    }
+    if (!M.SpaceIdPath.IsEmpty() && FPackageName::DoesPackageExist(M.SpaceIdPath)) {
+      UTexture2D* Id = LoadObject<UTexture2D>(nullptr, *M.SpaceIdPath);
+      if (TestNotNull(B.Id + TEXT(": space ID loads"), Id)) {
+        TestTrue(B.Id + TEXT(": space ID linear half float, nearest"), !Id->SRGB && Id->CompressionSettings == TC_HalfFloat &&
+                                                                           Id->Filter == TF_Nearest);
+#if WITH_EDITORONLY_DATA
+        TestTrue(B.Id + TEXT(": space ID without mips"), Id->MipGenSettings == TMGS_NoMipmaps);
+#endif
+      }
+    }
+    // Authored 3D field maps carry an explicit field mesh + marker texture instead of sampled SDF/ID maps.
+    if (!M.FieldMeshPath.IsEmpty()) {
+      TestNotNull(B.Id + TEXT(": authored field mesh loads"), LoadObject<UStaticMesh>(nullptr, *M.FieldMeshPath));
+    }
+    if (!M.MarkerTexturePath.IsEmpty()) {
+      TestNotNull(B.Id + TEXT(": authored marker texture loads"), LoadObject<UTexture2D>(nullptr, *M.MarkerTexturePath));
+    }
     TestTrue(B.Id + TEXT(": parent /Game/EnvMaps/M_MapBoard"),
              Mi->Parent && Mi->Parent->GetPathName() == TEXT("/Game/EnvMaps/M_MapBoard.M_MapBoard"));
     UTexture* Bound = nullptr;
