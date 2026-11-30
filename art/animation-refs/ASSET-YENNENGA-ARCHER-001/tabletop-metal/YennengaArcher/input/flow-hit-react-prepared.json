@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "YennengaArcher-HitReact",
+  "projectTitle": "Unmatched — YennengaArcher HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/gemini-landscape.png",
+    "sha256": "c87370a9c1f82fb5e1a632d861bd234301139b17ac725337a0980f0148e3b738",
+    "endPath": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/gemini-landscape.png",
+    "endSHA256": "c87370a9c1f82fb5e1a632d861bd234301139b17ac725337a0980f0148e3b738",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/side.png",
+    "profileCheckSHA256": "a7dc5cadee47892118e17e2d5be45c454bfa6af90904829b570a299233ffb1ce",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/gemini-landscape.json",
+      "sha256": "466bed3955ae6aa20f2de8669de76c4948c38a30916bcb1f97722532e97e6da3"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "YennengaArcher",
+    "assetId": "ASSET-YENNENGA-ARCHER-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/YennengaArcher/H2Anim/AM_YennengaArcher_HitReact.AM_YennengaArcher_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/YennengaArcher/H2Anim/AM_YennengaArcher_HitReact.uasset",
+      "sha256": "f0960d7565c2b5a94f2d52d4137dc42e74ebbf31195e2c486105fd78cec2154e"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261129-combat-motion-source/AM_YennengaArcher_HitReact.fbx",
+      "sha256": "3a3a0f8c99d341d8fee4a9631a513f1176a906ef5308ecff12b98975eb16dfe1"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/HitReact/review.json",
+  "variants": [
+    {
+      "id": "YennengaArcher-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver African warrior archer tabletop miniature in the identical supplied Start and End images. Keep his headband over tight-curled hair, sculpted profile face, closed mouth, draped shoulder shawl and patterned warrior tunic, strapped sandals planted on their marks, single tall recurve bow with taut bowstring held upright in his left hand, empty right hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/HitReact/A/run.json",
+        "sha256": "ca1fc1256b04c6d9d566590ab048e3bdfe72098094b9b87e7dff010faece6fca"
+      }
+    },
+    {
+      "id": "YennengaArcher-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver African warrior archer tabletop miniature in the identical supplied Start and End images. Keep his headband over tight-curled hair, sculpted profile face, closed mouth, draped shoulder shawl and patterned warrior tunic, strapped sandals planted on their marks, single tall recurve bow with taut bowstring held upright in his left hand, empty right hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/HitReact/B/run.json",
+        "sha256": "d9760c9d15203bdf15a3cf706b9febdeb5a09663b323f223c5ebf836849538fb"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/yennenga-archer-hit-f2.png",
+    "sha256": "e2b7cc46b4c9cbe409c1a62e1711bf1cd0dc6220179db9343fd3748c652f7643",
+    "proof": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/flow-native-hit-react.json",
+    "proofSHA256": "e94259f770b619cdb1af241e3462b158703f0fcd37af2a1c409a2db5ff57580e",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

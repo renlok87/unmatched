@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "YennengaArcher-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "8602de606258d3078f9524ad8315d33885f725743db84c92b268037dcab7fdbd",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-46.7 dBFS) and Y (-23.2 dBFS) fail silent audio (> -60 dBFS). Neither settles cleanly into end.png by f53 and holds through f95: both overshoot into deep bows (up_E 15.88 at f64 / 13.58 at f72) and rebound/yaw at f92-f93 (f93 up_E 8.92 / 7.74, lo_S 6.16 / 5.81)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake for both: non-silent audio (-46.7 / -23.2 dBFS), neither settles into end.png across f53-f93 (tailF72_end_maxUpE 15.19 / 13.58, bowing forward instead until a brief f88 pass-through and f92-f93 rebound with lo_S 6.16 / 5.81), and Y breaks start hold early (f12-f16 up_S 3.57/4.83)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max_volume -46.7 dBFS, mean -65.2 dBFS). Holds f0-f20 (startHoldF0_16_maxUpS 2.12), breaks at f24 (up_S 4.11), overshoots end.png into a deep forward waist bow across f36-f76 (peak f64 mad 15.87, up_E 15.88), briefly passes near end.png at f88 (up_E 3.28), and rebounds/yaws at f92-f93 (f93 up_E 8.92, lo_S 6.16, ped_S 2.66; tailF72_end_maxUpE 15.19).",
+    "Y": "Non-silent audio (max_volume -23.2 dBFS, mean -58.3 dBFS). Breaks start hold early at f12-f16 (up_S 3.57/4.83, startHoldF0_16_maxUpS 4.83), stalls across f20-f36 (5.14-5.48), overshoots end.png into a deep forward waist bow across f48-f84 (peak f72 mad 13.88, up_E 13.58), touches up_E 3.37 at f88, and rebounds/yaws at f92-f93 (f93 up_E 7.74, lo_S 5.81, ped_S 2.56; tailF72_end_maxUpE 13.58)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_YennengaArcher_DeathSettle remains authority. Both variants fail silent audio (-46.7 / -23.2 dBFS) and fail to settle into end.png across f53-f93 (tailF72_end_maxUpE 15.19 / 13.58): both overshoot into deep forward waist bows (f64 up_E 15.88 / f72 up_E 13.58) and rebound/yaw at f92-f93 (lo_S 6.16 / 5.81), and Y breaks start hold early at f12-f16."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/DeathSettle/A/ref.mp4",
+      "sha256": "ea980563128865a833d31c2d5e20fab43c1271fc6fb47f15b5e699d6f20ff01b"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/DeathSettle/B/ref.mp4",
+      "sha256": "10d204dd2eaa6732c818657cdc7c7d607f1d9ba98c37d2fa09bcb0933af2f4d7"
+    }
+  ],
+  "packet": {
+    "packetId": "8602de606258d3078f9524ad8315d33885f725743db84c92b268037dcab7fdbd",
+    "clipId": "YennengaArcher-DeathSettle",
+    "variantMapSha256": "526e5b371d04df94370d6650ac49120edbb380ec273174f8689f36d8ca4bab82",
+    "payloadSha256": {
+      "brief.md": "ff015837952d5012ec990f8fa588b4afe3a568b17d6b9c1b5b004bf5936b2659",
+      "end.png": "e26b38e91f527804d1b521ba2e408db3e53222635b02043a9a3fe352c0a548c9",
+      "figure.png": "c87370a9c1f82fb5e1a632d861bd234301139b17ac725337a0980f0148e3b738",
+      "metrics.json": "5caac14d7b2184244f1ac81a8191afd63f7b3ed13afa1532d58e89c3a9374973",
+      "profile.png": "a7dc5cadee47892118e17e2d5be45c454bfa6af90904829b570a299233ffb1ce",
+      "X-dense.jpg": "7157e1ce450deccddccd81a1c72292ae837837636708fa7eca26769d875fa6ef",
+      "X-frames.jpg": "dfcbdd9f5a883f5499154ec89bb1857378992a788fbe3332d226250bb778c4a0",
+      "X.mp4": "4a3900d798b849b2f01811420f24bff59d9fa95939886f46060aa9895ca25b5c",
+      "Y-dense.jpg": "c676a36c8bb21b41d18ae8fb752938199ecb891b5d239f29ee9778e52c505ea2",
+      "Y-frames.jpg": "cf00d9b4891e2069494955082e152ec2c8d0603da71a0e84cbf2e43a70b96ed2",
+      "Y.mp4": "891bc061f5e0fd62507c02f5730ccf1c6931f67f3c37e514e80e4d9cb1deac3b"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "YennengaArcher-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "24bb927b15cfc95e7555a534f1c474aa63fed44dc4e8ecbffae414a6fbb470ed",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-5.5 dBFS) and Y (-34.3 dBFS) fail silent audio (> -60 dBFS). Both have severe pedestal shifts (4.99 / 4.90) and break out at the tail (f93 6.87 / 6.72); X also performs a bow-draw with hallucinated arrow/projectile instead of a hit-flinch, and Y breaks early (f16-f20)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake for both: non-silent audio (-5.5 / -34.3 dBFS), wrong bow-firing action and secondary drift in X (f30 mad 17.22, f68 up_S 8.83), oversized backward head-snap with pedestal shift in Y (f28 mad 12.45, ped_S 4.90 vs native-f2.png), and both rebound at f92-f93 (tailF72_end_maxUpE 8.28 / 6.72)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max_volume -5.5 dBFS, mean -44.6 dBFS). Wrong action: holds f0-f20 (startHoldF0_16_maxUpS 2.14), then instead of a hit-flinch draws bow and fires a hallucinated arrow/projectile puff at f30-f36 (peak f30 mad 17.22, maxPedestalVsStart 4.99), drifts/turns across f44-f84 (f68 up_S 8.83, maxLowerVsStart 6.89), briefly touches up_E 3.15 at f88, and rebounds at f92-f93 (up_E 6.56-6.87, lo_S 4.86; tailF72_end_maxUpE 8.28).",
+    "Y": "Non-silent audio (max_volume -34.3 dBFS, mean -63.5 dBFS). Breaks start hold early at f16-f20 (3.17-10.15) into an exaggerated backward head-snap vs native-f2.png across f20-f36 (peak f28 mad 12.45, maxPedestalVsStart 4.90, lo_S 3.98), settles near end.png across f44-f88 (up_E 2.48-2.99), then breaks out badly at f92-f93 (up_E 6.08-6.72, lo_S 4.07; tailF72_end_maxUpE 6.72)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_YennengaArcher_HitReact remains authority. Both variants fail silent audio (-5.5 / -34.3 dBFS), suffer severe pedestal shift (4.99 / 4.90), and break out at the f92-f93 tail (6.87 / 6.72); X performs a wrong bow-firing action with hallucinated projectile blur (f30 mad 17.22) and Y executes an oversized early backward head-snap (f16-f20 break, f28 mad 12.45)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/HitReact/A/ref.mp4",
+      "sha256": "124e1711b5fb24baf3c5e99ccf73d61129c8effb7cafb4d399a73cb0c6c23655"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/HitReact/B/ref.mp4",
+      "sha256": "6a268457bcd79cc8eb59376936db07dbe2429457a680f9745da6f5ae02069d0e"
+    }
+  ],
+  "packet": {
+    "packetId": "24bb927b15cfc95e7555a534f1c474aa63fed44dc4e8ecbffae414a6fbb470ed",
+    "clipId": "YennengaArcher-HitReact",
+    "variantMapSha256": "756597a26ff6ae0858856d6c008964ad2ae86afbfec7fc6a0006d060a2978e3f",
+    "payloadSha256": {
+      "brief.md": "5ad826b75e3475f5754141840a299cb212e5b390c36dc3577e21ce67a6a183f1",
+      "end.png": "c87370a9c1f82fb5e1a632d861bd234301139b17ac725337a0980f0148e3b738",
+      "figure.png": "c87370a9c1f82fb5e1a632d861bd234301139b17ac725337a0980f0148e3b738",
+      "metrics.json": "11b3c54b7d22a235908cb6ac5ed269752a760913cf64e44f7234fbb9afd9379b",
+      "native-f2.png": "e2b7cc46b4c9cbe409c1a62e1711bf1cd0dc6220179db9343fd3748c652f7643",
+      "profile.png": "a7dc5cadee47892118e17e2d5be45c454bfa6af90904829b570a299233ffb1ce",
+      "X-dense.jpg": "e9683bfff12c2f5753f5fc7a5c70b0f0e62ef6a657ef428f264563a2dbc7d41e",
+      "X-frames.jpg": "244bdf609dbbc035953593fc43085104ba4e07dc653ca5c08db73a4b4298da22",
+      "X.mp4": "e4c4c2c2517759254cb89e683fcad64c51154fd750e895ce3b62d4de9c3f8b12",
+      "Y-dense.jpg": "cabfa21d48779fb0d4356b4ee8ef0dd04946408447ed8d73dc7dae3bec008e46",
+      "Y-frames.jpg": "01882fc15e9bf879085a0389da4d3e827c70b68da87114cd47a50259cf7421af",
+      "Y.mp4": "fa066d44d415516df0670400511bb7660caeaaea378e6c9e1e972942e609a7b7"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "YennengaArcher-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "fc5d12cbfa2bdfbaf2144c657370032cf45bbf9c76121d3c8e1cd94258817173",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-37.6 dBFS) and Y (-40.8 dBFS) fail silent audio (> -60 dBFS). Both also break early (f12 / f8), fail f46 recovery by turning front-facing with large lower-body shifts (lo_S 7.75 / 9.58, tailF72_end_maxUpE 7.74 / 9.75), and rebound at f93 (6.21 / 7.46); Y also duplicates a second bow at f16-f24."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake for both: non-silent audio (-37.6 / -40.8 dBFS), early start-hold break (startHoldF0_16_maxUpS 9.98 / 10.97), large lower-body/foot shift (maxLowerVsStart 7.75 / 9.58), dual-bow geometry hallucination in Y (f16-f24), and neither holds end.png at tail (tailF72_end_maxUpE 7.74 / 9.75, f93 up_E 6.21 / 7.46)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max_volume -37.6 dBFS, mean -64.5 dBFS). Breaks start hold early at f12 (up_S 6.77, startHoldF0_16_maxUpS 9.98), draws bow forward across f16-f30 (peak f26 mad 14.15), then turns toward camera with shifted stance/feet across f36-f76 (maxLowerVsStart 7.75, tailF72_end_maxUpE 7.74), briefly touches up_E 3.16 at f88, and rebounds out at f92-f93 (up_E 5.89-6.21, lo_S 3.87).",
+    "Y": "Non-silent audio (max_volume -40.8 dBFS, mean -66.2 dBFS). Breaks start hold early at f8-f12 (3.69-7.48, startHoldF0_16_maxUpS 10.97), hallucinates/duplicates a second bow in her right hand across f16-f24 while turning front-facing (peak f24 mad 14.41, maxLowerVsStart 9.58, maxPedestalVsStart 2.98), holds turned stance past f52-f76 (tailF72_end_maxUpE 9.75), touches up_E 3.34 at f88, and rebounds at f92-f93 (up_E 7.12-7.46, lo_S 5.06)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_YennengaArcher_LungeAttack remains authority. Both variants fail silent audio (-37.6 / -40.8 dBFS), break start hold very early (startHoldF0_16_maxUpS 9.98 / 10.97), shift feet/stance into a front-facing turn (lo_S 7.75 / 9.58), and rebound at the tail (tailF72_end_maxUpE 7.74 / 9.75, f93 6.21 / 7.46); Y also hallucinates a duplicate bow at f16-f24."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/LungeAttack/A/ref.mp4",
+      "sha256": "024c633488e68336ac2e4b6fea4640b90f19eaa562f4311dd582fa666e2ddcf6"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/LungeAttack/B/ref.mp4",
+      "sha256": "24cd8ac2a033c4cc5d5ef2934ba4f12a16234c99577801317f52b18a418e98ca"
+    }
+  ],
+  "packet": {
+    "packetId": "fc5d12cbfa2bdfbaf2144c657370032cf45bbf9c76121d3c8e1cd94258817173",
+    "clipId": "YennengaArcher-LungeAttack",
+    "variantMapSha256": "fdf0025857d1f6d6bb4c3feb37b00a427a3bc6b7a2205fd6b897c53cfde78257",
+    "payloadSha256": {
+      "brief.md": "94614232510088365f0d9428374bed854e5ab0593e08ba0c292a30f172409275",
+      "end.png": "c87370a9c1f82fb5e1a632d861bd234301139b17ac725337a0980f0148e3b738",
+      "figure.png": "c87370a9c1f82fb5e1a632d861bd234301139b17ac725337a0980f0148e3b738",
+      "metrics.json": "756db3631ac70fb5739d67813f5c64d385bbe9abb0ccfeb5716b159fc7ee1310",
+      "native-f7.png": "4a0f7c6bb27879e2902231d9fd515309c1abe057af7eed732c7d1109449c4989",
+      "profile.png": "a7dc5cadee47892118e17e2d5be45c454bfa6af90904829b570a299233ffb1ce",
+      "X-dense.jpg": "884c079f86e1c133d0ab7c586c626c4ab79dcdfe69fdb35cb9012583621a2c17",
+      "X-frames.jpg": "44d107ea8962e6a09dd4957f15c3e3c5cab2bdee0add2a8fef3605c844182d46",
+      "X.mp4": "17d71088b9470b4219d92a7697a755cf5ecad2bfb8fe0627141784c7e2843b6a",
+      "Y-dense.jpg": "773a33ad7d6314066df69d8d6965dafff59e0b1cb7d6e1a58c01b329fc5c5dce",
+      "Y-frames.jpg": "b803fd8ba43d0f3ef13888219ad8c0499101bf90d5c455a813c9f8234c413cab",
+      "Y.mp4": "996578a788d78606e5acbe73ece521a8b3fe9c468b6811d4139c6e06cc3656ed"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "YennengaArcher-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "9a080dfb95fc70856f783effab1f0ee9b0fd7d49816d1239577a9f9462a5208c",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-39.6 dBFS) and Y (-48.2 dBFS) fail silent audio (> -60 dBFS). Neither holds the tail or keeps feet planted: X yaws late (f56 mad 9.55, lo_S 7.33) and rebounds at f93 (6.11); Y breaks at f4 (startHoldF0_16_maxUpS 6.76) with double-beat yaw (lo_S 6.0) and rebounds at f93 (5.83)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake for both: non-silent audio (-39.6 / -48.2 dBFS), late/oversized turn in X (f56 mad 9.55, lo_S 7.33), immediate break and double-beat in Y (f4 up_S 4.52, f68 up_E 7.81), and neither holds end.png at tail (tailF72_end_maxUpE 8.19 / 7.56, f93 up_E 6.11 / 5.83)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max_volume -39.6 dBFS, mean -66.7 dBFS). Holds f0-f16 cleanly (startHoldF0_16_maxUpS 2.13), breaks at f20 (2.95) into an oversized full-body turn/yaw peaking late at f56 (mad 9.55, maxLowerVsStart 7.33, maxPedestalVsStart 2.51), briefly touches up_E 3.02 at f88, and rebounds out at f92-f93 (up_E 5.76-6.11, lo_S 4.07; tailF72_end_maxUpE 8.19).",
+    "Y": "Non-silent audio (max_volume -48.2 dBFS, mean -66.8 dBFS). Breaks start hold immediately at f4 (up_S 4.52, startHoldF0_16_maxUpS 6.76) into a two-beat yaw/sway (f36 mad 8.10, lo_S 6.00 -> f56 up_E 3.66 -> f68 up_E 7.81, bow morphing/merging at f30-f36), briefly touches up_E 3.02 at f88, and rebounds at f92-f93 (up_E 5.44-5.83, lo_S 3.65; tailF72_end_maxUpE 7.56)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_YennengaArcher_Idle remains authority. Both variants fail silent audio (-39.6 / -48.2 dBFS), lose planted feet (lo_S 7.33 / 6.00), and fail to hold end.png at the tail (tailF72_end_maxUpE 8.19 / 7.56, f93 rebound 6.11 / 5.83); X yaws late at f56 (9.55) while Y breaks immediately at f4 (4.52) into a double-beat sway."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/Idle/A/ref.mp4",
+      "sha256": "d6629ddaba06b30dec9c49a59d2b66e6cd59194c5af73f823fdd69f7a3969a21"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/Idle/B/ref.mp4",
+      "sha256": "71fee1ed529cb23b0d09e18156f60d620b81a00a0eb3cd2f5ffb187837da01de"
+    }
+  ],
+  "packet": {
+    "packetId": "9a080dfb95fc70856f783effab1f0ee9b0fd7d49816d1239577a9f9462a5208c",
+    "clipId": "YennengaArcher-Idle",
+    "variantMapSha256": "1af0b9e27ffae359963593d2d03c2e67e7481a37a12f68b98359ddf91e3ca2a7",
+    "payloadSha256": {
+      "brief.md": "4eb85c36f8aa16ea0b910392699d36dd52409ff4a38175618dbc4df3c55c035b",
+      "end.png": "c87370a9c1f82fb5e1a632d861bd234301139b17ac725337a0980f0148e3b738",
+      "figure.png": "c87370a9c1f82fb5e1a632d861bd234301139b17ac725337a0980f0148e3b738",
+      "metrics.json": "36e755d269743f23d60273c8ca9a068a5c748933c1b8ecdeb6064a61e278e891",
+      "native-f15.png": "e0714a98364067c122140bc93577c315a2dbfb4e80578f096a54d7c86a3f4f86",
+      "profile.png": "a7dc5cadee47892118e17e2d5be45c454bfa6af90904829b570a299233ffb1ce",
+      "X-dense.jpg": "92e5039b7848a0f5c4b0e0f1a75d9af175e3dcad66efb43f3c1cdbff3a0676e2",
+      "X-frames.jpg": "33d6d6887693e487c523018a0d20f980fd823a1e50e5b2dda6dfa71019cfb9ce",
+      "X.mp4": "28d675dd9c8cdb78429e39603502cc95a3c193f7ce6a96937bc4593f4830dea4",
+      "Y-dense.jpg": "e5b1f2a754c2b10322a1a6f2ecef7c4276e2e8d981ca87c28cd1d6d36572709a",
+      "Y-frames.jpg": "6e64b139fca5932ba6f706969628c41c42d92550c1fac1c613edf050ffda1305",
+      "Y.mp4": "4f70043684a89aa3b099a0118fcc4beafce9c7ceccf724a721eb5d20b99693ec"
+    }
+  }
+}

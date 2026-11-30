@@ -2,21 +2,151 @@
   "id": "YennengaArcher-DeathSettle-B",
   "clip": "YennengaArcher-DeathSettle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
-  "browser": null,
-  "client": "Gemini desktop app",
+  "status": "verified",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "client": "Google Flow in Chrome",
   "preparedAt": "2026-11-28T19:44:57+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/gemini-landscape.png",
     "sha256": "c87370a9c1f82fb5e1a632d861bd234301139b17ac725337a0980f0148e3b738",
-    "profileCheck": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/side.png"
+    "endPath": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/yennenga-archer-death-f21.png",
+    "endSHA256": "e26b38e91f527804d1b521ba2e408db3e53222635b02043a9a3fe352c0a548c9",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "yennenga-archer-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/side.png",
+    "profileCheckSHA256": "a7dc5cadee47892118e17e2d5be45c454bfa6af90904829b570a299233ffb1ce",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/gemini-landscape.json",
+      "sha256": "466bed3955ae6aa20f2de8669de76c4948c38a30916bcb1f97722532e97e6da3"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Один лучник на подставке, лук в левой руке, правая рука свободна для натяжения. Show one archer only. Preserve the thin bow and string and keep the left hand attached to the original grip. The right hand performs the draw and release. Do not add an arrow or a visible projectile. Снижает корпус в устойчивую стойку, дуга лука остаётся видна отдельно от предплечья. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver African warrior archer tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his headband over tight-curled hair, sculpted profile face, closed mouth, draped shoulder shawl and patterned warrior tunic, strapped sandals planted on their marks, single tall recurve bow with taut bowstring held upright in his left hand, empty right hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/d151add1-ca63-4553-a01e-4ad9b5aaffda",
+  "runtimeBaseline": {
+    "fighterKey": "YennengaArcher",
+    "assetId": "ASSET-YENNENGA-ARCHER-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/YennengaArcher/H2Anim/AM_YennengaArcher_DeathSettle.AM_YennengaArcher_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/YennengaArcher/H2Anim/AM_YennengaArcher_DeathSettle.uasset",
+      "sha256": "9640eebe175c5ff5593f16b1158ac5e2630a4b476fcca08e0286cb5e5305c4a5"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261129-combat-motion-source/AM_YennengaArcher_DeathSettle.fbx",
+      "sha256": "d1101e2efae9c9bbfaf50c1c30e28ad02b4408f74b4ea684c4c80a832c262a7f"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+  "resultReceipt": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/DeathSettle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/DeathSettle/B/ref.mp4",
+    "sha256": "10d204dd2eaa6732c818657cdc7c7d607f1d9ba98c37d2fa09bcb0933af2f4d7"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/DeathSettle/B/run.json",
+    "sha256": "5d281e162689ebac72bcaa471d35e636a44c87cc92f04d0fcfaa0f69452b7686"
+  },
+  "submittedAt": "2026-11-30T04:42:13.880Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "162f327f",
+  "mediaUrl": "https://flow.google.com/project/d151add1-ca63-4553-a01e-4ad9b5aaffda/edit/63ce206d-0050-4d60-9fee-989f4bba09cd",
+  "downloadRequestedAt": "2026-11-30T04:43:55.515Z",
+  "downloadedAt": "2026-11-30T04:43:54.391966+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/DeathSettle/B/ref.mp4",
+    "sha256": "10d204dd2eaa6732c818657cdc7c7d607f1d9ba98c37d2fa09bcb0933af2f4d7",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "397939"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/DeathSettle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 66,
+        "seconds": 2.75
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_warrior_lowering_torso…_162f327f.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -65.2,
+      "max_volume": -46.7
+    }
+  },
+  "verifiedAt": "2026-11-30T04:45:19.259Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "8602de606258d3078f9524ad8315d33885f725743db84c92b268037dcab7fdbd",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Один лучник на подставке, лук в левой руке, правая рука свободна для натяжения. Show one archer only. Preserve the thin bow and string and keep the left hand attached to the original grip. The right hand performs the draw and release. Do not add an arrow or a visible projectile. Снижает корпус в устойчивую стойку, дуга лука остаётся видна отдельно от предплечья. Settle into the specified stable low pose and hold it through the last frame.",
+  "conversationUrl": "https://flow.google.com/project/d151add1-ca63-4553-a01e-4ad9b5aaffda"
 }
