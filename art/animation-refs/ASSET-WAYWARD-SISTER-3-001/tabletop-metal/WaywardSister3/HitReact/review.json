@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "WaywardSister3-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "0fc73aaf9dff9a9b8f6de13bce63cc53245bbecd8b6df667fc74dbd1908b2314",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-23.6 dBFS) and Y (-0.2 dBFS) exceed -60 dBFS. Both also break early (f16 / f20), peak early (f24 / f22) with heavy lower-body shift (13.26 / 14.25), and erupt floating silver smoke blobs/spheres across f30-f52."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -23.6 dBFS, Y -0.2 dBFS > -60 dBFS), both break early (f16 / f20) and peak ~10 frames early (f24 / f22) with heavy lower-body shift (13.26 / 14.25), and both mutate large detached silver smoke blobs/droplets from the cauldron lingering past f44 through f60."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks early at f16 (startHoldF0_16_maxUpS 5.26), hunches/recoils early at f24 (maxUpperVsStart 15.13, maxLowerVsStart 13.26), blurs at f30 and erupts floating silver smoke blobs/droplets from the cauldron across f36-f52, lingering past f44 (up_S 9.38) through f60 (3.69) before settling at f64-f93 (tailF72_end_maxUpE 3.26). Loud audio (-23.6 dBFS).",
+    "Y": "Breaks early at f20 (up_S 13.11, lo_S 12.98), hunches down peaking early at f22 (maxUpperVsStart 13.90, maxLowerVsStart 14.25), then erupts giant detached silver smoke spheres from the cauldron across f30-f52, lingering past f44 (up_S 8.00) through f60 (3.75) before settling at f64-f93 (tailF72_end_maxUpE 3.33). Clipping loud audio (-0.2 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_WaywardSister3_HitReact remains authority. Both variants fail silent audio (-23.6 / -0.2 dBFS), break and peak ~10 frames early (f24 / f22) with heavy lower-body shift (13.26 / 14.25), and erupt detached silver smoke blobs/spheres from the cauldron lingering past f44 through f60."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/A/ref.mp4",
+      "sha256": "7952b814a8826316aa9af1ff95db06df25cb9796fc5f2bdce6e75eb94256967e"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/B/ref.mp4",
+      "sha256": "44cb40e2297142e1130e606e9c59ff91133f2643cc6b65cdd04ffa93aebc66bd"
+    }
+  ],
+  "packet": {
+    "packetId": "0fc73aaf9dff9a9b8f6de13bce63cc53245bbecd8b6df667fc74dbd1908b2314",
+    "clipId": "WaywardSister3-HitReact",
+    "variantMapSha256": "3eb3cff876f5358a45512b60ebc3a0de6c608544f60603c46d3783768d996129",
+    "payloadSha256": {
+      "brief.md": "bcc4978cb89c5cce777be68e8ab39b5ba5258a4d267027262b735e8d5d151251",
+      "end.png": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+      "figure.png": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+      "metrics.json": "c943ce24a96187045a4a0963e92faf798ff8e6ca5c7009f4cbaf242cce5bfd6d",
+      "native-f2.png": "45157e5e433d4a6acb023b08d7eeb239ff67bd8c56a21477d62a0db5ac5ce728",
+      "profile.png": "417a0348c322809acf3613731b7ea7e0f85e25596ed57446615e071e5605d21d",
+      "X-dense.jpg": "34691447d7b90664a38ce1b1abdfab62925a76d332793a690c6084e3428903d3",
+      "X-frames.jpg": "0a8341cf10c3cabbb923d1adf9a9ab11befbb3039b657556431445a689fd4634",
+      "X.mp4": "17a160664511bb0fc99cb285547c64f82568ccbe612a99eab26793892d4822f5",
+      "Y-dense.jpg": "79e0d71431772c1d660fa0c63a5a3cec528fa73ad1c8cee511947c0e16395515",
+      "Y-frames.jpg": "e953fef2154d69426a254436c8cefabca8f8bc2978a9b12fb63c00598e056121",
+      "Y.mp4": "958d143cbf7a6be3f47cbe4ad010b1dc84d991850cf1bc15568e77e7c8b88dcf"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "WaywardSister3-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "b86bdf6bd2ade9e5e26bbb1461820ca962acc371e04d19aa39bfa257a04d0669",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-18.9 dBFS) and Y (-29.2 dBFS) exceed -60 dBFS. Both also break early at f20 with severe prop/anatomy mutations (X erupts a large smoke tentacle with ped_S 4.98; Y turns 90 degrees, drops the cauldron, and grows a tail at f44-f52)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -18.9 dBFS, Y -29.2 dBFS > -60 dBFS), both break early at f20 with severe lower-body/pedestal shift (12.07/4.98 and 16.04/3.20) and late recovery (f68-f72 vs f46), plus major geometry mutations (X extrudes a giant smoke column, Y yaws 90 degrees and grows a tail)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 (startHoldF0_16_maxUpS 2.43), breaks early at f20 (up_S 7.65) with pedestal/lower-body lurch at f24-f27 (maxUpperVsStart 13.44, maxLowerVsStart 12.07, maxPedestalVsStart 4.98), then extrudes a huge mutated smoke tentacle/column from the cauldron across f30-f62 before recovering late at f68-f72 (tailF72_end_maxUpE 3.10). Loud audio (-18.9 dBFS).",
+    "Y": "Holds f0-f16 (startHoldF0_16_maxUpS 2.45), breaks early at f20 (7.44), pivots 90 degrees right at f40-f52 (f46 maxUpperVsStart 22.44, maxLowerVsStart 16.04, maxPedestalVsStart 3.20) while dropping the cauldron and mutating a tail behind her robes, and recovers late at f68-f72 (tailF72_end_maxUpE 3.18). Loud audio (-29.2 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_WaywardSister3_LungeAttack remains authority. Both variants fail silent audio (-18.9 / -29.2 dBFS), break early at f20 with severe lower-body/pedestal shift and late f68-f72 recovery, and suffer severe geometry mutations (X extrudes a giant cauldron smoke tentacle; Y turns 90 degrees, drops the cauldron, and grows a tail)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/A/ref.mp4",
+      "sha256": "7d2cc9b038527ed18a776d3ea2c2e040b38d834f5982f007d9b2ddfb07663b12"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/B/ref.mp4",
+      "sha256": "3a5ca6f1eaa5ff91d06185199a2099cd40440a183042bb034df1f2fe437ed021"
+    }
+  ],
+  "packet": {
+    "packetId": "b86bdf6bd2ade9e5e26bbb1461820ca962acc371e04d19aa39bfa257a04d0669",
+    "clipId": "WaywardSister3-LungeAttack",
+    "variantMapSha256": "1dc000879224ade8eafd2187375dc482a9ff19c0baee591cee168702b6a78731",
+    "payloadSha256": {
+      "brief.md": "dfa8d621191b54fea13eaef000288791828c8afa756c40576e4b58d3165b265c",
+      "end.png": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+      "figure.png": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+      "metrics.json": "370e85c019e48f9125d5be105ea8f56fa8cceb31596680b316f2265a410613a5",
+      "native-f7.png": "d4b0066778083437117f09063768fb199ac1635c1cc13b873c80cf640799ef89",
+      "profile.png": "417a0348c322809acf3613731b7ea7e0f85e25596ed57446615e071e5605d21d",
+      "X-dense.jpg": "9f01df99dc63b9c12ee6d5d23d30e99f166cc3a692cf82720dd275e646ee1f04",
+      "X-frames.jpg": "43aa69c692891d51583076c4d2aaab889d87c8c842a885450261cf7288c93dcf",
+      "X.mp4": "3838a5e6a15266849bb28c2232842a6beb687de23862129523988b35bccac56e",
+      "Y-dense.jpg": "6133a1a903f958065565364dc03eab11e49f89be6333c23c52b88527f7a438f6",
+      "Y-frames.jpg": "d0658687c76ee044f5189d71903b4c11436c1421f3a1cb7bbdf95050fbf2f280",
+      "Y.mp4": "8455888361bdb202cb3114f6f72571eb2f49aeac4230ab780f80a2753ed0b5e8"
+    }
+  }
+}

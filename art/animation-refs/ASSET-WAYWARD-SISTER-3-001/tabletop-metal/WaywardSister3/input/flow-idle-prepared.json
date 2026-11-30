@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "WaywardSister3-Idle",
+  "projectTitle": "Unmatched — WaywardSister3 Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.png",
+    "sha256": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+    "endPath": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.png",
+    "endSHA256": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/side.png",
+    "profileCheckSHA256": "417a0348c322809acf3613731b7ea7e0f85e25596ed57446615e071e5605d21d",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.json",
+      "sha256": "f12f589dbf2565893b399974f6331210189a21d9af56bf9c6a4df7f60f335abf"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "WaywardSister3",
+    "assetId": "ASSET-WAYWARD-SISTER-3-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_Idle.AM_WaywardSister3_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_Idle.uasset",
+      "sha256": "e565aadcde5ea3b656ad850257dc2710939b5a1f9335bb916cbecc8c2edb4177"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261129-combat-motion-source/AM_WaywardSister3_Idle.fbx",
+      "sha256": "d7958d4d760627102321a6f9bbaaf2e02e484c514e592dfe1111da99aec5845d"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/review.json",
+  "variants": [
+    {
+      "id": "WaywardSister3-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver pointed-hood cauldron witch tabletop miniature in the identical supplied Start and End images. Keep her tall patched pointed hood, weathered face, braided locks, layered patched ragged robes with belt charms, boots planted on their marks, single round smoking cauldron cradled steadily in both hands at waist height, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/A/run.json",
+        "sha256": "c092bc4f0b31651ba75de7b6a0e5716ada32ce96441b16a712b7c4000702e657"
+      }
+    },
+    {
+      "id": "WaywardSister3-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver pointed-hood cauldron witch tabletop miniature in the identical supplied Start and End images. Keep her tall patched pointed hood, weathered face, braided locks, layered patched ragged robes with belt charms, boots planted on their marks, single round smoking cauldron cradled steadily in both hands at waist height, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/B/run.json",
+        "sha256": "a73d0a271267a4f2273530f02e19247ae396560f9f383072744cf69802e26370"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/wayward-sister-3-idle-f15.png",
+    "sha256": "527e0687e24404ac774a89ea77e5ffc31e1e37e18b60b184820a351ff52c920b",
+    "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/flow-native-idle.json",
+    "proofSHA256": "0caf78be7e7359e698bca1d0820ed4ed461f7fc9a639c8eaf3a54a648c2a0773",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

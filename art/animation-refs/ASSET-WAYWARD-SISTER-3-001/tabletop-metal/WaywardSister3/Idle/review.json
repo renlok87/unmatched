@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "WaywardSister3-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "f5ba40e9f8fab664ec2159a0e44fa6b11813841410e4231acb137cbfefe62411",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-27.6 dBFS) and Y (-34.6 dBFS) exceed -60 dBFS. Neither provides a clean timing cue: X is a turntable yaw from f4 with unheld tail (f93 up_E 5.13), while Y mutates the sculpted cauldron smoke into a writhing tentacle peaking late at f60 (mad 5.83)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -27.6 dBFS, Y -34.6 dBFS > -60 dBFS); X breaks at f4 with heavy lower-body shift (12.99) and unreturned tail (8.03 / f93 5.13), while Y mutates the cauldron smoke wisp and peaks late at f60 with late recovery (tailF72_end_maxUpE 5.34)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks immediately at f4 (up_S 4.00, lo_S 3.69; startHoldF0_16_maxUpS 7.11) into a slow whole-body turntable yaw peaking at f48 (maxUpperVsStart 9.59, maxLowerVsStart 12.99), briefly passes near Start at f88 (3.29), and fails tail return (f93 up_E 5.13, lo_S 4.71, tailF72_end_maxUpE 8.03). Loud audio (-27.6 dBFS).",
+    "Y": "Holds pedestal locked (2.00) but mutates the sculpted cauldron smoke wisp into a tall writhing tentacle-like plume across her hood/face across f24-f62, peaking late at f60 (maxUpperVsStart 5.83) and lingering past f54 through f76 (tailF72_end_maxUpE 5.34, f84 up_E 3.13, f93 3.32). Non-silent audio (-34.6 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_WaywardSister3_Idle remains authority. Both variants fail silent audio (-27.6 / -34.6 dBFS); X is a turntable yaw from f4 with heavy lower-body shift (12.99) and unheld tail; Y mutates the cauldron smoke wisp into a tall writhing plume peaking late at f60 with late f84 recovery."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/A/ref.mp4",
+      "sha256": "a75fd69d3a36db38b7cd75771d6b0c7b8a6bc423e3af6bef7749d989dc439083"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/B/ref.mp4",
+      "sha256": "4e2205337e314db42cd703a050b5dfbde6f02750484d93c3ed6bde21984b054b"
+    }
+  ],
+  "packet": {
+    "packetId": "f5ba40e9f8fab664ec2159a0e44fa6b11813841410e4231acb137cbfefe62411",
+    "clipId": "WaywardSister3-Idle",
+    "variantMapSha256": "3e2d166f8e60d9d029ed6080b0797f01ab63eb4600d4447481184646fb71c12b",
+    "payloadSha256": {
+      "brief.md": "dd0ae29a16642979355c9cee0a6822de9c7cf96dddf292ebfcbd88f1e5b2b5a8",
+      "end.png": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+      "figure.png": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+      "metrics.json": "dd9c5ceabf59b2e734a81ac82982f78e0339416eeb4fba8e3bc57e78a38f1fe0",
+      "native-f15.png": "527e0687e24404ac774a89ea77e5ffc31e1e37e18b60b184820a351ff52c920b",
+      "profile.png": "417a0348c322809acf3613731b7ea7e0f85e25596ed57446615e071e5605d21d",
+      "X-dense.jpg": "8a7a9cc2a881592b3bec67466e61ee289794385aec17644cf4842d6e80fa53f2",
+      "X-frames.jpg": "5cf830ab0c920589d998e58e8789b60850ae73a6beae61b221875860cc42c19f",
+      "X.mp4": "b3da74166a51c676119a18fcc786e2f2abda5cf574735397bf700c6f6b946f0a",
+      "Y-dense.jpg": "45de2e39b79dbf6ce81368ac75f8160efa76b2f8aef60e484a86c9ba3792404d",
+      "Y-frames.jpg": "3e372b49ceba64d64b66b42a1daaff01de1ee772914709e65b50c6f2bfb6375d",
+      "Y.mp4": "adb2f4cbe554971908c56acd84917b239bd5b5dbe384eba61197cbb6799809ef"
+    }
+  }
+}

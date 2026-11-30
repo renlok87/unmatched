@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-30T00:21:53+00:00",
+  "updatedAt": "2026-11-30T00:42:52+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -41859,9 +41859,1085 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "WaywardSister3-Idle",
+      "projectTitle": "Unmatched — WaywardSister3 Idle A-B",
+      "projectUrl": "https://flow.google.com/project/0edf35f3-e7ed-462f-8145-91dc0edd755e",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.png",
+        "sha256": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+        "endPath": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.png",
+        "endSHA256": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/side.png",
+        "profileCheckSHA256": "417a0348c322809acf3613731b7ea7e0f85e25596ed57446615e071e5605d21d",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.json",
+          "sha256": "f12f589dbf2565893b399974f6331210189a21d9af56bf9c6a4df7f60f335abf"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "WaywardSister3",
+        "assetId": "ASSET-WAYWARD-SISTER-3-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_Idle.AM_WaywardSister3_Idle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 56,
+        "runtimeKeys": 57,
+        "runtimeLoop": true,
+        "durationSeconds": 2.3333333333333335,
+        "nativeBoardFrame": 15,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_Idle.uasset",
+          "sha256": "e565aadcde5ea3b656ad850257dc2710939b5a1f9335bb916cbecc8c2edb4177"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261129-combat-motion-source/AM_WaywardSister3_Idle.fbx",
+          "sha256": "d7958d4d760627102321a6f9bbaaf2e02e484c514e592dfe1111da99aec5845d"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "oneAccentAround": 1.4,
+        "exactEndFrom": 2.25,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/review.json",
+      "variants": [
+        {
+          "id": "WaywardSister3-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+          "prompt": "Four seconds of the exact silver pointed-hood cauldron witch tabletop miniature in the identical supplied Start and End images. Keep her tall patched pointed hood, weathered face, braided locks, layered patched ragged robes with belt charms, boots planted on their marks, single round smoking cauldron cradled steadily in both hands at waist height, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+          "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/A/ref.mp4",
+            "sha256": "a75fd69d3a36db38b7cd75771d6b0c7b8a6bc423e3af6bef7749d989dc439083"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/A/run.json",
+            "sha256": "c092bc4f0b31651ba75de7b6a0e5716ada32ce96441b16a712b7c4000702e657"
+          },
+          "submittedAt": "2026-11-30T00:22:00.462Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "bc69148c",
+          "mediaUrl": "https://flow.google.com/project/0edf35f3-e7ed-462f-8145-91dc0edd755e/edit/05ac9b95-23c9-4f53-93e6-8bb195b7af35",
+          "downloadRequestedAt": "2026-11-30T00:24:06.996Z",
+          "downloadedAt": "2026-11-30T00:24:05.873208+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/A/ref.mp4",
+            "sha256": "a75fd69d3a36db38b7cd75771d6b0c7b8a6bc423e3af6bef7749d989dc439083",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "358285"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Witch_holding_smoking_cauldron_m…_bc69148c.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -52.5,
+              "max_volume": -27.6
+            }
+          },
+          "verifiedAt": "2026-11-30T00:25:35.384Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "f5ba40e9f8fab664ec2159a0e44fa6b11813841410e4231acb137cbfefe62411",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/review.json"
+          }
+        },
+        {
+          "id": "WaywardSister3-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+          "prompt": "Four seconds of the exact silver pointed-hood cauldron witch tabletop miniature in the identical supplied Start and End images. Keep her tall patched pointed hood, weathered face, braided locks, layered patched ragged robes with belt charms, boots planted on their marks, single round smoking cauldron cradled steadily in both hands at waist height, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/B/ref.mp4",
+            "sha256": "4e2205337e314db42cd703a050b5dfbde6f02750484d93c3ed6bde21984b054b"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/B/run.json",
+            "sha256": "a73d0a271267a4f2273530f02e19247ae396560f9f383072744cf69802e26370"
+          },
+          "submittedAt": "2026-11-30T00:23:05.659Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "c3b7de7f",
+          "mediaUrl": "https://flow.google.com/project/0edf35f3-e7ed-462f-8145-91dc0edd755e/edit/01ec65a2-a4fb-486e-b0da-0ac090eff497",
+          "downloadRequestedAt": "2026-11-30T00:24:30.603Z",
+          "downloadedAt": "2026-11-30T00:24:29.464992+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/B/ref.mp4",
+            "sha256": "4e2205337e314db42cd703a050b5dfbde6f02750484d93c3ed6bde21984b054b",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "321071"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Witch_holding_smoking_cauldron_m…_c3b7de7f.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -63.6,
+              "max_volume": -34.6
+            }
+          },
+          "verifiedAt": "2026-11-30T00:25:35.384Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "f5ba40e9f8fab664ec2159a0e44fa6b11813841410e4231acb137cbfefe62411",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/wayward-sister-3-idle-f15.png",
+        "sha256": "527e0687e24404ac774a89ea77e5ffc31e1e37e18b60b184820a351ff52c920b",
+        "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/flow-native-idle.json",
+        "proofSHA256": "0caf78be7e7359e698bca1d0820ed4ed461f7fc9a639c8eaf3a54a648c2a0773",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "f5ba40e9f8fab664ec2159a0e44fa6b11813841410e4231acb137cbfefe62411",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "WaywardSister3-LungeAttack",
+      "projectTitle": "Unmatched — WaywardSister3 LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/ccd48bc0-956e-41c6-a880-60773f2c3c48",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.png",
+        "sha256": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+        "endPath": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.png",
+        "endSHA256": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/side.png",
+        "profileCheckSHA256": "417a0348c322809acf3613731b7ea7e0f85e25596ed57446615e071e5605d21d",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.json",
+          "sha256": "f12f589dbf2565893b399974f6331210189a21d9af56bf9c6a4df7f60f335abf"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "WaywardSister3",
+        "assetId": "ASSET-WAYWARD-SISTER-3-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_LungeAttack.AM_WaywardSister3_LungeAttack",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 14,
+        "runtimeKeys": 15,
+        "runtimeLoop": false,
+        "durationSeconds": 0.5833333333333334,
+        "nativeBoardFrame": 7,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_LungeAttack.uasset",
+          "sha256": "3c854903c6d6d841f667547c9afa858022a0813ba675167cf20df80d852d08b2"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261129-combat-motion-source/AM_WaywardSister3_LungeAttack.fbx",
+          "sha256": "a58c96ede6f98154b0ba3ac707726217e10d0eb2393cef84309bbac35c7cdeba"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.45,
+        "exactEndFrom": 1.9,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/review.json",
+      "variants": [
+        {
+          "id": "WaywardSister3-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+          "prompt": "Four seconds of the exact silver pointed-hood cauldron witch tabletop miniature in the identical supplied Start and End images. Keep her tall patched pointed hood, weathered face, braided locks, layered patched ragged robes with belt charms, boots planted on their marks, single round smoking cauldron cradled steadily in both hands at waist height, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+          "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/A/ref.mp4",
+            "sha256": "7d2cc9b038527ed18a776d3ea2c2e040b38d834f5982f007d9b2ddfb07663b12"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/A/run.json",
+            "sha256": "1f192e75a5b933dcd1ea98f412d908986cce6ae5b0eb911219a3c26c34209da4"
+          },
+          "submittedAt": "2026-11-30T00:26:42.384Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "1dcef1d8",
+          "mediaUrl": "https://flow.google.com/project/ccd48bc0-956e-41c6-a880-60773f2c3c48/edit/8ab9b3fe-3f0f-405f-b935-2336de57d015",
+          "downloadRequestedAt": "2026-11-30T00:29:03.950Z",
+          "downloadedAt": "2026-11-30T00:29:02.898638+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/A/ref.mp4",
+            "sha256": "7d2cc9b038527ed18a776d3ea2c2e040b38d834f5982f007d9b2ddfb07663b12",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "454083"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Witch_figurine_performing_strike…_1dcef1d8.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -62.7,
+              "max_volume": -29.2
+            }
+          },
+          "verifiedAt": "2026-11-30T00:30:43.069Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "b86bdf6bd2ade9e5e26bbb1461820ca962acc371e04d19aa39bfa257a04d0669",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/review.json"
+          }
+        },
+        {
+          "id": "WaywardSister3-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+          "prompt": "Four seconds of the exact silver pointed-hood cauldron witch tabletop miniature in the identical supplied Start and End images. Keep her tall patched pointed hood, weathered face, braided locks, layered patched ragged robes with belt charms, boots planted on their marks, single round smoking cauldron cradled steadily in both hands at waist height, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/B/ref.mp4",
+            "sha256": "3a5ca6f1eaa5ff91d06185199a2099cd40440a183042bb034df1f2fe437ed021"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/B/run.json",
+            "sha256": "5bcff280db353b9e08c2f07b316484c8063b9fcf05f5c8fa9c03c32aea823601"
+          },
+          "submittedAt": "2026-11-30T00:27:52.662Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "8f3aa3b3",
+          "mediaUrl": "https://flow.google.com/project/ccd48bc0-956e-41c6-a880-60773f2c3c48/edit/9c18304b-4a24-44d9-8b96-d15d5959bc7c",
+          "downloadRequestedAt": "2026-11-30T00:29:27.781Z",
+          "downloadedAt": "2026-11-30T00:29:26.573315+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/B/ref.mp4",
+            "sha256": "3a5ca6f1eaa5ff91d06185199a2099cd40440a183042bb034df1f2fe437ed021",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "352434"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Witch_miniature_performs_strikin…_8f3aa3b3.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -50.5,
+              "max_volume": -18.9
+            }
+          },
+          "verifiedAt": "2026-11-30T00:30:43.069Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "b86bdf6bd2ade9e5e26bbb1461820ca962acc371e04d19aa39bfa257a04d0669",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/wayward-sister-3-lunge-f7.png",
+        "sha256": "d4b0066778083437117f09063768fb199ac1635c1cc13b873c80cf640799ef89",
+        "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/flow-native-lunge.json",
+        "proofSHA256": "47de55ca656aff89bc37fd07552d0fad5c791c2e5a426f882647790e2441eaf4",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "b86bdf6bd2ade9e5e26bbb1461820ca962acc371e04d19aa39bfa257a04d0669",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/LungeAttack/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "WaywardSister3-HitReact",
+      "projectTitle": "Unmatched — WaywardSister3 HitReact A-B",
+      "projectUrl": "https://flow.google.com/project/b787ae05-7c6f-4560-8cdc-a42ad9cc8b29",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.png",
+        "sha256": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+        "endPath": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.png",
+        "endSHA256": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/side.png",
+        "profileCheckSHA256": "417a0348c322809acf3613731b7ea7e0f85e25596ed57446615e071e5605d21d",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.json",
+          "sha256": "f12f589dbf2565893b399974f6331210189a21d9af56bf9c6a4df7f60f335abf"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "WaywardSister3",
+        "assetId": "ASSET-WAYWARD-SISTER-3-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_HitReact.AM_WaywardSister3_HitReact",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 10,
+        "runtimeKeys": 11,
+        "runtimeLoop": false,
+        "durationSeconds": 0.4166666666666667,
+        "nativeBoardFrame": 2,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_HitReact.uasset",
+          "sha256": "77e251f187d53e45c150996e56d58ef28c73589005104e16029484d27c39aec9"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261129-combat-motion-source/AM_WaywardSister3_HitReact.fbx",
+          "sha256": "1ee9abcec293b68550ae3d702e65b5e160c49fee5c3b5881323ef8bb303b9171"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.35,
+        "exactEndFrom": 1.85,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/review.json",
+      "variants": [
+        {
+          "id": "WaywardSister3-HitReact-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+          "prompt": "Four seconds of the exact silver pointed-hood cauldron witch tabletop miniature in the identical supplied Start and End images. Keep her tall patched pointed hood, weathered face, braided locks, layered patched ragged robes with belt charms, boots planted on their marks, single round smoking cauldron cradled steadily in both hands at waist height, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/A/ref.mp4",
+            "sha256": "7952b814a8826316aa9af1ff95db06df25cb9796fc5f2bdce6e75eb94256967e"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/A/run.json",
+            "sha256": "293d91e626cadb2374104d0c4e48941020b712b30d24f3c2721f14c2c4d02af9"
+          },
+          "submittedAt": "2026-11-30T00:31:42.950Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "fd7147f5",
+          "mediaUrl": "https://flow.google.com/project/b787ae05-7c6f-4560-8cdc-a42ad9cc8b29/edit/e80e8971-db32-4444-be99-eb29a98f4416",
+          "downloadRequestedAt": "2026-11-30T00:34:07.866Z",
+          "downloadedAt": "2026-11-30T00:34:06.770872+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/A/ref.mp4",
+            "sha256": "7952b814a8826316aa9af1ff95db06df25cb9796fc5f2bdce6e75eb94256967e",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "404360"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Witch_miniature_flinching_on_tab…_fd7147f5.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -53.5,
+              "max_volume": -23.6
+            }
+          },
+          "verifiedAt": "2026-11-30T00:35:58.387Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "0fc73aaf9dff9a9b8f6de13bce63cc53245bbecd8b6df667fc74dbd1908b2314",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/review.json"
+          }
+        },
+        {
+          "id": "WaywardSister3-HitReact-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+          "prompt": "Four seconds of the exact silver pointed-hood cauldron witch tabletop miniature in the identical supplied Start and End images. Keep her tall patched pointed hood, weathered face, braided locks, layered patched ragged robes with belt charms, boots planted on their marks, single round smoking cauldron cradled steadily in both hands at waist height, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/B/ref.mp4",
+            "sha256": "44cb40e2297142e1130e606e9c59ff91133f2643cc6b65cdd04ffa93aebc66bd"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/B/run.json",
+            "sha256": "3240acd6a6c1673d17790a1fe1ed283d7d199c6ee13b316b3b12ae54be53507d"
+          },
+          "submittedAt": "2026-11-30T00:32:47.185Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "333db562",
+          "mediaUrl": "https://flow.google.com/project/b787ae05-7c6f-4560-8cdc-a42ad9cc8b29/edit/e74c4097-d1b1-4a92-b709-251f77139b05",
+          "downloadRequestedAt": "2026-11-30T00:34:33.731Z",
+          "downloadedAt": "2026-11-30T00:34:32.393631+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/B/ref.mp4",
+            "sha256": "44cb40e2297142e1130e606e9c59ff91133f2643cc6b65cdd04ffa93aebc66bd",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "409569"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Witch_miniature_flinching_from_i…_333db562.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -21.7,
+              "max_volume": -0.2
+            }
+          },
+          "verifiedAt": "2026-11-30T00:35:58.387Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "0fc73aaf9dff9a9b8f6de13bce63cc53245bbecd8b6df667fc74dbd1908b2314",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/wayward-sister-3-hit-f2.png",
+        "sha256": "45157e5e433d4a6acb023b08d7eeb239ff67bd8c56a21477d62a0db5ac5ce728",
+        "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/flow-native-hit-react.json",
+        "proofSHA256": "8c9b0adeb6c8b5219b07cc0eac6a0a4204e712ffb081c4d537530f64580354ec",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "0fc73aaf9dff9a9b8f6de13bce63cc53245bbecd8b6df667fc74dbd1908b2314",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/HitReact/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "WaywardSister3-DeathSettle",
+      "projectTitle": "Unmatched — WaywardSister3 DeathSettle A-B",
+      "projectUrl": "https://flow.google.com/project/ee8c9809-0185-4d4f-9198-45e5dd2bfe6f",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.png",
+        "sha256": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+        "endPath": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/wayward-sister-3-death-f21.png",
+        "endSHA256": "7a792c6878c1053cc4fbb0f12e623e16c6c9d1c8dc9a611ae1d7e7a4fdfbe34c",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "wayward-sister-3-death-f21.png",
+        "profileCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/side.png",
+        "profileCheckSHA256": "417a0348c322809acf3613731b7ea7e0f85e25596ed57446615e071e5605d21d",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.json",
+          "sha256": "f12f589dbf2565893b399974f6331210189a21d9af56bf9c6a4df7f60f335abf"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "WaywardSister3",
+        "assetId": "ASSET-WAYWARD-SISTER-3-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_DeathSettle.AM_WaywardSister3_DeathSettle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 21,
+        "runtimeKeys": 22,
+        "runtimeLoop": false,
+        "durationSeconds": 0.875,
+        "nativeBoardFrame": 18,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_DeathSettle.uasset",
+          "sha256": "8c60fa9e37a1ffb929eaf607d8b099f2023bce68fcf64960e8d5385994427480"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261129-combat-motion-source/AM_WaywardSister3_DeathSettle.fbx",
+          "sha256": "cc6fdc781dbf40ba32e8ff0d46bbb9ffed166e7cf020542f0400fb7200db0498"
+        },
+        "terminalFrame": 21
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "exactEndFrom": 2.2,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/review.json",
+      "variants": [
+        {
+          "id": "WaywardSister3-DeathSettle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+          "prompt": "Four seconds of the exact silver pointed-hood cauldron witch tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her tall patched pointed hood, weathered face, braided locks, layered patched ragged robes with belt charms, boots planted on their marks, single round smoking cauldron cradled steadily in both hands at waist height, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+          "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/A/ref.mp4",
+            "sha256": "9dd63ddcf031b9994aad0452d3a1b73e9d5aff6b6a23aad74f85eaf647d2abf7"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/A/run.json",
+            "sha256": "e5f02304f7b3081f6490c54cc3963630e3068fd5b66a234b91f74f5002fdbcb2"
+          },
+          "submittedAt": "2026-11-30T00:37:51.845Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "0dd097a0",
+          "mediaUrl": "https://flow.google.com/project/ee8c9809-0185-4d4f-9198-45e5dd2bfe6f/edit/d502d6b3-5bae-4b49-82ed-17591631c0ba",
+          "downloadRequestedAt": "2026-11-30T00:39:57.857Z",
+          "downloadedAt": "2026-11-30T00:39:56.710733+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/A/ref.mp4",
+            "sha256": "9dd63ddcf031b9994aad0452d3a1b73e9d5aff6b6a23aad74f85eaf647d2abf7",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "420156"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 66,
+                "seconds": 2.75
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Witch_holding_smoking_cauldron_0dd097a0.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -59.8,
+              "max_volume": -31.2
+            }
+          },
+          "verifiedAt": "2026-11-30T00:41:46.588Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "04ef582d9b66e4439f61e01ff171e1db8b00c3dff476ff7cce54400186b3f0cf",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/review.json"
+          }
+        },
+        {
+          "id": "WaywardSister3-DeathSettle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+          "prompt": "Four seconds of the exact silver pointed-hood cauldron witch tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her tall patched pointed hood, weathered face, braided locks, layered patched ragged robes with belt charms, boots planted on their marks, single round smoking cauldron cradled steadily in both hands at waist height, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+          "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/B/ref.mp4",
+            "sha256": "c8982b1fb441958f71dc13a572ea90aea3d2ccd810b4b0ce3e4a6ab998cd592c"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/B/run.json",
+            "sha256": "33dd0d78fa1dfe317d66b56bd26f17b26567567a4d5e8710287859c99e09e712"
+          },
+          "submittedAt": "2026-11-30T00:39:05.973Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "6eeb1e42",
+          "mediaUrl": "https://flow.google.com/project/ee8c9809-0185-4d4f-9198-45e5dd2bfe6f/edit/43262334-331d-4219-a193-8a1301c1e9ab",
+          "downloadRequestedAt": "2026-11-30T00:40:24.047Z",
+          "downloadedAt": "2026-11-30T00:40:22.948134+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/B/ref.mp4",
+            "sha256": "c8982b1fb441958f71dc13a572ea90aea3d2ccd810b4b0ce3e4a6ab998cd592c",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "402743"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 66,
+                "seconds": 2.75
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Witch_drops_shoulders_and_torso_6eeb1e42.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -52.9,
+              "max_volume": -24.7
+            }
+          },
+          "verifiedAt": "2026-11-30T00:41:46.588Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "04ef582d9b66e4439f61e01ff171e1db8b00c3dff476ff7cce54400186b3f0cf",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/review.json"
+          }
+        }
+      ],
+      "terminalControl": {
+        "status": "control_prepared",
+        "frame": 21,
+        "fps": 24,
+        "timeSeconds": 0.875,
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/wayward-sister-3-death-f21.png",
+        "sha256": "7a792c6878c1053cc4fbb0f12e623e16c6c9d1c8dc9a611ae1d7e7a4fdfbe34c",
+        "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/flow-native-death-settle.json",
+        "proofSHA256": "75477079bfe3c7150483891b4b56a9b13ea6ec09263ae2a659dfebb4d70f787d",
+        "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "04ef582d9b66e4439f61e01ff171e1db8b00c3dff476ff7cce54400186b3f0cf",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "WaywardSister3-Idle-A",
+  "nextGenerationVariant": "AnnieChristmas-Idle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -41877,22 +42953,22 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "WaywardSister3-Idle",
-    "projectTitle": "Unmatched — WaywardSister3 Idle A-B",
+    "clip": "AnnieChristmas-Idle",
+    "projectTitle": "Unmatched — AnnieChristmas Idle A-B",
     "projectUrl": null,
     "status": "prepared",
     "input": {
-      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.png",
-      "sha256": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
-      "endPath": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.png",
-      "endSHA256": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+      "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/gemini-landscape.png",
+      "sha256": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad",
+      "endPath": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/gemini-landscape.png",
+      "endSHA256": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad",
       "flowAssetName": "gemini-landscape.png",
       "flowEndAssetName": "gemini-landscape.png",
-      "profileCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/side.png",
-      "profileCheckSHA256": "417a0348c322809acf3613731b7ea7e0f85e25596ed57446615e071e5605d21d",
+      "profileCheck": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/side.png",
+      "profileCheckSHA256": "8e7c8a963a046aa407d6130ea278c520f0eb69beb94f7a1c56843fc061d3d3a1",
       "studioReceipt": {
-        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.json",
-        "sha256": "f12f589dbf2565893b399974f6331210189a21d9af56bf9c6a4df7f60f335abf"
+        "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/gemini-landscape.json",
+        "sha256": "9c545f462bc90c5b9f0ec25d0c1a4a19fad1cca9c6f75f80aa0085075b6a1d9b"
       },
       "studioRecipe": {
         "path": "tools/art/render_tabletop_gemini_input.py",
@@ -41904,10 +42980,10 @@
       ]
     },
     "runtimeBaseline": {
-      "fighterKey": "WaywardSister3",
-      "assetId": "ASSET-WAYWARD-SISTER-3-001",
+      "fighterKey": "AnnieChristmas",
+      "assetId": "ASSET-ANNIE-CHRISTMAS-001",
       "sourceGate": "source_identified",
-      "runtimeAsset": "/Game/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_Idle.AM_WaywardSister3_Idle",
+      "runtimeAsset": "/Game/PipelineCandidates/AnnieChristmas/H2Anim/AM_AnnieChristmas_Idle.AM_AnnieChristmas_Idle",
       "runtimeFPS": 24,
       "runtimeIntervals": 56,
       "runtimeKeys": 57,
@@ -41915,12 +42991,12 @@
       "durationSeconds": 2.3333333333333335,
       "nativeBoardFrame": 15,
       "installedAnimation": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_Idle.uasset",
-        "sha256": "e565aadcde5ea3b656ad850257dc2710939b5a1f9335bb916cbecc8c2edb4177"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/AnnieChristmas/H2Anim/AM_AnnieChristmas_Idle.uasset",
+        "sha256": "bb23192b40e26054fcd68937a2a9f7c8d6b8c8db80093c0b96660f7ee53155db"
       },
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261129-combat-motion-source/AM_WaywardSister3_Idle.fbx",
-        "sha256": "d7958d4d760627102321a6f9bbaaf2e02e484c514e592dfe1111da99aec5845d"
+        "path": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261129-combat-motion-source/AM_AnnieChristmas_Idle.fbx",
+        "sha256": "270872330d825573df95aedfd9db5e1552fe50550b47a3db1369818bd1ae0901"
       }
     },
     "referenceTimingSeconds": {
@@ -41929,36 +43005,36 @@
       "exactEndFrom": 2.25,
       "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/review.json",
     "variants": [
       {
-        "id": "WaywardSister3-Idle-A",
+        "id": "AnnieChristmas-Idle-A",
         "variant": "A",
         "status": "prepared",
         "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
-        "prompt": "Four seconds of the exact silver pointed-hood cauldron witch tabletop miniature in the identical supplied Start and End images. Keep her tall patched pointed hood, weathered face, braided locks, layered patched ragged robes with belt charms, boots planted on their marks, single round smoking cauldron cradled steadily in both hands at waist height, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
-        "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/A/run.json",
+        "prompt": "Four seconds of the exact silver riverboat folk heroine tabletop miniature in the identical supplied Start and End images. Keep her tied headwrap bandana, sculpted face, closed mouth, layered beaded pearl necklaces, puffed-sleeve belted blouse and draped gathered skirt, laced work boots planted on their marks, single tall rope-wrapped keelboat pole upright in her right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+        "resultReceipt": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/A/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/A/run.json",
-          "sha256": "c092bc4f0b31651ba75de7b6a0e5716ada32ce96441b16a712b7c4000702e657"
+          "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/A/run.json",
+          "sha256": "961ede298bb725a9bdf3c4eddee2b29e082a7ba7f894147aea35ba25ee52eb6a"
         }
       },
       {
-        "id": "WaywardSister3-Idle-B",
+        "id": "AnnieChristmas-Idle-B",
         "variant": "B",
         "status": "prepared",
         "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
-        "prompt": "Four seconds of the exact silver pointed-hood cauldron witch tabletop miniature in the identical supplied Start and End images. Keep her tall patched pointed hood, weathered face, braided locks, layered patched ragged robes with belt charms, boots planted on their marks, single round smoking cauldron cradled steadily in both hands at waist height, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
-        "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/B/run.json",
+        "prompt": "Four seconds of the exact silver riverboat folk heroine tabletop miniature in the identical supplied Start and End images. Keep her tied headwrap bandana, sculpted face, closed mouth, layered beaded pearl necklaces, puffed-sleeve belted blouse and draped gathered skirt, laced work boots planted on their marks, single tall rope-wrapped keelboat pole upright in her right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+        "resultReceipt": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/B/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/Idle/B/run.json",
-          "sha256": "a73d0a271267a4f2273530f02e19247ae396560f9f383072744cf69802e26370"
+          "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/B/run.json",
+          "sha256": "8d75b039410d354d935d22405a0997f9a1da377f54bf4b2e5004effc28b7fbd0"
         }
       }
     ],
@@ -41967,10 +43043,10 @@
       "frame": 15,
       "fps": 24,
       "timeSeconds": 0.625,
-      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/wayward-sister-3-idle-f15.png",
-      "sha256": "527e0687e24404ac774a89ea77e5ffc31e1e37e18b60b184820a351ff52c920b",
-      "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/flow-native-idle.json",
-      "proofSHA256": "0caf78be7e7359e698bca1d0820ed4ed461f7fc9a639c8eaf3a54a648c2a0773",
+      "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/annie-christmas-idle-f15.png",
+      "sha256": "8cc2187a941501c3c335ee4b02eea6191e69cf9b88a56729da8f76e7b57d4bf9",
+      "proof": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/flow-native-idle.json",
+      "proofSHA256": "13252d1b9dfc5dfd21f2b211e55dabdd62d786f2c0db7a3c88e30660cdd7dc72",
       "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
     }
   },
@@ -43987,6 +45063,62 @@
         "sha256": "fbc521815cfb0ae21adedb86188825ffb84e83fcaff59de87be30e0d7602a2a3",
         "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/input/flow-native-death-settle.json",
         "proofSHA256": "d78c762d3b5988ba6db0238f5532fb8e91711392f07d323e1950cc1a2dfa06ab",
+        "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      }
+    },
+    "WaywardSister3-Idle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/wayward-sister-3-idle-f15.png",
+        "sha256": "527e0687e24404ac774a89ea77e5ffc31e1e37e18b60b184820a351ff52c920b",
+        "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/flow-native-idle.json",
+        "proofSHA256": "0caf78be7e7359e698bca1d0820ed4ed461f7fc9a639c8eaf3a54a648c2a0773",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "WaywardSister3-LungeAttack": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/wayward-sister-3-lunge-f7.png",
+        "sha256": "d4b0066778083437117f09063768fb199ac1635c1cc13b873c80cf640799ef89",
+        "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/flow-native-lunge.json",
+        "proofSHA256": "47de55ca656aff89bc37fd07552d0fad5c791c2e5a426f882647790e2441eaf4",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "WaywardSister3-HitReact": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/wayward-sister-3-hit-f2.png",
+        "sha256": "45157e5e433d4a6acb023b08d7eeb239ff67bd8c56a21477d62a0db5ac5ce728",
+        "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/flow-native-hit-react.json",
+        "proofSHA256": "8c9b0adeb6c8b5219b07cc0eac6a0a4204e712ffb081c4d537530f64580354ec",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "WaywardSister3-DeathSettle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 21,
+        "fps": 24,
+        "timeSeconds": 0.875,
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/wayward-sister-3-death-f21.png",
+        "sha256": "7a792c6878c1053cc4fbb0f12e623e16c6c9d1c8dc9a611ae1d7e7a4fdfbe34c",
+        "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/flow-native-death-settle.json",
+        "proofSHA256": "75477079bfe3c7150483891b4b56a9b13ea6ec09263ae2a659dfebb4d70f787d",
         "use": "Upload this exact rendering for Flow End. Original stock is Start."
       }
     }

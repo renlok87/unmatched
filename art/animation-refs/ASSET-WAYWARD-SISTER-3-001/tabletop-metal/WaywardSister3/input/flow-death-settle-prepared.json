@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "WaywardSister3-DeathSettle",
+  "projectTitle": "Unmatched — WaywardSister3 DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.png",
+    "sha256": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+    "endPath": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/wayward-sister-3-death-f21.png",
+    "endSHA256": "7a792c6878c1053cc4fbb0f12e623e16c6c9d1c8dc9a611ae1d7e7a4fdfbe34c",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "wayward-sister-3-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/side.png",
+    "profileCheckSHA256": "417a0348c322809acf3613731b7ea7e0f85e25596ed57446615e071e5605d21d",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/gemini-landscape.json",
+      "sha256": "f12f589dbf2565893b399974f6331210189a21d9af56bf9c6a4df7f60f335abf"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "WaywardSister3",
+    "assetId": "ASSET-WAYWARD-SISTER-3-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_DeathSettle.AM_WaywardSister3_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_DeathSettle.uasset",
+      "sha256": "8c60fa9e37a1ffb929eaf607d8b099f2023bce68fcf64960e8d5385994427480"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261129-combat-motion-source/AM_WaywardSister3_DeathSettle.fbx",
+      "sha256": "cc6fdc781dbf40ba32e8ff0d46bbb9ffed166e7cf020542f0400fb7200db0498"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "WaywardSister3-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver pointed-hood cauldron witch tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her tall patched pointed hood, weathered face, braided locks, layered patched ragged robes with belt charms, boots planted on their marks, single round smoking cauldron cradled steadily in both hands at waist height, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/A/run.json",
+        "sha256": "e5f02304f7b3081f6490c54cc3963630e3068fd5b66a234b91f74f5002fdbcb2"
+      }
+    },
+    {
+      "id": "WaywardSister3-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver pointed-hood cauldron witch tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her tall patched pointed hood, weathered face, braided locks, layered patched ragged robes with belt charms, boots planted on their marks, single round smoking cauldron cradled steadily in both hands at waist height, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/B/run.json",
+        "sha256": "33dd0d78fa1dfe317d66b56bd26f17b26567567a4d5e8710287859c99e09e712"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/wayward-sister-3-death-f21.png",
+    "sha256": "7a792c6878c1053cc4fbb0f12e623e16c6c9d1c8dc9a611ae1d7e7a4fdfbe34c",
+    "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/flow-native-death-settle.json",
+    "proofSHA256": "75477079bfe3c7150483891b4b56a9b13ea6ec09263ae2a659dfebb4d70f787d",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

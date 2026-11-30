@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "WaywardSister3-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "04ef582d9b66e4439f61e01ff171e1db8b00c3dff476ff7cce54400186b3f0cf",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-31.2 dBFS) and Y (-24.7 dBFS) exceed -60 dBFS. Neither settles into end.png by f53 or holds it: both overshoot end.png (up_E 11.68 / 12.77), only touch near end.png at f88 (up_E 3.37 / 3.46), and rebound at f92-f93 (up_E 6.58 / 8.09), with X also breaking at f4 and mutating smoke."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -31.2 dBFS, Y -24.7 dBFS > -60 dBFS), both overshoot end.png with large lower-body shift (13.71 / 10.68) and rebound in the tail (tailF72_end_maxUpE X=9.89, Y=12.77; f93 up_E X=6.58, Y=8.09), plus X breaks at f4 and mutates smoke while Y breaks late at f32-f36."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks immediately at f4 (up_S 4.81, lo_S 5.56; startHoldF0_16_maxUpS 8.58), mutates the cauldron smoke into a tall writhing tentacle across f24-f44, overshoots end.png deeply across f48-f68 (f64 mad 12.85, up_E 11.64-11.68, maxLowerVsStart 13.71), briefly passes near end.png at f88 (3.37), and rebounds at f92-f93 (f93 up_E 6.58, lo_S 6.93, tailF72_end_maxUpE 9.89). Non-silent audio (-31.2 dBFS).",
+    "Y": "Holds f0-f28 (startHoldF0_16_maxUpS 2.89, f28 up_S 3.01), breaks late at f32-f36 (3.67-7.01), passes nearest end.png at f44 (up_E 7.44) then overshoots into a deep bow across f52-f76 peaking at f72 (mad 13.48, up_E 12.77, maxLowerVsStart 10.68), briefly passes near end.png at f88 (3.46), and rebounds at f92-f93 (f93 up_E 8.09, lo_S 5.06, tailF72_end_maxUpE 12.77). Loud audio (-24.7 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_WaywardSister3_DeathSettle remains authority. Both variants fail silent audio (-31.2 / -24.7 dBFS), overshoot end.png with large lower-body shift (13.71 / 10.68), and rebound at f92-f93 instead of holding end.png motionless through f95; X also breaks at f4 and mutates smoke."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/A/ref.mp4",
+      "sha256": "9dd63ddcf031b9994aad0452d3a1b73e9d5aff6b6a23aad74f85eaf647d2abf7"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/DeathSettle/B/ref.mp4",
+      "sha256": "c8982b1fb441958f71dc13a572ea90aea3d2ccd810b4b0ce3e4a6ab998cd592c"
+    }
+  ],
+  "packet": {
+    "packetId": "04ef582d9b66e4439f61e01ff171e1db8b00c3dff476ff7cce54400186b3f0cf",
+    "clipId": "WaywardSister3-DeathSettle",
+    "variantMapSha256": "a717e2fcccb4dffbe217353959d6ca2dd45ef29699a03097cbb80b62f6034984",
+    "payloadSha256": {
+      "brief.md": "62488f2547852f691d3b88c0c9aa645f14c7537a6173158bc5ab4132b26a6e49",
+      "end.png": "7a792c6878c1053cc4fbb0f12e623e16c6c9d1c8dc9a611ae1d7e7a4fdfbe34c",
+      "figure.png": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af",
+      "metrics.json": "1cc3e4a8e266e60a4cf0ce0a2aa20d6d3d10cc08f4293c61040a2ebf6aada44f",
+      "profile.png": "417a0348c322809acf3613731b7ea7e0f85e25596ed57446615e071e5605d21d",
+      "X-dense.jpg": "2a5e2daccb601d0e721c0490e19b73e7888ab2083dc75202d967b7466025f4a5",
+      "X-frames.jpg": "83db6e8825da280734fd272a0818e4c53963cc54c3f0c80a7bfbdac6b5873d40",
+      "X.mp4": "3c15c49cdabac01eaeee91baa13920281cd99afe1aadcc679432ad9a16c16d9a",
+      "Y-dense.jpg": "6989ef20354d96577d537590db39e780aeb4ca5ce8c1a4183ca382ac64b839cc",
+      "Y-frames.jpg": "1d9bfb87a025643144525e178045d3adcce9b578f0d6efd8c43aaf83ca639781",
+      "Y.mp4": "f2fb465464271d18b94741c8a90b3ea4c00212f0ae681614cc3c0dfd8181ae95"
+    }
+  }
+}
