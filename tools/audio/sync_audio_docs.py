@@ -62,6 +62,10 @@ HERO_LABELS: dict[str, tuple[str, str]] = {
     "MUHAMMADALI": ("Muhammad Ali", "Muhammad Ali"),
     "SHERLOCKHOLMES": ("Sherlock Holmes", "Sherlock Holmes"),
     "SINBAD": ("Sinbad", "Sinbad"),
+    "ALICE": ("Alice", "Alice"),
+    "BIGFOOT": ("Bigfoot", "Bigfoot"),
+    "ANCIENTLESHEN": ("Ancient Leshen", "Ancient Leshen"),
+    "ANGEL": ("Angel", "Angel"),
 }
 
 ELEVENLABS_V4_HEROES = {
@@ -70,6 +74,7 @@ ELEVENLABS_V4_HEROES = {
     "DRJEKYLL", "MRHYDE", "YENNENGA", "BLOODYMARY",
     "ACHILLES", "BEOWULF", "LITTLERED", "ROBINHOOD",
     "BRUCELEE", "MUHAMMADALI", "SHERLOCKHOLMES", "SINBAD",
+    "ALICE", "BIGFOOT", "ANCIENTLESHEN", "ANGEL",
 }
 
 FLOW_MUSIC_LEGENDS_STINGS = {
@@ -80,6 +85,7 @@ FLOW_MUSIC_LEGENDS_STINGS = {
 FLOW_MUSIC_ROSTER_STINGS = {
     "BRUCELEE", "SHERLOCKHOLMES", "SINBAD", "MUHAMMADALI",
     "ACHILLES", "BEOWULF", "LITTLERED", "ROBINHOOD", "BLOODYMARY",
+    "ALICE", "BIGFOOT", "ANCIENTLESHEN", "ANGEL",
 }
 
 LOCAL_SYNTH_STINGS = {

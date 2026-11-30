@@ -374,6 +374,74 @@ export class GameActionExecutorService {
     };
   }
 
+  /** Постоянные схемы на начале хода (Strength of the pack: Леший лечит 1 HP). */
+  private startOngoingSchemes(state: GameState, playerId: string): GameState {
+    const cards = state.metadata.ongoingSchemes?.[playerId];
+    if (!cards?.length) return state;
+    let next = state;
+    for (const card of cards) {
+      const hasLeshenHeal = card.effects?.some(
+        e => e.type === EffectType.ONGOING_SCHEME && e.ongoingKind === 'LESHEN_STRENGTH_OF_THE_PACK',
+      );
+      if (!hasLeshenHeal) continue;
+      next = {
+        ...next,
+        fighters: next.fighters.map(f =>
+          f.ownerId === playerId && !f.isDefeated && f.health > 0 && fighterNameMatches(f.name, 'Ancient Leshen')
+            ? { ...f, health: Math.min(f.maxHealth, f.health + 1) }
+            : f,
+        ),
+      };
+    }
+    return next;
+  }
+
+  /** Проверка условий сброса постоянных схем в конце хода (Strength of the pack: сбросить, если нет Волков в зоне Лешего). */
+  private endOngoingSchemes(state: GameState, playerId: string): GameState {
+    const cards = state.metadata.ongoingSchemes?.[playerId];
+    if (!cards?.length) return state;
+    const kept: Card[] = [];
+    const discarded: Card[] = [];
+    for (const card of cards) {
+      const isLeshenPack = card.effects?.some(
+        e => e.type === EffectType.ONGOING_SCHEME && e.ongoingKind === 'LESHEN_STRENGTH_OF_THE_PACK',
+      );
+      if (!isLeshenPack) {
+        kept.push(card);
+        continue;
+      }
+      const leshen = state.fighters.find(
+        f => f.ownerId === playerId && !f.isDefeated && f.health > 0 && !isOffBoard(f) &&
+          fighterNameMatches(f.name, 'Ancient Leshen'),
+      );
+      const hasWolfInZone = Boolean(
+        leshen &&
+        state.fighters.some(
+          f => f.ownerId === playerId && !f.isDefeated && f.health > 0 && !isOffBoard(f) &&
+            fighterNameMatches(f.name, 'Wolf') &&
+            this.adjacencyService.isInSameZone(state, leshen.position, f.position),
+        ),
+      );
+      if (hasWolfInZone) kept.push(card);
+      else discarded.push(card);
+    }
+    if (!discarded.length) return state;
+    const nextOngoing = { ...(state.metadata.ongoingSchemes ?? {}) };
+    if (kept.length) nextOngoing[playerId] = kept;
+    else delete nextOngoing[playerId];
+    return {
+      ...state,
+      discardPiles: {
+        ...state.discardPiles,
+        [playerId]: [...(state.discardPiles[playerId] ?? []), ...discarded],
+      },
+      metadata: {
+        ...state.metadata,
+        ongoingSchemes: Object.keys(nextOngoing).length ? nextOngoing : undefined,
+      },
+    };
+  }
+
   private async advanceTurn(
     state: GameState,
     userId: string,
@@ -394,7 +462,10 @@ export class GameActionExecutorService {
     // «прицеплен» к той же передаче хода (+1 ниже), контракт saveState как у
     // turn-start. No-op для героев без onTurnEnd.
     const endingPlayerId = state.currentTurnPlayerId;
-    if (!endEffectsApplied) state = endExpansionTurn(await this.triggerHeroTurnEnd(state, endingPlayerId));
+    if (!endEffectsApplied) {
+      state = endExpansionTurn(await this.triggerHeroTurnEnd(state, endingPlayerId));
+      state = this.endOngoingSchemes(state, endingPlayerId);
+    }
     state = applyTerminalState(state);
     if (state.phase === GamePhase.GAME_OVER) {
       return { ...state, sequenceNumber: state.sequenceNumber + (incrementSeq ? 1 : 0) };
@@ -495,13 +566,32 @@ export class GameActionExecutorService {
     // (фаза остаётся ACTION_MANEUVER). seq НЕ инкрементируется отдельно —
     // мутация-хук «прицеплена» к той же передаче хода (контракт saveState).
     started = await this.triggerHeroTurnStart(started, nextPlayerId);
+    started = this.startOngoingSchemes(started, nextPlayerId);
     started = openWukongTurnChoice(openJekyllTurnChoice(started));
     started = openGenieTurnChoice(started);
     started = startExpansionTurn(startTitaniaTurn(openHamletTurnChoice(started)));
-    if (invisible && isOffBoard(invisible)) {
-      const pending = fogPending(started, `fog-return:${invisible.id}:${started.turnCount}`, nextPlayerId,
-        { mode: 'return', fighterId: invisible.id });
-      if (pending) started = { ...started, metadata: { ...started.metadata, pendingEffects: [pending, ...(started.metadata.pendingEffects ?? [])] } };
+    const vanished = started.fighters.filter(
+      fighter => fighter.ownerId === nextPlayerId && !fighter.isDefeated && fighter.health > 0 && isOffBoard(fighter),
+    );
+    for (const fighter of vanished) {
+      const drawAfterReturn = started.metadata.vanishedReturnDraw?.[fighter.id];
+      const pending = fogPending(started, `fog-return:${fighter.id}:${started.turnCount}`, nextPlayerId,
+        { mode: 'return', fighterId: fighter.id, ...(drawAfterReturn ? { drawAfterReturn } : {}) });
+      if (pending) {
+        const restDraw = started.metadata.vanishedReturnDraw
+          ? Object.fromEntries(Object.entries(started.metadata.vanishedReturnDraw).filter(([id]) => id !== fighter.id))
+          : undefined;
+        started = {
+          ...started,
+          metadata: {
+            ...started.metadata,
+            pendingEffects: [pending, ...(started.metadata.pendingEffects ?? [])],
+            ...(restDraw !== undefined
+              ? { vanishedReturnDraw: Object.keys(restDraw).length ? restDraw : undefined }
+              : {}),
+          },
+        };
+      }
     }
 
     // TURN_START-способность могла нанести смертельный урон (damage-эффект):
@@ -904,16 +994,17 @@ export class GameActionExecutorService {
         }
       }
       // PLACE: любая валидная свободная клетка. Зонное ограничение
-      // (Winged Frenzy: «to any space in Medusa's zone») — клетка обязана
-      // делить зону с указанным бойцом.
-      if (pending.zoneFighterName) {
-        const zoneAnchor = currentState.fighters.find((f) =>
-          (pending.type !== 'PLACE' || f.ownerId === pending.playerId) && fighterNameMatches(f.name, pending.zoneFighterName!),
-        );
+      // (Winged Frenzy: «to any space in Medusa's zone», Disengage: «in this fighter's zone»)
+      if (pending.zoneFighterId || pending.zoneFighterName) {
+        const zoneAnchor = pending.zoneFighterId
+          ? currentState.fighters.find((f) => f.id === pending.zoneFighterId)
+          : currentState.fighters.find((f) =>
+              (pending.type !== 'PLACE' || f.ownerId === pending.playerId) && fighterNameMatches(f.name, pending.zoneFighterName!),
+            );
         if (!zoneAnchor || !this.adjacencyService.isInSameZone(currentState, zoneAnchor.position, target)) {
           return {
             success: false,
-            error: `Клетка должна быть в зоне «${pending.zoneFighterName}»`,
+            error: `Клетка должна быть в зоне «${pending.zoneFighterName ?? zoneAnchor?.name ?? ''}»`,
             code: 'PLACE_OUTSIDE_ZONE',
           };
         }
@@ -1975,8 +2066,11 @@ export class GameActionExecutorService {
     }
     const target = { x, y };
     if (pending.fogChoice) {
-      const resolved = resolveFogSelection(currentState, pending, target);
+      let resolved = resolveFogSelection(currentState, pending, target);
       if (!resolved) return { success: false, error: 'Эта клетка недоступна для эффекта тумана', code: 'INVALID_POSITION' };
+      if (pending.fogChoice.mode === 'return' && pending.fogChoice.drawAfterReturn) {
+        resolved = await this.deckManagement.drawCards(resolved, userId, pending.fogChoice.drawAfterReturn);
+      }
       const applied = await this.applyMoveReactions(currentState, {
         ...resolved, sequenceNumber: currentState.sequenceNumber + 1,
         metadata: { ...resolved.metadata, lastActionAt: new Date(), lastActionBy: userId },
@@ -3378,10 +3472,26 @@ export class GameActionExecutorService {
           }
         }
 
-        // Карта всегда уходит в сброс (instance id; discardCard не трогает seq)
+        // Карта уходит в сброс (кроме Trick и активных постоянных схем)
         const trick = isTrick(playedCard);
-        nextState = await this.deckManagement.discardCard(nextState, userId, playedCard.id, undefined, trick);
-        if (trick) nextState = finishPlayedTrick(nextState, userId, playedCard.id) ?? nextState;
+        const keepAsOngoing = (nextState.metadata.ongoingSchemes?.[userId] ?? []).some(
+          card => card.id === playedCard.id,
+        );
+        if (keepAsOngoing) {
+          const handZone = nextState.handZones[userId];
+          if (handZone) {
+            nextState = {
+              ...nextState,
+              handZones: {
+                ...nextState.handZones,
+                [userId]: { ...handZone, cards: handZone.cards.filter(c => c.id !== playedCard.id) },
+              },
+            };
+          }
+        } else {
+          nextState = await this.deckManagement.discardCard(nextState, userId, playedCard.id, undefined, trick);
+          if (trick) nextState = finishPlayedTrick(nextState, userId, playedCard.id) ?? nextState;
+        }
 
         // Способность «после схемы» (Michelangelo: «After you attack or scheme,
         // draw 1 card») — после эффектов карты, до списания действия

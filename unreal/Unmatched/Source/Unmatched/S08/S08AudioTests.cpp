@@ -46,7 +46,7 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   TestEqual("five step variants", S08AudioBank::Find(TEXT("BRD-STEP")) ? S08AudioBank::Find(TEXT("BRD-STEP"))->Num() : 0,
             5);
   const TArray<FS08VoLine>& VoiceLines = S08AudioBank::VoLines();
-  TestEqual("1361 registered VO lines", VoiceLines.Num(), 1361);
+  TestEqual("1529 registered VO lines", VoiceLines.Num(), 1529);
   struct FVoiceCounts {
     const TCHAR* Key;
     int32 Lines;
@@ -68,6 +68,8 @@ bool FS08AudioBankTest::RunTest(const FString&) {
       {TEXT("LITTLERED"), 42, 4}, {TEXT("ROBINHOOD"), 42, 4},
       {TEXT("BRUCELEE"), 42, 4}, {TEXT("MUHAMMADALI"), 42, 4},
       {TEXT("SHERLOCKHOLMES"), 42, 4}, {TEXT("SINBAD"), 42, 4},
+      {TEXT("ALICE"), 42, 4}, {TEXT("BIGFOOT"), 42, 4},
+      {TEXT("ANCIENTLESHEN"), 42, 4}, {TEXT("ANGEL"), 42, 4},
   };
   for (const FVoiceCounts& Expected : Counts) {
     const TCHAR* Fighter = Expected.Key;
@@ -117,14 +119,16 @@ bool FS08AudioBankTest::RunTest(const FString&) {
                             TEXT("ANNIECHRISTMAS"), TEXT("DRJILLTRENT"), TEXT("NIKOLATESLA"), TEXT("GOLDENBAT"),
                             TEXT("BRUCELEE"), TEXT("SHERLOCKHOLMES"), TEXT("SINBAD"), TEXT("MUHAMMADALI"),
                             TEXT("ACHILLES"), TEXT("BEOWULF"), TEXT("LITTLERED"), TEXT("ROBINHOOD"),
-                            TEXT("BLOODYMARY")}) {
+                            TEXT("BLOODYMARY"), TEXT("ALICE"), TEXT("BIGFOOT"),
+                            TEXT("ANCIENTLESHEN"), TEXT("ANGEL")}) {
     for (const TCHAR* Event : {TEXT("SELECT"), TEXT("WIN"), TEXT("LOSE")}) {
       TestExpansionCue(FString::Printf(TEXT("STG-%s-%s"), Event, Hero));
     }
   }
   for (const TCHAR* Hero : {TEXT("BLACKBEARD"), TEXT("PANDORA"), TEXT("ANNIECHRISTMAS"), TEXT("DRJILLTRENT"),
                             TEXT("SHERLOCKHOLMES"), TEXT("SINBAD"), TEXT("ACHILLES"), TEXT("BEOWULF"),
-                            TEXT("LITTLERED"), TEXT("ROBINHOOD")}) {
+                            TEXT("LITTLERED"), TEXT("ROBINHOOD"), TEXT("ALICE"), TEXT("BIGFOOT"),
+                            TEXT("ANCIENTLESHEN"), TEXT("ANGEL")}) {
     TestExpansionCue(FString(TEXT("STG-SIDEKICK-DOWN-")) + Hero);
   }
   TestEqual("Tomoe's ranged attack sound", S08AudioBank::HitType(TEXT("TOMOEGOZEN")), FString(TEXT("ARROW")));
@@ -136,12 +140,14 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   TestEqual("harpy key", S08AudioBank::CharacterKey(TEXT("Harpies 2")), FString(TEXT("HARPY")));
   TestEqual("unknown hero", S08AudioBank::CharacterKey(TEXT("Unregistered Figure Test")), FString());
   TestEqual("angel key", S08AudioBank::CharacterKey(TEXT("Angel")), FString(TEXT("ANGEL")));
+  TestEqual("faith key", S08AudioBank::CharacterKey(TEXT("Faith")), FString(TEXT("FAITH")));
   TestEqual("ancient leshen key", S08AudioBank::CharacterKey(TEXT("Ancient Leshen")), FString(TEXT("ANCIENTLESHEN")));
   TestEqual("achilles key", S08AudioBank::CharacterKey(TEXT("Achilles")), FString(TEXT("ACHILLES")));
   TestEqual("beowulf key", S08AudioBank::CharacterKey(TEXT("Beowulf")), FString(TEXT("BEOWULF")));
   TestEqual("bruce key", S08AudioBank::CharacterKey(TEXT("Bruce Lee")), FString(TEXT("BRUCELEE")));
   TestEqual("watson key", S08AudioBank::CharacterKey(TEXT("Dr. Watson")), FString(TEXT("WATSON")));
   TestEqual("angel cuts", S08AudioBank::HitType(TEXT("ANGEL")), FString(TEXT("BLADE")));
+  TestEqual("faith cuts", S08AudioBank::HitType(TEXT("FAITH")), FString(TEXT("BLADE")));
   TestEqual("ancient leshen casts", S08AudioBank::HitType(TEXT("ANCIENTLESHEN")), FString(TEXT("MAGIC")));
   TestEqual("achilles cuts", S08AudioBank::HitType(TEXT("ACHILLES")), FString(TEXT("BLADE")));
   TestEqual("beowulf cuts", S08AudioBank::HitType(TEXT("BEOWULF")), FString(TEXT("BLADE")));
@@ -455,7 +461,8 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
                             TEXT("Blackbeard"), TEXT("Pandora"), TEXT("Nikola Tesla"), TEXT("Golden Bat"),
                             TEXT("Bruce Lee"), TEXT("Sherlock Holmes"), TEXT("Sinbad"), TEXT("Muhammad Ali"),
                             TEXT("Achilles"), TEXT("Beowulf"), TEXT("Little Red"), TEXT("Robin Hood"),
-                            TEXT("Bloody Mary")}) {
+                            TEXT("Bloody Mary"), TEXT("Alice"), TEXT("Bigfoot"),
+                            TEXT("Ancient Leshen"), TEXT("Angel")}) {
     const FString Key = S08AudioBank::CharacterKey(Name);
     TestEqual(FString(Name) + TEXT(" selection voice follows the longer sting"),
               S08AudioCues::HeroSelectVoiceDelayMs(Key), 2260);
@@ -509,7 +516,8 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
                             TEXT("HARRYHOUDINI"), TEXT("THEGENIE"), TEXT("SUNWUKONG"),
                             TEXT("DRJEKYLL"), TEXT("MRHYDE"), TEXT("YENNENGA"), TEXT("BLOODYMARY"),
                             TEXT("ACHILLES"), TEXT("BEOWULF"), TEXT("LITTLERED"), TEXT("ROBINHOOD"),
-                            TEXT("BRUCELEE"), TEXT("MUHAMMADALI"), TEXT("SHERLOCKHOLMES"), TEXT("SINBAD")}) {
+                            TEXT("BRUCELEE"), TEXT("MUHAMMADALI"), TEXT("SHERLOCKHOLMES"), TEXT("SINBAD"),
+                            TEXT("ALICE"), TEXT("BIGFOOT"), TEXT("ANCIENTLESHEN"), TEXT("ANGEL")}) {
     TestTrue(FString(Hero) + TEXT(" HasVoBankAsset reports available asset"),
              S08AudioCues::HasVoBankAsset(Hero, TEXT("ATTACK")));
   }

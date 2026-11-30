@@ -92,6 +92,8 @@ export interface SerializedGameState {
     cp?: GameStateMetadata['combatResolutionProgress'];
     gl?: GameStateMetadata['glamours'];
     pb?: GameStateMetadata['pandoraBoxes'];
+    og?: GameStateMetadata['ongoingSchemes'];
+    vrd?: GameStateMetadata['vanishedReturnDraw'];
     ea?: GameStateMetadata['lastExpansionAbility'];
     am?: GameStateMetadata['afterLoveManeuver'];
     sc?: GameStateMetadata['cauldrons'];
@@ -321,6 +323,8 @@ export function serializeGameState(state: GameState): SerializedGameState {
       pe: state.metadata.pendingEffects,
       gl: state.metadata.glamours,
       pb: state.metadata.pandoraBoxes,
+      og: state.metadata.ongoingSchemes,
+      vrd: state.metadata.vanishedReturnDraw,
       ea: state.metadata.lastExpansionAbility,
       am: state.metadata.afterLoveManeuver,
       sc: state.metadata.cauldrons,
@@ -487,6 +491,8 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
       pendingEffects: data.m.pe,
       glamours: data.m.gl,
       pandoraBoxes: data.m.pb,
+      ongoingSchemes: data.m.og,
+      vanishedReturnDraw: data.m.vrd,
       lastExpansionAbility: data.m.ea,
       afterLoveManeuver: data.m.am,
       cauldrons: data.m.sc,

@@ -147,10 +147,12 @@ function pendingCandidates(state: GameState, pending: PendingEffect): Fighter[] 
 /** A legal destination other than the fighter's own space (a revive counts its old space too). */
 function firstDestination(state: GameState, pending: PendingEffect, fighter: Fighter, zone: ZoneRule): Position | undefined {
   if (fighter.effects.some(effect => effect.type === 'immobilized')) return;
-  const zoneAnchor = pending.zoneFighterName
-    ? state.fighters.find((f) => (pending.type !== 'PLACE' || f.ownerId === pending.playerId) && fighterNameMatches(f.name, pending.zoneFighterName!))
-    : undefined;
-  if (pending.zoneFighterName && !zoneAnchor) return;
+  const zoneAnchor = pending.zoneFighterId
+    ? state.fighters.find((f) => f.id === pending.zoneFighterId)
+    : pending.zoneFighterName
+      ? state.fighters.find((f) => (pending.type !== 'PLACE' || f.ownerId === pending.playerId) && fighterNameMatches(f.name, pending.zoneFighterName!))
+      : undefined;
+  if ((pending.zoneFighterId || pending.zoneFighterName) && !zoneAnchor) return;
   const revive = pending.restoreFullHealth === true && (fighter.isDefeated === true || fighter.health <= 0);
   const counts = (p: Position): boolean =>
     (revive || pending.damageAdjacentAfterPlace || p.x !== fighter.position.x || p.y !== fighter.position.y) &&

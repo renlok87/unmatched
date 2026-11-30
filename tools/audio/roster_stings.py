@@ -46,6 +46,13 @@ HERO_SPECS = [
     {"key": "BLOODYMARY", "name": "Bloody Mary", "sidekick": False},
 ]
 
+RESERVE_SPECS = [
+    {"key": "ALICE", "name": "Alice", "sidekick": True},
+    {"key": "BIGFOOT", "name": "Bigfoot", "sidekick": True},
+    {"key": "ANCIENTLESHEN", "name": "Ancient Leshen", "sidekick": True},
+    {"key": "ANGEL", "name": "Angel", "sidekick": True},
+]
+
 CUE_LENGTHS = {
     "SELECT": 2.16,
     "WIN": 2.85,
@@ -364,10 +371,12 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--src-dir", required=True, help="Directory containing hero source audio files")
     ap.add_argument("--meta", required=True, help="JSON mapping heroKey -> {file, songUrl, outputId, title, prompt}")
-    ap.add_argument("--out-dir", required=True, help="Output directory for 33 mastered 48 kHz stereo WAV files")
+    ap.add_argument("--out-dir", required=True, help="Output directory for mastered 48 kHz stereo WAV files")
     ap.add_argument("--manifest", required=True, help="Output provenance manifest JSON path")
+    ap.add_argument("--batch", choices=("roster9", "reserve4"), default="roster9", help="Hero batch to process")
     args = ap.parse_args(argv)
 
+    specs = RESERVE_SPECS if args.batch == "reserve4" else HERO_SPECS
     src_dir = Path(args.src_dir)
     meta = json.loads(Path(args.meta).read_text(encoding="utf-8"))
     out_dir = Path(args.out_dir)
@@ -377,7 +386,7 @@ def main(argv: list[str]) -> int:
     cues_out = []
     seen_hashes: set[str] = set()
 
-    for spec in HERO_SPECS:
+    for spec in specs:
         hkey = spec["key"]
         hmeta = meta[hkey]
         src_file = src_dir / hmeta["file"]
@@ -470,7 +479,7 @@ def main(argv: list[str]) -> int:
         "creditsAfter": meta.get("_creditsAfter"),
         "targetLufs": TARGET_LUFS,
         "targetTpDbtp": TARGET_TP_DB,
-        "heroCount": len(HERO_SPECS),
+        "heroCount": len(specs),
         "cueCount": len(cues_out),
         "sources": sources_out,
         "cues": cues_out,

@@ -20,6 +20,9 @@ FIGURES = {
     "LittleRed": (6, 27, 46, ((-8, -2, 37), (-12, -6, 34), 3.5), ((7, 0, 34), (9, -4, 29), 3.5)),
     "LittleJohn": (10, 23, 38, ((-8, -2, 33), (-11, -6, 32), 3.8), ((8, 0, 31), (10, -4, 25), 3.4)),
     "Wiglaf": (10, 23, 37, ((-7, -1, 29), (-10, -4, 25), 3.6), ((7, 0, 31), (10, -4, 30), 3.6)),
+    "Alice": (4, 29, 46.5, ((-8.0, -0.2, 36.5), (-11.0, -2.8, 26.5), 4.4), ((7.5, -0.5, 36.5), (12.0, -3.0, 29.0), 3.8)),
+    "Bigfoot": (5, 26, 43.5, ((-11.5, 1.0, 34.0), (-14.5, -1.0, 23.0), 5.0), ((11.5, 1.0, 34.0), (14.5, -1.0, 23.0), 5.0)),
+    "Faith": (17, 22, 35.5, ((-8.0, 0.0, 29.5), (-7.2, -3.5, 23.5), 3.6), ((6.8, 0.5, 29.5), (6.0, -1.0, 23.5), 3.3)),
 }
 
 # Each pose is chest pitch, yaw, roll, head pitch, head yaw, right and left forearm pitch.
@@ -43,6 +46,16 @@ POSES = {
                     (-9, 5, -3, -7, 4, 0, -9), (11, 5, -4, 14, -4, 0, -7)),
     "Wiglaf": ((2, 1, 0, -1, 6, -2, 1), (8, 8, -2, 0, -5, 13, 4),
                 (-8, -4, 3, -6, 4, -10, 5), (11, -4, 4, 13, -4, -9, 4)),
+    # Alice: tier2 cues — crisp gaze/sword accent, chin tuck toward collar on HitReact & DeathSettle.
+    "Alice": ((1, 1, 0, -1, 5, 2, -1), (7, 7, -2, 1, -5, 11, -4),
+              (-6, -4, 2, 7, 4, -6, 4), (10, -3, 2, 14, -4, -7, -4)),
+    # Bigfoot: tier2 cues — shallow chest/shoulder lift in Idle, inward fold windup -> short near-side
+    # shoulder/forearm advance in LungeAttack, compact chest recoil in HitReact, heavy descent in DeathSettle.
+    "Bigfoot": ((-2, 0, 0, -1, 3, 1, 1), (8, 7, -2, 1, -5, 11, 2),
+                (-7, -5, 2, -4, 4, -7, -4), (11, -3, 3, 13, -3, -6, -5)),
+    # Faith (Angel's sidekick): agile Slayer stance, right-hand wooden stake lunge, crisp guard recoil.
+    "Faith": ((1, 1, 0, -1, 5, 2, -1), (9, 9, -2, 0, -6, 14, -4),
+              (-7, -5, 3, -5, 5, -8, 5), (11, -4, 3, 13, -4, -9, -5)),
 }
 
 
@@ -95,7 +108,7 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         build(key, out, args.render, CASTS / f"batch-{batch:02}" / "exports" / key,
               landmarks, clips_for(key, args.scale), lambda point: lock_anchors(key, point),
-              radius_limit=33.6 / cast_scale[key], samples_per_frame=2)
+              radius_limit=33.6 / cast_scale.get(key, 72.0 / 45.0), samples_per_frame=2)
 
 
 if __name__ == "__main__":

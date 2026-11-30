@@ -103,6 +103,12 @@ export interface CardEffect {
   readonly canPassThroughEnemySidekicks?: boolean;
   /** RETURN_DEFEATED / pending: зона бойца с этим именем ограничивает выбор клетки */
   readonly zoneFighterName?: string;
+  /** PLACE: ограничить выбор клетки зоной самого бойца, разыгравшего карту (Disengage) */
+  readonly zoneSelf?: boolean;
+  /** VANISH_FIGHTER: добрать N карт при возвращении бойца на доску в начале следующего хода */
+  readonly drawAfterReturn?: number;
+  /** ONGOING_SCHEME: идентификатор активной постоянной схемы */
+  readonly ongoingKind?: 'LESHEN_STRENGTH_OF_THE_PACK';
   readonly placeAdjacentTo?: string;
   readonly placeAdjacentToOpponent?: boolean;
   readonly discardBanner?: string;
@@ -268,6 +274,8 @@ export type BoostSource =
   | 'OPPONENT_CHOICE_HAND'
   // верх своей колоды (BLIND BOOST — авто)
   | 'SELF_DECK_TOP'
+  // верх колоды оппонента — добавляет BOOST к карте оппонента (Primeval guardian)
+  | 'OPPONENT_DECK_TOP'
   // случайная карта из руки оппонента («opponent discards 1 random card. Add its BOOST...»)
   | 'OPPONENT_RANDOM_HAND';
 
@@ -391,6 +399,7 @@ export enum EffectType {
   LOKI_TRICK = 'LOKI_TRICK',
   JILL_GADGET = 'JILL_GADGET',
   RETURN_OPPOSING_COMBAT_CARD = 'RETURN_OPPOSING_COMBAT_CARD',
+  ONGOING_SCHEME = 'ONGOING_SCHEME',
   // маркер нераспознанного текста: не исполняется, едет в manualEffects + warn
   UNSUPPORTED = 'UNSUPPORTED',
 }

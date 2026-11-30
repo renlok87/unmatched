@@ -934,6 +934,9 @@ export class CardEffectExecutorService {
         if (effect.boostSource === 'SELF_DECK_TOP') {
           return this.applyDeckTopBoost(state, effect, context);
         }
+        if (effect.boostSource === 'OPPONENT_DECK_TOP') {
+          return this.applyOpponentDeckTopBoost(state, effect, context);
+        }
         if (effect.boostSource === 'OPPONENT_RANDOM_HAND') {
           return this.applyOpponentRandomBoost(state, effect, context);
         }
@@ -1173,7 +1176,12 @@ export class CardEffectExecutorService {
           return { state: { ...state, metadata: { ...state.metadata, pendingEffects: [...queue, pending] } }, result: ok({}) };
         }
         if (effect.target === EffectTarget.ANY_ADJACENT_FIGHTER) {
-          const anchor = state.fighters.find(fighter => fighter.id === context.fighterId && !fighter.isDefeated && fighter.health > 0);
+          const anchor = effect.fighterName
+            ? state.fighters.find(fighter =>
+                fighter.ownerId === context.playerId &&
+                !fighter.isDefeated && fighter.health > 0 &&
+                this.nameMatches(fighter.name, effect.fighterName!))
+            : state.fighters.find(fighter => fighter.id === context.fighterId && !fighter.isDefeated && fighter.health > 0);
           if (!anchor) return noTargets();
           const targets: string[] = [];
           for (const fighter of state.fighters) {
@@ -1411,10 +1419,41 @@ export class CardEffectExecutorService {
         return this.applyReturnToHand(state, effect, context);
 
       case EffectType.VANISH_FIGHTER: {
-        if (!context.fighterId) return noTargets();
-        const next = { ...state, fighters: state.fighters.map(fighter => fighter.id === context.fighterId
-          ? { ...fighter, position: { x: -1, y: -1 } } : fighter) };
-        return { state: next, result: ok({ targetIds: [context.fighterId] }) };
+        const targetFighter = effect.fighterName
+          ? state.fighters.find(fighter =>
+              fighter.ownerId === context.playerId &&
+              !fighter.isDefeated && fighter.health > 0 &&
+              this.nameMatches(fighter.name, effect.fighterName!))
+          : state.fighters.find(fighter => fighter.id === context.fighterId && !fighter.isDefeated && fighter.health > 0);
+        if (!targetFighter) return noTargets();
+        const vanishedReturnDraw = effect.drawAfterReturn
+          ? { ...(state.metadata.vanishedReturnDraw ?? {}), [targetFighter.id]: effect.drawAfterReturn }
+          : state.metadata.vanishedReturnDraw;
+        const next: GameState = {
+          ...state,
+          fighters: state.fighters.map(fighter => fighter.id === targetFighter.id
+            ? { ...fighter, position: { x: -1, y: -1 } } : fighter),
+          ...(effect.drawAfterReturn ? { metadata: { ...state.metadata, vanishedReturnDraw } } : {}),
+        };
+        return { state: next, result: ok({ targetIds: [targetFighter.id] }) };
+      }
+
+      case EffectType.ONGOING_SCHEME: {
+        const current = state.metadata.ongoingSchemes?.[context.playerId] ?? [];
+        if (current.some(card => card.id === context.card.id)) {
+          return { state, result: ok({ message: 'Постоянная схема уже активна' }) };
+        }
+        const next: GameState = {
+          ...state,
+          metadata: {
+            ...state.metadata,
+            ongoingSchemes: {
+              ...(state.metadata.ongoingSchemes ?? {}),
+              [context.playerId]: [...current, context.card],
+            },
+          },
+        };
+        return { state: next, result: ok({ message: `Постоянная схема «${context.card.name}» активна` }) };
       }
 
       case EffectType.MOVE_FOG:
@@ -1776,15 +1815,22 @@ export class CardEffectExecutorService {
           isCellPassable(cell) && isFreeEndpoint(state, '', cell) && excluded.every(fighter =>
             !this.adjacencyService.isInSameZone(state, fighter.position, cell))).map(({ x, y }) => ({ x, y })) : undefined;
         if (allowedCells?.length === 0 || (effect.target === EffectTarget.COMBAT_FIGHTER && fighterIds.length === 0)) return noTargets();
+        const zoneSelfFighter = effect.zoneSelf
+          ? state.fighters.find(fighter => fighter.id === context.fighterId && !fighter.isDefeated && fighter.health > 0)
+          : undefined;
+        if (effect.zoneSelf && !zoneSelfFighter) return noTargets();
         const pending = {
           id: `${effect.id}-p${(state.metadata.pendingEffects?.length ?? 0)}`,
           type: effect.type === EffectType.MOVE ? ('MOVE' as const) : ('PLACE' as const),
           playerId: context.playerId,
-          fighterIds: (context.combat || anchor || effect.zoneFighterName || effect.chooseTarget) && fighterIds.length
-            ? fighterIds : undefined,
+          fighterIds: zoneSelfFighter
+            ? [zoneSelfFighter.id]
+            : (context.combat || anchor || effect.zoneFighterName || effect.chooseTarget) && fighterIds.length
+              ? fighterIds : undefined,
           value: value || undefined,
           fighterName: effect.fighterName,
-          zoneFighterName: effect.zoneFighterName,
+          zoneFighterName: zoneSelfFighter ? zoneSelfFighter.name : effect.zoneFighterName,
+          zoneFighterId: zoneSelfFighter?.id,
           targetsOpponent: opposingZone || effect.target === EffectTarget.OPPOSING_FIGHTER || effect.target === EffectTarget.ALL_ENEMIES,
           anchor: anchor?.position,
           allowedCells,
@@ -2235,9 +2281,10 @@ export class CardEffectExecutorService {
         const startPositions = (state.metadata as { turnStartPositions?: Record<string, { x: number; y: number }> })
           .turnStartPositions;
         const fighter = state.fighters.find((f) => f.id === context.fighterId);
-        if (!fighter || !startPositions) return false;
-        const start = startPositions[fighter.id];
-        return start != null && (start.x !== fighter.position.x || start.y !== fighter.position.y);
+        if (!fighter) return false;
+        const start = startPositions?.[fighter.id];
+        const moved = start != null && (start.x !== fighter.position.x || start.y !== fighter.position.y);
+        return when.negate ? !moved : moved;
       }
       case 'OPPONENT_IS_HERO': {
         const opp = state.fighters.find((f) => f.id === context.opposingFighterId && !f.isDefeated && f.health > 0);
@@ -2419,7 +2466,10 @@ export class CardEffectExecutorService {
       case EffectTarget.SELF_AND_ADJACENT_ALLIES:
       case EffectTarget.ENEMIES_ADJACENT_TO_SELF:
       case EffectTarget.FIGHTERS_ADJACENT_TO_SELF: {
-        const self = state.fighters.find((f) => f.id === context.fighterId && !f.isDefeated && f.health > 0);
+        const self = effect.fighterName
+          ? state.fighters.find((f) => f.ownerId === context.playerId && !f.isDefeated && f.health > 0 &&
+              this.nameMatches(f.name, effect.fighterName!))
+          : state.fighters.find((f) => f.id === context.fighterId && !f.isDefeated && f.health > 0);
         if (!self) return [];
         const result: string[] = [];
         for (const f of state.fighters) {
@@ -2434,8 +2484,9 @@ export class CardEffectExecutorService {
       }
 
       case EffectTarget.ADJACENT_ENEMY: {
-        // несколько кандидатов → первый валидный + warn (MVP до pendingEffects)
-        // якорь — fighterName, если задан («a fighter adjacent to Daredevil»)
+        // несколько кандидатов → при chooseTarget отдаём все цели в TARGET_FIGHTER,
+        // иначе первый валидный + warn (MVP)
+        // якорь — fighterName, если задан («a fighter adjacent to Daredevil» / «adjacent to Faith»)
         const anchor = effect.fighterName
           ? state.fighters.find(
               (f) =>
@@ -2451,6 +2502,9 @@ export class CardEffectExecutorService {
           if (await this.adjacencyService.isAdjacent(state, anchor.position, f.position)) {
             candidates.push(f.id);
           }
+        }
+        if (effect.chooseTarget) {
+          return candidates;
         }
         if (candidates.length > 1) {
           this.logger.warn(
@@ -2565,6 +2619,64 @@ export class CardEffectExecutorService {
       fighters: state.fighters.map((f) =>
         f.id === fighterId ? { ...f, health: Math.min(f.maxHealth, f.health + amount) } : f,
       ),
+    };
+  }
+
+  /** Primeval guardian: сброс верха колоды ОППОНЕНТА, += его boostValue к карте оппонента */
+  private applyOpponentDeckTopBoost(
+    state: GameState,
+    effect: CardEffect,
+    context: EffectContext,
+  ): ApplyOutcome {
+    const oppId = this.opponentPlayerId(state, context);
+    if (!oppId) {
+      return {
+        state,
+        result: { success: false, effectId: effect.id, targetIds: [], message: 'Оппонент не найден' },
+      };
+    }
+    const deck = state.decks[oppId];
+    const top = deck?.drawPile[0];
+    if (!top) {
+      return {
+        state,
+        result: { success: true, effectId: effect.id, targetIds: [oppId], valueApplied: 0, message: 'Колода оппонента пуста' },
+      };
+    }
+    const boost = top.boostValue ?? 0;
+    const hasOpposingCard = context.combat
+      ? (context.playerId === context.combat.attackerPlayerId
+          ? Boolean(context.combat.defenseCardId)
+          : Boolean(context.combat.attackCardId))
+      : false;
+    let next: GameState = {
+      ...state,
+      decks: {
+        ...state.decks,
+        [oppId]: {
+          ...deck,
+          drawPile: deck.drawPile.slice(1),
+          topCard: deck.drawPile[1],
+        },
+      },
+      discardPiles: {
+        ...state.discardPiles,
+        [oppId]: [...(state.discardPiles[oppId] ?? []), top],
+      },
+    };
+    if (playerUsesCauldron(next, oppId)) {
+      next = addToCauldron({ ...next, discardPiles: state.discardPiles }, oppId, top);
+    }
+    return {
+      state: next,
+      result: {
+        success: true,
+        effectId: effect.id,
+        targetIds: [oppId],
+        valueApplied: hasOpposingCard ? boost : 0,
+        message: `Оппонент сбросил «${top.name}» (BOOST +${boost} к его карте)`,
+      },
+      ...(hasOpposingCard ? { opposingValue: { value: boost, locked: false } } : {}),
     };
   }
 

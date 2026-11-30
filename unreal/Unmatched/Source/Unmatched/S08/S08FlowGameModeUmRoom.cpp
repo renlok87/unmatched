@@ -108,6 +108,7 @@ const TCHAR* const UmRmRoster[] = {
     TEXT("Hamlet"), TEXT("Shakespeare"), TEXT("The Wayward Sisters"), TEXT("Titania"),
     TEXT("Blackbeard"), TEXT("Chupacabra"), TEXT("Loki"), TEXT("Pandora"),
     TEXT("Annie Christmas"), TEXT("Dr. Jill Trent"), TEXT("Nikola Tesla"), TEXT("Golden Bat"),
+    TEXT("Alice"), TEXT("Bigfoot"), TEXT("Ancient Leshen"), TEXT("Angel"),
 };
 
 FString UmRmBoardName(const TMap<FString, FString>& Names, const FString& Id) {

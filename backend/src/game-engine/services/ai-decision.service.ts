@@ -4,6 +4,7 @@ import { CardType, GamePhase, getActionsRemaining, getFighterMovement } from '..
 import { AdjacencyService } from '../engine/adjacency.service';
 import { LOKI_TRICK_RECOVERY_OPTIONS } from '../engine/loki';
 import { distanceField, isAdjacent, posKey } from '../engine/board-topology';
+import { fogChoiceCells } from '../engine/invisible-man';
 import { isCellPassable } from '../movement/traversal';
 import { bannerAllows, bannerVerdict } from '../validators/game-rules.validator';
 import { fighterNameMatches } from '../effects/card-effect-executor.service';
@@ -200,10 +201,23 @@ export class AiDecisionService {
       return { kind: 'resolveBoost', effectId: p.id, cardIds: [candidates[0].card.id] };
     }
 
-    // CHOOSE_SPACE (S06, Restless Spirits): stage 1 — проходимая клетка в зоне
-    // named-бойца с максимумом вражеских целей (детерминированный тай-брейк:
-    // min y, min x); stage 2 — смежная с anchor клетка с максимумом целей.
+    // CHOOSE_SPACE: fogChoice (Invisible Man туман/возврат, Ancient Leshen Vanish)
+    // и Restless Spirits (stage 1 — клетка в зоне, stage 2 — смежная с anchor).
     if (p.type === 'CHOOSE_SPACE') {
+      if (p.fogChoice) {
+        const cells = fogChoiceCells(state, p.fogChoice);
+        if (cells.length === 0) return null;
+        let pick = cells[0];
+        if (p.fogChoice.mode === 'return' || p.fogChoice.mode === 'teleport') {
+          const oppHero = this.living(state).find((f) => f.ownerId !== aiUserId && f.type === 'HERO')
+            ?? this.living(state).find((f) => f.ownerId !== aiUserId);
+          if (oppHero) {
+            const dist = distanceField(state.boardState, oppHero.position);
+            pick = cells.reduce((bestCell, cell) => (dist(cell) < dist(bestCell) ? cell : bestCell), cells[0]);
+          }
+        }
+        return { kind: 'resolveSpace', effectId: p.id, x: pick.x, y: pick.y };
+      }
       const enemies = (pos: { x: number; y: number }) =>
         this.living(state).filter(
           (f) => f.ownerId !== aiUserId && f.position.x === pos.x && f.position.y === pos.y,

@@ -13,6 +13,7 @@ export interface FogChoice {
   readonly bringFighter?: boolean;
   readonly all?: boolean;
   readonly opponentNext?: string;
+  readonly drawAfterReturn?: number;
 }
 
 export function isInvisibleMan(fighter: Fighter): boolean {
@@ -100,12 +101,16 @@ export function fogChoiceCells(state: GameState, choice: FogChoice): Position[] 
 export function fogPending(state: GameState, id: string, playerId: string, choice: FogChoice, optional = false): PendingEffect | undefined {
   const allowedCells = fogChoiceCells(state, choice);
   if (!allowedCells.length) return undefined;
+  const fighter = state.fighters.find(candidate => candidate.id === choice.fighterId);
+  const returnText = fighter && !isInvisibleMan(fighter)
+    ? `Верните ${fighter.name} на свободную клетку`
+    : 'Верните Человека-невидимку на свободную клетку';
   const text = {
     setup: `Поставьте жетон тумана (${choice.left ?? 1} ост.)`,
     source: 'Выберите жетон тумана',
     destination: 'Выберите клетку для жетона тумана',
     teleport: 'Выберите свободную клетку с туманом',
-    return: 'Верните Человека-невидимку на свободную клетку',
+    return: returnText,
   }[choice.mode];
   return { id, type: 'CHOOSE_SPACE', playerId, fogChoice: choice, allowedCells, optional, text };
 }
@@ -124,8 +129,11 @@ export function resolveFogSelection(state: GameState, pending: PendingEffect, ta
     next = { ...state, boardState: { ...state.boardState, fog } };
   }
   if (choice.mode === 'teleport' || choice.mode === 'return' || (choice.mode === 'destination' && choice.bringFighter)) {
+    const returning = next.fighters.find(fighter => fighter.id === choice.fighterId);
     next = { ...next, fighters: next.fighters.map(fighter => fighter.id === choice.fighterId ? { ...fighter, position: target } : fighter) };
-    if (choice.mode === 'return') next = { ...next, metadata: { ...next.metadata, startedOnFog: hasFog(next.boardState, target) } };
+    if (choice.mode === 'return' && returning && isInvisibleMan(returning)) {
+      next = { ...next, metadata: { ...next.metadata, startedOnFog: hasFog(next.boardState, target) } };
+    }
   }
   if (choice.mode === 'setup' && (choice.left ?? 1) > 1) {
     follow = { ...choice, left: choice.left! - 1 };

@@ -482,17 +482,18 @@ describe('overview sections on the real repo', () => {
     expect(a.spends.spent).toBeGreaterThan(0);
     expect(d.credits.unattributed.some((e) => /^AUC-/.test(e.cue ?? ''))).toBe(false);
     if (a.ue.found) {
-      expect(a.ue.soundWaves).toBeGreaterThanOrEqual(1713);
+      expect(a.ue.soundWaves).toBeGreaterThanOrEqual(1897);
       expect(a.registry.missingInUe).toEqual([]);
       expect(a.ue.unregistered).toEqual([]);
     }
-    expect(a.vo.total).toBeGreaterThanOrEqual(1373);
+    expect(a.vo.total).toBeGreaterThanOrEqual(1541);
     for (const id of [
       'ASSET-MEDUSA-001', 'ASSET-KING-ARTHUR-001', 'ASSET-MERLIN-001', 'ASSET-HARPY-001',
       'ASSET-BRUCE-LEE-001', 'ASSET-SHERLOCK-HOLMES-001', 'ASSET-SINBAD-001', 'ASSET-MUHAMMAD-ALI-001',
       'ASSET-ACHILLES-001', 'ASSET-BEOWULF-001', 'ASSET-LITTLE-RED-001', 'ASSET-ROBIN-HOOD-001',
       'ASSET-BLOODY-MARY-001', 'ASSET-BLACKBEARD-001', 'ASSET-PANDORA-001', 'ASSET-NIKOLA-TESLA-001',
       'ASSET-GOLDEN-BAT-001', 'ASSET-DR-JEKYLL-001', 'ASSET-MR-HYDE-001', 'ASSET-WAYWARD-SISTER-2-001',
+      'ASSET-ALICE-001', 'ASSET-BIGFOOT-001', 'ASSET-ANCIENT-LESHEN-001', 'ASSET-ANGEL-001',
     ]) {
       const s = page(d, id).sounds!;
       expect(s.units.length).toBeGreaterThan(5);
@@ -501,11 +502,13 @@ describe('overview sections on the real repo', () => {
     for (const id of [
       'ASSET-BRUCE-LEE-001', 'ASSET-SHERLOCK-HOLMES-001', 'ASSET-SINBAD-001', 'ASSET-MUHAMMAD-ALI-001',
       'ASSET-ACHILLES-001', 'ASSET-BEOWULF-001', 'ASSET-LITTLE-RED-001', 'ASSET-ROBIN-HOOD-001',
-      'ASSET-BLOODY-MARY-001',
+      'ASSET-BLOODY-MARY-001', 'ASSET-ALICE-001', 'ASSET-BIGFOOT-001', 'ASSET-ANCIENT-LESHEN-001',
+      'ASSET-ANGEL-001',
     ]) {
       const stings = page(d, id).sounds!.units.filter((u) => u.category === 'sting');
       expect(stings.length).toBeGreaterThanOrEqual(3);
     }
+    expect(page(d, 'ASSET-FAITH-001').ueLayers?.layers.map((l) => l.key)).toEqual(expect.arrayContaining(['TabletopMetal', 'Rig', 'H2Anim']));
     expect(d.warnings.filter((w) => /audio|AUDIO|звук/.test(w))).toEqual([]);
   });
 });

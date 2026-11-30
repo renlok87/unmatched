@@ -1666,3 +1666,191 @@ Make a dry voice-over pickup reel. Match the actor from the previous full reel i
 | SINBAD-HURT-03 | — | — | [effort] |
 | SINBAD-HURT-BIG-02 | — | — | [effort] |
 | SINBAD-DEATH-01 | — | — | [death effort] |
+
+## 41. Alice — 42 записей (ElevenLabs `eleven_v4`)
+
+| ID | EN (текст озвучки) | RU (субтитр) | Направление |
+|---|---|---|---|
+| ALICE-SELECT-01 | Alice. I have fought stranger things than this. | Алиса. Мне приходилось сражаться и с более странными тварями. | [select] |
+| ALICE-SELECT-02 | Big or small, I always keep my edge. | Большая или маленькая, я всегда держу клинок наготове. | [select] |
+| ALICE-MATCH-START-01 | Come along, my beast. Let us see what waits ahead. | Пойдём, мой зверь. Посмотрим, что ждёт впереди. | [match_start] |
+| ALICE-MATCH-START-02 | Mind the looking glass. Nothing here stays the same. | Осторожнее с Зазеркальем. Здесь ничто не остаётся прежним. | [match_start] |
+| ALICE-MATCH-START-03 | Every rule breaks once you step through the door. | Любые правила рушатся, стоит лишь шагнуть за дверь. | [match_start] |
+| ALICE-MATCHUP-BIGFOOT-01 | A giant in the woods? I can grow to match you. | Великан в лесу? Я могу вырасти тебе под стать. | [matchup_bigfoot] |
+| ALICE-MATCHUP-BIGFOOT-02 | Heavy footsteps make an awfully loud trail. | Тяжёлые шаги оставляют слишком громкий след. | [matchup_bigfoot] |
+| ALICE-TURN-START-01 | Time to decide what size suits this turn. | Пора решить, какой размер подойдёт для этого хода. | [turn_start] |
+| ALICE-TURN-START-02 | Curiosity first, then the blade. | Сначала любопытство, а затем клинок. | [turn_start] |
+| ALICE-TURN-START-03 | We are already late. Move swiftly. | Мы уже опаздываем. Действуем быстро. | [turn_start] |
+| ALICE-ABILITY-01 | A slight change in stature changes everything. | Небольшая смена роста меняет всё. | [ability] |
+| ALICE-ABILITY-02 | Too tall for caution, or too small to catch. | Слишком велика для осторожности — или слишком мала, чтобы поймать. | [ability] |
+| ALICE-CARD-MUSHROOM-01 | One side makes me tower. The other slips away. | Одна сторона возносит меня. Другая позволяет ускользнуть. | [card_mushroom] |
+| ALICE-CARD-MUSHROOM-02 | Drink up, and watch the board shrink beneath me. | Выпей до дна — и смотри, как поле сжимается подо мной. | [card_mushroom] |
+| ALICE-CARD-VORPAL-01 | One, two, and straight through with the blade! | Раз, два — и насквозь острым клинком! | [card_vorpal] |
+| ALICE-CARD-VORPAL-02 | Let the sharp steel settle this nonsense. | Пусть острая сталь покончит с этой чепухой. | [card_vorpal] |
+| ALICE-SCHEME-01 | A small sip now saves trouble later. | Маленький глоток сейчас избавит от бед потом. | [scheme] |
+| ALICE-SCHEME-02 | Wonderland taught me to plan two steps sideways. | Страна Чудес научила меня планировать на два шага вбок. | [scheme] |
+| ALICE-ATTACK-01 | Off with your guard! | Долой твою защиту! | [attack] |
+| ALICE-ATTACK-02 | Hold still while I swing. | Стой смирно, пока я бью. | [attack] |
+| ALICE-ATTACK-03 | Right through the center! | Прямо по центру! | [attack] |
+| ALICE-ATTACK-04 | Let us see how you handle this! | Посмотрим, как ты с этим справишься! | [attack] |
+| ALICE-DEFEND-01 | Not so fast. Watch the glass! | Не так быстро. Берегись стекла! | [defend] |
+| ALICE-DEFEND-02 | Missed me by an inch. | Промахнулся на дюйм. | [defend] |
+| ALICE-HURT-01 | That was remarkably rude. | Это было на редкость грубо. | [hurt] |
+| ALICE-HURT-02 | You actually caught my sleeve. | Ты и впрямь задел мой рукав. | [hurt] |
+| ALICE-HURT-BIG-01 | Steady now. Do not lose your footing! | Спокойно. Не теряй равновесия! | [hurt_big] |
+| ALICE-LOW-HP-01 | Smaller target, sharper resolve. | Меньше мишень — острее решимость. | [low_hp] |
+| ALICE-LOW-HP-02 | I have survived far worse tea parties. | Я переживала чаепития и похуже. | [low_hp] |
+| ALICE-ALLY-DOWN-01 | My poor beast. You will pay for that. | Мой бедный зверь. Ты за это заплатишь. | [ally_down] |
+| ALICE-ALLY-DOWN-02 | Now it is just me and my blade. | Теперь здесь только я и мой клинок. | [ally_down] |
+| ALICE-ENEMY-DOWN-01 | Back into the storybook with you. | Отправляйся обратно на страницы сказки. | [enemy_down] |
+| ALICE-IDLE-01 | Is it always this quiet before the madness starts? | Всегда ли так тихо перед началом безумия? | [idle] |
+| ALICE-IDLE-02 | I could swear that corner moved a moment ago. | Клянусь, этот угол только что сдвинулся. | [idle] |
+| ALICE-VICTORY-01 | What a splendid day to win. | Какой чудесный день для победы. | [victory] |
+| ALICE-VICTORY-02 | Home in time for tea, and not a scratch wasted. | Домой как раз к чаю, и ни одной лишней царапины. | [victory] |
+| ALICE-DEFEAT-01 | I suppose it is time to wake up now. | Полагаю, пришло время проснуться. | [defeat] |
+| ALICE-DEFEAT-02 | Next time, I am bringing a sharper blade. | В следующий раз я возьму клинок поострее. | [defeat] |
+| ALICE-ATTACK-05 | — | — | [effort] |
+| ALICE-HURT-03 | — | — | [effort] |
+| ALICE-HURT-BIG-02 | — | — | [effort] |
+| ALICE-DEATH-01 | — | — | [death effort] |
+
+## 42. Bigfoot — 42 записей (ElevenLabs `eleven_v4`)
+
+| ID | EN (текст озвучки) | RU (субтитр) | Направление |
+|---|---|---|---|
+| BIGFOOT-SELECT-01 | Bigfoot. You only see me when I let you. | Бигфут. Ты видишь меня лишь тогда, когда я сам позволяю. | [select] |
+| BIGFOOT-SELECT-02 | The deep woods belong to me. | Глухие леса принадлежат мне. | [select] |
+| BIGFOOT-MATCH-START-01 | Stay close, little friend. Hunters are near. | Держись рядом, маленький друг. Охотники близко. | [match_start] |
+| BIGFOOT-MATCH-START-02 | Keep off the trail if you know what is good for you. | Сверни с тропы, если дорожишь собой. | [match_start] |
+| BIGFOOT-MATCH-START-03 | Every pine and stone here knows my steps. | Каждая сосна и каждый камень здесь знают мою поступь. | [match_start] |
+| BIGFOOT-MATCHUP-ALICE-01 | Lost in the woods, little sword girl? | Заблудилась в лесу, девчонка с мечом? | [matchup_alice] |
+| BIGFOOT-MATCHUP-ALICE-02 | No potion makes you taller than these trees. | Ни одно зелье не сделает тебя выше этих деревьев. | [matchup_alice] |
+| BIGFOOT-TURN-START-01 | Quiet now. Let the forest breathe. | Тише. Дай лесу вздохнуть. | [turn_start] |
+| BIGFOOT-TURN-START-02 | Fresh tracks across the clearing. | Свежие следы через поляну. | [turn_start] |
+| BIGFOOT-TURN-START-03 | Time to shake the branches. | Пора потрясти ветви. | [turn_start] |
+| BIGFOOT-ABILITY-01 | Alone in the clearing, I gather my strength. | Один на поляне, я коплю силы. | [ability] |
+| BIGFOOT-ABILITY-02 | No eyes on me. Just the wind and the pines. | Ничьих глаз вокруг. Только ветер и сосны. | [ability] |
+| BIGFOOT-CARD-LARGER-01 | Still think I am just a rumor? | Всё ещё думаешь, что я лишь байка? | [card_larger] |
+| BIGFOOT-CARD-LARGER-02 | Hit them hard enough to shake the valley! | Ударь так, чтобы вся долина содрогнулась! | [card_larger] |
+| BIGFOOT-CARD-CRASH-01 | Out of my path! | Прочь с моей дороги! | [card_crash] |
+| BIGFOOT-CARD-CRASH-02 | Nothing stops a charge through the timber! | Ничто не остановит прорыв сквозь чащу! | [card_crash] |
+| BIGFOOT-SCHEME-01 | Watch the brush. Trouble moves fast. | Смотри на кусты. Беда движется быстро. | [scheme] |
+| BIGFOOT-SCHEME-02 | Slip back into the mist before they blink. | Скройся в тумане, пока они не моргнули. | [scheme] |
+| BIGFOOT-ATTACK-01 | Feel the weight of the woods! | Почувствуй тяжесть леса! | [attack] |
+| BIGFOOT-ATTACK-02 | Right into the dirt! | Прямо в землю! | [attack] |
+| BIGFOOT-ATTACK-03 | You wandered too close! | Ты забрёл слишком близко! | [attack] |
+| BIGFOOT-ATTACK-04 | Take this! | Получай! | [attack] |
+| BIGFOOT-DEFEND-01 | Just shadows and mist. | Лишь тени и туман. | [defend] |
+| BIGFOOT-DEFEND-02 | You swung at empty air. | Ты ударил по пустому воздуху. | [defend] |
+| BIGFOOT-HURT-01 | That stung more than I expected. | Это ужалило сильнее, чем я ждал. | [hurt] |
+| BIGFOOT-HURT-02 | Lucky swing. Try that again. | Удачный замах. Попробуй ещё раз. | [hurt] |
+| BIGFOOT-HURT-BIG-01 | That shook my ribs! | Аж рёбра зазвенели! | [hurt_big] |
+| BIGFOOT-LOW-HP-01 | Cornered beasts hit the hardest. | Загнанный зверь бьёт сильнее всех. | [low_hp] |
+| BIGFOOT-LOW-HP-02 | I am not leaving these woods today. | Я сегодня из этого леса не уйду. | [low_hp] |
+| BIGFOOT-ALLY-DOWN-01 | Run back to the ridge, little buddy. I have them. | Беги к хребту, малыш. Я ими займусь. | [ally_down] |
+| BIGFOOT-ALLY-DOWN-02 | You should not have touched my friend. | Зря ты тронул моего друга. | [ally_down] |
+| BIGFOOT-ENEMY-DOWN-01 | Leave only footprints. And not yours. | Оставляй лишь следы. И точно не свои. | [enemy_down] |
+| BIGFOOT-IDLE-01 | Funny how loud strangers get when they think they are alone. | Забавно, как шумят чужаки, когда думают, что одни. | [idle] |
+| BIGFOOT-IDLE-02 | The fog is rolling in nice and thick. | Туман ложится густо и славно. | [idle] |
+| BIGFOOT-VICTORY-01 | Back into the trees. Nobody will believe them anyway. | Назад в чащу. Им всё равно никто не поверит. | [victory] |
+| BIGFOOT-VICTORY-02 | The forest is quiet again. Just how I like it. | В лесу снова тихо. Именно так, как я люблю. | [victory] |
+| BIGFOOT-DEFEAT-01 | Time to vanish into the mist. | Пора раствориться в тумане. | [defeat] |
+| BIGFOOT-DEFEAT-02 | Next time, I stay deeper in the hills. | В следующий раз уйду глубже в холмы. | [defeat] |
+| BIGFOOT-ATTACK-05 | — | — | [effort] |
+| BIGFOOT-HURT-03 | — | — | [effort] |
+| BIGFOOT-HURT-BIG-02 | — | — | [effort] |
+| BIGFOOT-DEATH-01 | — | — | [death effort] |
+
+## 43. Ancient Leshen — 42 записей (ElevenLabs `eleven_v4`)
+
+| ID | EN (текст озвучки) | RU (субтитр) | Направление |
+|---|---|---|---|
+| ANCIENTLESHEN-SELECT-01 | The old woods remember every trespass. | Древний лес помнит каждое вторжение. | [select] |
+| ANCIENTLESHEN-SELECT-02 | Roots and antlers claim this ground. | Корни и рога заявляют права на эту землю. | [select] |
+| ANCIENTLESHEN-MATCH-START-01 | Wake, my wolves. Strangers walk among the trunks. | Пробудитесь, мои волки. Чужаки ступают среди стволов. | [match_start] |
+| ANCIENTLESHEN-MATCH-START-02 | No torch burns long under my canopy. | Ни один факел не горит долго под моим пологом. | [match_start] |
+| ANCIENTLESHEN-MATCH-START-03 | The soil drinks deep when intruders stay. | Земля пьёт глубоко, когда непрошеные гости задерживаются. | [match_start] |
+| ANCIENTLESHEN-MATCHUP-ANGEL-01 | Dead flesh carries no blessing in my grove. | Мёртвая плоть не найдёт благословения в моей роще. | [matchup_angel] |
+| ANCIENTLESHEN-MATCHUP-ANGEL-02 | Night creature, even shadows answer to the roots. | Ночная тварь, даже тени подчиняются корням. | [matchup_angel] |
+| ANCIENTLESHEN-TURN-START-01 | The pack circles closer. | Стая сжимает кольцо. | [turn_start] |
+| ANCIENTLESHEN-TURN-START-02 | Hear the wind split the branches. | Слышишь, как ветер ломает ветви. | [turn_start] |
+| ANCIENTLESHEN-TURN-START-03 | Patience is older than iron. | Терпение старше железа. | [turn_start] |
+| ANCIENTLESHEN-ABILITY-01 | First we weaken them. Then the heart of the woods strikes. | Сначала мы ослабим их. Затем ударит сердце леса. | [ability] |
+| ANCIENTLESHEN-ABILITY-02 | A second blow carries the weight of centuries. | Второй удар несёт тяжесть веков. | [ability] |
+| ANCIENTLESHEN-CARD-PACK-01 | While the wolves endure, the forest heals me. | Пока волки рядом, лес исцеляет меня. | [card_pack] |
+| ANCIENTLESHEN-CARD-PACK-02 | Hear the pack howl across the hollow! | Слушай вой стаи над лощиной! | [card_pack] |
+| ANCIENTLESHEN-CARD-MURDER-01 | Scatter into black wings and strike from behind. | Рассыпься чёрными крыльями и ударь со спины. | [card_murder] |
+| ANCIENTLESHEN-CARD-MURDER-02 | Crows carry my shadow where no foot can tread. | Вороны несут мою тень туда, куда не ступит нога. | [card_murder] |
+| ANCIENTLESHEN-SCHEME-01 | The forest shifts when you blink. | Лес меняется, стоит тебе моргнуть. | [scheme] |
+| ANCIENTLESHEN-SCHEME-02 | No path leads out once the canopy closes. | Нет пути назад, когда смыкаются кроны. | [scheme] |
+| ANCIENTLESHEN-ATTACK-01 | Roots rise and rend! | Корни восстают и рвут плоть! | [attack] |
+| ANCIENTLESHEN-ATTACK-02 | The grove passes judgment! | Роща выносит приговор! | [attack] |
+| ANCIENTLESHEN-ATTACK-03 | Broken like dry timber! | Сломан, словно сухой валежник! | [attack] |
+| ANCIENTLESHEN-ATTACK-04 | Feel the wrath of the wild! | Испытай гнев дикой чащи! | [attack] |
+| ANCIENTLESHEN-DEFEND-01 | Bark harder than steel. | Кора крепче стали. | [defend] |
+| ANCIENTLESHEN-DEFEND-02 | My roots hold fast. | Мои корни держат прочно. | [defend] |
+| ANCIENTLESHEN-HURT-01 | Sap bleeds, yet the trunk stands. | Сок течёт, но ствол стоит. | [hurt] |
+| ANCIENTLESHEN-HURT-02 | Your blade chips against old wood. | Твой клинок тупится о древнюю древесину. | [hurt] |
+| ANCIENTLESHEN-HURT-BIG-01 | The grove trembles from that blow! | Роща содрогнулась от этого удара! | [hurt_big] |
+| ANCIENTLESHEN-LOW-HP-01 | Even a dying oak crushes what stands below. | Даже гибнущий дуб сокрушает тех, кто под ним. | [low_hp] |
+| ANCIENTLESHEN-LOW-HP-02 | Call the pack. The hunt is not over. | Зовите стаю. Охота не окончена. | [low_hp] |
+| ANCIENTLESHEN-ALLY-DOWN-01 | A wolf falls, and the woods grow colder. | Волк пал, и лес стал холоднее. | [ally_down] |
+| ANCIENTLESHEN-ALLY-DOWN-02 | Their blood feeds the roots beneath you. | Их кровь питает корни под твоими ногами. | [ally_down] |
+| ANCIENTLESHEN-ENEMY-DOWN-01 | Return to moss and quiet earth. | Обратись во мох и тихую землю. | [enemy_down] |
+| ANCIENTLESHEN-IDLE-01 | Crows watch every breath you take. | Вороны стерегут каждый твой вдох. | [idle] |
+| ANCIENTLESHEN-IDLE-02 | Only silence belongs beneath these boughs. | Лишь тишина принадлежит этим ветвям. | [idle] |
+| ANCIENTLESHEN-VICTORY-01 | The trespass ends. The woods endure. | Вторжение окончено. Лес выстоял. | [victory] |
+| ANCIENTLESHEN-VICTORY-02 | Moss will cover your trail by dawn. | К рассвету мох скроет твой след. | [victory] |
+| ANCIENTLESHEN-DEFEAT-01 | Seeds sleep deep. We will rise again. | Семена спят глубоко. Мы поднимемся вновь. | [defeat] |
+| ANCIENTLESHEN-DEFEAT-02 | The forest yields today, never forever. | Лес уступает сегодня, но никогда навеки. | [defeat] |
+| ANCIENTLESHEN-ATTACK-05 | — | — | [effort] |
+| ANCIENTLESHEN-HURT-03 | — | — | [effort] |
+| ANCIENTLESHEN-HURT-BIG-02 | — | — | [effort] |
+| ANCIENTLESHEN-DEATH-01 | — | — | [death effort] |
+
+## 44. Angel — 42 записей (ElevenLabs `eleven_v4`)
+
+| ID | EN (текст озвучки) | RU (субтитр) | Направление |
+|---|---|---|---|
+| ANGEL-SELECT-01 | Angel. Point me toward the dark. | Энджел. Укажи мне путь во тьму. | [select] |
+| ANGEL-SELECT-02 | Redemption is earned one fight at a time. | Искупление зарабатывают по одному бою за раз. | [select] |
+| ANGEL-MATCH-START-01 | Stay sharp, Faith. We finish this before sunrise. | Будь начеку, Фэйт. Покончим с этим до рассвета. | [match_start] |
+| ANGEL-MATCH-START-02 | I have walked longer nights than this. | Я проходил и через более долгие ночи. | [match_start] |
+| ANGEL-MATCH-START-03 | No shortcuts. Keep your back to the wall. | Никаких обходных путей. Прикрывай спину. | [match_start] |
+| ANGEL-MATCHUP-ANCIENTLESHEN-01 | Old forest monster. I have put down worse. | Древнее лесное чудовище. Я укладывал тварей и похуже. | [matchup_ancientleshen] |
+| ANGEL-MATCHUP-ANCIENTLESHEN-02 | Keep your wolves back. I do not bleed easy. | Придержи своих волков. Я не так просто истекаю кровью. | [matchup_ancientleshen] |
+| ANGEL-TURN-START-01 | Watch the alleys. Move in. | Следи за переулками. Выдвигаемся. | [turn_start] |
+| ANGEL-TURN-START-02 | Every mistake leaves an opening. | Каждая ошибка оставляет брешь. | [turn_start] |
+| ANGEL-TURN-START-03 | No time to hesitate. | Нет времени колебаться. | [turn_start] |
+| ANGEL-ABILITY-01 | Even a lost fight teaches me the next move. | Даже проигранный обмен подсказывает мне следующий шаг. | [ability] |
+| ANGEL-ABILITY-02 | Take the hit, read the pattern, draw steel. | Прими удар, считай рисунок боя, обнажи клинок. | [ability] |
+| ANGEL-CARD-ANGELUS-01 | Do not make me let the monster out. | Не заставляй меня выпускать чудовище наружу. | [card_angelus] |
+| ANGEL-CARD-ANGELUS-02 | A soul keeps me steady, not gentle. | Душа удерживает меня, но не делает мягким. | [card_angelus] |
+| ANGEL-CARD-SLAYER-01 | The dead do not stay standing around me. | Мёртвые рядом со мной долго не стоят. | [card_slayer] |
+| ANGEL-CARD-SLAYER-02 | Quiet night. Good for settling old debts. | Тихая ночь. Хороша для старых долгов. | [card_slayer] |
+| ANGEL-SCHEME-01 | Step into the shadows and wait for the opening. | Шагни в тень и выжди верный момент. | [scheme] |
+| ANGEL-SCHEME-02 | I know how to hunt in the dark. | Я знаю, как охотиться во тьме. | [scheme] |
+| ANGEL-ATTACK-01 | End of the road! | Конец пути! | [attack] |
+| ANGEL-ATTACK-02 | Stay down! | Лежать! | [attack] |
+| ANGEL-ATTACK-03 | Right where I wanted you! | Именно там, где мне нужно! | [attack] |
+| ANGEL-ATTACK-04 | No mercy tonight! | Сегодня без пощады! | [attack] |
+| ANGEL-DEFEND-01 | Too slow. I saw that coming. | Слишком медленно. Я видел этот замах. | [defend] |
+| ANGEL-DEFEND-02 | You will need sharper steel than that. | Тебе понадобится сталь поострее. | [defend] |
+| ANGEL-HURT-01 | I have felt worse. | Бывало и больнее. | [hurt] |
+| ANGEL-HURT-02 | Clean hit. My turn. | Чистый удар. Моя очередь. | [hurt] |
+| ANGEL-HURT-BIG-01 | That nearly dropped me! | Это едва не сбило меня с ног! | [hurt_big] |
+| ANGEL-LOW-HP-01 | Still breathing. Still fighting. | Всё ещё дышу. Всё ещё сражаюсь. | [low_hp] |
+| ANGEL-LOW-HP-02 | If tonight is the end, I make it count. | Если эта ночь последняя, она не пройдёт даром. | [low_hp] |
+| ANGEL-ALLY-DOWN-01 | Faith! Get back, I will finish them! | Фэйт! Отходи, я сам с ними покончу! | [ally_down] |
+| ANGEL-ALLY-DOWN-02 | You crossed the wrong line tonight. | Сегодня ты перешёл не ту черту. | [ally_down] |
+| ANGEL-ENEMY-DOWN-01 | One less shadow on these streets. | Одним мраком меньше на этих улицах. | [enemy_down] |
+| ANGEL-IDLE-01 | Rain always makes the old scars ache. | От дождя старые шрамы всегда ноют. | [idle] |
+| ANGEL-IDLE-02 | Two centuries taught me how to wait. | Два века научили меня ждать. | [idle] |
+| ANGEL-VICTORY-01 | The fight never really ends, but tonight is ours. | Битва никогда не кончается, но эта ночь за нами. | [victory] |
+| ANGEL-VICTORY-02 | Put the blade away. We move on before dawn. | Убирай клинок. Уходим до рассвета. | [victory] |
+| ANGEL-DEFEAT-01 | I fought the dark as long as I could. | Я бился с тьмой столько, сколько мог. | [defeat] |
+| ANGEL-DEFEAT-02 | Get out of here, Faith. Live to fight tomorrow. | Уходи отсюда, Фэйт. Выживи ради завтрашнего боя. | [defeat] |
+| ANGEL-ATTACK-05 | — | — | [effort] |
+| ANGEL-HURT-03 | — | — | [effort] |
+| ANGEL-HURT-BIG-02 | — | — | [effort] |
+| ANGEL-DEATH-01 | — | — | [death effort] |

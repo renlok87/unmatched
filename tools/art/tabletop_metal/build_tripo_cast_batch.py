@@ -29,6 +29,17 @@ CASTS = {
         "figure_top_uu": 55,
         "base_top_uu": 6,
     },
+    "Faith": {
+        "asset_id": "ASSET-FAITH-001",
+        "filename": "faith-h2-tripo-7898e416-parts11.glb",
+        "sha256": "3d9ee2958e36a9136e5febcc7cdb1adf986125a60b4b50fac5d6011060eb44fb",
+        "base": 0,
+        "head": 2,
+        "contacts": {"left_foot": (4,), "right_foot": (5,)},
+        "weapon": {"stake": (7,)},
+        "figure_top_uu": 45,
+        "base_top_uu": 5,
+    },
     "Huntsman": {
         "asset_id": "ASSET-HUNTSMAN-001",
         "filename": "huntsman-h2-tripo-196bc466-parts14.glb",

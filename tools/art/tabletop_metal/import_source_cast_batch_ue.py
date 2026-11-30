@@ -70,6 +70,9 @@ BATCHES = {
         "Oberon": ("ASSET-OBERON-001", False), "Charlie": ("ASSET-CHARLIE-001", False),
         "Daisy": ("ASSET-DAISY-001", False),
     },
+    "batch-17": {
+        "Faith": ("ASSET-FAITH-001", False),
+    },
 }
 SOURCE_TAG = "UM_SourceFbxSha256"
 CONTACT_TOLERANCE_UU = 0.35

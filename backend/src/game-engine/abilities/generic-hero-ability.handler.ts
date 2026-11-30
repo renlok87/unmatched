@@ -224,6 +224,7 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
 
         // Сторона: appliesTo должен совпадать с ролью бойца ('both' — всегда)
         if (!this.sideMatchesRole(effect.appliesTo, role)) continue;
+        if (effect.heroOnly && fighter.type !== FighterType.HERO) continue;
 
         // Условие против GameState
         if (!this.evalCombatCondition(rule.condition ?? 'always', state, context, fighter, role)) {

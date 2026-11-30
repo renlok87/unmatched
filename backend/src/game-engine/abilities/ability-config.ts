@@ -117,6 +117,8 @@ export interface CombatModifierEffect {
   readonly appliesTo: 'attack' | 'defense' | 'both';
   /** Величина (ADD) */
   readonly value: number;
+  /** Если true — бонус действует только на самого героя (не на сайдкиков). */
+  readonly heroOnly?: boolean;
 }
 
 /**
@@ -688,12 +690,12 @@ export const ABILITY_CONFIGS: readonly AbilityConfig[] = [
     abilityName: 'Heart of the Forest',
     description:
       'Если Ancient Leshen уже атаковал в этом ходу — его атаки получают +3. ' +
-      'Примечание: «Wolves move value 3» (стат сайдкика) не моделируется.',
+      'Волки имеют дальность манёвра 3 (movement: 3 в каталоге сайдкиков).',
     rules: [
       {
         trigger: 'combat-passive',
         condition: 'has-attacked-this-turn',
-        effect: { kind: 'combat-modifier', appliesTo: 'attack', value: 3 },
+        effect: { kind: 'combat-modifier', appliesTo: 'attack', value: 3, heroOnly: true },
       },
     ],
   },
@@ -949,12 +951,12 @@ export const ABILITY_CONFIGS: readonly AbilityConfig[] = [
       {
         trigger: 'combat-passive',
         whenStance: 'big',
-        effect: { kind: 'combat-modifier', appliesTo: 'attack', value: 2 },
+        effect: { kind: 'combat-modifier', appliesTo: 'attack', value: 2, heroOnly: true },
       },
       {
         trigger: 'combat-passive',
         whenStance: 'small',
-        effect: { kind: 'combat-modifier', appliesTo: 'defense', value: 1 },
+        effect: { kind: 'combat-modifier', appliesTo: 'defense', value: 1, heroOnly: true },
       },
     ],
   },

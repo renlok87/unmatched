@@ -26,7 +26,8 @@ import {
 
 // v11 recognizes the value bonus for each matching card in the discard pile.
 // v12 adds healing for two adjacent allies and returning other matching cards.
-export const PARSER_VERSION = 20;
+// v21 adds Alice, Bigfoot, Angel, and Ancient Leshen reserve roster card effects.
+export const PARSER_VERSION = 21;
 
 export interface CardEffectTexts {
   readonly immediately?: string | null;
@@ -115,6 +116,13 @@ export function parseCardEffectTexts(texts: CardEffectTexts, cardId: string): Pa
           continue;
         }
       }
+      if (field === 'ongoing') {
+        const draft = matchOngoing(text);
+        if (draft) {
+          effects.push(finalize(draft, EffectTiming.ON_PLAY, text, cardId, field, seq));
+          continue;
+        }
+      }
       effects.push(finalize({ type: EffectType.UNSUPPORTED }, EffectTiming.AFTER_COMBAT, text, cardId, field, seq));
       unsupported.push(text);
       continue;
@@ -128,14 +136,26 @@ export function parseCardEffectTexts(texts: CardEffectTexts, cardId: string): Pa
   }
 
   // S05 (GD-019): SCHEME fullText-fallback — только если ВСЕ effect*-слоты
-  // пусты (никаких эффектов не собрано). Тайминг AFTER_COMBAT = «после
-  // розыгрыша», его исполняет executeOnPlayEffects при playScheme.
-  if (effects.every(effect => effect.timing === EffectTiming.ON_BOOST) && texts.fullText && texts.fullText.trim()) {
+  // пусты (или содержат лишь ON_BOOST / ONGOING_SCHEME). Тайминг AFTER_COMBAT
+  // («после розыгрыша») исполняет executeOnPlayEffects при playScheme.
+  // Предваряем ONGOING_SCHEME, чтобы мгновенный эффект схемы (напр. призыв Волка)
+  // сработал раньше активации ongoing-маркера.
+  if (
+    effects.every(effect => effect.timing === EffectTiming.ON_BOOST || effect.type === EffectType.ONGOING_SCHEME) &&
+    texts.fullText &&
+    texts.fullText.trim()
+  ) {
     const seq = effects.length;
     const parsed = parseFieldText(texts.fullText, EffectTiming.AFTER_COMBAT);
-    parsed.drafts.forEach((d, i) =>
-      effects.push(finalize(d.draft, EffectTiming.AFTER_COMBAT, d.text, cardId, 'fullText', seq + i)),
+    const fullEffects = parsed.drafts.map((d, i) =>
+      finalize(d.draft, EffectTiming.AFTER_COMBAT, d.text, cardId, 'fullText', seq + i),
     );
+    const ongoingIndex = effects.findIndex(effect => effect.type === EffectType.ONGOING_SCHEME);
+    if (ongoingIndex >= 0) {
+      effects.splice(ongoingIndex, 0, ...fullEffects);
+    } else {
+      effects.push(...fullEffects);
+    }
     unsupported.push(...parsed.unsupported);
   }
 
@@ -420,6 +440,8 @@ function matchCompound(text: string): Draft[] | null {
   if (cobbleAndFog) return cobbleAndFog;
   const roster = matchJekyllAndYennenga(text);
   if (roster) return roster;
+  const reserve = matchReserveHeroes(text);
+  if (reserve) return reserve;
   const third: EffectCondition = { kind: 'THIRD_ACTION' };
   if (/^BLOODY REPRISE: 0 ATK\s*\|\s*If your opponent played a card against BLOODY REQUIEM, this attack's value is that card's printed value\.?$/i.test(text)) {
     return [{ type: EffectType.BONUS_ATTACK, value: 0, opposingCardValue: 'printed', bonusAttackName: 'Bloody Reprise' }];
@@ -803,6 +825,164 @@ function matchCompound(text: string): Draft[] | null {
   return null;
 }
 
+function matchOngoing(text: string): Draft | undefined {
+  if (
+    /^At the start of your turn, the Leshen recovers 1 health\.\s*Discard this card at the end of your turn if there are no Wolves in the Leshen's zone\.?$/i.test(
+      text,
+    )
+  ) {
+    return { type: EffectType.ONGOING_SCHEME, ongoingKind: 'LESHEN_STRENGTH_OF_THE_PACK' };
+  }
+  return undefined;
+}
+
+function matchReserveHeroes(text: string): Draft[] | null {
+  // Alice: Jaws That Bite
+  const adjAnyNamed = /^Deal (\d+) damage to any one fighter adjacent to ([\w.' ]+?)\.?$/i.exec(text);
+  if (adjAnyNamed) {
+    return [{
+      type: EffectType.DAMAGE,
+      target: EffectTarget.ANY_ADJACENT_FIGHTER,
+      fighterName: adjAnyNamed[2].trim(),
+      value: Number(adjAnyNamed[1]),
+    }];
+  }
+  // Alice: Snicker-Snack
+  if (/^If you won the combat, look at your opponent's hand and choose 1 card for them to discard\.?$/i.test(text)) {
+    return [{
+      type: EffectType.REVEALED_CARD_CHOICE,
+      cardChoice: 'DISCARD_FROM_OPPONENT_HAND',
+      when: { kind: 'WON_COMBAT' },
+    }];
+  }
+  // Bigfoot & Angel: Disengage
+  if (/^Choose an empty space in this fighter's zone\.\s*Place this fighter in that space\.?$/i.test(text)) {
+    return [{ type: EffectType.PLACE, target: EffectTarget.SELF, zoneSelf: true }];
+  }
+  // Bigfoot (Crash Through the Trees, Hoax, Jackalope Horns) & Angel (Five by Five):
+  // Move + pass through opposing fighters (+ optional Jackalope Horns follow-up damage)
+  const moveThroughOpponents =
+    /^Move ([\w.' ]+?) up to (\d+) spaces?\.\s*(?:You may move [\w.' ]+?|He may move|She may move|They may move) through (?:spaces containing )?opposing fighters\.(?:\s*Then,?\s*deal (\d+) damage to any one fighter adjacent to ([\w.' ]+?)\.)?$/i.exec(
+      text,
+    );
+  if (moveThroughOpponents) {
+    const moveDraft: Draft = {
+      type: EffectType.MOVE,
+      value: Number(moveThroughOpponents[2]),
+      optional: true,
+      canPassThroughEnemies: true,
+      ...parseFighterRef(moveThroughOpponents[1]),
+      ...(moveThroughOpponents[3] ? { waitForChoice: true } : {}),
+    };
+    if (moveThroughOpponents[3] && moveThroughOpponents[4]) {
+      return [
+        moveDraft,
+        {
+          type: EffectType.DAMAGE,
+          target: EffectTarget.ANY_ADJACENT_FIGHTER,
+          fighterName: moveThroughOpponents[4].trim(),
+          value: Number(moveThroughOpponents[3]),
+        },
+      ];
+    }
+    return [moveDraft];
+  }
+  // Bigfoot: Savagery
+  const wonAdjAll = /^If you won the combat, deal (\d+) damage to each fighter adjacent to ([\w.' ]+?)\.?$/i.exec(text);
+  if (wonAdjAll) {
+    return [{
+      type: EffectType.DAMAGE,
+      target: EffectTarget.FIGHTERS_ADJACENT_TO_SELF,
+      fighterName: wonAdjAll[2].trim(),
+      value: Number(wonAdjAll[1]),
+      when: { kind: 'WON_COMBAT' },
+    }];
+  }
+  // Angel: Brooding
+  const lostOppTakes = /^If you lost the combat, the opposing fighter takes (\d+) damage\.?$/i.exec(text);
+  if (lostOppTakes) {
+    return [{
+      type: EffectType.DAMAGE,
+      target: EffectTarget.OPPOSING_FIGHTER,
+      value: Number(lostOppTakes[1]),
+      when: { kind: 'LOST_COMBAT' },
+    }];
+  }
+  // Angel: Killer of the Dead
+  const adjOneEnemy = /^Deal (\d+) damage to one opposing fighter adjacent to ([\w.' ]+?)\.?$/i.exec(text);
+  if (adjOneEnemy) {
+    return [{
+      type: EffectType.DAMAGE,
+      target: EffectTarget.ADJACENT_ENEMY,
+      fighterName: adjOneEnemy[2].trim(),
+      value: Number(adjOneEnemy[1]),
+      chooseTarget: true,
+    }];
+  }
+  // Angel: The Rogue Slayer
+  const adjEachEnemy = /^Deal (\d+) damage to each opposing fighter adjacent to ([\w.' ]+?)\.?$/i.exec(text);
+  if (adjEachEnemy) {
+    return [{
+      type: EffectType.DAMAGE,
+      target: EffectTarget.ENEMIES_ADJACENT_TO_SELF,
+      fighterName: adjEachEnemy[2].trim(),
+      value: Number(adjEachEnemy[1]),
+    }];
+  }
+  // Ancient Leshen: Harrying strike
+  const perOwnAdj = /^Add \+?(\d+) to this card's value for each of your fighters adjacent to the opposing fighter\.?$/i.exec(text);
+  if (perOwnAdj) {
+    return [{
+      type: EffectType.VALUE_PER_COUNT,
+      count: { source: 'ALLIES_ADJACENT_TO_OPPONENT', per: Number(perOwnAdj[1]) },
+    }];
+  }
+  // Ancient Leshen: Nature abounds
+  const drawPerOwnAdj = /^Draw (\d+) cards? for each of your fighters adjacent to the opposing fighter\.?$/i.exec(text);
+  if (drawPerOwnAdj) {
+    return [{
+      type: EffectType.DRAW_CARD,
+      count: { source: 'ALLIES_ADJACENT_TO_OPPONENT', per: Number(drawPerOwnAdj[1]) },
+    }];
+  }
+  // Ancient Leshen: Planted feet
+  if (/^If your fighter hasn't left their space this turn, draw 1 card\.?$/i.test(text)) {
+    return [{
+      type: EffectType.DRAW_CARD,
+      value: 1,
+      when: { kind: 'MOVED_THIS_TURN', negate: true },
+    }];
+  }
+  // Ancient Leshen: Primeval guardian
+  if (/^Your opponent discards the top card of their deck\.\s*Add its BOOST value to their card's value\.?$/i.test(text)) {
+    return [{ type: EffectType.BOOST, boostSource: 'OPPONENT_DECK_TOP' }];
+  }
+  // Ancient Leshen: Primeval slam
+  if (/^Summon a Wolf in the Leshen's zone\.\s*Then,?\s*move each Wolf up to (\d+) spaces?\.?$/i.test(text)) {
+    const m = /up to (\d+) spaces?/i.exec(text)!;
+    return [
+      { type: EffectType.RETURN_DEFEATED, fighterName: 'Wolf', zoneFighterName: 'Ancient Leshen', optional: false },
+      { type: EffectType.MOVE, target: EffectTarget.NAMED_FIGHTER, fighterName: 'Wolf', value: Number(m[1]), optional: true },
+    ];
+  }
+  // Ancient Leshen: Strength of the pack immediate text
+  if (/^Summon a Wolf in the Leshen's zone\.?$/i.test(text)) {
+    return [{ type: EffectType.RETURN_DEFEATED, fighterName: 'Wolf', zoneFighterName: 'Ancient Leshen', optional: false }];
+  }
+  // Ancient Leshen: Vanish into murder
+  if (
+    /^Deal 1 damage to each opposing fighter in the Leshen's zone\.\s*Remove the Leshen from the board\.\s*At the start of your next turn, place the Leshen in any space\.\s*Then,?\s*draw 1 card\.?$/i.test(
+      text,
+    )
+  ) {
+    return [
+      { type: EffectType.DAMAGE, target: EffectTarget.OPPONENT_FIGHTERS_IN_ZONE, zoneFighterName: 'Ancient Leshen', value: 1 },
+      { type: EffectType.VANISH_FIGHTER, target: EffectTarget.NAMED_FIGHTER, fighterName: 'Ancient Leshen', drawAfterReturn: 1 },
+    ];
+  }
+  return null;
+}
+
 function boostedWith(text: string): Draft | undefined {
   if (/^BOOSTED WITH: If it's your turn, gain 1 action\.?$/i.test(text)) {
     return { type: EffectType.GAIN_ACTION, value: 1, when: { kind: 'IS_OWN_TURN' } };
@@ -969,6 +1149,8 @@ function parseSentence(sentence: string): Draft[] | null {
   if (roster) return roster;
   const cobbleAndFog = matchCobbleAndFog(sentence);
   if (cobbleAndFog) return cobbleAndFog;
+  const reserve = matchReserveHeroes(sentence);
+  if (reserve) return reserve;
   const s = sentence.trim().replace(/\.+$/, '');
 
   const flank = /^if the opposing fighter is flanked,\s*(.+)$/i.exec(s);

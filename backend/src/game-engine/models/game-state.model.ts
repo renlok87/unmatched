@@ -393,6 +393,10 @@ export interface GameStateMetadata {
   readonly cauldronSpellOwner?: string;
   readonly glamours?: Readonly<Record<string, import('../engine/titania').GlamourState>>;
   readonly pandoraBoxes?: Readonly<Record<string, import('../engine/pandora').PandoraBox>>;
+  /** Активные постоянные схемы игроков (например Strength of the pack Лешего) */
+  readonly ongoingSchemes?: Readonly<Record<string, readonly Card[]>>;
+  /** Число карт к добору при возврате исчезнувшего бойца на доску (fighterId -> count) */
+  readonly vanishedReturnDraw?: Readonly<Record<string, number>>;
   /** Public confirmation for audio. It carries no card or pending-choice data. */
   readonly lastExpansionAbility?: {
     readonly heroSlug: 'blackbeard' | 'pandora';
@@ -567,6 +571,8 @@ export interface PendingEffect {
   readonly canPassThroughEnemySidekicks?: boolean;
   /** PLACE: клетка обязана делить зону с этим бойцом (return Harpy в зону Medusa) */
   readonly zoneFighterName?: string;
+  /** PLACE: клетка обязана делить зону с бойцом по точному id (Disengage) */
+  readonly zoneFighterId?: string;
   /** PLACE: revive — боец может быть defeated, возвращается с maxHealth */
   readonly restoreFullHealth?: boolean;
   /** MOVE (Skirmish): разрешён ЛЮБОЙ боец из fighterIds — свой или чужой

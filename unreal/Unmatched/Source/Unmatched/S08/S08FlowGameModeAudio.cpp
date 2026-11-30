@@ -78,6 +78,10 @@ FString SpeakerName(const FString& Key, bool bRu) {
   if (Key == TEXT("MUHAMMADALI")) return bRu ? TEXT("Мухаммед Али") : TEXT("Muhammad Ali");
   if (Key == TEXT("SHERLOCKHOLMES")) return bRu ? TEXT("Шерлок Холмс") : TEXT("Sherlock Holmes");
   if (Key == TEXT("SINBAD")) return bRu ? TEXT("Синдбад") : TEXT("Sinbad");
+  if (Key == TEXT("ALICE")) return bRu ? TEXT("Алиса") : TEXT("Alice");
+  if (Key == TEXT("BIGFOOT")) return bRu ? TEXT("Бигфут") : TEXT("Bigfoot");
+  if (Key == TEXT("ANCIENTLESHEN")) return bRu ? TEXT("Древний Леший") : TEXT("Ancient Leshen");
+  if (Key == TEXT("ANGEL")) return bRu ? TEXT("Энджел") : TEXT("Angel");
   if (Key == TEXT("WILLIAMSHAKESPEARE")) return bRu ? TEXT("Уильям Шекспир") : TEXT("William Shakespeare");
   if (S08AudioBank::IsWaywardSister(Key)) {
     const TCHAR Number = Key == TEXT("WAYWARDSISTER") ? TEXT('1') : Key[Key.Len() - 1];
@@ -228,6 +232,24 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("Riches Beyond Compare"), TEXT("SINBAD"), TEXT("CARD-FORTUNE"), TEXT(""), true},
       {TEXT("Toil and Danger"), TEXT("SINBAD"), TEXT("CARD-FORTUNE"), TEXT(""), true},
       {TEXT("By Fortune and Fate"), TEXT("SINBAD"), TEXT("CARD-FORTUNE"), TEXT(""), true, TEXT("THEPORTER")},
+      {TEXT("The Other Side of the Mushroom"), TEXT("ALICE"), TEXT("CARD-MUSHROOM"), TEXT(""), true},
+      {TEXT("Drink Me"), TEXT("ALICE"), TEXT("CARD-MUSHROOM"), TEXT(""), true},
+      {TEXT("Eat Me"), TEXT("ALICE"), TEXT("CARD-MUSHROOM"), TEXT(""), true},
+      {TEXT("Snicker-Snack"), TEXT("ALICE"), TEXT("CARD-VORPAL"), TEXT(""), true},
+      {TEXT("O Frabjous Day!"), TEXT("ALICE"), TEXT("CARD-VORPAL"), TEXT(""), true},
+      {TEXT("Larger Than Life"), TEXT("BIGFOOT"), TEXT("CARD-LARGER"), TEXT(""), true},
+      {TEXT("Savagery"), TEXT("BIGFOOT"), TEXT("CARD-LARGER"), TEXT(""), true},
+      {TEXT("Crash Through the Trees"), TEXT("BIGFOOT"), TEXT("CARD-CRASH"), TEXT(""), true},
+      {TEXT("Jackalope Horns"), TEXT("BIGFOOT"), TEXT("CARD-CRASH"), TEXT(""), true, TEXT("THEJACKALOPE")},
+      {TEXT("Strength of the pack"), TEXT("ANCIENTLESHEN"), TEXT("CARD-PACK"), TEXT(""), true},
+      {TEXT("Disturbing howls"), TEXT("ANCIENTLESHEN"), TEXT("CARD-PACK"), TEXT(""), true, TEXT("WOLF")},
+      {TEXT("Vanish into murder"), TEXT("ANCIENTLESHEN"), TEXT("CARD-MURDER"), TEXT(""), true},
+      {TEXT("Flock of birds"), TEXT("ANCIENTLESHEN"), TEXT("CARD-MURDER"), TEXT(""), true},
+      {TEXT("Angelus, Scourge of Europe"), TEXT("ANGEL"), TEXT("CARD-ANGELUS"), TEXT(""), true},
+      {TEXT("Cursed with a Soul"), TEXT("ANGEL"), TEXT("CARD-ANGELUS"), TEXT(""), true},
+      {TEXT("Killer of the Dead"), TEXT("ANGEL"), TEXT("CARD-SLAYER"), TEXT(""), true},
+      {TEXT("Brooding"), TEXT("ANGEL"), TEXT("CARD-SLAYER"), TEXT(""), true},
+      {TEXT("The Rogue Slayer"), TEXT("ANGEL"), TEXT("CARD-SLAYER"), TEXT(""), true, TEXT("FAITH")},
       {TEXT("Feint"), TEXT(""), TEXT(""), TEXT("CRD-CANCEL")},
       {TEXT("Clutching Claws"), TEXT(""), TEXT(""), TEXT("FX-CLAWS")},
   };
@@ -665,6 +687,11 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
                    return Effect.StartsWith(TEXT("BASKET ")) && !B->Effects.Contains(Effect);
                  })) {
         OfferVoLine(TEXT("ABILITY"), TEXT("LITTLERED"));
+      } else if (After.HeroSlug == TEXT("alice") &&
+                 After.Effects.ContainsByPredicate([B](const FString& Effect) {
+                   return (Effect == TEXT("BIG") || Effect == TEXT("SMALL")) && !B->Effects.Contains(Effect);
+                 })) {
+        OfferVoLine(TEXT("ABILITY"), TEXT("ALICE"));
       }
     }
     if (B && After.Health > B->Health && !After.bDefeated && !B->bDefeated && B->Health > 0) {  // a revive is no heal
@@ -797,6 +824,9 @@ void AS08FlowGameMode::AudioOnCombatEvent(const FS09CombatStageEvent& Event) {
       break;
     }
     case ES09CombatEvent::End: {
+      if (In.Damage == 0 && AudioKeyOf(In.AttackerId) == TEXT("ANGEL")) {
+        OfferVoLine(TEXT("ABILITY"), TEXT("ANGEL"));
+      }
       TArray<FString> Lines;
       Music.CombatEnd(NowMs(), Lines);
       WriteCueLines(Lines);
@@ -1104,6 +1134,7 @@ void AS08FlowGameMode::AudioOnDraftOpen(const FString& ManeuverId, int32 Movable
   AudioDraftManeuverId = ManeuverId;
   PlayBankSfx(TEXT("BRD-CANDIDATES"), TEXT("SFX"), TEXT("candidates"));
   if (AudioOwnHeroKey == TEXT("SINBAD") && AudioOwnTurns > 1) OfferVoLine(TEXT("ABILITY"), TEXT("SINBAD"));
+  if (AudioOwnHeroKey == TEXT("BIGFOOT") && AudioOwnTurns > 1) OfferVoLine(TEXT("ABILITY"), TEXT("BIGFOOT"));
 }
 
 void AS08FlowGameMode::AudioOnEffectTrail(int32 Seq, const TArray<FString>& Pushed) {
