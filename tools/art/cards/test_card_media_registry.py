@@ -125,11 +125,21 @@ def test_registry_matches_the_cp01_report():
 
 def test_roster_card_language_coverage_and_local_portraits():
     cards = {(e["key"], e["lang"]) for e in ENTRIES if e["kind"] == "card"}
-    fully_localized = {"bruce-lee": 17, "sherlock-holmes": 13, "sinbad": 16, "robin-hood": 11, "bloody-mary": 13}
+    fully_localized = {
+        "bruce-lee": 17, "sherlock-holmes": 13, "sinbad": 16, "robin-hood": 11, "bloody-mary": 13,
+        "alice": 15, "bigfoot": 11, "ancient-leshen": 11, "angel": 12,
+    }
     for hero, count in fully_localized.items():
         language = lambda lang: {key for key, scan in cards if key.startswith(hero + ":") and scan == lang}
         assert language("en") == language("ru")
         assert len(language("en")) == count
+    for hero in ("alice", "bigfoot", "ancient-leshen", "angel"):
+        assert any(e["key"] == f"back:{hero}" for e in ENTRIES)
+        assert any(e["key"] == f"portrait:{hero}" for e in ENTRIES)
+    for sk in ("portrait:alice:the-jabberwock", "portrait:bigfoot:the-jackalope",
+               "portrait:ancient-leshen:wolf", "portrait:angel:faith"):
+        entry = next(e for e in ENTRIES if e["key"] == sk)
+        assert entry["src"] == [128, 128]
     ali_cards = {key for key, scan in cards if key.startswith("muhammad-ali:") and scan == "en"}
     assert len(ali_cards) == 13
     assert {key for key, scan in cards if key.startswith("muhammad-ali:") and scan == "ru"} == {"muhammad-ali:jab"}

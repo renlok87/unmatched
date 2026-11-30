@@ -482,9 +482,17 @@ describe('overview sections on the real repo', () => {
     expect(a.spends.spent).toBeGreaterThan(0);
     expect(d.credits.unattributed.some((e) => /^AUC-/.test(e.cue ?? ''))).toBe(false);
     if (a.ue.found) {
-      expect(a.ue.soundWaves).toBeGreaterThanOrEqual(1897);
+      expect(a.ue.soundWaves).toBeGreaterThanOrEqual(1937);
       expect(a.registry.missingInUe).toEqual([]);
       expect(a.ue.unregistered).toEqual([]);
+    }
+    for (const mapId of [
+      'MUS-MAP-BASKERVILLEMANOR-L1', 'MUS-MAP-BASKERVILLEMANOR-L2',
+      'MUS-MAP-SHERWOODFOREST-L1', 'MUS-MAP-SHERWOODFOREST-L2',
+      'MUS-MAP-SOHO-L1', 'MUS-MAP-SOHO-L2',
+      'AMB-BASKERVILLEMANOR-BED', 'AMB-SHERWOODFOREST-BED', 'AMB-SOHO-BED',
+    ]) {
+      expect(a.registry.units.some((u) => u.id === mapId && u.status === 'in-game')).toBe(true);
     }
     expect(a.vo.total).toBeGreaterThanOrEqual(1541);
     for (const id of [

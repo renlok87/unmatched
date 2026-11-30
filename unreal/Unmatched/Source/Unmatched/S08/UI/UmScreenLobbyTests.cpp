@@ -149,19 +149,22 @@ bool FUmScreensLobbyTreeTest::RunTest(const FString& Parameters) {
         {UmLobby::BaskervilleId, TEXT("Baskerville Manor")}, {UmLobby::SherwoodId, TEXT("Sherwood Forest")},
     };
     L->SetBoardNames(Boards);
-    const TCHAR* SohoTest = TEXT("-S08SohoTest -S08Api=http://127.0.0.1:3019/graphql");
     const TMap<FString, FString> SohoBoard = {{UmLobby::SohoId, TEXT("Soho")}};
-    TestFalse(TEXT("Soho requires a catalogue row"), UmLobby::IsBoardAvailable(Boards, UmLobby::SohoId, SohoTest));
-    TestFalse(TEXT("Soho requires the local opt-in"), UmLobby::IsBoardAvailable(
-        SohoBoard, UmLobby::SohoId, TEXT("-S08Api=http://127.0.0.1:3019/graphql")));
-    TestFalse(TEXT("Soho requires the local API"), UmLobby::IsBoardAvailable(
-        SohoBoard, UmLobby::SohoId, TEXT("-S08SohoTest -S08Api=http://127.0.0.1:3000/graphql")));
-    TestTrue(TEXT("Soho available in the isolated test catalogue"),
-             UmLobby::IsBoardAvailable(SohoBoard, UmLobby::SohoId, SohoTest));
-    TestTrue(TEXT("four playable boards, Marmoreal selected"),
+    TestFalse(TEXT("Soho requires a catalogue row"), UmLobby::IsBoardAvailable(Boards, UmLobby::SohoId));
+    TestTrue(TEXT("Soho available whenever listed in the catalogue"),
+             UmLobby::IsBoardAvailable(SohoBoard, UmLobby::SohoId));
+    TestTrue(TEXT("four playable boards when Soho absent, Marmoreal selected"),
              L->GetBoardChip(0) && L->GetBoardChip(1) && L->GetBoardChip(2) && L->GetBoardChip(3) &&
                  L->GetBoardChip(4) && L->GetBoardChip(4)->GetVisibility() == ESlateVisibility::Collapsed &&
                  L->GetBoardChip(0)->IsSelected() && !L->GetBoardChip(1)->IsSelected());
+    TMap<FString, FString> AllFiveBoards = Boards;
+    AllFiveBoards.Add(UmLobby::SohoId, TEXT("Soho"));
+    L->SetBoardNames(AllFiveBoards);
+    TestTrue(TEXT("all five playable boards visible when Soho is listed"),
+             L->GetBoardChip(4) && L->GetBoardChip(4)->GetVisibility() != ESlateVisibility::Collapsed);
+    L->SimulatePress(FName(TEXT("screens.lobby.board.4")));
+    TestEqual(TEXT("Soho selected"), L->GetBoardId(), FString(UmLobby::SohoId));
+    L->SetBoardNames(Boards);
     L->SimulatePress(FName(TEXT("screens.lobby.board.2")));
     TestEqual(TEXT("Baskerville selected"), L->GetBoardId(), FString(UmLobby::BaskervilleId));
     L->SimulatePress(FName(TEXT("screens.lobby.board.3")));

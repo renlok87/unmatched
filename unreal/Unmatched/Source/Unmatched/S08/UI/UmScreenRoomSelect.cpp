@@ -239,9 +239,9 @@ void UUmScreenRoom::SelBuild() {
   }
   Showcase = AUmHeroShowcase::Get(GetWorld());
   for (int32 S = 0; S < 2; ++S) {
-    if (UTextureRenderTarget2D* RT = Showcase.IsValid() ? Showcase->GetTarget(S) : nullptr) {
+    if (UTexture* Tex = Showcase.IsValid() ? Showcase->GetDisplayTexture(S) : nullptr) {
       FSlateBrush B;
-      B.SetResourceObject(RT);
+      B.SetResourceObject(Tex);
       B.ImageSize = FVector2D(UmShowcase::TargetW, UmShowcase::TargetH);
       B.DrawAs = ESlateBrushDrawType::Image;
       NicheView[S]->SetBrush(B);
@@ -726,6 +726,13 @@ void UUmScreenRoom::SelShowcase() {
     const int32 HI = SelHeroIndexForSide(S);
     const FString Fighter = Model.Heroes.IsValidIndex(HI) ? SelFighterName(Model.Heroes[HI]) : FString();
     SC->SetHero(S, Fighter, SelLookOfSide(Own, S));
+    if (UTexture* Tex = SC->GetDisplayTexture(S); Tex && NicheView[S] && NicheView[S]->GetBrush().GetResourceObject() != Tex) {
+      FSlateBrush B;
+      B.SetResourceObject(Tex);
+      B.ImageSize = FVector2D(UmShowcase::TargetW, UmShowcase::TargetH);
+      B.DrawAs = ESlateBrushDrawType::Image;
+      NicheView[S]->SetBrush(B);
+    }
   }
   // lock-ins: the own pick and the opponent's pick play the lunge and flash the niche
   const double Now = SelNow();

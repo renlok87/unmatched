@@ -10,14 +10,19 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/Texture.h"
 #include "Engine/TextureRenderTarget2D.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
+#include "MediaPlayer.h"
+#include "MediaTexture.h"
 #include "HAL/IConsoleManager.h"
+#include "Misc/App.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
+#include "Misc/Paths.h"
 
 namespace {
 int32 GShowcaseOverride = -1;  // -1 = the command line
@@ -76,6 +81,18 @@ FString HiPolyPath(const TCHAR* Key) {
     if (Spec.Key == Key) return Spec.ShowcaseMeshPath;
   }
   return FString();
+}
+FString VideoPath(const TCHAR* Key) {
+  if (!Key) return FString();
+  for (const S08HeroesV2::FHeroSpec& Spec : S08HeroesV2::Specs()) {
+    if (Spec.Key == Key) return Spec.ShowcaseVideoPath;
+  }
+  return FString();
+}
+FString ResolveVideoFile(const FString& RelativePath) {
+  if (RelativePath.IsEmpty()) return FString();
+  const FString Full = FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::ProjectContentDir(), RelativePath));
+  return FPaths::FileExists(Full) ? Full : FString();
 }
 FString HiPolyMaterialPath(const TCHAR* Key, const FString& Part, ES08TeamSlot Look) {
   return FString::Printf(TEXT("/Game/PipelineCandidates/%s/HPLD/Materials/MI_%s_HP_%s_%s.MI_%s_HP_%s_%s"), Key, Key, *Part,
@@ -229,9 +246,30 @@ void AUmHeroShowcase::SetActive(bool bInActive) {
   bActive = bInActive;
   EnsureTargets();
   for (int32 S = 0; S < 2; ++S) {
-    Capture[S]->bCaptureEveryFrame = bActive;
+    Capture[S]->bCaptureEveryFrame = bActive && !(bUsingVideo[S] && bVideoReady[S]);
+    if (bUsingVideo[S] && VideoPlayer[S]) {
+      if (bActive) {
+        VideoPlayer[S]->Play();
+      } else {
+        VideoPlayer[S]->Pause();
+      }
+    }
     TraceSide(S);
   }
+}
+
+void AUmHeroShowcase::StopVideo(int32 Side) {
+  if (Side < 0 || Side > 1) return;
+  bUsingVideo[Side] = false;
+  bVideoReady[Side] = false;
+  ActiveVideoRel[Side].Reset();
+  if (VideoPlayer[Side]) VideoPlayer[Side]->Close();
+}
+
+void AUmHeroShowcase::EndPlay(const EEndPlayReason::Type EndPlayReason) {
+  StopVideo(0);
+  StopVideo(1);
+  Super::EndPlay(EndPlayReason);
 }
 
 void AUmHeroShowcase::RequestActive() {
@@ -311,6 +349,46 @@ void AUmHeroShowcase::SetHero(int32 Side, const FString& FighterName, ES08TeamSl
   // the game pedestal with the team ring stays (blind round 1: the Tripo base had no team colour; it is cut off by
   // tools/art/showcase/clean_hipoly.py)
   Base[Side]->SetVisibility(true);
+  // SEL video showcase: when a hero has no HiPoly mesh and specifies showcaseVideoPath (and -S08ShowcaseV2 is not set),
+  // open the looped muted MP4 via WmfMedia + UMediaPlayer/UMediaTexture and pause the 3D SceneCapture behind it.
+  StopVideo(Side);
+  if (Spec[Side] && Hi == nullptr && UmShowcase::HiPolyRequested()) {
+    const FString RelVid = UmShowcase::VideoPath(*Spec[Side]->Key);
+    const FString FullVid = UmShowcase::ResolveVideoFile(RelVid);
+    if (!RelVid.IsEmpty() && !FullVid.IsEmpty()) {
+      ActiveVideoRel[Side] = RelVid;
+      if (FApp::CanEverRender()) {
+        if (!VideoPlayer[Side]) {
+          VideoPlayer[Side] = NewObject<UMediaPlayer>(this, *FString::Printf(TEXT("MP_Showcase%d"), Side));
+          VideoPlayer[Side]->PlayOnOpen = true;
+          VideoPlayer[Side]->SetLooping(true);
+          VideoPlayer[Side]->SetNativeVolume(0.0f);
+        }
+        if (!VideoTexture[Side]) {
+          VideoTexture[Side] = NewObject<UMediaTexture>(this, *FString::Printf(TEXT("MT_Showcase%d"), Side));
+          VideoTexture[Side]->AutoClear = true;
+          VideoTexture[Side]->ClearColor = FLinearColor(0.035f, 0.04f, 0.055f, 1.0f);
+          VideoTexture[Side]->AddressX = TA_Clamp;
+          VideoTexture[Side]->AddressY = TA_Clamp;
+          VideoTexture[Side]->NewStyleOutput = true;
+          VideoTexture[Side]->SRGB = true;
+          VideoTexture[Side]->SetMediaPlayer(VideoPlayer[Side]);
+          VideoTexture[Side]->UpdateResource();
+        }
+        VideoPlayer[Side]->SetLooping(true);
+        VideoPlayer[Side]->SetNativeVolume(0.0f);
+        if (VideoPlayer[Side]->OpenFile(FullVid)) {
+          bUsingVideo[Side] = true;
+          if (!bActive) VideoPlayer[Side]->Pause();
+        }
+      }
+      FS08Trace::Write(FString::Printf(TEXT("SHOWCASE side=%d video=%s path=%s"), Side,
+                                       bUsingVideo[Side] ? TEXT("1") : TEXT("headless"), *RelVid));
+    } else if (!RelVid.IsEmpty()) {
+      FS08Trace::Write(FString::Printf(TEXT("SHOWCASE side=%d video=missing path=%s"), Side, *RelVid));
+    }
+  }
+  Capture[Side]->bCaptureEveryFrame = bActive && !(bUsingVideo[Side] && bVideoReady[Side]);
   RimLight[Side]->SetLightColor(S08TeamPalette::RingFill(Look));
   Frame(Side);
   TraceSide(Side);
@@ -409,6 +487,14 @@ void AUmHeroShowcase::Tick(float DeltaSeconds) {
     }
   }
   for (int32 S = 0; S < 2; ++S) {
+    if (bUsingVideo[S] && !bVideoReady[S] && VideoPlayer[S] && VideoTexture[S]) {
+      if (VideoPlayer[S]->IsPlaying() && VideoTexture[S]->GetWidth() > 16 && VideoTexture[S]->GetHeight() > 16) {
+        bVideoReady[S] = true;
+        Capture[S]->bCaptureEveryFrame = false;
+        FS08Trace::Write(FString::Printf(TEXT("SHOWCASE side=%d videoReady=1 size=%dx%d path=%s"), S,
+                                         VideoTexture[S]->GetWidth(), VideoTexture[S]->GetHeight(), *ActiveVideoRel[S]));
+      }
+    }
     Capture[S]->FOVAngle = UmShowcase::PushFov(CaptureFovDeg, W->GetTimeSeconds() - PushStartedAt[S]);
     if (Clip[S] == S08HeroesV2::EClip::LungeAttack && W->GetTimeSeconds() >= ClipEndsAt[S]) {
       PlayClip(S, S08HeroesV2::EClip::Idle);
@@ -418,6 +504,13 @@ void AUmHeroShowcase::Tick(float DeltaSeconds) {
 }
 
 UTextureRenderTarget2D* AUmHeroShowcase::GetTarget(int32 Side) const { return Side >= 0 && Side < 2 ? Target[Side].Get() : nullptr; }
+UTexture* AUmHeroShowcase::GetDisplayTexture(int32 Side) const {
+  if (Side < 0 || Side > 1) return nullptr;
+  if (bUsingVideo[Side] && bVideoReady[Side] && VideoTexture[Side]) return VideoTexture[Side].Get();
+  return Target[Side].Get();
+}
+bool AUmHeroShowcase::IsUsingVideo(int32 Side) const { return Side >= 0 && Side < 2 && bUsingVideo[Side]; }
+FString AUmHeroShowcase::GetVideoPath(int32 Side) const { return Side >= 0 && Side < 2 ? ActiveVideoRel[Side] : FString(); }
 FString AUmHeroShowcase::GetHeroKey(int32 Side) const { return Side >= 0 && Side < 2 && Spec[Side] ? Spec[Side]->Key : FString(); }
 bool AUmHeroShowcase::HasFigure(int32 Side) const { return Side >= 0 && Side < 2 && Spec[Side] != nullptr; }
 const TCHAR* AUmHeroShowcase::GetClipName(int32 Side) const {
@@ -425,7 +518,8 @@ const TCHAR* AUmHeroShowcase::GetClipName(int32 Side) const {
 }
 
 void AUmHeroShowcase::TraceSide(int32 Side) const {
-  FS08Trace::Write(FString::Printf(TEXT("SHOWCASE side=%d hero=%s look=%s clip=%s rt=%dx%d active=%d"), Side,
+  FS08Trace::Write(FString::Printf(TEXT("SHOWCASE side=%d hero=%s look=%s clip=%s rt=%dx%d video=%d active=%d"), Side,
                                    Spec[Side] ? *Spec[Side]->Key : TEXT("none"), S08TeamSlotName(SideLook[Side]),
-                                   S08HeroesV2::ClipName(Clip[Side]), UmShowcase::TargetW, UmShowcase::TargetH, bActive ? 1 : 0));
+                                   S08HeroesV2::ClipName(Clip[Side]), UmShowcase::TargetW, UmShowcase::TargetH,
+                                   bUsingVideo[Side] ? 1 : 0, bActive ? 1 : 0));
 }

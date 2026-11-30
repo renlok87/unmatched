@@ -390,7 +390,7 @@ function argValue(args: string[], name: string): string | undefined {
 }
 
 export function fixtureFiles(dir = TOPOLOGY_FIXTURE_DIR, includeArtPreviews = false): string[] {
-  return TOPOLOGY_MAPS.filter((map) => map !== 'soho').map((map) => path.join(dir, `${map}.topology.json`)).filter(
+  return TOPOLOGY_MAPS.map((map) => path.join(dir, `${map}.topology.json`)).filter(
     (file) => includeArtPreviews || loadTopologyFixture(file).fixture.status !== 'art-preview-only',
   );
 }
@@ -426,15 +426,10 @@ async function main(): Promise<void> {
   });
 
   const guard: DbGuardOptions = { allowMainDevDb: args.includes('--allow-main-dev-db') };
-  const seedSoho = args.includes('--soho-test');
-  if (seedSoho && !isSohoTestBoardEnabled()) {
-    throw new Error('REFUSED: --soho-test requires S08_SOHO_TEST_BOARD=1 and the dedicated Soho test database');
-  }
-  const files = fixtureFiles(undefined, true);
-  if (seedSoho) files.push(path.join(TOPOLOGY_FIXTURE_DIR, 'soho.topology.json'));
+  const files = fixtureFiles(undefined, false);
   const loaded = files
     .map((file) => ({ file, ...loadTopologyFixture(file) }))
-    .filter(({ fixture }) => fixture.map === 'soho' || fixture.status !== 'art-preview-only');
+    .filter(({ fixture }) => fixture.status !== 'art-preview-only');
   const rows = loaded.map(({ file, fixture, sha256 }) => ({
     fixture,
     sha256,
@@ -474,7 +469,7 @@ async function main(): Promise<void> {
       report.ok = true;
     } else {
       try {
-        const db = seedSoho ? new URL(url) : assertIsolatedDatabase(url, guard);
+        const db = assertIsolatedDatabase(url, guard);
         report.database = {
           host: db.hostname,
           port: db.port,
@@ -492,13 +487,12 @@ async function main(): Promise<void> {
       }
     }
   } else {
-    const db = seedSoho ? new URL(process.env.DATABASE_URL!) : assertIsolatedDatabase(process.env.DATABASE_URL, guard);
+    const db = assertIsolatedDatabase(process.env.DATABASE_URL, guard);
     report.database = {
       host: db.hostname,
       port: db.port,
       name: db.pathname.replace(/^\//, ''),
-      rule: seedSoho ? 'dedicated Soho test DB' :
-        guard.allowMainDevDb ? 'isolated S09 test DB or main dev DB (--allow-main-dev-db)' : 'isolated S09 test DB only',
+      rule: guard.allowMainDevDb ? 'isolated S09 test DB or main dev DB (--allow-main-dev-db)' : 'isolated S09 test DB only',
     };
     // Lazy: specs import this module without touching the Prisma client.
     // eslint-disable-next-line @typescript-eslint/no-require-imports

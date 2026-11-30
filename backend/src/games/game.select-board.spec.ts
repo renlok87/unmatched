@@ -103,22 +103,18 @@ describe('GameService selectBoard (SEL)', () => {
     expect(prisma.$transaction).not.toHaveBeenCalled();
   });
 
-  it.each([
-    ['disabled opt-in', '0', 'postgresql://soho-postgres:5432/unmatched_soho_test'],
-    ['main database', '1', 'postgresql://127.0.0.1:5433/unmatched'],
-  ])('refuses Soho with %s, even if the board was seeded earlier', async (_name, flag, databaseUrl) => {
-    const env = jest.replaceProperty(process, 'env', {
-      ...process.env, S08_SOHO_TEST_BOARD: flag, DATABASE_URL: databaseUrl,
+  it('Soho входит в утверждённый список авторских досок и доступен в лобби', async () => {
+    expect(AUTHORED_BOARD_IDS).toContain(SOHO_TEST_BOARD_ID);
+    prisma.game.findUnique.mockResolvedValue(lobby());
+    prisma.board.findUnique.mockResolvedValue({
+      id: SOHO_TEST_BOARD_ID,
+      features: { topology: true, status: 'authored' },
     });
-    try {
-      prisma.game.findUnique.mockResolvedValue(lobby({ boardId: SOHO_TEST_BOARD_ID }));
-      await expect(service.createGame({ boardId: SOHO_TEST_BOARD_ID }, 'host')).rejects.toBeInstanceOf(BadRequestException);
-      await expect(service.selectBoard('g1', 'host', SOHO_TEST_BOARD_ID)).rejects.toBeInstanceOf(BadRequestException);
-      await expect(service.startGame('g1', 'host')).rejects.toBeInstanceOf(BadRequestException);
-      expect(prisma.board.findUnique).not.toHaveBeenCalled();
-    } finally {
-      env.restore();
-    }
+    await service.selectBoard('g1', 'host', SOHO_TEST_BOARD_ID);
+    expect(prisma.game.update).toHaveBeenCalledWith({
+      where: { id: 'g1' },
+      data: { boardId: SOHO_TEST_BOARD_ID },
+    });
   });
 
   it.each(AUTHORED_BOARD_IDS)('позволяет выбрать утверждённую карту %s', async (boardId) => {

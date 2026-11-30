@@ -372,6 +372,81 @@ def sync_sound_registry(repo: Path) -> tuple[int, int, int]:
                 "de013_role": "",
                 "notes": f"тексты - 04-vo-script.md{wordless_note}; {len(paths)} вариант(ов) в банке",
             })
+        elif bid.startswith("MUS-MAP-"):
+            m_map = re.match(r"^MUS-MAP-([A-Z0-9]+)-(L[12])$", bid)
+            if not m_map:
+                continue
+            mkey, layer = m_map.groups()
+            map_labels = {
+                "BASKERVILLEMANOR": ("Baskerville Manor", "фа-диез минор; ~82 BPM; Google Flow Music 2026-11-30; HPSS L1/L2 -23 LUFS-I"),
+                "SHERWOODFOREST": ("Sherwood Forest", "ре дорийский; ~105 BPM; Google Flow Music 2026-11-30; HPSS L1/L2 -23 LUFS-I"),
+                "SOHO": ("Soho", "до минор; ~86 BPM; Google Flow Music 2026-11-30; HPSS L1/L2 -23 LUFS-I"),
+            }
+            m_owner, m_note = map_labels.get(mkey, (mkey.title(), "Google Flow Music 2026-11-30; L1/L2 -23 LUFS-I"))
+            layer_ru = "слой манёвр" if layer == "L1" else "слой бой"
+            row.update({
+                "id": bid,
+                "category": "music",
+                "name_ru": f"Тема карты {m_owner}: {layer_ru}",
+                "event_or_cue": "состояния партии (02 §2.4)",
+                "trigger": "L1 со стинга начала партии; L2 по CUE-008",
+                "duration_ms": "петля 24-32 такта ~70000",
+                "variations": str(len(paths)),
+                "bus": "Music",
+                "priority": "1",
+                "concurrency": "2 слоя/-/-",
+                "loop": "да",
+                "scope": "roster",
+                "owner": m_owner,
+                "source_plan": "google-flow-music",
+                "license": "Google Flow Music (https://policies.google.com/terms, 2026-11-30)",
+                "status": "in-game",
+                "file": fpat,
+                "de013_role": "",
+                "notes": f"{m_note}; AU-S4: {len(paths)} вариант(ов) в банке",
+            })
+        elif bid.startswith("AMB-"):
+            amb_meta = {
+                "AMB-BASKERVILLEMANOR-BED": ("Baskerville Manor", "Baskerville Manor: ветер пустоши и ночной дождь", True, "loop", "96000"),
+                "AMB-BASKERVILLEMANOR-FIREPLACE": ("Baskerville Manor", "Baskerville Manor: камин библиотеки", True, "loop", "30000"),
+                "AMB-BASKERVILLEMANOR-HOUND": ("Baskerville Manor", "Baskerville Manor: далёкий вой пса на пустоши", False, "spot 80-175 с", "3500-4500"),
+                "AMB-BASKERVILLEMANOR-CREAK": ("Baskerville Manor", "Baskerville Manor: скрип половиц и ставней", False, "spot 20-55 с", "1500-2000"),
+                "AMB-BASKERVILLEMANOR-THUNDER": ("Baskerville Manor", "Baskerville Manor: далёкий раскат грома", False, "spot 55-135 с", "5000-6000"),
+                "AMB-SHERWOODFOREST-BED": ("Sherwood Forest", "Sherwood Forest: шум дубовых крон и лесной воздух", True, "loop", "96000"),
+                "AMB-SHERWOODFOREST-BROOK": ("Sherwood Forest", "Sherwood Forest: лесной ручей", True, "loop", "45000"),
+                "AMB-SHERWOODFOREST-BIRDS": ("Sherwood Forest", "Sherwood Forest: лесные птицы", False, "spot 18-48 с", "1800-2600"),
+                "AMB-SHERWOODFOREST-RUSTLE": ("Sherwood Forest", "Sherwood Forest: порыв ветра в листве", False, "spot 22-58 с", "2500-3300"),
+                "AMB-SHERWOODFOREST-HORN": ("Sherwood Forest", "Sherwood Forest: далёкий охотничий рог", False, "spot 95-195 с", "4000-4500"),
+                "AMB-SOHO-BED": ("Soho", "Soho: ночной туман и морось по брусчатке", True, "loop", "96000"),
+                "AMB-SOHO-GASLAMP": ("Soho", "Soho: шипение газового фонаря", True, "loop", "30000"),
+                "AMB-SOHO-CARRIAGE": ("Soho", "Soho: далёкий кэб и цокот копыт", False, "spot 25-65 с", "3200-4000"),
+                "AMB-SOHO-CHIME": ("Soho", "Soho: далёкий бой часов в тумане", False, "spot 65-155 с", "5200-6000"),
+                "AMB-SOHO-FOGHORN": ("Soho", "Soho: далёкий гудок с Темзы", False, "spot 85-185 с", "4900-5500"),
+            }
+            if bid not in amb_meta:
+                continue
+            m_owner, name_ru, is_loop, trig, dur = amb_meta[bid]
+            row.update({
+                "id": bid,
+                "category": "ambience",
+                "name_ru": name_ru,
+                "event_or_cue": "окружение карты",
+                "trigger": trig,
+                "duration_ms": dur,
+                "variations": str(len(paths)),
+                "bus": "Ambience",
+                "priority": "5",
+                "concurrency": "3 точки на карту/PreventNew/-",
+                "loop": "да" if is_loop else "нет",
+                "scope": "roster",
+                "owner": m_owner,
+                "source_plan": "synth",
+                "license": "собственный синтез агента",
+                "status": "in-game",
+                "file": fpat,
+                "de013_role": "",
+                "notes": f"tools/audio/amb_build.py; AU-S4: {len(paths)} вариант(ов) в банке",
+            })
         else:
             continue
 

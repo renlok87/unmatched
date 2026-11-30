@@ -74,9 +74,9 @@ void UUmScreenLoading::VsBuild() {
   }
   Showcase = AUmHeroShowcase::Get(GetWorld());
   for (int32 S = 0; S < 2; ++S) {
-    if (UTextureRenderTarget2D* RT = Showcase.IsValid() ? Showcase->GetTarget(S) : nullptr) {
+    if (UTexture* Tex = Showcase.IsValid() ? Showcase->GetDisplayTexture(S) : nullptr) {
       FSlateBrush B;
-      B.SetResourceObject(RT);
+      B.SetResourceObject(Tex);
       B.ImageSize = FVector2D(UmShowcase::TargetW, UmShowcase::TargetH);
       VsView[S]->SetBrush(B);
     }
@@ -186,6 +186,12 @@ void UUmScreenLoading::VsTick() {
   for (int32 S = 0; S < 2; ++S) {
     const FString Fighter = Sides[S].HeroName.IsEmpty() ? FString() : UmShowcase::FighterForSlug(Sides[S].HeroKey, Sides[S].HeroName);
     SC->SetHero(S, Fighter, Sides[S].bHost ? ES08TeamSlot::P1 : ES08TeamSlot::P2);
+    if (UTexture* Tex = SC->GetDisplayTexture(S); Tex && VsView[S] && VsView[S]->GetBrush().GetResourceObject() != Tex) {
+      FSlateBrush B;
+      B.SetResourceObject(Tex);
+      B.ImageSize = FVector2D(UmShowcase::TargetW, UmShowcase::TargetH);
+      VsView[S]->SetBrush(B);
+    }
   }
   if (!bVsPosed && SC->HasFigure(0)) {
     // MK / Injustice: both fighters strike their pose as the VS comes up

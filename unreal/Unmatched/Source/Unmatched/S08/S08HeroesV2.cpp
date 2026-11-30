@@ -151,6 +151,7 @@ bool ParseFighter(const FJsonObject& Json, FHeroSpec& Spec, FString& Error) {
       {TEXT("hitType"), &FHeroSpec::HitType, true},
       {TEXT("legacyAudioMatch"), &FHeroSpec::LegacyAudioMatch, false},
       {TEXT("showcaseMeshPath"), &FHeroSpec::ShowcaseMeshPath, false},
+      {TEXT("showcaseVideoPath"), &FHeroSpec::ShowcaseVideoPath, false},
       {TEXT("gameplayAlias"), &FHeroSpec::GameplayAlias, false},
       {TEXT("ownerHeroSlug"), &FHeroSpec::OwnerHeroSlug, false},
       {TEXT("rigOwnerKey"), &FHeroSpec::RigOwnerKey, false},
@@ -181,6 +182,12 @@ bool ParseFighter(const FJsonObject& Json, FHeroSpec& Spec, FString& Error) {
   Spec.HitType.ToUpperInline();
   if (!Spec.ShowcaseMeshPath.IsEmpty() && !FPackageName::IsValidObjectPath(Spec.ShowcaseMeshPath)) {
     Error = TEXT("showcaseMeshPath must be an Unreal object path");
+    return false;
+  }
+  if (!Spec.ShowcaseVideoPath.IsEmpty() &&
+      (!Spec.ShowcaseVideoPath.StartsWith(TEXT("Movies/")) || !Spec.ShowcaseVideoPath.EndsWith(TEXT(".mp4")) ||
+       Spec.ShowcaseVideoPath.Contains(TEXT("..")) || Spec.ShowcaseVideoPath.Contains(TEXT("\\")))) {
+    Error = TEXT("showcaseVideoPath must be a Content-relative Movies/*.mp4 path");
     return false;
   }
   if (!Json.HasTypedField<EJson::Boolean>(TEXT("isHero")) || !Json.TryGetBoolField(TEXT("isHero"), Spec.bHero)) {

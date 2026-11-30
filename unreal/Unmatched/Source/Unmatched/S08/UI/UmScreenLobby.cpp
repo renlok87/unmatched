@@ -50,13 +50,7 @@ int32 BoardIndex(const FString& Id) {
 }
 
 bool IsBoardAvailable(const TMap<FString, FString>& Names, const FString& Id, const TCHAR* CommandLine) {
-  if (Id == SohoId) {
-    FString Api;
-    const TCHAR* Cmd = CommandLine ? CommandLine : FCommandLine::Get();
-    return FParse::Param(Cmd, TEXT("S08SohoTest")) &&
-           FParse::Value(Cmd, TEXT("S08Api="), Api) &&
-           Api == TEXT("http://127.0.0.1:3019/graphql") && Names.Contains(Id);
-  }
+  (void)CommandLine;
   return Id == MarmorealId || Id == SarpedonId || Names.Contains(Id);
 }
 
@@ -554,16 +548,23 @@ void UUmScreenLobby::Layout() {
   constexpr float Gap = 8.0f;
   int32 Available = 0;
   for (const bool bAvailable : BoardAvailable) Available += bAvailable ? 1 : 0;
-  const float TileW = Available > 0 ? (Iw - (Available - 1) * Gap) / Available : 0.0f;
+  const bool bTwoRows = Available >= 4 && TilesH >= 180.0f;
+  const int32 ColCount = bTwoRows ? (Available + 1) / 2 : FMath::Max(1, Available);
+  const int32 RowCount = bTwoRows ? 2 : 1;
+  const float TileW = Available > 0 ? (Iw - (ColCount - 1) * Gap) / ColCount : 0.0f;
+  const float TileH = (TilesH - (RowCount - 1) * Gap) / RowCount;
   P(BoardChips, Cr.X + 16.0f, TilesY, Iw, TilesH);
-  int32 Column = 0;
+  int32 VisibleIdx = 0;
   for (int32 I = 0; I < Boards.Num(); ++I) {
     UUmBoardChip* Board = Boards[I];
     const bool bAvailable = BoardAvailable[I];
     Board->SetVisibility(bAvailable ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
     if (!bAvailable) continue;
-    UmLbPlace(Board, FVector2D(Column++ * (TileW + Gap), 0.0f), FVector2D(TileW, TilesH));
-    Board->Apply(FVector2D(TileW, TilesH), BoardId == Board->GetBoardId(), false, true);  // busy keeps the selection look
+    const int32 Col = VisibleIdx % ColCount;
+    const int32 Row = VisibleIdx / ColCount;
+    ++VisibleIdx;
+    UmLbPlace(Board, FVector2D(Col * (TileW + Gap), Row * (TileH + Gap)), FVector2D(TileW, TileH));
+    Board->Apply(FVector2D(TileW, TileH), BoardId == Board->GetBoardId(), false, true);  // busy keeps the selection look
   }
   const float CreateY = bClassS ? TilesY + TilesH + 12.0f : Cr.Y + Cr.H - 64.0f;
   P(CreateButton, Cr.X + 16.0f, CreateY, Iw, 48.0f);

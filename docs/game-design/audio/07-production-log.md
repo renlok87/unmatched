@@ -9,13 +9,13 @@
 
 | Слой | Статус | Где |
 |---|---|---|
-| Музыка: меню, Marmoreal, Sarpedon (по 2 слоя, петля 32 такта) | в игре | `/Game/Audio/Music/SW_MUS_*_L1/_L2` |
+| Музыка: меню и 5 арен (Marmoreal, Sarpedon, Baskerville Manor, Sherwood Forest, Soho — по 2 слоя, фазокогерентные лупы) | в игре | `/Game/Audio/Music/SW_MUS_*_L1/_L2` |
 | Стинги (139: общие + персональные для 36/36 героев) и логотип | в игре; 36/36 героев имеют `SELECT`/`WIN`/`LOSE`, герои с помощниками — `SIDEKICK-DOWN` | `/Game/Audio/Stings/`, `/Game/Audio/UI/SW_UI_BOOT_LOGO` |
 | Реплики героев: все 36/36 выпущенных героя (по 42 реплики, включая раздельные `DRJEKYLL` 23 + `MRHYDE` 19 и 3×14 `WAYWARDSISTER*`), Merlin 17, крики гарпий 12 × 3 высоты; 3 голосовых слоя эффектов | в игре, субтитры RU/EN (`1 529` строк в `S08VoLinesData.inl`, `1 565` VO SoundWave) | `/Game/Audio/VO/` |
 | SFX: UI 28, карты 13, поле 5, бой 23 + beast/blunt, смерть 6 + template, эффекты 16 + 3 голосовых слоя | в игре | `/Game/Audio/{UI,Cards,Board,Combat,Death,FX}/` |
-| Окружение: Marmoreal (постель + 4 вида точек), Sarpedon (5 постелей + 3 вида точек) | в игре | `/Game/Audio/Amb/` |
-| Код UE: шины и громкости, банк (`990` банков), музыкальный директор, директор VO и субтитры, окружение, все звуковые CUE | влито в `fix/admin-panel`, тесты UE `192/192` (Audio + HeroesV2 + S09 + S10) | `unreal/Unmatched/Source/Unmatched/S08/` |
-| Реестр | `985` единиц (`963` `in-game`, `13` `in-bank`, `3` `done-source`, `3` `template`, `3` `none-by-design`); `1 897` SoundWave в UE (`0` незарегистрированных, `0` отсутствующих) | 03 |
+| Окружение: Marmoreal, Sarpedon, Baskerville Manor, Sherwood Forest, Soho (постели и споты по всем 5 аренам) | в игре | `/Game/Audio/Amb/` |
+| Код UE: шины и громкости, банк (`1 011` банков), музыкальный директор, директор VO и субтитры, окружение 5 арен, все звуковые CUE | влито в `fix/admin-panel` | `unreal/Unmatched/Source/Unmatched/S08/` |
+| Реестр | `1 006` единиц (`1 937` SoundWave в UE, `0` незарегистрированных, `0` отсутствующих) | 03 |
 | Траты SYNTX | 478 → 173,8 токена (≈ 304; план 380–570; из них 36,4 — перекастинг Артура 2026-10-06, §8) | `credits-ledger.json`, 23 записи `AUC-*` |
 
 Прослушивание человеком **не проводилось**: агент не слышит. Все выборы сделаны по объективным метрикам ниже; приёмка
@@ -316,3 +316,16 @@ RMS-окнам 10 мс, если это снимает больше 100 мс. И
 - **Озвучка 18 недостающих героев (`756` моно SoundWave 48 кГц, ElevenLabs `eleven_v4`):** Blackbeard, Pandora, Nikola Tesla, Golden Bat, Harry Houdini, The Genie, Sun Wukong, Jekyll & Hyde (раздельные голоса `DRJEKYLL` 23 + `MRHYDE` 19), Yennenga, Bloody Mary, Achilles, Beowulf, Little Red, Robin Hood, Bruce Lee, Muhammad Ali, Sherlock Holmes, Sinbad. `19/19` уникальных голосов, `-19.0 LUFS-I`, `TP <= -3.0 dBTP`, медиана верификации Wav2Vec2 `1.0000`, `756/756` уникальных PCM SHA-256. [Отчёт озвучки](../evidence/2026-11-30-elevenlabs-vo/README.md)
 - **Музыкальные стинги 9 героев (`33` стерео SoundWave 48 кГц, Google Flow Music):** 9 индивидуальных инструментальных сессий (`Bruce Lee`, `Sherlock Holmes`, `Sinbad`, `Muhammad Ali`, `Achilles`, `Beowulf`, `Little Red`, `Robin Hood`, `Bloody Mary`, `40` кредитов Flow Music), нарезаны и сведены в `27` стингов (`SELECT` 2,16 с / `WIN` 2,85 с / `LOSE` 2,45 с) и `6` стингов `SIDEKICK-DOWN` (1,65 с), `-18.0 LUFS-I`, `TP <= -3.0 dBTP`, запас разборчивости VO `+5 дБ`, `HeroSelectVoiceDelayMs = 2260 мс`. [Отчёт стингов](../evidence/2026-11-30-roster-stings/README.md)
 - **Арт-хаб:** синхронизированы `03-sound-registry.csv` (`893` единицы, `0` отсутствующих в UE, `0` незарегистрированных из `1 713` SoundWave), `04-vo-script.md` (`1 361` реплика + `12` криков гарпии = `1 373` строк по `37` бойцам), `hero-links.json` (`golden-bat`) и снимок `docs/art-pipeline/art-hub-snapshot.json`.
+
+## 14. Резервные герои 36/36 и 3 новые арены: Baskerville Manor, Sherwood Forest, Soho (2026-11-30)
+
+- **Озвучка и стинги 4 резервных героев (`168` моно VO SoundWave ElevenLabs `eleven_v4` + `16` стерео стингов Google Flow Music):** Alice, Bigfoot, Ancient Leshen, Angel (плюс помощник `Faith`). Всего `1 529` текстовых/беззвучных реплик (`1 565` VO SoundWave) и `139` стингов.
+- **Музыка 3 новых арен (`6` стерео лупов 48 кГц / 16 бит, Google Flow Music, `5` кредитов):**
+  - `MUS-MAP-BASKERVILLEMANOR-{L1,L2}` (сессия `3777e191-a469-419f-8fe0-54b433cdcfa6`, вывод `262036ad-c02b-43a5-8c48-77afd829dd95`, `70,5 с`, `24` такта, фазокогерентное разделение HPSS, полный микс `-23,0 LUFS-I`, `TP -8,6 dBTP`, стык `0,85 дБ`).
+  - `MUS-MAP-SHERWOODFOREST-{L1,L2}` (сессия `5bff1781-cd0a-4385-bac1-d847d2e8b8a9`, вывод `df39172f-9671-48fa-be70-bec1ed3cc8a1`, `73,2 с`, `32` такта, `-23,0 LUFS-I`, `TP -9,8 dBTP`, стык `1,14 дБ`).
+  - `MUS-MAP-SOHO-{L1,L2}` (сессия `d097a323-8b48-40da-bb43-3293270672e2`, вывод `871ae25f-554d-4eb3-b18c-3281940a0da7`, `66,9 с`, `24` такта, `-23,0 LUFS-I`, `TP -7,4 dBTP`, стык `0,90 дБ`).
+- **Эмбиент 3 новых арен (`34` стерео SoundWave 48 кГц / 16 бит, чистый DSP-синтез `tools/audio/amb_build.py`):**
+  - `Baskerville Manor`: 2 постели (`BED` −38 LUFS, `FIREPLACE` −39,5 LUFS) + 10 спотов (`HOUND` ×3, `CREAK` ×4, `THUNDER` ×3, `m_max = -30,0`).
+  - `Sherwood Forest`: 2 постели (`BED` −38 LUFS, `BROOK` −40 LUFS) + 10 спотов (`BIRDS` ×4, `RUSTLE` ×4, `HORN` ×2, `m_max = -30,0`).
+  - `Soho`: 2 постели (`BED` −38 LUFS, `GASLAMP` −42 LUFS) + 8 спотов (`CARRIAGE` ×3, `CHIME` ×3, `FOGHORN` ×2, `m_max = -30,0`).
+- **Арт-хаб:** синхронизирован `03-sound-registry.csv` (`1 006` единиц, `1 937` SoundWave в UE, `0` отсутствующих, `0` незарегистрированных).

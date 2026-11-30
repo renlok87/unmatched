@@ -31,6 +31,8 @@ public class Unmatched : ModuleRules {
     // AU-S5: -S08AudioRecord records the main submix of the client (Audio::FMixerDevice::StartRecording) and writes it
     // as a WAV (Audio::FSoundWavePCMWriter, TSampleBuffer from SignalProcessing) for the loudness pass.
     PrivateDependencyModuleNames.AddRange(new string[] { "AudioMixer", "AudioMixerCore", "SignalProcessing" });
+    // SEL video showcases: looped H.264 MP4s via WmfMedia + UMediaPlayer/UMediaTexture for heroes without a HiPoly mesh.
+    PrivateDependencyModuleNames.Add("MediaAssets");
     // ART-005 / stage 3 T3.2: the -ArtPreview board profiles (zone palette and
     // glyphs per zone key, light profiles, board matches) are data read at
     // runtime from <Project>/Config/ArtBoards; staged into the pak (UFS) so
@@ -63,6 +65,7 @@ public class Unmatched : ModuleRules {
     // VS-4 HB-46: the fighter plate names (UI/UmWorldLayer.h)
     RuntimeDependencies.Add("$(ProjectDir)/Config/Cards/S08FighterNames.json", StagedFileType.UFS);
     RuntimeDependencies.Add("$(ProjectDir)/Config/Heroes/S08HeroesV2.json", StagedFileType.UFS);
+    RuntimeDependencies.Add("$(ProjectDir)/Content/Movies/Showcases/*.mp4", StagedFileType.NonUFS);
     // VS-2 HB-12: the hot spots of the software cursors (UUmCursor reads them; tools/art/hud_skins_import.py --cursors)
     RuntimeDependencies.Add("$(ProjectDir)/Config/Cursors/S08CursorHotspots.json", StagedFileType.UFS);
     // HI-07 and docs/game-design/18 (THIRD_PARTY_NOTICES registry): the notices and license texts of the

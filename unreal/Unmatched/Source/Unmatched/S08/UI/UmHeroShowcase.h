@@ -25,10 +25,13 @@
 #include "UmHeroShowcase.generated.h"
 
 class UAnimSequenceBase;
+class UMediaPlayer;
+class UMediaTexture;
 class UPointLightComponent;
 class USceneCaptureComponent2D;
 class USkeletalMeshComponent;
 class UStaticMeshComponent;
+class UTexture;
 class UTextureRenderTarget2D;
 
 namespace UmShowcase {
@@ -40,6 +43,10 @@ UNMATCHED_API bool HiPolyRequested();
 inline const TCHAR* const V2FlagName = TEXT("S08ShowcaseV2");
 /** /Game/PipelineCandidates/<Key>/HP/<source>.<source> of a v2 key, or "" when no high-poly source was imported. */
 UNMATCHED_API FString HiPolyPath(const TCHAR* Key);
+/** Content-relative showcase MP4 path (Movies/Showcases/<Key>.mp4) of a v2 key, or "" when none is configured. */
+UNMATCHED_API FString VideoPath(const TCHAR* Key);
+/** Resolves a Content-relative showcase MP4 path to an existing file on disk, or "" when missing. */
+UNMATCHED_API FString ResolveVideoFile(const FString& RelativePath);
 /** The game-look instance of one Tripo part of the high-poly (MI_<Key>_HP_<part>_<P1|P2>). */
 UNMATCHED_API FString HiPolyMaterialPath(const TCHAR* Key, const FString& Part, ES08TeamSlot Look);
 /** Automation tests only (Reset -> the command line again). */
@@ -83,11 +90,16 @@ class UNMATCHED_API AUmHeroShowcase : public AActor {
   bool IsActive() const { return bActive; }
 
   UTextureRenderTarget2D* GetTarget(int32 Side) const;
+  /** The texture the select / VS niche should draw: VideoTexture[Side] when a showcase video is active, else Target[Side]. */
+  UTexture* GetDisplayTexture(int32 Side) const;
+  bool IsUsingVideo(int32 Side) const;
+  FString GetVideoPath(int32 Side) const;
   FString GetHeroKey(int32 Side) const;
   bool HasFigure(int32 Side) const;
   const TCHAR* GetClipName(int32 Side) const;
 
   virtual void Tick(float DeltaSeconds) override;
+  virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
   UPROPERTY() TObjectPtr<USceneComponent> Root;
   UPROPERTY() TObjectPtr<USkeletalMeshComponent> Body[2];
@@ -101,11 +113,14 @@ class UNMATCHED_API AUmHeroShowcase : public AActor {
   UPROPERTY() TObjectPtr<UPointLightComponent> Fill[2];
   UPROPERTY() TObjectPtr<USceneCaptureComponent2D> Capture[2];
   UPROPERTY() TObjectPtr<UTextureRenderTarget2D> Target[2];
+  UPROPERTY() TObjectPtr<UMediaPlayer> VideoPlayer[2];
+  UPROPERTY() TObjectPtr<UMediaTexture> VideoTexture[2];
   UPROPERTY() TArray<TObjectPtr<UAnimSequenceBase>> Clips0;
   UPROPERTY() TArray<TObjectPtr<UAnimSequenceBase>> Clips1;
 
  private:
   void EnsureTargets();
+  void StopVideo(int32 Side);
   void Frame(int32 Side);
   void PlayClip(int32 Side, S08HeroesV2::EClip Clip);
   void TraceSide(int32 Side) const;
@@ -117,6 +132,9 @@ class UNMATCHED_API AUmHeroShowcase : public AActor {
   double ClipEndsAt[2] = {0.0, 0.0};
   double PushStartedAt[2] = {-100.0, -100.0};
   float LastArthurYaw[2] = {-1.0f, -1.0f};
+  bool bUsingVideo[2] = {false, false};
+  bool bVideoReady[2] = {false, false};
+  FString ActiveVideoRel[2];
   bool bActive = false;
   uint64 LastRequestFrame = 0;
 };

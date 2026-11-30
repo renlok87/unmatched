@@ -120,6 +120,7 @@ struct FHeroSpec {
   FString HitType;
   FString LegacyAudioMatch;  // alias for already shipped names such as "Harpies 2"
   FString ShowcaseMeshPath;  // optional static high-poly mesh for the selection screens
+  FString ShowcaseVideoPath;  // optional Content-relative MP4 (Movies/Showcases/<Key>.mp4) for selection screens
   FString GameplayAlias;     // optional exact server name for a figure with a distinct ArtView name
   FString OwnerHeroSlug;     // optional roster owner, used when a snapshot supplies heroSlug
   bool bIdleOnly = false;    // tabletop rigid casts keep the neutral Idle and use normal cue fallbacks

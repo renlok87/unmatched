@@ -35,9 +35,16 @@ bool FS08AudioBankTest::RunTest(const FString&) {
                           TEXT("CMB-HIT-BLADE"), TEXT("CMB-HIT-CLAW"), TEXT("CMB-HIT-ARROW"), TEXT("CMB-HIT-MAGIC"),
                           TEXT("CMB-BLOCK-SHIELD"), TEXT("DTH-ARTHUR"), TEXT("DTH-MEDUSA"), TEXT("FX-PETRIFY"),
                           TEXT("MUS-MENU-L1"), TEXT("MUS-MAP-MARMOREAL-L2"), TEXT("MUS-MAP-SARPEDON-L1"),
+                          TEXT("MUS-MAP-BASKERVILLEMANOR-L1"), TEXT("MUS-MAP-BASKERVILLEMANOR-L2"),
+                          TEXT("MUS-MAP-SHERWOODFOREST-L1"), TEXT("MUS-MAP-SHERWOODFOREST-L2"),
+                          TEXT("MUS-MAP-SOHO-L1"), TEXT("MUS-MAP-SOHO-L2"),
                           TEXT("STG-MATCH-START"), TEXT("STG-WIN-ARTHUR"), TEXT("STG-LOSE-MEDUSA"), TEXT("STG-ABORTED"),
                           TEXT("STG-SIDEKICK-DOWN-ARTHUR"), TEXT("STG-SIDEKICK-DOWN-ENEMY"),
-                          TEXT("AMB-MARMOREAL-BED"), TEXT("AMB-SARPEDON-FALLS"), TEXT("VO-ARTHUR-ATTACK"),
+                          TEXT("AMB-MARMOREAL-BED"), TEXT("AMB-SARPEDON-FALLS"),
+                          TEXT("AMB-BASKERVILLEMANOR-BED"), TEXT("AMB-BASKERVILLEMANOR-FIREPLACE"), TEXT("AMB-BASKERVILLEMANOR-HOUND"),
+                          TEXT("AMB-SHERWOODFOREST-BED"), TEXT("AMB-SHERWOODFOREST-BROOK"), TEXT("AMB-SHERWOODFOREST-BIRDS"),
+                          TEXT("AMB-SOHO-BED"), TEXT("AMB-SOHO-GASLAMP"), TEXT("AMB-SOHO-CARRIAGE"),
+                          TEXT("VO-ARTHUR-ATTACK"),
                           TEXT("VO-HARPY-ATTACK-H2")}) {
     const TArray<FString>* V = S08AudioBank::Find(Id);
     TestTrue(FString(Id) + TEXT(" in the bank"), V && V->Num() > 0);
@@ -363,12 +370,21 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08AudioAmbienceTest, "Unmatched.S08.Audio.Amb
 bool FS08AudioAmbienceTest::RunTest(const FString&) {
   TestEqual("marmoreal by profile", S08Ambience::MapKeyOf(TEXT("marmoreal-original")), FString(TEXT("MARMOREAL")));
   TestEqual("sarpedon by board id", S08Ambience::MapKeyOf(TEXT("c7fa64a26c29a0835f2383e63")), FString(TEXT("SARPEDON")));
+  TestEqual("baskerville by board id", S08Ambience::MapKeyOf(TEXT("c925f5c36344a7239262d4c44")), FString(TEXT("BASKERVILLEMANOR")));
+  TestEqual("sherwood by board id", S08Ambience::MapKeyOf(TEXT("c21e8cafc978d16d3f55accd4")), FString(TEXT("SHERWOODFOREST")));
+  TestEqual("soho by board id", S08Ambience::MapKeyOf(TEXT("cc92745cc858c94223a24c9be")), FString(TEXT("SOHO")));
   TestEqual("a synthetic board has none", S08Ambience::MapKeyOf(TEXT("cobble-5x6")), FString());
   const FS08AmbPlan Sarp = S08Ambience::PlanFor(TEXT("SARPEDON"));
   TestEqual("sarpedon beds", Sarp.Beds.Num(), 5);
   TestFalse("no cannon shots", Sarp.Spots.ContainsByPredicate([](const FS08AmbSpot& S) {
     return S.BankId.Contains(TEXT("CANNON"));
   }));
+  TestEqual("baskerville beds", S08Ambience::PlanFor(TEXT("BASKERVILLEMANOR")).Beds.Num(), 2);
+  TestEqual("baskerville spots", S08Ambience::PlanFor(TEXT("BASKERVILLEMANOR")).Spots.Num(), 3);
+  TestEqual("sherwood beds", S08Ambience::PlanFor(TEXT("SHERWOODFOREST")).Beds.Num(), 2);
+  TestEqual("sherwood spots", S08Ambience::PlanFor(TEXT("SHERWOODFOREST")).Spots.Num(), 3);
+  TestEqual("soho beds", S08Ambience::PlanFor(TEXT("SOHO")).Beds.Num(), 2);
+  TestEqual("soho spots", S08Ambience::PlanFor(TEXT("SOHO")).Spots.Num(), 3);
   TestEqual("empty plan", S08Ambience::PlanFor(TEXT("COBBLE")).Beds.Num(), 0);
   FS08AmbienceScheduler A(3);
   TArray<FString> Lines;

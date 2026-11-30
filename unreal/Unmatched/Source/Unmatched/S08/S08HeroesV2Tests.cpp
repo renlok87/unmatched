@@ -174,6 +174,11 @@ bool FS08HeroesV2RegistryTest::RunTest(const FString&) {
     if (!TestNotNull(Expected.Key + TEXT(" resolved from config"), Actual)) continue;
     TestEqual(Expected.Key + TEXT(" model path"), MeshPath(*Actual), MeshPath(Expected));
     TestEqual(Expected.Key + TEXT(" showcase path"), Actual->ShowcaseMeshPath, Expected.ShowcaseMeshPath);
+    TestEqual(Expected.Key + TEXT(" showcase video path"), Actual->ShowcaseVideoPath, Expected.ShowcaseVideoPath);
+    if (Expected.bHero) {
+      TestTrue(Expected.Key + TEXT(" has either showcaseMeshPath or showcaseVideoPath"),
+               !Expected.ShowcaseMeshPath.IsEmpty() || !Expected.ShowcaseVideoPath.IsEmpty());
+    }
     TestEqual(Expected.Key + TEXT(" contact frame"), Actual->LungeContactFrame, Expected.LungeContactFrame);
     TestEqual(Expected.Key + TEXT(" audio key"), S08AudioBank::CharacterKey(Expected.FighterName), Expected.AudioKey);
     TestEqual(Expected.Key + TEXT(" hit type"), S08AudioBank::HitType(Expected.AudioKey), Expected.HitType);
@@ -201,7 +206,13 @@ bool FS08HeroesV2RegistryTest::RunTest(const FString&) {
   TestEqual("new figure mesh key", MeshPath(Parsed[0]),
             FString(TEXT("/Game/PipelineCandidates/RegistryTest/H2LD/Meshes/SK_RegistryTest_H2LD")));
   TestEqual("new figure hit type", Parsed[0].HitType, FString(TEXT("MAGIC")));
-  TestTrue("legacy alias and showcase are optional", Parsed[0].LegacyAudioMatch.IsEmpty() && Parsed[0].ShowcaseMeshPath.IsEmpty());
+  TestTrue("legacy alias and showcase are optional",
+           Parsed[0].LegacyAudioMatch.IsEmpty() && Parsed[0].ShowcaseMeshPath.IsEmpty() && Parsed[0].ShowcaseVideoPath.IsEmpty());
+  const FString BadVideo = Row.Replace(TEXT("\"hitType\":\"MAGIC\""), TEXT("\"hitType\":\"MAGIC\",\"showcaseVideoPath\":\"../evil.mp4\""));
+  TArray<FHeroSpec> BadVideoParsed;
+  FString BadVideoErr;
+  TestFalse("traversal showcaseVideoPath refused", TryParseRegistry(Document(BadVideo), BadVideoParsed, BadVideoErr));
+  TestTrue("bad showcaseVideoPath names field", BadVideoErr.Contains(TEXT("showcaseVideoPath")));
   TestTrue("gameplay name and owner overrides are optional",
            Parsed[0].GameplayAlias.IsEmpty() && Parsed[0].OwnerHeroSlug.IsEmpty());
   TestFalse("original rows default to the full clip set", Parsed[0].bIdleOnly);

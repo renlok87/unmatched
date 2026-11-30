@@ -444,6 +444,13 @@ bool FUmScreensRoomSelectTest::RunTest(const FString& Parameters) {
   TestTrue(TEXT("Arthur regenerated high-poly"), UmShowcase::HiPolyPath(TEXT("KingArthur")).Contains(TEXT("/HP2/king-arthur-h2-tripo-4f059621")));
   TestTrue(TEXT("Medusa high-poly path"), UmShowcase::HiPolyPath(TEXT("Medusa")).Contains(TEXT("/HPLD/SM_Medusa_HP_Showcase")));
   TestTrue(TEXT("no high-poly for Merlin"), UmShowcase::HiPolyPath(TEXT("Merlin")).IsEmpty());
+  for (const TCHAR* VideoHero : {TEXT("Alice"), TEXT("Bigfoot"), TEXT("Angel"), TEXT("AncientLeshen"),
+                                 TEXT("Sinbad"), TEXT("SherlockHolmes"), TEXT("Yennenga"), TEXT("DrJekyll"), TEXT("MrHyde")}) {
+    const FString VPath = UmShowcase::VideoPath(VideoHero);
+    TestEqual(FString(VideoHero) + TEXT(" showcase video path"), VPath,
+              FString::Printf(TEXT("Movies/Showcases/%s.mp4"), VideoHero));
+  }
+  TestTrue(TEXT("Arthur has no video override"), UmShowcase::VideoPath(TEXT("KingArthur")).IsEmpty());
   TestTrue(TEXT("high-poly is the default look"), UmShowcase::HiPolyRequested());
   // ---- waiting: both niches empty, the roster strip = 2 heroes + «Случайный», hero step
   FUmRoomModel M = Base(true);
