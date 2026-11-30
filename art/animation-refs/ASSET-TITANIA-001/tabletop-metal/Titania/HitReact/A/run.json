@@ -2,20 +2,150 @@
   "id": "Titania-HitReact-A",
   "clip": "Titania-HitReact",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/gemini-landscape.png",
     "sha256": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
-    "profileCheck": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/side.png"
+    "endPath": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/gemini-landscape.png",
+    "endSHA256": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/side.png",
+    "profileCheckSHA256": "7d5ff5c6ebd7858ac7b4a0501de14da31a2f66dcd0c8d4665bae4e243c06af0d",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/gemini-landscape.json",
+      "sha256": "3934d2ba072f8d7a478b5a67d1ce69b9cac414d4bd1c024fa233c1895af625b6"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Четыре панели крыльев, веточка в правой руке, корона и платье. Крылья слегка собираются, лицо уходит от удара. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver winged fairy queen tabletop miniature in the identical supplied Start and End images. Keep her floral woodland crown, long flowing wavy hair, sculpted face, closed mouth, four symmetrical veined fairy wings behind her shoulders, layered leaf-petal gown anchored on the pedestal, right hand holding the single small cluster of sculpted blossoms, empty open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/a6f6a1fa-0240-4ab6-887d-951a1f69103f",
+  "runtimeBaseline": {
+    "fighterKey": "Titania",
+    "assetId": "ASSET-TITANIA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Titania/H2Anim/AM_Titania_HitReact.AM_Titania_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Titania/H2Anim/AM_Titania_HitReact.uasset",
+      "sha256": "f55579600ab338ba6eb5b35a4d5e4c8c9144fe5e4d6474edb30111e4953a2271"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261129-combat-motion-source/AM_Titania_HitReact.fbx",
+      "sha256": "c1e5fb42671671e0f507182b3f59d9f1278294f9ea30a2e9dfdf5efb81068364"
+    }
+  },
+  "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+  "resultReceipt": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/A/ref.mp4",
+    "sha256": "44e690cb3e981e5d2440ca42db2fce59f3eb388cb644d76280e8a6f108efa076"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/A/run.json",
+    "sha256": "e09da5479ce81ac52b1809eccc6150e9941deb38a539b6bdf96400264f4513e9"
+  },
+  "submittedAt": "2026-11-30T02:22:20Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "97f1ee60",
+  "mediaUrl": "https://flow.google.com/project/a6f6a1fa-0240-4ab6-887d-951a1f69103f/edit/c43c4149-8580-4efd-acc9-4ac6b5ae6eee",
+  "downloadRequestedAt": "2026-11-30T02:24:15Z",
+  "downloadedAt": "2026-11-30T02:24:15.513992+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/A/ref.mp4",
+    "sha256": "44e690cb3e981e5d2440ca42db2fce59f3eb388cb644d76280e8a6f108efa076",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "414626"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 20,
+        "seconds": 0.833
+      },
+      {
+        "frame": 34,
+        "seconds": 1.417
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 62,
+        "seconds": 2.583
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Fairy_miniature_flinching_on_ped…_97f1ee60.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -65.9,
+      "max_volume": -30.4
+    }
+  },
+  "verifiedAt": "2026-11-30T02:25:55.898Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "4151d017d45342cb846efa7a65ad93ff1a55b3958acb434538e2af1b05fb8947",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Четыре панели крыльев, веточка в правой руке, корона и платье. Крылья слегка собираются, лицо уходит от удара. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/a6f6a1fa-0240-4ab6-887d-951a1f69103f"
 }

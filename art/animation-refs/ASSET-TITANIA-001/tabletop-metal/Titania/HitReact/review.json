@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Titania-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "4151d017d45342cb846efa7a65ad93ff1a55b3958acb434538e2af1b05fb8947",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-30.4 dBFS) and Y (-0.1 dBFS) fail silent audio (> -60 dBFS). X provides a usable timing_cue_only recoil shape in f12-f44 with clean recovery/tail hold (tailF72_end_maxUpE 3.42) despite early onset (startHoldF0_16_maxUpS 17.57) and lo_S 10.89; Y fails on turntable yaw (ped_S 6.53, lo_S 18.15) and late peak/recovery (f69, tailF72_end_maxUpE 24.7)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-30.4 dBFS) and Y (-0.1 dBFS) fail silent audio (> -60 dBFS). X breaks early at f12 (startHoldF0_16_maxUpS 17.57) with oversized recoil (mad 20.48 at f24); Y performs a massive yaw/pedestal orbit (maxPedestalVsStart 6.53) peaking at f69 (mad 26.72, tailF72_end_maxUpE 24.70)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks start hold early at f12 (up_S 11.64; startHoldF0_16_maxUpS 17.57) into an oversized forward recoil crouch peaking early at f24 (maxUpperVsStart 20.48, maxLowerVsStart 10.89, maxPedestalVsStart 2.46), then recovers by f44-f48 (4.37-3.01) and holds through f93 (tailF72_end_maxUpE 3.42, tailF85_end_maxPedS 2.13, tailF85_end_maxLoS 2.91). Non-silent audio (-30.4 dBFS).",
+    "Y": "Holds f0-f16 (2.87), breaks at f20-f24 (4.87-11.81) into a severe ~90-degree turntable yaw/camera orbit across f36-f72 (maxPedestalVsStart 6.53, maxLowerVsStart 18.15) peaking very late at f69 (maxUpperVsStart 26.72, tailF72_end_maxUpE 24.70), recovering late at f80-f93 (3.95-3.45). Extremely loud audio (-0.1 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Titania_HitReact remains authority. Both variants fail silent audio (-30.4 / -0.1 dBFS); Y performs a massive turntable yaw/pedestal orbit (ped_S 6.53, lo_S 18.15) peaking at f69 (26.72). Primary noted X f12-f44 recoil shape as timing_cue_only, while adversarial rejected due to f12 early break (17.57), oversized f24 recoil crouch (mad 20.48), and 10.89 lower-body shift."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/A/ref.mp4",
+      "sha256": "44e690cb3e981e5d2440ca42db2fce59f3eb388cb644d76280e8a6f108efa076"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/B/ref.mp4",
+      "sha256": "8bc8bb311f454187521a52b0e7a7cae2681fa61f1647587d662a8df6372c4d10"
+    }
+  ],
+  "packet": {
+    "packetId": "4151d017d45342cb846efa7a65ad93ff1a55b3958acb434538e2af1b05fb8947",
+    "clipId": "Titania-HitReact",
+    "variantMapSha256": "f152490711f9a72b00d15359f4b254be6dc66edd1e44f498f189cc6ea8bda7ce",
+    "payloadSha256": {
+      "brief.md": "dd690013d99477bb490ed08cc133d00ae4e27803b109077992fc7ca932db9f10",
+      "end.png": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
+      "figure.png": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
+      "metrics.json": "411cecf3f77a57ea3b2490b4d10ca91eb3b1bcc9f50f4f8423af5fd148a44147",
+      "native-f2.png": "3ace1eac1069d6b5dd683c5f4f0ef41c58adf9fd411f7310735c6801b1cc1594",
+      "profile.png": "7d5ff5c6ebd7858ac7b4a0501de14da31a2f66dcd0c8d4665bae4e243c06af0d",
+      "X-dense.jpg": "eac5a76dd019bae6f10eb214e5699a4f6376b6cd3226e55738ff0c41597537fc",
+      "X-frames.jpg": "51368f4f461eb39d8109c06af4e887818eadfd69ec50e013dce09bedbad90e8b",
+      "X.mp4": "dad5e14feba7135505ae96fe9f7dd55ec8ed3e5ef4aa1f1b23b5427534087f43",
+      "Y-dense.jpg": "b1dd1cf8a275a9199937e72ab5c9ce7c3b9a9418bdc7ff6407bc2df584662597",
+      "Y-frames.jpg": "86a18e1c7fce5399ea0e6a479682bbc16909724345e315bcd5631718ef8ca01b",
+      "Y.mp4": "1a0da6b9bbc918e58fb3ba3254c1c90f14747b8c88a072769abc774e1c25af5a"
+    }
+  }
+}

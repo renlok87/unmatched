@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Titania-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "da6cf072bd7d92a67dec09b19094ca933735ea05e3483ea941faed1efe7a1a06",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-36.3 dBFS) and Y (-49.1 dBFS) fail silent audio (> -60 dBFS). Neither settles cleanly into end.png by f53 and holds through f95: both miss/overshoot End and keep moving/rebounding through f88-f93 (tailF72_end_maxUpE 12.87 / 17.16; f93 up_E 11.15 / 10.05)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-36.3 dBFS) and Y (-49.1 dBFS) fail silent audio (> -60 dBFS). Both also miss/overshoot end.png (tailF72_end_maxUpE 12.87 / 17.16) and rebound back toward Start at the tail (f93 up_E 11.15 / 10.05)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f20 cleanly (startHoldF0_16_maxUpS 2.74, f20 up_S 2.74), drifts slowly and misses end.png across f24-f80 (up_E 11.60-14.46, tailF72_end_maxUpE 12.87), briefly nears End at f88 (up_E 3.77), then rebounds back up at f92-f93 (f92 mad 15.62, up_E 10.20; f93 up_E 11.15, tailF85_end_maxLoS 3.21). Non-silent audio (-36.3 dBFS).",
+    "Y": "Breaks start hold early at f16 (up_S 4.80; startHoldF0_16_maxUpS 4.80), passes near End at f28-f32 (up_E 9.67-9.42), overshoots into a deep bow/slump across f44-f68 peaking at f60 (up_S 20.28, up_E 18.80, tailF72_end_maxUpE 17.16), briefly touches f88 (up_E 3.83), and rebounds back up at f92-f93 (f92 up_E 9.15, f93 up_E 10.05). Non-silent audio (-49.1 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Titania_DeathSettle remains authority. Both variants fail silent audio (-36.3 / -49.1 dBFS), miss/overshoot end.png across f44-f80 (tailF72_end_maxUpE 12.87 / 17.16), only touch near end.png at f88 (3.77 / 3.83), and rebound back up at f92-f93 (f93 up_E 11.15 / 10.05)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/A/ref.mp4",
+      "sha256": "7a3bb920d1d80b786d6fd12cac2d31bc1cb8e741f38002c3ccf5137342a269a5"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/B/ref.mp4",
+      "sha256": "2e6383f75807a779d86eb43c3b5ed74cd4575f3ef05994b4235b666bd5c39d81"
+    }
+  ],
+  "packet": {
+    "packetId": "da6cf072bd7d92a67dec09b19094ca933735ea05e3483ea941faed1efe7a1a06",
+    "clipId": "Titania-DeathSettle",
+    "variantMapSha256": "7e1c4d423c6291adc2b032cce73780e861191cca00ae8600c91cd1b8d8a2c2d6",
+    "payloadSha256": {
+      "brief.md": "69f602cadd926c9347099b8abbb196136fc664a15205f3d3da89d97b8037e445",
+      "end.png": "bf2679ed77caddb5f789f193e7c8c33b84135718b0efb06be3a17596f321bda1",
+      "figure.png": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
+      "metrics.json": "dc7b7a8f3e63b4ae2e8d62392d9011cfd818cfa61e9a43a1ee8731a068a60be9",
+      "profile.png": "7d5ff5c6ebd7858ac7b4a0501de14da31a2f66dcd0c8d4665bae4e243c06af0d",
+      "X-dense.jpg": "3734a9c0d3b974062eaa496a8942562e5701eef25b9ee171eaffda98ff34ee84",
+      "X-frames.jpg": "12dd0eef062e61a3dba994ab1698a7968e1f17ef93d6610684c84a875db10de6",
+      "X.mp4": "4d278b63e7d2492cd63773526184605fce6ca87923229a1ea8e934752d162cb1",
+      "Y-dense.jpg": "1a3416199e1db6b89a8ef5c03e1cba6cb68cc632e5521bf15a9e81ea5e6e5ba8",
+      "Y-frames.jpg": "a03de74850f1cab01bf226013fc09ffeb89702fef88e5aecd8a6b89c792863b8",
+      "Y.mp4": "6fc9f99ee7b599a2f5c700f36fee60546e37bf5f2ceae02301e1fb1df6e35847"
+    }
+  }
+}

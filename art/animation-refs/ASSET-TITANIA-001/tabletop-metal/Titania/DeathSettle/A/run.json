@@ -2,20 +2,151 @@
   "id": "Titania-DeathSettle-A",
   "clip": "Titania-DeathSettle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/gemini-landscape.png",
     "sha256": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
-    "profileCheck": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/side.png"
+    "endPath": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/titania-death-f21.png",
+    "endSHA256": "bf2679ed77caddb5f789f193e7c8c33b84135718b0efb06be3a17596f321bda1",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "titania-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/side.png",
+    "profileCheckSHA256": "7d5ff5c6ebd7858ac7b4a0501de14da31a2f66dcd0c8d4665bae4e243c06af0d",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/gemini-landscape.json",
+      "sha256": "3934d2ba072f8d7a478b5a67d1ce69b9cac414d4bd1c024fa233c1895af625b6"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Четыре панели крыльев, веточка в правой руке, корона и платье. Приседает, крылья опускаются синхронно с корпусом. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver winged fairy queen tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her floral woodland crown, long flowing wavy hair, sculpted face, closed mouth, four symmetrical veined fairy wings behind her shoulders, layered leaf-petal gown anchored on the pedestal, right hand holding the single small cluster of sculpted blossoms, empty open left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/4bf0df44-a107-4e00-b8aa-93448759d245",
+  "runtimeBaseline": {
+    "fighterKey": "Titania",
+    "assetId": "ASSET-TITANIA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Titania/H2Anim/AM_Titania_DeathSettle.AM_Titania_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Titania/H2Anim/AM_Titania_DeathSettle.uasset",
+      "sha256": "f79ced120b619b53ca2dbbd7929504856258dba49167504fb0ab6fbf719e3fee"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261129-combat-motion-source/AM_Titania_DeathSettle.fbx",
+      "sha256": "2335207b029bd7ae250731ed5c020841315e25c3379be1ba5933f16d6ae2ea1d"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+  "resultReceipt": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/A/ref.mp4",
+    "sha256": "7a3bb920d1d80b786d6fd12cac2d31bc1cb8e741f38002c3ccf5137342a269a5"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/A/run.json",
+    "sha256": "644645f13a7eda5be5657a52f4ae7e6bf8f3ef13b4951e450bc96ee9eba09d80"
+  },
+  "submittedAt": "2026-11-30T02:27:49Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "020c89e6",
+  "mediaUrl": "https://flow.google.com/project/4bf0df44-a107-4e00-b8aa-93448759d245/edit/3e2bb653-415e-4cac-b33c-be2864e1136b",
+  "downloadRequestedAt": "2026-11-30T02:30:34Z",
+  "downloadedAt": "2026-11-30T02:30:34.662571+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/A/ref.mp4",
+    "sha256": "7a3bb920d1d80b786d6fd12cac2d31bc1cb8e741f38002c3ccf5137342a269a5",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "435386"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 66,
+        "seconds": 2.75
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Fairy_miniature_bowing_head_020c89e6.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -62.8,
+      "max_volume": -49.1
+    }
+  },
+  "verifiedAt": "2026-11-30T02:32:14.701Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "da6cf072bd7d92a67dec09b19094ca933735ea05e3483ea941faed1efe7a1a06",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Четыре панели крыльев, веточка в правой руке, корона и платье. Приседает, крылья опускаются синхронно с корпусом. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/4bf0df44-a107-4e00-b8aa-93448759d245"
 }
