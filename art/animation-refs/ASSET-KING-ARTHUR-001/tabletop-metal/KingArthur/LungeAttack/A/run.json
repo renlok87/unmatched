@@ -3,31 +3,52 @@
   "clip": "KingArthur-LungeAttack",
   "variant": "A",
   "status": "verified",
-  "provider": "Google Gemini",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T19:10:18+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/gemini-landscape.png",
     "sha256": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
-    "profileCheck": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/side.png"
+    "endPath": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/gemini-landscape.png",
+    "endSHA256": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/side.png",
+    "profileCheckSHA256": "03c4b8fd5bf7bbb8865834c2730a43a97a1aeeb835a04e3d095b025d2ecef1da",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/gemini-landscape.json",
+      "sha256": "e328b388bdca14f30e9dba1de2a8379b2197f65d7dce87b41722dcc42873245b"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Меч в правой руке, меч и плащ читаются отдельно. Короткий королевский рубящий акцент сверху вправо и возврат. Begin in the original pose and show one continuous action. The uploaded figure is an original tabletop sculpture of the legendary fictional King Arthur. Preserve its crown, armour and cloak. Keep the same rigid sword in Arthur’s right hand, on the viewer’s left in the initial frame. Do not mirror the figure or switch hands. From the original pose, show one compact downward sword arc toward Arthur’s right with visible wrist control. Keep a support foot on the pedestal and return to the original stance.",
-  "submittedAt": "2026-11-28T01:02:25+05:00",
-  "conversationUrl": "https://gemini.google.com/u/1/app/5c60f76702953927?pli=1&pageId=none",
-  "downloadedAt": "2026-11-28T01:04:18+05:00",
+  "prompt": "Four seconds of the exact silver crowned medieval knight tabletop miniature in the identical supplied Start and End images. Keep his ornate medieval crown, wavy hair and short beard, closed mouth, engraved plate armor with sculpted shoulder pauldrons, flowing armored cape and long front tabard, single straight medieval broadsword held upright in his right hand, empty open left hand at his side, armored boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+  "submittedAt": "2026-11-30T04:46:40.018Z",
+  "conversationUrl": "https://flow.google.com/project/3ccdafdf-733f-4e97-adec-d7c93eab5aa5",
+  "downloadedAt": "2026-11-30T04:48:38.419442+00:00",
   "output": {
     "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/A/ref.mp4",
-    "sha256": "f6cb8b754a39d7352d6f88541f0a00a0451273c6c5614da0aae25c42617e008f",
+    "sha256": "50df1b87467c4217ba62427c8f8e0c834865b86e7ddde531eb0763b96a375773",
     "format": {
       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
-      "duration": "10.026667",
-      "size": "2443600"
+      "duration": "3.920000",
+      "size": "377889"
     },
     "streams": [
       {
@@ -36,13 +57,15 @@
         "width": 1280,
         "height": 720,
         "avg_frame_rate": "24/1",
-        "nb_frames": "240"
+        "nb_frames": "94",
+        "nb_read_frames": "94"
       },
       {
         "codec_name": "aac",
         "codec_type": "audio",
         "avg_frame_rate": "0/0",
-        "nb_frames": "470"
+        "nb_frames": "186",
+        "nb_read_frames": "184"
       }
     ],
     "decode": "pass",
@@ -53,19 +76,77 @@
         "seconds": 0.0
       },
       {
-        "frame": 72,
-        "seconds": 3.0
+        "frame": 20,
+        "seconds": 0.833
       },
       {
-        "frame": 143,
-        "seconds": 5.958
+        "frame": 30,
+        "seconds": 1.25
       },
       {
-        "frame": 239,
-        "seconds": 9.958
+        "frame": 42,
+        "seconds": 1.75
+      },
+      {
+        "frame": 60,
+        "seconds": 2.5
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
       }
-    ]
+    ],
+    "downloadedFilename": "Medieval_knight_striking_with_sword_772b5910.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -59.3,
+      "max_volume": -26.1
+    }
   },
-  "verifiedAt": "2026-11-28T01:04:23+05:00",
-  "visualCheck": "Четыре кадра (0.000, 3.000, 5.958 и 9.958 с): на третьей секунде клинок опущен диагонально вправо для Артура, к 5.958 с меч снова вертикален. Правая рука удерживает прежний меч, плащ читается отдельно и раскрывается при движении, видимая опора и подставка сохраняются. Финальная стойка близка к стартовой с небольшим смещением меча. Камера визуально стабильна. AAC практически бесшумный: средний уровень −91.0 dB, пик −84.3 dB. Оригинальный файл сохранён."
+  "verifiedAt": "2026-11-30T04:50:25.543Z",
+  "visualCheck": "Четыре кадра (0.000, 3.000, 5.958 и 9.958 с): на третьей секунде клинок опущен диагонально вправо для Артура, к 5.958 с меч снова вертикален. Правая рука удерживает прежний меч, плащ читается отдельно и раскрывается при движении, видимая опора и подставка сохраняются. Финальная стойка близка к стартовой с небольшим смещением меча. Камера визуально стабильна. AAC практически бесшумный: средний уровень −91.0 dB, пик −84.3 dB. Оригинальный файл сохранён.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/3ccdafdf-733f-4e97-adec-d7c93eab5aa5",
+  "runtimeBaseline": {
+    "fighterKey": "KingArthur",
+    "assetId": "ASSET-KING-ARTHUR-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/KingArthur/H2Anim/AM_KingArthur_LungeAttack.AM_KingArthur_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/KingArthur/H2Anim/AM_KingArthur_LungeAttack.uasset",
+      "sha256": "2e656bb67f318e7cb0806cf5766b1d4258d48f6bbf63ddc2b1fc95012dfa0bc6"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20261129-combat-motion-source/AM_KingArthur_LungeAttack.fbx",
+      "sha256": "eef934baf0d4a675cc52c703b15c81b1b2ae7bc9b828b101091f9b840823c417"
+    }
+  },
+  "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+  "resultReceipt": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/A/ref.mp4",
+    "sha256": "50df1b87467c4217ba62427c8f8e0c834865b86e7ddde531eb0763b96a375773"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/A/run.json",
+    "sha256": "1da23ea8e9599a288c820ecae4b4f067bf420637314fd6f0db48658829d85771"
+  },
+  "inputVerified": true,
+  "downloadedFileSuffix": "772b5910",
+  "mediaUrl": "https://flow.google.com/project/3ccdafdf-733f-4e97-adec-d7c93eab5aa5/edit/0b14db02-3eff-4fa4-9774-64bea5824399",
+  "downloadRequestedAt": "2026-11-30T04:48:39.464Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "A",
+    "packetId": "6050049c591b2866c8822d8162bfbca5a5717a29b593002e462d85cba3bcdcee",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Меч в правой руке, меч и плащ читаются отдельно. Короткий королевский рубящий акцент сверху вправо и возврат. Begin in the original pose and show one continuous action. The uploaded figure is an original tabletop sculpture of the legendary fictional King Arthur. Preserve its crown, armour and cloak. Keep the same rigid sword in Arthur’s right hand, on the viewer’s left in the initial frame. Do not mirror the figure or switch hands. From the original pose, show one compact downward sword arc toward Arthur’s right with visible wrist control. Keep a support foot on the pedestal and return to the original stance.",
+  "client": "Google Flow in Chrome"
 }

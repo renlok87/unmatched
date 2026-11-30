@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "KingArthur-LungeAttack",
+  "projectTitle": "Unmatched — KingArthur LungeAttack A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/gemini-landscape.png",
+    "sha256": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
+    "endPath": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/gemini-landscape.png",
+    "endSHA256": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/side.png",
+    "profileCheckSHA256": "03c4b8fd5bf7bbb8865834c2730a43a97a1aeeb835a04e3d095b025d2ecef1da",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/gemini-landscape.json",
+      "sha256": "e328b388bdca14f30e9dba1de2a8379b2197f65d7dce87b41722dcc42873245b"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "KingArthur",
+    "assetId": "ASSET-KING-ARTHUR-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/KingArthur/H2Anim/AM_KingArthur_LungeAttack.AM_KingArthur_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/KingArthur/H2Anim/AM_KingArthur_LungeAttack.uasset",
+      "sha256": "2e656bb67f318e7cb0806cf5766b1d4258d48f6bbf63ddc2b1fc95012dfa0bc6"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20261129-combat-motion-source/AM_KingArthur_LungeAttack.fbx",
+      "sha256": "eef934baf0d4a675cc52c703b15c81b1b2ae7bc9b828b101091f9b840823c417"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.45,
+    "exactEndFrom": 1.9,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/review.json",
+  "variants": [
+    {
+      "id": "KingArthur-LungeAttack-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+      "prompt": "Four seconds of the exact silver crowned medieval knight tabletop miniature in the identical supplied Start and End images. Keep his ornate medieval crown, wavy hair and short beard, closed mouth, engraved plate armor with sculpted shoulder pauldrons, flowing armored cape and long front tabard, single straight medieval broadsword held upright in his right hand, empty open left hand at his side, armored boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+      "resultReceipt": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/A/run.json",
+        "sha256": "1da23ea8e9599a288c820ecae4b4f067bf420637314fd6f0db48658829d85771"
+      }
+    },
+    {
+      "id": "KingArthur-LungeAttack-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+      "prompt": "Four seconds of the exact silver crowned medieval knight tabletop miniature in the identical supplied Start and End images. Keep his ornate medieval crown, wavy hair and short beard, closed mouth, engraved plate armor with sculpted shoulder pauldrons, flowing armored cape and long front tabard, single straight medieval broadsword held upright in his right hand, empty open left hand at his side, armored boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/B/run.json",
+        "sha256": "af02021283985aab2435f16a14c4a07f8c8f6fc58598756355b49d7264ee99c8"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 7,
+    "fps": 24,
+    "timeSeconds": 0.2916666666666667,
+    "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/king-arthur-lunge-f7.png",
+    "sha256": "de43c4047af0984350c7d9745612e6f796a72980a88928d4468b33f6942cfb75",
+    "proof": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/flow-native-lunge.json",
+    "proofSHA256": "637861ea5151d837c9242f17190a1d3947660b6b4136470a377ca09cb637560b",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

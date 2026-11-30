@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "KingArthur-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "6050049c591b2866c8822d8162bfbca5a5717a29b593002e462d85cba3bcdcee",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-35.1 dBFS) and Y (-26.1 dBFS) fail silent audio (> -60 dBFS). X is completely static (maxUpperVsStart 2.94); Y provides a clean timing_cue_only sword thrust in f12-f44 with stable tail hold (f48-f93 <= 2.93), though early (f12, peak f26) with lo_S 13.78."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake for both: non-silent audio (-35.1 / -26.1 dBFS), completely frozen X (max mad 2.94), and early start-hold break (f12 up_S 7.55) plus large lower-body shift (maxLowerVsStart 13.78) in Y despite clean f44-f93 tail recovery."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max_volume -35.1 dBFS, mean -51.7 dBFS). Completely static/frozen statue across the entire clip with zero sword strike (up_S stays 2.17-2.94 across f0-f93, maxUpperVsStart 2.94 at f92, maxLowerVsStart 2.32, maxPedestalVsStart 2.01, step_up <= 0.44).",
+    "Y": "Non-silent audio (max_volume -26.1 dBFS, mean -59.3 dBFS). Holds f0-f8 (2.37-2.42), breaks start hold very early at f12 (up_S 7.55, startHoldF0_16_maxUpS 11.52) into a forward sword thrust/slash across f16-f32 with wide lower-body/cape swing peaking at f26 (mad 18.05, maxLowerVsStart 13.78, maxPedestalVsStart 2.69), then recovers cleanly to end.png across f44-f93 (up_E 2.47-2.93, tailF72_end_maxUpE 2.93, tailF85_end_maxPedS 2.06, tailF85_end_maxLoS 2.40)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_KingArthur_LungeAttack remains authority. Both variants fail silent audio (-35.1 / -26.1 dBFS) and X is completely static (max mad 2.94). Both reviewers agree Y is the preferred concept for its crisp sword strike and clean f44-f93 tail recovery (tailF72_end_maxUpE 2.93); primary proposed Y f12-f44 as timing_cue_only, while adversarial rejected transfer due to the very early f12 start-hold break (7.55) and large lower-body/cape displacement (maxLowerVsStart 13.78)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/A/ref.mp4",
+      "sha256": "50df1b87467c4217ba62427c8f8e0c834865b86e7ddde531eb0763b96a375773"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/B/ref.mp4",
+      "sha256": "263409ccf4e048faa91458eb91a08a2431d2dcc066ada1337e0a5390a3c6fd42"
+    }
+  ],
+  "packet": {
+    "packetId": "6050049c591b2866c8822d8162bfbca5a5717a29b593002e462d85cba3bcdcee",
+    "clipId": "KingArthur-LungeAttack",
+    "variantMapSha256": "2454f4ae1b3de7ed0c404f20edd3a2e4c89cb9ec9eb78e29e7df30b5835dcc15",
+    "payloadSha256": {
+      "brief.md": "d1a4131036a0f7de81fdd25cc9721e8022350e643ae3c5b7ea94ed7973ec8851",
+      "end.png": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
+      "figure.png": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
+      "metrics.json": "149bca8791bd1734fc5df21d07fd0f32101f26264ec68fbe39e783d777892e8d",
+      "native-f7.png": "de43c4047af0984350c7d9745612e6f796a72980a88928d4468b33f6942cfb75",
+      "profile.png": "03c4b8fd5bf7bbb8865834c2730a43a97a1aeeb835a04e3d095b025d2ecef1da",
+      "X-dense.jpg": "ad29ef0807b08cb72b2f399cee9a0849d189010fae978954b67590ba075e70de",
+      "X-frames.jpg": "bc9783929b6d6ab2b1be6eba9ca715d79bfd7b60f8a84d3e5105926ade82e040",
+      "X.mp4": "835da5ce9cda84a0f7bf2390a84e3acf7fddfe7e88d85e20253f9cf309dcfa14",
+      "Y-dense.jpg": "2eb7915d872ca409b14aa10f55c8bd76554b2b2ec94bb657ce1df792764ebfd1",
+      "Y-frames.jpg": "137d23c66cbb4354b0368e762fc16d8c54b2bcf3ba4bac9a1939ed55f9cc9b3d",
+      "Y.mp4": "a7f901e302f9c057a6da596b09f7ab7e7238331b3e30830f6af6dd84cb259af4"
+    }
+  }
+}
