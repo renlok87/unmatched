@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Oberon-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "6e8bc13e7974ca2ed793026c1b7ae7bf8947280e4c099b04cf9b24eb5f65a6b1",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-38.8 dBFS) and Y (-43.7 dBFS) fail silent audio (> -60 dBFS). X provides a subtle timing_cue_only idle accent in f32-f88 (mad 6.41) with planted lower body (lo_S <= 2.22), though 30 frames late with minor f93 drift (3.73); Y breaks at f4 (startHoldF0_16_maxUpS 7.12) with lo_S 7.0 and late recovery (tailF72_end_maxUpE 8.17)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-38.8 dBFS) and Y (-43.7 dBFS) fail silent audio (> -60 dBFS). X peaks 30 frames late at f64 (6.41) and drifts at the tail (f93 up_E 3.73, lo_S 3.07); Y breaks at f4 into a turntable yaw (maxLowerVsStart 7.00) with late peak/tail (tailF72_end_maxUpE 8.17)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f28 cleanly (startHoldF0_16_maxUpS 2.35, f28 up_S 2.30), breaks late at f32-f40 and performs a subtle calm head/torso accent peaking ~30 frames late at f64 (maxUpperVsStart 6.41, maxBgVsStart 3.11, maxPedestalVsStart 2.01), returning near Start at f84-f88 (3.26-3.14) before drifting at f92-f93 (f93 up_E 3.73, lo_S 3.07, tailF72_end_maxUpE 5.59). Non-silent audio (-38.8 dBFS).",
+    "Y": "Breaks start hold immediately at f4 (up_S 4.45, lo_S 3.59; startHoldF0_16_maxUpS 7.12) into a slow turntable yaw peaking late at f48 (maxUpperVsStart 9.58, maxLowerVsStart 7.00, maxPedestalVsStart 2.18) and fails tail return (tailF72_end_maxUpE 8.17, f88 3.27 -> f93 up_E 3.48). Non-silent audio (-43.7 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Oberon_Idle remains authority. Both variants fail silent audio (-38.8 / -43.7 dBFS); Y breaks immediately at f4 into a turntable yaw (lo_S 7.00, tailF72_end_maxUpE 8.17). Primary noted X f32-f88 subtle idle accent as timing_cue_only, while adversarial rejected due to 30-frame late f64 peak (mad 6.41) and unheld f93 tail drift (up_E 3.73, lo_S 3.07)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/Idle/A/ref.mp4",
+      "sha256": "29580613bc0322eafb10d21d4756215eba6691276317fbb1022847f8897bb2b5"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/Idle/B/ref.mp4",
+      "sha256": "091625f250b290fc26ae90eb1c9ca797efd4d27dc259eb38f34bd97487cdfcec"
+    }
+  ],
+  "packet": {
+    "packetId": "6e8bc13e7974ca2ed793026c1b7ae7bf8947280e4c099b04cf9b24eb5f65a6b1",
+    "clipId": "Oberon-Idle",
+    "variantMapSha256": "4eb130e8c28b24007b6468b823b9876874b5537ac6a8828f73507da29dbcebca",
+    "payloadSha256": {
+      "brief.md": "035a83e762fd3cb232fea1060f825744a53ac9c9e656e86b9c60c984ff7492dc",
+      "end.png": "b300fca3bbe2eacf7c43cb7f42e2f4b0133bc7ba79e14670db56142da54dff60",
+      "figure.png": "b300fca3bbe2eacf7c43cb7f42e2f4b0133bc7ba79e14670db56142da54dff60",
+      "metrics.json": "fbabe77194ed08b27ae042a049892fa0acb397cc06795bed255aaf60e7cfa2ab",
+      "native-f15.png": "a09928b9a5fe0da0319acd913628e589f823c59abd1ac99f6f601d8170e5a511",
+      "profile.png": "750773cacc939ef45922d2bf76ca1c2c44db63748d91048827328e3370a6a263",
+      "X-dense.jpg": "5a6b1a592a6535ab5464ba335a00b0b3d29ec539de8d3f00035180c0649eb373",
+      "X-frames.jpg": "bc667b7286d48969b02a94ba22904382be3d3442c980d8596c0edcbeac7bffbf",
+      "X.mp4": "fc9129e23cc2506171bc4253163cd2a007cd21810da807730b6fbaefe233677d",
+      "Y-dense.jpg": "2d0692d1fd26043ecd44539410a067242f9f862346f068871e7af2a6790812e0",
+      "Y-frames.jpg": "e3a0ae816fb31869cb67cc96e279b42c95c7d6f864a10e085027cca5372f3aec",
+      "Y.mp4": "b9c36f842970170570749b2468fe9bc11935e1cfe44c44e4ee71dcca6e214934"
+    }
+  }
+}

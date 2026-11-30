@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Oberon-Idle",
+  "projectTitle": "Unmatched — Oberon Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/input/gemini-landscape.png",
+    "sha256": "b300fca3bbe2eacf7c43cb7f42e2f4b0133bc7ba79e14670db56142da54dff60",
+    "endPath": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/input/gemini-landscape.png",
+    "endSHA256": "b300fca3bbe2eacf7c43cb7f42e2f4b0133bc7ba79e14670db56142da54dff60",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/input/side.png",
+    "profileCheckSHA256": "750773cacc939ef45922d2bf76ca1c2c44db63748d91048827328e3370a6a263",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/input/gemini-landscape.json",
+      "sha256": "9d2d17b6d99a1d172bfc15f99c9256362f47af91c5277be59482523c0841ff7d"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Oberon",
+    "assetId": "ASSET-OBERON-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Oberon/H2Anim/AM_Oberon_Idle.AM_Oberon_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Oberon/H2Anim/AM_Oberon_Idle.uasset",
+      "sha256": "66586e570ab25c46731732737bf037022082a45c38e3d8859d147d282a6622ee"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-OBERON-001/20261129-combat-motion-source/AM_Oberon_Idle.fbx",
+      "sha256": "9709475936a61ef90e69e4f5ff4c5132ed05d08a8f5a2ede55636f9217fa378f"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/Idle/review.json",
+  "variants": [
+    {
+      "id": "Oberon-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver fairy king tabletop miniature in the identical supplied Start and End images. Keep his twig-horned circlet crown, pointed ears, long flowing hair, sculpted face, closed mouth, ornate vine-trimmed long coat over waistcoat, fitted trousers and heeled boots planted on their marks, single twisted wooden scepter held downward in his right hand touching the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/Idle/A/run.json",
+        "sha256": "4229f257cbd0c8d58aaf2d176c0c308532d52c35f3813db31cf5864939013852"
+      }
+    },
+    {
+      "id": "Oberon-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver fairy king tabletop miniature in the identical supplied Start and End images. Keep his twig-horned circlet crown, pointed ears, long flowing hair, sculpted face, closed mouth, ornate vine-trimmed long coat over waistcoat, fitted trousers and heeled boots planted on their marks, single twisted wooden scepter held downward in his right hand touching the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/Idle/B/run.json",
+        "sha256": "e25d2b02cd0c7408de2c226114889d5c3d1c9a654ff06f6de7616020439be384"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/input/oberon-idle-f15.png",
+    "sha256": "a09928b9a5fe0da0319acd913628e589f823c59abd1ac99f6f601d8170e5a511",
+    "proof": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/input/flow-native-idle.json",
+    "proofSHA256": "b38a388ecd37e33897e2d501829040286225541ea0aee703da9e4d3536a4c878",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Oberon-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "8e7a6a037c01b4a54477039b4509bc1434ca99c0c3d64f9f82db75efb7331d4c",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-27.1 dBFS) and Y (-34.5 dBFS) fail silent audio (> -60 dBFS). X breaks early at f8 (startHoldF0_16_maxUpS 11.4), stalls in a shifted plateau f44-f60 (6.55), and rebounds at f93 (6.66, lo_S 5.26); Y hallucinates fairy wings (f16-f44), breaks at f12-f16 (7.58), shifts pedestal (3.32), and breaks out at f93 (6.11)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-27.1 dBFS) and Y (-34.5 dBFS) fail silent audio (> -60 dBFS), both break start hold early (f8 / f12-f16) and break out at the tail (f93 up_E 6.66 / 6.11), and Y hallucinates extra fairy wings (f16-f44)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks start hold very early at f8 (up_S 8.13; startHoldF0_16_maxUpS 11.40) into an exaggerated two-beat crouch and left-arm wave peaking at f28 (maxUpperVsStart 13.46, maxLowerVsStart 5.56), lingers in a shifted plateau across f44-f60 (up_S 6.54-6.59, lo_S 5.00-5.03), and breaks out at the tail (f88 3.29 -> f93 up_E 6.66, lo_S 5.26, tailF72_end_maxUpE 6.66). Non-silent audio (-27.1 dBFS).",
+    "Y": "Breaks start hold early at f12-f16 (3.62-7.58; startHoldF0_16_maxUpS 7.58) and hallucinates extra fairy wings sprouting from his back across f16-f44 (total silhouette mutation; f22 mad 14.89, maxPedestalVsStart 3.32 at f24), recovers f48-f88 (2.56-3.11), and breaks out at the tail (f92-f93 up_E 5.42-6.11, tailF85_end_maxLoS 4.83, tailF72_end_maxUpE 6.11). Non-silent audio (-34.5 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Oberon_HitReact remains authority. Both variants fail silent audio (-27.1 / -34.5 dBFS), break start hold early (f8 / f12-f16), and break out in the tail (f93 up_E 6.66 / 6.11); X stalls in a shifted plateau f44-f60 (6.59), while Y hallucinates extra fairy wings across f16-f44 with pedestal shift (3.32)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/HitReact/A/ref.mp4",
+      "sha256": "412661f6d1f2bc90dbafeb487b2ff8c83ce7d9acf74ace2ab2b6be0d5a97f16e"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/HitReact/B/ref.mp4",
+      "sha256": "77dca8590a228a110e8afb092a314379efad4a65a180dd76afe598703a593bc0"
+    }
+  ],
+  "packet": {
+    "packetId": "8e7a6a037c01b4a54477039b4509bc1434ca99c0c3d64f9f82db75efb7331d4c",
+    "clipId": "Oberon-HitReact",
+    "variantMapSha256": "cb47f9411da573e3d7fc93c794b5931a81a531a99799e59208b11dd616d6447c",
+    "payloadSha256": {
+      "brief.md": "7334782402e1e8626c78537d91e4327676eeb6dc35610494fa28f99086026914",
+      "end.png": "b300fca3bbe2eacf7c43cb7f42e2f4b0133bc7ba79e14670db56142da54dff60",
+      "figure.png": "b300fca3bbe2eacf7c43cb7f42e2f4b0133bc7ba79e14670db56142da54dff60",
+      "metrics.json": "982b01965641b41b7594e0df43704ee7874c644eba0848118edfd0ea11114c60",
+      "native-f2.png": "bdf6166672c55b1781e241f62808bd462a4875786bf636e8f3a7b0e491ff1179",
+      "profile.png": "750773cacc939ef45922d2bf76ca1c2c44db63748d91048827328e3370a6a263",
+      "X-dense.jpg": "a5f28e5c93ae31b69befe805537613e891ece442cd0d6cb1f69b3d5d8c00deb8",
+      "X-frames.jpg": "b9a8d6c675fe3f9d6aa28d812033c1c7a1ee368579e27f3b3fae28d8eae3f54a",
+      "X.mp4": "a9fe622a730128912cc34d72dbc054e8980b86d1456fdd0b6426296a2e11a327",
+      "Y-dense.jpg": "5918116cf37bf76720a36202e5646dafb8c10b81d3faaf31e4044ba789956a63",
+      "Y-frames.jpg": "76dada83710a25d0de545e0b21da91ef10a365f68e22d934f475122eeca3ca06",
+      "Y.mp4": "245e9e49793a35f1cd184a922a5f28f1c74a083a63faa5d3ee92d1f6aed58b2f"
+    }
+  }
+}

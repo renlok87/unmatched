@@ -2,20 +2,151 @@
   "id": "Oberon-DeathSettle-B",
   "clip": "Oberon-DeathSettle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/input/gemini-landscape.png",
     "sha256": "b300fca3bbe2eacf7c43cb7f42e2f4b0133bc7ba79e14670db56142da54dff60",
-    "profileCheck": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/input/side.png"
+    "endPath": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/input/oberon-death-f21.png",
+    "endSHA256": "ddd653ea3d593aebd56f1d6abc302c67a7925856f1d7e1564c24ce41a4c813a4",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "oberon-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/input/side.png",
+    "profileCheckSHA256": "750773cacc939ef45922d2bf76ca1c2c44db63748d91048827328e3370a6a263",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/input/gemini-landscape.json",
+      "sha256": "9d2d17b6d99a1d172bfc15f99c9256362f47af91c5277be59482523c0841ff7d"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Единый посох справа, ветвистая корона и опора обеих стоп. Опускает одно колено и отводит древко к внешней стороне. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver fairy king tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his twig-horned circlet crown, pointed ears, long flowing hair, sculpted face, closed mouth, ornate vine-trimmed long coat over waistcoat, fitted trousers and heeled boots planted on their marks, single twisted wooden scepter held downward in his right hand touching the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/dd759287-5e36-401a-be7e-9513b0606792",
+  "runtimeBaseline": {
+    "fighterKey": "Oberon",
+    "assetId": "ASSET-OBERON-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Oberon/H2Anim/AM_Oberon_DeathSettle.AM_Oberon_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Oberon/H2Anim/AM_Oberon_DeathSettle.uasset",
+      "sha256": "dbe09f674b5237067d4e4e5b045227cf31617297d86f1231604502f58e04951e"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-OBERON-001/20261129-combat-motion-source/AM_Oberon_DeathSettle.fbx",
+      "sha256": "63460a65135ca021afc783636f3ccf9e42521f7d130f693ca6fdc01879924136"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+  "resultReceipt": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/DeathSettle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/DeathSettle/B/ref.mp4",
+    "sha256": "1229df8aeb72d317b2f36ca09b94d78d0ba29b4d67b69c5241793ece7fd45348"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/DeathSettle/B/run.json",
+    "sha256": "8c1254d25dde138e060f2169cddf65ba819b81e24493f36dcdbf12b500d79972"
+  },
+  "submittedAt": "2026-11-30T02:49:36Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "df9f40bc",
+  "mediaUrl": "https://flow.google.com/project/dd759287-5e36-401a-be7e-9513b0606792/edit/1712e943-00b0-4288-89f7-47cf26014344",
+  "downloadRequestedAt": "2026-11-30T02:51:14Z",
+  "downloadedAt": "2026-11-30T02:51:14.134993+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/DeathSettle/B/ref.mp4",
+    "sha256": "1229df8aeb72d317b2f36ca09b94d78d0ba29b4d67b69c5241793ece7fd45348",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "375342"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/DeathSettle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 66,
+        "seconds": 2.75
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Fairy_king_tabletop_miniature_mo…_df9f40bc.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -61.9,
+      "max_volume": -49.6
+    }
+  },
+  "verifiedAt": "2026-11-30T02:52:55.252Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "788b13be3f1bacd82275bbbf3c08e165d5672fbea5ac3d62fe1e462585480c0b",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Единый посох справа, ветвистая корона и опора обеих стоп. Опускает одно колено и отводит древко к внешней стороне. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/dd759287-5e36-401a-be7e-9513b0606792"
 }

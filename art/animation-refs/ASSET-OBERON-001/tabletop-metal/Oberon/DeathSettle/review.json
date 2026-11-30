@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Oberon-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "788b13be3f1bacd82275bbbf3c08e165d5672fbea5ac3d62fe1e462585480c0b",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-47.1 dBFS) and Y (-49.6 dBFS) fail silent audio (> -60 dBFS). Neither settles cleanly into end.png by f53 and holds through f95: X overshoots into a deep bow (f64 up_E 11.48) and rebounds at f93 (up_E 7.7); Y breaks at f4 (startHoldF0_16_maxUpS 6.5, lo_S 6.52), misses End until f88, and rebounds at f93 (up_E 6.41)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-47.1 dBFS) and Y (-49.6 dBFS) fail silent audio (> -60 dBFS). Both also miss/overshoot end.png (tailF72_end_maxUpE 10.99 / 8.22) and rebound back toward Start at the tail (f93 up_E 7.70 / 6.41)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f24 cleanly (startHoldF0_16_maxUpS 2.38, f24 up_S 2.46), passes near End at f40 (up_E 7.23), then overshoots into a deep forward waist bow across f48-f76 peaking at f64 (up_S 13.77, up_E 11.48, tailF72_end_maxUpE 10.99), briefly passes near End at f88 (up_E 3.62), and rebounds back up at f92-f93 (f93 up_E 7.70, lo_S 3.58). Non-silent audio (-47.1 dBFS).",
+    "Y": "Breaks start hold immediately at f4-f16 (up_S 3.64-6.50, lo_S 3.12-5.31; startHoldF0_16_maxUpS 6.50) into a slow lower-body yaw/shift across f20-f60 (f40 maxLowerVsStart 6.52, up_E 11.47), only nears End at f88 (up_E 3.34), and rebounds away at f92-f93 (f93 up_E 6.41, lo_S 4.58, tailF72_end_maxUpE 8.22). Non-silent audio (-49.6 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Oberon_DeathSettle remains authority. Both variants fail silent audio (-47.1 / -49.6 dBFS), miss/overshoot end.png (tailF72_end_maxUpE 10.99 / 8.22), only touch near End at f88 (3.62 / 3.34), and rebound back up at f92-f93 (f93 up_E 7.70 / 6.41)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/DeathSettle/A/ref.mp4",
+      "sha256": "1b85600dbe8ec70e5dbe6dd16cdd8fee782cf2360ed3b52f4c442a2f6c29a410"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/DeathSettle/B/ref.mp4",
+      "sha256": "1229df8aeb72d317b2f36ca09b94d78d0ba29b4d67b69c5241793ece7fd45348"
+    }
+  ],
+  "packet": {
+    "packetId": "788b13be3f1bacd82275bbbf3c08e165d5672fbea5ac3d62fe1e462585480c0b",
+    "clipId": "Oberon-DeathSettle",
+    "variantMapSha256": "12a34c9b6046ddf00df40930bf085aa8f2644232d9c26fb6309548feab4f01ae",
+    "payloadSha256": {
+      "brief.md": "8ac82692b466ebddc4a97b637fa27381c2c85c4fd78d53008bff5ea20a1cd31c",
+      "end.png": "ddd653ea3d593aebd56f1d6abc302c67a7925856f1d7e1564c24ce41a4c813a4",
+      "figure.png": "b300fca3bbe2eacf7c43cb7f42e2f4b0133bc7ba79e14670db56142da54dff60",
+      "metrics.json": "72d195aaa5b749512066394ce4c4ad039a516244baa8314c5c2577ed786b0718",
+      "profile.png": "750773cacc939ef45922d2bf76ca1c2c44db63748d91048827328e3370a6a263",
+      "X-dense.jpg": "781e0c19ee7af84c5dd48f01dbd1d3ff2ade7e7ea09a18c29cbac2d5cfbf58be",
+      "X-frames.jpg": "e988717a2f0f8c784a3539f2125857b2752b4c09d6cf9b87133dedaa996474c6",
+      "X.mp4": "97f32394a735588b70157d1dbcd9b33b56a099a14e06432298879526cc0cc1a6",
+      "Y-dense.jpg": "daf25910b249362004f576860b4da06e674a2d81ffcc4c31bf14f191eca551ab",
+      "Y-frames.jpg": "950e7b0e673cfc350a4a66f35f5b5b5067e423036cef6a728163db9ccebebc7e",
+      "Y.mp4": "eaf0429ae9098cbbe9d73161684b81812ba14e44b9fd0481d107e9fc77bc8e20"
+    }
+  }
+}

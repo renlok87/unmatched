@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Oberon-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "e15010eab08ca2a75dfa48069499ef4b2430601fcd71d065302d01be93a20293",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-26.6 dBFS) and Y (-21.3 dBFS) fail silent audio (> -60 dBFS). Neither produces a compact forward strike peaking ~f35 with return by f46: X executes a huge late profile lunge (f56 mad 17.06, lo_S 10.3, tailF72_end_maxUpE 10.99) and drifts at f93 (4.23); Y breaks at f12 (startHoldF0_16_maxUpS 9.81) with scepter morphing/blur and fails tail hold (f93 up_S 5.09, lo_S 4.18)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-26.6 dBFS) and Y (-21.3 dBFS) fail silent audio (> -60 dBFS). X is an oversized late-peaking (f56 mad 17.06) profile lunge with tail break (f93 4.23); Y breaks at f12 with blurred scepter (f16-f24), stuck plateau through f72 (7.35), and tail break (f93 5.09)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 (startHoldF0_16_maxUpS 2.43), breaks early at f20-f24 (4.70-9.64) into an oversized multi-beat scepter swing and ~90-degree profile lunge across f36-f68 peaking late at f56 (maxUpperVsStart 17.06, maxLowerVsStart 10.30, maxPedestalVsStart 2.72) with motion blur on scepter at f44, recovers late at f80 (2.97), and breaks out at f92-f93 (f93 up_E 4.23, lo_S 3.55, tailF72_end_maxUpE 10.99). Non-silent audio (-26.6 dBFS).",
+    "Y": "Breaks start hold early at f12 (up_S 9.47; startHoldF0_16_maxUpS 9.81), peaks early at f20 (maxUpperVsStart 12.39) with severe scepter motion blur/ghosting across f16-f24, lingers in a wide shifted stance plateau across f36-f76 (up_S 6.69-10.02, maxLowerVsStart 6.83, tailF72_end_maxUpE 7.35), and breaks out at the tail (f88 3.32 -> f93 up_E 5.09, lo_S 4.18). Loud audio (-21.3 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Oberon_LungeAttack remains authority. Both variants fail silent audio (-26.6 / -21.3 dBFS) and break out in the tail (f93 up_E 4.23 / 5.09); X performs an oversized late-peaking profile lunge (f56 mad 17.06, lo_S 10.30, tailF72_end_maxUpE 10.99), while Y breaks at f12 with blurred/ghosted scepter and a stuck plateau through f72 (7.35)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/LungeAttack/A/ref.mp4",
+      "sha256": "acf47d1d09df3aac1300b04c3305ca334ba7c0018a4e5a6d45cbe170f6e85a2c"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/LungeAttack/B/ref.mp4",
+      "sha256": "c9b78daf215a7565cb2d618858aa93bbf39aab4f3a352bd87db6e45a52bec134"
+    }
+  ],
+  "packet": {
+    "packetId": "e15010eab08ca2a75dfa48069499ef4b2430601fcd71d065302d01be93a20293",
+    "clipId": "Oberon-LungeAttack",
+    "variantMapSha256": "64c99b42026a5653162a5982dc6d70144cefebc9abaea943ed69602c3e27fb31",
+    "payloadSha256": {
+      "brief.md": "41a78b20458069cb70f79837ad79ddc0caa28ce0c5dbda331a6f5313018d38ee",
+      "end.png": "b300fca3bbe2eacf7c43cb7f42e2f4b0133bc7ba79e14670db56142da54dff60",
+      "figure.png": "b300fca3bbe2eacf7c43cb7f42e2f4b0133bc7ba79e14670db56142da54dff60",
+      "metrics.json": "19d130bf75d3d1e0c0546924a5aa6b570eddc20509e03ec0e33cf0e70b664ecb",
+      "native-f7.png": "efbff7d311fefbfd341df402e345a5a1bd0e9ccaaed42849c85ccdf8e88a13ea",
+      "profile.png": "750773cacc939ef45922d2bf76ca1c2c44db63748d91048827328e3370a6a263",
+      "X-dense.jpg": "42695d17be00f9f1138575ba4f63d9f189ef762afd27b9c7aaddb1c71b87a34d",
+      "X-frames.jpg": "01d89110abff4e329069f96b151a453251be0569ce2ae61d82829773a75b81cd",
+      "X.mp4": "190566eb865688d6beeef9db59db2cdf0cc414788d8c0afe34e880174e6ec190",
+      "Y-dense.jpg": "7b3b526b3c04a9cb5b917729405f8d4c23a0bf0edec05822390af3c81d1b5729",
+      "Y-frames.jpg": "9df49d0064424152229bd76c466cb74b95c79eda2bfcbb7ee5ce47b7a3b40474",
+      "Y.mp4": "9a3f804d5321282ed5df2b1824e83815e0d0543fd37421df141a2d0ad431e9d6"
+    }
+  }
+}
