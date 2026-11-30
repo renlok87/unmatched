@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SunWukongClone-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "3feb9c2e1916e525b890fa97e92cf558932eba21b8e94ffb8a2d3bd20e813c44",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-38.4 dBFS) and Y (-35.6 dBFS) exceed -60 dBFS. Neither settles into end.png by f53 or holds it: both overshoot end.png (up_E 11.87 / 11.54), only touch near end.png at f88 (up_E 3.35 / 3.49), and rebound at f92-f93 (up_E 8.08 / 8.20)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-38.4 dBFS) and Y (-35.6 dBFS) fail silent audio (> -60 dBFS). Both also overshoot end.png severely (up_E 11.87 / 11.54) and rebound back toward Start at the tail (f93 up_E 8.08 / 8.20)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks start hold early at f12-f16 (f16 up_S 4.53; startHoldF0_16_maxUpS 4.53), passes nearest End at f28 (up_E 6.47) then overshoots into a deep hunch across f36-f76 peaking at f64 (up_S 13.03, up_E 11.87, maxLowerVsStart 5.16), briefly touches near end.png at f88 (up_E 3.35), and rebounds back up at f92-f93 (f93 up_E 8.08, tailF72_end_maxUpE 10.15). Non-silent audio (-38.4 dBFS).",
+    "Y": "Holds Start too long through f28 (startHoldF0_16_maxUpS 2.38, f28 up_S 2.37), breaks late at f32 (up_S 6.05), passes nearest End at f48 (up_E 6.96) then overshoots into a deeper crouch across f56-f80 peaking at f72 (up_S 13.29, up_E 11.54, maxLowerVsStart 5.91), briefly touches near end.png at f88 (up_E 3.49), and rebounds back up at f92-f93 (f93 up_E 8.20, tailF72_end_maxUpE 11.54). Non-silent audio (-35.6 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_SunWukongClone_DeathSettle remains authority. Both variants fail silent audio (-38.4 / -35.6 dBFS), overshoot end.png severely across f40-f80 (up_E 11.87 / 11.54), only touch near end.png at f88 (3.35 / 3.49), and rebound at f92-f93 (up_E 8.08 / 8.20)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/A/ref.mp4",
+      "sha256": "8e8cadb9fa30e1ada0429e1f362e4b8c885a341f0fb668a87247e5a5abfb619c"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/B/ref.mp4",
+      "sha256": "7eb7033fb955d505325a82fa266ac6e2d6771ab9c2751afb98b79e1c41d58fdd"
+    }
+  ],
+  "packet": {
+    "packetId": "3feb9c2e1916e525b890fa97e92cf558932eba21b8e94ffb8a2d3bd20e813c44",
+    "clipId": "SunWukongClone-DeathSettle",
+    "variantMapSha256": "c7bbc956c6ef8ac7bc0be885482edad46be15e4e02c83a6caa85dce05d558c20",
+    "payloadSha256": {
+      "brief.md": "89db7a8e355c1c6861e6fd3e54217f35a212f390787fe9c966a6ca0ff6c558ce",
+      "end.png": "9b6a6a4eaf695f0f6da7e06a7fb0669b0e71f874a95e63ad2f8667faf08dd49e",
+      "figure.png": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+      "metrics.json": "51b45e671c4e251862e72efff7de5b08f2a1f82e400c5dd583f2ddd49da9fac7",
+      "profile.png": "796112083d8879b121aa2607a0ba7846eeeddc5054a41ffeaccedd5768315243",
+      "X-dense.jpg": "6ae43b1815c2173dbc2195a2bed64ba3844d0ab90e3c10524e3be73aed1b4cd8",
+      "X-frames.jpg": "99694ad6d297d43a26d32f4425dd9070a63e370243d3e8a38e000ea0caac2d21",
+      "X.mp4": "4a8c7d3285fa6bbd869709e5cff8676fea2540b0b050dd97fa8aa19f4d793d77",
+      "Y-dense.jpg": "421ae3ac21837a5d73b688a03b8153c6e62e8a62521fa421bac10b5e527a224e",
+      "Y-frames.jpg": "2da71aad732c84de293fa47e1050207dcaa70c2588b414c143d98194927dd2ab",
+      "Y.mp4": "3d4304859d248df1c66c33a39c340fe53dadb53f47e58b328ccd2f8a439e4e95"
+    }
+  }
+}
