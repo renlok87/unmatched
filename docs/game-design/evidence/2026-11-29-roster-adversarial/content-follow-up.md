@@ -34,8 +34,8 @@
 | The Genie | Звучный и неторопливый голос. Условие сделки, расход карты и дополнительное действие. |
 | Blackbeard | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки расходов дублонов и выкупа, `HeroSelectVoiceDelayMs` (`2260 мс`). [voice-production.json](../2026-11-29-blackbeard-pandora/voice-production.json) |
 | Pandora | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки открытия без раскрытия закрытого предпросмотра, `HeroSelectVoiceDelayMs` (`2260 мс`). [voice-production.json](../2026-11-29-blackbeard-pandora/voice-production.json) |
-| Nikola Tesla | Сосредоточенный голос изобретателя. Накопление и разряд катушки. |
-| Golden Bat | Мрачный голос защитника. Возвращение карты из сброса и усиление после схемы. |
+| Nikola Tesla | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки катушек и карт, `HeroSelectVoiceDelayMs` (`2260 мс`). [tesla-goldenbat-production.json](../2026-11-30-elevenlabs-vo/tesla-goldenbat-production.json) |
+| Golden Bat | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки ауры, карт и схем, `HeroSelectVoiceDelayMs` (`2260 мс`). [tesla-goldenbat-production.json](../2026-11-30-elevenlabs-vo/tesla-goldenbat-production.json) |
 
 Сценарии, банки (`38` групп, `84` строки EN/RU), маршруты событий, исправленные Nanite-материалы и все `84` SoundWave Blackbeard и Pandora (ElevenLabs `eleven_v4`, `48 kHz mono`, `-19.4..-18.9 LUFS-I`, `TP <= -3.0 dBTP`, Wav2Vec2 `min 0.9091 / median 1.00`, `84/84` уникальных PCM) импортированы и интегрированы в `fix/admin-panel`, включая `HeroSelectVoiceDelayMs` (`2260 мс` под стинги `2,16 с`).
 

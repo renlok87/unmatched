@@ -14,7 +14,8 @@ bool S08AudioCues::IsMedusaGazeHead(const FString& HeadId) {
 int32 S08AudioCues::HeroSelectVoiceDelayMs(const FString& Key) {
   const bool bLongSelectionSting = Key == TEXT("LOKI") || Key == TEXT("CHUPACABRA") ||
                                    Key == TEXT("ANNIECHRISTMAS") || Key == TEXT("DRJILLTRENT") ||
-                                   Key == TEXT("BLACKBEARD") || Key == TEXT("PANDORA");
+                                   Key == TEXT("BLACKBEARD") || Key == TEXT("PANDORA") ||
+                                   Key == TEXT("NIKOLATESLA") || Key == TEXT("GOLDENBAT");
   if (!bLongSelectionSting && Key != TEXT("DRACULA") && Key != TEXT("INVISIBLEMAN") && Key != TEXT("WILLIAMSHAKESPEARE") &&
       Key != TEXT("WAYWARDSISTER")) {
     return INDEX_NONE;

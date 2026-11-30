@@ -61,6 +61,8 @@ FString SpeakerName(const FString& Key, bool bRu) {
   if (Key == TEXT("CHUPACABRA")) return bRu ? TEXT("Чупакабра") : TEXT("Chupacabra");
   if (Key == TEXT("BLACKBEARD")) return bRu ? TEXT("Чёрная Борода") : TEXT("Blackbeard");
   if (Key == TEXT("PANDORA")) return bRu ? TEXT("Пандора") : TEXT("Pandora");
+  if (Key == TEXT("NIKOLATESLA")) return bRu ? TEXT("Никола Тесла") : TEXT("Nikola Tesla");
+  if (Key == TEXT("GOLDENBAT")) return bRu ? TEXT("Золотая Летучая Мышь") : TEXT("Golden Bat");
   if (Key == TEXT("WILLIAMSHAKESPEARE")) return bRu ? TEXT("Уильям Шекспир") : TEXT("William Shakespeare");
   if (S08AudioBank::IsWaywardSister(Key)) {
     const TCHAR Number = Key == TEXT("WAYWARDSISTER") ? TEXT('1') : Key[Key.Len() - 1];
@@ -133,6 +135,14 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("Parley"), TEXT("BLACKBEARD"), TEXT("CARD-RANSOM"), TEXT(""), true, TEXT("PIRATECREWMAN")},
       {TEXT("Hera's Curiosity"), TEXT("PANDORA"), TEXT("CARD-CURIOSITY"), TEXT(""), true},
       {TEXT("Zeus's Mischief"), TEXT("PANDORA"), TEXT("CARD-TROUBLE"), TEXT(""), true},
+      {TEXT("Death Ray"), TEXT("NIKOLATESLA"), TEXT("CARD-DEATH-RAY"), TEXT(""), true},
+      {TEXT("The Alternating Current"), TEXT("NIKOLATESLA"), TEXT("CARD-ALTERNATING"), TEXT(""), true},
+      {TEXT("Lightning Storm"), TEXT("NIKOLATESLA"), TEXT("CARD-ALTERNATING"), TEXT(""), true},
+      {TEXT("Vaporizing Eyebeams"), TEXT("GOLDENBAT"), TEXT("CARD-EYEBEAMS"), TEXT(""), true},
+      {TEXT("A Punch to Shake the Earth"), TEXT("GOLDENBAT"), TEXT("CARD-EYEBEAMS"), TEXT(""), true},
+      {TEXT("He Laughs at Your Feebleness"), TEXT("GOLDENBAT"), TEXT("CARD-FORTITUDE"), TEXT(""), true},
+      {TEXT("Arrive Just in Time"), TEXT("GOLDENBAT"), TEXT("CARD-FORTITUDE"), TEXT(""), true},
+      {TEXT("Alpine Fortress"), TEXT("GOLDENBAT"), TEXT("CARD-FORTITUDE"), TEXT(""), true},
       {TEXT("Feint"), TEXT(""), TEXT(""), TEXT("CRD-CANCEL")},
       {TEXT("Clutching Claws"), TEXT(""), TEXT(""), TEXT("FX-CLAWS")},
   };
@@ -547,6 +557,11 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
                    return Effect.StartsWith(TEXT("glamour-")) && !B->Effects.Contains(Effect);
                  })) {
         OfferVoLine(TEXT("ABILITY"), TEXT("TITANIA"));
+      } else if (After.HeroSlug == TEXT("nikola-tesla") &&
+                 After.Effects.ContainsByPredicate([B](const FString& Effect) {
+                   return Effect.StartsWith(TEXT("COILS ")) && !B->Effects.Contains(Effect);
+                 })) {
+        OfferVoLine(TEXT("ABILITY"), TEXT("NIKOLATESLA"));
       }
     }
     if (B && After.Health > B->Health && !After.bDefeated && !B->bDefeated && B->Health > 0) {  // a revive is no heal
