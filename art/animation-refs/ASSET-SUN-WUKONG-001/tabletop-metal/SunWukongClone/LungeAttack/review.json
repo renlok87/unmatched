@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SunWukongClone-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "b3536afa0c9e8b0cdc303dd4c2f1d3ce3be0dcf1889f9b3ab384a9e49341235c",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-7.2 dBFS) and Y (-31.3 dBFS) exceed -60 dBFS. Neither provides a clean cue: X is a two-beat sequence peaking late at f53 (18.66) with late recovery (tailF72_end_maxUpE 10.60), while Y breaks at f12 (13.42) with pedestal shift (4.25) and a stuck plateau through f68 (tailF72_end_maxUpE 8.75)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-7.2 dBFS) and Y (-31.3 dBFS) fail silent audio (> -60 dBFS). X peaks late at f53 (mad 18.66) with double-beat pointing and unreturned tail (tailF72_end_maxUpE 10.60); Y breaks at f12 (13.42 by f16) with yaw/pedestal shift (4.25) and lingers past f72 (8.75)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f24 (startHoldF0_16_maxUpS 2.44, f24 up_S 2.80), breaks at f28 (9.56) into an oversized double-beat lunge/side-point sequence: punches left at f36 (14.97), pulls back at f44, then lunges/points left across f52-f60 peaking late at f53 (maxUpperVsStart 18.66, maxLowerVsStart 9.84, maxPedestalVsStart 2.37), recovering late at f80-f93 (tailF72_end_maxUpE 10.60, f93 up_E 3.26). Very loud audio (-7.2 dBFS).",
+    "Y": "Breaks very early at f12-f16 (f12 up_S 8.41; startHoldF0_16_maxUpS 13.42), performs a yawed, motion-blurred staff swing with pedestal shift at f24-f30 peaking early at f26 (maxUpperVsStart 18.21, maxPedestalVsStart 4.25), stays shifted in a long plateau across f36-f68 (up_S 10.00-12.22, maxLowerVsStart 8.79), and recovers late at f84-f93 (tailF72_end_maxUpE 8.75, f93 up_E 3.16). Non-silent audio (-31.3 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_SunWukongClone_LungeAttack remains authority. Both variants fail silent audio (-7.2 / -31.3 dBFS); X performs a double-beat lunge peaking late at f53 (18.66) with unreturned tail through f72 (10.60), while Y breaks at f12 (13.42 by f16) with pedestal shift (4.25) and a shifted plateau through f72 (8.75)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/A/ref.mp4",
+      "sha256": "7db529d64034fdfa460021b901f9a56aa5e59a037bbd53aefd212c901fe809bb"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/B/ref.mp4",
+      "sha256": "891d61c37ccfb00d784a4ff34dbf43039bcdd9f15a2b2b19af49a4f100c7e344"
+    }
+  ],
+  "packet": {
+    "packetId": "b3536afa0c9e8b0cdc303dd4c2f1d3ce3be0dcf1889f9b3ab384a9e49341235c",
+    "clipId": "SunWukongClone-LungeAttack",
+    "variantMapSha256": "65946fb466aeb0ae986cf3ed9499d2d8d295422b01f0664c0fd24c8ab320091b",
+    "payloadSha256": {
+      "brief.md": "419b140cca2e009365fd288e404f5934709ae85c61a4f734fb355fc1dad5c542",
+      "end.png": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+      "figure.png": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+      "metrics.json": "da249a15460a17487afbbccdec4b878c521ade82f71c00e905d75d52fc247032",
+      "native-f7.png": "14d022c8d53e208063b992d586408c441a8acb532ed7bb85459527e2b70bb441",
+      "profile.png": "796112083d8879b121aa2607a0ba7846eeeddc5054a41ffeaccedd5768315243",
+      "X-dense.jpg": "ff6946341e5c2d78d6d67f02f0159387d1ec8047c3816d4e6a9a3632f1a1b240",
+      "X-frames.jpg": "9768f294e252ec5105225797558bebde73515b0efe2e4a4ac9e20195f435f042",
+      "X.mp4": "ab84efc0d220070fbb6fd436755337e4376fdbff5472c7f071582eae65045c38",
+      "Y-dense.jpg": "cc96f4a615201cf64068ffdf9f0e1f765c4c99d4c3547721decc497adf043a72",
+      "Y-frames.jpg": "db1c01a69810fa4ec8872106802c668d9badf1583858723ea4116f4a46588547",
+      "Y.mp4": "e68d2b9c83cb67f06a25de9a83a8c32d4dbcc0ebd206a262fd416f049905bfa4"
+    }
+  }
+}

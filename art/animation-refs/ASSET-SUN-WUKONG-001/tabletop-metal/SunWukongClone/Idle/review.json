@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SunWukongClone-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "2b5b0ce3b18e2a7f0a751a510519be2d5425475c93a151d147629267878c8ecb",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-53.8 dBFS) and Y (-47.6 dBFS) exceed -60 dBFS. Both also peak late (f44 / f48) with lower-body/pedestal shift (lo_S 10.34 / ped_S 2.74) and unheld tails (f93 up_E 7.14 / 5.58, lo_S 5.63 / 5.19)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-53.8 dBFS) and Y (-47.6 dBFS) fail silent audio (> -60 dBFS), and both exhibit turntable/lower-body/pedestal yaw and fail tail return to Start (X f93 up_E 7.14, Y f93 up_E 5.58)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks start hold immediately at f4 (up_S 6.05, lo_S 4.60; startHoldF0_16_maxUpS 10.70) into a continuous turntable yaw peaking at f44 (maxUpperVsStart 12.86, maxLowerVsStart 10.34, maxPedestalVsStart 2.33), briefly passes near Start at f88 (up_E 3.45), and fails tail return at f92-f93 (f93 up_E 7.14, lo_S 5.63, tailF72_end_maxUpE 11.45). Non-silent audio (-53.8 dBFS).",
+    "Y": "Holds f0-f16 (startHoldF0_16_maxUpS 2.57), breaks at f20 (3.76), peaks late at f48 (maxUpperVsStart 6.87) with pedestal/lower-body yaw (maxPedestalVsStart 2.74, maxLowerVsStart 5.19), settles briefly at f84-f88 (3.06-3.17), and fails tail return drifting out at f92-f93 (f93 up_E 5.58, lo_S 5.19, tailF72_end_maxUpE 5.58). Non-silent audio (-47.6 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_SunWukongClone_Idle remains authority. Both variants fail silent audio (-53.8 / -47.6 dBFS), peak late (f44 / f48) with turntable/lower-body/pedestal yaw (lo_S 10.34 / ped_S 2.74), and fail tail return to Start (f93 up_E 7.14 / 5.58)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/A/ref.mp4",
+      "sha256": "848430e365f17ca1cfee637738f1670d9031d1aae4de4558671c42184d289e86"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/B/ref.mp4",
+      "sha256": "99a9f91626e63cb6e4a05b4e956c6e3f88b32ace90c71d4e9de9617e6aff43c0"
+    }
+  ],
+  "packet": {
+    "packetId": "2b5b0ce3b18e2a7f0a751a510519be2d5425475c93a151d147629267878c8ecb",
+    "clipId": "SunWukongClone-Idle",
+    "variantMapSha256": "c0f3c4e4573067928b21b196bbe86093ab5b5632f4aa84ca7892f6c9819aacc1",
+    "payloadSha256": {
+      "brief.md": "45a261eb48c98be6b8c7534946f3ef0a1766e7a2cd1e7ebfe35873c177de6618",
+      "end.png": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+      "figure.png": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+      "metrics.json": "58967b81089960b8fbfb1d6ec00b311dd1483bdf17cd47f90892841fb5d51e96",
+      "native-f15.png": "82e3cff28a6c883c0ecfbc3a406cfc08a75e83ae30511a269a4294fa33889e10",
+      "profile.png": "796112083d8879b121aa2607a0ba7846eeeddc5054a41ffeaccedd5768315243",
+      "X-dense.jpg": "7d972f8cf19df9d0ef0812ad2b024bef9c8a6dfbe110a128a66f3460a1f0fe51",
+      "X-frames.jpg": "ac4bea504c9d9fddc6a52c4731b3b647eb60b44baba1687d27ac8fcd8c3fb7d8",
+      "X.mp4": "21a9818ae3dc35c9bce7dc1dbabc6e7cd88ce2cd74034473eee5bf7f56791e0c",
+      "Y-dense.jpg": "c06e693f53388ed372a9fe76306974598fd0b11d491987be03f350f10cd5e407",
+      "Y-frames.jpg": "ed4f49fd2510736aeece73815ea32576aad70d9f25f8567f9498e8c80206cfde",
+      "Y.mp4": "da49421359fb9e1347945c234b7adb772dee6c437610332d276800a702650a31"
+    }
+  }
+}

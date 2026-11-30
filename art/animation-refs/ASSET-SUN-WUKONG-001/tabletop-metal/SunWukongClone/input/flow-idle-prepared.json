@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "SunWukongClone-Idle",
+  "projectTitle": "Unmatched — SunWukongClone Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.png",
+    "sha256": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+    "endPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.png",
+    "endSHA256": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/side.png",
+    "profileCheckSHA256": "796112083d8879b121aa2607a0ba7846eeeddc5054a41ffeaccedd5768315243",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.json",
+      "sha256": "52653e0e8f2ce0d4b3ce34264fbbabce1b62fb1a9ce71e8e6ac7b166209cfccb"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "SunWukongClone",
+    "assetId": "ASSET-SUN-WUKONG-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_Idle.AM_SunWukongClone_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_Idle.uasset",
+      "sha256": "2c135ce564ef978b62888aab8ef7efc73977ea5c744e11ccab55e1375a628762"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261129-combat-motion-source/AM_SunWukongClone_Idle.fbx",
+      "sha256": "26c80714f4127c97d8c67ffaf9db24f162cdf010fb883fcc60651658bf6b57de"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/review.json",
+  "variants": [
+    {
+      "id": "SunWukongClone-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature in the identical supplied Start and End images. Keep his sculpted monkey-warrior face, headband crown and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, single tall ornate staff upright in his right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/A/run.json",
+        "sha256": "ee8f1c35f5de1de8e284dd77d8a8ad4d649c60d6ee316970f26ac8232d4e5160"
+      }
+    },
+    {
+      "id": "SunWukongClone-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature in the identical supplied Start and End images. Keep his sculpted monkey-warrior face, headband crown and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, single tall ornate staff upright in his right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/B/run.json",
+        "sha256": "ed1f182b47701069b6b16fcb403422377d511499f5f78eaffc31a7101fe0edff"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/sun-wukong-clone-idle-f15.png",
+    "sha256": "82e3cff28a6c883c0ecfbc3a406cfc08a75e83ae30511a269a4294fa33889e10",
+    "proof": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/flow-native-idle.json",
+    "proofSHA256": "8176d9c2b4d3d205ca33f7aa010388ead0736a11a36f4d2b8775a1a3d06d9549",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

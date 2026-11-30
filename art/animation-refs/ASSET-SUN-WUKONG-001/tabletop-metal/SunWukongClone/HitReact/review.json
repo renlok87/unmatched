@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SunWukongClone-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "5fc5cdf5fdf508157d76f058bb0a1a5de753c2a5dc7a83087a47359f92ef9da1",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-3.8 dBFS) and Y (-33.5 dBFS) exceed -60 dBFS. Y also breaks at the tail (f93 up_E 7.89, lo_S 5.92); X provides a clean, compact flinch cue (f12-f40, peak f21) with solid tail hold (f40-f93 <= 3.04), though ~11 frames early."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-3.8 dBFS) and Y (-33.5 dBFS) fail silent audio (> -60 dBFS). Both also break start hold early at f12-f16 (startHoldF0_16_maxUpS 8.98 / 9.05) and peak early at f20-f21 with pedestal/lower-body shift, and Y breaks out at the tail (f93 up_E 7.89)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f8 (2.38), breaks early at f12-f16 (f12 up_S 6.48; startHoldF0_16_maxUpS 8.98), peaks ~11 frames early at f21 (maxUpperVsStart 12.43, maxLowerVsStart 6.84, maxPedestalVsStart 2.64), recovers by f36-f40 (up_E 3.04-2.49) and holds through f93 (tailF72_end_maxUpE 3.04, tailF85_end_maxLoS 2.44). Very loud audio (-3.8 dBFS).",
+    "Y": "Holds f0-f8 (2.34), breaks early at f12-f16 (startHoldF0_16_maxUpS 9.05), peaks early at f20 (maxUpperVsStart 12.03, maxLowerVsStart 6.47, maxPedestalVsStart 3.11), recovers around f40-f88 (2.85-3.32), then breaks out at the tail (f92 up_E 6.93 / lo_S 5.32, f93 up_E 7.89 / lo_S 5.92, tailF72_end_maxUpE 7.89). Non-silent audio (-33.5 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_SunWukongClone_HitReact remains authority. Both variants fail silent audio (-3.8 / -33.5 dBFS) and break/peak ~11-12 frames early (f12-f21) with lower-body/pedestal shift (lo_S 6.84/6.47, ped_S 2.64/3.11); Y also breaks at the tail (f93 up_E 7.89). Primary noted X f12-f40 recoil flinch as timing_cue_only, while adversarial rejected due to f12 early break, f21 early peak, and 6.84 lower-body / 2.64 pedestal shift."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/A/ref.mp4",
+      "sha256": "6bd1df9f4a4fe5b277b7b3e3f6aeb98dc444f7590130e5981c0661bdac69cc63"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/B/ref.mp4",
+      "sha256": "17b8b696b9721ccf7e90d8c9756211fbbc3d12115abb8aeaa12d8712091f7412"
+    }
+  ],
+  "packet": {
+    "packetId": "5fc5cdf5fdf508157d76f058bb0a1a5de753c2a5dc7a83087a47359f92ef9da1",
+    "clipId": "SunWukongClone-HitReact",
+    "variantMapSha256": "a06772e2d0dcc702af8cdfadc30ed561c5ff0c00744f1ed86b557477aa86f79f",
+    "payloadSha256": {
+      "brief.md": "1fcc9325a55b141be90656ea6e78b973cc08391ef9e89e137bce4d1779fe26a9",
+      "end.png": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+      "figure.png": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+      "metrics.json": "e08e3ef878a9389bd7a318d7c75f9eb037d9085f21b89da6d8a90220324eb715",
+      "native-f2.png": "890bc4cc73451d5a99fbd559b6fc99b4a53a806eb64972ca032ce560fa7929b4",
+      "profile.png": "796112083d8879b121aa2607a0ba7846eeeddc5054a41ffeaccedd5768315243",
+      "X-dense.jpg": "ac4d33410aa6cbe259e9cb8aff061fd75f2da6964cf5a3c8a03b96f94b757718",
+      "X-frames.jpg": "d209908c0b8843af72d441299671b56420b429573ba501342b839808d442bd82",
+      "X.mp4": "65ea907eaada86da45095d8d1731ee56353d17994ec9139919795a4d6b93cbd7",
+      "Y-dense.jpg": "d85dc198f2f1d3046fcbfb307c3d30f9aef3657d9b46210d909a5e955b2ec437",
+      "Y-frames.jpg": "8b6f213cf016cd80e41c34ded041f3cdcdf406febdfda0543b14191b6fe5f038",
+      "Y.mp4": "66655a29f84502b9dcc7703d697edf1cae9fc58193f9dec6577a36c07a636fb8"
+    }
+  }
+}

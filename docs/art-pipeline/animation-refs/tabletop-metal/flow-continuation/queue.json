@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-30T01:38:18+00:00",
+  "updatedAt": "2026-11-30T01:50:51+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -46163,9 +46163,816 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "SunWukongClone-Idle",
+      "projectTitle": "Unmatched — SunWukongClone Idle A-B",
+      "projectUrl": "https://flow.google.com/project/1e1a3150-829d-48bd-8572-8783d4a705b7",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.png",
+        "sha256": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+        "endPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.png",
+        "endSHA256": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/side.png",
+        "profileCheckSHA256": "796112083d8879b121aa2607a0ba7846eeeddc5054a41ffeaccedd5768315243",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.json",
+          "sha256": "52653e0e8f2ce0d4b3ce34264fbbabce1b62fb1a9ce71e8e6ac7b166209cfccb"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "SunWukongClone",
+        "assetId": "ASSET-SUN-WUKONG-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_Idle.AM_SunWukongClone_Idle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 56,
+        "runtimeKeys": 57,
+        "runtimeLoop": true,
+        "durationSeconds": 2.3333333333333335,
+        "nativeBoardFrame": 15,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_Idle.uasset",
+          "sha256": "2c135ce564ef978b62888aab8ef7efc73977ea5c744e11ccab55e1375a628762"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261129-combat-motion-source/AM_SunWukongClone_Idle.fbx",
+          "sha256": "26c80714f4127c97d8c67ffaf9db24f162cdf010fb883fcc60651658bf6b57de"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "oneAccentAround": 1.4,
+        "exactEndFrom": 2.25,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/review.json",
+      "variants": [
+        {
+          "id": "SunWukongClone-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+          "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature in the identical supplied Start and End images. Keep his sculpted monkey-warrior face, headband crown and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, single tall ornate staff upright in his right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+          "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/A/ref.mp4",
+            "sha256": "848430e365f17ca1cfee637738f1670d9031d1aae4de4558671c42184d289e86"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/A/run.json",
+            "sha256": "ee8f1c35f5de1de8e284dd77d8a8ad4d649c60d6ee316970f26ac8232d4e5160"
+          },
+          "submittedAt": "2026-11-30T01:37:51.320Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "cb974b5d",
+          "mediaUrl": "https://flow.google.com/project/1e1a3150-829d-48bd-8572-8783d4a705b7/edit/3985b336-bf97-49c5-ae1d-d84c2ca25e76",
+          "downloadRequestedAt": "2026-11-30T01:39:54.004Z",
+          "downloadedAt": "2026-11-30T01:39:53.004442+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/A/ref.mp4",
+            "sha256": "848430e365f17ca1cfee637738f1670d9031d1aae4de4558671c42184d289e86",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "427910"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Monkey_warrior_figurine_head_scan_cb974b5d.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -65.9,
+              "max_volume": -53.8
+            }
+          },
+          "verifiedAt": "2026-11-30T01:41:20.896Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "2b5b0ce3b18e2a7f0a751a510519be2d5425475c93a151d147629267878c8ecb",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/review.json"
+          }
+        },
+        {
+          "id": "SunWukongClone-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+          "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature in the identical supplied Start and End images. Keep his sculpted monkey-warrior face, headband crown and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, single tall ornate staff upright in his right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/B/ref.mp4",
+            "sha256": "99a9f91626e63cb6e4a05b4e956c6e3f88b32ace90c71d4e9de9617e6aff43c0"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/B/run.json",
+            "sha256": "ed1f182b47701069b6b16fcb403422377d511499f5f78eaffc31a7101fe0edff"
+          },
+          "submittedAt": "2026-11-30T01:39:00.244Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "cc68fb25",
+          "mediaUrl": "https://flow.google.com/project/1e1a3150-829d-48bd-8572-8783d4a705b7/edit/90c9f747-1040-404f-9916-6751a8acb7f3",
+          "downloadRequestedAt": "2026-11-30T01:40:11.985Z",
+          "downloadedAt": "2026-11-30T01:40:10.820374+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/B/ref.mp4",
+            "sha256": "99a9f91626e63cb6e4a05b4e956c6e3f88b32ace90c71d4e9de9617e6aff43c0",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "306530"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_monkey_warrior_breathi…_cc68fb25.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -65.4,
+              "max_volume": -47.6
+            }
+          },
+          "verifiedAt": "2026-11-30T01:41:20.896Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "2b5b0ce3b18e2a7f0a751a510519be2d5425475c93a151d147629267878c8ecb",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/sun-wukong-clone-idle-f15.png",
+        "sha256": "82e3cff28a6c883c0ecfbc3a406cfc08a75e83ae30511a269a4294fa33889e10",
+        "proof": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/flow-native-idle.json",
+        "proofSHA256": "8176d9c2b4d3d205ca33f7aa010388ead0736a11a36f4d2b8775a1a3d06d9549",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "2b5b0ce3b18e2a7f0a751a510519be2d5425475c93a151d147629267878c8ecb",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "SunWukongClone-LungeAttack",
+      "projectTitle": "Unmatched — SunWukongClone LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/1bc917f1-b249-4a2b-8c11-9011023d5928",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.png",
+        "sha256": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+        "endPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.png",
+        "endSHA256": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/side.png",
+        "profileCheckSHA256": "796112083d8879b121aa2607a0ba7846eeeddc5054a41ffeaccedd5768315243",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.json",
+          "sha256": "52653e0e8f2ce0d4b3ce34264fbbabce1b62fb1a9ce71e8e6ac7b166209cfccb"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "SunWukongClone",
+        "assetId": "ASSET-SUN-WUKONG-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_LungeAttack.AM_SunWukongClone_LungeAttack",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 14,
+        "runtimeKeys": 15,
+        "runtimeLoop": false,
+        "durationSeconds": 0.5833333333333334,
+        "nativeBoardFrame": 7,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_LungeAttack.uasset",
+          "sha256": "523455c30994e2f44e55ccd9ab51f3b4f8034ada46dc5f3043cc510ebc2e8c01"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261129-combat-motion-source/AM_SunWukongClone_LungeAttack.fbx",
+          "sha256": "d0ed1d236e8e0d13e0d21d12b91168df2581a2be879a5fc91e7d5bb016c286ef"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.45,
+        "exactEndFrom": 1.9,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/review.json",
+      "variants": [
+        {
+          "id": "SunWukongClone-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+          "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature in the identical supplied Start and End images. Keep his sculpted monkey-warrior face, headband crown and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, single tall ornate staff upright in his right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+          "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/A/ref.mp4",
+            "sha256": "7db529d64034fdfa460021b901f9a56aa5e59a037bbd53aefd212c901fe809bb"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/A/run.json",
+            "sha256": "78faf1203a6e89bca808c980f69c649b675eec68fdfbbd711aae135f75fda74f"
+          },
+          "submittedAt": "2026-11-30T01:42:05.269Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "2fefce3f",
+          "mediaUrl": "https://flow.google.com/project/1bc917f1-b249-4a2b-8c11-9011023d5928/edit/6b351b75-8ae2-4c6d-a158-fb2c47a799bd",
+          "downloadRequestedAt": "2026-11-30T01:43:54.339Z",
+          "downloadedAt": "2026-11-30T01:43:53.010266+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/A/ref.mp4",
+            "sha256": "7db529d64034fdfa460021b901f9a56aa5e59a037bbd53aefd212c901fe809bb",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "429215"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Monkey_warrior_performing_weapon…_2fefce3f.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -32.0,
+              "max_volume": -7.2
+            }
+          },
+          "verifiedAt": "2026-11-30T01:45:21.193Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "b3536afa0c9e8b0cdc303dd4c2f1d3ce3be0dcf1889f9b3ab384a9e49341235c",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/review.json"
+          }
+        },
+        {
+          "id": "SunWukongClone-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+          "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature in the identical supplied Start and End images. Keep his sculpted monkey-warrior face, headband crown and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, single tall ornate staff upright in his right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/B/ref.mp4",
+            "sha256": "891d61c37ccfb00d784a4ff34dbf43039bcdd9f15a2b2b19af49a4f100c7e344"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/B/run.json",
+            "sha256": "4a2ab8343cc89629448adae28e49794eadb640c2d24f2041d7a32881d509fae2"
+          },
+          "submittedAt": "2026-11-30T01:43:03.114Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "0f3721ad",
+          "mediaUrl": "https://flow.google.com/project/1bc917f1-b249-4a2b-8c11-9011023d5928/edit/ad501aa4-c00e-44a2-913f-710ddc86fb7b",
+          "downloadRequestedAt": "2026-11-30T01:44:13.169Z",
+          "downloadedAt": "2026-11-30T01:44:11.700691+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/B/ref.mp4",
+            "sha256": "891d61c37ccfb00d784a4ff34dbf43039bcdd9f15a2b2b19af49a4f100c7e344",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "446953"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Armored_monkey_warrior_striking_…_0f3721ad.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -58.0,
+              "max_volume": -31.3
+            }
+          },
+          "verifiedAt": "2026-11-30T01:45:21.193Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "b3536afa0c9e8b0cdc303dd4c2f1d3ce3be0dcf1889f9b3ab384a9e49341235c",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/sun-wukong-clone-lunge-f7.png",
+        "sha256": "14d022c8d53e208063b992d586408c441a8acb532ed7bb85459527e2b70bb441",
+        "proof": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/flow-native-lunge.json",
+        "proofSHA256": "1af785a2d6093bc72c0c7c152a43990120baae5787c4f30a4a0c265364300075",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "b3536afa0c9e8b0cdc303dd4c2f1d3ce3be0dcf1889f9b3ab384a9e49341235c",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/LungeAttack/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "SunWukongClone-HitReact",
+      "projectTitle": "Unmatched — SunWukongClone HitReact A-B",
+      "projectUrl": "https://flow.google.com/project/bbd9803f-d165-4830-8587-17b7e0eb3f43",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.png",
+        "sha256": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+        "endPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.png",
+        "endSHA256": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/side.png",
+        "profileCheckSHA256": "796112083d8879b121aa2607a0ba7846eeeddc5054a41ffeaccedd5768315243",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.json",
+          "sha256": "52653e0e8f2ce0d4b3ce34264fbbabce1b62fb1a9ce71e8e6ac7b166209cfccb"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "SunWukongClone",
+        "assetId": "ASSET-SUN-WUKONG-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_HitReact.AM_SunWukongClone_HitReact",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 10,
+        "runtimeKeys": 11,
+        "runtimeLoop": false,
+        "durationSeconds": 0.4166666666666667,
+        "nativeBoardFrame": 2,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_HitReact.uasset",
+          "sha256": "258ebc9f8d7697b165ad13e5516a384d06d8e5a976c20e9f1cbab9956612e568"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261129-combat-motion-source/AM_SunWukongClone_HitReact.fbx",
+          "sha256": "a0c8a27d1bc7315ae9b81c5e37ec6f9f260a17b37832a5044c97479b997a1c04"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.35,
+        "exactEndFrom": 1.85,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/review.json",
+      "variants": [
+        {
+          "id": "SunWukongClone-HitReact-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+          "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature in the identical supplied Start and End images. Keep his sculpted monkey-warrior face, headband crown and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, single tall ornate staff upright in his right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/A/ref.mp4",
+            "sha256": "6bd1df9f4a4fe5b277b7b3e3f6aeb98dc444f7590130e5981c0661bdac69cc63"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/A/run.json",
+            "sha256": "01a9b3ed806f8c562eac1259de42b918c7ec8b5fa0c2a23317218c568c1da302"
+          },
+          "submittedAt": "2026-11-30T01:46:11.794Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "381ebeca",
+          "mediaUrl": "https://flow.google.com/project/bbd9803f-d165-4830-8587-17b7e0eb3f43/edit/6aa48bd1-ce12-433f-b953-332d97dca2bc",
+          "downloadRequestedAt": "2026-11-30T01:48:24.164Z",
+          "downloadedAt": "2026-11-30T01:48:22.999502+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/A/ref.mp4",
+            "sha256": "6bd1df9f4a4fe5b277b7b3e3f6aeb98dc444f7590130e5981c0661bdac69cc63",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "378313"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Armored_monkey_warrior_flinching_381ebeca.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -64.0,
+              "max_volume": -33.5
+            }
+          },
+          "verifiedAt": "2026-11-30T01:49:44.692Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "5fc5cdf5fdf508157d76f058bb0a1a5de753c2a5dc7a83087a47359f92ef9da1",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/review.json"
+          }
+        },
+        {
+          "id": "SunWukongClone-HitReact-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+          "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature in the identical supplied Start and End images. Keep his sculpted monkey-warrior face, headband crown and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, single tall ornate staff upright in his right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/B/ref.mp4",
+            "sha256": "17b8b696b9721ccf7e90d8c9756211fbbc3d12115abb8aeaa12d8712091f7412"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/B/run.json",
+            "sha256": "2eff5eb11136ce1655f194949647391151869c3d69a72b92fa8cafd92bf25480"
+          },
+          "submittedAt": "2026-11-30T01:47:11.486Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "64d4ef54",
+          "mediaUrl": "https://flow.google.com/project/bbd9803f-d165-4830-8587-17b7e0eb3f43/edit/6d5bdfcd-a160-4845-89d2-913f83532f95",
+          "downloadRequestedAt": "2026-11-30T01:48:41.971Z",
+          "downloadedAt": "2026-11-30T01:48:40.870780+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/B/ref.mp4",
+            "sha256": "17b8b696b9721ccf7e90d8c9756211fbbc3d12115abb8aeaa12d8712091f7412",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "351347"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Armored_monkey_warrior_flinching_64d4ef54.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -26.4,
+              "max_volume": -3.8
+            }
+          },
+          "verifiedAt": "2026-11-30T01:49:44.692Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "5fc5cdf5fdf508157d76f058bb0a1a5de753c2a5dc7a83087a47359f92ef9da1",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/sun-wukong-clone-hit-f2.png",
+        "sha256": "890bc4cc73451d5a99fbd559b6fc99b4a53a806eb64972ca032ce560fa7929b4",
+        "proof": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/flow-native-hit-react.json",
+        "proofSHA256": "bd5d53f7061e3b4b8b872149155f5f9e46ca143c6dafa1d8d3e0c86b572b301b",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "5fc5cdf5fdf508157d76f058bb0a1a5de753c2a5dc7a83087a47359f92ef9da1",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/HitReact/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "SunWukongClone-Idle-A",
+  "nextGenerationVariant": "SunWukongClone-DeathSettle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -46181,17 +46988,17 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "SunWukongClone-Idle",
-    "projectTitle": "Unmatched — SunWukongClone Idle A-B",
+    "clip": "SunWukongClone-DeathSettle",
+    "projectTitle": "Unmatched — SunWukongClone DeathSettle A-B",
     "projectUrl": null,
     "status": "prepared",
     "input": {
       "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.png",
       "sha256": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
-      "endPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.png",
-      "endSHA256": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+      "endPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/sun-wukong-clone-death-f21.png",
+      "endSHA256": "9b6a6a4eaf695f0f6da7e06a7fb0669b0e71f874a95e63ad2f8667faf08dd49e",
       "flowAssetName": "gemini-landscape.png",
-      "flowEndAssetName": "gemini-landscape.png",
+      "flowEndAssetName": "sun-wukong-clone-death-f21.png",
       "profileCheck": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/side.png",
       "profileCheckSHA256": "796112083d8879b121aa2607a0ba7846eeeddc5054a41ffeaccedd5768315243",
       "studioReceipt": {
@@ -46211,71 +47018,71 @@
       "fighterKey": "SunWukongClone",
       "assetId": "ASSET-SUN-WUKONG-001",
       "sourceGate": "source_identified",
-      "runtimeAsset": "/Game/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_Idle.AM_SunWukongClone_Idle",
+      "runtimeAsset": "/Game/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_DeathSettle.AM_SunWukongClone_DeathSettle",
       "runtimeFPS": 24,
-      "runtimeIntervals": 56,
-      "runtimeKeys": 57,
-      "runtimeLoop": true,
-      "durationSeconds": 2.3333333333333335,
-      "nativeBoardFrame": 15,
+      "runtimeIntervals": 21,
+      "runtimeKeys": 22,
+      "runtimeLoop": false,
+      "durationSeconds": 0.875,
+      "nativeBoardFrame": 18,
       "installedAnimation": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_Idle.uasset",
-        "sha256": "2c135ce564ef978b62888aab8ef7efc73977ea5c744e11ccab55e1375a628762"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_DeathSettle.uasset",
+        "sha256": "86d9513b4389428c6d4f0229cbca7dc7297216e3a4c87d3018c37819443e5996"
       },
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261129-combat-motion-source/AM_SunWukongClone_Idle.fbx",
-        "sha256": "26c80714f4127c97d8c67ffaf9db24f162cdf010fb883fcc60651658bf6b57de"
-      }
+        "path": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261129-combat-motion-source/AM_SunWukongClone_DeathSettle.fbx",
+        "sha256": "18d3551358c0da96309760991a5c7551ae2a507669b347f1ce8f0f9ed1217cc4"
+      },
+      "terminalFrame": 21
     },
     "referenceTimingSeconds": {
       "holdStartUntil": 0.7,
-      "oneAccentAround": 1.4,
-      "exactEndFrom": 2.25,
+      "exactEndFrom": 2.2,
       "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/review.json",
     "variants": [
       {
-        "id": "SunWukongClone-Idle-A",
+        "id": "SunWukongClone-DeathSettle-A",
         "variant": "A",
         "status": "prepared",
-        "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
-        "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature in the identical supplied Start and End images. Keep his sculpted monkey-warrior face, headband crown and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, single tall ornate staff upright in his right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
-        "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/A/run.json",
+        "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+        "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted monkey-warrior face, headband crown and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, single tall ornate staff upright in his right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+        "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/A/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/A/run.json",
-          "sha256": "ee8f1c35f5de1de8e284dd77d8a8ad4d649c60d6ee316970f26ac8232d4e5160"
+          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/A/run.json",
+          "sha256": "8efea5a2e8f2245b2dd6f2fb1db052f1e73c15d8c284357e30e2829e8b7e28be"
         }
       },
       {
-        "id": "SunWukongClone-Idle-B",
+        "id": "SunWukongClone-DeathSettle-B",
         "variant": "B",
         "status": "prepared",
-        "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
-        "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature in the identical supplied Start and End images. Keep his sculpted monkey-warrior face, headband crown and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, single tall ornate staff upright in his right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
-        "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/B/run.json",
+        "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+        "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted monkey-warrior face, headband crown and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, single tall ornate staff upright in his right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+        "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/B/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/Idle/B/run.json",
-          "sha256": "ed1f182b47701069b6b16fcb403422377d511499f5f78eaffc31a7101fe0edff"
+          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/B/run.json",
+          "sha256": "60c57ce795ce0b3812416d8707982775ffbc81d2a72aeee7866129d35836857c"
         }
       }
     ],
-    "peakControl": {
+    "terminalControl": {
       "status": "control_prepared",
-      "frame": 15,
+      "frame": 21,
       "fps": 24,
-      "timeSeconds": 0.625,
-      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/sun-wukong-clone-idle-f15.png",
-      "sha256": "82e3cff28a6c883c0ecfbc3a406cfc08a75e83ae30511a269a4294fa33889e10",
-      "proof": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/flow-native-idle.json",
-      "proofSHA256": "8176d9c2b4d3d205ca33f7aa010388ead0736a11a36f4d2b8775a1a3d06d9549",
-      "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      "timeSeconds": 0.875,
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/sun-wukong-clone-death-f21.png",
+      "sha256": "9b6a6a4eaf695f0f6da7e06a7fb0669b0e71f874a95e63ad2f8667faf08dd49e",
+      "proof": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/flow-native-death-settle.json",
+      "proofSHA256": "edefda33aecf32099a08bcf82a66ed7dd5fe698a7abde0e0b780070e2461ac08",
+      "use": "Upload this exact rendering for Flow End. Original stock is Start."
     }
   },
   "retainedGeminiDownloads": [
@@ -48516,6 +49323,48 @@
         "proof": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/flow-native-death-settle.json",
         "proofSHA256": "1f69d511cb726ce20041769e74b4f2c58aaf00e362e9d85f6f3ee57d1f7f963a",
         "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      }
+    },
+    "SunWukongClone-Idle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/sun-wukong-clone-idle-f15.png",
+        "sha256": "82e3cff28a6c883c0ecfbc3a406cfc08a75e83ae30511a269a4294fa33889e10",
+        "proof": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/flow-native-idle.json",
+        "proofSHA256": "8176d9c2b4d3d205ca33f7aa010388ead0736a11a36f4d2b8775a1a3d06d9549",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "SunWukongClone-LungeAttack": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/sun-wukong-clone-lunge-f7.png",
+        "sha256": "14d022c8d53e208063b992d586408c441a8acb532ed7bb85459527e2b70bb441",
+        "proof": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/flow-native-lunge.json",
+        "proofSHA256": "1af785a2d6093bc72c0c7c152a43990120baae5787c4f30a4a0c265364300075",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "SunWukongClone-HitReact": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/sun-wukong-clone-hit-f2.png",
+        "sha256": "890bc4cc73451d5a99fbd559b6fc99b4a53a806eb64972ca032ce560fa7929b4",
+        "proof": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/flow-native-hit-react.json",
+        "proofSHA256": "bd5d53f7061e3b4b8b872149155f5f9e46ca143c6dafa1d8d3e0c86b572b301b",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
       }
     }
   },

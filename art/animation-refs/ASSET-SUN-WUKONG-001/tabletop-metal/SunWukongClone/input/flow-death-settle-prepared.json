@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "SunWukongClone-DeathSettle",
+  "projectTitle": "Unmatched — SunWukongClone DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.png",
+    "sha256": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3",
+    "endPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/sun-wukong-clone-death-f21.png",
+    "endSHA256": "9b6a6a4eaf695f0f6da7e06a7fb0669b0e71f874a95e63ad2f8667faf08dd49e",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "sun-wukong-clone-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/side.png",
+    "profileCheckSHA256": "796112083d8879b121aa2607a0ba7846eeeddc5054a41ffeaccedd5768315243",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/gemini-landscape.json",
+      "sha256": "52653e0e8f2ce0d4b3ce34264fbbabce1b62fb1a9ce71e8e6ac7b166209cfccb"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "SunWukongClone",
+    "assetId": "ASSET-SUN-WUKONG-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_DeathSettle.AM_SunWukongClone_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_DeathSettle.uasset",
+      "sha256": "86d9513b4389428c6d4f0229cbca7dc7297216e3a4c87d3018c37819443e5996"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261129-combat-motion-source/AM_SunWukongClone_DeathSettle.fbx",
+      "sha256": "18d3551358c0da96309760991a5c7551ae2a507669b347f1ce8f0f9ed1217cc4"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "SunWukongClone-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted monkey-warrior face, headband crown and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, single tall ornate staff upright in his right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/A/run.json",
+        "sha256": "8efea5a2e8f2245b2dd6f2fb1db052f1e73c15d8c284357e30e2829e8b7e28be"
+      }
+    },
+    {
+      "id": "SunWukongClone-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted monkey-warrior face, headband crown and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, single tall ornate staff upright in his right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/DeathSettle/B/run.json",
+        "sha256": "60c57ce795ce0b3812416d8707982775ffbc81d2a72aeee7866129d35836857c"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/sun-wukong-clone-death-f21.png",
+    "sha256": "9b6a6a4eaf695f0f6da7e06a7fb0669b0e71f874a95e63ad2f8667faf08dd49e",
+    "proof": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/flow-native-death-settle.json",
+    "proofSHA256": "edefda33aecf32099a08bcf82a66ed7dd5fe698a7abde0e0b780070e2461ac08",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}
