@@ -2,20 +2,151 @@
   "id": "WaywardSister2-DeathSettle-A",
   "clip": "WaywardSister2-DeathSettle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/input/gemini-landscape.png",
     "sha256": "6ba10fadef4f877e276f871c07736981411f47cdfd734bea894c5f6dbd907641",
-    "profileCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/input/side.png"
+    "endPath": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/input/wayward-sister-2-death-f21.png",
+    "endSHA256": "fbc521815cfb0ae21adedb86188825ffb84e83fcaff59de87be30e0d7602a2a3",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "wayward-sister-2-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/input/side.png",
+    "profileCheckSHA256": "2ae2d705227dae37f9589538453835728dc2260c63d0e478f24a02e3444f397c",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/input/gemini-landscape.json",
+      "sha256": "73f8e5ab4a928b43330893740ffb15b0a7e35635971ccca9955243811bdf2b2e"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Палочка слева, травы у пояса сохраняют форму. Оседает с палочкой у колена и низкой головой. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver hooded forest witch tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her draped hood, sculpted face, long wavy hair, layered ragged robes with hanging herb bundles at the waist, boots planted on their marks, empty gesturing right hand, single tall twisted feather-topped staff upright in her left hand resting on the pedestal, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/f98f1a2d-770f-48b0-be77-87bc91aa6dd3",
+  "runtimeBaseline": {
+    "fighterKey": "WaywardSister2",
+    "assetId": "ASSET-WAYWARD-SISTER-2-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/WaywardSister2/H2Anim/AM_WaywardSister2_DeathSettle.AM_WaywardSister2_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/WaywardSister2/H2Anim/AM_WaywardSister2_DeathSettle.uasset",
+      "sha256": "f13f7456518ca040480fb4f689cbbf106a88b6a0aa008e88543f49ae7d692c48"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-2-001/20261129-combat-motion-source/AM_WaywardSister2_DeathSettle.fbx",
+      "sha256": "aeff6b3cca1b11ec9ba6bc30b083ba91555864d2ab81d31692ed66413e3a4aef"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+  "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/DeathSettle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/DeathSettle/A/ref.mp4",
+    "sha256": "a0bec0d4001a3b2e568f769b87928ced5edf23e8d690194c52b32e2cb19650e8"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/DeathSettle/A/run.json",
+    "sha256": "0427728e7d01353459b2be0db75b106f732417f73d773c80e506845988ced004"
+  },
+  "submittedAt": "2026-11-30T00:16:32.002Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "47662811",
+  "mediaUrl": "https://flow.google.com/project/f98f1a2d-770f-48b0-be77-87bc91aa6dd3/edit/90f07177-d6c9-4249-b7ef-8548e6a83755",
+  "downloadRequestedAt": "2026-11-30T00:19:02.426Z",
+  "downloadedAt": "2026-11-30T00:19:01.151421+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/DeathSettle/A/ref.mp4",
+    "sha256": "a0bec0d4001a3b2e568f769b87928ced5edf23e8d690194c52b32e2cb19650e8",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "375039"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/DeathSettle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 66,
+        "seconds": 2.75
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_witch_bowing_head_47662811.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -59.5,
+      "max_volume": -33.7
+    }
+  },
+  "verifiedAt": "2026-11-30T00:20:32.915Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "52ee91af1ff523c74d2e7bae00f8195ca4f78598dcf19e6f95fd799d94ab8b6d",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Палочка слева, травы у пояса сохраняют форму. Оседает с палочкой у колена и низкой головой. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/f98f1a2d-770f-48b0-be77-87bc91aa6dd3"
 }

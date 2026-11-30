@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "WaywardSister2-LungeAttack",
+  "projectTitle": "Unmatched — WaywardSister2 LungeAttack A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/input/gemini-landscape.png",
+    "sha256": "6ba10fadef4f877e276f871c07736981411f47cdfd734bea894c5f6dbd907641",
+    "endPath": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/input/gemini-landscape.png",
+    "endSHA256": "6ba10fadef4f877e276f871c07736981411f47cdfd734bea894c5f6dbd907641",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/input/side.png",
+    "profileCheckSHA256": "2ae2d705227dae37f9589538453835728dc2260c63d0e478f24a02e3444f397c",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/input/gemini-landscape.json",
+      "sha256": "73f8e5ab4a928b43330893740ffb15b0a7e35635971ccca9955243811bdf2b2e"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "WaywardSister2",
+    "assetId": "ASSET-WAYWARD-SISTER-2-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/WaywardSister2/H2Anim/AM_WaywardSister2_LungeAttack.AM_WaywardSister2_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/WaywardSister2/H2Anim/AM_WaywardSister2_LungeAttack.uasset",
+      "sha256": "16c54ecd87ca3eefd03e7b5d8161f942732b974b4513be40de0cba66fb8f0619"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-2-001/20261129-combat-motion-source/AM_WaywardSister2_LungeAttack.fbx",
+      "sha256": "3a68e304de9051d76fd1ff42997f57aac46851486aa094cf302fa32288d77438"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.45,
+    "exactEndFrom": 1.9,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/LungeAttack/review.json",
+  "variants": [
+    {
+      "id": "WaywardSister2-LungeAttack-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+      "prompt": "Four seconds of the exact silver hooded forest witch tabletop miniature in the identical supplied Start and End images. Keep her draped hood, sculpted face, long wavy hair, layered ragged robes with hanging herb bundles at the waist, boots planted on their marks, empty gesturing right hand, single tall twisted feather-topped staff upright in her left hand resting on the pedestal, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+      "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/LungeAttack/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/LungeAttack/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/LungeAttack/A/run.json",
+        "sha256": "b6348a45b2116a50b4e74cef930b45f12074ce420a9c31b0f6251d5428d02cda"
+      }
+    },
+    {
+      "id": "WaywardSister2-LungeAttack-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+      "prompt": "Four seconds of the exact silver hooded forest witch tabletop miniature in the identical supplied Start and End images. Keep her draped hood, sculpted face, long wavy hair, layered ragged robes with hanging herb bundles at the waist, boots planted on their marks, empty gesturing right hand, single tall twisted feather-topped staff upright in her left hand resting on the pedestal, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/LungeAttack/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/LungeAttack/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/LungeAttack/B/run.json",
+        "sha256": "1a85b3689301ae93fc8ff3226e8d5027e3cad5c39e5bec31f1b0e13ec90995c8"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 7,
+    "fps": 24,
+    "timeSeconds": 0.2916666666666667,
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/input/wayward-sister-2-lunge-f7.png",
+    "sha256": "7bbecd0b89d098ac6c155c6ef24bb2e991468dec7d60ae79afea9f0d52795393",
+    "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/input/flow-native-lunge.json",
+    "proofSHA256": "36a3e9858e1a91c5c6949fd6b6cf3bf6b318edc390e45b1cd0a157b7f2648b8e",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "WaywardSister2-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "61ed716bb6cf5b98da247cc2a0e2b92d065f762a9459c6564475b3438249a479",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-32.8 dBFS) and Y (-39.0 dBFS) exceed -60 dBFS. X is a turntable spin with ghosting and unheld tail; Y provides a clean subtle idle concept (f16-f72, peak f40 mad 5.56) with locked pedestal (1.98)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -32.8 dBFS, Y -39.0 dBFS > -60 dBFS); X breaks at f4 into a turntable spin with ghosting and unreturned tail (f93 8.62), while Y has lower-body sway (4.34), late recovery past f54 (f72), and tail drift (f93 3.75 / lo_S 3.28)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks immediately at f4 (up_S 7.22, lo_S 9.83; startHoldF0_16_maxUpS 10.66) into a turntable rotation with ghosted double-exposure at f62-f82 peaking at f42 (maxUpperVsStart 15.99, maxLowerVsStart 14.21), and fails tail return (tailF72_end_maxUpE 13.71, f93 up_E 8.62 / lo_S 11.10). Non-silent audio (-32.8 dBFS).",
+    "Y": "Holds f0-f16 cleanly (startHoldF0_16_maxUpS 2.48), breaks at f20 (2.97) into subtle breathing/sway peaking at f40 (maxUpperVsStart 5.56, maxLowerVsStart 4.34, maxPedestalVsStart 1.98), lingers past f54 until f72-f84 (2.92-2.85), then drifts slightly at f92-f93 (f93 up_E 3.75, tailF72_end_maxUpE 3.75, tailF85_end_maxLoS 3.28). Non-silent audio (-39.0 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_WaywardSister2_Idle remains authority. Both variants fail silent audio (-32.8 / -39.0 dBFS); X is a turntable spin with ghosting and non-returning tail; Y lingers past f54 with lower-body sway (4.34) and f92-f93 tail drift (primary noted Y f16-f72 subtle idle as timing_cue_only, adversarial rejected due to lower-body sway, late recovery, and tail drift)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/Idle/A/ref.mp4",
+      "sha256": "f2f25bcea0ab725ba84f4f8eceef8008717d41c276f85129b6c655e3286b59c6"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/Idle/B/ref.mp4",
+      "sha256": "98feda02d2025a0230050a4aef89c9d1053ce6bc88ee731467827df96a1bca9a"
+    }
+  ],
+  "packet": {
+    "packetId": "61ed716bb6cf5b98da247cc2a0e2b92d065f762a9459c6564475b3438249a479",
+    "clipId": "WaywardSister2-Idle",
+    "variantMapSha256": "3c462ea28dc4631e34c93c8fa517f6fb879cb290ba0479ab33965ff7f2ae6878",
+    "payloadSha256": {
+      "brief.md": "8e3da7a914dad407d4cfbcc70057becb636ff60e46019a7e5bfcfabb58142ac4",
+      "end.png": "6ba10fadef4f877e276f871c07736981411f47cdfd734bea894c5f6dbd907641",
+      "figure.png": "6ba10fadef4f877e276f871c07736981411f47cdfd734bea894c5f6dbd907641",
+      "metrics.json": "72ea45d06a1209232fff0cf5d3bb46ca42b8c7ef90f86dda3573b116dead50d7",
+      "native-f15.png": "467fbfb907df85b26b13d58b3aa4d8738e3c472f88dac5fe075f0ae7b0a536d2",
+      "profile.png": "2ae2d705227dae37f9589538453835728dc2260c63d0e478f24a02e3444f397c",
+      "X-dense.jpg": "5669df25f0d7f4bf7f43e822ba7fb269d5e3b692a0cae6a18a338e317377d67e",
+      "X-frames.jpg": "050a8bc5d908c1e8056726481a1acccb5af3f54515f1f54208eef1f38ab8669a",
+      "X.mp4": "56e7292cd28679f13594ed2b7ab25aa97318edab51c7ef0aa673cbca7d237cfb",
+      "Y-dense.jpg": "cc276fe6d018294264f079c02744c992b860ce135b373b0eceb855a1d5ab3020",
+      "Y-frames.jpg": "7035528827d4a89e35a90814f4dc6378f9906a786927ba2cdaf60a971dc98238",
+      "Y.mp4": "eba3cc76028d215ad0bb855f7ab30343f391319b8a2bc9eca259e3fb752368fd"
+    }
+  }
+}
