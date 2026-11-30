@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Loki-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "5aaa22b89251af3783c7c0ba0aae5c5f0705bf23c9d066eeb9fabc8dbbe41712",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-54.6 dBFS) and Y (-12.8 dBFS) fail silent audio (> -60 dBFS). X is a slow featureless drift (mad 4.85 at f42) with no recoil flinch; Y is an oversized yaw/stagger with severe pedestal shift (5.13), lower-body displacement (6.79), and tail breakout (f93 6.34)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-54.6 dBFS) and Y (-12.8 dBFS) fail silent audio (> -60 dBFS). X is a slow tiny drift peaking late at f42 (4.85) with no flinch; Y is an oversized yaw/pedestal orbit (ped_S 5.13, tailF72_end_maxUpE 8.62) breaking out at f93 (6.34)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Fails silent audio (max_volume -54.6 dBFS, mean -69.3 dBFS). Fails to produce a crisp hit-flinch: creeps early from f8-f16 (2.45-3.00) into a slow, tiny yaw/drift peaking late at f42-f44 (mad 4.85, maxLowerVsStart 3.19, maxPedestalVsStart 2.14) and settling slowly back to 2.78-3.02 at f84-f93 (tailF72_end_maxUpE 3.60).",
+    "Y": "Fails silent audio loudly (max_volume -12.8 dBFS, mean -52.1 dBFS). Holds f0-f24 (startHoldF0_16_maxUpS 2.08), breaks at f28 (3.26) into an oversized ~60-frame crouch/stagger and ~90-degree turntable yaw/pedestal orbit across f32-f76 (peak f40 mad 15.68, maxPedestalVsStart 5.13 at f52, maxLowerVsStart 6.79 at f64), misses f44 recovery (tailF72_end_maxUpE 8.62), and breaks out at the tail (f92-f93 5.75-6.34, tailF85_end_maxLoS 4.33)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Loki_HitReact remains authority. Both variants fail silent audio (-54.6 / -12.8 dBFS); X drifts slowly with no crisp recoil flinch (f42 mad 4.85), while Y executes an oversized ~90-degree turntable yaw/stagger with severe pedestal orbit (5.13), lower-body displacement (6.79), and f93 tail breakout (6.34)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/ref.mp4",
+      "sha256": "9253fe11fa75b7eea597bf3c99e22a4ed09922a5fad55db2bd2e4ae39139946f"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/B/ref.mp4",
+      "sha256": "e92153fbe89ecc20d5af41046cee65069f7ec1e545432e039fd48fe02c6745d1"
+    }
+  ],
+  "packet": {
+    "packetId": "5aaa22b89251af3783c7c0ba0aae5c5f0705bf23c9d066eeb9fabc8dbbe41712",
+    "clipId": "Loki-HitReact",
+    "variantMapSha256": "58e8bf00bd06656f91b628cbf4988acbf0ff3fcecb2d5b309c9ca78ff1191fac",
+    "payloadSha256": {
+      "brief.md": "f5f309bf7470bbb48504fb546345b80ba59b8b60274ac03a6e46314f889096ad",
+      "end.png": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+      "figure.png": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+      "metrics.json": "5376579b240521daaf9b6acf0441247e61c5f084725bf86747d04aad671a676c",
+      "native-f2.png": "762bfa9e3ea4460d772989eba181ecba8bfc1785150e631b83eaa8a367832c5c",
+      "profile.png": "9a768cb85db8720508d6dad2c15311a105c5bb9bf59e60e8d33ec53bfd65021f",
+      "X-dense.jpg": "54477076c8a83d545e0e72646d1a22aaebe2cd39d0c99475b5492a113e9dea9a",
+      "X-frames.jpg": "7628ae6a0b91a192899ecab201b0f6a1099dfd07e0e0acf52d4f963d85f4a9ed",
+      "X.mp4": "070022a1d3cd64013779f6bb6eebdd384f3ecb6d34ec4372e0e1cab4e12e8b06",
+      "Y-dense.jpg": "9555a85b8cca70f23b5a2be1a9d07ba05d313af7a6c12b6e9a5cd84098b7d1a4",
+      "Y-frames.jpg": "4c791f998e19965ffc9e3b7ad69ad11a7343a4e023d8e459ffeabf7b0e3a3db2",
+      "Y.mp4": "887c0dbebaca321d67d1afa2e50e3d26c659df918f3d48ddab175219358e8554"
+    }
+  }
+}

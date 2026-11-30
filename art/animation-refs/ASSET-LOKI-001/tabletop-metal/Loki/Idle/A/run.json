@@ -2,21 +2,150 @@
   "id": "Loki-Idle-A",
   "clip": "Loki-Idle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
-  "browser": null,
-  "client": "Gemini desktop app",
+  "status": "verified",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "client": "Google Flow in Chrome",
   "preparedAt": "2026-11-28T19:44:57+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
     "sha256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
-    "profileCheck": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/side.png"
+    "endPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
+    "endSHA256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/side.png",
+    "profileCheckSHA256": "9a768cb85db8720508d6dad2c15311a105c5bb9bf59e60e8d33ec53bfd65021f",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.json",
+      "sha256": "4304f95ff7e38bf6930bd683f592613c5f75cb3c54703c664b2cd7531c6fb833"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Кинжал в правой руке, свободная левая ладонь, плащ и силуэт головы из стартового кадра. Keep the same rigid dagger in the right hand and the left palm empty. Keep the existing cloak and head silhouette. Do not add horns, replicas, or magical effects. Рассматривает раскрытую левую ладонь, низкий кинжал едва меняет угол. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver trickster prince tabletop miniature in the identical supplied Start and End images. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/6eb85fb0-ac51-403f-89ee-5fa342607b1f",
+  "runtimeBaseline": {
+    "fighterKey": "Loki",
+    "assetId": "ASSET-LOKI-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_Idle.AM_Loki_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Loki/H2Anim/AM_Loki_Idle.uasset",
+      "sha256": "407e4ffce406485f149af93f2e95c959bab47925799f753eb0397819a0090c6a"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261129-combat-motion-source/AM_Loki_Idle.fbx",
+      "sha256": "9d645ee17459d1de0dcce204b6700019fa5b85dbdf1307583d23b5fdc673b30b"
+    }
+  },
+  "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+  "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/ref.mp4",
+    "sha256": "c849b127b133701f5f8726606ba0f2ef4590791f7ad31d2fad2eb7fa5eba681b"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/run.json",
+    "sha256": "f18e961c9b9286636f90017d0107c66388e2de7c2d9da72d0b863b11728a36bf"
+  },
+  "submittedAt": "2026-11-30T04:06:15.764Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "10a6e7bb",
+  "mediaUrl": "https://flow.google.com/project/6eb85fb0-ac51-403f-89ee-5fa342607b1f/edit/f13dba52-49f4-4448-96f2-46e5a86d6b07",
+  "downloadRequestedAt": "2026-11-30T04:08:37.088Z",
+  "downloadedAt": "2026-11-30T04:08:36.052332+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/ref.mp4",
+    "sha256": "c849b127b133701f5f8726606ba0f2ef4590791f7ad31d2fad2eb7fa5eba681b",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "349620"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 20,
+        "seconds": 0.833
+      },
+      {
+        "frame": 32,
+        "seconds": 1.333
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 62,
+        "seconds": 2.583
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_prince_head_scan_anima…_10a6e7bb.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -71.4,
+      "max_volume": -58.1
+    }
+  },
+  "verifiedAt": "2026-11-30T04:10:18.355Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "a9ece6602ed6d9f3b7c841cc1190168dce026a727a063bdd8f82c32ca00a8589",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Кинжал в правой руке, свободная левая ладонь, плащ и силуэт головы из стартового кадра. Keep the same rigid dagger in the right hand and the left palm empty. Keep the existing cloak and head silhouette. Do not add horns, replicas, or magical effects. Рассматривает раскрытую левую ладонь, низкий кинжал едва меняет угол. Return to the exact starting pose, then hold that pose through the last frame.",
+  "conversationUrl": "https://flow.google.com/project/6eb85fb0-ac51-403f-89ee-5fa342607b1f"
 }

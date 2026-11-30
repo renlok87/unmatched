@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Loki-DeathSettle",
+  "projectTitle": "Unmatched — Loki DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
+    "sha256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+    "endPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/loki-death-f21.png",
+    "endSHA256": "d728f6a19793af20fcf90a77dc63081206c6ea06712a82ab5c513547cc5231d3",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "loki-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/side.png",
+    "profileCheckSHA256": "9a768cb85db8720508d6dad2c15311a105c5bb9bf59e60e8d33ec53bfd65021f",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.json",
+      "sha256": "4304f95ff7e38bf6930bd683f592613c5f75cb3c54703c664b2cd7531c6fb833"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Loki",
+    "assetId": "ASSET-LOKI-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_DeathSettle.AM_Loki_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Loki/H2Anim/AM_Loki_DeathSettle.uasset",
+      "sha256": "fbee9cea7da017b675611c0296b239fe22b1099409199a34a9bc0b1652fd738f"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261129-combat-motion-source/AM_Loki_DeathSettle.fbx",
+      "sha256": "e6751e699d2b8d0a80d339c0021e449d0e40ea0f15b241c2543a19c68c8f592c"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "Loki-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver trickster prince tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/A/run.json",
+        "sha256": "f296e169c2016df38155004b295a7f45c6eda2713fb52463274f141bc9fe00be"
+      }
+    },
+    {
+      "id": "Loki-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver trickster prince tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/B/run.json",
+        "sha256": "4b736beed6d3f05b93c13df5b20dd2cbd8ab8b09adaed7e47521b40b0080c65b"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/loki-death-f21.png",
+    "sha256": "d728f6a19793af20fcf90a77dc63081206c6ea06712a82ab5c513547cc5231d3",
+    "proof": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/flow-native-death-settle.json",
+    "proofSHA256": "46b190a873ab8f8b81d622f5f48ea397492fbc33e23c5deb755e8e0176fbbb7a",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

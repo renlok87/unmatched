@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Loki-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "a9ece6602ed6d9f3b7c841cc1190168dce026a727a063bdd8f82c32ca00a8589",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-58.1 dBFS) and Y (-42.2 dBFS) fail silent audio (> -60 dBFS). Both also break start hold immediately at f4 (startHoldF0_16_maxUpS 5.75 / 5.27), shift lower body (5.62 / 5.72), peak/return late (tailF72_end_maxUpE 6.4 / 6.78), and rebound at f93 (4.42 / 3.91)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-58.1 dBFS) and Y (-42.2 dBFS) fail silent audio (> -60 dBFS), and both break start hold at f4 into slow turntable yaws (maxLowerVsStart 5.62 / 5.72) with late peaks (f48 / f42) and unheld tails (f93 up_E 4.42 / 3.91)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks start hold immediately at f4 (up_S 3.39, lo_S 2.42; startHoldF0_16_maxUpS 5.75) into a slow full-body turntable yaw peaking late at f48 (maxUpperVsStart 7.64, maxLowerVsStart 5.62, maxPedestalVsStart 2.30), touches f88 (3.05), and fails tail return at f92-f93 (f93 up_E 4.42, lo_S 3.32, tailF72_end_maxUpE 6.40). Non-silent audio (-58.1 dBFS).",
+    "Y": "Breaks start hold immediately at f4 (up_S 3.00, f8 3.99; startHoldF0_16_maxUpS 5.27) into a slow full-body turntable yaw peaking late at f42 (maxUpperVsStart 7.66, maxLowerVsStart 5.72, maxPedestalVsStart 2.17), touches f88 (2.93), and fails tail return at f92-f93 (f93 up_E 3.91, lo_S 2.72, tailF72_end_maxUpE 6.78). Non-silent audio (-42.2 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Loki_Idle remains authority. Both variants fail silent audio (-58.1 / -42.2 dBFS), break start hold at f4 into slow turntable yaws (maxLowerVsStart 5.62 / 5.72), peak/return late (f48 / f42; tailF72_end_maxUpE 6.40 / 6.78), and rebound at f93 (up_E 4.42 / 3.91)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/ref.mp4",
+      "sha256": "c849b127b133701f5f8726606ba0f2ef4590791f7ad31d2fad2eb7fa5eba681b"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/B/ref.mp4",
+      "sha256": "8e5923e3f0280b67860084a5d8c8a00d3eeec5a95c10d11a49526843b1ccbaed"
+    }
+  ],
+  "packet": {
+    "packetId": "a9ece6602ed6d9f3b7c841cc1190168dce026a727a063bdd8f82c32ca00a8589",
+    "clipId": "Loki-Idle",
+    "variantMapSha256": "82b124e96a6905a188904aa90e0bf599ae5781e2945d54bb78cbd61f240e9ab8",
+    "payloadSha256": {
+      "brief.md": "115fab6d11a36965197cb61d8fde7764496473a60b97ad91c18e2b2ce8d156f0",
+      "end.png": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+      "figure.png": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+      "metrics.json": "d19d7e90348ba51cdb4690fb96628d318017b068d389adb9a8e213c257b0fa18",
+      "native-f15.png": "f2dc68b40738112eeccef31e9b456986bc4844ec13e8f72a5a6b58c72fe65164",
+      "profile.png": "9a768cb85db8720508d6dad2c15311a105c5bb9bf59e60e8d33ec53bfd65021f",
+      "X-dense.jpg": "3eba04ca1233999f783c6fd89980a6c0671bcc0a74368e842e6f009854d1d66b",
+      "X-frames.jpg": "037814a22c8933869324d9f3758871be96e60b45bad6cfc1e8093fed1425d1b7",
+      "X.mp4": "4e1d2afcae67875da00e63d6bd797253ef1513285fc444e2125af2ca4141c3f3",
+      "Y-dense.jpg": "4cb31427dcbbb18ce5a6ff6bdcdc9e62a9f531814421fef904249e4cbdd4d9eb",
+      "Y-frames.jpg": "693ad5f1a7184121f53298108326dee605253c0915d3caf22ef0fed7f1ab6555",
+      "Y.mp4": "49536f228e44b7bf1d2db4dea4b810cdb5d1f6959f53e13c452536861a9a26fa"
+    }
+  }
+}

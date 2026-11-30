@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Loki-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "089699a31a0af509d52326769b753d77a893bf0aba6f42dbc4e4af5d10805272",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-5.6 dBFS) and Y (-47.3 dBFS) fail silent audio (> -60 dBFS). Neither settles cleanly into end.png by f53 and holds through f95: X squats into a deep crouch (lo_S 8.83, up_E 11.39) and rebounds at f93 (up_E 7.17); Y overshoots into a deep bow (up_E 10.90) and rebounds at f93 (up_E 5.88)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake for both: non-silent audio (-5.6 / -47.3 dBFS) and neither settles into end.png (tailF72_end_maxUpE 10.94 / 10.15; X squats deeply with maxLowerVsStart 8.83, Y overshoots into a deep bow and breaks early at f16 up_S 4.69, and both rebound at f92-f93)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max_volume -5.6 dBFS, mean -20.0 dBFS). Holds f0-f20 (startHoldF0_16_maxUpS 2.13), breaks at f24 (3.70), squats into a deep crouch across f44-f76 (peak f60 mad 12.40, maxLowerVsStart 8.83 at f64, f60 up_E 11.39), briefly passes near end.png at f88 (up_E 3.18), and rebounds back up at f92-f93 (f93 up_E 7.17; tailF72_end_maxUpE 10.94).",
+    "Y": "Non-silent audio (max_volume -47.3 dBFS, mean -59.8 dBFS). Breaks start hold early at f16 (up_S 4.69, startHoldF0_16_maxUpS 4.69), passes near end.png at f24 (up_E 5.55), overshoots End into a deep waist bow across f40-f72 (peak f64 mad 12.15, up_E 10.90), touches up_E 3.06 at f88, and rebounds back up at f92-f93 (f93 up_E 5.88, tailF85_end_maxLoS 3.91; tailF72_end_maxUpE 10.15)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Loki_DeathSettle remains authority. Both variants fail silent audio (-5.6 / -47.3 dBFS) and fail to settle into end.png by f53 and hold through f95 (tailF72_end_maxUpE 10.94 / 10.15): X squats deeply into a crouch (lo_S 8.83) and Y overshoots into a deep waist bow after an early f16 break (4.69), with both rebounding at f92-f93."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/A/ref.mp4",
+      "sha256": "13cc2e01a8c68209cc2ae47c794e3cce66d765479575ce16fed79871d32733fe"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/B/ref.mp4",
+      "sha256": "a45c1fdeb3bcbedb232b23c1f3906ff37eb511b087bdf39cfc469e6b06b53cb7"
+    }
+  ],
+  "packet": {
+    "packetId": "089699a31a0af509d52326769b753d77a893bf0aba6f42dbc4e4af5d10805272",
+    "clipId": "Loki-DeathSettle",
+    "variantMapSha256": "510a99e1760bec32bf64c48b82a28cc7070ef033c06ce1026a538f24232a9213",
+    "payloadSha256": {
+      "brief.md": "4bc85a5f9f55ce4e2f717d4117ae13ae075b7cbf17d0ac9670cd41ee240d19ce",
+      "end.png": "d728f6a19793af20fcf90a77dc63081206c6ea06712a82ab5c513547cc5231d3",
+      "figure.png": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+      "metrics.json": "82e2f07a4368ba1d81782307ed9aa3c5aaf9f375c481a4640cde510762482c5f",
+      "profile.png": "9a768cb85db8720508d6dad2c15311a105c5bb9bf59e60e8d33ec53bfd65021f",
+      "X-dense.jpg": "e3731b37704951a9d344f5c14a28f46c069417cff9502a4e5d948362f70bb5fa",
+      "X-frames.jpg": "fab48623e6577eaaebd599afb6159238b18d284099e5f475c34d75c327a674fa",
+      "X.mp4": "1d99d09b1255db96fe6f4663ec0f9dfaf6730725837a205a0fb8a0e921a0f925",
+      "Y-dense.jpg": "b0ce7b246853a9701c44861d2c89a550f03bd0834da78eb464b3df82194b3e7a",
+      "Y-frames.jpg": "ccf89a7c41590fd6d4f0ea8f67f37a81a3eba7c7b5dfcc9a1b9de24f3e0cf438",
+      "Y.mp4": "aa9fb1d5a4993bd8b8c9fd6a7e1be554472b40e445cc5c95b9e29d4694146c56"
+    }
+  }
+}

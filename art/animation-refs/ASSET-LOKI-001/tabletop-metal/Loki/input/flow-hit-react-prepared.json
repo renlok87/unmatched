@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Loki-HitReact",
+  "projectTitle": "Unmatched — Loki HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
+    "sha256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+    "endPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
+    "endSHA256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/side.png",
+    "profileCheckSHA256": "9a768cb85db8720508d6dad2c15311a105c5bb9bf59e60e8d33ec53bfd65021f",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.json",
+      "sha256": "4304f95ff7e38bf6930bd683f592613c5f75cb3c54703c664b2cd7531c6fb833"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Loki",
+    "assetId": "ASSET-LOKI-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_HitReact.AM_Loki_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Loki/H2Anim/AM_Loki_HitReact.uasset",
+      "sha256": "0ae5cd4a78a62003562ee93ce8a4f1723787ab2b52c5a91ef0a192368280c6de"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261129-combat-motion-source/AM_Loki_HitReact.fbx",
+      "sha256": "309604e258b367f92a489a02e9e84c208b22ca51b9d015434a50f11979a48880"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/review.json",
+  "variants": [
+    {
+      "id": "Loki-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver trickster prince tabletop miniature in the identical supplied Start and End images. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/run.json",
+        "sha256": "0a92d28095217317b63a0231316c3e9969df1a9d266ba271c154b170d1062b75"
+      }
+    },
+    {
+      "id": "Loki-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver trickster prince tabletop miniature in the identical supplied Start and End images. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/B/run.json",
+        "sha256": "ce251b6ab44595c1701a0e1755bd9e52d8cfdf4f2e2af1248eaa1689e65e0820"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/loki-hit-f2.png",
+    "sha256": "762bfa9e3ea4460d772989eba181ecba8bfc1785150e631b83eaa8a367832c5c",
+    "proof": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/flow-native-hit-react.json",
+    "proofSHA256": "455cbe29c4e1a667c6a27b3e287874a56c1b8d9a4de29fa634f5ae29941e816b",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

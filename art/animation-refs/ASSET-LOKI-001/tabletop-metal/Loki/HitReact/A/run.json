@@ -2,21 +2,150 @@
   "id": "Loki-HitReact-A",
   "clip": "Loki-HitReact",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
-  "browser": null,
-  "client": "Gemini desktop app",
+  "status": "verified",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "client": "Google Flow in Chrome",
   "preparedAt": "2026-11-28T19:44:57+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
     "sha256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
-    "profileCheck": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/side.png"
+    "endPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
+    "endSHA256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/side.png",
+    "profileCheckSHA256": "9a768cb85db8720508d6dad2c15311a105c5bb9bf59e60e8d33ec53bfd65021f",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.json",
+      "sha256": "4304f95ff7e38bf6930bd683f592613c5f75cb3c54703c664b2cd7531c6fb833"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Кинжал в правой руке, свободная левая ладонь, плащ и силуэт головы из стартового кадра. Keep the same rigid dagger in the right hand and the left palm empty. Keep the existing cloak and head silhouette. Do not add horns, replicas, or magical effects. Резко убирает левое плечо от удара, клинок остаётся низко. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver trickster prince tabletop miniature in the identical supplied Start and End images. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/8dd08c03-caa1-48cf-be1c-b35a02cc16e8",
+  "runtimeBaseline": {
+    "fighterKey": "Loki",
+    "assetId": "ASSET-LOKI-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_HitReact.AM_Loki_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Loki/H2Anim/AM_Loki_HitReact.uasset",
+      "sha256": "0ae5cd4a78a62003562ee93ce8a4f1723787ab2b52c5a91ef0a192368280c6de"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261129-combat-motion-source/AM_Loki_HitReact.fbx",
+      "sha256": "309604e258b367f92a489a02e9e84c208b22ca51b9d015434a50f11979a48880"
+    }
+  },
+  "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+  "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/ref.mp4",
+    "sha256": "9253fe11fa75b7eea597bf3c99e22a4ed09922a5fad55db2bd2e4ae39139946f"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/run.json",
+    "sha256": "0a92d28095217317b63a0231316c3e9969df1a9d266ba271c154b170d1062b75"
+  },
+  "submittedAt": "2026-11-30T04:15:35.715Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "9cadcd67",
+  "mediaUrl": "https://flow.google.com/project/8dd08c03-caa1-48cf-be1c-b35a02cc16e8/edit/8b933961-76b0-474c-9eb2-8dd6b15dcfd5",
+  "downloadRequestedAt": "2026-11-30T04:17:42.803Z",
+  "downloadedAt": "2026-11-30T04:17:41.685948+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/ref.mp4",
+    "sha256": "9253fe11fa75b7eea597bf3c99e22a4ed09922a5fad55db2bd2e4ae39139946f",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "272483"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 20,
+        "seconds": 0.833
+      },
+      {
+        "frame": 34,
+        "seconds": 1.417
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 62,
+        "seconds": 2.583
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_flinching_on_tabletop_9cadcd67.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -69.3,
+      "max_volume": -54.6
+    }
+  },
+  "verifiedAt": "2026-11-30T04:19:25.899Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "5aaa22b89251af3783c7c0ba0aae5c5f0705bf23c9d066eeb9fabc8dbbe41712",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Кинжал в правой руке, свободная левая ладонь, плащ и силуэт головы из стартового кадра. Keep the same rigid dagger in the right hand and the left palm empty. Keep the existing cloak and head silhouette. Do not add horns, replicas, or magical effects. Резко убирает левое плечо от удара, клинок остаётся низко. Return to the exact starting pose, then hold that pose through the last frame.",
+  "conversationUrl": "https://flow.google.com/project/8dd08c03-caa1-48cf-be1c-b35a02cc16e8"
 }

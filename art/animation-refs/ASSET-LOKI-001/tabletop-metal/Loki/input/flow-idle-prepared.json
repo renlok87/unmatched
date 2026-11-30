@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Loki-Idle",
+  "projectTitle": "Unmatched — Loki Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
+    "sha256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+    "endPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
+    "endSHA256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/side.png",
+    "profileCheckSHA256": "9a768cb85db8720508d6dad2c15311a105c5bb9bf59e60e8d33ec53bfd65021f",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.json",
+      "sha256": "4304f95ff7e38bf6930bd683f592613c5f75cb3c54703c664b2cd7531c6fb833"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Loki",
+    "assetId": "ASSET-LOKI-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_Idle.AM_Loki_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Loki/H2Anim/AM_Loki_Idle.uasset",
+      "sha256": "407e4ffce406485f149af93f2e95c959bab47925799f753eb0397819a0090c6a"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261129-combat-motion-source/AM_Loki_Idle.fbx",
+      "sha256": "9d645ee17459d1de0dcce204b6700019fa5b85dbdf1307583d23b5fdc673b30b"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/review.json",
+  "variants": [
+    {
+      "id": "Loki-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver trickster prince tabletop miniature in the identical supplied Start and End images. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/run.json",
+        "sha256": "f18e961c9b9286636f90017d0107c66388e2de7c2d9da72d0b863b11728a36bf"
+      }
+    },
+    {
+      "id": "Loki-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver trickster prince tabletop miniature in the identical supplied Start and End images. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/B/run.json",
+        "sha256": "77092045954564170e6b6a11effa106f05279b50dbf336f775cbfabaa85620a2"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/loki-idle-f15.png",
+    "sha256": "f2dc68b40738112eeccef31e9b456986bc4844ec13e8f72a5a6b58c72fe65164",
+    "proof": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/flow-native-idle.json",
+    "proofSHA256": "e5e85aaae4479173799df17765b9f62116f8eaf8b8257e70920c9febf89ae57c",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

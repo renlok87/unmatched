@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-30T04:05:34+00:00",
+  "updatedAt": "2026-11-30T04:26:44+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -52619,9 +52619,1085 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Loki-Idle",
+      "projectTitle": "Unmatched — Loki Idle A-B",
+      "projectUrl": "https://flow.google.com/project/6eb85fb0-ac51-403f-89ee-5fa342607b1f",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
+        "sha256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+        "endPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
+        "endSHA256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/side.png",
+        "profileCheckSHA256": "9a768cb85db8720508d6dad2c15311a105c5bb9bf59e60e8d33ec53bfd65021f",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.json",
+          "sha256": "4304f95ff7e38bf6930bd683f592613c5f75cb3c54703c664b2cd7531c6fb833"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Loki",
+        "assetId": "ASSET-LOKI-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_Idle.AM_Loki_Idle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 56,
+        "runtimeKeys": 57,
+        "runtimeLoop": true,
+        "durationSeconds": 2.3333333333333335,
+        "nativeBoardFrame": 15,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Loki/H2Anim/AM_Loki_Idle.uasset",
+          "sha256": "407e4ffce406485f149af93f2e95c959bab47925799f753eb0397819a0090c6a"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-LOKI-001/20261129-combat-motion-source/AM_Loki_Idle.fbx",
+          "sha256": "9d645ee17459d1de0dcce204b6700019fa5b85dbdf1307583d23b5fdc673b30b"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "oneAccentAround": 1.4,
+        "exactEndFrom": 2.25,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/review.json",
+      "variants": [
+        {
+          "id": "Loki-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+          "prompt": "Four seconds of the exact silver trickster prince tabletop miniature in the identical supplied Start and End images. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+          "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/ref.mp4",
+            "sha256": "c849b127b133701f5f8726606ba0f2ef4590791f7ad31d2fad2eb7fa5eba681b"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/run.json",
+            "sha256": "f18e961c9b9286636f90017d0107c66388e2de7c2d9da72d0b863b11728a36bf"
+          },
+          "submittedAt": "2026-11-30T04:06:15.764Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "10a6e7bb",
+          "mediaUrl": "https://flow.google.com/project/6eb85fb0-ac51-403f-89ee-5fa342607b1f/edit/f13dba52-49f4-4448-96f2-46e5a86d6b07",
+          "downloadRequestedAt": "2026-11-30T04:08:37.088Z",
+          "downloadedAt": "2026-11-30T04:08:36.052332+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/ref.mp4",
+            "sha256": "c849b127b133701f5f8726606ba0f2ef4590791f7ad31d2fad2eb7fa5eba681b",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "349620"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_prince_head_scan_anima…_10a6e7bb.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -71.4,
+              "max_volume": -58.1
+            }
+          },
+          "verifiedAt": "2026-11-30T04:10:18.355Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "a9ece6602ed6d9f3b7c841cc1190168dce026a727a063bdd8f82c32ca00a8589",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/review.json"
+          }
+        },
+        {
+          "id": "Loki-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+          "prompt": "Four seconds of the exact silver trickster prince tabletop miniature in the identical supplied Start and End images. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/B/ref.mp4",
+            "sha256": "8e5923e3f0280b67860084a5d8c8a00d3eeec5a95c10d11a49526843b1ccbaed"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/B/run.json",
+            "sha256": "77092045954564170e6b6a11effa106f05279b50dbf336f775cbfabaa85620a2"
+          },
+          "submittedAt": "2026-11-30T04:07:18.221Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "4c94c0bb",
+          "mediaUrl": "https://flow.google.com/project/6eb85fb0-ac51-403f-89ee-5fa342607b1f/edit/7f4fb164-0fc8-46ed-a0dc-09231037ada7",
+          "downloadRequestedAt": "2026-11-30T04:08:56.962Z",
+          "downloadedAt": "2026-11-30T04:08:55.867347+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/B/ref.mp4",
+            "sha256": "8e5923e3f0280b67860084a5d8c8a00d3eeec5a95c10d11a49526843b1ccbaed",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "337001"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_prince_breathing_anima…_4c94c0bb.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -66.2,
+              "max_volume": -42.2
+            }
+          },
+          "verifiedAt": "2026-11-30T04:10:18.355Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "a9ece6602ed6d9f3b7c841cc1190168dce026a727a063bdd8f82c32ca00a8589",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/loki-idle-f15.png",
+        "sha256": "f2dc68b40738112eeccef31e9b456986bc4844ec13e8f72a5a6b58c72fe65164",
+        "proof": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/flow-native-idle.json",
+        "proofSHA256": "e5e85aaae4479173799df17765b9f62116f8eaf8b8257e70920c9febf89ae57c",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "a9ece6602ed6d9f3b7c841cc1190168dce026a727a063bdd8f82c32ca00a8589",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Loki-LungeAttack",
+      "projectTitle": "Unmatched — Loki LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/6cc3de22-0870-4885-b63a-adeae282b602",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
+        "sha256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+        "endPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
+        "endSHA256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/side.png",
+        "profileCheckSHA256": "9a768cb85db8720508d6dad2c15311a105c5bb9bf59e60e8d33ec53bfd65021f",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.json",
+          "sha256": "4304f95ff7e38bf6930bd683f592613c5f75cb3c54703c664b2cd7531c6fb833"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Loki",
+        "assetId": "ASSET-LOKI-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_LungeAttack.AM_Loki_LungeAttack",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 14,
+        "runtimeKeys": 15,
+        "runtimeLoop": false,
+        "durationSeconds": 0.5833333333333334,
+        "nativeBoardFrame": 7,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Loki/H2Anim/AM_Loki_LungeAttack.uasset",
+          "sha256": "a049022e43c10e2dabfa2a2a49a2950b6e83c32b7e35435f94bb0d12fb9d0016"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-LOKI-001/20261129-combat-motion-source/AM_Loki_LungeAttack.fbx",
+          "sha256": "5b78127f43e8915c1cfc03c3604647a03f9e57c00460a8fe6b4c18b2080c1ae8"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.45,
+        "exactEndFrom": 1.9,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/review.json",
+      "variants": [
+        {
+          "id": "Loki-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+          "prompt": "Four seconds of the exact silver trickster prince tabletop miniature in the identical supplied Start and End images. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+          "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/A/ref.mp4",
+            "sha256": "0337788eb6629d24d29f277b2b4f72d7d5bff59a97b1194039038e49a85253dd"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/A/run.json",
+            "sha256": "e3a7f89f5a50c4e284fb98597ca78dc192ad004b52e213b6200920eb7e210269"
+          },
+          "submittedAt": "2026-11-30T04:10:52.939Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "c73694fa",
+          "mediaUrl": "https://flow.google.com/project/6cc3de22-0870-4885-b63a-adeae282b602/edit/6e344c82-77a4-4b8d-863b-7ba40d5e4268",
+          "downloadRequestedAt": "2026-11-30T04:13:02.173Z",
+          "downloadedAt": "2026-11-30T04:13:01.066728+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/A/ref.mp4",
+            "sha256": "0337788eb6629d24d29f277b2b4f72d7d5bff59a97b1194039038e49a85253dd",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "331484"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_performing_weap…_c73694fa.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.1,
+              "max_volume": -29.4
+            }
+          },
+          "verifiedAt": "2026-11-30T04:14:38.536Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "e7037cf320c4f13a5ea9b563659ff1e940a33a90fea6cb9e24c9cdbcadf7fb65",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/review.json"
+          }
+        },
+        {
+          "id": "Loki-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+          "prompt": "Four seconds of the exact silver trickster prince tabletop miniature in the identical supplied Start and End images. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/B/ref.mp4",
+            "sha256": "ccf1e0c9acf89786238cc79f8a0b2571a6f58b1d31c512347ccb37802b1ef1cb"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/B/run.json",
+            "sha256": "f7018359dd7bdda0dc9e1d9594a5349701a60d034c9ea8d4add987df4e098592"
+          },
+          "submittedAt": "2026-11-30T04:11:54.272Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "521e990d",
+          "mediaUrl": "https://flow.google.com/project/6cc3de22-0870-4885-b63a-adeae282b602/edit/04b794c6-571b-4ad2-aa6a-1a8662086165",
+          "downloadRequestedAt": "2026-11-30T04:13:21.254Z",
+          "downloadedAt": "2026-11-30T04:13:20.033343+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/B/ref.mp4",
+            "sha256": "ccf1e0c9acf89786238cc79f8a0b2571a6f58b1d31c512347ccb37802b1ef1cb",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "419106"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_striking_with_d…_521e990d.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -54.6,
+              "max_volume": -23.9
+            }
+          },
+          "verifiedAt": "2026-11-30T04:14:38.536Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "e7037cf320c4f13a5ea9b563659ff1e940a33a90fea6cb9e24c9cdbcadf7fb65",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/loki-lunge-f7.png",
+        "sha256": "5b898f3f8b11b9a548ae0d477c235bdc855df5131d74e77cbc9770f4d1a245f4",
+        "proof": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/flow-native-lunge.json",
+        "proofSHA256": "3692cae8d92d180782b4db943c005bdef53264d13459ee2078f7b6cbd4a1f363",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "e7037cf320c4f13a5ea9b563659ff1e940a33a90fea6cb9e24c9cdbcadf7fb65",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Loki-HitReact",
+      "projectTitle": "Unmatched — Loki HitReact A-B",
+      "projectUrl": "https://flow.google.com/project/8dd08c03-caa1-48cf-be1c-b35a02cc16e8",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
+        "sha256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+        "endPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
+        "endSHA256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/side.png",
+        "profileCheckSHA256": "9a768cb85db8720508d6dad2c15311a105c5bb9bf59e60e8d33ec53bfd65021f",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.json",
+          "sha256": "4304f95ff7e38bf6930bd683f592613c5f75cb3c54703c664b2cd7531c6fb833"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Loki",
+        "assetId": "ASSET-LOKI-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_HitReact.AM_Loki_HitReact",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 10,
+        "runtimeKeys": 11,
+        "runtimeLoop": false,
+        "durationSeconds": 0.4166666666666667,
+        "nativeBoardFrame": 2,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Loki/H2Anim/AM_Loki_HitReact.uasset",
+          "sha256": "0ae5cd4a78a62003562ee93ce8a4f1723787ab2b52c5a91ef0a192368280c6de"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-LOKI-001/20261129-combat-motion-source/AM_Loki_HitReact.fbx",
+          "sha256": "309604e258b367f92a489a02e9e84c208b22ca51b9d015434a50f11979a48880"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.35,
+        "exactEndFrom": 1.85,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/review.json",
+      "variants": [
+        {
+          "id": "Loki-HitReact-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+          "prompt": "Four seconds of the exact silver trickster prince tabletop miniature in the identical supplied Start and End images. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/ref.mp4",
+            "sha256": "9253fe11fa75b7eea597bf3c99e22a4ed09922a5fad55db2bd2e4ae39139946f"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/run.json",
+            "sha256": "0a92d28095217317b63a0231316c3e9969df1a9d266ba271c154b170d1062b75"
+          },
+          "submittedAt": "2026-11-30T04:15:35.715Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "9cadcd67",
+          "mediaUrl": "https://flow.google.com/project/8dd08c03-caa1-48cf-be1c-b35a02cc16e8/edit/8b933961-76b0-474c-9eb2-8dd6b15dcfd5",
+          "downloadRequestedAt": "2026-11-30T04:17:42.803Z",
+          "downloadedAt": "2026-11-30T04:17:41.685948+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/ref.mp4",
+            "sha256": "9253fe11fa75b7eea597bf3c99e22a4ed09922a5fad55db2bd2e4ae39139946f",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "272483"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_flinching_on_tabletop_9cadcd67.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -69.3,
+              "max_volume": -54.6
+            }
+          },
+          "verifiedAt": "2026-11-30T04:19:25.899Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "5aaa22b89251af3783c7c0ba0aae5c5f0705bf23c9d066eeb9fabc8dbbe41712",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/review.json"
+          }
+        },
+        {
+          "id": "Loki-HitReact-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+          "prompt": "Four seconds of the exact silver trickster prince tabletop miniature in the identical supplied Start and End images. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/B/ref.mp4",
+            "sha256": "e92153fbe89ecc20d5af41046cee65069f7ec1e545432e039fd48fe02c6745d1"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/B/run.json",
+            "sha256": "ce251b6ab44595c1701a0e1755bd9e52d8cfdf4f2e2af1248eaa1689e65e0820"
+          },
+          "submittedAt": "2026-11-30T04:16:34.981Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "724c7117",
+          "mediaUrl": "https://flow.google.com/project/8dd08c03-caa1-48cf-be1c-b35a02cc16e8/edit/9e98ede3-308f-4776-b74a-36719f97da1b",
+          "downloadRequestedAt": "2026-11-30T04:18:06.167Z",
+          "downloadedAt": "2026-11-30T04:18:05.074895+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/B/ref.mp4",
+            "sha256": "e92153fbe89ecc20d5af41046cee65069f7ec1e545432e039fd48fe02c6745d1",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "402331"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_prince_absorbs_sharp_i…_724c7117.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -52.1,
+              "max_volume": -12.8
+            }
+          },
+          "verifiedAt": "2026-11-30T04:19:25.899Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "5aaa22b89251af3783c7c0ba0aae5c5f0705bf23c9d066eeb9fabc8dbbe41712",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/loki-hit-f2.png",
+        "sha256": "762bfa9e3ea4460d772989eba181ecba8bfc1785150e631b83eaa8a367832c5c",
+        "proof": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/flow-native-hit-react.json",
+        "proofSHA256": "455cbe29c4e1a667c6a27b3e287874a56c1b8d9a4de29fa634f5ae29941e816b",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "5aaa22b89251af3783c7c0ba0aae5c5f0705bf23c9d066eeb9fabc8dbbe41712",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Loki-DeathSettle",
+      "projectTitle": "Unmatched — Loki DeathSettle A-B",
+      "projectUrl": "https://flow.google.com/project/cd7c36e6-2b50-40b4-a190-a738e369ffa2",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
+        "sha256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+        "endPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/loki-death-f21.png",
+        "endSHA256": "d728f6a19793af20fcf90a77dc63081206c6ea06712a82ab5c513547cc5231d3",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "loki-death-f21.png",
+        "profileCheck": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/side.png",
+        "profileCheckSHA256": "9a768cb85db8720508d6dad2c15311a105c5bb9bf59e60e8d33ec53bfd65021f",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.json",
+          "sha256": "4304f95ff7e38bf6930bd683f592613c5f75cb3c54703c664b2cd7531c6fb833"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Loki",
+        "assetId": "ASSET-LOKI-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_DeathSettle.AM_Loki_DeathSettle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 21,
+        "runtimeKeys": 22,
+        "runtimeLoop": false,
+        "durationSeconds": 0.875,
+        "nativeBoardFrame": 18,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Loki/H2Anim/AM_Loki_DeathSettle.uasset",
+          "sha256": "fbee9cea7da017b675611c0296b239fe22b1099409199a34a9bc0b1652fd738f"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-LOKI-001/20261129-combat-motion-source/AM_Loki_DeathSettle.fbx",
+          "sha256": "e6751e699d2b8d0a80d339c0021e449d0e40ea0f15b241c2543a19c68c8f592c"
+        },
+        "terminalFrame": 21
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "exactEndFrom": 2.2,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/review.json",
+      "variants": [
+        {
+          "id": "Loki-DeathSettle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+          "prompt": "Four seconds of the exact silver trickster prince tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+          "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/A/ref.mp4",
+            "sha256": "13cc2e01a8c68209cc2ae47c794e3cce66d765479575ce16fed79871d32733fe"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/A/run.json",
+            "sha256": "f296e169c2016df38155004b295a7f45c6eda2713fb52463274f141bc9fe00be"
+          },
+          "submittedAt": "2026-11-30T04:20:39.645Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "eaf3c82e",
+          "mediaUrl": "https://flow.google.com/project/cd7c36e6-2b50-40b4-a190-a738e369ffa2/edit/5dcf83e7-099d-4014-a1e3-7ff9281c09cb",
+          "downloadRequestedAt": "2026-11-30T04:23:04.908Z",
+          "downloadedAt": "2026-11-30T04:23:03.856493+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/A/ref.mp4",
+            "sha256": "13cc2e01a8c68209cc2ae47c794e3cce66d765479575ce16fed79871d32733fe",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "356944"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 66,
+                "seconds": 2.75
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_prince_bowing_and_posing_eaf3c82e.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -59.8,
+              "max_volume": -47.3
+            }
+          },
+          "verifiedAt": "2026-11-30T04:24:46.003Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "089699a31a0af509d52326769b753d77a893bf0aba6f42dbc4e4af5d10805272",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/review.json"
+          }
+        },
+        {
+          "id": "Loki-DeathSettle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+          "prompt": "Four seconds of the exact silver trickster prince tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+          "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/B/ref.mp4",
+            "sha256": "a45c1fdeb3bcbedb232b23c1f3906ff37eb511b087bdf39cfc469e6b06b53cb7"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/B/run.json",
+            "sha256": "4b736beed6d3f05b93c13df5b20dd2cbd8ab8b09adaed7e47521b40b0080c65b"
+          },
+          "submittedAt": "2026-11-30T04:21:51.054Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "7a954b38",
+          "mediaUrl": "https://flow.google.com/project/cd7c36e6-2b50-40b4-a190-a738e369ffa2/edit/a50b32e2-2fa8-401c-835b-0f5e5b1ef99e",
+          "downloadRequestedAt": "2026-11-30T04:23:25.383Z",
+          "downloadedAt": "2026-11-30T04:23:24.138611+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/B/ref.mp4",
+            "sha256": "a45c1fdeb3bcbedb232b23c1f3906ff37eb511b087bdf39cfc469e6b06b53cb7",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "371694"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 66,
+                "seconds": 2.75
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_prince_shifting_pose_7a954b38.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -20.0,
+              "max_volume": -5.6
+            }
+          },
+          "verifiedAt": "2026-11-30T04:24:46.003Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "089699a31a0af509d52326769b753d77a893bf0aba6f42dbc4e4af5d10805272",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/review.json"
+          }
+        }
+      ],
+      "terminalControl": {
+        "status": "control_prepared",
+        "frame": 21,
+        "fps": 24,
+        "timeSeconds": 0.875,
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/loki-death-f21.png",
+        "sha256": "d728f6a19793af20fcf90a77dc63081206c6ea06712a82ab5c513547cc5231d3",
+        "proof": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/flow-native-death-settle.json",
+        "proofSHA256": "46b190a873ab8f8b81d622f5f48ea397492fbc33e23c5deb755e8e0176fbbb7a",
+        "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "089699a31a0af509d52326769b753d77a893bf0aba6f42dbc4e4af5d10805272",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Loki-Idle-A",
+  "nextGenerationVariant": "YennengaArcher-Idle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -52637,22 +53713,22 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "Loki-Idle",
-    "projectTitle": "Unmatched — Loki Idle A-B",
+    "clip": "YennengaArcher-Idle",
+    "projectTitle": "Unmatched — YennengaArcher Idle A-B",
     "projectUrl": null,
     "status": "prepared",
     "input": {
-      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
-      "sha256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
-      "endPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.png",
-      "endSHA256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+      "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/gemini-landscape.png",
+      "sha256": "c87370a9c1f82fb5e1a632d861bd234301139b17ac725337a0980f0148e3b738",
+      "endPath": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/gemini-landscape.png",
+      "endSHA256": "c87370a9c1f82fb5e1a632d861bd234301139b17ac725337a0980f0148e3b738",
       "flowAssetName": "gemini-landscape.png",
       "flowEndAssetName": "gemini-landscape.png",
-      "profileCheck": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/side.png",
-      "profileCheckSHA256": "9a768cb85db8720508d6dad2c15311a105c5bb9bf59e60e8d33ec53bfd65021f",
+      "profileCheck": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/side.png",
+      "profileCheckSHA256": "a7dc5cadee47892118e17e2d5be45c454bfa6af90904829b570a299233ffb1ce",
       "studioReceipt": {
-        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/gemini-landscape.json",
-        "sha256": "4304f95ff7e38bf6930bd683f592613c5f75cb3c54703c664b2cd7531c6fb833"
+        "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/gemini-landscape.json",
+        "sha256": "466bed3955ae6aa20f2de8669de76c4948c38a30916bcb1f97722532e97e6da3"
       },
       "studioRecipe": {
         "path": "tools/art/render_tabletop_gemini_input.py",
@@ -52664,10 +53740,10 @@
       ]
     },
     "runtimeBaseline": {
-      "fighterKey": "Loki",
-      "assetId": "ASSET-LOKI-001",
+      "fighterKey": "YennengaArcher",
+      "assetId": "ASSET-YENNENGA-ARCHER-001",
       "sourceGate": "source_identified",
-      "runtimeAsset": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_Idle.AM_Loki_Idle",
+      "runtimeAsset": "/Game/PipelineCandidates/YennengaArcher/H2Anim/AM_YennengaArcher_Idle.AM_YennengaArcher_Idle",
       "runtimeFPS": 24,
       "runtimeIntervals": 56,
       "runtimeKeys": 57,
@@ -52675,12 +53751,12 @@
       "durationSeconds": 2.3333333333333335,
       "nativeBoardFrame": 15,
       "installedAnimation": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Loki/H2Anim/AM_Loki_Idle.uasset",
-        "sha256": "407e4ffce406485f149af93f2e95c959bab47925799f753eb0397819a0090c6a"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/YennengaArcher/H2Anim/AM_YennengaArcher_Idle.uasset",
+        "sha256": "135f72316796f9d4dd1b7cfed12601973210967597c905bb74f792fda8544082"
       },
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-LOKI-001/20261129-combat-motion-source/AM_Loki_Idle.fbx",
-        "sha256": "9d645ee17459d1de0dcce204b6700019fa5b85dbdf1307583d23b5fdc673b30b"
+        "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261129-combat-motion-source/AM_YennengaArcher_Idle.fbx",
+        "sha256": "6d1684175c6bcec104c8869570cca59172380b83376769f1a06080ac0d6016ec"
       }
     },
     "referenceTimingSeconds": {
@@ -52689,36 +53765,36 @@
       "exactEndFrom": 2.25,
       "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/Idle/review.json",
     "variants": [
       {
-        "id": "Loki-Idle-A",
+        "id": "YennengaArcher-Idle-A",
         "variant": "A",
         "status": "prepared",
         "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
-        "prompt": "Four seconds of the exact silver trickster prince tabletop miniature in the identical supplied Start and End images. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
-        "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/run.json",
+        "prompt": "Four seconds of the exact silver African warrior archer tabletop miniature in the identical supplied Start and End images. Keep his headband over tight-curled hair, sculpted profile face, closed mouth, draped shoulder shawl and patterned warrior tunic, strapped sandals planted on their marks, single tall recurve bow with taut bowstring held upright in his left hand, empty right hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+        "resultReceipt": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/Idle/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/Idle/A/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/run.json",
-          "sha256": "f18e961c9b9286636f90017d0107c66388e2de7c2d9da72d0b863b11728a36bf"
+          "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/Idle/A/run.json",
+          "sha256": "b622a071d712e1b8fee07e8050f9a6a27044721a164baf17876dd6a0da6b73c2"
         }
       },
       {
-        "id": "Loki-Idle-B",
+        "id": "YennengaArcher-Idle-B",
         "variant": "B",
         "status": "prepared",
         "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
-        "prompt": "Four seconds of the exact silver trickster prince tabletop miniature in the identical supplied Start and End images. Keep his windswept wavy hair, sculpted smiling face, closed mouth, shoulder-draped sash and belted knee-length tunic, cuffed boots planted on their marks, single short curved dagger held downward in his right hand, gesturing open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
-        "resultReceipt": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/B/run.json",
+        "prompt": "Four seconds of the exact silver African warrior archer tabletop miniature in the identical supplied Start and End images. Keep his headband over tight-curled hair, sculpted profile face, closed mouth, draped shoulder shawl and patterned warrior tunic, strapped sandals planted on their marks, single tall recurve bow with taut bowstring held upright in his left hand, empty right hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+        "resultReceipt": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/Idle/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/Idle/B/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/B/run.json",
-          "sha256": "77092045954564170e6b6a11effa106f05279b50dbf336f775cbfabaa85620a2"
+          "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/Idle/B/run.json",
+          "sha256": "66ab0961a2d5a281f6627e73c9b917f2ce41be71006ce385d1836301b089bf8b"
         }
       }
     ],
@@ -52727,10 +53803,10 @@
       "frame": 15,
       "fps": 24,
       "timeSeconds": 0.625,
-      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/loki-idle-f15.png",
-      "sha256": "f2dc68b40738112eeccef31e9b456986bc4844ec13e8f72a5a6b58c72fe65164",
-      "proof": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/flow-native-idle.json",
-      "proofSHA256": "e5e85aaae4479173799df17765b9f62116f8eaf8b8257e70920c9febf89ae57c",
+      "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/yennenga-archer-idle-f15.png",
+      "sha256": "e0714a98364067c122140bc93577c315a2dbfb4e80578f096a54d7c86a3f4f86",
+      "proof": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/flow-native-idle.json",
+      "proofSHA256": "a028af00eb81d54d69763587103fb530e00b8cb7e0ec9ee09c0c2605000bcdb9",
       "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
     }
   },
@@ -55322,6 +56398,62 @@
         "proof": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/flow-native-idle.json",
         "proofSHA256": "facd88c735cf4fe9cc59281e68a140a397d168983a76d47c8321c5aa221535a0",
         "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "Loki-Idle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/loki-idle-f15.png",
+        "sha256": "f2dc68b40738112eeccef31e9b456986bc4844ec13e8f72a5a6b58c72fe65164",
+        "proof": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/flow-native-idle.json",
+        "proofSHA256": "e5e85aaae4479173799df17765b9f62116f8eaf8b8257e70920c9febf89ae57c",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "Loki-LungeAttack": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/loki-lunge-f7.png",
+        "sha256": "5b898f3f8b11b9a548ae0d477c235bdc855df5131d74e77cbc9770f4d1a245f4",
+        "proof": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/flow-native-lunge.json",
+        "proofSHA256": "3692cae8d92d180782b4db943c005bdef53264d13459ee2078f7b6cbd4a1f363",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "Loki-HitReact": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/loki-hit-f2.png",
+        "sha256": "762bfa9e3ea4460d772989eba181ecba8bfc1785150e631b83eaa8a367832c5c",
+        "proof": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/flow-native-hit-react.json",
+        "proofSHA256": "455cbe29c4e1a667c6a27b3e287874a56c1b8d9a4de29fa634f5ae29941e816b",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "Loki-DeathSettle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 21,
+        "fps": 24,
+        "timeSeconds": 0.875,
+        "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/loki-death-f21.png",
+        "sha256": "d728f6a19793af20fcf90a77dc63081206c6ea06712a82ab5c513547cc5231d3",
+        "proof": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/flow-native-death-settle.json",
+        "proofSHA256": "46b190a873ab8f8b81d622f5f48ea397492fbc33e23c5deb755e8e0176fbbb7a",
+        "use": "Upload this exact rendering for Flow End. Original stock is Start."
       }
     }
   },

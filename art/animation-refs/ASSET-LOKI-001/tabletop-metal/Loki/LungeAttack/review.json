@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Loki-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "e7037cf320c4f13a5ea9b563659ff1e940a33a90fea6cb9e24c9cdbcadf7fb65",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-29.4 dBFS) and Y (-23.9 dBFS) fail silent audio (> -60 dBFS). X provides a clean timing_cue_only dagger slash in f12-f44 with stable tail hold (f44-f93 <= 2.90), though early (f12, peak f26) with pedestal shift (3.42); Y fails on massive pedestal orbit (9.06), weapon enlargement (f52), and late recovery (f58 peak, tailF72_end_maxUpE 9.51)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-29.4 dBFS) and Y (-23.9 dBFS) fail silent audio (> -60 dBFS). X breaks early at f12 (startHoldF0_16_maxUpS 8.85) with pedestal shift (3.42) and dagger blur; Y performs a massive pedestal orbit (9.06) and late multi-beat lunge (f58 mad 14.36, tailF72_end_maxUpE 9.51) with dagger mutation."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks start hold very early at f12 (up_S 7.06; startHoldF0_16_maxUpS 8.85), executes a cross-body forward dagger slash peaking early at f26 (maxUpperVsStart 14.05, maxLowerVsStart 4.33, maxPedestalVsStart 3.42) with dagger blur/elongation at f24-f30, then recovers cleanly by f44 (2.18) and holds motionless through f93 (tailF72_end_maxUpE 2.90, tailF85_end_maxPedS 2.05, tailF85_end_maxLoS 2.17). Non-silent audio (-29.4 dBFS).",
+    "Y": "Holds f0-f24 (startHoldF0_16_maxUpS 2.12), then executes an oversized multi-beat wide-stride lunge and massive camera/pedestal orbit across f28-f76 (maxPedestalVsStart 9.06 at f60, maxLowerVsStart 8.92) peaking late at f58 (maxUpperVsStart 14.36) with dagger mutating into a broadsword at f52, recovering late at f80-f93 (2.73-2.97, tailF72_end_maxUpE 9.51). Loud audio (-23.9 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Loki_LungeAttack remains authority. Both variants fail silent audio (-29.4 / -23.9 dBFS); Y performs a massive pedestal orbit (9.06), weapon enlargement into a broadsword (f52), and late multi-beat lunge peaking at f58 (tailF72_end_maxUpE 9.51). Primary noted X f12-f44 dagger slash as timing_cue_only, while adversarial rejected due to f12 early break (8.85), f24-f30 dagger blur/elongation, f26 early peak, and 3.42 pedestal shift."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/A/ref.mp4",
+      "sha256": "0337788eb6629d24d29f277b2b4f72d7d5bff59a97b1194039038e49a85253dd"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/B/ref.mp4",
+      "sha256": "ccf1e0c9acf89786238cc79f8a0b2571a6f58b1d31c512347ccb37802b1ef1cb"
+    }
+  ],
+  "packet": {
+    "packetId": "e7037cf320c4f13a5ea9b563659ff1e940a33a90fea6cb9e24c9cdbcadf7fb65",
+    "clipId": "Loki-LungeAttack",
+    "variantMapSha256": "079041bee7bc1b4bd4501a44f6a4ca0c404b6e87c77dbe9850d70e5875e2c509",
+    "payloadSha256": {
+      "brief.md": "d6966cb78f6a2931d3c30d5a5614eadf12b61bd3ee0205ce5d10bcd8bc78f5a1",
+      "end.png": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+      "figure.png": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9",
+      "metrics.json": "4c98ed892153e2a9739070893c9f75e0b5d95f16aae8e4ec060ee529bff0737a",
+      "native-f7.png": "5b898f3f8b11b9a548ae0d477c235bdc855df5131d74e77cbc9770f4d1a245f4",
+      "profile.png": "9a768cb85db8720508d6dad2c15311a105c5bb9bf59e60e8d33ec53bfd65021f",
+      "X-dense.jpg": "83a565872240bbaf0903ae6cccfc19ce131150ccbb247998bcf854013f31a669",
+      "X-frames.jpg": "c66cda372fc78caecedaeb89c752ada9904d79a7e21d0df918d33f1ac5fb6bab",
+      "X.mp4": "454fe2ee679d8560bac29d0d0abfacdfd7ae9350f43f23b04fc6578bf1a31abd",
+      "Y-dense.jpg": "33dfeb136881f1c777162180d1705cfc882ed12301bbe7b451008e4253527ec1",
+      "Y-frames.jpg": "1688efaa007243783d8bab902b34ff0b4e8cbe2644d8b85be63870a6634614e0",
+      "Y.mp4": "74266125a5df9e3efd18802657d7c57ecb150ca98c92a7dfb9723762e19e5d0e"
+    }
+  }
+}
