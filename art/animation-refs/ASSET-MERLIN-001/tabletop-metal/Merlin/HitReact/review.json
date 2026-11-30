@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Merlin-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "0871e1da8b746efd188cf1cd068e9086907c436bf63309bbfd042c735d01205c",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Both variants fail silent audio (X -20.9 dBFS, Y -18.2 dBFS > -60 dBFS) and show pedestal/lower shifts during recoil (X ped_S 5.24/lo_S 15.82; Y ped_S 4.50/lo_S 14.61). Y is preferred conceptually for a single crisp flinch and exact f44-f93 recovery/hold (vs X's multi-beat f36-f68 stagger/arm-raise and tailF72_end_maxUpE 8.32), yielding a timing_cue_only window at f12-f44."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake for both: non-silent audio (-20.9 / -18.2 dBFS), double-beat lingering past f44 through f76 in X (tailF72_end_maxUpE 8.32, ped_S 5.24), and early start-hold break (f12 up_S 11.48) with large lower-body/pedestal shift (lo_S 14.61, ped_S 4.50) in Y despite clean f44-f93 tail hold."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max_volume -20.9 dBFS, mean -60.3 dBFS). Holds f0-f24 (startHoldF0_16_maxUpS 2.27), breaks at f28 (up_S 6.90) into a double-beat hunch/twist and high left-arm raise across f36-f68 (peak f44 mad 14.54, f62 up_S 14.46, maxLowerVsStart 15.82, maxPedestalVsStart 5.24), lingering past f44 through f76 (tailF72_end_maxUpE 8.32) before settling late at f82-f93 (up_E 2.73-2.94).",
+    "Y": "Non-silent audio (max_volume -18.2 dBFS, mean -58.1 dBFS). Holds f0-f8 (2.23-2.28), breaks very early at f12 (up_S 11.48, startHoldF0_16_maxUpS 14.13) into a single compact recoil flinch across f16-f32 with large lower-body and pedestal shift peaking at f17 (mad 14.65, maxLowerVsStart 14.61, maxPedestalVsStart 4.50), then recovers cleanly to end.png by f44 (up_E 2.35, lo_S 2.24, ped_S 1.62) and holds motionless through f93 (tailF72_end_maxUpE 2.79, tailF85_end_maxPedS 2.10, tailF85_end_maxLoS 2.42)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Merlin_HitReact remains authority. Both variants fail silent audio (-20.9 / -18.2 dBFS) and incur large lower-body and pedestal shifts (X lo_S 15.82 / ped_S 5.24; Y lo_S 14.61 / ped_S 4.50); X also lingers past f44 in a multi-beat hunch/arm-raise (tailF72_end_maxUpE 8.32). Both reviewers agree Y is the preferred concept for its single crisp flinch and exact f44-f93 tail hold (tailF72_end_maxUpE 2.79); primary proposed Y f12-f44 as timing_cue_only, while adversarial rejected transfer due to the ~14-frame early f12 break (11.48) and large lower-body/pedestal shift."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "B",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/A/ref.mp4",
+      "sha256": "258f6714d85369d6e491ed78d6bbb85d4819bccc9eab5324a591f90b5201ee92"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/B/ref.mp4",
+      "sha256": "1070b70f57bcf0266f509ad580e269516adb8e6843dedaccb4fe82c9bf840bfe"
+    }
+  ],
+  "packet": {
+    "packetId": "0871e1da8b746efd188cf1cd068e9086907c436bf63309bbfd042c735d01205c",
+    "clipId": "Merlin-HitReact",
+    "variantMapSha256": "a7bf11f1de56d62d5db2f5032de534f41df89e7aca8a40305d9f14d312b2f8f1",
+    "payloadSha256": {
+      "brief.md": "3f9b637596cfd4f8ba838debe0f241b0f9efa87ed407251726dca57e685caaa4",
+      "end.png": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99",
+      "figure.png": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99",
+      "metrics.json": "9c1c305928322abc5e581f90df31f3907c09e4156d1fddffb89de04ce9f3ae14",
+      "native-f2.png": "68cb87d091b72d1d13cc9e862c4ebcc680334e2db630afabeb68a53aee36ed34",
+      "profile.png": "5969fca9ef14c57c3a54208fa904bb2d3ee813c29fed27709861df44f3afbcf7",
+      "X-dense.jpg": "bad33fe055db5dbfda03dfbfb64e932c41043332ce499c4e12e7e1f1e69341b0",
+      "X-frames.jpg": "6d6f19dab3d77a5dd22dfe3985cefa1211964388bf897c3069b2ba8d8898282e",
+      "X.mp4": "7f91120752d28ec33a052561aaa60c5d627295cb99a7ce141347681a7ad5946d",
+      "Y-dense.jpg": "af1553e5e3df2a21d5928d0072649cd197c626678426255034a15181562ecd3c",
+      "Y-frames.jpg": "ce89fa5306ea1bb1a482c84750a744b68c536f26d6eafa78e04754cbf0f0c101",
+      "Y.mp4": "0e6c46d361ee5c2626bffa6826ae49e0857e557e7b0be1848dc9ac261cdb6e7b"
+    }
+  }
+}

@@ -3,21 +3,42 @@
   "clip": "Merlin-DeathSettle",
   "variant": "A",
   "status": "verified",
-  "provider": "Google Gemini",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T19:10:20+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/gemini-landscape.png",
     "sha256": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99",
-    "profileCheck": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/side.png"
+    "endPath": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/merlin-death-f21.png",
+    "endSHA256": "0962af919a2c391446c05b6f0c27b0d343d40b42e52456aaee3860c5fe08d549",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "merlin-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/side.png",
+    "profileCheckSHA256": "5969fca9ef14c57c3a54208fa904bb2d3ee813c29fed27709861df44f3afbcf7",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/gemini-landscape.json",
+      "sha256": "71e9138ef3ac7c5f4b36dbe988a22918b2793b48ef78055a834a4e3d3086bccc"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Посох в правой руке, обе стопы и наконечник на подставке в стойке. Сгибает колени и опускает голову, посох стабилизирует позу. Begin in the original pose and show one continuous action. Keep the same hood and cloak silhouette and one rigid staff in Merlin’s right hand. Preserve its original shape and continuous grip. Keep both feet and the staff tip planted. Lower through the knees with the head down and hold the final lowered stance through the last frame. For this locked camera, the right-hand staff remains on the viewer’s left throughout. Keep the free left hand on the viewer’s right. Do not mirror the figure or swap the staff to the other hand. The uploaded figure represents the fictional Arthurian wizard Merlin as an original silver tabletop sculpture. Preserve the provided sculpted face under its hood.",
+  "prompt": "Four seconds of the exact silver hooded elder wizard tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his deep robe hood, long sculpted beard, closed mouth, embroidered full-length wizard robes with belt, boots planted on their marks, single tall gnarled crystal-tipped staff upright in his right hand resting on the pedestal, empty left hand resting at his belt, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
   "previousAttempts": [
     {
       "submittedAt": null,
@@ -27,16 +48,16 @@
       "blocker": "В меню Upload & tools Google Gemini Create video остаётся disabled после загрузки аккаунта. В 20:34 по Екатеринбургу в новой беседе подтверждены отключённая Create video и доступная Create image. Интерфейс не показывает причину или время восстановления. Merlin DeathSettle A ещё не отправлен."
     }
   ],
-  "submittedAt": "2026-11-28T00:51:51+05:00",
-  "conversationUrl": "https://gemini.google.com/u/1/app/aea96941e060d62a?pli=1&pageId=none",
-  "downloadedAt": "2026-11-28T00:53:41+05:00",
+  "submittedAt": "2026-11-30T05:26:40.633Z",
+  "conversationUrl": "https://flow.google.com/project/a9b33266-5aa4-474f-90d2-d1257b5dedc1",
+  "downloadedAt": "2026-11-30T05:28:26.202260+00:00",
   "output": {
     "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/DeathSettle/A/ref.mp4",
-    "sha256": "8b6dace8f69ef36de49e06b45862e02bbe8097fbef7a41295b8c290895774829",
+    "sha256": "33346bae4f768e63db90ce2f2f494255e3332277cc5792cff94c40b8076fc931",
     "format": {
       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
-      "duration": "10.026667",
-      "size": "2165265"
+      "duration": "3.920000",
+      "size": "413564"
     },
     "streams": [
       {
@@ -45,13 +66,15 @@
         "width": 1280,
         "height": 720,
         "avg_frame_rate": "24/1",
-        "nb_frames": "240"
+        "nb_frames": "94",
+        "nb_read_frames": "94"
       },
       {
         "codec_name": "aac",
         "codec_type": "audio",
         "avg_frame_rate": "0/0",
-        "nb_frames": "470"
+        "nb_frames": "186",
+        "nb_read_frames": "184"
       }
     ],
     "decode": "pass",
@@ -62,19 +85,78 @@
         "seconds": 0.0
       },
       {
-        "frame": 72,
-        "seconds": 3.0
+        "frame": 17,
+        "seconds": 0.708
       },
       {
-        "frame": 143,
-        "seconds": 5.958
+        "frame": 30,
+        "seconds": 1.25
       },
       {
-        "frame": 239,
-        "seconds": 9.958
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 66,
+        "seconds": 2.75
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
       }
-    ]
+    ],
+    "downloadedFilename": "Wizard_miniature_bowing_head_f3d0504b.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -66.8,
+      "max_volume": -46.1
+    }
   },
-  "verifiedAt": "2026-11-28T00:53:46+05:00",
-  "visualCheck": "Четыре кадра (0.000, 3.000, 5.958 и 9.958 с): корпус и голова опускаются, последняя поза удерживается на двух последних кадрах. Серебряная фигура целиком остаётся в кадре, ракурс и круглая подставка визуально стабильны. Посох остаётся в правой руке слева для зрителя и слегка наклоняется. Одежда частично закрывает ноги, поэтому контакт обеих стоп в движении не подтверждён. AAC не бесшумный: средний уровень −38.6 dB, пик −22.0 dB. Оригинальный файл сохранён."
+  "verifiedAt": "2026-11-30T05:30:05.367Z",
+  "visualCheck": "Четыре кадра (0.000, 3.000, 5.958 и 9.958 с): корпус и голова опускаются, последняя поза удерживается на двух последних кадрах. Серебряная фигура целиком остаётся в кадре, ракурс и круглая подставка визуально стабильны. Посох остаётся в правой руке слева для зрителя и слегка наклоняется. Одежда частично закрывает ноги, поэтому контакт обеих стоп в движении не подтверждён. AAC не бесшумный: средний уровень −38.6 dB, пик −22.0 dB. Оригинальный файл сохранён.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/a9b33266-5aa4-474f-90d2-d1257b5dedc1",
+  "runtimeBaseline": {
+    "fighterKey": "Merlin",
+    "assetId": "ASSET-MERLIN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Merlin/H2Anim/AM_Merlin_DeathSettle.AM_Merlin_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Merlin/H2Anim/AM_Merlin_DeathSettle.uasset",
+      "sha256": "09e4b8126db8a98d405b4107af9703f0a7c43c40c2b0344305da32d27d543d2d"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-MERLIN-001/20261129-combat-motion-source/AM_Merlin_DeathSettle.fbx",
+      "sha256": "272b1847fceea0074595261633aa835f213c89dcb8dcaa6a728e1597da8c489e"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+  "resultReceipt": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/DeathSettle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/DeathSettle/A/ref.mp4",
+    "sha256": "33346bae4f768e63db90ce2f2f494255e3332277cc5792cff94c40b8076fc931"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/DeathSettle/A/run.json",
+    "sha256": "af3905713d9836ca50ebb257c9fda19becdf56c76f82070e1899c0d21396684c"
+  },
+  "inputVerified": true,
+  "downloadedFileSuffix": "f3d0504b",
+  "mediaUrl": "https://flow.google.com/project/a9b33266-5aa4-474f-90d2-d1257b5dedc1/edit/3b1c2ba5-cca9-4a02-bbf2-50aa6d5e9c9b",
+  "downloadRequestedAt": "2026-11-30T05:28:27.368Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "bd1003b8b1466c545b00a114514b30846158344040c9cf22356af1eb995dad72",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Посох в правой руке, обе стопы и наконечник на подставке в стойке. Сгибает колени и опускает голову, посох стабилизирует позу. Begin in the original pose and show one continuous action. Keep the same hood and cloak silhouette and one rigid staff in Merlin’s right hand. Preserve its original shape and continuous grip. Keep both feet and the staff tip planted. Lower through the knees with the head down and hold the final lowered stance through the last frame. For this locked camera, the right-hand staff remains on the viewer’s left throughout. Keep the free left hand on the viewer’s right. Do not mirror the figure or swap the staff to the other hand. The uploaded figure represents the fictional Arthurian wizard Merlin as an original silver tabletop sculpture. Preserve the provided sculpted face under its hood.",
+  "client": "Google Flow in Chrome"
 }

@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Merlin-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "bd1003b8b1466c545b00a114514b30846158344040c9cf22356af1eb995dad72",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -46.1 dBFS, Y -35.8 dBFS > -60 dBFS) and miss exactEndFrom ~f52 (X tailF72_end_maxUpE 9.81 and never holds end.png; Y stalls f60-f72 at up_E 8.22 before settling late at f80). Y is preferred conceptually for its clean f0-f20 start hold and accurate f80-f93 end.png hold."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake for both: non-silent audio (-46.1 / -35.8 dBFS), neither settles into end.png by f53 (tailF72_end_maxUpE 9.81 / 8.22), X breaks immediately at f4 and rebounds at f92-f93 (up_E 7.41), and Y stalls halfway at f56-f72 before reaching end.png late at f80."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max_volume -46.1 dBFS, mean -66.8 dBFS). Breaks start hold immediately at f4-f16 (up_S 4.04, lo_S 4.95, startHoldF0_16_maxUpS 8.52, lo_S 11.06), hesitates across f20-f32 (up_S ~8.84), bows slowly through f72 peaking at f60 (mad 16.75, f72 up_E 9.81), briefly touches up_E 3.22 at f88, and rebounds away at f92-f93 (up_E 6.76-7.41, maxLowerVsStart 18.92, maxPedestalVsStart 4.21; tailF72_end_maxUpE 9.81).",
+    "Y": "Non-silent audio (max_volume -35.8 dBFS, mean -60.5 dBFS). Holds f0-f20 cleanly (startHoldF0_16_maxUpS 2.25, ped_S 1.36-1.52), bows across f24-f56 (up_S 3.37-13.81), stalls halfway down across f56-f72 (up_E 8.22-8.42, tailF72_end_maxUpE 8.22), and reaches exact end.png ~27 frames late at f80-f93 (up_E 2.65-2.98, maxLowerVsStart 18.13, maxPedestalVsStart 3.64)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Merlin_DeathSettle remains authority. Both variants fail silent audio (-46.1 / -35.8 dBFS) and miss exactEndFrom ~f52-f53 (tailF72_end_maxUpE 9.81 / 8.22); X breaks immediately at f4 and rebounds out at f92-f93 (up_E 7.41). Primary preferred Y conceptually and proposed Y f20-f56 as timing_cue_only for its clean f0-f20 start hold and accurate f80-f93 end.png hold, while adversarial rejected due to the f56-f72 mid-bow stall (up_E 8.22-8.42), ~27-frame late f80 settle, and pedestal shift (3.64)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/DeathSettle/A/ref.mp4",
+      "sha256": "33346bae4f768e63db90ce2f2f494255e3332277cc5792cff94c40b8076fc931"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/DeathSettle/B/ref.mp4",
+      "sha256": "eedeb2dee228e53da15ee8dd964f75cdfcf952e7958c66316ed77afe38f92e87"
+    }
+  ],
+  "packet": {
+    "packetId": "bd1003b8b1466c545b00a114514b30846158344040c9cf22356af1eb995dad72",
+    "clipId": "Merlin-DeathSettle",
+    "variantMapSha256": "5fc6d6ef806ae290f60ea7dba8562f00b529724570264fc8f9e67c5b5ff37b30",
+    "payloadSha256": {
+      "brief.md": "bfb563be1f7cb55d9206ce94e5d28fe63c08457119c87850e462e3be82a3d717",
+      "end.png": "0962af919a2c391446c05b6f0c27b0d343d40b42e52456aaee3860c5fe08d549",
+      "figure.png": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99",
+      "metrics.json": "32486b2d48459474d79d9b1a8d34e9c54f5c1f4af8bd9f68637ebcc03938c31a",
+      "profile.png": "5969fca9ef14c57c3a54208fa904bb2d3ee813c29fed27709861df44f3afbcf7",
+      "X-dense.jpg": "5e6b0e125bceb878b6b19487f46e8a820960d146e90b9b51a6316d55484c4cd6",
+      "X-frames.jpg": "27f3423b39dff15702ef23c2ababfccaa1409d60ccb69dbba88e62f189b0c0c1",
+      "X.mp4": "14919cd613d7d7370960b70462d39ea301dfb607c8e5d56c10b9ab7f33ec5ec8",
+      "Y-dense.jpg": "7e061e943f03ba8c6d6320e4a05912b095af608044f14f0757748278e2ecea02",
+      "Y-frames.jpg": "ca7e5157218c19f419e02fd8e57cbee2c278474853e73b34a0852c493801d9fc",
+      "Y.mp4": "f12d5a86b9ed812a8c1bb9a9907569a24c56b9867fd805618a36769798b071d4"
+    }
+  }
+}
