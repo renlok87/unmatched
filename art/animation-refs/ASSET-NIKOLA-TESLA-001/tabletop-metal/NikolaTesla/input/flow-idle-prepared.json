@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "NikolaTesla-Idle",
+  "projectTitle": "Unmatched — NikolaTesla Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/gemini-landscape.png",
+    "sha256": "d92d341768652b1059086e09dabb73b6128e85d9944a865c46eabffeb9b4ca64",
+    "endPath": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/gemini-landscape.png",
+    "endSHA256": "d92d341768652b1059086e09dabb73b6128e85d9944a865c46eabffeb9b4ca64",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/side.png",
+    "profileCheckSHA256": "6f3dbe65a206fd7d5347a01551c625667eac67e46e0549e54c0803ddfc709b6f",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/gemini-landscape.json",
+      "sha256": "a6e9e0ea1866b410b9d9ee382cc201883ebd269310a4fc4a062bd08047c6c0d7"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "NikolaTesla",
+    "assetId": "ASSET-NIKOLA-TESLA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/NikolaTesla/H2Anim/AM_NikolaTesla_Idle.AM_NikolaTesla_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/NikolaTesla/H2Anim/AM_NikolaTesla_Idle.uasset",
+      "sha256": "32d4af40adb582f8365bd2c3675bd5c81ea389d1a05b617eb8b47700e8d8919e"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-NIKOLA-TESLA-001/20261129-combat-motion-source/AM_NikolaTesla_Idle.fbx",
+      "sha256": "f8e5f8290e40740a57a3d13dc7d12c4757a0f6d3b8189a4f3cf7a7a61a74272b"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/Idle/review.json",
+  "variants": [
+    {
+      "id": "NikolaTesla-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver Victorian electrical inventor tabletop miniature in the identical supplied Start and End images. Keep his parted hair, mustachioed face, closed mouth, tailored long coat over buttoned waistcoat with pocket chain and tie, dress trousers and shoes planted on their marks, single handheld miniature electric coil with twin sculpted spark prongs in his raised right hand, empty gesturing left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/Idle/A/run.json",
+        "sha256": "3cabbbdc7cd22d6ca7cbb43849534a58b4da04857416e1c74fea2a0992f5a0ee"
+      }
+    },
+    {
+      "id": "NikolaTesla-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver Victorian electrical inventor tabletop miniature in the identical supplied Start and End images. Keep his parted hair, mustachioed face, closed mouth, tailored long coat over buttoned waistcoat with pocket chain and tie, dress trousers and shoes planted on their marks, single handheld miniature electric coil with twin sculpted spark prongs in his raised right hand, empty gesturing left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/Idle/B/run.json",
+        "sha256": "130c55910c62fadca81c8cc029a9d466974811f25477293305fee0dd096a2476"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/nikola-tesla-idle-f15.png",
+    "sha256": "1116c4bc6db29b33c4d0dbd6a9ccaed4fc854c0eac109e36ecca8efe711e5040",
+    "proof": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/flow-native-idle.json",
+    "proofSHA256": "ec862ad4218b360969655c9394fa84db0df087c7d40ea174fad1d2abeff51847",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

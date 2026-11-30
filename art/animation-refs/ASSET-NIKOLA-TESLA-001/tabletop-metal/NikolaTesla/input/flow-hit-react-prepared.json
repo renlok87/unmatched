@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "NikolaTesla-HitReact",
+  "projectTitle": "Unmatched — NikolaTesla HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/gemini-landscape.png",
+    "sha256": "d92d341768652b1059086e09dabb73b6128e85d9944a865c46eabffeb9b4ca64",
+    "endPath": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/gemini-landscape.png",
+    "endSHA256": "d92d341768652b1059086e09dabb73b6128e85d9944a865c46eabffeb9b4ca64",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/side.png",
+    "profileCheckSHA256": "6f3dbe65a206fd7d5347a01551c625667eac67e46e0549e54c0803ddfc709b6f",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/gemini-landscape.json",
+      "sha256": "a6e9e0ea1866b410b9d9ee382cc201883ebd269310a4fc4a062bd08047c6c0d7"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "NikolaTesla",
+    "assetId": "ASSET-NIKOLA-TESLA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/NikolaTesla/H2Anim/AM_NikolaTesla_HitReact.AM_NikolaTesla_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/NikolaTesla/H2Anim/AM_NikolaTesla_HitReact.uasset",
+      "sha256": "c2eb5980b390f2f4920802df1f21f9bd8ba85411f21d690fdf058b86e77b01e1"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-NIKOLA-TESLA-001/20261129-combat-motion-source/AM_NikolaTesla_HitReact.fbx",
+      "sha256": "89d5c41fba0e2459e6d512363f0f378dfa14b838f04b232dab39267956071b2e"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/HitReact/review.json",
+  "variants": [
+    {
+      "id": "NikolaTesla-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver Victorian electrical inventor tabletop miniature in the identical supplied Start and End images. Keep his parted hair, mustachioed face, closed mouth, tailored long coat over buttoned waistcoat with pocket chain and tie, dress trousers and shoes planted on their marks, single handheld miniature electric coil with twin sculpted spark prongs in his raised right hand, empty gesturing left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/HitReact/A/run.json",
+        "sha256": "2c542e9ba2dbddb352f2973b8104406e64c05b96c3531acbfc68a1e783304ee2"
+      }
+    },
+    {
+      "id": "NikolaTesla-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver Victorian electrical inventor tabletop miniature in the identical supplied Start and End images. Keep his parted hair, mustachioed face, closed mouth, tailored long coat over buttoned waistcoat with pocket chain and tie, dress trousers and shoes planted on their marks, single handheld miniature electric coil with twin sculpted spark prongs in his raised right hand, empty gesturing left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/HitReact/B/run.json",
+        "sha256": "1d7c00e670a6b3bf64931f3d9ee1a8bce78ececc016de63db76a5c0996e309c7"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/nikola-tesla-hit-f2.png",
+    "sha256": "774e5e5c52eeb393e32ab08e1e684f1640cc82c174fc3cc3d92c4c7d6f68489e",
+    "proof": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/flow-native-hit-react.json",
+    "proofSHA256": "5a271b9ee245b45d842b0d01f010178709f4baea1d7248be73dc0e6b8994b04b",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "NikolaTesla-DeathSettle",
+  "projectTitle": "Unmatched — NikolaTesla DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/gemini-landscape.png",
+    "sha256": "d92d341768652b1059086e09dabb73b6128e85d9944a865c46eabffeb9b4ca64",
+    "endPath": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/nikola-tesla-death-f21.png",
+    "endSHA256": "f5eee555b480bf6684a6a0151cbc8bbc89fc5f3f9dce20bcab0a89d771c338e4",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "nikola-tesla-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/side.png",
+    "profileCheckSHA256": "6f3dbe65a206fd7d5347a01551c625667eac67e46e0549e54c0803ddfc709b6f",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/gemini-landscape.json",
+      "sha256": "a6e9e0ea1866b410b9d9ee382cc201883ebd269310a4fc4a062bd08047c6c0d7"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "NikolaTesla",
+    "assetId": "ASSET-NIKOLA-TESLA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/NikolaTesla/H2Anim/AM_NikolaTesla_DeathSettle.AM_NikolaTesla_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/NikolaTesla/H2Anim/AM_NikolaTesla_DeathSettle.uasset",
+      "sha256": "e577d283718a2052903db58041123ac229331dd5cd7fb4cd0944c93d2aaa46e1"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-NIKOLA-TESLA-001/20261129-combat-motion-source/AM_NikolaTesla_DeathSettle.fbx",
+      "sha256": "3db3a727e8457898f23371284ddc00bdc2bb5f263e946688b6be348d6f43a9c1"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "NikolaTesla-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver Victorian electrical inventor tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his parted hair, mustachioed face, closed mouth, tailored long coat over buttoned waistcoat with pocket chain and tie, dress trousers and shoes planted on their marks, single handheld miniature electric coil with twin sculpted spark prongs in his raised right hand, empty gesturing left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/DeathSettle/A/run.json",
+        "sha256": "73785a9e907ce841b8e04f7cccfc99a26ff502dfd0fb716a0ba80c52e3a5581c"
+      }
+    },
+    {
+      "id": "NikolaTesla-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver Victorian electrical inventor tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his parted hair, mustachioed face, closed mouth, tailored long coat over buttoned waistcoat with pocket chain and tie, dress trousers and shoes planted on their marks, single handheld miniature electric coil with twin sculpted spark prongs in his raised right hand, empty gesturing left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/DeathSettle/B/run.json",
+        "sha256": "4a6ed4fb12851b7601cb7b9dd7fa55a8ac97c2c90bf7d52cb50da559cf6ff207"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/nikola-tesla-death-f21.png",
+    "sha256": "f5eee555b480bf6684a6a0151cbc8bbc89fc5f3f9dce20bcab0a89d771c338e4",
+    "proof": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/flow-native-death-settle.json",
+    "proofSHA256": "e277b3bd244d4679eba96bddbe2f6793f2e17bb185f5ad4b9f9403d131b6087e",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

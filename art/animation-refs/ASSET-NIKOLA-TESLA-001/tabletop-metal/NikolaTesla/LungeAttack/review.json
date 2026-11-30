@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "NikolaTesla-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "fc07ccec2786f2adf4006a6ea0395583d6f0bc89cd0b87ebca37d688e1dcb0af",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-18.0 dBFS) and Y (-18.5 dBFS) exceed -60 dBFS. Both also break early (f12-f16) and add forbidden spark-ray effects around the coil (X f24-f30, Y f30), with X failing tail hold (f93 5.59) and Y shifting the pedestal (4.68)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -18.0 dBFS, Y -18.5 dBFS > -60 dBFS), both break early (f16 / f12) and add forbidden spark-burst effects around the coil; X also lingers past f46 and rebounds in the tail (5.82 / f93 5.59), while Y peaks early at f27 (17.41) with pedestal/lower-body shift (4.68 / 8.46)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks early at f16 (startHoldF0_16_maxUpS 4.18), emits forbidden radial spark-burst streaks around the coil at f24-f30, peaks at f40 (maxUpperVsStart 10.21, maxLowerVsStart 7.43), lingers past f46 through f68 (4.25), touches neutral near f72 (3.06), and double-beats/drifts out in the tail (f80 5.82, f88 3.07, f93 up_E 5.59, lo_S 3.94, tailF72_end_maxUpE 5.82). Loud audio (-18.0 dBFS).",
+    "Y": "Breaks early at f12-f16 (f12 up_S 4.52, f16 up_S 7.40; startHoldF0_16_maxUpS 7.40), lunges/turns sideways thrusting the coil forward peaking early at f27 (maxUpperVsStart 17.41, maxLowerVsStart 8.46, maxPedestalVsStart 4.68) with forbidden radial spark-burst streaks around the coil at f30 (and faint background spark specks at f44-f62), then recovers at f48-f93 (2.45-3.00). Loud audio (-18.5 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_NikolaTesla_LungeAttack remains authority. Both variants fail silent audio (-18.0 / -18.5 dBFS), break early (f16 / f12), and add forbidden spark-burst streaks around the electric coil; X lingers past f46 and rebounds in the tail (f80 5.82, f93 5.59), while Y peaks early at f27 (17.41) with pedestal/lower-body shift (4.68 / 8.46)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/LungeAttack/A/ref.mp4",
+      "sha256": "8308d085307a78e611b95ce0d403361afc367f9d8335c8de3875509dd7c242c4"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/LungeAttack/B/ref.mp4",
+      "sha256": "abe47b36ee9d06b8489afbcca05070a7ee08e5ce1c1a1826ce94b4a1c6c4e9f2"
+    }
+  ],
+  "packet": {
+    "packetId": "fc07ccec2786f2adf4006a6ea0395583d6f0bc89cd0b87ebca37d688e1dcb0af",
+    "clipId": "NikolaTesla-LungeAttack",
+    "variantMapSha256": "0f219ce71bbf2d8dd8b7538e7b37912d37bcba502409c1d54d8282b45989ca9e",
+    "payloadSha256": {
+      "brief.md": "55e69ca63a24451e00c772864d77f12bbf134204792acc954cdb3ca30cae538f",
+      "end.png": "d92d341768652b1059086e09dabb73b6128e85d9944a865c46eabffeb9b4ca64",
+      "figure.png": "d92d341768652b1059086e09dabb73b6128e85d9944a865c46eabffeb9b4ca64",
+      "metrics.json": "d10ae43753a558e45f810eeb45ea26732e9e68efc93c95f5ebeeb195ef8b6638",
+      "native-f7.png": "95b48d3fd4f4ed5049263cbc0b00ae4b55bc2fcc66c88b4c9e0f466d19a6fee4",
+      "profile.png": "6f3dbe65a206fd7d5347a01551c625667eac67e46e0549e54c0803ddfc709b6f",
+      "X-dense.jpg": "e0f18567ce9fe79f02e45ecc967abc1b4d4b3dbd8f8e9e557c2f8eb784cfcd7d",
+      "X-frames.jpg": "1994aa18270ffa6e0ad73f77e82ad6e9cdb506cf8c5ce190be1d90941722f217",
+      "X.mp4": "09f3dcc5181b91960f328449bc737d4589aa784c20554ec5dcb84a88ede2239a",
+      "Y-dense.jpg": "1f755af144a6b6ac4c3573ecdc4849170f55bd85abd7cf8d7f9d853704f23d55",
+      "Y-frames.jpg": "71f8934793d0941dc719f28e4071343c6bbedd4f4d05d0eef96b5a04f531972f",
+      "Y.mp4": "a198cbdf8815cfd97c5e15612eb0e18603c3da5cf0db94750fd8c9664189be4b"
+    }
+  }
+}

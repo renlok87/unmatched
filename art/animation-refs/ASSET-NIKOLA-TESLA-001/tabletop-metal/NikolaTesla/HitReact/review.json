@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "NikolaTesla-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "be0d7af347bfb5cea67307037b39d42dc2e09dfe4e538b6a09ddf40c5adf17e5",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-29.3 dBFS) and Y (-0.6 dBFS) exceed -60 dBFS. Neither provides a clean cue: X is a multi-beat sequence with added f52 sparks and f64-f72 second hunch (tailF72_end_maxUpE 11.35), while Y is dominated by a severe camera/pedestal shift at f20-f24 (maxPedestalVsStart 7.82)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -29.3 dBFS, Y -0.6 dBFS > -60 dBFS) and both break early at f20; X has multi-beat recoils through f72 (tailF72_end_maxUpE 11.35) with forbidden spark bursts at f52, while Y is a massive early pedestal/camera jolt at f20 (maxPedestalVsStart 7.82, mad 16.17)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 (startHoldF0_16_maxUpS 2.28), breaks early at f20 (up_S 6.21) into a multi-beat sequence: hunches at f32 (maxUpperVsStart 14.45, maxLowerVsStart 6.42), emits forbidden radial spark bursts around the coil at f52 (up_S 11.12, maxPedestalVsStart 3.73), and hunches again at f64-f72 (f68 up_S 14.25, tailF72_end_maxUpE 11.35) before settling at f80-f93 (2.69-3.00). Non-silent audio (-29.3 dBFS).",
+    "Y": "Holds f0-f16 (startHoldF0_16_maxUpS 2.19), breaks early at f20 with a massive horizontal camera/pedestal jolt across f20-f24 peaking at f20 (maxUpperVsStart 16.17, maxPedestalVsStart 7.82, maxLowerVsStart 7.12), already recovering through f32 (5.57) to Start by f36-f40 (3.13-2.50) and holding through f93 (tailF72_end_maxUpE 2.86). Very loud audio (-0.6 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_NikolaTesla_HitReact remains authority. Both variants fail silent audio (-29.3 / -0.6 dBFS) and break early at f20; X is a multi-beat sequence through f72 (tailF72_end_maxUpE 11.35) with forbidden f52 spark bursts, while Y is a massive early camera/pedestal jolt at f20 (maxPedestalVsStart 7.82, mad 16.17)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/HitReact/A/ref.mp4",
+      "sha256": "e740f5377d27e06e45c90bf56d5e8032a1b72cef59aa7a6f7b0f24f19519851a"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/HitReact/B/ref.mp4",
+      "sha256": "12918378a5d400b04a4564c027e65a792d08042343d5f28ea94f63780477db02"
+    }
+  ],
+  "packet": {
+    "packetId": "be0d7af347bfb5cea67307037b39d42dc2e09dfe4e538b6a09ddf40c5adf17e5",
+    "clipId": "NikolaTesla-HitReact",
+    "variantMapSha256": "5f405be956854672e4eafd80451d6faca9c33ddf63c15599ba581ee584483c74",
+    "payloadSha256": {
+      "brief.md": "4f192e2bd6e4961b12b78831bc44ffb16caf25768d0981db95aa5d5838b2cc7e",
+      "end.png": "d92d341768652b1059086e09dabb73b6128e85d9944a865c46eabffeb9b4ca64",
+      "figure.png": "d92d341768652b1059086e09dabb73b6128e85d9944a865c46eabffeb9b4ca64",
+      "metrics.json": "8c5e6f12724f464bd4816cb83c463bda162d3df8449589892b624245f4f571f5",
+      "native-f2.png": "774e5e5c52eeb393e32ab08e1e684f1640cc82c174fc3cc3d92c4c7d6f68489e",
+      "profile.png": "6f3dbe65a206fd7d5347a01551c625667eac67e46e0549e54c0803ddfc709b6f",
+      "X-dense.jpg": "4ce1cfecd183fe383362d26c5f27a9492c457d7f6dc8788a1790cec890570240",
+      "X-frames.jpg": "19d2eea95b1acaa8c53bb3fa24d95a42e5864ff565ddaca5e8feec8849808a62",
+      "X.mp4": "77b0024eae865db667ae5d39f087555f7e357f5dd423e98a1109df3502ca4a74",
+      "Y-dense.jpg": "550a1359ac61606f916854a8dd2e4e253de82b3a814be610ab21a814b07b19ec",
+      "Y-frames.jpg": "0556428fb0cf69f0da0017cb4c45b51dac742f12ee4b53d7a42899c811323d7d",
+      "Y.mp4": "83baf9c84e1f6ad15db9b34f6acf85e0bf69f79b5bfb334b2781c0dfb1d4ff5b"
+    }
+  }
+}

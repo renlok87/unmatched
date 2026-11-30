@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "NikolaTesla-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "51204079033ccd110aa360f0bbb7772c5048a05ab828c7f3e69876b91f37030d",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-52.7 dBFS) and Y (-34.2 dBFS) exceed -60 dBFS. Neither provides a clean cue: X is a turntable yaw from f4 with unheld tail (f93 up_E 6.56), while Y mutates the electric coil prongs into detached floating sparks peaking at f43 (mad 7.16) and lingering past f54."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -52.7 dBFS, Y -34.2 dBFS > -60 dBFS); X breaks at f4 with heavy lower-body rotation (8.81) and unreturned tail (10.28 / f93 6.56), while Y mutates the coil prongs into detached floating shards (f43 7.16) and fails tail recovery (3.78)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks immediately at f4 (up_S 5.05, lo_S 3.51; startHoldF0_16_maxUpS 9.35) into a continuous slow turntable yaw rotating the whole figure peaking at f48 (maxUpperVsStart 11.90, maxLowerVsStart 8.81), briefly passing near Start at f88 (up_E 3.17) then drifting unreturned at f92-f93 (f93 up_E 6.56, lo_S 4.83, tailF72_end_maxUpE 10.28). Non-silent audio (-52.7 dBFS).",
+    "Y": "Holds f0-f16 cleanly (startHoldF0_16_maxUpS 2.24, maxLowerVsStart 3.03, maxPedestalVsStart 2.11), breaks at f20 (3.29) while mutating the electric coil spark prongs into growing detached floating silver lightning antler shards across f24-f52 peaking at f43 (mad 7.16), and fails to settle cleanly through the tail (f72-f80 3.62-3.74, f88 2.95, f93 up_E 3.78, tailF72_end_maxUpE 3.78). Non-silent audio (-34.2 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_NikolaTesla_Idle remains authority. Both variants fail silent audio (-52.7 / -34.2 dBFS); X performs a whole-figure turntable yaw starting at f4 with unreturned tail (f93 up_E 6.56), while Y mutates the electric coil prongs into detached floating antler shards peaking at f43 (mad 7.16) and fails tail recovery (3.78)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/Idle/A/ref.mp4",
+      "sha256": "cdee19b6042541b3a8c47a78c4799d23057b42c350300b887a923570f425f443"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/Idle/B/ref.mp4",
+      "sha256": "33e7f12f9382e5a5ba37265757734e770d4ff6e3e6b5c54982b30e545e6d1f8d"
+    }
+  ],
+  "packet": {
+    "packetId": "51204079033ccd110aa360f0bbb7772c5048a05ab828c7f3e69876b91f37030d",
+    "clipId": "NikolaTesla-Idle",
+    "variantMapSha256": "e59a08296f90b1bdf2efef89714673a9f9e797cbb198567d42bdd39588ed8780",
+    "payloadSha256": {
+      "brief.md": "771b567a30e894eff69ff74f905b190105b8f7a129f88344bdd50d3221801ba2",
+      "end.png": "d92d341768652b1059086e09dabb73b6128e85d9944a865c46eabffeb9b4ca64",
+      "figure.png": "d92d341768652b1059086e09dabb73b6128e85d9944a865c46eabffeb9b4ca64",
+      "metrics.json": "f1052ef661afa4af95feb1a11550d6117b9d8096b132b0dce99a1dc6fa0fb031",
+      "native-f15.png": "1116c4bc6db29b33c4d0dbd6a9ccaed4fc854c0eac109e36ecca8efe711e5040",
+      "profile.png": "6f3dbe65a206fd7d5347a01551c625667eac67e46e0549e54c0803ddfc709b6f",
+      "X-dense.jpg": "4467d6ce76029100e038d45941b474d21eeabea5133bead7c80f064fb9a10fe4",
+      "X-frames.jpg": "ed3e105a2229c67418290bc1df743bb318282cceba782f1862c7e332b08174a5",
+      "X.mp4": "4edd807879467db5f639bf59283db38a1e5236fae063fcfdd049d72b7b96e276",
+      "Y-dense.jpg": "c03b65a7aac0b93649d7910f0f9148ca9b6f3f147e8d3bb8f495320cf6d819d4",
+      "Y-frames.jpg": "1b0dc8830648b3f0a9dd8527f57437e9d4f2e490f9e91e4a09f23cf04e01e780",
+      "Y.mp4": "5451407631fac345a44be7a746d691b8d4b086d29e86ef113056c863effb700b"
+    }
+  }
+}
