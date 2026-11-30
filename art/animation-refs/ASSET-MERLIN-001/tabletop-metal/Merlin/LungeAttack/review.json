@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Merlin-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "78f0e46d6780b3aa2f21176def18a2405b710f0ce048937adf30d8d9c86c332c",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-27.3 dBFS) and Y (-32.5 dBFS) fail silent audio (> -60 dBFS). X fails on a huge profile yaw/pedestal orbit (ped_S 8.21, lo_S 19.51, tailF72_end_maxUpE 11.67); Y provides a compact timing_cue_only forward cast in f20-f48 with clean tail hold (f48-f93 <= 2.88), though 6 frames early with lo_S 11.32 and ped_S 3.00."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake for both: non-silent audio (-27.3 / -32.5 dBFS), 90-degree sideways turntable spin in X (lo_S 19.51, ped_S 8.21, tailF72_end_maxUpE 11.67), and early break (f20 up_S 10.45) with large lower-body/pedestal shift (lo_S 11.32, ped_S 3.00) in Y despite clean f48-f93 tail hold."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max_volume -27.3 dBFS, mean -61.0 dBFS). Holds f0-f24 (startHoldF0_16_maxUpS 2.22), breaks at f28 (7.52) with blurred left sleeve extension (f30-f36), then executes a massive ~90-degree sideways turntable yaw and pedestal orbit across f36-f72 (peak f44 mad 16.37, maxLowerVsStart 19.51, maxPedestalVsStart 8.21), recovering late at f80-f93 (up_E 2.64-2.93; tailF72_end_maxUpE 11.67).",
+    "Y": "Non-silent audio (max_volume -32.5 dBFS, mean -66.0 dBFS). Holds f0-f16 (startHoldF0_16_maxUpS 2.26), breaks 6 frames early at f20 (up_S 10.45) into a compact forward left-arm cast/strike like native-f7.png across f24-f36 with large lower-body/robe and pedestal shift peaking at f26 (mad 12.17, maxLowerVsStart 11.32, maxPedestalVsStart 3.00), then recovers cleanly to end.png by f48 (up_E 2.28, lo_S 2.22) and holds motionless through f93 (tailF72_end_maxUpE 2.88, tailF85_end_maxPedS 2.08, tailF85_end_maxLoS 2.48)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Merlin_LungeAttack remains authority. Both variants fail silent audio (-27.3 / -32.5 dBFS) and X performs a ~90-degree turntable spin and pedestal orbit (lo_S 19.51, ped_S 8.21, tailF72_end_maxUpE 11.67). Both reviewers agree Y is the preferred concept for its compact forward cast and clean f48-f93 tail hold (tailF72_end_maxUpE 2.88); primary proposed Y f20-f48 as timing_cue_only, while adversarial rejected transfer due to the 6-frame early f20 break (10.45) and large lower-body/pedestal shift (lo_S 11.32, ped_S 3.00)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "B",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/LungeAttack/A/ref.mp4",
+      "sha256": "4d04fbd08a6d42b7f95b512016470655753ec5cc3a46cd9b61b8f1d8b731f73f"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/LungeAttack/B/ref.mp4",
+      "sha256": "71fee2eb8112889edee6f9ee5a365b54d98be126401abe6ce708b7348335b23d"
+    }
+  ],
+  "packet": {
+    "packetId": "78f0e46d6780b3aa2f21176def18a2405b710f0ce048937adf30d8d9c86c332c",
+    "clipId": "Merlin-LungeAttack",
+    "variantMapSha256": "f847ac45c4d8756da1d30917585054a39c948b03a8e16e64c4cd441fea9aee2a",
+    "payloadSha256": {
+      "brief.md": "6a4a03c49fb7477ed15e4fa5c1acd8ef7ef723657ec15115b2fce2d60e6da07e",
+      "end.png": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99",
+      "figure.png": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99",
+      "metrics.json": "c96bab9c9dcad0ded55869de7b53cd6afe651a026b4869ea97a572ea8b1119e9",
+      "native-f7.png": "b00440233e56f3fe4baba02184da7744dcdf921a53838af0b598c60796ab8fb1",
+      "profile.png": "5969fca9ef14c57c3a54208fa904bb2d3ee813c29fed27709861df44f3afbcf7",
+      "X-dense.jpg": "166f161647ae4d23dbcae7c8a8c4d08fd131b53dae4d59267f371e2d795203c0",
+      "X-frames.jpg": "9c7ad11ab35ef7ecad96360cc088458b45dc36a20236046113c78d929ec93409",
+      "X.mp4": "701cbd1679f82993feef3b4d2997c7678bba81ca81af9532ededbea24256513e",
+      "Y-dense.jpg": "9787fd7d65572b8302874712b9fed064bb95a48da34d1f915ac60bab033ef091",
+      "Y-frames.jpg": "bbc45ca71a28f8c61df9cc59641bf4d24269713169651232706e737c8807ea70",
+      "Y.mp4": "9284e4b80489f9ea217156cfad9198a5246d72a001361b3bac8a937d9935c0c3"
+    }
+  }
+}

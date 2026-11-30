@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Merlin-HitReact",
+  "projectTitle": "Unmatched — Merlin HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/gemini-landscape.png",
+    "sha256": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99",
+    "endPath": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/gemini-landscape.png",
+    "endSHA256": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/side.png",
+    "profileCheckSHA256": "5969fca9ef14c57c3a54208fa904bb2d3ee813c29fed27709861df44f3afbcf7",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/gemini-landscape.json",
+      "sha256": "71e9138ef3ac7c5f4b36dbe988a22918b2793b48ef78055a834a4e3d3086bccc"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Merlin",
+    "assetId": "ASSET-MERLIN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Merlin/H2Anim/AM_Merlin_HitReact.AM_Merlin_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Merlin/H2Anim/AM_Merlin_HitReact.uasset",
+      "sha256": "90b5e80cb03133baa001442b49eaf663ebe27c77771f83445540272432fbd3c2"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-MERLIN-001/20261129-combat-motion-source/AM_Merlin_HitReact.fbx",
+      "sha256": "f9ba01b5f90705bbe8cbbc7f62b0fcfd52bcb5b0abfcf840209c49621a42becb"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/review.json",
+  "variants": [
+    {
+      "id": "Merlin-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver hooded elder wizard tabletop miniature in the identical supplied Start and End images. Keep his deep robe hood, long sculpted beard, closed mouth, embroidered full-length wizard robes with belt, boots planted on their marks, single tall gnarled crystal-tipped staff upright in his right hand resting on the pedestal, empty left hand resting at his belt, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/A/run.json",
+        "sha256": "69851b16f4c4a26da7cc4f7530c9944c7331dbc20b6eeabca2a97ccaf1a6f79f"
+      }
+    },
+    {
+      "id": "Merlin-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver hooded elder wizard tabletop miniature in the identical supplied Start and End images. Keep his deep robe hood, long sculpted beard, closed mouth, embroidered full-length wizard robes with belt, boots planted on their marks, single tall gnarled crystal-tipped staff upright in his right hand resting on the pedestal, empty left hand resting at his belt, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/B/run.json",
+        "sha256": "2daa063bb8b51157f7620b6f7ff95f9799194a7ef7f952319effee52b5a32c7c"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/merlin-hit-f2.png",
+    "sha256": "68cb87d091b72d1d13cc9e862c4ebcc680334e2db630afabeb68a53aee36ed34",
+    "proof": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/flow-native-hit-react.json",
+    "proofSHA256": "63dffc1b059c13b9200e724881c61c20613af366567b5146fa78ea97778f8a95",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

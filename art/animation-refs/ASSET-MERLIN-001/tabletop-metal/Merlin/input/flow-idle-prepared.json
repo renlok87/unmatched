@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Merlin-Idle",
+  "projectTitle": "Unmatched — Merlin Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/gemini-landscape.png",
+    "sha256": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99",
+    "endPath": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/gemini-landscape.png",
+    "endSHA256": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/side.png",
+    "profileCheckSHA256": "5969fca9ef14c57c3a54208fa904bb2d3ee813c29fed27709861df44f3afbcf7",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/gemini-landscape.json",
+      "sha256": "71e9138ef3ac7c5f4b36dbe988a22918b2793b48ef78055a834a4e3d3086bccc"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Merlin",
+    "assetId": "ASSET-MERLIN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Merlin/H2Anim/AM_Merlin_Idle.AM_Merlin_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Merlin/H2Anim/AM_Merlin_Idle.uasset",
+      "sha256": "2ca482d6c86dfe026e94af72c3a207cdb604f5605a7603c5051452270db251ee"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-MERLIN-001/20261129-combat-motion-source/AM_Merlin_Idle.fbx",
+      "sha256": "dd3e09828dd28a4f8fcbd989cb46e7b4203bb177aec7f5c17048f97f8bf90744"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/review.json",
+  "variants": [
+    {
+      "id": "Merlin-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver hooded elder wizard tabletop miniature in the identical supplied Start and End images. Keep his deep robe hood, long sculpted beard, closed mouth, embroidered full-length wizard robes with belt, boots planted on their marks, single tall gnarled crystal-tipped staff upright in his right hand resting on the pedestal, empty left hand resting at his belt, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/A/run.json",
+        "sha256": "813af2947342049832866c04e7df06d3cf4898a756f32de3996b531b99a75718"
+      }
+    },
+    {
+      "id": "Merlin-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver hooded elder wizard tabletop miniature in the identical supplied Start and End images. Keep his deep robe hood, long sculpted beard, closed mouth, embroidered full-length wizard robes with belt, boots planted on their marks, single tall gnarled crystal-tipped staff upright in his right hand resting on the pedestal, empty left hand resting at his belt, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/B/run.json",
+        "sha256": "4ba365e7da05528449063c2f8b5502f1ebbc67a503b310fb0059d691067a0352"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/merlin-idle-f15.png",
+    "sha256": "54556af986cbb0ab426d61c77f81d4de25dde350c23856164961dc7dba122ef8",
+    "proof": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/flow-native-idle.json",
+    "proofSHA256": "9658cf8164e6a5a4ec0b2d572a0d864670d39ad91ceda8059aa436aa3ea02f7d",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

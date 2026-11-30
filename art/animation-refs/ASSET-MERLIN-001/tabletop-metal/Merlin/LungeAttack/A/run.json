@@ -3,31 +3,52 @@
   "clip": "Merlin-LungeAttack",
   "variant": "A",
   "status": "verified",
-  "provider": "Google Gemini",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T19:10:19+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/gemini-landscape.png",
     "sha256": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99",
-    "profileCheck": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/side.png"
+    "endPath": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/gemini-landscape.png",
+    "endSHA256": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/side.png",
+    "profileCheckSHA256": "5969fca9ef14c57c3a54208fa904bb2d3ee813c29fed27709861df44f3afbcf7",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/gemini-landscape.json",
+      "sha256": "71e9138ef3ac7c5f4b36dbe988a22918b2793b48ef78055a834a4e3d3086bccc"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Посох в правой руке, обе стопы и наконечник на подставке в стойке. Левая ладонь толкает вперёд, правая оставляет посох на опоре. Begin in the original pose and show one continuous action. Keep the same hood and cloak silhouette and one rigid staff in Merlin’s right hand. Preserve its original shape and continuous grip. Keep both feet and the staff tip planted. Make one deliberate forward push of the free left palm, then return and hold the original stance.",
-  "submittedAt": "2026-11-27T19:46:44+05:00",
-  "conversationUrl": "https://gemini.google.com/u/1/app/d86d410071a871c2?pli=1&pageId=none",
-  "downloadedAt": "2026-11-27T19:48:59+05:00",
+  "prompt": "Four seconds of the exact silver hooded elder wizard tabletop miniature in the identical supplied Start and End images. Keep his deep robe hood, long sculpted beard, closed mouth, embroidered full-length wizard robes with belt, boots planted on their marks, single tall gnarled crystal-tipped staff upright in his right hand resting on the pedestal, empty left hand resting at his belt, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+  "submittedAt": "2026-11-30T04:55:15.033Z",
+  "conversationUrl": "https://flow.google.com/project/f377d7ed-42ee-4379-8d4c-41b25f32bd2f",
+  "downloadedAt": "2026-11-30T04:57:01.132520+00:00",
   "output": {
     "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/LungeAttack/A/ref.mp4",
-    "sha256": "11d89c0764edb3b5c5e19fecae216f05f9c3df18e4ce16e2eefd01bd515345fc",
+    "sha256": "4d04fbd08a6d42b7f95b512016470655753ec5cc3a46cd9b61b8f1d8b731f73f",
     "format": {
       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
-      "duration": "10.026667",
-      "size": "2256873"
+      "duration": "3.920000",
+      "size": "442500"
     },
     "streams": [
       {
@@ -36,13 +57,15 @@
         "width": 1280,
         "height": 720,
         "avg_frame_rate": "24/1",
-        "nb_frames": "240"
+        "nb_frames": "94",
+        "nb_read_frames": "94"
       },
       {
         "codec_name": "aac",
         "codec_type": "audio",
         "avg_frame_rate": "0/0",
-        "nb_frames": "470"
+        "nb_frames": "186",
+        "nb_read_frames": "184"
       }
     ],
     "decode": "pass",
@@ -53,20 +76,33 @@
         "seconds": 0.0
       },
       {
-        "frame": 72,
-        "seconds": 3.0
+        "frame": 20,
+        "seconds": 0.833
       },
       {
-        "frame": 143,
-        "seconds": 5.958
+        "frame": 30,
+        "seconds": 1.25
       },
       {
-        "frame": 239,
-        "seconds": 9.958
+        "frame": 42,
+        "seconds": 1.75
+      },
+      {
+        "frame": 60,
+        "seconds": 2.5
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
       }
-    ]
+    ],
+    "downloadedFilename": "Wizard_miniature_performing_weap…_dccfa08f.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -61.0,
+      "max_volume": -27.3
+    }
   },
-  "verifiedAt": "2026-11-27T19:49:34+05:00",
+  "verifiedAt": "2026-11-30T04:58:44.764Z",
   "visualCheck": "До 1,500 с посох в исходной правой руке. Между 1,500 и 2,000 с он без видимой передачи перемещается в противоположную руку. На 3,000 и 5,958 с свободная ладонь делает акцент, но жест выполняется другой рукой. В финале посох остаётся с противоположной стороны и исходная стойка не восстановлена. Камера и подставка статичны. В оригинале есть AAC, пик −84,3 dBFS.",
   "frameObservations": [
     {
@@ -87,5 +123,50 @@
       "event": "open-palm",
       "observation": "Жест открытой ладонью читается слева для зрителя. Из-за скачка хвата это другая рука."
     }
-  ]
+  ],
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/f377d7ed-42ee-4379-8d4c-41b25f32bd2f",
+  "runtimeBaseline": {
+    "fighterKey": "Merlin",
+    "assetId": "ASSET-MERLIN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Merlin/H2Anim/AM_Merlin_LungeAttack.AM_Merlin_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Merlin/H2Anim/AM_Merlin_LungeAttack.uasset",
+      "sha256": "90687dab1c0ef5a1c8de43c71d17603128366a0d227faae24240993b7ccbb2a8"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-MERLIN-001/20261129-combat-motion-source/AM_Merlin_LungeAttack.fbx",
+      "sha256": "dbc86fc3862468433781acd646ac18f92215d30ae9b8efa29a7cb3d9cc3098ea"
+    }
+  },
+  "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+  "resultReceipt": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/LungeAttack/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/LungeAttack/A/ref.mp4",
+    "sha256": "4d04fbd08a6d42b7f95b512016470655753ec5cc3a46cd9b61b8f1d8b731f73f"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/LungeAttack/A/run.json",
+    "sha256": "41c99f78f2e93d5a589ac3f0bcfcc2c9c798efc5e3c4e61911b07bd74f2a8914"
+  },
+  "inputVerified": true,
+  "downloadedFileSuffix": "dccfa08f",
+  "mediaUrl": "https://flow.google.com/project/f377d7ed-42ee-4379-8d4c-41b25f32bd2f/edit/e2af8332-eb39-4c65-a5bf-e3eeadd66cf7",
+  "downloadRequestedAt": "2026-11-30T04:57:02.351Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "B",
+    "packetId": "78f0e46d6780b3aa2f21176def18a2405b710f0ce048937adf30d8d9c86c332c",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/LungeAttack/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Посох в правой руке, обе стопы и наконечник на подставке в стойке. Левая ладонь толкает вперёд, правая оставляет посох на опоре. Begin in the original pose and show one continuous action. Keep the same hood and cloak silhouette and one rigid staff in Merlin’s right hand. Preserve its original shape and continuous grip. Keep both feet and the staff tip planted. Make one deliberate forward push of the free left palm, then return and hold the original stance.",
+  "client": "Google Flow in Chrome"
 }

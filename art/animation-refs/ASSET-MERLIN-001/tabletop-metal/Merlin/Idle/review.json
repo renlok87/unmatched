@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Merlin-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "a83317017d2630d6db0e4e63d57bf858cdc4d7ca1a3def048d9e3ecf6214e51c",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-46.1 dBFS) and Y (-54.1 dBFS) fail silent audio (> -60 dBFS). Neither holds the tail or keeps feet/robe planted: X shifts late (lo_S 9.55 at f52) and rebounds at f93 (mad 7.23, lo_S 9.08); Y breaks at f4 into a large turntable yaw (lo_S 16.62, ped_S 3.77) and rebounds at f93 (5.72)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake for both: non-silent audio (-46.1 / -54.1 dBFS), late break and whole-body shift in X (f40+ with lo_S 9.55), immediate break with severe lower-body and pedestal drift in Y (f4 up_S 4.30, lo_S 16.62, ped_S 3.77), and neither holds end.png at tail (tailF72_end_maxUpE 7.23 / 9.20, f93 up_E 7.23 / 5.72)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max_volume -46.1 dBFS, mean -67.4 dBFS). Holds static across f0-f36 (up_S 2.07-2.28), breaks very late at f40 (3.63) into a whole-body/robe shift across f40-f80 (f52 up_S 7.17, maxLowerVsStart 9.55, ped_S 2.80), briefly passes near end.png at f88 (up_E 3.04), and rebounds badly at f92-f93 (f93 max mad 7.23, lo_S 9.08; tailF72_end_maxUpE 7.23).",
+    "Y": "Non-silent audio (max_volume -54.1 dBFS, mean -67.0 dBFS). Breaks start hold immediately at f4 (up_S 4.30, lo_S 5.18, startHoldF0_16_maxUpS 8.36) into a large full-figure turntable yaw and pedestal drift across f8-f80 (peak f47 mad 12.10, maxLowerVsStart 16.62, maxPedestalVsStart 3.77), touches up_E 3.04 at f88, and rebounds at f92-f93 (up_E 5.18-5.72, lo_S 6.81; tailF72_end_maxUpE 9.20)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Merlin_Idle remains authority. Both variants fail silent audio (-46.1 / -54.1 dBFS), lose planted lower-body/robe position (lo_S 9.55 / 16.62), and rebound out of end.png at f92-f93 (tailF72_end_maxUpE 7.23 / 9.20); X breaks very late at f40 while Y breaks immediately at f4 with severe pedestal drift (3.77)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/A/ref.mp4",
+      "sha256": "1a603c98ff81d6305fa41b521250e15fafca4725859c8ca0b0bf43e6dfc4b080"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/B/ref.mp4",
+      "sha256": "54631284fce2b996af3424b39aabaf61c98195fe809e9e37841461f2a1dbb543"
+    }
+  ],
+  "packet": {
+    "packetId": "a83317017d2630d6db0e4e63d57bf858cdc4d7ca1a3def048d9e3ecf6214e51c",
+    "clipId": "Merlin-Idle",
+    "variantMapSha256": "8b700a7f8ee6c328514c7c9178f40fe39516ef7ebfb903fe90b69004d15e7e83",
+    "payloadSha256": {
+      "brief.md": "8cca1b6c67d997ebb0c37337e7b2432302b821c35f15394148c535cfe59579d4",
+      "end.png": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99",
+      "figure.png": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99",
+      "metrics.json": "45d146d611de4a31d1952eab4c515b2aef169f5ac1818a7b6d87fb242389d356",
+      "native-f15.png": "54556af986cbb0ab426d61c77f81d4de25dde350c23856164961dc7dba122ef8",
+      "profile.png": "5969fca9ef14c57c3a54208fa904bb2d3ee813c29fed27709861df44f3afbcf7",
+      "X-dense.jpg": "6733b64d771fdec6fab78797195f83329e457a379c5091ad11f78ce6fb30972e",
+      "X-frames.jpg": "c088a93a88af3338913623a07a2b1f9c06eb3eb69ac882a9a16e1743af76a050",
+      "X.mp4": "52d75927612eb51b84764967ad48d1effdb7491483ac3b42b51365db990c96ad",
+      "Y-dense.jpg": "b4267c9aee12fadd7fe9ddd8a64d29609c1d155d673c7d1b37f9dd72c3563cd0",
+      "Y-frames.jpg": "ea4e370588203f88466fd772c523e2a0a4642642cf42014008308a8781791022",
+      "Y.mp4": "a61f52324629f062cf574ca2f563ffca20e32dc4efa556bf697501b17a7b62ec"
+    }
+  }
+}
