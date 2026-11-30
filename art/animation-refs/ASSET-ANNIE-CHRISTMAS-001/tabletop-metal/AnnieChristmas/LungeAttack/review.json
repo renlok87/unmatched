@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "AnnieChristmas-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "a0a86f6568862defd7c29589654cef2207b949ee6f711345f532c54d4f25b1ef",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-18.2 dBFS) and Y (-23.7 dBFS) exceed -60 dBFS. Y is a 56-frame multi-beat combo peaking late at f60 with f52 clothing distortion; X provides a clean compact single-strike cue (f12-f44, peak f22) though early and with f92-f93 tail drift."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -18.2 dBFS, Y -23.7 dBFS > -60 dBFS) and both break early (f12-f16 / f20); X peaks early at f22 and breaks at the tail (f93 5.22 / lo_S 4.34), while Y has a multi-beat flail peaking at f60 (16.06) with pole release and late recovery (f76, tailF72_end_maxUpE 9.61)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks early at f12-f16 (startHoldF0_16_maxUpS 4.10), executes a compact left-arm strike peaking early at f22 (maxUpperVsStart 7.26, maxPedestalVsStart 2.48), recovers by f44-f88 (2.35-2.88), then breaks/drifts out at f92-f93 (up_E 4.36-5.22, lo_S 4.34, tailF72_end_maxUpE 5.22). Loud audio (-18.2 dBFS).",
+    "Y": "Breaks early at f20 (up_S 6.89) into a long 56-frame multi-beat combo peaking late at f60 (maxUpperVsStart 16.06, maxLowerVsStart 7.41, maxPedestalVsStart 2.75) with clothing distortion and pole release across f52-f64, recovering only at f76 (tailF72_end_maxUpE 9.61). Loud audio (-23.7 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_AnnieChristmas_LungeAttack remains authority. Both variants fail silent audio (-18.2 / -23.7 dBFS) and break early (f12-f16 / f20); Y is a multi-beat flail peaking late at f60 with pole release; X peaks early at f22 and breaks in the tail at f92-f93 (primary noted X f12-f44 single strike as timing_cue_only, adversarial rejected due to early break/peak and tail drift)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/LungeAttack/A/ref.mp4",
+      "sha256": "3bf4704636398b53d96a603ee58a6f0308f5acd2e1ed1ecfa3c55f5b2cbaefe3"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/LungeAttack/B/ref.mp4",
+      "sha256": "5d5b82e0e5614bcf80cd5a9afe6ff03a88154a130d0cabff946fb1d46809c677"
+    }
+  ],
+  "packet": {
+    "packetId": "a0a86f6568862defd7c29589654cef2207b949ee6f711345f532c54d4f25b1ef",
+    "clipId": "AnnieChristmas-LungeAttack",
+    "variantMapSha256": "2323fb640e028b7fd2592ca2c8cce81fe4b8d79ecc23c3571977ae8f03521332",
+    "payloadSha256": {
+      "brief.md": "92c1e73f1d190374795da813406a23be4be09a678a0f304d09ca9cc1cf2690d3",
+      "end.png": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad",
+      "figure.png": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad",
+      "metrics.json": "29e9696e5ce37fc12a02002f69835abaf7829b7e7de331a889c2e01b5fa3fa66",
+      "native-f7.png": "0e91b791d098c92bc5f63015512dd5a9aaf9c98d053a40985d1de281bbac48af",
+      "profile.png": "8e7c8a963a046aa407d6130ea278c520f0eb69beb94f7a1c56843fc061d3d3a1",
+      "X-dense.jpg": "33166d677f733cbd2e3d9ca5e525b9e9e09c9fc971d0e7ad5b622dd0dba35aac",
+      "X-frames.jpg": "3f9e5663e38c03639c72f0410979cbab8511372bb226c2c0561aca0948d709f7",
+      "X.mp4": "5a0810b7c8c608ad8b13df7b12be40ef888552184d371a39821548392324bf74",
+      "Y-dense.jpg": "2af2d95abd3fb8d7a0fc71338a857172a5c79980474663d51759ad10c0c55edb",
+      "Y-frames.jpg": "849869155a605bb3aabcc16fa0751db70854d456731db65363421d9e9b90fc16",
+      "Y.mp4": "75deadf4aa996f83b71ef9df65d224d93dc2a5e8455fb285a31c1ce8fb273ed6"
+    }
+  }
+}

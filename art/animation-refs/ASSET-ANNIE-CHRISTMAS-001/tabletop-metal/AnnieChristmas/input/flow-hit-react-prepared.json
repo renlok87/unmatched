@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "AnnieChristmas-HitReact",
+  "projectTitle": "Unmatched — AnnieChristmas HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/gemini-landscape.png",
+    "sha256": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad",
+    "endPath": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/gemini-landscape.png",
+    "endSHA256": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/side.png",
+    "profileCheckSHA256": "8e7c8a963a046aa407d6130ea278c520f0eb69beb94f7a1c56843fc061d3d3a1",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/gemini-landscape.json",
+      "sha256": "9c545f462bc90c5b9f0ec25d0c1a4a19fad1cca9c6f75f80aa0085075b6a1d9b"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "AnnieChristmas",
+    "assetId": "ASSET-ANNIE-CHRISTMAS-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/AnnieChristmas/H2Anim/AM_AnnieChristmas_HitReact.AM_AnnieChristmas_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/AnnieChristmas/H2Anim/AM_AnnieChristmas_HitReact.uasset",
+      "sha256": "c74e53cab87efd169e5268785f1596c52137a3db7b9b1cd22a05f2dc1f996619"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261129-combat-motion-source/AM_AnnieChristmas_HitReact.fbx",
+      "sha256": "c50de8e3206a5b9fbe8058ad29fbca5ccce41b81e72f981fa943121ccb3f6c22"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/HitReact/review.json",
+  "variants": [
+    {
+      "id": "AnnieChristmas-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver riverboat folk heroine tabletop miniature in the identical supplied Start and End images. Keep her tied headwrap bandana, sculpted face, closed mouth, layered beaded pearl necklaces, puffed-sleeve belted blouse and draped gathered skirt, laced work boots planted on their marks, single tall rope-wrapped keelboat pole upright in her right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/HitReact/A/run.json",
+        "sha256": "a31dd083426f3afab292f971a91899d26493851a78c516725958dd14b9ea29e1"
+      }
+    },
+    {
+      "id": "AnnieChristmas-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver riverboat folk heroine tabletop miniature in the identical supplied Start and End images. Keep her tied headwrap bandana, sculpted face, closed mouth, layered beaded pearl necklaces, puffed-sleeve belted blouse and draped gathered skirt, laced work boots planted on their marks, single tall rope-wrapped keelboat pole upright in her right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/HitReact/B/run.json",
+        "sha256": "cfad41336b0e7bfda284401171a945bad1be33584193aec398e996403292025a"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/annie-christmas-hit-f2.png",
+    "sha256": "30c25176f0547d3ee11a17c25f3779ade0990e764db4807336932b090e024229",
+    "proof": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/flow-native-hit-react.json",
+    "proofSHA256": "49aeeae3302fd3bb0e944d9b4a7bcb48e12050245ba218bbf31a98b542d5c7ce",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

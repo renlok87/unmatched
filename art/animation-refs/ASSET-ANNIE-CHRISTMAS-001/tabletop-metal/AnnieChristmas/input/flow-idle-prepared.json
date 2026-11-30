@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "AnnieChristmas-Idle",
+  "projectTitle": "Unmatched — AnnieChristmas Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/gemini-landscape.png",
+    "sha256": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad",
+    "endPath": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/gemini-landscape.png",
+    "endSHA256": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/side.png",
+    "profileCheckSHA256": "8e7c8a963a046aa407d6130ea278c520f0eb69beb94f7a1c56843fc061d3d3a1",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/gemini-landscape.json",
+      "sha256": "9c545f462bc90c5b9f0ec25d0c1a4a19fad1cca9c6f75f80aa0085075b6a1d9b"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "AnnieChristmas",
+    "assetId": "ASSET-ANNIE-CHRISTMAS-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/AnnieChristmas/H2Anim/AM_AnnieChristmas_Idle.AM_AnnieChristmas_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/AnnieChristmas/H2Anim/AM_AnnieChristmas_Idle.uasset",
+      "sha256": "bb23192b40e26054fcd68937a2a9f7c8d6b8c8db80093c0b96660f7ee53155db"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261129-combat-motion-source/AM_AnnieChristmas_Idle.fbx",
+      "sha256": "270872330d825573df95aedfd9db5e1552fe50550b47a3db1369818bd1ae0901"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/review.json",
+  "variants": [
+    {
+      "id": "AnnieChristmas-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver riverboat folk heroine tabletop miniature in the identical supplied Start and End images. Keep her tied headwrap bandana, sculpted face, closed mouth, layered beaded pearl necklaces, puffed-sleeve belted blouse and draped gathered skirt, laced work boots planted on their marks, single tall rope-wrapped keelboat pole upright in her right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/A/run.json",
+        "sha256": "961ede298bb725a9bdf3c4eddee2b29e082a7ba7f894147aea35ba25ee52eb6a"
+      }
+    },
+    {
+      "id": "AnnieChristmas-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver riverboat folk heroine tabletop miniature in the identical supplied Start and End images. Keep her tied headwrap bandana, sculpted face, closed mouth, layered beaded pearl necklaces, puffed-sleeve belted blouse and draped gathered skirt, laced work boots planted on their marks, single tall rope-wrapped keelboat pole upright in her right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/B/run.json",
+        "sha256": "8d75b039410d354d935d22405a0997f9a1da377f54bf4b2e5004effc28b7fbd0"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/annie-christmas-idle-f15.png",
+    "sha256": "8cc2187a941501c3c335ee4b02eea6191e69cf9b88a56729da8f76e7b57d4bf9",
+    "proof": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/flow-native-idle.json",
+    "proofSHA256": "13252d1b9dfc5dfd21f2b211e55dabdd62d786f2c0db7a3c88e30660cdd7dc72",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

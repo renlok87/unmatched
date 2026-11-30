@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "AnnieChristmas-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "7c35cae9caf21dc1dd498c472f96cb031c0efbc17d010146e44b75c9cad894f2",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-30.4 dBFS) and Y (-41.7 dBFS) exceed -60 dBFS. Neither settles into end.png by f53 or holds it: both overshoot end.png (up_E 10.74 / 9.19) across f56-f76, only touch near end.png at f88 (up_E 3.29 / 3.28), and rebound at f92-f93 (up_E 6.69 / 6.16)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -30.4 dBFS, Y -41.7 dBFS > -60 dBFS), and both overshoot end.png (up_E 10.74 / 9.19 at f64-f72) before rebounding in the tail (tailF72_end_maxUpE X=10.43, Y=9.19; f93 up_E X=6.69, Y=6.16)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 cleanly (startHoldF0_16_maxUpS 2.22), breaks at f20 (up_S 4.03), passes nearest End around f28 (up_E 5.95) then overshoots into a deep bow peaking at f68 (up_S 10.80, up_E 10.74, maxLowerVsStart 5.84), briefly passes near end.png at f88 (up_E 3.29), and rebounds at f92-f93 (f93 up_E 6.69, tailF72_end_maxUpE 10.43, tailF85_end_maxLoS 3.26). Non-silent audio (-30.4 dBFS).",
+    "Y": "Holds f0-f20 cleanly (startHoldF0_16_maxUpS 2.26, f20 up_S 2.27), breaks late at f24 (up_S 3.02), passes nearest End around f48 (up_E 6.03) then overshoots into a deep bow peaking at f72 (up_S 9.87, up_E 9.19, maxLowerVsStart 3.52), briefly passes near end.png at f88 (up_E 3.28), and rebounds at f92-f93 (f93 up_E 6.16, tailF72_end_maxUpE 9.19). Non-silent audio (-41.7 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_AnnieChristmas_DeathSettle remains authority. Both variants fail silent audio (-30.4 / -41.7 dBFS), overshoot end.png deeply across f52-f76 (up_E 10.74 / 9.19), only briefly brush end.png at f88 (up_E 3.29 / 3.28), and rebound at f92-f93 (up_E 6.69 / 6.16)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/DeathSettle/A/ref.mp4",
+      "sha256": "60263fc8a30728d50fcb2507dd60bfaec883c0dea899bfd1557c40e88073f15a"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/DeathSettle/B/ref.mp4",
+      "sha256": "c433d42fb2f8843e9e321a0bc0d1fc9774dac26e3d896eb83c439a8b8630fb2f"
+    }
+  ],
+  "packet": {
+    "packetId": "7c35cae9caf21dc1dd498c472f96cb031c0efbc17d010146e44b75c9cad894f2",
+    "clipId": "AnnieChristmas-DeathSettle",
+    "variantMapSha256": "6e28787dfca1afc4ffdb286b900c61da6cde420ce75c18a5b6f0776edf0e2cb0",
+    "payloadSha256": {
+      "brief.md": "fe060310a93df1c54e032de14c3ce59edf71d2651c3985f2c5c913d1c00c4c19",
+      "end.png": "e8b225ad05b3e1893522ca915aef54ba10cf8a35221c0dbf5a250c2127534062",
+      "figure.png": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad",
+      "metrics.json": "b3f4c46c2bbb31cfa94d7899d62509f0fbf8ccad2f723ba62b72ada9abf71bc8",
+      "profile.png": "8e7c8a963a046aa407d6130ea278c520f0eb69beb94f7a1c56843fc061d3d3a1",
+      "X-dense.jpg": "975f7a785f8caf4d7b2b97ab7009cdb371df1038993b7c6925ac08a48b174b0e",
+      "X-frames.jpg": "0ccf023421f361db593634d1dd3ff6341163d4a7173d38368908371713ed5528",
+      "X.mp4": "2af217147fe8ab0211ae55e9649889a0e0368d5f46b2aa5c2810c511fa694c62",
+      "Y-dense.jpg": "5f5dffdca22acd635cd37bc4e15f33d540fef591c82ebdd495820c72105883bd",
+      "Y-frames.jpg": "575431005627c3cd51005e8eeeadd8d784026aa37559190ec8a1a8afa674ad8d",
+      "Y.mp4": "f98a0fbc794aa1fbe423ed1c84b27c6c3a7d6fc3c172db06e1d9a4ec80832576"
+    }
+  }
+}

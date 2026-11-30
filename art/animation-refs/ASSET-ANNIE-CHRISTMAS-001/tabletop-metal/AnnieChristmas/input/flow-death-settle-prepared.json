@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "AnnieChristmas-DeathSettle",
+  "projectTitle": "Unmatched — AnnieChristmas DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/gemini-landscape.png",
+    "sha256": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad",
+    "endPath": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/annie-christmas-death-f21.png",
+    "endSHA256": "e8b225ad05b3e1893522ca915aef54ba10cf8a35221c0dbf5a250c2127534062",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "annie-christmas-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/side.png",
+    "profileCheckSHA256": "8e7c8a963a046aa407d6130ea278c520f0eb69beb94f7a1c56843fc061d3d3a1",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/gemini-landscape.json",
+      "sha256": "9c545f462bc90c5b9f0ec25d0c1a4a19fad1cca9c6f75f80aa0085075b6a1d9b"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "AnnieChristmas",
+    "assetId": "ASSET-ANNIE-CHRISTMAS-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/AnnieChristmas/H2Anim/AM_AnnieChristmas_DeathSettle.AM_AnnieChristmas_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/AnnieChristmas/H2Anim/AM_AnnieChristmas_DeathSettle.uasset",
+      "sha256": "7e63daf2b38794187177fdede05d6376a20a1a5924310f794e2eb3aea68317e8"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261129-combat-motion-source/AM_AnnieChristmas_DeathSettle.fbx",
+      "sha256": "5ee5c9df4d42c73f7484c940ebaf27c99a696daf2773b0abfb95de30623e8670"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "AnnieChristmas-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver riverboat folk heroine tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her tied headwrap bandana, sculpted face, closed mouth, layered beaded pearl necklaces, puffed-sleeve belted blouse and draped gathered skirt, laced work boots planted on their marks, single tall rope-wrapped keelboat pole upright in her right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/DeathSettle/A/run.json",
+        "sha256": "4d8bcc1e03be82e25901f26216a1283437c140a1ab7cdc1ae822dac8aa79dcd7"
+      }
+    },
+    {
+      "id": "AnnieChristmas-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver riverboat folk heroine tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her tied headwrap bandana, sculpted face, closed mouth, layered beaded pearl necklaces, puffed-sleeve belted blouse and draped gathered skirt, laced work boots planted on their marks, single tall rope-wrapped keelboat pole upright in her right hand resting on the pedestal, empty left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/DeathSettle/B/run.json",
+        "sha256": "2755ad3e86b399c9413e756598398e07957ece1aed4e179a8f7359f9b1a9abdf"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/annie-christmas-death-f21.png",
+    "sha256": "e8b225ad05b3e1893522ca915aef54ba10cf8a35221c0dbf5a250c2127534062",
+    "proof": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/flow-native-death-settle.json",
+    "proofSHA256": "b02c62864fe4f3693e0fc315aac5ca67c6b758b66cabe8c323188f7b36788db9",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

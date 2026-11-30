@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "AnnieChristmas-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "00414414edaabee8d90830324d8ef16c92b6a36ff66a351307aaa73a4b9818a4",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-33.2 dBFS) and Y (-23.0 dBFS) exceed -60 dBFS. X has a severe pedestal jolt (5.81) and background debris streaks at f24; Y provides a clean, crisp recoil flinch cue (f16-f32, peak f19) with solid tail hold (f32-f93 <= 2.92), though ~13 frames early."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -33.2 dBFS, Y -23.0 dBFS > -60 dBFS), and both break/peak ~11-13 frames too early (f21 mad 10.52 / f19 mad 11.80) with severe pedestal/lower-body jumps (5.81/6.97 and 2.80/6.77), already recovered to Start by f32 when the flinch should peak."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 (startHoldF0_16_maxUpS 2.20), breaks early at f20 with a severe pedestal/lower-body jolt (maxPedestalVsStart 5.81, maxLowerVsStart 6.97), peaks early at f21 (maxUpperVsStart 10.52) with background debris streaks at f24 and a double-beat at f28 (6.39), then recovers by f32 (2.17) and holds through f93 (tailF72_end_maxUpE 2.84). Non-silent audio (-33.2 dBFS).",
+    "Y": "Breaks early at f16 (startHoldF0_16_maxUpS 5.52), peaks ~13 frames early at f19 (maxUpperVsStart 11.80, maxLowerVsStart 6.77, maxPedestalVsStart 2.80), already recovers to Start by f32 (2.25) when the flinch should peak, and holds through f93 (tailF72_end_maxUpE 2.92). Loud audio (-23.0 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_AnnieChristmas_HitReact remains authority. Both variants fail silent audio (-33.2 / -23.0 dBFS) and break/peak ~11-13 frames early (f21 / f19) with lower-body/pedestal jumps (X also has 5.81 pedestal spike and f24 debris streaks; primary noted Y f16-f32 recoil flinch as timing_cue_only, adversarial rejected due to 13-frame early peak and 6.77 lower-body / 2.80 pedestal shift)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/HitReact/A/ref.mp4",
+      "sha256": "32ad239686cd598b98a8c5576711482aea3877ad87b1f80d8c2005139422410a"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/HitReact/B/ref.mp4",
+      "sha256": "7ea97906234b1197fd64aae55b213393b6d6a156a98494679b5435508be6cf69"
+    }
+  ],
+  "packet": {
+    "packetId": "00414414edaabee8d90830324d8ef16c92b6a36ff66a351307aaa73a4b9818a4",
+    "clipId": "AnnieChristmas-HitReact",
+    "variantMapSha256": "985534fcaf5142343487a5baea4e8b7319d28233de09c4701fb30a2c7cd4b609",
+    "payloadSha256": {
+      "brief.md": "15db01ad5894d76c47f3265683f0a0397fc34cecc28733f73e56dcb70bcb5c9d",
+      "end.png": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad",
+      "figure.png": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad",
+      "metrics.json": "30692e9b24f3c1eeb904a4531b68ad2da4534e91459af29efb6e8f04a8676933",
+      "native-f2.png": "30c25176f0547d3ee11a17c25f3779ade0990e764db4807336932b090e024229",
+      "profile.png": "8e7c8a963a046aa407d6130ea278c520f0eb69beb94f7a1c56843fc061d3d3a1",
+      "X-dense.jpg": "0fc8984a89b2e74c77bd4eb5e109a116f25dec89f5fa13133cc3ffdac8c2ff57",
+      "X-frames.jpg": "20827392bfb50f9646815dd7a22193e403bc731c341c91dd0b0995da5093127f",
+      "X.mp4": "4ad8441ae5a3ba82004d0757f8b2c4b38fbddcd507f6c83cd1c46f00673e4c35",
+      "Y-dense.jpg": "d5a64f513e37327f0da9e4202fd4acb6f27268f9576aedfc9344645366e42aec",
+      "Y-frames.jpg": "71198d0a04c6fa533706ecdf101e48668403b1ade8713fb4fc817ac74f1f9e45",
+      "Y.mp4": "b6ba94c916902a830d93bbe7e06986231c90d0183b1d397566df85b5b3a4d54f"
+    }
+  }
+}

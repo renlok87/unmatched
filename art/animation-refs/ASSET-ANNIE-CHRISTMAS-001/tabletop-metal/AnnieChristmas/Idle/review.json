@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "AnnieChristmas-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "15fb21cb4a06042fe16d8116995897df79fb059bcb012efc75807a1d8a2318c0",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-54.1 dBFS) and Y (-40.7 dBFS) exceed -60 dBFS. Y is a turntable yaw from f4 with unheld tail; X provides a clean subtle upper-body idle concept (f36-f84, peak f64 mad 4.76, lo_S <= 2.50) shifted late."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -54.1 dBFS, Y -40.7 dBFS > -60 dBFS), both fail tail recovery by f54 (tailF72_end_maxUpE X=4.33, Y=7.09); X peaks 30 frames late at f64 and settles at f84, while Y breaks at f4 with heavy lower-body shift (8.99) and unreturned tail (f93 4.26)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f28/f32 cleanly (startHoldF0_16_maxUpS 2.18, f32 up_S 2.46), breaks late at f36-f40 into a subtle upper-body/head accent peaking 30 frames late at f64 (maxUpperVsStart 4.76, maxLowerVsStart 2.50, maxPedestalVsStart 2.27), and recovers only at f84-f93 (up_E 2.91-2.90, tailF72_end_maxUpE 4.33). Non-silent audio (-54.1 dBFS).",
+    "Y": "Breaks immediately at f4 (up_S 3.24, startHoldF0_16_maxUpS 6.11) into a slow whole-body turntable yaw peaking at f48 (maxUpperVsStart 8.88, maxLowerVsStart 8.99), briefly passes near Start at f88 (3.09), then drifts out at f92-f93 (f93 up_E 4.26, lo_S 3.73, tailF72_end_maxUpE 7.09). Non-silent audio (-40.7 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_AnnieChristmas_Idle remains authority. Both variants fail silent audio (-54.1 / -40.7 dBFS) and miss the f54 return window; Y is a turntable yaw from f4 with unheld tail; X breaks late and peaks 30 frames late at f64 settling at f84 (primary noted X f36-f84 planted upper-body idle as timing_cue_only, adversarial rejected due to 30-frame late peak and late f84 return)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/A/ref.mp4",
+      "sha256": "098e0af506a66cfac8339e95ac083642a018e4976c68d4895be6d103fe546ede"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/Idle/B/ref.mp4",
+      "sha256": "2c69cf2f2134ff3d08ac2e6a71b17bdb58c0a3b6635031b5dc18c87a7af12527"
+    }
+  ],
+  "packet": {
+    "packetId": "15fb21cb4a06042fe16d8116995897df79fb059bcb012efc75807a1d8a2318c0",
+    "clipId": "AnnieChristmas-Idle",
+    "variantMapSha256": "89ac786fc54b3637a4f66f6e9b1423ba268c7f7b4e11cfcdf6569c023d95e182",
+    "payloadSha256": {
+      "brief.md": "9443b622ada686654b50f06d1699239eb2e9c4d7278535e5cc6fa1df67627277",
+      "end.png": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad",
+      "figure.png": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad",
+      "metrics.json": "0767f1b0b3178692a61c4f04c97730cb766e84459c07f517c5cc2dd55f967f31",
+      "native-f15.png": "8cc2187a941501c3c335ee4b02eea6191e69cf9b88a56729da8f76e7b57d4bf9",
+      "profile.png": "8e7c8a963a046aa407d6130ea278c520f0eb69beb94f7a1c56843fc061d3d3a1",
+      "X-dense.jpg": "1aa99501eca1fba04e96a3f1c8878ce5aab4df6c21dcd0302f153cfa659a07ee",
+      "X-frames.jpg": "43dfd21e27fa5514d0c75084ac7d16833a771b0e0735e960fcd2516a29e8fdf5",
+      "X.mp4": "98ea374a38de7273ebbc41f6d1f60abe9aeeae3ab9fc5f63d2b8cc30b3204aeb",
+      "Y-dense.jpg": "4da39a764e6c7c992d120f7539783e5e6dd9d093ac08bb47b825cf7e6c88506e",
+      "Y-frames.jpg": "a97de5917b7cbee475b0d4fbb8e814bd17b0c9a64c19a019fd82054f126ef265",
+      "Y.mp4": "ece6d8c02e8bc2dd20101631ae13597a3dca166133a35731ddf8ff082f532820"
+    }
+  }
+}
