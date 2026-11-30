@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Titania-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "d4dee58b527b8885f4b61d31854af260317d92c1a42b69389db50e9723da33fc",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-54.1 dBFS) and Y (-18.5 dBFS) exceed -60 dBFS. Both also break early (f4 / f12-f16) and fail tail recovery (f93 up_E 5.80 / 4.38, lo_S 5.09 / 4.63), with X performing a full turntable yaw (lo_S 15.15) and Y peaking late at f56 (mad 10.66)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-54.1 dBFS) and Y (-18.5 dBFS) fail silent audio (> -60 dBFS). X is a full-body yaw breaking at f4 (maxLowerVsStart 15.15) with unheld tail (f93 up_E 5.80); Y is a double-beat peaking late at f56 (10.66) with unheld tail (f93 lo_S 4.63)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks start hold immediately at f4 (up_S 5.02, lo_S 4.84; startHoldF0_16_maxUpS 10.22) into a full-figure turntable yaw peaking at f37 (maxUpperVsStart 14.73, maxLowerVsStart 15.15, maxPedestalVsStart 2.12), double-beats at f76-f80 (7.68), briefly touches f88 (3.43), and drifts unreturned at f92-f93 (f93 up_E 5.80, lo_S 5.09, tailF72_end_maxUpE 8.00). Non-silent audio (-54.1 dBFS).",
+    "Y": "Holds f0-f8 (2.76), breaks early at f12-f16 (f16 up_S 5.04; startHoldF0_16_maxUpS 5.04) with a double-beat peaking very late at f56 (maxUpperVsStart 10.66), settles only briefly at f88 (3.38), and drifts unreturned at f92-f93 (f93 up_E 4.38, lo_S 4.63, tailF72_end_maxUpE 7.55, tailF85_end_maxLoS 4.63). Loud audio (-18.5 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Titania_Idle remains authority. Both variants fail silent audio (-54.1 / -18.5 dBFS), break early (f4 / f12-f16), and fail tail return (f93 up_E 5.80 / 4.38, lo_S 5.09 / 4.63); X performs a full turntable yaw (maxLowerVsStart 15.15) and Y peaks late at f56 (mad 10.66)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/Idle/A/ref.mp4",
+      "sha256": "eab83f782fe409ac4bce5e5b1016d662559a201e9c6a25410027b81f018b29ac"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/Idle/B/ref.mp4",
+      "sha256": "c0da764d64d9006d11f90fdefcf699a3520c69111ba51946c13f10100b822d13"
+    }
+  ],
+  "packet": {
+    "packetId": "d4dee58b527b8885f4b61d31854af260317d92c1a42b69389db50e9723da33fc",
+    "clipId": "Titania-Idle",
+    "variantMapSha256": "9c444ed97437cc831ab137957399dc78eb1bcdc151140f3b84e5699e34a2e03d",
+    "payloadSha256": {
+      "brief.md": "79ebc69765676072d04e525b788b3e9a6db838b738d351bb4424b86c75b9cde0",
+      "end.png": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
+      "figure.png": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
+      "metrics.json": "8db6be8f9cc5ef485328c2e6d446ac8fbc255b1430ee729fdd5cbe8a7abc4d0e",
+      "native-f15.png": "602c551705093b36acb03471149866d9b526a8897e9ee48a919311464587ff17",
+      "profile.png": "7d5ff5c6ebd7858ac7b4a0501de14da31a2f66dcd0c8d4665bae4e243c06af0d",
+      "X-dense.jpg": "786002194e0dcb5652b28c6ccf60722d8d7bc589df3a3b9fc3ed2f6e0e38e537",
+      "X-frames.jpg": "320044d6a045d83e7c2434a2ed6c7e356cd936a9d01adb0195eb1b3b7e199f1e",
+      "X.mp4": "26feea6b7cd9ca4074dbc68d8c6f41b25a79c4968b59a37e2d4ceb13f63f4442",
+      "Y-dense.jpg": "744b9b0910388b191dcc00d7bb07d2ad32e2833457f86437783a79fdbefc21bf",
+      "Y-frames.jpg": "200a64a54baaf323f88f9dba54368bf209fccb5c7ef2b40111491997ac895cc0",
+      "Y.mp4": "3effefe3e4a23865f9cde2a48761449c3a1801fa5f29f278c9d959048548440d"
+    }
+  }
+}

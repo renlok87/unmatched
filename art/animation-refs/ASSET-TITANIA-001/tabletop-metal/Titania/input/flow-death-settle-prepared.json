@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Titania-DeathSettle",
+  "projectTitle": "Unmatched — Titania DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/gemini-landscape.png",
+    "sha256": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
+    "endPath": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/titania-death-f21.png",
+    "endSHA256": "bf2679ed77caddb5f789f193e7c8c33b84135718b0efb06be3a17596f321bda1",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "titania-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/side.png",
+    "profileCheckSHA256": "7d5ff5c6ebd7858ac7b4a0501de14da31a2f66dcd0c8d4665bae4e243c06af0d",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/gemini-landscape.json",
+      "sha256": "3934d2ba072f8d7a478b5a67d1ce69b9cac414d4bd1c024fa233c1895af625b6"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Titania",
+    "assetId": "ASSET-TITANIA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Titania/H2Anim/AM_Titania_DeathSettle.AM_Titania_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Titania/H2Anim/AM_Titania_DeathSettle.uasset",
+      "sha256": "f79ced120b619b53ca2dbbd7929504856258dba49167504fb0ab6fbf719e3fee"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261129-combat-motion-source/AM_Titania_DeathSettle.fbx",
+      "sha256": "2335207b029bd7ae250731ed5c020841315e25c3379be1ba5933f16d6ae2ea1d"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "Titania-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver winged fairy queen tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her floral woodland crown, long flowing wavy hair, sculpted face, closed mouth, four symmetrical veined fairy wings behind her shoulders, layered leaf-petal gown anchored on the pedestal, right hand holding the single small cluster of sculpted blossoms, empty open left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/A/run.json",
+        "sha256": "644645f13a7eda5be5657a52f4ae7e6bf8f3ef13b4951e450bc96ee9eba09d80"
+      }
+    },
+    {
+      "id": "Titania-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver winged fairy queen tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her floral woodland crown, long flowing wavy hair, sculpted face, closed mouth, four symmetrical veined fairy wings behind her shoulders, layered leaf-petal gown anchored on the pedestal, right hand holding the single small cluster of sculpted blossoms, empty open left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/DeathSettle/B/run.json",
+        "sha256": "7d8d516c6a9f0bc1899176f97bf5d6798b3ecf53ede374b2e3cc3f721f06b3a7"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/titania-death-f21.png",
+    "sha256": "bf2679ed77caddb5f789f193e7c8c33b84135718b0efb06be3a17596f321bda1",
+    "proof": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/flow-native-death-settle.json",
+    "proofSHA256": "393aa52245cba0bc3bb7f25fd305b1e72b829c1fb14f29f03d2fbac06795d67f",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Titania-HitReact",
+  "projectTitle": "Unmatched — Titania HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/gemini-landscape.png",
+    "sha256": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
+    "endPath": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/gemini-landscape.png",
+    "endSHA256": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/side.png",
+    "profileCheckSHA256": "7d5ff5c6ebd7858ac7b4a0501de14da31a2f66dcd0c8d4665bae4e243c06af0d",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/gemini-landscape.json",
+      "sha256": "3934d2ba072f8d7a478b5a67d1ce69b9cac414d4bd1c024fa233c1895af625b6"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Titania",
+    "assetId": "ASSET-TITANIA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Titania/H2Anim/AM_Titania_HitReact.AM_Titania_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Titania/H2Anim/AM_Titania_HitReact.uasset",
+      "sha256": "f55579600ab338ba6eb5b35a4d5e4c8c9144fe5e4d6474edb30111e4953a2271"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261129-combat-motion-source/AM_Titania_HitReact.fbx",
+      "sha256": "c1e5fb42671671e0f507182b3f59d9f1278294f9ea30a2e9dfdf5efb81068364"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/review.json",
+  "variants": [
+    {
+      "id": "Titania-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver winged fairy queen tabletop miniature in the identical supplied Start and End images. Keep her floral woodland crown, long flowing wavy hair, sculpted face, closed mouth, four symmetrical veined fairy wings behind her shoulders, layered leaf-petal gown anchored on the pedestal, right hand holding the single small cluster of sculpted blossoms, empty open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/A/run.json",
+        "sha256": "e09da5479ce81ac52b1809eccc6150e9941deb38a539b6bdf96400264f4513e9"
+      }
+    },
+    {
+      "id": "Titania-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver winged fairy queen tabletop miniature in the identical supplied Start and End images. Keep her floral woodland crown, long flowing wavy hair, sculpted face, closed mouth, four symmetrical veined fairy wings behind her shoulders, layered leaf-petal gown anchored on the pedestal, right hand holding the single small cluster of sculpted blossoms, empty open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/HitReact/B/run.json",
+        "sha256": "d5e8bcea72a529c52cd0fd8244d030f93c171a3a1c2bac2800bf2a0461fc8ec5"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/titania-hit-f2.png",
+    "sha256": "3ace1eac1069d6b5dd683c5f4f0ef41c58adf9fd411f7310735c6801b1cc1594",
+    "proof": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/flow-native-hit-react.json",
+    "proofSHA256": "6088a930868eaac493976798e48b99b4fa5e9084cd7d0a7e252a2b8d6425e878",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Titania-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "bc26a02054bc7452884bb52184b7af85642bb55abb0b149a2e1937904287e32c",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-36.6 dBFS) and Y (-31.1 dBFS) fail silent audio (> -60 dBFS). Neither matches the brief's compact strike peaking ~f35 with return by f46: X rotates to a full profile with ped_S 3.83, lo_S 17.70, peak f72 mad 24.46, and fails the tail hold (f93 up_E 10.91, lo_S 12.08); Y executes a long multi-beat sequence peaking late at f69 (mad 22.14, lo_S 16.17, tailF72_end_maxUpE 20.38)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-36.6 dBFS) and Y (-31.1 dBFS) fail silent audio (> -60 dBFS). Both also peak ~35 frames late (f72 / f69) with massive lower-body/gown displacement (17.70 / 16.17) and fail recovery by f46 (tailF72_end_maxUpE 24.46 / 20.38), with X breaking out at f93 (lo_S 12.08)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f24 cleanly (startHoldF0_16_maxUpS 2.82, f24 up_S 2.76), then breaks at f28 (up_S 7.47, lo_S 8.34) into a broad ~90-degree body yaw/profile rotation across f36-f76 with pedestal shift (maxPedestalVsStart 3.83, maxLowerVsStart 17.70) peaking very late at f72 (maxUpperVsStart 24.46, tailF72_end_maxUpE 24.46), briefly nears Start at f84-f88 (3.69-3.63), and breaks out badly at f92-f93 (f93 up_E 10.91, lo_S 12.08). Non-silent audio (-36.6 dBFS).",
+    "Y": "Holds f0-f20 (startHoldF0_16_maxUpS 2.80), breaks at f24 (up_S 7.59) into an oversized ~60-frame multi-beat lunge/reach sequence across f32-f76 peaking very late at f69 (maxUpperVsStart 22.14, maxLowerVsStart 16.17, maxPedestalVsStart 2.25, tailF72_end_maxUpE 20.38), recovering only at f84-f93 (3.83-3.51). Non-silent audio (-31.1 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Titania_LungeAttack remains authority. Both variants fail silent audio (-36.6 / -31.1 dBFS), peak ~35 frames late (f72 / f69) with massive lower-body/gown displacement (17.70 / 16.17), and fail recovery by f46 (tailF72_end_maxUpE 24.46 / 20.38); X also turns full profile with pedestal shift (3.83) and breaks out at f93 (up_E 10.91, lo_S 12.08)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/LungeAttack/A/ref.mp4",
+      "sha256": "24819e5621b97c8c15e1c594ab98fbad33bea35d4e179193011dec4f2871661c"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/LungeAttack/B/ref.mp4",
+      "sha256": "4844acc405ac106bae7f433c5e51366ce28f694d46c90e18087cc344a2e5ca08"
+    }
+  ],
+  "packet": {
+    "packetId": "bc26a02054bc7452884bb52184b7af85642bb55abb0b149a2e1937904287e32c",
+    "clipId": "Titania-LungeAttack",
+    "variantMapSha256": "7e6674da02eeaf554d4b044d38dc16d6d6046a2ed87b8c8036ec66a9d7626d08",
+    "payloadSha256": {
+      "brief.md": "c50bf6f19f066f087d6fd5a5e01eab3123941eed07a4e6dfebc2f6c2e56efd93",
+      "end.png": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
+      "figure.png": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
+      "metrics.json": "b52f4b36d3beafd76d57a8c1b539850c8a46fbedbc29b3ad7cb5ccb8300e8461",
+      "native-f7.png": "55ffad574ad313153e17836221061c13dc3c36a6c7c717e9a0b8e8f777592066",
+      "profile.png": "7d5ff5c6ebd7858ac7b4a0501de14da31a2f66dcd0c8d4665bae4e243c06af0d",
+      "X-dense.jpg": "1a8d7321b8db6d8535b488dbdfce162fd1f33ec46b9584cbb96ba97b3e233f7b",
+      "X-frames.jpg": "a5d2aa7641410fae364bd333ffa72b4156e5664e52f78185699234e6b0c9def4",
+      "X.mp4": "8a773d7085cb10a94bd7e03d051dfe013e3cec2909b8d0b48d54e79ccd206c66",
+      "Y-dense.jpg": "119b037e3a8cdfefc58fd0580e3111aeef319c6d0844a4415615e9d561ecdc85",
+      "Y-frames.jpg": "c492a8023de76546b5f452d3b34828c2ff2840bc4838aebe6085e20baeaed3a7",
+      "Y.mp4": "99f58318d653404869fa78d089d627ac17c36a4bb21365faa470f169840b47f1"
+    }
+  }
+}

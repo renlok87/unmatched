@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Titania-Idle",
+  "projectTitle": "Unmatched — Titania Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/gemini-landscape.png",
+    "sha256": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
+    "endPath": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/gemini-landscape.png",
+    "endSHA256": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/side.png",
+    "profileCheckSHA256": "7d5ff5c6ebd7858ac7b4a0501de14da31a2f66dcd0c8d4665bae4e243c06af0d",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/gemini-landscape.json",
+      "sha256": "3934d2ba072f8d7a478b5a67d1ce69b9cac414d4bd1c024fa233c1895af625b6"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Titania",
+    "assetId": "ASSET-TITANIA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Titania/H2Anim/AM_Titania_Idle.AM_Titania_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Titania/H2Anim/AM_Titania_Idle.uasset",
+      "sha256": "93d4d3328edc8baa35017b2b00e394d9973ec78b6d8bd2b50f684b32ddf9467b"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261129-combat-motion-source/AM_Titania_Idle.fbx",
+      "sha256": "037d3954bc9b481f356a143b2a6e56ce08da28cccea997fdc4c52bd48a4d1ec2"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/Idle/review.json",
+  "variants": [
+    {
+      "id": "Titania-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver winged fairy queen tabletop miniature in the identical supplied Start and End images. Keep her floral woodland crown, long flowing wavy hair, sculpted face, closed mouth, four symmetrical veined fairy wings behind her shoulders, layered leaf-petal gown anchored on the pedestal, right hand holding the single small cluster of sculpted blossoms, empty open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/Idle/A/run.json",
+        "sha256": "fe7404794cc5515efe6656943d478989730d37601dc12b7a7ff3e96e70022c12"
+      }
+    },
+    {
+      "id": "Titania-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver winged fairy queen tabletop miniature in the identical supplied Start and End images. Keep her floral woodland crown, long flowing wavy hair, sculpted face, closed mouth, four symmetrical veined fairy wings behind her shoulders, layered leaf-petal gown anchored on the pedestal, right hand holding the single small cluster of sculpted blossoms, empty open left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/Idle/B/run.json",
+        "sha256": "22f182c1b24e5fabf8dc7a8a18902ee9712e16f2a8bc118a19581323b6fe461e"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/titania-idle-f15.png",
+    "sha256": "602c551705093b36acb03471149866d9b526a8897e9ee48a919311464587ff17",
+    "proof": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/flow-native-idle.json",
+    "proofSHA256": "7855e16e179694c312b002f39547a2badb990ead2b0f07d8de94c42f7fe32bdb",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}
