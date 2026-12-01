@@ -447,6 +447,11 @@ void AS08FlowGameMode::TickUmEndScreens() {
     if (!bLost) R.LostSinceMs = -1.0;
     R.bWasLost = bLost;
     R.Shown = St;
+    // AUD-P0-26 (Contract 2.3): Esc dismisses ReconnectConfirm when open
+    if (UUmConfirmDialog* Dlg = R.ReconnectConfirm.Get(); Dlg && Dlg->IsOpen()) {
+      APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
+      if (PC && PC->WasInputKeyJustPressed(EKeys::Escape) && ViewportHasFocus()) Dlg->HandleEscape();
+    }
     if (Stage != ES08Stage::Started) R.bDetachSent = false;
     R.LastStage = Stage;
   }
@@ -455,6 +460,7 @@ void AS08FlowGameMode::TickUmEndScreens() {
   if (UUmScreenGameOver* Go = R.GameOver.Get()) {
     const bool bOpen = ResultView.IsOpen() && IsResultScreenShown();
     const bool bAgainRuns = R.Again != EUmAgainStep::Idle && R.Again != EUmAgainStep::Done && R.Again != EUmAgainStep::Failed;
+    const bool bFailedInLobby = R.Again == EUmAgainStep::Failed && !bOpen && Stage == ES08Stage::Lobby;
     if (bOpen) {
       if (!R.bResultOpenSeen) {
         R.bResultOpenSeen = true;
@@ -534,10 +540,17 @@ void AS08FlowGameMode::TickUmEndScreens() {
       M.bBoard = false;
       Go->ApplyModel(M);
       Go->SetViewAlphas(1.0f, 0.0f);
+    } else if (bFailedInLobby) {
+      // AUD-P1-32: a failed rematch after leaveGame keeps GAMEOVER open in Lobby until the player clicks Lobby or retries
+      FUmGameOverModel M = R.LastModel;
+      M.bAgainBusy = false;
+      M.bBoard = false;
+      Go->ApplyModel(M);
+      Go->SetViewAlphas(1.0f, 0.0f);
     } else if (Go->IsShown()) {
       Go->SetViewAlphas(0.0f, 0.0f);
     }
-    if (!bOpen && !bAgainRuns) R.bResultOpenSeen = false;
+    if (!bOpen && !bAgainRuns && !bFailedInLobby) R.bResultOpenSeen = false;
     // SC-37: the chain
     if (bAgainRuns && Flow.IsValid()) {
       const FS08RoomState& Room = Flow->GetRoom();
@@ -577,16 +590,15 @@ void AS08FlowGameMode::TickUmEndScreens() {
         }
       }
     }
-    // a failed chain after the leave: the screen stays until the player goes to the lobby
-    if (R.Again == EUmAgainStep::Failed && !bOpen) {
-      if (Stage == ES08Stage::Lobby && Go->IsShown()) {
-        FUmGameOverModel M = R.LastModel;
-        M.bAgainBusy = false;
-        Go->ApplyModel(M);
-        Go->SetViewAlphas(1.0f, 0.0f);
-      }
+    // a failed chain after the leave: keep visible in Lobby (handled above) and reset stale Failed outside Lobby
+    if (R.Again == EUmAgainStep::Failed && !bOpen && Stage == ES08Stage::Lobby) {
+      FUmGameOverModel M = R.LastModel;
+      M.bAgainBusy = false;
+      M.bBoard = false;
+      Go->ApplyModel(M);
+      Go->SetViewAlphas(1.0f, 0.0f);
     }
-    if (R.Again == EUmAgainStep::Done || (R.Again == EUmAgainStep::Failed && Stage == ES08Stage::Started && !bOpen)) R.Again = EUmAgainStep::Idle;
+    if (R.Again == EUmAgainStep::Done || (R.Again == EUmAgainStep::Failed && Stage != ES08Stage::Lobby && !bOpen)) R.Again = EUmAgainStep::Idle;
   }
 
   // ---- ABORTED (SC-38)
@@ -628,6 +640,7 @@ void AS08FlowGameMode::TickUmEndScreens() {
       for (const FString& Line : Lines) FS08Trace::Write(Line);
     }
   }
+#if !UE_BUILD_SHIPPING
   if (R.Steps.Num() > 0) {
     const UUmScreenGameOver* G = R.GameOver.Get();
     const bool bAtRest = G && G->IsShown() && ResultView.IsOpen() && !ResultView.IsBoardView() && ResultView.ResultsAlpha(NowMs()) >= 1.0f;
@@ -644,4 +657,5 @@ void AS08FlowGameMode::TickUmEndScreens() {
                     if (AS08FlowGameMode* Self = WeakThis.Get()) Self->ToggleResultBoard(TEXT("drive"));
                   });
   }
+#endif
 }

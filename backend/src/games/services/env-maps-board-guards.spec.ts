@@ -72,7 +72,7 @@ describe('ENV-MAPS guards: matchmaking board (web catalog only)', () => {
 
 describe('ENV-MAPS guards: backfill-board-cells never overwrites a topology board', () => {
   it('recognises the rows seed-env-map-boards writes (cells with links, features.topology)', () => {
-    expect(topologyRows).toHaveLength(4);
+    expect(topologyRows).toHaveLength(5);
     for (const row of topologyRows) {
       expect(isTopologyBoard(row)).toBe(true);
       expect(isTopologyBoard({ cells: row.cells, features: null })).toBe(true);

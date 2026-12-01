@@ -13,6 +13,7 @@
  * the assertions below, not a copy of the implementation. */
 import 'reflect-metadata';
 import { ValidationPipe } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
 import { Test } from '@nestjs/testing';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
@@ -133,6 +134,7 @@ describe('S08 GD-029: gameByCode excessive-lookup throttle (production config)',
       ],
       providers: [GameResolver, GameService, GameInitializationService,
         GameStateService, GqlThrottlerGuard,
+        { provide: APP_GUARD, useExisting: GqlThrottlerGuard },
         { provide: PrismaService, useValue: prisma },
         { provide: RedisService, useValue: redis },
         { provide: GameActionService, useValue: { recordAction: async () => 'id' } },
@@ -142,7 +144,7 @@ describe('S08 GD-029: gameByCode excessive-lookup throttle (production config)',
     }).overrideGuard(GqlAuthGuard).useValue({ canActivate: (context: any) => {
       const req = context.getArgByIndex(2).req;
       const userId = req.headers['x-fixture-user'];
-      if (!['a', 'b'].includes(userId)) return false;
+      if (!['a', 'b', 'c'].includes(userId)) return false;
       req.user = { id: userId };
       return true;
     } }).compile();
@@ -179,5 +181,34 @@ describe('S08 GD-029: gameByCode excessive-lookup throttle (production config)',
     const other = await byCode('a', 'THROTTLE');
     expect(other.errors).toBeUndefined();
     expect(other.data.gameByCode.id).toBe('g1');
+  });
+
+  it('GraphQL alias batching in a single HTTP POST burns 1 hit per alias and throttles alias limit+1', async () => {
+    // Send (limit + 1) aliased gameByCode calls in ONE GraphQL request for user 'c'.
+    // With global APP_GUARD + method-level GqlThrottlerGuard wired together:
+    // - Each alias must burn exactly 1 hit (not 0 via req dedup, and not 2 via double-counting).
+    // - Thus the first `limit` aliases succeed and the (limit + 1)-th alias fails with 429.
+    const selections = Array.from(
+      { length: limit + 1 },
+      (_, i) => `c${i}: gameByCode(code: "THROTTLE") { id }`,
+    ).join('\n');
+    const batchedQuery = `query BatchedByCode { ${selections} }`;
+
+    const response = await fetch(`${url}/graphql`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-fixture-user': 'c',
+      },
+      body: JSON.stringify({ query: batchedQuery }),
+    });
+    const payload = (await response.json()) as any;
+
+    expect(Array.isArray(payload.errors)).toBe(true);
+    expect(payload.errors.length).toBe(1);
+    expect(String(payload.errors[0]?.message)).toMatch(/Throttler|Too Many Requests|429/i);
+    // Exactly `limit` aliases resolved cleanly before throttling kicked in on the (limit+1)-th.
+    const resolvedCount = Object.values(payload.data ?? {}).filter((v: any) => v?.id === 'g1').length;
+    expect(resolvedCount).toBe(limit);
   });
 });

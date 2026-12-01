@@ -66,6 +66,9 @@ public:
              bool bCrossGlyph = false);
   /** Emits every stage due at or before NowMs, in time order. */
   void Tick(int64 NowMs, TArray<FString>& OutLines);
+  /** AUD-P1-19: a previously defeated fighter returned alive (e.g. Harpy/Sisters/Wukong revive);
+   *  clear its death entry so a subsequent defeat is staged normally. */
+  bool OnRevive(const FString& FighterId);
 
   bool IsStaged(const FString& FighterId) const { return Find(FighterId) != nullptr; }
   /** Scheduled gone time of the latest hero death (-1: no hero fell). */

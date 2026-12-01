@@ -400,14 +400,15 @@ void UUmButton::ApplyModel(const FUmButtonModel& InModel) {
     if (Model.IconName.IsNone()) {
       Icon->SetVisibility(ESlateVisibility::Collapsed);
     } else {
-      if (IconShown != Model.IconName || IconSizeShown != IconSu) {
-        bool bClamped = false;
-        const int32 Px = S08IconMotion::ExportSizePx(IconSu, UmHudScale::Current().PxPerSu(), &bClamped);
+      bool bClamped = false;
+      const int32 Px = S08IconMotion::ExportSizePx(IconSu, UmHudScale::Current().PxPerSu(), &bClamped);
+      if (IconShown != Model.IconName || IconSizeShown != IconSu || IconPxShown != Px) {
         if (Icon->SetIcon(Model.IconName, IconSu, Px)) {
           Icon->SetDisplaySizeSu(IconSu);
           Icon->ShowAtRest();
           IconShown = Model.IconName;
           IconSizeShown = IconSu;
+          IconPxShown = Px;
         }
       }
       Icon->SetVisibility(ESlateVisibility::HitTestInvisible);
@@ -462,7 +463,7 @@ void UUmButton::Restyle() {
       if (const FSlateBrush* Skin = Theme.SkinFor(SlipKey, PxPerSu)) {
         FSlateBrush Slip = *Skin;
         const bool bLit = State == EUmButtonState::Hover || State == EUmButtonState::Pressed || State == EUmButtonState::Selected;
-        Slip.TintColor = FSlateColor(bLit ? FLinearColor(1.0f, 1.0f, 1.0f, 1.0f) : FLinearColor(0.88f, 0.86f, 0.82f, 1.0f));
+        Slip.TintColor = FSlateColor(bLit ? FLinearColor::White : Theme.Color(TEXT("card.cream")));
         Body->SetBrush(Slip);
       }
     } else if (bDisc && S08ArtLook::HudTable()) {
@@ -471,9 +472,13 @@ void UUmButton::Restyle() {
       const bool bLit = State == EUmButtonState::Hover || State == EUmButtonState::Pressed;
       const bool bSel = State == EUmButtonState::Selected;
       if (bSel) {
-        Body->SetBrush(FSlateRoundedBoxBrush(FLinearColor(0.93f, 0.89f, 0.81f, 0.10f), 10.0f, Theme.Color(TEXT("team.p1")), 2.0f));
+        FLinearColor Pad = Theme.Color(TEXT("card.cream"));
+        Pad.A = 0.10f;
+        Body->SetBrush(FSlateRoundedBoxBrush(Pad, 10.0f, Theme.Color(TEXT("team.p1")), 2.0f));
       } else if (bLit) {
-        Body->SetBrush(FSlateRoundedBoxBrush(FLinearColor(0.93f, 0.89f, 0.81f, 0.12f), 10.0f));
+        FLinearColor Pad = Theme.Color(TEXT("card.cream"));
+        Pad.A = 0.12f;
+        Body->SetBrush(FSlateRoundedBoxBrush(Pad, 10.0f));
       } else {
         Body->SetBrush(FSlateNoResource());
       }

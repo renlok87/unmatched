@@ -143,6 +143,10 @@ class UNMATCHED_API UUmScreenRoom : public UUmScreenBase {
   void ApplyModel(const FUmRoomModel& InModel);
   /** SC-18: the room phase - Countdown with its digit (3, 2, 1), Starting («Партия начинается…»), Room. */
   void SetPhase(EUmRoomPhase InPhase, int32 Digit = 0);
+  /** AUD-P1-32: resets transient hover / step / lock-in state when leaving or switching rooms. */
+  void ResetRoomState();
+  /** Currently hovered hero id (empty if none): used for lazy deck prefetch (AUD-P1-31). */
+  FString GetHoveredHeroId() const;
 
   // ---- what the screen shows (tests, the gate, the evidence drive) ----
   const FUmRoomModel& GetModel() const { return Model; }
@@ -286,11 +290,14 @@ class UNMATCHED_API UUmScreenRoom : public UUmScreenBase {
   void SelBoardClick(int32 Index);
   void SelBoardHover(int32 Index, bool bOn);
   int32 SelHeroIndexForSide(int32 Side) const;
+  int32 SelShowcaseHeroIndexForSide(int32 Side) const;
   FString SelFighterName(const FUmHeroCardModel& H) const;
 
   bool bSel = false;
   bool bForceHeroStep = false;
   int32 HoverTile = INDEX_NONE;
+  int32 DebouncedHoverTile = INDEX_NONE;
+  double HoverChangedAt = 0.0;
   int32 HoverBoard = INDEX_NONE;
   FString PrevOwnHero;
   FString PrevOppHero;

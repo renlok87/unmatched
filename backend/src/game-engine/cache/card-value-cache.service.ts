@@ -5,7 +5,7 @@
  * Использует LRU кэширование для уменьшения количества поисков в GameState.
  */
 
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { MetricsService } from '../../metrics/metrics.service';
 
 /**
@@ -54,10 +54,11 @@ export interface CacheStats {
 }
 
 @Injectable()
-export class CardValueCacheService {
+export class CardValueCacheService implements OnModuleDestroy {
   private readonly logger = new Logger(CardValueCacheService.name);
   private readonly cache = new Map<string, CardValueEntry>();
   private readonly lruList: string[] = [];
+  private cleanupTimer: NodeJS.Timeout | null = null;
   private hits = 0;
   private misses = 0;
 
@@ -67,8 +68,18 @@ export class CardValueCacheService {
   };
 
   constructor(private readonly metrics: MetricsService) {
-    // Запускаем периодическую очистку каждые 30 секунд
-    setInterval(() => this.cleanup(), 30000);
+    // Запускаем периодическую очистку каждые 30 секунд (unref не удерживает процесс)
+    this.cleanupTimer = setInterval(() => this.cleanup(), 30000);
+    this.cleanupTimer.unref?.();
+  }
+
+  onModuleDestroy(): void {
+    if (this.cleanupTimer) {
+      clearInterval(this.cleanupTimer);
+      this.cleanupTimer = null;
+    }
+    this.cache.clear();
+    this.lruList.length = 0;
   }
 
   /**

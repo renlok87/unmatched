@@ -88,18 +88,29 @@ FS08FlowController::FS08FlowController(FString HttpUrl, FString WsUrlIn, FString
   IdempotencyKey = TEXT("s08-") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
 }
 
-// Hero pick uses the PRISMA hero list (cuid ids): selectHero/joinGame
-// validate heroId against the database, while the content `heroes` query
-// serves scraped slug ids from static files - a different id space.
+FS08FlowController::~FS08FlowController() {
+  // AUD-P0-17: mark dead FIRST so synchronous cancellation callbacks cannot re-enter this object.
+  *AliveToken = false;
+  TMap<uint64, FHttpRequestPtr> ToCancel = MoveTemp(ActiveHttpRequests);
+  ActiveHttpRequests.Reset();
+  for (const TPair<uint64, FHttpRequestPtr>& Entry : ToCancel) {
+    if (Entry.Value.IsValid()) Entry.Value->CancelRequest();
+  }
+}
+
+// Contract 2.1 (AUD-P1-18): read-only catalogHeroes (Prisma CUIDs + full hero details in 1 request).
 static const TCHAR* HeroesQuery =
-    TEXT("query HL($limit: Int) { heroList(limit: $limit) { items { id name health } } }");
+    TEXT("query HL($limit: Int) { catalogHeroes(limit: $limit) { total items {")
+    TEXT(" id name nameEn nameRu health movement ability properties sidekicks } } }");
 
 void FS08FlowController::FetchHeroes() {
   TSharedRef<FJsonObject> Variables = MakeShared<FJsonObject>();
   Variables->SetNumberField(TEXT("limit"), 200);
+  const int32 Gen = AuthGeneration;
   SendHttp(HeroesQuery, Variables,
-               [this](bool bOk, const TArray<FS08GraphQLError>& Errors,
+               [this, Gen](bool bOk, const TArray<FS08GraphQLError>& Errors,
                       TSharedPtr<FJsonObject> Data, const FString&) {
+                 if (AuthGeneration != Gen) return;
                  if (!bOk) {
                    ++HeroesFailures;  // VS-7 SC-04: the BOOT error banner
                    Trace(TEXT("HEROES failed: ") + (Errors.Num() ? Errors[0].Message : TEXT("?")));
@@ -108,16 +119,25 @@ void FS08FlowController::FetchHeroes() {
                  Heroes.Reset();
                  const TSharedPtr<FJsonObject>* List = nullptr;
                  const TArray<TSharedPtr<FJsonValue>>* Items = nullptr;
-                 if (Data.IsValid() && Data->TryGetObjectField(TEXT("heroList"), List) && List &&
+                 if (Data.IsValid() && Data->TryGetObjectField(TEXT("catalogHeroes"), List) && List &&
                      (*List)->TryGetArrayField(TEXT("items"), Items) && Items) {
                    for (const TSharedPtr<FJsonValue>& Value : *Items) {
                      const TSharedPtr<FJsonObject>* Hero = nullptr;
                      if (!Value.IsValid() || !Value->TryGetObject(Hero) || !Hero->IsValid()) continue;
                      FS08HeroEntry Entry;
-                     Entry.Id = (*Hero)->GetStringField(TEXT("id"));
-                     Entry.Name = (*Hero)->GetStringField(TEXT("name"));
+                     (*Hero)->TryGetStringField(TEXT("id"), Entry.Id);
+                     (*Hero)->TryGetStringField(TEXT("name"), Entry.Name);
+                     if (Entry.Id.IsEmpty()) continue;
                      double Number = 0.0;
                      if ((*Hero)->TryGetNumberField(TEXT("health"), Number)) Entry.Health = static_cast<int32>(Number);
+                     // Contract 2.1: hydrate HeroDetails from catalogHeroes so Room avoids 72-request storms.
+                     FHeroDetails Details;
+                     ParseHeroDetails(*Hero, Entry.Id, Details);
+                     int32 SidekickTotal = 0;
+                     for (const FHeroSidekick& S : Details.Sidekicks) SidekickTotal += S.Count;
+                     Entry.SidekickCount = SidekickTotal;
+                     HeroDetails.Add(Entry.Id, MoveTemp(Details));
+                     HeroDetailsStates.Add(Entry.Id, EBootQuery::Done);
                      Heroes.Add(MoveTemp(Entry));
                    }
                  }
@@ -194,6 +214,21 @@ bool FS08FlowController::CanApplyRoomEntryAnswer(const TCHAR* Action) {
 
 void FS08FlowController::Trace(const FString& Line) { OnTrace.Broadcast(Line); }
 
+#if WITH_AUTOMATION_TESTS
+FS08GraphqlClient::FResult FS08FlowController::WrapHttpCallbackForTest(FS08GraphqlClient::FResult OnDone) {
+  TWeakPtr<bool, ESPMode::ThreadSafe> WeakAlive(AliveToken);
+  TSharedRef<bool, ESPMode::ThreadSafe> bCompleted = MakeShared<bool, ESPMode::ThreadSafe>(false);
+  return [WeakAlive, bCompleted, Inner = MoveTemp(OnDone)](bool bOk, const TArray<FS08GraphQLError>& Errors,
+                                                           TSharedPtr<FJsonObject> Data, const FString& RawBody) {
+    if (*bCompleted) return;
+    *bCompleted = true;
+    const TSharedPtr<bool, ESPMode::ThreadSafe> Pin = WeakAlive.Pin();
+    if (!Pin.IsValid() || !(*Pin)) return;
+    if (Inner) Inner(bOk, Errors, MoveTemp(Data), RawBody);
+  };
+}
+#endif
+
 FHttpRequestPtr FS08FlowController::SendHttp(const FString& Query, const TSharedPtr<FJsonObject>& Variables,
                                              FS08GraphqlClient::FResult&& OnDone) {
 #if WITH_AUTOMATION_TESTS
@@ -203,7 +238,24 @@ FHttpRequestPtr FS08FlowController::SendHttp(const FString& Query, const TShared
   if (TestHttpQueries.Num() > 256) TestHttpQueries.RemoveAt(0);
   if (DispatchQueuedHttpForTest(MoveTemp(OnDone))) return nullptr;
 #endif
-  return Http.Execute(Query, Variables, MoveTemp(OnDone));
+  // AUD-P0-17: guard every async HTTP callback with AliveToken + track for destructor cancel.
+  const uint64 ReqId = ++NextHttpRequestId;
+  TWeakPtr<bool, ESPMode::ThreadSafe> WeakAlive(AliveToken);
+  TSharedRef<bool> bCompleted = MakeShared<bool>(false);
+  FS08GraphqlClient::FResult GuardedDone =
+      [this, WeakAlive, ReqId, bCompleted, Inner = MoveTemp(OnDone)](
+          bool bOk, const TArray<FS08GraphQLError>& Errors, TSharedPtr<FJsonObject> Data, const FString& RawBody) {
+        *bCompleted = true;
+        const TSharedPtr<bool, ESPMode::ThreadSafe> Pin = WeakAlive.Pin();
+        if (!Pin.IsValid() || !(*Pin)) return;
+        ActiveHttpRequests.Remove(ReqId);
+        if (Inner) Inner(bOk, Errors, MoveTemp(Data), RawBody);
+      };
+  FHttpRequestPtr Request = Http.Execute(Query, Variables, MoveTemp(GuardedDone));
+  if (Request.IsValid() && !(*bCompleted)) {
+    ActiveHttpRequests.Add(ReqId, Request);
+  }
+  return Request;
 }
 
 void FS08FlowController::Login(const FString& Email, const FString& Password) {
@@ -242,6 +294,19 @@ void FS08FlowController::Login(const FString& Email, const FString& Password) {
                  // the NEWER session (both success and failure are gated).
                  if (AuthGeneration != Gen) {
                    Trace(TEXT("LOGIN stale answer ignored: the session identity changed while the login was in flight"));
+                   return;
+                 }
+                 // AUD-P1-20: surface transport / HTTP 429 / GraphQL errors before attempting JSON parse.
+                 if (!bOk) {
+                   const FS08GraphQLError Err =
+                       IsRateLimited(Errors)
+                           ? (Errors.Num() ? Errors[0]
+                                           : FS08GraphQLError{TEXT("RATE_LIMIT"), TEXT("login throttled"), FString(), 429})
+                           : (Errors.Num() ? Errors[0]
+                                           : FS08GraphQLError{TEXT("TRANSPORT"), TEXT("login request failed"), FString()});
+                   Trace(TEXT("LOGIN failed: ") + Err.Code + TEXT(" ") + Err.Message);
+                   OnFlowError.Broadcast(Err);
+                   SetStage(ES08Stage::Failed);
                    return;
                  }
                  FString AccessToken, RefreshToken, UserId, Username;
@@ -298,7 +363,8 @@ void FS08FlowController::EnterLobby() {
           const TSharedPtr<FJsonObject>* First = nullptr;
           if ((*Games)[0]->TryGetObject(First) && First && First->IsValid()) {
             ParseRoomFrom(*First);
-            Trace(TEXT("RECOVER room=") + Room.GameId + TEXT(" code=") + Room.Code);
+            // AUD-P1-23: never log joinable room invite codes into published traces.
+            Trace(FString::Printf(TEXT("RECOVER room=%s hasCode=%d"), *Room.GameId, Room.Code.IsEmpty() ? 0 : 1));
             SetStage(ES08Stage::Room);
             return;
           }
@@ -1587,7 +1653,7 @@ void FS08FlowController::ComputeCues(int32 Seq, const TSharedPtr<FJsonValue>& Ol
     int32 OldX, OldY, NewX, NewY;
     ReadPosition(*OldFighter, OldX, OldY);
     ReadPosition(*NewFighter, NewX, NewY);
-    if (OldX >= 0 && NewX >= 0 && (OldX != NewX || OldY != NewY)) {
+    if (OldX >= 0 && OldY >= 0 && NewX >= 0 && NewY >= 0 && (OldX != NewX || OldY != NewY)) {
       FS08Cue Cue;
       Cue.Type = ES08CueType::FighterMoved;
       Cue.SequenceNumber = Seq;
@@ -1622,29 +1688,32 @@ void FS08FlowController::ComputeCues(int32 Seq, const TSharedPtr<FJsonValue>& Ol
       MoveKeys.Add(Entry ? static_cast<int64>(Entry->Order) : (static_cast<int64>(1) << 32) + NewIndex);
       MoveCues.Add(MoveTemp(Cue));
     }
-    bool Present = false;
+    // AUD-P1-27: only emit damage/heal cues when BOTH snapshots carried valid health.
+    bool bOldPresent = false, bNewPresent = false;
     int32 OldHealth = 0, NewHealth = 0;
-    FS08Contracts::ReadIntLike(OldFighter->ToSharedRef(), TEXT("health"), OldHealth, Present);
-    FS08Contracts::ReadIntLike(NewFighter->ToSharedRef(), TEXT("health"), NewHealth, Present);
-    if (NewHealth < OldHealth) {
-      FS08Cue Cue;
-      Cue.Type = ES08CueType::FighterDamaged;
-      Cue.SequenceNumber = Seq;
-      Cue.FighterId = Id;
-      Cue.Damage = OldHealth - NewHealth;
-      DamageCues.Add(MoveTemp(Cue));
-    }
-    // VS-6 F2 FX-25 (ВР-FX13): a heal of a living fighter (a revive from 0 / defeated is no heal)
-    bool bOldDefeated = false, bNewDefeated = false;
-    (*OldFighter)->TryGetBoolField(TEXT("isDefeated"), bOldDefeated);
-    (*NewFighter)->TryGetBoolField(TEXT("isDefeated"), bNewDefeated);
-    if (const int32 Healed = S08CombatFx::HealAmount(OldHealth, NewHealth, !bOldDefeated, !bNewDefeated)) {
-      FS08Cue Cue;
-      Cue.Type = ES08CueType::FighterHealed;
-      Cue.SequenceNumber = Seq;
-      Cue.FighterId = Id;
-      Cue.Damage = Healed;
-      HealCues.Add(MoveTemp(Cue));
+    const bool bOldOk = FS08Contracts::ReadIntLike(OldFighter->ToSharedRef(), TEXT("health"), OldHealth, bOldPresent);
+    const bool bNewOk = FS08Contracts::ReadIntLike(NewFighter->ToSharedRef(), TEXT("health"), NewHealth, bNewPresent);
+    if (bOldOk && bOldPresent && bNewOk && bNewPresent) {
+      if (NewHealth < OldHealth) {
+        FS08Cue Cue;
+        Cue.Type = ES08CueType::FighterDamaged;
+        Cue.SequenceNumber = Seq;
+        Cue.FighterId = Id;
+        Cue.Damage = OldHealth - NewHealth;
+        DamageCues.Add(MoveTemp(Cue));
+      }
+      // VS-6 F2 FX-25 (ВР-FX13): a heal of a living fighter (a revive from 0 / defeated is no heal)
+      bool bOldDefeated = false, bNewDefeated = false;
+      (*OldFighter)->TryGetBoolField(TEXT("isDefeated"), bOldDefeated);
+      (*NewFighter)->TryGetBoolField(TEXT("isDefeated"), bNewDefeated);
+      if (const int32 Healed = S08CombatFx::HealAmount(OldHealth, NewHealth, !bOldDefeated, !bNewDefeated)) {
+        FS08Cue Cue;
+        Cue.Type = ES08CueType::FighterHealed;
+        Cue.SequenceNumber = Seq;
+        Cue.FighterId = Id;
+        Cue.Damage = Healed;
+        HealCues.Add(MoveTemp(Cue));
+      }
     }
   }
   // OrderInSeq: the trail's moves[] order, then the untracked fighters; the
@@ -1909,8 +1978,9 @@ void FS08FlowController::HandleRoomResponse(TSharedPtr<FJsonObject> Data, const 
     if (Stage != ES08Stage::Room && Stage != ES08Stage::Started && Room.Status == TEXT("LOBBY")) {
       SetStage(ES08Stage::Room);
     }
-    Trace(Field + TEXT(" -> room=") + Room.GameId + TEXT(" code=") + Room.Code +
-          TEXT(" status=") + Room.Status);
+    // AUD-P1-23: never log joinable room invite codes into published traces.
+    Trace(FString::Printf(TEXT("%s -> room=%s hasCode=%d status=%s"), *Field, *Room.GameId,
+                          Room.Code.IsEmpty() ? 0 : 1, *Room.Status));
     OnRoom.Broadcast(Room);
     // The guest learns about the start through polling (named events carry
     // no snapshot barrier); it attaches the same stream the host uses.
@@ -1967,14 +2037,12 @@ void FS08FlowController::HandleRoomResponse(TSharedPtr<FJsonObject> Data, const 
 
 void FS08FlowController::ParseRoomFrom(const TSharedPtr<FJsonObject>& Game) {
   FS08RoomState NewRoom;
-  NewRoom.GameId = Game->GetStringField(TEXT("id"));
-  // Nullable string fields: GetStringField returns an empty FString for null,
-  // which reads as "unset" for the lobby view.
-  NewRoom.Code = Game->GetStringField(TEXT("code"));
-  NewRoom.Status = Game->GetStringField(TEXT("status"));
-  NewRoom.Mode = Game->GetStringField(TEXT("mode"));
-  NewRoom.HostId = Game->GetStringField(TEXT("hostId"));
-  NewRoom.BoardId = Game->GetStringField(TEXT("boardId"));
+  Game->TryGetStringField(TEXT("id"), NewRoom.GameId);
+  Game->TryGetStringField(TEXT("code"), NewRoom.Code);
+  Game->TryGetStringField(TEXT("status"), NewRoom.Status);
+  Game->TryGetStringField(TEXT("mode"), NewRoom.Mode);
+  Game->TryGetStringField(TEXT("hostId"), NewRoom.HostId);
+  Game->TryGetStringField(TEXT("boardId"), NewRoom.BoardId);
   // DE-029: only game(id) asks for the times; a mutation answer of the same room keeps what the last read brought
   const bool bSameRoom = NewRoom.GameId == Room.GameId;
   NewRoom.bResuming = bSameRoom && Room.bResuming;
@@ -1994,9 +2062,9 @@ void FS08FlowController::ParseRoomFrom(const TSharedPtr<FJsonObject>& Game) {
       const TSharedPtr<FJsonObject>* Player = nullptr;
       if (!Value.IsValid() || !Value->TryGetObject(Player) || !Player->IsValid()) continue;
       FS08RoomPlayer Entry;
-      Entry.UserId = (*Player)->GetStringField(TEXT("userId"));
-      Entry.Username = (*Player)->GetStringField(TEXT("username"));
-      Entry.HeroId = (*Player)->GetStringField(TEXT("heroId"));
+      (*Player)->TryGetStringField(TEXT("userId"), Entry.UserId);
+      (*Player)->TryGetStringField(TEXT("username"), Entry.Username);
+      (*Player)->TryGetStringField(TEXT("heroId"), Entry.HeroId);
       bool bReady = false;
       (*Player)->TryGetBoolField(TEXT("isReady"), bReady);
       Entry.bIsReady = bReady;
@@ -2244,17 +2312,22 @@ bool FS08FlowController::SubmitManeuver(const FString& ManeuverId,
   return true;
 }
 
-// ---- MS-T-06: the maneuver command in flight (move-selection 04 §5) ----------
+// ---- AUD-P1-16 / AUD-ARC-03: unified gameplay command deadline tracker ----------
 
 const TCHAR* FS08FlowController::ManeuverOpName(EManeuverOp Op) {
   switch (Op) {
     case EManeuverOp::Begin: return TEXT("begin");
     case EManeuverOp::Maneuver: return TEXT("maneuver");
+    case EManeuverOp::EndTurn: return TEXT("endTurn");
+    case EManeuverOp::DiscardToLimit: return TEXT("discardToLimit");
+    case EManeuverOp::Mutation: return TEXT("mutation");
     default: return TEXT("none");
   }
 }
 
-int32 FS08FlowController::StartManeuverOp(EManeuverOp Op, const FString& ManeuverId) {
+int32 FS08FlowController::StartManeuverOp(EManeuverOp Op, const FString& ManeuverId, const FString& Tag,
+                                          const FString& PendingChoiceId, bool bPendingIsDiscard,
+                                          int32 GuardSeq) {
   bManeuverInFlight = true;
   InFlightOp = Op;
   InFlightToken = ++NextCommandToken;
@@ -2262,6 +2335,10 @@ int32 FS08FlowController::StartManeuverOp(EManeuverOp Op, const FString& Maneuve
   bInFlightSlow = false;
   InFlightBaseSeq = SeqGuard.Local;
   InFlightManeuverId = ManeuverId;
+  InFlightTag = Tag;
+  InFlightPendingChoiceId = PendingChoiceId;
+  bInFlightPendingIsDiscard = bPendingIsDiscard;
+  InFlightGuardSeq = GuardSeq;
   InFlightRequest.Reset();
   return InFlightToken;
 }
@@ -2273,6 +2350,10 @@ void FS08FlowController::EndManeuverOp() {
   InFlightAge = 0.0f;
   bInFlightSlow = false;
   InFlightManeuverId.Reset();
+  InFlightTag.Reset();
+  InFlightPendingChoiceId.Reset();
+  bInFlightPendingIsDiscard = false;
+  InFlightGuardSeq = -1;
   InFlightRequest.Reset();
 }
 
@@ -2312,29 +2393,34 @@ void FS08FlowController::TickCommandDeadline(float DeltaSeconds) {
   }
   InFlightAge += DeltaSeconds;
   const EManeuverOp Op = InFlightOp;
+  const FString OpLabel = InFlightTag.IsEmpty() ? FString(ManeuverOpName(Op)) : InFlightTag;
   if (!bInFlightSlow && InFlightAge >= CommandSlowSeconds) {
     bInFlightSlow = true;
-    Trace(FString::Printf(TEXT("MS-NET slow op=%s after=%.0fs why=why.syncing"), ManeuverOpName(Op),
+    Trace(FString::Printf(TEXT("MS-NET slow op=%s after=%.0fs why=why.syncing"), *OpLabel,
                           CommandSlowSeconds));
   }
   if (InFlightAge < CommandDeadlineSeconds) return;
-  // MS-E-89: no answer in 10 s - the request is cancelled and its outcome is
-  // unknown (the server may have applied it): recovery lock, never a resend.
+  // MS-E-89 / AUD-P1-16: no answer in 10 s - cancel the request and enter recovery lock.
   Trace(FString::Printf(TEXT("MS-NET deadline op=%s after=%.0fs - request cancelled, outcome unknown"),
-                        ManeuverOpName(Op), CommandDeadlineSeconds));
+                        *OpLabel, CommandDeadlineSeconds));
   const FHttpRequestPtr Request = InFlightRequest;
+  const FString PendingId = InFlightPendingChoiceId;
+  const bool bPendingDiscard = bInFlightPendingIsDiscard;
+  const int32 GuardSeq = InFlightGuardSeq;
   if (RetiredCommandTokens.Num() >= 64) RetiredCommandTokens.Reset();
   RetiredCommandTokens.Add(InFlightToken, TEXT("deadline"));
   EndManeuverOp();
-  EnterMutationRecovery(FString::Printf(TEXT("MANEUVER %s deadline %.0fs"), ManeuverOpName(Op),
-                                        CommandDeadlineSeconds),
-                        FString());
+  EnterMutationRecovery(FString::Printf(TEXT("%s deadline %.0fs"), *OpLabel, CommandDeadlineSeconds),
+                        PendingId, bPendingDiscard, GuardSeq);
   // Its completion (if the HTTP module reports one) is a late reply.
   if (Request.IsValid()) Request->CancelRequest();
 }
 
 void FS08FlowController::ReleaseManeuverGateBySnapshot(const FS08Snapshot& Snapshot) {
-  if (InFlightOp == EManeuverOp::None || Snapshot.SequenceNumber <= InFlightBaseSeq) return;
+  if ((InFlightOp != EManeuverOp::Begin && InFlightOp != EManeuverOp::Maneuver) ||
+      Snapshot.SequenceNumber <= InFlightBaseSeq) {
+    return;
+  }
   // The proof must be in THIS body: a partial WS body keeps stale metadata in
   // the applied store (merge semantics) and proves nothing.
   const TSharedPtr<FJsonObject> Meta =
@@ -2442,15 +2528,18 @@ bool FS08FlowController::EndTurn() {
   Variables->SetStringField(TEXT("gameId"), Room.GameId);
   const FString GameId = Room.GameId;
   const int32 Gen = MatchGeneration;
-  bManeuverInFlight = true;
+  const int32 Token = StartManeuverOp(EManeuverOp::EndTurn, FString(), TEXT("ENDTURN"));
   FS08GraphqlClient::FResult OnDone =
-      [this, GameId, Gen](bool bOk, const TArray<FS08GraphQLError>& Errors,
+      [this, GameId, Gen, Token](bool bOk, const TArray<FS08GraphQLError>& Errors,
                           TSharedPtr<FJsonObject>, const FString& RawBody) {
         if (!IsSameMatchRequest(GameId, Gen)) {
           Trace(FString::Printf(TEXT("ENDTURN stale answer room=%s ignored"), *GameId));
           return;
         }
-        bManeuverInFlight = false;
+        if (!TakeManeuverOpAnswer(Token, EManeuverOp::EndTurn, bOk)) {
+          if (bOk) MergeLateManeuverAnswer(RawBody, TEXT("endTurn"));
+          return;
+        }
         if (!bOk) {
           if (IsAuthError(Errors) && !bSessionExpired) {
             Trace(TEXT("ENDTURN auth rejected - refreshing; the command is not resent"));
@@ -2483,7 +2572,8 @@ bool FS08FlowController::EndTurn() {
         Trace(FString::Printf(TEXT("ENDTURN done seq=%d phase=%s"),
                               Snapshot.SequenceNumber, *Snapshot.Phase));
       };
-SendHttp(EndTurnMutation, Variables, MoveTemp(OnDone));
+  FHttpRequestPtr Request = SendHttp(EndTurnMutation, Variables, MoveTemp(OnDone));
+  if (InFlightOp != EManeuverOp::None && InFlightToken == Token) InFlightRequest = Request;
   return true;
 }
 
@@ -2513,16 +2603,20 @@ bool FS08FlowController::DiscardToLimit(const FString& PendingId,
   Variables->SetArrayField(TEXT("cardIds"), Ids);
   const FString GameId = Room.GameId;
   const int32 Gen = MatchGeneration;
-  bManeuverInFlight = true;
+  const int32 Token = StartManeuverOp(EManeuverOp::DiscardToLimit, FString(), TEXT("DISCARD"),
+                                      PendingId, /*bPendingIsDiscard=*/true);
   const int32 Count = CardInstanceIds.Num();
   FS08GraphqlClient::FResult OnDone =
-      [this, GameId, Gen, Count, PendingId](bool bOk, const TArray<FS08GraphQLError>& Errors,
+      [this, GameId, Gen, Count, PendingId, Token](bool bOk, const TArray<FS08GraphQLError>& Errors,
                                  TSharedPtr<FJsonObject>, const FString& RawBody) {
         if (!IsSameMatchRequest(GameId, Gen)) {
           Trace(FString::Printf(TEXT("DISCARD stale answer room=%s ignored"), *GameId));
           return;
         }
-        bManeuverInFlight = false;
+        if (!TakeManeuverOpAnswer(Token, EManeuverOp::DiscardToLimit, bOk)) {
+          if (bOk) MergeLateManeuverAnswer(RawBody, TEXT("discardToLimit"));
+          return;
+        }
         if (!bOk) {
           if (IsAuthError(Errors) && !bSessionExpired) {
             Trace(TEXT("DISCARD auth rejected - refreshing; the command is not resent"));
@@ -2557,7 +2651,8 @@ bool FS08FlowController::DiscardToLimit(const FString& PendingId,
         Trace(FString::Printf(TEXT("DISCARD done seq=%d phase=%s count=%d"),
                               Snapshot.SequenceNumber, *Snapshot.Phase, Count));
       };
-SendHttp(DiscardToLimitMutation, Variables, MoveTemp(OnDone));
+  FHttpRequestPtr Request = SendHttp(DiscardToLimitMutation, Variables, MoveTemp(OnDone));
+  if (InFlightOp != EManeuverOp::None && InFlightToken == Token) InFlightRequest = Request;
   return true;
 }
 
@@ -2614,6 +2709,16 @@ static const TCHAR* DeclinePendingEffectMutation =
     TEXT("                        expectedSequenceNumber: $expectedSequenceNumber }) {")
     TEXT(" state sequenceNumber phase turnCount currentTurnPlayerId } }");
 
+static const TCHAR* SetStanceMutation =
+    TEXT("mutation SS($gameId: String!, $stanceId: String!) {")
+    TEXT(" setStance(input: { gameId: $gameId, stanceId: $stanceId }) {")
+    TEXT(" state sequenceNumber phase turnCount currentTurnPlayerId } }");
+
+static const TCHAR* ToggleDoorMutation =
+    TEXT("mutation TD($gameId: String!, $x: Int!, $y: Int!) {")
+    TEXT(" toggleDoor(input: { gameId: $gameId, x: $x, y: $y }) {")
+    TEXT(" state sequenceNumber phase turnCount currentTurnPlayerId } }");
+
 /** SEL-01: the answer carries the applied seq the choice was shown at
  *  (null before the first snapshot). Returns the guard, -1 when none. */
 static int32 SetChoiceGuard(FJsonObject& Variables, const FS08SeqGuard& Guard) {
@@ -2631,16 +2736,20 @@ bool FS08FlowController::RunCombatMutation(const FString& Tag, const TCHAR* Fiel
                                            const FString& PendingChoiceId, int32 GuardSeq) {
   const FString GameId = Room.GameId;
   const int32 Gen = MatchGeneration;
-  bManeuverInFlight = true;
+  const int32 Token = StartManeuverOp(EManeuverOp::Mutation, FString(), Tag, PendingChoiceId,
+                                      /*bPendingIsDiscard=*/false, GuardSeq);
   FS08GraphqlClient::FResult OnDone =
-      [this, Tag, Field, GameId, Gen, PendingChoiceId, GuardSeq](bool bOk,
+      [this, Tag, Field, GameId, Gen, PendingChoiceId, GuardSeq, Token](bool bOk,
                                       const TArray<FS08GraphQLError>& Errors,
                                       TSharedPtr<FJsonObject>, const FString& RawBody) {
         if (!IsSameMatchRequest(GameId, Gen)) {
           Trace(FString::Printf(TEXT("%s stale answer room=%s ignored"), *Tag, *GameId));
           return;
         }
-        bManeuverInFlight = false;
+        if (!TakeManeuverOpAnswer(Token, EManeuverOp::Mutation, bOk)) {
+          if (bOk) MergeLateManeuverAnswer(RawBody, Field);
+          return;
+        }
         if (!bOk) {
           if (IsAuthError(Errors) && !bSessionExpired) {
             // P2(5): 401 ANSWERED the command (definitely not applied):
@@ -2696,7 +2805,8 @@ bool FS08FlowController::RunCombatMutation(const FString& Tag, const TCHAR* Fiel
                                                                  : TEXT("merge"),
                               *Snapshot.Phase));
       };
-SendHttp(Mutation, Variables, MoveTemp(OnDone));
+  FHttpRequestPtr Request = SendHttp(Mutation, Variables, MoveTemp(OnDone));
+  if (InFlightOp != EManeuverOp::None && InFlightToken == Token) InFlightRequest = Request;
   return true;
 }
 
@@ -2866,4 +2976,37 @@ bool FS08FlowController::DeclinePendingEffect(const FString& EffectId) {
   const int32 GuardSeq = SetChoiceGuard(*Variables, SeqGuard);
   return RunCombatMutation(TEXT("PEND decline"), TEXT("declinePendingEffect"),
                            DeclinePendingEffectMutation, Variables, EffectId, GuardSeq);
+}
+
+bool FS08FlowController::SetStance(const FString& StanceId) {
+  FString Reason;
+  if (!CanIssueGameplayCommand(Reason)) {
+    Trace(TEXT("STANCE blocked: ") + Reason);
+    return false;
+  }
+  if (StanceId.IsEmpty()) {
+    Trace(TEXT("STANCE blocked: empty stanceId"));
+    return false;
+  }
+  TSharedRef<FJsonObject> Variables = MakeShared<FJsonObject>();
+  Variables->SetStringField(TEXT("gameId"), Room.GameId);
+  Variables->SetStringField(TEXT("stanceId"), StanceId);
+  return RunCombatMutation(TEXT("STANCE"), TEXT("setStance"), SetStanceMutation, Variables);
+}
+
+bool FS08FlowController::ToggleDoor(int32 X, int32 Y) {
+  FString Reason;
+  if (!CanIssueGameplayCommand(Reason)) {
+    Trace(TEXT("DOOR blocked: ") + Reason);
+    return false;
+  }
+  if (X < 0 || Y < 0) {
+    Trace(TEXT("DOOR blocked: negative coordinates"));
+    return false;
+  }
+  TSharedRef<FJsonObject> Variables = MakeShared<FJsonObject>();
+  Variables->SetStringField(TEXT("gameId"), Room.GameId);
+  Variables->SetNumberField(TEXT("x"), X);
+  Variables->SetNumberField(TEXT("y"), Y);
+  return RunCombatMutation(TEXT("DOOR"), TEXT("toggleDoor"), ToggleDoorMutation, Variables);
 }

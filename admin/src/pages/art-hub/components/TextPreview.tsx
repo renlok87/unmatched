@@ -29,12 +29,18 @@ export const TextPreview: React.FC<{ file?: FileRef; onClose: () => void }> = ({
             /* show raw */
           }
         }
-        setText(body.length > MAX_CHARS ? `${body.slice(0, MAX_CHARS)}\n… (обрезано)` : body);
+        if (!ctrl.signal.aborted) {
+          setText(body.length > MAX_CHARS ? `${body.slice(0, MAX_CHARS)}\n… (обрезано)` : body);
+        }
       })
       .catch((e: unknown) => {
-        if (!(e instanceof DOMException && e.name === 'AbortError')) setError(e instanceof Error ? e.message : String(e));
+        if (!ctrl.signal.aborted && !(e instanceof DOMException && e.name === 'AbortError')) {
+          setError(e instanceof Error ? e.message : String(e));
+        }
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (!ctrl.signal.aborted) setLoading(false);
+      });
     return () => ctrl.abort();
   }, [file]);
 

@@ -144,6 +144,9 @@ class UNMATCHED_API UUmCursor : public UUserWidget {
   FIntPoint HotspotPx = FIntPoint::ZeroValue;
   UPROPERTY(Transient)
   TObjectPtr<UTexture2D> Texture;
+  UPROPERTY(Transient)
+  TMap<FString, TObjectPtr<UTexture2D>> TextureCache;
+  TSet<FString> MissingTexturePaths;
   mutable uint64 LastPaintFrame = 0;
   bool bCodeDefaultTree = false;
 };

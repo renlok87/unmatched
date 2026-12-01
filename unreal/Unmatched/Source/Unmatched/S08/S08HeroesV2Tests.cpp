@@ -1284,4 +1284,20 @@ bool FS08HeroesV2BaseDigitStatesTest::RunTest(const FString&) {
   return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08HeroesV2SidekickNumberTest,
+    "Unmatched.S08.HeroesV2.SidekickNumber multi-digit and >3 sidekick labels parse full trailing integer",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS08HeroesV2SidekickNumberTest::RunTest(const FString&) {
+  using namespace S08HeroesV2;
+  TestEqual("Harpies 3 stays 3", HarpyNumber(LabeledFighter(TEXT("Harpies"), TEXT("Harpies 3"))), 3);
+  TestEqual("Harpies 7 still clamps to 3", HarpyNumber(LabeledFighter(TEXT("Harpies"), TEXT("Harpies 7"))), 3);
+  TestEqual("Outlaw 4 (singular) keeps 4", HarpyNumber(LabeledFighter(TEXT("Outlaw"), TEXT("Outlaw 4"))), 4);
+  TestEqual("Outlaws 4 keeps 4", HarpyNumber(LabeledFighter(TEXT("Outlaws"), TEXT("Outlaws 4"))), 4);
+  TestEqual("Seadog 5 keeps 5", HarpyNumber(LabeledFighter(TEXT("Seadog"), TEXT("Seadog 5"))), 5);
+  TestEqual("Actor 12 parses full multi-digit number", HarpyNumber(LabeledFighter(TEXT("Actor"), TEXT("Actor 12"))), 12);
+  TestEqual("SidekickNumber(Actor 12) matches HarpyNumber", UmHudPanel::SidekickNumber(TEXT("Actor 12")), 12);
+  TestEqual("Clone 0 floors at 1", HarpyNumber(LabeledFighter(TEXT("Clone"), TEXT("Clone 0"))), 1);
+  return true;
+}
+
 #endif  // WITH_AUTOMATION_TESTS

@@ -277,7 +277,7 @@ FBX_PRESET_KEYS = ("name", "axis_forward", "axis_up", "export_space_rotation_z_d
                    "mesh_smooth_type", "add_leaf_bones", "primary_bone_axis", "secondary_bone_axis", "path_mode")
 DEFAULT_BLENDER = "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe"
 DEFAULT_UE_ROOT = "C:/Program Files/Epic Games/UE_5.9"
-DEFAULT_MCP_CLIENTS = Path("C:/Users/ren/.claude/mcp-servers/clients")
+DEFAULT_MCP_CLIENTS = Path(os.environ.get("UNMATCHED_MCP_CLIENTS") or (Path.home() / ".claude" / "mcp-servers" / "clients"))
 BACKENDS = ("headless", "mcp")
 PASSTHROUGH = "passthrough"
 CANDIDATE = "skeletal-candidate"

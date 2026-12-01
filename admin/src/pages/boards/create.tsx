@@ -1,19 +1,34 @@
 import React from 'react';
-import { IResourceComponentsProps, useCreate, useGo } from '@refinedev/core';
-import { Form, Input, InputNumber, Select, Divider, message, Typography, Space, Button, Tabs } from 'antd';
+import { type IResourceComponentsProps, useCreate, useGo } from '@refinedev/core';
+import { AutoComplete, Form, Input, InputNumber, Divider, message, Typography, Space, Button, Tabs } from 'antd';
 import { JsonEditor } from '../../components/common/JsonEditor';
+import { formatErrorMessage } from '../../providers/graphqlConfig';
 
-const { Option } = Select;
-
-const SETS = [
+const SUGGESTED_SETS = [
+  'Battle of Legends, Volume One',
+  'Battle of Legends, Volume Two',
+  'Cobble & Fog',
+  'Robin Hood vs. Bigfoot',
+  'Redemption Row',
   'Битва легенд. Том первый',
   'Битва легенд. Том второй',
   'Битва легенд. Том третий',
   'Спецвыпуск',
 ];
 
+interface BoardFormValues {
+  name: string;
+  nameEn: string;
+  nameRu: string;
+  set: string;
+  width: number;
+  height: number;
+  imageUrl?: string;
+  imageUrlDark?: string;
+}
+
 export const BoardCreate: React.FC<IResourceComponentsProps> = () => {
-  const [form] = Form.useForm();
+  const [form] = Form.useForm<BoardFormValues>();
   const { mutate, mutation: {
     isPending
   } } = useCreate();
@@ -30,9 +45,7 @@ export const BoardCreate: React.FC<IResourceComponentsProps> = () => {
     setFeaturesValue(value || '{}');
   };
 
-  const onFinish = (values: any) => {
-    // JSON-поля бэкенд принимает строками (String в CreateBoardInput) —
-    // валидируем парсингом и отправляем компактную строку.
+  const onFinish = (values: BoardFormValues) => {
     let cells: string;
     let features: string;
     try {
@@ -62,10 +75,10 @@ export const BoardCreate: React.FC<IResourceComponentsProps> = () => {
           message.success('Board created successfully');
           go({ to: { resource: 'boards', action: 'list' } });
         },
-        onError: (error: any) => {
-          message.error(`Error: ${error.message}`);
+        onError: (error) => {
+          message.error(`Error: ${formatErrorMessage(error)}`);
         },
-      }
+      },
     );
   };
 
@@ -122,15 +135,15 @@ export const BoardCreate: React.FC<IResourceComponentsProps> = () => {
         <Form.Item
           label="Set"
           name="set"
-          rules={[{ required: true, message: 'Please select a set!' }]}
+          rules={[{ required: true, message: 'Please enter or select a set!' }]}
         >
-          <Select placeholder="Select set">
-            {SETS.map((set) => (
-              <Option key={set} value={set}>
-                {set}
-              </Option>
-            ))}
-          </Select>
+          <AutoComplete
+            options={SUGGESTED_SETS.map((value) => ({ value }))}
+            placeholder="Select or type set name (e.g., Cobble & Fog)"
+            filterOption={(input, option) =>
+              (option?.value ?? '').toLowerCase().includes(input.toLowerCase())
+            }
+          />
         </Form.Item>
 
         <Form.Item
@@ -138,7 +151,7 @@ export const BoardCreate: React.FC<IResourceComponentsProps> = () => {
           name="width"
           rules={[{ required: true, message: 'Please input board width!' }]}
         >
-          <InputNumber min={3} max={10} style={{ width: '100%' }} placeholder="Enter width (3-10)" />
+          <InputNumber min={3} max={50} style={{ width: '100%' }} placeholder="Enter width (3-50)" />
         </Form.Item>
 
         <Form.Item
@@ -146,7 +159,7 @@ export const BoardCreate: React.FC<IResourceComponentsProps> = () => {
           name="height"
           rules={[{ required: true, message: 'Please input board height!' }]}
         >
-          <InputNumber min={3} max={10} style={{ width: '100%' }} placeholder="Enter height (3-10)" />
+          <InputNumber min={3} max={50} style={{ width: '100%' }} placeholder="Enter height (3-50)" />
         </Form.Item>
 
         <Divider />

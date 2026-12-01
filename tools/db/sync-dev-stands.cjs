@@ -27,9 +27,9 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const MAIN = { id: 'main', pg: 'unmatched-postgres', db: 'unmatched', user: 'unmatched', redis: null };
 const STANDS = [
-  { id: 's08', pg: 'codex-s08-postgres', db: 'unmatched', user: 'unmatched', redis: 'codex-s08-redis', env: 'S08_PG_PASSWORD' },
-  { id: 's09', pg: 'codex-s09-postgres', db: 'unmatched', user: 'unmatched', redis: 'codex-s09-redis', env: 'S09_PG_PASSWORD' },
-  { id: 's10', pg: 'codex-s10-postgres', db: 'unmatched_s10_live', user: 'unmatched', redis: 'codex-s10-redis', env: 'S10_PG_PASSWORD' },
+  { id: 's08', pg: 'codex-s08-postgres', db: 'unmatched', user: 'unmatched', redis: 'codex-s08-redis', backend: 'codex-s08-backend', env: 'S08_PG_PASSWORD' },
+  { id: 's09', pg: 'codex-s09-postgres', db: 'unmatched', user: 'unmatched', redis: 'codex-s09-redis', backend: 'codex-s09-backend', env: 'S09_PG_PASSWORD' },
+  { id: 's10', pg: 'codex-s10-postgres', db: 'unmatched_s10_live', user: 'unmatched', redis: 'codex-s10-redis', backend: 'codex-s10-backend', env: 'S10_PG_PASSWORD' },
 ];
 const FINGERPRINT_TABLES = ['Hero', 'Card', 'Board', 'User', 'UserSettings', 'UserStats', 'Game', 'GamePlayer', 'GameState'];
 
@@ -117,34 +117,61 @@ function status(stands) {
   });
 }
 
+/** Runs fn with the given containers temporarily stopped; restores any that were running. */
+function withStopped(names, fn) {
+  const stopped = [];
+  for (const n of names.filter(Boolean)) {
+    if (running(n) === true) {
+      docker(['stop', n]);
+      stopped.push(n);
+    }
+  }
+  try {
+    return fn();
+  } finally {
+    for (const n of stopped) docker(['start', n]);
+  }
+}
+
 function sync(stands, apply) {
   if (!apply) {
     for (const s of stands) console.log(`would clone main:${MAIN.db} -> ${s.pg}:${s.db}, flush ${s.redis}`);
     console.log('dry run - add --apply');
     return true;
   }
-  const tmp = path.join(os.tmpdir(), `unmatched-canonical-${process.pid}.dump`);
-  withStarted([MAIN.pg], () => {
-    waitReady(MAIN);
-    docker(['exec', MAIN.pg, 'pg_dump', '-U', MAIN.user, '-d', MAIN.db, '-Fc', '-f', '/tmp/canonical.dump']);
-    docker(['cp', `${MAIN.pg}:/tmp/canonical.dump`, tmp]);
-    docker(['exec', MAIN.pg, 'rm', '-f', '/tmp/canonical.dump']);
-  });
-  console.log(`canonical dump: ${fs.statSync(tmp).size} bytes`);
-  for (const s of stands) {
-    withStarted([s.pg, s.redis], () => {
-      waitReady(s);
-      psql(s, `select pg_terminate_backend(pid) from pg_stat_activity where datname = '${s.db}' and pid <> pg_backend_pid()`, 'postgres');
-      psql(s, `drop database if exists "${s.db}"`, 'postgres');
-      psql(s, `create database "${s.db}" owner "${s.user}"`, 'postgres');
-      docker(['cp', tmp, `${s.pg}:/tmp/canonical.dump`]);
-      docker(['exec', s.pg, 'pg_restore', '-U', s.user, '-d', s.db, '--no-owner', `--role=${s.user}`, '--exit-on-error', '/tmp/canonical.dump']);
-      docker(['exec', s.pg, 'rm', '-f', '/tmp/canonical.dump']);
-      if (s.redis) docker(['exec', s.redis, 'redis-cli', 'FLUSHALL']);
-      console.log(`${s.id}: cloned into ${s.pg}:${s.db}${s.redis ? `, ${s.redis} flushed` : ''}`);
+  const tmp = path.join(os.tmpdir(), `unmatched-canonical-${process.pid}-${Date.now()}.dump`);
+  try {
+    withStarted([MAIN.pg], () => {
+      waitReady(MAIN);
+      try {
+        docker(['exec', MAIN.pg, 'pg_dump', '-U', MAIN.user, '-d', MAIN.db, '-Fc', '-f', '/tmp/canonical.dump']);
+        docker(['cp', `${MAIN.pg}:/tmp/canonical.dump`, tmp]);
+      } finally {
+        try { docker(['exec', MAIN.pg, 'rm', '-f', '/tmp/canonical.dump']); } catch {}
+      }
     });
+    console.log(`canonical dump: ${fs.statSync(tmp).size} bytes`);
+    for (const s of stands) {
+      withStopped([s.backend], () => {
+        withStarted([s.pg, s.redis], () => {
+          waitReady(s);
+          psql(s, `select pg_terminate_backend(pid) from pg_stat_activity where datname = '${s.db}' and pid <> pg_backend_pid()`, 'postgres');
+          psql(s, `drop database if exists "${s.db}"`, 'postgres');
+          psql(s, `create database "${s.db}" owner "${s.user}"`, 'postgres');
+          try {
+            docker(['cp', tmp, `${s.pg}:/tmp/canonical.dump`]);
+            docker(['exec', s.pg, 'pg_restore', '-U', s.user, '-d', s.db, '--no-owner', `--role=${s.user}`, '--exit-on-error', '/tmp/canonical.dump']);
+          } finally {
+            try { docker(['exec', s.pg, 'rm', '-f', '/tmp/canonical.dump']); } catch {}
+          }
+          if (s.redis) docker(['exec', s.redis, 'redis-cli', 'FLUSHALL']);
+          console.log(`${s.id}: cloned into ${s.pg}:${s.db}${s.redis ? `, ${s.redis} flushed` : ''}`);
+        });
+      });
+    }
+  } finally {
+    fs.rmSync(tmp, { force: true });
   }
-  fs.rmSync(tmp, { force: true });
   return status(stands);
 }
 

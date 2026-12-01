@@ -27,13 +27,21 @@ private:
  void CheckMedusaClipRootMotion();
  bool Ref = false;
  bool NoK2Title = false;
- class ACameraActor* RefCamera = nullptr;
- TArray<class ASkeletalMeshActor*> Figures;
- TArray<class AActor*> K3Actors;
- class AActor* K2TitleActor = nullptr;
- class AStaticMeshActor* MarkerSelection = nullptr;
- class AStaticMeshActor* MarkerTarget = nullptr;
- class ASkeletalMeshActor* RootMotionProbe = nullptr;
+ // AUD-P1-25: GC-track all UObject/AActor pointers owned/referenced by ASmokeGameMode.
+ UPROPERTY()
+ TObjectPtr<class ACameraActor> RefCamera = nullptr;
+ UPROPERTY()
+ TArray<TObjectPtr<class ASkeletalMeshActor>> Figures;
+ UPROPERTY()
+ TArray<TObjectPtr<class AActor>> K3Actors;
+ UPROPERTY()
+ TObjectPtr<class AActor> K2TitleActor = nullptr;
+ UPROPERTY()
+ TObjectPtr<class AStaticMeshActor> MarkerSelection = nullptr;
+ UPROPERTY()
+ TObjectPtr<class AStaticMeshActor> MarkerTarget = nullptr;
+ UPROPERTY()
+ TObjectPtr<class ASkeletalMeshActor> RootMotionProbe = nullptr;
  FVector RootMotionStart = FVector::ZeroVector;
  int32 StatFrames = 0;
  float StatTotalMs = 0;

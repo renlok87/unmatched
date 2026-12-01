@@ -30,12 +30,13 @@ describe('seed-env-map-boards: fixtures', () => {
       ['sarpedon', topologyBoardId('sarpedon')],
       ['baskerville-manor', topologyBoardId('baskerville-manor')],
       ['sherwood-forest', topologyBoardId('sherwood-forest')],
+      ['soho', topologyBoardId('soho')],
     ]);
     expect(REAL_BOARD_IDS).toEqual(loaded.map((f) => f.boardId));
     expect(topologyBoardId('marmoreal')).toBe('c121b47f8d6eb28daccb76d05');
   });
 
-  it.each(['baskerville-manor', 'sherwood-forest'])('seeds the approved graph and metadata for %s', (map) => {
+  it.each(['baskerville-manor', 'sherwood-forest', 'soho'])('seeds the approved graph and metadata for %s', (map) => {
     const file = fixtureFiles().find((candidate) => candidate.endsWith(`${map}.topology.json`))!;
     const { fixture, sha256 } = loadTopologyFixture(file);
     const row = topologyBoardRow(fixture, sha256, file);

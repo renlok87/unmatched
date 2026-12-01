@@ -218,6 +218,8 @@ export class AiTurnService {
   private static readonly MAX_STEPS = 40;
   /** Потолок перебора запасных ответов за шаг (клетки доски, карты руки). */
   private static readonly MAX_FALLBACK_CANDIDATES = 64;
+  private readonly inFlight = new Set<string>();
+  private readonly pendingRerun = new Set<string>();
 
   constructor(
     private readonly prisma: PrismaService,
@@ -235,21 +237,32 @@ export class AiTurnService {
 
   /** Прогоняет ходы бота, если это VS_AI и боту есть что делать. Не бросает. */
   async maybeRunAiTurns(gameId: string): Promise<void> {
+    if (this.inFlight.has(gameId)) {
+      this.pendingRerun.add(gameId);
+      return;
+    }
+    this.inFlight.add(gameId);
     try {
-      const game = await this.prisma.game.findUnique({
-        where: { id: gameId },
-        select: { mode: true, opponentId: true, status: true },
-      });
-      if (!game || game.mode !== 'VS_AI' || !game.opponentId || game.status !== 'IN_PROGRESS') {
-        return;
-      }
-      const aiUserId = game.opponentId;
-      for (let step = 0; step < AiTurnService.MAX_STEPS; step++) {
-        const progressed = await this.runOneStep(gameId, aiUserId);
-        if (!progressed) break;
-      }
+      do {
+        this.pendingRerun.delete(gameId);
+        const game = await this.prisma.game.findUnique({
+          where: { id: gameId },
+          select: { mode: true, opponentId: true, status: true },
+        });
+        if (!game || game.mode !== 'VS_AI' || !game.opponentId || game.status !== 'IN_PROGRESS') {
+          return;
+        }
+        const aiUserId = game.opponentId;
+        for (let step = 0; step < AiTurnService.MAX_STEPS; step++) {
+          const progressed = await this.runOneStep(gameId, aiUserId);
+          if (!progressed) break;
+        }
+      } while (this.pendingRerun.has(gameId));
     } catch (e) {
       this.logger.warn(`maybeRunAiTurns(${gameId}) прервано: ${(e as Error).message}`);
+    } finally {
+      this.inFlight.delete(gameId);
+      this.pendingRerun.delete(gameId);
     }
   }
 

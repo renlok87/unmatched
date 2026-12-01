@@ -25,12 +25,22 @@ describe('GameService selectBoard (SEL)', () => {
         GameService,
         {
           provide: PrismaService,
-          useValue: {
-            game: { count: jest.fn().mockResolvedValue(0), findUnique: jest.fn(), update: jest.fn().mockReturnValue('game.update') },
-            board: { findUnique: jest.fn() },
-            gamePlayer: { updateMany: jest.fn().mockReturnValue('players.unready') },
-            $transaction: jest.fn().mockResolvedValue([]),
-          },
+          useValue: (() => {
+            const p: any = {
+              game: {
+                count: jest.fn().mockResolvedValue(0),
+                findUnique: jest.fn(),
+                update: jest.fn().mockResolvedValue({}),
+              },
+              board: { findUnique: jest.fn() },
+              gamePlayer: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
+              $queryRaw: jest.fn().mockResolvedValue([]),
+            };
+            p.$transaction = jest.fn(async (fnOrOps: any) =>
+              typeof fnOrOps === 'function' ? fnOrOps(p) : Promise.all(fnOrOps),
+            );
+            return p;
+          })(),
         },
         { provide: RedisService, useValue: { getJson: jest.fn(), setJsonex: jest.fn(), del: jest.fn() } },
         { provide: GameInitializationService, useValue: {} },
@@ -64,7 +74,7 @@ describe('GameService selectBoard (SEL)', () => {
       where: { gameId: 'g1', userId: { not: 'host' } },
       data: { isReady: false },
     });
-    expect(prisma.$transaction).toHaveBeenCalledWith(['game.update', 'players.unready']);
+    expect(prisma.$transaction).toHaveBeenCalledTimes(1);
     expect((service as any).invalidateGameCache).toHaveBeenCalledWith('g1');
   });
 

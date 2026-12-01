@@ -184,7 +184,7 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("Recoiling Blow"), TEXT("MRHYDE"), TEXT("CARD-HYDE"), TEXT(""), true},
       {TEXT("Madness Relents"), TEXT("MRHYDE"), TEXT("CARD-HYDE"), TEXT(""), true},
       {TEXT("Rain of Arrows"), TEXT("YENNENGA"), TEXT("CARD-VOLLEY"), TEXT(""), true},
-      {TEXT("Surprise Volley"), TEXT("YENNENGA"), TEXT("CARD-VOLLEY"), TEXT(""), true, TEXT("YENNENGA_ARCHER")},
+      {TEXT("Surprise Volley"), TEXT("YENNENGA"), TEXT("CARD-VOLLEY"), TEXT(""), true, TEXT("YENNENGAARCHER")},
       {TEXT("Stallion Charge"), TEXT("YENNENGA"), TEXT("CARD-CHARGE"), TEXT(""), true},
       {TEXT("Shield Formation"), TEXT("YENNENGA"), TEXT("CARD-CHARGE"), TEXT(""), true},
       {TEXT("One With The Land"), TEXT("YENNENGA"), TEXT("CARD-CHARGE"), TEXT(""), true},
@@ -240,7 +240,7 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("Larger Than Life"), TEXT("BIGFOOT"), TEXT("CARD-LARGER"), TEXT(""), true},
       {TEXT("Savagery"), TEXT("BIGFOOT"), TEXT("CARD-LARGER"), TEXT(""), true},
       {TEXT("Crash Through the Trees"), TEXT("BIGFOOT"), TEXT("CARD-CRASH"), TEXT(""), true},
-      {TEXT("Jackalope Horns"), TEXT("BIGFOOT"), TEXT("CARD-CRASH"), TEXT(""), true, TEXT("THEJACKALOPE")},
+      {TEXT("Jackalope Horns"), TEXT("BIGFOOT"), TEXT("CARD-CRASH"), TEXT(""), true, TEXT("JACKALOPE")},
       {TEXT("Strength of the pack"), TEXT("ANCIENTLESHEN"), TEXT("CARD-PACK"), TEXT(""), true},
       {TEXT("Disturbing howls"), TEXT("ANCIENTLESHEN"), TEXT("CARD-PACK"), TEXT(""), true, TEXT("WOLF")},
       {TEXT("Vanish into murder"), TEXT("ANCIENTLESHEN"), TEXT("CARD-MURDER"), TEXT(""), true},
@@ -265,6 +265,32 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
     return &C;
   }
   return nullptr;
+}
+
+// AUD-P1-22 / AUD-ARC-04: stop and destroy owned UAudioComponents instead of leaking registered components.
+void DestroyAudioComp(TObjectPtr<UAudioComponent>& Comp) {
+  if (!Comp) return;
+  Comp->Stop();
+  Comp->DestroyComponent();
+  Comp = nullptr;
+}
+
+// AUD-P1-22: truly silence muted/0% buses (pause at 0.0 instead of leaving a -60 dB floor at 0.001).
+void ApplyManagedAudioGain(UAudioComponent* Comp, float Gain) {
+  if (!Comp) return;
+  if (Gain <= KINDA_SMALL_NUMBER) {
+    Comp->SetVolumeMultiplier(0.0f);
+    if (!Comp->bIsPaused) Comp->SetPaused(true);
+  } else {
+    if (Comp->bIsPaused) Comp->SetPaused(false);
+    Comp->SetVolumeMultiplier(Gain);
+  }
+}
+
+bool IsPerMatchAudioAssetPath(const FString& SoftPath) {
+  return SoftPath.Contains(TEXT("/Audio/VO/"), ESearchCase::IgnoreCase) ||
+         SoftPath.Contains(TEXT("/Audio/Music/MUS_MAP_"), ESearchCase::IgnoreCase) ||
+         SoftPath.Contains(TEXT("/Audio/Ambience/"), ESearchCase::IgnoreCase);
 }
 }  // namespace
 
@@ -321,7 +347,9 @@ void AS08FlowGameMode::DelaySound(int32 InMs, const FString& BankId, const TCHAR
 // ---------------------------------------------------------------- runtime
 
 void AS08FlowGameMode::InitAudioRuntime() {
+#if !UE_BUILD_SHIPPING
   FParse::Value(FCommandLine::Get(), TEXT("S08AudioRecord="), AudioRecordFile);
+#endif
   InstallMasterLimiter();
   const int32 Seed = 0x5EED;
   Vo.NewMatch(Seed);
@@ -344,6 +372,16 @@ void AS08FlowGameMode::InitAudioRuntime() {
 
 void AS08FlowGameMode::ShutdownAudioRuntime() {
   StopAudioRecording(TEXT("end"));
+  DestroyAudioComp(MusicL1);
+  DestroyAudioComp(MusicL2);
+  DestroyAudioComp(VoAudio);
+  for (TObjectPtr<UAudioComponent>& Bed : AmbBeds) {
+    DestroyAudioComp(Bed);
+  }
+  AmbBeds.Reset();
+  Ambience.Stop();
+  CueSoundAssets.Reset();
+  bVoPlaying = false;
   RemoveMasterLimiter();
   if (GEngine && GEngine->GameViewport && SubtitleBox.IsValid()) {
     GEngine->GameViewport->RemoveViewportWidgetContent(SubtitleBox.ToSharedRef());
@@ -353,16 +391,15 @@ void AS08FlowGameMode::ShutdownAudioRuntime() {
 }
 
 void AS08FlowGameMode::StartTheme(const FString& Theme) {
-  if (MusicL1) MusicL1->Stop();
-  if (MusicL2) MusicL2->Stop();
-  MusicL1 = nullptr;
-  MusicL2 = nullptr;
+  DestroyAudioComp(MusicL1);
+  DestroyAudioComp(MusicL2);
   if (Theme.IsEmpty()) return;
   USoundBase* L1 = LoadAudio(CueSound.PickVariant(Theme + TEXT("-L1")));
   USoundBase* L2 = LoadAudio(CueSound.PickVariant(Theme + TEXT("-L2")));
   // both layers start in this frame: the same audio render block, sample-aligned (02 §2.3)
-  if (L1) MusicL1 = UGameplayStatics::CreateSound2D(this, L1, 0.001f, 1.0f, 0.0f, nullptr, false, false);
-  if (L2) MusicL2 = UGameplayStatics::CreateSound2D(this, L2, 0.001f, 1.0f, 0.0f, nullptr, false, false);
+  const float InitVol = CueSound.ClassGain(TEXT("Music")) > KINDA_SMALL_NUMBER ? 0.001f : 0.0f;
+  if (L1) MusicL1 = UGameplayStatics::CreateSound2D(this, L1, InitVol, 1.0f, 0.0f, nullptr, false, false);
+  if (L2) MusicL2 = UGameplayStatics::CreateSound2D(this, L2, InitVol, 1.0f, 0.0f, nullptr, false, false);
   if (MusicL1) MusicL1->Play();
   if (MusicL2) MusicL2->Play();
   FS08Trace::Write(FString::Printf(TEXT("MUSIC theme=%s t=%lld l1=%s l2=%s"), *Theme, static_cast<long long>(NowMs()),
@@ -420,8 +457,8 @@ void AS08FlowGameMode::TickAudioRuntime() {
   const FS08MusicMix Mix = Music.Mix(Now);
   if (Mix.bThemeChanged) StartTheme(Mix.Theme);
   const float MusicBus = CueSound.ClassGain(TEXT("Music"));
-  if (MusicL1) MusicL1->SetVolumeMultiplier(FMath::Max(0.001f, Mix.L1 * MusicBus));
-  if (MusicL2) MusicL2->SetVolumeMultiplier(FMath::Max(0.001f, Mix.L2 * MusicBus));
+  ApplyManagedAudioGain(MusicL1, Mix.L1 * MusicBus);
+  ApplyManagedAudioGain(MusicL2, Mix.L2 * MusicBus);
   for (const FString& Sting : Music.TakeStings()) {
     if (Sting == TEXT("STG-MATCH-START") || Sting.StartsWith(TEXT("STG-SIDEKICK")) || Sting == TEXT("STG-HAND-LIMIT")) {
       PlayBankSfx(Sting, Sting == TEXT("STG-HAND-LIMIT") ? TEXT("UI") : TEXT("Music"), TEXT("sting"));
@@ -430,6 +467,7 @@ void AS08FlowGameMode::TickAudioRuntime() {
   }
   // VO end: the component stopped (the director then takes the next line, the music duck releases)
   if (bVoPlaying && (!VoAudio || !VoAudio->IsPlaying())) {
+    DestroyAudioComp(VoAudio);
     bVoPlaying = false;
     Vo.Finished(Now);
     Music.SetVoActive(false, Now);
@@ -445,7 +483,7 @@ void AS08FlowGameMode::TickAudioRuntime() {
                                                                          : 1.0f;
   const float AmbBus = CueSound.ClassGain(TEXT("Ambience"));
   for (const TObjectPtr<UAudioComponent>& Bed : AmbBeds) {
-    if (Bed) Bed->SetVolumeMultiplier(FMath::Max(0.001f, AmbBus * AmbDuck));
+    ApplyManagedAudioGain(Bed, AmbBus * AmbDuck);
   }
   if (!bBench && AmbBeds.Num()) {
     for (const FString& Spot : Ambience.TakeDue(Now, Lines)) PlayBankSfx(Spot, TEXT("Ambience"), TEXT("spot"), AmbDuck);
@@ -488,7 +526,7 @@ void AS08FlowGameMode::OfferVoLine(const FString& Event, const FString& SpeakerK
     if (!bVoPlaying) Vo.Finished(NowMs());
     return;
   }
-  if (VoAudio) VoAudio->Stop();
+  DestroyAudioComp(VoAudio);
   VoAudio = UGameplayStatics::CreateSound2D(this, Sound, Gain, 1.0f, 0.0f, nullptr, false, false);
   if (!VoAudio) {
     bVoPlaying = false;
@@ -587,9 +625,13 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
     if (!AudioOwnHeroKey.IsEmpty()) {
       bAudioMatchStarted = true;
       AudioMatchGameId = GameId;
-      const FString Board = BoardActor && !BoardActor->GetArtProfileId().IsEmpty() ? BoardActor->GetArtProfileId()
-                            : Flow.IsValid()                                       ? Flow->GetRoom().BoardId
-                                                                                   : FString();
+      // AUD-P2-13: prefer canonical profile id / board catalog English name before legacy CUID lookup.
+      FString Board = BoardActor ? BoardActor->GetArtProfileId() : FString();
+      if (S08Ambience::MapKeyOf(Board).IsEmpty() && Flow.IsValid()) {
+        const FString& RoomBoardId = Flow->GetRoom().BoardId;
+        const FString KeyName = Flow->GetBoardKeyName(RoomBoardId);
+        Board = !S08Ambience::MapKeyOf(KeyName).IsEmpty() ? KeyName : RoomBoardId;
+      }
       AudioMapKey = S08Ambience::MapKeyOf(Board);
       Vo.NewMatch(Snapshot.SequenceNumber * 7919 + 17);
       const bool bPlayIntro = Snapshot.SequenceNumber <= 1 && (!Flow.IsValid() || !Flow->GetRoom().bResuming);
@@ -695,11 +737,21 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
                    return Effect.StartsWith(TEXT("BASKET ")) && !B->Effects.Contains(Effect);
                  })) {
         OfferVoLine(TEXT("ABILITY"), TEXT("LITTLERED"));
-      } else if (After.HeroSlug == TEXT("alice") &&
-                 After.Effects.ContainsByPredicate([B](const FString& Effect) {
-                   return (Effect == TEXT("BIG") || Effect == TEXT("SMALL")) && !B->Effects.Contains(Effect);
-                 })) {
-        OfferVoLine(TEXT("ABILITY"), TEXT("ALICE"));
+      } else if (After.HeroSlug == TEXT("alice")) {
+        // AUD-P1-18: Alice size lives in metadata.heroStances[playerId] ('big'/'small'); keep effects fallback.
+        const FString NewStance = FS08Contracts::HeroStanceForPlayer(Snapshot, After.OwnerId);
+        const FString OldStance = bHasPrevApplied ? FS08Contracts::HeroStanceForPlayer(PrevApplied, After.OwnerId)
+                                                  : FString();
+        const bool bStanceChanged =
+            !NewStance.IsEmpty() && !OldStance.IsEmpty() && !NewStance.Equals(OldStance, ESearchCase::IgnoreCase);
+        const bool bLegacyEffectChanged = After.Effects.ContainsByPredicate([B](const FString& Effect) {
+          return (Effect.Equals(TEXT("BIG"), ESearchCase::IgnoreCase) ||
+                  Effect.Equals(TEXT("SMALL"), ESearchCase::IgnoreCase)) &&
+                 !B->Effects.Contains(Effect);
+        });
+        if (bStanceChanged || bLegacyEffectChanged) {
+          OfferVoLine(TEXT("ABILITY"), TEXT("ALICE"));
+        }
       }
     }
     if (B && After.Health > B->Health && !After.bDefeated && !B->bDefeated && B->Health > 0) {  // a revive is no heal
@@ -721,18 +773,23 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
 }
 
 void AS08FlowGameMode::StartAmbience(const FString& MapKey, TArray<FString>& OutLines) {
-  for (const TObjectPtr<UAudioComponent>& Bed : AmbBeds) {
-    if (Bed) Bed->Stop();
+  for (TObjectPtr<UAudioComponent>& Bed : AmbBeds) {
+    DestroyAudioComp(Bed);
   }
   AmbBeds.Reset();
   const FS08AmbPlan Plan = S08Ambience::PlanFor(MapKey);
   Ambience.Start(Plan, NowMs(), OutLines);
+  const float AmbBus = CueSound.ClassGain(TEXT("Ambience"));
   for (const FString& Id : Plan.Beds) {
     if (USoundBase* Bed = LoadAudio(CueSound.PickVariant(Id))) {
-      UAudioComponent* C = UGameplayStatics::CreateSound2D(this, Bed, CueSound.ClassGain(TEXT("Ambience")), 1.0f, 0.0f,
-                                                           nullptr, false, false);
+      UAudioComponent* C = UGameplayStatics::CreateSound2D(this, Bed, AmbBus, 1.0f, 0.0f, nullptr, false, false);
       if (C) {
-        C->FadeIn(2.0f, CueSound.ClassGain(TEXT("Ambience")));
+        if (AmbBus > KINDA_SMALL_NUMBER) {
+          C->FadeIn(2.0f, AmbBus);
+        } else {
+          C->Play();
+          ApplyManagedAudioGain(C, 0.0f);
+        }
         AmbBeds.Add(C);
       }
     }
@@ -997,16 +1054,18 @@ void AS08FlowGameMode::AudioOnTurn(bool bOwnTurn) {
 
 FString AS08FlowGameMode::AudioOnResult() {
   TArray<FString> Lines;
-  const ES08MatchOutcome Outcome = !Hud.bWinnerKnown ? ES08MatchOutcome::Aborted
-                                   : Hud.bViewerWon  ? ES08MatchOutcome::Win
-                                                     : ES08MatchOutcome::Lose;
+  // AUD-P2-17: map mutual-destruction draw to ES08MatchOutcome::Draw (never STG-LOSE).
+  const ES08MatchOutcome Outcome = Hud.bDraw          ? ES08MatchOutcome::Draw
+                                   : !Hud.bWinnerKnown ? ES08MatchOutcome::Aborted
+                                   : Hud.bViewerWon    ? ES08MatchOutcome::Win
+                                                       : ES08MatchOutcome::Lose;
   const FString Sting = Music.Result(Outcome, AudioOwnHeroKey, NowMs(), Lines);
   WriteCueLines(Lines);
   for (const TObjectPtr<UAudioComponent>& Bed : AmbBeds) {
     if (Bed) Bed->FadeOut(2.0f, 0.0f);
   }
   Ambience.Stop();
-  if (Outcome != ES08MatchOutcome::Aborted) {
+  if (Outcome == ES08MatchOutcome::Win || Outcome == ES08MatchOutcome::Lose) {
     const FString ActiveKey = HeroKeyOfOwner(ViewerIdNow());
     DelaySoundVo(Outcome == ES08MatchOutcome::Win ? TEXT("VICTORY") : TEXT("DEFEAT"),
                  ActiveKey.IsEmpty() ? AudioOwnHeroKey : ActiveKey, 3900, false, ViewerIdNow());
@@ -1027,6 +1086,15 @@ void AS08FlowGameMode::AudioOnStage(ES08Stage OldStage, ES08Stage NewStage) {
   if (OldStage == ES08Stage::Started && NewStage != ES08Stage::Started) {
     StopAudioRecording(TEXT("leave"));
     StopMatchVoice(TEXT("leave"));
+    // AUD-P1-21 / AUD-P1-22: stop & destroy map ambience beds on leaving a match and evict per-match audio assets.
+    for (TObjectPtr<UAudioComponent>& Bed : AmbBeds) {
+      DestroyAudioComp(Bed);
+    }
+    AmbBeds.Reset();
+    Ambience.Stop();
+    for (auto It = CueSoundAssets.CreateIterator(); It; ++It) {
+      if (IsPerMatchAudioAssetPath(It.Key())) It.RemoveCurrent();
+    }
   }
   // the match begins: the host's countdown screen (SC-18) plays UI-ROOM-COUNT-GO itself at its end; the guest has no
   // countdown - the start sounds here unless the screen played it just before
@@ -1057,7 +1125,7 @@ void AS08FlowGameMode::StopMatchVoice(const TCHAR* Reason) {
   DelayedSounds.Reset();
   PendingHits.Reset();
   const bool bWasPlaying = bVoPlaying;
-  if (VoAudio) VoAudio->Stop();
+  DestroyAudioComp(VoAudio);
   if (bVoPlaying) {
     bVoPlaying = false;
     Vo.Finished(Now);
@@ -1128,7 +1196,10 @@ void AS08FlowGameMode::AudioOnPendingAnswered(const FString& HeadId, const FStri
   if (bUsed && HeadId.StartsWith(TEXT("ability-robin-hood-move-"))) OfferVoLine(TEXT("ABILITY"), TEXT("ROBINHOOD"));
   if (bUsed && HeadId.StartsWith(TEXT("ability-bruce-lee-move-"))) OfferVoLine(TEXT("ABILITY"), TEXT("BRUCELEE"));
   if (bUsed && AudioOwnHeroKey == TEXT("SHERLOCKHOLMES") &&
-      (Type == TEXT("CARD_VALUE_CHOICE") || Type == TEXT("REVEALED_CARD_CHOICE"))) {
+      (Type == TEXT("CARD_VALUE_CHOICE") || Type == TEXT("REVEALED_CARD_CHOICE") ||
+       (Type == TEXT("CHOOSE_ONE") &&
+        (CommandUi.PendingChoice.Mode.Equals(TEXT("NUMBER"), ESearchCase::IgnoreCase) ||
+         HeadId.Contains(TEXT("sherlock"), ESearchCase::IgnoreCase))))) {
     OfferVoLine(TEXT("ABILITY"), TEXT("SHERLOCKHOLMES"));
   }
   if (!S08AudioCues::IsMedusaGazeHead(HeadId)) return;
@@ -1166,6 +1237,7 @@ void AS08FlowGameMode::AudioTickDeadline() {
 }
 
 void AS08FlowGameMode::StartAudioRecording() {
+#if !UE_BUILD_SHIPPING
   if (AudioRecordFile.IsEmpty() || bAudioRecording) return;
   Audio::FMixerDevice* Mixer = FAudioDeviceManager::GetAudioMixerDeviceFromWorldContext(this);
   if (!Mixer) {
@@ -1184,9 +1256,11 @@ void AS08FlowGameMode::StartAudioRecording() {
   AudioRecordStopMs = -1;
   FS08Trace::Write(FString::Printf(TEXT("AUDIO-REC start t=%lld file=%s master=%.2f"), static_cast<long long>(NowMs()),
                                    *AudioRecordFile, CueSound.GetAudio().MasterGain()));
+#endif  // !UE_BUILD_SHIPPING
 }
 
 void AS08FlowGameMode::StopAudioRecording(const TCHAR* Why) {
+#if !UE_BUILD_SHIPPING
   if (!bAudioRecording) return;
   bAudioRecording = false;
   AudioRecordStopMs = -1;
@@ -1212,6 +1286,9 @@ void AS08FlowGameMode::StopAudioRecording(const TCHAR* Why) {
       TEXT("AUDIO-REC stop why=%s ok=%d t=%lld seconds=%.1f channels=%d rate=%d master=%.2f file=%s"), Why, bOk ? 1 : 0,
       static_cast<long long>(NowMs()), Seconds, FMath::RoundToInt(Channels), FMath::RoundToInt(Rate),
       CueSound.GetAudio().MasterGain(), Written.IsEmpty() ? *AudioRecordFile : *Written));
+#else
+  (void)Why;
+#endif  // !UE_BUILD_SHIPPING
 }
 
 namespace {
@@ -1222,13 +1299,17 @@ constexpr float GS08MixMakeupDb = 5.0f;
 
 void AS08FlowGameMode::InstallMasterLimiter() {
   if (MasterLimiter) return;
+#if !UE_BUILD_SHIPPING
   if (FParse::Param(FCommandLine::Get(), TEXT("S08MixLegacy"))) {
     ArtHud.PendingTrace.Add(TEXT("AUDIO-MIX legacy (no limiter, no make-up)"));
     return;
   }
+#endif
   FS08MixLimiterSettings Settings;
   Settings.MakeupDb = GS08MixMakeupDb;
+#if !UE_BUILD_SHIPPING
   FParse::Value(FCommandLine::Get(), TEXT("S08MixMakeupDb="), Settings.MakeupDb);
+#endif
   Settings.MakeupDb = FMath::Clamp(Settings.MakeupDb, -12.0f, 12.0f);
   Settings.CeilingDb = -1.5f;  // the sample ceiling; the true peak stays <= -1 dBTP
   US08MixLimiterPreset* Preset = NewObject<US08MixLimiterPreset>(this);
@@ -1257,7 +1338,7 @@ void AS08FlowGameMode::AudioOnRevive(const FString& FighterId) {
   const FString Key = AudioKeyOf(FighterId);
   if (Key == TEXT("HARPY")) PlayBankSfx(TEXT("FX-HARPY-RETURN"), TEXT("SFX"), TEXT("revive"));
   else if (Key == TEXT("SUNWUKONGCLONE")) OfferVoLine(TEXT("ABILITY"), TEXT("SUNWUKONG"));
-  else if (Key == TEXT("YENNENGA_ARCHER")) OfferVoLine(TEXT("ABILITY"), TEXT("YENNENGA"));
+  else if (Key == TEXT("YENNENGAARCHER")) OfferVoLine(TEXT("ABILITY"), TEXT("YENNENGA"));
 }
 
 void AS08FlowGameMode::AudioOnSkippedEffect() {

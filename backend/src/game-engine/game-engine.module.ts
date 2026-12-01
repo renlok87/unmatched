@@ -10,9 +10,7 @@ import { PathfindingCacheService } from './movement/path-cache.service';
 import { CardEffectExecutorService } from './effects/card-effect-executor.service';
 import { GameActionExecutorService } from './services/game-action-executor.service';
 import { AiDecisionService } from './services/ai-decision.service';
-import { TurnManagementService } from './services/turn-management.service';
 import { DeckManagementService } from './services/deck-management.service';
-import { GameJobsModule } from '../game/jobs';
 import { ContentModule } from '../content/content.module';
 import { MetricsModule } from '../metrics/metrics.module';
 import { CardValueCacheService } from './cache/card-value-cache.service';
@@ -36,7 +34,7 @@ import { registerHeroAbilities } from './abilities/register-hero-abilities';
  */
 
 @Module({
-  imports: [GameJobsModule, ContentModule, MetricsModule],
+  imports: [ContentModule, MetricsModule],
   providers: [
     // Engine services
     CombatResolverService,
@@ -44,8 +42,7 @@ import { registerHeroAbilities } from './abilities/register-hero-abilities';
     AdjacencyService,
     ValueModifierService,
     GameRulesValidator,
-    // Turn & Deck management
-    TurnManagementService,
+    // Deck management
     DeckManagementService,
     // Actions
     GameActionExecutorService,
@@ -67,7 +64,6 @@ import { registerHeroAbilities } from './abilities/register-hero-abilities';
     AdjacencyService,
     ValueModifierService,
     GameRulesValidator,
-    TurnManagementService,
     DeckManagementService,
     GameActionExecutorService,
     AiDecisionService,

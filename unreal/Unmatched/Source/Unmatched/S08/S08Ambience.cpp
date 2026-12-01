@@ -44,22 +44,22 @@ FS08AmbPlan S08Ambience::PlanFor(const FString& MapKey) {
 }
 
 FString S08Ambience::MapKeyOf(const FString& Board) {
-  if (Board.Contains(TEXT("marmoreal"), ESearchCase::IgnoreCase) || Board.Contains(TEXT("c121b47f8d6eb28daccb76d05"))) {
-    return TEXT("MARMOREAL");
-  }
-  if (Board.Contains(TEXT("sarpedon"), ESearchCase::IgnoreCase) || Board.Contains(TEXT("c7fa64a26c29a0835f2383e63"))) {
-    return TEXT("SARPEDON");
-  }
-  if (Board.Contains(TEXT("baskerville"), ESearchCase::IgnoreCase) ||
-      Board.Contains(TEXT("c925f5c36344a7239262d4c44")) || Board.Contains(TEXT("cmq7d5h3r0003wios7qxr84z5"))) {
+  // AUD-P2-13: match by canonical map slug/name first; keep legacy Prisma CUIDs only as fallback.
+  if (Board.Contains(TEXT("marmoreal"), ESearchCase::IgnoreCase)) return TEXT("MARMOREAL");
+  if (Board.Contains(TEXT("sarpedon"), ESearchCase::IgnoreCase)) return TEXT("SARPEDON");
+  if (Board.Contains(TEXT("baskerville"), ESearchCase::IgnoreCase)) return TEXT("BASKERVILLEMANOR");
+  if (Board.Contains(TEXT("sherwood"), ESearchCase::IgnoreCase)) return TEXT("SHERWOODFOREST");
+  if (Board.Contains(TEXT("soho"), ESearchCase::IgnoreCase)) return TEXT("SOHO");
+  // Legacy CUID fallback for existing DB fixtures and unit tests.
+  if (Board.Contains(TEXT("c121b47f8d6eb28daccb76d05"))) return TEXT("MARMOREAL");
+  if (Board.Contains(TEXT("c7fa64a26c29a0835f2383e63"))) return TEXT("SARPEDON");
+  if (Board.Contains(TEXT("c925f5c36344a7239262d4c44")) || Board.Contains(TEXT("cmq7d5h3r0003wios7qxr84z5"))) {
     return TEXT("BASKERVILLEMANOR");
   }
-  if (Board.Contains(TEXT("sherwood"), ESearchCase::IgnoreCase) ||
-      Board.Contains(TEXT("c21e8cafc978d16d3f55accd4")) || Board.Contains(TEXT("cmq7d5h5p000qwiosr53zch30"))) {
+  if (Board.Contains(TEXT("c21e8cafc978d16d3f55accd4")) || Board.Contains(TEXT("cmq7d5h5p000qwiosr53zch30"))) {
     return TEXT("SHERWOODFOREST");
   }
-  if (Board.Contains(TEXT("soho"), ESearchCase::IgnoreCase) ||
-      Board.Contains(TEXT("cc92745cc858c94223a24c9be")) || Board.Contains(TEXT("cmq7d5h4u000gwiosdpgrc1dk"))) {
+  if (Board.Contains(TEXT("cc92745cc858c94223a24c9be")) || Board.Contains(TEXT("cmq7d5h4u000gwiosdpgrc1dk"))) {
     return TEXT("SOHO");
   }
   return FString();

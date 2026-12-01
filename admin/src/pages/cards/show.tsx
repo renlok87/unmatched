@@ -176,38 +176,6 @@ export const CardShow: React.FC<IResourceComponentsProps> = () => {
             </div>
           </>
         )}
-
-        {/* Изображения */}
-        {(cardData?.imageUrl || cardData?.imageUrlRu) && (
-          <>
-            <Divider />
-            <div>
-              <Title level={4}>Images</Title>
-              <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-                {cardData.imageUrl && (
-                  <div>
-                    <div style={{ marginBottom: 8 }}>English</div>
-                    <img
-                      src={cardData.imageUrl}
-                      alt={`${cardData.name} (EN)`}
-                      style={{ maxWidth: 250, borderRadius: 8, border: '1px solid #d9d9d9' }}
-                    />
-                  </div>
-                )}
-                {cardData.imageUrlRu && (
-                  <div>
-                    <div style={{ marginBottom: 8 }}>Русский</div>
-                    <img
-                      src={cardData.imageUrlRu}
-                      alt={`${cardData.name} (RU)`}
-                      style={{ maxWidth: 250, borderRadius: 8, border: '1px solid #d9d9d9' }}
-                    />
-                  </div>
-                )}
-              </div>
-            </div>
-          </>
-        )}
       </Space>
     </Show>
   );

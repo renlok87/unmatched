@@ -241,10 +241,15 @@ void FS08FigureFxChannels::Write() const {
   B->SetCustomPrimitiveDataFloat(S08FigureFx::CueRimCpdIndex, RimValue);
   B->SetCustomPrimitiveDataFloat(S08FigureFx::CueRimWidthCpdIndex, RimWidthValue);
   if (UMeshComponent* Mesh = Cast<UMeshComponent>(B)) {
-    if (FlashValue > 0.0f || RimValue > 0.0f || Mesh->GetOverlayMaterial()) {
-      // set once at the first cue of the figure and kept (alpha 0 between the cues): no render-state rebuild per pulse
-      UMaterialInterface* Cue = LoadObject<UMaterialInterface>(nullptr, S08FigureFx::CueOverlayPath);
-      if (Cue && Mesh->GetOverlayMaterial() != Cue) Mesh->SetOverlayMaterial(Cue);
+    // AUD-P1-24: attach CueOverlay once per mesh and cache weakly (eliminates 60 Hz LoadObject per figure).
+    if ((FlashValue > 0.0f || RimValue > 0.0f) && !Mesh->GetOverlayMaterial()) {
+      static TWeakObjectPtr<UMaterialInterface> CachedCueOverlay;
+      UMaterialInterface* Cue = CachedCueOverlay.Get();
+      if (!Cue) {
+        Cue = LoadObject<UMaterialInterface>(nullptr, S08FigureFx::CueOverlayPath);
+        CachedCueOverlay = Cue;
+      }
+      if (Cue) Mesh->SetOverlayMaterial(Cue);
     }
   }
 }

@@ -44,13 +44,9 @@ if (envFileIdx >= 0 && !argv[envFileIdx + 1]) {
 }
 
 const root = path.resolve(__dirname, '..', '..');
+const { loadEnvFile } = require(path.join(root, 'tools', '_lib', 'env.cjs'));
 const envPath = envFileIdx >= 0 ? path.resolve(argv[envFileIdx + 1]) : path.join(root, 'backend', '.env');
-
-const env = { ...process.env };
-for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
-  const m = line.match(/^([A-Za-z][A-Za-z0-9_]*)=(.*)$/);
-  if (m && !(m[1] in env)) env[m[1]] = m[2];
-}
+const env = loadEnvFile(envPath, process.env);
 
 // Endpoint guards. DATABASE_URL is parsed as a URL (never substring-matched:
 // `localhost:55434` hiding in credentials/path/query must not pass) and only

@@ -43,6 +43,10 @@ struct FCombatBench {
 FCombatBench GCombatBench;
 }  // namespace
 
+void AS08FlowGameMode::S08CombatFxResetBench() {
+  GCombatBench = FCombatBench();
+}
+
 void AS08FlowGameMode::S08FxHit(const FString& TargetId, int32 Seq, bool bStaged) {
   // FX-21 / FX-23 (ВР-21, ВР-FX05): every damage shows the star at C+70 - staged (the contact frame) or not (an ability,
   // exhaustion, a cascade); reduced motion and -S08FxLegacy show none; one star per target in a frame (CMB-HIT-MULTI)

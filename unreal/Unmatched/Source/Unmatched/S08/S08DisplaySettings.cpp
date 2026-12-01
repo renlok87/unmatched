@@ -143,8 +143,7 @@ namespace {
 // Once, a few frames after the game window exists (game only: the editor's PIE windows are the editor's business).
 FDelayedAutoRegisterHelper GFitRegister(EDelayedRegisterRunPhase::EndOfEngineInit, [] {
   if (GIsEditor || IsRunningCommandlet() || FParse::Param(FCommandLine::Get(), TEXT("RenderOffScreen"))) return;
-  FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([](float) {
-    static int32 Frames = 0;
+  FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Frames = 0](float) mutable {
     if (++Frames < 10) return true;
     UE_LOG(LogTemp, Display, TEXT("%s"), *FitWindowToWorkArea());
     return false;

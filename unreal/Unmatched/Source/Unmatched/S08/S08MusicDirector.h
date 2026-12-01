@@ -18,7 +18,7 @@
 #include "CoreMinimal.h"
 
 enum class ES08MusicState : uint8 { Silent, Menu, Lobby, Intro, Maneuver, Combat, HeroFallen, Result };
-enum class ES08MatchOutcome : uint8 { Win, Lose, Aborted };
+enum class ES08MatchOutcome : uint8 { Win, Lose, Draw, Aborted };
 
 /** What the adapter applies this frame: the layer gains (0..1, before the Music bus volume) and the stings to start. */
 struct UNMATCHED_API FS08MusicMix {

@@ -274,12 +274,14 @@ void AS08FlowGameMode::AddOpponentPanelLines() {
   // VS-2 HB-20: the verb is in STATUS and «ИИ думает» on PANEL-OPP - this Slate line only with -S08SlateHud=panels
   if (Key.IsNone() || !UmHudBlockOnSlate(TEXT("panels"))) return;
   // 03 §6: a 1 Hz pulse, none with reduced motion (the indicator is our online decision, DE has none - §7 p. 1)
+  TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
   PanelsBox->AddSlot().AutoHeight().Padding(0, 2, 0, 2)
       [SNew(STextBlock)
            .Text(FText::FromString(S08WhyText::En(Key)))
            .Font(FCoreStyle::GetDefaultFontStyle("Bold", 14))
-           .ColorAndOpacity_Lambda([this]() {
-             const float Alpha = S09OpponentView::PlanningPulse(Elapsed, MoveMotion.bReducedMotion);
+           .ColorAndOpacity_Lambda([WeakSelf]() {
+             const AS08FlowGameMode* Self = WeakSelf.Get();
+             const float Alpha = Self ? S09OpponentView::PlanningPulse(Self->Elapsed, Self->MoveMotion.bReducedMotion) : 1.0f;
              return FSlateColor(FLinearColor(1.0f, 0.86f, 0.55f, Alpha));
            })];
 }
@@ -319,13 +321,17 @@ void AS08FlowGameMode::AddActionTrackerRow(bool bOpponent) {
     Row->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(2, 0)
         [SNew(SBox).WidthOverride(16.0f).HeightOverride(16.0f)[SNew(SColorBlock).Color(Color)]];
   }
+  TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
   PanelsBox->AddSlot().AutoHeight().Padding(0, 2, 0, 2)
       [SNew(SBorder)
            .BorderImage(FCoreStyle::Get().GetBrush("NoBorder"))
            .Padding(0.0f)
-           .ColorAndOpacity_Lambda([this, bOpponent]() {
-             const float Alpha =
-                 bOpponent ? ActionTracker.OpponentAlpha(static_cast<double>(NowMs()), MoveMotion.bReducedMotion) : 1.0f;
+           .ColorAndOpacity_Lambda([WeakSelf, bOpponent]() {
+             const AS08FlowGameMode* Self = WeakSelf.Get();
+             const float Alpha = (Self && bOpponent)
+                                     ? Self->ActionTracker.OpponentAlpha(static_cast<double>(Self->NowMs()),
+                                                                         Self->MoveMotion.bReducedMotion)
+                                     : 1.0f;
              return FLinearColor(1.0f, 1.0f, 1.0f, Alpha);
            })[Row]];
 }

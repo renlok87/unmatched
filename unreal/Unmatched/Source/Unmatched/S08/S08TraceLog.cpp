@@ -1,9 +1,38 @@
 #include "S08TraceLog.h"
+#include "Containers/StringConv.h"
+#include "GenericPlatform/GenericPlatformFile.h"
+#include "HAL/FileManager.h"
 #include "HAL/PlatformFileManager.h"
 #include "Misc/CommandLine.h"
 #include "Misc/DateTime.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+
+namespace {
+#if !UE_BUILD_SHIPPING
+// AUD-P1-24 / AUD-P2-14: persistent shared-read handles instead of open/write/close per trace line.
+TUniquePtr<IFileHandle> GTraceHandle;
+TUniquePtr<IFileHandle> GTeeHandle;
+
+bool WriteUtf8Line(TUniquePtr<IFileHandle>& Handle, const FString& TargetPath, const FString& Payload) {
+  if (TargetPath.IsEmpty() || Payload.IsEmpty()) return true;
+  if (!Handle.IsValid()) {
+    Handle.Reset(FPlatformFileManager::Get().GetPlatformFile().OpenWrite(*TargetPath, /*bAppend=*/true,
+                                                                         /*bAllowRead=*/true));
+  }
+  if (!Handle.IsValid()) return false;
+  const FTCHARToUTF8 Utf8(*Payload);
+  const bool bWritten = Utf8.Length() == 0 ||
+                        Handle->Write(reinterpret_cast<const uint8*>(Utf8.Get()), Utf8.Length());
+  if (!bWritten) {
+    Handle.Reset();
+    return false;
+  }
+  Handle->Flush(false);
+  return true;
+}
+#endif  // !UE_BUILD_SHIPPING
+}  // namespace
 
 FString FS08Trace::Path;
 bool FS08Trace::bOpen = false;
@@ -13,6 +42,10 @@ FString FS08Trace::TeePath;
 FString FS08Trace::Unwritten;
 
 void FS08Trace::Open() {
+#if UE_BUILD_SHIPPING
+  // AUD-P1-17: disable -S08Trace file output in Shipping builds.
+  return;
+#else
   if (bOpen) return;
   FString Override;
   if (FParse::Value(FCommandLine::Get(), TEXT("S08Trace="), Override) && !Override.IsEmpty()) {
@@ -23,13 +56,20 @@ void FS08Trace::Open() {
                                            *FDateTime::Now().ToString()));
   }
   IFileManager::Get().MakeDirectory(*FPaths::GetPath(Path), true);
+  GTraceHandle.Reset(FPlatformFileManager::Get().GetPlatformFile().OpenWrite(*Path, /*bAppend=*/true,
+                                                                             /*bAllowRead=*/true));
   bOpen = true;
   Write(TEXT("--- S08 trace open ") + FDateTime::UtcNow().ToString() + TEXT(" ---"));
+#endif  // UE_BUILD_SHIPPING
 }
 
 FString FS08Trace::Stamp(const FString& Line) { return FDateTime::UtcNow().ToString() + TEXT(" ") + Line; }
 
 void FS08Trace::Write(const FString& Line) {
+#if UE_BUILD_SHIPPING
+  (void)Line;
+  return;
+#else
   if (!bOpen) return;
   // Defense in depth: never persist anything that smells like credentials.
   static const TArray<FString> SecretMarkers = {TEXT("Bearer "), TEXT("accessToken"),
@@ -38,29 +78,41 @@ void FS08Trace::Write(const FString& Line) {
     if (Line.Contains(Marker)) return;
   }
   const FString Stamped = Stamp(Line);
-  // DE-031 (run F G-LIVE): the append shares read access (FILEWRITE_AllowRead) and keeps a failed line for the next
-  // write. Without AllowRead the writer opened the file exclusively, and every append that met a live reader (the
-  // run-duel-demo / run-vs-ai-demo watchdogs read the trace each second) failed and the line was lost - a duel trace
-  // missed 'COMBAT-RESULT' + 'CUE combat ... stage=start' and failed check-trace.
+  // DE-031 / AUD-P1-24: keep a persistent FILE_SHARE_READ handle open so live watchdogs can read without lock
+  // contention and we avoid open/write/close syscall churn on the game thread every line.
   Unwritten += Stamped + LINE_TERMINATOR;
-  if (FFileHelper::SaveStringToFile(Unwritten, *Path, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM,
-                                    &IFileManager::Get(), FILEWRITE_Append | FILEWRITE_AllowRead)) {
+  if (WriteUtf8Line(GTraceHandle, Path, Unwritten)) {
     Unwritten.Reset();
   } else if (Unwritten.Len() > 8 * 1024 * 1024) {
     Unwritten.Reset();  // the file stays unwritable: bound the memory, the trace has a gap
   }
   if (bJournal) Journal.Add(Stamped);
   if (!TeePath.IsEmpty()) {
-    FFileHelper::SaveStringToFile(Stamped + LINE_TERMINATOR, *TeePath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM,
-                                  &IFileManager::Get(), FILEWRITE_Append);
+    WriteUtf8Line(GTeeHandle, TeePath, Stamped + LINE_TERMINATOR);
   }
+#endif  // UE_BUILD_SHIPPING
 }
 
 void FS08Trace::Close() {
-  if (!bOpen) return;
-  Write(TEXT("--- S08 trace close ---"));
+#if !UE_BUILD_SHIPPING
+  if (bOpen) {
+    Write(TEXT("--- S08 trace close ---"));
+  }
+  if (GTraceHandle.IsValid()) {
+    GTraceHandle->Flush(false);
+    GTraceHandle.Reset();
+  }
+  if (GTeeHandle.IsValid()) {
+    GTeeHandle->Flush(false);
+    GTeeHandle.Reset();
+  }
+#endif
   bOpen = false;
+  bJournal = false;
+  Journal.Empty();
+  TeePath.Reset();
   Unwritten.Reset();
+  Path.Reset();
 }
 
 void FS08Trace::SetJournal(bool bOn) {
@@ -81,16 +133,36 @@ void FS08Trace::TruncateJournal(int32 Num) {
 }
 
 void FS08Trace::SetTee(const FString& InPath) {
+#if !UE_BUILD_SHIPPING
+  if (GTeeHandle.IsValid()) {
+    GTeeHandle->Flush(false);
+    GTeeHandle.Reset();
+  }
+#endif
   TeePath = InPath;
+#if !UE_BUILD_SHIPPING
   if (!TeePath.IsEmpty()) IFileManager::Get().MakeDirectory(*FPaths::GetPath(TeePath), true);
+#endif
 }
 
-void FS08Trace::ClearTee() { TeePath.Reset(); }
+void FS08Trace::ClearTee() {
+#if !UE_BUILD_SHIPPING
+  if (GTeeHandle.IsValid()) {
+    GTeeHandle->Flush(false);
+    GTeeHandle.Reset();
+  }
+#endif
+  TeePath.Reset();
+}
 
 void FS08Trace::WriteTeeRaw(const TArray<FString>& Lines) {
+#if UE_BUILD_SHIPPING
+  (void)Lines;
+  return;
+#else
   if (TeePath.IsEmpty() || Lines.IsEmpty()) return;
   FString Text;
   for (const FString& Line : Lines) Text += Line + LINE_TERMINATOR;
-  FFileHelper::SaveStringToFile(Text, *TeePath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM, &IFileManager::Get(),
-                                FILEWRITE_Append);
+  WriteUtf8Line(GTeeHandle, TeePath, Text);
+#endif
 }

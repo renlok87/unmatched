@@ -15,6 +15,8 @@ import { PenaltyService } from '../services/penalty.service';
 import { GameSanityService } from '../services/game-sanity.service';
 import { MatchmakingMetricsService } from '../services/matchmaking-metrics.service';
 import { MatchmakingGuard } from '../guards/matchmaking.guard';
+import { GqlAuthGuard } from '../../auth/guards/gql-auth.guard';
+import { ModeratorGuard } from '../../admin/guards/admin.guard';
 import { JoinQueueDto } from '../dto';
 import { GameMode } from '../../games/dto/create-game.dto';
 import { QueueStatusResponse, PenaltyInfoDto } from '../dto';
@@ -38,31 +40,40 @@ export class MatchmakingResolver {
     private readonly metricsService: MatchmakingMetricsService,
   ) {}
 
+  private resolveUserId(user: UserPayload): string {
+    const userId = user?.id ?? user?.userId;
+    if (!userId) {
+      throw new ForbiddenException('Not authenticated');
+    }
+    return userId;
+  }
+
   /**
    * Войти в очередь
    */
   @Mutation(() => QueueStatusResponse)
-  @UseGuards(MatchmakingGuard)
+  @UseGuards(GqlAuthGuard, MatchmakingGuard)
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   async joinQueue(
     @Args('input') input: JoinQueueDto,
     @CurrentUser() user: UserPayload,
   ): Promise<QueueStatusResponse> {
-    const lockKey = `mm:join:${user.userId}`;
+    const userId = this.resolveUserId(user);
+    const lockKey = `mm:join:${userId}`;
     const lockTTL = 5000;
 
     return await this.distributedLock.withLockOptions(
       lockKey,
       async () => {
-        const rating = await this.getUserRating(user.userId);
+        const rating = await this.getUserRating(userId);
 
-        const alreadyInQueue = await this.queueManager.isInQueue(user.userId, input.mode);
+        const alreadyInQueue = await this.queueManager.isInQueue(userId, input.mode);
         if (alreadyInQueue) {
-          await this.queueManager.removeFromQueue(user.userId, input.mode);
+          await this.queueManager.removeFromQueue(userId, input.mode);
         }
 
         const result = await this.queueManager.addToQueue(
-          user.userId,
+          userId,
           rating,
           input.mode,
           input.heroPref,
@@ -70,7 +81,7 @@ export class MatchmakingResolver {
 
         this.metricsService.recordJoin(input.mode);
 
-        const positionInfo = await this.queueManager.getPositionInfo(user.userId, input.mode);
+        const positionInfo = await this.queueManager.getPositionInfo(userId, input.mode);
 
         return {
           inQueue: true,
@@ -88,19 +99,20 @@ export class MatchmakingResolver {
   /**
    * Выйти из очереди
    */
-@Mutation(() => Boolean)
-  @UseGuards(MatchmakingGuard)
+  @Mutation(() => Boolean)
+  @UseGuards(GqlAuthGuard)
   async leaveQueue(
     @Args('mode', { type: () => String }) mode: GameMode,
     @CurrentUser() user: UserPayload,
   ): Promise<boolean> {
-    const lockKey = `mm:leave:${user.userId}`;
+    const userId = this.resolveUserId(user);
+    const lockKey = `mm:leave:${userId}`;
     const lockTTL = 3000;
 
     return await this.distributedLock.withLockOptions(
       lockKey,
       async () => {
-        const removed = await this.queueManager.removeFromQueue(user.userId, mode);
+        const removed = await this.queueManager.removeFromQueue(userId, mode);
         if (removed) {
           this.metricsService.recordLeave(mode);
         }
@@ -114,15 +126,16 @@ export class MatchmakingResolver {
    * Выйти из всех очередей
    */
   @Mutation(() => Boolean)
-  @UseGuards(MatchmakingGuard)
+  @UseGuards(GqlAuthGuard)
   async leaveAllQueues(@CurrentUser() user: UserPayload): Promise<boolean> {
-    const lockKey = `mm:leaveAll:${user.userId}`;
+    const userId = this.resolveUserId(user);
+    const lockKey = `mm:leaveAll:${userId}`;
     const lockTTL = 3000;
 
     return await this.distributedLock.withLockOptions(
       lockKey,
       async () => {
-        const modes = await this.queueManager.removeFromAllQueues(user.userId);
+        const modes = await this.queueManager.removeFromAllQueues(userId);
         return modes.length > 0;
       },
       { ttl: lockTTL, retryCount: 0, retryDelay: 0 },
@@ -132,52 +145,45 @@ export class MatchmakingResolver {
   /**
    * Принять матч
    */
-@Mutation(() => Boolean)
+  @Mutation(() => Boolean)
+  @UseGuards(GqlAuthGuard)
   async acceptMatch(
     @Args('gameId', { type: () => String }) gameId: string,
     @CurrentUser() user: UserPayload,
   ): Promise<boolean> {
-    const lockKey = `mm:accept:${gameId}:${user.userId}`;
-    const lockTTL = 5000;
+    const userId = this.resolveUserId(user);
+    const canJoin = await this.penaltyService.canJoinQueue(userId);
 
-    return await this.distributedLock.withLockOptions(
-      lockKey,
-      async () => {
-        const canJoin = await this.penaltyService.canJoinQueue(user.userId);
+    if (!canJoin) {
+      throw new ForbiddenException('You are temporarily banned from matchmaking');
+    }
 
-        if (!canJoin) {
-          throw new ForbiddenException('You are temporarily banned from matchmaking');
-        }
+    const result = await this.confirmationService.acceptMatch(gameId, userId);
 
-        const result = await this.confirmationService.acceptMatch(gameId, user.userId);
+    if (!result.success) {
+      if (result.status === 'TIMEOUT') {
+        throw new NotFoundException('Match confirmation has expired');
+      }
+      throw new ForbiddenException('Cannot accept match');
+    }
 
-        if (!result.success) {
-          if (result.status === 'TIMEOUT') {
-            throw new NotFoundException('Match confirmation has expired');
-          }
-          throw new ForbiddenException('Cannot accept match');
-        }
+    this.metricsService.recordMatchAccepted(gameId);
 
-        if (result.success) {
-          this.metricsService.recordMatchAccepted(gameId);
-        }
-
-        return result.bothAccepted;
-      },
-      { ttl: lockTTL, retryCount: 0, retryDelay: 0 },
-    );
+    return result.bothAccepted;
   }
 
   /**
    * Отклонить матч
    */
-@Mutation(() => Boolean)
+  @Mutation(() => Boolean)
+  @UseGuards(GqlAuthGuard)
   async declineMatch(
     @Args('gameId', { type: () => String }) gameId: string,
     @CurrentUser() user: UserPayload,
   ): Promise<boolean> {
+    const userId = this.resolveUserId(user);
     // Проверяем статус
-    const status = await this.confirmationService.getUserConfirmationStatus(gameId, user.userId);
+    const status = await this.confirmationService.getUserConfirmationStatus(gameId, userId);
 
     if (status.status === 'TIMEOUT') {
       throw new NotFoundException('Match confirmation has expired');
@@ -187,10 +193,10 @@ export class MatchmakingResolver {
       throw new ForbiddenException('Cannot decline match');
     }
 
-    const result = await this.confirmationService.declineMatch(gameId, user.userId);
-    await this.penaltyService.recordDecline(user.userId);
+    const result = await this.confirmationService.declineMatch(gameId, userId);
 
     if (result.success) {
+      await this.penaltyService.recordDecline(userId);
       this.metricsService.recordMatchDeclined(gameId);
     }
 
@@ -200,12 +206,14 @@ export class MatchmakingResolver {
   /**
    * Получить статус очереди
    */
-@Query(() => QueueStatusResponse)
+  @Query(() => QueueStatusResponse)
+  @UseGuards(GqlAuthGuard)
   async queueStatus(
     @Args('mode', { type: () => String }) mode: GameMode,
     @CurrentUser() user: UserPayload,
   ): Promise<QueueStatusResponse> {
-    const inQueue = await this.queueManager.isInQueue(user.userId, mode);
+    const userId = this.resolveUserId(user);
+    const inQueue = await this.queueManager.isInQueue(userId, mode);
 
     if (!inQueue) {
       return {
@@ -216,7 +224,7 @@ export class MatchmakingResolver {
       };
     }
 
-    const positionInfo = await this.queueManager.getPositionInfo(user.userId, mode);
+    const positionInfo = await this.queueManager.getPositionInfo(userId, mode);
 
     return {
       inQueue: true,
@@ -231,6 +239,7 @@ export class MatchmakingResolver {
    * Получить статус всех очередей
    */
   @Query(() => String)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async allQueueStatus(): Promise<string> {
     const stats = await this.queueManager.getAllQueueStats();
     return JSON.stringify(stats, null, 2);
@@ -240,8 +249,10 @@ export class MatchmakingResolver {
    * Получить информацию о штрафах
    */
   @Query(() => PenaltyInfoDto)
+  @UseGuards(GqlAuthGuard)
   async penaltyInfo(@CurrentUser() user: UserPayload): Promise<PenaltyInfoDto> {
-    const info = await this.penaltyService.getPenaltyInfo(user.userId);
+    const userId = this.resolveUserId(user);
+    const info = await this.penaltyService.getPenaltyInfo(userId);
 
     return {
       canJoinQueue: info.canJoinQueue,
@@ -255,6 +266,7 @@ export class MatchmakingResolver {
   }
 
   @Query(() => String)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async metrics(): Promise<string> {
     const queueStats = await this.queueManager.getAllQueueStats();
     this.metricsService.updateQueueSizes(queueStats);

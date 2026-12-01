@@ -51,21 +51,27 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
       throw new Error('Cannot clean database in production!');
     }
 
-    // Models in dependency order - напрямую вызываем deleteMany для каждой модели
-    return Promise.all([
-      this.gameAction.deleteMany(),
-      this.gameState.deleteMany(),
-      this.gamePlayer.deleteMany(),
-      this.game.deleteMany(),
-      this.leaderboardEntry.deleteMany(),
-      this.matchmakingQueueEntry.deleteMany(),
-      this.card.deleteMany(),
-      this.hero.deleteMany(),
-      this.board.deleteMany(),
-      this.userStats.deleteMany(),
-      this.userSettings.deleteMany(),
-      this.presence.deleteMany(),
-      this.user.deleteMany(),
-    ]);
+    // Sequential FK-safe deletion order inside a single transaction.
+    return this.$transaction(async (tx) => {
+      await tx.gameAction.deleteMany();
+      await tx.gameStateHistory.deleteMany();
+      await tx.gameStateSnapshot.deleteMany();
+      await tx.gameReplay.deleteMany();
+      await tx.gameState.deleteMany();
+      await tx.gamePlayer.deleteMany();
+      await tx.game.deleteMany();
+      await tx.leaderboardEntry.deleteMany();
+      await tx.matchmakingQueueEntry.deleteMany();
+      await tx.refreshToken.deleteMany();
+      await tx.session.deleteMany();
+      await tx.authAuditLog.deleteMany();
+      await tx.card.deleteMany();
+      await tx.hero.deleteMany();
+      await tx.board.deleteMany();
+      await tx.userStats.deleteMany();
+      await tx.userSettings.deleteMany();
+      await tx.presence.deleteMany();
+      await tx.user.deleteMany();
+    });
   }
 }

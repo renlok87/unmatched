@@ -1,5 +1,8 @@
-import { Resolver, Query, Args, Parent, ResolveField, Int } from '@nestjs/graphql';
+import { Resolver, Query, Mutation, Args, Parent, ResolveField, Int } from '@nestjs/graphql';
+import { UseGuards } from '@nestjs/common';
 import { Public } from '../common/decorators';
+import { GqlAuthGuard } from '../auth/guards/gql-auth.guard';
+import { AdminGuard } from '../admin/guards/admin.guard';
 import { ContentDbService } from './content-db.service';
 import { ContentMapper } from './mappers/content.mapper';
 import type { HeroDefinition, CardDefinition, BoardDefinition } from './interfaces';
@@ -177,8 +180,8 @@ export class ContentResolver {
   /**
    * Clear content cache (admin only)
    */
-  @Query(() => Boolean, { name: 'clearContentCache' })
-  @Public()
+  @Mutation(() => Boolean, { name: 'clearContentCache' })
+  @UseGuards(GqlAuthGuard, AdminGuard)
   async clearCache(): Promise<boolean> {
     await this.contentDbService.clearCache();
     return true;

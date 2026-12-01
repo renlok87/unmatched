@@ -12,6 +12,7 @@
 #include "Components/Image.h"
 #include "Components/NamedSlot.h"
 #include "HAL/PlatformTime.h"
+#include "InputCoreTypes.h"
 
 namespace {
 TArray<TWeakObjectPtr<UUmScreenBase>>& UmScreenRegistry() {
@@ -145,9 +146,15 @@ bool UUmScreenBase::IsReduced() const {
 }
 
 void UUmScreenBase::SetCanvas(const FVector2D& InCanvasSu, bool bInClassS, float InPxPerSu) {
+  const float Px = InPxPerSu > 0.0f ? InPxPerSu : 1.0f;
+  // AUD-P1-35: skip redundant per-frame Relayout when canvas parameters are unchanged
+  if (bHasCanvas && CanvasSu.Equals(InCanvasSu, 0.01) && bClassS == bInClassS && FMath::IsNearlyEqual(PxPerSu, Px, 1e-4f)) {
+    return;
+  }
+  bHasCanvas = true;
   CanvasSu = InCanvasSu;
   bClassS = bInClassS;
-  PxPerSu = InPxPerSu > 0.0f ? InPxPerSu : 1.0f;
+  PxPerSu = Px;
   Relayout();
 }
 
@@ -233,10 +240,20 @@ void UUmScreenBase::NativeTick(const FGeometry& MyGeometry, float InDeltaTime) {
 
 FReply UUmScreenBase::NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) {
   // nothing under the screen takes the press (04 §1: the input outside a modal is closed); the veil is "outside"
-  const FVector2D Local = InGeometry.AbsoluteToLocal(InMouseEvent.GetScreenSpacePosition());
-  const FVector2D Size = InGeometry.GetLocalSize();
-  const FVector2D Su = Size.X > 0.0 ? Local * (CanvasSu.X / Size.X) : Local;
-  if (!FrameRectSu().IsInside(Su)) OnVeilClick();
+  // AUD-P1-28: only LeftMouseButton triggers OnVeilClick (right/middle click still consumed without dismissing)
+  if (InMouseEvent.GetEffectingButton() == EKeys::LeftMouseButton) {
+    const FVector2D Local = InGeometry.AbsoluteToLocal(InMouseEvent.GetScreenSpacePosition());
+    const FVector2D Size = InGeometry.GetLocalSize();
+    const FVector2D Su = Size.X > 0.0 ? Local * (CanvasSu.X / Size.X) : Local;
+    if (!FrameRectSu().IsInside(Su)) OnVeilClick();
+  }
+  return FReply::Handled();
+}
+
+FReply UUmScreenBase::NativeOnMouseWheel(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) {
+  // AUD-P1-28: consume wheel events on open screens/modals so they never leak to the board behind
+  (void)InGeometry;
+  (void)InMouseEvent;
   return FReply::Handled();
 }
 

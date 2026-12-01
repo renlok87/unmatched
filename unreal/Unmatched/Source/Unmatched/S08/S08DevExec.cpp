@@ -35,6 +35,7 @@
 #include "HAL/FileManager.h"
 #include "ImageUtils.h"
 #include "Misc/CommandLine.h"
+#include "Misc/CoreDelegates.h"
 #include "Misc/DelayedAutoRegister.h"
 #include "Misc/FileHelper.h"
 #include "Misc/OutputDeviceRedirector.h"
@@ -78,6 +79,17 @@ class FS08DevExec {
                                           FPlatformProcess::GetCurrentProcessId(), NextSeq);
     FFileHelper::SaveStringToFile(Ready, *(Dir / TEXT("ready.json")));
     UE_LOG(LogS08DevExec, Display, TEXT("DEVEXEC ready dir=%s nextSeq=%d"), *Dir, NextSeq);
+  }
+
+  ~FS08DevExec() {
+    if (Ticker.IsValid()) {
+      FTSTicker::GetCoreTicker().RemoveTicker(Ticker);
+      Ticker.Reset();
+    }
+    if (ShotHandle.IsValid()) {
+      UGameViewportClient::OnScreenshotCaptured().Remove(ShotHandle);
+      ShotHandle.Reset();
+    }
   }
 
  private:
@@ -376,17 +388,18 @@ class FS08DevExec {
   }
 };
 
-FS08DevExec* GDevExec = nullptr;
+TUniquePtr<FS08DevExec> GDevExec;
 
 FDelayedAutoRegisterHelper GDevExecRegister(EDelayedRegisterRunPhase::EndOfEngineInit, [] {
   FString Dir;
-  if (GDevExec || !FParse::Value(FCommandLine::Get(), TEXT("DevExec="), Dir) || Dir.IsEmpty()) return;
-  GDevExec = new FS08DevExec(FPaths::ConvertRelativePathToFull(Dir));
+  if (GDevExec.IsValid() || !FParse::Value(FCommandLine::Get(), TEXT("DevExec="), Dir) || Dir.IsEmpty()) return;
+  GDevExec = MakeUnique<FS08DevExec>(FPaths::ConvertRelativePathToFull(Dir));
+  FCoreDelegates::OnPreExit.AddLambda([] { GDevExec.Reset(); });
 });
 
 }  // namespace
 
-bool S08DevExec::Active() { return GDevExec != nullptr; }
+bool S08DevExec::Active() { return GDevExec.IsValid(); }
 
 #else
 

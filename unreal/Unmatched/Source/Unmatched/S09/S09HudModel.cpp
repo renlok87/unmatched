@@ -19,13 +19,13 @@ bool FS09HudFactory::CardFromJson(const TSharedPtr<FJsonValue>& Value,
   }
   const TSharedRef<FJsonObject> Card = Object->ToSharedRef();
   OutCard = FS09CardView();
-  OutCard.InstanceId = Card->GetStringField(TEXT("id"));
-  OutCard.CardId = Card->GetStringField(TEXT("cardId"));
-  OutCard.Name = Card->GetStringField(TEXT("name"));
-  OutCard.NameRu = Card->GetStringField(TEXT("nameRu"));
-  OutCard.CardType = Card->GetStringField(TEXT("cardType"));
-  OutCard.BannerName = Card->GetStringField(TEXT("bannerName"));
-  OutCard.Text = Card->GetStringField(TEXT("text"));
+  Card->TryGetStringField(TEXT("id"), OutCard.InstanceId);
+  Card->TryGetStringField(TEXT("cardId"), OutCard.CardId);
+  Card->TryGetStringField(TEXT("name"), OutCard.Name);
+  Card->TryGetStringField(TEXT("nameRu"), OutCard.NameRu);
+  Card->TryGetStringField(TEXT("cardType"), OutCard.CardType);
+  Card->TryGetStringField(TEXT("bannerName"), OutCard.BannerName);
+  Card->TryGetStringField(TEXT("text"), OutCard.Text);
   Card->TryGetStringField(TEXT("textRu"), OutCard.TextRu);
   bool bVisible = false;
   Card->TryGetBoolField(TEXT("isVisible"), bVisible);
@@ -75,11 +75,15 @@ FS09CardView FS09HudFactory::HiddenCard(const FString& PlaceholderId) {
 }
 
 namespace {
+TSharedPtr<FJsonObject> TryAsJsonObject(const TSharedPtr<FJsonValue>& Value) {
+  const TSharedPtr<FJsonObject>* Obj = nullptr;
+  return (Value.IsValid() && Value->TryGetObject(Obj) && Obj) ? *Obj : nullptr;
+}
+
 const TArray<TSharedPtr<FJsonValue>>* HandEntries(const TSharedPtr<FJsonObject>& Hands,
                                                   const FString& PlayerId) {
   const TSharedPtr<FJsonValue> Hand = Hands->TryGetField(PlayerId);
-  if (!Hand.IsValid()) return nullptr;
-  const TSharedPtr<FJsonObject> HandObject = Hand->AsObject();
+  const TSharedPtr<FJsonObject> HandObject = TryAsJsonObject(Hand);
   if (!HandObject.IsValid()) return nullptr;
   const TArray<TSharedPtr<FJsonValue>>* Cards = nullptr;
   if (!HandObject->TryGetArrayField(TEXT("cards"), Cards) || !Cards) return nullptr;
@@ -96,12 +100,10 @@ const TArray<TSharedPtr<FJsonValue>>* PileEntries(const TSharedPtr<FJsonObject>&
 }
 
 int32 DeckCount(const TSharedPtr<FJsonValue>& Decks, const FString& PlayerId) {
-  if (!Decks.IsValid()) return 0;
-  const TSharedPtr<FJsonObject> DecksObject = Decks->AsObject();
+  const TSharedPtr<FJsonObject> DecksObject = TryAsJsonObject(Decks);
   if (!DecksObject.IsValid()) return 0;
   const TSharedPtr<FJsonValue> Deck = DecksObject->TryGetField(PlayerId);
-  if (!Deck.IsValid()) return 0;
-  const TSharedPtr<FJsonObject> DeckObject = Deck->AsObject();
+  const TSharedPtr<FJsonObject> DeckObject = TryAsJsonObject(Deck);
   if (!DeckObject.IsValid()) return 0;
   // drawPile: hidden placeholders whose LENGTH is the live count. The
   // entries themselves are never inspected (no order, no topCard).
@@ -125,14 +127,9 @@ void FS09HudModel::Build(const FS08Snapshot& Snapshot, const FString& ViewerId,
   ActionsRemaining = -1;
   bValid = false;
 
-  const TSharedPtr<FJsonObject> Hands = Snapshot.HandZones.IsValid()
-                                            ? Snapshot.HandZones->AsObject()
-                                            : nullptr;
-  const TSharedPtr<FJsonObject> Piles = Snapshot.DiscardPiles.IsValid()
-                                            ? Snapshot.DiscardPiles->AsObject()
-                                            : nullptr;
-  if (Snapshot.Metadata.IsValid()) {
-    const TSharedPtr<FJsonObject> Meta = Snapshot.Metadata->AsObject();
+  const TSharedPtr<FJsonObject> Hands = TryAsJsonObject(Snapshot.HandZones);
+  const TSharedPtr<FJsonObject> Piles = TryAsJsonObject(Snapshot.DiscardPiles);
+  if (const TSharedPtr<FJsonObject> Meta = TryAsJsonObject(Snapshot.Metadata)) {
     bool Present = false;
     int32 Actions = 0;
     if (FS08Contracts::ReadIntLike(Meta.ToSharedRef(), TEXT("actionsRemaining"), Actions,
@@ -150,7 +147,7 @@ void FS09HudModel::Build(const FS08Snapshot& Snapshot, const FString& ViewerId,
       const TSharedPtr<FJsonObject>* Player = nullptr;
       if (!Value.IsValid() || !Value->TryGetObject(Player) || !Player->IsValid()) continue;
       FS09PlayerPanel Panel;
-      Panel.PlayerId = (*Player)->GetStringField(TEXT("userId"));
+      (*Player)->TryGetStringField(TEXT("userId"), Panel.PlayerId);
       Panel.bIsViewer = Panel.PlayerId == ViewerId;
       bool bAlive = true;
       (*Player)->TryGetBoolField(TEXT("isAlive"), bAlive);
@@ -182,8 +179,7 @@ void FS09HudModel::Build(const FS08Snapshot& Snapshot, const FString& ViewerId,
           }
         }
         const TSharedPtr<FJsonValue> HandValue = Hands->TryGetField(Panel.PlayerId);
-        const TSharedPtr<FJsonObject> HandObject =
-            HandValue.IsValid() ? HandValue->AsObject() : nullptr;
+        const TSharedPtr<FJsonObject> HandObject = TryAsJsonObject(HandValue);
         if (HandObject.IsValid()) {
           bool Present = false;
           int32 MaxSize = 0;
@@ -226,10 +222,9 @@ void FS09HudModel::Build(const FS08Snapshot& Snapshot, const FString& ViewerId,
   bDraw = false;
   bOutcomeUnknown = false;
   WinnerHeroName.Reset();
-  if (bGameOver && Snapshot.Metadata.IsValid()) {
-    const TSharedPtr<FJsonObject> Meta = Snapshot.Metadata->AsObject();
-    if (Meta.IsValid()) {
-      WinnerPlayerId = Meta->GetStringField(TEXT("winnerId"));
+  if (bGameOver) {
+    if (const TSharedPtr<FJsonObject> Meta = TryAsJsonObject(Snapshot.Metadata)) {
+      Meta->TryGetStringField(TEXT("winnerId"), WinnerPlayerId);
     }
   }
   if (!WinnerPlayerId.IsEmpty()) {
@@ -257,10 +252,12 @@ void FS09HudModel::Build(const FS08Snapshot& Snapshot, const FString& ViewerId,
       for (const TSharedPtr<FJsonValue>& Value : *FighterEntries) {
         const TSharedPtr<FJsonObject>* Fighter = nullptr;
         if (!Value.IsValid() || !Value->TryGetObject(Fighter) || !Fighter->IsValid()) continue;
-        const FString OwnerId = (*Fighter)->GetStringField(TEXT("ownerId"));
-        if (OwnerId != WinnerPlayerId) continue;
-        const FString Type = (*Fighter)->GetStringField(TEXT("type"));
-        const FString Name = (*Fighter)->GetStringField(TEXT("name"));
+        FString OwnerId;
+        if (!(*Fighter)->TryGetStringField(TEXT("ownerId"), OwnerId) || OwnerId != WinnerPlayerId) continue;
+        FString Type;
+        FString Name;
+        (*Fighter)->TryGetStringField(TEXT("type"), Type);
+        (*Fighter)->TryGetStringField(TEXT("name"), Name);
         if (Type == TEXT("HERO") || Type == TEXT("HUGE")) {
           WinnerHeroName = Name; // hero wins over any sidekick
           break;
@@ -331,8 +328,8 @@ namespace {
 /** One owner's pile as card views (empty when absent). */
 TArray<FS09CardView> PileCards(const TSharedPtr<FJsonValue>& Piles, const FString& OwnerId) {
   TArray<FS09CardView> Out;
-  if (!Piles.IsValid() || OwnerId.IsEmpty()) return Out;
-  const TSharedPtr<FJsonObject> Object = Piles->AsObject();
+  if (OwnerId.IsEmpty()) return Out;
+  const TSharedPtr<FJsonObject> Object = TryAsJsonObject(Piles);
   if (!Object.IsValid()) return Out;
   const TArray<TSharedPtr<FJsonValue>>* Entries = PileEntries(Object, OwnerId);
   if (!Entries) return Out;

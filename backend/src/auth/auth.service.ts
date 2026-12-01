@@ -1,6 +1,8 @@
 import {
   Injectable,
+  BadRequestException,
   ConflictException,
+  ForbiddenException,
   UnauthorizedException,
   NotFoundException,
 } from '@nestjs/common';
@@ -10,6 +12,7 @@ import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
 import { PrismaService } from '../database/prisma.service';
 import { RedisService } from '../redis/redis.service';
+import { AuditEventType } from '../games/models/audit.model';
 import { RegisterDto, LoginDto } from './dto';
 
 // Фиктивный хеш для Timing Attack Protection
@@ -78,7 +81,7 @@ export class AuthService {
       await tx.authAuditLog.create({
         data: {
           userId: user.id,
-          action: 'register',
+          action: AuditEventType.USER_REGISTERED,
           success: true,
         },
       });
@@ -137,7 +140,7 @@ export class AuthService {
         await this.prisma.authAuditLog.create({
           data: {
             userId: user.id,
-            action: 'login',
+            action: AuditEventType.LOGIN_FAILED,
             success: false,
             ipAddress,
             userAgent: userAgent?.substring(0, 500),
@@ -146,6 +149,20 @@ export class AuthService {
         });
       }
       throw new UnauthorizedException('Неверный email или пароль');
+    }
+
+    if (user.deletedAt) {
+      await this.prisma.authAuditLog.create({
+        data: {
+          userId: user.id,
+          action: AuditEventType.LOGIN_FAILED,
+          success: false,
+          ipAddress,
+          userAgent: userAgent?.substring(0, 500),
+          errorMessage: 'Account banned',
+        },
+      });
+      throw new ForbiddenException('Аккаунт заблокирован');
     }
 
     // Генерируем токены
@@ -167,7 +184,7 @@ export class AuthService {
     await this.prisma.authAuditLog.create({
       data: {
         userId: user.id,
-        action: 'login',
+        action: AuditEventType.USER_LOGIN,
         success: true,
         ipAddress,
         userAgent: userAgent?.substring(0, 500),
@@ -192,71 +209,101 @@ export class AuthService {
   /**
    * Обновление токенов с ротацией refresh token
    */
-async refreshTokens(refreshToken: string) {
+  async refreshTokens(refreshToken: string) {
     try {
       // 1. Проверяем валидность refresh token
       const payload = await this.jwtService.verifyAsync(refreshToken, {
         secret: this.configService.get<string>('jwt.refreshSecret') || 'default-refresh-secret',
       });
 
-      // 2. Ищем токен в БД (все включая revoked для проверки)
-      const allTokens = await this.prisma.refreshToken.findMany({
+      const now = new Date();
+      // 2. Ищем только неистёкшие токены пользователя (ограничиваем выборку для защиты от O(N) bcrypt DoS)
+      const activeTokens = await this.prisma.refreshToken.findMany({
         where: {
           userId: payload.sub,
+          expiresAt: { gt: now },
         },
         include: { user: true },
         orderBy: { createdAt: 'desc' },
+        take: 25,
       });
 
-      // Проверяем хеш токена
-      let storedToken = null;
-      let tokenMatch = false;
-      
-      for (const token of allTokens) {
+      let storedToken: (typeof activeTokens)[number] | null = null;
+      for (const token of activeTokens) {
         if (await bcrypt.compare(refreshToken, token.token)) {
           storedToken = token;
-          tokenMatch = true;
           break;
         }
       }
 
-      if (!storedToken || !tokenMatch) {
+      if (!storedToken) {
         throw new UnauthorizedException('Invalid refresh token');
+      }
+
+      if (storedToken.user?.deletedAt) {
+        throw new ForbiddenException('Аккаунт заблокирован');
       }
 
       // 3. Проверяем статус токена
       if (storedToken.revokedAt) {
+        // Повторное использование отозванного токена — отзываем всё семейство активных токенов
+        await this.prisma.refreshToken.updateMany({
+          where: { userId: storedToken.user.id, revokedAt: null },
+          data: { revokedAt: now },
+        });
         throw new UnauthorizedException('Refresh token has been revoked');
       }
 
-      if (storedToken.expiresAt < new Date()) {
+      if (storedToken.expiresAt < now) {
         throw new UnauthorizedException('Refresh token expired');
       }
 
-      // 4. Генерируем новые токены
+      // 4. Генерируем новые токены и хеш ДО транзакции (не держим блокировку в БД на bcrypt)
       const tokens = await this.generateTokens(storedToken.user.id, storedToken.user.email);
+      const newTokenHash = await bcrypt.hash(tokens.refreshToken, 10);
+      const newExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
 
-      // 5. Ревокуем старый и создаём новый в транзакции
-      await this.prisma.$transaction(async (tx) => {
-        // Ревокуем старый токен
-        await tx.refreshToken.update({
-          where: { id: storedToken.id },
-          data: { revokedAt: new Date() },
+      // 5. Атомарно отзываем старый (where revokedAt: null) и создаём новый в транзакции.
+      // Важно: при гонке (revoked.count !== 1) НЕ бросаем исключение внутри $transaction,
+      // иначе Postgres откатит отзыв всего семейства токенов; возвращаем sentinel и бросаем после commit.
+      const rotation = await this.prisma.$transaction(async (tx) => {
+        const rotatedAt = new Date();
+        const revoked = await tx.refreshToken.updateMany({
+          where: { id: storedToken.id, revokedAt: null },
+          data: { revokedAt: rotatedAt },
         });
 
-        // Создаём новый токен с тем же значением, что и tokens.refreshToken
-        const newTokenHash = await bcrypt.hash(tokens.refreshToken, 10);
-        const newExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+        if (revoked.count !== 1) {
+          // Параллельная гонка ротации — отзываем все активные токены пользователя и коммитим отзыв
+          await tx.refreshToken.updateMany({
+            where: { userId: storedToken.user.id, revokedAt: null },
+            data: { revokedAt: rotatedAt },
+          });
+          return { raceDetected: true as const };
+        }
 
-        await tx.refreshToken.create({
+        const created = await tx.refreshToken.create({
           data: {
             token: newTokenHash,
             userId: storedToken.user.id,
             expiresAt: newExpiresAt,
-            replacedBy: storedToken.id,
           },
         });
+
+        if (created?.id) {
+          await tx.refreshToken.update({
+            where: { id: storedToken.id },
+            data: { replacedBy: created.id },
+          });
+        }
+
+        return { raceDetected: false as const };
       });
+
+      if (rotation.raceDetected) {
+        await this.redis.invalidateUserCache(storedToken.user.id);
+        throw new UnauthorizedException('Refresh token has been revoked');
+      }
 
       // 6. Инвалидируем кеш пользователя
       await this.redis.invalidateUserCache(storedToken.user.id);
@@ -275,7 +322,7 @@ async refreshTokens(refreshToken: string) {
         },
       };
     } catch (error) {
-      if (error instanceof UnauthorizedException) {
+      if (error instanceof UnauthorizedException || error instanceof ForbiddenException) {
         throw error;
       }
       throw new UnauthorizedException('Невалидный refresh token');
@@ -286,18 +333,23 @@ async refreshTokens(refreshToken: string) {
    * Выход из системы с добавлением токена в blacklist
    */
   async logout(userId: string, accessToken?: string): Promise<void> {
-    // Добавляем access token в Redis blacklist
+    if (!userId || typeof userId !== 'string' || !userId.trim()) {
+      throw new UnauthorizedException('Неавторизованный доступ');
+    }
+
+    // Добавляем access token и его jti в Redis blacklist
     if (accessToken) {
       try {
-        // Декодируем токен без верификации для получения exp
-        const decoded = this.jwtService.decode(accessToken);
+        const decoded = this.jwtService.decode(accessToken) as { exp?: number; jti?: string } | null;
 
         if (decoded && decoded.exp) {
-          // Вычисляем TTL до истечения токена
           const ttl = decoded.exp - Math.floor(Date.now() / 1000);
 
           if (ttl > 0) {
             await this.redis.addToBlacklist(accessToken, ttl);
+            if (decoded.jti) {
+              await this.redis.addToBlacklist(`jti:${decoded.jti}`, ttl);
+            }
           }
         }
       } catch {
@@ -320,7 +372,7 @@ async refreshTokens(refreshToken: string) {
     await this.prisma.authAuditLog.create({
       data: {
         userId,
-        action: 'logout',
+        action: AuditEventType.USER_LOGOUT,
         success: true,
       },
     });
@@ -360,10 +412,18 @@ async refreshTokens(refreshToken: string) {
    * Сброс пароля
    */
   async resetPassword(token: string, newPassword: string): Promise<void> {
+    if (!token || typeof token !== 'string' || !token.trim()) {
+      throw new BadRequestException('Токен сброса пароля обязателен');
+    }
+    if (!newPassword || typeof newPassword !== 'string' || newPassword.length < 8) {
+      throw new BadRequestException('Пароль должен содержать минимум 8 символов');
+    }
+
     const user = await this.prisma.user.findFirst({
       where: {
         passwordResetToken: token,
         passwordResetExpires: { gte: new Date() },
+        deletedAt: null,
       },
     });
 
@@ -396,7 +456,7 @@ async refreshTokens(refreshToken: string) {
       await tx.authAuditLog.create({
         data: {
           userId: user.id,
-          action: 'password_reset',
+          action: AuditEventType.PASSWORD_CHANGED,
           success: true,
         },
       });
@@ -438,7 +498,7 @@ async refreshTokens(refreshToken: string) {
       where: { email },
     });
 
-    if (!user) {
+    if (!user || user.deletedAt) {
       return null;
     }
 
@@ -463,14 +523,17 @@ async refreshTokens(refreshToken: string) {
   /**
    * Генерация access и refresh токенов
    */
-private async generateTokens(userId: string, email: string) {
+  private async generateTokens(userId: string, email: string) {
     const payload = { sub: userId, email };
 
-    // Access Token - 1 час
-    const accessToken = await this.jwtService.signAsync(payload, {
-      secret: this.configService.get<string>('jwt.secret') || 'default-secret-key',
-      expiresIn: (this.configService.get<string>('jwt.expiresIn') || '1h') as any,
-    });
+    // Access Token - 1 час (с jti для точечного отзыва)
+    const accessToken = await this.jwtService.signAsync(
+      { ...payload, jti: crypto.randomUUID() },
+      {
+        secret: this.configService.get<string>('jwt.secret') || 'default-secret-key',
+        expiresIn: (this.configService.get<string>('jwt.expiresIn') || '1h') as any,
+      },
+    );
 
     // Refresh Token - 24 часа
     // Добавляем случайный jti для обеспечения уникальности каждого токена

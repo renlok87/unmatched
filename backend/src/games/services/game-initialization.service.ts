@@ -35,6 +35,7 @@ import {
   CardType,
   EffectTiming,
   FighterType,
+  MAX_GRID_SIZE,
   getCellZones,
   normalizeAttackType,
   normalizeCardEffects,
@@ -50,14 +51,13 @@ import { JEKYLL, openJekyllTurnChoice } from '../../game-engine/engine/jekyll-hy
 import { openWukongTurnChoice, WUKONG_SLUG } from '../../game-engine/engine/wukong';
 import { openGenieTurnChoice } from '../../game-engine/engine/genie';
 import { openHamletTurnChoice } from '../../game-engine/engine/hamlet';
-import type { Board } from '@prisma/client';
+import type { Board, Prisma } from '@prisma/client';
 
 const STARTING_HAND_SIZE = 5;
 const MAX_HAND_SIZE = 7;
 
 /** Sanity-границы сетки: отсекают пиксельные координаты (картинки 400×230 и т.п.) */
 const MIN_GRID_SIZE = 2;
-const MAX_GRID_SIZE = 50;
 
 /** Клетка Board.cells как она лежит в БД (JSON): поля топологии не доверенные */
 interface RawTopologyCell {
@@ -91,18 +91,22 @@ export class GameInitializationService {
    * Создать и сохранить начальное состояние игры.
    * Вызывается из startGame после перевода статуса в IN_PROGRESS.
    */
-  async initializeGameState(gameId: string): Promise<GameState> {
+  async initializeGameState(
+    gameId: string,
+    tx?: Prisma.TransactionClient,
+  ): Promise<GameState> {
+    const db = tx ?? this.prisma;
     // --- Доска: реальная геометрия из БД (Board.cells); без годной доски игра не стартует (НД-2) ---
-    const game = await this.prisma.game.findUnique({
+    const game = await db.game.findUnique({
       where: { id: gameId },
       select: { boardId: true },
     });
     const board = game?.boardId
-      ? await this.prisma.board.findUnique({ where: { id: game.boardId } })
+      ? await db.board.findUnique({ where: { id: game.boardId } })
       : null;
     const boardState = this.buildBoardState(board, game?.boardId);
 
-    const players = await this.prisma.gamePlayer.findMany({
+    const players = await db.gamePlayer.findMany({
       where: { gameId },
       orderBy: { seatOrder: 'asc' },
     });
@@ -138,7 +142,7 @@ export class GameInitializationService {
         throw new BadRequestException(`Игрок ${player.userId} не выбрал героя`);
       }
 
-      const hero = await this.prisma.hero.findUnique({
+      const hero = await db.hero.findUnique({
         where: { id: player.heroId },
         include: { cards: true },
       });
@@ -332,7 +336,7 @@ export class GameInitializationService {
     }
 
     // DET-2: стартовый снимок реплея (GameStateSnapshot) — в той же транзакции
-    await this.gameStateService.saveState(gameId, state, { startSnapshot: true });
+    await this.gameStateService.saveState(gameId, state, { startSnapshot: true, tx });
     this.logger.log(
       `Инициализировано состояние игры ${gameId}: ${fighters.length} бойцов, ` +
         `${statePlayers.length} игроков, первым ходит ${state.currentTurnPlayerId}`,

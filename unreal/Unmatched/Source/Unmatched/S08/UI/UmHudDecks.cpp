@@ -238,6 +238,7 @@ void UUmHudDecks::SetFrame(const FUmDecksFrame& InFrame) {
 void UUmHudDecks::Relayout() {
   if (!Frame.RectSu.bIsValid) return;
   using namespace UmHudDecks;
+  const UUmHudTheme& Theme = UUmHudTheme::Get();
   const bool bS = Frame.bClassS;
   const float ChipH = bS ? ChipHeightSSu : ChipHeightLSu;
   const FVector2D Origin = Frame.RectSu.Min;
@@ -249,7 +250,6 @@ void UUmHudDecks::Relayout() {
   // slice 13 (blind review s12: «the piles hang over the path with no surface»): under the L table look the piles lie
   // on a tray of the hero cards' marble as wide as the control panel, docked right over it (UmHudLayout)
   if (UCanvasPanel* RowW = UmDecksFind<UCanvasPanel>(WidgetTree, TEXT("Row"))) {
-    const UUmHudTheme& Theme = UUmHudTheme::Get();
     const bool bTray = S08ArtLook::HudTable() && !bS && Frame.RectSu.GetSize().Y > ChipH + 1.0f &&
                        Theme.HasTextureSkin(TEXT("hud.table.card"));
     UImage* Tray = UmDecksFind<UImage>(WidgetTree, TEXT("PileTray"));
@@ -308,8 +308,16 @@ void UUmHudDecks::Relayout() {
         }
         if (!Edge) continue;
         const bool bOutline = K == 4;  // the empty place: a recess in the table, no light line (sixth blind review)
-        Edge->SetBrush(bOutline ? FSlateRoundedBoxBrush(FLinearColor(0.0f, 0.0f, 0.0f, 0.40f), 6.0f, FLinearColor(0.83f, 0.67f, 0.36f, 0.45f), 1.0f)
-                                : FSlateRoundedBoxBrush(FLinearColor(0.07f, 0.065f, 0.06f, 1.0f), 6.0f, FLinearColor(0.55f, 0.45f, 0.30f, 0.9f), 1.0f));
+        FLinearColor RecessFill = Theme.Color(TEXT("panel.veil"));
+        RecessFill.A = 0.40f;
+        FLinearColor RecessEdge = Theme.Color(TEXT("team.p1"));
+        RecessEdge.A = 0.45f;
+        FLinearColor StackFill = Theme.Color(TEXT("panel.bg.inset"));
+        StackFill.A = 1.0f;
+        FLinearColor StackEdge = Theme.Color(TEXT("accent.warm"));
+        StackEdge.A = 0.90f;
+        Edge->SetBrush(bOutline ? FSlateRoundedBoxBrush(RecessFill, 6.0f, RecessEdge, 1.0f)
+                                : FSlateRoundedBoxBrush(StackFill, 6.0f, StackEdge, 1.0f));
         const FVector2D Off = bOutline ? FVector2D::ZeroVector : FVector2D(2.5 * K, 2.5 * K);
         UmDecksPlace(Edge, CardPos + Off, CardSize, bOutline ? 2 : 3 - K);
         Edge->SetVisibility(ESlateVisibility::Collapsed);  // ApplyContent shows what the counts call for
@@ -322,7 +330,7 @@ void UUmHudDecks::Relayout() {
       UmDecksPlace(MiniBox, CardPos, CardSize, bPile ? 3 : 1);
     }
     US08AnimatedIconWidget* IconW = I == 0 ? DeckIcon.Get() : DiscardIcon.Get();
-    if (IconW && IconW->SetIcon(TEXT("resource-card"), IconSuNow, FMath::RoundToInt(IconSuNow))) {
+    if (IconW && IconW->SetIcon(TEXT("resource-card"), IconSuNow, S08IconMotion::ExportSizePx(IconSuNow, Frame.PxPerSu))) {
       IconW->SetDisplaySizeSu(IconSuNow);
       IconW->ShowAtRest();
       // centred on the mini card's place (it stands in for the top card of an empty pile)
@@ -359,10 +367,12 @@ void UUmHudDecks::ApplyContent() {
     const FLinearColor Faint(Navy.R, Navy.G, Navy.B, 0.5f);
     if (DeckCount) DeckCount->SetColorAndOpacity(FSlateColor(Model.bDeckStale ? Faint : Navy));
     if (DiscardCount) DiscardCount->SetColorAndOpacity(FSlateColor(Model.bDiscardStale ? Faint : Navy));
+    FLinearColor Shadow = UUmHudTheme::Get().Color(TEXT("panel.veil"));
+    Shadow.A = 0.90f;
     for (UTextBlock* T : {DeckCount.Get(), DiscardCount.Get()}) {  // slice 10: the count lies on the table, no plate
       if (!T) continue;
       T->SetShadowOffset(FVector2D(1.0, 1.5));
-      T->SetShadowColorAndOpacity(FLinearColor(0.0f, 0.0f, 0.0f, 0.9f));
+      T->SetShadowColorAndOpacity(Shadow);
     }
   }
   if (DiscardCount) DiscardCount->SetText(UmHudDecks::DiscardLabel(Model, bS));

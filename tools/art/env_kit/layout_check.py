@@ -113,10 +113,12 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools/art/map_surface"))
+from _common import repo_root  # noqa: E402
 import k1_mock  # noqa: E402  (HFOV 35 / pitch -55 / yaw -90 pinhole, s08_fit_distance)
 
-MAIN = Path("C:/Users/ren/WebstormProjects/unmached/unmached")  # main checkout (out-of-git inputs)
+MAIN = repo_root(Path(__file__))  # main checkout (out-of-git inputs)
 SCHEMA = "unmatched.env-layout/1"
 MAPS = {"marmoreal": {"boardId": "c121b47f8d6eb28daccb76d05", "kit": "Marmoreal"},
         "sarpedon": {"boardId": "c7fa64a26c29a0835f2383e63", "kit": "Sarpedon"}}
@@ -1651,9 +1653,70 @@ def selftest() -> int:
         ok = ("leaves the K1 frame" in text) == want and 0.0 <= info["h"]["inFrame"] <= 1.0
         fails += not ok
         print(f"   {'ok  ' if ok else 'FAIL'} {name}: {text or 'in frame'} (share {info['h']['inFrame']:.0%})")
-    total = len(cases) + len(g_cases) + len(w_cases) + len(f_cases)
+    # AUD-P0-28: T2 tray + prop bounds enforcement across all base maps (including soho)
+    t_cases = [
+        ("t2-tray-ok", {"map": "soho", "tray": dict(TRAY_T2),
+                        "props": [{"id": "p1", "loc": [500, 410, -3]}]}, False),
+        ("t2-tray-oversized", {"map": "soho", "tray": {"halfX": 880, "halfY": 560, "offsetY": -45},
+                               "props": [{"id": "p1", "loc": [500, 410, -3]}]}, True),
+        ("t2-prop-overhang-south", {"map": "soho", "tray": dict(TRAY_T2),
+                                    "props": [{"id": "wharf-pilings-w", "loc": [-200, 492, -3]}]}, True),
+    ]
+    for name, lay, want_err in t_cases:
+        terr = check_tray_bounds(lay)
+        ok = bool(terr) == want_err
+        fails += not ok
+        print(f"   {'ok  ' if ok else 'FAIL'} {name}: {' | '.join(terr) or 'ok'}")
+    total = len(cases) + len(g_cases) + len(w_cases) + len(f_cases) + len(t_cases)
     print(f"   -> selftest {'FAIL' if fails else 'OK'} ({total - fails}/{total})")
     return 1 if fails else 0
+
+
+def check_tray_bounds(layout: dict) -> list[str]:
+    """AUD-P0-28: Verify tray matches shared TRAY_T2 and every prop loc stays within T2 bounds."""
+    errs: list[str] = []
+    tray = layout.get("tray")
+    if not isinstance(tray, dict):
+        return ["missing 'tray' object"]
+    for k, want in TRAY_T2.items():
+        val = tray.get(k)
+        if not isinstance(val, (int, float)) or isinstance(val, bool) or not math.isfinite(val):
+            errs.append(f"tray.{k} missing or not a finite number")
+        elif abs(float(val) - want) > 0.5:
+            errs.append(f"tray.{k}={val} != TRAY_T2.{k}={want} (mismatch {abs(float(val) - want):.1f} uu)")
+    min_x, max_x = -TRAY_T2["halfX"], TRAY_T2["halfX"]
+    min_y = TRAY_T2["offsetY"] - TRAY_T2["halfY"]
+    max_y = TRAY_T2["offsetY"] + TRAY_T2["halfY"]
+    for i, prop in enumerate(layout.get("props") or []):
+        if not isinstance(prop, dict):
+            continue
+        pid = prop.get("id", f"#{i}")
+        loc = prop.get("loc")
+        if not (isinstance(loc, list) and len(loc) >= 2 and all(isinstance(v, (int, float)) for v in loc[:2])):
+            errs.append(f"prop {pid}: missing numeric loc [x, y, z]")
+            continue
+        x, y = float(loc[0]), float(loc[1])
+        if x < min_x or x > max_x or y < min_y or y > max_y:
+            errs.append(
+                f"prop {pid}: loc ({x:.1f}, {y:.1f}) outside T2 tray X[{min_x:.0f}, {max_x:.0f}] Y[{min_y:.0f}, {max_y:.0f}]"
+            )
+    return errs
+
+
+def check_all_trays(layouts_dir: Path) -> dict[str, list[str]]:
+    """Run check_tray_bounds on every base <map>.layout.json in layouts_dir (excluding overlay files)."""
+    out: dict[str, list[str]] = {}
+    for path in sorted(Path(layouts_dir).glob("*.layout.json")):
+        # Overlays are <map>.<variant>.layout.json (3+ dots); base layouts are <map>.layout.json (2 dots).
+        if len(path.name.split(".")) != 3:
+            continue
+        try:
+            lay = json.loads(path.read_text(encoding="utf-8-sig"))
+        except Exception as exc:
+            out[path.name] = [f"invalid JSON: {exc}"]
+            continue
+        out[path.name] = check_tray_bounds(lay)
+    return out
 
 
 # ------------------------------------------------------------------ main
@@ -1671,7 +1734,17 @@ def main(argv=None) -> int:
     ap.add_argument("--json", default=None, help="write the machine-readable report here")
     ap.add_argument("--selftest", action="store_true", help="run the synthetic negative cases and exit")
     ap.add_argument("--scene", action="store_true", help="also check the P8 scene overlay (rule 12)")
+    ap.add_argument("--check-tray-all", action="store_true",
+                    help="check T2 tray extents and prop bounds on all base EnvLayouts/*.layout.json (AUD-P0-28)")
     a = ap.parse_args(argv)
+    if a.check_tray_all:
+        res = check_all_trays(Path(a.layouts))
+        bad = {k: v for k, v in res.items() if v}
+        if a.json:
+            Path(a.json).write_text(json.dumps({"ok": not bad, "layouts": res}, indent=2, ensure_ascii=False), encoding="utf-8")
+        for fname, errs in res.items():
+            print(f"{'FAIL' if errs else 'OK  '} {fname}" + (f": {'; '.join(errs)}" if errs else ""))
+        return 1 if bad else 0
     kit_msgs = kit_crosscheck(Path(a.build_reports) if a.build_reports else None)
     if a.selftest:
         return selftest()

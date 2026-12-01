@@ -231,13 +231,25 @@ export function buildAudio(
     }
     if (registryError) h.warnings.push(`${AUDIO_SOURCES.registry}: ${registryError} — раздел «Звук» пуст`);
   }
-  // Each asset counts once, for the most specific pattern (SW_VO_ARTHUR_HURT_* vs SW_VO_ARTHUR_HURT_BIG_*).
+  // Each asset counts for the most specific pattern(s) (SW_VO_ARTHUR_HURT_BIG_* beats SW_VO_ARTHUR_HURT_*);
+  // alias units sharing the same max specificity (e.g. CMB-LUNGE-BLUNT aliasing SW_CMB_LUNGE_CLAW_*) all match.
   const unregistered: string[] = [];
   for (const f of ueFiles) {
-    let best: (typeof patterns)[number] | undefined;
-    for (const p of patterns) if (p.re.test(f) && (!best || p.specificity > best.specificity)) best = p;
-    if (best) best.unit.ueAssets = (best.unit.ueAssets ?? 0) + 1;
-    else if (soundWaves.includes(f)) unregistered.push(f);
+    let bestSpec = -1;
+    const winners: (typeof patterns)[number][] = [];
+    for (const p of patterns) {
+      if (!p.re.test(f)) continue;
+      if (p.specificity > bestSpec) {
+        bestSpec = p.specificity;
+        winners.length = 0;
+        winners.push(p);
+      } else if (p.specificity === bestSpec) {
+        winners.push(p);
+      }
+    }
+    if (winners.length > 0) {
+      for (const w of winners) w.unit.ueAssets = (w.unit.ueAssets ?? 0) + 1;
+    } else if (soundWaves.includes(f)) unregistered.push(f);
   }
   const statusCounts = new Map<string, number>();
   const categoryCounts = new Map<string, number>();

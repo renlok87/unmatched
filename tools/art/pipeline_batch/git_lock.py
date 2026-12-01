@@ -20,6 +20,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _batch as b  # noqa: E402
 
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import ProcessListUnavailable, list_processes  # noqa: E402
+
 
 def git_dir(repo: Path) -> Path:
     g = Path(repo) / ".git"
@@ -35,24 +40,32 @@ def git_dir(repo: Path) -> Path:
 
 
 def git_processes() -> list[dict]:
-    """Запущенные процессы git (только чтение списка; ничего не гасится)."""
-    try:
-        import psutil
-    except ImportError:
-        return []
-    out = []
-    for p in psutil.process_iter(["pid", "name", "cmdline"]):
-        name = (p.info.get("name") or "").lower()
-        if name in ("git.exe", "git"):
-            out.append({"pid": p.info["pid"], "cmdline": " ".join(p.info.get("cmdline") or [])[:200]})
-    return out
+    """Запущенные процессы git (только чтение списка; fail-closed при недоступности перечисления)."""
+    rows = list_processes({"git.exe", "git"})
+    return [{"pid": r["pid"], "cmdline": (r.get("cmdline") or "")[:200]} for r in rows]
 
 
 def inspect(repo: Path, stale_sec: float, procs=None) -> dict:
     lock = git_dir(repo) / "index.lock"
-    procs = git_processes() if procs is None else procs
     if not lock.exists():
-        return {"lock": lock.as_posix(), "exists": False, "verdict": "none", "git_processes": procs}
+        try:
+            got = git_processes() if procs is None else procs
+        except ProcessListUnavailable:
+            got = []
+        return {"lock": lock.as_posix(), "exists": False, "verdict": "none", "git_processes": got}
+    if procs is None:
+        try:
+            procs = git_processes()
+        except ProcessListUnavailable as exc:
+            age = time.time() - lock.stat().st_mtime
+            return {
+                "lock": lock.as_posix(),
+                "exists": True,
+                "age_s": round(age, 1),
+                "git_processes": [],
+                "verdict": "unknown",
+                "error": str(exc),
+            }
     age = time.time() - lock.stat().st_mtime
     verdict = "stale" if age >= stale_sec and not procs else "live"
     return {"lock": lock.as_posix(), "exists": True, "age_s": round(age, 1), "git_processes": procs, "verdict": verdict}

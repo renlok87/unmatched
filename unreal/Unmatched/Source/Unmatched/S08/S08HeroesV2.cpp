@@ -504,14 +504,16 @@ double BenchClipPoseSeconds(const FBenchClipPoseSpec& Spec, double ClipSeconds) 
 
 int32 HarpyNumber(const FS08BoardFighter& Fighter) {
   int32 Number = 1;
-  for (int32 I = Fighter.Label.Len() - 1; I >= 0; --I) {
-    if (FChar::IsDigit(Fighter.Label[I])) {
-      Number = FChar::ConvertCharDigitToInt(Fighter.Label[I]);
-      break;
-    }
+  int32 End = Fighter.Label.Len() - 1;
+  while (End >= 0 && !FChar::IsDigit(Fighter.Label[End])) --End;
+  if (End >= 0) {
+    int32 Start = End;
+    while (Start > 0 && FChar::IsDigit(Fighter.Label[Start - 1])) --Start;
+    Number = FCString::Atoi(*Fighter.Label.Mid(Start, End - Start + 1));
   }
-  const bool bOutlaw = Fighter.Label.StartsWith(TEXT("Outlaws "), ESearchCase::IgnoreCase);
-  return FMath::Clamp(Number, 1, bOutlaw ? 4 : 3);
+  const bool bHarpy = Fighter.Label.StartsWith(TEXT("Harpies"), ESearchCase::IgnoreCase) ||
+                      Fighter.Label.StartsWith(TEXT("Harpy"), ESearchCase::IgnoreCase);
+  return bHarpy ? FMath::Clamp(Number, 1, 3) : FMath::Max(1, Number);
 }
 
 FString BaseDigitMaterialPath() { return TEXT("/Game/UM/Materials/v2/M_UM_BaseDigit"); }

@@ -199,6 +199,12 @@ bool AS08FlowGameMode::OpenUmPause(const TCHAR* Why) {
   if (!UmPauseRt.IsValid() || !UmPauseRt->Pause.IsValid()) return false;
   FUmPauseRuntime& R = *UmPauseRt;
   if (R.bOpen) return true;
+  // AUD-P0-26 (Contract 2.3): never open PAUSE over Reconnect / GameOver / Aborted
+  const bool bEndBlocking = UmEndOwnsInput() || Hud.bGameOver || IsResultScreenShown() || (Flow.IsValid() && Flow->IsRoomAborted());
+  if (bEndBlocking) {
+    FS08Trace::Write(FString::Printf(TEXT("PAUSE refused why=%s reason=end-modal"), Why));
+    return false;
+  }
   // the context follows the route: no PAUSE over BOOT / LOGIN / the loading
   if (R.Route == TEXT("lobby")) {
     R.Context = EUmPauseContext::Lobby;
@@ -306,11 +312,13 @@ void AS08FlowGameMode::TickUmPause(const FString& Route) {
   UUmScreenPause* P = R.Pause.Get();
   APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
   const bool bEsc = !bNested && PC && PC->WasInputKeyJustPressed(EKeys::Escape) && ViewportHasFocus();
-  // a route the modal cannot stay on (the match ended, the room started loading): it goes
-  if (!bNested && R.bOpen && ((R.Context == EUmPauseContext::Game && (Route != FString() || !Flow.IsValid() || Flow->GetStage() != ES08Stage::Started)) ||
+  // AUD-P0-26 (Contract 2.3): a route or higher-priority modal (Reconnect / GameOver / Aborted) forces PAUSE closed
+  const bool bEndActive = UmEndOwnsInput() || Hud.bGameOver || IsResultScreenShown() || (Flow.IsValid() && Flow->IsRoomAborted());
+  if (!bNested && R.bOpen && (bEndActive ||
+                  (R.Context == EUmPauseContext::Game && (Route != FString() || !Flow.IsValid() || Flow->GetStage() != ES08Stage::Started)) ||
                   (R.Context == EUmPauseContext::Lobby && Route != TEXT("lobby")) ||
                   (R.Context == EUmPauseContext::Room && Route != TEXT("room")))) {
-    CloseUmPause(TEXT("route"));
+    CloseUmPause(bEndActive ? TEXT("end-modal") : TEXT("route"));
   }
   // ---- Esc: the leave dialog first, then «Продолжить»; on LOBBY / ROOM with no other modal it opens PAUSE (04 §1)
   if (bEsc && P && GFrameCounter != R.OpenFrame) {
@@ -322,7 +330,7 @@ void AS08FlowGameMode::TickUmPause(const FString& Route) {
       } else {
         P->HandleEscape();
       }
-    } else if (Route == TEXT("lobby") || Route == TEXT("room")) {
+    } else if (!bEndActive && (Route == TEXT("lobby") || Route == TEXT("room"))) {
       bool bOther = false;
       for (UUmScreenBase* S : UmScreens::LiveScreens()) bOther |= S && S->IsModal() && S->IsShown() && S != P;
       if (!bOther && OpenUmPause(TEXT("esc"))) R.EscFrame = GFrameCounter;

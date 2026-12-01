@@ -29,11 +29,6 @@ inline FS08MedusaCandidate S08SelectMedusaCandidate() {
             TEXT("/Game/ArtPreview/Medusa/Meshes/SK_Medusa_FaceNeck_v2Candidate"),
             RequestedLabel};
   }
-  if (Requested == TEXT("head-tilt-v3")) {
-    return {TEXT("head-tilt-v3"),
-            TEXT("/Game/ArtPreview/Medusa/Meshes/SK_Medusa_HeadTilt_v3Candidate"),
-            RequestedLabel};
-  }
   FS08MedusaCandidate Unknown;
   Unknown.Requested = RequestedLabel;
   return Unknown;

@@ -40,6 +40,15 @@ function Get-ProcessDescendants {
   return $out.ToArray()
 }
 
+function Format-WindowsArgument {
+  param([string]$Arg)
+  if ($null -eq $Arg -or $Arg -eq '') { return '""' }
+  if ($Arg -notmatch '[\s"]') { return $Arg }
+  $escaped = [regex]::Replace($Arg, '(\\*)"', '$1$1\"')
+  $escaped = [regex]::Replace($escaped, '(\\+)$', '$1$1')
+  return '"' + $escaped + '"'
+}
+
 function Invoke-HiddenProcessWait {
   param(
     [Parameter(Mandatory = $true)][string]$FilePath,
@@ -51,7 +60,10 @@ function Invoke-HiddenProcessWait {
   $sw = [System.Diagnostics.Stopwatch]::StartNew()
   $startArgs = @{ FilePath = $FilePath; WindowStyle = 'Hidden'; PassThru = $true
                   RedirectStandardOutput = $StdOut; RedirectStandardError = $StdErr }
-  if ($ArgumentList.Count -gt 0) { $startArgs.ArgumentList = $ArgumentList }
+  if ($ArgumentList.Count -gt 0) {
+    # PowerShell 5.1 joins string[] with spaces without quoting spaced args; quote each arg safely.
+    $startArgs.ArgumentList = ($ArgumentList | ForEach-Object { Format-WindowsArgument $_ }) -join ' '
+  }
   $p = Start-Process @startArgs
   # PowerShell 5.1: without a cached handle the ExitCode of a process started without -Wait reads back empty.
   $null = $p.Handle

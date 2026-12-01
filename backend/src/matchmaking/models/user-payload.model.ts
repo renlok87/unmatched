@@ -5,7 +5,8 @@
  */
 
 export interface UserPayload {
-  userId: string;
+  id?: string;
+  userId?: string;
   email: string;
   username: string;
 }

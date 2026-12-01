@@ -112,6 +112,7 @@ class UNMATCHED_API UUmScreenBase : public UUserWidget {
  protected:
   virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
   virtual FReply NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
+  virtual FReply NativeOnMouseWheel(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
   /** A click on the veil (outside the frame): the input outside is closed; a modal may answer it (the dialog: Cancel). */
   virtual void OnVeilClick() {}
   /** Builds the content into Body (once, after the tree exists). */
@@ -123,6 +124,7 @@ class UNMATCHED_API UUmScreenBase : public UUserWidget {
   UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Um Screen") FString UiId;
   UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Um Screen") FName ScreenState = FName(TEXT("shown"));
   bool bCodeDefaultTree = false;
+  bool bHasCanvas = false;
   FVector2D CanvasSu = FVector2D(1920.0, 1080.0);
   bool bClassS = false;
   float PxPerSu = 1.0f;

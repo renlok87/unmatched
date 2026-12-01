@@ -15,6 +15,11 @@ export class StatsAggregatorService {
     private readonly audit: AuditService,
   ) {}
 
+  /**
+   * Синхронизирует лидерборд с уже обновлённой статистикой UserStats.
+   * Единый источник истины для пересчёта ELO и winRate (0..100) —
+   * GameStateService.applyFinishStats внутри транзакции финиша матча.
+   */
   async updateEloRatings(gameId: string, winnerId: string, loserId: string): Promise<void> {
     try {
       const [winnerStats, loserStats] = await Promise.all([
@@ -22,70 +27,30 @@ export class StatsAggregatorService {
         this.getUserStats(loserId),
       ]);
 
-      const winnerElo = winnerStats?.currentElo || 1200;
-      const loserElo = loserStats?.currentElo || 1200;
-
-      const newWinnerElo = this.calculateNewElo(winnerElo, loserElo, true);
-      const newLoserElo = this.calculateNewElo(loserElo, winnerElo, false);
-
-      await this.prisma.$transaction([
-        this.prisma.userStats.upsert({
-          where: { userId: winnerId },
-          update: {
-            currentElo: newWinnerElo,
-            gamesWon: { increment: 1 },
-            gamesPlayed: { increment: 1 },
-            peakElo: Math.max(winnerStats?.peakElo || 1200, newWinnerElo),
-            winRate: {
-              set: ((winnerStats?.gamesWon || 0) + 1) / ((winnerStats?.gamesPlayed || 0) + 1),
-            },
-            lastPlayedAt: new Date(),
-          },
-          create: {
-            userId: winnerId,
-            currentElo: newWinnerElo,
-            peakElo: newWinnerElo,
-            gamesWon: 1,
-            gamesPlayed: 1,
-            winRate: 1,
-            lastPlayedAt: new Date(),
-          },
-        }),
-        this.prisma.userStats.upsert({
-          where: { userId: loserId },
-          update: {
-            currentElo: newLoserElo,
-            gamesLost: { increment: 1 },
-            gamesPlayed: { increment: 1 },
-            lastPlayedAt: new Date(),
-          },
-          create: {
-            userId: loserId,
-            currentElo: newLoserElo,
-            peakElo: newLoserElo,
-            gamesLost: 1,
-            gamesPlayed: 1,
-            lastPlayedAt: new Date(),
-          },
-        }),
-      ]);
-
       await Promise.all([
-        this.leaderboard.updatePlayerStats({
-          userId: winnerId,
-          currentElo: newWinnerElo,
-        }),
-        this.leaderboard.updatePlayerStats({
-          userId: loserId,
-          currentElo: newLoserElo,
-        }),
+        winnerStats
+          ? this.leaderboard.updatePlayerStats({
+              userId: winnerId,
+              currentElo: winnerStats.currentElo,
+              gamesWon: winnerStats.gamesWon,
+              gamesPlayed: winnerStats.gamesPlayed,
+            })
+          : Promise.resolve(),
+        loserStats
+          ? this.leaderboard.updatePlayerStats({
+              userId: loserId,
+              currentElo: loserStats.currentElo,
+              gamesWon: loserStats.gamesWon,
+              gamesPlayed: loserStats.gamesPlayed,
+            })
+          : Promise.resolve(),
       ]);
 
       this.logger.log(
-        `Updated ELO for game ${gameId}: ${winnerId} (${winnerElo} -> ${newWinnerElo}), ${loserId} (${loserElo} -> ${newLoserElo})`,
+        `Synced leaderboard stats for game ${gameId}: winner=${winnerId}, loser=${loserId}`,
       );
     } catch (error) {
-      this.logger.error(`Failed to update ELO ratings: ${error.message}`);
+      this.logger.error(`Failed to sync leaderboard ELO ratings: ${error.message}`);
       throw error;
     }
   }

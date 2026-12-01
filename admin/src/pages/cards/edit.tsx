@@ -1,49 +1,70 @@
 import React from 'react';
-import { IResourceComponentsProps, useShow, useUpdate, useGo } from '@refinedev/core';
+import { type IResourceComponentsProps, useOne, useUpdate, useGo } from '@refinedev/core';
 import { useParams } from 'react-router-dom';
-import { Form, Input, InputNumber, Select, Divider, message, Typography, Space, Button } from 'antd';
+import { Alert, Form, Input, InputNumber, Select, Divider, message, Typography, Space, Button, Spin } from 'antd';
 import { JsonEditor } from '../../components/common/JsonEditor';
-import { client, gql } from '../../providers/dataProvider';
+import { dataProvider, type AdminCardListItem, type AdminHeroListItem } from '../../providers/dataProvider';
+import { formatErrorMessage } from '../../providers/graphqlConfig';
 
 const { Option } = Select;
 const { TextArea } = Input;
 
-const CARD_TYPES = ['ATTACK', 'DEFENSE', 'VERSATILE', 'SCHEME', 'MANEUVER'];
+// Contract 2.2: canonical backend CardType enum (no invalid 'MANEUVER')
+const CARD_TYPES = ['ATTACK', 'DEFENSE', 'VERSATILE', 'SCHEME', 'UNIVERSAL'] as const;
 
-const GET_HEROES_OPTIONS = gql`
-  query GetHeroesOptions($page: Int!, $limit: Int!, $sortBy: String, $sortOrder: String) {
-    heroList(page: $page, limit: $limit, sortBy: $sortBy, sortOrder: $sortOrder) {
-      items {
-        id
-        name
-      }
-    }
-  }
-`;
+interface CardDetail extends AdminCardListItem {
+  effects?: string | Record<string, unknown> | unknown[] | null;
+  text?: string | null;
+  textEn?: string | null;
+  textRu?: string | null;
+  effectAfter?: string | null;
+  effectDuring?: string | null;
+  effectBoost?: string | null;
+  effectImmediately?: string | null;
+  effectOngoing?: string | null;
+}
+
+interface CardEditFormValues {
+  name: string;
+  nameEn: string;
+  nameRu: string;
+  heroId: string;
+  cardType: string;
+  subType?: string | null;
+  bannerName?: string | null;
+  attackValue?: number | null;
+  defenseValue?: number | null;
+  boostValue?: number | null;
+  count: number;
+  imageUrl?: string | null;
+  imageUrlRu?: string | null;
+  effectImmediately?: string | null;
+  effectDuring?: string | null;
+  effectAfter?: string | null;
+  effectOngoing?: string | null;
+  effectBoost?: string | null;
+  text?: string | null;
+  textEn?: string | null;
+  textRu?: string | null;
+}
 
 export const CardEdit: React.FC<IResourceComponentsProps> = () => {
-  const [form] = Form.useForm();
+  const [form] = Form.useForm<CardEditFormValues>();
   const go = useGo();
-  const { id } = useParams();
-  const { result: cardData } = useShow();
+  const { id } = useParams<{ id: string }>();
+  const {
+    result: cardData,
+    query: { isLoading: cardLoading, isError: cardIsError, error: cardError },
+  } = useOne<CardDetail>({
+    resource: 'cards',
+    id: id ?? '',
+    queryOptions: { enabled: Boolean(id) },
+  });
   const { mutate } = useUpdate();
   const [isMutating, setIsMutating] = React.useState(false);
 
-  const [cardType, setCardType] = React.useState<string>(cardData?.cardType || 'ATTACK');
-  const [effectsValue, setEffectsValue] = React.useState(() => {
-    if (!cardData?.effects) return '[]';
-    // Если effects уже строка (JSON), парсим и форматируем
-    if (typeof cardData.effects === 'string') {
-      try {
-        const parsed = JSON.parse(cardData.effects);
-        return JSON.stringify(parsed, null, 2);
-      } catch {
-        return cardData.effects; // Если не парсится, возвращаем как есть
-      }
-    }
-    // Если это уже объект, сериализуем
-    return JSON.stringify(cardData.effects, null, 2);
-  });
+  const [cardType, setCardType] = React.useState<string>('ATTACK');
+  const [effectsValue, setEffectsValue] = React.useState('[]');
   const [heroOptions, setHeroOptions] = React.useState<{ value: string; label: string }[]>([]);
   const [heroesLoading, setHeroesLoading] = React.useState(false);
 
@@ -52,31 +73,32 @@ export const CardEdit: React.FC<IResourceComponentsProps> = () => {
     const fetchHeroes = async () => {
       setHeroesLoading(true);
       try {
-        const result = await client
-          .query(GET_HEROES_OPTIONS, { page: 1, limit: 100, sortBy: 'name', sortOrder: 'asc' })
-          .toPromise();
-
-        if (result.error) {
-          throw result.error;
-        }
+        const res = await dataProvider.getList<AdminHeroListItem>({
+          resource: 'heroes',
+          pagination: { currentPage: 1, pageSize: 200 },
+          sorters: [{ field: 'name', order: 'asc' }],
+        });
 
         if (!cancelled) {
           setHeroOptions(
-            (result.data?.heroList?.items || []).map((hero: { id: string; name: string }) => ({
+            res.data.map((hero) => ({
               value: hero.id,
               label: hero.name,
-            }))
+            })),
           );
         }
       } catch (error) {
         console.error('[CardEdit] Error fetching heroes:', error);
+        if (!cancelled) {
+          message.error(`Failed to load heroes: ${formatErrorMessage(error)}`);
+        }
       } finally {
         if (!cancelled) {
           setHeroesLoading(false);
         }
       }
     };
-    fetchHeroes();
+    void fetchHeroes();
     return () => {
       cancelled = true;
     };
@@ -86,11 +108,10 @@ export const CardEdit: React.FC<IResourceComponentsProps> = () => {
     if (cardData) {
       form.setFieldsValue(cardData);
       setCardType(cardData.cardType || 'ATTACK');
-      // Обрабатываем effects - может быть строкой или объектом
       if (cardData.effects) {
         if (typeof cardData.effects === 'string') {
           try {
-            const parsed = JSON.parse(cardData.effects);
+            const parsed: unknown = JSON.parse(cardData.effects);
             setEffectsValue(JSON.stringify(parsed, null, 2));
           } catch {
             setEffectsValue(cardData.effects);
@@ -112,16 +133,17 @@ export const CardEdit: React.FC<IResourceComponentsProps> = () => {
     setEffectsValue(value || '[]');
   };
 
-  const onFinish = (values: any) => {
+  const supportsAttack = cardType === 'ATTACK' || cardType === 'VERSATILE' || cardType === 'UNIVERSAL';
+  const supportsDefense = cardType === 'DEFENSE' || cardType === 'VERSATILE' || cardType === 'UNIVERSAL';
+
+  const onFinish = (values: CardEditFormValues) => {
     if (!id) {
       message.error('Card ID is missing');
       return;
     }
 
     try {
-      // Парсим effects для валидации JSON
-      const effectsParsed = JSON.parse(effectsValue);
-      // Отправляем как строку JSON (как ожидает сервис)
+      const effectsParsed: unknown = JSON.parse(effectsValue);
       const effectsString = JSON.stringify(effectsParsed);
 
       setIsMutating(true);
@@ -131,6 +153,9 @@ export const CardEdit: React.FC<IResourceComponentsProps> = () => {
           id,
           values: {
             ...values,
+            // Explicitly clear unmounted combat values when switching cardType (e.g. VERSATILE -> SCHEME; AUD-P1-13)
+            attackValue: supportsAttack ? values.attackValue ?? null : null,
+            defenseValue: supportsDefense ? values.defenseValue ?? null : null,
             effects: effectsString,
           },
         },
@@ -139,16 +164,35 @@ export const CardEdit: React.FC<IResourceComponentsProps> = () => {
             message.success('Card updated successfully');
             setIsMutating(false);
           },
-          onError: (error: any) => {
+          onError: (error) => {
             setIsMutating(false);
-            message.error(`Error: ${error.message}`);
+            message.error(`Error: ${formatErrorMessage(error)}`);
           },
-        }
+        },
       );
-    } catch (error) {
+    } catch {
       message.error('Invalid JSON in effects field');
     }
   };
+
+  if (cardLoading && !cardData) {
+    return <Spin size="large" style={{ display: 'block', margin: '100px auto' }} />;
+  }
+
+  if (cardIsError && !cardData) {
+    return (
+      <div style={{ padding: 24 }}>
+        <Alert
+          type="error"
+          showIcon
+          message="Failed to load card"
+          description={formatErrorMessage(cardError)}
+          style={{ marginBottom: 16 }}
+        />
+        <Button onClick={() => go({ to: { resource: 'cards', action: 'list' } })}>Back to List</Button>
+      </div>
+    );
+  }
 
   return (
     <div style={{ padding: 24 }}>
@@ -216,21 +260,21 @@ export const CardEdit: React.FC<IResourceComponentsProps> = () => {
           <Input placeholder="Enter banner name (e.g., Daredevil, Any, Actor)" />
         </Form.Item>
 
-        {(cardType === 'ATTACK' || cardType === 'VERSATILE') && (
+        {supportsAttack && (
           <Form.Item
             label="Attack Value"
             name="attackValue"
-            rules={[{ required: true, message: 'Please input attack value!' }]}
+            rules={[{ required: cardType !== 'UNIVERSAL', message: 'Please input attack value!' }]}
           >
             <InputNumber min={0} max={20} style={{ width: '100%' }} placeholder="Enter attack value" />
           </Form.Item>
         )}
 
-        {(cardType === 'DEFENSE' || cardType === 'VERSATILE') && (
+        {supportsDefense && (
           <Form.Item
             label="Defense Value"
             name="defenseValue"
-            rules={[{ required: true, message: 'Please input defense value!' }]}
+            rules={[{ required: cardType !== 'UNIVERSAL', message: 'Please input defense value!' }]}
           >
             <InputNumber min={0} max={20} style={{ width: '100%' }} placeholder="Enter defense value" />
           </Form.Item>

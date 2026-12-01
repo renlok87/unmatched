@@ -104,10 +104,11 @@ void UUmWorldDamage::Clear() {
 double UUmWorldDamage::Now() const { return Clock ? Clock() : FPlatformTime::Seconds(); }
 
 void UUmWorldDamage::EnsureHealBrush() {
-  if (bHealBrush) return;
-  bHealBrush = true;
   // IC-49: the export for 24 su at this DPI x UI scale (18 at 720p, 36 at 150 %); the 1024 master is never scaled
   const int32 Px = S08IconMotion::ExportSizePx(UmWorldDamage::HealIconSu, UmHudScale::Current().PxPerSu());
+  if (bHealBrush && HealBrushPx == Px) return;
+  bHealBrush = true;
+  HealBrushPx = Px;
   HealTexture = LoadObject<UTexture2D>(nullptr, *S08IconMotion::TextureObjectPath(TEXT("state-heal"), -1, Px));
   if (!HealTexture) {
     UE_LOG(LogTemp, Warning, TEXT("UMWORLD damage: state-heal %d px missing (the «+N» shows without its icon)"), Px);
@@ -122,7 +123,7 @@ void UUmWorldDamage::EnsureHealBrush() {
 void UUmWorldDamage::Push(const FString& InFighterId, int32 Amount, int32 Seq, int32 LifeMs, bool bReduced) {
   if (!Root || Amount == 0) return;
   if (InFighterId != FighterId) {
-    for (FEntry& E : Entries) E = FEntry();
+    Clear();
     FighterId = InFighterId;
   }
   for (const FEntry& E : Entries) {

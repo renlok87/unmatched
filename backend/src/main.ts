@@ -74,16 +74,26 @@ async function bootstrap() {
     }),
   );
 
+  const extraCorsOrigins = (process.env.CORS_ORIGIN || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
+  const allowedOrigins = Array.from(
+    new Set(
+      [
+        'http://localhost:5173', // Main frontend (Vite default)
+        'http://localhost:5174', // Main frontend (canonical dev port)
+        'http://localhost:5480', // Admin panel
+        process.env.FRONTEND_URL, // Custom origin from env
+        ...extraCorsOrigins,
+      ].filter((origin): origin is string => Boolean(origin)),
+    ),
+  );
+
   // Handle preflight OPTIONS requests for CORS
   app.use((req: Request, res: Response, next: NextFunction) => {
     if (req.method === 'OPTIONS') {
-      const allowedOrigins = [
-        'http://localhost:5173',
-        'http://localhost:5174',
-        'http://localhost:5480',
-        process.env.FRONTEND_URL,
-      ].filter(Boolean);
-
       const origin = req.headers.origin;
       if (origin && allowedOrigins.includes(origin)) {
         res.setHeader('Access-Control-Allow-Origin', origin);
@@ -102,13 +112,6 @@ async function bootstrap() {
   });
 
   // Enable CORS - FIXED PORTS: frontend (5173-5174), admin (5480)
-  const allowedOrigins = [
-    'http://localhost:5173', // Main frontend (Vite default)
-    'http://localhost:5174', // Main frontend (Vite alternate)
-    'http://localhost:5480', // Admin panel
-    process.env.FRONTEND_URL, // Custom origin from env
-  ].filter(Boolean);
-
   app.enableCors({
     origin: (origin: string | undefined, callback: (err: Error | null, allow: boolean) => void) => {
       // Allow requests with no origin (like mobile apps, curl, etc)

@@ -4,6 +4,7 @@ import { ConflictException, Injectable, Logger, NotFoundException, Optional } fr
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service';
 import { RedisService } from '../redis/redis.service';
+import { DistributedLockService } from '../common/services/distributed-lock.service';
 import { RatingService } from '../users/rating.service';
 import { GameSubscriptionService } from './game-subscription.service';
 import { GamePhase, GameEvent, GameEventType, GameStatus } from './dto';
@@ -605,6 +606,8 @@ export class GameStateService {
   private readonly logger = new Logger(GameStateService.name);
   private readonly STATE_CACHE_TTL = 600; // 10 минут
   private readonly STATE_CACHE_PREFIX = 'gamestate:';
+  private readonly PARTICIPANTS_CACHE_TTL_MS = 10_000;
+  private readonly participantsCache = new Map<string, { ids: Set<string>; expiresAt: number }>();
 
   constructor(
     private prisma: PrismaService,
@@ -614,7 +617,20 @@ export class GameStateService {
     // тест-модули собирают GameStateService без users-провайдеров — тогда
     // работает дефолтный инстанс (Nest передаёт undefined → default вступает)
     @Optional() private ratingService: RatingService = new RatingService(prisma),
+    @Optional() private readonly lockService?: DistributedLockService,
   ) {}
+
+  invalidateParticipantsCache(gameId: string): void {
+    this.participantsCache.delete(gameId);
+  }
+
+  async isUserBanned(userId: string): Promise<boolean> {
+    if (typeof (this.redis as any)?.getUserBannedAt === 'function') {
+      const bannedAt = await this.redis.getUserBannedAt(userId);
+      if (bannedAt !== null) return true;
+    }
+    return false;
+  }
 
   /**
    * Сохранить состояние игры в БД.
@@ -623,11 +639,15 @@ export class GameStateService {
    * закоммиченное состояние без своей команды невозможно. Терминальное
    * состояние с журналом получает и строку GAME_ENDED того же seq.
    */
-  async saveState(gameId: string, state: GameState, options: SaveStateOptions = {}): Promise<void> {
+  async saveState(
+    gameId: string,
+    state: GameState,
+    options: SaveStateOptions & { tx?: Prisma.TransactionClient; skipPublish?: boolean } = {},
+  ): Promise<void> {
     const serialized = this.serialize(state);
     const journal = buildJournalRows(gameId, state, serialized, options.journal ?? []);
 
-    await this.prisma.$transaction(async (tx) => {
+    const persistInTx = async (tx: Prisma.TransactionClient) => {
       // startGame commits IN_PROGRESS before its initial save. Claim that row
       // for every phase so an action/timeout cannot persist after an abort or
       // a finish. The conditional write serializes with abortGame's update.
@@ -696,7 +716,22 @@ export class GameStateService {
       if (isTerminal) {
         await this.applyFinishStats(tx, gameId, state);
       }
-    });
+    };
+
+    if (options.tx) {
+      await persistInTx(options.tx);
+      return;
+    }
+
+    await this.prisma.$transaction(persistInTx);
+    await this.publishCommittedState(gameId, state, options.skipPublish);
+  }
+
+  async publishCommittedState(
+    gameId: string,
+    state: GameState,
+    skipPublish: boolean = false,
+  ): Promise<void> {
 
     // Once committed, a later action may already have advanced the row.
     // Supersession is a delivery decision, never a failed mutation.
@@ -743,7 +778,7 @@ export class GameStateService {
       this.logger.debug(`Skipping superseded state publication ${gameId} seq ${state.sequenceNumber}`);
       return;
     }
-    if (this.gameSubscriptionService) {
+    if (!skipPublish && this.gameSubscriptionService) {
       try {
         await this.gameSubscriptionService.publishGameUpdate(gameId, 'STATE_UPDATED', state);
       } catch (error) {
@@ -1023,6 +1058,31 @@ export class GameStateService {
    * Единственная проверка для гейта «spectator не получает состояние».
    */
   async isParticipant(gameId: string, userId: string): Promise<boolean> {
+    const now = Date.now();
+    const cached = this.participantsCache.get(gameId);
+    if (cached && cached.expiresAt > now) {
+      return cached.ids.has(userId);
+    }
+
+    if (typeof this.prisma.gamePlayer?.findMany === 'function') {
+      const players = await this.prisma.gamePlayer.findMany({
+        where: { gameId },
+        select: { userId: true },
+      });
+      if (Array.isArray(players)) {
+        const ids = new Set(players.map((p) => p.userId));
+        if (this.participantsCache.size >= 2000) {
+          const oldest = this.participantsCache.keys().next().value;
+          if (oldest !== undefined) this.participantsCache.delete(oldest);
+        }
+        this.participantsCache.set(gameId, {
+          ids,
+          expiresAt: now + this.PARTICIPANTS_CACHE_TTL_MS,
+        });
+        return ids.has(userId);
+      }
+    }
+
     const player = await this.prisma.gamePlayer.findUnique({
       where: { gameId_userId: { gameId, userId } },
       select: { id: true },
@@ -1391,34 +1451,38 @@ export class GameStateService {
     expectedSequence: number,
     updateFn: (state: GameState) => GameState,
   ): Promise<GameState> {
-    const lockKey = `gamestate:lock:${gameId}`;
+    const run = async (): Promise<GameState> => {
+      const currentState = await this.loadState(gameId);
 
-    return await this.redis.withLock(
-      lockKey,
-      async () => {
-        const currentState = await this.loadState(gameId);
+      if (currentState.sequenceNumber !== expectedSequence) {
+        throw new ConcurrentModificationException(expectedSequence, currentState.sequenceNumber);
+      }
 
-        if (currentState.sequenceNumber !== expectedSequence) {
-          throw new ConcurrentModificationException(expectedSequence, currentState.sequenceNumber);
-        }
+      // Иммутабельно (engine-GameState readonly): один спред вместо присваиваний
+      const updated = updateFn(currentState);
+      const newState: GameState = {
+        ...updated,
+        sequenceNumber: expectedSequence + 1,
+        metadata: {
+          ...updated.metadata,
+          lastActionAt: new Date(),
+        },
+      };
 
-        // Иммутабельно (engine-GameState readonly): один спред вместо присваиваний
-        const updated = updateFn(currentState);
-        const newState: GameState = {
-          ...updated,
-          sequenceNumber: expectedSequence + 1,
-          metadata: {
-            ...updated.metadata,
-            lastActionAt: new Date(),
-          },
-        };
+      await this.saveState(gameId, newState);
 
-        await this.saveState(gameId, newState);
+      return newState;
+    };
 
-        return newState;
-      },
-      5000,
-    );
+    if (this.lockService) {
+      return await this.lockService.withLockOptions(`game:${gameId}`, run, {
+        ttl: 10000,
+        retryCount: 3,
+        retryDelay: 50,
+      });
+    }
+
+    return await this.redis.withLock(`lock:game:${gameId}`, run, 10000);
   }
 
   /**

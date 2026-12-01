@@ -52,7 +52,7 @@ HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 COLOR_LITERAL_RE = re.compile(r"\bFColor(?:\s+\w+)?\s*[({]\s*(?:0x)?\d|\bFLinearColor(?:\s+\w+)?\s*[({]\s*[-\d.]"
                               r"|FromHex\s*\(\s*TEXT\s*\(\s*\"#?[0-9A-Fa-f]{6}")
 UI_ID_RE = re.compile(r"\bUI-(?:HUD|SCR)-[A-Z]+(?:-[A-Z]+)*\b")
-WHY_02_RE = re.compile(r"`(why\.[a-z.]+)`")
+WHY_02_RE = re.compile(r"`(why\.[a-z._]+)`")
 SHOT_RE = re.compile(r"SHOT widget (.*)$")
 # VS-2 HB-06 (04 §1.6, §4.5, §7.1): one line per shot frame - persistent blocks x FIELD must be 0 (overlapField)
 LAYOUT_RE = re.compile(r"HUD-LAYOUT (.*)$")

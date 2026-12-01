@@ -7,7 +7,8 @@
  */
 
 import { Resolver, Args, Subscription } from '@nestjs/graphql';
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, UseGuards } from '@nestjs/common';
+import { GqlAuthGuard } from '../../auth/guards/gql-auth.guard';
 import { RedisService } from '../../redis/redis.service';
 import { PrismaService } from '../../database/prisma.service';
 import { MatchFoundResponse } from '../dto';
@@ -217,11 +218,16 @@ export class MatchmakingSubscriptionResolver {
 
   @Subscription(() => MatchFoundResponse, {
     name: 'matchFound',
-    filter: (payload: MatchFoundPayload, variables: { userId: string }) => {
-      return payload.player1Id === variables.userId || payload.player2Id === variables.userId;
+    filter: (payload: MatchFoundPayload, _variables: any, context: any) => {
+      const authUserId: string | undefined =
+        context?.req?.user?.id ?? context?.req?.user?.userId ?? context?.user?.id;
+      if (!authUserId) return false;
+      return payload.player1Id === authUserId || payload.player2Id === authUserId;
     },
-    resolve: (payload: MatchFoundPayload, variables: { userId: string }) => {
-      const isPlayer1 = payload.player1Id === variables.userId;
+    resolve: (payload: MatchFoundPayload, _variables: any, context: any) => {
+      const authUserId: string | undefined =
+        context?.req?.user?.id ?? context?.req?.user?.userId ?? context?.user?.id;
+      const isPlayer1 = payload.player1Id === authUserId;
 
       return {
         gameId: payload.gameId,
@@ -233,7 +239,12 @@ export class MatchmakingSubscriptionResolver {
       };
     },
   })
-  matchFound(@Args('userId') userId: string) {
+  @UseGuards(GqlAuthGuard)
+  matchFound(
+    // Аргумент оставлен опциональным для совместимости схемы, но ИГНОРИРУЕТСЯ:
+    // идентификация подписчика идёт исключительно по JWT из WS-контекста.
+    @Args('userId', { nullable: true, type: () => String }) _userId?: string,
+  ) {
     return this.matchmakingPubSub.asyncIterator('matchFound');
   }
 }

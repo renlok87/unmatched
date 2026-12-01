@@ -10,6 +10,7 @@
 #if WITH_AUTOMATION_TESTS && WITH_EDITOR
 
 #include "UmText.h"
+#include "../S08WhyText.h"
 #include "Dom/JsonObject.h"
 #include "Internationalization/Internationalization.h"
 #include "Internationalization/TextLocalizationManager.h"
@@ -88,12 +89,17 @@ bool FUmTextKeysTest::RunTest(const FString&) {
       !LoadCsv(*this, EUmTable::Ms, TEXT("st-ms.csv"), Expected) || !LoadWhy(*this, Expected)) {
     return false;
   }
-  // every source key is in its table, and the tables hold nothing else
-  int32 NumTableKeys = 0;
-  for (int32 T = 0; T < 4; ++T) NumTableKeys += UmText::Keys(static_cast<EUmTable>(T)).Num();
-  TestEqual(TEXT("table keys = source keys"), NumTableKeys, Expected.Num());
+  // every source key resolves in UmText (asset StringTable or supplemental overlay), and the assets hold nothing stale
+  TSet<FString> ExpectedIds;
   for (const FExpectedString& E : Expected) {
+    ExpectedIds.Add(FString::Printf(TEXT("%d:%s"), static_cast<int32>(E.Table), *E.Key));
     TestTrue(FString::Printf(TEXT("%s in %s"), *E.Key, *UmText::TableId(E.Table).ToString()), UmText::Has(E.Table, E.Key));
+  }
+  for (int32 T = 0; T < 4; ++T) {
+    for (const FString& AssetKey : UmText::Keys(static_cast<EUmTable>(T))) {
+      TestTrue(FString::Printf(TEXT("asset key %s is in contract sources"), *AssetKey),
+               ExpectedIds.Contains(FString::Printf(TEXT("%d:%s"), T, *AssetKey)));
+    }
   }
 
   FInternationalization::FCultureStateSnapshot Snapshot;
@@ -174,6 +180,48 @@ bool FUmTextKeysTest::RunTest(const FString&) {
   AddInfo(FString::Printf(TEXT("keys %d: EN %d ok, RU %d ok"), Expected.Num(), EnOk, RuOk));
   TestEqual(TEXT("every key in EN"), EnOk, Expected.Num());
   TestEqual(TEXT("every key in RU"), RuOk, Expected.Num());
+  return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmTextWhyCoverageTest,
+    "Unmatched.S08.Hud.Strings.WhyCoverage every S08WhyText key and screens.sel.* key resolves in UmText without '?'",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FUmTextWhyCoverageTest::RunTest(const FString&) {
+  TestTrue(TEXT("the four string table assets load"), UmText::Preload());
+  FInternationalization::FCultureStateSnapshot Snapshot;
+  FInternationalization::Get().BackupCultureState(Snapshot);
+
+  const TArray<FName> WhyKeys = S08WhyText::Keys();
+  TestTrue(TEXT("S08WhyText has keys"), WhyKeys.Num() > 0);
+  for (const TCHAR* Culture : {TEXT("en"), TEXT("ru")}) {
+    UseCulture(Culture);
+    for (const FName KeyName : WhyKeys) {
+      const FString Key = KeyName.ToString();
+      const EUmTable Table = Key.StartsWith(TEXT("ms.")) ? EUmTable::Ms : EUmTable::Why;
+      TestTrue(FString::Printf(TEXT("%s: UmText::Has(%s)"), Culture, *Key), UmText::Has(Table, Key));
+      const FString Text = UmText::Get(Table, Key).ToString();
+      TestFalse(FString::Printf(TEXT("%s: UmText::Get(%s) resolved without '?' (got '%s')"), Culture, *Key, *Text),
+                Text.IsEmpty() || Text.StartsWith(TEXT("?")));
+    }
+    for (const TCHAR* SelKey : {TEXT("screens.sel.hero.title"), TEXT("screens.sel.board.title"),
+                                TEXT("screens.sel.deck"), TEXT("screens.board.baskerville"),
+                                TEXT("screens.board.sherwood"), TEXT("screens.board.soho"),
+                                TEXT("screens.lobby.mode.vs_ai")}) {
+      TestTrue(FString::Printf(TEXT("%s: UmText::Has(%s)"), Culture, SelKey), UmText::Has(EUmTable::Screens, SelKey));
+      const FString Text = UmText::Get(EUmTable::Screens, SelKey).ToString();
+      TestFalse(FString::Printf(TEXT("%s: UmText::Get(%s) resolved (got '%s')"), Culture, SelKey, *Text),
+                Text.IsEmpty() || Text.StartsWith(TEXT("?")));
+    }
+  }
+  // Specifically check AUD-P0-27 keys
+  UseCulture(TEXT("ru"));
+  TestFalse(TEXT("RU ms.begin.already resolved"), UmText::Get(EUmTable::Ms, TEXT("ms.begin.already")).ToString().StartsWith(TEXT("?")));
+  TestFalse(TEXT("RU why.place.not_adjacent resolved"), UmText::Get(EUmTable::Why, TEXT("why.place.not_adjacent")).ToString().StartsWith(TEXT("?")));
+
+  FTextLocalizationManager::Get().DisableGameLocalizationPreview();
+  FTextLocalizationManager::Get().WaitForAsyncTasks();
+  FInternationalization::Get().RestoreCultureState(Snapshot);
+  FTextLocalizationManager::Get().WaitForAsyncTasks();
   return true;
 }
 

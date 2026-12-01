@@ -16,7 +16,40 @@ DEFINE_LOG_CATEGORY_STATIC(LogUmCardMedia, Log, All);
 namespace UmCardMedia {
 namespace {
 TArray<FUmCardMediaEntry> GRegistry;
+TMap<FString, int32> GCardRuIndex;
+TMap<FString, int32> GCardEnIndex;
+TMap<FString, int32> GBackIndex;
+TMap<FString, int32> GPortraitIndex;
+TMap<FString, TWeakObjectPtr<UTexture2D>> GTextureCache;
 bool GLoaded = false;
+
+void RebuildIndices() {
+  GCardRuIndex.Reset();
+  GCardEnIndex.Reset();
+  GBackIndex.Reset();
+  GPortraitIndex.Reset();
+  for (int32 I = 0; I < GRegistry.Num(); ++I) {
+    const FUmCardMediaEntry& E = GRegistry[I];
+    if (E.Kind == TEXT("card")) {
+      if (E.Lang == TEXT("ru")) {
+        GCardRuIndex.Add(E.Key, I);
+      } else if (E.Lang == TEXT("en")) {
+        GCardEnIndex.Add(E.Key, I);
+      }
+    } else if (E.Kind == TEXT("back")) {
+      GBackIndex.Add(E.Key, I);
+    } else if (E.Kind == TEXT("portrait")) {
+      GPortraitIndex.Add(E.Key, I);
+    }
+  }
+}
+
+const FUmCardMediaEntry* LookupIndex(const TMap<FString, int32>& Index, const FString& Key) {
+  if (const int32* Pos = Index.Find(Key)) {
+    return GRegistry.IsValidIndex(*Pos) ? &GRegistry[*Pos] : nullptr;
+  }
+  return nullptr;
+}
 
 bool ReadPair(const TSharedPtr<FJsonObject>& O, const TCHAR* Field, double& OutA, double& OutB) {
   const TArray<TSharedPtr<FJsonValue>>* Arr = nullptr;
@@ -126,32 +159,58 @@ const TArray<FUmCardMediaEntry>& Registry() {
     UE_LOG(LogUmCardMedia, Warning, TEXT("CARDMEDIA registry invalid (%s): %s"), *RegistryPath(),
            *FString::Join(Errors, TEXT("; ")));
   }
+  RebuildIndices();
   return GRegistry;
 }
 
 void ResetForTest() {
   GRegistry.Reset();
+  GCardRuIndex.Reset();
+  GCardEnIndex.Reset();
+  GBackIndex.Reset();
+  GPortraitIndex.Reset();
+  GTextureCache.Reset();
   GLoaded = false;
 }
 
-const FUmCardMediaEntry* FindCard(const FString& HeroSlug, const FString& CardSlug, const FString& Lang) {
+const FUmCardMediaEntry* FindCard(const FString& HeroSlug, const FString& CardSlug, const FString& Lang,
+                                  bool bAllowFallback) {
+  Registry();
   const FString Key = HeroSlug + TEXT(":") + CardSlug;
-  const FUmCardMediaEntry* Entry = Registry().FindByPredicate(
-      [&](const FUmCardMediaEntry& E) { return E.Kind == TEXT("card") && E.Key == Key && E.Lang == Lang; });
-  if (Entry || Lang != TEXT("ru")) return Entry;
-  return Registry().FindByPredicate(
-      [&](const FUmCardMediaEntry& E) { return E.Kind == TEXT("card") && E.Key == Key && E.Lang == TEXT("en"); });
+  if (Lang == TEXT("ru")) {
+    if (const FUmCardMediaEntry* Hit = LookupIndex(GCardRuIndex, Key)) return Hit;
+    return bAllowFallback ? LookupIndex(GCardEnIndex, Key) : nullptr;
+  }
+  if (Lang == TEXT("en")) {
+    return LookupIndex(GCardEnIndex, Key);
+  }
+  return nullptr;
 }
 
 const FUmCardMediaEntry* FindBack(const FString& HeroSlug) {
-  const FString Key = TEXT("back:") + HeroSlug;
-  return Registry().FindByPredicate([&](const FUmCardMediaEntry& E) { return E.Kind == TEXT("back") && E.Key == Key; });
+  Registry();
+  return LookupIndex(GBackIndex, TEXT("back:") + HeroSlug);
 }
 
 const FUmCardMediaEntry* FindPortrait(const FString& HeroSlug, const FString& SidekickSlug) {
-  const FString Key = TEXT("portrait:") + HeroSlug + (SidekickSlug.IsEmpty() ? FString() : TEXT(":") + SidekickSlug);
-  return Registry().FindByPredicate(
-      [&](const FUmCardMediaEntry& E) { return E.Kind == TEXT("portrait") && E.Key == Key; });
+  Registry();
+  const FString Prefix = TEXT("portrait:") + HeroSlug;
+  if (SidekickSlug.IsEmpty()) return LookupIndex(GPortraitIndex, Prefix);
+  if (const FUmCardMediaEntry* Exact = LookupIndex(GPortraitIndex, Prefix + TEXT(":") + SidekickSlug)) return Exact;
+  // Normalize singular/plural sidekick slugs (e.g. shakespeare:actors <-> actor, robin-hood:outlaw <-> outlaws,
+  // dracula:sister <-> the-sisters, medusa:harpy <-> harpies).
+  if (SidekickSlug.EndsWith(TEXT("s"))) {
+    if (const FUmCardMediaEntry* Sing = LookupIndex(GPortraitIndex, Prefix + TEXT(":") + SidekickSlug.LeftChop(1))) return Sing;
+  } else {
+    if (const FUmCardMediaEntry* Plur = LookupIndex(GPortraitIndex, Prefix + TEXT(":") + SidekickSlug + TEXT("s"))) return Plur;
+    if (const FUmCardMediaEntry* ThePlur = LookupIndex(GPortraitIndex, Prefix + TEXT(":the-") + SidekickSlug + TEXT("s"))) return ThePlur;
+    if (SidekickSlug.EndsWith(TEXT("y"))) {
+      if (const FUmCardMediaEntry* Ies = LookupIndex(GPortraitIndex, Prefix + TEXT(":") + SidekickSlug.LeftChop(1) + TEXT("ies"))) {
+        return Ies;
+      }
+    }
+  }
+  return nullptr;
 }
 
 FString PreferredLang() {
@@ -160,10 +219,15 @@ FString PreferredLang() {
 }
 
 UTexture2D* LoadTexture(const FUmCardMediaEntry& Entry) {
+  if (const TWeakObjectPtr<UTexture2D>* Cached = GTextureCache.Find(Entry.ObjectPath)) {
+    if (UTexture2D* Live = Cached->Get()) return Live;
+  }
   UTexture2D* T = LoadObject<UTexture2D>(nullptr, *Entry.ObjectPath);
   if (!T) {
     UE_LOG(LogUmCardMedia, Warning, TEXT("CARDMEDIA texture missing key=%s%s path=%s (fallback, INT-018)"), *Entry.Key,
            Entry.Lang.IsEmpty() ? TEXT("") : *(TEXT(".") + Entry.Lang), *Entry.ObjectPath);
+  } else {
+    GTextureCache.Add(Entry.ObjectPath, T);
   }
   return T;
 }

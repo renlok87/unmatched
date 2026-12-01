@@ -97,6 +97,7 @@ class UNMATCHED_API UUmWorldDamage : public UUserWidget {
   UPROPERTY() TObjectPtr<UTexture2D> HealTexture;
   FSlateBrush HealBrush;
   bool bHealBrush = false;
+  int32 HealBrushPx = 0;
   int32 Newest = INDEX_NONE;
   TFunction<double()> Clock;
 };

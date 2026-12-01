@@ -2,15 +2,11 @@
 // stay OUT of argv). Usage (from backend/):
 //   node ../tools/s09/run-with-env.cjs <command> [args...]
 const { spawnSync } = require('child_process');
-const fs = require('fs');
 const path = require('path');
+const { loadEnvFile } = require(path.resolve(__dirname, '..', '_lib', 'env.cjs'));
 
-const env = { ...process.env };
 const envPath = path.resolve(__dirname, '..', '..', 'backend', '.env');
-for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
-  const m = line.match(/^([A-Za-z][A-Za-z0-9_]*)=(.*)$/);
-  if (m && !(m[1] in env)) env[m[1]] = m[2];
-}
+const env = loadEnvFile(envPath, process.env);
 const [cmd, ...args] = process.argv.slice(2);
 if (!cmd) {
   console.error('usage: run-with-env.cjs <command> [args...]');

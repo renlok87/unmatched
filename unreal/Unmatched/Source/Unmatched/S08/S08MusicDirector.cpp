@@ -101,6 +101,9 @@ FString FS08MusicDirector::Result(ES08MatchOutcome Outcome, const FString& OwnHe
   FString StingId;
   if (Outcome == ES08MatchOutcome::Aborted) {
     StingId = TEXT("STG-ABORTED");
+  } else if (Outcome == ES08MatchOutcome::Draw) {
+    // AUD-P2-17: dedicated neutral draw branch instead of playing STG-LOSE on a draw.
+    StingId = S08AudioBank::Find(TEXT("STG-DRAW")) ? TEXT("STG-DRAW") : TEXT("STG-ABORTED");
   } else {
     const TCHAR* Kind = Outcome == ES08MatchOutcome::Win ? TEXT("WIN") : TEXT("LOSE");
     const FString GenericSting = FString::Printf(TEXT("STG-%s"), Kind);

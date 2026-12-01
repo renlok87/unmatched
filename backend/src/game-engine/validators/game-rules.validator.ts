@@ -10,10 +10,12 @@ import { getFighterMovement, positionEqual, getActionsRemaining } from '../model
 import { AdjacencyService } from '../engine/adjacency.service';
 import { isCellPassable, isFreeEndpoint, isLivingFighter, isTraversable } from '../movement/traversal';
 import { computeReach, reachDistance } from '../movement/canonical-path';
-import { isWithinDistance } from '../engine/board-topology';
+import { isWithinDistance, isAdjacent as isBoardAdjacent } from '../engine/board-topology';
 import { isMovementAdjacent, isOffBoard } from '../engine/invisible-man';
 import { getManeuverMovement } from '../abilities/ability-rules';
 import { canDefendWithBasket } from '../engine/little-red-basket';
+import { applyTerminalState } from '../engine/terminal-state';
+import { isTrick } from '../engine/loki';
 
 export interface ValidationResult {
   readonly valid: boolean;
@@ -51,8 +53,7 @@ export class GameRulesValidator {
     }
 
     // Проверяем, что это ход текущего игрока
-    const currentPlayer = state.players.find((p) => p.userId === state.currentTurnPlayerId);
-    if (!fighter.ownerId.includes(state.currentTurnPlayerId)) {
+    if (fighter.ownerId !== state.currentTurnPlayerId) {
       return { valid: false, error: 'Not your turn', code: 'NOT_YOUR_TURN' };
     }
 
@@ -103,6 +104,9 @@ export class GameRulesValidator {
 
     if (!target) {
       return { valid: false, error: 'Target not found', code: 'TARGET_NOT_FOUND' };
+    }
+    if (target.id === attacker.id || target.ownerId === attacker.ownerId) {
+      return { valid: false, error: 'Cannot attack your own fighter', code: 'FRIENDLY_FIRE' };
     }
     if (isOffBoard(attacker) || isOffBoard(target)) {
       return { valid: false, error: 'Fighter is off the board', code: 'OUT_OF_RANGE' };
@@ -168,6 +172,9 @@ export class GameRulesValidator {
 
     if (attacker.ownerId !== userId) {
       return { valid: false, error: 'Not your attacker', code: 'NOT_YOUR_FIGHTER' };
+    }
+    if (target.id === attacker.id || target.ownerId === userId) {
+      return { valid: false, error: 'Cannot attack your own fighter', code: 'FRIENDLY_FIRE' };
     }
     if (isOffBoard(attacker) || isOffBoard(target)) {
       return { valid: false, error: 'Fighter is off the board', code: 'OUT_OF_RANGE' };
@@ -258,26 +265,16 @@ export class GameRulesValidator {
   }
 
   /**
-   * Проверить, может ли игра закончиться
-   * Боец считается побеждённым, если его health <= 0
-   * Игрок считается побеждённым, если все его бойцы побеждены
+   * Проверить, может ли игра закончиться (единый источник правил — applyTerminalState)
    */
   checkGameEnd(state: GameState): { ended: boolean; winnerId?: string } {
-    // Проверяем здоровье бойцов для каждого игрока
-    const alivePlayers = state.players.filter((player) => {
-      const playerFighters = state.fighters.filter((f) => f.ownerId === player.userId);
-      // Игрок жив, если у него есть хотя бы один боец с health > 0
-      return playerFighters.some((f) => f.health > 0);
-    });
-
-    // Игра заканчивается, когда остаётся 0 или 1 живой игрок
-    if (alivePlayers.length <= 1) {
+    const resolved = applyTerminalState(state);
+    if (resolved.phase === 'GAME_OVER') {
       return {
         ended: true,
-        winnerId: alivePlayers[0]?.userId,
+        winnerId: resolved.metadata.winnerId,
       };
     }
-
     return { ended: false };
   }
 
@@ -336,7 +333,19 @@ export class GameRulesValidator {
       if (!card) {
         return { valid: false, error: 'Boost card not in hand', code: 'CARD_NOT_IN_HAND' };
       }
-      boostValue = card.boostValue ?? 0;
+      if (
+        isTrick(card) ||
+        typeof card.boostValue !== 'number' ||
+        !Number.isFinite(card.boostValue) ||
+        card.boostValue < 0
+      ) {
+        return {
+          valid: false,
+          error: 'У карты нет значения усиления (BOOST)',
+          code: 'BOOST_NO_VALUE',
+        };
+      }
+      boostValue = card.boostValue;
     }
 
     // Проверяем путь
@@ -557,6 +566,14 @@ export class GameRulesValidator {
       };
     }
 
+    if (getActionsRemaining(state) <= 0) {
+      return {
+        valid: false,
+        error: 'No actions remaining to toggle door',
+        code: 'NO_ACTIONS_REMAINING',
+      };
+    }
+
     const doorKey = `${x}:${y}`;
     const doors = (state.boardState as any).doors || {};
     if (!(doorKey in doors)) {
@@ -564,6 +581,22 @@ export class GameRulesValidator {
         valid: false,
         error: `No door at (${x}, ${y})`,
         code: 'DOOR_NOT_FOUND',
+      };
+    }
+
+    const doorPos: Position = { x, y };
+    const hasAdjacentFighter = state.fighters.some(
+      (f) =>
+        f.ownerId === userId &&
+        isLivingFighter(f) &&
+        !isOffBoard(f) &&
+        (positionEqual(f.position, doorPos) || isBoardAdjacent(state.boardState, f.position, doorPos)),
+    );
+    if (!hasAdjacentFighter) {
+      return {
+        valid: false,
+        error: 'Need a living fighter adjacent to the door to toggle it',
+        code: 'OUT_OF_RANGE',
       };
     }
 

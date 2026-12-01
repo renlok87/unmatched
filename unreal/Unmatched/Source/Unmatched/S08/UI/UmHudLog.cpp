@@ -288,7 +288,9 @@ void UUmHudLog::SetFrame(const FUmLogFrame& InFrame) {
   bHasFrame = true;
   if (Panel && bSkin && S08ArtLook::HudTable()) {
     // HUD "Стол" (hud-redesign 03 §3.8): the journal is text on a soft dark veil, no frame (it is not a box component)
-    Panel->SetBrush(FSlateRoundedBoxBrush(FLinearColor(0.031f, 0.035f, 0.047f, 0.72f), 10.0f));
+    FLinearColor Veil = UUmHudTheme::Get().Color(TEXT("panel.bg"));
+    Veil.A = 0.72f;
+    Panel->SetBrush(FSlateRoundedBoxBrush(Veil, 10.0f));
     Panel->SetPadding(FMargin(8.0f, 6.0f, 8.0f, 6.0f));
   } else if (Panel && bSkin) {
     if (const FSlateBrush* Skin = UUmHudTheme::Get().SkinFor(TEXT("panel"), Frame.PxPerSu)) Panel->SetBrush(*Skin);

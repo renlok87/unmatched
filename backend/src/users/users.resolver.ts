@@ -5,7 +5,9 @@ import { UsersService } from './users.service';
 import { ProfileService } from './profile.service';
 import { UserStatsService } from './user-stats.service';
 import { GqlAuthGuard } from '../auth/guards/gql-auth.guard';
+import { OptionalGqlAuthGuard } from '../auth/guards/optional-gql-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { UserRole } from '@prisma/client';
 import {
   UpdateProfileDto,
   ChangePasswordDto,
@@ -44,7 +46,8 @@ export class UsersResolver {
    * Получить публичный профиль пользователя по ID
    * Email возвращается только владельцу аккаунта
    */
-@Query(() => PublicUserResponse, { nullable: true })
+  @Query(() => PublicUserResponse, { nullable: true })
+  @UseGuards(OptionalGqlAuthGuard)
   async user(
     @Args('id', { type: () => String }) id: string,
     @CurrentUser() currentUser?: any,
@@ -54,7 +57,7 @@ export class UsersResolver {
     // Проверяем настройки приватности
     const settings = await this.profileService.getSettings(id);
 
-    if (!settings.profileVisible && currentUser?.id !== id) {
+    if (!settings.profileVisible && currentUser?.id !== id && currentUser?.role !== UserRole.ADMIN) {
       // Профиль скрыт - возвращаем минимальную информацию
       return {
         id: user.id,
@@ -75,7 +78,8 @@ export class UsersResolver {
   /**
    * Получить публичный профиль пользователя по username
    */
-@Query(() => PublicUserResponse, { nullable: true, name: 'userByUsername' })
+  @Query(() => PublicUserResponse, { nullable: true, name: 'userByUsername' })
+  @UseGuards(OptionalGqlAuthGuard)
   async userByUsername(
     @Args('username', { type: () => String }) username: string,
     @CurrentUser() currentUser?: any,
@@ -85,7 +89,7 @@ export class UsersResolver {
     // Проверяем настройки приватности
     const settings = await this.profileService.getSettings(user.id);
 
-    if (!settings.profileVisible && currentUser?.id !== user.id) {
+    if (!settings.profileVisible && currentUser?.id !== user.id && currentUser?.role !== UserRole.ADMIN) {
       return {
         id: user.id,
         username: 'Hidden',
@@ -114,8 +118,20 @@ export class UsersResolver {
   /**
    * Получить публичную статистику пользователя
    */
-@Query(() => UserStatsResponse, { nullable: true })
-  async stats(@Args('userId', { type: () => String }) userId: string): Promise<UserStatsResponse> {
+  @Query(() => UserStatsResponse, { nullable: true })
+  @UseGuards(OptionalGqlAuthGuard)
+  async stats(
+    @Args('userId', { type: () => String }) userId: string,
+    @CurrentUser() currentUser?: any,
+  ): Promise<UserStatsResponse | null> {
+    const settings = await this.profileService.getSettings(userId);
+    if (
+      !settings.profileVisible &&
+      currentUser?.id !== userId &&
+      currentUser?.role !== UserRole.ADMIN
+    ) {
+      return null;
+    }
     return await this.userStatsService.getStats(userId);
   }
 

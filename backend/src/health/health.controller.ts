@@ -5,12 +5,12 @@
  * Используется Kubernetes для liveness/readiness probes.
  */
 
-import { Controller, Get, Inject } from '@nestjs/common';
+import { Controller, Get } from '@nestjs/common';
 import {
   HealthCheck,
+  HealthCheckError,
   HealthCheckService,
   HealthCheckResult,
-  MicroserviceHealthIndicator,
 } from '@nestjs/terminus';
 import { PrismaService } from '../database/prisma.service';
 import { RedisService } from '../redis/redis.service';
@@ -94,12 +94,13 @@ export class HealthController {
       await this.prisma.$queryRaw`SELECT 1`;
       return { database: { status: 'up' } } as any;
     } catch (error) {
-      return {
+      const result = {
         database: {
           status: 'down',
           error: error instanceof Error ? error.message : 'Unknown error',
         },
-      } as any;
+      };
+      throw new HealthCheckError('Database health check failed', result as any);
     }
   }
 
@@ -109,14 +110,22 @@ export class HealthController {
   private async checkRedis() {
     try {
       const result = await this.redis.ping();
-      return { redis: { status: result === 'PONG' ? 'up' : 'degraded' } } as any;
+      if (result !== 'PONG') {
+        const degraded = { redis: { status: 'down', response: result } };
+        throw new HealthCheckError('Redis health check degraded', degraded as any);
+      }
+      return { redis: { status: 'up' } } as any;
     } catch (error) {
-      return {
+      if (error instanceof HealthCheckError) {
+        throw error;
+      }
+      const result = {
         redis: {
           status: 'down',
           error: error instanceof Error ? error.message : 'Unknown error',
         },
-      } as any;
+      };
+      throw new HealthCheckError('Redis health check failed', result as any);
     }
   }
 

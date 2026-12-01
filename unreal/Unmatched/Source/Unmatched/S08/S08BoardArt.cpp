@@ -429,10 +429,12 @@ bool ParseMapImage(const FString& BoardId, const TSharedPtr<FJsonObject>& Object
   };
   ReadPath(TEXT("bc"), Out.BaseColorPath);
   ReadPath(TEXT("mask"), Out.MaskPath);
-  ReadPath(TEXT("sdf"), Out.SdfPath);
-  ReadPath(TEXT("id"), Out.SpaceIdPath);
+  const bool bHasFieldMesh = Object->HasField(TEXT("fieldMesh")) || Object->HasField(TEXT("markerTexture"));
+  // AUD-P2-18: authored 3D-field maps (fieldMesh + markerTexture) do not require non-cooked Data/ SDF & SpaceID maps
+  if (!bHasFieldMesh || Object->HasField(TEXT("sdf"))) ReadPath(TEXT("sdf"), Out.SdfPath);
+  if (!bHasFieldMesh || Object->HasField(TEXT("id"))) ReadPath(TEXT("id"), Out.SpaceIdPath);
   ReadPath(TEXT("materialInstance"), Out.MaterialInstancePath);
-  if (Object->HasField(TEXT("fieldMesh")) || Object->HasField(TEXT("markerTexture"))) {
+  if (bHasFieldMesh) {
     ReadPath(TEXT("fieldMesh"), Out.FieldMeshPath);
     ReadPath(TEXT("markerTexture"), Out.MarkerTexturePath);
     if (Out.FieldMeshPath.StartsWith(S08MapSurfaceSpec::DataRoot) ||
@@ -688,7 +690,10 @@ FVector FS08MapImageSpec::PxToWorld(const FVector2D& Px) const {
 }
 
 TArray<FString> FS08MapImageSpec::AssetPaths() const {
-  TArray<FString> Paths = {BaseColorPath, MaskPath, SdfPath, SpaceIdPath, MaterialInstancePath};
+  TArray<FString> Paths = {BaseColorPath, MaskPath};
+  if (!SdfPath.IsEmpty()) Paths.Add(SdfPath);
+  if (!SpaceIdPath.IsEmpty()) Paths.Add(SpaceIdPath);
+  Paths.Add(MaterialInstancePath);
   if (!FieldMeshPath.IsEmpty()) {
     Paths.Append({FieldMeshPath, MarkerTexturePath, FString(S08MapSurfaceSpec::FieldMarkerMaterialPath)});
   }

@@ -1,47 +1,23 @@
 import { List } from '@refinedev/antd';
-import { IResourceComponentsProps } from '@refinedev/core';
-import { Table, Space, Tag, Avatar, Typography, Button, Modal, message, Input } from 'antd';
+import type { IResourceComponentsProps } from '@refinedev/core';
+import { Alert, Table, Space, Tag, Avatar, Typography, Button, Modal, message, Input } from 'antd';
+import type { TableProps } from 'antd';
 import { EyeOutlined, EditOutlined, DeleteOutlined, SearchOutlined, PictureOutlined } from '@ant-design/icons';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { client } from '../../providers/dataProvider';
-import { gql } from 'urql';
+import { dataProvider, type AdminHeroListItem } from '../../providers/dataProvider';
+import { formatErrorMessage } from '../../providers/graphqlConfig';
 import { useDebounce } from '../../hooks/useDebounce';
 import { HeroArtTags, useHeroArtLinks } from './artHub';
 
 const { Text } = Typography;
 
-const GET_HEROES = gql`
-  query GetHeroes($page: Int!, $limit: Int!, $search: String, $sortBy: String, $sortOrder: String) {
-    heroList(page: $page, limit: $limit, search: $search, sortBy: $sortBy, sortOrder: $sortOrder) {
-      items {
-        id
-        name
-        nameEn
-        nameRu
-        set
-        health
-        fighterType
-        imageUrl
-        avatarUrl
-        createdAt
-      }
-      total
-    }
-  }
-`;
-
-const DELETE_HERO = gql`
-  mutation DeleteHero($id: String!) {
-    deleteHero(id: $id)
-  }
-`;
-
 export const HeroList: React.FC<IResourceComponentsProps> = () => {
   const navigate = useNavigate();
   const artLinks = useHeroArtLinks();
   const [loading, setLoading] = useState(true);
-  const [heroes, setHeroes] = useState<any[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [heroes, setHeroes] = useState<AdminHeroListItem[]>([]);
   const [total, setTotal] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [search, setSearch] = useState('');
@@ -50,40 +26,37 @@ export const HeroList: React.FC<IResourceComponentsProps> = () => {
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
   const pageSize = 20;
 
-  const fetchHeroes = async (page: number = 1) => {
-    setLoading(true);
-    try {
-      const result = await client.query(GET_HEROES, {
-        page,
-        limit: pageSize,
-        search: debouncedSearch || undefined,
-        sortBy,
-        sortOrder,
-      }).toPromise();
-
-      if (result.error) {
-        console.error('[HeroList] GraphQL error:', result.error);
-        throw result.error;
+  const fetchHeroes = useCallback(
+    async (page: number = 1) => {
+      setLoading(true);
+      try {
+        const res = await dataProvider.getList<AdminHeroListItem>({
+          resource: 'heroes',
+          pagination: { currentPage: page, pageSize },
+          filters: debouncedSearch ? [{ field: 'search', operator: 'contains', value: debouncedSearch }] : [],
+          sorters: [{ field: sortBy, order: sortOrder }],
+        });
+        setHeroes(res.data);
+        setTotal(res.total);
+        setCurrentPage(page);
+        setError(null);
+      } catch (err) {
+        const msg = formatErrorMessage(err, 'Failed to load heroes');
+        console.error('[HeroList] Error:', err);
+        setError(msg);
+      } finally {
+        setLoading(false);
       }
-
-      const data = result.data?.heroList;
-
-      setHeroes(data?.items || []);
-      setTotal(data?.total || 0);
-      setCurrentPage(page);
-    } catch (error) {
-      console.error('[HeroList] Error:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    [debouncedSearch, sortBy, sortOrder],
+  );
 
   useEffect(() => {
-    fetchHeroes(1);
-  }, [debouncedSearch, sortBy, sortOrder]);
+    void fetchHeroes(1);
+  }, [fetchHeroes]);
 
   const handlePageChange = (page: number) => {
-    fetchHeroes(page);
+    void fetchHeroes(page);
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -91,13 +64,12 @@ export const HeroList: React.FC<IResourceComponentsProps> = () => {
     setCurrentPage(1);
   };
 
-  const handleTableChange = (_pagination: any, _filters: any, sorter: any) => {
+  const handleTableChange: TableProps<AdminHeroListItem>['onChange'] = (_pagination, _filters, sorter) => {
     const activeSorter = Array.isArray(sorter) ? sorter[0] : sorter;
     if (activeSorter?.field && activeSorter?.order) {
       setSortBy(String(activeSorter.field));
       setSortOrder(activeSorter.order === 'ascend' ? 'asc' : 'desc');
     } else {
-      // Сортировка по колонке сброшена — возвращаемся к дефолту
       setSortBy('createdAt');
       setSortOrder('desc');
     }
@@ -115,19 +87,12 @@ export const HeroList: React.FC<IResourceComponentsProps> = () => {
       cancelText: 'Cancel',
       onOk: async () => {
         try {
-          const result = await client.mutation(DELETE_HERO, { id }).toPromise();
-
-          if (result.error) {
-            console.error('[HeroList] Delete error:', result.error);
-            message.error(`Failed to delete: ${result.error.message}`);
-          } else {
-            message.success('Hero deleted successfully');
-            // Refresh the list
-            fetchHeroes(currentPage);
-          }
-        } catch (error: any) {
-          console.error('[HeroList] Delete error:', error);
-          message.error(`Failed to delete: ${error.message}`);
+          await dataProvider.deleteOne({ resource: 'heroes', id });
+          message.success('Hero deleted successfully');
+          await fetchHeroes(currentPage);
+        } catch (err) {
+          console.error('[HeroList] Delete error:', err);
+          message.error(`Failed to delete: ${formatErrorMessage(err)}`);
         }
       },
     });
@@ -136,6 +101,19 @@ export const HeroList: React.FC<IResourceComponentsProps> = () => {
   return (
     <List>
       <Space direction="vertical" size="large" style={{ width: '100%' }}>
+        {error && (
+          <Alert
+            type="error"
+            showIcon
+            message="Failed to load heroes"
+            description={error}
+            action={
+              <Button size="small" onClick={() => void fetchHeroes(currentPage)}>
+                Retry
+              </Button>
+            }
+          />
+        )}
         <Space>
           <Input
             placeholder="Search by name or set..."
@@ -146,24 +124,23 @@ export const HeroList: React.FC<IResourceComponentsProps> = () => {
             style={{ width: 300 }}
           />
         </Space>
-        <Table
+        <Table<AdminHeroListItem>
           loading={loading}
           dataSource={heroes}
           rowKey="id"
           onChange={handleTableChange}
           pagination={{
             current: currentPage,
-            pageSize: pageSize,
-            total: total,
+            pageSize,
+            total,
             onChange: handlePageChange,
             showSizeChanger: false,
           }}
         >
-          <Table.Column
+          <Table.Column<AdminHeroListItem>
             dataIndex="imageUrl"
             title="Avatar"
-            render={(url: string) => (
-              // Avatar сам показывает icon-заглушку при отсутствии/ошибке загрузки src
+            render={(url: string | null | undefined) => (
               <Avatar
                 shape="square"
                 size={50}
@@ -173,10 +150,10 @@ export const HeroList: React.FC<IResourceComponentsProps> = () => {
               />
             )}
           />
-          <Table.Column
+          <Table.Column<AdminHeroListItem>
             dataIndex="name"
             title="Name"
-            render={(text: string, record: any) => (
+            render={(text: string, record) => (
               <Space direction="vertical" size={0}>
                 <Text strong>{text}</Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
@@ -184,22 +161,22 @@ export const HeroList: React.FC<IResourceComponentsProps> = () => {
                 </Text>
               </Space>
             )}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('name')}
           />
-          <Table.Column
+          <Table.Column<AdminHeroListItem>
             key="art"
             title="Арт-хаб"
-            render={(_: unknown, record: any) => <HeroArtTags figures={artLinks[String(record.name).toLowerCase()]} />}
+            render={(_: unknown, record) => <HeroArtTags figures={artLinks[String(record.name).toLowerCase()]} />}
           />
-          <Table.Column
+          <Table.Column<AdminHeroListItem>
             dataIndex="set"
             title="Set"
             render={(set: string) => <Tag color="blue">{set}</Tag>}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('set')}
           />
-          <Table.Column
+          <Table.Column<AdminHeroListItem>
             dataIndex="health"
             title="Health"
             align="center"
@@ -208,35 +185,36 @@ export const HeroList: React.FC<IResourceComponentsProps> = () => {
                 {health} HP
               </Tag>
             )}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('health')}
           />
-          <Table.Column
+          <Table.Column<AdminHeroListItem>
             dataIndex="fighterType"
             title="Type"
             render={(type: string) => {
               const colors: Record<string, string> = {
                 HERO: 'purple',
+                SIDEKICK: 'cyan',
                 MINION: 'blue',
                 VILLAIN: 'red',
                 HUGE: 'orange',
               };
               return <Tag color={colors[type] || 'default'}>{type}</Tag>;
             }}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('fighterType')}
           />
-          <Table.Column
+          <Table.Column<AdminHeroListItem>
             dataIndex="createdAt"
             title="Created At"
             render={(date: string) => new Date(date).toLocaleDateString()}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('createdAt')}
           />
-          <Table.Column
+          <Table.Column<AdminHeroListItem>
             title="Actions"
             dataIndex="actions"
-            render={(_, record: any) => (
+            render={(_: unknown, record) => (
               <Space>
                 <Button
                   size="small"

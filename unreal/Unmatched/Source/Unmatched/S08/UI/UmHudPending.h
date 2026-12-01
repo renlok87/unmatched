@@ -354,6 +354,8 @@ class UNMATCHED_API UUmHudPending : public UUserWidget {
   UPROPERTY() TArray<TObjectPtr<UTextBlock>> KeyText;
   TSharedPtr<FS09HudPressArbiter> Arbiter;
   FCallbacks Callbacks;
+  TArray<FString> BoundCardIds;
+  int32 HeaderIconPx = 0;
   FString LastChangeKey;
   bool bChangePending = false;
 };

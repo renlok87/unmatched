@@ -3,8 +3,11 @@ import {
   NotFoundException,
   ConflictException,
   BadRequestException,
+  Optional,
 } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service';
+import { RedisService } from '../redis';
+import { ContentDbService } from '../content/content-db.service';
 import { validateBoardGeometry } from '../content/validators/board-geometry.validator';
 import { QueueManagerService } from '../matchmaking/services/queue-manager.service';
 import {
@@ -84,7 +87,27 @@ export class AdminService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly queueManager: QueueManagerService,
+    @Optional() private readonly redis?: RedisService,
+    @Optional() private readonly contentDb?: ContentDbService,
   ) {}
+
+  private clampPagination(
+    rawPage: number = 1,
+    rawLimit: number = 20,
+    maxLimit: number = 100,
+  ): { page: number; limit: number } {
+    const page = Number.isFinite(rawPage) ? Math.max(1, Math.trunc(rawPage)) : 1;
+    const limit = Number.isFinite(rawLimit)
+      ? Math.min(maxLimit, Math.max(1, Math.trunc(rawLimit)))
+      : 20;
+    return { page, limit };
+  }
+
+  private async invalidateContentCache(): Promise<void> {
+    if (this.contentDb) {
+      await this.contentDb.clearCache();
+    }
+  }
 
   // ============================================
   // HELPERS
@@ -216,6 +239,7 @@ export class AdminService {
           miniModelUrl: input.miniModelUrl,
         },
       });
+      await this.invalidateContentCache();
       return this.serializeHero(hero);
     } catch (error) {
       if (error.code === 'P2002') {
@@ -261,6 +285,7 @@ export class AdminService {
       data: updateData,
     });
 
+    await this.invalidateContentCache();
     return this.serializeHero(updated);
   }
 
@@ -274,16 +299,19 @@ export class AdminService {
       throw new NotFoundException('Герой не найден');
     }
 
-    // Удаляем связанные карты
-    await this.prisma.card.deleteMany({
-      where: { heroId: id },
+    await this.prisma.$transaction(async (tx) => {
+      // Удаляем связанные карты
+      await tx.card.deleteMany({
+        where: { heroId: id },
+      });
+
+      // Удаляем героя
+      await tx.hero.delete({
+        where: { id },
+      });
     });
 
-    // Удаляем героя
-    await this.prisma.hero.delete({
-      where: { id },
-    });
-
+    await this.invalidateContentCache();
     return true;
   }
 
@@ -335,10 +363,13 @@ export class AdminService {
         effectBoost: input.effectBoost,
         effectImmediately: input.effectImmediately,
         effectOngoing: input.effectOngoing,
+        imageUrl: input.imageUrl,
+        imageUrlRu: input.imageUrlRu,
         count: input.count ?? 1,
       },
     });
 
+    await this.invalidateContentCache();
     return this.serializeCard(card);
   }
 
@@ -392,6 +423,7 @@ export class AdminService {
       data: updateData,
     });
 
+    await this.invalidateContentCache();
     return this.serializeCard(updated);
   }
 
@@ -408,6 +440,7 @@ export class AdminService {
       where: { id },
     });
 
+    await this.invalidateContentCache();
     return true;
   }
 
@@ -485,6 +518,7 @@ export class AdminService {
           imageUrlDark: input.imageUrlDark,
         },
       });
+      await this.invalidateContentCache();
       return this.serializeBoard(board);
     } catch (error) {
       if (error.code === 'P2002') {
@@ -537,6 +571,7 @@ export class AdminService {
       data: updateData,
     });
 
+    await this.invalidateContentCache();
     return this.serializeBoard(updated);
   }
 
@@ -553,6 +588,7 @@ export class AdminService {
       where: { id },
     });
 
+    await this.invalidateContentCache();
     return true;
   }
 
@@ -591,12 +627,13 @@ export class AdminService {
   }
 
   async getUsers(
-    page: number = 1,
-    limit: number = 20,
+    rawPage: number = 1,
+    rawLimit: number = 20,
     search?: string,
     sortBy?: string,
     sortOrder?: 'asc' | 'desc',
   ) {
+    const { page, limit } = this.clampPagination(rawPage, rawLimit);
     const where = search
       ? {
           OR: [
@@ -687,11 +724,27 @@ export class AdminService {
       throw new NotFoundException('Пользователь не найден');
     }
 
-    // Soft delete = бан
-    await this.prisma.user.update({
-      where: { id },
-      data: { deletedAt: new Date() },
+    const bannedAt = new Date();
+
+    // Soft delete = бан + атомарный отзыв всех активных refresh-токенов
+    await this.prisma.$transaction(async (tx) => {
+      await tx.user.update({
+        where: { id },
+        data: { deletedAt: bannedAt },
+      });
+
+      await tx.refreshToken.updateMany({
+        where: { userId: id, revokedAt: null },
+        data: { revokedAt: bannedAt },
+      });
     });
+
+    if (this.redis) {
+      await this.redis.invalidateUserCache(id);
+      if (typeof this.redis.setUserBanned === 'function') {
+        await this.redis.setUserBanned(id, bannedAt.getTime());
+      }
+    }
 
     return true;
   }
@@ -710,6 +763,13 @@ export class AdminService {
       data: { deletedAt: null },
     });
 
+    if (this.redis) {
+      if (typeof this.redis.clearUserBanned === 'function') {
+        await this.redis.clearUserBanned(id);
+      }
+      await this.redis.invalidateUserCache(id);
+    }
+
     return true;
   }
 
@@ -718,13 +778,14 @@ export class AdminService {
   // ============================================
 
   async getAllCards(
-    page: number = 1,
-    limit: number = 20,
+    rawPage: number = 1,
+    rawLimit: number = 20,
     heroId?: string,
     search?: string,
     sortBy?: string,
     sortOrder?: 'asc' | 'desc',
   ) {
+    const { page, limit } = this.clampPagination(rawPage, rawLimit);
     const where: any = {};
     if (heroId) where.heroId = heroId;
     if (search) {
@@ -778,12 +839,13 @@ export class AdminService {
   // ============================================
 
   async getAllGames(
-    page: number = 1,
-    limit: number = 20,
+    rawPage: number = 1,
+    rawLimit: number = 20,
     search?: string,
     sortBy?: string,
     sortOrder?: 'asc' | 'desc',
   ) {
+    const { page, limit } = this.clampPagination(rawPage, rawLimit);
     const where: any = {};
     if (search) {
       const searchConditions: any[] = [
@@ -962,12 +1024,13 @@ export class AdminService {
   // ============================================
 
   async getAllHeroes(
-    page: number = 1,
-    limit: number = 20,
+    rawPage: number = 1,
+    rawLimit: number = 20,
     search?: string,
     sortBy?: string,
     sortOrder?: 'asc' | 'desc',
   ) {
+    const { page, limit } = this.clampPagination(rawPage, rawLimit, 200);
     const where: any = {};
     if (search) {
       where.OR = [
@@ -1017,12 +1080,13 @@ export class AdminService {
   // ============================================
 
   async getAllBoards(
-    page: number = 1,
-    limit: number = 20,
+    rawPage: number = 1,
+    rawLimit: number = 20,
     search?: string,
     sortBy?: string,
     sortOrder?: 'asc' | 'desc',
   ) {
+    const { page, limit } = this.clampPagination(rawPage, rawLimit, 200);
     const where: any = {};
     if (search) {
       where.OR = [

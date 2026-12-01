@@ -251,14 +251,15 @@ def _heartbeat(lock: Path, content: str, every_s: float, stop: threading.Event, 
 
 
 @contextmanager
-def ue_lock(step: str, owner: str = OWNER, poll_s: float = POLL_S, stale_s: float = STALE_S, lock: Path = LOCK,
-            heartbeat_s: float | None = None, max_hold_s: float | None = None, wait_timeout_s: float | None = None,
-            cmd: str | None = None):
+def ue_lock(step: str, owner: str | None = None, poll_s: float = POLL_S, stale_s: float = STALE_S,
+            lock: Path | None = None, heartbeat_s: float | None = None, max_hold_s: float | None = None,
+            wait_timeout_s: float | None = None, cmd: str | None = None):
     """heartbeat_s: how often the held lock's mtime is refreshed (default poll_s; 0 or less turns it off).
     max_hold_s: the heartbeat stops after this hold time and waiters judge the lock stale (default MAX_HOLD_S = 2 h or
     UE_LOCK_MAX_HOLD_S; 0 or less = no limit). wait_timeout_s: give up waiting with UeLockTimeout (default
     WAIT_TIMEOUT_S = UE_LOCK_WAIT_TIMEOUT_S or wait forever; a negative value = wait forever). cmd: written to the lock."""
-    lock = Path(lock)
+    owner = os.environ.get("UE_LOCK_OWNER", OWNER) if owner is None else owner
+    lock = env_lock_path() if lock is None else Path(lock)
     lock.parent.mkdir(parents=True, exist_ok=True)
     hold = MAX_HOLD_S if max_hold_s is None else max_hold_s
     hold = hold if hold and hold > 0 else None

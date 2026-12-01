@@ -15,34 +15,41 @@ import { PrismaClient } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
 import { seedAiUser } from './seed-ai';
+import {
+  fixtureFiles,
+  loadTopologyFixture,
+  topologyBoardRow,
+} from './seed-env-map-boards';
 
 const prisma = new PrismaClient();
+
+const DEFAULT_SEED_USER_PASSWORD = process.env.SEED_USER_PASSWORD || 'password123';
 
 const TEST_USERS = [
   {
     email: 'test1@unmatched.com',
     username: 'TestPlayer1',
-    password: 'password123',
+    password: DEFAULT_SEED_USER_PASSWORD,
   },
   {
     email: 'test2@unmatched.com',
     username: 'TestPlayer2',
-    password: 'password123',
+    password: DEFAULT_SEED_USER_PASSWORD,
   },
   {
     email: 'pro@unmatched.com',
     username: 'ProGamer',
-    password: 'password123',
+    password: DEFAULT_SEED_USER_PASSWORD,
   },
   {
     email: 'newbie@unmatched.com',
     username: 'NewPlayer',
-    password: 'password123',
+    password: DEFAULT_SEED_USER_PASSWORD,
   },
   {
     email: 'veteran@unmatched.com',
     username: 'Veteran',
-    password: 'password123',
+    password: DEFAULT_SEED_USER_PASSWORD,
   },
 ];
 
@@ -50,20 +57,23 @@ const HEROES = [
   {
     name: 'Ms. Marvel',
     nameEn: 'Ms. Marvel',
-    nameRu: 'Кэрол Денверс',
+    nameRu: 'Мисс Марвел',
     set: 'Teen Spirit',
-    health: 18,
+    health: 14,
+    movement: 2,
     fighterType: 'HERO',
     ability: {
       type: 'EMBIGGEN',
-      timing: 'PASSIVE',
-      effect: 'Can use Scheme cards as Maneuver cards',
-      description: 'Can use Scheme cards as Maneuver cards',
+      timing: 'START_OF_TURN',
+      effect:
+        'At the start of your turn, you may move Ms. Marvel 1 space. Ms. Marvel may attack from up to 2 spaces away (ignoring zones).',
+      description:
+        'At the start of your turn, you may move Ms. Marvel 1 space. Ms. Marvel may attack from up to 2 spaces away (ignoring zones).',
     },
     deckCards: [],
     properties: {
-      hasSidekick: true,
-      sidekickCount: 2,
+      hasSidekick: false,
+      attackType: 'melee',
     },
     imageUrl: 'https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/heroes/avatars/M61_bBineukElgyyqqSFu.webp',
     avatarUrl: 'https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/heroes/avatars/M61_bBineukElgyyqqSFu.webp',
@@ -73,17 +83,21 @@ const HEROES = [
     nameEn: 'Daredevil',
     nameRu: 'Сорвиголова',
     set: 'Hell\'s Kitchen',
-    health: 18,
+    health: 17,
+    movement: 3,
     fighterType: 'HERO',
     ability: {
-      type: 'RADAR_SENSE',
-      timing: 'DEFENSE',
-      effect: 'When defending, can discard 1 card to add +2 to defense value',
-      description: 'When defending, can discard 1 card to add +2 to defense value',
+      type: 'BLIND_BOOST',
+      timing: 'DURING_COMBAT',
+      effect:
+        'DURING COMBAT: If you have 2 or fewer cards in your hand, you may BLIND BOOST your attack or defense.',
+      description:
+        'DURING COMBAT: If you have 2 or fewer cards in your hand, you may BLIND BOOST your attack or defense.',
     },
     deckCards: [],
     properties: {
       hasSidekick: false,
+      attackType: 'melee',
     },
     imageUrl: 'https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/heroes/avatars/kZQUve8tqIcvmVUC-bGge.webp',
     avatarUrl: 'https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/heroes/avatars/kZQUve8tqIcvmVUC-bGge.webp',
@@ -99,7 +113,7 @@ const CARDS = [
     subType: null,
     attackValue: 3,
     defenseValue: null,
-    boostValue: null,
+    boostValue: 1,
     effects: [],
     text: 'Basic attack',
     textEn: 'Basic attack',
@@ -115,7 +129,7 @@ const CARDS = [
     subType: null,
     attackValue: null,
     defenseValue: 4,
-    boostValue: null,
+    boostValue: 2,
     effects: [],
     text: 'Basic defense',
     textEn: 'Basic defense',
@@ -147,7 +161,7 @@ const CARDS = [
     subType: 'Energy',
     attackValue: 5,
     defenseValue: null,
-    boostValue: null,
+    boostValue: 3,
     effects: [],
     text: 'Powerful energy attack',
     textEn: 'Powerful energy attack',
@@ -156,18 +170,18 @@ const CARDS = [
     count: 2,
   },
   {
-    name: 'Flight',
-    nameEn: 'Flight',
-    nameRu: 'Полёт',
-    cardType: 'MANEUVER',
+    name: 'Stretch Swing',
+    nameEn: 'Stretch Swing',
+    nameRu: 'Гибкий бросок',
+    cardType: 'VERSATILE',
     subType: 'Movement',
-    attackValue: null,
-    defenseValue: null,
-    boostValue: null,
+    attackValue: 3,
+    defenseValue: 3,
+    boostValue: 2,
     effects: [],
-    text: 'Move 2 zones',
-    textEn: 'Move 2 zones',
-    textRu: 'Переместитесь на 2 зоны',
+    text: 'AFTER COMBAT: Move Ms. Marvel up to 2 spaces.',
+    textEn: 'AFTER COMBAT: Move Ms. Marvel up to 2 spaces.',
+    textRu: 'ПОСЛЕ БОЯ: Переместите Мисс Марвел до 2 клеток.',
     heroName: 'Ms. Marvel',
     count: 2,
   },
@@ -179,7 +193,7 @@ const CARDS = [
     subType: 'Melee',
     attackValue: 4,
     defenseValue: null,
-    boostValue: null,
+    boostValue: 2,
     effects: [],
     text: 'Quick melee attack',
     textEn: 'Quick melee attack',
@@ -195,7 +209,7 @@ const CARDS = [
     subType: 'Special',
     attackValue: null,
     defenseValue: 5,
-    boostValue: null,
+    boostValue: 2,
     effects: [],
     text: 'Enhanced defense',
     textEn: 'Enhanced defense',
@@ -207,15 +221,15 @@ const CARDS = [
     name: 'Acrobatics',
     nameEn: 'Acrobatics',
     nameRu: 'Акробатика',
-    cardType: 'MANEUVER',
+    cardType: 'VERSATILE',
     subType: 'Movement',
-    attackValue: null,
-    defenseValue: null,
-    boostValue: null,
+    attackValue: 2,
+    defenseValue: 2,
+    boostValue: 3,
     effects: [],
-    text: 'Move up to 3 zones',
-    textEn: 'Move up to 3 zones',
-    textRu: 'Переместитесь до 3 зон',
+    text: 'AFTER COMBAT: Move Daredevil up to 3 spaces.',
+    textEn: 'AFTER COMBAT: Move Daredevil up to 3 spaces.',
+    textRu: 'ПОСЛЕ БОЯ: Переместите Сорвиголову до 3 клеток.',
     heroName: 'Daredevil',
     count: 2,
   },
@@ -227,7 +241,7 @@ const CARDS = [
     subType: 'Special',
     attackValue: 6,
     defenseValue: null,
-    boostValue: null,
+    boostValue: 3,
     effects: [],
     text: 'Powerful attack with drawback',
     textEn: 'Powerful attack with drawback',
@@ -243,7 +257,7 @@ const CARDS = [
     subType: 'Special',
     attackValue: null,
     defenseValue: 3,
-    boostValue: null,
+    boostValue: 1,
     effects: [],
     text: 'Basic defense',
     textEn: 'Basic defense',
@@ -253,12 +267,11 @@ const CARDS = [
   },
 ];
 
-// Доски этот сид не создаёт. Синтетическая Cobble City 5×6 (cmuhgs4b2001mwik4f2b2xtf8) выведена
-// (docs/game-design/decisions/2026-10-04-real-boards-only.md). Доски игры: оригинальные карты
-// (prisma/seed-env-map-boards.ts, доска по умолчанию — Marmoreal · original map) и каталог
-// настоящих карт для веба (prisma/seed-all-scraped.ts).
-
 async function main() {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Refusing to run dev seed in production (NODE_ENV=production)');
+  }
+
   console.log('🌱 Seed: Создание тестовых данных...\n');
 
   for (const userData of TEST_USERS) {
@@ -277,7 +290,7 @@ async function main() {
       const hashedPassword = await bcrypt.hash(userData.password, 10);
       const emailVerifiedToken = crypto.randomBytes(32).toString('hex');
 
-      const result = await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx) => {
         const user = await tx.user.create({
           data: {
             email: userData.email,
@@ -299,7 +312,7 @@ async function main() {
         await tx.authAuditLog.create({
           data: {
             userId: user.id,
-            action: 'register',
+            action: 'USER_REGISTERED',
             success: true,
           },
         });
@@ -318,6 +331,23 @@ async function main() {
     await seedAiUser();
   } catch (error) {
     console.error('❌ Ошибка при создании AI-юзера:', error);
+  }
+
+  console.log('\n🗺️  Создание канонических досок...');
+  for (const file of fixtureFiles(undefined, false)) {
+    try {
+      const { fixture, sha256 } = loadTopologyFixture(file);
+      const row = topologyBoardRow(fixture, sha256, file);
+      const { id, ...data } = row;
+      await prisma.board.upsert({
+        where: { id },
+        create: row,
+        update: data,
+      });
+      console.log(`✅ Доска готова: ${row.name} (${row.id})`);
+    } catch (error) {
+      console.error(`❌ Ошибка при создании доски из ${file}:`, error);
+    }
   }
 
   console.log('\n🦸 Создание героев...');
@@ -380,14 +410,10 @@ async function main() {
     }
   }
 
-  console.log('\n📋 Тестовые аккаунты:');
-  console.log('┌─────────────────────────┬────────────────┬───────────────┐');
-  console.log('│ Email                   │ Username       │ Password      │');
-  console.log('├─────────────────────────┼────────────────┼───────────────┤');
+  console.log('\n📋 Тестовые аккаунты (пароль задан через SEED_USER_PASSWORD или dev-default):');
   TEST_USERS.forEach((u) => {
-    console.log(`│ ${u.email.padEnd(23)} │ ${u.username.padEnd(14)} │ ${u.password.padEnd(13)} │`);
+    console.log(`   - ${u.email} (${u.username})`);
   });
-  console.log('└─────────────────────────┴────────────────┴───────────────┘');
 
   console.log('\n🎮 Содержимое БД:');
   const heroCount = await prisma.hero.count();

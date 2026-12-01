@@ -35,7 +35,7 @@ describe('PresenceResolver', () => {
   describe('heartbeat', () => {
     it('should update user presence and return response', async () => {
       const mockUser = {
-        userId: 'user123',
+        id: 'user123',
         email: 'test@example.com',
         username: 'testuser',
       };
@@ -45,7 +45,7 @@ describe('PresenceResolver', () => {
       };
 
       const mockPresence = {
-        userId: mockUser.userId,
+        userId: mockUser.id,
         status: PresenceStatus.ONLINE,
         currentGameId: 'game456',
         lastSeenAt: Date.now(),
@@ -66,7 +66,7 @@ describe('PresenceResolver', () => {
       });
 
       expect(mockPresenceService.updatePresence).toHaveBeenCalledWith(
-        mockUser.userId,
+        mockUser.id,
         input.status,
         input.currentGameId,
       );
@@ -74,14 +74,14 @@ describe('PresenceResolver', () => {
 
     it('should use default status if not provided', async () => {
       const mockUser = {
-        userId: 'user123',
+        id: 'user123',
         email: 'test@example.com',
         username: 'testuser',
       };
       const input = { currentGameId: 'game456' };
 
       const mockPresence = {
-        userId: mockUser.userId,
+        userId: mockUser.id,
         status: PresenceStatus.ONLINE,
         currentGameId: 'game456',
         lastSeenAt: Date.now(),
@@ -92,7 +92,7 @@ describe('PresenceResolver', () => {
       await resolver.heartbeat(mockUser, input);
 
       expect(mockPresenceService.updatePresence).toHaveBeenCalledWith(
-        mockUser.userId,
+        mockUser.id,
         PresenceStatus.ONLINE,
         'game456',
       );

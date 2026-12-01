@@ -124,7 +124,7 @@ export class LeaderboardService {
         return;
       }
 
-      multi.zadd('leaderboard:overall', currentElo.toString(), userId);
+      multi.zadd('leaderboard:all', currentElo.toString(), userId);
 
       if (weeklyElo !== undefined) {
         multi.zadd('leaderboard:weekly', weeklyElo.toString(), userId);
@@ -153,7 +153,7 @@ export class LeaderboardService {
         return;
       }
 
-      multi.zrem('leaderboard:overall', userId);
+      multi.zrem('leaderboard:all', userId);
       multi.zrem('leaderboard:weekly', userId);
       multi.del(`leaderboard:meta:${userId}`);
 

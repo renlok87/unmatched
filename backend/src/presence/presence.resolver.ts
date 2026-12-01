@@ -1,12 +1,15 @@
-import { Resolver, Mutation, Query, Args, Subscription } from '@nestjs/graphql';
+import { Resolver, Mutation, Query, Args, Subscription, Int } from '@nestjs/graphql';
+import { ForbiddenException, UseGuards } from '@nestjs/common';
+import { GqlAuthGuard } from '../auth/guards/gql-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { PresenceService } from './presence.service';
 import { HeartbeatResponse, OnlineUsersResponse, Presence } from './dto/presence.dto';
 import { HeartbeatInput } from './dto/heartbeat.dto';
-import { PresenceData, PresenceStatus } from './models/presence.model';
+import { PresenceStatus } from './models/presence.model';
 
 interface UserPayload {
-  userId: string;
+  id: string;
+  userId?: string;
   email: string;
   username: string;
 }
@@ -16,12 +19,17 @@ export class PresenceResolver {
   constructor(private readonly presenceService: PresenceService) {}
 
   @Mutation(() => HeartbeatResponse)
+  @UseGuards(GqlAuthGuard)
   async heartbeat(
     @CurrentUser() user: UserPayload,
     @Args('input') input: HeartbeatInput,
   ): Promise<HeartbeatResponse> {
+    const userId = user?.id ?? user?.userId;
+    if (!userId) {
+      throw new ForbiddenException('Not authenticated');
+    }
     const status = input.status ?? PresenceStatus.ONLINE;
-    const presence = await this.presenceService.updatePresence(user.userId, status, input.currentGameId);
+    const presence = await this.presenceService.updatePresence(userId, status, input.currentGameId);
 
     return {
       presence: {
@@ -35,6 +43,7 @@ export class PresenceResolver {
   }
 
   @Query(() => Presence, { nullable: true })
+  @UseGuards(GqlAuthGuard)
   async getPresence(@Args('userId', { type: () => String }) userId: string): Promise<Presence | null> {
     const presence = await this.presenceService.getPresence(userId);
 
@@ -51,6 +60,7 @@ export class PresenceResolver {
   }
 
   @Query(() => OnlineUsersResponse)
+  @UseGuards(GqlAuthGuard)
   async getOnlineUsers(): Promise<OnlineUsersResponse> {
     const userIds = await this.presenceService.getOnlineUserIds();
 
@@ -60,25 +70,25 @@ export class PresenceResolver {
     };
   }
 
-  @Query(() => Number)
+  @Query(() => Int)
+  @UseGuards(GqlAuthGuard)
   async getOnlineCount(): Promise<number> {
     return this.presenceService.getOnlineCount();
   }
 
   @Subscription(() => Presence, {
     filter: (payload: any, variables: any) => {
-      if (!variables.userIds || variables.userIds.length === 0) {
+      if (!variables?.userIds || variables.userIds.length === 0) {
         return true;
       }
-      return variables.userIds.includes(payload.presenceUpdated.userId);
+      return variables.userIds.includes(payload?.presenceUpdated?.userId);
     },
   })
+  @UseGuards(GqlAuthGuard)
   presenceUpdated(
     @Args('userIds', { nullable: true, type: () => [String] })
-    userIds?: string[],
-  ): AsyncIterator<Presence> {
-    return this.presenceService.subscribeToPresenceUpdates((presence) => ({
-      presenceUpdated: presence,
-    })) as any;
+    _userIds?: string[],
+  ): AsyncIterableIterator<{ presenceUpdated: Presence }> {
+    return this.presenceService.asyncIteratorForPresence();
   }
 }

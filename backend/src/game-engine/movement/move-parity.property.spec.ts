@@ -93,6 +93,7 @@ interface RandomState {
   moverId: string;
   ownerId: string;
   boostCardId?: string;
+  boostHasPrintedValue: boolean;
   allowance: number;
   passThrough: boolean;
 }
@@ -145,6 +146,7 @@ function randomState(random: () => number, board: MoveFixtureBoard, index: numbe
     moverId: mover.id,
     ownerId: mover.ownerId,
     boostCardId: boost === undefined ? undefined : 'boost',
+    boostHasPrintedValue: boost === undefined || typeof boost === 'number',
     allowance,
     passThrough: random() < 0.3,
   };
@@ -235,12 +237,22 @@ describe(`MS-AT-06 property: ${STATES} random states, seed 0x${SEED.toString(16)
         });
         expect(new Set([reach.start, ...path].map(posKey)).size).toBe(path.length + 1);
         const verdict = validator.validateManeuver(state, moverId, boostCardId, path, ownerId);
-        expect({ where, end, path, verdict }).toEqual({
-          where,
-          end,
-          path,
-          verdict: { valid: true },
-        });
+        if (rs.boostHasPrintedValue) {
+          expect({ where, end, path, verdict }).toEqual({
+            where,
+            end,
+            path,
+            verdict: { valid: true },
+          });
+        } else {
+          expect({ where, end, path, valid: verdict.valid, code: verdict.code }).toEqual({
+            where,
+            end,
+            path,
+            valid: false,
+            code: 'BOOST_NO_VALUE',
+          });
+        }
       }
 
       // 3. client not stricter: anything the validator accepts ends inside the reach

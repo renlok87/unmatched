@@ -38,7 +38,12 @@ import re
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
+_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import load_json, repo_root, sha256_file  # noqa: E402
+
+REPO = repo_root(Path(__file__))
 REGISTRY = "docs/art-pipeline/asset-registry.json"
 CSV_03 = "docs/game-design/visual/03-asset-registry.csv"
 CONTENT = "unreal/Unmatched/Content"
@@ -64,46 +69,14 @@ def _utf8_streams() -> None:
                 pass
 
 
-def load_json(path: Path):
-    return json.loads(Path(path).read_text(encoding="utf-8-sig"))
-
-
 # ------------------------------------------------------------------------------------------------ asset-registry.json
 def _line(o) -> str:
     return json.dumps(o, ensure_ascii=False)
 
 
 def render_entry(obj: dict) -> str:
-    """Запись в стиле asset-registry.json: отступ записи 4, ключи 6; слои развёрнуты (ключи слоя 10, пути 12 —
-    по строке); evidence / plannedPaths / acceptanceEvidence — по строке на объект; остальное — в одну строку."""
-    out = ["    {"]
-    keys = list(obj)
-    for i, k in enumerate(keys):
-        v, comma = obj[k], "," if i < len(keys) - 1 else ""
-        if k == "layers" and v:
-            out.append('      "layers": [')
-            for j, layer in enumerate(v):
-                out.append("        {")
-                lk = list(layer)
-                for m, kk in enumerate(lk):
-                    c2 = "," if m < len(lk) - 1 else ""
-                    if kk == "paths" and layer[kk]:
-                        out.append('          "paths": [')
-                        out += ["            " + _line(x) + ("," if n < len(layer[kk]) - 1 else "")
-                                for n, x in enumerate(layer[kk])]
-                        out.append("          ]" + c2)
-                    else:
-                        out.append(f"          {_line(kk)}: {_line(layer[kk])}{c2}")
-                out.append("        }" + ("," if j < len(v) - 1 else ""))
-            out.append("      ]" + comma)
-        elif k in LIST_KEYS and v:
-            out.append(f"      {_line(k)}: [")
-            out += ["        " + _line(x) + ("," if n < len(v) - 1 else "") for n, x in enumerate(v)]
-            out.append("      ]" + comma)
-        else:
-            out.append(f"      {_line(k)}: {_line(v)}{comma}")
-    out.append("    }")
-    return "\n".join(out)
+    """Запись в стиле asset-registry.json: стандартный indent=2 со сдвигом на 4 пробела (как в файле)."""
+    return "\n".join("    " + ln for ln in json.dumps(obj, ensure_ascii=False, indent=2).splitlines())
 
 
 def entry_span(lines: list, asset_id: str) -> tuple[int, int] | None:
@@ -129,7 +102,7 @@ def sha_of(path: str, repo: Path) -> str:
     p = repo / CONTENT / (path[len("/Game/"):] + ".uasset") if path.startswith("/Game/") else repo / path
     if not p.is_file():
         raise WriterError(f'"sha256": "auto": нет файла {p}')
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    return sha256_file(p)
 
 
 def fill_auto_sha(entry: dict, repo: Path) -> int:

@@ -140,11 +140,12 @@ model AuthAuditLog {
   id           String   @id @default(cuid())
   userId       String?
   user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
-  action       String   // login, logout, register, password_reset, etc.
+  action       String   // AuditEventType enum values (USER_LOGIN, LOGIN_FAILED, USER_LOGOUT, etc.)
   success      Boolean
   ipAddress    String?
   userAgent    String?
   errorMessage String?
+  metadata     Json?
   createdAt    DateTime @default(now())
 
   @@index([userId])

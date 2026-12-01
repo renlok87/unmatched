@@ -41,9 +41,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import art_worktree_path, load_json, repo_root, sha256_file  # noqa: E402
+
+REPO_ROOT = repo_root(Path(__file__))
 DEFAULT_REGISTRY = REPO_ROOT / "docs" / "art-pipeline" / "asset-registry.json"
-DEFAULT_ART_WORKTREE = Path("C:/Users/ren/.codex/worktrees/art-foundation/unmached")
+DEFAULT_ART_WORKTREE = art_worktree_path()
 
 # Ordered: a child record may not be further along than its parent.
 STATUS_ORDER = ["не начато", "предложено", "измерено", "технически импортировано", "художественно принято"]
@@ -126,11 +131,7 @@ class GitState:
 
 
 def sha256_of(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return sha256_file(path)
 
 
 def load_csv_column(path: Path, column: str) -> set[str]:
@@ -387,7 +388,7 @@ def main() -> int:
     except Exception:
         pass
 
-    registry = json.loads(args.registry.read_text(encoding="utf-8"))
+    registry = load_json(args.registry)
     art = args.art_worktree if args.art_worktree and args.art_worktree.exists() else None
     roots = {"repo": REPO_ROOT, "art-worktree": art}
     git = {"repo": GitState(REPO_ROOT)}
@@ -395,7 +396,8 @@ def main() -> int:
 
     rep = Report()
     if art is None:
-        rep.warn(f"art worktree not found at {args.art_worktree}; art-worktree paths skipped")
+        where_art = args.art_worktree if args.art_worktree is not None else "UNMATCHED_ART_WORKTREE (unset)"
+        rep.warn(f"art worktree not found at {where_art}; art-worktree paths skipped")
     validate(registry, roots, git, rep)
 
     assets = registry.get("assets", [])

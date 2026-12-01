@@ -36,17 +36,17 @@ x-backend: &backend
     dockerfile: Dockerfile
   working_dir: /app
   entrypoint: [node, dist/src/main]
+  env_file:
+    - path: ./backend/.env
+      required: false
   volumes:
     - ./backend:/app
     - backend_node_modules:/app/node_modules
 
 x-backend-env: &backend-env
   REDIS_PORT: 6379
-  JWT_SECRET: your-super-secret-jwt-key-change-in-production
-  JWT_REFRESH_SECRET: your-super-secret-refresh-token-key-change-in-production
   NODE_ENV: development
-  FRONTEND_URL: http://localhost:5173
-  DISABLE_CACHE: 'true'
+  FRONTEND_URL: http://localhost:5174
 
 services:
   s04-postgres:

@@ -455,18 +455,13 @@ export const SCENARIOS: Scenario[] = [
   // --- boost-* (MS-E-07..09, 13, 78, 79, 81) ---
   {
     name: 'boost-marmoreal-null-with-move',
-    description: 'boost with a card without printed BOOST: server takes +0 today',
+    description: 'boost with a card without printed BOOST: rejected with BOOST_NO_VALUE (RL-07 / MS-E-07)',
     cases: ['MS-E-07'],
     board: 'marmoreal',
     layer: 'executor',
     fighters: [medusa('M13'), arthur('M31')],
     hand: [card('c-null', null)],
     draft: { moves: [to('medusa', 'M02')], boostCardId: 'c-null' },
-    pendingRuleChange: {
-      task: 'MS-T-20',
-      rule: 'RL-07 / MS-E-07 (R6 S6)',
-      server: 'BOOST_NO_VALUE',
-    },
   },
   {
     name: 'boost-marmoreal-zero-small',

@@ -692,5 +692,6 @@ private:
   FString CombatTargetId;
   TSet<FString> PendingTargetIds;
   TSet<uint64> ReachableCells;
+  UPROPERTY()
   TArray<TObjectPtr<AActor>> HighlightTiles;
 };

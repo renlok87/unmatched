@@ -54,8 +54,13 @@ import re
 import sys
 from pathlib import Path
 
+_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import load_json as _load_json, repo_root  # noqa: E402
+
 SCHEMA = "unmatched.registration-check/1"
-REPO_DEFAULT = Path(__file__).resolve().parents[2]
+REPO_DEFAULT = repo_root(Path(__file__))
 CLIPS = ("Idle", "LungeAttack", "HitReact", "DeathSettle")
 ITEMS = ("specs", "audio", "cue", "cook", "names", "de010", "de011", "manifest", "sheet", "rig", "bench", "registry",
          "card")

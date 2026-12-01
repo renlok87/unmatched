@@ -53,11 +53,11 @@ export class AdminResolver {
   }
 
   // ============================================
-  // HEROES (ADMIN ONLY MUTATIONS)
+  // HEROES (MODERATOR READ / ADMIN MUTATIONS)
   // ============================================
 
   @Query(() => AdminHeroDto, { name: 'adminHero' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async getHero(@Args('id') id: string) {
     return await this.adminService.getHero(id);
   }
@@ -84,11 +84,11 @@ export class AdminResolver {
   }
 
   // ============================================
-  // CARDS (ADMIN ONLY MUTATIONS)
+  // CARDS (MODERATOR READ / ADMIN MUTATIONS)
   // ============================================
 
   @Query(() => AdminCardDto, { name: 'adminCard' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async getCard(@Args('id') id: string) {
     return await this.adminService.getCard(id);
   }
@@ -115,11 +115,11 @@ export class AdminResolver {
   }
 
   // ============================================
-  // BOARDS (ADMIN ONLY MUTATIONS)
+  // BOARDS (MODERATOR READ / ADMIN MUTATIONS)
   // ============================================
 
   @Query(() => AdminBoardDto, { name: 'adminBoard' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async getBoard(@Args('id') id: string) {
     return await this.adminService.getBoard(id);
   }
@@ -146,17 +146,17 @@ export class AdminResolver {
   }
 
   // ============================================
-  // USERS (AUTH REQUIRED FOR READ, ADMIN FOR MUTATIONS)
+  // USERS (ADMIN ONLY — CONTAINS PII)
   // ============================================
 
   @Query(() => UserDto, { name: 'adminUser' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, AdminGuard)
   async getUser(@Args('id') id: string) {
     return await this.adminService.getUser(id);
   }
 
   @Query(() => PaginatedUsersDto, { name: 'usersList' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, AdminGuard)
   async getUsersList(
     @Args('page', { type: () => Int, nullable: true }) page?: number,
     @Args('limit', { type: () => Int, nullable: true }) limit?: number,
@@ -169,7 +169,7 @@ export class AdminResolver {
 
   // Alias для Refine (singular form)
   @Query(() => PaginatedUsersDto, { name: 'userList' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, AdminGuard)
   async getUserList(
     @Args('page', { type: () => Int, nullable: true }) page?: number,
     @Args('limit', { type: () => Int, nullable: true }) limit?: number,
@@ -202,11 +202,11 @@ export class AdminResolver {
   }
 
   // ============================================
-  // CARDS LIST (NEW - AUTH REQUIRED)
+  // CARDS LIST (MODERATOR REQUIRED)
   // ============================================
 
   @Query(() => CardsPaginatedDto, { name: 'cardsList' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async getCardsList(
     @Args('page', { type: () => Int, nullable: true }) page?: number,
     @Args('limit', { type: () => Int, nullable: true }) limit?: number,
@@ -220,7 +220,7 @@ export class AdminResolver {
 
   // Alias для Refine (singular form)
   @Query(() => CardsPaginatedDto, { name: 'cardList' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async getCardList(
     @Args('page', { type: () => Int, nullable: true }) page?: number,
     @Args('limit', { type: () => Int, nullable: true }) limit?: number,
@@ -233,11 +233,11 @@ export class AdminResolver {
   }
 
   // ============================================
-  // HEROES LIST (AUTH REQUIRED)
+  // HEROES LIST (MODERATOR REQUIRED)
   // ============================================
 
   @Query(() => HeroesPaginatedDto, { name: 'heroesList' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async getHeroesList(
     @Args('page', { type: () => Int, nullable: true }) page?: number,
     @Args('limit', { type: () => Int, nullable: true }) limit?: number,
@@ -250,7 +250,7 @@ export class AdminResolver {
 
   // Alias для Refine (singular form)
   @Query(() => HeroesPaginatedDto, { name: 'heroList' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async getHeroList(
     @Args('page', { type: () => Int, nullable: true }) page?: number,
     @Args('limit', { type: () => Int, nullable: true }) limit?: number,
@@ -262,11 +262,11 @@ export class AdminResolver {
   }
 
   // ============================================
-  // BOARDS LIST (AUTH REQUIRED)
+  // BOARDS LIST (MODERATOR REQUIRED)
   // ============================================
 
   @Query(() => BoardsPaginatedDto, { name: 'boardsList' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async getBoardsList(
     @Args('page', { type: () => Int, nullable: true }) page?: number,
     @Args('limit', { type: () => Int, nullable: true }) limit?: number,
@@ -279,7 +279,7 @@ export class AdminResolver {
 
   // Alias для Refine (singular form)
   @Query(() => BoardsPaginatedDto, { name: 'boardList' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async getBoardList(
     @Args('page', { type: () => Int, nullable: true }) page?: number,
     @Args('limit', { type: () => Int, nullable: true }) limit?: number,
@@ -291,11 +291,11 @@ export class AdminResolver {
   }
 
   // ============================================
-  // GAMES LIST (NEW - AUTH REQUIRED)
+  // GAMES LIST (MODERATOR REQUIRED)
   // ============================================
 
   @Query(() => GamesPaginatedDto, { name: 'gamesList' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async getGamesList(
     @Args('page', { type: () => Int, nullable: true }) page?: number,
     @Args('limit', { type: () => Int, nullable: true }) limit?: number,
@@ -308,7 +308,7 @@ export class AdminResolver {
 
   // Alias для Refine (singular form)
   @Query(() => GamesPaginatedDto, { name: 'gameList' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async getGameList(
     @Args('page', { type: () => Int, nullable: true }) page?: number,
     @Args('limit', { type: () => Int, nullable: true }) limit?: number,
@@ -320,7 +320,7 @@ export class AdminResolver {
   }
 
   @Query(() => AdminGameDto, { name: 'adminGame' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async getGame(@Args('id') id: string) {
     return await this.adminService.getGameById(id);
   }
@@ -334,7 +334,7 @@ export class AdminResolver {
   }
 
   // ============================================
-  // AUDIT LOGS (NEW - MODERATOR REQUIRED)
+  // AUDIT LOGS (MODERATOR REQUIRED)
   // ============================================
 
   @Query(() => AuditLogsPaginatedDto, { name: 'auditLogs' })
@@ -344,8 +344,11 @@ export class AdminResolver {
     @Args('limit', { type: () => Int, nullable: true }) limit?: number,
     @Args('userId', { nullable: true, type: () => String }) userId?: string,
   ) {
-    const take = limit || 50;
-    const skip = ((page || 1) - 1) * take;
+    const safePage = Number.isFinite(page) ? Math.max(1, Math.trunc(page as number)) : 1;
+    const take = Number.isFinite(limit)
+      ? Math.min(100, Math.max(1, Math.trunc(limit as number)))
+      : 50;
+    const skip = (safePage - 1) * take;
 
     const { items, total } = await this.auditService.getAuditLogsPaginated(
       { userId },
@@ -355,10 +358,9 @@ export class AdminResolver {
 
     return {
       items: items.map((log) => {
-        // У модели AuthAuditLog нет колонки metadata — собираем из реальных полей
-        const metadata: Record<string, string> = {};
-        if (log.userAgent) metadata.userAgent = log.userAgent;
-        if (log.errorMessage) metadata.errorMessage = log.errorMessage;
+        const metadata: Record<string, unknown> = { ...(log.metadata ?? {}) };
+        if (log.userAgent && metadata.userAgent === undefined) metadata.userAgent = log.userAgent;
+        if (log.errorMessage && metadata.errorMessage === undefined) metadata.errorMessage = log.errorMessage;
 
         return {
           id: log.id || '',
@@ -377,11 +379,11 @@ export class AdminResolver {
   }
 
   // ============================================
-  // MATCHMAKING QUEUE (NEW - AUTH REQUIRED)
+  // MATCHMAKING QUEUE (MODERATOR REQUIRED)
   // ============================================
 
   @Query(() => MatchmakingQueueDto, { name: 'matchmakingQueue' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, ModeratorGuard)
   async getMatchmakingQueue() {
     return await this.adminService.getMatchmakingQueue();
   }

@@ -2174,6 +2174,7 @@ void AS08FlowGameMode::RefreshUmCombat() {
 // ------------------------------------------------------------------------------------------------ VS-3 SC-01
 
 void AS08FlowGameMode::TickUmScreenShots() {
+#if !UE_BUILD_SHIPPING
   // ВР-SC14 (evidence queue I-03): the first frame of every UI-SCR-* id + state of this run, <UI-ID>-<state>.png in the
   // shot directory; the frame is the evidence queue's (it orders it after a shot in flight)
   if (!UmHud.IsValid() || S09ShotDir.IsEmpty()) return;
@@ -2206,6 +2207,7 @@ void AS08FlowGameMode::TickUmScreenShots() {
     TakeEvidenceShot(S09ShotDir / File);
     break;  // one request per frame; the next state waits for the next tick
   }
+#endif
 }
 
 // ------------------------------------------------------------------------------------------------ VS-4 HB-35 / HB-37
@@ -2265,7 +2267,9 @@ void AS08FlowGameMode::BuildUmPending() {
           const bool bOk = S.CommandUi.SelectPendingOption(Index, Reason);
           FS08Trace::Write(FString::Printf(TEXT("HUD-PENDING option=%d ok=%d"), Index, bOk ? 1 : 0));
           if (!bOk) {
-            S.Toast = TEXT("option rejected: ") + Reason;
+            FFormatNamedArguments ToastArgs;
+            ToastArgs.Add(TEXT("reason"), FText::FromString(Reason));
+            S.Toast = UmText::Format(EUmTable::Hud, TEXT("hud.toast.option_rejected"), ToastArgs).ToString();
             S.ToastUntil = S.Elapsed + 3.0f;
           }
           S.RefreshHud();
@@ -2277,7 +2281,9 @@ void AS08FlowGameMode::BuildUmPending() {
           const bool bOk = S.CommandUi.TogglePendingCard(InstanceId, S.EffectiveSnapshot(), Reason);
           FS08Trace::Write(FString::Printf(TEXT("HUD-PENDING card toggle ok=%d picked=%d"), bOk ? 1 : 0, S.CommandUi.PendingCardIds.Num()));
           if (!bOk) {
-            S.Toast = TEXT("pick rejected: ") + Reason;
+            FFormatNamedArguments ToastArgs;
+            ToastArgs.Add(TEXT("reason"), FText::FromString(Reason));
+            S.Toast = UmText::Format(EUmTable::Hud, TEXT("hud.toast.pick_rejected"), ToastArgs).ToString();
             S.ToastUntil = S.Elapsed + 3.0f;
           }
           S.RefreshHud();
@@ -3213,8 +3219,11 @@ void AS08FlowGameMode::TickUmZoneBadges() {
   float MX = -1.0f, MY = -1.0f;
   const bool bMouse = PC->GetMousePosition(MX, MY);
   // hidden: no live board, the result, a combat on screen, a modal over the field, the pointer over a HUD block
-  const bool bBlocked = !Hud.bValid || IsResultScreenShown() || CommandUi.Combat.bPresent || CombatStage.IsActive() || bInspecting ||
-                        DeckPanel.IsOpen() || !bMouse || CursorOverHud();
+  // AUD-P1-32 (Contract 2.3): block board raypicks while any modal or flow screen covers the board
+  const bool bBlocked = !Hud.bValid || IsResultScreenShown() || Hud.bGameOver ||
+                        (Flow.IsValid() && Flow->IsRoomAborted()) || UmEndOwnsInput() || UmPauseShown() ||
+                        UmInspectShown() || UmFlowScreensCoverLegacy() || CommandUi.Combat.bPresent ||
+                        CombatStage.IsActive() || bInspecting || DeckPanel.IsOpen() || !bMouse || CursorOverHud();
   if (!bBlocked) {
     // the pick only when the pointer moved or every few frames (a still pointer over a moving camera)
     const FVector2D Mouse(MX, MY);
@@ -3366,12 +3375,21 @@ void AS08FlowGameMode::HandleUmLogInspect(const FString& CardId) {
 
 void AS08FlowGameMode::TickUmInspect() {
   if (!UmInspectOnUmg() || !UmHud->bLayout) return;
+#if !UE_BUILD_SHIPPING
   TickUmInspectShots();  // VS-4 V4 evidence (opt-in -S08InspectShots)
+#endif
   FUmHudRuntime& R = *UmHud;
   UUmScreenInspect* S = R.Inspect.Get();
   S->ApplyCanvas(R.Layout.CanvasSu, R.Layout.bClassS, R.Layout.PxPerSu);
+  // AUD-P0-26 (Contract 2.3): close INSPECT whenever a higher-priority modal (Reconnect / Aborted / GameOver / Pause) is active
+  const bool bHigherModal = UmEndOwnsInput() || UmPauseShown() || IsResultScreenShown() || Hud.bGameOver ||
+                            (Flow.IsValid() && Flow->IsRoomAborted());
+  if (bHigherModal && bInspecting) {
+    bInspecting = false;
+    R.bInspectDeck = false;
+  }
   // the live match only (the result screen takes the picture)
-  const bool bWant = bInspecting && Hud.bValid && !IsResultScreenShown();
+  const bool bWant = bInspecting && Hud.bValid && !bHigherModal;
   if (!bWant) {
     if (S->IsOpen()) S->Close(TEXT("owner"));
     R.InspectKey.Reset();
@@ -3400,9 +3418,17 @@ void AS08FlowGameMode::TickUmInspect() {
 
 bool AS08FlowGameMode::UmInspectOwnsInput() {
   if (!UmInspectOnUmg() || !Flow.IsValid() || Flow->GetStage() != ES08Stage::Started) return false;
+  // AUD-P0-26 (Contract 2.3): yield to higher-priority modals (Reconnect / Aborted / GameOver / Pause)
+  const bool bHigherModal = UmEndOwnsInput() || UmPauseShown() || IsResultScreenShown() || Hud.bGameOver || Flow->IsRoomAborted();
+  UUmScreenInspect* S = UmHud->Inspect.Get();
+  if (bHigherModal) {
+    if (S && S->IsOpen()) S->Close(TEXT("modal-priority"));
+    bInspecting = false;
+    UmHud->bInspectDeck = false;
+    return false;
+  }
   APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
   if (!PC) return false;
-  UUmScreenInspect* S = UmHud->Inspect.Get();
   if (S->IsOpen()) {
     // 04 §1: the input outside a modal is closed - its keys are the modal's, nothing reaches the board or a command
     for (const FKey& K : {EKeys::Escape, EKeys::I, EKeys::Tab, EKeys::BackSpace}) {

@@ -19,6 +19,7 @@ import {
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { GamePhase } from './create-game.dto';
+import { MAX_GRID_SIZE } from '../../game-engine/models';
 
 /**
  * Типы игровых событий для подписок
@@ -66,13 +67,13 @@ export class PositionInput {
   @Field(() => Int)
   @IsInt()
   @Min(0)
-  @Max(19)
+  @Max(MAX_GRID_SIZE - 1)
   x: number;
 
   @Field(() => Int)
   @IsInt()
   @Min(0)
-  @Max(19)
+  @Max(MAX_GRID_SIZE - 1)
   y: number;
 }
 

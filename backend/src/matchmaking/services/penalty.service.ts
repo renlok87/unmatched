@@ -32,12 +32,13 @@ export class PenaltyService {
     const record = await this.getPenaltyRecord(userId);
     const tempBan = await this.getTempBan(userId);
 
-    const canJoinQueue = !tempBan || tempBan.expiresAt < new Date();
+    const banExpiresAt = tempBan?.expiresAt ? new Date(tempBan.expiresAt) : undefined;
+    const canJoinQueue = !banExpiresAt || banExpiresAt.getTime() < Date.now();
 
     return {
       canJoinQueue,
       declineCount: record?.declineCount || 0,
-      tempBanUntil: tempBan?.expiresAt,
+      tempBanUntil: banExpiresAt,
       penaltyElo: canJoinQueue ? PENALTY_CONFIG.ELO_PENALTY : undefined,
     };
   }
@@ -145,9 +146,10 @@ export class PenaltyService {
   /**
    * Проверить, находится ли пользователь в окне decline
    */
-  private isWithinDeclineWindow(lastDeclineAt: Date): boolean {
-    const windowStart = new Date(Date.now() - PENALTY_CONFIG.DECLINE_WINDOW_HOURS * 60 * 60 * 1000);
-    return lastDeclineAt > windowStart;
+  private isWithinDeclineWindow(lastDeclineAt: Date | string): boolean {
+    const windowStartMs = Date.now() - PENALTY_CONFIG.DECLINE_WINDOW_HOURS * 60 * 60 * 1000;
+    const lastMs = new Date(lastDeclineAt).getTime();
+    return Number.isFinite(lastMs) && lastMs > windowStartMs;
   }
 
   /**

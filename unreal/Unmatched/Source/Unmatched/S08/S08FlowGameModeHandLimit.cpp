@@ -16,6 +16,7 @@
 #include "S08TraceLog.h"
 #include "S08UserSettings.h"
 #include "S08WhyText.h"
+#include "UI/UmText.h"
 #include "Styling/CoreStyle.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Layout/SBox.h"
@@ -37,6 +38,10 @@ TSharedRef<SWidget> AS08FlowGameMode::BuildHandLimitHint() {
   ArtHud.PendingTrace.Add(FString::Printf(TEXT("HUD-HINT config ruleHints=%d saved=%d limitDefault=%d"),
                                           bRuleHints ? 1 : 0, Saved && Saved->bRuleHints ? 1 : 0,
                                           FS09HandLimitHint::DefaultLimit));
+  TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
+  const FText CloseHint = UmText::Has(EUmTable::Ms, TEXT("ms.hint.close"))
+                              ? UmText::Get(EUmTable::Ms, TEXT("ms.hint.close"))
+                              : FText::FromString(S08WhyText::En(FName(TEXT("ms.hint.close"))));
   return SAssignNew(HandHintBox, SBox)
       .Visibility(EVisibility::Collapsed)
       .Padding(FMargin(0.0f, 0.0f, 0.0f, 6.0f))
@@ -47,8 +52,8 @@ TSharedRef<SWidget> AS08FlowGameMode::BuildHandLimitHint() {
            .VAlign(VAlign_Fill)
            .ContentPadding(FMargin(12.0f, 6.0f, 12.0f, 8.0f))
            .ButtonColorAndOpacity(HintSrgb(0x5A, 0x46, 0x1E))
-           .OnClicked_Lambda([this]() {
-             DismissHandLimitHint();
+           .OnClicked_Lambda([WeakSelf]() {
+             if (AS08FlowGameMode* Self = WeakSelf.Get()) Self->DismissHandLimitHint();
              return FReply::Handled();
            })
            [SNew(SVerticalBox) +
@@ -58,7 +63,7 @@ TSharedRef<SWidget> AS08FlowGameMode::BuildHandLimitHint() {
                      .ColorAndOpacity(FSlateColor(HintSrgb(0xFF, 0xE6, 0xA8)))] +
             SVerticalBox::Slot().AutoHeight().Padding(0.0f, 3.0f, 0.0f, 0.0f)
                 [SNew(STextBlock)
-                     .Text(FText::FromString(S08WhyText::En(FName(TEXT("ms.hint.close")))))
+                     .Text(CloseHint)
                      .Font(FCoreStyle::GetDefaultFontStyle("Regular", 12))
                      .ColorAndOpacity(FSlateColor(HintSrgb(0xEC, 0xE4, 0xD0)))]]];
 }
@@ -77,10 +82,16 @@ void AS08FlowGameMode::FeedHandLimitHint(const FS08Snapshot& Snapshot) {
                                      Own->HandCount, Limit));
   }
   if (Event.bShown) {
-    TMap<FString, FString> Args;
-    Args.Add(TEXT("n"), FString::FromInt(HandLimitHint.ShownLimit()));
     if (HandHintText.IsValid()) {
-      HandHintText->SetText(FText::FromString(S08WhyText::En(FName(TEXT("ms.hint.hand.limit")), Args)));
+      if (UmText::Has(EUmTable::Ms, TEXT("ms.hint.hand.limit"))) {
+        FFormatNamedArguments FormatArgs;
+        FormatArgs.Add(TEXT("n"), HandLimitHint.ShownLimit());
+        HandHintText->SetText(UmText::Format(EUmTable::Ms, TEXT("ms.hint.hand.limit"), FormatArgs));
+      } else {
+        TMap<FString, FString> Args;
+        Args.Add(TEXT("n"), FString::FromInt(HandLimitHint.ShownLimit()));
+        HandHintText->SetText(FText::FromString(S08WhyText::En(FName(TEXT("ms.hint.hand.limit")), Args)));
+      }
     }
     FS08Trace::Write(FString::Printf(TEXT("HUD-HINT rule=hand-limit show seq=%d hand=%d/%d turn=%s phase=%s blocking=0"),
                                      Snapshot.SequenceNumber, Own->HandCount, Limit,

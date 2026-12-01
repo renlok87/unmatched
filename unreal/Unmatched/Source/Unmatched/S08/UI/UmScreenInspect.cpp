@@ -928,8 +928,8 @@ bool UUmScreenInspect::CanToggleLang() const {
   if (Model.Mode != EUmInspectMode::Own && Model.Mode != EUmInspectMode::DeckCard) return false;
   const FS09CardView Shown = ShownCard();
   const FString Slug = UmCardWidget::Slug(Shown.Name);
-  return !Model.HeroSlug.IsEmpty() && !Slug.IsEmpty() && UmCardMedia::FindCard(Model.HeroSlug, Slug, TEXT("ru")) &&
-         UmCardMedia::FindCard(Model.HeroSlug, Slug, TEXT("en"));
+  return !Model.HeroSlug.IsEmpty() && !Slug.IsEmpty() && UmCardMedia::FindCard(Model.HeroSlug, Slug, TEXT("ru"), false) &&
+         UmCardMedia::FindCard(Model.HeroSlug, Slug, TEXT("en"), false);
 }
 
 void UUmScreenInspect::ToggleLang() {

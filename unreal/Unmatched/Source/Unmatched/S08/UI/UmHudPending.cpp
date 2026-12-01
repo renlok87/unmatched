@@ -5,10 +5,12 @@
 #include "../../S09/S09PendingPresent.h"
 #include "../S08AnimatedIconWidget.h"
 #include "../S08ArtHud.h"
+#include "../S08IconMotion.h"
 #include "UmButton.h"
 #include "UmCardWidget.h"
 #include "UmDeckRow.h"
 #include "UmGameHud.h"
+#include "UmHudScale.h"
 #include "UmHudStatusLine.h"
 #include "UmHudTheme.h"
 #include "UmText.h"
@@ -506,19 +508,66 @@ FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Kn
     return bRu ? TEXT("Джекил и Хайд") : TEXT("Jekyll & Hyde");
   }
   if (Head.Id.StartsWith(TEXT("blackbeard-action:"))) {
+    if (OutText && !bRu) *OutText = TEXT("Pay 1 doubloon to gain 1 action?");
     return bRu ? TEXT("Чёрная Борода") : TEXT("Blackbeard");
   }
   if (Head.Id.StartsWith(TEXT("pandora:"))) {
+    if (OutText && !bRu) {
+      *OutText = Head.Id.EndsWith(TEXT(":OPEN"))     ? TEXT("Open Pandora's Box.")
+                 : Head.Id.EndsWith(TEXT(":DAMAGE")) ? TEXT("Pandora takes damage from the opened miseries.")
+                                                     : TEXT("Open another misery card or stop.");
+    }
     return bRu ? TEXT("Ящик Пандоры") : TEXT("Pandora's Box");
   }
-  if (Head.Id.StartsWith(TEXT("sisters-spell:"))) {
+  if (Head.Id.StartsWith(TEXT("sisters-spell:")) || Head.Id.StartsWith(TEXT("sisters-spell-target:"))) {
+    if (OutText && !bRu) {
+      if (Head.Id.StartsWith(TEXT("sisters-spell:"))) {
+        *OutText = TEXT("Choose a Wayward Sisters spell.");
+      } else if (Head.Text.Contains(TEXT("восстановить"))) {
+        *OutText = TEXT("Draw a card and recover 1 health.");
+      } else if (Head.Text.Contains(TEXT("Передвинуть"))) {
+        *OutText = TEXT("Move a fighter up to 3 spaces.");
+      } else if (Head.Text.Contains(TEXT("урон"))) {
+        *OutText = TEXT("Deal 1 damage to a fighter in a shared zone.");
+      } else {
+        *OutText = TEXT("Choose a target for the spell.");
+      }
+    }
     return bRu ? TEXT("Вещие сёстры") : TEXT("The Wayward Sisters");
   }
   if (Head.Id.StartsWith(TEXT("yennenga-damage:"))) {
+    if (OutText && !bRu) *OutText = TEXT("Choose how much damage to redirect to an Archer.");
     return bRu ? TEXT("Йенненга") : TEXT("Yennenga");
   }
   if (Head.Id.StartsWith(TEXT("tesla-overflow:"))) {
+    if (OutText && !bRu) *OutText = TEXT("Move an adjacent fighter 1 space.");
     return bRu ? TEXT("Никола Тесла") : TEXT("Nikola Tesla");
+  }
+  if (Head.Id.StartsWith(TEXT("genie-wish:"))) {
+    if (OutText) *OutText = bRu ? TEXT("Сбросьте карту, чтобы получить 1 действие.") : TEXT("Discard a card to gain 1 action.");
+    return bRu ? TEXT("Джинн") : TEXT("The Genie");
+  }
+  if (Head.Id.StartsWith(TEXT("wukong-summon:"))) {
+    if (OutText) {
+      *OutText = bRu ? TEXT("Призвать клона на соседнюю клетку за 1 ОЗ.") : TEXT("Take 1 damage to summon a Clone in an adjacent space.");
+    }
+    return bRu ? TEXT("Сунь Укун") : TEXT("Sun Wukong");
+  }
+  if (Head.Id.StartsWith(TEXT("escape-artist:"))) {
+    if (OutText) *OutText = bRu ? TEXT("Разместите Гудини на любой свободной клетке.") : TEXT("Place Houdini in any empty space.");
+    return bRu ? TEXT("Гарри Гудини") : TEXT("Harry Houdini");
+  }
+  if (Head.Id.StartsWith(TEXT("glamour-love:"))) {
+    if (OutText) *OutText = bRu ? TEXT("Переместите бойца по эффекту гламура «Любовь».") : TEXT("Move a fighter with Glamour: Love.");
+    return bRu ? TEXT("Титания · Любовь") : TEXT("Titania · Love");
+  }
+  if (Head.Id.StartsWith(TEXT("glamour-jealousy:"))) {
+    if (OutText) *OutText = bRu ? TEXT("Выберите цель для гламура «Ревность».") : TEXT("Choose a target for Glamour: Jealousy.");
+    return bRu ? TEXT("Титания · Ревность") : TEXT("Titania · Jealousy");
+  }
+  if (Head.Id.StartsWith(TEXT("glamour-greed:"))) {
+    if (OutText) *OutText = bRu ? TEXT("Взять карту по эффекту гламура «Жадность»?") : TEXT("Draw a card with Glamour: Greed?");
+    return bRu ? TEXT("Титания · Жадность") : TEXT("Titania · Greed");
   }
   if (Head.Id.StartsWith(TEXT("ability-chupacabra-draw-"))) {
     if (OutText) *OutText = bRu ? TEXT("Взять карту после атаки?") : TEXT("Draw a card after attacking?");
@@ -568,25 +617,45 @@ FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Kn
 
 FString ChoiceLabel(const FS08PendingEffect& Effect, const FS08PendingOption& Option, bool bRu) {
   if (Effect.bGlamourRecovery) return UmText::GlamourName(Option.Label, bRu);
-  if (!bRu && Effect.Id.StartsWith(TEXT("jill-gadget:"))) {
-    if (Option.Index == 0) return TEXT("Hypnoray Blaster");
-    if (Option.Index == 1) return TEXT("Ultrabiotic Tonic");
+  if (Effect.Id.StartsWith(TEXT("jill-gadget:"))) {
+    if (Option.Index == 0) return bRu ? TEXT("Гипнолучевой бластер") : TEXT("Hypnoray Blaster");
+    if (Option.Index == 1) return bRu ? TEXT("Ультрабиотический тоник") : TEXT("Ultrabiotic Tonic");
   }
-  if (!bRu && Effect.Id.StartsWith(TEXT("loki-return:"))) {
-    if (Option.Index == 1) return TEXT("Return to hand");
-    if (Option.Index == 2) return TEXT("Return to top of deck");
+  if (Effect.Id.StartsWith(TEXT("loki-return:"))) {
+    if (Option.Index == 1) return bRu ? TEXT("В руку") : TEXT("Return to hand");
+    if (Option.Index == 2) return bRu ? TEXT("Наверх колоды") : TEXT("Return to top of deck");
   }
-  if (bRu && Effect.Id.StartsWith(TEXT("ability-chupacabra-draw-"))) {
-    if (Option.Index == 0) return TEXT("Не брать карту");
-    if (Option.Index == 1) return TEXT("Взять 1 карту");
+  if (Effect.Id.StartsWith(TEXT("ability-chupacabra-draw-"))) {
+    if (Option.Index == 0) return bRu ? TEXT("Не брать карту") : TEXT("Don't draw");
+    if (Option.Index == 1) return bRu ? TEXT("Взять 1 карту") : TEXT("Draw 1 card");
   }
-  if (bRu && Effect.Id.StartsWith(TEXT("jekyll-form:"))) {
-    if (Option.Label.Equals(TEXT("Dr. Jekyll"), ESearchCase::IgnoreCase)) return TEXT("Доктор Джекил");
-    if (Option.Label.Equals(TEXT("Mr. Hyde"), ESearchCase::IgnoreCase)) return TEXT("Мистер Хайд");
+  if (Effect.Id.StartsWith(TEXT("jekyll-form:"))) {
+    if (Option.Label.Equals(TEXT("Dr. Jekyll"), ESearchCase::IgnoreCase)) return bRu ? TEXT("Доктор Джекил") : TEXT("Dr. Jekyll");
+    if (Option.Label.Equals(TEXT("Mr. Hyde"), ESearchCase::IgnoreCase)) return bRu ? TEXT("Мистер Хайд") : TEXT("Mr. Hyde");
   }
-  if (!bRu && IsHamletQuestion(Effect)) {
-    if (Option.Index == 0) return TEXT("To be");
-    if (Option.Index == 1) return TEXT("Not to be");
+  if (IsHamletQuestion(Effect)) {
+    if (Option.Index == 0) return bRu ? TEXT("Быть") : TEXT("To be");
+    if (Option.Index == 1) return bRu ? TEXT("Не быть") : TEXT("Not to be");
+  }
+  if (!bRu && Effect.Id.StartsWith(TEXT("blackbeard-action:"))) {
+    if (Option.Index == 0) return TEXT("Do not pay");
+    if (Option.Index == 1) return TEXT("Pay 1 doubloon (+1 action)");
+  }
+  if (!bRu && Effect.Id.StartsWith(TEXT("yennenga-damage:"))) {
+    return Option.Index == 0 ? TEXT("Do not redirect") : FString::Printf(TEXT("Redirect %d"), Option.Index);
+  }
+  if (!bRu && Effect.Id.StartsWith(TEXT("sisters-spell:"))) {
+    if (Option.Label.Contains(TEXT("восстановить"))) return TEXT("Draw 1 card and recover 1 health");
+    if (Option.Label.Contains(TEXT("Передвинуть"))) return TEXT("Move a fighter up to 3 spaces");
+    if (Option.Label.Contains(TEXT("урон"))) return TEXT("Deal 1 damage to a fighter in a shared zone");
+    if (Option.Label.Contains(TEXT("действие"))) return TEXT("Gain 1 action");
+  }
+  if (!bRu && Effect.Id.StartsWith(TEXT("pandora:"))) {
+    if (Option.Label == TEXT("Открыть")) return TEXT("Open");
+    if (Option.Label == TEXT("Остановиться")) return TEXT("Stop");
+    if (Option.Label == TEXT("Открыть ещё одну карту")) return TEXT("Open another card");
+    if (Option.Label.StartsWith(TEXT("Открыть «"))) return TEXT("Open next card");
+    if (Option.Label.StartsWith(TEXT("Пандора получает "))) return TEXT("Take misery damage");
   }
   return Option.Label;
 }
@@ -779,7 +848,9 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
       FFormatNamedArguments A;
       A.Add(TEXT("n"), FText::AsNumber(Need));
       A.Add(TEXT("h"), FText::AsNumber(Have));
-      M.Text = H.bDiscardForValue ? FString::Printf(TEXT("Выберите карты для сброса. Бонус к атаке +%d"), Have)
+      FFormatNamedArguments BoostArgs;
+      BoostArgs.Add(TEXT("n"), FText::AsNumber(Have));
+      M.Text = H.bDiscardForValue ? UmPdString(TEXT("hud.pending.discard_boost"), &BoostArgs)
                                   : UmPdString(TEXT("hud.pending.discard.count"), &A);
       M.bConfirm = true;
       const bool bValidCount = H.bDiscardForValue ? Have > 0 && Have <= Need : Have == Need;
@@ -1141,6 +1212,7 @@ void UUmHudPending::SetClockOverrideMs(double Ms) {
 void UUmHudPending::SetInput(const TSharedPtr<FS09HudPressArbiter>& InArbiter, FCallbacks InCallbacks) {
   Arbiter = InArbiter;
   Callbacks = MoveTemp(InCallbacks);
+  BoundCardIds.Reset();
   TWeakObjectPtr<UUmHudPending> WeakThis(this);
   using FFn = TFunction<void(const FS09HudPressOutcome&)> FCallbacks::*;
   auto Bind = [&InArbiter, WeakThis](UUmButton* B, const TCHAR* Id, FFn Member) {
@@ -1291,9 +1363,11 @@ void UUmHudPending::Relayout() {
     auto Local = [&O](const FBox2D& B) { return FBox2D(B.Min - O, B.Max - O); };
     UmPdShow(HeaderIcon, P.Icon.bIsValid);
     if (P.Icon.bIsValid && HeaderIcon) {
-      if (HeaderIcon->GetIconId() != Model.Icon && HeaderIcon->SetIcon(Model.Icon, 24.0f, 24)) {
+      const int32 IconPx = S08IconMotion::ExportSizePx(24.0f, UmHudScale::Current().PxPerSu());
+      if ((HeaderIcon->GetIconId() != Model.Icon || HeaderIconPx != IconPx) && HeaderIcon->SetIcon(Model.Icon, 24.0f, IconPx)) {
         HeaderIcon->SetDisplaySizeSu(24.0f);
         HeaderIcon->ShowAtRest();
+        HeaderIconPx = IconPx;
       }
       UmPdPlace(HeaderIcon, Local(P.Icon), 1);
     }
@@ -1346,6 +1420,23 @@ void UUmHudPending::Relayout() {
     const bool bOptions = Model.Body == EUmPendingBody::Options;
     UmPdShow(Options, bOptions, ESlateVisibility::SelfHitTestInvisible);
     if (bOptions && Options) {
+      // AUD-P0-25: grow OptionPool dynamically (matching CardPool) so >6 CHOOSE_ONE options (e.g. hamletCycle, lokiInspect) never truncate
+      while (WidgetTree && OptionPool.Num() < Model.Options.Num()) {
+        const int32 Idx = OptionPool.Num();
+        const FName Name(*FString::Printf(TEXT("Option%d"), Idx));
+        UClass* ButtonClass = UmGameHudSlots::WbpOrNative(UUmButton::StaticClass(), UUmButton::WidgetBlueprintPath);
+        UUmButton* NewBtn = WidgetTree->ConstructWidget<UUmButton>(ButtonClass, Name);
+        if (!NewBtn) break;
+        NewBtn->SetVisibility(ESlateVisibility::Collapsed);
+        Options->AddChildToVerticalBox(NewBtn);
+        OptionPool.Add(NewBtn);
+        TWeakObjectPtr<UUmHudPending> WeakThis(this);
+        NewBtn->SetPress(FName(*FString::Printf(TEXT("pending.um.option.%d"), Idx)), Arbiter,
+                         FS09OnHudPressOutcome::CreateLambda([WeakThis, Idx](const FS09HudPressOutcome& O) {
+                           UUmHudPending* Self = WeakThis.Get();
+                           if (Self && Self->Callbacks.OnOption) Self->Callbacks.OnOption(O, Idx);
+                         }));
+      }
       const int32 N = FMath::Min(Model.Options.Num(), OptionPool.Num());
       UmPdPlace(Options, FBox2D(FVector2D(0.0, Lead), FVector2D(BodyW - 8.0f, Lead + N * ButtonHSu + FMath::Max(0, N - 1) * ButtonGapSu)), 0);
       for (int32 I = 0; I < OptionPool.Num(); ++I) {
@@ -1453,11 +1544,15 @@ void UUmHudPending::ApplyCards() {
     C->SetSelected(Card.bMarked || Card.Order > 0);
     C->SetPlayable(true);
     const FString Id = Card.Card.InstanceId;
-    TWeakObjectPtr<UUmHudPending> WeakThis(this);
-    C->SetPress(FName(*(TEXT("pending.um.card.") + Id)), Arbiter, FS09OnHudPressOutcome::CreateLambda([WeakThis, Id](const FS09HudPressOutcome& O) {
-      UUmHudPending* Self = WeakThis.Get();
-      if (Self && Self->Callbacks.OnCard) Self->Callbacks.OnCard(O, Id);
-    }));
+    if (BoundCardIds.Num() <= I) BoundCardIds.SetNum(I + 1);
+    if (BoundCardIds[I] != Id) {
+      BoundCardIds[I] = Id;
+      TWeakObjectPtr<UUmHudPending> WeakThis(this);
+      C->SetPress(FName(*(TEXT("pending.um.card.") + Id)), Arbiter, FS09OnHudPressOutcome::CreateLambda([WeakThis, Id](const FS09HudPressOutcome& O) {
+        UUmHudPending* Self = WeakThis.Get();
+        if (Self && Self->Callbacks.OnCard) Self->Callbacks.OnCard(O, Id);
+      }));
+    }
     UmPdPlace(C, PlanNow.Cards[I], 1);
     if (bChip && ChipPool.IsValidIndex(I) && ChipPool[I]) {
       if (ChipText.IsValidIndex(I) && ChipText[I]) ChipText[I]->SetText(FText::AsNumber(Card.Order));

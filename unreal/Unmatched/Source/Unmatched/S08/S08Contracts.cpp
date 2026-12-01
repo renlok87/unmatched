@@ -2,8 +2,10 @@
 #include "Dom/JsonObject.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
+#include <atomic>
 
 namespace {
+std::atomic<int64> GS08ServerClockOffsetMs{0};
 // Bounds on pre-scanned text: a runaway/truncated body is rejected by size
 // before the walk, and pathological nesting never recurses unboundedly.
 constexpr int32 MaxJsonTextChars = 8 * 1024 * 1024;
@@ -576,29 +578,36 @@ bool FS08Contracts::ParseMutationResult(const FString& Body, const FString& Fiel
   return DecodeInnerState(StateObject.ToSharedRef(), OutSnapshot, OutError);
 }
 
+namespace {
+TSharedPtr<FJsonObject> TryAsObject(const TSharedPtr<FJsonValue>& Value) {
+  const TSharedPtr<FJsonObject>* Obj = nullptr;
+  return (Value.IsValid() && Value->TryGetObject(Obj) && Obj) ? *Obj : nullptr;
+}
+}  // namespace
+
 FString FS08Contracts::PendingManeuverId(const FS08Snapshot& Snapshot) {
-  if (!Snapshot.Metadata.IsValid()) return FString();
-  const TSharedPtr<FJsonObject> Meta = Snapshot.Metadata->AsObject();
+  const TSharedPtr<FJsonObject> Meta = TryAsObject(Snapshot.Metadata);
   if (!Meta.IsValid()) return FString();
   const TSharedPtr<FJsonObject>* Pending = nullptr;
   if (!Meta->TryGetObjectField(TEXT("pendingManeuver"), Pending) || !Pending->IsValid()) {
     return FString();
   }
-  return (*Pending)->GetStringField(TEXT("id"));
+  FString Id;
+  (*Pending)->TryGetStringField(TEXT("id"), Id);
+  return Id;
 }
 
 bool FS08Contracts::PendingHandDiscard(const FS08Snapshot& Snapshot,
                                        FS08PendingHandDiscard& OutPending) {
   OutPending = FS08PendingHandDiscard();
-  if (!Snapshot.Metadata.IsValid()) return false;
-  const TSharedPtr<FJsonObject> Meta = Snapshot.Metadata->AsObject();
+  const TSharedPtr<FJsonObject> Meta = TryAsObject(Snapshot.Metadata);
   if (!Meta.IsValid()) return false;
   const TSharedPtr<FJsonObject>* Pending = nullptr;
   if (!Meta->TryGetObjectField(TEXT("pendingHandDiscard"), Pending) || !Pending->IsValid()) {
     return false;
   }
-  OutPending.Id = (*Pending)->GetStringField(TEXT("id"));
-  OutPending.PlayerId = (*Pending)->GetStringField(TEXT("playerId"));
+  (*Pending)->TryGetStringField(TEXT("id"), OutPending.Id);
+  (*Pending)->TryGetStringField(TEXT("playerId"), OutPending.PlayerId);
   bool Present = false;
   int32 Count = 0;
   if (ReadIntLike(Pending->ToSharedRef(), TEXT("count"), Count, Present) && Present) {
@@ -612,8 +621,7 @@ bool FS08Contracts::PendingHandDiscardStrict(const FS08Snapshot& Snapshot,
                                              bool& bOutFieldPresent) {
   OutPending = FS08PendingHandDiscard();
   bOutFieldPresent = false;
-  if (!Snapshot.Metadata.IsValid()) return false;
-  const TSharedPtr<FJsonObject> Meta = Snapshot.Metadata->AsObject();
+  const TSharedPtr<FJsonObject> Meta = TryAsObject(Snapshot.Metadata);
   if (!Meta.IsValid()) return false;
   if (!Meta->HasField(TEXT("pendingHandDiscard"))) return false; // absent key
   bOutFieldPresent = true;
@@ -633,13 +641,69 @@ bool FS08Contracts::PendingHandDiscardStrict(const FS08Snapshot& Snapshot,
 
 double FS08CombatInfo::SecondsUntilDeadline() const {
   if (!bHasTimeoutAt) return -1.0; // no parseable deadline: treat as closed
-  return (TimeoutAt - FDateTime::UtcNow()).GetTotalSeconds();
+  return (TimeoutAt - FS08Contracts::CalibratedUtcNow()).GetTotalSeconds();
+}
+
+void FS08Contracts::UpdateServerClockFromHttpDate(const FString& HttpDateHeader) {
+  if (HttpDateHeader.IsEmpty()) return;
+  FDateTime ServerUtc;
+  if (!FDateTime::ParseHttpDate(HttpDateHeader, ServerUtc)) return;
+  const double OffsetSec = (ServerUtc - FDateTime::UtcNow()).GetTotalSeconds();
+  SetServerClockOffsetSeconds(OffsetSec);
+}
+
+void FS08Contracts::SetServerClockOffsetSeconds(double OffsetSeconds) {
+  GS08ServerClockOffsetMs.store(static_cast<int64>(FMath::RoundToDouble(OffsetSeconds * 1000.0)),
+                                std::memory_order_relaxed);
+}
+
+double FS08Contracts::GetServerClockOffsetSeconds() {
+  return static_cast<double>(GS08ServerClockOffsetMs.load(std::memory_order_relaxed)) / 1000.0;
+}
+
+FDateTime FS08Contracts::CalibratedUtcNow() {
+  return FDateTime::UtcNow() + FTimespan::FromMilliseconds(static_cast<double>(
+                                   GS08ServerClockOffsetMs.load(std::memory_order_relaxed)));
+}
+
+FString FS08Contracts::HttpUrlToWsUrl(const FString& HttpUrl) {
+  if (HttpUrl.StartsWith(TEXT("https://"), ESearchCase::IgnoreCase)) {
+    return TEXT("wss://") + HttpUrl.RightChop(8);
+  }
+  if (HttpUrl.StartsWith(TEXT("http://"), ESearchCase::IgnoreCase)) {
+    return TEXT("ws://") + HttpUrl.RightChop(7);
+  }
+  return HttpUrl;
+}
+
+bool FS08Contracts::HeroStances(const FS08Snapshot& Snapshot, TMap<FString, FString>& OutStances) {
+  OutStances.Reset();
+  const TSharedPtr<FJsonObject> Meta = TryAsObject(Snapshot.Metadata);
+  if (!Meta.IsValid()) return false;
+  const TSharedPtr<FJsonObject>* Stances = nullptr;
+  if (!Meta->TryGetObjectField(TEXT("heroStances"), Stances) || !Stances || !Stances->IsValid()) {
+    return false;
+  }
+  for (const TPair<FString, TSharedPtr<FJsonValue>>& Entry : (*Stances)->Values) {
+    FString Val;
+    if (Entry.Value.IsValid() && Entry.Value->TryGetString(Val) && !Val.IsEmpty()) {
+      OutStances.Add(Entry.Key, Val);
+    }
+  }
+  return OutStances.Num() > 0;
+}
+
+FString FS08Contracts::HeroStanceForPlayer(const FS08Snapshot& Snapshot, const FString& PlayerId) {
+  if (PlayerId.IsEmpty()) return FString();
+  TMap<FString, FString> Stances;
+  if (!HeroStances(Snapshot, Stances)) return FString();
+  const FString* Found = Stances.Find(PlayerId);
+  return Found ? *Found : FString();
 }
 
 bool FS08Contracts::CombatInfo(const FS08Snapshot& Snapshot, FS08CombatInfo& Out) {
   Out = FS08CombatInfo();
-  if (!Snapshot.Metadata.IsValid()) return false;
-  const TSharedPtr<FJsonObject> Meta = Snapshot.Metadata->AsObject();
+  const TSharedPtr<FJsonObject> Meta = TryAsObject(Snapshot.Metadata);
   if (!Meta.IsValid()) return false;
   const TSharedPtr<FJsonObject>* Combat = nullptr;
   if (!Meta->TryGetObjectField(TEXT("combatInfo"), Combat) || !Combat->IsValid()) {
@@ -647,20 +711,18 @@ bool FS08Contracts::CombatInfo(const FS08Snapshot& Snapshot, FS08CombatInfo& Out
   }
   const TSharedRef<FJsonObject> C = Combat->ToSharedRef();
   Out.bPresent = true;
-  Out.AttackerId = C->GetStringField(TEXT("attackerId"));
-  Out.DefenderId = C->GetStringField(TEXT("defenderId"));
-  Out.TargetFighterId = C->GetStringField(TEXT("targetFighterId"));
-  Out.AttackerCardId = C->GetStringField(TEXT("attackerCardId"));
+  C->TryGetStringField(TEXT("attackerId"), Out.AttackerId);
+  C->TryGetStringField(TEXT("defenderId"), Out.DefenderId);
+  C->TryGetStringField(TEXT("targetFighterId"), Out.TargetFighterId);
+  C->TryGetStringField(TEXT("attackerCardId"), Out.AttackerCardId);
   C->TryGetStringField(TEXT("bonusAttackName"), Out.BonusAttackName);
-  Out.DefenderCardId = C->GetStringField(TEXT("defenderCardId"));
-  Out.CardBoostCardId = C->GetStringField(TEXT("cardBoostCardId"));
-  Out.AbilityBoostCardId = C->GetStringField(TEXT("abilityBoostCardId"));
-  Out.bHasAttackerCard = C->HasField(TEXT("attackerCardId")) && !Out.AttackerCardId.IsEmpty();
-  Out.bHasDefenderCard = C->HasField(TEXT("defenderCardId")) && !Out.DefenderCardId.IsEmpty();
-  Out.bHasCardBoostCardId =
-      C->HasField(TEXT("cardBoostCardId")) && !Out.CardBoostCardId.IsEmpty();
-  Out.bHasAbilityBoostCardId =
-      C->HasField(TEXT("abilityBoostCardId")) && !Out.AbilityBoostCardId.IsEmpty();
+  C->TryGetStringField(TEXT("defenderCardId"), Out.DefenderCardId);
+  C->TryGetStringField(TEXT("cardBoostCardId"), Out.CardBoostCardId);
+  C->TryGetStringField(TEXT("abilityBoostCardId"), Out.AbilityBoostCardId);
+  Out.bHasAttackerCard = !Out.AttackerCardId.IsEmpty();
+  Out.bHasDefenderCard = !Out.DefenderCardId.IsEmpty();
+  Out.bHasCardBoostCardId = !Out.CardBoostCardId.IsEmpty();
+  Out.bHasAbilityBoostCardId = !Out.AbilityBoostCardId.IsEmpty();
   bool Present = false;
   int32 Value = 0;
   if (ReadIntLike(C, TEXT("attackValue"), Value, Present) && Present) {
@@ -694,13 +756,25 @@ bool FS08Contracts::CombatInfo(const FS08Snapshot& Snapshot, FS08CombatInfo& Out
     }
     return FDateTime::ParseIso8601(*Normalized, OutTime);
   };
-  FString Started = C->GetStringField(TEXT("startedAt"));
-  if (!Started.IsEmpty() && ParseIso(Started, Out.StartedAt)) Out.bHasStartedAt = true;
-  FString Timeout = C->GetStringField(TEXT("timeoutAt"));
-  if (!Timeout.IsEmpty() && ParseIso(Timeout, Out.TimeoutAt)) Out.bHasTimeoutAt = true;
-  // Reveal = the opponent's committed identity is visible in THIS body:
-  // both committed cards present regardless of which seat is viewing.
-  Out.bRevealed = Out.bHasAttackerCard && Out.bHasDefenderCard;
+  FString Started;
+  if (C->TryGetStringField(TEXT("startedAt"), Started) && !Started.IsEmpty() && ParseIso(Started, Out.StartedAt)) {
+    Out.bHasStartedAt = true;
+  }
+  FString Timeout;
+  if (C->TryGetStringField(TEXT("timeoutAt"), Timeout) && !Timeout.IsEmpty() && ParseIso(Timeout, Out.TimeoutAt)) {
+    Out.bHasTimeoutAt = true;
+  }
+  bool bDefenseFaceUp = false;
+  C->TryGetBoolField(TEXT("defenseFaceUp"), bDefenseFaceUp);
+  Out.bDefenseFaceUp = bDefenseFaceUp;
+  // Mirror backend filterPrivateData (game-state.service.ts): combat is revealed once
+  // combatResolutionProgress exists (including undefended COMBAT_RESOLVE), or when both
+  // committed cards are visible and defense wasn't merely revealed early via defenseFaceUp.
+  const TSharedPtr<FJsonObject>* Progress = nullptr;
+  const bool bHasResolutionProgress =
+      Meta->TryGetObjectField(TEXT("combatResolutionProgress"), Progress) && Progress && Progress->IsValid();
+  Out.bRevealed = bHasResolutionProgress ||
+                  (Out.bHasAttackerCard && Out.bHasDefenderCard && !Out.bDefenseFaceUp);
   return true;
 }
 
@@ -708,9 +782,9 @@ namespace {
 /** One pendingEffects array entry -> FS08PendingEffect (fields as sent). */
 void ParsePendingEffectEntry(const TSharedRef<FJsonObject>& Obj, FS08PendingEffect& Entry) {
   Entry = FS08PendingEffect();
-  Entry.Id = Obj->GetStringField(TEXT("id"));
-  Entry.PlayerId = Obj->GetStringField(TEXT("playerId"));
-  Entry.Type = Obj->GetStringField(TEXT("type"));
+  Obj->TryGetStringField(TEXT("id"), Entry.Id);
+  Obj->TryGetStringField(TEXT("playerId"), Entry.PlayerId);
+  Obj->TryGetStringField(TEXT("type"), Entry.Type);
   bool bFlag = false;
   if (Obj->TryGetBoolField(TEXT("optional"), bFlag)) Entry.bOptional = bFlag;
   if (Obj->TryGetBoolField(TEXT("discardForValue"), bFlag)) Entry.bDiscardForValue = bFlag;
@@ -722,16 +796,17 @@ void ParsePendingEffectEntry(const TSharedRef<FJsonObject>& Obj, FS08PendingEffe
     Entry.Value = Number;
     Entry.bHasValue = true;
   }
-  Entry.FighterName = Obj->GetStringField(TEXT("fighterName"));
+  Obj->TryGetStringField(TEXT("fighterName"), Entry.FighterName);
   if (Obj->TryGetBoolField(TEXT("targetsOpponent"), bFlag)) Entry.bTargetsOpponent = bFlag;
   if (Obj->TryGetBoolField(TEXT("canPassThroughEnemies"), bFlag)) Entry.bCanPassThroughEnemies = bFlag;
   if (Obj->TryGetBoolField(TEXT("canPassThroughEnemySidekicks"), bFlag)) Entry.bCanPassThroughEnemySidekicks = bFlag;
   if (Obj->TryGetBoolField(TEXT("restoreFullHealth"), bFlag)) Entry.bRestoreFullHealth = bFlag;
   if (Obj->TryGetBoolField(TEXT("anyOwner"), bFlag)) Entry.bAnyOwner = bFlag;
-  Entry.ZoneFighterName = Obj->GetStringField(TEXT("zoneFighterName"));
-  Entry.Mode = Obj->GetStringField(TEXT("mode"));
+  Obj->TryGetStringField(TEXT("zoneFighterId"), Entry.ZoneFighterId);
+  Obj->TryGetStringField(TEXT("zoneFighterName"), Entry.ZoneFighterName);
+  Obj->TryGetStringField(TEXT("mode"), Entry.Mode);
   Obj->TryGetStringField(TEXT("cardOwnerId"), Entry.CardOwnerId);
-  Entry.Text = Obj->GetStringField(TEXT("text"));
+  Obj->TryGetStringField(TEXT("text"), Entry.Text);
   if (FS08Contracts::ReadIntLike(Obj, TEXT("damage"), Number, bPresent) && bPresent) {
     Entry.Damage = Number;
     Entry.bHasDamage = true;
@@ -813,8 +888,7 @@ void ParsePendingEffectEntry(const TSharedRef<FJsonObject>& Obj, FS08PendingEffe
 bool FS08Contracts::PendingEffects(const FS08Snapshot& Snapshot,
                                    TArray<FS08PendingEffect>& OutEffects) {
   OutEffects.Reset();
-  if (!Snapshot.Metadata.IsValid()) return false;
-  const TSharedPtr<FJsonObject> Meta = Snapshot.Metadata->AsObject();
+  const TSharedPtr<FJsonObject> Meta = TryAsObject(Snapshot.Metadata);
   if (!Meta.IsValid()) return false;
   const TArray<TSharedPtr<FJsonValue>>* Effects = nullptr;
   if (!Meta->TryGetArrayField(TEXT("pendingEffects"), Effects) || !Effects) return false;
@@ -833,8 +907,7 @@ bool FS08Contracts::PendingEffectsStrict(const FS08Snapshot& Snapshot,
                                          bool& bOutArrayPresent) {
   OutEffects.Reset();
   bOutArrayPresent = false;
-  if (!Snapshot.Metadata.IsValid()) return false;
-  const TSharedPtr<FJsonObject> Meta = Snapshot.Metadata->AsObject();
+  const TSharedPtr<FJsonObject> Meta = TryAsObject(Snapshot.Metadata);
   if (!Meta.IsValid()) return false;
   const TArray<TSharedPtr<FJsonValue>>* Effects = nullptr;
   if (!Meta->TryGetArrayField(TEXT("pendingEffects"), Effects) || !Effects) {
@@ -930,7 +1003,7 @@ bool FS08Contracts::ValidateCriticalFields(const FS08Snapshot& Snapshot,
   if (!Snapshot.BoardState.IsValid()) {
     OutProblems.Add(TEXT("boardState is missing - board cannot be rendered"));
   } else {
-    const TSharedPtr<FJsonObject> BoardObject = Snapshot.BoardState->AsObject();
+    const TSharedPtr<FJsonObject> BoardObject = TryAsObject(Snapshot.BoardState);
     const TSharedPtr<FJsonValue> Cells =
         BoardObject.IsValid() ? BoardObject->TryGetField(TEXT("cells")) : nullptr;
     if (!Cells.IsValid() || Cells->IsNull()) {
@@ -940,7 +1013,7 @@ bool FS08Contracts::ValidateCriticalFields(const FS08Snapshot& Snapshot,
   if (ViewerPlayerId.IsEmpty()) {
     OutProblems.Add(TEXT("viewer identity unknown - hand zone cannot be resolved"));
   } else if (Snapshot.HandZones.IsValid()) {
-    const TSharedPtr<FJsonObject> HandObject = Snapshot.HandZones->AsObject();
+    const TSharedPtr<FJsonObject> HandObject = TryAsObject(Snapshot.HandZones);
     if (!HandObject.IsValid() || !HandObject->HasField(ViewerPlayerId)) {
       OutProblems.Add(FString::Printf(TEXT("handZones has no entry for viewer '%s'"), *ViewerPlayerId));
     }
@@ -1002,6 +1075,7 @@ const FS08RuleRow GS08RuleRows[] = {
     {TEXT("DUPLICATE_FIGHTER"), TEXT("why.client.desync"), TEXT("why.client.desync"), S08RcState, S08RcState},
     {TEXT("PENDING_WRONG_FIGHTER"), TEXT("why.client.desync"), TEXT("why.client.desync"), S08RcState, S08RcState},
     {TEXT("PLACE_OUTSIDE_ZONE"), TEXT("why.place.zone"), TEXT("why.place.zone"), S08RcFixable, S08RcFixable},
+    {TEXT("PLACE_NOT_ADJACENT"), TEXT("why.place.not_adjacent"), TEXT("why.place.not_adjacent"), S08RcFixable, S08RcFixable},
     {TEXT("BOOST_NO_VALUE"), TEXT("why.boost.no.value"), TEXT("why.boost.no.value"), S08RcFixable, S08RcFixable},
 };
 
@@ -1103,7 +1177,8 @@ FS08Rejection FS08RuleCodes::Classify(const TArray<FS08GraphQLError>& Errors, ES
   if (CellInMessage(Out.Message, Cell)) {
     Out.Cell = Cell;
   } else if (Destinations.Num() == 1 &&
-             (Out.WhyKey.ToString().StartsWith(TEXT("why.cell.")) || Out.WhyKey == FName(TEXT("why.place.zone")))) {
+             (Out.WhyKey.ToString().StartsWith(TEXT("why.cell.")) || Out.WhyKey == FName(TEXT("why.place.zone")) ||
+              Out.WhyKey == FName(TEXT("why.place.not_adjacent")))) {
     // One end cell in the command: the space the rejection is about.
     Out.Cell = Destinations[0];
   }

@@ -2,7 +2,7 @@
   "schema": "unmatched.move-fixture/1",
   "name": "server-cobble-dto-coord20-manual",
   "expectSource": "manual",
-  "description": "x = 20 is rejected by @Max(19) of PositionInput before the executor",
+  "description": "x = 50 is rejected by @Max(MAX_GRID_SIZE - 1) (49) of PositionInput before the executor",
   "cases": ["MS-E-31"],
   "board": {
     "key": "cobble-5x6",
@@ -33,7 +33,7 @@
       {
         "fighterId": "medusa",
         "path": [
-          { "x": 20, "y": 2 }
+          { "x": 50, "y": 2 }
         ]
       }
     ]

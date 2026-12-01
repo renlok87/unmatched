@@ -20,12 +20,26 @@ import argparse
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+
+from _common import (  # noqa: E402
+    ProcessListUnavailable,
+    get_process_identity,
+    load_json,
+    process_matches,
+    repo_root,
+    write_json_atomic,
+)
+
+ROOT = repo_root(Path(__file__))
 UPROJECT = ROOT / "unreal" / "Unmatched" / "Unmatched.uproject"
 UE_ROOT = Path(os.environ.get("UE_ROOT", r"C:\Program Files\Epic Games\UE_5.9"))
 EDITOR = UE_ROOT / "Engine" / "Binaries" / "Win64" / "UnrealEditor.exe"
@@ -39,12 +53,42 @@ SESSION = DIR / "session.json"
 def session() -> dict:
     if not SESSION.exists():
         sys.exit("no session: run `devexec.py start` first")
-    return json.loads(SESSION.read_text(encoding="utf-8"))
+    return load_json(SESSION)
 
 
-def alive(pid: int) -> bool:
-    out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True).stdout
-    return str(pid) in out
+def _session_expected_exe(s: dict) -> str:
+    exe = s.get("exe")
+    if isinstance(exe, str) and exe.strip():
+        return exe
+    args = s.get("args")
+    if isinstance(args, list) and args and isinstance(args[0], str):
+        return args[0]
+    return ""
+
+
+def alive(pid_or_session: int | dict) -> bool:
+    """Fail-closed liveness check.
+
+    When given a session dict, requires matching executable and (when stored) creation time
+    so a recycled Windows PID is never mistaken for our client.
+    """
+    if isinstance(pid_or_session, dict):
+        pid = int(pid_or_session.get("pid") or 0)
+        exe = _session_expected_exe(pid_or_session)
+        ctime = pid_or_session.get("create_time_utc")
+        if pid <= 0 or not exe:
+            return False
+        try:
+            return process_matches(pid, exe=exe, create_time_utc=ctime)
+        except ProcessListUnavailable:
+            return False
+    pid = int(pid_or_session)
+    if pid <= 0:
+        return False
+    try:
+        return get_process_identity(pid) is not None
+    except ProcessListUnavailable:
+        return False
 
 
 def next_seq() -> int:
@@ -66,8 +110,8 @@ def send(lines: list[str], timeout: float = 120.0) -> dict:
     t0 = time.time()
     while time.time() - t0 < timeout:
         if done.exists():
-            return json.loads(done.read_text(encoding="utf-8"))
-        if not alive(s["pid"]):
+            return load_json(done)
+        if not alive(s):
             sys.exit(f"client pid {s['pid']} is gone (see {LOG})")
         time.sleep(0.05)
     sys.exit(f"no done-{seq}.json within {timeout:.0f} s")
@@ -85,8 +129,8 @@ def cmd_start(a) -> int:
     DIR.mkdir(parents=True, exist_ok=True)
     SHOTS.mkdir(parents=True, exist_ok=True)
     if SESSION.exists():
-        old = json.loads(SESSION.read_text(encoding="utf-8"))
-        if alive(old["pid"]):
+        old = load_json(SESSION)
+        if alive(old):
             print(f"already running pid {old['pid']}")
             return 0
     for p in DIR.glob("cmd-*"):
@@ -108,10 +152,25 @@ def cmd_start(a) -> int:
         env.setdefault("S08_EMAIL", a.email)
         env.setdefault("S08_PASSWORD", a.password)
     if a.extra:
-        args += a.extra.split()
+        args += [x.strip('"') if len(x) >= 2 and x[0] == x[-1] == '"' else x for x in shlex.split(a.extra, posix=False)]
     args = [x for x in args if x]
     p = subprocess.Popen(args, env=env, creationflags=subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP)
-    SESSION.write_text(json.dumps({"pid": p.pid, "args": args, "started": time.time()}, indent=1), encoding="utf-8")
+    ident = None
+    try:
+        ident = get_process_identity(p.pid)
+    except ProcessListUnavailable:
+        ident = None
+    write_json_atomic(
+        SESSION,
+        {
+            "pid": p.pid,
+            "exe": (ident or {}).get("exe") or args[0],
+            "create_time_utc": (ident or {}).get("create_time_utc"),
+            "args": args,
+            "started": time.time(),
+        },
+        indent=1,
+    )
     print(f"pid {p.pid}; waiting for ready.json")
     t0 = time.time()
     while time.time() - t0 < a.timeout:
@@ -145,6 +204,8 @@ def log_size() -> int:
 
 
 def read_log_from(pos: int) -> str:
+    if not LOG.exists():
+        return ""
     with open(LOG, "rb") as f:
         f.seek(pos)
         return f.read().decode("utf-8", "replace")
@@ -183,21 +244,54 @@ def cmd_log(a) -> int:
 
 def cmd_stop(a) -> int:
     s = session()
-    if alive(s["pid"]):
+    pid = int(s.get("pid") or 0)
+    exe = _session_expected_exe(s)
+    ctime = s.get("create_time_utc")
+    if alive(s):
         try:
             send(["quit"], 15)
         except SystemExit:
             pass
         for _ in range(30):  # the exe and its DLLs stay locked until the process is really gone (LNK1104)
-            if not alive(s["pid"]):
+            if not alive(s):
                 break
             time.sleep(0.5)
-        if alive(s["pid"]):
-            subprocess.run(["taskkill", "/PID", str(s["pid"]), "/T", "/F"])
+        if alive(s):
+            # Re-verify process identity immediately before force-killing (fail-closed against PID reuse).
+            if not exe or ctime is None:
+                print(
+                    f"refusing to taskkill pid {pid}: session lacks verified exe/create_time_utc",
+                    file=sys.stderr,
+                )
+                return 1
+            try:
+                still_ours = process_matches(pid, exe=exe, create_time_utc=ctime)
+            except ProcessListUnavailable as exc:
+                print(f"refusing to taskkill pid {pid}: {exc}", file=sys.stderr)
+                return 1
+            if not still_ours:
+                print(
+                    f"refusing to taskkill pid {pid}: process identity changed (possible PID reuse)",
+                    file=sys.stderr,
+                )
+                SESSION.unlink(missing_ok=True)
+                return 1
+            subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], check=False)
             for _ in range(20):
-                if not alive(s["pid"]):
+                if not alive(s):
                     break
                 time.sleep(0.5)
+    else:
+        try:
+            current = get_process_identity(pid) if pid > 0 else None
+        except ProcessListUnavailable:
+            current = None
+        if current is not None:
+            print(
+                f"skipping pid {pid}: running process ({current.get('name') or current.get('exe')}) "
+                "does not match devexec session (PID reused)",
+                file=sys.stderr,
+            )
     SESSION.unlink(missing_ok=True)
     print("stopped")
     return 0

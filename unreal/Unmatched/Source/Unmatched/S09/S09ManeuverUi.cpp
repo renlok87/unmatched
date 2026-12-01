@@ -6,15 +6,18 @@
 #include "../S08/S08WhyText.h"
 
 namespace {
+TSharedPtr<FJsonObject> TryAsJsonObj(const TSharedPtr<FJsonValue>& Value) {
+  const TSharedPtr<FJsonObject>* Obj = nullptr;
+  return (Value.IsValid() && Value->TryGetObject(Obj) && Obj) ? *Obj : nullptr;
+}
+
 bool OwnHandCards(const FS08Snapshot& Snapshot, const FString& ViewerId,
                   TArray<FS09CardView>& OutCards) {
   OutCards.Reset();
-  if (!Snapshot.HandZones.IsValid()) return false;
-  const TSharedPtr<FJsonObject> Hands = Snapshot.HandZones->AsObject();
+  const TSharedPtr<FJsonObject> Hands = TryAsJsonObj(Snapshot.HandZones);
   if (!Hands.IsValid()) return false;
   const TSharedPtr<FJsonValue> Hand = Hands->TryGetField(ViewerId);
-  if (!Hand.IsValid()) return false;
-  const TSharedPtr<FJsonObject> HandObject = Hand->AsObject();
+  const TSharedPtr<FJsonObject> HandObject = TryAsJsonObj(Hand);
   if (!HandObject.IsValid()) return false;
   const TArray<TSharedPtr<FJsonValue>>* Cards = nullptr;
   if (!HandObject->TryGetArrayField(TEXT("cards"), Cards) || !Cards) return false;
@@ -27,8 +30,7 @@ bool OwnHandCards(const FS08Snapshot& Snapshot, const FString& ViewerId,
 
 bool PendingManeuverFor(const FS08Snapshot& Snapshot, const FString& ViewerId,
                         FString& OutId) {
-  if (!Snapshot.Metadata.IsValid()) return false;
-  const TSharedPtr<FJsonObject> Meta = Snapshot.Metadata->AsObject();
+  const TSharedPtr<FJsonObject> Meta = TryAsJsonObj(Snapshot.Metadata);
   if (!Meta.IsValid()) return false;
   const TSharedPtr<FJsonObject>* Pending = nullptr;
   if (!Meta->TryGetObjectField(TEXT("pendingManeuver"), Pending) || !Pending->IsValid()) {
@@ -898,7 +900,7 @@ bool FS09CommandUi::CanBeginManeuver(const FS08Snapshot& Snapshot, FString& OutR
   if (Snapshot.Phase != TEXT("ACTION_MANEUVER") && Snapshot.Phase != TEXT("ACTION_ATTACK")) {
     return Refuse(TEXT("why.maneuver.not.open"), TEXT("maneuver is not legal in phase ") + Snapshot.Phase);
   }
-  const TSharedPtr<FJsonObject> Meta = Snapshot.Metadata.IsValid() ? Snapshot.Metadata->AsObject() : nullptr;
+  const TSharedPtr<FJsonObject> Meta = TryAsJsonObj(Snapshot.Metadata);
   double Actions = 1.0;
   if (Meta.IsValid() && Meta->TryGetNumberField(TEXT("actionsRemaining"), Actions) && Actions <= 0.0) {
     return Refuse(TEXT("why.no.actions"), TEXT("no actions left"));
@@ -928,7 +930,7 @@ FS09Reason FS09CommandUi::EndTurnReason(const FS08Snapshot& Snapshot) const {
   if (Combat.bPresent) return FS09Reason::Make(TEXT("why.wait.defender"));
   int32 Actions = 0;
   bool bPresent = false;
-  const TSharedPtr<FJsonObject> Meta = Snapshot.Metadata.IsValid() ? Snapshot.Metadata->AsObject() : nullptr;
+  const TSharedPtr<FJsonObject> Meta = TryAsJsonObj(Snapshot.Metadata);
   if (Meta.IsValid()) FS08Contracts::ReadIntLike(Meta.ToSharedRef(), TEXT("actionsRemaining"), Actions, bPresent);
   if (bPresent && Actions > 0) {
     return FS09Reason::Make(TEXT("why.actions.remaining")).Arg(TEXT("n"), Actions);
@@ -1482,7 +1484,7 @@ void FS09CommandUi::CarryPreDraft(const FS08BoardModel& Board, const TArray<FS08
 bool FS09CommandUi::CanKeepPreDraft(const FS08Snapshot& Snapshot) const {
   if (Snapshot.CurrentTurnPlayerId != ViewerId) return false;
   if (Snapshot.Phase != TEXT("ACTION_MANEUVER") && Snapshot.Phase != TEXT("ACTION_ATTACK")) return false;
-  const TSharedPtr<FJsonObject> Meta = Snapshot.Metadata.IsValid() ? Snapshot.Metadata->AsObject() : nullptr;
+  const TSharedPtr<FJsonObject> Meta = TryAsJsonObj(Snapshot.Metadata);
   double Actions = 1.0;
   return !(Meta.IsValid() && Meta->TryGetNumberField(TEXT("actionsRemaining"), Actions) && Actions <= 0.0);
 }
@@ -1688,6 +1690,13 @@ bool FS09CommandUi::CanOpenAttackDraft(const FS08Snapshot& Snapshot,
   }
   if (Snapshot.Phase != TEXT("ACTION_MANEUVER") && Snapshot.Phase != TEXT("ACTION_ATTACK")) {
     OutReason = TEXT("attack is not legal in phase ") + Snapshot.Phase;
+    return false;
+  }
+  // AUD-P1-26: mirror CanBeginManeuver's actionsRemaining == 0 gate.
+  const TSharedPtr<FJsonObject> Meta = TryAsJsonObj(Snapshot.Metadata);
+  double Actions = 1.0;
+  if (Meta.IsValid() && Meta->TryGetNumberField(TEXT("actionsRemaining"), Actions) && Actions <= 0.0) {
+    OutReason = TEXT("no actions left");
     return false;
   }
   FS08CombatInfo Open;
@@ -1981,12 +1990,8 @@ bool FS09CommandUi::ConfirmDefense(const FS08Snapshot& Snapshot,
     OutReason = TEXT("a command is already in flight");
     return false;
   }
-  // The server deadline is authoritative: an expired window must not send
-  // (the auto-resolve job owns the outcome from here).
-  if (Combat.bHasTimeoutAt && Combat.SecondsUntilDeadline() <= 0.0) {
-    OutReason = TEXT("the defense window has expired (server deadline)");
-    return false;
-  }
+  // AUD-P0-23: server is authoritative for defense deadline; never hard-block locally
+  // on client OS clock skew (the calibrated countdown is advisory UI only).
   if (DefenseCardId.IsEmpty()) {
     OutReason = TEXT("pick a defense card or choose 'no defense'");
     return false;
@@ -2011,6 +2016,11 @@ bool FS09CommandUi::ConfirmDefense(const FS08Snapshot& Snapshot,
 bool FS09CommandUi::CanResolveCombat(const FS08Snapshot& Snapshot,
                                      FString& OutReason) const {
   OutReason.Reset();
+  // AUD-P2-17: block resolve while another gameplay command is in flight.
+  if (bCommandInFlight) {
+    OutReason = TEXT("a command is already in flight");
+    return false;
+  }
   // A non-empty pending queue blocks resolve on BOTH seats (server:
   // 'Resolve the pending choice first') - the queue head's OWNER must answer
   // first; the other seat only waits. The old local gate checked just the
@@ -2108,13 +2118,22 @@ bool FS09CommandUi::PendingLegalFighters(const TArray<FS08BoardFighter>& Fighter
 bool FS09CommandUi::CellSharesZoneWith(const FS08BoardModel& Board,
                                        const TArray<FS08BoardFighter>& Fighters,
                                        const FString& ZoneFighterName,
-                                       int32 X, int32 Y) const {
+                                       int32 X, int32 Y,
+                                       const FString& ZoneFighterId,
+                                       bool bFilterOwner) const {
   const FS08BoardFighter* Anchor = nullptr;
-  for (const FS08BoardFighter& Fighter : Fighters) {
-    if (Fighter.Name.ToLower().Contains(ZoneFighterName.ToLower()) ||
-        ZoneFighterName.ToLower().Contains(Fighter.Name.ToLower())) {
-      Anchor = &Fighter;
-      break;
+  if (!ZoneFighterId.IsEmpty()) {
+    Anchor = FindFighter(Fighters, ZoneFighterId);
+  } else if (!ZoneFighterName.IsEmpty()) {
+    const FString OwnerFilter = !PendingChoice.PlayerId.IsEmpty() ? PendingChoice.PlayerId : ViewerId;
+    const FString WantedLower = ZoneFighterName.ToLower();
+    for (const FS08BoardFighter& Fighter : Fighters) {
+      if (bFilterOwner && !OwnerFilter.IsEmpty() && Fighter.OwnerId != OwnerFilter) continue;
+      const FString NameLower = Fighter.Name.ToLower();
+      if (NameLower.Contains(WantedLower) || WantedLower.Contains(NameLower)) {
+        Anchor = &Fighter;
+        break;
+      }
     }
   }
   if (!Anchor) return false;
@@ -2167,7 +2186,8 @@ TSet<uint64> FS09CommandUi::ComputePendingCells(const FS08Snapshot& Snapshot,
         for (int32 X = 0; X < Board.Width; X++) {
           const FS08Cell* Cell = Board.CellAt(X, Y);
           if (!Cell || !Cell->IsPassable()) continue;
-          if (!CellSharesZoneWith(Board, Fighters, PendingChoice.ZoneFighterName, X, Y)) {
+          if (!CellSharesZoneWith(Board, Fighters, PendingChoice.ZoneFighterName, X, Y,
+                                  PendingChoice.ZoneFighterId, /*bFilterOwner=*/false)) {
             continue;
           }
           Out.Add(FS08BoardModel::CellKey(X, Y));
@@ -2295,9 +2315,20 @@ FS09Reason FS09CommandUi::PendingCellReason(int32 X, int32 Y, const FS08BoardMod
   const FS08BoardFighter* Occupant = FS08BoardModel::FighterAt(Fighters, X, Y, Mover->Id);
   if (PendingChoice.Type == TEXT("PLACE")) {
     if (Occupant) return Make(TEXT("why.cell.occupied"));
-    if (!PendingChoice.ZoneFighterName.IsEmpty() &&
-        !CellSharesZoneWith(Board, Fighters, PendingChoice.ZoneFighterName, X, Y)) {
-      return Make(TEXT("why.place.zone")).Arg(TEXT("fighterName"), PendingChoice.ZoneFighterName);
+    if (PendingChoice.bHasAnchor &&
+        !Board.IsAdjacent(FIntPoint(PendingChoice.AnchorX, PendingChoice.AnchorY), FIntPoint(X, Y))) {
+      return Make(TEXT("why.place.not_adjacent"));
+    }
+    if ((!PendingChoice.ZoneFighterId.IsEmpty() || !PendingChoice.ZoneFighterName.IsEmpty()) &&
+        !CellSharesZoneWith(Board, Fighters, PendingChoice.ZoneFighterName, X, Y,
+                            PendingChoice.ZoneFighterId, /*bFilterOwner=*/true)) {
+      FString AnchorLabel = PendingChoice.ZoneFighterName;
+      if (AnchorLabel.IsEmpty() && !PendingChoice.ZoneFighterId.IsEmpty()) {
+        if (const FS08BoardFighter* AnchorF = FindFighter(Fighters, PendingChoice.ZoneFighterId)) {
+          AnchorLabel = AnchorF->Name;
+        }
+      }
+      return Make(TEXT("why.place.zone")).Arg(TEXT("fighterName"), AnchorLabel);
     }
     return Make(TEXT("why.cell.not.space"));
   }
@@ -2374,8 +2405,9 @@ TSet<uint64> FS09CommandUi::PendingCellsFor(const FString& FighterId, const FS08
           if (PendingChoice.bHasAllowedCells && !PendingChoice.AllowedCells.Contains(FIntPoint(X, Y))) continue;
           if (PendingChoice.bHasAnchor &&
               !Board.IsAdjacent(FIntPoint(PendingChoice.AnchorX, PendingChoice.AnchorY), FIntPoint(X, Y))) continue;
-          if (!PendingChoice.ZoneFighterName.IsEmpty() &&
-              !CellSharesZoneWith(Board, Fighters, PendingChoice.ZoneFighterName, X, Y)) {
+          if ((!PendingChoice.ZoneFighterId.IsEmpty() || !PendingChoice.ZoneFighterName.IsEmpty()) &&
+              !CellSharesZoneWith(Board, Fighters, PendingChoice.ZoneFighterName, X, Y,
+                                  PendingChoice.ZoneFighterId, /*bFilterOwner=*/true)) {
             continue;
           }
           Out.Add(FS08BoardModel::CellKey(X, Y));
@@ -2473,6 +2505,30 @@ bool FS09CommandUi::PendingRevealedCards(TArray<FS09CardView>& OutCards) const {
   return true;
 }
 
+namespace {
+int32 S09RevealedPickNeed(const FS08PendingEffect& Choice, int32 RevealedCount) {
+  if (Choice.Mode == TEXT("ORDER")) return RevealedCount;
+  if (Choice.bHasValue) return Choice.Value;
+  if (Choice.Type == TEXT("DECK_TOP_PICK") || Choice.CardChoice == TEXT("REVEAL_MATCHING_PAIR")) return 2;
+  if (Choice.CardChoice == TEXT("INSPECT_OPPONENT_HAND")) return 0;
+  return 1;
+}
+
+TArray<FString> S09DiscardPool(const FS08PendingEffect& Choice, const TArray<FString>& OwnHand) {
+  if (Choice.SelectableCardIds.IsEmpty()) return OwnHand;
+  TArray<FString> Filtered;
+  for (const FString& Id : OwnHand) {
+    if (Choice.SelectableCardIds.Contains(Id)) Filtered.Add(Id);
+  }
+  return Filtered;
+}
+
+int32 S09DiscardNeed(const FS08PendingEffect& Choice, int32 PoolCount) {
+  const int32 Requested = Choice.bHasValue ? Choice.Value : 1;
+  return Choice.bOptional ? Requested : FMath::Min(Requested, PoolCount);
+}
+}  // namespace
+
 bool FS09CommandUi::PendingCardPickPlan(const FS08Snapshot& Snapshot,
                                         TArray<FString>& OutPool,
                                         int32& OutCount) const {
@@ -2492,14 +2548,14 @@ bool FS09CommandUi::PendingCardPickPlan(const FS08Snapshot& Snapshot,
     for (const FS09CardView& Card : Revealed) {
       if (PendingChoice.SelectableCardIds.IsEmpty() || PendingChoice.SelectableCardIds.Contains(Card.InstanceId)) OutPool.Add(Card.InstanceId);
     }
-    OutCount = PendingChoice.Mode == TEXT("ORDER")
-                   ? Revealed.Num()
-                   : (PendingChoice.bHasValue ? PendingChoice.Value : 2);
+    OutCount = S09RevealedPickNeed(PendingChoice, Revealed.Num());
+  } else if (Type == TEXT("BOOST_CHOICE")) {
+    OutPool = OwnHandIds(Snapshot);
+    OutCount = 1;
   } else {
-    OutPool = OwnHandIds(Snapshot); // exact instance ids, legality basis
-    OutCount = Type == TEXT("BOOST_CHOICE")
-                   ? 1
-                   : (PendingChoice.bHasValue ? PendingChoice.Value : 1);
+    // AUD-P0-24: filter by SelectableCardIds and clamp mandatory DISCARD_CARDS to available pool.
+    OutPool = S09DiscardPool(PendingChoice, OwnHandIds(Snapshot));
+    OutCount = S09DiscardNeed(PendingChoice, OutPool.Num());
   }
   return true;
 }
@@ -2535,9 +2591,7 @@ bool FS09CommandUi::TogglePendingCard(const FString& InstanceId,
       OutReason = TEXT("this card cannot replace the attack");
       return false;
     }
-    const int32 Limit = PendingChoice.Mode == TEXT("ORDER")
-                            ? Revealed.Num()
-                            : (PendingChoice.bHasValue ? PendingChoice.Value : 2);
+    const int32 Limit = S09RevealedPickNeed(PendingChoice, Revealed.Num());
     if (PendingCardIds.Num() >= Limit) {
       OutReason = FString::Printf(TEXT("already picked the limit (%d)"), Limit);
       return false;
@@ -2558,16 +2612,27 @@ bool FS09CommandUi::TogglePendingCard(const FString& InstanceId,
     OutReason = TEXT("this choice does not take cards");
     return false;
   }
-  if (!OwnHandIds(Snapshot).Contains(InstanceId)) {
+  const TArray<FString> OwnHand = OwnHandIds(Snapshot);
+  if (!OwnHand.Contains(InstanceId)) {
     OutReason = TEXT("pick must be an exact card instance in your hand");
     return false;
   }
-  const int32 Limit = Type == TEXT("BOOST_CHOICE")
-                          ? 1
-                          : (PendingChoice.bHasValue ? PendingChoice.Value : 1);
-  if (PendingCardIds.Num() >= Limit) {
-    OutReason = FString::Printf(TEXT("already picked the limit (%d)"), Limit);
-    return false;
+  if (Type == TEXT("DISCARD_CARDS")) {
+    const TArray<FString> Pool = S09DiscardPool(PendingChoice, OwnHand);
+    if (!Pool.Contains(InstanceId)) {
+      OutReason = TEXT("this card cannot be selected for this discard");
+      return false;
+    }
+    const int32 Limit = S09DiscardNeed(PendingChoice, Pool.Num());
+    if (PendingCardIds.Num() >= Limit) {
+      OutReason = FString::Printf(TEXT("already picked the limit (%d)"), Limit);
+      return false;
+    }
+  } else {
+    if (PendingCardIds.Num() >= 1) {
+      OutReason = TEXT("already picked the limit (1)");
+      return false;
+    }
   }
   PendingCardIds.Add(InstanceId);
   return true;
@@ -2647,17 +2712,21 @@ bool FS09CommandUi::ConfirmPendingChoice(const FS08Snapshot& Snapshot, bool bDec
     return true;
   }
   if (Type == TEXT("DISCARD_CARDS")) {
-    const int32 Need = PendingChoice.bHasValue ? PendingChoice.Value : 1;
-    const bool bValidCount = PendingChoice.bDiscardForValue ? PendingCardIds.Num() > 0 && PendingCardIds.Num() <= Need : PendingCardIds.Num() == Need;
+    const TArray<FString> Pool = S09DiscardPool(PendingChoice, OwnHandIds(Snapshot));
+    const int32 Need = S09DiscardNeed(PendingChoice, Pool.Num());
+    const bool bValidCount = PendingChoice.bDiscardForValue
+                                 ? (Need > 0 ? (PendingCardIds.Num() > 0 && PendingCardIds.Num() <= Need)
+                                             : PendingCardIds.Num() == 0)
+                                 : PendingCardIds.Num() == Need;
     if (!bValidCount) {
       OutReason = FString::Printf(TEXT("select exactly %d cards (%d chosen)"),
                                   Need, PendingCardIds.Num());
       return false;
     }
-    const TSet<FString> Hand = TSet<FString>(OwnHandIds(Snapshot));
+    const TSet<FString> PoolSet(Pool);
     for (const FString& Id : PendingCardIds) {
-      if (!Hand.Contains(Id)) {
-        OutReason = TEXT("a selected card is no longer in your hand");
+      if (!PoolSet.Contains(Id)) {
+        OutReason = TEXT("a selected card is not legal for this discard");
         return false;
       }
     }
@@ -2666,15 +2735,18 @@ bool FS09CommandUi::ConfirmPendingChoice(const FS08Snapshot& Snapshot, bool bDec
   }
   if (PendingChoice.IsRevealedCardChoice()) {
     TArray<FS09CardView> Revealed;
-    if (!PendingRevealedCards(Revealed) || Revealed.Num() == 0) {
+    const bool bHasRevealedArray = PendingRevealedCards(Revealed);
+    const bool bOrder = PendingChoice.Mode == TEXT("ORDER");
+    const int32 Need = S09RevealedPickNeed(PendingChoice, Revealed.Num());
+    // AUD-P0-24: allow empty revealed array when Need == 0 (e.g. INSPECT_OPPONENT_HAND on empty hand).
+    if (!bHasRevealedArray || (Revealed.Num() == 0 && Need > 0)) {
       OutReason = TEXT("revealed cards are not available to this seat");
       return false;
     }
-    const bool bOrder = PendingChoice.Mode == TEXT("ORDER");
-    const int32 Need = bOrder ? Revealed.Num()
-                              : (PendingChoice.bHasValue ? PendingChoice.Value : 2);
     const int32 Have = PendingCardIds.Num();
-    const bool bValidCount = PendingChoice.bFlexibleCardCount ? Have > 0 && Have <= Need : Have == Need;
+    const bool bValidCount = PendingChoice.bFlexibleCardCount
+                                 ? (Need > 0 ? (Have > 0 && Have <= Need) : Have == 0)
+                                 : Have == Need;
     if (!bValidCount) {
       OutReason = bOrder
           ? FString::Printf(TEXT("order ALL %d revealed cards (%d picked)"),
@@ -2686,7 +2758,12 @@ bool FS09CommandUi::ConfirmPendingChoice(const FS08Snapshot& Snapshot, bool bDec
       return false;
     }
     TSet<FString> Allowed;
-    for (const FS09CardView& Card : Revealed) Allowed.Add(Card.InstanceId);
+    for (const FS09CardView& Card : Revealed) {
+      if (PendingChoice.SelectableCardIds.IsEmpty() ||
+          PendingChoice.SelectableCardIds.Contains(Card.InstanceId)) {
+        Allowed.Add(Card.InstanceId);
+      }
+    }
     TSet<FString> Seen;
     for (const FString& Id : PendingCardIds) {
       if (!Allowed.Contains(Id) || Seen.Contains(Id)) {
@@ -2731,6 +2808,13 @@ bool FS09CommandUi::CanOpenSchemeChoice(const FS08Snapshot& Snapshot,
   }
   if (Snapshot.Phase != TEXT("ACTION_MANEUVER") && Snapshot.Phase != TEXT("ACTION_ATTACK")) {
     OutReason = TEXT("scheme is not legal in phase ") + Snapshot.Phase;
+    return false;
+  }
+  // AUD-P1-26: mirror CanBeginManeuver's actionsRemaining == 0 gate.
+  const TSharedPtr<FJsonObject> Meta = TryAsJsonObj(Snapshot.Metadata);
+  double Actions = 1.0;
+  if (Meta.IsValid() && Meta->TryGetNumberField(TEXT("actionsRemaining"), Actions) && Actions <= 0.0) {
+    OutReason = TEXT("no actions left");
     return false;
   }
   return true;

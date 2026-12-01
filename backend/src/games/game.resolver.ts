@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { Resolver, Query, Mutation, Args, Int } from '@nestjs/graphql';
 import { UseGuards } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { GameService } from './game.service';
@@ -66,9 +66,10 @@ export class GameResolver {
    * Получить список доступных для присоединения игр
    */
   @Query(() => [GameResponse], { name: 'availableGames' })
+  @UseGuards(GqlAuthGuard)
   async getAvailableGames(
     @Args('mode', { nullable: true, type: () => String }) mode?: GameMode,
-    @Args('limit', { nullable: true, type: () => Number }) limit?: number,
+    @Args('limit', { nullable: true, type: () => Int }) limit?: number,
   ): Promise<GameResponse[]> {
     return await this.gameService.availableGames({ mode, limit });
   }
@@ -258,9 +259,13 @@ export class GameResolver {
   /**
    * Получить sequence number для optimistic updates
    */
-  @Query(() => Number, { name: 'gameSequence', nullable: true })
+  @Query(() => Int, { name: 'gameSequence', nullable: true })
   @UseGuards(GqlAuthGuard)
-  async getGameSequence(@Args('gameId', { type: () => String }) gameId: string): Promise<number> {
+  async getGameSequence(
+    @Args('gameId', { type: () => String }) gameId: string,
+    @CurrentUser() user: any,
+  ): Promise<number> {
+    await this.gameService.requireParticipation(gameId, user.id);
     return await this.gameStateService.getSequenceNumber(gameId);
   }
 
@@ -273,7 +278,7 @@ export class GameResolver {
   @UseGuards(GqlAuthGuard)
   async getEventsSince(
     @Args('gameId', { type: () => String }) gameId: string,
-    @Args('sinceSequence', { type: () => Number }) sinceSequence: number,
+    @Args('sinceSequence', { type: () => Int }) sinceSequence: number,
     @CurrentUser() user: any,
   ): Promise<EventsSinceResponse> {
     await this.gameService.requireParticipation(gameId, user.id);

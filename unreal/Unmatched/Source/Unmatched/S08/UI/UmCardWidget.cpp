@@ -392,7 +392,8 @@ bool UUmCardWidget::Initialize() {
   const UUmHudTheme& Theme = UUmHudTheme::Get();
   // the icons and fonts are set at run time (a WBP keeps neither the icon state nor the default composite font)
   auto Icon = [](US08AnimatedIconWidget* W, const TCHAR* Id, float Su) {
-    if (W && W->SetIcon(FName(Id), Su, 24)) {
+    const int32 Px = S08IconMotion::ExportSizePx(Su, UmHudScale::Current().PxPerSu());
+    if (W && W->SetIcon(FName(Id), Su, Px)) {
       W->SetDisplaySizeSu(Su);
       W->ShowAtRest();
     }
@@ -712,13 +713,14 @@ void UUmCardWidget::ApplyFallbackContent() {
   const bool bVersatile = Type == TEXT("VERSATILE") || Type == TEXT("UNIVERSAL");
   const TCHAR* First = Type == TEXT("DEFENSE") ? TEXT("action-defense") : Type == TEXT("SCHEME") ? TEXT("action-scheme")
                                                                                                  : TEXT("action-attack");
-  if (TypeIcon0 && TypeIcon0->SetIcon(FName(First), 32.0f, 32)) {
+  const int32 TypePx = S08IconMotion::ExportSizePx(32.0f, UmHudScale::Current().PxPerSu());
+  if (TypeIcon0 && TypeIcon0->SetIcon(FName(First), 32.0f, TypePx)) {
     TypeIcon0->SetDisplaySizeSu(32.0f);
     TypeIcon0->ShowAtRest();
   }
   if (TypeIcon1) {
     // a versatile card is attack and defense: both discs (the printed card carries both, not only a colour)
-    if (bVersatile && TypeIcon1->SetIcon(FName(TEXT("action-defense")), 32.0f, 32)) {
+    if (bVersatile && TypeIcon1->SetIcon(FName(TEXT("action-defense")), 32.0f, TypePx)) {
       TypeIcon1->SetDisplaySizeSu(32.0f);
       TypeIcon1->ShowAtRest();
     }

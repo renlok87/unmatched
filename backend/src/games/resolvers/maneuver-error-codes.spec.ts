@@ -307,12 +307,26 @@ describe('MS-AT-04 rule codes of beginManeuver / maneuver / resolvePendingEffect
       expect(business.message).toBe('Not your turn');
       expect(business.extensions?.ruleCode).toBe('NOT_YOUR_TURN');
       expect(business.extensions?.code).toBe('BAD_USER_INPUT');
-      // A guard rejection (no ruleCode) keeps its old shape: no ruleCode invented.
+      // A guard rejection (no ruleCode) preserves canonical HTTP code & safe message without inventing ruleCode.
       const guard = formatGraphqlError({ message: 'Invalid phase', extensions: { code: 'BAD_REQUEST' } });
       expect(guard.extensions?.ruleCode).toBeUndefined();
+      // An unhandled 5xx error is masked in production.
+      const internal = formatGraphqlError({
+        message: 'PrismaClientKnownRequestError: leaked details',
+        extensions: { code: 'INTERNAL_SERVER_ERROR' },
+      });
       if (mode === 'production') {
         expect(business.extensions).toEqual({ code: 'BAD_USER_INPUT', ruleCode: 'NOT_YOUR_TURN' });
-        expect(guard).toEqual({ message: 'Internal server error', code: 'INTERNAL_SERVER_ERROR' });
+        expect(guard).toEqual({
+          message: 'Invalid phase',
+          code: 'BAD_REQUEST',
+          extensions: { code: 'BAD_REQUEST' },
+        });
+        expect(internal).toEqual({
+          message: 'Internal server error',
+          code: 'INTERNAL_SERVER_ERROR',
+          extensions: { code: 'INTERNAL_SERVER_ERROR' },
+        });
       }
       spy.mockRestore();
     });

@@ -20,11 +20,13 @@ using FS08WsAlive = TWeakPtr<bool, ESPMode::ThreadSafe>;
  *  queued to it; either way only while the owner lives - after the owner is gone the socket's callbacks are no-ops. */
 void S08WsOnGameThread(const FS08WsAlive& Alive, TFunction<void()> Body) {
   if (IsInGameThread()) {
-    if (Alive.Pin().IsValid()) Body();
+    const TSharedPtr<bool, ESPMode::ThreadSafe> Pin = Alive.Pin();
+    if (Pin.IsValid() && *Pin) Body();
     return;
   }
   AsyncTask(ENamedThreads::GameThread, [Alive, Body = MoveTemp(Body)]() {
-    if (Alive.Pin().IsValid()) Body();
+    const TSharedPtr<bool, ESPMode::ThreadSafe> Pin = Alive.Pin();
+    if (Pin.IsValid() && *Pin) Body();
   });
 }
 }  // namespace
@@ -33,16 +35,25 @@ FS08GraphqlWs::FS08GraphqlWs(FString InUrl, FString InAccessToken)
     : Url(MoveTemp(InUrl)), AccessToken(MoveTemp(InAccessToken)) {}
 
 FS08GraphqlWs::~FS08GraphqlWs() {
+  // Mark dead FIRST so any synchronous close callback fired inside Socket->Close()
+  // sees *AliveToken == false and never re-enters this half-destroyed object.
+  *AliveToken = false;
   // 2026-10-21 recheck: Ws.Reset() of a live socket (leave, token rotation, session expiry) used to leave the
   // connection open in the WebSockets manager; the next backend restart closed it and its close lambda broadcast
   // through this destroyed object. AliveToken dies with this object (the callbacks check it); the open or connecting
   // transport is closed here so no zombie connection stays behind.
-  if (Socket.IsValid() && !bSocketEnded) Socket->Close();
+  if (Socket.IsValid() && !bSocketEnded) {
+    bSocketEnded = true;
+    Socket->Close();
+  }
 }
 
-TFunction<void(int32, const FString&)> FS08GraphqlWs::MakeTransportEndedHandler() {
-  return [this, Alive = FS08WsAlive(AliveToken)](int32 StatusCode, const FString& Reason) {
-    S08WsOnGameThread(Alive, [this, StatusCode, Reason]() { HandleTransportEnded(StatusCode, Reason); });
+TFunction<void(int32, const FString&)> FS08GraphqlWs::MakeTransportEndedHandler(uint64 Serial) {
+  return [this, Alive = FS08WsAlive(AliveToken), Serial](int32 StatusCode, const FString& Reason) {
+    S08WsOnGameThread(Alive, [this, Serial, StatusCode, Reason]() {
+      if (Serial != ActiveSocketSerial || bSocketEnded) return;
+      HandleTransportEnded(StatusCode, Reason);
+    });
   };
 }
 
@@ -50,20 +61,37 @@ void FS08GraphqlWs::Connect() {
   // A dead socket object (closed transport) is replaced here, on the game
   // thread - never from inside the old socket's own close delegate.
   if (Socket.IsValid() && Socket->IsConnected()) return;
+  // AUD-P0-21: close any prior connecting/unclosed socket and advance ActiveSocketSerial
+  // before binding the new one so delayed callbacks from the old socket cannot bleed in.
+  if (Socket.IsValid() && !bSocketEnded) {
+    bSocketEnded = true;
+    Socket->Close();
+  }
+  const uint64 Serial = ++ActiveSocketSerial;
   Socket = FWebSocketsModule::Get().CreateWebSocket(Url, TEXT("graphql-transport-ws"));
   if (!Socket.IsValid()) return;
   bSocketEnded = false;
 
-  // Every binding holds AliveToken weakly: the socket (and these callbacks) may outlive this object.
+  // Every binding holds AliveToken weakly and checks Serial == ActiveSocketSerial.
   const FS08WsAlive Alive(AliveToken);
-  Socket->OnConnected().AddLambda([this, Alive]() { S08WsOnGameThread(Alive, [this]() { SendConnectionInit(); }); });
-  Socket->OnMessage().AddLambda([this, Alive](const FString& Message) {
-    S08WsOnGameThread(Alive, [this, Message]() { HandleMessage(Message); });
+  Socket->OnConnected().AddLambda([this, Alive, Serial]() {
+    S08WsOnGameThread(Alive, [this, Serial]() {
+      if (Serial != ActiveSocketSerial || bSocketEnded) return;
+      SendConnectionInit();
+    });
+  });
+  Socket->OnMessage().AddLambda([this, Alive, Serial](const FString& Message) {
+    S08WsOnGameThread(Alive, [this, Serial, Message]() {
+      if (Serial != ActiveSocketSerial || bSocketEnded) return;
+      HandleMessage(Message);
+    });
   });
   Socket->OnConnectionError().AddLambda(
-      [Ended = MakeTransportEndedHandler()](const FString& Error) { Ended(-1, Error); });
+      [Ended = MakeTransportEndedHandler(Serial)](const FString& Error) { Ended(-1, Error); });
   Socket->OnClosed().AddLambda(
-      [Ended = MakeTransportEndedHandler()](int32 StatusCode, const FString& Reason, bool) { Ended(StatusCode, Reason); });
+      [Ended = MakeTransportEndedHandler(Serial)](int32 StatusCode, const FString& Reason, bool) {
+        Ended(StatusCode, Reason);
+      });
   Socket->Connect();
 }
 
@@ -163,15 +191,19 @@ void FS08GraphqlWs::HandleMessage(const FString& Raw) {
     // Not silently swallowed: the frame has no readable id, so the owner is
     // notified and decides (bounded recovery or a visible error). This class
     // keeps its pending operations registered - see OnMalformedFrame.
-    OnMalformedFrame.Broadcast(Problem);
+    const FOnMalformedFrame Listeners = OnMalformedFrame;
+    Listeners.Broadcast(Problem);
     return;
   }
-  const FString Type = Message->GetStringField(TEXT("type"));
-  const FString Id = Message->GetStringField(TEXT("id"));
+  FString Type;
+  FString Id;
+  Message->TryGetStringField(TEXT("type"), Type);
+  Message->TryGetStringField(TEXT("id"), Id);
 
   if (Type == TEXT("connection_ack")) {
     bAcked = true;
-    OnAcked.Broadcast();
+    const FOnAcked Listeners = OnAcked;
+    Listeners.Broadcast();
     return;
   }
   if (Type == TEXT("ping")) {
@@ -186,22 +218,8 @@ void FS08GraphqlWs::HandleMessage(const FString& Raw) {
   if (!Handler) return; // complete/next after unsubscribe
 
   if (Type == TEXT("next")) {
-    // S10 review P1(3): every terminal-ish failure of a 'next' frame (errors[]
-    // alongside/instead of data, data.gameStateUpdated absent/null, or an
-    // event that fails contract parsing) ENDS the operation exactly like an
-    // 'error' frame: the id is unregistered here and the owner is notified
-    // through OnOperationEnded so it can invalidate its ready state and run
-    // the bounded refetch/resubscribe. Leaving the operation registered (the
-    // old OnError-only path) reported the failure but kept a dead id "live"
-    // forever - no resubscribe, stream readiness never re-validated.
-    // The server still holds the rejected subscription open (a 'next' frame
-    // is not a terminal server frame): a best-effort 'complete' is sent
-    // BEFORE the local removal so the dead operation cannot keep streaming
-    // server-side while the owner resubscribes with a fresh id.
     const TSharedPtr<FJsonObject>* Payload = nullptr;
     Message->TryGetObjectField(TEXT("payload"), Payload);
-    // Partial failure: 'next' can carry errors[] alongside (or instead of)
-    // data - surface them instead of silently parsing an absent field.
     if (Payload && Payload->IsValid()) {
       const TArray<TSharedPtr<FJsonValue>>* NextErrors = nullptr;
       if ((*Payload)->TryGetArrayField(TEXT("errors"), NextErrors) && NextErrors &&
@@ -209,8 +227,8 @@ void FS08GraphqlWs::HandleMessage(const FString& Raw) {
         const FString Reason = JoinErrorMessages(*NextErrors);
         SendComplete(Id);
         Pending.Remove(Id);
-        OnOperationEnded.Broadcast(
-            Id, Reason.IsEmpty() ? TEXT("gameStateUpdated 'next' failed") : Reason);
+        const FOnOperationEnded Listeners = OnOperationEnded;
+        Listeners.Broadcast(Id, Reason.IsEmpty() ? TEXT("gameStateUpdated 'next' failed") : Reason);
         return;
       }
     }
@@ -222,20 +240,24 @@ void FS08GraphqlWs::HandleMessage(const FString& Raw) {
         FS08Snapshot Snapshot;
         FS08GraphQLError Error;
         if (FS08Contracts::ParseGameStateUpdated(Event->ToSharedRef(), Snapshot, Error)) {
-          Handler->OnSnapshot(Snapshot);
+          // Copy handler before invoking so re-entrant Unsubscribe/Close cannot invalidate it.
+          const FSnapshotHandler OnSnapshot = Handler->OnSnapshot;
+          if (OnSnapshot) OnSnapshot(Snapshot);
         } else {
           SendComplete(Id);
           Pending.Remove(Id);
-          OnOperationEnded.Broadcast(Id, Error.Message.IsEmpty()
-                                             ? TEXT("gameStateUpdated event failed to parse")
-                                             : Error.Message);
+          const FOnOperationEnded Listeners = OnOperationEnded;
+          Listeners.Broadcast(Id, Error.Message.IsEmpty()
+                                      ? TEXT("gameStateUpdated event failed to parse")
+                                      : Error.Message);
         }
         return;
       }
     }
     SendComplete(Id);
     Pending.Remove(Id);
-    OnOperationEnded.Broadcast(Id, TEXT("gameStateUpdated 'next' payload has unexpected shape"));
+    const FOnOperationEnded Listeners = OnOperationEnded;
+    Listeners.Broadcast(Id, TEXT("gameStateUpdated 'next' payload has unexpected shape"));
     return;
   }
   if (Type == TEXT("error")) {
@@ -249,21 +271,28 @@ void FS08GraphqlWs::HandleMessage(const FString& Raw) {
     } else {
       const TSharedPtr<FJsonObject>* Payload = nullptr;
       if (Message->TryGetObjectField(TEXT("payload"), Payload) && Payload->IsValid()) {
-        const FString Single = (*Payload)->GetStringField(TEXT("message"));
-        if (!Single.IsEmpty()) Reason = Single;
+        FString Single;
+        if ((*Payload)->TryGetStringField(TEXT("message"), Single) && !Single.IsEmpty()) {
+          Reason = Single;
+        }
       }
     }
-    Handler->OnError({TEXT("PROTOCOL"), Reason, FString()});
+    // AUD-P0-21: remove Pending and extract handler BEFORE invoking OnError, and pin AliveToken
+    // so a re-entrant Close/Destroy inside OnError cannot UAF `this` before OnOperationEnded.
+    FErrorHandler ErrorCb = MoveTemp(Handler->OnError);
     Pending.Remove(Id);
-    // Operation-level failure on a healthy socket: the id is dead but the
-    // transport is not - surface it so the owner can resubscribe with a new
-    // id (ScheduleWsReconnect covers the transport-level counterpart).
-    OnOperationEnded.Broadcast(Id, Reason);
+    const FS08WsAlive Alive(AliveToken);
+    if (ErrorCb) ErrorCb({TEXT("PROTOCOL"), Reason, FString()});
+    const TSharedPtr<bool, ESPMode::ThreadSafe> Pin = Alive.Pin();
+    if (!Pin.IsValid() || !(*Pin)) return;
+    const FOnOperationEnded Listeners = OnOperationEnded;
+    Listeners.Broadcast(Id, Reason);
     return;
   }
   if (Type == TEXT("complete")) {
     Pending.Remove(Id);
-    OnOperationEnded.Broadcast(Id, TEXT("complete"));
+    const FOnOperationEnded Listeners = OnOperationEnded;
+    Listeners.Broadcast(Id, TEXT("complete"));
   }
 }
 
@@ -272,8 +301,10 @@ FString FS08GraphqlWs::JoinErrorMessages(const TArray<TSharedPtr<FJsonValue>>& E
   for (const TSharedPtr<FJsonValue>& Value : Errors) {
     const TSharedPtr<FJsonObject>* Object = nullptr;
     if (!Value.IsValid() || !Value->TryGetObject(Object) || !Object || !Object->IsValid()) continue;
-    const FString Message = (*Object)->GetStringField(TEXT("message"));
-    if (!Message.IsEmpty()) Messages.Add(Message);
+    FString Message;
+    if ((*Object)->TryGetStringField(TEXT("message"), Message) && !Message.IsEmpty()) {
+      Messages.Add(Message);
+    }
   }
   return FString::Join(Messages, TEXT("; "));
 }

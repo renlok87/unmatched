@@ -1,4 +1,5 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { PubSub } from 'graphql-subscriptions';
 import { RedisService } from '../redis/redis.service';
 import { PresenceStatus, PresenceData } from './models/presence.model';
 
@@ -8,10 +9,49 @@ const PRESENCE_HASH_KEY_PREFIX = 'presence:';
 const PRESENCE_CHANNEL = 'presence:updates';
 
 @Injectable()
-export class PresenceService {
+export class PresenceService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(PresenceService.name);
+  private readonly pubSub = new PubSub();
+  private redisBridgeHandler: ((message: string) => void) | null = null;
 
   constructor(private readonly redisService: RedisService) {}
+
+  async onModuleInit(): Promise<void> {
+    if (typeof (this.redisService as any)?.subscribe !== 'function') return;
+    this.redisBridgeHandler = (message: string) => {
+      try {
+        const presence = JSON.parse(message) as PresenceData;
+        void this.pubSub.publish(PRESENCE_CHANNEL, { presenceUpdated: presence });
+      } catch (error) {
+        this.logger.error('Failed to parse presence update message:', error);
+      }
+    };
+    try {
+      await this.redisService.subscribe(PRESENCE_CHANNEL, this.redisBridgeHandler);
+    } catch (error) {
+      this.logger.warn(`Could not bridge Redis presence channel: ${error}`);
+    }
+  }
+
+  async onModuleDestroy(): Promise<void> {
+    if (this.redisBridgeHandler && typeof (this.redisService as any)?.unsubscribe === 'function') {
+      await this.redisService
+        .unsubscribe(PRESENCE_CHANNEL, this.redisBridgeHandler)
+        .catch(() => undefined);
+      this.redisBridgeHandler = null;
+    }
+  }
+
+  asyncIteratorForPresence(): AsyncIterableIterator<{ presenceUpdated: PresenceData }> {
+    const ps = this.pubSub as unknown as {
+      asyncIterableIterator?: (trigger: string) => AsyncIterableIterator<{ presenceUpdated: PresenceData }>;
+      asyncIterator?: (trigger: string) => AsyncIterableIterator<{ presenceUpdated: PresenceData }>;
+    };
+    if (typeof ps.asyncIterableIterator === 'function') {
+      return ps.asyncIterableIterator(PRESENCE_CHANNEL);
+    }
+    return ps.asyncIterator!(PRESENCE_CHANNEL);
+  }
 
   async updatePresence(
     userId: string,
@@ -141,7 +181,11 @@ export class PresenceService {
 
   private async publishPresenceUpdate(presence: PresenceData): Promise<void> {
     try {
-      await this.redisService.publish(PRESENCE_CHANNEL, presence);
+      const published = await this.redisService.publish(PRESENCE_CHANNEL, presence);
+      // Если Redis отключён (published === 0 без подписчиков), доставляем событие локально через PubSub
+      if (!published) {
+        await this.pubSub.publish(PRESENCE_CHANNEL, { presenceUpdated: presence });
+      }
     } catch (error) {
       this.logger.error('Failed to publish presence update:', error);
     }

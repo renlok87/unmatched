@@ -67,36 +67,51 @@ void AS08FlowGameMode::S08FxBoardReady() {
   LastMoveTracker.InMs = S08FieldFx::LastMoveLegacy() ? 0.0 : static_cast<double>(MoveSel.LastMoveInMs);
   FieldFx.Reset();
   OldPathFade.Reset();  // VC C3 FX-14
-  // ВР-FX16: the honest channel tokens of every `CUE fx` line
-  CueDispatcher.AssetResolver = [this](const FString& CueId, const FString& Channel, const FString& Subject) {
+  // ВР-FX16 / AUD-P1-24: cache asset existence lookups per path so CUE-001 hover doesn't LoadObject synchronously.
+  TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
+  TSharedRef<TMap<FString, bool>> VfxExistsCache = MakeShared<TMap<FString, bool>>();
+  TSharedRef<TMap<FString, bool>> SfxExistsCache = MakeShared<TMap<FString, bool>>();
+  CueDispatcher.AssetResolver = [WeakSelf, VfxExistsCache, SfxExistsCache](
+                                    const FString& CueId, const FString& Channel, const FString& Subject) {
+    const AS08FlowGameMode* Self = WeakSelf.Get();
+    if (!Self) return FString();
     if (Channel == TEXT("vfx")) {
       if (!S08CueFx::FxEnabled()) return FString(TEXT("none"));
       // FX-28: CUE-014 is per hero - the subject's look-dev key picks its system
-      const AS08FighterActor* Actor = BoardActor ? BoardActor->FindFighterActor(Subject) : nullptr;
+      const AS08FighterActor* Actor = Self->BoardActor ? Self->BoardActor->FindFighterActor(Subject) : nullptr;
       const FString HeroKey = Actor && Actor->GetHeroV2Spec() ? FString(Actor->GetHeroV2Spec()->Key) : FString();
       const S08CueFx::FEntry* E = S08CueFx::Find(CueId, HeroKey);
-      if (!E) return FString();
-      if (E->System.IsEmpty()) return FString();  // missing until FX-28 names the hero's system
-      return LoadObject<UNiagaraSystem>(nullptr, *E->System) ? S08CueFx::SystemName(E->System) : FString();
+      if (!E || E->System.IsEmpty()) return FString();
+      if (const bool* Cached = VfxExistsCache->Find(E->System)) {
+        return *Cached ? S08CueFx::SystemName(E->System) : FString();
+      }
+      const bool bLoaded = LoadObject<UNiagaraSystem>(nullptr, *E->System) != nullptr;
+      VfxExistsCache->Add(E->System, bLoaded);
+      return bLoaded ? S08CueFx::SystemName(E->System) : FString();
     }
     if (Channel == TEXT("clip")) {
       const FS08CueRow* Row = S08CueRows::Find(S08CueRows::Combat(), CueId);
-      if (!Row || Row->ClipRole.IsEmpty() || !BoardActor) return FString(TEXT("none"));
-      const AS08FighterActor* Actor = BoardActor->FindFighterActor(Subject);
+      if (!Row || Row->ClipRole.IsEmpty() || !Self->BoardActor) return FString(TEXT("none"));
+      const AS08FighterActor* Actor = Self->BoardActor->FindFighterActor(Subject);
       const FString Asset = Actor ? Actor->GetHeroClipAssetName(ClipOfRole(Row->ClipRole)) : FString();
       return Asset.IsEmpty() ? FString() : Asset;  // missing when this figure carries no such v2 clip
     }
     if (Channel == TEXT("sfx")) {
       const FS08SoundRow* Row = S08SoundRows::Find(CueId);
       if (!Row || Row->SoundPath.IsEmpty()) return FString(TEXT("none"));
-      return LoadObject<USoundBase>(nullptr, *Row->SoundPath) ? S08SoundRows::ShortName(Row->SoundPath)
-                                                              : FString();
+      if (const bool* Cached = SfxExistsCache->Find(Row->SoundPath)) {
+        return *Cached ? S08SoundRows::ShortName(Row->SoundPath) : FString();
+      }
+      const bool bLoaded = LoadObject<USoundBase>(nullptr, *Row->SoundPath) != nullptr;
+      SfxExistsCache->Add(Row->SoundPath, bLoaded);
+      return bLoaded ? S08SoundRows::ShortName(Row->SoundPath) : FString();
     }
     return FString();
   };
   // FX-28: the socket of the hero's CUE-014 entry (Weapon / Root) in the show line
-  CueDispatcher.SocketResolver = [this](const FString& CueId, const FString& Subject) {
-    const AS08FighterActor* Actor = BoardActor ? BoardActor->FindFighterActor(Subject) : nullptr;
+  CueDispatcher.SocketResolver = [WeakSelf](const FString& CueId, const FString& Subject) {
+    const AS08FlowGameMode* Self = WeakSelf.Get();
+    const AS08FighterActor* Actor = (Self && Self->BoardActor) ? Self->BoardActor->FindFighterActor(Subject) : nullptr;
     const FString HeroKey = Actor && Actor->GetHeroV2Spec() ? FString(Actor->GetHeroV2Spec()->Key) : FString();
     const S08CueFx::FEntry* E = HeroKey.IsEmpty() ? nullptr : S08CueFx::Find(CueId, HeroKey);
     return E && E->HeroKey == HeroKey && E->bSocket ? E->Socket : FString();
@@ -280,6 +295,10 @@ struct FFieldBench {
 FFieldBench GFieldBench;
 }  // namespace
 
+void AS08FlowGameMode::S08FxResetBenches() {
+  GFieldBench = FFieldBench();
+}
+
 void AS08FlowGameMode::S08FxBoardInput(const FS09InputResult& Result, const FIntPoint& Cell, const FString& FighterId) {
   // the same decision as the UI sound of this release (S08SoundRows::BoardUiCue, PlayBoardUiSound) - so the CUE row
   // and UI-SELECT / UI-CONFIRM / UI-REJECT go out in one frame (FX-09 AU2 |dt| <= 17 ms)
@@ -429,7 +448,8 @@ void AS08FlowGameMode::S08FxTick() {
     if (M.bFed && Now >= M.LandAtMs) {
       const FString Key = FString::Printf(TEXT("%s|%d"), *M.FighterId, M.Seq);
       FieldFx.DustDone.Add(Key);
-      if (!M.bSnapped && !bReduced && S08CueFx::FxEnabled() && CueFxSpawner) {
+      // AUD-P0-19: guard BoardActor before dereferencing *BoardActor on mid-move match exit.
+      if (!M.bSnapped && !bReduced && S08CueFx::FxEnabled() && CueFxSpawner && BoardActor) {
         ApplyProfileGrade(*BoardActor, *CueFxSpawner);
         const FVector At(M.Destination.X, M.Destination.Y, M.Destination.Z + S08FieldFx::DustZ);
         UNiagaraComponent* Dust = CueFxSpawner->Spawn(TEXT("CUE-007"), S08FieldFx::DustTransform(At));

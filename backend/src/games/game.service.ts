@@ -4,14 +4,19 @@ import {
   NotFoundException,
   ForbiddenException,
   BadRequestException,
+  ConflictException,
   Optional,
+  Inject,
+  forwardRef,
 } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { GameInitializationService } from './services/game-initialization.service';
 import { GameActionService } from './services/game-action.service';
 import { GameSubscriptionService } from './game-subscription.service';
+import { GameStateService } from './game-state.service';
 import { AiTurnService } from './services/ai-turn.service';
+import { CombatTimeoutService } from './services/combat-timeout.service';
 import { GameActionType } from './models/game-action.model';
 import { GameStatus, GameMode } from './dto';
 import { GameResponse } from './models';
@@ -45,6 +50,7 @@ export class GameService {
   /** VS_AI: герои, за которых играет бот, по порядку предпочтения — ростер UE-клиента (ВР-02). */
   static readonly AI_HERO_ROSTER: readonly string[] = ['King Arthur', 'Medusa'];
   private aiUserIdCache: string | null = null;
+  private availableGamesEpoch = 1;
 
   constructor(
     private prisma: PrismaService,
@@ -53,6 +59,10 @@ export class GameService {
     private gameActionService: GameActionService,
     private gameSubscriptionService: GameSubscriptionService,
     @Optional() private readonly aiTurnService?: AiTurnService,
+    @Optional()
+    @Inject(forwardRef(() => CombatTimeoutService))
+    private readonly combatTimeoutService?: CombatTimeoutService,
+    @Optional() private readonly gameStateService?: GameStateService,
   ) {}
 
   /**
@@ -463,7 +473,20 @@ export class GameService {
    * Получить список доступных для присоединения игр
    */
   async availableGames(filters?: { mode?: GameMode; limit?: number }): Promise<GameResponse[]> {
-    const cacheKey = `games:available:${filters?.mode || 'all'}`;
+    if (filters?.mode === GameMode.VS_AI) {
+      return [];
+    }
+
+    const limit = Number.isFinite(filters?.limit)
+      ? Math.min(50, Math.max(1, Math.trunc(filters!.limit!)))
+      : 20;
+    const modeKey = filters?.mode || 'all';
+    const epochRaw =
+      typeof (this.redis as any)?.get === 'function'
+        ? await this.redis.get('games:available:epoch').catch(() => null)
+        : null;
+    const epoch = epochRaw || String(this.availableGamesEpoch);
+    const cacheKey = `games:available:v${epoch}:${modeKey}:${limit}`;
     const cached = await this.redis.getJson<GameResponse[]>(cacheKey);
     if (cached) {
       return cached;
@@ -473,7 +496,7 @@ export class GameService {
       where: {
         status: GameStatus.LOBBY,
         opponentId: null,
-        ...(filters?.mode && { mode: filters.mode }),
+        mode: filters?.mode ?? { not: GameMode.VS_AI },
       },
       include: {
         host: {
@@ -509,10 +532,11 @@ export class GameService {
       orderBy: {
         createdAt: 'desc',
       },
-      take: filters?.limit || 20,
+      take: limit,
     });
 
-    const response = games.map((g) => this.mapToGameResponse(g));
+    // Не раскрываем приватные invite-коды комнат в публичном списке
+    const response = games.map((g) => ({ ...this.mapToGameResponse(g), code: null }));
 
     // Кешируем на короткое время
     await this.redis.setJsonex(cacheKey, 30, response);
@@ -524,55 +548,84 @@ export class GameService {
    * Присоединиться к игре
    */
   async joinGame(gameId: string, userId: string, heroId?: string): Promise<GameResponse> {
-    const game = await this.prisma.game.findUnique({
-      where: { id: gameId },
-      include: {
-        players: true,
+    // Проверяем лимит активных игр (как в createGame)
+    const activeGamesCount = await this.prisma.game.count({
+      where: {
+        OR: [{ hostId: userId }, { opponentId: userId }],
+        status: {
+          in: [GameStatus.PENDING, GameStatus.LOBBY, GameStatus.IN_PROGRESS, GameStatus.PAUSED],
+        },
       },
     });
-
-    if (!game) {
-      throw new NotFoundException('Игра не найдена');
+    if (activeGamesCount >= this.MAX_ACTIVE_GAMES) {
+      throw new MaxActiveGamesException(activeGamesCount, this.MAX_ACTIVE_GAMES);
     }
 
-    // Проверяем статус игры
-    if (game.status !== GameStatus.LOBBY && game.status !== GameStatus.PENDING) {
-      throw new BadRequestException(
-        'Нельзя присоединиться к игре, которая уже началась или завершилась',
-      );
-    }
+    // Атомарно лочим строку игры FOR UPDATE и проверяем все инварианты внутри транзакции,
+    // чтобы два конкурентных joinGame не создали 3+ GamePlayer и не перезаписали opponentId.
+    const outcome = await this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "Game" WHERE id = ${gameId} FOR UPDATE`;
 
-    // Проверяем, что пользователь не является хостом
-    if (game.hostId === userId) {
-      throw new BadRequestException('Вы уже являетесь хостом этой игры');
-    }
-
-    // Проверяем, что нет opponent
-    if (game.opponentId) {
-      // Проверяем, может пользователь уже в игре
-      if (game.opponentId === userId) {
-        return await this.getGame(gameId);
-      }
-      throw new BadRequestException('Игра уже заполнена');
-    }
-
-    // Проверяем, что пользователь не уже в игре как игрок
-    const existingPlayer = game.players.find((p) => p.userId === userId);
-    if (existingPlayer) {
-      throw new BadRequestException('Вы уже участвуете в этой игре');
-    }
-
-    // Присоединяем к игре в транзакции
-    await this.prisma.$transaction(async (tx) => {
-      // Добавляем как opponent
-      await tx.game.update({
+      const game = await tx.game.findUnique({
         where: { id: gameId },
+        include: {
+          players: true,
+        },
+      });
+
+      if (!game) {
+        throw new NotFoundException('Игра не найдена');
+      }
+
+      if (game.status !== GameStatus.LOBBY && game.status !== GameStatus.PENDING) {
+        throw new BadRequestException(
+          'Нельзя присоединиться к игре, которая уже началась или завершилась',
+        );
+      }
+
+      if (game.mode === GameMode.VS_AI) {
+        throw new BadRequestException('Нельзя присоединиться к игре против ИИ');
+      }
+
+      if (game.hostId === userId) {
+        throw new BadRequestException('Вы уже являетесь хостом этой игры');
+      }
+
+      if (game.opponentId) {
+        if (game.opponentId === userId) {
+          return { alreadyJoined: true as const, hostId: game.hostId };
+        }
+        throw new ConflictException('Игра уже заполнена');
+      }
+
+      const existingPlayer = game.players.find((p) => p.userId === userId);
+      if (existingPlayer) {
+        throw new BadRequestException('Вы уже участвуете в этой игре');
+      }
+
+      if (heroId) {
+        const duplicateHero = game.players.find((p) => p.heroId === heroId);
+        if (duplicateHero) {
+          throw new BadRequestException('Герой уже выбран другим игроком этой игры');
+        }
+      }
+
+      // Условный UPDATE как дополнительный барьер против гонок
+      const claimed = await tx.game.updateMany({
+        where: {
+          id: gameId,
+          status: { in: [GameStatus.LOBBY, GameStatus.PENDING] },
+          mode: { not: GameMode.VS_AI },
+          opponentId: null,
+        },
         data: {
           opponentId: userId,
         },
       });
+      if (claimed.count !== 1) {
+        throw new ConflictException('Игра уже заполнена');
+      }
 
-      // Добавляем запись в GamePlayer
       await tx.gamePlayer.create({
         data: {
           gameId,
@@ -581,11 +634,19 @@ export class GameService {
           seatOrder: 1,
         },
       });
+
+      return { alreadyJoined: false as const, hostId: game.hostId };
     });
+
+    if (outcome.alreadyJoined) {
+      return await this.getGame(gameId);
+    }
+
+    this.gameStateService?.invalidateParticipantsCache(gameId);
 
     // Инвалидируем кеш (и списка хоста тоже — иначе он до 60с не видит оппонента)
     await this.invalidateGameCache(gameId);
-    await this.invalidateGamesListForBoth(game.hostId, userId);
+    await this.invalidateGamesListForBoth(outcome.hostId, userId);
     await this.invalidateAvailableGamesCache();
 
     // Журналируем присоединение (state ещё нет — seq 0)
@@ -672,6 +733,7 @@ export class GameService {
       return;
     }
 
+    this.gameStateService?.invalidateParticipantsCache(gameId);
     await this.invalidateGameCache(gameId);
     await this.invalidateGamesListForBoth(outcome.hostId, outcome.opponentId);
     await this.invalidateAvailableGamesCache();
@@ -744,62 +806,57 @@ export class GameService {
       throw new BadRequestException('Два игрока не могут играть одного героя');
     }
 
-    // Атомарный LOBBY→IN_PROGRESS переход: строка игры лочится FOR UPDATE,
-    // статус/готовность/состав перепроверяются по данным ПОД локом —
-    // конкурентный selectHero (или второй startGame) сериализуется с этим
-    // блоком, стартовавший матч уже не мутируется выбором героя.
-    await this.prisma.$transaction(async (tx) => {
-      await tx.$queryRaw`SELECT id FROM "Game" WHERE id = ${gameId} FOR UPDATE`;
-      const locked = await tx.game.findUnique({
-        where: { id: gameId },
-        select: { status: true, boardId: true },
-      });
-      if (!locked || locked.status !== GameStatus.LOBBY) {
-        throw new BadRequestException('Игру можно начать только из лобби');
-      }
-      if (isSohoTestBoardDisabled(locked.boardId)) {
-        throw new BadRequestException('Выберите игровую доску в лобби');
-      }
-      const roster = await tx.gamePlayer.findMany({
-        where: { gameId },
-        orderBy: { seatOrder: 'asc' },
-      });
-      if (!roster.every((p) => p.isReady)) {
-        throw new BadRequestException('Не все игроки готовы');
-      }
-      const lockedHeroIds = roster.map((p) => p.heroId);
-      if (lockedHeroIds.some((id) => !id)) {
-        throw new BadRequestException('Каждый игрок должен выбрать героя');
-      }
-      if (new Set(lockedHeroIds).size !== lockedHeroIds.length) {
-        throw new BadRequestException('Два игрока не могут играть одного героя');
-      }
-      await tx.game.update({
-        where: { id: gameId },
-        data: {
-          status: GameStatus.IN_PROGRESS,
-          startedAt: new Date(),
-        },
-      });
-    });
-
-    // Создаём начальное игровое состояние (бойцы, колоды, руки).
-    // При ошибке откатываем статус, чтобы лобби осталось рабочим.
+    // Атомарный LOBBY→IN_PROGRESS переход + создание начального GameState в ОДНОЙ
+    // транзакции: исключается окно, когда Game.status === IN_PROGRESS, а GameState
+    // ещё отсутствует. Ошибка инициализации откатывает статус автоматически.
+    let initialState: any = null;
     try {
-      await this.gameInitialization.initializeGameState(gameId);
-    } catch (error) {
-      // Initialization can lose a race to abort/finish. Only roll back the
-      // IN_PROGRESS transition that still belongs to this start attempt.
-      const rollback = await this.prisma.game.updateMany({
-        where: { id: gameId, status: GameStatus.IN_PROGRESS },
-        data: { status: GameStatus.LOBBY, startedAt: null },
+      initialState = await this.prisma.$transaction(async (tx) => {
+        await tx.$queryRaw`SELECT id FROM "Game" WHERE id = ${gameId} FOR UPDATE`;
+        const locked = await tx.game.findUnique({
+          where: { id: gameId },
+          select: { status: true, boardId: true },
+        });
+        if (!locked || locked.status !== GameStatus.LOBBY) {
+          throw new BadRequestException('Игру можно начать только из лобби');
+        }
+        if (isSohoTestBoardDisabled(locked.boardId)) {
+          throw new BadRequestException('Выберите игровую доску в лобби');
+        }
+        const roster = await tx.gamePlayer.findMany({
+          where: { gameId },
+          orderBy: { seatOrder: 'asc' },
+        });
+        if (!roster.every((p) => p.isReady)) {
+          throw new BadRequestException('Не все игроки готовы');
+        }
+        const lockedHeroIds = roster.map((p) => p.heroId);
+        if (lockedHeroIds.some((id) => !id)) {
+          throw new BadRequestException('Каждый игрок должен выбрать героя');
+        }
+        if (new Set(lockedHeroIds).size !== lockedHeroIds.length) {
+          throw new BadRequestException('Два игрока не могут играть одного героя');
+        }
+        await tx.game.update({
+          where: { id: gameId },
+          data: {
+            status: GameStatus.IN_PROGRESS,
+            startedAt: new Date(),
+          },
+        });
+
+        return await this.gameInitialization.initializeGameState(gameId, tx);
       });
-      if (rollback.count === 1) await this.invalidateGameCache(gameId);
+    } catch (error) {
       throw error instanceof BadRequestException
         ? error
         : new BadRequestException(
             `Не удалось инициализировать состояние игры: ${(error as Error).message}`,
           );
+    }
+
+    if (initialState && this.gameStateService) {
+      await this.gameStateService.publishCommittedState(gameId, initialState);
     }
 
     // Инвалидируем кеш (списки обоих участников — у оппонента игра тоже должна стать IN_PROGRESS)
@@ -933,6 +990,14 @@ export class GameService {
       throw new BadRequestException('Завершённую игру нельзя прервать');
     }
 
+    // Отменяем запланированные BullMQ-таймауты боя, чтобы прерванная игра не триггерила auto-resolve
+    if (this.combatTimeoutService) {
+      await this.combatTimeoutService.cancelAutoResolve(gameId).catch((err) => {
+        this.logger.warn(`Failed to cancel combat timeouts on abort (${gameId}): ${err}`);
+      });
+    }
+    this.gameStateService?.invalidateParticipantsCache(gameId);
+
     // Инвалидируем кеш (включая списки игр обоих участников — иначе myGames до 60с отдаёт stale статус)
     const invalidations = await Promise.allSettled([
       this.invalidateGameCache(gameId),
@@ -969,27 +1034,41 @@ export class GameService {
   }
 
   /**
-   * Обновить готовность игрока
+   * Обновить готовность игрока (только в лобби, под row lock на Game)
    */
   async toggleReady(gameId: string, userId: string): Promise<GameResponse> {
-    const player = await this.prisma.gamePlayer.findUnique({
-      where: {
-        gameId_userId: {
-          gameId,
-          userId,
+    await this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "Game" WHERE id = ${gameId} FOR UPDATE`;
+      const locked = await tx.game.findUnique({
+        where: { id: gameId },
+        select: { status: true },
+      });
+      if (!locked) {
+        throw new NotFoundException('Игра не найдена');
+      }
+      if (locked.status !== GameStatus.LOBBY) {
+        throw new BadRequestException('Готовность можно менять только в лобби');
+      }
+
+      const player = await tx.gamePlayer.findUnique({
+        where: {
+          gameId_userId: {
+            gameId,
+            userId,
+          },
         },
-      },
-    });
+      });
 
-    if (!player) {
-      throw new NotFoundException('Вы не участвуете в этой игре');
-    }
+      if (!player) {
+        throw new NotFoundException('Вы не участвуете в этой игре');
+      }
 
-    await this.prisma.gamePlayer.update({
-      where: { id: player.id },
-      data: {
-        isReady: !player.isReady,
-      },
+      await tx.gamePlayer.update({
+        where: { id: player.id },
+        data: {
+          isReady: !player.isReady,
+        },
+      });
     });
 
     await this.invalidateGameCache(gameId);
@@ -1023,13 +1102,24 @@ export class GameService {
       throw new BadRequestException('На сервере отсутствует утверждённая раскладка этой доски');
     }
     if (game.boardId !== boardId) {
-      await this.prisma.$transaction([
-        this.prisma.game.update({ where: { id: gameId }, data: { boardId } }),
-        this.prisma.gamePlayer.updateMany({
+      await this.prisma.$transaction(async (tx) => {
+        await tx.$queryRaw`SELECT id FROM "Game" WHERE id = ${gameId} FOR UPDATE`;
+        const locked = await tx.game.findUnique({
+          where: { id: gameId },
+          select: { status: true, hostId: true },
+        });
+        if (!locked || locked.status !== GameStatus.LOBBY) {
+          throw new BadRequestException('Поле можно выбрать только в лобби');
+        }
+        if (locked.hostId !== userId) {
+          throw new ForbiddenException('Поле выбирает хост');
+        }
+        await tx.game.update({ where: { id: gameId }, data: { boardId } });
+        await tx.gamePlayer.updateMany({
           where: { gameId, userId: { not: userId } },
           data: { isReady: false },
-        }),
-      ]);
+        });
+      });
       await this.invalidateGameCache(gameId);
     }
     return await this.getGame(gameId);
@@ -1133,6 +1223,10 @@ export class GameService {
    * Инвалидация кеша доступных игр
    */
   private async invalidateAvailableGamesCache(): Promise<void> {
+    this.availableGamesEpoch = Date.now();
+    if (typeof (this.redis as any)?.set === 'function') {
+      await this.redis.set('games:available:epoch', String(this.availableGamesEpoch));
+    }
     await this.redis.del('games:available:ONE_V_ONE');
     await this.redis.del('games:available:TWO_V_TWO');
     await this.redis.del('games:available:FREE_FOR_ALL');

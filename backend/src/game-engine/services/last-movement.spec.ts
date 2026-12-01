@@ -188,11 +188,32 @@ describe('MS-AT-03 lastMovement after a maneuver', () => {
     expect(plain.metadata.lastMovement).toMatchObject({ seq: plain.sequenceNumber, boost: null, moves: [] });
   });
 
-  it('a BOOST card without a printed BOOST is recorded with value null', async () => {
+  it('a BOOST card without a printed BOOST is rejected with BOOST_NO_VALUE (printed 0 succeeds with value 0)', async () => {
     const before = buildMoveFixtureState(fixture('lm-boost-null'));
-    const card = before.handZones.p1.cards.find((c) => c.id === 'b-none')!;
-    const after = await maneuver(before, [{ fighterId: 'hero', path: [xy(1, 0)] }], 'b-none');
-    expect(after.metadata.lastMovement!.boost).toEqual({ cardId: 'b-none', catalogId: card.cardId, name: card.name, value: null });
+    const rejected = await executor.executeManeuver(
+      {
+        gameId: before.gameId,
+        maneuverId: before.metadata.pendingManeuver!.id,
+        moves: [{ fighterId: 'hero', path: [xy(1, 0)] }],
+        boostCardId: 'b-none',
+      },
+      { gameId: before.gameId, userId: 'p1', currentState: before },
+    );
+    expect(rejected.success).toBe(false);
+    expect(rejected.code).toBe('BOOST_NO_VALUE');
+
+    const withZeroBoost = buildMoveFixtureState({
+      ...fixture('lm-boost-zero'),
+      hand: [{ id: 'b-zero', boostValue: 0 }],
+    });
+    const zeroCard = withZeroBoost.handZones.p1.cards.find((c) => c.id === 'b-zero')!;
+    const after = await maneuver(withZeroBoost, [{ fighterId: 'hero', path: [xy(1, 0)] }], 'b-zero');
+    expect(after.metadata.lastMovement!.boost).toEqual({
+      cardId: 'b-zero',
+      catalogId: zeroCard.cardId,
+      name: zeroCard.name,
+      value: 0,
+    });
   });
 
   it('the last action passes the turn in the same seq; the trail keeps that seq (MS-E-45)', async () => {

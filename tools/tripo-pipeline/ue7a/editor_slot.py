@@ -144,21 +144,22 @@ def _norm(text: str) -> str:
 
 
 def editor_processes(uproject: Path = UPROJECT, procs=None) -> list[dict]:
-    """UnrealEditor.exe этого проекта: [{pid, cmdline, agent, port}]. procs — для тестов: [(pid, name, cmdline)]."""
+    """UnrealEditor.exe этого проекта: [{pid, cmdline, agent, port}]. procs — для тестов: [(pid, name, cmdline)].
+
+    Fail-closed: при недоступности psutil и Win32_Process fallback выбрасывает SlotError,
+    а не возвращает пустой список (AUD-P0-14).
+    """
     if procs is None:
+        tools_dir = Path(__file__).resolve().parents[2]
+        if str(tools_dir) not in sys.path:
+            sys.path.insert(0, str(tools_dir))
+        from _common import ProcessListUnavailable, list_processes  # noqa: PLC0415
+
         try:
-            import psutil  # noqa: PLC0415
-        except ImportError:
-            print("WARNING: editor_slot: нет psutil, редакторы проекта не перечислены", file=sys.stderr)
-            return []
-        procs = []
-        for pr in psutil.process_iter(["pid", "name"]):
-            try:
-                if (pr.info["name"] or "").lower() != "unrealeditor.exe":
-                    continue
-                procs.append((pr.info["pid"], pr.info["name"], " ".join(pr.cmdline())))
-            except Exception:  # noqa: BLE001 - исчез или нет доступа
-                continue
+            rows = list_processes({"unrealeditor.exe"})
+        except ProcessListUnavailable as exc:
+            raise SlotError(f"editor_slot: не удалось перечислить процессы UnrealEditor (fail-closed): {exc}") from exc
+        procs = [(r["pid"], r["name"], r["cmdline"]) for r in rows]
     want = _norm(uproject.as_posix())
     out = []
     for pid, name, cmd in procs:
@@ -176,11 +177,15 @@ def editor_processes(uproject: Path = UPROJECT, procs=None) -> list[dict]:
 
 
 def pid_cmdline(pid: int) -> str:
-    try:
-        import psutil  # noqa: PLC0415
+    tools_dir = Path(__file__).resolve().parents[2]
+    if str(tools_dir) not in sys.path:
+        sys.path.insert(0, str(tools_dir))
+    from _common import ProcessListUnavailable, get_process_identity  # noqa: PLC0415
 
-        return " ".join(psutil.Process(int(pid)).cmdline())
-    except Exception:  # noqa: BLE001
+    try:
+        info = get_process_identity(int(pid))
+        return (info or {}).get("cmdline") or ""
+    except (ProcessListUnavailable, ValueError):
         return ""
 
 
@@ -202,8 +207,14 @@ def shared_write_guard(action: str, procs=None, environ=None) -> list[dict]:
     """Отказ общей записи (мастер-материалы, контрольный уровень), пока у проекта больше одного UnrealEditor:
     другой слот держит те же пакеты в памяти. UE7A_SHARED_WRITE_OK=1 — обход."""
     env = os.environ if environ is None else environ
-    eds = editor_processes(procs=procs)
-    if len(eds) > 1 and env.get("UE7A_SHARED_WRITE_OK", "").strip() != "1":
+    override = env.get("UE7A_SHARED_WRITE_OK", "").strip() == "1"
+    try:
+        eds = editor_processes(procs=procs)
+    except SlotError as exc:
+        if override:
+            return []
+        raise SharedWriteRefused(f"{action}: {exc}") from exc
+    if len(eds) > 1 and not override:
         raise SharedWriteRefused(
             "%s: открыто %d редактора проекта (PID %s); общие ассеты пишет только один редактор (ДС-3a). Закройте "
             "слоты (editor_slot.py stop) или задайте UE7A_SHARED_WRITE_OK=1" % (

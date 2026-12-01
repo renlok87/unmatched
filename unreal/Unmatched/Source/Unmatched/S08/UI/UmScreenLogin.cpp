@@ -23,6 +23,7 @@
 #include "InputCoreTypes.h"
 #include "Internationalization/Culture.h"
 #include "Internationalization/Internationalization.h"
+#include "Internationalization/TextLocalizationManager.h"
 
 const TCHAR* const UUmScreenLogin::WidgetBlueprintPath = TEXT("/Game/S08/UI/Screens/WBP_UI_SCR_LOGIN");
 
@@ -441,9 +442,10 @@ void UUmScreenLogin::SimulatePress(FName Id) {
 void UUmScreenLogin::SetLanguage(const TCHAR* Culture) {
   if (Input.OnSound) Input.OnSound(FName(TEXT("UI-TOGGLE")));
   UmText::SetUiLanguage(Culture);
+  FTextLocalizationManager::Get().WaitForAsyncTasks();
   if (US08UserSettings* Settings = US08UserSettings::Get()) {  // VS-7 SC-26 (UI-ACC-010): the choice is kept
     Settings->Language = US08UserSettings::NormalizeLanguage(Culture);
-    Settings->SaveConfig();
+    Settings->Save();
   }
   // the table texts re-resolve; the fixed ones are set again in the new language
   if (Title) Title->SetText(UmText::Get(EUmTable::Screens, TEXT("screens.login.title")));

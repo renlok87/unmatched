@@ -1,33 +1,12 @@
-import React from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { List } from '@refinedev/antd';
-import { Table, Badge, Space, Button, Input, Select, Tag, Modal, message } from 'antd';
+import { Alert, Table, Badge, Space, Button, Input, Select, Tag, Modal, message } from 'antd';
+import type { BadgeProps, TableProps } from 'antd';
 import { EyeOutlined, SearchOutlined, DeleteOutlined } from '@ant-design/icons';
 import { useGo } from '@refinedev/core';
-import { useState, useEffect } from 'react';
-import { client } from '../../providers/dataProvider';
-import { gql } from 'urql';
+import { client, dataProvider, gql, type AdminGameListItem } from '../../providers/dataProvider';
+import { formatErrorMessage } from '../../providers/graphqlConfig';
 import { useDebounce } from '../../hooks/useDebounce';
-
-const GET_GAMES = gql`
-  query GetGames($page: Int!, $limit: Int!, $search: String, $sortBy: String, $sortOrder: String) {
-    gameList(page: $page, limit: $limit, search: $search, sortBy: $sortBy, sortOrder: $sortOrder) {
-      items {
-        id
-        code
-        mode
-        status
-        createdAt
-        boardId
-        boardName
-        gamePlayers {
-          username
-          avatar
-        }
-      }
-      total
-    }
-  }
-`;
 
 const CLEANUP_GAMES = gql`
   mutation CleanupGames($input: CleanupGamesInput) {
@@ -38,28 +17,16 @@ const CLEANUP_GAMES = gql`
   }
 `;
 
-interface GameWithPlayers {
-  id: string;
-  code?: string;
-  mode: string;
-  status: string;
-  createdAt: string;
-  boardId: string;
-  boardName?: string;
-  gamePlayers: Array<{
-    username?: string;
-    avatar?: string;
-  }>;
-}
-
 // Реальный enum GameStatus из backend/prisma/schema.prisma
-const GAME_STATUSES = ['PENDING', 'LOBBY', 'IN_PROGRESS', 'PAUSED', 'FINISHED', 'ABORTED'];
+const GAME_STATUSES = ['PENDING', 'LOBBY', 'IN_PROGRESS', 'PAUSED', 'FINISHED', 'ABORTED'] as const;
 
 export const GamesList: React.FC = () => {
   const go = useGo();
   const [loading, setLoading] = useState(true);
-  const [games, setGames] = useState<GameWithPlayers[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [games, setGames] = useState<AdminGameListItem[]>([]);
   const [total, setTotal] = useState(0);
+  const [serverTotal, setServerTotal] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState<string>('createdAt');
@@ -69,45 +36,48 @@ export const GamesList: React.FC = () => {
 
   const debouncedSearch = useDebounce(search);
 
-  const fetchGames = async (page: number = 1) => {
-    setLoading(true);
-    try {
-      const result = await client.query(GET_GAMES, {
-        page,
-        limit: pageSize,
-        search: debouncedSearch || undefined,
-        sortBy,
-        sortOrder,
-      }).toPromise();
+  const fetchGames = useCallback(
+    async (page: number = 1) => {
+      setLoading(true);
+      try {
+        // When a client-side statusFilter is active, request up to 100 items and synchronize `total`
+        // to the filtered count so pagination never displays mismatched page counts (AUD-P1-13).
+        const requestLimit = statusFilter ? 100 : pageSize;
+        const requestPage = statusFilter ? 1 : page;
+        const res = await dataProvider.getList<AdminGameListItem>({
+          resource: 'games',
+          pagination: { currentPage: requestPage, pageSize: requestLimit },
+          filters: debouncedSearch ? [{ field: 'search', operator: 'contains', value: debouncedSearch }] : [],
+          sorters: [{ field: sortBy, order: sortOrder }],
+        });
 
-      if (result.error) {
-        console.error('[GamesList] GraphQL error:', result.error);
-        throw result.error;
+        const filtered = statusFilter ? res.data.filter((game) => game.status === statusFilter) : res.data;
+        setGames(filtered);
+        setServerTotal(res.total);
+        setTotal(statusFilter ? filtered.length : res.total);
+        setCurrentPage(page);
+        setError(null);
+      } catch (err) {
+        const msg = formatErrorMessage(err, 'Failed to load games');
+        console.error('[GamesList] Error:', err);
+        setError(msg);
+      } finally {
+        setLoading(false);
       }
-
-      let items = result.data?.gameList?.items || [];
-
-      // Client-side filtering for status (since backend doesn't support it yet)
-      if (statusFilter) {
-        items = items.filter((game: GameWithPlayers) => game.status === statusFilter);
-      }
-
-      setGames(items);
-      setTotal(result.data?.gameList?.total || 0);
-      setCurrentPage(page);
-    } catch (error) {
-      console.error('[GamesList] Error:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    [debouncedSearch, sortBy, sortOrder, statusFilter],
+  );
 
   useEffect(() => {
-    fetchGames(1);
-  }, [debouncedSearch, sortBy, sortOrder, statusFilter]);
+    void fetchGames(1);
+  }, [fetchGames]);
 
   const handlePageChange = (page: number) => {
-    fetchGames(page);
+    if (statusFilter) {
+      setCurrentPage(page);
+      return;
+    }
+    void fetchGames(page);
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -115,13 +85,12 @@ export const GamesList: React.FC = () => {
     setCurrentPage(1);
   };
 
-  const handleTableChange = (_pagination: any, _filters: any, sorter: any) => {
+  const handleTableChange: TableProps<AdminGameListItem>['onChange'] = (_pagination, _filters, sorter) => {
     const activeSorter = Array.isArray(sorter) ? sorter[0] : sorter;
     if (activeSorter?.field && activeSorter?.order) {
       setSortBy(String(activeSorter.field));
       setSortOrder(activeSorter.order === 'ascend' ? 'asc' : 'desc');
     } else {
-      // Сортировка по колонке сброшена — возвращаемся к дефолту
       setSortBy('createdAt');
       setSortOrder('desc');
     }
@@ -130,8 +99,8 @@ export const GamesList: React.FC = () => {
   const columnSortOrder = (field: string): 'ascend' | 'descend' | null =>
     sortBy === field ? (sortOrder === 'asc' ? 'ascend' : 'descend') : null;
 
-  const getStatusColor = (status: string) => {
-    const colors: Record<string, string> = {
+  const getStatusColor = (status: string): BadgeProps['status'] => {
+    const colors: Record<string, BadgeProps['status']> = {
       PENDING: 'default',
       LOBBY: 'warning',
       IN_PROGRESS: 'processing',
@@ -139,7 +108,7 @@ export const GamesList: React.FC = () => {
       FINISHED: 'success',
       ABORTED: 'error',
     };
-    return colors[status] || 'default';
+    return colors[status] ?? 'default';
   };
 
   const handleView = (id: string) => {
@@ -160,7 +129,7 @@ export const GamesList: React.FC = () => {
         setCleaning(true);
         try {
           const result = await client
-            .mutation(CLEANUP_GAMES, {
+            .mutation<{ cleanupGames: { deleted: number; aborted: number } }>(CLEANUP_GAMES, {
               input: { finishedOlderThanDays: 7, abortStuckInProgress: true, stuckMinutes: 60 },
             })
             .toPromise();
@@ -171,11 +140,11 @@ export const GamesList: React.FC = () => {
           } else {
             const { deleted, aborted } = result.data?.cleanupGames ?? { deleted: 0, aborted: 0 };
             message.success(`Cleanup done: ${deleted} deleted, ${aborted} aborted`);
-            fetchGames(1);
+            await fetchGames(1);
           }
-        } catch (error: any) {
-          console.error('[GamesList] Cleanup error:', error);
-          message.error(`Failed to cleanup: ${error.message}`);
+        } catch (err) {
+          console.error('[GamesList] Cleanup error:', err);
+          message.error(`Failed to cleanup: ${formatErrorMessage(err)}`);
         } finally {
           setCleaning(false);
         }
@@ -183,7 +152,7 @@ export const GamesList: React.FC = () => {
     });
   };
 
-  const columns = [
+  const columns: TableProps<AdminGameListItem>['columns'] = [
     {
       title: 'Game',
       dataIndex: 'code',
@@ -191,9 +160,9 @@ export const GamesList: React.FC = () => {
       width: 120,
       sorter: true,
       sortOrder: columnSortOrder('code'),
-      render: (code: string | undefined, record: GameWithPlayers) => (
+      render: (code: string | null | undefined, record: AdminGameListItem) => (
         <code>{code || record.id.slice(0, 8)}</code>
-      )
+      ),
     },
     {
       title: 'Mode',
@@ -202,7 +171,7 @@ export const GamesList: React.FC = () => {
       width: 130,
       sorter: true,
       sortOrder: columnSortOrder('mode'),
-      render: (mode: string) => <Tag color="geekblue">{mode}</Tag>
+      render: (mode: string) => <Tag color="geekblue">{mode}</Tag>,
     },
     {
       title: 'Status',
@@ -211,24 +180,19 @@ export const GamesList: React.FC = () => {
       width: 120,
       sorter: true,
       sortOrder: columnSortOrder('status'),
-      render: (status: string) => (
-        <Badge
-          status={getStatusColor(status) as any}
-          text={status}
-        />
-      )
+      render: (status: string) => <Badge status={getStatusColor(status)} text={status} />,
     },
     {
       title: 'Board',
       dataIndex: 'boardName',
       key: 'board',
-      width: 150
+      width: 150,
     },
     {
       title: 'Players',
       key: 'players',
       width: 200,
-      render: (_: any, record: GameWithPlayers) => (
+      render: (_: unknown, record: AdminGameListItem) => (
         <Space direction="vertical" size="small">
           {record.gamePlayers?.map((player, index: number) => (
             <Space key={index} size="small">
@@ -237,7 +201,7 @@ export const GamesList: React.FC = () => {
             </Space>
           ))}
         </Space>
-      )
+      ),
     },
     {
       title: 'Created',
@@ -246,28 +210,37 @@ export const GamesList: React.FC = () => {
       width: 180,
       sorter: true,
       sortOrder: columnSortOrder('createdAt'),
-      render: (date: string) => new Date(date).toLocaleString()
+      render: (date: string) => new Date(date).toLocaleString(),
     },
     {
       title: 'Actions',
       key: 'actions',
       width: 100,
-      fixed: 'right' as const,
-      render: (_: any, record: GameWithPlayers) => (
-        <Button
-          type="link"
-          icon={<EyeOutlined />}
-          onClick={() => handleView(record.id)}
-        >
+      fixed: 'right',
+      render: (_: unknown, record: AdminGameListItem) => (
+        <Button type="link" icon={<EyeOutlined />} onClick={() => handleView(record.id)}>
           View
         </Button>
-      )
-    }
+      ),
+    },
   ];
 
   return (
     <List>
       <Space direction="vertical" size="large" style={{ width: '100%' }}>
+        {error && (
+          <Alert
+            type="error"
+            showIcon
+            message="Failed to load games"
+            description={error}
+            action={
+              <Button size="small" onClick={() => void fetchGames(currentPage)}>
+                Retry
+              </Button>
+            }
+          />
+        )}
         <Space wrap>
           <Input
             placeholder="Search by game code..."
@@ -280,7 +253,7 @@ export const GamesList: React.FC = () => {
           <Select
             placeholder="Status"
             value={statusFilter || undefined}
-            onChange={setStatusFilter}
+            onChange={(val) => setStatusFilter(val ?? '')}
             allowClear
             style={{ width: 160 }}
           >
@@ -290,16 +263,11 @@ export const GamesList: React.FC = () => {
               </Select.Option>
             ))}
           </Select>
-          <Button
-            danger
-            icon={<DeleteOutlined />}
-            loading={cleaning}
-            onClick={handleCleanup}
-          >
+          <Button danger icon={<DeleteOutlined />} loading={cleaning} onClick={handleCleanup}>
             Cleanup old games
           </Button>
         </Space>
-        <Table
+        <Table<AdminGameListItem>
           loading={loading}
           dataSource={games}
           rowKey="id"
@@ -308,10 +276,14 @@ export const GamesList: React.FC = () => {
           scroll={{ x: 1100 }}
           pagination={{
             current: currentPage,
-            pageSize: pageSize,
-            total: total,
+            pageSize,
+            total,
             onChange: handlePageChange,
             showSizeChanger: false,
+            showTotal: (shown) =>
+              statusFilter
+                ? `${shown} matching games (filtered from latest ${Math.min(serverTotal, 100)} of ${serverTotal})`
+                : `Total ${shown} games`,
           }}
         />
       </Space>

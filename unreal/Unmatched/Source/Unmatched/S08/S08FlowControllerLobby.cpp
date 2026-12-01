@@ -8,7 +8,7 @@
 
 namespace {
 const TCHAR* LobbyAvailableQuery =
-    TEXT("query AG($mode: String, $limit: Float) { availableGames(mode: $mode, limit: $limit) {")
+    TEXT("query AG($mode: String, $limit: Int) { availableGames(mode: $mode, limit: $limit) {")
     TEXT(" id code status mode hostId boardId players { userId heroId } } }");
 const TCHAR* LobbyJoinMutation =
     TEXT("mutation J($input: JoinGameDto!) { joinGame(input: $input) {")

@@ -1,12 +1,12 @@
 /**
  * Vite dev-server plugin for the admin "Арт-хаб" page.
  *
- *   GET /__art-hub/data                      → fresh aggregation (cached by mtime/size fingerprint)
+ *   GET /__art-hub/data[?refresh=1]          → cached aggregation (<5ms warm, async off-thread refresh)
  *   GET /__art-hub/file?path=<repo-rel>      → whitelisted repo file (Range for video/seek, ETag)
  *   GET /__art-hub/texture?model=<rel>&name=<file>
  *        → texture next to a model (same dir, <model>.fbm/, ../textures/, textures/);
  *          a 1×1 grey PNG with `X-Art-Hub-Missing: 1` when not found (no console noise)
- *   GET /__art-hub/heroes                    → admin Hero.name → linked figures (short rows, docs/art-pipeline/hero-links.json)
+ *   GET /__art-hub/heroes[?refresh=1]        → admin Hero.name → linked figures (short rows, docs/art-pipeline/hero-links.json)
  *   GET /__art-hub/hero?name=<Hero.name>     → full look-dev views of one hero's figures + vocab
  *
  * `apply: 'serve'` — the plugin exists only on the dev server; production builds
@@ -16,7 +16,8 @@ import fs from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
 import type { Plugin } from 'vite';
-import { ArtHubAggregator } from './aggregate';
+import type { ArtHubAggregator } from './aggregate';
+import { AsyncArtHubStore } from './async-store';
 import { lookdevStage, lookdevThumb, needsSecondAcceptor } from './lookdev-row';
 import type { ArtHubData, HeroFigureSummary, HeroLink, LookdevHeroView } from './types';
 import { mimeFor, normalizeRelPath, parseRange, resolveSafePath, type GuardSuccess } from './path-guard';
@@ -33,22 +34,31 @@ const FILE_CSP = "default-src 'none'; img-src 'self' data:; media-src 'self'; st
 
 type Next = (err?: unknown) => void;
 
-function sendJson(res: ServerResponse, status: number, body: unknown) {
+function setCommonSecurityHeaders(res: ServerResponse) {
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cache-Control', 'no-store');
+}
+
+function sendJson(req: IncomingMessage, res: ServerResponse, status: number, body: unknown) {
   const text = JSON.stringify(body);
   res.statusCode = status;
+  setCommonSecurityHeaders(res);
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Length', Buffer.byteLength(text));
+  if (req.method === 'HEAD') {
+    res.end();
+    return;
+  }
   res.end(text);
 }
 
 function sendFile(req: IncomingMessage, res: ServerResponse, file: GuardSuccess, download: boolean) {
   const etag = `W/"${file.size.toString(16)}-${Math.floor(file.mtimeMs).toString(16)}"`;
+  setCommonSecurityHeaders(res);
   res.setHeader('Accept-Ranges', 'bytes');
   res.setHeader('ETag', etag);
   res.setHeader('Last-Modified', new Date(file.mtimeMs).toUTCString());
-  res.setHeader('Cache-Control', 'no-cache');
-  res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Content-Security-Policy', FILE_CSP);
   res.setHeader('Content-Type', mimeFor(file.abs));
   const name = encodeURIComponent(path.basename(file.abs));
@@ -144,18 +154,29 @@ export function heroFigures(data: ArtHubData, name: string): { vocab: ArtHubData
 export interface ArtHubMiddlewareOptions {
   repoRoot: string;
   aggregator?: ArtHubAggregator;
+  store?: AsyncArtHubStore;
+  watch?: boolean;
+  useWorkerProcess?: boolean;
 }
 
 /** Connect-style middleware mounted at /__art-hub (req.url has the prefix stripped). */
 export function createArtHubMiddleware(opts: ArtHubMiddlewareOptions) {
   const repoRoot = path.resolve(opts.repoRoot);
-  const aggregator = opts.aggregator ?? new ArtHubAggregator(repoRoot);
-  return (req: IncomingMessage, res: ServerResponse, next: Next) => {
+  const store =
+    opts.store ??
+    new AsyncArtHubStore({
+      repoRoot,
+      aggregator: opts.aggregator,
+      watch: opts.watch,
+      useWorkerProcess: opts.useWorkerProcess,
+    });
+
+  const middleware = (req: IncomingMessage, res: ServerResponse, next: Next) => {
     let url: URL;
     try {
       url = new URL(req.url ?? '/', 'http://art-hub.local');
     } catch {
-      sendJson(res, 400, { error: 'bad url' });
+      sendJson(req, res, 400, { error: 'bad url' });
       return;
     }
     const route = url.pathname.replace(/^\/+/, '').replace(/\/+$/, '');
@@ -165,26 +186,35 @@ export function createArtHubMiddleware(opts: ArtHubMiddlewareOptions) {
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       res.setHeader('Allow', 'GET, HEAD');
-      sendJson(res, 405, { error: 'method not allowed' });
+      sendJson(req, res, 405, { error: 'method not allowed' });
       return;
     }
+
+    const forceRefresh = url.searchParams.get('refresh') === '1';
+
+    if (route === 'data' || route === '' || route === 'heroes' || route === 'hero') {
+      void store
+        .getData({ forceRefresh })
+        .then((data) => {
+          if (route === 'heroes') {
+            sendJson(req, res, 200, heroLinkSummary(data));
+          } else if (route === 'hero') {
+            sendJson(req, res, 200, heroFigures(data, url.searchParams.get('name') ?? ''));
+          } else {
+            sendJson(req, res, 200, data);
+          }
+        })
+        .catch((err: unknown) => {
+          sendJson(req, res, 500, { error: err instanceof Error ? err.message : String(err) });
+        });
+      return;
+    }
+
     try {
-      if (route === 'data' || route === '') {
-        sendJson(res, 200, aggregator.get());
-        return;
-      }
-      if (route === 'heroes') {
-        sendJson(res, 200, heroLinkSummary(aggregator.get()));
-        return;
-      }
-      if (route === 'hero') {
-        sendJson(res, 200, heroFigures(aggregator.get(), url.searchParams.get('name') ?? ''));
-        return;
-      }
       if (route === 'file') {
         const guard = resolveSafePath(repoRoot, url.searchParams.get('path'));
         if (!guard.ok) {
-          sendJson(res, guard.status, { error: guard.reason });
+          sendJson(req, res, guard.status, { error: guard.reason });
           return;
         }
         sendFile(req, res, guard, url.searchParams.get('download') === '1');
@@ -194,7 +224,7 @@ export function createArtHubMiddleware(opts: ArtHubMiddlewareOptions) {
       const model = normalizeRelPath(url.searchParams.get('model'));
       const name = url.searchParams.get('name') ?? '';
       if (model === null) {
-        sendJson(res, 400, { error: 'invalid model path' });
+        sendJson(req, res, 400, { error: 'invalid model path' });
         return;
       }
       for (const cand of textureCandidates(model, name)) {
@@ -205,15 +235,17 @@ export function createArtHubMiddleware(opts: ArtHubMiddlewareOptions) {
         }
       }
       res.statusCode = 200;
+      setCommonSecurityHeaders(res);
       res.setHeader('Content-Type', 'image/png');
-      res.setHeader('Cache-Control', 'no-cache');
       res.setHeader('X-Art-Hub-Missing', '1');
       res.setHeader('Content-Length', PLACEHOLDER_PNG.length);
       res.end(req.method === 'HEAD' ? undefined : PLACEHOLDER_PNG);
     } catch (err) {
-      sendJson(res, 500, { error: err instanceof Error ? err.message : String(err) });
+      sendJson(req, res, 500, { error: err instanceof Error ? err.message : String(err) });
     }
   };
+
+  return Object.assign(middleware, { store });
 }
 
 export interface ArtHubPluginOptions {
@@ -227,7 +259,9 @@ export function artHubPlugin(options: ArtHubPluginOptions = {}): Plugin {
     apply: 'serve',
     configureServer(server) {
       const repoRoot = options.repoRoot ?? path.resolve(server.config.root, '..');
-      server.middlewares.use(ART_HUB_PREFIX, createArtHubMiddleware({ repoRoot }));
+      const mw = createArtHubMiddleware({ repoRoot });
+      server.middlewares.use(ART_HUB_PREFIX, mw);
+      server.httpServer?.once('close', () => mw.store.close());
     },
   };
 }

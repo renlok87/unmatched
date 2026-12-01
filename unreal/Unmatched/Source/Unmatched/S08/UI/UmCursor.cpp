@@ -251,8 +251,19 @@ void UUmCursor::Restyle() {
   const int32 Px = Model.Px;
   if (!UmCursor::Hotspot(Shown, Px, HotspotPx)) HotspotPx = FIntPoint::ZeroValue;
   const FString Path = UmCursor::TexturePath(Shown, Px, Model.BusyFrame);
-  UTexture2D* Loaded = LoadObject<UTexture2D>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
-  if (!Loaded && Texture != Loaded) UE_LOG(LogTemp, Error, TEXT("HUD-CURSOR texture missing: %s"), *Path);
+  UTexture2D* Loaded = nullptr;
+  if (const TObjectPtr<UTexture2D>* Cached = TextureCache.Find(Path)) {
+    Loaded = Cached->Get();
+  } else if (!MissingTexturePaths.Contains(Path)) {
+    Loaded = LoadObject<UTexture2D>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
+    if (Loaded) {
+      TextureCache.Add(Path, Loaded);
+    } else {
+      MissingTexturePaths.Add(Path);
+      UE_LOG(LogTemp, Error, TEXT("HUD-CURSOR texture missing: %s"), *Path);
+    }
+  }
+  const bool bTextureChanged = Texture != Loaded;
   Texture = Loaded;
   if (Box) {
     Box->SetWidthOverride(2.0f * Px);
@@ -260,7 +271,7 @@ void UUmCursor::Restyle() {
   }
   if (Image) {
     if (Texture) {
-      Image->SetBrushFromTexture(Texture, false);
+      if (bTextureChanged) Image->SetBrushFromTexture(Texture, false);
       Image->SetVisibility(ESlateVisibility::HitTestInvisible);
     } else {
       Image->SetVisibility(ESlateVisibility::Collapsed);

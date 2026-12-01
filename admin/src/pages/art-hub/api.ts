@@ -20,7 +20,13 @@ export function fileUrl(ref: RefLike | string, opts: { download?: boolean } = {}
 
 /** Rewrites texture requests of a model loader to the dev texture resolver. */
 export function textureUrl(modelPath: string, requested: string): string {
-  const name = decodeURIComponent(requested.split('?')[0]!.replace(/\\/g, '/').split('/').pop() ?? '');
+  const rawName = requested.split('?')[0]!.replace(/\\/g, '/').split('/').pop() ?? '';
+  let name = rawName;
+  try {
+    name = decodeURIComponent(rawName);
+  } catch {
+    // Keep raw filename when a model references an unescaped '%' character (AUD-P2-08).
+  }
   return `${ART_HUB_API}/texture?${new URLSearchParams({ model: modelPath, name }).toString()}`;
 }
 

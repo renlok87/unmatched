@@ -85,6 +85,13 @@ def test_shared_write_guard():
     assert len(es.shared_write_guard("x", procs=two, environ={"UE7A_SHARED_WRITE_OK": "1"})) == 2
 
 
+def test_shared_write_guard_fails_closed_when_process_inspection_unavailable(monkeypatch):
+    monkeypatch.setattr(es, "editor_processes", lambda procs=None: (_ for _ in ()).throw(es.SlotError("no psutil")))
+    with pytest.raises(es.SharedWriteRefused, match="no psutil"):
+        es.shared_write_guard("um_masters build", environ={})
+    assert es.shared_write_guard("um_masters build", environ={"UE7A_SHARED_WRITE_OK": "1"}) == []
+
+
 def test_registry_update_and_live_entries(tmp_path):
     reg = tmp_path / "slots.json"
     es.update_registry(lambda d: d["slots"].__setitem__("1", {"pid": 999999, "hero": "A"}), path=reg)
@@ -127,6 +134,12 @@ def test_ue_lock_env_and_cli_slot(tmp_path, monkeypatch):
     rc = ul.main(["--lock", str(lock), "--step", "probe", "--", sys.executable, "-c",
                   "import pathlib,sys; sys.exit(0 if pathlib.Path(%r).is_file() else 5)" % str(lock)])
     assert rc == 0 and not lock.exists()
+    # AUD-P1-15: ue_lock() resolves UE_EDITOR_LOCK / UE_EDITOR_SLOT at call time, not import time.
+    dyn = tmp_path / "runtime-slot.lock"
+    monkeypatch.setenv("UE_EDITOR_LOCK", str(dyn))
+    with ul.ue_lock("runtime env lock", heartbeat_s=0):
+        assert dyn.is_file()
+    assert not dyn.exists()
 
 
 def test_two_slot_locks_do_not_wait_for_each_other(tmp_path):

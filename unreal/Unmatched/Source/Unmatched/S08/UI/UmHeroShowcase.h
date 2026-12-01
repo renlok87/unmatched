@@ -19,6 +19,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Engine/StreamableManager.h"
 #include "GameFramework/Actor.h"
 #include "../S08HeroesV2.h"
 #include "../S08Team.h"
@@ -76,10 +77,14 @@ class UNMATCHED_API AUmHeroShowcase : public AActor {
 
   /** The one showcase of the world (spawned on first use). Null without a world or with -S08SelectLegacy. */
   static AUmHeroShowcase* Get(UWorld* World);
+  /** Returns an already-spawned showcase in World without spawning a new one (for teardown/release). */
+  static AUmHeroShowcase* FindExisting(UWorld* World);
 
   /** Shows a hero on a side (the server fighter name: "King Arthur", "Medusa"); "" or an unmapped name = the empty
    *  pedestal of nobody (the side's capture shows black). Look = the team MI of the side. Restarts Idle on a change. */
   void SetHero(int32 Side, const FString& FighterName, ES08TeamSlot Look);
+  /** Clears both niches, cancels pending async loads, closes videos and sleeps captures/ticks/mips (AUD-P1-29). */
+  void ReleaseSides();
   /** The lock-in pose: LungeAttack once, then Idle again (S08HeroesV2::NextClip). */
   void PlayLockIn(int32 Side);
   /** Captures run every frame while active. */
@@ -121,13 +126,25 @@ class UNMATCHED_API AUmHeroShowcase : public AActor {
  private:
   void EnsureTargets();
   void StopVideo(int32 Side);
+  void CancelPendingLoad(int32 Side);
+  void ApplyLoadedHero(int32 Side, const S08HeroesV2::FHeroSpec* NewSpec, ES08TeamSlot Look, const FString& FighterName);
+  void HandleMediaOpened(int32 Side, const FString& OpenedUrl);
+  void HandleMediaOpenFailed(int32 Side, const FString& FailedUrl);
+  UFUNCTION() void OnMediaOpened0(FString OpenedUrl);
+  UFUNCTION() void OnMediaOpened1(FString OpenedUrl);
+  UFUNCTION() void OnMediaOpenFailed0(FString FailedUrl);
+  UFUNCTION() void OnMediaOpenFailed1(FString FailedUrl);
   void Frame(int32 Side);
   void PlayClip(int32 Side, S08HeroesV2::EClip Clip);
   void TraceSide(int32 Side) const;
   TArray<TObjectPtr<UAnimSequenceBase>>& ClipsOf(int32 Side) { return Side == 0 ? Clips0 : Clips1; }
 
   const S08HeroesV2::FHeroSpec* Spec[2] = {nullptr, nullptr};
+  const S08HeroesV2::FHeroSpec* RequestedSpec[2] = {nullptr, nullptr};
   ES08TeamSlot SideLook[2] = {ES08TeamSlot::P1, ES08TeamSlot::P2};
+  ES08TeamSlot RequestedLook[2] = {ES08TeamSlot::P1, ES08TeamSlot::P2};
+  TSharedPtr<FStreamableHandle> PendingLoad[2];
+  uint64 LoadSerial[2] = {0, 0};
   S08HeroesV2::EClip Clip[2] = {S08HeroesV2::EClip::None, S08HeroesV2::EClip::None};
   double ClipEndsAt[2] = {0.0, 0.0};
   double PushStartedAt[2] = {-100.0, -100.0};

@@ -12,8 +12,12 @@ set "STAGED=%ROOT%\unreal\Unmatched\Saved\StagedBuilds\Windows\Unmatched.exe"
 set "SAVE=%ROOT%\unreal\Unmatched\Config\ArtBoards\S08ArtTuner.overrides.json"
 set "MAP=%~1"
 if "%MAP%"=="" set "MAP=sarpedon"
-if /I not "%MAP%"=="sarpedon" if /I not "%MAP%"=="marmoreal" (
-  echo Unknown map "%MAP%": use sarpedon or marmoreal.
+set "MAP_OK="
+for %%M in (sarpedon marmoreal soho sherwood-forest baskerville-manor) do (
+  if /I "%MAP%"=="%%M" set "MAP_OK=1"
+)
+if not defined MAP_OK (
+  echo Unknown map "%MAP%": use sarpedon, marmoreal, soho, sherwood-forest, or baskerville-manor.
   pause
   exit /b 1
 )

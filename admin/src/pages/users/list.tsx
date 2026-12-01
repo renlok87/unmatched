@@ -1,41 +1,21 @@
 import { List } from '@refinedev/antd';
-import { IResourceComponentsProps } from '@refinedev/core';
-import { Table, Space, Tag, Avatar, Typography, Badge, Button, Input } from 'antd';
+import type { IResourceComponentsProps } from '@refinedev/core';
+import { Alert, Table, Space, Tag, Avatar, Typography, Badge, Button, Input } from 'antd';
+import type { TableProps } from 'antd';
 import { EyeOutlined, EditOutlined, SearchOutlined } from '@ant-design/icons';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { client } from '../../providers/dataProvider';
-import { gql } from 'urql';
+import { dataProvider, type AdminUserListItem } from '../../providers/dataProvider';
+import { formatErrorMessage } from '../../providers/graphqlConfig';
 import { useDebounce } from '../../hooks/useDebounce';
 
 const { Text } = Typography;
 
-const GET_USERS = gql`
-  query GetUsers($page: Int!, $limit: Int!, $search: String, $sortBy: String, $sortOrder: String) {
-    userList(page: $page, limit: $limit, search: $search, sortBy: $sortBy, sortOrder: $sortOrder) {
-      users {
-        id
-        username
-        email
-        avatar
-        role
-        createdAt
-        emailVerified
-        stats {
-          gamesPlayed
-          gamesWon
-          currentElo
-        }
-      }
-      total
-    }
-  }
-`;
-
 export const UserList: React.FC<IResourceComponentsProps> = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
-  const [users, setUsers] = useState<any[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [users, setUsers] = useState<AdminUserListItem[]>([]);
   const [total, setTotal] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [search, setSearch] = useState('');
@@ -45,39 +25,37 @@ export const UserList: React.FC<IResourceComponentsProps> = () => {
 
   const debouncedSearch = useDebounce(search);
 
-  const fetchUsers = async (page: number = 1) => {
-    setLoading(true);
-    try {
-      const result = await client.query(GET_USERS, {
-        page,
-        limit: pageSize,
-        search: debouncedSearch || undefined,
-        sortBy,
-        sortOrder,
-      }).toPromise();
-
-      if (result.error) {
-        throw result.error;
+  const fetchUsers = useCallback(
+    async (page: number = 1) => {
+      setLoading(true);
+      try {
+        const res = await dataProvider.getList<AdminUserListItem>({
+          resource: 'users',
+          pagination: { currentPage: page, pageSize },
+          filters: debouncedSearch ? [{ field: 'search', operator: 'contains', value: debouncedSearch }] : [],
+          sorters: [{ field: sortBy, order: sortOrder }],
+        });
+        setUsers(res.data);
+        setTotal(res.total);
+        setCurrentPage(page);
+        setError(null);
+      } catch (err) {
+        const msg = formatErrorMessage(err, 'Failed to load users');
+        console.error('[UserList] Error:', err);
+        setError(msg);
+      } finally {
+        setLoading(false);
       }
-
-      const data = result.data?.userList;
-
-      setUsers(data?.users || []);
-      setTotal(data?.total || 0);
-      setCurrentPage(page);
-    } catch (error) {
-      console.error('[UserList] Error:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    [debouncedSearch, sortBy, sortOrder],
+  );
 
   useEffect(() => {
-    fetchUsers(1);
-  }, [debouncedSearch, sortBy, sortOrder]);
+    void fetchUsers(1);
+  }, [fetchUsers]);
 
   const handlePageChange = (page: number) => {
-    fetchUsers(page);
+    void fetchUsers(page);
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -85,13 +63,12 @@ export const UserList: React.FC<IResourceComponentsProps> = () => {
     setCurrentPage(1);
   };
 
-  const handleTableChange = (_pagination: any, _filters: any, sorter: any) => {
+  const handleTableChange: TableProps<AdminUserListItem>['onChange'] = (_pagination, _filters, sorter) => {
     const activeSorter = Array.isArray(sorter) ? sorter[0] : sorter;
     if (activeSorter?.field && activeSorter?.order) {
       setSortBy(String(activeSorter.field));
       setSortOrder(activeSorter.order === 'ascend' ? 'asc' : 'desc');
     } else {
-      // Сортировка по колонке сброшена — возвращаемся к дефолту
       setSortBy('createdAt');
       setSortOrder('desc');
     }
@@ -103,6 +80,19 @@ export const UserList: React.FC<IResourceComponentsProps> = () => {
   return (
     <List>
       <Space direction="vertical" size="large" style={{ width: '100%' }}>
+        {error && (
+          <Alert
+            type="error"
+            showIcon
+            message="Failed to load users"
+            description={error}
+            action={
+              <Button size="small" onClick={() => void fetchUsers(currentPage)}>
+                Retry
+              </Button>
+            }
+          />
+        )}
         <Space>
           <Input
             placeholder="Search by username or email..."
@@ -113,32 +103,32 @@ export const UserList: React.FC<IResourceComponentsProps> = () => {
             style={{ width: 300 }}
           />
         </Space>
-        <Table
+        <Table<AdminUserListItem>
           loading={loading}
           dataSource={users}
           rowKey="id"
           onChange={handleTableChange}
           pagination={{
             current: currentPage,
-            pageSize: pageSize,
-            total: total,
+            pageSize,
+            total,
             onChange: handlePageChange,
             showSizeChanger: false,
           }}
         >
-          <Table.Column
+          <Table.Column<AdminUserListItem>
             dataIndex="avatar"
             title="Avatar"
-            render={(avatar: string, record: any) => (
-              <Avatar src={avatar} size={40}>
+            render={(avatar: string | null | undefined, record) => (
+              <Avatar src={avatar || undefined} size={40}>
                 {record.username?.charAt(0).toUpperCase()}
               </Avatar>
             )}
           />
-          <Table.Column
+          <Table.Column<AdminUserListItem>
             dataIndex="username"
             title="Username"
-            render={(text: string, record: any) => (
+            render={(text: string, record) => (
               <Space direction="vertical" size={0}>
                 <Text strong>{text}</Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
@@ -146,10 +136,10 @@ export const UserList: React.FC<IResourceComponentsProps> = () => {
                 </Text>
               </Space>
             )}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('username')}
           />
-          <Table.Column
+          <Table.Column<AdminUserListItem>
             dataIndex="role"
             title="Role"
             render={(role: string) => {
@@ -160,37 +150,37 @@ export const UserList: React.FC<IResourceComponentsProps> = () => {
               };
               return <Tag color={colors[role] || 'default'}>{role}</Tag>;
             }}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('role')}
           />
-          <Table.Column
+          <Table.Column<AdminUserListItem>
             dataIndex="stats"
             title="Games Played"
-            render={(stats: any) => <Tag>{stats?.gamesPlayed || 0}</Tag>}
+            render={(stats: AdminUserListItem['stats']) => <Tag>{stats?.gamesPlayed || 0}</Tag>}
           />
-          <Table.Column
+          <Table.Column<AdminUserListItem>
             dataIndex="stats"
             title="ELO Rating"
-            render={(stats: any) => <Tag color="green">{stats?.currentElo || 1200}</Tag>}
+            render={(stats: AdminUserListItem['stats']) => <Tag color="green">{stats?.currentElo || 1200}</Tag>}
           />
-          <Table.Column
+          <Table.Column<AdminUserListItem>
             dataIndex="emailVerified"
             title="Verified"
-            render={(verified: boolean) => (
+            render={(verified: AdminUserListItem['emailVerified']) => (
               <Badge status={verified ? 'success' : 'error'} text={verified ? 'Yes' : 'No'} />
             )}
           />
-          <Table.Column
+          <Table.Column<AdminUserListItem>
             dataIndex="createdAt"
             title="Created At"
             render={(date: string) => new Date(date).toLocaleDateString()}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('createdAt')}
           />
-          <Table.Column
+          <Table.Column<AdminUserListItem>
             title="Actions"
             dataIndex="actions"
-            render={(_, record: any) => (
+            render={(_: unknown, record) => (
               <Space>
                 <Button
                   size="small"

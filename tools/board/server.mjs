@@ -1,6 +1,7 @@
 // Локальная канбан-доска задач: статика + API + SSE + живой rescan по fs.watch.
 // Только stdlib Node. Запуск: node tools/board/server.mjs [--port N] [--overrides <путь>]
 
+import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import fs, {
   existsSync,
@@ -110,7 +111,7 @@ function rescan() {
 function writeOverrides(data) {
   const dir = path.dirname(OVERRIDES_PATH);
   mkdirSync(dir, { recursive: true });
-  const tmp = `${OVERRIDES_PATH}.tmp-${process.pid}`;
+  const tmp = `${OVERRIDES_PATH}.tmp-${process.pid}-${randomBytes(6).toString("hex")}`;
   fs.writeFileSync(tmp, `${JSON.stringify(data, null, 2)}\n`, "utf8");
   renameSync(tmp, OVERRIDES_PATH);
 }
@@ -374,7 +375,13 @@ function sendJson(res, code, data, extraHeaders) {
 }
 
 function serveStatic(req, res, pathname) {
-  let rel = decodeURIComponent(pathname);
+  let rel;
+  try {
+    rel = decodeURIComponent(pathname);
+  } catch {
+    sendJson(res, 400, { error: "malformed path encoding" });
+    return;
+  }
   if (rel === "/" || rel === "") rel = "/index.html";
   const target = path.normalize(path.join(PUBLIC_DIR, rel));
   if (target !== PUBLIC_DIR && !target.startsWith(PUBLIC_DIR + path.sep)) {

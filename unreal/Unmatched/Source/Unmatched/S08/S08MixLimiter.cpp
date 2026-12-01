@@ -1,5 +1,12 @@
 #include "S08MixLimiter.h"
 
+void FS08PeakLimiter::Reserve(int32 MaxChannels, float InSampleRate, float MaxLookaheadMs) {
+  const int32 ChannelsCap = FMath::Max(1, MaxChannels);
+  const int32 LookaheadCap = FMath::Max(1, FMath::CeilToInt(FMath::Max(8000.0f, InSampleRate) * MaxLookaheadMs / 1000.0f));
+  Delay.Reserve(LookaheadCap * ChannelsCap);
+  Required.Reserve(LookaheadCap);
+}
+
 void FS08PeakLimiter::Init(int32 InChannels, float InSampleRate, float CeilingDb, float MakeupDb, float LookaheadMs,
                            float ReleaseMs) {
   NumChannels = FMath::Max(1, InChannels);
@@ -11,8 +18,12 @@ void FS08PeakLimiter::Init(int32 InChannels, float InSampleRate, float CeilingDb
   ReleaseCoef = FMath::Exp(-1.0f / FMath::Max(1.0f, InSampleRate * ReleaseMs / 1000.0f));
   Gain = 1.0f;
   LowestGain = 1.0f;
-  Delay.Init(0.0f, Lookahead * NumChannels);
-  Required.Init(1.0f, Lookahead);
+  const int32 DelayCount = Lookahead * NumChannels;
+  // AUD-P2-12: reuse pre-allocated capacity without shrinking/reallocating on the audio render thread.
+  Delay.SetNumUninitialized(DelayCount, EAllowShrinking::No);
+  FMemory::Memzero(Delay.GetData(), DelayCount * sizeof(float));
+  Required.SetNumUninitialized(Lookahead, EAllowShrinking::No);
+  for (int32 I = 0; I < Lookahead; ++I) Required[I] = 1.0f;
   Pos = 0;
   WindowMin = 1.0f;
   WindowMinAge = 0;
@@ -52,6 +63,8 @@ void FS08PeakLimiter::Process(const float* In, float* Out, int32 Frames) {
 
 void FS08MixLimiter::Init(const FSoundEffectSubmixInitData& InInitData) {
   SampleRate = InInitData.SampleRate;
+  // AUD-P2-12: pre-allocate max lookahead capacity (up to 8 ch, 50 ms) once before audio render callbacks.
+  Limiter.Reserve(8, SampleRate, 50.0f);
   OnPresetChanged();  // the preset is attached before Init: start with its settings, not the defaults
 }
 

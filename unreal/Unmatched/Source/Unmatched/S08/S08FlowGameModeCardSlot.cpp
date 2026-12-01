@@ -77,14 +77,18 @@ void AS08FlowGameMode::BuildCardSlotWidgets(const TSharedRef<SConstraintCanvas>&
       TEXT("HUD-SLOT config fly=%d oppHold=%d own=%d min=%d fade=%d cap=%d lowerSu=%.0f slide=%.0f"),
       FS09SourceSlot::FlyMs, FS09SourceSlot::OppSchemeHoldMs, FS09SourceSlot::OwnSchemeMs, FS09SourceSlot::MinShowMs,
       FS09SourceSlot::FadeMs, FS09SourceSlot::MaxShowMs, FS09HandLower::LowerSu, FS09HandLower::SlideMs));
+  TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
   Canvas->AddSlot()
       .Anchors(FAnchors(0.0f, 0.0f))
       .Alignment(FVector2D(0.0f, 0.0f))
-      .Offset(TAttribute<FMargin>::CreateLambda([this]() {
+      .Offset(TAttribute<FMargin>::CreateLambda([WeakSelf]() {
+        const AS08FlowGameMode* Self = WeakSelf.Get();
         // under the command panel (top left); straight at the top while the panel is collapsed by a held scheme
         float Below = 0.0f;
-        if (const TSharedPtr<SWidget> Panel = ArtHud.CommandPanel.Pin()) {
-          if (Panel->GetVisibility() != EVisibility::Collapsed) Below = Panel->GetCachedGeometry().GetLocalSize().Y;
+        if (Self) {
+          if (const TSharedPtr<SWidget> Panel = Self->ArtHud.CommandPanel.Pin()) {
+            if (Panel->GetVisibility() != EVisibility::Collapsed) Below = Panel->GetCachedGeometry().GetLocalSize().Y;
+          }
         }
         return FMargin(GSlotLeftSu, Below + GSlotGapSu, 0.0f, 0.0f);
       }))

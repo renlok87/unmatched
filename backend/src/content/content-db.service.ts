@@ -1,4 +1,5 @@
-import { Injectable, NotFoundException, Logger } from '@nestjs/common';
+import { Injectable, NotFoundException, Logger, Optional } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { RedisService } from '../redis';
 import { PrismaService } from '../database/prisma.service';
 import type { HeroDefinition, CardDefinition, BoardDefinition, ContentDiff } from './interfaces';
@@ -17,11 +18,6 @@ const CONTENT_VERSION = '2.0.0';
 const CACHE_TTL = 3600;
 
 /**
- * Cache disabled flag from environment
- */
-const CACHE_DISABLED = process.env.DISABLE_CACHE === 'true';
-
-/**
  * Cache keys
  */
 const CACHE_KEYS = {
@@ -33,26 +29,61 @@ const CACHE_KEYS = {
   HEROES_BY_SET: (set: string) => `content:heroes:set:${set}`,
   ALL_SETS: 'content:sets:all',
   SUMMARY: 'content:summary',
+  CATALOG_EPOCH: 'catalog:epoch',
 } as const;
+
+const MAX_PAGE_LIMIT = 100;
+
+function clampPageParams(page: number, limit: number): { page: number; limit: number } {
+  const safePage = Number.isFinite(page) ? Math.max(1, Math.trunc(page)) : 1;
+  const safeLimit = Number.isFinite(limit)
+    ? Math.min(MAX_PAGE_LIMIT, Math.max(1, Math.trunc(limit)))
+    : 10;
+  return { page: safePage, limit: safeLimit };
+}
 
 @Injectable()
 export class ContentDbService {
   private readonly logger = new Logger(ContentDbService.name);
+  private localCatalogEpoch = 1;
 
   constructor(
     private readonly prisma: PrismaService,
     private readonly redisService: RedisService,
     private readonly mapper: ContentMapper,
+    @Optional() private readonly configService?: ConfigService,
   ) {
-    if (CACHE_DISABLED) {
+    if (this.isCacheDisabled()) {
       this.logger.warn('⚠️  Cache DISABLED (DISABLE_CACHE=true)');
     }
+  }
+
+  isCacheDisabled(): boolean {
+    const configured = this.configService?.get<string | boolean>('DISABLE_CACHE');
+    if (configured !== undefined && configured !== null && configured !== '') {
+      return configured === true || String(configured).toLowerCase() === 'true';
+    }
+    return process.env.DISABLE_CACHE === 'true';
+  }
+
+  async getCatalogCacheEpoch(): Promise<number> {
+    try {
+      const raw = await this.redisService.get(CACHE_KEYS.CATALOG_EPOCH);
+      const parsed = raw ? Number(raw) : NaN;
+      if (Number.isFinite(parsed) && parsed > 0) {
+        this.localCatalogEpoch = parsed;
+        return parsed;
+      }
+    } catch {
+      // ignore
+    }
+    return this.localCatalogEpoch;
   }
 
   // ==================== Cache Helpers ====================
 
   private async getFromCache<T>(key: string): Promise<T | null> {
-    if (CACHE_DISABLED) {
+    if (this.isCacheDisabled()) {
       return null;
     }
     try {
@@ -65,7 +96,7 @@ export class ContentDbService {
   }
 
   private async setCache<T>(key: string, value: T): Promise<void> {
-    if (CACHE_DISABLED) {
+    if (this.isCacheDisabled()) {
       return;
     }
     try {
@@ -108,10 +139,11 @@ export class ContentDbService {
    * Get paginated heroes from database
    */
   async getHeroesPaginated(
-    page: number = 1,
-    limit: number = 10,
+    rawPage: number = 1,
+    rawLimit: number = 10,
     set?: string,
   ): Promise<PaginatedHeroesDto> {
+    const { page, limit } = clampPageParams(rawPage, rawLimit);
     const where = set ? { set } : {};
 
     const [heroes, total] = await Promise.all([
@@ -282,9 +314,10 @@ export class ContentDbService {
    * Get paginated boards from database
    */
   async getBoardsPaginated(
-    page: number = 1,
-    limit: number = 10,
+    rawPage: number = 1,
+    rawLimit: number = 10,
   ): Promise<PaginatedBoardsDto> {
+    const { page, limit } = clampPageParams(rawPage, rawLimit);
     // Фильтр каталога (топология) — в памяти: досок единицы-десятки
     const catalog = await this.findCatalogBoards();
     const total = catalog.length;
@@ -443,6 +476,9 @@ export class ContentDbService {
       await this.redisService.del(key);
     }
 
-    this.logger.log('Content cache cleared');
+    this.localCatalogEpoch = Date.now();
+    await this.redisService.set(CACHE_KEYS.CATALOG_EPOCH, String(this.localCatalogEpoch));
+
+    this.logger.log('Content & catalog cache cleared');
   }
 }

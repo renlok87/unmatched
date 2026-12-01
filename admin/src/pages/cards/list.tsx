@@ -1,46 +1,17 @@
 import { List } from '@refinedev/antd';
-import { IResourceComponentsProps } from '@refinedev/core';
-import { Table, Space, Tag, Typography, Button, Modal, message, Input, Avatar } from 'antd';
+import type { IResourceComponentsProps } from '@refinedev/core';
+import { Alert, Table, Space, Tag, Typography, Button, Modal, message, Input, Avatar } from 'antd';
+import type { TableProps } from 'antd';
 import { EyeOutlined, EditOutlined, DeleteOutlined, SearchOutlined, PictureOutlined } from '@ant-design/icons';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { client } from '../../providers/dataProvider';
-import { gql } from 'urql';
+import { dataProvider, type AdminCardListItem } from '../../providers/dataProvider';
+import { formatErrorMessage } from '../../providers/graphqlConfig';
 import { useDebounce } from '../../hooks/useDebounce';
 
 const { Text } = Typography;
 
-const GET_CARDS = gql`
-  query GetCards($page: Int!, $limit: Int!, $search: String, $sortBy: String, $sortOrder: String) {
-    cardList(page: $page, limit: $limit, search: $search, sortBy: $sortBy, sortOrder: $sortOrder) {
-      items {
-        id
-        name
-        nameEn
-        nameRu
-        cardType
-        subType
-        attackValue
-        defenseValue
-        boostValue
-        bannerName
-        count
-        imageUrl
-        imageUrlRu
-        createdAt
-      }
-      total
-    }
-  }
-`;
-
-const DELETE_CARD = gql`
-  mutation DeleteCard($id: String!) {
-    deleteCard(id: $id)
-  }
-`;
-
-const CardImage: React.FC<{ imageUrl?: string; name: string }> = ({ imageUrl, name }) => {
+const CardImage: React.FC<{ imageUrl?: string | null; name: string }> = ({ imageUrl, name }) => {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -77,7 +48,8 @@ const CardImage: React.FC<{ imageUrl?: string; name: string }> = ({ imageUrl, na
 export const CardList: React.FC<IResourceComponentsProps> = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
-  const [cards, setCards] = useState<any[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [cards, setCards] = useState<AdminCardListItem[]>([]);
   const [total, setTotal] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [search, setSearch] = useState('');
@@ -86,39 +58,37 @@ export const CardList: React.FC<IResourceComponentsProps> = () => {
   const debouncedSearch = useDebounce(search);
   const pageSize = 20;
 
-  const fetchCards = async (page: number = 1) => {
-    setLoading(true);
-    try {
-      const result = await client.query(GET_CARDS, {
-        page,
-        limit: pageSize,
-        search: debouncedSearch || undefined,
-        sortBy,
-        sortOrder,
-      }).toPromise();
-
-      if (result.error) {
-        throw result.error;
+  const fetchCards = useCallback(
+    async (page: number = 1) => {
+      setLoading(true);
+      try {
+        const res = await dataProvider.getList<AdminCardListItem>({
+          resource: 'cards',
+          pagination: { currentPage: page, pageSize },
+          filters: debouncedSearch ? [{ field: 'search', operator: 'contains', value: debouncedSearch }] : [],
+          sorters: [{ field: sortBy, order: sortOrder }],
+        });
+        setCards(res.data);
+        setTotal(res.total);
+        setCurrentPage(page);
+        setError(null);
+      } catch (err) {
+        const msg = formatErrorMessage(err, 'Failed to load cards');
+        console.error('[CardList] Error:', err);
+        setError(msg);
+      } finally {
+        setLoading(false);
       }
-
-      const data = result.data?.cardList;
-
-      setCards(data?.items || []);
-      setTotal(data?.total || 0);
-      setCurrentPage(page);
-    } catch (error) {
-      console.error('[CardList] Error:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    [debouncedSearch, sortBy, sortOrder],
+  );
 
   useEffect(() => {
-    fetchCards(1);
-  }, [debouncedSearch, sortBy, sortOrder]);
+    void fetchCards(1);
+  }, [fetchCards]);
 
   const handlePageChange = (page: number) => {
-    fetchCards(page);
+    void fetchCards(page);
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -126,13 +96,12 @@ export const CardList: React.FC<IResourceComponentsProps> = () => {
     setCurrentPage(1);
   };
 
-  const handleTableChange = (_pagination: any, _filters: any, sorter: any) => {
+  const handleTableChange: TableProps<AdminCardListItem>['onChange'] = (_pagination, _filters, sorter) => {
     const activeSorter = Array.isArray(sorter) ? sorter[0] : sorter;
     if (activeSorter?.field && activeSorter?.order) {
       setSortBy(String(activeSorter.field));
       setSortOrder(activeSorter.order === 'ascend' ? 'asc' : 'desc');
     } else if (activeSorter && !activeSorter.order) {
-      // Сортировка по колонке сброшена — возвращаемся к дефолту
       setSortBy('createdAt');
       setSortOrder('desc');
     }
@@ -150,19 +119,12 @@ export const CardList: React.FC<IResourceComponentsProps> = () => {
       cancelText: 'Cancel',
       onOk: async () => {
         try {
-          const result = await client.mutation(DELETE_CARD, { id }).toPromise();
-
-          if (result.error) {
-            console.error('[CardList] Delete error:', result.error);
-            message.error(`Failed to delete: ${result.error.message}`);
-          } else {
-            message.success('Card deleted successfully');
-            // Refresh the list
-            fetchCards(currentPage);
-          }
-        } catch (error: any) {
-          console.error('[CardList] Delete error:', error);
-          message.error(`Failed to delete: ${error.message}`);
+          await dataProvider.deleteOne({ resource: 'cards', id });
+          message.success('Card deleted successfully');
+          await fetchCards(currentPage);
+        } catch (err) {
+          console.error('[CardList] Delete error:', err);
+          message.error(`Failed to delete: ${formatErrorMessage(err)}`);
         }
       },
     });
@@ -171,6 +133,19 @@ export const CardList: React.FC<IResourceComponentsProps> = () => {
   return (
     <List>
       <Space direction="vertical" size="large" style={{ width: '100%' }}>
+        {error && (
+          <Alert
+            type="error"
+            showIcon
+            message="Failed to load cards"
+            description={error}
+            action={
+              <Button size="small" onClick={() => void fetchCards(currentPage)}>
+                Retry
+              </Button>
+            }
+          />
+        )}
         <Space>
           <Input
             placeholder="Search by name..."
@@ -181,30 +156,30 @@ export const CardList: React.FC<IResourceComponentsProps> = () => {
             style={{ width: 300 }}
           />
         </Space>
-        <Table
+        <Table<AdminCardListItem>
           loading={loading}
           dataSource={cards}
           rowKey="id"
           onChange={handleTableChange}
           pagination={{
             current: currentPage,
-            pageSize: pageSize,
-            total: total,
+            pageSize,
+            total,
             onChange: handlePageChange,
             showSizeChanger: false,
           }}
         >
-          <Table.Column
+          <Table.Column<AdminCardListItem>
             title="Image"
             dataIndex="imageUrl"
-            render={(imageUrl: string, record: any) => (
+            render={(imageUrl: string | null | undefined, record) => (
               <CardImage imageUrl={imageUrl || record.imageUrlRu} name={record.name} />
             )}
           />
-          <Table.Column
+          <Table.Column<AdminCardListItem>
             dataIndex="name"
             title="Name"
-            render={(text: string, record: any) => (
+            render={(text: string, record) => (
               <Space direction="vertical" size={0}>
                 <Text strong>{text}</Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
@@ -212,10 +187,10 @@ export const CardList: React.FC<IResourceComponentsProps> = () => {
                 </Text>
               </Space>
             )}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('name')}
           />
-          <Table.Column
+          <Table.Column<AdminCardListItem>
             dataIndex="cardType"
             title="Type"
             render={(type: string) => {
@@ -223,71 +198,71 @@ export const CardList: React.FC<IResourceComponentsProps> = () => {
                 ATTACK: 'red',
                 DEFENSE: 'blue',
                 SCHEME: 'purple',
-                MANEUVER: 'green',
                 VERSATILE: 'gold',
+                UNIVERSAL: 'cyan',
               };
               return <Tag color={colors[type] || 'default'}>{type}</Tag>;
             }}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('cardType')}
           />
-          <Table.Column
+          <Table.Column<AdminCardListItem>
             dataIndex="subType"
             title="Sub Type"
-            render={(subType: string) => subType || '-'}
-            sorter={true}
+            render={(subType: string | null | undefined) => subType || '-'}
+            sorter
             sortOrder={columnSortOrder('subType')}
           />
-          <Table.Column
+          <Table.Column<AdminCardListItem>
             dataIndex="attackValue"
             title="Attack"
             align="center"
-            render={(value: number | null) => {
+            render={(value: number | null | undefined) => {
               if (value === null || value === undefined) return '-';
               return <Tag color="red">{value}</Tag>;
             }}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('attackValue')}
           />
-          <Table.Column
+          <Table.Column<AdminCardListItem>
             dataIndex="defenseValue"
             title="Defense"
             align="center"
-            render={(value: number | null) => {
+            render={(value: number | null | undefined) => {
               if (value === null || value === undefined) return '-';
               return <Tag color="blue">{value}</Tag>;
             }}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('defenseValue')}
           />
-          <Table.Column
+          <Table.Column<AdminCardListItem>
             dataIndex="boostValue"
             title="Boost"
             align="center"
-            render={(value: number) => {
+            render={(value: number | null | undefined) => {
               if (!value) return '-';
               return <Tag color="orange">{value}</Tag>;
             }}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('boostValue')}
           />
-          <Table.Column
+          <Table.Column<AdminCardListItem>
             dataIndex="bannerName"
             title="Banner"
-            render={(bannerName: string) => bannerName || '-'}
+            render={(bannerName: string | null | undefined) => bannerName || '-'}
           />
-          <Table.Column
+          <Table.Column<AdminCardListItem>
             dataIndex="count"
             title="Count"
             align="center"
             render={(count: number) => <Tag>{count}</Tag>}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('count')}
           />
-          <Table.Column
+          <Table.Column<AdminCardListItem>
             title="Actions"
             dataIndex="actions"
-            render={(_, record: any) => (
+            render={(_: unknown, record) => (
               <Space>
                 <Button
                   size="small"

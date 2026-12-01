@@ -6,11 +6,12 @@
  * ФАЗА 8C: Match Confirmation
  */
 
-import { Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { ForbiddenException, Injectable, Logger, OnModuleInit, OnModuleDestroy, Optional } from '@nestjs/common';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue, Worker, Job } from 'bullmq';
 import { RedisService } from '../../redis/redis.service';
 import { PrismaService } from '../../database/prisma.service';
+import { DistributedLockService } from '../../common/services/distributed-lock.service';
 import {
   MatchConfirmation,
   ConfirmationResult,
@@ -39,7 +40,24 @@ export class MatchConfirmationService implements OnModuleInit, OnModuleDestroy {
     private readonly confirmationQueue: Queue<ConfirmationTimeoutJobData>,
     private readonly redis: RedisService,
     private readonly prisma: PrismaService,
+    @Optional() private readonly distributedLock?: DistributedLockService,
   ) {}
+
+  private getTimeoutJobId(gameId: string): string {
+    // BullMQ v5 forbids ':' in custom jobId values
+    return `timeout-${gameId}`;
+  }
+
+  private async withConfirmationLock<T>(gameId: string, fn: () => Promise<T>): Promise<T> {
+    if (this.distributedLock) {
+      return this.distributedLock.withLockOptions(`mm:confirm:${gameId}`, fn, {
+        ttl: 5000,
+        retryCount: 10,
+        retryDelay: 50,
+      });
+    }
+    return this.redis.withLock(`lock:mm:confirm:${gameId}`, fn, 5000);
+  }
 
   async onModuleInit() {
     await this.startWorker();
@@ -115,7 +133,7 @@ export class MatchConfirmationService implements OnModuleInit, OnModuleDestroy {
       'timeout',
       { gameId, player1Id, player2Id },
       {
-        jobId: `timeout:${gameId}`,
+        jobId: this.getTimeoutJobId(gameId),
         delay: CONFIRMATION_TIMEOUT_SECONDS * 1000,
       },
     );
@@ -124,125 +142,124 @@ export class MatchConfirmationService implements OnModuleInit, OnModuleDestroy {
   }
 
   /**
-   * Принять матч
+   * Принять матч (сериализовано по per-game локу mm:confirm:<gameId>)
    */
   async acceptMatch(gameId: string, userId: string): Promise<ConfirmationResult> {
-    const key = this.getConfirmationKey(gameId);
-    const confirmation = await this.redis.getJson<MatchConfirmation>(key);
+    return this.withConfirmationLock(gameId, async () => {
+      const key = this.getConfirmationKey(gameId);
+      const confirmation = await this.redis.getJson<MatchConfirmation>(key);
 
-    if (!confirmation) {
-      return {
-        success: false,
-        bothAccepted: false,
-        status: ConfirmationStatus.TIMEOUT,
-      };
-    }
+      if (!confirmation || new Date(confirmation.expiresAt).getTime() <= Date.now()) {
+        return {
+          success: false,
+          bothAccepted: false,
+          status: ConfirmationStatus.TIMEOUT,
+        };
+      }
 
-    // Проверяем, является ли пользователь участником
-    if (confirmation.player1Id !== userId && confirmation.player2Id !== userId) {
-      throw new Error('User is not a participant in this match');
-    }
+      // Проверяем, является ли пользователь участником
+      if (confirmation.player1Id !== userId && confirmation.player2Id !== userId) {
+        throw new ForbiddenException('User is not a participant in this match');
+      }
 
-    // Проверяем статус
-    const isPlayer1 = confirmation.player1Id === userId;
-    const currentStatus = isPlayer1 ? confirmation.player1Status : confirmation.player2Status;
+      // Проверяем статус
+      const isPlayer1 = confirmation.player1Id === userId;
+      const currentStatus = isPlayer1 ? confirmation.player1Status : confirmation.player2Status;
 
-    if (currentStatus === ConfirmationStatus.ACCEPTED) {
-      // Двойной accept - ок, просто возвращаем success
+      if (currentStatus === ConfirmationStatus.ACCEPTED) {
+        return {
+          success: true,
+          bothAccepted: this.checkBothAccepted(confirmation),
+          status: ConfirmationStatus.ACCEPTED,
+        };
+      }
+
+      if (currentStatus !== ConfirmationStatus.PENDING) {
+        return {
+          success: false,
+          bothAccepted: false,
+          status: currentStatus,
+        };
+      }
+
+      // Обновляем статус
+      if (isPlayer1) {
+        confirmation.player1Status = ConfirmationStatus.ACCEPTED;
+      } else {
+        confirmation.player2Status = ConfirmationStatus.ACCEPTED;
+      }
+
+      await this.redis.setJsonex(key, CONFIRMATION_TTL_SECONDS, confirmation);
+
+      // Проверяем, оба ли приняли
+      const bothAccepted = this.checkBothAccepted(confirmation);
+
+      if (bothAccepted) {
+        confirmation.player1Status = ConfirmationStatus.COMPLETED;
+        confirmation.player2Status = ConfirmationStatus.COMPLETED;
+
+        // Обновляем игру и гарантируем обе строки GamePlayer в одной транзакции
+        await this.startGame(gameId, confirmation.player1Id, confirmation.player2Id);
+
+        // Удаляем подтверждение
+        await this.redis.del(key);
+
+        // Отменяем timeout job
+        await this.cancelTimeoutJob(gameId);
+
+        this.logger.log(`Both players accepted game ${gameId}`);
+      }
+
       return {
         success: true,
-        bothAccepted: this.checkBothAccepted(confirmation),
-        status: ConfirmationStatus.ACCEPTED,
+        bothAccepted,
+        status: bothAccepted ? ConfirmationStatus.COMPLETED : ConfirmationStatus.ACCEPTED,
       };
-    }
+    });
+  }
 
-    if (currentStatus !== ConfirmationStatus.PENDING) {
-      // Уже decline или timeout
-      return {
-        success: false,
-        bothAccepted: false,
-        status: currentStatus,
-      };
-    }
+  /**
+   * Отклонить матч (сериализовано по per-game локу mm:confirm:<gameId>)
+   */
+  async declineMatch(gameId: string, userId: string): Promise<ConfirmationResult> {
+    return this.withConfirmationLock(gameId, async () => {
+      const key = this.getConfirmationKey(gameId);
+      const confirmation = await this.redis.getJson<MatchConfirmation>(key);
 
-    // Обновляем статус
-    if (isPlayer1) {
-      confirmation.player1Status = ConfirmationStatus.ACCEPTED;
-    } else {
-      confirmation.player2Status = ConfirmationStatus.ACCEPTED;
-    }
+      if (!confirmation || new Date(confirmation.expiresAt).getTime() <= Date.now()) {
+        return {
+          success: false,
+          bothAccepted: false,
+          status: ConfirmationStatus.TIMEOUT,
+        };
+      }
 
-    await this.redis.setJsonex(key, CONFIRMATION_TTL_SECONDS, confirmation);
+      // Проверяем, является ли пользователь участником
+      if (confirmation.player1Id !== userId && confirmation.player2Id !== userId) {
+        throw new ForbiddenException('User is not a participant in this match');
+      }
 
-    // Проверяем, оба ли приняли
-    const bothAccepted = this.checkBothAccepted(confirmation);
+      // Обновляем статусы
+      confirmation.player1Status = ConfirmationStatus.DECLINED;
+      confirmation.player2Status = ConfirmationStatus.DECLINED;
 
-    if (bothAccepted) {
-      confirmation.player1Status = ConfirmationStatus.COMPLETED;
-      confirmation.player2Status = ConfirmationStatus.COMPLETED;
-
-      // Обновляем игру
-      await this.startGame(gameId);
-
-      // Удаляем подтверждение
+      // Удаляем из Redis
       await this.redis.del(key);
 
       // Отменяем timeout job
       await this.cancelTimeoutJob(gameId);
 
-      this.logger.log(`Both players accepted game ${gameId}`);
-    }
+      // Отменяем игру
+      await this.cancelGame(gameId);
 
-    return {
-      success: true,
-      bothAccepted,
-      status: bothAccepted ? ConfirmationStatus.COMPLETED : ConfirmationStatus.ACCEPTED,
-    };
-  }
+      this.logger.log(`Player ${userId} declined game ${gameId}`);
 
-  /**
-   * Отклонить матч
-   */
-  async declineMatch(gameId: string, userId: string): Promise<ConfirmationResult> {
-    const key = this.getConfirmationKey(gameId);
-    const confirmation = await this.redis.getJson<MatchConfirmation>(key);
-
-    if (!confirmation) {
       return {
-        success: false,
+        success: true,
         bothAccepted: false,
-        status: ConfirmationStatus.TIMEOUT,
+        status: ConfirmationStatus.DECLINED,
       };
-    }
-
-    // Проверяем, является ли пользователь участником
-    if (confirmation.player1Id !== userId && confirmation.player2Id !== userId) {
-      throw new Error('User is not a participant in this match');
-    }
-
-    // Обновляем статусы
-    confirmation.player1Status = ConfirmationStatus.DECLINED;
-    confirmation.player2Status = ConfirmationStatus.DECLINED;
-
-    // Удаляем из Redis
-    await this.redis.del(key);
-
-    // Отменяем timeout job
-    await this.cancelTimeoutJob(gameId);
-
-    // Отменяем игру
-    await this.cancelGame(gameId);
-
-    // Удаляем подтверждение
-    await this.redis.del(key);
-
-    this.logger.log(`Player ${userId} declined game ${gameId}`);
-
-    return {
-      success: true,
-      bothAccepted: false,
-      status: ConfirmationStatus.DECLINED,
-    };
+    });
   }
 
   /**
@@ -250,38 +267,40 @@ export class MatchConfirmationService implements OnModuleInit, OnModuleDestroy {
    */
   private async handleConfirmationTimeout(data: ConfirmationTimeoutJobData): Promise<void> {
     const { gameId, player1Id, player2Id } = data;
-    const key = this.getConfirmationKey(gameId);
-    const confirmation = await this.redis.getJson<MatchConfirmation>(key);
+    await this.withConfirmationLock(gameId, async () => {
+      const key = this.getConfirmationKey(gameId);
+      const confirmation = await this.redis.getJson<MatchConfirmation>(key);
 
-    if (!confirmation) {
-      // Уже обработано
-      return;
-    }
+      if (!confirmation) {
+        // Уже обработано
+        return;
+      }
 
-    // Определяем, кто не принял
-    let timeoutUserId: string | undefined;
+      // Определяем, кто не принял
+      let timeoutUserId: string | undefined;
 
-    if (
-      confirmation.player1Status === ConfirmationStatus.PENDING &&
-      confirmation.player2Status === ConfirmationStatus.ACCEPTED
-    ) {
-      timeoutUserId = player1Id;
-    } else if (
-      confirmation.player2Status === ConfirmationStatus.PENDING &&
-      confirmation.player1Status === ConfirmationStatus.ACCEPTED
-    ) {
-      timeoutUserId = player2Id;
-    }
+      if (
+        confirmation.player1Status === ConfirmationStatus.PENDING &&
+        confirmation.player2Status === ConfirmationStatus.ACCEPTED
+      ) {
+        timeoutUserId = player1Id;
+      } else if (
+        confirmation.player2Status === ConfirmationStatus.PENDING &&
+        confirmation.player1Status === ConfirmationStatus.ACCEPTED
+      ) {
+        timeoutUserId = player2Id;
+      }
 
-    // Удаляем подтверждение
-    await this.redis.del(key);
+      // Удаляем подтверждение
+      await this.redis.del(key);
 
-    // Отменяем игру
-    await this.cancelGame(gameId);
+      // Отменяем игру
+      await this.cancelGame(gameId);
 
-    this.logger.log(
-      `Confirmation timeout for game ${gameId}. Timeout user: ${timeoutUserId || 'both'}`,
-    );
+      this.logger.log(
+        `Confirmation timeout for game ${gameId}. Timeout user: ${timeoutUserId || 'both'}`,
+      );
+    });
   }
 
   /**
@@ -295,18 +314,32 @@ export class MatchConfirmationService implements OnModuleInit, OnModuleDestroy {
   }
 
   /**
-   * Запустить игру
+   * Запустить игру и гарантировать наличие строк GamePlayer для обоих участников
    */
-  private async startGame(gameId: string): Promise<void> {
-    await this.prisma.game.update({
-      where: { id: gameId },
-      data: {
-        status: GameStatus.LOBBY,
-        startedAt: new Date(),
-      },
+  private async startGame(gameId: string, player1Id: string, player2Id: string): Promise<void> {
+    await this.prisma.$transaction(async (tx) => {
+      await tx.game.update({
+        where: { id: gameId },
+        data: {
+          status: GameStatus.LOBBY,
+          startedAt: new Date(),
+        },
+      });
+
+      await tx.gamePlayer.upsert({
+        where: { gameId_userId: { gameId, userId: player1Id } },
+        create: { gameId, userId: player1Id, seatOrder: 0 },
+        update: {},
+      });
+
+      await tx.gamePlayer.upsert({
+        where: { gameId_userId: { gameId, userId: player2Id } },
+        create: { gameId, userId: player2Id, seatOrder: 1 },
+        update: {},
+      });
     });
 
-    this.logger.log(`Game ${gameId} started`);
+    this.logger.log(`Game ${gameId} moved to LOBBY with both GamePlayer rows`);
   }
 
   /**
@@ -327,7 +360,7 @@ export class MatchConfirmationService implements OnModuleInit, OnModuleDestroy {
    * Отменить timeout job
    */
   private async cancelTimeoutJob(gameId: string): Promise<void> {
-    const job = await this.confirmationQueue.getJob(`timeout:${gameId}`);
+    const job = await this.confirmationQueue.getJob(this.getTimeoutJobId(gameId));
     if (job) {
       await job.remove();
     }
@@ -357,11 +390,15 @@ export class MatchConfirmationService implements OnModuleInit, OnModuleDestroy {
   ): Promise<{ canAccept: boolean; status: ConfirmationStatus }> {
     const confirmation = await this.getConfirmation(gameId);
 
-    if (!confirmation) {
+    if (!confirmation || new Date(confirmation.expiresAt).getTime() <= Date.now()) {
       return {
         canAccept: false,
         status: ConfirmationStatus.TIMEOUT,
       };
+    }
+
+    if (confirmation.player1Id !== userId && confirmation.player2Id !== userId) {
+      throw new ForbiddenException('User is not a participant in this match');
     }
 
     const isPlayer1 = confirmation.player1Id === userId;

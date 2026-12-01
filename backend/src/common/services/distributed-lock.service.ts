@@ -59,12 +59,34 @@ export class DistributedLockService {
 
   // Дефолтный TTL = 10 сек (защита от GC pause)
   private readonly DEFAULT_TTL = 10000;
+  private readonly MAX_STATS_ENTRIES = 5000;
 
   // Статистика
   private stats: Map<string, LockStats> = new Map();
   private activeLocks: Map<string, DistributedLock> = new Map();
 
   constructor(private readonly redis: RedisService) {}
+
+  private getRedisClient(): any | null {
+    if (typeof (this.redis as any)?.getClient === 'function') {
+      return (this.redis as any).getClient();
+    }
+    return (this.redis as any)?.client ?? null;
+  }
+
+  private normalizeStatsKey(key: string): string {
+    return key.startsWith(this.LOCK_PREFIX) ? key.slice(this.LOCK_PREFIX.length) : key;
+  }
+
+  private evictExpiredActiveLocks(): void {
+    const now = Date.now();
+    for (const [lockKey, lock] of this.activeLocks.entries()) {
+      if (now - lock.acquiredAt > lock.ttl) {
+        this.activeLocks.delete(lockKey);
+        this.updateStats(this.normalizeStatsKey(lockKey), 'expired');
+      }
+    }
+  }
 
   /**
    * Приобрести блокировку игры
@@ -88,27 +110,39 @@ export class DistributedLockService {
     ttl: number = this.DEFAULT_TTL,
     options: AcquireLockOptions = {},
   ): Promise<DistributedLock | null> {
-    const lockKey = this.getLockKey(key);
+    const client = this.getRedisClient();
+    const statsKey = this.normalizeStatsKey(key);
+    const lockKey = this.getLockKey(statsKey);
     const token = this.generateToken();
-    const acquiredAt = Date.now();
 
-    // Пытаемся установить блокировку с NX (только если ключа нет)
-    // PX указывает TTL в миллисекундах
-    const result = await (this.redis as any).client.set(lockKey, token, 'PX', ttl, 'NX');
+    if (!client) {
+      this.updateStats(statsKey, 'failed');
+      this.logger.warn(`Redis client unavailable; cannot acquire lock: ${statsKey}`);
+      return null;
+    }
 
-    if (result === 'OK') {
+    this.evictExpiredActiveLocks();
+
+    const tryAcquire = async (): Promise<DistributedLock | null> => {
+      const acquiredAt = Date.now();
+      const result = await client.set(lockKey, token, 'PX', ttl, 'NX');
+      if (result !== 'OK') return null;
+
       const lock: DistributedLock = {
         key: lockKey,
         token,
         acquiredAt,
         ttl,
       };
-
       this.activeLocks.set(lockKey, lock);
-      this.updateStats(key, 'acquired');
-
-      this.logger.debug(`Acquired lock: ${key} (token: ${token.slice(0, 8)}...)`);
+      this.updateStats(statsKey, 'acquired');
       return lock;
+    };
+
+    const first = await tryAcquire();
+    if (first) {
+      this.logger.debug(`Acquired lock: ${statsKey} (token: ${token.slice(0, 8)}...)`);
+      return first;
     }
 
     // Если указаны повторы - пытаемся несколько раз
@@ -119,27 +153,16 @@ export class DistributedLockService {
       for (let i = 0; i < retryCount; i++) {
         await this.sleep(retryDelay);
 
-        const retryResult = await (this.redis as any).client.set(lockKey, token, 'PX', ttl, 'NX');
-
-        if (retryResult === 'OK') {
-          const lock: DistributedLock = {
-            key: lockKey,
-            token,
-            acquiredAt,
-            ttl,
-          };
-
-          this.activeLocks.set(lockKey, lock);
-          this.updateStats(key, 'acquired');
-
-          this.logger.debug(`Acquired lock on attempt ${i + 1}: ${key}`);
-          return lock;
+        const retryLock = await tryAcquire();
+        if (retryLock) {
+          this.logger.debug(`Acquired lock on attempt ${i + 1}: ${statsKey}`);
+          return retryLock;
         }
       }
     }
 
-    this.updateStats(key, 'failed');
-    this.logger.warn(`Failed to acquire lock: ${key}`);
+    this.updateStats(statsKey, 'failed');
+    this.logger.warn(`Failed to acquire lock: ${statsKey}`);
     return null;
   }
 
@@ -147,18 +170,18 @@ export class DistributedLockService {
    * Освободить блокировку
    *
    * @param lock - Блокировка для освобождения
-   * @returns true если успешно освобождена
    */
   async releaseLock(lock: DistributedLock): Promise<void> {
+    const statsKey = this.normalizeStatsKey(lock.key);
     const released = await this.releaseLockSafe(lock.key, lock.token);
+    this.activeLocks.delete(lock.key);
 
     if (released) {
-      this.activeLocks.delete(lock.key);
-      this.updateStats(lock.key, 'released');
+      this.updateStats(statsKey, 'released');
       this.logger.debug(`Released lock: ${lock.key}`);
     } else {
       this.logger.warn(`Lock already expired or released: ${lock.key}`);
-      this.updateStats(lock.key, 'expired');
+      this.updateStats(statsKey, 'expired');
     }
   }
 
@@ -167,6 +190,9 @@ export class DistributedLockService {
    * Использует Lua скрипт для атомарности
    */
   private async releaseLockSafe(key: string, token: string): Promise<boolean> {
+    const client = this.getRedisClient();
+    if (!client) return false;
+
     const luaScript = `
       if redis.call("get", KEYS[1]) == ARGV[1] then
         return redis.call("del", KEYS[1])
@@ -175,7 +201,7 @@ export class DistributedLockService {
       end
     `;
 
-    const result = await (this.redis as any).client.eval(luaScript, 1, key, token);
+    const result = await client.eval(luaScript, 1, key, token);
 
     return result === 1;
   }
@@ -236,6 +262,8 @@ export class DistributedLockService {
    * @returns true если успешно продлена
    */
   async extendLock(lock: DistributedLock, newTtl?: number): Promise<boolean> {
+    const client = this.getRedisClient();
+    if (!client) return false;
     const ttl = newTtl || lock.ttl;
 
     const luaScript = `
@@ -246,10 +274,11 @@ export class DistributedLockService {
       end
     `;
 
-    const result = await (this.redis as any).client.eval(luaScript, 1, lock.key, lock.token, ttl);
+    const result = await client.eval(luaScript, 1, lock.key, lock.token, ttl);
 
     if (result === 1) {
       lock.ttl = ttl;
+      lock.acquiredAt = Date.now();
       this.logger.debug(`Extended lock: ${lock.key} by ${ttl}ms`);
       return true;
     }
@@ -263,7 +292,11 @@ export class DistributedLockService {
   async getLockInfo(
     key: string,
   ): Promise<{ locked: boolean; ttl?: number; token?: string } | null> {
-    const lockKey = this.getLockKey(key);
+    const client = this.getRedisClient();
+    if (!client) {
+      return { locked: false };
+    }
+    const lockKey = this.getLockKey(this.normalizeStatsKey(key));
     const exists = await this.redis.exists(lockKey);
 
     if (!exists) {
@@ -271,7 +304,7 @@ export class DistributedLockService {
     }
 
     const token = await this.redis.get(lockKey);
-    const ttl = await (this.redis as any).client.pttl(lockKey);
+    const ttl = await client.pttl(lockKey);
 
     return {
       locked: true,
@@ -331,6 +364,7 @@ export class DistributedLockService {
    * Получить все активные блокировки
    */
   getActiveLocks(): DistributedLock[] {
+    this.evictExpiredActiveLocks();
     return Array.from(this.activeLocks.values());
   }
 
@@ -345,15 +379,22 @@ export class DistributedLockService {
    * Получить полный ключ блокировки
    */
   private getLockKey(key: string): string {
-    return `${this.LOCK_PREFIX}${key}`;
+    return key.startsWith(this.LOCK_PREFIX) ? key : `${this.LOCK_PREFIX}${key}`;
   }
 
   /**
    * Обновить статистику
    */
   private updateStats(key: string, action: 'acquired' | 'released' | 'expired' | 'failed'): void {
-    let stats = this.stats.get(key);
+    const normalized = this.normalizeStatsKey(key);
+    let stats = this.stats.get(normalized);
     if (!stats) {
+      if (this.stats.size >= this.MAX_STATS_ENTRIES) {
+        const oldestKey = this.stats.keys().next().value;
+        if (oldestKey !== undefined) {
+          this.stats.delete(oldestKey);
+        }
+      }
       stats = {
         totalAcquired: 0,
         totalReleased: 0,
@@ -362,7 +403,7 @@ export class DistributedLockService {
         currentActive: 0,
         avgHoldTime: 0,
       };
-      this.stats.set(key, stats);
+      this.stats.set(normalized, stats);
     }
 
     switch (action) {
@@ -372,11 +413,11 @@ export class DistributedLockService {
         break;
       case 'released':
         stats.totalReleased++;
-        stats.currentActive--;
+        stats.currentActive = Math.max(0, stats.currentActive - 1);
         break;
       case 'expired':
         stats.totalExpired++;
-        stats.currentActive--;
+        stats.currentActive = Math.max(0, stats.currentActive - 1);
         break;
       case 'failed':
         stats.totalFailed++;

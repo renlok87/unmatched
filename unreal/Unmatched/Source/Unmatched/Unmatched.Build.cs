@@ -43,16 +43,19 @@ public class Unmatched : ModuleRules {
     // build (FileFilter.ResolveWildcard; an absent folder stages nothing): a layout added later needs a
     // rebuild of the target before packaging.
     RuntimeDependencies.Add("$(ProjectDir)/Config/ArtBoards/EnvLayouts/*.layout.json", StagedFileType.UFS);
-    // W4-A -Bench: the game states the backend-less render bench replays (S08FlowGameMode.cpp RunRenderBench),
-    // one per original map (default Marmoreal, -BenchFixture=<file> for Sarpedon; real boards only since
-    // 2026-10-04); generated from the topology fixtures by tools/art/render/env_bench_fixtures.cts.
-    RuntimeDependencies.Add("$(ProjectDir)/Config/Bench/S08BenchMarmoreal.json", StagedFileType.UFS);
-    RuntimeDependencies.Add("$(ProjectDir)/Config/Bench/S08BenchSarpedon.json", StagedFileType.UFS);
-    RuntimeDependencies.Add("$(ProjectDir)/Config/Bench/S08BenchBaskervilleManor.json", StagedFileType.UFS);
-    RuntimeDependencies.Add("$(ProjectDir)/Config/Bench/S08BenchSherwoodForest.json", StagedFileType.UFS);
-    RuntimeDependencies.Add("$(ProjectDir)/Config/Bench/S08BenchSoho.json", StagedFileType.UFS);
-    // Art Tuner (docs/art-pipeline/ART-TUNER-PLAN.md): the rows of the -ArtTuner panel (S08ArtTuner.h).
-    RuntimeDependencies.Add("$(ProjectDir)/Config/ArtTuner/S08ArtTunerParams.json", StagedFileType.UFS);
+    // AUD-P1-17: exclude dev/test bench fixtures and Art Tuner params from Shipping builds.
+    if (Target.Configuration != UnrealTargetConfiguration.Shipping) {
+      // W4-A -Bench: the game states the backend-less render bench replays (S08FlowGameMode.cpp RunRenderBench),
+      // one per original map (default Marmoreal, -BenchFixture=<file> for Sarpedon; real boards only since
+      // 2026-10-04); generated from the topology fixtures by tools/art/render/env_bench_fixtures.cts.
+      RuntimeDependencies.Add("$(ProjectDir)/Config/Bench/S08BenchMarmoreal.json", StagedFileType.UFS);
+      RuntimeDependencies.Add("$(ProjectDir)/Config/Bench/S08BenchSarpedon.json", StagedFileType.UFS);
+      RuntimeDependencies.Add("$(ProjectDir)/Config/Bench/S08BenchBaskervilleManor.json", StagedFileType.UFS);
+      RuntimeDependencies.Add("$(ProjectDir)/Config/Bench/S08BenchSherwoodForest.json", StagedFileType.UFS);
+      RuntimeDependencies.Add("$(ProjectDir)/Config/Bench/S08BenchSoho.json", StagedFileType.UFS);
+      // Art Tuner (docs/art-pipeline/ART-TUNER-PLAN.md): the rows of the -ArtTuner panel (S08ArtTuner.h).
+      RuntimeDependencies.Add("$(ProjectDir)/Config/ArtTuner/S08ArtTunerParams.json", StagedFileType.UFS);
+    }
     // W4-C: the art HUD string table (LOCTABLE_FROMFILE_GAME, Content-relative)
     // is a CSV, not an asset - staged into the pak like the board profiles.
     RuntimeDependencies.Add("$(ProjectDir)/Content/Localization/StringTables/S08ArtHud.csv", StagedFileType.UFS);

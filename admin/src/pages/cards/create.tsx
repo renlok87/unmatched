@@ -1,27 +1,42 @@
 import React from 'react';
-import { IResourceComponentsProps, useCreate, useGo } from '@refinedev/core';
+import { type IResourceComponentsProps, useCreate, useGo } from '@refinedev/core';
 import { Form, Input, InputNumber, Select, Divider, message, Typography, Space, Button } from 'antd';
 import { JsonEditor } from '../../components/common/JsonEditor';
-import { client, gql } from '../../providers/dataProvider';
+import { dataProvider, type AdminHeroListItem } from '../../providers/dataProvider';
+import { formatErrorMessage } from '../../providers/graphqlConfig';
 
 const { Option } = Select;
 const { TextArea } = Input;
 
-const CARD_TYPES = ['ATTACK', 'DEFENSE', 'VERSATILE', 'SCHEME', 'MANEUVER'];
+// Contract 2.2: canonical backend CardType enum (no invalid 'MANEUVER')
+const CARD_TYPES = ['ATTACK', 'DEFENSE', 'VERSATILE', 'SCHEME', 'UNIVERSAL'] as const;
 
-const GET_HEROES_OPTIONS = gql`
-  query GetHeroesOptions($page: Int!, $limit: Int!, $sortBy: String, $sortOrder: String) {
-    heroList(page: $page, limit: $limit, sortBy: $sortBy, sortOrder: $sortOrder) {
-      items {
-        id
-        name
-      }
-    }
-  }
-`;
+interface CardFormValues {
+  name: string;
+  nameEn: string;
+  nameRu: string;
+  heroId: string;
+  cardType: string;
+  subType?: string;
+  bannerName?: string;
+  attackValue?: number | null;
+  defenseValue?: number | null;
+  boostValue?: number | null;
+  count: number;
+  imageUrl?: string;
+  imageUrlRu?: string;
+  effectImmediately?: string;
+  effectDuring?: string;
+  effectAfter?: string;
+  effectOngoing?: string;
+  effectBoost?: string;
+  text?: string;
+  textEn?: string;
+  textRu?: string;
+}
 
 export const CardCreate: React.FC<IResourceComponentsProps> = () => {
-  const [form] = Form.useForm();
+  const [form] = Form.useForm<CardFormValues>();
   const { mutate } = useCreate();
   const [isCreating, setIsCreating] = React.useState(false);
   const go = useGo();
@@ -36,31 +51,32 @@ export const CardCreate: React.FC<IResourceComponentsProps> = () => {
     const fetchHeroes = async () => {
       setHeroesLoading(true);
       try {
-        const result = await client
-          .query(GET_HEROES_OPTIONS, { page: 1, limit: 100, sortBy: 'name', sortOrder: 'asc' })
-          .toPromise();
-
-        if (result.error) {
-          throw result.error;
-        }
+        const res = await dataProvider.getList<AdminHeroListItem>({
+          resource: 'heroes',
+          pagination: { currentPage: 1, pageSize: 200 },
+          sorters: [{ field: 'name', order: 'asc' }],
+        });
 
         if (!cancelled) {
           setHeroOptions(
-            (result.data?.heroList?.items || []).map((hero: { id: string; name: string }) => ({
+            res.data.map((hero) => ({
               value: hero.id,
               label: hero.name,
-            }))
+            })),
           );
         }
       } catch (error) {
         console.error('[CardCreate] Error fetching heroes:', error);
+        if (!cancelled) {
+          message.error(`Failed to load heroes: ${formatErrorMessage(error)}`);
+        }
       } finally {
         if (!cancelled) {
           setHeroesLoading(false);
         }
       }
     };
-    fetchHeroes();
+    void fetchHeroes();
     return () => {
       cancelled = true;
     };
@@ -74,11 +90,12 @@ export const CardCreate: React.FC<IResourceComponentsProps> = () => {
     setEffectsValue(value || '[]');
   };
 
-  const onFinish = (values: any) => {
+  const supportsAttack = cardType === 'ATTACK' || cardType === 'VERSATILE' || cardType === 'UNIVERSAL';
+  const supportsDefense = cardType === 'DEFENSE' || cardType === 'VERSATILE' || cardType === 'UNIVERSAL';
+
+  const onFinish = (values: CardFormValues) => {
     try {
-      // Парсим effects для валидации JSON
-      const effectsParsed = JSON.parse(effectsValue);
-      // Отправляем как строку JSON (как ожидает сервис)
+      const effectsParsed: unknown = JSON.parse(effectsValue);
       const effectsString = JSON.stringify(effectsParsed);
 
       setIsCreating(true);
@@ -87,6 +104,8 @@ export const CardCreate: React.FC<IResourceComponentsProps> = () => {
           resource: 'cards',
           values: {
             ...values,
+            attackValue: supportsAttack ? values.attackValue ?? null : null,
+            defenseValue: supportsDefense ? values.defenseValue ?? null : null,
             effects: effectsString,
           },
         },
@@ -96,13 +115,13 @@ export const CardCreate: React.FC<IResourceComponentsProps> = () => {
             setIsCreating(false);
             go({ to: { resource: 'cards', action: 'list' } });
           },
-          onError: (error: any) => {
+          onError: (error) => {
             setIsCreating(false);
-            message.error(`Error: ${error.message}`);
+            message.error(`Error: ${formatErrorMessage(error)}`);
           },
-        }
+        },
       );
-    } catch (error) {
+    } catch {
       message.error('Invalid JSON in effects field');
     }
   };
@@ -173,21 +192,21 @@ export const CardCreate: React.FC<IResourceComponentsProps> = () => {
           <Input placeholder="Enter banner name (e.g., Daredevil, Any, Actor)" />
         </Form.Item>
 
-        {(cardType === 'ATTACK' || cardType === 'VERSATILE') && (
+        {supportsAttack && (
           <Form.Item
             label="Attack Value"
             name="attackValue"
-            rules={[{ required: true, message: 'Please input attack value!' }]}
+            rules={[{ required: cardType !== 'UNIVERSAL', message: 'Please input attack value!' }]}
           >
             <InputNumber min={0} max={20} style={{ width: '100%' }} placeholder="Enter attack value" />
           </Form.Item>
         )}
 
-        {(cardType === 'DEFENSE' || cardType === 'VERSATILE') && (
+        {supportsDefense && (
           <Form.Item
             label="Defense Value"
             name="defenseValue"
-            rules={[{ required: true, message: 'Please input defense value!' }]}
+            rules={[{ required: cardType !== 'UNIVERSAL', message: 'Please input defense value!' }]}
           >
             <InputNumber min={0} max={20} style={{ width: '100%' }} placeholder="Enter defense value" />
           </Form.Item>

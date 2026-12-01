@@ -49,7 +49,7 @@ export class GameResponse {
   @Field(() => String, { nullable: true })
   winnerId: string | null;
 
-  @Field()
+  @Field(() => Int)
   version: number;
 
   @Field(() => [GamePlayerResponse])
@@ -73,7 +73,7 @@ export class GameStateResponse {
   @Field(() => String)
   state: any;
 
-  @Field()
+  @Field(() => Int)
   sequenceNumber: number;
 
   @Field(() => String, { nullable: true })
@@ -82,7 +82,7 @@ export class GameStateResponse {
   @Field()
   phase: string;
 
-  @Field()
+  @Field(() => Int)
   turnCount: number;
 
   @Field()

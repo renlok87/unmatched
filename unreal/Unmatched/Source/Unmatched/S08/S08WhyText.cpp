@@ -36,6 +36,7 @@ const FRow GRows[] = {
     {TEXT("why.boost.card.gone"), TEXT("The boost card is no longer in hand")},
     {TEXT("why.maneuver.not.open"), TEXT("No maneuver in progress")},
     {TEXT("why.place.zone"), TEXT("Choose a space in {fighterName}'s zone")},
+    {TEXT("why.place.not_adjacent"), TEXT("Choose an adjacent space")},
     {TEXT("why.predraft.lost"), TEXT("Target no longer reachable — choose again")},
     {TEXT("why.wait.opponent.choice"), TEXT("Waiting for the opponent's choice")},
     {TEXT("why.board.too.large"), TEXT("Board wider than 20 — maneuver unavailable")},

@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-import { ScheduleModule } from '@nestjs/schedule';
 import { CacheWarmingService } from './cache-warming.service';
 import { CacheTagsService } from './cache-tags.service';
 import { PrismaModule } from '../database/prisma.module';
@@ -15,7 +14,7 @@ import { RedisModule } from '../redis/redis.module';
  * - Tag-based инвалидация
  */
 @Module({
-  imports: [ScheduleModule.forRoot(), PrismaModule, RedisModule],
+  imports: [PrismaModule, RedisModule],
   providers: [CacheWarmingService, CacheTagsService],
   exports: [CacheWarmingService, CacheTagsService],
 })

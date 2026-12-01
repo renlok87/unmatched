@@ -343,7 +343,11 @@ TArray<FIntPoint> FS08BoardModel::Neighbours(const FIntPoint& Cell) const {
 
 TArray<FIntPoint> FS08BoardModel::MovementNeighbours(const FIntPoint& Cell, const FS08BoardFighter* Mover) const {
   TArray<FIntPoint> Out = Neighbours(Cell);
-  if (Mover && Mover->Name.Equals(TEXT("Invisible Man"), ESearchCase::IgnoreCase) && FogCells.Contains(Cell)) {
+  // AUD-P2-13: match Invisible Man by canonical HeroSlug (fallback to display name when HeroSlug is absent in tests).
+  const bool bIsInvisibleMan = Mover && (Mover->HeroSlug.Equals(TEXT("invisible-man"), ESearchCase::IgnoreCase) ||
+                                         (Mover->HeroSlug.IsEmpty() &&
+                                          Mover->Name.Equals(TEXT("Invisible Man"), ESearchCase::IgnoreCase)));
+  if (bIsInvisibleMan && FogCells.Contains(Cell)) {
     for (const FIntPoint& Token : FogCells) if (Token != Cell) Out.AddUnique(Token);
   }
   return Out;

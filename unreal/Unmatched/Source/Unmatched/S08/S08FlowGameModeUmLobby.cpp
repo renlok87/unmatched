@@ -221,12 +221,19 @@ void AS08FlowGameMode::TickUmLobby(bool bShowing) {
     if (Flow->GetAvailableState() == FS08FlowController::EBootQuery::Done) {
       TArray<FUmLobbyRowModel> Rows;
       const FText Mode1v1 = UmText::Get(EUmTable::Screens, TEXT("screens.lobby.create.mode.1v1"));
+      const FText ModeAi = UmText::Get(EUmTable::Screens, TEXT("screens.lobby.mode.vs_ai"));
+      const FText Mode2v2 = UmText::Get(EUmTable::Screens, TEXT("screens.lobby.mode.2v2"));
+      const FText ModeFfa = UmText::Get(EUmTable::Screens, TEXT("screens.lobby.mode.ffa"));
       for (const FS08FlowController::FLobbyGame& G : Flow->GetAvailableGames()) {
         if (G.HostId == Flow->GetUserId()) continue;  // the player's own room (joinGame refuses the host)
         FUmLobbyRowModel M;
         M.GameId = G.Id;
         M.Code = G.Code;
-        M.Mode = G.Mode == TEXT("ONE_V_ONE") ? Mode1v1 : FText::FromString(G.Mode);
+        M.Mode = G.Mode == TEXT("ONE_V_ONE")    ? Mode1v1
+                 : G.Mode == TEXT("VS_AI")      ? ModeAi
+                 : G.Mode == TEXT("TWO_V_TWO")  ? Mode2v2
+                 : (G.Mode == TEXT("FREE_FOR_ALL") || G.Mode == TEXT("FFA")) ? ModeFfa
+                                                : FText::FromString(G.Mode);
         M.Board = UmLbBoardName(Names, G.BoardId);
         M.Seats = FMath::Max(1, G.Players);
         for (const FString& HeroId : G.HeroIds) {
@@ -276,6 +283,7 @@ void AS08FlowGameMode::TickUmLobby(bool bShowing) {
     }
   }
 
+#if !UE_BUILD_SHIPPING
   // ---- evidence: one frame per sub-state, once it held 300 ms (-S08ScreenShots + -S09ShotDir)
   if (R.Shots < 0) R.Shots = FParse::Param(FCommandLine::Get(), TEXT("S08ScreenShots")) && !S09ShotDir.IsEmpty() ? 1 : 0;
   if (R.Shots == 1 && L->GetAlpha() >= 1.0f) {
@@ -305,7 +313,6 @@ void AS08FlowGameMode::TickUmLobby(bool bShowing) {
     }
   }
 
-#if !UE_BUILD_SHIPPING
   // ---- the evidence drive (review tooling): after the list answered, one step at a time
   if (R.Steps.Num() == 0 || bAuto || R.Step >= R.Steps.Num() || L->GetAlpha() < 1.0f) return;
   if (L->GetList() == EUmLobbyList::Loading) return;

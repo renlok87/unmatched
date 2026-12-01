@@ -38,6 +38,7 @@ export class AuditProcessor extends WorkerHost {
           ipAddress,
           userAgent,
           errorMessage,
+          metadata: metadata ?? undefined,
           createdAt: timestamp,
         },
       });

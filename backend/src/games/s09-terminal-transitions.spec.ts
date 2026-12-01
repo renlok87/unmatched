@@ -335,9 +335,18 @@ describe('S09 terminal transitions', () => {
       const prisma = {
         game,
         gamePlayer,
-        $transaction: jest.fn(async (fn: (tx: any) => Promise<void>) =>
-          fn({ $queryRaw: jest.fn(), game, gamePlayer }),
-        ),
+        $transaction: jest.fn(async (fn: (tx: any) => Promise<void>) => {
+          const prevStatus = row.status;
+          try {
+            return await fn({ $queryRaw: jest.fn(), game, gamePlayer });
+          } catch (err) {
+            // Simulate PostgreSQL rollback on transaction failure if no concurrent terminal write occurred.
+            if (row.status === GameStatus.IN_PROGRESS) {
+              row.status = prevStatus;
+            }
+            throw err;
+          }
+        }),
       };
       const redis = { del: jest.fn() };
       const initialization = {
@@ -356,10 +365,8 @@ describe('S09 terminal transitions', () => {
       );
 
       await expect(service.startGame('g1', 'host')).rejects.toThrow(BadRequestException);
-      expect(game.updateMany).toHaveBeenCalledWith({
-        where: { id: 'g1', status: GameStatus.IN_PROGRESS },
-        data: { status: GameStatus.LOBBY, startedAt: null },
-      });
+      expect(initialization.initializeGameState).toHaveBeenCalledWith('g1', expect.any(Object));
+      expect(game.updateMany).not.toHaveBeenCalled();
       expect(row.status).toBe(terminalStatus);
       expect(row.winnerId).toBe(terminalStatus === GameStatus.FINISHED ? 'host' : null);
       expect(redis.del).not.toHaveBeenCalled();

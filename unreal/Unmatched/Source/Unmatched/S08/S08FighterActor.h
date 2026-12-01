@@ -129,6 +129,8 @@ public:
   FString GetHeroClipAssetName(S08HeroesV2::EClip Clip) const;
   /** The death (DeathSettle, still, dissolve) is running: the defeated figure is still visible. */
   bool IsInDeathHold() const { return bDeathHold; }
+  /** True once a v2 death sequence completed (cleared when the fighter is revived). */
+  bool IsDeathDone() const { return bDeathDone; }
   /** DE-019 (01 F-09): the death plan of a dying v2 figure, from its fall (the start of DeathSettle); false when no
    *  death runs (alive, not a v2 figure - the grey slice hides at once -, or already gone). OutStyle = fade / ash,
    *  "none" when the dissolve MIC is missing. */
@@ -388,6 +390,20 @@ private:
   bool bBenchDissolveTraced = false;
   UPROPERTY()
   TObjectPtr<UMaterialInterface> DissolveMaterial;
+  // AUD-P1-24: cached grey-slice MIDs and v2 assets to avoid per-snapshot MID allocations and LoadObject churn.
+  UPROPERTY()
+  TObjectPtr<UMaterialInstanceDynamic> CachedBaseMid;
+  UPROPERTY()
+  TObjectPtr<UMaterialInstanceDynamic> CachedBodyMid;
+  FString CachedV2AssetKey;
+  UPROPERTY()
+  TObjectPtr<USkeletalMesh> CachedV2Mesh;
+  UPROPERTY()
+  TObjectPtr<UStaticMesh> CachedV2Pedestal;
+  UPROPERTY()
+  TObjectPtr<UMaterialInterface> CachedV2BodyMi;
+  UPROPERTY()
+  TObjectPtr<UMaterialInterface> CachedV2BaseMi;
   FTimerHandle DissolveTimer;
   void OnDeathStillFinished();
   void TickDissolve();

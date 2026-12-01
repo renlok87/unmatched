@@ -4,7 +4,9 @@
  *   npm run art-hub:snapshot                 → docs/art-pipeline/art-hub-snapshot.json
  *   npm run art-hub:snapshot -- --out <file> → custom path (repo-relative or absolute)
  *   npm run art-hub:snapshot -- --summary    → print a short summary, write nothing
+ *   npm run art-hub:snapshot -- --json-stdout [--repo <dir>] → emit raw JSON to stdout (background worker mode)
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,10 +20,17 @@ function repoRootFromHere(): string {
 }
 
 function main(argv: string[]) {
-  const repoRoot = repoRootFromHere();
+  const repoIdx = argv.indexOf('--repo');
+  const repoRoot = repoIdx >= 0 && argv[repoIdx + 1] ? path.resolve(argv[repoIdx + 1]!) : repoRootFromHere();
   const outIdx = argv.indexOf('--out');
   const summaryOnly = argv.includes('--summary');
+  const jsonStdout = argv.includes('--json-stdout');
   const data = aggregate(repoRoot);
+
+  if (jsonStdout) {
+    process.stdout.write(`${JSON.stringify(data)}\n`);
+    return;
+  }
 
   const lines = [
     `art-hub: ${data.characters.length} персонажей, ${data.props.length} пропсов/окружения, ${data.pipelineHealth.runs.length} прогонов, ${data.warnings.length} предупреждений (${data.durationMs} мс)`,
@@ -53,7 +62,7 @@ function main(argv: string[]) {
   const outArg = outIdx >= 0 ? argv[outIdx + 1] : undefined;
   const out = path.resolve(repoRoot, outArg ?? DEFAULT_SNAPSHOT);
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  const tmp = `${out}.tmp-${process.pid}`;
+  const tmp = `${out}.tmp-${process.pid}-${crypto.randomBytes(6).toString('hex')}`;
   fs.writeFileSync(tmp, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
   fs.renameSync(tmp, out);
   console.log(`снимок записан: ${path.relative(repoRoot, out).split(path.sep).join('/')}`);

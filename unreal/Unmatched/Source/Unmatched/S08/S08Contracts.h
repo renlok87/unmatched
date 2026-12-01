@@ -129,10 +129,13 @@ struct UNMATCHED_API FS08CombatInfo {
   FDateTime TimeoutAt;  // server-authoritative stage deadline (ISO 8601)
   bool bHasTimeoutAt = false;
 
-  /** Seconds until the deadline (negative when expired). Falls back to a
-   *  conservative closed window when the timestamp never parsed. */
+  /** Seconds until the deadline (negative when expired), calibrated against the
+   *  last observed server HTTP Date offset. Falls back to a conservative closed
+   *  window when the timestamp never parsed. */
   double SecondsUntilDeadline() const;
-  /** Reveal (both cards visible) = opponent's committed identity arrived. */
+  /** True when the defender's card was revealed face-up before COMBAT_RESOLVE. */
+  bool bDefenseFaceUp = false;
+  /** Reveal = combatResolutionProgress active (or both cards visible post-reveal). */
   bool bRevealed = false;
 };
 
@@ -175,6 +178,7 @@ struct UNMATCHED_API FS08PendingEffect {
   bool bHasDamage = false;
   bool bCanPassThroughEnemies = false; // MOVE: enemies do not block the path
   bool bCanPassThroughEnemySidekicks = false;
+  FString ZoneFighterId;          // PLACE: exact fighter id whose zone restricts target cells (optional)
   FString ZoneFighterName;        // PLACE/CHOOSE_SPACE stage 1: cell must share this fighter's zone
   bool bRestoreFullHealth = false; // PLACE revive (defeated fighter allowed)
   bool bAnyOwner = false;         // MOVE (Skirmish): any fighter of the effect list
@@ -322,4 +326,14 @@ public:
   /** Reads Int-or-Float scalars (NestJS emits Float for untyped numbers). */
   static bool ReadIntLike(const TSharedRef<FJsonObject> Object, const FString& FieldName,
                           int32& OutValue, bool& OutWasPresent);
+  /** AUD-P1-18: metadata.heroStances map (playerId -> stanceId, e.g. "big"/"small"). */
+  static bool HeroStances(const FS08Snapshot& Snapshot, TMap<FString, FString>& OutStances);
+  static FString HeroStanceForPlayer(const FS08Snapshot& Snapshot, const FString& PlayerId);
+  /** AUD-P0-22: scheme-aware HTTP(S) -> WS(S) URL conversion. */
+  static FString HttpUrlToWsUrl(const FString& HttpUrl);
+  /** AUD-P0-23: server UTC clock offset (server UTC - local UTC) calibrated from HTTP Date headers. */
+  static void UpdateServerClockFromHttpDate(const FString& HttpDateHeader);
+  static void SetServerClockOffsetSeconds(double OffsetSeconds);
+  static double GetServerClockOffsetSeconds();
+  static FDateTime CalibratedUtcNow();
 };

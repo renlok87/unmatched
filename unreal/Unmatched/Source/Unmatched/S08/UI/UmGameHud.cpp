@@ -1,6 +1,7 @@
 // VS-2 HB-06: the GAME screen of the UMG HUD - see UmGameHud.h.
 #include "UmGameHud.h"
 #include "UmHudLayout.h"
+#include "UmHudTheme.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Components/Image.h"
 #include "../S08ArtLook.h"
@@ -342,7 +343,9 @@ void UUmGameHud::ApplyTableDepth(const FUmHudLayout& L) {
     if (!Img) continue;
     Img->SetVisibility(bShow ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
     if (!bShow) continue;
-    Img->SetBrush(FSlateRoundedBoxBrush(FLinearColor::Transparent, 8.0f, FLinearColor(1.0f, 0.86f, 0.62f, 0.13f), 1.0f));
+    FLinearColor RimTint = UUmHudTheme::Get().Color(TEXT("light.key"));
+    RimTint.A = 0.13f;
+    Img->SetBrush(FSlateRoundedBoxBrush(FLinearColor::Transparent, 8.0f, RimTint, 1.0f));
     if (UCanvasPanelSlot* S = Cast<UCanvasPanelSlot>(Img->Slot)) {
       S->SetAnchors(FAnchors(0.0f, 0.0f));
       S->SetAlignment(FVector2D::ZeroVector);
@@ -354,6 +357,11 @@ void UUmGameHud::ApplyTableDepth(const FUmHudLayout& L) {
   }
   // slice 19 (blind review s18: «flat plates - a bevel and highlights»): a 2 su light line under the top edge and a
   // shade line over the bottom edge of each plate
+  const UUmHudTheme& Theme = UUmHudTheme::Get();
+  FLinearColor TopHighlight = Theme.Color(TEXT("light.key"));
+  TopHighlight.A = 0.16f;
+  FLinearColor BottomShade = Theme.Color(TEXT("panel.veil"));
+  BottomShade.A = 0.35f;
   for (int32 B = 0; B < 8; ++B) {
     const int32 P = B / 2;
     const bool bTopLine = (B % 2) == 0;
@@ -367,7 +375,7 @@ void UUmGameHud::ApplyTableDepth(const FUmHudLayout& L) {
     if (!Img) continue;
     Img->SetVisibility(bShow ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
     if (!bShow) continue;
-    Img->SetBrush(FSlateRoundedBoxBrush(bTopLine ? FLinearColor(1.0f, 0.88f, 0.66f, 0.16f) : FLinearColor(0.0f, 0.0f, 0.0f, 0.35f), 1.0f));
+    Img->SetBrush(FSlateRoundedBoxBrush(bTopLine ? TopHighlight : BottomShade, 1.0f));
     if (UCanvasPanelSlot* S = Cast<UCanvasPanelSlot>(Img->Slot)) {
       const FBox2D& R = Plates[P];
       S->SetAnchors(FAnchors(0.0f, 0.0f));
@@ -393,7 +401,9 @@ void UUmGameHud::ApplyTableDepth(const FUmHudLayout& L) {
     if (!bShow) continue;
     const float Grow = bOuter ? 7.0f : 2.0f;
     const FVector2D Drop(0.0, bOuter ? 9.0 : 4.0);
-    Img->SetBrush(FSlateRoundedBoxBrush(FLinearColor(0.0f, 0.0f, 0.0f, bOuter ? 0.22f : 0.45f), bOuter ? 18.0f : 12.0f));
+    FLinearColor DepthShade = Theme.Color(TEXT("panel.veil"));
+    DepthShade.A = bOuter ? 0.22f : 0.45f;
+    Img->SetBrush(FSlateRoundedBoxBrush(DepthShade, bOuter ? 18.0f : 12.0f));
     if (UCanvasPanelSlot* S = Cast<UCanvasPanelSlot>(Img->Slot)) {
       S->SetAnchors(FAnchors(0.0f, 0.0f));
       S->SetAlignment(FVector2D::ZeroVector);

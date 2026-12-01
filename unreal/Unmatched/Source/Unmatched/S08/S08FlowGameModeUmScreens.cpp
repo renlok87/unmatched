@@ -556,6 +556,7 @@ void AS08FlowGameMode::TickUmFlowScreens() {
     }
   }
 
+#if !UE_BUILD_SHIPPING
   // ---- evidence: one frame per sub-state (-S08ScreenShots + -S09ShotDir)
   if (R.Shots < 0) R.Shots = FParse::Param(FCommandLine::Get(), TEXT("S08ScreenShots")) && !S09ShotDir.IsEmpty() ? 1 : 0;
   if (R.Shots == 1 && !R.bBgHidden) {
@@ -594,7 +595,6 @@ void AS08FlowGameMode::TickUmFlowScreens() {
     }
   }
 
-#if !UE_BUILD_SHIPPING
   // ---- the evidence drive (review tooling; the credentials come from the process environment only)
   if (R.Drive.IsEmpty() || bAuto) return;
   UUmScreenLogin* L = R.Login.Get();

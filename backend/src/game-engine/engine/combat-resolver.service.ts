@@ -293,27 +293,43 @@ export class CombatResolverService {
    */
   private cardValueCache = new Map<string, { attackValue?: number; defenseValue?: number; timestamp: number }>();
   private readonly CACHE_TTL = 1000; // 1 секунда
+  private readonly MAX_CARD_CACHE_SIZE = 500;
+
+  private cardCacheKey(state: GameState, cardId: string): string {
+    return `${state.gameId}:${cardId}`;
+  }
+
+  private setCardValueCache(
+    key: string,
+    patch: { attackValue?: number; defenseValue?: number },
+  ): void {
+    if (this.cardValueCache.size >= this.MAX_CARD_CACHE_SIZE) {
+      this.cleanupCardValueCache();
+      while (this.cardValueCache.size >= this.MAX_CARD_CACHE_SIZE) {
+        const oldest = this.cardValueCache.keys().next().value;
+        if (oldest === undefined) break;
+        this.cardValueCache.delete(oldest);
+      }
+    }
+    const existing = this.cardValueCache.get(key);
+    this.cardValueCache.set(key, {
+      ...existing,
+      ...patch,
+      timestamp: Date.now(),
+    });
+  }
 
   private async getCardAttackValueOptimized(state: GameState, cardId: string): Promise<number> {
-    // Проверяем кэш
-    const cached = this.cardValueCache.get(cardId);
+    const cacheKey = this.cardCacheKey(state, cardId);
+    const cached = this.cardValueCache.get(cacheKey);
     if (cached && Date.now() - cached.timestamp < this.CACHE_TTL) {
       if (cached.attackValue !== undefined) {
         return cached.attackValue;
       }
     }
 
-    // Ищем значение
     const value = this.getCardAttackValue(state, cardId);
-
-    // Обновляем кэш
-    const existing = this.cardValueCache.get(cardId);
-    this.cardValueCache.set(cardId, {
-      ...existing,
-      attackValue: value,
-      timestamp: Date.now(),
-    });
-
+    this.setCardValueCache(cacheKey, { attackValue: value });
     return value;
   }
 
@@ -321,25 +337,16 @@ export class CombatResolverService {
    * Оптимизированный поиск значения защиты карты с кэшем
    */
   private async getCardDefenseValueOptimized(state: GameState, cardId: string): Promise<number> {
-    // Проверяем кэш
-    const cached = this.cardValueCache.get(cardId);
+    const cacheKey = this.cardCacheKey(state, cardId);
+    const cached = this.cardValueCache.get(cacheKey);
     if (cached && Date.now() - cached.timestamp < this.CACHE_TTL) {
       if (cached.defenseValue !== undefined) {
         return cached.defenseValue;
       }
     }
 
-    // Ищем значение
     const value = this.getCardDefenseValue(state, cardId);
-
-    // Обновляем кэш
-    const existing = this.cardValueCache.get(cardId);
-    this.cardValueCache.set(cardId, {
-      ...existing,
-      defenseValue: value,
-      timestamp: Date.now(),
-    });
-
+    this.setCardValueCache(cacheKey, { defenseValue: value });
     return value;
   }
 

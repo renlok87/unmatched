@@ -231,5 +231,6 @@ class UNMATCHED_API UUmButton : public UUserWidget {
   TFunction<double()> Clock;
   FName IconShown;
   float IconSizeShown = 0.0f;
+  int32 IconPxShown = 0;
   bool bCodeDefaultTree = false;
 };

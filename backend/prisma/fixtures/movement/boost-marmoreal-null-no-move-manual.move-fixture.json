@@ -2,7 +2,7 @@
   "schema": "unmatched.move-fixture/1",
   "name": "boost-marmoreal-null-no-move-manual",
   "expectSource": "manual",
-  "description": "moves [] with a card without printed BOOST: the server discards it today",
+  "description": "moves [] with a card without printed BOOST: rejected with BOOST_NO_VALUE (RL-07 / MS-E-81)",
   "cases": ["MS-E-81"],
   "board": { "key": "marmoreal", "topologySha256": "425bebf254a98724c8192ab11d692eceb0ab2e31b7238dab3057b52ac9e5d38f" },
   "fighters": [
@@ -34,7 +34,6 @@
   },
   "expect": {
     "layer": "executor",
-    "server": "ok",
-    "pendingRuleChange": { "task": "MS-T-20", "rule": "RL-07 / MS-E-81 (R6 S6)", "server": "BOOST_NO_VALUE" }
+    "server": "BOOST_NO_VALUE"
   }
 }

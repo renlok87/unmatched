@@ -207,6 +207,8 @@ public:
   /** The hero confirmed in the room: its select sting (STG-SELECT-<HERO>) when the bank has one. */
   UFUNCTION(BlueprintCallable, Category = "Unmatched|Audio")
   void PlayHeroSelectSting(const FString& HeroName);
+  /** Contract 2.3 (AUD-P0-26 / AUD-P1-28 / AUD-ARC-04): unified modal/overlay input gate. */
+  bool HasModalInput() const;
 
 private:
   void BuildUi();
@@ -378,6 +380,11 @@ private:
    *  tracking, hand baseline, discard browser, inspector, maneuver draft) and
    *  re-renders. Idempotent; called on every exit from Started. */
   void ClearGameplayHud();
+  /** AUD-P1-21 / AUD-ARC-04: atomic reset of all match-scoped presentation/FX/staging state. */
+  void ResetMatchPresentation();
+  /** AUD-P2-14: reset file-local FX bench singletons on EndPlay / PIE exit. */
+  void S08FxResetBenches();
+  void S08CombatFxResetBench();
   /** MS-T-04 (MS-R-55): binds the command UI's draft write-through / read-back
    *  to the controller's maneuver draft cache (survives ClearGameplayHud). */
   void BindManeuverDraftCache();
@@ -460,6 +467,8 @@ private:
   // during gameplay and in probe mode so published shots cannot leak codes;
   // F10 re-opens it as an operator-only debug overlay.
   TSharedPtr<SVerticalBox> LegacyRoot;
+  /** AUD-P0-20: per-scale immutable FButtonStyle cache owned by this GameMode (no mutated static). */
+  TMap<int32, TSharedPtr<struct FButtonStyle>> HudPressStylesByPx;
   bool bDebugPanelForced = false;
   TSharedPtr<SVerticalBox> HandBox;     // GD-032 own hand strip (exact ids)
   TSharedPtr<SVerticalBox> PanelsBox;   // GD-032 counters + inspector

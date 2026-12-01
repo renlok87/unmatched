@@ -133,6 +133,7 @@ if (Test-Path -LiteralPath $staged) {
     builtAt = (Get-Date).ToString('o')
     skipBuild = [bool]$SkipBuild
   }
-  $stamp | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $staged 'BuildStamp.json') -Encoding UTF8
+  $stampJson = ($stamp | ConvertTo-Json) + "`n"
+  [System.IO.File]::WriteAllText((Join-Path $staged 'BuildStamp.json'), $stampJson, [System.Text.UTF8Encoding]::new($false))
   Write-Output "STAMP config=$Config staged=$staged sourceHash=$($src.hash) files=$($src.files)"
 }

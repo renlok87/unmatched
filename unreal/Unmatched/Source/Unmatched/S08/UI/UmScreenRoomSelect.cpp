@@ -39,15 +39,12 @@ constexpr float SelBoardTileH = 140.0f;
 constexpr float SelGap = 16.0f;
 constexpr double SelFlashS = 0.30;
 constexpr double SelLockBeatS = 1.20;  // review fix 1: «оба выбрали» holds before step 2
-const FLinearColor SelP2Text = FLinearColor(FColor::FromHex(TEXT("#A4BECE")));  // review fix 7: P2 small text >= 4.5:1
+constexpr double SelHoverDebounceS = 0.13;  // AUD-P1-29: debounce rapid tile sweeps before loading 3D/8K showcase
 const TCHAR* const SelRandomId = TEXT("random");
 
-/** A text of the select look: the string table entry when it exists, else the built-in RU / EN text (the keys are
- *  listed in 02-DESIGN.md §10 for the ST_Screens import). */
-FText SelT(const TCHAR* Key, const TCHAR* Ru, const TCHAR* En) {
-  if (UmText::Has(EUmTable::Screens, Key)) return UmText::Get(EUmTable::Screens, Key);
-  const FString Lang = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName();
-  return FText::FromString(Lang == TEXT("en") ? En : Ru);
+/** AUD-P1-34: resolve every select-screen string through UmText (ST_Screens + supplemental table + pseudo-locale). */
+FText SelT(const TCHAR* Key, const TCHAR* /*Ru*/, const TCHAR* /*En*/) {
+  return UmText::Get(EUmTable::Screens, Key);
 }
 
 FLinearColor SelTeam(ES08TeamSlot Slot, float Alpha = 1.0f) {
@@ -56,8 +53,10 @@ FLinearColor SelTeam(ES08TeamSlot Slot, float Alpha = 1.0f) {
   return C;
 }
 
-/** Small text in a team colour: P1 gold reads on navy, P2 takes the lighter tint (review fix 7). */
-FLinearColor SelTeamText(ES08TeamSlot Slot) { return Slot == ES08TeamSlot::P1 ? SelTeam(Slot) : SelP2Text; }
+/** Small text in a team colour: theme tokens (AUD-P2-20). */
+FLinearColor SelTeamText(ES08TeamSlot Slot) {
+  return Slot == ES08TeamSlot::P1 ? SelTeam(Slot) : UUmHudTheme::Get().Color(TEXT("team.p2.screen"));
+}
 
 ES08TeamSlot SelLookOfSide(int32 OwnSeat, int32 Side) {
   // the absolute team (P1 = seat 0) of the seat drawn on the side (0 = the viewer)
@@ -126,7 +125,7 @@ void UUmScreenRoom::SelBuild() {
     if (Marble) {
       Niche[S]->SetBrush(*Marble);
     } else {
-      Niche[S]->SetBrush(FSlateRoundedBoxBrush(FLinearColor(0.012f, 0.014f, 0.02f, 1.0f), 10.0f, Theme.Color(TEXT("panel.edge")), 2.0f));
+      Niche[S]->SetBrush(FSlateRoundedBoxBrush(Theme.Color(TEXT("card.navy")), 10.0f, Theme.Color(TEXT("panel.edge")), 2.0f));
     }
     NicheView[S] = Image(FString::Printf(TEXT("NicheView%d"), S));
     NicheLine[S] = Border(FString::Printf(TEXT("NicheLine%d"), S));
@@ -168,9 +167,9 @@ void UUmScreenRoom::SelBuild() {
   VsText->SetText(FText::FromString(TEXT("VS")));
   VsMedal->SetContent(VsText);
   {
-    const FLinearColor Bronze = FLinearColor(FColor::FromHex(TEXT("#8C6B3F")));
-    const FLinearColor Gold = FLinearColor(FColor::FromHex(TEXT("#C9A45C")));
-    VsMedal->SetBrush(FSlateRoundedBoxBrush(Bronze, 60.0f, Gold, 3.0f));
+    FLinearColor Bronze = Theme.Color(TEXT("team.p1.screen")) * 0.55f;
+    Bronze.A = 1.0f;
+    VsMedal->SetBrush(FSlateRoundedBoxBrush(Bronze, 60.0f, Theme.Color(TEXT("team.p1")), 3.0f));
   }
   InfoCard = Border(TEXT("InfoCard"));
   if (Marble) {
@@ -194,8 +193,7 @@ void UUmScreenRoom::SelBuild() {
   Sel->AddChild(TileRow);
   // ---- step 2
   PreviewFrame = Border(TEXT("PreviewFrame"));
-  PreviewFrame->SetBrush(FSlateRoundedBoxBrush(FLinearColor(0.01f, 0.012f, 0.018f, 1.0f), 10.0f,
-                                               FLinearColor(FColor::FromHex(TEXT("#C9A45C"))), 3.0f));
+  PreviewFrame->SetBrush(FSlateRoundedBoxBrush(Theme.Color(TEXT("card.navy")), 10.0f, Theme.Color(TEXT("team.p1")), 3.0f));
   Preview = Image(TEXT("Preview"));
   PreviewName = Text(TEXT("PreviewName"), TEXT("type.title"), TEXT("text.primary"));
   PreviewName->SetJustification(ETextJustify::Center);
@@ -206,12 +204,17 @@ void UUmScreenRoom::SelBuild() {
   Sel->AddChild(BoardRow);
   BoardThumbs.SetNum(UmLobby::BoardCount);
   BoardPreviews.SetNum(UmLobby::BoardCount);
+  const TWeakObjectPtr<UUmScreenRoom> WeakThis(this);
   for (int32 I = 0; I <= UmLobby::BoardCount; ++I) {
     UUmSelectTile* T = CreateWidget<UUmSelectTile>(this, UUmSelectTile::StaticClass());
     if (!T) continue;
     BoardRow->AddChild(T);
-    T->OnClick = [this, I]() { SelBoardClick(I); };
-    T->OnHover = [this, I](bool bOn) { SelBoardHover(I, bOn); };
+    T->OnClick = [WeakThis, I]() {
+      if (UUmScreenRoom* Self = WeakThis.Get()) Self->SelBoardClick(I);
+    };
+    T->OnHover = [WeakThis, I](bool bOn) {
+      if (UUmScreenRoom* Self = WeakThis.Get()) Self->SelBoardHover(I, bOn);
+    };
     BoardTiles.Add(T);
     if (I < UmLobby::BoardCount) {
       const FString Id = UmLobby::BoardIds[I];
@@ -263,13 +266,18 @@ FString UUmScreenRoom::SelFighterName(const FUmHeroCardModel& H) const { return 
 void UUmScreenRoom::SelSyncTiles() {
   if (!bSel || !TileRow) return;
   const int32 Want = Model.Heroes.Num() + 1;  // + «Случайный»
+  const TWeakObjectPtr<UUmScreenRoom> WeakThis(this);
   while (Tiles.Num() < Want) {
     UUmSelectTile* T = CreateWidget<UUmSelectTile>(this, UUmSelectTile::StaticClass());
     if (!T) break;
     const int32 I = Tiles.Num();
     TileRow->AddChild(T);
-    T->OnClick = [this, I]() { SelTileClick(I); };
-    T->OnHover = [this, I](bool bOn) { SelTileHover(I, bOn); };
+    T->OnClick = [WeakThis, I]() {
+      if (UUmScreenRoom* Self = WeakThis.Get()) Self->SelTileClick(I);
+    };
+    T->OnHover = [WeakThis, I](bool bOn) {
+      if (UUmScreenRoom* Self = WeakThis.Get()) Self->SelTileHover(I, bOn);
+    };
     Tiles.Add(T);
   }
   TilePortraits.SetNum(Model.Heroes.Num());
@@ -308,11 +316,37 @@ void UUmScreenRoom::SelTileClick(int32 Index) {
 void UUmScreenRoom::SelTileHover(int32 Index, bool bOn) {
   if (bOn) {
     HoverTile = Index;
+    HoverChangedAt = SelNow();
     Sound(TEXT("UI-BTN-HOVER"));
   } else if (HoverTile == Index) {
     HoverTile = INDEX_NONE;
+    DebouncedHoverTile = INDEX_NONE;
+    HoverChangedAt = 0.0;
   }
   SelRefresh();
+}
+
+void UUmScreenRoom::ResetRoomState() {
+  HoverTile = INDEX_NONE;
+  DebouncedHoverTile = INDEX_NONE;
+  HoverChangedAt = 0.0;
+  HoverBoard = INDEX_NONE;
+  bForceHeroStep = false;
+  PrevOwnHero.Reset();
+  PrevOppHero.Reset();
+  BothPickedSince = 0.0;
+  bPrevBoardStep = false;
+  for (int32 S = 0; S < 2; ++S) {
+    FlashUntil[S] = 0.0;
+    PushUntil[S] = 0.0;
+    SideDiscKey[S] = NAME_None;
+    if (PlateSideDisc[S]) PlateSideDisc[S]->ClearChildren();
+  }
+  SelKeepAlive.Reset();
+}
+
+FString UUmScreenRoom::GetHoveredHeroId() const {
+  return Model.Heroes.IsValidIndex(HoverTile) ? Model.Heroes[HoverTile].HeroId : FString();
 }
 
 void UUmScreenRoom::SelBoardClick(int32 Index) {
@@ -361,6 +395,17 @@ int32 UUmScreenRoom::SelHeroIndexForSide(int32 Side) const {
   const FUmRoomSlotModel& Opp = Model.Slots[1 - FMath::Clamp(Model.OwnSeat, 0, 1)];
   if (Opp.HeroName.IsEmpty()) return INDEX_NONE;
   return Model.Heroes.IndexOfByPredicate([&Opp](const FUmHeroCardModel& H) { return H.Key == Opp.HeroKey || H.Name == Opp.HeroName; });
+}
+
+int32 UUmScreenRoom::SelShowcaseHeroIndexForSide(int32 Side) const {
+  if (Side == 0) {
+    if (!IsBoardStep() && Tiles.IsValidIndex(DebouncedHoverTile) && DebouncedHoverTile < Model.Heroes.Num() &&
+        Model.Heroes[DebouncedHoverTile].State != EUmHeroCardState::Taken) {
+      return DebouncedHoverTile;
+    }
+    return Model.Heroes.IndexOfByPredicate([this](const FUmHeroCardModel& H) { return H.HeroId == Model.OwnHeroId; });
+  }
+  return SelHeroIndexForSide(Side);
 }
 
 const TCHAR* UUmScreenRoom::NicheState(int32 Side) const {
@@ -449,11 +494,16 @@ void UUmScreenRoom::SelRefresh() {
     const FName DiscKey = H && H->bDetails && !H->SidekickName.IsEmpty() ? H->SidekickKey : FName();
     if (DiscKey != SideDiscKey[S] && WidgetTree) {
       SideDiscKey[S] = DiscKey;
+      // AUD-P1-30: bound SelKeepAlive to 2 per-side slots so sweeping the 36-hero roster never leaks MIDs
+      if (SelKeepAlive.Num() != 2) SelKeepAlive.SetNum(2);
       if (DiscKey.IsNone()) {
         PlateSideDisc[S]->ClearChildren();
+        SelKeepAlive[S] = nullptr;
       } else {
         FString Line;
-        PlateSideDisc[S]->SetContent(MakeDisc(*WidgetTree, this, DiscKey, H->SidekickName, 30.0f, PxPerSu, 0.0f, SelKeepAlive, &Line, TEXT("room")));
+        TArray<TObjectPtr<UObject>> SlotKeep;
+        PlateSideDisc[S]->SetContent(MakeDisc(*WidgetTree, this, DiscKey, H->SidekickName, 30.0f, PxPerSu, 0.0f, SlotKeep, &Line, TEXT("room")));
+        SelKeepAlive[S] = SlotKeep.Num() > 0 ? SlotKeep[0] : nullptr;
       }
     }
     PlateSideDisc[S]->SetVisibility(DiscKey.IsNone() ? ESlateVisibility::Collapsed : ESlateVisibility::HitTestInvisible);
@@ -594,20 +644,25 @@ void UUmScreenRoom::SelLayout() {
     if (NicheHint[S]) NicheHint[S]->SetWrapTextAt(VW - 48.0f);
     Place(NicheFlash[S], FVector2D(NX[S] - 4.0f, Top - 4.0f), FVector2D(VW + 8.0f, VH + 8.0f));
     const float PY = Top + VH + Rim + 6.0f * K;
-    Place(Plate[S], FVector2D(NX[S], PY), FVector2D(VW, PH));
+    // AUD-P1-33: keep Plate[S] children non-overlapping & inside bounds at 720p @ 150% (K = 0.50)
+    const float PlateH = FMath::Max(92.0f, PH);
+    const float RK = PlateH / SelPlateH;
+    Place(Plate[S], FVector2D(NX[S], PY), FVector2D(VW, PlateH));
     const float Ix = NX[S] + 16.0f;
     const float Iw = VW - 32.0f;
-    const float ChipW = 120.0f;
-    const float NameWidth = Iw - ChipW - 8.0f;
+    const float ChipW = FMath::Min(120.0f, Iw * 0.42f);
+    const float NameWidth = FMath::Max(40.0f, Iw - ChipW - 8.0f);
     const FName NameType = UmTextFit::PickToken(PlateName[S]->GetText(), NameWidth - 4.0f,
         {FName(TEXT("type.title")), FName(TEXT("type.button")), FName(TEXT("type.body")), FName(TEXT("type.caption"))});
     PlateName[S]->SetFont(UUmHudTheme::Get().Font(NameType));
-    Place(PlateName[S], FVector2D(Ix, PY + 10.0f * K), FVector2D(NameWidth, 40.0f));
-    Place(PlateChip[S], FVector2D(NX[S] + VW - 16.0f - ChipW, PY + 16.0f * K), FVector2D(ChipW, 28.0f));
-    Place(PlateNick[S], FVector2D(Ix, PY + 54.0f * K), FVector2D(Iw, 24.0f));
+    Place(PlateName[S], FVector2D(Ix, PY + 6.0f * RK), FVector2D(NameWidth, 34.0f * RK));
+    Place(PlateChip[S], FVector2D(NX[S] + VW - 16.0f - ChipW, PY + 10.0f * RK), FVector2D(ChipW, 26.0f * RK));
+    Place(PlateNick[S], FVector2D(Ix, PY + 44.0f * RK), FVector2D(Iw, 22.0f * RK));
     const bool bDisc = PlateSideDisc[S] && PlateSideDisc[S]->GetVisibility() != ESlateVisibility::Collapsed;
-    Place(PlateSideDisc[S], FVector2D(Ix, PY + 80.0f * K), FVector2D(30.0f, 30.0f));
-    Place(PlateSide[S], FVector2D(Ix + (bDisc ? 38.0f : 0.0f), PY + 84.0f * K), FVector2D(Iw - 38.0f, 22.0f));
+    const float DiscSz = FMath::Max(20.0f, FMath::RoundToFloat(30.0f * RK));
+    Place(PlateSideDisc[S], FVector2D(Ix, PY + 72.0f * RK), FVector2D(DiscSz, DiscSz));
+    Place(PlateSide[S], FVector2D(Ix + (bDisc ? DiscSz + 8.0f : 0.0f), PY + 72.0f * RK + 0.5f * FMath::Max(0.0f, DiscSz - 20.0f * RK)),
+          FVector2D(FMath::Max(40.0f, Iw - (bDisc ? DiscSz + 8.0f : 0.0f)), 20.0f * RK));
   }
   // ---- the centre column
   const float CX0 = NX[0] + VW + 32.0f * K;
@@ -723,9 +778,14 @@ void UUmScreenRoom::SelShowcase() {
   const bool bOn = IsShown() && GetVisibility() != ESlateVisibility::Collapsed;
   if (!bOn) return;
   SC->RequestActive();
+  const double Now = SelNow();
+  // AUD-P1-29: debounce rapid tile sweeps (130 ms) before switching the 3D/8K showcase hero
+  if (DebouncedHoverTile != HoverTile && (HoverTile == INDEX_NONE || Now - HoverChangedAt >= SelHoverDebounceS)) {
+    DebouncedHoverTile = HoverTile;
+  }
   const int32 Own = FMath::Clamp(Model.OwnSeat, 0, 1);
   for (int32 S = 0; S < 2; ++S) {
-    const int32 HI = SelHeroIndexForSide(S);
+    const int32 HI = SelShowcaseHeroIndexForSide(S);
     const FString Fighter = Model.Heroes.IsValidIndex(HI) ? SelFighterName(Model.Heroes[HI]) : FString();
     SC->SetHero(S, Fighter, SelLookOfSide(Own, S));
     if (UTexture* Tex = SC->GetDisplayTexture(S); Tex && NicheView[S] && NicheView[S]->GetBrush().GetResourceObject() != Tex) {
@@ -737,7 +797,6 @@ void UUmScreenRoom::SelShowcase() {
     }
   }
   // lock-ins: the own pick and the opponent's pick play the lunge and flash the niche
-  const double Now = SelNow();
   const FString OppHero = Model.Slots[1 - Own].HeroName;
   if (Model.OwnHeroId != PrevOwnHero) {
     if (!Model.OwnHeroId.IsEmpty() && HoverTile == INDEX_NONE) {
@@ -777,7 +836,7 @@ void UUmScreenRoom::SelShowcase() {
     const float A = FlashUntil[S] > Now ? static_cast<float>((FlashUntil[S] - Now) / SelFlashS) : 0.0f;
     if (A > 0.0f) {
       NicheFlash[S]->SetBrush(FSlateRoundedBoxBrush(FLinearColor::Transparent, 12.0f,
-                                                    FLinearColor(FColor::FromHex(TEXT("#F4D58A"))).CopyWithNewOpacity(A), 6.0f));
+                                                    UUmHudTheme::Get().Color(TEXT("team.p1")).CopyWithNewOpacity(A), 6.0f));
       NicheFlash[S]->SetVisibility(ESlateVisibility::HitTestInvisible);
     } else {
       NicheFlash[S]->SetVisibility(ESlateVisibility::Collapsed);

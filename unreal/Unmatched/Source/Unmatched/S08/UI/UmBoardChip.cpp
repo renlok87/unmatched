@@ -17,8 +17,8 @@ namespace UmBoardChip {
 FString ThumbPath(const FString& BoardId) {
   if (BoardId == UmLobby::SohoId) return TEXT("/Game/S08/UI/Boards/T_BoardThumb_soho");
   // Each playable board has a full-field thumbnail.
-  if (BoardId == TEXT("c121b47f8d6eb28daccb76d05")) return TEXT("/Game/S08/UI/Boards/T_BoardThumb_marmoreal.T_BoardThumb_marmoreal");
-  if (BoardId == TEXT("c7fa64a26c29a0835f2383e63")) return TEXT("/Game/S08/UI/Boards/T_BoardThumb_sarpedon.T_BoardThumb_sarpedon");
+  if (BoardId == UmLobby::MarmorealId) return TEXT("/Game/S08/UI/Boards/T_BoardThumb_marmoreal.T_BoardThumb_marmoreal");
+  if (BoardId == UmLobby::SarpedonId) return TEXT("/Game/S08/UI/Boards/T_BoardThumb_sarpedon.T_BoardThumb_sarpedon");
   if (BoardId == UmLobby::BaskervilleId)
     return TEXT("/Game/S08/UI/Boards/T_BoardThumb_baskerville_manor");
   if (BoardId == UmLobby::SherwoodId)
@@ -125,7 +125,7 @@ void UUmBoardChip::Apply(const FVector2D& InSizeSu, bool bInSelected, bool bInFo
     FSlateFontInfo Font = Theme.Font(TEXT("type.body"));
     const float Width = UmTextFit::WidthSu(NameText->GetText(), TEXT("type.body"));
     const float Available = FMath::Max(1.0, SizeSu.X - 2.0 * UmBoardChip::InsetSu);
-    constexpr float MinFontSize = 12.0f;
+    const float MinFontSize = UmHudTheme::PointsFromSu(12.0f);
     if (Width > Available) Font.Size = FMath::Max(MinFontSize, Font.Size * Available / Width);
     const float NameY = ThumbTexture ? CaptionTop : 0.5f * (SizeSu.Y - NameHeight);
     UmBcPlace(NameText, FVector2D(UmBoardChip::InsetSu, NameY), FVector2D(Available, NameHeight));

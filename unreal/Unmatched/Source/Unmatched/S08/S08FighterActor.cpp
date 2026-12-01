@@ -51,8 +51,18 @@ UMaterialInterface* LoadSolidMaterial() {
 // reaches its scene proxy (FTextRenderSceneProxy::CreateRenderThreadResources returns early), which is why the
 // first Z-1 digit (a transient runtime UFont over the FontFace) was never drawn.
 UFont* S08BaseDigitFont() {
-  UFont* Font = LoadObject<UFont>(nullptr, *S08HeroesV2::BaseDigitFontPath(), nullptr, LOAD_NoWarn);
-  return Font && Font->FontCacheType == EFontCacheType::Offline && Font->Textures.Num() > 0 ? Font : nullptr;
+  // AUD-P1-24: cache digit font weakly across snapshots (zero GC UAF, zero repeated LoadObject).
+  static TWeakObjectPtr<UFont> CachedFont;
+  UFont* Font = CachedFont.Get();
+  if (!Font) {
+    Font = LoadObject<UFont>(nullptr, *S08HeroesV2::BaseDigitFontPath(), nullptr, LOAD_NoWarn);
+    if (Font && Font->FontCacheType == EFontCacheType::Offline && Font->Textures.Num() > 0) {
+      CachedFont = Font;
+    } else {
+      return nullptr;
+    }
+  }
+  return Font;
 }
 // Stage 3 T5.2 ("MI Medusa identical by hash on every board"): sha256 of what
 // the loaded (cooked) material carries - its path, its parent path and every
@@ -275,6 +285,23 @@ void AS08FighterActor::ApplyFighter(const FS08BoardFighter& InFighter,
   // it to its final pose first (CUE-007 on_new_event = jump_to_final).
   if (bMoving && !(Fighter.IsAlive() && CellCenter.Equals(LogicalCenter, 1.0))) FinishMove();
   LogicalCenter = CellCenter;
+  // AUD-P1-19: a revived fighter (Harpy/Sisters/Wukong clone) re-enters alive on the same actor —
+  // clear any leftover death/dissolve flags, timers, and dissolve CPD before re-applying visuals.
+  const bool bRevivedFromDeath =
+      Fighter.IsAlive() && (bDeathHold || bDeathDone || bDissolving || DissolveValue > 0.0f);
+  if (bRevivedFromDeath) {
+    bDeathHold = false;
+    bDeathDone = false;
+    bDissolving = false;
+    DissolveValue = 0.0f;
+    HeroClip = S08HeroesV2::EClip::None;
+    if (UWorld* World = GetWorld()) {
+      FTimerManager& Timers = World->GetTimerManager();
+      Timers.ClearTimer(DeathHideTimer);
+      Timers.ClearTimer(DissolveTimer);
+    }
+    S08HeroesV2::SetDissolve(ArtBody, ArtBase, 0.0f, DeathStyle);
+  }
   if (bHeroV2Visual && Fighter.Health <= 0 && (bWasOnBoard || bDeathHold)) {
     if (!bDeathHold && !bDeathDone) BeginHeroDeath();
     if (bDeathHold) return;
@@ -435,19 +462,25 @@ void AS08FighterActor::ApplyFighter(const FS08BoardFighter& InFighter,
   // much harder than the equally-bright red, washing the team out.
   const FLinearColor TeamColor = bOwn ? FLinearColor(0.02f, 0.25f, 1.5f)
                                       : FLinearColor(0.85f, 0.2f, 0.2f);
-  if (UMaterialInterface* Solid = LoadSolidMaterial()) {
-    UMaterialInstanceDynamic* BaseMid = UMaterialInstanceDynamic::Create(Solid, this);
-    BaseMid->SetVectorParameterValue(TEXT("Tint"), TeamColor);
-    Base->SetMaterial(0, BaseMid);
-    UMaterialInstanceDynamic* BodyMid = UMaterialInstanceDynamic::Create(Solid, this);
-    BodyMid->SetVectorParameterValue(TEXT("Tint"),
-                                     FLinearColor(0.62f, 0.62f, 0.65f));
-    Body->SetMaterial(0, BodyMid);
-    if (UMaterialInstanceDynamic* RingMid =
-            Cast<UMaterialInstanceDynamic>(Ring->GetMaterial(0))) {
-      RingMid->SetVectorParameterValue(TEXT("Tint"),
-                                       FLinearColor(1.0f, 0.85f, 0.2f));
+  // AUD-P1-24: reuse cached grey-slice MIDs instead of allocating 2 new MIDs per fighter per snapshot.
+  if (!bArtFigure || !bTeamRingReady) {
+    if (!CachedBaseMid || !CachedBodyMid) {
+      if (UMaterialInterface* Solid = LoadSolidMaterial()) {
+        if (!CachedBaseMid) CachedBaseMid = UMaterialInstanceDynamic::Create(Solid, this);
+        if (!CachedBodyMid) CachedBodyMid = UMaterialInstanceDynamic::Create(Solid, this);
+      }
     }
+    if (CachedBaseMid) {
+      CachedBaseMid->SetVectorParameterValue(TEXT("Tint"), TeamColor);
+      if (Base->GetMaterial(0) != CachedBaseMid) Base->SetMaterial(0, CachedBaseMid);
+    }
+    if (CachedBodyMid) {
+      CachedBodyMid->SetVectorParameterValue(TEXT("Tint"), FLinearColor(0.62f, 0.62f, 0.65f));
+      if (Body->GetMaterial(0) != CachedBodyMid) Body->SetMaterial(0, CachedBodyMid);
+    }
+  }
+  if (UMaterialInstanceDynamic* RingMid = Cast<UMaterialInstanceDynamic>(Ring->GetMaterial(0))) {
+    RingMid->SetVectorParameterValue(TEXT("Tint"), FLinearColor(1.0f, 0.85f, 0.2f));
   }
 
   // Shape distinction: hero = tall box, minion = short box.
@@ -561,6 +594,8 @@ void AS08FighterActor::ApplyFighter(const FS08BoardFighter& InFighter,
   SetActorHiddenInGame(!Fighter.IsAlive());
   SetActorEnableCollision(Fighter.IsAlive());
   if (bHeroV2 && Fighter.IsAlive()) {
+    // AUD-P1-19: ensure dissolve/pedestal fade CPD stays at 0.0 on living/revived figures before bench override.
+    if (bRevivedFromDeath) S08HeroesV2::SetDissolve(ArtBody, ArtBase, 0.0f, FighterDissolveStyle(V2Spec));
     const S08HeroesV2::FClipChoice Choice = S08HeroesV2::NextClip(HeroClip, S08HeroesV2::EEvent::Spawn);
     if (Choice.bRestart) PlayHeroClip(Choice.Clip, S08HeroesV2::EEvent::Spawn, -1);
     ApplyBenchDissolve();
@@ -862,10 +897,36 @@ bool AS08FighterActor::ApplyHeroV2(const S08HeroesV2::FHeroSpec& Spec, const FVe
   const FString PedestalPathV2 = PedestalPath(Spec);
   const FString BodyMiPath = BodyMaterialPath(Spec, Look);
   const FString BaseMiPath = PedestalMaterialPath(Spec, Look);
-  USkeletalMesh* Mesh = LoadObject<USkeletalMesh>(nullptr, *MeshPathV2);
-  UStaticMesh* Pedestal = LoadObject<UStaticMesh>(nullptr, *PedestalPathV2);
-  UMaterialInterface* BodyMi = LoadObject<UMaterialInterface>(nullptr, *BodyMiPath);
-  UMaterialInterface* BaseMi = LoadObject<UMaterialInterface>(nullptr, *BaseMiPath);
+  // AUD-P1-24: cache resolved v2 mesh/pedestal/MIs per (Spec, Look) key to avoid 4x LoadObject per snapshot.
+  const FString AssetKey = MeshPathV2 + TEXT("|") + PedestalPathV2 + TEXT("|") + BodyMiPath + TEXT("|") + BaseMiPath;
+  USkeletalMesh* Mesh = nullptr;
+  UStaticMesh* Pedestal = nullptr;
+  UMaterialInterface* BodyMi = nullptr;
+  UMaterialInterface* BaseMi = nullptr;
+  if (AssetKey == CachedV2AssetKey && CachedV2Mesh && CachedV2Pedestal && CachedV2BodyMi && CachedV2BaseMi) {
+    Mesh = CachedV2Mesh;
+    Pedestal = CachedV2Pedestal;
+    BodyMi = CachedV2BodyMi;
+    BaseMi = CachedV2BaseMi;
+  } else {
+    Mesh = LoadObject<USkeletalMesh>(nullptr, *MeshPathV2);
+    Pedestal = LoadObject<UStaticMesh>(nullptr, *PedestalPathV2);
+    BodyMi = LoadObject<UMaterialInterface>(nullptr, *BodyMiPath);
+    BaseMi = LoadObject<UMaterialInterface>(nullptr, *BaseMiPath);
+    if (Mesh && Mesh->GetSkeleton() && Pedestal && BodyMi && BaseMi) {
+      CachedV2AssetKey = AssetKey;
+      CachedV2Mesh = Mesh;
+      CachedV2Pedestal = Pedestal;
+      CachedV2BodyMi = BodyMi;
+      CachedV2BaseMi = BaseMi;
+    } else {
+      CachedV2AssetKey.Reset();
+      CachedV2Mesh = nullptr;
+      CachedV2Pedestal = nullptr;
+      CachedV2BodyMi = nullptr;
+      CachedV2BaseMi = nullptr;
+    }
+  }
   FString Missing;
   if (!Mesh || !Mesh->GetSkeleton()) Missing = MeshPathV2;
   else if (!Pedestal) Missing = PedestalPathV2;

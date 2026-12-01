@@ -243,13 +243,13 @@ export const DashboardPage = () => {
             }
           >
             <Space direction="vertical" style={{ width: '100%' }} size="middle">
-              <Button type="primary" icon={<UserOutlined />} block href="/heroes/create">
+              <Button type="primary" icon={<UserOutlined />} block onClick={() => navigate('/heroes/create')}>
                 Create New Hero
               </Button>
-              <Button icon={<IdcardOutlined />} block href="/cards/create">
+              <Button icon={<IdcardOutlined />} block onClick={() => navigate('/cards/create')}>
                 Create New Card
               </Button>
-              <Button icon={<AppstoreOutlined />} block href="/boards/create">
+              <Button icon={<AppstoreOutlined />} block onClick={() => navigate('/boards/create')}>
                 Create New Board
               </Button>
               <Button danger block onClick={() => logout()}>

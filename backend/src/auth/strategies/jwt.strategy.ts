@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy, StrategyOptionsWithRequest } from 'passport-jwt';
 import { ConfigService } from '@nestjs/config';
@@ -25,16 +25,25 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     // Получаем токен из заголовка
     const token = ExtractJwt.fromAuthHeaderAsBearerToken()(req);
 
-    // Проверяем blacklist
+    // Проверяем blacklist (по сырому токену и по jti)
     if (token && (await this.redis.isBlacklisted(token))) {
       throw new UnauthorizedException('Token revoked');
     }
+    if (payload?.jti && (await this.redis.isBlacklisted(`jti:${payload.jti}`))) {
+      throw new UnauthorizedException('Token revoked');
+    }
 
-    const cacheKey = `user:${payload.sub}`;
+    // Проверяем мгновенную блокировку пользователя в Redis (banUser / deleteAccount)
+    if (typeof this.redis.getUserBannedAt === 'function') {
+      const bannedAt = await this.redis.getUserBannedAt(payload.sub);
+      if (bannedAt !== null) {
+        throw new ForbiddenException('Аккаунт заблокирован');
+      }
+    }
 
-    // 1. Проверяем кеш
-    const cached = await this.redis.getUserFromCache(cacheKey);
-    if (cached) {
+    // 1. Проверяем кеш (передаём сырой sub — getUserFromCache сам добавляет префикс user:)
+    const cached = await this.redis.getUserFromCache(payload.sub);
+    if (cached && !cached.deletedAt) {
       return cached;
     }
 
@@ -49,6 +58,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
         role: true,
         createdAt: true,
         emailVerified: true,
+        deletedAt: true,
       },
     });
 
@@ -56,9 +66,15 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
       throw new UnauthorizedException('Пользователь не найден');
     }
 
-    // 3. Сохраняем в кеш на 5 минут
-    await this.redis.cacheUser(payload.sub, user, 300);
+    if (user.deletedAt) {
+      throw new ForbiddenException('Аккаунт заблокирован');
+    }
 
-    return user;
+    const { deletedAt: _deletedAt, ...safeUser } = user;
+
+    // 3. Сохраняем в кеш на 5 минут
+    await this.redis.cacheUser(payload.sub, safeUser, 300);
+
+    return safeUser;
   }
 }

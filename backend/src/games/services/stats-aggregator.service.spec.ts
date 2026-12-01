@@ -61,45 +61,55 @@ describe('StatsAggregatorService', () => {
   });
 
   describe('updateEloRatings', () => {
-    it('should update ELO ratings for winner and loser', async () => {
+    it('should sync existing ELO ratings to leaderboard without duplicating DB writes', async () => {
       const winnerStats = {
         userId: 'winner1',
-        currentElo: 1200,
-        peakElo: 1200,
-        gamesWon: 5,
-        gamesPlayed: 10,
+        currentElo: 1216,
+        peakElo: 1216,
+        gamesWon: 6,
+        gamesPlayed: 11,
       };
 
       const loserStats = {
         userId: 'loser1',
-        currentElo: 1200,
+        currentElo: 1184,
         peakElo: 1200,
-        gamesLost: 5,
-        gamesPlayed: 10,
+        gamesWon: 5,
+        gamesLost: 6,
+        gamesPlayed: 11,
       };
 
       mockPrisma.userStats.findUnique
         .mockResolvedValueOnce(winnerStats)
         .mockResolvedValueOnce(loserStats);
 
-      mockPrisma.$transaction.mockResolvedValue([{}, {}]);
       mockLeaderboard.updatePlayerStats.mockResolvedValue(undefined);
 
       await service.updateEloRatings('game1', 'winner1', 'loser1');
 
-      expect(mockPrisma.$transaction).toHaveBeenCalled();
+      expect(mockPrisma.$transaction).not.toHaveBeenCalled();
       expect(mockLeaderboard.updatePlayerStats).toHaveBeenCalledTimes(2);
+      expect(mockLeaderboard.updatePlayerStats).toHaveBeenCalledWith({
+        userId: 'winner1',
+        currentElo: 1216,
+        gamesWon: 6,
+        gamesPlayed: 11,
+      });
+      expect(mockLeaderboard.updatePlayerStats).toHaveBeenCalledWith({
+        userId: 'loser1',
+        currentElo: 1184,
+        gamesWon: 5,
+        gamesPlayed: 11,
+      });
     });
 
-    it('should create stats if they do not exist', async () => {
+    it('should safely skip leaderboard sync if stats do not exist yet', async () => {
       mockPrisma.userStats.findUnique.mockResolvedValueOnce(null).mockResolvedValueOnce(null);
-
-      mockPrisma.$transaction.mockResolvedValue([{}, {}]);
-      mockLeaderboard.updatePlayerStats.mockResolvedValue(undefined);
 
       await service.updateEloRatings('game1', 'winner1', 'loser1');
 
-      expect(mockPrisma.$transaction).toHaveBeenCalled();
+      expect(mockPrisma.$transaction).not.toHaveBeenCalled();
+      expect(mockLeaderboard.updatePlayerStats).not.toHaveBeenCalled();
     });
   });
 

@@ -8,6 +8,7 @@
 #include "UmCardMedia.h"
 #include "UmGameHud.h"
 #include "UmHeroColors.generated.h"
+#include "UmHudScale.h"
 #include "UmHudTheme.h"
 #include "UmWorldLayer.h"
 #include "UmPortrait.h"
@@ -472,7 +473,7 @@ void UUmHudPlayerPanel::ApplyTableArt() {
     Rim = WidgetTree->ConstructWidget<UImage>(UImage::StaticClass(), FName(TEXT("PortraitRimTable")));
     Canvas->AddChild(Rim);
   }
-  Rim->SetBrush(FSlateRoundedBoxBrush(FLinearColor::Transparent, 0.5f * G.RingSu, FLinearColor::FromSRGBColor(FColor(212, 170, 92)), 3.0f));
+  Rim->SetBrush(FSlateRoundedBoxBrush(FLinearColor::Transparent, 0.5f * G.RingSu, UUmHudTheme::Get().Color(TEXT("team.p1")), 3.0f));
   Rim->SetVisibility(ESlateVisibility::HitTestInvisible);
   UmPanelPlace(Rim, G.RingPos, false, FVector2D(G.RingSu, G.RingSu));
   if (UCanvasPanelSlot* RimSlot = Cast<UCanvasPanelSlot>(Rim->Slot)) RimSlot->SetZOrder(50);
@@ -547,7 +548,9 @@ void UUmHudPlayerPanel::CollectPortraitLines(TArray<FString>& Out) const {
 
 UWidget* UUmHudPlayerPanel::MakeFallenHeart() {
   US08AnimatedIconWidget* Icon = CreateWidget<US08AnimatedIconWidget>(this, US08AnimatedIconWidget::StaticClass());
-  if (!Icon || !Icon->SetIcon(FName(FS08TurnHudLook::FallenHeartIcon), UmHudPanel::HeartSu, 24)) return nullptr;
+  const float ScalePx = Model.PxPerSu > 0.0f ? Model.PxPerSu : UmHudScale::Current().PxPerSu();
+  const int32 HeartPx = S08IconMotion::ExportSizePx(UmHudPanel::HeartSu, ScalePx);
+  if (!Icon || !Icon->SetIcon(FName(FS08TurnHudLook::FallenHeartIcon), UmHudPanel::HeartSu, HeartPx)) return nullptr;
   Icon->SetDisplaySizeSu(UmHudPanel::HeartSu);
   Icon->ShowAtRest();
   return Icon;

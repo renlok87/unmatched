@@ -8,7 +8,7 @@
  * Решение: Кешируем доступные позиции для каждого бойца
  */
 
-import { Injectable, Logger, Optional } from '@nestjs/common';
+import { Injectable, Logger, OnModuleDestroy, Optional } from '@nestjs/common';
 import { Position } from '../models';
 import { MetricsService } from '../../metrics/metrics.service';
 
@@ -33,34 +33,46 @@ interface PathCacheKey {
 }
 
 @Injectable()
-export class PathfindingCacheService {
+export class PathfindingCacheService implements OnModuleDestroy {
   private readonly logger = new Logger(PathfindingCacheService.name);
   private readonly cache = new Map<string, PathCacheEntry>();
   private readonly TTL = 5000; // 5 секунд - состояние быстро меняется
+  private readonly MAX_SIZE = 2000;
+  private statsTimer: NodeJS.Timeout | null = null;
 
   // Статистика для метрик
   private hits = 0;
   private misses = 0;
 
   constructor(@Optional() private readonly metrics?: MetricsService) {
-    // Периодическая отправка статистики в Prometheus
+    // Периодическая отправка статистики в Prometheus и очистка просроченных записей
     if (metrics) {
-      setInterval(() => {
+      this.statsTimer = setInterval(() => {
+        this.cleanup();
         this.reportStats();
-      }, 60000); // Каждую минуту
+      }, 60000);
+      this.statsTimer.unref?.();
     }
+  }
+
+  onModuleDestroy(): void {
+    if (this.statsTimer) {
+      clearInterval(this.statsTimer);
+      this.statsTimer = null;
+    }
+    this.cache.clear();
   }
 
   /**
    * Получить кешированные позиции
-   *
-   * @param fighterId ID бойца
-   * @param from Начальная позиция
-   * @param maxDistance Максимальное расстояние
-   * @returns Кешированные позиции или null
    */
-  get(fighterId: string, from: Position, maxDistance: number): readonly Position[] | null {
-    const key = this.cacheKey(fighterId, from, maxDistance);
+  get(
+    fighterId: string,
+    from: Position,
+    maxDistance: number,
+    scopeKey: string = 'default',
+  ): readonly Position[] | null {
+    const key = this.cacheKey(fighterId, from, maxDistance, scopeKey);
     const entry = this.cache.get(key);
 
     if (!entry) {
@@ -85,19 +97,24 @@ export class PathfindingCacheService {
 
   /**
    * Сохранить позиции в кеш
-   *
-   * @param fighterId ID бойца
-   * @param from Начальная позиция
-   * @param maxDistance Максимальное расстояние
-   * @param validPositions Доступные позиции
    */
   set(
     fighterId: string,
     from: Position,
     maxDistance: number,
     validPositions: readonly Position[],
+    scopeKey: string = 'default',
   ): void {
-    const key = this.cacheKey(fighterId, from, maxDistance);
+    const key = this.cacheKey(fighterId, from, maxDistance, scopeKey);
+
+    if (this.cache.size >= this.MAX_SIZE) {
+      this.cleanup();
+      while (this.cache.size >= this.MAX_SIZE) {
+        const oldest = this.cache.keys().next().value;
+        if (oldest === undefined) break;
+        this.cache.delete(oldest);
+      }
+    }
 
     this.cache.set(key, {
       from,
@@ -111,13 +128,14 @@ export class PathfindingCacheService {
 
   /**
    * Инвалидировать весь кеш для бойца
-   *
-   * @param fighterId ID бойца
    */
-  invalidate(fighterId: string): void {
+  invalidate(fighterId: string, scopeKey?: string): void {
     let count = 0;
     for (const key of this.cache.keys()) {
-      if (key.startsWith(`${fighterId}:`)) {
+      const matches = scopeKey
+        ? key.startsWith(`${scopeKey}:${fighterId}:`)
+        : key.includes(`:${fighterId}:`) || key.startsWith(`${fighterId}:`);
+      if (matches) {
         this.cache.delete(key);
         count++;
       }
@@ -186,9 +204,14 @@ export class PathfindingCacheService {
   }
 
   /**
-   * Создать ключ кеша
+   * Создать ключ кеша (включает scopeKey: gameId/boardHash для изоляции матчей)
    */
-  private cacheKey(fighterId: string, from: Position, maxDistance: number): string {
-    return `${fighterId}:${from.x}:${from.y}:${maxDistance}`;
+  private cacheKey(
+    fighterId: string,
+    from: Position,
+    maxDistance: number,
+    scopeKey: string = 'default',
+  ): string {
+    return `${scopeKey}:${fighterId}:${from.x}:${from.y}:${maxDistance}`;
   }
 }

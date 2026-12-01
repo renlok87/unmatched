@@ -133,7 +133,13 @@ class LobbyStore {
     },
     updateMany: async ({ where, data }: any) => {
       const row = this.games.get(where.id);
-      if (!row || (where.status && row.status !== where.status)) return { count: 0 };
+      if (!row) return { count: 0 };
+      if (where.status) {
+        if (typeof where.status === 'string' && row.status !== where.status) return { count: 0 };
+        if (Array.isArray(where.status?.in) && !where.status.in.includes(row.status)) return { count: 0 };
+      }
+      if (where.mode?.not && row.mode === where.mode.not) return { count: 0 };
+      if ('opponentId' in where && row.opponentId !== where.opponentId) return { count: 0 };
       Object.assign(row, data);
       return { count: 1 };
     },
@@ -314,7 +320,7 @@ describe('DE-027 spike: "Play again" with the same line-up (Q-203)', () => {
     expect(started.id).not.toBe(oldId);
     expect(started.status).toBe(GameStatus.IN_PROGRESS);
     expect(lineUpOf(started)).toEqual(before);
-    expect(init.initializeGameState).toHaveBeenCalledWith(created.id);
+    expect(init.initializeGameState).toHaveBeenCalledWith(created.id, expect.any(Object));
 
     // The finished game is untouched: result and status stay as saved.
     const old = await service.getGame(oldId);

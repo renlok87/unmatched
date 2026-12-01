@@ -258,4 +258,31 @@ bool FUmCardMediaAssetsTest::RunTest(const FString&) {
   return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmCardMediaStrictLangAndIndexTest,
+    "Unmatched.S08.CardMedia.StrictLangAndIndex bAllowFallback=false and O(1) indexed portrait normalization",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FUmCardMediaStrictLangAndIndexTest::RunTest(const FString&) {
+  UmCardMedia::ResetForTest();
+  // EN-only card: bAllowFallback=false returns nullptr for "ru", while default bAllowFallback=true falls back to "en".
+  TestNull(TEXT("Ali Shuffle has no RU scan when bAllowFallback=false"),
+           UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("ali-shuffle"), TEXT("ru"), false));
+  const FUmCardMediaEntry* FallbackEntry = UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("ali-shuffle"), TEXT("ru"), true);
+  if (TestNotNull(TEXT("Ali Shuffle falls back to EN when bAllowFallback=true"), FallbackEntry)) {
+    TestEqual(TEXT("fallback lang is en"), FallbackEntry->Lang, FString(TEXT("en")));
+  }
+  const FUmCardMediaEntry* StrictRu = UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("jab"), TEXT("ru"), false);
+  if (TestNotNull(TEXT("Jab has an exact RU scan"), StrictRu)) {
+    TestEqual(TEXT("strict lang is ru"), StrictRu->Lang, FString(TEXT("ru")));
+  }
+  // Singular/plural sidekick portrait normalization via O(1) portrait index.
+  TestNotNull(TEXT("shakespeare:actors resolves to portrait:shakespeare:actor"),
+              UmCardMedia::FindPortrait(TEXT("shakespeare"), TEXT("actors")));
+  TestNotNull(TEXT("shakespeare:actor resolves directly"),
+              UmCardMedia::FindPortrait(TEXT("shakespeare"), TEXT("actor")));
+  TestNotNull(TEXT("robin-hood:outlaw resolves to portrait:robin-hood:outlaws"),
+              UmCardMedia::FindPortrait(TEXT("robin-hood"), TEXT("outlaw")));
+  TestNull(TEXT("unknown sidekick stays null"), UmCardMedia::FindPortrait(TEXT("medusa"), TEXT("nonexistent")));
+  return true;
+}
+
 #endif  // WITH_AUTOMATION_TESTS

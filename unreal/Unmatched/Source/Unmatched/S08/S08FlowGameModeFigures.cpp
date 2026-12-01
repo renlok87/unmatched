@@ -16,8 +16,14 @@
 #include "Misc/Parse.h"
 
 void AS08FlowGameMode::FiguresAttachBoard() {
-  // F4: the FACING lines carry the CUE clock (t=), comparable with the 'CUE combat ... stage=lunge t=' lines.
-  if (BoardActor) BoardActor->SetGameClock([this]() { return NowMs(); });
+  // F4 / AUD-P0-18: weak-guard GameMode capture so BoardActor never UAFs after EndPlay.
+  if (BoardActor) {
+    TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
+    BoardActor->SetGameClock([WeakSelf]() -> int64 {
+      const AS08FlowGameMode* Self = WeakSelf.Get();
+      return Self ? Self->NowMs() : 0;
+    });
+  }
 }
 
 void AS08FlowGameMode::FiguresOnCombatEvent(const FS09CombatStageEvent& Event) {

@@ -1,6 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import {
+  IMAGE_EXTENSIONS,
+  ensureScrapedHeroesDir,
+  parseHeroCards,
+} from './lib/card-assets-parser.mjs';
 
 const ROOT = process.cwd();
 const API_DIR = path.join(ROOT, 'scraped-data', 'api', 'heroes');
@@ -27,65 +32,28 @@ const TARGET_HEROES = [
   'ms-marvel',
 ];
 
-const IMAGE_EXTENSIONS = ['.webp', '.png', '.jpg', '.jpeg'];
-
-function resolveValue(data, index) {
-  if (index === null || index === undefined) return null;
-  if (typeof index === 'number') return data[index] ?? null;
-  return index;
-}
-
-function slugify(value) {
-  return String(value)
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/['’]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
-
-function parseHeroCards(heroSlug) {
-  const filePath = path.join(API_DIR, `${heroSlug}.json`);
-  const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-  const data = parsed?.nodes?.[2]?.data;
-  if (!Array.isArray(data)) throw new Error(`Unexpected scrape format for ${heroSlug}`);
-
-  const cards = new Map();
-  for (const item of data) {
-    if (!item || typeof item !== 'object') continue;
-    if (item.hero !== 1 && item.hero !== 2) continue;
-
-    const cardSchema = resolveValue(data, item.card);
-    if (!cardSchema || typeof cardSchema !== 'object') continue;
-
-    const title = resolveValue(data, cardSchema.title);
-    if (!title || typeof title !== 'string') continue;
-
-    const cardSlug = slugify(title);
-    if (!cardSlug || cards.has(cardSlug)) continue;
-
-    cards.set(cardSlug, { id: cardSlug, title });
-  }
-
-  return [...cards.values()];
-}
-
 function hasCardAsset(heroSlug, cardSlug, localized) {
   const dir = localized
     ? path.join(PUBLIC_DECK_DIR, heroSlug, 'ru')
     : path.join(PUBLIC_DECK_DIR, heroSlug);
   const suffix = localized ? '-ru' : '';
 
-  return IMAGE_EXTENSIONS.some(ext => fs.existsSync(path.join(dir, `${cardSlug}${suffix}${ext}`)));
+  return IMAGE_EXTENSIONS.some((ext) => fs.existsSync(path.join(dir, `${cardSlug}${suffix}${ext}`)));
 }
 
 function main() {
+  try {
+    ensureScrapedHeroesDir(API_DIR, ROOT);
+  } catch (err) {
+    console.error(`ERROR: ${err instanceof Error ? err.message : String(err)}`);
+    process.exit(2);
+  }
+
   const failures = [];
   const summary = {};
 
   for (const heroSlug of TARGET_HEROES) {
-    const cards = parseHeroCards(heroSlug);
+    const { cards } = parseHeroCards(heroSlug, API_DIR, ROOT);
     let en = 0;
     let ru = 0;
 

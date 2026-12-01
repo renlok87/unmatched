@@ -1155,6 +1155,7 @@ const FMsRuleRow MsRuleTable[] = {
     {TEXT("DUPLICATE_FIGHTER"), TEXT("why.client.desync"), TEXT("why.client.desync"), false, false},
     {TEXT("PENDING_WRONG_FIGHTER"), TEXT("why.client.desync"), TEXT("why.client.desync"), false, false},
     {TEXT("PLACE_OUTSIDE_ZONE"), TEXT("why.place.zone"), TEXT("why.place.zone"), true, true},
+    {TEXT("PLACE_NOT_ADJACENT"), TEXT("why.place.not_adjacent"), TEXT("why.place.not_adjacent"), true, true},
     {TEXT("BOOST_NO_VALUE"), TEXT("why.boost.no.value"), TEXT("why.boost.no.value"), true, true},
 };
 

@@ -76,6 +76,7 @@ TSharedRef<SWidget> MarkChip(const FString& Text, const FLinearColor& Back, cons
 
 void AS08FlowGameMode::BuildDeckPanelWidgets(const TSharedRef<SConstraintCanvas>& Canvas) {
   // over the side counters (added after them), under the result screen (added before it)
+  TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
   Canvas->AddSlot()
       .Anchors(FAnchors(1.0f, 0.0f))
       .Alignment(FVector2D(1.0f, 0.0f))
@@ -88,8 +89,9 @@ void AS08FlowGameMode::BuildDeckPanelWidgets(const TSharedRef<SConstraintCanvas>
            .Visibility(EVisibility::Collapsed)
            [SNew(SBox)
                 // at least as wide as the side counters it covers (they share the right edge): nothing peeks out
-                .WidthOverride(TAttribute<FOptionalSize>::CreateLambda([this]() -> FOptionalSize {
-                  const TSharedPtr<SWidget> Side = ArtHud.SidePanel.Pin();
+                .WidthOverride(TAttribute<FOptionalSize>::CreateLambda([WeakSelf]() -> FOptionalSize {
+                  const AS08FlowGameMode* Self = WeakSelf.Get();
+                  const TSharedPtr<SWidget> Side = Self ? Self->ArtHud.SidePanel.Pin() : nullptr;
                   const float SideW = Side.IsValid() ? Side->GetDesiredSize().X - 28.0f : 0.0f;
                   return FMath::Max(GDeckPanelWidthSu, SideW);
                 }))

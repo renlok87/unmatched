@@ -1,11 +1,20 @@
 import { Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { randomUUID } from 'crypto';
 import Redis from 'ioredis';
 
-interface Lock {
+export interface Lock {
   key: string;
-  timeout: NodeJS.Timeout;
+  token: string;
 }
+
+const RELEASE_LOCK_LUA = `
+if redis.call("get", KEYS[1]) == ARGV[1] then
+  return redis.call("del", KEYS[1])
+else
+  return 0
+end
+`;
 
 @Injectable()
 export class RedisService implements OnModuleInit, OnModuleDestroy {
@@ -14,6 +23,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   private publisher: Redis | null = null;
   private subscriber: Redis | null = null;
   private connected = false;
+  private readonly channelListeners = new Map<string, Set<(message: string) => void>>();
 
   constructor(private configService: ConfigService) {}
 
@@ -30,14 +40,16 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       this.configService.get<string>('REDIS_PASSWORD') ||
       this.configService.get<string>('redis.password');
 
+    const isTest = process.env.NODE_ENV === 'test';
     const redisOptions = {
       host,
       port,
       password: password || undefined,
-      connectTimeout: 1000,
+      connectTimeout: 2000,
       maxRetriesPerRequest: null as any,
-      retryStrategy: (): number | null => {
-        return null;
+      retryStrategy: (times: number): number | null => {
+        if (isTest) return null;
+        return Math.min(times * 200, 5000);
       },
       lazyConnect: true,
     };
@@ -47,6 +59,15 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       this.publisher = new Redis(redisOptions);
       this.subscriber = new Redis(redisOptions);
 
+      this.client.on('ready', () => {
+        this.connected = true;
+      });
+      this.client.on('close', () => {
+        this.connected = false;
+      });
+      this.client.on('end', () => {
+        this.connected = false;
+      });
       this.client.on('error', (err) => {
         this.logger.warn(`Redis client error: ${err.message}`);
       });
@@ -56,26 +77,47 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       this.subscriber.on('error', (err) => {
         this.logger.warn(`Redis subscriber error: ${err.message}`);
       });
+      // Single dispatcher listener prevents duplicate callbacks and listener leaks across subscribes.
+      this.subscriber.on('message', (channel: string, message: string) => {
+        const listeners = this.channelListeners.get(channel);
+        if (!listeners || listeners.size === 0) return;
+        for (const cb of listeners) {
+          try {
+            cb(message);
+          } catch (err) {
+            this.logger.warn(`Redis subscriber callback failed for ${channel}: ${(err as Error)?.message}`);
+          }
+        }
+      });
 
-      await Promise.race([
-        Promise.all([
-          this.client.connect().then(() => {
-            this.logger.log('Redis client connected');
-            this.connected = true;
+      let connectTimer: NodeJS.Timeout | undefined;
+      try {
+        await Promise.race([
+          Promise.all([
+            this.client.connect().then(() => {
+              this.logger.log('Redis client connected');
+              this.connected = true;
+            }),
+            this.publisher.connect().then(() => {
+              this.logger.log('Redis publisher connected');
+            }),
+            this.subscriber.connect().then(() => {
+              this.logger.log('Redis subscriber connected');
+            }),
+          ]),
+          new Promise<void>((_, reject) => {
+            connectTimer = setTimeout(() => reject(new Error('Redis connection timeout')), 2000);
+            connectTimer.unref?.();
           }),
-          this.publisher.connect().then(() => {
-            this.logger.log('Redis publisher connected');
-          }),
-          this.subscriber.connect().then(() => {
-            this.logger.log('Redis subscriber connected');
-          }),
-        ]),
-        new Promise<void>((_, reject) => 
-          setTimeout(() => reject(new Error('Redis connection timeout')), 2000)
-        ),
-      ]);
+        ]);
+      } finally {
+        if (connectTimer) clearTimeout(connectTimer);
+      }
     } catch (error) {
       this.logger.warn('Redis connection failed or timed out. Starting without Redis.');
+      this.client?.disconnect();
+      this.publisher?.disconnect();
+      this.subscriber?.disconnect();
       this.client = null;
       this.publisher = null;
       this.subscriber = null;
@@ -84,10 +126,50 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   }
 
   async onModuleDestroy() {
-    if (this.client) await this.client.quit();
-    if (this.publisher) await this.publisher.quit();
-    if (this.subscriber) await this.subscriber.quit();
+    this.channelListeners.clear();
+    const closeQuietly = async (conn: Redis | null) => {
+      if (!conn) return;
+      try {
+        await conn.quit();
+      } catch {
+        conn.disconnect();
+      }
+    };
+    await Promise.all([
+      closeQuietly(this.client),
+      closeQuietly(this.publisher),
+      closeQuietly(this.subscriber),
+    ]);
+    this.connected = false;
     this.logger.log('Redis connections closed');
+  }
+
+  isConnected(): boolean {
+    return this.client !== null && this.connected;
+  }
+
+  getClient(): Redis | null {
+    return this.client;
+  }
+
+  async setNxPx(key: string, value: string, ttlMs: number): Promise<boolean> {
+    if (!this.client) return false;
+    const res = await this.client.set(key, value, 'PX', ttlMs, 'NX');
+    return res === 'OK';
+  }
+
+  async evalScript(
+    script: string,
+    numKeys: number,
+    ...args: (string | number)[]
+  ): Promise<unknown> {
+    if (!this.client) return null;
+    return this.client.eval(script, numKeys, ...args);
+  }
+
+  async pttl(key: string): Promise<number> {
+    if (!this.client) return -2;
+    return this.client.pttl(key);
   }
 
   private ensureConnected() {
@@ -149,33 +231,48 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
     factory: () => Promise<T>,
     ttl: number,
     lockTtl: number = 5000,
+    maxRetries: number = 20,
   ): Promise<T> {
-    const cached = await this.getJson<T>(key);
-    if (cached !== null) {
-      return cached;
+    if (!this.client || !this.connected) {
+      return factory();
     }
 
-    const lockKey = `lock:${key}`;
-    const lock = await this.acquireLock(lockKey, lockTtl);
-
-    if (lock) {
-      try {
-        const doubleCheck = await this.getJson<T>(key);
-        if (doubleCheck !== null) {
-          return doubleCheck;
-        }
-
-        const value = await factory();
-        await this.setJsonex(key, ttl, value);
-
-        return value;
-      } finally {
-        await this.releaseLock(lock);
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      const cached = await this.getJson<T>(key);
+      if (cached !== null) {
+        return cached;
       }
+
+      const lockKey = `lock:${key}`;
+      const lock = await this.acquireLock(lockKey, lockTtl);
+
+      if (lock) {
+        try {
+          const doubleCheck = await this.getJson<T>(key);
+          if (doubleCheck !== null) {
+            return doubleCheck;
+          }
+
+          const value = await factory();
+          await this.setJsonex(key, ttl, value);
+
+          return value;
+        } finally {
+          await this.releaseLock(lock);
+        }
+      }
+
+      if (!this.client || !this.connected) {
+        return factory();
+      }
+      await this.sleep(100);
     }
 
-    await this.sleep(100);
-    return this.getOrSet(key, factory, ttl, lockTtl);
+    const cachedAfterWait = await this.getJson<T>(key);
+    if (cachedAfterWait !== null) {
+      return cachedAfterWait;
+    }
+    return factory();
   }
 
   private sleep(ms: number): Promise<void> {
@@ -190,42 +287,51 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
 
   async subscribe(channel: string, callback: (message: string) => void): Promise<void> {
     if (!this.subscriber) return;
-    await this.subscriber.subscribe(channel);
-    this.subscriber.on('message', (ch, message) => {
-      if (ch === channel) {
-        callback(message);
-      }
-    });
+    let listeners = this.channelListeners.get(channel);
+    const needSubscribe = !listeners || listeners.size === 0;
+    if (!listeners) {
+      listeners = new Set();
+      this.channelListeners.set(channel, listeners);
+    }
+    listeners.add(callback);
+    if (needSubscribe) {
+      await this.subscriber.subscribe(channel);
+    }
   }
 
-  async unsubscribe(channel: string): Promise<void> {
+  async unsubscribe(channel: string, callback?: (message: string) => void): Promise<void> {
+    const listeners = this.channelListeners.get(channel);
+    if (listeners) {
+      if (callback) {
+        listeners.delete(callback);
+      } else {
+        listeners.clear();
+      }
+      if (listeners.size === 0) {
+        this.channelListeners.delete(channel);
+      }
+    }
     if (!this.subscriber) return;
-    await this.subscriber.unsubscribe(channel);
+    if (!this.channelListeners.has(channel)) {
+      await this.subscriber.unsubscribe(channel);
+    }
   }
 
   async acquireLock(lockKey: string, ttl: number = 10000): Promise<Lock | null> {
     if (!this.client) return null;
-    const lockValue = `${Date.now()}-${Math.random()}`;
-    const acquired = await this.client.set(lockKey, lockValue, 'PX', ttl, 'NX');
+    const token = `${Date.now()}-${randomUUID()}`;
+    const acquired = await this.client.set(lockKey, token, 'PX', ttl, 'NX');
 
     if (acquired === 'OK') {
-      const timeout = setTimeout(async () => {
-        await this.releaseLock({ key: lockKey, timeout: null as any });
-      }, ttl);
-
-      return { key: lockKey, timeout };
+      return { key: lockKey, token };
     }
 
     return null;
   }
 
   async releaseLock(lock: Lock): Promise<void> {
-    if (lock.timeout) {
-      clearTimeout(lock.timeout);
-    }
-    if (this.client) {
-      await this.client.del(lock.key);
-    }
+    if (!this.client || !lock?.key || !lock?.token) return;
+    await this.client.eval(RELEASE_LOCK_LUA, 1, lock.key, lock.token);
   }
 
   async withLock<T>(lockKey: string, fn: () => Promise<T>, ttl: number = 10000): Promise<T> {
@@ -372,8 +478,25 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
     await this.del(`user:${userId}`);
   }
 
+  async setUserBanned(userId: string, bannedAtMs: number = Date.now()): Promise<void> {
+    await this.set(`user:banned:${userId}`, String(bannedAtMs));
+  }
+
+  async clearUserBanned(userId: string): Promise<void> {
+    await this.del(`user:banned:${userId}`);
+  }
+
+  async getUserBannedAt(userId: string): Promise<number | null> {
+    const raw = await this.get(`user:banned:${userId}`);
+    if (!raw) return null;
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+
   async ping(): Promise<string> {
-    if (!this.client) return 'PONG';
+    if (!this.client || !this.connected) {
+      throw new Error('Redis is not connected');
+    }
     return this.client.ping();
   }
 

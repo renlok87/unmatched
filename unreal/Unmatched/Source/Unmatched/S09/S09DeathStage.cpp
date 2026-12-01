@@ -84,6 +84,13 @@ void FS09DeathStage::Tick(int64 NowMs, TArray<FString>& OutLines) {
   }
 }
 
+bool FS09DeathStage::OnRevive(const FString& FighterId) {
+  if (FighterId.IsEmpty()) return false;
+  const int32 Removed = Entries.RemoveAll(
+      [&FighterId](const FEntry& E) { return E.In.FighterId == FighterId; });
+  return Removed > 0;
+}
+
 int64 FS09DeathStage::LatestHeroGoneMs() const {
   int64 Latest = -1;
   for (const FEntry& E : Entries) {

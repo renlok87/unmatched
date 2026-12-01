@@ -55,7 +55,8 @@ UNMATCHED_API const TArray<FUmCardMediaEntry>& Registry();
 /** Automation tests: drop the cached registry (the next Registry() reads the file again). */
 UNMATCHED_API void ResetForTest();
 
-UNMATCHED_API const FUmCardMediaEntry* FindCard(const FString& HeroSlug, const FString& CardSlug, const FString& Lang);
+UNMATCHED_API const FUmCardMediaEntry* FindCard(const FString& HeroSlug, const FString& CardSlug, const FString& Lang,
+                                                bool bAllowFallback = true);
 UNMATCHED_API const FUmCardMediaEntry* FindBack(const FString& HeroSlug);
 UNMATCHED_API const FUmCardMediaEntry* FindPortrait(const FString& HeroSlug, const FString& SidekickSlug = FString());
 /** 'ru' unless the current culture is English (the RU build is the default, ВР-51 / HB-05). */

@@ -1,5 +1,6 @@
 #include "UmText.h"
 
+#include "Internationalization/Culture.h"
 #include "Internationalization/Internationalization.h"
 #include "Internationalization/StringTable.h"
 #include "Internationalization/StringTableCore.h"
@@ -49,6 +50,59 @@ int32& PseudoState() {
 
 void ClearCaches() {
   for (int32 I = 0; I < NumTables; ++I) Cache(static_cast<EUmTable>(I)).Reset();
+}
+
+struct FSupplementalRow {
+  EUmTable Table;
+  const TCHAR* Key;
+  const TCHAR* En;
+  const TCHAR* Ru;
+};
+
+// Keys not yet baked into binary .uasset StringTables (AUD-P0-27 / AUD-P1-34); mirrored in Content/Localization/Game/{en,ru}/Game.po.
+const FSupplementalRow GSupplemental[] = {
+    {EUmTable::Ms, TEXT("ms.begin.already"), TEXT("Maneuver already begun — Enter confirms"), TEXT("Манёвр уже начат — Enter подтверждает")},
+    {EUmTable::Why, TEXT("why.place.not_adjacent"), TEXT("Choose an adjacent space"), TEXT("Выберите соседнюю клетку")},
+    {EUmTable::Screens, TEXT("screens.sel.back.hero"), TEXT("‹ Hero"), TEXT("‹ Герой")},
+    {EUmTable::Screens, TEXT("screens.sel.board.click"), TEXT("Click to pick this board"), TEXT("Нажмите, чтобы выбрать это поле")},
+    {EUmTable::Screens, TEXT("screens.sel.board.host"), TEXT("The host picks the board"), TEXT("Поле выбирает хост")},
+    {EUmTable::Screens, TEXT("screens.sel.board.pick"), TEXT("Pick the match board"), TEXT("Выберите поле партии")},
+    {EUmTable::Screens, TEXT("screens.sel.board.title"), TEXT("CHOOSE THE BOARD"), TEXT("ВЫБОР ПОЛЯ")},
+    {EUmTable::Screens, TEXT("screens.sel.chip.choosing"), TEXT("CHOOSING…"), TEXT("ВЫБИРАЕТ…")},
+    {EUmTable::Screens, TEXT("screens.sel.chip.locked"), TEXT("LOCKED"), TEXT("ВЫБРАН")},
+    {EUmTable::Screens, TEXT("screens.sel.chip.ready"), TEXT("READY"), TEXT("ГОТОВ")},
+    {EUmTable::Screens, TEXT("screens.sel.deck"), TEXT("Deck · {n}"), TEXT("Колода · {n}")},
+    {EUmTable::Screens, TEXT("screens.sel.hero.title"), TEXT("CHOOSE YOUR HERO"), TEXT("ВЫБОР ГЕРОЯ")},
+    {EUmTable::Screens, TEXT("screens.sel.hint.ai"), TEXT("The AI picks at the start"), TEXT("ИИ выберет героя при старте")},
+    {EUmTable::Screens, TEXT("screens.sel.hint.opp"), TEXT("The opponent is choosing…"), TEXT("Соперник выбирает…")},
+    {EUmTable::Screens, TEXT("screens.sel.hint.pick"), TEXT("Pick a hero"), TEXT("Выберите героя")},
+    {EUmTable::Screens, TEXT("screens.sel.hint.wait"), TEXT("Waiting for an opponent…"), TEXT("Ждём соперника…")},
+    {EUmTable::Screens, TEXT("screens.sel.info.none"), TEXT("Hover a hero"), TEXT("Наведите на героя")},
+    {EUmTable::Screens, TEXT("screens.sel.random.board"), TEXT("Random"), TEXT("Случайное")},
+    {EUmTable::Screens, TEXT("screens.sel.random.hero"), TEXT("Random"), TEXT("Случайный")},
+    {EUmTable::Screens, TEXT("screens.sel.step1"), TEXT("step 1 of 2"), TEXT("шаг 1 из 2")},
+    {EUmTable::Screens, TEXT("screens.sel.step2"), TEXT("step 2 of 2"), TEXT("шаг 2 из 2")},
+    {EUmTable::Screens, TEXT("screens.board.baskerville"), TEXT("Baskerville Manor"), TEXT("Поместье Баскервилей")},
+    {EUmTable::Screens, TEXT("screens.board.sherwood"), TEXT("Sherwood Forest"), TEXT("Шервудский лес")},
+    {EUmTable::Screens, TEXT("screens.board.soho"), TEXT("Soho"), TEXT("Сохо")},
+    {EUmTable::Screens, TEXT("screens.lobby.mode.vs_ai"), TEXT("vs AI"), TEXT("Против ИИ")},
+    {EUmTable::Screens, TEXT("screens.lobby.mode.2v2"), TEXT("2v2"), TEXT("2 на 2")},
+    {EUmTable::Screens, TEXT("screens.lobby.mode.ffa"), TEXT("Free-for-all"), TEXT("Каждый за себя")},
+    {EUmTable::Hud, TEXT("hud.pending.discard_boost"), TEXT("Choose cards to discard. Attack bonus +{n}"), TEXT("Выберите карты для сброса. Бонус к атаке +{n}")},
+    {EUmTable::Hud, TEXT("hud.toast.option_rejected"), TEXT("Option rejected: {reason}"), TEXT("Вариант отклонён: {reason}")},
+    {EUmTable::Hud, TEXT("hud.toast.pick_rejected"), TEXT("Choice rejected: {reason}"), TEXT("Выбор отклонён: {reason}")},
+};
+
+const FSupplementalRow* FindSupplemental(EUmTable Table, const FString& Key) {
+  for (const FSupplementalRow& Row : GSupplemental) {
+    if (Row.Table == Table && Key.Equals(Row.Key, ESearchCase::CaseSensitive)) return &Row;
+  }
+  return nullptr;
+}
+
+bool HasInAssetTable(EUmTable Table, const FString& Key) {
+  const FStringTableConstPtr Found = FindTable(Table);
+  return Found.IsValid() && Found->FindEntry(Key).IsValid();
 }
 }  // namespace
 
@@ -145,30 +199,40 @@ bool Preload() {
 }
 
 bool Has(EUmTable Table, const FString& Key) {
-  const FStringTableConstPtr Found = FindTable(Table);
-  return Found.IsValid() && Found->FindEntry(Key).IsValid();
+  return HasInAssetTable(Table, Key) || FindSupplemental(Table, Key) != nullptr;
 }
 
 FText Get(EUmTable Table, const FString& Key) {
+  if (HasInAssetTable(Table, Key)) {
+    TMap<FString, FText>& Texts = Cache(Table);
+    if (const FText* Hit = Texts.Find(Key)) return *Hit;
+    FText Text = FText::FromStringTable(TableId(Table), Key);
+    if (IsPseudo()) Text = FText::AsCultureInvariant(Pseudo(Text.ToString()));  // a check flag: frozen at the start culture
+    Texts.Add(Key, Text);
+    return Text;
+  }
+  if (const FSupplementalRow* Row = FindSupplemental(Table, Key)) {
+    const bool bEn = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName() == TEXT("en");
+    const FString Raw(bEn ? Row->En : Row->Ru);
+    return FText::AsCultureInvariant(IsPseudo() ? Pseudo(Raw) : Raw);
+  }
   TMap<FString, FText>& Texts = Cache(Table);
   if (const FText* Hit = Texts.Find(Key)) return *Hit;
-  if (!Has(Table, Key)) {
-    UE_LOG(LogUmText, Warning, TEXT("UMTEXT missing key '%s' in %s"), *Key, *TableId(Table).ToString());
-    const FText Missing = FText::AsCultureInvariant(TEXT("?") + Key);  // visible defect, never silent English
-    Texts.Add(Key, Missing);
-    return Missing;
-  }
-  FText Text = FText::FromStringTable(TableId(Table), Key);
-  if (IsPseudo()) Text = FText::AsCultureInvariant(Pseudo(Text.ToString()));  // a check flag: frozen at the start culture
-  Texts.Add(Key, Text);
-  return Text;
+  UE_LOG(LogUmText, Warning, TEXT("UMTEXT missing key '%s' in %s"), *Key, *TableId(Table).ToString());
+  const FText Missing = FText::AsCultureInvariant(TEXT("?") + Key);  // visible defect, never silent English
+  Texts.Add(Key, Missing);
+  return Missing;
 }
 
 FText Format(EUmTable Table, const FString& Key, const FFormatNamedArguments& Args) {
   return FText::Format(FTextFormat(Get(Table, Key)), Args);
 }
 
-bool SetUiLanguage(const FString& Culture) { return FInternationalization::Get().SetCurrentCulture(Culture); }
+bool SetUiLanguage(const FString& Culture) {
+  const bool bOk = FInternationalization::Get().SetCurrentCulture(Culture);
+  ClearCaches();
+  return bOk;
+}
 
 TArray<FString> Keys(EUmTable Table) {
   TArray<FString> Out;

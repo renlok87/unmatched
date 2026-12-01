@@ -43,23 +43,28 @@ export class AuthResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(GqlAuthGuard)
   async logout(@Context() context: any, @CurrentUser() user: any) {
-    const accessToken = context.req?.headers?.authorization?.replace('Bearer ', '');
+    const authHeader: string | undefined = context?.req?.headers?.authorization;
+    const accessToken = authHeader?.replace(/^Bearer\s+/i, '').trim() || undefined;
     await this.authService.logout(user?.id, accessToken);
     return true;
   }
 
-@Mutation(() => AuthResponseDto)
+  @Mutation(() => AuthResponseDto)
   @Public()
   @Throttle({ default: { limit: 3, ttl: 60000 } }) // 3 запросов в минуту (строже)
   async refreshTokens(@Args('refreshToken', { type: () => String }) refreshToken: string) {
     return this.authService.refreshTokens(refreshToken);
   }
 
-@Mutation(() => Boolean)
+  @Mutation(() => Boolean)
   @Public()
   @Throttle({ default: { limit: 3, ttl: 60000 } }) // 3 запросов в минуту
-  async resetPassword(@Args('token', { type: () => String }) token: string, @Args('newPassword', { type: () => String }) newPassword: string) {
+  async resetPassword(
+    @Args('token', { type: () => String }) token: string,
+    @Args('newPassword', { type: () => String }) newPassword: string,
+  ) {
     await this.authService.resetPassword(token, newPassword);
     return true;
   }

@@ -4,20 +4,21 @@
  * под разными JWT-токенами (P1 = админ, P2 = тестовый юзер).
  */
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3000';
+import { GRAPHQL_URL, type GraphQLErrorItem } from '../../providers/graphqlConfig';
 
 export class GqlError extends Error {
-  constructor(message: string, public readonly errors: any[]) {
+  constructor(message: string, public readonly errors: GraphQLErrorItem[]) {
     super(message);
   }
 }
 
+// Keep default generic `any` until Wave 3B GraphQL codegen types GameTester.tsx (ROAD-04).
 export async function gqlRequest<T = any>(
   query: string,
   variables: Record<string, unknown>,
   token?: string,
 ): Promise<T> {
-  const res = await fetch(`${BACKEND_URL}/graphql`, {
+  const res = await fetch(GRAPHQL_URL, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -25,9 +26,9 @@ export async function gqlRequest<T = any>(
     },
     body: JSON.stringify({ query, variables }),
   });
-  const json = await res.json();
+  const json = (await res.json()) as { data?: T; errors?: GraphQLErrorItem[] };
   if (json.errors?.length) {
-    throw new GqlError(json.errors.map((e: any) => e.message).join('; '), json.errors);
+    throw new GqlError(json.errors.map((e) => e.message ?? 'GraphQL error').join('; '), json.errors);
   }
   return json.data as T;
 }

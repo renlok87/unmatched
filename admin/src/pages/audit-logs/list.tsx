@@ -1,41 +1,16 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { List } from '@refinedev/antd';
-import { Table, Card, Input, Select, DatePicker, Space, Tag, Drawer, Typography, Button } from 'antd';
+import { Alert, Table, Card, Input, Select, DatePicker, Space, Tag, Drawer, Typography, Button } from 'antd';
 import { SearchOutlined, EyeOutlined } from '@ant-design/icons';
 import type { RangePickerProps } from 'antd/es/date-picker';
 import dayjs from 'dayjs';
-import { client } from '../../providers/dataProvider';
-import { gql } from 'urql';
+import { dataProvider, type AuditLogItem } from '../../providers/dataProvider';
+import { formatErrorMessage } from '../../providers/graphqlConfig';
 
 const { RangePicker } = DatePicker;
 const { Text } = Typography;
 
-const GET_AUDIT_LOGS = gql`
-  query GetAuditLogs($page: Int!, $limit: Int!) {
-    auditLogs(page: $page, limit: $limit) {
-      items {
-        id
-        action
-        userId
-        ipAddress
-        success
-        timestamp
-        metadata
-      }
-      total
-    }
-  }
-`;
-
-interface AuditLog {
-  id: string;
-  userId: string | null;
-  action: string;
-  ipAddress: string | null;
-  success: boolean;
-  timestamp: string;
-  metadata: string | Record<string, any> | null;
-}
+type AuditLog = AuditLogItem;
 
 // Реальные значения action из бэкенда (auth.service.ts): login, logout, register, password_reset
 const actionColors: Record<string, string> = {
@@ -62,6 +37,7 @@ const formatMetadata = (metadata: AuditLog['metadata']): string | null => {
 
 export const AuditLogsList: React.FC = () => {
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [total, setTotal] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
@@ -74,31 +50,29 @@ export const AuditLogsList: React.FC = () => {
   const [selectedLog, setSelectedLog] = useState<AuditLog | null>(null);
   const [drawerVisible, setDrawerVisible] = useState(false);
 
-  const fetchLogs = async (page: number = 1, limit: number = pageSize) => {
+  const fetchLogs = useCallback(async (page: number = 1, limit: number = pageSize) => {
     setLoading(true);
     try {
-      const result = await client.query(GET_AUDIT_LOGS, { page, limit }).toPromise();
-
-      if (result.error) {
-        throw result.error;
-      }
-
-      const data = result.data?.auditLogs;
-
-      setLogs(data?.items || []);
-      setTotal(data?.total || 0);
+      const res = await dataProvider.getList<AuditLog>({
+        resource: 'auditLogs',
+        pagination: { currentPage: page, pageSize: limit },
+      });
+      setLogs(res.data);
+      setTotal(res.total);
       setCurrentPage(page);
-    } catch (error) {
-      console.error('[AuditLogsList] Error:', error);
+      setError(null);
+    } catch (err) {
+      const msg = formatErrorMessage(err, 'Failed to load audit logs');
+      console.error('[AuditLogsList] Error:', err);
+      setError(msg);
     } finally {
       setLoading(false);
     }
-  };
+  }, [pageSize]);
 
   useEffect(() => {
-    fetchLogs(1);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    void fetchLogs(1);
+  }, [fetchLogs]);
 
   const handlePageChange = (page: number, size: number) => {
     if (size !== pageSize) {
@@ -185,7 +159,7 @@ export const AuditLogsList: React.FC = () => {
       key: 'actions',
       width: 80,
       fixed: 'right' as const,
-      render: (_: any, record: AuditLog) => (
+      render: (_: unknown, record: AuditLog) => (
         <Button
           type="link"
           icon={<EyeOutlined />}
@@ -249,6 +223,20 @@ export const AuditLogsList: React.FC = () => {
 
   return (
     <List>
+      {error && (
+        <Alert
+          type="error"
+          showIcon
+          message="Failed to load audit logs"
+          description={error}
+          style={{ marginBottom: 16 }}
+          action={
+            <Button size="small" onClick={() => void fetchLogs(currentPage, pageSize)}>
+              Retry
+            </Button>
+          }
+        />
+      )}
       <Card style={{ marginBottom: 16 }}>
         <Space size="middle" wrap>
           <Input

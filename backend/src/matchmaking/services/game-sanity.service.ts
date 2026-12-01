@@ -68,8 +68,9 @@ export class GameSanityService {
       const confirmation = await this.confirmationService.getConfirmation(gameId);
 
       if (confirmation) {
-        // Подтверждение есть - проверяем не истекло ли
-        if (confirmation.expiresAt < new Date()) {
+        // Подтверждение есть - проверяем не истекло ли (Redis JSON отдаёт ISO-строку)
+        const expiresAtMs = new Date(confirmation.expiresAt).getTime();
+        if (!Number.isFinite(expiresAtMs) || expiresAtMs < Date.now()) {
           // Удаляем подтверждение
           await this.forceCancelConfirmation(gameId);
         }
@@ -163,6 +164,7 @@ export class GameSanityService {
           id: true,
           hostId: true,
           opponentId: true,
+          createdAt: true,
         },
       });
 
@@ -176,7 +178,7 @@ export class GameSanityService {
           this.logger.warn(`Game ${game.id} is PENDING but has no confirmation`);
 
           // Проверяем, не застряла ли игра
-          const gameAge = Date.now() - new Date().getTime();
+          const gameAge = Date.now() - new Date(game.createdAt).getTime();
           if (gameAge > STUCK_CONFIRMATION_THRESHOLD_MINUTES * 60 * 1000) {
             await this.handleZombieGame(game.id);
             issues++;

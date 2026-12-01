@@ -6,7 +6,13 @@ const prisma = new PrismaClient();
 async function seedAdmin() {
   console.log('🌱 Seeding admin user...');
 
-  const hashedPassword = await bcrypt.hash('Admin123!', 10);
+  const isProd = process.env.NODE_ENV === 'production';
+  const rawPassword = process.env.SEED_ADMIN_PASSWORD || (isProd ? '' : 'Admin123!');
+  if (!rawPassword || (isProd && rawPassword.length < 12)) {
+    throw new Error('SEED_ADMIN_PASSWORD must be explicitly configured (>= 12 chars) in production');
+  }
+
+  const hashedPassword = await bcrypt.hash(rawPassword, 10);
 
   const admin = await prisma.user.upsert({
     where: { email: 'admin@unmached.local' },
@@ -20,17 +26,19 @@ async function seedAdmin() {
     },
   });
 
-  console.log('✅ Admin user created:');
-  console.log('   Email:', admin.email);
-  console.log('   Username:', admin.username);
-  console.log('   Password: Admin123!');
-  console.log('   Role:', admin.role);
+  console.log('✅ Admin user ready:', admin.email, '/', admin.username, `(${admin.role})`);
 }
 
 async function seedModerator() {
   console.log('🌱 Seeding moderator user...');
 
-  const hashedPassword = await bcrypt.hash('Moderator123!', 10);
+  const isProd = process.env.NODE_ENV === 'production';
+  const rawPassword = process.env.SEED_MODERATOR_PASSWORD || (isProd ? '' : 'Moderator123!');
+  if (!rawPassword || (isProd && rawPassword.length < 12)) {
+    throw new Error('SEED_MODERATOR_PASSWORD must be explicitly configured (>= 12 chars) in production');
+  }
+
+  const hashedPassword = await bcrypt.hash(rawPassword, 10);
 
   const moderator = await prisma.user.upsert({
     where: { email: 'moderator@unmached.local' },
@@ -44,14 +52,14 @@ async function seedModerator() {
     },
   });
 
-  console.log('✅ Moderator user created:');
-  console.log('   Email:', moderator.email);
-  console.log('   Username:', moderator.username);
-  console.log('   Password: Moderator123!');
-  console.log('   Role:', moderator.role);
+  console.log('✅ Moderator user ready:', moderator.email, '/', moderator.username, `(${moderator.role})`);
 }
 
 async function main() {
+  if (process.env.NODE_ENV === 'production' && process.env.ALLOW_PROD_ADMIN_SEED !== 'true') {
+    throw new Error('Refusing to run admin seed in production without ALLOW_PROD_ADMIN_SEED=true');
+  }
+
   try {
     await seedAdmin();
     await seedModerator();

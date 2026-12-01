@@ -181,6 +181,9 @@ struct UNMATCHED_API FS08ManeuverDraftCache {
 class UNMATCHED_API FS08FlowController {
 public:
   FS08FlowController(FString HttpUrl, FString WsUrl, FString InViewerId = FString());
+  ~FS08FlowController();
+  FS08FlowController(const FS08FlowController&) = delete;
+  FS08FlowController& operator=(const FS08FlowController&) = delete;
 
   // ---- Observers ----
   DECLARE_MULTICAST_DELEGATE_OneParam(FOnStage, ES08Stage);
@@ -250,6 +253,8 @@ public:
   /** Board row id -> the board's name in the interface language (2026-10-21 playtest F3f: boardList nameRu / nameEn,
    *  else the technical name). */
   const TMap<FString, FString>& GetBoardNames() const;
+  /** AUD-P2-13: locale-independent canonical board name/slug (nameEn or technical name) for map key lookup. */
+  FString GetBoardKeyName(const FString& BoardId) const;
   /** GD-053: serverInfo { protocol } - Done with GetServerProtocol() (0 = an older server without the query,
    *  Failed = no answer). The BOOT pass compares it with S08ClientProtocol (S08Protocol.h). */
   void FetchServerInfo();
@@ -309,6 +314,8 @@ public:
    *  and no credential is held) - the UI must route to login. */
   bool IsSessionExpired() const { return bSessionExpired; }
 #if WITH_AUTOMATION_TESTS
+  /** AUD-P0-17 test seam: wrap an HTTP callback with the controller's AliveToken guard. */
+  FS08GraphqlClient::FResult WrapHttpCallbackForTest(FS08GraphqlClient::FResult OnDone);
   /** Test seam: has the CURRENT operation ever delivered a frame? (S10
    *  review P1(3): the input gate requires a proven-live operation.) */
   bool IsGameStateOpLiveForTest() const { return bGameStateOpLive; }
@@ -550,6 +557,10 @@ public:
                             bool bHasCell, int32 X, int32 Y, bool bHasOption,
                             int32 OptionIndex, const TArray<FString>& CardIds);
   bool DeclinePendingEffect(const FString& EffectId);
+  /** AUD-P1-18: setStance(gameId, stanceId) - free hero stance switch (e.g. Alice big/small, Ali float/sting). */
+  bool SetStance(const FString& StanceId);
+  /** AUD-P1-18: toggleDoor(gameId, x, y) - toggle a map door (e.g. Baskerville Manor). */
+  bool ToggleDoor(int32 X, int32 Y);
 
   /** GD-032 freshness: seq of the last body that actually carried the
    *  projection (0 = never seen). WS events omit decks, so counts go
@@ -721,17 +732,21 @@ private:
   /** Fixed, client-side description of a WS close code. Never derived from
    *  server-controlled text. */
   static const TCHAR* WsCloseDescription(int32 StatusCode);
+  /** Shared parser for catalogHeroes / catalogHero DTO objects -> FHeroDetails. */
+  static void ParseHeroDetails(const TSharedPtr<FJsonObject>& HeroObj, const FString& HeroId, FHeroDetails& Out);
   /** Central HTTP send (harness-aware): every controller request goes
-   *  through here so tests can count real sends. Returns the network request
-   *  (null for a harness answer). */
+   *  through here so tests can count real sends and callbacks are AliveToken-guarded.
+   *  Returns the network request (null for a harness answer). */
   FHttpRequestPtr SendHttp(const FString& Query, const TSharedPtr<FJsonObject>& Variables,
                            FS08GraphqlClient::FResult&& OnDone);
-  // ---- MS-T-06: the beginManeuver / maneuver command in flight (04 §5) ----
-  enum class EManeuverOp : uint8 { None, Begin, Maneuver };
+  // ---- AUD-P1-16 / AUD-ARC-03: unified in-flight gameplay mutation tracker ----
+  enum class EManeuverOp : uint8 { None, Begin, Maneuver, EndTurn, DiscardToLimit, Mutation };
   static const TCHAR* ManeuverOpName(EManeuverOp Op);
   /** Opens the command: in-flight gate, a fresh token, the deadline clock,
-   *  the seq it was sent at and (maneuver) the pendingManeuver id it closes. */
-  int32 StartManeuverOp(EManeuverOp Op, const FString& ManeuverId);
+   *  the seq it was sent at and metadata for deadline recovery. */
+  int32 StartManeuverOp(EManeuverOp Op, const FString& ManeuverId, const FString& Tag = FString(),
+                        const FString& PendingChoiceId = FString(), bool bPendingIsDiscard = false,
+                        int32 GuardSeq = -1);
   /** The HTTP answer of Token: true when it is the open command (which it
    *  closes); false - traced as MS-NET late-reply - when a snapshot or the
    *  deadline already settled it. */
@@ -762,7 +777,15 @@ private:
   bool bInFlightSlow = false;
   int32 InFlightBaseSeq = 0;
   FString InFlightManeuverId;
+  FString InFlightTag;
+  FString InFlightPendingChoiceId;
+  bool bInFlightPendingIsDiscard = false;
+  int32 InFlightGuardSeq = -1;
   FHttpRequestPtr InFlightRequest;
+  /** AUD-P0-17: AliveToken guards all HTTP callbacks against UAF after Flow.Reset(). */
+  TSharedRef<bool, ESPMode::ThreadSafe> AliveToken = MakeShared<bool, ESPMode::ThreadSafe>(true);
+  uint64 NextHttpRequestId = 0;
+  TMap<uint64, FHttpRequestPtr> ActiveHttpRequests;
   /** Tokens settled before their answer (snapshot / deadline): the answer is
    *  only traced (MS-NET late-reply). Bounded. */
   TMap<int32, FString> RetiredCommandTokens;

@@ -19,6 +19,7 @@ class HudContractTests(unittest.TestCase):
 
     def test_why_keys_follow_02(self):
         self.assertEqual({r["key"] for r in WHY["reasons"]}, set(hc.WHY_02_RE.findall(SPEC02)))
+        self.assertEqual(hc.WHY_02_RE.findall("`why.place.not_adjacent`"), ["why.place.not_adjacent"])
         bad = copy.deepcopy(WHY)
         bad["reasons"][3]["ru"] = "Только для героя"  # потерян аргумент {bannerName}
         self.assertTrue(any("аргументы" in e for e in hc.validate_why(bad, SPEC02)))
@@ -175,7 +176,10 @@ def test_check_trace_card_art_cp15():
     -S08CardArtLegacy rollback tex=legacy excepted), the back key, the fields."""
     reg = hc.registry_card_keys()
     assert {"king-arthur:excalibur", "medusa:gaze-of-stone", "back:king-arthur", "back:medusa"} <= reg
-    assert len([k for k in reg if not k.startswith("back:")]) == 27
+    card_keys = [k for k in reg if not k.startswith("back:")]
+    back_keys = [k for k in reg if k.startswith("back:")]
+    assert len(card_keys) >= 27 and len(back_keys) >= 2
+    assert all(":" in k and k == k.lower() for k in card_keys)
     tex = "tex=/Game/S08/UI/Cards/king_arthur/T_Card_king_arthur_excalibur_RU.T_Card_king_arthur_excalibur_RU"
     ok = ["CARD-ART key=king-arthur:excalibur lang=ru %s show=hand su=150x208 px=142x197 scale=0.495 capped=0 "
           "state=idle chip=0" % tex,

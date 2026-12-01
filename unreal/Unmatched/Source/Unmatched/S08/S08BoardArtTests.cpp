@@ -156,8 +156,12 @@ bool FS08BoardArtShippedTest::RunTest(const FString&) {
       TArray<TPair<FString, FString>> Expected;
       Expected.Add(TPair<FString, FString>(M.BaseColorPath, Folder + FString::Printf(TEXT("T_%s_Map_BC_4K"), *M.Name)));
       Expected.Add(TPair<FString, FString>(M.MaskPath, Folder + FString::Printf(TEXT("T_%s_Map_GameMask_4K"), *M.Name)));
-      Expected.Add(TPair<FString, FString>(M.SdfPath, DataFolder + FString::Printf(TEXT("T_%s_Map_GameSDF_4K"), *M.Name)));
-      Expected.Add(TPair<FString, FString>(M.SpaceIdPath, DataFolder + FString::Printf(TEXT("T_%s_Map_SpaceID_4K"), *M.Name)));
+      if (M.FieldMeshPath.IsEmpty() || !M.SdfPath.IsEmpty()) {
+        Expected.Add(TPair<FString, FString>(M.SdfPath, DataFolder + FString::Printf(TEXT("T_%s_Map_GameSDF_4K"), *M.Name)));
+      }
+      if (M.FieldMeshPath.IsEmpty() || !M.SpaceIdPath.IsEmpty()) {
+        Expected.Add(TPair<FString, FString>(M.SpaceIdPath, DataFolder + FString::Printf(TEXT("T_%s_Map_SpaceID_4K"), *M.Name)));
+      }
       Expected.Add(TPair<FString, FString>(M.MaterialInstancePath, Folder + FString::Printf(TEXT("MI_%s_MapBoard"), *M.Name)));
       for (const TPair<FString, FString>& Path : Expected) {
         TestEqual(FString::Printf(TEXT("%s: asset path %s"), *B.Id, *Path.Key), Path.Key, Path.Value);

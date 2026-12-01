@@ -8,6 +8,7 @@
 #include "../S08IconMotion.h"
 #include "UmCardMedia.h"
 #include "UmGameHud.h"
+#include "UmHudScale.h"
 #include "UmHudTheme.h"
 #include "UmText.h"
 #include "Blueprint/WidgetTree.h"
@@ -166,7 +167,8 @@ UWidget* UUmHudOppHand::MakeBack() {
     Flat->SetHorizontalAlignment(HAlign_Center);
     Flat->SetVerticalAlignment(VAlign_Center);
     US08AnimatedIconWidget* Icon = CreateWidget<US08AnimatedIconWidget>(this, US08AnimatedIconWidget::StaticClass());
-    if (Icon && Icon->SetIcon(TEXT("resource-card"), 24.0f, 24)) {
+    const float ScalePx = Model.PxPerSu > 0.0f ? Model.PxPerSu : UmHudScale::Current().PxPerSu();
+    if (Icon && Icon->SetIcon(TEXT("resource-card"), 24.0f, S08IconMotion::ExportSizePx(24.0f, ScalePx))) {
       Icon->SetDisplaySizeSu(24.0f);
       Icon->ShowAtRest();
       Flat->SetContent(Icon);
@@ -257,8 +259,10 @@ void UUmHudOppHand::ApplyModel(const FUmOppHandModel& InModel) {
     const FText Text = UmHudOppHand::Caption(Model);
     Caption->SetText(Text);
     if (S08ArtLook::HudTable()) {  // blind review 2026-10-16: the caption on the bare scene needs a shadow to read
+      FLinearColor Shadow = UUmHudTheme::Get().Color(TEXT("panel.veil"));
+      Shadow.A = 0.90f;
       Caption->SetShadowOffset(FVector2D(1.0, 1.5));
-      Caption->SetShadowColorAndOpacity(FLinearColor(0.0f, 0.0f, 0.0f, 0.9f));
+      Caption->SetShadowColorAndOpacity(Shadow);
     }
     Caption->SetToolTipText(Text);
     // slice 14 (blind review s13: the backs and the caption said the same): under the table look the counts line

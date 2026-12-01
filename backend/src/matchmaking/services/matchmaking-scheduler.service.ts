@@ -202,14 +202,24 @@ export class MatchmakingSchedulerService implements OnModuleInit, OnModuleDestro
         return;
       }
 
-      const game = await this.prisma.game.create({
-        data: {
-          status: GameStatus.PENDING,
-          mode: mode as GameMode,
-          hostId: player1.userId,
-          opponentId: player2.userId,
-          boardId: await this.getDefaultBoardId(),
-        },
+      const boardId = await this.getDefaultBoardId();
+      const game = await this.prisma.$transaction(async (tx) => {
+        const created = await tx.game.create({
+          data: {
+            status: GameStatus.PENDING,
+            mode: mode as GameMode,
+            hostId: player1.userId,
+            opponentId: player2.userId,
+            boardId,
+          },
+        });
+        await tx.gamePlayer.createMany({
+          data: [
+            { gameId: created.id, userId: player1.userId, seatOrder: 0 },
+            { gameId: created.id, userId: player2.userId, seatOrder: 1 },
+          ],
+        });
+        return created;
       });
 
       await this.confirmationService.createConfirmation(game.id, player1.userId, player2.userId);

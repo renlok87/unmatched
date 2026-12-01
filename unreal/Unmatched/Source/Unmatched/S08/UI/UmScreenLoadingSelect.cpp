@@ -67,8 +67,11 @@ void UUmScreenLoading::VsBuild() {
   VsMark->SetJustification(ETextJustify::Center);
   VsMark->SetText(FText::FromString(TEXT("VS")));
   VsMedal->SetContent(VsMark);
-  VsMedal->SetBrush(FSlateRoundedBoxBrush(FLinearColor(FColor::FromHex(TEXT("#8C6B3F"))), 100.0f,
-                                          FLinearColor(FColor::FromHex(TEXT("#C9A45C"))), 4.0f));
+  {
+    FLinearColor Bronze = Theme.Color(TEXT("team.p1.screen")) * 0.55f;
+    Bronze.A = 1.0f;
+    VsMedal->SetBrush(FSlateRoundedBoxBrush(Bronze, 100.0f, Theme.Color(TEXT("team.p1")), 4.0f));
+  }
   if (const FSlateBrush* Marble = Theme.SkinFor(TEXT("hud.table.card"), PxPerSu)) {
     for (int32 S = 0; S < 2; ++S) VsPlate[S]->SetBrush(*Marble);
   }
@@ -110,17 +113,20 @@ void UUmScreenLoading::VsLayout() {
   const UUmHudTheme& Theme = UUmHudTheme::Get();
   for (int32 S = 0; S < 2; ++S) {
     const bool bHost = Sides[S].bHost;
-    VsNiche[S]->SetBrush(FSlateRoundedBoxBrush(FLinearColor(0.012f, 0.014f, 0.02f, 1.0f), 10.0f, VsTeam(bHost), 3.0f));
+    VsNiche[S]->SetBrush(FSlateRoundedBoxBrush(Theme.Color(TEXT("card.navy")), 10.0f, VsTeam(bHost), 3.0f));
     P(VsNiche[S], NX[S] - 3.0f, Top - 3.0f, VW + 6.0f, VH + 6.0f);
     P(VsView[S], NX[S], Top, VW, VH);
     const float PY = Top + VH - 40.0f * K;
-    P(VsPlate[S], NX[S] - 24.0f * K, PY, VW + 48.0f * K, 112.0f * K);
+    // AUD-P1-33: scale Name/Nick proportionally with plate height so they never overlap at 720p @ 150%
+    const float PlateH = FMath::Max(82.0f, 112.0f * K);
+    const float RK = PlateH / 112.0f;
+    P(VsPlate[S], NX[S] - 24.0f * K, PY, VW + 48.0f * K, PlateH);
     UTextBlock* Name = S == 0 ? LeftName.Get() : RightName.Get();
     UTextBlock* Nick = S == 0 ? LeftNick.Get() : RightNick.Get();
-    P(Name, NX[S] - 16.0f, PY + 12.0f * K, VW + 32.0f, 60.0f);
-    P(Nick, NX[S] - 16.0f, PY + 70.0f * K, VW + 32.0f, 26.0f);
-    // P2 small text: the lighter tint (review fix 7)
-    if (Nick) Nick->SetColorAndOpacity(FSlateColor(bHost ? VsTeam(true) : FLinearColor(FColor::FromHex(TEXT("#A4BECE")))));
+    P(Name, NX[S] - 16.0f, PY + 8.0f * RK, VW + 32.0f, 46.0f * RK);
+    P(Nick, NX[S] - 16.0f, PY + 58.0f * RK, VW + 32.0f, 24.0f * RK);
+    // P2 small text: theme team token (AUD-P2-20)
+    if (Nick) Nick->SetColorAndOpacity(FSlateColor(bHost ? VsTeam(true) : Theme.Color(TEXT("team.p2.screen"))));
     // the sidekick: round token + «+ Мерлин · HP 7» under the plate (review fix 2)
     const FUmLoadingSide& Sd = Sides[S];
     const bool bSide = !Sd.SidekickName.IsEmpty() && !Sd.HeroName.IsEmpty();
@@ -131,16 +137,21 @@ void UUmScreenLoading::VsLayout() {
     }
     if (VsSideDisc[S] && WidgetTree && VsDiscKey[S] != (bSide ? Sd.SidekickKey : FName())) {
       VsDiscKey[S] = bSide ? Sd.SidekickKey : FName();
+      // AUD-P1-30: bound VsKeepAlive to 2 per-side slots so rematches never leak MIDs
+      if (VsKeepAlive.Num() != 2) VsKeepAlive.SetNum(2);
       if (bSide) {
         FString Line;
-        VsSideDisc[S]->SetContent(MakeDisc(*WidgetTree, this, Sd.SidekickKey, Sd.SidekickName, 32.0f, PxPerSu, 0.0f, VsKeepAlive, &Line, TEXT("loading")));
+        TArray<TObjectPtr<UObject>> SlotKeep;
+        VsSideDisc[S]->SetContent(MakeDisc(*WidgetTree, this, Sd.SidekickKey, Sd.SidekickName, 32.0f, PxPerSu, 0.0f, SlotKeep, &Line, TEXT("loading")));
+        VsKeepAlive[S] = SlotKeep.Num() > 0 ? SlotKeep[0] : nullptr;
       } else {
         VsSideDisc[S]->ClearChildren();
+        VsKeepAlive[S] = nullptr;
       }
     }
     const float SideW = bSide ? 40.0f + MeasureW(VsSideText[S]->GetText(), TEXT("type.caption")) + 8.0f : 0.0f;
     const float SideX = NX[S] + 0.5f * (VW - SideW);
-    const float SideY = PY + 112.0f * K + 10.0f;
+    const float SideY = PY + PlateH + 8.0f;
     P(VsSideDisc[S], SideX, SideY, 32.0f, 32.0f);
     P(VsSideText[S], SideX + 40.0f, SideY + 6.0f, SideW, 22.0f);
     Vis(VsSideDisc[S], bSide);

@@ -173,9 +173,8 @@ void AS08FlowGameMode::BeginPlay() {
   // -S08Api override lets packaged/evidence runs target the worktree-local
   // backend without touching the committed ini default.
   FParse::Value(FCommandLine::Get(), TEXT("S08Api="), HttpUrl);
-  // Same endpoint, ws scheme: the backend serves graphql-transport-ws on the
-  // same /graphql route as HTTP POST.
-  FString WsUrl = HttpUrl.Replace(TEXT("http://"), TEXT("ws://"));
+  // AUD-P0-22: scheme-aware http(s) -> ws(s) conversion so TLS backends use wss://.
+  FString WsUrl = FS08Contracts::HttpUrlToWsUrl(HttpUrl);
 
   Flow = MakeUnique<FS08FlowController>(HttpUrl, WsUrl);
   BindManeuverDraftCache();
@@ -399,7 +398,7 @@ void AS08FlowGameMode::BeginPlay() {
   // Art Tuner M1: -ArtView=<map> takes the same backend-less path (S08FlowGameModeArtView.cpp)
   if (S08ArtView::Enabled()) ArtViewBegin();
   bArtTunerFlag = S08ArtTunerSpec::Enabled();
-#endif
+  // AUD-P1-17 / AUD-P2-15: gate -Bench and all automated test drivers behind !UE_BUILD_SHIPPING.
   bBench = FParse::Param(FCommandLine::Get(), TEXT("Bench")) || ArtView.IsValid();
   if (bBench) {
     FS08Trace::Write(TEXT("BENCH start (W4-A backend-less render bench)"));
@@ -420,10 +419,13 @@ void AS08FlowGameMode::BeginPlay() {
     RefreshUi();
     return; // no backend drive in probe mode
   }
+#endif  // !UE_BUILD_SHIPPING
   UE_LOG(LogTemp, Display, TEXT("S08_FLOW_READY map=%s api=%s"), *GetWorld()->GetMapName(), *HttpUrl);
   TraceLines.Add(TEXT("BOOT"));
   BuildUmFlowScreens();  // VS-7 S1: the menu backdrop SC-02 and BOOT / LOGIN SC-03...SC-07 (S08FlowGameModeUmScreens.cpp)
+#if !UE_BUILD_SHIPPING
   if (bAuto) RunAutoDrive();
+#endif
   RefreshUi();
 }
 
@@ -531,13 +533,15 @@ void AS08FlowGameMode::HandleApplied(const FS08Snapshot& Snapshot, ES08SeqDecisi
   // it, not on the previous (or the reset, empty) board. The render path
   // below reuses the result.
   const bool bBoardDecoded = BoardModel.Decode(Snapshot.BoardState);
+  // AUD-P1-24: decode Fighters ONCE per HandleApplied and reuse for both CommandUi and board sync.
+  const bool bFightersDecoded = FS08BoardModel::DecodeFighters(Snapshot.Fighters, Fighters);
   // ---- GD-032/033: feed the HUD model and the command-state machine ----
   const FString ViewerId = Flow.IsValid() ? Flow->GetUserId() : FString();
   if (!ViewerId.IsEmpty()) {
     CommandUi.ViewerId = ViewerId;
     CommandUi.bCommandInFlight = Flow->IsManeuverInFlight();
     const ES09CommandMode OldMode = CommandUi.Mode;
-    if (FS08BoardModel::DecodeFighters(Snapshot.Fighters, Fighters) &&
+    if (bFightersDecoded &&
         CommandUi.OnSnapshot(Snapshot, BoardModel, Fighters)) {
       const TCHAR* ModeName = CommandUi.Mode == ES09CommandMode::ManeuverDraft
                                   ? TEXT("MANEUVER-DRAFT")
@@ -624,7 +628,7 @@ void AS08FlowGameMode::HandleApplied(const FS08Snapshot& Snapshot, ES08SeqDecisi
     }
     RefreshHud();
   }
-  if (!FS08BoardModel::DecodeFighters(Snapshot.Fighters, Fighters)) {
+  if (!bFightersDecoded) {
     FS08Trace::Write(TEXT("BOARD: fighters projection missing - board not rendered"));
     return;
   }
@@ -832,10 +836,12 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
     if (BoardActor) {
       // T3.2: the room's Board row id selects the -ArtPreview board profile.
       BoardActor->SetRoomBoardId(RoomBoardId);
-      // MS-T-08: with -S08MovePlates the plates show the CommandUi draft (tiers, moves, statuses), not only a set
+      // MS-T-08 / AUD-P0-18: weak-guard GameMode capture so BoardActor never UAFs after EndPlay.
+      TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
       BoardActor->SetMoveDraftViewProvider(
-          [this](const FString& FighterId, const TSet<uint64>& Reachable, FS08MoveDraftView& OutView) {
-            return BuildMoveDraftViewFor(FighterId, Reachable, OutView);
+          [WeakSelf](const FString& FighterId, const TSet<uint64>& Reachable, FS08MoveDraftView& OutView) {
+            AS08FlowGameMode* Self = WeakSelf.Get();
+            return Self ? Self->BuildMoveDraftViewFor(FighterId, Reachable, OutView) : false;
           });
       FiguresAttachBoard();  // Z-1: the board's game clock for the FACING traces (S08FlowGameModeFigures.cpp)
       S08FxBoardReady();     // Z-2 FX-03: the FX prewarm, the CUE asset resolver and the profile grade
@@ -1034,15 +1040,26 @@ void AS08FlowGameMode::SetupCameraForBoard() {
       K1Mul, *CameraZoom.Config.Describe()));
 }
 
+bool AS08FlowGameMode::HasModalInput() const {
+  const bool bAborted = Flow.IsValid() && Flow->IsRoomAborted();
+  return UmEndOwnsInput() || bAborted || IsResultScreenShown() ||
+         UmPauseShown() || UmInspectShown() || UmFlowScreensCoverLegacy();
+}
+
 void AS08FlowGameMode::UpdateBoardCamera(float DeltaSeconds) {
   if (!BoardCamera || !CameraZoom.IsReady()) return;
   auto* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
-  if (PC && ((Flow.IsValid() && Flow->GetStage() == ES08Stage::Started && !Hud.bGameOver) || ArtView.IsValid())) {
+  // Contract 2.3 (AUD-P1-28): block board camera wheel/Space whenever focus is absent or any modal/overlay is open.
+  const bool bGameplayCameraOpen =
+      Flow.IsValid() && Flow->GetStage() == ES08Stage::Started && !Hud.bGameOver && !HasModalInput() && !UmPauseOwnsInput();
+  if (PC && ViewportHasFocus() && (bGameplayCameraOpen || ArtView.IsValid())) {
     // D-10: wheel changes distance only; the perspective, pitch and yaw stay
     // fixed. Limits/step/animation come from FS08CameraZoomConfig (Q-302
     // proposals); every OS event is traced INPUT ... src=os + CAMERA ....
-    if (PC->WasInputKeyJustPressed(EKeys::MouseScrollUp)) ApplyWheel(+1, ES08InputSource::Os);
-    if (PC->WasInputKeyJustPressed(EKeys::MouseScrollDown)) ApplyWheel(-1, ES08InputSource::Os);
+    if (!CursorOverHud()) {
+      if (PC->WasInputKeyJustPressed(EKeys::MouseScrollUp)) ApplyWheel(+1, ES08InputSource::Os);
+      if (PC->WasInputKeyJustPressed(EKeys::MouseScrollDown)) ApplyWheel(-1, ES08InputSource::Os);
+    }
     if (PC->WasInputKeyJustPressed(EKeys::SpaceBar) && CombatSkipFrame != GFrameCounter) {
       ApplySpace(ES08InputSource::Os);
     }
@@ -1291,6 +1308,8 @@ void AS08FlowGameMode::TickDeferredDamage() {
 
 void AS08FlowGameMode::TryMoveSkip() {
   if (!BoardActor || !BoardActor->AnyFighterMoving() || ArtView.IsValid()) return;
+  // Contract 2.3 (AUD-P1-28): never skip fighter moves while unfocused or under any modal/overlay.
+  if (!ViewportHasFocus() || HasModalInput() || UmPauseOwnsInput()) return;
   const APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
   if (!PC) return;
   const FKey* Pressed =
@@ -1650,7 +1669,11 @@ void AS08FlowGameMode::NoteBoardDeaths(const TArray<FS08BoardFighter>& BoardView
     // Vanish takes a living fighter off the board without changing its health.
     const bool bAlive = F.Health > 0;
     const bool* Was = BoardAliveById.Find(F.Id);
-    if (Was && !*Was && bAlive) AudioOnRevive(F.Id);  // AU-S5: a harpy returns
+    if (Was && !*Was && bAlive) {
+      // AUD-P1-19: clear death entry on revive so a second defeat stages normally.
+      DeathStage.OnRevive(F.Id);
+      AudioOnRevive(F.Id);  // AU-S5: a harpy returns
+    }
     if (Was && *Was && !bAlive && !DeathStage.IsStaged(F.Id)) {
       FS09DeathInput In;
       In.FighterId = F.Id;
@@ -2297,9 +2320,14 @@ void AS08FlowGameMode::ApplyMoveInput(const FS09InputResult& Result) {
   if (Result.bPauseUnavailable && !OpenUmPause(TEXT("esc"))) FS08Trace::Write(TEXT("INPUT esc pause.unavailable (no pause screen yet, MS-E-99)"));
   if (Result.Toast.IsSet()) ShowReason(Result.Toast, Result.ToastSeconds);
   if (MoveInput.bExhaustionOpen && Result.Toast.Key == FName(TEXT("ms.begin.exhaustion"))) {
-    // MS-S-04 until the panel (MS-T-11): the two answers in the prompt itself.
-    Toast += FString::Printf(TEXT(" — Enter: %s, Esc: %s"), *S08WhyText::En(FName(TEXT("ms.btn.begin.anyway"))),
-                             *S08WhyText::En(FName(TEXT("ms.btn.cancel"))));
+    // AUD-P1-34: localize prompt buttons via UmText (EN fallback if string table absent in tests).
+    const FString BeginLabel = UmText::Has(EUmTable::Ms, TEXT("ms.btn.begin.anyway"))
+                                   ? UmText::Get(EUmTable::Ms, TEXT("ms.btn.begin.anyway")).ToString()
+                                   : S08WhyText::En(FName(TEXT("ms.btn.begin.anyway")));
+    const FString CancelLabel = UmText::Has(EUmTable::Ms, TEXT("ms.btn.cancel"))
+                                    ? UmText::Get(EUmTable::Ms, TEXT("ms.btn.cancel")).ToString()
+                                    : S08WhyText::En(FName(TEXT("ms.btn.cancel")));
+    Toast += FString::Printf(TEXT(" — Enter: %s, Esc: %s"), *BeginLabel, *CancelLabel);
   }
   if (Result.IllegalCell.X >= 0 && BoardActor) {
     BoardActor->ShowIllegalCell(Result.IllegalCell.X, Result.IllegalCell.Y); // CUE-004 (B-13)
@@ -2623,25 +2651,31 @@ TSharedRef<SWidget> AS08FlowGameMode::MakeHudPress(FName Id, TFunction<FS09Reaso
   // The look of the old SButton, dimmed when the element is blocked now; the
   // decision itself is taken again on the click (the state may change first).
   const bool bDimmed = Blocked && Blocked().IsSet();
-  // One builder with the HUD tests (Unmatched.S09.HudPress.Interactable checks this very construction).
-  // HUD v2 (art/imagegen/hud-v2-codex): the command panel buttons take the theme's 9-slice btn skins
-  static FButtonStyle ThemedStyle;
+  // AUD-P0-20: per-scale immutable FButtonStyle owned by this GameMode (never mutate a shared static).
   const FButtonStyle* Style = nullptr;
   {
     const UUmHudTheme& Theme = UUmHudTheme::Get();
     if (Theme.HasTextureSkin(TEXT("hud.status.banner")) && Theme.HasTextureSkin(TEXT("btn.normal"))) {
       const float Px = UmHudScale::Current().PxPerSu();
-      if (const FSlateBrush* B = Theme.SkinFor(TEXT("btn.normal"), Px)) ThemedStyle.SetNormal(*B);
-      if (const FSlateBrush* B = Theme.SkinFor(TEXT("btn.hover"), Px)) ThemedStyle.SetHovered(*B);
-      if (const FSlateBrush* B = Theme.SkinFor(TEXT("btn.pressed"), Px)) ThemedStyle.SetPressed(*B);
-      if (const FSlateBrush* B = Theme.SkinFor(TEXT("btn.disabled"), Px)) ThemedStyle.SetDisabled(*B);
-      ThemedStyle.SetNormalPadding(FMargin(0.0f)).SetPressedPadding(FMargin(0.0f, 1.0f, 0.0f, 0.0f));
-      Style = &ThemedStyle;
+      const int32 ScaleKey = FMath::RoundToInt(Px * 100.0f);
+      TSharedPtr<FButtonStyle>& CachedStyle = HudPressStylesByPx.FindOrAdd(ScaleKey);
+      if (!CachedStyle.IsValid()) {
+        CachedStyle = MakeShared<FButtonStyle>();
+        if (const FSlateBrush* B = Theme.SkinFor(TEXT("btn.normal"), Px)) CachedStyle->SetNormal(*B);
+        if (const FSlateBrush* B = Theme.SkinFor(TEXT("btn.hover"), Px)) CachedStyle->SetHovered(*B);
+        if (const FSlateBrush* B = Theme.SkinFor(TEXT("btn.pressed"), Px)) CachedStyle->SetPressed(*B);
+        if (const FSlateBrush* B = Theme.SkinFor(TEXT("btn.disabled"), Px)) CachedStyle->SetDisabled(*B);
+        CachedStyle->SetNormalPadding(FMargin(0.0f)).SetPressedPadding(FMargin(0.0f, 1.0f, 0.0f, 0.0f));
+      }
+      Style = CachedStyle.Get();
     }
   }
+  TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
   TSharedRef<SS09HudPress> Element = SS09HudPress::MakeButton(
-      Id, HudPress, FS09OnHudPressOutcome::CreateLambda([this, Blocked, Action](const FS09HudPressOutcome& Outcome) {
-        HandleHudPressOutcome(Outcome, Blocked, Action);
+      Id, HudPress, FS09OnHudPressOutcome::CreateLambda([WeakSelf, Blocked, Action](const FS09HudPressOutcome& Outcome) {
+        if (AS08FlowGameMode* Self = WeakSelf.Get()) {
+          Self->HandleHudPressOutcome(Outcome, Blocked, Action);
+        }
       }),
       Padding, Tint, bDimmed, Label, Style);
   // VS-2 HB-12: the pointer over a pressable element, "denied" over a blocked one (04 §3.2; -S08SlateHud=cursor: none)
@@ -2753,6 +2787,7 @@ void AS08FlowGameMode::ConfirmDraft() {
 void AS08FlowGameMode::CancelDraft() {
   if (CommandUi.Mode == ES09CommandMode::AttackDraft) {
     // Local-only close; nothing was sent to the server.
+    CommandUi.CloseAttackAbilityPrompt();
     CommandUi.Mode = ES09CommandMode::None;
     CommandUi.AttackAttackerId.Reset();
     CommandUi.AttackTargetId.Reset();
@@ -2809,6 +2844,7 @@ void AS08FlowGameMode::BeginAttackDraft() {
     RefreshHud();
     return;
   }
+  CommandUi.CloseAttackAbilityPrompt();
   CommandUi.Mode = ES09CommandMode::AttackDraft;
   CommandUi.AttackAttackerId.Reset();
   CommandUi.AttackTargetId.Reset();
@@ -2826,13 +2862,7 @@ void AS08FlowGameMode::NoDefenseCommand() {
     RefreshHud();
     return;
   }
-  const FS08CombatInfo& Combat = CommandUi.Combat;
-  if (Combat.bHasTimeoutAt && Combat.SecondsUntilDeadline() <= 0.0) {
-    Toast = TEXT("the defense window has expired (server deadline)");
-    ToastUntil = Elapsed + 3.0f;
-    RefreshHud();
-    return;
-  }
+  // AUD-P0-23: server is authoritative for defense deadline; never hard-block locally on client OS clock skew.
   if (Flow->ResolveCombat()) {
     FS08Trace::Write(TEXT("NO-DEFENSE sent (defender closes the window)"));
     Toast = TEXT("no defense - resolving");
@@ -5488,8 +5518,9 @@ void AS08FlowGameMode::Tick(float DeltaSeconds) {
   TickDeckPanel();     // DE-030: the deck side panel - open 80 ms, close 150 ms
   TickUmHud();         // VS-2 HB-06: the H2 layout fixes of the Slate blocks (toast / subtitle stack)
   TickUmFlowScreens();  // VS-7 S1: the menu backdrop and the route screens BOOT / LOGIN
-  // VS-4 H13 / VS-7 S4: the open INSPECT or PAUSE owns the input
-  if (!UmPauseOwnsInput() && !UmInspectOwnsInput() && !UmEndOwnsInput() && !TryCombatSkip() && !TryCardSlotSkip()) {
+  // Contract 2.3 (AUD-P0-26): strict modal input priority: Reconnect > Pause > Inspect > RouteScreens > Gameplay.
+  if (!UmEndOwnsInput() && !UmPauseOwnsInput() && !UmInspectOwnsInput() && !UmFlowScreensCoverLegacy() &&
+      !TryCombatSkip() && !TryCardSlotSkip()) {
     HandleClick();
     HandleHudKeys();
   }
@@ -5498,11 +5529,13 @@ void AS08FlowGameMode::Tick(float DeltaSeconds) {
   // last apply, and the stale CommandUi copy would block the next command
   // until an unrelated snapshot arrives (stuck auto-decline in the S09 demo).
   if (Flow.IsValid()) CommandUi.bCommandInFlight = Flow->IsManeuverInFlight();
+#if !UE_BUILD_SHIPPING
   TakeS09Shots();
   RunS09Auto();
   RunS10AbortProof();
   if (bS09Probe) RunS09HudProbe();
   if (bBench) RunRenderBench();
+#endif
   SyncMovePlates();
   // GD-034: the server deadline countdown must tick without a new snapshot.
   if (CommandUi.Mode == ES09CommandMode::CombatDefense ||
@@ -5569,8 +5602,10 @@ void AS08FlowGameMode::Tick(float DeltaSeconds) {
       }
     }
   }
+#if !UE_BUILD_SHIPPING
   if (ArtView.IsValid()) ArtViewTick(DeltaSeconds);
   if (bArtTunerFlag) ArtTunerTick();
+#endif
   UpdateBoardCamera(DeltaSeconds);
   UpdateArtHud(DeltaSeconds);
   // ART-004 T1.1 K2 gate: log once when the requested focus zoom has arrived
@@ -5655,11 +5690,28 @@ void AS08FlowGameMode::Tick(float DeltaSeconds) {
 }
 
 void AS08FlowGameMode::EndPlay(const EEndPlayReason::Type Reason) {
+  // AUD-P0-18: remove viewport Slate widgets and clear BoardActor / tuner / global state before teardown.
+  ArtTunerEnd();
+  if (BoardActor) {
+    BoardActor->SetMoveDraftViewProvider(nullptr);
+    BoardActor->SetGameClock(nullptr);
+  }
+  if (GEngine && GEngine->GameViewport) {
+    if (HudCanvas.IsValid()) GEngine->GameViewport->RemoveViewportWidgetContent(HudCanvas.ToSharedRef());
+    if (LegacyRoot.IsValid()) GEngine->GameViewport->RemoveViewportWidgetContent(LegacyRoot.ToSharedRef());
+  }
+  HudCanvas.Reset();
+  LegacyRoot.Reset();
+  HudPressStylesByPx.Reset();
   if (UmHud.IsValid()) HandleUmHudEndPlay();  // VS-2 HB-06: the scale listener of the HUD root
   ShutdownAudioRuntime();
   FCoreDelegates::OnEndFrame.Remove(EndFrameHandle);
   US08UserSettings::OnChanged.Remove(SettingsChangedHandle);
   UGameViewportClient::OnScreenshotCaptured().Remove(ScreenshotCapturedHandle);
+  // AUD-P2-14: reset process-global probe/bench singletons for clean multi-PIE isolation.
+  GS08ArtProbe = FS08ArtProbeState();
+  S08FxResetBenches();
+  S08CombatFxResetBench();
   FS08Trace::Close();
   if (Flow.IsValid()) Flow.Reset();
   Super::EndPlay(Reason);
@@ -5694,12 +5746,14 @@ void AS08FlowGameMode::BuildUi() {
                   SHorizontalBox::Slot().AutoWidth()
                       [SNew(STextBlock).Text(FText::FromString(TEXT("password: ")))] +
                   SHorizontalBox::Slot().FillWidth(0.4f)[PasswordRef]];
+  TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
   Root->AddSlot().AutoHeight().Padding(4)
       [SNew(SButton).Text(FText::FromString(TEXT("LOGIN")))
-           .OnClicked_Lambda([this]() {
-             if (Flow.IsValid() && EmailBox.IsValid() && PasswordBox.IsValid()) {
-               Flow->Login(EmailBox.Pin()->GetText().ToString(),
-                           PasswordBox.Pin()->GetText().ToString());
+           .OnClicked_Lambda([WeakSelf]() {
+             AS08FlowGameMode* Self = WeakSelf.Get();
+             if (Self && Self->Flow.IsValid() && Self->EmailBox.IsValid() && Self->PasswordBox.IsValid()) {
+               Self->Flow->Login(Self->EmailBox.Pin()->GetText().ToString(),
+                                 Self->PasswordBox.Pin()->GetText().ToString());
              }
              return FReply::Handled();
            })];
@@ -5717,30 +5771,37 @@ void AS08FlowGameMode::BuildUi() {
         [SNew(STextBlock).Text(FText::FromString(TEXT("mode:")))];
     ModeRow->AddSlot().AutoWidth().Padding(0, 0, 10, 0)
         [SNew(SCheckBox)
-             .IsChecked_Lambda([this]() {
-               return LobbyCreateMode == TEXT("ONE_V_ONE") ? ECheckBoxState::Checked
-                                                           : ECheckBoxState::Unchecked;
+             .IsChecked_Lambda([WeakSelf]() {
+               const AS08FlowGameMode* Self = WeakSelf.Get();
+               return Self && Self->LobbyCreateMode == TEXT("ONE_V_ONE") ? ECheckBoxState::Checked
+                                                                         : ECheckBoxState::Unchecked;
              })
-             .OnCheckStateChanged_Lambda([this](ECheckBoxState) {
-               LobbyCreateMode = TEXT("ONE_V_ONE");
-               RefreshUi();
+             .OnCheckStateChanged_Lambda([WeakSelf](ECheckBoxState) {
+               if (AS08FlowGameMode* Self = WeakSelf.Get()) {
+                 Self->LobbyCreateMode = TEXT("ONE_V_ONE");
+                 Self->RefreshUi();
+               }
              })
              .Content()[SNew(STextBlock).Text(FText::FromString(TEXT("ONE_V_ONE")))]];
     ModeRow->AddSlot().AutoWidth()
         [SNew(SCheckBox)
-             .IsChecked_Lambda([this]() {
-               return LobbyCreateMode == TEXT("VS_AI") ? ECheckBoxState::Checked
-                                                       : ECheckBoxState::Unchecked;
+             .IsChecked_Lambda([WeakSelf]() {
+               const AS08FlowGameMode* Self = WeakSelf.Get();
+               return Self && Self->LobbyCreateMode == TEXT("VS_AI") ? ECheckBoxState::Checked
+                                                                     : ECheckBoxState::Unchecked;
              })
-             .OnCheckStateChanged_Lambda([this](ECheckBoxState) {
-               LobbyCreateMode = TEXT("VS_AI");
-               RefreshUi();
+             .OnCheckStateChanged_Lambda([WeakSelf](ECheckBoxState) {
+               if (AS08FlowGameMode* Self = WeakSelf.Get()) {
+                 Self->LobbyCreateMode = TEXT("VS_AI");
+                 Self->RefreshUi();
+               }
              })
              .Content()[SNew(STextBlock).Text(FText::FromString(TEXT("VS_AI (bot)")))]];
     ModeRow->AddSlot().AutoWidth().Padding(10, 0, 0, 0)
         [SNew(STextBlock)
-             .Text_Lambda([this]() {
-               return FText::FromString(LobbyCreateMode == TEXT("VS_AI")
+             .Text_Lambda([WeakSelf]() {
+               const AS08FlowGameMode* Self = WeakSelf.Get();
+               return FText::FromString(Self && Self->LobbyCreateMode == TEXT("VS_AI")
                                             ? FString(TEXT(
                                                   "VS_AI: you start alone - the server bot joins on start"))
                                             : FString());
@@ -5751,17 +5812,20 @@ void AS08FlowGameMode::BuildUi() {
     TSharedRef<SHorizontalBox> CreateRow = SNew(SHorizontalBox);
     CreateRow->AddSlot().AutoWidth()
         [SNew(SButton).Text(FText::FromString(TEXT("CREATE ROOM")))
-             .IsEnabled_Lambda([this]() {
-               return !Flow.IsValid() || Flow->GetStage() != ES08Stage::Started;
+             .IsEnabled_Lambda([WeakSelf]() {
+               const AS08FlowGameMode* Self = WeakSelf.Get();
+               return Self && (!Self->Flow.IsValid() || Self->Flow->GetStage() != ES08Stage::Started);
              })
-             .OnClicked_Lambda([this]() {
-               if (Flow.IsValid()) Flow->CreateRoom(LobbyCreateMode);
+             .OnClicked_Lambda([WeakSelf]() {
+               AS08FlowGameMode* Self = WeakSelf.Get();
+               if (Self && Self->Flow.IsValid()) Self->Flow->CreateRoom(Self->LobbyCreateMode);
                return FReply::Handled();
              })];
     CreateRow->AddSlot().AutoWidth().Padding(10, 2, 0, 0)
         [SNew(STextBlock)
-             .Text_Lambda([this]() {
-               return FText::FromString(TEXT("creates: ") + LobbyCreateMode);
+             .Text_Lambda([WeakSelf]() {
+               const AS08FlowGameMode* Self = WeakSelf.Get();
+               return FText::FromString(Self ? TEXT("creates: ") + Self->LobbyCreateMode : FString());
              })];
     Root->AddSlot().AutoHeight().Padding(4)[CreateRow];
   }
@@ -5774,22 +5838,26 @@ void AS08FlowGameMode::BuildUi() {
                   SHorizontalBox::Slot().FillWidth(0.2f)[CodeRef]];
   Root->AddSlot().AutoHeight().Padding(4)
       [SNew(SButton).Text(FText::FromString(TEXT("JOIN BY CODE")))
-           .IsEnabled_Lambda([this]() {
-             return !Flow.IsValid() || Flow->GetStage() != ES08Stage::Started;
+           .IsEnabled_Lambda([WeakSelf]() {
+             const AS08FlowGameMode* Self = WeakSelf.Get();
+             return Self && (!Self->Flow.IsValid() || Self->Flow->GetStage() != ES08Stage::Started);
            })
-           .OnClicked_Lambda([this]() {
-             if (Flow.IsValid() && CodeBox.IsValid()) {
-               Flow->JoinRoomByCode(CodeBox.Pin()->GetText().ToString().TrimStartAndEnd());
+           .OnClicked_Lambda([WeakSelf]() {
+             AS08FlowGameMode* Self = WeakSelf.Get();
+             if (Self && Self->Flow.IsValid() && Self->CodeBox.IsValid()) {
+               Self->Flow->JoinRoomByCode(Self->CodeBox.Pin()->GetText().ToString().TrimStartAndEnd());
              }
              return FReply::Handled();
            })];
   Root->AddSlot().AutoHeight().Padding(4)
       [SNew(SButton).Text(FText::FromString(TEXT("RECOVER MY ROOM (myGames)")))
-           .IsEnabled_Lambda([this]() {
-             return !Flow.IsValid() || Flow->GetStage() != ES08Stage::Started;
+           .IsEnabled_Lambda([WeakSelf]() {
+             const AS08FlowGameMode* Self = WeakSelf.Get();
+             return Self && (!Self->Flow.IsValid() || Self->Flow->GetStage() != ES08Stage::Started);
            })
-           .OnClicked_Lambda([this]() {
-             if (Flow.IsValid()) Flow->EnterLobby();
+           .OnClicked_Lambda([WeakSelf]() {
+             AS08FlowGameMode* Self = WeakSelf.Get();
+             if (Self && Self->Flow.IsValid()) Self->Flow->EnterLobby();
              return FReply::Handled();
            })];
 
@@ -5799,20 +5867,23 @@ void AS08FlowGameMode::BuildUi() {
   Root->AddSlot().AutoHeight()[SAssignNew(PlayersLine, STextBlock)];
   Root->AddSlot().AutoHeight().Padding(4)
       [SNew(SButton).Text(FText::FromString(TEXT("TOGGLE READY")))
-           .OnClicked_Lambda([this]() {
-             if (Flow.IsValid()) Flow->ToggleReady();
+           .OnClicked_Lambda([WeakSelf]() {
+             AS08FlowGameMode* Self = WeakSelf.Get();
+             if (Self && Self->Flow.IsValid()) Self->Flow->ToggleReady();
              return FReply::Handled();
            })];
   Root->AddSlot().AutoHeight().Padding(4)
       [SNew(SButton).Text(FText::FromString(TEXT("START GAME (host)")))
-           .OnClicked_Lambda([this]() {
-             if (Flow.IsValid()) Flow->StartGame();
+           .OnClicked_Lambda([WeakSelf]() {
+             AS08FlowGameMode* Self = WeakSelf.Get();
+             if (Self && Self->Flow.IsValid()) Self->Flow->StartGame();
              return FReply::Handled();
            })];
   Root->AddSlot().AutoHeight().Padding(4)
       [SNew(SButton).Text(FText::FromString(TEXT("LEAVE ROOM")))
-           .OnClicked_Lambda([this]() {
-             if (Flow.IsValid()) Flow->LeaveRoom();
+           .OnClicked_Lambda([WeakSelf]() {
+             AS08FlowGameMode* Self = WeakSelf.Get();
+             if (Self && Self->Flow.IsValid()) Self->Flow->LeaveRoom();
              return FReply::Handled();
            })];
 
@@ -5871,6 +5942,8 @@ void AS08FlowGameMode::OnStageChanged(ES08Stage OldStage, ES08Stage NewStage) {
   // showed the stale 5x6 board + fighter labels behind the lobby form - a
   // finished duel must not leak in-game artifacts into the Lobby.
   if (BoardActor) {
+    BoardActor->SetMoveDraftViewProvider(nullptr);
+    BoardActor->SetGameClock(nullptr);
     BoardActor->Destroy();
     BoardActor = nullptr;
   }
@@ -5901,19 +5974,39 @@ void AS08FlowGameMode::BindManeuverDraftCache() {
   };
 }
 
-void AS08FlowGameMode::ClearGameplayHud() {
-  Hud = FS09HudModel();
-  CommandUi = FS09CommandUi();
-  BindManeuverDraftCache();
-  if (Flow.IsValid()) CommandUi.ViewerId = Flow->GetUserId();
+void AS08FlowGameMode::ResetMatchPresentation() {
+  // AUD-P0-19 / AUD-P1-21 / AUD-ARC-04: atomic reset of all match-scoped presentation, staging, FX, and cue steps.
   LastCombatResult = FS09CombatResult();
   PrevApplied = FS08Snapshot();
   bHasPrevApplied = false;
   CombatStartTargetId.Reset();
   CombatStartFighterHealth.Reset();
   CombatStage = FS09CombatStage();
+  AbilityStage = FS09AbilityStage();
   CueDispatcher = FS08CueDispatcher();
   DeathStage = FS09DeathStage();
+  DeferredDamage.Reset();
+  FieldFx.Reset();
+  OldPathFade.Reset();
+  CombatFx.Reset();
+  AbilityFx.Reset();
+  {
+    const FS09CatchupConfig KeptCatchupCfg = PresentationCatchup.GetConfig();
+    PresentationCatchup = FS09PresentationCatchup();
+    PresentationCatchup.Configure(KeptCatchupCfg);
+  }
+  {
+    TArray<FString> DropLines;
+    CueSound.DropSteps(NowMs(), TEXT("leave"), DropLines);
+  }
+}
+
+void AS08FlowGameMode::ClearGameplayHud() {
+  Hud = FS09HudModel();
+  CommandUi = FS09CommandUi();
+  BindManeuverDraftCache();
+  if (Flow.IsValid()) CommandUi.ViewerId = Flow->GetUserId();
+  ResetMatchPresentation();
   SkippedEffects.Reset();
   LastEffects.Reset();
   PendingPresenter.Reset();
@@ -6008,20 +6101,22 @@ void AS08FlowGameMode::BuildHudWidgets() {
   TSharedPtr<SBorder> SidePanelBorder;
   TSharedPtr<SBorder> HandPanelBorder;
 
+  TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
   Canvas->AddSlot()
       .Anchors(FAnchors(0.0f, 0.0f))
       .Alignment(FVector2D(0.0f, 0.0f))
       // the command buttons keep inside the scene's rectangle like the UMG HUD (pillarbox / letterbox bars stay empty);
       // the world-anchored plates of this canvas stay in full-viewport coordinates
-      .Offset(TAttribute<FMargin>::CreateLambda([this]() {
-        const FMargin Inset = UmHudInsetSu();
+      .Offset(TAttribute<FMargin>::CreateLambda([WeakSelf]() {
+        const AS08FlowGameMode* Self = WeakSelf.Get();
+        const FMargin Inset = Self ? Self->UmHudInsetSu() : FMargin(0.0f);
         return FMargin(Inset.Left, Inset.Top, 0.0f, 0.0f);
       }))
       .AutoSize(true)
       [SAssignNew(CommandPanelBorder, SBorder)
            .BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
            // HUD v2: the themed buttons stand on the scene - no flat dark band behind them (the gate layer keeps it)
-           .BorderBackgroundColor(TAttribute<FSlateColor>::CreateLambda([this]() {
+           .BorderBackgroundColor(TAttribute<FSlateColor>::CreateLambda([]() {
              const bool bV2 = !S08ArtLook::S08Markers() && UUmHudTheme::Get().HasTextureSkin(TEXT("hud.status.banner"));
              return FSlateColor(bV2 ? FLinearColor::Transparent : FLinearColor(0.012f, 0.016f, 0.035f, 0.88f));
            }))
@@ -6063,11 +6158,13 @@ void AS08FlowGameMode::BuildHudWidgets() {
   Canvas->AddSlot()
       .Anchors(FAnchors(0.0f, 1.0f))
       .Alignment(FVector2D(0.0f, 1.0f))
-      .Offset(TAttribute<FMargin>::CreateLambda([this]() {
-        const TSharedPtr<SWidget> Panel = ArtHud.HandPanel.Pin();
-        const float CanvasW = HudCanvas.IsValid() ? HudCanvas->GetCachedGeometry().GetLocalSize().X : 0.0f;
+      .Offset(TAttribute<FMargin>::CreateLambda([WeakSelf]() {
+        const AS08FlowGameMode* Self = WeakSelf.Get();
+        if (!Self) return FMargin(0.0f);
+        const TSharedPtr<SWidget> Panel = Self->ArtHud.HandPanel.Pin();
+        const float CanvasW = Self->HudCanvas.IsValid() ? Self->HudCanvas->GetCachedGeometry().GetLocalSize().X : 0.0f;
         const float PanelW = Panel.IsValid() ? Panel->GetDesiredSize().X : 0.0f;
-        return FMargin(S09TurnHud::HandPanelLeft(CanvasW, PanelW, HandObstacleRightSu()), 0.0f, 0.0f, 0.0f);
+        return FMargin(S09TurnHud::HandPanelLeft(CanvasW, PanelW, Self->HandObstacleRightSu()), 0.0f, 0.0f, 0.0f);
       }))
       .AutoSize(true)
       [SAssignNew(HandPanelBorder, SBorder)
@@ -6106,7 +6203,10 @@ void AS08FlowGameMode::BuildHudWidgets() {
   Canvas->AddSlot()
       .Anchors(FAnchors(0.5f, 1.0f))
       .Alignment(FVector2D(0.5f, 1.0f))
-      .Offset(TAttribute<FMargin>::CreateLambda([this]() { return UmHudToastOffset(); }))  // VS-2: the stack (ВР-H06)
+      .Offset(TAttribute<FMargin>::CreateLambda([WeakSelf]() {
+        const AS08FlowGameMode* Self = WeakSelf.Get();
+        return Self ? Self->UmHudToastOffset() : FMargin(0.0f);
+      }))  // VS-2: the stack (ВР-H06)
       .AutoSize(true)
       [SAssignNew(ToastHudBorder, SBorder)
            .BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
@@ -6187,43 +6287,49 @@ void AS08FlowGameMode::BuildLobbyPanel() {
            TEXT("signed in as %s"), *Flow->GetUsername())))
            .Font(FCoreStyle::GetDefaultFontStyle("Regular", 14))];
   // S10/GD-039: the same visible mode control as the legacy panel.
+  TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
   {
     TSharedRef<SHorizontalBox> ModeRow = SNew(SHorizontalBox);
     ModeRow->AddSlot().AutoWidth().Padding(0, 0, 8, 0)
         [SNew(STextBlock).Text(FText::FromString(TEXT("mode:")))];
     ModeRow->AddSlot().AutoWidth().Padding(0, 0, 10, 0)
         [SNew(SCheckBox)
-             .IsChecked_Lambda([this]() {
-               return LobbyCreateMode == TEXT("ONE_V_ONE") ? ECheckBoxState::Checked
-                                                           : ECheckBoxState::Unchecked;
+             .IsChecked_Lambda([WeakSelf]() {
+               const AS08FlowGameMode* Self = WeakSelf.Get();
+               return Self && Self->LobbyCreateMode == TEXT("ONE_V_ONE") ? ECheckBoxState::Checked
+                                                                         : ECheckBoxState::Unchecked;
              })
-             .OnCheckStateChanged_Lambda([this](ECheckBoxState) {
-               LobbyCreateMode = TEXT("ONE_V_ONE");
+             .OnCheckStateChanged_Lambda([WeakSelf](ECheckBoxState) {
+               if (AS08FlowGameMode* Self = WeakSelf.Get()) Self->LobbyCreateMode = TEXT("ONE_V_ONE");
              })
              .Content()[SNew(STextBlock).Text(FText::FromString(TEXT("ONE_V_ONE")))]];
     ModeRow->AddSlot().AutoWidth()
         [SNew(SCheckBox)
-             .IsChecked_Lambda([this]() {
-               return LobbyCreateMode == TEXT("VS_AI") ? ECheckBoxState::Checked
-                                                       : ECheckBoxState::Unchecked;
+             .IsChecked_Lambda([WeakSelf]() {
+               const AS08FlowGameMode* Self = WeakSelf.Get();
+               return Self && Self->LobbyCreateMode == TEXT("VS_AI") ? ECheckBoxState::Checked
+                                                                     : ECheckBoxState::Unchecked;
              })
-             .OnCheckStateChanged_Lambda([this](ECheckBoxState) {
-               LobbyCreateMode = TEXT("VS_AI");
+             .OnCheckStateChanged_Lambda([WeakSelf](ECheckBoxState) {
+               if (AS08FlowGameMode* Self = WeakSelf.Get()) Self->LobbyCreateMode = TEXT("VS_AI");
              })
              .Content()[SNew(STextBlock).Text(FText::FromString(TEXT("VS_AI (bot)")))]];
     CommandBox->AddSlot().AutoHeight().Padding(0, 2)[ModeRow];
   }
   CommandBox->AddSlot().AutoHeight().Padding(0, 2)
       [SNew(SButton).Text(FText::FromString(TEXT("CREATE ROOM")))
-           .OnClicked_Lambda([this]() {
-             if (Flow.IsValid()) Flow->CreateRoom(LobbyCreateMode);
+           .OnClicked_Lambda([WeakSelf]() {
+             AS08FlowGameMode* Self = WeakSelf.Get();
+             if (Self && Self->Flow.IsValid()) Self->Flow->CreateRoom(Self->LobbyCreateMode);
              return FReply::Handled();
            })];
   CommandBox->AddSlot().AutoHeight().Padding(0, 2)
       [SNew(STextBlock)
-           .Text_Lambda([this]() {
-             return FText::FromString(TEXT("creates: ") + LobbyCreateMode +
-                                      (LobbyCreateMode == TEXT("VS_AI")
+           .Text_Lambda([WeakSelf]() {
+             const AS08FlowGameMode* Self = WeakSelf.Get();
+             if (!Self) return FText::GetEmpty();
+             return FText::FromString(TEXT("creates: ") + Self->LobbyCreateMode +
+                                      (Self->LobbyCreateMode == TEXT("VS_AI")
                                            ? TEXT(" - the server bot joins on start")
                                            : TEXT("")));
            })
@@ -6236,18 +6342,20 @@ void AS08FlowGameMode::BuildLobbyPanel() {
   JoinRow->AddSlot().FillWidth(0.55f)[CodeRef];
   JoinRow->AddSlot().AutoWidth().Padding(6, 0, 0, 0)
       [SNew(SButton).Text(FText::FromString(TEXT("JOIN BY CODE")))
-           .OnClicked_Lambda([this]() {
-             if (Flow.IsValid() && LobbyCodeBox.IsValid()) {
-               Flow->JoinRoomByCode(
-                   LobbyCodeBox.Pin()->GetText().ToString().TrimStartAndEnd());
+           .OnClicked_Lambda([WeakSelf]() {
+             AS08FlowGameMode* Self = WeakSelf.Get();
+             if (Self && Self->Flow.IsValid() && Self->LobbyCodeBox.IsValid()) {
+               Self->Flow->JoinRoomByCode(
+                   Self->LobbyCodeBox.Pin()->GetText().ToString().TrimStartAndEnd());
              }
              return FReply::Handled();
            })];
   CommandBox->AddSlot().AutoHeight().Padding(0, 2)[JoinRow];
   CommandBox->AddSlot().AutoHeight().Padding(0, 2)
       [SNew(SButton).Text(FText::FromString(TEXT("RECOVER MY ROOM")))
-           .OnClicked_Lambda([this]() {
-             if (Flow.IsValid()) Flow->EnterLobby();
+           .OnClicked_Lambda([WeakSelf]() {
+             AS08FlowGameMode* Self = WeakSelf.Get();
+             if (Self && Self->Flow.IsValid()) Self->Flow->EnterLobby();
              return FReply::Handled();
            })];
   CommandBox->AddSlot().AutoHeight().Padding(0, 8, 0, 0)
@@ -6893,18 +7001,19 @@ void AS08FlowGameMode::RefreshHud() {
       AddBigLine(FS09Reason::Make(TEXT("why.defense.none")).Text(), FLinearColor(1.0f, 0.55f, 0.35f, 1.0f));
     }
     AddLine(TEXT("1-9 picks a defense card; Enter defends; N = NO DEFENSE"));
+    TWeakObjectPtr<AS08FlowGameMode> WeakSelfDef(this);
     CommandBox->AddSlot().AutoHeight().Padding(0, 6, 0, 0)
         [SNew(SHorizontalBox) +
          SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 8, 0)
              [MakeHudPress(
                   FName(TEXT("hud.defense.play")),
-                  [this]() {
-                    if (HudBusyReason().IsSet()) return HudBusyReason();
-                    const bool bOpen = CommandUi.Combat.bHasTimeoutAt && CommandUi.Combat.SecondsUntilDeadline() > 0.0;
-                    return bOpen ? FS09Reason() : FS09Reason::Make(TEXT("why.deadline.passed"));
+                  [WeakSelfDef]() {
+                    // AUD-P0-23: server is authoritative for defense deadline; never lock out by local clock.
+                    const AS08FlowGameMode* Self = WeakSelfDef.Get();
+                    return Self ? Self->HudBusyReason() : FS09Reason();
                   },
-                  [this]() {
-                    ConfirmCombat();
+                  [WeakSelfDef]() {
+                    if (AS08FlowGameMode* Self = WeakSelfDef.Get()) Self->ConfirmCombat();
                   },
                   FMargin(14, 8), FLinearColor::White,
                   SNew(STextBlock).Text(FText::FromString(TEXT("PLAY DEFENSE (Enter)")))
@@ -6912,13 +7021,12 @@ void AS08FlowGameMode::RefreshHud() {
          SHorizontalBox::Slot().AutoWidth()
              [MakeHudPress(
                   FName(TEXT("hud.defense.none")),
-                  [this]() {
-                    if (HudBusyReason().IsSet()) return HudBusyReason();
-                    const bool bOpen = CommandUi.Combat.bHasTimeoutAt && CommandUi.Combat.SecondsUntilDeadline() > 0.0;
-                    return bOpen ? FS09Reason() : FS09Reason::Make(TEXT("why.deadline.passed"));
+                  [WeakSelfDef]() {
+                    const AS08FlowGameMode* Self = WeakSelfDef.Get();
+                    return Self ? Self->HudBusyReason() : FS09Reason();
                   },
-                  [this]() {
-                    NoDefenseCommand();
+                  [WeakSelfDef]() {
+                    if (AS08FlowGameMode* Self = WeakSelfDef.Get()) Self->NoDefenseCommand();
                   },
                   FMargin(14, 8), FLinearColor::White,
                   SNew(STextBlock).Text(FText::FromString(TEXT("NO DEFENSE (N)")))

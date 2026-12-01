@@ -6,6 +6,7 @@
 #include "../S08IconMotion.h"
 #include "UmDeckRow.h"
 #include "UmGameHud.h"
+#include "UmHudScale.h"
 #include "UmHudStatusLine.h"
 #include "UmHudTheme.h"
 #include "UmText.h"
@@ -386,7 +387,8 @@ void UUmHudCombatCenter::Relayout() {
       const bool bStamp = L.bCancelled && L.bStamp;
       UmCenterShow(Mark, bStamp);
       if (bStamp) {
-        if (Mark->GetIconId() != FName(TEXT("marker-x-stamp")) && Mark->SetIcon(FName(TEXT("marker-x-stamp")), StampSu, 24)) {
+        const int32 StampPx = S08IconMotion::ExportSizePx(StampSu, UmHudScale::Current().PxPerSu());
+        if (Mark->GetIconId() != FName(TEXT("marker-x-stamp")) && Mark->SetIcon(FName(TEXT("marker-x-stamp")), StampSu, StampPx)) {
           Mark->SetDisplaySizeSu(StampSu);
         }
         const FString Key = FString::Printf(TEXT("%d:%d"), Model.Seq, Index);

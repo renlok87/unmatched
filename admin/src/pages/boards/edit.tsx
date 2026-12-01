@@ -1,55 +1,33 @@
 import React from 'react';
-import { IResourceComponentsProps, useGo, useInvalidate } from '@refinedev/core';
-import { Form, Input, InputNumber, Select, Divider, message, Typography, Space, Button, Spin, Tabs, Alert } from 'antd';
+import { type IResourceComponentsProps, useGo, useInvalidate } from '@refinedev/core';
+import { AutoComplete, Form, Input, InputNumber, Divider, message, Typography, Space, Button, Spin, Tabs, Alert } from 'antd';
 import { useParams } from 'react-router-dom';
-import { client } from '../../providers/dataProvider';
+import { dataProvider, type AdminBoardDetail } from '../../providers/dataProvider';
+import { formatErrorMessage } from '../../providers/graphqlConfig';
 import { JsonEditor } from '../../components/common/JsonEditor';
 
-const { Option } = Select;
-
-const SETS = [
+const SUGGESTED_SETS = [
+  'Battle of Legends, Volume One',
+  'Battle of Legends, Volume Two',
+  'Cobble & Fog',
+  'Robin Hood vs. Bigfoot',
+  'Redemption Row',
   'Битва легенд. Том первый',
   'Битва легенд. Том второй',
   'Битва легенд. Том третий',
   'Спецвыпуск',
 ];
 
-const GET_BOARD = `
-  query GetBoard($id: String!) {
-    adminBoard(id: $id) {
-      id
-      name
-      nameEn
-      nameRu
-      set
-      width
-      height
-      cells
-      features
-      imageUrl
-      imageUrlDark
-      createdAt
-      updatedAt
-    }
-  }
-`;
-
-const UPDATE_BOARD_MUTATION = `
-  mutation UpdateBoard($id: String!, $input: UpdateBoardInput!) {
-    updateBoard(id: $id, input: $input) {
-      id
-      name
-      nameEn
-      nameRu
-      set
-      width
-      height
-      imageUrl
-      imageUrlDark
-      createdAt
-    }
-  }
-`;
+interface BoardEditFormValues {
+  name: string;
+  nameEn: string;
+  nameRu: string;
+  set: string;
+  width: number;
+  height: number;
+  imageUrl?: string | null;
+  imageUrlDark?: string | null;
+}
 
 // JSON-поля приходят с бэкенда сериализованными строками — парсим и
 // форматируем для редактора; null/невалидное значение -> fallback.
@@ -86,11 +64,11 @@ const boardHasTopology = (cells: unknown): boolean => {
 };
 
 export const BoardEdit: React.FC<IResourceComponentsProps> = () => {
-  const [form] = Form.useForm();
+  const [form] = Form.useForm<BoardEditFormValues>();
   const go = useGo();
   const invalidate = useInvalidate();
   const { id } = useParams<{ id: string }>();
-  const [boardData, setBoardData] = React.useState<any>(null);
+  const [boardData, setBoardData] = React.useState<AdminBoardDetail | null>(null);
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
@@ -98,36 +76,48 @@ export const BoardEdit: React.FC<IResourceComponentsProps> = () => {
 
   const [cellsValue, setCellsValue] = React.useState('[]');
   const [featuresValue, setFeaturesValue] = React.useState('{}');
-  // ENV-MAPS: топологическая доска — только чтение (см. boardHasTopology)
   const topologyLocked = boardHasTopology(boardData?.cells);
 
-  // Fetch board data directly
   React.useEffect(() => {
-    if (id) {
-      setIsLoading(true);
-      setError(null);
+    if (!id) return;
+    let cancelled = false;
+    setIsLoading(true);
+    setError(null);
 
-      client.query(GET_BOARD, { id }).toPromise().then((result) => {
-        setIsLoading(false);
-
-        if (result.error) {
-          console.error('[BoardEdit] GraphQL error:', result.error);
-          setError(result.error.message || 'Failed to fetch board');
-        } else if (result.data?.adminBoard) {
-          const board = result.data.adminBoard;
-          setBoardData(board);
-          form.setFieldsValue(board);
-          setCellsValue(toPretty(board.cells, '[]'));
-          setFeaturesValue(toPretty(board.features, '{}'));
-        } else {
+    dataProvider
+      .getOne<AdminBoardDetail>({ resource: 'boards', id })
+      .then(({ data: board }) => {
+        if (cancelled) return;
+        if (!board) {
           setError('No board data returned');
+          return;
         }
-      }).catch((err) => {
+        setBoardData(board);
+        form.setFieldsValue({
+          name: board.name,
+          nameEn: board.nameEn,
+          nameRu: board.nameRu,
+          set: board.set,
+          width: board.width,
+          height: board.height,
+          imageUrl: board.imageUrl ?? undefined,
+          imageUrlDark: board.imageUrlDark ?? undefined,
+        });
+        setCellsValue(toPretty(board.cells, '[]'));
+        setFeaturesValue(toPretty(board.features, '{}'));
+      })
+      .catch((err) => {
+        if (cancelled) return;
         console.error('[BoardEdit] Fetch error:', err);
-        setError(err.message || 'Failed to fetch board');
-        setIsLoading(false);
+        setError(formatErrorMessage(err, 'Failed to fetch board'));
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoading(false);
       });
-    }
+
+    return () => {
+      cancelled = true;
+    };
   }, [id, form]);
 
   const handleCellsChange = (value: string | undefined) => {
@@ -138,7 +128,7 @@ export const BoardEdit: React.FC<IResourceComponentsProps> = () => {
     setFeaturesValue(value || '{}');
   };
 
-  const onFinish = (values: any) => {
+  const onFinish = (values: BoardEditFormValues) => {
     if (!id) {
       message.error('No board ID provided');
       return;
@@ -148,8 +138,6 @@ export const BoardEdit: React.FC<IResourceComponentsProps> = () => {
       return;
     }
 
-    // JSON-поля бэкенд принимает строками (String в UpdateBoardInput) —
-    // валидируем парсингом и отправляем компактную строку.
     let cells: string;
     let features: string;
     try {
@@ -167,29 +155,27 @@ export const BoardEdit: React.FC<IResourceComponentsProps> = () => {
 
     setIsUpdating(true);
 
-    // Direct mutation call
-    client.mutation(UPDATE_BOARD_MUTATION, {
-      id,
-      input: {
-        ...values,
-        cells,
-        features,
-      }
-    }).toPromise().then((result) => {
-      setIsUpdating(false);
-
-      if (result.error) {
-        console.error('[BoardEdit] Update error:', result.error);
-        message.error(`Error: ${result.error.message}`);
-      } else {
+    dataProvider
+      .update({
+        resource: 'boards',
+        id,
+        variables: {
+          ...values,
+          cells,
+          features,
+        },
+      })
+      .then(() => {
         message.success('Board updated successfully');
         invalidate({ resource: 'boards', invalidates: ['list', 'detail'] });
-      }
-    }).catch((err) => {
-      console.error('[BoardEdit] Update mutation error:', err);
-      message.error(`Error: ${err.message}`);
-      setIsUpdating(false);
-    });
+      })
+      .catch((err) => {
+        console.error('[BoardEdit] Update error:', err);
+        message.error(`Error: ${formatErrorMessage(err)}`);
+      })
+      .finally(() => {
+        setIsUpdating(false);
+      });
   };
 
   const cellsTemplate = {
@@ -270,15 +256,15 @@ export const BoardEdit: React.FC<IResourceComponentsProps> = () => {
         <Form.Item
           label="Set"
           name="set"
-          rules={[{ required: true, message: 'Please select a set!' }]}
+          rules={[{ required: true, message: 'Please enter or select a set!' }]}
         >
-          <Select placeholder="Select set">
-            {SETS.map((set) => (
-              <Option key={set} value={set}>
-                {set}
-              </Option>
-            ))}
-          </Select>
+          <AutoComplete
+            options={SUGGESTED_SETS.map((value) => ({ value }))}
+            placeholder="Select or type set name"
+            filterOption={(input, option) =>
+              (option?.value ?? '').toLowerCase().includes(input.toLowerCase())
+            }
+          />
         </Form.Item>
 
         <Form.Item
@@ -286,7 +272,7 @@ export const BoardEdit: React.FC<IResourceComponentsProps> = () => {
           name="width"
           rules={[{ required: true, message: 'Please input board width!' }]}
         >
-          <InputNumber min={3} max={10} style={{ width: '100%' }} placeholder="Enter width (3-10)" />
+          <InputNumber min={3} max={50} style={{ width: '100%' }} placeholder="Enter width (3-50)" />
         </Form.Item>
 
         <Form.Item
@@ -294,7 +280,7 @@ export const BoardEdit: React.FC<IResourceComponentsProps> = () => {
           name="height"
           rules={[{ required: true, message: 'Please input board height!' }]}
         >
-          <InputNumber min={3} max={10} style={{ width: '100%' }} placeholder="Enter height (3-10)" />
+          <InputNumber min={3} max={50} style={{ width: '100%' }} placeholder="Enter height (3-50)" />
         </Form.Item>
 
         <Divider />

@@ -12,6 +12,7 @@
 #include "../S08BoardModel.h"
 #include "../S08IconMotion.h"
 #include "UmGameHud.h"
+#include "UmHudScale.h"
 #include "UmHudTheme.h"
 #include "UmText.h"
 #include "Blueprint/WidgetTree.h"
@@ -459,7 +460,8 @@ bool UUmHudHand::Initialize() {
     RibbonText->SetColorAndOpacity(Primary);
     RibbonText->SetText(UmText::Get(EUmTable::Hud, TEXT("hud.slot.boost")));
   }
-  if (RibbonIcon && RibbonIcon->SetIcon(TEXT("marker-status"), 24.0f, 24)) {
+  const int32 RibbonPx = S08IconMotion::ExportSizePx(24.0f, UmHudScale::Current().PxPerSu());
+  if (RibbonIcon && RibbonIcon->SetIcon(TEXT("marker-status"), 24.0f, RibbonPx)) {
     RibbonIcon->SetDisplaySizeSu(24.0f);
     RibbonIcon->ShowAtRest();
   }
@@ -469,8 +471,9 @@ bool UUmHudHand::Initialize() {
   // slice 18 (blind reviews s16 / s17: «Рука 5/7 - a blue pill of another set»): the table look's count plate in the
   // panels' dark stone with the 1 px gold rim
   if (CountPlate && S08ArtLook::HudTable()) {
-    CountPlate->SetBrush(FSlateRoundedBoxBrush(FLinearColor(0.035f, 0.035f, 0.032f, 0.92f), 6.0f,
-                                               FLinearColor::FromSRGBColor(FColor(212, 170, 92)), 1.0f));
+    FLinearColor Stone = Theme.Color(TEXT("panel.bg"));
+    Stone.A = 0.92f;
+    CountPlate->SetBrush(FSlateRoundedBoxBrush(Stone, 6.0f, Theme.Color(TEXT("team.p1")), 1.0f));
   }
   if (Row) Row->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
   // the cards take the pointer, the hand only hears it (moves and the wheel bubble up from them)

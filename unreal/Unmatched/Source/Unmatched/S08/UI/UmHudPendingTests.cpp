@@ -1062,4 +1062,46 @@ bool FUmHudFixesVs3Test::RunTest(const FString&) {
   return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmHudPendingDynamicOptionsTest,
+    "Unmatched.S08.Hud.Pending.DynamicOptions CHOOSE_ONE with > 6 options dynamically grows OptionPool and scrolls",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FUmHudPendingDynamicOptionsTest::RunTest(const FString&) {
+  using namespace UmPendingTest;
+  FWorld World(TEXT("UmPendingDynamicOptions"));
+  if (!TestNotNull(TEXT("test world"), World.World)) return false;
+  UUmHudPending* Pending = CreateWidget<UUmHudPending>(World.World, UUmHudPending::StaticClass());
+  if (!TestNotNull(TEXT("pending widget"), Pending)) return false;
+
+  FUmPendingFrame F;
+  F.bClassS = false;
+  F.PxPerSu = 1.0f;
+  F.CanvasSu = FVector2D(1920.0, 1080.0);
+  F.TopSu = 80.0f;
+  F.ModalWidthSu = 640.0f;
+  F.ModalCapSu = 340.0f;
+  Pending->SetFrame(F);
+
+  FUmPendingModel M;
+  M.View = EUmPendingView::Modal;
+  M.Body = EUmPendingBody::Options;
+  M.Kind = TEXT("CHOOSE_ONE");
+  M.HeadId = TEXT("yennenga-damage:test:1");
+  M.Title = TEXT("Yennenga");
+  M.Text = TEXT("Choose how much damage to redirect.");
+  M.bConfirm = true;
+  for (int32 I = 0; I < 8; ++I) {
+    M.Options.Add(FString::Printf(TEXT("Option %d"), I + 1));
+  }
+  Pending->ApplyModel(M);
+
+  for (int32 I = 0; I < 8; ++I) {
+    UUmButton* Opt = Pending->GetOption(I);
+    if (TestNotNull(FString::Printf(TEXT("option %d pooled dynamically"), I), Opt)) {
+      TestNotEqual(FString::Printf(TEXT("option %d visible"), I), Opt->GetVisibility(), ESlateVisibility::Collapsed);
+    }
+  }
+  TestTrue(TEXT("8 options exceed ModalCapSu and enable scroll"), Pending->GetPlan().ScrollSu > 0.0f);
+  return true;
+}
+
 #endif  // WITH_AUTOMATION_TESTS

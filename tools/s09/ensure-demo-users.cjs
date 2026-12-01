@@ -2,21 +2,18 @@
 // Random passwords are written to backend/.env (gitignored) as
 // S09_DEMO_HOST_EMAIL/PASSWORD and S09_DEMO_JOINER_EMAIL/PASSWORD - never
 // printed, never on any command line.
-const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { loadEnvFile, updateEnvFileAtomic } = require(path.resolve(__dirname, '..', '_lib', 'env.cjs'));
 // Resolve against backend/node_modules (script lives in tools/s09).
 const backendModules = path.resolve(__dirname, '..', '..', 'backend', 'node_modules');
 const bcrypt = require(path.join(backendModules, 'bcrypt'));
 const { PrismaClient } = require(path.join(backendModules, '@prisma', 'client'));
 
-for (const line of fs.readFileSync(path.resolve(__dirname, '..', '..', 'backend', '.env'), 'utf8').split(/\r?\n/)) {
-  const m = line.match(/^([A-Z_]+)=(.*)$/);
-  if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
-}
+const envPath = path.resolve(__dirname, '..', '..', 'backend', '.env');
+Object.assign(process.env, loadEnvFile(envPath, process.env));
 
 const prisma = new PrismaClient();
-const envPath = path.resolve(__dirname, '..', '..', 'backend', '.env');
 
 async function upsert(email) {
   const password = crypto.randomBytes(18).toString('hex');
@@ -30,14 +27,7 @@ async function upsert(email) {
 }
 
 function setEnv(keys) {
-  const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
-  for (const [key, value] of Object.entries(keys)) {
-    const prefix = `${key}=`;
-    const index = lines.findIndex((line) => line.startsWith(prefix));
-    if (index >= 0) lines[index] = prefix + value;
-    else lines.push(prefix + value);
-  }
-  fs.writeFileSync(envPath, lines.join('\n'), 'utf8');
+  updateEnvFileAtomic(envPath, keys);
 }
 
 async function main() {

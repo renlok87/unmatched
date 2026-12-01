@@ -74,7 +74,9 @@ public:
   const TArray<FString>& GetSentFramesForTest() const { return SentFramesForTest; }
   /** The exact callable the socket's OnClosed / OnConnectionError bindings
    *  run (it may outlive this object, as a socket callback does). */
-  TFunction<void(int32, const FString&)> TransportEndedHandlerForTest() { return MakeTransportEndedHandler(); }
+  TFunction<void(int32, const FString&)> TransportEndedHandlerForTest() {
+    return MakeTransportEndedHandler(ActiveSocketSerial);
+  }
 #endif
 
 private:
@@ -85,7 +87,7 @@ private:
   /** The socket closed or failed: drop the ack and the operations, tell the owner (OnClosedTransport). */
   void HandleTransportEnded(int32 StatusCode, const FString& Reason);
   /** The socket's close / error callback: HandleTransportEnded on the game thread while this object lives. */
-  TFunction<void(int32, const FString&)> MakeTransportEndedHandler();
+  TFunction<void(int32, const FString&)> MakeTransportEndedHandler(uint64 Serial);
   /** Best-effort graphql-transport-ws "complete" for an operation id. */
   void SendComplete(const FString& OperationId);
   /** "message" fields from a GraphQL errors[] array, joined with '; '.
@@ -101,6 +103,7 @@ private:
   TSharedPtr<IWebSocket> Socket;
   TMap<FString, FPending> Pending;
   int32 NextOperationId = 0;
+  uint64 ActiveSocketSerial = 0;
   bool bAcked = false;
   /** The socket reported its end (closed / failed) or Close() asked for it: the destructor does not close it again. */
   bool bSocketEnded = false;

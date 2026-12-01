@@ -9,8 +9,9 @@
 #include "UI/UmCardMedia.h"
 
 namespace {
-// 2026-10-21 playtest F3f: nameEn / nameRu - the name is the technical unique key «<Map> · original map»
-const TCHAR* BootBoardsQuery = TEXT("query BL($limit: Int) { boardList(limit: $limit) { items { id name nameEn nameRu } } }");
+// Contract 2.1 (AUD-P1-18): read-only catalogBoards (Prisma CUIDs + topological boards).
+const TCHAR* BootBoardsQuery =
+    TEXT("query BL($limit: Int) { catalogBoards(limit: $limit) { items { id name nameEn nameRu hasTopology } } }");
 const TCHAR* BootServerInfoQuery = TEXT("query SI { serverInfo { protocol } }");
 const TCHAR* BootActiveGameQuery =
     TEXT("query MA($status: GameStatus) { myGames(filters: { status: $status }) {")
@@ -28,7 +29,7 @@ void FS08FlowController::FetchBoards() {
              if (AuthGeneration != Gen) return;  // another session's answer
              const TSharedPtr<FJsonObject>* List = nullptr;
              const TArray<TSharedPtr<FJsonValue>>* Items = nullptr;
-             if (!bOk || !Data.IsValid() || !Data->TryGetObjectField(TEXT("boardList"), List) || !List ||
+             if (!bOk || !Data.IsValid() || !Data->TryGetObjectField(TEXT("catalogBoards"), List) || !List ||
                  !(*List)->TryGetArrayField(TEXT("items"), Items) || !Items) {
                BoardsState = EBootQuery::Failed;
                Trace(TEXT("BOARDS failed: ") + (Errors.Num() ? Errors[0].Message : FString(TEXT("no list"))));
@@ -66,6 +67,13 @@ const TMap<FString, FString>& FS08FlowController::GetBoardNames() const {
     }
   }
   return BoardNames;
+}
+
+FString FS08FlowController::GetBoardKeyName(const FString& BoardId) const {
+  const FBoardRowNames* Row = BoardRows.Find(BoardId);
+  if (!Row) return FString();
+  const FString En = Row->NameEn.TrimStartAndEnd();
+  return !En.IsEmpty() ? En : Row->Name.TrimStartAndEnd();
 }
 
 void FS08FlowController::FetchServerInfo() {
@@ -113,22 +121,23 @@ void FS08FlowController::FetchActiveGame() {
              for (const TSharedPtr<FJsonValue>& Value : *Games) {
                const TSharedPtr<FJsonObject>* Game = nullptr;
                if (!Value.IsValid() || !Value->TryGetObject(Game) || !Game->IsValid()) continue;
-               if ((*Game)->GetStringField(TEXT("status")) != TEXT("IN_PROGRESS")) continue;
+               FString Status;
+               if (!(*Game)->TryGetStringField(TEXT("status"), Status) || Status != TEXT("IN_PROGRESS")) continue;
                ActiveGameRow = *Game;
-               ActiveGame.GameId = (*Game)->GetStringField(TEXT("id"));
-               ActiveGame.Status = (*Game)->GetStringField(TEXT("status"));
-               ActiveGame.Mode = (*Game)->GetStringField(TEXT("mode"));
-               ActiveGame.HostId = (*Game)->GetStringField(TEXT("hostId"));
-               ActiveGame.BoardId = (*Game)->GetStringField(TEXT("boardId"));
+               (*Game)->TryGetStringField(TEXT("id"), ActiveGame.GameId);
+               ActiveGame.Status = Status;
+               (*Game)->TryGetStringField(TEXT("mode"), ActiveGame.Mode);
+               (*Game)->TryGetStringField(TEXT("hostId"), ActiveGame.HostId);
+               (*Game)->TryGetStringField(TEXT("boardId"), ActiveGame.BoardId);
                const TArray<TSharedPtr<FJsonValue>>* Players = nullptr;
                if ((*Game)->TryGetArrayField(TEXT("players"), Players) && Players) {
                  for (const TSharedPtr<FJsonValue>& P : *Players) {
                    const TSharedPtr<FJsonObject>* Player = nullptr;
                    if (!P.IsValid() || !P->TryGetObject(Player) || !Player->IsValid()) continue;
                    FS08RoomPlayer Entry;
-                   Entry.UserId = (*Player)->GetStringField(TEXT("userId"));
-                   Entry.Username = (*Player)->GetStringField(TEXT("username"));
-                   Entry.HeroId = (*Player)->GetStringField(TEXT("heroId"));
+                   (*Player)->TryGetStringField(TEXT("userId"), Entry.UserId);
+                   (*Player)->TryGetStringField(TEXT("username"), Entry.Username);
+                   (*Player)->TryGetStringField(TEXT("heroId"), Entry.HeroId);
                    ActiveGame.Players.Add(MoveTemp(Entry));
                  }
                }

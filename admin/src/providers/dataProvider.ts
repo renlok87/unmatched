@@ -1,18 +1,181 @@
-import { DataProvider } from '@refinedev/core';
-import { createClient, fetchExchange, gql } from 'urql';
+import type { BaseRecord, DataProvider } from '@refinedev/core';
+import { createClient, fetchExchange, gql, type TypedDocumentNode } from 'urql';
+import { clearAuthTokens, refreshAccessToken } from './authProvider';
+import { GRAPHQL_URL, type GraphQLErrorItem } from './graphqlConfig';
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3000';
+const getToken = (): string | null => localStorage.getItem('accessToken');
 
-const getToken = () => localStorage.getItem('accessToken');
+interface GraphQLRawEnvelope {
+  errors?: GraphQLErrorItem[];
+}
+
+function responseNeedsTokenRefresh(status: number, body: GraphQLRawEnvelope | null): boolean {
+  const codes = (body?.errors ?? [])
+    .map((e) => e?.extensions?.code)
+    .filter((c): c is string => typeof c === 'string');
+  if (status === 403 || codes.includes('FORBIDDEN')) return false;
+  return status === 401 || codes.includes('UNAUTHENTICATED');
+}
+
+/**
+ * Custom fetch transport for urql providing automatic single-flight JWT refresh on
+ * HTTP 401 / UNAUTHENTICATED without retrying FORBIDDEN (403) errors (AUD-P1-12 / AUD-ARC-06).
+ */
+const authFetch: typeof fetch = async (input, init) => {
+  const sendWithToken = (token: string | null) => {
+    const headers = new Headers(init?.headers);
+    if (token) headers.set('Authorization', `Bearer ${token}`);
+    else headers.delete('Authorization');
+    return fetch(input, { ...init, headers });
+  };
+
+  const first = await sendWithToken(getToken());
+  let parsed: GraphQLRawEnvelope | null = null;
+  if (first.status === 401 || (first.headers.get('content-type') ?? '').includes('application/json')) {
+    try {
+      parsed = (await first.clone().json()) as GraphQLRawEnvelope;
+    } catch {
+      parsed = null;
+    }
+  }
+
+  if (!responseNeedsTokenRefresh(first.status, parsed)) {
+    return first;
+  }
+
+  const newToken = await refreshAccessToken();
+  if (!newToken) {
+    clearAuthTokens();
+    return first;
+  }
+
+  return sendWithToken(newToken);
+};
 
 export const client = createClient({
-  url: `${BACKEND_URL}/graphql`,
+  url: GRAPHQL_URL,
   exchanges: [fetchExchange],
+  fetch: authFetch,
   fetchOptions: () => {
     const token = getToken();
     return token ? { headers: { Authorization: `Bearer ${token}` } } : {};
   },
 });
+
+// Shared DTO interfaces for list/detail pages (AUD-P2-10)
+export interface AdminHeroListItem extends BaseRecord {
+  id: string;
+  name: string;
+  nameEn: string;
+  nameRu: string;
+  set: string;
+  health: number;
+  fighterType: string;
+  imageUrl?: string | null;
+  avatarUrl?: string | null;
+  createdAt: string;
+}
+
+export interface AdminHeroDetail extends AdminHeroListItem {
+  movement?: number | null;
+  color?: string | null;
+  ability?: string | null;
+  deckCards?: string | null;
+  properties?: string | null;
+  hasTokens?: boolean | null;
+  sidekicks?: string | null;
+  additionalMinis?: string | null;
+  characterCardUrl?: string | null;
+  miniModelUrl?: string | null;
+  updatedAt?: string;
+}
+
+export interface AdminCardListItem extends BaseRecord {
+  id: string;
+  name: string;
+  nameEn: string;
+  nameRu: string;
+  cardType: string;
+  subType?: string | null;
+  attackValue?: number | null;
+  defenseValue?: number | null;
+  boostValue?: number | null;
+  bannerName?: string | null;
+  count: number;
+  heroId?: string;
+  imageUrl?: string | null;
+  imageUrlRu?: string | null;
+  createdAt: string;
+}
+
+export interface AdminBoardListItem extends BaseRecord {
+  id: string;
+  name: string;
+  nameEn: string;
+  nameRu: string;
+  set: string;
+  width: number;
+  height: number;
+  imageUrl?: string | null;
+  imageUrlDark?: string | null;
+  createdAt: string;
+}
+
+export interface AdminBoardDetail extends AdminBoardListItem {
+  cells?: string | null;
+  features?: string | null;
+  updatedAt?: string;
+}
+
+export interface AdminUserListItem extends BaseRecord {
+  id: string;
+  username: string;
+  email: string;
+  avatar?: string | null;
+  role: string;
+  createdAt: string;
+  emailVerified?: string | boolean | null;
+  stats?: {
+    gamesPlayed: number;
+    gamesWon: number;
+    currentElo: number;
+  } | null;
+}
+
+export interface AdminGameListItem extends BaseRecord {
+  id: string;
+  code?: string | null;
+  mode: string;
+  status: string;
+  createdAt: string;
+  boardId: string;
+  boardName?: string | null;
+  gamePlayers: Array<{
+    username?: string | null;
+    avatar?: string | null;
+  }>;
+}
+
+export interface MatchmakingQueueItem extends BaseRecord {
+  id: string;
+  userId: string;
+  username: string;
+  avatar?: string | null;
+  mode: string;
+  elo: number;
+  joinedAt: string;
+  position: number;
+}
+
+export interface AuditLogItem extends BaseRecord {
+  id: string;
+  userId: string | null;
+  action: string;
+  ipAddress: string | null;
+  success: boolean;
+  timestamp: string;
+  metadata: string | Record<string, unknown> | null;
+}
 
 // GraphQL queries для каждого ресурса
 const GET_HEROES_LIST = gql`
@@ -250,6 +413,8 @@ const GET_GAMES_LIST = gql`
     gameList(page: $page, limit: $limit, search: $search, sortBy: $sortBy, sortOrder: $sortOrder) {
       items {
         id
+        code
+        mode
         status
         createdAt
         boardId
@@ -316,6 +481,7 @@ const CREATE_HERO = gql`
       ability
       hasTokens
       sidekicks
+      additionalMinis
       imageUrl
       avatarUrl
       characterCardUrl
@@ -340,6 +506,7 @@ const UPDATE_HERO = gql`
       ability
       hasTokens
       sidekicks
+      additionalMinis
       imageUrl
       avatarUrl
       characterCardUrl
@@ -456,45 +623,66 @@ const UPDATE_USER = gql`
   }
 `;
 
+interface PaginatedResult<T = BaseRecord> {
+  items: T[];
+  total: number;
+}
+
+type GqlDataRecord = Record<string, unknown>;
+
+function extractPaginated(root: GqlDataRecord, field: string, itemsKey: 'items' | 'users' = 'items'): PaginatedResult {
+  const bucket = root[field] as Record<string, unknown> | undefined;
+  const items = Array.isArray(bucket?.[itemsKey]) ? (bucket[itemsKey] as BaseRecord[]) : [];
+  const total = typeof bucket?.total === 'number' ? bucket.total : 0;
+  return { items, total };
+}
+
+function resolveRecordId(id: string | number | undefined, meta?: Record<string, unknown>): string | number | undefined {
+  if (id !== undefined && id !== '') return id;
+  if (typeof meta?.id === 'string' || typeof meta?.id === 'number') return meta.id;
+  if (typeof meta?.identifier === 'string' || typeof meta?.identifier === 'number') return meta.identifier;
+  return undefined;
+}
+
 export const dataProvider: DataProvider = {
   getList: async ({ resource, pagination, filters, sorters }) => {
-    let query;
-    let extractItems: (data: any) => { items: any[]; total: number };
+    let query: TypedDocumentNode<GqlDataRecord, Record<string, unknown>>;
+    let extractItems: (data: GqlDataRecord) => PaginatedResult;
     let supportsSearch = false;
 
     switch (resource) {
       case 'heroes':
         query = GET_HEROES_LIST;
-        extractItems = (data) => ({ items: data.heroList.items, total: data.heroList.total });
+        extractItems = (data) => extractPaginated(data, 'heroList');
         supportsSearch = true;
         break;
       case 'cards':
         query = GET_CARDS_LIST;
-        extractItems = (data) => ({ items: data.cardList.items, total: data.cardList.total });
+        extractItems = (data) => extractPaginated(data, 'cardList');
         supportsSearch = true;
         break;
       case 'boards':
         query = GET_BOARDS_LIST;
-        extractItems = (data) => ({ items: data.boardList.items, total: data.boardList.total });
+        extractItems = (data) => extractPaginated(data, 'boardList');
         supportsSearch = true;
         break;
       case 'users':
         query = GET_USERS_LIST;
-        extractItems = (data) => ({ items: data.userList.users, total: data.userList.total });
+        extractItems = (data) => extractPaginated(data, 'userList', 'users');
         supportsSearch = true;
         break;
       case 'games':
         query = GET_GAMES_LIST;
-        extractItems = (data) => ({ items: data.gameList.items, total: data.gameList.total });
+        extractItems = (data) => extractPaginated(data, 'gameList');
         supportsSearch = true;
         break;
       case 'matchmakingQueue':
         query = GET_MATCHMAKING_QUEUE;
-        extractItems = (data) => ({ items: data.matchmakingQueue.items, total: data.matchmakingQueue.total });
+        extractItems = (data) => extractPaginated(data, 'matchmakingQueue');
         break;
       case 'auditLogs':
         query = GET_AUDIT_LOGS;
-        extractItems = (data) => ({ items: data.auditLogs.items, total: data.auditLogs.total });
+        extractItems = (data) => extractPaginated(data, 'auditLogs');
         break;
       default:
         throw new Error(`No getList query found for resource: ${resource}`);
@@ -529,25 +717,19 @@ export const dataProvider: DataProvider = {
       }
     }
 
-    try {
-      const result = await client.query(query, variables).toPromise();
+    const result = await client.query<GqlDataRecord>(query, variables, { requestPolicy: 'network-only' }).toPromise();
 
-      if (result.error) {
-        console.error('[dataProvider] GraphQL error:', result.error);
-        throw result.error;
-      }
-
-      const { items, total } = extractItems(result.data || {});
-
-      return { data: items, total };
-    } catch (error) {
-      console.error(`[dataProvider] Error fetching ${resource}:`, error);
-      throw error;
+    if (result.error) {
+      console.error('[dataProvider] GraphQL error:', result.error);
+      throw result.error;
     }
+
+    const { items, total } = extractItems(result.data ?? {});
+    return { data: items as never[], total };
   },
 
   getOne: async ({ resource, id, meta }) => {
-    let query;
+    let query: TypedDocumentNode<GqlDataRecord, Record<string, unknown>>;
     let dataKey: string;
 
     switch (resource) {
@@ -575,38 +757,21 @@ export const dataProvider: DataProvider = {
         throw new Error(`No getOne query found for resource: ${resource}`);
     }
 
-    // Extract ID from various possible locations
-    let actualId = id;
-
-    // Try to get ID from different sources
-    if (!actualId && meta?.id) {
-      actualId = meta.id as string;
-    }
-    if (!actualId && (meta as any)?.identifier) {
-      actualId = (meta as any).identifier as string;
-    }
-
+    const actualId = resolveRecordId(id, meta as Record<string, unknown> | undefined);
     if (!actualId) {
-      console.error(`[dataProvider] No ID provided for ${resource}`, { id, meta });
       throw new Error(`No ID provided for resource: ${resource}`);
     }
 
-    try {
-      const result = await client.query(query, { id: actualId }).toPromise();
-
-      if (result.error) {
-        throw result.error;
-      }
-
-      return { data: result.data?.[dataKey] };
-    } catch (error) {
-      console.error(`[dataProvider] Error fetching ${resource} with id ${actualId}:`, error);
-      throw error;
+    const result = await client.query<GqlDataRecord>(query, { id: String(actualId) }, { requestPolicy: 'network-only' }).toPromise();
+    if (result.error) {
+      throw result.error;
     }
+
+    return { data: result.data?.[dataKey] as never };
   },
 
   create: async ({ resource, variables }) => {
-    let query;
+    let query: TypedDocumentNode<GqlDataRecord, Record<string, unknown>>;
     let dataKey: string;
 
     switch (resource) {
@@ -626,22 +791,16 @@ export const dataProvider: DataProvider = {
         throw new Error(`No create mutation found for resource: ${resource}`);
     }
 
-    try {
-      const result = await client.mutation(query, { input: variables }).toPromise();
-
-      if (result.error) {
-        throw result.error;
-      }
-
-      return { data: result.data?.[dataKey] };
-    } catch (error) {
-      console.error(`[dataProvider] Error creating ${resource}:`, error);
-      throw error;
+    const result = await client.mutation<GqlDataRecord>(query, { input: variables }).toPromise();
+    if (result.error) {
+      throw result.error;
     }
+
+    return { data: result.data?.[dataKey] as never };
   },
 
   update: async ({ resource, id, variables, meta }) => {
-    let query;
+    let query: TypedDocumentNode<GqlDataRecord, Record<string, unknown>>;
     let dataKey: string;
 
     switch (resource) {
@@ -665,31 +824,21 @@ export const dataProvider: DataProvider = {
         throw new Error(`No update mutation found for resource: ${resource}`);
     }
 
-    // Extract ID from various possible locations
-    let actualId = id;
-    if (!actualId && meta?.id) actualId = meta.id as string;
-
+    const actualId = resolveRecordId(id, meta as Record<string, unknown> | undefined);
     if (!actualId) {
-      console.error(`[dataProvider] No ID provided for update ${resource}`, { id, meta });
       throw new Error(`No ID provided for update resource: ${resource}`);
     }
 
-    try {
-      const result = await client.mutation(query, { id: actualId, input: variables }).toPromise();
-
-      if (result.error) {
-        throw result.error;
-      }
-
-      return { data: result.data?.[dataKey] };
-    } catch (error) {
-      console.error(`[dataProvider] Error updating ${resource}:`, error);
-      throw error;
+    const result = await client.mutation<GqlDataRecord>(query, { id: String(actualId), input: variables }).toPromise();
+    if (result.error) {
+      throw result.error;
     }
+
+    return { data: result.data?.[dataKey] as never };
   },
 
   deleteOne: async ({ resource, id, meta }) => {
-    let query;
+    let query: TypedDocumentNode<GqlDataRecord, Record<string, unknown>>;
 
     switch (resource) {
       case 'heroes':
@@ -705,30 +854,20 @@ export const dataProvider: DataProvider = {
         throw new Error(`No delete mutation found for resource: ${resource}`);
     }
 
-    // Extract ID from various possible locations
-    let actualId = id;
-    if (!actualId && meta?.id) actualId = meta.id as string;
-
+    const actualId = resolveRecordId(id, meta as Record<string, unknown> | undefined);
     if (!actualId) {
-      console.error(`[dataProvider] No ID provided for delete ${resource}`, { id, meta });
       throw new Error(`No ID provided for delete resource: ${resource}`);
     }
 
-    try {
-      const result = await client.mutation(query, { id: actualId }).toPromise();
-
-      if (result.error) {
-        throw result.error;
-      }
-
-      return { data: { id: actualId } as any };
-    } catch (error) {
-      console.error(`[dataProvider] Error deleting ${resource}:`, error);
-      throw error;
+    const result = await client.mutation<GqlDataRecord>(query, { id: String(actualId) }).toPromise();
+    if (result.error) {
+      throw result.error;
     }
+
+    return { data: { id: actualId } as never };
   },
 
-  getApiUrl: () => `${BACKEND_URL}/graphql`,
+  getApiUrl: () => GRAPHQL_URL,
 };
 
 export { gql };

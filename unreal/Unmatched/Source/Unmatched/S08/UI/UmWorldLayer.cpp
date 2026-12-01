@@ -148,21 +148,17 @@ FString DisplayNameOf(const FString& ServerName) {
       if ((*Entry)->TryGetStringField(TEXT("enSingle"), EnSingle) &&
           (*Entry)->TryGetStringField(bRu ? TEXT("ruSingle") : TEXT("enSingle"), Singular) &&
           (Base.Equals(En, ESearchCase::IgnoreCase) || Base.Equals(EnSingle, ESearchCase::IgnoreCase))) {
-        return Digits.IsEmpty() ? Singular : Singular + TEXT(" ") + Digits;
-      }
-      bool bNumbered = false;
-      // 2026-10-15 playtest: the card banner «Harpy» (no number) - the sidekick group's name («Гарпии»)
-      if (Digits.IsEmpty() && (*Entry)->TryGetBoolField(TEXT("numbered"), bNumbered) && bNumbered &&
-          (Base.Equals(TEXT("Harpies"), ESearchCase::IgnoreCase) || Base.Equals(TEXT("Harpy"), ESearchCase::IgnoreCase))) {
-        FString Name;
-        return (*Entry)->TryGetStringField(bRu ? TEXT("ru") : TEXT("en"), Name) && !Name.IsEmpty() ? Name : ServerName;
-      }
-      // the numbered sidekicks of the data are the Harpies (server labels "Harpies 1..3", the fighter name "Harpy")
-      if (!Digits.IsEmpty() && (*Entry)->TryGetBoolField(TEXT("numbered"), bNumbered) && bNumbered &&
-          (Base.Equals(TEXT("Harpies"), ESearchCase::IgnoreCase) || Base.Equals(TEXT("Harpy"), ESearchCase::IgnoreCase))) {
-        FFormatNamedArguments Args;
-        Args.Add(TEXT("number"), FText::AsNumber(FCString::Atoi(*Digits)));
-        return UmText::Format(EUmTable::Hud, TEXT("hud.plate.harpy_name"), Args).ToString();
+        if (Digits.IsEmpty()) {
+          // 2026-10-15 playtest: the card banner «Harpy» (no number) uses the sidekick group's name («Гарпии»)
+          bool bNumbered = false;
+          if ((*Entry)->TryGetBoolField(TEXT("numbered"), bNumbered) && bNumbered &&
+              Base.Equals(TEXT("Harpy"), ESearchCase::IgnoreCase)) {
+            FString GroupName;
+            if ((*Entry)->TryGetStringField(bRu ? TEXT("ru") : TEXT("en"), GroupName) && !GroupName.IsEmpty()) return GroupName;
+          }
+          return Singular;
+        }
+        return Singular + TEXT(" ") + Digits;
       }
     }
   }
@@ -221,20 +217,60 @@ namespace {
 UmTeamChip::FUmTeamChipBrushes WorldChips() {
   return UmTeamChip::Load(ChipSu, UmHudScale::Current().PxPerSu(), FCommandLine::Get());
 }
+
+TArray<TWeakObjectPtr<US08ArtTagWidget>>& LiveWorldTags() {
+  static TArray<TWeakObjectPtr<US08ArtTagWidget>> Tags;
+  return Tags;
+}
+
+TArray<TWeakObjectPtr<US08ArtPlateWidget>>& LiveWorldPlates() {
+  static TArray<TWeakObjectPtr<US08ArtPlateWidget>> Plates;
+  return Plates;
+}
+
+void ApplyWorldChipsToAll(const FUmHudScaleState&) {
+  const UmTeamChip::FUmTeamChipBrushes Chips = WorldChips();
+  LiveWorldTags().RemoveAll([](const TWeakObjectPtr<US08ArtTagWidget>& W) { return !W.IsValid(); });
+  LiveWorldPlates().RemoveAll([](const TWeakObjectPtr<US08ArtPlateWidget>& W) { return !W.IsValid(); });
+  if (!Chips.bReady) return;
+  for (const TWeakObjectPtr<US08ArtTagWidget>& W : LiveWorldTags()) {
+    if (US08ArtTagWidget* Tag = W.Get()) {
+      if (Tag->GetV2()) Tag->GetV2()->SetChipBrushes(Chips.Brushes[0], Chips.Brushes[1], Chips.Textures);
+    }
+  }
+  for (const TWeakObjectPtr<US08ArtPlateWidget>& W : LiveWorldPlates()) {
+    if (US08ArtPlateWidget* Plate = W.Get()) {
+      if (Plate->GetV2()) Plate->GetV2()->SetChipBrushes(Chips.Brushes[0], Chips.Brushes[1], Chips.Textures);
+    }
+  }
+}
+
+void EnsureWorldChipScaleListener() {
+  static bool bRegistered = false;
+  if (bRegistered) return;
+  bRegistered = true;
+  UmHudScale::OnUiScaleChanged().AddStatic(&ApplyWorldChipsToAll);
+}
 }  // namespace
 
 void SetupTag(US08ArtTagWidget& Tag) {
   if (!TagV2()) return;
   Tag.SetV2(true);
+  EnsureWorldChipScaleListener();
   const UmTeamChip::FUmTeamChipBrushes Chips = WorldChips();
   if (Chips.bReady && Tag.GetV2()) Tag.GetV2()->SetChipBrushes(Chips.Brushes[0], Chips.Brushes[1], Chips.Textures);
+  LiveWorldTags().RemoveAll([&Tag](const TWeakObjectPtr<US08ArtTagWidget>& W) { return !W.IsValid() || W.Get() == &Tag; });
+  LiveWorldTags().Add(&Tag);
 }
 
 void SetupPlate(US08ArtPlateWidget& Plate) {
   if (!PlateV2()) return;
   Plate.SetV2(true);
+  EnsureWorldChipScaleListener();
   const UmTeamChip::FUmTeamChipBrushes Chips = WorldChips();
   if (Chips.bReady && Plate.GetV2()) Plate.GetV2()->SetChipBrushes(Chips.Brushes[0], Chips.Brushes[1], Chips.Textures);
+  LiveWorldPlates().RemoveAll([&Plate](const TWeakObjectPtr<US08ArtPlateWidget>& W) { return !W.IsValid() || W.Get() == &Plate; });
+  LiveWorldPlates().Add(&Plate);
 }
 
 void FillTagTexts(FS08TagTexts& Texts, const FS08BoardFighter& Fighter) {
@@ -355,7 +391,9 @@ void UUmWorldTag::Restyle() {
     // the 1 px gold of their rim
     // slice 20 (blind review s19: «the chips cover the bases and the cells»): no team icon inside - the team colour is
     // the rim (1.5 px), the chip ~a third narrower
-    Capsule->SetBrush(FSlateRoundedBoxBrush(FLinearColor(0.035f, 0.035f, 0.032f, 0.92f), UmWorldLayer::TagRadiusSu,
+    FLinearColor Stone = Theme.Color(TEXT("panel.bg"));
+    Stone.A = 0.92f;
+    Capsule->SetBrush(FSlateRoundedBoxBrush(Stone, UmWorldLayer::TagRadiusSu,
                                             Theme.Color(Model.TeamSlot ? TEXT("team.p2.screen") : TEXT("team.p1.screen")), 1.5f));
     Capsule->SetPadding(FMargin(UmWorldLayer::TagPadSu, 0.0f, UmWorldLayer::TagPadSu, 0.0f));
   } else if (Capsule) {

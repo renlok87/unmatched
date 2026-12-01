@@ -35,6 +35,10 @@ FHttpRequestPtr FS08GraphqlClient::Execute(const FString& Query, const TSharedPt
           OnDone(false, Errors, nullptr, FString());
           return;
         }
+        const FString DateHeader = Response->GetHeader(TEXT("Date"));
+        if (!DateHeader.IsEmpty()) {
+          FS08Contracts::UpdateServerClockFromHttpDate(DateHeader);
+        }
         const int32 StatusCode = Response->GetResponseCode();
         const FString Body = Response->GetContentAsString();
         if (StatusCode != 200) {

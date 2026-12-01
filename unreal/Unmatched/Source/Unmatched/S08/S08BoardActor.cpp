@@ -55,11 +55,15 @@
 
 namespace {
 UMaterialInterface* LoadTileMaterial() {
-  static UMaterialInterface* Cached = LoadObject<UMaterialInterface>(
-      nullptr, TEXT("/Game/S08/M_S08_Tile.M_S08_Tile"));
-  return Cached ? Cached
-                : LoadObject<UMaterialInterface>(
-                      nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial"));
+  // AUD-P0-20: TWeakObjectPtr avoids GC UAF across PIE sessions / package unloads.
+  static TWeakObjectPtr<UMaterialInterface> Cached;
+  UMaterialInterface* Mat = Cached.Get();
+  if (!Mat) {
+    Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/S08/M_S08_Tile.M_S08_Tile"));
+    if (Mat) Cached = Mat;
+  }
+  return Mat ? Mat
+             : LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial"));
 }
 
 // T3.2: the Cobble-only SupportsCobbleArt (5x6, one blue/red zone per cell)
@@ -2252,8 +2256,9 @@ bool AS08BoardActor::LoadMapImageAssets(const FS08MapImageSpec& Spec) {
   // S08MapSurfaceSpec::DataRoot, which DefaultGame.ini never cooks: a cooked build does not check them (no
   // 'missing' line; the assets trace reports sdf=-1 id=-1).
   const bool bCheckData = !FPlatformProperties::RequiresCookedData();
-  const bool bSdf = !bCheckData || FPackageName::DoesPackageExist(Spec.SdfPath);
-  const bool bId = !bCheckData || FPackageName::DoesPackageExist(Spec.SpaceIdPath);
+  // Peer-sync #16 (AUD-P2-18): sdf / id are optional when omitted on 3D-field maps.
+  const bool bSdf = !bCheckData || Spec.SdfPath.IsEmpty() || FPackageName::DoesPackageExist(Spec.SdfPath);
+  const bool bId = !bCheckData || Spec.SpaceIdPath.IsEmpty() || FPackageName::DoesPackageExist(Spec.SpaceIdPath);
   auto Report = [&](bool bFound, const FString& Path) {
     if (bFound) return;
     MapImageMissing.Add(Path);

@@ -9,7 +9,6 @@
 
 import { Module, OnModuleInit } from '@nestjs/common';
 import { BullModule } from '@nestjs/bullmq';
-import { ScheduleModule } from '@nestjs/schedule';
 import { QueueManagerService } from './services/queue-manager.service';
 import { QueueSyncService } from './services/queue-sync.service';
 import { MatchmakingSchedulerService } from './services/matchmaking-scheduler.service';
@@ -47,8 +46,6 @@ import { PrismaModule } from '../database/prisma.module';
         },
       },
     ),
-    // Scheduler для cron задач
-    ScheduleModule.forRoot(),
     // Redis для distributed lock и pub/sub
     RedisModule,
     // Prisma для PostgreSQL

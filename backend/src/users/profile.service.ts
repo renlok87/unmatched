@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { SettingsDto, UserSettingsGraphql } from './dto/settings.dto';
@@ -12,9 +12,23 @@ export class ProfileService {
 
   /**
    * Загрузить аватар
-   * Возвращает URL загруженного аватара
+   * Возвращает URL загруженного аватара (только безопасные http/https URL)
    */
   async uploadAvatar(userId: string, fileUrl: string): Promise<string> {
+    const trimmed = typeof fileUrl === 'string' ? fileUrl.trim() : '';
+    if (!trimmed || trimmed.length > 500) {
+      throw new BadRequestException('Некорректный URL аватара');
+    }
+    let parsed: URL;
+    try {
+      parsed = new URL(trimmed);
+    } catch {
+      throw new BadRequestException('Аватар должен быть корректным HTTP(S) URL');
+    }
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      throw new BadRequestException('Разрешены только http:// и https:// URL для аватара');
+    }
+
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
     });
@@ -26,7 +40,7 @@ export class ProfileService {
     // Обновляем avatar URL
     const updatedUser = await this.prisma.user.update({
       where: { id: userId },
-      data: { avatar: fileUrl },
+      data: { avatar: parsed.toString() },
     });
 
     // Инвалидируем кеш

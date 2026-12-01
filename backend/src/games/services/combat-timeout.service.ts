@@ -119,7 +119,10 @@ export class CombatTimeoutService implements OnModuleInit, OnModuleDestroy {
    */
   async recoverScheduledWork(): Promise<{ recovered: number; rescheduled: number }> {
     const rows = await this.prisma.gameState.findMany({
-      where: { game: { status: 'IN_PROGRESS' } },
+      where: {
+        game: { status: 'IN_PROGRESS' },
+        phase: { in: [GamePhase.COMBAT, GamePhase.COMBAT_RESOLVE] },
+      },
       select: { gameId: true, state: true, sequenceNumber: true },
     });
 
@@ -359,10 +362,9 @@ export class CombatTimeoutService implements OnModuleInit, OnModuleDestroy {
   async processAutoResolve(data: AutoResolveJobData): Promise<AutoResolveResult> {
     const { gameId } = data;
 
-    // Тот же ключ блокировки, что и у executeMutation (withLockOptions сам
-    // НЕ добавляет префикс, а withLock добавляет — раньше получался
-    // game:game:<id> и таймаут не сериализовался с мутациями).
-    const result = await this.distributedLockService.withLockOptions(`game:${gameId}`, async () => {
+    const runUnderLock = async (
+      extendFn?: () => Promise<void>,
+    ): Promise<AutoResolveResult> => {
       let state: GameState;
       try {
         state = await this.gameStateService.loadState(gameId);
@@ -395,7 +397,8 @@ export class CombatTimeoutService implements OnModuleInit, OnModuleDestroy {
       // может запаузить бой на новом выборе — цикл дренирует и его.
       let current = state;
       for (let round = 0; round < 8; round++) {
-        const drained = await this.drainTimedOutPendingChoices(gameId, current, reason);
+        if (extendFn) await extendFn();
+        const drained = await this.drainTimedOutPendingChoices(gameId, current, reason, extendFn);
         if (drained.ok !== true) {
           this.logger.error(
             `Auto-resolve blocked by pending choice for game ${gameId}: ${drained.blocker}`,
@@ -461,6 +464,8 @@ export class CombatTimeoutService implements OnModuleInit, OnModuleDestroy {
             payload: { action: 'autoResolve', reason },
             command,
           }],
+          // При паузе STATE_UPDATED публикует publishCue ниже ровно один раз.
+          skipPublish: paused,
         });
 
         // Пауза: публикуем промежуточное состояние, следующий круг дренирует.
@@ -508,7 +513,32 @@ export class CombatTimeoutService implements OnModuleInit, OnModuleDestroy {
       this.logger.log(`Auto-resolved combat for game ${gameId} (${reason}), seq=${current.sequenceNumber}`);
 
       return { success: true, resolvedSequenceNumber: current.sequenceNumber, reason };
-    });
+    };
+
+    const lockTtlMs = 15000;
+    let result: AutoResolveResult;
+    if (typeof (this.distributedLockService as any)?.acquireLock === 'function') {
+      const lock = await this.distributedLockService.acquireLock(`game:${gameId}`, lockTtlMs, {
+        retryCount: 2,
+        retryDelay: 100,
+      });
+      if (!lock) {
+        throw new Error(`Could not acquire lock: game:${gameId}`);
+      }
+      try {
+        result = await runUnderLock(async () => {
+          await this.distributedLockService.extendLock(lock, lockTtlMs);
+        });
+      } finally {
+        await this.distributedLockService.releaseLock(lock);
+      }
+    } else {
+      result = await this.distributedLockService.withLockOptions(
+        `game:${gameId}`,
+        () => runUnderLock(),
+        { ttl: lockTtlMs, retryCount: 2, retryDelay: 100 },
+      );
+    }
 
     // GD-039 (ACC-019): таймаут финализировал бой, но ход атакующего VS_AI
     // продолжается (остались действия/выборы). Без триггера матч виснет:
@@ -535,11 +565,13 @@ export class CombatTimeoutService implements OnModuleInit, OnModuleDestroy {
     gameId: string,
     start: GameState,
     reason: string,
+    extendFn?: () => Promise<void>,
   ): Promise<{ ok: true; state: GameState } | { ok: false; blocker: string }> {
     let state = start;
     // Каждый шаг обязан сдвинуть голову очереди; потолок страхует от
     // патологических цепочек эффектов, порождающих новые выборы.
     for (let step = 0; step < 32; step++) {
+      if (extendFn) await extendFn();
       if (state.phase === GamePhase.GAME_OVER) return { ok: true, state };
       const queue = state.metadata.pendingEffects ?? [];
       if (queue.length === 0) return { ok: true, state };
@@ -604,6 +636,8 @@ export class CombatTimeoutService implements OnModuleInit, OnModuleDestroy {
           },
           command,
         }],
+        // STATE_UPDATED публикуется ровно один раз через publishCue ниже.
+        skipPublish: true,
       });
       await this.publishCue(gameId, 'STATE_UPDATED', state);
     }

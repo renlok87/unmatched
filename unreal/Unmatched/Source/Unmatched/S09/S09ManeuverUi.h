@@ -837,9 +837,11 @@ private:
    *  place.no.space, MS-E-61, and MS-DATA pending.move.immobilized, MS-E-63). */
   void TracePendingMovePlace(const FS08BoardModel& Board, const TArray<FS08BoardFighter>& Fighters);
   FString PendingTracedKey;
-  /** True when (X,Y) shares a board zone with the cell of the living fighter
-   *  named ZoneFighterName (PLACE/CHOOSE_SPACE stage 1 rule). */
+  /** True when (X,Y) shares a board zone with the anchor fighter (by ZoneFighterId,
+   *  else ZoneFighterName, filtered to choice owner on PLACE). */
   bool CellSharesZoneWith(const FS08BoardModel& Board,
                           const TArray<FS08BoardFighter>& Fighters,
-                          const FString& ZoneFighterName, int32 X, int32 Y) const;
+                          const FString& ZoneFighterName, int32 X, int32 Y,
+                          const FString& ZoneFighterId = FString(),
+                          bool bFilterOwner = false) const;
 };

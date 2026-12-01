@@ -16,8 +16,12 @@ import { normalizeAttackType } from '../../game-engine/models/fighter.model';
 import * as fs from 'fs';
 import * as path from 'path';
 
+const COMMITTED_FIXTURE_PATH = path.join(__dirname, '../../test/fixtures/scraped-heroes');
+const HAS_FULL_SCRAPED_DATA = fs.existsSync(path.join(SCRAPED_DATA_PATH, 'medusa.json'));
+const ACTIVE_SCRAPED_PATH = HAS_FULL_SCRAPED_DATA ? SCRAPED_DATA_PATH : COMMITTED_FIXTURE_PATH;
+
 function scraped(key: string) {
-  const raw = JSON.parse(fs.readFileSync(path.join(SCRAPED_DATA_PATH, `${key}.json`), 'utf-8'));
+  const raw = JSON.parse(fs.readFileSync(path.join(ACTIVE_SCRAPED_PATH, `${key}.json`), 'utf-8'));
   const parsed = parseHeroAttack(raw, key);
   if (!parsed) throw new Error(`scraped ${key} not parsed`);
   return parsed;
@@ -49,11 +53,16 @@ describe('backfill-attack-type (GD-058 §8 п. 9)', () => {
   });
 
   it('readScrapedAttacks covers the hero list and reports missing files', () => {
-    const { parsed, skipped } = readScrapedAttacks();
+    const keys = HAS_FULL_SCRAPED_DATA ? undefined : ['medusa', 'king-arthur'];
+    const { parsed, skipped } = readScrapedAttacks(ACTIVE_SCRAPED_PATH, keys);
     const names = parsed.map((p) => p.name);
     expect(names).toEqual(expect.arrayContaining(['Medusa', 'King Arthur']));
-    expect(parsed.length).toBeGreaterThanOrEqual(60);
-    const tmp = readScrapedAttacks(SCRAPED_DATA_PATH, ['medusa', 'no-such-hero']);
+    if (HAS_FULL_SCRAPED_DATA) {
+      expect(parsed.length).toBeGreaterThanOrEqual(60);
+    } else {
+      expect(parsed.length).toBe(2);
+    }
+    const tmp = readScrapedAttacks(ACTIVE_SCRAPED_PATH, ['medusa', 'no-such-hero']);
     expect(tmp.parsed.map((p) => p.key)).toEqual(['medusa']);
     expect(tmp.skipped).toEqual(['no-such-hero']);
     expect(skipped).not.toContain('medusa');

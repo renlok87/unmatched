@@ -65,9 +65,9 @@ const TCHAR* BoardKey(const FString& Id) {
 FString BoardName(const FString& Id) {
   if (Id == MarmorealId) return MarmorealName();
   if (Id == SarpedonId) return SarpedonName();
-  if (Id == BaskervilleId) return NSLOCTEXT("UnmatchedBoards", "BaskervilleManor", "Baskerville Manor").ToString();
-  if (Id == SherwoodId) return NSLOCTEXT("UnmatchedBoards", "SherwoodForest", "Sherwood Forest").ToString();
-  if (Id == SohoId) return NSLOCTEXT("UnmatchedBoards", "Soho", "Soho").ToString();
+  if (Id == BaskervilleId) return UmText::Get(EUmTable::Screens, TEXT("screens.board.baskerville")).ToString();
+  if (Id == SherwoodId) return UmText::Get(EUmTable::Screens, TEXT("screens.board.sherwood")).ToString();
+  if (Id == SohoId) return UmText::Get(EUmTable::Screens, TEXT("screens.board.soho")).ToString();
   return Id;
 }
 

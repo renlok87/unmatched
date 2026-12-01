@@ -1,10 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { List } from '@refinedev/antd';
-import { Table, Card, Statistic, Row, Col, Tag, Space, Avatar, Progress, Badge, Input, Select, Button } from 'antd';
+import { Alert, Table, Card, Statistic, Row, Col, Tag, Space, Avatar, Progress, Badge, Input, Select, Button } from 'antd';
 import { UserOutlined, ClockCircleOutlined, TeamOutlined, HourglassOutlined, SearchOutlined } from '@ant-design/icons';
-import { useState, useEffect } from 'react';
-import { client } from '../../providers/dataProvider';
-import { gql } from 'urql';
+import { client, gql, type MatchmakingQueueItem } from '../../providers/dataProvider';
+import { formatErrorMessage } from '../../providers/graphqlConfig';
 import { useDebounce } from '../../hooks/useDebounce';
 
 const GET_MATCHMAKING_QUEUE = gql`
@@ -26,56 +25,52 @@ const GET_MATCHMAKING_QUEUE = gql`
   }
 `;
 
-interface QueuedPlayer {
-  id: string;
-  userId: string;
-  username: string;
-  avatar?: string;
-  mode: string;
-  elo: number;
-  joinedAt: string;
-  position: number;
-}
-
 export const MatchmakingList: React.FC = () => {
   const [loading, setLoading] = useState(true);
-  const [players, setPlayers] = useState<QueuedPlayer[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [players, setPlayers] = useState<MatchmakingQueueItem[]>([]);
   const [total, setTotal] = useState(0);
   const [activeQueues, setActiveQueues] = useState(0);
   const [searchText, setSearchText] = useState('');
   const debouncedSearch = useDebounce(searchText);
   const [modeFilter, setModeFilter] = useState<string>('');
-  const [sortBy, setSortBy] = useState<string>('joinedAt');
+  const [sortBy, setSortBy] = useState<keyof MatchmakingQueueItem>('joinedAt');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
 
-  const fetchQueue = async () => {
+  const fetchQueue = useCallback(async () => {
     setLoading(true);
     try {
-      const result = await client.query(GET_MATCHMAKING_QUEUE, {}).toPromise();
+      const result = await client
+        .query<{ matchmakingQueue: { items: MatchmakingQueueItem[]; total: number; activeQueues: number } }>(
+          GET_MATCHMAKING_QUEUE,
+          {},
+          { requestPolicy: 'network-only' },
+        )
+        .toPromise();
 
       if (result.error) {
-        console.error('[MatchmakingList] GraphQL error:', result.error);
         throw result.error;
       }
 
       const data = result.data?.matchmakingQueue;
-
       setPlayers(data?.items || []);
       setTotal(data?.total || 0);
       setActiveQueues(data?.activeQueues || 0);
-    } catch (error) {
-      console.error('[MatchmakingList] Error:', error);
+      setError(null);
+    } catch (err) {
+      const msg = formatErrorMessage(err, 'Failed to load matchmaking queue');
+      console.error('[MatchmakingList] Error:', err);
+      setError(msg);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    fetchQueue();
-    // Auto-refresh every 10 seconds
-    const interval = setInterval(fetchQueue, 10000);
+    void fetchQueue();
+    const interval = setInterval(() => void fetchQueue(), 10000);
     return () => clearInterval(interval);
-  }, []);
+  }, [fetchQueue]);
 
   const avgWaitTime = players.length > 0
     ? Math.round(players.reduce((sum, p) => sum + (Date.now() - new Date(p.joinedAt).getTime()) / 1000, 0) / players.length)
@@ -102,7 +97,7 @@ export const MatchmakingList: React.FC = () => {
     return Math.round((Date.now() - new Date(joinedAt).getTime()) / 1000);
   };
 
-  const handleSortChange = (value: string) => {
+  const handleSortChange = (value: keyof MatchmakingQueueItem) => {
     if (value === sortBy) {
       setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
     } else {
@@ -113,7 +108,7 @@ export const MatchmakingList: React.FC = () => {
 
   // Apply client-side filtering and sorting
   const filteredPlayers = players
-    .filter((player: QueuedPlayer) => {
+    .filter((player: MatchmakingQueueItem) => {
       const matchesSearch = !debouncedSearch ||
         player.username.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
         player.userId.toLowerCase().includes(debouncedSearch.toLowerCase());
@@ -122,14 +117,15 @@ export const MatchmakingList: React.FC = () => {
 
       return matchesSearch && matchesMode;
     })
-    .sort((a: QueuedPlayer, b: QueuedPlayer) => {
-      let aVal: any = a[sortBy as keyof QueuedPlayer];
-      let bVal: any = b[sortBy as keyof QueuedPlayer];
-
+    .sort((a: MatchmakingQueueItem, b: MatchmakingQueueItem) => {
       if (sortBy === 'joinedAt') {
-        aVal = new Date(a.joinedAt).getTime();
-        bVal = new Date(b.joinedAt).getTime();
+        const aTime = new Date(a.joinedAt).getTime();
+        const bTime = new Date(b.joinedAt).getTime();
+        return sortOrder === 'asc' ? aTime - bTime : bTime - aTime;
       }
+
+      const aVal = a[sortBy];
+      const bVal = b[sortBy];
 
       if (typeof aVal === 'string' && typeof bVal === 'string') {
         return sortOrder === 'asc'
@@ -149,11 +145,11 @@ export const MatchmakingList: React.FC = () => {
       title: 'Player',
       key: 'player',
       width: 200,
-      render: (_: any, record: QueuedPlayer) => (
+      render: (_: unknown, record: MatchmakingQueueItem) => (
         <Space>
           <Avatar
             size={40}
-            src={record.avatar}
+            src={record.avatar || undefined}
             icon={<UserOutlined />}
           />
           <Space direction="vertical" size={0}>
@@ -181,7 +177,7 @@ export const MatchmakingList: React.FC = () => {
       title: 'Wait Time',
       key: 'waitTime',
       width: 200,
-      render: (_: any, record: QueuedPlayer) => (
+      render: (_: unknown, record: MatchmakingQueueItem) => (
         <Space direction="vertical" size="small" style={{ width: '100%' }}>
           <Space>
             <ClockCircleOutlined />
@@ -207,6 +203,20 @@ export const MatchmakingList: React.FC = () => {
 
   return (
     <List>
+      {error && (
+        <Alert
+          type="error"
+          showIcon
+          message="Failed to load matchmaking queue"
+          description={error}
+          style={{ marginBottom: 16 }}
+          action={
+            <Button size="small" onClick={() => void fetchQueue()}>
+              Retry
+            </Button>
+          }
+        />
+      )}
       <Row gutter={16} style={{ marginBottom: 24 }}>
         <Col xs={24} sm={12} lg={6}>
           <Card>

@@ -7,6 +7,7 @@
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/UserInterfaceSettings.h"
+#include "Engine/World.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Misc/CommandLine.h"
 #include "Misc/DelayedAutoRegister.h"
@@ -69,12 +70,13 @@ bool UiScaleOverride(int32& OutPercent) {
 }
 
 FDelayedAutoRegisterHelper GRegister(EDelayedRegisterRunPhase::EndOfEngineInit, [] {
-  // Game only: in the editor process ApplicationScale would rescale PIE and the editor's own game-layer previews.
-  if (GIsEditor || IsRunningCommandlet()) return;
+  if (IsRunningCommandlet()) return;
   FViewport::ViewportResizedEvent.AddStatic(&OnViewportResized);
   US08UserSettings::OnChanged.AddStatic(&OnSettingsChanged);
-  GTicker = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateStatic(&TickTrace), 0.0f);
-  Refresh();
+  if (!GIsEditor) {
+    GTicker = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateStatic(&TickTrace), 0.0f);
+    Refresh();
+  }
 });
 }  // namespace
 
@@ -135,7 +137,13 @@ FUmHudScaleChanged& OnUiScaleChanged() {
 }
 
 void Refresh() {
-  if (GIsEditor || IsRunningCommandlet() || !GEngine || !GEngine->GameViewport || !GEngine->GameViewport->Viewport) {
+  if (IsRunningCommandlet() || !GEngine || !GEngine->GameViewport || !GEngine->GameViewport->Viewport) {
+    return;
+  }
+  const UWorld* ViewportWorld = GEngine->GameViewport->GetWorld();
+  const bool bPie = ViewportWorld && ViewportWorld->IsPlayInEditor();
+  // Editor without an active PIE world never applies a scale (keeps automation tests and editor CDO untouched).
+  if (GIsEditor && !bPie) {
     return;
   }
   const FIntPoint Window = GEngine->GameViewport->Viewport->GetSizeXY();
@@ -145,7 +153,10 @@ void Refresh() {
   UiScaleOverride(Percent);
   const FUmHudScaleState Next = Compute(Window, CurveDpi(Window), Percent, LegacyRequested(FCommandLine::Get()));
   if (Next == GState) return;
-  if (UUserInterfaceSettings* Ui = GetMutableDefault<UUserInterfaceSettings>()) Ui->ApplicationScale = Next.AppScale;
+  // In PIE, keep GState accurate for PxPerSu/CanvasSu/bClassS without mutating the editor CDO ApplicationScale.
+  if (!GIsEditor) {
+    if (UUserInterfaceSettings* Ui = GetMutableDefault<UUserInterfaceSettings>()) Ui->ApplicationScale = Next.AppScale;
+  }
   GState = Next;
   // The game layer reads the DPI scale every frame; the invalidation makes cached (invalidation-root) layouts follow.
   if (FSlateApplication::IsInitialized()) FSlateApplication::Get().InvalidateAllWidgets(false);

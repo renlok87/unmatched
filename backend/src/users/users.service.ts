@@ -179,7 +179,7 @@ return {
   }
 
   /**
-   * Удалить аккаунт
+   * Удалить аккаунт (soft-delete + анонимизация, чтобы не нарушать FK истории матчей)
    */
   async deleteAccount(userId: string): Promise<void> {
     const user = await this.prisma.user.findUnique({
@@ -190,13 +190,35 @@ return {
       throw new NotFoundException('Пользователь не найден');
     }
 
-    // Каскадное удаление сработает автоматически благодаря настройкам Prisma
-    await this.prisma.user.delete({
-      where: { id: userId },
+    const now = new Date();
+    const suffix = `${userId.slice(-8)}_${now.getTime()}`;
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.user.update({
+        where: { id: userId },
+        data: {
+          deletedAt: now,
+          email: `deleted_${suffix}@deleted.invalid`,
+          username: `deleted_${suffix}`,
+          password: '',
+          avatar: null,
+          emailVerifiedToken: null,
+          passwordResetToken: null,
+          passwordResetExpires: null,
+        },
+      });
+
+      await tx.refreshToken.updateMany({
+        where: { userId, revokedAt: null },
+        data: { revokedAt: now },
+      });
     });
 
-    // Инвалидируем кеш
+    // Инвалидируем кеш и блокируем активные JWT до истечения срока действия
     await this.redis.invalidateUserCache(userId);
+    if (typeof this.redis.setUserBanned === 'function') {
+      await this.redis.setUserBanned(userId, now.getTime());
+    }
   }
 
   /**

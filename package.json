@@ -8,18 +8,16 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest",
-    "prepare": "husky",
     "codegen": "graphql-codegen --watch",
     "codegen:build": "graphql-codegen",
     "docker:start": "bash scripts/start-wsl.sh",
     "docker:stop": "bash scripts/stop-wsl.sh",
     "docker:restart": "bash scripts/restart-wsl.sh",
-    "docker:logs": "wsl -d Ubuntu -e bash -c \"cd /mnt/c/Users/ren/WebstormProjects/unmached/unmached && docker compose logs -f\"",
-    "docker:ps": "wsl -d Ubuntu -e bash -c \"cd /mnt/c/Users/ren/WebstormProjects/unmached/unmached && docker compose ps\""
+    "docker:logs": "bash scripts/docker-wsl.sh logs -f",
+    "docker:ps": "bash scripts/docker-wsl.sh ps"
   },
   "dependencies": {
     "@apollo/client": "^3.14.0",
-    "@types/react-router-dom": "^5.3.3",
     "graphql": "^16.12.0",
     "graphql-subscriptions": "^3.0.0",
     "graphql-ws": "^6.0.7",

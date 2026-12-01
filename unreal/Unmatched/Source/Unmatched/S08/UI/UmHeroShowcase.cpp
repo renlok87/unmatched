@@ -1,5 +1,6 @@
 // SEL 3D hero showcases - see UmHeroShowcase.h.
 #include "UmHeroShowcase.h"
+#include "UmHudTheme.h"
 #include "UmPortrait.h"
 
 #include "../S08TraceLog.h"
@@ -8,6 +9,7 @@
 #include "Components/SceneCaptureComponent2D.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/AssetManager.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/Texture.h"
@@ -108,7 +110,8 @@ float FigureYawDeg(int32 Side) {
 
 AUmHeroShowcase::AUmHeroShowcase() {
   PrimaryActorTick.bCanEverTick = true;
-  PrimaryActorTick.bStartWithTickEnabled = true;
+  // AUD-P1-29: start asleep; tick/anim/mips enable only while SetActive(true)
+  PrimaryActorTick.bStartWithTickEnabled = false;
   Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
   SetRootComponent(Root);
   for (int32 S = 0; S < 2; ++S) {
@@ -126,16 +129,16 @@ AUmHeroShowcase::AUmHeroShowcase() {
     HiPoly[S]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     HiPoly[S]->LightingChannels.bChannel0 = false;
     HiPoly[S]->LightingChannels.bChannel2 = true;
-    HiPoly[S]->bForceMipStreaming = true;
+    HiPoly[S]->bForceMipStreaming = false;
     HiPoly[S]->SetVisibility(false);
     Body[S] = CreateDefaultSubobject<USkeletalMeshComponent>(*(TEXT("Body") + Sfx));
     Body[S]->SetupAttachment(Root);
-    // never rendered by the main view: the pose must tick anyway (the capture sees it)
-    Body[S]->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
-    // the close-up shows every texel: the top LOD and all mips resident (streaming only sees the main view)
+    // never rendered by the main view: pose ticks only while showcase is active (AUD-P1-29)
+    Body[S]->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
+    // the close-up shows every texel: the top LOD; mips pinned only while active
     Body[S]->SetForcedLOD(1);
-    Body[S]->bForceMipStreaming = true;
-    Base[S]->bForceMipStreaming = true;
+    Body[S]->bForceMipStreaming = false;
+    Base[S]->bForceMipStreaming = false;
     for (UPrimitiveComponent* P : {static_cast<UPrimitiveComponent*>(Base[S]), static_cast<UPrimitiveComponent*>(Body[S])}) {
       P->SetCollisionEnabled(ECollisionEnabled::NoCollision);
       P->SetCastShadow(true);
@@ -200,9 +203,15 @@ AUmHeroShowcase::AUmHeroShowcase() {
   Clips1.SetNum(S08HeroesV2::ClipCount);
 }
 
+AUmHeroShowcase* AUmHeroShowcase::FindExisting(UWorld* World) {
+  if (!World) return nullptr;
+  for (TActorIterator<AUmHeroShowcase> It(World); It; ++It) return *It;
+  return nullptr;
+}
+
 AUmHeroShowcase* AUmHeroShowcase::Get(UWorld* World) {
   if (!World || !UmShowcase::Enabled()) return nullptr;
-  for (TActorIterator<AUmHeroShowcase> It(World); It; ++It) return *It;
+  if (AUmHeroShowcase* Existing = FindExisting(World)) return Existing;
   FActorSpawnParameters P;
   P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
   P.ObjectFlags |= RF_Transient;
@@ -223,7 +232,7 @@ void AUmHeroShowcase::EnsureTargets() {
       Backdrop[S]->SetStaticMesh(PlaneMesh);
       if (PlaneMat) {
         UMaterialInstanceDynamic* Mid = UMaterialInstanceDynamic::Create(PlaneMat, this);
-        Mid->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.035f, 0.04f, 0.055f));
+        Mid->SetVectorParameterValue(TEXT("Color"), UUmHudTheme::Get().Color(TEXT("card.navy")));
         Backdrop[S]->SetMaterial(0, Mid);
       }
     }
@@ -244,9 +253,19 @@ void AUmHeroShowcase::EnsureTargets() {
 void AUmHeroShowcase::SetActive(bool bInActive) {
   if (bActive == bInActive) return;
   bActive = bInActive;
-  EnsureTargets();
+  // AUD-P1-29: sleep actor tick, skeletal pose refresh, forced mip streaming and video decoding while inactive
+  SetActorTickEnabled(bActive);
+  if (bActive) EnsureTargets();
   for (int32 S = 0; S < 2; ++S) {
-    Capture[S]->bCaptureEveryFrame = bActive && !(bUsingVideo[S] && bVideoReady[S]);
+    if (Body[S]) {
+      Body[S]->VisibilityBasedAnimTickOption =
+          bActive ? EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones
+                  : EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
+      Body[S]->bForceMipStreaming = bActive;
+    }
+    if (Base[S]) Base[S]->bForceMipStreaming = bActive;
+    if (HiPoly[S]) HiPoly[S]->bForceMipStreaming = bActive;
+    if (Capture[S]) Capture[S]->bCaptureEveryFrame = bActive && !(bUsingVideo[S] && bVideoReady[S]);
     if (bUsingVideo[S] && VideoPlayer[S]) {
       if (bActive) {
         VideoPlayer[S]->Play();
@@ -258,6 +277,22 @@ void AUmHeroShowcase::SetActive(bool bInActive) {
   }
 }
 
+void AUmHeroShowcase::ReleaseSides() {
+  for (int32 S = 0; S < 2; ++S) {
+    SetHero(S, FString(), SideLook[S]);
+  }
+  SetActive(false);
+}
+
+void AUmHeroShowcase::CancelPendingLoad(int32 Side) {
+  if (Side < 0 || Side > 1) return;
+  ++LoadSerial[Side];
+  if (PendingLoad[Side].IsValid()) {
+    PendingLoad[Side]->CancelHandle();
+    PendingLoad[Side].Reset();
+  }
+}
+
 void AUmHeroShowcase::StopVideo(int32 Side) {
   if (Side < 0 || Side > 1) return;
   bUsingVideo[Side] = false;
@@ -266,7 +301,40 @@ void AUmHeroShowcase::StopVideo(int32 Side) {
   if (VideoPlayer[Side]) VideoPlayer[Side]->Close();
 }
 
+void AUmHeroShowcase::HandleMediaOpened(int32 Side, const FString& OpenedUrl) {
+  (void)OpenedUrl;
+  if (Side < 0 || Side > 1 || !VideoPlayer[Side]) return;
+  // AUD-P1-29: prevent async OpenFile race from decoding invisibly when showcase was deactivated or switched
+  if (!bUsingVideo[Side]) {
+    VideoPlayer[Side]->Close();
+    return;
+  }
+  VideoPlayer[Side]->SetLooping(true);
+  VideoPlayer[Side]->SetNativeVolume(0.0f);
+  if (bActive) {
+    VideoPlayer[Side]->Play();
+  } else {
+    VideoPlayer[Side]->Pause();
+  }
+}
+
+void AUmHeroShowcase::HandleMediaOpenFailed(int32 Side, const FString& FailedUrl) {
+  if (Side < 0 || Side > 1) return;
+  const FString Rel = ActiveVideoRel[Side];
+  StopVideo(Side);
+  if (Capture[Side]) Capture[Side]->bCaptureEveryFrame = bActive;
+  FS08Trace::Write(FString::Printf(TEXT("SHOWCASE side=%d videoFailed=1 path=%s url=%s"), Side, *Rel, *FailedUrl));
+  TraceSide(Side);
+}
+
+void AUmHeroShowcase::OnMediaOpened0(FString OpenedUrl) { HandleMediaOpened(0, OpenedUrl); }
+void AUmHeroShowcase::OnMediaOpened1(FString OpenedUrl) { HandleMediaOpened(1, OpenedUrl); }
+void AUmHeroShowcase::OnMediaOpenFailed0(FString FailedUrl) { HandleMediaOpenFailed(0, FailedUrl); }
+void AUmHeroShowcase::OnMediaOpenFailed1(FString FailedUrl) { HandleMediaOpenFailed(1, FailedUrl); }
+
 void AUmHeroShowcase::EndPlay(const EEndPlayReason::Type EndPlayReason) {
+  CancelPendingLoad(0);
+  CancelPendingLoad(1);
   StopVideo(0);
   StopVideo(1);
   Super::EndPlay(EndPlayReason);
@@ -281,20 +349,67 @@ void AUmHeroShowcase::SetHero(int32 Side, const FString& FighterName, ES08TeamSl
   if (Side < 0 || Side > 1) return;
   using namespace S08HeroesV2;
   const FHeroSpec* NewSpec = FighterName.IsEmpty() ? nullptr : Find(true, FlagEnabled(), FighterName);
-  if (NewSpec == Spec[Side] && Look == SideLook[Side]) return;
+  if (NewSpec == RequestedSpec[Side] && Look == RequestedLook[Side] &&
+      (NewSpec == Spec[Side] || PendingLoad[Side].IsValid())) {
+    return;
+  }
+  RequestedSpec[Side] = NewSpec;
+  RequestedLook[Side] = Look;
+  CancelPendingLoad(Side);
+  if (!NewSpec) {
+    ApplyLoadedHero(Side, nullptr, Look, FighterName);
+    return;
+  }
+  // AUD-P1-29: stream showcase meshes/materials/clips asynchronously via FStreamableManager on live renderer
+  if (FApp::CanEverRender() && UAssetManager::IsInitialized()) {
+    TArray<FSoftObjectPath> Paths;
+    auto AddIfPresent = [&Paths](const FString& Path) {
+      if (!Path.IsEmpty()) Paths.AddUnique(FSoftObjectPath(Path));
+    };
+    AddIfPresent(MeshPath(*NewSpec));
+    AddIfPresent(PedestalPath(*NewSpec));
+    AddIfPresent(BodyMaterialPath(*NewSpec, Look));
+    AddIfPresent(PedestalMaterialPath(*NewSpec, Look));
+    AddIfPresent(ClipPath(*NewSpec, EClip::Idle));
+    AddIfPresent(ClipPath(*NewSpec, EClip::LungeAttack));
+    if (UmShowcase::HiPolyRequested()) {
+      AddIfPresent(UmShowcase::HiPolyPath(*NewSpec->Key));
+    }
+    const uint64 Serial = LoadSerial[Side];
+    const TWeakObjectPtr<AUmHeroShowcase> WeakThis(this);
+    PendingLoad[Side] = UAssetManager::GetStreamableManager().RequestAsyncLoad(
+        Paths, FStreamableDelegate::CreateLambda([WeakThis, Side, Serial, NewSpec, Look, FighterName]() {
+          AUmHeroShowcase* Self = WeakThis.Get();
+          if (!Self || Self->LoadSerial[Side] != Serial) return;
+          Self->PendingLoad[Side].Reset();
+          Self->ApplyLoadedHero(Side, NewSpec, Look, FighterName);
+        }));
+    if (PendingLoad[Side].IsValid() && !PendingLoad[Side]->HasLoadCompleted()) return;
+    if (PendingLoad[Side].IsValid()) {
+      PendingLoad[Side].Reset();
+      if (Spec[Side] == NewSpec && SideLook[Side] == Look) return;
+    }
+  }
+  ApplyLoadedHero(Side, NewSpec, Look, FighterName);
+}
+
+void AUmHeroShowcase::ApplyLoadedHero(int32 Side, const S08HeroesV2::FHeroSpec* NewSpec, ES08TeamSlot Look,
+                                      const FString& FighterName) {
+  if (Side < 0 || Side > 1) return;
+  using namespace S08HeroesV2;
   EnsureTargets();
   Spec[Side] = nullptr;
   SideLook[Side] = Look;
   Body[Side]->SetSkeletalMeshAsset(nullptr);
   Base[Side]->SetStaticMesh(nullptr);
   Clip[Side] = EClip::None;
+  TArray<TObjectPtr<UAnimSequenceBase>>& Clips = ClipsOf(Side);
+  for (TObjectPtr<UAnimSequenceBase>& C : Clips) C = nullptr;
   if (NewSpec) {
     USkeletalMesh* Mesh = LoadObject<USkeletalMesh>(nullptr, *MeshPath(*NewSpec));
     UStaticMesh* Pedestal = LoadObject<UStaticMesh>(nullptr, *PedestalPath(*NewSpec));
     UMaterialInterface* BodyMi = LoadObject<UMaterialInterface>(nullptr, *BodyMaterialPath(*NewSpec, Look));
     UMaterialInterface* BaseMi = LoadObject<UMaterialInterface>(nullptr, *PedestalMaterialPath(*NewSpec, Look));
-    TArray<TObjectPtr<UAnimSequenceBase>>& Clips = ClipsOf(Side);
-    for (TObjectPtr<UAnimSequenceBase>& C : Clips) C = nullptr;
     if (Mesh && Mesh->GetSkeleton()) {
       for (const EClip C : {EClip::Idle, EClip::LungeAttack}) {
         UAnimSequenceBase* A = LoadObject<UAnimSequenceBase>(nullptr, *ClipPath(*NewSpec, C));
@@ -348,7 +463,7 @@ void AUmHeroShowcase::SetHero(int32 Side, const FString& FighterName, ES08TeamSl
   Body[Side]->SetVisibility(Hi == nullptr);
   // the game pedestal with the team ring stays (blind round 1: the Tripo base had no team colour; it is cut off by
   // tools/art/showcase/clean_hipoly.py)
-  Base[Side]->SetVisibility(true);
+  Base[Side]->SetVisibility(Spec[Side] != nullptr);
   // SEL video showcase: when a hero has no HiPoly mesh and specifies showcaseVideoPath (and -S08ShowcaseV2 is not set),
   // open the looped muted MP4 via WmfMedia + UMediaPlayer/UMediaTexture and pause the 3D SceneCapture behind it.
   StopVideo(Side);
@@ -360,14 +475,22 @@ void AUmHeroShowcase::SetHero(int32 Side, const FString& FighterName, ES08TeamSl
       if (FApp::CanEverRender()) {
         if (!VideoPlayer[Side]) {
           VideoPlayer[Side] = NewObject<UMediaPlayer>(this, *FString::Printf(TEXT("MP_Showcase%d"), Side));
-          VideoPlayer[Side]->PlayOnOpen = true;
+          // AUD-P1-29: PlayOnOpen=false so playback starts only in HandleMediaOpened while bActive is true
+          VideoPlayer[Side]->PlayOnOpen = false;
           VideoPlayer[Side]->SetLooping(true);
           VideoPlayer[Side]->SetNativeVolume(0.0f);
+          if (Side == 0) {
+            VideoPlayer[Side]->OnMediaOpened.AddUniqueDynamic(this, &AUmHeroShowcase::OnMediaOpened0);
+            VideoPlayer[Side]->OnMediaOpenFailed.AddUniqueDynamic(this, &AUmHeroShowcase::OnMediaOpenFailed0);
+          } else {
+            VideoPlayer[Side]->OnMediaOpened.AddUniqueDynamic(this, &AUmHeroShowcase::OnMediaOpened1);
+            VideoPlayer[Side]->OnMediaOpenFailed.AddUniqueDynamic(this, &AUmHeroShowcase::OnMediaOpenFailed1);
+          }
         }
         if (!VideoTexture[Side]) {
           VideoTexture[Side] = NewObject<UMediaTexture>(this, *FString::Printf(TEXT("MT_Showcase%d"), Side));
           VideoTexture[Side]->AutoClear = true;
-          VideoTexture[Side]->ClearColor = FLinearColor(0.035f, 0.04f, 0.055f, 1.0f);
+          VideoTexture[Side]->ClearColor = UUmHudTheme::Get().Color(TEXT("card.navy"));
           VideoTexture[Side]->AddressX = TA_Clamp;
           VideoTexture[Side]->AddressY = TA_Clamp;
           VideoTexture[Side]->NewStyleOutput = true;
@@ -377,9 +500,10 @@ void AUmHeroShowcase::SetHero(int32 Side, const FString& FighterName, ES08TeamSl
         }
         VideoPlayer[Side]->SetLooping(true);
         VideoPlayer[Side]->SetNativeVolume(0.0f);
-        if (VideoPlayer[Side]->OpenFile(FullVid)) {
-          bUsingVideo[Side] = true;
-          if (!bActive) VideoPlayer[Side]->Pause();
+        bUsingVideo[Side] = true;
+        if (!VideoPlayer[Side]->OpenFile(FullVid)) {
+          bUsingVideo[Side] = false;
+          ActiveVideoRel[Side].Reset();
         }
       }
       FS08Trace::Write(FString::Printf(TEXT("SHOWCASE side=%d video=%s path=%s"), Side,

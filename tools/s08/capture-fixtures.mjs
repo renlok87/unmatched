@@ -20,7 +20,7 @@ const { createClient } = require('graphql-ws');
 const WebSocket = require('ws');
 
 const HTTP_URL = process.env.S08_API ?? 'http://localhost:3100/graphql';
-const WS_URL = HTTP_URL.replace('http://', 'ws://');
+const WS_URL = HTTP_URL.replace(/^http/, 'ws');
 const OUT_DIR = resolve(dirname(fileURLToPath(import.meta.url)),
   '../../docs/game-design/evidence/S08/fixtures');
 mkdirSync(OUT_DIR, { recursive: true });

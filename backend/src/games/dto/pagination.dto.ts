@@ -1,5 +1,5 @@
 import { Field, InputType, ObjectType, Int, registerEnumType } from '@nestjs/graphql';
-import { IsOptional, IsString, IsInt, Min } from 'class-validator';
+import { IsOptional, IsString, IsInt, Min, Max } from 'class-validator';
 import { GameResponse } from '../models/game.model';
 
 export enum PaginationOrder {
@@ -25,7 +25,7 @@ export class PageInfo {
   @Field(() => String, { nullable: true })
   endCursor?: string;
 
-  @Field()
+  @Field(() => Int)
   totalCount: number;
 }
 
@@ -63,11 +63,13 @@ export class PaginationDto {
   @IsOptional()
   @IsInt()
   @Min(1)
+  @Max(100)
   first?: number;
 
   @Field(() => Int, { nullable: true })
   @IsOptional()
   @IsInt()
   @Min(1)
+  @Max(100)
   last?: number;
 }

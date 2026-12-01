@@ -1,40 +1,33 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Скрипт для запуска проекта в WSL через Docker Compose
+set -euo pipefail
 
-# Проверяем, запущены ли мы внутри WSL
 if grep -qi microsoft /proc/version 2>/dev/null; then
-    # Мы внутри WSL — определяем путь автоматически
     SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
     PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 else
-    # Мы в Windows — перенаправляем в WSL
-    # Определяем путь к текущей директории в Windows
-    WIN_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-    # Конвертируем путь Windows в WSL
-    PROJECT_DIR=$(wsl -e bash -c "echo \$(wslpath '$(dirname "$WIN_DIR")' 2>/dev/null || echo '/mnt/c/Users/ren/WebstormProjects/unmached/unmached')")
-
-    # Перенаправляем выполнение в WSL
-    echo "🔄 Перенаправление в WSL..."
-    wsl -d Ubuntu -e bash -c "cd '$PROJECT_DIR' && bash '$(basename "$0")'"
-    exit $?
+    WIN_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    WIN_PROJECT_DIR="$(dirname "$WIN_SCRIPT_DIR")"
+    if command -v cygpath >/dev/null 2>&1; then
+        WIN_PROJECT_DIR="$(cygpath -w "$WIN_PROJECT_DIR")"
+    fi
+    PROJECT_DIR="$(wsl -d Ubuntu -e wslpath -u "$WIN_PROJECT_DIR" | tr -d '\r')"
+    echo "🔄 Перенаправление в WSL ($PROJECT_DIR)..."
+    exec wsl -d Ubuntu --cd "$PROJECT_DIR" -e bash "scripts/$(basename "$0")" "$@"
 fi
 
-# Проверяем, существует ли директория
 if [ ! -d "$PROJECT_DIR" ]; then
-    echo "Ошибка: Директория проекта не найдена: $PROJECT_DIR"
+    echo "Ошибка: Директория проекта не найдена: $PROJECT_DIR" >&2
     exit 1
 fi
 
-# Переходим в директорию проекта
-cd "$PROJECT_DIR" || exit 1
+cd "$PROJECT_DIR"
 
 echo "🚀 Запуск проекта unmatched в Docker..."
 echo "📂 Директория: $PROJECT_DIR"
 
-# Запускаем docker compose
 docker compose up -d
 
-# Проверяем статус
 echo ""
 echo "📊 Статус контейнеров:"
 docker compose ps
@@ -45,7 +38,7 @@ echo ""
 echo "🌐 Доступные сервисы:"
 echo "   - GraphQL API:    http://localhost:3000/graphql"
 echo "   - Health Check:   http://localhost:3000/health"
-echo "   - PostgreSQL:     localhost:5432"
+echo "   - PostgreSQL:     localhost:5433"
 echo "   - Redis:          localhost:6379"
 echo ""
 echo "Для остановки проекта используйте: npm run docker:stop"

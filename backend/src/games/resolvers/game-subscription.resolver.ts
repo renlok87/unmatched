@@ -180,6 +180,11 @@ export class GameSubscriptionResolver {
   private async isDeliveryAuthorized(gameId: string, context: any): Promise<boolean> {
     try {
       const userId = this.getUserId(context);
+      if (typeof (this.gameStateService as any)?.isUserBanned === 'function') {
+        if (await this.gameStateService.isUserBanned(userId)) {
+          return false;
+        }
+      }
       return await this.gameStateService.isParticipant(gameId, userId);
     } catch {
       return false;
@@ -252,6 +257,7 @@ export class GameSubscriptionResolver {
               throw e;
             }
           }
+          if (returned) return DONE;
           if (state && (since == null || state.sequenceNumber > since)) {
             return {
               done: false,

@@ -18,7 +18,15 @@
 #include "HighResScreenshot.h"
 #include "EngineUtils.h"
 IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, Unmatched, "Unmatched");
-ASmokeGameMode::ASmokeGameMode() { PrimaryActorTick.bCanEverTick = true; DefaultPawnClass = nullptr; }
+ASmokeGameMode::ASmokeGameMode() {
+#if !UE_BUILD_SHIPPING
+ PrimaryActorTick.bCanEverTick = true;
+#else
+ PrimaryActorTick.bCanEverTick = false;
+#endif
+ DefaultPawnClass = nullptr;
+}
+#if !UE_BUILD_SHIPPING
 void ASmokeGameMode::BeginPlay()
 {
  Super::BeginPlay(); Smoke = FParse::Param(FCommandLine::Get(), TEXT("S01Smoke"));
@@ -119,7 +127,7 @@ void ASmokeGameMode::LogFigurePose(const TCHAR* State)
  // scale, component-space bone transforms and the Weapon/Head socket world transforms. The bounds
  // tell whether the posed mesh is on the board (extent ~26uu), collapsed to a point or thrown far
  // away; the sockets prove (or disprove) that cooked attachment follows the played pose.
- for (auto* Figure : Figures)
+ for (ASkeletalMeshActor* Figure : Figures)
  {
   if (!Figure || Figure->ActorHasTag(TEXT("s05_rm_probe")) || Figure->ActorHasTag(TEXT("s05_cookref"))) continue;
   if (!Figure->ActorHasTag(TEXT("s05_attacker")) && !Figure->ActorHasTag(TEXT("s05_target"))) continue;
@@ -189,7 +197,7 @@ void ASmokeGameMode::EnterK3()
  }
  auto* Lunge = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/S05/Anims/AM_Medusa_LungeAttack_Anim.AM_Medusa_LungeAttack_Anim"));
  auto* Hit = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/S05/Anims/AM_Medusa_HitReact_Anim.AM_Medusa_HitReact_Anim"));
- for (auto* Figure : Figures)
+ for (ASkeletalMeshActor* Figure : Figures)
  {
   if (!Figure || Figure->ActorHasTag(TEXT("s05_rm_probe")) || Figure->ActorHasTag(TEXT("s05_cookref"))) continue;
   USkeletalMeshComponent* Comp = Figure->GetSkeletalMeshComponent();
@@ -412,3 +420,17 @@ void ASmokeGameMode::Tick(float DeltaSeconds)
  if (Smoke && Elapsed > 8 && !Captured) { Captured = true; FScreenshotRequest::RequestScreenshot(TEXT("S01Smoke.png"), false, false); }
  if (Smoke && Elapsed > 12) { UE_LOG(LogTemp, Display, TEXT("S01_SMOKE_COMPLETE elapsed=%f"), Elapsed); FGenericPlatformMisc::RequestExit(false); }
 }
+#else
+// AUD-P2-16: ASmokeGameMode is a dev/test harness and is a no-op in Shipping builds.
+void ASmokeGameMode::BeginPlay() { Super::BeginPlay(); }
+void ASmokeGameMode::Tick(float DeltaSeconds) { Super::Tick(DeltaSeconds); }
+void ASmokeGameMode::CaptureHighRes(const FString&) {}
+void ASmokeGameMode::EnterK1() {}
+void ASmokeGameMode::EnterK2() {}
+void ASmokeGameMode::EnterK3() {}
+void ASmokeGameMode::LogFigurePose(const TCHAR*) {}
+void ASmokeGameMode::CheckMedusaClipRootMotion() {}
+void ASmokeGameMode::LogFrameStats() {}
+void ASmokeGameMode::StartRootMotionTest() {}
+void ASmokeGameMode::FinishRootMotionTest() {}
+#endif  // !UE_BUILD_SHIPPING

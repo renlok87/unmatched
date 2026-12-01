@@ -18,10 +18,11 @@
 #include "Serialization/JsonSerializer.h"
 
 namespace {
+// Contract 2.1 (AUD-P1-18): read-only CatalogResolver queries (no AdminResolver coupling).
 const TCHAR* RoomHeroQuery =
-    TEXT("query RH($id: String!) { adminHero(id: $id) { id name health movement ability properties sidekicks } }");
+    TEXT("query RH($id: String!) { catalogHero(id: $id) { id name nameEn nameRu health movement ability properties sidekicks } }");
 const TCHAR* RoomDeckQuery =
-    TEXT("query RD($heroId: String, $limit: Int) { cardList(heroId: $heroId, limit: $limit) { total items {")
+    TEXT("query RD($heroId: String!, $limit: Int) { catalogCards(heroId: $heroId, limit: $limit) { total items {")
     TEXT(" id name nameRu cardType attackValue defenseValue boostValue bannerName count } } }");
 const TCHAR* GameSequenceQuery = TEXT("query GQ($gameId: String!) { gameSequence(gameId: $gameId) }");
 
@@ -60,6 +61,50 @@ FS08FlowController::EBootQuery FS08FlowController::GetHeroDeckState(const FStrin
   return S ? *S : EBootQuery::Idle;
 }
 
+void FS08FlowController::ParseHeroDetails(const TSharedPtr<FJsonObject>& HeroObj, const FString& HeroId,
+                                          FHeroDetails& Out) {
+  Out = FHeroDetails();
+  Out.Id = HeroId;
+  if (!HeroObj.IsValid()) return;
+  HeroObj->TryGetStringField(TEXT("name"), Out.Name);
+  Out.Health = UmRoomInt(HeroObj, TEXT("health"));
+  Out.Movement = UmRoomInt(HeroObj, TEXT("movement"));
+  bool bHasSidekick = true;
+  if (const TSharedPtr<FJsonValue> Props = UmRoomParseJsonString(HeroObj, TEXT("properties"));
+      Props.IsValid() && Props->Type == EJson::Object) {
+    Props->AsObject()->TryGetStringField(TEXT("attackType"), Out.AttackType);
+    Props->AsObject()->TryGetBoolField(TEXT("hasSidekick"), bHasSidekick);
+  }
+  if (const TSharedPtr<FJsonValue> Ability = UmRoomParseJsonString(HeroObj, TEXT("ability"));
+      Ability.IsValid() && Ability->Type == EJson::Object) {
+    if (!Ability->AsObject()->TryGetStringField(TEXT("description"), Out.Ability)) {
+      Ability->AsObject()->TryGetStringField(TEXT("effect"), Out.Ability);
+    }
+  }
+  if (const TSharedPtr<FJsonValue> Kicks = UmRoomParseJsonString(HeroObj, TEXT("sidekicks"));
+      bHasSidekick && Kicks.IsValid() && Kicks->Type == EJson::Array) {
+    for (const TSharedPtr<FJsonValue>& V : Kicks->AsArray()) {
+      if (!V.IsValid() || V->Type != EJson::Object) continue;
+      const TSharedPtr<FJsonObject> K = V->AsObject();
+      FHeroSidekick S;
+      K->TryGetStringField(TEXT("name"), S.Name);
+      K->TryGetStringField(TEXT("attackType"), S.AttackType);
+      S.Health = UmRoomInt(K, TEXT("health"));
+      S.Movement = UmRoomInt(K, TEXT("movement"));
+      // one entry per figure: the three harpies are three equal entries -> one line «Harpies ×3»
+      FHeroSidekick* Same = Out.Sidekicks.FindByPredicate([&S](const FHeroSidekick& X) {
+        return X.Name == S.Name && X.Health == S.Health && X.Movement == S.Movement && X.AttackType == S.AttackType;
+      });
+      if (Same) {
+        ++Same->Count;
+      } else {
+        S.Count = 1;
+        Out.Sidekicks.Add(MoveTemp(S));
+      }
+    }
+  }
+}
+
 void FS08FlowController::FetchHeroDetails(const FString& HeroId) {
   if (HeroId.IsEmpty() || GetHeroDetailsState(HeroId) == EBootQuery::Loading || GetHeroDetailsState(HeroId) == EBootQuery::Done) return;
   HeroDetailsStates.Add(HeroId, EBootQuery::Loading);
@@ -70,46 +115,13 @@ void FS08FlowController::FetchHeroDetails(const FString& HeroId) {
            [this, Gen, HeroId](bool bOk, const TArray<FS08GraphQLError>& Errors, TSharedPtr<FJsonObject> Data, const FString&) {
              if (AuthGeneration != Gen) return;
              const TSharedPtr<FJsonObject>* H = nullptr;
-             if (!bOk || !Data.IsValid() || !Data->TryGetObjectField(TEXT("adminHero"), H) || !H || !H->IsValid()) {
+             if (!bOk || !Data.IsValid() || !Data->TryGetObjectField(TEXT("catalogHero"), H) || !H || !H->IsValid()) {
                HeroDetailsStates.Add(HeroId, EBootQuery::Failed);
                Trace(FString::Printf(TEXT("ROOM hero details failed id=%s: %s"), *HeroId, Errors.Num() ? *Errors[0].Code : TEXT("no data")));
                return;
              }
              FHeroDetails D;
-             D.Id = HeroId;
-             (*H)->TryGetStringField(TEXT("name"), D.Name);
-             D.Health = UmRoomInt(*H, TEXT("health"));
-             D.Movement = UmRoomInt(*H, TEXT("movement"));
-             bool bHasSidekick = true;
-             if (const TSharedPtr<FJsonValue> Props = UmRoomParseJsonString(*H, TEXT("properties")); Props.IsValid() && Props->Type == EJson::Object) {
-               Props->AsObject()->TryGetStringField(TEXT("attackType"), D.AttackType);
-               Props->AsObject()->TryGetBoolField(TEXT("hasSidekick"), bHasSidekick);
-             }
-             if (const TSharedPtr<FJsonValue> Ability = UmRoomParseJsonString(*H, TEXT("ability")); Ability.IsValid() && Ability->Type == EJson::Object) {
-               if (!Ability->AsObject()->TryGetStringField(TEXT("description"), D.Ability)) Ability->AsObject()->TryGetStringField(TEXT("effect"), D.Ability);
-             }
-             if (const TSharedPtr<FJsonValue> Kicks = UmRoomParseJsonString(*H, TEXT("sidekicks"));
-                 bHasSidekick && Kicks.IsValid() && Kicks->Type == EJson::Array) {
-               for (const TSharedPtr<FJsonValue>& V : Kicks->AsArray()) {
-                 if (!V.IsValid() || V->Type != EJson::Object) continue;
-                 const TSharedPtr<FJsonObject> K = V->AsObject();
-                 FHeroSidekick S;
-                 K->TryGetStringField(TEXT("name"), S.Name);
-                 K->TryGetStringField(TEXT("attackType"), S.AttackType);
-                 S.Health = UmRoomInt(K, TEXT("health"));
-                 S.Movement = UmRoomInt(K, TEXT("movement"));
-                 // one entry per figure: the three harpies are three equal entries -> one line «Harpies ×3»
-                 FHeroSidekick* Same = D.Sidekicks.FindByPredicate([&S](const FHeroSidekick& X) {
-                   return X.Name == S.Name && X.Health == S.Health && X.Movement == S.Movement && X.AttackType == S.AttackType;
-                 });
-                 if (Same) {
-                   ++Same->Count;
-                 } else {
-                   S.Count = 1;
-                   D.Sidekicks.Add(MoveTemp(S));
-                 }
-               }
-             }
+             ParseHeroDetails(*H, HeroId, D);
              Trace(FString::Printf(TEXT("ROOM hero id=%s hp=%d move=%d attack=%s sidekicks=%d"), *HeroId, D.Health, D.Movement,
                                    D.AttackType.IsEmpty() ? TEXT("-") : *D.AttackType, D.Sidekicks.Num()));
              HeroDetails.Add(HeroId, MoveTemp(D));
@@ -129,7 +141,7 @@ void FS08FlowController::FetchHeroDeck(const FString& HeroId) {
              if (AuthGeneration != Gen) return;
              const TSharedPtr<FJsonObject>* List = nullptr;
              const TArray<TSharedPtr<FJsonValue>>* Items = nullptr;
-             if (!bOk || !Data.IsValid() || !Data->TryGetObjectField(TEXT("cardList"), List) || !List ||
+             if (!bOk || !Data.IsValid() || !Data->TryGetObjectField(TEXT("catalogCards"), List) || !List ||
                  !(*List)->TryGetArrayField(TEXT("items"), Items) || !Items) {
                HeroDeckStates.Add(HeroId, EBootQuery::Failed);
                Trace(FString::Printf(TEXT("ROOM deck failed hero=%s: %s"), *HeroId, Errors.Num() ? *Errors[0].Code : TEXT("no data")));
@@ -187,10 +199,10 @@ void FS08FlowController::RetryMatchLoad() {
   Trace(FString::Printf(TEXT("LOADING retry game=%s"), *Room.GameId));
   FetchGameSequence();
   FetchGameState();
-  // the stream: a dead socket waiting for its backoff reconnects in the next tick
+  // AUD-P1-21: rebuild WS on retry whenever the socket is absent OR its handshake hung (!Ws->IsAcked()).
   if (!IsStreamReady()) {
     WsReconnectBackoff = 1.0f;
-    if (WsReconnectCountdown >= 0.0f || !Ws.IsValid()) WsReconnectCountdown = 0.01f;
+    if (WsReconnectCountdown >= 0.0f || !Ws.IsValid() || !Ws->IsAcked()) WsReconnectCountdown = 0.01f;
   }
 }
 

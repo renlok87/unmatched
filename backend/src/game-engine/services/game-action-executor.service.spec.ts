@@ -339,7 +339,7 @@ describe('GameActionExecutorService', () => {
           pendingManeuver: { id: 'maneuver-1', playerId: 'player1' } },
         handZones: {
           player1: {
-            cards: [{ id: 'card1', cardId: 'card1', cardType: 'ATTACK' as any, value: 2 } as any],
+            cards: [{ id: 'card1', cardId: 'card1', cardType: 'ATTACK' as any, value: 2, boostValue: 2 } as any],
             maxSize: 5,
           },
           player2: { cards: [], maxSize: 5 },

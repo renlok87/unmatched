@@ -231,7 +231,7 @@ describe('AuthService', () => {
       expect(result.refreshToken).toBe('refresh-token');
       expect(prisma.authAuditLog.create).toHaveBeenCalledWith({
         data: expect.objectContaining({
-          action: 'login',
+          action: 'USER_LOGIN',
           success: true,
           ipAddress: '127.0.0.1',
         }),
@@ -279,7 +279,7 @@ describe('AuthService', () => {
       expect(prisma.authAuditLog.create).toHaveBeenCalledWith({
         data: expect.objectContaining({
           userId: mockUser.id,
-          action: 'login',
+          action: 'LOGIN_FAILED',
           success: false,
           errorMessage: 'Invalid password',
         }),
@@ -364,11 +364,16 @@ describe('AuthService', () => {
 
       jest.spyOn(prisma.refreshToken, 'findMany').mockResolvedValue([storedToken] as any);
 
+      const txRefreshUpdateMany = jest.fn().mockResolvedValue({ count: 1 });
+      const txRefreshCreate = jest.fn().mockResolvedValue({ id: 'token2' });
       const txRefreshUpdate = jest.fn().mockResolvedValue({});
-      const txRefreshCreate = jest.fn().mockResolvedValue({});
       const transactionMock = jest.fn().mockImplementation(async (callback) =>
         callback({
-          refreshToken: { update: txRefreshUpdate, create: txRefreshCreate },
+          refreshToken: {
+            updateMany: txRefreshUpdateMany,
+            create: txRefreshCreate,
+            update: txRefreshUpdate,
+          },
         } as any),
       );
       jest.spyOn(prisma, '$transaction').mockImplementation(transactionMock);
@@ -387,17 +392,20 @@ describe('AuthService', () => {
       expect(result.user.id).toBe('user1');
       expect(mockedBcrypt.compare).toHaveBeenCalledWith(refreshToken, 'hashed');
       expect(prisma.$transaction).toHaveBeenCalledTimes(1);
-      expect(txRefreshUpdate).toHaveBeenCalledWith({
-        where: { id: 'token1' },
+      expect(txRefreshUpdateMany).toHaveBeenCalledWith({
+        where: { id: 'token1', revokedAt: null },
         data: { revokedAt: expect.any(Date) },
       });
       expect(txRefreshCreate).toHaveBeenCalledWith({
         data: expect.objectContaining({
           token: 'hashed-token',
           userId: 'user1',
-          replacedBy: 'token1',
           expiresAt: expect.any(Date),
         }),
+      });
+      expect(txRefreshUpdate).toHaveBeenCalledWith({
+        where: { id: 'token1' },
+        data: { replacedBy: 'token2' },
       });
       expect(redis.invalidateUserCache).toHaveBeenCalledWith('user1');
     });

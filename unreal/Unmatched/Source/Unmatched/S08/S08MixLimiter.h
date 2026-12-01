@@ -14,6 +14,8 @@
  *  smoothed) and is clamped by the gain the delayed frame itself needs, so no output sample exceeds the ceiling. */
 class UNMATCHED_API FS08PeakLimiter {
 public:
+  /** AUD-P2-12: pre-allocate delay buffers on Init (non-render thread) to avoid audio-thread heap allocations. */
+  void Reserve(int32 MaxChannels, float InSampleRate, float MaxLookaheadMs = 50.0f);
   void Init(int32 InChannels, float InSampleRate, float CeilingDb, float MakeupDb, float LookaheadMs = 5.0f,
             float ReleaseMs = 120.0f);
   void Process(const float* In, float* Out, int32 Frames);

@@ -4,7 +4,8 @@ import { CardType, GamePhase, getActionsRemaining, getFighterMovement } from '..
 import { AdjacencyService } from '../engine/adjacency.service';
 import { LOKI_TRICK_RECOVERY_OPTIONS } from '../engine/loki';
 import { distanceField, isAdjacent, posKey } from '../engine/board-topology';
-import { fogChoiceCells } from '../engine/invisible-man';
+import { fogChoiceCells, movementNeighbours } from '../engine/invisible-man';
+import { canDefendWithBasket } from '../engine/little-red-basket';
 import { isCellPassable } from '../movement/traversal';
 import { bannerAllows, bannerVerdict } from '../validators/game-rules.validator';
 import { fighterNameMatches } from '../effects/card-effect-executor.service';
@@ -53,12 +54,32 @@ export class AiDecisionService {
     const maneuver = state.metadata.pendingManeuver;
     if (maneuver) {
       if (maneuver.playerId !== aiUserId) return null;
-      const hero = this.aiHero(state, aiUserId);
-      const enemy = hero ? this.nearestEnemy(state, aiUserId, hero) : null;
-      const path = hero && enemy && !hero.effects.some(effect => effect.type === 'immobilized')
-        ? this.pathToward(state, hero, enemy, getManeuverMovement(state, hero)) : [];
-      return { kind: 'maneuver', maneuverId: maneuver.id,
-        moves: hero && path.length ? [{ fighterId: hero.id, path }] : [] };
+      const ownFighters = this.aiFighters(state, aiUserId);
+      const moves: Array<{ fighterId: string; path: Position[] }> = [];
+      let workState: GameState = state;
+      for (const fighter of ownFighters) {
+        if (fighter.effects.some((effect) => effect.type === 'immobilized')) continue;
+        const currentFighter = workState.fighters.find((f) => f.id === fighter.id) ?? fighter;
+        const enemy = this.nearestEnemy(workState, aiUserId, currentFighter);
+        if (!enemy) continue;
+        const path = this.pathToward(
+          workState,
+          currentFighter,
+          enemy,
+          getManeuverMovement(workState, currentFighter),
+        );
+        if (path.length > 0) {
+          moves.push({ fighterId: currentFighter.id, path });
+          const dest = path[path.length - 1];
+          workState = {
+            ...workState,
+            fighters: workState.fighters.map((f) =>
+              f.id === currentFighter.id ? { ...f, position: dest } : f,
+            ),
+          };
+        }
+      }
+      return { kind: 'maneuver', maneuverId: maneuver.id, moves };
     }
 
     // 1. GD-018: голова ГЛОБАЛЬНОЙ очереди выборов — строго по порядку;
@@ -100,18 +121,37 @@ export class AiDecisionService {
     if (state.phase !== GamePhase.ACTION_MANEUVER && state.phase !== GamePhase.ACTION_ATTACK) return null;
     if (getActionsRemaining(state) <= 0) return { kind: 'endTurn' };
 
-    const heroF = this.aiHero(state, aiUserId);
-    if (!heroF) return null;
-    const enemy = this.nearestEnemy(state, aiUserId, heroF);
-    if (!enemy) return null;
+    const ownFighters = this.aiFighters(state, aiUserId);
+    if (ownFighters.length === 0) return null;
+    const enemies = this.living(state).filter((f) => f.ownerId !== aiUserId);
+    if (enemies.length === 0) return null;
 
-    // Атака при досягаемости: melee — смежно, ranged — смежно или одна зона
-    // (смежность — board-topology: связь линией либо манхэттен 1 на сетке)
-    const adjacent = isAdjacent(state.boardState, heroF.position, enemy.position);
-    const reach = adjacent || (heroF.attackType === 'ranged' && this.shareZone(state, heroF, enemy));
-    if (reach) {
-      const atk = this.bestAttackCard(state, aiUserId, heroF);
-      if (atk) return { kind: 'attack', attackerId: heroF.id, targetId: enemy.id, cardId: atk.id };
+    // Атака любым живым бойцом бота (героем или сайдкиком) при досягаемости:
+    // melee — смежно, ranged — смежно или одна зона.
+    let bestAttack: { attackerId: string; targetId: string; cardId: string; score: number } | null = null;
+    for (const attacker of ownFighters) {
+      const atk = this.bestAttackCard(state, aiUserId, attacker);
+      if (!atk) continue;
+      for (const target of enemies) {
+        const adjacent = isAdjacent(state.boardState, attacker.position, target.position);
+        const reach =
+          adjacent || (attacker.attackType === 'ranged' && this.shareZone(state, attacker, target));
+        if (!reach) continue;
+        const heroBonus = target.type === ('HERO' as Fighter['type']) ? 10 : 0;
+        const attackerHeroBonus = attacker.type === ('HERO' as Fighter['type']) ? 1 : 0;
+        const score = (atk.attackValue ?? 0) * 100 + heroBonus + attackerHeroBonus;
+        if (!bestAttack || score > bestAttack.score) {
+          bestAttack = { attackerId: attacker.id, targetId: target.id, cardId: atk.id, score };
+        }
+      }
+    }
+    if (bestAttack) {
+      return {
+        kind: 'attack',
+        attackerId: bestAttack.attackerId,
+        targetId: bestAttack.targetId,
+        cardId: bestAttack.cardId,
+      };
     }
 
     return { kind: 'beginManeuver', expectedSequenceNumber: state.sequenceNumber };
@@ -345,18 +385,21 @@ export class AiDecisionService {
     const fighter =
       (targetFighterId && state.fighters.find((f) => f.id === targetFighterId)) ||
       this.aiHero(state, uid);
+    const effectiveDefenseValue = (c: Card): number =>
+      canDefendWithBasket(state, uid, c) ? (c.attackValue ?? 0) : (c.defenseValue ?? 0);
     const cards = this.hand(state, uid).filter(
       (c) =>
-        (c.cardType === CardType.DEFENSE || c.cardType === CardType.VERSATILE) &&
-        (c.defenseValue ?? 0) > 0 &&
+        (c.cardType === CardType.DEFENSE ||
+          c.cardType === CardType.VERSATILE ||
+          canDefendWithBasket(state, uid, c)) &&
         (!fighter || this.bannerOk(state, c, fighter)),
     );
-    // При равном defenseValue предпочитаем DEFENSE над VERSATILE — не тратим
-    // универсальную карту, когда есть чистая защита той же силы.
+    // Учитываем и 0-защиты (Feint/эффекты), и защиту корзинкой Little Red;
+    // при равном значении предпочитаем чистую DEFENSE над VERSATILE/корзинкой.
     return cards.reduce<Card | null>((best, c) => {
       if (best === null) return c;
-      const cv = c.defenseValue ?? 0;
-      const bv = best.defenseValue ?? 0;
+      const cv = effectiveDefenseValue(c);
+      const bv = effectiveDefenseValue(best);
       if (cv > bv) return c;
       if (cv === bv && c.cardType === CardType.DEFENSE && best.cardType !== CardType.DEFENSE) return c;
       return best;
@@ -405,6 +448,14 @@ export class AiDecisionService {
   private aiHero(state: GameState, uid: string): Fighter | null {
     const mine = this.living(state).filter((f) => f.ownerId === uid);
     return mine.find((f) => f.type === ('HERO' as Fighter['type'])) ?? mine[0] ?? null;
+  }
+
+  private aiFighters(state: GameState, uid: string): Fighter[] {
+    const mine = this.living(state).filter((f) => f.ownerId === uid);
+    return [
+      ...mine.filter((f) => f.type === ('HERO' as Fighter['type'])),
+      ...mine.filter((f) => f.type !== ('HERO' as Fighter['type'])),
+    ];
   }
 
   private nearestEnemy(state: GameState, uid: string, from: Fighter): Fighter | null {
@@ -461,13 +512,15 @@ export class AiDecisionService {
     for (let index = 0; index < queue.length; index++) {
       const current = queue[index];
       if (current.path.length >= maxCost) continue;
-      for (const cell of this.adjacency.getAdjacentCells(state.boardState, current.position)) {
-        const key = `${cell.position.x}:${cell.position.y}`;
-        if (cell.isBlocked || blockedPositions.has(key) || visited.has(key)) continue;
+      // Используем movementNeighbours (включает переходы между жетонами тумана Invisible Man)
+      for (const nextPos of movementNeighbours(state.boardState, mine, current.position)) {
+        const cell = state.boardState.cells[nextPos.y]?.[nextPos.x];
+        const key = `${nextPos.x}:${nextPos.y}`;
+        if (!isCellPassable(cell) || blockedPositions.has(key) || visited.has(key)) continue;
         visited.add(key);
-        const path = [...current.path, cell.position];
-        queue.push({ position: cell.position, path });
-        const distance = distToEnemy(cell.position);
+        const path = [...current.path, nextPos];
+        queue.push({ position: nextPos, path });
+        const distance = distToEnemy(nextPos);
         // Финал пути — только на свободной клетке (не на живом бойце)
         if (distance < bestDist && !livingPositions.has(key)) {
           bestDist = distance;

@@ -1,17 +1,25 @@
 import type { AuthProvider } from '@refinedev/core';
+import {
+  GRAPHQL_URL,
+  type GraphQLErrorItem,
+  hasAdminPanelRole,
+  isForbiddenError,
+  isUnauthenticatedError,
+} from './graphqlConfig';
 
-const BACKEND_URL = (import.meta as any).env?.VITE_BACKEND_URL || 'http://localhost:3000';
+export interface AdminIdentity {
+  id: string;
+  email: string;
+  username: string;
+  role: string;
+  avatar?: string | null;
+}
 
 interface LoginResponse {
   login: {
     accessToken: string;
     refreshToken: string;
-    user: {
-      id: string;
-      email: string;
-      username: string;
-      role: string;
-    };
+    user: AdminIdentity;
   };
 }
 
@@ -23,60 +31,69 @@ interface RefreshTokenResponse {
 }
 
 interface MeResponse {
-  me: {
-    id: string;
-    email: string;
-    username: string;
-    role: string;
-    avatar?: string;
-  } | null;
+  me: AdminIdentity | null;
 }
 
-const refreshToken = async (): Promise<string | null> => {
+interface GraphQLJsonPayload<T> {
+  data?: T;
+  errors?: GraphQLErrorItem[];
+}
+
+export function clearAuthTokens(): void {
+  localStorage.removeItem('accessToken');
+  localStorage.removeItem('refreshToken');
+}
+
+let inflightRefresh: Promise<string | null> | null = null;
+
+/** Coalesced single-flight token refresh shared by authProvider and urql transport. */
+export async function refreshAccessToken(): Promise<string | null> {
+  if (inflightRefresh) return inflightRefresh;
+
   const refreshTokenValue = localStorage.getItem('refreshToken');
   if (!refreshTokenValue) return null;
 
-  try {
-    const response = await fetch(`${BACKEND_URL}/graphql`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        query: `
-          mutation RefreshToken($refreshToken: String!) {
-            refreshTokens(refreshToken: $refreshToken) {
-              accessToken
-              refreshToken
+  inflightRefresh = (async () => {
+    try {
+      const response = await fetch(GRAPHQL_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query: `
+            mutation RefreshToken($refreshToken: String!) {
+              refreshTokens(refreshToken: $refreshToken) {
+                accessToken
+                refreshToken
+              }
             }
-          }
-        `,
-        variables: { refreshToken: refreshTokenValue },
-      }),
-    });
+          `,
+          variables: { refreshToken: refreshTokenValue },
+        }),
+      });
 
-    const result = await response.json();
-    const { data, errors } = result as {
-      data?: RefreshTokenResponse;
-      errors?: any[];
-    };
+      const result = (await response.json()) as GraphQLJsonPayload<RefreshTokenResponse>;
+      if (result.errors?.length || !result.data?.refreshTokens) {
+        throw new Error('Failed to refresh token');
+      }
 
-    if (errors || !data?.refreshTokens) {
-      throw new Error('Failed to refresh token');
+      localStorage.setItem('accessToken', result.data.refreshTokens.accessToken);
+      localStorage.setItem('refreshToken', result.data.refreshTokens.refreshToken);
+
+      return result.data.refreshTokens.accessToken;
+    } catch {
+      clearAuthTokens();
+      return null;
+    } finally {
+      inflightRefresh = null;
     }
+  })();
 
-    localStorage.setItem('accessToken', data.refreshTokens.accessToken);
-    localStorage.setItem('refreshToken', data.refreshTokens.refreshToken);
+  return inflightRefresh;
+}
 
-    return data.refreshTokens.accessToken;
-  } catch {
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('refreshToken');
-    return null;
-  }
-};
-
-const fetchMe = async (token: string): Promise<MeResponse['me']> => {
+const fetchMe = async (token: string): Promise<AdminIdentity | null> => {
   try {
-    const response = await fetch(`${BACKEND_URL}/graphql`, {
+    const response = await fetch(GRAPHQL_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -91,40 +108,37 @@ const fetchMe = async (token: string): Promise<MeResponse['me']> => {
       }),
     });
 
-    const result = await response.json();
-    const data = result.data as MeResponse | undefined;
-    return data?.me || null;
+    const result = (await response.json()) as GraphQLJsonPayload<MeResponse>;
+    return result.data?.me ?? null;
   } catch {
     return null;
   }
 };
 
-const getIdentity = async () => {
+const getIdentity = async (): Promise<AdminIdentity | null> => {
   const token = localStorage.getItem('accessToken');
   if (!token) return null;
 
   const me = await fetchMe(token);
-  if (me) return me;
+  if (me && hasAdminPanelRole(me.role)) return me;
 
-  const newToken = await refreshToken();
+  const newToken = await refreshAccessToken();
   if (newToken) {
-    return fetchMe(newToken);
+    const refreshedMe = await fetchMe(newToken);
+    if (refreshedMe && hasAdminPanelRole(refreshedMe.role)) return refreshedMe;
   }
   return null;
 };
 
 const getPermissions: AuthProvider['getPermissions'] = async () => {
   const identity = await getIdentity();
-  if (identity && typeof identity === 'object' && 'role' in identity) {
-    return (identity as { role: string }).role;
-  }
-  return null;
+  return identity?.role ?? null;
 };
 
 export const authProvider: AuthProvider = {
   login: async ({ email, password }) => {
     try {
-      const response = await fetch(`${BACKEND_URL}/graphql`, {
+      const response = await fetch(GRAPHQL_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -141,30 +155,37 @@ export const authProvider: AuthProvider = {
         }),
       });
 
-      const result = await response.json();
-      const { data, errors } = result as {
-        data?: LoginResponse;
-        errors?: any[];
-      };
+      const result = (await response.json()) as GraphQLJsonPayload<LoginResponse>;
 
-      if (errors || !data?.login) {
+      if (result.errors?.length || !result.data?.login) {
         return {
           success: false,
           error: {
             name: 'LoginError',
-            message: errors?.[0]?.message || 'Invalid email or password',
+            message: result.errors?.[0]?.message || 'Invalid email or password',
           },
         };
       }
 
-      localStorage.setItem('accessToken', data.login.accessToken);
-      localStorage.setItem('refreshToken', data.login.refreshToken);
+      if (!hasAdminPanelRole(result.data.login.user.role)) {
+        clearAuthTokens();
+        return {
+          success: false,
+          error: {
+            name: 'ForbiddenError',
+            message: 'Access denied: ADMIN or MODERATOR role is required for the admin panel.',
+          },
+        };
+      }
+
+      localStorage.setItem('accessToken', result.data.login.accessToken);
+      localStorage.setItem('refreshToken', result.data.login.refreshToken);
 
       return {
         success: true,
         redirectTo: '/',
       };
-    } catch (error) {
+    } catch {
       return {
         success: false,
         error: {
@@ -179,7 +200,7 @@ export const authProvider: AuthProvider = {
     const token = localStorage.getItem('accessToken');
     if (token) {
       try {
-        await fetch(`${BACKEND_URL}/graphql`, {
+        await fetch(GRAPHQL_URL, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -197,8 +218,7 @@ export const authProvider: AuthProvider = {
         console.error('Logout API call failed:', error);
       }
     }
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('refreshToken');
+    clearAuthTokens();
     return { success: true, redirectTo: '/login' };
   },
 
@@ -210,17 +230,29 @@ export const authProvider: AuthProvider = {
 
     const me = await fetchMe(token);
     if (me) {
+      if (!hasAdminPanelRole(me.role)) {
+        clearAuthTokens();
+        return {
+          authenticated: false,
+          redirectTo: '/login',
+          error: {
+            name: 'ForbiddenError',
+            message: 'Access denied: ADMIN or MODERATOR role required.',
+          },
+        };
+      }
       return { authenticated: true };
     }
 
-    const newToken = await refreshToken();
+    const newToken = await refreshAccessToken();
     if (newToken) {
       const refreshedMe = await fetchMe(newToken);
-      if (refreshedMe) {
+      if (refreshedMe && hasAdminPanelRole(refreshedMe.role)) {
         return { authenticated: true };
       }
     }
 
+    clearAuthTokens();
     return { authenticated: false, redirectTo: '/login' };
   },
 
@@ -228,20 +260,18 @@ export const authProvider: AuthProvider = {
   getPermissions,
 
   onError: async (error) => {
-    const isAuthError =
-      error?.graphQLErrors?.some((e: any) =>
-        ['UNAUTHENTICATED', 'FORBIDDEN'].includes(e?.extensions?.code),
-      ) ||
-      error?.response?.status === 401 ||
-      error?.status === 401;
+    if (isForbiddenError(error)) {
+      return { error };
+    }
 
-    if (isAuthError) {
-      const newToken = await refreshToken();
+    if (isUnauthenticatedError(error)) {
+      const newToken = await refreshAccessToken();
       if (newToken) {
         return {};
       }
-      return { logout: true };
+      return { logout: true, redirectTo: '/login' };
     }
+
     return { error };
   },
 };

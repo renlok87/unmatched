@@ -480,7 +480,7 @@ export class GameActionExecutorService {
     // Seven is an end-of-turn limit, never a draw limit. Keep the turn until
     // its owner selects exact instances; resume without replaying end effects.
     // Hero override: Michelangelo's maximum hand size is 3 (ABILITY_CONFIGS).
-    const maxHand = abilityConfigOfPlayer(state, endingPlayerId)?.maxHandSize ?? 7;
+    const maxHand = this.getMaxHandSize(state, endingPlayerId);
     const excess = (state.handZones[endingPlayerId]?.cards.length ?? 0) - maxHand;
     if (excess > 0) {
       return { ...state, phase: GamePhase.TURN_END,
@@ -2764,6 +2764,10 @@ export class GameActionExecutorService {
     } catch (e) { return { success: false, error: e instanceof Error ? e.message : 'Maneuver draw failed' }; }
   }
 
+  private getMaxHandSize(state: GameState, playerId: string): number {
+    return abilityConfigOfPlayer(state, playerId)?.maxHandSize ?? 7;
+  }
+
   /** Resolve the exact excess instances, then resume the already-started turn end. */
   async executeDiscardToLimit(
     dto: { gameId: string; pendingId: string; cardIds: string[] }, context: ActionContext,
@@ -2775,8 +2779,9 @@ export class GameActionExecutorService {
       return { success: false, error: 'No matching discard choice for this player' };
     }
     const cards = state.handZones[userId]?.cards ?? [];
+    const maxHand = this.getMaxHandSize(state, userId);
     if (!Array.isArray(dto.cardIds) || dto.cardIds.length !== pending.count ||
-        new Set(dto.cardIds).size !== pending.count || cards.length - 7 !== pending.count ||
+        new Set(dto.cardIds).size !== pending.count || cards.length - maxHand !== pending.count ||
         dto.cardIds.some(id => !cards.some(c => c.id === id))) {
       return { success: false, error: 'Choose exactly the excess card instances from your hand' };
     }
@@ -2820,7 +2825,10 @@ export class GameActionExecutorService {
         if (boostCardId) {
           const boost = currentState.handZones[userId]?.cards.find(card => card.id === boostCardId);
           if (!boost) return { success: false, error: 'Boost must be a card instance in your hand', code: 'CARD_NOT_IN_HAND' };
-          if (isTrick(boost)) return { success: false, error: 'Карты TRICK нельзя использовать для усиления' };
+          if (isTrick(boost)) return { success: false, error: 'Карты TRICK нельзя использовать для усиления', code: 'BOOST_NO_VALUE' };
+          if (typeof boost.boostValue !== 'number' || !Number.isFinite(boost.boostValue) || boost.boostValue < 0) {
+            return { success: false, error: 'У карты нет значения усиления (BOOST)', code: 'BOOST_NO_VALUE' };
+          }
         }
 
         // Манёвр двигает ВСЕХ своих бойцов (C3): moves[] — несколько ходов,
@@ -3062,6 +3070,7 @@ export class GameActionExecutorService {
           return {
             success: false,
             error: validation.error || 'Attack validation failed',
+            ...(validation.code ? { code: validation.code } : {}),
           };
         }
 
@@ -3072,6 +3081,10 @@ export class GameActionExecutorService {
         if (!attacker || !target) {
           this.metrics.incrementGameAction('attack', undefined, 'error');
           return { success: false, error: 'Attacker or target not found' };
+        }
+        if (target.id === attacker.id || target.ownerId === userId) {
+          this.metrics.incrementGameAction('attack', undefined, 'error');
+          return { success: false, error: 'Cannot attack your own fighter', code: 'FRIENDLY_FIRE' };
         }
 
         // Дистанция атаки: melee — только смежная цель; ranged — смежная
@@ -3159,6 +3172,26 @@ export class GameActionExecutorService {
               error: 'Способность героя не разрешает BOOST этой атаки (только атака самого героя)',
             };
           }
+          if (isTrick(abilityBoostCard)) {
+            this.metrics.incrementGameAction('attack', undefined, 'error');
+            return {
+              success: false,
+              error: 'Карты TRICK нельзя использовать для усиления',
+              code: 'BOOST_NO_VALUE',
+            };
+          }
+          if (
+            typeof abilityBoostCard.boostValue !== 'number' ||
+            !Number.isFinite(abilityBoostCard.boostValue) ||
+            abilityBoostCard.boostValue < 0
+          ) {
+            this.metrics.incrementGameAction('attack', undefined, 'error');
+            return {
+              success: false,
+              error: 'У карты нет значения усиления (BOOST)',
+              code: 'BOOST_NO_VALUE',
+            };
+          }
         }
 
         let nextState = currentState;
@@ -3166,7 +3199,7 @@ export class GameActionExecutorService {
           nextState = await this.deckManagement.discardCard(nextState, userId, playedCard.id, undefined, true);
         }
         if (abilityBoostCard) {
-          nextState = await this.deckManagement.discardCard(nextState, userId, abilityBoostCard.id);
+          nextState = await this.deckManagement.discardCard(nextState, userId, abilityBoostCard.id, undefined, true);
         }
 
         // Сохраняем состояние боя в metadata: attackValue — ТОЛЬКО печатное
@@ -3345,9 +3378,13 @@ export class GameActionExecutorService {
         ...(prediction ? { defenseFaceUp: true } : {}),
         // GD-026: после защиты наступает окно ручного резолва — таймаут
         // перепланируется (CombatTimeoutService в резолвере), а дедлайн
-        // новой стадии персистится здесь. Оба клиента могут отключиться:
-        // сервер завершит бой по истечении этого окна.
-        timeoutAt: new Date(actionNow(context).getTime() + RESOLVE_TIMEOUT_SECONDS * 1000),
+        // новой стадии персистится здесь. Если защита породила интерактивный
+        // выбор предсказания (PREDICTED_ATTACK_VALUE), даём игроку полное
+        // окно DEFENSE_TIMEOUT_SECONDS (30с) вместо короткого 10с окна резолва.
+        timeoutAt: new Date(
+          actionNow(context).getTime() +
+            (prediction ? DEFENSE_TIMEOUT_SECONDS : RESOLVE_TIMEOUT_SECONDS) * 1000,
+        ),
       };
 
       const newState: GameState = {
@@ -3453,23 +3490,18 @@ export class GameActionExecutorService {
           }
         }
 
-        // Авто-эффекты best-effort: ошибки эффектов не блокируют розыгрыш
+        // Выполняем эффекты схемы ДО списания карты и действия: при сбое
+        // эффекта карта не должна безвозвратно уходить в сброс.
         let nextState: GameState = currentState;
         let appliedEffects: readonly EffectResult[] = [];
         if (playedCard.effects && playedCard.effects.length > 0) {
-          try {
-            const effectsResult = await this.cardEffectExecutor.executeOnPlayEffects(
-              nextState,
-              playedCard,
-              userId,
-            );
-            nextState = effectsResult.state;
-            appliedEffects = effectsResult.appliedEffects;
-          } catch (e) {
-            this.logger.warn(
-              `executePlayScheme: card effects skipped for ${playedCard.id}: ${e}`,
-            );
-          }
+          const effectsResult = await this.cardEffectExecutor.executeOnPlayEffects(
+            nextState,
+            playedCard,
+            userId,
+          );
+          nextState = effectsResult.state;
+          appliedEffects = effectsResult.appliedEffects;
         }
 
         // Карта уходит в сброс (кроме Trick и активных постоянных схем)
@@ -4179,13 +4211,14 @@ export class GameActionExecutorService {
         return {
           success: false,
           error: validation.error || 'Toggle door validation failed',
+          ...(validation.code ? { code: validation.code } : {}),
         };
       }
 
       const doorKey = `${dto.x}:${dto.y}`;
       const currentOpen = currentState.boardState.doors?.[doorKey] ?? false;
 
-      const newState: GameState = {
+      const toggledState: GameState = {
         ...currentState,
         sequenceNumber: currentState.sequenceNumber + 1,
         boardState: {
@@ -4201,6 +4234,8 @@ export class GameActionExecutorService {
           lastActionBy: userId,
         },
       };
+
+      const newState = await this.consumeAction(toggledState, userId);
 
       return {
         success: true,

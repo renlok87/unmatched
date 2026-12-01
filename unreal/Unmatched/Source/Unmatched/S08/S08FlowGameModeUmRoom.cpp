@@ -32,6 +32,7 @@
 #include "S08BoardActor.h"
 #include "S08TraceLog.h"
 #include "UI/UmConfirmDialog.h"
+#include "UI/UmHeroShowcase.h"
 #include "UI/UmHudRoot.h"
 #include "UI/UmPortrait.h"
 #include "UI/UmScreenInspect.h"
@@ -70,7 +71,9 @@ struct FUmRoomRuntime {
   FString PendingPickHeroId;
   FString LastOwnHeroId;
   FString ForcedTakenHeroId;
-  TSet<FString> Asked;
+  TMap<FString, double> DetailRetryAtMs;
+  TMap<FString, double> DeckRetryAtMs;
+  FString LastRoomGameId;
   FString LastBoardTraced;
   FString LastShotKey;
   // loading
@@ -81,6 +84,7 @@ struct FUmRoomRuntime {
   double LStageMs = -1.0;
   int32 AppliedBase = 0;
   int32 BoardReadyFrames = 0;
+  FString LastLoadingSidesKey;
   FString LastLoadingShotKey;
   // evidence
   int32 Shots = -1;
@@ -325,6 +329,9 @@ void AS08FlowGameMode::OpenUmRoomDeck() {
   const FS08RoomPlayer* Me = Flow->GetRoom().Players.FindByPredicate([this](const FS08RoomPlayer& P) { return P.UserId == Flow->GetUserId(); });
   const TArray<FS08FlowController::FHeroDeckCard>* Deck = Me ? Flow->FindHeroDeck(Me->HeroId) : nullptr;
   if (!S || !Me || !Deck) {
+    if (Me && !Me->HeroId.IsEmpty() && Flow->GetHeroDeckState(Me->HeroId) != FS08FlowController::EBootQuery::Loading) {
+      Flow->FetchHeroDeck(Me->HeroId);
+    }
     FS08Trace::Write(TEXT("INSPECT deck refused source=room why=no-list"));
     return;
   }
@@ -435,11 +442,26 @@ void AS08FlowGameMode::TickUmRoom(bool bShowing) {
   if (!bShowing || !Scr) {
     if (UUmScreenInspect* I = R.Inspect.Get(); I && I->IsOpen()) I->Close(TEXT("owner"));
     if (UUmConfirmDialog* D = R.Confirm.Get(); D && D->IsOpen() && Flow->GetStage() != ES08Stage::Room) D->Answer(false);
+    if (Flow->GetStage() != ES08Stage::Room) {
+      if (Scr && !R.LastRoomGameId.IsEmpty()) Scr->ResetRoomState();
+      R.LastRoomGameId.Reset();
+      R.DetailRetryAtMs.Reset();
+      R.DeckRetryAtMs.Reset();
+      if (Flow->GetStage() == ES08Stage::Lobby) {
+        if (AUmHeroShowcase* SC = AUmHeroShowcase::FindExisting(GetWorld())) SC->ReleaseSides();
+      }
+    }
     R.LastShotKey.Reset();
     TickUmRoomDrive();
     return;
   }
   const FS08RoomState& Room = Flow->GetRoom();
+  if (!Room.GameId.IsEmpty() && Room.GameId != R.LastRoomGameId) {
+    R.LastRoomGameId = Room.GameId;
+    Scr->ResetRoomState();
+    R.DetailRetryAtMs.Reset();
+    R.DeckRetryAtMs.Reset();
+  }
   const FString& Me = Flow->GetUserId();
   const TArray<FS08HeroEntry>& Heroes = Flow->GetHeroes();
   // ---- busy: ends with the room answer, an error, or 8 s
@@ -454,7 +476,7 @@ void AS08FlowGameMode::TickUmRoom(bool bShowing) {
   const FS08RoomPlayer* MeP = Room.Players.FindByPredicate([&Me](const FS08RoomPlayer& P) { return P.UserId == Me; });
   const FS08RoomPlayer* OppP = Room.Players.FindByPredicate([&Me](const FS08RoomPlayer& P) { return P.UserId != Me; });
   const bool bVsAi = Room.Mode == TEXT("VS_AI");
-  // ---- the details: the roster cards and every seat hero (adminHero + cardList, once each)
+  // ---- the details: catalogHeroes (Contract 2.1) pre-hydrates HeroDetails; only backfill misses with bounded concurrency + retry on Failed (AUD-P1-31)
   TArray<FString> Ids;
   for (const TCHAR* Name : UmRmRoster) {
     if (const FS08HeroEntry* H = Heroes.FindByPredicate([Name](const FS08HeroEntry& E) { return E.Name == Name; })) Ids.AddUnique(H->Id);
@@ -463,10 +485,45 @@ void AS08FlowGameMode::TickUmRoom(bool bShowing) {
   for (const FS08RoomPlayer& P : Room.Players) {
     if (!P.HeroId.IsEmpty()) Ask.AddUnique(P.HeroId);
   }
+  constexpr int32 MaxDetailInFlight = 4;
+  constexpr double RetryCooldownMs = 3000.0;
+  int32 DetailInFlight = 0;
   for (const FString& Id : Ask) {
-    if (R.Asked.Contains(Id)) continue;
-    R.Asked.Add(Id);
+    if (Flow->GetHeroDetailsState(Id) == FS08FlowController::EBootQuery::Loading) ++DetailInFlight;
+  }
+  for (const FString& Id : Ask) {
+    if (DetailInFlight >= MaxDetailInFlight) break;
+    if (Flow->FindHeroDetails(Id) != nullptr) {
+      R.DetailRetryAtMs.Remove(Id);
+      continue;
+    }
+    const FS08FlowController::EBootQuery State = Flow->GetHeroDetailsState(Id);
+    if (State == FS08FlowController::EBootQuery::Loading) continue;
+    if (State == FS08FlowController::EBootQuery::Failed) {
+      const double* NextAt = R.DetailRetryAtMs.Find(Id);
+      if (NextAt && Now < *NextAt) continue;
+      R.DetailRetryAtMs.Add(Id, Now + RetryCooldownMs);
+    }
     Flow->FetchHeroDetails(Id);
+    ++DetailInFlight;
+  }
+  // ---- lazy deck fetch (AUD-P1-31): only own pick + hovered hero (never 36 decks on room entry), with retry on Failed
+  TArray<FString> DeckWant;
+  if (MeP && !MeP->HeroId.IsEmpty()) DeckWant.AddUnique(MeP->HeroId);
+  const FString HoveredHeroId = Scr->GetHoveredHeroId();
+  if (!HoveredHeroId.IsEmpty()) DeckWant.AddUnique(HoveredHeroId);
+  for (const FString& Id : DeckWant) {
+    if (Flow->FindHeroDeck(Id) != nullptr) {
+      R.DeckRetryAtMs.Remove(Id);
+      continue;
+    }
+    const FS08FlowController::EBootQuery State = Flow->GetHeroDeckState(Id);
+    if (State == FS08FlowController::EBootQuery::Loading) continue;
+    if (State == FS08FlowController::EBootQuery::Failed) {
+      const double* NextAt = R.DeckRetryAtMs.Find(Id);
+      if (NextAt && Now < *NextAt) continue;
+      R.DeckRetryAtMs.Add(Id, Now + RetryCooldownMs);
+    }
     Flow->FetchHeroDeck(Id);
   }
   // ---- the hero sting: the server confirmed the own pick (08: PlayHeroSelectSting on the confirmation)
@@ -644,7 +701,10 @@ void AS08FlowGameMode::TickUmLoading(bool bShowing) {
   if (!bShowing) {
     if (R.bLoadingShowing) {
       R.bLoadingShowing = false;
+      R.LastLoadingSidesKey.Reset();
       L->PlayHide();
+      // AUD-P1-29: release 8K showcase meshes, videos, ticks and forced mips when entering gameplay
+      if (AUmHeroShowcase* SC = AUmHeroShowcase::FindExisting(GetWorld())) SC->ReleaseSides();
     }
     return;
   }
@@ -656,14 +716,19 @@ void AS08FlowGameMode::TickUmLoading(bool bShowing) {
     L->SetStage(S);
     FS08Trace::Write(FString::Printf(TEXT("LOADING stage=%s t=%.0f"), UmLoading::StageName(S), Now - R.LoadingShownMs));
   };
-  if (!R.bLoadingShowing) {
+  const bool bFirstShow = !R.bLoadingShowing;
+  if (bFirstShow) {
     R.bLoadingShowing = true;
     R.LoadingShownMs = Now;
     R.LStage = EUmLoadingStage::Connect;
     R.LStageMs = Now;
+    R.LastLoadingSidesKey.Reset();
     R.LastLoadingShotKey.Reset();
     L->SetStage(EUmLoadingStage::Connect);
-    // the sides: the viewer left, the opponent right (ВР-VS5-SC19-01); database names, never declined
+    Flow->FetchGameSequence();
+  }
+  // AUD-P1-32: refresh loading sides dynamically when HeroDetails arrive (resume from BOOT/LOBBY) or VS_AI bot hero lands in snapshot 1
+  {
     const FString& Me = Flow->GetUserId();
     FUmLoadingSide Sides[2];
     for (const FS08RoomPlayer& P : Room.Players) {
@@ -678,14 +743,36 @@ void AS08FlowGameMode::TickUmLoading(bool bShowing) {
           S.SidekickKey = FName(*(S.HeroKey.ToString() + TEXT("/") + UmPortrait::SlugOf(D->Sidekicks[0].Name)));
           S.SidekickCount = D->Sidekicks[0].Count;
           S.SidekickHp = D->Sidekicks[0].Health;
+        } else if (!P.HeroId.IsEmpty() && Flow->FindHeroDetails(P.HeroId) == nullptr &&
+                   Flow->GetHeroDetailsState(P.HeroId) == FS08FlowController::EBootQuery::Idle) {
+          Flow->FetchHeroDetails(P.HeroId);
         }
       }
     }
-    if (Room.Mode == TEXT("VS_AI")) Sides[1].Nick = UmLobby::AiBotName();  // 2026-10-21 playtest F3e: the role, not the nick
-    L->SetSides(Sides[0], Sides[1], Room.BoardId, UmRmBoardName(Flow->GetBoardNames(), Room.BoardId));
-    FS08Trace::Write(FString::Printf(TEXT("LOADING shown game=%s board=%s players=%d"), *Room.GameId, *Room.BoardId, Room.Players.Num()));
-    for (const FString& Line : L->GetPortraitLines()) FS08Trace::Write(Line);
-    Flow->FetchGameSequence();
+    if (Room.Mode == TEXT("VS_AI")) {
+      Sides[1].Nick = UmLobby::AiBotName();  // 2026-10-21 playtest F3e: the role, not the nick
+      if (Sides[1].HeroName.IsEmpty()) {
+        for (const FS08BoardFighter& F : Fighters) {
+          if (F.bIsHero && F.OwnerId != Me && !F.Name.IsEmpty()) {
+            Sides[1].HeroName = UmWorldLayer::DisplayNameOf(F.Name);
+            Sides[1].HeroKey = FName(*(F.HeroSlug.IsEmpty() ? UmPortrait::SlugOf(F.Name) : F.HeroSlug));
+            break;
+          }
+        }
+      }
+    }
+    const FString BoardName = UmRmBoardName(Flow->GetBoardNames(), Room.BoardId);
+    const FString SidesKey = FString::Printf(
+        TEXT("%s|%s|%s|%d|%s|%s|%s|%d|%s|%s"), *Sides[0].HeroName, *Sides[0].SidekickName, *Sides[0].Nick, Sides[0].SidekickHp,
+        *Sides[1].HeroName, *Sides[1].SidekickName, *Sides[1].Nick, Sides[1].SidekickHp, *Room.BoardId, *BoardName);
+    if (bFirstShow || SidesKey != R.LastLoadingSidesKey) {
+      R.LastLoadingSidesKey = SidesKey;
+      L->SetSides(Sides[0], Sides[1], Room.BoardId, BoardName);
+      if (bFirstShow) {
+        FS08Trace::Write(FString::Printf(TEXT("LOADING shown game=%s board=%s players=%d"), *Room.GameId, *Room.BoardId, Room.Players.Num()));
+      }
+      for (const FString& Line : L->GetPortraitLines()) FS08Trace::Write(Line);
+    }
   }
   // ---- ВР-VS7-32: another map never shows through - opaque until the scene under is the room's board
   // SEL: the VS look always stands on the opaque navy (the fighters own the screen, as the VS splash of a fighting game)
@@ -778,8 +865,10 @@ void AS08FlowGameMode::TickUmRoomDrive() {
       FS08Trace::Write(FString::Printf(TEXT("ROOM pick hero=%s forced=1"), *Id));
       Flow->SelectHero(Id);
     } else {
+      // AUD-P2-22: match hero by locale-independent slug Key instead of localized Name (works in RU & EN)
+      const FName ExpectedKey(S.EndsWith(TEXT("medusa")) ? TEXT("medusa") : TEXT("king-arthur"));
       for (int32 I = 0; I < M->Heroes.Num(); ++I) {
-        if (M->Heroes[I].Name == Name) Scr->SimulatePress(FName(*FString::Printf(TEXT("screens.room.hero.pick.%d"), I)));
+        if (M->Heroes[I].Key == ExpectedKey) Scr->SimulatePress(FName(*FString::Printf(TEXT("screens.room.hero.pick.%d"), I)));
       }
     }
     Done();

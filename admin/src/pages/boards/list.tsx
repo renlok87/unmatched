@@ -1,45 +1,21 @@
 import { List } from '@refinedev/antd';
-import { IResourceComponentsProps } from '@refinedev/core';
-import { Table, Space, Tag, Image, Typography, Button, Modal, message, Input, Avatar } from 'antd';
+import type { IResourceComponentsProps } from '@refinedev/core';
+import { Alert, Table, Space, Tag, Image, Typography, Button, Modal, message, Input, Avatar } from 'antd';
+import type { TableProps } from 'antd';
 import { EyeOutlined, EditOutlined, DeleteOutlined, SearchOutlined, PictureOutlined } from '@ant-design/icons';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { client } from '../../providers/dataProvider';
-import { gql } from 'urql';
+import { dataProvider, type AdminBoardListItem } from '../../providers/dataProvider';
+import { formatErrorMessage } from '../../providers/graphqlConfig';
 import { useDebounce } from '../../hooks/useDebounce';
 
 const { Text } = Typography;
 
-const GET_BOARDS = gql`
-  query GetBoards($page: Int!, $limit: Int!, $search: String, $sortBy: String, $sortOrder: String) {
-    boardList(page: $page, limit: $limit, search: $search, sortBy: $sortBy, sortOrder: $sortOrder) {
-      items {
-        id
-        name
-        nameEn
-        nameRu
-        set
-        width
-        height
-        imageUrl
-        imageUrlDark
-        createdAt
-      }
-      total
-    }
-  }
-`;
-
-const DELETE_BOARD = gql`
-  mutation DeleteBoard($id: String!) {
-    deleteBoard(id: $id)
-  }
-`;
-
 export const BoardList: React.FC<IResourceComponentsProps> = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
-  const [boards, setBoards] = useState<any[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [boards, setBoards] = useState<AdminBoardListItem[]>([]);
   const [total, setTotal] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [search, setSearch] = useState('');
@@ -48,40 +24,37 @@ export const BoardList: React.FC<IResourceComponentsProps> = () => {
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
   const pageSize = 20;
 
-  const fetchBoards = async (page: number = 1) => {
-    setLoading(true);
-    try {
-      const result = await client.query(GET_BOARDS, {
-        page,
-        limit: pageSize,
-        search: debouncedSearch || undefined,
-        sortBy,
-        sortOrder,
-      }).toPromise();
-
-      if (result.error) {
-        console.error('[BoardList] GraphQL error:', result.error);
-        throw result.error;
+  const fetchBoards = useCallback(
+    async (page: number = 1) => {
+      setLoading(true);
+      try {
+        const res = await dataProvider.getList<AdminBoardListItem>({
+          resource: 'boards',
+          pagination: { currentPage: page, pageSize },
+          filters: debouncedSearch ? [{ field: 'search', operator: 'contains', value: debouncedSearch }] : [],
+          sorters: [{ field: sortBy, order: sortOrder }],
+        });
+        setBoards(res.data);
+        setTotal(res.total);
+        setCurrentPage(page);
+        setError(null);
+      } catch (err) {
+        const msg = formatErrorMessage(err, 'Failed to load boards');
+        console.error('[BoardList] Error:', err);
+        setError(msg);
+      } finally {
+        setLoading(false);
       }
-
-      const data = result.data?.boardList;
-
-      setBoards(data?.items || []);
-      setTotal(data?.total || 0);
-      setCurrentPage(page);
-    } catch (error) {
-      console.error('[BoardList] Error:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    [debouncedSearch, sortBy, sortOrder],
+  );
 
   useEffect(() => {
-    fetchBoards(1);
-  }, [debouncedSearch, sortBy, sortOrder]);
+    void fetchBoards(1);
+  }, [fetchBoards]);
 
   const handlePageChange = (page: number) => {
-    fetchBoards(page);
+    void fetchBoards(page);
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -89,13 +62,12 @@ export const BoardList: React.FC<IResourceComponentsProps> = () => {
     setCurrentPage(1);
   };
 
-  const handleTableChange = (_pagination: any, _filters: any, sorter: any) => {
+  const handleTableChange: TableProps<AdminBoardListItem>['onChange'] = (_pagination, _filters, sorter) => {
     const activeSorter = Array.isArray(sorter) ? sorter[0] : sorter;
     if (activeSorter?.field && activeSorter?.order) {
       setSortBy(String(activeSorter.field));
       setSortOrder(activeSorter.order === 'ascend' ? 'asc' : 'desc');
     } else {
-      // Сортировка по колонке сброшена — возвращаемся к дефолту
       setSortBy('createdAt');
       setSortOrder('desc');
     }
@@ -113,19 +85,12 @@ export const BoardList: React.FC<IResourceComponentsProps> = () => {
       cancelText: 'Cancel',
       onOk: async () => {
         try {
-          const result = await client.mutation(DELETE_BOARD, { id }).toPromise();
-
-          if (result.error) {
-            console.error('[BoardList] Delete error:', result.error);
-            message.error(`Failed to delete: ${result.error.message}`);
-          } else {
-            message.success('Board deleted successfully');
-            // Refresh the list
-            fetchBoards(currentPage);
-          }
-        } catch (error: any) {
-          console.error('[BoardList] Delete error:', error);
-          message.error(`Failed to delete: ${error.message}`);
+          await dataProvider.deleteOne({ resource: 'boards', id });
+          message.success('Board deleted successfully');
+          await fetchBoards(currentPage);
+        } catch (err) {
+          console.error('[BoardList] Delete error:', err);
+          message.error(`Failed to delete: ${formatErrorMessage(err)}`);
         }
       },
     });
@@ -134,6 +99,19 @@ export const BoardList: React.FC<IResourceComponentsProps> = () => {
   return (
     <List>
       <Space direction="vertical" size="large" style={{ width: '100%' }}>
+        {error && (
+          <Alert
+            type="error"
+            showIcon
+            message="Failed to load boards"
+            description={error}
+            action={
+              <Button size="small" onClick={() => void fetchBoards(currentPage)}>
+                Retry
+              </Button>
+            }
+          />
+        )}
         <Space>
           <Input
             placeholder="Search by name or set..."
@@ -144,23 +122,23 @@ export const BoardList: React.FC<IResourceComponentsProps> = () => {
             style={{ width: 300 }}
           />
         </Space>
-        <Table
+        <Table<AdminBoardListItem>
           loading={loading}
           dataSource={boards}
           rowKey="id"
           onChange={handleTableChange}
           pagination={{
             current: currentPage,
-            pageSize: pageSize,
-            total: total,
+            pageSize,
+            total,
             onChange: handlePageChange,
             showSizeChanger: false,
           }}
         >
-          <Table.Column
+          <Table.Column<AdminBoardListItem>
             dataIndex="imageUrl"
             title="Preview"
-            render={(url: string) =>
+            render={(url: string | null | undefined) =>
               url ? (
                 <Image
                   src={url}
@@ -174,10 +152,10 @@ export const BoardList: React.FC<IResourceComponentsProps> = () => {
               )
             }
           />
-          <Table.Column
+          <Table.Column<AdminBoardListItem>
             dataIndex="name"
             title="Name"
-            render={(text: string, record: any) => (
+            render={(text: string, record) => (
               <Space direction="vertical" size={0}>
                 <Text strong>{text}</Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
@@ -185,43 +163,43 @@ export const BoardList: React.FC<IResourceComponentsProps> = () => {
                 </Text>
               </Space>
             )}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('name')}
           />
-          <Table.Column
+          <Table.Column<AdminBoardListItem>
             dataIndex="set"
             title="Set"
             render={(set: string) => <Tag color="blue">{set}</Tag>}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('set')}
           />
-          <Table.Column
+          <Table.Column<AdminBoardListItem>
             dataIndex="width"
             title="Width"
             align="center"
             render={(width: number) => <Tag>{width} cells</Tag>}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('width')}
           />
-          <Table.Column
+          <Table.Column<AdminBoardListItem>
             dataIndex="height"
             title="Height"
             align="center"
             render={(height: number) => <Tag>{height} cells</Tag>}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('height')}
           />
-          <Table.Column
+          <Table.Column<AdminBoardListItem>
             dataIndex="createdAt"
             title="Created At"
             render={(date: string) => new Date(date).toLocaleDateString()}
-            sorter={true}
+            sorter
             sortOrder={columnSortOrder('createdAt')}
           />
-          <Table.Column
+          <Table.Column<AdminBoardListItem>
             title="Actions"
             dataIndex="actions"
-            render={(_, record: any) => (
+            render={(_: unknown, record) => (
               <Space>
                 <Button
                   size="small"
