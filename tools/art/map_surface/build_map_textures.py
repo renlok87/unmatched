@@ -41,6 +41,13 @@ import PIL
 from PIL import Image, ImageDraw, features
 from scipy import ndimage
 
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
@@ -53,7 +60,7 @@ import vector_layer as vl  # noqa: E402
 from art_board_fixtures import decode_devalue_maps  # noqa: E402  (read-only reuse)
 
 REPO = HERE.parents[2]
-MAIN = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
+MAIN = main_checkout_root(Path(__file__))
 GENERATOR = "tools/art/map_surface/build_map_textures.py"
 # the manifest names outputs by these canonical roots, not by where a build wrote them, so a build
 # with --derived / --mocks elsewhere records the same manifest (the sha256 identify the bytes)
@@ -108,7 +115,7 @@ K1 = {"width": 1920, "height": 1080, "ss": 3, "tray_rim_uu": 60.0, "tray_height_
 
 
 def sha256_file(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    return _common_sha256_file(p)
 
 
 def sha256_bytes(b: bytes) -> str:

@@ -37,9 +37,9 @@
 #include "UI/UmScreenAborted.h"
 #include "UI/UmScreenGameOver.h"
 #include "UI/UmScreenLobby.h"
+#include "UI/UmScreenRouter.h"
 #include "UI/UmText.h"
 #include "UI/UmWorldLayer.h"
-#include "Blueprint/WidgetTree.h"
 #include "Components/NamedSlot.h"
 #include "Components/Overlay.h"
 #include "Components/OverlaySlot.h"
@@ -49,18 +49,14 @@
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
 
-/** Per-run state of the VS-7 S5 screens (owned by the game mode). */
+/** Per-run state of the VS-7 S5 screens (owned by the game mode; shared ConfirmDialog and canvas sync live on UUmHudRoot / UUmScreenRouter). */
 struct FUmEndRuntime {
   bool bBuilt = false;
   bool bTried = false;
   S08ArtLook::FS08SlateHudBlocks Blocks;
   TWeakObjectPtr<UUmReconnectOverlay> Reconnect;
-  TWeakObjectPtr<UUmConfirmDialog> ReconnectConfirm;
   TWeakObjectPtr<UUmScreenGameOver> GameOver;
   TWeakObjectPtr<UUmScreenAborted> Aborted;
-  FIntPoint LastCanvas = FIntPoint(-1, -1);
-  float LastPx = -1.0f;
-  bool LastClassS = false;
   // ---- RECONNECT
   bool bWasLost = false;
   double LostSinceMs = -1.0;
@@ -111,26 +107,13 @@ void UmEnFill(UWidget* W) {
 // ------------------------------------------------------------------------------------------------ build
 
 static void UmEnBuild(AS08FlowGameMode& GM, FUmEndRuntime& R, UUmHudRoot& Root, const TSharedPtr<FS09HudPressArbiter>& Press,
-                      TFunction<void(UUmReconnectOverlay*, UUmConfirmDialog*, UUmScreenGameOver*, UUmScreenAborted*)> Wire) {
+                      TFunction<void(UUmReconnectOverlay*, UUmScreenGameOver*, UUmScreenAborted*)> Wire) {
   UUmReconnectOverlay* Rc = nullptr;
-  UUmConfirmDialog* Dlg = nullptr;
   if (!R.Blocks.IsSlate(FName(TEXT("reconnect"))) && Root.Reconnect) {
-    // the Reconnect slot holds one child: an overlay with the card and its own confirm (Modals lie under it)
-    UOverlay* Host = Root.WidgetTree ? Root.WidgetTree->ConstructWidget<UOverlay>(UOverlay::StaticClass(), FName(TEXT("ReconnectHost"))) : nullptr;
-    if (Host) {
-      Root.Reconnect->SetContent(Host);
-      Rc = CreateWidget<UUmReconnectOverlay>(&Root, UUmReconnectOverlay::WidgetClass());
-      if (Rc) {
-        Host->AddChildToOverlay(Rc);
-        UmEnFill(Rc);
-      }
-      Dlg = CreateWidget<UUmConfirmDialog>(&Root, UUmConfirmDialog::WidgetClass());
-      if (Dlg) {
-        Host->AddChildToOverlay(Dlg);
-        UmEnFill(Dlg);
-        Dlg->SetInput(Press);
-      }
-    }
+    // ROAD-02: Reconnect sits directly in Root.Reconnect; the single shared UUmConfirmDialog sits above it on RootOverlay
+    Rc = CreateWidget<UUmReconnectOverlay>(&Root, UUmReconnectOverlay::WidgetClass());
+    if (Rc) Root.Reconnect->SetContent(Rc);
+    Root.EnsureConfirmDialog(Press);
   }
   UUmScreenGameOver* Go = nullptr;
   UUmScreenAborted* Ab = nullptr;
@@ -150,11 +133,15 @@ static void UmEnBuild(AS08FlowGameMode& GM, FUmEndRuntime& R, UUmHudRoot& Root, 
       }
     }
   }
-  Wire(Rc, Dlg, Go, Ab);
+  Wire(Rc, Go, Ab);
   R.Reconnect = Rc;
-  R.ReconnectConfirm = Dlg;
   R.GameOver = Go;
   R.Aborted = Ab;
+  if (UUmScreenRouter* Router = Root.EnsureScreenRouter()) {
+    Router->RegisterReconnect(Rc);
+    Router->RegisterGameOver(Go);
+    Router->RegisterAborted(Ab);
+  }
   FString M1, M2, M3;
   FS08Trace::Write(FString::Printf(TEXT("HUD-SCREENS end reconnect=%s gameover=%s aborted=%s parts=%d%d%d missing=%s"),
                                    Rc ? *Rc->SourceName() : TEXT("slate"), Go ? *Go->SourceName() : TEXT("slate"),
@@ -246,21 +233,20 @@ void AS08FlowGameMode::TickUmEndScreens() {
   if (!R.bTried) {
     if (!UmHudRoot) return;
     R.bTried = true;
-    R.Blocks = S08ArtLook::SlateHudBlocks();
+    UUmScreenRouter* Router = UmHudRoot->EnsureScreenRouter();
+    R.Blocks = Router ? Router->GetSlateBlocks() : S08ArtLook::SlateHudBlocks();
     if (!R.Blocks.UmgRoot()) return;
     const TWeakObjectPtr<AS08FlowGameMode> WeakThis(this);
     const TSharedPtr<FS09HudPressArbiter> Press = HudPress;
-    UmEnBuild(*this, R, *UmHudRoot, HudPress, [WeakThis, Press](UUmReconnectOverlay* Rc, UUmConfirmDialog* Dlg, UUmScreenGameOver* Go, UUmScreenAborted* Ab) {
+    UmEnBuild(*this, R, *UmHudRoot, HudPress, [WeakThis, Press](UUmReconnectOverlay* Rc, UUmScreenGameOver* Go, UUmScreenAborted* Ab) {
       if (Rc) {
         UUmReconnectOverlay::FInput In;
         In.OnSound = [WeakThis](FName Bank) {
           if (AS08FlowGameMode* Self = WeakThis.Get()) Self->PlayScreenSound(Bank);
         };
-        const TWeakObjectPtr<UUmConfirmDialog> WeakDlg(Dlg);
-        In.OnLeave = [WeakThis, WeakDlg]() {
+        In.OnLeave = [WeakThis]() {
           AS08FlowGameMode* Self = WeakThis.Get();
-          UUmConfirmDialog* Dlg = WeakDlg.Get();
-          if (!Self || !Dlg) return;
+          if (!Self || !Self->UmHudRoot) return;
           UUmConfirmDialog::FRequest Req;
           Req.OwnerUiId = TEXT("UI-SCR-RECONNECT");
           Req.Title = UmText::Get(EUmTable::Screens, TEXT("screens.reconnect.leave"));
@@ -276,7 +262,7 @@ void AS08FlowGameMode::TickUmEndScreens() {
             if (AS08FlowGameMode* Me = WeakThis.Get()) Me->PlayScreenSound(FName(TEXT("UI-PANEL-CLOSE")));
             FS08Trace::Write(TEXT("RECONNECT leave cancelled"));
           };
-          Dlg->Open(MoveTemp(Req));
+          if (!Self->UmHudRoot->OpenConfirm(MoveTemp(Req), Self->HudPress)) return;
           Self->PlayScreenSound(FName(TEXT("UI-PANEL-OPEN")));
           FS08Trace::Write(TEXT("RECONNECT leave asked"));
         };
@@ -357,6 +343,18 @@ void AS08FlowGameMode::TickUmEndScreens() {
         if (AS08FlowGameMode* Self = WeakThis.Get(); Self && Self->UmEndRt.IsValid()) ++Self->UmEndRt->FlowErrors;
       });
     }
+    if (Router) {
+      Router->AddNewMatchHook(FName(TEXT("end")), [WeakThis](const FString& /*GameId*/) {
+        AS08FlowGameMode* Self = WeakThis.Get();
+        if (!Self || !Self->UmEndRt.IsValid()) return;
+        FUmEndRuntime& S = *Self->UmEndRt;
+        S.bResultOpenSeen = false;
+        S.bAbortedShown = false;
+        S.bDetachSent = false;
+        S.LastReconnectKey.Reset();
+        for (FString& K : S.ShotKeys) K.Reset();
+      });
+    }
     R.bBuilt = true;
   }
   if (!R.bDriveParsed) {
@@ -370,17 +368,11 @@ void AS08FlowGameMode::TickUmEndScreens() {
   if (!R.bBuilt) return;
   const double Now = UmEnNowMs();
   const bool bReduced = S08IconMotion::IsReducedMotion();
-  // ---- the canvas
+  // ---- the canvas (centralized on UUmScreenRouter)
   const FUmHudScaleState& Scale = UmHudScale::Current();
-  if (Scale.CanvasSu.X > 0 && (Scale.CanvasSu != R.LastCanvas || Scale.PxPerSu() != R.LastPx || Scale.bClassS != R.LastClassS)) {
-    R.LastCanvas = Scale.CanvasSu;
-    R.LastPx = Scale.PxPerSu();
-    R.LastClassS = Scale.bClassS;
-    const FVector2D Canvas(Scale.CanvasSu.X, Scale.CanvasSu.Y);
-    if (UUmReconnectOverlay* Rc = R.Reconnect.Get()) Rc->ApplyCanvas(Canvas, Scale.bClassS, Scale.PxPerSu());
-    if (UUmConfirmDialog* Dlg = R.ReconnectConfirm.Get()) Dlg->SetCanvas(Canvas, Scale.bClassS, Scale.PxPerSu());
-    if (UUmScreenGameOver* Go = R.GameOver.Get()) Go->ApplyCanvas(Canvas, Scale.bClassS, Scale.PxPerSu());
-    if (UUmScreenAborted* Ab = R.Aborted.Get()) Ab->ApplyCanvas(Canvas, Scale.bClassS, Scale.PxPerSu());
+  UUmScreenRouter* Router = UmHudRoot ? UmHudRoot->GetScreenRouter() : nullptr;
+  if (Router && Scale.CanvasSu.X > 0) {
+    Router->SyncCanvas(FVector2D(Scale.CanvasSu.X, Scale.CanvasSu.Y), Scale.bClassS, Scale.PxPerSu());
   }
   const ES08Stage Stage = Flow.IsValid() ? Flow->GetStage() : ES08Stage::Started;
 
@@ -437,7 +429,7 @@ void AS08FlowGameMode::TickUmEndScreens() {
       FS08Trace::Write(FString::Printf(TEXT("RECONNECT exit ms=%.0f from=%s missed=%d"), bReduced ? 100.0 : UmReconnect::ExitMs,
                                        UmReconnect::StateName(R.Shown), FMath::Max(0, Hud.SequenceNumber - R.SeqAtLoss)));
       R.LastReconnectKey.Reset();
-      if (UUmConfirmDialog* Dlg = R.ReconnectConfirm.Get(); Dlg && Dlg->IsOpen()) Dlg->Answer(false);
+      if (UmHudRoot) UmHudRoot->DismissConfirm(TEXT("UI-SCR-RECONNECT"));
     }
     if (St == EUmReconnectState::Hidden && R.ExitStartMs >= 0.0) {
       const float A = UmReconnect::ExitAlpha(Now - R.ExitStartMs, bReduced);
@@ -447,10 +439,10 @@ void AS08FlowGameMode::TickUmEndScreens() {
     if (!bLost) R.LostSinceMs = -1.0;
     R.bWasLost = bLost;
     R.Shown = St;
-    // AUD-P0-26 (Contract 2.3): Esc dismisses ReconnectConfirm when open
-    if (UUmConfirmDialog* Dlg = R.ReconnectConfirm.Get(); Dlg && Dlg->IsOpen()) {
+    // AUD-P0-26 / ROAD-02 (Contract 2.3): Esc dismisses shared ConfirmDialog when owned by RECONNECT
+    if (UmHudRoot && UmHudRoot->IsConfirmOpenFor(TEXT("UI-SCR-RECONNECT"))) {
       APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
-      if (PC && PC->WasInputKeyJustPressed(EKeys::Escape) && ViewportHasFocus()) Dlg->HandleEscape();
+      if (PC && PC->WasInputKeyJustPressed(EKeys::Escape) && ViewportHasFocus()) UmHudRoot->HandleConfirmEscape();
     }
     if (Stage != ES08Stage::Started) R.bDetachSent = false;
     R.LastStage = Stage;
@@ -620,6 +612,12 @@ void AS08FlowGameMode::TickUmEndScreens() {
       Ab->PlayHide();
     }
   }
+  // ROAD-02 (Contract 2.3): enforce Reconnect > GameOver/Aborted > Confirm > Pause > Inspect priority
+  if (Router) {
+    const FUmModalState ModalState = Router->QueryModalState(
+        Hud.bGameOver, IsResultScreenShown(), Flow.IsValid() && Flow->IsRoomAborted(), UmPauseShown(), UmEndHoldsRoute());
+    Router->EnforceModalPriority(ModalState);
+  }
   // ---- the gate lines 'SHOT widget id=UI-SCR-RECONNECT|GAMEOVER|ABORTED ...' (04 §4.5): once per state change, at rest
   {
     const UUmScreenBase* Screens[3] = {R.Reconnect.Get(), R.GameOver.Get(), R.Aborted.Get()};
@@ -634,8 +632,8 @@ void AS08FlowGameMode::TickUmEndScreens() {
       R.ShotKeys[I] = Key;
       TArray<FString> Lines;
       Sc->CollectShotLines(Lines);
-      if (I == 0) {
-        if (const UUmConfirmDialog* Dlg = R.ReconnectConfirm.Get(); Dlg && Dlg->IsOpen()) Dlg->CollectShotLines(Lines);
+      if (I == 0 && UmHudRoot && UmHudRoot->IsConfirmOpenFor(TEXT("UI-SCR-RECONNECT"))) {
+        if (const UUmConfirmDialog* Dlg = UmHudRoot->GetConfirmDialog()) Dlg->CollectShotLines(Lines);
       }
       for (const FString& Line : Lines) FS08Trace::Write(Line);
     }

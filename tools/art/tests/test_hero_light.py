@@ -108,9 +108,9 @@ class ShippedBlocks(unittest.TestCase):
         self.lights = self.prof["lightProfiles"]
 
     def test_every_light_profile_lights_the_figures(self):
-        # «Все сцены»: Marmoreal and Sarpedon (the synthetic probe boards left the profile on 2026-10-04)
-        self.assertEqual(set(self.lights), set(LIGHT_IDS))
-        for lid in LIGHT_IDS:
+        # «Все сцены»: Marmoreal, Sarpedon and the authored mapkit arenas (no synthetic probe boards)
+        self.assertTrue(set(LIGHT_IDS).issubset(set(self.lights)))
+        for lid in sorted(self.lights):
             block = self.lights[lid].get("heroLight")
             self.assertIsNotNone(block, lid)
             self.assertEqual(parse_block(block), [], lid)

@@ -49,6 +49,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 MARKER = "TRIPO_PIPELINE_STAGE_OK atlas"
 
 
@@ -57,7 +62,7 @@ def sha256_bytes(data):
 
 
 def sha256_file(path):
-    return sha256_bytes(Path(path).read_bytes())
+    return _common_sha256_file(path)
 
 
 def glb_data(path):

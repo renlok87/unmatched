@@ -3,7 +3,8 @@
 import bpy, math, json, os
 import numpy as np
 from mathutils import Vector
-ROOT = r"C:/Users/ren/.codex/worktrees/art-foundation/unmached/"
+from pathlib import Path
+ROOT = Path(os.environ.get("UNMATCHED_ART_WORKTREE") or os.environ.get("UNMATCHED_REPO_ROOT") or Path(__file__).resolve().parents[4]).as_posix().rstrip("/") + "/"
 ATLAS = json.load(open(ROOT + "blender/ASSET-MEDUSA-001/atlas-report.json"))
 OUT = r"C:/tmp/a1v3/blender/renders"
 os.makedirs(OUT, exist_ok=True)

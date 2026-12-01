@@ -41,18 +41,18 @@ void AS08FlowGameMode::S08FxOutcomeTick() {
                                 : Hud.bViewerWon                                      ? ES08Outcome::Victory
                                                                                       : ES08Outcome::Defeat;
     // the start: the fallen hero's gone frame (the DE-019 schedule) - else the result screen
-    const int64 GoneMs = DeathStage.LatestHeroGoneMs();
+    const int64 GoneMs = MatchPresentation->DeathStage.LatestHeroGoneMs();
     int64 StartMs = -1;
     const TCHAR* Src = TEXT("result");
     FString FighterId;
     if (GoneMs >= 0 && Now >= GoneMs) {
       StartMs = GoneMs;
       Src = TEXT("gone");
-      for (const FS08BoardFighter& F : Fighters) {
-        if (F.bIsHero && DeathStage.GoneMs(F.Id) == GoneMs) FighterId = F.Id;
+      for (const FS08BoardFighter& F : MatchState.Fighters) {
+        if (F.bIsHero && MatchPresentation->DeathStage.GoneMs(F.Id) == GoneMs) FighterId = F.Id;
       }
-    } else if (GoneMs < 0 && ResultGate.IsShown()) {
-      StartMs = ResultGate.GetShownMs();
+    } else if (GoneMs < 0 && MatchPresentation->ResultGate.IsShown()) {
+      StartMs = MatchPresentation->ResultGate.GetShownMs();
     }
     if (StartMs >= 0) {
       if (Outcome == ES08Outcome::None || !bFx) {
@@ -121,23 +121,23 @@ void AS08FlowGameMode::S08FxReconnect(int32 RecoveredSeq, const TCHAR* Src) {
   const int64 Now = NowMs();
   TArray<FString> Lines;
   // D4: the dispatcher first - every active show ends (cut=reconnect), later server cues of seq <= R are stale
-  CueDispatcher.OnReconnect(RecoveredSeq, Now, Lines);
+  MatchPresentation->CueDispatcher.OnReconnect(RecoveredSeq, Now, Lines);
   TArray<FS09CombatStageEvent> CombatEvents;
-  if (CombatStage.IsActive()) CombatStage.Cut(Now, TEXT("reconnect"), CueDispatcher, Lines, CombatEvents);
+  if (MatchPresentation->CombatStage.IsActive()) MatchPresentation->CombatStage.Cut(Now, TEXT("reconnect"), MatchPresentation->CueDispatcher, Lines, CombatEvents);
   TArray<FS09AbilityStageEvent> AbilityEvents;
-  if (AbilityStage.IsActive()) AbilityStage.Cut(Now, TEXT("reconnect"), CueDispatcher, Lines, AbilityEvents);
+  if (MatchPresentation->AbilityStage.IsActive()) MatchPresentation->AbilityStage.Cut(Now, TEXT("reconnect"), MatchPresentation->CueDispatcher, Lines, AbilityEvents);
   WriteCueLines(Lines);
   // the final state at once: the stagings' held HP / falls are released (their visual events are dropped by Cut)
   RunCombatEvents(CombatEvents);
   RunAbilityEvents(AbilityEvents);
   // FX-36: the live systems fade out; the queued FX of the missed seqs never spawn
-  const int32 Moves = FieldFx.Moves.Num(), Chevrons = FieldFx.Chevrons.Num();
-  const int32 Stars = CombatFx.Stars.Num(), Heals = CombatFx.Heals.Num();
-  FieldFx.Moves.Reset();
-  FieldFx.Chevrons.Reset();
-  if (FieldFx.LiveChevrons.IsValid()) FieldFx.LiveChevrons->Deactivate();
-  CombatFx.Stars.Reset();
-  CombatFx.Heals.Reset();
+  const int32 Moves = MatchPresentation->FieldFx.Moves.Num(), Chevrons = MatchPresentation->FieldFx.Chevrons.Num();
+  const int32 Stars = MatchPresentation->CombatFx.Stars.Num(), Heals = MatchPresentation->CombatFx.Heals.Num();
+  MatchPresentation->FieldFx.Moves.Reset();
+  MatchPresentation->FieldFx.Chevrons.Reset();
+  if (MatchPresentation->FieldFx.LiveChevrons.IsValid()) MatchPresentation->FieldFx.LiveChevrons->Deactivate();
+  MatchPresentation->CombatFx.Stars.Reset();
+  MatchPresentation->CombatFx.Heals.Reset();
   const int32 Systems = CueFxSpawner ? CueFxSpawner->CutAllForReconnect(RecoveredSeq) : 0;
   FS08Trace::Write(FString::Printf(TEXT("FX reconnect recovered_seq=%d t=%lld src=%s systems=%d dropped=moves:%d,chevrons:%d,stars:%d,heals:%d"),
                                    RecoveredSeq, static_cast<long long>(Now), Src, Systems, Moves, Chevrons, Stars, Heals));

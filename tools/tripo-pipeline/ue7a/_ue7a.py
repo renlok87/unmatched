@@ -13,6 +13,11 @@ import re
 import sys
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file, load_json as _common_load_json, write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[3]
 REVIEW = REPO / "tools" / "tripo-pipeline" / "review"
 MASTER_FIGURE = "/Game/UM/Materials/v2/M_UM_Figure_v2"
@@ -39,11 +44,7 @@ def hero_paths(key: str, stage: str = "H2LD") -> dict:
 
 
 def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 def rel(path: Path, repo: Path) -> str:
@@ -56,12 +57,11 @@ def resolve(path: str | Path, repo: Path) -> Path:
 
 
 def load_json(path: Path):
-    return json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    return _common_load_json(path)
 
 
 def write_json(path: Path, obj, indent: int = 2) -> None:
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(obj, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8", newline="\n")
+    _common_write_json_atomic(path, obj, indent=indent, ensure_ascii=False)
 
 
 def run_ue_task(script: Path, out: Path, *, dry_run: bool, timeout: int = 600, **args) -> dict:

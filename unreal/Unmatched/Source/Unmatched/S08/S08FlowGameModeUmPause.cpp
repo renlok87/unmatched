@@ -33,6 +33,7 @@
 #include "UI/UmHudRoot.h"
 #include "UI/UmHudScale.h"
 #include "UI/UmScreenPause.h"
+#include "UI/UmScreenRouter.h"
 #include "UI/UmText.h"
 #include "Components/Overlay.h"
 #include "Components/OverlaySlot.h"
@@ -49,10 +50,9 @@
 #include "Misc/Parse.h"
 #include "Scalability.h"
 
-/** Per-run state of PAUSE (owned by the game mode). */
+/** Per-run state of PAUSE (owned by the game mode; ConfirmDialog and canvas sync live on UUmHudRoot / UUmScreenRouter). */
 struct FUmPauseRuntime {
   TWeakObjectPtr<UUmScreenPause> Pause;
-  TWeakObjectPtr<UUmConfirmDialog> Confirm;
   EUmPauseContext Context = EUmPauseContext::Game;
   EUmPauseTab Tab = EUmPauseTab::Sound;
   FString Route;
@@ -60,8 +60,6 @@ struct FUmPauseRuntime {
   bool bInTick = false;
   uint64 OpenFrame = 0;
   uint64 EscFrame = 0;
-  FIntPoint LastCanvas = FIntPoint(-1, -1);
-  float LastPx = -1.0f;
   FString LastShotKey;
   // evidence
   int32 Shots = -1;
@@ -118,9 +116,12 @@ void AS08FlowGameMode::BuildUmPause() {
                                      UmText::IsPseudo() ? 1 : 0, Source));
   }
   if (!UmHudRoot || !UmHudRoot->Modals) return;
-  const S08ArtLook::FS08SlateHudBlocks Blocks = S08ArtLook::SlateHudBlocks();
-  if (Blocks.IsSlate(FName(TEXT("pause")))) {
+  UUmScreenRouter* Router = UmHudRoot->EnsureScreenRouter();
+  const bool bSlatePause = Router ? Router->IsLegacySlate(FName(TEXT("pause"))) : S08ArtLook::SlateHudBlocks().IsSlate(FName(TEXT("pause")));
+  if (bSlatePause) {
+#if !UE_BUILD_SHIPPING
     FS08Trace::Write(TEXT("HUD-SCREENS pause=slate reason=-S08SlateHud"));
+#endif
     return;
   }
   UUmScreenPause* P = CreateWidget<UUmScreenPause>(UmHudRoot, UUmScreenPause::WidgetClass());
@@ -143,8 +144,7 @@ void AS08FlowGameMode::BuildUmPause() {
       Self->OpenUmRoomLeave();  // the room's own dialog «Выйти из комнаты?»
       return;
     }
-    UUmConfirmDialog* Dlg = S.Confirm.Get();
-    if (!Dlg) return;
+    if (!Self->UmHudRoot) return;
     UUmConfirmDialog::FRequest Req;
     Req.OwnerUiId = TEXT("UI-SCR-PAUSE");
     Req.Title = UmText::Get(EUmTable::Screens, TEXT("screens.pause.leave"));
@@ -161,7 +161,7 @@ void AS08FlowGameMode::BuildUmPause() {
       if (AS08FlowGameMode* Me = WeakThis.Get()) Me->PlayScreenSound(FName(TEXT("UI-PANEL-CLOSE")));
       FS08Trace::Write(TEXT("PAUSE leave cancelled"));
     };
-    Dlg->Open(MoveTemp(Req));
+    if (!Self->UmHudRoot->OpenConfirm(MoveTemp(Req), Self->HudPress)) return;
     Self->PlayScreenSound(FName(TEXT("UI-PANEL-OPEN")));
     FS08Trace::Write(TEXT("PAUSE leave asked"));
   };
@@ -177,17 +177,20 @@ void AS08FlowGameMode::BuildUmPause() {
   };
   P->SetInput(HudPress, MoveTemp(In));
   R.Pause = P;
-  if (UUmConfirmDialog* Dlg = CreateWidget<UUmConfirmDialog>(UmHudRoot, UUmConfirmDialog::WidgetClass())) {
-    if (UOverlaySlot* O = UmHudRoot->Modals->AddChildToOverlay(Dlg)) {
-      O->SetHorizontalAlignment(HAlign_Fill);
-      O->SetVerticalAlignment(VAlign_Fill);
-    }
-    Dlg->SetInput(HudPress);
-    R.Confirm = Dlg;
+  // ROAD-02: reuse the single shared UUmConfirmDialog modal host on UUmHudRoot (no per-screen Confirm duplicate)
+  UUmConfirmDialog* SharedDlg = UmHudRoot->EnsureConfirmDialog(HudPress);
+  if (Router) {
+    Router->RegisterPause(P);
+    Router->AddLeaveHook(FName(TEXT("pause")), [WeakThis](const TCHAR* Reason) {
+      if (AS08FlowGameMode* Self = WeakThis.Get()) Self->CloseUmPause(Reason ? Reason : TEXT("leave"));
+    });
+    Router->AddNewMatchHook(FName(TEXT("pause")), [WeakThis](const FString& /*GameId*/) {
+      if (AS08FlowGameMode* Self = WeakThis.Get()) Self->CloseUmPause(TEXT("new-match"));
+    });
   }
   FString Missing;
   FS08Trace::Write(FString::Printf(TEXT("HUD-SCREENS pause=%s pauseParts=%d missing=%s confirm=%d drive=%s"), *P->SourceName(),
-                                   P->HasAllParts(&Missing) ? 1 : 0, Missing.IsEmpty() ? TEXT("-") : *Missing, R.Confirm.IsValid() ? 1 : 0,
+                                   P->HasAllParts(&Missing) ? 1 : 0, Missing.IsEmpty() ? TEXT("-") : *Missing, SharedDlg != nullptr ? 1 : 0,
                                    R.Drive.IsEmpty() ? TEXT("-") : *R.Drive));
 }
 
@@ -199,9 +202,15 @@ bool AS08FlowGameMode::OpenUmPause(const TCHAR* Why) {
   if (!UmPauseRt.IsValid() || !UmPauseRt->Pause.IsValid()) return false;
   FUmPauseRuntime& R = *UmPauseRt;
   if (R.bOpen) return true;
-  // AUD-P0-26 (Contract 2.3): never open PAUSE over Reconnect / GameOver / Aborted
-  const bool bEndBlocking = UmEndOwnsInput() || Hud.bGameOver || IsResultScreenShown() || (Flow.IsValid() && Flow->IsRoomAborted());
-  if (bEndBlocking) {
+  // AUD-P0-26 / ROAD-02 (Contract 2.3): never open PAUSE over Reconnect / GameOver / Aborted
+  UUmScreenRouter* Router = UmHudRoot ? UmHudRoot->GetScreenRouter() : nullptr;
+  const FUmModalState ModalState =
+      Router ? Router->QueryModalState(Hud.bGameOver, IsResultScreenShown(), Flow.IsValid() && Flow->IsRoomAborted(), R.bOpen,
+                                       UmEndHoldsRoute())
+             : FUmModalState{UmEndOwnsInput(), Hud.bGameOver, IsResultScreenShown(), Flow.IsValid() && Flow->IsRoomAborted(),
+                             UmHudRoot && UmHudRoot->IsConfirmOpen(), UmHudRoot ? UmHudRoot->GetConfirmOwnerUiId() : FString(), R.bOpen,
+                             UmInspectShown(), UmFlowScreensCoverLegacy()};
+  if (!UUmScreenRouter::CanOpenPause(ModalState)) {
     FS08Trace::Write(FString::Printf(TEXT("PAUSE refused why=%s reason=end-modal"), Why));
     return false;
   }
@@ -222,9 +231,11 @@ bool AS08FlowGameMode::OpenUmPause(const TCHAR* Why) {
   UUmScreenPause* P = R.Pause.Get();
   const FUmHudScaleState& Scale = UmHudScale::Current();
   if (Scale.CanvasSu.X > 0) {
-    R.LastCanvas = Scale.CanvasSu;
-    R.LastPx = Scale.PxPerSu();
-    P->ApplyCanvas(FVector2D(Scale.CanvasSu.X, Scale.CanvasSu.Y), Scale.bClassS, Scale.PxPerSu());
+    if (Router) {
+      Router->SyncCanvas(FVector2D(Scale.CanvasSu.X, Scale.CanvasSu.Y), Scale.bClassS, Scale.PxPerSu());
+    } else {
+      P->ApplyCanvas(FVector2D(Scale.CanvasSu.X, Scale.CanvasSu.Y), Scale.bClassS, Scale.PxPerSu());
+    }
   }
   P->SetTab(R.Tab);
   P->ScrollTo(0.0f);
@@ -243,7 +254,7 @@ void AS08FlowGameMode::CloseUmPause(const TCHAR* Why) {
   if (!UmPauseRt.IsValid() || !UmPauseRt->bOpen) return;
   FUmPauseRuntime& R = *UmPauseRt;
   R.bOpen = false;
-  if (UUmConfirmDialog* Dlg = R.Confirm.Get(); Dlg && Dlg->IsOpen()) Dlg->Answer(false);
+  if (UmHudRoot) UmHudRoot->DismissConfirm(TEXT("UI-SCR-PAUSE"));
   if (UUmScreenPause* P = R.Pause.Get()) P->PlayHide();
   SetAudioPaused(false);
   if (FCString::Strcmp(Why, TEXT("leave")) != 0) PlayScreenSound(FName(TEXT("UI-PANEL-CLOSE")));
@@ -312,9 +323,16 @@ void AS08FlowGameMode::TickUmPause(const FString& Route) {
   UUmScreenPause* P = R.Pause.Get();
   APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
   const bool bEsc = !bNested && PC && PC->WasInputKeyJustPressed(EKeys::Escape) && ViewportHasFocus();
-  // AUD-P0-26 (Contract 2.3): a route or higher-priority modal (Reconnect / GameOver / Aborted) forces PAUSE closed
-  const bool bEndActive = UmEndOwnsInput() || Hud.bGameOver || IsResultScreenShown() || (Flow.IsValid() && Flow->IsRoomAborted());
-  if (!bNested && R.bOpen && (bEndActive ||
+  // AUD-P0-26 / ROAD-02 (Contract 2.3): a route or higher-priority modal (Reconnect / GameOver / Aborted) forces PAUSE closed
+  UUmScreenRouter* Router = UmHudRoot ? UmHudRoot->GetScreenRouter() : nullptr;
+  const FUmModalState ModalState =
+      Router ? Router->QueryModalState(Hud.bGameOver, IsResultScreenShown(), Flow.IsValid() && Flow->IsRoomAborted(), R.bOpen,
+                                       UmEndHoldsRoute())
+             : FUmModalState{UmEndOwnsInput(), Hud.bGameOver, IsResultScreenShown(), Flow.IsValid() && Flow->IsRoomAborted(),
+                             UmHudRoot && UmHudRoot->IsConfirmOpen(), UmHudRoot ? UmHudRoot->GetConfirmOwnerUiId() : FString(), R.bOpen,
+                             UmInspectShown(), UmFlowScreensCoverLegacy()};
+  const bool bEndActive = ModalState.IsEndBlockingLowerModals();
+  if (!bNested && R.bOpen && (UUmScreenRouter::ShouldForceClosePause(ModalState) ||
                   (R.Context == EUmPauseContext::Game && (Route != FString() || !Flow.IsValid() || Flow->GetStage() != ES08Stage::Started)) ||
                   (R.Context == EUmPauseContext::Lobby && Route != TEXT("lobby")) ||
                   (R.Context == EUmPauseContext::Room && Route != TEXT("room")))) {
@@ -322,30 +340,31 @@ void AS08FlowGameMode::TickUmPause(const FString& Route) {
   }
   // ---- Esc: the leave dialog first, then «Продолжить»; on LOBBY / ROOM with no other modal it opens PAUSE (04 §1)
   if (bEsc && P && GFrameCounter != R.OpenFrame) {
-    UUmConfirmDialog* Dlg = R.Confirm.Get();
     if (R.bOpen) {
       R.EscFrame = GFrameCounter;
-      if (Dlg && Dlg->IsOpen()) {
-        Dlg->HandleEscape();
+      if (UmHudRoot && UmHudRoot->IsConfirmOpenFor(TEXT("UI-SCR-PAUSE"))) {
+        UmHudRoot->HandleConfirmEscape();
       } else {
         P->HandleEscape();
       }
     } else if (!bEndActive && (Route == TEXT("lobby") || Route == TEXT("room"))) {
-      bool bOther = false;
-      for (UUmScreenBase* S : UmScreens::LiveScreens()) bOther |= S && S->IsModal() && S->IsShown() && S != P;
+      const bool bOther = Router ? Router->IsAnyOtherModalShown(P) : false;
       if (!bOther && OpenUmPause(TEXT("esc"))) R.EscFrame = GFrameCounter;
     }
   }
   const double Now = UmPsNowMs();
-  UUmConfirmDialog* Dlg = R.Confirm.Get();
+  const bool bPauseConfirmOpen = UmHudRoot && UmHudRoot->IsConfirmOpenFor(TEXT("UI-SCR-PAUSE"));
+  UUmConfirmDialog* Dlg = bPauseConfirmOpen ? UmHudRoot->GetConfirmDialog() : nullptr;
   if (P && (R.bOpen || P->GetAlpha() > 0.0f)) {
-    // ---- the canvas (a UI scale change re-lays the modal out in the same frame)
+    // ---- the canvas (centralized on UUmScreenRouter; UI scale change re-lays out in the same frame)
     const FUmHudScaleState& Scale = UmHudScale::Current();
-    if (Scale.CanvasSu.X > 0 && (Scale.CanvasSu != R.LastCanvas || Scale.PxPerSu() != R.LastPx)) {
-      R.LastCanvas = Scale.CanvasSu;
-      R.LastPx = Scale.PxPerSu();
-      P->ApplyCanvas(FVector2D(Scale.CanvasSu.X, Scale.CanvasSu.Y), Scale.bClassS, Scale.PxPerSu());
-      if (R.Confirm.IsValid()) R.Confirm->SetCanvas(FVector2D(Scale.CanvasSu.X, Scale.CanvasSu.Y), Scale.bClassS, Scale.PxPerSu());
+    if (Scale.CanvasSu.X > 0) {
+      if (Router) {
+        Router->SyncCanvas(FVector2D(Scale.CanvasSu.X, Scale.CanvasSu.Y), Scale.bClassS, Scale.PxPerSu());
+      } else {
+        P->ApplyCanvas(FVector2D(Scale.CanvasSu.X, Scale.CanvasSu.Y), Scale.bClassS, Scale.PxPerSu());
+        if (UmHudRoot) UmHudRoot->ApplyConfirmCanvas(FVector2D(Scale.CanvasSu.X, Scale.CanvasSu.Y), Scale.bClassS, Scale.PxPerSu());
+      }
     }
     // ---- the model: the context, the open defense window, a command in flight, the current values
     const US08UserSettings* Settings = US08UserSettings::Get();
@@ -400,6 +419,7 @@ void AS08FlowGameMode::TickUmPause(const FString& Route) {
       if (bConfirm) Dlg->CollectShotLines(Lines);
       for (const FString& Line : Lines) FS08Trace::Write(Line);
     }
+#if !UE_BUILD_SHIPPING
     // ---- evidence: one frame per sub-state, once it held 300 ms (-S08ScreenShots + -S09ShotDir)
     if (R.Shots < 0) R.Shots = FParse::Param(FCommandLine::Get(), TEXT("S08ScreenShots")) && !S09ShotDir.IsEmpty() ? 1 : 0;
     if (R.Shots == 1) {
@@ -428,7 +448,9 @@ void AS08FlowGameMode::TickUmPause(const FString& Route) {
         TakeEvidenceShot(S09ShotDir / (File + TEXT(".png")));
       }
     }
+#endif  // !UE_BUILD_SHIPPING
   }
+#if !UE_BUILD_SHIPPING
   // ---- the evidence drive (review tooling)
   if (bNested || !P || R.Steps.Num() == 0 || R.Step >= R.Steps.Num()) return;
   auto Wait = [&R, Now](double Ms) {
@@ -522,4 +544,7 @@ void AS08FlowGameMode::TickUmPause(const FString& Route) {
     }
   }
   Next();
+#else
+  (void)Now;
+#endif  // !UE_BUILD_SHIPPING
 }

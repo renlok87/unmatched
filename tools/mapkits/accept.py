@@ -22,6 +22,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "mapkits"))
 import mapkit  # noqa: E402
@@ -36,11 +41,7 @@ def rel(p: Path) -> str:
 
 
 def sha256(p: Path) -> str:
-    h = hashlib.sha256()
-    with open(p, "rb") as f:
-        for c in iter(lambda: f.read(1 << 20), b""):
-            h.update(c)
-    return h.hexdigest()
+    return _common_sha256_file(p)
 
 
 def kit_root(m: str) -> Path:

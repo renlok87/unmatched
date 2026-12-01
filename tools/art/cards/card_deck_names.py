@@ -27,6 +27,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 HEROES = {"king-arthur": "King Arthur", "medusa": "Medusa"}
@@ -62,7 +68,7 @@ def s01_cards(hero: str) -> list[dict]:
              "count": int(c.get("count") or 1), "cardType": c.get("cardType")} for c in doc["cards"]]
 
 
-MAIN_CHECKOUT = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
+MAIN_CHECKOUT = main_checkout_root(Path(__file__))
 
 
 def scraped_root() -> Path:

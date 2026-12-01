@@ -49,7 +49,7 @@ FString AS08FlowGameMode::ViewerIdNow() const {
 }
 
 FString AS08FlowGameMode::PlayerHeroName(const FString& PlayerId) const {
-  for (const FS08BoardFighter& F : Fighters) {
+  for (const FS08BoardFighter& F : MatchState.Fighters) {
     if (F.OwnerId == PlayerId && F.bIsHero) return F.Label.IsEmpty() ? F.Name : F.Label;
   }
   return PlayerId == ViewerIdNow() ? FString(TEXT("You")) : FString(TEXT("Opponent"));
@@ -116,7 +116,7 @@ void AS08FlowGameMode::FeedOpponentView(const FS08Snapshot& Snapshot) {
       };
       const FS09FeedEntry Entry = FS09EventFeed::DescribeEffect(
           Trail, EffectTrailCard, EffectTrailYours, [this](const FString& Id) { return UmWorldLayer::DisplayNameOf(PlayerHeroName(Id)); }, FighterName,
-          [this](const FIntPoint& Cell) { return BoardModel.CellLabel(Cell.X, Cell.Y); });
+          [this](const FIntPoint& Cell) { return MatchState.BoardModel.CellLabel(Cell.X, Cell.Y); });
       bYoursCallout = true;
       YoursCalloutText = Entry.Text;
       YoursCalloutSinceMs = Now;
@@ -132,20 +132,20 @@ void AS08FlowGameMode::TickOpponentView() {
   const double Now = static_cast<double>(NowMs());
   const bool bMoving = BoardActor && BoardActor->AnyFighterMoving();
   // DE-026 (01 F-10): the trail of a held opponent's scheme is revealed after its move, not before the effect starts
-  if (!CardSlot.HoldsEffect()) {
+  if (!MatchPresentation->CardSlot.HoldsEffect()) {
     for (const FString& Line : LastMoveTracker.Tick(Now, bMoving)) FS08Trace::Write(Line);
   }
   // VC C3 FX-14 (ВР-VC-14): a replaced path fades 100 ms while the new one waits for its move (not under the rollback)
   const bool bLastDrawn = LastMoveTracker.IsDrawn();
   if (!S08FieldFx::LastMoveLegacy()) {
     const FS08MoveDraftInput::FLastMove LastIn = bLastDrawn ? LastMovePlateInput() : FS08MoveDraftInput::FLastMove();
-    const FString OldLine = OldPathFade.Observe(bLastDrawn, LastMoveTracker.GetTrail().Seq, bLastDrawn ? &LastIn : nullptr,
+    const FString OldLine = MatchPresentation->OldPathFade.Observe(bLastDrawn, LastMoveTracker.GetTrail().Seq, bLastDrawn ? &LastIn : nullptr,
                                                 bLastDrawn ? LastMoveTracker.Alpha(Now) : 0.0f, Now);
     if (!OldLine.IsEmpty()) FS08Trace::Write(OldLine);
   }
   if (BoardActor) {
     BoardActor->SetLastMoveFade(bLastDrawn ? LastMoveTracker.Alpha(Now)
-                                           : OldPathFade.IsFading() ? OldPathFade.Alpha(Now) : 1.0f);
+                                           : MatchPresentation->OldPathFade.IsFading() ? MatchPresentation->OldPathFade.Alpha(Now) : 1.0f);
   }
 
   // the feed line of a maneuver comes with its highlight (03 §7 "После": MS-P-03 + the line); DE-022: an EFFECT
@@ -157,7 +157,7 @@ void AS08FlowGameMode::TickOpponentView() {
       const FS08BoardFighter* F = FindFighter(FighterId);
       return F ? UmWorldLayer::DisplayName(*F).ToString() : FighterId;
     };
-    auto CellName = [this](const FIntPoint& Cell) { return BoardModel.CellLabel(Cell.X, Cell.Y); };
+    auto CellName = [this](const FIntPoint& Cell) { return MatchState.BoardModel.CellLabel(Cell.X, Cell.Y); };
     const bool bEffect = Revealed.Source == TEXT("EFFECT");
     const bool bSameTrail = Revealed.Seq == EffectTrailSeq;
     const bool bAdded =
@@ -200,10 +200,10 @@ void AS08FlowGameMode::TickOpponentView() {
     for (const FS09LastMovement::FMove& Move : Trail.Moves) {
       const FIntPoint Dest = Move.Dest();
       FVector2D Screen(0.0, 0.0);
-      const bool bProjected = ProjectToViewport(BoardModel.CellToWorld(Dest.X, Dest.Y), Screen);
+      const bool bProjected = ProjectToViewport(MatchState.BoardModel.CellToWorld(Dest.X, Dest.Y), Screen);
       Arrow = S09OpponentView::EdgeArrow(Screen, bProjected, Viewport, GEdgeArrowMarginPx);
       if (Arrow.bShow) {
-        ArrowCell = BoardModel.CellLabel(Dest.X, Dest.Y);
+        ArrowCell = MatchState.BoardModel.CellLabel(Dest.X, Dest.Y);
         break;
       }
     }
@@ -231,7 +231,7 @@ void AS08FlowGameMode::TickOpponentView() {
 
 FS08MoveDraftInput::FLastMove AS08FlowGameMode::LastMovePlateInput() const {
   if (!LastMoveTracker.IsDrawn()) {  // VC C3 FX-14: the replaced path in its 100 ms fade (ВР-VC-14)
-    const FS08MoveDraftInput::FLastMove* Old = OldPathFade.Shown(false, LastMoveTracker.GetTrail().Seq);
+    const FS08MoveDraftInput::FLastMove* Old = MatchPresentation->OldPathFade.Shown(false, LastMoveTracker.GetTrail().Seq);
     return Old ? *Old : FS08MoveDraftInput::FLastMove();
   }
   const FS09LastMovement& Trail = LastMoveTracker.GetTrail();
@@ -386,8 +386,8 @@ FS09TurnStatusInput AS08FlowGameMode::BuildTurnStatusInput() const {
       In.bAttackCard = !CommandUi.AttackCardId.IsEmpty();
       break;
     case ES09CommandMode::CombatDefense:
-      In.bNoLegalDefense = Flow.IsValid() && !CommandUi.HasLegalDefenseCard(Flow->GetAppliedSnapshot(), Fighters);
-      In.bDefenseDeferred = CombatStage.IsActive();  // the previous combat still plays; the window opens after it
+      In.bNoLegalDefense = Flow.IsValid() && !CommandUi.HasLegalDefenseCard(Flow->GetAppliedSnapshot(), MatchState.Fighters);
+      In.bDefenseDeferred = MatchPresentation->CombatStage.IsActive();  // the previous combat still plays; the window opens after it
       break;
     case ES09CommandMode::DiscardDraft:
       In.DiscardNeed = CommandUi.PendingDiscard.Count;
@@ -396,8 +396,8 @@ FS09TurnStatusInput AS08FlowGameMode::BuildTurnStatusInput() const {
     case ES09CommandMode::PendingChoice: {
       // the prompt the panel shows: the step "object -> target (up to N)", else the MOVE / PLACE prompt, else the
       // choice named by its card text
-      const FS09PendingStep Step = S09DescribePendingStep(CommandUi, EffectiveSnapshot(), BoardModel, Fighters);
-      const FS09PendingMovePrompt Move = CommandUi.DescribePendingMovePlace(BoardModel, Fighters);
+      const FS09PendingStep Step = S09DescribePendingStep(CommandUi, EffectiveSnapshot(), MatchState.BoardModel, MatchState.Fighters);
+      const FS09PendingMovePrompt Move = CommandUi.DescribePendingMovePlace(MatchState.BoardModel, MatchState.Fighters);
       const FS08PendingEffect& Pending = CommandUi.PendingChoice;
       if (Step.bValid && Step.Prompt.IsSet()) {
         In.PendingPrompt = Step.Prompt;

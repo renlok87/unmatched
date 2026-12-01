@@ -24,6 +24,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 HERE = Path(__file__).resolve()
 REPO = HERE.parents[3]
 BUILD = HERE.parent / "env_kit_build.py"
@@ -38,11 +43,7 @@ ZFRACS = (0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7)
 
 
 def sha256(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 def text_sha256_lf(path):

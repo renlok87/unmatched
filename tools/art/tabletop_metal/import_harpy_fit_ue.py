@@ -14,6 +14,12 @@ from types import SimpleNamespace
 
 import unreal as u
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import load_json as _common_load_json  # noqa: E402
+
 
 KEY = "Harpy"
 ASSET_ID = "ASSET-HARPY-001"
@@ -30,7 +36,7 @@ TOLERANCE = 0.08
 
 
 def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8-sig"))
+    return _common_load_json(path)
 
 
 def sha(path):

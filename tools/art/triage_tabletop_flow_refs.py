@@ -16,6 +16,11 @@ from pathlib import Path
 import re
 import sys
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import load_json as _common_load_json  # noqa: E402
+
 SILENT_AUDIO_DBFS_THRESHOLD = -60.0
 SUB_QUEUES = (
     "merlin-cast-preview-r2",
@@ -43,7 +48,7 @@ SEVERE_MOTION_PATTERNS = (
 
 
 def load_json(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return _common_load_json(path)
 
 
 def write_lf(path: Path, text: str) -> None:

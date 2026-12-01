@@ -18,6 +18,8 @@ from _common import (  # noqa: E402
     get_process_identity,
     list_processes,
     load_json,
+    main_checkout_root,
+    mcp_client_path,
     process_matches,
     repo_root,
     sha256_file,
@@ -29,8 +31,11 @@ def test_repo_root_discovers_checkout_and_respects_env(tmp_path):
     root = repo_root(Path(__file__))
     assert (root / ".git").exists()
     assert repo_root(env={"UNMATCHED_REPO_ROOT": str(tmp_path)}) == tmp_path.resolve()
+    assert main_checkout_root(env={"UNMATCHED_MAIN_CHECKOUT": str(tmp_path)}) == tmp_path.resolve()
     assert art_worktree_path(env={}) is None
     assert art_worktree_path(env={"UNMATCHED_ART_WORKTREE": str(tmp_path)}) == tmp_path
+    assert mcp_client_path("blender_mcp.py", env={"UNMATCHED_MCP_CLIENTS_DIR": str(tmp_path)}) == tmp_path / "blender_mcp.py"
+    assert mcp_client_path("blender_mcp.py", env={}).name == "blender_mcp.py"
 
 
 def test_io_sha256_and_atomic_json_no_bom(tmp_path):

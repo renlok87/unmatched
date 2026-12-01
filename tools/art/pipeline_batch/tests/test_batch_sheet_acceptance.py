@@ -57,6 +57,7 @@ def make_repo(tmp_path: Path) -> Path:
     tool = repo / "tools/art/concept/check_concept_views.py"
     tool.parent.mkdir(parents=True)
     shutil.copy2(b.REPO / "tools/art/concept/check_concept_views.py", tool)
+    shutil.copytree(b.REPO / "tools/_common", repo / "tools/_common", ignore=shutil.ignore_patterns("__pycache__"))
     qref = "art/imagegen/hero-quality-v1/reference/q.png"
     view_png(repo / qref)
     A = repo / f"art/pipeline-candidates/{AID}"

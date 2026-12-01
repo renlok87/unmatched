@@ -1,15 +1,18 @@
 /**
- * Русские названия и тексты карт ростера UE-клиента (Медуза, Король Артур) — идемпотентно.
+ * Русские названия и тексты карт ростера всех 36 игровых героев UE-клиента — идемпотентно.
  *
- * В БД у этих 27 карт nameRu = nameEn и textRu пуст: клиент на русском показывал
- * «A Momentary Glance / Deal 2 damage…» в баннере выбора, в журнале и в инспекторе,
- * хотя на сканах карт текст русский. Названия и тексты сняты с русских сканов
- * scraped-data/derived/ue-media-v1/cards/<hero>/<card>.ru.png
- * (prisma/data/roster-cards-ru.json, ключ <hero-slug>:<card-slug>, slug = nameEn в kebab-case).
- * Заодно nameRu героев ростера.
+ * - Медуза и Король Артур: nameRu + textRu сняты с русских сканов
+ *   scraped-data/derived/ue-media-v1/cards/<hero>/<card>.ru.png.
+ * - Остальные 34 игровых героя ростера: nameRu (точные русские названия карт для
+ *   баннеров боя, журнала и инспектора; textRu сохраняется нетронутым, если не задан).
+ * - Заодно обновляет Hero.nameRu для всех 36 игровых героев в соответствии с
+ *   unreal/Unmatched/Config/Cards/S08FighterNames.json.
  *
- * Запуск (только эталонная БД, затем `node tools/db/sync-dev-stands.cjs sync --apply`):
- *   npx ts-node --transpile-only -e "require('./prisma/fix-roster-ru.ts')"
+ * Источник данных: prisma/data/roster-cards-ru.json
+ * (ключ <hero-slug>:<card-slug>, slug = nameEn в kebab-case).
+ *
+ * Запуск (из каталога backend/):
+ *   npx ts-node --transpile-only prisma/fix-roster-ru.ts
  */
 
 import { PrismaClient } from '@prisma/client';
@@ -21,10 +24,47 @@ const prisma = new PrismaClient();
 interface CardRu {
   key: string;
   nameRu: string;
-  textRu: string;
+  textRu?: string;
 }
 
-const HERO_RU: Record<string, string> = { Medusa: 'Медуза', 'King Arthur': 'Король Артур' };
+export const HERO_RU: Record<string, string> = {
+  Achilles: 'Ахиллес',
+  Alice: 'Алиса',
+  'Ancient Leshen': 'Древний леший',
+  Angel: 'Ангел',
+  'Annie Christmas': 'Энни Кристмас',
+  Beowulf: 'Беовульф',
+  Bigfoot: 'Бигфут',
+  Blackbeard: 'Чёрная Борода',
+  'Bloody Mary': 'Кровавая Мэри',
+  'Bruce Lee': 'Брюс Ли',
+  Chupacabra: 'Чупакабра',
+  'Dr. Jill Trent': 'Доктор Джилл Трент',
+  Dracula: 'Дракула',
+  'Golden Bat': 'Золотая Летучая Мышь',
+  Hamlet: 'Гамлет',
+  'Harry Houdini': 'Гарри Гудини',
+  'Invisible Man': 'Человек-невидимка',
+  'Jekyll & Hyde': 'Джекилл и Хайд',
+  'King Arthur': 'Король Артур',
+  'Little Red': 'Красная Шапочка',
+  Loki: 'Локи',
+  Medusa: 'Медуза',
+  'Muhammad Ali': 'Мухаммед Али',
+  'Nikola Tesla': 'Никола Тесла',
+  'Oda Nobunaga': 'Ода Нобунага',
+  Pandora: 'Пандора',
+  'Robin Hood': 'Робин Гуд',
+  Shakespeare: 'Уильям Шекспир',
+  'Sherlock Holmes': 'Шерлок Холмс',
+  Sinbad: 'Синдбад',
+  'Sun Wukong': 'Сунь Укун',
+  'The Genie': 'Джинн',
+  'The Wayward Sisters': 'Вещие сёстры',
+  Titania: 'Титания',
+  'Tomoe Gozen': 'Томоэ Годзэн',
+  Yennenga: 'Йенненга',
+};
 
 const slug = (s: string) =>
   s
@@ -39,6 +79,7 @@ async function main() {
   const byKey = new Map(rows.map((r) => [r.key, r]));
   let cards = 0;
   let heroes = 0;
+  let missing = 0;
   for (const [heroName, heroRu] of Object.entries(HERO_RU)) {
     const hero = await prisma.hero.findUnique({ where: { name: heroName }, include: { cards: true } });
     if (!hero) {
@@ -53,15 +94,23 @@ async function main() {
       const ru = byKey.get(`${slug(heroName)}:${slug(card.nameEn || card.name)}`);
       if (!ru) {
         console.warn(`нет перевода: ${heroName} / ${card.nameEn}`);
+        missing++;
         continue;
       }
-      const textRu = ru.textRu || null;
-      if (card.nameRu === ru.nameRu && card.textRu === textRu) continue;
-      await prisma.card.update({ where: { id: card.id }, data: { nameRu: ru.nameRu, textRu } });
+      const hasTextRu = ru.textRu !== undefined;
+      const nextTextRu = hasTextRu ? ru.textRu || null : card.textRu;
+      if (card.nameRu === ru.nameRu && card.textRu === nextTextRu) continue;
+      await prisma.card.update({
+        where: { id: card.id },
+        data: hasTextRu ? { nameRu: ru.nameRu, textRu: nextTextRu } : { nameRu: ru.nameRu },
+      });
       cards++;
     }
   }
-  console.log(`fix-roster-ru: героев ${heroes}, карт ${cards}`);
+  console.log(`fix-roster-ru: героев ${heroes}, карт ${cards}, без перевода ${missing}`);
+  if (missing > 0) {
+    process.exitCode = 1;
+  }
 }
 
 main()

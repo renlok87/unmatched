@@ -4,6 +4,12 @@ import hashlib
 import json
 from pathlib import Path
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[3]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file, load_json as _common_load_json, write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 BLENDER_EXE = "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe"
@@ -11,11 +17,7 @@ STAGE_MARKER = "H2_BAKE_STAGE_OK"
 
 
 def sha256(path):
-    digest = hashlib.sha256()
-    with open(path, "rb") as handle:
-        for chunk in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    return _common_sha256_file(path)
 
 
 def rel(path):
@@ -28,13 +30,11 @@ def rel(path):
 
 
 def load_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    return _common_load_json(path)
 
 
 def write_json(path, data):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    _common_write_json_atomic(path, data, indent=2, sort_keys=True, ensure_ascii=False)
 
 
 def r(value, nd=6):

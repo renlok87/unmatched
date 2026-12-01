@@ -391,7 +391,9 @@ void UUmWorldGalleryWidget::ApplyState(int32 State, TArray<FString>& Lines) {
     In.ViewportPx = CanvasPx;
     const bool bZoneRollback = S08ArtLook::SlateHudBlocks().IsSlate(FName(TEXT("zone")));
     const bool bZoneState = State >= 7 && State <= 9;  // VS-6 F2: 10..13 are the number states
+#if !UE_BUILD_SHIPPING
     if (bZoneRollback && bZoneState) Lines.Add(TEXT("UMGALLERY world zone rollback=-S08SlateHud=zone"));
+#endif
     if (bZoneState && !bZoneRollback) {
       const bool bSar = BoardNow == TEXT("sarpedon");
       const TCHAR* Space = State == 7 ? (bSar ? TEXT("S01") : TEXT("M02")) : State == 8 ? (bSar ? TEXT("S21") : TEXT("M01"))

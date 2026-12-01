@@ -12,6 +12,12 @@ import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[3]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 
 def require_background():
     if not bpy.app.background:
@@ -36,9 +42,7 @@ def rv(vec, nd=6):
 
 
 def write_json(path, data):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    _common_write_json_atomic(path, data, indent=2, sort_keys=True, ensure_ascii=False, newline=None)
 
 
 def part_key(name):

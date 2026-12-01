@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import {clearCaptureArtifacts} from './cleanup.mjs';
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-export const source = process.env.S01_SOURCE_ROOT || 'C:/Users/ren/WebstormProjects/unmached/unmached';
+export const source = process.env.S01_SOURCE_ROOT || root;
 export const requireSource = createRequire(path.join(source, 'backend/package.json'));
 export const out = path.join(root, 'docs/game-design/evidence/S01');
 export const endpoint = process.env.S01_HTTP || 'http://localhost:3000/graphql';

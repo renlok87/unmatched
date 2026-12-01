@@ -34,6 +34,11 @@ import sys
 import time
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file, write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[2]
 UE_ROOT = Path(os.environ.get("UE_ROOT", r"C:\Program Files\Epic Games\UE_5.9"))
 PROJECT_DIR = REPO / "unreal" / "Unmatched"
@@ -54,16 +59,11 @@ def now_local() -> str:
 
 
 def sha256_file(p: Path) -> str:
-    h = hashlib.sha256()
-    with p.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(p)
 
 
 def write_json(p: Path, doc) -> None:
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    _common_write_json_atomic(p, doc, indent=2, ensure_ascii=False)
 
 
 def rel(p: Path) -> str:

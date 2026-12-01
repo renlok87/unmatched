@@ -53,6 +53,11 @@ import sys
 import time
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 REVIEW = HERE.parent / "review"
@@ -92,7 +97,7 @@ FRAME_PAD = 0.06         # share of the figure height kept free above the top an
 
 
 def sha256_file(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return _common_sha256_file(path)
 
 
 def _same_path(a, b):

@@ -52,10 +52,10 @@ void AS08FlowGameMode::S08FxHit(const FString& TargetId, int32 Seq, bool bStaged
   // exhaustion, a cascade); reduced motion and -S08FxLegacy show none; one star per target in a frame (CMB-HIT-MULTI)
   if (TargetId.IsEmpty() || !BoardActor || S08FxStale(Seq, TEXT("star"))) return;
   const bool bReduced = S08IconMotion::IsReducedMotion();
-  const uint64* Frame = CombatFx.StarFrame.Find(TargetId);
+  const uint64* Frame = MatchPresentation->CombatFx.StarFrame.Find(TargetId);
   const bool bRepeat = Frame && *Frame == GFrameCounter;
   // the attacker of the staging (the shift towards it); none out of a combat (ВР-FX04)
-  const FS09CombatStageInput& In = CombatStage.GetInput();
+  const FS09CombatStageInput& In = MatchPresentation->CombatStage.GetInput();
   const FString Attacker = bStaged && In.TargetId == TargetId ? In.AttackerId : FString();
   const TCHAR* Skip = !S08CueFx::FxEnabled() ? TEXT("legacy") : bReduced ? TEXT("reduced") : bRepeat ? TEXT("same-frame")
                                                                                                   : nullptr;
@@ -66,22 +66,22 @@ void AS08FlowGameMode::S08FxHit(const FString& TargetId, int32 Seq, bool bStaged
   if (bStaged && S08CombatFx::FxShotsRequested() && !S09ShotDir.IsEmpty()) {
     // the capture hook: a staged hit holds the flash (C+20) while it is not taken, a later one its star frame 4 (C+137,
     // the rim on); a skipped late frame frees its leaf for the next hit (ВР-VC-12)
-    ++CombatFx.StagedHits;
-    const bool bFlash = !CombatFx.ShotsTaken.Contains(TEXT("s09-fx19-flash-c20.png"));
+    ++MatchPresentation->CombatFx.StagedHits;
+    const bool bFlash = !MatchPresentation->CombatFx.ShotsTaken.Contains(TEXT("s09-fx19-flash-c20.png"));
     const TCHAR* Leaf = bFlash ? TEXT("s09-fx19-flash-c20.png") : !Skip ? TEXT("s09-fx21-star-c137.png") : nullptr;
-    if (Leaf && !CombatFx.ShotsTaken.Contains(Leaf)) {
-      CombatFx.ShotsTaken.Add(Leaf);
+    if (Leaf && !MatchPresentation->CombatFx.ShotsTaken.Contains(Leaf)) {
+      MatchPresentation->CombatFx.ShotsTaken.Add(Leaf);
       const double Dt = bFlash ? S08CombatFx::ShotFlashMs : S08CombatFx::ShotStarMs;
-      CombatFx.Shots.Add({Leaf, TargetId, static_cast<double>(NowMs()) + Dt});
+      MatchPresentation->CombatFx.Shots.Add({Leaf, TargetId, static_cast<double>(NowMs()) + Dt});
       if (bFlash && !bReduced && S08CueFx::FxEnabled()) {  // ВР-VC-12: the flash on (a = 1) by the figure clock
-        CombatFx.Shots.Last().Channel = 1;
-        CombatFx.Shots.Last().ChannelMin = 0.99f;
+        MatchPresentation->CombatFx.Shots.Last().Channel = 1;
+        MatchPresentation->CombatFx.Shots.Last().ChannelMin = 0.99f;
       }
     }
   }
   if (Skip) return;
-  CombatFx.StarFrame.Add(TargetId, GFrameCounter);
-  CombatFx.Stars.Add({TargetId, Attacker, Seq, static_cast<double>(NowMs()) + S08CombatFx::StarDelayMs});
+  MatchPresentation->CombatFx.StarFrame.Add(TargetId, GFrameCounter);
+  MatchPresentation->CombatFx.Stars.Add({TargetId, Attacker, Seq, static_cast<double>(NowMs()) + S08CombatFx::StarDelayMs});
 }
 
 void AS08FlowGameMode::S08FxBlock(const FString& TargetId, int32 Seq) {
@@ -100,14 +100,14 @@ void AS08FlowGameMode::S08FxBlock(const FString& TargetId, int32 Seq) {
 void AS08FlowGameMode::S08FxHealCue(const FString& FighterId, int32 Amount, int32 Seq) {
   // FX-25 (ВР-FX13): the snapshot frame + 200 ms; a staging of the same seq holds it to its end (S08FxCombatEnd)
   if (FighterId.IsEmpty() || Amount <= 0 || S08FxStale(Seq, TEXT("heal"))) return;
-  CombatFx.Heals.Add({FighterId, Amount, Seq, static_cast<double>(NowMs()) + S08CombatFx::HealDelayMs});
+  MatchPresentation->CombatFx.Heals.Add({FighterId, Amount, Seq, static_cast<double>(NowMs()) + S08CombatFx::HealDelayMs});
   FS08Trace::Write(FString::Printf(TEXT("FX heal plan fighter=%s amount=%d seq=%d staged=%d"), *FighterId, Amount, Seq,
-                                   CombatStage.IsActive() && CombatStage.GetSeq() == Seq ? 1 : 0));
+                                   MatchPresentation->CombatStage.IsActive() && MatchPresentation->CombatStage.GetSeq() == Seq ? 1 : 0));
 }
 
 void AS08FlowGameMode::S08FxCombatEnd(int32 Seq) {
   const double Now = static_cast<double>(NowMs());
-  for (FS08CombatFxState::FPendingHeal& H : CombatFx.Heals) {
+  for (FS08CombatFxState::FPendingHeal& H : MatchPresentation->CombatFx.Heals) {
     if (H.Seq == Seq) H.AtMs = FMath::Min(H.AtMs, Now);  // stage=end: due now
   }
   S08FxCombatTick();
@@ -127,19 +127,19 @@ void AS08FlowGameMode::S08FxCombatTick() {
   UWorld* World = GetWorld();
   const double Now = static_cast<double>(NowMs());
   const bool bReduced = S08IconMotion::IsReducedMotion();
-  if (GFrameCounter != CombatFx.TickFrame) {  // ВР-VC-12: the clock of the previous frame (S08FxCombatEnd ticks twice)
-    CombatFx.PrevTickMs = CombatFx.TickMs;
-    CombatFx.TickMs = Now;
-    CombatFx.TickFrame = GFrameCounter;
+  if (GFrameCounter != MatchPresentation->CombatFx.TickFrame) {  // ВР-VC-12: the clock of the previous frame (S08FxCombatEnd ticks twice)
+    MatchPresentation->CombatFx.PrevTickMs = MatchPresentation->CombatFx.TickMs;
+    MatchPresentation->CombatFx.TickMs = Now;
+    MatchPresentation->CombatFx.TickFrame = GFrameCounter;
   }
   // ---- FX-21: the due stars
-  for (int32 I = 0; I < CombatFx.Stars.Num();) {
-    const FS08CombatFxState::FPendingStar S = CombatFx.Stars[I];
+  for (int32 I = 0; I < MatchPresentation->CombatFx.Stars.Num();) {
+    const FS08CombatFxState::FPendingStar S = MatchPresentation->CombatFx.Stars[I];
     if (Now < S.AtMs) {
       ++I;
       continue;
     }
-    CombatFx.Stars.RemoveAt(I);
+    MatchPresentation->CombatFx.Stars.RemoveAt(I);
     const AS08FighterActor* T = BoardActor->FindFighterActor(S.TargetId);
     const AS08FighterActor* A = S.AttackerId.IsEmpty() ? nullptr : BoardActor->FindFighterActor(S.AttackerId);
     if (!T || !CueFxSpawner) continue;
@@ -150,8 +150,8 @@ void AS08FlowGameMode::S08FxCombatTick() {
     const float Side = S08CombatFx::StarQuadSideUU(H);
     UNiagaraComponent* C =
         CueFxSpawner->Spawn(TEXT("CUE-011"), S08CombatFx::CameraQuad(P, FxCameraLocation(World, BoardCamera), Side));
-    if (C) CombatFx.LiveSystems.Add(C);
-    for (FS08CombatFxState::FShot& Shot : CombatFx.Shots) {  // ВР-VC-12: the star frame waits for the star's age
+    if (C) MatchPresentation->CombatFx.LiveSystems.Add(C);
+    for (FS08CombatFxState::FShot& Shot : MatchPresentation->CombatFx.Shots) {  // ВР-VC-12: the star frame waits for the star's age
       if (C && Shot.Leaf == TEXT("s09-fx21-star-c137.png") && Shot.FighterId == S.TargetId && !Shot.System.IsValid()) {
         Shot.System = C;
         Shot.AgeS = static_cast<float>((S08CombatFx::ShotStarMs - S08CombatFx::StarDelayMs) / 1000.0);
@@ -162,17 +162,17 @@ void AS08FlowGameMode::S08FxCombatTick() {
                                      C ? TEXT("spawned") : TEXT("missing")));
   }
   // ---- FX-25: the due heals (not before the end of a staging of their seq)
-  for (int32 I = 0; I < CombatFx.Heals.Num();) {
-    const FS08CombatFxState::FPendingHeal Heal = CombatFx.Heals[I];
-    const bool bStaged = CombatStage.IsActive() && CombatStage.GetSeq() == Heal.Seq;
+  for (int32 I = 0; I < MatchPresentation->CombatFx.Heals.Num();) {
+    const FS08CombatFxState::FPendingHeal Heal = MatchPresentation->CombatFx.Heals[I];
+    const bool bStaged = MatchPresentation->CombatStage.IsActive() && MatchPresentation->CombatStage.GetSeq() == Heal.Seq;
     if (Now < Heal.AtMs || bStaged) {
       ++I;
       continue;
     }
-    CombatFx.Heals.RemoveAt(I);
+    MatchPresentation->CombatFx.Heals.RemoveAt(I);
     TArray<FString> Lines;
-    const bool bAfterCombat = CombatStage.GetSeq() == Heal.Seq;
-    CueDispatcher.Feed(TEXT("CUE-012"), Heal.FighterId, Heal.Seq, NowMs(), Lines, 0, -1, /*bStaged=*/bAfterCombat);
+    const bool bAfterCombat = MatchPresentation->CombatStage.GetSeq() == Heal.Seq;
+    MatchPresentation->CueDispatcher.Feed(TEXT("CUE-012"), Heal.FighterId, Heal.Seq, NowMs(), Lines, 0, -1, /*bStaged=*/bAfterCombat);
     WriteCueLines(Lines);
     BoardActor->ShowDamageNumber(Heal.FighterId, -Heal.Amount, Heal.Seq,
                                  S08CombatFx::NumberLifeMs(true, 0, bReduced) / 1000.0f);  // FX-22 «+N»
@@ -191,47 +191,47 @@ void AS08FlowGameMode::S08FxCombatTick() {
         Motes->SetUsingAbsoluteScale(true);
         Motes->SetWorldRotation(Xf.GetRotation());
         Motes->SetWorldScale3D(Xf.GetScale3D());
-        CombatFx.LiveSystems.Add(Motes);
+        MatchPresentation->CombatFx.LiveSystems.Add(Motes);
       }
     }
     FS08Trace::Write(FString::Printf(TEXT("FX heal fighter=%s amount=%d seq=%d afterCombat=%d motes=%s"), *Heal.FighterId,
                                      Heal.Amount, Heal.Seq, bAfterCombat ? 1 : 0,
                                      Motes ? TEXT("spawned") : (bReduced ? TEXT("reduced") : TEXT("none"))));
-    if (S08CombatFx::FxShotsRequested() && !S09ShotDir.IsEmpty() && !CombatFx.ShotsTaken.Contains(TEXT("s09-fx25-heal.png"))) {
-      CombatFx.ShotsTaken.Add(TEXT("s09-fx25-heal.png"));
-      CombatFx.Shots.Add({TEXT("s09-fx25-heal.png"), Heal.FighterId, Now + S08CombatFx::ShotHealMs});
+    if (S08CombatFx::FxShotsRequested() && !S09ShotDir.IsEmpty() && !MatchPresentation->CombatFx.ShotsTaken.Contains(TEXT("s09-fx25-heal.png"))) {
+      MatchPresentation->CombatFx.ShotsTaken.Add(TEXT("s09-fx25-heal.png"));
+      MatchPresentation->CombatFx.Shots.Add({TEXT("s09-fx25-heal.png"), Heal.FighterId, Now + S08CombatFx::ShotHealMs});
     }
   }
-  CombatFx.LiveSystems.RemoveAll([](const TWeakObjectPtr<UNiagaraComponent>& C) { return !C.IsValid() || !C->IsActive(); });
+  MatchPresentation->CombatFx.LiveSystems.RemoveAll([](const TWeakObjectPtr<UNiagaraComponent>& C) { return !C.IsValid() || !C->IsActive(); });
   // ---- the FX capture hook: hold the channels (and pause the systems) until the evidence frame is written
   auto Pause = [this](bool bOn) {
-    for (const TWeakObjectPtr<UNiagaraComponent>& C : CombatFx.LiveSystems) {
+    for (const TWeakObjectPtr<UNiagaraComponent>& C : MatchPresentation->CombatFx.LiveSystems) {
       if (C.IsValid()) C->SetPaused(bOn);
     }
   };
-  if (!CombatFx.Holding.Leaf.IsEmpty()) {
+  if (!MatchPresentation->CombatFx.Holding.Leaf.IsEmpty()) {
     Pause(true);  // ВР-VC-12: a system spawned during the hold (the star at C+70) holds too
-    const bool bDone = GFrameCounter >= CombatFx.HoldFrame + 3 && !IsEvidenceCaptureBusy() && EvidenceShotQueue.Num() == 0;
-    const bool bTimeout = FPlatformTime::Seconds() - CombatFx.HoldSinceS > 3.0;
+    const bool bDone = GFrameCounter >= MatchPresentation->CombatFx.HoldFrame + 3 && !IsEvidenceCaptureBusy() && EvidenceShotQueue.Num() == 0;
+    const bool bTimeout = FPlatformTime::Seconds() - MatchPresentation->CombatFx.HoldSinceS > 3.0;
     if (bDone || bTimeout) {
-      if (AS08FighterActor* F = BoardActor->FindFighterActor(CombatFx.Holding.FighterId)) F->HoldFx(false);
+      if (AS08FighterActor* F = BoardActor->FindFighterActor(MatchPresentation->CombatFx.Holding.FighterId)) F->HoldFx(false);
       Pause(false);
-      FS08Trace::Write(FString::Printf(TEXT("FXSHOT release %s frames=%llu timeout=%d"), *CombatFx.Holding.Leaf,
-                                       static_cast<unsigned long long>(GFrameCounter - CombatFx.HoldFrame),
+      FS08Trace::Write(FString::Printf(TEXT("FXSHOT release %s frames=%llu timeout=%d"), *MatchPresentation->CombatFx.Holding.Leaf,
+                                       static_cast<unsigned long long>(GFrameCounter - MatchPresentation->CombatFx.HoldFrame),
                                        bTimeout ? 1 : 0));
-      CombatFx.Holding = FS08CombatFxState::FShot();
+      MatchPresentation->CombatFx.Holding = FS08CombatFxState::FShot();
     }
     return;
   }
-  for (int32 I = 0; I < CombatFx.Shots.Num();) {
-    const FS08CombatFxState::FShot& Shot = CombatFx.Shots[I];
+  for (int32 I = 0; I < MatchPresentation->CombatFx.Shots.Num();) {
+    const FS08CombatFxState::FShot& Shot = MatchPresentation->CombatFx.Shots[I];
     const UNiagaraComponent* Sys = Shot.System.Get();
     const bool bAge = Sys && Sys->IsActive() && Sys->GetSystemInstanceController().IsValid();
     const float Age = bAge ? Sys->GetSystemInstanceController()->GetAge() : -1.0f;
     const float FrameS = (World ? World->GetDeltaSeconds() : 1.0f / 30.0f) * (Sys ? FMath::Max(Sys->GetCustomTimeDilation(), 1.0f) : 1.0f);
     const AS08FighterActor* ChFighter = Shot.Channel ? BoardActor->FindFighterActor(Shot.FighterId) : nullptr;
     const float Ch = !ChFighter ? -1.0f : Shot.Channel == 1 ? ChFighter->GetFxFlashValue() : ChFighter->GetRimIntensity();
-    const S08CombatFx::EShotDecision D = S08CombatFx::ShotDecision(Now, Shot.AtMs, CombatFx.PrevTickMs, Age,
+    const S08CombatFx::EShotDecision D = S08CombatFx::ShotDecision(Now, Shot.AtMs, MatchPresentation->CombatFx.PrevTickMs, Age,
                                                                    bAge ? Shot.AgeS : -1.0f, FrameS, Ch, Shot.ChannelMin);
     if (D == S08CombatFx::EShotDecision::Wait) {
       ++I;
@@ -240,22 +240,22 @@ void AS08FlowGameMode::S08FxCombatTick() {
     if (D == S08CombatFx::EShotDecision::Skip) {
       FS08Trace::Write(FString::Printf(TEXT("FXSHOT skip %s late=%d age=%.3f target=%.3f ch=%.2f"), *Shot.Leaf,
                                        FMath::RoundToInt32(Now - Shot.AtMs), Age, bAge ? Shot.AgeS : -1.0f, Ch));
-      CombatFx.ShotsTaken.Remove(Shot.Leaf);
-      CombatFx.Shots.RemoveAt(I);
+      MatchPresentation->CombatFx.ShotsTaken.Remove(Shot.Leaf);
+      MatchPresentation->CombatFx.Shots.RemoveAt(I);
       continue;
     }
     FS08Trace::Write(FString::Printf(TEXT("FXSHOT due %s late=%d age=%.3f target=%.3f ch=%.2f"), *Shot.Leaf,
                                      FMath::RoundToInt32(Now - Shot.AtMs), Age, bAge ? Shot.AgeS : -1.0f, Ch));
-    CombatFx.Holding = CombatFx.Shots[I];
-    CombatFx.Shots.RemoveAt(I);
-    AS08FighterActor* F = BoardActor->FindFighterActor(CombatFx.Holding.FighterId);
+    MatchPresentation->CombatFx.Holding = MatchPresentation->CombatFx.Shots[I];
+    MatchPresentation->CombatFx.Shots.RemoveAt(I);
+    AS08FighterActor* F = BoardActor->FindFighterActor(MatchPresentation->CombatFx.Holding.FighterId);
     if (F) F->HoldFx(true);
     Pause(true);
-    CombatFx.HoldFrame = GFrameCounter;
-    CombatFx.HoldSinceS = FPlatformTime::Seconds();
-    FS08Trace::Write(FString::Printf(TEXT("FXSHOT hold %s fighter=%s systems=%d"), *CombatFx.Holding.Leaf,
-                                     *CombatFx.Holding.FighterId, CombatFx.LiveSystems.Num()));
-    TakeEvidenceShot(S09ShotDir / CombatFx.Holding.Leaf);
+    MatchPresentation->CombatFx.HoldFrame = GFrameCounter;
+    MatchPresentation->CombatFx.HoldSinceS = FPlatformTime::Seconds();
+    FS08Trace::Write(FString::Printf(TEXT("FXSHOT hold %s fighter=%s systems=%d"), *MatchPresentation->CombatFx.Holding.Leaf,
+                                     *MatchPresentation->CombatFx.Holding.FighterId, MatchPresentation->CombatFx.LiveSystems.Num()));
+    TakeEvidenceShot(S09ShotDir / MatchPresentation->CombatFx.Holding.Leaf);
     break;
   }
 }
@@ -264,11 +264,11 @@ void AS08FlowGameMode::S08FxDefenseShot(const FString& DefenderId) {
   // the capture hook of FX-17: the defense rim at its peak (t0 = event + 150, +120)
   if (!S08CombatFx::FxShotsRequested() || S09ShotDir.IsEmpty() || DefenderId.IsEmpty()) return;
   const TCHAR* Leaf = TEXT("s09-fx17-defense-rim.png");
-  if (CombatFx.ShotsTaken.Contains(Leaf)) return;
-  CombatFx.ShotsTaken.Add(Leaf);
-  CombatFx.Shots.Add({Leaf, DefenderId, static_cast<double>(NowMs()) + S08CombatFx::ShotDefenseMs});
-  CombatFx.Shots.Last().Channel = 2;  // ВР-VC-12: the rim at its peak by the figure's own clock (reduced: 0.6)
-  CombatFx.Shots.Last().ChannelMin =
+  if (MatchPresentation->CombatFx.ShotsTaken.Contains(Leaf)) return;
+  MatchPresentation->CombatFx.ShotsTaken.Add(Leaf);
+  MatchPresentation->CombatFx.Shots.Add({Leaf, DefenderId, static_cast<double>(NowMs()) + S08CombatFx::ShotDefenseMs});
+  MatchPresentation->CombatFx.Shots.Last().Channel = 2;  // ВР-VC-12: the rim at its peak by the figure's own clock (reduced: 0.6)
+  MatchPresentation->CombatFx.Shots.Last().ChannelMin =
       0.99f * (S08IconMotion::IsReducedMotion() ? S08FigureFx::ReducedRimPeak : S08FigureFx::DefenseRim.Peak);
 }
 

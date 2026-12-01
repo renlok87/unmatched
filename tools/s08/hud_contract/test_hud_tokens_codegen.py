@@ -11,6 +11,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hud_contract as hc  # noqa: E402
 import hud_tokens_codegen as cg  # noqa: E402
@@ -19,7 +24,7 @@ TOKENS = cg.load(cg.TOKENS)
 
 
 def write_json(path: Path, data: dict) -> None:
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    _common_write_json_atomic(path, data, indent=1, ensure_ascii=False, trailing_newline=False)
 
 
 class AliasTests(unittest.TestCase):
@@ -157,6 +162,7 @@ class StaleHeaderTests(unittest.TestCase):
             src = Path(tmp) / "UI"
             src.mkdir()
             (src / "UmGood.cpp").write_text("const FLinearColor C = FLinearColor::FromSRGBColor(S08HudTokens::Color_PanelBg);\n"
+                                            "Key = MakeLight(TEXT(\"Key\"), 10.0f, FLinearColor(1.0f, 0.92f, 0.80f));\n"
                                             "// FColor(1, 2, 3) in a comment is fine\n", encoding="utf-8")
             (src / "UmBad.cpp").write_text("const FColor A(22, 26, 40);\nconst FColor B = FColor(22, 26, 40);\n"
                                            "const FLinearColor L(0.2f, 0.3f, 0.4f);\nauto H = FColor::FromHex(TEXT(\"#161A28\"));\n",

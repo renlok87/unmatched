@@ -1,32 +1,61 @@
 import { Show } from '@refinedev/antd';
-import { IResourceComponentsProps, useShow } from '@refinedev/core';
+import { type IResourceComponentsProps, useShow } from '@refinedev/core';
 import { Typography, Space, Tag, Image, Descriptions, Divider, Card as AntCard, Row, Col } from 'antd';
+import type {
+  AdminCardDto,
+  AdminHeroDto,
+  HeroAbilityJson,
+  HeroAdditionalMiniJson,
+  HeroSidekickJson,
+} from '../../types/graphql';
 import { HeroArtHubPanel } from './artHub';
 
 const { Title, Text, Paragraph } = Typography;
 
-const parseJson = (value: unknown): any => {
+const parseJson = (value: unknown): unknown => {
   if (value == null) return null;
   if (typeof value !== 'string') return value;
   try {
-    return JSON.parse(value);
+    return JSON.parse(value) as unknown;
   } catch {
     return value;
   }
 };
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+const asAbility = (value: unknown): HeroAbilityJson | null =>
+  isRecord(value) ? (value as HeroAbilityJson) : null;
+
+const asSidekicks = (value: unknown): HeroSidekickJson[] =>
+  Array.isArray(value) ? value.filter(isRecord).map((item) => item as HeroSidekickJson) : [];
+
+const asAdditionalMinis = (value: unknown): HeroAdditionalMiniJson[] =>
+  Array.isArray(value) ? value.filter(isRecord).map((item) => item as HeroAdditionalMiniJson) : [];
+
 const cardTypeColor = (type?: string) =>
-  type === 'ATTACK' ? 'red' : type === 'DEFENSE' ? 'blue' : type === 'VERSATILE' ? 'purple' : type === 'SCHEME' ? 'green' : 'orange';
+  type === 'ATTACK'
+    ? 'red'
+    : type === 'DEFENSE'
+      ? 'blue'
+      : type === 'VERSATILE'
+        ? 'purple'
+        : type === 'SCHEME'
+          ? 'green'
+          : 'orange';
 
 export const HeroShow: React.FC<IResourceComponentsProps> = () => {
-  const { query, result } = useShow();
-  const data = result as any;
+  const { query, result } = useShow<AdminHeroDto>();
+  const data = result;
 
-  const ability = parseJson(data?.ability);
-  const sidekicks = parseJson(data?.sidekicks);
-  const additionalMinis = parseJson(data?.additionalMinis);
+  const rawAbility = parseJson(data?.ability);
+  const abilityObj = asAbility(rawAbility);
+  const sidekicks = asSidekicks(parseJson(data?.sidekicks));
+  const additionalMinis = asAdditionalMinis(parseJson(data?.additionalMinis));
   const deckCards = parseJson(data?.deckCards);
   const properties = parseJson(data?.properties);
+  const cards: AdminCardDto[] = data?.cards ?? [];
 
   return (
     <Show isLoading={query.isLoading}>
@@ -68,7 +97,7 @@ export const HeroShow: React.FC<IResourceComponentsProps> = () => {
             <Tag color="blue">{data?.set || '-'}</Tag>
           </Descriptions.Item>
           <Descriptions.Item label="Health">
-            <Tag color={data?.health > 20 ? 'green' : data?.health > 10 ? 'orange' : 'red'}>
+            <Tag color={(data?.health ?? 0) > 20 ? 'green' : (data?.health ?? 0) > 10 ? 'orange' : 'red'}>
               {data?.health ?? '-'} HP
             </Tag>
           </Descriptions.Item>
@@ -120,54 +149,54 @@ export const HeroShow: React.FC<IResourceComponentsProps> = () => {
 
         <HeroArtHubPanel heroName={data?.name} />
 
-        {ability && (
+        {rawAbility != null && rawAbility !== '' && (
           <>
             <Divider />
             <div>
               <Title level={4}>Ability</Title>
-              {typeof ability === 'object' ? (
+              {abilityObj ? (
                 <AntCard size="small">
                   <Space direction="vertical" size="small" style={{ width: '100%' }}>
-                    {ability.name && <Text strong>{ability.name}</Text>}
+                    {abilityObj.name && <Text strong>{abilityObj.name}</Text>}
                     <Space size="small" wrap>
-                      {ability.type && <Tag color="purple">{ability.type}</Tag>}
-                      {ability.timing && <Tag color="cyan">{ability.timing}</Tag>}
+                      {abilityObj.type && <Tag color="purple">{abilityObj.type}</Tag>}
+                      {abilityObj.timing && <Tag color="cyan">{abilityObj.timing}</Tag>}
                     </Space>
-                    {(ability.description || ability.text) && (
-                      <Paragraph style={{ marginBottom: 0 }}>{ability.description || ability.text}</Paragraph>
+                    {(abilityObj.description || abilityObj.text) && (
+                      <Paragraph style={{ marginBottom: 0 }}>{abilityObj.description || abilityObj.text}</Paragraph>
                     )}
-                    {ability.effect &&
-                      typeof ability.effect === 'string' &&
-                      ability.effect !== (ability.description || ability.text) && (
-                        <Text type="secondary">{ability.effect}</Text>
+                    {abilityObj.effect &&
+                      typeof abilityObj.effect === 'string' &&
+                      abilityObj.effect !== (abilityObj.description || abilityObj.text) && (
+                        <Text type="secondary">{abilityObj.effect}</Text>
                       )}
                     <details>
                       <summary style={{ cursor: 'pointer', color: '#888' }}>Raw JSON</summary>
                       <pre style={{ background: '#f5f5f5', padding: 12, borderRadius: 6, overflow: 'auto' }}>
-                        {JSON.stringify(ability, null, 2)}
+                        {JSON.stringify(abilityObj, null, 2)}
                       </pre>
                     </details>
                   </Space>
                 </AntCard>
               ) : (
-                <Paragraph>{String(ability)}</Paragraph>
+                <Paragraph>{String(rawAbility)}</Paragraph>
               )}
             </div>
           </>
         )}
 
-        {Array.isArray(sidekicks) && sidekicks.length > 0 && (
+        {sidekicks.length > 0 && (
           <>
             <Divider />
             <div>
               <Title level={4}>Sidekicks ({sidekicks.length})</Title>
               <Row gutter={[12, 12]}>
-                {sidekicks.map((sk: any, i: number) => (
+                {sidekicks.map((sk, i) => (
                   <Col key={i} xs={24} sm={12} md={8}>
                     <AntCard size="small">
                       <Space align="start">
                         {sk.avatarUrl && (
-                          <Image src={sk.avatarUrl} alt={sk.name} width={48} style={{ borderRadius: 24 }} />
+                          <Image src={sk.avatarUrl} alt={sk.name ?? `Sidekick ${i + 1}`} width={48} style={{ borderRadius: 24 }} />
                         )}
                         <Space direction="vertical" size={2}>
                           <Text strong>{sk.name || `Sidekick ${i + 1}`}</Text>
@@ -187,13 +216,13 @@ export const HeroShow: React.FC<IResourceComponentsProps> = () => {
           </>
         )}
 
-        {Array.isArray(additionalMinis) && additionalMinis.length > 0 && (
+        {additionalMinis.length > 0 && (
           <>
             <Divider />
             <div>
               <Title level={4}>Additional Minis ({additionalMinis.length})</Title>
               <Space size="middle" wrap>
-                {additionalMinis.map((mini: any, i: number) => (
+                {additionalMinis.map((mini, i) => (
                   <Space key={i} direction="vertical" size={2}>
                     {mini.imageUrl && (
                       <Image src={mini.imageUrl} alt={`Mini ${i + 1}`} width={100} style={{ borderRadius: 8 }} />
@@ -210,15 +239,15 @@ export const HeroShow: React.FC<IResourceComponentsProps> = () => {
           </>
         )}
 
-        {data?.cards && data.cards.length > 0 && (
+        {cards.length > 0 && (
           <>
             <Divider />
             <div>
               <Title level={4}>
-                Cards ({data.cards.length} unique, {data.cards.reduce((sum: number, c: any) => sum + (c.count || 0), 0)} total)
+                Cards ({cards.length} unique, {cards.reduce((sum, c) => sum + (c.count || 0), 0)} total)
               </Title>
               <Row gutter={[12, 12]}>
-                {data.cards.map((card: any) => (
+                {cards.map((card) => (
                   <Col key={card.id} xs={24} md={12}>
                     <AntCard
                       size="small"
@@ -229,10 +258,10 @@ export const HeroShow: React.FC<IResourceComponentsProps> = () => {
                         {(card.imageUrlRu || card.imageUrl) && (
                           <span onClick={(e) => e.stopPropagation()}>
                             <Image
-                            src={card.imageUrlRu || card.imageUrl}
-                            alt={card.name}
-                            width={70}
-                            style={{ borderRadius: 4 }}
+                              src={card.imageUrlRu || card.imageUrl || undefined}
+                              alt={card.name}
+                              width={70}
+                              style={{ borderRadius: 4 }}
                             />
                           </span>
                         )}
@@ -266,7 +295,7 @@ export const HeroShow: React.FC<IResourceComponentsProps> = () => {
           </>
         )}
 
-        {deckCards && (
+        {deckCards != null && deckCards !== '' && (
           <>
             <Divider />
             <div>
@@ -278,7 +307,7 @@ export const HeroShow: React.FC<IResourceComponentsProps> = () => {
           </>
         )}
 
-        {properties && (
+        {properties != null && properties !== '' && (
           <>
             <Divider />
             <div>

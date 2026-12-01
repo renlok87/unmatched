@@ -289,8 +289,12 @@ void FillPlateTexts(FS08PlateTexts& Texts, const FS08BoardFighter& Fighter, bool
 }
 
 FString LookField() {
+#if UE_BUILD_SHIPPING
+  return TEXT("worldTag=v2 worldPlate=v2");
+#else
   return FString::Printf(TEXT("worldTag=%s worldPlate=%s"), TagV2() ? TEXT("v2") : TEXT("legacy(-S08SlateHud=tag)"),
                          PlateV2() ? TEXT("v2") : TEXT("legacy(-S08SlateHud=plate)"));
+#endif
 }
 }  // namespace UmWorldLayer
 

@@ -14,7 +14,7 @@ SCRATCH    scratch directory of the live review (frames_ev13/, blender/renders/,
 ARTIFACTS  the art chat's CLI SceneCapture output (git-ignored). Default
            REPO/unreal/Unmatched/Artifacts/ART004Face; override with ART004_A1_ARTIFACTS.
            The v3 CLI frames exist only in the art worktree
-           (C:/Users/ren/.codex/worktrees/art-foundation/unmached/unreal/Unmatched/Artifacts/ART004Face),
+           (<art-worktree>/unreal/Unmatched/Artifacts/ART004Face; set UNMATCHED_ART_WORKTREE),
            so from the main checkout set ART004_A1_ARTIFACTS to it; otherwise
            assemble.py and ue_frame_diffs.py stop with FileNotFoundError.
 

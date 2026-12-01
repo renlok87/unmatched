@@ -18,7 +18,13 @@ import tempfile
 import time
 from pathlib import Path
 
-CLIENT = "C:/Users/ren/.claude/mcp-servers/clients/blender_mcp.py"
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import mcp_client_path  # noqa: E402
+
+
+CLIENT = str(mcp_client_path("blender_mcp.py"))
 SCRIPT = Path(__file__).resolve().parent / "blender_review.py"
 SOURCE_OFFSET_X = -0.45
 

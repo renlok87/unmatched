@@ -3,10 +3,25 @@
  * resolvePendingEffect. Чистая функция (без React/gql) — покрыта юнит-тестом
  * pendingCommand.test.ts; GameTester только подставляет gameId.
  */
+export interface PendingCardRef {
+  id: string;
+  name?: string;
+}
+
+export interface PendingFighterRef {
+  id: string;
+  name: string;
+}
+
+export interface PendingEffectRef {
+  id: string;
+  revealedCards?: PendingCardRef[];
+}
+
 export interface PendingResolveCtx {
-  pendingEffects: Array<{ id: string; revealedCards?: any[] }>;
-  resolveCard: (ref: string) => any;
-  resolveFighter: (ref: string) => any;
+  pendingEffects: PendingEffectRef[];
+  resolveCard: (ref: string) => PendingCardRef;
+  resolveFighter: (ref: string) => PendingFighterRef;
 }
 
 export interface PendingResolve {

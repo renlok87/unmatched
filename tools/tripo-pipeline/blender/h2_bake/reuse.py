@@ -39,6 +39,12 @@ import shutil
 import time
 from pathlib import Path
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[3]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 LEDGER = "work/stages.json"
 LEDGER_SCHEMA = "unmatched.h2-bake-stages/1"
 RUN_SCHEMA = "unmatched.h2-bake-run/1"
@@ -126,11 +132,7 @@ class ReuseError(RuntimeError):
 
 # ------------------------------------------------------------------ basics
 def sha256(path):
-    d = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            d.update(chunk)
-    return d.hexdigest()
+    return _common_sha256_file(path)
 
 
 def sha_json(value):

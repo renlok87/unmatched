@@ -17,6 +17,11 @@ from pathlib import Path
 import bpy
 import numpy as np
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[3]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file, write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 BLENDER_TOOLS = HERE.parent
 REPO = HERE.parents[3]
@@ -38,11 +43,7 @@ def script_args():
 
 
 def sha256(path):
-    digest = hashlib.sha256()
-    with open(path, "rb") as handle:
-        for chunk in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    return _common_sha256_file(path)
 
 
 def rel(path):
@@ -58,9 +59,7 @@ def load_profile(path):
 
 
 def write_json(path, data):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    _common_write_json_atomic(path, data, indent=1, sort_keys=True, ensure_ascii=False)
 
 
 def r(v, nd=6):

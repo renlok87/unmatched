@@ -3,7 +3,9 @@
 import bpy, math, json
 import numpy as np
 from mathutils import Matrix, Vector
-ROOT = r"C:/Users/ren/.codex/worktrees/art-foundation/unmached/"
+import os
+from pathlib import Path
+ROOT = Path(os.environ.get("UNMATCHED_ART_WORKTREE") or os.environ.get("UNMATCHED_REPO_ROOT") or Path(__file__).resolve().parents[4]).as_posix().rstrip("/") + "/"
 ATLAS = json.load(open(ROOT + "blender/ASSET-MEDUSA-001/atlas-report.json"))
 scn = bpy.data.scenes["A1V3_Review"]
 col2 = bpy.data.collections["A1V3_v2"]

@@ -29,6 +29,12 @@ import hashlib
 import json
 from pathlib import Path
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[3]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 SCHEMA = "unmatched.h2-bake-determinism/2"
 OUTPUT_DIRS = ("export", "textures", "preview", "reports")
 PNG_MAX_ABS_DIFF = 2
@@ -75,11 +81,7 @@ OK_RESULTS = ("identical", "identical after normalisation", "within tolerance", 
 
 
 def sha256(path):
-    d = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            d.update(chunk)
-    return d.hexdigest()
+    return _common_sha256_file(path)
 
 
 def rule_for(rel, conditions=()):

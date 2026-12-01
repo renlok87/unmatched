@@ -2,7 +2,7 @@
 
 Blender and UnrealEditor are replaced by tests/fake_blender.py --mcp and
 tests/fake_unreal_mcp.py (same CLI/JSON contract as the real clients in
-C:/Users/ren/.claude/mcp-servers/clients). No live application is touched.
+~/.claude/mcp-servers/clients). No live application is touched.
 
 Run from the repo root:  python -m unittest discover -s tools/tripo-pipeline/tests -v
 """

@@ -14,6 +14,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[3]
 ACCEPTANCE = Path(__file__).resolve().parents[1] / "acceptance"
 SKILL = Path(".agents/skills/3d-model-pipeline/references/concept-sheet.md")
@@ -73,11 +78,7 @@ def fill(template: str, mapping: dict) -> str:
 
 
 def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 def rel(path, repo: Path) -> str:

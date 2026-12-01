@@ -13,9 +13,16 @@ from pathlib import Path
 
 from PIL import Image, ImageChops
 
+import sys
+_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+
+
 
 ROOT = Path(__file__).resolve().parents[2]
-ORIGINAL = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
+ORIGINAL = main_checkout_root(Path(__file__))
 OUT = ROOT / "docs/game-design/evidence/ART-004/tripo-medusa-inputs.json"
 RELATIVE = Path("art/imagegen/mvp-v1/characters")
 EXPECTED = {

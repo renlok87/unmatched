@@ -28,6 +28,7 @@
 #include "HAL/PlatformMisc.h"
 #include "Misc/FileHelper.h"
 #include "ImageUtils.h"
+#include "Engine/GameInstance.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
@@ -159,64 +160,81 @@ FString S08LiveTunePerfStats(const TArray<float>& FrameMs, const TArray<float>& 
 AS08FlowGameMode::AS08FlowGameMode() {
   PrimaryActorTick.bCanEverTick = true;
   DefaultPawnClass = nullptr;
+  // ROAD-01 Stages 2 & 3: default subobject components own audio runtime, match presentation, and board input.
+  AudioDirector = CreateDefaultSubobject<US08AudioDirectorComponent>(TEXT("AudioDirector"));
+  MatchPresentation = CreateDefaultSubobject<US08MatchPresentationComponent>(TEXT("MatchPresentation"));
+  BoardInput = CreateDefaultSubobject<US08BoardInputComponent>(TEXT("BoardInput"));
 }
 
-// Defined here so TUniquePtr<FS08FlowController> only needs the complete type
-// in this translation unit (the header forward-declares it).
 AS08FlowGameMode::~AS08FlowGameMode() = default;
 
 void AS08FlowGameMode::BeginPlay() {
   Super::BeginPlay();
 
   FString HttpUrl;
-  GConfig->GetString(TEXT("Unmatched.API"), TEXT("GraphQLUrl"), HttpUrl, GGameIni);
-  // -S08Api override lets packaged/evidence runs target the worktree-local
-  // backend without touching the committed ini default.
-  FParse::Value(FCommandLine::Get(), TEXT("S08Api="), HttpUrl);
-  // AUD-P0-22: scheme-aware http(s) -> ws(s) conversion so TLS backends use wss://.
-  FString WsUrl = FS08Contracts::HttpUrlToWsUrl(HttpUrl);
+  FString WsUrl;
+  US08MatchSessionSubsystem::ResolveEndpoints(HttpUrl, WsUrl);
 
-  Flow = MakeUnique<FS08FlowController>(HttpUrl, WsUrl);
+  // ROAD-01 Stage 1: acquire/bind FS08FlowController through US08MatchSessionSubsystem.
+  if (UGameInstance* GI = GetGameInstance()) {
+    MatchSession = GI->GetSubsystem<US08MatchSessionSubsystem>();
+    if (MatchSession.IsValid()) {
+      Flow = MatchSession->CreateOrGetSession(HttpUrl, WsUrl, /*bForceRecreate=*/true);
+    }
+  }
+  if (!Flow.IsValid()) {
+    Flow = MakeShared<FS08FlowController>(HttpUrl, WsUrl);
+  }
   BindManeuverDraftCache();
+  TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
   ES08Stage PrevFlowStage = ES08Stage::Boot;
-  Flow->OnStage.AddLambda([this, PrevFlowStage](ES08Stage Stage) mutable {
-    OnStageChanged(PrevFlowStage, Stage);
+  FlowOnStageHandle = Flow->OnStage.AddLambda([WeakSelf, PrevFlowStage](ES08Stage Stage) mutable {
+    AS08FlowGameMode* Self = WeakSelf.Get();
+    if (!Self) return;
+    Self->OnStageChanged(PrevFlowStage, Stage);
     PrevFlowStage = Stage;
-    RefreshUi();
+    Self->RefreshUi();
   });
-  Flow->OnRoom.AddLambda([this](const FS08RoomState& Room) {
-    AudioOnRoom(Room);  // AU-S5: create / join / leave / ready
-    RefreshUi();
+  FlowOnRoomHandle = Flow->OnRoom.AddLambda([WeakSelf](const FS08RoomState& Room) {
+    AS08FlowGameMode* Self = WeakSelf.Get();
+    if (!Self) return;
+    Self->AudioOnRoom(Room);  // AU-S5: create / join / leave / ready
+    Self->RefreshUi();
     // S10/GD-040: a terminal room row while the match is LIVE re-renders the
     // HUD even without a fresh snapshot - the interruption screen (ABORTED)
     // or the settled result screen must appear immediately.
-    if (Flow.IsValid() && Flow->GetStage() == ES08Stage::Started) RefreshHud();
+    if (Self->Flow.IsValid() && Self->Flow->GetStage() == ES08Stage::Started) Self->RefreshHud();
   });
-  Flow->OnFlowError.AddLambda([this](const FS08GraphQLError& Error) {
-    TraceLines.Add(TEXT("[error] ") + Error.Code + TEXT(": ") + Error.Message);
+  FlowOnErrorHandle = Flow->OnFlowError.AddLambda([WeakSelf](const FS08GraphQLError& Error) {
+    AS08FlowGameMode* Self = WeakSelf.Get();
+    if (!Self) return;
+    Self->TraceLines.Add(TEXT("[error] ") + Error.Code + TEXT(": ") + Error.Message);
     // GD-038 (ACC-021): an expired session routes the player back to the
     // login screen - visible, no automatic retry anywhere.
     if (Error.Code == TEXT("SESSION_EXPIRED")) {
 #if UE_BUILD_SHIPPING
-      Toast = TEXT("session expired - sign in again");
+      Self->Toast = TEXT("session expired - sign in again");
 #else
-      Toast = TEXT("session expired - sign in again (F10 panel)");
+      Self->Toast = TEXT("session expired - sign in again (F10 panel)");
 #endif
-      ToastUntil = Elapsed + 10.0f;
+      Self->ToastUntil = Self->Elapsed + 10.0f;
     }
-    RefreshUi();
-    RefreshHud();
+    Self->RefreshUi();
+    Self->RefreshHud();
   });
-  Flow->OnLeaveFailed.AddLambda([this](const FS08GraphQLError& Error) {
-    if (!bS09LobbyReturnSent) return;
-    bS09LobbyReturnSent = false;
-    bS09AutoLeaveRetryBlocked = true;
-    Toast = TEXT("lobby return failed: ") + Error.Message + TEXT(" (press L to retry)");
-    ToastUntil = Elapsed + 6.0f;
+  FlowOnLeaveFailedHandle = Flow->OnLeaveFailed.AddLambda([WeakSelf](const FS08GraphQLError& Error) {
+    AS08FlowGameMode* Self = WeakSelf.Get();
+    if (!Self || !Self->bS09LobbyReturnSent) return;
+    Self->bS09LobbyReturnSent = false;
+    Self->bS09AutoLeaveRetryBlocked = true;
+    Self->Toast = TEXT("lobby return failed: ") + Error.Message + TEXT(" (press L to retry)");
+    Self->ToastUntil = Self->Elapsed + 6.0f;
     FS08Trace::Write(TEXT("RESULT lobby-return failed: ") + Error.Code);
-    RefreshHud();
+    Self->RefreshHud();
   });
-  Flow->OnCommandRejected.AddLambda([this](const FString& Tag, const FString& /*Reason*/) {
+  FlowOnCommandRejectedHandle = Flow->OnCommandRejected.AddLambda([WeakSelf](const FString& Tag, const FString& /*Reason*/) {
+    AS08FlowGameMode* Self = WeakSelf.Get();
+    if (!Self) return;
     // S10 review P1(5): a definitively rejected attack (the server ANSWERED -
     // e.g. the 401-then-refresh path - so the command is provably not
     // applied) must not leave the AttackDraft parked: S09AUTO returned on
@@ -224,26 +242,28 @@ void AS08FlowGameMode::BeginPlay() {
     // Close the draft and count the bounded per-turn retry; the next tick
     // re-decides against fresh authoritative state.
     if (Tag != TEXT("ATTACK")) return;
-    if (CommandUi.Mode != ES09CommandMode::AttackDraft) return;
-    NextCommandAt = FS09AutoDraftTransitions::AttackDraftRejected(
-        CommandUi.Mode, CommandUi.AttackAttackerId, CommandUi.AttackTargetId,
-        CommandUi.AttackCardId, S09AttackAutoBudget, Elapsed);
+    if (Self->CommandUi.Mode != ES09CommandMode::AttackDraft) return;
+    Self->NextCommandAt = FS09AutoDraftTransitions::AttackDraftRejected(
+        Self->CommandUi.Mode, Self->CommandUi.AttackAttackerId, Self->CommandUi.AttackTargetId,
+        Self->CommandUi.AttackCardId, Self->S09AttackAutoBudget, Self->Elapsed);
     FS08Trace::Write(FString::Printf(
         TEXT("S09AUTO attack rejected by the server (%d/%d retries this turn) - draft reset; the command is never blindly resent"),
-        S09AttackAutoBudget.Sends, S09AttackAutoBudget.Max));
-    RefreshHud();
+        Self->S09AttackAutoBudget.Sends, Self->S09AttackAutoBudget.Max));
+    Self->RefreshHud();
   });
   // MS-T-06: classified server rejections of the maneuver commands.
-  Flow->OnRejection.AddUObject(this, &AS08FlowGameMode::HandleRejection);
-  Flow->OnTrace.AddLambda([this](const FString& Line) {
-    TraceLines.Add(Line);
-    if (TraceLines.Num() > 200) TraceLines.RemoveAt(0, TraceLines.Num() - 200);
+  FlowOnRejectionHandle = Flow->OnRejection.AddUObject(this, &AS08FlowGameMode::HandleRejection);
+  FlowOnTraceHandle = Flow->OnTrace.AddLambda([WeakSelf](const FString& Line) {
+    AS08FlowGameMode* Self = WeakSelf.Get();
+    if (!Self) return;
+    Self->TraceLines.Add(Line);
+    if (Self->TraceLines.Num() > 200) Self->TraceLines.RemoveAt(0, Self->TraceLines.Num() - 200);
     FS08Trace::Write(Line);
-    RefreshUi();
+    Self->RefreshUi();
   });
   // GD-031: every applied/merged snapshot re-renders the authoritative board.
-  Flow->OnApplied.AddUObject(this, &AS08FlowGameMode::HandleApplied);
-  Flow->OnCues.AddUObject(this, &AS08FlowGameMode::HandleCues);
+  FlowOnAppliedHandle = Flow->OnApplied.AddUObject(this, &AS08FlowGameMode::HandleApplied);
+  FlowOnCuesHandle = Flow->OnCues.AddUObject(this, &AS08FlowGameMode::HandleCues);
   // MS-T-16 (04 §6.3): the motion settings of this run - US08UserSettings overridden by -S08ReducedMotion /
   // -S08AnimSpeed - drive the move animation and the MS-CUE schedule; -S08MoveHop / -S08MoveLean / -S08MoveEase are the
   // A/B review parameters (DE-028; defaults = 01 F-02 + AN-21 ВР-12: no hop, lean 10 deg, ease 80 ms on the ends).
@@ -266,8 +286,8 @@ void AS08FlowGameMode::BeginPlay() {
   InitCueSound();  // DE-032: the CUE sounds and the saved volumes (`CUE audio … applied=start`)
   InitAudioRuntime();  // AU-S4: music, VO + subtitles, ambience
   // R-03: the catch-up policy of the combat staging (K / T from the CVars s09.Catchup.* or -S09Catchup*=)
-  PresentationCatchup.Configure(FS09CatchupConfig::Current());
-  ArtHud.PendingTrace.Add(PresentationCatchup.GetConfig().TraceLine());
+  MatchPresentation->PresentationCatchup.Configure(FS09CatchupConfig::Current());
+  ArtHud.PendingTrace.Add(MatchPresentation->PresentationCatchup.GetConfig().TraceLine());
   SettingsChangedHandle = US08UserSettings::OnChanged.AddUObject(this, &AS08FlowGameMode::RefreshMotionSettings);
 
   BuildUi();
@@ -516,9 +536,9 @@ void AS08FlowGameMode::AutoAdvance() {
 // ---- GD-030 board rendering ---------------------------------------------
 
 void AS08FlowGameMode::HandleApplied(const FS08Snapshot& Snapshot, ES08SeqDecision Decision) {
-  ++AppliedCount;
+  ++MatchState.AppliedCount;
   FS08Trace::Write(FString::Printf(TEXT("HANDLE_APPLIED #%d seq=%d decision=%d fightersValid=%d boardValid=%d"),
-      AppliedCount, Snapshot.SequenceNumber, static_cast<int32>(Decision),
+      MatchState.AppliedCount, Snapshot.SequenceNumber, static_cast<int32>(Decision),
       Snapshot.Fighters.IsValid() ? 1 : 0, Snapshot.BoardState.IsValid() ? 1 : 0));
   S08FxNetOnApplied(Snapshot.SequenceNumber, Decision == ES08SeqDecision::Apply);  // VS-6 FX-36: the recovered state (D4)
   TrackCombatResult(Snapshot, Decision);
@@ -527,14 +547,14 @@ void AS08FlowGameMode::HandleApplied(const FS08Snapshot& Snapshot, ES08SeqDecisi
   if (Decision == ES08SeqDecision::Apply) RunPresentationCatchup(&Snapshot);
   // DE-026 (01 F-10): the fighters as they stood before this snapshot - an opponent's scheme holds them until its
   // effect is due
-  const TArray<FS08BoardFighter> FightersBefore = Fighters;
+  const TArray<FS08BoardFighter> FightersBefore = MatchState.Fighters;
   // MS-T-04: the board of THIS snapshot is decoded before the command UI sees
   // it - a maneuver draft (one restored after a re-entry too) is evaluated on
   // it, not on the previous (or the reset, empty) board. The render path
   // below reuses the result.
-  const bool bBoardDecoded = BoardModel.Decode(Snapshot.BoardState);
+  const bool bBoardDecoded = MatchState.BoardModel.Decode(Snapshot.BoardState);
   // AUD-P1-24: decode Fighters ONCE per HandleApplied and reuse for both CommandUi and board sync.
-  const bool bFightersDecoded = FS08BoardModel::DecodeFighters(Snapshot.Fighters, Fighters);
+  const bool bFightersDecoded = FS08BoardModel::DecodeFighters(Snapshot.Fighters, MatchState.Fighters);
   // ---- GD-032/033: feed the HUD model and the command-state machine ----
   const FString ViewerId = Flow.IsValid() ? Flow->GetUserId() : FString();
   if (!ViewerId.IsEmpty()) {
@@ -542,7 +562,7 @@ void AS08FlowGameMode::HandleApplied(const FS08Snapshot& Snapshot, ES08SeqDecisi
     CommandUi.bCommandInFlight = Flow->IsManeuverInFlight();
     const ES09CommandMode OldMode = CommandUi.Mode;
     if (bFightersDecoded &&
-        CommandUi.OnSnapshot(Snapshot, BoardModel, Fighters)) {
+        CommandUi.OnSnapshot(Snapshot, MatchState.BoardModel, MatchState.Fighters)) {
       const TCHAR* ModeName = CommandUi.Mode == ES09CommandMode::ManeuverDraft
                                   ? TEXT("MANEUVER-DRAFT")
                                   : CommandUi.Mode == ES09CommandMode::DiscardDraft
@@ -565,13 +585,13 @@ void AS08FlowGameMode::HandleApplied(const FS08Snapshot& Snapshot, ES08SeqDecisi
         FS08Trace::Write(TEXT("DRAFT-OPEN draw committed (resume instead of begin)"));
         // MS-R-02: the pre-draft target found no path with the new hand.
         if (CommandUi.LastReason.Key == FName(TEXT("why.predraft.lost"))) ShowReason(CommandUi.LastReason, 4.0f);
-        AudioOnDraftOpen(CommandUi.PendingManeuverId, CommandUi.MovableFighterIds(Fighters).Num());  // AU-S5
+        AudioOnDraftOpen(CommandUi.PendingManeuverId, CommandUi.MovableFighterIds(MatchState.Fighters).Num());  // AU-S5
       }
     }
-    AudioBoostCardId = CommandUi.BoostCardId;  // AU-S5: a snapshot restores / drops the boost silently
-    const bool bExhaustionWasOpen = MoveInput.bExhaustionOpen;
-    MoveInput.OnSnapshot(CommandUi, Snapshot);
-    if (bExhaustionWasOpen && !MoveInput.bExhaustionOpen) {
+    if (AudioDirector) AudioDirector->AudioBoostCardId = CommandUi.BoostCardId;  // AU-S5: a snapshot restores / drops the boost silently
+    const bool bExhaustionWasOpen = BoardInput->MoveInput.bExhaustionOpen;
+    BoardInput->MoveInput.OnSnapshot(CommandUi, Snapshot);
+    if (bExhaustionWasOpen && !BoardInput->MoveInput.bExhaustionOpen) {
       Toast.Reset(); // the MS-S-04 prompt is gone with its state
       ToastUntil = 0.0f;
     }
@@ -643,12 +663,12 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
                                          ES08SeqDecision Decision) {
   // Combat close = an APPLIED transition from a combat phase to a non-combat
   // phase (same-seq merges must not re-freeze the result - ACC-011).
-  const bool bPrevCombat = bHasPrevApplied &&
-                           (PrevApplied.Phase == TEXT("COMBAT") ||
-                            PrevApplied.Phase == TEXT("COMBAT_RESOLVE"));
+  const bool bPrevCombat = MatchPresentation->bHasPrevApplied &&
+                           (MatchPresentation->PrevApplied.Phase == TEXT("COMBAT") ||
+                            MatchPresentation->PrevApplied.Phase == TEXT("COMBAT_RESOLVE"));
   const bool bNowCombat =
       Snapshot.Phase == TEXT("COMBAT") || Snapshot.Phase == TEXT("COMBAT_RESOLVE");
-  const FS08Snapshot Baseline = PrevApplied; // copy before the bookkeeping
+  const FS08Snapshot Baseline = MatchPresentation->PrevApplied; // copy before the bookkeeping
   FS08CombatInfo OpeningCombat;
   const bool bHasOpening = bNowCombat && FS08Contracts::CombatInfo(Snapshot, OpeningCombat);
   FS09LastCombat Resolved;
@@ -664,14 +684,14 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
     if (FS08Contracts::CombatInfo(Snapshot, Open)) {
       TickCombatStage();  // staging lines first: the CUE trace time never runs backwards (G9)
       TArray<FString> Lines;
-      if ((!bPrevCombat || bFollowUp) && bHasPrevApplied && Snapshot.Phase == TEXT("COMBAT") && !Open.AttackerId.IsEmpty()) {
-        CueDispatcher.Feed(TEXT("CUE-008"), Open.AttackerId, Snapshot.SequenceNumber, NowMs(), Lines);
+      if ((!bPrevCombat || bFollowUp) && MatchPresentation->bHasPrevApplied && Snapshot.Phase == TEXT("COMBAT") && !Open.AttackerId.IsEmpty()) {
+        MatchPresentation->CueDispatcher.Feed(TEXT("CUE-008"), Open.AttackerId, Snapshot.SequenceNumber, NowMs(), Lines);
         S08FxAttackDeclared(Open.AttackerId, Open.TargetFighterId, Snapshot.SequenceNumber);  // VS-6 FX-16 chevrons
         AudioOnAttackDeclared(Open.AttackerId, Snapshot.SequenceNumber, Open.bHasAbilityBoostCardId);  // AU-S4/S5
       }
-      if (bHasPrevApplied && PrevApplied.Phase == TEXT("COMBAT") && Snapshot.Phase == TEXT("COMBAT_RESOLVE") &&
+      if (MatchPresentation->bHasPrevApplied && MatchPresentation->PrevApplied.Phase == TEXT("COMBAT") && Snapshot.Phase == TEXT("COMBAT_RESOLVE") &&
           !Open.TargetFighterId.IsEmpty()) {
-        CueDispatcher.Feed(TEXT("CUE-009"), Open.TargetFighterId, Snapshot.SequenceNumber, NowMs(), Lines);
+        MatchPresentation->CueDispatcher.Feed(TEXT("CUE-009"), Open.TargetFighterId, Snapshot.SequenceNumber, NowMs(), Lines);
         S08FxDefensePlayed(Open.TargetFighterId);  // Z-2 FX-17: the cream rim pulse on the defender (ВР-23)
         AudioOnDefensePlayed(Open.TargetFighterId, Snapshot.SequenceNumber);  // AU-S4
       }
@@ -679,42 +699,42 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
     }
   }
   if (Decision == ES08SeqDecision::Apply && !bPrevCombat && bNowCombat) {
-    bCombatDamageShownEarly = false;
-    CombatStartTargetId.Reset();
-    CombatStartFighterHealth.Reset();
+    MatchPresentation->bCombatDamageShownEarly = false;
+    MatchPresentation->CombatStartTargetId.Reset();
+    MatchPresentation->CombatStartFighterHealth.Reset();
     TArray<FS08BoardFighter> OpeningFighters;
     // A client can first subscribe after ATTACK opened COMBAT. That initial
     // COMBAT snapshot is still pre-resolution, so its target HP is a valid
     // starting observation; COMBAT_RESOLVE alone is not (damage may exist).
-    const TSharedPtr<FJsonValue>& OpeningSource = bHasPrevApplied
+    const TSharedPtr<FJsonValue>& OpeningSource = MatchPresentation->bHasPrevApplied
         ? Baseline.Fighters : Snapshot.Fighters;
-    if ((bHasPrevApplied || Snapshot.Phase == TEXT("COMBAT")) &&
+    if ((MatchPresentation->bHasPrevApplied || Snapshot.Phase == TEXT("COMBAT")) &&
         bHasOpening &&
         FS08BoardModel::DecodeFighters(OpeningSource, OpeningFighters)) {
-      CombatStartTargetId = OpeningCombat.TargetFighterId;
+      MatchPresentation->CombatStartTargetId = OpeningCombat.TargetFighterId;
       for (const FS08BoardFighter& Fighter : OpeningFighters) {
-        CombatStartFighterHealth.Add(Fighter.Id, Fighter.Health);
+        MatchPresentation->CombatStartFighterHealth.Add(Fighter.Id, Fighter.Health);
       }
     }
   }
   if (Decision == ES08SeqDecision::Apply) {
-    PrevApplied = Snapshot;
-    bHasPrevApplied = true;
+    MatchPresentation->PrevApplied = Snapshot;
+    MatchPresentation->bHasPrevApplied = true;
   }
   if (!(Decision == ES08SeqDecision::Apply && bPrevCombat && (!bNowCombat || bFollowUp))) return;
 
   FS08CombatInfo PrevCombat;
   const bool bHadCombat = FS08Contracts::CombatInfo(Baseline, PrevCombat);
   if (!bHadCombat) {
-    CombatStartTargetId.Reset();
-    CombatStartFighterHealth.Reset();
+    MatchPresentation->CombatStartTargetId.Reset();
+    MatchPresentation->CombatStartFighterHealth.Reset();
     return;
   }
 
-  const bool bRedirected = bHasResolved && !CombatStartTargetId.IsEmpty() &&
+  const bool bRedirected = bHasResolved && !MatchPresentation->CombatStartTargetId.IsEmpty() &&
       Resolved.Seq > Baseline.SequenceNumber && Resolved.Seq <= Snapshot.SequenceNumber &&
       Resolved.AttackerFighterId == PrevCombat.AttackerId && Resolved.DefenderPlayerId == PrevCombat.DefenderId &&
-      Resolved.TargetFighterId != CombatStartTargetId;
+      Resolved.TargetFighterId != MatchPresentation->CombatStartTargetId;
   const bool bRedirectedOnClose = bRedirected && Resolved.TargetFighterId != PrevCombat.TargetFighterId;
   if (bRedirected) PrevCombat.TargetFighterId = Resolved.TargetFighterId;
 
@@ -724,7 +744,7 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
   // remain unknown rather than being falsely reported as zero.
   TArray<FS08BoardFighter> NewFighters;
   FS08BoardModel::DecodeFighters(Snapshot.Fighters, NewFighters);
-  const int32* OpeningHealth = CombatStartFighterHealth.Find(PrevCombat.TargetFighterId);
+  const int32* OpeningHealth = MatchPresentation->CombatStartFighterHealth.Find(PrevCombat.TargetFighterId);
   const int32 StageHpBefore = OpeningHealth ? *OpeningHealth : -1;
   int32 Damage = -1;
   const FS08BoardFighter* Target = nullptr;
@@ -734,40 +754,40 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
     if (bRedirected) {
       // The score reports the damage attempted. The figure loses at most its available HP.
       Damage = StageHpBefore >= 0 ? FMath::Min(Resolved.DefenderDamage, StageHpBefore) : Resolved.DefenderDamage;
-    } else if (CombatStartTargetId == New.Id && StageHpBefore >= 0) {
+    } else if (MatchPresentation->CombatStartTargetId == New.Id && StageHpBefore >= 0) {
       Damage = FMath::Max(0, StageHpBefore - New.Health);
     }
     break;
   }
-  CombatStartTargetId.Reset();
-  CombatStartFighterHealth.Reset();
-  LastCombatResult = FS09CombatResult();
-  LastCombatResult.bValid = true;
-  LastCombatResult.SequenceNumber = Snapshot.SequenceNumber;
-  LastCombatResult.Damage = Damage;
-  LastCombatResult.TargetFighterId = PrevCombat.TargetFighterId;
+  MatchPresentation->CombatStartTargetId.Reset();
+  MatchPresentation->CombatStartFighterHealth.Reset();
+  MatchPresentation->LastCombatResult = FS09CombatResult();
+  MatchPresentation->LastCombatResult.bValid = true;
+  MatchPresentation->LastCombatResult.SequenceNumber = Snapshot.SequenceNumber;
+  MatchPresentation->LastCombatResult.Damage = Damage;
+  MatchPresentation->LastCombatResult.TargetFighterId = PrevCombat.TargetFighterId;
   const FString ViewerId = Flow.IsValid() ? Flow->GetUserId() : FString();
-  LastCombatResult.bViewerWasDefender = PrevCombat.DefenderId == ViewerId;
-  LastCombatResult.bViewerWasAttacker = !LastCombatResult.bViewerWasDefender;
-  if (LastCombatResult.bViewerWasDefender && PrevCombat.bHasDefenseValue) {
-    LastCombatResult.OwnCommittedValue = PrevCombat.DefenseValue;
-  } else if (LastCombatResult.bViewerWasAttacker && PrevCombat.bHasAttackValue) {
-    LastCombatResult.OwnCommittedValue = PrevCombat.AttackValue + PrevCombat.BoostValue;
+  MatchPresentation->LastCombatResult.bViewerWasDefender = PrevCombat.DefenderId == ViewerId;
+  MatchPresentation->LastCombatResult.bViewerWasAttacker = !MatchPresentation->LastCombatResult.bViewerWasDefender;
+  if (MatchPresentation->LastCombatResult.bViewerWasDefender && PrevCombat.bHasDefenseValue) {
+    MatchPresentation->LastCombatResult.OwnCommittedValue = PrevCombat.DefenseValue;
+  } else if (MatchPresentation->LastCombatResult.bViewerWasAttacker && PrevCombat.bHasAttackValue) {
+    MatchPresentation->LastCombatResult.OwnCommittedValue = PrevCombat.AttackValue + PrevCombat.BoostValue;
   }
-  const TCHAR* ResultRole = LastCombatResult.bViewerWasDefender ? TEXT("defended") : TEXT("attacked");
-  LastCombatResult.OutcomeLine = FString::Printf(
+  const TCHAR* ResultRole = MatchPresentation->LastCombatResult.bViewerWasDefender ? TEXT("defended") : TEXT("attacked");
+  MatchPresentation->LastCombatResult.OutcomeLine = FString::Printf(
       TEXT("COMBAT OVER (seq %d): you %s%s - %s"),
       Snapshot.SequenceNumber, ResultRole,
-      LastCombatResult.OwnCommittedValue >= 0
-          ? *FString::Printf(TEXT(" with value %d"), LastCombatResult.OwnCommittedValue)
+      MatchPresentation->LastCombatResult.OwnCommittedValue >= 0
+          ? *FString::Printf(TEXT(" with value %d"), MatchPresentation->LastCombatResult.OwnCommittedValue)
           : TEXT(""),
       Damage >= 0
           ? *FString::Printf(TEXT("%s took %d damage"),
                             Target ? *Target->Label : TEXT("the target"), Damage)
           : TEXT("damage unavailable after reconnect"));
-  LastCombatResult.ShownAt = Elapsed;
+  MatchPresentation->LastCombatResult.ShownAt = Elapsed;
   FS08Trace::Write(FString::Printf(TEXT("COMBAT-RESULT seq=%d damage=%d role=%s"),
-                                   Snapshot.SequenceNumber, LastCombatResult.Damage, ResultRole));
+                                   Snapshot.SequenceNumber, MatchPresentation->LastCombatResult.Damage, ResultRole));
   {
     const FS08BoardFighter* Attacker = NewFighters.FindByPredicate(
         [&PrevCombat](const FS08BoardFighter& F) { return F.Id == PrevCombat.AttackerId; });
@@ -781,29 +801,29 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
     StartCombatStage(Snapshot, Baseline, PrevCombat, Damage, StageHpBefore, bRedirectedOnClose);
   }
   if (bFollowUp) {
-    bCombatDamageShownEarly = false;
-    CombatStartTargetId = OpeningCombat.TargetFighterId;
+    MatchPresentation->bCombatDamageShownEarly = false;
+    MatchPresentation->CombatStartTargetId = OpeningCombat.TargetFighterId;
     for (const FS08BoardFighter& Fighter : NewFighters) {
-      CombatStartFighterHealth.Add(Fighter.Id, Fighter.Health);
+      MatchPresentation->CombatStartFighterHealth.Add(Fighter.Id, Fighter.Health);
     }
   }
   // W5b-R: a combat whose damage CUE arrived before its combat state (reconnect / merged snapshots): take the combat
   // damage frame if the target's number is still alive and belongs to this combat (<= 2 snapshots before the result).
   if (BoardActor && BoardActor->IsArtActive() && ArtHud.bTagsEnabled && !bS09ShotDamageCombat &&
       DamageCombatShotAtElapsed < 0.0f && !S09ShotDir.IsEmpty()) {
-    const int32 NumberSeq = BoardActor->GetDamageNumberSeq(LastCombatResult.TargetFighterId);
+    const int32 NumberSeq = BoardActor->GetDamageNumberSeq(MatchPresentation->LastCombatResult.TargetFighterId);
     if (NumberSeq >= 0 && NumberSeq >= Snapshot.SequenceNumber - 2) {
       DamageCombatShotAtElapsed = Elapsed + 0.2f;
       DamageCombatShotDeadline = Elapsed + 0.8f;
       FS08Trace::Write(FString::Printf(
           TEXT("S09AUTO damage-combat scheduled fighter=%s seq=%d resultSeq=%d source=combat-result"),
-          *LastCombatResult.TargetFighterId, NumberSeq, Snapshot.SequenceNumber));
+          *MatchPresentation->LastCombatResult.TargetFighterId, NumberSeq, Snapshot.SequenceNumber));
     }
   }
   // ENV-MAPS P5a opt-in plan token 'ownresult' (run-combat-demo -JoinerAttack host plan): the combat-result evidence
   // shot waits for a combat THIS seat attacked. As a defender the host's result panel can be replaced in the very
   // next frame by its own post-combat pending choice (Medusa TARGET_FIGHTER), which the result gate rejects.
-  const bool bResultShotRoleOk = !S09CombatPlan.Contains(TEXT("ownresult")) || LastCombatResult.bViewerWasAttacker;
+  const bool bResultShotRoleOk = !S09CombatPlan.Contains(TEXT("ownresult")) || MatchPresentation->LastCombatResult.bViewerWasAttacker;
   if (!S09ShotDir.IsEmpty() && !bS09ShotResult && bResultShotRoleOk) {
     bS09ShotResult = true;
     S09ShotResultPath = S09ShotDir / TEXT("s09-combat-result.png");
@@ -818,8 +838,8 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
   // W4-A -Bench has no room: the fixture names the board row and the viewer.
   const FString RoomBoardId = bBench ? BenchBoardId : Flow->GetRoom().BoardId;
   const FString ViewerId = bBench ? BenchViewerId : Flow->GetUserId();
-  if (RoomBoardId == UmLobby::SohoId && BoardModel.bHasTopology) {
-    BoardModel.SetLayoutFrame(FVector2D(FS08LayoutFrame::DefaultSrcWidthPx, FS08LayoutFrame::DefaultSrcHeightPx),
+  if (RoomBoardId == UmLobby::SohoId && MatchState.BoardModel.bHasTopology) {
+    MatchState.BoardModel.SetLayoutFrame(FVector2D(FS08LayoutFrame::DefaultSrcWidthPx, FS08LayoutFrame::DefaultSrcHeightPx),
                               FS08LayoutFrame::DefaultUuPerPx, 51.0f);
   }
   if (!BoardActor) {
@@ -845,38 +865,38 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
           });
       FiguresAttachBoard();  // Z-1: the board's game clock for the FACING traces (S08FlowGameModeFigures.cpp)
       S08FxBoardReady();     // Z-2 FX-03: the FX prewarm, the CUE asset resolver and the profile grade
-      BoardActor->Rebuild(BoardModel);
+      BoardActor->Rebuild(MatchState.BoardModel);
       SetupCameraForBoard();
       // INT-019 control points (evidence line, also asserted by automation
       // tests against the same formula).
-      const FVector CornerA = BoardModel.CellToWorld(0, 0);
-      const FVector CornerB = BoardModel.CellToWorld(BoardModel.Width - 1, BoardModel.Height - 1);
-      const FVector NeighborA = BoardModel.CellToWorld(BoardModel.Width / 2, BoardModel.Height / 2);
-      const FVector NeighborB = BoardModel.CellToWorld(BoardModel.Width / 2, BoardModel.Height / 2 + 1);
+      const FVector CornerA = MatchState.BoardModel.CellToWorld(0, 0);
+      const FVector CornerB = MatchState.BoardModel.CellToWorld(MatchState.BoardModel.Width - 1, MatchState.BoardModel.Height - 1);
+      const FVector NeighborA = MatchState.BoardModel.CellToWorld(MatchState.BoardModel.Width / 2, MatchState.BoardModel.Height / 2);
+      const FVector NeighborB = MatchState.BoardModel.CellToWorld(MatchState.BoardModel.Width / 2, MatchState.BoardModel.Height / 2 + 1);
       const FString Line = FString::Printf(
           TEXT("BOARD %dx%d cells | control points: (0,0)=(%.0f,%.0f,%.0f) (%d,%d)=(%.0f,%.0f,%.0f) | neighbor pair (dist %.0f uu)"),
-          BoardModel.Width, BoardModel.Height, CornerA.X, CornerA.Y, CornerA.Z,
-          BoardModel.Width - 1, BoardModel.Height - 1, CornerB.X, CornerB.Y, CornerB.Z,
+          MatchState.BoardModel.Width, MatchState.BoardModel.Height, CornerA.X, CornerA.Y, CornerA.Z,
+          MatchState.BoardModel.Width - 1, MatchState.BoardModel.Height - 1, CornerB.X, CornerB.Y, CornerB.Z,
           FVector::Dist(NeighborA, NeighborB));
       TraceLines.Add(Line);
       FS08Trace::Write(Line);
-      if (BoardModel.bHasTopology) {
+      if (MatchState.BoardModel.bHasTopology) {
         // ENV-MAPS evidence: the client plays this board on its link graph.
         int32 Spaces = 0, LinkEnds = 0;
         FString Starts;
-        for (int32 Y = 0; Y < BoardModel.Height; ++Y) {
-          for (int32 X = 0; X < BoardModel.Width; ++X) {
-            const FS08Cell* Cell = BoardModel.CellAt(X, Y);
+        for (int32 Y = 0; Y < MatchState.BoardModel.Height; ++Y) {
+          for (int32 X = 0; X < MatchState.BoardModel.Width; ++X) {
+            const FS08Cell* Cell = MatchState.BoardModel.CellAt(X, Y);
             if (!Cell || !Cell->bHasLayout) continue;
             ++Spaces;
-            LinkEnds += BoardModel.Neighbours(FIntPoint(X, Y)).Num();
+            LinkEnds += MatchState.BoardModel.Neighbours(FIntPoint(X, Y)).Num();
             if (Cell->StartSlot > 0) {
               Starts += FString::Printf(TEXT("%s%d:%s"), Starts.IsEmpty() ? TEXT("") : TEXT(","),
-                                        Cell->StartSlot, *BoardModel.CellLabel(X, Y));
+                                        Cell->StartSlot, *MatchState.BoardModel.CellLabel(X, Y));
             }
           }
         }
-        const FS08LayoutFrame& Frame = BoardModel.LayoutFrame;
+        const FS08LayoutFrame& Frame = MatchState.BoardModel.LayoutFrame;
         const FString TopologyLine = FString::Printf(
             TEXT("BOARD topology spaces=%d links=%d starts=%s frame=%.0fx%.0fpx uuPerPx=%.4f radius=%.1fuu (%s)"),
             Spaces, LinkEnds / 2, Starts.IsEmpty() ? TEXT("-") : *Starts, Frame.SrcSize.X,
@@ -888,7 +908,7 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
     }
   } else {
     BoardActor->SetRoomBoardId(RoomBoardId);
-    BoardActor->Rebuild(BoardModel);
+    BoardActor->Rebuild(MatchState.BoardModel);
   }
   if (BoardActor) {
     // W5b-R D-2: absolute teams by the room seat order (P1 = seat 0 / host); the bench has no room (fighter prefix).
@@ -898,7 +918,7 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
       const ES08TeamColorMode Mode = static_cast<ES08TeamColorMode>(ArtHud.TeamColorMode);
       BoardActor->SetTeamMapping(P1Owner, Mode);
       TArray<FString> P1, P2;
-      for (const FS08BoardFighter& F : Fighters) {
+      for (const FS08BoardFighter& F : MatchState.Fighters) {
         (BoardActor->TeamOfFighter(F) == ES08TeamSlot::P1 ? P1 : P2).Add(F.Id);
       }
       const FString Mapping = FString::Printf(
@@ -913,16 +933,16 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
       }
     }
     // DE-018: the staged target keeps its HP (and, for a lethal blow, its figure) until the contact frame.
-    ShownFighters = Fighters;
-    CombatStage.GetHold().Apply(ShownFighters, /*bBoardView=*/false);
-    AbilityStage.GetHold().Apply(ShownFighters, /*bBoardView=*/false);  // VS-6 FX-30: the gaze target until contact
-    ApplyCardSlotHold(ShownFighters);  // DE-026: the opponent's scheme waits 1500 ms before its effect
+    MatchState.ShownFighters = MatchState.Fighters;
+    MatchPresentation->CombatStage.GetHold().Apply(MatchState.ShownFighters, /*bBoardView=*/false);
+    MatchPresentation->AbilityStage.GetHold().Apply(MatchState.ShownFighters, /*bBoardView=*/false);  // VS-6 FX-30: the gaze target until contact
+    ApplyCardSlotHold(MatchState.ShownFighters);  // DE-026: the opponent's scheme waits 1500 ms before its effect
     {
-      TArray<FS08BoardFighter> BoardView = Fighters;
-      CombatStage.GetHold().Apply(BoardView, /*bBoardView=*/true);
-      AbilityStage.GetHold().Apply(BoardView, /*bBoardView=*/true);
+      TArray<FS08BoardFighter> BoardView = MatchState.Fighters;
+      MatchPresentation->CombatStage.GetHold().Apply(BoardView, /*bBoardView=*/true);
+      MatchPresentation->AbilityStage.GetHold().Apply(BoardView, /*bBoardView=*/true);
       ApplyCardSlotHold(BoardView);
-      BoardActor->SyncFighters(BoardModel, BoardView, ViewerId);
+      BoardActor->SyncFighters(MatchState.BoardModel, BoardView, ViewerId);
       NoteBoardDeaths(BoardView);
     }
     SyncCombatFocus();
@@ -930,13 +950,13 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
     // own/enemy for THIS viewer (asserted by the demo driver; the image
     // checker alone cannot count silhouettes).
     int32 Alive = 0, Own = 0, Enemy = 0;
-    for (const FS08BoardFighter& F : Fighters) {
+    for (const FS08BoardFighter& F : MatchState.Fighters) {
       if (!F.IsAlive()) continue;
       ++Alive;
       if (F.OwnerId == ViewerId) ++Own; else ++Enemy;
     }
     FS08Trace::Write(FString::Printf(TEXT("FIGHTERS synced n=%d alive=%d own=%d enemy=%d"),
-                                     Fighters.Num(), Alive, Own, Enemy));
+                                     MatchState.Fighters.Num(), Alive, Own, Enemy));
     // Selection survived the update: recompute reachability from fresh data.
     // In a GD-033 maneuver draft the draft's own selection (with boost
     // allowance) wins over the plain board selection; in a GD-035 pending
@@ -970,74 +990,21 @@ void AS08FlowGameMode::SyncCombatFocus() {
   } else if (CommandUi.Mode == ES09CommandMode::AttackDraft) {
     BoardActor->SetCombatFocus(CommandUi.AttackAttackerId,
                                CommandUi.AttackTargetId);
-  } else if (CombatStage.IsActive()) {
+  } else if (MatchPresentation->CombatStage.IsActive()) {
     // DE-018 (SD-48 p. 3): the focus on the pair is the aim ring and markers, never the camera.
-    BoardActor->SetCombatFocus(CombatStage.GetInput().AttackerId, CombatStage.GetInput().TargetId);
+    BoardActor->SetCombatFocus(MatchPresentation->CombatStage.GetInput().AttackerId, MatchPresentation->CombatStage.GetInput().TargetId);
   } else {
     BoardActor->SetCombatFocus(FString(), FString());
   }
 }
 
 void AS08FlowGameMode::SetupCameraForBoard() {
-  if (!GetWorld()) return;
-  // Fit the whole board (any W/H) at FOV 35, pitch -55, yaw -90 (INT-019:
-  // camera looks along -Y, row y=0 far/north). UE's FOVAngle is the
-  // HORIZONTAL fov: derive the vertical half-tan by dividing by the aspect
-  // (treating it as vertical shrinks the real vertical fov to ~20 degrees
-  // and the near board corner with its fighters falls out of frame).
-  const float Hfov = 35.0f;
-  // ENV-MAPS (ENV-O10): the same K1 formula (S08K1FitDistanceUU: margin 60, x1.12) on the board half extent:
-  // a topology board frames its map canvas (the active map-image profile's map, 891.333 x 577.333 uu at 2/3 uu
-  // per px -> 1872 uu), never the W x H lattice of the topology contract; a grid keeps W x H x 50 (1931 uu on
-  // Cobble 5x6, bit for bit).
-  const FVector2D BoardHalf = BoardActor ? BoardActor->GetBoardHalfExtentUU() : S08BoardHalfExtentUU(BoardModel);
-  const float SinPitch = FMath::Sin(FMath::DegreesToRadians(55.0f));
-  const float CosPitch = FMath::Cos(FMath::DegreesToRadians(55.0f));
-  // ENV-U9 (user decision 2026-09-30, "move back to ~x1.25"): the overview = the fit x the active board profile's
-  // k1DistanceMul - 1.25 on the two map-image boards (1872.2 -> 2340.2 uu: the colonnade / ship and the sides of the
-  // diorama are in K1), 1 everywhere else (grids bit for bit, the grey topology view of a refused map profile).
-  // The zoom rig takes both: its ratios (follow-from, focus zoom, label ratio) are relative to the overview, its far
-  // limit stays fit / OverviewOutRatio (2880.2 uu on the maps, one wheel notch out), its near limit 300 uu.
-  const float Fit = S08K1FitDistanceUU(BoardHalf);
-  const float K1Mul = BoardActor ? BoardActor->GetK1DistanceMul() : 1.0f;
-  const float Distance = S08K1OverviewDistanceUU(Fit, K1Mul);
-  const FVector Location(0.0f, Distance * CosPitch, Distance * SinPitch);
-  if (BoardModel.bHasTopology) {
-    FS08Trace::Write(FString::Printf(TEXT("CAMERA extents source=%s half=%.1fx%.1f dist=%.1f fit=%.1f k1Mul=%.3f"),
-                                     BoardActor && BoardActor->IsMapImageActive() ? TEXT("map-image") : TEXT("map-canvas"),
-                                     BoardHalf.X, BoardHalf.Y, Distance, Fit, K1Mul));
-  }
-  // ART-004 T2.2: zoom parameters from one config (defaults <- game ini
-  // [Unmatched.Camera] <- -S08Camera*= overrides), traced once per board.
-  CameraZoom.Config = FS08CameraZoomConfig();
-  CameraZoom.Config.ApplyIni(GGameIni);
-  CameraZoom.Config.ApplyCommandLine(FCommandLine::Get());
-  CameraZoom.Config.Sanitize();
-  CameraZoom.Reset(Distance, Fit);
-
-  if (!BoardCamera) {
-    FActorSpawnParameters Params;
-    Params.Owner = this;
-    BoardCamera = GetWorld()->SpawnActor<ACameraActor>(ACameraActor::StaticClass(), Location,
-                                                       FRotator(-55.0f, -90.0f, 0.0f), Params);
-    BoardCamera->GetCameraComponent()->SetFieldOfView(Hfov);
-    if (auto* PC = GetWorld()->GetFirstPlayerController()) {
-      PC->SetViewTarget(BoardCamera);
-      PC->bShowMouseCursor = true;
-    }
-  } else {
-    BoardCamera->SetActorLocationAndRotation(Location, FRotator(-55.0f, -90.0f, 0.0f));
-  }
+  if (!GetWorld() || !BoardInput) return;
+  FVector Location = FVector::ZeroVector;
+  float Hfov = 35.0f;
+  BoardInput->SetupCameraForBoard(this, GetWorld(), BoardActor, MatchState.BoardModel, BoardCamera, Location, Hfov,
+                                  TraceLines);
   UpdateUmHudField(Location, FRotator(-55.0f, -90.0f, 0.0f), Hfov);  // VS-2 HB-06: FIELD of this K1 camera (ВР-H02)
-  const FString Line = FString::Printf(TEXT("CAMERA dist=%.0f loc=(%.0f,%.0f,%.0f) pitch=-55 yaw=-90"),
-                                       Distance, Location.X, Location.Y, Location.Z);
-  TraceLines.Add(Line);
-  FS08Trace::Write(Line);
-  FS08Trace::Write(FString::Printf(
-      TEXT("CAMERA config overview=%.1f nearest=%.1f farthest=%.1f zoomRange=%.2f-%.2f fit=%.1f k1Mul=%.3f %s"),
-      CameraZoom.Overview, CameraZoom.MinDistance(), CameraZoom.MaxDistance(),
-      CameraZoom.ZoomOf(CameraZoom.MaxDistance()), CameraZoom.ZoomOf(CameraZoom.MinDistance()), CameraZoom.Fit,
-      K1Mul, *CameraZoom.Config.Describe()));
 }
 
 bool AS08FlowGameMode::HasModalInput() const {
@@ -1047,68 +1014,22 @@ bool AS08FlowGameMode::HasModalInput() const {
 }
 
 void AS08FlowGameMode::UpdateBoardCamera(float DeltaSeconds) {
-  if (!BoardCamera || !CameraZoom.IsReady()) return;
-  auto* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
-  // Contract 2.3 (AUD-P1-28): block board camera wheel/Space whenever focus is absent or any modal/overlay is open.
-  const bool bGameplayCameraOpen =
-      Flow.IsValid() && Flow->GetStage() == ES08Stage::Started && !Hud.bGameOver && !HasModalInput() && !UmPauseOwnsInput();
-  if (PC && ViewportHasFocus() && (bGameplayCameraOpen || ArtView.IsValid())) {
-    // D-10: wheel changes distance only; the perspective, pitch and yaw stay
-    // fixed. Limits/step/animation come from FS08CameraZoomConfig (Q-302
-    // proposals); every OS event is traced INPUT ... src=os + CAMERA ....
-    if (!CursorOverHud()) {
-      if (PC->WasInputKeyJustPressed(EKeys::MouseScrollUp)) ApplyWheel(+1, ES08InputSource::Os);
-      if (PC->WasInputKeyJustPressed(EKeys::MouseScrollDown)) ApplyWheel(-1, ES08InputSource::Os);
-    }
-    if (PC->WasInputKeyJustPressed(EKeys::SpaceBar) && CombatSkipFrame != GFrameCounter) {
-      ApplySpace(ES08InputSource::Os);
-    }
-  }
-  // Follow-selection from FollowFromZoom (03 §2: >= 1.2x of the overview; ENV-U9: of the map boards' 2340 uu
-  // overview, so their first wheel notch in - the fit, 1872 uu - already follows, as the first notch does on grids).
-  FVector FocusTarget = FVector::ZeroVector;
-  if (CameraZoom.WantsFollow()) {
-    const FString& FocusId = !CommandUi.SelectedFighterId.IsEmpty()
-                                 ? CommandUi.SelectedFighterId
-                                 : SelectedFighterId;
-    for (const FS08BoardFighter& Entry : Fighters) {
-      if (Entry.Id == FocusId && Entry.IsAlive()) {
-        FocusTarget = BoardModel.CellToWorld(Entry.X, Entry.Y) +
-                      FVector(0.0f, 0.0f, 28.0f);
-        break;
-      }
-    }
-    // ENV-MAPS: on a topology board CellToWorld is the space's layout point; the follow focus stays on the map
-    // extents the overview was fitted to (grids are untouched: their cell centres lie inside W x H x 50 anyway).
-    if (BoardModel.bHasTopology) {
-      const FVector2D Half = BoardActor ? BoardActor->GetBoardHalfExtentUU() : S08BoardHalfExtentUU(BoardModel);
-      FocusTarget.X = FMath::Clamp(FocusTarget.X, -Half.X, Half.X);
-      FocusTarget.Y = FMath::Clamp(FocusTarget.Y, -Half.Y, Half.Y);
-    }
-  }
-  CameraZoom.SetFocusTarget(FocusTarget);
-  CameraZoom.Tick(DeltaSeconds);
-  if (ArtView.IsValid()) {
-    // Art Tuner M1: the orbit / pan of the free view on the rig's focus and distance (the default = the line below)
-    FVector Location;
-    FRotator Rotation;
-    ArtView->Cam.Pose(CameraZoom.CurrentFocus, CameraZoom.Current, Location, Rotation);
-    BoardCamera->SetActorLocationAndRotation(Location, Rotation);
-  } else {
-    const float Pitch = FMath::DegreesToRadians(55.0f);
-    BoardCamera->SetActorLocationAndRotation(
-        CameraZoom.CurrentFocus + FVector(0.0f, CameraZoom.Current * FMath::Cos(Pitch),
-                                          CameraZoom.Current * FMath::Sin(Pitch)),
-        FRotator(-55.0f, -90.0f, 0.0f));
-  }
-  if (BoardActor) {
-    // Relative to the overview (ENV-U9 included): the world labels keep their K1 size at K1.
-    const float Ratio = CameraZoom.Current / CameraZoom.Overview;
-    BoardActor->SetFighterLabelZoomRatio(
-        Ratio, Ratio < 0.4f &&
-                   (!SelectedFighterId.IsEmpty() ||
-                    !CommandUi.SelectedFighterId.IsEmpty()));
-  }
+  if (!BoardInput) return;
+  FS08BoardCameraTickContext Ctx;
+  Ctx.World = GetWorld();
+  Ctx.BoardCamera = BoardCamera;
+  Ctx.BoardActor = BoardActor;
+  Ctx.BoardModel = &MatchState.BoardModel;
+  Ctx.Fighters = &MatchState.Fighters;
+  Ctx.ArtView = ArtView.Get();
+  Ctx.SelectedFighterId = SelectedFighterId;
+  Ctx.CommandSelectedFighterId = CommandUi.SelectedFighterId;
+  Ctx.bGameplayCameraOpen = Flow.IsValid() && Flow->GetStage() == ES08Stage::Started && !Hud.bGameOver &&
+                            !HasModalInput() && !UmPauseOwnsInput();
+  Ctx.bViewportHasFocus = ViewportHasFocus();
+  Ctx.bCursorOverHud = CursorOverHud();
+  Ctx.CombatSkipFrame = MatchPresentation ? MatchPresentation->CombatSkipFrame : MAX_uint64;
+  BoardInput->UpdateBoardCamera(DeltaSeconds, Ctx);
 }
 
 void AS08FlowGameMode::HandleCues(const TArray<FS08Cue>& InCues) {
@@ -1128,7 +1049,7 @@ void AS08FlowGameMode::HandleCues(const TArray<FS08Cue>& InCues) {
   // seq waits for its target's arrival (MS-E-48).
   TMap<FString, double> ArriveMs;
   const TArray<FS08MovePlan> Plans = FS08MoveAnim::BuildPlans(
-      Cues, MoveMotion, [this](const FIntPoint& Cell) { return BoardModel.CellToWorld(Cell.X, Cell.Y); });
+      Cues, MoveMotion, [this](const FIntPoint& Cell) { return MatchState.BoardModel.CellToWorld(Cell.X, Cell.Y); });
   if (Plans.Num() > 0) {
     const int32 Animated = BoardActor ? BoardActor->PlayFighterMoves(Plans, MoveAnimParams, NowMs()) : 0;
     if (BoardActor) ScheduleStepSounds(Plans);  // DE-032: one step per edge; the first ones play in this frame
@@ -1174,8 +1095,8 @@ void AS08FlowGameMode::HandleCues(const TArray<FS08Cue>& InCues) {
       // DE-018 (01 F-03): the damage of the staged combat waits for the contact frame of the attacker's lunge -
       // the staging plays HitReact + tint at the contact, "-N" +60 ms and the HP +80 ms. Any other damage (an
       // ability, an AFTER COMBAT effect, a combat paused after its damage) is presented at once.
-      const FS09CombatStageInput& Staged = CombatStage.GetInput();
-      const bool bStaged = CombatStage.IsActive() && Staged.Seq == Cue.SequenceNumber &&
+      const FS09CombatStageInput& Staged = MatchPresentation->CombatStage.GetInput();
+      const bool bStaged = MatchPresentation->CombatStage.IsActive() && Staged.Seq == Cue.SequenceNumber &&
                            Staged.TargetId == Cue.FighterId && !Staged.bDamageShown;
       // Only a target that really travels (a dead or missing figure does not) holds its damage.
       const AS08FighterActor* Mover = BoardActor ? BoardActor->FindFighterActor(Cue.FighterId) : nullptr;
@@ -1186,7 +1107,7 @@ void AS08FlowGameMode::HandleCues(const TArray<FS08Cue>& InCues) {
         Line += TEXT(" staged=ability");  // VS-6 F3 FX-30: shown at the gaze's contact (t0 + 454)
       } else if (BoardActor && Arrive && *Arrive > 0.0) {
         // MS-E-48 cascade: the hit plays when the moving target arrives (a skip makes it due at once).
-        DeferredDamage.Add({Cue.FighterId, Cue.Damage, Cue.SequenceNumber,
+        MatchPresentation->DeferredDamage.Add({Cue.FighterId, Cue.Damage, Cue.SequenceNumber,
                             NowMs() + static_cast<int64>(FMath::CeilToDouble(*Arrive))});
         Line += FString::Printf(TEXT(" after=move ms=%d"), FMath::RoundToInt32(*Arrive));
       } else if (BoardActor) {
@@ -1195,7 +1116,7 @@ void AS08FlowGameMode::HandleCues(const TArray<FS08Cue>& InCues) {
         if (Cue.Damage > 0) PresentHit(Cue.FighterId, Cue.SequenceNumber, FS09CombatTiming::HitTintMs);
       }
       if (!bStaged && BoardActor && CommandUi.Combat.bPresent && CommandUi.Combat.TargetFighterId == Cue.FighterId) {
-        bCombatDamageShownEarly = true;  // the closing staging must not show it a second time
+        MatchPresentation->bCombatDamageShownEarly = true;  // the closing staging must not show it a second time
       }
       if (bStaged) S08HealProbeOnDamage(Cue.FighterId, Cue.Damage, Cue.SequenceNumber);  // VC Frames ВР-VC-29 (staged combat)
     }
@@ -1207,13 +1128,13 @@ void AS08FlowGameMode::HandleCues(const TArray<FS08Cue>& InCues) {
 bool AS08FlowGameMode::ApplyBenchMovePose(const FString& PreferredId, double HoldMs, FString& OutPosedId,
                                           FString& OutError) {
   TSet<FIntPoint> Occupied;
-  for (const FS08BoardFighter& F : Fighters) {
+  for (const FS08BoardFighter& F : MatchState.Fighters) {
     if (F.IsAlive()) Occupied.Add(FIntPoint(F.X, F.Y));
   }
-  auto World = [this](const FIntPoint& Cell) { return BoardModel.CellToWorld(Cell.X, Cell.Y); };
+  auto World = [this](const FIntPoint& Cell) { return MatchState.BoardModel.CellToWorld(Cell.X, Cell.Y); };
   auto Approach = [&](const FS08BoardFighter& F) {
     return FS08MoveAnim::ReviewPath(
-        FIntPoint(F.X, F.Y), [this](const FIntPoint& Cell) { return BoardModel.Neighbours(Cell); },
+        FIntPoint(F.X, F.Y), [this](const FIntPoint& Cell) { return MatchState.BoardModel.Neighbours(Cell); },
         [&Occupied](const FIntPoint& Cell) { return !Occupied.Contains(Cell); }, World);
   };
   // Candidates: the explicit fighter, else the viewer's hero, the other heroes, then the sidekicks (the Marmoreal
@@ -1222,7 +1143,7 @@ bool AS08FlowGameMode::ApplyBenchMovePose(const FString& PreferredId, double Hol
   FParse::Value(FCommandLine::Get(), TEXT("BenchMovePoseFighter="), Wanted);
   TArray<const FS08BoardFighter*> Order;
   for (const int32 Pass : {0, 1, 2, 3}) {
-    for (const FS08BoardFighter& F : Fighters) {
+    for (const FS08BoardFighter& F : MatchState.Fighters) {
       const bool bTake = Pass == 0 ? (!Wanted.IsEmpty() && F.Id == Wanted)
                        : Pass == 1 ? (Wanted.IsEmpty() && F.Id == PreferredId)
                        : Pass == 2 ? (Wanted.IsEmpty() && F.bIsHero)
@@ -1287,18 +1208,10 @@ bool AS08FlowGameMode::ApplyBenchMovePose(const FString& PreferredId, double Hol
 }
 
 void AS08FlowGameMode::TickDeferredDamage() {
-  if (DeferredDamage.Num() == 0) return;
-  const int64 Now = NowMs();
-  TArray<FDeferredDamage> Due;
-  for (int32 I = 0; I < DeferredDamage.Num();) {
-    if (DeferredDamage[I].DueMs <= Now) {
-      Due.Add(DeferredDamage[I]);
-      DeferredDamage.RemoveAt(I);
-    } else {
-      ++I;
-    }
-  }
-  for (const FDeferredDamage& D : Due) {
+  if (!MatchPresentation) return;
+  TArray<FS08DeferredDamage> Due;
+  MatchPresentation->TakeDueDeferredDamage(NowMs(), Due);
+  for (const FS08DeferredDamage& D : Due) {
     PresentDamageNumber(D.FighterId, D.Damage, D.Seq, FS09CombatStage::MinusLifeMsAt(CombatSpeedMul()) / 1000.0f);
     if (D.Damage > 0) PresentHit(D.FighterId, D.Seq, FS09CombatTiming::HitTintMs);
     FS08Trace::Write(FString::Printf(TEXT("MS-ANIM cascade damage fighter=%s seq=%d amount=%d"), *D.FighterId, D.Seq,
@@ -1307,22 +1220,19 @@ void AS08FlowGameMode::TickDeferredDamage() {
 }
 
 void AS08FlowGameMode::TryMoveSkip() {
-  if (!BoardActor || !BoardActor->AnyFighterMoving() || ArtView.IsValid()) return;
+  if (!BoardInput || !BoardActor) return;
   // Contract 2.3 (AUD-P1-28): never skip fighter moves while unfocused or under any modal/overlay.
-  if (!ViewportHasFocus() || HasModalInput() || UmPauseOwnsInput()) return;
-  const APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
-  if (!PC) return;
-  const FKey* Pressed =
-      S08Motion::MoveSkipKeys().FindByPredicate([PC](const FKey& Key) { return PC->WasInputKeyJustPressed(Key); });
-  if (!Pressed) return;
-  const int32 Skipped = BoardActor->SkipFighterMoves();
-  for (FDeferredDamage& D : DeferredDamage) D.DueMs = FMath::Min(D.DueMs, NowMs());
-  {
+  const bool bCanSkip = !ArtView.IsValid() && ViewportHasFocus() && !HasModalInput() && !UmPauseOwnsInput();
+  FKey PressedKey;
+  int32 Skipped = 0;
+  if (!BoardInput->TryMoveSkip(GetWorld(), BoardActor, bCanSkip, PressedKey, Skipped)) return;
+  if (MatchPresentation) MatchPresentation->FlushDeferredDamageNow(NowMs());
+  if (AudioDirector) {
     TArray<FString> Lines;  // DE-032: the landed edges are not shown - their step sounds do not play
-    CueSound.DropSteps(NowMs(), TEXT("skip"), Lines);
+    AudioDirector->DropStepSounds(NowMs(), TEXT("skip"), Lines);
     WriteCueLines(Lines);
   }
-  FS08Trace::Write(FString::Printf(TEXT("MS-ANIM skip key=%s fighters=%d frame=%llu"), *Pressed->ToString(), Skipped,
+  FS08Trace::Write(FString::Printf(TEXT("MS-ANIM skip key=%s fighters=%d frame=%llu"), *PressedKey.ToString(), Skipped,
                                    static_cast<unsigned long long>(GFrameCounter)));
 }
 
@@ -1340,8 +1250,8 @@ void AS08FlowGameMode::PresentDamageNumber(const FString& FighterId, int32 Damag
   // snapshot (GAME_OVER) is skipped - the result panel owns the screen and the number is not painted.
   // DE-018: a staged number appears at contact + 60 ms; the frame is scheduled from that moment.
   const bool bLiveCombatTarget = CommandUi.Combat.bPresent && CommandUi.Combat.TargetFighterId == FighterId;
-  const bool bClosedCombatTarget = LastCombatResult.bValid && LastCombatResult.TargetFighterId == FighterId &&
-                                   FMath::Abs(Seq - LastCombatResult.SequenceNumber) <= 2;
+  const bool bClosedCombatTarget = MatchPresentation->LastCombatResult.bValid && MatchPresentation->LastCombatResult.TargetFighterId == FighterId &&
+                                   FMath::Abs(Seq - MatchPresentation->LastCombatResult.SequenceNumber) <= 2;
   const bool bTerminal = Hud.bGameOver ||
                          (Flow.IsValid() && Flow->GetAppliedSnapshot().Phase == TEXT("GAME_OVER"));
   if (BoardActor->IsArtActive() && ArtHud.bTagsEnabled && !bS09ShotDamageCombat &&
@@ -1353,7 +1263,7 @@ void AS08FlowGameMode::PresentDamageNumber(const FString& FighterId, int32 Damag
         TEXT("S09AUTO damage-combat scheduled fighter=%s amount=%d seq=%d source=%s combatResultSeq=%d"),
         *FighterId, Damage, Seq,
         bLiveCombatTarget ? TEXT("cue-on-live-combat-target") : TEXT("cue-on-closed-combat-target"),
-        LastCombatResult.bValid ? LastCombatResult.SequenceNumber : -1));
+        MatchPresentation->LastCombatResult.bValid ? MatchPresentation->LastCombatResult.SequenceNumber : -1));
   }
 }
 
@@ -1464,16 +1374,17 @@ void AS08FlowGameMode::StartCombatStage(const FS08Snapshot& Closing, const FS08S
   // name the card (a reconnect between the baseline and the result).
   In.bHasEffectText = In.Reveal.HasEffectText() || In.EffectLines > 0;
   // AU-S5: the attack card was cancelled with Arthur's boost on it - the boost fizzles at the slam
-  bAudioBoostFizzle = bOwnLog && Log.bAttackerCardCancelled && In.Reveal.Boosts.Num() > 0 &&
-                      AudioKeyOf(Combat.AttackerId) == TEXT("ARTHUR");
+  const bool bBoostFizzle = bOwnLog && Log.bAttackerCardCancelled && In.Reveal.Boosts.Num() > 0 &&
+                            AudioKeyOf(Combat.AttackerId) == TEXT("ARTHUR");
+  if (AudioDirector) AudioDirector->bAudioBoostFizzle = bBoostFizzle;
   FS08Trace::Write(FString::Printf(TEXT("AUDIO combat seq=%d boosts=%d cancelled=%d own=%d fizzle=%d"),
                                    Closing.SequenceNumber, In.Reveal.Boosts.Num(), Log.bAttackerCardCancelled ? 1 : 0,
-                                   bOwnLog ? 1 : 0, bAudioBoostFizzle ? 1 : 0));
+                                   bOwnLog ? 1 : 0, bBoostFizzle ? 1 : 0));
   In.Damage = Damage;
   In.HpBefore = HpBefore;
   In.HpAfter = TargetAfter->Health;
   In.bLethal = Damage > 0 && !TargetAfter->IsAlive();
-  In.bDamageShown = bCombatDamageShownEarly;
+  In.bDamageShown = MatchPresentation->bCombatDamageShownEarly;
   const FS08BoardFighter* TargetPose = bRedirectedOnClose ? TargetAfter : TargetBefore;
   if (TargetPose) {
     In.TargetX = TargetPose->X;
@@ -1489,9 +1400,9 @@ void AS08FlowGameMode::StartCombatStage(const FS08Snapshot& Closing, const FS08S
   TArray<FString> Lines;
   TArray<FS09CombatStageEvent> Events;
   const bool bReduced = S08IconMotion::IsReducedMotion();
-  if (bReduced != CueDispatcher.IsReducedMotion()) CueDispatcher.SetReducedMotion(bReduced, NowMs(), Lines);
-  bCombatOutcomeShown = false;
-  CombatStage.Start(In, NowMs(), CueDispatcher, Lines, Events);
+  if (bReduced != MatchPresentation->CueDispatcher.IsReducedMotion()) MatchPresentation->CueDispatcher.SetReducedMotion(bReduced, NowMs(), Lines);
+  MatchPresentation->bCombatOutcomeShown = false;
+  MatchPresentation->CombatStage.Start(In, NowMs(), MatchPresentation->CueDispatcher, Lines, Events);
   WriteCueLines(Lines);
   RunCombatEvents(Events);
 }
@@ -1499,40 +1410,40 @@ void AS08FlowGameMode::StartCombatStage(const FS08Snapshot& Closing, const FS08S
 void AS08FlowGameMode::TickCombatStage() {
   TArray<FString> Lines;
   TArray<FS09CombatStageEvent> Events;
-  const bool bWasActive = CombatStage.IsActive();
-  CombatStage.Tick(NowMs(), CueDispatcher, Lines, Events);
-  CueDispatcher.Advance(NowMs(), Lines);
+  const bool bWasActive = MatchPresentation->CombatStage.IsActive();
+  MatchPresentation->CombatStage.Tick(NowMs(), MatchPresentation->CueDispatcher, Lines, Events);
+  MatchPresentation->CueDispatcher.Advance(NowMs(), Lines);
   WriteCueLines(Lines);
   RunCombatEvents(Events);
   // The outcome label appears with the slam (F-01): one HUD rebuild at that boundary.
-  if (bWasActive && CombatStage.IsActive() && !bCombatOutcomeShown && CombatStage.ShowsOutcome(NowMs())) {
-    bCombatOutcomeShown = true;
+  if (bWasActive && MatchPresentation->CombatStage.IsActive() && !MatchPresentation->bCombatOutcomeShown && MatchPresentation->CombatStage.ShowsOutcome(NowMs())) {
+    MatchPresentation->bCombatOutcomeShown = true;
     RefreshHud();
   }
   // R-02: one HUD rebuild when an effect line appears or its highlight ends.
-  if (CombatStage.IsActive() && CombatStage.GetInput().Effects.Num() > 0) {
-    const int32 Key = CombatStage.EffectLinesShown(NowMs()) * 64 + CombatStage.HighlightedEffectLine(NowMs()) + 1;
-    if (Key != CombatEffectHudKey) {
-      CombatEffectHudKey = Key;
+  if (MatchPresentation->CombatStage.IsActive() && MatchPresentation->CombatStage.GetInput().Effects.Num() > 0) {
+    const int32 Key = MatchPresentation->CombatStage.EffectLinesShown(NowMs()) * 64 + MatchPresentation->CombatStage.HighlightedEffectLine(NowMs()) + 1;
+    if (Key != MatchPresentation->CombatEffectHudKey) {
+      MatchPresentation->CombatEffectHudKey = Key;
       RefreshHud();
     }
   } else {
-    CombatEffectHudKey = -1;
+    MatchPresentation->CombatEffectHudKey = -1;
   }
   RunPresentationCatchup(nullptr);  // R-03: the lag rule on the game clock
 }
 
 void AS08FlowGameMode::RunPresentationCatchup(const FS08Snapshot* Applied) {
   const int64 Now = NowMs();
-  PresentationCatchup.Track(CombatStage.IsActive() ? CombatStage.GetSeq() : -1, Now);
-  if (PresentationCatchup.GetStagedSeq() < 0) return;
+  MatchPresentation->PresentationCatchup.Track(MatchPresentation->CombatStage.IsActive() ? MatchPresentation->CombatStage.GetSeq() : -1, Now);
+  if (MatchPresentation->PresentationCatchup.GetStagedSeq() < 0) return;
   FS09CatchupDecision Decision;
   if (Applied) {
     const bool bCombatOpen = Applied->Phase == TEXT("COMBAT") || Applied->Phase == TEXT("COMBAT_RESOLVE");
-    Decision = PresentationCatchup.OnApplied(Applied->SequenceNumber, Now, Applied->Phase == TEXT("GAME_OVER"),
+    Decision = MatchPresentation->PresentationCatchup.OnApplied(Applied->SequenceNumber, Now, Applied->Phase == TEXT("GAME_OVER"),
                                              bCombatOpen);
   } else {
-    Decision = PresentationCatchup.Tick(Now);
+    Decision = MatchPresentation->PresentationCatchup.Tick(Now);
   }
   if (!Decision.IsSet()) return;
   TArray<FString> Lines;
@@ -1540,17 +1451,17 @@ void AS08FlowGameMode::RunPresentationCatchup(const FS08Snapshot* Applied) {
   bool bApplied = false;
   if (Decision.Action == ES09CatchupAction::Cut) {
     // The instant result (the same Cut as a replacing result): the held HP / fall are released now.
-    bApplied = CombatStage.IsActive();
-    CombatStage.Cut(Now, TEXT("catchup"), CueDispatcher, Lines, Events);
+    bApplied = MatchPresentation->CombatStage.IsActive();
+    MatchPresentation->CombatStage.Cut(Now, TEXT("catchup"), MatchPresentation->CueDispatcher, Lines, Events);
   } else {
     // The short version: the remaining holds go like a player's skip (F-01); the blow still plays.
-    bApplied = CombatStage.Skip(Now, TEXT("catchup"), CueDispatcher, Lines, Events);
+    bApplied = MatchPresentation->CombatStage.Skip(Now, TEXT("catchup"), MatchPresentation->CueDispatcher, Lines, Events);
   }
   WriteCueLines(Lines);
   FS08Trace::Write(Decision.TraceLine(Now, bApplied));
   RunCombatEvents(Events);
-  if (CombatStage.IsActive() && CombatStage.ShowsOutcome(Now) && !bCombatOutcomeShown) {
-    bCombatOutcomeShown = true;
+  if (MatchPresentation->CombatStage.IsActive() && MatchPresentation->CombatStage.ShowsOutcome(Now) && !MatchPresentation->bCombatOutcomeShown) {
+    MatchPresentation->bCombatOutcomeShown = true;
     RefreshHud();
   }
 }
@@ -1558,7 +1469,7 @@ void AS08FlowGameMode::RunPresentationCatchup(const FS08Snapshot* Applied) {
 bool AS08FlowGameMode::TryCombatSkip() {
   // The result screen owns L / Enter (GD-036): a staging behind it plays out without a skip. DE-019: until the
   // screen shows (the hero's death plays out first) the staging of the killing blow can still be skipped.
-  if (!CombatStage.IsSkippable(NowMs()) || IsResultScreenShown()) return false;
+  if (!MatchPresentation->CombatStage.IsSkippable(NowMs()) || IsResultScreenShown()) return false;
   auto* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
   if (!PC || ArtView.IsValid()) return false;
   // 01 F-01: a click on the field, Space or Enter zero the remaining holds; HUD buttons keep their own action
@@ -1574,14 +1485,14 @@ bool AS08FlowGameMode::TryCombatSkip() {
   if (!Source) return false;
   TArray<FString> Lines;
   TArray<FS09CombatStageEvent> Events;
-  const bool bSkipped = CombatStage.Skip(NowMs(), Source, CueDispatcher, Lines, Events);
+  const bool bSkipped = MatchPresentation->CombatStage.Skip(NowMs(), Source, MatchPresentation->CueDispatcher, Lines, Events);
   WriteCueLines(Lines);
   RunCombatEvents(Events);
   if (bSkipped) {
-    CombatSkipFrame = GFrameCounter;
-    FS08Trace::Write(FString::Printf(TEXT("INPUT combat-skip src=%s seq=%d"), Source, CombatStage.GetSeq()));
-    if (CombatStage.ShowsOutcome(NowMs()) && !bCombatOutcomeShown) {
-      bCombatOutcomeShown = true;
+    MatchPresentation->CombatSkipFrame = GFrameCounter;
+    FS08Trace::Write(FString::Printf(TEXT("INPUT combat-skip src=%s seq=%d"), Source, MatchPresentation->CombatStage.GetSeq()));
+    if (MatchPresentation->CombatStage.ShowsOutcome(NowMs()) && !MatchPresentation->bCombatOutcomeShown) {
+      MatchPresentation->bCombatOutcomeShown = true;
       RefreshHud();
     }
   }
@@ -1589,7 +1500,7 @@ bool AS08FlowGameMode::TryCombatSkip() {
 }
 
 void AS08FlowGameMode::RunCombatEvents(const TArray<FS09CombatStageEvent>& Events) {
-  const FS09CombatStageInput& In = CombatStage.GetInput();
+  const FS09CombatStageInput& In = MatchPresentation->CombatStage.GetInput();
   for (const FS09CombatStageEvent& Event : Events) {
     AudioOnCombatEvent(Event);  // AU-S4: flips, effect bells, slam, lunge whoosh, block, combat end
     FiguresOnCombatEvent(Event);  // AN-24 / AN-25 (ВР-06): face, the deferred snap, the no-clip return
@@ -1598,16 +1509,16 @@ void AS08FlowGameMode::RunCombatEvents(const TArray<FS09CombatStageEvent>& Event
       case ES09CombatEvent::Lunge:
         // CUE-011 intro: the attacker's LungeAttack after the slam + the pause "score" (01 F-03). DE-025 (SD-49): at
         // the animation speed (play rate 1 / speed); speed "none" plays no clip - the contact is this frame.
-        if (BoardActor && CombatStage.LungePlayRate() > 0.0f) {
+        if (BoardActor && MatchPresentation->CombatStage.LungePlayRate() > 0.0f) {
           BoardActor->NotifyFighterAnimEvent(In.AttackerId, S08HeroesV2::EEvent::Attack, In.Seq,
-                                             CombatStage.LungePlayRate());
+                                             MatchPresentation->CombatStage.LungePlayRate());
         }
         break;
       case ES09CombatEvent::HitReact:
-        PresentHit(In.TargetId, In.Seq, CombatStage.GetHitTintMs(), Event.AtMs);
+        PresentHit(In.TargetId, In.Seq, MatchPresentation->CombatStage.GetHitTintMs(), Event.AtMs);
         break;
       case ES09CombatEvent::Minus:
-        PresentDamageNumber(In.TargetId, In.Damage, In.Seq, CombatStage.MinusLifeMs() / 1000.0f);
+        PresentDamageNumber(In.TargetId, In.Damage, In.Seq, MatchPresentation->CombatStage.MinusLifeMs() / 1000.0f);
         break;
       case ES09CombatEvent::Hp:
         RefreshShownFighters(true);
@@ -1615,9 +1526,9 @@ void AS08FlowGameMode::RunCombatEvents(const TArray<FS09CombatStageEvent>& Event
       case ES09CombatEvent::Fall:
         // DE-019: the figure falls now (contact + 450); NoteBoardDeaths stages its death under the combat's seq. A
         // fall released by a cut (Cut: the staging is already over, no `stage=fall` line) is a death at the snapshot.
-        FallSeq = CombatStage.IsActive() ? In.Seq : -1;
+        MatchPresentation->FallSeq = MatchPresentation->CombatStage.IsActive() ? In.Seq : -1;
         RefreshShownFighters(true);
-        FallSeq = -1;
+        MatchPresentation->FallSeq = -1;
         break;
       case ES09CombatEvent::Block:
         S08FxBlock(In.TargetId, In.Seq);  // VS-6 F2 FX-23 (ВР-FX05): damage 0 - the cream rim of the target only
@@ -1625,7 +1536,7 @@ void AS08FlowGameMode::RunCombatEvents(const TArray<FS09CombatStageEvent>& Event
       case ES09CombatEvent::End:
         S08FxCombatEnd(In.Seq);  // VS-6 F2 FX-25 (ВР-FX13): the heal of this combat shows at its end
         RefreshShownFighters(true);
-        bCombatOutcomeShown = false;
+        MatchPresentation->bCombatOutcomeShown = false;
         RefreshHud();
         break;
       default:  // AU-S4 sound-only events
@@ -1635,27 +1546,25 @@ void AS08FlowGameMode::RunCombatEvents(const TArray<FS09CombatStageEvent>& Event
 }
 
 const TArray<FS08BoardFighter>& AS08FlowGameMode::HudFighters() const {
-  return CombatStage.GetHold().IsSet() || AbilityStage.GetHold().IsSet() || CardSlot.HoldsEffect() ? ShownFighters
-                                                                                                    : Fighters;
+  return MatchState.ActiveHudFighters(MatchPresentation && MatchPresentation->HasAnyFighterHold());
 }
 
 const FS08BoardFighter* AS08FlowGameMode::FindShownFighter(const FString& FighterId) const {
-  if (FighterId.IsEmpty()) return nullptr;
-  return HudFighters().FindByPredicate([&FighterId](const FS08BoardFighter& F) { return F.Id == FighterId; });
+  return MatchState.FindShownFighter(FighterId, MatchPresentation && MatchPresentation->HasAnyFighterHold());
 }
 
 void AS08FlowGameMode::RefreshShownFighters(bool bSyncBoard) {
-  const FS09CombatHold& Hold = CombatStage.GetHold();
-  ShownFighters = Fighters;
-  Hold.Apply(ShownFighters, /*bBoardView=*/false);
-  AbilityStage.GetHold().Apply(ShownFighters, /*bBoardView=*/false);  // VS-6 FX-30
-  ApplyCardSlotHold(ShownFighters);  // DE-026
-  if (!bSyncBoard || !BoardActor || Fighters.Num() == 0) return;
-  TArray<FS08BoardFighter> BoardView = Fighters;
-  Hold.Apply(BoardView, /*bBoardView=*/true);
-  AbilityStage.GetHold().Apply(BoardView, /*bBoardView=*/true);
-  ApplyCardSlotHold(BoardView);
-  BoardActor->SyncFighters(BoardModel, BoardView, Flow.IsValid() ? Flow->GetUserId() : FString());
+  if (!MatchPresentation) return;
+  const FS09CombatHold& CombatHold = MatchPresentation->CombatStage.GetHold();
+  const FS09CombatHold& AbilityHold = MatchPresentation->AbilityStage.GetHold();
+  const bool bSlotHold = MatchPresentation->CardSlot.HoldsEffect();
+  if (!bSyncBoard || !BoardActor || MatchState.Fighters.Num() == 0) {
+    MatchState.RebuildProjections(CombatHold, AbilityHold, bSlotHold, nullptr);
+    return;
+  }
+  TArray<FS08BoardFighter> BoardView;
+  MatchState.RebuildProjections(CombatHold, AbilityHold, bSlotHold, &BoardView);
+  BoardActor->SyncFighters(MatchState.BoardModel, BoardView, Flow.IsValid() ? Flow->GetUserId() : FString());
   NoteBoardDeaths(BoardView);
   SyncCombatFocus();
 }
@@ -1668,18 +1577,18 @@ void AS08FlowGameMode::NoteBoardDeaths(const TArray<FS08BoardFighter>& BoardView
   for (const FS08BoardFighter& F : BoardView) {
     // Vanish takes a living fighter off the board without changing its health.
     const bool bAlive = F.Health > 0;
-    const bool* Was = BoardAliveById.Find(F.Id);
+    const bool* Was = MatchPresentation->BoardAliveById.Find(F.Id);
     if (Was && !*Was && bAlive) {
       // AUD-P1-19: clear death entry on revive so a second defeat stages normally.
-      DeathStage.OnRevive(F.Id);
+      MatchPresentation->DeathStage.OnRevive(F.Id);
       AudioOnRevive(F.Id);  // AU-S5: a harpy returns
     }
-    if (Was && *Was && !bAlive && !DeathStage.IsStaged(F.Id)) {
+    if (Was && *Was && !bAlive && !MatchPresentation->DeathStage.IsStaged(F.Id)) {
       FS09DeathInput In;
       In.FighterId = F.Id;
       In.bHero = F.bIsHero;
-      In.bStaged = FallSeq >= 0 && CombatStage.GetInput().TargetId == F.Id;
-      In.Seq = In.bStaged ? FallSeq : (Flow.IsValid() ? Flow->GetAppliedSnapshot().SequenceNumber : -1);
+      In.bStaged = MatchPresentation->FallSeq >= 0 && MatchPresentation->CombatStage.GetInput().TargetId == F.Id;
+      In.Seq = In.bStaged ? MatchPresentation->FallSeq : (Flow.IsValid() ? Flow->GetAppliedSnapshot().SequenceNumber : -1);
       S08HeroesV2::FDeathPlan Plan;
       FString Style;
       if (BoardActor && BoardActor->GetFighterDeathPlan(F.Id, Plan, Style)) {
@@ -1690,37 +1599,37 @@ void AS08FlowGameMode::NoteBoardDeaths(const TArray<FS08BoardFighter>& BoardView
       }
       // run I (AB-8): the heart mark crosses the fallen hero's heart (resource-hp-fallen) wherever the portraits draw
       // it; -S08CrossLegacy and the grey board (no portraits) keep the dark heart
-      DeathStage.Begin(In, NowMs(), CueDispatcher, Lines, OwnPortrait != nullptr && TurnHudLook.bCrossGlyphs);
+      MatchPresentation->DeathStage.Begin(In, NowMs(), MatchPresentation->CueDispatcher, Lines, OwnPortrait != nullptr && TurnHudLook.bCrossGlyphs);
       AudioOnDeath(In.FighterId, In.bHero, In.Seq, In.SettleMs + In.StillMs);  // AU-S4: CUE-013, VO, stings
     }
-    BoardAliveById.Add(F.Id, bAlive);
+    MatchPresentation->BoardAliveById.Add(F.Id, bAlive);
   }
   WriteCueLines(Lines);
 }
 
 void AS08FlowGameMode::TickDeathStage() {
   TArray<FString> Lines;
-  DeathStage.Tick(NowMs(), Lines);
+  MatchPresentation->DeathStage.Tick(NowMs(), Lines);
   WriteCueLines(Lines);
   // A staged lethal blow on a hero holds the screen until its fall (the gone time is known from then on).
   bool bHeroFallPending = false;
-  const FS09CombatStageInput& In = CombatStage.GetInput();
-  if (CombatStage.IsActive() && In.bLethal && CombatStage.GetHold().bAliveHeld) {
-    const FS08BoardFighter* Target = Fighters.FindByPredicate([&In](const FS08BoardFighter& F) {
+  const FS09CombatStageInput& In = MatchPresentation->CombatStage.GetInput();
+  if (MatchPresentation->CombatStage.IsActive() && In.bLethal && MatchPresentation->CombatStage.GetHold().bAliveHeld) {
+    const FS08BoardFighter* Target = MatchState.Fighters.FindByPredicate([&In](const FS08BoardFighter& F) {
       return F.Id == In.TargetId;
     });
     bHeroFallPending = Target && Target->bIsHero;
   }
-  if (AbilityStage.IsActive() && AbilityStage.GetHold().bAliveHeld) {  // VS-6 FX-30: a lethal gaze on a hero
-    const FString& GazeTarget = AbilityStage.GetInput().TargetId;
+  if (MatchPresentation->AbilityStage.IsActive() && MatchPresentation->AbilityStage.GetHold().bAliveHeld) {  // VS-6 FX-30: a lethal gaze on a hero
+    const FString& GazeTarget = MatchPresentation->AbilityStage.GetInput().TargetId;
     const FS08BoardFighter* Target =
-        Fighters.FindByPredicate([&GazeTarget](const FS08BoardFighter& F) { return F.Id == GazeTarget; });
+        MatchState.Fighters.FindByPredicate([&GazeTarget](const FS08BoardFighter& F) { return F.Id == GazeTarget; });
     bHeroFallPending |= Target && Target->bIsHero;
   }
   // A death at the snapshot (staged=0) may land while an earlier combat is still staged: the screen waits for it.
-  const int64 StagingEndMs = CombatStage.IsActive() ? CombatStage.GetEndMs() : -1;
+  const int64 StagingEndMs = MatchPresentation->CombatStage.IsActive() ? MatchPresentation->CombatStage.GetEndMs() : -1;
   FString Line;
-  if (ResultGate.Update(NowMs(), Hud.SequenceNumber, Hud.bGameOver, bHeroFallPending, DeathStage.LatestHeroGoneMs(),
+  if (MatchPresentation->ResultGate.Update(NowMs(), Hud.SequenceNumber, Hud.bGameOver, bHeroFallPending, MatchPresentation->DeathStage.LatestHeroGoneMs(),
                         Line, StagingEndMs)) {
     FS08Trace::Write(Line);
     PlayResultSting(Hud.SequenceNumber, NowMs());  // DE-032 (SD-51 p. 5): the sting starts with the screen
@@ -1736,8 +1645,8 @@ void AS08FlowGameMode::BuildCombatStageHud() {
   RefreshUmCombat();  // VS-3 HB-30...HB-33: the UMG edges and centre (rollback -S08SlateHud=combat | combatcenter)
   if (UmCombatOnUmg() && UmCombatCenterOnUmg()) return;
   const int64 Now = NowMs();
-  if (!Hud.bValid || IsResultScreenShown() || !CombatStage.ShowsCards(Now)) return;
-  const FS09CombatStageInput& In = CombatStage.GetInput();
+  if (!Hud.bValid || IsResultScreenShown() || !MatchPresentation->CombatStage.ShowsCards(Now)) return;
+  const FS09CombatStageInput& In = MatchPresentation->CombatStage.GetInput();
   const FS09CombatReveal& R = In.Reveal;
   // One card face: role, name, value, banner and the effect text (public after the reveal, 02 §4.5 / SD-27).
   auto CardPanel = [](const FString& Header, const FS09CardView* Card, const FString& ValueLine,
@@ -1842,8 +1751,8 @@ void AS08FlowGameMode::BuildCombatStageHud() {
   }
   // R-02 (F-01): the fired effect lines under the card that carries them - each appears with its 600 ms step and is
   // highlighted for its first 400 ms (x speed); the lines stay until the staging ends. Public on both seats.
-  const int32 ShownLines = FMath::Min(CombatStage.EffectLinesShown(Now), In.Effects.Num());
-  const int32 Highlighted = CombatStage.HighlightedEffectLine(Now);
+  const int32 ShownLines = FMath::Min(MatchPresentation->CombatStage.EffectLinesShown(Now), In.Effects.Num());
+  const int32 Highlighted = MatchPresentation->CombatStage.HighlightedEffectLine(Now);
   auto AddEffectLines = [&](const TSharedPtr<SVerticalBox>& Edge, bool bAttackerSide, const FLinearColor& Accent) {
     TSharedRef<SVerticalBox> Box = SNew(SVerticalBox);
     int32 Count = 0;
@@ -1880,12 +1789,12 @@ void AS08FlowGameMode::BuildCombatStageHud() {
     CombatEdgeLeft->ClearChildren();
     CombatEdgeRight->ClearChildren();
   }
-  if (!CombatStage.ShowsOutcome(Now)) return;
+  if (!MatchPresentation->CombatStage.ShowsOutcome(Now)) return;
   // F-01: the slam "A vs D" and the outcome label from the slam to the end of CUE-011 (~1.5 s).
   const FString Score = FString::Printf(TEXT("%s  vs  %s"),
                                         R.AttackValue >= 0 ? *FString::Printf(TEXT("A %d"), R.AttackValue) : TEXT("A ?"),
                                         R.DefenseValue >= 0 ? *FString::Printf(TEXT("D %d"), R.DefenseValue) : TEXT("D ?"));
-  const FString Outcome = CombatStage.AttackerWins()
+  const FString Outcome = MatchPresentation->CombatStage.AttackerWins()
                               ? FString::Printf(TEXT("%s WINS - %s -%d"), *In.AttackerLabel, *In.TargetLabel, In.Damage)
                               : FString(TEXT("DEFENSE HOLDS"));
   CombatOutcomeBox->AddSlot().AutoHeight()
@@ -1900,14 +1809,14 @@ void AS08FlowGameMode::BuildCombatStageHud() {
             SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
                 [SNew(STextBlock).Text(FText::FromString(Outcome))
                      .Font(FCoreStyle::GetDefaultFontStyle("Bold", 18))
-                     .ColorAndOpacity(FSlateColor(CombatStage.AttackerWins() ? AttackAccent : DefenseAccent))]]];
+                     .ColorAndOpacity(FSlateColor(MatchPresentation->CombatStage.AttackerWins() ? AttackAccent : DefenseAccent))]]];
 }
 
 // ---- TASK-022 input ------------------------------------------------------
 
 void AS08FlowGameMode::SelectFighter(const FString& FighterId) {
   const FS08BoardFighter* Fighter = nullptr;
-  for (const FS08BoardFighter& Entry : Fighters) {
+  for (const FS08BoardFighter& Entry : MatchState.Fighters) {
     if (Entry.Id == FighterId) Fighter = &Entry;
   }
   if (!Fighter) {
@@ -1916,7 +1825,7 @@ void AS08FlowGameMode::SelectFighter(const FString& FighterId) {
   } else {
     SelectedFighterId = FighterId;
     ReachableCells = FS08BoardModel::ComputeReachableCells(
-        BoardModel, Fighters, FighterId, FS08BoardModel::FighterMovement(*Fighter));
+        MatchState.BoardModel, MatchState.Fighters, FighterId, FS08BoardModel::FighterMovement(*Fighter));
   }
   if (BoardActor) BoardActor->SetSelectedFighter(SelectedFighterId, ReachableCells);
   RefreshUi();
@@ -1980,7 +1889,7 @@ void AS08FlowGameMode::HandleClick() {
     if (!ViewportHasFocus()) {
       // MS-E-104: focus lost (Alt+Tab) - the press and the hover drop; a
       // release away from the pressed space cancels in OnPointerReleased.
-      if (MoveInput.bPressed || MoveInput.HoverCell.X >= 0) MoveInput.OnFocusLost();
+      if (BoardInput->MoveInput.bPressed || BoardInput->MoveInput.HoverCell.X >= 0) BoardInput->MoveInput.OnFocusLost();
       return;
     }
     const bool bLeftDown = PC->WasInputKeyJustPressed(EKeys::LeftMouseButton);
@@ -1988,18 +1897,18 @@ void AS08FlowGameMode::HandleClick() {
     const bool bRight = PC->WasInputKeyJustPressed(EKeys::RightMouseButton);
     if (!bLeftDown && !bLeftUp && !bRight) return; // the hover preview needs it from MS-T-09
     PickBoardUnderCursor(PC, Cell, HitFighterId);
-    MoveInput.SetHover(Cell);
+    BoardInput->MoveInput.SetHover(Cell);
     // MS-S-05 / MS-S-09: nothing edits the pre-draft or the draft while a
     // command is in flight - but a click made then is answered with the
     // reason instead of vanishing (DE-014, UI-INP-011 p. 3).
     if (CommandUi.bCommandInFlight || Flow->IsManeuverInFlight()) {
-      if (bLeftDown) MoveInput.OnPointerPressed(Cell, HitFighterId);
+      if (bLeftDown) BoardInput->MoveInput.OnPointerPressed(Cell, HitFighterId);
       if (bLeftUp) {
         const FS09InputResult Gated =
-            MoveInput.OnPointerReleasedGated(Cell, HitFighterId, FS09Reason::Make(TEXT("why.syncing")));
+            BoardInput->MoveInput.OnPointerReleasedGated(Cell, HitFighterId, FS09Reason::Make(TEXT("why.syncing")));
         if (Gated.Toast.IsSet()) {
           FS08Trace::Write(FString::Printf(TEXT("INPUT release src=os cell=%s gated=in-flight why=%s"),
-                                           Cell.X >= 0 ? *BoardModel.CellLabel(Cell.X, Cell.Y) : TEXT("none"),
+                                           Cell.X >= 0 ? *MatchState.BoardModel.CellLabel(Cell.X, Cell.Y) : TEXT("none"),
                                            *Gated.Toast.Key.ToString()));
           NoteTurnBoardInput(Cell, HitFighterId, Gated);
           PlayBoardUiSound(Gated, HitFighterId);
@@ -2010,17 +1919,17 @@ void AS08FlowGameMode::HandleClick() {
       return;
     }
     if (bRight) {
-      ApplyMoveInput(MoveInput.OnRightClick(CommandUi, Flow->GetAppliedSnapshot(), BoardModel, Fighters));
+      ApplyMoveInput(BoardInput->MoveInput.OnRightClick(CommandUi, Flow->GetAppliedSnapshot(), MatchState.BoardModel, MatchState.Fighters));
       return;
     }
-    if (bLeftDown) MoveInput.OnPointerPressed(Cell, HitFighterId);
+    if (bLeftDown) BoardInput->MoveInput.OnPointerPressed(Cell, HitFighterId);
     if (bLeftUp) {
-      const bool bWasPressed = MoveInput.bPressed;
+      const bool bWasPressed = BoardInput->MoveInput.bPressed;
       const FS09InputResult Result =
-          MoveInput.OnPointerReleased(Cell, HitFighterId, CommandUi, Flow->GetAppliedSnapshot(), BoardModel, Fighters);
+          BoardInput->MoveInput.OnPointerReleased(Cell, HitFighterId, CommandUi, Flow->GetAppliedSnapshot(), MatchState.BoardModel, MatchState.Fighters);
       if (bWasPressed) {
         FS08Trace::Write(FString::Printf(TEXT("INPUT release src=os cell=%s fighter=%s handled=%d mode=%d"),
-                                         Cell.X >= 0 ? *BoardModel.CellLabel(Cell.X, Cell.Y) : TEXT("none"),
+                                         Cell.X >= 0 ? *MatchState.BoardModel.CellLabel(Cell.X, Cell.Y) : TEXT("none"),
                                          HitFighterId.IsEmpty() ? TEXT("none") : *HitFighterId,
                                          Result.bHandled ? 1 : 0, static_cast<int32>(CommandUi.Mode)));
         NoteTurnBoardInput(Cell, HitFighterId, Result);
@@ -2055,8 +1964,8 @@ void AS08FlowGameMode::HandleClick() {
       const FS08BoardFighter& Fighter = FighterActor->GetFighter();
       FString Reason;
       const bool bOwn = Fighter.OwnerId == CommandUi.ViewerId;
-      const bool bPicked = bOwn ? CommandUi.SelectAttacker(Fighter.Id, BoardModel, Fighters, Reason)
-                                : CommandUi.SelectTarget(Fighter.Id, BoardModel, Fighters, Reason);
+      const bool bPicked = bOwn ? CommandUi.SelectAttacker(Fighter.Id, MatchState.BoardModel, MatchState.Fighters, Reason)
+                                : CommandUi.SelectTarget(Fighter.Id, MatchState.BoardModel, MatchState.Fighters, Reason);
       if (bPicked) {
         Toast = FString::Printf(TEXT("attack draft: %s = %s"),
                                 bOwn ? TEXT("attacker") : TEXT("target"), *Fighter.Label);
@@ -2064,20 +1973,20 @@ void AS08FlowGameMode::HandleClick() {
           // The offer follows links, ranged zones and the fighter's current attack range.
           FString Offer;
           for (const FString& TargetId :
-               FS09CommandUi::LegalAttackTargets(BoardModel, Fighters, Fighter.Id)) {
+               FS09CommandUi::LegalAttackTargets(MatchState.BoardModel, MatchState.Fighters, Fighter.Id)) {
             const FS08BoardFighter* Target = FindFighter(TargetId);
             if (!Target) continue;
-            const bool bZone = FS09CommandUi::IsZoneOnlyTarget(BoardModel, Fighter, *Target);
-            const bool bAdjacent = BoardModel.IsAdjacent(FIntPoint(Fighter.X, Fighter.Y), FIntPoint(Target->X, Target->Y));
+            const bool bZone = FS09CommandUi::IsZoneOnlyTarget(MatchState.BoardModel, Fighter, *Target);
+            const bool bAdjacent = MatchState.BoardModel.IsAdjacent(FIntPoint(Fighter.X, Fighter.Y), FIntPoint(Target->X, Target->Y));
             Offer += FString::Printf(TEXT("%s%s@%s(%s)"), Offer.IsEmpty() ? TEXT("") : TEXT(" "),
-                                     *TargetId, *BoardModel.CellLabel(Target->X, Target->Y),
+                                     *TargetId, *MatchState.BoardModel.CellLabel(Target->X, Target->Y),
                                      bAdjacent ? TEXT("adjacent") : bZone ? TEXT("zone") : TEXT("range"));
           }
           FS08Trace::Write(FString::Printf(TEXT("ATTACK draft attacker=%s type=%s at=%s legal=[%s]"),
                                            *Fighter.Id,
                                            FS09CommandUi::IsRangedAttacker(Fighter) ? TEXT("ranged")
                                                                                     : TEXT("melee"),
-                                           *BoardModel.CellLabel(Fighter.X, Fighter.Y), *Offer));
+                                           *MatchState.BoardModel.CellLabel(Fighter.X, Fighter.Y), *Offer));
           Toast += FString::Printf(TEXT(" - targets: %s"), Offer.IsEmpty() ? TEXT("-") : *Offer);
         }
       } else {
@@ -2110,9 +2019,9 @@ void AS08FlowGameMode::HandleClick() {
     if (!PickGameplayCursor(*PC, Hit)) return;
     FString Reason;
     auto PickFighter = [&](const FS08BoardFighter& Picked) {
-      if (CommandUi.SelectPendingFighter(Picked.Id, EffectiveSnapshot(), Fighters, Reason)) {
-        CommandUi.PendingCells = CommandUi.ComputePendingCells(EffectiveSnapshot(), BoardModel,
-                                                               Fighters);
+      if (CommandUi.SelectPendingFighter(Picked.Id, EffectiveSnapshot(), MatchState.Fighters, Reason)) {
+        CommandUi.PendingCells = CommandUi.ComputePendingCells(EffectiveSnapshot(), MatchState.BoardModel,
+                                                               MatchState.Fighters);
         BoardActor->SetSelectedFighter(CommandUi.PendingFighterId, CommandUi.PendingCells);
         Toast = FString::Printf(TEXT("pending: %s selected - click a highlighted space or Enter"), *Picked.Label);
         if (!bTakesCell) Toast = FString::Printf(TEXT("pending target: %s - Enter confirms"), *Picked.Label);
@@ -2142,7 +2051,7 @@ void AS08FlowGameMode::HandleClick() {
     if (!bCellFromFighter && !BoardActor->WorldToCell(Hit.ImpactPoint, CellX, CellY)) return;
     if (!bTakesCell) {
       // 2026-10-21 playtest F5a: a TARGET_FIGHTER click on the plate under a target picks the fighter standing there
-      if (const FS08BoardFighter* There = FS08BoardModel::FighterAt(Fighters, CellX, CellY, FString())) {
+      if (const FS08BoardFighter* There = FS08BoardModel::FighterAt(MatchState.Fighters, CellX, CellY, FString())) {
         PickFighter(*There);
         return;
       }
@@ -2151,14 +2060,14 @@ void AS08FlowGameMode::HandleClick() {
       RefreshUi();
       return;
     }
-    if (CommandUi.SelectPendingCell(CellX, CellY, EffectiveSnapshot(), BoardModel, Fighters,
+    if (CommandUi.SelectPendingCell(CellX, CellY, EffectiveSnapshot(), MatchState.BoardModel, MatchState.Fighters,
                                     Reason)) {
-      Toast = FString::Printf(TEXT("pending space %s set - Enter confirms"), *BoardModel.CellLabel(CellX, CellY));
+      Toast = FString::Printf(TEXT("pending space %s set - Enter confirms"), *MatchState.BoardModel.CellLabel(CellX, CellY));
     } else {
       Toast = TEXT("pending cell rejected: ") + Reason;
       BoardActor->ShowIllegalCell(CellX, CellY);
       UmHudRefuseCell(CellX, CellY);  // VS-4 HB-40: badge-refuse + the why.* of the space as a UMG toast
-      FS09Reason Why = CommandUi.PendingCellReason(CellX, CellY, BoardModel, Fighters);
+      FS09Reason Why = CommandUi.PendingCellReason(CellX, CellY, MatchState.BoardModel, MatchState.Fighters);
       if (!Why.IsSet()) {
         // 2026-10-21 playtest F5a: CHOOSE_SPACE has no cell reason of its own - the UMG toast says what to click
         Why = FS09Reason::Make(CommandUi.PendingChoice.Stage == 2 ? TEXT("why.space.pick.adjacent") : TEXT("why.space.pick"));
@@ -2222,7 +2131,7 @@ void AS08FlowGameMode::HandleClick() {
   int32 CellX, CellY;
   if (!BoardActor->WorldToCell(Hit.ImpactPoint, CellX, CellY)) {
     // Original maps: only a space circle is a cell (WorldToCell hit radius).
-    Toast = BoardModel.bHasTopology ? TEXT("click outside every space circle - ignored")
+    Toast = MatchState.BoardModel.bHasTopology ? TEXT("click outside every space circle - ignored")
                                     : TEXT("click outside the board - ignored");
     ToastUntil = Elapsed + 3.0f;
     RefreshUi();
@@ -2237,19 +2146,19 @@ void AS08FlowGameMode::HandleClick() {
   const uint64 Key = FS08BoardModel::CellKey(CellX, CellY);
   if (!ReachableCells.Contains(Key)) {
     // Reason for the illegal destination (TASK-022 P2 requirement).
-    const FS08Cell* Cell = BoardModel.CellAt(CellX, CellY);
+    const FS08Cell* Cell = MatchState.BoardModel.CellAt(CellX, CellY);
     const FS08BoardFighter* Mover = nullptr;
-    for (const FS08BoardFighter& Entry : Fighters) {
+    for (const FS08BoardFighter& Entry : MatchState.Fighters) {
       if (Entry.Id == SelectedFighterId) Mover = &Entry;
     }
     if (Cell && !Cell->IsPassable()) {
       Toast = TEXT("cell is not passable (wall/obstacle/closed door)");
-    } else if (FS08BoardModel::FighterAt(Fighters, CellX, CellY, FString())) {
+    } else if (FS08BoardModel::FighterAt(MatchState.Fighters, CellX, CellY, FString())) {
       Toast = TEXT("cell is occupied by another living fighter");
     } else if (Mover) {
       Toast = FString::Printf(
           TEXT("space %s exceeds %s movement %d or an enemy blocks the path"),
-          *BoardModel.CellLabel(CellX, CellY), *Mover->Label, FS08BoardModel::FighterMovement(*Mover));
+          *MatchState.BoardModel.CellLabel(CellX, CellY), *Mover->Label, FS08BoardModel::FighterMovement(*Mover));
     } else {
       Toast = TEXT("destination is illegal");
     }
@@ -2264,36 +2173,16 @@ void AS08FlowGameMode::HandleClick() {
 }
 
 bool AS08FlowGameMode::PickBoardUnderCursor(APlayerController* PC, FIntPoint& OutCell, FString& OutFighterId) const {
-  OutCell = FIntPoint(-1, -1);
-  OutFighterId.Reset();
-  if (!PC || !BoardActor) return false;
-  // The fighter actor under the cursor (selection only, MS-R-71 step 2).
-  FHitResult Hit;
-  if (PC->GetHitResultUnderCursor(ECC_Visibility, false, Hit)) {
-    if (const AS08FighterActor* Actor = Cast<AS08FighterActor>(Hit.GetActor())) OutFighterId = Actor->GetFighterId();
+  if (!BoardInput) {
+    OutCell = FIntPoint(-1, -1);
+    OutFighterId.Reset();
+    return false;
   }
-  // 04 §6.2: the space is the ray to the board plane - 3D decor of the
-  // ENV-MAPS islands and the figures never decide it.
-  FVector Origin, Direction;
-  if (!PC->DeprojectMousePositionToWorld(Origin, Direction) || FMath::IsNearlyZero(Direction.Z)) {
-    return !OutFighterId.IsEmpty();
-  }
-  const double PlaneZ = 0.0; // the play plane (04 §6.2; CellToWorld works at z = 0)
-  const double T = (PlaneZ - Origin.Z) / Direction.Z;
-  if (T <= 0.0) return !OutFighterId.IsEmpty();
-  int32 X = -1, Y = -1;
-  if (BoardActor->WorldToCell(Origin + Direction * T, X, Y)) OutCell = FIntPoint(X, Y);
-  return OutCell.X >= 0 || !OutFighterId.IsEmpty();
+  return BoardInput->PickBoardUnderCursor(PC, BoardActor, OutCell, OutFighterId);
 }
 
 bool AS08FlowGameMode::ViewportHasFocus() const {
-  UGameViewportClient* ViewportClient = GetWorld() ? GetWorld()->GetGameViewport() : nullptr;
-  if (!ViewportClient || !ViewportClient->Viewport) return false;
-  // A packaged window that is not the OS foreground window has no keyboard
-  // focus: a press made before Alt+Tab must not act on the release after it.
-  // -DevExec (tools/dev/DEV-LOOP.md): the driver clicks a background window through synthetic Slate events.
-  if (S08DevExec::Active()) return true;
-  return FApp::HasFocus() && ViewportClient->Viewport->HasFocus();
+  return BoardInput && BoardInput->ViewportHasFocus(GetWorld());
 }
 
 FS09InputView AS08FlowGameMode::MoveInputView() const {
@@ -2319,7 +2208,7 @@ void AS08FlowGameMode::ApplyMoveInput(const FS09InputResult& Result) {
   // VS-7 S4 SC-24: Esc with nothing to close opens PAUSE (rollback -S08SlateHud=pause: the old trace line)
   if (Result.bPauseUnavailable && !OpenUmPause(TEXT("esc"))) FS08Trace::Write(TEXT("INPUT esc pause.unavailable (no pause screen yet, MS-E-99)"));
   if (Result.Toast.IsSet()) ShowReason(Result.Toast, Result.ToastSeconds);
-  if (MoveInput.bExhaustionOpen && Result.Toast.Key == FName(TEXT("ms.begin.exhaustion"))) {
+  if (BoardInput->MoveInput.bExhaustionOpen && Result.Toast.Key == FName(TEXT("ms.begin.exhaustion"))) {
     // AUD-P1-34: localize prompt buttons via UmText (EN fallback if string table absent in tests).
     const FString BeginLabel = UmText::Has(EUmTable::Ms, TEXT("ms.btn.begin.anyway"))
                                    ? UmText::Get(EUmTable::Ms, TEXT("ms.btn.begin.anyway")).ToString()
@@ -2351,13 +2240,13 @@ void AS08FlowGameMode::ApplyMoveInput(const FS09InputResult& Result) {
   // Until the panel (MS-T-11): what the keys did, in the toast line.
   if (!Result.Toast.IsSet() && Result.ToastText.IsEmpty()) {
     const TArray<FS09BoostCard> Offers = CommandUi.BoostOffers();
-    if (MoveInput.bBoostPanelOpen && Offers.IsValidIndex(MoveInput.BoostCursor)) {
+    if (BoardInput->MoveInput.bBoostPanelOpen && Offers.IsValidIndex(BoardInput->MoveInput.BoostCursor)) {
       Toast = FString::Printf(TEXT("boost: %s %s (Left/Right, Enter picks, B/Esc closes)"),
-                              *Offers[MoveInput.BoostCursor].InstanceId, *Offers[MoveInput.BoostCursor].Label());
+                              *Offers[BoardInput->MoveInput.BoostCursor].InstanceId, *Offers[BoardInput->MoveInput.BoostCursor].Label());
       ToastUntil = Elapsed + 4.0f;
     } else if (CommandUi.Mode == ES09CommandMode::None && CommandUi.PreDraft.bSet && Result.bSelectionChanged) {
       Toast = FString::Printf(TEXT("pre-draft: %s -> %s (Enter or M begins the maneuver)"), *CommandUi.PreDraft.FighterId,
-                              *BoardModel.CellLabel(CommandUi.PreDraft.X, CommandUi.PreDraft.Y));
+                              *MatchState.BoardModel.CellLabel(CommandUi.PreDraft.X, CommandUi.PreDraft.Y));
       ToastUntil = Elapsed + 4.0f;
     }
   }
@@ -2409,7 +2298,7 @@ void AS08FlowGameMode::FinishPendingManeuver(int32 CellX, int32 CellY) {
   const FString PendingId = FS08Contracts::PendingManeuverId(Flow->GetAppliedSnapshot());
   if (PendingId.IsEmpty()) return;
   const FS08BoardFighter* Mover = nullptr;
-  for (const FS08BoardFighter& Entry : Fighters) {
+  for (const FS08BoardFighter& Entry : MatchState.Fighters) {
     if (Entry.Id == SelectedFighterId) Mover = &Entry;
   }
   if (!Mover) return;
@@ -2417,7 +2306,7 @@ void AS08FlowGameMode::FinishPendingManeuver(int32 CellX, int32 CellY) {
   FS08ManeuverMove Move;
   Move.FighterId = Mover->Id;
   // Each entry is one legal movement step from the previous cell. The path omits the starting cell.
-  if (!FS08BoardModel::BuildManeuverPath(BoardModel, Fighters, Mover->Id, FS08BoardModel::FighterMovement(*Mover),
+  if (!FS08BoardModel::BuildManeuverPath(MatchState.BoardModel, MatchState.Fighters, Mover->Id, FS08BoardModel::FighterMovement(*Mover),
                                          CellX, CellY, Move.Path) ||
       Move.Path.IsEmpty()) {
     FS08Trace::Write(FString::Printf(TEXT("MANEUVER path to (%d,%d) not buildable"), CellX, CellY));
@@ -2454,7 +2343,7 @@ void AS08FlowGameMode::HandleHandCardClick(int32 HandIndex, ES09InputSource Sour
       RefreshHud();
       return;
     }
-    const bool bPicked = CommandUi.ToggleAttackCard(Card.InstanceId, EffectiveSnapshot(), Fighters, Reason);
+    const bool bPicked = CommandUi.ToggleAttackCard(Card.InstanceId, EffectiveSnapshot(), MatchState.Fighters, Reason);
     if (bPicked) {
       Toast = FString::Printf(TEXT("attack card %s"),
                               CommandUi.AttackCardId == Card.InstanceId ? TEXT("set") : TEXT("cleared"));
@@ -2468,7 +2357,7 @@ void AS08FlowGameMode::HandleHandCardClick(int32 HandIndex, ES09InputSource Sour
   }
   if (CommandUi.Mode == ES09CommandMode::CombatDefense) {
     FString Reason;
-    if (CommandUi.ToggleDefenseCard(Card.InstanceId, EffectiveSnapshot(), Fighters, Reason)) {
+    if (CommandUi.ToggleDefenseCard(Card.InstanceId, EffectiveSnapshot(), MatchState.Fighters, Reason)) {
       Toast = FString::Printf(TEXT("defense card %s"),
                               CommandUi.DefenseCardId == Card.InstanceId ? TEXT("set") : TEXT("cleared"));
     } else {
@@ -2501,10 +2390,10 @@ void AS08FlowGameMode::HandleHandCardClick(int32 HandIndex, ES09InputSource Sour
     // MS-T-07: the live model (5-argument form); src= click (hand strip) / key (1-9).
     const ES09InputSource PreviousSource = CommandUi.DraftSource;
     CommandUi.DraftSource = Source;
-    const bool bToggled = CommandUi.ToggleBoostCard(Card.InstanceId, EffectiveSnapshot(), BoardModel, Fighters, Reason);
+    const bool bToggled = CommandUi.ToggleBoostCard(Card.InstanceId, EffectiveSnapshot(), MatchState.BoardModel, MatchState.Fighters, Reason);
     CommandUi.DraftSource = PreviousSource;
     if (bToggled) {
-      MoveInput.bBoostPanelOpen = false; // a pick closes MS-S-08
+      BoardInput->MoveInput.bBoostPanelOpen = false; // a pick closes MS-S-08
       Toast = FString::Printf(TEXT("boost %s: %s"),
                               CommandUi.BoostCardId == Card.InstanceId ? TEXT("set") : TEXT("cleared"),
                               *Card.InstanceId);
@@ -2532,7 +2421,7 @@ void AS08FlowGameMode::HandleHandCardClick(int32 HandIndex, ES09InputSource Sour
     // EXACT clicked instance is toggled - dead-banner/non-scheme cards are
     // rejected with a reason instead of falling through to another card.
     FString Reason;
-    if (CommandUi.ToggleSchemeCard(Card.InstanceId, EffectiveSnapshot(), Fighters, Reason)) {
+    if (CommandUi.ToggleSchemeCard(Card.InstanceId, EffectiveSnapshot(), MatchState.Fighters, Reason)) {
       Toast = FString::Printf(TEXT("scheme pick %s - Enter plays THIS card"),
                               CommandUi.SchemeCardId == Card.InstanceId ? TEXT("set") : TEXT("cleared"));
     } else {
@@ -2715,7 +2604,7 @@ void AS08FlowGameMode::NoteTurnBoardInput(const FIntPoint& Cell, const FString& 
   // fighter outside the action time is not a turn input).
   if (!TurnInputWatch.IsOpen() || !Result.bHandled) return;
   const FString Id = !FighterId.IsEmpty() ? FighterId
-                     : Cell.X >= 0       ? BoardModel.CellLabel(Cell.X, Cell.Y)
+                     : Cell.X >= 0       ? MatchState.BoardModel.CellLabel(Cell.X, Cell.Y)
                                          : FString();
   const FString Line = TurnInputWatch.NoteInput(TEXT("board"), Id, !Result.Toast.IsSet(), Result.Toast, GFrameCounter);
   if (!Line.IsEmpty()) FS08Trace::Write(Line);
@@ -2728,7 +2617,7 @@ FS09Reason AS08FlowGameMode::HudBusyReason() const {
 
 void AS08FlowGameMode::HandleRejection(const FS08Rejection& Rejection) {
   // Every argument filled from the draft model (no "?" placeholder).
-  const FS09Reason Reason = CommandUi.RejectionReason(Rejection, BoardModel, Fighters);
+  const FS09Reason Reason = CommandUi.RejectionReason(Rejection, MatchState.BoardModel, MatchState.Fighters);
   const bool bCell = Rejection.Cell.X >= 0 && Rejection.Cell.Y >= 0;
   CommandUi.LastReason = Reason;
   // 03 MS-R-21: the banner 4 s (or until the next input); the draft itself
@@ -2747,7 +2636,7 @@ void AS08FlowGameMode::ConfirmDraft() {
   if (CommandUi.Mode == ES09CommandMode::ManeuverDraft) {
     FS09ManeuverCommand Command;
     FString Reason;
-    if (!CommandUi.ConfirmManeuver(Flow->GetAppliedSnapshot(), BoardModel, Fighters, Command,
+    if (!CommandUi.ConfirmManeuver(Flow->GetAppliedSnapshot(), MatchState.BoardModel, MatchState.Fighters, Command,
                                    Reason)) {
       if (CommandUi.LastReason.IsSet()) {
         ShowReason(CommandUi.LastReason, 3.0f); // MS-R-16: NeedBoost / Conflict by key
@@ -2928,14 +2817,14 @@ void AS08FlowGameMode::StayPendingInPlaceCommand() {
   // MS-T-12 (ms.btn.stay): the own space as the MOVE target, sent at once.
   if (!Flow.IsValid()) return;
   FS09Reason Why;
-  if (!CommandUi.StayPendingInPlace(BoardModel, Fighters, Why)) {
+  if (!CommandUi.StayPendingInPlace(MatchState.BoardModel, MatchState.Fighters, Why)) {
     ShowReason(Why, 3.0f);
     RefreshHud();
     return;
   }
   FS08Trace::Write(FString::Printf(TEXT("MS-PENDING stay id=%s fighter=%s space=%s"), *CommandUi.PendingChoice.Id,
                                    *CommandUi.PendingFighterId,
-                                   *BoardModel.CellLabel(CommandUi.PendingCellX, CommandUi.PendingCellY)));
+                                   *MatchState.BoardModel.CellLabel(CommandUi.PendingCellX, CommandUi.PendingCellY)));
   if (BoardActor) BoardActor->SetSelectedFighter(CommandUi.PendingFighterId, CommandUi.PendingCells);
   ConfirmCombat();
 }
@@ -2982,7 +2871,7 @@ void AS08FlowGameMode::FeedPendingPresentation(const FS08Snapshot& Snapshot) {
       if (PendingPresenter.Present != ES09PendingPresent::Modal) {
         if (const FS09PendingVariant* Last = PendingPresenter.Remembered()) {
           FString Applied;
-          S09ApplyPendingVariant(CommandUi, *Last, Snapshot, BoardModel, Fighters, Applied);
+          S09ApplyPendingVariant(CommandUi, *Last, Snapshot, MatchState.BoardModel, MatchState.Fighters, Applied);
           Line += FString::Printf(TEXT(" remembered=%s applied=%s"), *Last->Describe().Replace(TEXT(" "), TEXT(",")),
                                   Applied.IsEmpty() ? TEXT("none") : *Applied.Replace(TEXT(" "), TEXT(",")));
           if (BoardActor && !CommandUi.PendingFighterId.IsEmpty()) {
@@ -2994,7 +2883,7 @@ void AS08FlowGameMode::FeedPendingPresentation(const FS08Snapshot& Snapshot) {
     }
     // D-DE-11: never a silent wait - an own head with nothing to pick is named (after DE-016 the server does not
     // open such heads, so this line is the signal of a server gap).
-    if (S09PendingHasNoTargets(CommandUi, Snapshot, BoardModel, Fighters) &&
+    if (S09PendingHasNoTargets(CommandUi, Snapshot, MatchState.BoardModel, MatchState.Fighters) &&
         PendingNoTargetsTraceKey != CommandUi.PendingChoice.Id) {
       PendingNoTargetsTraceKey = CommandUi.PendingChoice.Id;
       FS08Trace::Write(FString::Printf(TEXT("MS-REJECT pending.no.targets id=%s type=%s why=why.effect.no.targets"),
@@ -3027,12 +2916,12 @@ void AS08FlowGameMode::AfterAttackPick(ES09InputSource Source) {
   const FS08Snapshot& Snap = EffectiveSnapshot();
   FS09AttackCommand Command;
   FString Reason;
-  if (!CommandUi.ConfirmAttack(Snap, BoardModel, Fighters, Command, Reason)) return; // not complete yet
+  if (!CommandUi.ConfirmAttack(Snap, MatchState.BoardModel, MatchState.Fighters, Command, Reason)) return; // not complete yet
   const TCHAR* Src = Source == ES09InputSource::Key ? TEXT("key") : TEXT("click");
-  if (CommandUi.AttackAbilityAvailable(Snap, Fighters)) {
+  if (CommandUi.AttackAbilityAvailable(Snap, MatchState.Fighters)) {
     CommandUi.OpenAttackAbilityPrompt();
     FString AttackerName;
-    for (const FS08BoardFighter& Entry : Fighters) {
+    for (const FS08BoardFighter& Entry : MatchState.Fighters) {
       if (Entry.Id == CommandUi.AttackAttackerId) AttackerName = Entry.Label;
     }
     FS08Trace::Write(FString::Printf(TEXT("ATTACK ability.prompt attacker=%s cards=%d timer=none src=%s"),
@@ -3074,7 +2963,7 @@ void AS08FlowGameMode::PlaySchemeCommand() {
     RefreshHud();
     return;
   }
-  const int32 Playable = CommandUi.CountPlayableSchemes(Snap, Fighters);
+  const int32 Playable = CommandUi.CountPlayableSchemes(Snap, MatchState.Fighters);
   if (Playable <= 0) {
     Toast = TEXT("no playable scheme card in hand");
     ToastUntil = Elapsed + 3.0f;
@@ -3093,7 +2982,7 @@ void AS08FlowGameMode::ConfirmSchemeCommand() {
   const FS08Snapshot& Snap = EffectiveSnapshot();
   FString InstanceId;
   FString Reason;
-  if (!CommandUi.ConfirmScheme(Snap, Fighters, InstanceId, Reason)) {
+  if (!CommandUi.ConfirmScheme(Snap, MatchState.Fighters, InstanceId, Reason)) {
     // Stale/dead selection: report, clear the pick, KEEP the picker open so
     // the next pick is another explicit choice. A different card is NEVER
     // auto-sent (the review's wrong-card spend bug).
@@ -3125,7 +3014,7 @@ bool AS08FlowGameMode::ConfirmCombat() {
   FString Reason;
   if (CommandUi.Mode == ES09CommandMode::AttackDraft) {
     FS09AttackCommand Command;
-    if (!CommandUi.ConfirmAttack(Snap, BoardModel, Fighters, Command, Reason)) {
+    if (!CommandUi.ConfirmAttack(Snap, MatchState.BoardModel, MatchState.Fighters, Command, Reason)) {
       Toast = TEXT("attack rejected: ") + Reason;
       ToastUntil = Elapsed + 3.0f;
       RefreshHud();
@@ -3152,7 +3041,7 @@ bool AS08FlowGameMode::ConfirmCombat() {
   }
   if (CommandUi.Mode == ES09CommandMode::CombatDefense) {
     FS09DefenseCommand Command;
-    if (!CommandUi.ConfirmDefense(Snap, Fighters, Command, Reason)) {
+    if (!CommandUi.ConfirmDefense(Snap, MatchState.Fighters, Command, Reason)) {
       Toast = TEXT("defense rejected: ") + Reason;
       ToastUntil = Elapsed + 3.0f;
       RefreshHud();
@@ -3248,7 +3137,7 @@ void AS08FlowGameMode::HandleHudKeys() {
   // target, then the fighter; with nothing to clear the older chain keeps it.
   if (!bS09Probe && FS09MoveInput::RoutesPendingBoard(CommandUi) && PC->WasInputKeyJustPressed(EKeys::Escape) &&
       !bDiscardBrowserOpen && !bInspecting) {
-    const FS09InputResult Back = MoveInput.PendingStepBack(CommandUi, Fighters);
+    const FS09InputResult Back = BoardInput->MoveInput.PendingStepBack(CommandUi, MatchState.Fighters);
     if (Back.bHandled) {
       ApplyMoveInput(Back);
       return;
@@ -3305,7 +3194,7 @@ void AS08FlowGameMode::HandleHudKeys() {
       }
     } else if (Key.IsSet()) {
       const FS09InputResult Result =
-          MoveInput.OnKey(Key.GetValue(), CommandUi, EffectiveSnapshot(), BoardModel, Fighters, MoveInputView());
+          BoardInput->MoveInput.OnKey(Key.GetValue(), CommandUi, EffectiveSnapshot(), MatchState.BoardModel, MatchState.Fighters, MoveInputView());
       if (Result.bHandled) {
         ApplyMoveInput(Result);
         return;
@@ -3507,7 +3396,7 @@ void AS08FlowGameMode::DriveS09ResultFlow() {
   // EARLY exit - the 10:37 run idled ~300s at a terminal state; once the
   // result/lobby evidence is complete there is nothing left to wait for.
   // DE-019: the result screen comes after the hero's death (gone + 1000 ms) - nothing to capture or leave before.
-  if (!bS09LobbyReturnSent && Hud.bGameOver && !ResultGate.IsShown()) return;
+  if (!bS09LobbyReturnSent && Hud.bGameOver && !MatchPresentation->ResultGate.IsShown()) return;
   if (!bS09ShotResultScreen) {
     if (S09ShotDir.IsEmpty()) {
       // No evidence dir: skip straight to the lobby return.
@@ -3868,7 +3757,7 @@ void AS08FlowGameMode::RunS09Auto() {
       if (HasPlan(TEXT("feint"))) {
         for (const FS09CardView& Card : Own->Cards) {
           if (!Card.bHidden && Card.Name == TEXT("Feint") &&
-              CommandUi.ToggleDefenseCard(Card.InstanceId, Snap, Fighters, Reason)) {
+              CommandUi.ToggleDefenseCard(Card.InstanceId, Snap, MatchState.Fighters, Reason)) {
             bPicked = true;
             FS08Trace::Write(TEXT("S09AUTO defense card picked (Feint)"));
             break;
@@ -3878,7 +3767,7 @@ void AS08FlowGameMode::RunS09Auto() {
       for (const FS09CardView& Card : Own->Cards) {
         if (bPicked) break;
         if (!Card.bHidden &&
-            CommandUi.ToggleDefenseCard(Card.InstanceId, Snap, Fighters, Reason)) {
+            CommandUi.ToggleDefenseCard(Card.InstanceId, Snap, MatchState.Fighters, Reason)) {
           bPicked = true;
           FS08Trace::Write(TEXT("S09AUTO defense card picked"));
           break;
@@ -4017,17 +3906,17 @@ void AS08FlowGameMode::RunS09Auto() {
     const FS09PlayerPanel* Own = Hud.ViewerPanel();
     if (Type == TEXT("MOVE") || Type == TEXT("PLACE") || Type == TEXT("CHOOSE_SPACE")) {
       TArray<FString> LegalFighters;
-      CommandUi.PendingLegalFighters(Fighters, LegalFighters);
+      CommandUi.PendingLegalFighters(MatchState.Fighters, LegalFighters);
       if ((Type == TEXT("MOVE") || Type == TEXT("PLACE")) && LegalFighters.Num() > 0) {
         for (const FString& FighterId : LegalFighters) {
-          if (!CommandUi.SelectPendingFighter(FighterId, Snap, Fighters, Reason)) continue;
+          if (!CommandUi.SelectPendingFighter(FighterId, Snap, MatchState.Fighters, Reason)) continue;
           const TSet<uint64> CellSet =
-              CommandUi.ComputePendingCells(Snap, BoardModel, Fighters);
+              CommandUi.ComputePendingCells(Snap, MatchState.BoardModel, MatchState.Fighters);
           TArray<uint64> Cells = CellSet.Array();
           if (HasPlan(TEXT("storms"))) {
             // AU-S6: a real move (the forced move of an enemy figure is the BRD-PUSH proof) - cells away first
             const FS08BoardFighter* Me =
-                Fighters.FindByPredicate([&FighterId](const FS08BoardFighter& F) { return F.Id == FighterId; });
+                MatchState.Fighters.FindByPredicate([&FighterId](const FS08BoardFighter& F) { return F.Id == FighterId; });
             if (Me) {
               const uint64 Here = FS08BoardModel::CellKey(Me->X, Me->Y);
               Cells.StableSort([Here](const uint64& A, const uint64& B) { return A != Here && B == Here; });
@@ -4036,7 +3925,7 @@ void AS08FlowGameMode::RunS09Auto() {
           for (const uint64& Key : Cells) {
             const int32 X = static_cast<int32>(Key >> 32);
             const int32 Y = static_cast<int32>(Key & 0xFFFFFFFF);
-            if (CommandUi.SelectPendingCell(X, Y, Snap, BoardModel, Fighters, Reason)) {
+            if (CommandUi.SelectPendingCell(X, Y, Snap, MatchState.BoardModel, MatchState.Fighters, Reason)) {
               bPicked = true;
               break;
             }
@@ -4048,11 +3937,11 @@ void AS08FlowGameMode::RunS09Auto() {
       } else {
         // CHOOSE_SPACE (both stages): first legal cell.
         const TSet<uint64> Cells =
-            CommandUi.ComputePendingCells(Snap, BoardModel, Fighters);
+            CommandUi.ComputePendingCells(Snap, MatchState.BoardModel, MatchState.Fighters);
         for (const uint64& Key : Cells) {
           const int32 X = static_cast<int32>(Key >> 32);
           const int32 Y = static_cast<int32>(Key & 0xFFFFFFFF);
-          if (CommandUi.SelectPendingCell(X, Y, Snap, BoardModel, Fighters, Reason)) {
+          if (CommandUi.SelectPendingCell(X, Y, Snap, MatchState.BoardModel, MatchState.Fighters, Reason)) {
             bPicked = true;
             break;
           }
@@ -4060,9 +3949,9 @@ void AS08FlowGameMode::RunS09Auto() {
       }
     } else if (Type == TEXT("TARGET_FIGHTER")) {
       TArray<FString> LegalFighters;
-      CommandUi.PendingLegalFighters(Fighters, LegalFighters);
+      CommandUi.PendingLegalFighters(MatchState.Fighters, LegalFighters);
       for (const FString& FighterId : LegalFighters) {
-        if (CommandUi.SelectPendingFighter(FighterId, Snap, Fighters, Reason)) {
+        if (CommandUi.SelectPendingFighter(FighterId, Snap, MatchState.Fighters, Reason)) {
           bPicked = true;
           break;
         }
@@ -4216,13 +4105,13 @@ void AS08FlowGameMode::RunS09Auto() {
       // joiner's Merlin proof); without it the order is the old loop's.
       const bool bPreferRanged = HasPlan(TEXT("ranged"));
       TArray<FS09CommandUi::FAutoAttackPick> Picks =
-          FS09CommandUi::AutoAttackPicks(BoardModel, Fighters, CommandUi.ViewerId, bPreferRanged);
+          FS09CommandUi::AutoAttackPicks(MatchState.BoardModel, MatchState.Fighters, CommandUi.ViewerId, bPreferRanged);
       const bool bAbilityBoostPlan = HasPlan(TEXT("abilityboost"));
       if (bAbilityBoostPlan) {
         // AU-S6: the attackers whose hero ability boosts the attack go first (the order is otherwise kept)
         auto Boosts = [this](const FS09CommandUi::FAutoAttackPick& P) {
           const FS08BoardFighter* F =
-              Fighters.FindByPredicate([&P](const FS08BoardFighter& E) { return E.Id == P.AttackerId; });
+              MatchState.Fighters.FindByPredicate([&P](const FS08BoardFighter& E) { return E.Id == P.AttackerId; });
           return F && FS09CommandUi::AllowsAbilityBoost(*F);
         };
         Picks.StableSort([&Boosts](const FS09CommandUi::FAutoAttackPick& A, const FS09CommandUi::FAutoAttackPick& B) {
@@ -4244,20 +4133,20 @@ void AS08FlowGameMode::RunS09Auto() {
         });
       }
       for (const FS09CommandUi::FAutoAttackPick& Pick : Picks) {
-        const FS08BoardFighter* Candidate = Fighters.FindByPredicate(
+        const FS08BoardFighter* Candidate = MatchState.Fighters.FindByPredicate(
             [&Pick](const FS08BoardFighter& F) { return F.Id == Pick.AttackerId; });
-        const FS08BoardFighter* Target = Fighters.FindByPredicate(
+        const FS08BoardFighter* Target = MatchState.Fighters.FindByPredicate(
             [&Pick](const FS08BoardFighter& F) { return F.Id == Pick.TargetId; });
         if (!Candidate || !Target) continue;
         FString Why;
-        if (!CommandUi.SelectAttacker(Candidate->Id, BoardModel, Fighters, Why)) continue;
-        if (!CommandUi.SelectTarget(Target->Id, BoardModel, Fighters, Why)) continue;
+        if (!CommandUi.SelectAttacker(Candidate->Id, MatchState.BoardModel, MatchState.Fighters, Why)) continue;
+        if (!CommandUi.SelectTarget(Target->Id, MatchState.BoardModel, MatchState.Fighters, Why)) continue;
         bChosenZoneTarget = Pick.bZoneOnly;
         if (Pick.bZoneOnly) {
           FS08Trace::Write(FString::Printf(
               TEXT("S09AUTO ranged target attacker=%s at=%s target=%s at=%s via=shared-zone (not linked)%s"),
-              *Candidate->Id, *BoardModel.CellLabel(Candidate->X, Candidate->Y), *Target->Id,
-              *BoardModel.CellLabel(Target->X, Target->Y),
+              *Candidate->Id, *MatchState.BoardModel.CellLabel(Candidate->X, Candidate->Y), *Target->Id,
+              *MatchState.BoardModel.CellLabel(Target->X, Target->Y),
               bPreferRanged ? TEXT(" prefer=ranged") : TEXT("")));
         }
         if (!Own) break;
@@ -4275,7 +4164,7 @@ void AS08FlowGameMode::RunS09Auto() {
           // code toggled the previous card off AFTERWARDS - but that call
           // re-SELECTED it (AttackCardId was no longer equal to it), so the
           // boost-capable card was silently dropped for the earlier pick.
-          if (!CommandUi.ToggleAttackCard(Card.InstanceId, Snap, Fighters, Reason)) continue;
+          if (!CommandUi.ToggleAttackCard(Card.InstanceId, Snap, MatchState.Fighters, Reason)) continue;
           Chosen = &Card;
           if (bMayBoost) break;
         }
@@ -4299,7 +4188,7 @@ void AS08FlowGameMode::RunS09Auto() {
             TEXT("S09AUTO attack deferred - no may-boost card in hand (turn#%d elapsed=%.0fs)"),
             OwnTurnIndex, Elapsed));
         if (Chosen) {
-          CommandUi.ToggleAttackCard(Chosen->InstanceId, Snap, Fighters, Reason);
+          CommandUi.ToggleAttackCard(Chosen->InstanceId, Snap, MatchState.Fighters, Reason);
         }
         CommandUi.Mode = ES09CommandMode::None;
         CommandUi.AttackAttackerId.Reset();
@@ -4313,7 +4202,7 @@ void AS08FlowGameMode::RunS09Auto() {
             *CommandUi.AttackAttackerId));
         if (bSidekickProofPick) bS09SidekickAttacked = true;  // ВР-VC-28
         // AU-S6 'abilityboost': answer the ability prompt with the first boost card (the manual path asks the player)
-        if (bAbilityBoostPlan && CommandUi.AttackAbilityAvailable(Snap, Fighters)) {
+        if (bAbilityBoostPlan && CommandUi.AttackAbilityAvailable(Snap, MatchState.Fighters)) {
           CommandUi.OpenAttackAbilityPrompt();
           const TArray<FS09CardView> BoostCards = CommandUi.AttackAbilityBoostCards(Snap);
           FString BoostWhy;
@@ -4362,7 +4251,7 @@ void AS08FlowGameMode::RunS09Auto() {
       const FS09CardView* Fallback = nullptr;
       for (const FS09CardView& Card : Own->Cards) {
         if (Card.bHidden || Card.CardType != TEXT("SCHEME")) continue;
-        if (!FS09CommandUi::SchemePlayableByLivingFighters(Card, Fighters,
+        if (!FS09CommandUi::SchemePlayableByLivingFighters(Card, MatchState.Fighters,
                                                            CommandUi.ViewerId)) {
           continue;
         }
@@ -4452,7 +4341,7 @@ void AS08FlowGameMode::RunS09Auto() {
             Own ? 1 : 0, Own ? Own->Cards.Num() : -1));
       } else if (NewCard && CommandUi.BoostCardId != NewCard->InstanceId) {
         FString Reason;
-        if (CommandUi.ToggleBoostCard(NewCard->InstanceId, Snap, BoardModel, Fighters, Reason)) {
+        if (CommandUi.ToggleBoostCard(NewCard->InstanceId, Snap, MatchState.BoardModel, MatchState.Fighters, Reason)) {
           FS08Trace::Write(FString::Printf(TEXT("S09AUTO boost(new card) set (B%d)"),
                                            NewCard->BoostValue));
         } else {
@@ -4481,7 +4370,7 @@ void AS08FlowGameMode::RunS09Auto() {
     if (!bZeroMove) {
       const FS08BoardFighter* Hero = nullptr;
       const FS08BoardFighter* Sidekick = nullptr;
-      for (const FS08BoardFighter& Entry : Fighters) {
+      for (const FS08BoardFighter& Entry : MatchState.Fighters) {
         if (Entry.OwnerId != CommandUi.ViewerId || !Entry.IsAlive()) continue;
         if (Entry.bIsHero && !Hero) Hero = &Entry;
         if (!Entry.bIsHero && !Sidekick) Sidekick = &Entry;
@@ -4498,14 +4387,14 @@ void AS08FlowGameMode::RunS09Auto() {
         // own sidekicks and an obstacle still gets out (T.Rex art fixture,
         // T3.2 attempt). The former one-cell greedy step only tried the four
         // neighbours and parked the hero there for the whole game.
-        CommandUi.SelectFighter(Hero->Id, Snap, BoardModel, Fighters);
+        CommandUi.SelectFighter(Hero->Id, Snap, MatchState.BoardModel, MatchState.Fighters);
         FIntPoint Dest(-1, -1);
         int32 FromDist = 0, ToDist = 0, Steps = 0;
         FString Reason;
         const bool bPicked = FS08BoardModel::PickApproachDestination(
-            BoardModel, Fighters, Hero->Id, FS08BoardModel::FighterMovement(*Hero), Dest, FromDist, ToDist, Steps);
+            MatchState.BoardModel, MatchState.Fighters, Hero->Id, FS08BoardModel::FighterMovement(*Hero), Dest, FromDist, ToDist, Steps);
         if (bPicked &&
-            CommandUi.SetDestination(Hero->Id, Dest.X, Dest.Y, Snap, BoardModel, Fighters,
+            CommandUi.SetDestination(Hero->Id, Dest.X, Dest.Y, Snap, MatchState.BoardModel, MatchState.Fighters,
                                      Reason)) {
           FS08Trace::Write(FString::Printf(
               TEXT("S09AUTO approach fighter=%s from=(%d,%d) to=(%d,%d) steps=%d allowance=%d enemyDist=%d->%d"),
@@ -4519,7 +4408,7 @@ void AS08FlowGameMode::RunS09Auto() {
           FS08Trace::Write(TEXT("S09AUTO approach: no improving legal step"));
         }
       } else {
-        StepOneCell(CommandUi, Snap, BoardModel, Fighters, Hero->Id);
+        StepOneCell(CommandUi, Snap, MatchState.BoardModel, MatchState.Fighters, Hero->Id);
       }
       // ENV-MAPS P5a opt-in 'ranged' token: every own living RANGED sidekick
       // (Merlin) also moves - by the same graph rules (legal reach, links) -
@@ -4532,36 +4421,36 @@ void AS08FlowGameMode::RunS09Auto() {
         for (const FS09DraftMove& Move : CommandUi.Moves) {
           Reserved.Add(FS08BoardModel::CellKey(Move.DestX, Move.DestY));
         }
-        for (const FS08BoardFighter& Entry : Fighters) {
+        for (const FS08BoardFighter& Entry : MatchState.Fighters) {
           if (Entry.OwnerId != CommandUi.ViewerId || !Entry.IsAlive() || Entry.bIsHero) continue;
           if (!FS09CommandUi::IsRangedAttacker(Entry)) continue;
           FIntPoint Dest(-1, -1);
           int32 Steps = 0;
           FString ZoneTarget;
-          if (!FS09CommandUi::PickRangedPosition(BoardModel, Fighters, Entry.Id, FS08BoardModel::FighterMovement(Entry),
+          if (!FS09CommandUi::PickRangedPosition(MatchState.BoardModel, MatchState.Fighters, Entry.Id, FS08BoardModel::FighterMovement(Entry),
                                                  Reserved, Dest,
                                                  Steps, ZoneTarget)) {
             continue;
           }
           FString Reason;
-          CommandUi.SelectFighter(Entry.Id, Snap, BoardModel, Fighters);
-          if (CommandUi.SetDestination(Entry.Id, Dest.X, Dest.Y, Snap, BoardModel, Fighters, Reason)) {
+          CommandUi.SelectFighter(Entry.Id, Snap, MatchState.BoardModel, MatchState.Fighters);
+          if (CommandUi.SetDestination(Entry.Id, Dest.X, Dest.Y, Snap, MatchState.BoardModel, MatchState.Fighters, Reason)) {
             Reserved.Add(FS08BoardModel::CellKey(Dest.X, Dest.Y));
             if (RangedMovedId.IsEmpty()) RangedMovedId = Entry.Id;
             FS08Trace::Write(FString::Printf(
                 TEXT("S09AUTO ranged position fighter=%s from=%s to=%s steps=%d zoneTarget=%s"), *Entry.Id,
-                *BoardModel.CellLabel(Entry.X, Entry.Y), *BoardModel.CellLabel(Dest.X, Dest.Y), Steps,
+                *MatchState.BoardModel.CellLabel(Entry.X, Entry.Y), *MatchState.BoardModel.CellLabel(Dest.X, Dest.Y), Steps,
                 *ZoneTarget));
           } else {
             FS08Trace::Write(FString::Printf(TEXT("S09AUTO ranged position: destination %s refused by the draft (%s)"),
-                                             *BoardModel.CellLabel(Dest.X, Dest.Y), *Reason));
+                                             *MatchState.BoardModel.CellLabel(Dest.X, Dest.Y), *Reason));
           }
         }
       }
       const bool bMultiFighter = !bAutoS09Boost && OwnTurnIndex == 2 && ActionsDone == 1 && Sidekick &&
                                  Sidekick->Id != RangedMovedId && !HasPlan(TEXT("sidekickfirst"));
       if (bMultiFighter) {
-        StepOneCell(CommandUi, Snap, BoardModel, Fighters, Sidekick->Id);
+        StepOneCell(CommandUi, Snap, MatchState.BoardModel, MatchState.Fighters, Sidekick->Id);
         FS08Trace::Write(FString::Printf(TEXT("S09AUTO multi-fighter moves=%d"),
                                          CommandUi.Moves.Num()));
       }
@@ -4833,8 +4722,8 @@ void AS08FlowGameMode::RunS09HudProbe() {
       FGenericPlatformMisc::RequestExit(false);
       return;
     }
-    if (!FS08BoardModel::DecodeFighters(S09ProbeSnapshot.Fighters, Fighters) ||
-        !BoardModel.Decode(S09ProbeSnapshot.BoardState)) {
+    if (!FS08BoardModel::DecodeFighters(S09ProbeSnapshot.Fighters, MatchState.Fighters) ||
+        !MatchState.BoardModel.Decode(S09ProbeSnapshot.BoardState)) {
       FS08Trace::Write(TEXT("S09PROBE fighters/board decode FAILED - exiting"));
       FS08Trace::Close();
       FGenericPlatformMisc::RequestExit(false);
@@ -4875,7 +4764,7 @@ void AS08FlowGameMode::RunS09HudProbe() {
     S09ProbeDrawCard(S09ProbeSnapshot, TEXT("drawn-new::9"));
     S09ProbeSetPendingManeuver(S09ProbeSnapshot, TEXT("maneuver:1:5"));
     CommandUi.ViewerId = S09ProbeHostId;
-    CommandUi.OnSnapshot(S09ProbeSnapshot, BoardModel, Fighters);
+    CommandUi.OnSnapshot(S09ProbeSnapshot, MatchState.BoardModel, MatchState.Fighters);
     Hud.Build(S09ProbeSnapshot, S09ProbeHostId, S09ProbePreviousIds,
               S09ProbeSnapshot.SequenceNumber, S09ProbeSnapshot.SequenceNumber);
     FString Reason;
@@ -4906,7 +4795,7 @@ void AS08FlowGameMode::RunS09HudProbe() {
     // Discard overlay: pendingHandDiscard count=2 replaces the maneuver.
     CommandUi.BoostCardId.Reset();
     S09ProbeSetPendingDiscard(S09ProbeSnapshot, 2);
-    CommandUi.OnSnapshot(S09ProbeSnapshot, BoardModel, Fighters);
+    CommandUi.OnSnapshot(S09ProbeSnapshot, MatchState.BoardModel, MatchState.Fighters);
     Hud.Build(S09ProbeSnapshot, S09ProbeHostId, S09ProbePreviousIds,
               S09ProbeSnapshot.SequenceNumber, S09ProbeSnapshot.SequenceNumber);
     RefreshHud();
@@ -4985,7 +4874,7 @@ void AS08FlowGameMode::RunS09HudProbe() {
     CommandUi.DiscardSelection.Reset();
     S09ProbeClearPending(S09ProbeSnapshot);
     S09ProbeSetSchemeHand(S09ProbeSnapshot);
-    CommandUi.OnSnapshot(S09ProbeSnapshot, BoardModel, Fighters);
+    CommandUi.OnSnapshot(S09ProbeSnapshot, MatchState.BoardModel, MatchState.Fighters);
     Hud.Build(S09ProbeSnapshot, S09ProbeHostId, S09ProbePreviousIds,
               S09ProbeSnapshot.SequenceNumber, S09ProbeSnapshot.SequenceNumber);
     SyncBoardFromApplied();
@@ -5007,7 +4896,7 @@ void AS08FlowGameMode::RunS09HudProbe() {
     if (Elapsed < S09ProbeNextAt) return;
     const bool bOpen = CommandUi.Mode == ES09CommandMode::SchemeChoice;
     const int32 Playable = bOpen
-        ? CommandUi.CountPlayableSchemes(S09ProbeSnapshot, Fighters) : -1;
+        ? CommandUi.CountPlayableSchemes(S09ProbeSnapshot, MatchState.Fighters) : -1;
     FS08Trace::Write(FString::Printf(
         TEXT("S09PROBE scheme picker via slate G: open=%d playable=%d -> %s"),
         bOpen ? 1 : 0, Playable, bOpen && Playable == 2 ? TEXT("PASS") : TEXT("FAIL")));
@@ -5139,7 +5028,7 @@ void AS08FlowGameMode::RunAutoManeuver() {
   // M1: with -S08ManeuverPlan the hero step is optional - a hero boxed in by
   // its own sidekicks (the Cobble 5x6 opening) begins without a pre-draft and
   // the plan fills the draft (sidekicks first). Without the flag: unchanged.
-  const bool bHeroStep = FS09MoveInput::AutoManeuverTarget(CommandUi, BoardModel, Fighters, HeroId, Target);
+  const bool bHeroStep = FS09MoveInput::AutoManeuverTarget(CommandUi, MatchState.BoardModel, MatchState.Fighters, HeroId, Target);
   if (!FS09MoveInput::AutoManeuverBegins(bHeroStep, AutoManeuverPlan)) return;
   const FS08Snapshot& Snap = Flow->GetAppliedSnapshot();
   bool bPreDraft = true;
@@ -5147,8 +5036,8 @@ void AS08FlowGameMode::RunAutoManeuver() {
     const ES09InputSource PreviousSource = CommandUi.DraftSource;
     CommandUi.DraftSource = ES09InputSource::Auto;
     bool bUnchanged = false;
-    bPreDraft = CommandUi.InspectFighter(HeroId, Snap, BoardModel, Fighters) &&
-                CommandUi.SetPreDraft(HeroId, Target.X, Target.Y, Snap, BoardModel, Fighters, bUnchanged);
+    bPreDraft = CommandUi.InspectFighter(HeroId, Snap, MatchState.BoardModel, MatchState.Fighters) &&
+                CommandUi.SetPreDraft(HeroId, Target.X, Target.Y, Snap, MatchState.BoardModel, MatchState.Fighters, bUnchanged);
     CommandUi.DraftSource = PreviousSource;
   } else if (!bAutoManeuverNoStepTraced) {
     bAutoManeuverNoStepTraced = true;
@@ -5165,7 +5054,7 @@ void AS08FlowGameMode::RunAutoManeuver() {
   NoteActionChosen(TEXT("maneuver"));  // DE-023 (01 F-12)
   BoardActor->SetSelectedFighter(CommandUi.SelectedFighterId, CommandUi.ReachableCells);
   Toast = bHeroStep ? FString::Printf(TEXT("AUTO maneuver: %s -> %s (through the draft)"), *HeroId,
-                                      *BoardModel.CellLabel(Target.X, Target.Y))
+                                      *MatchState.BoardModel.CellLabel(Target.X, Target.Y))
                     : FString::Printf(TEXT("AUTO maneuver: plan %s (through the draft)"), *AutoManeuverPlan.ToLower());
   ToastUntil = Elapsed + 5.0f;
   bAutoManeuverDone = true; // one shot only; WS/HTTP dedupe proven by traces
@@ -5242,8 +5131,8 @@ void AS08FlowGameMode::CaptureEvidenceShot(const FString& BasePath) {
     // GD-030 diagnosis: every fighter's projected screen position at shot
     // time - answers "in frame or not" without eyeballing the PNG.
     if (BoardActor) {
-      for (const FS08BoardFighter& F : Fighters) {
-        const FVector World = BoardModel.CellToWorld(F.X, F.Y);
+      for (const FS08BoardFighter& F : MatchState.Fighters) {
+        const FVector World = MatchState.BoardModel.CellToWorld(F.X, F.Y);
         FVector2D Screen(0, 0);
         const bool bProjected = PC->ProjectWorldLocationToScreen(World, Screen, false);
         FS08Trace::Write(FString::Printf(
@@ -5256,16 +5145,16 @@ void AS08FlowGameMode::CaptureEvidenceShot(const FString& BasePath) {
     // visible skeletal art figure, so K2 crops are reproducible from the
     // trace (crop centre = Head, head height = |proj(Head+6uu) - proj(Head-6uu)|).
     if (BoardActor && BoardActor->IsArtActive()) {
-      const float DistErrPct = CameraZoom.Target > 0.0f
-          ? 100.0f * FMath::Abs(CameraZoom.Current - CameraZoom.Target) / CameraZoom.Target
+      const float DistErrPct = BoardInput->CameraZoom.Target > 0.0f
+          ? 100.0f * FMath::Abs(BoardInput->CameraZoom.Current - BoardInput->CameraZoom.Target) / BoardInput->CameraZoom.Target
           : -1.0f;
-      const float FocusErr = FVector::Dist(CameraZoom.CurrentFocus, CameraZoom.TargetFocus);
+      const float FocusErr = FVector::Dist(BoardInput->CameraZoom.CurrentFocus, BoardInput->CameraZoom.TargetFocus);
       FS08Trace::Write(FString::Printf(
           TEXT("SHOT camera dist=%.1f target=%.1f overview=%.1f errPct=%.3f focusErr=%.2f settled=%d zoom=%.2f"),
-          CameraZoom.Current, CameraZoom.Target, CameraZoom.Overview, DistErrPct,
+          BoardInput->CameraZoom.Current, BoardInput->CameraZoom.Target, BoardInput->CameraZoom.Overview, DistErrPct,
           FocusErr, (DistErrPct >= 0.0f && DistErrPct < 1.0f && FocusErr < 1.0f) ? 1 : 0,
-          CameraZoom.ZoomOf(CameraZoom.Current)));
-      for (const FS08BoardFighter& F : Fighters) {
+          BoardInput->CameraZoom.ZoomOf(BoardInput->CameraZoom.Current)));
+      for (const FS08BoardFighter& F : MatchState.Fighters) {
         const AS08FighterActor* Actor = BoardActor->FindFighterActor(F.Id);
         const USkeletalMeshComponent* Skel =
             Actor ? Actor->FindComponentByClass<USkeletalMeshComponent>() : nullptr;
@@ -5481,8 +5370,8 @@ void AS08FlowGameMode::Tick(float DeltaSeconds) {
       // so the demo gate (seq + 2) closes - the summary line says ok=0.
       if (!AutoManeuverPlan.IsEmpty()) {
         FString Summary;
-        FS09MoveInput::RunAutoManeuverPlan(AutoManeuverPlan, CommandUi, Flow->GetAppliedSnapshot(), BoardModel,
-                                           Fighters, Summary);
+        FS09MoveInput::RunAutoManeuverPlan(AutoManeuverPlan, CommandUi, Flow->GetAppliedSnapshot(), MatchState.BoardModel,
+                                           MatchState.Fighters, Summary);
         FS08Trace::Write(Summary);
         if (BoardActor) BoardActor->SetSelectedFighter(CommandUi.SelectedFighterId, CommandUi.ReachableCells);
       }
@@ -5570,7 +5459,7 @@ void AS08FlowGameMode::Tick(float DeltaSeconds) {
       ArtPreviewShotAfter >= 2.0f && Elapsed >= ArtPreviewShotAfter - 2.0f &&
       BoardActor && BoardActor->IsArtActive() && Flow.IsValid() &&
       Flow->GetStage() == ES08Stage::Started) {
-    for (const FS08BoardFighter& Entry : Fighters) {
+    for (const FS08BoardFighter& Entry : MatchState.Fighters) {
       if (Entry.OwnerId == Flow->GetUserId() && Entry.bIsHero && Entry.IsAlive()) {
         SelectFighter(Entry.Id);
         bArtPreviewDidSelectOwnHero = true;
@@ -5581,21 +5470,21 @@ void AS08FlowGameMode::Tick(float DeltaSeconds) {
         // The flag selection is input emulation, not a user click (E4).
         FS08Trace::Write(FString::Printf(TEXT("INPUT select src=flag fighter=%s flag=ArtPreviewSelectOwnHero"),
                                          *Entry.Id));
-        if (ArtPreviewFocusZoom > 0.0f && CameraZoom.IsReady()) {
-          const FS08ZoomStep Step = CameraZoom.FocusZoom(ArtPreviewFocusZoom);
+        if (ArtPreviewFocusZoom > 0.0f && BoardInput->CameraZoom.IsReady()) {
+          const FS08ZoomStep Step = BoardInput->CameraZoom.FocusZoom(ArtPreviewFocusZoom);
           FS08Trace::Write(FString::Printf(
               TEXT("ARTPREVIEW camera focus requested zoom=%.2f overview=%.0f target=%.0f"),
-              ArtPreviewFocusZoom, CameraZoom.Overview, CameraZoom.Target));
+              ArtPreviewFocusZoom, BoardInput->CameraZoom.Overview, BoardInput->CameraZoom.Target));
           FS08Trace::Write(FString::Printf(TEXT("INPUT zoom src=flag zoom=%.2f flag=ArtPreviewFocusZoom"),
                                            ArtPreviewFocusZoom));
           FS08Trace::Write(FString::Printf(
               TEXT("CAMERA focus src=flag from=%.1f to=%.1f requested=%.1f zoom=%.2f clamp=%d limit=%s animMs=%.0f"),
-              Step.From, Step.To, Step.Requested, CameraZoom.ZoomOf(Step.To), Step.bClamped ? 1 : 0,
+              Step.From, Step.To, Step.Requested, BoardInput->CameraZoom.ZoomOf(Step.To), Step.bClamped ? 1 : 0,
               S08ZoomLimitName(Step.Limit), Step.Seconds * 1000.0f));
           if (Step.bClamped) {
             FS08Trace::Write(FString::Printf(
                 TEXT("CAMERA clamp limit=%s src=flag dist=%.1f requested=%.1f zoom=%.2f"),
-                S08ZoomLimitName(Step.Limit), Step.To, Step.Requested, CameraZoom.ZoomOf(Step.To)));
+                S08ZoomLimitName(Step.Limit), Step.To, Step.Requested, BoardInput->CameraZoom.ZoomOf(Step.To)));
           }
         }
         break;
@@ -5611,16 +5500,16 @@ void AS08FlowGameMode::Tick(float DeltaSeconds) {
   // ART-004 T1.1 K2 gate: log once when the requested focus zoom has arrived
   // (|distance - target| < 1 % of the target and the focus point within 1 uu).
   if (bArtPreviewDidSelectOwnHero && ArtPreviewFocusZoom > 0.0f &&
-      !GS08ArtProbe.bCameraSettledLogged && CameraZoom.Target > 0.0f) {
-    const float DistErrPct = 100.0f * FMath::Abs(CameraZoom.Current - CameraZoom.Target) /
-                             CameraZoom.Target;
-    const float FocusErr = FVector::Dist(CameraZoom.CurrentFocus, CameraZoom.TargetFocus);
+      !GS08ArtProbe.bCameraSettledLogged && BoardInput->CameraZoom.Target > 0.0f) {
+    const float DistErrPct = 100.0f * FMath::Abs(BoardInput->CameraZoom.Current - BoardInput->CameraZoom.Target) /
+                             BoardInput->CameraZoom.Target;
+    const float FocusErr = FVector::Dist(BoardInput->CameraZoom.CurrentFocus, BoardInput->CameraZoom.TargetFocus);
     if (DistErrPct < 1.0f && FocusErr < 1.0f) {
       GS08ArtProbe.bCameraSettledLogged = true;
       FS08Trace::Write(FString::Printf(
           TEXT("CAMERA settled elapsed=%.2f dist=%.1f target=%.1f errPct=%.3f focusErr=%.2f focus=(%.0f,%.0f,%.0f)"),
-          Elapsed, CameraZoom.Current, CameraZoom.Target, DistErrPct, FocusErr,
-          CameraZoom.CurrentFocus.X, CameraZoom.CurrentFocus.Y, CameraZoom.CurrentFocus.Z));
+          Elapsed, BoardInput->CameraZoom.Current, BoardInput->CameraZoom.Target, DistErrPct, FocusErr,
+          BoardInput->CameraZoom.CurrentFocus.X, BoardInput->CameraZoom.CurrentFocus.Y, BoardInput->CameraZoom.CurrentFocus.Z));
     }
   }
   // Cobble's opening six figures can occupy every orthogonal square around
@@ -5713,7 +5602,22 @@ void AS08FlowGameMode::EndPlay(const EEndPlayReason::Type Reason) {
   S08FxResetBenches();
   S08CombatFxResetBench();
   FS08Trace::Close();
-  if (Flow.IsValid()) Flow.Reset();
+  if (Flow.IsValid()) {
+    Flow->OnStage.Remove(FlowOnStageHandle);
+    Flow->OnRoom.Remove(FlowOnRoomHandle);
+    Flow->OnFlowError.Remove(FlowOnErrorHandle);
+    Flow->OnLeaveFailed.Remove(FlowOnLeaveFailedHandle);
+    Flow->OnCommandRejected.Remove(FlowOnCommandRejectedHandle);
+    Flow->OnRejection.Remove(FlowOnRejectionHandle);
+    Flow->OnTrace.Remove(FlowOnTraceHandle);
+    Flow->OnApplied.Remove(FlowOnAppliedHandle);
+    Flow->OnCues.Remove(FlowOnCuesHandle);
+    Flow.Reset();
+  }
+  if (MatchSession.IsValid()) {
+    MatchSession->ResetSession();
+    MatchSession.Reset();
+  }
   Super::EndPlay(Reason);
 }
 
@@ -5950,8 +5854,8 @@ void AS08FlowGameMode::OnStageChanged(ES08Stage OldStage, ES08Stage NewStage) {
   // BoardCamera stays: the view target keeps pointing at it (destroying a
   // live view target would blank the frame); the empty arena behind the
   // lobby panel is the intended neutral backdrop.
-  Fighters.Reset();
-  BoardModel = FS08BoardModel();
+  MatchState.Fighters.Reset();
+  MatchState.BoardModel = FS08BoardModel();
   SelectedFighterId.Reset();
   ReachableCells.Reset();
   // The gameplay HUD must go with it - on EVERY exit path (manual leaveGame
@@ -5975,29 +5879,12 @@ void AS08FlowGameMode::BindManeuverDraftCache() {
 }
 
 void AS08FlowGameMode::ResetMatchPresentation() {
-  // AUD-P0-19 / AUD-P1-21 / AUD-ARC-04: atomic reset of all match-scoped presentation, staging, FX, and cue steps.
-  LastCombatResult = FS09CombatResult();
-  PrevApplied = FS08Snapshot();
-  bHasPrevApplied = false;
-  CombatStartTargetId.Reset();
-  CombatStartFighterHealth.Reset();
-  CombatStage = FS09CombatStage();
-  AbilityStage = FS09AbilityStage();
-  CueDispatcher = FS08CueDispatcher();
-  DeathStage = FS09DeathStage();
-  DeferredDamage.Reset();
-  FieldFx.Reset();
-  OldPathFade.Reset();
-  CombatFx.Reset();
-  AbilityFx.Reset();
-  {
-    const FS09CatchupConfig KeptCatchupCfg = PresentationCatchup.GetConfig();
-    PresentationCatchup = FS09PresentationCatchup();
-    PresentationCatchup.Configure(KeptCatchupCfg);
-  }
-  {
+  // AUD-P0-19 / AUD-P1-21 / AUD-ARC-04 / ROAD-01: atomic reset delegated to US08MatchPresentationComponent.
+  if (MatchPresentation) MatchPresentation->ResetMatchPresentation();
+  MatchState.ResetProjections();
+  if (AudioDirector) {
     TArray<FString> DropLines;
-    CueSound.DropSteps(NowMs(), TEXT("leave"), DropLines);
+    AudioDirector->DropStepSounds(NowMs(), TEXT("leave"), DropLines);
   }
 }
 
@@ -6007,27 +5894,14 @@ void AS08FlowGameMode::ClearGameplayHud() {
   BindManeuverDraftCache();
   if (Flow.IsValid()) CommandUi.ViewerId = Flow->GetUserId();
   ResetMatchPresentation();
+  if (BoardInput) BoardInput->ResetForMatchExit();
   SkippedEffects.Reset();
   LastEffects.Reset();
   PendingPresenter.Reset();
   PendingStepTraceKey.Reset();
   PendingNoTargetsTraceKey.Reset();
-  ResultGate.Reset();
   ResultView.Reset();  // DE-029
   ResultSummaryTraced.Reset();
-  // DE-026: the slot, the held scheme effect and the hand lowering belong to one game
-  PlayedCards.Reset();
-  CardSlot.Reset();
-  HandLower.Reset();
-  SlotHeldFighters.Reset();
-  SlotHeldCues.Reset();
-  SlotCarryCues.Reset();
-  SlotCarrySeq = -1;
-  CardSlotBuiltRevision = MAX_uint32;
-  bCardSlotHidesChoice = false;
-  bHandPreviewHidden = false;
-  bCardSlotQueueOpen = false;
-  HandOffsetApplied = 0.0f;
   // DE-029: the result screen collapsed the three gameplay panels
   for (const TWeakPtr<SWidget>& Panel : {ArtHud.CommandPanel, ArtHud.SidePanel, ArtHud.HandPanel}) {
     if (const TSharedPtr<SWidget> Widget = Panel.Pin()) Widget->SetVisibility(EVisibility::Visible);
@@ -6059,11 +5933,6 @@ void AS08FlowGameMode::ClearGameplayHud() {
   bYoursCallout = false;
   YoursCalloutText.Reset();
   TurnStatusTraceKey.Reset();
-  BoardAliveById.Reset();
-  FallSeq = -1;
-  ShownFighters.Reset();
-  bCombatDamageShownEarly = false;
-  bCombatOutcomeShown = false;
   bS09ShotDamage = false;
   DamageShotAtElapsed = -1.0f;
   PreviousOwnHandIds.Reset();
@@ -6407,7 +6276,7 @@ void AS08FlowGameMode::RefreshHud() {
   // same-seq merge rebuilds the identical panel and cannot double-present. ----
   // DE-019 (01 F-09): GAME_OVER is applied, but the panel waits until the hero's death played out (+1000 ms): the
   // board (and the edge cards of the killing blow) stay the whole picture; no gameplay panel or hand comes back.
-  if (Hud.bGameOver && !ResultGate.IsShown()) return;
+  if (Hud.bGameOver && !MatchPresentation->ResultGate.IsShown()) return;
   // DE-029 (02 §2.9, SD-45): the full-screen modal over the frozen scene (S08FlowGameModeResult.cpp); the command
   // panel stays empty and collapsed, "посмотреть доску" crossfades the modal away.
   if (Hud.bGameOver) {
@@ -6661,7 +6530,7 @@ void AS08FlowGameMode::RefreshHud() {
 
   // DE-026 (SD-26): while the hand is lowered for a board pick the hand-card preview is not drawn (it never covers
   // the field); the inspection itself stays and comes back with the hand
-  if (bInspecting && !(bHandPreviewHidden && InspectedSource == 0) && !UmInspectOnUmg()) {  // VS-4 H13: UMG INSPECT
+  if (bInspecting && !(MatchPresentation->bHandPreviewHidden && InspectedSource == 0) && !UmInspectOnUmg()) {  // VS-4 H13: UMG INSPECT
     static const TCHAR* SourceLabels[4] = {TEXT("hand"), TEXT("your discard"),
                                            TEXT("opponent discard"), TEXT("deck")};  // VS-3 HB-28: 3 = a deck row
     const int32 Source = FMath::Clamp(InspectedSource, 0, 3);
@@ -6729,13 +6598,13 @@ void AS08FlowGameMode::RefreshHud() {
   // ---- GD-034: combat result summary (privacy-safe: own values + damage) ----
   // Only while NO command panel is open: the 20s result window outlives combat,
   // and a later draft (e.g. the next turn's attack draft) owns the marker frame.
-  if (LastCombatResult.bValid && LastCombatResult.ShownAt >= 0.0f &&
-      Elapsed - LastCombatResult.ShownAt < 20.0f &&
+  if (MatchPresentation->LastCombatResult.bValid && MatchPresentation->LastCombatResult.ShownAt >= 0.0f &&
+      Elapsed - MatchPresentation->LastCombatResult.ShownAt < 20.0f &&
       CommandUi.Mode == ES09CommandMode::None &&
       (S08ArtLook::S08Markers() || !UmCombatCenterOnUmg())) {  // VS-3 HB-33: the UMG centre says it (VS-2 open item 9)
     AddMarker(GS09ResultMarker);
     AddHeader(TEXT("COMBAT RESULT"), FLinearColor(0.25f, 1.0f, 0.5f, 1.0f));
-    AddBigLine(LastCombatResult.OutcomeLine, FLinearColor(1.0f, 1.0f, 1.0f, 1.0f));
+    AddBigLine(MatchPresentation->LastCombatResult.OutcomeLine, FLinearColor(1.0f, 1.0f, 1.0f, 1.0f));
   }
 
   if (bDraft) {
@@ -6833,7 +6702,7 @@ void AS08FlowGameMode::RefreshHud() {
     // the pending widget. 1-9 picks the BOOST card, Enter attacks with it, N attacks without, Esc closes the draft.
     FString AttackerName = TEXT("-");
     FString TargetName = TEXT("-");
-    for (const FS08BoardFighter& Entry : Fighters) {
+    for (const FS08BoardFighter& Entry : MatchState.Fighters) {
       if (Entry.Id == CommandUi.AttackAttackerId) AttackerName = Entry.Label;
       if (Entry.Id == CommandUi.AttackTargetId) TargetName = Entry.Label;
     }
@@ -6882,7 +6751,7 @@ void AS08FlowGameMode::RefreshHud() {
                        .Font(FCoreStyle::GetDefaultFontStyle("Regular", 14)))]];
   } else if (CommandUi.Mode == ES09CommandMode::AttackDraft) {
     auto FighterLabel = [this](const FString& Id) {
-      for (const FS08BoardFighter& Entry : Fighters) {
+      for (const FS08BoardFighter& Entry : MatchState.Fighters) {
         if (Entry.Id == Id) return Entry.Label;
       }
       return FString(TEXT("-"));
@@ -6900,12 +6769,12 @@ void AS08FlowGameMode::RefreshHud() {
       const FS08BoardFighter* Attacker = FindFighter(CommandUi.AttackAttackerId);
       FString InRange;
       for (const FString& TargetId :
-           FS09CommandUi::LegalAttackTargets(BoardModel, Fighters, CommandUi.AttackAttackerId)) {
+           FS09CommandUi::LegalAttackTargets(MatchState.BoardModel, MatchState.Fighters, CommandUi.AttackAttackerId)) {
         const FS08BoardFighter* Target = FindFighter(TargetId);
         if (!Attacker || !Target) continue;
         InRange += FString::Printf(
             TEXT("%s%s (%s)"), InRange.IsEmpty() ? TEXT("") : TEXT(", "), *Target->Label,
-            FS09CommandUi::IsZoneOnlyTarget(BoardModel, *Attacker, *Target) ? TEXT("same zone")
+            FS09CommandUi::IsZoneOnlyTarget(MatchState.BoardModel, *Attacker, *Target) ? TEXT("same zone")
                                                                             : TEXT("adjacent"));
       }
       AddLine(FString::Printf(TEXT("targets in range: %s"), InRange.IsEmpty() ? TEXT("-") : *InRange));
@@ -6997,7 +6866,7 @@ void AS08FlowGameMode::RefreshHud() {
     AddLine(FString::Printf(TEXT("defense slot: %s"), Slot == ES09DefenseSlot::CardBack
                                                           ? TEXT("[card back] defense card chosen")
                                                           : TEXT("[shield] no card chosen")));
-    if (Flow.IsValid() && !CommandUi.HasLegalDefenseCard(Flow->GetAppliedSnapshot(), Fighters)) {
+    if (Flow.IsValid() && !CommandUi.HasLegalDefenseCard(Flow->GetAppliedSnapshot(), MatchState.Fighters)) {
       AddBigLine(FS09Reason::Make(TEXT("why.defense.none")).Text(), FLinearColor(1.0f, 0.55f, 0.35f, 1.0f));
     }
     AddLine(TEXT("1-9 picks a defense card; Enter defends; N = NO DEFENSE"));
@@ -7138,7 +7007,7 @@ void AS08FlowGameMode::RefreshHud() {
              FMargin(14, 8), FLinearColor::White,
              SNew(STextBlock).Text(FText::FromString(TEXT("RESOLVE COMBAT (R)")))
                   .Font(FCoreStyle::GetDefaultFontStyle("Bold", 14)))];
-  } else if (CommandUi.Mode == ES09CommandMode::PendingChoice && CombatStage.IsActive()) {
+  } else if (CommandUi.Mode == ES09CommandMode::PendingChoice && MatchPresentation->CombatStage.IsActive()) {
     // DE-018 (07 S11c, CUE-014): an AFTER COMBAT choice opens when the combat staging ends (<= ~4 s, skippable).
     AddMarker(GS09PendingMarker);
     if (UmHudBlockOnSlate(TEXT("status"))) AddHeader(TEXT("AFTER COMBAT"), FLinearColor(0.75f, 0.8f, 1.0f, 1.0f));  // VS-2 HB-15
@@ -7229,7 +7098,7 @@ void AS08FlowGameMode::RefreshHud() {
     // DE-020 (MS-R-77; 03 §7 п. 4): "object -> target (up to N)", also in the opponent's turn.
     if (Flow.IsValid()) {
       const FS08Snapshot& StepSnap = EffectiveSnapshot();
-      const FS09PendingStep Step = S09DescribePendingStep(CommandUi, StepSnap, BoardModel, Fighters);
+      const FS09PendingStep Step = S09DescribePendingStep(CommandUi, StepSnap, MatchState.BoardModel, MatchState.Fighters);
       if (Step.bValid) {
         if (Step.bOpponentTurn) {
           AddBigLine(S08WhyText::En(FName(TEXT("ms.pending.opp.turn"))), FLinearColor(1.0f, 0.7f, 0.4f, 1.0f));
@@ -7246,7 +7115,7 @@ void AS08FlowGameMode::RefreshHud() {
       }
       // D-DE-11 (SD-10, SD-16): no silent wait - nothing to pick is named (MOVE / PLACE: ms.place.no.space below).
       if (Pending.Type != TEXT("MOVE") && Pending.Type != TEXT("PLACE") &&
-          S09PendingHasNoTargets(CommandUi, StepSnap, BoardModel, Fighters)) {
+          S09PendingHasNoTargets(CommandUi, StepSnap, MatchState.BoardModel, MatchState.Fighters)) {
         AddBigLine(FS09Reason::Make(TEXT("why.effect.no.targets")).Text() + TEXT(" - waiting for the server"),
                    FLinearColor(1.0f, 0.55f, 0.35f, 1.0f));
       }
@@ -7294,10 +7163,10 @@ void AS08FlowGameMode::RefreshHud() {
       // here) and whose fighter moves (MS-E-59), the allowance (`value`
       // absent -> 1, 0 -> 0: MS-E-57 / MS-E-76), "Stay in place" / "Decline"
       // and the no-space case (MS-E-61) - the same data the plates show.
-      const FS09PendingMovePrompt Prompt = CommandUi.DescribePendingMovePlace(BoardModel, Fighters);
+      const FS09PendingMovePrompt Prompt = CommandUi.DescribePendingMovePlace(MatchState.BoardModel, MatchState.Fighters);
       AddBigLine(TEXT("YOUR CHOICE: ") + Prompt.Prompt.Text(), FLinearColor(0.8f, 0.88f, 1.0f, 1.0f));
       const bool bStayTarget = CommandUi.bPendingCellSet && !Prompt.bPlace && [&]() {
-        for (const FS08BoardFighter& Entry : Fighters) {
+        for (const FS08BoardFighter& Entry : MatchState.Fighters) {
           if (Entry.Id == Prompt.FighterId) return Entry.X == CommandUi.PendingCellX && Entry.Y == CommandUi.PendingCellY;
         }
         return false;
@@ -7305,7 +7174,7 @@ void AS08FlowGameMode::RefreshHud() {
       AddLine(FString::Printf(TEXT("fighter: %s   %s: %s"), Prompt.FighterLabel.IsEmpty() ? TEXT("-") : *Prompt.FighterLabel,
                               Prompt.bPlace ? TEXT("space") : TEXT("destination"),
                               bStayTarget                  ? TEXT("stays in place")
-                              : CommandUi.bPendingCellSet ? *BoardModel.CellLabel(CommandUi.PendingCellX, CommandUi.PendingCellY)
+                              : CommandUi.bPendingCellSet ? *MatchState.BoardModel.CellLabel(CommandUi.PendingCellX, CommandUi.PendingCellY)
                                                           : TEXT("-")));
       if (Prompt.bNoSpace) {
         AddLine(S08WhyText::En(FName(TEXT("ms.place.no.space"))));
@@ -7331,11 +7200,11 @@ void AS08FlowGameMode::RefreshHud() {
                               Pending.Stage == 2 ? TEXT("adjacent to the first pick")
                                                  : TEXT("inside the zone"),
                               CommandUi.bPendingCellSet
-                                  ? *BoardModel.CellLabel(CommandUi.PendingCellX, CommandUi.PendingCellY)
+                                  ? *MatchState.BoardModel.CellLabel(CommandUi.PendingCellX, CommandUi.PendingCellY)
                                   : TEXT("-")));
       if (Pending.Stage == 2 && Pending.bHasAnchor) {
         AddLine(FString::Printf(TEXT("anchor: %s - highlighted spaces are the legal picks"),
-                                *BoardModel.CellLabel(Pending.AnchorX, Pending.AnchorY)));
+                                *MatchState.BoardModel.CellLabel(Pending.AnchorX, Pending.AnchorY)));
       } else if (!Pending.ZoneFighterName.IsEmpty()) {
         AddLine(FString::Printf(TEXT("pick any highlighted space in %s's zone"), *Pending.ZoneFighterName));
       }
@@ -7344,7 +7213,7 @@ void AS08FlowGameMode::RefreshHud() {
       }
     } else if (PendingType == TEXT("TARGET_FIGHTER")) {
       FString FighterLabel;
-      for (const FS08BoardFighter& Entry : Fighters) {
+      for (const FS08BoardFighter& Entry : MatchState.Fighters) {
         if (Entry.Id == CommandUi.PendingFighterId) FighterLabel = Entry.Label;
       }
       AddLine(FString::Printf(TEXT("target: %s%s"), *FighterLabel,
@@ -7446,7 +7315,7 @@ void AS08FlowGameMode::RefreshHud() {
                   SNew(STextBlock).Text(FText::FromString(TEXT("CONFIRM (Enter)")))
                        .Font(FCoreStyle::GetDefaultFontStyle("Bold", 14)))] +
          SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 8, 0)
-             [CommandUi.DescribePendingMovePlace(BoardModel, Fighters).bCanStay
+             [CommandUi.DescribePendingMovePlace(MatchState.BoardModel, MatchState.Fighters).bCanStay
                   // MS-T-12 (ms.btn.stay, MS-E-58 / MS-E-76): the zero-step resolve in one press - shown once a
                   // MOVE fighter is picked (the only legal one is picked by the snapshot), so it never refuses
                   // with anything but the HUD's own why.* (DE-014)
@@ -7583,12 +7452,12 @@ void AS08FlowGameMode::RefreshUi() {
   }
   if (BoardLine.IsValid() && Flow.IsValid()) {
     FString Line = FString::Printf(TEXT("board %dx%d  fighters %d  seq %d  phase %s  turn %s"),
-                                   BoardModel.Width, BoardModel.Height, Fighters.Num(),
+                                   MatchState.BoardModel.Width, MatchState.BoardModel.Height, MatchState.Fighters.Num(),
                                    Flow->GetAppliedSnapshot().SequenceNumber,
                                    *Flow->GetAppliedSnapshot().Phase,
                                    Flow->IsMyTurn() ? TEXT("yours") : TEXT("opponent"));
     if (!SelectedFighterId.IsEmpty()) {
-      for (const FS08BoardFighter& Fighter : Fighters) {
+      for (const FS08BoardFighter& Fighter : MatchState.Fighters) {
         if (Fighter.Id == SelectedFighterId) {
           Line += FString::Printf(TEXT("  selected %s [%s] at (%d,%d)"), *Fighter.Label,
                                   *Fighter.Id, Fighter.X, Fighter.Y);
@@ -7976,11 +7845,7 @@ bool AS08FlowGameMode::ProjectToViewport(const FVector& World, FVector2D& OutScr
 }
 
 const FS08BoardFighter* AS08FlowGameMode::FindFighter(const FString& FighterId) const {
-  if (FighterId.IsEmpty()) return nullptr;
-  for (const FS08BoardFighter& Entry : Fighters) {
-    if (Entry.Id == FighterId) return &Entry;
-  }
-  return nullptr;
+  return MatchState.FindFighter(FighterId);
 }
 
 bool AS08FlowGameMode::FigureScreenRect(const FString& FighterId, FS08ScreenRect& OutRect) const {
@@ -7996,7 +7861,7 @@ bool AS08FlowGameMode::FigureScreenRect(const FString& FighterId, FS08ScreenRect
   // MS-T-16 (run D G-LIVE): a figure in flight carries its plate, tags and icon - the box follows the actor, not the
   // snapshot cell it is travelling to (the actor sits on CellToWorld of its cell whenever it is not moving).
   const FVector Base = (Actor && Actor->IsMoving()) ? Actor->GetActorLocation()
-                                                    : BoardModel.CellToWorld(Fighter->X, Fighter->Y);
+                                                    : MatchState.BoardModel.CellToWorld(Fighter->X, Fighter->Y);
   TArray<FVector2D> Points;
   for (const float Z : {0.0f, Height}) {
     for (const float Dx : {-Radius, Radius}) {
@@ -8032,7 +7897,7 @@ TArray<FS08CellQuad> AS08FlowGameMode::ProjectCells(const TArray<FIntPoint>& Cel
   TArray<FS08CellQuad> Out;
   const float Half = FS08BoardModel::CellSizeUU * 0.5f;
   for (const FIntPoint& Cell : Cells) {
-    const FVector C = BoardModel.CellToWorld(Cell.X, Cell.Y);
+    const FVector C = MatchState.BoardModel.CellToWorld(Cell.X, Cell.Y);
     FS08CellQuad Quad;
     Quad.Cell = Cell;
     bool bOk = true;
@@ -8059,32 +7924,11 @@ FString AS08FlowGameMode::PlateFighterIdNow() const {
 }
 
 void AS08FlowGameMode::ApplyWheel(int32 Direction, ES08InputSource Source) {
-  if (!CameraZoom.IsReady()) return;
-  const TCHAR* Dir = Direction > 0 ? TEXT("in") : TEXT("out");
-  const FS08ZoomStep Step = CameraZoom.Wheel(Direction);
-  FS08Trace::Write(FString::Printf(TEXT("INPUT wheel dir=%s src=%s"), Dir, S08InputSourceName(Source)));
-  FS08Trace::Write(FString::Printf(
-      TEXT("CAMERA wheel dir=%s src=%s from=%.1f to=%.1f requested=%.1f zoom=%.2f clamp=%d limit=%s animMs=%.0f follow=%d"),
-      Dir, S08InputSourceName(Source), Step.From, Step.To, Step.Requested, CameraZoom.ZoomOf(Step.To),
-      Step.bClamped ? 1 : 0, S08ZoomLimitName(Step.Limit), Step.Seconds * 1000.0f,
-      CameraZoom.WantsFollow() ? 1 : 0));
-  if (Step.bClamped) {
-    FS08Trace::Write(FString::Printf(
-        TEXT("CAMERA clamp limit=%s src=%s dist=%.1f requested=%.1f zoom=%.2f range=%.2f-%.2f"),
-        S08ZoomLimitName(Step.Limit), S08InputSourceName(Source), Step.To, Step.Requested,
-        CameraZoom.ZoomOf(Step.To), CameraZoom.ZoomOf(CameraZoom.MaxDistance()),
-        CameraZoom.ZoomOf(CameraZoom.MinDistance())));
-  }
+  if (BoardInput) BoardInput->ApplyWheel(Direction, Source);
 }
 
 void AS08FlowGameMode::ApplySpace(ES08InputSource Source) {
-  if (!CameraZoom.IsReady()) return;
-  const FS08ZoomStep Step = CameraZoom.ReturnToOverview();
-  FS08Trace::Write(FString::Printf(TEXT("INPUT space src=%s"), S08InputSourceName(Source)));
-  FS08Trace::Write(FString::Printf(
-      TEXT("CAMERA space src=%s from=%.1f to=%.1f zoom=%.2f animMs=%.0f follow=%d"),
-      S08InputSourceName(Source), Step.From, Step.To, CameraZoom.ZoomOf(Step.To), Step.Seconds * 1000.0f,
-      CameraZoom.WantsFollow() ? 1 : 0));
+  if (BoardInput) BoardInput->ApplySpace(Source);
 }
 
 void AS08FlowGameMode::TraceOsClick(const FKey& Button) {
@@ -8133,7 +7977,7 @@ void AS08FlowGameMode::UpdateArtHud(float DeltaSeconds) {
   const bool bBoard = BoardActor && BoardActor->IsArtActive() && Flow.IsValid() &&
                       Flow->GetStage() == ES08Stage::Started;
   const bool bActive = ArtHud.bEnabled && bBoard && !IsResultScreenShown();
-  if (bBoard && !ArtHud.bConfigTraced && CameraZoom.IsReady()) {
+  if (bBoard && !ArtHud.bConfigTraced && BoardInput->CameraZoom.IsReady()) {
     ArtHud.bConfigTraced = true;
     FS08Trace::Write(FString::Printf(TEXT("HUD art layer plate=%d iconSize=%d iconTexture=%d iconProbe=%d plan=%d"),
                                      ArtHud.bEnabled ? 1 : 0, ArtHud.IconSize, ArtHud.bIconTextureReady ? 1 : 0,
@@ -8227,15 +8071,15 @@ void AS08FlowGameMode::UpdateCombatIcon(bool bActive) {
       // carries the icon so K2 frames can measure it at 24/32/48 px without a
       // combat. It is not a server state and never sends a command.
       const FS08BoardFighter* OwnHero = nullptr;
-      for (const FS08BoardFighter& F : Fighters) {
+      for (const FS08BoardFighter& F : MatchState.Fighters) {
         if (F.OwnerId == Flow->GetUserId() && F.bIsHero && F.IsAlive()) OwnHero = &F;
       }
       int32 BestDist = MAX_int32;
-      for (const FS08BoardFighter& F : Fighters) {
+      for (const FS08BoardFighter& F : MatchState.Fighters) {
         if (!F.IsAlive() || F.OwnerId == Flow->GetUserId()) continue;
         // Spaces between (links on an original map, manhattan on a grid); an
         // unreachable enemy still ranks, after every reachable one.
-        const int32 Dist = OwnHero ? FMath::Min(BoardModel.GraphDistance(FIntPoint(OwnHero->X, OwnHero->Y),
+        const int32 Dist = OwnHero ? FMath::Min(MatchState.BoardModel.GraphDistance(FIntPoint(OwnHero->X, OwnHero->Y),
                                                                          FIntPoint(F.X, F.Y)),
                                                 MAX_int32 - 1)
                                    : 0;
@@ -8347,7 +8191,7 @@ void AS08FlowGameMode::UpdatePlate(bool bActive) {
   // Soft obstacles: every visible figure incl. the owner (W5b-R: the box includes the team ring) and the HUD panels.
   // W5b-R D-1: the screen tags, the icon and the damage number are placed AFTER the plate and avoid it as a hard
   // obstacle (a plate that also avoided them would chase them frame to frame).
-  for (const FS08BoardFighter& F : Fighters) {
+  for (const FS08BoardFighter& F : MatchState.Fighters) {
     FS08ScreenRect R;
     if (F.IsAlive() && FigureScreenRect(F.Id, R)) {
       In.Soft.Add(R);
@@ -8357,7 +8201,7 @@ void AS08FlowGameMode::UpdatePlate(bool bActive) {
   In.BindTarget = Anchor;  // W5b-R: the plate reads as its owner's (rect gap to the owner < gap to any other figure)
   if (!ArtHud.bTagsEnabled) {
     // pre-W5b behaviour (-S08LegacyRender): world labels, the icon and live damage numbers are soft obstacles too
-    for (const FS08BoardFighter& F : Fighters) {
+    for (const FS08BoardFighter& F : MatchState.Fighters) {
       const AS08FighterActor* Actor = BoardActor ? BoardActor->FindFighterActor(F.Id) : nullptr;
       FBox Box;
       if (Actor && F.Id != Id && Actor->GetVisibleLabelBox(Box)) {
@@ -8415,7 +8259,7 @@ void AS08FlowGameMode::UpdatePlate(bool bActive) {
   // Standalone PLATE line (qa010 accepts it as the latest state): only once
   // the camera settled and the placement changed; the exact overlap uses the
   // un-grown rect, i.e. the same rule qa010 `plate` applies.
-  if (CameraZoom.IsSettled()) {
+  if (BoardInput->CameraZoom.IsSettled()) {
     const int32 Overlap = S08ArtHud::CountOverlaps(Rect, In.Forbidden, S08ArtHud::OverlapEpsilonPx2);
     const FString Line = FString::Printf(
         TEXT("PLATE fighter=%s bbox=%s overlapReachable=%d placement=%s ring=%d gap=%.0f selection=%s destinations=%d clean=%d softPx2=%.0f tested=%d bound=%d"),
@@ -8431,7 +8275,7 @@ void AS08FlowGameMode::UpdatePlate(bool bActive) {
 
 TMap<FString, FS08ScreenRect> AS08FlowGameMode::FigureScreenRects() const {
   TMap<FString, FS08ScreenRect> Out;
-  for (const FS08BoardFighter& F : Fighters) {
+  for (const FS08BoardFighter& F : MatchState.Fighters) {
     FS08ScreenRect R;
     if (F.IsAlive() && FigureScreenRect(F.Id, R)) Out.Add(F.Id, R);
   }
@@ -8462,14 +8306,14 @@ void AS08FlowGameMode::UpdateBoardLabels(bool bActive, const FString& IconTarget
   }
   Panels.Append(UmHudBlocksPx);  // VS-5 E4 (VS-4 «Открыто» п. 5): the tags never slide under a drawn UMG block
   const FString ViewerId = Flow.IsValid() ? Flow->GetUserId() : FString();
-  const bool bK2 = CameraZoom.IsReady() &&
-                   CameraZoom.ZoomOf(CameraZoom.Current) >= CameraZoom.Config.FollowFromZoom - 0.01f;
+  const bool bK2 = BoardInput->CameraZoom.IsReady() &&
+                   BoardInput->CameraZoom.ZoomOf(BoardInput->CameraZoom.Current) >= BoardInput->CameraZoom.Config.FollowFromZoom - 0.01f;
   FString SelectedId;
   TSet<uint64> Legal;
   CurrentSelection(SelectedId, Legal);
   TSet<FString> AttackCandidates;
   if (CommandUi.Mode == ES09CommandMode::AttackDraft && !CommandUi.AttackAttackerId.IsEmpty()) {
-    AttackCandidates.Append(FS09CommandUi::LegalAttackTargets(BoardModel, HudFighters(), CommandUi.AttackAttackerId));
+    AttackCandidates.Append(FS09CommandUi::LegalAttackTargets(MatchState.BoardModel, HudFighters(), CommandUi.AttackAttackerId));
   }
 
   // ---- tag content (pushed on change only, HUD-RULES P2)
@@ -8662,7 +8506,7 @@ void AS08FlowGameMode::UpdateBoardLabels(bool bActive, const FString& IconTarget
     } else if (const FS08BoardFighter* Dead = FindFighter(DamageId)) {
       // a fighter the damage defeated: its cell (a figure-sized box at the cell) is the anchor
       FVector2D C;
-      if (Dead->X >= 0 && ProjectToViewport(BoardModel.CellToWorld(Dead->X, Dead->Y), C)) {
+      if (Dead->X >= 0 && ProjectToViewport(MatchState.BoardModel.CellToWorld(Dead->X, Dead->Y), C)) {
         TargetFigure = FS08ScreenRect(C.X - 30.0f, C.Y - 60.0f, C.X + 30.0f, C.Y + 10.0f);
       }
     }
@@ -8707,7 +8551,7 @@ void AS08FlowGameMode::UpdateBoardLabels(bool bActive, const FString& IconTarget
   for (const int32 I : Rest) PlaceTag(ArtHud.Tags[I]);
 
   // ---- apply: tags
-  const bool bSettled = CameraZoom.IsSettled();
+  const bool bSettled = BoardInput->CameraZoom.IsSettled();
   for (FS08ArtHudRuntime::FTagSlot& T : ArtHud.Tags) {
     const bool bShow = !T.FighterId.IsEmpty() && static_cast<ES08TagMode>(T.Mode) != ES08TagMode::Hidden &&
                        !T.Planned.IsEmpty();
@@ -8886,7 +8730,7 @@ void AS08FlowGameMode::WriteArtHudLateLines(const FString& File, uint64 RequestF
                                        bPainted ? TEXT("painted") : TEXT("unpainted"), bVisible ? 1 : 0, *FrameField));
     }
     // world labels (grey path / -S08LegacyRender): what is really visible now
-    for (const FS08BoardFighter& F : Fighters) {
+    for (const FS08BoardFighter& F : MatchState.Fighters) {
       const AS08FighterActor* Actor = BoardActor->FindFighterActor(F.Id);
       FBox Box;
       if (!Actor || !F.IsAlive() || !Actor->GetVisibleLabelBox(Box)) continue;
@@ -8944,7 +8788,7 @@ void AS08FlowGameMode::HandleScreenshotCaptured(int32 Width, int32 Height, const
 
 void AS08FlowGameMode::RunArtPreviewInputPlan() {
   if (ArtHud.Plan.Num() == 0 || ArtHud.bPlanDone || ArtHud.PlanStartAt < 0.0f) return;
-  if (!CameraZoom.IsReady() || Elapsed < ArtHud.PlanStartAt || Elapsed < ArtHud.PlanNextAt) return;
+  if (!BoardInput->CameraZoom.IsReady() || Elapsed < ArtHud.PlanStartAt || Elapsed < ArtHud.PlanNextAt) return;
   // Never before this client's evidence shot: the K2 frame stays the flag
   // selection + focus zoom frame of T1.1.
   if (ArtPreviewShotAfter >= 0.0f && !AutoShotPath.IsEmpty() && !bShotTaken) return;
@@ -8956,7 +8800,7 @@ void AS08FlowGameMode::RunArtPreviewInputPlan() {
   if (ArtHud.PlanIndex >= ArtHud.Plan.Num()) {
     ArtHud.bPlanDone = true;
     FS08Trace::Write(FString::Printf(TEXT("INPUT plan done src=flag steps=%d zoom=%.2f dist=%.1f"),
-                                     ArtHud.Plan.Num(), CameraZoom.ZoomOf(CameraZoom.Target), CameraZoom.Target));
+                                     ArtHud.Plan.Num(), BoardInput->CameraZoom.ZoomOf(BoardInput->CameraZoom.Target), BoardInput->CameraZoom.Target));
   }
 }
 
@@ -8976,7 +8820,7 @@ void AS08FlowGameMode::EmulateInputStep(ES08InputStep Step) {
         return;
       }
       const FS09InputResult Result =
-          MoveInput.OnKey(ES09MoveKey::E, CommandUi, EffectiveSnapshot(), BoardModel, Fighters, MoveInputView());
+          BoardInput->MoveInput.OnKey(ES09MoveKey::E, CommandUi, EffectiveSnapshot(), MatchState.BoardModel, MatchState.Fighters, MoveInputView());
       if (Result.bHandled) {
         ApplyMoveInput(Result);
       } else {
@@ -9013,7 +8857,7 @@ void AS08FlowGameMode::EmulateInputStep(ES08InputStep Step) {
   // the visibility hit test GetHitResultUnderCursor performs for a real
   // click. Local effects only (own-fighter selection); cells are dry-run.
   const FS08BoardFighter* Hero = nullptr;
-  for (const FS08BoardFighter& F : Fighters) {
+  for (const FS08BoardFighter& F : MatchState.Fighters) {
     if (F.OwnerId == Flow->GetUserId() && F.bIsHero && F.IsAlive()) Hero = &F;
   }
   FVector World = FVector::ZeroVector;
@@ -9036,7 +8880,7 @@ void AS08FlowGameMode::EmulateInputStep(ES08InputStep Step) {
     GEngine->GameViewport->GetViewportSize(ViewportPx);
     for (const FIntPoint& Cell : Destinations) {
       FVector2D S;
-      const FVector W = BoardModel.CellToWorld(Cell.X, Cell.Y);
+      const FVector W = MatchState.BoardModel.CellToWorld(Cell.X, Cell.Y);
       if (!ProjectToViewport(W, S)) continue;
       const float D = static_cast<float>(FVector2D::Distance(S, ViewportPx * 0.5));
       if (D < BestD) {
@@ -9048,7 +8892,7 @@ void AS08FlowGameMode::EmulateInputStep(ES08InputStep Step) {
   } else if (Hero) {
     const AS08FighterActor* Actor = BoardActor->FindFighterActor(Hero->Id);
     const float Height = Actor ? Actor->GetFigureHeightUU() : 60.0f;
-    World = BoardModel.CellToWorld(Hero->X, Hero->Y) +
+    World = MatchState.BoardModel.CellToWorld(Hero->X, Hero->Y) +
             FVector(0.0f, 0.0f, Step == ES08InputStep::ClickHero ? Height * 0.5f : Height + 35.0f);
     Expect = Step == ES08InputStep::ClickHero ? Hero->Id : FString::Printf(TEXT("not:%s"), *Hero->Id);
   } else {
@@ -9127,7 +8971,7 @@ void AS08FlowGameMode::WriteArtHudShotLines() {
   }
   // W5b-R: each fighter's on-screen box (FigureScreenRect: base to figure top, with the team ring) - the "figure"
   // obstacle of the plate / icon / tag / damage rules and of the qa010 checks.
-  for (const FS08BoardFighter& F : Fighters) {
+  for (const FS08BoardFighter& F : MatchState.Fighters) {
     FS08ScreenRect R;
     if (!F.IsAlive() || !FigureScreenRect(F.Id, R)) continue;
     const AS08FighterActor* Actor = BoardActor->FindFighterActor(F.Id);
@@ -9303,11 +9147,11 @@ void AS08FlowGameMode::RunRenderBench() {
     }
     Root->TryGetStringField(TEXT("benchViewerId"), BenchViewerId);
     Root->TryGetStringField(TEXT("benchBoardId"), BenchBoardId);
-    if (!FS08BoardModel::DecodeFighters(Snap.Fighters, Fighters) || !BoardModel.Decode(Snap.BoardState)) {
+    if (!FS08BoardModel::DecodeFighters(Snap.Fighters, MatchState.Fighters) || !MatchState.BoardModel.Decode(Snap.BoardState)) {
       Finish(TEXT("BENCH FAILED fighters/board decode"));
       return;
     }
-    for (const FS08BoardFighter& F : Fighters) {
+    for (const FS08BoardFighter& F : MatchState.Fighters) {
       if (F.OwnerId == BenchViewerId && F.bIsHero) B.HeroId = F.Id;
     }
     float Fps = 0.0f;
@@ -9378,7 +9222,7 @@ void AS08FlowGameMode::RunRenderBench() {
     }
     FS08Trace::Write(FString::Printf(
         TEXT("BENCH scene fixture=%s board=%dx%d fighters=%d viewer=%s hero=%s art=%d profile=%s views=%s warmup=%.0f settle=%.0f measure=%.0f fps=%.0f profileGpu=%d csv=%d"),
-        *FPaths::GetCleanFilename(Fixture), BoardModel.Width, BoardModel.Height, Fighters.Num(),
+        *FPaths::GetCleanFilename(Fixture), MatchState.BoardModel.Width, MatchState.BoardModel.Height, MatchState.Fighters.Num(),
         *BenchViewerId, B.HeroId.IsEmpty() ? TEXT("-") : *B.HeroId,
         BoardActor && BoardActor->IsArtActive() ? 1 : 0,
         BoardActor && !BoardActor->GetArtProfileId().IsEmpty() ? *BoardActor->GetArtProfileId() : TEXT("-"),
@@ -9426,8 +9270,8 @@ void AS08FlowGameMode::RunRenderBench() {
         B.bSettleLogged = true;
         B.NextAt = Elapsed + B.Settle;
         FS08Trace::Write(FString::Printf(TEXT("BENCH view=%s camera settled=%d dist=%.1f target=%.1f zoom=%.2f"),
-                                         *View, bSettled ? 1 : 0, CameraZoom.Current, CameraZoom.Target,
-                                         CameraZoom.ZoomOf(CameraZoom.Current)));
+                                         *View, bSettled ? 1 : 0, BoardInput->CameraZoom.Current, BoardInput->CameraZoom.Target,
+                                         BoardInput->CameraZoom.ZoomOf(BoardInput->CameraZoom.Current)));
       }
       if (Elapsed < B.NextAt) return;
       B.FrameMs.Reset();
@@ -9462,9 +9306,9 @@ void AS08FlowGameMode::RunRenderBench() {
       // ENV-MAPS P7c: the camera of the frame itself (the 'camera settled' line is written when the tween enters the 1 %
       // band, e.g. Fitx1.45 2707.3 of 2714.6; the tween ends on the target before the settle + measure windows end)
       FS08Trace::Write(FString::Printf(TEXT("BENCH view=%s shot-camera dist=%.1f target=%.1f exact=%d focus=%s"), *View,
-                                       CameraZoom.Current, CameraZoom.Target,
-                                       FMath::IsNearlyEqual(CameraZoom.Current, CameraZoom.Target, 0.05f) ? 1 : 0,
-                                       *CameraZoom.CurrentFocus.ToCompactString()));
+                                       BoardInput->CameraZoom.Current, BoardInput->CameraZoom.Target,
+                                       FMath::IsNearlyEqual(BoardInput->CameraZoom.Current, BoardInput->CameraZoom.Target, 0.05f) ? 1 : 0,
+                                       *BoardInput->CameraZoom.CurrentFocus.ToCompactString()));
       B.ShotPath = FPaths::Combine(B.OutDir, B.bClipPose ? BenchClipPoseShotName(View, B.Poses[B.Pose])
                                                          : S08LiveTune::ShotFileName(View));
       if (B.bClipPose) BenchTraceFigRects(View);  // AN-17: one figrect per figure at the shot frame
@@ -9504,45 +9348,45 @@ void AS08FlowGameMode::BenchSetupView(const FString& View, const FString& HeroId
   const float Zoom = S08BenchViewZoom(View);
   // ENV-U9: a "K1..." view never selects the hero (centred on the board); "K2..." focuses it.
   const bool bCentredView = View.StartsWith(TEXT("K1"));
-  if (View.StartsWith(TEXT("Fitx")) && Zoom > 0.0f && CameraZoom.Fit > 0.0f) {
+  if (View.StartsWith(TEXT("Fitx")) && Zoom > 0.0f && BoardInput->CameraZoom.Fit > 0.0f) {
     // ENV-MAPS P7: "Fitx<m>" = centred at the board fit x m (the concept camera C0 of the map dioramas:
     // Fitx1.45 = 2714.6 uu on Marmoreal / Sarpedon), clamped to the wheel limits. Note: <m> multiplies the
     // distance here, unlike the K-views' zoom ratio.
     SelectFighter(FString());
-    const FS08ZoomStep ZoomStep = CameraZoom.BenchDistance(CameraZoom.Fit * Zoom);
+    const FS08ZoomStep ZoomStep = BoardInput->CameraZoom.BenchDistance(BoardInput->CameraZoom.Fit * Zoom);
     FS08Trace::Write(FString::Printf(TEXT("BENCH view=%s centred fit-mul=%.3f target=%.1f fit=%.1f clamp=%d"), *View,
-                                     Zoom, ZoomStep.To, CameraZoom.Fit, ZoomStep.bClamped ? 1 : 0));
+                                     Zoom, ZoomStep.To, BoardInput->CameraZoom.Fit, ZoomStep.bClamped ? 1 : 0));
   } else if (Zoom > 1.0f && !bCentredView && !HeroId.IsEmpty()) {
     SelectFighter(HeroId);
-    const FS08ZoomStep ZoomStep = CameraZoom.FocusZoom(Zoom);
+    const FS08ZoomStep ZoomStep = BoardInput->CameraZoom.FocusZoom(Zoom);
     FS08Trace::Write(FString::Printf(TEXT("BENCH view=%s focus hero=%s zoom=%.2f target=%.1f clamp=%d"), *View,
                                      *HeroId, Zoom, ZoomStep.To, ZoomStep.bClamped ? 1 : 0));
   } else if (Zoom > 1.0f && bCentredView) {
     // "K1x1.25": nothing selected, so the follow rig (>= 1.2x) has no target and the focus stays at the centre.
     SelectFighter(FString());
-    const FS08ZoomStep ZoomStep = CameraZoom.FocusZoom(Zoom);
+    const FS08ZoomStep ZoomStep = BoardInput->CameraZoom.FocusZoom(Zoom);
     FS08Trace::Write(FString::Printf(TEXT("BENCH view=%s centred zoom=%.2f target=%.1f fit=%.1f clamp=%d"), *View,
-                                     Zoom, ZoomStep.To, CameraZoom.Fit, ZoomStep.bClamped ? 1 : 0));
+                                     Zoom, ZoomStep.To, BoardInput->CameraZoom.Fit, ZoomStep.bClamped ? 1 : 0));
   } else if (Zoom > 0.0f && Zoom < 1.0f) {
     // ENV-MAPS "K1x0.65": zoom-out from the overview by wheel notches (the
     // player's own path), stopping at the requested zoom or the far limit
     // (fit / OverviewOutRatio: 0.65x of the overview on grids, 0.8125x =
     // 2880.2 uu = one notch on the ENV-U9 map boards).
     SelectFighter(FString());
-    FS08ZoomStep ZoomStep = CameraZoom.ReturnToOverview();
-    const float Wanted = CameraZoom.Overview / Zoom;
-    for (int32 Notch = 0; Notch < 16 && CameraZoom.Target < Wanted - 0.5f && ZoomStep.Limit != ES08ZoomLimit::Far;
+    FS08ZoomStep ZoomStep = BoardInput->CameraZoom.ReturnToOverview();
+    const float Wanted = BoardInput->CameraZoom.Overview / Zoom;
+    for (int32 Notch = 0; Notch < 16 && BoardInput->CameraZoom.Target < Wanted - 0.5f && ZoomStep.Limit != ES08ZoomLimit::Far;
          ++Notch) {
-      ZoomStep = CameraZoom.Wheel(-1);
+      ZoomStep = BoardInput->CameraZoom.Wheel(-1);
     }
     FS08Trace::Write(FString::Printf(TEXT("BENCH view=%s zoom-out wanted=%.2f target=%.1f zoom=%.2f limit=%s"),
-                                     *View, Zoom, CameraZoom.Target, CameraZoom.ZoomOf(CameraZoom.Target),
+                                     *View, Zoom, BoardInput->CameraZoom.Target, BoardInput->CameraZoom.ZoomOf(BoardInput->CameraZoom.Target),
                                      S08ZoomLimitName(ZoomStep.Limit)));
   } else {
     SelectFighter(FString());
-    CameraZoom.ReturnToOverview();
-    FS08Trace::Write(FString::Printf(TEXT("BENCH view=%s overview target=%.1f fit=%.1f"), *View, CameraZoom.Target,
-                                     CameraZoom.Fit));
+    BoardInput->CameraZoom.ReturnToOverview();
+    FS08Trace::Write(FString::Printf(TEXT("BENCH view=%s overview target=%.1f fit=%.1f"), *View, BoardInput->CameraZoom.Target,
+                                     BoardInput->CameraZoom.Fit));
   }
   // MS-T-08: a -BenchMoveDraft scene keeps the draft's selection on the board in every view (the camera focus above
   // only moves the camera)
@@ -9558,8 +9402,8 @@ void AS08FlowGameMode::BenchSetupView(const FString& View, const FString& HeroId
 }
 
 bool AS08FlowGameMode::BenchCameraSettled() const {
-  const float DistErrPct = CameraZoom.Target > 0.0f
-      ? 100.0f * FMath::Abs(CameraZoom.Current - CameraZoom.Target) / CameraZoom.Target : 100.0f;
-  const float FocusErr = FVector::Dist(CameraZoom.CurrentFocus, CameraZoom.TargetFocus);
+  const float DistErrPct = BoardInput->CameraZoom.Target > 0.0f
+      ? 100.0f * FMath::Abs(BoardInput->CameraZoom.Current - BoardInput->CameraZoom.Target) / BoardInput->CameraZoom.Target : 100.0f;
+  const float FocusErr = FVector::Dist(BoardInput->CameraZoom.CurrentFocus, BoardInput->CameraZoom.TargetFocus);
   return DistErrPct < 1.0f && FocusErr < 1.0f;
 }

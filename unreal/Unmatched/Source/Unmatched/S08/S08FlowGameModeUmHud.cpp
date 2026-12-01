@@ -106,6 +106,7 @@
 #include "UI/UmHudCombatBlocks.h"
 #include "UI/UmScreenBase.h"
 #include "UI/UmScreenInspect.h"
+#include "UI/UmScreenRouter.h"
 #include "UI/UmInspectGallery.h"
 #include "UI/UmHudDeckBlocks.h"
 #include "UI/UmHudFeedBlocks.h"
@@ -327,8 +328,10 @@ void AS08FlowGameMode::BuildUmHud() {
   for (const FName& K : R.Blocks.Unknown) Unknown.Add(K.ToString());
   if (!R.Blocks.UmgRoot()) {
     // ВР-H15: the whole HUD as before the step - no root, no input-mode change, no layout fix
+#if !UE_BUILD_SHIPPING
     ArtHud.PendingTrace.Add(FString::Printf(TEXT("HUD-ROOT impl=slate reason=%s"),
                                             S08ArtLook::Enabled() ? TEXT("-S08SlateHud") : TEXT("grey-board")));
+#endif
     return;
   }
   UWorld* World = GetWorld();
@@ -340,6 +343,7 @@ void AS08FlowGameMode::BuildUmHud() {
   }
   // 04 §1: the HUD layer (the Slate HUD canvas is in the same layer until its blocks move in)
   UmHudRoot->AddToViewport(1);
+  if (UUmScreenRouter* Router = UmHudRoot->EnsureScreenRouter()) Router->RefreshSlateBlocks();
   UUmGameHud* Game = UmHudRoot->EnsureGameHud();
   // HUD-RULES П7: GameAndUI, the viewport keeps the keyboard (no widget to focus), the cursor stays visible
   if (APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr) {
@@ -384,8 +388,13 @@ void AS08FlowGameMode::HandleUmHudEndPlay() {
     UmHudScale::OnUiScaleChanged().Remove(UmHud->ScaleHandle);
     UmHud->ScaleHandle.Reset();
   }
-  if (UmHudRoot) UmHudRoot->UninstallCursors();  // VS-2 HB-12
-  if (UmHudRoot) UmHudRoot->RemoveFromParent();
+  if (UmHudRoot) {
+    if (UUmScreenRouter* Router = UmHudRoot->GetScreenRouter()) {
+      Router->ResetOnLeave(TEXT("end-play"), /*bIncludeReconnect=*/true);
+    }
+    UmHudRoot->UninstallCursors();  // VS-2 HB-12
+    UmHudRoot->RemoveFromParent();
+  }
 }
 
 void AS08FlowGameMode::UpdateUmHudField(const FVector& CameraLocation, const FRotator& CameraRotation, float HFovDeg) {
@@ -410,12 +419,13 @@ void AS08FlowGameMode::RefreshUmHudLayout() {
   if (R.bCamera) {
     // ВР-H02: every cell of the board, its centre +- its radius on the play plane
     TArray<FVector> Centres;
-    for (int32 Y = 0; Y < BoardModel.Height; ++Y) {
-      for (int32 X = 0; X < BoardModel.Width; ++X) {
-        if (BoardModel.IsBoardSpace(X, Y)) Centres.Add(BoardModel.CellToWorld(X, Y));
+    for (int32 Y = 0; Y < MatchState.BoardModel.Height; ++Y) {
+      for (int32 X = 0; X < MatchState.BoardModel.Width; ++X) {
+        if (MatchState.BoardModel.IsBoardSpace(X, Y)) Centres.Add(MatchState.BoardModel.CellToWorld(X, Y));
       }
     }
-    const float Radius = BoardModel.bHasTopology ? BoardModel.LayoutFrame.SpaceRadiusUU() : 0.5f * FS08BoardModel::CellSizeUU;
+    const float Radius =
+        MatchState.BoardModel.bHasTopology ? MatchState.BoardModel.LayoutFrame.SpaceRadiusUU() : 0.5f * FS08BoardModel::CellSizeUU;
     UmHudField::FView View;
     View.Location = R.CamLoc;
     View.Rotation = R.CamRot;
@@ -505,12 +515,14 @@ void AS08FlowGameMode::RefreshUmHudLayout() {
 TSharedRef<SWidget> AS08FlowGameMode::UmHudWrapEdge(const TSharedRef<SWidget>& Edge, bool bLeft) {
   // combat: the edge card keeps out of FIELD - scaled down to the room between the screen edge and the cells (1 when
   // it fits: 1080p and 720p at 100 %; ~0.8 at 1080p 150 %). The block itself (230 / 150 su cards) is step H9.
+  const TWeakObjectPtr<AS08FlowGameMode> WeakThis(this);
   return SNew(SScaleBox)
       .Stretch(EStretch::UserSpecified)
-      .UserSpecifiedScale(TAttribute<float>::CreateLambda([this, Edge, bLeft]() {
-        if (!UmHud.IsValid() || !UmHud->bLayout || UmHudBlockOnSlate(TEXT("combat"))) return 1.0f;
+      .UserSpecifiedScale(TAttribute<float>::CreateLambda([WeakThis, Edge, bLeft]() {
+        const AS08FlowGameMode* Self = WeakThis.Get();
+        if (!Self || !Self->UmHud.IsValid() || !Self->UmHud->bLayout || Self->UmHudBlockOnSlate(TEXT("combat"))) return 1.0f;
         const float Width = static_cast<float>(Edge->GetDesiredSize().X);
-        const float Room = UmHud->Layout.EdgeRoomSu(bLeft);
+        const float Room = Self->UmHud->Layout.EdgeRoomSu(bLeft);
         return Width > 1.0f && Room < Width ? FMath::Max(0.5f, Room / Width) : 1.0f;
       }))[Edge];
 }
@@ -1130,7 +1142,7 @@ void AS08FlowGameMode::TickUmHud() {
       FIntPoint Cell(-1, -1);
       FString FighterId;
       PickBoardUnderCursor(PC, Cell, FighterId);
-      const FS08BoardFighter* F = Fighters.FindByPredicate([&FighterId](const FS08BoardFighter& X) { return X.Id == FighterId; });
+      const FS08BoardFighter* F = MatchState.Fighters.FindByPredicate([&FighterId](const FS08BoardFighter& X) { return X.Id == FighterId; });
       const bool bOwn = F && !F->OwnerId.IsEmpty() && F->OwnerId == ViewerIdNow();
       PC->CurrentMouseCursor =
           UmHud->BoardCursor.Store(FVector2D(MX, MY), GFrameCounter, bOwn, Cell.X >= 0 && BoardActor->IsCellHighlighted(Cell));
@@ -1153,7 +1165,8 @@ void AS08FlowGameMode::TickUmHud() {
   if (R.Pending.IsValid()) {
     const UUmHudCombatCenter* Centre = R.Combat.GetCenter();
     const FBox2D CentreRect = Centre && UmGameHudSlots::ShownByProperty(Centre) ? Centre->PanelRectSu() : FBox2D(ForceInit);
-    const FString Key = FString::Printf(TEXT("%d|%d|%d|%d|%.0f"), CombatStage.IsActive() ? 1 : 0, CardSlot.HoldsEffect() ? 1 : 0,
+    const FString Key = FString::Printf(TEXT("%d|%d|%d|%d|%.0f"), MatchPresentation->CombatStage.IsActive() ? 1 : 0,
+                                        MatchPresentation->CardSlot.HoldsEffect() ? 1 : 0,
                                         HudBusyReason().IsSet() ? 1 : 0, static_cast<int32>(CommandUi.Mode),
                                         CentreRect.bIsValid ? CentreRect.Max.Y : -1.0);
     if (Key != R.PendingTickKey) {
@@ -1244,7 +1257,7 @@ void AS08FlowGameMode::WriteUmHudShotLines() {
   }
   if (UmHudRoot) {
     if (UUmGameHud* Game = UmHudRoot->GetGameHud()) {
-      const bool bCombat = CommandUi.Combat.bPresent || CombatStage.IsActive();
+      const bool bCombat = CommandUi.Combat.bPresent || MatchPresentation->CombatStage.IsActive();
       const bool bPending = CommandUi.Mode == ES09CommandMode::PendingChoice;
       Game->SetScreenState(Hud.bGameOver ? TEXT("over")
                            : bCombat     ? TEXT("combat")
@@ -1331,11 +1344,13 @@ void AS08FlowGameMode::WriteUmHudShotLines() {
       }
     }
   }
+#if !UE_BUILD_SHIPPING
   // VS-2 HB-12: the cursor Slate drew for this frame (or the system cursor of the rollback)
   const APlayerController* CursorPC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
   FS08Trace::Write(UmHudRoot && UmHudRoot->HasCursors()
                        ? UmHudRoot->CursorShotLine(CursorPC ? CursorPC->CurrentMouseCursor.GetValue() : EMouseCursor::Default)
                        : UmCursor::SystemShotLine(TEXT("-S08SlateHud=cursor")));
+#endif
   // VS-2 CP-08: the portrait circles of PANEL-LOC / PANEL-OPP (ВР-CP10; check-trace: scale <= 1.6, no monogram)
   for (const US08TurnPortraitWidget* Portrait : {OwnPortrait.Get(), OpponentPortrait.Get()}) {
     if (Portrait && Portrait->IsVisible()) FS08Trace::Write(Portrait->PortraitShotLine(TEXT("panel")));
@@ -1405,9 +1420,9 @@ void AS08FlowGameMode::TickUmPanels() {
   T.bBotActing = Flow.IsValid() && Flow->IsBotActing();
   // the mark of the death stage (contact + 1100), or a fighter shown dead that no stage holds (a join mid-game)
   T.IsCrossed = [this, Now](const FString& Id) {
-    if (DeathStage.HeartState(Id, Now) != ES09HeartState::Alive) return true;
+    if (MatchPresentation->DeathStage.HeartState(Id, Now) != ES09HeartState::Alive) return true;
     const FS08BoardFighter* F = HudFighters().FindByPredicate([&Id](const FS08BoardFighter& X) { return X.Id == Id; });
-    return F && F->Health <= 0 && !DeathStage.IsStaged(Id);
+    return F && F->Health <= 0 && !MatchPresentation->DeathStage.IsStaged(Id);
   };
   UmHud->Panels.Tick(T);
 }
@@ -1446,8 +1461,8 @@ void AS08FlowGameMode::TickUmTurnStrip() {
     In.bMyStep = !Hud.bViewerTurn && CommandUi.Mode == ES09CommandMode::CombatDefense;
   } else if (bCombat) {
     Run(Attack, ES09StripStep::AttackReveal, true);
-  } else if (CombatStage.IsActive()) {
-    Run(Attack, CombatStage.ShowsOutcome(NowMs()) ? ES09StripStep::AttackResult : ES09StripStep::AttackReveal, true);
+  } else if (MatchPresentation->CombatStage.IsActive()) {
+    Run(Attack, MatchPresentation->CombatStage.ShowsOutcome(NowMs()) ? ES09StripStep::AttackResult : ES09StripStep::AttackReveal, true);
   } else if (CommandUi.Mode == ES09CommandMode::AttackDraft) {
     Run(Attack, ES09StripStep::AttackDeclare, false);
   } else if (CommandUi.Mode == ES09CommandMode::SchemeChoice) {
@@ -1704,7 +1719,9 @@ void AS08FlowGameMode::BuildUmHand() {
   UUmGameHud* Game = UmHudRoot ? UmHudRoot->GetGameHud() : nullptr;
   if (!UmHud.IsValid() || !Game) return;
   if (UmHud->Blocks.IsSlate(FName(TEXT("hand")))) {
+#if !UE_BUILD_SHIPPING
     ArtHud.PendingTrace.Add(TEXT("HUD-HAND-UMG impl=slate reason=-S08SlateHud=hand"));
+#endif
     return;
   }
   UUmHudHand* Hand = CreateWidget<UUmHudHand>(Game, UUmHudHand::WidgetClass());
@@ -1740,7 +1757,7 @@ bool AS08FlowGameMode::RefreshUmHand() {
   const FS09PlayerPanel* Own = Hud.ViewerPanel();
   // the own hero slug: the scan keys heroSlug:cardSlug and the back (kept when the hero leaves the projection)
   if (Own) {
-    for (const FS08BoardFighter& F : Fighters) {
+    for (const FS08BoardFighter& F : MatchState.Fighters) {
       if (F.OwnerId != Own->PlayerId || F.HeroSlug.IsEmpty()) continue;
       R.HandHeroSlug = F.HeroSlug;
       if (F.bIsHero) break;
@@ -1749,10 +1766,10 @@ bool AS08FlowGameMode::RefreshUmHand() {
   UmHudHand::FGatherIn In;
   In.Own = Own;
   In.Ui = &CommandUi;
-  In.Fighters = &Fighters;
+  In.Fighters = &MatchState.Fighters;
   In.ViewerId = ViewerIdNow();
   In.InspectedIndex = bInspecting && InspectedSource == 0 ? InspectedHandIndex : -1;
-  In.bLowered = HandLower.IsLowered();
+  In.bLowered = MatchPresentation->HandLower.IsLowered();
   In.bStartHand = Hud.TurnCount <= 1;
   In.HeroSlug = R.HandHeroSlug;
   FUmHandModel Model = UmHudHand::Gather(In);
@@ -1925,11 +1942,11 @@ void AS08FlowGameMode::RefreshUmDecks() {
   In.Opp = Hud.OpponentPanel();
   if (In.Own) {
     In.OwnHero = PlayerHeroName(In.Own->PlayerId);
-    In.OwnSlug = UmDeckHeroSlug(Fighters, In.Own->PlayerId);
+    In.OwnSlug = UmDeckHeroSlug(MatchState.Fighters, In.Own->PlayerId);
   }
   if (In.Opp) {
     In.OppHero = PlayerHeroName(In.Opp->PlayerId);
-    In.OppSlug = UmDeckHeroSlug(Fighters, In.Opp->PlayerId);
+    In.OppSlug = UmDeckHeroSlug(MatchState.Fighters, In.Opp->PlayerId);
   }
   In.Lists = &DeckLists;
   const FS08FlowController::EDeckListsState State =
@@ -2079,30 +2096,30 @@ void AS08FlowGameMode::RefreshUmCombat() {
   In.NowMs = NowMs();
   In.NowSec = FPlatformTime::Seconds();
   In.SpeedMul = CombatSpeedMul();
-  In.Stage = &CombatStage;
+  In.Stage = &MatchPresentation->CombatStage;
   const FS08CombatInfo& Combat = CommandUi.Combat;
   In.bResolvePhase = Hud.Phase == TEXT("COMBAT_RESOLVE");
   In.bOpen = Combat.bPresent && (Hud.Phase == TEXT("COMBAT") || In.bResolvePhase);
   In.AppliedSeq = Hud.SequenceNumber;
   In.Combat = Combat;
   // the fighters of the combat shown: the staging's while it runs, else combatInfo's
-  const bool bStaged = CombatStage.IsActive();
-  const FString AttackerId = bStaged ? CombatStage.GetInput().AttackerId : Combat.AttackerId;
-  const FString TargetId = bStaged ? CombatStage.GetInput().TargetId : Combat.TargetFighterId;
+  const bool bStaged = MatchPresentation->CombatStage.IsActive();
+  const FString AttackerId = bStaged ? MatchPresentation->CombatStage.GetInput().AttackerId : Combat.AttackerId;
+  const FString TargetId = bStaged ? MatchPresentation->CombatStage.GetInput().TargetId : Combat.TargetFighterId;
   auto Fighter = [this](const FString& Id, const FString& Fallback) {
     FUmCombatFighter Out;
     Out.Id = Id;
     Out.Name = Fallback;
-    const FS08BoardFighter* F = Fighters.FindByPredicate([&Id](const FS08BoardFighter& X) { return X.Id == Id; });
+    const FS08BoardFighter* F = MatchState.Fighters.FindByPredicate([&Id](const FS08BoardFighter& X) { return X.Id == Id; });
     if (!F) return Out;
     Out.Name = UmWorldLayer::DisplayName(*F).ToString();
     Out.OwnerId = F->OwnerId;
     Out.TeamSlot = BoardActor && BoardActor->TeamOfFighter(*F) == ES08TeamSlot::P2 ? 1 : 0;
-    Out.DeckSlug = UmDeckHeroSlug(Fighters, F->OwnerId);
+    Out.DeckSlug = UmDeckHeroSlug(MatchState.Fighters, F->OwnerId);
     return Out;
   };
-  In.Attacker = Fighter(AttackerId, bStaged ? CombatStage.GetInput().AttackerLabel : FString());
-  In.Target = Fighter(TargetId, bStaged ? CombatStage.GetInput().TargetLabel : FString());
+  In.Attacker = Fighter(AttackerId, bStaged ? MatchPresentation->CombatStage.GetInput().AttackerLabel : FString());
+  In.Target = Fighter(TargetId, bStaged ? MatchPresentation->CombatStage.GetInput().TargetLabel : FString());
   if (In.bOpen) {
     In.AttackCard = UmCombatCard(Hud, Combat.bHasAttackerCard ? Combat.AttackerCardId : FString());
     In.DefenseCard = UmCombatCard(Hud, Combat.bHasDefenderCard ? Combat.DefenderCardId : FString());
@@ -2110,7 +2127,7 @@ void AS08FlowGameMode::RefreshUmCombat() {
   // the own defender in the defense window: the draft, the reasons and the server-anchored deadline (HB-31)
   if (In.bOpen && !In.bResolvePhase && CommandUi.Mode == ES09CommandMode::CombatDefense) {
     In.DraftDefenseId = CommandUi.DefenseCardId;
-    In.bHasLegalDefense = !Flow.IsValid() || CommandUi.HasLegalDefenseCard(Flow->GetAppliedSnapshot(), Fighters);
+    In.bHasLegalDefense = !Flow.IsValid() || CommandUi.HasLegalDefenseCard(Flow->GetAppliedSnapshot(), MatchState.Fighters);
     In.BusyWhy = HudBusyReason();
     if (Combat.bHasTimeoutAt) {
       const FString Key = FString::Printf(TEXT("%lld"), Combat.TimeoutAt.GetTicks());
@@ -2184,7 +2201,7 @@ void AS08FlowGameMode::TickUmScreenShots() {
   TArray<TPair<FString, FString>> Shown;
   // the GAME screen (UUmGameHud): the state as WriteUmHudShotLines names it
   if (UmHudRoot && UmHudRoot->GetGameHud() && R.Blocks.UmgRoot() && Hud.bValid && !UmFlowScreensCoverLegacy()) {  // VS-7 S3: not under ROOM / LOADING
-    const bool bCombat = CommandUi.Combat.bPresent || CombatStage.IsActive();
+    const bool bCombat = CommandUi.Combat.bPresent || MatchPresentation->CombatStage.IsActive();
     const bool bPending = CommandUi.Mode == ES09CommandMode::PendingChoice;
     Shown.Add(TPair<FString, FString>(TEXT("UI-SCR-GAME"), Hud.bGameOver ? TEXT("over")
                                                            : bCombat     ? TEXT("combat")
@@ -2226,7 +2243,9 @@ void AS08FlowGameMode::BuildUmPending() {
     }
   };
   if (R.Blocks.IsSlate(FName(TEXT("pending")))) {
+#if !UE_BUILD_SHIPPING
     ArtHud.PendingTrace.Add(TEXT("HUD-PENDING-UMG impl=slate reason=-S08SlateHud=pending"));
+#endif
   } else {
     UUmHudPending* P = CreateWidget<UUmHudPending>(Game, UUmHudPending::WidgetClass());
     if (!P || !Game->SetBlock(EUmGameSlot::Pending, P)) {
@@ -2254,10 +2273,10 @@ void AS08FlowGameMode::BuildUmPending() {
           FString Reason;
           if (S.CommandUi.IsPendingMovePlace() && S.CommandUi.PendingChoice.bRestoreFullHealth) {
             TArray<FString> Legal;
-            S.CommandUi.PendingLegalFighters(S.Fighters, Legal);
+            S.CommandUi.PendingLegalFighters(S.MatchState.Fighters, Legal);
             if (Legal.Num() > 1 && Legal.IsValidIndex(Index) && S.CommandUi.PendingFighterId.IsEmpty() &&
-                S.CommandUi.SelectPendingFighter(Legal[Index], S.EffectiveSnapshot(), S.Fighters, Reason)) {
-              S.CommandUi.PendingCells = S.CommandUi.ComputePendingCells(S.EffectiveSnapshot(), S.BoardModel, S.Fighters);
+                S.CommandUi.SelectPendingFighter(Legal[Index], S.EffectiveSnapshot(), S.MatchState.Fighters, Reason)) {
+              S.CommandUi.PendingCells = S.CommandUi.ComputePendingCells(S.EffectiveSnapshot(), S.MatchState.BoardModel, S.MatchState.Fighters);
               if (S.BoardActor) S.BoardActor->SetSelectedFighter(Legal[Index], S.CommandUi.PendingCells);
               FS08Trace::Write(FString::Printf(TEXT("HUD-PENDING revive fighter=%s"), *Legal[Index]));
               S.RefreshHud();
@@ -2318,7 +2337,9 @@ void AS08FlowGameMode::BuildUmPending() {
     }
   }
   if (R.Blocks.IsSlate(FName(TEXT("slot")))) {
+#if !UE_BUILD_SHIPPING
     ArtHud.PendingTrace.Add(TEXT("HUD-SLOT-UMG impl=slate reason=-S08SlateHud=slot"));
+#endif
     return;
   }
   UUmHudSourceSlot* W = CreateWidget<UUmHudSourceSlot>(Game, UUmHudSourceSlot::WidgetClass());
@@ -2404,8 +2425,8 @@ void AS08FlowGameMode::RefreshUmPending() {
   In.ViewerId = ViewerIdNow();
   In.Ui = &CommandUi;
   In.Presenter = &PendingPresenter;
-  In.bCombatStaging = CombatStage.IsActive();
-  In.bHeldBySlot = CardSlot.HoldsEffect() &&
+  In.bCombatStaging = MatchPresentation->CombatStage.IsActive();
+  In.bHeldBySlot = MatchPresentation->CardSlot.HoldsEffect() &&
                    (CommandUi.Mode == ES09CommandMode::PendingChoice || CommandUi.Mode == ES09CommandMode::DiscardDraft);
   const UUmHudStatusLine* Status = R.TopStrip.GetStatus();
   In.bStatusSaysOpp = Status && Status->IsShown() && !UmHudBlockOnSlate(TEXT("status"));
@@ -2445,20 +2466,20 @@ void AS08FlowGameMode::RefreshUmPending() {
     }
   }
   if (Head && !Head->CardOwnerId.IsEmpty()) {
-    In.OwnHeroSlug = UmDeckHeroSlug(Fighters, Head->CardOwnerId);
+    In.OwnHeroSlug = UmDeckHeroSlug(MatchState.Fighters, Head->CardOwnerId);
   } else if (const FS09PlayerPanel* Own = Hud.ViewerPanel()) {
-    In.OwnHeroSlug = UmDeckHeroSlug(Fighters, Own->PlayerId);
+    In.OwnHeroSlug = UmDeckHeroSlug(MatchState.Fighters, Own->PlayerId);
   }
   if (CommandUi.Mode == ES09CommandMode::PendingChoice && Flow.IsValid()) {
     const FS08Snapshot& Snap = EffectiveSnapshot();
-    const FS09PendingMovePrompt Move = CommandUi.DescribePendingMovePlace(BoardModel, Fighters);
+    const FS09PendingMovePrompt Move = CommandUi.DescribePendingMovePlace(MatchState.BoardModel, MatchState.Fighters);
     if (Move.bValid) {
       In.MovePrompt = Move.Prompt;
       In.bCanStay = Move.bCanStay;
     }
     if (CommandUi.IsPendingMovePlace() && CommandUi.PendingChoice.bRestoreFullHealth) {
       TArray<FString> Legal;
-      CommandUi.PendingLegalFighters(Fighters, Legal);
+      CommandUi.PendingLegalFighters(MatchState.Fighters, Legal);
       for (const FString& Id : Legal) {
         const FS08BoardFighter* Fighter = FindFighter(Id);
         In.ReviveLabels.Add(Fighter ? UmWorldLayer::DisplayName(*Fighter).ToString() : Id);
@@ -2473,7 +2494,7 @@ void AS08FlowGameMode::RefreshUmPending() {
       if (!Last->FighterId.IsEmpty()) {
         if (const FS08BoardFighter* F = FindFighter(Last->FighterId)) In.RememberedChoice = UmWorldLayer::DisplayName(*F).ToString();
       }
-      if (In.RememberedChoice.IsEmpty() && Last->bHasCell) In.RememberedChoice = BoardModel.CellLabel(Last->CellX, Last->CellY);
+      if (In.RememberedChoice.IsEmpty() && Last->bHasCell) In.RememberedChoice = MatchState.BoardModel.CellLabel(Last->CellX, Last->CellY);
       if (In.RememberedChoice.IsEmpty() && Last->OptionIndex >= 0) {
         for (const FS08PendingOption& O : CommandUi.PendingChoice.Options) {
           if (O.Index == Last->OptionIndex) In.RememberedChoice = UmHudPending::ChoiceLabel(CommandUi.PendingChoice, O, In.bRu);
@@ -2545,22 +2566,22 @@ void AS08FlowGameMode::TickUmSourceSlot() {
   Frame.OriginSu = SlotRect.bIsValid ? FVector2D(SlotRect.Min) : FVector2D(Frame.CardSu.Min);
   W->SetFrame(Frame);
   const int64 Now = NowMs();
-  const FS09SlotCard& C = CardSlot.GetCard();
+  const FS09SlotCard& C = MatchPresentation->CardSlot.GetCard();
   FUmSlotModel M;
-  M.bShow = CardSlot.IsVisible() && Hud.bValid && !IsResultScreenShown();
-  M.Revision = CardSlot.GetRevision();
+  M.bShow = MatchPresentation->CardSlot.IsVisible() && Hud.bValid && !IsResultScreenShown();
+  M.Revision = MatchPresentation->CardSlot.GetRevision();
   M.Seq = C.Seq;
-  M.Phase = UmHudSourceSlot::PhaseOf(CardSlot.GetState());
+  M.Phase = UmHudSourceSlot::PhaseOf(MatchPresentation->CardSlot.GetState());
   M.Card = C.Card;
   M.bFace = !C.Card.bHidden && !C.Card.Name.IsEmpty();
-  M.HeroSlug = UmDeckHeroSlug(Fighters, C.OwnerId);
+  M.HeroSlug = UmDeckHeroSlug(MatchState.Fighters, C.OwnerId);
   M.Ribbon = C.Ribbon;
   M.bOpponent = C.bOpponent;
   M.OwnerName = UmWorldLayer::DisplayNameOf(PlayerHeroName(C.OwnerId));
   M.Boost = C.Ribbon == ES09SlotRibbon::Boosted && C.Card.bHasBoostValue ? C.Card.BoostValue : UmCardWidget::NoBoostChip;
-  M.FlyT = CardSlot.FlyT(Now);
-  if (CardSlot.HoldsEffect() && CardSlot.GetState() == ES09SlotState::Hold) {
-    const double Left = static_cast<double>(CardSlot.ReleaseAtMs() - Now);
+  M.FlyT = MatchPresentation->CardSlot.FlyT(Now);
+  if (MatchPresentation->CardSlot.HoldsEffect() && MatchPresentation->CardSlot.GetState() == ES09SlotState::Hold) {
+    const double Left = static_cast<double>(MatchPresentation->CardSlot.ReleaseAtMs() - Now);
     M.HoldFrac = FMath::Clamp(1.0f - static_cast<float>(Left / FS09SourceSlot::OppSchemeHoldMs), 0.0f, 1.0f);
   }
   // a new card: where it flies from (ВР-VS4-12) - the own card from where the hand drew it (the hand drops its own
@@ -2629,14 +2650,20 @@ void AS08FlowGameMode::TickUmFeed() {
   const double Now = static_cast<double>(NowMs());
   const bool bAborted = Flow.IsValid() && Flow->GetStage() == ES08Stage::Started && Flow->IsRoomAborted();
   const float PxPerSu = R.Layout.PxPerSu > 0.0f ? R.Layout.PxPerSu : 1.0f;
-  // a new match (the rematch «Сыграть ещё», a new room): the old game's log lines and turn table go
+  // a new match (the rematch «Сыграть ещё», a new room): delegate through UUmScreenRouter::ResetOnNewMatch
   if (Flow.IsValid() && !Flow->GetRoom().GameId.IsEmpty() && Flow->GetRoom().GameId != R.FeedGameId) {
-    if (!R.FeedGameId.IsEmpty()) {
-      if (UUmHudLog* L = R.Feed.GetLog()) L->Clear();
-      R.SeqTurns.Reset();
-      FS08Trace::Write(FString::Printf(TEXT("HUD-LOG clear game=%s"), *Flow->GetRoom().GameId));
+    const FString NewGameId = Flow->GetRoom().GameId;
+    if (UUmScreenRouter* Router = UmHudRoot ? UmHudRoot->GetScreenRouter() : nullptr; Router && Flow->GetStage() == ES08Stage::Started) {
+      Router->ResetOnNewMatch(NewGameId);
     }
-    R.FeedGameId = Flow->GetRoom().GameId;
+    if (R.FeedGameId != NewGameId) {
+      if (!R.FeedGameId.IsEmpty()) {
+        if (UUmHudLog* L = R.Feed.GetLog()) L->Clear();
+        R.SeqTurns.Reset();
+        FS08Trace::Write(FString::Printf(TEXT("HUD-LOG clear game=%s"), *NewGameId));
+      }
+      R.FeedGameId = NewGameId;
+    }
   }
   // the turn of each applied seq (the log's «Х{n}»: the turn the event happened in)
   if (Hud.bValid && (R.SeqTurns.Num() == 0 || R.SeqTurns.Last().Seq != Hud.SequenceNumber)) {
@@ -2696,7 +2723,7 @@ void AS08FlowGameMode::TickUmFeed() {
   In.bLive = Hud.bValid && !Hud.bGameOver && !bAborted && !IsResultScreenShown();
   In.NowMs = Now;
   In.bReduced = MoveMotion.bReducedMotion;
-  In.bCombat = CommandUi.Combat.bPresent || CombatStage.IsActive();
+  In.bCombat = CommandUi.Combat.bPresent || MatchPresentation->CombatStage.IsActive();
   const UUmHudBanner* Banner = R.TopStrip.GetBanner();
   In.bBannerShown = Banner && Banner->GetAlpha() > 0.0f;
   const UUmHudStatusLine* Status = R.TopStrip.GetStatus();
@@ -2864,7 +2891,7 @@ void AS08FlowGameMode::UmHudLogEffect(const FS09LastEffect& Area) {
     if (R.SeqTurns[I].Seq <= Area.Seq) E.Turn = R.SeqTurns[I].Turn;
   }
   // the stripe: the owner's team as the board draws it
-  const FS08BoardFighter* AreaOwner = Fighters.FindByPredicate([&Area](const FS08BoardFighter& F) { return F.OwnerId == Area.PlayerId; });
+  const FS08BoardFighter* AreaOwner = MatchState.Fighters.FindByPredicate([&Area](const FS08BoardFighter& F) { return F.OwnerId == Area.PlayerId; });
   if (AreaOwner && BoardActor) {
     const ES08TeamSlot Look =
         S08TeamLook(BoardActor->TeamOfFighter(*AreaOwner), AreaOwner->OwnerId == ViewerIdNow(), BoardActor->GetTeamColorMode());
@@ -2913,7 +2940,7 @@ void AS08FlowGameMode::UmHudLogTrail(const FS09LastMovement& Trail, const FStrin
   // the stripe: the acting player's team as the board draws it (absolute or -S08TeamColorMode relative)
   const FString ViewerId = ViewerIdNow();
   const FS08BoardFighter* Mover = Trail.Moves.Num() > 0 ? FindFighter(Trail.Moves[0].FighterId) : nullptr;
-  if (!Mover) Mover = Fighters.FindByPredicate([&Trail](const FS08BoardFighter& F) { return F.OwnerId == Trail.PlayerId; });
+  if (!Mover) Mover = MatchState.Fighters.FindByPredicate([&Trail](const FS08BoardFighter& F) { return F.OwnerId == Trail.PlayerId; });
   if (Mover && BoardActor) {
     E.TeamSlot =
         S08TeamLook(BoardActor->TeamOfFighter(*Mover), Mover->OwnerId == ViewerId, BoardActor->GetTeamColorMode()) == ES08TeamSlot::P2 ? 1 : 0;
@@ -2950,7 +2977,7 @@ void AS08FlowGameMode::UmHudLogTrail(const FS09LastMovement& Trail, const FStrin
         const FS08BoardFighter* F = FindFighter(Id);
         return F ? UmWorldLayer::DisplayName(*F).ToString() : Id;
       },
-      [this](const FIntPoint& Cell) { return BoardModel.CellLabel(Cell.X, Cell.Y); }, E.Text, E.Full, &E.Shorter,
+      [this](const FIntPoint& Cell) { return MatchState.BoardModel.CellLabel(Cell.X, Cell.Y); }, E.Text, E.Full, &E.Shorter,
       bStepOfPrevious);
   R.Feed.PushLog(E, static_cast<double>(NowMs()));
   FS08Trace::Write(FString::Printf(TEXT("HUD-LOG add seq=%d turn=%d team=%d card=%d step=%d moves=%d total=%d"), E.Seq, E.Turn,
@@ -3021,15 +3048,15 @@ bool AS08FlowGameMode::UmHudSyncHandLimit() {
 void AS08FlowGameMode::UmHudRefuseCell(int32 CellX, int32 CellY) {
   if (!UmHud.IsValid() || !UmHud->Feed.ToastOnUmg() || !UmHud->bLayout) return;
   FVector2D Screen(0.0, 0.0);
-  if (!ProjectToViewport(BoardModel.CellToWorld(CellX, CellY), Screen)) return;
+  if (!ProjectToViewport(MatchState.BoardModel.CellToWorld(CellX, CellY), Screen)) return;
   const float Px = UmHud->Layout.PxPerSu > 0.0f ? UmHud->Layout.PxPerSu : 1.0f;
   // V-08: the badge over the refused space (350 ms, a transient mark that may cover the field); VS-6 FX-10: sized by
   // the space on screen - clamp(0.3 x its diameter, 24, 32) px (S08FieldFx::RefuseBadgePx), a repeat < 300 ms keeps it
   FVector2D Edge(0.0, 0.0);
-  const bool bEdge = ProjectToViewport(BoardModel.CellToWorld(CellX, CellY) + FVector(41.0f, 0.0f, 0.0f), Edge);
+  const bool bEdge = ProjectToViewport(MatchState.BoardModel.CellToWorld(CellX, CellY) + FVector(41.0f, 0.0f, 0.0f), Edge);
   const float BadgePx = S08FieldFx::RefuseBadgePx(bEdge ? 2.0f * static_cast<float>((Edge - Screen).Size()) : 100.0f);
   const bool bShown = UmHud->Feed.ShowBadge(Screen / Px - UmHud->OriginSu, static_cast<double>(NowMs()), BadgePx / Px);
-  FS08Trace::Write(FString::Printf(TEXT("HUD-REFUSE at=cell cell=%s px=%.0f restart=%d"), *BoardModel.CellLabel(CellX, CellY),
+  FS08Trace::Write(FString::Printf(TEXT("HUD-REFUSE at=cell cell=%s px=%.0f restart=%d"), *MatchState.BoardModel.CellLabel(CellX, CellY),
                                    BadgePx, bShown ? 1 : 0));
 }
 
@@ -3067,7 +3094,9 @@ void AS08FlowGameMode::BuildUmActions() {
   if (!UmHud.IsValid() || !Game) return;
   FUmHudRuntime& R = *UmHud;
   if (R.Blocks.IsSlate(FName(TEXT("actions")))) {
+#if !UE_BUILD_SHIPPING
     ArtHud.PendingTrace.Add(TEXT("HUD-ACTIONS impl=slate reason=-S08SlateHud=actions"));
+#endif
     return;
   }
   UUmHudActions* W = CreateWidget<UUmHudActions>(GetWorld(), UUmHudActions::WidgetClass());
@@ -3142,7 +3171,7 @@ void AS08FlowGameMode::RefreshUmActions() {
     FS09Reason Key;
     if (!CommandUi.CanBeginManeuver(Snap, Reason, Key)) In.BeginRefusal = Key;
     In.EndTurn = In.Busy.IsSet() ? In.Busy : CommandUi.EndTurnReason(Snap);
-    In.bNoScheme = Hud.bViewerTurn && CommandUi.CountPlayableSchemes(Snap, Fighters) <= 0;
+    In.bNoScheme = Hud.bViewerTurn && CommandUi.CountPlayableSchemes(Snap, MatchState.Fighters) <= 0;
   }
   In.bCombat = CommandUi.Combat.bPresent;
   In.bKeyHints = UmKeyHintsNow();
@@ -3212,18 +3241,24 @@ void AS08FlowGameMode::TickUmZoneBadges() {
     if (!W) return;
     W->AddToViewport(0);  // the board layer: under the UMG HUD root (layer 1)
     R.Zones = W;
+#if !UE_BUILD_SHIPPING
     FS08Trace::Write(TEXT("HUD-ZONES created=1 layer=0 rollback=-S08SlateHud=zone"));
+#endif
   }
   UUmZoneBadges* W = R.Zones.Get();
   FUmZoneBadgeInput In;
   float MX = -1.0f, MY = -1.0f;
   const bool bMouse = PC->GetMousePosition(MX, MY);
   // hidden: no live board, the result, a combat on screen, a modal over the field, the pointer over a HUD block
-  // AUD-P1-32 (Contract 2.3): block board raypicks while any modal or flow screen covers the board
-  const bool bBlocked = !Hud.bValid || IsResultScreenShown() || Hud.bGameOver ||
-                        (Flow.IsValid() && Flow->IsRoomAborted()) || UmEndOwnsInput() || UmPauseShown() ||
-                        UmInspectShown() || UmFlowScreensCoverLegacy() || CommandUi.Combat.bPresent ||
-                        CombatStage.IsActive() || bInspecting || DeckPanel.IsOpen() || !bMouse || CursorOverHud();
+  // AUD-P1-32 / ROAD-02 (Contract 2.3): delegate modal gate through UUmScreenRouter::HasModalInput
+  const UUmScreenRouter* Router = UmHudRoot ? UmHudRoot->GetScreenRouter() : nullptr;
+  const bool bModalBlocks =
+      Router ? UUmScreenRouter::HasModalInput(Router->QueryModalState(
+                   Hud.bGameOver, IsResultScreenShown(), Flow.IsValid() && Flow->IsRoomAborted(), UmPauseShown(), UmEndHoldsRoute()))
+             : (IsResultScreenShown() || Hud.bGameOver || (Flow.IsValid() && Flow->IsRoomAborted()) || UmEndOwnsInput() ||
+                UmPauseShown() || UmInspectShown() || UmFlowScreensCoverLegacy());
+  const bool bBlocked = !Hud.bValid || bModalBlocks || CommandUi.Combat.bPresent || MatchPresentation->CombatStage.IsActive() ||
+                        bInspecting || DeckPanel.IsOpen() || !bMouse || CursorOverHud();
   if (!bBlocked) {
     // the pick only when the pointer moved or every few frames (a still pointer over a moving camera)
     const FVector2D Mouse(MX, MY);
@@ -3234,17 +3269,18 @@ void AS08FlowGameMode::TickUmZoneBadges() {
       R.ZoneCell = FIntPoint(-1, -1);
       PickBoardUnderCursor(PC, R.ZoneCell, FighterId);
     }
-    const FS08Cell* Cell = R.ZoneCell.X >= 0 ? BoardModel.CellAt(R.ZoneCell.X, R.ZoneCell.Y) : nullptr;
+    const FS08Cell* Cell = R.ZoneCell.X >= 0 ? MatchState.BoardModel.CellAt(R.ZoneCell.X, R.ZoneCell.Y) : nullptr;
     FVector2D Centre;
-    const FVector World = Cell ? BoardModel.CellToWorld(R.ZoneCell.X, R.ZoneCell.Y) : FVector::ZeroVector;
-    if (Cell && BoardModel.IsBoardSpace(R.ZoneCell.X, R.ZoneCell.Y) && ProjectToViewport(World, Centre)) {
-      const float RadiusUU = BoardModel.bHasTopology ? BoardModel.LayoutFrame.SpaceRadiusUU() : 0.5f * FS08BoardModel::CellSizeUU;
+    const FVector World = Cell ? MatchState.BoardModel.CellToWorld(R.ZoneCell.X, R.ZoneCell.Y) : FVector::ZeroVector;
+    if (Cell && MatchState.BoardModel.IsBoardSpace(R.ZoneCell.X, R.ZoneCell.Y) && ProjectToViewport(World, Centre)) {
+      const float RadiusUU =
+          MatchState.BoardModel.bHasTopology ? MatchState.BoardModel.LayoutFrame.SpaceRadiusUU() : 0.5f * FS08BoardModel::CellSizeUU;
       FVector2D Ex, Ey;
       float RadiusPx = 0.0f;
       if (ProjectToViewport(World + FVector(RadiusUU, 0.0f, 0.0f), Ex)) RadiusPx = FMath::Max(RadiusPx, static_cast<float>((Ex - Centre).Size()));
       if (ProjectToViewport(World + FVector(0.0f, RadiusUU, 0.0f), Ey)) RadiusPx = FMath::Max(RadiusPx, static_cast<float>((Ey - Centre).Size()));
       In.bShow = RadiusPx > 0.0f;
-      In.SpaceId = Cell->SpaceId.IsEmpty() ? BoardModel.CellLabel(R.ZoneCell.X, R.ZoneCell.Y) : Cell->SpaceId;
+      In.SpaceId = Cell->SpaceId.IsEmpty() ? MatchState.BoardModel.CellLabel(R.ZoneCell.X, R.ZoneCell.Y) : Cell->SpaceId;
       for (const FString& Z : Cell->Zones) In.Keys.Add(FName(*Z.ToLower()));
       In.CentrePx = Centre;
       In.RadiusPx = RadiusPx;
@@ -3275,7 +3311,9 @@ void AS08FlowGameMode::BuildUmInspect() {
   if (!UmHud.IsValid() || !UmHudRoot || !UmHudRoot->Modals) return;
   FUmHudRuntime& R = *UmHud;
   if (R.Blocks.IsSlate(FName(TEXT("inspect")))) {
+#if !UE_BUILD_SHIPPING
     ArtHud.PendingTrace.Add(TEXT("HUD-INSPECT-UMG impl=slate reason=-S08SlateHud=inspect"));
+#endif
     return;
   }
   UUmScreenInspect* S = CreateWidget<UUmScreenInspect>(UmHudRoot, UUmScreenInspect::WidgetClass());
@@ -3310,6 +3348,36 @@ void AS08FlowGameMode::BuildUmInspect() {
     FS08Trace::Write(FString::Printf(TEXT("INSPECT page index=%d"), DeckIndex));
   };
   S->SetInput(HudPress, MoveTemp(In));
+  if (UUmScreenRouter* Router = UmHudRoot->EnsureScreenRouter()) {
+    Router->RegisterGameInspect(S);
+    Router->AddLeaveHook(FName(TEXT("hud-inspect")), [WeakThis](const TCHAR* /*Reason*/) {
+      AS08FlowGameMode* Self = WeakThis.Get();
+      if (!Self || !Self->UmHud.IsValid()) return;
+      Self->bInspecting = false;
+      Self->InspectedHandIndex = -1;
+      Self->UmHud->bInspectDeck = false;
+      Self->UmHud->InspectKey.Reset();
+      Self->UmHud->InspectSeenHead.Reset();
+    });
+    Router->AddNewMatchHook(FName(TEXT("hud-feed")), [WeakThis](const FString& GameId) {
+      AS08FlowGameMode* Self = WeakThis.Get();
+      if (!Self || !Self->UmHud.IsValid()) return;
+      FUmHudRuntime& HudRt = *Self->UmHud;
+      Self->bInspecting = false;
+      Self->InspectedHandIndex = -1;
+      HudRt.bInspectDeck = false;
+      HudRt.InspectKey.Reset();
+      HudRt.InspectSeenHead.Reset();
+      if (!GameId.IsEmpty() && GameId != HudRt.FeedGameId) {
+        if (!HudRt.FeedGameId.IsEmpty()) {
+          if (UUmHudLog* L = HudRt.Feed.GetLog()) L->Clear();
+          HudRt.SeqTurns.Reset();
+          FS08Trace::Write(FString::Printf(TEXT("HUD-LOG clear game=%s"), *GameId));
+        }
+        HudRt.FeedGameId = GameId;
+      }
+    });
+  }
   FString Missing;
   ArtHud.PendingTrace.Add(FString::Printf(TEXT("HUD-INSPECT-UMG impl=umg created=1 source=%s parts=%d missing=%s"), *S->SourceName(),
                                           S->HasAllParts(&Missing) ? 1 : 0, Missing.IsEmpty() ? TEXT("-") : *Missing));
@@ -3325,11 +3393,11 @@ FUmInspectContext AS08FlowGameMode::UmInspectContextNow() const {
   C.Opp = Hud.OpponentPanel();
   if (C.Own) {
     C.OwnHero = PlayerHeroName(C.Own->PlayerId);
-    C.OwnSlug = UmDeckHeroSlug(Fighters, C.Own->PlayerId);
+    C.OwnSlug = UmDeckHeroSlug(MatchState.Fighters, C.Own->PlayerId);
   }
   if (C.Opp) {
     C.OppHero = PlayerHeroName(C.Opp->PlayerId);
-    C.OppSlug = UmDeckHeroSlug(Fighters, C.Opp->PlayerId);
+    C.OppSlug = UmDeckHeroSlug(MatchState.Fighters, C.Opp->PlayerId);
   }
   C.Lists = &DeckLists;
   return C;
@@ -3381,9 +3449,15 @@ void AS08FlowGameMode::TickUmInspect() {
   FUmHudRuntime& R = *UmHud;
   UUmScreenInspect* S = R.Inspect.Get();
   S->ApplyCanvas(R.Layout.CanvasSu, R.Layout.bClassS, R.Layout.PxPerSu);
-  // AUD-P0-26 (Contract 2.3): close INSPECT whenever a higher-priority modal (Reconnect / Aborted / GameOver / Pause) is active
-  const bool bHigherModal = UmEndOwnsInput() || UmPauseShown() || IsResultScreenShown() || Hud.bGameOver ||
-                            (Flow.IsValid() && Flow->IsRoomAborted());
+  // AUD-P0-26 / ROAD-02 (Contract 2.3): close INSPECT whenever a higher-priority modal (Reconnect / Aborted / GameOver / Pause) is active
+  const UUmScreenRouter* Router = UmHudRoot ? UmHudRoot->GetScreenRouter() : nullptr;
+  const FUmModalState ModalState =
+      Router ? Router->QueryModalState(Hud.bGameOver, IsResultScreenShown(), Flow.IsValid() && Flow->IsRoomAborted(), UmPauseShown(),
+                                       UmEndHoldsRoute())
+             : FUmModalState{UmEndOwnsInput(), Hud.bGameOver, IsResultScreenShown(), Flow.IsValid() && Flow->IsRoomAborted(),
+                             UmHudRoot && UmHudRoot->IsConfirmOpen(), UmHudRoot ? UmHudRoot->GetConfirmOwnerUiId() : FString(),
+                             UmPauseShown(), S->IsOpen(), UmFlowScreensCoverLegacy()};
+  const bool bHigherModal = ModalState.IsEndBlockingLowerModals() || ModalState.bPauseShown;
   if (bHigherModal && bInspecting) {
     bInspecting = false;
     R.bInspectDeck = false;
@@ -3418,9 +3492,15 @@ void AS08FlowGameMode::TickUmInspect() {
 
 bool AS08FlowGameMode::UmInspectOwnsInput() {
   if (!UmInspectOnUmg() || !Flow.IsValid() || Flow->GetStage() != ES08Stage::Started) return false;
-  // AUD-P0-26 (Contract 2.3): yield to higher-priority modals (Reconnect / Aborted / GameOver / Pause)
-  const bool bHigherModal = UmEndOwnsInput() || UmPauseShown() || IsResultScreenShown() || Hud.bGameOver || Flow->IsRoomAborted();
+  // AUD-P0-26 / ROAD-02 (Contract 2.3): yield to higher-priority modals (Reconnect / Aborted / GameOver / Pause)
   UUmScreenInspect* S = UmHud->Inspect.Get();
+  const UUmScreenRouter* Router = UmHudRoot ? UmHudRoot->GetScreenRouter() : nullptr;
+  const FUmModalState ModalState =
+      Router ? Router->QueryModalState(Hud.bGameOver, IsResultScreenShown(), Flow->IsRoomAborted(), UmPauseShown(), UmEndHoldsRoute())
+             : FUmModalState{UmEndOwnsInput(), Hud.bGameOver, IsResultScreenShown(), Flow->IsRoomAborted(),
+                             UmHudRoot && UmHudRoot->IsConfirmOpen(), UmHudRoot ? UmHudRoot->GetConfirmOwnerUiId() : FString(),
+                             UmPauseShown(), S && S->IsOpen(), UmFlowScreensCoverLegacy()};
+  const bool bHigherModal = ModalState.IsEndBlockingLowerModals() || ModalState.bPauseShown;
   if (bHigherModal) {
     if (S && S->IsOpen()) S->Close(TEXT("modal-priority"));
     bInspecting = false;

@@ -21,6 +21,11 @@ from test_pipeline import TESTS, sha, tp
 from test_static_candidate import png
 from test_um_master import fake_masters
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 sys.path.insert(0, str(TESTS.parent))
 import skeletal_adopt  # noqa: E402
 import skeletal_adopt_formats as formats  # noqa: E402
@@ -36,8 +41,7 @@ MAPS = {"BC": "sRGB 8-bit", "N": "linear, DirectX for UE (green inverted), UE: T
 
 
 def write_json(path: Path, data) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=1), encoding="utf-8")
+    _common_write_json_atomic(path, data, indent=1, ensure_ascii=True, trailing_newline=False)
 
 
 def make_arthur_bake(repo: Path, preset: dict) -> dict:

@@ -42,6 +42,13 @@ import sys
 import time
 from pathlib import Path
 
+_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+from _common.io import sha256_file as _common_sha256_file, write_json_atomic as _common_write_json_atomic  # noqa: E402
+
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / "tools" / "tripo-pipeline"))
@@ -49,7 +56,7 @@ sys.path.insert(0, str(REPO / "tools" / "tripo-pipeline" / "review"))
 from um_masters import hex_to_linear  # noqa: E402  (FLinearColor::FromSRGBColor, the single colour rule)
 
 PROFILES = REPO / "unreal" / "Unmatched" / "Config" / "ArtBoards" / "S08ArtBoardProfiles.json"
-MAIN_CONTENT = Path("C:/Users/ren/WebstormProjects/unmached/unmached/unreal/Unmatched/Content")
+MAIN_CONTENT = main_checkout_root(Path(__file__)) / "unreal/Unmatched/Content"
 FOLDER = "/Game/ArtTests/ART005/Zones"
 MASTER = "/Game/UM/Materials/M_UM_GameLayer"
 IRON = "/Game/ArtTests/ART005H/Materials/M_ART005H_IronCorner_Review"
@@ -106,16 +113,11 @@ def ref(package: str) -> dict:
 
 
 def sha256_file(p: Path) -> str:
-    h = hashlib.sha256()
-    with p.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(p)
 
 
 def write_json(p: Path, doc) -> None:
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    _common_write_json_atomic(p, doc, indent=1, ensure_ascii=False)
 
 
 def package_file(content_root: Path, package: str) -> Path:

@@ -16,6 +16,12 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[3]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 MARKER = "TRIPO_PIPELINE_STAGE_OK build"
 FIXED_TIME = datetime.datetime(2000, 1, 1, 0, 0, 0)
 WORK_SCENE = "tripo_pipeline_candidate"
@@ -48,11 +54,7 @@ def rv(vec, nd=6):
 
 
 def sha256(path):
-    digest = hashlib.sha256()
-    with open(path, "rb") as handle:
-        for chunk in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    return _common_sha256_file(path)
 
 
 def load_preset(path):

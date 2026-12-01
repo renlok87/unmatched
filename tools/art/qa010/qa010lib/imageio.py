@@ -7,6 +7,12 @@ from pathlib import Path
 
 import numpy as np
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[3]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 try:
     from PIL import Image
 except ImportError as exc:  # pragma: no cover - environment guard
@@ -14,11 +20,7 @@ except ImportError as exc:  # pragma: no cover - environment guard
 
 
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 def load_rgb(path: Path) -> np.ndarray:

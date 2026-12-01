@@ -168,6 +168,10 @@ FString FS08SlateHudBlocks::ImplField() const {
 }
 
 FS08SlateHudBlocks ParseSlateHud(const TCHAR* CommandLine) {
+#if UE_BUILD_SHIPPING
+  (void)CommandLine;
+  return FS08SlateHudBlocks();
+#else
   FS08SlateHudBlocks Out;
   if (!CommandLine) return Out;
   // The flag itself: '-S08SlateHud' alone (FParse::Param) or with '=' (an empty value = the whole HUD).
@@ -199,6 +203,7 @@ FS08SlateHudBlocks ParseSlateHud(const TCHAR* CommandLine) {
   }
   if (Out.Blocks.Num() == 0) Out.bAll = true;  // '-S08SlateHud=' with nothing = the whole HUD
   return Out;
+#endif
 }
 
 namespace {
@@ -207,6 +212,10 @@ FString GSlateHudOverrideValue;
 }  // namespace
 
 FS08SlateHudBlocks SlateHudBlocks() {
+#if UE_BUILD_SHIPPING
+  // ROAD-02: Shipping builds always use the production UMG HUD (developer -S08SlateHud / -S08GreyBoard rollbacks are non-Shipping only).
+  return FS08SlateHudBlocks();
+#else
   if (GSlateHudOverride) {
     if (GSlateHudOverrideValue.IsEmpty()) return FS08SlateHudBlocks();
     if (GSlateHudOverrideValue == TEXT("*")) return ParseSlateHud(*FString::Printf(TEXT("-%s"), SlateHudFlagName));
@@ -216,6 +225,7 @@ FS08SlateHudBlocks SlateHudBlocks() {
   FS08SlateHudBlocks Out = ParseSlateHud(FCommandLine::Get());
   if (!Enabled()) Out.bAll = true;
   return Out;
+#endif
 }
 
 void SetSlateHudOverrideForTest(const FString& Value) {

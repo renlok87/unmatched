@@ -1,7 +1,15 @@
 """Freeze only non-secret title/copy-count facts needed by the package validator."""
 import datetime, hashlib, json, pathlib
+
+import sys
+from pathlib import Path
+_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+
 root=pathlib.Path(__file__).resolve().parents[2]
-source=pathlib.Path(r'C:\Users\ren\WebstormProjects\unmached\unmached\scraped-data\api\heroes')
+source = main_checkout_root(Path(__file__)) / 'scraped-data/api/heroes'
 result={'capturedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'origin':'existing RSC scrape in original workspace; extract, not a new web scrape','decks':{}}
 for slug in ['medusa','king-arthur']:
     p=source/f'{slug}.json'

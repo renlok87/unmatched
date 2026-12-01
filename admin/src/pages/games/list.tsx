@@ -4,18 +4,10 @@ import { Alert, Table, Badge, Space, Button, Input, Select, Tag, Modal, message 
 import type { BadgeProps, TableProps } from 'antd';
 import { EyeOutlined, SearchOutlined, DeleteOutlined } from '@ant-design/icons';
 import { useGo } from '@refinedev/core';
-import { client, dataProvider, gql, type AdminGameListItem } from '../../providers/dataProvider';
+import { client, dataProvider, type AdminGameListItem } from '../../providers/dataProvider';
 import { formatErrorMessage } from '../../providers/graphqlConfig';
+import { CLEANUP_GAMES } from '../../providers/resources/games';
 import { useDebounce } from '../../hooks/useDebounce';
-
-const CLEANUP_GAMES = gql`
-  mutation CleanupGames($input: CleanupGamesInput) {
-    cleanupGames(input: $input) {
-      deleted
-      aborted
-    }
-  }
-`;
 
 // Реальный enum GameStatus из backend/prisma/schema.prisma
 const GAME_STATUSES = ['PENDING', 'LOBBY', 'IN_PROGRESS', 'PAUSED', 'FINISHED', 'ABORTED'] as const;

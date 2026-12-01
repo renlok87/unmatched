@@ -1,4 +1,4 @@
-"""Test double for C:/Users/ren/.claude/mcp-servers/clients/unreal_mcp.py (live UnrealEditor).
+"""Test double for ~/.claude/mcp-servers/clients/unreal_mcp.py (live UnrealEditor).
 
 Usage like the real client:  fake_unreal_mcp.py call <toolset> <tool> '<json args>'
 State (the "editor content browser") lives in the JSON file named by FAKE_UE_STATE.

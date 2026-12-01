@@ -1,7 +1,9 @@
 # Live-Blender MCP step 3: import the saved v2/v3 FBX (read-only) into their own collections,
 # give them the appended atlas material, record structure. Offsets: v2 at x=-0.4 m, v3 at x=+0.8 m.
 import bpy, json
-ROOT = r"C:/Users/ren/.codex/worktrees/art-foundation/unmached/blender/ASSET-MEDUSA-001/"
+import os
+from pathlib import Path
+ROOT = (Path(os.environ.get("UNMATCHED_ART_WORKTREE") or os.environ.get("UNMATCHED_REPO_ROOT") or Path(__file__).resolve().parents[4]) / "blender/ASSET-MEDUSA-001").as_posix().rstrip("/") + "/"
 scn = bpy.data.scenes["A1V3_Review"]
 mat = bpy.data.materials["M_Medusa_Atlas"]
 out = {}

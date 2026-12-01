@@ -19,8 +19,14 @@ import json
 import sys
 from pathlib import Path
 
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+
+
 REPO = Path(__file__).resolve().parents[3]
-MAIN = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
+MAIN = main_checkout_root(Path(__file__))
 OUT = Path("C:/tmp/visual/VS7/board-thumbs")
 MAPS = ("marmoreal", "sarpedon")
 WIDTH = 600

@@ -73,8 +73,8 @@ void AS08FlowGameMode::S08FxAbilityCues(const TArray<FS08Cue>& Cues) {
     In.bReducedMotion = S08IconMotion::IsReducedMotion();
     TArray<FString> Lines;
     TArray<FS09AbilityStageEvent> Events;
-    if (In.bReducedMotion != CueDispatcher.IsReducedMotion()) CueDispatcher.SetReducedMotion(In.bReducedMotion, NowMs(), Lines);
-    const bool bStarted = AbilityStage.Start(In, NowMs(), CueDispatcher, Lines, Events);
+    if (In.bReducedMotion != MatchPresentation->CueDispatcher.IsReducedMotion()) MatchPresentation->CueDispatcher.SetReducedMotion(In.bReducedMotion, NowMs(), Lines);
+    const bool bStarted = MatchPresentation->AbilityStage.Start(In, NowMs(), MatchPresentation->CueDispatcher, Lines, Events);
     FS08Trace::Write(FString::Printf(TEXT("FX ability plan hero=%s fighter=%s target=%s seq=%d damage=%d lethal=%d "
                                           "reduced=%d started=%d"),
                                      *In.HeroKey, *In.FighterId, *In.TargetId, In.Seq, In.Damage, In.bLethal ? 1 : 0,
@@ -85,11 +85,11 @@ void AS08FlowGameMode::S08FxAbilityCues(const TArray<FS08Cue>& Cues) {
 }
 
 bool AS08FlowGameMode::S08FxAbilityHoldsDamage(const FS08Cue& Cue) const {
-  return Cue.Type == ES08CueType::FighterDamaged && AbilityStage.HoldsDamage(Cue.FighterId, Cue.SequenceNumber);
+  return Cue.Type == ES08CueType::FighterDamaged && MatchPresentation->AbilityStage.HoldsDamage(Cue.FighterId, Cue.SequenceNumber);
 }
 
 void AS08FlowGameMode::RunAbilityEvents(const TArray<FS09AbilityStageEvent>& Events) {
-  const FS09AbilityStageInput& In = AbilityStage.GetInput();
+  const FS09AbilityStageInput& In = MatchPresentation->AbilityStage.GetInput();
   for (const FS09AbilityStageEvent& Event : Events) {
     switch (Event.Type) {
       case ES09AbilityEvent::Vortex: {
@@ -105,22 +105,22 @@ void AS08FlowGameMode::RunAbilityEvents(const TArray<FS09AbilityStageEvent>& Eve
             C->SetUsingAbsoluteScale(true);
             C->SetWorldRotation(Xf.GetRotation());
             C->SetWorldScale3D(Xf.GetScale3D());
-            CombatFx.LiveSystems.Add(C);
+            MatchPresentation->CombatFx.LiveSystems.Add(C);
           }
         }
         FS08Trace::Write(FString::Printf(TEXT("FX vortex fighter=%s seq=%d t=%lld result=%s"), *In.FighterId, In.Seq,
                                          static_cast<long long>(Event.AtMs),
                                          C ? TEXT("spawned") : (S08CueFx::FxEnabled() ? TEXT("missing") : TEXT("legacy"))));
-        if (S08CombatFx::FxShotsRequested() && !S09ShotDir.IsEmpty() && !CombatFx.ShotsTaken.Contains(TEXT("s09-fx30-vortex-t300.png"))) {
-          CombatFx.ShotsTaken.Add(TEXT("s09-fx30-vortex-t300.png"));
-          CombatFx.Shots.Add({TEXT("s09-fx30-vortex-t300.png"), In.FighterId, static_cast<double>(Event.AtMs) + 300.0, C,
+        if (S08CombatFx::FxShotsRequested() && !S09ShotDir.IsEmpty() && !MatchPresentation->CombatFx.ShotsTaken.Contains(TEXT("s09-fx30-vortex-t300.png"))) {
+          MatchPresentation->CombatFx.ShotsTaken.Add(TEXT("s09-fx30-vortex-t300.png"));
+          MatchPresentation->CombatFx.Shots.Add({TEXT("s09-fx30-vortex-t300.png"), In.FighterId, static_cast<double>(Event.AtMs) + 300.0, C,
                               C ? 0.3f : -1.0f});  // ВР-VC-12: by the vortex's own age
         }
         break;
       }
       case ES09AbilityEvent::Contact:
         // the FX-23 set without a lunge: white flash + cream rim, the hit star at C+70, HitReact, the hit sound
-        if (In.Damage > 0) PresentHit(In.TargetId, In.Seq, AbilityStage.GetHitTintMs(), Event.AtMs);
+        if (In.Damage > 0) PresentHit(In.TargetId, In.Seq, MatchPresentation->AbilityStage.GetHitTintMs(), Event.AtMs);
         break;
       case ES09AbilityEvent::Minus:
         if (In.Damage > 0) {
@@ -142,11 +142,11 @@ void AS08FlowGameMode::RunAbilityEvents(const TArray<FS09AbilityStageEvent>& Eve
 // ---------------------------------------------------------------- FX-28 / FX-32: Arthur's arc
 
 void AS08FlowGameMode::S08FxAbilityOnCombatEvent(const FS09CombatStageEvent& Event) {
-  const FS09CombatStageInput& In = CombatStage.GetInput();
+  const FS09CombatStageInput& In = MatchPresentation->CombatStage.GetInput();
   if (Event.Type != ES09CombatEvent::FlipAttack || !In.bAbilityBoost) return;
   // ВР-FX10: Arthur's ability is the boost of his attack - CUE-014 in the frame the attack card turns
   TArray<FString> Lines;
-  CueDispatcher.Feed(TEXT("CUE-014"), In.AttackerId, In.Seq, Event.AtMs, Lines);
+  MatchPresentation->CueDispatcher.Feed(TEXT("CUE-014"), In.AttackerId, In.Seq, Event.AtMs, Lines);
   WriteCueLines(Lines);
   AS08FighterActor* Arthur = BoardActor ? BoardActor->FindFighterActor(In.AttackerId) : nullptr;
   const bool bReduced = S08IconMotion::IsReducedMotion();
@@ -173,7 +173,7 @@ void AS08FlowGameMode::S08FxAbilityOnCombatEvent(const FS09CombatStageEvent& Eve
       C->SetTranslucentSortPriority(S08AbilityFx::ArcSortPriority);
       C->SetCustomTimeDilation(Dilation);  // 400 ms x speed
       C->SetVariableFloat(S08AbilityFx::ArcTiltParam, Tilt);
-      CombatFx.LiveSystems.Add(C);
+      MatchPresentation->CombatFx.LiveSystems.Add(C);
     }
   }
   FS08Trace::Write(FString::Printf(TEXT("FX arc fighter=%s seq=%d t=%lld socket=%s tilt=%.1f dilation=%.2f result=%s"),
@@ -181,9 +181,9 @@ void AS08FlowGameMode::S08FxAbilityOnCombatEvent(const FS09CombatStageEvent& Eve
                                    bSocket ? TEXT("Weapon") : TEXT("-"), Tilt, Dilation,
                                    C ? TEXT("spawned") : Skip ? Skip : TEXT("missing")));
   if (C && S08CombatFx::FxShotsRequested() && !S09ShotDir.IsEmpty() &&
-      !CombatFx.ShotsTaken.Contains(TEXT("s09-fx32-arc-f133.png"))) {
-    CombatFx.ShotsTaken.Add(TEXT("s09-fx32-arc-f133.png"));
-    CombatFx.Shots.Add({TEXT("s09-fx32-arc-f133.png"), In.AttackerId,
+      !MatchPresentation->CombatFx.ShotsTaken.Contains(TEXT("s09-fx32-arc-f133.png"))) {
+    MatchPresentation->CombatFx.ShotsTaken.Add(TEXT("s09-fx32-arc-f133.png"));
+    MatchPresentation->CombatFx.Shots.Add({TEXT("s09-fx32-arc-f133.png"), In.AttackerId,
                         static_cast<double>(Event.AtMs) + 133.0 * FMath::Max(In.SpeedMul, 0.01f), C, 0.133f});
   }
 }
@@ -194,7 +194,7 @@ void AS08FlowGameMode::S08FxAbilityTick() {
   {
     TArray<FString> Lines;
     TArray<FS09AbilityStageEvent> Events;
-    AbilityStage.Tick(NowMs(), CueDispatcher, Lines, Events);
+    MatchPresentation->AbilityStage.Tick(NowMs(), MatchPresentation->CueDispatcher, Lines, Events);
     WriteCueLines(Lines);
     RunAbilityEvents(Events);
   }
@@ -202,11 +202,11 @@ void AS08FlowGameMode::S08FxAbilityTick() {
   // FX-26 / FX-27: the embers spawn in the first frame a figure dissolves and follow its front every frame
   const bool bReduced = S08IconMotion::IsReducedMotion();
   TSet<FString> Dissolving;
-  for (const FS08BoardFighter& F : Fighters) {
+  for (const FS08BoardFighter& F : MatchState.Fighters) {
     AS08FighterActor* A = BoardActor->FindFighterActor(F.Id);
     if (!A || !A->IsDissolving()) continue;
     Dissolving.Add(F.Id);
-    if (!AbilityFx.WasDissolving.Contains(F.Id)) {
+    if (!MatchPresentation->AbilityFx.WasDissolving.Contains(F.Id)) {
       S08HeroesV2::FDeathPlan Plan;
       FString Style;
       A->GetDeathPlan(Plan, Style);
@@ -222,8 +222,8 @@ void AS08FlowGameMode::S08FxAbilityTick() {
           C->SetVariableLinearColor(S08AbilityFx::TeamColorParam, S08AbilityFx::EmberTeamColor(A->GetLook()));
           C->SetVariableFloat(S08AbilityFx::DissolveMsParam, Plan.DissolveSeconds * 1000.0f);
           C->SetVariableFloat(S08AbilityFx::FrontHeightParam, A->GetDissolveProgress());
-          AbilityFx.Embers.Add(F.Id, C);
-          CombatFx.LiveSystems.Add(C);
+          MatchPresentation->AbilityFx.Embers.Add(F.Id, C);
+          MatchPresentation->CombatFx.LiveSystems.Add(C);
         }
       }
       FS08Trace::Write(FString::Printf(TEXT("FX embers fighter=%s t=%lld dissolve=%d count=%d look=%s result=%s%s"),
@@ -236,23 +236,23 @@ void AS08FlowGameMode::S08FxAbilityTick() {
                                            ? TEXT("")
                                            : *(FString(TEXT(" reason=")) + S08AbilityFx::EmbersSkipName(Skip))));
       if (C && S08CombatFx::FxShotsRequested() && !S09ShotDir.IsEmpty() &&
-          !CombatFx.ShotsTaken.Contains(TEXT("s09-fx26-embers-d300.png"))) {
-        CombatFx.ShotsTaken.Add(TEXT("s09-fx26-embers-d300.png"));
-        CombatFx.Shots.Add({TEXT("s09-fx26-embers-d300.png"), F.Id, static_cast<double>(NowMs()) + 300.0, C, 0.3f});
+          !MatchPresentation->CombatFx.ShotsTaken.Contains(TEXT("s09-fx26-embers-d300.png"))) {
+        MatchPresentation->CombatFx.ShotsTaken.Add(TEXT("s09-fx26-embers-d300.png"));
+        MatchPresentation->CombatFx.Shots.Add({TEXT("s09-fx26-embers-d300.png"), F.Id, static_cast<double>(NowMs()) + 300.0, C, 0.3f});
       }
     }
-    if (const TWeakObjectPtr<UNiagaraComponent>* C = AbilityFx.Embers.Find(F.Id)) {
+    if (const TWeakObjectPtr<UNiagaraComponent>* C = MatchPresentation->AbilityFx.Embers.Find(F.Id)) {
       if (C->IsValid()) (*C)->SetVariableFloat(S08AbilityFx::FrontHeightParam, A->GetDissolveProgress());
     }
   }
   // a figure gone: its embers live out their 600 ms (the front stays at the top - FrontHeight 1)
-  for (auto It = AbilityFx.Embers.CreateIterator(); It; ++It) {
+  for (auto It = MatchPresentation->AbilityFx.Embers.CreateIterator(); It; ++It) {
     if (!Dissolving.Contains(It.Key())) {
       if (It.Value().IsValid()) It.Value()->SetVariableFloat(S08AbilityFx::FrontHeightParam, 1.0f);
       It.RemoveCurrent();
     }
   }
-  AbilityFx.WasDissolving = MoveTemp(Dissolving);
+  MatchPresentation->AbilityFx.WasDissolving = MoveTemp(Dissolving);
 }
 
 // ---------------------------------------------------------------- -BenchFx ash / vortex / arc, -BenchFocusFighter
@@ -267,16 +267,16 @@ bool AS08FlowGameMode::S08FxBenchAbility(const FString& Mode, const TArray<FStri
   S.Mode = Mode;
   S.FighterId = Parts[1];
   S.Ms = FCString::Atod(*Parts[2]);
-  AbilityFx.Bench.Add(S);
+  MatchPresentation->AbilityFx.Bench.Add(S);
   FS08Trace::Write(FString::Printf(TEXT("FX bench %s fighter=%s ms=%.0f queued"), *Mode, *S.FighterId, S.Ms));
   return true;
 }
 
 void AS08FlowGameMode::S08FxBenchAbilityFinish() {
-  if (AbilityFx.bBenchSpawned || !BoardActor || !CueFxSpawner) return;
-  AbilityFx.bBenchSpawned = true;
+  if (MatchPresentation->AbilityFx.bBenchSpawned || !BoardActor || !CueFxSpawner) return;
+  MatchPresentation->AbilityFx.bBenchSpawned = true;
   const FVector Cam = AbilityCameraLocation(GetWorld(), BoardCamera.Get());
-  for (const FS08AbilityFxState::FBenchSpawn& S : AbilityFx.Bench) {
+  for (const FS08AbilityFxState::FBenchSpawn& S : MatchPresentation->AbilityFx.Bench) {
     AS08FighterActor* F = BoardActor->FindFighterActor(S.FighterId);
     if (!F) continue;
     const float H = F->GetFigureHeightUU();
@@ -333,12 +333,12 @@ void AS08FlowGameMode::S08FxBenchAbilityFinish() {
 FString AS08FlowGameMode::S08FxBenchFocus(const TCHAR* Cmd, const FString& HeroId) const {
   FString Wanted;
   if (!FParse::Value(Cmd, TEXT("BenchFocusFighter="), Wanted) || Wanted.IsEmpty()) return HeroId;
-  for (const FS08BoardFighter& F : Fighters) {
+  for (const FS08BoardFighter& F : MatchState.Fighters) {
     if (F.Id.Equals(Wanted, ESearchCase::IgnoreCase)) return F.Id;
   }
   for (const S08HeroesV2::FHeroSpec& Spec : S08HeroesV2::Specs()) {
     if (!Wanted.Equals(Spec.Key, ESearchCase::IgnoreCase)) continue;
-    for (const FS08BoardFighter& F : Fighters) {
+    for (const FS08BoardFighter& F : MatchState.Fighters) {
       if (F.Name.Equals(Spec.FighterName, ESearchCase::IgnoreCase)) {
         FS08Trace::Write(FString::Printf(TEXT("BENCH focus fighter=%s (%s)"), *F.Id, *Spec.Key));
         return F.Id;

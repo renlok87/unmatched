@@ -5,16 +5,18 @@ import json
 import re
 from pathlib import Path
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[3]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file, load_json as _common_load_json, write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 
 
 def sha256(path):
-    digest = hashlib.sha256()
-    with open(path, "rb") as handle:
-        for chunk in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    return _common_sha256_file(path)
 
 
 def r(value, nd=6):
@@ -26,14 +28,12 @@ def rv(vec, nd=6):
 
 
 def load_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    return _common_load_json(path)
 
 
 def write_json(path, data):
     """Deterministic JSON (sorted keys, LF, UTF-8)."""
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes((json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8"))
+    _common_write_json_atomic(path, data, indent=1, sort_keys=True, ensure_ascii=False)
 
 
 def rel(path):

@@ -93,8 +93,8 @@ void AS08FlowGameMode::ArtViewAfterBuild(const FString& HeroId) {
   }
   ArtViewRefreshOverlay();
   FS08Trace::Write(FString::Printf(
-      TEXT("ARTVIEW ready map=%s board=%dx%d fighters=%d hero=%s art=%d profile=%s fx=%s tuner=%d"), *V.Map, BoardModel.Width,
-      BoardModel.Height, Fighters.Num(), HeroId.IsEmpty() ? TEXT("-") : *HeroId, BoardActor && BoardActor->IsArtActive() ? 1 : 0,
+      TEXT("ARTVIEW ready map=%s board=%dx%d fighters=%d hero=%s art=%d profile=%s fx=%s tuner=%d"), *V.Map, MatchState.BoardModel.Width,
+      MatchState.BoardModel.Height, MatchState.Fighters.Num(), HeroId.IsEmpty() ? TEXT("-") : *HeroId, BoardActor && BoardActor->IsArtActive() ? 1 : 0,
       BoardActor && !BoardActor->GetArtProfileId().IsEmpty() ? *BoardActor->GetArtProfileId() : TEXT("-"),
       BoardActor ? *BoardActor->GetFxOptions().Mode() : TEXT("-"), ArtTunerEnabled() ? 1 : 0));
 }
@@ -129,18 +129,18 @@ void AS08FlowGameMode::ArtViewRefreshOverlay() {
 void AS08FlowGameMode::ArtViewTick(float DeltaSeconds) {
   FS08ArtViewSession& V = *ArtView;
   APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
-  if (!PC || !BoardActor || !CameraZoom.IsReady()) return;
+  if (!PC || !BoardActor || !BoardInput->CameraZoom.IsReady()) return;
   bool bChanged = false;
   const bool bShift = PC->IsInputKeyDown(EKeys::LeftShift) || PC->IsInputKeyDown(EKeys::RightShift);
   for (int32 I = 0; I < S08ArtView::Views().Num(); ++I) {
     if (PC->WasInputKeyJustPressed(S08ArtViewNumberKey(I))) ArtViewSetView(S08ArtView::Views()[I]);
   }
   if (PC->WasInputKeyJustPressed(EKeys::Tab)) {
-    const int32 Next = S08ArtView::NextFighterIndex(Fighters, SelectedFighterId, bShift ? -1 : 1);
+    const int32 Next = S08ArtView::NextFighterIndex(MatchState.Fighters, SelectedFighterId, bShift ? -1 : 1);
     if (Next != INDEX_NONE) {
-      SelectFighter(Fighters[Next].Id);
-      FS08Trace::Write(FString::Printf(TEXT("ARTVIEW select src=tab fighter=%s label=%s"), *Fighters[Next].Id,
-                                       *Fighters[Next].Label));
+      SelectFighter(MatchState.Fighters[Next].Id);
+      FS08Trace::Write(FString::Printf(TEXT("ARTVIEW select src=tab fighter=%s label=%s"), *MatchState.Fighters[Next].Id,
+                                       *MatchState.Fighters[Next].Label));
     }
     bChanged = true;
   }
@@ -216,7 +216,7 @@ void AS08FlowGameMode::ArtViewTick(float DeltaSeconds) {
     FVector2D ViewportSize(1920.0, 1080.0);
     if (GEngine && GEngine->GameViewport) GEngine->GameViewport->GetViewportSize(ViewportSize);
     if (Mouse != V.LastMouse) {
-      V.Cam.Pan(Mouse - V.LastMouse, CameraZoom.Current, static_cast<float>(ViewportSize.X));
+      V.Cam.Pan(Mouse - V.LastMouse, BoardInput->CameraZoom.Current, static_cast<float>(ViewportSize.X));
       bChanged = true;
     }
     V.LastMouse = Mouse;

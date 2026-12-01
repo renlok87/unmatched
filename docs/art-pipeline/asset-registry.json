@@ -639,11 +639,12 @@
           "role": "Tripo 4K BC/Normal/RM оригиналы"
         },
         {
-          "path": "scraped-data/images/heroes/models/3eR7yPmdggV_bbHII_HIq.glb",
+          "path": "art/pipeline-candidates/ASSET-MEDUSA-001/tripo-rig-20260928-p16/source/d562f057-rig-ue5-forced-p16.glb",
           "root": "repo",
           "kind": "file",
           "expect": "exists",
-          "role": "скрап-референс формы (D-06), gitignored, лицензия не проверена"
+          "role": "Tripo UE5 rigged source GLB (task d562f057; заменяет отсутствующий gitignored скрап-референс D-06)",
+          "sha256": "78f9c95930fb97760172e41cd49192a760afc891cda783e263229524b4df901f"
         }
       ],
       "layers": [
@@ -2776,11 +2777,12 @@
           "role": "серый блок-аут ART-003 (габарит/силуэт)"
         },
         {
-          "path": "scraped-data/images/heroes/models/xfdrwhmlwG_bbpcMBbfbv.glb",
+          "path": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20260928-tripo-h31/source/king-arthur-tripo-75e27ee8-segmented-retopo.glb",
           "root": "repo",
           "kind": "file",
           "expect": "exists",
-          "role": "скрап-референс формы (D-06), gitignored"
+          "role": "Tripo segmented retopo GLB (task 75e27ee8; заменяет отсутствующий gitignored скрап-референс D-06)",
+          "sha256": "28c622ad3bc3ca1bbfd6bc31846afcaedcd1145ce7da3731f9083242008c3380"
         }
       ],
       "layers": [
@@ -11348,7 +11350,58 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Alice/Rig/SK_Alice_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Alice/H2Anim/AM_Alice_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Alice/H2Anim/AM_Alice_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Alice/H2Anim/AM_Alice_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Alice/H2Anim/AM_Alice_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
@@ -11393,8 +11446,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -11404,14 +11457,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/AnnieChristmas/TabletopMetal/Meshes/SK_AnnieChristmas_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/AnnieChristmas/Rig/SK_AnnieChristmas_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/AnnieChristmas/H2Anim/AM_AnnieChristmas_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/AnnieChristmas/H2Anim/AM_AnnieChristmas_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/AnnieChristmas/H2Anim/AM_AnnieChristmas_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/AnnieChristmas/H2Anim/AM_AnnieChristmas_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-annie-christmas-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -11751,7 +11855,58 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Bigfoot/TabletopMetal/Meshes/SK_Bigfoot_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Bigfoot/Rig/SK_Bigfoot_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
@@ -11796,8 +11951,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -11807,14 +11962,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Blackbeard/TabletopMetal/Meshes/SK_Blackbeard_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Blackbeard/Rig/SK_Blackbeard_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-blackbeard-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -11852,8 +12058,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -11863,14 +12069,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SK_BloodyMary_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/BloodyMary/Rig/SK_BloodyMary_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-bloody-mary-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -11908,8 +12165,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -11919,14 +12176,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SK_DrJekyll_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/DrJekyll/Rig/SK_DrJekyll_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-dr-jekyll-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -11964,8 +12272,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -11975,14 +12283,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/DrJillTrent/TabletopMetal/Meshes/SK_DrJillTrent_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/DrJillTrent/Rig/SK_DrJillTrent_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/DrJillTrent/H2Anim/AM_DrJillTrent_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/DrJillTrent/H2Anim/AM_DrJillTrent_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/DrJillTrent/H2Anim/AM_DrJillTrent_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/DrJillTrent/H2Anim/AM_DrJillTrent_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-dr-jill-trent-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -12211,8 +12570,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -12222,14 +12581,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Dracula/Rig/SK_Dracula_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Dracula/H2Anim/AM_Dracula_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Dracula/H2Anim/AM_Dracula_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Dracula/H2Anim/AM_Dracula_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Dracula/H2Anim/AM_Dracula_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-dracula-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -12267,8 +12677,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -12278,14 +12688,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Hamlet/TabletopMetal/Meshes/SK_Hamlet_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Hamlet/Rig/SK_Hamlet_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-hamlet-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -12323,8 +12784,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -12334,14 +12795,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/HarryHoudini/Rig/SK_HarryHoudini_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/HarryHoudini/H2Anim/AM_HarryHoudini_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/HarryHoudini/H2Anim/AM_HarryHoudini_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/HarryHoudini/H2Anim/AM_HarryHoudini_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/HarryHoudini/H2Anim/AM_HarryHoudini_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-harry-houdini-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -12458,8 +12970,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -12469,14 +12981,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/InvisibleMan/Rig/SK_InvisibleMan_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-invisible-man-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -12514,8 +13077,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -12525,14 +13088,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/LittleJohn/TabletopMetal/Meshes/SK_LittleJohn_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/LittleJohn/Rig/SK_LittleJohn_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-little-john-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -12656,8 +13270,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -12667,14 +13281,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SK_MrHyde_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/MrHyde/Rig/SK_MrHyde_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/MrHyde/H2Anim/AM_MrHyde_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/MrHyde/H2Anim/AM_MrHyde_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/MrHyde/H2Anim/AM_MrHyde_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/MrHyde/H2Anim/AM_MrHyde_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-mr-hyde-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -12712,8 +13377,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -12723,14 +13388,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/NikolaTesla/TabletopMetal/Meshes/SK_NikolaTesla_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/NikolaTesla/Rig/SK_NikolaTesla_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/NikolaTesla/H2Anim/AM_NikolaTesla_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/NikolaTesla/H2Anim/AM_NikolaTesla_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/NikolaTesla/H2Anim/AM_NikolaTesla_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/NikolaTesla/H2Anim/AM_NikolaTesla_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-nikola-tesla-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -12768,8 +13484,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -12779,14 +13495,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/OdaNobunaga/TabletopMetal/Meshes/SK_OdaNobunaga_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/OdaNobunaga/Rig/SK_OdaNobunaga_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-oda-nobunaga-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -12910,8 +13677,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -12921,14 +13688,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SK_RobinHood_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/RobinHood/Rig/SK_RobinHood_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-robin-hood-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -12966,8 +13784,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -12977,14 +13795,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SherlockHolmes/Rig/SK_SherlockHolmes_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-sherlock-holmes-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -13022,8 +13891,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -13033,14 +13902,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Sinbad/Rig/SK_Sinbad_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Sinbad/H2Anim/AM_Sinbad_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Sinbad/H2Anim/AM_Sinbad_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Sinbad/H2Anim/AM_Sinbad_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Sinbad/H2Anim/AM_Sinbad_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-sinbad-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -13078,8 +13998,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -13089,14 +14009,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SunWukong/Rig/SK_SunWukong_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SunWukong/H2Anim/AM_SunWukong_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SunWukong/H2Anim/AM_SunWukong_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SunWukong/H2Anim/AM_SunWukong_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SunWukong/H2Anim/AM_SunWukong_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-sun-wukong-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -13134,8 +14105,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -13145,14 +14116,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-the-porter-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -13190,8 +14212,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -13201,14 +14223,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SK_WaywardSister_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister/Rig/SK_WaywardSister_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister/H2Anim/AM_WaywardSister_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister/H2Anim/AM_WaywardSister_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister/H2Anim/AM_WaywardSister_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister/H2Anim/AM_WaywardSister_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-wayward-sister-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -13325,8 +14398,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -13336,14 +14409,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/WilliamShakespeare/TabletopMetal/Meshes/SK_WilliamShakespeare_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WilliamShakespeare/Rig/SK_WilliamShakespeare_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WilliamShakespeare/H2Anim/AM_WilliamShakespeare_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WilliamShakespeare/H2Anim/AM_WilliamShakespeare_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WilliamShakespeare/H2Anim/AM_WilliamShakespeare_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WilliamShakespeare/H2Anim/AM_WilliamShakespeare_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-william-shakespeare-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -13381,8 +14505,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -13392,14 +14516,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SisterWife/Rig/SK_SisterWife_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-sister-wife-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -13437,8 +14612,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -13448,14 +14623,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SK_WaywardSister2_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister2/Rig/SK_WaywardSister2_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister2/H2Anim/AM_WaywardSister2_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister2/H2Anim/AM_WaywardSister2_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister2/H2Anim/AM_WaywardSister2_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister2/H2Anim/AM_WaywardSister2_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-wayward-sister-2-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -13493,8 +14719,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -13504,14 +14730,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SK_WaywardSister3_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister3/Rig/SK_WaywardSister3_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-wayward-sister-3-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -13549,8 +14826,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -13560,14 +14837,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SK_BessHoudini_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/BessHoudini/Rig/SK_BessHoudini_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-bess-houdini-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -13605,8 +14933,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -13616,14 +14944,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/PirateCrewman/TabletopMetal/Meshes/SK_PirateCrewman_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/PirateCrewman/Rig/SK_PirateCrewman_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/PirateCrewman/H2Anim/AM_PirateCrewman_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/PirateCrewman/H2Anim/AM_PirateCrewman_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/PirateCrewman/H2Anim/AM_PirateCrewman_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/PirateCrewman/H2Anim/AM_PirateCrewman_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-pirate-crewman-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -13661,8 +15040,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -13672,14 +15051,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Ashigaru/TabletopMetal/Meshes/SK_Ashigaru_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Ashigaru/Rig/SK_Ashigaru_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-ashigaru-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -13773,8 +15203,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -13784,14 +15214,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Rosencrantz/TabletopMetal/Meshes/SK_Rosencrantz_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Rosencrantz/Rig/SK_Rosencrantz_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Rosencrantz/H2Anim/AM_Rosencrantz_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Rosencrantz/H2Anim/AM_Rosencrantz_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Rosencrantz/H2Anim/AM_Rosencrantz_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Rosencrantz/H2Anim/AM_Rosencrantz_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-rosencrantz-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -15231,8 +16712,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -15242,14 +16723,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Chupacabra/TabletopMetal/Meshes/SK_Chupacabra_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Chupacabra/Rig/SK_Chupacabra_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Chupacabra/H2Anim/AM_Chupacabra_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Chupacabra/H2Anim/AM_Chupacabra_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Chupacabra/H2Anim/AM_Chupacabra_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Chupacabra/H2Anim/AM_Chupacabra_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-chupacabra-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -15287,8 +16819,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -15298,14 +16830,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Loki/TabletopMetal/Meshes/SK_Loki_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Loki/Rig/SK_Loki_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-loki-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -15354,7 +16937,58 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Pandora/TabletopMetal/Meshes/SK_Pandora_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Pandora/Rig/SK_Pandora_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Pandora/H2Anim/AM_Pandora_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Pandora/H2Anim/AM_Pandora_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Pandora/H2Anim/AM_Pandora_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Pandora/H2Anim/AM_Pandora_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
@@ -15406,8 +17040,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -15417,14 +17051,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Yennenga/TabletopMetal/Meshes/SK_Yennenga_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Yennenga/Rig/SK_Yennenga_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-yennenga-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -15462,8 +17147,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -15473,14 +17158,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/TheGenie/Rig/SK_TheGenie_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/TheGenie/H2Anim/AM_TheGenie_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/TheGenie/H2Anim/AM_TheGenie_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/TheGenie/H2Anim/AM_TheGenie_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/TheGenie/H2Anim/AM_TheGenie_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-the-genie-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -15518,8 +17254,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -15529,14 +17265,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Titania/TabletopMetal/Meshes/SK_Titania_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Titania/Rig/SK_Titania_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Titania/H2Anim/AM_Titania_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Titania/H2Anim/AM_Titania_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Titania/H2Anim/AM_Titania_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Titania/H2Anim/AM_Titania_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-titania-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -15574,8 +17361,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -15585,14 +17372,65 @@
         "recommended": []
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/TomoeGozen/TabletopMetal/Meshes/SK_TomoeGozen_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/TomoeGozen/Rig/SK_TomoeGozen_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/TomoeGozen/H2Anim/AM_TomoeGozen_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/TomoeGozen/H2Anim/AM_TomoeGozen_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/TomoeGozen/H2Anim/AM_TomoeGozen_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/TomoeGozen/H2Anim/AM_TomoeGozen_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-tomoe-gozen-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -18064,8 +19902,8 @@
       "backlog": [],
       "parent": null,
       "instances": 3,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -18084,14 +19922,65 @@
         ]
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SK_ShakespeareActor_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/ShakespeareActor/Rig/SK_ShakespeareActor_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/ShakespeareActor/H2Anim/AM_ShakespeareActor_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/ShakespeareActor/H2Anim/AM_ShakespeareActor_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/ShakespeareActor/H2Anim/AM_ShakespeareActor_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/ShakespeareActor/H2Anim/AM_ShakespeareActor_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Подготовить и независимо принять серебристый дизайн-фронт 1a по исходному дизайну проекта.",
-      "blocker": "Исходник закреплён. Новый серебристый фронт 1a ожидает подготовки и приёмки.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Геометрия игровой миниатюры, верифицированные импорты, визуальная проверка Marmoreal и Sarpedon.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -18168,8 +20057,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -18188,14 +20077,65 @@
         ]
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Oberon/TabletopMetal/Meshes/SK_Oberon_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Oberon/Rig/SK_Oberon_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Oberon/H2Anim/AM_Oberon_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Oberon/H2Anim/AM_Oberon_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Oberon/H2Anim/AM_Oberon_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Oberon/H2Anim/AM_Oberon_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Подготовить и независимо принять серебристый дизайн-фронт 1a по исходному дизайну проекта.",
-      "blocker": "Исходник закреплён. Новый серебристый фронт 1a ожидает подготовки и приёмки.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Геометрия игровой миниатюры, верифицированные импорты, визуальная проверка Marmoreal и Sarpedon.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -18272,8 +20212,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -18292,14 +20232,65 @@
         ]
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Charlie/TabletopMetal/Meshes/SK_Charlie_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Charlie/Rig/SK_Charlie_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Charlie/H2Anim/AM_Charlie_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Charlie/H2Anim/AM_Charlie_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Charlie/H2Anim/AM_Charlie_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Charlie/H2Anim/AM_Charlie_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Подготовить и независимо принять серебристый дизайн-фронт 1a по исходному дизайну проекта.",
-      "blocker": "Исходник закреплён. Новый серебристый фронт 1a ожидает подготовки и приёмки.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Геометрия игровой миниатюры, верифицированные импорты, визуальная проверка Marmoreal и Sarpedon.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -18376,8 +20367,8 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {
         "existingFiles": "pipeline",
         "nextCandidates": "pipeline",
@@ -18396,14 +20387,65 @@
         ]
       },
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Daisy/TabletopMetal/Meshes/SK_Daisy_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Daisy/Rig/SK_Daisy_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Daisy/H2Anim/AM_Daisy_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Daisy/H2Anim/AM_Daisy_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Daisy/H2Anim/AM_Daisy_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Daisy/H2Anim/AM_Daisy_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,
         "proposedChange": null
       },
-      "nextStep": "Подготовить и независимо принять серебристый дизайн-фронт 1a по исходному дизайну проекта.",
-      "blocker": "Исходник закреплён. Новый серебристый фронт 1a ожидает подготовки и приёмки.",
+      "nextStep": "Визуальная приёмка художественного качества на досках Marmoreal и Sarpedon.",
+      "blocker": "Нет: миниатюра TabletopMetal и 4 боевых клипа импортированы в UE.",
       "doneCriteria": "Геометрия игровой миниатюры, верифицированные импорты, визуальная проверка Marmoreal и Sarpedon.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -18508,7 +20550,58 @@
           "role": "Tripo Studio H3.5 11-part GLB source spec"
         }
       ],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "ue-editor-import TabletopMetal + H2Anim",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "/Game/PipelineCandidates/Faith/TabletopMetal/Meshes/SK_Faith_TabletopMetal",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "игровой меш TabletopMetal"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Faith/Rig/SK_Faith_Skeleton",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "скелет миниатюры"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Faith/H2Anim/AM_Faith_Idle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип Idle"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Faith/H2Anim/AM_Faith_LungeAttack",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип LungeAttack"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Faith/H2Anim/AM_Faith_HitReact",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип HitReact"
+            },
+            {
+              "path": "/Game/PipelineCandidates/Faith/H2Anim/AM_Faith_DeathSettle",
+              "root": "repo",
+              "kind": "ue-asset",
+              "expect": "exists",
+              "role": "клип DeathSettle"
+            }
+          ]
+        }
+      ],
       "manifest06": {
         "verificationStatusIn06": null,
         "drift": null,

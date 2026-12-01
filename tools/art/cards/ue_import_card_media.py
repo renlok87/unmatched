@@ -69,6 +69,13 @@ import sys
 import time
 from pathlib import Path
 
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
+
 try:  # inside UnrealEditor(-Cmd) only
     import unreal as u  # type: ignore
 except ImportError:  # pragma: no cover - plain Python
@@ -78,7 +85,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 import card_deck_names as names  # noqa: E402  (VS-3 CP-03 / CP-04: the RU-name part of the report)
-MAIN_CHECKOUT = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
+MAIN_CHECKOUT = main_checkout_root(Path(__file__))
 CONVERT_REPORT = REPO / "art/cards-v1/media-convert-report.json"
 ROSTER_CONVERT_REPORT = REPO / "art/cards-v1/roster-media-convert-report.json"
 REGISTRY = REPO / "unreal/Unmatched/Config/Cards/S08CardMedia.json"
@@ -129,11 +136,7 @@ FRAME_SETTINGS_DOC = {"compression": "TC_EDITOR_ICON (UserInterface2D)", "mipGen
 
 # ---------------------------------------------------------------------------------------------------- plain helpers
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 def pow2(n: int) -> int:

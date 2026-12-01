@@ -109,6 +109,11 @@ import sys
 import tempfile
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file, load_json as _common_load_json  # noqa: E402
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import render_fingerprint as RF  # noqa: E402
 
@@ -127,18 +132,14 @@ MAX_JSON = 5 * 1024 * 1024
 
 # ---------------------------------------------------------------- file helpers
 def sha256_file(p: Path) -> str:
-    h = hashlib.sha256()
-    with p.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(p)
 
 
 def load_json(p: Path):
     try:
         if p.stat().st_size > MAX_JSON:
             return None
-        return json.loads(p.read_text(encoding="utf-8-sig"))
+        return _common_load_json(p)
     except (OSError, ValueError, UnicodeDecodeError):
         return None
 

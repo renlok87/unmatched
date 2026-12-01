@@ -53,7 +53,8 @@ class GeneratorVariant(unittest.TestCase):
     def test_writes_one_variant_per_real_board(self):
         self.assertEqual(self.gen.returncode, 0, self.gen.stderr)
         self.assertEqual(sorted(p.name for p in self.out.iterdir()),
-                         ["S08BenchMarmoreal-Perseus.json", "S08BenchSarpedon-Perseus.json"])
+                         ["S08BenchBaskervilleManor-Perseus.json", "S08BenchMarmoreal-Perseus.json",
+                          "S08BenchSarpedon-Perseus.json", "S08BenchSherwoodForest-Perseus.json"])
 
     def test_variant_equals_template_except_the_recast(self):
         for map_key, name in CANON.items():

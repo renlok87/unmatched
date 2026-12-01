@@ -47,6 +47,11 @@ from pathlib import Path
 import bpy
 from mathutils import Euler, Matrix, Quaternion, Vector
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 if not bpy.app.background:
     raise RuntimeError("clip_author.py: только headless (blender -b)")
 
@@ -68,11 +73,7 @@ MIRROR = Matrix.Diagonal((1.0, -1.0, 1.0))
 
 
 def sha256(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 def rel(path):

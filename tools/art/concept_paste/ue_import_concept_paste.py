@@ -54,6 +54,13 @@ import sys
 import time
 from pathlib import Path
 
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
+
 try:  # inside UnrealEditor(-Cmd) only; --check runs in plain Python
     import unreal as u  # type: ignore
 except ImportError:  # pragma: no cover - plain Python
@@ -63,7 +70,7 @@ if u is not None and not hasattr(u, "EditorAssetLibrary"):  # the repo's unreal/
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-MAIN_CHECKOUT = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
+MAIN_CHECKOUT = main_checkout_root(Path(__file__))
 MAPS = {"marmoreal": "Marmoreal", "sarpedon": "Sarpedon"}
 RUN = REPO / "art" / "pipeline-candidates" / "ASSET-ENV-CONCEPT-PASTE-001" / "20261001-p7"
 BUILD_REPORT = RUN / "reports" / "build-report.json"
@@ -165,11 +172,7 @@ LINEAR_KEYS = ("Water", "Anim")  # VS-5 EN-07: T_<Name>_ConceptAnim = the AnimMa
 
 
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with Path(path).open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 def rel(path: Path) -> str:

@@ -343,3 +343,33 @@ def test_card_pilot_names_and_stage3_needs_stage6(repo):
         "  executor: {mechanism: \"subagent\"}\n"), encoding="utf-8")
     r = R.check_all(repo, [KEY])["heroes"][KEY]["checks"]["card"]
     assert r["status"] == "FAIL" and "есть STAGE3, нет STAGE6" in r["messages"][0]
+
+
+def test_tabletop_metal_bounds_tolerance_matches_ue_test(repo):
+    # S08HeroesV2Tests.cpp:323 uses 0.05 tolerance for TabletopMetal and 0.01 otherwise.
+    spec_path = repo / R.PATHS["specs"]
+    data = json.loads(spec_path.read_bytes())
+    data["fighters"][1].update(stage="TabletopMetal", figureTopUU=55.0, boundsTopUU=54.9659)
+    _wj(repo, R.PATHS["specs"], data)
+    assert status(R.check_all(repo, [KEY]))["specs"] == "PASS"
+
+    data["fighters"][1]["boundsTopUU"] = 54.94
+    _wj(repo, R.PATHS["specs"], data)
+    assert status(R.check_all(repo, [KEY]))["specs"] == "FAIL"
+
+    data["fighters"][1].update(stage="H2LD", figureTopUU=55.0, boundsTopUU=54.98)
+    _wj(repo, R.PATHS["specs"], data)
+    assert status(R.check_all(repo, [KEY]))["specs"] == "FAIL"
+
+
+def test_identity_falls_back_to_art_hub_asset_id(repo):
+    card_path(repo).unlink()
+    spec_path = repo / R.PATHS["specs"]
+    data = json.loads(spec_path.read_bytes())
+    data["fighters"][1]["artHubAssetId"] = AID
+    _wj(repo, R.PATHS["specs"], data)
+    edit(repo, "de010", f'          ("{KEY}", "H2LD", "{SPEC_REL}", 8)]\n', "]\n")
+    edit(repo, "sheet", f'    "Testo": Hero("Testo", "TST", 56.0 / 24.0, ("AN-141", "AN-142", "AN-143", "AN-144")),\n', "")
+    rep = R.check_all(repo, [KEY])
+    assert rep["heroes"][KEY]["identity"]["asset_id"] == AID
+    assert status(rep)["registry"] == "PASS"

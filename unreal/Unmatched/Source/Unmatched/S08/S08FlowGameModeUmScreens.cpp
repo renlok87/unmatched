@@ -31,6 +31,7 @@
 #include "UI/UmScreenLogin.h"
 #include "UI/UmScreenLoading.h"
 #include "UI/UmScreenRoom.h"
+#include "UI/UmScreenRouter.h"
 #include "UI/UmSpinner.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -48,10 +49,6 @@ struct FUmFlowScreensRuntime {
   S08ArtLook::FS08SlateHudBlocks Blocks;
   TWeakObjectPtr<UUmScreenBoot> Boot;
   TWeakObjectPtr<UUmScreenLogin> Login;
-  TWeakObjectPtr<UWidget> GameChild;  // the GAME screen's child of Screens (restored when no route screen shows)
-  FIntPoint LastCanvas = FIntPoint(-1, -1);
-  float LastPxPerSu = -1.0f;
-  bool LastClassS = false;
   // SC-02
   bool bBackdrop = false;
   TWeakObjectPtr<AS08BoardActor> MenuBoard;
@@ -68,11 +65,10 @@ struct FUmFlowScreensRuntime {
   int32 HeroFailSeen = 0;
   bool bRequested = false;
   bool bPassDone = false;
-  bool bLogoPlayed = false;
   bool bNetLostPlayed = false;
   bool bResumeOpenPlayed = false;
   ES08Stage LastStage = ES08Stage::Boot;
-  // which route screen shows ("" none / boot / login)
+  // cached route key ("" none / boot / login / lobby / room / loading; authoritative in UUmScreenRouter)
   FString Showing;
   // evidence
   int32 Shots = -1;
@@ -116,7 +112,13 @@ FString UmFsHeroName(const TArray<FS08HeroEntry>& Heroes, const FString& HeroId)
 void AS08FlowGameMode::BuildUmFlowScreens() {
   if (!UmFlowScreens.IsValid()) UmFlowScreens = MakeShared<FUmFlowScreensRuntime>();
   FUmFlowScreensRuntime& R = *UmFlowScreens;
-  R.Blocks = S08ArtLook::SlateHudBlocks();
+  UUmScreenRouter* Router = UmHudRoot ? UmHudRoot->EnsureScreenRouter() : nullptr;
+  if (Router) {
+    Router->RefreshSlateBlocks();
+    R.Blocks = Router->GetSlateBlocks();
+  } else {
+    R.Blocks = S08ArtLook::SlateHudBlocks();
+  }
   R.Model.BuildCommit = UmBoot::BuildCommit();
 #if !UE_BUILD_SHIPPING
   FParse::Value(FCommandLine::Get(), TEXT("S08MenuDrive="), R.Drive);
@@ -124,14 +126,16 @@ void AS08FlowGameMode::BuildUmFlowScreens() {
   // SC-02: the menu backdrop (built in the first tick, after the viewport exists)
   R.bBackdrop = UmMenuBackdrop::Wanted(R.Blocks);
   if (!R.bBackdrop) {
+#if !UE_BUILD_SHIPPING
     FS08Trace::Write(UmMenuBackdrop::TraceLine(FString(), FString(), 0, FString(), UmFsStageName(Flow.IsValid() ? Flow->GetStage() : ES08Stage::Boot),
                                                TEXT("off")) + TEXT(" reason=-S08SlateHud"));
+#endif
   }
   if (!UmHudRoot || !UmHudRoot->Screens || !R.Blocks.UmgRoot()) {
     FS08Trace::Write(TEXT("HUD-SCREENS boot=slate login=slate reason=no-umg-root"));
     return;
   }
-  R.GameChild = UmHudRoot->Screens->GetActiveWidget();
+  if (Router) Router->RegisterGameWidget(UmHudRoot->Screens->GetActiveWidget());
   const TWeakObjectPtr<AS08FlowGameMode> WeakThis(this);
   if (!R.Blocks.IsSlate(FName(TEXT("boot")))) {
     if (UUmScreenBoot* B = CreateWidget<UUmScreenBoot>(UmHudRoot, UUmScreenBoot::WidgetClass())) {
@@ -167,6 +171,7 @@ void AS08FlowGameMode::BuildUmFlowScreens() {
       };
       B->SetInput(HudPress, MoveTemp(In));
       R.Boot = B;
+      if (Router) Router->RegisterBoot(B);
     }
   }
   if (!R.Blocks.IsSlate(FName(TEXT("login")))) {
@@ -184,6 +189,7 @@ void AS08FlowGameMode::BuildUmFlowScreens() {
       };
       L->SetInput(HudPress, MoveTemp(In));
       R.Login = L;
+      if (Router) Router->RegisterLogin(L);
     }
   }
   if (Flow.IsValid()) {
@@ -214,6 +220,9 @@ void AS08FlowGameMode::HandleUmFlowLoginError(const FS08GraphQLError& Error) {
 }
 
 bool AS08FlowGameMode::UmFlowScreensCoverLegacy() const {
+  if (const UUmScreenRouter* Router = UmHudRoot ? UmHudRoot->GetScreenRouter() : nullptr) {
+    return Router->IsRouteCoveringLegacy(UmEndHoldsRoute());
+  }
   return UmFlowScreens.IsValid() && (!UmFlowScreens->Showing.IsEmpty() || UmEndHoldsRoute());  // VS-7 S5: the held route too
 }
 
@@ -329,10 +338,21 @@ void AS08FlowGameMode::TickUmFlowScreens() {
   FUmFlowScreensRuntime& R = *UmFlowScreens;
   const double Now = UmFsNowMs();
   const ES08Stage Stage = Flow->GetStage();
-  UmFsTickBackdrop(*this, R, Stage, GetWorld(), BoardActor, BoardCamera, CameraZoom);
+  if (BoardInput) UmFsTickBackdrop(*this, R, Stage, GetWorld(), BoardActor, BoardCamera, BoardInput->CameraZoom);
+  UUmScreenRouter* Router = UmHudRoot ? UmHudRoot->EnsureScreenRouter() : nullptr;
 
-  // a new login: the catalogue pass runs again; the LOGIN screen forgets the password
+  // Stage transition lifecycle orchestration (ROAD-02: ResetOnLeave / ResetOnNewMatch + BOOT pass reset)
   if (Stage != R.LastStage) {
+    if (Router) {
+      if (R.LastStage == ES08Stage::Started && Stage != ES08Stage::Started) {
+        Router->ResetOnLeave(TEXT("stage-leave-match"));
+      } else if (R.LastStage == ES08Stage::Room && Stage != ES08Stage::Room && Stage != ES08Stage::Started) {
+        Router->ResetOnLeave(TEXT("stage-leave-room"));
+      }
+      if (Stage == ES08Stage::Started) {
+        Router->ResetOnNewMatch(Flow->GetRoom().GameId);
+      }
+    }
     if (Stage == ES08Stage::Login && R.LastStage != ES08Stage::Login) {
       R.Model.Stage = EUmBootStage::Heroes;
       R.Model.bHeroesLoaded = false;
@@ -345,6 +365,11 @@ void AS08FlowGameMode::TickUmFlowScreens() {
       if (R.Login.IsValid()) R.Login->ResetAfterLogin();
     }
     R.LastStage = Stage;
+  } else if (Router && Stage == ES08Stage::Started) {
+    const FString& ActiveGameId = Flow->GetRoom().GameId;
+    if (!ActiveGameId.IsEmpty() && ActiveGameId != Router->GetActiveMatchGameId()) {
+      Router->ResetOnNewMatch(ActiveGameId);
+    }
   }
 
   // ---- the BOOT pass after the login: heroes -> boards -> the own live match (04 §1.1, SC-03...SC-05)
@@ -447,81 +472,46 @@ void AS08FlowGameMode::TickUmFlowScreens() {
     PlayScreenSound(FName(TEXT("UI-PANEL-OPEN")));
   }
 
-  // ---- which route screen shows
-  FString Want;
+  // ---- which route screen shows (ROAD-02: evaluated & transitioned via UUmScreenRouter)
   const FString RoomRoute = UmRoomRoute();  // VS-7 S3: steps the countdown every frame
   // the session stage: no stored session (GD-038) - BOOT 1 s, then LOGIN; the evidence drive's 'hold' keeps it 6 s
   // (the textures of the first frames stream in - the frames see the finished scene)
   const double BootMs = UmFsHas(R.Drive, TEXT("hold")) ? 6000.0 : 1000.0;
-  if (!bDebugPanelForced) {
-    if (Stage == ES08Stage::Boot) {
-      if (R.BootShownAtMs < 0.0) R.BootShownAtMs = Now;
-      // an -S08Auto run keeps BOOT until its own login answers
-      Want = (bAuto || Now - R.BootShownAtMs < BootMs || !R.Login.IsValid()) ? TEXT("boot") : TEXT("login");
-    } else if (Stage == ES08Stage::Failed) {
-      Want = R.Login.IsValid() ? TEXT("login") : FString();
-    } else if (Stage == ES08Stage::Login && !R.bPassDone) {
-      Want = TEXT("boot");
-    } else if (UmLobbyWanted(R.bPassDone)) {
-      Want = TEXT("lobby");
-    } else if (!RoomRoute.IsEmpty()) {
-      Want = RoomRoute;  // "room" | "loading"
+  if (!bDebugPanelForced && Stage == ES08Stage::Boot && R.BootShownAtMs < 0.0) R.BootShownAtMs = Now;
+  FUmRouteEvalInput RouteIn;
+  RouteIn.Stage = Stage;
+  RouteIn.bDebugPanelForced = bDebugPanelForced;
+  RouteIn.bAuto = bAuto;
+  RouteIn.bBootPassDone = R.bPassDone;
+  RouteIn.bBootHoldExpired = R.BootShownAtMs >= 0.0 && (Now - R.BootShownAtMs >= BootMs);
+  RouteIn.bEndHoldsRoute = UmEndHoldsRoute();
+  RouteIn.bLobbyWanted = UmLobbyWanted(R.bPassDone);
+  RouteIn.RoomRoute = UUmScreenRouter::ParseRoute(RoomRoute);
+  RouteIn.bHasBoot = R.Boot.IsValid();
+  RouteIn.bHasLogin = R.Login.IsValid();
+  RouteIn.bHasLobby = GetUmLobby() != nullptr;
+  RouteIn.bHasRoom = GetUmRoom() != nullptr;
+  RouteIn.bHasLoading = GetUmLoading() != nullptr;
+  RouteIn.bBgHidden = R.bBgHidden;
+  RouteIn.CurrentRoute = Router ? Router->GetCurrentRoute() : UUmScreenRouter::ParseRoute(R.Showing);
+  const EUmRoute WantRoute = UUmScreenRouter::EvaluateRoute(RouteIn);
+  if (WantRoute == EUmRoute::Boot && Stage == ES08Stage::Boot) R.Model.Stage = EUmBootStage::Session;
+  if (Router) {
+    bool bFirstBootShow = false;
+    if (Router->TransitionToRoute(WantRoute, &bFirstBootShow)) {
+      if (bFirstBootShow) PlayScreenSound(FName(TEXT("UI-BOOT-LOGO")));  // the wordmark appeared (08-screen-audio-hooks)
+      FS08Trace::Write(FString::Printf(TEXT("HUD-SCREEN route=%s stage=%s"), UUmScreenRouter::RouteTraceName(WantRoute),
+                                       UmFsStageName(Stage)));
+      R.Showing = UUmScreenRouter::RouteKey(WantRoute);
+      UpdateLegacyRootVisibility();
     }
-    if (UmEndHoldsRoute()) Want.Reset();  // VS-7 S5: «Сыграть ещё» / the expired session keep GAMEOVER / RECONNECT up
-    if (Want == TEXT("boot") && !R.Boot.IsValid()) Want.Reset();
-    if (Want == TEXT("login") && !R.Login.IsValid()) Want.Reset();
+  } else {
+    R.Showing = UUmScreenRouter::RouteKey(WantRoute);
   }
-  if (Want == TEXT("boot") && Stage == ES08Stage::Boot) R.Model.Stage = EUmBootStage::Session;
-  if (R.bBgHidden) Want = R.Showing;  // the menu-bg frame keeps the route while the screen is hidden
-  if (Want != R.Showing) {
-    UUmScreenBoot* B = R.Boot.Get();
-    UUmScreenLogin* L = R.Login.Get();
-    if (B && Want != TEXT("boot")) B->PlayHide();
-    if (L && Want != TEXT("login")) L->PlayHide();
-    UUmScreenLobby* Lb = GetUmLobby();
-    if (Lb && Want != TEXT("lobby")) Lb->PlayHide();
-    UUmScreenRoom* Rm = GetUmRoom();
-    UUmScreenLoading* Ld = GetUmLoading();
-    if (Rm && Want != TEXT("room")) Rm->PlayHide();
-    UWidget* Active = Want == TEXT("boot")      ? static_cast<UWidget*>(B)
-                      : Want == TEXT("login")   ? static_cast<UWidget*>(L)
-                      : Want == TEXT("lobby")   ? static_cast<UWidget*>(Lb)
-                      : Want == TEXT("room")    ? static_cast<UWidget*>(Rm)
-                      : Want == TEXT("loading") ? static_cast<UWidget*>(Ld)
-                                                : R.GameChild.Get();
-    if (UmHudRoot && UmHudRoot->Screens && Active) UmHudRoot->Screens->SetActiveWidget(Active);
-    if (Want == TEXT("boot") && B) {
-      B->PlayShow();
-      if (!R.bLogoPlayed) {
-        R.bLogoPlayed = true;
-        PlayScreenSound(FName(TEXT("UI-BOOT-LOGO")));  // the wordmark appeared (08-screen-audio-hooks)
-      }
-    }
-    if (Want == TEXT("login") && L) {
-      L->PlayShow();
-      L->OnShown();
-    }
-    if (Want == TEXT("lobby") && Lb) {
-      Lb->PlayShow();
-      Lb->OnShown();
-    }
-    if (Want == TEXT("room") && Rm) Rm->PlayShow();
-    if (Want == TEXT("loading") && Ld) Ld->PlayShow();
-    FS08Trace::Write(FString::Printf(TEXT("HUD-SCREEN route=%s stage=%s"), Want.IsEmpty() ? TEXT("game") : *Want, UmFsStageName(Stage)));
-    R.Showing = Want;
-    UpdateLegacyRootVisibility();
-  }
-  // the canvas of the window (su), the class and px per su
+  // Centralized canvas sync across all route screens, modals, and the shared ConfirmDialog host (ROAD-02)
   const FUmHudScaleState& Scale = UmHudScale::Current();
-  if (Scale.CanvasSu.X > 0 && (Scale.CanvasSu != R.LastCanvas || Scale.PxPerSu() != R.LastPxPerSu || Scale.bClassS != R.LastClassS)) {
-    R.LastCanvas = Scale.CanvasSu;
-    R.LastPxPerSu = Scale.PxPerSu();
-    R.LastClassS = Scale.bClassS;
-    const FVector2D Canvas(Scale.CanvasSu.X, Scale.CanvasSu.Y);
-    if (R.Boot.IsValid()) R.Boot->ApplyCanvas(Canvas, Scale.bClassS, Scale.PxPerSu());
-    if (R.Login.IsValid()) R.Login->ApplyCanvas(Canvas, Scale.bClassS, Scale.PxPerSu());
-    if (GetUmLobby()) GetUmLobby()->ApplyCanvas(Canvas, Scale.bClassS, Scale.PxPerSu());
-    ApplyUmRoomCanvas(Canvas, Scale.bClassS, Scale.PxPerSu());
+  if (Router && Scale.CanvasSu.X > 0) {
+    Router->SyncCanvas(FVector2D(Scale.CanvasSu.X, Scale.CanvasSu.Y), Scale.bClassS, Scale.PxPerSu());
   }
   TickUmPause(R.Showing);  // VS-7 S4: before the route screens (their own modals answer Esc first next frame)
   TickUmLobby(R.Showing == TEXT("lobby"));

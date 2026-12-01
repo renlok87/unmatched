@@ -31,6 +31,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as ndi
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 SCHEMA = "unmatched.concept-checks/1"
 TOOL = "tools/art/concept/check_concept_views.py"
 GUIDE_RGB = (0, 200, 255)  # #00C8FF — цвет направляющих листа (DECISIONS Р-5.5)
@@ -540,7 +545,7 @@ def draw_sheet(key: str, role: str, images: dict, views: dict, checks: list, pal
 
 # ---------------------------------------------------------------------------------------------------------- CLI
 def sha256(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    return _common_sha256_file(p)
 
 
 def parse_args(argv=None):

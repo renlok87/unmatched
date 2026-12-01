@@ -39,19 +39,19 @@ bool AS08FlowGameMode::S09RefuseProbeStep(const FS08BoardFighter& Hero) {
   if (bS09RefuseDone || !ReviewHooksOn() || !BoardActor || !Flow.IsValid()) return false;
   if (S09RefuseShotAt < 0.0f) {
     const FS08Snapshot& Snap = Flow->GetAppliedSnapshot();
-    CommandUi.SelectFighter(Hero.Id, Snap, BoardModel, Fighters);
+    CommandUi.SelectFighter(Hero.Id, Snap, MatchState.BoardModel, MatchState.Fighters);
     const FS09ReachTiers& Tiers = CommandUi.SelectedTiers;
     const FIntPoint Here(Hero.X, Hero.Y);
-    const FVector HereW = BoardModel.CellToWorld(Hero.X, Hero.Y);
+    const FVector HereW = MatchState.BoardModel.CellToWorld(Hero.X, Hero.Y);
     FIntPoint Best(-1, -1);
     double BestD = TNumericLimits<double>::Max();
-    for (const FS08Cell& C : BoardModel.Cells) {
+    for (const FS08Cell& C : MatchState.BoardModel.Cells) {
       if (C.Type == ES08CellType::Unknown || !C.IsPassable()) continue;
-      if (BoardModel.bHasTopology && !C.bHasLayout) continue;  // original maps: only a painted space is a space
+      if (MatchState.BoardModel.bHasTopology && !C.bHasLayout) continue;  // original maps: only a painted space is a space
       const FIntPoint P(C.X, C.Y);
       if (P == Here || (Tiers.bValid && (Tiers.BaseTier.Contains(P) || Tiers.BoostTier.Contains(P)))) continue;
-      if (FS08BoardModel::FighterAt(Fighters, C.X, C.Y, FString())) continue;
-      const double D = FVector::Dist2D(BoardModel.CellToWorld(C.X, C.Y), HereW);
+      if (FS08BoardModel::FighterAt(MatchState.Fighters, C.X, C.Y, FString())) continue;
+      const double D = FVector::Dist2D(MatchState.BoardModel.CellToWorld(C.X, C.Y), HereW);
       if (D < BestD) {
         BestD = D;
         Best = P;
@@ -62,10 +62,10 @@ bool AS08FlowGameMode::S09RefuseProbeStep(const FS08BoardFighter& Hero) {
       FS08Trace::Write(TEXT("S09AUTO refuse probe skipped=no-space (review hook)"));
       return false;
     }
-    MoveInput.OnPointerPressed(Best, FString());
-    const FS09InputResult Result = MoveInput.OnPointerReleased(Best, FString(), CommandUi, Snap, BoardModel, Fighters);
+    BoardInput->MoveInput.OnPointerPressed(Best, FString());
+    const FS09InputResult Result = BoardInput->MoveInput.OnPointerReleased(Best, FString(), CommandUi, Snap, MatchState.BoardModel, MatchState.Fighters);
     FS08Trace::Write(FString::Printf(TEXT("S09AUTO refuse probe fighter=%s cell=%s handled=%d illegal=%d why=%s (review hook)"),
-                                     *Hero.Id, *BoardModel.CellLabel(Best.X, Best.Y), Result.bHandled ? 1 : 0,
+                                     *Hero.Id, *MatchState.BoardModel.CellLabel(Best.X, Best.Y), Result.bHandled ? 1 : 0,
                                      Result.IllegalCell.X >= 0 ? 1 : 0,
                                      Result.Toast.IsSet() ? *Result.Toast.Key.ToString() : TEXT("-")));
     NoteTurnBoardInput(Best, FString(), Result);
@@ -95,7 +95,7 @@ void AS08FlowGameMode::S09SidekickApproach() {
   if (!Flow.IsValid()) return;
   const FS08Snapshot& Snap = Flow->GetAppliedSnapshot();
   TArray<FString> Ids;
-  for (const FS08BoardFighter& Entry : Fighters) {
+  for (const FS08BoardFighter& Entry : MatchState.Fighters) {
     if (Entry.OwnerId != CommandUi.ViewerId || !Entry.IsAlive() || Entry.bIsHero) continue;
     if (FS09CommandUi::IsRangedAttacker(Entry)) continue;
     Ids.Add(Entry.Id);
@@ -105,22 +105,22 @@ void AS08FlowGameMode::S09SidekickApproach() {
     if (!Entry) continue;
     FIntPoint Dest(-1, -1);
     int32 FromDist = 0, ToDist = 0, Steps = 0;
-    if (!FS08BoardModel::PickApproachDestination(BoardModel, Fighters, Id, FS08BoardModel::FighterMovement(*Entry), Dest,
+    if (!FS08BoardModel::PickApproachDestination(MatchState.BoardModel, MatchState.Fighters, Id, FS08BoardModel::FighterMovement(*Entry), Dest,
                                                  FromDist, ToDist, Steps)) {
       continue;
     }
     FString Reason;
-    CommandUi.SelectFighter(Id, Snap, BoardModel, Fighters);
-    const bool bOk = CommandUi.SetDestination(Id, Dest.X, Dest.Y, Snap, BoardModel, Fighters, Reason);
+    CommandUi.SelectFighter(Id, Snap, MatchState.BoardModel, MatchState.Fighters);
+    const bool bOk = CommandUi.SetDestination(Id, Dest.X, Dest.Y, Snap, MatchState.BoardModel, MatchState.Fighters, Reason);
     FS08Trace::Write(FString::Printf(TEXT("S09AUTO sidekick approach fighter=%s to=%s steps=%d enemyDist=%d->%d ok=%d%s%s"),
-                                     *Id, *BoardModel.CellLabel(Dest.X, Dest.Y), Steps, FromDist, ToDist, bOk ? 1 : 0,
+                                     *Id, *MatchState.BoardModel.CellLabel(Dest.X, Dest.Y), Steps, FromDist, ToDist, bOk ? 1 : 0,
                                      bOk ? TEXT("") : TEXT(" why="), bOk ? TEXT("") : *Reason));
   }
 }
 
 bool AS08FlowGameMode::S09HoldHeroForSidekicks() const {
   if (bS09SidekickAttacked || OwnTurnIndex >= 10) return false;
-  for (const FS08BoardFighter& Entry : Fighters) {
+  for (const FS08BoardFighter& Entry : MatchState.Fighters) {
     if (Entry.OwnerId == CommandUi.ViewerId && Entry.IsAlive() && !Entry.bIsHero && !FS09CommandUi::IsRangedAttacker(Entry)) {
       return true;
     }
@@ -146,9 +146,9 @@ void AS08FlowGameMode::S08An24LungeShot(const FString& AttackerId, int64 LungeAt
   const FS08BoardFighter* F = FindFighter(AttackerId);
   if (!F || F->bIsHero || !(F->Name.Contains(TEXT("Harp")) || F->Label.Contains(TEXT("Harp")))) return;
   const FString Leaf(TEXT("s09-an24-harpy-lunge.png"));
-  if (CombatFx.ShotsTaken.Contains(Leaf)) return;
-  CombatFx.ShotsTaken.Add(Leaf);
-  CombatFx.Shots.Add({Leaf, AttackerId, static_cast<double>(LungeAtMs) + 100.0});
+  if (MatchPresentation->CombatFx.ShotsTaken.Contains(Leaf)) return;
+  MatchPresentation->CombatFx.ShotsTaken.Add(Leaf);
+  MatchPresentation->CombatFx.Shots.Add({Leaf, AttackerId, static_cast<double>(LungeAtMs) + 100.0});
   FS08Trace::Write(FString::Printf(TEXT("FXSHOT plan %s attacker=%s lunge=%lld"), *Leaf, *AttackerId,
                                    static_cast<long long>(LungeAtMs)));
 }

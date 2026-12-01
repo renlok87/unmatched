@@ -56,6 +56,11 @@ import sys
 import time
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _ue7a as c  # noqa: E402
 
@@ -149,7 +154,7 @@ def run_validate(card: Path, repo: Path) -> tuple[int, str, str]:
 
 
 def write_json(path: Path, obj) -> None:
-    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    _common_write_json_atomic(path, obj, indent=1, ensure_ascii=False)
 
 
 def asset_of(e: Path) -> str:

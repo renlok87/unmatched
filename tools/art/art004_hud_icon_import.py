@@ -21,6 +21,12 @@ from pathlib import Path
 
 import unreal as u
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 
 ROOT = Path(__file__).resolve().parents[2]
 SIZED = ROOT / "art/imagegen/mvp-v1/ui/actions/sized"
@@ -31,7 +37,7 @@ SIZES = (24, 32, 48)
 
 
 def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return _common_sha256_file(path)
 
 
 def png_size(data: bytes) -> tuple[int, int, int]:

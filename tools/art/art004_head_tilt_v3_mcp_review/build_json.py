@@ -132,7 +132,7 @@ report = {
             "k2_front_face_part_px": {t: ramp["k2-front-d300"][t]["face_px"] for t in ("v2", "v3", "rampprobe")},
             "crown_to_quiver_cm": 0.308}},
     "ue_live_mcp": {
-        "editor": "live UnrealEditor 5.8 with C:/Users/ren/WebstormProjects/unmached/unmached/unreal/Unmatched, MCP 127.0.0.1:8123; no UnrealEditor-Cmd was started",
+        "editor": "live UnrealEditor 5.8 with <repo>/unreal/Unmatched, MCP 127.0.0.1:8123; no UnrealEditor-Cmd was started",
         "import": {
             "tool": "SkeletalMeshTools.import_file / StaticMeshTools.import_file (FbxImportUI + FbxFactory, defaults: import normals, tangents recomputed, uniform scale 1)",
             "difference_to_game_import_script": "art004_import_v2_game_candidate.py uses FBXNIM_IMPORT_NORMALS_AND_TANGENTS; MCP frames are compared only with MCP frames",

@@ -198,6 +198,10 @@ def theme_asset_errors(asset=None, tokens=TOKENS):
     return []
 
 
+# 3D scene point/directional light tint setup (e.g. UmHeroShowcase.cpp Key/Fill studio lights) is not a 2D HUD colour.
+SCENE_LIGHT_LITERAL_RE = re.compile(r"\b(?:MakeLight|SetLightColor)\s*\(")
+
+
 def literal_errors(src_dir=UI_SRC):
     """G-TOKENS: no colour literal in the new HUD code; values come from S08HudTokens.generated.h / the theme."""
     errors = []
@@ -206,7 +210,7 @@ def literal_errors(src_dir=UI_SRC):
             continue
         for n, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             code = line.split("//", 1)[0]
-            if COLOR_LITERAL_RE.search(code):
+            if COLOR_LITERAL_RE.search(code) and not SCENE_LIGHT_LITERAL_RE.search(code):
                 errors.append("литерал цвета %s:%d: %s" % (path.relative_to(REPO).as_posix(), n, line.strip()))
     return errors
 

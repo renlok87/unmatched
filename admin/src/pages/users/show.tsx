@@ -1,11 +1,12 @@
 import { Show } from '@refinedev/antd';
-import { IResourceComponentsProps, useShow } from '@refinedev/core';
+import { type IResourceComponentsProps, useShow } from '@refinedev/core';
 import { Typography, Space, Tag, Descriptions, Divider, Avatar, Badge } from 'antd';
+import type { AdminUserDto } from '../../types/graphql';
 
 const { Title, Text } = Typography;
 
-const formatDate = (value?: string | number | null): string => {
-  if (value === null || value === undefined || value === '') {
+const formatDate = (value?: string | number | boolean | null): string => {
+  if (value === null || value === undefined || value === '' || typeof value === 'boolean') {
     return '—';
   }
   const parsed = typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : value;
@@ -14,14 +15,14 @@ const formatDate = (value?: string | number | null): string => {
 };
 
 export const UserShow: React.FC<IResourceComponentsProps> = () => {
-  const { query, result } = useShow();
-  const userData = result as any;
+  const { query, result } = useShow<AdminUserDto>();
+  const userData = result;
 
   return (
     <Show isLoading={query?.isLoading}>
       <Space direction="vertical" style={{ width: '100%' }} size="large">
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <Avatar src={userData?.avatar} size={80}>
+          <Avatar src={userData?.avatar || undefined} size={80}>
             {userData?.username?.charAt(0).toUpperCase()}
           </Avatar>
           <div>

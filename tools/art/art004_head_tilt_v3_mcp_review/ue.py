@@ -2,7 +2,7 @@
 
 Thin helper over the live UE MCP HTTP server (127.0.0.1:8123/mcp); the Blender
 steps in blender/ are sent to the live Blender MCP socket (127.0.0.1:9876) with
-C:/Users/ren/.claude/mcp-servers/clients/blender_mcp.py exec <file>.
+~/.claude/mcp-servers/clients/blender_mcp.py exec <file>.
 Scratch output goes to C:/tmp/a1v3 (run from that directory); assemble.py copies
 the selected files into docs/game-design/evidence/ART-004/head-tilt-v3-probe-2026-09-28/.
 Order: UE import (SkeletalMeshTools.import_file, see acceptance doc), setup_scene.py,

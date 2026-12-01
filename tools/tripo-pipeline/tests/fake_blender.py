@@ -243,7 +243,7 @@ def headless_main(argv):
 
 
 def mcp_main(argv):
-    """Same contract as C:/Users/ren/.claude/mcp-servers/clients/blender_mcp.py."""
+    """Same contract as ~/.claude/mcp-servers/clients/blender_mcp.py."""
     if os.environ.get("FAKE_BLENDER_MCP_DOWN") == "1":
         sys.stderr.write("ConnectionRefusedError: [WinError 10061]\n")
         return 1

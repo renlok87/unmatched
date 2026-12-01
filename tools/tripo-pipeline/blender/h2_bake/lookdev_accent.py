@@ -42,17 +42,19 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[3]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file, load_json as _common_load_json, write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 LUM = np.array([0.2126, 0.7152, 0.0722], np.float64)
 ACCENT_ID_G = 255
 
 
 def sha256(path):
-    d = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            d.update(chunk)
-    return d.hexdigest()
+    return _common_sha256_file(path)
 
 
 def r(x, nd=4):
@@ -101,13 +103,11 @@ def save_png(arr8, path, mode):
 
 
 def write_json(path, data):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    _common_write_json_atomic(path, data, indent=2, sort_keys=True, ensure_ascii=False)
 
 
 def load_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    return _common_load_json(path)
 
 
 def repo_rel(path, repo):

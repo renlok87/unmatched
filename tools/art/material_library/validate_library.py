@@ -29,6 +29,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file, load_json as _common_load_json  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[3]
 PRESETS = "docs/art-pipeline/material-library/um-material-presets-v1.json"
 SOURCES = "docs/art-pipeline/material-library/sources.json"
@@ -52,15 +57,11 @@ def y_of(c) -> float:
 
 
 def sha256_file(p: Path) -> str:
-    h = hashlib.sha256()
-    with open(p, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(p)
 
 
 def load_json(p: Path):
-    return json.loads(p.read_text(encoding="utf-8"))
+    return _common_load_json(p)
 
 
 # ------------------------------------------------------------------------------------------- image metrics

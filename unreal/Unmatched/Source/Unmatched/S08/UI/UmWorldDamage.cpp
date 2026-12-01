@@ -46,7 +46,11 @@ bool AboveFigure(const FS08ScreenRect& Figure, const FVector2D& SizePx, const FV
 }
 
 FString LookField() {
+#if UE_BUILD_SHIPPING
+  return TEXT("damage=v2");
+#else
   return FString::Printf(TEXT("damage=%s"), DamageV2() ? TEXT("v2") : TEXT("legacy(-S08SlateHud=damage)"));
+#endif
 }
 }  // namespace UmWorldDamage
 

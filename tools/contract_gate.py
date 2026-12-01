@@ -28,11 +28,8 @@ if str(_TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(_TOOLS_DIR))
 from _common import load_json, repo_root  # noqa: E402
 
-# Track B known external-asset exceptions (documented in 2026-12-01-project-audit-remediation-plan.md)
-TRACK_B_REGISTRY_ERRORS = {
-    "ASSET-MEDUSA-001.source3d[5]: missing repo:scraped-data/images/heroes/models/3eR7yPmdggV_bbHII_HIq.glb",
-    "ASSET-KING-ARTHUR-001.source3d[1]: missing repo:scraped-data/images/heroes/models/xfdrwhmlwG_bbpcMBbfbv.glb",
-}
+# All Track B source3d registry errors have been resolved; zero registry errors are allowed.
+TRACK_B_REGISTRY_ERRORS: set[str] = set()
 
 
 def _run(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:

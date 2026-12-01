@@ -21,7 +21,7 @@ Usage:
       --out-bank C:/tmp/vo-work/b2/bank.inl \\
       --out-lines C:/tmp/vo-work/b2/lines.inl
 
-API key is read from ELEVENLABS_API_KEY env var or C:\\Users\\ren\\.elevenlabs_api_key. Never printed or logged.
+API key is read from ELEVENLABS_API_KEY env var or ~/.elevenlabs_api_key. Never printed or logged.
 """
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ import vo_process as vp  # noqa: E402
 import voice_metrics as vm  # noqa: E402
 
 SR = 48000
-DEFAULT_KEY_FILE = Path(r"C:\Users\ren\.elevenlabs_api_key")
+DEFAULT_KEY_FILE = Path.home() / ".elevenlabs_api_key"
 API_BASE = "https://api.elevenlabs.io/v1"
 LONG_EVENTS = vp.LONG_EVENTS
 

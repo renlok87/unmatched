@@ -31,6 +31,12 @@ import os
 import re
 import sys
 
+from pathlib import Path
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import load_json as _common_load_json  # noqa: E402
+
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 LIB = os.path.join(REPO, "docs/art-pipeline/animation-library")
 MANIFEST = os.path.join(LIB, "clip-manifest.json")
@@ -119,8 +125,7 @@ def load_json(rel):
     p = os.path.join(REPO, rel)
     if not os.path.exists(p):
         return None
-    with open(p, encoding="utf-8") as f:
-        return json.load(f)
+    return _common_load_json(p)
 
 
 def contract_revision():

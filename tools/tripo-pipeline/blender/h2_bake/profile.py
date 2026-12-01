@@ -22,6 +22,12 @@ import math
 import re
 from pathlib import Path
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[3]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 SCHEMA = "unmatched.h2-bake-profile/1"
 CONTRACT_REL = "docs/art-pipeline/rig/rig-contract.json"
 WEAPON_BONES = ("weapon.L", "weapon.R")
@@ -30,11 +36,7 @@ ROLES = ("body", "weapon", "base")  # mesh roles in the order every stage builds
 
 
 def sha256(path):
-    digest = hashlib.sha256()
-    with open(path, "rb") as handle:
-        for chunk in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    return _common_sha256_file(path)
 
 
 def load(path):

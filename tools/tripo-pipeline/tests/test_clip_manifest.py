@@ -228,8 +228,8 @@ def test_provenance_pattern_key_forms_and_motion_source_only(tmp_path):
 
 
 def test_committed_heroes_keep_their_text_and_beowulf_names_the_angel_pattern():
-    """Только Beowulf (history.pattern_spec + MOTION_SOURCE заявки) получает новый текст; у остальных героев H2ANIM
-    заметка прежняя (вид video)."""
+    """Герои с pattern_spec / library MOTION_SOURCE (Beowulf, BruceLee, Watson, MuhammadAli) получают текст паттерна;
+    у остальных (исходных видео-референсных) героев H2ANIM заметка прежняя (вид video)."""
     for char in cm.H2ANIM:
         for clip in cm.TARGETS:
             rel = cm.spec_for(char, clip)
@@ -237,5 +237,7 @@ def test_committed_heroes_keep_their_text_and_beowulf_names_the_angel_pattern():
             txt, kind = cm.provenance(spec, rel, clip)
             if char == "Beowulf":
                 assert kind == "pattern" and "angel-h2anim-r2.json" in txt and "по видео-референсу" not in txt
+            elif cm.pattern_of(spec) is not None or (cm.motion_source(spec, rel) or "").startswith(("library:", "tripo-preset:")):
+                assert kind == "pattern" and "по видео-референсу" not in txt, (char, clip)
             else:
                 assert kind == "video" and "по видео-референсу" in txt, (char, clip)

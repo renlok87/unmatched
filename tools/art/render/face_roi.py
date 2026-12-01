@@ -38,6 +38,11 @@ import re
 import sys
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
@@ -62,7 +67,7 @@ METRICS = ["faceMean", "faceP5", "faceP50", "faceP95", "faceSpread", "faceNeckMe
 
 
 def sha256(p: Path) -> str:
-    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    return _common_sha256_file(p)
 
 
 def luma(png: Path):

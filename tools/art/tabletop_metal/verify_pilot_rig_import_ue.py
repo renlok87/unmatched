@@ -8,6 +8,12 @@ from pathlib import Path
 
 import unreal as ue
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import load_json as _common_load_json  # noqa: E402
+
 
 PROJECT_NAME = "TabletopRigImportProbe"
 SOURCE_TAG = "UM_SourceFbxSha256"
@@ -16,7 +22,7 @@ PROBE_FOLDER = "/Game/RigImportProbe"
 
 
 def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8-sig"))
+    return _common_load_json(path)
 
 
 def digest(path):

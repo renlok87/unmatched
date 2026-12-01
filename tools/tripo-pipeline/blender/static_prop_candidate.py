@@ -65,6 +65,16 @@ import numpy as np
 from mathutils import Matrix, Vector, geometry as mgeo
 from mathutils.kdtree import KDTree
 
+_common_sha256_file = None
+if "__file__" in globals():
+    _COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+    if str(_COMMON_TOOLS_DIR) not in sys.path:
+        sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+    try:
+        from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+    except ImportError:
+        _common_sha256_file = None
+
 FIXED_TIME = datetime.datetime(2000, 1, 1, 0, 0, 0)
 
 
@@ -74,6 +84,8 @@ def r(v, n=6):
 
 
 def sha256(path):
+    if _common_sha256_file is not None:
+        return _common_sha256_file(path)
     h = hashlib.sha256()
     with open(path, "rb") as fh:
         for chunk in iter(lambda: fh.read(1 << 20), b""):

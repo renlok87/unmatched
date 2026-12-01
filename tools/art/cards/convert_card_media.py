@@ -37,7 +37,7 @@ decoded and compared) and leaves the report byte-identical.
   python tools/art/cards/convert_card_media.py --check      (registry + source hashes only, nothing written)
   python tools/art/cards/convert_card_media.py --roster     (additional hero media from local sources)
 Scrape directory order: --scraped, env UM_SCRAPED_DATA, <repo>/scraped-data (if it has images/), the main checkout
-C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data (a worktree has no scrape of its own).
+<main-checkout>/scraped-data (a worktree has no scrape of its own).
 Status of the result: «технически импортировано» (original art as is; frame and display are accepted in CP-13 / CP-15).
 """
 from __future__ import annotations
@@ -56,9 +56,16 @@ from pathlib import Path, PurePosixPath
 import numpy as np
 from PIL import Image, PngImagePlugin
 
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-MAIN_CHECKOUT = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
+MAIN_CHECKOUT = main_checkout_root(Path(__file__))
 REGISTRY = REPO / "art/imagegen/mvp-v1/reused-cardart.json"
 REPORT = REPO / "art/cards-v1/media-convert-report.json"
 ROSTER_SOURCES = REPO / "art/cards-v1/roster-media-sources.json"
@@ -93,11 +100,7 @@ class ConvertError(RuntimeError):
 
 # ------------------------------------------------------------------ helpers
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 def sha256_text_lf(path: Path) -> str:

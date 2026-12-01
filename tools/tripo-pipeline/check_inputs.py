@@ -40,6 +40,11 @@ import scipy
 from PIL import Image
 from scipy import ndimage as ndi
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file, load_json as _common_load_json  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = Path("art/imagegen/mvp-v1")
 OUT_DIR = Path("docs/art-pipeline/imagegen-inputs")
@@ -98,7 +103,7 @@ FG_COLOR_DRIFT_WARN = 30.0       # RGB distance of mean foreground color between
 
 
 def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return _common_sha256_file(path)
 
 
 def version_of(path: str) -> int | None:
@@ -107,7 +112,7 @@ def version_of(path: str) -> int | None:
 
 
 def load_json(rel: Path) -> dict:
-    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
+    return _common_load_json(ROOT / rel)
 
 
 # ---- selection + normalization records ---------------------------------------------

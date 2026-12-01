@@ -48,13 +48,19 @@ import sys
 from collections import deque
 from pathlib import Path
 
+_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import art_board_fixtures as ABF  # noqa: E402
 
 REPO = HERE.parents[1]
-MAIN_CHECKOUT = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
+MAIN_CHECKOUT = main_checkout_root(Path(__file__))
 MAIN_CHECKOUT_MAPS = ABF.MAIN_CHECKOUT_MAPS
 MAIN_CHECKOUT_IMAGES = MAIN_CHECKOUT / "scraped-data" / "images" / "maps"
 DEFAULT_OUT = REPO / "backend" / "prisma" / "fixtures" / "boards"

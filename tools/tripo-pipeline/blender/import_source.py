@@ -30,6 +30,16 @@ import bmesh
 import bpy
 from mathutils import Vector
 
+_common_sha256_file = None
+if "__file__" in globals():
+    _COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+    if str(_COMMON_TOOLS_DIR) not in sys.path:
+        sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+    try:
+        from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+    except ImportError:
+        _common_sha256_file = None
+
 MARKER = "TRIPO_PIPELINE_STAGE_OK import"
 WORK_SCENE = "tripo_pipeline_import"
 ID_COLLECTIONS = ("objects", "meshes", "materials", "images", "textures", "node_groups", "collections",
@@ -41,6 +51,8 @@ def r(value):
 
 
 def sha256(path):
+    if _common_sha256_file is not None:
+        return _common_sha256_file(path)
     digest = hashlib.sha256()
     with open(path, "rb") as handle:
         for chunk in iter(lambda: handle.read(1 << 20), b""):

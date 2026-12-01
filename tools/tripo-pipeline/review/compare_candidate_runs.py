@@ -22,6 +22,11 @@ import json
 import sys
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[3]
 NUMERIC_SECTIONS = {
     "geometry": ("meshes_pre_export_m",),
@@ -37,7 +42,7 @@ WEIGHT_ALIASES = {"bow": "weapon"}  # whole-figure reports call the weapon mesh 
 
 
 def sha256(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return _common_sha256_file(path)
 
 
 def resolve(p):

@@ -29,6 +29,13 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import art_worktree_path  # noqa: E402
+from _common.io import write_json_atomic as _common_write_json_atomic  # noqa: E402
+
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 REVIEW = REPO / "tools" / "tripo-pipeline" / "review"
@@ -40,7 +47,7 @@ import ue_hero_lookdev as L  # noqa: E402
 
 TASK = HERE / "ue" / "h5cb1_ue.py"
 CONTENT = REPO / "unreal" / "Unmatched" / "Content"
-ART_WT = Path("C:/Users/ren/.codex/worktrees/art-foundation/unmached")
+ART_WT = art_worktree_path() or REPO
 PC = REPO / "art" / "pipeline-candidates"
 TMP = Path("C:/tmp/h5cb1")
 EVID = REPO / "docs" / "art-pipeline" / "evidence" / "h5cb1-heroes-game-2026-09-30"
@@ -103,8 +110,7 @@ def uasset_file(pkg: str) -> Path:
 
 
 def write_json(p: Path, data) -> None:
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    _common_write_json_atomic(p, data, indent=1, sort_keys=True, ensure_ascii=False)
 
 
 def folder_of(h):

@@ -8,7 +8,7 @@ from .proc import (
     list_processes,
     process_matches,
 )
-from .repo import art_worktree_path, repo_root
+from .repo import art_worktree_path, main_checkout_root, mcp_client_path, repo_root
 
 __all__ = [
     "ProcessListUnavailable",
@@ -16,6 +16,8 @@ __all__ = [
     "get_process_identity",
     "list_processes",
     "load_json",
+    "main_checkout_root",
+    "mcp_client_path",
     "process_matches",
     "repo_root",
     "sha256_file",

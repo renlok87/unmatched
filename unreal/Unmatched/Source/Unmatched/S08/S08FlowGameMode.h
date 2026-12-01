@@ -18,8 +18,13 @@
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
 #include "S08FlowController.h"
+#include "S08MatchSessionSubsystem.h"
+#include "S08AudioDirectorComponent.h"
+#include "S08MatchPresentationComponent.h"
+#include "S08BoardInputComponent.h"
 #include "S08BoardModel.h"
 #include "S08ArtHud.h"
+#include "../S09/S09MatchState.h"
 #include "../S09/S09HudModel.h"
 #include "../S09/S09ManeuverUi.h"
 #include "../S09/S09MoveInput.h"
@@ -158,23 +163,6 @@ struct FS10AbortProofTransitions {
   }
 };
 
-
-/** AU-S4: a one-shot due later (a dissolve after the settle, a VO answer, the result line). */
-struct FS08DelayedSound {
-  int64 DueMs = 0;
-  FString BankId;      // a bank id, or the VO event for SoundClass "VO"
-  FString SoundClass;  // UI / SFX / Music / Ambience / VO
-  FString Tag;         // trace tag, or the VO speaker key
-  FString VoiceOwnerId;  // set for a team line; resolve its speaker when it plays
-  bool bAnswer = false;
-};
-
-/** AU-S4: a hit of this frame - hits of one frame are one sound (02-audio-design §4.5). */
-struct FS08PendingHit {
-  FS08SoundRequest Request;
-  int32 Damage = 0;
-  bool bStaged = false;
-};
 
 UCLASS()
 class AS08FlowGameMode : public AGameModeBase {
@@ -349,7 +337,7 @@ private:
   void TickDeathStage();
   /** The result screen (GD-036 panel) is shown: GAME_OVER is applied AND the gate opened (the hero's death played
    *  out + 1000 ms). Before that the GAME_OVER state is applied but presented as the board. */
-  bool IsResultScreenShown() const { return Hud.bGameOver && ResultGate.IsShown(); }
+  bool IsResultScreenShown() const { return Hud.bGameOver && MatchPresentation && MatchPresentation->ResultGate.IsShown(); }
   int64 NowMs() const { return static_cast<int64>(FMath::RoundToDouble(static_cast<double>(Elapsed) * 1000.0)); }
   void RunS09Auto();
   void TakeS09Shots();
@@ -451,7 +439,18 @@ private:
   FString PlateFighterIdNow() const;
   const FS08BoardFighter* FindFighter(const FString& FighterId) const;
 
-  TUniquePtr<FS08FlowController> Flow;
+  // ROAD-01 Stage 1: session controller acquired from US08MatchSessionSubsystem.
+  TSharedPtr<FS08FlowController> Flow;
+  TWeakObjectPtr<US08MatchSessionSubsystem> MatchSession;
+  FDelegateHandle FlowOnStageHandle;
+  FDelegateHandle FlowOnRoomHandle;
+  FDelegateHandle FlowOnErrorHandle;
+  FDelegateHandle FlowOnLeaveFailedHandle;
+  FDelegateHandle FlowOnCommandRejectedHandle;
+  FDelegateHandle FlowOnRejectionHandle;
+  FDelegateHandle FlowOnTraceHandle;
+  FDelegateHandle FlowOnAppliedHandle;
+  FDelegateHandle FlowOnCuesHandle;
   TWeakPtr<SEditableTextBox> EmailBox;
   TWeakPtr<SEditableTextBox> PasswordBox;
   TWeakPtr<SEditableTextBox> CodeBox;
@@ -492,33 +491,24 @@ private:
   FS09CommandUi CommandUi;
   TSet<FString> PreviousOwnHandIds;
 
-  // ---- GD-034 combat state ----
-  /** Readable post-combat summary (privacy-safe: own committed values and
-   *  the damage number only - never the opponent's card or values). */
-  struct FS09CombatResult {
-    bool bValid = false;
-    int32 SequenceNumber = 0;
-    int32 Damage = -1;         // net health lost; -1 when the opening snapshot is unavailable
-    FString TargetFighterId;  // attacked fighter (own or enemy - public board id)
-    bool bViewerWasDefender = false;
-    bool bViewerWasAttacker = false;
-    int32 OwnCommittedValue = -1; // attack (attacker) / defense (defender) value
-    FString OutcomeLine;          // prebuilt human-readable result
-    float ShownAt = -1.0f;
-  };
-  FS09CombatResult LastCombatResult;
-  FS08Snapshot PrevApplied;    // combat-close detection baseline
-  bool bHasPrevApplied = false;
-  FString CombatStartTargetId;
-  TMap<FString, int32> CombatStartFighterHealth;
-  // DE-018: the CUE dispatcher (CUE-008..011 lines, dedupe per seq) and the combat staging. The attacker's
-  // LungeAttack is no longer sent at COMBAT_RESOLVE: the staging plays it after the slam + 300 ms (01 F-03).
-  FS08CueDispatcher CueDispatcher;
-  FS09CombatStage CombatStage;
-  // DE-032 (W-25, SD-51; S08FlowGameModeSound.cpp): the sound of the CUE sync points - ui in the release response
-  // frame, the hit in the contact frame, one step per edge, the chime of the own turn only, the result sting with the
-  // screen - and the volumes "master" / "ambience" applied without a restart. No asset yet: fallback lines only.
-  FS08CueSound CueSound;
+  // ---- ROAD-01 Stage 2/3 extracted owners ----
+  // MatchState consolidates BoardModel, Fighters, ShownFighters, SlotHeldFighters, and AppliedCount.
+  FS09MatchState MatchState;
+
+  // AudioDirector owns Music, Vo, Ambience, CueSound, DeadlineBeeper, audio components, CueSoundAssets, SubtitleBox.
+  UPROPERTY()
+  TObjectPtr<US08AudioDirectorComponent> AudioDirector;
+
+  // MatchPresentation owns CombatStage, AbilityStage, DeathStage, ResultGate, CardSlot, HandLower,
+  // FieldFx, OldPathFade, CombatFx, AbilityFx, DeferredDamage, PresentationCatchup, CueDispatcher.
+  UPROPERTY()
+  TObjectPtr<US08MatchPresentationComponent> MatchPresentation;
+
+  // BoardInput owns CameraZoom, MoveInput, MoveHoverCell, MovePlatesKey, UpdateBoardCamera, cursor raypick, TryMoveSkip.
+  UPROPERTY()
+  TObjectPtr<US08BoardInputComponent> BoardInput;
+
+  // ---- DE-032 / AU-S4..S6 audio adapters (delegate to AudioDirector) ----
   void InitCueSound();
   /** The saved volumes in force now (`CUE audio`): master = the audio device's transient primary volume. */
   void ApplyAudioSettings(bool bStart);
@@ -532,34 +522,6 @@ private:
   void PlayHitSound(const FString& FighterId, int32 Seq, int64 DueMs);
   void PlayTurnSound(int32 Seq, bool bOwnTurn);
   void PlayResultSting(int32 Seq, int64 ScreenMs);
-  // ---- AU-S4 (S08FlowGameModeAudio.cpp, docs/game-design/audio/02-audio-design.md): the music of the match, the hero
-  // lines with subtitles, the map ambience and the extra CUE sounds (005/006/008/009/010/012/013/014).
-  FS08MusicDirector Music;
-  FS08VoDirector Vo;
-  FS08AmbienceScheduler Ambience;
-  FRandomStream AudioRng;
-  TArray<FS08DelayedSound> DelayedSounds;
-  TArray<FS08PendingHit> PendingHits;
-  TMap<FString, int32> AudioLastHp;
-  TSet<FString> AudioLowHpDone;
-  FString AudioMapKey;
-  FString AudioOwnHeroKey;
-  FString AudioMatchGameId;
-  bool bAudioMatchStarted = false;
-  bool bAudioDiscardDraft = false;
-  bool bVoPlaying = false;
-  bool bIdleOffered = false;
-  int32 AudioIdleCount = 0;
-  int32 AudioOwnTurns = 0;
-  int32 AudioOwnHand = -1;
-  int32 AudioOppHand = -1;
-  int32 AudioOwnDeck = -1;
-  int32 AudioOppDeck = -1;
-  int64 AudioLastInputMs = 0;
-  int64 AudioHandLimitMs = MIN_int64 / 2;
-  int64 SubtitleUntilMs = 0;
-  TSharedPtr<class SBox> SubtitleBox;
-  TSharedPtr<class STextBlock> SubtitleText;
   void InitAudioRuntime();
   void ShutdownAudioRuntime();
   void TickAudioRuntime();
@@ -587,87 +549,33 @@ private:
   /** CUE-016: the director picks the sting of the own hero and outcome; returns its bank id. */
   FString AudioOnResult();
   void NoteAudioInput();
-  // ---- AU-S5 (07-production-log §9): the sounds wired after AU-S4 and the mix recording
-  /** The flow stage changed: a fresh match resets the per-match audio; the lobby / room plays the menu theme; the
-   *  login success / failure plays its UI sound. */
   void AudioOnStage(ES08Stage OldStage, ES08Stage NewStage);
   void ResetAudioMatch();
   void StopMatchVoice(const TCHAR* Reason);
-  /** FX-GAZE-REQUEST: an own Medusa gaze head opened (it sounds once the combat staging is over). */
   void AudioOnPendingOpen(const FString& HeadId);
-  /** The own pending head was answered: FX-GAZE-BEAM (CUE-014) when the gaze was used, FX-GAZE-DECLINE when declined. */
   void AudioOnPendingAnswered(const FString& HeadId, const FString& FighterId, bool bUsed,
                               const FString& Type = FString());
-  /** UI-ROOM-*: a room answer (create / join / leave / ready). */
   void AudioOnRoom(const FS08RoomState& Room);
-  /** FX-HARPY-RETURN: a defeated figure is back on the board (Medusa's harpies return). */
   void AudioOnRevive(const FString& FighterId);
-  /** FX-NO-TARGET: an effect had nothing to target (skipped-effect note), once per frame. */
   void AudioOnSkippedEffect();
-  /** CUE-007 kind=place: the move of this figure and seq is a placement (BRD-PLACE instead of a step). */
   void AudioNotePlace(const FString& FighterId, int32 Seq);
-  /** The panel / inspector / boost-slot watchers of the frame (UI-PANEL-*, CRD-INSPECT-*, CRD-BOOST-PLACE). */
   void TickAudioWatchers();
-  FS08RoomState AudioRoom;
-  TSet<FString> AudioPlaceSteps;
-  bool bAudioDeckPanelOpen = false;
-  bool bAudioDiscardOpen = false;
-  bool bAudioInspecting = false;
-  FString AudioInspectedId;
-  FString AudioBoostCardId;
-  uint64 AudioNoTargetFrame = 0;
-  // AU-S6: the live stream of the match - lost for 1.5 s plays CUE-017 and ducks the music, back plays CUE-018
-  bool bAudioStreamSeenReady = false;
-  bool bAudioNetLost = false;
-  int64 AudioStreamDownSinceMs = -1;
-  int64 AudioRoomCountGoMs = MIN_int64 / 2;  // the countdown screen played the start (SC-18)
-  /** BRD-CANDIDATES: a maneuver draft opened with more than one figure to move (once per pendingManeuver.id). */
   void AudioOnDraftOpen(const FString& ManeuverId, int32 Movable);
-  /** BRD-PUSH: the enemy figures an EFFECT trail of this seq moved (their step sounds get the push whistle). */
   void AudioOnEffectTrail(int32 Seq, const TArray<FString>& Pushed);
-  /** UI-TIMER-*: the own defense window deadline (called with the HUD refresh, 4 times a second). */
   void AudioTickDeadline();
-  /** -S08AudioRecord=<file.wav>: the whole output of this client from the match start to the result + 8 s (or the
-   *  exit from the match), written synchronously as a 16-bit WAV for the loudness pass (tools/audio/mix_check.py).
-   *  While it records, the client's speakers are silent (main submix output 0, recorded before that gain). */
   void StartAudioRecording();
-  /** The mix bus (02 §5.3): US08MixLimiterPreset on the main submix - the make-up gain that brings a match at the
-   *  default volumes to -20 LUFS-I (measured AU-S5, 07 §9) and a look-ahead peak limiter at -1.5 dBFS.
-   *  -S08MixMakeupDb=<dB> overrides the gain for a tuning run; -S08MixLegacy (rollback) leaves the main submix bare. */
   void InstallMasterLimiter();
   void RemoveMasterLimiter();
   void StopAudioRecording(const TCHAR* Why);
-  FS08DeadlineBeeper DeadlineBeeper;
-  FString AudioGazeHeadId;
-  bool bAudioGazeRequestDue = false;
-  FString AudioDraftManeuverId;
-  TMap<int32, TArray<FString>> AudioPushBySeq;
-  bool bAudioBoostDeclared = false;  // the local attacker heard FX-ARTHUR-BOOST at the declaration of this combat
-  bool bAudioBoostFizzle = false;    // the staged combat cancelled the attack card with its boost
-  FString AudioRecordFile;
-  bool bAudioRecording = false;
   bool bS09SlowDefenseDone = false;    // AU-S6 'slowdefense': the held first defense went
   bool bS09SlowDefenseTraced = false;
-  int64 AudioRecordStopMs = -1;
-  float AudioRecordPrevUnfocused = 0.0f;
-  // MS-T-16: the motion settings (US08UserSettings + flags, read at BeginPlay), the move pose parameters and the
-  // damage cues held until their target arrives. DE-025: re-read when the settings are saved (US08UserSettings::
-  // OnChanged) - the next move seq and the next combat staging use them, no restart.
+  // MS-T-16: the motion settings (US08UserSettings + flags, read at BeginPlay) and move pose parameters.
   FS08MotionSettings MoveMotion;
   FDelegateHandle SettingsChangedHandle;
   void RefreshMotionSettings();
   /** DE-025 (UI-ACC-013, SD-49): the combat animation multiplier - 0 none, 0.5 fast, 1 normal, 1.5 slow. */
   float CombatSpeedMul() const { return static_cast<float>(S08Motion::SpeedMul(MoveMotion.Speed)); }
   FS08MoveAnimParams MoveAnimParams;
-  struct FDeferredDamage {
-    FString FighterId;
-    int32 Damage = 0;
-    int32 Seq = 0;
-    int64 DueMs = 0;
-  };
-  TArray<FDeferredDamage> DeferredDamage;
-  FS09DeathStage DeathStage;
-  FS09ResultGate ResultGate;
   // ---- DE-029 (W-17; 01 F-06, D-DE-06; 02 SD-24, SD-45; 02-ux-ui-spec §2.9): the full-screen result modal and
   // "посмотреть доску" (S09/S09ResultScreen.h, S08FlowGameModeResult.cpp) ----
   /** The modal (dim + centred panel) over the whole canvas and the board-view bar; built once with the HUD. */
@@ -719,14 +627,6 @@ private:
   FString DeckModelTraced;
   TSharedPtr<class SBorder> DeckPanelBorder;
   TSharedPtr<class SBox> DeckPanelBox;
-  TMap<FString, bool> BoardAliveById;      // DE-019: the board view's alive flags of the last sync
-  int32 FallSeq = -1;                      // DE-019: seq of the staged fall being released (RunCombatEvents)
-  TArray<FS08BoardFighter> ShownFighters;  // HudFighters() while the staging holds the target
-  bool bCombatDamageShownEarly = false;    // the target's damage was shown while the combat was paused
-  bool bCombatOutcomeShown = false;        // the HUD was rebuilt for the outcome label of this staging
-  int32 CombatEffectHudKey = -1;           // R-02: effect lines shown / highlighted at the last HUD rebuild
-  FS09PresentationCatchup PresentationCatchup;  // R-03: bounded lag of the staging behind the applied state
-  uint64 CombatSkipFrame = MAX_uint64;     // frame whose click / Space / Enter was a staging skip
   // auto plan tokens: attack | defend | nodefense | resolve | scheme
   TArray<FString> S09CombatPlan;
   bool bS09ShotDefense = false;
@@ -950,9 +850,6 @@ private:
   void S08An24LungeShot(const FString& AttackerId, int64 LungeAtMs);
   /** F4: hands the game clock (NowMs) to a freshly spawned board actor for the FACING traces. */
   void FiguresAttachBoard();
-  /** Space under the cursor of the plates (MS-T-09 drives it live; the bench fixture's "hover" now). */
-  FIntPoint MoveHoverCell = FIntPoint(-1, -1);
-  uint32 MovePlatesKey = 0;
   // ---- MS-T-17 the opponent view (S09OpponentView.h, S08FlowGameModeOpponent.cpp) ----
   /** An applied snapshot: the planning indicator (MS-S-11, 'MS-OPP planning='), the MS-P-03 tracker and the feed. */
   void FeedOpponentView(const FS08Snapshot& Snapshot);
@@ -1074,19 +971,6 @@ private:
   void RebuildCardSlotWidget();
   /** The OS cursor is over a HUD panel (the lowered hand counts with its raised rectangle). False without a cursor. */
   bool CursorOverHud() const;
-  FS09PlayedCardWatch PlayedCards;
-  FS09SourceSlot CardSlot;
-  FS09HandLower HandLower;
-  TArray<FS08BoardFighter> SlotHeldFighters;
-  TArray<FS08Cue> SlotHeldCues;
-  TArray<FS08Cue> SlotCarryCues;  // released held moves waiting for the cues of SlotCarrySeq (same frame)
-  int32 SlotCarrySeq = -1;
-  uint32 CardSlotBuiltRevision = MAX_uint32;
-  bool bCardSlotHidesChoice = false;
-  bool bHandPreviewHidden = false;
-  bool bCardSlotQueueOpen = false;    // pendingEffects of the last applied snapshot not empty (the effect runs)
-  bool bCardSlotBuiltHolding = false;
-  float HandOffsetApplied = 0.0f;
   TSharedPtr<class SBox> CardSlotBox;
   /** One -Bench view's camera: selection + zoom per the view name, traced 'BENCH view=...' (RunRenderBench case 2;
    *  also the live-tune shot). */
@@ -1186,28 +1070,10 @@ private:
   UPROPERTY()
   TObjectPtr<ACameraActor> BoardCamera;
 
-  // D-10 wheel/Space/flag zoom (distance + follow focus); parameters in
-  // FS08CameraZoomConfig (ART-004 T2.2 - values are Q-302 proposals).
-  FS08CameraZoom CameraZoom;
   FS08ArtHudRuntime ArtHud;
   // Keeps the exact-size combat icon textures alive while the brush uses them.
   UPROPERTY()
   TArray<TObjectPtr<UObject>> ArtHudAssets;
-  // DE-032: the loaded CUE sounds by soft path (null entries = a path that did not load; warned once).
-  UPROPERTY()
-  TMap<FString, TObjectPtr<UObject>> CueSoundAssets;
-  // AU-S4: the two layers of the theme, the VO voice and the ambience beds.
-  UPROPERTY()
-  TObjectPtr<class UAudioComponent> MusicL1;
-  UPROPERTY()
-  TObjectPtr<class UAudioComponent> MusicL2;
-  UPROPERTY()
-  TObjectPtr<class UAudioComponent> VoAudio;
-  UPROPERTY()
-  TArray<TObjectPtr<class UAudioComponent>> AmbBeds;
-  // AU-S5: the limiter with the make-up gain on the main submix (null with -S08MixLegacy).
-  UPROPERTY()
-  TObjectPtr<class USoundEffectSubmixPreset> MasterLimiter;
   // W4-C: the UMG art HUD widgets (plate, icon) hosted in HudCanvas slots.
   UPROPERTY()
   TArray<TObjectPtr<UUserWidget>> ArtHudWidgets;
@@ -1239,9 +1105,7 @@ private:
   /** Z-2: -BenchFx=<mode> - a deterministic FX state for the bench views (the FX-02 placard; the rim / flash
    *  channel frames of FX-06/17/19 written straight to CPD, the curves stay in the unit tests and the demo). */
   void S08FxBenchStep(const FString& Spec);
-  // ---- VS-6 F1 field FX (S08/Fx/S08FieldFx.h; the adapter in S08/Fx/S08FlowGameModeFx.cpp) ----
-  FS08FieldFxState FieldFx;
-  FS08OldPathFade OldPathFade;  // VC C3 FX-14: the replaced last path fades 100 ms (ВР-VC-14)
+  // ---- VS-6 F1 field FX (S08/Fx/S08FieldFx.h; the adapter in S08/Fx/S08FlowGameModeFx.cpp; state on MatchPresentation) ----
   /** FX-07 / FX-09 / FX-10: the CUE-002 / CUE-003 / CUE-004 row of a board release (the sound's decision). */
   void S08FxBoardInput(const FS09InputResult& Result, const FIntPoint& Cell, const FString& FighterId);
   /** FX-09: an attack target picked by a click (CUE-003 + the pulse in board.target). */
@@ -1258,8 +1122,7 @@ private:
    *  mode is not one of them. Finish lands the accumulated plate view. */
   bool S08FxBenchField(const FString& Mode, const TArray<FString>& Parts);
   void S08FxBenchFieldFinish(bool bWarmupDone = false);
-  // ---- VS-6 F2 combat FX of a figure (S08/Fx/S08CombatFx.h; the adapter in S08/Fx/S08FlowGameModeCombatFx.cpp) ----
-  FS08CombatFxState CombatFx;
+  // ---- VS-6 F2 combat FX of a figure (S08/Fx/S08CombatFx.h; state on MatchPresentation) ----
   /** FX-21 / FX-23: a hit of TargetId (the contact frame or an unstaged hit's own frame) - the star at C+70. */
   void S08FxHit(const FString& TargetId, int32 Seq, bool bStaged);
   /** FX-23 (ВР-FX05): damage 0 - the cream rim of the target, no flash, no star. */
@@ -1274,11 +1137,7 @@ private:
   void S08FxBenchCombatFinish();
   /** The FX capture hook of FX-17 (-S08FxShots / -S08ExitShots): the defense rim frame at its peak. */
   void S08FxDefenseShot(const FString& DefenderId);
-  // ---- VS-6 F3 death and ability FX (S08/Fx/S08AbilityFx.h, S09/S09AbilityStage.h; the adapter in
-  // S08/Fx/S08FlowGameModeAbilityFx.cpp) ----
-  FS08AbilityFxState AbilityFx;
-  /** FX-30: the staging of Medusa's gaze (its hold joins the combat hold in the fighter views). */
-  FS09AbilityStage AbilityStage;
+  // ---- VS-6 F3 death and ability FX (S08/Fx/S08AbilityFx.h, S09/S09AbilityStage.h; state on MatchPresentation) ----
   /** FX-28 / FX-30: the AbilityTriggered cues of an applied seq start the gaze staging (before the damage cues). */
   void S08FxAbilityCues(const TArray<FS08Cue>& Cues);
   /** FX-30: the gaze staging owns this damage cue (presented at its contact, not at the snapshot). */
@@ -1548,16 +1407,12 @@ private:
   const struct FUmHudLayout* UmHudLayoutNow() const;
   TSharedPtr<struct FUmEndRuntime> UmEndRt;
 
-  FS08BoardModel BoardModel;
-  TArray<FS08BoardFighter> Fighters;
   FString SelectedFighterId;
   TSet<uint64> ReachableCells;
   FString Toast;
   float ToastUntil = 0.0f;
   float IllegalUntil = 0.0f;
   bool bCommandSlowShown = false; // MS-E-89: the 3 s why.syncing banner of the open command
-  // MS-T-07: input state of the move selection (boost panel, MS-S-04, the press).
-  FS09MoveInput MoveInput;
   // DE-014: press arbitration of the Slate HUD by element id (survives RefreshHud).
   TSharedPtr<FS09HudPressArbiter> HudPress = MakeShared<FS09HudPressArbiter>();
   // DE-015: the TURN-INPUT trace pair - own-turn input open from the applied snapshot (SD-47).
@@ -1601,5 +1456,4 @@ private:
   bool bArtPreviewSelectOwnHero = false;
   bool bArtPreviewDidSelectOwnHero = false;
   int32 AutoStep = 0;
-  int32 AppliedCount = 0;
 };

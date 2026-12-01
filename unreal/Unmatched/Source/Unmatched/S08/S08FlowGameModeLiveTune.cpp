@@ -78,7 +78,7 @@ void AS08FlowGameMode::LiveTuneAfterBuild(float BenchWarmup, float BenchSettle, 
   S.ClipStart.Reset();
   S.ClipOffset.Reset();
   if (BoardActor) {
-    for (const FS08BoardFighter& F : Fighters) {
+    for (const FS08BoardFighter& F : MatchState.Fighters) {
       float Pos = 0.0f, Len = 0.0f;
       const AS08FighterActor* A = BoardActor->FindFighterActor(F.Id);
       if (A && A->GetHeroClipTime(Pos, Len)) S.ClipStart.Add(F.Id, Pos);
@@ -448,7 +448,7 @@ void AS08FlowGameMode::LiveTuneStartShot() {
       BoardActor ? *BoardActor->GetFxOptions().Mode() : TEXT("-"), S.Reloads, BoardActor ? BoardActor->GetBuildCount() : 0));
   FS08Trace::Write(FString::Printf(
       TEXT("BENCH scene fixture=%s board=%dx%d fighters=%d viewer=%s hero=%s art=%d profile=%s views=%s warmup=%.0f settle=%.0f measure=%.0f fps=%.0f profileGpu=0 csv=0"),
-      *FPaths::GetCleanFilename(S.Fixture), BoardModel.Width, BoardModel.Height, Fighters.Num(), *BenchViewerId,
+      *FPaths::GetCleanFilename(S.Fixture), MatchState.BoardModel.Width, MatchState.BoardModel.Height, MatchState.Fighters.Num(), *BenchViewerId,
       S.HeroId.IsEmpty() ? TEXT("-") : *S.HeroId, BoardActor && BoardActor->IsArtActive() ? 1 : 0,
       BoardActor && !BoardActor->GetArtProfileId().IsEmpty() ? *BoardActor->GetArtProfileId() : TEXT("-"), *Views,
       S.Warmup, S.Settle, S.Measure, S.BenchFps));
@@ -468,7 +468,7 @@ void AS08FlowGameMode::LiveTuneSetClocks(float Target, const FString& View) {
   int32 Figures = 0, Set = 0;
   float HeroDelta = 0.0f;
   if (BoardActor) {
-    for (const FS08BoardFighter& F : Fighters) {
+    for (const FS08BoardFighter& F : MatchState.Fighters) {
       AS08FighterActor* A = BoardActor->FindFighterActor(F.Id);
       if (!A) continue;
       ++Figures;
@@ -505,9 +505,9 @@ void AS08FlowGameMode::LiveTuneShotTick() {
                                             TEXT("BENCH")));
     }
     FS08Trace::Write(FString::Printf(TEXT("BENCH view=%s shot-camera dist=%.1f target=%.1f exact=%d focus=%s"), *View,
-                                     CameraZoom.Current, CameraZoom.Target,
-                                     FMath::IsNearlyEqual(CameraZoom.Current, CameraZoom.Target, 0.05f) ? 1 : 0,
-                                     *CameraZoom.CurrentFocus.ToCompactString()));
+                                     BoardInput->CameraZoom.Current, BoardInput->CameraZoom.Target,
+                                     FMath::IsNearlyEqual(BoardInput->CameraZoom.Current, BoardInput->CameraZoom.Target, 0.05f) ? 1 : 0,
+                                     *BoardInput->CameraZoom.CurrentFocus.ToCompactString()));
     TSharedRef<FJsonObject> Info = MakeShared<FJsonObject>();
     Info->SetStringField(TEXT("view"), View);
     if (Cmd.bBenchClock) {
@@ -534,7 +534,7 @@ void AS08FlowGameMode::LiveTuneShotTick() {
     S.ShotPath = FPaths::Combine(Cmd.OutDir, S08LiveTune::ShotFileName(View));
     IFileManager::Get().Delete(*S.ShotPath, false, true, true);
     Info->SetStringField(TEXT("file"), S.ShotPath);
-    Info->SetBoolField(TEXT("cameraExact"), FMath::IsNearlyEqual(CameraZoom.Current, CameraZoom.Target, 0.05f));
+    Info->SetBoolField(TEXT("cameraExact"), FMath::IsNearlyEqual(BoardInput->CameraZoom.Current, BoardInput->CameraZoom.Target, 0.05f));
     S.ViewInfos.Add(MakeShared<FJsonValueObject>(Info));
     TakeEvidenceShot(S.ShotPath);
     if (S.bDropMipsActive) {
@@ -563,8 +563,8 @@ void AS08FlowGameMode::LiveTuneShotTick() {
       if (!S.bSettleLogged) {
         S.bSettleLogged = true;
         FS08Trace::Write(FString::Printf(TEXT("BENCH view=%s camera settled=%d dist=%.1f target=%.1f zoom=%.2f"), *View,
-                                         bSettled ? 1 : 0, CameraZoom.Current, CameraZoom.Target,
-                                         CameraZoom.ZoomOf(CameraZoom.Current)));
+                                         bSettled ? 1 : 0, BoardInput->CameraZoom.Current, BoardInput->CameraZoom.Target,
+                                         BoardInput->CameraZoom.ZoomOf(BoardInput->CameraZoom.Current)));
         if (Cmd.bBenchClock) {
           const float LiveToShot = S.ShotClock.LiveAnchorToShot(S.Settle, S.Measure, S.Post);
           const float Target = S.ShotClock.AnchorClock(S.View, S.ClockAtLastShot, Elapsed - S.LastShotElapsed, LiveToShot);

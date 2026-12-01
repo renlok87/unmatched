@@ -98,13 +98,13 @@ void AS08FlowGameMode::BuildCardSlotWidgets(const TSharedRef<SConstraintCanvas>&
 
 void AS08FlowGameMode::RebuildCardSlotWidget() {
   if (!CardSlotBox.IsValid()) return;
-  CardSlotBuiltRevision = CardSlot.GetRevision();
-  bCardSlotBuiltHolding = CardSlot.HoldsEffect();
-  if (!CardSlot.IsVisible()) {
+  MatchPresentation->CardSlotBuiltRevision = MatchPresentation->CardSlot.GetRevision();
+  MatchPresentation->bCardSlotBuiltHolding = MatchPresentation->CardSlot.HoldsEffect();
+  if (!MatchPresentation->CardSlot.IsVisible()) {
     CardSlotBox->SetContent(SNullWidget::NullWidget);
     return;
   }
-  const FS09SlotCard& Slot = CardSlot.GetCard();
+  const FS09SlotCard& Slot = MatchPresentation->CardSlot.GetCard();
   const FS09CardView& Card = Slot.Card;
   const FLinearColor Accent = RibbonColor(Slot.Ribbon);
   TSharedRef<SVerticalBox> Box = SNew(SVerticalBox);
@@ -144,7 +144,7 @@ void AS08FlowGameMode::RebuildCardSlotWidget() {
              .Font(FCoreStyle::GetDefaultFontStyle("Regular", 12))
              .WrapTextAt(GSlotWidthSu - 24.0f)];
   }
-  if (bCardSlotBuiltHolding) {
+  if (MatchPresentation->bCardSlotBuiltHolding) {
     // F-10: the effect waits for the read; the skip is a click on the field, Space or Enter
     Box->AddSlot().AutoHeight().Padding(0, 8, 0, 0)
         [SNew(STextBlock).Text(FText::FromString(TEXT("click, Space or Enter - play the effect now")))
@@ -166,26 +166,26 @@ void AS08FlowGameMode::FeedCardSlot(const FS08Snapshot& Snapshot, const TArray<F
     for (const FString& Line : Lines) FS08Trace::Write(Line);
     Lines.Reset();
   };
-  const bool bPrevQueueOpen = bCardSlotQueueOpen;
+  const bool bPrevQueueOpen = MatchPresentation->bCardSlotQueueOpen;
   const TArray<FS08PendingEffect> Queue = S09OpponentView::PendingQueue(Snapshot);
-  bCardSlotQueueOpen = Queue.Num() > 0;
+  MatchPresentation->bCardSlotQueueOpen = Queue.Num() > 0;
   FS09LastMovement Trail;
   FS09LastMovement::Read(Snapshot.Metadata, Trail);
   FS09SlotCard Card;
-  const bool bCard = PlayedCards.OnApplied(Hud, Queue, Trail, ViewerIdNow(), Card);
+  const bool bCard = MatchPresentation->PlayedCards.OnApplied(Hud, Queue, Trail, ViewerIdNow(), Card);
   // Run E review (DE-026): a newer seq while the opponent's scheme waits. The rest of that scheme (its pending
   // effects resolved one seq at a time - the VS_AI bot publishes them with no pause - or a quiet seq) joins the hold;
   // a new action (a maneuver, an attack, another card) starts the held effect now and its moves play with the new
   // seq's own (never dropped).
-  if (CardSlot.HoldsEffect() && !CardSlot.InChain(Snapshot.SequenceNumber)) {
+  if (MatchPresentation->CardSlot.HoldsEffect() && !MatchPresentation->CardSlot.InChain(Snapshot.SequenceNumber)) {
     FS09SchemeChainStep Step;
-    Step.OwnerId = CardSlot.GetCard().OwnerId;
+    Step.OwnerId = MatchPresentation->CardSlot.GetCard().OwnerId;
     Step.Seq = Snapshot.SequenceNumber;
     Step.bCombat = FS09PlayedCardWatch::IsCombatPhase(Snapshot.Phase);
     Step.bNewCard = bCard && Card.Ribbon != ES09SlotRibbon::Discarded;
     Step.bPrevQueueOpen = bPrevQueueOpen;
-    Step.bFightersChanged = FightersBefore.Num() != Fighters.Num();
-    for (const FS08BoardFighter& After : Fighters) {
+    Step.bFightersChanged = FightersBefore.Num() != MatchState.Fighters.Num();
+    for (const FS08BoardFighter& After : MatchState.Fighters) {
       if (Step.bFightersChanged) break;
       const FS08BoardFighter* Before = FightersBefore.FindByPredicate(
           [&After](const FS08BoardFighter& Entry) { return Entry.Id == After.Id; });
@@ -195,22 +195,22 @@ void AS08FlowGameMode::FeedCardSlot(const FS08Snapshot& Snapshot, const TArray<F
     Step.bOwnerTurn = Snapshot.CurrentTurnPlayerId == Step.OwnerId;
     Step.Trail = Trail;
     if (const TCHAR* Why = S09SchemeChainContinues(Step)) {
-      CardSlot.ContinueChain(Snapshot.SequenceNumber, Why, Lines);
+      MatchPresentation->CardSlot.ContinueChain(Snapshot.SequenceNumber, Why, Lines);
       Flush();
-    } else if (CardSlot.ReleaseForSeq(Snapshot.SequenceNumber, Now, Lines)) {
+    } else if (MatchPresentation->CardSlot.ReleaseForSeq(Snapshot.SequenceNumber, Now, Lines)) {
       Flush();
       OnCardSlotReleased(/*bPlayCues=*/true, TEXT("newseq"), Snapshot.SequenceNumber);
     }
   }
   if (bCard) {
     bool bReleased = false;
-    const bool bShown = CardSlot.Show(Card, Now, MoveMotion.bReducedMotion, Lines, bReleased);
+    const bool bShown = MatchPresentation->CardSlot.Show(Card, Now, MoveMotion.bReducedMotion, Lines, bReleased);
     Flush();
     if (bShown) AudioOnCardSlot(Card);  // AU-S4: scheme seal + signature effect + line, boost reveal, discard
     if (bReleased) OnCardSlotReleased(/*bPlayCues=*/true, TEXT("replace"), Snapshot.SequenceNumber);
-    if (bShown && CardSlot.HoldsEffect()) {
-      SlotHeldFighters = FightersBefore;  // the HUD and the board keep these until the effect is due
-      SlotHeldCues.Reset();
+    if (bShown && MatchPresentation->CardSlot.HoldsEffect()) {
+      MatchState.SlotHeldFighters = FightersBefore;  // the HUD and the board keep these until the effect is due
+      MatchPresentation->SlotHeldCues.Reset();
     }
     // Run E G-LIVE: one frame of the first card per owner, after its 200 ms fly-in
     if (bShown && bAutoS09 && !S09ShotDir.IsEmpty()) {
@@ -218,9 +218,9 @@ void AS08FlowGameMode::FeedCardSlot(const FS08Snapshot& Snapshot, const TArray<F
       if (At < 0.0f) At = Elapsed + 0.45f;
     }
   }
-  if (Hud.bGameOver && CardSlot.IsVisible()) {
+  if (Hud.bGameOver && MatchPresentation->CardSlot.IsVisible()) {
     bool bReleased = false;
-    CardSlot.Cut(Now, TEXT("gameover"), Lines, bReleased);
+    MatchPresentation->CardSlot.Cut(Now, TEXT("gameover"), Lines, bReleased);
     Flush();
     // the game is over: the held moves and damage still play under the result (nothing of the board is lost)
     if (bReleased) OnCardSlotReleased(/*bPlayCues=*/true, TEXT("gameover"), Snapshot.SequenceNumber);
@@ -228,22 +228,22 @@ void AS08FlowGameMode::FeedCardSlot(const FS08Snapshot& Snapshot, const TArray<F
 }
 
 bool AS08FlowGameMode::HoldCardSlotCues(const TArray<FS08Cue>& Cues) {
-  if (Cues.Num() == 0 || !CardSlot.InChain(Cues[0].SequenceNumber)) return false;
-  SlotHeldCues.Append(Cues);
+  if (Cues.Num() == 0 || !MatchPresentation->CardSlot.InChain(Cues[0].SequenceNumber)) return false;
+  MatchPresentation->SlotHeldCues.Append(Cues);
   FS08Trace::Write(FString::Printf(TEXT("HUD-SLOT cues held seq=%d of=%d n=%d total=%d"), Cues[0].SequenceNumber,
-                                   CardSlot.HeldSeq(), Cues.Num(), SlotHeldCues.Num()));
+                                   MatchPresentation->CardSlot.HeldSeq(), Cues.Num(), MatchPresentation->SlotHeldCues.Num()));
   return true;
 }
 
 bool AS08FlowGameMode::TakeCardSlotCarry(const TArray<FS08Cue>& Cues, TArray<FS08Cue>& OutJoined) {
-  if (SlotCarryCues.Num() == 0) return false;
-  if (Cues.Num() == 0 || Cues[0].SequenceNumber != SlotCarrySeq) {
+  if (MatchPresentation->SlotCarryCues.Num() == 0) return false;
+  if (Cues.Num() == 0 || Cues[0].SequenceNumber != MatchPresentation->SlotCarrySeq) {
     FlushCardSlotCarry();  // another seq: the carried moves play on their own first
     return false;
   }
-  TArray<FS08Cue> All = MoveTemp(SlotCarryCues);
-  SlotCarryCues.Reset();
-  SlotCarrySeq = -1;
+  TArray<FS08Cue> All = MoveTemp(MatchPresentation->SlotCarryCues);
+  MatchPresentation->SlotCarryCues.Reset();
+  MatchPresentation->SlotCarrySeq = -1;
   const int32 Carried = All.Num();
   All.Append(Cues);
   OutJoined = S09MergeHeldCues(All);
@@ -253,34 +253,24 @@ bool AS08FlowGameMode::TakeCardSlotCarry(const TArray<FS08Cue>& Cues, TArray<FS0
 }
 
 void AS08FlowGameMode::FlushCardSlotCarry() {
-  if (SlotCarryCues.Num() == 0) return;
-  TArray<FS08Cue> Carry = S09MergeHeldCues(SlotCarryCues);
-  FS08Trace::Write(FString::Printf(TEXT("HUD-SLOT cues flushed seq=%d n=%d"), SlotCarrySeq, Carry.Num()));
-  SlotCarryCues.Reset();
-  SlotCarrySeq = -1;
+  if (MatchPresentation->SlotCarryCues.Num() == 0) return;
+  TArray<FS08Cue> Carry = S09MergeHeldCues(MatchPresentation->SlotCarryCues);
+  FS08Trace::Write(FString::Printf(TEXT("HUD-SLOT cues flushed seq=%d n=%d"), MatchPresentation->SlotCarrySeq, Carry.Num()));
+  MatchPresentation->SlotCarryCues.Reset();
+  MatchPresentation->SlotCarrySeq = -1;
   HandleCues(Carry);
 }
 
 void AS08FlowGameMode::ApplyCardSlotHold(TArray<FS08BoardFighter>& View) const {
-  if (!CardSlot.HoldsEffect() || SlotHeldFighters.Num() == 0) return;
-  for (FS08BoardFighter& Fighter : View) {
-    const FS08BoardFighter* Before = SlotHeldFighters.FindByPredicate(
-        [&Fighter](const FS08BoardFighter& Entry) { return Entry.Id == Fighter.Id; });
-    if (!Before) continue;
-    Fighter.X = Before->X;
-    Fighter.Y = Before->Y;
-    Fighter.Health = Before->Health;
-    Fighter.bDefeated = Before->bDefeated;
-    Fighter.Effects = Before->Effects;
-  }
+  MatchState.ApplySlotHold(View, MatchPresentation && MatchPresentation->CardSlot.HoldsEffect());
 }
 
 void AS08FlowGameMode::OnCardSlotReleased(bool bPlayCues, const TCHAR* Why, int32 CarryToSeq) {
-  SlotHeldFighters.Reset();
-  TArray<FS08Cue> Cues = MoveTemp(SlotHeldCues);
-  SlotHeldCues.Reset();
-  if (bCardSlotHidesChoice) {
-    bCardSlotHidesChoice = false;
+  MatchState.SlotHeldFighters.Reset();
+  TArray<FS08Cue> Cues = MoveTemp(MatchPresentation->SlotHeldCues);
+  MatchPresentation->SlotHeldCues.Reset();
+  if (MatchPresentation->bCardSlotHidesChoice) {
+    MatchPresentation->bCardSlotHidesChoice = false;
     if (const TSharedPtr<SWidget> Panel = ArtHud.CommandPanel.Pin()) Panel->SetVisibility(EVisibility::Visible);
     FS08Trace::Write(FString::Printf(TEXT("HUD-SLOT choice hidden=0 why=%s"), Why));
   }
@@ -294,8 +284,8 @@ void AS08FlowGameMode::OnCardSlotReleased(bool bPlayCues, const TCHAR* Why, int3
     if (bCarry) {
       // released inside the apply of a newer seq: its own cues come right after - the held moves are joined with
       // them (one path per fighter), or play alone from the next frame if it brings none
-      SlotCarryCues.Append(Cues);
-      SlotCarrySeq = CarryToSeq;
+      MatchPresentation->SlotCarryCues.Append(Cues);
+      MatchPresentation->SlotCarrySeq = CarryToSeq;
     } else if (bPlayCues) {
       HandleCues(S09MergeHeldCues(Cues));  // the moves start from the frame of the release (CUE-007)
     }
@@ -304,10 +294,10 @@ void AS08FlowGameMode::OnCardSlotReleased(bool bPlayCues, const TCHAR* Why, int3
 }
 
 bool AS08FlowGameMode::TryCardSlotSkip() {
-  if (!CardSlot.HoldsEffect()) return false;
+  if (!MatchPresentation->CardSlot.HoldsEffect()) return false;
   auto* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
   if (!PC || ArtView.IsValid()) return false;
-  const bool bWasHidingChoice = bCardSlotHidesChoice;
+  const bool bWasHidingChoice = MatchPresentation->bCardSlotHidesChoice;
   // 01 F-10: a click on the field, Space or Enter start the effect at once (HUD buttons keep their own action)
   const TCHAR* Source = nullptr;
   if (PC->WasInputKeyJustPressed(EKeys::LeftMouseButton) && ViewportHasFocus() && !HudPress->IsPressed()) {
@@ -320,10 +310,10 @@ bool AS08FlowGameMode::TryCardSlotSkip() {
   bool bSkipped = false;
   if (Source) {
     TArray<FString> Lines;
-    const int32 Seq = CardSlot.HeldSeq();
-    if (CardSlot.Skip(NowMs(), Source, Lines)) {
+    const int32 Seq = MatchPresentation->CardSlot.HeldSeq();
+    if (MatchPresentation->CardSlot.Skip(NowMs(), Source, Lines)) {
       bSkipped = true;
-      CombatSkipFrame = GFrameCounter;  // the same Space is not a camera / move skip too
+      MatchPresentation->CombatSkipFrame = GFrameCounter;  // the same Space is not a camera / move skip too
       FS08Trace::Write(FString::Printf(TEXT("INPUT slot-skip src=%s seq=%d"), Source, Seq));
       for (const FString& Line : Lines) FS08Trace::Write(Line);
       OnCardSlotReleased(/*bPlayCues=*/true, Source);
@@ -348,7 +338,7 @@ bool AS08FlowGameMode::CursorOverHud() const {
   FS08ScreenRect Hand;
   if (WidgetViewportRect(ArtHud.HandPanel.Pin(), Hand)) {
     // the lowered hand counts with its raised rectangle: no flicker when the cursor rests at its top edge
-    if (HandLower.IsLowered()) Hand.Y0 -= 2.0f * FS09HandLower::LowerSu;
+    if (MatchPresentation->HandLower.IsLowered()) Hand.Y0 -= 2.0f * FS09HandLower::LowerSu;
     if (Inside(Hand)) return true;
   }
   // VS-3 HB-24 / HB-28: the UMG hand, the open panel; VS-4 HB-39 / HB-40: the open S log list, a sticky toast
@@ -361,56 +351,56 @@ void AS08FlowGameMode::TickCardSlot() {
   FlushCardSlotCarry();  // the newer seq that released a held scheme brought no cues of its own
   // ---- the slot: the effect runs while a move plays or a choice is open
   {
-    const bool bBusy = (BoardActor && BoardActor->AnyFighterMoving()) || bCardSlotQueueOpen;
+    const bool bBusy = (BoardActor && BoardActor->AnyFighterMoving()) || MatchPresentation->bCardSlotQueueOpen;
     TArray<FString> Lines;
     bool bReleased = false;
-    CardSlot.Tick(Now, bBusy, Lines, bReleased);
+    MatchPresentation->CardSlot.Tick(Now, bBusy, Lines, bReleased);
     for (const FString& Line : Lines) FS08Trace::Write(Line);
     if (bReleased) OnCardSlotReleased(/*bPlayCues=*/true, TEXT("time"));
   }
   // my own choice opened by the held opponent's scheme waits with it (the command panel collapses for the hold)
-  const bool bHide = CardSlot.HoldsEffect() && (CommandUi.Mode == ES09CommandMode::PendingChoice ||
+  const bool bHide = MatchPresentation->CardSlot.HoldsEffect() && (CommandUi.Mode == ES09CommandMode::PendingChoice ||
                                                 CommandUi.Mode == ES09CommandMode::DiscardDraft);
-  if (bHide != bCardSlotHidesChoice) {
-    bCardSlotHidesChoice = bHide;
+  if (bHide != MatchPresentation->bCardSlotHidesChoice) {
+    MatchPresentation->bCardSlotHidesChoice = bHide;
     if (const TSharedPtr<SWidget> Panel = ArtHud.CommandPanel.Pin()) {
       Panel->SetVisibility(bHide ? EVisibility::Collapsed : EVisibility::Visible);
     }
     FS08Trace::Write(FString::Printf(TEXT("HUD-SLOT choice hidden=%d seq=%d mode=%d"), bHide ? 1 : 0,
-                                     CardSlot.HeldSeq(), static_cast<int32>(CommandUi.Mode)));
+                                     MatchPresentation->CardSlot.HeldSeq(), static_cast<int32>(CommandUi.Mode)));
   }
   TickUmSourceSlot();  // VS-4 HB-37: the UMG slot (-S08SlateHud=slot keeps the Slate box below)
   if (CardSlotBox.IsValid() && UmSlotOnUmg()) {
     if (CardSlotBox->GetVisibility() != EVisibility::Collapsed) CardSlotBox->SetVisibility(EVisibility::Collapsed);
   } else if (CardSlotBox.IsValid()) {
-    if (CardSlot.GetRevision() != CardSlotBuiltRevision || CardSlot.HoldsEffect() != bCardSlotBuiltHolding) {
+    if (MatchPresentation->CardSlot.GetRevision() != MatchPresentation->CardSlotBuiltRevision || MatchPresentation->CardSlot.HoldsEffect() != MatchPresentation->bCardSlotBuiltHolding) {
       RebuildCardSlotWidget();
     }
-    const bool bVisible = CardSlot.IsVisible() && Hud.bValid && !IsResultScreenShown();
+    const bool bVisible = MatchPresentation->CardSlot.IsVisible() && Hud.bValid && !IsResultScreenShown();
     const EVisibility Vis = bVisible ? EVisibility::HitTestInvisible : EVisibility::Collapsed;
     if (CardSlotBox->GetVisibility() != Vis) CardSlotBox->SetVisibility(Vis);
     if (bVisible) {
-      const FVector2D From = (CardSlot.GetCard().bOpponent ? GOppFlyFrom : GOwnFlyFrom) * (1.0f - CardSlot.FlyT(Now));
+      const FVector2D From = (MatchPresentation->CardSlot.GetCard().bOpponent ? GOppFlyFrom : GOwnFlyFrom) * (1.0f - MatchPresentation->CardSlot.FlyT(Now));
       CardSlotBox->SetRenderTransform(FSlateRenderTransform(FVector2f(static_cast<float>(From.X), static_cast<float>(From.Y))));
-      CardSlotBox->SetRenderOpacity(CardSlot.Alpha(Now));
+      CardSlotBox->SetRenderOpacity(MatchPresentation->CardSlot.Alpha(Now));
     }
   }
   // ---- SD-26: the hand goes down while a cell or a target is picked on the field
   const ES09BoardPick Pick =
       Hud.bValid && !Hud.bGameOver ? S09BoardPickOf(CommandUi, Hud.bViewerTurn) : ES09BoardPick::None;
-  const FString HandLine = HandLower.Update(Pick, Pick != ES09BoardPick::None && CursorOverHud(), static_cast<double>(Now));
+  const FString HandLine = MatchPresentation->HandLower.Update(Pick, Pick != ES09BoardPick::None && CursorOverHud(), static_cast<double>(Now));
   if (!HandLine.IsEmpty()) FS08Trace::Write(FString::Printf(TEXT("%s seq=%d"), *HandLine, Hud.SequenceNumber));
   if (!HandLine.IsEmpty()) RefreshUmHand();  // VS-3 HB-24: the UMG hand goes down / up by itself (SD-26)
   // VS-2 HB-06: capped so that 48 su of the row stay visible (04 §2.6; the Slate strip is shorter than the 60 su)
-  const float Offset = UmHudHandLowerCap(HandLower.OffsetSu(static_cast<double>(Now), bReduced));
-  if (!FMath::IsNearlyEqual(Offset, HandOffsetApplied, 0.05f)) {
-    HandOffsetApplied = Offset;
+  const float Offset = UmHudHandLowerCap(MatchPresentation->HandLower.OffsetSu(static_cast<double>(Now), bReduced));
+  if (!FMath::IsNearlyEqual(Offset, MatchPresentation->HandOffsetApplied, 0.05f)) {
+    MatchPresentation->HandOffsetApplied = Offset;
     if (const TSharedPtr<SWidget> Hand = ArtHud.HandPanel.Pin()) {
       Hand->SetRenderTransform(FSlateRenderTransform(FVector2f(0.0f, Offset)));
     }
   }
-  if (HandLower.HidesPreview() != bHandPreviewHidden) {
-    bHandPreviewHidden = HandLower.HidesPreview();
+  if (MatchPresentation->HandLower.HidesPreview() != MatchPresentation->bHandPreviewHidden) {
+    MatchPresentation->bHandPreviewHidden = MatchPresentation->HandLower.HidesPreview();
     if (bInspecting && InspectedSource == 0) RefreshHud();  // the hand-card inspector hides / comes back
   }
 }

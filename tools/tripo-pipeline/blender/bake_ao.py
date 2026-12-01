@@ -45,6 +45,16 @@ import bmesh
 import bpy
 from mathutils import Vector
 
+_common_sha256_file = None
+if "__file__" in globals():
+    _COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+    if str(_COMMON_TOOLS_DIR) not in sys.path:
+        sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+    try:
+        from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+    except ImportError:
+        _common_sha256_file = None
+
 MARKER = "TRIPO_PIPELINE_STAGE_OK ao_bake"
 SRC_FACE_ATTR = "tripo_ao_src_face"
 VOTE_ATTR = "tripo_ao_ref_vote"
@@ -143,6 +153,8 @@ def reference_orientation_fix(meshes, cfg, lib):
 
 
 def sha256(path):
+    if _common_sha256_file is not None:
+        return _common_sha256_file(path)
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 

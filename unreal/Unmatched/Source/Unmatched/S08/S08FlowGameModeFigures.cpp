@@ -28,7 +28,7 @@ void AS08FlowGameMode::FiguresAttachBoard() {
 
 void AS08FlowGameMode::FiguresOnCombatEvent(const FS09CombatStageEvent& Event) {
   if (!BoardActor) return;
-  const FS09CombatStageInput& In = CombatStage.GetInput();
+  const FS09CombatStageInput& In = MatchPresentation->CombatStage.GetInput();
   AS08FighterActor* Attacker = BoardActor->FindFighterActor(In.AttackerId);
   if (!Attacker) return;
   switch (Event.Type) {
@@ -38,10 +38,10 @@ void AS08FlowGameMode::FiguresOnCombatEvent(const FS09CombatStageEvent& Event) {
       // motion defer it to the Lunge frame (ВР-Z1R-05).
       const AS08FighterActor* Target = BoardActor->FindFighterActor(In.TargetId);
       if (!Target) return;
-      const int64 Gap = CombatStage.GetLungeMs() - Event.AtMs;
+      const int64 Gap = MatchPresentation->CombatStage.GetLungeMs() - Event.AtMs;
       const double Ms = Gap <= 0 ? S08Facing::AttackTurnMs : FMath::Min(static_cast<double>(Gap), S08Facing::AttackTurnMs);
       Attacker->PlayFaceTarget(In.TargetId, Target->GetActorLocation(), Ms, Event.AtMs,
-                               /*bSnapAtLunge=*/CombatStage.LungePlayRate() <= 0.0f);
+                               /*bSnapAtLunge=*/MatchPresentation->CombatStage.LungePlayRate() <= 0.0f);
       return;
     }
     case ES09CombatEvent::Lunge:
@@ -85,12 +85,12 @@ bool AS08FlowGameMode::BenchParseClipPoses(const TCHAR* Cmd, TArray<S08HeroesV2:
   if (!WantedFighter.IsEmpty()) {
     // <KingArthur|Merlin|Medusa|Harpy|id> (Harpy = the first harpy): the K2 views focus this fighter
     FString Resolved;
-    for (const FS08BoardFighter& F : Fighters) {
+    for (const FS08BoardFighter& F : MatchState.Fighters) {
       if (F.Id.Equals(WantedFighter, ESearchCase::IgnoreCase)) Resolved = F.Id;
     }
     for (const S08HeroesV2::FHeroSpec& Spec : S08HeroesV2::Specs()) {
       if (!Resolved.IsEmpty() || !WantedFighter.Equals(Spec.Key, ESearchCase::IgnoreCase)) continue;
-      for (const FS08BoardFighter& F : Fighters) {
+      for (const FS08BoardFighter& F : MatchState.Fighters) {
         if (F.IsAlive() && F.Name.Equals(Spec.FighterName, ESearchCase::IgnoreCase)) {
           Resolved = F.Id;
           break;
@@ -114,7 +114,7 @@ int32 AS08FlowGameMode::BenchHoldClipPoses(const S08HeroesV2::FBenchClipPoseSpec
                                            int32 PoseCount) {
   int32 Posed = 0;
   if (BoardActor) {
-    for (const FS08BoardFighter& F : Fighters) {
+    for (const FS08BoardFighter& F : MatchState.Fighters) {
       AS08FighterActor* Actor = BoardActor->FindFighterActor(F.Id);
       if (!Actor || !Actor->IsHeroV2() || !F.IsAlive()) continue;
       double T = 0.0, Len = 0.0, RootDeltaUU = 0.0;
@@ -139,7 +139,7 @@ FString AS08FlowGameMode::BenchClipPoseShotName(const FString& View, const S08He
 void AS08FlowGameMode::BenchTraceFigRects(const FString& View) {
   const APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
   if (!PC || !BoardActor) return;
-  for (const FS08BoardFighter& F : Fighters) {
+  for (const FS08BoardFighter& F : MatchState.Fighters) {
     const AS08FighterActor* Actor = BoardActor->FindFighterActor(F.Id);
     if (!Actor || !Actor->IsHeroV2()) continue;
     const FBox Box = Actor->GetV2FigureBox();

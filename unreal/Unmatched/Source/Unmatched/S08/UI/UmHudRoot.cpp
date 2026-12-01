@@ -4,6 +4,7 @@
 #include "UmCursor.h"
 #include "UmGameHud.h"
 #include "UmHudScale.h"
+#include "UmScreenRouter.h"
 #include "../S08IconMotion.h"
 #include "Engine/GameViewportClient.h"
 #include "Blueprint/WidgetTree.h"
@@ -151,6 +152,87 @@ bool UUmHudRoot::HasAllParts(FString* OutMissing) const {
   if (!Reconnect) Missing.Add(TEXT("Reconnect"));
   if (OutMissing) *OutMissing = FString::Join(Missing, TEXT(","));
   return Missing.Num() == 0;
+}
+
+// ------------------------------------------------------------------------------------------------ ROAD-02 shared confirm & router
+
+UUmConfirmDialog* UUmHudRoot::EnsureConfirmDialog(const TSharedPtr<FS09HudPressArbiter>& InArbiter) {
+  if (!SharedConfirm) {
+    // Attach to RootOverlay (topmost layer above Screens, Modals, and Reconnect) so every caller (Room, Pause,
+    // Reconnect) shares one Z-topmost UUmConfirmDialog without duplicating modal widgets.
+    UOverlay* Host = WidgetTree ? Cast<UOverlay>(WidgetTree->RootWidget) : nullptr;
+    if (!Host) Host = Modals;
+    if (!Host) return nullptr;
+    UUmConfirmDialog* Dlg = CreateWidget<UUmConfirmDialog>(this, UUmConfirmDialog::WidgetClass());
+    if (!Dlg) return nullptr;
+    Host->AddChildToOverlay(Dlg);
+    UmRootFill(Dlg);
+    SharedConfirm = Dlg;
+    if (bHasConfirmCanvas) {
+      SharedConfirm->SetCanvas(ConfirmCanvasSu, bConfirmClassS, ConfirmPxPerSu);
+    } else {
+      const FUmHudScaleState& Scale = UmHudScale::Current();
+      if (Scale.CanvasSu.X > 0 && Scale.CanvasSu.Y > 0) {
+        SharedConfirm->SetCanvas(FVector2D(Scale.CanvasSu.X, Scale.CanvasSu.Y), Scale.bClassS, Scale.PxPerSu());
+      }
+    }
+  }
+  if (InArbiter.IsValid() && ConfirmArbiter.Pin() != InArbiter) {
+    ConfirmArbiter = InArbiter;
+    SharedConfirm->SetInput(InArbiter);
+  }
+  return SharedConfirm;
+}
+
+bool UUmHudRoot::OpenConfirm(UUmConfirmDialog::FRequest InRequest, const TSharedPtr<FS09HudPressArbiter>& InArbiter) {
+  UUmConfirmDialog* Dlg = EnsureConfirmDialog(InArbiter);
+  if (!Dlg) return false;
+  if (Dlg->IsOpen()) {
+    // Superseding an already open confirm cleanly notifies the previous owner's OnCancel once before reopening.
+    Dlg->Answer(false);
+  }
+  if (!bHasConfirmCanvas) {
+    const FUmHudScaleState& Scale = UmHudScale::Current();
+    if (Scale.CanvasSu.X > 0 && Scale.CanvasSu.Y > 0) {
+      Dlg->SetCanvas(FVector2D(Scale.CanvasSu.X, Scale.CanvasSu.Y), Scale.bClassS, Scale.PxPerSu());
+    }
+  }
+  Dlg->Open(MoveTemp(InRequest));
+  return true;
+}
+
+bool UUmHudRoot::IsConfirmOpen() const { return SharedConfirm != nullptr && SharedConfirm->IsOpen(); }
+
+bool UUmHudRoot::IsConfirmOpenFor(const TCHAR* OwnerUiId) const {
+  return IsConfirmOpen() && OwnerUiId && SharedConfirm->GetOwnerUiId() == OwnerUiId;
+}
+
+FString UUmHudRoot::GetConfirmOwnerUiId() const { return IsConfirmOpen() ? SharedConfirm->GetOwnerUiId() : FString(); }
+
+bool UUmHudRoot::HandleConfirmEscape() { return SharedConfirm != nullptr && SharedConfirm->HandleEscape(); }
+
+bool UUmHudRoot::DismissConfirm(const TCHAR* OwnerUiId) {
+  if (!IsConfirmOpen()) return false;
+  if (OwnerUiId && SharedConfirm->GetOwnerUiId() != OwnerUiId) return false;
+  SharedConfirm->Answer(false);
+  return true;
+}
+
+void UUmHudRoot::ApplyConfirmCanvas(const FVector2D& CanvasSu, bool bClassS, float PxPerSu) {
+  if (CanvasSu.X <= 0.0 || CanvasSu.Y <= 0.0) return;
+  bHasConfirmCanvas = true;
+  ConfirmCanvasSu = CanvasSu;
+  bConfirmClassS = bClassS;
+  ConfirmPxPerSu = PxPerSu > 0.0f ? PxPerSu : 1.0f;
+  if (SharedConfirm) SharedConfirm->SetCanvas(ConfirmCanvasSu, bConfirmClassS, ConfirmPxPerSu);
+}
+
+UUmScreenRouter* UUmHudRoot::EnsureScreenRouter() {
+  if (!ScreenRouter) {
+    ScreenRouter = NewObject<UUmScreenRouter>(this);
+    if (ScreenRouter) ScreenRouter->Init(this);
+  }
+  return ScreenRouter;
 }
 
 // ------------------------------------------------------------------------------------------------ HB-12 cursors

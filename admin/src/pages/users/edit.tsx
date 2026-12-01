@@ -1,44 +1,42 @@
 import React from 'react';
-import { IResourceComponentsProps, useOne, useUpdate, useGo, useInvalidate } from '@refinedev/core';
+import { type HttpError, type IResourceComponentsProps, useOne, useUpdate, useGo, useInvalidate } from '@refinedev/core';
 import { Form, Input, Select, Divider, message, Space, Button, Popconfirm, Spin, Tag } from 'antd';
 import { useParams } from 'react-router-dom';
-import { client, gql } from '../../providers/dataProvider';
+import { client } from '../../providers/dataProvider';
+import { formatErrorMessage } from '../../providers/graphqlConfig';
+import { BAN_USER, UNBAN_USER } from '../../providers/resources/users';
+import type { AdminUserDto, UpdateUserInput, UserRole } from '../../types/graphql';
 
 const { Option } = Select;
 
-const ROLES = ['USER', 'ADMIN', 'MODERATOR'];
+const ROLES: readonly UserRole[] = ['USER', 'ADMIN', 'MODERATOR'];
 
-const BAN_USER = gql`
-  mutation BanUser($id: String!) {
-    banUser(id: $id)
-  }
-`;
-
-const UNBAN_USER = gql`
-  mutation UnbanUser($id: String!) {
-    unbanUser(id: $id)
-  }
-`;
+interface UserEditFormValues {
+  username: string;
+  email: string;
+  role: UserRole;
+  avatar?: string;
+}
 
 export const UserEdit: React.FC<IResourceComponentsProps> = () => {
-  const [form] = Form.useForm();
+  const [form] = Form.useForm<UserEditFormValues>();
   const go = useGo();
   const invalidate = useInvalidate();
 
   const { id } = useParams<{ id: string }>();
   const userId = id ?? '';
 
-  const queryResult = useOne({
+  const queryResult = useOne<AdminUserDto>({
     resource: 'users',
     id: userId,
     queryOptions: { enabled: !!userId },
   });
 
-  const { mutate } = useUpdate();
+  const { mutate } = useUpdate<AdminUserDto, HttpError, UpdateUserInput>();
   const [isUpdating, setIsUpdating] = React.useState(false);
   const [isBanning, setIsBanning] = React.useState(false);
 
-  const user = queryResult?.result as any;
+  const user = queryResult?.result;
   const isBanned = Boolean(user?.deletedAt);
 
   React.useEffect(() => {
@@ -46,13 +44,13 @@ export const UserEdit: React.FC<IResourceComponentsProps> = () => {
       form.setFieldsValue({
         username: user.username,
         email: user.email,
-        role: user.role,
-        avatar: user.avatar,
+        role: (user.role as UserRole) || 'USER',
+        avatar: user.avatar ?? undefined,
       });
     }
   }, [user, form]);
 
-  const onFinish = (values: any) => {
+  const onFinish = (values: UserEditFormValues) => {
     setIsUpdating(true);
     mutate(
       {
@@ -66,20 +64,20 @@ export const UserEdit: React.FC<IResourceComponentsProps> = () => {
           invalidate({ resource: 'users', invalidates: ['list', 'detail'], id: userId });
           setIsUpdating(false);
         },
-        onError: (error: any) => {
-          message.error(`Error: ${error.message}`);
+        onError: (error: unknown) => {
+          message.error(`Error: ${formatErrorMessage(error, 'Failed to update user')}`);
           setIsUpdating(false);
         },
-      }
+      },
     );
   };
 
   const handleBanToggle = async () => {
     setIsBanning(true);
     try {
-      const result = await client
-        .mutation(isBanned ? UNBAN_USER : BAN_USER, { id: userId })
-        .toPromise();
+      const result = isBanned
+        ? await client.mutation(UNBAN_USER, { id: userId }).toPromise()
+        : await client.mutation(BAN_USER, { id: userId }).toPromise();
 
       if (result.error) {
         throw result.error;
@@ -88,8 +86,8 @@ export const UserEdit: React.FC<IResourceComponentsProps> = () => {
       message.success(isBanned ? 'User unbanned successfully' : 'User banned successfully');
       invalidate({ resource: 'users', invalidates: ['list', 'detail'], id: userId });
       await queryResult?.query?.refetch();
-    } catch (error: any) {
-      message.error(`Error: ${error.message}`);
+    } catch (error: unknown) {
+      message.error(`Error: ${formatErrorMessage(error, 'Failed to update ban status')}`);
     } finally {
       setIsBanning(false);
     }

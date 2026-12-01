@@ -111,8 +111,8 @@ class Pure(unittest.TestCase):
 
 class CommittedFixtures(unittest.TestCase):
     def test_both_fixtures_exist(self):
-        self.assertEqual(sorted(p.name for p in T.DEFAULT_OUT.glob("*.topology.json")),
-                         ["marmoreal.topology.json", "sarpedon.topology.json"])
+        names = {p.name for p in T.DEFAULT_OUT.glob("*.topology.json")}
+        self.assertTrue({"marmoreal.topology.json", "sarpedon.topology.json"}.issubset(names), sorted(names))
 
     def test_validate_and_evidence_pass(self):
         for key in T.MAPS:

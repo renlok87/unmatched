@@ -1,7 +1,7 @@
 import React from 'react';
 
 interface JsonViewerProps {
-  data: any;
+  data: unknown;
 }
 
 export const JsonViewer: React.FC<JsonViewerProps> = ({ data }) => {

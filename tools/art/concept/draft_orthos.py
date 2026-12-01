@@ -24,6 +24,11 @@ from pathlib import Path
 
 from PIL import Image
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 DEFAULT_BLENDER = "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe"
 KNOWN_VIEWS = ("front", "left", "back", "right")
@@ -31,11 +36,7 @@ TIMEOUT_S = 1800
 
 
 def sha256(p: Path) -> str:
-    h = hashlib.sha256()
-    with p.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(p)
 
 
 def resolution(aspect: str, long_side: int):

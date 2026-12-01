@@ -26,7 +26,9 @@ TArray<FString> FUmCombatBlocks::Build(UUmGameHud& Game, const S08ArtLook::FS08S
                                        const TSharedPtr<FS09HudPressArbiter>& Arbiter, FCallbacks Callbacks) {
   TArray<FString> Lines;
   if (Blocks.IsSlate(FName(TEXT("combat")))) {
+#if !UE_BUILD_SHIPPING
     Lines.Add(TEXT("HUD-COMBAT-UMG impl=slate reason=-S08SlateHud=combat"));
+#endif
     return Lines;
   }
   for (int32 I = 0; I < 2; ++I) {
@@ -44,7 +46,9 @@ TArray<FString> FUmCombatBlocks::Build(UUmGameHud& Game, const S08ArtLook::FS08S
                               *E->SourceName(), E->HasAllParts(&Missing) ? 1 : 0, Missing.IsEmpty() ? TEXT("-") : *Missing));
   }
   if (Blocks.IsSlate(FName(TEXT("combatcenter")))) {
+#if !UE_BUILD_SHIPPING
     Lines.Add(TEXT("HUD-COMBAT-UMG center=slate reason=-S08SlateHud=combatcenter"));
+#endif
     return Lines;
   }
   UUmHudCombatCenter* C = CreateWidget<UUmHudCombatCenter>(&Game, UUmHudCombatCenter::WidgetClass());

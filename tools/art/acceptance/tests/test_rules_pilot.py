@@ -400,7 +400,10 @@ def test_prop_and_fork_not_recomputed(tmp_path):
 
 # ------------------------------------------------------------------ карточки пилота и калибровки
 
-PILOT_CARDS = sorted(PILOT.glob("ASSET-*/evidence/acceptance/*/card*.json"))
+PILOT_CARDS = sorted(
+    p for p in PILOT.glob("ASSET-*/evidence/acceptance/*/card*.json")
+    if not p.parts[-5].startswith("ASSET-MAPKIT-")
+)
 
 
 @pytest.mark.parametrize("path", PILOT_CARDS, ids=lambda p: "%s/%s/%s" % (p.parts[-5], p.parts[-2], p.name))

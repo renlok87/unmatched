@@ -10,6 +10,11 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file, load_json as _common_load_json, write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 
 REPO = Path(__file__).resolve().parents[2]
 PLAN = REPO / "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json"
@@ -42,12 +47,11 @@ ACTION = {
 
 
 def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return _common_load_json(path)
 
 
 def sha256(path):
-    with path.open("rb") as source:
-        return hashlib.file_digest(source, "sha256").hexdigest()
+    return _common_sha256_file(path)
 
 
 def json_digest(data):
@@ -86,7 +90,7 @@ def copy_media(source, destination):
 
 
 def write_json(path, data):
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    _common_write_json_atomic(path, data, indent=2, ensure_ascii=False)
 
 
 def verified_pairs(plan, selected):

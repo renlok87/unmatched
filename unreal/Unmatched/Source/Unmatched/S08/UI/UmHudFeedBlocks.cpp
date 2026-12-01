@@ -8,7 +8,9 @@ TArray<FString> FUmFeedBlocks::Build(UUmGameHud& Game, const S08ArtLook::FS08Sla
                                      const TSharedPtr<FS09HudPressArbiter>& Arbiter, FCallbacks Callbacks) {
   TArray<FString> Lines;
   if (Blocks.IsSlate(FName(TEXT("log")))) {
+#if !UE_BUILD_SHIPPING
     Lines.Add(TEXT("HUD-FEED-UMG log=slate reason=-S08SlateHud=log"));
+#endif
   } else {
     UUmHudLog* L = CreateWidget<UUmHudLog>(&Game, UUmHudLog::WidgetClass());
     if (L && Game.SetBlock(EUmGameSlot::Log, L)) {
@@ -22,7 +24,9 @@ TArray<FString> FUmFeedBlocks::Build(UUmGameHud& Game, const S08ArtLook::FS08Sla
     }
   }
   if (Blocks.IsSlate(FName(TEXT("toast")))) {
+#if !UE_BUILD_SHIPPING
     Lines.Add(TEXT("HUD-FEED-UMG toast=slate reason=-S08SlateHud=toast"));
+#endif
   } else {
     UUmToastStack* T = CreateWidget<UUmToastStack>(&Game, UUmToastStack::WidgetClass());
     if (T && Game.SetBlock(EUmGameSlot::Toast, T)) {
@@ -37,7 +41,9 @@ TArray<FString> FUmFeedBlocks::Build(UUmGameHud& Game, const S08ArtLook::FS08Sla
     }
   }
   if (Blocks.IsSlate(FName(TEXT("sub")))) {
+#if !UE_BUILD_SHIPPING
     Lines.Add(TEXT("HUD-FEED-UMG sub=slate reason=-S08SlateHud=sub"));
+#endif
   } else {
     UUmHudSubtitle* S = CreateWidget<UUmHudSubtitle>(&Game, UUmHudSubtitle::WidgetClass());
     if (S && Game.SetBlock(EUmGameSlot::Sub, S)) {

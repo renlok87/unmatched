@@ -18,7 +18,13 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-CLIENT = "C:/Users/ren/.claude/mcp-servers/clients/unreal_mcp.py"
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import mcp_client_path  # noqa: E402
+
+
+CLIENT = str(mcp_client_path("unreal_mcp.py"))
 TS = {"asset": "editor_toolset.toolsets.asset.AssetTools",
       "static": "editor_toolset.toolsets.static_mesh.StaticMeshTools"}
 ALLOWED_ROOT = "/Game/PipelineCandidates/"

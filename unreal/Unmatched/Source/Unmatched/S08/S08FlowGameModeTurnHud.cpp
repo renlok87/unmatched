@@ -235,7 +235,7 @@ void AS08FlowGameMode::TickTurnHud() {
     // death stage reset) brings the full heart back. The fallen hero may be gone from the fighters by now.
     const FString HeroId = Hero ? Hero->Id : Heart.GetHeroId();
     if (!HeroId.IsEmpty()) {
-      const bool bFallen = DeathStage.HeartState(HeroId, static_cast<int64>(Now)) == ES09HeartState::Crossed;
+      const bool bFallen = MatchPresentation->DeathStage.HeartState(HeroId, static_cast<int64>(Now)) == ES09HeartState::Crossed;
       if (Portrait->SetHeartFallen(bFallen) && bFallen) {
         FS08Trace::Write(FString::Printf(TEXT("HUD-HEART side=%s hero=%s anim=fallen glyph=cross played=1"),
                                          Portrait->IsOpponent() ? TEXT("opp") : TEXT("own"), *HeroId));
@@ -316,7 +316,7 @@ void AS08FlowGameMode::GalleryPortraitsBegin(bool bFromBenchFixture) {
     // DE-028: the bench fixture's heroes - the viewer's below, the other above - in the live team look (TickTurnHud)
     const FS08BoardFighter* Own = nullptr;
     const FS08BoardFighter* Opp = nullptr;
-    for (const FS08BoardFighter& F : Fighters) {
+    for (const FS08BoardFighter& F : MatchState.Fighters) {
       if (!F.bIsHero) continue;
       if (F.OwnerId == BenchViewerId) {
         if (!Own) Own = &F;

@@ -29,6 +29,7 @@
 #include "UI/UmHudRoot.h"
 #include "UI/UmPortrait.h"
 #include "UI/UmScreenLobby.h"
+#include "UI/UmScreenRouter.h"
 #include "UI/UmText.h"
 #include "Components/WidgetSwitcher.h"
 #include "HAL/PlatformMisc.h"
@@ -80,8 +81,12 @@ void AS08FlowGameMode::BuildUmLobby() {
   FParse::Value(FCommandLine::Get(), TEXT("S08LobbyDrive="), R.Drive);
   R.Drive.ParseIntoArray(R.Steps, TEXT("+"), true);
 #endif
-  if (S08ArtLook::SlateHudBlocks().IsSlate(FName(TEXT("lobby"))) || !UmHudRoot || !UmHudRoot->Screens) {
+  UUmScreenRouter* Router = UmHudRoot ? UmHudRoot->EnsureScreenRouter() : nullptr;
+  const bool bSlateLobby = Router ? Router->IsLegacySlate(FName(TEXT("lobby"))) : S08ArtLook::SlateHudBlocks().IsSlate(FName(TEXT("lobby")));
+  if (bSlateLobby || !UmHudRoot || !UmHudRoot->Screens) {
+#if !UE_BUILD_SHIPPING
     FS08Trace::Write(TEXT("HUD-SCREENS lobby=slate reason=-S08SlateHud"));
+#endif
     return;
   }
   UUmScreenLobby* L = CreateWidget<UUmScreenLobby>(UmHudRoot, UUmScreenLobby::WidgetClass());
@@ -134,6 +139,15 @@ void AS08FlowGameMode::BuildUmLobby() {
   };
   L->SetInput(HudPress, MoveTemp(In));
   R.Screen = L;
+  if (Router) {
+    Router->RegisterLobby(L);
+    Router->AddLeaveHook(FName(TEXT("lobby")), [WeakThis](const TCHAR* /*Reason*/) {
+      AS08FlowGameMode* Self = WeakThis.Get();
+      if (!Self || !Self->UmLobby.IsValid()) return;
+      Self->UmLobby->Pending = FUmLobbyRuntime::EPending::None;
+      if (UUmScreenLobby* Screen = Self->UmLobby->Screen.Get()) Screen->EndBusy();
+    });
+  }
   if (Flow.IsValid()) {
     Flow->OnFlowError.AddLambda([WeakThis](const FS08GraphQLError& Error) {
       if (AS08FlowGameMode* Self = WeakThis.Get()) Self->HandleUmLobbyFlowError(Error);

@@ -33,6 +33,11 @@ import sys
 import time
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "tools" / "art" / "material_library"))
@@ -99,13 +104,9 @@ def warn_all(rows: list, what: str, only: str | None) -> str | None:
 
 
 def file_sha256(path: Path) -> str | None:
-    if not path.is_file():
+    if not Path(path).is_file():
         return None
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 def master_builds(record: Path | None = None) -> list:

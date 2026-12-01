@@ -6,7 +6,7 @@
 // Usage (price quote, free, no generation):
 //   SYNTX_EXTRA_Q='{"version":"2.5","native_audio":"false"}' \
 //   NODE_OPTIONS='--require <repo>/tools/art/syntx_video_refs/patch.cjs' \
-//   node C:/Users/ren/.claude/mcp-servers/clients/syntx_mcp.cjs get-model-info \
+//   node ~/.claude/mcp-servers/clients/syntx_mcp.cjs get-model-info \
 //     '{"ai_name":"kling","model_type":"kling_image2video","mode":"standart","video_duration":5}'
 const extra = process.env.SYNTX_EXTRA_Q ? JSON.parse(process.env.SYNTX_EXTRA_Q) : null;
 if (extra && typeof fetch === 'function') {

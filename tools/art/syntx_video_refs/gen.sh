@@ -13,7 +13,7 @@
 #                  '{"files":[{"path":"ref-medusa-v5-front.png"}],"model_type":"kling_image2video"}'
 #                  (path must be under cwd: MCP_FILE_ROOTS default), then save .files[0] without "status"/"preview".
 #   SYNTX_CHAT_ID  SYNTX chat uuid (2026-09-28 Medusa runs: 5ac4e224-2019-46c2-b4a2-8d5804835b0e)
-#   SYNTX_MCP      path to syntx_mcp.cjs (default C:/Users/ren/.claude/mcp-servers/clients/syntx_mcp.cjs)
+#   SYNTX_MCP      path to syntx_mcp.cjs (default $HOME/.claude/mcp-servers/clients/syntx_mcp.cjs)
 #   SYNTX_MODEL    kling25std (default: Kling 2.5 image2video, mode standart, 6 tokens on 2026-09-28)
 #                  | seedance15pro720 (Seedance 1.5 Pro, 720p, no audio, 7.5) | seedancefast480 (Seedance 1.0 Pro-Fast
 #                  480p, 6) | hailuo23fast768 (Hailuo 2.3 Fast 768p, 6 s, 9). Prices: quote of 2026-09-28, re-quoted
@@ -30,7 +30,7 @@ set -u
 cue=$1; pf=$(cd "$(dirname "$2")" && pwd)/$(basename "$2")
 WORK=${SYNTX_WORK:-C:/tmp/medusa-vid}
 FILEOBJ=${SYNTX_FILEOBJ:-$WORK/fileobj.json}
-MCP=${SYNTX_MCP:-C:/Users/ren/.claude/mcp-servers/clients/syntx_mcp.cjs}
+MCP=${SYNTX_MCP:-"$HOME/.claude/mcp-servers/clients/syntx_mcp.cjs"}
 S="node $MCP"
 PATCH=$(cd "$(dirname "$0")" && (pwd -W 2>/dev/null || pwd))/patch.cjs   # Windows form for node --require
 MODEL=${SYNTX_MODEL:-kling25std}

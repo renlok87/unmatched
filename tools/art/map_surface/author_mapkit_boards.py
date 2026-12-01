@@ -20,6 +20,12 @@ from PIL import Image, ImageDraw
 from build_map_textures import SRC_W, SRC_H, TEX, make_layers, png16
 from paint_mapkit_surrounds import paint
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[3]
 RADIUS = 51
 RING_RADIUS = RADIUS + 5
@@ -46,7 +52,7 @@ def fixture_path(key):
 
 
 def write_json(path, obj):
-    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    _common_write_json_atomic(path, obj, indent=1, ensure_ascii=False)
 
 
 def compile_graph(key, spec, graph):

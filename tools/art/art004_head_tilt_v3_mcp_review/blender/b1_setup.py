@@ -2,7 +2,10 @@
 # build v2/v3 copies in memory. Never saves medusa.blend.
 import bpy, math, json
 from mathutils import Matrix, Vector
-SRC = r"C:/Users/ren/.codex/worktrees/art-foundation/unmached/blender/ASSET-MEDUSA-001/medusa.blend"
+import os
+from pathlib import Path
+_ROOT = Path(os.environ.get("UNMATCHED_ART_WORKTREE") or os.environ.get("UNMATCHED_REPO_ROOT") or Path(__file__).resolve().parents[4])
+SRC = (_ROOT / "blender/ASSET-MEDUSA-001/medusa.blend").as_posix()
 SCN = "A1V3_Review"
 if SCN in bpy.data.scenes:
     raise RuntimeError("scene exists; run cleanup first")

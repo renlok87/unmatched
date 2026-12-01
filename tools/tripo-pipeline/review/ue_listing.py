@@ -10,7 +10,14 @@ import json
 import subprocess
 import sys
 
-CLIENT = "C:/Users/ren/.claude/mcp-servers/clients/unreal_mcp.py"
+from pathlib import Path
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import mcp_client_path  # noqa: E402
+
+
+CLIENT = str(mcp_client_path("unreal_mcp.py"))
 TS = {"asset": "editor_toolset.toolsets.asset.AssetTools", "skm": "editor_toolset.toolsets.skeletal_mesh.SkeletalMeshTools",
       "scene": "editor_toolset.toolsets.scene.SceneTools"}
 

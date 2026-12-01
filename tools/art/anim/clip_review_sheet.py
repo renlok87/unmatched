@@ -60,6 +60,11 @@ from typing import NamedTuple
 import numpy as np
 from PIL import Image, ImageDraw
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file, load_json as _common_load_json  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "tools/art/visual"))
 from sheet import _font, deuteranopia, gray709  # noqa: E402
@@ -266,7 +271,7 @@ def fixture_for(fmap: dict[str, dict[str, str]], hero: str, map_key: str) -> str
 
 def read_json(path: Path) -> dict | None:
     try:
-        return json.loads(path.read_text(encoding="utf-8-sig"))
+        return _common_load_json(path)
     except (OSError, ValueError):
         return None
 
@@ -630,11 +635,7 @@ def build_stamp(runs: list[dict]) -> str:
 
 
 def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for b in iter(lambda: fh.read(1 << 20), b""):
-            h.update(b)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 def compose(cid: str, title: str, header: list[str], rows: list[dict], cols: list[str]) -> Image.Image:

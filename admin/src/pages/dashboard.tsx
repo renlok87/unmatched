@@ -11,7 +11,9 @@ import {
   PlusOutlined,
 } from '@ant-design/icons';
 import { client } from '../providers/dataProvider';
-import { gql } from 'urql';
+import { GET_GAMES_LIST } from '../providers/resources/games';
+import type { AdminGameListItem, AdminStatsDto, GetAdminStatsQuery } from '../types/graphql';
+import { gql, type TypedDocumentNode } from 'urql';
 
 const { Title, Text } = Typography;
 
@@ -20,31 +22,7 @@ interface UserIdentity {
   email?: string;
 }
 
-interface AdminStats {
-  totalUsers: number;
-  totalHeroes: number;
-  totalCards: number;
-  totalBoards: number;
-  totalGames: number;
-}
-
-interface GamePlayer {
-  username?: string;
-  avatar?: string;
-}
-
-interface GameItem {
-  id: string;
-  code?: string;
-  mode?: string;
-  status: string;
-  createdAt: string;
-  boardId?: string;
-  boardName?: string;
-  gamePlayers: GamePlayer[];
-}
-
-const GET_ADMIN_STATS = gql`
+const GET_ADMIN_STATS: TypedDocumentNode<GetAdminStatsQuery, Record<string, never>> = gql`
   query GetAdminStats {
     adminStats {
       totalUsers
@@ -56,34 +34,13 @@ const GET_ADMIN_STATS = gql`
   }
 `;
 
-const GET_RECENT_GAMES = gql`
-  query GetRecentGames {
-    gameList(page: 1, limit: 5) {
-      items {
-        id
-        code
-        mode
-        status
-        createdAt
-        boardId
-        boardName
-        gamePlayers {
-          username
-          avatar
-        }
-      }
-      total
-    }
-  }
-`;
-
 export const DashboardPage = () => {
   const { mutate: logout } = useLogout();
   const { data: identity } = useGetIdentity<UserIdentity>();
   const navigate = useNavigate();
 
-  const [statsData, setStatsData] = useState<AdminStats | null>(null);
-  const [recentGames, setRecentGames] = useState<GameItem[]>([]);
+  const [statsData, setStatsData] = useState<AdminStatsDto | null>(null);
+  const [recentGames, setRecentGames] = useState<AdminGameListItem[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -91,7 +48,7 @@ export const DashboardPage = () => {
       try {
         const [statsResult, gamesResult] = await Promise.all([
           client.query(GET_ADMIN_STATS, {}).toPromise(),
-          client.query(GET_RECENT_GAMES, {}).toPromise(),
+          client.query(GET_GAMES_LIST, { page: 1, limit: 5 }).toPromise(),
         ]);
 
         const errors = [statsResult.error, gamesResult.error].filter(Boolean);
@@ -200,7 +157,7 @@ export const DashboardPage = () => {
             <List
               itemLayout="horizontal"
               dataSource={recentGames}
-              renderItem={(item: GameItem) => (
+              renderItem={(item: AdminGameListItem) => (
                 <List.Item>
                   <List.Item.Meta
                     avatar={<Badge status={item.status === 'FINISHED' ? 'success' : 'processing'} />}

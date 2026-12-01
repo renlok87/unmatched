@@ -26,7 +26,7 @@ Checks
 Usage
   python tools/tripo-pipeline/validate_registry.py
   python tools/tripo-pipeline/validate_registry.py --registry <path> \
-      --art-worktree C:/Users/ren/.codex/worktrees/art-foundation/unmached --json
+      --art-worktree <art-worktree> --json
 
 Exit code 0 when there are no errors (warnings allowed), 1 otherwise.
 """

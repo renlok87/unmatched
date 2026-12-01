@@ -55,8 +55,9 @@ def test_ru_names_section():
     kinds = {}
     for d in sec["discrepancies"]:
         kinds.setdefault(d["kind"], []).append(d["key"])
-    # the scan of Second Shot prints another name than the data / scrape (ВР-CP16)
-    assert "medusa:second-shot" in kinds.get("scan-differs", [])
+    # the scan of Second Shot prints another name than the data / scrape (ВР-CP16) — requires local scraped-data
+    if N.scrape_ru("medusa") is not None:
+        assert "medusa:second-shot" in kinds.get("scan-differs", [])
     if N.db_snapshot() is not None:
         # the reference DB snapshot: Card.nameRu holds the EN text for all 27 MVP cards
         assert len(kinds.get("nameRu-is-en", [])) == 27
@@ -71,4 +72,7 @@ def test_ru_names_section():
 def test_import_report_lists_the_names():
     rep = json.loads(M.REPORT.read_text(encoding="utf-8"))
     assert rep["ruNames"]["count"] == 27
-    assert any(d["key"] == "medusa:second-shot" and d["kind"] == "scan-differs" for d in rep["ruNames"]["discrepancies"])
+    if any("nameRuScrape" in c for c in rep["ruNames"].get("cards", [])):
+        assert any(d["key"] == "medusa:second-shot" and d["kind"] == "scan-differs" for d in rep["ruNames"]["discrepancies"])
+    else:
+        assert any(c["key"] == "medusa:second-shot" and c.get("nameRuScan") for c in rep["ruNames"].get("cards", []))

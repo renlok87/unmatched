@@ -2,28 +2,10 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { List } from '@refinedev/antd';
 import { Alert, Table, Card, Statistic, Row, Col, Tag, Space, Avatar, Progress, Badge, Input, Select, Button } from 'antd';
 import { UserOutlined, ClockCircleOutlined, TeamOutlined, HourglassOutlined, SearchOutlined } from '@ant-design/icons';
-import { client, gql, type MatchmakingQueueItem } from '../../providers/dataProvider';
+import { client, type MatchmakingQueueItem } from '../../providers/dataProvider';
 import { formatErrorMessage } from '../../providers/graphqlConfig';
+import { GET_MATCHMAKING_QUEUE } from '../../providers/resources/matchmaking';
 import { useDebounce } from '../../hooks/useDebounce';
-
-const GET_MATCHMAKING_QUEUE = gql`
-  query GetMatchmakingQueue {
-    matchmakingQueue {
-      items {
-        id
-        userId
-        username
-        avatar
-        mode
-        elo
-        joinedAt
-        position
-      }
-      total
-      activeQueues
-    }
-  }
-`;
 
 export const MatchmakingList: React.FC = () => {
   const [loading, setLoading] = useState(true);

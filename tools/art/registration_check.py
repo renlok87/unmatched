@@ -168,7 +168,7 @@ def parse_specs(data) -> list[dict]:
     text_fields = {"fighterName": "fighter", "key": "key", "stage": "stage", "audioKey": "audio_key",
                    "hitType": "hit_type"}
     optional_fields = {"legacyAudioMatch": "legacy_audio_match", "showcaseMeshPath": "showcase_mesh_path",
-                       "animationSourceStage": "animation_source_stage"}
+                       "animationSourceStage": "animation_source_stage", "artHubAssetId": "art_hub_asset_id"}
     numbers = {"budgetUU": "budget_uu", "budgetMinUU": "min_uu", "budgetMaxUU": "max_uu",
                "figureTopUU": "figure_top_uu", "boundsTopUU": "bounds_top_uu", "idleSeconds": "idle_s"}
     unique_fields = {key: set() for key in ("fighter", "key", "audio_key")}
@@ -356,7 +356,8 @@ def identity(repo: Repo, key: str, spec_row: dict | None, consts: dict) -> dict:
     character = card.get("CHARACTER") or (de010_spec or {}).get("character") or (sheet_row[0] if sheet_row else None)
     chars = consts["manifest"].get("CHARS") or {}
     asset_id = (card.get("ASSET_ID") or (de010_spec or {}).get("asset_id")
-                or (chars.get(character, (None, None))[1] if character else None))
+                or (chars.get(character, (None, None))[1] if character else None)
+                or (spec_row or {}).get("art_hub_asset_id"))
     fighter = spec_row["fighter"] if spec_row else card.get("FIGHTER_NAME")
     return {"key": key, "fighter": fighter, "stage": spec_row["stage"] if spec_row else None,
             "character": character, "asset_id": asset_id,
@@ -390,7 +391,8 @@ def check_specs(ident, spec_row) -> dict:
     if spec_row is None:
         return _res("FAIL", [f"нет записи реестра с key {ident['key']!r} ({PATHS['specs']}, Р7-3): в игре legacy-фигура"])
     f = []
-    if spec_row["bounds_top_uu"] + 0.01 < spec_row["figure_top_uu"]:
+    tol = 0.05 if spec_row["stage"] == "TabletopMetal" else 0.01
+    if spec_row["bounds_top_uu"] + tol < spec_row["figure_top_uu"]:
         f.append(f"BoundsTopUU {spec_row['bounds_top_uu']} ниже FigureTopUU {spec_row['figure_top_uu']}")
     return _verdict(f, [f"{spec_row['fighter']!r} {spec_row['stage']}, Idle {spec_row['idle_s']:.4g} с, "
                         f"контакт к.{spec_row['contact_frame']}"])

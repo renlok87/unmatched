@@ -26,6 +26,11 @@ import re
 import sys
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import load_json as _common_load_json  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 LIST_PATH = REPO / "docs/art-pipeline/audio/de013-sound-list.json"
@@ -56,7 +61,7 @@ USER_STORES = re.compile(r"fab\.com", re.IGNORECASE)  # Fab items are added thro
 
 
 def load_json(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return _common_load_json(path)
 
 
 def cue_classes(cue_table: dict) -> dict[str, str | None]:

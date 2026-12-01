@@ -7,23 +7,23 @@ from pathlib import Path
 
 import numpy as np
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[3]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file, write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 PART_RGB = [(230, 77, 64), (64, 153, 230), (242, 204, 51), (102, 204, 102), (204, 102, 230), (242, 140, 38),
             (77, 230, 217), (153, 153, 153), (230, 115, 166), (128, 89, 51), (51, 89, 191), (191, 230, 77),
             (242, 242, 242), (89, 51, 128)]
 
 
 def sha256(path):
-    digest = hashlib.sha256()
-    with open(path, "rb") as handle:
-        for chunk in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    return _common_sha256_file(path)
 
 
 def write_json(path, data):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    _common_write_json_atomic(path, data, indent=1, sort_keys=True, ensure_ascii=False)
 
 
 def rasterise(uv, label, n, first=None):

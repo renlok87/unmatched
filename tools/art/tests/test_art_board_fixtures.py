@@ -157,23 +157,40 @@ class PurePieces(unittest.TestCase):
 
 
 class ShippedProfiles(unittest.TestCase):
+    EXPECTED_BOARDS = [
+        "marmoreal-original",
+        "sarpedon-original",
+        "baskerville-manor-authored",
+        "sherwood-forest-authored",
+        "soho-authored",
+    ]
+    EXPECTED_LIGHTS = [
+        "baskerville-manor-light",
+        "marmoreal-night",
+        "sarpedon-night",
+        "sherwood-forest-light",
+        "soho-night",
+    ]
+
     def test_profiles_valid_and_original_maps_only(self):
         profiles = json.loads(F.DEFAULT_PROFILES.read_text(encoding="utf-8"))
         self.assertEqual(F.check_profiles(profiles), [])
-        # 2026-10-04 (real boards only): the two original maps, their night lights, no synthetic board / probe light
-        self.assertEqual([b["id"] for b in profiles["boards"]], ["marmoreal-original", "sarpedon-original"])
-        self.assertEqual(sorted(profiles["lightProfiles"]), ["marmoreal-night", "sarpedon-night"])
+        # Real shipped boards only (5 arenas: 2 original + 3 authored mapkits), no synthetic board / probe light
+        self.assertEqual([b["id"] for b in profiles["boards"]], self.EXPECTED_BOARDS)
+        self.assertEqual(sorted(profiles["lightProfiles"]), self.EXPECTED_LIGHTS)
         self.assertTrue(all(b["surface"] == "map-image" for b in profiles["boards"]))
         self.assertEqual(F.main(["check"]), 0)
 
     def test_move_selection_blocks(self):
-        # MS-T-08 (04 §4.7): the root block = the code defaults, the two maps override the plate / path colour; the
+        # MS-T-08 (04 §4.7): the root block = the code defaults, boards with moveSelection override cleanly; the
         # override is legal on a grid too (not part of "readability"); broken geometry, unknown fields are rejected.
         profiles = json.loads(F.DEFAULT_PROFILES.read_text(encoding="utf-8"))
         root, errs = F.merge_move_selection("root", profiles["moveSelection"], F.MOVE_SELECTION_DEFAULTS)
         self.assertEqual(errs, [])
         self.assertEqual(root, F.MOVE_SELECTION_DEFAULTS)
         for b in profiles["boards"]:
+            if "moveSelection" not in b:
+                continue
             merged, errs = F.merge_move_selection(b["id"], b["moveSelection"], root)
             self.assertEqual(errs, [])
             self.assertEqual(merged[("plate", "colorSrgb")], "#FFC857")
@@ -259,10 +276,10 @@ class ShippedProfiles(unittest.TestCase):
         self.assertEqual(F.check_night_blocks("x", lp), [])  # identity when absent
 
     def test_readability_blocks(self):
-        # ENV-MAPS P4: the readability block is on the two map-image boards only and passes the C++ parser rules.
+        # ENV-MAPS P4: the readability block is on map-image boards only and passes the C++ parser rules.
         profiles = json.loads(F.DEFAULT_PROFILES.read_text(encoding="utf-8"))
         with_block = sorted(b["id"] for b in profiles["boards"] if "readability" in b)
-        self.assertEqual(with_block, ["marmoreal-original", "sarpedon-original"])
+        self.assertEqual(with_block, sorted(self.EXPECTED_BOARDS))
         for b in profiles["boards"]:
             self.assertEqual(F.check_readability_block(b["id"], b), [])
             if "readability" in b:
@@ -297,10 +314,10 @@ class ShippedProfiles(unittest.TestCase):
         self.assertTrue(any("between r 30 and r 40" in e for e in F.check_readability_block(b["id"], b)))
 
     def test_frame_backdrop_blocks(self):
-        # ENV-MAPS P5 track C: mapFrame / backdrop on the two map-image boards only, the C++ parser rules mirrored.
+        # ENV-MAPS P5 track C: mapFrame / backdrop on map-image boards only, the C++ parser rules mirrored.
         profiles = json.loads(F.DEFAULT_PROFILES.read_text(encoding="utf-8"))
         self.assertEqual(sorted(b["id"] for b in profiles["boards"] if "mapFrame" in b),
-                         ["marmoreal-original", "sarpedon-original"])
+                         sorted(self.EXPECTED_BOARDS))
         # P5b tune: Sarpedon has no backdrop (Track B's opaque sea ring under the island hid the moon card)
         self.assertEqual(sorted(b["id"] for b in profiles["boards"] if "backdrop" in b), ["marmoreal-original"])
         for b in profiles["boards"]:

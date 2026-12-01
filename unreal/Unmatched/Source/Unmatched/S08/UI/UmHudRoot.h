@@ -19,6 +19,7 @@
 #include "Blueprint/UserWidget.h"
 #include "GenericPlatform/ICursor.h"
 #include "../S08ArtHudWidgets.h"
+#include "UmConfirmDialog.h"
 #include "UmHudLayout.h"
 #include "UmHudRoot.generated.h"
 
@@ -30,6 +31,7 @@ class USizeBox;
 class UWidgetSwitcher;
 class UUmCursor;
 class UUmGameHud;
+class UUmScreenRouter;
 
 UCLASS(Blueprintable, BlueprintType)
 class UNMATCHED_API UUmHudRoot : public UUserWidget {
@@ -68,6 +70,26 @@ class UNMATCHED_API UUmHudRoot : public UUserWidget {
   UPROPERTY(BlueprintReadOnly, Category = "Um HUD", meta = (BindWidget))
   TObjectPtr<UNamedSlot> Reconnect;
 
+  // ---- ROAD-02: shared UUmConfirmDialog modal host (single Z-topmost instance above Screens, Modals, and Reconnect) ----
+  /** Ensures the single shared UUmConfirmDialog attached above Screens, Modals, and Reconnect on RootOverlay. */
+  UUmConfirmDialog* EnsureConfirmDialog(const TSharedPtr<FS09HudPressArbiter>& InArbiter = nullptr);
+  UUmConfirmDialog* GetConfirmDialog() const { return SharedConfirm; }
+  /** Opens the shared confirm dialog (cleanly cancelling any superseded open request first); false if creation failed. */
+  bool OpenConfirm(UUmConfirmDialog::FRequest InRequest, const TSharedPtr<FS09HudPressArbiter>& InArbiter = nullptr);
+  bool IsConfirmOpen() const;
+  bool IsConfirmOpenFor(const TCHAR* OwnerUiId) const;
+  FString GetConfirmOwnerUiId() const;
+  /** Escape: cancels the shared confirm dialog when open; false when not open. */
+  bool HandleConfirmEscape();
+  /** Dismisses the shared confirm dialog if open (optionally restricted to OwnerUiId); returns true if dismissed. */
+  bool DismissConfirm(const TCHAR* OwnerUiId = nullptr);
+  /** Applies and caches the canvas parameters for the shared confirm dialog. */
+  void ApplyConfirmCanvas(const FVector2D& CanvasSu, bool bClassS, float PxPerSu);
+
+  // ---- ROAD-02: centralized screen router & modal priority / lifecycle orchestrator ----
+  UUmScreenRouter* EnsureScreenRouter();
+  UUmScreenRouter* GetScreenRouter() const { return ScreenRouter; }
+
   // ---- VS-2 HB-12: software cursors (04 §3.2; §4.2 UUmCursor under the root; UmCursor.h) ----
   /** One UUmCursor (WBP_UmCursor or the code tree) per UmCursor::RegisteredTypes(), registered on the game viewport
    *  (UGameViewportClient::SetSoftwareCursorWidget). The caller skips it with -S08SlateHud=cursor (system cursor). */
@@ -88,7 +110,16 @@ class UNMATCHED_API UUmHudRoot : public UUserWidget {
   UPROPERTY()
   TObjectPtr<UInvalidationBox> GameCache;
   UPROPERTY()
+  TObjectPtr<UUmConfirmDialog> SharedConfirm;
+  UPROPERTY()
+  TObjectPtr<UUmScreenRouter> ScreenRouter;
+  UPROPERTY()
   TArray<TObjectPtr<UUmCursor>> Cursors;
+  TWeakPtr<FS09HudPressArbiter> ConfirmArbiter;
+  bool bHasConfirmCanvas = false;
+  FVector2D ConfirmCanvasSu = FVector2D(1920.0, 1080.0);
+  bool bConfirmClassS = false;
+  float ConfirmPxPerSu = 1.0f;
   FString CursorSource;
   double BusySince = -1.0;
   bool bCodeDefaultTree = false;

@@ -11,13 +11,14 @@ import struct
 import sys
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[3]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 
 def sha256(path):
-    d = hashlib.sha256()
-    with open(path, "rb") as h:
-        for chunk in iter(lambda: h.read(1 << 20), b""):
-            d.update(chunk)
-    return d.hexdigest()
+    return _common_sha256_file(path)
 
 
 def image_size(buf):

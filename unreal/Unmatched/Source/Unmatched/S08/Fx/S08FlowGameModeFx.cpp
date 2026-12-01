@@ -65,13 +65,13 @@ void AS08FlowGameMode::S08FxBoardReady() {
   const FS08MoveSelectionSpec MoveSel = BoardActor->ActiveMoveSelection();
   LastMoveTracker.HoldMs = S08FieldFx::LastMoveLegacy() ? 0.0 : static_cast<double>(MoveSel.LastMoveHoldMs);
   LastMoveTracker.InMs = S08FieldFx::LastMoveLegacy() ? 0.0 : static_cast<double>(MoveSel.LastMoveInMs);
-  FieldFx.Reset();
-  OldPathFade.Reset();  // VC C3 FX-14
+  MatchPresentation->FieldFx.Reset();
+  MatchPresentation->OldPathFade.Reset();  // VC C3 FX-14
   // ВР-FX16 / AUD-P1-24: cache asset existence lookups per path so CUE-001 hover doesn't LoadObject synchronously.
   TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
   TSharedRef<TMap<FString, bool>> VfxExistsCache = MakeShared<TMap<FString, bool>>();
   TSharedRef<TMap<FString, bool>> SfxExistsCache = MakeShared<TMap<FString, bool>>();
-  CueDispatcher.AssetResolver = [WeakSelf, VfxExistsCache, SfxExistsCache](
+  MatchPresentation->CueDispatcher.AssetResolver = [WeakSelf, VfxExistsCache, SfxExistsCache](
                                     const FString& CueId, const FString& Channel, const FString& Subject) {
     const AS08FlowGameMode* Self = WeakSelf.Get();
     if (!Self) return FString();
@@ -109,7 +109,7 @@ void AS08FlowGameMode::S08FxBoardReady() {
     return FString();
   };
   // FX-28: the socket of the hero's CUE-014 entry (Weapon / Root) in the show line
-  CueDispatcher.SocketResolver = [WeakSelf](const FString& CueId, const FString& Subject) {
+  MatchPresentation->CueDispatcher.SocketResolver = [WeakSelf](const FString& CueId, const FString& Subject) {
     const AS08FlowGameMode* Self = WeakSelf.Get();
     const AS08FighterActor* Actor = (Self && Self->BoardActor) ? Self->BoardActor->FindFighterActor(Subject) : nullptr;
     const FString HeroKey = Actor && Actor->GetHeroV2Spec() ? FString(Actor->GetHeroV2Spec()->Key) : FString();
@@ -135,7 +135,7 @@ void AS08FlowGameMode::S08FxHoverChanged(const FString& NewId, const FString& Ol
   Rim(OldId, false);
   Rim(NewId, true);
   TArray<FString> Lines;
-  CueDispatcher.Feed(TEXT("CUE-001"), NewId, -1, NowMs(), Lines);
+  MatchPresentation->CueDispatcher.Feed(TEXT("CUE-001"), NewId, -1, NowMs(), Lines);
   WriteCueLines(Lines);
 }
 
@@ -244,7 +244,7 @@ void AS08FlowGameMode::S08FxBenchStep(const FString& Spec) {
   if (Mode == TEXT("hover")) {
     Rim(Id, 0.6f, 0.2f);
     TArray<FString> Lines;
-    CueDispatcher.Feed(TEXT("CUE-001"), Id, -1, NowMs(), Lines);
+    MatchPresentation->CueDispatcher.Feed(TEXT("CUE-001"), Id, -1, NowMs(), Lines);
     WriteCueLines(Lines);
     FS08Trace::Write(FString::Printf(TEXT("INPUT hover src=flag fighter=%s"), *Id));
     return;
@@ -306,7 +306,7 @@ void AS08FlowGameMode::S08FxBoardInput(const FS09InputResult& Result, const FInt
   const bool bCommand = Result.bBeginManeuver || Result.bConfirmManeuver;
   const FS08BoardFighter* Fighter =
       FighterId.IsEmpty() ? nullptr
-                          : Fighters.FindByPredicate([&FighterId](const FS08BoardFighter& F) { return F.Id == FighterId; });
+                          : MatchState.Fighters.FindByPredicate([&FighterId](const FS08BoardFighter& F) { return F.Id == FighterId; });
   const bool bPickedOwn = Result.bSelectionChanged && Fighter && !Fighter->OwnerId.IsEmpty() &&
                           Fighter->OwnerId == ViewerIdNow();
   const TCHAR* Cue = S08SoundRows::BoardUiCue(bRefused, bCommand, bPickedOwn, Result.bSelectionChanged);
@@ -321,7 +321,7 @@ void AS08FlowGameMode::S08FxBoardInput(const FS09InputResult& Result, const FInt
     Subject = Cell.X >= 0 ? CellSubject(Cell) : (FighterId.IsEmpty() ? FString(TEXT("target")) : FighterId);
   }
   TArray<FString> Lines;
-  CueDispatcher.Feed(CueId, Subject, -1, NowMs(), Lines);
+  MatchPresentation->CueDispatcher.Feed(CueId, Subject, -1, NowMs(), Lines);
   WriteCueLines(Lines);
   // FX-09: a click on a space of the draft (a destination pick or the confirm) pulses that space; a fighter click
   // keeps its own answer (the ring / the inspector)
@@ -334,7 +334,7 @@ void AS08FlowGameMode::S08FxTargetConfirmed(const FString& TargetId) {
   const FS08BoardFighter* Target = FindFighter(TargetId);
   if (!Target || !BoardActor) return;
   TArray<FString> Lines;
-  CueDispatcher.Feed(TEXT("CUE-003"), TargetId, -1, NowMs(), Lines);
+  MatchPresentation->CueDispatcher.Feed(TEXT("CUE-003"), TargetId, -1, NowMs(), Lines);
   WriteCueLines(Lines);
   BoardActor->PlayConfirmPulse(Target->X, Target->Y, true);
 }
@@ -346,14 +346,14 @@ void AS08FlowGameMode::S08FxMovePlans(const TArray<FS08MovePlan>& Plans) {
     if (S08FxStale(Plan.Seq, TEXT("move"))) continue;  // VS-6 FX-36: a missed move lands without CUE-007 / dust
     // a merge of the same seq schedules the same plans again: one CUE-007 row and one dust per (fighter, seq)
     const FString Key = FString::Printf(TEXT("%s|%d"), *Plan.FighterId, Plan.Seq);
-    if (FieldFx.DustDone.Contains(Key) ||
-        FieldFx.Moves.ContainsByPredicate([&Plan](const FS08FieldFxState::FPendingMove& M) {
+    if (MatchPresentation->FieldFx.DustDone.Contains(Key) ||
+        MatchPresentation->FieldFx.Moves.ContainsByPredicate([&Plan](const FS08FieldFxState::FPendingMove& M) {
           return M.FighterId == Plan.FighterId && M.Seq == Plan.Seq;
         })) {
       continue;
     }
     // CUE-007 jump_to_final: a new move of the figure lands its old one - the old landing shows no dust
-    FieldFx.Moves.RemoveAll([&Plan](const FS08FieldFxState::FPendingMove& M) { return M.FighterId == Plan.FighterId; });
+    MatchPresentation->FieldFx.Moves.RemoveAll([&Plan](const FS08FieldFxState::FPendingMove& M) { return M.FighterId == Plan.FighterId; });
     FS08FieldFxState::FPendingMove M;
     M.FighterId = Plan.FighterId;
     M.Seq = Plan.Seq;
@@ -362,7 +362,7 @@ void AS08FlowGameMode::S08FxMovePlans(const TArray<FS08MovePlan>& Plans) {
     M.DurationMs = FMath::RoundToInt(Plan.DurationMs());
     M.Destination = Plan.Destination();
     M.bSnapped = Plan.bSnapped;
-    FieldFx.Moves.Add(M);
+    MatchPresentation->FieldFx.Moves.Add(M);
   }
   S08FxTick();  // the moves that start now are traced in this frame
 }
@@ -374,7 +374,7 @@ void AS08FlowGameMode::S08FxAttackDeclared(const FString& AttackerId, const FStr
   C.TargetId = TargetId;
   C.Seq = Seq;
   C.ShowAtMs = static_cast<double>(NowMs()) + S08FieldFx::ChevronDelayMs;  // t0 = event + feedback_delay_ms
-  FieldFx.Chevrons.Add(C);
+  MatchPresentation->FieldFx.Chevrons.Add(C);
 }
 
 void AS08FlowGameMode::S08FxCueLines(const TArray<FString>& Lines) {
@@ -384,22 +384,22 @@ void AS08FlowGameMode::S08FxCueLines(const TArray<FString>& Lines) {
     if (Line.StartsWith(TEXT("CUE combat seq=")) && Line.Contains(TEXT(" stage=end ")) && !Line.Contains(TEXT(" cut=0"))) {
       int32 CutSeq = -1;
       FParse::Value(*Line, TEXT("seq="), CutSeq);
-      CombatFx.Stars.RemoveAll([CutSeq](const FS08CombatFxState::FPendingStar& S) { return S.Seq == CutSeq; });
+      MatchPresentation->CombatFx.Stars.RemoveAll([CutSeq](const FS08CombatFxState::FPendingStar& S) { return S.Seq == CutSeq; });
     }
     if (!Line.StartsWith(TEXT("CUE fx done id=CUE-008 ")) || !Line.Contains(TEXT(" cut=interrupt"))) continue;
-    FieldFx.Chevrons.Reset();
-    if (UNiagaraComponent* C = FieldFx.LiveChevrons.Get()) {
+    MatchPresentation->FieldFx.Chevrons.Reset();
+    if (UNiagaraComponent* C = MatchPresentation->FieldFx.LiveChevrons.Get()) {
       if (C->IsActive()) {
         // VC C3 (ВР-VC-13, was ВР-VS6-09): the bound Opacity parameter fades the chevrons over 80 ms, then they go
-        if (UNiagaraComponent* Prev = FieldFx.CutChevrons.Get()) Prev->DeactivateImmediate();
-        FieldFx.CutChevrons = C;
-        FieldFx.CutAtMs = static_cast<double>(NowMs());
+        if (UNiagaraComponent* Prev = MatchPresentation->FieldFx.CutChevrons.Get()) Prev->DeactivateImmediate();
+        MatchPresentation->FieldFx.CutChevrons = C;
+        MatchPresentation->FieldFx.CutAtMs = static_cast<double>(NowMs());
         FS08Trace::Write(FString::Printf(TEXT("FX cut id=CUE-008 subject=%s seq=%d vfx=NS_FX_AttackChevrons cut=interrupt fade=%d"),
-                                         *FieldFx.LiveChevronsAttacker, FieldFx.LiveChevronsSeq,
+                                         *MatchPresentation->FieldFx.LiveChevronsAttacker, MatchPresentation->FieldFx.LiveChevronsSeq,
                                          FMath::RoundToInt32(S08FieldFx::ChevronCutMs)));
       }
     }
-    FieldFx.LiveChevrons = nullptr;
+    MatchPresentation->FieldFx.LiveChevrons = nullptr;
   }
 }
 
@@ -423,31 +423,31 @@ void AS08FlowGameMode::S08FxTick() {
   S08FxOutcomeTick();  // VS-6 F4: the outcome grade and the link post process (FX-34..FX-36)
   S08FxCombatTick();  // VS-6 F2: the stars at C+70, the heals, the FX capture hook
   S08FxAbilityTick();  // VS-6 F3: the gaze staging, the embers of the dissolving figures
-  if (UNiagaraComponent* Cut = FieldFx.CutChevrons.Get()) {  // VC C3 (ВР-VC-13): the 80 ms fade of a cut
-    const float Op = S08FieldFx::ChevronCutOpacity(static_cast<double>(NowMs()) - FieldFx.CutAtMs);
+  if (UNiagaraComponent* Cut = MatchPresentation->FieldFx.CutChevrons.Get()) {  // VC C3 (ВР-VC-13): the 80 ms fade of a cut
+    const float Op = S08FieldFx::ChevronCutOpacity(static_cast<double>(NowMs()) - MatchPresentation->FieldFx.CutAtMs);
     Cut->SetFloatParameter(S08FieldFx::ChevronOpacityParam, Op);
     if (Op <= 0.0f || !Cut->IsActive()) {
       Cut->DeactivateImmediate();
-      FieldFx.CutChevrons = nullptr;
+      MatchPresentation->FieldFx.CutChevrons = nullptr;
     }
   }
-  if (FieldFx.Moves.Num() == 0 && FieldFx.Chevrons.Num() == 0) return;
+  if (MatchPresentation->FieldFx.Moves.Num() == 0 && MatchPresentation->FieldFx.Chevrons.Num() == 0) return;
   const double Now = static_cast<double>(NowMs());
   const bool bReduced = S08IconMotion::IsReducedMotion();
   // FX-13: CUE-007 from the start of each move, the dust in the landing frame (reduced motion / speed "none" /
   // a snapped move: a jump, no dust; -S08FxLegacy: none)
-  for (int32 I = 0; I < FieldFx.Moves.Num();) {
-    FS08FieldFxState::FPendingMove& M = FieldFx.Moves[I];
+  for (int32 I = 0; I < MatchPresentation->FieldFx.Moves.Num();) {
+    FS08FieldFxState::FPendingMove& M = MatchPresentation->FieldFx.Moves[I];
     if (!M.bFed && Now >= M.StartAtMs) {
       M.bFed = true;
       TArray<FString> Lines;
-      CueDispatcher.Feed(TEXT("CUE-007"), M.FighterId, M.Seq, NowMs(), Lines, 0, M.bSnapped ? 0 : M.DurationMs,
+      MatchPresentation->CueDispatcher.Feed(TEXT("CUE-007"), M.FighterId, M.Seq, NowMs(), Lines, 0, M.bSnapped ? 0 : M.DurationMs,
                          /*bStaged=*/true);
       WriteCueLines(Lines);
     }
     if (M.bFed && Now >= M.LandAtMs) {
       const FString Key = FString::Printf(TEXT("%s|%d"), *M.FighterId, M.Seq);
-      FieldFx.DustDone.Add(Key);
+      MatchPresentation->FieldFx.DustDone.Add(Key);
       // AUD-P0-19: guard BoardActor before dereferencing *BoardActor on mid-move match exit.
       if (!M.bSnapped && !bReduced && S08CueFx::FxEnabled() && CueFxSpawner && BoardActor) {
         ApplyProfileGrade(*BoardActor, *CueFxSpawner);
@@ -456,19 +456,19 @@ void AS08FlowGameMode::S08FxTick() {
         FS08Trace::Write(FString::Printf(TEXT("FX dust fighter=%s seq=%d at=(%.0f,%.0f) result=%s"), *M.FighterId,
                                          M.Seq, At.X, At.Y, Dust ? TEXT("spawned") : TEXT("missing")));
       }
-      FieldFx.Moves.RemoveAt(I);
+      MatchPresentation->FieldFx.Moves.RemoveAt(I);
       continue;
     }
     ++I;
   }
   // FX-16: the chevrons at t0 = event + 150 (skipped when the cue was cut before its show)
-  for (int32 I = 0; I < FieldFx.Chevrons.Num();) {
-    const FS08FieldFxState::FPendingChevrons C = FieldFx.Chevrons[I];
+  for (int32 I = 0; I < MatchPresentation->FieldFx.Chevrons.Num();) {
+    const FS08FieldFxState::FPendingChevrons C = MatchPresentation->FieldFx.Chevrons[I];
     if (Now < C.ShowAtMs) {
       ++I;
       continue;
     }
-    FieldFx.Chevrons.RemoveAt(I);
+    MatchPresentation->FieldFx.Chevrons.RemoveAt(I);
     if (!S08CueFx::FxEnabled() || !CueFxSpawner || !BoardActor) continue;
     const AS08FighterActor* A = BoardActor->FindFighterActor(C.AttackerId);
     const AS08FighterActor* T = BoardActor->FindFighterActor(C.TargetId);
@@ -481,9 +481,9 @@ void AS08FlowGameMode::S08FxTick() {
       const float Mul = CombatSpeedMul();
       const float Dilation = bReduced || Mul <= 0.0f ? 6.0f : 1.0f / Mul;
       Comp->SetCustomTimeDilation(Dilation);
-      FieldFx.LiveChevrons = Comp;
-      FieldFx.LiveChevronsAttacker = C.AttackerId;
-      FieldFx.LiveChevronsSeq = C.Seq;
+      MatchPresentation->FieldFx.LiveChevrons = Comp;
+      MatchPresentation->FieldFx.LiveChevronsAttacker = C.AttackerId;
+      MatchPresentation->FieldFx.LiveChevronsSeq = C.Seq;
     }
     FS08Trace::Write(FString::Printf(TEXT("FX chevrons attacker=%s target=%s seq=%d len=%.0f result=%s"), *C.AttackerId,
                                      *C.TargetId, C.Seq, Xf.GetScale3D().X * 100.0f, Comp ? TEXT("spawned") : TEXT("missing")));
@@ -516,7 +516,7 @@ bool AS08FlowGameMode::S08FxBenchField(const FString& Mode, const TArray<FString
     if (Parts.Num() > 1) {
       for (int32 I = 1; I < Parts.Num(); ++I) GFieldBench.Draft.CandidateFighterIds.Add(Parts[I]);
     } else {
-      for (const FS08BoardFighter& F : Fighters) {
+      for (const FS08BoardFighter& F : MatchState.Fighters) {
         if (F.OwnerId == BenchViewerId && F.IsAlive()) GFieldBench.Draft.CandidateFighterIds.Add(F.Id);
       }
     }
@@ -575,7 +575,7 @@ bool AS08FlowGameMode::S08FxBenchField(const FString& Mode, const TArray<FString
     FString Cue;
     if (Mode == TEXT("dust")) {
       if (Parts.Num() < 4) return false;
-      const FVector C = BoardModel.CellToWorld(FCString::Atoi(*Parts[1]), FCString::Atoi(*Parts[2]));
+      const FVector C = MatchState.BoardModel.CellToWorld(FCString::Atoi(*Parts[1]), FCString::Atoi(*Parts[2]));
       Xf = S08FieldFx::DustTransform(C + FVector(0.0f, 0.0f, S08FieldFx::DustZ));
       Ms = Num(3, 0.0);
       Cue = TEXT("CUE-007");
@@ -637,7 +637,7 @@ void AS08FlowGameMode::S08FxBenchFieldFinish(bool bWarmupDone) {
   GFieldBench.Draft.ViewerId = BenchViewerId;
   GFieldBench.Draft.Source = TEXT("bench");
   GFieldBench.Draft.bLeaderPips = BoardActor->DrawsLeaderPips();
-  const FS08MoveDraftView View = S08MoveHighlight::BuildDraftView(BoardModel, Fighters, GFieldBench.Draft);
+  const FS08MoveDraftView View = S08MoveHighlight::BuildDraftView(MatchState.BoardModel, MatchState.Fighters, GFieldBench.Draft);
   BoardActor->SetMoveDraftView(View);
   FS08Trace::Write(FString::Printf(TEXT("FX bench plates candidates=%d pending=%d lastPaths=%d plates=%d choiceOnly=%d"),
                                    GFieldBench.Draft.CandidateFighterIds.Num(), GFieldBench.Draft.PendingCells.Num(),

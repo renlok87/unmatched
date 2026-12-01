@@ -27,6 +27,11 @@ from pathlib import Path
 
 import numpy as np
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 sys.path.insert(0, str(Path(__file__).parent))
 from analyze import ffmpeg  # noqa: E402
 
@@ -62,11 +67,7 @@ CUE_LENGTHS = {
 
 
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 def decode_stereo_f32(path: Path) -> np.ndarray:

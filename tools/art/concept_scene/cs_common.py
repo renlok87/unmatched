@@ -28,6 +28,11 @@ from pathlib import Path
 
 import numpy as np
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file, load_json as _common_load_json  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 CP_DIR = REPO / "tools" / "art" / "concept_paste"
@@ -63,11 +68,7 @@ MAP_FIELD = (C.FRAME_HX - 2.0, C.FRAME_HY - 2.0)  # 467.667 x 310.667: no island
 
 
 def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 def text_sha256_lf(path: Path) -> str:
@@ -82,7 +83,7 @@ def rel(path) -> str:
 
 
 def load_json(path: Path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    return _common_load_json(path)
 
 
 def dump_json(path: Path, obj, indent=1):

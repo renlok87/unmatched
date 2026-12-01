@@ -39,6 +39,7 @@
 #include "UI/UmScreenLoading.h"
 #include "UI/UmScreenLobby.h"
 #include "UI/UmScreenRoom.h"
+#include "UI/UmScreenRouter.h"
 #include "UI/UmText.h"
 #include "UI/UmWorldLayer.h"
 #include "Components/Overlay.h"
@@ -52,12 +53,11 @@
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 
-/** Per-run state of the ROOM and LOADING screens (owned by the game mode). */
+/** Per-run state of the ROOM and LOADING screens (owned by the game mode; ConfirmDialog lives on UUmHudRoot). */
 struct FUmRoomRuntime {
   TWeakObjectPtr<UUmScreenRoom> Room;
   TWeakObjectPtr<UUmScreenLoading> Loading;
   TWeakObjectPtr<UUmScreenInspect> Inspect;
-  TWeakObjectPtr<UUmConfirmDialog> Confirm;
   ES08Stage LastStage = ES08Stage::Boot;
   bool bRoomShown = false;    // the ROOM screen was on in the stage Room (the start then shows its countdown)
   bool bStartPressed = false;
@@ -141,11 +141,14 @@ void AS08FlowGameMode::BuildUmRoom() {
   R.Drive.ParseIntoArray(R.Steps, TEXT("+"), true);
 #endif
   if (!UmHudRoot || !UmHudRoot->Screens) return;
-  const S08ArtLook::FS08SlateHudBlocks Blocks = S08ArtLook::SlateHudBlocks();
+  UUmScreenRouter* Router = UmHudRoot->EnsureScreenRouter();
+  const S08ArtLook::FS08SlateHudBlocks Blocks = Router ? Router->GetSlateBlocks() : S08ArtLook::SlateHudBlocks();
   const TWeakObjectPtr<AS08FlowGameMode> WeakThis(this);
   // ---- ROOM
   if (Blocks.IsSlate(FName(TEXT("room")))) {
+#if !UE_BUILD_SHIPPING
     FS08Trace::Write(TEXT("HUD-SCREENS room=slate reason=-S08SlateHud"));
+#endif
   } else if (UUmScreenRoom* Room = CreateWidget<UUmScreenRoom>(UmHudRoot, UUmScreenRoom::WidgetClass())) {
     UmHudRoot->Screens->AddChild(Room);
     UUmScreenRoom::FInput In;
@@ -205,7 +208,8 @@ void AS08FlowGameMode::BuildUmRoom() {
   };
     Room->SetInput(HudPress, MoveTemp(In));
     R.Room = Room;
-    // the deck modal and the leave dialog of this screen (Modals: over the screens)
+    if (Router) Router->RegisterRoom(Room);
+    // the deck modal (Modals) and the shared leave confirm dialog hosted on UUmHudRoot (ROAD-02)
     if (UmHudRoot->Modals && !Blocks.IsSlate(FName(TEXT("inspect")))) {
       if (UUmScreenInspect* Insp = CreateWidget<UUmScreenInspect>(UmHudRoot, UUmScreenInspect::WidgetClass())) {
         if (UOverlaySlot* O = UmHudRoot->Modals->AddChildToOverlay(Insp)) {
@@ -220,26 +224,33 @@ void AS08FlowGameMode::BuildUmRoom() {
         II.OnPage = [](int32 Index) { FS08Trace::Write(FString::Printf(TEXT("INSPECT page index=%d source=room"), Index)); };
         Insp->SetInput(HudPress, MoveTemp(II));
         R.Inspect = Insp;
+        if (Router) Router->RegisterRoomInspect(Insp);
       }
     }
-    if (UmHudRoot->Modals) {
-      if (UUmConfirmDialog* Dlg = CreateWidget<UUmConfirmDialog>(UmHudRoot, UUmConfirmDialog::WidgetClass())) {
-        if (UOverlaySlot* O = UmHudRoot->Modals->AddChildToOverlay(Dlg)) {
-          O->SetHorizontalAlignment(HAlign_Fill);
-          O->SetVerticalAlignment(VAlign_Fill);
+    UUmConfirmDialog* SharedDlg = UmHudRoot->EnsureConfirmDialog(HudPress);
+    if (Router) {
+      Router->AddLeaveHook(FName(TEXT("room")), [WeakThis](const TCHAR* /*Reason*/) {
+        AS08FlowGameMode* Self = WeakThis.Get();
+        if (!Self || !Self->UmRoomRt.IsValid()) return;
+        FUmRoomRuntime& S = *Self->UmRoomRt;
+        S.LastRoomGameId.Reset();
+        S.DetailRetryAtMs.Reset();
+        S.DeckRetryAtMs.Reset();
+        if (Self->Flow.IsValid() && Self->Flow->GetStage() == ES08Stage::Lobby) {
+          if (AUmHeroShowcase* SC = AUmHeroShowcase::FindExisting(Self->GetWorld())) SC->ReleaseSides();
         }
-        Dlg->SetInput(HudPress);
-        R.Confirm = Dlg;
-      }
+      });
     }
     FString Missing;
     FS08Trace::Write(FString::Printf(TEXT("HUD-SCREENS room=%s roomParts=%d missing=%s inspect=%d confirm=%d drive=%s"), *Room->SourceName(),
                                      Room->HasAllParts(&Missing) ? 1 : 0, Missing.IsEmpty() ? TEXT("-") : *Missing, R.Inspect.IsValid() ? 1 : 0,
-                                     R.Confirm.IsValid() ? 1 : 0, R.Drive.IsEmpty() ? TEXT("-") : *R.Drive));
+                                     SharedDlg != nullptr ? 1 : 0, R.Drive.IsEmpty() ? TEXT("-") : *R.Drive));
   }
   // ---- LOADING
   if (Blocks.IsSlate(FName(TEXT("loading")))) {
+#if !UE_BUILD_SHIPPING
     FS08Trace::Write(TEXT("HUD-SCREENS loading=slate reason=-S08SlateHud"));
+#endif
   } else if (UUmScreenLoading* L = CreateWidget<UUmScreenLoading>(UmHudRoot, UUmScreenLoading::WidgetClass())) {
     UmHudRoot->Screens->AddChild(L);
     UUmScreenLoading::FInput In;
@@ -266,6 +277,7 @@ void AS08FlowGameMode::BuildUmRoom() {
     };
     L->SetInput(HudPress, MoveTemp(In));
     R.Loading = L;
+    if (Router) Router->RegisterLoading(L);
     FString Missing;
     FS08Trace::Write(FString::Printf(TEXT("HUD-SCREENS loading=%s loadingParts=%d missing=%s"), *L->SourceName(), L->HasAllParts(&Missing) ? 1 : 0,
                                      Missing.IsEmpty() ? TEXT("-") : *Missing));
@@ -299,7 +311,7 @@ void AS08FlowGameMode::HandleUmRoomFlowError(const FS08GraphQLError& Error) {
 }
 
 void AS08FlowGameMode::OpenUmRoomLeave() {
-  if (!UmRoomRt.IsValid() || !UmRoomRt->Confirm.IsValid()) {
+  if (!UmRoomRt.IsValid() || !UmHudRoot) {
     if (Flow.IsValid()) Flow->LeaveRoom();  // no dialog widget: leave as the old panel did
     return;
   }
@@ -317,7 +329,10 @@ void AS08FlowGameMode::OpenUmRoomLeave() {
     if (AS08FlowGameMode* Self = WeakThis.Get()) Self->PlayScreenSound(FName(TEXT("UI-PANEL-CLOSE")));
     FS08Trace::Write(TEXT("ROOM leave cancelled"));
   };
-  UmRoomRt->Confirm->Open(MoveTemp(Req));
+  if (!UmHudRoot->OpenConfirm(MoveTemp(Req), HudPress)) {
+    if (Flow.IsValid()) Flow->LeaveRoom();
+    return;
+  }
   PlayScreenSound(FName(TEXT("UI-PANEL-OPEN")));
   FS08Trace::Write(TEXT("ROOM leave asked"));
 }
@@ -381,7 +396,7 @@ FString AS08FlowGameMode::UmRoomRoute() {
       R.bLoadingDone = !R.Loading.IsValid();
       R.bLoadingShowing = false;
       R.LoadingShownMs = -1.0;
-      R.AppliedBase = AppliedCount;
+      R.AppliedBase = MatchState.AppliedCount;
       R.BoardReadyFrames = 0;
       R.LStage = EUmLoadingStage::Connect;
     } else {
@@ -423,12 +438,16 @@ FString AS08FlowGameMode::UmRoomRoute() {
 }
 
 void AS08FlowGameMode::ApplyUmRoomCanvas(const FVector2D& CanvasSu, bool bClassS, float PxPerSu) {
+  if (UUmScreenRouter* Router = UmHudRoot ? UmHudRoot->GetScreenRouter() : nullptr) {
+    Router->SyncCanvas(CanvasSu, bClassS, PxPerSu);
+    return;
+  }
   if (!UmRoomRt.IsValid()) return;
   FUmRoomRuntime& R = *UmRoomRt;
   if (R.Room.IsValid()) R.Room->ApplyCanvas(CanvasSu, bClassS, PxPerSu);
   if (R.Loading.IsValid()) R.Loading->ApplyCanvas(CanvasSu, bClassS, PxPerSu);
   if (R.Inspect.IsValid()) R.Inspect->ApplyCanvas(CanvasSu, bClassS, PxPerSu);
-  if (R.Confirm.IsValid()) R.Confirm->SetCanvas(CanvasSu, bClassS, PxPerSu);
+  if (UmHudRoot) UmHudRoot->ApplyConfirmCanvas(CanvasSu, bClassS, PxPerSu);
 }
 
 // ------------------------------------------------------------------------------------------------ ROOM tick
@@ -441,7 +460,7 @@ void AS08FlowGameMode::TickUmRoom(bool bShowing) {
   if (bShowing && Flow->GetStage() == ES08Stage::Room) R.bRoomShown = true;
   if (!bShowing || !Scr) {
     if (UUmScreenInspect* I = R.Inspect.Get(); I && I->IsOpen()) I->Close(TEXT("owner"));
-    if (UUmConfirmDialog* D = R.Confirm.Get(); D && D->IsOpen() && Flow->GetStage() != ES08Stage::Room) D->Answer(false);
+    if (Flow->GetStage() != ES08Stage::Room && UmHudRoot) UmHudRoot->DismissConfirm(TEXT("UI-SCR-ROOM"));
     if (Flow->GetStage() != ES08Stage::Room) {
       if (Scr && !R.LastRoomGameId.IsEmpty()) Scr->ResetRoomState();
       R.LastRoomGameId.Reset();
@@ -631,16 +650,15 @@ void AS08FlowGameMode::TickUmRoom(bool bShowing) {
     R.LastBoardTraced = Room.BoardId;
     FS08Trace::Write(FString::Printf(TEXT("ROOM board=%s"), *Room.BoardId));
   }
-  // ---- the keys of the open modals (04 §1: the input outside a modal is closed)
+  // ---- the keys of the open modals (04 §1: the input outside a modal is closed; Contract 2.3: Confirm > Inspect)
   if (APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr) {
     UUmScreenInspect* Insp = R.Inspect.Get();
-    UUmConfirmDialog* Dlg = R.Confirm.Get();
-    if (Insp && Insp->IsOpen()) {
+    if (UmHudRoot && UmHudRoot->IsConfirmOpenFor(TEXT("UI-SCR-ROOM"))) {
+      if (PC->WasInputKeyJustPressed(EKeys::Escape)) UmHudRoot->HandleConfirmEscape();
+    } else if (Insp && Insp->IsOpen()) {
       for (const FKey& K : {EKeys::Escape, EKeys::I, EKeys::Tab, EKeys::BackSpace}) {
         if (PC->WasInputKeyJustPressed(K)) Insp->HandleKey(K);
       }
-    } else if (Dlg && Dlg->IsOpen() && PC->WasInputKeyJustPressed(EKeys::Escape)) {
-      Dlg->HandleEscape();
     }
   }
   // ---- the gate lines: once per change of the state and its fields (+ the PORTRAIT lines of the cards and slots)
@@ -655,12 +673,14 @@ void AS08FlowGameMode::TickUmRoom(bool bShowing) {
       for (const FString& Line : Lines) FS08Trace::Write(Line);
     }
   }
+#if !UE_BUILD_SHIPPING
   // ---- evidence: one frame per sub-state, once it held 300 ms (-S08ScreenShots + -S09ShotDir)
   if (R.Shots < 0) R.Shots = FParse::Param(FCommandLine::Get(), TEXT("S08ScreenShots")) && !S09ShotDir.IsEmpty() ? 1 : 0;
   if (R.Shots == 1 && Scr->GetAlpha() >= 1.0f) {
     FString Sub;
     const UUmScreenInspect* Insp = R.Inspect.Get();
-    const UUmConfirmDialog* Dlg = R.Confirm.Get();
+    const bool bRoomConfirm = UmHudRoot && UmHudRoot->IsConfirmOpenFor(TEXT("UI-SCR-ROOM"));
+    const UUmConfirmDialog* Dlg = bRoomConfirm ? UmHudRoot->GetConfirmDialog() : nullptr;
     if (R.Phase == EUmRoomPhase::Countdown) {
       Sub = R.LastDigit == 3 ? TEXT("countdown-3") : TEXT("");
     } else if (R.Phase == EUmRoomPhase::Starting) {
@@ -687,6 +707,7 @@ void AS08FlowGameMode::TickUmRoom(bool bShowing) {
       TakeEvidenceShot(S09ShotDir / (File + TEXT(".png")));
     }
   }
+#endif  // !UE_BUILD_SHIPPING
   TickUmRoomDrive();
 }
 
@@ -752,7 +773,7 @@ void AS08FlowGameMode::TickUmLoading(bool bShowing) {
     if (Room.Mode == TEXT("VS_AI")) {
       Sides[1].Nick = UmLobby::AiBotName();  // 2026-10-21 playtest F3e: the role, not the nick
       if (Sides[1].HeroName.IsEmpty()) {
-        for (const FS08BoardFighter& F : Fighters) {
+        for (const FS08BoardFighter& F : MatchState.Fighters) {
           if (F.bIsHero && F.OwnerId != Me && !F.Name.IsEmpty()) {
             Sides[1].HeroName = UmWorldLayer::DisplayNameOf(F.Name);
             Sides[1].HeroKey = FName(*(F.HeroSlug.IsEmpty() ? UmPortrait::SlugOf(F.Name) : F.HeroSlug));
@@ -778,7 +799,7 @@ void AS08FlowGameMode::TickUmLoading(bool bShowing) {
   // SEL: the VS look always stands on the opaque navy (the fighters own the screen, as the VS splash of a fighting game)
   L->SetVeilOpaque(L->IsVsLook() || !(BoardActor || Room.BoardId == UmLobby::MarmorealId));
   // ---- the stages (each reads at least 600 ms, ВР-VS7-31)
-  const bool bApplied = AppliedCount > R.AppliedBase;
+  const bool bApplied = MatchState.AppliedCount > R.AppliedBase;
   const bool bBoard = bApplied && BoardActor && BoardActor->GetFighters().Num() > 0;
   R.BoardReadyFrames = bBoard ? R.BoardReadyFrames + 1 : 0;
   const bool bHeld = Now - R.LStageMs >= UmLoading::MinStageMs;
@@ -884,7 +905,9 @@ void AS08FlowGameMode::TickUmRoomDrive() {
     Done();
   } else if (S == TEXT("leaveno") || S == TEXT("leaveyes")) {
     if (Now - R.StepAtMs < 2500.0) return;
-    if (UUmConfirmDialog* Dlg = R.Confirm.Get(); Dlg && Dlg->IsOpen()) Dlg->Answer(S == TEXT("leaveyes"));
+    if (UmHudRoot && UmHudRoot->IsConfirmOpenFor(TEXT("UI-SCR-ROOM"))) {
+      if (UUmConfirmDialog* Dlg = UmHudRoot->GetConfirmDialog()) Dlg->Answer(S == TEXT("leaveyes"));
+    }
     Done();
   } else if (S == TEXT("errretry") || S == TEXT("errlobby")) {
     UUmScreenLoading* L = R.Loading.Get();

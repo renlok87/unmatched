@@ -8,7 +8,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "art-hub:snapshot": "vite-node art-hub/cli.ts",
-    "typecheck:art-hub": "tsc -p art-hub/tsconfig.json"
+    "typecheck:art-hub": "tsc -p art-hub/tsconfig.json",
+    "typecheck:graphql": "node scripts/check-graphql-types.mjs"
   },
   "dependencies": {
     "@ant-design/icons": "^6.1.0",

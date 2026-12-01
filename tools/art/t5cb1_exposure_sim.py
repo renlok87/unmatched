@@ -37,6 +37,11 @@ from pathlib import Path
 
 import numpy as np
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE))
@@ -64,8 +69,7 @@ PROFILE_OF = {"cobble-5x6": "cobble-probe", "sherwood-forest-8x5": "forest-probe
 
 
 def write_json(p: Path, doc) -> None:
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    _common_write_json_atomic(p, doc, indent=1, ensure_ascii=False)
 
 
 def rel(p: Path) -> str:

@@ -352,11 +352,11 @@ void AS08FlowGameMode::BenchResultBegin(const FS08Snapshot& Fixture, bool bBoard
   BenchResultSnapshot = S;
   bBenchResult = true;
   // the fallen hero's figure is gone on the final board (DE-019 dissolved it before the screen)
-  FS08BoardModel::DecodeFighters(S.Fighters, Fighters);
+  FS08BoardModel::DecodeFighters(S.Fighters, MatchState.Fighters);
   SyncBoardFromApplied();
   Hud.Build(S, BenchViewerId, TSet<FString>(), S.SequenceNumber, S.SequenceNumber);
   FString GateLine;
-  ResultGate.Update(NowMs(), S.SequenceNumber, Hud.bGameOver, false, -1, GateLine);
+  MatchPresentation->ResultGate.Update(NowMs(), S.SequenceNumber, Hud.bGameOver, false, -1, GateLine);
   if (!GateLine.IsEmpty()) {
     FS08Trace::Write(GateLine);
     PlayResultSting(S.SequenceNumber, NowMs());  // DE-032: the sting with the screen (the bench replay too)

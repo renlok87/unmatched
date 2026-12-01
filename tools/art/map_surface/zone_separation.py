@@ -32,12 +32,18 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 import k1_mock  # noqa: E402
 
-MAIN_DERIVED = Path("C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data/derived/maps")
+MAIN_DERIVED = main_checkout_root(Path(__file__)) / "scraped-data/derived/maps"
 MAP_KEYS = ("marmoreal", "sarpedon", "soho")
 SRC = (1337, 866)
 UU_PER_PX = 2.0 / 3.0

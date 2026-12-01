@@ -238,7 +238,7 @@ def test_previous_card_required_from_r2():
 
 def test_absolute_paths_rejected():
     card = model_card()
-    card["reports"] = ["C:/Users/ren/x.json"]
+    card["reports"] = ["C:/example/user/x.json"]
     assert run(card)[0]
 
 

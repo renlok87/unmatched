@@ -20,12 +20,19 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "tools/art/map_surface"))
 import k1_mock  # noqa: E402
 
-MAIN = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
+MAIN = main_checkout_root(Path(__file__))
 CONCEPTS = MAIN / "scraped-data/derived/concepts/env-v1"
 DERIVED_MAPS = MAIN / "scraped-data/derived/maps"
 EV_RESEARCH = REPO / "docs/game-design/evidence/ENV-MAPS/2026-09-30-research"
@@ -106,7 +113,7 @@ def src_to_world(px) -> np.ndarray:
 
 # ------------------------------------------------------------------ images
 def sha256(path: Path) -> str:
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return _common_sha256_file(path)
 
 
 def load_rgb(path: Path, size=None) -> np.ndarray:

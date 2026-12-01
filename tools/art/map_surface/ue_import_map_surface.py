@@ -58,7 +58,7 @@ Use --markers-only after author_mapkit_boards.py --markers-only to import the tw
 M_MapBoardMarkers. The masked material reads BaseColor alpha and uses the already imported GameMask.
 Options: --maps a,b  --derived <dir with <key>/T_*.png>  --report <json path>  --force (re-import everything).
 Source directory order: --derived, env UM_MAPS_DERIVED, <repo>/scraped-data/derived/maps (if present), the main
-checkout C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data/derived/maps.
+checkout <main-checkout>/scraped-data/derived/maps.
 """
 
 from __future__ import annotations
@@ -72,6 +72,13 @@ import sys
 import time
 from pathlib import Path
 
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
+
 try:  # inside UnrealEditor(-Cmd) only; --check runs in plain Python
     import unreal as u  # type: ignore
 except ImportError:  # pragma: no cover - plain Python
@@ -82,7 +89,7 @@ import backdrop as backdrop_lib  # noqa: E402  (HLSL + parameter defaults of the
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-MAIN_CHECKOUT = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
+MAIN_CHECKOUT = main_checkout_root(Path(__file__))
 MAPS = {"marmoreal": "Marmoreal", "sarpedon": "Sarpedon",
         "baskerville-manor": "BaskervilleManor", "sherwood-forest": "SherwoodForest", "soho": "Soho"}
 MARKER_MAPS = ("baskerville-manor", "sherwood-forest")
@@ -181,11 +188,7 @@ def asset_folder(name: str, layer: str) -> str:
 
 
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 def derived_root(arg: str | None) -> Path:

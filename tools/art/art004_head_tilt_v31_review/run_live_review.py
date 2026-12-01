@@ -5,7 +5,7 @@ System Python, with a running Blender 5.2 GUI and the MCP add-on on 127.0.0.1:98
   python tools/art/art004_head_tilt_v31_review/run_live_review.py [OUT_DIR]
 
 OUT_DIR defaults to C:/tmp/t12-v31/live (scratch, not in git). Steps, all through
-C:/Users/ren/.claude/mcp-servers/clients/blender_mcp.py:
+~/.claude/mcp-servers/clients/blender_mcp.py:
   live_l0_state.py   snapshot of the user's session (window scene, datablock counts, viewport);
   live_l1_setup.py   isolated scene T12_V31_Review: imports the saved v2 and v3.1 a/b/c FBX
                      (medusa.blend is never opened), one textured material from
@@ -26,9 +26,15 @@ import sys
 import time
 from pathlib import Path
 
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import mcp_client_path  # noqa: E402
+
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-CLIENT = "C:/Users/ren/.claude/mcp-servers/clients/blender_mcp.py"
+CLIENT = str(mcp_client_path("blender_mcp.py"))
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "C:/tmp/t12-v31/live")
 
 _C, _S = math.cos(math.radians(55)), math.sin(math.radians(55))

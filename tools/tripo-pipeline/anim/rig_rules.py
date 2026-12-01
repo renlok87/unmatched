@@ -10,6 +10,13 @@ tools/tripo-pipeline/tests/test_rig_rules.py. Каждая функция пол
 import hashlib
 import math
 
+import sys
+from pathlib import Path
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 ROLES = ("idle", "oneshot", "terminal")
 STATUSES = ("pass", "warn", "fail", "info")
 
@@ -64,11 +71,7 @@ def expected_bones(skel, character=None):
 
 
 def sha256_file(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 # ----------------------------------------------------------------------------- вердикты

@@ -1,7 +1,15 @@
 """Read-only inventory. No environment values, account credentials or tokens."""
 import hashlib, json, pathlib, subprocess, datetime
+
+import sys
+from pathlib import Path
+_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+
 root = pathlib.Path(__file__).resolve().parents[2]
-source = pathlib.Path(r'C:\Users\ren\WebstormProjects\unmached\unmached')
+source = main_checkout_root(Path(__file__))
 out = root / 'docs/game-design/evidence/S01'
 def git(base, *args):
     return subprocess.check_output(['git', '-c', 'core.safecrlf=false', '-C', str(base), *args], text=True, encoding='utf-8', stderr=subprocess.DEVNULL).strip()

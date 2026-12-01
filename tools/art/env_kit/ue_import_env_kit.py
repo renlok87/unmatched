@@ -75,6 +75,11 @@ import sys
 import time
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 try:  # inside UnrealEditor(-Cmd) only; --check runs in plain Python
     import unreal as u  # type: ignore
 except ImportError:  # pragma: no cover - plain Python
@@ -167,11 +172,7 @@ def rel(path: Path) -> str:
 
 
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(path)
 
 
 def folder_of(name: str) -> str:

@@ -30,7 +30,7 @@ bool AS08FlowGameMode::BuildMoveDraftViewFor(const FString& FighterId, const TSe
     Input.ViewerId = CommandUi.ViewerId;
     if (!FighterId.IsEmpty()) {
       Input.SelectedFighterId = FighterId;
-      for (const FS08BoardFighter& F : Fighters) {
+      for (const FS08BoardFighter& F : MatchState.Fighters) {
         if (F.Id == FighterId) Input.SelectedStart = FIntPoint(F.X, F.Y);
       }
       for (const uint64 Key : Reachable) {
@@ -38,22 +38,22 @@ bool AS08FlowGameMode::BuildMoveDraftViewFor(const FString& FighterId, const TSe
       }
     }
     Input.LastMove = Last;
-    Input.Hover = MoveHoverCell;
+    Input.Hover = BoardInput->MoveHoverCell;
     Input.bLeaderPips = BoardActor && BoardActor->DrawsLeaderPips();
     Input.Source = bBenchMoveDraft ? TEXT("bench") : TEXT("last");
-    OutView = S08MoveHighlight::BuildDraftView(BoardModel, Fighters, Input);
+    OutView = S08MoveHighlight::BuildDraftView(MatchState.BoardModel, MatchState.Fighters, Input);
     return true;
   }
-  FS08MoveDraftInput Input = S09MoveDraftView::BuildInput(CommandUi, BoardModel, Fighters);
+  FS08MoveDraftInput Input = S09MoveDraftView::BuildInput(CommandUi, MatchState.BoardModel, MatchState.Fighters);
   if (bPending && CommandUi.PendingChoice.Type == TEXT("TARGET_FIGHTER")) {
     FS08Trace::Write(FString::Printf(TEXT("MS-HL target view candidates=%d cells=%d picked=%s"), Input.CandidateFighterIds.Num(),
                                      Input.PendingCells.Num(), CommandUi.PendingFighterId.IsEmpty() ? TEXT("-") : *CommandUi.PendingFighterId));
   }
   Input.LastMove = Last;
-  Input.Hover = MoveHoverCell;
+  Input.Hover = BoardInput->MoveHoverCell;
   Input.bLeaderPips = BoardActor && BoardActor->DrawsLeaderPips();
   if (bBenchMoveDraft) Input.Source = TEXT("bench");
-  OutView = S08MoveHighlight::BuildDraftView(BoardModel, Fighters, Input);
+  OutView = S08MoveHighlight::BuildDraftView(MatchState.BoardModel, MatchState.Fighters, Input);
   return true;
 }
 
@@ -67,7 +67,7 @@ void AS08FlowGameMode::SyncMovePlates() {
       if (!CommandUi.PendingFighterId.IsEmpty()) {
         Targets.Add(CommandUi.PendingFighterId);
       } else {
-        CommandUi.PendingLegalFighters(Fighters, Targets);
+        CommandUi.PendingLegalFighters(MatchState.Fighters, Targets);
       }
     }
     BoardActor->SetPendingTargets(Targets);
@@ -87,12 +87,12 @@ void AS08FlowGameMode::SyncMovePlates() {
   Key = HashCombineFast(Key, GetTypeHash(CommandUi.PendingFighterId));
   Key = HashCombineFast(Key, GetTypeHash(CommandUi.bPendingCellSet ? FIntPoint(CommandUi.PendingCellX, CommandUi.PendingCellY)
                                                                    : FIntPoint(-1, -1)));
-  Key = HashCombineFast(Key, GetTypeHash(MoveHoverCell));
+  Key = HashCombineFast(Key, GetTypeHash(BoardInput->MoveHoverCell));
   // MS-T-17: the last move enters, shows and goes out without a draft operation
   Key = HashCombineFast(Key, LastMoveTracker.GetRevision());
-  Key = HashCombineFast(Key, OldPathFade.GetRevision());  // VC C3 FX-14: the replaced path's fade starts / ends
-  if (Key == MovePlatesKey) return;
-  MovePlatesKey = Key;
+  Key = HashCombineFast(Key, MatchPresentation->OldPathFade.GetRevision());  // VC C3 FX-14: the replaced path's fade starts / ends
+  if (Key == BoardInput->MovePlatesKey) return;
+  BoardInput->MovePlatesKey = Key;
   BoardActor->RefreshMoveDraftView();
 }
 
@@ -109,7 +109,7 @@ bool AS08FlowGameMode::ApplyBenchMoveDraft(const FS08Snapshot& Snapshot, const F
     return false;
   }
   const S09MoveDraftBench::FApplyResult Result =
-      S09MoveDraftBench::Apply(Fixture, Snapshot, BoardModel, Fighters, BenchViewerId, CommandUi);
+      S09MoveDraftBench::Apply(Fixture, Snapshot, MatchState.BoardModel, MatchState.Fighters, BenchViewerId, CommandUi);
   if (!Result.MismatchId.IsEmpty()) {
     FS08Trace::Write(FString::Printf(TEXT("MS-BENCH mismatch id=%s file=%s (%s)"), *Result.MismatchId, *Fixture.File,
                                      *Result.Error));
@@ -119,7 +119,7 @@ bool AS08FlowGameMode::ApplyBenchMoveDraft(const FS08Snapshot& Snapshot, const F
     return false;
   }
   bBenchMoveDraft = true;
-  MoveHoverCell = Result.Hover;
+  BoardInput->MoveHoverCell = Result.Hover;
   FS08Trace::Write(Result.Summary);
   // MS-T-17 (MS-AT-30 scenes 3 and 5): the synthesised lastMovement of the bench seq is restored without an animation
   if (Result.bTrail) {

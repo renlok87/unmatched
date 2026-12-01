@@ -85,6 +85,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 REVIEW = REPO / "tools" / "tripo-pipeline" / "review"
@@ -138,8 +143,7 @@ def rel(path: Path) -> str:
 
 
 def write_json(path: Path, data) -> None:
-    Path(path).write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8",
-                          newline="\n")
+    _common_write_json_atomic(path, data, indent=1, sort_keys=True, ensure_ascii=False)
 
 
 # ------------------------------------------------------------------ LUT

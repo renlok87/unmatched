@@ -1,6 +1,14 @@
 import ue, json, sys, capture, numpy as np
 from PIL import Image
-A = "C:/Users/ren/.codex/worktrees/art-foundation/unmached/unreal/Unmatched/Artifacts/ART004Face/"
+
+import sys
+from pathlib import Path
+_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import art_worktree_path, repo_root  # noqa: E402
+
+A = str((art_worktree_path() or repo_root(Path(__file__))) / "unreal/Unmatched/Artifacts/ART004Face") + "/"
 ref = {"cobble": A + "medusa-skeletal-restorednormals-faceslot-neck-static-frontambient-y100-z500-s100-d10-k2-base-d300-headtiltprobe.png",
        "forest-probe": A + "medusa-skeletal-restorednormals-faceslot-neck-static-frontambient-y100-z500-s100-d10-k2-base-d300-forest-probe-headtiltprobe.png",
        "paddock-probe": A + "medusa-skeletal-restorednormals-faceslot-neck-static-frontambient-y100-z500-s100-d10-k2-base-d300-paddock-probe-headtiltprobe.png"}

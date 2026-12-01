@@ -46,9 +46,15 @@ import re
 import sys
 from pathlib import Path
 
+_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import main_checkout_root  # noqa: E402
+
+
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_PROFILES = REPO / "unreal" / "Unmatched" / "Config" / "ArtBoards" / "S08ArtBoardProfiles.json"
-MAIN_CHECKOUT_MAPS = Path("C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data/api/maps.json")
+MAIN_CHECKOUT_MAPS = main_checkout_root(Path(__file__)) / "scraped-data/api/maps.json"
 FIXTURE_VERSION = 1
 CLUSTER_PX = 20.0
 W_RANGE = range(6, 11)

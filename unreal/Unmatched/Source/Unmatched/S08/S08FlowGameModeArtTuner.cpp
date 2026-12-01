@@ -395,7 +395,7 @@ TSharedPtr<FJsonObject> AS08FlowGameMode::ArtTunerState() const {
 void AS08FlowGameMode::ArtTunerTick() {
   if (!bArtTunerFlag) return;
   if (!ArtTuner.IsValid()) {
-    if (BoardActor && BoardActor->IsArtActive() && CameraZoom.IsReady()) ArtTunerBegin();
+    if (BoardActor && BoardActor->IsArtActive() && BoardInput->CameraZoom.IsReady()) ArtTunerBegin();
     if (!ArtTuner.IsValid()) return;
   } else if (BoardActor && BoardActor->IsArtActive() && BoardActor->GetArtProfileId() != ArtTuner->BoardId) {
     // another board (a new game in the same client): a fresh session on its rows

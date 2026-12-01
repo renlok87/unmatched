@@ -85,6 +85,11 @@ import sys
 import tempfile
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 BLENDER_SCRIPT = HERE / "_blender_capture.py"
@@ -156,11 +161,7 @@ ACCEPTED_MAPS = [("BC", ("_BC",)), ("N", ("_N",)), ("ORM", ("_ORM",)), ("MatID",
 
 
 def sha256(p: Path) -> str:
-    h = hashlib.sha256()
-    with open(p, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(p)
 
 
 def repo_rel(p: Path) -> str:

@@ -21,21 +21,24 @@ import json
 import sys
 from pathlib import Path
 
+_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+from _common import art_worktree_path, main_checkout_root  # noqa: E402
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 BASELINE = REPO / "docs/art-pipeline/evidence/s3-baseline-2026-09-28/production-baseline.json"
 # the same roots as snapshot_baseline.py: "repo" is ALWAYS the main checkout (REPO would be the art worktree when the
 # script runs from there - 5c-B1 ran it from the art worktree)
-ROOTS = {"repo": Path("C:/Users/ren/WebstormProjects/unmached/unmached"),
-         "art-worktree": Path("C:/Users/ren/.codex/worktrees/art-foundation/unmached")}
+ROOTS = {"repo": main_checkout_root(Path(__file__)),
+         "art-worktree": art_worktree_path() or main_checkout_root(Path(__file__))}
 
 
 def sha256(p: Path) -> str:
-    h = hashlib.sha256()
-    with p.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return _common_sha256_file(p)
 
 
 def rebaseline(doc: dict, roots: dict, pairs: list[tuple[str, str]], by: str, report: str, date: str) -> list[dict]:

@@ -31,6 +31,11 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import write_json_atomic as _common_write_json_atomic  # noqa: E402
+
 HERE = Path(__file__).resolve()
 REPO = HERE.parents[3]  # <repo>/tools/art/env_kit/<this file>
 SPC_PATH = REPO / "tools" / "tripo-pipeline" / "blender" / "static_prop_candidate.py"
@@ -272,8 +277,7 @@ def write_json(path, data):
         if hasattr(o, "tolist"):
             return o.tolist()
         raise TypeError("not JSON serializable: %r" % type(o))
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(data, indent=2, ensure_ascii=False, default=conv) + "\n", encoding="utf-8")
+    _common_write_json_atomic(path, data, indent=2, ensure_ascii=False, default=conv)
 
 
 def save_scratch_blend(P, name):

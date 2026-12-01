@@ -5,6 +5,79 @@
  */
 
 import { GRAPHQL_URL, type GraphQLErrorItem } from '../../providers/graphqlConfig';
+import type {
+  AuthResponseDto,
+  BoardListItemDto,
+  GameMutationResult,
+  GameResponse,
+  GameStateResponse,
+  HeroListItemDto,
+} from '../../types/graphql';
+
+export interface LoginPayload {
+  login: AuthResponseDto;
+}
+
+export interface RegisterPayload {
+  register: AuthResponseDto;
+}
+
+export interface HeroOptionsPayload {
+  heroList: {
+    items: Array<Pick<HeroListItemDto, 'id' | 'name' | 'health' | 'fighterType'>>;
+  };
+}
+
+export interface BoardOptionsPayload {
+  boardList: {
+    items: Array<Pick<BoardListItemDto, 'id' | 'name' | 'width' | 'height'>>;
+  };
+}
+
+export interface CreateGamePayload {
+  createGame: GameResponse;
+}
+
+export interface JoinGamePayload {
+  joinGame: GameResponse;
+}
+
+export interface SelectHeroPayload {
+  selectHero: GameResponse;
+}
+
+export interface ToggleReadyPayload {
+  toggleReady: GameResponse;
+}
+
+export interface StartGamePayload {
+  startGame: GameResponse;
+}
+
+export interface AbortGamePayload {
+  abortGame: Pick<GameResponse, 'id' | 'status'>;
+}
+
+export interface GameStatePayload {
+  gameState: GameStateResponse | null;
+}
+
+export type GameActionMutationKey =
+  | 'moveFighter'
+  | 'maneuver'
+  | 'beginManeuver'
+  | 'discardToLimit'
+  | 'attack'
+  | 'playDefense'
+  | 'resolveCombat'
+  | 'endTurn'
+  | 'pass'
+  | 'playScheme'
+  | 'resolvePendingEffect'
+  | 'declinePendingEffect'
+  | 'toggleDoor';
+
+export type GameActionPayload<K extends GameActionMutationKey> = Record<K, GameMutationResult>;
 
 export class GqlError extends Error {
   constructor(message: string, public readonly errors: GraphQLErrorItem[]) {
@@ -12,8 +85,7 @@ export class GqlError extends Error {
   }
 }
 
-// Keep default generic `any` until Wave 3B GraphQL codegen types GameTester.tsx (ROAD-04).
-export async function gqlRequest<T = any>(
+export async function gqlRequest<T = unknown>(
   query: string,
   variables: Record<string, unknown>,
   token?: string,
@@ -38,7 +110,11 @@ export function decodeJwtUserId(token: string): string | null {
   try {
     const part = token.split('.')[1];
     if (!part) return null;
-    const payload = JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/')));
+    const payload = JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/'))) as {
+      sub?: string;
+      userId?: string;
+      id?: string;
+    };
     return payload.sub || payload.userId || payload.id || null;
   } catch {
     return null;

@@ -9,7 +9,9 @@ TArray<FString> FUmDeckBlocks::Build(UUmGameHud& Game, const S08ArtLook::FS08Sla
                                      const TSharedPtr<FS09HudPressArbiter>& Arbiter, FCallbacks Callbacks) {
   TArray<FString> Lines;
   if (Blocks.IsSlate(FName(TEXT("decks")))) {
+#if !UE_BUILD_SHIPPING
     Lines.Add(TEXT("HUD-DECKS-UMG impl=slate reason=-S08SlateHud=decks"));
+#endif
   } else {
     UUmHudDecks* D = CreateWidget<UUmHudDecks>(&Game, UUmHudDecks::WidgetClass());
     if (D && Game.SetBlock(EUmGameSlot::Decks, D)) {
@@ -24,7 +26,9 @@ TArray<FString> FUmDeckBlocks::Build(UUmGameHud& Game, const S08ArtLook::FS08Sla
     }
   }
   if (Blocks.IsSlate(FName(TEXT("deckpanel")))) {
+#if !UE_BUILD_SHIPPING
     Lines.Add(TEXT("HUD-DECKPANEL-UMG impl=slate reason=-S08SlateHud=deckpanel"));
+#endif
     return Lines;
   }
   UUmHudDeckPanel* P = CreateWidget<UUmHudDeckPanel>(&Game, UUmHudDeckPanel::WidgetClass());

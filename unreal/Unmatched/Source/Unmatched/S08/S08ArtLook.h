@@ -119,7 +119,9 @@ UNMATCHED_API FString CardMediaField(const TCHAR* CommandLine);
  *  (regression hunt). Keys of the match HUD (04 §4.2 / §2): SlateHudKeys; the screens add their own (inspect, ...).
  *  tag, plate, damage = the world layer as before (12/11 su, #161A28, "H1", "-N" 18) - that is today's look until H12,
  *  the existing -ArtHudImpl=slate is a separate switch and does not change. */
+#if !UE_BUILD_SHIPPING
 inline const TCHAR* const SlateHudFlagName = TEXT("S08SlateHud");
+#endif
 /** The block keys -S08SlateHud=<list> knows (unknown keys are kept and reported, never fatal). */
 inline const TCHAR* const SlateHudKeys[] = {
     TEXT("top"),   TEXT("status"),  TEXT("banner"), TEXT("panels"), TEXT("opphand"), TEXT("hand"),  TEXT("decks"),
@@ -138,9 +140,22 @@ struct UNMATCHED_API FS08SlateHudBlocks {
   TArray<FName> Blocks;    // lower case, in command-line order, no duplicates
   TArray<FName> Unknown;   // keys not in SlateHudKeys (still honoured - a screen may own them)
   /** True when Key is drawn by the old Slate path (the whole HUD rolled back, or Key listed). */
-  bool IsSlate(FName Key) const { return bAll || Blocks.Contains(Key); }
+  bool IsSlate(FName Key) const {
+#if UE_BUILD_SHIPPING
+    (void)Key;
+    return false;
+#else
+    return bAll || Blocks.Contains(Key);
+#endif
+  }
   /** The UMG root is built (anything but the whole-HUD rollback). */
-  bool UmgRoot() const { return !bAll; }
+  bool UmgRoot() const {
+#if UE_BUILD_SHIPPING
+    return true;
+#else
+    return !bAll;
+#endif
+  }
   /** 'umg', 'slate' or 'slate:<key>,<key>' (ARTLOOK hudImpl=, 04 §4.5). */
   FString ImplField() const;
 };

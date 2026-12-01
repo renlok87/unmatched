@@ -25,6 +25,12 @@ from pathlib import Path
 
 import unreal as u
 
+import sys
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[3]
 FOLDER = "/Game/S08/UI/ArtHud"
 CONTENT = ROOT / "unreal/Unmatched/Content/S08/UI/ArtHud"
@@ -42,7 +48,7 @@ PARENTS = {"WBP_S08ArtPlate": "S08ArtPlateWidget", "WBP_S08ArtIcon": "S08ArtIcon
 
 
 def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return _common_sha256_file(path)
 
 
 def main() -> None:

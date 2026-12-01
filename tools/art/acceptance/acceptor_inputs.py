@@ -35,6 +35,11 @@ import re
 import sys
 from pathlib import Path
 
+_COMMON_TOOLS_DIR = Path(__file__).resolve().parents[2]
+if str(_COMMON_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_COMMON_TOOLS_DIR))
+from _common.io import sha256_file as _common_sha256_file, load_json as _common_load_json  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 SCHEMA = "unmatched.acceptor-inputs/1"
@@ -58,12 +63,12 @@ def repo_rel(p) -> str:
 
 
 def sha256(p: Path) -> str:
-    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    return _common_sha256_file(p)
 
 
 def read_json(p: Path):
     try:
-        return json.loads(Path(p).read_text(encoding="utf-8"))
+        return _common_load_json(p)
     except (OSError, ValueError):
         return None
 
