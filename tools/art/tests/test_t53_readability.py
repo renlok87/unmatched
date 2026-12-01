@@ -302,7 +302,7 @@ class ThresholdRevision(unittest.TestCase):
         body = body[:body.index("\n}\n") if "\n}\n" in body else body.index("\r\n}\r\n")]
         for needle in ("In.BindTarget = Owner", "In.BindOthers = Others", "In.bInset = true", "In.NearRings = 2"):
             self.assertIn(needle, body)
-        flow = cpp_text("S08FlowGameMode.cpp")
+        flow = cpp_text("S08FlowGameModeArtHud.cpp")
         self.assertIn("S08ArtHud::MakeTagPlacementInput(", flow)
         self.assertIn("ArtHud.PlateResult.bBound ? ES08TagMode::Hidden : ES08TagMode::Compact", flow)
 

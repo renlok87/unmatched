@@ -217,6 +217,7 @@ private:
   void FinishPendingManeuver(int32 CellX, int32 CellY);
   // ---- GD-032/033 HUD + command UI ----
   void RefreshHud();
+  void RefreshHudCommandPanel();
   void BuildHudWidgets();
   void HandleHudKeys();
   void HandleHandCardClick(int32 HandIndex, ES09InputSource Source = ES09InputSource::Click);
