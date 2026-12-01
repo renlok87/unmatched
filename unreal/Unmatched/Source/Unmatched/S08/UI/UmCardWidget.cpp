@@ -500,10 +500,10 @@ float UUmCardWidget::GetPxPerSu() const {
 
 void UUmCardWidget::ApplyModel(const FS09CardView& InCard, const FUmCardState& InState) {
   auto SameFace = [](const FS09CardView& A, const FS09CardView& B) {
-    return A.InstanceId == B.InstanceId && A.CardId == B.CardId && A.Name == B.Name && A.NameRu == B.NameRu &&
-           A.CardType == B.CardType && A.AttackValue == B.AttackValue && A.DefenseValue == B.DefenseValue &&
-           A.BoostValue == B.BoostValue && A.bHasBoostValue == B.bHasBoostValue && A.BannerName == B.BannerName &&
-           A.bHidden == B.bHidden;
+    return A.InstanceId == B.InstanceId && A.CardId == B.CardId && A.SourceHeroSlug == B.SourceHeroSlug &&
+           A.Name == B.Name && A.NameRu == B.NameRu && A.CardType == B.CardType && A.AttackValue == B.AttackValue &&
+           A.DefenseValue == B.DefenseValue && A.BoostValue == B.BoostValue && A.bHasBoostValue == B.bHasBoostValue &&
+           A.BannerName == B.BannerName && A.bHidden == B.bHidden;
   };
   // QA-005: a card face down keeps no face in the widget - only its instance id
   FS09CardView Kept;
@@ -564,17 +564,22 @@ void UUmCardWidget::ResolveFace() {
   }
   const FString Lang = StateModel.Lang.IsEmpty() ? UmCardMedia::PreferredLang() : StateModel.Lang.ToLower();
   FaceKind = Lang == TEXT("en") ? EUmCardFace::En : EUmCardFace::Ru;
-  FaceKey = UmCardWidget::CardKey(Hero, CardModel.Name);
+  const FString FaceHero = !CardModel.SourceHeroSlug.IsEmpty() ? CardModel.SourceHeroSlug : Hero;
+  const FString CardSlug = UmCardWidget::Slug(CardModel.Name);
+  FaceKey = UmCardWidget::CardKey(FaceHero, CardModel.Name);
   if (IsLegacy()) {
     FaceKind = EUmCardFace::Fallback;
     return FallBack(TEXT("legacy"));
   }
   const FUmCardMediaEntry* Entry =
-      FaceKey.IsEmpty() ? nullptr : UmCardMedia::FindCard(Hero, UmCardWidget::Slug(CardModel.Name), Lang);
+      (!CardSlug.IsEmpty() && (!FaceHero.IsEmpty() || CardSlug.StartsWith(TEXT("trick-"))))
+          ? UmCardMedia::FindCard(FaceHero, CardSlug, Lang)
+          : nullptr;
   if (!Entry) {
     FaceKind = EUmCardFace::Fallback;
     return FallBack(FaceKey.IsEmpty() ? TEXT("no-key") : TEXT("no-registry-entry"));
   }
+  FaceKey = Entry->Key;
   FaceKind = Entry->Lang == TEXT("en") ? EUmCardFace::En : EUmCardFace::Ru;
   LoadFace(*Entry);
 }
@@ -1011,7 +1016,8 @@ void UUmCardWidget::Flip(bool bToFace, float SpeedMul, const FS09CardView* InFac
     // the texture loads during the first half of the turn, it is ASSIGNED only at the edge frame (DoSwap)
     if (!IsLegacy()) {
       const FString Lang = StateModel.Lang.IsEmpty() ? UmCardMedia::PreferredLang() : StateModel.Lang.ToLower();
-      if (const FUmCardMediaEntry* E = UmCardMedia::FindCard(StateModel.HeroSlug, UmCardWidget::Slug(InFace->Name), Lang)) {
+      const FString FaceHero = !InFace->SourceHeroSlug.IsEmpty() ? InFace->SourceHeroSlug : StateModel.HeroSlug;
+      if (const FUmCardMediaEntry* E = UmCardMedia::FindCard(FaceHero, UmCardWidget::Slug(InFace->Name), Lang)) {
         const FSoftObjectPath Path(E->ObjectPath);
         if (bSyncLoad) {
           Path.TryLoad();

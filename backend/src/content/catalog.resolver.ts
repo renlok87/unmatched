@@ -1,10 +1,16 @@
 import { Field, Int, ObjectType, Query, Args, Resolver } from '@nestjs/graphql';
 import { UseGuards } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { GqlAuthGuard } from '../auth/guards/gql-auth.guard';
 import { PrismaService } from '../database/prisma.service';
 import { RedisService } from '../redis';
 import { boardCellsHaveTopology } from './mappers/content.mapper';
 import { ContentDbService } from './content-db.service';
+import {
+  UE5_READY_HERO_NAMES,
+  classifyHeroTier,
+  isHeroPlayableTier,
+} from './hero-tier';
 
 @ObjectType('CatalogBoardDto')
 export class CatalogBoardDto {
@@ -61,6 +67,12 @@ export class CatalogHeroDto {
 
   @Field(() => String, { nullable: true })
   sidekicks?: string | null;
+
+  @Field(() => Int)
+  cardCount!: number;
+
+  @Field(() => String)
+  playableTier!: string;
 }
 
 @ObjectType('CatalogHeroesPageDto')
@@ -123,6 +135,103 @@ function serializeOptionalJson(value: unknown): string | null {
   if (value === null || value === undefined) return null;
   if (typeof value === 'string') return value;
   return JSON.stringify(value);
+}
+
+function hasExplicitNoSidekick(properties: unknown): boolean {
+  if (!properties) return false;
+  let parsed: unknown = properties;
+  if (typeof properties === 'string') {
+    try {
+      parsed = JSON.parse(properties);
+    } catch {
+      return false;
+    }
+  }
+  return (
+    typeof parsed === 'object' &&
+    parsed !== null &&
+    (parsed as { hasSidekick?: unknown }).hasSidekick === false
+  );
+}
+
+/**
+ * Defense-in-depth for TBUG-013: never expose stale scraped sidekick records
+ * when hero `properties.hasSidekick === false`.
+ */
+function sanitizeCatalogSidekicks(sidekicks: unknown, properties: unknown): string | null {
+  if (hasExplicitNoSidekick(properties)) {
+    return null;
+  }
+  return serializeOptionalJson(sidekicks);
+}
+
+interface CatalogHeroRow {
+  id: string;
+  name: string;
+  nameEn: string | null;
+  nameRu: string | null;
+  health: number;
+  movement: number | null;
+  ability: unknown;
+  properties: unknown;
+  sidekicks: unknown;
+  _count?: { cards: number };
+}
+
+function mapCatalogHero(h: CatalogHeroRow): CatalogHeroDto {
+  const cardCount = h._count?.cards ?? 0;
+  return {
+    id: h.id,
+    name: h.name,
+    nameEn: h.nameEn ?? null,
+    nameRu: h.nameRu ?? null,
+    health: h.health,
+    movement: h.movement ?? 2,
+    ability: serializeOptionalJson(h.ability),
+    properties: serializeOptionalJson(h.properties),
+    sidekicks: sanitizeCatalogSidekicks(h.sidekicks, h.properties),
+    cardCount,
+    playableTier: classifyHeroTier(h.name, cardCount),
+  };
+}
+
+function buildCatalogHeroesFilter(
+  onlyPlayable: boolean,
+  normalizedTier?: string,
+): { empty: boolean; where?: Prisma.HeroWhereInput } {
+  if (normalizedTier) {
+    if (!isHeroPlayableTier(normalizedTier)) {
+      return { empty: true };
+    }
+    if (normalizedTier === 'UNPLAYABLE_STUB') {
+      if (onlyPlayable) {
+        return { empty: true };
+      }
+      return { empty: false, where: { cards: { none: {} } } };
+    }
+    if (normalizedTier === 'UE5_READY') {
+      return {
+        empty: false,
+        where: {
+          name: { in: [...UE5_READY_HERO_NAMES] },
+          cards: { some: {} },
+        },
+      };
+    }
+    return {
+      empty: false,
+      where: {
+        name: { notIn: [...UE5_READY_HERO_NAMES] },
+        cards: { some: {} },
+      },
+    };
+  }
+
+  if (onlyPlayable) {
+    return { empty: false, where: { cards: { some: {} } } };
+  }
+
+  return { empty: false };
 }
 
 /**
@@ -201,14 +310,28 @@ export class CatalogResolver {
   @Query(() => CatalogHeroesPageDto, { name: 'catalogHeroes' })
   async catalogHeroes(
     @Args('limit', { type: () => Int, nullable: true, defaultValue: 200 }) limit?: number,
+    @Args('onlyPlayable', { type: () => Boolean, nullable: true, defaultValue: false })
+    onlyPlayable?: boolean,
+    @Args('tier', { type: () => String, nullable: true }) tier?: string,
   ): Promise<CatalogHeroesPageDto> {
     const take = clampCatalogLimit(limit, 200);
-    const cacheKey = `heroes:${take}`;
+    const onlyPlayableFlag = Boolean(onlyPlayable);
+    const normalizedTier = tier?.trim() ? tier.trim().toUpperCase() : undefined;
+    const cacheKey = `heroes:${take}:${onlyPlayableFlag ? 'playable' : 'all'}:${normalizedTier ?? 'all'}`;
     const cached = await this.readCache<CatalogHeroesPageDto>(cacheKey);
     if (cached) return cached;
 
+    const filter = buildCatalogHeroesFilter(onlyPlayableFlag, normalizedTier);
+    if (filter.empty) {
+      const emptyResult: CatalogHeroesPageDto = { total: 0, items: [] };
+      await this.writeCache(cacheKey, emptyResult);
+      return emptyResult;
+    }
+
+    const { where } = filter;
     const [heroes, total] = await Promise.all([
       this.prisma.hero.findMany({
+        ...(where ? { where } : {}),
         take,
         orderBy: { name: 'asc' },
         select: {
@@ -221,24 +344,15 @@ export class CatalogResolver {
           ability: true,
           properties: true,
           sidekicks: true,
+          _count: { select: { cards: true } },
         },
       }),
-      this.prisma.hero.count(),
+      where ? this.prisma.hero.count({ where }) : this.prisma.hero.count(),
     ]);
 
     const result: CatalogHeroesPageDto = {
       total,
-      items: heroes.map((h) => ({
-        id: h.id,
-        name: h.name,
-        nameEn: h.nameEn ?? null,
-        nameRu: h.nameRu ?? null,
-        health: h.health,
-        movement: h.movement ?? 2,
-        ability: serializeOptionalJson(h.ability),
-        properties: serializeOptionalJson(h.properties),
-        sidekicks: serializeOptionalJson(h.sidekicks),
-      })),
+      items: heroes.map((h) => mapCatalogHero(h)),
     };
 
     await this.writeCache(cacheKey, result);
@@ -247,7 +361,7 @@ export class CatalogResolver {
 
   @Query(() => CatalogHeroDto, { name: 'catalogHero', nullable: true })
   async catalogHero(@Args('id', { type: () => String }) id: string): Promise<CatalogHeroDto | null> {
-    const cacheKey = `hero:${id}`;
+    const cacheKey = `hero:v2:${id}`;
     const cached = await this.readCache<CatalogHeroDto>(cacheKey);
     if (cached) return cached;
 
@@ -263,22 +377,13 @@ export class CatalogResolver {
         ability: true,
         properties: true,
         sidekicks: true,
+        _count: { select: { cards: true } },
       },
     });
 
     if (!hero) return null;
 
-    const result: CatalogHeroDto = {
-      id: hero.id,
-      name: hero.name,
-      nameEn: hero.nameEn ?? null,
-      nameRu: hero.nameRu ?? null,
-      health: hero.health,
-      movement: hero.movement ?? 2,
-      ability: serializeOptionalJson(hero.ability),
-      properties: serializeOptionalJson(hero.properties),
-      sidekicks: serializeOptionalJson(hero.sidekicks),
-    };
+    const result = mapCatalogHero(hero);
 
     await this.writeCache(cacheKey, result);
     return result;

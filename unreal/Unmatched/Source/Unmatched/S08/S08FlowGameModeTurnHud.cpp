@@ -229,8 +229,8 @@ void AS08FlowGameMode::TickTurnHud() {
         break;
       }
     }
-    Portrait->SetHeroName(PlayerHeroName(Panel->PlayerId));
     if (Hero && !Hero->HeroSlug.IsEmpty()) Portrait->SetPortrait(FName(*Hero->HeroSlug));  // VS-2 CP-08: the avatar
+    Portrait->SetHeroName(PlayerHeroName(Panel->PlayerId));
     // AB-8 (DE-019, SD-38): the heart mark of the hero's death - the fallen heart with its cross; a new game (the
     // death stage reset) brings the full heart back. The fallen hero may be gone from the fighters by now.
     const FString HeroId = Hero ? Hero->Id : Heart.GetHeroId();

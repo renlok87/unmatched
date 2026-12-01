@@ -664,4 +664,62 @@ bool FUmHudConnMatchStartTest::RunTest(const FString&) {
   return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmHudStatusRussianLocalizationTest, "Unmatched.S08.Hud.Status.RussianNoMixed",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FUmHudStatusRussianLocalizationTest::RunTest(const FString&) {
+  using namespace UmTopStripTest;
+  FRu Ru;
+  // TBUG-016: under Culture=ru, UmHudStatus::LineText produces pure Russian templates with 0 mixed EN/RU substrings.
+  {
+    FS09TurnStatusInput Space = OwnTurn();
+    Space.Mode = ES09CommandMode::ManeuverDraft;
+    Space.SelectedFighterName = TEXT("Клон 1");
+    const FString Out = UmHudStatus::LineText(S09TurnStatus::Line(Space), Space).ToString();
+    TestTrue(FString::Printf(TEXT("ms.status.space RU contains fighter name ('%s')"), *Out), Out.Contains(TEXT("Клон 1")));
+    TestFalse(FString::Printf(TEXT("ms.status.space RU has no English prefix ('%s')"), *Out),
+              Out.Contains(TEXT("Choose a space for")) || Out.Contains(TEXT("Enter confirms")));
+  }
+  {
+    FS09TurnStatusInput Choice = OwnTurn();
+    Choice.Mode = ES09CommandMode::PendingChoice;
+    Choice.PendingPrompt = FS09Reason::Make(TEXT("ms.status.choice")).Arg(TEXT("choice"), TEXT("Ловкость рук"));
+    const FString Out = UmHudStatus::LineText(S09TurnStatus::Line(Choice), Choice).ToString();
+    TestTrue(FString::Printf(TEXT("ms.status.choice RU contains card name ('%s')"), *Out), Out.Contains(TEXT("Ловкость рук")));
+    TestFalse(FString::Printf(TEXT("ms.status.choice RU has no 'Make your choice:' ('%s')"), *Out),
+              Out.Contains(TEXT("Make your choice:")));
+  }
+  {
+    FS09TurnStatusInput Timed = OwnTurn();
+    Timed.Mode = ES09CommandMode::PendingChoice;
+    Timed.PendingPrompt =
+        FS09Reason::Make(TEXT("ms.status.choice")).Arg(TEXT("choice"), TEXT("Второй выстрел · осталось 11 с"));
+    const FString Out = UmHudStatus::LineText(S09TurnStatus::Line(Timed), Timed).ToString();
+    TestTrue(FString::Printf(TEXT("timed choice RU contains suffix ('%s')"), *Out),
+             Out.Contains(TEXT("Второй выстрел · осталось 11 с")));
+    TestFalse(FString::Printf(TEXT("timed choice RU has no 'Make your choice:' ('%s')"), *Out),
+              Out.Contains(TEXT("Make your choice:")));
+  }
+  const ES09OpponentVerb AllVerbs[] = {ES09OpponentVerb::Turn,   ES09OpponentVerb::Maneuver, ES09OpponentVerb::Attack,
+                                       ES09OpponentVerb::Defend, ES09OpponentVerb::Card,     ES09OpponentVerb::Ability};
+  for (const ES09OpponentVerb Verb : AllVerbs) {
+    FS09TurnStatusInput Opp;
+    Opp.OpponentName = TEXT("Медуза");
+    Opp.OpponentVerb = Verb;
+    const FString Out = UmHudStatus::LineText(S09TurnStatus::Line(Opp), Opp).ToString();
+    TestTrue(FString::Printf(TEXT("ms.status.opp (%d) RU contains Медуза ('%s')"), static_cast<int32>(Verb), *Out),
+             Out.Contains(TEXT("Медуза")));
+    TestFalse(FString::Printf(TEXT("ms.status.opp (%d) RU has no English verb ('%s')"), static_cast<int32>(Verb), *Out),
+              Out.Contains(TEXT("Opponent")) || Out.Contains(TEXT("choosing")) || Out.Contains(TEXT("planning")) ||
+                  Out.Contains(TEXT("attacking")) || Out.Contains(TEXT("defending")));
+  }
+  // Keep S09TurnStatus::Text() pure EN so headless S09 unit tests remain intact.
+  {
+    FS09TurnStatusInput EnCheck;
+    EnCheck.OpponentName = TEXT("Medusa");
+    EnCheck.OpponentVerb = ES09OpponentVerb::Turn;
+    TestTrue(TEXT("S09TurnStatus::Text stays EN"), S09TurnStatus::Text(EnCheck).Contains(TEXT("Opponent")));
+  }
+  return true;
+}
+
 #endif  // WITH_AUTOMATION_TESTS

@@ -305,9 +305,27 @@ export class GameService {
       throw new BadRequestException('Hero ID обязателен');
     }
 
-    const hero = await this.prisma.hero.findUnique({ where: { id: heroId } });
+    const hero = await this.prisma.hero.findUnique({
+      where: { id: heroId },
+      select: {
+        id: true,
+        name: true,
+        _count: { select: { cards: true } },
+      },
+    });
     if (!hero) {
       throw new NotFoundException('Герой не найден');
+    }
+
+    const cardCount = hero._count?.cards;
+    const rawCards = (hero as unknown as { cards?: unknown[] }).cards;
+    if (
+      (typeof cardCount === 'number' && cardCount === 0) ||
+      (cardCount === undefined && Array.isArray(rawCards) && rawCards.length === 0)
+    ) {
+      throw new BadRequestException(
+        `Герой «${hero.name}» недоступен для игры (нет карт в колоде)`,
+      );
     }
   }
 
@@ -365,6 +383,9 @@ export class GameService {
   }
 
   async joinGame(gameId: string, userId: string, heroId?: string): Promise<GameResponse> {
+    if (heroId) {
+      await this.validateHeroId(heroId);
+    }
     return this.lobby.joinGame(gameId, userId, heroId);
   }
 
@@ -401,33 +422,38 @@ export class GameService {
   }
 
   private async invalidateGamesListCache(userId: string): Promise<void> {
-    await this.redis.del(`${this.GAMES_LIST_CACHE_PREFIX}${userId}:PENDING`);
-    await this.redis.del(`${this.GAMES_LIST_CACHE_PREFIX}${userId}:LOBBY`);
-    await this.redis.del(`${this.GAMES_LIST_CACHE_PREFIX}${userId}:IN_PROGRESS`);
-    await this.redis.del(`${this.GAMES_LIST_CACHE_PREFIX}${userId}:FINISHED`);
-    await this.redis.del(`${this.GAMES_LIST_CACHE_PREFIX}${userId}:ABORTED`);
-    await this.redis.del(`${this.GAMES_LIST_CACHE_PREFIX}${userId}:all`);
+    const statuses = ['PENDING', 'LOBBY', 'IN_PROGRESS', 'FINISHED', 'ABORTED', 'all'] as const;
+    await Promise.all(
+      statuses.map((status) => this.redis.del(`${this.GAMES_LIST_CACHE_PREFIX}${userId}:${status}`)),
+    );
   }
 
   private async invalidateGamesListForBoth(
     hostId: string,
     opponentId: string | null,
   ): Promise<void> {
-    await this.invalidateGamesListCache(hostId);
     if (opponentId && opponentId !== hostId) {
-      await this.invalidateGamesListCache(opponentId);
+      await Promise.all([
+        this.invalidateGamesListCache(hostId),
+        this.invalidateGamesListCache(opponentId),
+      ]);
+      return;
     }
+    await this.invalidateGamesListCache(hostId);
   }
 
   private async invalidateAvailableGamesCache(): Promise<void> {
     this.availableGamesEpoch = Date.now();
+    const ops: Array<Promise<unknown>> = [
+      this.redis.del('games:available:ONE_V_ONE'),
+      this.redis.del('games:available:TWO_V_TWO'),
+      this.redis.del('games:available:FREE_FOR_ALL'),
+      this.redis.del('games:available:VS_AI'),
+      this.redis.del('games:available:all'),
+    ];
     if (typeof (this.redis as any)?.set === 'function') {
-      await this.redis.set('games:available:epoch', String(this.availableGamesEpoch));
+      ops.unshift(this.redis.set('games:available:epoch', String(this.availableGamesEpoch)));
     }
-    await this.redis.del('games:available:ONE_V_ONE');
-    await this.redis.del('games:available:TWO_V_TWO');
-    await this.redis.del('games:available:FREE_FOR_ALL');
-    await this.redis.del('games:available:VS_AI');
-    await this.redis.del('games:available:all');
+    await Promise.all(ops);
   }
 }

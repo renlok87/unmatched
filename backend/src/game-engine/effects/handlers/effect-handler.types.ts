@@ -302,7 +302,12 @@ export function openHandChoice(state: GameState, effect: CardEffect, context: Ef
     if (!original) return unavailable;
     next = applyReturnToHand(state, effect, { ...context, playerId: ownerId, card: original }).state;
   }
-  const revealed = next.handZones[ownerId]?.cards ?? [];
+  const excludePlayedCard =
+    effect.cardChoice === 'STACK_FROM_HAND' || effect.cardChoice === 'BOTTOM_AND_DRAW';
+  const handCards = next.handZones[ownerId]?.cards ?? [];
+  const revealed = excludePlayedCard
+    ? handCards.filter(card => card.id !== context.card?.id)
+    : handCards;
   const fighterId = replacingDefense ? context.combat?.targetFighterId : context.combat?.attackerFighterId;
   const fighter = replacing ? state.fighters.find(item => item.id === fighterId) : undefined;
   const selectable = replacing ? revealed.filter(card => fighter &&

@@ -78,6 +78,11 @@ struct UNMATCHED_API FUmCombatInput {
   FS09Reason ResolveWhy;
 };
 
+/** True when a combat staging is active and showing its revealed cards at NowMs. */
+inline bool UmCombatStaged(const FS09CombatStage* Stage, int64 NowMs) {
+  return Stage && Stage->IsActive() && Stage->ShowsCards(NowMs);
+}
+
 class UNMATCHED_API FUmCombatBlocks {
  public:
   struct FCallbacks {

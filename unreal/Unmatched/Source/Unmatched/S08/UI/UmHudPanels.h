@@ -35,6 +35,7 @@ struct UNMATCHED_API FSideMemory {
   /** id + server name of the hero: the board ids repeat between games ("f-0-hero" is Medusa, then King Arthur). */
   FString HeroKey;
   FString HeroName;
+  FName HeroPortraitKey;
   int32 HeroMaxHp = 0;
   TMap<FString, FUmSidekickView> Sidekicks;
   TArray<FString> Order;

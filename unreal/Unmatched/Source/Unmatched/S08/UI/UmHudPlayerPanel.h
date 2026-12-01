@@ -67,6 +67,7 @@ struct UNMATCHED_API FUmSidekickView {
 
 struct UNMATCHED_API FUmPlayerPanelModel {
   FString HeroName;
+  FName HeroPortraitKey;  // TBUG-008: explicit heroSlug portrait key (e.g. jekyll-hyde, the-wayward-sisters)
   bool bHasHp = false;
   int32 Hp = 0;
   int32 MaxHp = 0;
@@ -75,8 +76,9 @@ struct UNMATCHED_API FUmPlayerPanelModel {
   bool bClassS = false;
   float PxPerSu = 1.0f;
   bool operator==(const FUmPlayerPanelModel& O) const {
-    return HeroName == O.HeroName && bHasHp == O.bHasHp && Hp == O.Hp && MaxHp == O.MaxHp && State == O.State &&
-           Sidekicks == O.Sidekicks && bClassS == O.bClassS && PxPerSu == O.PxPerSu;
+    return HeroName == O.HeroName && HeroPortraitKey == O.HeroPortraitKey && bHasHp == O.bHasHp && Hp == O.Hp &&
+           MaxHp == O.MaxHp && State == O.State && Sidekicks == O.Sidekicks && bClassS == O.bClassS &&
+           PxPerSu == O.PxPerSu;
   }
 };
 

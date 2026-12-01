@@ -281,7 +281,33 @@ bool FUmCardMediaStrictLangAndIndexTest::RunTest(const FString&) {
               UmCardMedia::FindPortrait(TEXT("shakespeare"), TEXT("actor")));
   TestNotNull(TEXT("robin-hood:outlaw resolves to portrait:robin-hood:outlaws"),
               UmCardMedia::FindPortrait(TEXT("robin-hood"), TEXT("outlaw")));
+  // TBUG-008: runtime fighter name aliases normalize to their portrait registry slugs.
+  for (const TCHAR* Alias : {TEXT("dr-jekyll"), TEXT("mr-hyde")}) {
+    const FUmCardMediaEntry* P = UmCardMedia::FindPortrait(Alias);
+    if (TestNotNull(FString::Printf(TEXT("%s resolves to jekyll-hyde portrait"), Alias), P)) {
+      TestEqual(FString::Printf(TEXT("%s portrait key"), Alias), P->Key, FString(TEXT("portrait:jekyll-hyde")));
+    }
+  }
+  for (const TCHAR* Alias : {TEXT("wayward-sister-1"), TEXT("wayward-sister-2"), TEXT("wayward-sister-3")}) {
+    const FUmCardMediaEntry* P = UmCardMedia::FindPortrait(Alias);
+    if (TestNotNull(FString::Printf(TEXT("%s resolves to the-wayward-sisters portrait"), Alias), P)) {
+      TestEqual(FString::Printf(TEXT("%s portrait key"), Alias), P->Key, FString(TEXT("portrait:the-wayward-sisters")));
+    }
+  }
   TestNull(TEXT("unknown sidekick stays null"), UmCardMedia::FindPortrait(TEXT("medusa"), TEXT("nonexistent")));
+  // TBUG-007: Loki Trick cards in opponent hands resolve against loki:* while respecting strict language fallback.
+  for (const TCHAR* TrickSlug : {TEXT("trick-baldr-s-downfall"), TEXT("trick-freyja-s-rescue"),
+                                 TEXT("trick-sindri-s-bet"), TEXT("trick-svadilfari-s-lure")}) {
+    const FUmCardMediaEntry* Trick = UmCardMedia::FindCard(TEXT("sun-wukong"), TrickSlug, TEXT("ru"), true);
+    if (TestNotNull(FString::Printf(TEXT("sun-wukong:%s resolves via loki"), TrickSlug), Trick)) {
+      TestEqual(FString::Printf(TEXT("%s key is loki:%s"), TrickSlug, TrickSlug), Trick->Key,
+                FString(TEXT("loki:")) + TrickSlug);
+    }
+  }
+  TestNull(TEXT("strict ru without fallback stays null for EN-only Loki Trick"),
+           UmCardMedia::FindCard(TEXT("sun-wukong"), TEXT("trick-freyja-s-rescue"), TEXT("ru"), false));
+  TestNotNull(TEXT("en lookup resolves Loki Trick under sun-wukong"),
+              UmCardMedia::FindCard(TEXT("sun-wukong"), TEXT("trick-freyja-s-rescue"), TEXT("en"), false));
   return true;
 }
 

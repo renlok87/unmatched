@@ -14,13 +14,14 @@
  * Engine-level: production executor (s03Engine) + real serializer.
  */
 import type { CardEffect, GameState, PendingEffect, SkippedEffect } from '../models';
-import { CardType, EffectTarget, EffectTiming, EffectType, FighterType, SKIPPED_EFFECTS_KEPT } from '../models';
+import { CardType, EffectTarget, EffectTiming, EffectType, FighterType, GamePhase, SKIPPED_EFFECTS_KEPT } from '../models';
 import { s03Engine, s03Fixture } from '../../test/fixtures/s03-engine.fixture';
 import { GameStateService } from '../../games/game-state.service';
 import { AdjacencyService } from '../engine/adjacency.service';
 import { DeckManagementService } from '../services/deck-management.service';
 import { GenericHeroAbilityHandler } from '../abilities/generic-hero-ability.handler';
 import { ABILITY_CONFIGS } from '../abilities/ability-config';
+import { parseCardEffectTexts } from './effect-text-parser';
 import { NO_VALID_TARGETS_MESSAGE, pendingHasValidTarget, withSkippedEffect } from './pending-targets';
 
 const { executor, registry } = s03Engine();
@@ -250,5 +251,358 @@ describe('DE-016: the reason reaches the client', () => {
     expect(serializer.filterPrivateData(loaded, 'b').metadata.skippedEffects).toEqual(after.metadata.skippedEffects);
     delete wire.m.se;
     expect(serializer.deserialize(wire).metadata.skippedEffects).toBeUndefined();
+  });
+});
+
+describe('TBUG-001: pruning head pending invalidated by subsequent sub-effect or exhaustion', () => {
+  const fullEngine = s03Engine({ abilities: true });
+
+  it('Sherlock Holmes — Administer Aid: empty-deck exhaustion kills Dr. Watson and prunes queued PLACE without deadlock', async () => {
+    const parsed = parseCardEffectTexts(
+      { fullText: 'Place Dr. Watson in a space adjacent to Holmes. Holmes recovers 1 health. Draw 1 card.' },
+      'administer-aid',
+    );
+    expect(parsed.unsupported).toEqual([]);
+    const state0 = s03Fixture(0, 2);
+    const adminAid = {
+      id: 'administer-aid::0',
+      cardId: 'administer-aid',
+      name: 'Administer Aid',
+      nameEn: 'Administer Aid',
+      nameRu: 'Оказать помощь',
+      cardType: CardType.SCHEME,
+      bannerName: 'Dr. Watson',
+      effects: parsed.effects,
+      isVisible: true,
+    };
+    const state: GameState = {
+      ...state0,
+      fighters: state0.fighters.map((f) => {
+        if (f.id === 'a') {
+          return {
+            ...f,
+            heroId: 'sherlock-holmes',
+            heroSlug: 'sherlock-holmes',
+            name: 'Sherlock Holmes',
+            health: 8,
+            maxHealth: 16,
+            position: { x: 2, y: 0 },
+          };
+        }
+        if (f.id === 'helper') {
+          return {
+            ...f,
+            heroId: 'sherlock-holmes',
+            heroSlug: 'sherlock-holmes',
+            name: 'Dr. Watson',
+            type: FighterType.MINION,
+            health: 2,
+            maxHealth: 8,
+            position: { x: 0, y: 1 },
+          };
+        }
+        return f;
+      }),
+      decks: { ...state0.decks, a: { cards: [adminAid as never], drawPile: [] } },
+      handZones: { ...state0.handZones, a: { cards: [adminAid as never], maxSize: 7 } },
+    };
+
+    const res = await fullEngine.executor.executePlayScheme(
+      { gameId: state.gameId, cardId: adminAid.id } as never,
+      ctx(state),
+    );
+    expect(res.success).toBe(true);
+    const after = res.gameState!;
+    // Dr. Watson died from 2 exhaustion damage; Holmes healed 8 -> 9 then took 2 exhaustion -> 7.
+    expect(after.fighters.find((f) => f.id === 'helper')).toMatchObject({ health: 0, isDefeated: true });
+    expect(after.fighters.find((f) => f.id === 'a')?.health).toBe(7);
+    expect(after.fighters.find((f) => f.id === 'a')?.isDefeated).toBeFalsy();
+    // Mandatory PLACE Dr. Watson was pruned instead of deadlocking the match.
+    expect(after.metadata.pendingEffects ?? []).toHaveLength(0);
+    expect(notes(after)).toEqual([
+      expect.objectContaining({ reason: 'NO_VALID_TARGETS', playerId: 'a', kind: 'PLACE' }),
+    ]);
+    // The DRAW_CARD sub-effect keeps its own success result (only newly added invalid pendings report NO_VALID_TARGETS).
+    expect(res.metadata?.appliedEffects?.at(-1)).toMatchObject({ success: true, valueApplied: 1 });
+    // Turn continues cleanly: another command can be executed immediately.
+    expect(after.phase).toBe(GamePhase.ACTION_MANEUVER);
+    expect(after.metadata.actionsRemaining).toBe(1);
+    const nextAction = await fullEngine.executor.executeBeginManeuver(
+      { gameId: after.gameId, expectedSequenceNumber: after.sequenceNumber } as never,
+      ctx(after),
+    );
+    expect(nextAction.success).toBe(true);
+  });
+
+  it('Little Red — Never Leave the Path at empty deck and HP <= 2 resolves cleanly without dangling pending', async () => {
+    const parsed = parseCardEffectTexts(
+      {
+        fullText:
+          "🐺 Place Little Red in any space. Gain 1 action. ⚔️ Deal 2 damage to each opposing fighter in Little Red's zone. 🌹 Draw 3 cards.",
+      },
+      'never-leave',
+    );
+    expect(parsed.unsupported).toEqual([]);
+    const state0 = s03Fixture(0, 2);
+    const pathCard = {
+      id: 'never-leave::0',
+      cardId: 'never-leave',
+      name: 'Never Leave the Path 🐺',
+      nameEn: 'Never Leave the Path 🐺',
+      nameRu: 'Never Leave the Path 🐺',
+      cardType: CardType.SCHEME,
+      bannerName: 'Little Red',
+      effects: parsed.effects,
+      isVisible: true,
+    };
+    const rose = {
+      id: 'rose::0',
+      cardId: 'rose',
+      name: 'Once Upon a Time 🌹',
+      nameEn: 'Once Upon a Time 🌹',
+      nameRu: 'Once Upon a Time 🌹',
+      cardType: CardType.VERSATILE,
+      effects: [],
+    };
+    const state: GameState = {
+      ...state0,
+      fighters: state0.fighters.map((f) =>
+        f.id === 'a'
+          ? { ...f, heroId: 'little-red', heroSlug: 'little-red', name: 'Little Red', health: 2, maxHealth: 14 }
+          : f.id === 'helper'
+            ? { ...f, heroId: 'little-red', heroSlug: 'little-red', name: 'Huntsman', health: 2, maxHealth: 9 }
+            : f,
+      ),
+      decks: { ...state0.decks, a: { cards: [pathCard as never, rose as never], drawPile: [] } },
+      handZones: { ...state0.handZones, a: { cards: [pathCard as never], maxSize: 7 } },
+      discardPiles: { a: [rose as never], b: [] },
+    };
+
+    const res = await fullEngine.executor.executePlayScheme(
+      { gameId: state.gameId, cardId: pathCard.id } as never,
+      ctx(state),
+    );
+    expect(res.success).toBe(true);
+    expect(res.gameState!.phase).toBe(GamePhase.GAME_OVER);
+    expect(res.gameState!.metadata.pendingEffects ?? []).toHaveLength(0);
+
+    // Also verify executeChosenEffects prunes a mandatory PLACE when a follow-up exhaustion kills the sidekick.
+    const survivingState: GameState = {
+      ...state,
+      fighters: state.fighters.map((f) => (f.id === 'a' ? { ...f, health: 10 } : f)),
+    };
+    const chosen = await fullEngine.effects.executeChosenEffects(
+      survivingState,
+      [
+        effect({ id: 'ch-place', type: EffectType.PLACE, target: EffectTarget.NAMED_FIGHTER, fighterName: 'Huntsman' }),
+        effect({ id: 'ch-draw', type: EffectType.DRAW_CARD, value: 1 }),
+      ],
+      'a',
+    );
+    expect(chosen.state.fighters.find((f) => f.id === 'helper')).toMatchObject({ health: 0, isDefeated: true });
+    expect(chosen.state.metadata.pendingEffects ?? []).toHaveLength(0);
+    expect(notes(chosen.state)).toEqual([
+      expect.objectContaining({ reason: 'NO_VALID_TARGETS', playerId: 'a', kind: 'PLACE' }),
+    ]);
+  });
+
+  it('Michelangelo after-scheme exhaustion kills sidekick in queued PLACE and prunes it before turn advance', async () => {
+    const state0 = s03Fixture(0, 1);
+    const scheme = {
+      id: 'mikey-scheme::0',
+      cardId: 'mikey-scheme',
+      name: 'Cowabunga Plan',
+      nameEn: 'Cowabunga Plan',
+      nameRu: 'Cowabunga Plan',
+      cardType: CardType.SCHEME,
+      effects: [
+        effect({
+          id: 'mikey-place',
+          type: EffectType.PLACE,
+          target: EffectTarget.NAMED_FIGHTER,
+          fighterName: 'helper',
+          optional: false,
+          text: 'Place helper in any space',
+        }),
+      ],
+      isVisible: true,
+    };
+    const state: GameState = {
+      ...state0,
+      fighters: state0.fighters.map((f) => {
+        if (f.id === 'a') {
+          return { ...f, heroId: 'michelangelo', heroSlug: 'michelangelo', name: 'Michelangelo', health: 10, maxHealth: 15 };
+        }
+        if (f.id === 'helper') {
+          return { ...f, heroId: 'michelangelo', heroSlug: 'michelangelo', health: 2, maxHealth: 6 };
+        }
+        return f;
+      }),
+      decks: { ...state0.decks, a: { cards: [scheme as never], drawPile: [] } },
+      handZones: { ...state0.handZones, a: { cards: [scheme as never], maxSize: 3 } },
+    };
+
+    const res = await fullEngine.executor.executePlayScheme(
+      { gameId: state.gameId, cardId: scheme.id } as never,
+      ctx(state),
+    );
+    expect(res.success).toBe(true);
+    const after = res.gameState!;
+    expect(after.fighters.find((f) => f.id === 'helper')).toMatchObject({ health: 0, isDefeated: true });
+    expect(after.fighters.find((f) => f.id === 'a')?.health).toBe(8);
+    expect(after.fighters.find((f) => f.id === 'a')?.isDefeated).toBeFalsy();
+    // After-scheme draw killed helper → PLACE pruned → turn advanced cleanly to player b!
+    expect(after.metadata.pendingEffects ?? []).toHaveLength(0);
+    expect(notes(after)).toEqual([
+      expect.objectContaining({ reason: 'NO_VALID_TARGETS', playerId: 'a', kind: 'PLACE' }),
+    ]);
+    expect(after.currentTurnPlayerId).toBe('b');
+  });
+
+  it('executeTurnEndEffects prunes a head pending invalidated by a subsequent hand-timing exhaustion', async () => {
+    const state0 = s03Fixture(0, 2);
+    const hand = [
+      {
+        id: 'te-1',
+        cardId: 'te-1',
+        name: 'Place Helper',
+        cardType: CardType.SCHEME,
+        effects: [
+          effect({
+            id: 'te-place',
+            timing: EffectTiming.TURN_END,
+            type: EffectType.PLACE,
+            target: EffectTarget.NAMED_FIGHTER,
+            fighterName: 'helper',
+            optional: false,
+          }),
+        ],
+        isVisible: true,
+      },
+      {
+        id: 'te-2',
+        cardId: 'te-2',
+        name: 'Exhaust Draw',
+        cardType: CardType.SCHEME,
+        effects: [
+          effect({ id: 'te-draw', timing: EffectTiming.TURN_END, type: EffectType.DRAW_CARD, value: 1 }),
+        ],
+        isVisible: true,
+      },
+    ];
+    const state: GameState = {
+      ...state0,
+      fighters: state0.fighters.map((f) => (f.id === 'helper' ? { ...f, health: 2 } : f)),
+      decks: { ...state0.decks, a: { cards: [], drawPile: [] } },
+      handZones: { ...state0.handZones, a: { cards: hand as never, maxSize: 7 } },
+    };
+
+    const after = await fullEngine.effects.executeTurnEndEffects(state, 'a');
+    expect(after.fighters.find((f) => f.id === 'helper')).toMatchObject({ health: 0, isDefeated: true });
+    expect(after.metadata.pendingEffects ?? []).toHaveLength(0);
+    expect(notes(after)).toEqual([
+      expect.objectContaining({ reason: 'NO_VALID_TARGETS', playerId: 'a', kind: 'PLACE' }),
+    ]);
+  });
+
+  it('pruneOpenedChoice prunes an after-defense pending invalidated by an after-attack exhaustion hook', async () => {
+    const combatEngine = s03Engine({ abilities: true });
+    combatEngine.registry.registerExtended({
+      heroId: 'test-after-defense-target',
+      abilityName: 'Counter Mark',
+      abilityDescription: 'Opens mandatory TARGET_FIGHTER on attacker sidekick after defending',
+      async onAfterCombat(state, combatCtx) {
+        if (combatCtx.trigger !== 'after-defense') return state;
+        const pending: PendingEffect = {
+          id: 'after-def-mark',
+          type: 'TARGET_FIGHTER',
+          playerId: combatCtx.defenderPlayerId ?? 'b',
+          targetFighterIds: ['helper'],
+          damage: 1,
+          optional: false,
+          text: 'Deal 1 damage to helper',
+        };
+        return {
+          ...state,
+          metadata: {
+            ...state.metadata,
+            pendingEffects: [...(state.metadata.pendingEffects ?? []), pending],
+          },
+        };
+      },
+    });
+
+    const state0 = s03Fixture(0, 2);
+    const atkCard = {
+      id: 'atk::0',
+      cardId: 'atk',
+      name: 'Jab',
+      cardType: CardType.ATTACK,
+      attackValue: 1,
+      effects: [],
+      isVisible: true,
+    };
+    const defCard = {
+      id: 'def::0',
+      cardId: 'def',
+      name: 'Guard',
+      cardType: CardType.DEFENSE,
+      defenseValue: 2,
+      effects: [],
+      isVisible: true,
+    };
+    const start: GameState = {
+      ...state0,
+      fighters: state0.fighters.map((f) => {
+        if (f.id === 'a') {
+          return { ...f, heroId: 'michelangelo', heroSlug: 'michelangelo', name: 'Michelangelo', health: 10, maxHealth: 15 };
+        }
+        if (f.id === 'helper') {
+          return { ...f, heroId: 'michelangelo', heroSlug: 'michelangelo', health: 2, maxHealth: 6 };
+        }
+        if (f.id === 'b') {
+          return { ...f, heroId: 'test-after-defense-target', heroSlug: 'test-after-defense-target', position: { x: 1, y: 0 } };
+        }
+        return f;
+      }),
+      decks: {
+        a: { cards: [atkCard as never], drawPile: [] },
+        b: { cards: [defCard as never], drawPile: [] },
+      },
+      handZones: {
+        a: { cards: [atkCard as never], maxSize: 3 },
+        b: { cards: [defCard as never], maxSize: 7 },
+      },
+    };
+
+    const attacked = await combatEngine.executor.executeAttack(
+      { gameId: start.gameId, attackerId: 'a', targetId: 'b', cardId: atkCard.id } as never,
+      ctx(start, 'a'),
+    );
+    expect(attacked.success).toBe(true);
+    const defended = await combatEngine.executor.executePlayDefense(
+      { gameId: start.gameId, cardId: defCard.id } as never,
+      ctx(attacked.gameState!, 'b'),
+    );
+    expect(defended.success).toBe(true);
+    const resolved = await combatEngine.executor.executeResolveCombat(
+      { gameId: start.gameId } as never,
+      ctx(defended.gameState!, 'a'),
+    );
+    expect(resolved.success).toBe(true);
+    const after = resolved.gameState!;
+    // After-defense queued TARGET_FIGHTER on helper; Michelangelo's after-attack draw exhaustion killed helper;
+    // pruneOpenedChoice pruned the dead head TARGET_FIGHTER so no deadlock remains.
+    expect(after.fighters.find((f) => f.id === 'helper')).toMatchObject({ health: 0, isDefeated: true });
+    expect(after.fighters.find((f) => f.id === 'a')?.health).toBe(8);
+    expect(after.metadata.pendingEffects ?? []).toHaveLength(0);
+    expect(notes(after)).toEqual([
+      expect.objectContaining({
+        effectId: 'after-def-mark',
+        reason: 'NO_VALID_TARGETS',
+        playerId: 'b',
+        kind: 'TARGET_FIGHTER',
+      }),
+    ]);
   });
 });

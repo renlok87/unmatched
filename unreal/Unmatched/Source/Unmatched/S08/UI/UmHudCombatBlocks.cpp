@@ -6,10 +6,6 @@
 #include "UmGameHud.h"
 
 namespace {
-bool UmCombatStaged(const FUmCombatInput& In) {
-  return In.Stage && In.Stage->IsActive() && In.Stage->ShowsCards(In.NowMs);
-}
-
 /** The face of a public card under the combat's stable instance id (the widget keys the flip by it). */
 void UmCombatFace(FUmCombatEdgeModel& M, const FS09CardView& Src) {
   const FString Id = M.Card.InstanceId;
@@ -131,7 +127,7 @@ void FUmCombatBlocks::Gather(const FUmCombatInput& In, const FString& InKey, FUm
   OutOpp = FUmCombatEdgeModel();
   OutCenter = FUmCombatCenterModel();
   if (!In.bLive || InKey.IsEmpty()) return;
-  const bool bStaged = UmCombatStaged(In);
+  const bool bStaged = UmCombatStaged(In.Stage, In.NowMs);
   if (!bStaged && !In.bOpen) return;
   const bool bViewerAttacker = !In.ViewerId.IsEmpty() && In.Attacker.OwnerId == In.ViewerId;
   const bool bViewerDefender = !bViewerAttacker && !In.ViewerId.IsEmpty() && In.Target.OwnerId == In.ViewerId;
@@ -243,7 +239,7 @@ void FUmCombatBlocks::Gather(const FUmCombatInput& In, const FString& InKey, FUm
 
 FString FUmCombatBlocks::KeyFor(const FUmCombatInput& In) {
   if (!In.bLive) return FString();
-  if (UmCombatStaged(In)) {
+  if (UmCombatStaged(In.Stage, In.NowMs)) {
     const FS09CombatStageInput& SI = In.Stage->GetInput();
     const FString Pair = SI.AttackerId + TEXT("|") + SI.TargetId;
     const int32 Seq = In.Stage->GetSeq();
@@ -280,7 +276,7 @@ TArray<FString> FUmCombatBlocks::Refresh(const FUmCombatInput& InRaw) {
   // window and timer) takes the edges at once; the staging keeps running for the board, only the HUD lets it go (the
   // Slate defense window drew over it before)
   FUmCombatInput Yield;
-  const bool bYield = InRaw.bOpen && UmCombatStaged(InRaw);
+  const bool bYield = InRaw.bOpen && UmCombatStaged(InRaw.Stage, InRaw.NowMs);
   if (bYield) {
     Yield = InRaw;
     Yield.Stage = nullptr;
@@ -291,7 +287,7 @@ TArray<FString> FUmCombatBlocks::Refresh(const FUmCombatInput& InRaw) {
     if (bYield) Trace.Add(FString::Printf(TEXT("HUD-COMBAT stage-yield staged=%d open=%d"), InRaw.Stage->GetSeq(), InRaw.AppliedSeq));
   }
   const FUmHudLayout& L = *In.Layout;
-  const bool bStaged = In.bLive && UmCombatStaged(In);
+  const bool bStaged = In.bLive && UmCombatStaged(In.Stage, In.NowMs);
   const FString NewKey = KeyFor(In);
   const float DeclareMs = In.DeclareMs >= 0.0f ? In.DeclareMs : FS09CombatTiming::DeclareMs * FMath::Max(0.0f, In.SpeedMul);
   const bool bDeclaring = !bStaged && In.bOpen && !In.bResolvePhase && !bKeyStaged && In.NowMs < KeyOpenedMs + static_cast<int64>(DeclareMs);

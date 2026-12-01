@@ -56,6 +56,16 @@ import type { Board, Prisma } from '@prisma/client';
 const STARTING_HAND_SIZE = 5;
 const MAX_HAND_SIZE = 7;
 
+/** TBUG-011: канонический дефолтный набор снаряжения Геральта (1 меч, 1 броня, 1 зелье × 2 копии = 6 карт + 24 базовых = 30) */
+const GERALT_DEFAULT_GEAR_NAMES = new Set([
+  'gear: sword of silver',
+  'gear: wolf medallion',
+  'gear: tawny owl',
+]);
+
+/** TBUG-011: стартовая миссия Black Widow вне 30-карточной колоды добора */
+const BLACK_WIDOW_STARTING_MISSION = 'the moscow protocol';
+
 /** Sanity-границы сетки: отсекают пиксельные координаты (картинки 400×230 и т.п.) */
 const MIN_GRID_SIZE = 2;
 
@@ -167,12 +177,77 @@ export class GameInitializationService {
       // Слаг для HeroAbilityRegistry: handlers ключуются 'daredevil'/'ms-marvel',
       // heroId — cuid. Пишем и герою, и сайдкикам (handler ищет бойцов героя)
       const heroSlug = slugifyHeroName(hero.name);
+      const heroAttackType = normalizeAttackType(
+        (hero.properties as { attackType?: unknown } | null)?.attackType,
+      );
+      const heroMovement = Number.isInteger(hero.movement) && hero.movement >= 1 ? hero.movement : 2;
       const threeSisters = heroSlug === 'the-wayward-sisters';
-      const sidekicks = threeSisters ? [] : this.parseSidekicks(hero.sidekicks, hero.properties);
-      const otherSisters = threeSisters ? [2, 3].map(number => ({
-        name: `Wayward Sister ${number}`, health: hero.health, movement: hero.movement,
-        attackType: normalizeAttackType((hero.properties as { attackType?: unknown } | null)?.attackType),
-      })) : [];
+      const isRaptors = heroSlug === 'raptors';
+      const isCloakDagger = heroSlug === 'cloak-dagger' || heroSlug === 'cloak-and-dagger';
+      const isYenneferTriss = heroSlug === 'yennefer-triss' || heroSlug === 'yennefer-and-triss';
+      const isBuffy = heroSlug === 'buffy';
+      const isMultiHero = threeSisters || isRaptors || isCloakDagger;
+
+      const parsedSidekicks = isMultiHero
+        ? []
+        : this.parseSidekicks(hero.sidekicks, hero.properties);
+
+      // TBUG-012: Yennefer & Triss (канонический дефолт: Yennefer Hero + Triss Sidekick)
+      // и Buffy (канонический дефолт: Buffy Hero + Giles Sidekick, без одновременного Xander)
+      const sidekicks = isYenneferTriss
+        ? [
+            parsedSidekicks.find((sk) => sk.name?.trim().toLowerCase() === 'triss') ?? {
+              name: 'Triss',
+              health: 6,
+              movement: 2,
+              attackType: 'ranged' as AttackType,
+            },
+          ]
+        : isBuffy
+          ? [
+              parsedSidekicks.find((sk) => sk.name?.trim().toLowerCase() === 'giles') ?? {
+                name: 'Giles',
+                health: 6,
+                movement: 3,
+                attackType: 'melee' as AttackType,
+              },
+            ]
+          : parsedSidekicks;
+
+      const extraHeroes: {
+        id: string;
+        name: string;
+        health: number;
+        movement: number;
+        attackType: AttackType;
+      }[] = threeSisters
+        ? [2, 3].map((number) => ({
+            id: `f-${seat}-sister${number}`,
+            name: `Wayward Sister ${number}`,
+            health: hero.health,
+            movement: heroMovement,
+            attackType: heroAttackType,
+          }))
+        : isRaptors
+          ? [2, 3].map((number) => ({
+              id: `f-${seat}-raptor${number}`,
+              name: `Raptor ${number}`,
+              health: hero.health > 0 ? hero.health : 7,
+              movement: Number.isInteger(hero.movement) && hero.movement >= 1 ? hero.movement : 3,
+              attackType: 'melee' as AttackType,
+            }))
+          : isCloakDagger
+            ? [
+                {
+                  id: `f-${seat}-dagger`,
+                  name: 'Dagger',
+                  health: hero.health > 0 ? hero.health : 8,
+                  movement: heroMovement,
+                  attackType: 'melee' as AttackType,
+                },
+              ]
+            : [];
+
       // Топология: сайдкики не занимают стартовые пространства героев
       // следующих мест (их герои ещё не выставлены)
       const reservedStarts = topology
@@ -184,24 +259,53 @@ export class GameInitializationService {
           )
         : null;
 
-      const companions: Fighter[] = [...sidekicks, ...otherSisters].map((sk, i) => {
-        const startsInReserve = heroSlug === WUKONG_SLUG || heroSlug === 'pandora';
+      const companionSpecs: {
+        id: string;
+        name?: string;
+        type: FighterType;
+        health?: number;
+        movement?: number;
+        attackType: AttackType;
+      }[] = [
+        ...sidekicks.map((sk, i) => ({
+          id: `f-${seat}-sk${i}`,
+          name: sk.name,
+          type: FighterType.MINION,
+          health: sk.health,
+          movement: sk.movement,
+          attackType: sk.attackType,
+        })),
+        ...extraHeroes.map((eh) => ({
+          id: eh.id,
+          name: eh.name,
+          type: FighterType.HERO,
+          health: eh.health,
+          movement: eh.movement,
+          attackType: eh.attackType,
+        })),
+      ];
+
+      const companions: Fighter[] = companionSpecs.map((sk, i) => {
+        const startsInReserve =
+          sk.type === FighterType.MINION && (heroSlug === WUKONG_SLUG || heroSlug === 'pandora');
         // GD-016: легальная серверная расстановка — сайдкик на отдельной
         // свободной клетке, разделяющей хотя бы одну зону с героем
-        const position = startsInReserve ? { x: -1, y: -1 } : reservedStarts
-          ? this.findTopologySidekickSpace(
-              boardState,
-              new Set([...occupied, ...reservedStarts]),
-              basePos,
-            )
-          : this.findSidekickCell(boardState, occupied, basePos);
+        const position = startsInReserve
+          ? { x: -1, y: -1 }
+          : reservedStarts
+            ? this.findTopologySidekickSpace(
+                boardState,
+                new Set([...occupied, ...reservedStarts]),
+                basePos,
+              )
+            : this.findSidekickCell(boardState, occupied, basePos);
         if (!startsInReserve) occupied.add(posKey(position));
         return {
-          id: threeSisters ? `f-${seat}-sister${i + 2}` : `f-${seat}-sk${i}`,
+          id: sk.id,
           ownerId: player.userId,
           heroId: hero.id,
           name: sk.name || `${hero.name} Sidekick ${i + 1}`,
-          type: threeSisters ? FighterType.HERO : FighterType.MINION,
+          type: sk.type,
           health: startsInReserve ? 0 : sk.health ?? 1,
           maxHealth: sk.health ?? 1,
           ...(startsInReserve && { isDefeated: true }),
@@ -216,31 +320,68 @@ export class GameInitializationService {
         };
       });
 
+      const primaryHeroName =
+        heroSlug === 'jekyll-hyde'
+          ? JEKYLL
+          : threeSisters
+            ? 'Wayward Sister 1'
+            : isRaptors
+              ? 'Raptor 1'
+              : isCloakDagger
+                ? 'Cloak'
+                : isYenneferTriss
+                  ? 'Yennefer'
+                  : hero.name;
+      const primaryHeroHealth = isRaptors
+        ? hero.health > 0
+          ? hero.health
+          : 7
+        : isCloakDagger
+          ? hero.health > 0
+            ? hero.health
+            : 8
+          : isYenneferTriss
+            ? hero.health > 0
+              ? hero.health
+              : 14
+            : hero.health;
+      const primaryHeroMovement = isRaptors
+        ? Number.isInteger(hero.movement) && hero.movement >= 1
+          ? hero.movement
+          : 3
+        : heroMovement;
+      const primaryHeroAttackType: AttackType = isYenneferTriss
+        ? 'ranged'
+        : isRaptors || isCloakDagger
+          ? 'melee'
+          : heroAttackType;
+
       const heroFighter: Fighter = {
         id: heroFighterId,
         ownerId: player.userId,
         heroId: hero.id,
-        name: heroSlug === 'jekyll-hyde' ? JEKYLL : threeSisters ? 'Wayward Sister 1' : hero.name,
+        name: primaryHeroName,
         type: (hero.fighterType as FighterType) || FighterType.HERO,
-        health: hero.health,
-        maxHealth: hero.health,
+        health: primaryHeroHealth,
+        maxHealth: primaryHeroHealth,
         position: basePos,
         effects: heroSlug === 'beowulf' ? [{ type: 'rage', value: 1, duration: 'permanent', source: 'beowulf' }]
           : startingExpansionCounters(heroSlug),
         hasSidekick: sidekicks.length > 0,
         sidekickIds: companions.filter(fighter => fighter.type === FighterType.MINION).map(fighter => fighter.id),
         // Мусор в БД (0/null/NaN/строка) → дефолт 2
-        movement: Number.isInteger(hero.movement) && hero.movement >= 1 ? hero.movement : 2,
+        movement: primaryHeroMovement,
         // attackType героя лежит в Hero.properties (backfill-attack-type.ts);
         // отсутствие/мусор → 'melee' (поведение как до фикса)
-        attackType: normalizeAttackType((hero.properties as any)?.attackType),
+        attackType: primaryHeroAttackType,
         heroSlug,
       };
 
       fighters.push(heroFighter, ...companions);
 
-      // --- Колода: реальные карты героя, развёрнутые по count ---
-      const deckCards: Card[] = hero.cards.flatMap((card) => {
+      // --- Колода: реальные карты героя, отфильтрованные по правилам старта (TBUG-011) и развёрнутые по count ---
+      const activeDeckRows = this.filterStartingDeckCards(heroSlug, hero.cards);
+      const deckCards: Card[] = activeDeckRows.flatMap((card) => {
         const count = Math.max(1, card.count);
         const firstCopy = nextCardCopy.get(card.id) ?? 0;
         nextCardCopy.set(card.id, firstCopy + count);
@@ -265,6 +406,8 @@ export class GameInitializationService {
           textRu: card.textRu ?? undefined,
           // Кто может играть карту ('Any'/имя бойца) — bannerAllows-валидация
           bannerName: card.bannerName ?? undefined,
+          // TBUG-007: исходный слаг героя-владельца колоды (для Loki Trick в чужой руке)
+          sourceHeroSlug: heroSlug,
         }));
       });
 
@@ -287,8 +430,8 @@ export class GameInitializationService {
       statePlayers.push({
         userId: player.userId,
         heroId: hero.id,
-        health: hero.health,
-        maxHealth: hero.health,
+        health: primaryHeroHealth,
+        maxHealth: primaryHeroHealth,
         fighterIds: [heroFighter.id, ...companions.map(fighter => fighter.id)],
         isAlive: true,
       });
@@ -776,6 +919,41 @@ export class GameInitializationService {
       x: clampCoord(preferred.x, boardState.width - 1),
       y: clampCoord(preferred.y, boardState.height - 1),
     };
+  }
+
+  /**
+   * TBUG-011: фильтрация карт перед сборкой стартовой колоды:
+   * - Black Widow: исключить стартовую миссию The Moscow Protocol (31 → 30 карт добора)
+   * - Buffy: исключить 5 карт неактивного сайдкика Xander при каноническом дефолте Giles (35 → 30)
+   * - Geralt of Rivia: оставить 3 канонических дефолтных карты снаряжения
+   *   (Sword of silver, Wolf Medallion, Tawny Owl × 2 = 6 карт + 24 базовых = 30)
+   */
+  private filterStartingDeckCards<
+    T extends {
+      name: string;
+      nameEn?: string | null;
+      subType?: string | null;
+      bannerName?: string | null;
+    },
+  >(heroSlug: string, cards: readonly T[]): T[] {
+    if (heroSlug === 'black-widow') {
+      return cards.filter((card) => {
+        if (card.subType?.trim().toUpperCase() === 'STARTING_MISSION') return false;
+        const normalizedName = (card.nameEn || card.name || '').trim().toLowerCase();
+        return normalizedName !== BLACK_WIDOW_STARTING_MISSION;
+      });
+    }
+    if (heroSlug === 'buffy') {
+      return cards.filter((card) => card.bannerName?.trim().toLowerCase() !== 'xander');
+    }
+    if (heroSlug === 'geralt-of-rivia') {
+      return cards.filter((card) => {
+        const normalizedName = (card.nameEn || card.name || '').trim().toLowerCase();
+        if (!normalizedName.startsWith('gear:')) return true;
+        return GERALT_DEFAULT_GEAR_NAMES.has(normalizedName);
+      });
+    }
+    return [...cards];
   }
 
   private parseSidekicks(

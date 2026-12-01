@@ -82,6 +82,21 @@ void AS08FlowGameMode::RunS09Auto() {
   // gameplay send.
   if (S09AutoStage == ES08Stage::Started && Flow->IsRoomAborted()) return;
   if (Flow->IsManeuverInFlight()) return;
+#if !UE_BUILD_SHIPPING
+  if (Flow->GetLastCommandRejectSerial() != S09LastRejectSerial) {
+    S09LastRejectSerial = Flow->GetLastCommandRejectSerial();
+    if (FS09AutoDraftTransitions::ApplyAutoRejectBackoff(
+            Flow->GetLastCommandRejectTag(), Flow->WasLastCommandRejectRateLimited(),
+            Flow->WasLastCommandRejectConflict(), Elapsed, S09PendingAutoBudget, S09AutoBackoffUntilSec)) {
+      FS08Trace::Write(FString::Printf(
+          TEXT("S09AUTO backoff %.1fs after %s (%s)"),
+          FS09AutoDraftTransitions::RateLimitBackoffSec,
+          *Flow->GetLastCommandRejectTag(),
+          Flow->WasLastCommandRejectRateLimited() ? TEXT("rate-limit") : TEXT("conflict")));
+    }
+  }
+  if (Elapsed < S09AutoBackoffUntilSec) return;
+#endif
   if (Elapsed < NextCommandAt) return;
   // Run F G-LIVE (DE-024 tail): the hand-limit toast closes with the turn - hold the next command (bounded) until its
   // frame is asked for, or the end of the turn takes the toast away before the frame (run E: < 0.4 s on screen).
@@ -133,6 +148,12 @@ void AS08FlowGameMode::RunS09Auto() {
   if (CommandUi.Mode != ES09CommandMode::PendingChoice) {
     S09PendingAutoBudget.Observe(FString());
   }
+#if !UE_BUILD_SHIPPING
+  if (CommandUi.Mode != ES09CommandMode::CombatResolve) {
+    S09ResolveAutoBudget.Observe(FString());
+    S09ResolveStaggerKey.Reset();
+  }
+#endif
   if (CommandUi.Mode == ES09CommandMode::CombatDefense) {
     // Bounded UI-capture wait (GD-034): hold for the file up to 12s after the
     // request, then proceed WITHOUT it and say so - never wait forever.
@@ -276,8 +297,34 @@ void AS08FlowGameMode::RunS09Auto() {
         FS08Trace::Write(TEXT("S09AUTO resolve shot file never appeared - proceeding WITHOUT the shot"));
         S09ShotResolvePath.Reset();
       }
+#if !UE_BUILD_SHIPPING
+      const FString CombatBudgetKey = FString::Printf(TEXT("%d:%s|%s"), Snap.SequenceNumber,
+                                                      *CommandUi.Combat.AttackerId,
+                                                      *CommandUi.Combat.TargetFighterId);
+      const bool bIsJoiner =
+          bAutoS09Boost || (!Flow->GetRoom().HostId.IsEmpty() && !Flow->GetRoom().IsHost(ViewerIdNow()));
+      if (!FS09AutoDraftTransitions::TryAutoResolveCombat(
+              CombatBudgetKey, Elapsed, bIsJoiner, S09ResolveAutoBudget, S09ResolveStaggerKey,
+              S09ResolveStaggerUntilSec, S09AutoBackoffUntilSec)) {
+        if (S09ResolveAutoBudget.Exhausted() && S09ResolveExhaustedTraceKey != CombatBudgetKey) {
+          S09ResolveExhaustedTraceKey = CombatBudgetKey;
+          FS08Trace::Write(FString::Printf(
+              TEXT("S09AUTO resolve retries exhausted for %s (%d dispatched) - holding (bounded)"),
+              *CombatBudgetKey, S09ResolveAutoBudget.Max));
+        }
+        return;
+      }
+      FString ResolveGateReason;
+      if (!CommandUi.CanResolveCombat(Snap, ResolveGateReason) || !Flow->CanIssueCombatCommand(ResolveGateReason)) {
+        return;
+      }
       FS08Trace::Write(TEXT("S09AUTO resolve"));
       ResolveCombatCommand();
+      FS09AutoDraftTransitions::NoteAutoResolveDispatched(Elapsed, S09ResolveAutoBudget, S09AutoBackoffUntilSec);
+#else
+      FS08Trace::Write(TEXT("S09AUTO resolve"));
+      ResolveCombatCommand();
+#endif
     }
     return;
   }
@@ -399,6 +446,8 @@ void AS08FlowGameMode::RunS09Auto() {
       int32 Need = 0;
       if (CommandUi.PendingCardPickPlan(Snap, Pool, Need) &&
           Pool.Num() >= Need) {
+        // TBUG-009: clear stale picks before toggling so a retry after STATE_CHANGED never untoggles back to 0 chosen.
+        FS09AutoDraftTransitions::ResetStalePendingCardPicks(CommandUi.PendingCardIds);
         TArray<FString> PickedIds;
         for (const FString& Id : Pool) {
           if (PickedIds.Num() >= Need) break;

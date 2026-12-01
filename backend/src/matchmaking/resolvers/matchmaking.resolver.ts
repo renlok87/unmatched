@@ -16,6 +16,7 @@ import { GameSanityService } from '../services/game-sanity.service';
 import { MatchmakingMetricsService } from '../services/matchmaking-metrics.service';
 import { MatchmakingGuard } from '../guards/matchmaking.guard';
 import { GqlAuthGuard } from '../../auth/guards/gql-auth.guard';
+import { GqlThrottlerGuard } from '../../games/guards/gql-throttler.guard';
 import { ModeratorGuard } from '../../admin/guards/admin.guard';
 import { JoinQueueDto } from '../dto';
 import { GameMode } from '../../games/dto/create-game.dto';
@@ -52,7 +53,7 @@ export class MatchmakingResolver {
    * Войти в очередь
    */
   @Mutation(() => QueueStatusResponse)
-  @UseGuards(GqlAuthGuard, MatchmakingGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, MatchmakingGuard)
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   async joinQueue(
     @Args('input') input: JoinQueueDto,

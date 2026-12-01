@@ -176,13 +176,22 @@ void ResetForTest() {
 const FUmCardMediaEntry* FindCard(const FString& HeroSlug, const FString& CardSlug, const FString& Lang,
                                   bool bAllowFallback) {
   Registry();
-  const FString Key = HeroSlug + TEXT(":") + CardSlug;
-  if (Lang == TEXT("ru")) {
-    if (const FUmCardMediaEntry* Hit = LookupIndex(GCardRuIndex, Key)) return Hit;
-    return bAllowFallback ? LookupIndex(GCardEnIndex, Key) : nullptr;
+  auto Lookup = [&Lang, bAllowFallback](const FString& Key) -> const FUmCardMediaEntry* {
+    if (Lang == TEXT("ru")) {
+      if (const FUmCardMediaEntry* Hit = LookupIndex(GCardRuIndex, Key)) return Hit;
+      return bAllowFallback ? LookupIndex(GCardEnIndex, Key) : nullptr;
+    }
+    if (Lang == TEXT("en")) {
+      return LookupIndex(GCardEnIndex, Key);
+    }
+    return nullptr;
+  };
+  if (!HeroSlug.IsEmpty()) {
+    if (const FUmCardMediaEntry* Direct = Lookup(HeroSlug + TEXT(":") + CardSlug)) return Direct;
   }
-  if (Lang == TEXT("en")) {
-    return LookupIndex(GCardEnIndex, Key);
+  // TBUG-007: Loki Trick cards in an opponent's hand/discard/pending resolve against Loki's media key.
+  if (HeroSlug != TEXT("loki") && CardSlug.StartsWith(TEXT("trick-"))) {
+    return Lookup(TEXT("loki:") + CardSlug);
   }
   return nullptr;
 }
@@ -194,21 +203,33 @@ const FUmCardMediaEntry* FindBack(const FString& HeroSlug) {
 
 const FUmCardMediaEntry* FindPortrait(const FString& HeroSlug, const FString& SidekickSlug) {
   Registry();
-  const FString Prefix = TEXT("portrait:") + HeroSlug;
-  if (SidekickSlug.IsEmpty()) return LookupIndex(GPortraitIndex, Prefix);
-  if (const FUmCardMediaEntry* Exact = LookupIndex(GPortraitIndex, Prefix + TEXT(":") + SidekickSlug)) return Exact;
-  // Normalize singular/plural sidekick slugs (e.g. shakespeare:actors <-> actor, robin-hood:outlaw <-> outlaws,
-  // dracula:sister <-> the-sisters, medusa:harpy <-> harpies).
-  if (SidekickSlug.EndsWith(TEXT("s"))) {
-    if (const FUmCardMediaEntry* Sing = LookupIndex(GPortraitIndex, Prefix + TEXT(":") + SidekickSlug.LeftChop(1))) return Sing;
-  } else {
-    if (const FUmCardMediaEntry* Plur = LookupIndex(GPortraitIndex, Prefix + TEXT(":") + SidekickSlug + TEXT("s"))) return Plur;
-    if (const FUmCardMediaEntry* ThePlur = LookupIndex(GPortraitIndex, Prefix + TEXT(":the-") + SidekickSlug + TEXT("s"))) return ThePlur;
-    if (SidekickSlug.EndsWith(TEXT("y"))) {
-      if (const FUmCardMediaEntry* Ies = LookupIndex(GPortraitIndex, Prefix + TEXT(":") + SidekickSlug.LeftChop(1) + TEXT("ies"))) {
-        return Ies;
+  auto LookupForHero = [&SidekickSlug](const FString& Slug) -> const FUmCardMediaEntry* {
+    const FString Prefix = TEXT("portrait:") + Slug;
+    if (SidekickSlug.IsEmpty()) return LookupIndex(GPortraitIndex, Prefix);
+    if (const FUmCardMediaEntry* Exact = LookupIndex(GPortraitIndex, Prefix + TEXT(":") + SidekickSlug)) return Exact;
+    // Normalize singular/plural sidekick slugs (e.g. shakespeare:actors <-> actor, robin-hood:outlaw <-> outlaws,
+    // dracula:sister <-> the-sisters, medusa:harpy <-> harpies).
+    if (SidekickSlug.EndsWith(TEXT("s"))) {
+      if (const FUmCardMediaEntry* Sing = LookupIndex(GPortraitIndex, Prefix + TEXT(":") + SidekickSlug.LeftChop(1))) return Sing;
+    } else {
+      if (const FUmCardMediaEntry* Plur = LookupIndex(GPortraitIndex, Prefix + TEXT(":") + SidekickSlug + TEXT("s"))) return Plur;
+      if (const FUmCardMediaEntry* ThePlur = LookupIndex(GPortraitIndex, Prefix + TEXT(":the-") + SidekickSlug + TEXT("s"))) return ThePlur;
+      if (SidekickSlug.EndsWith(TEXT("y"))) {
+        if (const FUmCardMediaEntry* Ies = LookupIndex(GPortraitIndex, Prefix + TEXT(":") + SidekickSlug.LeftChop(1) + TEXT("ies"))) {
+          return Ies;
+        }
       }
     }
+    return nullptr;
+  };
+  if (const FUmCardMediaEntry* Direct = LookupForHero(HeroSlug)) return Direct;
+  // TBUG-008: normalize runtime fighter names of transforming / multi-body heroes to their portrait registry slug.
+  if (HeroSlug == TEXT("dr-jekyll") || HeroSlug == TEXT("mr-hyde")) {
+    return LookupForHero(TEXT("jekyll-hyde"));
+  }
+  if (HeroSlug == TEXT("wayward-sister-1") || HeroSlug == TEXT("wayward-sister-2") ||
+      HeroSlug == TEXT("wayward-sister-3")) {
+    return LookupForHero(TEXT("the-wayward-sisters"));
   }
   return nullptr;
 }

@@ -52,10 +52,15 @@ FUmPlayerPanelModel Gather(EUmPanelSide Side, const FString& PlayerId, const FSt
     Memory.HeroId = Hero->Id;
     Memory.HeroKey = HeroKey;
   }
-  if (Hero) Memory.HeroMaxHp = FMath::Max(Memory.HeroMaxHp, Hero->MaxHealth);
+  if (Hero) {
+    Memory.HeroMaxHp = FMath::Max(Memory.HeroMaxHp, Hero->MaxHealth);
+    if (!Hero->HeroSlug.IsEmpty()) Memory.HeroPortraitKey = FName(*Hero->HeroSlug);
+  }
+  if (bSisters) Memory.HeroPortraitKey = FName(*SistersSlug);
   const FString FighterName = Hero ? (Hero->Label.IsEmpty() ? Hero->Name : Hero->Label) : FString();
   M.HeroName = bSisters ? TEXT("The Wayward Sisters") :
                !HeroName.IsEmpty() ? HeroName : !FighterName.IsEmpty() ? FighterName : Memory.HeroName;
+  M.HeroPortraitKey = Memory.HeroPortraitKey;
   Memory.HeroName = M.HeroName;
   M.bHasHp = Hero != nullptr || !Memory.HeroId.IsEmpty();
   M.Hp = !bSisters && Hero ? Hero->Health : 0;

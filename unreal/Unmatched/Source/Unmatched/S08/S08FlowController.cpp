@@ -98,10 +98,10 @@ FS08FlowController::~FS08FlowController() {
   }
 }
 
-// Contract 2.1 (AUD-P1-18): read-only catalogHeroes (Prisma CUIDs + full hero details in 1 request).
+// Contract 2.1 (AUD-P1-18 / TBUG-010): read-only catalogHeroes (Prisma CUIDs + full hero details + playableTier/cardCount in 1 request).
 static const TCHAR* HeroesQuery =
     TEXT("query HL($limit: Int) { catalogHeroes(limit: $limit) { total items {")
-    TEXT(" id name nameEn nameRu health movement ability properties sidekicks } } }");
+    TEXT(" id name nameEn nameRu health movement ability properties sidekicks playableTier cardCount } } }");
 
 void FS08FlowController::FetchHeroes() {
   TSharedRef<FJsonObject> Variables = MakeShared<FJsonObject>();
@@ -136,6 +136,8 @@ void FS08FlowController::FetchHeroes() {
                      int32 SidekickTotal = 0;
                      for (const FHeroSidekick& S : Details.Sidekicks) SidekickTotal += S.Count;
                      Entry.SidekickCount = SidekickTotal;
+                     Entry.PlayableTier = Details.PlayableTier;
+                     Entry.CardCount = Details.CardCount;
                      HeroDetails.Add(Entry.Id, MoveTemp(Details));
                      HeroDetailsStates.Add(Entry.Id, EBootQuery::Done);
                      Heroes.Add(MoveTemp(Entry));
@@ -910,8 +912,27 @@ bool FS08FlowController::IsRateLimited(const TArray<FS08GraphQLError>& Errors) {
     if (Error.Code == TEXT("RATE_LIMIT") || Error.Code == TEXT("TOO_MANY_REQUESTS")) {
       return true;
     }
+    if (Error.Message.Contains(TEXT("ThrottlerException"), ESearchCase::IgnoreCase) ||
+        Error.Message.Contains(TEXT("Too Many Requests"), ESearchCase::IgnoreCase)) {
+      return true;
+    }
   }
   return false;
+}
+
+void FS08FlowController::RecordCommandRejection(const FString& Tag, const TArray<FS08GraphQLError>& Errors) {
+  ++LastCommandRejectSerial;
+  LastCommandRejectTag = Tag;
+  bLastCommandRejectRateLimited = IsRateLimited(Errors);
+  bool bConflict = false;
+  for (const FS08GraphQLError& Error : Errors) {
+    if (Error.HttpStatus == 409 || Error.Code == TEXT("CONFLICT") || Error.RuleCode == TEXT("GAME_LOCKED") ||
+        Error.Message.Contains(TEXT("Could not acquire lock"), ESearchCase::IgnoreCase)) {
+      bConflict = true;
+      break;
+    }
+  }
+  bLastCommandRejectConflict = bConflict;
 }
 
 bool FS08FlowController::TryRefreshAuth() {
@@ -2164,6 +2185,7 @@ bool FS08FlowController::BeginManeuver() {
           }
           Trace(TEXT("MANEUVER begin failed: ") +
                 (Errors.Num() ? Errors[0].Message : TEXT("?")));
+          RecordCommandRejection(TEXT("MANEUVER begin"), Errors);
           // MS-T-06: classified by 02 §1.1; never re-sent automatically
           // (STATE_CHANGED -> refetch only, MS-E-50).
           HandleRejection(Errors, ES08RejectOp::Begin, {});
@@ -2282,6 +2304,7 @@ bool FS08FlowController::SubmitManeuver(const FString& ManeuverId,
           }
           Trace(TEXT("MANEUVER failed: ") +
                 (Errors.Num() ? Errors[0].Message : TEXT("?")));
+          RecordCommandRejection(TEXT("MANEUVER"), Errors);
           HandleRejection(Errors, ES08RejectOp::Maneuver, Destinations);
           OnFlowError.Broadcast(Errors.Num() ? Errors[0]
                                              : FS08GraphQLError{TEXT("TRANSPORT"),
@@ -2772,6 +2795,7 @@ bool FS08FlowController::RunCombatMutation(const FString& Tag, const TCHAR* Fiel
           }
           Trace(Tag + TEXT(" failed: ") +
                 (Errors.Num() ? Errors[0].Message : TEXT("?")));
+          RecordCommandRejection(Tag, Errors);
           // MS-T-06: a pending-choice resolve (MOVE/PLACE codes of 02 §1.1)
           // is classified like a maneuver command.
           if (Tag == TEXT("PEND resolve")) {

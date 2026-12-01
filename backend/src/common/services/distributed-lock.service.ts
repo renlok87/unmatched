@@ -11,6 +11,21 @@ import { Injectable, Logger } from '@nestjs/common';
 import { RedisService } from '../../redis/redis.service';
 
 /**
+ * Типизированная ошибка конкурентного захвата распределённой блокировки.
+ * Отличает штатную конкуренцию за лок игры от необработанных системных сбоев.
+ */
+export class LockAcquisitionError extends Error {
+  readonly lockKey: string;
+
+  constructor(key: string) {
+    super(`Could not acquire lock: ${key}`);
+    this.name = 'LockAcquisitionError';
+    this.lockKey = key;
+    Object.setPrototypeOf(this, new.target.prototype);
+  }
+}
+
+/**
  * Распределённая блокировка
  */
 export interface DistributedLock {
@@ -228,7 +243,7 @@ export class DistributedLockService {
     const lock = await this.acquireLock(key, options.ttl, options);
 
     if (!lock) {
-      throw new Error(`Could not acquire lock: ${key}`);
+      throw new LockAcquisitionError(key);
     }
 
     try {

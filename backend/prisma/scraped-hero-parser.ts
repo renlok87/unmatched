@@ -68,6 +68,8 @@ export function parseHeroData(rawData: any): ParsedHero | null {
     // heroSchema.set — числовой индекс на объект {key, title} (тоже индексы)
     const setObj = resolveValue(data, heroSchema.set);
 
+    const hasSidekicks = Boolean(resolveValue(data, heroSchema.hasSidekicks));
+
     const hero: ParsedHero = {
       name: resolveValue(data, heroSchema.name) || 'Unknown',
       attack: resolveValue(data, heroSchema.attack) || 'melee',
@@ -80,9 +82,11 @@ export function parseHeroData(rawData: any): ParsedHero | null {
       miniatureImage: resolveValue(data, heroSchema.miniatureImage) || '',
       cardBackImage: resolveValue(data, heroSchema.cardBackImage) || '',
       color: resolveValue(data, heroSchema.color) || '#000000',
-      hasSidekicks: resolveValue(data, heroSchema.hasSidekicks) || false,
+      hasSidekicks,
       hasTokens: resolveValue(data, heroSchema.hasTokens) || false,
-      sidekicks: parseSidekicks(data, resolveValue(data, heroSchema.sidekicks) || []),
+      sidekicks: hasSidekicks
+        ? parseSidekicks(data, resolveValue(data, heroSchema.sidekicks) || [], hasSidekicks)
+        : [],
       set: {
         key: resolveValue(data, setObj?.key) || '',
         title: resolveValue(data, setObj?.title) || '',
@@ -169,14 +173,32 @@ export function parseDeckData(data: any[], heroSchema: any): ParsedCard[] {
   return cards;
 }
 
+function toPositiveInt(raw: unknown): number | null {
+  if (typeof raw === 'number') {
+    return Number.isInteger(raw) && raw > 0 ? raw : null;
+  }
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (/^\d+$/.test(trimmed)) {
+      const parsed = Number(trimmed);
+      return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+    }
+  }
+  return null;
+}
+
 /**
  * Парсинг sidekicks (помощников) из данных
  * Sidekicks хранятся как массив индексов, каждый указывает на объект с данными
  */
-export function parseSidekicks(data: any[], sidekickIndexes: any[]): any[] {
-  const sidekicks = [];
+export function parseSidekicks(
+  data: any[],
+  sidekickIndexes: any[],
+  hasSidekicks: boolean = true,
+): any[] {
+  const sidekicks: any[] = [];
 
-  if (!Array.isArray(sidekickIndexes)) {
+  if (!hasSidekicks || !Array.isArray(sidekickIndexes)) {
     return sidekicks;
   }
 
@@ -188,32 +210,33 @@ export function parseSidekicks(data: any[], sidekickIndexes: any[]): any[] {
 
     // В JSON sidekick может быть либо прямым объектом с данными,
     // либо объектом с индексами (как у героя)
-    let parsed: any = null;
+    const isDirect = typeof sidekickData.name === 'string';
+    const rawName = isDirect ? sidekickData.name : resolveValue(data, sidekickData.name);
+    const name = typeof rawName === 'string' ? rawName.trim() : '';
 
-    // Проверяем, если это уже готовые данные (примитивы)
-    if (typeof sidekickData.name === 'string') {
-      parsed = {
-        name: sidekickData.name || 'Unknown',
-        health: sidekickData.startHealth || sidekickData.health || 1,
-        movement: sidekickData.move || sidekickData.movement || 1,
-        attackType: sidekickData.attack || 'melee',
-        avatarUrl: sidekickData.avatar || null,
-      };
-    } else {
-      // Иначе это объект с индексами, нужно разрешить
-      const schema = sidekickData;
-      parsed = {
-        name: resolveValue(data, schema.name) || 'Unknown',
-        health: resolveValue(data, schema.startHealth) || resolveValue(data, schema.health) || 1,
-        movement: resolveValue(data, schema.move) || resolveValue(data, schema.movement) || 1,
-        attackType: resolveValue(data, schema.attack) || 'melee',
-        avatarUrl: resolveValue(data, schema.avatar) || null,
-      };
-    }
+    // Не эмитим пустые или мусорные заглушки "Unknown"
+    if (!name || name.toLowerCase() === 'unknown') continue;
 
-    if (parsed) {
-      sidekicks.push(parsed);
-    }
+    const rawStartHealth = isDirect
+      ? sidekickData.startHealth
+      : resolveValue(data, sidekickData.startHealth);
+    const rawHealth = isDirect ? sidekickData.health : resolveValue(data, sidekickData.health);
+    const rawMove = isDirect ? sidekickData.move : resolveValue(data, sidekickData.move);
+    const rawMovement = isDirect
+      ? sidekickData.movement
+      : resolveValue(data, sidekickData.movement);
+    const rawAttack = isDirect ? sidekickData.attack : resolveValue(data, sidekickData.attack);
+    const rawAvatar = isDirect ? sidekickData.avatar : resolveValue(data, sidekickData.avatar);
+
+    const parsed = {
+      name,
+      health: toPositiveInt(rawStartHealth) ?? toPositiveInt(rawHealth) ?? 1,
+      movement: toPositiveInt(rawMove) ?? toPositiveInt(rawMovement) ?? 1,
+      attackType: typeof rawAttack === 'string' && rawAttack.trim() ? rawAttack.trim() : 'melee',
+      avatarUrl: typeof rawAvatar === 'string' && rawAvatar.trim() ? rawAvatar : null,
+    };
+
+    sidekicks.push(parsed);
   }
 
   return sidekicks;

@@ -317,8 +317,8 @@ export class TurnLifecycleHandler implements TurnLifecyclePort {
     return { ...state, metadata: { ...metadata, actionsRemaining: remaining } };
   }
 
-  private pruneOpenedChoice(before: GameState, after: GameState): GameState {
-    if ((before.metadata.pendingEffects?.length ?? 0) > 0) return after;
+  private pruneOpenedChoice(after: GameState): GameState {
+    if (applyTerminalState(after).phase === GamePhase.GAME_OVER) return after;
     return pruneHeadPendingsWithoutTargets(after, this.deps.adjacencyService);
   }
 
@@ -326,7 +326,7 @@ export class TurnLifecycleHandler implements TurnLifecyclePort {
     const heroFighter = state.fighters.find((f) => f.ownerId === playerId);
     if (!heroFighter) return state;
     const slug = heroFighter.heroSlug ?? heroFighter.heroId;
-    return this.pruneOpenedChoice(state,
+    return this.pruneOpenedChoice(
       await this.deps.abilityRegistry.triggerOnTurnStartExtended(slug, state, playerId));
   }
 
@@ -341,7 +341,7 @@ export class TurnLifecycleHandler implements TurnLifecyclePort {
       });
       return { ...state, metadata: { ...state.metadata, pendingEffects: [...(state.metadata.pendingEffects ?? []), draw] } };
     }
-    return this.pruneOpenedChoice(state,
+    return this.pruneOpenedChoice(
       await this.deps.abilityRegistry.triggerOnTurnEndExtended(slug, state, playerId));
   }
 
@@ -354,7 +354,7 @@ export class TurnLifecycleHandler implements TurnLifecyclePort {
     if (hasGlamour(heroFighter, 'rhyme')) {
       return { ...state, metadata: { ...state.metadata, actionsRemaining: getActionsRemaining(state) + 1 } };
     }
-    return this.pruneOpenedChoice(state,
+    return this.pruneOpenedChoice(
       await this.deps.abilityRegistry.triggerOnAfterScheme(slug, state, playerId));
   }
 
@@ -362,7 +362,7 @@ export class TurnLifecycleHandler implements TurnLifecyclePort {
     const attackerFighter = state.fighters.find((f) => f.id === ctx.attackerFighterId);
     if (!attackerFighter) return state;
     const slug = attackerFighter.heroSlug ?? attackerFighter.heroId;
-    return this.pruneOpenedChoice(state, await this.deps.abilityRegistry.triggerOnAfterCombat(slug, state, {
+    return this.pruneOpenedChoice(await this.deps.abilityRegistry.triggerOnAfterCombat(slug, state, {
       ...ctx, trigger: 'after-attack',
     }));
   }
@@ -371,7 +371,7 @@ export class TurnLifecycleHandler implements TurnLifecyclePort {
     const defenderFighter = state.fighters.find((f) => f.id === ctx.defenderFighterId);
     if (!defenderFighter) return state;
     const slug = defenderFighter.heroSlug ?? defenderFighter.heroId;
-    return this.pruneOpenedChoice(state, await this.deps.abilityRegistry.triggerOnAfterCombat(slug, state, {
+    return this.pruneOpenedChoice(await this.deps.abilityRegistry.triggerOnAfterCombat(slug, state, {
       ...ctx, trigger: 'after-defense',
     }));
   }

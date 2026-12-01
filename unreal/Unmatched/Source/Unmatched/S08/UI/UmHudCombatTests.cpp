@@ -865,4 +865,81 @@ bool FUmCombatStageYieldTest::RunTest(const FString& Parameters) {
   return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmCombatDeckSlugStagedTest, "Unmatched.S08.Hud.Combat.DeckSlugStaged",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FUmCombatDeckSlugStagedTest::RunTest(const FString& Parameters) {
+  FRu Ru;
+  FWorld W(TEXT("UmCombatDeckSlugStaged"));
+  if (!TestNotNull(TEXT("world"), W.World)) return false;
+  const FUmHudLayout L = Layout1080();
+  FStageA PrevStage;  // previous combat: Merlin (king-arthur) attacked Medusa (medusa), Start = 200000
+  // TBUG-006: IsActive() == true && ShowsCards(NowMs) == false must not inherit previous combat's DeckSlug.
+  const int64 BeforeCardsMs = PrevStage.Start - 1;
+  TestTrue(TEXT("previous stage is active"), PrevStage.Stage.IsActive());
+  TestFalse(TEXT("previous stage does not show cards before StartMs"), PrevStage.Stage.ShowsCards(BeforeCardsMs));
+  TestFalse(TEXT("UmCombatStaged is false when ShowsCards is false"), UmCombatStaged(&PrevStage.Stage, BeforeCardsMs));
+
+  FUmCombatInput In;
+  In.Layout = &L;
+  In.bLive = true;
+  In.ViewerId = TEXT("p-medusa");
+  In.NowMs = BeforeCardsMs;
+  In.NowSec = 199.0;
+  In.bOpen = true;
+  In.bResolvePhase = true;
+  In.AppliedSeq = 14;
+  In.Stage = &PrevStage.Stage;
+  In.Combat.bPresent = true;
+  In.Combat.AttackerId = TEXT("f-0-hero");
+  In.Combat.TargetFighterId = TEXT("f-1-sk0");
+  In.Combat.DefenderId = TEXT("p-arthur");
+  In.Combat.bHasAttackerCard = true;
+  In.Combat.bHasDefenderCard = true;
+  In.Combat.bRevealed = true;
+  In.Combat.AttackerCardId = TEXT("me::gaze");
+  In.Combat.DefenderCardId = TEXT("ka::excalibur");
+  In.AttackCard = Card(TEXT("Gaze of Stone"), TEXT("ATTACK"), 2, 0, TEXT("Deal 8 damage."), TEXT("me::gaze"));
+  In.DefenseCard = Card(TEXT("Excalibur"), TEXT("ATTACK"), 6, 0, TEXT(""), TEXT("ka::excalibur"));
+
+  const bool bUseStage = !In.bOpen && UmCombatStaged(In.Stage, In.NowMs);
+  TestFalse(TEXT("new open combat never inherits stale stage fighters"), bUseStage);
+  In.Attacker = bUseStage ? Fighter(TEXT("f-1-sk0"), TEXT("Merlin"), TEXT("p-arthur"), 1, TEXT("king-arthur"))
+                          : Fighter(TEXT("f-0-hero"), TEXT("Medusa"), TEXT("p-medusa"), 0, TEXT("medusa"));
+  In.Target = bUseStage ? Fighter(TEXT("f-0-hero"), TEXT("Medusa"), TEXT("p-medusa"), 0, TEXT("medusa"))
+                        : Fighter(TEXT("f-1-sk0"), TEXT("Merlin"), TEXT("p-arthur"), 1, TEXT("king-arthur"));
+
+  FUmCombatEdgeModel Own, Opp;
+  FUmCombatCenterModel Ctr;
+  FUmCombatBlocks::Gather(In, TEXT("c14"), Own, Opp, Ctr);
+  TestEqual(TEXT("AttackM (Own) resolves medusa DeckSlug"), Own.HeroSlug, FString(TEXT("medusa")));
+  TestEqual(TEXT("DefenseM (Opp) resolves king-arthur DeckSlug"), Opp.HeroSlug, FString(TEXT("king-arthur")));
+  TestEqual(TEXT("AttackM card is Gaze of Stone"), Own.Card.Name, FString(TEXT("Gaze of Stone")));
+  TestEqual(TEXT("DefenseM card is Excalibur"), Opp.Card.Name, FString(TEXT("Excalibur")));
+
+  UUmHudCombatEdge* EA = MakeEdge(W.World, EUmEdgeSide::Own, L);
+  UUmHudCombatEdge* ED = MakeEdge(W.World, EUmEdgeSide::Opp, L);
+  if (!TestTrue(TEXT("combat edges created"), EA && ED)) return false;
+  EA->ApplyModel(Own);
+  ED->ApplyModel(Opp);
+  EA->SetClockOverrideMs(FPlatformTime::Seconds() * 1000.0 + 10000.0);
+  ED->SetClockOverrideMs(FPlatformTime::Seconds() * 1000.0 + 10000.0);
+  EA->Step();
+  ED->Step();
+  if (EA->Card) EA->Card->Step();
+  if (ED->Card) ED->Card->Step();
+  TestEqual(TEXT("attack card face key = medusa:gaze-of-stone"), EA->Card ? EA->Card->GetFaceKey() : FString(),
+            FString(TEXT("medusa:gaze-of-stone")));
+  TestEqual(TEXT("defense card face key = king-arthur:excalibur"), ED->Card ? ED->Card->GetFaceKey() : FString(),
+            FString(TEXT("king-arthur:excalibur")));
+  TestTrue(TEXT("attack card resolved without fallback"), EA->Card && EA->Card->GetFace() != EUmCardFace::Fallback);
+  TestTrue(TEXT("defense card resolved without fallback"), ED->Card && ED->Card->GetFace() != EUmCardFace::Fallback);
+
+  // Stage showing cards while new combat yields it: RefreshUmCombat still keeps new combat fighters.
+  const int64 ShowingMs = PrevStage.Start + 10;
+  PrevStage.At(ShowingMs);
+  TestTrue(TEXT("UmCombatStaged is true when stage shows cards"), UmCombatStaged(&PrevStage.Stage, ShowingMs));
+  TestFalse(TEXT("open combat yields active stage for fighter DeckSlug"), !In.bOpen && UmCombatStaged(&PrevStage.Stage, ShowingMs));
+  return true;
+}
+
 #endif  // WITH_AUTOMATION_TESTS

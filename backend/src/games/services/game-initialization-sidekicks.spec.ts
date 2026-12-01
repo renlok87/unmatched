@@ -32,4 +32,15 @@ describe('GameInitializationService.parseSidekicks', () => {
     const raw = [{ name: 'Unknown', health: 1 }];
     expect(parse(raw)).toHaveLength(1);
   });
+
+  it('нормализует числовые и строковые health/movement помощников (TBUG-014)', () => {
+    const raw = [{ name: 'Triss', health: '6', movement: '2', attackType: 'range' }];
+    expect(parse(raw, { hasSidekick: true })).toEqual([
+      { name: 'Triss', health: 6, movement: 2, attackType: 'ranged' },
+    ]);
+  });
+
+  it('соло-герой с очищенным sidekicks=[] и sidekickCount=0 даёт пустой массив (Ms. Marvel, Krang)', () => {
+    expect(parse([], { hasSidekick: false, sidekickCount: 0 })).toEqual([]);
+  });
 });

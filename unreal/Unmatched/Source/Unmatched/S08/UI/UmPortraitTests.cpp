@@ -10,6 +10,8 @@
 #if WITH_AUTOMATION_TESTS
 
 #include "UmCardMedia.h"
+#include "UmHudPanels.h"
+#include "UmHudPlayerPanel.h"
 #include "UmHudTheme.h"
 #include "UmPortrait.h"
 #include "../S08TurnPortraitWidget.h"
@@ -189,6 +191,83 @@ bool FUmPortraitCapTest::RunTest(const FString&) {
            FMath::IsNearlyEqual(Q->GetCircleSu(), 35.328f, 1e-3f));
   TestTrue(TEXT("4K trace scale 1.600 capped=1"),
            Q->PortraitShotLine().Contains(TEXT("scale=1.600")) && Q->PortraitShotLine().Contains(TEXT("capped=1")));
+  return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmPortraitRuntimeAliasesAndPanelTest, "Unmatched.S08.Hud.Portrait.RuntimeAliases",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FUmPortraitRuntimeAliasesAndPanelTest::RunTest(const FString&) {
+  using namespace UmPortraitTest;
+  UmCardMedia::ResetForTest();
+  // TBUG-008: runtime names dr-jekyll, mr-hyde, wayward-sister-1..3 resolve without fallback.
+  TestNotNull(TEXT("UmPortrait::Find dr-jekyll"), UmPortrait::Find(FName(TEXT("dr-jekyll"))));
+  TestNotNull(TEXT("UmPortrait::Find mr-hyde"), UmPortrait::Find(FName(TEXT("mr-hyde"))));
+  TestNotNull(TEXT("UmPortrait::Find wayward-sister-1"), UmPortrait::Find(FName(TEXT("wayward-sister-1"))));
+
+  FWorld W(TEXT("UmPortraitRuntimeAliases"));
+  if (!TestNotNull(TEXT("test world"), W.World)) return false;
+
+  // Player panel gather + ApplyModel carries HeroPortraitKey from HeroSlug and sets portrait before HeroName.
+  UUmHudPlayerPanel* Panel = CreateWidget<UUmHudPlayerPanel>(W.World, UUmHudPlayerPanel::StaticClass());
+  if (!TestNotNull(TEXT("player panel"), Panel) || !TestNotNull(TEXT("panel portrait"), Panel->Portrait.Get())) return false;
+  Panel->Setup(EUmPanelSide::Own, FS08TurnHudLook(), FLinearColor::Red);
+  Panel->Portrait->SetPortraitLegacyForTest(0);
+
+  UmHudPanel::FSideMemory Mem;
+  FS08BoardFighter Jekyll;
+  Jekyll.Id = TEXT("f-0-hero");
+  Jekyll.OwnerId = TEXT("p1");
+  Jekyll.Name = TEXT("Dr. Jekyll");
+  Jekyll.Label = TEXT("Dr. Jekyll");
+  Jekyll.HeroSlug = TEXT("jekyll-hyde");
+  Jekyll.bIsHero = true;
+  Jekyll.Health = 16;
+  Jekyll.MaxHealth = 16;
+  const FUmPlayerPanelModel JekyllModel = UmHudPanel::Gather(
+      EUmPanelSide::Own, TEXT("p1"), TEXT("Dr. Jekyll"), {Jekyll}, true, false, false,
+      [](const FString&) { return false; }, Mem);
+  TestEqual(TEXT("Dr. Jekyll HeroPortraitKey"), JekyllModel.HeroPortraitKey, FName(TEXT("jekyll-hyde")));
+  Panel->ApplyModel(JekyllModel);
+  TestEqual(TEXT("panel portrait key is jekyll-hyde"), Panel->Portrait->GetPortraitKey(), FName(TEXT("jekyll-hyde")));
+  TestTrue(TEXT("Dr. Jekyll avatar shown"), Panel->Portrait->IsAvatarShown());
+
+  // Transformed to Mr. Hyde: keeps jekyll-hyde portrait key without fallback.
+  Jekyll.Name = TEXT("Mr. Hyde");
+  Jekyll.Label = TEXT("Mr. Hyde");
+  Jekyll.Health = 12;
+  const FUmPlayerPanelModel HydeModel = UmHudPanel::Gather(
+      EUmPanelSide::Own, TEXT("p1"), TEXT("Mr. Hyde"), {Jekyll}, true, false, false,
+      [](const FString&) { return false; }, Mem);
+  TestEqual(TEXT("Mr. Hyde HeroPortraitKey"), HydeModel.HeroPortraitKey, FName(TEXT("jekyll-hyde")));
+  Panel->ApplyModel(HydeModel);
+  TestEqual(TEXT("Mr. Hyde portrait key is jekyll-hyde"), Panel->Portrait->GetPortraitKey(), FName(TEXT("jekyll-hyde")));
+  TestTrue(TEXT("Mr. Hyde avatar shown"), Panel->Portrait->IsAvatarShown());
+
+  // Wayward Sisters panel model carries the-wayward-sisters portrait key.
+  UmHudPanel::FSideMemory SistersMem;
+  FS08BoardFighter Sister;
+  Sister.Id = TEXT("f-1-hero0");
+  Sister.OwnerId = TEXT("p2");
+  Sister.Name = TEXT("Wayward Sister 1");
+  Sister.Label = TEXT("Wayward Sister 1");
+  Sister.HeroSlug = TEXT("the-wayward-sisters");
+  Sister.bIsHero = true;
+  Sister.Health = 6;
+  Sister.MaxHealth = 6;
+  const FUmPlayerPanelModel SistersModel = UmHudPanel::Gather(
+      EUmPanelSide::Opp, TEXT("p2"), TEXT("Wayward Sister 1"), {Sister}, false, false, false,
+      [](const FString&) { return false; }, SistersMem);
+  TestEqual(TEXT("Wayward Sisters HeroPortraitKey"), SistersModel.HeroPortraitKey, FName(TEXT("the-wayward-sisters")));
+  Panel->ApplyModel(SistersModel);
+  TestEqual(TEXT("Wayward Sisters portrait key"), Panel->Portrait->GetPortraitKey(), FName(TEXT("the-wayward-sisters")));
+  TestTrue(TEXT("Wayward Sisters avatar shown"), Panel->Portrait->IsAvatarShown());
+
+  // Even without explicit SetPortrait, runtime names resolve cleanly through alias normalization.
+  US08TurnPortraitWidget* AliasOnly = CreateWidget<US08TurnPortraitWidget>(W.World, US08TurnPortraitWidget::StaticClass());
+  if (!TestNotNull(TEXT("alias portrait"), AliasOnly)) return false;
+  AliasOnly->SetPortraitLegacyForTest(0);
+  AliasOnly->SetHeroName(TEXT("Mr. Hyde"));
+  TestTrue(TEXT("Mr. Hyde resolves avatar via alias"), AliasOnly->IsAvatarShown());
   return true;
 }
 

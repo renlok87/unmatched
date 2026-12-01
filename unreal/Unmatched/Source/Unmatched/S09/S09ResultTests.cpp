@@ -917,9 +917,40 @@ bool FS09ResultScreenSummaryTest::RunTest(const FString&) {
       const FS09ResultSummary S = FS09ResultSummary::Build(Hud, SistersWin, Started, Ended);
       TestEqual(TEXT("the headline names the entire team"), S.Headline, FString(TEXT("THE WAYWARD SISTERS WIN")));
       TestEqual(TEXT("the result card uses the team portrait name"), S.Left.HeroName, FString(TEXT("The Wayward Sisters")));
+      TestEqual(TEXT("the result card carries the-wayward-sisters heroSlug"), S.Left.HeroSlug, FString(TEXT("the-wayward-sisters")));
       TestTrue(TEXT("the winner has 6 of 18 HP across its three fighters"), S.Left.bWinner && S.Left.bAlive &&
                S.Left.bHpKnown && S.Left.Hp == 6 && S.Left.MaxHp == 18);
     }
+  }
+  // ---- TBUG-008: transforming hero (Mr. Hyde with heroSlug=jekyll-hyde) preserves HeroSlug on result screen ----
+  {
+    FS08Snapshot HydeEnd = WithTerminalState(Base, Second);
+    TArray<TSharedPtr<FJsonValue>> Cast;
+    const TSharedRef<FJsonObject> Hyde = MakeShared<FJsonObject>();
+    Hyde->SetStringField(TEXT("ownerId"), First);
+    Hyde->SetStringField(TEXT("id"), TEXT("f-0-hero"));
+    Hyde->SetStringField(TEXT("heroSlug"), TEXT("jekyll-hyde"));
+    Hyde->SetStringField(TEXT("name"), TEXT("Mr. Hyde"));
+    Hyde->SetStringField(TEXT("type"), TEXT("HERO"));
+    Hyde->SetNumberField(TEXT("health"), 0);
+    Hyde->SetNumberField(TEXT("maxHealth"), 16);
+    Cast.Add(MakeShared<FJsonValueObject>(Hyde));
+    const TSharedRef<FJsonObject> Alice = MakeShared<FJsonObject>();
+    Alice->SetStringField(TEXT("ownerId"), Second);
+    Alice->SetStringField(TEXT("id"), TEXT("f-1-hero"));
+    Alice->SetStringField(TEXT("heroSlug"), TEXT("alice"));
+    Alice->SetStringField(TEXT("name"), TEXT("Alice"));
+    Alice->SetStringField(TEXT("type"), TEXT("HERO"));
+    Alice->SetNumberField(TEXT("health"), 5);
+    Alice->SetNumberField(TEXT("maxHealth"), 13);
+    Cast.Add(MakeShared<FJsonValueObject>(Alice));
+    HydeEnd.Fighters = MakeShared<FJsonValueArray>(Cast);
+    FS09HudModel Hud;
+    Hud.Build(HydeEnd, First, TSet<FString>(), HydeEnd.SequenceNumber, HydeEnd.SequenceNumber);
+    const FS09ResultSummary S = FS09ResultSummary::Build(Hud, HydeEnd, Started, Ended);
+    TestEqual(TEXT("winner Alice keeps heroSlug"), S.Left.HeroSlug, FString(TEXT("alice")));
+    TestEqual(TEXT("loser Mr. Hyde keeps jekyll-hyde heroSlug"), S.Right.HeroSlug, FString(TEXT("jekyll-hyde")));
+    TestEqual(TEXT("loser runtime name stays Mr. Hyde"), S.Right.HeroName, FString(TEXT("Mr. Hyde")));
   }
   // ---- a winner while the loser hero still has HP: the server's verdict, not an invented "HP reached 0" ----
   {

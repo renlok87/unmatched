@@ -45,6 +45,8 @@ struct FS08HeroEntry {
   FString Name;
   int32 Health = 0;
   int32 SidekickCount = 0;
+  FString PlayableTier;  // TBUG-010: optional catalogHeroes playableTier ("UE5_READY", "BACKEND_ONLY", "UNPLAYABLE_STUB")
+  int32 CardCount = -1;  // TBUG-010: optional catalogHeroes cardCount (-1 when omitted by older servers)
 };
 
 /** GD-031: presentation-layer cue derived from ONE authoritative state
@@ -277,7 +279,13 @@ public:
   void JoinRoomById(const FString& GameId);
   // ---- VS-7 SC-14...SC-20: ROOM hero details / decks, the match loading (S08FlowControllerRoom.cpp) ----
   struct FHeroSidekick { FString Name, AttackType; int32 Health = 0, Movement = 0, Count = 0; };
-  struct FHeroDetails { FString Id, Name, AttackType, Ability; int32 Health = 0, Movement = 0; TArray<FHeroSidekick> Sidekicks; };
+  struct FHeroDetails {
+    FString Id, Name, AttackType, Ability;
+    int32 Health = 0, Movement = 0;
+    FString PlayableTier;
+    int32 CardCount = -1;
+    TArray<FHeroSidekick> Sidekicks;
+  };
   struct FHeroDeckCard { FString CardId, Name, NameRu, CardType, BannerName; int32 Attack = -1, Defense = -1, Boost = -1, Count = 0; };
   /** adminHero(id) (the admin :5480 data: HP, move, attack type, sidekicks, ability) / cardList(heroId) (the deck). */
   void FetchHeroDetails(const FString& HeroId);
@@ -341,6 +349,11 @@ public:
   bool CanIssueEndTurn(FString& OutReason) const;
   /** True while a beginManeuver/maneuver pair is between its two HTTP legs. */
   bool IsManeuverInFlight() const { return bManeuverInFlight; }
+  /** TBUG-009: last answered command rejection telemetry (monotonic serial, tag, rate-limit / conflict flags). */
+  uint64 GetLastCommandRejectSerial() const { return LastCommandRejectSerial; }
+  const FString& GetLastCommandRejectTag() const { return LastCommandRejectTag; }
+  bool WasLastCommandRejectRateLimited() const { return bLastCommandRejectRateLimited; }
+  bool WasLastCommandRejectConflict() const { return bLastCommandRejectConflict; }
 #if WITH_AUTOMATION_TESTS
   /** Test seam: true once a barrier body reconciled the live stream (see
    *  IsStreamReady). */
@@ -941,6 +954,12 @@ private:
   TMap<FString, TArray<FHeroDeckCard>> HeroDecks;
   TMap<FString, EBootQuery> HeroDeckStates;
   EBootQuery GameSequenceState = EBootQuery::Idle;
+  // TBUG-009: last answered gameplay command rejection telemetry.
+  uint64 LastCommandRejectSerial = 0;
+  FString LastCommandRejectTag;
+  bool bLastCommandRejectRateLimited = false;
+  bool bLastCommandRejectConflict = false;
+  void RecordCommandRejection(const FString& Tag, const TArray<FS08GraphQLError>& Errors);
 #if WITH_AUTOMATION_TESTS
   int32 TestHttpSendCount = 0; // real SendHttp calls (harness + network)
   TSharedPtr<FJsonObject> TestLastHttpVariables; // variables of the last SendHttp

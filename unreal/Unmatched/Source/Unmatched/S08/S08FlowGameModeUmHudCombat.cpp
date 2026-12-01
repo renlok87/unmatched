@@ -96,8 +96,8 @@ void AS08FlowGameMode::RefreshUmCombat() {
   In.bOpen = Combat.bPresent && (Hud.Phase == TEXT("COMBAT") || In.bResolvePhase);
   In.AppliedSeq = Hud.SequenceNumber;
   In.Combat = Combat;
-  // the fighters of the combat shown: the staging's while it runs, else combatInfo's
-  const bool bStaged = MatchPresentation->CombatStage.IsActive();
+  // the fighters of the combat shown: the staging's only while it owns the HUD (not yielded by a new open combat), else combatInfo's
+  const bool bStaged = !In.bOpen && UmCombatStaged(In.Stage, In.NowMs);
   const FString AttackerId = bStaged ? MatchPresentation->CombatStage.GetInput().AttackerId : Combat.AttackerId;
   const FString TargetId = bStaged ? MatchPresentation->CombatStage.GetInput().TargetId : Combat.TargetFighterId;
   auto Fighter = [this](const FString& Id, const FString& Fallback) {

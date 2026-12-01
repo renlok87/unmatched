@@ -91,6 +91,8 @@ struct FS09AutoSendBudget {
   /** Count one ACTUAL dispatch - callers invoke this only on a confirmed
    *  send (or a definitive server rejection of one), never on a gate block. */
   void CountSend() { ++Sends; }
+  /** Refund one send when an answered rate-limit (429) rejects a pending choice (TBUG-009). */
+  void RefundSend() { if (Sends > 0) --Sends; }
   int32 Sends = 0;
   const int32 Max;
 private:
@@ -125,6 +127,45 @@ struct FS09AutoDraftTransitions {
     CardId.Reset();
     Budget.CountSend();
     return Elapsed + 1.0f;
+  }
+  // TBUG-009: bounded auto-resolve cadence, rate-limit/conflict backoff, and REVEALED_CARD_CHOICE pick reset.
+  static constexpr float ResolveRetryIntervalSec = 1.5f;
+  static constexpr float RateLimitBackoffSec = 3.0f;
+  static constexpr float JoinerResolveStaggerSec = 0.5f;
+
+  static bool TryAutoResolveCombat(const FString& CombatBudgetKey, float Elapsed, bool bIsJoiner,
+                                   FS09AutoSendBudget& ResolveBudget, FString& StaggerKey,
+                                   float& StaggerUntilSec, float& BackoffUntilSec) {
+    ResolveBudget.Observe(CombatBudgetKey);
+    if (ResolveBudget.Exhausted()) return false;
+    if (bIsJoiner && StaggerKey != CombatBudgetKey) {
+      StaggerKey = CombatBudgetKey;
+      StaggerUntilSec = Elapsed + JoinerResolveStaggerSec;
+      return false;
+    }
+    if (Elapsed < StaggerUntilSec) return false;
+    if (Elapsed < BackoffUntilSec) return false;
+    return true;
+  }
+
+  static void NoteAutoResolveDispatched(float Elapsed, FS09AutoSendBudget& ResolveBudget,
+                                        float& BackoffUntilSec) {
+    ResolveBudget.CountSend();
+    BackoffUntilSec = FMath::Max(BackoffUntilSec, Elapsed + ResolveRetryIntervalSec);
+  }
+
+  static bool ApplyAutoRejectBackoff(const FString& Tag, bool bRateLimited, bool bConflict, float Elapsed,
+                                     FS09AutoSendBudget& PendingBudget, float& BackoffUntilSec) {
+    if (!bRateLimited && !bConflict) return false;
+    BackoffUntilSec = FMath::Max(BackoffUntilSec, Elapsed + RateLimitBackoffSec);
+    if (bRateLimited && Tag == TEXT("PEND resolve")) {
+      PendingBudget.RefundSend();
+    }
+    return true;
+  }
+
+  static void ResetStalePendingCardPicks(TArray<FString>& PendingCardIds) {
+    PendingCardIds.Reset();
   }
 };
 
@@ -747,6 +788,15 @@ private:
   // closes the AttackDraft and counts here; a fresh turn re-opens the window.
   FS09AutoSendBudget S09AttackAutoBudget{3};
   FString S09AttackRejectTraceKey; // turn already traced as retry-exhausted
+#if !UE_BUILD_SHIPPING
+  // TBUG-009: bounded resolveCombat retries per (CombatSeq, CombatKey) + backoff + joiner stagger.
+  FS09AutoSendBudget S09ResolveAutoBudget{3};
+  FString S09ResolveExhaustedTraceKey;
+  FString S09ResolveStaggerKey;
+  float S09ResolveStaggerUntilSec = -1.0f;
+  float S09AutoBackoffUntilSec = -1.0f;
+  uint64 S09LastRejectSerial = 0;
+#endif
   FString S09RevealTraceKey;      // combat target+seq already traced revealed
   FString S09PendingRevealTraceKey;  // same, for the owner PENDING panel's revealed line
   // DE-020: the deferred-choice service (skipped-effect notes, modal / compact / toast, collapse, memory).

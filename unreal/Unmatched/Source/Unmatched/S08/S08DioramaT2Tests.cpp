@@ -310,6 +310,13 @@ bool FS08DioramaT2bPickTest::RunTest(const FString&) {
   TestEqual("per-map MI from the map name", T2bMapMaterialPath(TEXT("Sarpedon")), Sarpedon);
   TestEqual("per-map MI Marmoreal", T2bMapMaterialPath(TEXT("MARMOREAL")),
             FString(TEXT("/Game/PipelineCandidates/TableBase/T2b/MI_TableBase_T2b_Marmoreal")));
+  // TBUG-015: all 5 authored maps resolve to canonical per-map MI_TableBase_T2b_<Map> paths.
+  TestEqual("per-map MI Baskervillemanor", T2bMapMaterialPath(TEXT("baskervillemanor")),
+            FString(TEXT("/Game/PipelineCandidates/TableBase/T2b/MI_TableBase_T2b_Baskervillemanor")));
+  TestEqual("per-map MI Sherwoodforest", T2bMapMaterialPath(TEXT("sherwoodforest")),
+            FString(TEXT("/Game/PipelineCandidates/TableBase/T2b/MI_TableBase_T2b_Sherwoodforest")));
+  TestEqual("per-map MI Soho", T2bMapMaterialPath(TEXT("SOHO")),
+            FString(TEXT("/Game/PipelineCandidates/TableBase/T2b/MI_TableBase_T2b_Soho")));
   TestTrue("no per-map MI for an empty / unsafe name",
            T2bMapMaterialPath(FString()).IsEmpty() && T2bMapMaterialPath(TEXT("../x")).IsEmpty() &&
                T2bMapMaterialPath(TEXT("a b")).IsEmpty());
@@ -337,6 +344,15 @@ bool FS08DioramaT2bPickTest::RunTest(const FString&) {
     const bool bMapMi = FPackageName::DoesPackageExist(Sarpedon);
     TestEqual("T2b material: the map's MI when imported, else the shared one", A.MaterialPath,
               bMapMi ? Sarpedon : FString(T2bMaterialPath));
+    for (const TCHAR* BoardKey : {TEXT("marmoreal"), TEXT("sarpedon"), TEXT("baskervillemanor"),
+                                  TEXT("sherwoodforest"), TEXT("soho")}) {
+      const FString ExpectedMi = T2bMapMaterialPath(BoardKey);
+      FString Resolved;
+      UMaterialInterface* Loaded = LoadTrayT2Material(ETrayT2Kind::T2b, BoardKey, &Resolved);
+      TestNotNull(FString::Printf(TEXT("T2b material loads for %s"), BoardKey), Loaded);
+      TestEqual(FString::Printf(TEXT("T2b material path for %s"), BoardKey), Resolved,
+                FPackageName::DoesPackageExist(ExpectedMi) ? ExpectedMi : FString(T2bMaterialPath));
+    }
     FString Shared;
     LoadTrayT2Material(ETrayT2Kind::T2b, TEXT("NoSuchMapTest"), &Shared);
     TestEqual("an unknown map gets the shared T2b MI", Shared, FString(T2bMaterialPath));
@@ -424,6 +440,18 @@ bool FS08DioramaT2bAssetsTest::RunTest(const FString&) {
   TestTrue("Sarpedon: darker (damp) rock, less rough",
            MiVector(Sarp, TEXT("RockTint"), RockS) && RockS.R < 1.0f && RockS.G < 1.0f && RockS.B < 1.0f &&
                MiScalar(Sarp, TEXT("RockRoughScale"), RoughS) && RoughS < 1.0f);
+  // TBUG-015: all 3 authored boards (Baskerville Manor, Sherwood Forest, Soho) ship per-map T2b MIs under M_TableBase_T2b.
+  for (const TCHAR* AuthoredMap : {TEXT("baskervillemanor"), TEXT("sherwoodforest"), TEXT("soho")}) {
+    const FString Path = T2bMapMaterialPath(AuthoredMap);
+    TestTrue(FString::Printf(TEXT("%s per-map MI package exists"), *Path), FPackageName::DoesPackageExist(Path));
+    UMaterialInstance* MapMi = LoadObject<UMaterialInstance>(nullptr, *Path);
+    if (TestNotNull(FString::Printf(TEXT("%s loads"), *Path), MapMi)) {
+      const UMaterial* Base = MapMi->GetBaseMaterial();
+      TestTrue(FString::Printf(TEXT("%s inherits M_TableBase_T2b"), *Path),
+               MapMi->Parent != nullptr &&
+                   (MapMi->Parent->GetPathName() == Master || (Base && Base->GetPathName() == Master)));
+    }
+  }
   return true;
 }
 

@@ -479,7 +479,16 @@ export class PendingChoiceHandler {
         return { cardIds: revealed.map((c) => c.id) };
       }
       case 'REVEALED_CARD_CHOICE': {
-        const revealed = (pending.revealedCards ?? []).filter(card => !pending.selectableCardIds || pending.selectableCardIds.includes(card.id));
+        const handIds =
+          (pending.cardChoice === 'STACK_FROM_HAND' || pending.cardChoice === 'BOTTOM_AND_DRAW') &&
+          pending.cardOwnerId
+            ? new Set((state.handZones[pending.cardOwnerId]?.cards ?? []).map((card) => card.id))
+            : undefined;
+        const revealed = (pending.revealedCards ?? []).filter(
+          (card) =>
+            (!pending.selectableCardIds || pending.selectableCardIds.includes(card.id)) &&
+            (!handIds || handIds.has(card.id)),
+        );
         const count = pending.value ?? 1;
         if (revealed.length < count) return null;
         return { cardIds: revealed.slice(0, count).map((card) => card.id) };

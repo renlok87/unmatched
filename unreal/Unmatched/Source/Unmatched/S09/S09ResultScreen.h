@@ -29,6 +29,7 @@ struct FS09HudModel;
 struct UNMATCHED_API FS09ResultSide {
   FString PlayerId;
   FString HeroName;          // the HERO / HUGE fighter's name ('' when the projection has none)
+  FString HeroSlug;          // the HERO / HUGE fighter's heroSlug ('' when absent; TBUG-008 portrait key)
   FString HeroFighterId;
   int32 Hp = -1;             // final hero HP (valid only with bHpKnown)
   bool bHpKnown = false;

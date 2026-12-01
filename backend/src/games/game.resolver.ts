@@ -148,7 +148,7 @@ export class GameResolver {
    * Rate limited: 10 запросов в минуту
    */
   @Mutation(() => GameResponse, { name: 'createGame' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
   @Throttle({ default: { limit: 10, ttl: 60000 } })
   async createGame(
     @Args('input') input: CreateGameDto,
@@ -163,16 +163,12 @@ export class GameResolver {
    * Rate limited: 15 запросов в минуту
    */
   @Mutation(() => GameResponse, { name: 'joinGame' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
   @Throttle({ default: { limit: 15, ttl: 60000 } })
   async joinGame(
     @Args('input') input: JoinGameDto,
     @CurrentUser() user: any,
   ): Promise<GameResponse> {
-    // Валидируем heroId если указан
-    if (input.heroId) {
-      await this.gameService.validateHeroId(input.heroId);
-    }
     return await this.gameService.joinGame(input.gameId, user.id, input.heroId);
   }
 
@@ -183,7 +179,7 @@ export class GameResolver {
    * Rate limited: 10 запросов в минуту
    */
   @Mutation(() => Boolean, { name: 'leaveGame' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
   @Throttle({ default: { limit: 10, ttl: 60000 } })
   async leaveGame(@Args('gameId', { type: () => String }) gameId: string, @CurrentUser() user: any): Promise<boolean> {
     await this.gameService.leaveGame(gameId, user.id);
@@ -195,7 +191,7 @@ export class GameResolver {
    * Rate limited: 5 запросов в минуту
    */
   @Mutation(() => GameResponse, { name: 'startGame' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   async startGame(@Args('gameId', { type: () => String }) gameId: string, @CurrentUser() user: any): Promise<GameResponse> {
     return await this.gameService.startGame(gameId, user.id);
@@ -206,7 +202,7 @@ export class GameResolver {
    * Rate limited: 5 запросов в минуту
    */
   @Mutation(() => GameResponse, { name: 'abortGame' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   async abortGame(@Args('gameId', { type: () => String }) gameId: string, @CurrentUser() user: any): Promise<GameResponse> {
     return await this.gameService.abortGame(gameId, user.id);
@@ -217,7 +213,7 @@ export class GameResolver {
    * Rate limited: 20 запросов в минуту
    */
   @Mutation(() => GameResponse, { name: 'toggleReady' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
   @Throttle({ default: { limit: 20, ttl: 60000 } })
   async toggleReady(
     @Args('gameId', { type: () => String }) gameId: string,
@@ -231,7 +227,7 @@ export class GameResolver {
    * Rate limited: 10 запросов в минуту
    */
   @Mutation(() => GameResponse, { name: 'selectHero' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
   @Throttle({ default: { limit: 10, ttl: 60000 } })
   async selectHero(
     @Args('gameId', { type: () => String }) gameId: string,
@@ -246,7 +242,7 @@ export class GameResolver {
    * Rate limited: 10 запросов в минуту
    */
   @Mutation(() => GameResponse, { name: 'selectBoard' })
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
   @Throttle({ default: { limit: 10, ttl: 60000 } })
   async selectBoard(
     @Args('gameId', { type: () => String }) gameId: string,

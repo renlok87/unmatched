@@ -18,9 +18,9 @@
 #include "Serialization/JsonSerializer.h"
 
 namespace {
-// Contract 2.1 (AUD-P1-18): read-only CatalogResolver queries (no AdminResolver coupling).
+// Contract 2.1 (AUD-P1-18 / TBUG-010): read-only CatalogResolver queries (no AdminResolver coupling).
 const TCHAR* RoomHeroQuery =
-    TEXT("query RH($id: String!) { catalogHero(id: $id) { id name nameEn nameRu health movement ability properties sidekicks } }");
+    TEXT("query RH($id: String!) { catalogHero(id: $id) { id name nameEn nameRu health movement ability properties sidekicks playableTier cardCount } }");
 const TCHAR* RoomDeckQuery =
     TEXT("query RD($heroId: String!, $limit: Int) { catalogCards(heroId: $heroId, limit: $limit) { total items {")
     TEXT(" id name nameRu cardType attackValue defenseValue boostValue bannerName count } } }");
@@ -69,6 +69,8 @@ void FS08FlowController::ParseHeroDetails(const TSharedPtr<FJsonObject>& HeroObj
   HeroObj->TryGetStringField(TEXT("name"), Out.Name);
   Out.Health = UmRoomInt(HeroObj, TEXT("health"));
   Out.Movement = UmRoomInt(HeroObj, TEXT("movement"));
+  HeroObj->TryGetStringField(TEXT("playableTier"), Out.PlayableTier);
+  Out.CardCount = UmRoomOptInt(HeroObj, TEXT("cardCount"));
   bool bHasSidekick = true;
   if (const TSharedPtr<FJsonValue> Props = UmRoomParseJsonString(HeroObj, TEXT("properties"));
       Props.IsValid() && Props->Type == EJson::Object) {

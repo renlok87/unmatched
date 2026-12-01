@@ -755,8 +755,11 @@ void UUmHudPlayerPanel::ApplyModel(const FUmPlayerPanelModel& InModel) {
     NameText->SetText(FText::FromString(UmWorldLayer::DisplayNameOf(Model.HeroName)));
     NameText->SetFont(Theme.Font(FitNameToken()));
   }
-  // the monogram of the fallback circle is the hero's (CP-08); the name's slug picks the avatar until a key is set
-  if (Portrait && !Model.HeroName.IsEmpty()) Portrait->SetHeroName(Model.HeroName);
+  // the monogram of the fallback circle is the hero's (CP-08); set explicit heroSlug key BEFORE SetHeroName (TBUG-008)
+  if (Portrait) {
+    if (!Model.HeroPortraitKey.IsNone()) Portrait->SetPortrait(Model.HeroPortraitKey);
+    if (!Model.HeroName.IsEmpty()) Portrait->SetHeroName(Model.HeroName);
+  }
   if (bFirst || Old.State != Model.State) {
     // hud.csv HB-18 timing: the status word of the turn fades out over 120 ms (icon.leave.ms), then the new one stands;
     // the first model, reduced motion and an empty old word switch at once

@@ -42,6 +42,8 @@
 #include "Components/SizeBox.h"
 #include "Components/TextBlock.h"
 #include "Components/VerticalBox.h"
+#include "Dom/JsonObject.h"
+#include "Dom/JsonValue.h"
 #include "Engine/Engine.h"
 #include "Engine/Texture2D.h"
 #include "Engine/World.h"
@@ -805,6 +807,66 @@ bool FUmCardTitleFitTest::RunTest(const FString&) {
   TestTrue(TEXT("the title wraps (a WBP may not keep the flag)"), C->FallbackName->GetAutoWrapText());
   TestTrue(TEXT("<= 3 lines inside the card"), Lines <= 3);
   TestTrue(TEXT("clipped to the card"), C->FallbackName->GetClipping() == EWidgetClipping::ClipToBounds);
+  return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmCardLokiTrickResolutionTest,
+    "Unmatched.S08.Hud.Card.LokiTrick Trick cards in opponent hand and SourceHeroSlug resolve with 0 fallback",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FUmCardLokiTrickResolutionTest::RunTest(const FString&) {
+  using namespace UmCardTest;
+  UmCardMedia::ResetForTest();
+  FWorld W(TEXT("UmCardLokiTrick"));
+  if (!TestNotNull(TEXT("world"), W.World)) return false;
+  UUmCardWidget* C = Make(W.World);
+  if (!TestNotNull(TEXT("card"), C)) return false;
+
+  // TBUG-007: Trick: Freyja's Rescue held by Sun Wukong resolves to loki:trick-freyja-s-rescue with 0 fallback.
+  FS09CardView Trick;
+  Trick.InstanceId = TEXT("loki::trick-0");
+  Trick.CardId = TEXT("cat-trick-freyja");
+  Trick.Name = TEXT("Trick: Freyja's Rescue");
+  Trick.CardType = TEXT("SCHEME");
+  C->ApplyModel(Trick, State(EUmCardShow::Hand, TEXT("sun-wukong"), TEXT("ru")));
+  TestEqual(TEXT("resolved key is loki:trick-freyja-s-rescue"), C->GetFaceKey(), FString(TEXT("loki:trick-freyja-s-rescue")));
+  TestTrue(TEXT("Loki Trick resolved without fallback"), C->GetFace() != EUmCardFace::Fallback);
+
+  // Explicit SourceHeroSlug parsed from JSON (sourceHeroSlug preferred over heroSlug, stripped on hidden cards).
+  {
+    TSharedRef<FJsonObject> Obj = MakeShared<FJsonObject>();
+    Obj->SetStringField(TEXT("id"), TEXT("c::1"));
+    Obj->SetStringField(TEXT("cardId"), TEXT("cat-gaze"));
+    Obj->SetStringField(TEXT("name"), TEXT("Gaze of Stone"));
+    Obj->SetStringField(TEXT("cardType"), TEXT("ATTACK"));
+    Obj->SetStringField(TEXT("sourceHeroSlug"), TEXT("medusa"));
+    Obj->SetStringField(TEXT("heroSlug"), TEXT("king-arthur"));
+    FS09CardView Parsed;
+    TestTrue(TEXT("CardFromJson parses sourceHeroSlug"), FS09HudFactory::CardFromJson(MakeShared<FJsonValueObject>(Obj), Parsed));
+    TestEqual(TEXT("sourceHeroSlug wins over heroSlug"), Parsed.SourceHeroSlug, FString(TEXT("medusa")));
+    C->ApplyModel(Parsed, State(EUmCardShow::Hand, TEXT("sun-wukong"), TEXT("ru")));
+    TestEqual(TEXT("SourceHeroSlug resolves medusa:gaze-of-stone"), C->GetFaceKey(), FString(TEXT("medusa:gaze-of-stone")));
+    TestTrue(TEXT("SourceHeroSlug card resolved without fallback"), C->GetFace() != EUmCardFace::Fallback);
+  }
+  {
+    TSharedRef<FJsonObject> Obj = MakeShared<FJsonObject>();
+    Obj->SetStringField(TEXT("id"), TEXT("c::2"));
+    Obj->SetStringField(TEXT("cardId"), TEXT("cat-trick"));
+    Obj->SetStringField(TEXT("name"), TEXT("Trick: Sindri's Bet"));
+    Obj->SetStringField(TEXT("cardType"), TEXT("SCHEME"));
+    Obj->SetStringField(TEXT("heroSlug"), TEXT("loki"));
+    FS09CardView Parsed;
+    TestTrue(TEXT("CardFromJson falls back to heroSlug"), FS09HudFactory::CardFromJson(MakeShared<FJsonValueObject>(Obj), Parsed));
+    TestEqual(TEXT("heroSlug parsed into SourceHeroSlug"), Parsed.SourceHeroSlug, FString(TEXT("loki")));
+  }
+  {
+    TSharedRef<FJsonObject> Hidden = MakeShared<FJsonObject>();
+    Hidden->SetStringField(TEXT("id"), TEXT("hidden-0"));
+    Hidden->SetStringField(TEXT("cardId"), TEXT("hidden"));
+    Hidden->SetStringField(TEXT("sourceHeroSlug"), TEXT("loki"));
+    FS09CardView Parsed;
+    TestTrue(TEXT("hidden card parsed"), FS09HudFactory::CardFromJson(MakeShared<FJsonValueObject>(Hidden), Parsed));
+    TestTrue(TEXT("hidden card strips SourceHeroSlug"), Parsed.bHidden && Parsed.SourceHeroSlug.IsEmpty());
+  }
   return true;
 }
 

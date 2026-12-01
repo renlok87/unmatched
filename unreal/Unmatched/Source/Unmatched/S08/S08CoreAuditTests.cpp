@@ -16,6 +16,7 @@
 #include "S08CueDispatcher.h"
 #include "S08FighterActor.h"
 #include "S08FlowController.h"
+#include "S08FlowGameMode.h"
 #include "S08GraphqlWs.h"
 #include "S08MusicDirector.h"
 #include "S08WhyText.h"
@@ -501,6 +502,33 @@ bool FS08CoreAuditFlowDeadlineLoginCatalogAndTraceTest::RunTest(const FString&) 
       TestEqual(TEXT("hydrated health = 13"), Details->Health, 13);
       TestEqual(TEXT("hydrated movement = 2"), Details->Movement, 2);
       TestEqual(TEXT("hydrated 1 sidekick"), Details->Sidekicks.Num(), 1);
+      TestTrue(TEXT("omitted playableTier stays empty for older servers"), Details->PlayableTier.IsEmpty());
+      TestEqual(TEXT("omitted cardCount defaults to -1"), Details->CardCount, -1);
+    }
+    if (Flow.GetHeroes().Num() == 1) {
+      TestTrue(TEXT("entry playableTier empty when omitted"), Flow.GetHeroes()[0].PlayableTier.IsEmpty());
+      TestEqual(TEXT("entry cardCount -1 when omitted"), Flow.GetHeroes()[0].CardCount, -1);
+    }
+  }
+  // 2b. TBUG-010: FetchHeroes requests and parses playableTier & cardCount cleanly.
+  {
+    FS08FlowController Flow(TEXT("http://test.invalid/graphql"), TEXT("ws://test.invalid/graphql"), Viewer);
+    const FString Body =
+        TEXT("{\"data\":{\"catalogHeroes\":{\"total\":3,\"items\":[")
+        TEXT("{\"id\":\"h-medusa\",\"name\":\"Medusa\",\"health\":16,\"movement\":3,\"playableTier\":\"UE5_READY\",\"cardCount\":30},")
+        TEXT("{\"id\":\"h-geralt\",\"name\":\"Geralt of Rivia\",\"health\":16,\"movement\":2,\"playableTier\":\"BACKEND_ONLY\",\"cardCount\":30},")
+        TEXT("{\"id\":\"h-ant\",\"name\":\"Ant Queen\",\"health\":10,\"movement\":2,\"playableTier\":\"UNPLAYABLE_STUB\",\"cardCount\":0}")
+        TEXT("]}}}");
+    Flow.QueueHttpResultForTest(true, {}, false, Body);
+    Flow.FetchHeroes();
+    TestEqual(TEXT("catalogHeroes query requests playableTier"), Flow.CountHttpSendsForTest(TEXT("playableTier")), 1);
+    TestEqual(TEXT("catalogHeroes query requests cardCount"), Flow.CountHttpSendsForTest(TEXT("cardCount")), 1);
+    if (TestEqual(TEXT("3 catalog heroes parsed"), Flow.GetHeroes().Num(), 3)) {
+      TestEqual(TEXT("Medusa tier UE5_READY"), Flow.GetHeroes()[0].PlayableTier, FString(TEXT("UE5_READY")));
+      TestEqual(TEXT("Medusa cardCount 30"), Flow.GetHeroes()[0].CardCount, 30);
+      TestEqual(TEXT("Geralt tier BACKEND_ONLY"), Flow.GetHeroes()[1].PlayableTier, FString(TEXT("BACKEND_ONLY")));
+      TestEqual(TEXT("Ant Queen tier UNPLAYABLE_STUB"), Flow.GetHeroes()[2].PlayableTier, FString(TEXT("UNPLAYABLE_STUB")));
+      TestEqual(TEXT("Ant Queen cardCount 0"), Flow.GetHeroes()[2].CardCount, 0);
     }
   }
 
@@ -735,6 +763,200 @@ bool FS08CoreAuditCuesReviveAndMiscTest::RunTest(const FString&) {
               FString(TEXT("BASKERVILLEMANOR")));
     TestEqual(TEXT("ambience slug soho"), S08Ambience::MapKeyOf(TEXT("soho")), FString(TEXT("SOHO")));
   }
+  return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+    FS08CoreAuditAutoDriveRateLimitAndResolveTest,
+    "Unmatched.S08.CoreAudit.AutoDriveRateLimitAndResolve",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS08CoreAuditAutoDriveRateLimitAndResolveTest::RunTest(const FString&) {
+  using namespace S08CoreAuditTest;
+
+  // 1. FS08RuleCodes::Classify sets bRateLimited while keeping why.syncing contract intact (TBUG-009).
+  {
+    FS08GraphQLError E429;
+    E429.HttpStatus = 429;
+    E429.Code = TEXT("HTTP");
+    E429.Message = TEXT("Too Many Requests");
+    const FS08Rejection R429 = FS08RuleCodes::Classify({E429}, ES08RejectOp::PendingEffect, {});
+    TestTrue(TEXT("HTTP 429 sets bRateLimited"), R429.bRateLimited);
+    TestEqual(TEXT("HTTP 429 keeps why.syncing"), R429.WhyKey, FName(TEXT("why.syncing")));
+    TestFalse(TEXT("HTTP 429 does not refetch"), R429.bRefetch);
+
+    FS08GraphQLError ETmr;
+    ETmr.HttpStatus = 200;
+    ETmr.Code = TEXT("TOO_MANY_REQUESTS");
+    ETmr.Message = TEXT("Rate limited");
+    const FS08Rejection RTmr = FS08RuleCodes::Classify({ETmr}, ES08RejectOp::Maneuver, {});
+    TestTrue(TEXT("TOO_MANY_REQUESTS sets bRateLimited"), RTmr.bRateLimited);
+    TestEqual(TEXT("TOO_MANY_REQUESTS keeps why.syncing"), RTmr.WhyKey, FName(TEXT("why.syncing")));
+
+    FS08GraphQLError EThrot;
+    EThrot.HttpStatus = 200;
+    EThrot.Code = TEXT("INTERNAL_SERVER_ERROR");
+    EThrot.Message = TEXT("ThrottlerException: Too Many Requests");
+    const FS08Rejection RThrot = FS08RuleCodes::Classify({EThrot}, ES08RejectOp::PendingEffect, {});
+    TestTrue(TEXT("ThrottlerException message sets bRateLimited"), RThrot.bRateLimited);
+    TestEqual(TEXT("ThrottlerException keeps why.syncing"), RThrot.WhyKey, FName(TEXT("why.syncing")));
+
+    FS08GraphQLError EState;
+    EState.HttpStatus = 200;
+    EState.Code = TEXT("BAD_USER_INPUT");
+    EState.RuleCode = TEXT("STATE_CHANGED");
+    const FS08Rejection RState = FS08RuleCodes::Classify({EState}, ES08RejectOp::PendingEffect, {});
+    TestFalse(TEXT("STATE_CHANGED is not rate limited"), RState.bRateLimited);
+  }
+
+  // 2. Bounded resolveCombat retries, 1.5s base retry interval, 3.0s 429/CONFLICT backoff, 0.5s joiner stagger.
+  {
+    FS09AutoSendBudget ResolveBudget{3};
+    FS09AutoSendBudget PendingBudget{3};
+    FString StaggerKey;
+    float StaggerUntil = -1.0f;
+    float BackoffUntil = -1.0f;
+    const FString Key(TEXT("12:f-0-hero|f-1-hero"));
+
+    // Joiner staggers first attempt by 0.5s.
+    TestFalse(TEXT("joiner defers first tick for 0.5s stagger"),
+              FS09AutoDraftTransitions::TryAutoResolveCombat(Key, 10.0f, /*bIsJoiner=*/true, ResolveBudget, StaggerKey,
+                                                             StaggerUntil, BackoffUntil));
+    TestFalse(TEXT("joiner still staggered at +0.4s"),
+              FS09AutoDraftTransitions::TryAutoResolveCombat(Key, 10.4f, true, ResolveBudget, StaggerKey,
+                                                             StaggerUntil, BackoffUntil));
+    TestTrue(TEXT("joiner allowed at +0.5s"),
+             FS09AutoDraftTransitions::TryAutoResolveCombat(Key, 10.5f, true, ResolveBudget, StaggerKey,
+                                                            StaggerUntil, BackoffUntil));
+    FS09AutoDraftTransitions::NoteAutoResolveDispatched(10.5f, ResolveBudget, BackoffUntil);
+    TestEqual(TEXT("resolve send #1 counted"), ResolveBudget.Sends, 1);
+
+    // Base retry interval 1.5s holds until 12.0s.
+    TestFalse(TEXT("base retry interval blocks at 11.9s"),
+              FS09AutoDraftTransitions::TryAutoResolveCombat(Key, 11.9f, true, ResolveBudget, StaggerKey,
+                                                             StaggerUntil, BackoffUntil));
+    TestTrue(TEXT("base retry interval opens at 12.0s"),
+             FS09AutoDraftTransitions::TryAutoResolveCombat(Key, 12.0f, true, ResolveBudget, StaggerKey,
+                                                            StaggerUntil, BackoffUntil));
+    FS09AutoDraftTransitions::NoteAutoResolveDispatched(12.0f, ResolveBudget, BackoffUntil);
+    TestEqual(TEXT("resolve send #2 counted"), ResolveBudget.Sends, 2);
+
+    // 429 rejection extends backoff to +3.0s (15.1s).
+    TestTrue(TEXT("429 triggers backoff"),
+             FS09AutoDraftTransitions::ApplyAutoRejectBackoff(TEXT("RESOLVE"), true, false, 12.1f, PendingBudget,
+                                                              BackoffUntil));
+    TestFalse(TEXT("429 backoff blocks at 15.0s"),
+              FS09AutoDraftTransitions::TryAutoResolveCombat(Key, 15.0f, true, ResolveBudget, StaggerKey,
+                                                             StaggerUntil, BackoffUntil));
+    TestTrue(TEXT("429 backoff opens at 15.1s"),
+             FS09AutoDraftTransitions::TryAutoResolveCombat(Key, 15.1f, true, ResolveBudget, StaggerKey,
+                                                            StaggerUntil, BackoffUntil));
+    FS09AutoDraftTransitions::NoteAutoResolveDispatched(15.1f, ResolveBudget, BackoffUntil);
+    TestTrue(TEXT("resolve budget exhausted after 3 sends"), ResolveBudget.Exhausted());
+    TestFalse(TEXT("exhausted resolve budget never storms even at 100s"),
+              FS09AutoDraftTransitions::TryAutoResolveCombat(Key, 100.0f, true, ResolveBudget, StaggerKey,
+                                                             StaggerUntil, BackoffUntil));
+
+    // New (CombatSeq, CombatKey) opens a fresh budget window.
+    TestTrue(TEXT("new combat key resets resolve budget for host"),
+             FS09AutoDraftTransitions::TryAutoResolveCombat(TEXT("14:f-1-hero|f-0-hero"), 100.0f, /*bIsJoiner=*/false,
+                                                            ResolveBudget, StaggerKey, StaggerUntil, BackoffUntil));
+    TestEqual(TEXT("fresh budget starts at 0"), ResolveBudget.Sends, 0);
+  }
+
+  // 3. 429 on PEND resolve arms 3.0s backoff instead of burning S09PendingAutoBudget.
+  {
+    FS09AutoSendBudget PendingBudget{3};
+    float BackoffUntil = -1.0f;
+    PendingBudget.Observe(TEXT("pend-choose-space"));
+    for (int32 Attempt = 0; Attempt < 5; ++Attempt) {
+      const float T = 20.0f + Attempt * 4.0f;
+      TestTrue(TEXT("pending dispatch counted"), FS09AutoDraftTransitions::PendingAutoAnswer(true, PendingBudget));
+      TestEqual(TEXT("send temporarily 1"), PendingBudget.Sends, 1);
+      TestTrue(TEXT("429 on PEND resolve triggers backoff"),
+               FS09AutoDraftTransitions::ApplyAutoRejectBackoff(TEXT("PEND resolve"), true, false, T, PendingBudget,
+                                                                BackoffUntil));
+      TestEqual(TEXT("429 refunds pending budget"), PendingBudget.Sends, 0);
+      TestFalse(TEXT("pending budget not exhausted by 429s"), PendingBudget.Exhausted());
+      TestTrue(TEXT("backoff armed to T + 3.0s"), FMath::IsNearlyEqual(BackoffUntil, T + 3.0f, 0.01f));
+    }
+    // Non-429 conflict still sets backoff without refunding pending budget.
+    FS09AutoDraftTransitions::PendingAutoAnswer(true, PendingBudget);
+    TestTrue(TEXT("CONFLICT triggers backoff"),
+             FS09AutoDraftTransitions::ApplyAutoRejectBackoff(TEXT("PEND resolve"), false, true, 50.0f, PendingBudget,
+                                                              BackoffUntil));
+    TestEqual(TEXT("CONFLICT does not refund pending budget"), PendingBudget.Sends, 1);
+  }
+
+  // 4. REVEALED_CARD_CHOICE stale PendingCardIds reset prevents untoggling back to 0 chosen on retry.
+  {
+    const FString Meta = FString::Printf(
+        TEXT("{\"pendingEffects\":[{\"id\":\"rc-1\",\"playerId\":\"%s\",\"type\":\"REVEALED_CARD_CHOICE\",\"value\":1,")
+        TEXT("\"revealedCards\":[")
+        TEXT("{\"id\":\"rev-1\",\"cardId\":\"c1\",\"name\":\"Feint\",\"cardType\":\"VERSATILE\",\"isVisible\":true},")
+        TEXT("{\"id\":\"rev-2\",\"cardId\":\"c2\",\"name\":\"Regroup\",\"cardType\":\"VERSATILE\",\"isVisible\":true}")
+        TEXT("]}]}"),
+        Viewer);
+    const FS08Snapshot Snap = MakeBaseSnapshot(7, TEXT("ACTION_MANEUVER"), Viewer, TEXT("[]"), Meta);
+    TArray<FS08BoardFighter> Fighters;
+    FS08BoardModel::DecodeFighters(Snap.Fighters, Fighters);
+    FS08BoardModel Board;
+    Board.Decode(Snap.BoardState);
+
+    FS09CommandUi Ui;
+    Ui.ViewerId = Viewer;
+    Ui.OnSnapshot(Snap, Board, Fighters);
+    TestEqual(TEXT("entered PendingChoice"), Ui.Mode, ES09CommandMode::PendingChoice);
+
+    TArray<FString> Pool;
+    int32 Need = 0;
+    TestTrue(TEXT("PendingCardPickPlan resolves"), Ui.PendingCardPickPlan(Snap, Pool, Need) && Need == 1 && Pool.Num() == 2);
+
+    // Tick 1: select rev-1 (then server rejects with STATE_CHANGED, leaving PendingCardIds == {rev-1}).
+    FString Reason;
+    TestTrue(TEXT("tick 1 toggles rev-1"), Ui.TogglePendingCard(Pool[0], Snap, Reason));
+    TestEqual(TEXT("tick 1 has 1 chosen"), Ui.PendingCardIds.Num(), 1);
+
+    // Tick 2 retry: reset stale PendingCardIds BEFORE TogglePendingCard loop.
+    FS09AutoDraftTransitions::ResetStalePendingCardPicks(Ui.PendingCardIds);
+    TestEqual(TEXT("stale PendingCardIds cleared"), Ui.PendingCardIds.Num(), 0);
+    for (int32 I = 0; I < Need; ++I) {
+      TestTrue(TEXT("tick 2 toggles Pool[0] cleanly"), Ui.TogglePendingCard(Pool[I], Snap, Reason));
+    }
+    FS09PendingChoiceCommand Cmd;
+    TestTrue(TEXT("ConfirmPendingChoice succeeds with 1 chosen (not 0)"),
+             Ui.ConfirmPendingChoice(Snap, false, Cmd, Reason));
+    TestEqual(TEXT("confirmed card count is 1"), Cmd.CardIds.Num(), 1);
+    TestEqual(TEXT("confirmed card is rev-1"), Cmd.CardIds.Num() ? Cmd.CardIds[0] : FString(), FString(TEXT("rev-1")));
+  }
+
+  // 5. FS08FlowController records rate-limit & conflict rejection telemetry on ResolveCombat().
+  {
+    FS08FlowController Flow(TEXT("http://test.invalid/graphql"), TEXT("ws://test.invalid/graphql"), Viewer);
+    ProveStreamReadyForTest(Flow, 2, TEXT("COMBAT_RESOLVE"));
+
+    FS08GraphQLError Err429;
+    Err429.HttpStatus = 429;
+    Err429.Code = TEXT("TOO_MANY_REQUESTS");
+    Err429.Message = TEXT("ThrottlerException: Too Many Requests");
+    Flow.QueueHttpResultForTest(false, {Err429}, false, FString());
+    TestTrue(TEXT("ResolveCombat dispatched (429)"), Flow.ResolveCombat());
+    TestEqual(TEXT("reject serial incremented to 1"), Flow.GetLastCommandRejectSerial(), static_cast<uint64>(1));
+    TestEqual(TEXT("reject tag is RESOLVE"), Flow.GetLastCommandRejectTag(), FString(TEXT("RESOLVE")));
+    TestTrue(TEXT("reject marked rate-limited"), Flow.WasLastCommandRejectRateLimited());
+    TestFalse(TEXT("429 not marked conflict"), Flow.WasLastCommandRejectConflict());
+
+    FS08GraphQLError ErrConflict;
+    ErrConflict.HttpStatus = 200;
+    ErrConflict.Code = TEXT("CONFLICT");
+    ErrConflict.RuleCode = TEXT("GAME_LOCKED");
+    ErrConflict.Message = TEXT("Could not acquire lock");
+    Flow.QueueHttpResultForTest(false, {ErrConflict}, false, FString());
+    TestTrue(TEXT("ResolveCombat dispatched (CONFLICT)"), Flow.ResolveCombat());
+    TestEqual(TEXT("reject serial incremented to 2"), Flow.GetLastCommandRejectSerial(), static_cast<uint64>(2));
+    TestFalse(TEXT("CONFLICT not rate-limited"), Flow.WasLastCommandRejectRateLimited());
+    TestTrue(TEXT("CONFLICT marked conflict"), Flow.WasLastCommandRejectConflict());
+  }
+
   return true;
 }
 

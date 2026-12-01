@@ -126,8 +126,18 @@ export class GameStateService {
     state: GameState,
     options: SaveStateOptions & { tx?: Prisma.TransactionClient; skipPublish?: boolean } = {},
   ): Promise<void> {
+    const t0 = Date.now();
     const serialized = this.serialize(state);
     const journal = buildJournalRows(gameId, state, serialized, options.journal ?? []);
+    const serializeMs = Date.now() - t0;
+
+    const stateColumns = {
+      state: serialized as any,
+      sequenceNumber: state.sequenceNumber,
+      currentTurnPlayerId: state.currentTurnPlayerId,
+      phase: state.phase,
+      turnCount: state.turnCount,
+    };
 
     const persistInTx = async (tx: Prisma.TransactionClient) => {
       const isTerminal = state.phase === GamePhase.GAME_OVER;
@@ -146,29 +156,42 @@ export class GameStateService {
         throw new ConflictException('Only an in-progress game can save state');
       }
 
-      const existing = await tx.gameState.findUnique({ where: { gameId } });
-      if (existing && existing.sequenceNumber !== state.sequenceNumber - 1) {
-        throw new ConcurrentModificationException(existing.sequenceNumber, state.sequenceNumber);
-      }
+      // TBUG-017: conditional UPDATE for seq > 1 eliminates the redundant full-JSON
+      // GameState read before writing while preserving exact sequenceNumber optimistic locking.
+      if (state.sequenceNumber > 1 && typeof tx.gameState?.updateMany === 'function') {
+        const updated = await tx.gameState.updateMany({
+          where: { gameId, sequenceNumber: state.sequenceNumber - 1 },
+          data: stateColumns,
+        });
+        if (updated.count !== 1) {
+          const existing = await tx.gameState.findUnique({
+            where: { gameId },
+            select: { sequenceNumber: true },
+          });
+          if (existing) {
+            throw new ConcurrentModificationException(existing.sequenceNumber, state.sequenceNumber);
+          }
+          await tx.gameState.upsert({
+            where: { gameId },
+            create: { gameId, ...stateColumns },
+            update: stateColumns,
+          });
+        }
+      } else {
+        const existing = await tx.gameState.findUnique({
+          where: { gameId },
+          select: { sequenceNumber: true },
+        });
+        if (existing && existing.sequenceNumber !== state.sequenceNumber - 1) {
+          throw new ConcurrentModificationException(existing.sequenceNumber, state.sequenceNumber);
+        }
 
-      await tx.gameState.upsert({
-        where: { gameId },
-        create: {
-          gameId,
-          state: serialized as any,
-          sequenceNumber: state.sequenceNumber,
-          currentTurnPlayerId: state.currentTurnPlayerId,
-          phase: state.phase,
-          turnCount: state.turnCount,
-        },
-        update: {
-          state: serialized as any,
-          sequenceNumber: state.sequenceNumber,
-          currentTurnPlayerId: state.currentTurnPlayerId,
-          phase: state.phase,
-          turnCount: state.turnCount,
-        },
-      });
+        await tx.gameState.upsert({
+          where: { gameId },
+          create: { gameId, ...stateColumns },
+          update: stateColumns,
+        });
+      }
 
       if (options.startSnapshot) {
         const snapshot: StartSnapshot = {
@@ -194,18 +217,33 @@ export class GameStateService {
       return;
     }
 
+    const txStart = Date.now();
     await this.prisma.$transaction(persistInTx);
-    await this.publishCommittedState(gameId, state, options.skipPublish);
+    const txMs = Date.now() - txStart;
+
+    const publishStart = Date.now();
+    await this.publishCommittedState(gameId, state, options.skipPublish, true);
+    const publishMs = Date.now() - publishStart;
+
+    const totalMs = serializeMs + txMs + publishMs;
+    if (totalMs >= 250) {
+      this.logger.warn(
+        `Slow saveState(${gameId} seq=${state.sequenceNumber}): total=${totalMs}ms (serialize=${serializeMs}ms, tx=${txMs}ms, publish=${publishMs}ms)`,
+      );
+    }
   }
 
   async publishCommittedState(
     gameId: string,
     state: GameState,
     skipPublish: boolean = false,
+    justCommitted: boolean = false,
   ): Promise<void> {
-    if (!(await this.isCurrentSavedState(gameId, state))) {
-      this.logger.debug(`Skipping superseded state ${gameId} seq ${state.sequenceNumber}`);
-      return;
+    if (!justCommitted || state.phase === GamePhase.GAME_OVER) {
+      if (!(await this.isCurrentSavedState(gameId, state))) {
+        this.logger.debug(`Skipping superseded state ${gameId} seq ${state.sequenceNumber}`);
+        return;
+      }
     }
 
     if (state.phase === GamePhase.GAME_OVER) {
@@ -220,13 +258,15 @@ export class GameStateService {
           `games:list:${p.userId}:ABORTED`,
         ]),
       ];
-      for (const key of keys) {
-        try {
-          await this.redis.del(key);
-        } catch (e) {
-          this.logger.warn(`Game cache invalidation failed for ${key}: ${e}`);
-        }
-      }
+      await Promise.allSettled(
+        keys.map(async (key) => {
+          try {
+            await this.redis.del(key);
+          } catch (e) {
+            this.logger.warn(`Game cache invalidation failed for ${key}: ${e}`);
+          }
+        }),
+      );
     }
 
     try {
@@ -243,11 +283,6 @@ export class GameStateService {
         await this.gameSubscriptionService.publishGameUpdate(gameId, 'STATE_UPDATED', state);
       } catch (error) {
         this.logger.warn(`Game state publication failed after commit: ${error}`);
-      }
-    }
-    if (state.phase !== GamePhase.GAME_OVER) {
-      if (!(await this.isCurrentSavedState(gameId, state))) {
-        this.logger.warn(`State ${gameId} seq ${state.sequenceNumber} was superseded during publication`);
       }
     }
   }

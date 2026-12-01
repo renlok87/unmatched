@@ -71,9 +71,17 @@ export class GameLifecycleHelper {
     if (isSohoTestBoardDisabled(game.boardId)) {
       throw new BadRequestException('Выберите игровую доску в лобби');
     }
-    if (AUTHORED_BOARD_IDS.includes(game.boardId)) {
-      const board = await this.host.prisma.board.findUnique({ where: { id: game.boardId }, select: { features: true } });
-      if (!hasApprovedBoardTopology(game.boardId, board?.features)) {
+
+    // TBUG-017: perform read-only board validation before acquiring the Game FOR UPDATE row lock.
+    if (typeof this.host.prisma.board?.findUnique === 'function') {
+      const board = await this.host.prisma.board.findUnique({
+        where: { id: game.boardId },
+        select: { id: true, features: true },
+      });
+      if (!board) {
+        throw new BadRequestException(`Доска ${game.boardId} не найдена`);
+      }
+      if (AUTHORED_BOARD_IDS.includes(game.boardId) && !hasApprovedBoardTopology(game.boardId, board.features)) {
         throw new BadRequestException('На сервере отсутствует утверждённая раскладка этой доски');
       }
     }
@@ -104,24 +112,40 @@ export class GameLifecycleHelper {
       throw new BadRequestException('Два игрока не могут играть одного героя');
     }
 
+    // TBUG-017: pre-validate read-only hero existence before acquiring FOR UPDATE.
+    const validHeroIds = heroIds.filter((id): id is string => Boolean(id));
+    if (typeof this.host.prisma.hero?.findMany === 'function' && validHeroIds.length > 0) {
+      const foundHeroes = await this.host.prisma.hero.findMany({
+        where: { id: { in: validHeroIds } },
+        select: { id: true, name: true },
+      });
+      const foundIds = new Set(foundHeroes.map((h) => h.id));
+      const missingHeroId = validHeroIds.find((id) => !foundIds.has(id));
+      if (missingHeroId) {
+        throw new BadRequestException(`Герой ${missingHeroId} не найден`);
+      }
+    }
+
     let initialState: any = null;
     try {
       initialState = await this.host.prisma.$transaction(async (tx) => {
         await tx.$queryRaw`SELECT id FROM "Game" WHERE id = ${gameId} FOR UPDATE`;
-        const locked = await tx.game.findUnique({
-          where: { id: gameId },
-          select: { status: true, boardId: true },
-        });
+        const [locked, roster] = await Promise.all([
+          tx.game.findUnique({
+            where: { id: gameId },
+            select: { status: true, boardId: true },
+          }),
+          tx.gamePlayer.findMany({
+            where: { gameId },
+            orderBy: { seatOrder: 'asc' },
+          }),
+        ]);
         if (!locked || locked.status !== GameStatus.LOBBY) {
           throw new BadRequestException('Игру можно начать только из лобби');
         }
         if (isSohoTestBoardDisabled(locked.boardId)) {
           throw new BadRequestException('Выберите игровую доску в лобби');
         }
-        const roster = await tx.gamePlayer.findMany({
-          where: { gameId },
-          orderBy: { seatOrder: 'asc' },
-        });
         if (!roster.every((p) => p.isReady)) {
           throw new BadRequestException('Не все игроки готовы');
         }
@@ -150,15 +174,16 @@ export class GameLifecycleHelper {
           );
     }
 
+    await Promise.all([
+      this.host.invalidateGameCache(gameId),
+      this.host.invalidateGamesListForBoth(game.hostId, game.opponentId),
+      this.host.invalidateAvailableGamesCache(),
+      this.host.recordLobbyAction(gameId, userId, GameActionType.GAME_STARTED, 1),
+    ]);
+
     if (initialState && this.host.gameStateService) {
       await this.host.gameStateService.publishCommittedState(gameId, initialState);
     }
-
-    await this.host.invalidateGameCache(gameId);
-    await this.host.invalidateGamesListForBoth(game.hostId, game.opponentId);
-    await this.host.invalidateAvailableGamesCache();
-
-    await this.host.recordLobbyAction(gameId, userId, GameActionType.GAME_STARTED, 1);
 
     if (game.mode === GameMode.VS_AI) {
       void this.host.aiTurnService?.maybeRunAiTurns(gameId).catch((e) =>
@@ -166,7 +191,7 @@ export class GameLifecycleHelper {
       );
     }
 
-    return await this.host.getGame(gameId);
+    return await this.host.getGame(gameId, true);
   }
 
   private async getAiUserId(): Promise<string> {
@@ -193,14 +218,16 @@ export class GameLifecycleHelper {
     });
     if (existing) return;
 
-    const allHeroes = await this.host.prisma.hero.findMany({
-      where: { cards: { some: {} } },
-      select: { id: true, name: true, health: true },
-    });
-    const seated = await this.host.prisma.gamePlayer.findMany({
-      where: { gameId },
-      select: { userId: true, heroId: true },
-    });
+    const [allHeroes, seated] = await Promise.all([
+      this.host.prisma.hero.findMany({
+        where: { cards: { some: {} } },
+        select: { id: true, name: true, health: true },
+      }),
+      this.host.prisma.gamePlayer.findMany({
+        where: { gameId },
+        select: { userId: true, heroId: true },
+      }),
+    ]);
     const taken = new Set(
       seated.filter((p) => p.userId !== aiUserId && p.heroId).map((p) => p.heroId as string),
     );

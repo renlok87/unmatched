@@ -480,7 +480,8 @@ void AS08FlowGameMode::TickUmEndScreens() {
       auto Side = [&](const FS09ResultSide& S) {
         FUmGameOverSide O;
         O.HeroName = UmWorldLayer::DisplayNameOf(S.HeroName);
-        O.HeroKey = S.HeroName.IsEmpty() ? NAME_None : FName(*UmPortrait::SlugOf(S.HeroName));
+        const FString PortraitSlug = !S.HeroSlug.IsEmpty() ? S.HeroSlug : UmPortrait::SlugOf(S.HeroName);
+        O.HeroKey = PortraitSlug.IsEmpty() ? NAME_None : FName(*PortraitSlug);
         if (S.PlayerId == Viewer) {
           O.Role = UmText::Get(EUmTable::Screens, TEXT("screens.result.you")).ToString();
         } else {

@@ -56,6 +56,7 @@ FS09ResultSide SideOf(const FS09PlayerPanel& Panel, const FS08Snapshot& Snapshot
     }
     if (bSisters) {
       Side.HeroName = TEXT("The Wayward Sisters");
+      Side.HeroSlug = TEXT("the-wayward-sisters");
       Side.bHpKnown = bSistersHpKnown;
       Side.Hp = bSistersHpKnown ? SistersHp : -1;
       Side.MaxHp = bSistersHpKnown ? SistersMaxHp : -1;
@@ -63,6 +64,7 @@ FS09ResultSide SideOf(const FS09PlayerPanel& Panel, const FS08Snapshot& Snapshot
     }
     if (Chosen.IsValid()) {
       Side.HeroName = Chosen->GetStringField(TEXT("name"));
+      Chosen->TryGetStringField(TEXT("heroSlug"), Side.HeroSlug);
       Side.HeroFighterId = Chosen->GetStringField(TEXT("id"));
       Side.bHpKnown = HasNumber(Chosen, TEXT("health"));
       Side.Hp = IntField(Chosen, TEXT("health"));

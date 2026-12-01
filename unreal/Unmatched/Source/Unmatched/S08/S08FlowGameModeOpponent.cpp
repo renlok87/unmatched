@@ -12,6 +12,7 @@
 #include "S08Team.h"
 #include "S08TraceLog.h"
 #include "S08WhyText.h"
+#include "UI/UmHudStatusLine.h"
 #include "UI/UmWorldLayer.h"
 #include "Dom/JsonObject.h"
 #include "Engine/Engine.h"
@@ -435,7 +436,9 @@ void AS08FlowGameMode::AddTurnStatusLine() {
   // 02-ux-ui-spec SD-31: one line "what to do now" in every state; it does not empty while a figure moves (CUE-007
   // blocks_input: no)
   const FS09TurnStatusInput StatusIn = BuildTurnStatusInput();
-  const FString Text = S09TurnStatus::Text(StatusIn);
+  // TBUG-016: localize both MS-STATUS trace and legacy Slate line via UmHudStatus::LineText under the active culture.
+  const FText Localized = UmHudStatus::LineText(S09TurnStatus::Line(StatusIn), StatusIn);
+  const FString Text = Localized.IsEmpty() ? S09TurnStatus::Text(StatusIn) : Localized.ToString();
   if (Text != TurnStatusTraceKey) {
     FS08Trace::Write(FString::Printf(TEXT("MS-STATUS seq=%d text=\"%s\""), Hud.SequenceNumber, *Text));
     TurnStatusTraceKey = Text;
@@ -444,7 +447,7 @@ void AS08FlowGameMode::AddTurnStatusLine() {
   if (Text.IsEmpty()) return;
   HandBox->AddSlot().AutoHeight().Padding(0, 2, 0, 6)
       [SNew(STextBlock)
-           .Text(FText::FromString(Text))
+           .Text(Localized.IsEmpty() ? FText::FromString(Text) : Localized)
            .AutoWrapText(true)
            .WrapTextAt(760.0f)
            .Font(FCoreStyle::GetDefaultFontStyle("Bold", 16))

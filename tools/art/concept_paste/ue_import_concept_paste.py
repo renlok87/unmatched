@@ -335,6 +335,47 @@ def kit():
     return K
 
 
+def ensure_nanite_off(mesh) -> bool:
+    """Enforce the concept-paste 'Nanite off' contract on a StaticMesh (M_ConceptPaste / translucent slots
+    must never be bound on a Nanite mesh). Returns True if nanite_settings was changed."""
+    nanite = mesh.get_editor_property("nanite_settings")
+    if nanite is not None and bool(nanite.get_editor_property("enabled")):
+        nanite.set_editor_property("enabled", False)
+        mesh.set_editor_property("nanite_settings", nanite)
+        if bool(mesh.get_editor_property("nanite_settings").get_editor_property("enabled")):
+            raise RuntimeError(f"{mesh.get_path_name()}: nanite_settings.enabled stayed True after disabling")
+        return True
+    return False
+
+
+def ensure_concept_sheet_non_nanite(mesh_path: str, material_path: str = MATERIAL) -> dict:
+    """Enforce Nanite off + M_ConceptPaste binding on any map's ConceptSheet StaticMesh (e.g. Soho)."""
+    eal = u.EditorAssetLibrary
+    mesh = u.load_asset(mesh_path) if eal.does_asset_exist(mesh_path) else None
+    if not isinstance(mesh, u.StaticMesh):
+        return {"path": mesh_path, "exists": False}
+    changes = []
+    if ensure_nanite_off(mesh):
+        changes.append("nanite off")
+    mat = u.load_asset(material_path) if eal.does_asset_exist(material_path) else None
+    slots = len(mesh.get_editor_property("static_materials"))
+    if mat is not None:
+        for i in range(slots):
+            cur = mesh.get_material(i)
+            if cur is None or cur.get_path_name() != mat.get_path_name():
+                mesh.set_material(i, mat)
+                changes.append(f"slot {i} -> {mat.get_name()}")
+    if changes:
+        if not eal.save_loaded_asset(mesh, False):
+            raise RuntimeError(f"could not save {mesh_path}")
+    return {
+        "path": mesh.get_path_name(),
+        "exists": True,
+        "naniteEnabled": bool(mesh.get_editor_property("nanite_settings").get_editor_property("enabled")),
+        "changes": changes,
+    }
+
+
 def import_mesh(name: str, item: dict, force: bool) -> dict:
     eal = u.EditorAssetLibrary
     K = kit()
@@ -351,10 +392,7 @@ def import_mesh(name: str, item: dict, force: bool) -> dict:
         eal.set_metadata_tag(mesh, SHA_TAG, item["sha256"])
     sms = K.sm_api()
     changes = []
-    nanite = mesh.get_editor_property("nanite_settings")
-    if nanite.get_editor_property("enabled"):
-        nanite.set_editor_property("enabled", False)
-        mesh.set_editor_property("nanite_settings", nanite)
+    if ensure_nanite_off(mesh):
         changes.append("nanite off")
     if sms.get_simple_collision_count(mesh) > 0:
         sms.remove_collisions(mesh)
@@ -541,6 +579,7 @@ def ensure_cannon(force: bool) -> dict:
         if not eal.duplicate_asset(KIT_CANNON, CANNON_MESH):
             raise RuntimeError(f"could not duplicate {KIT_CANNON} -> {CANNON_MESH}")
         mesh = u.load_asset(CANNON_MESH)
+        ensure_nanite_off(mesh)
         for i in range(len(mesh.get_editor_property("static_materials"))):
             mesh.set_material(i, mi)
         eal.set_metadata_tag(mesh, CANNON_TAG, CANNON_VERSION)
@@ -548,7 +587,12 @@ def ensure_cannon(force: bool) -> dict:
             raise RuntimeError(f"could not save {CANNON_MESH}")
         out["mesh"] = {"action": "duplicated", "from": KIT_CANNON, "slots": len(mesh.get_editor_property("static_materials"))}
     else:
-        out["mesh"] = {"action": "unchanged"}
+        if ensure_nanite_off(mesh):
+            if not eal.save_loaded_asset(mesh, False):
+                raise RuntimeError(f"could not save {CANNON_MESH}")
+            out["mesh"] = {"action": "nanite_disabled"}
+        else:
+            out["mesh"] = {"action": "unchanged"}
     box = mesh.get_bounding_box()
     out["mesh"]["boundsUU"] = [round(box.min.x, 2), round(box.min.y, 2), round(box.min.z, 2), round(box.max.x, 2),
                                round(box.max.y, 2), round(box.max.z, 2)]

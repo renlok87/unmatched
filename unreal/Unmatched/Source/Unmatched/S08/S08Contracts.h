@@ -41,6 +41,7 @@ struct UNMATCHED_API FS08Rejection {
   TMap<FString, FString> WhyArgs;   // read from the message when it carries them (need / have)
   ES08RejectClass Class = ES08RejectClass::State;
   bool bRefetch = true;             // re-read the snapshot (both classes; not after a rate limit / auth refresh)
+  bool bRateLimited = false;        // TBUG-009: HTTP 429 / RATE_LIMIT / TOO_MANY_REQUESTS / ThrottlerException
   FIntPoint Cell = FIntPoint(-1, -1); // the space named by the message (PATH_BLOCKED_BY_ENEMY, pending)
   FString Message;
 

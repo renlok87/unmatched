@@ -22,6 +22,7 @@
 struct UNMATCHED_API FS09CardView {
   FString InstanceId; // hand/discard instance id ("hidden-N" for placeholders)
   FString CardId;     // catalog key ("hidden" for placeholders)
+  FString SourceHeroSlug;  // optional deck hero slug when held by another hero (e.g. Loki Trick cards)
   FString Name;
   FString NameRu;
   FString CardType;

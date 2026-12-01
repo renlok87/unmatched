@@ -124,6 +124,23 @@ const FS08HeroEntry* UmRmHero(const TArray<FS08HeroEntry>& Heroes, const FString
   return Heroes.FindByPredicate([&Id](const FS08HeroEntry& E) { return E.Id == Id; });
 }
 
+bool UmRmInLocalRoster(const FString& Name) {
+  for (const TCHAR* RosterName : UmRmRoster) {
+    if (Name == RosterName) return true;
+  }
+  return false;
+}
+
+/** TBUG-010: prefer backend playableTier == "UE5_READY" (and non-zero cardCount) when supplied,
+ *  keeping UmRmRoster as local defense-in-depth fallback. */
+bool UmRmHeroSupported(const FS08HeroEntry& E) {
+  if (E.CardCount == 0) return false;
+  if (!E.PlayableTier.IsEmpty()) {
+    return E.PlayableTier == TEXT("UE5_READY") && UmRmInLocalRoster(E.Name);
+  }
+  return UmRmInLocalRoster(E.Name);
+}
+
 FString UmRmRoomKey(const FS08RoomState& R) {
   FString K = R.Status + TEXT("|") + R.BoardId + TEXT("|");  // SEL: a board change answers a board pick
   for (const FS08RoomPlayer& P : R.Players) K += FString::Printf(TEXT("%s:%s:%d;"), *P.UserId, *P.HeroId, P.bIsReady ? 1 : 0);
@@ -498,7 +515,9 @@ void AS08FlowGameMode::TickUmRoom(bool bShowing) {
   // ---- the details: catalogHeroes (Contract 2.1) pre-hydrates HeroDetails; only backfill misses with bounded concurrency + retry on Failed (AUD-P1-31)
   TArray<FString> Ids;
   for (const TCHAR* Name : UmRmRoster) {
-    if (const FS08HeroEntry* H = Heroes.FindByPredicate([Name](const FS08HeroEntry& E) { return E.Name == Name; })) Ids.AddUnique(H->Id);
+    if (const FS08HeroEntry* H = Heroes.FindByPredicate([Name](const FS08HeroEntry& E) { return E.Name == Name; })) {
+      if (UmRmHeroSupported(*H)) Ids.AddUnique(H->Id);
+    }
   }
   TArray<FString> Ask = Ids;
   for (const FS08RoomPlayer& P : Room.Players) {
@@ -602,9 +621,7 @@ void AS08FlowGameMode::TickUmRoom(bool bShowing) {
   M.bOppHero = (OppP && !OppP->HeroId.IsEmpty()) || bVsAi;
   if (OppP && !OppP->HeroId.IsEmpty() && !bVsAi) {
     const FS08HeroEntry* OppHero = UmRmHero(Heroes, OppP->HeroId);
-    bool bInRoster = false;
-    for (const TCHAR* Name : UmRmRoster) bInRoster |= OppHero && OppHero->Name == Name;
-    M.bOppHeroUnsupported = OppHero && !bInRoster;
+    M.bOppHeroUnsupported = OppHero && !UmRmHeroSupported(*OppHero);
   }
   M.bOppReady = (OppP && OppP->bIsReady) || bVsAi;
   M.bBusy = R.bBusy;

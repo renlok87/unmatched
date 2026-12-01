@@ -21,6 +21,9 @@ bool FS09HudFactory::CardFromJson(const TSharedPtr<FJsonValue>& Value,
   OutCard = FS09CardView();
   Card->TryGetStringField(TEXT("id"), OutCard.InstanceId);
   Card->TryGetStringField(TEXT("cardId"), OutCard.CardId);
+  if (!Card->TryGetStringField(TEXT("sourceHeroSlug"), OutCard.SourceHeroSlug) || OutCard.SourceHeroSlug.IsEmpty()) {
+    Card->TryGetStringField(TEXT("heroSlug"), OutCard.SourceHeroSlug);
+  }
   Card->TryGetStringField(TEXT("name"), OutCard.Name);
   Card->TryGetStringField(TEXT("nameRu"), OutCard.NameRu);
   Card->TryGetStringField(TEXT("cardType"), OutCard.CardType);

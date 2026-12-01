@@ -22,7 +22,10 @@ import { GqlAuthGuard } from '../../auth/guards/gql-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { GameStateService, GameState } from '../game-state.service';
 import { GameSubscriptionService } from '../game-subscription.service';
-import { DistributedLockService } from '../../common/services/distributed-lock.service';
+import {
+  DistributedLockService,
+  LockAcquisitionError,
+} from '../../common/services/distributed-lock.service';
 import { CombatTimeoutService } from '../services/combat-timeout.service';
 import { journalActionType } from '../models/game-action.model';
 import {
@@ -44,6 +47,7 @@ import {
 } from '../dto/gameplay.dto';
 import { BadRequestException, ConflictException } from '@nestjs/common';
 import {
+  GqlThrottlerGuard,
   GameInProgressGuard,
   GamePlayerGuard,
   ActionPhaseGuard,
@@ -127,67 +131,78 @@ export class GameActionsResolver {
     actionName: GameCommandKind,
     eventType: string,
   ): Promise<GameMutationResult> {
-    const mutationResult = await this.distributedLockService.withLockOptions(
-      `game:${dto.gameId}`,
-      async () => {
-        try {
-          // Загружаем состояние
-          const state = await this.gameStateService.loadState(dto.gameId);
+    let mutationResult: GameMutationResult;
+    try {
+      mutationResult = await this.distributedLockService.withLockOptions(
+        `game:${dto.gameId}`,
+        async () => {
+          try {
+            // Загружаем состояние
+            const state = await this.gameStateService.loadState(dto.gameId);
 
-          // Команда: DTO как plain JSON и часы действия (ActionContext.now)
-          const command = makeCommand(actionName, userId, dto, new Date());
-          const result = await executeGameCommand(this.actionExecutor, command, state);
+            // Команда: DTO как plain JSON и часы действия (ActionContext.now)
+            const command = makeCommand(actionName, userId, dto, new Date());
+            const result = await executeGameCommand(this.actionExecutor, command, state);
 
-          if (!result.success) {
-            this.handleActionResult(result, actionName);
+            if (!result.success) {
+              this.handleActionResult(result, actionName);
+            }
+
+            // SEL-07: сохранить → дедлайн боя → разослать. Отказ saveState —
+            // отказ команды; всё после коммита best-effort, иначе уже применённая
+            // мутация вернулась бы клиенту errors[] и UE дал бы повторить ответ.
+            // DET-2: строка журнала (eventsSince-часть — action и input, плюс
+            // команда реплея) пишется в транзакции saveState; GAME_ENDED того же
+            // seq добавит saveState.
+            await commitDecision(
+              {
+                stateService: this.gameStateService,
+                subscription: this.gameSubscriptionService,
+                combatTimeout: this.combatTimeoutService,
+                logger: this.logger,
+              },
+              {
+                gameId: dto.gameId,
+                state: result.gameState!,
+                eventType,
+                journal: [{
+                  type: journalActionType(eventType),
+                  playerId: userId,
+                  payload: { action: actionName, input: command.input },
+                  command,
+                }],
+              },
+            );
+
+            // Фильтруем приватные данные
+            const filteredState = this.gameStateService.filterPrivateData(result.gameState!, userId);
+
+            this.logger.debug(`${actionName} succeeded for game ${dto.gameId} by user ${userId}`);
+
+            return createMutationResult(filteredState);
+          } catch (error) {
+            if (
+              error instanceof BadRequestException ||
+              error instanceof ConflictException ||
+              error instanceof GraphQLError
+            ) {
+              throw error;
+            }
+            this.logger.error(`Unexpected error in ${actionName}: ${error}`);
+            throw new BadRequestException(`Unexpected error during ${actionName}`);
           }
-
-          // SEL-07: сохранить → дедлайн боя → разослать. Отказ saveState —
-          // отказ команды; всё после коммита best-effort, иначе уже применённая
-          // мутация вернулась бы клиенту errors[] и UE дал бы повторить ответ.
-          // DET-2: строка журнала (eventsSince-часть — action и input, плюс
-          // команда реплея) пишется в транзакции saveState; GAME_ENDED того же
-          // seq добавит saveState.
-          await commitDecision(
-            {
-              stateService: this.gameStateService,
-              subscription: this.gameSubscriptionService,
-              combatTimeout: this.combatTimeoutService,
-              logger: this.logger,
-            },
-            {
-              gameId: dto.gameId,
-              state: result.gameState!,
-              eventType,
-              journal: [{
-                type: journalActionType(eventType),
-                playerId: userId,
-                payload: { action: actionName, input: command.input },
-                command,
-              }],
-            },
-          );
-
-          // Фильтруем приватные данные
-          const filteredState = this.gameStateService.filterPrivateData(result.gameState!, userId);
-
-          this.logger.debug(`${actionName} succeeded for game ${dto.gameId} by user ${userId}`);
-
-          return createMutationResult(filteredState);
-        } catch (error) {
-          if (
-            error instanceof BadRequestException ||
-            error instanceof ConflictException ||
-            error instanceof GraphQLError
-          ) {
-            throw error;
-          }
-          this.logger.error(`Unexpected error in ${actionName}: ${error}`);
-          throw new BadRequestException(`Unexpected error during ${actionName}`);
-        }
-      },
-      { ttl: 10000, retryCount: 1, retryDelay: 100 },
-    );
+        },
+        { ttl: 10000, retryCount: 5, retryDelay: 120 },
+      );
+    } catch (error) {
+      if (error instanceof LockAcquisitionError) {
+        this.logger.warn(`${actionName} lock contention for game ${dto.gameId}: ${error.message}`);
+        throw new GraphQLError('Игра обрабатывает другое действие — повторите запрос', {
+          extensions: { code: 'CONFLICT', ruleCode: 'STATE_CHANGED' },
+        });
+      }
+      throw error;
+    }
 
     // VS_AI: после хода человека дать боту отыграть свои действия (fire-and-forget;
     // realtime-апдейты доходят через подписку). No-op для не-VS_AI и когда боту
@@ -208,7 +223,7 @@ export class GameActionsResolver {
    * Возвращённый pendingManeuver.id нужен для завершения после выбора движения.
    */
   @Mutation(() => GameMutationResult, { name: 'beginManeuver', description: 'Начать манёвр: добрать карту и потратить одно действие' })
-  @UseGuards(GqlAuthGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
   @Throttle({ default: { limit: 30, ttl: 60000 } })
   async beginManeuver(
     @Args('input') dto: BeginManeuverDto,
@@ -220,7 +235,7 @@ export class GameActionsResolver {
 
   /** Завершить начатый манёвр; moves: [] оставляет всех бойцов на месте. */
   @Mutation(() => GameMutationResult, { name: 'maneuver', description: 'Завершить начатый манёвр: необязательные BOOST и перемещения без повторного добора' })
-  @UseGuards(GqlAuthGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
   @Throttle({ default: { limit: 30, ttl: 60000 } })
   async maneuver(
     @Args('input') dto: ManeuverDto,
@@ -238,7 +253,7 @@ export class GameActionsResolver {
 
   /** TURN_END belongs to the ending player until the exact excess is discarded. */
   @Mutation(() => GameMutationResult, { name: 'discardToLimit', description: 'Выбрать лишние карты для сброса в конце хода' })
-  @UseGuards(GqlAuthGuard, GameInProgressGuard, GamePlayerGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, GameInProgressGuard, GamePlayerGuard)
   @Throttle({ default: { limit: 30, ttl: 60000 } })
   async discardToLimit(
     @Args('input') dto: DiscardToLimitDto,
@@ -257,7 +272,7 @@ export class GameActionsResolver {
    * Движение выполняется при завершении начатого манёвра.
    */
   @Mutation(() => GameMutationResult, { name: 'moveFighter', description: 'Прямое перемещение без манёвра запрещено', deprecationReason: 'Используйте beginManeuver, затем maneuver' })
-  @UseGuards(GqlAuthGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
   @Throttle({ default: { limit: 30, ttl: 60000 } })
   async moveFighter(
     @Args('input') dto: MoveFighterDto,
@@ -283,7 +298,7 @@ export class GameActionsResolver {
    * После атаки запускается 30-секундный таймер auto-resolve
    */
   @Mutation(() => GameMutationResult, { name: 'attack', description: 'Объявить атаку на соседнего бойца (тратит 1 действие)' })
-  @UseGuards(GqlAuthGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
   @Throttle({ default: { limit: 20, ttl: 60000 } })
   async attack(
     @Args('input') dto: AttackDto,
@@ -308,7 +323,7 @@ export class GameActionsResolver {
    * Отменяет auto-resolve таймер
    */
   @Mutation(() => GameMutationResult, { name: 'playDefense', description: 'Сыграть карту защиты в ответ на атаку' })
-  @UseGuards(GqlAuthGuard, GameInProgressGuard, GamePlayerGuard, DefensePlayGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, GameInProgressGuard, GamePlayerGuard, DefensePlayGuard)
   @Throttle({ default: { limit: 20, ttl: 60000 } })
   async playDefense(
     @Args('input') dto: PlayDefenseDto,
@@ -333,7 +348,7 @@ export class GameActionsResolver {
    * Авто-эффекты применяются best-effort, карта всегда уходит в сброс
    */
   @Mutation(() => GameMutationResult, { name: 'playScheme', description: 'Разыграть scheme-карту из руки (тратит 1 действие)' })
-  @UseGuards(GqlAuthGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
   @Throttle({ default: { limit: 20, ttl: 60000 } })
   async playScheme(
     @Args('input') dto: PlaySchemeDto,
@@ -356,7 +371,7 @@ export class GameActionsResolver {
     name: 'resolvePendingEffect',
     description: 'Выбор бойца/клетки для отложенного эффекта карты (MOVE/PLACE)',
   })
-  @UseGuards(GqlAuthGuard, GameInProgressGuard, GamePlayerGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, GameInProgressGuard, GamePlayerGuard)
   @Throttle({ default: { limit: 30, ttl: 60000 } })
   async resolvePendingEffect(
     @Args('input') dto: ResolvePendingEffectDto,
@@ -379,7 +394,7 @@ export class GameActionsResolver {
     name: 'declinePendingEffect',
     description: 'Отказаться от optional-выбора (только «You may …», только голова очереди)',
   })
-  @UseGuards(GqlAuthGuard, GameInProgressGuard, GamePlayerGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, GameInProgressGuard, GamePlayerGuard)
   @Throttle({ default: { limit: 30, ttl: 60000 } })
   async declinePendingEffect(
     @Args('input') dto: DeclinePendingEffectDto,
@@ -404,7 +419,7 @@ export class GameActionsResolver {
    * Отменяет auto-resolve таймер
    */
   @Mutation(() => GameMutationResult, { name: 'resolveCombat', description: 'Разрешить бой и нанести урон' })
-  @UseGuards(GqlAuthGuard, GameInProgressGuard, GamePlayerGuard, CombatResolveGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, GameInProgressGuard, GamePlayerGuard, CombatResolveGuard)
   @Throttle({ default: { limit: 20, ttl: 60000 } })
   async resolveCombat(
     @Args('input') dto: ResolveCombatDto,
@@ -429,7 +444,7 @@ export class GameActionsResolver {
    * (можно завершить ход после манёвра, не объявляя атаку)
    */
   @Mutation(() => GameMutationResult, { name: 'endTurn', description: 'Завершить текущий ход' })
-  @UseGuards(GqlAuthGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
   @Throttle({ default: { limit: 30, ttl: 60000 } })
   async endTurn(
     @Args('input') dto: EndTurnDto,
@@ -453,7 +468,7 @@ export class GameActionsResolver {
    * Доступно в фазах ACTION_MANEUVER и ACTION_ATTACK только текущему игроку
    */
   @Mutation(() => GameMutationResult, { name: 'pass', description: 'Свободный пропуск действия запрещён правилами', deprecationReason: 'Выполните maneuver, attack или playScheme' })
-  @UseGuards(GqlAuthGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
   @Throttle({ default: { limit: 20, ttl: 60000 } })
   async pass(@Args('input') dto: PassDto, @Context() context: any): Promise<GameMutationResult> {
     const userId = getUserId(context);
@@ -475,7 +490,7 @@ export class GameActionsResolver {
    * Специальная способность героя (например, Bjorn)
    */
   @Mutation(() => GameMutationResult, { name: 'toggleDoor', description: 'Открыть или закрыть дверь' })
-  @UseGuards(GqlAuthGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
   @Throttle({ default: { limit: 30, ttl: 60000 } })
   async toggleDoor(
     @Args('input') dto: ToggleDoorDto,
@@ -503,7 +518,7 @@ export class GameActionsResolver {
     name: 'setStance',
     description: 'Сменить стойку героя (STANCE: Alice big/small, Muhammad Ali float/sting)',
   })
-  @UseGuards(GqlAuthGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard, GameInProgressGuard, GamePlayerGuard, ActionPhaseGuard)
   @Throttle({ default: { limit: 30, ttl: 60000 } })
   async setStance(
     @Args('input') dto: SetStanceDto,

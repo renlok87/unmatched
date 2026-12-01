@@ -1151,13 +1151,16 @@ FS08Rejection FS08RuleCodes::Classify(const TArray<FS08GraphQLError>& Errors, ES
   bool bRateLimited = false;
   for (const FS08GraphQLError& Error : Errors) {
     bRateLimited |= Error.HttpStatus == 429 || Error.Code == TEXT("RATE_LIMIT") ||
-                    Error.Code == TEXT("TOO_MANY_REQUESTS");
+                    Error.Code == TEXT("TOO_MANY_REQUESTS") ||
+                    Error.Message.Contains(TEXT("ThrottlerException"), ESearchCase::IgnoreCase) ||
+                    Error.Message.Contains(TEXT("Too Many Requests"), ESearchCase::IgnoreCase);
   }
   if (bRateLimited) {
     // 02 §1.1: the throttle answer - why.syncing, repeated only by the player.
     Out.WhyKey = FName(TEXT("why.syncing"));
     Out.Class = ES08RejectClass::Fixable;
     Out.bRefetch = false;
+    Out.bRateLimited = true;
     return Out;
   }
   const FS08RuleRow* Row = nullptr;

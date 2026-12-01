@@ -182,13 +182,14 @@ export class CardEffectExecutorService {
       if (currentState.phase === GamePhase.GAME_OVER) break;
       const context: EffectContext = { playerId, card, fighterId: fighter?.id };
       if (!(await passesWhen(currentState, effect, context, this.deps))) continue;
-      const before = currentState.metadata.pendingEffects?.length ?? 0;
+      const beforeIds = new Set((currentState.metadata.pendingEffects ?? []).map((p) => p.id));
       const outcome = await this.applyOneEffect(currentState, effect, context);
       currentState = applyTerminalState(outcome.state);
       appliedEffects.push(outcome.result);
       if (outcome.manual) manualEffects.push(outcome.manual);
       const pending = currentState.metadata.pendingEffects ?? [];
-      if (effect.waitForChoice && pending.length > before && index + 1 < onPlayEffects.length) {
+      const added = pending.some((p) => !beforeIds.has(p.id));
+      if (effect.waitForChoice && added && index + 1 < onPlayEffects.length) {
         currentState = {
           ...currentState,
           metadata: {
@@ -201,6 +202,10 @@ export class CardEffectExecutorService {
         };
         break;
       }
+    }
+
+    if (currentState.phase !== GamePhase.GAME_OVER) {
+      currentState = pruneHeadPendingsWithoutTargets(currentState, this.adjacencyService);
     }
 
     return { state: currentState, appliedEffects, manualEffects };
@@ -225,7 +230,7 @@ export class CardEffectExecutorService {
       if (currentState.phase === GamePhase.GAME_OVER) break;
       const context: EffectContext = contextOverride ?? { playerId, card: ctxCard, fighterId: fighter?.id };
       if (!(await passesWhen(currentState, effect, context, this.deps))) continue;
-      const pendingBefore = currentState.metadata.pendingEffects?.length ?? 0;
+      const beforeIds = new Set((currentState.metadata.pendingEffects ?? []).map((p) => p.id));
       const outcome = await this.applyOneEffect(currentState, effect, context, fromPendingId);
       currentState = applyTerminalState(outcome.state);
       appliedEffects.push(outcome.result);
@@ -234,7 +239,7 @@ export class CardEffectExecutorService {
       if (continuation && context.combat && currentState.phase !== GamePhase.GAME_OVER) {
         const isAttacker = context.playerId === context.combat.attackerPlayerId;
         let progress = updateCombatProgress(continuation, outcome, isAttacker);
-        const paused = (currentState.metadata.pendingEffects?.length ?? 0) > pendingBefore;
+        const paused = (currentState.metadata.pendingEffects ?? []).some((p) => !beforeIds.has(p.id));
         if (paused) {
           progress = {
             ...progress,
@@ -247,6 +252,10 @@ export class CardEffectExecutorService {
         currentState = { ...currentState, metadata: { ...currentState.metadata, combatEffectContinuation: progress } };
         if (paused) break;
       }
+    }
+
+    if (currentState.phase !== GamePhase.GAME_OVER) {
+      currentState = pruneHeadPendingsWithoutTargets(currentState, this.adjacencyService);
     }
 
     return { state: currentState, appliedEffects, manualEffects };
@@ -288,6 +297,9 @@ export class CardEffectExecutorService {
         currentState = applyTerminalState(outcome.state);
       }
     }
+    if (currentState.phase !== GamePhase.GAME_OVER) {
+      currentState = pruneHeadPendingsWithoutTargets(currentState, this.adjacencyService);
+    }
     return currentState;
   }
 
@@ -310,16 +322,21 @@ export class CardEffectExecutorService {
     context: EffectContext,
   ): Promise<ApplyOutcome> {
     const outcome = await this.applyOneEffectRaw(state, effect, context);
-    if ((state.metadata.pendingEffects?.length ?? 0) > 0) return outcome;
+    if (applyTerminalState(outcome.state).phase === GamePhase.GAME_OVER) return outcome;
+    const priorIds = new Set((state.metadata.pendingEffects ?? []).map((p) => p.id));
+    const addedIds = (outcome.state.metadata.pendingEffects ?? [])
+      .filter((p) => !priorIds.has(p.id))
+      .map((p) => p.id);
     const pruned = pruneHeadPendingsWithoutTargets(outcome.state, this.adjacencyService);
     if (pruned === outcome.state) return outcome;
-    const kept = pruned.metadata.pendingEffects?.length ?? 0;
+    const remainingIds = new Set((pruned.metadata.pendingEffects ?? []).map((p) => p.id));
+    const allAddedPruned = addedIds.length > 0 && addedIds.every((id) => !remainingIds.has(id));
     return {
       ...outcome,
       state: pruned,
-      result: kept > 0
-        ? outcome.result
-        : { success: false, effectId: effect.id, targetIds: [], message: NO_VALID_TARGETS_MESSAGE },
+      result: allAddedPruned
+        ? { success: false, effectId: effect.id, targetIds: [], message: NO_VALID_TARGETS_MESSAGE }
+        : outcome.result,
     };
   }
 

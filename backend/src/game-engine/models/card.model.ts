@@ -43,6 +43,8 @@ export interface Card {
   /** Кто может играть карту: 'Any'/пусто — любой боец, иначе имя бойца
    *  ('Medusa', 'Harpy'). Валидация — bannerAllows в game-rules.validator */
   readonly bannerName?: string;
+  /** Исходный слаг героя-владельца колоды (для карт в чужой руке, напр. Loki Trick) */
+  readonly sourceHeroSlug?: string;
 }
 
 /**

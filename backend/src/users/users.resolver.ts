@@ -6,6 +6,7 @@ import { ProfileService } from './profile.service';
 import { UserStatsService } from './user-stats.service';
 import { GqlAuthGuard } from '../auth/guards/gql-auth.guard';
 import { OptionalGqlAuthGuard } from '../auth/guards/optional-gql-auth.guard';
+import { GqlThrottlerGuard } from '../games/guards/gql-throttler.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { UserRole } from '@prisma/client';
 import {
@@ -149,7 +150,7 @@ export class UsersResolver {
    * Rate limited: 5 запросов в минуту
    */
   @Mutation(() => UserResponse)
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   async updateProfile(
     @Args('input') input: UpdateProfileDto,
@@ -163,7 +164,7 @@ export class UsersResolver {
    * Rate limited: 10 запросов в минуту
    */
   @Mutation(() => UserSettingsGraphql)
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
   @Throttle({ default: { limit: 10, ttl: 60000 } })
   async updateSettings(
     @Args('input') input: SettingsDto,
@@ -177,7 +178,7 @@ export class UsersResolver {
    * Rate limited: 3 запроса в минуту (чувствительная операция)
    */
   @Mutation(() => Boolean)
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
   @Throttle({ default: { limit: 3, ttl: 60000 } })
   async changePassword(
     @Args('input') input: ChangePasswordDto,
@@ -192,7 +193,7 @@ export class UsersResolver {
    * Rate limited: 2 запроса в час (критическая операция)
    */
   @Mutation(() => Boolean)
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
   @Throttle({ default: { limit: 2, ttl: 3600000 } })
   async deleteAccount(@CurrentUser() user: any): Promise<boolean> {
     await this.usersService.deleteAccount(user.id);
@@ -204,7 +205,7 @@ export class UsersResolver {
    * Rate limited: 5 запросов в минуту
    */
 @Mutation(() => String)
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   async uploadAvatar(@Args('fileUrl', { type: () => String }) fileUrl: string, @CurrentUser() user: any): Promise<string> {
     return await this.profileService.uploadAvatar(user.id, fileUrl);
@@ -215,7 +216,7 @@ export class UsersResolver {
    * Rate limited: 10 запросов в минуту
    */
   @Mutation(() => Boolean)
-  @UseGuards(GqlAuthGuard)
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
   @Throttle({ default: { limit: 10, ttl: 60000 } })
   async removeAvatar(@CurrentUser() user: any): Promise<boolean> {
     await this.profileService.removeAvatar(user.id);

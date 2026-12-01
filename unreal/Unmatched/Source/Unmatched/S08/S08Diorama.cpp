@@ -70,15 +70,25 @@ float T2MinApronUU(const FVector2D& FrameHalf, float OffsetY) {
 
 // ---------------------------------------------------------------------------------------------- P5 track B: T2b
 namespace {
+/** TBUG-015: the 5 authored boards that ship per-map MI_TableBase_T2b_<Map> instances. */
+bool IsKnownT2bMapName(const FString& MapName) {
+  const FString Lower = MapName.ToLower();
+  return Lower == TEXT("marmoreal") || Lower == TEXT("sarpedon") || Lower == TEXT("baskervillemanor") ||
+         Lower == TEXT("sherwoodforest") || Lower == TEXT("soho");
+}
+
 /** Uncooked runs (editor, automation) ask the package first: a tray that was never imported reaches no loader warning.
- *  Cooked runs load directly (the folders are always cooked; an absent asset just returns null). */
-bool TrayPackageMayExist(const TCHAR* PackagePath) {
-  return FPlatformProperties::RequiresCookedData() || FPackageName::DoesPackageExist(FString(PackagePath));
+ *  Cooked runs load known shipped assets directly; unknown future map MIs still probe DoesPackageExist to avoid SkipPackage. */
+bool TrayPackageMayExist(const TCHAR* PackagePath, bool bRequirePackageProbeInCooked = false) {
+  if (FPackageName::DoesPackageExist(FString(PackagePath))) return true;
+  return !bRequirePackageProbeInCooked && FPlatformProperties::RequiresCookedData();
 }
 
 template <typename T>
-T* TrayLoad(const FString& PackagePath) {
-  return TrayPackageMayExist(*PackagePath) ? LoadObject<T>(nullptr, *PackagePath, nullptr, LOAD_NoWarn) : nullptr;
+T* TrayLoad(const FString& PackagePath, bool bRequirePackageProbeInCooked = false) {
+  return TrayPackageMayExist(*PackagePath, bRequirePackageProbeInCooked)
+             ? LoadObject<T>(nullptr, *PackagePath, nullptr, LOAD_NoWarn)
+             : nullptr;
 }
 }  // namespace
 
@@ -142,15 +152,20 @@ ETrayT2Kind TrayT2KindOf(const UStaticMesh* Mesh) {
 
 UMaterialInterface* LoadTrayT2Material(ETrayT2Kind Kind, const FString& MapName, FString* OutPath) {
   if (OutPath) OutPath->Reset();
-  TArray<FString> Candidates;
   if (Kind == ETrayT2Kind::T2b) {
     const FString MapMi = T2bMapMaterialPath(MapName);
-    if (!MapMi.IsEmpty()) Candidates.Add(MapMi);
+    if (!MapMi.IsEmpty()) {
+      const bool bRequireProbe = !IsKnownT2bMapName(MapName);
+      if (UMaterialInterface* Mi = TrayLoad<UMaterialInterface>(MapMi, bRequireProbe)) {
+        if (OutPath) *OutPath = MapMi;
+        return Mi;
+      }
+    }
   }
-  if (const TCHAR* Shared = TrayT2MaterialPath(Kind)) Candidates.Add(Shared);
-  for (const FString& Path : Candidates) {
-    if (UMaterialInterface* Mi = TrayLoad<UMaterialInterface>(Path)) {
-      if (OutPath) *OutPath = Path;
+  if (const TCHAR* Shared = TrayT2MaterialPath(Kind)) {
+    const FString SharedPath(Shared);
+    if (UMaterialInterface* Mi = TrayLoad<UMaterialInterface>(SharedPath)) {
+      if (OutPath) *OutPath = SharedPath;
       return Mi;
     }
   }

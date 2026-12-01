@@ -1,6 +1,9 @@
 import { Injectable, Logger, Optional, Inject, forwardRef } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
-import { DistributedLockService } from '../../common/services/distributed-lock.service';
+import {
+  DistributedLockService,
+  LockAcquisitionError,
+} from '../../common/services/distributed-lock.service';
 import { GameStateService } from '../game-state.service';
 import { GameSubscriptionService } from '../game-subscription.service';
 import {
@@ -218,8 +221,11 @@ export class AiTurnService {
   private static readonly MAX_STEPS = 40;
   /** Потолок перебора запасных ответов за шаг (клетки доски, карты руки). */
   private static readonly MAX_FALLBACK_CANDIDATES = 64;
+  /** Ограничение повторов при устойчивой конкуренции за Redis-лок (защита от бесконечного цикла). */
+  private static readonly MAX_LOCK_CONTENTION_RERUNS = 2;
   private readonly inFlight = new Set<string>();
   private readonly pendingRerun = new Set<string>();
+  private readonly lockContended = new Set<string>();
 
   constructor(
     private readonly prisma: PrismaService,
@@ -243,8 +249,10 @@ export class AiTurnService {
     }
     this.inFlight.add(gameId);
     try {
+      let lockContentionReruns = 0;
       do {
         this.pendingRerun.delete(gameId);
+        this.lockContended.delete(gameId);
         const game = await this.prisma.game.findUnique({
           where: { id: gameId },
           select: { mode: true, opponentId: true, status: true },
@@ -256,6 +264,14 @@ export class AiTurnService {
         for (let step = 0; step < AiTurnService.MAX_STEPS; step++) {
           const progressed = await this.runOneStep(gameId, aiUserId);
           if (!progressed) break;
+          lockContentionReruns = 0;
+        }
+        if (this.pendingRerun.has(gameId) && this.lockContended.delete(gameId)) {
+          lockContentionReruns += 1;
+          if (lockContentionReruns > AiTurnService.MAX_LOCK_CONTENTION_RERUNS) {
+            this.pendingRerun.delete(gameId);
+            break;
+          }
         }
       } while (this.pendingRerun.has(gameId));
     } catch (e) {
@@ -263,59 +279,70 @@ export class AiTurnService {
     } finally {
       this.inFlight.delete(gameId);
       this.pendingRerun.delete(gameId);
+      this.lockContended.delete(gameId);
     }
   }
 
   /** Один шаг бота под локом. true — действие выполнено (есть прогресс). */
   private async runOneStep(gameId: string, aiUserId: string): Promise<boolean> {
-    return this.lock.withLockOptions(
-      `game:${gameId}`,
-      async () => {
-        const state = await this.stateService.loadState(gameId);
-        if (state.phase === GamePhase.GAME_OVER) return false;
+    try {
+      return await this.lock.withLockOptions(
+        `game:${gameId}`,
+        async () => {
+          const state = await this.stateService.loadState(gameId);
+          if (state.phase === GamePhase.GAME_OVER) return false;
 
-        // DET-2: one clock for the step; every candidate runs as a command at it
-        const ctx: ActionContext = { userId: aiUserId, gameId, currentState: state, now: new Date() };
-        const decided = this.decision.decide(state, aiUserId);
-        const step =
-          (decided ? await this.attempt(decided, ctx, state, false) : null) ??
-          (await this.fallback(ctx, state, aiUserId, decided));
-        if (!step) return false;
+          // DET-2: one clock for the step; every candidate runs as a command at it
+          const ctx: ActionContext = { userId: aiUserId, gameId, currentState: state, now: new Date() };
+          const decided = this.decision.decide(state, aiUserId);
+          const step =
+            (decided ? await this.attempt(decided, ctx, state, false) : null) ??
+            (await this.fallback(ctx, state, aiUserId, decided));
+          if (!step) return false;
 
-        // SEL-07: общий коммит с ручным путём. Отказ saveState пробрасывается
-        // (потеря персистентности глотать НЕЛЬЗЯ); дедлайн боя и named-CUE
-        // после коммита — best-effort: транзитный отказ Redis/PubSub не
-        // прерывает дрейн (иначе VS_AI-матч виснет), закоммиченный seq —
-        // источник истины, подписчики догонят eventsSince.
-        // GD-039 Sol6 + DET-2: журнал хода бота для eventsSince-catchup человека
-        // пишется в транзакции состояния. input с instance-id карт приватен боту:
-        // getEventsSince отдаёт input только владельцу действия (playerId).
-        // GAME_ENDED того же seq добавляет saveState.
-        const committed = step.result.gameState!;
-        await commitDecision(
-          {
-            stateService: this.stateService,
-            subscription: this.subscription,
-            combatTimeout: this.combatTimeout,
-            logger: this.logger,
-          },
-          {
-            gameId,
-            state: committed,
-            eventType: step.eventType,
-            journal: [{
-              type: journalActionType(step.eventType),
-              playerId: aiUserId,
-              payload: { action: `ai:${step.action.kind}`, input: JSON.parse(JSON.stringify(step.action)) },
-              command: step.command,
-            }],
-          },
-        );
+          // SEL-07: общий коммит с ручным путём. Отказ saveState пробрасывается
+          // (потеря персистентности глотать НЕЛЬЗЯ); дедлайн боя и named-CUE
+          // после коммита — best-effort: транзитный отказ Redis/PubSub не
+          // прерывает дрейн (иначе VS_AI-матч виснет), закоммиченный seq —
+          // источник истины, подписчики догонят eventsSince.
+          // GD-039 Sol6 + DET-2: журнал хода бота для eventsSince-catchup человека
+          // пишется в транзакции состояния. input с instance-id карт приватен боту:
+          // getEventsSince отдаёт input только владельцу действия (playerId).
+          // GAME_ENDED того же seq добавляет saveState.
+          const committed = step.result.gameState!;
+          await commitDecision(
+            {
+              stateService: this.stateService,
+              subscription: this.subscription,
+              combatTimeout: this.combatTimeout,
+              logger: this.logger,
+            },
+            {
+              gameId,
+              state: committed,
+              eventType: step.eventType,
+              journal: [{
+                type: journalActionType(step.eventType),
+                playerId: aiUserId,
+                payload: { action: `ai:${step.action.kind}`, input: JSON.parse(JSON.stringify(step.action)) },
+                command: step.command,
+              }],
+            },
+          );
 
-        return committed.phase !== GamePhase.GAME_OVER;
-      },
-      { ttl: 10000, retryCount: 2, retryDelay: 150 },
-    );
+          return committed.phase !== GamePhase.GAME_OVER;
+        },
+        { ttl: 10000, retryCount: 2, retryDelay: 150 },
+      );
+    } catch (error) {
+      if (error instanceof LockAcquisitionError) {
+        this.pendingRerun.add(gameId);
+        this.lockContended.add(gameId);
+        this.logger.debug(`AI step deferred due to lock contention for game ${gameId}`);
+        return false;
+      }
+      throw error;
+    }
   }
 
   /**

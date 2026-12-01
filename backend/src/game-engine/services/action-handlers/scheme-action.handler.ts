@@ -4,6 +4,7 @@ import type { EffectResult } from '../../effects/card-effect-executor.service';
 import { applyTerminalState } from '../../engine/terminal-state';
 import { finishPlayedTrick, isTrick } from '../../engine/loki';
 import { isLittleRed } from '../../engine/little-red-basket';
+import { pruneHeadPendingsWithoutTargets } from '../../effects/pending-targets';
 import type { PlaySchemeDto } from '../../../games/dto/gameplay.dto';
 import {
   type ActionContext,
@@ -75,7 +76,16 @@ export class SchemeActionHandler {
           }
         }
 
-        let nextState: GameState = currentState;
+        const handBefore = currentState.handZones[userId];
+        let nextState: GameState = handBefore
+          ? {
+              ...currentState,
+              handZones: {
+                ...currentState.handZones,
+                [userId]: { ...handBefore, cards: handBefore.cards.filter(c => c.id !== playedCard.id) },
+              },
+            }
+          : currentState;
         let appliedEffects: readonly EffectResult[] = [];
         if (playedCard.effects && playedCard.effects.length > 0) {
           const effectsResult = await this.deps.cardEffectExecutor.executeOnPlayEffects(
@@ -85,15 +95,24 @@ export class SchemeActionHandler {
           );
           nextState = effectsResult.state;
           appliedEffects = effectsResult.appliedEffects;
+          if (nextState.phase !== GamePhase.GAME_OVER) {
+            nextState = pruneHeadPendingsWithoutTargets(nextState, this.deps.adjacencyService);
+          }
         }
 
         const trick = isTrick(playedCard);
         const keepAsOngoing = (nextState.metadata.ongoingSchemes?.[userId] ?? []).some(
           card => card.id === playedCard.id,
         );
+        const alreadyInHand = (nextState.handZones[userId]?.cards ?? []).some(
+          card => card.id === playedCard.id,
+        );
+        const alreadyInDiscardOrCauldron =
+          (nextState.discardPiles[userId] ?? []).some(card => card.id === playedCard.id) ||
+          (nextState.metadata.cauldrons?.[userId] ?? []).some(card => card.id === playedCard.id);
         if (keepAsOngoing) {
           const handZone = nextState.handZones[userId];
-          if (handZone) {
+          if (handZone && alreadyInHand) {
             nextState = {
               ...nextState,
               handZones: {
@@ -102,12 +121,41 @@ export class SchemeActionHandler {
               },
             };
           }
-        } else {
-          nextState = await this.deps.deckManagement.discardCard(nextState, userId, playedCard.id, undefined, trick);
+        } else if (!alreadyInHand && !alreadyInDiscardOrCauldron) {
+          const handAfterEffects = nextState.handZones[userId];
+          const stateForDiscard: GameState = handAfterEffects
+            ? {
+                ...nextState,
+                handZones: {
+                  ...nextState.handZones,
+                  [userId]: { ...handAfterEffects, cards: [...handAfterEffects.cards, playedCard] },
+                },
+              }
+            : nextState;
+          nextState = await this.deps.deckManagement.discardCard(
+            stateForDiscard,
+            userId,
+            playedCard.id,
+            undefined,
+            trick,
+          );
+          const postHand = nextState.handZones[userId];
+          if (postHand && postHand.cards.some(c => c.id === playedCard.id)) {
+            nextState = {
+              ...nextState,
+              handZones: {
+                ...nextState.handZones,
+                [userId]: { ...postHand, cards: postHand.cards.filter(c => c.id !== playedCard.id) },
+              },
+            };
+          }
           if (trick) nextState = finishPlayedTrick(nextState, userId, playedCard.id) ?? nextState;
         }
 
         nextState = applyTerminalState(await this.lifecycle.triggerHeroAfterScheme(nextState, userId));
+        if (nextState.phase !== GamePhase.GAME_OVER) {
+          nextState = pruneHeadPendingsWithoutTargets(nextState, this.deps.adjacencyService);
+        }
 
         let newState: GameState = {
           ...nextState,
