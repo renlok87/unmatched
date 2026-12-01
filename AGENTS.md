@@ -47,6 +47,12 @@ Usage notes:
 </skill>
 
 <skill>
+<name>character-model-polish</name>
+<description>Доводка сырой 3D-модели персонажа (обычно статуи из Tripo3D Studio и концепт-арта) до продакшен-уровня AAA в Blender 5.x и Unreal Engine 5.9: сохранение 1:1 деталей скульпта без замыливания (Zero-Blur), разделение на независимые модули одежды и тела с 1-клик заменой тканей (Dual-UV) и скинов, перевод в симметричную A-Pose с 5-палыми кистями и 3D-глазами, pure-quad QuadriFlow, изолированное 4K-запекание, 75+ костей рига с 14 ARKit морфами, точный безгимбальный хват пропсов на USkeletalMeshSocket, UE5 Look-Dev и обязательный adversarial-аудит. Триггеры — «довести модель персонажа до ума», «доработай 3D-модель», «сделай модульного персонажа», «раздели одежду на модули / сменные ткани / скины», «исправь хват рук и пропсов», «убери эффект детской фигурки», «character model polish». НЕ для первичной генерации нового героя с нуля в Tripo и регистрации на доске (для этого — 3d-model-pipeline) и НЕ для сцен карт/окружения.</description>
+<location>project</location>
+</skill>
+
+<skill>
 <name>doc-coauthoring</name>
 <description>Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.</description>
 <location>project</location>
