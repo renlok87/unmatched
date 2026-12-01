@@ -27,7 +27,13 @@
 #include "S08BoardActor.h"
 #include "S08TraceLog.h"
 
-bool AS08FlowGameMode::ReviewHooksOn() { return FParse::Param(FCommandLine::Get(), S08ArtLook::ReviewFlagName); }
+bool AS08FlowGameMode::ReviewHooksOn() {
+#if UE_BUILD_SHIPPING
+  return false;
+#else
+  return FParse::Param(FCommandLine::Get(), S08ArtLook::ReviewFlagName);
+#endif
+}
 
 bool AS08FlowGameMode::S09RefuseProbeStep(const FS08BoardFighter& Hero) {
   if (bS09RefuseDone || !ReviewHooksOn() || !BoardActor || !Flow.IsValid()) return false;

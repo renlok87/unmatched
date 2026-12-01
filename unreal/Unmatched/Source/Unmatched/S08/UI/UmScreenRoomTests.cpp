@@ -415,8 +415,6 @@ bool FUmScreensLoadingTreeTest::RunTest(const FString& Parameters) {
   return true;
 }
 
-#endif  // WITH_AUTOMATION_TESTS
-
 
 // ------------------------------------------------------------------------------------------------ SEL (select look)
 
@@ -518,3 +516,5 @@ bool FUmScreensRoomSelectTest::RunTest(const FString& Parameters) {
   TestTrue(TEXT("gate look=sel"), R->ShotExtra().Contains(TEXT(" look=sel step=hero")));
   return true;
 }
+
+#endif  // WITH_AUTOMATION_TESTS

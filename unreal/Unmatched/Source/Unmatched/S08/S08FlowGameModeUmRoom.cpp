@@ -132,8 +132,10 @@ FString UmRmRoomKey(const FS08RoomState& R) {
 void AS08FlowGameMode::BuildUmRoom() {
   if (!UmRoomRt.IsValid()) UmRoomRt = MakeShared<FUmRoomRuntime>();
   FUmRoomRuntime& R = *UmRoomRt;
+#if !UE_BUILD_SHIPPING
   FParse::Value(FCommandLine::Get(), TEXT("S08RoomDrive="), R.Drive);
   R.Drive.ParseIntoArray(R.Steps, TEXT("+"), true);
+#endif
   if (!UmHudRoot || !UmHudRoot->Screens) return;
   const S08ArtLook::FS08SlateHudBlocks Blocks = S08ArtLook::SlateHudBlocks();
   const TWeakObjectPtr<AS08FlowGameMode> WeakThis(this);
@@ -731,6 +733,7 @@ void AS08FlowGameMode::TickUmLoading(bool bShowing) {
 // ------------------------------------------------------------------------------------------------ the evidence drive
 
 void AS08FlowGameMode::TickUmRoomDrive() {
+#if !UE_BUILD_SHIPPING
   if (!UmRoomRt.IsValid() || !Flow.IsValid() || bAuto) return;
   FUmRoomRuntime& R = *UmRoomRt;
   if (R.Steps.Num() == 0 || R.Step >= R.Steps.Num()) return;
@@ -821,4 +824,5 @@ void AS08FlowGameMode::TickUmRoomDrive() {
     FS08Trace::Write(FString::Printf(TEXT("ROOM-DRIVE unknown step=%s"), *S));
     ++R.Step;
   }
+#endif  // !UE_BUILD_SHIPPING
 }

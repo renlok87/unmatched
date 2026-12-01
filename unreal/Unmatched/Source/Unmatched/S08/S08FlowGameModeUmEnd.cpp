@@ -361,9 +361,11 @@ void AS08FlowGameMode::TickUmEndScreens() {
   }
   if (!R.bDriveParsed) {
     R.bDriveParsed = true;
+#if !UE_BUILD_SHIPPING
     FParse::Value(FCommandLine::Get(), TEXT("S08EndDrive="), R.Drive);
     R.Drive.ParseIntoArray(R.Steps, TEXT("+"), true);
     if (!R.Drive.IsEmpty()) FS08Trace::Write(FString::Printf(TEXT("ENDDRIVE plan=%s"), *R.Drive));
+#endif
   }
   if (!R.bBuilt) return;
   const double Now = UmEnNowMs();

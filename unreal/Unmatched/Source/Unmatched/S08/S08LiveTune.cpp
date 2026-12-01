@@ -263,9 +263,13 @@ FString FS08LiveResult::ToJson() const {
 namespace S08LiveTune {
 
 FString DirFromCommandLine() {
+#if UE_BUILD_SHIPPING
+  return FString();
+#else
   FString Dir;
   if (!FParse::Value(FCommandLine::Get(), S08LiveTuneSpec::DirParam, Dir)) return FString();
   return LiveNormalizeDir(Dir);
+#endif
 }
 
 bool Enabled() { return !DirFromCommandLine().IsEmpty(); }

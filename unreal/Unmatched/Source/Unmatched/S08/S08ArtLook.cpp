@@ -39,8 +39,12 @@ void SetOverrideForTest(bool bEnabled) { GOverride = bEnabled ? 1 : 0; }
 void ResetOverrideForTest() { GOverride = -1; }
 
 bool S08Markers() {
+#if UE_BUILD_SHIPPING
+  return false;
+#else
   if (GMarkersOverride >= 0) return GMarkersOverride == 1;
   return DecideMarkers(FParse::Param(FCommandLine::Get(), MarkersFlagName));
+#endif
 }
 
 void SetMarkersOverrideForTest(bool bOn) { GMarkersOverride = bOn ? 1 : 0; }

@@ -24,6 +24,8 @@
 //   info                         viewport size, DPI scale, window position, world, game mode
 #include "S08DevExec.h"
 
+#if !UE_BUILD_SHIPPING
+
 #include "Dom/JsonObject.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
@@ -385,3 +387,9 @@ FDelayedAutoRegisterHelper GDevExecRegister(EDelayedRegisterRunPhase::EndOfEngin
 }  // namespace
 
 bool S08DevExec::Active() { return GDevExec != nullptr; }
+
+#else
+
+bool S08DevExec::Active() { return false; }
+
+#endif  // !UE_BUILD_SHIPPING

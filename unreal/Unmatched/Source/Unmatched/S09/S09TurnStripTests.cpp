@@ -3,6 +3,8 @@
 // the end of the turn, the opponent's attack with my defense).
 #include "Misc/AutomationTest.h"
 
+#if WITH_AUTOMATION_TESTS
+
 #include "S09TurnStrip.h"
 
 namespace {
@@ -119,3 +121,5 @@ bool FS09TurnStripModelTest::RunTest(const FString&) {
                          "sub=1:done:action-attack,now:action-defense+mine,next:badge-conflict,next:ui-check")));
   return true;
 }
+
+#endif  // WITH_AUTOMATION_TESTS

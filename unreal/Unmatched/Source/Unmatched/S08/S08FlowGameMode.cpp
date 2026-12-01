@@ -198,7 +198,11 @@ void AS08FlowGameMode::BeginPlay() {
     // GD-038 (ACC-021): an expired session routes the player back to the
     // login screen - visible, no automatic retry anywhere.
     if (Error.Code == TEXT("SESSION_EXPIRED")) {
+#if UE_BUILD_SHIPPING
+      Toast = TEXT("session expired - sign in again");
+#else
       Toast = TEXT("session expired - sign in again (F10 panel)");
+#endif
       ToastUntil = Elapsed + 10.0f;
     }
     RefreshUi();
@@ -274,6 +278,7 @@ void AS08FlowGameMode::BeginPlay() {
   ScreenshotCapturedHandle =
       UGameViewportClient::OnScreenshotCaptured().AddUObject(this, &AS08FlowGameMode::HandleScreenshotCaptured);
 
+#if !UE_BUILD_SHIPPING
   // CLI: -S08Auto [-S08Create] [-S08HeroId=prisma-id]
   //      [-S08Maneuver] [-S08Shot=abs path] [-S08DropWsAfter=seconds]
   //      [-S08ExitAfter=seconds]. Login credentials come from the
@@ -372,6 +377,7 @@ void AS08FlowGameMode::BeginPlay() {
   FParse::Value(FCommandLine::Get(), TEXT("S09HudProbe="), S09ProbeDir);
   bS09Probe = !S09ProbeDir.IsEmpty();
   FParse::Value(FCommandLine::Get(), TEXT("S09ShotMode="), S09ShotMode);
+#endif  // !UE_BUILD_SHIPPING
 
   // ENV-MAPS live tune: the journal keeps the boot lines for the shots' bench.trace.log (off without the flag)
   if (S08LiveTune::Enabled()) FS08Trace::SetJournal(true);
@@ -386,12 +392,14 @@ void AS08FlowGameMode::BeginPlay() {
       FS08Trace::Write(FString::Printf(TEXT("RENDER preset applied=%s flag=S08RenderPreset"), *Preset));
     }
   }
+#if !UE_BUILD_SHIPPING
   // HUD icon motion v3: -S08IconGallery is backend-less too (no login, no room, no board HUD).
   if (IconGalleryBegin()) return;
   // W4-A -Bench: backend-less render bench (no login, no room, no HUD).
   // Art Tuner M1: -ArtView=<map> takes the same backend-less path (S08FlowGameModeArtView.cpp)
   if (S08ArtView::Enabled()) ArtViewBegin();
   bArtTunerFlag = S08ArtTunerSpec::Enabled();
+#endif
   bBench = FParse::Param(FCommandLine::Get(), TEXT("Bench")) || ArtView.IsValid();
   if (bBench) {
     FS08Trace::Write(TEXT("BENCH start (W4-A backend-less render bench)"));

@@ -76,8 +76,10 @@ FString UmLbBoardName(const TMap<FString, FString>& Names, const FString& Id) {
 void AS08FlowGameMode::BuildUmLobby() {
   if (!UmLobby.IsValid()) UmLobby = MakeShared<FUmLobbyRuntime>();
   FUmLobbyRuntime& R = *UmLobby;
+#if !UE_BUILD_SHIPPING
   FParse::Value(FCommandLine::Get(), TEXT("S08LobbyDrive="), R.Drive);
   R.Drive.ParseIntoArray(R.Steps, TEXT("+"), true);
+#endif
   if (S08ArtLook::SlateHudBlocks().IsSlate(FName(TEXT("lobby"))) || !UmHudRoot || !UmHudRoot->Screens) {
     FS08Trace::Write(TEXT("HUD-SCREENS lobby=slate reason=-S08SlateHud"));
     return;
@@ -303,6 +305,7 @@ void AS08FlowGameMode::TickUmLobby(bool bShowing) {
     }
   }
 
+#if !UE_BUILD_SHIPPING
   // ---- the evidence drive (review tooling): after the list answered, one step at a time
   if (R.Steps.Num() == 0 || bAuto || R.Step >= R.Steps.Num() || L->GetAlpha() < 1.0f) return;
   if (L->GetList() == EUmLobbyList::Loading) return;
@@ -367,4 +370,5 @@ void AS08FlowGameMode::TickUmLobby(bool bShowing) {
     FS08Trace::Write(FString::Printf(TEXT("LOBBY-DRIVE unknown step=%s"), *S));
     ++R.Step;
   }
+#endif  // !UE_BUILD_SHIPPING
 }

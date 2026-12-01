@@ -3,6 +3,8 @@
 // -BenchMoveDraft scene fixtures (06 §6.2). Boards: the real Marmoreal / Sarpedon bench game states only.
 #include "Misc/AutomationTest.h"
 
+#if WITH_AUTOMATION_TESTS
+
 #include "S08BoardActor.h"
 #include "S08BoardArt.h"
 #include "S08BoardModel.h"
@@ -616,3 +618,5 @@ bool FS08MoveHLBenchDraftTest::RunTest(const FString&) {
   }
   return true;
 }
+
+#endif  // WITH_AUTOMATION_TESTS

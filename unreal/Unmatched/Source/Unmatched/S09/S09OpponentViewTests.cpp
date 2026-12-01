@@ -7,6 +7,8 @@
 // and the -BenchMoveDraft lastMovement scene. Board: the real Marmoreal bench game state only.
 #include "Misc/AutomationTest.h"
 
+#if WITH_AUTOMATION_TESTS
+
 #include "S09OpponentView.h"
 #include "S09ManeuverUi.h"
 #include "S09MoveDraftView.h"
@@ -702,3 +704,5 @@ bool FS09MoveSelOpponentStatusTest::RunTest(const FString&) {
   }
   return true;
 }
+
+#endif  // WITH_AUTOMATION_TESTS

@@ -1,5 +1,9 @@
 param(
   [string]$Log = (Join-Path ([System.IO.Path]::GetTempPath()) 's08-uat.log'),
+  [ValidateSet('Development', 'Shipping')][string]$Config = 'Development',
+  # Optional custom staging root (UAT writes into <StagingRoot>\Windows). Defaults to Saved\StagedBuilds
+  # for Development and Saved\StagedBuilds-Shipping for Shipping so both packages can coexist cleanly.
+  [string]$StagingRoot = '',
   # Cook+stage the already built game binary. Use when an editor with Live
   # Coding blocks the UnmatchedEditor build step of BuildCookRun -build.
   [switch]$SkipBuild,
@@ -7,8 +11,19 @@ param(
   # packages of 2026-10-20/21 ran UBT through the unlicensed XGE (IncrediBuild standalone) executor. -AllowXGE restores it.
   [switch]$AllowXGE
 )
-# Hidden RunUAT package (Development, cook+stage+pak).
+# Hidden RunUAT package (Development or Shipping, cook+stage+pak).
 $ErrorActionPreference = 'Stop'
+# .NET HttpClient inside UAT checks Uri.Host ("[::1]") against NO_PROXY; when ::1 is already allowed on
+# loopback without brackets, add [::1] so local ZenServer oplog requests do not stall on StartZenServerForStage.
+foreach ($varName in @('NO_PROXY', 'no_proxy')) {
+  $val = [Environment]::GetEnvironmentVariable($varName)
+  if ($val) {
+    $tokens = @($val -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    if (($tokens -contains '::1') -and -not ($tokens -contains '[::1]')) {
+      [Environment]::SetEnvironmentVariable($varName, (($tokens + '[::1]') -join ','))
+    }
+  }
+}
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $Uproject = Join-Path $RepoRoot 'unreal\Unmatched\Unmatched.uproject'
 $ueRoot = if ($env:UE_ROOT) { $env:UE_ROOT } else { 'C:\Program Files\Epic Games\UE_5.9' }
@@ -45,7 +60,7 @@ if ($LASTEXITCODE -eq 0) {
 # monolithic game) against the installed engine's precompiled UnrealGame
 # objects built with WITH_RELOAD=1. The packaged client can then crash in UObject
 # class registration before the map loads, as the ART-004 v3 live run did (2026-09-28).
-if ($SkipBuild) {
+if ($SkipBuild -and $Config -eq 'Development') {
   $gameDefs = Join-Path $ProjectDir 'Intermediate\Build\Win64\x64\Unmatched\Development'
   $defs = @(Get-ChildItem -LiteralPath $gameDefs -Recurse -Filter 'SharedDefinitions.*.h' -ErrorAction SilentlyContinue)
   if ($defs.Count -eq 0) { throw "no game-target SharedDefinitions under $gameDefs; build the Unmatched game target before -SkipBuild" }
@@ -55,15 +70,40 @@ if ($SkipBuild) {
   }
 }
 
+if ($SkipBuild -and $Config -eq 'Shipping') {
+  $shipBin = Join-Path $ProjectDir 'Binaries\Win64\Unmatched-Win64-Shipping.exe'
+  if (-not (Test-Path -LiteralPath $shipBin)) {
+    throw "Shipping binary missing for -SkipBuild: $shipBin; build Unmatched Win64 Shipping first or omit -SkipBuild"
+  }
+}
+
+$resolvedStagingRoot = if ($StagingRoot) {
+  if ([System.IO.Path]::IsPathRooted($StagingRoot)) {
+    [System.IO.Path]::GetFullPath($StagingRoot)
+  } else {
+    [System.IO.Path]::GetFullPath((Join-Path $RepoRoot $StagingRoot))
+  }
+} elseif ($Config -eq 'Shipping') {
+  Join-Path $ProjectDir 'Saved\StagedBuilds-Shipping'
+} else {
+  Join-Path $ProjectDir 'Saved\StagedBuilds'
+}
+
 $argList = @(
   'BuildCookRun',
   "-project=$Uproject",
-  '-noP4', '-platform=Win64', '-clientconfig=Development',
+  '-noP4', '-platform=Win64', "-clientconfig=$Config",
   '-cook', '-stage', '-pak', '-package', '-compressed',
   $(if ($SkipBuild) { '-skipbuild' } else { '-build' }),
   '-unattended', '-nosplash',
   '-AdditionalCookerArgs=-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False'
 )
+if ($Config -eq 'Shipping' -or $StagingRoot) {
+  $argList += "-stagingdirectory=$resolvedStagingRoot"
+}
+if ($Config -eq 'Shipping') {
+  $argList += '-nodebuginfo'
+}
 if (-not $SkipBuild -and -not $AllowXGE) { $argList += '-ubtargs=-NoXGE' }
 # Wait for RunUAT itself, not for its whole process tree: `Start-Process -Wait` (PowerShell 5.1) also waits for every
 # descendant, and a UBT child that outlived UAT kept the night packages of 2026-10-20/21 waiting ~14 min after
@@ -80,12 +120,13 @@ if ($uat.ExitCode -ne 0) { throw "RunUAT failed with exit code $($uat.ExitCode);
 
 # Stamp the staged build with the source hash it was packaged from: tools/s08/sync-staged-build.ps1 copies it into
 # another checkout only when that checkout's sources hash the same (AGENTS.md "Iteration speed": one package per change).
-$staged = Join-Path $ProjectDir 'Saved\StagedBuilds\Windows'
+$staged = Join-Path $resolvedStagingRoot 'Windows'
 if (Test-Path -LiteralPath $staged) {
   . (Join-Path $PSScriptRoot 'staged-build-stamp.ps1')
   $src = Get-UnmatchedSourceHash $RepoRoot
   $stamp = [ordered]@{
     schema = 'unmatched.staged-build-stamp/1'
+    config = $Config
     commit = (git -C $RepoRoot rev-parse HEAD).Trim()
     sourceHash = $src.hash
     sourceFiles = $src.files
@@ -93,5 +134,5 @@ if (Test-Path -LiteralPath $staged) {
     skipBuild = [bool]$SkipBuild
   }
   $stamp | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $staged 'BuildStamp.json') -Encoding UTF8
-  Write-Output "STAMP sourceHash=$($src.hash) files=$($src.files)"
+  Write-Output "STAMP config=$Config staged=$staged sourceHash=$($src.hash) files=$($src.files)"
 }

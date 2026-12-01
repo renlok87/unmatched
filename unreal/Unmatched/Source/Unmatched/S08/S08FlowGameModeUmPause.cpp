@@ -97,8 +97,10 @@ int32 UmPsGraphicsLevel() {
 void AS08FlowGameMode::BuildUmPause() {
   if (!UmPauseRt.IsValid()) UmPauseRt = MakeShared<FUmPauseRuntime>();
   FUmPauseRuntime& R = *UmPauseRt;
+#if !UE_BUILD_SHIPPING
   FParse::Value(FCommandLine::Get(), TEXT("S08PauseDrive="), R.Drive);
   R.Drive.ParseIntoArray(R.Steps, TEXT("+"), true);
+#endif
   // ---- SC-26: the language of the run (before the screens draw their first texts)
   {
     const US08UserSettings* Settings = US08UserSettings::Get();

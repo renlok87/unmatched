@@ -118,7 +118,9 @@ void AS08FlowGameMode::BuildUmFlowScreens() {
   FUmFlowScreensRuntime& R = *UmFlowScreens;
   R.Blocks = S08ArtLook::SlateHudBlocks();
   R.Model.BuildCommit = UmBoot::BuildCommit();
+#if !UE_BUILD_SHIPPING
   FParse::Value(FCommandLine::Get(), TEXT("S08MenuDrive="), R.Drive);
+#endif
   // SC-02: the menu backdrop (built in the first tick, after the viewport exists)
   R.bBackdrop = UmMenuBackdrop::Wanted(R.Blocks);
   if (!R.bBackdrop) {
@@ -592,6 +594,7 @@ void AS08FlowGameMode::TickUmFlowScreens() {
     }
   }
 
+#if !UE_BUILD_SHIPPING
   // ---- the evidence drive (review tooling; the credentials come from the process environment only)
   if (R.Drive.IsEmpty() || bAuto) return;
   UUmScreenLogin* L = R.Login.Get();
@@ -693,4 +696,5 @@ void AS08FlowGameMode::TickUmFlowScreens() {
     default:
       return;
   }
+#endif  // !UE_BUILD_SHIPPING
 }

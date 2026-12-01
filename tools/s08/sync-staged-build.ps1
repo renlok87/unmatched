@@ -1,26 +1,33 @@
 param(
   # The checkout whose staged build is copied (default: the ENV-MAPS worktree).
   [string]$From = 'C:\tmp\wt-envmaps',
+  # Which packaged configuration to sync.
+  [ValidateSet('Development', 'Shipping')][string]$Config = 'Development',
   # Only report what would happen.
   [switch]$DryRun
 )
 # Copy a packaged client from a worktree into this checkout instead of repackaging (AGENTS.md "Iteration speed").
-# Refuses unless the staged build's BuildStamp.json (written by package-client.ps1) carries the same source hash as
-# this checkout (unreal/Unmatched/Source + Config + .uproject), and no client of this checkout is running.
+# Refuses unless the staged build's BuildStamp.json (written by package-client.ps1) carries the same source hash and
+# config as this checkout (unreal/Unmatched/Source + Config + .uproject), and no client of this checkout is running.
 # Content/ is not covered by the hash: sync the gitignored Content folders first (as after every integration).
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'staged-build-stamp.ps1')
 $To = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $From = (Resolve-Path $From).Path
 if ($From -eq $To) { throw "From and To are the same checkout: $To" }
-$src = Join-Path $From 'unreal\Unmatched\Saved\StagedBuilds\Windows'
-$dst = Join-Path $To 'unreal\Unmatched\Saved\StagedBuilds\Windows'
+$relStaged = if ($Config -eq 'Shipping') { 'unreal\Unmatched\Saved\StagedBuilds-Shipping\Windows' } else { 'unreal\Unmatched\Saved\StagedBuilds\Windows' }
+$src = Join-Path $From $relStaged
+$dst = Join-Path $To $relStaged
 $stampPath = Join-Path $src 'BuildStamp.json'
-if (-not (Test-Path -LiteralPath $stampPath)) { throw "no BuildStamp.json in $src (package with tools/s08/package-client.ps1 first)" }
+if (-not (Test-Path -LiteralPath $stampPath)) { throw "no BuildStamp.json in $src (package with tools/s08/package-client.ps1 -Config $Config first)" }
 $stamp = Get-Content -LiteralPath $stampPath -Raw | ConvertFrom-Json
+$stampConfig = if ($stamp.PSObject.Properties['config'] -and $stamp.config) { [string]$stamp.config } else { 'Development' }
 $mine = Get-UnmatchedSourceHash $To
-Write-Output "STAMP commit=$($stamp.commit) sourceHash=$($stamp.sourceHash) files=$($stamp.sourceFiles) builtAt=$($stamp.builtAt)"
-Write-Output "HERE  commit=$((git -C $To rev-parse HEAD).Trim()) sourceHash=$($mine.hash) files=$($mine.files)"
+Write-Output "STAMP config=$stampConfig commit=$($stamp.commit) sourceHash=$($stamp.sourceHash) files=$($stamp.sourceFiles) builtAt=$($stamp.builtAt)"
+Write-Output "HERE  config=$Config commit=$((git -C $To rev-parse HEAD).Trim()) sourceHash=$($mine.hash) files=$($mine.files)"
+if ($stampConfig -ne $Config) {
+  throw "staged build config mismatch: stamp has '$stampConfig', requested '$Config'"
+}
 if ($stamp.sourceHash -ne $mine.hash) {
   throw 'source hash differs: the staged build was not made from this checkout''s sources - integrate first or repackage'
 }
