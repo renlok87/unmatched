@@ -4,12 +4,14 @@
   "boardName": "Globe Theatre",
   "boardNameRu": "Театр «Глобус»",
   "set": "Slings and Arrows",
+  "boardId": "c4afddd6965bc7dae56265d0b",
   "deTopology": {
     "field": "GlobeTheatre",
     "cells": 32,
     "zones": 10,
     "starts": 4,
-    "specialMapRules": "none (standard core Unmatched rules; 10 compact pocket zones ringing the thrust stage and pit)"
+    "specialMapRules": "none (standard core Unmatched rules; 10 compact pocket zones ringing the thrust stage and pit)",
+    "edges": 49
   },
   "heroes": [
     "Hamlet",
@@ -36,7 +38,14 @@
   "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18: 8064×4536 T_GlobeTheatre_ConceptPlateB + AnimMask RGBA с мерцанием жаровен/факелов, колыханием флага, занавесов и английских дубов + 38 внешних PBR-пропсов; откат -NoConceptPaste → lit3d). На южной ближней полосе (Y > 312.67, |X| < 469.67) строгий потолок ≤ 25 UU: брусчатка Бэнксайда с низкой дубовой оградой (21 UU), скамья (24 UU), корзины орехов, бочки эля и бухты сценических канатов.",
   "scopeNoteRu": "Полный визуальный аудит официального эскиза globe-theatre.webp (32 клетки, 10 зон, 4 старта, логотип в левом ВЕРХНЕМ углу под зачистку), 38-пропсовый кит и 100% бесплатный CC0/CC-BY план ассетов (0 кредитов Tripo, 0 NoAI и 0 AI-generated листингов; включена подлинная фотограмметрия елизаветинского Лондона 1595 года St Bartholomew's Gatehouse!). Топология globe-theatre.topology.json и сборка UE 5.9 выполняются на следующем этапе.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/Rzqy2iT4Lt5EunE-iE1wy.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/globe-theatre/globe-theatre-movement.png",
+      "title": "Схема графа перемещения Театр «Глобус» (32 клетки, 49 связей, 10 зон, 4 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
@@ -56,5 +65,6 @@
     },
     "audioTonic": "A (A Dorian / Elizabethan lute, viol da gamba & recorder consort, 86-94 BPM)",
     "ambientPointSfxMax": 3
-  }
+  },
+  "graphFile": "globe-theatre.graph.json"
 }

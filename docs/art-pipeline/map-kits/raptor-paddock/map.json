@@ -4,11 +4,14 @@
   "boardName": "Raptor Paddock",
   "boardNameRu": "Загон велоцирапторов",
   "set": "Jurassic Park - Ingen vs. Raptors",
+  "boardId": "c9c017740c89004fde863e5a0",
   "deTopology": {
     "field": "RaptorPaddock",
     "cells": 28,
     "zones": 6,
-    "oneWayPaths": 6
+    "oneWayPaths": 6,
+    "edges": 47,
+    "starts": 2
   },
   "heroes": [
     "Raptors",
@@ -30,7 +33,14 @@
   "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18, как Marmoreal ENV-U16 и Soho Review-28: 4K плита 891.333×494.667 UU + 20% outpaint + AnimMask RGBA + ~38 внешних 3D-пропсов; откат lit3d при T5 > 6 px). Компактный формат 2p (1337×742 px) даёт расширенные фартуки на подносе T2: Север 243.67 UU (смотровая башня, кран-балка, стальной трап), Восток/Запад 310.33 UU (стена пальм/монстер, дизель-генератор, бетонные ступени и ящик Малдуна), Юг 153.67 UU (вулканический дренажный откос строго ≤ 22 UU).",
   "scopeNoteRu": "Полный аудит локации, освещения, VFX/SFX, 38-пропсовый набор и каталог бесплатных реалистичных 3D-ассетов (0 кредитов Tripo). В UE5 и S08ArtBoardProfiles.json изменения пока не вносятся — черновик профиля в audit.md §8.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/UwnVaagt0fbTu0cm-PZ9A.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/raptor-paddock/raptor-paddock-movement.png",
+      "title": "Схема графа перемещения Загон велоцирапторов (28 клеток, 47 связей, 6 зон, 2 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
@@ -79,5 +89,6 @@
     ],
     "musicTonic": "A",
     "musicMode": "A Phrygian / tense jungle percussion & low strings"
-  }
+  },
+  "graphFile": "raptor-paddock.graph.json"
 }

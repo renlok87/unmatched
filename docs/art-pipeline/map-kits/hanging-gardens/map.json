@@ -4,12 +4,14 @@
   "boardName": "Hanging Gardens",
   "boardNameRu": "Висячие сады",
   "set": "Battle of Legends, Volume Two",
+  "boardId": "c71a64d31063a846ab0b4e4a7",
   "deTopology": {
     "field": "HangingGardens",
     "cells": 33,
     "zones": 8,
     "starts": 4,
-    "highGroundArrows": 19
+    "highGroundArrows": 20,
+    "edges": 49
   },
   "heroes": [
     "Achilles",
@@ -33,7 +35,14 @@
   "backdropRu": "Рекомендуемый режим — paste (T_HangingGardens_ConceptPlateB 8064×4536 + AnimMask RGBA + шейдер потоков акведуков) с 40 внешними 3D PBR-пропсами по периметру (запасной вариант — lit3d, если ярусная аркада севера потребует усиленного параллакса на K2×1.6). Вся 4K-плита хранит 33 круга, 19 стрелок возвышенности (+1) и ступени строго внутри GameMask_4K. Южная ближняя полоса (Y > 312.67, |X| < 469.67) строго ≤ 25 UU (сливной парапет ≤ 22 UU и каскад водопада, падающий вниз до Z = -260 UU).",
   "scopeNoteRu": "Полный визуальный аудит эскиза Battle of Legends Vol. 2, официальный разбор механики High Ground (+1), 40-пропсовый фотореалистичный вавилонский PBR-комплект и 100% проверенный каталог бесплатных CC0/CC-BY/AI-allowed ассетов (включая музейные сканы львов ворот Иштар, ламассу Персеполя, амфору CC0 и HD-пальмы; 0 кредитов Tripo, 0 NoAI-паков).",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/jQMcOtSeK_Wg0BCUy1vDe.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/hanging-gardens/hanging-gardens-movement.png",
+      "title": "Схема графа перемещения Висячие сады (33 клетки, 49 связей, 8 зон, 4 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
@@ -54,5 +63,6 @@
       "blender_procedural": 10,
       "custom_tripo": 0
     }
-  }
+  },
+  "graphFile": "hanging-gardens.graph.json"
 }

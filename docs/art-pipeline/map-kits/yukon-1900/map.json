@@ -4,9 +4,11 @@
   "boardName": "Yukon 1900",
   "boardNameRu": "Юкон 1900",
   "set": "Robin Hood vs Bigfoot (Yukon 1900 promo variant)",
+  "boardId": "c2ed90f6e580748190b8cc8c9",
   "deTopology": {
     "field": "Yukon1900",
     "cells": 31,
+    "edges": 41,
     "zones": 7
   },
   "heroes": [
@@ -30,8 +32,16 @@
   "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18: 4K плита 891.333×494.667 UU + AnimMask RGBA с живым течением бирюзового ручья + 38 внешних 3D-пропсов; откат lit3d при T5 > 6 px). Компактные фартуки на подносе T2: Север 243.67 UU (исток бирюзового ручья, промывочный лоток, мостик старателей, штабель шпал, палатка), Восток/СВ 310.33 UU (узкоколейка, деревянный виадук, дрезина, грузовая платформа с брёвнами, водонапорная башня, стрелочный фонарь, рудная вагонетка, ящик динамита и изумрудные ели), Запад 310.33 UU (гранитный утёс и огненные осины), Юг 153.67 UU (мокрая галька выходящего ручья, перекат и щебень строго ≤ 22 UU).",
   "scopeNoteRu": "Полный самостоятельный аудит варианта Yukon 1900 с явным разведением от yukon, 38-пропсовый ж/д и приисковый набор, спасение смежных пар ΔE76 и 100% проверенные бесплатные CC0/CC-BY модели (0 кредитов Tripo). Дефолты UE5 и S08ArtBoardProfiles.json не затрагиваются.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/y2s7RNI0dMCdxd47wSHBZ.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/yukon-1900/yukon-1900-movement.png",
+      "title": "Схема графа перемещения Юкона 1900 (31 клетка, 41 связь, +2 среза vs Yukon, 7 зон, 2 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
+  "graphFile": "yukon-1900.graph.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
   "realismBar": "photorealistic-pbr-klondike-1900-railroad-glacial-creek-diorama",

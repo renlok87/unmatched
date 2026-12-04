@@ -1,0 +1,1585 @@
+{
+ "schema": "unmatched.board-topology/1",
+ "map": "king-solomons-mine",
+ "name": "King Solomon's Mine",
+ "set": "houdini-vs-the-genie",
+ "boardId": "cdbb1c285d98a45bf18b1ae53",
+ "status": "authored",
+ "imageUrl": null,
+ "uuPerPx": 0.6666666666666666,
+ "spaceRadiusPx": 63,
+ "lattice": {
+  "width": 7,
+  "height": 5
+ },
+ "zones": [
+  {
+   "key": "blue",
+   "color": "#4E6171"
+  },
+  {
+   "key": "brown",
+   "color": "#3F2519"
+  },
+  {
+   "key": "gold",
+   "color": "#AE7D3A"
+  },
+  {
+   "key": "gray",
+   "color": "#66635F"
+  },
+  {
+   "key": "green",
+   "color": "#6F8B78"
+  },
+  {
+   "key": "red",
+   "color": "#7A2032"
+  },
+  {
+   "key": "yellow",
+   "color": "#DEC492"
+  }
+ ],
+ "spaces": [
+  {
+   "id": "KS01",
+   "x": 0,
+   "y": 0,
+   "layout": {
+    "x": 113.0,
+    "y": 135.0
+   },
+   "zones": [
+    "gold"
+   ],
+   "start": null,
+   "links": [
+    "KS02"
+   ]
+  },
+  {
+   "id": "KS02",
+   "x": 1,
+   "y": 0,
+   "layout": {
+    "x": 261.0,
+    "y": 103.0
+   },
+   "zones": [
+    "gold"
+   ],
+   "start": null,
+   "links": [
+    "KS01",
+    "KS08",
+    "KS09"
+   ]
+  },
+  {
+   "id": "KS03",
+   "x": 2,
+   "y": 0,
+   "layout": {
+    "x": 438.9,
+    "y": 117.7
+   },
+   "zones": [
+    "gold",
+    "red",
+    "yellow"
+   ],
+   "start": null,
+   "links": [
+    "KS09",
+    "KS10"
+   ]
+  },
+  {
+   "id": "KS04",
+   "x": 3,
+   "y": 0,
+   "layout": {
+    "x": 683.1,
+    "y": 126.6
+   },
+   "zones": [
+    "red",
+    "yellow"
+   ],
+   "start": null,
+   "links": [
+    "KS10",
+    "KS11",
+    "KS12"
+   ]
+  },
+  {
+   "id": "KS05",
+   "x": 4,
+   "y": 0,
+   "layout": {
+    "x": 857.1,
+    "y": 136.6
+   },
+   "zones": [
+    "gray",
+    "yellow"
+   ],
+   "start": null,
+   "links": [
+    "KS06",
+    "KS12"
+   ]
+  },
+  {
+   "id": "KS06",
+   "x": 5,
+   "y": 0,
+   "layout": {
+    "x": 1045.1,
+    "y": 117.6
+   },
+   "zones": [
+    "gray",
+    "yellow"
+   ],
+   "start": null,
+   "links": [
+    "KS05",
+    "KS07",
+    "KS13"
+   ]
+  },
+  {
+   "id": "KS07",
+   "x": 6,
+   "y": 0,
+   "layout": {
+    "x": 1208.1,
+    "y": 120.6
+   },
+   "zones": [
+    "gray",
+    "yellow"
+   ],
+   "start": 2,
+   "links": [
+    "KS06",
+    "KS13",
+    "KS14"
+   ]
+  },
+  {
+   "id": "KS08",
+   "x": 0,
+   "y": 1,
+   "layout": {
+    "x": 194.0,
+    "y": 268.0
+   },
+   "zones": [
+    "gold"
+   ],
+   "start": null,
+   "links": [
+    "KS02",
+    "KS09",
+    "KS15"
+   ]
+  },
+  {
+   "id": "KS09",
+   "x": 1,
+   "y": 1,
+   "layout": {
+    "x": 356.0,
+    "y": 268.0
+   },
+   "zones": [
+    "gold"
+   ],
+   "start": null,
+   "links": [
+    "KS02",
+    "KS03",
+    "KS08"
+   ]
+  },
+  {
+   "id": "KS10",
+   "x": 2,
+   "y": 1,
+   "layout": {
+    "x": 541.1,
+    "y": 226.6
+   },
+   "zones": [
+    "red",
+    "yellow"
+   ],
+   "start": null,
+   "links": [
+    "KS03",
+    "KS04",
+    "KS11"
+   ]
+  },
+  {
+   "id": "KS11",
+   "x": 3,
+   "y": 1,
+   "layout": {
+    "x": 673.0,
+    "y": 285.5
+   },
+   "zones": [
+    "blue",
+    "red"
+   ],
+   "start": null,
+   "links": [
+    "KS04",
+    "KS10",
+    "KS12",
+    "KS17",
+    "KS21"
+   ]
+  },
+  {
+   "id": "KS12",
+   "x": 4,
+   "y": 1,
+   "layout": {
+    "x": 818.0,
+    "y": 283.0
+   },
+   "zones": [
+    "red"
+   ],
+   "start": null,
+   "links": [
+    "KS04",
+    "KS05",
+    "KS11"
+   ]
+  },
+  {
+   "id": "KS13",
+   "x": 5,
+   "y": 1,
+   "layout": {
+    "x": 1051.1,
+    "y": 277.9
+   },
+   "zones": [
+    "gray",
+    "green"
+   ],
+   "start": null,
+   "links": [
+    "KS06",
+    "KS07",
+    "KS14"
+   ]
+  },
+  {
+   "id": "KS14",
+   "x": 6,
+   "y": 1,
+   "layout": {
+    "x": 1232.1,
+    "y": 291.9
+   },
+   "zones": [
+    "gray",
+    "green"
+   ],
+   "start": null,
+   "links": [
+    "KS07",
+    "KS13",
+    "KS23"
+   ]
+  },
+  {
+   "id": "KS15",
+   "x": 0,
+   "y": 2,
+   "layout": {
+    "x": 149.0,
+    "y": 405.5
+   },
+   "zones": [
+    "brown",
+    "gold"
+   ],
+   "start": null,
+   "links": [
+    "KS08",
+    "KS16",
+    "KS18",
+    "KS24"
+   ]
+  },
+  {
+   "id": "KS16",
+   "x": 1,
+   "y": 2,
+   "layout": {
+    "x": 339.0,
+    "y": 434.5
+   },
+   "zones": [
+    "blue",
+    "brown"
+   ],
+   "start": null,
+   "links": [
+    "KS15",
+    "KS18",
+    "KS25"
+   ]
+  },
+  {
+   "id": "KS17",
+   "x": 2,
+   "y": 2,
+   "layout": {
+    "x": 517.8,
+    "y": 409.6
+   },
+   "zones": [
+    "blue",
+    "brown",
+    "red"
+   ],
+   "start": null,
+   "links": [
+    "KS11",
+    "KS19"
+   ]
+  },
+  {
+   "id": "KS18",
+   "x": 1,
+   "y": 3,
+   "layout": {
+    "x": 230.0,
+    "y": 527.0
+   },
+   "zones": [
+    "brown"
+   ],
+   "start": 1,
+   "links": [
+    "KS15",
+    "KS16",
+    "KS24",
+    "KS25"
+   ]
+  },
+  {
+   "id": "KS19",
+   "x": 2,
+   "y": 3,
+   "layout": {
+    "x": 520.0,
+    "y": 577.5
+   },
+   "zones": [
+    "blue",
+    "brown"
+   ],
+   "start": null,
+   "links": [
+    "KS17",
+    "KS20",
+    "KS25",
+    "KS26"
+   ]
+  },
+  {
+   "id": "KS20",
+   "x": 3,
+   "y": 3,
+   "layout": {
+    "x": 657.0,
+    "y": 463.5
+   },
+   "zones": [
+    "blue",
+    "red"
+   ],
+   "start": null,
+   "links": [
+    "KS19",
+    "KS26"
+   ]
+  },
+  {
+   "id": "KS21",
+   "x": 4,
+   "y": 3,
+   "layout": {
+    "x": 821.0,
+    "y": 489.0
+   },
+   "zones": [
+    "blue"
+   ],
+   "start": null,
+   "links": [
+    "KS11",
+    "KS27"
+   ]
+  },
+  {
+   "id": "KS22",
+   "x": 5,
+   "y": 3,
+   "layout": {
+    "x": 1012.0,
+    "y": 479.9
+   },
+   "zones": [
+    "blue",
+    "green"
+   ],
+   "start": null,
+   "links": [
+    "KS23",
+    "KS28"
+   ]
+  },
+  {
+   "id": "KS23",
+   "x": 6,
+   "y": 3,
+   "layout": {
+    "x": 1215.1,
+    "y": 481.9
+   },
+   "zones": [
+    "gray",
+    "green"
+   ],
+   "start": null,
+   "links": [
+    "KS14",
+    "KS22",
+    "KS28",
+    "KS29"
+   ]
+  },
+  {
+   "id": "KS24",
+   "x": 0,
+   "y": 4,
+   "layout": {
+    "x": 117.0,
+    "y": 612.0
+   },
+   "zones": [
+    "brown"
+   ],
+   "start": null,
+   "links": [
+    "KS15",
+    "KS18",
+    "KS25"
+   ]
+  },
+  {
+   "id": "KS25",
+   "x": 1,
+   "y": 4,
+   "layout": {
+    "x": 338.0,
+    "y": 633.5
+   },
+   "zones": [
+    "blue",
+    "brown"
+   ],
+   "start": null,
+   "links": [
+    "KS16",
+    "KS18",
+    "KS19",
+    "KS24"
+   ]
+  },
+  {
+   "id": "KS26",
+   "x": 3,
+   "y": 4,
+   "layout": {
+    "x": 651.0,
+    "y": 660.0
+   },
+   "zones": [
+    "blue"
+   ],
+   "start": null,
+   "links": [
+    "KS19",
+    "KS20",
+    "KS27"
+   ]
+  },
+  {
+   "id": "KS27",
+   "x": 4,
+   "y": 4,
+   "layout": {
+    "x": 834.0,
+    "y": 644.0
+   },
+   "zones": [
+    "blue"
+   ],
+   "start": null,
+   "links": [
+    "KS21",
+    "KS26"
+   ]
+  },
+  {
+   "id": "KS28",
+   "x": 5,
+   "y": 4,
+   "layout": {
+    "x": 1054.0,
+    "y": 638.9
+   },
+   "zones": [
+    "blue",
+    "green"
+   ],
+   "start": null,
+   "links": [
+    "KS22",
+    "KS23",
+    "KS29"
+   ]
+  },
+  {
+   "id": "KS29",
+   "x": 6,
+   "y": 4,
+   "layout": {
+    "x": 1221.0,
+    "y": 651.0
+   },
+   "zones": [
+    "green"
+   ],
+   "start": null,
+   "links": [
+    "KS23",
+    "KS28"
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "KS01",
+   "KS02"
+  ],
+  [
+   "KS02",
+   "KS08"
+  ],
+  [
+   "KS02",
+   "KS09"
+  ],
+  [
+   "KS03",
+   "KS09"
+  ],
+  [
+   "KS03",
+   "KS10"
+  ],
+  [
+   "KS04",
+   "KS10"
+  ],
+  [
+   "KS04",
+   "KS11"
+  ],
+  [
+   "KS04",
+   "KS12"
+  ],
+  [
+   "KS05",
+   "KS06"
+  ],
+  [
+   "KS05",
+   "KS12"
+  ],
+  [
+   "KS06",
+   "KS07"
+  ],
+  [
+   "KS06",
+   "KS13"
+  ],
+  [
+   "KS07",
+   "KS13"
+  ],
+  [
+   "KS07",
+   "KS14"
+  ],
+  [
+   "KS08",
+   "KS09"
+  ],
+  [
+   "KS08",
+   "KS15"
+  ],
+  [
+   "KS10",
+   "KS11"
+  ],
+  [
+   "KS11",
+   "KS12"
+  ],
+  [
+   "KS11",
+   "KS17"
+  ],
+  [
+   "KS11",
+   "KS21"
+  ],
+  [
+   "KS13",
+   "KS14"
+  ],
+  [
+   "KS14",
+   "KS23"
+  ],
+  [
+   "KS15",
+   "KS16"
+  ],
+  [
+   "KS15",
+   "KS18"
+  ],
+  [
+   "KS15",
+   "KS24"
+  ],
+  [
+   "KS16",
+   "KS18"
+  ],
+  [
+   "KS16",
+   "KS25"
+  ],
+  [
+   "KS17",
+   "KS19"
+  ],
+  [
+   "KS18",
+   "KS24"
+  ],
+  [
+   "KS18",
+   "KS25"
+  ],
+  [
+   "KS19",
+   "KS20"
+  ],
+  [
+   "KS19",
+   "KS25"
+  ],
+  [
+   "KS19",
+   "KS26"
+  ],
+  [
+   "KS20",
+   "KS26"
+  ],
+  [
+   "KS21",
+   "KS27"
+  ],
+  [
+   "KS22",
+   "KS23"
+  ],
+  [
+   "KS22",
+   "KS28"
+  ],
+  [
+   "KS23",
+   "KS28"
+  ],
+  [
+   "KS23",
+   "KS29"
+  ],
+  [
+   "KS24",
+   "KS25"
+  ],
+  [
+   "KS26",
+   "KS27"
+  ],
+  [
+   "KS28",
+   "KS29"
+  ]
+ ],
+ "crossings": [],
+ "cells": [
+  {
+   "x": 0,
+   "y": 0,
+   "layout": {
+    "x": 113.0,
+    "y": 135.0
+   },
+   "zones": [
+    "gold"
+   ],
+   "spaceId": "KS01",
+   "links": [
+    {
+     "x": 1,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "layout": {
+    "x": 261.0,
+    "y": 103.0
+   },
+   "zones": [
+    "gold"
+   ],
+   "spaceId": "KS02",
+   "links": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 1
+    },
+    {
+     "x": 1,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "layout": {
+    "x": 438.9,
+    "y": 117.7
+   },
+   "zones": [
+    "gold",
+    "red",
+    "yellow"
+   ],
+   "spaceId": "KS03",
+   "links": [
+    {
+     "x": 1,
+     "y": 1
+    },
+    {
+     "x": 2,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "layout": {
+    "x": 683.1,
+    "y": 126.6
+   },
+   "zones": [
+    "red",
+    "yellow"
+   ],
+   "spaceId": "KS04",
+   "links": [
+    {
+     "x": 2,
+     "y": 1
+    },
+    {
+     "x": 3,
+     "y": 1
+    },
+    {
+     "x": 4,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "layout": {
+    "x": 857.1,
+    "y": 136.6
+   },
+   "zones": [
+    "gray",
+    "yellow"
+   ],
+   "spaceId": "KS05",
+   "links": [
+    {
+     "x": 5,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "layout": {
+    "x": 1045.1,
+    "y": 117.6
+   },
+   "zones": [
+    "gray",
+    "yellow"
+   ],
+   "spaceId": "KS06",
+   "links": [
+    {
+     "x": 4,
+     "y": 0
+    },
+    {
+     "x": 6,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "layout": {
+    "x": 1208.1,
+    "y": 120.6
+   },
+   "zones": [
+    "gray",
+    "yellow"
+   ],
+   "spaceId": "KS07",
+   "start": 2,
+   "links": [
+    {
+     "x": 5,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 1
+    },
+    {
+     "x": 6,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "layout": {
+    "x": 194.0,
+    "y": 268.0
+   },
+   "zones": [
+    "gold"
+   ],
+   "spaceId": "KS08",
+   "links": [
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 1
+    },
+    {
+     "x": 0,
+     "y": 2
+    }
+   ]
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "layout": {
+    "x": 356.0,
+    "y": 268.0
+   },
+   "zones": [
+    "gold"
+   ],
+   "spaceId": "KS09",
+   "links": [
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "layout": {
+    "x": 541.1,
+    "y": 226.6
+   },
+   "zones": [
+    "red",
+    "yellow"
+   ],
+   "spaceId": "KS10",
+   "links": [
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "layout": {
+    "x": 673.0,
+    "y": 285.5
+   },
+   "zones": [
+    "blue",
+    "red"
+   ],
+   "spaceId": "KS11",
+   "links": [
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 1
+    },
+    {
+     "x": 4,
+     "y": 1
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 4,
+     "y": 3
+    }
+   ]
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "layout": {
+    "x": 818.0,
+    "y": 283.0
+   },
+   "zones": [
+    "red"
+   ],
+   "spaceId": "KS12",
+   "links": [
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "layout": {
+    "x": 1051.1,
+    "y": 277.9
+   },
+   "zones": [
+    "gray",
+    "green"
+   ],
+   "spaceId": "KS13",
+   "links": [
+    {
+     "x": 5,
+     "y": 0
+    },
+    {
+     "x": 6,
+     "y": 0
+    },
+    {
+     "x": 6,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 6,
+   "y": 1,
+   "layout": {
+    "x": 1232.1,
+    "y": 291.9
+   },
+   "zones": [
+    "gray",
+    "green"
+   ],
+   "spaceId": "KS14",
+   "links": [
+    {
+     "x": 6,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 1
+    },
+    {
+     "x": 6,
+     "y": 3
+    }
+   ]
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "layout": {
+    "x": 149.0,
+    "y": 405.5
+   },
+   "zones": [
+    "brown",
+    "gold"
+   ],
+   "spaceId": "KS15",
+   "links": [
+    {
+     "x": 0,
+     "y": 1
+    },
+    {
+     "x": 1,
+     "y": 2
+    },
+    {
+     "x": 1,
+     "y": 3
+    },
+    {
+     "x": 0,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "layout": {
+    "x": 339.0,
+    "y": 434.5
+   },
+   "zones": [
+    "blue",
+    "brown"
+   ],
+   "spaceId": "KS16",
+   "links": [
+    {
+     "x": 0,
+     "y": 2
+    },
+    {
+     "x": 1,
+     "y": 3
+    },
+    {
+     "x": 1,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "layout": {
+    "x": 517.8,
+    "y": 409.6
+   },
+   "zones": [
+    "blue",
+    "brown",
+    "red"
+   ],
+   "spaceId": "KS17",
+   "links": [
+    {
+     "x": 3,
+     "y": 1
+    },
+    {
+     "x": 2,
+     "y": 3
+    }
+   ]
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "isObstacle": true
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "isObstacle": true
+  },
+  {
+   "x": 5,
+   "y": 2,
+   "isObstacle": true
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "isObstacle": true
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "isObstacle": true
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "layout": {
+    "x": 230.0,
+    "y": 527.0
+   },
+   "zones": [
+    "brown"
+   ],
+   "spaceId": "KS18",
+   "start": 1,
+   "links": [
+    {
+     "x": 0,
+     "y": 2
+    },
+    {
+     "x": 1,
+     "y": 2
+    },
+    {
+     "x": 0,
+     "y": 4
+    },
+    {
+     "x": 1,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "layout": {
+    "x": 520.0,
+    "y": 577.5
+   },
+   "zones": [
+    "blue",
+    "brown"
+   ],
+   "spaceId": "KS19",
+   "links": [
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 3,
+     "y": 3
+    },
+    {
+     "x": 1,
+     "y": 4
+    },
+    {
+     "x": 3,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "layout": {
+    "x": 657.0,
+    "y": 463.5
+   },
+   "zones": [
+    "blue",
+    "red"
+   ],
+   "spaceId": "KS20",
+   "links": [
+    {
+     "x": 2,
+     "y": 3
+    },
+    {
+     "x": 3,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "layout": {
+    "x": 821.0,
+    "y": 489.0
+   },
+   "zones": [
+    "blue"
+   ],
+   "spaceId": "KS21",
+   "links": [
+    {
+     "x": 3,
+     "y": 1
+    },
+    {
+     "x": 4,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "layout": {
+    "x": 1012.0,
+    "y": 479.9
+   },
+   "zones": [
+    "blue",
+    "green"
+   ],
+   "spaceId": "KS22",
+   "links": [
+    {
+     "x": 6,
+     "y": 3
+    },
+    {
+     "x": 5,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 6,
+   "y": 3,
+   "layout": {
+    "x": 1215.1,
+    "y": 481.9
+   },
+   "zones": [
+    "gray",
+    "green"
+   ],
+   "spaceId": "KS23",
+   "links": [
+    {
+     "x": 6,
+     "y": 1
+    },
+    {
+     "x": 5,
+     "y": 3
+    },
+    {
+     "x": 5,
+     "y": 4
+    },
+    {
+     "x": 6,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "layout": {
+    "x": 117.0,
+    "y": 612.0
+   },
+   "zones": [
+    "brown"
+   ],
+   "spaceId": "KS24",
+   "links": [
+    {
+     "x": 0,
+     "y": 2
+    },
+    {
+     "x": 1,
+     "y": 3
+    },
+    {
+     "x": 1,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "layout": {
+    "x": 338.0,
+    "y": 633.5
+   },
+   "zones": [
+    "blue",
+    "brown"
+   ],
+   "spaceId": "KS25",
+   "links": [
+    {
+     "x": 1,
+     "y": 2
+    },
+    {
+     "x": 1,
+     "y": 3
+    },
+    {
+     "x": 2,
+     "y": 3
+    },
+    {
+     "x": 0,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "isObstacle": true
+  },
+  {
+   "x": 3,
+   "y": 4,
+   "layout": {
+    "x": 651.0,
+    "y": 660.0
+   },
+   "zones": [
+    "blue"
+   ],
+   "spaceId": "KS26",
+   "links": [
+    {
+     "x": 2,
+     "y": 3
+    },
+    {
+     "x": 3,
+     "y": 3
+    },
+    {
+     "x": 4,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "layout": {
+    "x": 834.0,
+    "y": 644.0
+   },
+   "zones": [
+    "blue"
+   ],
+   "spaceId": "KS27",
+   "links": [
+    {
+     "x": 4,
+     "y": 3
+    },
+    {
+     "x": 3,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 5,
+   "y": 4,
+   "layout": {
+    "x": 1054.0,
+    "y": 638.9
+   },
+   "zones": [
+    "blue",
+    "green"
+   ],
+   "spaceId": "KS28",
+   "links": [
+    {
+     "x": 5,
+     "y": 3
+    },
+    {
+     "x": 6,
+     "y": 3
+    },
+    {
+     "x": 6,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "layout": {
+    "x": 1221.0,
+    "y": 651.0
+   },
+   "zones": [
+    "green"
+   ],
+   "spaceId": "KS29",
+   "links": [
+    {
+     "x": 6,
+     "y": 3
+    },
+    {
+     "x": 5,
+     "y": 4
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "spaces": 29,
+  "edges": 42,
+  "zoneCellCounts": {
+   "blue": 11,
+   "brown": 7,
+   "gold": 6,
+   "gray": 6,
+   "green": 6,
+   "red": 7,
+   "yellow": 6
+  },
+  "multizoneCells": 18,
+  "starts": {
+   "1": "KS18",
+   "2": "KS07"
+  }
+ },
+ "source": {
+  "image": "scraped-data/derived/maps/king-solomons-mine/authored-field.png",
+  "sha256": "f9eb496fac8fbf581f4cf44048972451a086f26e78f244c3f065021af3d4cb3a",
+  "size": [
+   1337,
+   742
+  ],
+  "provenance": {
+   "kind": "authored",
+   "graphFile": "docs/art-pipeline/map-kits/king-solomons-mine/king-solomons-mine.graph.json",
+   "graphSha256": "434b94a139f37d6959d1188458deddf86d1f009612e01274c073392782f54657",
+   "imagePolicy": "ENV-U3: no copyrighted board image or URL in git"
+  }
+ }
+}

@@ -4,12 +4,14 @@
   "boardName": "King Solomon's Mine",
   "boardNameRu": "Копи царя Соломона",
   "set": "Houdini vs. The Genie",
+  "boardId": "cdbb1c285d98a45bf18b1ae53",
   "deTopology": {
     "field": "KingSolomonsMine",
     "cells": 29,
     "zones": 7,
     "starts": 2,
-    "secretPassageSpaces": 6
+    "secretPassageSpaces": 6,
+    "edges": 42
   },
   "heroes": [
     "Harry Houdini",
@@ -31,7 +33,14 @@
   "backdropRu": "Рекомендуемый режим — paste (T_KingSolomonsMine_ConceptPlateB 8064×4536 + AnimMask RGBA) с 38 внешними 3D PBR-пропсами по периметру (опция lit3d при необходимости глубоких объёмных скальных теней). Компактная 2p-плита 1337×742 px (891.333 × 494.667 UU) даёт расширенные полки подноса T2 (Север 243.67 UU, Юг 153.67 UU, Запад/Восток 310.33 UU). Вся ближняя южная кромка (Y > 271.33, |X| < 469.67) строго ≤ 25 UU, обрываясь отвесной скалой в чёрную пропасть Z = -280 UU.",
   "scopeNoteRu": "Полный визуальный аудит компактного эскиза Houdini vs. The Genie (1337×742 px), официальный разбор правил 6 клеток Тайных ходов (Secret Passages), 38-пропсовый фотореалистичный пещерно-шахтный PBR-комплект и 100% проверенный каталог бесплатных CC0/CC-BY/AI-allowed ассетов (включая CC0-сталагмиты/кварц/чаши, шахтную вагонетку, рельсы, верёвочные мосты и лампу Джинна; 0 кредитов Tripo, 0 NoAI-паков).",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/m05jiTT66JWG0Zjtoxvz8.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/king-solomons-mine/king-solomons-mine-movement.png",
+      "title": "Схема графа перемещения Копи царя Соломона (29 клеток, 42 связи, 7 зон, 2 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
@@ -52,5 +61,6 @@
       "blender_procedural": 6,
       "custom_tripo": 0
     }
-  }
+  },
+  "graphFile": "king-solomons-mine.graph.json"
 }

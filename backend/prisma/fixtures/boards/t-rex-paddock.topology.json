@@ -1,0 +1,1438 @@
+{
+ "schema": "unmatched.board-topology/1",
+ "map": "t-rex-paddock",
+ "name": "T. Rex Paddock",
+ "set": "jurassic-park-sattler-vs-trex",
+ "boardId": "c08f2d63bf8cee05f2fa22fed",
+ "status": "authored",
+ "imageUrl": null,
+ "uuPerPx": 0.6666666666666666,
+ "spaceRadiusPx": 63,
+ "lattice": {
+  "width": 7,
+  "height": 5
+ },
+ "zones": [
+  {
+   "key": "blue",
+   "color": "#516B9B"
+  },
+  {
+   "key": "blue-green",
+   "color": "#2F6370"
+  },
+  {
+   "key": "gray",
+   "color": "#7A849A"
+  },
+  {
+   "key": "green",
+   "color": "#4A5A4E"
+  },
+  {
+   "key": "purple",
+   "color": "#45405A"
+  },
+  {
+   "key": "yellow",
+   "color": "#B5AE83"
+  }
+ ],
+ "spaces": [
+  {
+   "id": "TR01",
+   "x": 0,
+   "y": 0,
+   "layout": {
+    "x": 189.1,
+    "y": 91.6
+   },
+   "zones": [
+    "blue",
+    "green"
+   ],
+   "start": null,
+   "links": [
+    "TR02",
+    "TR07"
+   ]
+  },
+  {
+   "id": "TR02",
+   "x": 1,
+   "y": 0,
+   "layout": {
+    "x": 348.0,
+    "y": 80.0
+   },
+   "zones": [
+    "green"
+   ],
+   "start": null,
+   "links": [
+    "TR01",
+    "TR03",
+    "TR08"
+   ]
+  },
+  {
+   "id": "TR03",
+   "x": 2,
+   "y": 0,
+   "layout": {
+    "x": 504.0,
+    "y": 81.0
+   },
+   "zones": [
+    "green"
+   ],
+   "start": null,
+   "links": [
+    "TR02",
+    "TR04",
+    "TR08"
+   ]
+  },
+  {
+   "id": "TR04",
+   "x": 3,
+   "y": 0,
+   "layout": {
+    "x": 665.1,
+    "y": 77.9
+   },
+   "zones": [
+    "green",
+    "yellow"
+   ],
+   "start": null,
+   "links": [
+    "TR03",
+    "TR05",
+    "TR09"
+   ]
+  },
+  {
+   "id": "TR05",
+   "x": 4,
+   "y": 0,
+   "layout": {
+    "x": 920.0,
+    "y": 90.0
+   },
+   "zones": [
+    "gray"
+   ],
+   "start": null,
+   "links": [
+    "TR04",
+    "TR06",
+    "TR10"
+   ]
+  },
+  {
+   "id": "TR06",
+   "x": 5,
+   "y": 0,
+   "layout": {
+    "x": 1129.0,
+    "y": 79.0
+   },
+   "zones": [
+    "blue-green"
+   ],
+   "start": null,
+   "links": [
+    "TR05",
+    "TR10",
+    "TR11"
+   ]
+  },
+  {
+   "id": "TR07",
+   "x": 0,
+   "y": 1,
+   "layout": {
+    "x": 92.0,
+    "y": 206.0
+   },
+   "zones": [
+    "blue"
+   ],
+   "start": 1,
+   "links": [
+    "TR01",
+    "TR12"
+   ]
+  },
+  {
+   "id": "TR08",
+   "x": 2,
+   "y": 1,
+   "layout": {
+    "x": 410.1,
+    "y": 233.9
+   },
+   "zones": [
+    "green",
+    "yellow"
+   ],
+   "start": null,
+   "links": [
+    "TR02",
+    "TR03",
+    "TR13",
+    "TR14"
+   ]
+  },
+  {
+   "id": "TR09",
+   "x": 3,
+   "y": 1,
+   "layout": {
+    "x": 642.1,
+    "y": 250.9
+   },
+   "zones": [
+    "green",
+    "yellow"
+   ],
+   "start": null,
+   "links": [
+    "TR04",
+    "TR14",
+    "TR15"
+   ]
+  },
+  {
+   "id": "TR10",
+   "x": 5,
+   "y": 1,
+   "layout": {
+    "x": 1075.1,
+    "y": 236.6
+   },
+   "zones": [
+    "blue-green",
+    "gray"
+   ],
+   "start": null,
+   "links": [
+    "TR05",
+    "TR06",
+    "TR11",
+    "TR16"
+   ]
+  },
+  {
+   "id": "TR11",
+   "x": 6,
+   "y": 1,
+   "layout": {
+    "x": 1250.0,
+    "y": 186.0
+   },
+   "zones": [
+    "blue-green"
+   ],
+   "start": null,
+   "links": [
+    "TR06",
+    "TR10",
+    "TR17"
+   ]
+  },
+  {
+   "id": "TR12",
+   "x": 0,
+   "y": 2,
+   "layout": {
+    "x": 103.0,
+    "y": 358.0
+   },
+   "zones": [
+    "blue"
+   ],
+   "start": null,
+   "links": [
+    "TR07",
+    "TR13",
+    "TR18"
+   ]
+  },
+  {
+   "id": "TR13",
+   "x": 1,
+   "y": 2,
+   "layout": {
+    "x": 274.1,
+    "y": 349.6
+   },
+   "zones": [
+    "blue",
+    "yellow"
+   ],
+   "start": null,
+   "links": [
+    "TR08",
+    "TR12",
+    "TR14",
+    "TR19"
+   ]
+  },
+  {
+   "id": "TR14",
+   "x": 2,
+   "y": 2,
+   "layout": {
+    "x": 528.1,
+    "y": 371.9
+   },
+   "zones": [
+    "green",
+    "yellow"
+   ],
+   "start": null,
+   "links": [
+    "TR08",
+    "TR09",
+    "TR13",
+    "TR19"
+   ]
+  },
+  {
+   "id": "TR15",
+   "x": 4,
+   "y": 2,
+   "layout": {
+    "x": 842.1,
+    "y": 437.6
+   },
+   "zones": [
+    "gray",
+    "green"
+   ],
+   "start": null,
+   "links": [
+    "TR09",
+    "TR24",
+    "TR25"
+   ]
+  },
+  {
+   "id": "TR16",
+   "x": 5,
+   "y": 2,
+   "layout": {
+    "x": 1111.1,
+    "y": 421.6
+   },
+   "zones": [
+    "blue-green",
+    "gray"
+   ],
+   "start": null,
+   "links": [
+    "TR10",
+    "TR17",
+    "TR26"
+   ]
+  },
+  {
+   "id": "TR17",
+   "x": 6,
+   "y": 2,
+   "layout": {
+    "x": 1256.0,
+    "y": 350.0
+   },
+   "zones": [
+    "blue-green"
+   ],
+   "start": 2,
+   "links": [
+    "TR11",
+    "TR16",
+    "TR20"
+   ]
+  },
+  {
+   "id": "TR18",
+   "x": 0,
+   "y": 3,
+   "layout": {
+    "x": 92.0,
+    "y": 509.0
+   },
+   "zones": [
+    "blue"
+   ],
+   "start": null,
+   "links": [
+    "TR12",
+    "TR21"
+   ]
+  },
+  {
+   "id": "TR19",
+   "x": 2,
+   "y": 3,
+   "layout": {
+    "x": 414.0,
+    "y": 491.0
+   },
+   "zones": [
+    "yellow"
+   ],
+   "start": null,
+   "links": [
+    "TR13",
+    "TR14",
+    "TR23"
+   ]
+  },
+  {
+   "id": "TR20",
+   "x": 6,
+   "y": 3,
+   "layout": {
+    "x": 1253.0,
+    "y": 541.0
+   },
+   "zones": [
+    "blue-green"
+   ],
+   "start": null,
+   "links": [
+    "TR17",
+    "TR26"
+   ]
+  },
+  {
+   "id": "TR21",
+   "x": 0,
+   "y": 4,
+   "layout": {
+    "x": 188.1,
+    "y": 624.9
+   },
+   "zones": [
+    "blue",
+    "purple"
+   ],
+   "start": null,
+   "links": [
+    "TR18",
+    "TR22"
+   ]
+  },
+  {
+   "id": "TR22",
+   "x": 1,
+   "y": 4,
+   "layout": {
+    "x": 354.0,
+    "y": 658.0
+   },
+   "zones": [
+    "purple"
+   ],
+   "start": null,
+   "links": [
+    "TR21",
+    "TR23"
+   ]
+  },
+  {
+   "id": "TR23",
+   "x": 2,
+   "y": 4,
+   "layout": {
+    "x": 522.1,
+    "y": 658.6
+   },
+   "zones": [
+    "purple",
+    "yellow"
+   ],
+   "start": null,
+   "links": [
+    "TR19",
+    "TR22",
+    "TR24"
+   ]
+  },
+  {
+   "id": "TR24",
+   "x": 3,
+   "y": 4,
+   "layout": {
+    "x": 738.1,
+    "y": 655.9
+   },
+   "zones": [
+    "gray",
+    "purple"
+   ],
+   "start": null,
+   "links": [
+    "TR15",
+    "TR23",
+    "TR25"
+   ]
+  },
+  {
+   "id": "TR25",
+   "x": 4,
+   "y": 4,
+   "layout": {
+    "x": 920.0,
+    "y": 650.0
+   },
+   "zones": [
+    "gray"
+   ],
+   "start": null,
+   "links": [
+    "TR15",
+    "TR24",
+    "TR26"
+   ]
+  },
+  {
+   "id": "TR26",
+   "x": 5,
+   "y": 4,
+   "layout": {
+    "x": 1097.1,
+    "y": 607.6
+   },
+   "zones": [
+    "blue-green",
+    "gray"
+   ],
+   "start": null,
+   "links": [
+    "TR16",
+    "TR20",
+    "TR25"
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "TR01",
+   "TR02"
+  ],
+  [
+   "TR01",
+   "TR07"
+  ],
+  [
+   "TR02",
+   "TR03"
+  ],
+  [
+   "TR02",
+   "TR08"
+  ],
+  [
+   "TR03",
+   "TR04"
+  ],
+  [
+   "TR03",
+   "TR08"
+  ],
+  [
+   "TR04",
+   "TR05"
+  ],
+  [
+   "TR04",
+   "TR09"
+  ],
+  [
+   "TR05",
+   "TR06"
+  ],
+  [
+   "TR05",
+   "TR10"
+  ],
+  [
+   "TR06",
+   "TR10"
+  ],
+  [
+   "TR06",
+   "TR11"
+  ],
+  [
+   "TR07",
+   "TR12"
+  ],
+  [
+   "TR08",
+   "TR13"
+  ],
+  [
+   "TR08",
+   "TR14"
+  ],
+  [
+   "TR09",
+   "TR14"
+  ],
+  [
+   "TR09",
+   "TR15"
+  ],
+  [
+   "TR10",
+   "TR11"
+  ],
+  [
+   "TR10",
+   "TR16"
+  ],
+  [
+   "TR11",
+   "TR17"
+  ],
+  [
+   "TR12",
+   "TR13"
+  ],
+  [
+   "TR12",
+   "TR18"
+  ],
+  [
+   "TR13",
+   "TR14"
+  ],
+  [
+   "TR13",
+   "TR19"
+  ],
+  [
+   "TR14",
+   "TR19"
+  ],
+  [
+   "TR15",
+   "TR24"
+  ],
+  [
+   "TR15",
+   "TR25"
+  ],
+  [
+   "TR16",
+   "TR17"
+  ],
+  [
+   "TR16",
+   "TR26"
+  ],
+  [
+   "TR17",
+   "TR20"
+  ],
+  [
+   "TR18",
+   "TR21"
+  ],
+  [
+   "TR19",
+   "TR23"
+  ],
+  [
+   "TR20",
+   "TR26"
+  ],
+  [
+   "TR21",
+   "TR22"
+  ],
+  [
+   "TR22",
+   "TR23"
+  ],
+  [
+   "TR23",
+   "TR24"
+  ],
+  [
+   "TR24",
+   "TR25"
+  ],
+  [
+   "TR25",
+   "TR26"
+  ]
+ ],
+ "crossings": [],
+ "cells": [
+  {
+   "x": 0,
+   "y": 0,
+   "layout": {
+    "x": 189.1,
+    "y": 91.6
+   },
+   "zones": [
+    "blue",
+    "green"
+   ],
+   "spaceId": "TR01",
+   "links": [
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "layout": {
+    "x": 348.0,
+    "y": 80.0
+   },
+   "zones": [
+    "green"
+   ],
+   "spaceId": "TR02",
+   "links": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "layout": {
+    "x": 504.0,
+    "y": 81.0
+   },
+   "zones": [
+    "green"
+   ],
+   "spaceId": "TR03",
+   "links": [
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "layout": {
+    "x": 665.1,
+    "y": 77.9
+   },
+   "zones": [
+    "green",
+    "yellow"
+   ],
+   "spaceId": "TR04",
+   "links": [
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "layout": {
+    "x": 920.0,
+    "y": 90.0
+   },
+   "zones": [
+    "gray"
+   ],
+   "spaceId": "TR05",
+   "links": [
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "layout": {
+    "x": 1129.0,
+    "y": 79.0
+   },
+   "zones": [
+    "blue-green"
+   ],
+   "spaceId": "TR06",
+   "links": [
+    {
+     "x": 4,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 1
+    },
+    {
+     "x": 6,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "isObstacle": true
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "layout": {
+    "x": 92.0,
+    "y": 206.0
+   },
+   "zones": [
+    "blue"
+   ],
+   "spaceId": "TR07",
+   "start": 1,
+   "links": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 2
+    }
+   ]
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "isObstacle": true
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "layout": {
+    "x": 410.1,
+    "y": 233.9
+   },
+   "zones": [
+    "green",
+    "yellow"
+   ],
+   "spaceId": "TR08",
+   "links": [
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 2
+    }
+   ]
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "layout": {
+    "x": 642.1,
+    "y": 250.9
+   },
+   "zones": [
+    "green",
+    "yellow"
+   ],
+   "spaceId": "TR09",
+   "links": [
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 4,
+     "y": 2
+    }
+   ]
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "isObstacle": true
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "layout": {
+    "x": 1075.1,
+    "y": 236.6
+   },
+   "zones": [
+    "blue-green",
+    "gray"
+   ],
+   "spaceId": "TR10",
+   "links": [
+    {
+     "x": 4,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 0
+    },
+    {
+     "x": 6,
+     "y": 1
+    },
+    {
+     "x": 5,
+     "y": 2
+    }
+   ]
+  },
+  {
+   "x": 6,
+   "y": 1,
+   "layout": {
+    "x": 1250.0,
+    "y": 186.0
+   },
+   "zones": [
+    "blue-green"
+   ],
+   "spaceId": "TR11",
+   "links": [
+    {
+     "x": 5,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 1
+    },
+    {
+     "x": 6,
+     "y": 2
+    }
+   ]
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "layout": {
+    "x": 103.0,
+    "y": 358.0
+   },
+   "zones": [
+    "blue"
+   ],
+   "spaceId": "TR12",
+   "links": [
+    {
+     "x": 0,
+     "y": 1
+    },
+    {
+     "x": 1,
+     "y": 2
+    },
+    {
+     "x": 0,
+     "y": 3
+    }
+   ]
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "layout": {
+    "x": 274.1,
+    "y": 349.6
+   },
+   "zones": [
+    "blue",
+    "yellow"
+   ],
+   "spaceId": "TR13",
+   "links": [
+    {
+     "x": 2,
+     "y": 1
+    },
+    {
+     "x": 0,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 3
+    }
+   ]
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "layout": {
+    "x": 528.1,
+    "y": 371.9
+   },
+   "zones": [
+    "green",
+    "yellow"
+   ],
+   "spaceId": "TR14",
+   "links": [
+    {
+     "x": 2,
+     "y": 1
+    },
+    {
+     "x": 3,
+     "y": 1
+    },
+    {
+     "x": 1,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 3
+    }
+   ]
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "isObstacle": true
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "layout": {
+    "x": 842.1,
+    "y": 437.6
+   },
+   "zones": [
+    "gray",
+    "green"
+   ],
+   "spaceId": "TR15",
+   "links": [
+    {
+     "x": 3,
+     "y": 1
+    },
+    {
+     "x": 3,
+     "y": 4
+    },
+    {
+     "x": 4,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 5,
+   "y": 2,
+   "layout": {
+    "x": 1111.1,
+    "y": 421.6
+   },
+   "zones": [
+    "blue-green",
+    "gray"
+   ],
+   "spaceId": "TR16",
+   "links": [
+    {
+     "x": 5,
+     "y": 1
+    },
+    {
+     "x": 6,
+     "y": 2
+    },
+    {
+     "x": 5,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "layout": {
+    "x": 1256.0,
+    "y": 350.0
+   },
+   "zones": [
+    "blue-green"
+   ],
+   "spaceId": "TR17",
+   "start": 2,
+   "links": [
+    {
+     "x": 6,
+     "y": 1
+    },
+    {
+     "x": 5,
+     "y": 2
+    },
+    {
+     "x": 6,
+     "y": 3
+    }
+   ]
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "layout": {
+    "x": 92.0,
+    "y": 509.0
+   },
+   "zones": [
+    "blue"
+   ],
+   "spaceId": "TR18",
+   "links": [
+    {
+     "x": 0,
+     "y": 2
+    },
+    {
+     "x": 0,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "isObstacle": true
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "layout": {
+    "x": 414.0,
+    "y": 491.0
+   },
+   "zones": [
+    "yellow"
+   ],
+   "spaceId": "TR19",
+   "links": [
+    {
+     "x": 1,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "isObstacle": true
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "isObstacle": true
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "isObstacle": true
+  },
+  {
+   "x": 6,
+   "y": 3,
+   "layout": {
+    "x": 1253.0,
+    "y": 541.0
+   },
+   "zones": [
+    "blue-green"
+   ],
+   "spaceId": "TR20",
+   "links": [
+    {
+     "x": 6,
+     "y": 2
+    },
+    {
+     "x": 5,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "layout": {
+    "x": 188.1,
+    "y": 624.9
+   },
+   "zones": [
+    "blue",
+    "purple"
+   ],
+   "spaceId": "TR21",
+   "links": [
+    {
+     "x": 0,
+     "y": 3
+    },
+    {
+     "x": 1,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "layout": {
+    "x": 354.0,
+    "y": 658.0
+   },
+   "zones": [
+    "purple"
+   ],
+   "spaceId": "TR22",
+   "links": [
+    {
+     "x": 0,
+     "y": 4
+    },
+    {
+     "x": 2,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "layout": {
+    "x": 522.1,
+    "y": 658.6
+   },
+   "zones": [
+    "purple",
+    "yellow"
+   ],
+   "spaceId": "TR23",
+   "links": [
+    {
+     "x": 2,
+     "y": 3
+    },
+    {
+     "x": 1,
+     "y": 4
+    },
+    {
+     "x": 3,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 3,
+   "y": 4,
+   "layout": {
+    "x": 738.1,
+    "y": 655.9
+   },
+   "zones": [
+    "gray",
+    "purple"
+   ],
+   "spaceId": "TR24",
+   "links": [
+    {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 4
+    },
+    {
+     "x": 4,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "layout": {
+    "x": 920.0,
+    "y": 650.0
+   },
+   "zones": [
+    "gray"
+   ],
+   "spaceId": "TR25",
+   "links": [
+    {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 3,
+     "y": 4
+    },
+    {
+     "x": 5,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 5,
+   "y": 4,
+   "layout": {
+    "x": 1097.1,
+    "y": 607.6
+   },
+   "zones": [
+    "blue-green",
+    "gray"
+   ],
+   "spaceId": "TR26",
+   "links": [
+    {
+     "x": 5,
+     "y": 2
+    },
+    {
+     "x": 6,
+     "y": 3
+    },
+    {
+     "x": 4,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "isObstacle": true
+  }
+ ],
+ "summary": {
+  "spaces": 26,
+  "edges": 38,
+  "zoneCellCounts": {
+   "blue": 6,
+   "blue-green": 7,
+   "gray": 7,
+   "green": 8,
+   "purple": 4,
+   "yellow": 7
+  },
+  "multizoneCells": 13,
+  "starts": {
+   "1": "TR07",
+   "2": "TR17"
+  }
+ },
+ "source": {
+  "image": "scraped-data/derived/maps/t-rex-paddock/authored-field.png",
+  "sha256": "c08794b2b3d7aae3451f1e0bb93e3d21bdf28d6579b6a5e26cd82f1c9a16e927",
+  "size": [
+   1337,
+   742
+  ],
+  "provenance": {
+   "kind": "authored",
+   "graphFile": "docs/art-pipeline/map-kits/t-rex-paddock/t-rex-paddock.graph.json",
+   "graphSha256": "b06b8c408fdd2427362884fec665246465508145cd3b75457eb005d16612741c",
+   "imagePolicy": "ENV-U3: no copyrighted board image or URL in git"
+  }
+ }
+}

@@ -4,9 +4,11 @@
   "boardName": "Yukon",
   "boardNameRu": "Юкон",
   "set": "Robin Hood vs Bigfoot",
+  "boardId": "c1cd2a658e5097ee3f0775de4",
   "deTopology": {
     "field": "Yukon",
     "cells": 31,
+    "edges": 39,
     "zones": 7
   },
   "heroes": [
@@ -29,8 +31,16 @@
   "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18: 4K плита 891.333×494.667 UU + AnimMask RGBA + 36 внешних 3D-пропсов; откат lit3d при T5 > 6 px). Компактные фартуки на подносе T2: Север 243.67 UU (опрокинутый фургон пионеров, колёса, брезентовая палатка, костёр, поленница), Запад 310.33 UU (гранитный хребет каньона, огненные осины, сухостой, знак Бигфута), Восток 310.33 UU (бревенчатая переправа через сухой овраг, жердевая ограда, рыжий кустарник, тайник), Юг 153.67 UU (гранитная осыпь, опавшие листья и след Бигфута в пыли строго ≤ 22 UU).",
   "scopeNoteRu": "Полный аудит оригинального осеннего Юкона (отдельно от yukon-1900!), 36-пропсовый набор, математическое спасение пар ΔE76 и каталог бесплатных CC0/CC-BY моделей (0 кредитов Tripo). Дефолты UE5 и S08ArtBoardProfiles.json не затрагиваются.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/SF0nEyYDW_4ndlMtZgx7J.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/yukon/yukon-movement.png",
+      "title": "Схема графа перемещения Юкона (31 клетка, 39 связей, 7 зон, 2 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
+  "graphFile": "yukon.graph.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
   "realismBar": "photorealistic-pbr-autumn-frontier-canyon-diorama",

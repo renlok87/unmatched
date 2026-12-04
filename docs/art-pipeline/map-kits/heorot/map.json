@@ -4,7 +4,7 @@
   "boardName": "Heorot",
   "boardNameRu": "Хеорот",
   "set": "Little Red Riding Hood vs. Beowulf",
-  "boardId": "cmq7d5h5g000nwiosojcwzus0",
+  "boardId": "cc955ce4da46ae88f3039fbf2",
   "deTopology": {
     "field": "Heorot",
     "cells": 30,
@@ -41,6 +41,12 @@
       "status": "reference-only"
     },
     {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/heorot/heorot-movement.png",
+      "title": "Схема графа перемещения Хеорота (30 клеток, 51 связь, 7 зон, 4 прохода в зал / 3 двери)",
+      "status": "verified"
+    },
+    {
       "kind": "concept",
       "path": "art/imagegen/mapkit-heorot/prompts/concept.txt",
       "title": "Промпт концепта окружения (картинка не сгенерирована: виды пропсов ушли в Tripo Image, MK-10)",
@@ -55,11 +61,12 @@
   ],
   "propsFile": "props.json",
   "statusFile": "status.json",
+  "graphFile": "heorot.graph.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
   "topologyStatus": {
-    "compiledTopologyExists": false,
-    "graphJsonExists": false,
+    "compiledTopologyExists": true,
+    "graphJsonExists": true,
     "ueProfileExists": false,
     "expectedFixturePath": "backend/prisma/fixtures/boards/heorot.topology.json",
     "expectedGraphPath": "docs/art-pipeline/map-kits/heorot/heorot.graph.json",
