@@ -35,76 +35,196 @@
  "vs8E1NoteRev26": "rev 26 (VS-8 E1 EN-21, 2026-10-09, по делегированию): sarpedon-original.conceptPaste.lit3d light lantern-left 30 -> 45 cd and moved from behind its post ([-565.9, -46.1, 154.3], 60 uu below and 50 uu behind the lantern head) to in front of the head at [-549, 30, 190] (ВР-VS8-43), so the post and the leaves around the lantern catch its glow like the painted one: G6 lantern-left 0.69 -> 1.13 (live probe p2); no new source, the other lanterns unchanged. docs/game-design/evidence/VISUAL/EN-21/README.md. EN-22 (ВР-VS8-45): fire-fort 40 -> 30 cd, moved 27 uu forward and 9 uu down ([-492.3, -400, 45]) - the fort wall behind the pit no longer burns out to V >= 0.85 around the flame, so the K1 flame reads as tongues (live probe f1: 2 tongues, h/w 2.05, red 5 %); fire-brazier 80 -> 140 cd and flicker amp 0.25 -> 0.5 (radius 180 kept) - the G7 std of its light pool over 6 live K1 frames 0.53 -> 2.85 levels (card 2..8); G5 K1 map Y 105.1, zones dE 25.1, warm 0.135. docs/game-design/evidence/VISUAL/EN-22/README.md",
  "vs6F4NoteRev25": "rev 25 (VS-6 F4, 2026-10-08, по делегированию): marmoreal-night gains \"heroLightNoPaste\" = the P9b hero light of rev 22 for the board without the painted backdrop (the -NoConceptPaste rollback, a missing paste; ВР-VS6-34) - \"heroLight\" stays P9c, which was tuned under the painted plate; trace hero-light reason=profile-nopaste. EN-08 (ВР-VS6-37): marmoreal-original.conceptPaste lantern flicker amp nw 0.08 -> 0.09, ne 0.08 -> 0.10, w 0.08 -> 0.12, e 0.08 -> 0.11 - the glass of every lantern swings 6.5-11.4 % over 12 live K1 frames (was nw 6.0 / ne 5.8 / w 4.6 / e 7.5 %; card 6-16 %). docs/game-design/evidence/VISUAL/VS-6-F4/.",
  "moveSelection": {
-  "plate": {"colorSrgb": "#F2E9D8", "keylineSrgb": "#111317", "fillAlpha": 0.18, "ringCenterUU": 36.0, "ringWidthUU": 3.5, "keylineUU": 1.5, "outlineInnerUU": 39.6, "outlineOuterUU": 41.0, "occupiedClearUU": 30.0, "pipCutDeg": 15.0, "zFill": 0.3, "zRing": 0.9},
-  "boostTier": {"dashCount": 12, "dashDuty": 0.6, "chipBgSrgb": "#161A28", "chipTextSrgb": "#F2ECDE"},
-  "path": {"colorSrgb": "#FFF4DC", "widthUU": 6.0, "keylineUU": 1.5, "stepDotUU": 8.0, "z": 1.5},
-  "ghost": {"alpha": 0.45, "alphaSent": 0.30, "leavingFighterAlpha": 0.5},
-  "invalid": {"colorSrgb": "#D9483F", "ms": 350},
-  "lastMove": {"alpha": 0.6, "fadeMs": 300, "holdMs": 1500, "inMs": 150, "dashPerEdge": 12, "widthUU": 4.0},
-  "choice": {"colorSrgb": "#4CD2DC", "token": "board.choice"},
-  "candidate": {"radiusUU": 18.9, "widthUU": 1.2, "alpha": 0.7, "z": 1.6},
-  "anim": {"stepMs": 280, "capFighterMs": 1400, "capManeuverMs": 2400, "minStepMs": 90, "overlap": 0.3, "placeMs": 240, "hopHeightRel": 0.0, "turnMs": 120, "startTurnMs": 50, "travelLeanDeg": 10.0, "leanInMs": 60, "settleMs": 150, "easeEnds": false}
+  "plate": {
+   "colorSrgb": "#F2E9D8",
+   "keylineSrgb": "#111317",
+   "fillAlpha": 0.18,
+   "ringCenterUU": 36.0,
+   "ringWidthUU": 3.5,
+   "keylineUU": 1.5,
+   "outlineInnerUU": 39.6,
+   "outlineOuterUU": 41.0,
+   "occupiedClearUU": 30.0,
+   "pipCutDeg": 15.0,
+   "zFill": 0.3,
+   "zRing": 0.9
+  },
+  "boostTier": {
+   "dashCount": 12,
+   "dashDuty": 0.6,
+   "chipBgSrgb": "#161A28",
+   "chipTextSrgb": "#F2ECDE"
+  },
+  "path": {
+   "colorSrgb": "#FFF4DC",
+   "widthUU": 6.0,
+   "keylineUU": 1.5,
+   "stepDotUU": 8.0,
+   "z": 1.5
+  },
+  "ghost": {
+   "alpha": 0.45,
+   "alphaSent": 0.3,
+   "leavingFighterAlpha": 0.5
+  },
+  "invalid": {
+   "colorSrgb": "#D9483F",
+   "ms": 350
+  },
+  "lastMove": {
+   "alpha": 0.6,
+   "fadeMs": 300,
+   "holdMs": 1500,
+   "inMs": 150,
+   "dashPerEdge": 12,
+   "widthUU": 4.0
+  },
+  "choice": {
+   "colorSrgb": "#4CD2DC",
+   "token": "board.choice"
+  },
+  "candidate": {
+   "radiusUU": 18.9,
+   "widthUU": 1.2,
+   "alpha": 0.7,
+   "z": 1.6
+  },
+  "anim": {
+   "stepMs": 280,
+   "capFighterMs": 1400,
+   "capManeuverMs": 2400,
+   "minStepMs": 90,
+   "overlap": 0.3,
+   "placeMs": 240,
+   "hopHeightRel": 0.0,
+   "turnMs": 120,
+   "startTurnMs": 50,
+   "travelLeanDeg": 10.0,
+   "leanInMs": 60,
+   "settleMs": 150,
+   "easeEnds": false
+  }
  },
  "staging": "unreal/Unmatched/Source/Unmatched/Unmatched.Build.cs RuntimeDependencies (UFS) -> <Project>/Config/ArtBoards/S08ArtBoardProfiles.json in the packaged pak",
  "zoneEdgeOrder": "zone i of a cell draws its stroke on side i: 0 near (+Y), 1 left (-X), 2 far (-Y), 3 right (+X); glyph slot i: 0 near-left, 1 far-right, 2 far-left, 3 near-right; a fifth zone reuses side/slot i % 4 (never dropped)",
  "zoneStyles": {
-  "blue": {"stroke": "solid", "glyph": "diamond", "color": "#3B78D8", "material": "/Game/ArtTests/ART005/Materials/M_ART005_BlueSection_Review", "source": "ART-005 Cobble review (blue continuous edge + diamond)", "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Blue"},
-  "red": {"stroke": "dash3", "glyph": "bars2", "color": "#EC6650", "colorRev4": "#D8453B", "material": "/Game/ArtTests/ART005/Materials/M_ART005_RedSection_Review", "source": "ART-005 Cobble review (three red strokes + two bars)", "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Red"},
-  "gray": {"stroke": "dots5", "glyph": "square", "color": "#6B727A", "colorRev4": "#7F868E", "colorRev3": "#D2D7DC", "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Gray", "rev4": "W5b-R D-4: #D2D7DC was the colour of the light fixture tiles (dE76 5.7-8.8, T5.2 §4.4); #7F868E (Y′ ≈ 133) is told from the tile (≈ 190) and from light-gray (≈ 232) even without the keyline"},
-  "light-gray": {"stroke": "double", "glyph": "hbars2", "color": "#F1E8D2", "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_LightGray"},
-  "green": {"stroke": "dash2", "glyph": "cross", "color": "#46B45A", "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Green"},
-  "light-green": {"stroke": "dashdot", "glyph": "bar1", "color": "#A6DC66", "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_LightGreen"},
-  "brown": {"stroke": "solid", "glyph": "x", "color": "#B9784A", "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Brown"},
-  "orange": {"stroke": "dash3", "glyph": "tee", "color": "#F2933A", "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Orange"},
-  "yellow": {"stroke": "dash4", "glyph": "chevron", "color": "#F4D24A", "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Yellow"},
-  "blue-green": {"stroke": "double", "glyph": "bars3", "color": "#34C3B6", "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_BlueGreen"},
-  "purple": {"stroke": "dashdot", "glyph": "ring", "color": "#A070DC", "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Purple"}
+  "blue": {
+   "stroke": "solid",
+   "glyph": "diamond",
+   "color": "#3B78D8",
+   "material": "/Game/ArtTests/ART005/Materials/M_ART005_BlueSection_Review",
+   "source": "ART-005 Cobble review (blue continuous edge + diamond)",
+   "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Blue"
+  },
+  "red": {
+   "stroke": "dash3",
+   "glyph": "bars2",
+   "color": "#EC6650",
+   "colorRev4": "#D8453B",
+   "material": "/Game/ArtTests/ART005/Materials/M_ART005_RedSection_Review",
+   "source": "ART-005 Cobble review (three red strokes + two bars)",
+   "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Red"
+  },
+  "gray": {
+   "stroke": "dots5",
+   "glyph": "square",
+   "color": "#6B727A",
+   "colorRev4": "#7F868E",
+   "colorRev3": "#D2D7DC",
+   "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Gray",
+   "rev4": "W5b-R D-4: #D2D7DC was the colour of the light fixture tiles (dE76 5.7-8.8, T5.2 §4.4); #7F868E (Y′ ≈ 133) is told from the tile (≈ 190) and from light-gray (≈ 232) even without the keyline"
+  },
+  "light-gray": {
+   "stroke": "double",
+   "glyph": "hbars2",
+   "color": "#F1E8D2",
+   "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_LightGray"
+  },
+  "green": {
+   "stroke": "dash2",
+   "glyph": "cross",
+   "color": "#46B45A",
+   "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Green"
+  },
+  "light-green": {
+   "stroke": "dashdot",
+   "glyph": "bar1",
+   "color": "#A6DC66",
+   "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_LightGreen"
+  },
+  "brown": {
+   "stroke": "solid",
+   "glyph": "x",
+   "color": "#B9784A",
+   "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Brown"
+  },
+  "orange": {
+   "stroke": "dash3",
+   "glyph": "tee",
+   "color": "#F2933A",
+   "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Orange"
+  },
+  "yellow": {
+   "stroke": "dash4",
+   "glyph": "chevron",
+   "color": "#F4D24A",
+   "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Yellow"
+  },
+  "blue-green": {
+   "stroke": "double",
+   "glyph": "bars3",
+   "color": "#34C3B6",
+   "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_BlueGreen"
+  },
+  "purple": {
+   "stroke": "dashdot",
+   "glyph": "ring",
+   "color": "#A070DC",
+   "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Purple"
+  }
  },
- "fallbackZoneStyle": {"stroke": "dots5", "glyph": "bar1", "color": "#FFFFFF", "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Fallback", "note": "unknown zone key: drawn and traced as fallback; add the key above"},
- "zoneKeyline": {"color": "#111317", "growUU": 1.5, "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Keyline", "glyphMeshes": {"diamond": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Diamond", "bar1": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Bar1", "bars2": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Bars2", "bars3": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Bars3", "hbars2": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_HBars2", "square": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Square", "cross": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Cross", "x": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_X", "tee": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Tee", "chevron": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Chevron", "ring": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Ring"}, "note": "W5b-R (2026-09-29, advisor decision D-4, docs/game-design/decisions/2026-09-29-board-readability-decisions.md): a dark keyline (#111317 = hud-style-tokens mark.keyline) 1.5 uu around every zone stroke and glyph, drawn UNDER the fill (strokes: keyline top z 0.33 < fill top 0.48; glyphs: keyline top 0.53 < fill top 0.58, glyphs above strokes). Strokes move inward (centre line 42 uu, clamped so that every stroke fill + keyline stays <= 45 uu from the cell centre, 1 uu inside the 46-uu slab edge; double: two 3-uu lines, 3-uu gap filled by the keylines). Glyph keylines are SM_ART005_ZoneGlyphKey_<Glyph> (the glyph cube pieces +1.5 uu, depth 0.3 uu, the glyph pivot); a missing mesh falls back to cube pieces (traced). Not counted in the legacy Cobble blueMarks/redMarks. -S08LegacyRender draws no keylines. Status: предложено."},
- "glyphMeshes": {"diamond": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Diamond", "bar1": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Bar1", "bars2": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Bars2", "bars3": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Bars3", "hbars2": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_HBars2", "square": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Square", "cross": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Cross", "x": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_X", "tee": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Tee", "chevron": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Chevron", "ring": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Ring"},
+ "fallbackZoneStyle": {
+  "stroke": "dots5",
+  "glyph": "bar1",
+  "color": "#FFFFFF",
+  "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Fallback",
+  "note": "unknown zone key: drawn and traced as fallback; add the key above"
+ },
+ "zoneKeyline": {
+  "color": "#111317",
+  "growUU": 1.5,
+  "materialInstance": "/Game/ArtTests/ART005/Zones/MI_ART005_Zone_Keyline",
+  "glyphMeshes": {
+   "diamond": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Diamond",
+   "bar1": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Bar1",
+   "bars2": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Bars2",
+   "bars3": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Bars3",
+   "hbars2": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_HBars2",
+   "square": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Square",
+   "cross": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Cross",
+   "x": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_X",
+   "tee": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Tee",
+   "chevron": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Chevron",
+   "ring": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyphKey_Ring"
+  },
+  "note": "W5b-R (2026-09-29, advisor decision D-4, docs/game-design/decisions/2026-09-29-board-readability-decisions.md): a dark keyline (#111317 = hud-style-tokens mark.keyline) 1.5 uu around every zone stroke and glyph, drawn UNDER the fill (strokes: keyline top z 0.33 < fill top 0.48; glyphs: keyline top 0.53 < fill top 0.58, glyphs above strokes). Strokes move inward (centre line 42 uu, clamped so that every stroke fill + keyline stays <= 45 uu from the cell centre, 1 uu inside the 46-uu slab edge; double: two 3-uu lines, 3-uu gap filled by the keylines). Glyph keylines are SM_ART005_ZoneGlyphKey_<Glyph> (the glyph cube pieces +1.5 uu, depth 0.3 uu, the glyph pivot); a missing mesh falls back to cube pieces (traced). Not counted in the legacy Cobble blueMarks/redMarks. -S08LegacyRender draws no keylines. Status: предложено."
+ },
+ "glyphMeshes": {
+  "diamond": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Diamond",
+  "bar1": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Bar1",
+  "bars2": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Bars2",
+  "bars3": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Bars3",
+  "hbars2": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_HBars2",
+  "square": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Square",
+  "cross": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Cross",
+  "x": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_X",
+  "tee": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Tee",
+  "chevron": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Chevron",
+  "ring": "/Game/ArtTests/ART005/Zones/SM_ART005_ZoneGlyph_Ring"
+ },
  "lightProfiles": {
   "marmoreal-night": {
    "source": "ENV-MAPS night marble-palace garden (concept ENV-U8, scraped-data/derived/concepts/env-v1/marmoreal-v1.png); rev 9 = ENV-MAPS P2 night calibration (2026-10-01, editor -game -Bench K1 / K1x0.65 / K2x1.6, log C:/tmp/envmaps-research/p2/light): cool blue-grey moon key 3.5 lux from W-NW (rotation kept at the pinned (-55,30,0)), low cool sky 3.0, one broad cool-white moon pool (260 cd, 750 uu over the map centre, r 1250) that keeps the map brighter than its surroundings, night haze fog around the tray (start 2900 uu: the board stays out of it), map night grade on the M_MapBoard MID (mapGrade). The warm pools are the env layout lights (EnvLayouts/marmoreal.layout.json: 4 lanterns + portal glow OUTSIDE the map); profile + layout = 6 points",
-   "units": {"point": "candelas", "directional": "lux"},
-   "directional": {"name": "key", "posUU": [-350, -150, 600], "rotation": [-55, 30, 0], "intensity": 3.5, "colorLinear": [0.62, 0.72, 0.95], "castShadows": true, "shadow": {"distanceUU": 3600, "cascades": 2, "contactShadowLength": 0.0}},
-   "sky": {"source": "cubemap", "cubemap": "/Game/S08/Render/TC_S08_AmbientDome", "lowerHemisphereIsBlack": false, "intensity": 3.0, "colorLinear": [0.6, 0.7, 1.0], "calibration": "ENV-MAPS P2 (2026-10-01): sky 12.5/13 -> 3.0 with key 3 -> 3.5 lux and the moon pool; measured K1 map ROI mean luma 115.4 (concept 115.0), surroundings / map 0.59 (concept 0.65), background 32.3 at K1x0.65 (concept ~29, b* -15); editor -game, not a packaged render_bench.py measurement"},
-   "fog": {"colorLinear": [0.2, 0.255, 0.46], "density": 0.32, "heightFalloff": 0.2, "heightZ": -400, "startDistanceUU": 2900, "endDistanceUU": 6000, "maxOpacity": 1.0},
-   "mapGrade": {"nightEV": -0.35, "nightSaturation": 0.75, "lift": 1.75, "nightTintLinear": [0.97, 1.0, 1.05], "maskSaturation": 1.44, "liftSaturation": 1.3, "maskInverseTintLinear": [0.983, 1.01, 0.947]},
-   "exposure": {"method": "histogram-fixed", "ev100": 2.05, "minBrightness": 4.14106, "maxBrightness": 4.14106, "bias": 0.0},
-   "heroLight": {"enabled": true, "note": "ENV-MAPS P9b hero light (docs/art-pipeline/ENV-HERO-LIGHT.md, «Ревизия после ревью 2026-10-02», S08HeroLight.h): an ACCENT under the fixed night exposure, not a main light (P9: key 50 lux + rim 30 lux = ~23 x the moon, coaxial with the camera, the pedestal lit -> over-lit, flat, cream pedestals). Key from the moon side (camera azimuth + 60, 42 deg down), 7 lux = 2.0 x the profile's moon key, colour #D8E2FF (cool moon white: counters the warm pink cast the garden throws on the figures (gate D6)), specular 0.5, screen-space contact shadows 0.1 (no shadow map); rim low (22 deg) behind the figure, 3.5 lux = 0.5 x the key, specular 0.8; the pedestal unlit (litPedestal false); active x 1.15, breathing +-0.04. Gates D1-D6 / H2 measured with tools/art/render/hero_light_metrics.py. Status: предложено, измерено. P9c (rev 23, 2026-10-07, VS-5 E3, AN-36 + EN-14, по делегированию ВР-57 / ВР-PL04 / ВР-VS5-18): under the painted backdrop (EN-13) the garden cast is gone (D6 4/4 already at #D8E2FF), the cool key only desaturated the bronze (D2 0.92-0.95): key #FFF0E0 at 5.5 lux (not brighter than P9b: body Y on K1 72.9 vs 73.4), rim #C8D8FF 2.75 lux (0.5 x key), rim specular 1.0; azimuth / elevation / cones / states unchanged. Gates: D2 D3 D4 D5 H2 PASS, D6 4/4, D1 FAIL (0.93-0.97, as P9b). docs/game-design/evidence/VISUAL/AN-36/. Status: принято по делегированию (ВР-57), измерено.", "cameraAzimuthDeg": 90, "aimHeight": 0.55, "litPedestal": false, "key": {"lux": 5.5, "colorSrgb": "#FFF0E0", "innerConeDeg": 22, "outerConeDeg": 32, "heightMul": 2.5, "azimuthDeg": 60, "elevationDeg": 42, "radiusMul": 2.2, "specularScale": 0.5, "contactShadowLength": 0.1}, "rim": {"lux": 2.75, "colorSrgb": "#C8D8FF", "innerConeDeg": 16, "outerConeDeg": 30, "heightMul": 1.0, "azimuthDeg": 165, "elevationDeg": 22, "radiusMul": 2.0, "specularScale": 1.0}, "states": {"activeMul": 1.15, "breathHz": 0.4, "breathAmp": 0.04, "defeatedMul": 0.0}},
-   "heroMaterials": {"Medusa": {"*": {"FixClassA": 13, "FixGainA": 1.5, "FixSpecA": 0.25}}, "Harpy": {"*": {"FixClassA": 12, "FixGainA": 0.85, "FixSpecA": 0.0}}},
-   "heroLightNoPaste": {"enabled": true, "note": "VS-6 F4 (по делегированию ВР-VS6-34, VS-5 review note 1): the P9b rig of rev 20-22 unchanged, for the board WITHOUT the painted backdrop - the -NoConceptPaste rollback (P5c surroundings, T2b tray) or a missing paste; P9c (\"heroLight\") was tuned under the painted plate and applies only while the paste is shown (AS08BoardActor::HeroLightUsesNoPaste, trace hero-light reason=profile-nopaste). ENV-MAPS P9b hero light (docs/art-pipeline/ENV-HERO-LIGHT.md, «Ревизия после ревью 2026-10-02», S08HeroLight.h): an ACCENT under the fixed night exposure, not a main light (P9: key 50 lux + rim 30 lux = ~23 x the moon, coaxial with the camera, the pedestal lit -> over-lit, flat, cream pedestals). Key from the moon side (camera azimuth + 60, 42 deg down), 7 lux = 2.0 x the profile's moon key, colour #D8E2FF (cool moon white: counters the warm pink cast the garden throws on the figures (gate D6)), specular 0.5, screen-space contact shadows 0.1 (no shadow map); rim low (22 deg) behind the figure, 3.5 lux = 0.5 x the key, specular 0.8; the pedestal unlit (litPedestal false); active x 1.15, breathing +-0.04. Gates D1-D6 / H2 measured with tools/art/render/hero_light_metrics.py. Status: предложено, измерено.", "cameraAzimuthDeg": 90, "aimHeight": 0.55, "litPedestal": false, "key": {"lux": 7.0, "colorSrgb": "#D8E2FF", "innerConeDeg": 22, "outerConeDeg": 32, "heightMul": 2.5, "azimuthDeg": 60, "elevationDeg": 42, "radiusMul": 2.2, "specularScale": 0.5, "contactShadowLength": 0.1}, "rim": {"lux": 3.5, "colorSrgb": "#A8C0FF", "innerConeDeg": 16, "outerConeDeg": 30, "heightMul": 1.0, "azimuthDeg": 165, "elevationDeg": 22, "radiusMul": 2.0, "specularScale": 0.8}, "states": {"activeMul": 1.15, "breathHz": 0.4, "breathAmp": 0.04, "defeatedMul": 0.0}},
-   "points": [
-    {"name": "moon-pool", "role": "cool", "at": [0.0, 0.0, 750], "intensity": 260, "radiusUU": 1250, "colorLinear": [0.82, 0.88, 1.0]}
-   ]
-  },
-  "soho-night": {
-   "source": "Soho Review-28 adversarial polish pass (Victorian London 1880s after rain): cool wet-night moonlight key (-55,30,0) + low slate sky + cold Thames moon fill point; warm gas lamps illuminating West textile shopfront, North market stall, East iron gate, and NE heritage factory plus cool quay lamp live in EnvLayouts/soho.layout.json and conceptPaste.lights (1 + 5 = 6 points max)",
-   "units": {"point": "candelas", "directional": "lux"},
-   "directional": {"name": "key", "posUU": [-350, -150, 600], "rotation": [-55, 30, 0], "intensity": 3.4, "colorLinear": [0.58, 0.7, 0.96], "castShadows": true, "shadow": {"distanceUU": 3600, "cascades": 2, "contactShadowLength": 0.1}},
-   "sky": {"source": "cubemap", "cubemap": "/Game/S08/Render/TC_S08_AmbientDome", "lowerHemisphereIsBlack": false, "intensity": 2.6, "colorLinear": [0.54, 0.66, 0.96]},
-   "fog": {"colorLinear": [0.16, 0.22, 0.36], "density": 0.24, "heightFalloff": 0.24, "heightZ": -260, "startDistanceUU": 2860, "endDistanceUU": 6400, "maxOpacity": 0.55},
-   "exposure": {"method": "histogram-fixed", "ev100": 2.05, "minBrightness": 4.14106, "maxBrightness": 4.14106, "bias": 0.0},
-   "heroLight": {"enabled": true, "note": "Review-28 hero light: separate warm key and cool rim on the miniatures, with restrained specular response and no additional pedestal light.", "cameraAzimuthDeg": 90, "aimHeight": 0.55, "litPedestal": false, "key": {"lux": 27.0, "colorSrgb": "#FFF0E0", "innerConeDeg": 22, "outerConeDeg": 32, "heightMul": 2.5, "azimuthDeg": 60, "elevationDeg": 42, "radiusMul": 2.2, "specularScale": 0.24, "contactShadowLength": 0.1}, "rim": {"lux": 12.0, "colorSrgb": "#B8D0FF", "innerConeDeg": 16, "outerConeDeg": 30, "heightMul": 1.0, "azimuthDeg": 165, "elevationDeg": 22, "radiusMul": 2.0, "specularScale": 0.47}, "states": {"activeMul": 1.15, "breathHz": 0.4, "breathAmp": 0.04, "defeatedMul": 0.0}},
-   "mapGrade": {"nightEV": -0.22, "nightSaturation": 0.88, "lift": 1.55, "nightTintLinear": [1.02, 1.0, 0.98], "maskSaturation": 1.38, "liftSaturation": 1.25, "maskInverseTintLinear": [1.02, 1.0, 0.96]},
-   "points": [{"name": "thames-moon-fill", "role": "cool", "at": [0.0, 0.35, 680], "intensity": 190, "radiusUU": 1200, "colorLinear": [0.68, 0.8, 1.0]}]
-  },
-  "sarpedon-night": {
-   "source": "ENV-MAPS night bay (concept ENV-U8, scraped-data/derived/concepts/env-v1/sarpedon-v2.png); rev 9 = ENV-MAPS P2 night calibration (2026-10-01, same method and values as marmoreal-night; key colour slightly bluer): the cool water-rim point became the shared moon pool over the map; the warm pools are the env layout lights (EnvLayouts/sarpedon.layout.json: 2 campfires + 3 hull lanterns OUTSIDE the map); profile + layout = 6 points",
-   "units": {"point": "candelas", "directional": "lux"},
-   "directional": {"name": "key", "posUU": [-350, -150, 600], "rotation": [-55, 30, 0], "intensity": 3.5, "colorLinear": [0.6, 0.71, 0.97], "castShadows": true, "shadow": {"distanceUU": 3600, "cascades": 2, "contactShadowLength": 0.0}},
-   "sky": {"source": "cubemap", "cubemap": "/Game/S08/Render/TC_S08_AmbientDome", "lowerHemisphereIsBlack": false, "intensity": 3.0, "colorLinear": [0.58, 0.7, 1.0], "calibration": "ENV-MAPS P2 (2026-10-01): sky 12.5/13 -> 3.0 with key 3 -> 3.5 lux and the moon pool; measured K1 map ROI mean luma 104.7 (concept 104.9), surroundings / map 0.39 (concept 0.38), background 32.3 at K1x0.65 (concept ~29, b* -15); editor -game, not a packaged render_bench.py measurement"},
-   "fog": {"colorLinear": [0.2, 0.255, 0.46], "density": 0.32, "heightFalloff": 0.2, "heightZ": -400, "startDistanceUU": 2900, "endDistanceUU": 6000, "maxOpacity": 1.0},
-   "mapGrade": {"nightEV": -0.35, "nightSaturation": 0.75, "lift": 1.7, "nightTintLinear": [0.97, 1.0, 1.05], "maskSaturation": 1.07, "liftSaturation": 1.1, "maskInverseTintLinear": [1.05, 0.996, 0.891]},
-   "exposure": {"method": "histogram-fixed", "ev100": 2.05, "minBrightness": 4.14106, "maxBrightness": 4.14106, "bias": 0.0},
-   "heroLight": {"enabled": true, "note": "ENV-MAPS P9b hero light (docs/art-pipeline/ENV-HERO-LIGHT.md, «Ревизия после ревью 2026-10-02», S08HeroLight.h): an ACCENT under the fixed night exposure, not a main light (P9: key 50 lux + rim 30 lux = ~23 x the moon, coaxial with the camera, the pedestal lit -> over-lit, flat, cream pedestals). Key from the moon side (camera azimuth + 60, 42 deg down), 7 lux = 2.0 x the profile's moon key, colour #FFF0E0 (near-neutral: keeps the true material colours), specular 0.5, screen-space contact shadows 0.1 (no shadow map); rim low (22 deg) behind the figure, 3.5 lux = 0.5 x the key, specular 0.8; the pedestal unlit (litPedestal false); active x 1.15, breathing +-0.04. Gates D1-D6 / H2 measured with tools/art/render/hero_light_metrics.py. Status: предложено, измерено.", "cameraAzimuthDeg": 90, "aimHeight": 0.55, "litPedestal": false, "key": {"lux": 7.0, "colorSrgb": "#FFF0E0", "innerConeDeg": 22, "outerConeDeg": 32, "heightMul": 2.5, "azimuthDeg": 60, "elevationDeg": 42, "radiusMul": 2.2, "specularScale": 0.5, "contactShadowLength": 0.1}, "rim": {"lux": 3.5, "colorSrgb": "#A8C0FF", "innerConeDeg": 16, "outerConeDeg": 30, "heightMul": 1.0, "azimuthDeg": 165, "elevationDeg": 22, "radiusMul": 2.0, "specularScale": 0.8}, "states": {"activeMul": 1.15, "breathHz": 0.4, "breathAmp": 0.04, "defeatedMul": 0.0}},
-   "points": [
-    {"name": "moon-pool", "role": "cool", "at": [0.0, 0.0, 750], "intensity": 260, "radiusUU": 1250, "colorLinear": [0.82, 0.88, 1.0]}
-   ]
-  },
-  "baskerville-manor-light": {
-   "source": "Victorian rooms separated by the manor's hall",
    "units": {
     "point": "candelas",
     "directional": "lux"
@@ -121,42 +241,60 @@
      30,
      0
     ],
-    "intensity": 4.25,
+    "intensity": 3.5,
     "colorLinear": [
-     0.59,
+     0.62,
      0.72,
-     1
+     0.95
     ],
     "castShadows": true,
     "shadow": {
      "distanceUU": 3600,
      "cascades": 2,
-     "contactShadowLength": 0.1
+     "contactShadowLength": 0.0
     }
    },
    "sky": {
     "source": "cubemap",
     "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
     "lowerHemisphereIsBlack": false,
-    "intensity": 1.8,
+    "intensity": 3.0,
     "colorLinear": [
-     0.52,
-     0.66,
-     1
-    ]
+     0.6,
+     0.7,
+     1.0
+    ],
+    "calibration": "ENV-MAPS P2 (2026-10-01): sky 12.5/13 -> 3.0 with key 3 -> 3.5 lux and the moon pool; measured K1 map ROI mean luma 115.4 (concept 115.0), surroundings / map 0.59 (concept 0.65), background 32.3 at K1x0.65 (concept ~29, b* -15); editor -game, not a packaged render_bench.py measurement"
    },
    "fog": {
     "colorLinear": [
-     0.17,
-     0.25,
-     0.4
+     0.2,
+     0.255,
+     0.46
     ],
-    "density": 0.18,
-    "heightFalloff": 0.28,
-    "heightZ": -210,
-    "startDistanceUU": 2840,
-    "endDistanceUU": 7000,
-    "maxOpacity": 0.4
+    "density": 0.32,
+    "heightFalloff": 0.2,
+    "heightZ": -400,
+    "startDistanceUU": 2900,
+    "endDistanceUU": 6000,
+    "maxOpacity": 1.0
+   },
+   "mapGrade": {
+    "nightEV": -0.35,
+    "nightSaturation": 0.75,
+    "lift": 1.75,
+    "nightTintLinear": [
+     0.97,
+     1.0,
+     1.05
+    ],
+    "maskSaturation": 1.44,
+    "liftSaturation": 1.3,
+    "maskInverseTintLinear": [
+     0.983,
+     1.01,
+     0.947
+    ]
    },
    "exposure": {
     "method": "histogram-fixed",
@@ -167,11 +305,12 @@
    },
    "heroLight": {
     "enabled": true,
+    "note": "ENV-MAPS P9b hero light (docs/art-pipeline/ENV-HERO-LIGHT.md, «Ревизия после ревью 2026-10-02», S08HeroLight.h): an ACCENT under the fixed night exposure, not a main light (P9: key 50 lux + rim 30 lux = ~23 x the moon, coaxial with the camera, the pedestal lit -> over-lit, flat, cream pedestals). Key from the moon side (camera azimuth + 60, 42 deg down), 7 lux = 2.0 x the profile's moon key, colour #D8E2FF (cool moon white: counters the warm pink cast the garden throws on the figures (gate D6)), specular 0.5, screen-space contact shadows 0.1 (no shadow map); rim low (22 deg) behind the figure, 3.5 lux = 0.5 x the key, specular 0.8; the pedestal unlit (litPedestal false); active x 1.15, breathing +-0.04. Gates D1-D6 / H2 measured with tools/art/render/hero_light_metrics.py. Status: предложено, измерено. P9c (rev 23, 2026-10-07, VS-5 E3, AN-36 + EN-14, по делегированию ВР-57 / ВР-PL04 / ВР-VS5-18): under the painted backdrop (EN-13) the garden cast is gone (D6 4/4 already at #D8E2FF), the cool key only desaturated the bronze (D2 0.92-0.95): key #FFF0E0 at 5.5 lux (not brighter than P9b: body Y on K1 72.9 vs 73.4), rim #C8D8FF 2.75 lux (0.5 x key), rim specular 1.0; azimuth / elevation / cones / states unchanged. Gates: D2 D3 D4 D5 H2 PASS, D6 4/4, D1 FAIL (0.93-0.97, as P9b). docs/game-design/evidence/VISUAL/AN-36/. Status: принято по делегированию (ВР-57), измерено.",
     "cameraAzimuthDeg": 90,
     "aimHeight": 0.55,
     "litPedestal": false,
     "key": {
-     "lux": 7.0,
+     "lux": 5.5,
      "colorSrgb": "#FFF0E0",
      "innerConeDeg": 22,
      "outerConeDeg": 32,
@@ -183,8 +322,60 @@
      "contactShadowLength": 0.1
     },
     "rim": {
+     "lux": 2.75,
+     "colorSrgb": "#C8D8FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 1.0
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "heroMaterials": {
+    "Medusa": {
+     "*": {
+      "FixClassA": 13,
+      "FixGainA": 1.5,
+      "FixSpecA": 0.25
+     }
+    },
+    "Harpy": {
+     "*": {
+      "FixClassA": 12,
+      "FixGainA": 0.85,
+      "FixSpecA": 0.0
+     }
+    }
+   },
+   "heroLightNoPaste": {
+    "enabled": true,
+    "note": "VS-6 F4 (по делегированию ВР-VS6-34, VS-5 review note 1): the P9b rig of rev 20-22 unchanged, for the board WITHOUT the painted backdrop - the -NoConceptPaste rollback (P5c surroundings, T2b tray) or a missing paste; P9c (\"heroLight\") was tuned under the painted plate and applies only while the paste is shown (AS08BoardActor::HeroLightUsesNoPaste, trace hero-light reason=profile-nopaste). ENV-MAPS P9b hero light (docs/art-pipeline/ENV-HERO-LIGHT.md, «Ревизия после ревью 2026-10-02», S08HeroLight.h): an ACCENT under the fixed night exposure, not a main light (P9: key 50 lux + rim 30 lux = ~23 x the moon, coaxial with the camera, the pedestal lit -> over-lit, flat, cream pedestals). Key from the moon side (camera azimuth + 60, 42 deg down), 7 lux = 2.0 x the profile's moon key, colour #D8E2FF (cool moon white: counters the warm pink cast the garden throws on the figures (gate D6)), specular 0.5, screen-space contact shadows 0.1 (no shadow map); rim low (22 deg) behind the figure, 3.5 lux = 0.5 x the key, specular 0.8; the pedestal unlit (litPedestal false); active x 1.15, breathing +-0.04. Gates D1-D6 / H2 measured with tools/art/render/hero_light_metrics.py. Status: предложено, измерено.",
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 7.0,
+     "colorSrgb": "#D8E2FF",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.5,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
      "lux": 3.5,
-     "colorSrgb": "#BDD3FF",
+     "colorSrgb": "#A8C0FF",
      "innerConeDeg": 16,
      "outerConeDeg": 30,
      "heightMul": 1.0,
@@ -202,42 +393,25 @@
    },
    "points": [
     {
-     "name": "stair-window-fill",
-     "role": "warm",
-     "posUU": [
-      -60,
-      -175,
-      165
+     "name": "moon-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      750
      ],
-     "intensity": 54,
-     "radiusUU": 398,
+     "intensity": 260,
+     "radiusUU": 1250,
      "colorLinear": [
-      0.87,
-      0.63,
-      0.44
+      0.82,
+      0.88,
+      1.0
      ]
     }
-   ],
-   "mapGrade": {
-    "nightEV": -0.24,
-    "nightSaturation": 0.9,
-    "lift": 1.25,
-    "nightTintLinear": [
-     1.04,
-     1.0,
-     0.95
-    ],
-    "maskSaturation": 1.0,
-    "liftSaturation": 1.0,
-    "maskInverseTintLinear": [
-     1,
-     1,
-     1
-    ]
-   }
+   ]
   },
-  "sherwood-forest-light": {
-   "source": "Oak clearing and outlaws' camp beside a winding stream",
+  "soho-night": {
+   "source": "Soho Wave-1 Pass-29 Marmoreal polish (Victorian London 1880s after rain): cool wet-night moonlight key (-55,30,0) + low slate sky + cold Thames moon fill point; warm gas lamps illuminating West textile shopfront, North market stall, East iron gate, and NE heritage factory plus cool quay dock lantern live in EnvLayouts/soho.layout.json and conceptPaste.lights (1 + 5 = 6 points max).",
    "units": {
     "point": "candelas",
     "directional": "lux"
@@ -254,11 +428,413 @@
      30,
      0
     ],
-    "intensity": 5.25,
+    "intensity": 3.4,
     "colorLinear": [
-     0.91,
-     0.95,
-     0.71
+     0.58,
+     0.7,
+     0.96
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.1
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.6,
+    "colorLinear": [
+     0.54,
+     0.66,
+     0.96
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.16,
+     0.22,
+     0.36
+    ],
+    "density": 0.24,
+    "heightFalloff": 0.24,
+    "heightZ": -260,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6400,
+    "maxOpacity": 0.55
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "note": "Wave-1 Pass-29 hero light: warm key 25 lux / cool rim 11 lux on miniatures with restrained specular response (0.22 / 0.45) and unlit pedestals.",
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 25.0,
+     "colorSrgb": "#FFF0E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.22,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 11.0,
+     "colorSrgb": "#B8D0FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.45
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "mapGrade": {
+    "nightEV": -0.22,
+    "nightSaturation": 0.88,
+    "lift": 1.55,
+    "nightTintLinear": [
+     1.02,
+     1.0,
+     0.98
+    ],
+    "maskSaturation": 1.38,
+    "liftSaturation": 1.25,
+    "maskInverseTintLinear": [
+     1.02,
+     1.0,
+     0.96
+    ]
+   },
+   "points": [
+    {
+     "name": "thames-moon-fill",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.35,
+      680
+     ],
+     "intensity": 190,
+     "radiusUU": 1200,
+     "colorLinear": [
+      0.68,
+      0.8,
+      1.0
+     ]
+    }
+   ]
+  },
+  "sarpedon-night": {
+   "source": "ENV-MAPS night bay (concept ENV-U8, scraped-data/derived/concepts/env-v1/sarpedon-v2.png); rev 9 = ENV-MAPS P2 night calibration (2026-10-01, same method and values as marmoreal-night; key colour slightly bluer): the cool water-rim point became the shared moon pool over the map; the warm pools are the env layout lights (EnvLayouts/sarpedon.layout.json: 2 campfires + 3 hull lanterns OUTSIDE the map); profile + layout = 6 points",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.5,
+    "colorLinear": [
+     0.6,
+     0.71,
+     0.97
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.0
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 3.2,
+    "colorLinear": [
+     0.58,
+     0.7,
+     1.0
+    ],
+    "calibration": "ENV-MAPS P2 (2026-10-01): sky 12.5/13 -> 3.0 with key 3 -> 3.5 lux and the moon pool; measured K1 map ROI mean luma 104.7 (concept 104.9), surroundings / map 0.39 (concept 0.38), background 32.3 at K1x0.65 (concept ~29, b* -15); editor -game, not a packaged render_bench.py measurement"
+   },
+   "fog": {
+    "colorLinear": [
+     0.2,
+     0.255,
+     0.46
+    ],
+    "density": 0.32,
+    "heightFalloff": 0.2,
+    "heightZ": -400,
+    "startDistanceUU": 2900,
+    "endDistanceUU": 6000,
+    "maxOpacity": 1.0
+   },
+   "mapGrade": {
+    "nightEV": -0.35,
+    "nightSaturation": 0.75,
+    "lift": 1.7,
+    "nightTintLinear": [
+     0.97,
+     1.0,
+     1.05
+    ],
+    "maskSaturation": 1.07,
+    "liftSaturation": 1.1,
+    "maskInverseTintLinear": [
+     1.05,
+     0.996,
+     0.891
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "note": "ENV-MAPS P9b hero light (docs/art-pipeline/ENV-HERO-LIGHT.md, «Ревизия после ревью 2026-10-02», S08HeroLight.h): an ACCENT under the fixed night exposure, not a main light (P9: key 50 lux + rim 30 lux = ~23 x the moon, coaxial with the camera, the pedestal lit -> over-lit, flat, cream pedestals). Key from the moon side (camera azimuth + 60, 42 deg down), 7 lux = 2.0 x the profile's moon key, colour #FFF0E0 (near-neutral: keeps the true material colours), specular 0.5, screen-space contact shadows 0.1 (no shadow map); rim low (22 deg) behind the figure, 3.5 lux = 0.5 x the key, specular 0.8; the pedestal unlit (litPedestal false); active x 1.15, breathing +-0.04. Gates D1-D6 / H2 measured with tools/art/render/hero_light_metrics.py. Status: предложено, измерено.",
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 7.0,
+     "colorSrgb": "#FFF0E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.5,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.5,
+     "colorSrgb": "#A8C0FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.8
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "moon-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      750
+     ],
+     "intensity": 260,
+     "radiusUU": 1250,
+     "colorLinear": [
+      0.82,
+      0.88,
+      1.0
+     ]
+    }
+   ]
+  },
+  "baskerville-manor-light": {
+   "source": "Baskerville Manor Wave-1 Marmoreal polish (Gothic Dartmoor night): cool moon key 3.4 lux (-55,30,0) + slate-blue sky 2.4 + Dartmoor cool moon pool (220 cd) + denser moor haze (0.26, maxOpacity 0.65) + 5 warm interior/garden lit3d pools (1 + 5 = 6 points).",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.4,
+    "colorLinear": [
+     0.56,
+     0.7,
+     0.98
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.1
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.4,
+    "colorLinear": [
+     0.52,
+     0.65,
+     0.98
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.16,
+     0.23,
+     0.38
+    ],
+    "density": 0.26,
+    "heightFalloff": 0.26,
+    "heightZ": -260,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6400,
+    "maxOpacity": 0.65
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.8,
+     "colorSrgb": "#FFF2E2",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.35,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.4,
+     "colorSrgb": "#B6CEFF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.65
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "dartmoor-moon-pool",
+     "role": "cool",
+     "at": [
+      -0.08,
+      0.05,
+      740
+     ],
+     "intensity": 220,
+     "radiusUU": 1240,
+     "colorLinear": [
+      0.76,
+      0.86,
+      1.0
+     ]
+    }
+   ],
+   "mapGrade": {
+    "nightEV": -0.28,
+    "nightSaturation": 0.9,
+    "lift": 1.52,
+    "nightTintLinear": [
+     1.04,
+     1.0,
+     0.95
+    ],
+    "maskSaturation": 1.36,
+    "liftSaturation": 1.22,
+    "maskInverseTintLinear": [
+     1.04,
+     1.0,
+     0.92
+    ]
+   }
+  },
+  "sherwood-forest-light": {
+   "source": "Sherwood Forest Wave-1 Marmoreal polish (golden-hour woodland glade): warm amber sun key 4.85 lux (-55,30,0) vs cool slate-blue sky 2.65 + glade cool sky pool (165 cd) + blue-grey woodland haze (0.24, maxOpacity 0.60) + 5 camp/sunbeam/stream lit3d pools (1 + 5 = 6 points).",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 4.85,
+    "colorLinear": [
+     1.0,
+     0.86,
+     0.64
     ],
     "castShadows": true,
     "shadow": {
@@ -271,25 +847,25 @@
     "source": "cubemap",
     "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
     "lowerHemisphereIsBlack": false,
-    "intensity": 3.3,
+    "intensity": 2.65,
     "colorLinear": [
-     0.74,
-     0.85,
-     0.78
+     0.56,
+     0.72,
+     0.92
     ]
    },
    "fog": {
     "colorLinear": [
-     0.23,
-     0.31,
-     0.29
+     0.16,
+     0.24,
+     0.34
     ],
-    "density": 0.2,
-    "heightFalloff": 0.28,
-    "heightZ": -210,
-    "startDistanceUU": 2840,
-    "endDistanceUU": 7000,
-    "maxOpacity": 0.4
+    "density": 0.24,
+    "heightFalloff": 0.26,
+    "heightZ": -260,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6400,
+    "maxOpacity": 0.6
    },
    "exposure": {
     "method": "histogram-fixed",
@@ -304,27 +880,27 @@
     "aimHeight": 0.55,
     "litPedestal": false,
     "key": {
-     "lux": 7.0,
-     "colorSrgb": "#FFF0E0",
+     "lux": 8.5,
+     "colorSrgb": "#FFF2E2",
      "innerConeDeg": 22,
      "outerConeDeg": 32,
      "heightMul": 2.5,
      "azimuthDeg": 60,
      "elevationDeg": 42,
      "radiusMul": 2.2,
-     "specularScale": 0.5,
+     "specularScale": 0.38,
      "contactShadowLength": 0.1
     },
     "rim": {
-     "lux": 3.5,
-     "colorSrgb": "#B4D7BF",
+     "lux": 4.25,
+     "colorSrgb": "#B6D4FF",
      "innerConeDeg": 16,
      "outerConeDeg": 30,
      "heightMul": 1.0,
      "azimuthDeg": 165,
      "elevationDeg": 22,
      "radiusMul": 2.0,
-     "specularScale": 0.8
+     "specularScale": 0.72
     },
     "states": {
      "activeMul": 1.15,
@@ -335,39 +911,837 @@
    },
    "points": [
     {
-     "name": "canopy-fill",
+     "name": "glade-sky-pool",
      "role": "cool",
      "at": [
-      -0.129,
-      0.042,
-      675
+      -0.08,
+      0.04,
+      720
      ],
-     "intensity": 48,
-     "radiusUU": 900,
+     "intensity": 165,
+     "radiusUU": 1220,
      "colorLinear": [
+      0.8,
       0.88,
-      0.92,
-      0.8
+      0.98
      ]
     }
    ],
    "mapGrade": {
     "nightEV": -0.1,
     "nightSaturation": 0.93,
-    "lift": 1.16,
+    "lift": 1.32,
     "nightTintLinear": [
      1.0,
      1.02,
      0.93
     ],
-    "maskSaturation": 1.0,
-    "liftSaturation": 1.0,
+    "maskSaturation": 1.24,
+    "liftSaturation": 1.15,
     "maskInverseTintLinear": [
-     1,
-     1,
-     1
+     0.96,
+     1.01,
+     1.08
     ]
    }
+  },
+  "azuchi-twilight": {
+   "source": "Azuchi Castle twilight over Lake Biwa (Tasogare, audit.md §4): cool indigo twilight key [-55,30,0] + Biwa sky + 1 zenith cool pool + 5 outer warm practicals in EnvLayouts/azuchicastle.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.35,
+    "colorLinear": [
+     0.64,
+     0.72,
+     0.94
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.05
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.7,
+    "colorLinear": [
+     0.58,
+     0.68,
+     0.96
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.16,
+     0.21,
+     0.38
+    ],
+    "density": 0.28,
+    "heightFalloff": 0.22,
+    "heightZ": -340,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6200,
+    "maxOpacity": 0.85
+   },
+   "mapGrade": {
+    "nightEV": -0.3,
+    "nightSaturation": 0.8,
+    "lift": 1.4,
+    "nightTintLinear": [
+     0.97,
+     1.0,
+     1.04
+    ],
+    "maskSaturation": 1.38,
+    "liftSaturation": 1.24,
+    "maskInverseTintLinear": [
+     0.99,
+     1.01,
+     0.96
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.0,
+     "colorSrgb": "#FFF0E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.45,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.0,
+     "colorSrgb": "#C8D8FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.85
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "biwa-twilight-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 235,
+     "radiusUU": 1250,
+     "colorLinear": [
+      0.8,
+      0.86,
+      1.0
+     ]
+    }
+   ]
+  },
+  "venice-dusk": {
+   "source": "Venice Adriatic twilight (Crepuscolo Veneziano, audit.md §4): cool blue-hour key [-55,30,0] + lagoon sky + 1 zenith cool pool + 5 outer canal lamps in EnvLayouts/venice.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.45,
+    "colorLinear": [
+     0.66,
+     0.75,
+     0.96
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.08
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.85,
+    "colorLinear": [
+     0.62,
+     0.74,
+     0.98
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.16,
+     0.24,
+     0.36
+    ],
+    "density": 0.22,
+    "heightFalloff": 0.24,
+    "heightZ": -300,
+    "startDistanceUU": 2880,
+    "endDistanceUU": 6400,
+    "maxOpacity": 0.72
+   },
+   "mapGrade": {
+    "nightEV": -0.28,
+    "nightSaturation": 0.82,
+    "lift": 1.62,
+    "nightTintLinear": [
+     0.97,
+     1.0,
+     1.04
+    ],
+    "maskSaturation": 1.42,
+    "liftSaturation": 1.28,
+    "maskInverseTintLinear": [
+     0.97,
+     1.01,
+     1.0
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.5,
+     "colorSrgb": "#FFF0E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.42,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.2,
+     "colorSrgb": "#C8D8FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.85
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "lagoon-twilight-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      750
+     ],
+     "intensity": 245,
+     "radiusUU": 1250,
+     "colorLinear": [
+      0.8,
+      0.88,
+      1.0
+     ]
+    }
+   ]
+  },
+  "globe-evening-performance": {
+   "source": "Globe Theatre Bankside evening performance (audit.md §4): Thames twilight key [-55,30,0] + cool sky + 1 Bankside dusk pool + 5 outer braziers/candle lamps in EnvLayouts/globetheatre.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.45,
+    "colorLinear": [
+     0.65,
+     0.74,
+     0.96
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.08
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.8,
+    "colorLinear": [
+     0.6,
+     0.7,
+     0.96
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.16,
+     0.21,
+     0.3
+    ],
+    "density": 0.24,
+    "heightFalloff": 0.25,
+    "heightZ": -300,
+    "startDistanceUU": 2880,
+    "endDistanceUU": 6400,
+    "maxOpacity": 0.75
+   },
+   "mapGrade": {
+    "nightEV": -0.26,
+    "nightSaturation": 0.86,
+    "lift": 1.6,
+    "nightTintLinear": [
+     0.97,
+     0.99,
+     1.04
+    ],
+    "maskSaturation": 1.52,
+    "liftSaturation": 1.32,
+    "maskInverseTintLinear": [
+     0.98,
+     1.0,
+     1.05
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.5,
+     "colorSrgb": "#FFF0E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.42,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.2,
+     "colorSrgb": "#C8D8FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.85
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "bankside-dusk-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      750
+     ],
+     "intensity": 250,
+     "radiusUU": 1250,
+     "colorLinear": [
+      0.78,
+      0.86,
+      1.0
+     ]
+    }
+   ]
+  },
+  "yukon-autumn": {
+   "source": "Yukon autumn golden-hour canyon (audit.md §4): warm mountain key [-55,30,0] + cool subarctic sky + 1 zenith sky pool + 5 outer campfire/lantern/ridge accents in EnvLayouts/yukon.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 5.0,
+    "colorLinear": [
+     1.0,
+     0.85,
+     0.62
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.09
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.55,
+    "colorLinear": [
+     0.58,
+     0.72,
+     0.94
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.22,
+     0.27,
+     0.36
+    ],
+    "density": 0.22,
+    "heightFalloff": 0.24,
+    "heightZ": -250,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6400,
+    "maxOpacity": 0.55
+   },
+   "mapGrade": {
+    "nightEV": -0.22,
+    "nightSaturation": 0.86,
+    "lift": 1.42,
+    "nightTintLinear": [
+     0.97,
+     1.0,
+     1.04
+    ],
+    "maskSaturation": 1.38,
+    "liftSaturation": 1.24,
+    "maskInverseTintLinear": [
+     0.95,
+     1.0,
+     1.09
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 8.2,
+     "colorSrgb": "#FFF2E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.36,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 4.1,
+     "colorSrgb": "#B4D2FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.72
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "canyon-sky-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 170,
+     "radiusUU": 1220,
+     "colorLinear": [
+      0.82,
+      0.89,
+      1.0
+     ]
+    }
+   ]
+  },
+  "yukon-1900-klondike": {
+   "source": "Yukon 1900 Klondike crisp alpine sun (audit.md §4): fresh mountain key [-55,30,0] + cool glacial sky + 1 zenith sky pool + 5 outer rail lantern & glacial creek bounce lights in EnvLayouts/yukon1900.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 5.15,
+    "colorLinear": [
+     1.0,
+     0.9,
+     0.72
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.09
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.7,
+    "colorLinear": [
+     0.54,
+     0.74,
+     0.96
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.18,
+     0.28,
+     0.36
+    ],
+    "density": 0.22,
+    "heightFalloff": 0.22,
+    "heightZ": -250,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6300,
+    "maxOpacity": 0.56
+   },
+   "mapGrade": {
+    "nightEV": -0.2,
+    "nightSaturation": 0.88,
+    "lift": 1.4,
+    "nightTintLinear": [
+     0.96,
+     1.0,
+     1.05
+    ],
+    "maskSaturation": 1.36,
+    "liftSaturation": 1.22,
+    "maskInverseTintLinear": [
+     0.96,
+     1.0,
+     1.07
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 8.2,
+     "colorSrgb": "#FFF4E6",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.36,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 4.1,
+     "colorSrgb": "#A6DCFF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.74
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "klondike-sky-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 178,
+     "radiusUU": 1220,
+     "colorLinear": [
+      0.8,
+      0.9,
+      1.0
+     ]
+    }
+   ]
+  },
+  "heorot-night": {
+   "source": "Heorot polar fjord night vs hearth fire (audit.md §4): arctic moon key [-55,30,0] + icy sky + 1 arctic moon pool + 5 outer hearth/brazier/fjord-ice lights in EnvLayouts/heorot.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.4,
+    "colorLinear": [
+     0.54,
+     0.7,
+     0.98
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.1
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.8,
+    "colorLinear": [
+     0.52,
+     0.68,
+     1.0
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.14,
+     0.23,
+     0.4
+    ],
+    "density": 0.28,
+    "heightFalloff": 0.22,
+    "heightZ": -340,
+    "startDistanceUU": 2880,
+    "endDistanceUU": 6200,
+    "maxOpacity": 0.85
+   },
+   "mapGrade": {
+    "nightEV": -0.28,
+    "nightSaturation": 0.8,
+    "lift": 1.48,
+    "nightTintLinear": [
+     0.95,
+     1.0,
+     1.07
+    ],
+    "maskSaturation": 1.32,
+    "liftSaturation": 1.22,
+    "maskInverseTintLinear": [
+     1.03,
+     0.99,
+     0.93
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.0,
+     "colorSrgb": "#FFF0E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.45,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.0,
+     "colorSrgb": "#A6CEFF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.85
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "arctic-moon-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      750
+     ],
+     "intensity": 245,
+     "radiusUU": 1250,
+     "colorLinear": [
+      0.76,
+      0.87,
+      1.0
+     ]
+    }
+   ]
   }
  },
  "boards": [
@@ -375,16 +1749,371 @@
    "id": "marmoreal-original",
    "label": "Marmoreal (Battle of Legends vol. 1) - the original map illustration on the stone tray, played on its space graph (31 spaces / 42 links)",
    "fixture": "backend/prisma/fixtures/boards/marmoreal.topology.json",
-   "match": {"boardIds": ["c121b47f8d6eb28daccb76d05"]},
+   "match": {
+    "boardIds": [
+     "c121b47f8d6eb28daccb76d05"
+    ]
+   },
    "surface": "map-image",
    "light": "marmoreal-night",
    "k1DistanceMul": 1.25,
-   "zoneIconSrgb": {"gray": "#DEDEE0", "green": "#5EA66F", "blue": "#4E84A1", "violet": "#9187A9", "purple": "#904A80", "red": "#D39BA5", "brown": "#9A6D5D", "yellow": "#D5BD8A"},
-   "mapFrame": {"kit": "frame-002", "note": "ENV-MAPS P5 track C (gap 9 full): the 20 modules of ASSET-MAP-FRAME-002 (tools/art/env_kit/ue_import_map_frame.py, /Game/EnvMaps/Frame) replace the cube bars and the ART-005 corners; not imported -> bars + corners. Status: предложено."},
-   "backdrop": {"mist": [{"zUU": -400, "centerUU": [0, -400], "halfUU": [2400, 1600], "colorLinear": [0.3, 0.36, 0.55], "opacity": 0.35, "noiseScaleUU": 420, "panUUPerSec": [7, -2.5], "edgeFade": 0.3, "coverage": 0.5, "seed": 3}, {"zUU": -900, "centerUU": [0, -750], "halfUU": [2900, 2100], "colorLinear": [0.06, 0.08, 0.16], "opacity": 0.65, "noiseScaleUU": 1100, "panUUPerSec": [-4, 1.5], "edgeFade": 0.3, "coverage": 0.6, "seed": 11}], "moon": {"screenAnchor": [-0.9, 0.82], "depthUU": 5200, "diameterUU": 1800, "colorLinear": [0.72, 0.8, 1.0], "intensity": 2.4, "softness": 0.22, "discRadius": 0.05, "discIntensity": 1.4, "discSoftness": 0.9, "discLimb": 0.9}},
-   "moveSelection": {"plate": {"colorSrgb": "#FFC857"}, "path": {"colorSrgb": "#FFC857"}, "choice": {"colorSrgb": "#4CD2DC", "token": "board.choice"}},
-   "readability": {"labelPlates": true, "leaderPip": true, "reach": {"colorSrgb": "#FFC857", "strokeSrgb": "#14110C", "segments": 48, "widthUU": 3.5, "strokeUU": 1.5}, "contactShadow": {"diameterUU": 52, "strength": 0.25, "softness": 0.55}, "frameWood": {"valueScaleSrgb": 0.7, "saturation": 0.75}},
-   "conceptPaste": {"note": "ENV-U16 (VS-5 E1, EN-06 + EN-07, по делегированию): the painted backdrop of Marmoreal - the accepted clean plate x2 with the painted lanterns baked in (art/imagegen/env-u16-marmoreal-codex, cp_bake.py), the anim channels (flicker in sync with the 5 points, wind in the crowns, ground mist) on MI_ConceptPaste_Anim; the P5c layout lights hidden (5 own points + moon-pool = 6). ON by default since EN-13 (rev 23, VS-5 E3); rollback -NoConceptPaste / -ConceptPaste=0 / -EnvLayoutVariant=p5c = the 3D P5c surroundings with the T2b tray (ВР-56). Lights / wind / mist are the start values of EN-08 / EN-10 / EN-12 (they tune them). VS-5 E2 (по делегированию, live tune 2026-10-07): EN-08 lights and flicker kept (ВР-EN.14: the P5c values, the Sarpedon lantern flicker; D3 0.015 %, zones dE76 23.7); EN-10 wind ampPx 1.2 -> 0.5 (ВР-VS5-14: G7 of the x2 plate crowns 45 % -> ~20 %); EN-12 mist colorSrgb #0F1523 -> #2A3A58 and opacity 0.22 (ВР-VS5-15: the mask median gave dL* 0). VS-5 E5 (EN-15 / EN-16, по делегированию ВР-VS5-47): wind ampPx 0.5 -> 0.4 - the packaged live frames read G7 23.5-24.7 % at 0.5 (editor 19.8-23.0 %), 16.2-17.3 % at 0.4 (limit 3-20 %), outside the crowns 0.04 % (<= 0.1 %); -Bench frames unchanged (the wind is frozen there). Status: ENV-U16 закрыт - принято по делегированию (ВР-53, ВР-60); приёмка P5c от 2026-10-01 заменена решением пользователя 2026-10-04.", "default": "on", "mode": "paste", "variant": "concept", "offVariant": "p5c", "spec": "tools/art/concept_paste/marmoreal.paste.json", "manifest": "tools/art/concept_paste/manifest.marmoreal.json", "material": "/Game/EnvMaps/ConceptPaste/M_ConceptPaste", "sheetMesh": "/Game/EnvMaps/Marmoreal/ConceptPaste/SM_Marmoreal_ConceptSheet", "plateA": "/Game/EnvMaps/Marmoreal/ConceptPaste/T_Marmoreal_ConceptPlateA", "plateB": "/Game/EnvMaps/Marmoreal/ConceptPaste/T_Marmoreal_ConceptPlateB", "camera": {"distanceUU": 2714.626, "focus": [0, 0, 0], "pitch": -55, "yaw": -90, "hfov": 35, "sizePx": [1920, 1080]}, "homography": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], "noteHomography": "identity: cp_bake.py bakes the registration (registration.json) into the texels; rects = its contract (python -B tools/art/concept_paste/cp_bake.py contract <map>)", "rectB": [-384, -216, 2688, 1512], "featherPx": 24, "outside": "clip", "cut": {"underFrameUU": 2, "minZ": -60}, "grade": {"mode": "aces-inverse", "gainLinear": 1.0, "emissiveScale": 1.0, "fitScale": [3.0302, 2.8923, 3.1758], "fitPower": [1.0578, 1.0701, 1.0398], "devignette": 0.4}, "hide": ["tray", "ground", "waterfalls", "backdrop", "fog", "baseProps", "baseFx", "layoutLights"], "lights": [{"id": "lantern-nw", "loc": [-448.5, -435.0, 97.0], "colorSrgb": "#FF9A45", "intensityCd": 80, "radius": 480, "flicker": {"amp": 0.09, "hz": 4.0}}, {"id": "lantern-ne", "loc": [445.7, -433.2, 97.0], "colorSrgb": "#FF9A45", "intensityCd": 80, "radius": 480, "flicker": {"amp": 0.10, "hz": 4.5}}, {"id": "lantern-w", "loc": [-659.7, 108.4, 97.0], "colorSrgb": "#FF9A45", "intensityCd": 75, "radius": 460, "flicker": {"amp": 0.12, "hz": 5.0}}, {"id": "lantern-e", "loc": [668.8, 110.4, 97.0], "colorSrgb": "#FF9A45", "intensityCd": 75, "radius": 460, "flicker": {"amp": 0.11, "hz": 5.5}}, {"id": "portal-glow", "loc": [-4.1, -410.5, 260.7], "colorSrgb": "#FFB066", "intensityCd": 65, "radius": 380}], "anim": {"mask": "/Game/EnvMaps/Marmoreal/ConceptPaste/T_Marmoreal_ConceptAnim", "lanterns": [{"id": "lantern-nw", "c0Px": [486.6, 105.2], "radiusPx": 262, "light": "lantern-nw"}, {"id": "lantern-ne", "c0Px": [1430.6, 106.6], "radiusPx": 271, "light": "lantern-ne"}, {"id": "lantern-w", "c0Px": [179.3, 579.2], "radiusPx": 273, "light": "lantern-w"}, {"id": "lantern-e", "c0Px": [1751.8, 581.2], "radiusPx": 282, "light": "lantern-e"}, {"id": "sconce-door-w", "c0Px": [904.9, 31.4], "radiusPx": 70, "flicker": {"amp": 0.06, "hz": 6.0}}, {"id": "sconce-door-e", "c0Px": [1007.3, 32.2], "radiusPx": 73, "flicker": {"amp": 0.06, "hz": 6.5}}], "wind": {"ampPx": 0.4, "hz": 0.25, "gustHz": 0.6, "gustAmp": 0.35, "wavePx": 400}, "mist": {"opacity": 0.22, "panPxPerS": [6, 0], "noisePx": 220, "colorSrgb": "#2A3A58"}}},
+   "zoneIconSrgb": {
+    "gray": "#DEDEE0",
+    "green": "#5EA66F",
+    "blue": "#4E84A1",
+    "violet": "#9187A9",
+    "purple": "#904A80",
+    "red": "#D39BA5",
+    "brown": "#9A6D5D",
+    "yellow": "#D5BD8A"
+   },
+   "mapFrame": {
+    "kit": "frame-002",
+    "note": "ENV-MAPS P5 track C (gap 9 full): the 20 modules of ASSET-MAP-FRAME-002 (tools/art/env_kit/ue_import_map_frame.py, /Game/EnvMaps/Frame) replace the cube bars and the ART-005 corners; not imported -> bars + corners. Status: предложено."
+   },
+   "backdrop": {
+    "mist": [
+     {
+      "zUU": -400,
+      "centerUU": [
+       0,
+       -400
+      ],
+      "halfUU": [
+       2400,
+       1600
+      ],
+      "colorLinear": [
+       0.3,
+       0.36,
+       0.55
+      ],
+      "opacity": 0.35,
+      "noiseScaleUU": 420,
+      "panUUPerSec": [
+       7,
+       -2.5
+      ],
+      "edgeFade": 0.3,
+      "coverage": 0.5,
+      "seed": 3
+     },
+     {
+      "zUU": -900,
+      "centerUU": [
+       0,
+       -750
+      ],
+      "halfUU": [
+       2900,
+       2100
+      ],
+      "colorLinear": [
+       0.06,
+       0.08,
+       0.16
+      ],
+      "opacity": 0.65,
+      "noiseScaleUU": 1100,
+      "panUUPerSec": [
+       -4,
+       1.5
+      ],
+      "edgeFade": 0.3,
+      "coverage": 0.6,
+      "seed": 11
+     }
+    ],
+    "moon": {
+     "screenAnchor": [
+      -0.9,
+      0.82
+     ],
+     "depthUU": 5200,
+     "diameterUU": 1800,
+     "colorLinear": [
+      0.72,
+      0.8,
+      1.0
+     ],
+     "intensity": 2.4,
+     "softness": 0.22,
+     "discRadius": 0.05,
+     "discIntensity": 1.4,
+     "discSoftness": 0.9,
+     "discLimb": 0.9
+    }
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.5
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "conceptPaste": {
+    "note": "ENV-U16 (VS-5 E1, EN-06 + EN-07, по делегированию): the painted backdrop of Marmoreal - the accepted clean plate x2 with the painted lanterns baked in (art/imagegen/env-u16-marmoreal-codex, cp_bake.py), the anim channels (flicker in sync with the 5 points, wind in the crowns, ground mist) on MI_ConceptPaste_Anim; the P5c layout lights hidden (5 own points + moon-pool = 6). ON by default since EN-13 (rev 23, VS-5 E3); rollback -NoConceptPaste / -ConceptPaste=0 / -EnvLayoutVariant=p5c = the 3D P5c surroundings with the T2b tray (ВР-56). Lights / wind / mist are the start values of EN-08 / EN-10 / EN-12 (they tune them). VS-5 E2 (по делегированию, live tune 2026-10-07): EN-08 lights and flicker kept (ВР-EN.14: the P5c values, the Sarpedon lantern flicker; D3 0.015 %, zones dE76 23.7); EN-10 wind ampPx 1.2 -> 0.5 (ВР-VS5-14: G7 of the x2 plate crowns 45 % -> ~20 %); EN-12 mist colorSrgb #0F1523 -> #2A3A58 and opacity 0.22 (ВР-VS5-15: the mask median gave dL* 0). VS-5 E5 (EN-15 / EN-16, по делегированию ВР-VS5-47): wind ampPx 0.5 -> 0.4 - the packaged live frames read G7 23.5-24.7 % at 0.5 (editor 19.8-23.0 %), 16.2-17.3 % at 0.4 (limit 3-20 %), outside the crowns 0.04 % (<= 0.1 %); -Bench frames unchanged (the wind is frozen there). Status: ENV-U16 закрыт - принято по делегированию (ВР-53, ВР-60); приёмка P5c от 2026-10-01 заменена решением пользователя 2026-10-04.",
+    "default": "on",
+    "mode": "paste",
+    "variant": "concept",
+    "offVariant": "p5c",
+    "spec": "tools/art/concept_paste/marmoreal.paste.json",
+    "manifest": "tools/art/concept_paste/manifest.marmoreal.json",
+    "material": "/Game/EnvMaps/ConceptPaste/M_ConceptPaste",
+    "sheetMesh": "/Game/EnvMaps/Marmoreal/ConceptPaste/SM_Marmoreal_ConceptSheet",
+    "plateA": "/Game/EnvMaps/Marmoreal/ConceptPaste/T_Marmoreal_ConceptPlateA",
+    "plateB": "/Game/EnvMaps/Marmoreal/ConceptPaste/T_Marmoreal_ConceptPlateB",
+    "camera": {
+     "distanceUU": 2714.626,
+     "focus": [
+      0,
+      0,
+      0
+     ],
+     "pitch": -55,
+     "yaw": -90,
+     "hfov": 35,
+     "sizePx": [
+      1920,
+      1080
+     ]
+    },
+    "homography": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "noteHomography": "identity: cp_bake.py bakes the registration (registration.json) into the texels; rects = its contract (python -B tools/art/concept_paste/cp_bake.py contract <map>)",
+    "rectB": [
+     -384,
+     -216,
+     2688,
+     1512
+    ],
+    "featherPx": 24,
+    "outside": "clip",
+    "cut": {
+     "underFrameUU": 2,
+     "minZ": -60
+    },
+    "grade": {
+     "mode": "aces-inverse",
+     "gainLinear": 1.0,
+     "emissiveScale": 1.0,
+     "fitScale": [
+      3.0302,
+      2.8923,
+      3.1758
+     ],
+     "fitPower": [
+      1.0578,
+      1.0701,
+      1.0398
+     ],
+     "devignette": 0.4
+    },
+    "hide": [
+     "tray",
+     "ground",
+     "waterfalls",
+     "backdrop",
+     "fog",
+     "baseProps",
+     "baseFx",
+     "layoutLights"
+    ],
+    "lights": [
+     {
+      "id": "lantern-nw",
+      "loc": [
+       -448.5,
+       -435.0,
+       97.0
+      ],
+      "colorSrgb": "#FF9A45",
+      "intensityCd": 80,
+      "radius": 480,
+      "flicker": {
+       "amp": 0.09,
+       "hz": 4.0
+      }
+     },
+     {
+      "id": "lantern-ne",
+      "loc": [
+       445.7,
+       -433.2,
+       97.0
+      ],
+      "colorSrgb": "#FF9A45",
+      "intensityCd": 80,
+      "radius": 480,
+      "flicker": {
+       "amp": 0.1,
+       "hz": 4.5
+      }
+     },
+     {
+      "id": "lantern-w",
+      "loc": [
+       -659.7,
+       108.4,
+       97.0
+      ],
+      "colorSrgb": "#FF9A45",
+      "intensityCd": 75,
+      "radius": 460,
+      "flicker": {
+       "amp": 0.12,
+       "hz": 5.0
+      }
+     },
+     {
+      "id": "lantern-e",
+      "loc": [
+       668.8,
+       110.4,
+       97.0
+      ],
+      "colorSrgb": "#FF9A45",
+      "intensityCd": 75,
+      "radius": 460,
+      "flicker": {
+       "amp": 0.11,
+       "hz": 5.5
+      }
+     },
+     {
+      "id": "portal-glow",
+      "loc": [
+       -4.1,
+       -410.5,
+       260.7
+      ],
+      "colorSrgb": "#FFB066",
+      "intensityCd": 65,
+      "radius": 380
+     }
+    ],
+    "anim": {
+     "mask": "/Game/EnvMaps/Marmoreal/ConceptPaste/T_Marmoreal_ConceptAnim",
+     "lanterns": [
+      {
+       "id": "lantern-nw",
+       "c0Px": [
+        486.6,
+        105.2
+       ],
+       "radiusPx": 262,
+       "light": "lantern-nw"
+      },
+      {
+       "id": "lantern-ne",
+       "c0Px": [
+        1430.6,
+        106.6
+       ],
+       "radiusPx": 271,
+       "light": "lantern-ne"
+      },
+      {
+       "id": "lantern-w",
+       "c0Px": [
+        179.3,
+        579.2
+       ],
+       "radiusPx": 273,
+       "light": "lantern-w"
+      },
+      {
+       "id": "lantern-e",
+       "c0Px": [
+        1751.8,
+        581.2
+       ],
+       "radiusPx": 282,
+       "light": "lantern-e"
+      },
+      {
+       "id": "sconce-door-w",
+       "c0Px": [
+        904.9,
+        31.4
+       ],
+       "radiusPx": 70,
+       "flicker": {
+        "amp": 0.06,
+        "hz": 6.0
+       }
+      },
+      {
+       "id": "sconce-door-e",
+       "c0Px": [
+        1007.3,
+        32.2
+       ],
+       "radiusPx": 73,
+       "flicker": {
+        "amp": 0.06,
+        "hz": 6.5
+       }
+      }
+     ],
+     "wind": {
+      "ampPx": 0.4,
+      "hz": 0.25,
+      "gustHz": 0.6,
+      "gustAmp": 0.35,
+      "wavePx": 400
+     },
+     "mist": {
+      "opacity": 0.22,
+      "panPxPerS": [
+       6,
+       0
+      ],
+      "noisePx": 220,
+      "colorSrgb": "#2A3A58"
+     }
+    }
+   },
    "mapImage": {
     "name": "Marmoreal",
     "bc": "/Game/EnvMaps/Marmoreal/T_Marmoreal_Map_BC_4K",
@@ -393,26 +2122,483 @@
     "id": "/Game/EnvMaps/Data/Marmoreal/T_Marmoreal_Map_SpaceID_4K",
     "materialInstance": "/Game/EnvMaps/Marmoreal/MI_Marmoreal_MapBoard",
     "manifest": "tools/art/map_surface/manifest.marmoreal.json",
-    "srcSize": [1337, 866],
+    "srcSize": [
+     1337,
+     866
+    ],
     "uuPerPx": 0.6666667,
     "frameUU": 24,
-    "trayOffsetUU": [0, 0]
+    "trayOffsetUU": [
+     0,
+     0
+    ]
    },
-   "expect": {"spaces": 31, "links": 42, "zones": ["blue", "brown", "gray", "green", "purple", "red", "violet", "yellow"], "multizoneCells": 21, "zoneCellCounts": {"blue": 14, "brown": 7, "gray": 6, "green": 14, "purple": 5, "red": 4, "violet": 4, "yellow": 5}}
+   "expect": {
+    "spaces": 31,
+    "links": 42,
+    "zones": [
+     "blue",
+     "brown",
+     "gray",
+     "green",
+     "purple",
+     "red",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 21,
+    "zoneCellCounts": {
+     "blue": 14,
+     "brown": 7,
+     "gray": 6,
+     "green": 14,
+     "purple": 5,
+     "red": 4,
+     "violet": 4,
+     "yellow": 5
+    }
+   }
   },
   {
    "id": "sarpedon-original",
    "label": "Sarpedon (Battle of Legends vol. 1) - the original map illustration on the stone tray, played on its space graph (38 spaces / 61 links)",
    "fixture": "backend/prisma/fixtures/boards/sarpedon.topology.json",
-   "match": {"boardIds": ["c7fa64a26c29a0835f2383e63"]},
+   "match": {
+    "boardIds": [
+     "c7fa64a26c29a0835f2383e63"
+    ]
+   },
    "surface": "map-image",
    "light": "sarpedon-night",
    "k1DistanceMul": 1.25,
-   "zoneIconSrgb": {"green": "#2F8564", "blue": "#90AABB", "yellow": "#DCC88E", "red": "#A43839", "purple": "#B182A2", "brown": "#8C6034"},
-   "mapFrame": {"kit": "frame-002", "note": "ENV-MAPS P5 track C (gap 9 full): the 20 modules of ASSET-MAP-FRAME-002 (tools/art/env_kit/ue_import_map_frame.py, /Game/EnvMaps/Frame) replace the cube bars and the ART-005 corners; not imported -> bars + corners. Status: предложено."},
-   "moveSelection": {"plate": {"colorSrgb": "#FFC857"}, "path": {"colorSrgb": "#FFC857"}, "choice": {"colorSrgb": "#4CD2DC", "token": "board.choice"}},
-   "readability": {"labelPlates": true, "leaderPip": true, "reach": {"colorSrgb": "#FFC857", "strokeSrgb": "#14110C", "segments": 48, "widthUU": 3.5, "strokeUU": 1.5}, "contactShadow": {"diameterUU": 52, "strength": 0.25, "softness": 0.55}, "frameWood": {"valueScaleSrgb": 0.7, "saturation": 0.75}},
-   "conceptPaste": {"note": "ENV-MAPS P7 (ENV-U15, docs/art-pipeline/ENV-CONCEPT-PASTE.md, design C:/tmp/envmaps-research/p7/proto/design.json): the registered concept plates projected from the concept camera C0 onto the relief depth sheet + sea plane / sky cylinder (S08ConceptPaste.h), unlit, cut 2 uu under the frame-002 foot; the 3D details are the props / fx of EnvLayouts/sarpedon.concept.layout.json; -EnvLayoutVariant=p5c (or -ConceptPaste=0) = the P5c composition. Assets out of git (ENV-U3/U7): tools/art/concept_paste/ue_import_concept_paste.py + ue_concept_material.py; missing -> P5c, traced. P8 (rev 17): the default kind is \"lit3d\" (the lit 3D island, object \"lit3d\"); -ConceptPaste=paste or -EnvLayoutVariant=concept = this P7 paste. Status: предложено.", "default": "on", "mode": "lit3d", "variant": "concept", "offVariant": "p5c", "spec": "tools/art/concept_paste/sarpedon.paste.json", "manifest": "tools/art/concept_paste/manifest.sarpedon.json", "material": "/Game/EnvMaps/ConceptPaste/M_ConceptPaste", "sheetMesh": "/Game/EnvMaps/Sarpedon/ConceptPaste/SM_Sarpedon_ConceptSheet", "plateA": "/Game/EnvMaps/Sarpedon/ConceptPaste/T_Sarpedon_ConceptPlateA", "plateB": "/Game/EnvMaps/Sarpedon/ConceptPaste/T_Sarpedon_ConceptPlateB", "seaPlate": "/Game/EnvMaps/Sarpedon/ConceptPaste/T_Sarpedon_ConceptSea", "waterMask": "/Game/EnvMaps/Sarpedon/ConceptPaste/T_Sarpedon_ConceptWater", "camera": {"distanceUU": 2714.626, "focus": [0, 0, 0], "pitch": -55, "yaw": -90, "hfov": 35, "sizePx": [1920, 1080]}, "homography": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], "noteHomography": "identity: cp_bake.py bakes the registration (registration.json) into the texels; rects = its contract (python -B tools/art/concept_paste/cp_bake.py contract <map>)", "rectA": [0, 0, 1920, 1080], "rectB": [-384, -216, 2688, 1512], "featherPx": 24, "outside": "clip", "cut": {"underFrameUU": 2, "minZ": -60}, "grade": {"mode": "aces-inverse", "gainLinear": 0.9638, "emissiveScale": 1.0, "fitScale": [3.0302, 2.8923, 3.1758], "fitPower": [1.0578, 1.0701, 1.0398], "devignette": 0.4}, "sea": {"zUU": -300, "centreUU": [0, -45], "radiusUU": 1900, "skyTopZUU": 600, "skySegments": 48}, "hide": ["tray", "ground", "sea", "waterfalls", "backdrop", "fog", "baseProps", "baseFx", "layoutLights"], "lights": [{"id": "fire-fort", "loc": [-492.3, -427.3, 54.0], "colorSrgb": "#FF8A3D", "intensityCd": 65, "radius": 460, "flicker": {"amp": 0.18, "hz": 6.0}}, {"id": "fire-brazier", "loc": [-555.1, 194.3, 141.1], "colorSrgb": "#FF9A4A", "intensityCd": 40, "radius": 420, "flicker": {"amp": 0.06, "hz": 6.5}}, {"id": "lantern-left", "loc": [-565.9, -46.1, 154.3], "colorSrgb": "#FFA552", "intensityCd": 30, "radius": 300, "flicker": {"amp": 0.04, "hz": 4.0}}, {"id": "lantern-deck-n", "loc": [522.4, -157.4, 82.4], "colorSrgb": "#FFA552", "intensityCd": 95, "radius": 420, "flicker": {"amp": 0.08, "hz": 4.5}}, {"id": "lantern-deck-se", "loc": [622.9, 228.1, 104.0], "colorSrgb": "#FFA552", "intensityCd": 90, "radius": 400, "flicker": {"amp": 0.08, "hz": 5.0}}], "anims": [{"prop": "lantern-rail", "swayDeg": 4, "swayHz": 0.4, "axis": "x"}], "winds": ["banner-ship"], "shadowBlobs": [{"id": "cannon-1", "loc": [587.6, -333.2, -3.0], "diameterUU": 70, "strength": 0.35, "softness": 0.6}, {"id": "cannon-2", "loc": [643.2, -214.1, -3.0], "diameterUU": 70, "strength": 0.35, "softness": 0.6}, {"id": "cannon-3", "loc": [721.5, -34.7, -3.0], "diameterUU": 70, "strength": 0.35, "softness": 0.6}], "flow": {"regions": [{"id": "waterfall", "rectPx": [640, 885, 361, 411], "velocityPx": [0, 28], "ampPx": 1.5}, {"id": "surf-bay", "rectPx": [870, -41, 461, 191], "velocityPx": [3, -6], "ampPx": 1.0}], "sea": {"velocityPx": [7, 2], "ampPx": 1.2}}, "lit3d": {"note": "ENV-MAPS P8 path 1 (docs/art-pipeline/ENV-P8-3D-UNDER-PAINT-TASK.md section 4 P8.2): the lit 3D island of EnvLayouts/sarpedon.scene.layout.json (meshes / MIs: tools/art/concept_scene/ue_import_concept_scene.py, M_EnvScene + MPC_EnvScene: ue_scene_material.py; out-of-git albedo ENV-U3/U7), lit only by the engine. The lights start from the P7c values (same ids and XY as design.json 5_elements; tuning = P8.3), casters are prop-id patterns of the scene overlay (a pattern that matches nothing is traced), giOff is the R4 lever (empty). Status: предложено.", "variant": "scene", "manifest": "tools/art/concept_scene/manifest.sarpedon.json", "required": ["/Game/EnvMaps/Scene/M_EnvScene", "/Game/EnvMaps/Sarpedon/Scene/SM_Env_S_Island"], "sky": true, "seaZUU": -300, "waterfallScaleZ": 2.5, "hide": ["tray", "ground", "waterfalls", "backdrop", "fog", "baseProps", "baseFx", "layoutLights"], "lights": [{"id": "fire-fort", "loc": [-492.3, -400.0, 45.0], "colorSrgb": "#FF8A3D", "intensityCd": 30, "radius": 460, "flicker": {"amp": 0.18, "hz": 6.0}}, {"id": "fire-brazier", "loc": [-600.0, 139.9, 90.0], "colorSrgb": "#FF9A4A", "intensityCd": 140, "radius": 180, "flicker": {"amp": 0.5, "hz": 1.37}}, {"id": "lantern-left", "loc": [-549.0, 30.0, 190.0], "colorSrgb": "#FFA552", "intensityCd": 45, "radius": 300, "flicker": {"amp": 0.04, "hz": 4.0}}, {"id": "lantern-bay", "loc": [-129.7, -397.7, 150.0], "colorSrgb": "#FFA552", "intensityCd": 95, "radius": 420, "flicker": {"amp": 0.08, "hz": 4.5}}, {"id": "lantern-deck-se", "loc": [622.9, 228.1, 104.0], "colorSrgb": "#FFA552", "intensityCd": 60, "radius": 400, "flicker": {"amp": 0.08, "hz": 5.0}}], "anims": [{"prop": "lantern-rail", "swayDeg": 4, "swayHz": 0.4, "axis": "x"}], "winds": ["banner-ship", "tree*", "bush*"], "casters": ["scene-island", "scene-ship", "scene-fort", "scene-palisade"], "giOff": []}},
+   "zoneIconSrgb": {
+    "green": "#2F8564",
+    "blue": "#90AABB",
+    "yellow": "#DCC88E",
+    "red": "#A43839",
+    "purple": "#B182A2",
+    "brown": "#8C6034"
+   },
+   "mapFrame": {
+    "kit": "frame-002",
+    "note": "ENV-MAPS P5 track C (gap 9 full): the 20 modules of ASSET-MAP-FRAME-002 (tools/art/env_kit/ue_import_map_frame.py, /Game/EnvMaps/Frame) replace the cube bars and the ART-005 corners; not imported -> bars + corners. Status: предложено."
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.5
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "conceptPaste": {
+    "note": "ENV-MAPS P7 (ENV-U15, docs/art-pipeline/ENV-CONCEPT-PASTE.md, design C:/tmp/envmaps-research/p7/proto/design.json): the registered concept plates projected from the concept camera C0 onto the relief depth sheet + sea plane / sky cylinder (S08ConceptPaste.h), unlit, cut 2 uu under the frame-002 foot; the 3D details are the props / fx of EnvLayouts/sarpedon.concept.layout.json; -EnvLayoutVariant=p5c (or -ConceptPaste=0) = the P5c composition. Assets out of git (ENV-U3/U7): tools/art/concept_paste/ue_import_concept_paste.py + ue_concept_material.py; missing -> P5c, traced. P8 (rev 17): the default kind is \"lit3d\" (the lit 3D island, object \"lit3d\"); -ConceptPaste=paste or -EnvLayoutVariant=concept = this P7 paste. Status: предложено.",
+    "default": "on",
+    "mode": "lit3d",
+    "variant": "concept",
+    "offVariant": "p5c",
+    "spec": "tools/art/concept_paste/sarpedon.paste.json",
+    "manifest": "tools/art/concept_paste/manifest.sarpedon.json",
+    "material": "/Game/EnvMaps/ConceptPaste/M_ConceptPaste",
+    "sheetMesh": "/Game/EnvMaps/Sarpedon/ConceptPaste/SM_Sarpedon_ConceptSheet",
+    "plateA": "/Game/EnvMaps/Sarpedon/ConceptPaste/T_Sarpedon_ConceptPlateA",
+    "plateB": "/Game/EnvMaps/Sarpedon/ConceptPaste/T_Sarpedon_ConceptPlateB",
+    "seaPlate": "/Game/EnvMaps/Sarpedon/ConceptPaste/T_Sarpedon_ConceptSea",
+    "waterMask": "/Game/EnvMaps/Sarpedon/ConceptPaste/T_Sarpedon_ConceptWater",
+    "camera": {
+     "distanceUU": 2714.626,
+     "focus": [
+      0,
+      0,
+      0
+     ],
+     "pitch": -55,
+     "yaw": -90,
+     "hfov": 35,
+     "sizePx": [
+      1920,
+      1080
+     ]
+    },
+    "homography": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "noteHomography": "identity: cp_bake.py bakes the registration (registration.json) into the texels; rects = its contract (python -B tools/art/concept_paste/cp_bake.py contract <map>)",
+    "rectA": [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    "rectB": [
+     -384,
+     -216,
+     2688,
+     1512
+    ],
+    "featherPx": 24,
+    "outside": "clip",
+    "cut": {
+     "underFrameUU": 2,
+     "minZ": -60
+    },
+    "grade": {
+     "mode": "aces-inverse",
+     "gainLinear": 0.9638,
+     "emissiveScale": 1.0,
+     "fitScale": [
+      3.0302,
+      2.8923,
+      3.1758
+     ],
+     "fitPower": [
+      1.0578,
+      1.0701,
+      1.0398
+     ],
+     "devignette": 0.4
+    },
+    "sea": {
+     "zUU": -300,
+     "centreUU": [
+      0,
+      -45
+     ],
+     "radiusUU": 1900,
+     "skyTopZUU": 600,
+     "skySegments": 48
+    },
+    "hide": [
+     "tray",
+     "ground",
+     "sea",
+     "waterfalls",
+     "backdrop",
+     "fog",
+     "baseProps",
+     "baseFx",
+     "layoutLights"
+    ],
+    "lights": [
+     {
+      "id": "fire-fort",
+      "loc": [
+       -492.3,
+       -427.3,
+       54.0
+      ],
+      "colorSrgb": "#FF8A3D",
+      "intensityCd": 65,
+      "radius": 460,
+      "flicker": {
+       "amp": 0.18,
+       "hz": 6.0
+      }
+     },
+     {
+      "id": "fire-brazier",
+      "loc": [
+       -555.1,
+       194.3,
+       141.1
+      ],
+      "colorSrgb": "#FF9A4A",
+      "intensityCd": 40,
+      "radius": 420,
+      "flicker": {
+       "amp": 0.06,
+       "hz": 6.5
+      }
+     },
+     {
+      "id": "lantern-left",
+      "loc": [
+       -565.9,
+       -46.1,
+       154.3
+      ],
+      "colorSrgb": "#FFA552",
+      "intensityCd": 30,
+      "radius": 300,
+      "flicker": {
+       "amp": 0.04,
+       "hz": 4.0
+      }
+     },
+     {
+      "id": "lantern-deck-n",
+      "loc": [
+       522.4,
+       -157.4,
+       82.4
+      ],
+      "colorSrgb": "#FFA552",
+      "intensityCd": 95,
+      "radius": 420,
+      "flicker": {
+       "amp": 0.08,
+       "hz": 4.5
+      }
+     },
+     {
+      "id": "lantern-deck-se",
+      "loc": [
+       622.9,
+       228.1,
+       104.0
+      ],
+      "colorSrgb": "#FFA552",
+      "intensityCd": 90,
+      "radius": 400,
+      "flicker": {
+       "amp": 0.08,
+       "hz": 5.0
+      }
+     }
+    ],
+    "anims": [
+     {
+      "prop": "lantern-rail",
+      "swayDeg": 4,
+      "swayHz": 0.4,
+      "axis": "x"
+     }
+    ],
+    "winds": [
+     "banner-ship"
+    ],
+    "shadowBlobs": [
+     {
+      "id": "cannon-1",
+      "loc": [
+       587.6,
+       -333.2,
+       -3.0
+      ],
+      "diameterUU": 70,
+      "strength": 0.35,
+      "softness": 0.6
+     },
+     {
+      "id": "cannon-2",
+      "loc": [
+       643.2,
+       -214.1,
+       -3.0
+      ],
+      "diameterUU": 70,
+      "strength": 0.35,
+      "softness": 0.6
+     },
+     {
+      "id": "cannon-3",
+      "loc": [
+       721.5,
+       -34.7,
+       -3.0
+      ],
+      "diameterUU": 70,
+      "strength": 0.35,
+      "softness": 0.6
+     }
+    ],
+    "flow": {
+     "regions": [
+      {
+       "id": "waterfall",
+       "rectPx": [
+        640,
+        885,
+        361,
+        411
+       ],
+       "velocityPx": [
+        0,
+        28
+       ],
+       "ampPx": 1.5
+      },
+      {
+       "id": "surf-bay",
+       "rectPx": [
+        870,
+        -41,
+        461,
+        191
+       ],
+       "velocityPx": [
+        3,
+        -6
+       ],
+       "ampPx": 1.0
+      }
+     ],
+     "sea": {
+      "velocityPx": [
+       7,
+       2
+      ],
+      "ampPx": 1.2
+     }
+    },
+    "lit3d": {
+     "note": "ENV-MAPS P8 path 1 (docs/art-pipeline/ENV-P8-3D-UNDER-PAINT-TASK.md section 4 P8.2): the lit 3D island of EnvLayouts/sarpedon.scene.layout.json (meshes / MIs: tools/art/concept_scene/ue_import_concept_scene.py, M_EnvScene + MPC_EnvScene: ue_scene_material.py; out-of-git albedo ENV-U3/U7), lit only by the engine. The lights start from the P7c values (same ids and XY as design.json 5_elements; tuning = P8.3), casters are prop-id patterns of the scene overlay (a pattern that matches nothing is traced), giOff is the R4 lever (empty). Status: предложено.",
+     "variant": "scene",
+     "manifest": "tools/art/concept_scene/manifest.sarpedon.json",
+     "required": [
+      "/Game/EnvMaps/Scene/M_EnvScene",
+      "/Game/EnvMaps/Sarpedon/Scene/SM_Env_S_Island"
+     ],
+     "sky": true,
+     "seaZUU": -300,
+     "waterfallScaleZ": 2.5,
+     "hide": [
+      "tray",
+      "ground",
+      "waterfalls",
+      "backdrop",
+      "fog",
+      "baseProps",
+      "baseFx",
+      "layoutLights"
+     ],
+     "lights": [
+      {
+       "id": "fire-fort",
+       "loc": [
+        -492.3,
+        -400.0,
+        45.0
+       ],
+       "colorSrgb": "#FF8A3D",
+       "intensityCd": 30,
+       "radius": 460,
+       "flicker": {
+        "amp": 0.18,
+        "hz": 6.0
+       }
+      },
+      {
+       "id": "fire-brazier",
+       "loc": [
+        -600.0,
+        139.9,
+        90.0
+       ],
+       "colorSrgb": "#FF9A4A",
+       "intensityCd": 140,
+       "radius": 180,
+       "flicker": {
+        "amp": 0.5,
+        "hz": 1.37
+       }
+      },
+      {
+       "id": "lantern-left",
+       "loc": [
+        -549.0,
+        30.0,
+        190.0
+       ],
+       "colorSrgb": "#FFA552",
+       "intensityCd": 45,
+       "radius": 300,
+       "flicker": {
+        "amp": 0.04,
+        "hz": 4.0
+       }
+      },
+      {
+       "id": "lantern-bay",
+       "loc": [
+        -129.7,
+        -397.7,
+        150.0
+       ],
+       "colorSrgb": "#FFA552",
+       "intensityCd": 78,
+       "radius": 420,
+       "flicker": {
+        "amp": 0.08,
+        "hz": 4.5
+       }
+      },
+      {
+       "id": "lantern-deck-se",
+       "loc": [
+        622.9,
+        228.1,
+        104.0
+       ],
+       "colorSrgb": "#FFA552",
+       "intensityCd": 60,
+       "radius": 400,
+       "flicker": {
+        "amp": 0.08,
+        "hz": 5.0
+       }
+      }
+     ],
+     "anims": [
+      {
+       "prop": "lantern-rail",
+       "swayDeg": 4,
+       "swayHz": 0.4,
+       "axis": "x"
+      }
+     ],
+     "winds": [
+      "banner-ship",
+      "tree*",
+      "bush*"
+     ],
+     "casters": [
+      "scene-island",
+      "scene-ship",
+      "scene-fort",
+      "scene-palisade"
+     ],
+     "giOff": []
+    }
+   },
    "mapImage": {
     "name": "Sarpedon",
     "bc": "/Game/EnvMaps/Sarpedon/T_Sarpedon_Map_BC_4K",
@@ -421,12 +2607,38 @@
     "id": "/Game/EnvMaps/Data/Sarpedon/T_Sarpedon_Map_SpaceID_4K",
     "materialInstance": "/Game/EnvMaps/Sarpedon/MI_Sarpedon_MapBoard",
     "manifest": "tools/art/map_surface/manifest.sarpedon.json",
-    "srcSize": [1337, 866],
+    "srcSize": [
+     1337,
+     866
+    ],
     "uuPerPx": 0.6666667,
     "frameUU": 24,
-    "trayOffsetUU": [0, 0]
+    "trayOffsetUU": [
+     0,
+     0
+    ]
    },
-   "expect": {"spaces": 38, "links": 61, "zones": ["blue", "brown", "green", "purple", "red", "yellow"], "multizoneCells": 4, "zoneCellCounts": {"blue": 6, "brown": 5, "green": 8, "purple": 11, "red": 6, "yellow": 8}}
+   "expect": {
+    "spaces": 38,
+    "links": 61,
+    "zones": [
+     "blue",
+     "brown",
+     "green",
+     "purple",
+     "red",
+     "yellow"
+    ],
+    "multizoneCells": 4,
+    "zoneCellCounts": {
+     "blue": 6,
+     "brown": 5,
+     "green": 8,
+     "purple": 11,
+     "red": 6,
+     "yellow": 8
+    }
+   }
   },
   {
    "id": "baskerville-manor-authored",
@@ -553,75 +2765,75 @@
      ],
      "lights": [
       {
-       "id": "hearth",
+       "id": "hearth-fire",
        "loc": [
         -122,
         -398,
         42
        ],
-       "colorSrgb": "#FFAD63",
-       "intensityCd": 24,
+       "colorSrgb": "#FF9A48",
+       "intensityCd": 44,
        "radius": 360,
        "flicker": {
-        "amp": 0.18,
-        "hz": 3.5
+        "amp": 0.24,
+        "hz": 2.37
        }
       },
       {
-       "id": "dining",
+       "id": "dining-chandelier",
        "loc": [
         296,
         -384,
-        180
+        158
        ],
-       "colorSrgb": "#FFD2A1",
-       "intensityCd": 34,
-       "radius": 434,
+       "colorSrgb": "#FFD098",
+       "intensityCd": 36,
+       "radius": 410,
        "flicker": {
-        "amp": 0.035,
+        "amp": 0.04,
         "hz": 4.1
        }
       },
       {
-       "id": "parlor",
+       "id": "parlor-sconce-lamp",
        "loc": [
         570,
         -113,
         168
        ],
        "colorSrgb": "#FFD5B1",
-       "intensityCd": 62,
-       "radius": 435,
+       "intensityCd": 54,
+       "radius": 415,
        "flicker": {
         "amp": 0.03,
         "hz": 3.5
        }
       },
       {
-       "id": "garden",
+       "id": "gate-gas-lamp-sw",
        "loc": [
         -488,
         338,
         119
        ],
-       "colorSrgb": "#FFB363",
-       "intensityCd": 48,
-       "radius": 380,
+       "colorSrgb": "#FFB05C",
+       "intensityCd": 46,
+       "radius": 340,
        "flicker": {
-        "amp": 0.07,
+        "amp": 0.08,
         "hz": 4.3
        }
       },
       {
-       "id": "garden-n",
+       "id": "garden-gas-lamp-nw",
        "loc": [
         -564,
         -363,
         105
        ],
-       "colorSrgb": "#FFBA77",
-       "intensityCd": 42,
-       "radius": 315,
+       "colorSrgb": "#FFBA72",
+       "intensityCd": 38,
+       "radius": 310,
        "flicker": {
         "amp": 0.06,
         "hz": 4.7
@@ -657,7 +2869,7 @@
      ]
     }
    },
-  "mapImage": {
+   "mapImage": {
     "name": "BaskervilleManor",
     "bc": "/Game/EnvMaps/BaskervilleManor/T_BaskervilleManor_Map_BC_4K",
     "mask": "/Game/EnvMaps/BaskervilleManor/T_BaskervilleManor_Map_GameMask_4K",
@@ -908,67 +3120,71 @@
      ],
      "lights": [
       {
-       "id": "camp-fire",
+       "id": "camp-campfire",
        "loc": [
         122,
         -393,
         52
        ],
-       "colorSrgb": "#FF9E54",
-       "intensityCd": 28,
-       "radius": 395,
+       "colorSrgb": "#FF9A48",
+       "intensityCd": 62,
+       "radius": 360,
        "flicker": {
-        "amp": 0.3,
-        "hz": 3.4
+        "amp": 0.28,
+        "hz": 1.43
        }
       },
       {
-       "id": "camp-lantern",
+       "id": "camp-lantern-ne",
        "loc": [
         266,
         -490,
         128
        ],
-       "colorSrgb": "#FFD290",
-       "intensityCd": 25,
-       "radius": 246,
+       "colorSrgb": "#FFD08C",
+       "intensityCd": 46,
+       "radius": 340,
        "flicker": {
         "amp": 0.08,
         "hz": 4.8
        }
       },
       {
-       "id": "canopy-w",
+       "id": "sunbeam-nw-glade",
        "loc": [
         -408,
         -133,
         269
        ],
-       "colorSrgb": "#D0DEAD",
-       "intensityCd": 89,
-       "radius": 512
+       "colorSrgb": "#FFE2A8",
+       "intensityCd": 72,
+       "radius": 440
       },
       {
-       "id": "canopy-e",
+       "id": "tax-cart-lantern-e",
        "loc": [
-        440,
-        85,
-        317
+        568,
+        -182,
+        118
        ],
-       "colorSrgb": "#D6DCAC",
-       "intensityCd": 45,
-       "radius": 473
+       "colorSrgb": "#FFC87E",
+       "intensityCd": 42,
+       "radius": 320,
+       "flicker": {
+        "amp": 0.06,
+        "hz": 4.2
+       }
       },
       {
-       "id": "forest-floor",
+       "id": "stream-mist-cool-se",
        "loc": [
-        -292,
-        333,
-        215
+        320,
+        350,
+        180
        ],
-       "colorSrgb": "#BBCAB1",
-       "intensityCd": 66,
-       "radius": 448
+       "colorSrgb": "#8DB6D8",
+       "intensityCd": 48,
+       "radius": 420
       }
      ],
      "casters": [
@@ -1032,7 +3248,7 @@
      ]
     }
    },
-  "mapImage": {
+   "mapImage": {
     "name": "SherwoodForest",
     "bc": "/Game/EnvMaps/SherwoodForest/T_SherwoodForest_Map_BC_4K",
     "mask": "/Game/EnvMaps/SherwoodForest/T_SherwoodForest_Map_GameMask_4K",
@@ -1073,14 +3289,37 @@
    "id": "soho-authored",
    "label": "Soho",
    "fixture": "backend/prisma/fixtures/boards/soho.topology.json",
-   "match": {"boardIds": ["cc92745cc858c94223a24c9be"]},
+   "match": {
+    "boardIds": [
+     "cc92745cc858c94223a24c9be"
+    ]
+   },
    "surface": "map-image",
    "light": "soho-night",
    "k1DistanceMul": 1.25,
-   "zoneIconSrgb": {"blue": "#568FAE", "brown": "#A87754", "gray": "#8995A4", "green": "#708765", "orange": "#D2874C", "violet": "#8875AB", "yellow": "#D3AE60"},
-   "moveSelection": {"plate": {"colorSrgb": "#FFC857"}, "path": {"colorSrgb": "#FFC857"}, "choice": {"colorSrgb": "#4CD2DC", "token": "board.choice"}},
+   "zoneIconSrgb": {
+    "blue": "#568FAE",
+    "brown": "#A87754",
+    "gray": "#8995A4",
+    "green": "#708765",
+    "orange": "#D2874C",
+    "violet": "#8875AB",
+    "yellow": "#D3AE60"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
    "conceptPaste": {
-    "note": "Soho Review-28 adversarial polish pass (ENV-BACKDROP-RULES EN-18 paste default): re-authored 4K Soho playable field with original rooftop districts & alleys, upgraded 8064x4536 T_Soho_ConceptPlateB (T4 K2x2.5 >= 1.08, T5 = 0.0 px) with synced warm/cool pools + animated Thames ripples & drifting shoreline mist, asymmetric CC0 heritage factory skyline, inhabited West textile/market cluster, and quay hardware from EnvLayouts/soho.layout.json.",
+    "note": "Soho Wave-1 Pass-29 Marmoreal polish (ENV-BACKDROP-RULES EN-18 paste default): gainLinear lowered 0.34->0.29 for deeper wet Victorian night surround, gas lamp pools lifted (62/52/54/40 cd) + low quay dock lantern, near-band lamp-quay-sw moved outside frame column, and 12 CC0 Starter MapKitLibrary Victorian flank/quay props added in EnvLayouts/soho.concept.layout.json.",
     "default": "on",
     "mode": "paste",
     "variant": "concept",
@@ -1089,48 +3328,309 @@
     "sheetMesh": "/Game/EnvMaps/Soho/ConceptPaste/SM_Soho_ConceptSheet/StaticMeshes/SM_Soho_ConceptSheet",
     "plateB": "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptPlateB",
     "waterMask": "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptWater",
-    "camera": {"distanceUU": 2340.0, "focus": [0, 0, 0], "pitch": -55, "yaw": -90, "hfov": 35, "sizePx": [1920, 1080]},
-    "homography": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
-    "rectB": [-384, -216, 2688, 1512],
+    "camera": {
+     "distanceUU": 2340.0,
+     "focus": [
+      0,
+      0,
+      0
+     ],
+     "pitch": -55,
+     "yaw": -90,
+     "hfov": 35,
+     "sizePx": [
+      1920,
+      1080
+     ]
+    },
+    "homography": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rectB": [
+     -384,
+     -216,
+     2688,
+     1512
+    ],
     "featherPx": 24,
     "outside": "clamp",
-    "cut": {"underFrameUU": 2, "minZ": -60},
-    "grade": {"mode": "aces-inverse", "gainLinear": 0.34, "emissiveScale": 1.0, "fitScale": [3.0302, 2.8923, 3.1758], "fitPower": [1.0578, 1.0701, 1.0398], "devignette": 0.4},
-    "hide": ["tray", "ground", "backdrop", "fog", "layoutLights"],
+    "cut": {
+     "underFrameUU": 2,
+     "minZ": -60
+    },
+    "grade": {
+     "mode": "aces-inverse",
+     "gainLinear": 0.29,
+     "emissiveScale": 1.0,
+     "fitScale": [
+      3.0302,
+      2.8923,
+      3.1758
+     ],
+     "fitPower": [
+      1.0578,
+      1.0701,
+      1.0398
+     ],
+     "devignette": 0.4
+    },
+    "hide": [
+     "tray",
+     "ground",
+     "backdrop",
+     "fog",
+     "layoutLights"
+    ],
     "lights": [
-     {"id": "lamp-west-gate", "loc": [-522.0, -34.0, 96.0], "colorSrgb": "#FFA64B", "intensityCd": 56, "radius": 450, "flicker": {"amp": 0.09, "hz": 3.7}},
-     {"id": "lamp-market-north", "loc": [-62.0, -346.0, 102.0], "colorSrgb": "#FFAA4E", "intensityCd": 46, "radius": 440, "flicker": {"amp": 0.10, "hz": 4.3}},
-     {"id": "lamp-east-gate", "loc": [526.0, 18.0, 112.0], "colorSrgb": "#FFA246", "intensityCd": 44, "radius": 430, "flicker": {"amp": 0.09, "hz": 4.9}},
-     {"id": "lamp-warehouse-ne", "loc": [365.0, -354.0, 94.0], "colorSrgb": "#EB8D42", "intensityCd": 34, "radius": 390, "flicker": {"amp": 0.08, "hz": 5.4}},
-     {"id": "quay-cold-lamp", "loc": [-162.0, 352.0, 88.0], "colorSrgb": "#93B7DC", "intensityCd": 42, "radius": 440, "flicker": {"amp": 0.05, "hz": 3.1}}
+     {
+      "id": "lamp-west-gate",
+      "loc": [
+       -522.0,
+       -34.0,
+       96.0
+      ],
+      "colorSrgb": "#FFA64B",
+      "intensityCd": 62,
+      "radius": 460,
+      "flicker": {
+       "amp": 0.09,
+       "hz": 3.7
+      }
+     },
+     {
+      "id": "lamp-market-north",
+      "loc": [
+       -62.0,
+       -346.0,
+       102.0
+      ],
+      "colorSrgb": "#FFAA4E",
+      "intensityCd": 52,
+      "radius": 450,
+      "flicker": {
+       "amp": 0.1,
+       "hz": 4.3
+      }
+     },
+     {
+      "id": "lamp-east-gate",
+      "loc": [
+       526.0,
+       18.0,
+       112.0
+      ],
+      "colorSrgb": "#FFA246",
+      "intensityCd": 54,
+      "radius": 460,
+      "flicker": {
+       "amp": 0.09,
+       "hz": 4.9
+      }
+     },
+     {
+      "id": "lamp-warehouse-ne",
+      "loc": [
+       365.0,
+       -354.0,
+       94.0
+      ],
+      "colorSrgb": "#EB8D42",
+      "intensityCd": 40,
+      "radius": 410,
+      "flicker": {
+       "amp": 0.08,
+       "hz": 5.4
+      }
+     },
+     {
+      "id": "quay-cold-lamp",
+      "loc": [
+       -162.0,
+       352.0,
+       88.0
+      ],
+      "colorSrgb": "#93B7DC",
+      "intensityCd": 42,
+      "radius": 440,
+      "flicker": {
+       "amp": 0.05,
+       "hz": 3.1
+      }
+     }
     ],
     "anims": [
-     {"prop": "thames-rowboat", "swayDeg": 2.4, "swayHz": 0.32, "axis": "x"}
+     {
+      "prop": "thames-rowboat",
+      "swayDeg": 2.4,
+      "swayHz": 0.32,
+      "axis": "x"
+     }
     ],
     "shadowBlobs": [
-     {"id": "pillar-box-west", "loc": [-520, 48, -5], "diameterUU": 52, "strength": 0.42, "softness": 0.6},
-     {"id": "west-market-stall", "loc": [-566, -78, -5], "diameterUU": 105, "strength": 0.48, "softness": 0.65},
-     {"id": "west-handcart", "loc": [-548, 96, -5], "diameterUU": 68, "strength": 0.44, "softness": 0.6},
-     {"id": "north-market-stall", "loc": [-24, -366, -5], "diameterUU": 135, "strength": 0.48, "softness": 0.65},
-     {"id": "lamp-east-gate", "loc": [526, 18, -5], "diameterUU": 52, "strength": 0.38, "softness": 0.6},
-     {"id": "thames-rowboat", "loc": [148, 412, -5], "diameterUU": 125, "strength": 0.45, "softness": 0.65}
+     {
+      "id": "pillar-box-west",
+      "loc": [
+       -520,
+       48,
+       -5
+      ],
+      "diameterUU": 52,
+      "strength": 0.42,
+      "softness": 0.6
+     },
+     {
+      "id": "west-market-stall",
+      "loc": [
+       -566,
+       -78,
+       -5
+      ],
+      "diameterUU": 105,
+      "strength": 0.48,
+      "softness": 0.65
+     },
+     {
+      "id": "west-handcart",
+      "loc": [
+       -548,
+       96,
+       -5
+      ],
+      "diameterUU": 68,
+      "strength": 0.44,
+      "softness": 0.6
+     },
+     {
+      "id": "north-market-stall",
+      "loc": [
+       -24,
+       -366,
+       -5
+      ],
+      "diameterUU": 135,
+      "strength": 0.48,
+      "softness": 0.65
+     },
+     {
+      "id": "lamp-east-gate",
+      "loc": [
+       526,
+       18,
+       -5
+      ],
+      "diameterUU": 52,
+      "strength": 0.38,
+      "softness": 0.6
+     },
+     {
+      "id": "thames-rowboat",
+      "loc": [
+       148,
+       412,
+       -5
+      ],
+      "diameterUU": 125,
+      "strength": 0.45,
+      "softness": 0.65
+     }
     ],
     "flow": {
      "regions": [
-      {"id": "thames-wharf-ripples", "rectPx": [-384.0, 971.2, 2688.0, 324.8], "velocityPx": [10.0, 2.8], "ampPx": 2.0}
+      {
+       "id": "thames-wharf-ripples",
+       "rectPx": [
+        -384.0,
+        971.2,
+        2688.0,
+        324.8
+       ],
+       "velocityPx": [
+        10.0,
+        2.8
+       ],
+       "ampPx": 2.0
+      }
      ]
     },
     "anim": {
      "mask": "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptAnim",
      "lanterns": [
-      {"id": "lamp-west-gate", "c0Px": [287.8, 508.6], "radiusPx": 205, "light": "lamp-west-gate"},
-      {"id": "lamp-market-north", "c0Px": [885.8, 204.8], "radiusPx": 220, "light": "lamp-market-north"},
-      {"id": "lamp-east-gate", "c0Px": [1646.0, 563.7], "radiusPx": 195, "light": "lamp-east-gate"},
-      {"id": "lamp-warehouse-ne", "c0Px": [1396.2, 197.6], "radiusPx": 175, "light": "lamp-warehouse-ne"},
-      {"id": "quay-cold-lamp", "c0Px": [729.8, 954.6], "radiusPx": 195, "light": "quay-cold-lamp"}
+      {
+       "id": "lamp-west-gate",
+       "c0Px": [
+        287.8,
+        508.6
+       ],
+       "radiusPx": 205,
+       "light": "lamp-west-gate"
+      },
+      {
+       "id": "lamp-market-north",
+       "c0Px": [
+        885.8,
+        204.8
+       ],
+       "radiusPx": 220,
+       "light": "lamp-market-north"
+      },
+      {
+       "id": "lamp-east-gate",
+       "c0Px": [
+        1646.0,
+        563.7
+       ],
+       "radiusPx": 195,
+       "light": "lamp-east-gate"
+      },
+      {
+       "id": "lamp-warehouse-ne",
+       "c0Px": [
+        1396.2,
+        197.6
+       ],
+       "radiusPx": 175,
+       "light": "lamp-warehouse-ne"
+      },
+      {
+       "id": "quay-cold-lamp",
+       "c0Px": [
+        729.8,
+        954.6
+       ],
+       "radiusPx": 195,
+       "light": "quay-cold-lamp"
+      }
      ],
-     "wind": {"ampPx": 0.35, "hz": 0.22, "gustHz": 0.55, "gustAmp": 0.30, "wavePx": 420},
-     "mist": {"opacity": 0.24, "panPxPerS": [7.5, -1.2], "noisePx": 240, "colorSrgb": "#283952"}
+     "wind": {
+      "ampPx": 0.35,
+      "hz": 0.22,
+      "gustHz": 0.55,
+      "gustAmp": 0.3,
+      "wavePx": 420
+     },
+     "mist": {
+      "opacity": 0.24,
+      "panPxPerS": [
+       7.5,
+       -1.2
+      ],
+      "noisePx": 240,
+      "colorSrgb": "#283952"
+     }
     }
    },
    "mapImage": {
@@ -1141,20 +3641,673 @@
     "id": "/Game/EnvMaps/Data/Soho/T_Soho_Map_SpaceID_4K",
     "materialInstance": "/Game/EnvMaps/Soho/MI_Soho_MapBoard",
     "manifest": "tools/art/map_surface/manifest.soho.json",
-    "srcSize": [1337, 866],
+    "srcSize": [
+     1337,
+     866
+    ],
     "uuPerPx": 0.6666667,
     "frameUU": 24,
-    "trayOffsetUU": [0, 0]
+    "trayOffsetUU": [
+     0,
+     0
+    ]
    },
-   "readability": {"labelPlates": true, "leaderPip": true, "reach": {"colorSrgb": "#FFC857", "strokeSrgb": "#14110C", "segments": 48, "widthUU": 3.5, "strokeUU": 1.5}, "contactShadow": {"diameterUU": 52, "strength": 0.25, "softness": 0.55}, "frameWood": {"valueScaleSrgb": 0.7, "saturation": 0.75}},
-   "mapFrame": {"kit": "frame-002"},
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.5
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
    "expect": {
     "spaces": 29,
     "links": 36,
-    "zones": ["blue", "brown", "gray", "green", "orange", "violet", "yellow"],
+    "zones": [
+     "blue",
+     "brown",
+     "gray",
+     "green",
+     "orange",
+     "violet",
+     "yellow"
+    ],
     "multizoneCells": 12,
-    "zoneCellCounts": {"blue": 8, "brown": 7, "gray": 7, "green": 5, "orange": 5, "violet": 5, "yellow": 4}
+    "zoneCellCounts": {
+     "blue": 8,
+     "brown": 7,
+     "gray": 7,
+     "green": 5,
+     "orange": 5,
+     "violet": 5,
+     "yellow": 4
+    }
+   }
+  },
+  {
+   "id": "azuchi-castle-authored",
+   "label": "Azuchi Castle (Sun's Origin) - original 4K plate & Starter-CC0 perimeter (31 spaces / 46 links)",
+   "fixture": "backend/prisma/fixtures/boards/azuchi-castle.topology.json",
+   "match": {
+    "boardIds": [
+     "c35694c90dad4a499f4bfa0bd"
+    ]
+   },
+   "surface": "map-image",
+   "light": "azuchi-twilight",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "biege": "#E9CFAE",
+    "brown": "#60402A",
+    "green": "#7FA968",
+    "orange": "#B85E2B",
+    "purple": "#2F2B47",
+    "red": "#84262D",
+    "violet": "#BEABC7",
+    "yellow": "#D9A847"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.8
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "AzuchiCastle",
+    "bc": "/Game/EnvMaps/AzuchiCastle/T_AzuchiCastle_Map_BC_4K",
+    "mask": "/Game/EnvMaps/AzuchiCastle/T_AzuchiCastle_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/AzuchiCastle/T_AzuchiCastle_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/AzuchiCastle/T_AzuchiCastle_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/AzuchiCastle/MI_AzuchiCastle_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave2-build-report.json",
+    "srcSize": [
+     1337,
+     742
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 31,
+    "links": 46,
+    "zones": [
+     "biege",
+     "brown",
+     "green",
+     "orange",
+     "purple",
+     "red",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 11,
+    "zoneCellCounts": {
+     "biege": 5,
+     "brown": 3,
+     "green": 5,
+     "orange": 4,
+     "purple": 7,
+     "red": 9,
+     "violet": 6,
+     "yellow": 6
+    }
+   }
+  },
+  {
+   "id": "venice-authored",
+   "label": "Venice (Battle of Legends, Vol. 3) - original 4K plate & Starter-CC0 perimeter (33 spaces / 44 links)",
+   "fixture": "backend/prisma/fixtures/boards/venice.topology.json",
+   "match": {
+    "boardIds": [
+     "c30f1a914a8bd6df3a8f3d780"
+    ]
+   },
+   "surface": "map-image",
+   "light": "venice-dusk",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#5EB0B2",
+    "blue-dark": "#235C8E",
+    "gray": "#59585C",
+    "green": "#7DA869",
+    "orange": "#DE7B38",
+    "red": "#B53043",
+    "violet": "#9870AF",
+    "yellow": "#E6B55C"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "Venice",
+    "bc": "/Game/EnvMaps/Venice/T_Venice_Map_BC_4K",
+    "mask": "/Game/EnvMaps/Venice/T_Venice_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/Venice/T_Venice_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/Venice/T_Venice_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/Venice/MI_Venice_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave2-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 33,
+    "links": 44,
+    "zones": [
+     "blue",
+     "blue-dark",
+     "gray",
+     "green",
+     "orange",
+     "red",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 20,
+    "zoneCellCounts": {
+     "blue": 11,
+     "blue-dark": 7,
+     "gray": 4,
+     "green": 10,
+     "orange": 3,
+     "red": 7,
+     "violet": 6,
+     "yellow": 8
+    }
+   }
+  },
+  {
+   "id": "globe-theatre-authored",
+   "label": "Globe Theatre (Slings and Arrows) - original 4K plate & Starter-CC0 perimeter (32 spaces / 49 links)",
+   "fixture": "backend/prisma/fixtures/boards/globe-theatre.topology.json",
+   "match": {
+    "boardIds": [
+     "c4afddd6965bc7dae56265d0b"
+    ]
+   },
+   "surface": "map-image",
+   "light": "globe-evening-performance",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#3672AA",
+    "brown": "#4B3128",
+    "brown-light": "#8E6B4A",
+    "green": "#5B7E49",
+    "green-dark": "#1F4D54",
+    "green-light": "#C1BE61",
+    "orange": "#D9823A",
+    "purple": "#733A6A",
+    "red": "#9E2E35",
+    "violet": "#8066AA"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "GlobeTheatre",
+    "bc": "/Game/EnvMaps/GlobeTheatre/T_GlobeTheatre_Map_BC_4K",
+    "mask": "/Game/EnvMaps/GlobeTheatre/T_GlobeTheatre_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/GlobeTheatre/T_GlobeTheatre_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/GlobeTheatre/T_GlobeTheatre_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/GlobeTheatre/MI_GlobeTheatre_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave2-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 32,
+    "links": 49,
+    "zones": [
+     "blue",
+     "brown",
+     "brown-light",
+     "green",
+     "green-dark",
+     "green-light",
+     "orange",
+     "purple",
+     "red",
+     "violet"
+    ],
+    "multizoneCells": 10,
+    "zoneCellCounts": {
+     "blue": 1,
+     "brown": 2,
+     "brown-light": 2,
+     "green": 6,
+     "green-dark": 7,
+     "green-light": 6,
+     "orange": 7,
+     "purple": 5,
+     "red": 1,
+     "violet": 7
+    }
+   }
+  },
+  {
+   "id": "yukon-authored",
+   "label": "Yukon (Robin Hood vs. Bigfoot) - original 4K autumn canyon plate & Starter-CC0 perimeter (31 spaces / 39 links)",
+   "fixture": "backend/prisma/fixtures/boards/yukon.topology.json",
+   "match": {
+    "boardIds": [
+     "c1cd2a658e5097ee3f0775de4"
+    ]
+   },
+   "surface": "map-image",
+   "light": "yukon-autumn",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "brown": "#6A4232",
+    "brown-ligt": "#99935B",
+    "gray": "#A4B0B9",
+    "orange": "#D47B37",
+    "red": "#AE3B3B",
+    "violet": "#8A6096",
+    "yellow": "#E5C96E"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "Yukon",
+    "bc": "/Game/EnvMaps/Yukon/T_Yukon_Map_BC_4K",
+    "mask": "/Game/EnvMaps/Yukon/T_Yukon_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/Yukon/T_Yukon_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/Yukon/T_Yukon_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/Yukon/MI_Yukon_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave2-build-report.json",
+    "srcSize": [
+     1337,
+     742
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 31,
+    "links": 39,
+    "zones": [
+     "brown",
+     "brown-ligt",
+     "gray",
+     "orange",
+     "red",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 10,
+    "zoneCellCounts": {
+     "brown": 3,
+     "brown-ligt": 4,
+     "gray": 10,
+     "orange": 8,
+     "red": 5,
+     "violet": 4,
+     "yellow": 10
+    }
+   }
+  },
+  {
+   "id": "yukon-1900-klondike",
+   "label": "Yukon 1900 (Klondike Gold Rush) - original 4K glacial creek & railroad plate + Starter-CC0 perimeter (31 spaces / 41 links)",
+   "fixture": "backend/prisma/fixtures/boards/yukon-1900.topology.json",
+   "match": {
+    "boardIds": [
+     "c2ed90f6e580748190b8cc8c9"
+    ]
+   },
+   "surface": "map-image",
+   "light": "yukon-1900-klondike",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "brown": "#724030",
+    "brown-ligt": "#9E975B",
+    "gray": "#AAB6C0",
+    "orange": "#DC803A",
+    "red": "#BA3B3B",
+    "violet": "#90609B",
+    "yellow": "#EACD70"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "Yukon1900",
+    "bc": "/Game/EnvMaps/Yukon1900/T_Yukon1900_Map_BC_4K",
+    "mask": "/Game/EnvMaps/Yukon1900/T_Yukon1900_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/Yukon1900/T_Yukon1900_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/Yukon1900/T_Yukon1900_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/Yukon1900/MI_Yukon1900_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave2-build-report.json",
+    "srcSize": [
+     1337,
+     742
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 31,
+    "links": 41,
+    "zones": [
+     "brown",
+     "brown-ligt",
+     "gray",
+     "orange",
+     "red",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 10,
+    "zoneCellCounts": {
+     "brown": 3,
+     "brown-ligt": 4,
+     "gray": 10,
+     "orange": 8,
+     "red": 5,
+     "violet": 4,
+     "yellow": 10
+    }
+   }
+  },
+  {
+   "id": "heorot-authored",
+   "label": "Heorot (Little Red Riding Hood vs. Beowulf) - original 4K mead hall & 4 doorways plate + Starter-CC0 perimeter (30 spaces / 51 links)",
+   "fixture": "backend/prisma/fixtures/boards/heorot.topology.json",
+   "match": {
+    "boardIds": [
+     "cc955ce4da46ae88f3039fbf2"
+    ]
+   },
+   "surface": "map-image",
+   "light": "heorot-night",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#12A5C5",
+    "blue-dark": "#18465A",
+    "gray": "#5D6C79",
+    "gray-light": "#B7C4CE",
+    "orange": "#DC7A32",
+    "red": "#B82B28",
+    "yellow": "#F1C43D"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "Heorot",
+    "bc": "/Game/EnvMaps/Heorot/T_Heorot_Map_BC_4K",
+    "mask": "/Game/EnvMaps/Heorot/T_Heorot_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/Heorot/T_Heorot_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/Heorot/T_Heorot_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/Heorot/MI_Heorot_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave2-build-report.json",
+    "srcSize": [
+     1337,
+     742
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 30,
+    "links": 51,
+    "zones": [
+     "blue",
+     "blue-dark",
+     "gray",
+     "gray-light",
+     "orange",
+     "red",
+     "yellow"
+    ],
+    "multizoneCells": 16,
+    "zoneCellCounts": {
+     "blue": 4,
+     "blue-dark": 10,
+     "gray": 7,
+     "gray-light": 4,
+     "orange": 7,
+     "red": 5,
+     "yellow": 9
+    }
    }
   }
- ]
+ ],
+ "wave2Note": "Wave 2 (6 original 4K PBR plates + Starter-CC0 EnvLayouts): azuchi-castle-authored, venice-authored, globe-theatre-authored, yukon-authored, yukon-1900-klondike, heorot-authored (11 total map-image boards, 11 lightProfiles, EV100=2.05, key=(-55,30,0), litPedestal=false)."
 }

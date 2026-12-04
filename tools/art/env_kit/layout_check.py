@@ -240,6 +240,34 @@ ENVCP_MESH_RE = re.compile(r"^/Game/EnvKit/ConceptPaste/SM_EnvCP_([A-Za-z]+)$")
 # P7 ConceptPaste details (art/pipeline-candidates/ASSET-ENV-CONCEPT-PASTE-001/20261001-p7/reports/build-report.json
 # boundsUeLocalUU (x depth, y width, z height) at scale 1, pivot = base centre); the cannon copy = the kit cannon
 ENVCP = {"LanternHead": (15.431, 18.591, 38.112), "Cannon": (45.0, 31.624, 26.841), "BannerCloth": (94.247, 129.198, 97.455)}
+# Starter CC0 MapKitLibrary assets (docs/art-pipeline/map-kits/starter-cc0-ue5-import-report.json)
+STARTER_CC0_REPORT = ROOT / "docs/art-pipeline/map-kits/starter-cc0-ue5-import-report.json"
+STARTER_CC0_MESH_RE = re.compile(
+    r"^/Game/EnvKit/MapKitLibrary/StarterCC0/Models/([A-Za-z0-9_-]+)/(SM_MK_[A-Za-z0-9_]+)$"
+)
+STARTER_CC0_FOLIAGE_TOKENS = ("tree", "pine", "shrub", "fern")
+
+
+def load_starter_cc0(path: Path = STARTER_CC0_REPORT) -> dict[str, dict]:
+    """Package path -> bounds/tris metadata from starter-cc0-ue5-import-report.json ({} if absent)."""
+    if not Path(path).is_file():
+        return {}
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    out: dict[str, dict] = {}
+    for m in data.get("models", []):
+        pkg = m.get("package")
+        if pkg and m.get("boundsMinUU") and m.get("boundsMaxUU"):
+            out[pkg] = {
+                "slug": str(m.get("slug", "")),
+                "boundsMinUU": [float(v) for v in m["boundsMinUU"]],
+                "boundsMaxUU": [float(v) for v in m["boundsMaxUU"]],
+                "boundsSizeUU": [float(v) for v in m.get("boundsSizeUU", [0.0, 0.0, 0.0])],
+                "tris": int(m.get("trianglesLod0", 0)),
+            }
+    return out
+
+
+STARTER_CC0: dict[str, dict] = load_starter_cc0()
 
 
 def load_fab(path: Path = FAB_PICKS) -> dict:
@@ -1038,9 +1066,20 @@ def envcp_box(p: dict) -> np.ndarray:
     return np.vstack([np.c_[c, np.full(4, z0)], np.c_[c, np.full(4, z0 + h)]])
 
 
+def starter_cc0_box(p: dict, entry: dict) -> np.ndarray:
+    """8 corners (8, 3) of a StarterCC0 StaticMesh oriented bounding box in board space."""
+    s = float(p.get("scale", 1.0))
+    (x0, y0, z0), (x1, y1, z1) = entry["boundsMinUU"], entry["boundsMaxUU"]
+    c = np.array([[x0 * s, y0 * s], [x1 * s, y0 * s], [x1 * s, y1 * s], [x0 * s, y1 * s]])
+    c = c @ _rot(float(p.get("yawDeg", 0.0))).T + np.array(p["loc"][:2], float)
+    loc_z = float(p["loc"][2])
+    return np.vstack([np.c_[c, np.full(4, loc_z + z0 * s)], np.c_[c, np.full(4, loc_z + z1 * s)]])
+
+
 def prop_shapes(p: dict, proxies: dict) -> tuple[list[np.ndarray], str]:
     """Convex 3D point sets of a prop for rules 6 / 7 of the scene check, and an error ('' if fine)."""
-    m = SCENE_MESH_RE.match(p.get("mesh", ""))
+    mesh = p.get("mesh", "")
+    m = SCENE_MESH_RE.match(mesh)
     if m:
         e = proxies.get(m.group(1))
         if e is None:
@@ -1050,14 +1089,23 @@ def prop_shapes(p: dict, proxies: dict) -> tuple[list[np.ndarray], str]:
         R = np.eye(3)
         R[:2, :2] = _rot(yaw)
         return [np.asarray(c, float) * s @ R.T + loc for c in e["clusters"]], ""
-    m2 = ENVCP_MESH_RE.match(p.get("mesh", ""))
+    m2 = ENVCP_MESH_RE.match(mesh)
     if m2:
         if m2.group(1) not in ENVCP:
-            return [], f"prop {p['id']}: unknown ConceptPaste mesh {p['mesh']}"
+            return [], f"prop {p['id']}: unknown ConceptPaste mesh {mesh}"
         return [envcp_box(p)], ""
+    m3 = STARTER_CC0_MESH_RE.match(mesh)
+    if m3:
+        entry = STARTER_CC0.get(mesh)
+        if entry is None:
+            return [], f"prop {p['id']}: unknown StarterCC0 mesh {mesh}"
+        sc = p.get("scale", 1.0)
+        if not isinstance(sc, (int, float)) or isinstance(sc, bool) or not math.isfinite(sc) or sc <= 0:
+            return [], f"prop {p['id']}: invalid StarterCC0 scale {sc!r}"
+        return [starter_cc0_box(p, entry)], ""
     name = mesh_name(p)
     if not name or (name not in KIT and fab_entry(name) is None):
-        return [], f"prop {p['id']}: mesh {p.get('mesh')} is neither kit / Fab / ConceptPaste nor a scene mesh"
+        return [], f"prop {p['id']}: mesh {mesh} is neither kit / Fab / ConceptPaste / StarterCC0 nor a scene mesh"
     return [box_corners(p)], ""
 
 
@@ -1187,6 +1235,10 @@ def check_scene(key: str = "sarpedon", overlay_path: Path | None = None, overlay
         if fe and fe["kind"] in ("tree", "bush") and p.get("castShadow") and \
                 frame_dist(*p["loc"][:2]) < SCENE_TREE_NO_SHADOW_UU:
             err.append(f"prop {p['id']}: tree within {SCENE_TREE_NO_SHADOW_UU:g} uu of the frame casts a shadow (R5)")
+        sc0 = STARTER_CC0.get(p.get("mesh", ""))
+        if sc0 and p.get("castShadow") and any(tok in sc0["slug"].lower() for tok in STARTER_CC0_FOLIAGE_TOKENS) and \
+                frame_dist(*p["loc"][:2]) < SCENE_TREE_NO_SHADOW_UU:
+            err.append(f"prop {p['id']}: StarterCC0 foliage within {SCENE_TREE_NO_SHADOW_UU:g} uu of the frame casts a shadow (R5)")
         info[p["id"]] = {"mesh": p["mesh"].rsplit("/", 1)[-1], "shapes": len(sh)}
     if err:
         return {"errors": err, "warnings": warn, "info": info, "layout": merged}
@@ -1667,7 +1719,25 @@ def selftest() -> int:
         ok = bool(terr) == want_err
         fails += not ok
         print(f"   {'ok  ' if ok else 'FAIL'} {name}: {' | '.join(terr) or 'ok'}")
-    total = len(cases) + len(g_cases) + len(w_cases) + len(f_cases) + len(t_cases)
+    # Starter CC0 scene overlay prop_shapes support
+    s_cases = []
+    if STARTER_CC0:
+        sample_pkg = next(iter(STARTER_CC0))
+        s_cases = [
+            ("starter-cc0 valid mesh shape",
+             {"id": "sc-ok", "mesh": sample_pkg, "loc": [-600.0, -400.0, 0.0], "yawDeg": 30.0, "scale": 0.4},
+             False),
+            ("starter-cc0 unknown mesh rejected",
+             {"id": "sc-bad", "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/nope/SM_MK_Nope",
+              "loc": [-600.0, -400.0, 0.0], "yawDeg": 0.0, "scale": 1.0},
+             True),
+        ]
+        for name, prop, want_err in s_cases:
+            sh, serr = prop_shapes(prop, {})
+            ok = (bool(serr) == want_err) and (want_err or (len(sh) == 1 and sh[0].shape == (8, 3)))
+            fails += not ok
+            print(f"   {'ok  ' if ok else 'FAIL'} {name}: {serr or 'ok'}")
+    total = len(cases) + len(g_cases) + len(w_cases) + len(f_cases) + len(t_cases) + len(s_cases)
     print(f"   -> selftest {'FAIL' if fails else 'OK'} ({total - fails}/{total})")
     return 1 if fails else 0
 

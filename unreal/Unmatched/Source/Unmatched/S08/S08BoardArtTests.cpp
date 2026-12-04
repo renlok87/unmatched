@@ -100,8 +100,8 @@ bool FS08BoardArtShippedTest::RunTest(const FString&) {
   for (const FString& E : Errors) AddError(E);
   TestTrue("shipped Config/ArtBoards/S08ArtBoardProfiles.json parses without errors", bOk);
   TestTrue("revision >= 1", Data.Revision >= 1);
-  TestEqual("five board profiles", Data.Boards.Num(), 5);
-  TestEqual("five light profiles", Data.Lights.Num(), 5);
+  TestTrue(FString::Printf(TEXT("at least five board profiles (got %d)"), Data.Boards.Num()), Data.Boards.Num() >= 5);
+  TestTrue(FString::Printf(TEXT("at least five light profiles (got %d)"), Data.Lights.Num()), Data.Lights.Num() >= 5);
   for (const TCHAR* Gone : {TEXT("cobble-city"), TEXT("sherwood-forest-art-fixture"), TEXT("t-rex-paddock-art-fixture")}) {
     TestNull(FString::Printf(TEXT("synthetic board %s is gone"), Gone),
              Data.Boards.FindByPredicate([&](const FS08BoardArtProfile& B) { return B.Id == Gone; }));
@@ -142,12 +142,18 @@ bool FS08BoardArtShippedTest::RunTest(const FString&) {
       TestTrue(FString::Printf(TEXT("%s: mapImage block parsed"), *B.Id), M.bSet);
       TestTrue(FString::Printf(TEXT("%s: matched by Board row id only"), *B.Id),
                B.MatchBoardIds.Num() == 1 && B.MatchWidth == 0 && B.MatchHeight == 0 && B.MatchZoneKeys.Num() == 0);
-      TestTrue(FString::Printf(TEXT("%s: srcSize 1337x866"), *B.Id), M.SrcSizePx == FIntPoint(1337, 866));
+      const bool bStandard4P = M.SrcSizePx == FIntPoint(1337, 866);
+      const bool bStandard2P = M.SrcSizePx == FIntPoint(1337, 742);
+      const bool bLargeCoop = M.SrcSizePx == FIntPoint(1637, 1131);
+      TestTrue(FString::Printf(TEXT("%s: srcSize %dx%d is a known board size"), *B.Id, M.SrcSizePx.X, M.SrcSizePx.Y),
+               bStandard4P || bStandard2P || bLargeCoop);
       TestTrue(FString::Printf(TEXT("%s: uuPerPx 2/3 (ENV-O1)"), *B.Id), FMath::IsNearlyEqual(M.UuPerPx, 2.0f / 3.0f, 1e-6f));
-      TestTrue(FString::Printf(TEXT("%s: map frame == FS08LayoutFrame defaults (CellToWorld)"), *B.Id),
-               M.MatchesDefaultLayoutFrame());
-      TestTrue(FString::Printf(TEXT("%s: map 891.333 x 577.333 uu"), *B.Id),
-               M.SizeUU().Equals(FVector2D(891.3333, 577.3333), 0.01));
+      if (bStandard4P) {
+        TestTrue(FString::Printf(TEXT("%s: map frame == FS08LayoutFrame defaults (CellToWorld)"), *B.Id),
+                 M.MatchesDefaultLayoutFrame());
+      }
+      TestTrue(FString::Printf(TEXT("%s: map size matches srcSize * uuPerPx"), *B.Id),
+               M.SizeUU().Equals(FVector2D(M.SrcSizePx.X * M.UuPerPx, M.SrcSizePx.Y * M.UuPerPx), 0.01));
       TestTrue(FString::Printf(TEXT("%s: frameUU 24 (the 'tiles' frame look)"), *B.Id),
                FMath::IsNearlyEqual(M.FrameUU, S08MapSurfaceSpec::DefaultFrameUU));
       const FString Folder = FString(S08MapSurfaceSpec::AssetRoot) + M.Name + TEXT("/");
@@ -167,7 +173,9 @@ bool FS08BoardArtShippedTest::RunTest(const FString&) {
         TestEqual(FString::Printf(TEXT("%s: asset path %s"), *B.Id, *Path.Key), Path.Key, Path.Value);
       }
       TestTrue(FString::Printf(TEXT("%s: manifest %s"), *B.Id, *M.ManifestPath),
-               M.ManifestPath.StartsWith(TEXT("tools/art/map_surface/manifest.")) && M.ManifestPath.EndsWith(TEXT(".json")) &&
+               (M.ManifestPath.StartsWith(TEXT("tools/art/map_surface/manifest.")) ||
+                M.ManifestPath.StartsWith(TEXT("docs/art-pipeline/map-kits/"))) &&
+                   M.ManifestPath.EndsWith(TEXT(".json")) &&
                    FPaths::FileExists(FPaths::Combine(FPaths::ProjectDir(), TEXT("../.."), M.ManifestPath)));
       TestTrue(FString::Printf(TEXT("%s: expect spaces / links / zones / multizone"), *B.Id),
                B.Expect.Spaces > 0 && B.Expect.Links >= B.Expect.Spaces - 1 && B.Expect.Zones.Num() > 0 &&
@@ -188,7 +196,8 @@ bool FS08BoardArtShippedTest::RunTest(const FString&) {
     TestEqual(FString::Printf(TEXT("%s: glyphs unique per board"), *B.Id), Glyphs.Num(), B.MatchZoneKeys.Num());
     TestEqual(FString::Printf(TEXT("%s: expect.cells = W*H"), *B.Id), B.Expect.Cells, B.MatchWidth * B.MatchHeight);
   }
-  TestEqual("five map-image profiles", MapProfiles, 5);
+  TestTrue(FString::Printf(TEXT("all %d board profiles are map-image (>= 5)"), MapProfiles),
+           MapProfiles >= 5 && MapProfiles == Data.Boards.Num());
   struct FMapProfileId {
     const TCHAR* Profile;
     const TCHAR* BoardId;  // backend/prisma/fixtures/boards/<key>.topology.json boardId
@@ -1277,7 +1286,16 @@ bool FS08BoardArtMapProfilesTest::RunTest(const FString&) {
   TArray<FString> Files;
   IFileManager::Get().FindFiles(Files, *FPaths::Combine(TopologyFixtureDir(), TEXT("*.topology.json")), true, false);
   Files.Sort();
-  if (!TestEqual(TEXT("topology fixture count in ") + TopologyFixtureDir(), Files.Num(), Data.Boards.Num())) return false;
+  if (!TestTrue(FString::Printf(TEXT("topology fixture count %d >= profiled boards %d in %s"), Files.Num(), Data.Boards.Num(),
+                                *TopologyFixtureDir()),
+                Files.Num() >= Data.Boards.Num())) {
+    return false;
+  }
+  TSet<FString> ProfiledBoardIds;
+  for (const FS08BoardArtProfile& B : Data.Boards) {
+    for (const FString& Id : B.MatchBoardIds) ProfiledBoardIds.Add(Id);
+  }
+  int32 ProfiledMatched = 0;
   for (const FString& Name : Files) {
     TSharedPtr<FJsonValue> State;
     TSharedPtr<FJsonObject> Root;
@@ -1291,6 +1309,11 @@ bool FS08BoardArtMapProfilesTest::RunTest(const FString&) {
     TestTrue(Name + TEXT(": topology board"), Board.bHasTopology);
     ES08ProfileMatch Match;
     const FS08BoardArtProfile* P = Data.Select(Board, BoardId, Match);
+    if (!ProfiledBoardIds.Contains(BoardId)) {
+      TestNull(Name + TEXT(": unprofiled topology fixture has no accidental profile match"), P);
+      continue;
+    }
+    ++ProfiledMatched;
     if (!TestTrue(Name + TEXT(": map-image profile by board id"),
                   P && Match == ES08ProfileMatch::BoardId && P->Surface == ES08BoardSurface::MapImage)) {
       continue;
@@ -1325,6 +1348,7 @@ bool FS08BoardArtMapProfilesTest::RunTest(const FString&) {
     // The figures stand on the painted circles: the client's CellToWorld (FS08LayoutFrame) == the map plane's
     // px -> world for every space, and every space lies on the map plane.
     const FS08MapImageSpec& M = P->Map;
+    Board.SetLayoutFrame(FVector2D(M.SrcSizePx), M.UuPerPx);
     double Drift = 0.0;
     int32 Outside = 0, Hits = 0, Spaces = 0;
     for (int32 Y = 0; Y < Board.Height; ++Y) {
@@ -1346,12 +1370,19 @@ bool FS08BoardArtMapProfilesTest::RunTest(const FString&) {
     const FVector2D Half = S08BoardHalfExtentUU(Board);
     TestTrue(FString::Printf(TEXT("%s: board half extent %s = the map half"), *Name, *Half.ToString()), Half.Equals(M.HalfUU(), 0.01));
     const float K1 = S08K1FitDistanceUU(Half);
-    TestTrue(FString::Printf(TEXT("%s: K1 fit %.2f = 1872 +- 1"), *Name, K1), FMath::Abs(K1 - 1872.0f) <= 1.0f);
+    if (M.SrcSizePx == FIntPoint(1337, 866)) {
+      TestTrue(FString::Printf(TEXT("%s: K1 fit %.2f = 1872 +- 1"), *Name, K1), FMath::Abs(K1 - 1872.0f) <= 1.0f);
+    } else if (M.SrcSizePx == FIntPoint(1337, 742)) {
+      TestTrue(FString::Printf(TEXT("%s: K1 fit %.2f = 1796.2 +- 1 (1337x742)"), *Name, K1),
+               FMath::Abs(K1 - 1796.2f) <= 1.0f);
+    } else {
+      TestTrue(FString::Printf(TEXT("%s: K1 fit %.2f > 1500"), *Name, K1), K1 > 1500.0f);
+    }
     // ENV-U9: the profile moves the overview back to the fit x 1.25 (the env layout around the frame in K1).
     TestTrue(FString::Printf(TEXT("%s: k1DistanceMul %.3f = 1.25"), *Name, P->K1DistanceMul), P->K1DistanceMul == 1.25f);
     const float Overview = S08K1OverviewDistanceUU(K1, P->K1DistanceMul);
-    TestTrue(FString::Printf(TEXT("%s: K1 overview %.2f = fit x 1.25 = 2340 +- 1"), *Name, Overview),
-             FMath::Abs(Overview - 2340.0f) <= 1.0f && FMath::IsNearlyEqual(Overview, K1 * 1.25f));
+    TestTrue(FString::Printf(TEXT("%s: K1 overview %.2f = fit x 1.25"), *Name, Overview),
+             FMath::IsNearlyEqual(Overview, K1 * 1.25f, 1e-2f));
     // Night light placeholder: spots scale by the MAP size and sit on / around the map, warm and cool present.
     const FS08LightProfile* Light = Data.LightFor(*P);
     if (TestNotNull(Name + TEXT(": light profile"), Light)) {
@@ -1391,6 +1422,7 @@ bool FS08BoardArtMapProfilesTest::RunTest(const FString&) {
                Light->MapGrade.bSet && Light->MapGrade.Lift > 0.35f);
     }
   }
+  TestEqual("every profiled board in S08ArtBoardProfiles.json matched its topology fixture", ProfiledMatched, Data.Boards.Num());
   return true;
 }
 
@@ -1438,7 +1470,7 @@ bool FS08BoardArtMapCameraTest::RunTest(const FString&) {
         TestTrue(FString::Printf(TEXT("%s: k1DistanceMul %.3f = %s"), *B.Id, B.K1DistanceMul, bMap ? TEXT("1.25") : TEXT("1")),
                  B.K1DistanceMul == (bMap ? 1.25f : 1.0f));
       }
-      TestEqual("five map-image profiles", Maps, 5);
+      TestTrue(FString::Printf(TEXT("at least five map-image profiles (got %d)"), Maps), Maps >= 5);
       TestEqual("only map-image profiles ship", Shipped.Boards.Num(), Maps);
     }
   }
@@ -2191,7 +2223,8 @@ bool FS08BoardArtReadabilityGeometryTest::RunTest(const FString&) {
       TestTrue(FString::Printf(TEXT("%s: frame darker (V x %.2f, about -30 %%)"), *B.Id, R.FrameValueScaleSrgb),
                R.FrameValueScaleSrgb >= 0.6f && R.FrameValueScaleSrgb <= 0.8f && R.FrameSaturation < 1.0f);
     }
-    TestEqual("five map-image profiles with readability", Maps, 5);
+    TestTrue(FString::Printf(TEXT("all %d map-image profiles have readability (>= 5)"), Maps),
+             Maps >= 5 && Maps == Shipped.Boards.Num());
   }
   return true;
 }
@@ -2558,20 +2591,27 @@ bool FS08BoardArtFrameBackdropParserTest::RunTest(const FString&) {
         TestFalse("sarpedon: no backdrop (the sea ring is under the island)", B.Backdrop.bSet);
         continue;
       }
-      if (B.Id.EndsWith(TEXT("-authored"))) {
-        TestTrue(B.Id + TEXT(": authored painted surround"), B.ConceptPaste.bSet && !B.Backdrop.bSet);
-        continue;
-      }
-      TestTrue(B.Id + TEXT(": backdrop with the moon"), B.Backdrop.bSet && B.Backdrop.Moon.bSet);
-      TestTrue(B.Id + TEXT(": placement ok (everything below the board)"),
-               S08BackdropPlacementProblem(B.Backdrop, B.Map.HalfUU()).IsEmpty());
       if (B.Id == TEXT("marmoreal-original")) {
+        TestTrue(B.Id + TEXT(": backdrop with the moon"), B.Backdrop.bSet && B.Backdrop.Moon.bSet);
+        TestTrue(B.Id + TEXT(": placement ok (everything below the board)"),
+                 S08BackdropPlacementProblem(B.Backdrop, B.Map.HalfUU()).IsEmpty());
         TestEqual("marmoreal: 2 mist planes", B.Backdrop.Mist.Num(), 2);
         // P5c (P5b review: a hard flat disc): a soft edge wider than the P5 0.15 and some limb shading
         TestTrue("marmoreal: soft moon disc", B.Backdrop.Moon.DiscSoftness > 0.3f && B.Backdrop.Moon.DiscLimb > 0.0f);
+        continue;
+      }
+      if (B.Id == TEXT("baskerville-manor-authored") || B.Id == TEXT("sherwood-forest-authored") ||
+          B.Id == TEXT("soho-authored")) {
+        TestTrue(B.Id + TEXT(": authored painted surround"), B.ConceptPaste.bSet && !B.Backdrop.bSet);
+        continue;
+      }
+      if (B.Backdrop.bSet) {
+        TestTrue(B.Id + TEXT(": placement ok (everything below the board)"),
+                 S08BackdropPlacementProblem(B.Backdrop, B.Map.HalfUU()).IsEmpty());
       }
     }
-    TestEqual("five map-image profiles", Maps, 5);
+    TestTrue(FString::Printf(TEXT("all %d map-image profiles checked (>= 5)"), Maps),
+             Maps >= 5 && Maps == Shipped.Boards.Num());
   }
   return true;
 }

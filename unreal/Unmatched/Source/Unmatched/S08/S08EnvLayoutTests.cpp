@@ -1029,8 +1029,9 @@ bool FS08EnvLayoutShippedTest::RunTest(const FString&) {
       const bool bSohoScenery = Key == TEXT("soho") &&
           (P.Mesh.StartsWith(TEXT("/Game/EnvKit/Soho/Arch/")) ||
            P.Mesh.StartsWith(TEXT("/Game/EnvKit/Soho/PolyHaven/")));
+      const bool bStarterCC0 = P.Mesh.StartsWith(TEXT("/Game/EnvKit/MapKitLibrary/StarterCC0/"));
       TestTrue(FString::Printf(TEXT("%s/%s: mesh %s belongs to this environment kit"), *Key, *P.Id, *P.Mesh),
-               bKit || bFab || bMapKit || bSohoScenery);
+               bKit || bFab || bMapKit || bSohoScenery || bStarterCC0);
     }
     // P5c fx: derived systems under /Game/EnvKit/FX/, emitters beside the painted map, anchors on props of this layout
     for (const FS08EnvFx& F : L.Fx) {
