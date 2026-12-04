@@ -23,22 +23,40 @@
  * замечания, не делающие доску невалидной) имеют префикс "warn:".
  */
 
-/** Каноничные зоны доски (Zone enum из content/interfaces + src/core). */
+/** Каноничные зоны доски (Zone enum из content/interfaces + палитра 29 оригинальных карт Unmatched). */
 const ALLOWED_ZONES: ReadonlySet<string> = new Set([
   'blue',
+  'blue-dark',
+  'blue-green',
+  'blue-light',
+  'blue-medium',
   'green',
+  'green-dark',
+  'green-light',
   'yellow',
+  'yellow-light',
   'red',
+  'burgundy',
   'purple',
   // ENV-MAPS: violet — своя зона (Marmoreal: violet ≠ purple), не синоним
   'violet',
+  'violet-dark',
   'brown',
+  'brown-dark',
+  'brown-light',
+  'brown-medium',
   'gray',
+  'gray-dark',
+  'gray-light',
   'orange',
   'pink',
   'white',
   'gold',
   'beige',
+  // Upstream Unmatched map-kit spellings preserved in committed .graph.json / .topology.json fixtures
+  'biege',
+  'brown-ligt',
+  'roze',
 ]);
 
 /** Допустимые направления связи и их обратные (для проверки реципрокности). */

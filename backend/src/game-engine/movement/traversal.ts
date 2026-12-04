@@ -10,6 +10,7 @@
  */
 
 import type { BoardState, Cell, Fighter, Position } from '../models';
+import { isFighterOccupyingPosition } from '../../games/board-mechanics';
 
 /** Минимальный срез GameState, нужный правилам пути */
 export interface TraversalState {
@@ -49,8 +50,7 @@ export function isTraversable(state: TraversalState, moverId: string, pos: Posit
     (f) =>
       f.id !== moverId &&
       isLivingFighter(f) &&
-      f.position.x === pos.x &&
-      f.position.y === pos.y,
+      isFighterOccupyingPosition(f, pos),
   );
   if (!blocker) return true;
   const mover = state.fighters.find((f) => f.id === moverId);
@@ -63,7 +63,6 @@ export function isFreeEndpoint(state: TraversalState, moverId: string, pos: Posi
     (f) =>
       f.id !== moverId &&
       isLivingFighter(f) &&
-      f.position.x === pos.x &&
-      f.position.y === pos.y,
+      isFighterOccupyingPosition(f, pos),
   );
 }

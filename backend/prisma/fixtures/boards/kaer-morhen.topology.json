@@ -2048,5 +2048,86 @@
    "label": "South parapet drop north to central hub"
   }
  ],
- "oneWayRules": "Official Kaer Morhen one-way paths (Unmatched: The Witcher — Steel & Silver): 13 orange-yellow parapet drop arrows. Fighters may move along a one-way path ONLY in the direction of the arrow (for both Maneuver and card movement effects). Place effects ignore arrows. Connected spaces remain adjacent for melee attacks and all adjacency effects. Large fighters are exempt and may move in both directions."
+ "oneWayRules": "Official Kaer Morhen one-way paths (Unmatched: The Witcher — Steel & Silver): 13 orange-yellow parapet drop arrows. Fighters may move along a one-way path ONLY in the direction of the arrow (for both Maneuver and card movement effects). Place effects ignore arrows. Connected spaces remain adjacent for melee attacks and all adjacency effects. Large fighters are exempt and may move in both directions.",
+ "mechanics": {
+  "trayPreset": "T2",
+  "boardSize": {
+   "widthPx": 1337,
+   "heightPx": 866,
+   "sizeClass": "std"
+  },
+  "isCoop": false,
+  "oneWayEdges": [
+   {
+    "from": "KM01",
+    "to": "KM12",
+    "label": "NW parapet drop to west snowy wall"
+   },
+   {
+    "from": "KM12",
+    "to": "KM13",
+    "label": "West parapet drop to upper courtyard"
+   },
+   {
+    "from": "KM03",
+    "to": "KM08",
+    "label": "North parapet drop to Start 1 plaza"
+   },
+   {
+    "from": "KM03",
+    "to": "KM09",
+    "label": "North parapet drop to NW stone court"
+   },
+   {
+    "from": "KM04",
+    "to": "KM09",
+    "label": "North-center parapet drop to NW court"
+   },
+   {
+    "from": "KM05",
+    "to": "KM11",
+    "label": "North wall drop to Start 4 planks"
+   },
+   {
+    "from": "KM06",
+    "to": "KM11",
+    "label": "NE watchtower drop to Start 4 planks"
+   },
+   {
+    "from": "KM16",
+    "to": "KM11",
+    "label": "East bastion ruin drop to Start 4 planks"
+   },
+   {
+    "from": "KM22",
+    "to": "KM15",
+    "label": "East bastion wall drop to central planks"
+   },
+   {
+    "from": "KM22",
+    "to": "KM25",
+    "label": "East bastion wall drop to SE timber deck"
+   },
+   {
+    "from": "KM28",
+    "to": "KM23",
+    "label": "SW stone wall drop north to west courtyard"
+   },
+   {
+    "from": "KM28",
+    "to": "KM19",
+    "label": "SW stone wall drop NE to central hub"
+   },
+   {
+    "from": "KM29",
+    "to": "KM19",
+    "label": "South parapet drop north to central hub"
+   }
+  ],
+  "oneWayRules": {
+   "restrictsMovementOnly": true,
+   "countsAsAdjacent": true,
+   "largeFightersIgnore": true
+  }
+ }
 }

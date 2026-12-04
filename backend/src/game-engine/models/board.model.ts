@@ -5,9 +5,24 @@
  */
 
 import { Position } from './fighter.model';
+import type {
+  BoardMechanicsConfig,
+  BoardMechanicsRuntimeState,
+} from '../../games/board-mechanics';
 
 /** Единая верхняя граница координат сетки доски (используется и в DTO, и при инициализации). */
 export const MAX_GRID_SIZE = 50;
+
+/**
+ * Source map image frame of a topology board (mirrors UE5 FS08BoardModel::LayoutFrame):
+ * exact pixel dimensions, tabletop scale (uuPerPx) and space circle radius so live rooms
+ * and non-1337x866 boards (1337x742 compact / 1637x1131 large co-op) align 1:1 with UE5.
+ */
+export interface BoardLayoutFrame {
+  readonly srcSize: readonly [number, number];
+  readonly uuPerPx: number;
+  readonly spaceRadiusPx: number;
+}
 
 /**
  * Состояние доски
@@ -19,6 +34,12 @@ export interface BoardState {
   readonly doors: Readonly<Record<string, boolean>>; // ID двери -> открыта/закрыта
   readonly fog: Readonly<Record<string, boolean>>; // ID клетки -> туман/нет
   readonly tokens: Readonly<Record<string, any>>; // ID клетки -> жетоны
+  /** Optional map image frame metadata for topology boards (omitted on grid boards). */
+  readonly layoutFrame?: BoardLayoutFrame;
+  /** Optional board-specific special mechanics config (present only on special-mechanics maps). */
+  readonly mechanics?: BoardMechanicsConfig;
+  /** Optional runtime state for special mechanics (doors pool, item tokens, alien fields, bridges, coop threat). */
+  readonly mechanicsState?: BoardMechanicsRuntimeState;
 }
 
 /**

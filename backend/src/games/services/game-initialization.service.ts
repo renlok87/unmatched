@@ -41,10 +41,17 @@ import {
   normalizeCardEffects,
   slugifyHeroName,
 } from '../../game-engine/models';
-import type { AttackType, BoardState, CardEffect, Cell, Position } from '../../game-engine/models';
+import type { AttackType, BoardLayoutFrame, BoardState, CardEffect, Cell, Position } from '../../game-engine/models';
 import { parseCardEffectTexts, upgradeStaleParserEffects } from '../../game-engine/effects/effect-text-parser';
 import { handSizeLimitsFor } from '../../game-engine/abilities/ability-rules';
-import { distancesFrom, hasTopology, posKey } from '../../game-engine/engine/board-topology';
+import { distancesFrom, hasTopology, neighbours, posKey } from '../../game-engine/engine/board-topology';
+import {
+  buildBoardDoorOpenMap,
+  buildBoardItemTokenMap,
+  hasActiveBoardMechanics,
+  initBoardMechanicsRuntimeState,
+  type BoardMechanicsConfig,
+} from '../board-mechanics';
 import { randomRngState, rngShuffle, type RngState } from '../../game-engine/engine/rng';
 import { fogPending, isInvisibleMan } from '../../game-engine/engine/invisible-man';
 import { JEKYLL, openJekyllTurnChoice } from '../../game-engine/engine/jekyll-hyde';
@@ -356,6 +363,26 @@ export class GameInitializationService {
           ? 'melee'
           : heroAttackType;
 
+      const isLargeHero =
+        heroSlug === 't-rex' || (hero.fighterType as FighterType) === FighterType.HUGE;
+      let secondaryPosition: Position | undefined;
+      if (isLargeHero) {
+        const candidates = neighbours(boardState, basePos)
+          .filter((p) => {
+            const c = boardState.cells[p.y]?.[p.x];
+            return c && c.type !== 'obstacle' && c.type !== 'wall' && !occupied.has(posKey(p));
+          })
+          .sort((a, b) => {
+            const sa = boardState.cells[a.y]?.[a.x]?.spaceId ?? posKey(a);
+            const sb = boardState.cells[b.y]?.[b.x]?.spaceId ?? posKey(b);
+            return sa < sb ? -1 : sa > sb ? 1 : 0;
+          });
+        if (candidates.length > 0) {
+          secondaryPosition = candidates[0];
+          occupied.add(posKey(secondaryPosition));
+        }
+      }
+
       const heroFighter: Fighter = {
         id: heroFighterId,
         ownerId: player.userId,
@@ -375,6 +402,8 @@ export class GameInitializationService {
         // отсутствие/мусор → 'melee' (поведение как до фикса)
         attackType: primaryHeroAttackType,
         heroSlug,
+        ...(isLargeHero ? { isLarge: true } : {}),
+        ...(secondaryPosition ? { secondaryPosition } : {}),
       };
 
       fighters.push(heroFighter, ...companions);
@@ -681,7 +710,63 @@ export class GameInitializationService {
         `Доска «${board.name}»: загружена сетка ${width}×${height} из БД (${rawCells.length} клеток в данных)`,
       );
     }
-    return { width, height, cells, doors: {}, fog: {}, tokens: {} };
+    const rawFeatures = board.features as {
+      readonly mechanics?: BoardMechanicsConfig;
+      readonly source?: { readonly size?: unknown };
+      readonly uuPerPx?: unknown;
+      readonly spaceRadiusPx?: unknown;
+    } | null | undefined;
+
+    let layoutFrame: BoardLayoutFrame | undefined;
+    if (topology && rawFeatures) {
+      const sz = rawFeatures.source?.size;
+      const uuPerPx = rawFeatures.uuPerPx;
+      const spaceRadiusPx = rawFeatures.spaceRadiusPx;
+      if (
+        Array.isArray(sz) &&
+        sz.length === 2 &&
+        typeof sz[0] === 'number' &&
+        typeof sz[1] === 'number' &&
+        Number.isFinite(sz[0]) &&
+        Number.isFinite(sz[1]) &&
+        sz[0] > 0 &&
+        sz[1] > 0 &&
+        typeof uuPerPx === 'number' &&
+        Number.isFinite(uuPerPx) &&
+        uuPerPx > 0 &&
+        typeof spaceRadiusPx === 'number' &&
+        Number.isFinite(spaceRadiusPx) &&
+        spaceRadiusPx > 0
+      ) {
+        layoutFrame = { srcSize: [sz[0], sz[1]], uuPerPx, spaceRadiusPx };
+      }
+    }
+
+    const mechanics = rawFeatures?.mechanics;
+    if (hasActiveBoardMechanics(mechanics)) {
+      const mechanicsState = initBoardMechanicsRuntimeState(mechanics);
+      const baseBoard: BoardState = { width, height, cells, doors: {}, fog: {}, tokens: {} };
+      return {
+        width,
+        height,
+        cells,
+        doors: buildBoardDoorOpenMap(mechanicsState),
+        fog: {},
+        tokens: buildBoardItemTokenMap(baseBoard, mechanicsState),
+        ...(layoutFrame ? { layoutFrame } : {}),
+        mechanics,
+        ...(mechanicsState ? { mechanicsState } : {}),
+      };
+    }
+    return {
+      width,
+      height,
+      cells,
+      doors: {},
+      fog: {},
+      tokens: {},
+      ...(layoutFrame ? { layoutFrame } : {}),
+    };
   }
 
   /**
@@ -714,7 +799,7 @@ export class GameInitializationService {
     if (finite(lx) && finite(ly)) {
       fields.layout = { x: lx, y: ly };
     }
-    if (isInt(cell.start) && cell.start >= 1 && cell.start <= 4) {
+    if (isInt(cell.start) && cell.start >= 1 && cell.start <= 5) {
       fields.start = cell.start;
     }
     if (Array.isArray(cell.links)) {

@@ -16,7 +16,14 @@ import {
 import type { AfterCombatContext } from '../../abilities/hero-ability-registry';
 import { overridesOpposingCombatValue } from '../../effects/card-effect-executor.service';
 import { isCellPassable, isLivingFighter } from '../../movement/traversal';
-import { boardDistance, hasTopology } from '../../engine/board-topology';
+import { boardDistance, hasTopology, isAdjacent as isBoardAdjacent } from '../../engine/board-topology';
+import {
+  areFightersAdjacent,
+  getFighterOccupiedPositions,
+  getHighGroundAttackBonus,
+  getItemTokenCombatBonus,
+  isLargeFighter,
+} from '../../../games/board-mechanics';
 import { hasFog, isInvisibleMan } from '../../engine/invisible-man';
 import { applyTerminalState } from '../../engine/terminal-state';
 import { applyDamagePacket } from '../../engine/fighter-damage';
@@ -110,11 +117,25 @@ export class CombatActionHandler {
           return { success: false, error: 'Cannot attack your own fighter', code: 'FRIENDLY_FIRE' };
         }
 
-        const adjacent = await this.deps.adjacencyService.isAdjacent(
+        let adjacent = await this.deps.adjacencyService.isAdjacent(
           currentState,
           attacker.position,
           target.position,
         );
+        const hasSecondaryFootprint = Boolean(attacker.secondaryPosition || target.secondaryPosition);
+        if (!adjacent && hasSecondaryFootprint) {
+          const aPositions = getFighterOccupiedPositions(attacker);
+          const tPositions = getFighterOccupiedPositions(target);
+          outerAdj: for (const pa of aPositions) {
+            for (const pb of tPositions) {
+              if (pa === attacker.position && pb === target.position) continue;
+              if (await this.deps.adjacencyService.isAdjacent(currentState, pa, pb)) {
+                adjacent = true;
+                break outerAdj;
+              }
+            }
+          }
+        }
         const attackType = getFighterAttackType(attacker);
         let inRange = adjacent;
         if (!inRange && attackType === 'ranged') {
@@ -123,12 +144,35 @@ export class CombatActionHandler {
             attacker.position,
             target.position,
           );
+          if (!inRange && hasSecondaryFootprint) {
+            const aPositions = getFighterOccupiedPositions(attacker);
+            const tPositions = getFighterOccupiedPositions(target);
+            outerZone: for (const pa of aPositions) {
+              for (const pb of tPositions) {
+                if (pa === attacker.position && pb === target.position) continue;
+                if (this.deps.adjacencyService.isInSameZone(currentState, pa, pb)) {
+                  inRange = true;
+                  break outerZone;
+                }
+              }
+            }
+          }
         }
 
         if (!inRange) {
-          const range = hasTopology(currentState.boardState)
-            ? boardDistance(currentState.boardState, attacker.position, target.position)
-            : this.deps.adjacencyService.manhattanDistance(attacker.position, target.position);
+          const distBetween = (pa: { x: number; y: number }, pb: { x: number; y: number }) =>
+            hasTopology(currentState.boardState)
+              ? boardDistance(currentState.boardState, pa, pb)
+              : this.deps.adjacencyService.manhattanDistance(pa, pb);
+          let range = distBetween(attacker.position, target.position);
+          if (hasSecondaryFootprint) {
+            for (const pa of getFighterOccupiedPositions(attacker)) {
+              for (const pb of getFighterOccupiedPositions(target)) {
+                if (pa === attacker.position && pb === target.position) continue;
+                range = Math.min(range, distBetween(pa, pb));
+              }
+            }
+          }
           const attackerSlug = attacker.heroSlug ?? attacker.heroId;
           const attackerStance = currentState.metadata.heroStances?.[attacker.ownerId];
           if (
@@ -141,6 +185,11 @@ export class CombatActionHandler {
             )
           ) {
             inRange = true;
+          } else if (isLargeFighter(attacker)) {
+            const largeReach = currentState.boardState.mechanics?.largeFighterSupport?.meleeReachSpaces ?? 2;
+            if (range >= 1 && range <= largeReach) {
+              inRange = true;
+            }
           }
         }
 
@@ -582,9 +631,22 @@ export class CombatActionHandler {
           ),
         );
 
-        const turnAttack = calc.state.fighters.find(f => f.id === attacker.id)?.effects.reduce(
+        const currentAttacker = calc.state.fighters.find(f => f.id === attacker.id) ?? attacker;
+        const currentDefender = calc.state.fighters.find(f => f.id === defenderFighter.id) ?? defenderFighter;
+        const turnAttack = currentAttacker.effects.reduce(
           (sum, effect) => effect.type === 'turnAttackBonus' ? sum + (effect.value ?? 0) : sum, 0,
-        ) ?? 0;
+        );
+        // Hanging Gardens High Ground: +1 to adjacent attacks along highGroundArrows; cannot be cancelled by Feint.
+        const highGroundBonus = areFightersAdjacent(
+          calc.state.boardState,
+          currentAttacker,
+          currentDefender,
+          isBoardAdjacent,
+        )
+          ? getHighGroundAttackBonus(calc.state.boardState, currentAttacker, currentDefender)
+          : 0;
+        const itemTokenAttackBonus = getItemTokenCombatBonus(currentAttacker);
+        const itemTokenDefenseBonus = defenderCard ? getItemTokenCombatBonus(currentDefender) : 0;
         const fixed = calc.state.metadata.fixedTurnCardValue;
         const fixedAttack = !!attackerCard && fixed?.playerId === attacker.ownerId ? fixed.value : undefined;
         const fixedDefense = !!defenderCard && fixed?.playerId === defenderFighter.ownerId ? fixed.value : undefined;
@@ -603,11 +665,11 @@ export class CombatActionHandler {
         const auraDefenseBonus = progress.damage?.auraDefenseBonus ?? (applyDefenseAura
           ? sumAddModifiers(this.deps.abilityRegistry.getAuraCombatModifiers(calc.state, defenderFighter, 'defender')) : 0);
         const finalAttack = progress.damage?.finalAttack ?? fixedAttack ??
-          (ignoreAttack ? 0 : lockAttack ? attackerCard?.attackValue ?? calc.finalAttack :
-            Math.max(0, calc.finalAttack + heroMods.attackModifier + statefulAttack + auraAttackBonus + turnAttack));
+          (ignoreAttack ? 0 : lockAttack ? (attackerCard?.attackValue ?? calc.finalAttack) + highGroundBonus :
+            Math.max(0, calc.finalAttack + heroMods.attackModifier + statefulAttack + auraAttackBonus + turnAttack + highGroundBonus + itemTokenAttackBonus));
         const finalDefense = progress.damage?.finalDefense ?? fixedDefense ??
           (ignoreDefense ? 0 : lockDefense ? defenderCard?.defenseValue ?? calc.finalDefense :
-            Math.max(0, calc.finalDefense + heroMods.defenseModifier + statefulDefense + auraDefenseBonus +
+            Math.max(0, calc.finalDefense + heroMods.defenseModifier + statefulDefense + auraDefenseBonus + itemTokenDefenseBonus +
               (defenderCard && isInvisibleMan(defenderFighter) && hasFog(calc.state.boardState, defenderFighter.position) ? 1 : 0)));
 
         const participantsAlive = [attacker.id, defenderFighter.id].every(id =>

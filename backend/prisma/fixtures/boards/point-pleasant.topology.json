@@ -2420,5 +2420,100 @@
    "graphSha256": "673333caabbfadbe24100ef57f5b67a6760b63726e32aedd433bc98ab021ae3b",
    "imagePolicy": "ENV-U3: no copyrighted board image or URL in git"
   }
+ },
+ "mechanics": {
+  "trayPreset": "T2-LG",
+  "boardSize": {
+   "widthPx": 1637,
+   "heightPx": 1131,
+   "sizeClass": "lg"
+  },
+  "isCoop": true,
+  "bridges": [
+   {
+    "id": 1,
+    "label": "Bridge 1",
+    "location": "North Lake Bridge",
+    "between": [
+     "PP12",
+     "PP13"
+    ],
+    "anchorPx": [
+     815.0,
+     305.0
+    ],
+    "maxDoom": 8
+   },
+   {
+    "id": 2,
+    "label": "Bridge 2",
+    "location": "East Ohio River Bridge",
+    "between": [
+     "PP28",
+     "PP35"
+    ],
+    "anchorPx": [
+     1461.8,
+     740.5
+    ],
+    "maxDoom": 8
+   },
+   {
+    "id": 3,
+    "label": "Bridge 3",
+    "location": "South-Center Creek Bridge",
+    "between": [
+     "PP26",
+     "PP32"
+    ],
+    "anchorPx": [
+     884.2,
+     744.5
+    ],
+    "maxDoom": 8
+   },
+   {
+    "id": 4,
+    "label": "Bridge 4",
+    "location": "Southwest Pond Bridge",
+    "between": [
+     "PP23",
+     "PP30"
+    ],
+    "anchorPx": [
+     336.2,
+     764.0
+    ],
+    "maxDoom": 8
+   }
+  ],
+  "bridgeRules": {
+   "destroyOrder": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxDoomTokensPerBridge": 8,
+   "actsAsConnectionWhenIntact": true,
+   "bridgeTokenTypes": [
+    "Covered Bridge",
+    "Drawbridge",
+    "Suspension Bridge",
+    "Truss Bridge"
+   ]
+  },
+  "coopConfig": {
+   "villainStart": 5,
+   "villainStartSpace": "PP18",
+   "heroStarts": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "playableCompetitive": true,
+   "threatTrackMax": 12
+  }
  }
 }

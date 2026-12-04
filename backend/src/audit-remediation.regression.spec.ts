@@ -285,6 +285,12 @@ describe('Audit Remediation Regressions (AUD-P0 / AUD-P1)', () => {
             nameEn: 'Marmoreal',
             nameRu: 'Мармореаль',
             hasTopology: true,
+            set: 'battle-of-legends-volume-one',
+            maxPlayers: 4,
+            wave: 'wave-1',
+            trayPreset: 'T2',
+            mechanicsSummary: 'standard',
+            isCoop: false,
           },
         ],
       });

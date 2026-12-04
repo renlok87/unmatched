@@ -2,6 +2,11 @@ import type { BoardState, Fighter, GameState, PendingEffect, Position } from '..
 import { getCellZones, parseCellKey } from '../models/board.model';
 import { isCellPassable, isLivingFighter } from '../movement/traversal';
 import { isAdjacent, neighbours, posKey, type TopologyBoard } from './board-topology';
+import {
+  canUseSecretPassage,
+  getSecretPassageTargets,
+  isOneWayMoveBlocked,
+} from '../../games/board-mechanics';
 
 export interface FogChoice {
   readonly mode: 'setup' | 'source' | 'destination' | 'teleport' | 'return';
@@ -29,7 +34,13 @@ export function hasFog(board: Pick<BoardState, 'fog'> | undefined, position: Pos
 }
 
 export function isMovementAdjacent(board: BoardState, fighter: Fighter, from: Position, to: Position): boolean {
-  return isAdjacent(board, from, to) || (posKey(from) !== posKey(to) && isInvisibleMan(fighter) && hasFog(board, from) && hasFog(board, to));
+  if (isAdjacent(board, from, to) && !isOneWayMoveBlocked(board, from, to, fighter)) {
+    return true;
+  }
+  if (canUseSecretPassage(board, from, to, fighter)) {
+    return true;
+  }
+  return posKey(from) !== posKey(to) && isInvisibleMan(fighter) && hasFog(board, from) && hasFog(board, to);
 }
 
 function fogPositions(board: Pick<BoardState, 'fog'>): Position[] {
@@ -42,10 +53,82 @@ export function movementNeighbours(
   fighter: Fighter | undefined,
   position: Position,
 ): readonly Position[] {
-  const ordinary = neighbours(board, position);
-  if (!board?.fog || !fighter || !isInvisibleMan(fighter) || !hasFog({ fog: board.fog }, position)) return ordinary;
+  const rawOrdinary = neighbours(board, position);
+  const ordinary = board?.mechanics?.oneWayEdges?.length
+    ? rawOrdinary.filter((next) => !isOneWayMoveBlocked(board, position, next, fighter))
+    : rawOrdinary;
+
+  const secretTargets = getSecretPassageTargets(board, position, fighter);
+  const fogEligible = Boolean(
+    board?.fog && fighter && isInvisibleMan(fighter) && hasFog({ fog: board.fog }, position),
+  );
+
+  if (secretTargets.length === 0 && !fogEligible) {
+    return ordinary;
+  }
+
   const known = new Set([posKey(position), ...ordinary.map(posKey)]);
-  return [...ordinary, ...fogPositions({ fog: board.fog }).filter(cell => !known.has(posKey(cell)))];
+  const extra: Position[] = [];
+  for (const target of secretTargets) {
+    const k = posKey(target);
+    if (!known.has(k)) {
+      known.add(k);
+      extra.push(target);
+    }
+  }
+  if (fogEligible && board?.fog) {
+    for (const cell of fogPositions({ fog: board.fog })) {
+      const k = posKey(cell);
+      if (!known.has(k)) {
+        known.add(k);
+        extra.push(cell);
+      }
+    }
+  }
+  return [...ordinary, ...extra];
+}
+
+/**
+ * Reverse movement edges (predecessors that can legally step INTO `position` in 1 move).
+ * Identical to `movementNeighbours` on undirected boards; respects directed one-way edges
+ * when reconstructing canonical paths backward from destination to start.
+ */
+export function movementPredecessors(
+  board: (TopologyBoard & Partial<Pick<BoardState, 'fog'>>) | null | undefined,
+  fighter: Fighter | undefined,
+  position: Position,
+): readonly Position[] {
+  if (!board?.mechanics?.oneWayEdges?.length) {
+    return movementNeighbours(board, fighter, position);
+  }
+  const ordinary = neighbours(board, position).filter(
+    (candidate) => !isOneWayMoveBlocked(board, candidate, position, fighter),
+  );
+  const secretTargets = getSecretPassageTargets(board, position, fighter);
+  const fogEligible = Boolean(
+    board?.fog && fighter && isInvisibleMan(fighter) && hasFog({ fog: board.fog }, position),
+  );
+  if (secretTargets.length === 0 && !fogEligible) return ordinary;
+
+  const known = new Set([posKey(position), ...ordinary.map(posKey)]);
+  const extra: Position[] = [];
+  for (const target of secretTargets) {
+    const k = posKey(target);
+    if (!known.has(k)) {
+      known.add(k);
+      extra.push(target);
+    }
+  }
+  if (fogEligible && board?.fog) {
+    for (const cell of fogPositions({ fog: board.fog })) {
+      const k = posKey(cell);
+      if (!known.has(k)) {
+        known.add(k);
+        extra.push(cell);
+      }
+    }
+  }
+  return [...ordinary, ...extra];
 }
 
 function fogReach(board: BoardState, source: Position, distance: number): Set<string> {

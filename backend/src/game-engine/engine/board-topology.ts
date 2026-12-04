@@ -27,9 +27,16 @@
 
 import type { BoardState, Cell } from '../models/board.model';
 import type { Position } from '../models/fighter.model';
+import {
+  getActiveBridgeNeighbours,
+  hasClosedDoors,
+  isBridgeConnectionActive,
+  isEdgeBlockedByDoor,
+} from '../../games/board-mechanics';
 
 /** Минимальный срез доски, нужный правилам топологии */
-export type TopologyBoard = Pick<BoardState, 'width' | 'height' | 'cells'>;
+export type TopologyBoard = Pick<BoardState, 'width' | 'height' | 'cells'> &
+  Partial<Pick<BoardState, 'mechanics' | 'mechanicsState'>>;
 
 /** Смещение ортогонального соседа сетки */
 export interface GridOffset {
@@ -178,7 +185,28 @@ export function neighbours(
 ): Position[] {
   const index = linkIndex(board);
   if (index) {
-    return (index.get(posKey(pos)) ?? []).map((p) => ({ x: p.x, y: p.y }));
+    const raw = index.get(posKey(pos)) ?? [];
+    const closedDoors = hasClosedDoors(board);
+    const out: Position[] = [];
+    const seen = new Set<string>();
+    for (const p of raw) {
+      if (closedDoors && isEdgeBlockedByDoor(board, pos, p)) continue;
+      const k = posKey(p);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push({ x: p.x, y: p.y });
+    }
+    // Point Pleasant co-op mode: intact Mothman bridges connect their two endpoint spaces
+    if (board?.mechanics?.bridges?.length && board?.mechanicsState?.coop?.active) {
+      for (const bPos of getActiveBridgeNeighbours(board, pos)) {
+        const k = posKey(bPos);
+        if (!seen.has(k)) {
+          seen.add(k);
+          out.push({ x: bPos.x, y: bPos.y });
+        }
+      }
+    }
+    return out;
   }
   const candidates = orthogonalPositions(pos, order);
   return board ? candidates.filter((p) => isInBounds(board, p)) : candidates;
@@ -195,7 +223,13 @@ export function isAdjacent(
 ): boolean {
   const index = linkIndex(board);
   if (index) {
-    return (index.get(posKey(a)) ?? []).some((p) => p.x === b.x && p.y === b.y);
+    if (hasClosedDoors(board) && isEdgeBlockedByDoor(board, a, b)) {
+      return false;
+    }
+    if ((index.get(posKey(a)) ?? []).some((p) => p.x === b.x && p.y === b.y)) {
+      return true;
+    }
+    return isBridgeConnectionActive(board, a, b);
   }
   return manhattanDistance(a, b) === 1;
 }

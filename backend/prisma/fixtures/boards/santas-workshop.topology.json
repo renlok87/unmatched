@@ -2076,5 +2076,91 @@
    "graphSha256": "928d932561262dc64772ad19c669ba8aa02978a9cb5d1c3cf788f96c5206b2f6",
    "imagePolicy": "ENV-U3: no copyrighted board image or URL in git"
   }
+ },
+ "mechanics": {
+  "trayPreset": "T2",
+  "boardSize": {
+   "widthPx": 1337,
+   "heightPx": 866,
+   "sizeClass": "std"
+  },
+  "isCoop": false,
+  "oneWayEdges": [
+   {
+    "from": "SW01",
+    "to": "SW08"
+   },
+   {
+    "from": "SW02",
+    "to": "SW08"
+   },
+   {
+    "from": "SW03",
+    "to": "SW09"
+   },
+   {
+    "from": "SW06",
+    "to": "SW11"
+   },
+   {
+    "from": "SW18",
+    "to": "SW26"
+   },
+   {
+    "from": "SW20",
+    "to": "SW27"
+   }
+  ],
+  "oneWayRules": {
+   "restrictsMovementOnly": true,
+   "countsAsAdjacent": true,
+   "largeFightersIgnore": true
+  },
+  "conveyorTrack": [
+   {
+    "index": 1,
+    "spaceId": "SW16",
+    "next": "SW24",
+    "direction": "south"
+   },
+   {
+    "index": 2,
+    "spaceId": "SW24",
+    "next": "SW31",
+    "direction": "south"
+   },
+   {
+    "index": 3,
+    "spaceId": "SW31",
+    "next": "SW32",
+    "direction": "east"
+   },
+   {
+    "index": 4,
+    "spaceId": "SW32",
+    "next": "SW33",
+    "direction": "east"
+   },
+   {
+    "index": 5,
+    "spaceId": "SW33",
+    "next": "SW34",
+    "direction": "east"
+   },
+   {
+    "index": 6,
+    "spaceId": "SW34",
+    "next": "gift-bin-yellow",
+    "direction": "catapult-to-yellow"
+   }
+  ],
+  "conveyorRules": {
+   "catapultSpace": "SW34",
+   "launchZone": "yellow",
+   "trigger": "end-of-every-player-turn",
+   "shiftSteps": 1,
+   "simultaneous": true,
+   "largeFightersAffected": false
+  }
  }
 }

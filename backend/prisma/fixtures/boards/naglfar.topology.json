@@ -1639,5 +1639,100 @@
    "labelRu": "Оранжевая вспышка ✴ · носовой люк и шлюпка"
   }
  ],
- "deckConnectorRules": "Official Naglfar split-level deck connectors (Unmatched: The Witcher — Realms Fall): The board is split horizontally into the upper ice deck (NG01–NG15) and lower cargo hold (NG16–NG28). Spaces sharing a colored deck connector symbol (magenta star NG06↔NG16, green spiral NG10↔NG23, teal cross NG04↔NG20, orange sunburst NG15↔NG28) are ADJACENT FOR ALL PURPOSES (movement, melee attacks, card effects, and distance calculations), and are therefore encoded directly inside edges[] and links[]."
+ "deckConnectorRules": "Official Naglfar split-level deck connectors (Unmatched: The Witcher — Realms Fall): The board is split horizontally into the upper ice deck (NG01–NG15) and lower cargo hold (NG16–NG28). Spaces sharing a colored deck connector symbol (magenta star NG06↔NG16, green spiral NG10↔NG23, teal cross NG04↔NG20, orange sunburst NG15↔NG28) are ADJACENT FOR ALL PURPOSES (movement, melee attacks, card effects, and distance calculations), and are therefore encoded directly inside edges[] and links[].",
+ "mechanics": {
+  "trayPreset": "T2",
+  "boardSize": {
+   "widthPx": 1337,
+   "heightPx": 866,
+   "sizeClass": "std"
+  },
+  "isCoop": false,
+  "deckConnectors": [
+   {
+    "id": "star-magenta",
+    "symbol": "✦",
+    "colorName": "magenta",
+    "colorHex": "#E39BE8",
+    "upperSpace": "NG06",
+    "lowerSpace": "NG16",
+    "edge": [
+     "NG06",
+     "NG16"
+    ],
+    "adjacentForAllPurposes": true,
+    "upperAnchorPx": {
+     "x": 69.0,
+     "y": 185.0
+    },
+    "lowerAnchorPx": {
+     "x": 103.0,
+     "y": 581.0
+    }
+   },
+   {
+    "id": "spiral-green",
+    "symbol": "🌀",
+    "colorName": "green",
+    "colorHex": "#C8D07E",
+    "upperSpace": "NG10",
+    "lowerSpace": "NG23",
+    "edge": [
+     "NG10",
+     "NG23"
+    ],
+    "adjacentForAllPurposes": true,
+    "upperAnchorPx": {
+     "x": 625.0,
+     "y": 290.0
+    },
+    "lowerAnchorPx": {
+     "x": 321.0,
+     "y": 755.0
+    }
+   },
+   {
+    "id": "cross-teal",
+    "symbol": "✕",
+    "colorName": "teal",
+    "colorHex": "#89C9C9",
+    "upperSpace": "NG04",
+    "lowerSpace": "NG20",
+    "edge": [
+     "NG04",
+     "NG20"
+    ],
+    "adjacentForAllPurposes": true,
+    "upperAnchorPx": {
+     "x": 849.0,
+     "y": 90.0
+    },
+    "lowerAnchorPx": {
+     "x": 913.0,
+     "y": 510.0
+    }
+   },
+   {
+    "id": "burst-orange",
+    "symbol": "✴",
+    "colorName": "orange",
+    "colorHex": "#F3A355",
+    "upperSpace": "NG15",
+    "lowerSpace": "NG28",
+    "edge": [
+     "NG15",
+     "NG28"
+    ],
+    "adjacentForAllPurposes": true,
+    "upperAnchorPx": {
+     "x": 1091.0,
+     "y": 313.0
+    },
+    "lowerAnchorPx": {
+     "x": 1049.0,
+     "y": 731.0
+    }
+   }
+  ]
+ }
 }

@@ -7,7 +7,7 @@
 
 import { Injectable, Logger } from '@nestjs/common';
 import type { BoardState, Position } from '../models';
-import { getCellZones } from '../models';
+import { hasZoneLineOfSight } from '../../games/board-mechanics';
 import * as topology from './board-topology';
 
 export interface AdjacentCell {
@@ -280,8 +280,6 @@ export class AdjacencyService {
    * (все zones пусты) возвращается false — ranged работает только по adjacency.
    */
   isInSameZone(state: { boardState: BoardState }, a: Position, b: Position): boolean {
-    const zonesA = getCellZones(state.boardState.cells[a.y]?.[a.x]);
-    const zonesB = getCellZones(state.boardState.cells[b.y]?.[b.x]);
-    return zonesA.length > 0 && zonesA.some((z) => zonesB.includes(z));
+    return hasZoneLineOfSight(state.boardState, a, b);
   }
 }

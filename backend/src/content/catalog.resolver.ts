@@ -6,6 +6,7 @@ import { PrismaService } from '../database/prisma.service';
 import { RedisService } from '../redis';
 import { boardCellsHaveTopology } from './mappers/content.mapper';
 import { ContentDbService } from './content-db.service';
+import { getBoardCatalogMeta } from '../games/default-board';
 import {
   UE5_READY_HERO_NAMES,
   classifyHeroTier,
@@ -28,6 +29,24 @@ export class CatalogBoardDto {
 
   @Field(() => Boolean)
   hasTopology!: boolean;
+
+  @Field(() => String, { nullable: true })
+  set?: string | null;
+
+  @Field(() => Int, { nullable: true })
+  maxPlayers?: number | null;
+
+  @Field(() => String, { nullable: true })
+  wave?: string | null;
+
+  @Field(() => String, { nullable: true })
+  trayPreset?: string | null;
+
+  @Field(() => String, { nullable: true })
+  mechanicsSummary?: string | null;
+
+  @Field(() => Boolean, { nullable: true })
+  isCoop?: boolean | null;
 }
 
 @ObjectType('CatalogBoardsPageDto')
@@ -286,7 +305,9 @@ export class CatalogResolver {
           name: true,
           nameEn: true,
           nameRu: true,
+          set: true,
           cells: true,
+          features: true,
         },
       }),
       this.prisma.board.count(),
@@ -294,13 +315,28 @@ export class CatalogResolver {
 
     const result: CatalogBoardsPageDto = {
       total,
-      items: boards.map((b) => ({
-        id: b.id,
-        name: b.name,
-        nameEn: b.nameEn ?? null,
-        nameRu: b.nameRu ?? null,
-        hasTopology: boardCellsHaveTopology(b.cells),
-      })),
+      items: boards.map((b) => {
+        const feat = (b.features && typeof b.features === 'object'
+          ? b.features
+          : {}) as Record<string, unknown>;
+        const meta = getBoardCatalogMeta(b.id);
+        return {
+          id: b.id,
+          name: b.name,
+          nameEn: b.nameEn ?? null,
+          nameRu: b.nameRu ?? null,
+          hasTopology: boardCellsHaveTopology(b.cells),
+          set: b.set ?? meta?.set ?? null,
+          maxPlayers: typeof feat.maxPlayers === 'number' ? feat.maxPlayers : (meta?.maxPlayers ?? null),
+          wave: typeof feat.wave === 'string' ? feat.wave : (meta?.wave ?? null),
+          trayPreset: typeof feat.trayPreset === 'string' ? feat.trayPreset : (meta?.trayPreset ?? null),
+          mechanicsSummary:
+            typeof feat.mechanicsSummary === 'string'
+              ? feat.mechanicsSummary
+              : (meta?.mechanicsSummary ?? null),
+          isCoop: typeof feat.isCoop === 'boolean' ? feat.isCoop : (meta?.isCoop ?? null),
+        };
+      }),
     };
 
     await this.writeCache(cacheKey, result);

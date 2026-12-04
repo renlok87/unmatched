@@ -411,6 +411,18 @@ export class ToggleDoorDto {
   @Min(0)
   @Max(19)
   y: number;
+
+  /** Optional Heorot doorway id (e.g. 'door-west', 'door-north', 'door-south', 'door-east'). */
+  @Field(() => String, { nullable: true })
+  @IsOptional()
+  @IsString()
+  doorwayId?: string;
+
+  /** Optional Heorot closed doorway id to relocate a portable door token from when pool is empty. */
+  @Field(() => String, { nullable: true })
+  @IsOptional()
+  @IsString()
+  relocateFromDoorwayId?: string;
 }
 
 /**

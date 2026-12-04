@@ -37,8 +37,9 @@ import type { Fighter, Position } from '../models';
 import { FighterType, getFighterMovement } from '../models';
 import { hasTopology, isInBounds, posKey } from '../engine/board-topology';
 import { hasGlamour } from '../engine/titania';
-import { movementNeighbours } from '../engine/invisible-man';
+import { movementNeighbours, movementPredecessors } from '../engine/invisible-man';
 import type { TopologyBoard } from '../engine/board-topology';
+import { getFighterOccupiedPositions } from '../../games/board-mechanics';
 import { isCellPassable, isFreeEndpoint, isLivingFighter } from './traversal';
 
 /** Minimal slice of GameState the movement rules read */
@@ -99,7 +100,7 @@ export function computeReach(
       : state.fighters
           .filter((f) => f.id !== moverId && isLivingFighter(f) && f.ownerId !== mover.ownerId &&
             (!opts.passThroughEnemySidekicks || f.type !== FighterType.MINION))
-          .map((f) => posKey(f.position)),
+          .flatMap((f) => getFighterOccupiedPositions(f).map((p) => posKey(p))),
   );
 
   const queue: Position[] = [start];
@@ -172,7 +173,7 @@ export function canonicalPath(
   let current: Position = dest;
   for (let d = steps; d > 1; d--) {
     let best: Position | null = null;
-    for (const candidate of movementNeighbours(board, mover, current)) {
+    for (const candidate of movementPredecessors(board, mover, current)) {
       if (reach.dist.get(posKey(candidate)) !== d - 1) continue;
       if (!best || compareCanonical(board, candidate, best) < 0) best = candidate;
     }

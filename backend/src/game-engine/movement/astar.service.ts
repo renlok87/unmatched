@@ -13,8 +13,13 @@
 
 import { Injectable, Logger } from '@nestjs/common';
 import { Position, positionEqual } from '../models';
-import type { BoardState } from '../models';
+import type { BoardState, Fighter } from '../models';
 import { distanceField, neighbours, ORTHOGONAL_NESW } from '../engine/board-topology';
+import {
+  getSecretPassageTargets,
+  isLargeFighter,
+  isOneWayMoveBlocked,
+} from '../../games/board-mechanics';
 import { isCellPassable, isFreeEndpoint, isInBoardBounds, isTraversable } from './traversal';
 
 /**
@@ -79,8 +84,14 @@ export class AStarService {
 
     // Эвристика: сетка — манхэттен; топологическая доска — статическая
     // graph distance до цели (связь может перекрывать >1 шага решётки, поэтому
-    // манхэттен там недопустим). Недостижимая по графу цель — пути нет.
-    const heuristic = distanceField(this.boardOf(state), end);
+    // манхэттен там недопустим). На досках с потайными ходами (секретные переходы
+    // сокращают путь до 1 шага) для некрупного бойца используем допустимую h = 0.
+    const board = this.boardOf(state);
+    const mover: Fighter | undefined = state?.fighters?.find?.((f: Fighter) => f.id === fighterId);
+    const hasSecretShortcuts = Boolean(
+      board?.mechanics?.secretPassages?.spaces?.length && !isLargeFighter(mover),
+    );
+    const heuristic = hasSecretShortcuts ? () => 0 : distanceField(board, end);
     const startH = heuristic(start);
     if (!Number.isFinite(startH)) {
       return { path: [], cost: 0, exists: false };
@@ -190,19 +201,40 @@ export class AStarService {
    * живые союзники проходимы (GD-015)
    */
   private getNeighbors(state: any, fighterId: string, pos: Position): Position[] {
+    const board = this.boardOf(state);
+    const mover: Fighter | undefined = state?.fighters?.find?.((f: Fighter) => f.id === fighterId);
     const neighbors: Position[] = [];
+    const seen = new Set<string>([this.posKey(pos)]);
 
-    for (const newPos of neighbours(this.boardOf(state), pos, ORTHOGONAL_NESW)) {
-      if (!isInBoardBounds(state?.boardState, newPos)) {
+    for (const newPos of neighbours(board, pos, ORTHOGONAL_NESW)) {
+      if (!isInBoardBounds(board, newPos)) {
         continue;
       }
-      if (!isCellPassable(state?.boardState?.cells?.[newPos.y]?.[newPos.x])) {
+      if (isOneWayMoveBlocked(board, pos, newPos, mover)) {
+        continue;
+      }
+      if (!isCellPassable(board?.cells?.[newPos.y]?.[newPos.x])) {
         continue;
       }
       if (!isTraversable(state, fighterId, newPos)) {
         continue;
       }
-      neighbors.push(newPos);
+      const k = this.posKey(newPos);
+      if (!seen.has(k)) {
+        seen.add(k);
+        neighbors.push(newPos);
+      }
+    }
+
+    for (const spPos of getSecretPassageTargets(board, pos, mover)) {
+      if (!isInBoardBounds(board, spPos)) continue;
+      if (!isCellPassable(board?.cells?.[spPos.y]?.[spPos.x])) continue;
+      if (!isTraversable(state, fighterId, spPos)) continue;
+      const k = this.posKey(spPos);
+      if (!seen.has(k)) {
+        seen.add(k);
+        neighbors.push(spPos);
+      }
     }
 
     return neighbors;

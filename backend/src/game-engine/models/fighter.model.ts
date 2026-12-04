@@ -61,6 +61,10 @@ export interface Fighter {
    *  'daredevil'/'ms-marvel', а heroId — Prisma cuid). Optional — легаси-сейвы
    *  без поля: способности у них не срабатывают (как и раньше). */
   readonly heroSlug?: string;
+  /** Large Fighter (e.g. T. Rex): occupies 2 connected spaces, reach 2, no secret passages, immune to conveyor/one-way. */
+  readonly isLarge?: boolean;
+  /** Second connected space occupied by a Large Fighter (undefined for ordinary 1-space fighters). */
+  readonly secondaryPosition?: Position;
 }
 
 /**

@@ -52,7 +52,13 @@ import * as fs from 'fs';
 import * as path from 'path';
 import type { Prisma } from '@prisma/client';
 import { DbGuardOptions, ISOLATED_DB_HOSTS, ISOLATED_DB_PORTS, isMainDevDatabase } from './db-guards';
-import { DEFAULT_BOARD_ID, DEFAULT_BOARD_NAME, isSohoTestBoardEnabled } from '../src/games/default-board';
+import {
+  BOARD_CATALOG,
+  DEFAULT_BOARD_ID,
+  DEFAULT_BOARD_NAME,
+  getBoardCatalogMeta,
+} from '../src/games/default-board';
+import type { BoardMechanicsConfig } from '../src/games/board-mechanics';
 
 /**
  * Refuses every database except the isolated S09 test DB (throws). With `--allow-main-dev-db`
@@ -79,13 +85,42 @@ export function assertIsolatedDatabase(url: string | undefined, opts: DbGuardOpt
 
 export const TOPOLOGY_FIXTURE_DIR = path.join(__dirname, 'fixtures', 'boards');
 export const TOPOLOGY_SCHEMA = 'unmatched.board-topology/1';
-export const TOPOLOGY_MAPS = ['marmoreal', 'sarpedon', 'baskerville-manor', 'sherwood-forest', 'soho'] as const;
+export const TOPOLOGY_MAPS = [
+  'marmoreal',
+  'sarpedon',
+  'baskerville-manor',
+  'sherwood-forest',
+  'soho',
+  'azuchi-castle',
+  'venice',
+  'globe-theatre',
+  'yukon',
+  'yukon-1900',
+  'heorot',
+  'hanging-gardens',
+  'king-solomons-mine',
+  'raptor-paddock',
+  't-rex-paddock',
+  'hells-kitchen',
+  'helicarrier',
+  'navy-pier',
+  'sanctum-sanctorum',
+  'the-raft',
+  'kaer-morhen',
+  'fayrlund-forest',
+  'streets-of-novigrad',
+  'naglfar',
+  'sunnydale-high',
+  'the-bronze',
+  'santas-workshop',
+  'mcminnville-or',
+  'point-pleasant',
+] as const;
 export const TOPOLOGY_SET = 'battle-of-legends-volume-one';
-const AUTHORED_SETS = new Map<string, string>([
-  ['baskerville-manor', 'cobble-and-fog'],
-  ['sherwood-forest', 'robin-hood-vs-bigfoot'],
-  ['soho', 'cobble-and-fog'],
-]);
+const AUTHORED_SETS = new Map<string, string>(
+  BOARD_CATALOG.filter((b) => b.authored).map((b) => [b.slug, b.set]),
+);
+const COOP_MAPS = new Set<string>(BOARD_CATALOG.filter((b) => b.isCoop).map((b) => b.slug));
 const ID_RE = /^c[a-z0-9]{24}$/;
 const SHA_RE = /^[0-9a-f]{64}$/;
 
@@ -140,6 +175,7 @@ export interface TopologyFixture {
   crossings?: unknown[];
   cells: TopologyCell[];
   summary?: Record<string, unknown>;
+  mechanics?: BoardMechanicsConfig;
 }
 
 /** Deterministic Board id of a topology map (same as tools/art/board_topology.py). */
@@ -238,7 +274,8 @@ export function validateTopologyFixture(fx: TopologyFixture, expectedMap?: strin
       if (!zoneKeys.has(z)) errs.push(`unknown zone ${z} at ${posKey(c)}`);
     if (!c.layout || !Number.isFinite(c.layout.x) || !Number.isFinite(c.layout.y))
       errs.push(`layout at ${posKey(c)}`);
-    if (c.start !== undefined && !(Number.isInteger(c.start) && c.start >= 1 && c.start <= 4)) {
+    const maxStart = COOP_MAPS.has(fx?.map) ? 5 : 4;
+    if (c.start !== undefined && !(Number.isInteger(c.start) && c.start >= 1 && c.start <= maxStart)) {
       errs.push(`start at ${posKey(c)}`);
     }
     if (!Array.isArray(c.links)) errs.push(`space without links at ${posKey(c)}`);
@@ -301,6 +338,50 @@ export function validateTopologyFixture(fx: TopologyFixture, expectedMap?: strin
   const starts = spaceCells.filter((c) => c.start !== undefined).map((c) => c.start);
   if (new Set(starts).size !== starts.length) errs.push('duplicate start numbers');
   if (authoredSet && (!starts.includes(1) || !starts.includes(2))) errs.push('missing duel starts');
+
+  // Optional mechanics block validation: every referenced spaceId must exist in spaces[]
+  const mech = fx.mechanics;
+  if (mech) {
+    if (mech.secretPassages) {
+      for (const sid of mech.secretPassages.spaces || []) {
+        if (!byId.has(sid)) errs.push(`mechanics.secretPassages unknown space ${sid}`);
+      }
+    }
+    if (mech.doors) {
+      for (const dw of mech.doors.doorways || []) {
+        for (const [a, b] of dw.edges || []) {
+          if (!byId.has(a) || !byId.has(b)) errs.push(`mechanics.doors.${dw.id} unknown edge ${a}-${b}`);
+        }
+      }
+    }
+    for (const ar of mech.highGroundArrows || []) {
+      if (!byId.has(ar.from) || !byId.has(ar.to)) errs.push(`mechanics.highGroundArrows unknown ${ar.from}->${ar.to}`);
+    }
+    for (const ow of mech.oneWayEdges || []) {
+      if (!byId.has(ow.from) || !byId.has(ow.to)) errs.push(`mechanics.oneWayEdges unknown ${ow.from}->${ow.to}`);
+    }
+    for (const dc of mech.deckConnectors || []) {
+      if (!byId.has(dc.upperSpace) || !byId.has(dc.lowerSpace)) {
+        errs.push(`mechanics.deckConnectors.${dc.id} unknown ${dc.upperSpace}-${dc.lowerSpace}`);
+      }
+    }
+    for (const step of mech.conveyorTrack || []) {
+      if (!byId.has(step.spaceId)) errs.push(`mechanics.conveyorTrack unknown space ${step.spaceId}`);
+    }
+    for (const tok of mech.itemTokens || []) {
+      if (!byId.has(tok.space)) errs.push(`mechanics.itemTokens unknown space ${tok.space}`);
+    }
+    for (const field of mech.alienFields || []) {
+      for (const sid of field.perimeterSpaces || []) {
+        if (!byId.has(sid)) errs.push(`mechanics.alienFields.${field.id} unknown space ${sid}`);
+      }
+    }
+    for (const br of mech.bridges || []) {
+      if (!byId.has(br.between[0]) || !byId.has(br.between[1])) {
+        errs.push(`mechanics.bridges.${br.id} unknown span ${br.between.join('-')}`);
+      }
+    }
+  }
   return errs;
 }
 
@@ -320,16 +401,13 @@ export function loadTopologyFixture(file: string): { fixture: TopologyFixture; s
 const toJsonObject = (value: object): Prisma.InputJsonObject =>
   JSON.parse(JSON.stringify(value)) as Prisma.InputJsonObject;
 
-/** The Russian names of the original maps (docs/art-pipeline art hub; 2026-10-21 playtest F3f). */
-export const MAP_NAME_RU: Readonly<Record<string, string>> = {
-  marmoreal: 'Мармореаль',
-  sarpedon: 'Сарпедон',
-  'baskerville-manor': 'Баскервиль-холл',
-  'sherwood-forest': 'Шервудский лес',
-  soho: 'Сохо',
-};
+/** The Russian names of all 29 official maps (docs/art-pipeline art hub; 2026-10-21 playtest F3f). */
+export const MAP_NAME_RU: Readonly<Record<string, string>> = Object.fromEntries(
+  BOARD_CATALOG.map((b) => [b.slug, b.nameRu]),
+);
 
 export function topologyBoardRow(fixture: TopologyFixture, sha256: string, fixtureFile: string) {
+  const catalogMeta = getBoardCatalogMeta(fixture.map);
   return {
     id: fixture.boardId,
     name: `${fixture.name} · ${AUTHORED_SETS.has(fixture.map) ? 'authored map' : 'original map'}`,
@@ -347,6 +425,14 @@ export function topologyBoardRow(fixture: TopologyFixture, sha256: string, fixtu
       fixture: `backend/prisma/fixtures/boards/${path.basename(fixtureFile)}`,
       fixtureSha256: sha256,
       generator: fixture.generator,
+      // Rich lobby & mechanics catalog metadata for all 29 boards
+      maxPlayers: catalogMeta?.maxPlayers ?? (fixture.spaces.filter((s) => s.start != null).length >= 4 ? 4 : 2),
+      wave: catalogMeta?.wave ?? 'wave-3',
+      trayPreset: fixture.mechanics?.trayPreset ?? catalogMeta?.trayPreset ?? 'T2',
+      boardSize: fixture.mechanics?.boardSize ?? catalogMeta?.boardSize,
+      mechanicsSummary: catalogMeta?.mechanicsSummary ?? 'standard',
+      isCoop: fixture.mechanics?.isCoop ?? catalogMeta?.isCoop ?? false,
+      ...(fixture.mechanics ? { mechanics: fixture.mechanics } : {}),
       // ENV-U3: only the path and hash of the map image - never the image
       source: {
         image: fixture.source.image,

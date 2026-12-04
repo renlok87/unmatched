@@ -11,6 +11,12 @@ import { GamePhase, type GameState, type Fighter } from '../models';
 import { applyTerminalState } from './terminal-state';
 import { damageFighter } from './fighter-damage';
 import { HeroAbilityRegistry, type ValueModifier } from '../abilities/hero-ability-registry';
+import { isAdjacent as isBoardAdjacent } from './board-topology';
+import {
+  areFightersAdjacent,
+  getHighGroundAttackBonus,
+  getItemTokenCombatBonus,
+} from '../../games/board-mechanics';
 
 export interface CombatResult {
   /** Owner of the fighter that won this combat (not necessarily the duel). */
@@ -99,10 +105,20 @@ export class CombatResolverService {
 
       const attackModifier = this.sumValueModifiers(attackerModifiers);
       const defenseModifier = this.sumValueModifiers(defenderModifiers);
+      const highGroundBonus = areFightersAdjacent(
+        state.boardState,
+        attacker,
+        defender,
+        isBoardAdjacent,
+      )
+        ? getHighGroundAttackBonus(state.boardState, attacker, defender)
+        : 0;
+      const itemAttackBonus = getItemTokenCombatBonus(attacker);
+      const itemDefenseBonus = defenseCardId ? getItemTokenCombatBonus(defender) : 0;
 
       // Значение карты с модификаторами не может уйти в минус
-      const finalAttack = Math.max(0, baseAttackValue + attackModifier);
-      const finalDefense = Math.max(0, baseDefenseValue + defenseModifier);
+      const finalAttack = Math.max(0, baseAttackValue + attackModifier + highGroundBonus + itemAttackBonus);
+      const finalDefense = Math.max(0, baseDefenseValue + defenseModifier + itemDefenseBonus);
 
       // Defense never inflicts counterdamage; only damage dealt by the attack wins combat.
       const attackerDamage = 0;

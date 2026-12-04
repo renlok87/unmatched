@@ -6,9 +6,14 @@ import type {
   Card,
   DeckState,
   HandZone,
+  BoardLayoutFrame,
 } from '../../game-engine/models';
 import { FighterType, createEmptyBoardState } from '../../game-engine/models';
 import { isRngState } from '../../game-engine/engine/rng';
+import type {
+  BoardMechanicsConfig,
+  BoardMechanicsRuntimeState,
+} from '../board-mechanics';
 import type { GamePhase } from '../dto';
 
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
@@ -102,6 +107,8 @@ export interface SerializedFighter {
   mv?: number;
   at?: string;
   sl?: string;
+  lg?: boolean;
+  sp?: { x: number; y: number };
 }
 
 export interface SerializedCombatInfo {
@@ -151,6 +158,9 @@ export interface SerializedBoard {
   cells?: readonly (readonly any[])[];
   w?: number;
   h?: number;
+  lf?: BoardLayoutFrame;
+  mc?: BoardMechanicsConfig;
+  ms?: BoardMechanicsRuntimeState;
 }
 
 const SERIALIZATION_VERSION = 1;
@@ -187,6 +197,8 @@ export function serializeGameState(state: GameState): SerializedGameState {
       mv: f.movement,
       at: f.attackType,
       sl: f.heroSlug,
+      ...(f.isLarge ? { lg: true } : {}),
+      ...(f.secondaryPosition ? { sp: f.secondaryPosition } : {}),
     })),
     d: Object.entries(state.decks).reduce(
       (acc, [userId, deck]) => {
@@ -221,6 +233,9 @@ export function serializeGameState(state: GameState): SerializedGameState {
       cells: state.boardState.cells,
       w: state.boardState.width,
       h: state.boardState.height,
+      ...(state.boardState.layoutFrame ? { lf: state.boardState.layoutFrame } : {}),
+      ...(state.boardState.mechanics ? { mc: state.boardState.mechanics } : {}),
+      ...(state.boardState.mechanicsState ? { ms: state.boardState.mechanicsState } : {}),
     },
     m: {
       la: state.metadata.lastActionAt.toISOString(),
@@ -334,6 +349,8 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
       movement: f.mv,
       attackType: f.at as Fighter['attackType'],
       heroSlug: f.sl,
+      ...(f.lg ? { isLarge: true } : {}),
+      ...(f.sp ? { secondaryPosition: f.sp } : {}),
     })),
     decks: Object.entries(data.d).reduce(
       (acc, [userId, deck]: [string, any]) => {
@@ -367,6 +384,9 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
       cells: hasCells ? data.b.cells : fallbackBoard.cells,
       width: data.b.w ?? 20,
       height: data.b.h ?? 20,
+      ...(data.b.lf ? { layoutFrame: data.b.lf } : {}),
+      ...(data.b.mc ? { mechanics: data.b.mc } : {}),
+      ...(data.b.ms ? { mechanicsState: data.b.ms } : {}),
     },
     metadata: {
       lastActionAt: new Date(data.m.la),

@@ -10,38 +10,56 @@ import {
   fixtureSha256,
   loadTopologyFixture,
   sameJson,
+  TOPOLOGY_MAPS,
   topologyBoardId,
   topologyBoardRow,
   validateTopologyFixture,
   type TopologyFixture,
 } from '../../../prisma/seed-env-map-boards';
 
-import { REAL_BOARD_IDS } from '../default-board';
+import { BOARD_CATALOG, REAL_BOARD_IDS } from '../default-board';
 
 const [marmorealFile] = fixtureFiles();
 const pristine = (): TopologyFixture => JSON.parse(readFileSync(marmorealFile, 'utf8'));
 const cellOf = (fx: TopologyFixture, id: string) => fx.cells.find((c) => c.spaceId === id)!;
 
 describe('seed-env-map-boards: fixtures', () => {
-  it('loads all playable fixtures with their deterministic ids', () => {
+  it('loads all 29 playable fixtures with their deterministic ids', () => {
     const loaded = fixtureFiles().map((f) => loadTopologyFixture(f).fixture);
-    expect(loaded.map((f) => [f.map, f.boardId])).toEqual([
-      ['marmoreal', topologyBoardId('marmoreal')],
-      ['sarpedon', topologyBoardId('sarpedon')],
-      ['baskerville-manor', topologyBoardId('baskerville-manor')],
-      ['sherwood-forest', topologyBoardId('sherwood-forest')],
-      ['soho', topologyBoardId('soho')],
-    ]);
+    expect(loaded).toHaveLength(29);
+    expect(TOPOLOGY_MAPS).toHaveLength(29);
+    expect(BOARD_CATALOG).toHaveLength(29);
+    expect(loaded.map((f) => [f.map, f.boardId])).toEqual(
+      TOPOLOGY_MAPS.map((map) => [map, topologyBoardId(map)]),
+    );
     expect(REAL_BOARD_IDS).toEqual(loaded.map((f) => f.boardId));
     expect(topologyBoardId('marmoreal')).toBe('c121b47f8d6eb28daccb76d05');
   });
 
-  it.each(['baskerville-manor', 'sherwood-forest', 'soho'])('seeds the approved graph and metadata for %s', (map) => {
+  it.each([
+    'baskerville-manor',
+    'sherwood-forest',
+    'soho',
+    'heorot',
+    'hanging-gardens',
+    'santas-workshop',
+    'hells-kitchen',
+    'kaer-morhen',
+    'naglfar',
+    'mcminnville-or',
+    'point-pleasant',
+  ])('seeds the approved graph and metadata for %s', (map) => {
     const file = fixtureFiles().find((candidate) => candidate.endsWith(`${map}.topology.json`))!;
     const { fixture, sha256 } = loadTopologyFixture(file);
     const row = topologyBoardRow(fixture, sha256, file);
     expect(row.cells).toEqual(fixture.cells);
-    expect(row.features).toMatchObject({ topology: true, status: 'authored', fixtureSha256: sha256 });
+    expect(row.features).toMatchObject({
+      topology: true,
+      status: 'authored',
+      fixtureSha256: sha256,
+      trayPreset: map === 'mcminnville-or' || map === 'point-pleasant' ? 'T2-LG' : 'T2',
+      isCoop: map === 'mcminnville-or' || map === 'point-pleasant',
+    });
   });
 
   it('hashes the committed LF bytes even if a checkout rewrote them to CRLF', () => {

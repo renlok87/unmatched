@@ -9,6 +9,12 @@ import { hamletManeuverDraw } from '../../engine/hamlet';
 import { hasGlamour } from '../../engine/titania';
 import { isTrick } from '../../engine/loki';
 import { pruneHeadPendingsWithoutTargets } from '../../effects/pending-targets';
+import { isAdjacent as isBoardAdjacent, neighbours as boardNeighbours } from '../../engine/board-topology';
+import {
+  isFighterOccupyingPosition,
+  isLargeFighter,
+  resolveLargeFighterSecondaryAfterMove,
+} from '../../../games/board-mechanics';
 import type { ManeuverDto, MoveFighterDto } from '../../../games/dto/gameplay.dto';
 import {
   type ActionContext,
@@ -162,8 +168,7 @@ export class ManeuverActionHandler {
             (f) =>
               f.id !== mv.fighterId &&
               isLivingFighter(f) &&
-              f.position.x === dest.x &&
-              f.position.y === dest.y,
+              isFighterOccupyingPosition(f, dest),
           );
           if (occupied) {
             this.deps.metrics.incrementGameAction('maneuver', undefined, 'error');
@@ -179,10 +184,28 @@ export class ManeuverActionHandler {
             path: mv.path.map((p) => ({ x: p.x, y: p.y })),
           });
 
+          const nextSecondary = isLargeFighter(mover)
+            ? resolveLargeFighterSecondaryAfterMove(
+                workState,
+                mv.fighterId,
+                mover.position,
+                dest,
+                mv.path,
+                boardNeighbours,
+                isBoardAdjacent,
+              )
+            : undefined;
+
           workState = {
             ...workState,
             fighters: workState.fighters.map((f) =>
-              f.id === mv.fighterId ? { ...f, position: { x: dest.x, y: dest.y } } : f,
+              f.id === mv.fighterId
+                ? {
+                    ...f,
+                    position: { x: dest.x, y: dest.y },
+                    ...(isLargeFighter(f) && nextSecondary ? { secondaryPosition: nextSecondary } : {}),
+                  }
+                : f,
             ),
           };
         }

@@ -22,6 +22,7 @@ import { endExpansionTurn, startExpansionTurn } from '../../engine/expansion-abi
 import { finishCauldronSpell } from '../../engine/sisters';
 import { flushShakespeareLine, shakespeareCompletionEffects } from '../../engine/shakespeare';
 import { pruneHeadPendingsWithoutTargets } from '../../effects/pending-targets';
+import { applyConveyorBeltShift } from '../../../games/board-mechanics';
 import type { EndTurnDto, PassDto } from '../../../games/dto/gameplay.dto';
 import {
   type ActionContext,
@@ -188,6 +189,9 @@ export class TurnLifecycleHandler implements TurnLifecyclePort {
     if (!endEffectsApplied) {
       state = endExpansionTurn(await this.triggerHeroTurnEnd(state, endingPlayerId));
       state = this.endOngoingSchemes(state, endingPlayerId);
+      if (state.boardState.mechanics?.conveyorTrack?.length) {
+        state = applyConveyorBeltShift(state).state;
+      }
     }
     state = applyTerminalState(state);
     if (state.phase === GamePhase.GAME_OVER) {

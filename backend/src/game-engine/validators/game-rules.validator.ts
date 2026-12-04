@@ -16,6 +16,10 @@ import { getManeuverMovement } from '../abilities/ability-rules';
 import { canDefendWithBasket } from '../engine/little-red-basket';
 import { applyTerminalState } from '../engine/terminal-state';
 import { isTrick } from '../engine/loki';
+import {
+  getItemTokenMoveBonus,
+  isFighterOccupyingPosition,
+} from '../../games/board-mechanics';
 
 export interface ValidationResult {
   readonly valid: boolean;
@@ -76,13 +80,12 @@ export class GameRulesValidator {
       return { valid: false, error: 'Invalid target position', code: 'INVALID_POSITION' };
     }
 
-    // Проверяем, что целевая клетка не занята живым бойцом
+    // Проверяем, что целевая клетка не занята живым бойцом (вкл. обе клетки Large-бойца)
     const occupied = state.fighters.some(
       (f) =>
         f.id !== action.fighterId &&
         isLivingFighter(f) &&
-        f.position.x === action.to.x &&
-        f.position.y === action.to.y,
+        isFighterOccupyingPosition(f, action.to),
     );
     if (occupied) {
       return { valid: false, error: 'Target position is occupied', code: 'POSITION_OCCUPIED' };
@@ -359,7 +362,11 @@ export class GameRulesValidator {
       }
     }
 
-    const allowance = getManeuverMovement(state, fighter) + boostValue;
+    const bridgeMoveBonus = fighter.effects.reduce(
+      (sum, e) => (e.type === 'bridgeMoveBonus' ? sum + (e.value ?? 0) : sum),
+      0,
+    );
+    const allowance = getManeuverMovement(state, fighter) + boostValue + getItemTokenMoveBonus(fighter) + bridgeMoveBonus;
     if (path.length > allowance) {
       return {
         valid: false,

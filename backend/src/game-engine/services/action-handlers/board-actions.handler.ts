@@ -8,6 +8,11 @@ import {
 } from '../../models';
 import { applyTerminalState } from '../../engine/terminal-state';
 import { abilityConfigFor } from '../../abilities/ability-rules';
+import {
+  closeHeorotDoor,
+  isDoorwayClosed,
+  openHeorotDoor,
+} from '../../../games/board-mechanics';
 import type { ToggleDoorDto } from '../../../games/dto/gameplay.dto';
 import type {
   ActionContext,
@@ -78,6 +83,51 @@ export class BoardActionsHandler {
     }
     try {
       const { userId, currentState } = context;
+
+      // Heorot portable door tokens (4 doorways, 3 portable door tokens):
+      // closing costs 0 movement (optional relocate if pool empty), opening costs 1 movement.
+      if (dto.doorwayId && currentState.boardState.mechanics?.doors) {
+        const canAct = this.deps.rulesValidator.canPlayerAct(currentState, userId);
+        if (!canAct.valid) {
+          return { success: false, error: canAct.error, ...(canAct.code ? { code: canAct.code } : {}) };
+        }
+        const actor = currentState.fighters.find(
+          (f) => f.ownerId === userId && f.health > 0 && !f.isDefeated && f.position.x === dto.x && f.position.y === dto.y,
+        );
+        const closed = isDoorwayClosed(currentState.boardState, dto.doorwayId);
+        const outcome = closed
+          ? openHeorotDoor(currentState, dto.doorwayId, { fighterId: actor?.id })
+          : closeHeorotDoor(currentState, dto.doorwayId, {
+              fighterId: actor?.id,
+              relocateFromDoorwayId: dto.relocateFromDoorwayId,
+            });
+        if (!outcome.success) {
+          return {
+            success: false,
+            error: outcome.error || 'Toggle Heorot door failed',
+            ...(outcome.code ? { code: outcome.code } : {}),
+          };
+        }
+        const nextState: GameState = {
+          ...outcome.state,
+          sequenceNumber: currentState.sequenceNumber + 1,
+          metadata: {
+            ...outcome.state.metadata,
+            lastActionAt: new Date(),
+            lastActionBy: userId,
+          },
+        };
+        return {
+          success: true,
+          gameState: nextState,
+          metadata: {
+            action: 'toggleDoor',
+            performedAt: new Date(),
+            performedBy: userId,
+            sequenceNumber: nextState.sequenceNumber,
+          },
+        };
+      }
 
       const validation = this.deps.rulesValidator.validateToggleDoor(
         currentState,
