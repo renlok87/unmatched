@@ -4,12 +4,14 @@
   "boardName": "Hell's Kitchen",
   "boardNameRu": "Адская кухня",
   "set": "Hell's Kitchen",
+  "boardId": "cf2494bfb947a045ba63da0fb",
   "deTopology": {
     "field": "HellsKitchen",
     "cells": 30,
     "zones": 7,
     "starts": 4,
-    "itemTokenSpaces": 6
+    "itemTokenSpaces": 6,
+    "edges": 45
   },
   "heroes": [
     "Daredevil",
@@ -30,7 +32,14 @@
   "backdropRu": "Рекомендуемый режим — paste (T_HellsKitchen_ConceptPlateB 8064×4536 + AnimMask RGBA) + 38 внешних 3D PBR-пропсов по периметру без перекрытия клеток и 6 слотов жетонов предметов. На южной ближней полосе (Y > 312.67) — строгий потолок высоты ≤ 25 UU над Z=0 с отвесным фасадом небоскрёба, уходящим вниз до Z=-280 UU.",
   "scopeNoteRu": "Полный визуальный аудит эскиза, каталог из 38 пропсов и 100% бесплатный CC0/CC-BY план ассетов (0 кредитов Tripo, 0 NoAI-паков). Граф ходов (hells-kitchen.topology.json) и сборка в UE 5.9 планируются на следующем этапе.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/_1RZko5rUiGE0KTT_xIN-.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/hells-kitchen/hells-kitchen-movement.png",
+      "title": "Схема графа перемещения Адская кухня (30 клеток, 45 связей, 7 зон, 4 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
@@ -49,5 +58,6 @@
     },
     "audioTonic": "A (A minor noir, 84-92 BPM)",
     "ambientPointSfxMax": 3
-  }
+  },
+  "graphFile": "hells-kitchen.graph.json"
 }

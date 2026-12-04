@@ -4,12 +4,14 @@
   "boardName": "Fayrlund Forest",
   "boardNameRu": "Лес Фэйрлунд",
   "set": "The Witcher - Steel & Silver",
+  "boardId": "c917ff772c37a085a5235d04a",
   "scrapedId": 23,
   "deTopology": {
     "field": "FayrlundForest",
     "cells": 30,
     "zones": 8,
-    "starts": 4
+    "starts": 4,
+    "edges": 48
   },
   "heroes": [
     "Ancient Leshen",
@@ -35,13 +37,20 @@
   "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18: 8K зарегистрированная плита + AnimMask RGBA + 38 внешних 3D-пропсов с планом отката в lit3d для честных теней крон и водного русла). Север (-Y, 202.33 UU): слева — многоярусная стена елей, сосен и берёз над папоротниками; справа (СВ) — мрачная роща Древнего Лешего с мёртвыми скрюченными стволами, тотемом из оленьего черепа и древними менгирами; Запад (-X, 310.33 UU): выход пенящейся реки, костёр на берегу, замшелые валуны, поваленный ствол и хижина дровосека; Восток (+X, 310.33 UU): каменное святилище у луга и верхних порогов + бревенчатая лесопилка с водяным колесом, штабелями брёвен и телегой; Юг (+Y, 112.33 UU, строго ≤ 25 UU): замшелый корневой обрыв лесного оврага с мухоморами, папоротниками и щепой над холодным туманом.",
   "scopeNoteRu": "Производственный чертёж, аудит локации/освещения/VFX/SFX и каталог проверенных бесплатных 3D-ассетов (audit.md + props.json + sourcing.json). Топология, S08ArtBoardProfiles.json и EnvLayouts в этом проходе не редактируются; файл status.json не создаётся до старта производства.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/4xVgm6gteBxekpcwcc3JY.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/fayrlund-forest/fayrlund-forest-movement.png",
+      "title": "Схема графа перемещения Лес Фэйрлунд (30 клеток, 48 связей, 8 зон, 4 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
   "topologyStatus": {
-    "compiledTopologyExists": false,
-    "graphJsonExists": false,
+    "compiledTopologyExists": true,
+    "graphJsonExists": true,
     "ueProfileExists": false,
     "expectedFixturePath": "backend/prisma/fixtures/boards/fayrlund-forest.topology.json",
     "expectedGraphPath": "docs/art-pipeline/map-kits/fayrlund-forest/fayrlund-forest.graph.json",
@@ -52,14 +61,26 @@
     "profileIdDraft": "fayrlund-forest-dusk",
     "exposureEv100": 2.05,
     "directional": {
-      "rotation": [-55, 30, 0],
+      "rotation": [
+        -55,
+        30,
+        0
+      ],
       "intensityLux": 3.6,
-      "colorLinear": [0.60, 0.75, 0.94],
+      "colorLinear": [
+        0.6,
+        0.75,
+        0.94
+      ],
       "csmDistanceUU": 3600
     },
     "sky": {
       "intensity": 2.75,
-      "colorLinear": [0.54, 0.72, 0.96]
+      "colorLinear": [
+        0.54,
+        0.72,
+        0.96
+      ]
     },
     "pointLightCount": 6,
     "pointLightBudgetMax": 6,
@@ -74,13 +95,25 @@
       "nightEV": -0.34,
       "nightSaturation": 0.82,
       "lift": 1.28,
-      "nightTintLinear": [0.95, 0.99, 1.04],
+      "nightTintLinear": [
+        0.95,
+        0.99,
+        1.04
+      ],
       "maskSaturation": 1.22,
       "liftSaturation": 1.14,
-      "maskInverseTintLinear": [0.99, 1.0, 0.97]
+      "maskInverseTintLinear": [
+        0.99,
+        1.0,
+        0.97
+      ]
     },
     "fog": {
-      "colorLinear": [0.14, 0.24, 0.30],
+      "colorLinear": [
+        0.14,
+        0.24,
+        0.3
+      ],
       "density": 0.28,
       "heightFalloff": 0.23,
       "heightZ": -280,
@@ -119,5 +152,6 @@
       "Evening forest owl hoot or distant rustle of fern undergrowth (pan -0.35, NW glade, every 65-145 s, -32 LUFS)"
     ],
     "musicCompatibility": "Tonic A minor/Dorian haunting Slavic bowed strings (tagelharpa/fiddle), wooden flute & low frame drum; keep >6 kHz gentle for pine wind & river spray and carve 220-700 Hz gently so stream rush stays clean; zero wolf growls, wood-chopping impacts, or roaring monster sounds that conflict with combat SFX."
-  }
+  },
+  "graphFile": "fayrlund-forest.graph.json"
 }

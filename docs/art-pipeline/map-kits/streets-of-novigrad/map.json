@@ -4,12 +4,14 @@
   "boardName": "Streets of Novigrad",
   "boardNameRu": "Улицы Новиграда",
   "set": "The Witcher - Realms Fall",
+  "boardId": "c8c3eb8fb826f1c042ce76a22",
   "scrapedId": 26,
   "deTopology": {
     "field": "StreetsOfNovigrad",
     "cells": 34,
     "zones": 8,
-    "starts": 4
+    "starts": 4,
+    "edges": 58
   },
   "heroes": [
     "Eredin",
@@ -35,13 +37,20 @@
   "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18, как Marmoreal ENV-U16 и Soho Review-28: 8K зарегистрированная плита города + AnimMask RGBA + 42 внешних 3D-пропса с планом отката в lit3d при T5 > 6 px). Север (-Y, 202.33 UU): плотный ряд фахверковых домов Новиграда с терракотовой черепицей, дымоходами, центральным каменным арочным мостом-воротами, вывеской таверны и жаровней Вечного Огня; Запад (-X, 310.33 UU): брусчатая рыночная площадь с полотняными прилавками, доской объявлений, каменным колодцем, телегой и швартовкой лодки в канале; Восток (+X, 310.33 UU): портовая набережная с деревянным портовым краном-колесом, сторожевой башней, виселицей охотников на ведьм и складами; Юг (+Y, 112.33 UU, строго ≤ 25 UU): каменная набережная с парапетным бордюром (спуск до -250 UU в туман), причальными тумбами, канатами, низкими ящиками и решётками стоков.",
   "scopeNoteRu": "Производственный чертёж, аудит локации/освещения/VFX/SFX и каталог проверенных бесплатных 3D-ассетов (audit.md + props.json + sourcing.json). Топология, S08ArtBoardProfiles.json и EnvLayouts в этом проходе не редактируются; файл status.json не создаётся до старта производства.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/OqAKWrYtZfMHeEVSjihgi.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/streets-of-novigrad/streets-of-novigrad-movement.png",
+      "title": "Схема графа перемещения Улицы Новиграда (34 клетки, 58 связей, 8 зон, 4 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
   "topologyStatus": {
-    "compiledTopologyExists": false,
-    "graphJsonExists": false,
+    "compiledTopologyExists": true,
+    "graphJsonExists": true,
     "ueProfileExists": false,
     "expectedFixturePath": "backend/prisma/fixtures/boards/streets-of-novigrad.topology.json",
     "expectedGraphPath": "docs/art-pipeline/map-kits/streets-of-novigrad/streets-of-novigrad.graph.json",
@@ -52,14 +61,26 @@
     "profileIdDraft": "novigrad-dusk",
     "exposureEv100": 2.05,
     "directional": {
-      "rotation": [-55, 30, 0],
+      "rotation": [
+        -55,
+        30,
+        0
+      ],
       "intensityLux": 3.4,
-      "colorLinear": [0.58, 0.71, 0.96],
+      "colorLinear": [
+        0.58,
+        0.71,
+        0.96
+      ],
       "csmDistanceUU": 3600
     },
     "sky": {
       "intensity": 2.65,
-      "colorLinear": [0.55, 0.68, 0.96]
+      "colorLinear": [
+        0.55,
+        0.68,
+        0.96
+      ]
     },
     "pointLightCount": 6,
     "pointLightBudgetMax": 6,
@@ -74,13 +95,25 @@
       "nightEV": -0.26,
       "nightSaturation": 0.86,
       "lift": 1.48,
-      "nightTintLinear": [0.98, 1.0, 1.03],
+      "nightTintLinear": [
+        0.98,
+        1.0,
+        1.03
+      ],
       "maskSaturation": 1.42,
       "liftSaturation": 1.24,
-      "maskInverseTintLinear": [1.01, 1.0, 0.95]
+      "maskInverseTintLinear": [
+        1.01,
+        1.0,
+        0.95
+      ]
     },
     "fog": {
-      "colorLinear": [0.15, 0.21, 0.31],
+      "colorLinear": [
+        0.15,
+        0.21,
+        0.31
+      ],
       "density": 0.25,
       "heightFalloff": 0.24,
       "heightZ": -270,
@@ -119,5 +152,6 @@
       "Wooden canal skiff hull knock & harbor crane rope creak (pan +0.62, East quay, every 28-65 s, -31 LUFS)"
     ],
     "musicCompatibility": "Tonic A minor/Dorian lively-yet-gritty Northern Kingdoms medieval tavern lute, hurdy-gurdy & bowed fiddle compatibility; leave >6 kHz open for fire crackle/breeze and carve 220-600 Hz cleanly for distant bell & canal water; zero shouts, sword draws, or crowd screams confusable with combat cues."
-  }
+  },
+  "graphFile": "streets-of-novigrad.graph.json"
 }

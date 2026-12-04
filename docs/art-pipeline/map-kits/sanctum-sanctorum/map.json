@@ -4,7 +4,7 @@
   "boardName": "Sanctum Sanctorum",
   "boardNameRu": "Санктум Санкторум",
   "set": "Brains and Brawn",
-  "boardId": "scraped-11",
+  "boardId": "c5f355ec51a65c6c012e8daee",
   "deTopology": {
     "field": "SanctumSanctorum",
     "cells": 29,
@@ -18,7 +18,9 @@
       "violet",
       "yellow"
     ],
-    "itemTokenSlots": 6
+    "itemTokenSlots": 6,
+    "edges": 52,
+    "starts": 4
   },
   "heroes": [
     "Doctor Strange",
@@ -42,7 +44,14 @@
   "backdropRu": "Рекомендуемый режим — lit3d (как Баскервиль-холл и Сарпедон P8) ради глубокого объёмного параллакса интерьерного разреза, северной мансарды с круглым окном Печати Вишанти, книжных галерей, изогнутой лестницы и наружной оболочки нью-йоркского браунстоуна; южная кромка строго ≤ 25 UU над Z=0 с обрывом в ночную дымку Бликер-стрит. Резерв отката — paste.",
   "scopeNoteRu": "Полный визуальный аудит, каталог 40 фотореалистичных пропсов и реестр живых проверенных бесплатных CC0/CC-BY ассетов (2026-12-04; повторно использованы 9 CC0-моделей MapKitLibrary Баскервиля + 1 кастомная реликвия Плаща Левитации). Граф ходов (29 клеток, 7 зон, 6 слотов предметов) и профиль UE5 ещё не заведены; status.json не создаётся до 3D-производства.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/PqEPved2tCJ0rzrKZex1m.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/sanctum-sanctorum/sanctum-sanctorum-movement.png",
+      "title": "Схема графа перемещения Санктум Санкторум (29 клеток, 52 связи, 7 зон, 4 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
@@ -61,5 +70,6 @@
     },
     "audioTonic": "A (A Harmonic Minor / A Phrygian mystical chamber, 82-92 BPM)",
     "ambientPointSfxMax": 3
-  }
+  },
+  "graphFile": "sanctum-sanctorum.graph.json"
 }

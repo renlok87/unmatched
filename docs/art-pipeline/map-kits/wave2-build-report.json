@@ -1,0 +1,1332 @@
+{
+ "schema": "unmatched.map-kit.wave2-build-report/1",
+ "generator": "tools/art/map_surface/build_wave2_plates_and_layouts.py",
+ "environment": {
+  "python": "3.13.4",
+  "numpy": "2.4.0",
+  "pillow": "12.1.0"
+ },
+ "gates": {
+  "minAdjacentDe76Required": 24.0,
+  "minReachRingDeltaLRequired": 35.0,
+  "southNearBandMaxHeightUU": 25.0,
+  "maxOuterLayoutLights": 5,
+  "maxCombinedPointLights": 6,
+  "envU3Clean": true
+ },
+ "ok": true,
+ "passedMaps": "6/6",
+ "previewSheet": {
+  "path": "art/mapkit-library/wave2-plates/previews/sheet_wave2_plates.png",
+  "width": 2472,
+  "height": 1228,
+  "bytes": 3844895,
+  "sha256": "46797835ac7768ddf4963e8683c36aea3ebb6636f9051a6f7f4e859ef7c9f778"
+ },
+ "draftProfilesFile": "docs/art-pipeline/map-kits/wave2-profiles-draft.json",
+ "layoutCheckTrayAll": {
+  "ok": true,
+  "checkedFiles": [
+   "azuchicastle.layout.json",
+   "baskervillemanor.layout.json",
+   "globetheatre.layout.json",
+   "heorot.layout.json",
+   "marmoreal.layout.json",
+   "sarpedon.layout.json",
+   "sherwoodforest.layout.json",
+   "soho.layout.json",
+   "venice.layout.json",
+   "yukon.layout.json",
+   "yukon1900.layout.json"
+  ],
+  "errors": {}
+ },
+ "maps": {
+  "azuchi-castle": {
+   "slug": "azuchi-castle",
+   "pascalName": "AzuchiCastle",
+   "layoutKey": "azuchicastle",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/azuchicastle.layout.json",
+   "boardId": "c35694c90dad4a499f4bfa0bd",
+   "srcSize": [
+    1337,
+    742
+   ],
+   "spaces": 31,
+   "edges": 46,
+   "zones": 8,
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave2-plates/azuchi-castle/T_AzuchiCastle_Map_BC_4K.png",
+     "filename": "T_AzuchiCastle_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 12643485,
+     "sha256": "e85a7e62e5ab0eb5d7b1e93b8731951c318a62a85aca04c9fb844b1b7a9f0788"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave2-plates/azuchi-castle/T_AzuchiCastle_Map_GameMask_4K.png",
+     "filename": "T_AzuchiCastle_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 358187,
+     "sha256": "bc40b7e5e2c40a6b7b6c925e8404c8e67e890d43517e90c5c4265f9528d35389"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave2-plates/azuchi-castle/T_AzuchiCastle_Map_GameSDF_4K.png",
+     "filename": "T_AzuchiCastle_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 31790502,
+     "sha256": "a5070596e3ee9a07049299ccf38c058e24180dbc84d446c6ddbb20aba7f1b43e"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave2-plates/azuchi-castle/T_AzuchiCastle_Map_SpaceID_4K.png",
+     "filename": "T_AzuchiCastle_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 96214,
+     "sha256": "3a85c980895349cc876d06bde298a5faddef1f1c110af00707a01b117ddcdb50"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "biege": [
+      84.55,
+      3.97,
+      20.24
+     ],
+     "brown": [
+      30.22,
+      11.31,
+      19.06
+     ],
+     "green": [
+      64.87,
+      -26.39,
+      29.14
+     ],
+     "orange": [
+      49.94,
+      32.82,
+      44.26
+     ],
+     "purple": [
+      19.17,
+      9.41,
+      -16.85
+     ],
+     "red": [
+      30.6,
+      40.45,
+      18.81
+     ],
+     "violet": [
+      72.36,
+      12.07,
+      -11.8
+     ],
+     "yellow": [
+      71.7,
+      8.12,
+      55.35
+     ]
+    },
+    "zonesMedianSrgb": {
+     "biege": "#E9CFAE",
+     "brown": "#60402A",
+     "green": "#7FA968",
+     "orange": "#B85E2B",
+     "purple": "#2F2B47",
+     "red": "#84262D",
+     "violet": "#BEABC7",
+     "yellow": "#D9A847"
+    },
+    "adjacentPairsDe76": {
+     "biege-brown": 54.84,
+     "biege-green": 37.26,
+     "biege-red": 65.15,
+     "biege-violet": 35.22,
+     "brown-purple": 37.62,
+     "brown-yellow": 55.21,
+     "green-red": 75.82,
+     "green-yellow": 43.87,
+     "orange-red": 32.87,
+     "orange-violet": 63.85,
+     "orange-yellow": 34.73,
+     "purple-red": 48.64,
+     "purple-yellow": 89.3,
+     "red-violet": 59.05,
+     "red-yellow": 63.8,
+     "violet-yellow": 67.28
+    },
+    "minAdjacentDe76": {
+     "pair": "orange-red",
+     "value": 32.87,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "brown-red",
+     "value": 29.14
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "biege": {
+       "zoneLStar": 84.55,
+       "deltaL_gold": 0.98,
+       "deltaL_stroke": 79.35,
+       "effectiveDeltaL": 79.35
+      },
+      "brown": {
+       "zoneLStar": 30.22,
+       "deltaL_gold": 53.36,
+       "deltaL_stroke": 25.01,
+       "effectiveDeltaL": 53.36
+      },
+      "green": {
+       "zoneLStar": 64.87,
+       "deltaL_gold": 18.7,
+       "deltaL_stroke": 59.67,
+       "effectiveDeltaL": 59.67
+      },
+      "orange": {
+       "zoneLStar": 49.94,
+       "deltaL_gold": 33.64,
+       "deltaL_stroke": 44.74,
+       "effectiveDeltaL": 44.74
+      },
+      "purple": {
+       "zoneLStar": 19.17,
+       "deltaL_gold": 64.41,
+       "deltaL_stroke": 13.97,
+       "effectiveDeltaL": 64.41
+      },
+      "red": {
+       "zoneLStar": 30.6,
+       "deltaL_gold": 52.98,
+       "deltaL_stroke": 25.39,
+       "effectiveDeltaL": 52.98
+      },
+      "violet": {
+       "zoneLStar": 72.36,
+       "deltaL_gold": 11.22,
+       "deltaL_stroke": 67.16,
+       "effectiveDeltaL": 67.16
+      },
+      "yellow": {
+       "zoneLStar": 71.7,
+       "deltaL_gold": 11.88,
+       "deltaL_stroke": 66.49,
+       "effectiveDeltaL": 66.49
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "orange",
+      "value": 44.74,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 23,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 442738,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.22,
+    "minCameraClearancePx": 45.88,
+    "worstCameraClearance": "ishigaki-moss-se vs AZ31 @ out",
+    "minKeyShadowClearanceUU": 79.81,
+    "camerasChecked": 66
+   },
+   "ok": true
+  },
+  "venice": {
+   "slug": "venice",
+   "pascalName": "Venice",
+   "layoutKey": "venice",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/venice.layout.json",
+   "boardId": "c30f1a914a8bd6df3a8f3d780",
+   "srcSize": [
+    1337,
+    866
+   ],
+   "spaces": 33,
+   "edges": 44,
+   "zones": 8,
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave2-plates/venice/T_Venice_Map_BC_4K.png",
+     "filename": "T_Venice_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 14217602,
+     "sha256": "cd1b5314506837431ba0661198a93a7d1e3280de3be601bd5bbf7fab3cb39750"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave2-plates/venice/T_Venice_Map_GameMask_4K.png",
+     "filename": "T_Venice_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 372128,
+     "sha256": "12fb940556b8a472676b58fe60ec38ac9f12f99a186f17580d1c6a04ddf0c9a5"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave2-plates/venice/T_Venice_Map_GameSDF_4K.png",
+     "filename": "T_Venice_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 36375999,
+     "sha256": "d6b18f9497163cfecb2dba5635eac742edd44299e0d63ad522cfb08ceda142c4"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave2-plates/venice/T_Venice_Map_SpaceID_4K.png",
+     "filename": "T_Venice_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 97174,
+     "sha256": "4d8015e0493f145136e228d06157bd7fa9c900e1fe489592924349be0826af46"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "blue": [
+      67.01,
+      -24.41,
+      -8.79
+     ],
+     "blue-dark": [
+      37.78,
+      -0.56,
+      -32.96
+     ],
+     "gray": [
+      37.62,
+      1.26,
+      -2.17
+     ],
+     "green": [
+      64.47,
+      -26.48,
+      28.02
+     ],
+     "orange": [
+      61.57,
+      33.3,
+      51.36
+     ],
+     "red": [
+      41.77,
+      53.93,
+      20.95
+     ],
+     "violet": [
+      53.24,
+      27.72,
+      -27.53
+     ],
+     "yellow": [
+      76.45,
+      8.14,
+      51.39
+     ]
+    },
+    "zonesMedianSrgb": {
+     "blue": "#5EB0B2",
+     "blue-dark": "#235C8E",
+     "gray": "#59585C",
+     "green": "#7DA869",
+     "orange": "#DE7B38",
+     "red": "#B53043",
+     "violet": "#9870AF",
+     "yellow": "#E6B55C"
+    },
+    "adjacentPairsDe76": {
+     "blue-blue-dark": 44.81,
+     "blue-gray": 39.58,
+     "blue-green": 36.95,
+     "blue-orange": 83.53,
+     "blue-red": 87.51,
+     "blue-violet": 57.08,
+     "blue-yellow": 69.06,
+     "blue-dark-gray": 30.84,
+     "blue-dark-red": 76.75,
+     "blue-dark-yellow": 93.2,
+     "gray-violet": 39.84,
+     "gray-yellow": 66.52,
+     "green-orange": 64.24,
+     "green-red": 83.85,
+     "green-yellow": 43.45,
+     "orange-red": 41.75,
+     "red-violet": 56.29,
+     "red-yellow": 65.01
+    },
+    "minAdjacentDe76": {
+     "pair": "blue-dark-gray",
+     "value": 30.84,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "orange-yellow",
+     "value": 29.23
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "blue": {
+       "zoneLStar": 67.01,
+       "deltaL_gold": 16.57,
+       "deltaL_stroke": 61.81,
+       "effectiveDeltaL": 61.81
+      },
+      "blue-dark": {
+       "zoneLStar": 37.78,
+       "deltaL_gold": 45.8,
+       "deltaL_stroke": 32.57,
+       "effectiveDeltaL": 45.8
+      },
+      "gray": {
+       "zoneLStar": 37.62,
+       "deltaL_gold": 45.96,
+       "deltaL_stroke": 32.41,
+       "effectiveDeltaL": 45.96
+      },
+      "green": {
+       "zoneLStar": 64.47,
+       "deltaL_gold": 19.11,
+       "deltaL_stroke": 59.27,
+       "effectiveDeltaL": 59.27
+      },
+      "orange": {
+       "zoneLStar": 61.57,
+       "deltaL_gold": 22.0,
+       "deltaL_stroke": 56.37,
+       "effectiveDeltaL": 56.37
+      },
+      "red": {
+       "zoneLStar": 41.77,
+       "deltaL_gold": 41.81,
+       "deltaL_stroke": 36.56,
+       "effectiveDeltaL": 41.81
+      },
+      "violet": {
+       "zoneLStar": 53.24,
+       "deltaL_gold": 30.34,
+       "deltaL_stroke": 48.03,
+       "effectiveDeltaL": 48.03
+      },
+      "yellow": {
+       "zoneLStar": 76.45,
+       "deltaL_gold": 7.13,
+       "deltaL_stroke": 71.25,
+       "effectiveDeltaL": 71.25
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "red",
+      "value": 41.81,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 23,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 329364,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.34,
+    "minCameraClearancePx": 50.23,
+    "worstCameraClearance": "campo-lamp-n vs VN04 @ out",
+    "minKeyShadowClearanceUU": 86.61,
+    "camerasChecked": 70
+   },
+   "ok": true
+  },
+  "globe-theatre": {
+   "slug": "globe-theatre",
+   "pascalName": "GlobeTheatre",
+   "layoutKey": "globetheatre",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/globetheatre.layout.json",
+   "boardId": "c4afddd6965bc7dae56265d0b",
+   "srcSize": [
+    1337,
+    866
+   ],
+   "spaces": 32,
+   "edges": 49,
+   "zones": 10,
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave2-plates/globe-theatre/T_GlobeTheatre_Map_BC_4K.png",
+     "filename": "T_GlobeTheatre_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 15227708,
+     "sha256": "97053fc70e3a3f378e09e18624390fe50d4b72dca901a9512a951fd9db005270"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave2-plates/globe-theatre/T_GlobeTheatre_Map_GameMask_4K.png",
+     "filename": "T_GlobeTheatre_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 337720,
+     "sha256": "8509343371aa1c14dbbe6a3a608d324b310bdc96010a92c55457d792a89e4b43"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave2-plates/globe-theatre/T_GlobeTheatre_Map_GameSDF_4K.png",
+     "filename": "T_GlobeTheatre_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 30966683,
+     "sha256": "c886f9ce89e5ddb10ec64a9abc225341ec7254be4afc7e3108cc3a96174301fb"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave2-plates/globe-theatre/T_GlobeTheatre_Map_SpaceID_4K.png",
+     "filename": "T_GlobeTheatre_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 95111,
+     "sha256": "47186bb773753ceafd2230d72c99999525ea97cca34e05a90ce39d9efb872696"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "blue": [
+      46.46,
+      -0.84,
+      -35.64
+     ],
+     "brown": [
+      23.22,
+      10.16,
+      10.36
+     ],
+     "brown-light": [
+      47.97,
+      10.21,
+      23.58
+     ],
+     "green": [
+      49.04,
+      -22.88,
+      24.95
+     ],
+     "green-dark": [
+      30.03,
+      -13.25,
+      -8.87
+     ],
+     "green-light": [
+      75.47,
+      -11.73,
+      46.87
+     ],
+     "orange": [
+      62.57,
+      27.5,
+      51.5
+     ],
+     "purple": [
+      33.37,
+      32.23,
+      -17.09
+     ],
+     "red": [
+      36.89,
+      46.47,
+      22.73
+     ],
+     "violet": [
+      48.23,
+      24.93,
+      -32.71
+     ]
+    },
+    "zonesMedianSrgb": {
+     "blue": "#3672AA",
+     "brown": "#4B3128",
+     "brown-light": "#8E6B4A",
+     "green": "#5B7E49",
+     "green-dark": "#1F4D54",
+     "green-light": "#C1BE61",
+     "orange": "#D9823A",
+     "purple": "#733A6A",
+     "red": "#9E2E35",
+     "violet": "#8066AA"
+    },
+    "adjacentPairsDe76": {
+     "blue-green-dark": 33.77,
+     "blue-violet": 25.99,
+     "brown-orange": 59.51,
+     "brown-light-green": 33.13,
+     "brown-light-green-dark": 43.88,
+     "brown-light-green-light": 42.19,
+     "brown-light-orange": 35.95,
+     "brown-light-purple": 48.49,
+     "green-green-dark": 39.98,
+     "green-green-light": 36.1,
+     "green-orange": 58.53,
+     "green-purple": 71.06,
+     "green-violet": 74.9,
+     "green-dark-green-light": 71.94,
+     "green-dark-orange": 79.78,
+     "green-dark-purple": 46.34,
+     "green-dark-violet": 48.55,
+     "green-light-orange": 41.55,
+     "green-light-violet": 91.75,
+     "orange-red": 42.98,
+     "orange-violet": 85.46,
+     "red-violet": 60.55
+    },
+    "minAdjacentDe76": {
+     "pair": "blue-violet",
+     "value": 25.99,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "purple-violet",
+     "value": 22.76
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "blue": {
+       "zoneLStar": 46.46,
+       "deltaL_gold": 37.12,
+       "deltaL_stroke": 41.25,
+       "effectiveDeltaL": 41.25
+      },
+      "brown": {
+       "zoneLStar": 23.22,
+       "deltaL_gold": 60.35,
+       "deltaL_stroke": 18.02,
+       "effectiveDeltaL": 60.35
+      },
+      "brown-light": {
+       "zoneLStar": 47.97,
+       "deltaL_gold": 35.61,
+       "deltaL_stroke": 42.76,
+       "effectiveDeltaL": 42.76
+      },
+      "green": {
+       "zoneLStar": 49.04,
+       "deltaL_gold": 34.54,
+       "deltaL_stroke": 43.84,
+       "effectiveDeltaL": 43.84
+      },
+      "green-dark": {
+       "zoneLStar": 30.03,
+       "deltaL_gold": 53.55,
+       "deltaL_stroke": 24.82,
+       "effectiveDeltaL": 53.55
+      },
+      "green-light": {
+       "zoneLStar": 75.47,
+       "deltaL_gold": 8.11,
+       "deltaL_stroke": 70.26,
+       "effectiveDeltaL": 70.26
+      },
+      "orange": {
+       "zoneLStar": 62.57,
+       "deltaL_gold": 21.0,
+       "deltaL_stroke": 57.37,
+       "effectiveDeltaL": 57.37
+      },
+      "purple": {
+       "zoneLStar": 33.37,
+       "deltaL_gold": 50.2,
+       "deltaL_stroke": 28.17,
+       "effectiveDeltaL": 50.2
+      },
+      "red": {
+       "zoneLStar": 36.89,
+       "deltaL_gold": 46.68,
+       "deltaL_stroke": 31.69,
+       "effectiveDeltaL": 46.68
+      },
+      "violet": {
+       "zoneLStar": 48.23,
+       "deltaL_gold": 35.35,
+       "deltaL_stroke": 43.02,
+       "effectiveDeltaL": 43.02
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "blue",
+      "value": 41.25,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 23,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 430106,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.34,
+    "minCameraClearancePx": 51.6,
+    "worstCameraClearance": "south-fern-se vs GT32 @ out",
+    "minKeyShadowClearanceUU": 89.96,
+    "camerasChecked": 68
+   },
+   "ok": true
+  },
+  "yukon": {
+   "slug": "yukon",
+   "pascalName": "Yukon",
+   "layoutKey": "yukon",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/yukon.layout.json",
+   "boardId": "c1cd2a658e5097ee3f0775de4",
+   "srcSize": [
+    1337,
+    742
+   ],
+   "spaces": 31,
+   "edges": 39,
+   "zones": 7,
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave2-plates/yukon/T_Yukon_Map_BC_4K.png",
+     "filename": "T_Yukon_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 16192872,
+     "sha256": "7b289ab5cb127fc6b2beaf4cca00846285aa89ad6d52c257abf9bc4f21e85440"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave2-plates/yukon/T_Yukon_Map_GameMask_4K.png",
+     "filename": "T_Yukon_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 340063,
+     "sha256": "4a9cf6f9b27beb1ac99daac9b629fb7dc42030c0b4cf58f0d79a9bcd601208bc"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave2-plates/yukon/T_Yukon_Map_GameSDF_4K.png",
+     "filename": "T_Yukon_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 31770867,
+     "sha256": "103c1c0a140bd4c8c9a5c26893ef213c5a0a5f327557e873a2c6679e5aa8f5a8"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave2-plates/yukon/T_Yukon_Map_SpaceID_4K.png",
+     "filename": "T_Yukon_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 97925,
+     "sha256": "9c56cc58f23e1b73f89fb70b2ba41b2578e348f8bdf2f8eb4b2011266b015179"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "brown": [
+      32.24,
+      15.39,
+      16.91
+     ],
+     "brown-ligt": [
+      60.24,
+      -6.33,
+      30.42
+     ],
+     "gray": [
+      71.18,
+      -2.35,
+      -6.03
+     ],
+     "orange": [
+      60.28,
+      29.32,
+      50.41
+     ],
+     "red": [
+      41.91,
+      46.83,
+      25.94
+     ],
+     "violet": [
+      46.94,
+      26.95,
+      -22.88
+     ],
+     "yellow": [
+      81.6,
+      -1.47,
+      48.65
+     ]
+    },
+    "zonesMedianSrgb": {
+     "brown": "#6A4232",
+     "brown-ligt": "#99935B",
+     "gray": "#A4B0B9",
+     "orange": "#D47B37",
+     "red": "#AE3B3B",
+     "violet": "#8A6096",
+     "yellow": "#E5C96E"
+    },
+    "adjacentPairsDe76": {
+     "brown-brown-ligt": 37.93,
+     "brown-orange": 45.86,
+     "brown-yellow": 61.06,
+     "brown-ligt-orange": 40.87,
+     "brown-ligt-yellow": 28.49,
+     "gray-orange": 65.63,
+     "gray-red": 65.55,
+     "gray-violet": 41.6,
+     "gray-yellow": 55.67,
+     "orange-red": 35.26,
+     "orange-yellow": 37.49,
+     "red-violet": 52.95,
+     "violet-yellow": 84.42
+    },
+    "minAdjacentDe76": {
+     "pair": "brown-ligt-yellow",
+     "value": 28.49,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "brown-ligt-yellow",
+     "value": 28.49
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "brown": {
+       "zoneLStar": 32.24,
+       "deltaL_gold": 51.34,
+       "deltaL_stroke": 27.03,
+       "effectiveDeltaL": 51.34
+      },
+      "brown-ligt": {
+       "zoneLStar": 60.24,
+       "deltaL_gold": 23.33,
+       "deltaL_stroke": 55.04,
+       "effectiveDeltaL": 55.04
+      },
+      "gray": {
+       "zoneLStar": 71.18,
+       "deltaL_gold": 12.4,
+       "deltaL_stroke": 65.97,
+       "effectiveDeltaL": 65.97
+      },
+      "orange": {
+       "zoneLStar": 60.28,
+       "deltaL_gold": 23.29,
+       "deltaL_stroke": 55.08,
+       "effectiveDeltaL": 55.08
+      },
+      "red": {
+       "zoneLStar": 41.91,
+       "deltaL_gold": 41.67,
+       "deltaL_stroke": 36.71,
+       "effectiveDeltaL": 41.67
+      },
+      "violet": {
+       "zoneLStar": 46.94,
+       "deltaL_gold": 36.64,
+       "deltaL_stroke": 41.73,
+       "effectiveDeltaL": 41.73
+      },
+      "yellow": {
+       "zoneLStar": 81.6,
+       "deltaL_gold": 1.98,
+       "deltaL_stroke": 76.39,
+       "effectiveDeltaL": 76.39
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "red",
+      "value": 41.67,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 22,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 502758,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.22,
+    "minCameraClearancePx": 58.41,
+    "worstCameraClearance": "bracken-fern-s vs YK28 @ out",
+    "minKeyShadowClearanceUU": 132.57,
+    "camerasChecked": 66
+   },
+   "ok": true
+  },
+  "yukon-1900": {
+   "slug": "yukon-1900",
+   "pascalName": "Yukon1900",
+   "layoutKey": "yukon1900",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/yukon1900.layout.json",
+   "boardId": "c2ed90f6e580748190b8cc8c9",
+   "srcSize": [
+    1337,
+    742
+   ],
+   "spaces": 31,
+   "edges": 41,
+   "zones": 7,
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave2-plates/yukon-1900/T_Yukon1900_Map_BC_4K.png",
+     "filename": "T_Yukon1900_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 15675312,
+     "sha256": "fb8940999cb0e7d759fef059afb2564ee1137129f8b807bde778130afffc1830"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave2-plates/yukon-1900/T_Yukon1900_Map_GameMask_4K.png",
+     "filename": "T_Yukon1900_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 341607,
+     "sha256": "ec23441b2683978ca71b09fcf4796def3c5ff3923c3cfc12e7784a6586d91be2"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave2-plates/yukon-1900/T_Yukon1900_Map_GameSDF_4K.png",
+     "filename": "T_Yukon1900_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 31949057,
+     "sha256": "3256399ffbadee5557f652ac71dc142ad9111ee4371213a027ad30fcb1d2eddd"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave2-plates/yukon-1900/T_Yukon1900_Map_SpaceID_4K.png",
+     "filename": "T_Yukon1900_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 97888,
+     "sha256": "7efa51bd6db19f6955918b1bf180926d53257c83043fb484f6244a906e3c2df8"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "brown": [
+      32.83,
+      19.99,
+      19.14
+     ],
+     "brown-ligt": [
+      61.79,
+      -6.39,
+      32.48
+     ],
+     "gray": [
+      73.42,
+      -2.13,
+      -6.5
+     ],
+     "orange": [
+      62.34,
+      30.02,
+      51.57
+     ],
+     "red": [
+      44.06,
+      50.88,
+      29.07
+     ],
+     "violet": [
+      47.83,
+      29.99,
+      -24.43
+     ],
+     "yellow": [
+      83.09,
+      -1.33,
+      49.58
+     ]
+    },
+    "zonesMedianSrgb": {
+     "brown": "#724030",
+     "brown-ligt": "#9E975B",
+     "gray": "#AAB6C0",
+     "orange": "#DC803A",
+     "red": "#BA3B3B",
+     "violet": "#90609B",
+     "yellow": "#EACD70"
+    },
+    "adjacentPairsDe76": {
+     "brown-brown-ligt": 41.39,
+     "brown-orange": 44.98,
+     "brown-yellow": 62.51,
+     "brown-ligt-orange": 41.11,
+     "brown-ligt-yellow": 27.78,
+     "gray-orange": 67.29,
+     "gray-red": 70.26,
+     "gray-violet": 44.82,
+     "gray-yellow": 56.91,
+     "orange-red": 35.71,
+     "orange-yellow": 37.64,
+     "red-violet": 57.55,
+     "violet-yellow": 87.76
+    },
+    "minAdjacentDe76": {
+     "pair": "brown-ligt-yellow",
+     "value": 27.78,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "brown-ligt-yellow",
+     "value": 27.78
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "brown": {
+       "zoneLStar": 32.83,
+       "deltaL_gold": 50.75,
+       "deltaL_stroke": 27.62,
+       "effectiveDeltaL": 50.75
+      },
+      "brown-ligt": {
+       "zoneLStar": 61.79,
+       "deltaL_gold": 21.79,
+       "deltaL_stroke": 56.59,
+       "effectiveDeltaL": 56.59
+      },
+      "gray": {
+       "zoneLStar": 73.42,
+       "deltaL_gold": 10.16,
+       "deltaL_stroke": 68.22,
+       "effectiveDeltaL": 68.22
+      },
+      "orange": {
+       "zoneLStar": 62.34,
+       "deltaL_gold": 21.24,
+       "deltaL_stroke": 57.14,
+       "effectiveDeltaL": 57.14
+      },
+      "red": {
+       "zoneLStar": 44.06,
+       "deltaL_gold": 39.51,
+       "deltaL_stroke": 38.86,
+       "effectiveDeltaL": 39.51
+      },
+      "violet": {
+       "zoneLStar": 47.83,
+       "deltaL_gold": 35.75,
+       "deltaL_stroke": 42.63,
+       "effectiveDeltaL": 42.63
+      },
+      "yellow": {
+       "zoneLStar": 83.09,
+       "deltaL_gold": 0.49,
+       "deltaL_stroke": 77.88,
+       "effectiveDeltaL": 77.88
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "red",
+      "value": 39.51,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 21,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 497235,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.22,
+    "minCameraClearancePx": 60.52,
+    "worstCameraClearance": "shingle-moss-sw vs YK27 @ out",
+    "minKeyShadowClearanceUU": 104.81,
+    "camerasChecked": 66
+   },
+   "ok": true
+  },
+  "heorot": {
+   "slug": "heorot",
+   "pascalName": "Heorot",
+   "layoutKey": "heorot",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/heorot.layout.json",
+   "boardId": "cc955ce4da46ae88f3039fbf2",
+   "srcSize": [
+    1337,
+    742
+   ],
+   "spaces": 30,
+   "edges": 51,
+   "zones": 7,
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave2-plates/heorot/T_Heorot_Map_BC_4K.png",
+     "filename": "T_Heorot_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 12786680,
+     "sha256": "0e4ac5a1a683638c71003ab9a834f3e596558b51bd1b72042a7cdeece9d2da82"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave2-plates/heorot/T_Heorot_Map_GameMask_4K.png",
+     "filename": "T_Heorot_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 348082,
+     "sha256": "8a14b14f1d7632ef59c435f6759e33853782e698e8822ae5a4de480404c42c0a"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave2-plates/heorot/T_Heorot_Map_GameSDF_4K.png",
+     "filename": "T_Heorot_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 32135510,
+     "sha256": "d03942d6b6753b8db9f94a09fd772b25e295c69513e8ba891641ca6c6effab54"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave2-plates/heorot/T_Heorot_Map_SpaceID_4K.png",
+     "filename": "T_Heorot_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 96430,
+     "sha256": "b458d1f39ff68dc909ac8f110720fd16320666cb554fab5b4b2cada53ceb9d30"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "blue": [
+      62.55,
+      -23.57,
+      -26.26
+     ],
+     "blue-dark": [
+      27.61,
+      -8.33,
+      -16.43
+     ],
+     "gray": [
+      44.85,
+      -2.51,
+      -9.13
+     ],
+     "gray-light": [
+      78.46,
+      -2.45,
+      -6.55
+     ],
+     "orange": [
+      61.1,
+      33.03,
+      53.85
+     ],
+     "red": [
+      41.33,
+      55.23,
+      36.93
+     ],
+     "yellow": [
+      80.93,
+      3.27,
+      69.3
+     ]
+    },
+    "zonesMedianSrgb": {
+     "blue": "#12A5C5",
+     "blue-dark": "#18465A",
+     "gray": "#5D6C79",
+     "gray-light": "#B7C4CE",
+     "orange": "#DC7A32",
+     "red": "#B82B28",
+     "yellow": "#F1C43D"
+    },
+    "adjacentPairsDe76": {
+     "blue-gray": 32.41,
+     "blue-orange": 98.1,
+     "blue-red": 103.22,
+     "blue-yellow": 100.94,
+     "blue-dark-orange": 88.16,
+     "blue-dark-red": 84.12,
+     "blue-dark-yellow": 101.62,
+     "gray-gray-light": 33.72,
+     "gray-red": 73.95,
+     "gray-yellow": 86.53,
+     "gray-light-orange": 72.16,
+     "gray-light-red": 81.21,
+     "gray-light-yellow": 76.1,
+     "orange-red": 34.21,
+     "orange-yellow": 38.95,
+     "red-yellow": 72.91
+    },
+    "minAdjacentDe76": {
+     "pair": "blue-gray",
+     "value": 32.41,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "blue-dark-gray",
+     "value": 19.61
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "blue": {
+       "zoneLStar": 62.55,
+       "deltaL_gold": 21.03,
+       "deltaL_stroke": 57.34,
+       "effectiveDeltaL": 57.34
+      },
+      "blue-dark": {
+       "zoneLStar": 27.61,
+       "deltaL_gold": 55.97,
+       "deltaL_stroke": 22.4,
+       "effectiveDeltaL": 55.97
+      },
+      "gray": {
+       "zoneLStar": 44.85,
+       "deltaL_gold": 38.73,
+       "deltaL_stroke": 39.64,
+       "effectiveDeltaL": 39.64
+      },
+      "gray-light": {
+       "zoneLStar": 78.46,
+       "deltaL_gold": 5.11,
+       "deltaL_stroke": 73.26,
+       "effectiveDeltaL": 73.26
+      },
+      "orange": {
+       "zoneLStar": 61.1,
+       "deltaL_gold": 22.47,
+       "deltaL_stroke": 55.9,
+       "effectiveDeltaL": 55.9
+      },
+      "red": {
+       "zoneLStar": 41.33,
+       "deltaL_gold": 42.25,
+       "deltaL_stroke": 36.12,
+       "effectiveDeltaL": 42.25
+      },
+      "yellow": {
+       "zoneLStar": 80.93,
+       "deltaL_gold": 2.65,
+       "deltaL_stroke": 75.73,
+       "effectiveDeltaL": 75.73
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "gray",
+      "value": 39.64,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 21,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 399683,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.22,
+    "minCameraClearancePx": 54.84,
+    "worstCameraClearance": "basalt-rim-sw vs HE24 @ out",
+    "minKeyShadowClearanceUU": 112.04,
+    "camerasChecked": 64
+   },
+   "ok": true
+  }
+ }
+}

@@ -4,13 +4,15 @@
   "boardName": "Kaer Morhen",
   "boardNameRu": "Каэр Морхен",
   "set": "The Witcher - Steel & Silver",
+  "boardId": "c58b0368b09b9e53427c6b709",
   "scrapedId": 24,
   "deTopology": {
     "field": "KaerMorhen",
     "cells": 32,
     "zones": 8,
     "oneWayArrows": 13,
-    "starts": 4
+    "starts": 4,
+    "edges": 61
   },
   "heroes": [
     "Ancient Leshen",
@@ -36,13 +38,20 @@
   "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18, как Marmoreal ENV-U16 и Soho Review-28: 8K зарегистрированная плита + AnimMask RGBA + 38 внешних 3D-пропсов с планом отката в lit3d при T5 > 6 px). Север (-Y, 202.33 UU): полуразрушенный главный донжон и арочные ворота Каэр Морхена, СВ руинированная сторожевая башня, обломанные зубцы крепостной стены, знамёна Школы Волка и заснеженные горные ели; Запад (-X, 310.33 UU): тренировочный двор с ведьмачьим «маятником», манекенами, оружейной стойкой, бочками и гранитными скалами; Восток (+X, 310.33 UU): обрушенный бастион, каменная лестница, деревянные подмостки, ящики и хвойный склон; Юг (+Y, 112.33 UU, строго ≤ 25 UU): обрыв Синих гор с низкими сугробами, обломками кладки и брошенным щитом в снегу над туманным ущельем.",
   "scopeNoteRu": "Производственный чертёж, аудит локации/освещения/VFX/SFX и каталог проверенных бесплатных 3D-ассетов (audit.md + props.json + sourcing.json). Топология, S08ArtBoardProfiles.json и EnvLayouts в этом проходе не редактируются; статус-файл status.json не создаётся до старта производства ассетов.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/fyOjO8Q8tHlt4xMz8BJel.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/kaer-morhen/kaer-morhen-movement.png",
+      "title": "Схема графа перемещения Каэр Морхен (32 клетки, 61 связь, 8 зон, 4 старта, 13 односторонних стрелок)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
   "topologyStatus": {
-    "compiledTopologyExists": false,
-    "graphJsonExists": false,
+    "compiledTopologyExists": true,
+    "graphJsonExists": true,
     "ueProfileExists": false,
     "expectedFixturePath": "backend/prisma/fixtures/boards/kaer-morhen.topology.json",
     "expectedGraphPath": "docs/art-pipeline/map-kits/kaer-morhen/kaer-morhen.graph.json",
@@ -53,14 +62,26 @@
     "profileIdDraft": "kaer-morhen-twilight",
     "exposureEv100": 2.05,
     "directional": {
-      "rotation": [-55, 30, 0],
+      "rotation": [
+        -55,
+        30,
+        0
+      ],
       "intensityLux": 3.5,
-      "colorLinear": [0.58, 0.72, 0.98],
+      "colorLinear": [
+        0.58,
+        0.72,
+        0.98
+      ],
       "csmDistanceUU": 3600
     },
     "sky": {
       "intensity": 2.9,
-      "colorLinear": [0.56, 0.70, 1.0]
+      "colorLinear": [
+        0.56,
+        0.7,
+        1.0
+      ]
     },
     "pointLightCount": 6,
     "pointLightBudgetMax": 6,
@@ -73,15 +94,27 @@
     },
     "mapGrade": {
       "nightEV": -0.32,
-      "nightSaturation": 0.80,
+      "nightSaturation": 0.8,
       "lift": 1.46,
-      "nightTintLinear": [0.96, 1.0, 1.05],
-      "maskSaturation": 1.40,
+      "nightTintLinear": [
+        0.96,
+        1.0,
+        1.05
+      ],
+      "maskSaturation": 1.4,
       "liftSaturation": 1.24,
-      "maskInverseTintLinear": [1.02, 0.99, 0.93]
+      "maskInverseTintLinear": [
+        1.02,
+        0.99,
+        0.93
+      ]
     },
     "fog": {
-      "colorLinear": [0.16, 0.24, 0.39],
+      "colorLinear": [
+        0.16,
+        0.24,
+        0.39
+      ],
       "density": 0.27,
       "heightFalloff": 0.22,
       "heightZ": -320,
@@ -120,5 +153,6 @@
       "Distant Blue Mountains wolf howl or alpine raven caw echoing off stone walls (pan +0.30 / -0.35, every 80-165 s, -32 LUFS)"
     ],
     "musicCompatibility": "Tonic A minor/Phrygian Slavic dark-fantasy bowed strings (suka/cello) & lute compatibility; carve >6 kHz lightly for alpine wind hiss and leave 250-650 Hz open for distant wind-in-stone resonance; zero sword clangs, metal impacts, or heavy stone collapses that could be confused with combat cues."
-  }
+  },
+  "graphFile": "kaer-morhen.graph.json"
 }

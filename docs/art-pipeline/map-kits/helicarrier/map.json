@@ -4,7 +4,7 @@
   "boardName": "Helicarrier",
   "boardNameRu": "Геликарриер",
   "set": "For King and Country",
-  "boardId": "scraped-20",
+  "boardId": "c6a9f821ebd88d63ba48511b4",
   "deTopology": {
     "field": "Helicarrier",
     "cells": 29,
@@ -18,7 +18,9 @@
       "violet",
       "yellow"
     ],
-    "itemTokenSlots": 6
+    "itemTokenSlots": 6,
+    "edges": 45,
+    "starts": 4
   },
   "heroes": [
     "Black Panther",
@@ -42,7 +44,14 @@
   "backdropRu": "Режим по умолчанию — paste (как Marmoreal ENV-U16 и Soho Review-28): запечённая плита окружения 8064×4536 с бегущей облачной пеленой, внешними спонсонами и AnimMask RGBA + 38 фотореалистичных 3D-пропсов PBR по периметру (верхний ярус командной башни с РЛС на севере, стелс-истребители и кран на флангах, обтекатели VTOL-турбин и броневая юбка корпуса вниз по южному обрыву, южный ближний пояс строго ≤ 25 UU над Z=0). Резерв — lit3d при сбое параллакса T5.",
   "scopeNoteRu": "Полный визуальный аудит, каталог 38 фотореалистичных пропсов и реестр живых проверенных бесплатных CC0/NASA/CC-BY ассетов (2026-12-04). Граф ходов (29 клеток, 7 зон, 6 слотов жетонов предметов) и UE5-профиль в S08ArtBoardProfiles.json ещё не импортированы; status.json не создаётся до запуска 3D-производства.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/xHRR53e7e2wUB5gJ0db6H.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/helicarrier/helicarrier-movement.png",
+      "title": "Схема графа перемещения Геликарриер (29 клеток, 45 связей, 7 зон, 4 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
@@ -61,5 +70,6 @@
     },
     "audioTonic": "A (A Aeolian / A Dorian, 92-104 BPM)",
     "ambientPointSfxMax": 3
-  }
+  },
+  "graphFile": "helicarrier.graph.json"
 }

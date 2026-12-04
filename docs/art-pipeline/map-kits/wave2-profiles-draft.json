@@ -1,0 +1,1417 @@
+{
+ "schema": "unmatched.s08-art-board-profiles-draft/1",
+ "targetFile": "unreal/Unmatched/Config/ArtBoards/S08ArtBoardProfiles.json",
+ "wave": "wave2",
+ "note": "Ready-to-merge Wave-2 lightProfiles (6) and boards (6) entries. Merge cleanly into S08ArtBoardProfiles.json after importing plates via tools/art/map_surface/import_wave2_plates_ue5.py (and allow /Game/EnvKit/MapKitLibrary/StarterCC0/ in FS08EnvLayoutShippedTest).",
+ "lightProfiles": {
+  "azuchi-twilight": {
+   "source": "Azuchi Castle twilight over Lake Biwa (Tasogare, audit.md §4): cool indigo twilight key [-55,30,0] + Biwa sky + 1 zenith cool pool + 5 outer warm practicals in EnvLayouts/azuchicastle.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.35,
+    "colorLinear": [
+     0.64,
+     0.72,
+     0.94
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.05
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.7,
+    "colorLinear": [
+     0.58,
+     0.68,
+     0.96
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.16,
+     0.21,
+     0.38
+    ],
+    "density": 0.28,
+    "heightFalloff": 0.22,
+    "heightZ": -340,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6200,
+    "maxOpacity": 0.85
+   },
+   "mapGrade": {
+    "nightEV": -0.3,
+    "nightSaturation": 0.8,
+    "lift": 1.4,
+    "nightTintLinear": [
+     0.97,
+     1.0,
+     1.04
+    ],
+    "maskSaturation": 1.38,
+    "liftSaturation": 1.24,
+    "maskInverseTintLinear": [
+     0.99,
+     1.01,
+     0.96
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.0,
+     "colorSrgb": "#FFF0E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.45,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.0,
+     "colorSrgb": "#C8D8FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.85
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "biwa-twilight-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 235,
+     "radiusUU": 1250,
+     "colorLinear": [
+      0.8,
+      0.86,
+      1.0
+     ]
+    }
+   ]
+  },
+  "venice-dusk": {
+   "source": "Venice Adriatic twilight (Crepuscolo Veneziano, audit.md §4): cool blue-hour key [-55,30,0] + lagoon sky + 1 zenith cool pool + 5 outer canal lamps in EnvLayouts/venice.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.45,
+    "colorLinear": [
+     0.66,
+     0.75,
+     0.96
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.08
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.85,
+    "colorLinear": [
+     0.62,
+     0.74,
+     0.98
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.16,
+     0.24,
+     0.36
+    ],
+    "density": 0.22,
+    "heightFalloff": 0.24,
+    "heightZ": -300,
+    "startDistanceUU": 2880,
+    "endDistanceUU": 6400,
+    "maxOpacity": 0.72
+   },
+   "mapGrade": {
+    "nightEV": -0.28,
+    "nightSaturation": 0.82,
+    "lift": 1.62,
+    "nightTintLinear": [
+     0.97,
+     1.0,
+     1.04
+    ],
+    "maskSaturation": 1.42,
+    "liftSaturation": 1.28,
+    "maskInverseTintLinear": [
+     0.97,
+     1.01,
+     1.0
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.5,
+     "colorSrgb": "#FFF0E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.42,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.2,
+     "colorSrgb": "#C8D8FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.85
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "lagoon-twilight-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      750
+     ],
+     "intensity": 245,
+     "radiusUU": 1250,
+     "colorLinear": [
+      0.8,
+      0.88,
+      1.0
+     ]
+    }
+   ]
+  },
+  "globe-evening-performance": {
+   "source": "Globe Theatre Bankside evening performance (audit.md §4): Thames twilight key [-55,30,0] + cool sky + 1 Bankside dusk pool + 5 outer braziers/candle lamps in EnvLayouts/globetheatre.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.45,
+    "colorLinear": [
+     0.65,
+     0.74,
+     0.96
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.08
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.8,
+    "colorLinear": [
+     0.6,
+     0.7,
+     0.96
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.16,
+     0.21,
+     0.3
+    ],
+    "density": 0.24,
+    "heightFalloff": 0.25,
+    "heightZ": -300,
+    "startDistanceUU": 2880,
+    "endDistanceUU": 6400,
+    "maxOpacity": 0.75
+   },
+   "mapGrade": {
+    "nightEV": -0.26,
+    "nightSaturation": 0.86,
+    "lift": 1.6,
+    "nightTintLinear": [
+     0.97,
+     0.99,
+     1.04
+    ],
+    "maskSaturation": 1.52,
+    "liftSaturation": 1.32,
+    "maskInverseTintLinear": [
+     0.98,
+     1.0,
+     1.05
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.5,
+     "colorSrgb": "#FFF0E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.42,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.2,
+     "colorSrgb": "#C8D8FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.85
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "bankside-dusk-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      750
+     ],
+     "intensity": 250,
+     "radiusUU": 1250,
+     "colorLinear": [
+      0.78,
+      0.86,
+      1.0
+     ]
+    }
+   ]
+  },
+  "yukon-autumn": {
+   "source": "Yukon autumn golden-hour canyon (audit.md §4): warm mountain key [-55,30,0] + cool subarctic sky + 1 zenith sky pool + 5 outer campfire/lantern/ridge accents in EnvLayouts/yukon.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 5.0,
+    "colorLinear": [
+     1.0,
+     0.85,
+     0.62
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.09
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.55,
+    "colorLinear": [
+     0.58,
+     0.72,
+     0.94
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.22,
+     0.27,
+     0.36
+    ],
+    "density": 0.22,
+    "heightFalloff": 0.24,
+    "heightZ": -250,
+    "startDistanceUU": 2790,
+    "endDistanceUU": 6400,
+    "maxOpacity": 0.55
+   },
+   "mapGrade": {
+    "nightEV": -0.22,
+    "nightSaturation": 0.86,
+    "lift": 1.42,
+    "nightTintLinear": [
+     0.97,
+     1.0,
+     1.04
+    ],
+    "maskSaturation": 1.38,
+    "liftSaturation": 1.24,
+    "maskInverseTintLinear": [
+     0.95,
+     1.0,
+     1.09
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 8.2,
+     "colorSrgb": "#FFF2E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.36,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 4.1,
+     "colorSrgb": "#B4D2FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.72
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "canyon-sky-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 170,
+     "radiusUU": 1220,
+     "colorLinear": [
+      0.82,
+      0.89,
+      1.0
+     ]
+    }
+   ]
+  },
+  "yukon-1900-klondike": {
+   "source": "Yukon 1900 Klondike crisp alpine sun (audit.md §4): fresh mountain key [-55,30,0] + cool glacial sky + 1 zenith sky pool + 5 outer rail lantern & glacial creek bounce lights in EnvLayouts/yukon1900.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 5.15,
+    "colorLinear": [
+     1.0,
+     0.9,
+     0.72
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.09
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.7,
+    "colorLinear": [
+     0.54,
+     0.74,
+     0.96
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.18,
+     0.28,
+     0.36
+    ],
+    "density": 0.22,
+    "heightFalloff": 0.22,
+    "heightZ": -250,
+    "startDistanceUU": 2790,
+    "endDistanceUU": 6300,
+    "maxOpacity": 0.56
+   },
+   "mapGrade": {
+    "nightEV": -0.2,
+    "nightSaturation": 0.88,
+    "lift": 1.4,
+    "nightTintLinear": [
+     0.96,
+     1.0,
+     1.05
+    ],
+    "maskSaturation": 1.36,
+    "liftSaturation": 1.22,
+    "maskInverseTintLinear": [
+     0.96,
+     1.0,
+     1.07
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 8.2,
+     "colorSrgb": "#FFF4E6",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.36,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 4.1,
+     "colorSrgb": "#A6DCFF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.74
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "klondike-sky-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 178,
+     "radiusUU": 1220,
+     "colorLinear": [
+      0.8,
+      0.9,
+      1.0
+     ]
+    }
+   ]
+  },
+  "heorot-night": {
+   "source": "Heorot polar fjord night vs hearth fire (audit.md §4): arctic moon key [-55,30,0] + icy sky + 1 arctic moon pool + 5 outer hearth/brazier/fjord-ice lights in EnvLayouts/heorot.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.4,
+    "colorLinear": [
+     0.54,
+     0.7,
+     0.98
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.1
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.8,
+    "colorLinear": [
+     0.52,
+     0.68,
+     1.0
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.14,
+     0.23,
+     0.4
+    ],
+    "density": 0.28,
+    "heightFalloff": 0.22,
+    "heightZ": -340,
+    "startDistanceUU": 2880,
+    "endDistanceUU": 6200,
+    "maxOpacity": 0.85
+   },
+   "mapGrade": {
+    "nightEV": -0.28,
+    "nightSaturation": 0.8,
+    "lift": 1.48,
+    "nightTintLinear": [
+     0.95,
+     1.0,
+     1.07
+    ],
+    "maskSaturation": 1.32,
+    "liftSaturation": 1.22,
+    "maskInverseTintLinear": [
+     1.03,
+     0.99,
+     0.93
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.0,
+     "colorSrgb": "#FFF0E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.45,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.0,
+     "colorSrgb": "#A6CEFF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.85
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "arctic-moon-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      750
+     ],
+     "intensity": 245,
+     "radiusUU": 1250,
+     "colorLinear": [
+      0.76,
+      0.87,
+      1.0
+     ]
+    }
+   ]
+  }
+ },
+ "boards": [
+  {
+   "id": "azuchi-castle-authored",
+   "label": "Azuchi Castle (Sun's Origin) - original 4K plate & Starter-CC0 perimeter (31 spaces / 46 links)",
+   "fixture": "backend/prisma/fixtures/boards/azuchi-castle.topology.json",
+   "match": {
+    "boardIds": [
+     "c35694c90dad4a499f4bfa0bd"
+    ]
+   },
+   "surface": "map-image",
+   "light": "azuchi-twilight",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "biege": "#E9CFAE",
+    "brown": "#60402A",
+    "green": "#7FA968",
+    "orange": "#B85E2B",
+    "purple": "#2F2B47",
+    "red": "#84262D",
+    "violet": "#BEABC7",
+    "yellow": "#D9A847"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.8
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "AzuchiCastle",
+    "bc": "/Game/EnvMaps/AzuchiCastle/T_AzuchiCastle_Map_BC_4K",
+    "mask": "/Game/EnvMaps/AzuchiCastle/T_AzuchiCastle_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/AzuchiCastle/T_AzuchiCastle_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/AzuchiCastle/T_AzuchiCastle_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/AzuchiCastle/MI_AzuchiCastle_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave2-build-report.json",
+    "srcSize": [
+     1337,
+     742
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 31,
+    "links": 46,
+    "zones": [
+     "biege",
+     "brown",
+     "green",
+     "orange",
+     "purple",
+     "red",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 11,
+    "zoneCellCounts": {
+     "biege": 5,
+     "brown": 3,
+     "green": 5,
+     "orange": 4,
+     "purple": 7,
+     "red": 9,
+     "violet": 6,
+     "yellow": 6
+    }
+   }
+  },
+  {
+   "id": "venice-authored",
+   "label": "Venice (Battle of Legends, Vol. 3) - original 4K plate & Starter-CC0 perimeter (33 spaces / 44 links)",
+   "fixture": "backend/prisma/fixtures/boards/venice.topology.json",
+   "match": {
+    "boardIds": [
+     "c30f1a914a8bd6df3a8f3d780"
+    ]
+   },
+   "surface": "map-image",
+   "light": "venice-dusk",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#5EB0B2",
+    "blue-dark": "#235C8E",
+    "gray": "#59585C",
+    "green": "#7DA869",
+    "orange": "#DE7B38",
+    "red": "#B53043",
+    "violet": "#9870AF",
+    "yellow": "#E6B55C"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "Venice",
+    "bc": "/Game/EnvMaps/Venice/T_Venice_Map_BC_4K",
+    "mask": "/Game/EnvMaps/Venice/T_Venice_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/Venice/T_Venice_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/Venice/T_Venice_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/Venice/MI_Venice_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave2-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 33,
+    "links": 44,
+    "zones": [
+     "blue",
+     "blue-dark",
+     "gray",
+     "green",
+     "orange",
+     "red",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 20,
+    "zoneCellCounts": {
+     "blue": 11,
+     "blue-dark": 7,
+     "gray": 4,
+     "green": 10,
+     "orange": 3,
+     "red": 7,
+     "violet": 6,
+     "yellow": 8
+    }
+   }
+  },
+  {
+   "id": "globe-theatre-authored",
+   "label": "Globe Theatre (Slings and Arrows) - original 4K plate & Starter-CC0 perimeter (32 spaces / 49 links)",
+   "fixture": "backend/prisma/fixtures/boards/globe-theatre.topology.json",
+   "match": {
+    "boardIds": [
+     "c4afddd6965bc7dae56265d0b"
+    ]
+   },
+   "surface": "map-image",
+   "light": "globe-evening-performance",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#3672AA",
+    "brown": "#4B3128",
+    "brown-light": "#8E6B4A",
+    "green": "#5B7E49",
+    "green-dark": "#1F4D54",
+    "green-light": "#C1BE61",
+    "orange": "#D9823A",
+    "purple": "#733A6A",
+    "red": "#9E2E35",
+    "violet": "#8066AA"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "GlobeTheatre",
+    "bc": "/Game/EnvMaps/GlobeTheatre/T_GlobeTheatre_Map_BC_4K",
+    "mask": "/Game/EnvMaps/GlobeTheatre/T_GlobeTheatre_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/GlobeTheatre/T_GlobeTheatre_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/GlobeTheatre/T_GlobeTheatre_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/GlobeTheatre/MI_GlobeTheatre_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave2-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 32,
+    "links": 49,
+    "zones": [
+     "blue",
+     "brown",
+     "brown-light",
+     "green",
+     "green-dark",
+     "green-light",
+     "orange",
+     "purple",
+     "red",
+     "violet"
+    ],
+    "multizoneCells": 10,
+    "zoneCellCounts": {
+     "blue": 1,
+     "brown": 2,
+     "brown-light": 2,
+     "green": 6,
+     "green-dark": 7,
+     "green-light": 6,
+     "orange": 7,
+     "purple": 5,
+     "red": 1,
+     "violet": 7
+    }
+   }
+  },
+  {
+   "id": "yukon-authored",
+   "label": "Yukon (Robin Hood vs. Bigfoot) - original 4K autumn canyon plate & Starter-CC0 perimeter (31 spaces / 39 links)",
+   "fixture": "backend/prisma/fixtures/boards/yukon.topology.json",
+   "match": {
+    "boardIds": [
+     "c1cd2a658e5097ee3f0775de4"
+    ]
+   },
+   "surface": "map-image",
+   "light": "yukon-autumn",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "brown": "#6A4232",
+    "brown-ligt": "#99935B",
+    "gray": "#A4B0B9",
+    "orange": "#D47B37",
+    "red": "#AE3B3B",
+    "violet": "#8A6096",
+    "yellow": "#E5C96E"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "Yukon",
+    "bc": "/Game/EnvMaps/Yukon/T_Yukon_Map_BC_4K",
+    "mask": "/Game/EnvMaps/Yukon/T_Yukon_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/Yukon/T_Yukon_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/Yukon/T_Yukon_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/Yukon/MI_Yukon_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave2-build-report.json",
+    "srcSize": [
+     1337,
+     742
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 31,
+    "links": 39,
+    "zones": [
+     "brown",
+     "brown-ligt",
+     "gray",
+     "orange",
+     "red",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 10,
+    "zoneCellCounts": {
+     "brown": 3,
+     "brown-ligt": 4,
+     "gray": 10,
+     "orange": 8,
+     "red": 5,
+     "violet": 4,
+     "yellow": 10
+    }
+   }
+  },
+  {
+   "id": "yukon-1900-klondike",
+   "label": "Yukon 1900 (Klondike Gold Rush) - original 4K glacial creek & railroad plate + Starter-CC0 perimeter (31 spaces / 41 links)",
+   "fixture": "backend/prisma/fixtures/boards/yukon-1900.topology.json",
+   "match": {
+    "boardIds": [
+     "c2ed90f6e580748190b8cc8c9"
+    ]
+   },
+   "surface": "map-image",
+   "light": "yukon-1900-klondike",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "brown": "#724030",
+    "brown-ligt": "#9E975B",
+    "gray": "#AAB6C0",
+    "orange": "#DC803A",
+    "red": "#BA3B3B",
+    "violet": "#90609B",
+    "yellow": "#EACD70"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "Yukon1900",
+    "bc": "/Game/EnvMaps/Yukon1900/T_Yukon1900_Map_BC_4K",
+    "mask": "/Game/EnvMaps/Yukon1900/T_Yukon1900_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/Yukon1900/T_Yukon1900_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/Yukon1900/T_Yukon1900_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/Yukon1900/MI_Yukon1900_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave2-build-report.json",
+    "srcSize": [
+     1337,
+     742
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 31,
+    "links": 41,
+    "zones": [
+     "brown",
+     "brown-ligt",
+     "gray",
+     "orange",
+     "red",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 10,
+    "zoneCellCounts": {
+     "brown": 3,
+     "brown-ligt": 4,
+     "gray": 10,
+     "orange": 8,
+     "red": 5,
+     "violet": 4,
+     "yellow": 10
+    }
+   }
+  },
+  {
+   "id": "heorot-authored",
+   "label": "Heorot (Little Red Riding Hood vs. Beowulf) - original 4K mead hall & 4 doorways plate + Starter-CC0 perimeter (30 spaces / 51 links)",
+   "fixture": "backend/prisma/fixtures/boards/heorot.topology.json",
+   "match": {
+    "boardIds": [
+     "cc955ce4da46ae88f3039fbf2"
+    ]
+   },
+   "surface": "map-image",
+   "light": "heorot-night",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#12A5C5",
+    "blue-dark": "#18465A",
+    "gray": "#5D6C79",
+    "gray-light": "#B7C4CE",
+    "orange": "#DC7A32",
+    "red": "#B82B28",
+    "yellow": "#F1C43D"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "Heorot",
+    "bc": "/Game/EnvMaps/Heorot/T_Heorot_Map_BC_4K",
+    "mask": "/Game/EnvMaps/Heorot/T_Heorot_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/Heorot/T_Heorot_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/Heorot/T_Heorot_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/Heorot/MI_Heorot_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave2-build-report.json",
+    "srcSize": [
+     1337,
+     742
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 30,
+    "links": 51,
+    "zones": [
+     "blue",
+     "blue-dark",
+     "gray",
+     "gray-light",
+     "orange",
+     "red",
+     "yellow"
+    ],
+    "multizoneCells": 16,
+    "zoneCellCounts": {
+     "blue": 4,
+     "blue-dark": 10,
+     "gray": 7,
+     "gray-light": 4,
+     "orange": 7,
+     "red": 5,
+     "yellow": 9
+    }
+   }
+  }
+ ]
+}

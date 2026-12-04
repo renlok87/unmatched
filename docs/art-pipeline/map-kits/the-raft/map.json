@@ -4,7 +4,7 @@
   "boardName": "The Raft",
   "boardNameRu": "Рафт",
   "set": "Redemption Row",
-  "boardId": "scraped-12",
+  "boardId": "c4e1586a7f743bbaa9b917586",
   "deTopology": {
     "field": "TheRaft",
     "cells": 31,
@@ -19,7 +19,9 @@
       "violet",
       "yellow"
     ],
-    "itemTokenSlots": 6
+    "itemTokenSlots": 6,
+    "edges": 45,
+    "starts": 4
   },
   "heroes": [
     "Ghost Rider",
@@ -43,7 +45,14 @@
   "backdropRu": "Рекомендуемый режим — lit3d (как Баскервиль-холл и Сарпедон P8) ради глубокого индустриального 3D-разреза яруса тюремных камер на севере, стеклянно-стальной пультовой на востоке, береговой вышки и оранжевого вертолёта на западе и отвесных мокрых стен-волнорезов, уходящих в бушующий Атлантический океан (южная кромка строго ≤ 25 UU над Z=0). Резерв отката — paste.",
   "scopeNoteRu": "Полный визуальный аудит, каталог 38 фотореалистичных пропсов и реестр живых проверенных бесплатных CC0/NASA/CC-BY ассетов (2026-12-04). Особое внимание уделено разведению 8 близких холодных зон (ΔE76 ≥ 25.54). Граф ходов (31 клетка, 8 зон, 6 слотов предметов) и профиль UE5 ещё не заведены; status.json не создаётся до 3D-производства.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/FIajsLAgZZoCrXJENfxj4.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/the-raft/the-raft-movement.png",
+      "title": "Схема графа перемещения Рафт (31 клетка, 45 связей, 8 зон, 4 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
@@ -62,5 +71,6 @@
     },
     "audioTonic": "A (A Phrygian / A Minor industrial maritime drone, 84-96 BPM)",
     "ambientPointSfxMax": 3
-  }
+  },
+  "graphFile": "the-raft.graph.json"
 }

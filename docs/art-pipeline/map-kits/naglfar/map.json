@@ -4,13 +4,15 @@
   "boardName": "Naglfar",
   "boardNameRu": "Нагльфар",
   "set": "The Witcher - Realms Fall",
+  "boardId": "cea338b5e92a4fa19aed7d846",
   "scrapedId": 25,
   "deTopology": {
     "field": "Naglfar",
     "cells": 28,
     "zones": 7,
     "verticalDeckConnections": 4,
-    "starts": 4
+    "starts": 4,
+    "edges": 39
   },
   "heroes": [
     "Eredin",
@@ -36,13 +38,20 @@
   "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18, как Marmoreal ENV-U16 и Soho Review-28: 8K зарегистрированная плита + AnimMask RGBA + 38 внешних 3D-пропсов с планом отката в lit3d при T5 > 6 px). Север (-Y, 202.33 UU): стена арктического ледника и торосов, возвышающиеся обледеневшие мачты Нагльфара с рваными парусами, вантами и знаменем Дикой Охоты; Восток (+X, 310.33 UU): резная костяно-драконья носовая фигура и бушприт, вмёрзшая деревянная шлюпка на треснувших льдинах, массивный якорь и ледяно-голубой навигационный портал; Запад (-X, 310.33 UU): высокий костяной фальшборт кормы, штурвал, готический кормовой фонарь, переборки трюма и трап; Юг (+Y, 112.33 UU, строго ≤ 25 UU): тёмная ледяная вода северного моря с плоскими дрейфующими льдинами (≤ 14 UU), обломками борта, низким бортом пришвартованной ЮВ-шлюпки (≤ 22 UU), цепями и мокрыми базальтовыми рифами — нулевое перекрытие клеток нижнего трюма.",
   "scopeNoteRu": "Производственный чертёж, аудит локации/освещения/VFX/SFX и каталог проверенных бесплатных 3D-ассетов (audit.md + props.json + sourcing.json). Топология, S08ArtBoardProfiles.json и EnvLayouts в этом проходе не редактируются; статус-файл status.json не создаётся до старта производства ассетов.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/kfknNF0EGiY-YgcM-klKR.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/naglfar/naglfar-movement.png",
+      "title": "Схема графа перемещения Нагльфар (28 клеток, 39 связей, 7 зон, 4 старта, 4 переходов между палубами)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
   "topologyStatus": {
-    "compiledTopologyExists": false,
-    "graphJsonExists": false,
+    "compiledTopologyExists": true,
+    "graphJsonExists": true,
     "ueProfileExists": false,
     "expectedFixturePath": "backend/prisma/fixtures/boards/naglfar.topology.json",
     "expectedGraphPath": "docs/art-pipeline/map-kits/naglfar/naglfar.graph.json",
@@ -53,14 +62,26 @@
     "profileIdDraft": "naglfar-frost-storm",
     "exposureEv100": 2.05,
     "directional": {
-      "rotation": [-55, 30, 0],
+      "rotation": [
+        -55,
+        30,
+        0
+      ],
       "intensityLux": 3.4,
-      "colorLinear": [0.54, 0.72, 1.0],
+      "colorLinear": [
+        0.54,
+        0.72,
+        1.0
+      ],
       "csmDistanceUU": 3600
     },
     "sky": {
       "intensity": 2.8,
-      "colorLinear": [0.50, 0.68, 0.98]
+      "colorLinear": [
+        0.5,
+        0.68,
+        0.98
+      ]
     },
     "pointLightCount": 6,
     "pointLightBudgetMax": 6,
@@ -75,19 +96,31 @@
       "nightEV": -0.36,
       "nightSaturation": 0.84,
       "lift": 1.36,
-      "nightTintLinear": [0.95, 0.99, 1.06],
+      "nightTintLinear": [
+        0.95,
+        0.99,
+        1.06
+      ],
       "maskSaturation": 1.44,
       "liftSaturation": 1.26,
-      "maskInverseTintLinear": [0.97, 1.0, 1.04]
+      "maskInverseTintLinear": [
+        0.97,
+        1.0,
+        1.04
+      ]
     },
     "fog": {
-      "colorLinear": [0.09, 0.17, 0.28],
-      "density": 0.30,
+      "colorLinear": [
+        0.09,
+        0.17,
+        0.28
+      ],
+      "density": 0.3,
       "heightFalloff": 0.24,
       "heightZ": -280,
       "startDistanceUU": 2750,
       "endDistanceUU": 5900,
-      "maxOpacity": 0.90
+      "maxOpacity": 0.9
     }
   },
   "vfxMotionSpec": {
@@ -122,5 +155,6 @@
       "Hollow distant Wild Hunt horn resonance carried by arctic wind or tattered sail snap (pan -0.55 / +0.50, every 75-150 s, -32 LUFS)"
     ],
     "musicCompatibility": "Tonic A minor/Locrian Nordic dark-fantasy bowed tagelharpa, brass drones & choir compatibility; high-pass ship hull groans above 90 Hz so low brass/war drums stay clean, tame 3-5 kHz wind shriek, and avoid sharp cracking impacts that could read as melee hits or freezes."
-  }
+  },
+  "graphFile": "naglfar.graph.json"
 }

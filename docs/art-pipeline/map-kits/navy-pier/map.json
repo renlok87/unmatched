@@ -4,7 +4,7 @@
   "boardName": "Navy Pier",
   "boardNameRu": "Военно-морской пирс",
   "set": "Teen Spirit",
-  "boardId": "scraped-19",
+  "boardId": "cccb4750967948a67d0844af4",
   "deTopology": {
     "field": "NavyPier",
     "cells": 30,
@@ -17,7 +17,9 @@
       "purple",
       "yellow"
     ],
-    "itemTokenSlots": 6
+    "itemTokenSlots": 6,
+    "edges": 45,
+    "starts": 4
   },
   "heroes": [
     "Cloak Dagger",
@@ -40,7 +42,14 @@
   "backdropRu": "Режим по умолчанию — paste (как Marmoreal ENV-U16 и Soho Review-28): панорамная запечённая плита окружения 8064×4536 с сумеречной гладью озера Мичиган, огнями горизонта Чикаго и AnimMask RGBA + 36 фотореалистичных 3D-пропсов PBR по периметру (киоски с навесами, опора колеса обозрения и гирлянды на севере, стеклянный павильон и аркады на востоке, деревья парка и скамьи на западе, низкие перила, кнехты и спасательные круги ≤ 25 UU на юге). Резерв — lit3d при превышении параллакса T5.",
   "scopeNoteRu": "Полный визуальный аудит, каталог 36 фотореалистичных пропсов и реестр живых проверенных бесплатных CC0/CC-BY ассетов (2026-12-04). Граф ходов (30 клеток, 6 зон, 6 слотов жетонов предметов) и UE5-профиль в S08ArtBoardProfiles.json ещё не импортированы; status.json не создаётся до запуска 3D-производства.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/ztVO81E93axYHrNsmlAWX.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/navy-pier/navy-pier-movement.png",
+      "title": "Схема графа перемещения Военно-морской пирс (30 клеток, 45 связей, 6 зон, 4 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
@@ -59,5 +68,6 @@
     },
     "audioTonic": "A (A Major / A Mixolydian evening lilt, 96-106 BPM)",
     "ambientPointSfxMax": 3
-  }
+  },
+  "graphFile": "navy-pier.graph.json"
 }
