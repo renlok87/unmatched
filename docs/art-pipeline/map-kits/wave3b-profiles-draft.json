@@ -1,0 +1,2109 @@
+{
+ "schema": "unmatched.s08-art-board-profiles-draft/1",
+ "targetFile": "unreal/Unmatched/Config/ArtBoards/S08ArtBoardProfiles.json",
+ "wave": "wave3b",
+ "note": "Ready-to-merge Wave-3B / Wave-4 lightProfiles (9) and boards (9) entries (Witcher 4 + Buffy/Santa/Co-op 5). All 9 heroLight/lightProfile blocks verified against S08BoardArt.cpp and S08HeroLightTests.cpp. Large Co-op boards (mcminnville-or, point-pleasant) use 1637x1131 srcSize, T2-LG tray (880x570, offsetY -50), CSM 4600, fog 3700; layout_check.py --check-tray-all will need TRAY_T2_LG support when co-op layouts are checked repo-wide.",
+ "lightProfiles": {
+  "kaer-morhen-twilight": {
+   "source": "Kaer Morhen mountain witcher fortress at winter twilight (audit.md §4): cold alpine moon key [-55,30,0] 3.5 lux + sky 2.9 + 1 alpine-moon-pool + 5 outer practicals in EnvLayouts/kaermorhen.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.5,
+    "colorLinear": [
+     0.58,
+     0.72,
+     0.98
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.1
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.9,
+    "colorLinear": [
+     0.56,
+     0.7,
+     1.0
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.16,
+     0.24,
+     0.39
+    ],
+    "density": 0.27,
+    "heightFalloff": 0.22,
+    "heightZ": -320,
+    "startDistanceUU": 2880,
+    "endDistanceUU": 6200,
+    "maxOpacity": 0.88
+   },
+   "mapGrade": {
+    "nightEV": -0.32,
+    "nightSaturation": 0.8,
+    "lift": 1.46,
+    "nightTintLinear": [
+     0.96,
+     1.0,
+     1.05
+    ],
+    "maskSaturation": 1.4,
+    "liftSaturation": 1.24,
+    "maskInverseTintLinear": [
+     1.02,
+     0.99,
+     0.93
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.0,
+     "colorSrgb": "#FFF0E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.44,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.0,
+     "colorSrgb": "#A8CEFF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.82
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "alpine-moon-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      750
+     ],
+     "intensity": 240,
+     "radiusUU": 1250,
+     "colorLinear": [
+      0.78,
+      0.88,
+      1.0
+     ]
+    }
+   ]
+  },
+  "fayrlund-forest-dusk": {
+   "source": "Fayrlund Forest Slavic twilight woodland & sawmill (audit.md §4): cool forest dusk key [-55,30,0] 3.6 lux + sky 2.75 + restrained forest-canopy-pool 215 cd + 5 outer practicals in EnvLayouts/fayrlundforest.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.6,
+    "colorLinear": [
+     0.6,
+     0.75,
+     0.94
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.1
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.75,
+    "colorLinear": [
+     0.54,
+     0.72,
+     0.96
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.14,
+     0.24,
+     0.3
+    ],
+    "density": 0.28,
+    "heightFalloff": 0.23,
+    "heightZ": -280,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6200,
+    "maxOpacity": 0.78
+   },
+   "mapGrade": {
+    "nightEV": -0.34,
+    "nightSaturation": 0.82,
+    "lift": 1.28,
+    "nightTintLinear": [
+     0.95,
+     0.99,
+     1.04
+    ],
+    "maskSaturation": 1.22,
+    "liftSaturation": 1.14,
+    "maskInverseTintLinear": [
+     0.99,
+     1.0,
+     0.97
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.2,
+     "colorSrgb": "#FFF1E2",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.42,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.1,
+     "colorSrgb": "#A8D4FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.8
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "forest-canopy-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      750
+     ],
+     "intensity": 215,
+     "radiusUU": 1220,
+     "colorLinear": [
+      0.78,
+      0.88,
+      0.96
+     ]
+    }
+   ]
+  },
+  "novigrad-dusk": {
+   "source": "Streets of Novigrad damp Northern Kingdoms canal city at dusk (audit.md §4): cool dusk key [-55,30,0] 3.4 lux + sky 2.65 + pontar-moon-pool 210 cd + 5 outer practicals in EnvLayouts/streetsofnovigrad.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.4,
+    "colorLinear": [
+     0.58,
+     0.71,
+     0.96
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.1
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.65,
+    "colorLinear": [
+     0.55,
+     0.68,
+     0.96
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.15,
+     0.21,
+     0.31
+    ],
+    "density": 0.25,
+    "heightFalloff": 0.24,
+    "heightZ": -270,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6400,
+    "maxOpacity": 0.65
+   },
+   "mapGrade": {
+    "nightEV": -0.26,
+    "nightSaturation": 0.86,
+    "lift": 1.48,
+    "nightTintLinear": [
+     0.98,
+     1.0,
+     1.03
+    ],
+    "maskSaturation": 1.42,
+    "liftSaturation": 1.24,
+    "maskInverseTintLinear": [
+     1.01,
+     1.0,
+     0.95
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.5,
+     "colorSrgb": "#FFF0E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.36,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.2,
+     "colorSrgb": "#B2D0FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.68
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "pontar-moon-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 210,
+     "radiusUU": 1220,
+     "colorLinear": [
+      0.76,
+      0.86,
+      1.0
+     ]
+    }
+   ]
+  },
+  "naglfar-frost-storm": {
+   "source": "Naglfar spectral Wild Hunt warship in arctic sea storm (audit.md §4): cold storm-moon key [-55,30,0] 3.4 lux + sky 2.8 + arctic-storm-pool 215 cd + 5 outer practicals in EnvLayouts/naglfar.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.4,
+    "colorLinear": [
+     0.54,
+     0.72,
+     1.0
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.1
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.8,
+    "colorLinear": [
+     0.5,
+     0.68,
+     0.98
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.09,
+     0.17,
+     0.28
+    ],
+    "density": 0.3,
+    "heightFalloff": 0.24,
+    "heightZ": -280,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 5900,
+    "maxOpacity": 0.9
+   },
+   "mapGrade": {
+    "nightEV": -0.36,
+    "nightSaturation": 0.84,
+    "lift": 1.36,
+    "nightTintLinear": [
+     0.95,
+     0.99,
+     1.06
+    ],
+    "maskSaturation": 1.44,
+    "liftSaturation": 1.26,
+    "maskInverseTintLinear": [
+     0.97,
+     1.0,
+     1.04
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.0,
+     "colorSrgb": "#EEF4FF",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.44,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.0,
+     "colorSrgb": "#78BEFF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.85
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "arctic-storm-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      510
+     ],
+     "intensity": 215,
+     "radiusUU": 1680,
+     "colorLinear": [
+      0.48,
+      0.75,
+      1.0
+     ]
+    }
+   ]
+  },
+  "sunnydale-dusk": {
+   "source": "Sunnydale High California late-afternoon golden dusk (audit.md §4): warm golden key [-55,30,0] 4.8 lux + cool sky 2.5 + california-afternoon-pool 175 cd + 5 outer practicals in EnvLayouts/sunnydalehigh.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 4.8,
+    "colorLinear": [
+     1.0,
+     0.88,
+     0.72
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.1
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.5,
+    "colorLinear": [
+     0.64,
+     0.76,
+     0.98
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.16,
+     0.19,
+     0.3
+    ],
+    "density": 0.22,
+    "heightFalloff": 0.25,
+    "heightZ": -240,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6400,
+    "maxOpacity": 0.55
+   },
+   "mapGrade": {
+    "nightEV": -0.22,
+    "nightSaturation": 0.88,
+    "lift": 1.38,
+    "nightTintLinear": [
+     1.01,
+     0.99,
+     0.97
+    ],
+    "maskSaturation": 1.24,
+    "liftSaturation": 1.15,
+    "maskInverseTintLinear": [
+     0.99,
+     1.0,
+     1.02
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 8.6,
+     "colorSrgb": "#FFF2E2",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.36,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 4.3,
+     "colorSrgb": "#BCD2FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.68
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "california-afternoon-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 175,
+     "radiusUU": 1250,
+     "colorLinear": [
+      0.84,
+      0.9,
+      0.98
+     ]
+    }
+   ]
+  },
+  "the-bronze-midnight": {
+   "source": "The Bronze midnight nightclub & Sunnydale cemetery (audit.md §4): cool moon key [-55,30,0] 3.1 lux + night sky 2.2 + sunnydale-midnight-pool 180 cd + 5 outer neon/stage/cemetery lights in EnvLayouts/thebronze.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.1,
+    "colorLinear": [
+     0.54,
+     0.68,
+     0.96
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.1
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.2,
+    "colorLinear": [
+     0.46,
+     0.58,
+     0.92
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.09,
+     0.15,
+     0.22
+    ],
+    "density": 0.28,
+    "heightFalloff": 0.22,
+    "heightZ": -250,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6000,
+    "maxOpacity": 0.72
+   },
+   "mapGrade": {
+    "nightEV": -0.26,
+    "nightSaturation": 0.85,
+    "lift": 1.6,
+    "nightTintLinear": [
+     1.01,
+     0.99,
+     0.99
+    ],
+    "maskSaturation": 1.38,
+    "liftSaturation": 1.24,
+    "maskInverseTintLinear": [
+     1.0,
+     1.01,
+     0.96
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.2,
+     "colorSrgb": "#FFF0E2",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.34,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.1,
+     "colorSrgb": "#B8D0FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.66
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "sunnydale-midnight-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      720
+     ],
+     "intensity": 180,
+     "radiusUU": 1250,
+     "colorLinear": [
+      0.72,
+      0.8,
+      1.0
+     ]
+    }
+   ]
+  },
+  "santas-workshop-nordic-night": {
+   "source": "Santa's Workshop artisanal Nordic timber & hearth vs polar aurora night (audit.md §4): arctic moon key [-55,30,0] 3.3 lux + aurora sky 2.5 + arctic-moon-snow-pool 225 cd + 5 outer hearth/lamp/aurora lights in EnvLayouts/santasworkshop.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.3,
+    "colorLinear": [
+     0.58,
+     0.74,
+     0.98
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.1
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.5,
+    "colorLinear": [
+     0.52,
+     0.72,
+     0.9
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.12,
+     0.22,
+     0.3
+    ],
+    "density": 0.26,
+    "heightFalloff": 0.22,
+    "heightZ": -300,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6200,
+    "maxOpacity": 0.78
+   },
+   "mapGrade": {
+    "nightEV": -0.2,
+    "nightSaturation": 0.86,
+    "lift": 1.56,
+    "nightTintLinear": [
+     0.97,
+     1.0,
+     1.04
+    ],
+    "maskSaturation": 1.38,
+    "liftSaturation": 1.24,
+    "maskInverseTintLinear": [
+     0.97,
+     1.01,
+     1.04
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.6,
+     "colorSrgb": "#FFF2E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.36,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.3,
+     "colorSrgb": "#A8ECDE",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.7
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "arctic-moon-snow-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.05,
+      740
+     ],
+     "intensity": 225,
+     "radiusUU": 1250,
+     "colorLinear": [
+      0.78,
+      0.88,
+      1.0
+     ]
+    }
+   ]
+  },
+  "mcminnville-dusk": {
+   "source": "McMinnville OR 1950s Willamette Valley UFO twilight (audit.md §4, LARGE Co-op 1637x1131 T2-LG): cool steel-blue dusk key [-55,30,0] 3.8 lux (CSM 4600) + fog 3700 + oregon-twilight-pool 250 cd + 5 outer barn/truck/saucer/pylon lights in EnvLayouts/mcminnvilleor.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -420,
+     -190,
+     720
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.8,
+    "colorLinear": [
+     0.66,
+     0.75,
+     0.96
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 4600,
+     "cascades": 2,
+     "contactShadowLength": 0.1
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.8,
+    "colorLinear": [
+     0.6,
+     0.72,
+     0.98
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.14,
+     0.2,
+     0.3
+    ],
+    "density": 0.24,
+    "heightFalloff": 0.22,
+    "heightZ": -320,
+    "startDistanceUU": 3700,
+    "endDistanceUU": 7600,
+    "maxOpacity": 0.72
+   },
+   "mapGrade": {
+    "nightEV": -0.25,
+    "nightSaturation": 0.84,
+    "lift": 1.68,
+    "nightTintLinear": [
+     0.99,
+     1.0,
+     1.02
+    ],
+    "maskSaturation": 1.44,
+    "liftSaturation": 1.3,
+    "maskInverseTintLinear": [
+     0.97,
+     1.01,
+     1.03
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 7.4,
+     "colorSrgb": "#FFF2DE",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.38,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.7,
+     "colorSrgb": "#B6D4FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.72
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "oregon-twilight-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      880
+     ],
+     "intensity": 250,
+     "radiusUU": 1600,
+     "colorLinear": [
+      0.8,
+      0.88,
+      1.0
+     ]
+    }
+   ]
+  },
+  "point-pleasant-night": {
+   "source": "Point Pleasant 1967 Appalachian river-town & Silver Bridge crimson night (audit.md §4, LARGE Co-op 1637x1131 T2-LG): cold Appalachian moon key [-55,30,0] 3.2 lux (CSM 4600) + fog 3700 + appalachian-moon-pool 235 cd + 5 outer diner/bridge/bunker lights in EnvLayouts/pointpleasant.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -420,
+     -190,
+     720
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.2,
+    "colorLinear": [
+     0.54,
+     0.68,
+     0.98
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 4600,
+     "cascades": 2,
+     "contactShadowLength": 0.1
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.5,
+    "colorLinear": [
+     0.5,
+     0.64,
+     0.98
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.1,
+     0.16,
+     0.26
+    ],
+    "density": 0.27,
+    "heightFalloff": 0.22,
+    "heightZ": -320,
+    "startDistanceUU": 3700,
+    "endDistanceUU": 7600,
+    "maxOpacity": 0.8
+   },
+   "mapGrade": {
+    "nightEV": -0.26,
+    "nightSaturation": 0.84,
+    "lift": 1.66,
+    "nightTintLinear": [
+     0.97,
+     1.0,
+     1.04
+    ],
+    "maskSaturation": 1.36,
+    "liftSaturation": 1.24,
+    "maskInverseTintLinear": [
+     0.96,
+     1.02,
+     1.03
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.4,
+     "colorSrgb": "#FFF0DE",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.34,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.2,
+     "colorSrgb": "#A8CCFF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.68
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "appalachian-moon-pool",
+     "role": "cool",
+     "at": [
+      -0.08,
+      -0.05,
+      880
+     ],
+     "intensity": 235,
+     "radiusUU": 1600,
+     "colorLinear": [
+      0.72,
+      0.84,
+      1.0
+     ]
+    }
+   ]
+  }
+ },
+ "boards": [
+  {
+   "id": "kaer-morhen-authored",
+   "label": "Kaer Morhen (The Witcher: Steel & Silver) - original 4K plate & Starter-CC0 perimeter (32 spaces / 61 links / 13 one-way paths)",
+   "fixture": "backend/prisma/fixtures/boards/kaer-morhen.topology.json",
+   "match": {
+    "boardIds": [
+     "c58b0368b09b9e53427c6b709"
+    ]
+   },
+   "surface": "map-image",
+   "light": "kaer-morhen-twilight",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue-dark": "#364B9C",
+    "blue-light": "#CBD9E6",
+    "blue-medium": "#559BB2",
+    "brown-dark": "#A65D2E",
+    "brown-light": "#C6B265",
+    "gray": "#6A6C6C",
+    "green": "#4D773B",
+    "violet": "#945C8E"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "KaerMorhen",
+    "bc": "/Game/EnvMaps/KaerMorhen/T_KaerMorhen_Map_BC_4K",
+    "mask": "/Game/EnvMaps/KaerMorhen/T_KaerMorhen_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/KaerMorhen/T_KaerMorhen_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/KaerMorhen/T_KaerMorhen_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/KaerMorhen/MI_KaerMorhen_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3b-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 32,
+    "links": 61,
+    "zones": [
+     "blue-dark",
+     "blue-light",
+     "blue-medium",
+     "brown-dark",
+     "brown-light",
+     "gray",
+     "green",
+     "violet"
+    ],
+    "multizoneCells": 21,
+    "zoneCellCounts": {
+     "blue-dark": 11,
+     "blue-light": 6,
+     "blue-medium": 12,
+     "brown-dark": 4,
+     "brown-light": 6,
+     "gray": 7,
+     "green": 7,
+     "violet": 7
+    }
+   }
+  },
+  {
+   "id": "fayrlund-forest-authored",
+   "label": "Fayrlund Forest (The Witcher: Steel & Silver) - original 4K plate & Starter-CC0 perimeter (30 spaces / 48 links)",
+   "fixture": "backend/prisma/fixtures/boards/fayrlund-forest.topology.json",
+   "match": {
+    "boardIds": [
+     "c917ff772c37a085a5235d04a"
+    ]
+   },
+   "surface": "map-image",
+   "light": "fayrlund-forest-dusk",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#5CBDD6",
+    "brown-dark": "#8C4332",
+    "brown-light": "#E6DF9A",
+    "brown-medium": "#A9844B",
+    "gray": "#5D7384",
+    "green-dark": "#1F6E42",
+    "green-light": "#78CE74",
+    "orange": "#E89B34"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "FayrlundForest",
+    "bc": "/Game/EnvMaps/FayrlundForest/T_FayrlundForest_Map_BC_4K",
+    "mask": "/Game/EnvMaps/FayrlundForest/T_FayrlundForest_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/FayrlundForest/T_FayrlundForest_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/FayrlundForest/T_FayrlundForest_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/FayrlundForest/MI_FayrlundForest_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3b-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 30,
+    "links": 48,
+    "zones": [
+     "blue",
+     "brown-dark",
+     "brown-light",
+     "brown-medium",
+     "gray",
+     "green-dark",
+     "green-light",
+     "orange"
+    ],
+    "multizoneCells": 13,
+    "zoneCellCounts": {
+     "blue": 6,
+     "brown-dark": 3,
+     "brown-light": 6,
+     "brown-medium": 8,
+     "gray": 9,
+     "green-dark": 4,
+     "green-light": 6,
+     "orange": 1
+    }
+   }
+  },
+  {
+   "id": "streets-of-novigrad-authored",
+   "label": "Streets of Novigrad (The Witcher: Realms Fall) - original 4K plate & Starter-CC0 perimeter (34 spaces / 58 links)",
+   "fixture": "backend/prisma/fixtures/boards/streets-of-novigrad.topology.json",
+   "match": {
+    "boardIds": [
+     "c8c3eb8fb826f1c042ce76a22"
+    ]
+   },
+   "surface": "map-image",
+   "light": "novigrad-dusk",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#297C82",
+    "brown": "#7A4331",
+    "gray": "#B4C8C0",
+    "green-dark": "#24854E",
+    "green-light": "#9BB84A",
+    "orange": "#DA5829",
+    "pink": "#BA758B",
+    "yellow": "#E6B935"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "StreetsOfNovigrad",
+    "bc": "/Game/EnvMaps/StreetsOfNovigrad/T_StreetsOfNovigrad_Map_BC_4K",
+    "mask": "/Game/EnvMaps/StreetsOfNovigrad/T_StreetsOfNovigrad_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/StreetsOfNovigrad/T_StreetsOfNovigrad_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/StreetsOfNovigrad/T_StreetsOfNovigrad_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/StreetsOfNovigrad/MI_StreetsOfNovigrad_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3b-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 34,
+    "links": 58,
+    "zones": [
+     "blue",
+     "brown",
+     "gray",
+     "green-dark",
+     "green-light",
+     "orange",
+     "pink",
+     "yellow"
+    ],
+    "multizoneCells": 12,
+    "zoneCellCounts": {
+     "blue": 6,
+     "brown": 6,
+     "gray": 4,
+     "green-dark": 8,
+     "green-light": 4,
+     "orange": 8,
+     "pink": 6,
+     "yellow": 6
+    }
+   }
+  },
+  {
+   "id": "naglfar-authored",
+   "label": "Naglfar (The Witcher: Realms Fall) - original 4K split-deck plate & Starter-CC0 perimeter (28 spaces / 39 links / 4 deck connectors)",
+   "fixture": "backend/prisma/fixtures/boards/naglfar.topology.json",
+   "match": {
+    "boardIds": [
+     "cea338b5e92a4fa19aed7d846"
+    ]
+   },
+   "surface": "map-image",
+   "light": "naglfar-frost-storm",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#5EA6DB",
+    "brown": "#8F5938",
+    "green": "#5EA28E",
+    "pink": "#CD889B",
+    "violet": "#635FA6",
+    "white": "#CEE5EB",
+    "yellow": "#E1BF6D"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "Naglfar",
+    "bc": "/Game/EnvMaps/Naglfar/T_Naglfar_Map_BC_4K",
+    "mask": "/Game/EnvMaps/Naglfar/T_Naglfar_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/Naglfar/T_Naglfar_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/Naglfar/T_Naglfar_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/Naglfar/MI_Naglfar_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3b-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 28,
+    "links": 39,
+    "zones": [
+     "blue",
+     "brown",
+     "green",
+     "pink",
+     "violet",
+     "white",
+     "yellow"
+    ],
+    "multizoneCells": 7,
+    "zoneCellCounts": {
+     "blue": 3,
+     "brown": 5,
+     "green": 7,
+     "pink": 6,
+     "violet": 7,
+     "white": 2,
+     "yellow": 5
+    }
+   }
+  },
+  {
+   "id": "sunnydale-high-authored",
+   "label": "Sunnydale High (Buffy the Vampire Slayer) - original 4K plate & Starter-CC0 perimeter (31 spaces / 45 links)",
+   "fixture": "backend/prisma/fixtures/boards/sunnydale-high.topology.json",
+   "match": {
+    "boardIds": [
+     "cad1925510ba0beb4756ec753"
+    ]
+   },
+   "surface": "map-image",
+   "light": "sunnydale-dusk",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "gray": "#8FA8A6",
+    "green": "#65974D",
+    "pink": "#C86E88",
+    "red": "#BA332C",
+    "violet": "#735A8C",
+    "yellow": "#E3C462"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "SunnydaleHigh",
+    "bc": "/Game/EnvMaps/SunnydaleHigh/T_SunnydaleHigh_Map_BC_4K",
+    "mask": "/Game/EnvMaps/SunnydaleHigh/T_SunnydaleHigh_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/SunnydaleHigh/T_SunnydaleHigh_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/SunnydaleHigh/T_SunnydaleHigh_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/SunnydaleHigh/MI_SunnydaleHigh_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3b-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 31,
+    "links": 45,
+    "zones": [
+     "gray",
+     "green",
+     "pink",
+     "red",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 11,
+    "zoneCellCounts": {
+     "gray": 9,
+     "green": 6,
+     "pink": 5,
+     "red": 8,
+     "violet": 6,
+     "yellow": 9
+    }
+   }
+  },
+  {
+   "id": "the-bronze-authored",
+   "label": "The Bronze (Buffy the Vampire Slayer) - original 4K plate & Starter-CC0 perimeter (35 spaces / 49 links)",
+   "fixture": "backend/prisma/fixtures/boards/the-bronze.topology.json",
+   "match": {
+    "boardIds": [
+     "c1926fd99bb119fadc0db4fe1"
+    ]
+   },
+   "surface": "map-image",
+   "light": "the-bronze-midnight",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "green": "#529668",
+    "green-dark": "#0A5E63",
+    "pink": "#C13278",
+    "red": "#DA5843",
+    "violet": "#7E639E",
+    "violet-dark": "#4F1536"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "TheBronze",
+    "bc": "/Game/EnvMaps/TheBronze/T_TheBronze_Map_BC_4K",
+    "mask": "/Game/EnvMaps/TheBronze/T_TheBronze_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/TheBronze/T_TheBronze_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/TheBronze/T_TheBronze_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/TheBronze/MI_TheBronze_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3b-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 35,
+    "links": 49,
+    "zones": [
+     "green",
+     "green-dark",
+     "pink",
+     "red",
+     "violet",
+     "violet-dark"
+    ],
+    "multizoneCells": 9,
+    "zoneCellCounts": {
+     "green": 9,
+     "green-dark": 7,
+     "pink": 5,
+     "red": 9,
+     "violet": 9,
+     "violet-dark": 5
+    }
+   }
+  },
+  {
+   "id": "santas-workshop-authored",
+   "label": "Santa's Workshop (Battle of Legends, Vol. 3) - original 4K plate & Starter-CC0 perimeter (34 spaces / 66 links / conveyor + 6 drops)",
+   "fixture": "backend/prisma/fixtures/boards/santas-workshop.topology.json",
+   "match": {
+    "boardIds": [
+     "cd8d9dcf2c7165fa066ea4cc9"
+    ]
+   },
+   "surface": "map-image",
+   "light": "santas-workshop-nordic-night",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "biege": "#E5C9A2",
+    "blue": "#4C9EB0",
+    "green-dark": "#135946",
+    "green-light": "#93A84A",
+    "red": "#B53A36",
+    "yellow": "#EBA938"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "SantasWorkshop",
+    "bc": "/Game/EnvMaps/SantasWorkshop/T_SantasWorkshop_Map_BC_4K",
+    "mask": "/Game/EnvMaps/SantasWorkshop/T_SantasWorkshop_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/SantasWorkshop/T_SantasWorkshop_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/SantasWorkshop/T_SantasWorkshop_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/SantasWorkshop/MI_SantasWorkshop_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3b-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 34,
+    "links": 66,
+    "zones": [
+     "biege",
+     "blue",
+     "green-dark",
+     "green-light",
+     "red",
+     "yellow"
+    ],
+    "multizoneCells": 14,
+    "zoneCellCounts": {
+     "biege": 10,
+     "blue": 10,
+     "green-dark": 8,
+     "green-light": 5,
+     "red": 9,
+     "yellow": 7
+    }
+   }
+  },
+  {
+   "id": "mcminnville-or-authored",
+   "label": "McMinnville, OR (Unmatched Adventures: Tales to Amaze) - LARGE Co-op 1637x1131 original 4K plate & T2-LG perimeter (42 spaces / 67 links / 8 alien fields)",
+   "fixture": "backend/prisma/fixtures/boards/mcminnville-or.topology.json",
+   "match": {
+    "boardIds": [
+     "cb5918857c5d81b6533a7651a"
+    ]
+   },
+   "surface": "map-image",
+   "light": "mcminnville-dusk",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#104473",
+    "brown": "#743927",
+    "gray": "#9AA39C",
+    "gray-dark": "#3F5A5E",
+    "green": "#1E7048",
+    "green-light": "#78A04A",
+    "orange": "#D57438",
+    "pink": "#AC6C74",
+    "violet": "#825B8F",
+    "yellow": "#D8B44B"
+   },
+   "mapFrame": {
+    "kit": "frame-002",
+    "note": "ASSET-MAP-FRAME-002-LG large co-op 1637x1131 frame (|X|<=569.67, |Y|<=401.00, guard |X|<=571.67, |Y|<=403.00)"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "McMinnvilleOR",
+    "bc": "/Game/EnvMaps/McMinnvilleOR/T_McMinnvilleOR_Map_BC_4K",
+    "mask": "/Game/EnvMaps/McMinnvilleOR/T_McMinnvilleOR_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/McMinnvilleOR/T_McMinnvilleOR_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/McMinnvilleOR/T_McMinnvilleOR_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/McMinnvilleOR/MI_McMinnvilleOR_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3b-build-report.json",
+    "srcSize": [
+     1637,
+     1131
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 42,
+    "links": 67,
+    "zones": [
+     "blue",
+     "brown",
+     "gray",
+     "gray-dark",
+     "green",
+     "green-light",
+     "orange",
+     "pink",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 12,
+    "zoneCellCounts": {
+     "blue": 5,
+     "brown": 6,
+     "gray": 7,
+     "gray-dark": 4,
+     "green": 5,
+     "green-light": 6,
+     "orange": 6,
+     "pink": 4,
+     "violet": 6,
+     "yellow": 6
+    }
+   }
+  },
+  {
+   "id": "point-pleasant-authored",
+   "label": "Point Pleasant (Unmatched Adventures: Tales to Amaze) - LARGE Co-op 1637x1131 original 4K plate & T2-LG perimeter (42 spaces / 71 links / 4 Mothman bridges)",
+   "fixture": "backend/prisma/fixtures/boards/point-pleasant.topology.json",
+   "match": {
+    "boardIds": [
+     "c5456e3876d2148c836d1fc1a"
+    ]
+   },
+   "surface": "map-image",
+   "light": "point-pleasant-night",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#273672",
+    "blue-light": "#2E7B94",
+    "brown": "#9E7B5E",
+    "burgundy": "#641230",
+    "gray": "#95A7BD",
+    "green": "#54845C",
+    "pink": "#AE6880"
+   },
+   "mapFrame": {
+    "kit": "frame-002",
+    "note": "ASSET-MAP-FRAME-002-LG large co-op 1637x1131 frame (|X|<=569.67, |Y|<=401.00, guard |X|<=571.67, |Y|<=403.00)"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "PointPleasant",
+    "bc": "/Game/EnvMaps/PointPleasant/T_PointPleasant_Map_BC_4K",
+    "mask": "/Game/EnvMaps/PointPleasant/T_PointPleasant_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/PointPleasant/T_PointPleasant_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/PointPleasant/T_PointPleasant_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/PointPleasant/MI_PointPleasant_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3b-build-report.json",
+    "srcSize": [
+     1637,
+     1131
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 42,
+    "links": 71,
+    "zones": [
+     "blue",
+     "blue-light",
+     "brown",
+     "burgundy",
+     "gray",
+     "green",
+     "pink"
+    ],
+    "multizoneCells": 14,
+    "zoneCellCounts": {
+     "blue": 9,
+     "blue-light": 6,
+     "brown": 9,
+     "burgundy": 8,
+     "gray": 6,
+     "green": 11,
+     "pink": 8
+    }
+   }
+  }
+ ]
+}

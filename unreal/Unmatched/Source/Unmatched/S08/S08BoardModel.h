@@ -48,7 +48,7 @@ struct UNMATCHED_API FS08Cell {
   TArray<FIntPoint> Links;
   bool bHasLayout = false;      // `layout` present: this cell is a map space
   FVector2D Layout = FVector2D::ZeroVector; // circle centre, map-image px (x right, y down)
-  int32 StartSlot = 0;          // start space number 1..4, 0 = none
+  int32 StartSlot = 0;          // start space number 1..5 (5 = co-op villain), 0 = none
   FString SpaceId;              // 'M01'..'M31' / 'S01'..'S38', empty on grids
   bool IsPassable() const {
     if (Type == ES08CellType::Wall || Type == ES08CellType::Obstacle) return false;

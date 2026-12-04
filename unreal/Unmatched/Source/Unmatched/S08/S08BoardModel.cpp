@@ -156,7 +156,7 @@ void DecodeTopologyFields(const TSharedPtr<FJsonObject>& CellObject, FS08Cell& C
   int32 Start = 0;
   bool bStartPresent = false;
   if (FS08Contracts::ReadIntLike(CellObject.ToSharedRef(), TEXT("start"), Start, bStartPresent) &&
-      bStartPresent && Start >= 1 && Start <= 4) {
+      bStartPresent && Start >= 1 && Start <= 5) {
     Cell.StartSlot = Start;
   }
   FString SpaceId;

@@ -146,6 +146,9 @@ LIP_UU = 8.0                 # base footprint stays this far inside the tray edg
 # (art/pipeline-candidates/ASSET-TABLE-BASE-001/20261001-tray-t2, placed at scale 1 at (0, offsetY); the ground
 # track reads the same numbers from C:/tmp/envmaps-research/p2/tray-extents.json). Both layouts carry exactly this.
 TRAY_T2 = {"halfX": 780.0, "halfY": 470.0, "offsetY": -45.0}
+# Large Co-op 1637x1131 boards (mcminnville-or, point-pleasant): T2-LG tray + ASSET-MAP-FRAME-002-LG
+TRAY_T2_LG = {"halfX": 880.0, "halfY": 570.0, "offsetY": -50.0}
+LARGE_COOP_MAPS = frozenset({"mcminnvilleor", "pointpleasant"})
 RIM_UU = 20.0                # rocky lip band of T2 inside the tray edge (rock tops up to Z +2 there): warn for props
 FRAME_GAP_UU = 2.0
 NEAR_MAX_H_UU = 25.0
@@ -1713,6 +1716,11 @@ def selftest() -> int:
                                "props": [{"id": "p1", "loc": [500, 410, -3]}]}, True),
         ("t2-prop-overhang-south", {"map": "soho", "tray": dict(TRAY_T2),
                                     "props": [{"id": "wharf-pilings-w", "loc": [-200, 492, -3]}]}, True),
+        ("t2-lg-coop-tray-ok", {"map": "mcminnvilleor", "tray": dict(TRAY_T2_LG),
+                                "props": [{"id": "barn-n", "loc": [-65, -528, -3]},
+                                          {"id": "south-crate", "loc": [210, 458, -3]}]}, False),
+        ("t2-lg-coop-prop-overhang", {"map": "pointpleasant", "tray": dict(TRAY_T2_LG),
+                                      "props": [{"id": "bad-s", "loc": [0, 560, -3]}]}, True),
     ]
     for name, lay, want_err in t_cases:
         terr = check_tray_bounds(lay)
@@ -1743,20 +1751,23 @@ def selftest() -> int:
 
 
 def check_tray_bounds(layout: dict) -> list[str]:
-    """AUD-P0-28: Verify tray matches shared TRAY_T2 and every prop loc stays within T2 bounds."""
+    """AUD-P0-28: Verify tray matches shared TRAY_T2 (or TRAY_T2_LG for 1637x1131 co-op boards) and prop locs stay inside."""
     errs: list[str] = []
     tray = layout.get("tray")
     if not isinstance(tray, dict):
         return ["missing 'tray' object"]
-    for k, want in TRAY_T2.items():
+    is_lg = str(layout.get("map", "")).lower() in LARGE_COOP_MAPS
+    ref_tray = TRAY_T2_LG if is_lg else TRAY_T2
+    label = "TRAY_T2_LG" if is_lg else "TRAY_T2"
+    for k, want in ref_tray.items():
         val = tray.get(k)
         if not isinstance(val, (int, float)) or isinstance(val, bool) or not math.isfinite(val):
             errs.append(f"tray.{k} missing or not a finite number")
         elif abs(float(val) - want) > 0.5:
-            errs.append(f"tray.{k}={val} != TRAY_T2.{k}={want} (mismatch {abs(float(val) - want):.1f} uu)")
-    min_x, max_x = -TRAY_T2["halfX"], TRAY_T2["halfX"]
-    min_y = TRAY_T2["offsetY"] - TRAY_T2["halfY"]
-    max_y = TRAY_T2["offsetY"] + TRAY_T2["halfY"]
+            errs.append(f"tray.{k}={val} != {label}.{k}={want} (mismatch {abs(float(val) - want):.1f} uu)")
+    min_x, max_x = -ref_tray["halfX"], ref_tray["halfX"]
+    min_y = ref_tray["offsetY"] - ref_tray["halfY"]
+    max_y = ref_tray["offsetY"] + ref_tray["halfY"]
     for i, prop in enumerate(layout.get("props") or []):
         if not isinstance(prop, dict):
             continue
@@ -1768,7 +1779,7 @@ def check_tray_bounds(layout: dict) -> list[str]:
         x, y = float(loc[0]), float(loc[1])
         if x < min_x or x > max_x or y < min_y or y > max_y:
             errs.append(
-                f"prop {pid}: loc ({x:.1f}, {y:.1f}) outside T2 tray X[{min_x:.0f}, {max_x:.0f}] Y[{min_y:.0f}, {max_y:.0f}]"
+                f"prop {pid}: loc ({x:.1f}, {y:.1f}) outside {label} tray X[{min_x:.0f}, {max_x:.0f}] Y[{min_y:.0f}, {max_y:.0f}]"
             )
     return errs
 
