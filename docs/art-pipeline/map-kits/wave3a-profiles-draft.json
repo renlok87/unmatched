@@ -1,0 +1,2095 @@
+{
+ "schema": "unmatched.s08-art-board-profiles-draft/1",
+ "targetFile": "unreal/Unmatched/Config/ArtBoards/S08ArtBoardProfiles.json",
+ "wave": "wave3a",
+ "note": "Ready-to-merge Wave-3A lightProfiles (9) and boards (9) entries (Ancient/Jurassic 4 + Marvel 5). Merge cleanly into S08ArtBoardProfiles.json after importing plates (and allow /Game/EnvKit/MapKitLibrary/StarterCC0/ in FS08EnvLayoutShippedTest).",
+ "lightProfiles": {
+  "hanging-gardens-sunset": {
+   "source": "Hanging Gardens golden Mesopotamian sunset (audit.md §4): warm amber-rose sun key [-55,30,0] + azure Babylonian sky + 1 zenith sky pool + 5 outer bronze braziers & aqueduct bounce in EnvLayouts/hanginggardens.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 4.4,
+    "colorLinear": [
+     1.0,
+     0.84,
+     0.62
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.09
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.7,
+    "colorLinear": [
+     0.56,
+     0.72,
+     0.98
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.24,
+     0.22,
+     0.3
+    ],
+    "density": 0.22,
+    "heightFalloff": 0.22,
+    "heightZ": -320,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6300,
+    "maxOpacity": 0.65
+   },
+   "mapGrade": {
+    "nightEV": -0.22,
+    "nightSaturation": 0.86,
+    "lift": 1.38,
+    "nightTintLinear": [
+     1.02,
+     1.0,
+     0.95
+    ],
+    "maskSaturation": 1.32,
+    "liftSaturation": 1.2,
+    "maskInverseTintLinear": [
+     0.98,
+     1.0,
+     1.04
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 7.6,
+     "colorSrgb": "#FFF2DF",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.38,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.8,
+     "colorSrgb": "#B8D6FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.78
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "babylon-sky-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 185,
+     "radiusUU": 1240,
+     "colorLinear": [
+      0.84,
+      0.9,
+      1.0
+     ]
+    }
+   ]
+  },
+  "king-solomons-cavern": {
+   "source": "King Solomon's Mine subterranean vault twilight (audit.md §4): cool karst shaft key [-55,30,0] + cavern ambient + 1 zenith shaft pool + 5 outer torch/crystal lights in EnvLayouts/kingsolomonsmine.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.3,
+    "colorLinear": [
+     0.6,
+     0.72,
+     0.94
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.09
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.45,
+    "colorLinear": [
+     0.5,
+     0.64,
+     0.9
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.12,
+     0.18,
+     0.28
+    ],
+    "density": 0.3,
+    "heightFalloff": 0.22,
+    "heightZ": -320,
+    "startDistanceUU": 2820,
+    "endDistanceUU": 6300,
+    "maxOpacity": 0.84
+   },
+   "mapGrade": {
+    "nightEV": -0.32,
+    "nightSaturation": 0.8,
+    "lift": 1.56,
+    "nightTintLinear": [
+     0.96,
+     1.0,
+     1.05
+    ],
+    "maskSaturation": 1.4,
+    "liftSaturation": 1.24,
+    "maskInverseTintLinear": [
+     1.01,
+     1.0,
+     0.96
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.2,
+     "colorSrgb": "#FFEED6",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.42,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.1,
+     "colorSrgb": "#A8D0FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.84
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "cavern-shaft-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 220,
+     "radiusUU": 1240,
+     "colorLinear": [
+      0.74,
+      0.86,
+      1.0
+     ]
+    }
+   ]
+  },
+  "raptor-paddock-overcast": {
+   "source": "Raptor Paddock humid tropical dusk (audit.md §4): overcast storm-sky key [-55,30,0] + jungle haze + 1 zenith canopy pool + 5 outer watchtower & perimeter floodlights in EnvLayouts/raptorpaddock.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.6,
+    "colorLinear": [
+     0.74,
+     0.84,
+     0.96
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.09
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.7,
+    "colorLinear": [
+     0.58,
+     0.74,
+     0.88
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.16,
+     0.24,
+     0.26
+    ],
+    "density": 0.28,
+    "heightFalloff": 0.22,
+    "heightZ": -320,
+    "startDistanceUU": 2840,
+    "endDistanceUU": 6300,
+    "maxOpacity": 0.78
+   },
+   "mapGrade": {
+    "nightEV": -0.26,
+    "nightSaturation": 0.84,
+    "lift": 1.44,
+    "nightTintLinear": [
+     0.96,
+     1.0,
+     1.03
+    ],
+    "maskSaturation": 1.35,
+    "liftSaturation": 1.22,
+    "maskInverseTintLinear": [
+     1.0,
+     1.0,
+     0.97
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.6,
+     "colorSrgb": "#FFF2DF",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.4,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.3,
+     "colorSrgb": "#B4D8FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.8
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "nublar-canopy-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 200,
+     "radiusUU": 1240,
+     "colorLinear": [
+      0.8,
+      0.9,
+      1.0
+     ]
+    }
+   ]
+  },
+  "t-rex-paddock-storm": {
+   "source": "T. Rex Paddock nocturnal tropical storm (audit.md §4): cold lightning-moon key [-55,30,0] 3.2 lux + storm sky + 1 zenith rain pool + 5 outer flare/headlight/perimeter floodlights in EnvLayouts/trexpaddock.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.2,
+    "colorLinear": [
+     0.5,
+     0.66,
+     1.0
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.09
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.55,
+    "colorLinear": [
+     0.46,
+     0.62,
+     0.96
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.12,
+     0.18,
+     0.3
+    ],
+    "density": 0.32,
+    "heightFalloff": 0.22,
+    "heightZ": -320,
+    "startDistanceUU": 2800,
+    "endDistanceUU": 6300,
+    "maxOpacity": 0.88
+   },
+   "mapGrade": {
+    "nightEV": -0.34,
+    "nightSaturation": 0.78,
+    "lift": 1.6,
+    "nightTintLinear": [
+     0.94,
+     1.0,
+     1.08
+    ],
+    "maskSaturation": 1.42,
+    "liftSaturation": 1.26,
+    "maskInverseTintLinear": [
+     1.02,
+     1.0,
+     0.94
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.0,
+     "colorSrgb": "#EDF2FF",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.42,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.0,
+     "colorSrgb": "#9CC2FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.86
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "storm-lightning-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 225,
+     "radiusUU": 1240,
+     "colorLinear": [
+      0.74,
+      0.86,
+      1.0
+     ]
+    }
+   ]
+  },
+  "hells-kitchen-night": {
+   "source": "Hell's Kitchen rain-slick NYC noir night (audit.md §4): cold blue-slate moonlight key [-55,30,0] + urban sky + 1 zenith overcast pool + 5 outer sodium streetlamps & neon spill in EnvLayouts/hellskitchen.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.4,
+    "colorLinear": [
+     0.56,
+     0.68,
+     0.96
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.09
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.6,
+    "colorLinear": [
+     0.5,
+     0.62,
+     0.92
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.14,
+     0.18,
+     0.3
+    ],
+    "density": 0.26,
+    "heightFalloff": 0.22,
+    "heightZ": -320,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6300,
+    "maxOpacity": 0.74
+   },
+   "mapGrade": {
+    "nightEV": -0.3,
+    "nightSaturation": 0.82,
+    "lift": 1.56,
+    "nightTintLinear": [
+     0.96,
+     1.0,
+     1.06
+    ],
+    "maskSaturation": 1.42,
+    "liftSaturation": 1.26,
+    "maskInverseTintLinear": [
+     1.02,
+     1.0,
+     0.95
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.4,
+     "colorSrgb": "#FFF0DC",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.42,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.2,
+     "colorSrgb": "#AEC8FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.86
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "nyc-overcast-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 215,
+     "radiusUU": 1240,
+     "colorLinear": [
+      0.76,
+      0.86,
+      1.0
+     ]
+    }
+   ]
+  },
+  "helicarrier-stratosphere": {
+   "source": "Helicarrier high-altitude stratospheric dusk (audit.md §4): cool overcast key [-55,30,0] 3.8 lux + high-altitude blue sky + 1 zenith deck pool + 5 outer runway & turbine deck lights in EnvLayouts/helicarrier.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.8,
+    "colorLinear": [
+     0.66,
+     0.78,
+     0.98
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.09
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.85,
+    "colorLinear": [
+     0.58,
+     0.74,
+     1.0
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.18,
+     0.26,
+     0.42
+    ],
+    "density": 0.22,
+    "heightFalloff": 0.22,
+    "heightZ": -320,
+    "startDistanceUU": 2880,
+    "endDistanceUU": 6300,
+    "maxOpacity": 0.68
+   },
+   "mapGrade": {
+    "nightEV": -0.24,
+    "nightSaturation": 0.85,
+    "lift": 1.46,
+    "nightTintLinear": [
+     0.96,
+     1.0,
+     1.05
+    ],
+    "maskSaturation": 1.34,
+    "liftSaturation": 1.22,
+    "maskInverseTintLinear": [
+     1.0,
+     1.0,
+     0.97
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 7.0,
+     "colorSrgb": "#F0F4FF",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.4,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.5,
+     "colorSrgb": "#A8CEFF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.82
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "stratosphere-deck-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 210,
+     "radiusUU": 1240,
+     "colorLinear": [
+      0.8,
+      0.88,
+      1.0
+     ]
+    }
+   ]
+  },
+  "navy-pier-dusk": {
+   "source": "Navy Pier Chicago Lake Michigan twilight (audit.md §4): cool lakefront key [-55,30,0] 3.4 lux + cobalt lake sky + 1 zenith lake pool + 5 outer boardwalk festoon & park lamps in EnvLayouts/navypier.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.4,
+    "colorLinear": [
+     0.6,
+     0.72,
+     0.96
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.09
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.75,
+    "colorLinear": [
+     0.56,
+     0.7,
+     0.98
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.16,
+     0.22,
+     0.36
+    ],
+    "density": 0.22,
+    "heightFalloff": 0.22,
+    "heightZ": -320,
+    "startDistanceUU": 2880,
+    "endDistanceUU": 6300,
+    "maxOpacity": 0.7
+   },
+   "mapGrade": {
+    "nightEV": -0.26,
+    "nightSaturation": 0.84,
+    "lift": 1.5,
+    "nightTintLinear": [
+     0.97,
+     1.0,
+     1.04
+    ],
+    "maskSaturation": 1.36,
+    "liftSaturation": 1.24,
+    "maskInverseTintLinear": [
+     0.99,
+     1.0,
+     0.97
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.4,
+     "colorSrgb": "#FFF2DF",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.4,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.2,
+     "colorSrgb": "#B4D0FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.82
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "michigan-dusk-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 215,
+     "radiusUU": 1240,
+     "colorLinear": [
+      0.8,
+      0.88,
+      1.0
+     ]
+    }
+   ]
+  },
+  "sanctum-sanctorum-night": {
+   "source": "Sanctum Sanctorum 177A Bleecker St. mystic midnight (audit.md §4): indigo skylight key [-55,30,0] 3.3 lux + astral sky + 1 zenith skylight pool + 5 outer candle/hearth/astral lanterns in EnvLayouts/sanctumsanctorum.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.3,
+    "colorLinear": [
+     0.6,
+     0.68,
+     0.96
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.09
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.55,
+    "colorLinear": [
+     0.54,
+     0.64,
+     0.96
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.16,
+     0.16,
+     0.3
+    ],
+    "density": 0.26,
+    "heightFalloff": 0.22,
+    "heightZ": -320,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6300,
+    "maxOpacity": 0.78
+   },
+   "mapGrade": {
+    "nightEV": -0.3,
+    "nightSaturation": 0.8,
+    "lift": 1.54,
+    "nightTintLinear": [
+     0.97,
+     1.0,
+     1.05
+    ],
+    "maskSaturation": 1.4,
+    "liftSaturation": 1.25,
+    "maskInverseTintLinear": [
+     1.0,
+     1.0,
+     0.96
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.2,
+     "colorSrgb": "#FFF0DC",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.42,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.1,
+     "colorSrgb": "#B8C8FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.86
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "vishanti-skylight-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 220,
+     "radiusUU": 1240,
+     "colorLinear": [
+      0.8,
+      0.86,
+      1.0
+     ]
+    }
+   ]
+  },
+  "the-raft-atlantic-storm": {
+   "source": "The Raft submerged Atlantic prison storm (audit.md §4): cold storm-moon key [-55,30,0] 3.2 lux + Atlantic night sky + 1 zenith security pool + 5 outer perimeter searchlights & bulkhead beacons in EnvLayouts/theraft.layout.json (1 + 5 = 6 points max)",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.2,
+    "colorLinear": [
+     0.54,
+     0.68,
+     0.96
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.09
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 2.55,
+    "colorLinear": [
+     0.48,
+     0.64,
+     0.94
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.12,
+     0.18,
+     0.3
+    ],
+    "density": 0.28,
+    "heightFalloff": 0.22,
+    "heightZ": -320,
+    "startDistanceUU": 2860,
+    "endDistanceUU": 6300,
+    "maxOpacity": 0.82
+   },
+   "mapGrade": {
+    "nightEV": -0.32,
+    "nightSaturation": 0.8,
+    "lift": 1.56,
+    "nightTintLinear": [
+     0.95,
+     1.0,
+     1.06
+    ],
+    "maskSaturation": 1.4,
+    "liftSaturation": 1.24,
+    "maskInverseTintLinear": [
+     1.01,
+     1.0,
+     0.95
+    ]
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 6.0,
+     "colorSrgb": "#EEF2FF",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.42,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.0,
+     "colorSrgb": "#A0C8FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.86
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {
+     "name": "atlantic-security-pool",
+     "role": "cool",
+     "at": [
+      0.0,
+      0.0,
+      740
+     ],
+     "intensity": 220,
+     "radiusUU": 1240,
+     "colorLinear": [
+      0.74,
+      0.86,
+      1.0
+     ]
+    }
+   ]
+  }
+ },
+ "boards": [
+  {
+   "id": "hanging-gardens-authored",
+   "label": "Hanging Gardens (Battle of Legends, Vol. 2) - original 4K terraced ziggurat & +1 High Ground plate (33 spaces / 49 links)",
+   "fixture": "backend/prisma/fixtures/boards/hanging-gardens.topology.json",
+   "match": {
+    "boardIds": [
+     "c71a64d31063a846ab0b4e4a7"
+    ]
+   },
+   "surface": "map-image",
+   "light": "hanging-gardens-sunset",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#5CA9E3",
+    "brown": "#8C6335",
+    "gray": "#8E9187",
+    "green": "#325F2C",
+    "green-light": "#8FB959",
+    "roze": "#CF7A80",
+    "yellow": "#CEA030",
+    "yellow-light": "#EEE1A2"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.7
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "HangingGardens",
+    "bc": "/Game/EnvMaps/HangingGardens/T_HangingGardens_Map_BC_4K",
+    "mask": "/Game/EnvMaps/HangingGardens/T_HangingGardens_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/HangingGardens/T_HangingGardens_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/HangingGardens/T_HangingGardens_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/HangingGardens/MI_HangingGardens_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3a-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 33,
+    "links": 49,
+    "zones": [
+     "blue",
+     "brown",
+     "gray",
+     "green",
+     "green-light",
+     "roze",
+     "yellow",
+     "yellow-light"
+    ],
+    "multizoneCells": 16,
+    "zoneCellCounts": {
+     "blue": 6,
+     "brown": 6,
+     "gray": 8,
+     "green": 6,
+     "green-light": 8,
+     "roze": 7,
+     "yellow": 7,
+     "yellow-light": 5
+    }
+   }
+  },
+  {
+   "id": "king-solomons-mine-authored",
+   "label": "King Solomon's Mine (Houdini vs. The Genie) - original 4K cavern, chasm & 6 Secret Passage keyholes plate (29 spaces / 42 links)",
+   "fixture": "backend/prisma/fixtures/boards/king-solomons-mine.topology.json",
+   "match": {
+    "boardIds": [
+     "cdbb1c285d98a45bf18b1ae53"
+    ]
+   },
+   "surface": "map-image",
+   "light": "king-solomons-cavern",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#315B88",
+    "brown": "#49291C",
+    "gold": "#BA8433",
+    "gray": "#89857D",
+    "green": "#4A986B",
+    "red": "#8F2236",
+    "yellow": "#E5CC8F"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.7
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "KingSolomonsMine",
+    "bc": "/Game/EnvMaps/KingSolomonsMine/T_KingSolomonsMine_Map_BC_4K",
+    "mask": "/Game/EnvMaps/KingSolomonsMine/T_KingSolomonsMine_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/KingSolomonsMine/T_KingSolomonsMine_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/KingSolomonsMine/T_KingSolomonsMine_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/KingSolomonsMine/MI_KingSolomonsMine_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3a-build-report.json",
+    "srcSize": [
+     1337,
+     742
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 29,
+    "links": 42,
+    "zones": [
+     "blue",
+     "brown",
+     "gold",
+     "gray",
+     "green",
+     "red",
+     "yellow"
+    ],
+    "multizoneCells": 18,
+    "zoneCellCounts": {
+     "blue": 11,
+     "brown": 7,
+     "gold": 6,
+     "gray": 6,
+     "green": 6,
+     "red": 7,
+     "yellow": 6
+    }
+   }
+  },
+  {
+   "id": "raptor-paddock-authored",
+   "label": "Raptor Paddock (Jurassic Park: InGen vs. Raptors) - original 4K containment bunker & 6 One-Way arrows plate (28 spaces / 47 links)",
+   "fixture": "backend/prisma/fixtures/boards/raptor-paddock.topology.json",
+   "match": {
+    "boardIds": [
+     "c9c017740c89004fde863e5a0"
+    ]
+   },
+   "surface": "map-image",
+   "light": "raptor-paddock-overcast",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "biege": "#EDD0AE",
+    "blue": "#5A9B96",
+    "brown": "#8F481E",
+    "gray": "#887C78",
+    "green": "#43982E",
+    "yellow": "#D6AA24"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "RaptorPaddock",
+    "bc": "/Game/EnvMaps/RaptorPaddock/T_RaptorPaddock_Map_BC_4K",
+    "mask": "/Game/EnvMaps/RaptorPaddock/T_RaptorPaddock_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/RaptorPaddock/T_RaptorPaddock_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/RaptorPaddock/T_RaptorPaddock_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/RaptorPaddock/MI_RaptorPaddock_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3a-build-report.json",
+    "srcSize": [
+     1337,
+     742
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 28,
+    "links": 47,
+    "zones": [
+     "biege",
+     "blue",
+     "brown",
+     "gray",
+     "green",
+     "yellow"
+    ],
+    "multizoneCells": 6,
+    "zoneCellCounts": {
+     "biege": 3,
+     "blue": 8,
+     "brown": 9,
+     "gray": 7,
+     "green": 5,
+     "yellow": 4
+    }
+   }
+  },
+  {
+   "id": "t-rex-paddock-authored",
+   "label": "T. Rex Paddock (Jurassic Park: Dr. Sattler vs. T. Rex) - original 4K nocturnal storm road, broken fence & ravine plate (26 spaces / 38 links)",
+   "fixture": "backend/prisma/fixtures/boards/t-rex-paddock.topology.json",
+   "match": {
+    "boardIds": [
+     "c08f2d63bf8cee05f2fa22fed"
+    ]
+   },
+   "surface": "map-image",
+   "light": "t-rex-paddock-storm",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#4874B8",
+    "blue-green": "#1D6C76",
+    "gray": "#9099AC",
+    "green": "#436A47",
+    "purple": "#5C3974",
+    "yellow": "#C8BE7A"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "TRexPaddock",
+    "bc": "/Game/EnvMaps/TRexPaddock/T_TRexPaddock_Map_BC_4K",
+    "mask": "/Game/EnvMaps/TRexPaddock/T_TRexPaddock_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/TRexPaddock/T_TRexPaddock_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/TRexPaddock/T_TRexPaddock_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/TRexPaddock/MI_TRexPaddock_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3a-build-report.json",
+    "srcSize": [
+     1337,
+     742
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 26,
+    "links": 38,
+    "zones": [
+     "blue",
+     "blue-green",
+     "gray",
+     "green",
+     "purple",
+     "yellow"
+    ],
+    "multizoneCells": 13,
+    "zoneCellCounts": {
+     "blue": 6,
+     "blue-green": 7,
+     "gray": 7,
+     "green": 8,
+     "purple": 4,
+     "yellow": 7
+    }
+   }
+  },
+  {
+   "id": "hells-kitchen-authored",
+   "label": "Hell's Kitchen (Marvel: Hell's Kitchen) - original 4K wet NYC asphalt, tenements & 6 Item Tokens plate (30 spaces / 45 links)",
+   "fixture": "backend/prisma/fixtures/boards/hells-kitchen.topology.json",
+   "match": {
+    "boardIds": [
+     "cf2494bfb947a045ba63da0fb"
+    ]
+   },
+   "surface": "map-image",
+   "light": "hells-kitchen-night",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#205690",
+    "blue-light": "#79BAC9",
+    "brown": "#8F4E42",
+    "gray": "#5E5B59",
+    "green": "#48783A",
+    "violet": "#714596",
+    "yellow": "#D0A244"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "HellsKitchen",
+    "bc": "/Game/EnvMaps/HellsKitchen/T_HellsKitchen_Map_BC_4K",
+    "mask": "/Game/EnvMaps/HellsKitchen/T_HellsKitchen_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/HellsKitchen/T_HellsKitchen_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/HellsKitchen/T_HellsKitchen_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/HellsKitchen/MI_HellsKitchen_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3a-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 30,
+    "links": 45,
+    "zones": [
+     "blue",
+     "blue-light",
+     "brown",
+     "gray",
+     "green",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 10,
+    "zoneCellCounts": {
+     "blue": 4,
+     "blue-light": 7,
+     "brown": 4,
+     "gray": 6,
+     "green": 7,
+     "violet": 9,
+     "yellow": 5
+    }
+   }
+  },
+  {
+   "id": "helicarrier-authored",
+   "label": "Helicarrier (Marvel: Redemption Row / S.H.I.E.L.D.) - original 4K steel flight deck, VTOL turbines & 6 Item Tokens plate (29 spaces / 45 links)",
+   "fixture": "backend/prisma/fixtures/boards/helicarrier.topology.json",
+   "match": {
+    "boardIds": [
+     "c6a9f821ebd88d63ba48511b4"
+    ]
+   },
+   "surface": "map-image",
+   "light": "helicarrier-stratosphere",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#4583B1",
+    "brown": "#634636",
+    "brown-light": "#E8D8B6",
+    "green": "#89AF40",
+    "orange": "#CF6F30",
+    "violet": "#513E7C",
+    "yellow": "#F2BC66"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "Helicarrier",
+    "bc": "/Game/EnvMaps/Helicarrier/T_Helicarrier_Map_BC_4K",
+    "mask": "/Game/EnvMaps/Helicarrier/T_Helicarrier_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/Helicarrier/T_Helicarrier_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/Helicarrier/T_Helicarrier_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/Helicarrier/MI_Helicarrier_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3a-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 29,
+    "links": 45,
+    "zones": [
+     "blue",
+     "brown",
+     "brown-light",
+     "green",
+     "orange",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 11,
+    "zoneCellCounts": {
+     "blue": 4,
+     "brown": 5,
+     "brown-light": 5,
+     "green": 7,
+     "orange": 7,
+     "violet": 10,
+     "yellow": 5
+    }
+   }
+  },
+  {
+   "id": "navy-pier-authored",
+   "label": "Navy Pier (Marvel: Teen Spirit) - original 4K Lake Michigan boardwalk, Ferris wheel & 6 Item Tokens plate (30 spaces / 45 links)",
+   "fixture": "backend/prisma/fixtures/boards/navy-pier.topology.json",
+   "match": {
+    "boardIds": [
+     "cccb4750967948a67d0844af4"
+    ]
+   },
+   "surface": "map-image",
+   "light": "navy-pier-dusk",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#56A0B8",
+    "green": "#1F7657",
+    "green-light": "#93A33B",
+    "orange": "#CC6B22",
+    "purple": "#8572AF",
+    "yellow": "#EBC03C"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "NavyPier",
+    "bc": "/Game/EnvMaps/NavyPier/T_NavyPier_Map_BC_4K",
+    "mask": "/Game/EnvMaps/NavyPier/T_NavyPier_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/NavyPier/T_NavyPier_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/NavyPier/T_NavyPier_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/NavyPier/MI_NavyPier_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3a-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 30,
+    "links": 45,
+    "zones": [
+     "blue",
+     "green",
+     "green-light",
+     "orange",
+     "purple",
+     "yellow"
+    ],
+    "multizoneCells": 12,
+    "zoneCellCounts": {
+     "blue": 6,
+     "green": 7,
+     "green-light": 8,
+     "orange": 10,
+     "purple": 5,
+     "yellow": 7
+    }
+   }
+  },
+  {
+   "id": "sanctum-sanctorum-authored",
+   "label": "Sanctum Sanctorum (Marvel: Brains and Brawn) - original 4K Seal of Vishanti, mahogany foyer & 6 Item Tokens plate (29 spaces / 52 links)",
+   "fixture": "backend/prisma/fixtures/boards/sanctum-sanctorum.topology.json",
+   "match": {
+    "boardIds": [
+     "c5f355ec51a65c6c012e8daee"
+    ]
+   },
+   "surface": "map-image",
+   "light": "sanctum-sanctorum-night",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#6D96A3",
+    "brown": "#6A4E3C",
+    "green": "#5D7D43",
+    "orange": "#D87C28",
+    "red": "#96242C",
+    "violet": "#66528A",
+    "yellow": "#EFBF6C"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "SanctumSanctorum",
+    "bc": "/Game/EnvMaps/SanctumSanctorum/T_SanctumSanctorum_Map_BC_4K",
+    "mask": "/Game/EnvMaps/SanctumSanctorum/T_SanctumSanctorum_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/SanctumSanctorum/T_SanctumSanctorum_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/SanctumSanctorum/T_SanctumSanctorum_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/SanctumSanctorum/MI_SanctumSanctorum_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3a-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 29,
+    "links": 52,
+    "zones": [
+     "blue",
+     "brown",
+     "green",
+     "orange",
+     "red",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 16,
+    "zoneCellCounts": {
+     "blue": 8,
+     "brown": 6,
+     "green": 6,
+     "orange": 5,
+     "red": 9,
+     "violet": 6,
+     "yellow": 8
+    }
+   }
+  },
+  {
+   "id": "the-raft-authored",
+   "label": "The Raft (Marvel: Redemption Row) - original 4K panopticon cellblock, helipad '5' & 6 Item Tokens plate (31 spaces / 45 links)",
+   "fixture": "backend/prisma/fixtures/boards/the-raft.topology.json",
+   "match": {
+    "boardIds": [
+     "c4e1586a7f743bbaa9b917586"
+    ]
+   },
+   "surface": "map-image",
+   "light": "the-raft-atlantic-storm",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#3C7DB8",
+    "blue-dark": "#0A2B4C",
+    "blue-light": "#6FD3DD",
+    "brown": "#9B4834",
+    "gray": "#B1BBBD",
+    "green": "#358958",
+    "violet": "#6C4A99",
+    "yellow": "#DAA83A"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "moveSelection": {
+    "plate": {
+     "colorSrgb": "#FFC857"
+    },
+    "path": {
+     "colorSrgb": "#FFC857"
+    },
+    "choice": {
+     "colorSrgb": "#4CD2DC",
+     "token": "board.choice"
+    }
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.6
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "mapImage": {
+    "name": "TheRaft",
+    "bc": "/Game/EnvMaps/TheRaft/T_TheRaft_Map_BC_4K",
+    "mask": "/Game/EnvMaps/TheRaft/T_TheRaft_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/TheRaft/T_TheRaft_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/TheRaft/T_TheRaft_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/TheRaft/MI_TheRaft_MapBoard",
+    "manifest": "docs/art-pipeline/map-kits/wave3a-build-report.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 31,
+    "links": 45,
+    "zones": [
+     "blue",
+     "blue-dark",
+     "blue-light",
+     "brown",
+     "gray",
+     "green",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 16,
+    "zoneCellCounts": {
+     "blue": 7,
+     "blue-dark": 6,
+     "blue-light": 5,
+     "brown": 6,
+     "gray": 4,
+     "green": 7,
+     "violet": 7,
+     "yellow": 5
+    }
+   }
+  }
+ ]
+}

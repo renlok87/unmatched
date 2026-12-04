@@ -1,0 +1,1871 @@
+{
+ "schema": "unmatched.map-kit.wave3a-build-report/1",
+ "generator": "tools/art/map_surface/build_wave3a_plates_and_layouts.py",
+ "environment": {
+  "python": "3.13.4",
+  "numpy": "2.4.0",
+  "pillow": "12.1.0"
+ },
+ "gates": {
+  "minAdjacentDe76Required": 24.0,
+  "minReachRingDeltaLRequired": 35.0,
+  "southNearBandMaxHeightUU": 25.0,
+  "maxOuterLayoutLights": 5,
+  "maxCombinedPointLights": 6,
+  "envU3Clean": true
+ },
+ "ok": true,
+ "passedMaps": "9/9",
+ "previewSheet": {
+  "path": "art/mapkit-library/wave3-plates/previews/sheet_wave3a_plates.png",
+  "width": 2412,
+  "height": 1767,
+  "bytes": 5563114,
+  "sha256": "08f3e24e9f51c0c11d5253f97487a2df4d3081a7471e6d2f9e38212eaeb29feb"
+ },
+ "draftProfilesFile": "docs/art-pipeline/map-kits/wave3a-profiles-draft.json",
+ "layoutCheckTrayAll": {
+  "ok": true,
+  "checkedFiles": [
+   "azuchicastle.layout.json",
+   "baskervillemanor.layout.json",
+   "globetheatre.layout.json",
+   "hanginggardens.layout.json",
+   "helicarrier.layout.json",
+   "hellskitchen.layout.json",
+   "heorot.layout.json",
+   "kingsolomonsmine.layout.json",
+   "marmoreal.layout.json",
+   "navypier.layout.json",
+   "raptorpaddock.layout.json",
+   "sanctumsanctorum.layout.json",
+   "sarpedon.layout.json",
+   "sherwoodforest.layout.json",
+   "soho.layout.json",
+   "theraft.layout.json",
+   "trexpaddock.layout.json",
+   "venice.layout.json",
+   "yukon.layout.json",
+   "yukon1900.layout.json"
+  ],
+  "errors": {}
+ },
+ "maps": {
+  "hanging-gardens": {
+   "slug": "hanging-gardens",
+   "pascalName": "HangingGardens",
+   "layoutKey": "hanginggardens",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/hanginggardens.layout.json",
+   "boardId": "c71a64d31063a846ab0b4e4a7",
+   "srcSize": [
+    1337,
+    866
+   ],
+   "spaces": 33,
+   "edges": 49,
+   "zones": 8,
+   "specialSummary": "20 HG+1",
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave3-plates/hanging-gardens/T_HangingGardens_Map_BC_4K.png",
+     "filename": "T_HangingGardens_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 15148965,
+     "sha256": "4ddc60b63dbda3f118bf723cd32c593ba583cef4f38f974c3478a7861801a2d8"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave3-plates/hanging-gardens/T_HangingGardens_Map_GameMask_4K.png",
+     "filename": "T_HangingGardens_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 362648,
+     "sha256": "da16a2785a46bf0e0e48c830098f55e1936405959ba715b988d85e1c1b3f4223"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave3-plates/hanging-gardens/T_HangingGardens_Map_GameSDF_4K.png",
+     "filename": "T_HangingGardens_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 35003074,
+     "sha256": "ff54d1e3d4a36d69a4b22bde1139a30d7f89d3c10488e634f81fd3b37e901ed1"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave3-plates/hanging-gardens/T_HangingGardens_Map_SpaceID_4K.png",
+     "filename": "T_HangingGardens_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 96493,
+     "sha256": "31da5eba7795e430c6291fb12131c16e75acebe76fbd70c5321191c8c9e3c1d0"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "blue": [
+      66.67,
+      -6.78,
+      -36.42
+     ],
+     "brown": [
+      45.3,
+      11.53,
+      32.36
+     ],
+     "gray": [
+      59.66,
+      -3.01,
+      4.92
+     ],
+     "green": [
+      36.07,
+      -26.9,
+      24.35
+     ],
+     "green-light": [
+      70.39,
+      -30.15,
+      44.12
+     ],
+     "roze": [
+      60.55,
+      33.88,
+      11.21
+     ],
+     "yellow": [
+      68.37,
+      6.93,
+      61.17
+     ],
+     "yellow-light": [
+      89.22,
+      -4.94,
+      32.97
+     ]
+    },
+    "zonesMedianSrgb": {
+     "blue": "#5CA9E3",
+     "brown": "#8C6335",
+     "gray": "#8E9187",
+     "green": "#325F2C",
+     "green-light": "#8FB959",
+     "roze": "#CF7A80",
+     "yellow": "#CEA030",
+     "yellow-light": "#EEE1A2"
+    },
+    "adjacentPairsDe76": {
+     "blue-brown": 74.31,
+     "blue-gray": 42.1,
+     "blue-green": 70.95,
+     "blue-green-light": 83.95,
+     "blue-yellow": 98.56,
+     "blue-yellow-light": 72.98,
+     "brown-green-light": 50.05,
+     "brown-roze": 34.34,
+     "brown-yellow": 37.19,
+     "gray-green": 38.8,
+     "gray-green-light": 48.88,
+     "gray-roze": 37.43,
+     "gray-yellow-light": 40.79,
+     "green-green-light": 39.74,
+     "green-yellow-light": 58.15,
+     "green-light-roze": 72.66,
+     "green-light-yellow": 40.87,
+     "roze-yellow": 57.29,
+     "yellow-yellow-light": 37.03
+    },
+    "minAdjacentDe76": {
+     "pair": "brown-roze",
+     "value": 34.34,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "green-light-yellow-light",
+     "value": 33.39
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "blue": {
+       "zoneLStar": 66.67,
+       "deltaL_gold": 16.91,
+       "deltaL_stroke": 61.47,
+       "effectiveDeltaL": 61.47
+      },
+      "brown": {
+       "zoneLStar": 45.3,
+       "deltaL_gold": 38.27,
+       "deltaL_stroke": 40.1,
+       "effectiveDeltaL": 40.1
+      },
+      "gray": {
+       "zoneLStar": 59.66,
+       "deltaL_gold": 23.91,
+       "deltaL_stroke": 54.46,
+       "effectiveDeltaL": 54.46
+      },
+      "green": {
+       "zoneLStar": 36.07,
+       "deltaL_gold": 47.51,
+       "deltaL_stroke": 30.87,
+       "effectiveDeltaL": 47.51
+      },
+      "green-light": {
+       "zoneLStar": 70.39,
+       "deltaL_gold": 13.19,
+       "deltaL_stroke": 65.18,
+       "effectiveDeltaL": 65.18
+      },
+      "roze": {
+       "zoneLStar": 60.55,
+       "deltaL_gold": 23.02,
+       "deltaL_stroke": 55.35,
+       "effectiveDeltaL": 55.35
+      },
+      "yellow": {
+       "zoneLStar": 68.37,
+       "deltaL_gold": 15.21,
+       "deltaL_stroke": 63.17,
+       "effectiveDeltaL": 63.17
+      },
+      "yellow-light": {
+       "zoneLStar": 89.22,
+       "deltaL_gold": 5.65,
+       "deltaL_stroke": 84.02,
+       "effectiveDeltaL": 84.02
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "brown",
+      "value": 40.1,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 23,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 424755,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.34,
+    "minCameraClearancePx": 40.76,
+    "worstCameraClearance": "brazier-n-w vs HG03 @ out",
+    "minKeyShadowClearanceUU": 95.18,
+    "camerasChecked": 70
+   },
+   "ok": true
+  },
+  "king-solomons-mine": {
+   "slug": "king-solomons-mine",
+   "pascalName": "KingSolomonsMine",
+   "layoutKey": "kingsolomonsmine",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/kingsolomonsmine.layout.json",
+   "boardId": "cdbb1c285d98a45bf18b1ae53",
+   "srcSize": [
+    1337,
+    742
+   ],
+   "spaces": 29,
+   "edges": 42,
+   "zones": 7,
+   "specialSummary": "6 pass",
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave3-plates/king-solomons-mine/T_KingSolomonsMine_Map_BC_4K.png",
+     "filename": "T_KingSolomonsMine_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 13679667,
+     "sha256": "abc9a2788b8ae6be20a568f516ba2fdc0fb92685a1b76e16fdff54a9b4347d29"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave3-plates/king-solomons-mine/T_KingSolomonsMine_Map_GameMask_4K.png",
+     "filename": "T_KingSolomonsMine_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 332275,
+     "sha256": "a794a89409bdc519507e3e2c8e8080fd781f41dc7c9d5d9a1542bb779535dc4b"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave3-plates/king-solomons-mine/T_KingSolomonsMine_Map_GameSDF_4K.png",
+     "filename": "T_KingSolomonsMine_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 32460577,
+     "sha256": "ba114acaaf64ea33895b2ca7fe436e60a1f1f67b08d0cce791275dbc0508f752"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave3-plates/king-solomons-mine/T_KingSolomonsMine_Map_SpaceID_4K.png",
+     "filename": "T_KingSolomonsMine_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 92513,
+     "sha256": "0de67846955853b8e44f64164bc3100a32763ce8abfc300caa62fdb8bd2293f3"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "blue": [
+      37.69,
+      0.27,
+      -29.46
+     ],
+     "brown": [
+      20.39,
+      13.45,
+      14.83
+     ],
+     "gold": [
+      59.14,
+      13.22,
+      50.03
+     ],
+     "gray": [
+      55.7,
+      -0.0,
+      4.84
+     ],
+     "green": [
+      57.04,
+      -34.8,
+      16.58
+     ],
+     "red": [
+      32.37,
+      46.22,
+      15.7
+     ],
+     "yellow": [
+      82.84,
+      0.25,
+      33.64
+     ]
+    },
+    "zonesMedianSrgb": {
+     "blue": "#315B88",
+     "brown": "#49291C",
+     "gold": "#BA8433",
+     "gray": "#89857D",
+     "green": "#4A986B",
+     "red": "#8F2236",
+     "yellow": "#E5CC8F"
+    },
+    "adjacentPairsDe76": {
+     "blue-brown": 49.34,
+     "blue-gold": 83.35,
+     "blue-gray": 38.75,
+     "blue-green": 61.03,
+     "blue-red": 64.65,
+     "blue-yellow": 77.59,
+     "brown-gold": 52.36,
+     "brown-red": 34.91,
+     "gold-red": 54.63,
+     "gold-yellow": 31.6,
+     "gray-green": 36.75,
+     "gray-red": 52.91,
+     "gray-yellow": 39.57,
+     "green-yellow": 46.74,
+     "red-yellow": 70.58
+    },
+    "minAdjacentDe76": {
+     "pair": "gold-yellow",
+     "value": 31.6,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "gold-yellow",
+     "value": 31.6
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "blue": {
+       "zoneLStar": 37.69,
+       "deltaL_gold": 45.89,
+       "deltaL_stroke": 32.48,
+       "effectiveDeltaL": 45.89
+      },
+      "brown": {
+       "zoneLStar": 20.39,
+       "deltaL_gold": 63.19,
+       "deltaL_stroke": 15.18,
+       "effectiveDeltaL": 63.19
+      },
+      "gold": {
+       "zoneLStar": 59.14,
+       "deltaL_gold": 24.44,
+       "deltaL_stroke": 53.94,
+       "effectiveDeltaL": 53.94
+      },
+      "gray": {
+       "zoneLStar": 55.7,
+       "deltaL_gold": 27.88,
+       "deltaL_stroke": 50.5,
+       "effectiveDeltaL": 50.5
+      },
+      "green": {
+       "zoneLStar": 57.04,
+       "deltaL_gold": 26.54,
+       "deltaL_stroke": 51.84,
+       "effectiveDeltaL": 51.84
+      },
+      "red": {
+       "zoneLStar": 32.37,
+       "deltaL_gold": 51.21,
+       "deltaL_stroke": 27.17,
+       "effectiveDeltaL": 51.21
+      },
+      "yellow": {
+       "zoneLStar": 82.84,
+       "deltaL_gold": 0.74,
+       "deltaL_stroke": 77.63,
+       "effectiveDeltaL": 77.63
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "blue",
+      "value": 45.89,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 22,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 349644,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.22,
+    "minCameraClearancePx": 78.23,
+    "worstCameraClearance": "vault-coffer-nw vs KS02 @ out",
+    "minKeyShadowClearanceUU": 123.19,
+    "camerasChecked": 62
+   },
+   "ok": true
+  },
+  "raptor-paddock": {
+   "slug": "raptor-paddock",
+   "pascalName": "RaptorPaddock",
+   "layoutKey": "raptorpaddock",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/raptorpaddock.layout.json",
+   "boardId": "c9c017740c89004fde863e5a0",
+   "srcSize": [
+    1337,
+    742
+   ],
+   "spaces": 28,
+   "edges": 47,
+   "zones": 6,
+   "specialSummary": "6 1-way",
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave3-plates/raptor-paddock/T_RaptorPaddock_Map_BC_4K.png",
+     "filename": "T_RaptorPaddock_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 13785953,
+     "sha256": "e6e5412d7040431de09ed782e89cc9c0f1366621581f69a2db448d4c203b94a4"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave3-plates/raptor-paddock/T_RaptorPaddock_Map_GameMask_4K.png",
+     "filename": "T_RaptorPaddock_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 347117,
+     "sha256": "aec6a191aa31c798e454bb5ed17aa49d5b131dcf99c30fd577a52d8561dc70fd"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave3-plates/raptor-paddock/T_RaptorPaddock_Map_GameSDF_4K.png",
+     "filename": "T_RaptorPaddock_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 31132725,
+     "sha256": "ad3c897c5ba266518c718148d611d1a0f9ec86d98e32d597b925087168b10ff3"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave3-plates/raptor-paddock/T_RaptorPaddock_Map_SpaceID_4K.png",
+     "filename": "T_RaptorPaddock_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 91313,
+     "sha256": "7b2b44f10be1eb7146511eee6321acb6ad9a6397874527f97517b38c4f05f718"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "biege": [
+      85.08,
+      5.09,
+      20.65
+     ],
+     "blue": [
+      59.68,
+      -22.02,
+      -3.91
+     ],
+     "brown": [
+      38.85,
+      27.03,
+      37.47
+     ],
+     "gray": [
+      52.96,
+      3.86,
+      3.85
+     ],
+     "green": [
+      55.93,
+      -45.78,
+      46.07
+     ],
+     "yellow": [
+      71.67,
+      4.22,
+      68.22
+     ]
+    },
+    "zonesMedianSrgb": {
+     "biege": "#EDD0AE",
+     "blue": "#5A9B96",
+     "brown": "#8F481E",
+     "gray": "#887C78",
+     "green": "#43982E",
+     "yellow": "#D6AA24"
+    },
+    "adjacentPairsDe76": {
+     "biege-brown": 53.87,
+     "biege-gray": 36.28,
+     "blue-brown": 67.47,
+     "blue-gray": 27.84,
+     "blue-green": 55.46,
+     "blue-yellow": 77.68,
+     "brown-gray": 43.2,
+     "gray-yellow": 67.04,
+     "green-yellow": 56.91
+    },
+    "minAdjacentDe76": {
+     "pair": "blue-gray",
+     "value": 27.84,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "blue-gray",
+     "value": 27.84
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "biege": {
+       "zoneLStar": 85.08,
+       "deltaL_gold": 1.51,
+       "deltaL_stroke": 79.88,
+       "effectiveDeltaL": 79.88
+      },
+      "blue": {
+       "zoneLStar": 59.68,
+       "deltaL_gold": 23.9,
+       "deltaL_stroke": 54.47,
+       "effectiveDeltaL": 54.47
+      },
+      "brown": {
+       "zoneLStar": 38.85,
+       "deltaL_gold": 44.72,
+       "deltaL_stroke": 33.65,
+       "effectiveDeltaL": 44.72
+      },
+      "gray": {
+       "zoneLStar": 52.96,
+       "deltaL_gold": 30.62,
+       "deltaL_stroke": 47.75,
+       "effectiveDeltaL": 47.75
+      },
+      "green": {
+       "zoneLStar": 55.93,
+       "deltaL_gold": 27.64,
+       "deltaL_stroke": 50.73,
+       "effectiveDeltaL": 50.73
+      },
+      "yellow": {
+       "zoneLStar": 71.67,
+       "deltaL_gold": 11.91,
+       "deltaL_stroke": 66.47,
+       "effectiveDeltaL": 66.47
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "brown",
+      "value": 44.72,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 22,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 453884,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.22,
+    "minCameraClearancePx": 70.07,
+    "worstCameraClearance": "south-moss-se vs RP27 @ out",
+    "minKeyShadowClearanceUU": 102.15,
+    "camerasChecked": 60
+   },
+   "ok": true
+  },
+  "t-rex-paddock": {
+   "slug": "t-rex-paddock",
+   "pascalName": "TRexPaddock",
+   "layoutKey": "trexpaddock",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/trexpaddock.layout.json",
+   "boardId": "c08f2d63bf8cee05f2fa22fed",
+   "srcSize": [
+    1337,
+    742
+   ],
+   "spaces": 26,
+   "edges": 38,
+   "zones": 6,
+   "specialSummary": "",
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave3-plates/t-rex-paddock/T_TRexPaddock_Map_BC_4K.png",
+     "filename": "T_TRexPaddock_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 12808416,
+     "sha256": "a1f4f355d91ecd83ecd999b4026e8f9f3bfb8844147398874dac7ebfb6ab113a"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave3-plates/t-rex-paddock/T_TRexPaddock_Map_GameMask_4K.png",
+     "filename": "T_TRexPaddock_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 306998,
+     "sha256": "928729a9b778a0b287efe41d78291508820edb2a44519b7b8632c3f3e4c73b19"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave3-plates/t-rex-paddock/T_TRexPaddock_Map_GameSDF_4K.png",
+     "filename": "T_TRexPaddock_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 29593501,
+     "sha256": "bc6f5f96677ce01ab01554b2ecf56323321a174299149b9e46914df2a69f44f5"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave3-plates/t-rex-paddock/T_TRexPaddock_Map_SpaceID_4K.png",
+     "filename": "T_TRexPaddock_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 87955,
+     "sha256": "705c82bbc520c89dc188207baf12ac0c0481c678ffcb3ad4a792e7db79940721"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "blue": [
+      48.72,
+      6.06,
+      -40.5
+     ],
+     "blue-green": [
+      41.68,
+      -19.62,
+      -12.39
+     ],
+     "gray": [
+      63.09,
+      1.05,
+      -11.54
+     ],
+     "green": [
+      41.15,
+      -21.82,
+      15.44
+     ],
+     "purple": [
+      30.49,
+      27.54,
+      -28.09
+     ],
+     "yellow": [
+      76.37,
+      -5.96,
+      35.75
+     ]
+    },
+    "zonesMedianSrgb": {
+     "blue": "#4874B8",
+     "blue-green": "#1D6C76",
+     "gray": "#9099AC",
+     "green": "#436A47",
+     "purple": "#5C3974",
+     "yellow": "#C8BE7A"
+    },
+    "adjacentPairsDe76": {
+     "blue-green": 62.97,
+     "blue-purple": 30.79,
+     "blue-yellow": 81.99,
+     "blue-green-gray": 29.77,
+     "gray-green": 41.63,
+     "gray-purple": 45.14,
+     "gray-yellow": 49.62,
+     "green-purple": 66.68,
+     "green-yellow": 43.64,
+     "purple-yellow": 85.45
+    },
+    "minAdjacentDe76": {
+     "pair": "blue-green-gray",
+     "value": 29.77,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "blue-green-green",
+     "value": 27.92
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "blue": {
+       "zoneLStar": 48.72,
+       "deltaL_gold": 34.85,
+       "deltaL_stroke": 43.52,
+       "effectiveDeltaL": 43.52
+      },
+      "blue-green": {
+       "zoneLStar": 41.68,
+       "deltaL_gold": 41.9,
+       "deltaL_stroke": 36.48,
+       "effectiveDeltaL": 41.9
+      },
+      "gray": {
+       "zoneLStar": 63.09,
+       "deltaL_gold": 20.49,
+       "deltaL_stroke": 57.88,
+       "effectiveDeltaL": 57.88
+      },
+      "green": {
+       "zoneLStar": 41.15,
+       "deltaL_gold": 42.43,
+       "deltaL_stroke": 35.94,
+       "effectiveDeltaL": 42.43
+      },
+      "purple": {
+       "zoneLStar": 30.49,
+       "deltaL_gold": 53.08,
+       "deltaL_stroke": 25.29,
+       "effectiveDeltaL": 53.08
+      },
+      "yellow": {
+       "zoneLStar": 76.37,
+       "deltaL_gold": 7.21,
+       "deltaL_stroke": 71.16,
+       "effectiveDeltaL": 71.16
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "blue-green",
+      "value": 41.9,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 20,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 466740,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.22,
+    "minCameraClearancePx": 64.64,
+    "worstCameraClearance": "storm-fern-s vs TR23 @ out",
+    "minKeyShadowClearanceUU": 95.14,
+    "camerasChecked": 56
+   },
+   "ok": true
+  },
+  "hells-kitchen": {
+   "slug": "hells-kitchen",
+   "pascalName": "HellsKitchen",
+   "layoutKey": "hellskitchen",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/hellskitchen.layout.json",
+   "boardId": "cf2494bfb947a045ba63da0fb",
+   "srcSize": [
+    1337,
+    866
+   ],
+   "spaces": 30,
+   "edges": 45,
+   "zones": 7,
+   "specialSummary": "6 items",
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave3-plates/hells-kitchen/T_HellsKitchen_Map_BC_4K.png",
+     "filename": "T_HellsKitchen_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 12858488,
+     "sha256": "e4a0d949d716f9dedf06a7ab754099c943405718ac49b206e853f3ac5e706c6b"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave3-plates/hells-kitchen/T_HellsKitchen_Map_GameMask_4K.png",
+     "filename": "T_HellsKitchen_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 342601,
+     "sha256": "8775268452ac7b5b5ef1a22298ead25c961571de709d0277e80b0445466ba397"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave3-plates/hells-kitchen/T_HellsKitchen_Map_GameSDF_4K.png",
+     "filename": "T_HellsKitchen_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 31323254,
+     "sha256": "9e0e076056e66d2a987ab0a132d3fb31b87e702cd64041058a3f67dbd9210a36"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave3-plates/hells-kitchen/T_HellsKitchen_Map_SpaceID_4K.png",
+     "filename": "T_HellsKitchen_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 91271,
+     "sha256": "6b1da7febfee29f3df74efc74480386121359092ffc5fb912d17769f8270ac13"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "blue": [
+      36.09,
+      3.4,
+      -36.84
+     ],
+     "blue-light": [
+      71.87,
+      -16.84,
+      -14.13
+     ],
+     "brown": [
+      40.71,
+      26.05,
+      19.17
+     ],
+     "gray": [
+      38.92,
+      0.79,
+      1.57
+     ],
+     "green": [
+      45.79,
+      -29.13,
+      28.88
+     ],
+     "violet": [
+      37.79,
+      35.03,
+      -37.47
+     ],
+     "yellow": [
+      69.23,
+      7.42,
+      53.53
+     ]
+    },
+    "zonesMedianSrgb": {
+     "blue": "#205690",
+     "blue-light": "#79BAC9",
+     "brown": "#8F4E42",
+     "gray": "#5E5B59",
+     "green": "#48783A",
+     "violet": "#714596",
+     "yellow": "#D0A244"
+    },
+    "adjacentPairsDe76": {
+     "blue-blue-light": 46.95,
+     "blue-brown": 60.59,
+     "blue-gray": 38.6,
+     "blue-green": 73.96,
+     "blue-violet": 31.68,
+     "blue-light-brown": 62.61,
+     "blue-light-gray": 40.54,
+     "blue-light-green": 51.77,
+     "blue-light-violet": 66.3,
+     "blue-light-yellow": 71.93,
+     "brown-green": 56.25,
+     "brown-yellow": 48.39,
+     "gray-violet": 51.94,
+     "green-yellow": 49.93
+    },
+    "minAdjacentDe76": {
+     "pair": "blue-violet",
+     "value": 31.68,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "brown-gray",
+     "value": 30.83
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "blue": {
+       "zoneLStar": 36.09,
+       "deltaL_gold": 47.48,
+       "deltaL_stroke": 30.89,
+       "effectiveDeltaL": 47.48
+      },
+      "blue-light": {
+       "zoneLStar": 71.87,
+       "deltaL_gold": 11.71,
+       "deltaL_stroke": 66.66,
+       "effectiveDeltaL": 66.66
+      },
+      "brown": {
+       "zoneLStar": 40.71,
+       "deltaL_gold": 42.87,
+       "deltaL_stroke": 35.5,
+       "effectiveDeltaL": 42.87
+      },
+      "gray": {
+       "zoneLStar": 38.92,
+       "deltaL_gold": 44.66,
+       "deltaL_stroke": 33.71,
+       "effectiveDeltaL": 44.66
+      },
+      "green": {
+       "zoneLStar": 45.79,
+       "deltaL_gold": 37.78,
+       "deltaL_stroke": 40.59,
+       "effectiveDeltaL": 40.59
+      },
+      "violet": {
+       "zoneLStar": 37.79,
+       "deltaL_gold": 45.79,
+       "deltaL_stroke": 32.58,
+       "effectiveDeltaL": 45.79
+      },
+      "yellow": {
+       "zoneLStar": 69.23,
+       "deltaL_gold": 14.34,
+       "deltaL_stroke": 64.03,
+       "effectiveDeltaL": 64.03
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "green",
+      "value": 40.59,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 23,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 252574,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.34,
+    "minCameraClearancePx": 66.41,
+    "worstCameraClearance": "streetlamp-n vs HK03 @ out",
+    "minKeyShadowClearanceUU": 110.75,
+    "camerasChecked": 64
+   },
+   "ok": true
+  },
+  "helicarrier": {
+   "slug": "helicarrier",
+   "pascalName": "Helicarrier",
+   "layoutKey": "helicarrier",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/helicarrier.layout.json",
+   "boardId": "c6a9f821ebd88d63ba48511b4",
+   "srcSize": [
+    1337,
+    866
+   ],
+   "spaces": 29,
+   "edges": 45,
+   "zones": 7,
+   "specialSummary": "6 items",
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave3-plates/helicarrier/T_Helicarrier_Map_BC_4K.png",
+     "filename": "T_Helicarrier_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 13285841,
+     "sha256": "6450f6d945aab94e0434bc6e09a34ba2e816e1b7df5446eae89f9afd98f826e7"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave3-plates/helicarrier/T_Helicarrier_Map_GameMask_4K.png",
+     "filename": "T_Helicarrier_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 314531,
+     "sha256": "62cfa2c470610fd06ddf15d6acb1488c5487c2f76c3a2970303177c5e034cf3c"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave3-plates/helicarrier/T_Helicarrier_Map_GameSDF_4K.png",
+     "filename": "T_Helicarrier_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 28469308,
+     "sha256": "a71c19888325732ba39bf1a4fa928af62802bf56a9b8afd982961b0d125f0d89"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave3-plates/helicarrier/T_Helicarrier_Map_SpaceID_4K.png",
+     "filename": "T_Helicarrier_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 89738,
+     "sha256": "690a5871329dc5c0af3321d62f83efaaafcfb2449ba8edcd35fe36885e25b616"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "blue": [
+      52.59,
+      -5.87,
+      -30.23
+     ],
+     "brown": [
+      32.48,
+      10.31,
+      14.59
+     ],
+     "brown-light": [
+      86.96,
+      0.2,
+      18.8
+     ],
+     "green": [
+      66.82,
+      -29.98,
+      51.17
+     ],
+     "orange": [
+      57.0,
+      33.43,
+      50.07
+     ],
+     "violet": [
+      31.0,
+      23.26,
+      -32.48
+     ],
+     "yellow": [
+      79.5,
+      10.05,
+      50.35
+     ]
+    },
+    "zonesMedianSrgb": {
+     "blue": "#4583B1",
+     "brown": "#634636",
+     "brown-light": "#E8D8B6",
+     "green": "#89AF40",
+     "orange": "#CF6F30",
+     "violet": "#513E7C",
+     "yellow": "#F2BC66"
+    },
+    "adjacentPairsDe76": {
+     "blue-brown": 51.72,
+     "blue-brown-light": 60.19,
+     "blue-violet": 36.33,
+     "brown-brown-light": 55.57,
+     "brown-violet": 48.84,
+     "brown-yellow": 59.08,
+     "brown-light-orange": 54.59,
+     "brown-light-yellow": 33.88,
+     "green-orange": 64.17,
+     "green-violet": 105.42,
+     "green-yellow": 41.99,
+     "orange-violet": 87.14,
+     "orange-yellow": 32.46,
+     "violet-yellow": 96.89
+    },
+    "minAdjacentDe76": {
+     "pair": "orange-yellow",
+     "value": 32.46,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "orange-yellow",
+     "value": 32.46
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "blue": {
+       "zoneLStar": 52.59,
+       "deltaL_gold": 30.99,
+       "deltaL_stroke": 47.38,
+       "effectiveDeltaL": 47.38
+      },
+      "brown": {
+       "zoneLStar": 32.48,
+       "deltaL_gold": 51.1,
+       "deltaL_stroke": 27.27,
+       "effectiveDeltaL": 51.1
+      },
+      "brown-light": {
+       "zoneLStar": 86.96,
+       "deltaL_gold": 3.38,
+       "deltaL_stroke": 81.75,
+       "effectiveDeltaL": 81.75
+      },
+      "green": {
+       "zoneLStar": 66.82,
+       "deltaL_gold": 16.76,
+       "deltaL_stroke": 61.62,
+       "effectiveDeltaL": 61.62
+      },
+      "orange": {
+       "zoneLStar": 57.0,
+       "deltaL_gold": 26.58,
+       "deltaL_stroke": 51.8,
+       "effectiveDeltaL": 51.8
+      },
+      "violet": {
+       "zoneLStar": 31.0,
+       "deltaL_gold": 52.58,
+       "deltaL_stroke": 25.79,
+       "effectiveDeltaL": 52.58
+      },
+      "yellow": {
+       "zoneLStar": 79.5,
+       "deltaL_gold": 4.08,
+       "deltaL_stroke": 74.3,
+       "effectiveDeltaL": 74.3
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "blue",
+      "value": 47.38,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 22,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 163260,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.34,
+    "minCameraClearancePx": 71.65,
+    "worstCameraClearance": "deck-crate-se vs HC28 @ out",
+    "minKeyShadowClearanceUU": 122.57,
+    "camerasChecked": 62
+   },
+   "ok": true
+  },
+  "navy-pier": {
+   "slug": "navy-pier",
+   "pascalName": "NavyPier",
+   "layoutKey": "navypier",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/navypier.layout.json",
+   "boardId": "cccb4750967948a67d0844af4",
+   "srcSize": [
+    1337,
+    866
+   ],
+   "spaces": 30,
+   "edges": 45,
+   "zones": 6,
+   "specialSummary": "6 items",
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave3-plates/navy-pier/T_NavyPier_Map_BC_4K.png",
+     "filename": "T_NavyPier_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 15152021,
+     "sha256": "a994572ac741b85d83471715825923dcafc4247ac2188a06de85cae868cc03b2"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave3-plates/navy-pier/T_NavyPier_Map_GameMask_4K.png",
+     "filename": "T_NavyPier_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 340051,
+     "sha256": "8e7b448739e7e1a5e9ee0733d590b8a64f6db0fb9932af204384e0253da24e99"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave3-plates/navy-pier/T_NavyPier_Map_GameSDF_4K.png",
+     "filename": "T_NavyPier_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 30909019,
+     "sha256": "9a00caef5c061a3e62660ad17a4d8a184e4be3b46986f1a762cfe8be79b9eb14"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave3-plates/navy-pier/T_NavyPier_Map_SpaceID_4K.png",
+     "filename": "T_NavyPier_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 91946,
+     "sha256": "e7b167f5545463379b24f500972fcfc199f163b3e8b8bef2cb519b9dd4800c7f"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "blue": [
+      62.17,
+      -15.77,
+      -19.97
+     ],
+     "green": [
+      44.14,
+      -33.34,
+      9.94
+     ],
+     "green-light": [
+      63.93,
+      -20.28,
+      50.42
+     ],
+     "orange": [
+      55.55,
+      33.71,
+      54.52
+     ],
+     "purple": [
+      52.01,
+      20.32,
+      -29.3
+     ],
+     "yellow": [
+      79.47,
+      2.18,
+      68.16
+     ]
+    },
+    "zonesMedianSrgb": {
+     "blue": "#56A0B8",
+     "green": "#1F7657",
+     "green-light": "#93A33B",
+     "orange": "#CC6B22",
+     "purple": "#8572AF",
+     "yellow": "#EBC03C"
+    },
+    "adjacentPairsDe76": {
+     "blue-green-light": 70.56,
+     "blue-orange": 89.67,
+     "blue-purple": 38.63,
+     "blue-yellow": 91.59,
+     "green-green-light": 46.91,
+     "green-orange": 81.32,
+     "green-yellow": 76.81,
+     "green-light-orange": 54.79,
+     "green-light-purple": 90.26,
+     "green-light-yellow": 32.57,
+     "orange-purple": 84.96,
+     "orange-yellow": 41.86,
+     "purple-yellow": 102.87
+    },
+    "minAdjacentDe76": {
+     "pair": "green-light-yellow",
+     "value": 32.57,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "green-light-yellow",
+     "value": 32.57
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "blue": {
+       "zoneLStar": 62.17,
+       "deltaL_gold": 21.41,
+       "deltaL_stroke": 56.97,
+       "effectiveDeltaL": 56.97
+      },
+      "green": {
+       "zoneLStar": 44.14,
+       "deltaL_gold": 39.44,
+       "deltaL_stroke": 38.94,
+       "effectiveDeltaL": 39.44
+      },
+      "green-light": {
+       "zoneLStar": 63.93,
+       "deltaL_gold": 19.65,
+       "deltaL_stroke": 58.72,
+       "effectiveDeltaL": 58.72
+      },
+      "orange": {
+       "zoneLStar": 55.55,
+       "deltaL_gold": 28.03,
+       "deltaL_stroke": 50.35,
+       "effectiveDeltaL": 50.35
+      },
+      "purple": {
+       "zoneLStar": 52.01,
+       "deltaL_gold": 31.56,
+       "deltaL_stroke": 46.81,
+       "effectiveDeltaL": 46.81
+      },
+      "yellow": {
+       "zoneLStar": 79.47,
+       "deltaL_gold": 4.11,
+       "deltaL_stroke": 74.26,
+       "effectiveDeltaL": 74.26
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "green",
+      "value": 39.44,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 22,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 350922,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.34,
+    "minCameraClearancePx": 61.53,
+    "worstCameraClearance": "south-fern-se vs NP29 @ out",
+    "minKeyShadowClearanceUU": 109.7,
+    "camerasChecked": 64
+   },
+   "ok": true
+  },
+  "sanctum-sanctorum": {
+   "slug": "sanctum-sanctorum",
+   "pascalName": "SanctumSanctorum",
+   "layoutKey": "sanctumsanctorum",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/sanctumsanctorum.layout.json",
+   "boardId": "c5f355ec51a65c6c012e8daee",
+   "srcSize": [
+    1337,
+    866
+   ],
+   "spaces": 29,
+   "edges": 52,
+   "zones": 7,
+   "specialSummary": "6 items",
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave3-plates/sanctum-sanctorum/T_SanctumSanctorum_Map_BC_4K.png",
+     "filename": "T_SanctumSanctorum_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 13254224,
+     "sha256": "759f8c39b7d84dd5396db258863f824500da48e14a47f9afab9d92644506f099"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave3-plates/sanctum-sanctorum/T_SanctumSanctorum_Map_GameMask_4K.png",
+     "filename": "T_SanctumSanctorum_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 344564,
+     "sha256": "0dd2dcd6fe1a908af7727a88ebbba5e669a013c94f8b50b4f1bd302b6d46c064"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave3-plates/sanctum-sanctorum/T_SanctumSanctorum_Map_GameSDF_4K.png",
+     "filename": "T_SanctumSanctorum_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 32286270,
+     "sha256": "50d06ca934a39a3485c2017ad5a3d7e21ca9bdadace01215d0ea576e97b862c4"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave3-plates/sanctum-sanctorum/T_SanctumSanctorum_Map_SpaceID_4K.png",
+     "filename": "T_SanctumSanctorum_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 89617,
+     "sha256": "fa7473308e4c6bd61168c18baf01a56f64016a01b763687dc398e0cddbaf1b6a"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "blue": [
+      59.62,
+      -10.72,
+      -11.37
+     ],
+     "brown": [
+      35.67,
+      9.25,
+      15.28
+     ],
+     "green": [
+      48.71,
+      -22.44,
+      27.92
+     ],
+     "orange": [
+      60.93,
+      29.87,
+      57.62
+     ],
+     "red": [
+      33.83,
+      47.13,
+      24.28
+     ],
+     "violet": [
+      39.06,
+      20.88,
+      -28.26
+     ],
+     "yellow": [
+      80.0,
+      8.11,
+      48.1
+     ]
+    },
+    "zonesMedianSrgb": {
+     "blue": "#6D96A3",
+     "brown": "#6A4E3C",
+     "green": "#5D7D43",
+     "orange": "#D87C28",
+     "red": "#96242C",
+     "violet": "#66528A",
+     "yellow": "#EFBF6C"
+    },
+    "adjacentPairsDe76": {
+     "blue-green": 42.43,
+     "blue-red": 72.68,
+     "blue-violet": 41.31,
+     "blue-yellow": 65.62,
+     "brown-orange": 53.44,
+     "brown-red": 38.98,
+     "brown-violet": 45.19,
+     "brown-yellow": 55.16,
+     "green-red": 71.24,
+     "green-yellow": 48.16,
+     "orange-red": 46.3,
+     "orange-violet": 89.07,
+     "orange-yellow": 30.46,
+     "red-yellow": 64.97,
+     "violet-yellow": 87.58
+    },
+    "minAdjacentDe76": {
+     "pair": "orange-yellow",
+     "value": 30.46,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "orange-yellow",
+     "value": 30.46
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "blue": {
+       "zoneLStar": 59.62,
+       "deltaL_gold": 23.95,
+       "deltaL_stroke": 54.42,
+       "effectiveDeltaL": 54.42
+      },
+      "brown": {
+       "zoneLStar": 35.67,
+       "deltaL_gold": 47.9,
+       "deltaL_stroke": 30.47,
+       "effectiveDeltaL": 47.9
+      },
+      "green": {
+       "zoneLStar": 48.71,
+       "deltaL_gold": 34.86,
+       "deltaL_stroke": 43.51,
+       "effectiveDeltaL": 43.51
+      },
+      "orange": {
+       "zoneLStar": 60.93,
+       "deltaL_gold": 22.65,
+       "deltaL_stroke": 55.72,
+       "effectiveDeltaL": 55.72
+      },
+      "red": {
+       "zoneLStar": 33.83,
+       "deltaL_gold": 49.75,
+       "deltaL_stroke": 28.63,
+       "effectiveDeltaL": 49.75
+      },
+      "violet": {
+       "zoneLStar": 39.06,
+       "deltaL_gold": 44.52,
+       "deltaL_stroke": 33.86,
+       "effectiveDeltaL": 44.52
+      },
+      "yellow": {
+       "zoneLStar": 80.0,
+       "deltaL_gold": 3.58,
+       "deltaL_stroke": 74.79,
+       "effectiveDeltaL": 74.79
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "green",
+      "value": 43.51,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 23,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 232445,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.34,
+    "minCameraClearancePx": 57.33,
+    "worstCameraClearance": "candelabra-n-w vs SS03 @ out",
+    "minKeyShadowClearanceUU": 111.62,
+    "camerasChecked": 62
+   },
+   "ok": true
+  },
+  "the-raft": {
+   "slug": "the-raft",
+   "pascalName": "TheRaft",
+   "layoutKey": "theraft",
+   "layoutFile": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/theraft.layout.json",
+   "boardId": "c4e1586a7f743bbaa9b917586",
+   "srcSize": [
+    1337,
+    866
+   ],
+   "spaces": 31,
+   "edges": 45,
+   "zones": 8,
+   "specialSummary": "6 items",
+   "envU3Clean": true,
+   "copyrightedSourcePixels": 0,
+   "png16RoundtripVerified": true,
+   "plates": {
+    "bc": {
+     "path": "art/mapkit-library/wave3-plates/the-raft/T_TheRaft_Map_BC_4K.png",
+     "filename": "T_TheRaft_Map_BC_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGB8 sRGB",
+     "bytes": 12620893,
+     "sha256": "a5cedc607a407a8ef4af958025ae7eb3f041c12b489beba79406bf79701989d1"
+    },
+    "mask": {
+     "path": "art/mapkit-library/wave3-plates/the-raft/T_TheRaft_Map_GameMask_4K.png",
+     "filename": "T_TheRaft_Map_GameMask_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray8 linear",
+     "bytes": 339149,
+     "sha256": "f11e5d3da7baa2cee723f5fc77705497c6eee47114a10d293b5dba409a943a47"
+    },
+    "sdf": {
+     "path": "art/mapkit-library/wave3-plates/the-raft/T_TheRaft_Map_GameSDF_4K.png",
+     "filename": "T_TheRaft_Map_GameSDF_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG RGBA16 linear",
+     "bytes": 29745596,
+     "sha256": "8ced544e3cea096f85dd5a505d4a41b292a9dd2cd511bb06c4f093d444079407"
+    },
+    "id": {
+     "path": "art/mapkit-library/wave3-plates/the-raft/T_TheRaft_Map_SpaceID_4K.png",
+     "filename": "T_TheRaft_Map_SpaceID_4K.png",
+     "width": 4096,
+     "height": 4096,
+     "format": "PNG Gray16 linear",
+     "bytes": 92783,
+     "sha256": "261935622510ad0ee587f1b4624b9acdd574eeb006f8b88078bb4dd3552fe832"
+    }
+   },
+   "cielab": {
+    "metric": "CIELAB dE76 measured directly on 4096x4096 BC_4K PNG",
+    "zonesLab": {
+     "blue": [
+      50.84,
+      -1.55,
+      -37.16
+     ],
+     "blue-dark": [
+      17.06,
+      2.0,
+      -23.75
+     ],
+     "blue-light": [
+      79.15,
+      -26.38,
+      -13.98
+     ],
+     "brown": [
+      40.98,
+      33.07,
+      28.24
+     ],
+     "gray": [
+      75.18,
+      -3.06,
+      -2.21
+     ],
+     "green": [
+      51.1,
+      -37.59,
+      19.4
+     ],
+     "violet": [
+      38.64,
+      31.31,
+      -37.7
+     ],
+     "yellow": [
+      71.7,
+      7.85,
+      60.84
+     ]
+    },
+    "zonesMedianSrgb": {
+     "blue": "#3C7DB8",
+     "blue-dark": "#0A2B4C",
+     "blue-light": "#6FD3DD",
+     "brown": "#9B4834",
+     "gray": "#B1BBBD",
+     "green": "#358958",
+     "violet": "#6C4A99",
+     "yellow": "#DAA83A"
+    },
+    "adjacentPairsDe76": {
+     "blue-blue-dark": 36.52,
+     "blue-blue-light": 44.22,
+     "blue-brown": 74.65,
+     "blue-gray": 42.62,
+     "blue-green": 67.07,
+     "blue-violet": 35.06,
+     "blue-yellow": 100.64,
+     "blue-dark-blue-light": 68.97,
+     "blue-dark-brown": 65.11,
+     "blue-light-green": 45.02,
+     "blue-light-violet": 74.38,
+     "blue-light-yellow": 82.62,
+     "brown-gray": 58.33,
+     "brown-yellow": 51.41,
+     "gray-green": 47.33,
+     "gray-violet": 61.45,
+     "gray-yellow": 64.09,
+     "green-violet": 90.35
+    },
+    "minAdjacentDe76": {
+     "pair": "blue-violet",
+     "value": 35.06,
+     "gate": 24.0,
+     "pass": true
+    },
+    "minAllDe76": {
+     "pair": "blue-light-gray",
+     "value": 26.42
+    },
+    "reachRingContrast": {
+     "ringHex": "#FFC857",
+     "ringLStar": 83.58,
+     "strokeHex": "#14110C",
+     "strokeLStar": 5.2,
+     "perZone": {
+      "blue": {
+       "zoneLStar": 50.84,
+       "deltaL_gold": 32.74,
+       "deltaL_stroke": 45.64,
+       "effectiveDeltaL": 45.64
+      },
+      "blue-dark": {
+       "zoneLStar": 17.06,
+       "deltaL_gold": 66.52,
+       "deltaL_stroke": 11.85,
+       "effectiveDeltaL": 66.52
+      },
+      "blue-light": {
+       "zoneLStar": 79.15,
+       "deltaL_gold": 4.43,
+       "deltaL_stroke": 73.95,
+       "effectiveDeltaL": 73.95
+      },
+      "brown": {
+       "zoneLStar": 40.98,
+       "deltaL_gold": 42.6,
+       "deltaL_stroke": 35.77,
+       "effectiveDeltaL": 42.6
+      },
+      "gray": {
+       "zoneLStar": 75.18,
+       "deltaL_gold": 8.4,
+       "deltaL_stroke": 69.97,
+       "effectiveDeltaL": 69.97
+      },
+      "green": {
+       "zoneLStar": 51.1,
+       "deltaL_gold": 32.48,
+       "deltaL_stroke": 45.89,
+       "effectiveDeltaL": 45.89
+      },
+      "violet": {
+       "zoneLStar": 38.64,
+       "deltaL_gold": 44.94,
+       "deltaL_stroke": 33.43,
+       "effectiveDeltaL": 44.94
+      },
+      "yellow": {
+       "zoneLStar": 71.7,
+       "deltaL_gold": 11.88,
+       "deltaL_stroke": 66.5,
+       "effectiveDeltaL": 66.5
+      }
+     },
+     "minEffectiveDeltaL": {
+      "zone": "brown",
+      "value": 42.6,
+      "gate": 35.0,
+      "pass": true
+     }
+    }
+   },
+   "layoutCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "propCount": 23,
+    "lightCount": 5,
+    "combinedLights": 6,
+    "totalLod0Tris": 227960,
+    "missingUassets": 0,
+    "southNearBandMaxHeightUU": 21.34,
+    "minCameraClearancePx": 69.02,
+    "worstCameraClearance": "searchlight-n vs RF05 @ out",
+    "minKeyShadowClearanceUU": 111.52,
+    "camerasChecked": 66
+   },
+   "ok": true
+  }
+ }
+}
