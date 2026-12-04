@@ -13,327 +13,464 @@
   "w": 310.333,
   "e": 310.333
  },
+ "ground": {
+  "mode": "runtime",
+  "material": "/Game/EnvKit/Ground/MI_EnvGround_Yukon1900",
+  "z": -1.0,
+  "frameOverlapUU": 2.0,
+  "insetUU": 0.0,
+  "splatRect": [
+   -820.0,
+   -560.0,
+   820.0,
+   470.0
+  ],
+  "splat": "unreal/Unmatched/Saved/EnvKit/GroundSources/Wave2/T_EnvGround_Yukon1900_Splat.png",
+  "splatSha256": "187e026030ebdc8881210932b14e1028d818c94a235cb75c56b8f8ac5bda2671",
+  "notes": "Custom themed 4-layer M_EnvGround for Yukon1900"
+ },
  "props": [
   {
-   "id": "klondike-aspen-nw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/island_tree_01/SM_MK_IslandTree01",
+   "id": "yk0-trestle-n",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_RailTrestle",
    "loc": [
-    -575.0,
-    -345.0,
+    0,
+    -415,
     -3.0
    ],
-   "yawDeg": 34.0,
-   "scale": 0.26,
+   "yawDeg": 90,
+   "scale": 0.3888,
    "castShadow": false
   },
   {
-   "id": "camp-crate-nw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_crate_02/SM_MK_WoodenCrate02",
+   "id": "yk0-cabin-nw",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_LogCabinBay",
    "loc": [
-    -310.0,
-    -352.0,
+    -385,
+    -420,
     -3.0
    ],
-   "yawDeg": 14.0,
-   "scale": 0.52,
+   "yawDeg": 82,
+   "scale": 0.4088,
    "castShadow": false
   },
   {
-   "id": "creek-logs-n",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/dead_tree_trunk/SM_MK_DeadTreeTrunk",
+   "id": "yk0-cabin-ne",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_LogCabinBay",
    "loc": [
-    -45.0,
-    -365.0,
+    385,
+    -420,
     -3.0
    ],
-   "yawDeg": 90.0,
-   "scale": 0.6,
-   "castShadow": false
-  },
-  {
-   "id": "rail-signal-ne",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/4-m-post-top-area-light-1657b1f7/SM_MK_4MPostTopAreaLight1657b1f7",
-   "loc": [
-    295.0,
-    -352.0,
-    -3.0
-   ],
-   "yawDeg": 90.0,
-   "scale": 0.24,
-   "castShadow": false
-  },
-  {
-   "id": "water-tower-ne",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/water-tower-f497060c/SM_MK_WaterTowerF497060c",
-   "loc": [
-    475.0,
-    -422.0,
-    -3.0
-   ],
-   "yawDeg": 0.0,
-   "scale": 0.042,
+   "yawDeg": 98,
+   "scale": 0.4088,
    "castShadow": true
   },
   {
-   "id": "emerald-spruce-ne",
+   "id": "yk0-cabin-w",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_LogCabinBay",
+   "loc": [
+    -625,
+    -145,
+    -3.0
+   ],
+   "yawDeg": 0,
+   "scale": 0.4006,
+   "castShadow": false
+  },
+  {
+   "id": "yk0-cabin-e",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_LogCabinBay",
+   "loc": [
+    625,
+    145,
+    -3.0
+   ],
+   "yawDeg": 180,
+   "scale": 0.4006,
+   "castShadow": true
+  },
+  {
+   "id": "yk0-trestle-e",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_RailTrestle",
+   "loc": [
+    620,
+    -145,
+    -3.0
+   ],
+   "yawDeg": 180,
+   "scale": 0.3645,
+   "castShadow": true
+  },
+  {
+   "id": "yk0-ore-nw",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_OreCart",
+   "loc": [
+    -195,
+    -355,
+    -3.0
+   ],
+   "yawDeg": 85,
+   "scale": 0.3849,
+   "castShadow": false
+  },
+  {
+   "id": "yk0-ore-ne",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_OreCart",
+   "loc": [
+    195,
+    -355,
+    -3.0
+   ],
+   "yawDeg": 95,
+   "scale": 0.3849,
+   "castShadow": true
+  },
+  {
+   "id": "yk0-flatcar-w",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/railway-flatcar-480a678c/SM_W12_RailwayFlatcar480a678c",
+   "loc": [
+    -640,
+    145,
+    -3.0
+   ],
+   "yawDeg": 90,
+   "scale": 0.1982,
+   "castShadow": false
+  },
+  {
+   "id": "yk0-track-w",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/rail-track-section-10-m-60231487/SM_W12_RailTrackSection10M60231487",
+   "loc": [
+    -545,
+    -10,
+    -3.0
+   ],
+   "yawDeg": 0,
+   "scale": 0.3571,
+   "castShadow": false
+  },
+  {
+   "id": "yk0-sleeper-w",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/timber-sleeper-retaining-wall-852bd9eb/SM_W12_TimberSleeperRetainingWall852bd9eb",
+   "loc": [
+    -555,
+    285,
+    -3.0
+   ],
+   "yawDeg": 15,
+   "scale": 0.5577,
+   "castShadow": false
+  },
+  {
+   "id": "yk0-sleeper-e",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/timber-sleeper-retaining-wall-852bd9eb/SM_W12_TimberSleeperRetainingWall852bd9eb",
+   "loc": [
+    555,
+    285,
+    -3.0
+   ],
+   "yawDeg": 165,
+   "scale": 0.5577,
+   "castShadow": true
+  },
+  {
+   "id": "yk0-tent-e",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/canvas-field-tent-d91cd3aa/SM_W12_CanvasFieldTentD91cd3aa",
+   "loc": [
+    610,
+    -305,
+    -3.0
+   ],
+   "yawDeg": 145,
+   "scale": 0.3057,
+   "castShadow": true
+  },
+  {
+   "id": "yk0-stove-w",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/barrel_stove/SM_W12_BarrelStove",
+   "loc": [
+    -530,
+    -285,
+    -3.0
+   ],
+   "yawDeg": 0,
+   "scale": 0.5143,
+   "castShadow": false
+  },
+  {
+   "id": "yk0-stove-e",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/barrel_stove/SM_W12_BarrelStove",
+   "loc": [
+    530,
+    -15,
+    -3.0
+   ],
+   "yawDeg": 0,
+   "scale": 0.5143,
+   "castShadow": true
+  },
+  {
+   "id": "yk0-fir-nw",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/fir_tree_01/SM_W12_FirTree01",
+   "loc": [
+    -695,
+    -385,
+    -3.0
+   ],
+   "yawDeg": 25,
+   "scale": 0.0995,
+   "castShadow": false
+  },
+  {
+   "id": "yk0-fir-ne",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/fir_tree_01/SM_W12_FirTree01",
+   "loc": [
+    695,
+    -385,
+    -3.0
+   ],
+   "yawDeg": 145,
+   "scale": 0.0995,
+   "castShadow": true
+  },
+  {
+   "id": "yk0-pine-sw",
    "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/pine_tree_01/SM_MK_PineTree01",
    "loc": [
-    668.0,
-    -365.0,
+    -700,
+    325,
     -3.0
    ],
-   "yawDeg": -24.0,
-   "scale": 0.068,
+   "yawDeg": 210,
+   "scale": 0.0854,
+   "castShadow": false
+  },
+  {
+   "id": "yk0-pine-se",
+   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/pine_tree_01/SM_MK_PineTree01",
+   "loc": [
+    700,
+    325,
+    -3.0
+   ],
+   "yawDeg": 65,
+   "scale": 0.0854,
    "castShadow": true
   },
   {
-   "id": "west-cliff-nw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/rock_face_01/SM_MK_RockFace01",
-   "loc": [
-    -648.0,
-    -145.0,
-    -3.0
-   ],
-   "yawDeg": 8.0,
-   "scale": 0.24,
-   "castShadow": false
-  },
-  {
-   "id": "west-aspen-w",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/island_tree_01/SM_MK_IslandTree01",
-   "loc": [
-    -642.0,
-    48.0,
-    -3.0
-   ],
-   "yawDeg": 52.0,
-   "scale": 0.26,
-   "castShadow": false
-  },
-  {
-   "id": "west-boulder-sw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/boulder_01/SM_MK_Boulder01",
-   "loc": [
-    -590.0,
-    212.0,
-    -3.0
-   ],
-   "yawDeg": -18.0,
-   "scale": 0.52,
-   "castShadow": false
-  },
-  {
-   "id": "west-rock-sw",
+   "id": "yk0-rock-w",
    "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/rock_face_02/SM_MK_RockFace02",
    "loc": [
-    -652.0,
-    338.0,
+    -700,
+    35,
     -3.0
    ],
-   "yawDeg": 12.0,
-   "scale": 0.3,
+   "yawDeg": 15,
+   "scale": 0.3964,
    "castShadow": false
   },
   {
-   "id": "railway-trestle-e",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/modular_wooden_pier/SM_MK_ModularWoodenPier",
+   "id": "yk0-rock-e",
+   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/rock_face_02/SM_MK_RockFace02",
    "loc": [
-    652.0,
-    -125.0,
+    700,
+    25,
     -3.0
    ],
-   "yawDeg": 90.0,
-   "scale": 0.095,
+   "yawDeg": 165,
+   "scale": 0.3964,
    "castShadow": true
   },
   {
-   "id": "rail-fence-e",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/3d-v-mesh-fence-panel-2500-x-2030-with-posts-5831d227/SM_MK_3dVMeshFencePanel2500X2030WithPosts5831d227",
-   "loc": [
-    542.0,
-    -55.0,
-    -3.0
-   ],
-   "yawDeg": 0.0,
-   "scale": 0.36,
-   "castShadow": true
-  },
-  {
-   "id": "ore-crates-e",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_crate_01/SM_MK_WoodenCrate01",
-   "loc": [
-    595.0,
-    78.0,
-    -3.0
-   ],
-   "yawDeg": -18.0,
-   "scale": 0.65,
-   "castShadow": true
-  },
-  {
-   "id": "rail-lamp-se",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/brass-hurricane-lantern-c91f8ff4/SM_MK_BrassHurricaneLanternC91f8ff4",
-   "loc": [
-    545.0,
-    195.0,
-    -3.0
-   ],
-   "yawDeg": 180.0,
-   "scale": 1.35,
-   "castShadow": true
-  },
-  {
-   "id": "gold-strongbox-e",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/treasure_chest/SM_MK_TreasureChest",
-   "loc": [
-    635.0,
-    175.0,
-    -3.0
-   ],
-   "yawDeg": -26.0,
-   "scale": 0.44,
-   "castShadow": true
-  },
-  {
-   "id": "emerald-spruce-se",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/pine_tree_01/SM_MK_PineTree01",
-   "loc": [
-    668.0,
-    315.0,
-    -3.0
-   ],
-   "yawDeg": 36.0,
-   "scale": 0.064,
-   "castShadow": true
-  },
-  {
-   "id": "shingle-moss-sw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/rock_moss_set_01/SM_MK_RockMossSet01",
-   "loc": [
-    -310.0,
-    350.0,
-    -3.0
-   ],
-   "yawDeg": -12.0,
-   "scale": 0.12,
-   "castShadow": false
-  },
-  {
-   "id": "driftwood-log-s",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/dead_tree_trunk/SM_MK_DeadTreeTrunk",
-   "loc": [
-    -92.0,
-    358.0,
-    -3.0
-   ],
-   "yawDeg": 96.0,
-   "scale": 0.58,
-   "castShadow": false
-  },
-  {
-   "id": "gold-bucket-s",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_bucket_01/SM_MK_WoodenBucket01",
-   "loc": [
-    96.0,
-    346.0,
-    -3.0
-   ],
-   "yawDeg": 18.0,
-   "scale": 0.38,
-   "castShadow": false
-  },
-  {
-   "id": "emerald-fern-s",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/fern_02/SM_MK_Fern02",
-   "loc": [
-    242.0,
-    352.0,
-    -3.0
-   ],
-   "yawDeg": -22.0,
-   "scale": 0.42,
-   "castShadow": false
-  },
-  {
-   "id": "ballast-boulder-se",
+   "id": "yk0-s-boulder-w",
    "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/boulder_01/SM_MK_Boulder01",
    "loc": [
-    392.0,
-    350.0,
+    -275,
+    345,
     -3.0
    ],
-   "yawDeg": 28.0,
-   "scale": 0.2,
-   "castShadow": false
+   "yawDeg": 22,
+   "scale": 0.1993,
+   "castShadow": true
+  },
+  {
+   "id": "yk0-s-lantern-c",
+   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/Lantern_01/SM_MK_Lantern01",
+   "loc": [
+    0,
+    340,
+    -3.0
+   ],
+   "yawDeg": 0,
+   "scale": 0.6798,
+   "castShadow": true
+  },
+  {
+   "id": "yk0-s-boulder-e",
+   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/boulder_01/SM_MK_Boulder01",
+   "loc": [
+    275,
+    345,
+    -3.0
+   ],
+   "yawDeg": 60,
+   "scale": 0.1993,
+   "castShadow": true
   }
  ],
  "lights": [
   {
-   "id": "rail-switch-lantern-ne",
+   "id": "cabin-warm-nw",
    "type": "point",
    "loc": [
-    295,
-    -345,
-    96
-   ],
-   "colorSrgb": "#FFA040",
-   "intensityCd": 58,
-   "radius": 370,
-   "castShadow": false
-  },
-  {
-   "id": "glacial-creek-bounce-n",
-   "type": "point",
-   "loc": [
-    -35,
-    -350,
-    130
-   ],
-   "colorSrgb": "#72CEE4",
-   "intensityCd": 54,
-   "radius": 410,
-   "castShadow": false
-  },
-  {
-   "id": "rail-siding-lamp-se",
-   "type": "point",
-   "loc": [
-    545,
-    195,
+    -385,
+    -365,
     92
    ],
-   "colorSrgb": "#FF9A3E",
-   "intensityCd": 52,
-   "radius": 360,
+   "colorSrgb": "#FFA246",
+   "intensityCd": 76,
+   "radius": 320,
    "castShadow": false
   },
   {
-   "id": "autumn-slope-sun-nw",
-   "type": "point",
-   "loc": [
-    -525,
-    -305,
-    255
-   ],
-   "colorSrgb": "#FFD082",
-   "intensityCd": 68,
-   "radius": 430,
-   "castShadow": false
-  },
-  {
-   "id": "creek-rapids-cool-s",
+   "id": "cabin-warm-ne",
    "type": "point",
    "loc": [
     385,
-    325,
-    110
+    -365,
+    92
    ],
-   "colorSrgb": "#70C8DE",
-   "intensityCd": 44,
-   "radius": 370,
+   "colorSrgb": "#FFA246",
+   "intensityCd": 76,
+   "radius": 320,
+   "castShadow": false
+  },
+  {
+   "id": "stove-fire-w",
+   "type": "point",
+   "loc": [
+    -530,
+    -285,
+    68
+   ],
+   "colorSrgb": "#FF8E34",
+   "intensityCd": 72,
+   "radius": 320,
+   "castShadow": false
+  },
+  {
+   "id": "depot-lamp-e",
+   "type": "point",
+   "loc": [
+    555,
+    115,
+    88
+   ],
+   "colorSrgb": "#FFB05C",
+   "intensityCd": 70,
+   "radius": 330,
+   "castShadow": false
+  },
+  {
+   "id": "klondike-ice-s",
+   "type": "point",
+   "loc": [
+    0,
+    365,
+    64
+   ],
+   "colorSrgb": "#72C8FF",
+   "intensityCd": 50,
+   "radius": 330,
    "castShadow": false
   }
  ],
- "fx": [],
- "notes": "Yukon 1900 (1337x742 compact 2p) Wave-2 Starter-CC0 perimeter layout: Klondike railway water tower, trestle pier, signal post, emerald eastern spruces vs western autumn aspens, and <= 23 UU glacial shingle south rim."
+ "fx": [
+  {
+   "id": "yk0-st-w-core",
+   "system": "/Game/EnvKit/FX/NS_Env_FireCore",
+   "loc": [
+    -530,
+    -285,
+    42
+   ],
+   "yawDeg": 0,
+   "scale": 0.42,
+   "seed": 12051,
+   "warmupS": 2.0,
+   "reducedMotion": "freeze"
+  },
+  {
+   "id": "yk0-st-w-flame",
+   "system": "/Game/EnvKit/FX/NS_Env_FireTongues",
+   "loc": [
+    -530,
+    -285,
+    44
+   ],
+   "yawDeg": 30,
+   "scale": 0.44,
+   "seed": 12052,
+   "warmupS": 2.0,
+   "reducedMotion": "freeze"
+  },
+  {
+   "id": "yk0-st-w-embers",
+   "system": "/Game/EnvKit/FX/NS_Env_FireEmbers",
+   "loc": [
+    -530,
+    -285,
+    56
+   ],
+   "yawDeg": 0,
+   "scale": 0.36,
+   "seed": 12053,
+   "warmupS": 2.0,
+   "reducedMotion": "off"
+  },
+  {
+   "id": "yk0-fl-e",
+   "system": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+   "loc": [
+    530,
+    -15,
+    44
+   ],
+   "yawDeg": 0,
+   "scale": 0.42,
+   "seed": 12055,
+   "warmupS": 2.0,
+   "reducedMotion": "freeze"
+  },
+  {
+   "id": "yk0-aurora",
+   "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+   "loc": [
+    0,
+    -375,
+    76
+   ],
+   "yawDeg": 0,
+   "scale": 0.9,
+   "seed": 12056,
+   "warmupS": 3.0,
+   "reducedMotion": "off",
+   "user": {
+    "SpawnRate": 2.4,
+    "Lifetime Min": 3.5,
+    "Lifetime Max": 6.0,
+    "Sphere Radius": 36.0,
+    "Uniform Sprite Size Min": 2.4,
+    "Uniform Sprite Size Max": 3.4,
+    "Noise Strength": 5.0,
+    "Color": [
+     0.5,
+     2.0,
+     2.2
+    ]
+   }
+  }
+ ],
+ "notes": "Yukon 1900 Klondike Railway Frontier diorama: creosote timber rail trestles, chinked log cabins, mine ore carts, railway flatcar & tracks, barrel stoves, snow pines, and aurora mist."
 }

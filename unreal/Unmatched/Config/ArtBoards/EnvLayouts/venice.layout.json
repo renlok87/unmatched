@@ -13,351 +13,460 @@
   "w": 310.333,
   "e": 310.333
  },
+ "ground": {
+  "mode": "runtime",
+  "material": "/Game/EnvKit/Ground/MI_EnvGround_Venice",
+  "z": -1.0,
+  "frameOverlapUU": 2.0,
+  "insetUU": 0.0,
+  "splatRect": [
+   -820.0,
+   -560.0,
+   820.0,
+   470.0
+  ],
+  "splat": "unreal/Unmatched/Saved/EnvKit/GroundSources/Wave2/T_EnvGround_Venice_Splat.png",
+  "splatSha256": "a2ca053ece011cd7b3be0229afb98c32b9ec7ab1a675536fe1ab5e886f791e11",
+  "notes": "Custom themed 4-layer M_EnvGround for Venice"
+ },
  "props": [
   {
-   "id": "palazzo-row-nw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/row-of-three-townhouses-c954dc27/SM_MK_RowOfThreeTownhousesC954dc27",
+   "id": "vn-bridge-n",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_VeniceBridge",
    "loc": [
-    -300.0,
-    -432.0,
+    0,
+    -405,
     -3.0
    ],
-   "yawDeg": 90.0,
-   "scale": 0.11,
+   "yawDeg": 90,
+   "scale": 0.4922,
    "castShadow": false
   },
   {
-   "id": "palazzo-arch-n",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/arch-arched-entry-door-1c4aca9b/SM_MK_ArchArchedEntryDoor1c4aca9b",
+   "id": "vn-palazzo-nw",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_PalazzoFacade",
    "loc": [
-    12.0,
-    -418.0,
+    -345,
+    -435,
     -3.0
    ],
-   "yawDeg": 90.0,
-   "scale": 0.62,
+   "yawDeg": 90,
+   "scale": 0.3345,
    "castShadow": false
   },
   {
-   "id": "palazzo-facade-ne",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/detailed-facade-building-classic-brick-6-storeys-83165656/SM_MK_DetailedFacadeBuildingClassicBrick6Storeys83165656",
+   "id": "vn-palazzo-ne",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_PalazzoFacade",
    "loc": [
-    310.0,
-    -434.0,
+    345,
+    -435,
     -3.0
    ],
-   "yawDeg": 90.0,
-   "scale": 0.056,
+   "yawDeg": 90,
+   "scale": 0.3345,
+   "castShadow": true
+  },
+  {
+   "id": "vn-palazzo-w1",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_PalazzoFacade",
+   "loc": [
+    -645,
+    -185,
+    -3.0
+   ],
+   "yawDeg": 0,
+   "scale": 0.3243,
    "castShadow": false
   },
   {
-   "id": "campo-lamp-n",
+   "id": "vn-palazzo-w2",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_PalazzoFacade",
+   "loc": [
+    -645,
+    155,
+    -3.0
+   ],
+   "yawDeg": 0,
+   "scale": 0.3125,
+   "castShadow": false
+  },
+  {
+   "id": "vn-palazzo-e1",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_PalazzoFacade",
+   "loc": [
+    645,
+    -185,
+    -3.0
+   ],
+   "yawDeg": 180,
+   "scale": 0.3243,
+   "castShadow": true
+  },
+  {
+   "id": "vn-palazzo-e2",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_PalazzoFacade",
+   "loc": [
+    645,
+    155,
+    -3.0
+   ],
+   "yawDeg": 180,
+   "scale": 0.3125,
+   "castShadow": true
+  },
+  {
+   "id": "vn-gondola-w",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_Gondola",
+   "loc": [
+    -565,
+    -25,
+    -3.0
+   ],
+   "yawDeg": 0,
+   "scale": 0.3115,
+   "castShadow": false
+  },
+  {
+   "id": "vn-gondola-e",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_Gondola",
+   "loc": [
+    565,
+    25,
+    -3.0
+   ],
+   "yawDeg": 180,
+   "scale": 0.3115,
+   "castShadow": true
+  },
+  {
+   "id": "vn-pali-nw",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_CanalPali",
+   "loc": [
+    -530,
+    -310,
+    -3.0
+   ],
+   "yawDeg": 15,
+   "scale": 0.2831,
+   "castShadow": false
+  },
+  {
+   "id": "vn-pali-ne",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_CanalPali",
+   "loc": [
+    530,
+    -310,
+    -3.0
+   ],
+   "yawDeg": -15,
+   "scale": 0.2831,
+   "castShadow": true
+  },
+  {
+   "id": "vn-pali-sw",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_CanalPali",
+   "loc": [
+    -535,
+    285,
+    -3.0
+   ],
+   "yawDeg": 25,
+   "scale": 0.2699,
+   "castShadow": false
+  },
+  {
+   "id": "vn-pali-se",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_CanalPali",
+   "loc": [
+    535,
+    285,
+    -3.0
+   ],
+   "yawDeg": -25,
+   "scale": 0.2699,
+   "castShadow": true
+  },
+  {
+   "id": "vn-pinnace-ne",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/ship_pinnace/SM_W12_ShipPinnace",
+   "loc": [
+    665,
+    -365,
+    -3.0
+   ],
+   "yawDeg": 145,
+   "scale": 0.0485,
+   "castShadow": true
+  },
+  {
+   "id": "vn-statue-nw",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/gothic_statue/SM_W12_GothicStatue",
+   "loc": [
+    -540,
+    -125,
+    -3.0
+   ],
+   "yawDeg": 0,
+   "scale": 0.4368,
+   "castShadow": false
+  },
+  {
+   "id": "vn-statue-ne",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/gothic_statue/SM_W12_GothicStatue",
+   "loc": [
+    540,
+    -125,
+    -3.0
+   ],
+   "yawDeg": 180,
+   "scale": 0.4368,
+   "castShadow": true
+  },
+  {
+   "id": "vn-lamp-nw",
    "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/street_lamp_01/SM_MK_StreetLamp01",
    "loc": [
-    15.0,
-    -350.0,
+    -165,
+    -370,
     -3.0
    ],
-   "yawDeg": 90.0,
-   "scale": 0.25,
+   "yawDeg": 90,
+   "scale": 0.3049,
    "castShadow": false
   },
   {
-   "id": "campo-bench-nw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/painted_wooden_bench/SM_MK_PaintedWoodenBench",
+   "id": "vn-lamp-ne",
+   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/street_lamp_01/SM_MK_StreetLamp01",
    "loc": [
-    -125.0,
-    -358.0,
+    165,
+    -370,
     -3.0
    ],
-   "yawDeg": 90.0,
-   "scale": 0.44,
+   "yawDeg": 90,
+   "scale": 0.3049,
+   "castShadow": true
+  },
+  {
+   "id": "vn-lamp-w",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/street_lamp_02/SM_W12_StreetLamp02",
+   "loc": [
+    -545,
+    115,
+    -3.0
+   ],
+   "yawDeg": 0,
+   "scale": 0.5254,
    "castShadow": false
   },
   {
-   "id": "campo-crates-ne",
+   "id": "vn-lamp-e",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/street_lamp_02/SM_W12_StreetLamp02",
+   "loc": [
+    545,
+    115,
+    -3.0
+   ],
+   "yawDeg": 180,
+   "scale": 0.5254,
+   "castShadow": true
+  },
+  {
+   "id": "vn-tree-nw",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/island_tree_02/SM_W12_IslandTree02",
+   "loc": [
+    -685,
+    -375,
+    -3.0
+   ],
+   "yawDeg": 25,
+   "scale": 0.468,
+   "castShadow": false
+  },
+  {
+   "id": "vn-crate-w",
    "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_crate_02/SM_MK_WoodenCrate02",
    "loc": [
-    145.0,
-    -358.0,
+    -555,
+    215,
     -3.0
    ],
-   "yawDeg": -14.0,
-   "scale": 0.48,
+   "yawDeg": 15,
+   "scale": 0.5603,
    "castShadow": false
   },
   {
-   "id": "canal-lamp-nw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/street_lamp_01/SM_MK_StreetLamp01",
+   "id": "vn-barrel-e",
+   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wine_barrel_01/SM_MK_WineBarrel01",
    "loc": [
-    -520.0,
-    -268.0,
+    555,
+    215,
     -3.0
    ],
-   "yawDeg": 0.0,
-   "scale": 0.25,
-   "castShadow": false
-  },
-  {
-   "id": "palazzo-wall-w",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/row-of-three-townhouses-c954dc27/SM_MK_RowOfThreeTownhousesC954dc27",
-   "loc": [
-    -658.0,
-    -155.0,
-    -3.0
-   ],
-   "yawDeg": 0.0,
-   "scale": 0.12,
-   "castShadow": false
-  },
-  {
-   "id": "osteria-bench-w",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/painted_wooden_bench/SM_MK_PaintedWoodenBench",
-   "loc": [
-    -552.0,
-    22.0,
-    -3.0
-   ],
-   "yawDeg": 0.0,
-   "scale": 0.46,
-   "castShadow": false
-  },
-  {
-   "id": "osteria-lamp-w",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/street_lamp_01/SM_MK_StreetLamp01",
-   "loc": [
-    -528.0,
-    118.0,
-    -3.0
-   ],
-   "yawDeg": 0.0,
-   "scale": 0.25,
-   "castShadow": false
-  },
-  {
-   "id": "wine-casks-w",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_barrels_01/SM_MK_WoodenBarrels01",
-   "loc": [
-    -628.0,
-    225.0,
-    -3.0
-   ],
-   "yawDeg": 16.0,
-   "scale": 0.24,
-   "castShadow": false
-  },
-  {
-   "id": "west-cypress-nw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/island_tree_01/SM_MK_IslandTree01",
-   "loc": [
-    -668.0,
-    -365.0,
-    -3.0
-   ],
-   "yawDeg": 35.0,
-   "scale": 0.26,
-   "castShadow": false
-  },
-  {
-   "id": "palazzo-lamp-ne",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/street_lamp_01/SM_MK_StreetLamp01",
-   "loc": [
-    522.0,
-    -252.0,
-    -3.0
-   ],
-   "yawDeg": 180.0,
-   "scale": 0.25,
+   "yawDeg": -18,
+   "scale": 0.3673,
    "castShadow": true
   },
   {
-   "id": "east-cypress-ne",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/island_tree_01/SM_MK_IslandTree01",
+   "id": "vn-s-boulder-w",
+   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_bucket_01/SM_MK_WoodenBucket01",
    "loc": [
-    668.0,
-    -355.0,
+    -255,
+    368,
     -3.0
    ],
-   "yawDeg": -28.0,
-   "scale": 0.26,
+   "yawDeg": 12,
+   "scale": 0.3637,
    "castShadow": true
   },
   {
-   "id": "palazzo-wall-e",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/row-of-three-townhouses-c954dc27/SM_MK_RowOfThreeTownhousesC954dc27",
+   "id": "vn-s-lantern-c",
+   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/Lantern_01/SM_MK_Lantern01",
    "loc": [
-    658.0,
-    -120.0,
+    0,
+    365,
     -3.0
    ],
-   "yawDeg": 180.0,
-   "scale": 0.12,
+   "yawDeg": 0,
+   "scale": 0.6798,
    "castShadow": true
   },
   {
-   "id": "quay-lamp-e",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/street_lamp_01/SM_MK_StreetLamp01",
-   "loc": [
-    528.0,
-    138.0,
-    -3.0
-   ],
-   "yawDeg": 180.0,
-   "scale": 0.25,
-   "castShadow": true
-  },
-  {
-   "id": "east-cargo-e",
+   "id": "vn-s-crate-e",
    "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_crate_01/SM_MK_WoodenCrate01",
    "loc": [
-    610.0,
-    220.0,
+    255,
+    368,
     -3.0
    ],
-   "yawDeg": 24.0,
-   "scale": 0.65,
+   "yawDeg": -15,
+   "scale": 0.5721,
    "castShadow": true
-  },
-  {
-   "id": "east-barrel-se",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wine_barrel_01/SM_MK_WineBarrel01",
-   "loc": [
-    612.0,
-    315.0,
-    -3.0
-   ],
-   "yawDeg": -12.0,
-   "scale": 0.42,
-   "castShadow": true
-  },
-  {
-   "id": "fondamenta-crate-sw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_crate_02/SM_MK_WoodenCrate02",
-   "loc": [
-    -310.0,
-    368.0,
-    -3.0
-   ],
-   "yawDeg": 8.0,
-   "scale": 0.46,
-   "castShadow": false
-  },
-  {
-   "id": "fondamenta-bench-s",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/painted_wooden_bench/SM_MK_PaintedWoodenBench",
-   "loc": [
-    -120.0,
-    372.0,
-    -3.0
-   ],
-   "yawDeg": -90.0,
-   "scale": 0.24,
-   "castShadow": false
-  },
-  {
-   "id": "fondamenta-barrel-s",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wine_barrel_01/SM_MK_WineBarrel01",
-   "loc": [
-    92.0,
-    368.0,
-    -3.0
-   ],
-   "yawDeg": 22.0,
-   "scale": 0.24,
-   "castShadow": false
-  },
-  {
-   "id": "fondamenta-chest-s",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/treasure_chest/SM_MK_TreasureChest",
-   "loc": [
-    248.0,
-    372.0,
-    -3.0
-   ],
-   "yawDeg": -16.0,
-   "scale": 0.34,
-   "castShadow": false
-  },
-  {
-   "id": "fondamenta-stone-se",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/stone_01/SM_MK_Stone01",
-   "loc": [
-    378.0,
-    368.0,
-    -3.0
-   ],
-   "yawDeg": 35.0,
-   "scale": 2.4,
-   "castShadow": false
   }
  ],
  "lights": [
   {
-   "id": "canal-lamp-nw",
+   "id": "bridge-lamp-nw",
    "type": "point",
    "loc": [
-    -515,
-    -265,
+    -165,
+    -370,
+    115
+   ],
+   "colorSrgb": "#FFB05A",
+   "intensityCd": 74,
+   "radius": 300,
+   "castShadow": false
+  },
+  {
+   "id": "bridge-lamp-ne",
+   "type": "point",
+   "loc": [
+    165,
+    -370,
+    115
+   ],
+   "colorSrgb": "#FFB05A",
+   "intensityCd": 74,
+   "radius": 300,
+   "castShadow": false
+  },
+  {
+   "id": "canal-lamp-w",
+   "type": "point",
+   "loc": [
+    -545,
+    115,
     92
    ],
-   "colorSrgb": "#FFA048",
-   "intensityCd": 56,
-   "radius": 390,
+   "colorSrgb": "#FFA248",
+   "intensityCd": 68,
+   "radius": 330,
    "castShadow": false
   },
   {
-   "id": "campo-lamp-north",
+   "id": "canal-lamp-e",
    "type": "point",
    "loc": [
-    15,
-    -345,
-    98
-   ],
-   "colorSrgb": "#FFB060",
-   "intensityCd": 66,
-   "radius": 430,
-   "castShadow": false
-  },
-  {
-   "id": "palazzo-lamp-ne",
-   "type": "point",
-   "loc": [
-    518,
-    -250,
-    94
-   ],
-   "colorSrgb": "#FF9F48",
-   "intensityCd": 58,
-   "radius": 410,
-   "castShadow": false
-  },
-  {
-   "id": "osteria-lamp-west",
-   "type": "point",
-   "loc": [
-    -525,
+    545,
     115,
-    86
+    92
    ],
-   "colorSrgb": "#FFA44C",
-   "intensityCd": 54,
-   "radius": 400,
+   "colorSrgb": "#FFA248",
+   "intensityCd": 68,
+   "radius": 330,
    "castShadow": false
   },
   {
-   "id": "quay-lamp-east",
+   "id": "lagoon-moon-s",
    "type": "point",
    "loc": [
-    525,
-    135,
-    86
+    0,
+    385,
+    65
    ],
-   "colorSrgb": "#FFA24A",
-   "intensityCd": 50,
-   "radius": 390,
+   "colorSrgb": "#78B8FF",
+   "intensityCd": 46,
+   "radius": 330,
    "castShadow": false
   }
  ],
- "fx": [],
- "notes": "Venice (1337x866 standard) Wave-2 Starter-CC0 perimeter layout: Venetian palazzo facades, wrought canal lamps, osteria benches, cargo casks, and <= 23 UU south fondamenta quay."
+ "fx": [
+  {
+   "id": "vn-fl-nw",
+   "system": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+   "loc": [
+    -165,
+    -370,
+    108
+   ],
+   "yawDeg": 0,
+   "scale": 0.42,
+   "seed": 12021,
+   "warmupS": 2.0,
+   "reducedMotion": "freeze"
+  },
+  {
+   "id": "vn-fl-ne",
+   "system": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+   "loc": [
+    165,
+    -370,
+    108
+   ],
+   "yawDeg": 0,
+   "scale": 0.42,
+   "seed": 12022,
+   "warmupS": 2.0,
+   "reducedMotion": "freeze"
+  },
+  {
+   "id": "vn-fl-w",
+   "system": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+   "loc": [
+    -545,
+    115,
+    82
+   ],
+   "yawDeg": 0,
+   "scale": 0.38,
+   "seed": 12023,
+   "warmupS": 2.0,
+   "reducedMotion": "freeze"
+  },
+  {
+   "id": "vn-fl-e",
+   "system": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+   "loc": [
+    545,
+    115,
+    82
+   ],
+   "yawDeg": 0,
+   "scale": 0.38,
+   "seed": 12024,
+   "warmupS": 2.0,
+   "reducedMotion": "freeze"
+  }
+ ],
+ "notes": "Venice Renaissance Grand Canal diorama: Venetian ochre palazzo facades, arched Istrian stone bridge, black-lacquer gondolas, striped mooring pali, merchant pinnace, and canal water."
 }

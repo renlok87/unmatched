@@ -271,6 +271,60 @@ def load_starter_cc0(path: Path = STARTER_CC0_REPORT) -> dict[str, dict]:
 
 
 STARTER_CC0: dict[str, dict] = load_starter_cc0()
+# Wave12 / Wave34 MapKitLibrary assets (docs/art-pipeline/map-kits/wave{12,34}-ue5-import-report.json)
+WAVE12_REPORT = ROOT / "docs/art-pipeline/map-kits/wave12-ue5-import-report.json"
+WAVE34_REPORT = ROOT / "docs/art-pipeline/map-kits/wave34-ue5-import-report.json"
+WAVE_MESH_RE = re.compile(
+    r"^/Game/EnvKit/MapKitLibrary/(Wave12|Wave34)/(?:(?:Hero|HeroProps)/|Models/([A-Za-z0-9_-]+)/)(SM_(?:W12|W34|MK)_[A-Za-z0-9_]+)$"
+)
+
+
+def load_wave_kits(
+    reports: tuple[tuple[Path, str], ...] = (
+        (WAVE12_REPORT, "wave12Assets"),
+        (WAVE34_REPORT, "wave34Assets"),
+    ),
+) -> dict[str, dict]:
+    """Package path -> bounds metadata from wave12/wave34-ue5-import-report.json ({} if absent)."""
+    out: dict[str, dict] = {}
+    for path, section in reports:
+        if not Path(path).is_file():
+            continue
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        assets = data.get(section, {}).get("assets", {})
+        if not isinstance(assets, dict):
+            continue
+        for key, m in assets.items():
+            if not isinstance(m, dict):
+                continue
+            pkg = m.get("asset")
+            if not pkg:
+                continue
+            bmin = m.get("boundsMinUU")
+            bmax = m.get("boundsMaxUU")
+            bsize = m.get("boundsSizeUU")
+            if bmin and bmax:
+                min_uu = [float(v) for v in bmin]
+                max_uu = [float(v) for v in bmax]
+                size_uu = [float(v) for v in bsize] if bsize else [max_uu[i] - min_uu[i] for i in range(3)]
+            elif bsize and len(bsize) == 3:
+                sx, sy, sz = (float(v) for v in bsize)
+                min_uu = [-sx / 2.0, -sy / 2.0, 0.0]
+                max_uu = [sx / 2.0, sy / 2.0, sz]
+                size_uu = [sx, sy, sz]
+            else:
+                continue
+            out[pkg] = {
+                "slug": str(key),
+                "kind": str(m.get("kind", "")),
+                "boundsMinUU": min_uu,
+                "boundsMaxUU": max_uu,
+                "boundsSizeUU": size_uu,
+            }
+    return out
+
+
+WAVE_KITS: dict[str, dict] = load_wave_kits()
 
 
 def load_fab(path: Path = FAB_PICKS) -> dict:
@@ -1070,7 +1124,7 @@ def envcp_box(p: dict) -> np.ndarray:
 
 
 def starter_cc0_box(p: dict, entry: dict) -> np.ndarray:
-    """8 corners (8, 3) of a StarterCC0 StaticMesh oriented bounding box in board space."""
+    """8 corners (8, 3) of a MapKitLibrary (StarterCC0 / Wave12 / Wave34) StaticMesh OBB in board space."""
     s = float(p.get("scale", 1.0))
     (x0, y0, z0), (x1, y1, z1) = entry["boundsMinUU"], entry["boundsMaxUU"]
     c = np.array([[x0 * s, y0 * s], [x1 * s, y0 * s], [x1 * s, y1 * s], [x0 * s, y1 * s]])
@@ -1106,9 +1160,18 @@ def prop_shapes(p: dict, proxies: dict) -> tuple[list[np.ndarray], str]:
         if not isinstance(sc, (int, float)) or isinstance(sc, bool) or not math.isfinite(sc) or sc <= 0:
             return [], f"prop {p['id']}: invalid StarterCC0 scale {sc!r}"
         return [starter_cc0_box(p, entry)], ""
+    m4 = WAVE_MESH_RE.match(mesh)
+    if m4:
+        entry = WAVE_KITS.get(mesh)
+        if entry is None:
+            return [], f"prop {p['id']}: unknown {m4.group(1)} mesh {mesh}"
+        sc = p.get("scale", 1.0)
+        if not isinstance(sc, (int, float)) or isinstance(sc, bool) or not math.isfinite(sc) or sc <= 0:
+            return [], f"prop {p['id']}: invalid {m4.group(1)} scale {sc!r}"
+        return [starter_cc0_box(p, entry)], ""
     name = mesh_name(p)
     if not name or (name not in KIT and fab_entry(name) is None):
-        return [], f"prop {p['id']}: mesh {mesh} is neither kit / Fab / ConceptPaste / StarterCC0 nor a scene mesh"
+        return [], f"prop {p['id']}: mesh {mesh} is neither kit / Fab / ConceptPaste / StarterCC0 / Wave12 / Wave34 nor a scene mesh"
     return [box_corners(p)], ""
 
 
@@ -1242,6 +1305,10 @@ def check_scene(key: str = "sarpedon", overlay_path: Path | None = None, overlay
         if sc0 and p.get("castShadow") and any(tok in sc0["slug"].lower() for tok in STARTER_CC0_FOLIAGE_TOKENS) and \
                 frame_dist(*p["loc"][:2]) < SCENE_TREE_NO_SHADOW_UU:
             err.append(f"prop {p['id']}: StarterCC0 foliage within {SCENE_TREE_NO_SHADOW_UU:g} uu of the frame casts a shadow (R5)")
+        wk = WAVE_KITS.get(p.get("mesh", ""))
+        if wk and p.get("castShadow") and any(tok in wk["slug"].lower() for tok in STARTER_CC0_FOLIAGE_TOKENS) and \
+                frame_dist(*p["loc"][:2]) < SCENE_TREE_NO_SHADOW_UU:
+            err.append(f"prop {p['id']}: Wave kit foliage within {SCENE_TREE_NO_SHADOW_UU:g} uu of the frame casts a shadow (R5)")
         info[p["id"]] = {"mesh": p["mesh"].rsplit("/", 1)[-1], "shapes": len(sh)}
     if err:
         return {"errors": err, "warnings": warn, "info": info, "layout": merged}
@@ -1745,7 +1812,35 @@ def selftest() -> int:
             ok = (bool(serr) == want_err) and (want_err or (len(sh) == 1 and sh[0].shape == (8, 3)))
             fails += not ok
             print(f"   {'ok  ' if ok else 'FAIL'} {name}: {serr or 'ok'}")
-    total = len(cases) + len(g_cases) + len(w_cases) + len(f_cases) + len(t_cases) + len(s_cases)
+    # Wave12 / Wave34 scene overlay prop_shapes support
+    wk_cases = []
+    if WAVE_KITS:
+        w12_pkg = next((k for k in WAVE_KITS if "/Wave12/" in k), None)
+        w34_pkg = next((k for k in WAVE_KITS if "/Wave34/" in k), None)
+        if w12_pkg:
+            wk_cases.append((
+                "wave12 valid mesh shape",
+                {"id": "w12-ok", "mesh": w12_pkg, "loc": [-620.0, -345.0, -12.0], "yawDeg": 25.0, "scale": 0.34},
+                False,
+            ))
+        if w34_pkg:
+            wk_cases.append((
+                "wave34 valid mesh shape",
+                {"id": "w34-ok", "mesh": w34_pkg, "loc": [-600.0, -400.0, 0.0], "yawDeg": 15.0, "scale": 0.25},
+                False,
+            ))
+        wk_cases.append((
+            "wave12 unknown mesh rejected",
+            {"id": "w12-bad", "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_DoesNotExist",
+             "loc": [-600.0, -400.0, 0.0], "yawDeg": 0.0, "scale": 1.0},
+            True,
+        ))
+        for name, prop, want_err in wk_cases:
+            sh, serr = prop_shapes(prop, {})
+            ok = (bool(serr) == want_err) and (want_err or (len(sh) == 1 and sh[0].shape == (8, 3)))
+            fails += not ok
+            print(f"   {'ok  ' if ok else 'FAIL'} {name}: {serr or 'ok'}")
+    total = len(cases) + len(g_cases) + len(w_cases) + len(f_cases) + len(t_cases) + len(s_cases) + len(wk_cases)
     print(f"   -> selftest {'FAIL' if fails else 'OK'} ({total - fails}/{total})")
     return 1 if fails else 0
 

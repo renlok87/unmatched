@@ -390,6 +390,7 @@ describe('map kits on the real repo', () => {
         frames: [
           { kind: 'image', exists: true, servable: true },
           { kind: 'image', exists: true, servable: true },
+          { kind: 'image', exists: true, servable: true },
         ],
         report: { kind: 'markdown', exists: true, servable: true },
       });

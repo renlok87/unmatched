@@ -13,351 +13,448 @@
   "w": 310.333,
   "e": 310.333
  },
+ "ground": {
+  "mode": "runtime",
+  "material": "/Game/EnvKit/Ground/MI_EnvGround_GlobeTheatre",
+  "z": -1.0,
+  "frameOverlapUU": 2.0,
+  "insetUU": 0.0,
+  "splatRect": [
+   -820.0,
+   -560.0,
+   820.0,
+   470.0
+  ],
+  "splat": "unreal/Unmatched/Saved/EnvKit/GroundSources/Wave2/T_EnvGround_GlobeTheatre_Splat.png",
+  "splatSha256": "687087f2958c39af4a23e5756f688443566f3cd467390757925588ce1a5395d5",
+  "notes": "Custom themed 4-layer M_EnvGround for GlobeTheatre"
+ },
  "props": [
   {
-   "id": "playhouse-nw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/row-of-three-townhouses-c954dc27/SM_MK_RowOfThreeTownhousesC954dc27",
+   "id": "gl-canopy-n",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_GlobeCanopy",
    "loc": [
-    -295.0,
-    -432.0,
+    0,
+    -415,
     -3.0
    ],
-   "yawDeg": 90.0,
-   "scale": 0.11,
+   "yawDeg": 90,
+   "scale": 0.3618,
    "castShadow": false
   },
   {
-   "id": "playhouse-entry-n",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/arch-arched-entry-door-1c4aca9b/SM_MK_ArchArchedEntryDoor1c4aca9b",
+   "id": "gl-gallery-nw",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_TudorGallery",
    "loc": [
-    0.0,
-    -418.0,
+    -355,
+    -430,
     -3.0
    ],
-   "yawDeg": 90.0,
-   "scale": 0.62,
+   "yawDeg": 90,
+   "scale": 0.3453,
    "castShadow": false
   },
   {
-   "id": "playhouse-ne",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/heritage-brick-factory-block-with-chimney-bc93e137/SM_MK_HeritageBrickFactoryBlockWithChimneyBc93e137",
+   "id": "gl-gallery-ne",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_TudorGallery",
    "loc": [
-    300.0,
-    -436.0,
+    355,
+    -430,
     -3.0
    ],
-   "yawDeg": 90.0,
-   "scale": 0.048,
+   "yawDeg": 90,
+   "scale": 0.3453,
+   "castShadow": true
+  },
+  {
+   "id": "gl-gallery-w1",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_TudorGallery",
+   "loc": [
+    -640,
+    -170,
+    -3.0
+   ],
+   "yawDeg": 0,
+   "scale": 0.3381,
    "castShadow": false
   },
   {
-   "id": "lords-candles-n",
+   "id": "gl-gallery-w2",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_TudorGallery",
+   "loc": [
+    -640,
+    165,
+    -3.0
+   ],
+   "yawDeg": 0,
+   "scale": 0.3273,
+   "castShadow": false
+  },
+  {
+   "id": "gl-gallery-e1",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_TudorGallery",
+   "loc": [
+    640,
+    -170,
+    -3.0
+   ],
+   "yawDeg": 180,
+   "scale": 0.3381,
+   "castShadow": true
+  },
+  {
+   "id": "gl-gallery-e2",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_TudorGallery",
+   "loc": [
+    640,
+    165,
+    -3.0
+   ],
+   "yawDeg": 180,
+   "scale": 0.3273,
+   "castShadow": true
+  },
+  {
+   "id": "gl-bench-nw",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_TheatreBench",
+   "loc": [
+    -175,
+    -365,
+    -3.0
+   ],
+   "yawDeg": 90,
+   "scale": 0.3207,
+   "castShadow": false
+  },
+  {
+   "id": "gl-bench-ne",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_TheatreBench",
+   "loc": [
+    175,
+    -365,
+    -3.0
+   ],
+   "yawDeg": 90,
+   "scale": 0.3207,
+   "castShadow": true
+  },
+  {
+   "id": "gl-bench-w",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_TheatreBench",
+   "loc": [
+    -535,
+    20,
+    -3.0
+   ],
+   "yawDeg": 0,
+   "scale": 0.3207,
+   "castShadow": false
+  },
+  {
+   "id": "gl-bench-e",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Hero/SM_W12_TheatreBench",
+   "loc": [
+    535,
+    20,
+    -3.0
+   ],
+   "yawDeg": 180,
+   "scale": 0.3207,
+   "castShadow": true
+  },
+  {
+   "id": "gl-door-w",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/large_castle_door/SM_W12_LargeCastleDoor",
+   "loc": [
+    -545,
+    -285,
+    -3.0
+   ],
+   "yawDeg": 15,
+   "scale": 0.344,
+   "castShadow": false
+  },
+  {
+   "id": "gl-door-e",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/large_castle_door/SM_W12_LargeCastleDoor",
+   "loc": [
+    545,
+    -285,
+    -3.0
+   ],
+   "yawDeg": 165,
+   "scale": 0.344,
+   "castShadow": true
+  },
+  {
+   "id": "gl-statue-w",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/gothic_statue/SM_W12_GothicStatue",
+   "loc": [
+    -545,
+    275,
+    -3.0
+   ],
+   "yawDeg": 25,
+   "scale": 0.4368,
+   "castShadow": false
+  },
+  {
+   "id": "gl-statue-e",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/gothic_statue/SM_W12_GothicStatue",
+   "loc": [
+    545,
+    275,
+    -3.0
+   ],
+   "yawDeg": 155,
+   "scale": 0.4368,
+   "castShadow": true
+  },
+  {
+   "id": "gl-candles-nw",
    "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/brass_candleholders/SM_MK_BrassCandleholders",
    "loc": [
-    0.0,
-    -356.0,
+    -520,
+    -125,
     -3.0
    ],
-   "yawDeg": 90.0,
-   "scale": 0.42,
+   "yawDeg": 0,
+   "scale": 0.5028,
    "castShadow": false
   },
   {
-   "id": "bankside-oak-nw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/island_tree_01/SM_MK_IslandTree01",
+   "id": "gl-candles-ne",
+   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/brass_candleholders/SM_MK_BrassCandleholders",
    "loc": [
-    -668.0,
-    -365.0,
+    520,
+    -125,
     -3.0
    ],
-   "yawDeg": 28.0,
-   "scale": 0.28,
-   "castShadow": false
-  },
-  {
-   "id": "bankside-oak-ne",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/island_tree_01/SM_MK_IslandTree01",
-   "loc": [
-    668.0,
-    -365.0,
-    -3.0
-   ],
-   "yawDeg": -38.0,
-   "scale": 0.28,
+   "yawDeg": 180,
+   "scale": 0.5028,
    "castShadow": true
   },
   {
-   "id": "gate-brazier-nw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_lantern_01/SM_MK_WoodenLantern01",
+   "id": "gl-table-w",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/WoodenTable_01/SM_W12_WoodenTable01",
    "loc": [
-    -520.0,
-    -262.0,
+    -545,
+    130,
     -3.0
    ],
-   "yawDeg": 18.0,
-   "scale": 0.86,
+   "yawDeg": 0,
+   "scale": 0.7289,
    "castShadow": false
   },
   {
-   "id": "west-shrub-nw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/shrub_02/SM_MK_Shrub02",
-   "loc": [
-    -642.0,
-    -172.0,
-    -3.0
-   ],
-   "yawDeg": 90.0,
-   "scale": 0.24,
-   "castShadow": false
-  },
-  {
-   "id": "costume-trunk-w",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/treasure_chest/SM_MK_TreasureChest",
-   "loc": [
-    -578.0,
-    -40.0,
-    -3.0
-   ],
-   "yawDeg": 14.0,
-   "scale": 0.48,
-   "castShadow": false
-  },
-  {
-   "id": "wagon-lantern-w",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/brass-hurricane-lantern-c91f8ff4/SM_MK_BrassHurricaneLanternC91f8ff4",
-   "loc": [
-    -528.0,
-    105.0,
-    -3.0
-   ],
-   "yawDeg": 0.0,
-   "scale": 1.25,
-   "castShadow": false
-  },
-  {
-   "id": "prop-crates-w",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_crate_02/SM_MK_WoodenCrate02",
-   "loc": [
-    -618.0,
-    138.0,
-    -3.0
-   ],
-   "yawDeg": 82.0,
-   "scale": 0.56,
-   "castShadow": false
-  },
-  {
-   "id": "west-oak-sw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/island_tree_01/SM_MK_IslandTree01",
-   "loc": [
-    -662.0,
-    295.0,
-    -3.0
-   ],
-   "yawDeg": -18.0,
-   "scale": 0.26,
-   "castShadow": false
-  },
-  {
-   "id": "gate-brazier-ne",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_lantern_01/SM_MK_WoodenLantern01",
-   "loc": [
-    520.0,
-    -255.0,
-    -3.0
-   ],
-   "yawDeg": -18.0,
-   "scale": 0.86,
-   "castShadow": true
-  },
-  {
-   "id": "east-shrub-ne",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/shrub_02/SM_MK_Shrub02",
-   "loc": [
-    642.0,
-    -162.0,
-    -3.0
-   ],
-   "yawDeg": 90.0,
-   "scale": 0.24,
-   "castShadow": true
-  },
-  {
-   "id": "tavern-barrels-e",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_barrels_01/SM_MK_WoodenBarrels01",
-   "loc": [
-    618.0,
-    8.0,
-    -3.0
-   ],
-   "yawDeg": -16.0,
-   "scale": 0.24,
-   "castShadow": true
-  },
-  {
-   "id": "backstage-brazier-e",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/brass-hurricane-lantern-c91f8ff4/SM_MK_BrassHurricaneLanternC91f8ff4",
-   "loc": [
-    528.0,
-    125.0,
-    -3.0
-   ],
-   "yawDeg": 180.0,
-   "scale": 1.25,
-   "castShadow": true
-  },
-  {
-   "id": "backstage-bench-e",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/painted_wooden_bench/SM_MK_PaintedWoodenBench",
-   "loc": [
-    615.0,
-    178.0,
-    -3.0
-   ],
-   "yawDeg": 180.0,
-   "scale": 0.44,
-   "castShadow": true
-  },
-  {
-   "id": "east-oak-se",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/island_tree_01/SM_MK_IslandTree01",
-   "loc": [
-    662.0,
-    295.0,
-    -3.0
-   ],
-   "yawDeg": 42.0,
-   "scale": 0.26,
-   "castShadow": true
-  },
-  {
-   "id": "south-bench-sw",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/painted_wooden_bench/SM_MK_PaintedWoodenBench",
-   "loc": [
-    -292.0,
-    372.0,
-    -3.0
-   ],
-   "yawDeg": -90.0,
-   "scale": 0.24,
-   "castShadow": false
-  },
-  {
-   "id": "south-trunk-s",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/treasure_chest/SM_MK_TreasureChest",
-   "loc": [
-    -110.0,
-    370.0,
-    -3.0
-   ],
-   "yawDeg": 10.0,
-   "scale": 0.34,
-   "castShadow": false
-  },
-  {
-   "id": "south-bucket-s",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_bucket_01/SM_MK_WoodenBucket01",
-   "loc": [
-    55.0,
-    368.0,
-    -3.0
-   ],
-   "yawDeg": 0.0,
-   "scale": 0.36,
-   "castShadow": false
-  },
-  {
-   "id": "south-ale-barrel-s",
+   "id": "gl-barrel-e",
    "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wine_barrel_01/SM_MK_WineBarrel01",
    "loc": [
-    198.0,
-    370.0,
+    545,
+    130,
     -3.0
    ],
-   "yawDeg": -14.0,
-   "scale": 0.24,
+   "yawDeg": 160,
+   "scale": 0.3902,
+   "castShadow": true
+  },
+  {
+   "id": "gl-chest-nw",
+   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/treasure_chest/SM_MK_TreasureChest",
+   "loc": [
+    -530,
+    -350,
+    -3.0
+   ],
+   "yawDeg": 20,
+   "scale": 0.5175,
    "castShadow": false
   },
   {
-   "id": "south-fern-se",
-   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/fern_02/SM_MK_Fern02",
+   "id": "gl-tree-nw",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/tree_small_02/SM_W12_TreeSmall02",
    "loc": [
-    365.0,
-    366.0,
+    -685,
+    -385,
     -3.0
    ],
-   "yawDeg": 0.0,
-   "scale": 0.3,
+   "yawDeg": 30,
+   "scale": 0.3659,
    "castShadow": false
+  },
+  {
+   "id": "gl-tree-ne",
+   "mesh": "/Game/EnvKit/MapKitLibrary/Wave12/Models/tree_small_02/SM_W12_TreeSmall02",
+   "loc": [
+    685,
+    -385,
+    -3.0
+   ],
+   "yawDeg": 150,
+   "scale": 0.3659,
+   "castShadow": true
+  },
+  {
+   "id": "gl-s-bucket-w",
+   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_bucket_01/SM_MK_WoodenBucket01",
+   "loc": [
+    -250,
+    368,
+    -3.0
+   ],
+   "yawDeg": 15,
+   "scale": 0.3637,
+   "castShadow": true
+  },
+  {
+   "id": "gl-s-lantern-c",
+   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/Lantern_01/SM_MK_Lantern01",
+   "loc": [
+    0,
+    364,
+    -3.0
+   ],
+   "yawDeg": 0,
+   "scale": 0.6798,
+   "castShadow": true
+  },
+  {
+   "id": "gl-s-crate-e",
+   "mesh": "/Game/EnvKit/MapKitLibrary/StarterCC0/Models/wooden_crate_01/SM_MK_WoodenCrate01",
+   "loc": [
+    250,
+    368,
+    -3.0
+   ],
+   "yawDeg": -12,
+   "scale": 0.5721,
+   "castShadow": true
   }
  ],
  "lights": [
   {
-   "id": "gate-brazier-nw",
-   "type": "point",
-   "loc": [
-    -515,
-    -260,
-    88
-   ],
-   "colorSrgb": "#FF9C42",
-   "intensityCd": 52,
-   "radius": 380,
-   "castShadow": false
-  },
-  {
-   "id": "lords-gallery-candle",
+   "id": "heavens-stage-n",
    "type": "point",
    "loc": [
     0,
-    -345,
-    102
+    -380,
+    128
    ],
-   "colorSrgb": "#FFB258",
+   "colorSrgb": "#FFB65C",
+   "intensityCd": 80,
+   "radius": 310,
+   "castShadow": false
+  },
+  {
+   "id": "gallery-torch-nw",
+   "type": "point",
+   "loc": [
+    -520,
+    -125,
+    92
+   ],
+   "colorSrgb": "#FFA246",
+   "intensityCd": 70,
+   "radius": 320,
+   "castShadow": false
+  },
+  {
+   "id": "gallery-torch-ne",
+   "type": "point",
+   "loc": [
+    520,
+    -125,
+    92
+   ],
+   "colorSrgb": "#FFA246",
+   "intensityCd": 70,
+   "radius": 320,
+   "castShadow": false
+  },
+  {
+   "id": "pit-lantern-sw",
+   "type": "point",
+   "loc": [
+    -535,
+    195,
+    86
+   ],
+   "colorSrgb": "#FF9A40",
    "intensityCd": 64,
-   "radius": 420,
+   "radius": 320,
    "castShadow": false
   },
   {
-   "id": "gate-brazier-ne",
+   "id": "pit-lantern-se",
    "type": "point",
    "loc": [
-    515,
-    -255,
-    88
+    535,
+    195,
+    86
    ],
-   "colorSrgb": "#FF9E44",
-   "intensityCd": 50,
-   "radius": 380,
-   "castShadow": false
-  },
-  {
-   "id": "wagon-lantern-west",
-   "type": "point",
-   "loc": [
-    -525,
-    105,
-    82
-   ],
-   "colorSrgb": "#FFA84E",
-   "intensityCd": 54,
-   "radius": 390,
-   "castShadow": false
-  },
-  {
-   "id": "backstage-brazier-east",
-   "type": "point",
-   "loc": [
-    525,
-    125,
-    84
-   ],
-   "colorSrgb": "#FFA046",
-   "intensityCd": 52,
-   "radius": 390,
+   "colorSrgb": "#FF9A40",
+   "intensityCd": 64,
+   "radius": 320,
    "castShadow": false
   }
  ],
- "fx": [],
- "notes": "Globe Theatre (1337x866 standard) Wave-2 Starter-CC0 perimeter layout: Elizabethan timber playhouse walls, Bankside oak corners, costume trunks, ale casks, brass candlestands, and <= 23 UU south lane."
+ "fx": [
+  {
+   "id": "gl-fl-n1",
+   "system": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+   "loc": [
+    -115,
+    -375,
+    42
+   ],
+   "yawDeg": 0,
+   "scale": 0.44,
+   "seed": 12031,
+   "warmupS": 2.0,
+   "reducedMotion": "freeze"
+  },
+  {
+   "id": "gl-fl-n2",
+   "system": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+   "loc": [
+    115,
+    -375,
+    42
+   ],
+   "yawDeg": 0,
+   "scale": 0.44,
+   "seed": 12032,
+   "warmupS": 2.0,
+   "reducedMotion": "freeze"
+  },
+  {
+   "id": "gl-fl-w",
+   "system": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+   "loc": [
+    -520,
+    -125,
+    42
+   ],
+   "yawDeg": 0,
+   "scale": 0.4,
+   "seed": 12033,
+   "warmupS": 2.0,
+   "reducedMotion": "freeze"
+  },
+  {
+   "id": "gl-fl-e",
+   "system": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+   "loc": [
+    520,
+    -125,
+    42
+   ],
+   "yawDeg": 0,
+   "scale": 0.4,
+   "seed": 12034,
+   "warmupS": 2.0,
+   "reducedMotion": "freeze"
+  }
+ ],
+ "notes": "Globe Theatre Elizabethan Bankside diorama: starry Heavens stage canopy, 3-tier half-timbered Tudor galleries, theatre benches, glowing stage candelabra, and warm playhouse lanterns."
 }
