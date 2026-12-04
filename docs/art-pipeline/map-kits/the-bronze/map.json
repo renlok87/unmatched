@@ -4,7 +4,7 @@
   "boardName": "The Bronze",
   "boardNameRu": "Клуб «Бронза»",
   "set": "Buffy the Vampire Slayer",
-  "boardId": "scraped-10",
+  "boardId": "c1926fd99bb119fadc0db4fe1",
   "deTopology": {
     "field": "TheBronze",
     "cells": 35,
@@ -16,7 +16,9 @@
       "pink",
       "violet",
       "violet-dark"
-    ]
+    ],
+    "edges": 49,
+    "starts": 4
   },
   "heroes": [
     "Angel",
@@ -40,7 +42,14 @@
   "backdropRu": "Рекомендуемый режим — lit3d (по образцу Баскервиль-холла и Сарпедона P8) ради объёмного параллакса кирпичного склада клуба, сценических ферм с софитами, мезонинного балкона, западного дома с пожарными лестницами и объёмных надгробий кладбища Саннидейла; южная кромка переулка строго ≤ 25 UU над Z=0. Профиль отката — paste.",
   "scopeNoteRu": "Полный визуальный аудит эскиза, каталог 38 фотореалистичных PBR-пропсов и реестр живых проверенных бесплатных CC0/CC-BY ассетов (2026-12-04; 1 кастомный скульпт — скорбящий каменный ангел кладбища Саннидейла). Топология графа (35 клеток, 6 зон) и профиль UE5 ещё не заведены; status.json не создаётся до 3D-производства.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/V4Y0JM2LzZaJrUnl6mKoH.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/the-bronze/the-bronze-movement.png",
+      "title": "Схема графа перемещения Клуб «Бронза» (35 клеток, 49 связей, 6 зон, 4 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
@@ -59,5 +68,6 @@
     },
     "audioTonic": "A (A Minor / A Phrygian 1990s shoegaze/alt-rock bass pulse + nocturnal graveyard wind, 102-112 BPM)",
     "ambientPointSfxMax": 3
-  }
+  },
+  "graphFile": "the-bronze.graph.json"
 }

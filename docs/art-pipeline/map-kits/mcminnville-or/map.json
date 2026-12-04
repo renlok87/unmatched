@@ -4,7 +4,7 @@
   "boardName": "McMinnville OR",
   "boardNameRu": "Макминнвилл, Орегон",
   "set": "Adventures: Tales to Amaze",
-  "boardId": "scraped-21-mcminnville-or",
+  "boardId": "cb5918857c5d81b6533a7651a",
   "deTopology": {
     "field": "McMinnvilleOR",
     "cells": 42,
@@ -18,7 +18,10 @@
       1637,
       1131
     ],
-    "coopMechanicsNoteRu": "Большая кооперативная доска 1637×1131 px (505×405 мм, 42 клетки, 10 зон, 5 стартов включая спавн злодея в центре). В кооперативном сценарии Martian Invader все 8 пронумерованных кукурузных полей (1–8: 1 СЗ, 2 СВ, 3 В-центр, 4 центр, 5 Ю-центр, 6 С-центр, 7 ЮЗ, 8 ЮВ) служат полями высадки жетонов пришельцев (Alien Fields), которые не являются бойцами, не блокируют перемещение и при истощении запаса двигают трек угрозы (Threat Track)."
+    "coopMechanicsNoteRu": "Большая кооперативная доска 1637×1131 px (505×405 мм, 42 клетки, 10 зон, 5 стартов включая спавн злодея в центре). В кооперативном сценарии Martian Invader все 8 пронумерованных кукурузных полей (1–8: 1 СЗ, 2 СВ, 3 В-центр, 4 центр, 5 Ю-центр, 6 С-центр, 7 ЮЗ, 8 ЮВ) служат полями высадки жетонов пришельцев (Alien Fields), которые не являются бойцами, не блокируют перемещение и при истощении запаса двигают трек угрозы (Threat Track).",
+    "edges": 67,
+    "starts": 5,
+    "alienFields": 8
   },
   "heroes": [
     "Annie Christmas",
@@ -56,7 +59,14 @@
   "backdropRu": "Основной режим — paste (зарегистрированная фотореалистичная плита пашни/долины Орегона PlateA 4096×2048 + outpaint PlateB с AnimMask + 40 внешних 3D-пропсов по расширенному подносу T2-LG: halfX=880, halfY=570, offsetY=-50, рамка ASSET-MAP-FRAME-002-LG |X|≤569.67, |Y|≤401.00). Южная ближняя полоса |X|<569.67, Y>401.00 жёстко ограничена высотой ≤25 UU (тыквы, низкие ящики, шины, декали). Резервный профиль отката — lit3d.",
   "scopeNoteRu": "Полный визуальный аудит и производственный чертёж (версия 2026-12-04) по эталону Marmoreal ENV-U16 и Soho Review-28. Содержит 40 пропсов (38/40 из живых бесплатных CC0/CC-BY и процедурных источников, только 2 кастомных ретро-объекта НЛО). Исходный скетч не коммитится в git (ENV-U3); ссылка зафиксирована в referenceImageUrl.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/AdZlxbFtVzkMSwqnCOvag.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/mcminnville-or/mcminnville-or-movement.png",
+      "title": "Схема графа перемещения Макминнвилл, Орегон (42 клетки, 67 связей, 10 зон, 5 стартов)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
@@ -89,5 +99,6 @@
     },
     "audioTonic": "A (A Mixolydian / A Natural Minor, 84-94 BPM)",
     "ambientPointSfxMax": 3
-  }
+  },
+  "graphFile": "mcminnville-or.graph.json"
 }

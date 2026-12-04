@@ -4,7 +4,7 @@
   "boardName": "Sunnydale High",
   "boardNameRu": "Школа Саннидейла",
   "set": "Buffy the Vampire Slayer",
-  "boardId": "scraped-9",
+  "boardId": "cad1925510ba0beb4756ec753",
   "deTopology": {
     "field": "SunnydaleHigh",
     "cells": 31,
@@ -16,7 +16,9 @@
       "pink",
       "violet",
       "yellow"
-    ]
+    ],
+    "edges": 45,
+    "starts": 4
   },
   "heroes": [
     "Angel",
@@ -40,7 +42,14 @@
   "backdropRu": "Рекомендуемый режим — lit3d (по образцу Баскервиль-холла и Сарпедона P8) ради живого 3D-параллакса диагонального разреза школы, аркады в стиле испанской миссии, высокой библиотеки с мезонином и стальной книжной клеткой, рядов шкафчиков и склоняющихся калифорнийских пальм; южная кромка строго ≤ 25 UU над Z=0 со срезом тротуара и уходящей в сумерки трещиной Адской Пасти. Профиль отката — paste.",
   "scopeNoteRu": "Полный визуальный аудит эскиза, каталог 38 фотореалистичных PBR-пропсов и реестр живых проверенных бесплатных CC0/CC-BY ассетов (2026-12-04; 1 кастомная реликвия — барельеф демонического бассейна Адской Пасти). Топология графа (31 клетка, 6 зон) и профиль UE5 ещё не заведены; status.json не создаётся до 3D-производства.",
   "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/5lMUyg19O1xOwO2Ocq_dT.webp",
-  "concepts": [],
+  "concepts": [
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/sunnydale-high/sunnydale-high-movement.png",
+      "title": "Схема графа перемещения Школа Саннидейла (31 клетка, 45 связей, 6 зон, 4 старта)",
+      "status": "verified"
+    }
+  ],
   "propsFile": "props.json",
   "auditFile": "audit.md",
   "sourcingFile": "sourcing.json",
@@ -59,5 +68,6 @@
     },
     "audioTonic": "A (A Dorian / A Minor 1990s surf-goth guitar & twilight campus ambience, 90-98 BPM)",
     "ambientPointSfxMax": 3
-  }
+  },
+  "graphFile": "sunnydale-high.graph.json"
 }
