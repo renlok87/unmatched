@@ -1,0 +1,1125 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "santas-workshop",
+  "boardName": "Santa's Workshop",
+  "boardNameRu": "Мастерская Санты",
+  "set": "Battle of Legends, Volume Three",
+  "styleEn": "photorealistic tactile artisanal Nordic timber, red-brick hearth, forged-iron & tarnished-brass craft workshop PBR tabletop diorama set in a snowbound Arctic Norway spruce courtyard under subtle midnight Aurora Borealis; oiled pine workbenches, real steel woodworking planes and saws, waxed-canvas mechanical conveyor, matte brown kraft-paper and woven-linen twine parcels, antique carved oak sleigh and medieval wooden parcel catapult; Marmoreal & Soho Review-28 tactile realism bar, strictly non-cartoon and zero glossy plastic Christmas kitsch",
+  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 55 UU = 1.8 m human; exterior Norway spruces compressed 0.18-0.24x)",
+  "sourcingFile": "sourcing.json",
+  "auditFile": "audit.md",
+  "props": [
+    {
+      "key": "nordic-timber-workshop-wall",
+      "nameRu": "Скандинавская бревенчато-брусовая стена",
+      "nameEn": "Nordic heavy-timber workshop exterior wall",
+      "descEn": "thick hand-hewn dark stained spruce timber workshop perimeter wall with forged iron corner braces, frost-rimmed mullioned glass windows and heavy wind-packed Arctic snow eaves",
+      "descRu": "Мощная наружная стена мастерской из тёсаного скандинавского бруса с коваными стяжками, заиндевелыми окнами и шапкой снега на свесах",
+      "role": "backdrop",
+      "zone": "north, west & east shell",
+      "sizeM": [
+        6.0,
+        0.7,
+        4.8
+      ],
+      "material": "hand-hewn stained spruce timber, forged iron, frosted glass, snow",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_north",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "stained_pine",
+        "Planks040",
+        "Ice003",
+        "Snow010A"
+      ],
+      "sourcingKeys": [
+        "proc_nordic_workshop_shell"
+      ]
+    },
+    {
+      "key": "brick-fireplace-masonry-hearth",
+      "nameRu": "Кирпичный скандинавский камин-очаг",
+      "nameEn": "Nordic red-brick masonry hearth fireplace",
+      "descEn": "tall soot-kissed aged red-brick Nordic masonry hearth with arched cast-iron firebox, stacked split birch logs, glowing ember bed and warm lively fire (Stylish_Fire_VFX Niagara)",
+      "descRu": "Высокий скандинавский кирпичный камин-очаг с чугунной топкой, берёзовыми поленьями и живым огнём (носитель west-brick-hearth-fire)",
+      "role": "animated",
+      "zone": "west brick craft floor (red)",
+      "sizeM": [
+        2.2,
+        1.3,
+        3.6
+      ],
+      "material": "soot-aged red brick, cast iron grate, split logs, embers",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 9500,
+      "placement": "perimeter_west",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Bricks105",
+        "red_brick_03",
+        "Metal009",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "ph_scandinavian_masonry_heater",
+        "reuse_fab_ai_allowed_fire_snow_vfx"
+      ]
+    },
+    {
+      "key": "elevated-wrapping-loft-mezzanine",
+      "nameRu": "Северная антресоль-галерея упаковки",
+      "nameEn": "Elevated timber wrapping loft mezzanine",
+      "descEn": "heavy hewn-pine mezzanine gallery spanning the north workshop wall with worn floorboards, chamfered posts, rope-and-timber railing and drop-off edges matching the sketch's north loft",
+      "descRu": "Приподнятая деревянная галерея-антресоль вдоль северной стены с потёртыми половицами и краями сброса подарков",
+      "role": "backdrop",
+      "zone": "north loft (biege)",
+      "sizeM": [
+        8.5,
+        2.8,
+        3.2
+      ],
+      "material": "worn pine planks, heavy oak beams, forged iron brackets",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_north",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Planks040",
+        "WoodFloor051",
+        "oak_wood_planks",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "proc_nordic_workshop_shell"
+      ]
+    },
+    {
+      "key": "l-shaped-belt-conveyor-assembly",
+      "nameRu": "Механизированный Г-образный конвейер",
+      "nameEn": "Artisanal waxed-canvas & iron belt conveyor",
+      "descEn": "heavy dark-iron and tarnished-brass roller conveyor assembly fitted with a thick stitched waxed-canvas belt turning 90 degrees around forged guide rollers, continuing the board's iconic conveyor mechanic",
+      "descRu": "Ковано-латунный ленточный конвейер с плотной вощёной брезентовой лентой и 90° поворотом (визуальный якорь механики конвейера)",
+      "role": "animated",
+      "zone": "center-north & south-east conveyor",
+      "sizeM": [
+        1.4,
+        4.2,
+        0.95
+      ],
+      "material": "forged black iron, tarnished brass rollers, dark waxed canvas",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 10000,
+      "placement": "perimeter_north",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal009",
+        "Metal048A",
+        "Fabric030",
+        "oak_wood_planks"
+      ],
+      "sourcingKeys": [
+        "is_belt_conveyor_straight",
+        "is_belt_conveyor_curve_90"
+      ]
+    },
+    {
+      "key": "giant-timber-gift-pit-bin",
+      "nameRu": "Бревенчатый бункер Ямы подарков",
+      "nameEn": "Timber-walled giant gift bin enclosure",
+      "descEn": "recessed heavy plank timber shipping crib packed with matte kraft-paper, forest-linen and burgundy cloth parcels tied with hemp twine along the NE perimeter edge",
+      "descRu": "Массивный деревянный короб Ямы подарков (Gift Bin, жёлтая зона СВ) с наваленными крафтовыми и льняными свёртками",
+      "role": "hero",
+      "zone": "northeast gift pit (yellow)",
+      "sizeM": [
+        4.2,
+        4.2,
+        1.5
+      ],
+      "material": "heavy timber planks, kraft paper, woven linen, hemp twine",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 8000,
+      "placement": "perimeter_east",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Planks040",
+        "Cardboard002",
+        "Fabric061",
+        "rough_linen"
+      ],
+      "sourcingKeys": [
+        "proc_nordic_workshop_shell"
+      ]
+    },
+    {
+      "key": "wooden-parcel-catapult-launcher",
+      "nameRu": "Деревянная катапульта посылки подарков",
+      "nameEn": "Wooden torsion parcel-launching catapult",
+      "descEn": "authentic oiled-oak medieval torsion catapult with twisted hemp rope skeins, forged iron ratchet gear and a twine-wrapped kraft parcel resting in its throwing cradle — directly matching the SE corner of the sketch",
+      "descRu": "Реалистичная дубовая торсионная катапульта с крафтовым подарком в ложке — точное соответствие механизму в ЮВ углу скетча (выбрасывает бойца в Яму подарков!)",
+      "role": "animated",
+      "zone": "southeast loading bay (blue)",
+      "sizeM": [
+        2.2,
+        2.8,
+        2.0
+      ],
+      "material": "oiled oak timber, twisted hemp rope, forged iron ratchet, kraft parcel",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 10000,
+      "placement": "perimeter_east",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "oak_wood_planks",
+        "Wood051",
+        "Metal009",
+        "rough_linen"
+      ],
+      "sourcingKeys": [
+        "sf_wooden_catapult_gomtei"
+      ]
+    },
+    {
+      "key": "santas-rolltop-letter-desk",
+      "nameRu": "Дубовый стол писем Санты",
+      "nameEn": "Santa's antique oak roll-top letter desk",
+      "descEn": "massive carved dark-oak roll-top writing desk with open tambour pigeonholes stuffed with linen envelopes, brass inkwell and warm desk oil lamp matching the SW office of the sketch",
+      "descRu": "Массивный дубовый письменный стол с открытой шторкой и ячейками для писем в ЮЗ кабинете Санты со скетча",
+      "role": "hero",
+      "zone": "southwest Santa's office (green-light)",
+      "sizeM": [
+        1.7,
+        0.95,
+        1.35
+      ],
+      "material": "aged dark oak, tarnished brass pulls, linen parchment",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 8000,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Wood066",
+        "Metal048A",
+        "Paper005"
+      ],
+      "sourcingKeys": [
+        "is_rolltop_desk_open"
+      ]
+    },
+    {
+      "key": "naughty-nice-parchment-scroll",
+      "nameRu": "Свиток списка «Хороших и Плохих»",
+      "nameEn": "Continuous unfurling parchment wish-list scroll",
+      "descEn": "long curling ribbon of cream rag-linen parchment inked with neat sepia calligraphy snaking from Santa's oak desk across the timber floorboards (ultra-low profile <= 6 UU)",
+      "descRu": "Длинный вьющийся пергаментный свиток со списком, протянутый от стола Санты через ЮЗ порог (высота ≤6 UU)",
+      "role": "dressing",
+      "zone": "southwest office (green-light/green-dark)",
+      "sizeM": [
+        2.6,
+        0.65,
+        0.12
+      ],
+      "material": "aged cream rag parchment, sepia ink",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 2500,
+      "placement": "perimeter_south_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Paper005",
+        "rough_linen"
+      ],
+      "sourcingKeys": [
+        "proc_naughty_nice_scroll"
+      ]
+    },
+    {
+      "key": "nordic-carved-wooden-sleigh",
+      "nameRu": "Резные скандинавские дубовые сани",
+      "nameEn": "Nordic carved oak & wrought-iron sleigh",
+      "descEn": "tactile artisanal Nordic cargo sleigh crafted from oiled dark oak, hand-forged curved iron runners, aged deep-crimson wool seat blanket and heavy burlap mail sacks parked in the snowy east courtyard",
+      "descRu": "Реалистичные скандинавские грузовые сани из промасленного дуба с коваными полозьями и джутовыми мешками в заснеженном восточном дворе (НОЛЬ пластика!)",
+      "role": "hero",
+      "zone": "east snowy loading yard",
+      "sizeM": [
+        1.8,
+        3.4,
+        1.55
+      ],
+      "material": "oiled dark oak, forged iron runners, coarse crimson wool, burlap",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 10000,
+      "placement": "perimeter_east",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood051",
+        "oak_wood_planks",
+        "Metal009",
+        "hessian_230",
+        "Fabric030"
+      ],
+      "sourcingKeys": [
+        "is_wooden_sleigh_sack"
+      ]
+    },
+    {
+      "key": "snow-laden-norway-spruce",
+      "nameRu": "Заснеженная норвежская ель",
+      "nameEn": "Heavy snow-laden Norway spruce tree",
+      "descEn": "tall boreal Norway spruce with dark drooping needle boughs heavily burdened with crisp moonlit Arctic snow flanking the exterior workshop walls",
+      "descRu": "Высокие заснеженные норвежские ели внешнего арктического двора с мягким сиянием северного сияния на снегу",
+      "role": "animated",
+      "zone": "north, east & west snow forest",
+      "sizeM": [
+        4.4,
+        4.4,
+        10.5
+      ],
+      "material": "knotted pine bark, dark conifer needles, crisp snow cap",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 45000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "knotted_pine_bark",
+        "LeafSet024",
+        "Snow010A"
+      ],
+      "sourcingKeys": [
+        "is_norway_spruce",
+        "ph_fir_tree_01"
+      ]
+    },
+    {
+      "key": "carpenter-joinery-workbench",
+      "nameRu": "Столярный верстак с тисками",
+      "nameEn": "Heavy oak carpenter joinery workbench",
+      "descEn": "thick scarred beech-and-oak woodworker bench with wooden leg vise, dog holes, curled pine shavings and hand tools along the north loft and west wall",
+      "descRu": "Массивный столярный верстак со следами стамесок и стружкой в мастерской",
+      "role": "hero",
+      "zone": "north loft & west bay",
+      "sizeM": [
+        2.2,
+        0.85,
+        0.9
+      ],
+      "material": "scarred oiled oak, coated pine, forged iron vise screw",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 6000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "oak_wood_planks",
+        "coated_pine",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "is_carpenter_workbench"
+      ]
+    },
+    {
+      "key": "artisanal-wrapped-gift-parcels",
+      "nameRu": "Крафтовые и льняные посылки-подарки",
+      "nameEn": "Artisanal kraft-paper & woven-linen gift parcels",
+      "descEn": "tactile brown kraft-paper, muted pine-green and oxblood-red cloth wrapped gift parcels tied with coarse hemp twine and wax seals (matte roughness 0.80–0.92, strictly zero shiny plastic)",
+      "descRu": "Реалистичные подарки в матовой крафт-бумаге и льняной ткани с пеньковой бечёвкой и сургучом (низкие стопки ≤18 UU на южном крае)",
+      "role": "dressing",
+      "zone": "gift pit, loft & conveyor",
+      "sizeM": [
+        0.95,
+        0.95,
+        0.55
+      ],
+      "material": "brown kraft paper, matte woven linen, hemp twine",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_south_near",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Cardboard002",
+        "Paper005",
+        "rough_linen",
+        "Fabric061"
+      ],
+      "sourcingKeys": [
+        "is_wrapped_gift_boxes",
+        "ph_cardboard_box_01"
+      ]
+    },
+    {
+      "key": "timber-loft-staircase",
+      "nameRu": "Столярная лестница на антресоль",
+      "nameEn": "Heavy timber loft access staircase",
+      "descEn": "sturdy worn pine staircase with thick treads and mortised stringers rising to the elevated north wrapping gallery on the NW and central-east edges of the sketch",
+      "descRu": "Массивная деревянная лестница с потёртыми ступенями на северную антресоль (видна на З и ЦВ скетча)",
+      "role": "backdrop",
+      "zone": "northwest & north-east loft access",
+      "sizeM": [
+        1.8,
+        2.8,
+        3.0
+      ],
+      "material": "worn oiled pine timber, forged iron bolts",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 6500,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "oak_wood_planks",
+        "coated_pine",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "is_timber_stair_landing"
+      ]
+    },
+    {
+      "key": "brick-workshop-chimney-stack",
+      "nameRu": "Кирпичная печная труба со снегом",
+      "nameEn": "Snow-capped brick workshop chimney stack",
+      "descEn": "tall aged red-brick hearth chimney stack rising above the NW timber roof eave with clay pots, crusty snow drift on the ledge and gentle curling woodsmoke",
+      "descRu": "Кирпичная дымовая труба над западным камином с шапкой снега и мягким белёсым дымом Niagara",
+      "role": "animated",
+      "zone": "northwest roofline",
+      "sizeM": [
+        1.6,
+        1.6,
+        5.4
+      ],
+      "material": "soot-aged red brick, clay chimney pots, snow cap",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 5000,
+      "placement": "perimeter_northwest",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bricks105",
+        "red_brick_03",
+        "Snow010A"
+      ],
+      "sourcingKeys": [
+        "is_brick_chimney_pots"
+      ]
+    },
+    {
+      "key": "vintage-woodworking-lathe",
+      "nameRu": "Винтажный токарный станок по дереву",
+      "nameEn": "Vintage cast-iron woodworking lathe",
+      "descEn": "heavy 19th-century cast-iron and brass belt-driven woodworking lathe turning a spruce toy spindle above a bed of curled wood shavings",
+      "descRu": "Тяжёлый чугунно-латунный токарный станок для вытачивания деревянных игрушек в северной зоне мастерской",
+      "role": "hero",
+      "zone": "north craft gallery (biege)",
+      "sizeM": [
+        1.8,
+        0.75,
+        1.25
+      ],
+      "material": "dark cast iron, tarnished brass handwheels, pine spindle",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 7500,
+      "placement": "perimeter_north",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Metal048A",
+        "oak_wood_planks"
+      ],
+      "sourcingKeys": [
+        "is_engine_lathe"
+      ]
+    },
+    {
+      "key": "cast-iron-wood-stove",
+      "nameRu": "Чугунная дровяная печь-буржуйка",
+      "nameEn": "Nordic cast-iron wood-burning stove",
+      "descEn": "black cast-iron workshop wood stove with soot-rimmed glass firebox glowing warm amber and stovepipe flue rising through the timber wall",
+      "descRu": "Чёрная чугунная дровяная печь с тёплым отблеском углей возле кабинета Санты",
+      "role": "animated",
+      "zone": "west wall (red/green-light)",
+      "sizeM": [
+        0.75,
+        0.75,
+        1.35
+      ],
+      "material": "matte black cast iron, glowing embers, brick hearth pad",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 5000,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Bricks105"
+      ],
+      "sourcingKeys": [
+        "is_wood_burning_stove"
+      ]
+    },
+    {
+      "key": "brass-conveyor-gear-motor",
+      "nameRu": "Латунно-чугунный привод конвейера",
+      "nameEn": "Brass & cast-iron conveyor gear drive",
+      "descEn": "heavy exposed helical-bevel gearbox and brass flywheel housing mounted on the timber conveyor frame driving the workshop parcel belt",
+      "descRu": "Чугунно-латунный редуктор привода ленточного конвейера на северном стыке",
+      "role": "animated",
+      "zone": "north conveyor head",
+      "sizeM": [
+        0.95,
+        0.85,
+        0.9
+      ],
+      "material": "patinated bronze, tarnished brass, forged black iron",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 5000,
+      "placement": "perimeter_north",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal048A",
+        "Metal008",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "is_conveyor_gear_motor"
+      ]
+    },
+    {
+      "key": "hardware-tool-pegboard-rack",
+      "nameRu": "Настенный щит со столярным инструментом",
+      "nameEn": "Workshop wooden tool rack pegboard",
+      "descEn": "oil-stained wooden workshop wall pegboard neatly hung with chisels, calipers, hammers and mallets along the north loft wall",
+      "descRu": "Деревянный настенный щит со стамесками, молотками и ключами на стене антресоли (виден на скетче)",
+      "role": "dressing",
+      "zone": "north loft wall",
+      "sizeM": [
+        1.8,
+        0.15,
+        1.2
+      ],
+      "material": "oiled dark wood, forged steel tools",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "is_pegboard_wall"
+      ]
+    },
+    {
+      "key": "oak-stump-blacksmith-anvil",
+      "nameRu": "Наковальня на дубовой колоде",
+      "nameEn": "Forged anvil on banded oak stump",
+      "descEn": "scarred forged-iron workshop anvil banded to a thick bark-clad oak chopping block for bending sleigh runners and toy hardware",
+      "descRu": "Кованая наковальня на массивной дубовой колоде у кирпичного очага",
+      "role": "dressing",
+      "zone": "west hearth craft bay (red)",
+      "sizeM": [
+        0.7,
+        0.7,
+        0.92
+      ],
+      "material": "forged scarred steel, rough oak bark, iron bands",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Metal038",
+        "Bark012",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "is_anvil_oak_stump"
+      ]
+    },
+    {
+      "key": "hand-carved-wooden-toys",
+      "nameRu": "Резные деревянные игрушки ручной работы",
+      "nameEn": "Hand-carved oiled hardwood toys",
+      "descEn": "artisanal hand-carved wooden elephant figurine and turned walnut-and-pine chess pieces curing in linseed oil atop the joinery workbench (zero cartoon plastic)",
+      "descRu": "Точёные и резные деревянные фигурки (слон, шахматы) под льняным маслом на верстаке — аутентичное ремесло вместо пластика",
+      "role": "dressing",
+      "zone": "north & west benches",
+      "sizeM": [
+        0.55,
+        0.45,
+        0.32
+      ],
+      "material": "hand-carved oiled pine and walnut wood",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Wood066",
+        "coated_pine"
+      ],
+      "sourcingKeys": [
+        "ph_carved_wooden_elephant",
+        "ph_chess_set"
+      ]
+    },
+    {
+      "key": "wooden-rocking-horse-craft",
+      "nameRu": "Резная деревянная лошадка-качалка",
+      "nameEn": "Handcrafted wooden rocking horse",
+      "descEn": "unfinished natural sanded pine and oak rocking horse with stitched brown leather saddle resting beside the joinery bench awaiting delivery",
+      "descRu": "Шлифованная сосновая лошадка-качалка с кожаным седлом ручной работы возле верстака",
+      "role": "dressing",
+      "zone": "north loft & gift bay",
+      "sizeM": [
+        0.55,
+        1.15,
+        0.85
+      ],
+      "material": "sanded pine wood, stitched worn leather, dark oak rockers",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 5000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "coated_pine",
+        "Wood051",
+        "Leather030"
+      ],
+      "sourcingKeys": [
+        "is_wooden_rocking_horse"
+      ]
+    },
+    {
+      "key": "folding-workshop-sawhorse",
+      "nameRu": "Столярные козлы с досками",
+      "nameEn": "Timber workshop folding sawhorse",
+      "descEn": "sawdust-dusted pine carpenter sawhorse supporting fresh-planed spruce boards beside the workbench",
+      "descRu": "Припорошённые опилками столярные козлы с досками у западной стены",
+      "role": "dressing",
+      "zone": "west craft floor",
+      "sizeM": [
+        1.1,
+        0.6,
+        0.8
+      ],
+      "material": "rough pine timber, sawdust",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2200,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "coated_pine",
+        "Planks023A"
+      ],
+      "sourcingKeys": [
+        "is_workshop_sawhorse"
+      ]
+    },
+    {
+      "key": "bench-vice-and-hand-plane",
+      "nameRu": "Чугунные тиски и рубанок №4",
+      "nameEn": "Cast-iron bench vice and No. 4 hand plane",
+      "descEn": "heavy cast-iron mechanic vise bolted to workbench beside a traditional steel-and-rosewood No. 4 smoothing plane with brass adjustment wheel",
+      "descRu": "Чугунные тиски и классический столярный рубанок с латунным винтом на верстаке",
+      "role": "dressing",
+      "zone": "north workbench",
+      "sizeM": [
+        0.45,
+        0.4,
+        0.25
+      ],
+      "material": "cast iron, oiled hardwood handle, tarnished brass",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Wood051",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph_bench_vice_01",
+        "ph_hand_plane_no4"
+      ]
+    },
+    {
+      "key": "carpenters-hand-saw-tools",
+      "nameRu": "Столярные пилы (ножовка и обушковая)",
+      "nameEn": "Carpenter handsaw and brass-back dovetail saw",
+      "descEn": "tempered-steel 450 mm carpenter handsaw and fine 240 mm brass-backed dovetail saw laid across sawn pine offcuts",
+      "descRu": "Столярная ножовка и пила с латунным обушком для тонкого шипового соединения",
+      "role": "dressing",
+      "zone": "north workbench",
+      "sizeM": [
+        0.55,
+        0.22,
+        0.08
+      ],
+      "material": "polished spring steel, tarnished brass spine, hardwood grip",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2200,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal012",
+        "Metal048A",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "is_carpenters_hand_saw",
+        "is_dovetail_saw_brass"
+      ]
+    },
+    {
+      "key": "office-wall-chalkboard",
+      "nameRu": "Меловая доска кабинета Санты",
+      "nameEn": "Framed green slate office chalkboard",
+      "descEn": "weathered oak-framed dark green slate chalkboard dusted with chalk tallies and delivery route notes mounted on the SW office wall (visible on sketch)",
+      "descRu": "Тёмно-зелёная меловая доска в дубовой раме на западной стене кабинета Санты (видна в ЮЗ углу скетча)",
+      "role": "dressing",
+      "zone": "southwest Santa's office (green-light)",
+      "sizeM": [
+        1.4,
+        0.15,
+        1.05
+      ],
+      "material": "dark green slate, oiled oak frame, chalk dust",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2200,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph_standing_chalkboard_01"
+      ]
+    },
+    {
+      "key": "wrapping-paper-burlap-rolls",
+      "nameRu": "Рулоны крафт-бумаги и льняной ткани",
+      "nameEn": "Kraft paper and matte linen wrapping rolls",
+      "descEn": "standing and horizontal bolts of matte kraft wrapping paper, muted pine-green and crimson dotted cotton fabric leaning beside the loft stairs (matching the sketch)",
+      "descRu": "Рулоны матовой крафт-бумаги и хвойно-бордового хлопка у лестницы и на северном лофте (видны на скетче)",
+      "role": "dressing",
+      "zone": "north loft & west red bay",
+      "sizeM": [
+        0.9,
+        0.55,
+        0.72
+      ],
+      "material": "matte kraft paper, woven cotton-linen, wooden dowels",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2000,
+      "placement": "perimeter_south_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Cardboard002",
+        "Fabric061",
+        "Paper005",
+        "rough_linen"
+      ],
+      "sourcingKeys": [
+        "proc_naughty_nice_scroll"
+      ]
+    },
+    {
+      "key": "stacked-wooden-shipping-crates",
+      "nameRu": "Сосновые экспедиционные ящики",
+      "nameEn": "Stamped pine shipping crates",
+      "descEn": "weathered slatted Nordic pine cargo crates stenciled for Polar Express dispatch, single-tier height <= 18 UU along south near-band",
+      "descRu": "Реечные сосновые транспортировочные ящики в 1 ярус у южной и восточной погрузочных кромок (≤18 UU на юге)",
+      "role": "dressing",
+      "zone": "southeast loading bay & south",
+      "sizeM": [
+        1.1,
+        0.85,
+        0.58
+      ],
+      "material": "slatted pine wood, kraft inner boxes",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2500,
+      "placement": "perimeter_south_near",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "coated_pine",
+        "Cardboard002"
+      ],
+      "sourcingKeys": [
+        "reuse_ph_wooden_crate_02",
+        "ph_cardboard_box_01"
+      ]
+    },
+    {
+      "key": "sack-hand-truck-parcels",
+      "nameRu": "Тележка с джутовыми мешками почты",
+      "nameEn": "Iron sack hand truck with burlap mail bags",
+      "descEn": "forged-iron two-wheeled warehouse sack truck loaded with stuffed burlap gift-mail sacks waiting by the east sleigh loading doors",
+      "descRu": "Кованая двухколёсная тележка с набитыми джутовыми мешками почты у восточной двери на двор",
+      "role": "dressing",
+      "zone": "east loading dock (blue)",
+      "sizeM": [
+        0.65,
+        0.75,
+        1.25
+      ],
+      "material": "forged black iron, coarse burlap hessian, kraft boxes",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_east",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "hessian_230",
+        "Cardboard002"
+      ],
+      "sourcingKeys": [
+        "is_sack_hand_truck"
+      ]
+    },
+    {
+      "key": "vintage-brass-hurricane-lantern",
+      "nameRu": "Латунный штормовой фонарь",
+      "nameEn": "Antique brass & timber hurricane lantern",
+      "descEn": "patinated brass and dark oak storm lantern emitting warm cozy candle/oil light by the Gift Pit posts and Santa's office doorway",
+      "descRu": "Патинированный латунный штормовой фонарь — практический носитель света у Ямы подарков и стола Санты",
+      "role": "animated",
+      "zone": "northeast pit & southwest office",
+      "sizeM": [
+        0.28,
+        0.28,
+        0.48
+      ],
+      "material": "tarnished brass, dark oak, warm glass chimney",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2500,
+      "placement": "perimeter_northeast",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Metal048A",
+        "Metal008",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "reuse_ph_wooden_lantern_01",
+        "is_brass_hurricane_lantern"
+      ]
+    },
+    {
+      "key": "hanging-industrial-brass-lamp",
+      "nameRu": "Подвесная лампа мастерской",
+      "nameEn": "Hanging workshop brass-enamel pendant lamp",
+      "descEn": "vintage workshop ceiling pendant lamp with aged brass canopy and dark enameled reflector hanging above the north wrapping loft",
+      "descRu": "Подвесная мастерская лампа над северной антресолью — физический носитель north-loft-artisan-lamp",
+      "role": "animated",
+      "zone": "north loft overhang",
+      "sizeM": [
+        0.55,
+        0.55,
+        0.75
+      ],
+      "material": "patinated bronze, tarnished brass, warm filament bulb",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2600,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal048A",
+        "Metal008"
+      ],
+      "sourcingKeys": [
+        "ph_hanging_industrial_lamp"
+      ]
+    },
+    {
+      "key": "scots-pine-winter-tree",
+      "nameRu": "Заснеженная скандинавская сосна",
+      "nameEn": "Snow-dusted Nordic Scots pine tree",
+      "descEn": "tall crooked red-barked Scots pine dusted with dry Arctic snow standing behind the timber log shed on the outer perimeter",
+      "descRu": "Высокая северная сосна с рыжеватой корой и снегом на кроне для СЗ/СВ лесной кромки",
+      "role": "animated",
+      "zone": "northwest & northeast woods",
+      "sizeM": [
+        4.2,
+        4.2,
+        10.0
+      ],
+      "material": "pine bark, dark needles, snow",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 40000,
+      "placement": "perimeter_northwest",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "pine_bark",
+        "LeafSet024",
+        "Snow010A"
+      ],
+      "sourcingKeys": [
+        "is_scots_pine"
+      ]
+    },
+    {
+      "key": "timber-log-cabin-outbuilding",
+      "nameRu": "Бревенчатый сруб-дровяник",
+      "nameEn": "Snow-roofed Nordic timber log outbuilding",
+      "descEn": "small notched-log Nordic timber woodshed and sleigh-tack outbuilding buried under deep eaves of crisp snow on the far north-east courtyard",
+      "descRu": "Небольшой скандинавский бревенчатый дровяник/сарай под глубоким снегом на дальнем северном дворе",
+      "role": "backdrop",
+      "zone": "far north snow courtyard",
+      "sizeM": [
+        3.6,
+        3.6,
+        3.4
+      ],
+      "material": "stained pine logs, thick snow roof cap",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 8000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "knotted_pine_bark",
+        "stained_pine",
+        "Snow010A"
+      ],
+      "sourcingKeys": [
+        "is_log_cabin_outbuilding"
+      ]
+    },
+    {
+      "key": "snowdrift-courtyard-mound",
+      "nameRu": "Арктические сугробы и скалы двора",
+      "nameEn": "Wind-sculpted Arctic snowdrifts & frosted rocks",
+      "descEn": "low sculpted wind-packed snowdrifts and frost-rimmed northern bedrock framing the tray skirt and south near-band (height <= 20 UU strictly under 25 UU cap)",
+      "descRu": "Низкие ветровые сугробы и заиндевелые валуны вдоль южной и восточной кромок подноса (высота ≤20 UU)",
+      "role": "backdrop",
+      "zone": "south & east tray skirt",
+      "sizeM": [
+        3.2,
+        2.2,
+        0.65
+      ],
+      "material": "wind-packed Arctic snow, dark frosted bedrock",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_south_near",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Snow010A",
+        "snow_02",
+        "Ice003"
+      ],
+      "sourcingKeys": [
+        "reuse_ph_rock_face_02",
+        "proc_frost_shavings_decals"
+      ]
+    },
+    {
+      "key": "frost-and-wood-shavings-decal",
+      "nameRu": "Декали стружки, опилок и следов полозьев",
+      "nameEn": "Wood shavings, sawdust & sleigh-track snow decals",
+      "descEn": "DBuffer decals layering curled pine shavings and sawdust around benches indoors and crisp sleigh-runner ruts in snow outside (height 0 UU)",
+      "descRu": "Наземные декали сосновой стружки в цехе и глубоких следов полозьев саней в снегу на восточном дворе (высота 0 UU)",
+      "role": "dressing",
+      "zone": "interior floor & east snow yard",
+      "sizeM": [
+        3.8,
+        3.8,
+        0.05
+      ],
+      "material": "pine wood shavings, packed snow tracks, frost",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 1200,
+      "placement": "perimeter_south_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "coated_pine",
+        "Snow013",
+        "Snow010A",
+        "Ice003"
+      ],
+      "sourcingKeys": [
+        "proc_frost_shavings_decals"
+      ]
+    },
+    {
+      "key": "wooden-water-and-paint-barrels",
+      "nameRu": "Дубовые бочки масел и клея",
+      "nameEn": "Oak linseed-oil & workshop stain barrels",
+      "descEn": "iron-hooped oak workshop barrels stained with dark wood varnish and linseed oil beside the west brick hearth",
+      "descRu": "Дубовые бочки со столярным маслом и морилкой у западной кирпичной стены",
+      "role": "dressing",
+      "zone": "west craft floor (red)",
+      "sizeM": [
+        0.65,
+        0.65,
+        0.9
+      ],
+      "material": "weathered oak staves, forged iron hoops",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_west",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "reuse_ph_wooden_barrels_01"
+      ]
+    },
+    {
+      "key": "vintage-hand-drill-and-mallet",
+      "nameRu": "Коловорот и деревянная киянка",
+      "nameEn": "Vintage hand drill and joiner wooden mallet",
+      "descEn": "geared steel hand eggbeater drill paired with a scarred beechwood carpenter mallet resting atop the north wrapping loft planks (matching sketch)",
+      "descRu": "Винтажная ручная дрель и деревянная киянка на досках северного лофта",
+      "role": "dressing",
+      "zone": "north loft (biege)",
+      "sizeM": [
+        0.38,
+        0.25,
+        0.14
+      ],
+      "material": "dark blued steel, beechwood, brass gear",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Wood051",
+        "Metal048A",
+        "oak_wood_planks"
+      ],
+      "sourcingKeys": [
+        "ph_vintage_hand_drill",
+        "ph_wooden_hammer_01"
+      ]
+    },
+    {
+      "key": "parchment-letter-mail-stacks",
+      "nameRu": "Стопки детских писем и конвертов",
+      "nameEn": "Stacked parchment children's wish letters",
+      "descEn": "tied bundles of cream parchment envelopes and open handwritten children's wish letters scattered around Santa's oak roll-top desk",
+      "descRu": "Связанные пачки и россыпь конвертов с письмами на столе и полу ЮЗ кабинета (высота ≤10 UU)",
+      "role": "dressing",
+      "zone": "southwest Santa's office (green-light)",
+      "sizeM": [
+        0.65,
+        0.55,
+        0.25
+      ],
+      "material": "aged rag parchment paper, wax seal, twine",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 1800,
+      "placement": "perimeter_south_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Paper005",
+        "Cardboard002"
+      ],
+      "sourcingKeys": [
+        "ph_office_notepads"
+      ]
+    },
+    {
+      "key": "brass-candle-hearth-holders",
+      "nameRu": "Латунные подсвечники очага",
+      "nameEn": "Tarnished brass hearth candlesticks",
+      "descEn": "heavy turned-brass Nordic candlesticks with dripped beeswax tapers perched on the brick hearth mantel and Santa's desk",
+      "descRu": "Тяжёлые точёные латунные подсвечники с восковыми свечами на каминной полке и столе Санты",
+      "role": "animated",
+      "zone": "west hearth & southwest desk",
+      "sizeM": [
+        0.22,
+        0.22,
+        0.36
+      ],
+      "material": "tarnished brass, natural beeswax",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 1800,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal048A",
+        "Metal008"
+      ],
+      "sourcingKeys": [
+        "ph_brass_candleholders"
+      ]
+    },
+    {
+      "key": "nordic-carved-reindeer-crest",
+      "nameRu": "Резная дубовая вывеска с оленем",
+      "nameEn": "Hand-carved Nordic oak reindeer guild crest",
+      "descEn": "bespoke hand-carved stained oak and wrought-iron guild plaque depicting a leaping Arctic stag mounted above the east sleigh loading archway",
+      "descRu": "Резная дубово-кованая гильдейская эмблема с северным оленем над восточной аркой выезда саней (единственный кастомный акцент)",
+      "role": "hero",
+      "zone": "east sleigh archway",
+      "sizeM": [
+        1.5,
+        0.25,
+        1.1
+      ],
+      "material": "carved dark oak, forged black iron frame, antique brass inlay",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 5000,
+      "placement": "perimeter_east",
+      "acquisition": "custom_tripo",
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "custom_nordic_reindeer_crest"
+      ]
+    }
+  ]
+}

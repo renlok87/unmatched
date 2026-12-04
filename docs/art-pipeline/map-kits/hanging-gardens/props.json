@@ -1,0 +1,1205 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "hanging-gardens",
+  "boardName": "Hanging Gardens",
+  "boardNameRu": "Висячие сады",
+  "set": "Battle of Legends, Volume Two",
+  "styleEn": "photorealistic weathered PBR tabletop diorama asset, Neo-Babylonian Hanging Gardens terraced palace oasis at golden blue-hour twilight, carved honey sandstone and porous travertine masonry, cobalt-lapis and ochre glazed Ishtar lion relief bricks, moss-fringed turquoise aqueduct pools, ribbed date palms, dark Mediterranean cypresses, cascading magenta bougainvillea vines, chased bronze braziers and ancient terracotta amphorae, calibrated for fixed EV100 2.05, zero cartoon, stylized, or flat low-poly shading",
+  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 55 UU; South near-band Y > 312.67, |X| < 469.67 capped <= 25 UU)",
+  "props": [
+    {
+      "key": "ishtar-glazed-lion-frieze",
+      "nameRu": "Глазурованный фриз со львами ворот Иштар",
+      "nameEn": "Babylonian cobalt-glazed brick striding lion frieze",
+      "descEn": "photorealistic Neo-Babylonian cobalt-blue and golden-ochre glazed mudbrick frieze panel sculpted with striding lions and rosette borders, weathered kiln glaze micro-crazing and mortar joints lining terrace balustrades",
+      "descRu": "Кобальтово-синий и золотисто-охровый глазурованный фриз со шагающими львами ворот Иштар вдоль ярусов и парапетов (главный узнаваемый орнамент эскиза Висячих садов)",
+      "role": "hero",
+      "zone": "all terrace parapets and north portal",
+      "sizeM": [
+        2.8,
+        0.35,
+        1.35
+      ],
+      "material": "cobalt glazed brick, ochre relief terracotta, sandstone mortar",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 10000,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Tiles135B",
+        "Bricks084",
+        "large_sandstone_blocks",
+        "Metal042A"
+      ],
+      "sourcingKeys": [
+        "sf-babylon-striding-lion",
+        "sf-guardians-ishtar-gate",
+        "sf-ishtar-lion-relief"
+      ]
+    },
+    {
+      "key": "babylonian-sandstone-arcade",
+      "nameRu": "Вавилонская арочная колоннада",
+      "nameEn": "Monumental Babylonian tiered sandstone colonnade arcade",
+      "descEn": "photorealistic multi-bay Neo-Babylonian dressed sandstone and travertine arched palace colonnade with recessed shadowed loggias, dentil cornice, weathered vertical rain streaks and trailing vine tendrils",
+      "descRu": "Многопролётная арочная колоннада из тёплого песчаника на северном верхнем ярусе (архитектурная доминанта горизонта по аналогии с дворцом Мармореаль)",
+      "role": "backdrop",
+      "zone": "north upper palace terrace",
+      "sizeM": [
+        9.5,
+        2.4,
+        6.8
+      ],
+      "material": "carved warm sandstone blocks, travertine arches, lapis brick inlay",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 34000,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "large_sandstone_blocks",
+        "sandstone_blocks_04",
+        "Travertine001",
+        "Tiles135B",
+        "Leaking017B"
+      ],
+      "sourcingKeys": [
+        "sf-stone-aqueduct-arcade",
+        "sf-ishtar-gate-babylon"
+      ]
+    },
+    {
+      "key": "stepped-ziggurat-terrace-wall",
+      "nameRu": "Ступенчатые подпорные стены зиккурата",
+      "nameEn": "Stepped Babylonian sandstone terrace retaining walls",
+      "descEn": "photorealistic battered multi-tier Mesopotamian sandstone retaining wall modules with stepped buttresses, weathered lime-mortar beds, recessed cobalt tile frieze strips and damp moss near water channels",
+      "descRu": "Ступенчатые подпорные стены из крупного песчаника, формирующие 4 вертикальные террасы периметра диорамы",
+      "role": "backdrop",
+      "zone": "north, west and east terraced flanks",
+      "sizeM": [
+        6.0,
+        1.8,
+        3.8
+      ],
+      "material": "weathered honey sandstone ashlar, lime mortar, damp moss base",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 14000,
+      "placement": "perimeter_n_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "large_sandstone_blocks",
+        "sandstone_blocks_08",
+        "mossy_sandstone",
+        "Leaking017B"
+      ],
+      "sourcingKeys": [
+        "proc-hg-terrace-wall"
+      ]
+    },
+    {
+      "key": "carved-sandstone-staircase",
+      "nameRu": "Монументальная каменная лестница террас",
+      "nameEn": "Carved Babylonian limestone terraced staircase",
+      "descEn": "photorealistic worn travertine and sandstone ceremonial palace stairway with stepped flanking cheek-walls capped in cobalt-glazed lion tiles descending between garden tiers",
+      "descRu": "Широкие резные лестницы из светлого известняка с бортиками между ярусами (визуально рифмуются с 19 лестничными стрелками +1 на игровой плите)",
+      "role": "backdrop",
+      "zone": "north-west and north-east terraces",
+      "sizeM": [
+        2.8,
+        3.6,
+        2.4
+      ],
+      "material": "worn golden limestone treads, sandstone cheek walls, mossy crevices",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 9500,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Tiles144",
+        "Travertine001",
+        "sandstone_blocks_04",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf-roman-marble-stairs",
+        "sf-mossy-stone-staircase"
+      ]
+    },
+    {
+      "key": "cascading-aqueduct-waterfall",
+      "nameRu": "Каскадный акведук и водопады террас",
+      "nameEn": "Tiered turquoise Babylonian aqueduct channels and cascades",
+      "descEn": "photorealistic sandstone-lined raised irrigation aqueduct flumes feeding shimmering turquoise water sheets and circular white-foam plunge ripples descending from tier to tier",
+      "descRu": "Ярусные каналы акведуков и падающие бирюзовые водопады с белой пеной (перекликаются с 5 водоёмами на эскизе; шейдер на базе WaterMaterials + T_Ground_WaterRipple_N)",
+      "role": "animated",
+      "zone": "north-east, west and south aqueduct tiers",
+      "sizeM": [
+        3.4,
+        2.2,
+        3.2
+      ],
+      "material": "translucent animated turquoise water shader, lapis pool tile bed, mossy sandstone",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 6500,
+      "placement": "perimeter_all_water",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "water_ripple",
+        "Tiles132A",
+        "mossy_sandstone",
+        "Leaking012A"
+      ],
+      "sourcingKeys": [
+        "proc-hg-aqueduct-waterfall",
+        "fab-water-materials",
+        "fab-softtofu-vfx"
+      ]
+    },
+    {
+      "key": "lion-head-waterspout",
+      "nameRu": "Львиная горгулья-водомёт",
+      "nameEn": "Carved bronze and limestone lion head aqueduct waterspout",
+      "descEn": "photorealistic sculpted Mesopotamian lion head fountain spout cast in verdigris-patinated bronze and carved sandstone set into terrace retaining walls pouring arched streams of foaming water",
+      "descRu": "Резная бронзово-каменная львиная пасть-водомёт в стенах террас, из которой вырываются струи водопадов",
+      "role": "hero",
+      "zone": "terrace retaining wall cascades",
+      "sizeM": [
+        0.65,
+        0.55,
+        0.72
+      ],
+      "material": "verdigris bronze, carved weathered sandstone, wet mineral streaks",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 4500,
+      "placement": "perimeter_n_we_s",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal008",
+        "sandstone_blocks_04",
+        "Leaking012A"
+      ],
+      "sourcingKeys": [
+        "sf-lion-fountain-head",
+        "sf-bronze-water-spout",
+        "ph-lion-head"
+      ]
+    },
+    {
+      "key": "babylonian-date-palm",
+      "nameRu": "Вавилонская финиковая пальма",
+      "nameEn": "Tall realistic Babylonian date palm tree",
+      "descEn": "photorealistic mature Mesopotamian Phoenix dactylifera date palm with diamond-patterned fibrous trunk, hanging golden date clusters and arching feathery sunlit-twilight fronds",
+      "descRu": "Раскидистые финиковые пальмы на западной, юго-западной и восточной террасах (ключевой ботанический силуэт эскиза Висячих садов)",
+      "role": "animated",
+      "zone": "west, east and northeast garden tiers",
+      "sizeM": [
+        4.5,
+        4.5,
+        7.2
+      ],
+      "material": "diamond-scarred palm bark, fibrous crown, alpha-masked feathery fronds",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 48000,
+      "placement": "perimeter_w_e_ne",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "sf-date-palm-40",
+        "sf-canary-date-palm-31",
+        "fab-date-palm-barsh"
+      ]
+    },
+    {
+      "key": "mediterranean-cypress-spire",
+      "nameRu": "Стройный средиземноморский кипарис",
+      "nameEn": "Slender dark Mediterranean cypress garden spire",
+      "descEn": "photorealistic tall columnar dark emerald-green Mediterranean cypress tree framing palace water basins and north colonnade bays with dense fine needle clusters",
+      "descRu": "Высокие вертикальные тёмно-зелёные кипарисы у бассейнов и арок (точные аналоги 5 стройных кипарисов с официального эскиза)",
+      "role": "animated",
+      "zone": "north colonnade and pool flanks",
+      "sizeM": [
+        1.5,
+        1.5,
+        5.8
+      ],
+      "material": "fibrous cypress bark, dense matte dark-emerald foliage needles",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 24000,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "sf-cypress-tree",
+        "ph-fir-tree-01"
+      ]
+    },
+    {
+      "key": "cascading-bougainvillea-vines",
+      "nameRu": "Каскадная цветущая бугенвиллея и лианы",
+      "nameEn": "Cascading magenta bougainvillea and hanging garden vines",
+      "descEn": "photorealistic lush trailing hanging ivy curtains interwoven with vibrant dusty-magenta and violet bougainvillea flower clusters spilling over sandstone walls, balustrades and frame corners",
+      "descRu": "Свисающие каскады зелёных лиан и пурпурно-малиновых цветов бугенвиллеи на всех террасах и по краям подноса (отражают характерные фиолетово-розовые куртины на эскизе)",
+      "role": "animated",
+      "zone": "all terrace ledges and perimeter walls",
+      "sizeM": [
+        2.6,
+        0.8,
+        3.2
+      ],
+      "material": "twisting woody vines, matte dark leaves, magenta-violet floral bracts",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_n_we_corners",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "LeafSet024",
+        "Bark012",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf-bougainvillea-scan",
+        "sf-hanging-plants-pack",
+        "sf-modular-vines",
+        "fab-vine-plants"
+      ]
+    },
+    {
+      "key": "winged-lamassu-guardian",
+      "nameRu": "Крылатый бык-ламассу у портала",
+      "nameEn": "Monumental carved Mesopotamian winged Lamassu guardian statue",
+      "descEn": "photorealistic carved ancient Mesopotamian winged human-headed bull Lamassu portal guardian relief sculpture in weathered honey-buff limestone flanking the central northern royal archway",
+      "descRu": "Монументальная парная скульптура крылатого быка-ламассу из резного известняка по бокам северного дворцового портала",
+      "role": "hero",
+      "zone": "north central royal portal",
+      "sizeM": [
+        1.4,
+        2.8,
+        3.6
+      ],
+      "material": "carved weathered Mesopotamian limestone, warm sandstone patina",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "large_sandstone_blocks",
+        "Travertine001",
+        "Marble012"
+      ],
+      "sourcingKeys": [
+        "sf-persian-lamassu",
+        "sf-winged-spirit-nimrud"
+      ]
+    },
+    {
+      "key": "bronze-tripod-brazier",
+      "nameRu": "Бронзовая вавилонская жаровня на треножнике",
+      "nameEn": "Ornate hammered bronze palace fire brazier on tripod plinth",
+      "descEn": "photorealistic hammered antique bronze Mesopotamian ceremonial fire bowl on carved stone pedestal filled with glowing cedar charcoal and layered flickering golden flame",
+      "descRu": "Четыре дворцовые бронзовые жаровни на каменных постаментах (источники 4 тёплых локальных пулов света #FF9E44–#FFB35C по принципу Мармореали)",
+      "role": "animated",
+      "zone": "north, west and east terrace corners",
+      "sizeM": [
+        0.95,
+        0.95,
+        1.55
+      ],
+      "material": "hammered patinated bronze, carved travertine pedestal, glowing embers",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 4800,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal008",
+        "Metal048A",
+        "Travertine001"
+      ],
+      "sourcingKeys": [
+        "sf-roman-bathhouse-props",
+        "ph-brass-pot-01",
+        "fab-stylish-fire-vfx"
+      ]
+    },
+    {
+      "key": "carved-stone-water-basin",
+      "nameRu": "Резной каменный бассейн террасы",
+      "nameEn": "Carved turquoise-tiled Babylonian garden catch basin",
+      "descEn": "photorealistic sunken rectangular limestone terrace reflection basin lined with weathered turquoise-blue glazed mosaic tiles, mossy coping stones and animated surface ripples",
+      "descRu": "Резной каменный водосборный бассейн с бирюзовой плиткой под каскадами на западной и восточной террасах",
+      "role": "hero",
+      "zone": "west and east middle terraces",
+      "sizeM": [
+        3.2,
+        2.2,
+        0.75
+      ],
+      "material": "carved limestone coping, turquoise glazed pool tiles, mossy wet stone",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 5500,
+      "placement": "perimeter_we_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Tiles132A",
+        "Tiles144",
+        "mossy_sandstone",
+        "water_ripple"
+      ],
+      "sourcingKeys": [
+        "sf-little-basin",
+        "sf-overgrown-courtyard-ruin",
+        "fab-water-materials"
+      ]
+    },
+    {
+      "key": "lush-tropical-understory-border",
+      "nameRu": "Густой тропический садовый подлесок",
+      "nameEn": "Dense emerald tropical broadleaf ferns and garden shrubs",
+      "descEn": "photorealistic layered royal oasis botanical understory combining broad glossy-matte tropical anthurium, calathea leaves, arching ferns and manicured lush garden shrubs framing the outer flanks",
+      "descRu": "Плотная многослойная изумрудная зелень (папоротники, антуриумы, калатеи и кустарники) по западному и восточному краю садов",
+      "role": "animated",
+      "zone": "west and east garden perimeter",
+      "sizeM": [
+        2.4,
+        2.4,
+        1.35
+      ],
+      "material": "rich matte tropical leaves, damp humus, subtle botanical SSS",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_w_e_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "LeafSet024",
+        "Grass005",
+        "Moss002",
+        "Ground076"
+      ],
+      "sourcingKeys": [
+        "ph-anthurium-botany-01",
+        "ph-calathea-orbifolia-01",
+        "ph-pachira-aquatica-01",
+        "ph-fern-02",
+        "ph-shrub-01",
+        "ph-shrub-02"
+      ]
+    },
+    {
+      "key": "south-lower-aqueduct-spillway",
+      "nameRu": "Южный сливной парапет и каскадный обрыв",
+      "nameEn": "Low-profile South sandstone spillway parapet and cliff drop",
+      "descEn": "photorealistic low-profile stepped Babylonian sandstone rim wall capped strictly below 22 UU above board level with carved overflow notches sending turquoise water cascades plunging downward into the Euphrates twilight mist",
+      "descRu": "Южная ближняя кромка террасы со сливными желобами (строго ≤ 22 UU при |X| < 469.67!) и водопадом, срывающимся вниз к Z = -260 UU",
+      "role": "backdrop",
+      "zone": "south near-band rim and cliff drop",
+      "sizeM": [
+        12.0,
+        2.4,
+        0.72
+      ],
+      "material": "wet mossy sandstone, lapis coping trim, translucent water overflow",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 9500,
+      "placement": "perimeter_s_low_drop",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "mossy_sandstone",
+        "large_sandstone_blocks",
+        "Tiles135B",
+        "water_ripple",
+        "Leaking012A"
+      ],
+      "sourcingKeys": [
+        "proc-hg-south-spillway",
+        "fab-water-materials"
+      ]
+    },
+    {
+      "key": "babylonian-crenellated-parapet",
+      "nameRu": "Ступенчатый вавилонский парапет с зубцами",
+      "nameEn": "Stepped Neo-Babylonian crow-step merlon stone parapet",
+      "descEn": "photorealistic modular ancient Mesopotamian stepped-crenellation sandstone parapet wall inlaid with narrow cobalt-blue glazed tile bands dividing upper and middle garden terraces",
+      "descRu": "Зубчатый вавилонский парапет (ступенчатые мерлоны) с кобальтовой полосой вдоль краёв террас и лестниц",
+      "role": "backdrop",
+      "zone": "north, west and east terrace edges",
+      "sizeM": [
+        3.2,
+        0.55,
+        1.15
+      ],
+      "material": "carved warm sandstone, cobalt glazed brick trim, moss",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_n_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "sandstone_blocks_04",
+        "Bricks084",
+        "Tiles135B",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "proc-hg-crenellated-parapet"
+      ]
+    },
+    {
+      "key": "carved-stone-column-pillar",
+      "nameRu": "Резная колонна из травертина",
+      "nameEn": "Fluted warm travertine and sandstone palace garden column",
+      "descEn": "photorealistic monumental carved honey-travertine fluted stone column with stepped plinth base and lotus-inspired capital supporting upper vine trellises and arcades",
+      "descRu": "Резные колонны из медового травертина, поддерживающие верхнюю аркаду и перголы висячих садов",
+      "role": "hero",
+      "zone": "north colonnade and flank pavilions",
+      "sizeM": [
+        0.85,
+        0.85,
+        4.4
+      ],
+      "material": "honed honey travertine, carved sandstone capital, climbing moss",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 6500,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Travertine001",
+        "large_sandstone_blocks",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf-doric-order-columns",
+        "sf-corinthian-column"
+      ]
+    },
+    {
+      "key": "sandstone-garden-archway",
+      "nameRu": "Песчаниковая садовая аркада-портал",
+      "nameEn": "Weathered arched Babylonian sandstone garden gateway",
+      "descEn": "photorealistic thick semicircular Mesopotamian sandstone and baked-brick garden gateway archway framed with blue-glazed voussoir trim and overhanging green vines",
+      "descRu": "Сводчатые садовые ворота из тёплого песчаника на западном и восточном проходах периметра",
+      "role": "hero",
+      "zone": "west and east terrace entries",
+      "sizeM": [
+        3.4,
+        1.4,
+        4.2
+      ],
+      "material": "weathered sandstone blocks, glazed brick trim, trailing vines",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 11000,
+      "placement": "perimeter_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "sandstone_blocks_04",
+        "Bricks084",
+        "Tiles135B",
+        "mossy_sandstone"
+      ],
+      "sourcingKeys": [
+        "sf-sandstone-archway-gate",
+        "sf-ishtar-gate-babylon"
+      ]
+    },
+    {
+      "key": "assyrian-relief-stele",
+      "nameRu": "Месопотамская рельефная стела",
+      "nameEn": "Carved Mesopotamian cuneiform limestone relief stele",
+      "descEn": "photorealistic weathered dark-limestone ancient Assyrian/Babylonian stepped obelisk stele and winged-genius wall relief plaque set into north palace niches",
+      "descRu": "Резные месопотамские каменные стелы и барельефы с клинописью в нишах северной террасы (музейные сканы Британского и Фицвильямова музеев)",
+      "role": "hero",
+      "zone": "north palace terrace alcoves",
+      "sizeM": [
+        0.85,
+        0.85,
+        2.35
+      ],
+      "material": "carved dark limestone, weathered basalt, ancient chisel relief",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 8500,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rock058",
+        "Marble012",
+        "Travertine001"
+      ],
+      "sourcingKeys": [
+        "sf-black-obelisk-assyria",
+        "sf-eagle-headed-relief",
+        "sf-winged-spirit-nimrud"
+      ]
+    },
+    {
+      "key": "mesopotamian-terracotta-amphora",
+      "nameRu": "Вавилонские терракотовые амфоры и кувшины",
+      "nameEn": "Ancient Mesopotamian terracotta amphorae and oil jars",
+      "descEn": "photorealistic wheel-thrown unglazed terracotta wine and olive-oil amphorae with incised rope bands, mineral efflorescence and paired tall handles grouped beside stairs and colonnades",
+      "descRu": "Группы античных терракотовых амфор и водоносных кувшинов у лестниц, бассейнов и колоннад",
+      "role": "dressing",
+      "zone": "stair landings and terrace corners",
+      "sizeM": [
+        0.55,
+        0.55,
+        0.95
+      ],
+      "material": "unglazed weathered terracotta clay, pale mineral crust",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "terracotta_floor_tiles",
+        "Ground076"
+      ],
+      "sourcingKeys": [
+        "sf-cleveland-neck-amphora",
+        "sf-ancient-potteries",
+        "ph-antique-ceramic-vase-01",
+        "ph-ceramic-vase-01",
+        "ph-ceramic-vase-03"
+      ]
+    },
+    {
+      "key": "carved-limestone-planter-urn",
+      "nameRu": "Резной каменный вазон с цветами",
+      "nameEn": "Carved stone palace urn planter overflowing with greenery",
+      "descEn": "photorealistic oversized fluted sandstone and limestone royal garden urn on square plinth overflowing with trailing ivy and vibrant magenta blossoms",
+      "descRu": "Крупные резные каменные вазоны с цветами на угловых тумбах парапетов (прямая композиционная рифма с вазонами Мармореали)",
+      "role": "hero",
+      "zone": "terrace parapet corners",
+      "sizeM": [
+        0.95,
+        0.95,
+        1.35
+      ],
+      "material": "carved weathered limestone, mossy lip, lush floral insert",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 5500,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Travertine001",
+        "Tiles144",
+        "Moss002",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "sf-abney-memorial-urn",
+        "ph-planter-pot-clay",
+        "ph-ceramic-pot"
+      ]
+    },
+    {
+      "key": "hanging-brass-oil-lantern",
+      "nameRu": "Подвесной латунный масляный светильник",
+      "nameEn": "Pierced brass Mesopotamian oil lantern and sconces",
+      "descEn": "photorealistic chased antique brass hanging palace oil lamp and stepped oil-diya sconces suspended beneath sandstone arches casting soft warm emissive highlights (no extra PointLight)",
+      "descRu": "Ажурные латунные масляные светильники под сводами колоннад и у портала (работают на эмиссивном ядре без превышения бюджета 6 PointLight)",
+      "role": "animated",
+      "zone": "north arcade arches and gateways",
+      "sizeM": [
+        0.42,
+        0.42,
+        0.72
+      ],
+      "material": "chased antique brass, oxidized bronze chain, amber flame glow",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal048A",
+        "Metal008"
+      ],
+      "sourcingKeys": [
+        "ph-brass-diya-lantern",
+        "ph-brass-candleholders",
+        "ph-lantern-01"
+      ]
+    },
+    {
+      "key": "cedar-garden-pergola",
+      "nameRu": "Ливанская кедровая садовая пергола",
+      "nameEn": "Weathered Lebanese cedar timber garden pergola trellis",
+      "descEn": "photorealistic notched dark Lebanese cedar timber pergola beams and cross-rafters resting on sandstone piers draped heavily with green ivy and purple hanging blossoms",
+      "descRu": "Пергола из тёмного ливанского кедра поверх каменных пилонов на СЗ/СВ флангах, увитая цветущими лианами",
+      "role": "backdrop",
+      "zone": "northwest and northeast garden bays",
+      "sizeM": [
+        4.2,
+        2.8,
+        3.6
+      ],
+      "material": "aged dark cedar beams, bronze dowel pins, climbing vines",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4800,
+      "placement": "perimeter_nw_ne",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Wood051",
+        "Planks023A",
+        "Metal008",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "proc-hg-cedar-pergola"
+      ]
+    },
+    {
+      "key": "terraced-flowerbed-planter",
+      "nameRu": "Террасная клумба с садовыми цветами",
+      "nameEn": "Low stone-edged raised Babylonian garden flowerbed",
+      "descEn": "photorealistic low-walled sandstone raised planter bed packed with dark irrigated garden soil, vivid ochre-gold gazanias, magenta blooms and glossy green foliage",
+      "descRu": "Низкие каменные клумбы с политой землёй и яркими садовыми цветами вдоль дорожек и ближних углов",
+      "role": "dressing",
+      "zone": "west, east and south-corner aprons",
+      "sizeM": [
+        2.2,
+        1.1,
+        0.65
+      ],
+      "material": "dressed sandstone curb, dark damp soil, colorful floral clusters",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_all_outer",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "sandstone_blocks_04",
+        "Ground076",
+        "Moss002",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph-planter-box-01",
+        "ph-planter-box-02",
+        "ph-flower-gazania",
+        "ph-flower-ursinia",
+        "ph-potted-plant-01"
+      ]
+    },
+    {
+      "key": "carved-bull-head-medallion",
+      "nameRu": "Барельеф головы священного быка",
+      "nameEn": "Sculpted Mesopotamian bronze-and-stone bull head medallion",
+      "descEn": "photorealistic sculpted Babylonian sacred bull-head wall boss finished in aged gilded bronze mounted on colonnade pilasters and aqueduct arch keystones",
+      "descRu": "Рельефная голова священного вавилонского быка на пилонах арок (отсылка к быкам Сирруш и Адада ворот Иштар)",
+      "role": "dressing",
+      "zone": "north colonnade pilasters",
+      "sizeM": [
+        0.65,
+        0.45,
+        0.72
+      ],
+      "material": "aged patinated bronze, subtle antique gold highlights",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal008",
+        "Metal042A"
+      ],
+      "sourcingKeys": [
+        "ph-bull-head"
+      ]
+    },
+    {
+      "key": "chased-brass-water-vessels",
+      "nameRu": "Чеканные бронзовые и латунные сосуды",
+      "nameEn": "Chased brass palace ewers, amphorae and offering pots",
+      "descEn": "photorealistic grouped hammered brass and aged bronze Mesopotamian water ewers, tall flared palace vases and handled basins glistening beside the stone pools",
+      "descRu": "Чеканные латунные и бронзовые дворцовые кувшины и сосуды у водоёмов и ступеней",
+      "role": "dressing",
+      "zone": "pool margins and north steps",
+      "sizeM": [
+        0.65,
+        0.65,
+        0.78
+      ],
+      "material": "chased antique brass, oxidized bronze patina",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal048A",
+        "Metal008",
+        "Metal042A"
+      ],
+      "sourcingKeys": [
+        "ph-brass-vase-01",
+        "ph-brass-vase-02",
+        "ph-brass-vase-03",
+        "ph-brass-vase-04",
+        "ph-brass-pot-02"
+      ]
+    },
+    {
+      "key": "ornate-garden-bench",
+      "nameRu": "Резная садовая скамья из травертина",
+      "nameEn": "Carved limestone and travertine palace garden bench",
+      "descEn": "photorealistic low-slung honed honey-travertine garden bench with carved lion-paw end supports resting on terraced flagstone overlooks (height <= 22 UU on south corners)",
+      "descRu": "Резная каменная скамья из тёплого известняка на смотровых площадках террас",
+      "role": "dressing",
+      "zone": "west, east and south-flank walkways",
+      "sizeM": [
+        1.8,
+        0.62,
+        0.68
+      ],
+      "material": "honed warm travertine, carved sandstone legs, mossy base",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_we_s_low",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Travertine001",
+        "Marble012",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf-roman-bathhouse-props"
+      ]
+    },
+    {
+      "key": "desert-cliff-foundation-skirt",
+      "nameRu": "Песчаниковый скальный цоколь оазиса",
+      "nameEn": "Arid warm sandstone cliff escarpment skirt below gardens",
+      "descEn": "photorealistic layered warm ochre-and-terracotta Mesopotamian sandstone cliff foundation dropping steeply from the lower garden terrace into the twilight Euphrates valley mist",
+      "descRu": "Мощный слоистый цоколь из выветренного песчаника и скал под висячими террасами, уходящий в сумеречную дымку",
+      "role": "backdrop",
+      "zone": "outer tray cliff drop skirt",
+      "sizeM": [
+        14.0,
+        9.0,
+        4.2
+      ],
+      "material": "warm stratified desert sandstone, ochre cliff rock, moss pockets",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 26000,
+      "placement": "perimeter_all_skirt",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "sandstone_blocks_08",
+        "old_sandstone_02",
+        "Rock058",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph-namaqualand-cliff-01",
+        "ph-namaqualand-cliff-02",
+        "ph-namaqualand-boulders-01",
+        "ph-rock-face-01"
+      ]
+    },
+    {
+      "key": "broadleaf-banana-palm-clump",
+      "nameRu": "Куртина широколистных пальм и пахир",
+      "nameEn": "Lush tropical broadleaf palm and pachira oasis clump",
+      "descEn": "photorealistic dense ornamental oasis clump of braided pachira stems, broad tropical calathea and palm fans framing the outer corners with rich twilight leaf silhouettes",
+      "descRu": "Пышные широколистные тропические куртины по углам диорамы (передаёт густую зелёную кайму всех 4 углов эскиза)",
+      "role": "animated",
+      "zone": "four outer terrace corners",
+      "sizeM": [
+        2.2,
+        2.2,
+        2.4
+      ],
+      "material": "matte emerald broadleaf foliage, fibrous tropical stems",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 10000,
+      "placement": "perimeter_corners",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "LeafSet024",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "ph-calathea-orbifolia-01",
+        "ph-anthurium-botany-01",
+        "ph-pachira-aquatica-01",
+        "ph-potted-plant-04"
+      ]
+    },
+    {
+      "key": "mosaic-terrace-walkway-slabs",
+      "nameRu": "Мощёные плиты террас с мозаичной каймой",
+      "nameEn": "Beveled warm travertine flagstones with lapis mosaic trim",
+      "descEn": "photorealistic modular dressed golden limestone and travertine walkway slabs edged with inlaid geometric terracotta-and-lapis mosaic borders seamlessly abutting ASSET-MAP-FRAME-002",
+      "descRu": "Плиты мощения из тёплого известняка и мозаичные бордюры, плавно соединяющие раму frame-002 с периметром террас",
+      "role": "backdrop",
+      "zone": "perimeter walkway aprons",
+      "sizeM": [
+        4.0,
+        2.5,
+        0.25
+      ],
+      "material": "dressed golden limestone, terracotta-lapis mosaic inlay, mossy joints",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_all_apron",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Tiles143",
+        "Tiles144",
+        "marble_mosaic_tiles",
+        "patterned_terracotta_tiling",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "proc-hg-mosaic-walkway"
+      ]
+    },
+    {
+      "key": "jacaranda-flowering-canopy-tree",
+      "nameRu": "Цветущее фиолетовое садовое дерево",
+      "nameEn": "Purple-blossoming ornamental palace garden tree",
+      "descEn": "photorealistic sculpted ornamental garden tree bearing delicate violet-magenta blossom clusters echoing the rose-violet floral accents on the west flank of the Hanging Gardens sketch",
+      "descRu": "Декоративное цветущее дерево с фиолетово-розовой кроной на западной и северо-западной террасах (поддерживает зону roze и пурпурные цветы эскиза)",
+      "role": "animated",
+      "zone": "west and northwest garden flank",
+      "sizeM": [
+        3.8,
+        3.8,
+        5.2
+      ],
+      "material": "gnarled pale-brown bark, violet-magenta blossom foliage cards",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 38000,
+      "placement": "perimeter_w_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph-jacaranda-tree"
+      ]
+    },
+    {
+      "key": "pomegranate-offering-bowl",
+      "nameRu": "Чаша с гранатами и царскими кубками",
+      "nameEn": "Carved bowl of Mesopotamian pomegranates and brass goblets",
+      "descEn": "photorealistic royal palace terrace still-life of split ruby pomegranates heaped in a carved bowl alongside chased brass goblets resting on a low limestone parapet",
+      "descRu": "Чаша со спелыми месопотамскими гранатами и латунными кубками на парапете террасы (живой королевский микро-сторителлинг)",
+      "role": "dressing",
+      "zone": "north and east parapet ledges",
+      "sizeM": [
+        0.55,
+        0.55,
+        0.35
+      ],
+      "material": "carved cedar bowl, ruby pomegranate skin, antique brass goblets",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2500,
+      "placement": "perimeter_n_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood051",
+        "Metal048A",
+        "Metal042A"
+      ],
+      "sourcingKeys": [
+        "ph-food-pomegranate-01",
+        "ph-brass-goblets",
+        "ph-carved-wooden-plate",
+        "sf-fruit-bowl"
+      ]
+    },
+    {
+      "key": "stone-aqueduct-sluice-gate",
+      "nameRu": "Бронзовый затвор оросительного канала",
+      "nameEn": "Bronze-and-cedar miniature aqueduct irrigation sluice gate",
+      "descEn": "photorealistic ancient Babylonian hydraulic channel gate with grooved sandstone side posts, dark cedar sliding shutter board and verdigris bronze lifting ring",
+      "descRu": "Древневавилонский миниатюрный шлюз-затвор на распределительном канале акведука (инженерная легенда Висячих садов)",
+      "role": "dressing",
+      "zone": "west and east aqueduct channels",
+      "sizeM": [
+        0.85,
+        0.45,
+        0.95
+      ],
+      "material": "wet mossy sandstone, dark cedar timber, verdigris bronze",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "mossy_sandstone",
+        "Wood051",
+        "Metal008"
+      ],
+      "sourcingKeys": [
+        "proc-hg-sluice-gate"
+      ]
+    },
+    {
+      "key": "terracotta-clay-pots-cluster",
+      "nameRu": "Группа терракотовых цветочных горшков",
+      "nameEn": "Clustered terracotta clay garden pots and herb planters",
+      "descEn": "photorealistic unglazed red-ochre fired clay garden pots of varied heights planted with rosemary, flowering herbs and trailing ivy along stairway edges",
+      "descRu": "Группы обожжённых глиняных горшков с зеленью вдоль ступеней и садовых углов",
+      "role": "dressing",
+      "zone": "stairs and walkway edges",
+      "sizeM": [
+        0.85,
+        0.85,
+        0.62
+      ],
+      "material": "weathered terracotta clay, damp potting soil, green herbs",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2800,
+      "placement": "perimeter_n_we_s",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "terracotta_floor_tiles",
+        "Ground076",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph-planter-pot-clay",
+        "ph-ceramic-vase-02",
+        "ph-ceramic-vase-04",
+        "ph-potted-plant-02"
+      ]
+    },
+    {
+      "key": "woven-garden-baskets",
+      "nameRu": "Плетёные тростниковые корзины садовников",
+      "nameEn": "Woven reed Mesopotamian orchard harvest baskets",
+      "descEn": "photorealistic hand-woven dry reed and willow garden baskets left beside palm trunks and flowerbeds after tending the hanging terraces",
+      "descRu": "Плетёные корзины дворцовых садовников у пальм и клумб",
+      "role": "dressing",
+      "zone": "west and east garden paths",
+      "sizeM": [
+        0.65,
+        0.65,
+        0.52
+      ],
+      "material": "woven dried reed fibers, matte organic straw",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Fabric030"
+      ],
+      "sourcingKeys": [
+        "ph-wicker-basket-01",
+        "ph-wicker-basket-02"
+      ]
+    },
+    {
+      "key": "bronze-incense-censer",
+      "nameRu": "Бронзовая дворцовая курильница",
+      "nameEn": "Chased bronze Babylonian incense censer stand",
+      "descEn": "photorealistic tall pierced antique bronze palace incense burner emitting a delicate wisp of pale twilight incense smoke beside the north colonnade portal",
+      "descRu": "Дворцовые бронзовые курильницы с тонкой струйкой благовоний у северного портала (дополняют атмосферу без лишних PointLight)",
+      "role": "animated",
+      "zone": "north royal portal flanks",
+      "sizeM": [
+        0.42,
+        0.42,
+        0.85
+      ],
+      "material": "chased tarnished bronze, glowing coal pinch",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2400,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal008",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph-brass-diya-lantern",
+        "ph-brass-candleholders"
+      ]
+    },
+    {
+      "key": "mossy-stepping-stones",
+      "nameRu": "Мшистые камни у водоёмов",
+      "nameEn": "Wet moss-rimmed limestone stepping stones and pool boulders",
+      "descEn": "photorealistic damp cream-grey limestone garden rocks with cushion-moss rims edging the turquoise water pools and South spillway margin (<= 12 UU)",
+      "descRu": "Влажные известняковые камни с зелёным мхом по берегам бассейнов и на южной ближней полосе (высота ≤ 12 UU)",
+      "role": "dressing",
+      "zone": "pool margins and south near-band",
+      "sizeM": [
+        1.1,
+        0.9,
+        0.38
+      ],
+      "material": "wet mossy limestone, smooth river pebbles",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2200,
+      "placement": "perimeter_all_low",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "mossy_sandstone",
+        "Moss002",
+        "Gravel021"
+      ],
+      "sourcingKeys": [
+        "ph-rock-moss-set-01",
+        "ph-sand-rocks-small-01",
+        "ph-stone-01"
+      ]
+    },
+    {
+      "key": "fallen-blossom-and-leaf-scatter",
+      "nameRu": "Опавшие лепестки, мох и листья пальм",
+      "nameEn": "Scattered magenta petals, moss tufts and dry palm litter",
+      "descEn": "photorealistic ultra-low-profile scatter of fallen magenta bougainvillea blossoms, velvet moss cushions and dry leaf litter softening masonry corners (<= 6 UU)",
+      "descRu": "Россыпь опавших лепестков бугенвиллеи, мха и листьев вдоль ступеней и дорожек (высота ≤ 6 UU)",
+      "role": "dressing",
+      "zone": "walkways and stair corners",
+      "sizeM": [
+        1.4,
+        1.4,
+        0.16
+      ],
+      "material": "organic leaf litter, damp cushion moss, vibrant petals",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 1500,
+      "placement": "perimeter_all_low",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Moss002",
+        "Ground076",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph-bark-debris-01",
+        "ph-moss-01",
+        "ph-flower-heliophila"
+      ]
+    },
+    {
+      "key": "terracotta-canal-pipes",
+      "nameRu": "Терракотовые водопроводные трубы",
+      "nameEn": "Exposed ancient baked-clay Babylonian irrigation conduits",
+      "descEn": "photorealistic interlocking cylindrical baked-terracotta water conduit pipes cemented into upper retaining wall alcoves feeding the lower hanging beds",
+      "descRu": "Античные обожжённые глиняные водоводные трубы, выступающие из каменной кладки под ярусами садов",
+      "role": "dressing",
+      "zone": "terrace retaining walls",
+      "sizeM": [
+        0.35,
+        1.8,
+        0.35
+      ],
+      "material": "fired damp terracotta clay, lime mortar seal, green algae streak",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 1600,
+      "placement": "perimeter_n_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "terracotta_floor_tiles",
+        "mossy_sandstone",
+        "Leaking012A"
+      ],
+      "sourcingKeys": [
+        "proc-hg-terracotta-pipes"
+      ]
+    },
+    {
+      "key": "draped-silk-canopy-curtain",
+      "nameRu": "Драпированный шёлковый полог аркады",
+      "nameEn": "Royal indigo-and-gold linen-silk palace arcade curtain",
+      "descEn": "photorealistic billowing woven indigo and ochre-gold Babylonian palace shade drapes tied back against north colonnade pillars with subtle WPO twilight breeze motion",
+      "descRu": "Шёлково-льняные дворцовые полога цвета индиго с золотой каймой в пролётах северной аркады (мягкое колыхание по ветру)",
+      "role": "animated",
+      "zone": "north palace colonnade arches",
+      "sizeM": [
+        2.2,
+        0.45,
+        3.4
+      ],
+      "material": "heavy woven dyed linen-silk, gold braided tieback cord",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3200,
+      "placement": "perimeter_n",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Fabric061",
+        "Fabric030",
+        "Metal042A",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "proc-hg-silk-canopy"
+      ]
+    },
+    {
+      "key": "wet-aqueduct-moss-decal",
+      "nameRu": "Декали сырости акведука, мха и лепестков",
+      "nameEn": "DBuffer water-seepage, moss and petal seam decals",
+      "descEn": "photorealistic flat DBuffer decals adding wet dark limestone seepage beneath waterfall spouts, algae staining along pool walls and fallen magenta petals abutting frame-002",
+      "descRu": "Плоские DBuffer-декали водных подтёков, сырого мха у акведуков и опавших лепестков вдоль стыка с рамой frame-002",
+      "role": "dressing",
+      "zone": "aqueduct walls and frame seam",
+      "sizeM": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "material": "DBuffer wet roughness 0.15-0.35, moss & blossom masks",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 200,
+      "placement": "perimeter_frame_seam",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Leaking012A",
+        "Leaking017B",
+        "Moss002",
+        "mossy_sandstone"
+      ],
+      "sourcingKeys": [
+        "proc-hg-wet-decal"
+      ]
+    }
+  ]
+}

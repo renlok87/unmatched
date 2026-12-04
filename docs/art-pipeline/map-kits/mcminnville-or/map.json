@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "mcminnville-or",
+  "boardName": "McMinnville OR",
+  "boardNameRu": "Макминнвилл, Орегон",
+  "set": "Adventures: Tales to Amaze",
+  "boardId": "scraped-21-mcminnville-or",
+  "deTopology": {
+    "field": "McMinnvilleOR",
+    "cells": 42,
+    "zones": 10,
+    "sizeClass": "lg",
+    "boardDimensionsMm": [
+      505,
+      405
+    ],
+    "imagePixels": [
+      1637,
+      1131
+    ],
+    "coopMechanicsNoteRu": "Большая кооперативная доска 1637×1131 px (505×405 мм, 42 клетки, 10 зон, 5 стартов включая спавн злодея в центре). В кооперативном сценарии Martian Invader все 8 пронумерованных кукурузных полей (1–8: 1 СЗ, 2 СВ, 3 В-центр, 4 центр, 5 Ю-центр, 6 С-центр, 7 ЮЗ, 8 ЮВ) служат полями высадки жетонов пришельцев (Alien Fields), которые не являются бойцами, не блокируют перемещение и при истощении запаса двигают трек угрозы (Threat Track)."
+  },
+  "heroes": [
+    "Annie Christmas",
+    "Dr. Jill Trent",
+    "Golden Bat",
+    "Nikola Tesla"
+  ],
+  "coopVillainsAndMinions": [
+    "Ant Queen",
+    "Blob",
+    "Jersey Devil",
+    "Martian Invader",
+    "Mothman",
+    "Skunk Ape",
+    "Tarantula",
+    "The Loveland Frog"
+  ],
+  "whyChosenRu": "Крупная кооперативная и соревновательная карта из набора Unmatched Adventures: Tales to Amaze (сценарий Martian Invader). Сочетает ностальгическую фактуру сельской Америки 1950-х (долина Уилламетт, Орегон — место знаменитого фото НЛО 1950 года) с драматичным контрастом тёплых амбарных ламп и потустороннего изумрудного луча летающей тарелки.",
+  "moodRu": "Фотореалистичная PBR-диорама сельских ферм Орегона 1950-х в поздние осенние сумерки во время нашествия марсиан: выцветшие красные деревянные амбары и оцинкованные силосы, вспаханные суглинистые поля, золотые тюки сена, пыльные тракторы и грузовик-сеновоз, стальная решётчатая опора ЛЭП, тыквенный надел, высокие ряды кукурузы со спиральными проплешинами кругов на полях и клёпаная алюминиевая тарелка НЛО на дальнем СВ горизонте.",
+  "paletteHex": [
+    "#0E3F66",
+    "#6F9447",
+    "#949B95",
+    "#966666",
+    "#43595B",
+    "#BC7649",
+    "#BD9C51",
+    "#884A32",
+    "#216F4B",
+    "#705E75",
+    "#4DFF88",
+    "#FFB45C"
+  ],
+  "lightingRu": "Эталонная схема Marmoreal (1 направленный сумеречный ключ 3.8 lux [-55,30,0], расширенный CSM 4600 UU + SkyLight 2.8 + строго 6 точечных источников без теней при EV100=2.05): 1 расширенный общий прохладный пул oregon-twilight-pool (250 cd, r 1600 UU под плиту 1091×754 UU) + 5 локальных практических источников строго за рамкой |X|>571.67 / |Y|>403.00 (дворовый фонарь красного амбара #FFB45C, фары грузовика-сеновоза #FFE29A, изумрудный луч НЛО на СВ #4DFF88, синяя дуга ЛЭП на В #9AD2FF и фонарь тыквенной фермы на ЮВ #FFA24A). Измеренный риск orange↔brown (ΔE76=20.48) и orange↔yellow (23.31) компенсируется mapGrade (maskSaturation 1.44, liftSaturation 1.30, maskInverseTintLinear [0.97,1.01,1.03]).",
+  "backdropRu": "Основной режим — paste (зарегистрированная фотореалистичная плита пашни/долины Орегона PlateA 4096×2048 + outpaint PlateB с AnimMask + 40 внешних 3D-пропсов по расширенному подносу T2-LG: halfX=880, halfY=570, offsetY=-50, рамка ASSET-MAP-FRAME-002-LG |X|≤569.67, |Y|≤401.00). Южная ближняя полоса |X|<569.67, Y>401.00 жёстко ограничена высотой ≤25 UU (тыквы, низкие ящики, шины, декали). Резервный профиль отката — lit3d.",
+  "scopeNoteRu": "Полный визуальный аудит и производственный чертёж (версия 2026-12-04) по эталону Marmoreal ENV-U16 и Soho Review-28. Содержит 40 пропсов (38/40 из живых бесплатных CC0/CC-BY и процедурных источников, только 2 кастомных ретро-объекта НЛО). Исходный скетч не коммитится в git (ENV-U3); ссылка зафиксирована в referenceImageUrl.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/AdZlxbFtVzkMSwqnCOvag.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "blueprint": {
+    "updatedAt": "2026-12-04",
+    "benchmark": "Marmoreal (ENV-U16) + Soho Review-28 (Expanded Co-op T2-LG)",
+    "recommendedBackdropMode": "paste",
+    "fallbackBackdropMode": "lit3d",
+    "pointLightBudget": 6,
+    "plateSizeUU": [
+      1091.333,
+      754.0
+    ],
+    "frameOuterHalfUU": [
+      569.667,
+      401.0
+    ],
+    "trayT2LG": {
+      "halfX": 880,
+      "halfY": 570,
+      "offsetY": -50
+    },
+    "propCounts": {
+      "total": 40,
+      "reuse_existing": 3,
+      "free_direct": 26,
+      "free_kitbash": 6,
+      "blender_procedural": 3,
+      "custom_tripo": 2
+    },
+    "audioTonic": "A (A Mixolydian / A Natural Minor, 84-94 BPM)",
+    "ambientPointSfxMax": 3
+  }
+}

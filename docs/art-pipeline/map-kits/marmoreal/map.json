@@ -1,0 +1,76 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "marmoreal",
+  "boardName": "Marmoreal",
+  "boardNameRu": "Мармореаль",
+  "set": "Battle of Legends, Volume One",
+  "boardId": "c121b47f8d6eb28daccb76d05",
+  "deTopology": {
+    "field": "Marmoreal",
+    "cells": 31,
+    "edges": 42,
+    "zones": 8,
+    "starts": 4
+  },
+  "gameplay": {
+    "cells": 31,
+    "edges": 42,
+    "starts": [
+      "M13",
+      "M31",
+      "M03",
+      "M11"
+    ],
+    "summaryRu": "Золотой эталон визуального качества, освещения и производительности Unmatched в UE 5.9 (ENV-U16 / GD-058 / VS-6 F4). Оригинальная доска Battle of Legends Vol. 1 (31 клетка, 42 ребра, 8 зон, масштаб 2/3 UU/px), нарисованный задник ConceptPlateB + AnimMask RGBA (мерцание фонарей, ветер крон, туман, CPU Niagara лепестки сакуры и светлячки), P9c свет героев (5.5 / 2.75 lux, litPedestal: false). Пройдены G5 (ΔE76 = 23.65 ≥ 23.2; ΔL* кольца 36.2 / 43.1 ≥ 30) и ACC-022 (60.0 FPS, GPU 2.24 ms на K1 / K2×1.6 / K2×2.5).",
+    "frames": [
+      "docs/game-design/evidence/GD-058/marmoreal-paste-2026-10-08/marmoreal/bench-K1-1920x1080.jpg",
+      "docs/game-design/evidence/GD-058/marmoreal-paste-2026-10-08/marmoreal/bench-K2x1p6-1920x1080.jpg",
+      "docs/game-design/evidence/GD-058/marmoreal-paste-2026-10-08/marmoreal/bench-K2x2p5-1920x1080.jpg"
+    ],
+    "report": "docs/game-design/evidence/GD-058/marmoreal-paste-2026-10-08/README.md"
+  },
+  "heroes": [
+    "King Arthur",
+    "Alice",
+    "Medusa",
+    "Sinbad"
+  ],
+  "whyChosenRu": "Первая доска Unmatched (Battle of Legends, Volume One) и канонический золотой эталон (Gold Reference) всего трека ENV-MAPS: задаёт геометрический контракт плиты 2/3 UU/px, рамы ASSET-MAP-FRAME-002, подноса T2, принцип локального тёпло-холодного практического освещения (1+6 при EV100=2.05), подсветку миниатюр Channel 1 и деликатный слой живого движения.",
+  "moodRu": "Ночной мраморный дворцовый сад с цветущими вишнёвыми деревьями (сакурами) под прохладным лунным небом: палево-розовые лепестки, белые резные мраморные аркады, двойные полукруглые парадные лестницы, увитые плетистыми розами, зелёный партер со спиральными самшитами и деревянными садовыми лестницами, тёплые янтарные кованые фонари на мраморных тумбах и глубокий синий ночной туман за южным обрывом террасы.",
+  "paletteHex": [
+    "#1B2740",
+    "#E8B8C8",
+    "#D9D6D2",
+    "#4B6B51",
+    "#FF9A45",
+    "#8B7596",
+    "#C8A47B",
+    "#3B4A59"
+  ],
+  "lightingRu": "Канонический эталон marmoreal-night (EV100 = 2.05, min=max=4.14106): 1 направленный холодный лунный ключ 3.5 lux [-55,30,0] linear [0.62,0.72,0.95] + SkyLight 3.0 [0.6,0.7,1.0] + строго 6 точечных источников без теней (1 широкий холодный лунный пул moon-pool 260 cd r=1250 UU над полем + 4 тёплых янтарных фонаря #FF9A45 75–80 cd с мерцанием 4.0–5.5 Гц + 1 тёплое свечение северного портала #FFB066 65 cd). Свет миниатюр P9c Channel 1 (key 5.5 lux #FFF0E0, rim 2.75 lux #C8D8FF, litPedestal: false).",
+  "backdropRu": "Режим по умолчанию — paste (ENV-U16: T_Marmoreal_ConceptPlateB + T_Marmoreal_ConceptAnim RGBA, GPU 2.14 ms на K1, параллакс 0 px, плотность T4 ≥ 1.0 texel/px) с полным 3D-откатом -NoConceptPaste (lit3d P5c, 64 инстанса из 21 меша в EnvLayouts/marmoreal.layout.json). Ближняя южная кромка (Y > 312.67) строго ≤ 25 UU.",
+  "scopeNoteRu": "Эталонный пакет-справочник (Gold Reference) для всех 29 досок каталога Docker-админки. Зафиксированы фактические параметры UE 5.9 (S08ArtBoardProfiles.json, EnvLayouts/marmoreal.layout.json, GD-058), полный состав из 32 пропсов вишнёвого сада и реестр CC0/AI-allowed ассетов (NoAI-паки Megaplant_Library и StyleHex_Studio строго исключены).",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/fSjL2a545hq05s9cWiGKn.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "blueprint": {
+    "updatedAt": "2026-12-04",
+    "role": "gold_reference",
+    "benchmark": "Marmoreal (ENV-U16 / GD-058 / VS-6 F4)",
+    "recommendedBackdropMode": "paste",
+    "fallbackBackdropMode": "lit3d",
+    "pointLightBudget": 6,
+    "propCounts": {
+      "total": 32,
+      "reuse_existing": 21,
+      "free_direct": 6,
+      "free_kitbash": 2,
+      "blender_procedural": 3,
+      "custom_tripo": 0
+    },
+    "audioTonic": "A (A Dorian / lyrical nocturnal harp & strings, 84-92 BPM)",
+    "ambientPointSfxMax": 3
+  }
+}

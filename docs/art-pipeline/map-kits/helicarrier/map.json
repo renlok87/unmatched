@@ -1,0 +1,65 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "helicarrier",
+  "boardName": "Helicarrier",
+  "boardNameRu": "Геликарриер",
+  "set": "For King and Country",
+  "boardId": "scraped-20",
+  "deTopology": {
+    "field": "Helicarrier",
+    "cells": 29,
+    "zones": 7,
+    "zoneKeys": [
+      "blue",
+      "brown",
+      "brown-light",
+      "green",
+      "orange",
+      "violet",
+      "yellow"
+    ],
+    "itemTokenSlots": 6
+  },
+  "heroes": [
+    "Black Panther",
+    "Black Widow",
+    "Winter Soldier"
+  ],
+  "whyChosenRu": "Ключевая техно-милитари арена Marvel (набор For King and Country): парящая лётная палуба Геликарриера Щ.И.Т. над облаками задаёт уникальный авианосный визуальный язык с контрастом холодного стратосферного неба, тёплых очагов пожара подбитых истребителей и колоссальных турбин вертикального взлёта.",
+  "moodRu": "Фотореалистичная тактическая PBR-диорама парящего авианосца Щ.И.Т. на закатно-пасмурной высоте над морем кучевых облаков: изношенная противоскользящая стальная палуба со следами шасси, белой разметкой ВПП и жёлто-чёрной сигнальной окантовкой, угловатые стелс-истребители с оранжевой окантовкой, три горящих остова с гарью на бетоне, длинный бронированный командный остров с антеннами РЛС на севере и два гигантских утопленных ротора VTOL-турбин вдоль южной кромки.",
+  "paletteHex": [
+    "#1C2B36",
+    "#3E5A6E",
+    "#6F94B4",
+    "#534B7B",
+    "#C86D36",
+    "#E8BE76",
+    "#E4D8B4",
+    "#88A54D",
+    "#634B3C"
+  ],
+  "lightingRu": "Схема Marmoreal (1 направленный высотный ключ 3.8 lux [-55,30,0] + SkyLight 2.7 + строго 6 точечных источников без теней при EV100=2.05): 1 общий холодный небесный купол (altitude-sky-fill, 210 cd) + 5 практических пулов вне рамки (голубой свет мостика и радара bridge-tower-cyan 46 cd, тёплый отблеск пожара и огней западного борта west-catwalk-amber 52 cd, холодный прожектор стоянки СВ истребителей ne-launch-flood-cool 48 cd, янтарный отблеск восточного остова east-wreck-fire-warm 46 cd, сигнальный маяк южных турбин turbine-rim-amber 44 cd). Все смежные пары зон держат ΔE76 ≥ 24.94.",
+  "backdropRu": "Режим по умолчанию — paste (как Marmoreal ENV-U16 и Soho Review-28): запечённая плита окружения 8064×4536 с бегущей облачной пеленой, внешними спонсонами и AnimMask RGBA + 38 фотореалистичных 3D-пропсов PBR по периметру (верхний ярус командной башни с РЛС на севере, стелс-истребители и кран на флангах, обтекатели VTOL-турбин и броневая юбка корпуса вниз по южному обрыву, южный ближний пояс строго ≤ 25 UU над Z=0). Резерв — lit3d при сбое параллакса T5.",
+  "scopeNoteRu": "Полный визуальный аудит, каталог 38 фотореалистичных пропсов и реестр живых проверенных бесплатных CC0/NASA/CC-BY ассетов (2026-12-04). Граф ходов (29 клеток, 7 зон, 6 слотов жетонов предметов) и UE5-профиль в S08ArtBoardProfiles.json ещё не импортированы; status.json не создаётся до запуска 3D-производства.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/xHRR53e7e2wUB5gJ0db6H.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "blueprint": {
+    "updatedAt": "2026-12-04",
+    "benchmark": "Marmoreal (ENV-U16) + Soho Review-28",
+    "recommendedBackdropMode": "paste",
+    "fallbackBackdropMode": "lit3d",
+    "pointLightBudget": 6,
+    "propCounts": {
+      "total": 38,
+      "p0": 14,
+      "p1": 14,
+      "p2": 10,
+      "customTripoShortlist": 0
+    },
+    "audioTonic": "A (A Aeolian / A Dorian, 92-104 BPM)",
+    "ambientPointSfxMax": 3
+  }
+}

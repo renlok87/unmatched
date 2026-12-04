@@ -1,0 +1,1716 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "santas-workshop",
+  "boardName": "Santa's Workshop",
+  "boardNameRu": "Мастерская Санты",
+  "updatedAt": "2026-12-04",
+  "auditDoc": "docs/art-pipeline/map-kits/santas-workshop/audit.md",
+  "propsFile": "docs/art-pipeline/map-kits/santas-workshop/props.json",
+  "policy": {
+    "realismBar": "Tactile realistic artisanal Nordic timber/brick/brass/snow PBR diorama (Marmoreal + Baskerville lit3d bar). Strictly reject glossy plastic Christmas ornaments, toy-box cartoon meshes, and low-poly packs. Matte kraft/linen/wood roughness 0.65-0.92, forged iron 0.42-0.62, snow 0.58-0.78.",
+    "noAiStrict": true,
+    "forbidNoAiPacks": [
+      "Megaplant_Library",
+      "StyleHex_Studio",
+      "Quixel Megascans NoAI",
+      "Glowbox3D NoAI"
+    ],
+    "sketchfabPreImportGate": "Single Sketchfab candidate (2d5f2112c8dc4ce3a37ad2ac5aef017d, Catapult by Gomtei) verified live on 2026-12-04 via api.sketchfab.com/v3 (isDownloadable=true, CC BY 4.0, zero noai/createdwithai/stylized/cartoon/toy/lowpoly tags). Re-check tags array prior to download; Blender procedural oak catapult (oak_wood_planks + Metal009 + rough_linen) serves as zero-dependency CC0 fallback.",
+    "meshContract": "UM_FBX_v1: base-center pivot (minZ=0), +X front, +Y width, +Z up, NoCollision, Nanite OFF, DirectX normal (flip G from nor_gl).",
+    "scaleContract": "MAP_KIT_HEIGHT_FACTOR = 0.3; standard plate 891.333x577.333 UU, frame |X|<=469.667 |Y|<=312.667, South near-band <= 25 UU."
+  },
+  "excludedNoAiPacks": [
+    {
+      "name": "Quixel Megascans / Megaplants",
+      "source": "Fab",
+      "reason": "NoAI license restriction"
+    },
+    {
+      "name": "Innerscene low-poly-nature-conical-pine-tree-* & red-catapult-unity-prefab-*",
+      "source": "Innerscene",
+      "reason": "Rejected low-poly pine & Unity-prefab slugs — selected realistic Innerscene mature-norway-spruce-tree, Poly Haven fir_tree_01 & Sketchfab wooden catapult"
+    },
+    {
+      "name": "AmbientCG ChristmasTreeOrnament* glossy plastic sets",
+      "source": "AmbientCG",
+      "reason": "Rejected plastic holiday aesthetic to preserve realistic artisanal Nordic timber/brass/kraft realism"
+    },
+    {
+      "name": "StyleHex_Studio & Glowbox3D NoAI",
+      "source": "Fab",
+      "reason": "NoAI restriction in license/description"
+    }
+  ],
+  "reusedProjectAssets": [
+    {
+      "key": "reuse_ph_wooden_crate_02",
+      "slug": "wooden_crate_02",
+      "title": "Wooden Crate 02",
+      "author": "James Ray Cock, Jurita Burger",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/wooden_crate_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "stacked-wooden-shipping-crates"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "coated_pine"
+      ],
+      "reworkNotes": "Уже в mapkit_polyhaven.json и Soho Review-28 (1388 tris). Реалистичные сосновые транспортировочные ящики у погрузочного дока и вдоль конвейера.",
+      "unrealPackage": "/Game/EnvKit/Soho/Arch/Review28/External/SM_Env_SohoExt_WoodenCrate02"
+    },
+    {
+      "key": "reuse_ph_wooden_barrels_01",
+      "slug": "wooden_barrels_01",
+      "title": "Wooden Barrels 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/wooden_barrels_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "wooden-water-and-paint-barrels"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Уже учтён в CREDITS-fab.md. Дубовые бочки с льняным маслом, клеем и краской в западном столярном цехе.",
+      "unrealPackage": "/Game/EnvKit/MapKitLibrary/wooden_barrels_01/"
+    },
+    {
+      "key": "reuse_ph_wooden_lantern_01",
+      "slug": "wooden_lantern_01",
+      "title": "Wooden Lantern 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/wooden_lantern_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "vintage-brass-hurricane-lantern"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal048A"
+      ],
+      "reworkNotes": "Уже в CREDITS-fab.md. Тёплый деревянно-латунный фонарь на столбах антресоли и у крыльца погрузки саней.",
+      "unrealPackage": "/Game/EnvKit/MapKitLibrary/"
+    },
+    {
+      "key": "reuse_ph_rock_face_02",
+      "slug": "rock_face_02",
+      "title": "Rock Face 02",
+      "author": "Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/rock_face_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "snowdrift-courtyard-mound"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Snow010A",
+        "snow_02"
+      ],
+      "reworkNotes": "Уже в mapkit_polyhaven.json. Присыпанные арктическим снегом северные скальные выступы (vertex-blend Snow010A сверху, Rock058 снизу).",
+      "unrealPackage": "/Game/EnvKit/MapKitLibrary/rock_face_02/"
+    },
+    {
+      "key": "reuse_fab_ai_allowed_fire_snow_vfx",
+      "title": "Installed AI-Allowed Fab Packs (Stylish_Fire_VFX, FreeParticle_SoftTofu)",
+      "author": "VfxSTOCK / SoftTofuVFX",
+      "sourceLibrary": "fab-free-installed",
+      "listingUrl": "https://www.fab.com/listings/01e8534c-5877-4ce2-8948-9a696100de11",
+      "license": "Fab Personal / CC BY 4.0 (aiAllowed=true)",
+      "aiAllowed": true,
+      "attributionRequired": true,
+      "format": "uasset",
+      "targetPropKeys": [
+        "brick-fireplace-masonry-hearth"
+      ],
+      "pbrMaterials": [
+        "Bricks105",
+        "red_brick_03",
+        "Bark012"
+      ],
+      "reworkNotes": "Слоистый реалистичный огонь очага Stylish_Fire_VFX (ядро NS_Stylish_Fire_4 + языки _1 + дым _2) и искры/снежинки на базе FreeParticle_SoftTofu (CC BY 4.0, https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c)."
+    }
+  ],
+  "externalModels": [
+    {
+      "key": "sf_wooden_catapult_gomtei",
+      "uid": "2d5f2112c8dc4ce3a37ad2ac5aef017d",
+      "title": "Catapult",
+      "author": "Gomtei (@Gomtei)",
+      "sourceLibrary": "sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/2d5f2112c8dc4ce3a37ad2ac5aef017d",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "attributionRequired": true,
+      "verifiedTags": [
+        "wooden",
+        "medieval",
+        "catapult"
+      ],
+      "faceCount": 23120,
+      "format": "gltf/fbx",
+      "targetPropKeys": [
+        "wooden-parcel-catapult-launcher"
+      ],
+      "pbrMaterials": [
+        "oak_wood_planks",
+        "Wood051",
+        "Metal009",
+        "rough_linen"
+      ],
+      "reworkNotes": "Реалистичная деревянная торсионная катапульта (23k → децимация до <=10k tris в Blender) для точного соответствия катапульте-пусковой установке подарков в ЮВ углу скетча! Загрузить в ложку крафтовую коробку с бечёвкой."
+    },
+    {
+      "key": "is_wooden_sleigh_sack",
+      "slug": "wooden-sleigh-2-m-with-gift-sack-c6e8f110",
+      "title": "Wooden Sleigh 2 m with Gift Sack",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/wooden-sleigh-2-m-with-gift-sack-c6e8f110",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "nordic-carved-wooden-sleigh"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "oak_wood_planks",
+        "Metal009",
+        "hessian_230",
+        "Fabric030"
+      ],
+      "reworkNotes": "2-метровые деревянные сани с мешком подарков; перетекстурировать в резной промасленный скандинавский дуб, кованые полозья Metal009 и грубую мешковину hessian_230 (НОЛЬ глянцевого красного пластика!)."
+    },
+    {
+      "key": "is_norway_spruce",
+      "slug": "mature-norway-spruce-tree-48c2566f",
+      "title": "Mature Norway Spruce Tree",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/mature-norway-spruce-tree-48c2566f",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "snow-laden-norway-spruce"
+      ],
+      "pbrMaterials": [
+        "knotted_pine_bark",
+        "LeafSet024",
+        "Snow010A"
+      ],
+      "reworkNotes": "Зрелая норвежская ель с мировым Z-up снежным напылением (Snow010A + snow_02 на верхних гранях веток, roughness 0.62–0.78) по внешнему северному и восточному арктическому периметру."
+    },
+    {
+      "key": "is_scots_pine",
+      "slug": "mature-scots-pine-tree-280307e1",
+      "title": "Mature Scots Pine Tree",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/mature-scots-pine-tree-280307e1",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "scots-pine-winter-tree"
+      ],
+      "pbrMaterials": [
+        "pine_bark",
+        "LeafSet024",
+        "Snow010A"
+      ],
+      "reworkNotes": "Скандинавская сосна с заснеженной кроной для разнообразия хвойного силуэта в СЗ и СВ углах."
+    },
+    {
+      "key": "is_carpenter_workbench",
+      "slug": "carpenter-workbench-carpentry-workbench-9855fae6",
+      "title": "Carpenter Workbench",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/carpenter-workbench-carpentry-workbench-9855fae6",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "carpenter-joinery-workbench"
+      ],
+      "pbrMaterials": [
+        "oak_wood_planks",
+        "coated_pine",
+        "Metal009"
+      ],
+      "reworkNotes": "Настоящий массивный столярный верстак с тисками и пазами для северной антресоли и западного цеха."
+    },
+    {
+      "key": "is_engine_lathe",
+      "slug": "engine-lathe-with-1-5-m-bed-75bb3288",
+      "title": "Vintage Heavy Timber Lathe (1.5 m Bed)",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/engine-lathe-with-1-5-m-bed-75bb3288",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "vintage-woodworking-lathe"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal048A",
+        "oak_wood_planks"
+      ],
+      "reworkNotes": "Чугунный токарный станок по дереву (перекрасить станину в тёмный чугун Metal038 и латунные маховики Metal048A)."
+    },
+    {
+      "key": "is_belt_conveyor_straight",
+      "slug": "flat-belt-conveyor-400-mm-x-3-m-on-adjustable-legs-2346fa41",
+      "title": "Flat Belt Conveyor 3 m on Adjustable Legs",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/flat-belt-conveyor-400-mm-x-3-m-on-adjustable-legs-2346fa41",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "l-shaped-belt-conveyor-assembly"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Metal048A",
+        "Fabric030",
+        "oak_wood_planks"
+      ],
+      "reworkNotes": "Прямая секция ленточного конвейера; перетекстурировать раму в кованый чугун + латунные валики и тёмную вощёную брезентовую ленту (для визуального продолжения механизированного конвейера у рамки)."
+    },
+    {
+      "key": "is_belt_conveyor_curve_90",
+      "slug": "curved-belt-conveyor-90-degrees-500-mm-belt-663270bd",
+      "title": "Curved Belt Conveyor 90 Degrees",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/curved-belt-conveyor-90-degrees-500-mm-belt-663270bd",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "l-shaped-belt-conveyor-assembly"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Metal048A",
+        "Fabric030"
+      ],
+      "reworkNotes": "Поворотная 90° секция конвейера, повторяющая Г-образный изгиб дорожки на юге скетча."
+    },
+    {
+      "key": "is_conveyor_gear_motor",
+      "slug": "conveyor-gear-motor-helical-bevel-4-kw-85306285",
+      "title": "Conveyor Helical-Bevel Gear Motor",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/conveyor-gear-motor-helical-bevel-4-kw-85306285",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "brass-conveyor-gear-motor"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal008",
+        "Metal009"
+      ],
+      "reworkNotes": "Редуктор-привод конвейера с отделкой под патинированную латунь и кованый чугун (часовой ремесленный механизм без стимпанк-китча)."
+    },
+    {
+      "key": "is_rolltop_desk_open",
+      "slug": "antique-roll-top-desk-tambour-open-with-pigeonholes-f21eab49",
+      "title": "Antique Roll-Top Desk Open with Pigeonholes",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/antique-roll-top-desk-tambour-open-with-pigeonholes-f21eab49",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "santas-rolltop-letter-desk"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Wood066",
+        "Metal048A",
+        "Paper005"
+      ],
+      "reworkNotes": "Антикварный дубовый письменный стол с открытой шторкой и ячейками для писем детей — точная доминанта ЮЗ кабинета Санты на скетче!"
+    },
+    {
+      "key": "is_wrapped_gift_boxes",
+      "slug": "wrapped-gift-boxes-with-ribbons-and-bows-set-of-three-93bd6c55",
+      "title": "Wrapped Gift Boxes with Ribbons and Bows",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/wrapped-gift-boxes-with-ribbons-and-bows-set-of-three-93bd6c55",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "artisanal-wrapped-gift-parcels"
+      ],
+      "pbrMaterials": [
+        "Cardboard002",
+        "Paper005",
+        "rough_linen",
+        "Fabric061"
+      ],
+      "reworkNotes": "Набор обёрнутых коробок; КРИТИЧНО: заменить глянцевую плёнку на матовую крафт-бумагу Cardboard002, хвойно-зелёный и приглушённо-бордовый лён Fabric061 с натуральной бечёвкой (roughness 0.78–0.92, ZERO plastic!)."
+    },
+    {
+      "key": "is_timber_stair_landing",
+      "slug": "l-shaped-timber-stair-quarter-landing-da97181c",
+      "title": "L-Shaped Timber Stair with Quarter Landing",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/l-shaped-timber-stair-quarter-landing-da97181c",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "timber-loft-staircase"
+      ],
+      "pbrMaterials": [
+        "oak_wood_planks",
+        "coated_pine",
+        "Metal009"
+      ],
+      "reworkNotes": "Массивная столярная деревянная лестница с площадкой, соединяющая северную антресоль (biege) с западным и центральным полами."
+    },
+    {
+      "key": "is_brick_chimney_pots",
+      "slug": "brick-chimney-stack-with-pots-9f702fa0",
+      "title": "Brick Chimney Stack with Pots",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/brick-chimney-stack-with-pots-9f702fa0",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "brick-workshop-chimney-stack"
+      ],
+      "pbrMaterials": [
+        "Bricks105",
+        "red_brick_03",
+        "Snow010A"
+      ],
+      "reworkNotes": "Высокая кирпичная дымовая труба мастерской с шапкой снега и тёплой струйкой печного дыма на СЗ кровле."
+    },
+    {
+      "key": "is_wood_burning_stove",
+      "slug": "wood-burning-stove-with-glass-door-and-flue-collar-592658a6",
+      "title": "Cast-Iron Wood-Burning Stove",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/wood-burning-stove-with-glass-door-and-flue-collar-592658a6",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "cast-iron-wood-stove"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal009",
+        "Bricks105"
+      ],
+      "reworkNotes": "Чугунная дровяная печь со стеклянной дверцей и тлеющими углями для северной/западной столярной мастерской."
+    },
+    {
+      "key": "is_pegboard_wall",
+      "slug": "hardware-pegboard-wall-855e6e1c",
+      "title": "Hardware Tool Pegboard Wall",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/hardware-pegboard-wall-855e6e1c",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "hardware-tool-pegboard-rack"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009",
+        "Metal038"
+      ],
+      "reworkNotes": "Настенный перфорированный щит со столярными инструментами (как инструменты на стене северного лофта скетча)."
+    },
+    {
+      "key": "is_anvil_oak_stump",
+      "slug": "anvil-on-an-oak-stump-stand-4fc7747b",
+      "title": "Blacksmith Anvil on Oak Stump Stand",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/anvil-on-an-oak-stump-stand-4fc7747b",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "oak-stump-blacksmith-anvil"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Metal038",
+        "Bark012",
+        "Wood051"
+      ],
+      "reworkNotes": "Кузнечная наковальня на дубовой колоде для ковки полозьев саней и оковки деревянных игрушек."
+    },
+    {
+      "key": "is_wooden_rocking_horse",
+      "slug": "wooden-rocking-horse-e6798ac4",
+      "title": "Hand-Carved Wooden Rocking Horse",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/wooden-rocking-horse-e6798ac4",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "wooden-rocking-horse-craft"
+      ],
+      "pbrMaterials": [
+        "coated_pine",
+        "Wood051",
+        "Leather030"
+      ],
+      "reworkNotes": "Резная неокрашенная/промасленная деревянная лошадка-качалка — эталонный ремесленный образ «взрослой» мастерской без пластиковых игрушек."
+    },
+    {
+      "key": "is_workshop_sawhorse",
+      "slug": "folding-workshop-sawhorse-db6520e8",
+      "title": "Folding Workshop Sawhorse",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/folding-workshop-sawhorse-db6520e8",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "folding-workshop-sawhorse"
+      ],
+      "pbrMaterials": [
+        "coated_pine",
+        "Planks023A"
+      ],
+      "reworkNotes": "Складные столярные козлы с досками и стружкой у западного верстака."
+    },
+    {
+      "key": "is_carpenters_hand_saw",
+      "slug": "450-mm-carpenters-hand-saw-5e50f983",
+      "title": "450 mm Carpenters Hand Saw",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/450-mm-carpenters-hand-saw-5e50f983",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "carpenters-hand-saw-tools"
+      ],
+      "pbrMaterials": [
+        "Metal012",
+        "Wood051",
+        "Metal048A"
+      ],
+      "reworkNotes": "Классическая столярная ножовка и латунная обушковая пила с резной рукоятью на верстаке."
+    },
+    {
+      "key": "is_dovetail_saw_brass",
+      "slug": "240-mm-brass-back-dovetail-saw-e1600cbb",
+      "title": "240 mm Brass-Back Dovetail Saw",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/240-mm-brass-back-dovetail-saw-e1600cbb",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "carpenters-hand-saw-tools"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal012",
+        "Wood051"
+      ],
+      "reworkNotes": "Столярная пила для шипов «ласточкин хвост» с латунным обушком (высочайшая ремесленная детализация)."
+    },
+    {
+      "key": "is_sack_hand_truck",
+      "slug": "sack-truck-hand-truck-1-2-m-with-bags-31f54553",
+      "title": "Sack Hand Truck with Burlap Mail Bags",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/sack-truck-hand-truck-1-2-m-with-bags-31f54553",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "sack-hand-truck-parcels"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "hessian_230",
+        "Cardboard002"
+      ],
+      "reworkNotes": "Ручная грузовая тележка с джутовыми почтовыми мешками и крафт-посылками у ЮВ погрузочного дока."
+    },
+    {
+      "key": "is_brass_hurricane_lantern",
+      "slug": "brass-hurricane-lantern-c91f8ff4",
+      "title": "Brass Hurricane Lantern",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/brass-hurricane-lantern-c91f8ff4",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "vintage-brass-hurricane-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal008"
+      ],
+      "reworkNotes": "Антикварный латунный штормовой фонарь — практический носитель ne-gift-pit-brass-lantern и sw-santas-office-desk-lamp."
+    },
+    {
+      "key": "is_log_cabin_outbuilding",
+      "slug": "log-cabin-3-x-3-m-apex-roof-ed7532ac",
+      "title": "Nordic Log Cabin Outbuilding",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/log-cabin-3-x-3-m-apex-roof-ed7532ac",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "timber-log-cabin-outbuilding"
+      ],
+      "pbrMaterials": [
+        "knotted_pine_bark",
+        "stained_pine",
+        "Snow010A"
+      ],
+      "reworkNotes": "Скандинавский сруб-пристройка / дровяник с толстой шапкой снега на крыше на дальнем северном/восточном дворе."
+    },
+    {
+      "key": "ph_scandinavian_masonry_heater",
+      "slug": "scandinavian_masonry_heater",
+      "title": "Scandinavian Masonry Heater",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/scandinavian_masonry_heater",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "brick-fireplace-masonry-hearth"
+      ],
+      "pbrMaterials": [
+        "Bricks105",
+        "red_brick_03",
+        "Metal009"
+      ],
+      "reworkNotes": "Подлинная скандинавская кирпичная печь-очаг! Перетекстурировать в тёплый закопчённый красный кирпич red_brick_03 + чугунная топка + живой огонь Stylish_Fire_VFX."
+    },
+    {
+      "key": "ph_carved_wooden_elephant",
+      "slug": "carved_wooden_elephant",
+      "title": "Carved Wooden Elephant",
+      "author": "Greg Zaal",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/carved_wooden_elephant",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "hand-carved-wooden-toys"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "coated_pine"
+      ],
+      "reworkNotes": "Настоящая резная деревянная фигурка слона (идеальный фотореалистичный прототип ручной резьбы на верстаке вместо пластиковых игрушек)."
+    },
+    {
+      "key": "ph_chess_set",
+      "slug": "chess_set",
+      "title": "Chess Set",
+      "author": "Riley Queen",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/chess_set",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "hand-carved-wooden-toys"
+      ],
+      "pbrMaterials": [
+        "Wood066",
+        "Wood051"
+      ],
+      "reworkNotes": "Точёные деревянные шахматные фигуры ручной работы в процессе лакировки на северном верстаке."
+    },
+    {
+      "key": "ph_bench_vice_01",
+      "slug": "bench_vice_01",
+      "title": "Bench Vice 01",
+      "author": "Yann Kervran, Antanas Kep",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/bench_vice_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "bench-vice-and-hand-plane"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal009"
+      ],
+      "reworkNotes": "Чугунные столярные тиски, закреплённые на краю верстака."
+    },
+    {
+      "key": "ph_hand_plane_no4",
+      "slug": "hand_plane_no4",
+      "title": "Hand Plane No4",
+      "author": "Satyaki Mandal",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/hand_plane_no4",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "bench-vice-and-hand-plane"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Wood051",
+        "Metal048A"
+      ],
+      "reworkNotes": "Классический столярный рубанок №4 со стружкой — иконический атрибут ремесленной мастерской."
+    },
+    {
+      "key": "ph_standing_chalkboard_01",
+      "slug": "standing_chalkboard_01",
+      "title": "Standing Chalkboard 01",
+      "author": "ParzivalCG",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/standing_chalkboard_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "office-wall-chalkboard"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Зелёная меловая доска учёта заказов у западной стены кабинета Санты (чётко видна в ЮЗ углу скетча!)."
+    },
+    {
+      "key": "ph_cardboard_box_01",
+      "slug": "cardboard_box_01",
+      "title": "Cardboard Box 01",
+      "author": "Rahul Chaudhary",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/cardboard_box_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "artisanal-wrapped-gift-parcels",
+        "stacked-wooden-shipping-crates"
+      ],
+      "pbrMaterials": [
+        "Cardboard002",
+        "Paper005"
+      ],
+      "reworkNotes": "Крафт-картонные почтовые коробки в яме подарков и на ленте конвейера."
+    },
+    {
+      "key": "ph_hanging_industrial_lamp",
+      "slug": "hanging_industrial_lamp",
+      "title": "Hanging Industrial Lamp",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/hanging_industrial_lamp",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "hanging-industrial-brass-lamp"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal008"
+      ],
+      "reworkNotes": "Подвесная мастерская лампа с тёплым латунным/эмалированным абажуром над северной антресолью (носитель north-loft-artisan-lamp)."
+    },
+    {
+      "key": "ph_fir_tree_01",
+      "slug": "fir_tree_01",
+      "title": "Fir Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/fir_tree_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "snow-laden-norway-spruce"
+      ],
+      "pbrMaterials": [
+        "knotted_pine_bark",
+        "LeafSet024",
+        "Snow010A"
+      ],
+      "reworkNotes": "Второй вид реалистичной северной пихты с заснеженными лапами для естественного разнообразия арктического леса."
+    },
+    {
+      "key": "ph_vintage_hand_drill",
+      "slug": "vintage_hand_drill",
+      "title": "Vintage Hand Drill",
+      "author": "Yann Kervran, Benjamin McDonnell",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/vintage_hand_drill",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "vintage-hand-drill-and-mallet"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Wood051",
+        "Metal048A"
+      ],
+      "reworkNotes": "Винтажная ручная механическая дрель-коловорот на столе мастера."
+    },
+    {
+      "key": "ph_wooden_hammer_01",
+      "slug": "wooden_hammer_01",
+      "title": "Wooden Hammer 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/wooden_hammer_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "vintage-hand-drill-and-mallet"
+      ],
+      "pbrMaterials": [
+        "oak_wood_planks",
+        "Wood051"
+      ],
+      "reworkNotes": "Столярная деревянная киянка (видно на антресоли скетча прямо над красной зоной!)."
+    },
+    {
+      "key": "ph_office_notepads",
+      "slug": "office_notepads",
+      "title": "Office Notepads",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/office_notepads",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "parchment-letter-mail-stacks"
+      ],
+      "pbrMaterials": [
+        "Paper005",
+        "Cardboard002"
+      ],
+      "reworkNotes": "Стопки детских писем, конвертов и записных книг вокруг стола Санты в ЮЗ кабинете."
+    },
+    {
+      "key": "ph_brass_candleholders",
+      "slug": "brass_candleholders",
+      "title": "Brass Candleholders",
+      "author": "Tina",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/brass_candleholders",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "brass-candle-hearth-holders"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal008"
+      ],
+      "reworkNotes": "Латунные подсвечники с оплывшим пчелиным воском на каминной полке и письменном столе Санты."
+    }
+  ],
+  "reusedPbrMaterials": [
+    {
+      "id": "Planks023A",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Planks023A",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Грубые потёртые доски полов, ящиков и стен ямы подарков"
+    },
+    {
+      "id": "Wood051",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Wood051",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Тёмный промасленный дуб стола Санты, саней и рукоятей инструмента"
+    },
+    {
+      "id": "Wood066",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Wood066",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Лакированное дерево точёных игрушек и мебельной отделки"
+    },
+    {
+      "id": "Bark012",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Bark012",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Кора поленьев у очага и дубовой колоды наковальни"
+    },
+    {
+      "id": "Rock058",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Rock058",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Арктические скалы под снежным настом по краям двора"
+    },
+    {
+      "id": "LeafSet024",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=LeafSet024",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Тёмная хвоя норвежских елей и сосен"
+    },
+    {
+      "id": "Fabric030",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Fabric030",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Плотный вощёный брезент конвейерной ленты и тёплое сукно саней"
+    },
+    {
+      "id": "Fabric061",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Fabric061",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Натуральный неокрашенный/бордовый/хвойный лён подарочной упаковки"
+    },
+    {
+      "id": "Leather030",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Leather030",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Потёртая кожа ремней, упряжи и переплётов книг учёта"
+    },
+    {
+      "id": "Metal009",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal009",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Кованое чёрное железо полозьев саней, петель, решётки очага и рамы конвейера"
+    },
+    {
+      "id": "Metal038",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal038",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Тёмный чугун станины станка, тисков, рубанка и печки"
+    },
+    {
+      "id": "Metal048A",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal048A",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Полированная и состаренная латунь шестерён конвейера, фонарей и пил"
+    },
+    {
+      "id": "Metal008",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal008",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Патинированная бронза и медь светильников и крепежа"
+    },
+    {
+      "id": "Metal012",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal012",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Сталь полотен ручных пил и резцов"
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "id": "Snow010A",
+      "title": "Snow 010 A",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Snow010A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Рыхлый искристый арктический снег двора, крыш и лап норвежских елей"
+    },
+    {
+      "id": "Snow013",
+      "title": "Snow 013",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Snow013",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Укатанный снег со следами полозьев саней у восточного погрузочного двора"
+    },
+    {
+      "id": "Ice003",
+      "title": "Ice 003",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Ice003",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Наледь и изморозь по краям оконных переплётов и камней двора"
+    },
+    {
+      "id": "Bricks105",
+      "title": "Bricks 105",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Bricks105",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Тёплый состаренный красный кирпич печной трубы, очага и западного цеха"
+    },
+    {
+      "id": "WoodFloor051",
+      "title": "Wood Floor 051",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=WoodFloor051",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Тёплый массивный скандинавский сосновый настил пола мастерской"
+    },
+    {
+      "id": "Planks040",
+      "title": "Planks 040",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Planks040",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Тёсаные широкие балки и доски северной антресоли и стен ямы подарков"
+    },
+    {
+      "id": "Cardboard002",
+      "title": "Cardboard 002",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Cardboard002",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Натуральная фактура плотной крафт-бумаги и почтовых коробок"
+    },
+    {
+      "id": "Paper005",
+      "title": "Paper 005",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Paper005",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Состаренная льняная бумага-пергамент для свитка списка Санты и детских писем"
+    },
+    {
+      "id": "snow_02",
+      "title": "Snow 02",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/snow_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Рельефный сугробный снег с микрокристаллами для дальних кромок подноса"
+    },
+    {
+      "id": "coated_pine",
+      "title": "Coated Pine",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/coated_pine",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Промасленная скандинавская сосна верстаков, лестниц и деревянных игрушек"
+    },
+    {
+      "id": "stained_pine",
+      "title": "Stained Pine",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/stained_pine",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Тёмно-мореная хвойная обшивка наружных бревенчатых стен мастерской"
+    },
+    {
+      "id": "oak_wood_planks",
+      "title": "Oak Wood Planks",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/oak_wood_planks",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Прочный дуб каркаса саней, катапульты и тяжёлых столов"
+    },
+    {
+      "id": "red_brick_03",
+      "title": "Red Brick 03",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/red_brick_03",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Закопчённый очажный кирпич с глубокими швами для западного камина"
+    },
+    {
+      "id": "knotted_pine_bark",
+      "title": "Knotted Pine Bark",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/knotted_pine_bark",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Сучковатая кора северных норвежских елей"
+    },
+    {
+      "id": "pine_bark",
+      "title": "Pine Bark",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/pine_bark",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Рыжевато-бурая кора скандинавских сосен"
+    },
+    {
+      "id": "hessian_230",
+      "title": "Hessian 230",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/hessian_230",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Грубая джутовая мешковина мешков почты и подарков"
+    },
+    {
+      "id": "rough_linen",
+      "title": "Rough Linen",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/rough_linen",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Натуральный холст и шпагат перевязки посылок и катапульты"
+    }
+  ],
+  "blenderProcedural": [
+    {
+      "key": "proc_nordic_workshop_shell",
+      "title": "Nordic Heavy-Timber Workshop Perimeter Walls, Frosted Mullioned Windows & Elevated Wrapping Loft",
+      "tool": "Blender 5.x + CC0 PBR MIs",
+      "targetPropKeys": [
+        "nordic-timber-workshop-wall",
+        "elevated-wrapping-loft-mezzanine",
+        "giant-timber-gift-pit-bin"
+      ],
+      "pbrMaterials": [
+        "stained_pine",
+        "Planks040",
+        "WoodFloor051",
+        "Bricks105",
+        "Ice003",
+        "Snow010A"
+      ],
+      "notes": "Наружная бревенчато-фахверковая оболочка мастерской с толстым снегом на свесах крыши и заиндевелыми переплётами окон, а также деревянная галерея северного лофта и высокие бревенчатые борта восточной Ямы подарков (Gift Bin)."
+    },
+    {
+      "key": "proc_naughty_nice_scroll",
+      "title": "Unfurling Aged Linen-Parchment Naughty-or-Nice Scroll & Wrapping Paper Rolls",
+      "tool": "Blender 5.x + CC0 PBR MIs",
+      "targetPropKeys": [
+        "naughty-nice-parchment-scroll",
+        "wrapping-paper-burlap-rolls"
+      ],
+      "pbrMaterials": [
+        "Paper005",
+        "Cardboard002",
+        "Fabric061",
+        "rough_linen"
+      ],
+      "notes": "Длинный вьющийся свиток из плотной кремовой льняной бумаги (как на ЮЗ полу скетча) с рукописной каллиграфией и рулоны крафт/льняной упаковочной бумаги в горошек и ёлочку (строго матовый PBR roughness 0.84)."
+    },
+    {
+      "key": "proc_frost_shavings_decals",
+      "title": "DBuffer Wood Shavings, Sawdust, Wax Drips & Courtyard Sleigh-Runner Snow Tracks",
+      "tool": "Blender 5.x / UE5 DBuffer Decal",
+      "targetPropKeys": [
+        "frost-and-wood-shavings-decal",
+        "snowdrift-courtyard-mound"
+      ],
+      "pbrMaterials": [
+        "coated_pine",
+        "Snow013",
+        "Snow010A",
+        "Ice003"
+      ],
+      "notes": "Декали сосновой стружки и опилок у верстаков, следов полозьев саней в снегу на востоке и низких сугробов вдоль южной ближней кромки (высота ≤18 UU)."
+    }
+  ],
+  "customTripoShortlist": [
+    {
+      "key": "custom_nordic_reindeer_crest",
+      "title": "Hand-Carved Nordic Oak & Wrought-Iron Reindeer Guild Crest",
+      "targetPropKeys": [
+        "nordic-carved-reindeer-crest"
+      ],
+      "route": "custom_tripo",
+      "priority": "P2",
+      "justification": "Единственный уникальный геральдический акцент над восточными воротами выезда саней: резная из мореного дуба и кованого железа эмблема-вывеска мастерской с силуэтом северного оленя — сразу задаёт ремесленный скандинавский класс диорамы без китчевого «Санта-Клауса из супермаркета».",
+      "pipeline": "Gemini Nordic woodcarving reference -> Tripo3D Studio smart-mesh -> Blender cleanup + Wood051/Metal009/Metal048A 4K PBR bake (<=5k tris, UM_FBX_v1).",
+      "zeroCreditFallback": "Резной деревянный щит с кованой окантовкой в Blender (Wood051 + Metal009)."
+    }
+  ],
+  "propAcquisitionMap": {
+    "nordic-timber-workshop-wall": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_nordic_workshop_shell"
+      ],
+      "materialIds": [
+        "stained_pine",
+        "Planks040",
+        "Ice003",
+        "Snow010A"
+      ],
+      "trisMax": 12000
+    },
+    "brick-fireplace-masonry-hearth": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_scandinavian_masonry_heater",
+        "reuse_fab_ai_allowed_fire_snow_vfx"
+      ],
+      "materialIds": [
+        "Bricks105",
+        "red_brick_03",
+        "Metal009",
+        "Bark012"
+      ],
+      "trisMax": 9500
+    },
+    "elevated-wrapping-loft-mezzanine": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_nordic_workshop_shell"
+      ],
+      "materialIds": [
+        "Planks040",
+        "WoodFloor051",
+        "oak_wood_planks",
+        "Metal009"
+      ],
+      "trisMax": 12000
+    },
+    "l-shaped-belt-conveyor-assembly": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "is_belt_conveyor_straight",
+        "is_belt_conveyor_curve_90"
+      ],
+      "materialIds": [
+        "Metal009",
+        "Metal048A",
+        "Fabric030",
+        "oak_wood_planks"
+      ],
+      "trisMax": 10000
+    },
+    "giant-timber-gift-pit-bin": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_nordic_workshop_shell"
+      ],
+      "materialIds": [
+        "Planks040",
+        "Cardboard002",
+        "Fabric061",
+        "rough_linen"
+      ],
+      "trisMax": 8000
+    },
+    "wooden-parcel-catapult-launcher": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf_wooden_catapult_gomtei"
+      ],
+      "materialIds": [
+        "oak_wood_planks",
+        "Wood051",
+        "Metal009",
+        "rough_linen"
+      ],
+      "trisMax": 10000
+    },
+    "santas-rolltop-letter-desk": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_rolltop_desk_open"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Wood066",
+        "Metal048A",
+        "Paper005"
+      ],
+      "trisMax": 8000
+    },
+    "naughty-nice-parchment-scroll": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_naughty_nice_scroll"
+      ],
+      "materialIds": [
+        "Paper005",
+        "rough_linen"
+      ],
+      "trisMax": 2500
+    },
+    "nordic-carved-wooden-sleigh": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "is_wooden_sleigh_sack"
+      ],
+      "materialIds": [
+        "Wood051",
+        "oak_wood_planks",
+        "Metal009",
+        "hessian_230",
+        "Fabric030"
+      ],
+      "trisMax": 10000
+    },
+    "snow-laden-norway-spruce": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_norway_spruce",
+        "ph_fir_tree_01"
+      ],
+      "materialIds": [
+        "knotted_pine_bark",
+        "LeafSet024",
+        "Snow010A"
+      ],
+      "trisMax": 45000
+    },
+    "carpenter-joinery-workbench": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_carpenter_workbench"
+      ],
+      "materialIds": [
+        "oak_wood_planks",
+        "coated_pine",
+        "Metal009"
+      ],
+      "trisMax": 6000
+    },
+    "artisanal-wrapped-gift-parcels": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "is_wrapped_gift_boxes",
+        "ph_cardboard_box_01"
+      ],
+      "materialIds": [
+        "Cardboard002",
+        "Paper005",
+        "rough_linen",
+        "Fabric061"
+      ],
+      "trisMax": 3500
+    },
+    "timber-loft-staircase": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_timber_stair_landing"
+      ],
+      "materialIds": [
+        "oak_wood_planks",
+        "coated_pine",
+        "Metal009"
+      ],
+      "trisMax": 6500
+    },
+    "brick-workshop-chimney-stack": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_brick_chimney_pots"
+      ],
+      "materialIds": [
+        "Bricks105",
+        "red_brick_03",
+        "Snow010A"
+      ],
+      "trisMax": 5000
+    },
+    "vintage-woodworking-lathe": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "is_engine_lathe"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal048A",
+        "oak_wood_planks"
+      ],
+      "trisMax": 7500
+    },
+    "cast-iron-wood-stove": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_wood_burning_stove"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Bricks105"
+      ],
+      "trisMax": 5000
+    },
+    "brass-conveyor-gear-motor": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "is_conveyor_gear_motor"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Metal008",
+        "Metal009"
+      ],
+      "trisMax": 5000
+    },
+    "hardware-tool-pegboard-rack": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_pegboard_wall"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Metal038"
+      ],
+      "trisMax": 3500
+    },
+    "oak-stump-blacksmith-anvil": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_anvil_oak_stump"
+      ],
+      "materialIds": [
+        "Metal009",
+        "Metal038",
+        "Bark012",
+        "Wood051"
+      ],
+      "trisMax": 4000
+    },
+    "hand-carved-wooden-toys": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_carved_wooden_elephant",
+        "ph_chess_set"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Wood066",
+        "coated_pine"
+      ],
+      "trisMax": 3500
+    },
+    "wooden-rocking-horse-craft": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_wooden_rocking_horse"
+      ],
+      "materialIds": [
+        "coated_pine",
+        "Wood051",
+        "Leather030"
+      ],
+      "trisMax": 5000
+    },
+    "folding-workshop-sawhorse": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_workshop_sawhorse"
+      ],
+      "materialIds": [
+        "coated_pine",
+        "Planks023A"
+      ],
+      "trisMax": 2200
+    },
+    "bench-vice-and-hand-plane": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_bench_vice_01",
+        "ph_hand_plane_no4"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Wood051",
+        "Metal048A"
+      ],
+      "trisMax": 3000
+    },
+    "carpenters-hand-saw-tools": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_carpenters_hand_saw",
+        "is_dovetail_saw_brass"
+      ],
+      "materialIds": [
+        "Metal012",
+        "Metal048A",
+        "Wood051"
+      ],
+      "trisMax": 2200
+    },
+    "office-wall-chalkboard": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_standing_chalkboard_01"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal009"
+      ],
+      "trisMax": 2200
+    },
+    "wrapping-paper-burlap-rolls": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_naughty_nice_scroll"
+      ],
+      "materialIds": [
+        "Cardboard002",
+        "Fabric061",
+        "Paper005",
+        "rough_linen"
+      ],
+      "trisMax": 2000
+    },
+    "stacked-wooden-shipping-crates": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse_ph_wooden_crate_02",
+        "ph_cardboard_box_01"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "coated_pine",
+        "Cardboard002"
+      ],
+      "trisMax": 2500
+    },
+    "sack-hand-truck-parcels": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_sack_hand_truck"
+      ],
+      "materialIds": [
+        "Metal009",
+        "hessian_230",
+        "Cardboard002"
+      ],
+      "trisMax": 4000
+    },
+    "vintage-brass-hurricane-lantern": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse_ph_wooden_lantern_01",
+        "is_brass_hurricane_lantern"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Metal008",
+        "Wood051"
+      ],
+      "trisMax": 2500
+    },
+    "hanging-industrial-brass-lamp": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_hanging_industrial_lamp"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Metal008"
+      ],
+      "trisMax": 2600
+    },
+    "scots-pine-winter-tree": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_scots_pine"
+      ],
+      "materialIds": [
+        "pine_bark",
+        "LeafSet024",
+        "Snow010A"
+      ],
+      "trisMax": 40000
+    },
+    "timber-log-cabin-outbuilding": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_log_cabin_outbuilding"
+      ],
+      "materialIds": [
+        "knotted_pine_bark",
+        "stained_pine",
+        "Snow010A"
+      ],
+      "trisMax": 8000
+    },
+    "snowdrift-courtyard-mound": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse_ph_rock_face_02",
+        "proc_frost_shavings_decals"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Snow010A",
+        "snow_02",
+        "Ice003"
+      ],
+      "trisMax": 3000
+    },
+    "frost-and-wood-shavings-decal": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_frost_shavings_decals"
+      ],
+      "materialIds": [
+        "coated_pine",
+        "Snow013",
+        "Snow010A",
+        "Ice003"
+      ],
+      "trisMax": 1200
+    },
+    "wooden-water-and-paint-barrels": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse_ph_wooden_barrels_01"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "trisMax": 2200
+    },
+    "vintage-hand-drill-and-mallet": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_vintage_hand_drill",
+        "ph_wooden_hammer_01"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Wood051",
+        "Metal048A",
+        "oak_wood_planks"
+      ],
+      "trisMax": 2000
+    },
+    "parchment-letter-mail-stacks": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_office_notepads"
+      ],
+      "materialIds": [
+        "Paper005",
+        "Cardboard002"
+      ],
+      "trisMax": 1800
+    },
+    "brass-candle-hearth-holders": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_brass_candleholders"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Metal008"
+      ],
+      "trisMax": 1800
+    },
+    "nordic-carved-reindeer-crest": {
+      "route": "custom_tripo",
+      "sourcingKeys": [
+        "custom_nordic_reindeer_crest"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Metal048A"
+      ],
+      "trisMax": 5000
+    }
+  }
+}

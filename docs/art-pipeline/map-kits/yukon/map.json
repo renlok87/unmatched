@@ -1,0 +1,82 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "yukon",
+  "boardName": "Yukon",
+  "boardNameRu": "Юкон",
+  "set": "Robin Hood vs Bigfoot",
+  "deTopology": {
+    "field": "Yukon",
+    "cells": 31,
+    "zones": 7
+  },
+  "heroes": [
+    "Bigfoot",
+    "Robin Hood"
+  ],
+  "whyChosenRu": "Классическая осенняя каньонная карта набора Robin Hood vs. Bigfoot (компактная 2p 1337×742 px, 31 клетка, 7 зон). Визуально резко контрастирует с вариантом yukon-1900: здесь — сухой пыльный грунтовый тракт, опрокинутый деревянный фургон пионеров, сухой гранитный каньон и огненно-янтарная осенняя тайга (без реки и без железной дороги).",
+  "moodRu": "Фотореалистичная потёртая PBR-диорама осеннего каньона Юкона в золотой предвечерний час: извилистая сухая охристая дорога пионеров, опрокинутый деревянный крытый фургон со сломанными спицованными колёсами и рассыпанными ящиками, суровый серый гранитный хребет на западе, пылающие золотом и ржавчиной осенние осины и тёмные северные сосны, бревенчатая переправа через сухой овраг и таёжный лагерь с брезентовой палаткой и костром.",
+  "paletteHex": [
+    "#ac5648",
+    "#ba8052",
+    "#9b988d",
+    "#998086",
+    "#d8b56b",
+    "#815847",
+    "#8b7954",
+    "#3d4d32"
+  ],
+  "lightingRu": "Осенний субарктический золотой час (EV100=2.05, ключ [-55,30,0], 5.00 lux тёплое янтарное солнце [1.0, 0.85, 0.62] + холодное голубое горное небо SkyLight 2.55 [0.58, 0.72, 0.94]) и ровно 6 безтеневых точечных источников: широкий canyon-sky-pool + 5 практических вне рамки (костёр трапперов у фургона на Севере #FF8D3A, ветровой керосиновый фонарь на СВ-указателе #FFA854, солнечный луч в золотых осинах СЗ #FFD078, холодный горный рефлекс на западном гранитном обрыве #88AEDB и фонарь у восточной бревенчатой переправы #FF9E48). HeroLight (Ch1, litPedestal=false): ключ 8.2 lux #FFF2E0 + рим 4.1 lux #B4D2FF. Целенаправленный mapGrade + LUT плиты исправляют критически близкие пары исходного арта gray↔violet (raw 14.59) и brown↔brown-ligt (raw 17.94).",
+  "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18: 4K плита 891.333×494.667 UU + AnimMask RGBA + 36 внешних 3D-пропсов; откат lit3d при T5 > 6 px). Компактные фартуки на подносе T2: Север 243.67 UU (опрокинутый фургон пионеров, колёса, брезентовая палатка, костёр, поленница), Запад 310.33 UU (гранитный хребет каньона, огненные осины, сухостой, знак Бигфута), Восток 310.33 UU (бревенчатая переправа через сухой овраг, жердевая ограда, рыжий кустарник, тайник), Юг 153.67 UU (гранитная осыпь, опавшие листья и след Бигфута в пыли строго ≤ 22 UU).",
+  "scopeNoteRu": "Полный аудит оригинального осеннего Юкона (отдельно от yukon-1900!), 36-пропсовый набор, математическое спасение пар ΔE76 и каталог бесплатных CC0/CC-BY моделей (0 кредитов Tripo). Дефолты UE5 и S08ArtBoardProfiles.json не затрагиваются.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/SF0nEyYDW_4ndlMtZgx7J.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "realismBar": "photorealistic-pbr-autumn-frontier-canyon-diorama",
+  "backdropModeDefault": "paste",
+  "lightingSummary": {
+    "timeOfDay": "crisp late-autumn golden hour in dry Yukon frontier canyon",
+    "exposureEv100": 2.05,
+    "directionalKeyRot": [
+      -55,
+      30,
+      0
+    ],
+    "directionalKeyLux": 5.0,
+    "pointLightBudgetUsed": 6,
+    "pointLightBudgetMax": 6,
+    "heroLightKeySrgb": "#FFF2E0",
+    "heroLightRimSrgb": "#B4D2FF",
+    "minZonePairRisk": {
+      "pair": [
+        "gray",
+        "violet"
+      ],
+      "rawDe76": 14.59,
+      "gateMinDe76": 23.2
+    }
+  },
+  "vfxSummary": {
+    "niagaraEmitters": [
+      "campfire-flame-embers-n",
+      "campfire-woodsmoke-n",
+      "falling-autumn-aspen-leaves",
+      "canyon-ochre-dust-motes",
+      "south-gorge-alpine-haze"
+    ],
+    "mpcWind": "MPC_EnvScene",
+    "reducedMotionCompliant": true
+  },
+  "sfxSummary": {
+    "bus": "Ambience",
+    "bedId": "AMB-YUK-BED",
+    "pointIds": [
+      "AMB-YUK-CAMPFIRE",
+      "AMB-YUK-ASPEN-GUST",
+      "AMB-YUK-CANYON-HAWK"
+    ],
+    "musicTonic": "A",
+    "musicMode": "A Dorian / frontier acoustic guitar, fiddle & mountain wind"
+  }
+}

@@ -1,0 +1,1161 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "king-solomons-mine",
+  "boardName": "King Solomon's Mine",
+  "boardNameRu": "Копи царя Соломона",
+  "set": "Houdini vs. The Genie",
+  "styleEn": "photorealistic weathered PBR tabletop diorama asset, subterranean ancient King Solomons Mine gold cavern and 1910s expedition excavation, damp dark basalt and fractured karst limestone walls, rough-hewn dark pine mine timber shoring, corroded narrow-gauge steel rails and iron minecart, glittering raw gold ore seams and emerald mineral crystal clusters, antique bronze temple carvings, braided hemp rope bridges, brass miner safety lamps and weathered expedition trunks, calibrated for fixed EV100 2.05, zero cartoon, stylized, or flat low-poly shading",
+  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 55 UU; compact 1337x742 plate; South near-band Y > 271.33, |X| < 469.67 capped <= 25 UU)",
+  "props": [
+    {
+      "key": "solomon-temple-portal",
+      "nameRu": "Древний резной храмовый портал Соломона",
+      "nameEn": "Carved ancient sandstone and bronze King Solomon temple portal",
+      "descEn": "photorealistic monumental ancient Near-Eastern carved sandstone temple entrance lintel with recessed bronze relief threshold, flanking stepped pilasters and warm golden shaft of light spilling into the mine hall",
+      "descRu": "Монументальный северный каменный портал храма царя Соломона с бронзовым рельефом и потоком тёплого золотого света (центральный ориентир верхнего края эскиза)",
+      "role": "backdrop",
+      "zone": "north center cavern entrance",
+      "sizeM": [
+        4.8,
+        1.8,
+        5.6
+      ],
+      "material": "carved weathered sandstone, patinated bronze relief, dusty gold trim",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 24000,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "old_stone_wall_02",
+        "rock_wall_04",
+        "Metal008",
+        "Metal042A"
+      ],
+      "sourcingKeys": [
+        "sf-sunken-temple-doorway",
+        "sf-sandstone-archway-gate",
+        "ph-large-castle-door"
+      ]
+    },
+    {
+      "key": "mine-timber-shaft-portal",
+      "nameRu": "Креплёный брёвнами вход в шахтный тоннель",
+      "nameEn": "Heavy timber-shored mine shaft tunnel entrance",
+      "descEn": "photorealistic rough-hewn dark pine mine adit portal framed by heavy notched timber posts, overhead cross-cap beams, wooden lagging planks and iron spike plates embedded into fractured cavern rock",
+      "descRu": "Креплёный толстыми брёвнами вход в шахтную выработку в северо-восточном углу (точное соответствие деревянной крепи в правом верхнем углу эскиза)",
+      "role": "backdrop",
+      "zone": "northeast mine tunnel entrance",
+      "sizeM": [
+        3.6,
+        2.4,
+        4.2
+      ],
+      "material": "rough dark pine mine timbers, fractured grey cave rock, rusted iron plates",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 18000,
+      "placement": "perimeter_ne",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks039",
+        "Bark012",
+        "Rock035",
+        "Metal053C"
+      ],
+      "sourcingKeys": [
+        "sf-abandoned-mine-portal",
+        "sf-ferriere-mine-tunnels"
+      ]
+    },
+    {
+      "key": "rusted-iron-minecart",
+      "nameRu": "Ржавая железная шахтная вагонетка с рудой",
+      "nameEn": "Weathered riveted iron minecart loaded with gold ore",
+      "descEn": "photorealistic early-1900s rusted riveted steel mining ore car on flanged cast-iron wheels brimming with fractured dark quartz rock veined with gleaming raw gold nuggets",
+      "descRu": "Клёпаная ржавая шахтная вагонетка, гружённая золотоносной породой, на рельсах у северо-восточного тоннеля и западной выработки",
+      "role": "hero",
+      "zone": "northeast shaft and west gallery",
+      "sizeM": [
+        1.15,
+        1.85,
+        1.25
+      ],
+      "material": "corroded riveted iron, raw dark quartz ore, gleaming gold veins",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 6500,
+      "placement": "perimeter_ne_w",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal053C",
+        "Metal038",
+        "Rock035",
+        "Metal048C"
+      ],
+      "sourcingKeys": [
+        "sf-mine-cart-rusted",
+        "sf-gold-nuggets-pile"
+      ]
+    },
+    {
+      "key": "narrow-gauge-mine-rails",
+      "nameRu": "Узкоколейные шахтные рельсы на шпалах",
+      "nameEn": "Corroded steel narrow-gauge mine railway track on timber sleepers",
+      "descEn": "photorealistic modular narrow-gauge mining track with rusty rolled steel I-rails spiked to damp splintered timber cross-ties bedded in dark crushed cave gravel",
+      "descRu": "Узкоколейные стальные шахтные рельсы на тёмных деревянных шпалах, уходящие в тоннель СВ и вдоль западной полки",
+      "role": "backdrop",
+      "zone": "northeast and west mine ledges",
+      "sizeM": [
+        1.2,
+        4.2,
+        0.22
+      ],
+      "material": "rusted rolled steel rails, damp dark oak sleepers, crushed shale ballast",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_ne_w",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal053C",
+        "Planks039",
+        "Gravel021"
+      ],
+      "sourcingKeys": [
+        "sf-train-track-modular",
+        "sf-rail-section"
+      ]
+    },
+    {
+      "key": "cavern-timber-shoring-bents",
+      "nameRu": "Бревенчатые крепи и распорки штрека",
+      "nameEn": "Notched heavy mine tunnel timber shoring frames",
+      "descEn": "photorealistic heavy rough-sawn pine mine drift support sets with vertical stulls, overhead cap timbers, diagonal knee braces and iron bolts bracing uneven dark rock walls",
+      "descRu": "Модульные деревянные рамы крепи и распорки, удерживающие нависающие скальные своды пещеры по северному, западному и восточному краю",
+      "role": "backdrop",
+      "zone": "north, west and east cavern walls",
+      "sizeM": [
+        2.8,
+        1.4,
+        4.4
+      ],
+      "material": "rough damp pine logs, rusted steel strap brackets, cave dust",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 5500,
+      "placement": "perimeter_n_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Bark012",
+        "Planks039",
+        "Wood051",
+        "Metal053C"
+      ],
+      "sourcingKeys": [
+        "proc-ksm-timber-shoring"
+      ]
+    },
+    {
+      "key": "chasm-rope-suspension-bridge",
+      "nameRu": "Подвесной верёвочно-дощатый мост над пропастью",
+      "nameEn": "Weathered plank-and-hemp rope suspension chasm footbridge",
+      "descEn": "photorealistic creaking narrow cavern suspension footbridge of uneven weathered timber slats lashed with frayed hemp guide ropes anchored to iron rock pitons spanning perimeter abyss fissures",
+      "descRu": "Шаткий дощатый верёвочный мост через боковые расселины (прямая визуальная рифма с двумя мостиками над пропастью и гротом на эскизе)",
+      "role": "animated",
+      "zone": "southwest and east perimeter chasms",
+      "sizeM": [
+        1.4,
+        4.4,
+        1.15
+      ],
+      "material": "splintered weathered planks, braided hemp ropes, forged iron pitons",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 7500,
+      "placement": "perimeter_sw_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks039",
+        "Planks023A",
+        "Rope001",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "sf-modular-suspension-bridge",
+        "sf-wooden-rope-bridge"
+      ]
+    },
+    {
+      "key": "subterranean-cavern-rock-walls",
+      "nameRu": "Скальные стены и своды подземной пещеры",
+      "nameEn": "Jagged dark karst limestone and basalt cavern cliffs",
+      "descEn": "photorealistic craggy stratified subterranean cave walls, fractured dark charcoal-slate cliff buttresses and damp mineral rock shelves surrounding the excavation and plunging into the South abyss",
+      "descRu": "Тёмные слоистые скальные стены пещеры и отвесные края расселины по всему периметру подноса (включая глубокий спуск на юге)",
+      "role": "backdrop",
+      "zone": "all perimeter cavern walls and drop",
+      "sizeM": [
+        14.0,
+        9.0,
+        5.2
+      ],
+      "material": "dark cave basalt, fractured karst limestone, damp mineral seams",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 36000,
+      "placement": "perimeter_all_skirt",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rock035",
+        "Rock031",
+        "Rock063",
+        "rock_wall_04",
+        "rock_wall_08"
+      ],
+      "sourcingKeys": [
+        "ph-rock-face-01",
+        "ph-rock-face-02",
+        "ph-moon-rock-01",
+        "ph-moon-rock-02",
+        "ph-moon-rock-03",
+        "ph-boulder-01"
+      ]
+    },
+    {
+      "key": "stalactite-stalagmite-clusters",
+      "nameRu": "Карстовые сталагмиты и натечные колонны",
+      "nameEn": "Natural limestone cavern stalagmites and karst formations",
+      "descEn": "photorealistic damp calcite-sheened karst limestone stalagmite spires and mineral dripstone pillars rising beside the underground chasm ledges and flooded emerald grotto",
+      "descRu": "Реалистичные карстовые сталагмиты и натёчные каменные колонны вокруг пропасти и юго-восточного грота (музейный CC0-скан)",
+      "role": "hero",
+      "zone": "southeast grotto and cavern walls",
+      "sizeM": [
+        1.6,
+        1.6,
+        3.2
+      ],
+      "material": "damp calcite limestone, wet specular mineral ridges, cave shadow",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 9500,
+      "placement": "perimeter_se_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rock063",
+        "Rock035",
+        "Leaking013A"
+      ],
+      "sourcingKeys": [
+        "sf-salt-stalagmite-cc0",
+        "sf-stalagmite-formation-1",
+        "sf-speleothem-stalactite"
+      ]
+    },
+    {
+      "key": "gold-ore-vein-outcrop",
+      "nameRu": "Скальная порода с золотыми жилами",
+      "nameEn": "Dark mine rock wall veined with gleaming raw gold ore",
+      "descEn": "photorealistic fractured dark quartz-and-basalt excavation rock face embedded with rugged hammered seams of raw metallic gold ore catching warm flickering torchlight",
+      "descRu": "Выходы тёмной кварцевой породы с блестящими самородными золотыми жилами на северо-западных и западных стенах сокровищницы",
+      "role": "hero",
+      "zone": "northwest gold vault and west mine",
+      "sizeM": [
+        2.2,
+        1.6,
+        1.85
+      ],
+      "material": "dark fractured quartz rock, rough metallic raw gold seams",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 6500,
+      "placement": "perimeter_nw_w",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Rock035",
+        "Metal048C",
+        "Metal042A",
+        "Metal042B"
+      ],
+      "sourcingKeys": [
+        "sf-gold-nugget-single",
+        "sf-gold-nuggets-pile",
+        "ph-moon-rock-05",
+        "ph-moon-rock-06"
+      ]
+    },
+    {
+      "key": "emerald-mineral-crystal-cluster",
+      "nameRu": "Кластеры изумрудных и кварцевых кристаллов",
+      "nameEn": "Subterranean emerald-teal mineral crystal clusters",
+      "descEn": "photorealistic faceted translucent seafoam-emerald and smoky quartz crystal spires erupting from wet cavern limestone beside the flooded subterranean grotto (catching cool teal rim light)",
+      "descRu": "Гроздья гранёных полупрозрачных изумрудно-бирюзовых кристаллов на мокрых скалах юго-восточного затопленного грота",
+      "role": "hero",
+      "zone": "southeast flooded emerald grotto",
+      "sizeM": [
+        1.1,
+        1.1,
+        1.35
+      ],
+      "material": "faceted translucent emerald-quartz crystal, wet dark limestone base",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 5500,
+      "placement": "perimeter_se_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rock035",
+        "Rock063",
+        "water_ripple"
+      ],
+      "sourcingKeys": [
+        "sf-ferruginous-quartz-cc0",
+        "sf-amethyst-crystal",
+        "sf-crystal-refraction"
+      ]
+    },
+    {
+      "key": "iron-cavern-wall-torch",
+      "nameRu": "Настенный кованый факел пещеры",
+      "nameEn": "Forged black iron cavern wall torch sconce with flame",
+      "descEn": "photorealistic hammered black iron wall ring sconce bolted into cavern rock holding a pitch-soaked rag timber torch with flickering layered amber flame and rising embers",
+      "descRu": "Кованые настенные факелы на скалах СЗ сокровищницы и ЮЗ штрека (2 тёплых практических пула света #FF983E / #FF923B + слоистый огонь)",
+      "role": "animated",
+      "zone": "northwest and southwest cave walls",
+      "sizeM": [
+        0.35,
+        0.45,
+        1.15
+      ],
+      "material": "forged dark iron sconce, charred pitchwood shaft, glowing flame",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 2500,
+      "placement": "perimeter_nw_sw",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "sf-medieval-wall-torch",
+        "fab-stylish-fire-vfx"
+      ]
+    },
+    {
+      "key": "vintage-brass-miner-lantern",
+      "nameRu": "Старинная латунная шахтёрская лампа",
+      "nameEn": "Early-1900s brass Davy safety oil miner lantern",
+      "descEn": "photorealistic tarnished early-20th-century brass and steel mesh miner safety oil lamp hanging from mine timber hooks and resting on crates with warm amber glass mantle glow",
+      "descRu": "Аутентичные латунные шахтные лампы начала XX века (эпоха Гарри Гудини; источник shaft-lantern-ne 48 cd #FFA84C + эмиссивные акценты)",
+      "role": "animated",
+      "zone": "northeast shaft and west gallery",
+      "sizeM": [
+        0.32,
+        0.32,
+        0.58
+      ],
+      "material": "tarnished antique brass, blackened steel gauze, warm glass",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_ne_w_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal048A",
+        "Metal038",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "sf-miners-lamp-1900s",
+        "sf-miners-oil-lamp",
+        "sf-hanging-mine-lamp",
+        "ph-lantern-01",
+        "ph-vintage-oil-lamp"
+      ]
+    },
+    {
+      "key": "secret-passage-keyhole-arch",
+      "nameRu": "Арка тайного хода с резной замочной скважиной",
+      "nameEn": "Carved stone secret passage tunnel arch with iron keyhole lock",
+      "descEn": "photorealistic narrow hidden stone corridor archway set deep into the cavern perimeter wall adorned with an ancient weathered iron keyhole escutcheon plate hinting at the subterranean Secret Passage network",
+      "descRu": "Узкий потайной каменный лаз в стене пещеры с кованой накладкой замочной скважины (визуально поддерживает 3 узла Тайных ходов на игровой плите)",
+      "role": "hero",
+      "zone": "northwest, southwest and east wall fissures",
+      "sizeM": [
+        1.8,
+        1.1,
+        2.4
+      ],
+      "material": "carved dark limestone, forged antique iron keyhole lockplate",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 6500,
+      "placement": "perimeter_nw_sw_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "old_stone_wall_02",
+        "Rock035",
+        "Metal038",
+        "Metal008"
+      ],
+      "sourcingKeys": [
+        "sf-sandstone-archway-gate",
+        "sf-old-lock-and-key"
+      ]
+    },
+    {
+      "key": "south-chasm-abyss-drop",
+      "nameRu": "Южный скальный обрыв в чёрную пропасть",
+      "nameEn": "Low-profile South chasm ledge plunging into subterranean abyss",
+      "descEn": "photorealistic jagged dark charcoal-slate cliff edge capped strictly <= 22 UU above board level along the South near-band, with broken wooden bridge anchor stubs plunging into the pitch-black abyss at Z=-280 UU",
+      "descRu": "Южная ближняя кромка пещерной пропасти (строго ≤ 22 UU при Y > 271.33, |X| < 469.67!) со сломанными опорами моста, уходящая в чёрную бездну Z = -280 UU",
+      "role": "backdrop",
+      "zone": "south near-band chasm rim and drop",
+      "sizeM": [
+        13.0,
+        2.8,
+        0.72
+      ],
+      "material": "dark wet cave slate, fractured basalt ledges, damp splintered bridge stubs",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 10000,
+      "placement": "perimeter_s_low_drop",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Rock035",
+        "Rock031",
+        "slate_floor",
+        "Planks039",
+        "Leaking013A"
+      ],
+      "sourcingKeys": [
+        "proc-ksm-south-chasm-drop"
+      ]
+    },
+    {
+      "key": "solomons-treasure-chest-hoard",
+      "nameRu": "Сокровищница царя Соломона: сундуки и горы монет",
+      "nameEn": "Open ironbound treasure chests overflowing with ancient gold coins",
+      "descEn": "photorealistic heavily banded dark cedar and bronze royal treasure chests propped open amidst glittering cascades of ancient gold coins and jewels in the northwest vault",
+      "descRu": "Раскрытые кованые сундуки и груды золотых монет в северо-западном зале сокровищ (отражают золотые клетки зоны gold на эскизе)",
+      "role": "hero",
+      "zone": "northwest gold vault perimeter",
+      "sizeM": [
+        1.4,
+        1.1,
+        0.85
+      ],
+      "material": "dark cedar timber, bronze bands, heaped hammered antique gold coins",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 6500,
+      "placement": "perimeter_nw",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood051",
+        "Metal008",
+        "Metal042A",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph-treasure-chest",
+        "sf-spilled-gold-hoard",
+        "sf-pile-of-coins"
+      ]
+    },
+    {
+      "key": "ancient-golden-chalice-relics",
+      "nameRu": "Царские золотые чаши, кубки и реликвии",
+      "nameEn": "Ancient chased gold chalices, goblets and ceremonial weapons",
+      "descEn": "photorealistic museum-authentic chased gold ceremonial chalices, stemmed antique goblets and jeweled ancient dagger/mace relics arranged on stone ledges inside the treasure hall",
+      "descRu": "Золотые царские чаши, кубки и церемониальное оружие царя Соломона на каменных уступах СЗ/С сокровищницы",
+      "role": "dressing",
+      "zone": "northwest vault and north portal ledges",
+      "sizeM": [
+        0.75,
+        0.75,
+        0.55
+      ],
+      "material": "chased antique gold, aged tarnished silver-brass, ornate steel",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 4000,
+      "placement": "perimeter_nw_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal042A",
+        "Metal042B",
+        "Metal048A",
+        "Metal012"
+      ],
+      "sourcingKeys": [
+        "sf-chalice-cc0",
+        "sf-gothic-chalice",
+        "ph-brass-goblets",
+        "ph-ornate-medieval-dagger",
+        "ph-ornate-medieval-mace"
+      ]
+    },
+    {
+      "key": "genies-antique-brass-lamp",
+      "nameRu": "Древняя латунная лампа Джинна",
+      "nameEn": "Ornate chased antique golden-brass Arabian genie oil lamp",
+      "descEn": "photorealistic curved-spout chased antique gold-and-brass Arabian oil lamp resting atop a carved stone plinth in the treasure vault with subtle cool teal-gold rim glint (signature Houdini vs The Genie storytelling)",
+      "descRu": "Знаковая чеканная латунная лампа Джинна на резном каменном выступе сокровищницы (сюжетный маркер дуэли Houdini vs. The Genie)",
+      "role": "hero",
+      "zone": "northwest treasure ledge",
+      "sizeM": [
+        0.42,
+        0.24,
+        0.28
+      ],
+      "material": "chased antique gold-brass, subtle turquoise patina in engravings",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal048A",
+        "Metal042A"
+      ],
+      "sourcingKeys": [
+        "sf-genie-lamp",
+        "sf-aladdin-golden-lamp",
+        "ph-brass-diya-lantern"
+      ]
+    },
+    {
+      "key": "houdini-expedition-trunk",
+      "nameRu": "Экспедиционный сундук и снаряжение Гудини",
+      "nameEn": "1910s leather-strapped expedition steamer trunk, pocket watch and glass",
+      "descEn": "photorealistic early-1900s battered leather-and-brass explorer suitcase trunk flanked by vintage brass magnifying glass, pocket watch and leather field journals near the southwest mine approach",
+      "descRu": "Потёртый кожано-латунный экспедиционный чемодан 1910-х, лупа, карманные часы и полевые дневники у ЮЗ входа (сюжетная отсылка к Гарри Гудини)",
+      "role": "hero",
+      "zone": "southwest expedition staging ledge",
+      "sizeM": [
+        0.95,
+        0.62,
+        0.58
+      ],
+      "material": "worn dark saddle leather, brass corner rivets, aged paper journals",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4800,
+      "placement": "perimeter_sw_w",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Leather030",
+        "Metal048A",
+        "Fabric061",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph-vintage-suitcase",
+        "ph-vintage-pocket-watch",
+        "ph-magnifying-glass-01",
+        "ph-book-encyclopedia-set"
+      ]
+    },
+    {
+      "key": "wooden-mine-hoist-winch",
+      "nameRu": "Деревянная шахтная лебёдка-ворот",
+      "nameEn": "Heavy wooden mine shaft pulley hoist and rope windlass",
+      "descEn": "photorealistic braced timber A-frame mining windlass drum wrapped with thick frayed hemp lifting cable and forged iron crank gear overhanging the chasm edge",
+      "descRu": "Тяжёлый деревянный шахтный ворот с намотанным канатом и железной шестернёй на краю выработки",
+      "role": "hero",
+      "zone": "northeast shaft and west chasm overlook",
+      "sizeM": [
+        1.6,
+        1.4,
+        1.85
+      ],
+      "material": "weathered rough oak beams, rusted iron gears, braided hemp rope",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 5500,
+      "placement": "perimeter_ne_w",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Planks039",
+        "Metal053C",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "sf-sail-ship-winch",
+        "sf-medieval-winch"
+      ]
+    },
+    {
+      "key": "mining-pickaxe-and-spade",
+      "nameRu": "Шахтёрские кирки, лопата и кувалда",
+      "nameEn": "Dirty iron mining pickaxe, rusted spade, sledgehammer and crowbar",
+      "descEn": "photorealistic dust-caked forged-iron mining pickaxe, rusted square-nose ore shovel, heavy sledgehammer and iron crowbar leaned against mine timber posts",
+      "descRu": "Реалистичные шахтёрские кирка, ржавая лопата, кувалда и лом, прислонённые к бревенчатым крепям (100% CC0 Poly Haven)",
+      "role": "dressing",
+      "zone": "northeast shaft and west gallery",
+      "sizeM": [
+        0.85,
+        0.45,
+        1.15
+      ],
+      "material": "dusty forged iron heads, sweat-darkened ash handles",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3200,
+      "placement": "perimeter_ne_w",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal053C",
+        "Metal009",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph-picke-dirty-01",
+        "ph-rusted-spade-01",
+        "ph-sledgehammer-01",
+        "ph-crowbar-01"
+      ]
+    },
+    {
+      "key": "dynamite-and-blasting-crate",
+      "nameRu": "Ящик с динамитом и бочонком пороха",
+      "nameEn": "Early-1900s blasting powder keg and bundled dynamite crate",
+      "descEn": "photorealistic open slatted wooden blasting-supply crate holding crimson wax-paper dynamite sticks with braided fuses alongside a banded black-powder oak keg near the excavation tunnel",
+      "descRu": "Открытый деревянный ящик со связками динамита и пороховым бочонком в зоне горных работ на востоке и северо-востоке",
+      "role": "hero",
+      "zone": "northeast mine staging area",
+      "sizeM": [
+        0.85,
+        0.72,
+        0.68
+      ],
+      "material": "weathered pine slats, red waxed paper sticks, oak powder keg",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_ne_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Metal009",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "sf-simple-dynamite",
+        "sf-gunpowder-keg-dynamite",
+        "ph-wooden-military-crate",
+        "ph-wooden-crate-01"
+      ]
+    },
+    {
+      "key": "mine-timber-ladders",
+      "nameRu": "Шахтные приставные лестницы",
+      "nameEn": "Splintered timber mine access ladders propped on ledges",
+      "descEn": "photorealistic mud-stained rough-hewn wooden rung ladders leaned against vertical rock shelves and timber galleries around the north and east excavation",
+      "descRu": "Деревянные приставные шахтные лестницы, ведущие на верхние скальные уступы пещеры",
+      "role": "dressing",
+      "zone": "north and east cavern shelves",
+      "sizeM": [
+        0.58,
+        0.25,
+        3.2
+      ],
+      "material": "mud-stained splintered pine rails, iron rung bolts",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2400,
+      "placement": "perimeter_n_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks039",
+        "Wood051",
+        "Metal053C"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-ladder",
+        "ph-wooden-ladder-02"
+      ]
+    },
+    {
+      "key": "subterranean-emerald-grotto-pool",
+      "nameRu": "Затопленный изумрудный подземный грот",
+      "nameEn": "Translucent dark seafoam-emerald subterranean cavern lagoon",
+      "descEn": "photorealistic sunken dark mineral water plane filling the southeast perimeter grotto with slow ripple normal maps, wet shoreline rock reflection and cool turquoise-emerald depth",
+      "descRu": "Подземное минеральное озеро изумрудно-бирюзового оттенка в юго-восточном гроте (продолжает зону green за пределами рамы)",
+      "role": "animated",
+      "zone": "southeast flooded cavern grotto",
+      "sizeM": [
+        6.5,
+        4.8,
+        0.25
+      ],
+      "material": "translucent mineral water shader, wet dark karst pebbles, subtle caustic shimmer",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2000,
+      "placement": "perimeter_se_water",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "water_ripple",
+        "Gravel021",
+        "Rock035",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "proc-ksm-emerald-grotto",
+        "fab-water-materials"
+      ]
+    },
+    {
+      "key": "iron-cavern-fire-brazier",
+      "nameRu": "Древняя храмовая жаровня у портала",
+      "nameEn": "Forged ancient iron tripod brazier flanking Solomon portal",
+      "descEn": "photorealistic soot-blackened ancient forged-iron temple fire stand filled with glowing embers beside King Solomons carved north doorway",
+      "descRu": "Кованые храмовые жаровни по бокам северного портала Соломона (подкрепляют тёплый золотой входной свет)",
+      "role": "animated",
+      "zone": "north temple portal flanks",
+      "sizeM": [
+        0.85,
+        0.85,
+        1.45
+      ],
+      "material": "soot-blackened forged iron, bronze rivets, glowing charcoal bed",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Metal008",
+        "Rock058"
+      ],
+      "sourcingKeys": [
+        "sf-iron-fire-brazier",
+        "ph-stone-fire-pit",
+        "fab-stylish-fire-vfx"
+      ]
+    },
+    {
+      "key": "mine-supply-crates-and-barrels",
+      "nameRu": "Шахтные ящики снабжения и бочки",
+      "nameEn": "Weathered expedition timber crates, oak barrels and ore buckets",
+      "descEn": "photorealistic stacked wooden mining supply crates, iron-hooped oak water barrels and mud-splattered wooden ore buckets clustered beside tracks and tunnel posts",
+      "descRu": "Штабели деревянных ящиков, бочек и вёдер для породы вдоль шахтных рельсов и у ЮЗ лагеря",
+      "role": "dressing",
+      "zone": "west, northeast and south-corner aprons",
+      "sizeM": [
+        1.1,
+        0.95,
+        0.85
+      ],
+      "material": "weathered pine planks, oak staves, rusted iron hoops",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3200,
+      "placement": "perimeter_w_ne_s",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Metal053C"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-crate-01",
+        "ph-wooden-crate-02",
+        "ph-wooden-barrels-01",
+        "ph-wooden-bucket-01"
+      ]
+    },
+    {
+      "key": "carved-temple-pillar-ruins",
+      "nameRu": "Обломки каменных колонн подземного храма",
+      "nameEn": "Ancient broken carved stone temple columns in cavern hall",
+      "descEn": "photorealistic weathered fluted ancient stone columns and broken masonry drums partially engulfed by subterranean rockfall beside the North portal and crimson hall",
+      "descRu": "Полуразрушенные каменные колонны древнего святилища, вросшие в скальный обвал северного и западного периметра",
+      "role": "hero",
+      "zone": "north and northwest temple cavern",
+      "sizeM": [
+        1.2,
+        1.2,
+        3.6
+      ],
+      "material": "ancient carved dark sandstone, dusty limestone cracks",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 8500,
+      "placement": "perimeter_n_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "old_stone_wall_02",
+        "Rock063",
+        "rock_wall_04"
+      ],
+      "sourcingKeys": [
+        "sf-doric-order-columns",
+        "sf-ancient-corinth"
+      ]
+    },
+    {
+      "key": "cavern-rubble-and-boulders",
+      "nameRu": "Каменные завалы и обломки породы",
+      "nameEn": "Fractured dark limestone cave rockfall rubble and boulders",
+      "descEn": "photorealistic angular dark grey shale boulders, shattered limestone chunks and low rubble piles dressing cave walls and South chasm corners (<= 18 UU on South near-band)",
+      "descRu": "Угловатые каменные глыбы и осыпи породы вдоль стен штреков и краёв пропасти (на юге ≤ 18 UU)",
+      "role": "dressing",
+      "zone": "all cavern floor margins",
+      "sizeM": [
+        1.6,
+        1.4,
+        0.95
+      ],
+      "material": "fractured dark grey cave rock, dusty shale scree",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_all_outer",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rock035",
+        "Rock063",
+        "Rock058",
+        "Gravel021"
+      ],
+      "sourcingKeys": [
+        "ph-rock-07",
+        "ph-rock-09",
+        "ph-stone-01",
+        "ph-moon-rock-07",
+        "ph-sand-rocks-small-01"
+      ]
+    },
+    {
+      "key": "heavy-iron-chasm-chains",
+      "nameRu": "Тяжёлые кованые железные цепи и анкеры",
+      "nameEn": "Heavy corroded iron anchor chains bolted to cave walls",
+      "descEn": "photorealistic draped heavy forged-iron link chains anchored into cavern cliff ringbolts and hanging beside the mine hoist (subtle nod to Houdinis iconic escape chains)",
+      "descRu": "Тяжёлые кованые цепи на скальных анкерах у лебёдки и портала (тонкий визуальный мотив иллюзиониста Гудини)",
+      "role": "dressing",
+      "zone": "west wall, hoist and chasm ledges",
+      "sizeM": [
+        0.35,
+        2.4,
+        1.6
+      ],
+      "material": "corroded heavy forged iron links, dark oil patina",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3200,
+      "placement": "perimeter_w_ne",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Metal038",
+        "Metal053C",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "proc-ksm-iron-chains"
+      ]
+    },
+    {
+      "key": "caged-mine-gallery-lamp",
+      "nameRu": "Клетчатый шахтный настенный светильник",
+      "nameEn": "Caged industrial oil and railroad mine wall sconces",
+      "descEn": "photorealistic rusted wire-caged expedition gallery lamps and early-1900s railroad oil lanterns hooked to timber shoring posts (emissive glow only, zero extra PointLight)",
+      "descRu": "Клетчатые настенные шахтные светильники на деревянных балках тоннелей (только эмиссивное свечение стекла без превышения бюджета света)",
+      "role": "animated",
+      "zone": "timber shoring posts",
+      "sizeM": [
+        0.28,
+        0.35,
+        0.52
+      ],
+      "material": "rusted iron wire cage, smoked lantern glass, brass cap",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2500,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal053C",
+        "Metal048A",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "ph-caged-hanging-light",
+        "ph-industrial-caged-sconce",
+        "sf-railroad-oil-lamps",
+        "sf-rusty-oil-lantern"
+      ]
+    },
+    {
+      "key": "ancient-stone-coffer-sarcophagus",
+      "nameRu": "Древний резной каменный ларец-саркофаг",
+      "nameEn": "Carved ancient stone treasury coffer with cracked lid",
+      "descEn": "photorealistic weathered dark sandstone royal treasury coffer with geometric carved relief panels and slightly shifted stone lid inside the northwest vault",
+      "descRu": "Резной древний каменный сундук-ларец со сдвинутой крышкой в углу северо-западной сокровищницы",
+      "role": "dressing",
+      "zone": "northwest vault recess",
+      "sizeM": [
+        1.4,
+        0.85,
+        0.82
+      ],
+      "material": "carved dark weathered sandstone, dusty bronze clasps",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 3000,
+      "placement": "perimeter_nw",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "old_stone_wall_02",
+        "Rock063",
+        "Metal008"
+      ],
+      "sourcingKeys": [
+        "proc-ksm-stone-coffer"
+      ]
+    },
+    {
+      "key": "ore-hand-barrow-cart",
+      "nameRu": "Ручная тележка и корзины для руды",
+      "nameEn": "Expedition ore hand-truck, wooden bucket and woven baskets",
+      "descEn": "photorealistic rugged timber-and-iron sack barrow hand-truck loaded with rough ore buckets and woven hauling baskets parked beside the mine tracks",
+      "descRu": "Ручная грузовая тележка, вёдра и плетёные корзины для выноса руды у шахтных рельсов",
+      "role": "dressing",
+      "zone": "northeast and west track apron",
+      "sizeM": [
+        0.82,
+        0.95,
+        1.15
+      ],
+      "material": "weathered oak frame, rusted iron wheels, woven reed",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_ne_w",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal053C",
+        "Fabric030"
+      ],
+      "sourcingKeys": [
+        "ph-hand-truck",
+        "ph-wooden-bucket-02",
+        "ph-wicker-basket-01"
+      ]
+    },
+    {
+      "key": "miners-tools-and-oil-can",
+      "nameRu": "Ящик с инструментами и маслёнка шахтёра",
+      "nameEn": "Weathered metal tool chest, oil can, mallet and hatchet",
+      "descEn": "photorealistic scratched steel expedition tool box accompanied by small brass-spouted lamp-oil tin, wooden mallet and camp hatchet near the minecart",
+      "descRu": "Металлический ящик с инструментами, маслёнка для ламп, киянка и топорик у ремонтного места вагонетки",
+      "role": "dressing",
+      "zone": "northeast and southwest staging",
+      "sizeM": [
+        0.75,
+        0.55,
+        0.45
+      ],
+      "material": "scratched painted steel, oily tin, worn timber handles",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2800,
+      "placement": "perimeter_ne_sw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal053C",
+        "Metal048A",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph-metal-tool-chest",
+        "ph-small-oil-can-01",
+        "ph-wooden-hammer-01",
+        "ph-hatchet"
+      ]
+    },
+    {
+      "key": "ancient-terracotta-urns",
+      "nameRu": "Древние запылённые храмовые амфоры",
+      "nameEn": "Dust-covered ancient clay and bronze temple storage urns",
+      "descEn": "photorealistic cobwebbed antique terracotta amphorae and tarnished brass jars standing forgotten in shadowed alcoves beside King Solomons portal",
+      "descRu": "Пыльные древние терракотовые амфоры и потемневшие бронзовые сосуды в нишах у храмового портала",
+      "role": "dressing",
+      "zone": "north portal alcoves",
+      "sizeM": [
+        0.55,
+        0.55,
+        0.88
+      ],
+      "material": "dusty aged terracotta, dark tarnished brass",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2500,
+      "placement": "perimeter_n_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "excavated_soil_wall",
+        "Metal008"
+      ],
+      "sourcingKeys": [
+        "sf-cleveland-neck-amphora",
+        "ph-antique-ceramic-vase-01",
+        "ph-brass-vase-01"
+      ]
+    },
+    {
+      "key": "spilled-gold-nuggets-scatter",
+      "nameRu": "Россыпь самородного золота и монет",
+      "nameEn": "Ultra-low-profile scattered raw gold nuggets and coins",
+      "descEn": "photorealistic small clusters of raw jagged gold nuggets and tarnished ancient gold coins glittering across the northwest dirt floor and South-West corners (<= 5 UU)",
+      "descRu": "Низкопрофильная россыпь золотых самородков и монет на полу сокровищницы и у ящиков (высота ≤ 5 UU)",
+      "role": "dressing",
+      "zone": "northwest vault and west floor",
+      "sizeM": [
+        0.85,
+        0.85,
+        0.14
+      ],
+      "material": "raw impure metallic gold, hammered antique gold coins",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 1800,
+      "placement": "perimeter_nw_w_low",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal048C",
+        "Metal042A",
+        "Metal042B"
+      ],
+      "sourcingKeys": [
+        "sf-gold-nugget-single",
+        "sf-gold-nuggets-pile",
+        "sf-pile-of-coins"
+      ]
+    },
+    {
+      "key": "wooden-plank-catwalk-shoring",
+      "nameRu": "Дощатые настилы над сырыми ямами",
+      "nameEn": "Damp rough-sawn mine timber duckboard catwalks",
+      "descEn": "photorealistic muddy weathered timber plank walkways nailed over cross-bearers spanning wet gravel pockets between mine tracks and the frame perimeter (<= 10 UU)",
+      "descRu": "Сырые дощатые мостки-настилы поверх каменистых выбоин по периметру выработки (высота ≤ 10 UU)",
+      "role": "backdrop",
+      "zone": "west, east and south-flank walkways",
+      "sizeM": [
+        1.2,
+        3.2,
+        0.25
+      ],
+      "material": "muddy damp oak planks, rusted nail heads",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2200,
+      "placement": "perimeter_all_low",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks039",
+        "Planks023A",
+        "excavated_soil_wall"
+      ],
+      "sourcingKeys": [
+        "ph-modular-wooden-pier"
+      ]
+    },
+    {
+      "key": "cave-moss-and-damp-roots",
+      "nameRu": "Пещерный мох и проросшие корни свода",
+      "nameEn": "Damp emerald cave moss cushions and gnarled penetrating roots",
+      "descEn": "photorealistic gnarled subterranean tree roots breaking through upper fractured rock crevices paired with damp dark-emerald cave moss patches around the southeast mineral pool",
+      "descRu": "Переплетённые корни, пробивающиеся сквозь верхние скальные трещины, и влажный мох по берегам изумрудного грота",
+      "role": "dressing",
+      "zone": "upper rock cracks and southeast grotto",
+      "sizeM": [
+        1.8,
+        1.4,
+        0.85
+      ],
+      "material": "pale damp woody roots, dark emerald wet cave moss",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_n_se",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "Moss002",
+        "Rock035"
+      ],
+      "sourcingKeys": [
+        "ph-moss-01",
+        "ph-root-cluster-01",
+        "ph-pine-roots"
+      ]
+    },
+    {
+      "key": "crimson-solomon-banner-drape",
+      "nameRu": "Багровый ветхий штандарт храма Соломона",
+      "nameEn": "Tattered royal crimson-and-gold ancient temple wall tapestry",
+      "descEn": "photorealistic dusty frayed royal burgundy velvet-wool wall banner with faded antique gold geometric embroidery hanging beside the carved north Solomon portal",
+      "descRu": "Пыльный ветхий багрово-золотой храмовый штандарт у северного портала (визуально связывает периметр с багровым залом зоны red)",
+      "role": "animated",
+      "zone": "north temple portal walls",
+      "sizeM": [
+        0.95,
+        0.15,
+        2.8
+      ],
+      "material": "dusty crimson velvet-wool cloth, antique gold woven border",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2400,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "velour_velvet",
+        "Fabric030",
+        "Metal042A"
+      ],
+      "sourcingKeys": [
+        "sf-long-banner"
+      ]
+    },
+    {
+      "key": "wet-cavern-seepage-decal",
+      "nameRu": "Декали пещерных подтёков, сажи и золотой пыли",
+      "nameEn": "DBuffer cave water seepage, torch soot and frame shadow decals",
+      "descEn": "photorealistic flat DBuffer decals adding wet mineral seepage around the SE grotto, dark soot plumes above wall torches, subtle metallic gold-dust scatter and seamless shadow transition along ASSET-MAP-FRAME-002",
+      "descRu": "Плоские DBuffer-декали сырых минеральных подтёков у грота, копоти над факелами и мягкого стыка скал с рамой frame-002",
+      "role": "dressing",
+      "zone": "grotto rock edges, torch walls and frame seam",
+      "sizeM": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "material": "DBuffer wet roughness 0.15-0.32, soot & mineral stain masks",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 200,
+      "placement": "perimeter_frame_seam",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Leaking013A",
+        "Rock035",
+        "Metal048C",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "proc-ksm-wet-decal"
+      ]
+    }
+  ]
+}

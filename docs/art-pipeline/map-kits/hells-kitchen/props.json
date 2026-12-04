@@ -1,0 +1,1032 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "hells-kitchen",
+  "styleEn": "photorealistic rain-slick nocturnal Manhattan urban PBR diorama, weathered dark red brick tenements, rusted wrought-iron fire escapes, wet cracked asphalt with puddles, yellow NYC vehicles and construction machinery, warm amber alley/worklight pools vs cold green-cyan mercury streetlamps, zero cartoon/low-poly styling",
+  "scale": "game height = real height x 0.3 (MK-03; hero miniature ~55 UU; high tenements & crane compressed x0.12-0.18; South near-band <= 25 UU)",
+  "props": [
+    {
+      "key": "tenement-brick-facade",
+      "nameRu": "Доходный дом (кирпич)",
+      "nameEn": "Classic Brick Tenement Facade",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan classic brick tenement facade for Hell's Kitchen diorama, weathered PBR surfaces (Bricks038, Concrete042A, Metal038)",
+      "descRu": "Доходный дом (кирпич) для ночной дождливой PBR-диорамы Адской кухни (Запад/Север внешн.)",
+      "role": "backdrop",
+      "zone": "Запад/Север внешн.",
+      "sizeM": [
+        14.0,
+        6.0,
+        18.0
+      ],
+      "material": "Bricks038, Concrete042A, Metal038",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 28000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bricks038",
+        "Concrete042A",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "detailed-facade-building-classic-brick-6-storeys-83165656"
+      ]
+    },
+    {
+      "key": "steel-fire-escape",
+      "nameRu": "Пожарная лестница",
+      "nameEn": "Steel Fire Escape",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan steel fire escape for Hell's Kitchen diorama, weathered PBR surfaces (Metal038, Rust001)",
+      "descRu": "Пожарная лестница для ночной дождливой PBR-диорамы Адской кухни (Западные фасады)",
+      "role": "hero",
+      "zone": "Западные фасады",
+      "sizeM": [
+        2.8,
+        1.4,
+        12.0
+      ],
+      "material": "Metal038, Rust001",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 10000,
+      "placement": "perimeter_west",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Rust001"
+      ],
+      "sourcingKeys": [
+        "detailed-facade-building-classic-brick-6-storeys-83165656"
+      ]
+    },
+    {
+      "key": "rooftop-water-tower",
+      "nameRu": "Водонапорная башня NYC",
+      "nameEn": "NYC Rooftop Water Tower",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan nyc rooftop water tower for Hell's Kitchen diorama, weathered PBR surfaces (Planks023A, Metal038, Rust004)",
+      "descRu": "Водонапорная башня NYC для ночной дождливой PBR-диорамы Адской кухни (СЗ крыша)",
+      "role": "hero",
+      "zone": "СЗ крыша",
+      "sizeM": [
+        3.6,
+        3.6,
+        6.5
+      ],
+      "material": "Planks023A, Metal038, Rust004",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 9000,
+      "placement": "perimeter_north",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Metal038",
+        "Rust004"
+      ],
+      "sourcingKeys": [
+        "innerscene-water-tower"
+      ]
+    },
+    {
+      "key": "rooftop-billboard",
+      "nameRu": "Кровельный билборд",
+      "nameEn": "Illuminated Rooftop Billboard",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan illuminated rooftop billboard for Hell's Kitchen diorama, weathered PBR surfaces (Metal038, Metal009, emissive)",
+      "descRu": "Кровельный билборд для ночной дождливой PBR-диорамы Адской кухни (Север/СЗ крыша)",
+      "role": "hero",
+      "zone": "Север/СЗ крыша",
+      "sizeM": [
+        6.5,
+        1.4,
+        4.5
+      ],
+      "material": "Metal038, Metal009, emissive",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 6000,
+      "placement": "perimeter_north",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Metal038",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "Metal038",
+        "Metal009"
+      ]
+    },
+    {
+      "key": "fisk-box-truck",
+      "nameRu": "Фургон доставки «FISK»",
+      "nameEn": "FISK Delivery Box Truck",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan fisk delivery box truck for Hell's Kitchen diorama, weathered PBR surfaces (Metal009, Rust001, rubber)",
+      "descRu": "Фургон доставки «FISK» для ночной дождливой PBR-диорамы Адской кухни (ЮЗ улица (внешн.))",
+      "role": "hero",
+      "zone": "ЮЗ улица (внешн.)",
+      "sizeM": [
+        2.4,
+        6.4,
+        3.1
+      ],
+      "material": "Metal009, Rust001, rubber",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 12000,
+      "placement": "perimeter_west",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal009",
+        "Rust001"
+      ],
+      "sourcingKeys": [
+        "innerscene-box-truck-75t"
+      ]
+    },
+    {
+      "key": "nyc-yellow-cab",
+      "nameRu": "Нью-йоркское такси",
+      "nameEn": "NYC Yellow Cab Sedan",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan nyc yellow cab sedan for Hell's Kitchen diorama, weathered PBR surfaces (painted metal, glass, rubber)",
+      "descRu": "Нью-йоркское такси для ночной дождливой PBR-диорамы Адской кухни (Сев. авеню (внешн.))",
+      "role": "hero",
+      "zone": "Сев. авеню (внешн.)",
+      "sizeM": [
+        1.9,
+        4.8,
+        1.5
+      ],
+      "material": "painted metal, glass, rubber",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 10000,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [],
+      "sourcingKeys": [
+        "innerscene-city-taxi-and-sedan"
+      ]
+    },
+    {
+      "key": "wrecked-school-bus",
+      "nameRu": "Битый школьный автобус",
+      "nameEn": "Wrecked Yellow School Bus",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan wrecked yellow school bus for Hell's Kitchen diorama, weathered PBR surfaces (Rust001, Rust004, painted metal)",
+      "descRu": "Битый школьный автобус для ночной дождливой PBR-диорамы Адской кухни (СВ свалка)",
+      "role": "hero",
+      "zone": "СВ свалка",
+      "sizeM": [
+        2.5,
+        9.2,
+        3.0
+      ],
+      "material": "Rust001, Rust004, painted metal",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 14000,
+      "placement": "perimeter_north",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Rust001",
+        "Rust004"
+      ],
+      "sourcingKeys": [
+        "sketchfab-thomas-fs65-school-bus"
+      ]
+    },
+    {
+      "key": "junkyard-car-wreck",
+      "nameRu": "Остов битого седана",
+      "nameEn": "Wrecked Junkyard Sedan (×3 var)",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan wrecked junkyard sedan (×3 var) for Hell's Kitchen diorama, weathered PBR surfaces (Metal017, Rust001, Rust004)",
+      "descRu": "Остов битого седана для ночной дождливой PBR-диорамы Адской кухни (СВ свалка (С/В))",
+      "role": "hero",
+      "zone": "СВ свалка (С/В)",
+      "sizeM": [
+        1.8,
+        4.5,
+        1.4
+      ],
+      "material": "Metal017, Rust001, Rust004",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 8000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal017",
+        "Rust001",
+        "Rust004"
+      ],
+      "sourcingKeys": [
+        "sketchfab-renafox-junkyard-scans"
+      ]
+    },
+    {
+      "key": "tracked-excavator",
+      "nameRu": "Гусеничный экскаватор",
+      "nameEn": "Tracked Hydraulic Excavator",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan tracked hydraulic excavator for Hell's Kitchen diorama, weathered PBR surfaces (painted yellow steel, Metal038, Ground076)",
+      "descRu": "Гусеничный экскаватор для ночной дождливой PBR-диорамы Адской кухни (ЮВ край котлована)",
+      "role": "hero",
+      "zone": "ЮВ край котлована",
+      "sizeM": [
+        2.8,
+        6.8,
+        3.2
+      ],
+      "material": "painted yellow steel, Metal038, Ground076",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 12000,
+      "placement": "perimeter_east",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Ground076"
+      ],
+      "sourcingKeys": [
+        "compact-tracked-excavator-76c41cd5"
+      ]
+    },
+    {
+      "key": "lattice-tower-crane",
+      "nameRu": "Башенный кран",
+      "nameEn": "Yellow Lattice Tower Crane",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan yellow lattice tower crane for Hell's Kitchen diorama, weathered PBR surfaces (yellow painted steel, Metal038, Rust001)",
+      "descRu": "Башенный кран для ночной дождливой PBR-диорамы Адской кухни (Восток/ЮВ (внешн.))",
+      "role": "hero",
+      "zone": "Восток/ЮВ (внешн.)",
+      "sizeM": [
+        2.6,
+        18.0,
+        22.0
+      ],
+      "material": "yellow painted steel, Metal038, Rust001",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 18000,
+      "placement": "perimeter_east",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Rust001"
+      ],
+      "sourcingKeys": [
+        "innerscene-tower-crane",
+        "sketchfab-tower-crane"
+      ]
+    },
+    {
+      "key": "skyscraper-curtain-wall-drop",
+      "nameRu": "Обрыв фасада небоскрёба",
+      "nameEn": "Glass Skyscraper Cliff Drop",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan glass skyscraper cliff drop for Hell's Kitchen diorama, weathered PBR surfaces (Concrete034, Metal038, glass emissive)",
+      "descRu": "Обрыв фасада небоскрёба для ночной дождливой PBR-диорамы Адской кухни (Юг (ближний обрыв))",
+      "role": "hero",
+      "zone": "Юг (ближний обрыв)",
+      "sizeM": [
+        16.0,
+        4.0,
+        14.0
+      ],
+      "material": "Concrete034, Metal038, glass emissive",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 12000,
+      "placement": "perimeter_south_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Concrete034",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "Concrete034",
+        "Metal038"
+      ]
+    },
+    {
+      "key": "nyc-cobra-streetlamp",
+      "nameRu": "Фонарь-кобра NYC",
+      "nameEn": "NYC Cobra-Head Streetlamp",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan nyc cobra-head streetlamp for Hell's Kitchen diorama, weathered PBR surfaces (Metal038, Metal009, glass)",
+      "descRu": "Фонарь-кобра NYC для ночной дождливой PBR-диорамы Адской кухни (Развязка / авеню внешн.)",
+      "role": "animated",
+      "zone": "Развязка / авеню внешн.",
+      "sizeM": [
+        0.8,
+        2.2,
+        7.5
+      ],
+      "material": "Metal038, Metal009, glass",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 4000,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "sketchfab-nyc-streetlights-pack"
+      ]
+    },
+    {
+      "key": "alley-wall-sconce",
+      "nameRu": "Настенный фонарь переулка",
+      "nameEn": "Industrial Alley Wall Lamp",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan industrial alley wall lamp for Hell's Kitchen diorama, weathered PBR surfaces (Metal038, Rust001, glass)",
+      "descRu": "Настенный фонарь переулка для ночной дождливой PBR-диорамы Адской кухни (Западные фасады)",
+      "role": "animated",
+      "zone": "Западные фасады",
+      "sizeM": [
+        0.4,
+        0.5,
+        0.6
+      ],
+      "material": "Metal038, Rust001, glass",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 2500,
+      "placement": "perimeter_west",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Rust001"
+      ],
+      "sourcingKeys": [
+        "industrial_pipe_lamp"
+      ]
+    },
+    {
+      "key": "neon-bar-sign",
+      "nameRu": "Неоновая вывеска",
+      "nameEn": "Flickering Hell's Kitchen Neon Sign",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan flickering hell's kitchen neon sign for Hell's Kitchen diorama, weathered PBR surfaces (Metal038, emissive neon tubes)",
+      "descRu": "Неоновая вывеска для ночной дождливой PBR-диорамы Адской кухни (Западный переулок)",
+      "role": "animated",
+      "zone": "Западный переулок",
+      "sizeM": [
+        1.8,
+        0.3,
+        1.1
+      ],
+      "material": "Metal038, emissive neon tubes",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 2500,
+      "placement": "perimeter_west",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "Metal038"
+      ]
+    },
+    {
+      "key": "steaming-manhole-cover",
+      "nameRu": "Парящий люк NYC",
+      "nameEn": "Steaming Cast-Iron Manhole Cover",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan steaming cast-iron manhole cover for Hell's Kitchen diorama, weathered PBR surfaces (Metal038, Rust001 + Niagara)",
+      "descRu": "Парящий люк NYC для ночной дождливой PBR-диорамы Адской кухни (Улицы З/С/В внешн.)",
+      "role": "animated",
+      "zone": "Улицы З/С/В внешн.",
+      "sizeM": [
+        0.9,
+        0.9,
+        0.08
+      ],
+      "material": "Metal038, Rust001 + Niagara",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 1500,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Rust001"
+      ],
+      "sourcingKeys": [
+        "water_manhole_cover"
+      ]
+    },
+    {
+      "key": "rooftop-hvac-unit",
+      "nameRu": "Кровельный кондиционер",
+      "nameEn": "Packaged Rooftop HVAC Unit",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan packaged rooftop hvac unit for Hell's Kitchen diorama, weathered PBR surfaces (Metal009, Metal038, Rust004)",
+      "descRu": "Кровельный кондиционер для ночной дождливой PBR-диорамы Адской кухни (Запад/Север крыши)",
+      "role": "animated",
+      "zone": "Запад/Север крыши",
+      "sizeM": [
+        3.7,
+        1.7,
+        1.4
+      ],
+      "material": "Metal009, Metal038, Rust004",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 5000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Metal038",
+        "Rust004"
+      ],
+      "sourcingKeys": [
+        "innerscene-rooftop-packaged-ac"
+      ]
+    },
+    {
+      "key": "roundabout-urban-tree",
+      "nameRu": "Городское дерево развязки",
+      "nameEn": "Urban Plane Tree",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan urban plane tree for Hell's Kitchen diorama, weathered PBR surfaces (Bark012, LeafSet024, Grass005)",
+      "descRu": "Городское дерево развязки для ночной дождливой PBR-диорамы Адской кухни (Внешн. авеню + 4K центр)",
+      "role": "animated",
+      "zone": "Внешн. авеню + 4K центр",
+      "sizeM": [
+        5.0,
+        5.0,
+        7.5
+      ],
+      "material": "Bark012, LeafSet024, Grass005",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 45000,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "LeafSet024",
+        "Grass005"
+      ],
+      "sourcingKeys": [
+        "tree_small_02"
+      ]
+    },
+    {
+      "key": "construction-warning-beacon",
+      "nameRu": "Строительный маячок",
+      "nameEn": "Flashing Construction Beacon",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan flashing construction beacon for Hell's Kitchen diorama, weathered PBR surfaces (Metal038, amber emissive lens)",
+      "descRu": "Строительный маячок для ночной дождливой PBR-диорамы Адской кухни (ЮВ край котлована)",
+      "role": "animated",
+      "zone": "ЮВ край котлована",
+      "sizeM": [
+        0.4,
+        0.4,
+        1.0
+      ],
+      "material": "Metal038, amber emissive lens",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 1500,
+      "placement": "perimeter_east",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "Metal038"
+      ]
+    },
+    {
+      "key": "alley-dumpster",
+      "nameRu": "Мусорный контейнер",
+      "nameEn": "Industrial 4-Yard Dumpster",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan industrial 4-yard dumpster for Hell's Kitchen diorama, weathered PBR surfaces (Metal017, Rust001, painted steel)",
+      "descRu": "Мусорный контейнер для ночной дождливой PBR-диорамы Адской кухни (Западный переулок)",
+      "role": "dressing",
+      "zone": "Западный переулок",
+      "sizeM": [
+        2.1,
+        1.5,
+        1.4
+      ],
+      "material": "Metal017, Rust001, painted steel",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 5000,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal017",
+        "Rust001"
+      ],
+      "sourcingKeys": [
+        "sketchfab-dumpster-4096px"
+      ]
+    },
+    {
+      "key": "metal-trash-can",
+      "nameRu": "Металлическая урна",
+      "nameEn": "Galvanized Metal Trash Can",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan galvanized metal trash can for Hell's Kitchen diorama, weathered PBR surfaces (Metal009, Rust004)",
+      "descRu": "Металлическая урна для ночной дождливой PBR-диорамы Адской кухни (Тротуары З/С/Ю)",
+      "role": "dressing",
+      "zone": "Тротуары З/С/Ю",
+      "sizeM": [
+        0.55,
+        0.55,
+        0.85
+      ],
+      "material": "Metal009, Rust004",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2500,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Rust004"
+      ],
+      "sourcingKeys": [
+        "metal_trash_can",
+        "sketchfab-free-trash-can-cc0"
+      ]
+    },
+    {
+      "key": "fire-hydrant",
+      "nameRu": "Пожарный гидрант",
+      "nameEn": "NYC Cast-Iron Fire Hydrant",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan nyc cast-iron fire hydrant for Hell's Kitchen diorama, weathered PBR surfaces (painted cast iron, Rust001)",
+      "descRu": "Пожарный гидрант для ночной дождливой PBR-диорамы Адской кухни (Углы тротуаров)",
+      "role": "dressing",
+      "zone": "Углы тротуаров",
+      "sizeM": [
+        0.45,
+        0.45,
+        0.85
+      ],
+      "material": "painted cast iron, Rust001",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3000,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rust001"
+      ],
+      "sourcingKeys": [
+        "fire_hydrant"
+      ]
+    },
+    {
+      "key": "concrete-jersey-barrier",
+      "nameRu": "Бетонный блок Джерси",
+      "nameEn": "Concrete Road Barrier",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan concrete road barrier for Hell's Kitchen diorama, weathered PBR surfaces (Concrete034, Concrete042A)",
+      "descRu": "Бетонный блок Джерси для ночной дождливой PBR-диорамы Адской кухни (Дуга круга / ЮВ стройка)",
+      "role": "dressing",
+      "zone": "Дуга круга / ЮВ стройка",
+      "sizeM": [
+        2.4,
+        0.6,
+        0.85
+      ],
+      "material": "Concrete034, Concrete042A",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 2000,
+      "placement": "perimeter_east",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Concrete034",
+        "Concrete042A"
+      ],
+      "sourcingKeys": [
+        "concrete_road_barrier",
+        "concrete_road_barrier_02"
+      ]
+    },
+    {
+      "key": "chainlink-fence-section",
+      "nameRu": "Сетка-рабица",
+      "nameEn": "Modular Chainlink Fence",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan modular chainlink fence for Hell's Kitchen diorama, weathered PBR surfaces (Metal009, Rust001, alpha wire)",
+      "descRu": "Сетка-рабица для ночной дождливой PBR-диорамы Адской кухни (Периметр СВ свалки и ЮВ)",
+      "role": "dressing",
+      "zone": "Периметр СВ свалки и ЮВ",
+      "sizeM": [
+        3.0,
+        0.15,
+        2.4
+      ],
+      "material": "Metal009, Rust001, alpha wire",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 3000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Rust001"
+      ],
+      "sourcingKeys": [
+        "modular_chainlink_fence"
+      ]
+    },
+    {
+      "key": "tire-stack-pile",
+      "nameRu": "Штабель покрышек",
+      "nameEn": "Weathered Rubber Tire Stack",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan weathered rubber tire stack for Hell's Kitchen diorama, weathered PBR surfaces (dark rubber, Ground076 dust)",
+      "descRu": "Штабель покрышек для ночной дождливой PBR-диорамы Адской кухни (СВ свалка у автобуса)",
+      "role": "dressing",
+      "zone": "СВ свалка у автобуса",
+      "sizeM": [
+        0.85,
+        0.85,
+        1.1
+      ],
+      "material": "dark rubber, Ground076 dust",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Ground076"
+      ],
+      "sourcingKeys": [
+        "old_tyre"
+      ]
+    },
+    {
+      "key": "steel-oil-drum",
+      "nameRu": "Стальная бочка",
+      "nameEn": "Weathered 55-Gal Steel Oil Drum",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan weathered 55-gal steel oil drum for Hell's Kitchen diorama, weathered PBR surfaces (Metal017, Rust004, painted steel)",
+      "descRu": "Стальная бочка для ночной дождливой PBR-диорамы Адской кухни (СВ свалка и ЮВ стройка)",
+      "role": "dressing",
+      "zone": "СВ свалка и ЮВ стройка",
+      "sizeM": [
+        0.6,
+        0.6,
+        0.92
+      ],
+      "material": "Metal017, Rust004, painted steel",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2500,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal017",
+        "Rust004"
+      ],
+      "sourcingKeys": [
+        "barrel_03"
+      ]
+    },
+    {
+      "key": "spilled-cargo-crates",
+      "nameRu": "Рассыпанные ящики",
+      "nameEn": "Slatted Wooden Cargo Crates",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan slatted wooden cargo crates for Hell's Kitchen diorama, weathered PBR surfaces (Planks023A, Wood051)",
+      "descRu": "Рассыпанные ящики для ночной дождливой PBR-диорамы Адской кухни (ЮЗ у фургона «FISK»)",
+      "role": "dressing",
+      "zone": "ЮЗ у фургона «FISK»",
+      "sizeM": [
+        1.1,
+        0.8,
+        0.8
+      ],
+      "material": "Planks023A, Wood051",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 2000,
+      "placement": "perimeter_west",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A"
+      ],
+      "sourcingKeys": [
+        "wooden_crate_02"
+      ]
+    },
+    {
+      "key": "cardboard-box-cluster",
+      "nameRu": "Мокрые картонные коробки",
+      "nameEn": "Wet Cardboard Boxes",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan wet cardboard boxes for Hell's Kitchen diorama, weathered PBR surfaces (corrugated cardboard)",
+      "descRu": "Мокрые картонные коробки для ночной дождливой PBR-диорамы Адской кухни (Переулок и выгрузка FISK)",
+      "role": "dressing",
+      "zone": "Переулок и выгрузка FISK",
+      "sizeM": [
+        0.6,
+        0.5,
+        0.45
+      ],
+      "material": "corrugated cardboard",
+      "priority": "P2",
+      "symmetry": "bilateral",
+      "trisMax": 1500,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [],
+      "sourcingKeys": [
+        "cardboard_box_01"
+      ]
+    },
+    {
+      "key": "utility-control-box",
+      "nameRu": "Электрошкаф светофоров",
+      "nameEn": "Urban Utility Control Box",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan urban utility control box for Hell's Kitchen diorama, weathered PBR surfaces (Metal009, Rust001)",
+      "descRu": "Электрошкаф светофоров для ночной дождливой PBR-диорамы Адской кухни (Углы авеню и крыши)",
+      "role": "dressing",
+      "zone": "Углы авеню и крыши",
+      "sizeM": [
+        0.8,
+        0.5,
+        1.4
+      ],
+      "material": "Metal009, Rust001",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 3000,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Rust001"
+      ],
+      "sourcingKeys": [
+        "utility_box_01",
+        "utility_box_02",
+        "power_box_01"
+      ]
+    },
+    {
+      "key": "rooftop-airducts",
+      "nameRu": "Кровельные воздуховоды",
+      "nameEn": "Modular Rooftop Airducts",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan modular rooftop airducts for Hell's Kitchen diorama, weathered PBR surfaces (Metal009)",
+      "descRu": "Кровельные воздуховоды для ночной дождливой PBR-диорамы Адской кухни (Крыши Запада и Севера)",
+      "role": "dressing",
+      "zone": "Крыши Запада и Севера",
+      "sizeM": [
+        2.4,
+        0.7,
+        0.6
+      ],
+      "material": "Metal009",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 2500,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "modular_airduct_rectangular_01"
+      ]
+    },
+    {
+      "key": "rooftop-exhaust-pipes",
+      "nameRu": "Трубы и водостоки",
+      "nameEn": "Modular Pipes & Metal Gutters",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan modular pipes & metal gutters for Hell's Kitchen diorama, weathered PBR surfaces (Metal038, Metal009, Rust001)",
+      "descRu": "Трубы и водостоки для ночной дождливой PBR-диорамы Адской кухни (Фасады и крыши З/С)",
+      "role": "dressing",
+      "zone": "Фасады и крыши З/С",
+      "sizeM": [
+        0.4,
+        0.4,
+        3.5
+      ],
+      "material": "Metal038, Metal009, Rust001",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2500,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Rust001"
+      ],
+      "sourcingKeys": [
+        "modular_pipes",
+        "modular_metal_gutter"
+      ]
+    },
+    {
+      "key": "overhead-power-cables",
+      "nameRu": "Навесные электрокабели",
+      "nameEn": "Overhead Urban Cables",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan overhead urban cables for Hell's Kitchen diorama, weathered PBR surfaces (Metal038, rubber sheath)",
+      "descRu": "Навесные электрокабели для ночной дождливой PBR-диорамы Адской кухни (Западный переулок / крыши)",
+      "role": "dressing",
+      "zone": "Западный переулок / крыши",
+      "sizeM": [
+        4.0,
+        0.3,
+        0.8
+      ],
+      "material": "Metal038, rubber sheath",
+      "priority": "P2",
+      "symmetry": "bilateral",
+      "trisMax": 2000,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "modular_electric_cables"
+      ]
+    },
+    {
+      "key": "parked-urban-sedan",
+      "nameRu": "Припаркованный седан",
+      "nameEn": "Parked 1990s Urban Sedan",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan parked 1990s urban sedan for Hell's Kitchen diorama, weathered PBR surfaces (painted metal, glass, rubber)",
+      "descRu": "Припаркованный седан для ночной дождливой PBR-диорамы Адской кухни (ЮЗ и Восточная улица)",
+      "role": "dressing",
+      "zone": "ЮЗ и Восточная улица",
+      "sizeM": [
+        1.85,
+        4.6,
+        1.42
+      ],
+      "material": "painted metal, glass, rubber",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 9000,
+      "placement": "perimeter_west",
+      "acquisition": "free_kitbash",
+      "materialIds": [],
+      "sourcingKeys": [
+        "innerscene-city-taxi-and-sedan"
+      ]
+    },
+    {
+      "key": "pit-shoring-barricade",
+      "nameRu": "Шпунт котлована",
+      "nameEn": "Excavation Pit Timber-Steel Shoring",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan excavation pit timber-steel shoring for Hell's Kitchen diorama, weathered PBR surfaces (Planks023A, Metal038, Ground076)",
+      "descRu": "Шпунт котлована для ночной дождливой PBR-диорамы Адской кухни (Стенки ЮВ котлована)",
+      "role": "dressing",
+      "zone": "Стенки ЮВ котлована",
+      "sizeM": [
+        4.0,
+        0.4,
+        2.2
+      ],
+      "material": "Planks023A, Metal038, Ground076",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 3000,
+      "placement": "perimeter_east",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Planks023A",
+        "Metal038",
+        "Ground076"
+      ],
+      "sourcingKeys": [
+        "Planks023A",
+        "Metal038",
+        "Ground076"
+      ]
+    },
+    {
+      "key": "item-token-emblem-markers",
+      "nameRu": "6 меток предметов",
+      "nameEn": "6 Tactical Item Token Markers",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan 6 tactical item token markers for Hell's Kitchen diorama, weathered PBR surfaces (запечено на 4K Map_BC/Markers)",
+      "descRu": "6 меток предметов для ночной дождливой PBR-диорамы Адской кухни (6 ячеек поля (3 щита, 3 молнии))",
+      "role": "dressing",
+      "zone": "6 ячеек поля (3 щита, 3 молнии)",
+      "sizeM": [
+        0.6,
+        0.6,
+        0.02
+      ],
+      "material": "запечено на 4K Map_BC/Markers",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 0,
+      "placement": "interior_plate_baked",
+      "acquisition": "blender_procedural",
+      "materialIds": [],
+      "sourcingKeys": [
+        "blender-procedural:item-token-emblem-markers"
+      ]
+    },
+    {
+      "key": "manhattan-midrise-silhouette",
+      "nameRu": "Квартал задника",
+      "nameEn": "Manhattan Mid-Rise Block",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan manhattan mid-rise block for Hell's Kitchen diorama, weathered PBR surfaces (Bricks038, Concrete031, glass)",
+      "descRu": "Квартал задника для ночной дождливой PBR-диорамы Адской кухни (Дальний Север/Запад)",
+      "role": "backdrop",
+      "zone": "Дальний Север/Запад",
+      "sizeM": [
+        18.0,
+        8.0,
+        22.0
+      ],
+      "material": "Bricks038, Concrete031, glass",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 20000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bricks038",
+        "Concrete031"
+      ],
+      "sourcingKeys": [
+        "innerscene-city-street-block"
+      ]
+    },
+    {
+      "key": "heritage-brick-warehouse",
+      "nameRu": "Кирпичный склад с трубой",
+      "nameEn": "Heritage Brick Factory Block",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan heritage brick factory block for Hell's Kitchen diorama, weathered PBR surfaces (Bricks038, Metal038)",
+      "descRu": "Кирпичный склад с трубой для ночной дождливой PBR-диорамы Адской кухни (Дальний СВ за свалкой)",
+      "role": "backdrop",
+      "zone": "Дальний СВ за свалкой",
+      "sizeM": [
+        16.0,
+        8.0,
+        15.0
+      ],
+      "material": "Bricks038, Metal038",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 9000,
+      "placement": "perimeter_north",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bricks038",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "heritage-brick-factory-block-with-chimney-bc93e137"
+      ]
+    },
+    {
+      "key": "corrugated-junkyard-shed",
+      "nameRu": "Сарай автосвалки",
+      "nameEn": "Rusted Corrugated Scrapyard Shed",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan rusted corrugated scrapyard shed for Hell's Kitchen diorama, weathered PBR surfaces (CorrugatedSteel005, Rust001, Concrete034)",
+      "descRu": "Сарай автосвалки для ночной дождливой PBR-диорамы Адской кухни (Дальний СВ угол)",
+      "role": "backdrop",
+      "zone": "Дальний СВ угол",
+      "sizeM": [
+        5.0,
+        3.5,
+        3.0
+      ],
+      "material": "CorrugatedSteel005, Rust001, Concrete034",
+      "priority": "P2",
+      "symmetry": "bilateral",
+      "trisMax": 4000,
+      "placement": "perimeter_north",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "CorrugatedSteel005",
+        "Rust001",
+        "Concrete034"
+      ],
+      "sourcingKeys": [
+        "CorrugatedSteel005",
+        "Rust001",
+        "Concrete034"
+      ]
+    },
+    {
+      "key": "distant-midtown-skyline-cards",
+      "nameRu": "Дальний силуэт Мидтауна",
+      "nameEn": "Distant Midtown Skyline",
+      "descEn": "photorealistic rain-slick nocturnal Manhattan distant midtown skyline for Hell's Kitchen diorama, weathered PBR surfaces (unlit mist-graded silhouette cards)",
+      "descRu": "Дальний силуэт Мидтауна для ночной дождливой PBR-диорамы Адской кухни (Кольцо за подносом)",
+      "role": "backdrop",
+      "zone": "Кольцо за подносом",
+      "sizeM": [
+        40.0,
+        2.0,
+        35.0
+      ],
+      "material": "unlit mist-graded silhouette cards",
+      "priority": "P2",
+      "symmetry": "bilateral",
+      "trisMax": 1500,
+      "placement": "perimeter_all",
+      "acquisition": "blender_procedural",
+      "materialIds": [],
+      "sourcingKeys": [
+        "blender-procedural:distant-midtown-skyline-cards"
+      ]
+    }
+  ]
+}

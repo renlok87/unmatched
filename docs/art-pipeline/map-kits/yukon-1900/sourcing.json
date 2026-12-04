@@ -1,0 +1,2712 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "yukon-1900",
+  "boardName": "Yukon 1900",
+  "boardNameRu": "Юкон 1900",
+  "updatedAt": "2026-12-04",
+  "auditDoc": "docs/art-pipeline/map-kits/yukon-1900/audit.md",
+  "propsFile": "docs/art-pipeline/map-kits/yukon-1900/props.json",
+  "qaPolicy": {
+    "realismBar": "Photorealistic weathered PBR 1900 Klondike Gold-Rush narrow-gauge railway & turquoise glacial creek diorama matching Marmoreal visual density; strictly reject cartoon/toy/low-poly meshes",
+    "noAiForbidden": true,
+    "aiCompliance": "Every external asset verified aiAllowed=true with zero NoAI flag or description clause. Megaplant_Library, StyleHex_Studio, Quixel Megascans/Megaplants, and Glowbox3D NoAI packs are strictly forbidden.",
+    "sketchfabPreImportGate": "All listed Sketchfab UIDs passed live v3/search tag inspection (zero noai/stylized/cartoon/toy/createdwithai tags, isDownloadable=true, CC-BY-4.0) plus oEmbed HTTP 200 verification on 2026-12-04. Pipeline downloaders MUST re-verify the full tags array & description text before download; CC0 Poly Haven / Innerscene fallbacks are documented for every key slot.",
+    "meshContract": "UM_FBX_v1: pivot at base center (minZ=0), local +X=front, +Y=width, +Z=up, NoCollision, Nanite OFF, DirectX normal (flip G from glTF nor_gl), roughness 0.65-0.92 for crushed ballast/creosote ties/granite and 0.14-0.30 for turquoise glacial river water, wet cobbles, and rail heads",
+    "polycountCaps": {
+      "dressing": 4500,
+      "heroProp": 14000,
+      "largeStructure": 18000,
+      "heroTree": 65000,
+      "totalEnvInstanceTrisMax": 450000
+    }
+  },
+  "excludedNoAiPacks": [
+    {
+      "name": "Quixel Megaplants & Megascans (all conifers/river rocks/rail ballast)",
+      "folderOrSource": "Content/Megaplant_Library (Fab Quixel)",
+      "reason": "NoAI license restriction — forbidden in default layouts and AI-reviewed frames (CREDITS-fab.md)"
+    },
+    {
+      "name": "FREE Stylized Rocks Pack / StyleHex Studio",
+      "folderOrSource": "Content/StyleHex_Studio",
+      "reason": "NoAI + stylized — forbidden"
+    },
+    {
+      "name": "Old West Fort (Mini), Tiny Talisman & Glowbox3D packs",
+      "folderOrSource": "Fab NoAI shortlist",
+      "reason": "NoAI restriction logged in fab-free-assets-shortlist-2026-10-01.json"
+    }
+  ],
+  "reusedProjectAssets": {
+    "materialLibraryCC0": [
+      {
+        "id": "Bark012",
+        "class": "bark_logs",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Bark012",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Conifer branches and mossy timber poles"
+      },
+      {
+        "id": "Moss002",
+        "class": "moss_forest_floor",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Moss002",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Vibrant damp emerald creek-bank moss cushions"
+      },
+      {
+        "id": "Grass005",
+        "class": "grass",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Grass005",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Lush green creekside grass tufts"
+      },
+      {
+        "id": "LeafSet024",
+        "class": "foliage",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=LeafSet024",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Opacity-masked foliage cards for emerald riverside spruces/shrubs AND fiery west autumn aspens"
+      },
+      {
+        "id": "Gravel021",
+        "class": "river_rock",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Gravel021",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Wet dark glacial river shingle & creek-bed cobbles"
+      },
+      {
+        "id": "Rock058",
+        "class": "reserve",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Rock058",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Dark wet glacial boulders and fractured west Yukon granite cliff"
+      },
+      {
+        "id": "Planks023A",
+        "class": "deck_planks",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Planks023A",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Creosote railway crossties, timber trestle, sluice box, flatcar deck, freight crates, and barrels"
+      },
+      {
+        "id": "Wood051",
+        "class": "wood",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Wood051",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Prospector tool handles, water tower staves, and railway milepost"
+      },
+      {
+        "id": "Fabric030",
+        "class": "wool_coarse",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Fabric030",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Coarse burlap gold-ore sample sacks"
+      },
+      {
+        "id": "Fabric061",
+        "class": "linen",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Fabric061",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Weathered canvas Klondike prospector tent"
+      },
+      {
+        "id": "Metal012",
+        "class": "steel_polished",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal012",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Polished steel top running surface of narrow-gauge railroad rails"
+      },
+      {
+        "id": "Metal009",
+        "class": "metal_forged",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal009",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Forged iron rail spikes, sledges, pickaxes, sluice riffles, and barrel hoops"
+      },
+      {
+        "id": "Metal038",
+        "class": "steel_blued",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal038",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Cast-iron handcar wheels, ore minecart, trestle girders, signal posts, and barrel stove"
+      },
+      {
+        "id": "Metal048A",
+        "class": "brass",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal048A",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Hammered brass gold-panning dish, railroad signal lanterns, and axle oil can"
+      },
+      {
+        "id": "water_ripple",
+        "class": "procedural",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "procedural://material-library",
+        "license": "Project CC0 / Procedural",
+        "aiAllowed": true,
+        "useFor": "Procedural water ripple normal (T_Ground_WaterRipple_N) for turquoise glacial creek currents & foam"
+      }
+    ],
+    "polyHavenInstalled": [
+      {
+        "key": "ph_fern_02",
+        "slug": "fern_02",
+        "title": "Fern 02",
+        "author": "Rob Tuytel, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/fern_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "emerald-riverside-ferns"
+        ],
+        "pbrMaterials": [
+          "LeafSet024",
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; keep rich damp emerald green along turquoise creek"
+      },
+      {
+        "key": "ph_shrub_02",
+        "slug": "shrub_02",
+        "title": "Shrub 02",
+        "author": "Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/shrub_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "emerald-creekbank-shrubs"
+        ],
+        "pbrMaterials": [
+          "LeafSet024",
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; vibrant emerald riverside shrub belt"
+      },
+      {
+        "key": "ph_moss_01",
+        "slug": "moss_01",
+        "title": "Moss 01",
+        "author": "Rob Tuytel",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/moss_01",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "emerald-riverside-ferns"
+        ],
+        "pbrMaterials": [
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; lush wet riverside moss pads"
+      },
+      {
+        "key": "ph_rock_moss_set_01",
+        "slug": "rock_moss_set_01",
+        "title": "Rock Moss Set 01",
+        "author": "Kless Gyzen",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/rock_moss_set_01",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "wet-glacial-river-boulders"
+        ],
+        "pbrMaterials": [
+          "Rock058",
+          "Rock059",
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; lower rock roughness to 0.24 for glacial stream splash zone"
+      },
+      {
+        "key": "ph_stone_fire_pit",
+        "slug": "stone_fire_pit",
+        "title": "Stone Fire Pit",
+        "author": "Sebastian Platen",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/stone_fire_pit",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "prospector-campfire-hearth"
+        ],
+        "pbrMaterials": [
+          "Rock058",
+          "Bark014"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; river-cobble Klondike camp fire ring"
+      },
+      {
+        "key": "ph_wooden_crate_02",
+        "slug": "wooden_crate_02",
+        "title": "Wooden Crate 02",
+        "author": "James Ray Cock, Jurita Burger",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/wooden_crate_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "dynamite-blasting-crate",
+          "klondike-ore-sacks-crates"
+        ],
+        "pbrMaterials": [
+          "Planks023A",
+          "Metal009"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; 1900 freight & blasting crates"
+      },
+      {
+        "key": "ph_pine_roots",
+        "slug": "pine_roots",
+        "title": "Pine Roots",
+        "author": "Rob Tuytel",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/pine_roots",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "exposed-creekbank-roots"
+        ],
+        "pbrMaterials": [
+          "Bark014",
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; water-undercut spruce roots"
+      },
+      {
+        "key": "ph_root_cluster_02",
+        "slug": "root_cluster_02",
+        "title": "Root Cluster 02",
+        "author": "Jenelle van Heerden",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/root_cluster_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "exposed-creekbank-roots"
+        ],
+        "pbrMaterials": [
+          "Bark014",
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; mossy bank root cluster"
+      },
+      {
+        "key": "ph_rock_face_02",
+        "slug": "rock_face_02",
+        "title": "Rock Face 02",
+        "author": "Dario Barresi, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/rock_face_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "south-glacial-shingle-skirt"
+        ],
+        "pbrMaterials": [
+          "Rock058",
+          "Gravel021",
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; wet south embankment <= 22 UU"
+      },
+      {
+        "key": "ph_dead_tree_trunk_02",
+        "slug": "dead_tree_trunk_02",
+        "title": "Dead Tree Trunk 02",
+        "author": "Jenelle van Heerden, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/dead_tree_trunk_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "riverbank-driftwood-log"
+        ],
+        "pbrMaterials": [
+          "Bark014",
+          "Bark013",
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; waterlogged mossy driftwood spruce"
+      },
+      {
+        "key": "ph_tree_stump_01",
+        "slug": "tree_stump_01",
+        "title": "Tree Stump 01",
+        "author": "Rob Tuytel",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/tree_stump_01",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "timber-saw-stump-camp"
+        ],
+        "pbrMaterials": [
+          "Bark014",
+          "Wood051"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; freshly cut tie-hewing stump"
+      },
+      {
+        "key": "ph_grass_medium_02",
+        "slug": "grass_medium_02",
+        "title": "Grass Medium 02",
+        "author": "Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/grass_medium_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "emerald-riverside-ferns"
+        ],
+        "pbrMaterials": [
+          "Grass005",
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; lush green riverside turf"
+      }
+    ],
+    "fabAiAllowedPacks": [
+      {
+        "key": "fab_water_materials",
+        "title": "Water Materials",
+        "author": "tharlevfx",
+        "sourceLibrary": "Fab Free (installed in Content/WaterMaterials)",
+        "listingUrl": "https://www.fab.com/listings/063155ea-d9d2-4f29-b09f-33270b0bc861",
+        "license": "CC-BY-4.0",
+        "attributionRequired": true,
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "glacial-creek-rapids-bed"
+        ],
+        "notes": "Reuse T_Ocean_Foam, T_Water_Normal & T_Water_Normal_Large tinted milky turquoise (#39A6BE) for fast glacial creek rapids"
+      },
+      {
+        "key": "fab_stylish_fire_vfx",
+        "title": "Stylish Fire VFX (Free asset)",
+        "author": "VfxSTOCK",
+        "sourceLibrary": "Fab Free (installed in Content/Stylish_Fire_VFX)",
+        "listingUrl": "https://www.fab.com/listings/01e8534c-5877-4ce2-8948-9a696100de11",
+        "license": "Fab Standard (Personal, AI-allowed)",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "prospector-campfire-hearth"
+        ],
+        "notes": "Warm amber flame & pale smoke for NW miner campfire"
+      },
+      {
+        "key": "fab_free_particles_softtofu",
+        "title": "Free Niagara Particles (CC BY 4.0)",
+        "author": "SoftTofuVFX",
+        "sourceLibrary": "Fab Free (installed in Content/FreeParticle_SoftTofu)",
+        "listingUrl": "https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c",
+        "license": "CC-BY-4.0",
+        "attributionRequired": true,
+        "aiAllowed": true,
+        "targetPropKeys": [],
+        "notes": "Source for glacial rapids spray/foam droplets, drifting camp smoke, and autumn west-bank leaves"
+      }
+    ]
+  },
+  "newExternalFreeModels": [
+    {
+      "key": "ph_fir_tree_01",
+      "slug": "fir_tree_01",
+      "title": "Fir Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/fir_tree_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "emerald-riverside-spruce"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Lush emerald-green Yukon spruce framing the glacial creek & 1900 railroad (decimate <= 60k)"
+    },
+    {
+      "key": "ph_pine_tree_01",
+      "slug": "pine_tree_01",
+      "title": "Pine Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pine_tree_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "emerald-riverside-spruce"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "knotted_pine_bark",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Tall green northern conifer along eastern railway corridor"
+    },
+    {
+      "key": "ph_fir_sapling_medium",
+      "slug": "fir_sapling_medium",
+      "title": "Fir Sapling Medium",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/fir_sapling_medium",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "boreal-spruce-saplings"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Mid-size green spruce sapling beside ballast"
+    },
+    {
+      "key": "ph_fir_sapling",
+      "slug": "fir_sapling",
+      "title": "Fir Sapling",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/fir_sapling",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "boreal-spruce-saplings"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Young bright-green riverside fir"
+    },
+    {
+      "key": "ph_pine_sapling_medium",
+      "slug": "pine_sapling_medium",
+      "title": "Pine Sapling Medium",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pine_sapling_medium",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "boreal-spruce-saplings"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Conifer transition along ballast toe"
+    },
+    {
+      "key": "ph_island_tree_01",
+      "slug": "island_tree_01",
+      "title": "Island Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/island_tree_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "west-autumn-aspen-contrast"
+      ],
+      "pbrMaterials": [
+        "Bark007",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Pale aspen bark Bark007 + fiery rust-orange foliage ONLY on West canyon slope"
+    },
+    {
+      "key": "ph_shrub_01",
+      "slug": "shrub_01",
+      "title": "Shrub 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "emerald-creekbank-shrubs"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "reworkNotes": "Lush green riverside alder/willow shrub"
+    },
+    {
+      "key": "ph_shrub_03",
+      "slug": "shrub_03",
+      "title": "Shrub 03",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_03",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "emerald-creekbank-shrubs"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "reworkNotes": "Dense emerald creek-bank thicket"
+    },
+    {
+      "key": "ph_shrub_04",
+      "slug": "shrub_04",
+      "title": "Shrub 04",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_04",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "emerald-creekbank-shrubs"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "reworkNotes": "Tall green embankment bush"
+    },
+    {
+      "key": "ph_mountainside",
+      "slug": "mountainside",
+      "title": "Mountainside",
+      "author": "Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/mountainside",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "west-granite-canyon-cliff"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock063",
+        "cliff_side"
+      ],
+      "reworkNotes": "Western slate-gray Yukon granite canyon cliff"
+    },
+    {
+      "key": "ph_namaqualand_cliff_01",
+      "slug": "namaqualand_cliff_01",
+      "title": "Namaqualand Cliff 01",
+      "author": "Jenelle van Heerden, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/namaqualand_cliff_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "west-granite-canyon-cliff"
+      ],
+      "pbrMaterials": [
+        "Rock063",
+        "cliff_side"
+      ],
+      "reworkNotes": "Fractured western canyon rock strata"
+    },
+    {
+      "key": "ph_namaqualand_boulders_01",
+      "slug": "namaqualand_boulders_01",
+      "title": "Namaqualand Boulders 01",
+      "author": "Greg Zaal, Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/namaqualand_boulders_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "west-granite-boulders-dry"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock063"
+      ],
+      "reworkNotes": "Dry western slope boulders"
+    },
+    {
+      "key": "ph_rock_moss_set_02",
+      "slug": "rock_moss_set_02",
+      "title": "Rock Moss Set 02",
+      "author": "Kless Gyzen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_moss_set_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "wet-glacial-river-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock059",
+        "Moss002"
+      ],
+      "reworkNotes": "Mossy river boulders along glacial creek"
+    },
+    {
+      "key": "ph_coast_rocks_01",
+      "slug": "coast_rocks_01",
+      "title": "Coast Rocks 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coast_rocks_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "glacial-creek-rapids-bed",
+        "wet-glacial-river-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Gravel021"
+      ],
+      "reworkNotes": "Water-worn glacial stream rapids rocks"
+    },
+    {
+      "key": "ph_coast_rocks_02",
+      "slug": "coast_rocks_02",
+      "title": "Coast Rocks 02",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coast_rocks_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "wet-glacial-river-boulders",
+        "creek-stepping-cobbles"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Gravel021"
+      ],
+      "reworkNotes": "Low wet stepping cobbles emerging from turquoise rapids"
+    },
+    {
+      "key": "ph_rock_face_01",
+      "slug": "rock_face_01",
+      "title": "Rock Face 01",
+      "author": "Dario Barresi",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_face_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "south-glacial-shingle-skirt"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Gravel021",
+        "Moss002"
+      ],
+      "reworkNotes": "South near-band embankment <= 22 UU"
+    },
+    {
+      "key": "ph_coastal_cliff_01",
+      "slug": "coastal_cliff_01",
+      "title": "Coastal Cliff 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coastal_cliff_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "south-glacial-shingle-skirt"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Gravel021"
+      ],
+      "reworkNotes": "Lower gorge drop into glacial mist"
+    },
+    {
+      "key": "ph_sand_rocks_small_01",
+      "slug": "sand_rocks_small_01",
+      "title": "Sand Rocks Small 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/sand_rocks_small_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "crushed-ballast-gravel-mound",
+        "creek-stepping-cobbles"
+      ],
+      "pbrMaterials": [
+        "Gravel043",
+        "Gravel041"
+      ],
+      "reworkNotes": "Fine crushed ballast stones & wet creek shingle"
+    },
+    {
+      "key": "ph_modular_wooden_pier",
+      "slug": "modular_wooden_pier",
+      "title": "Modular Wooden Pier",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_wooden_pier",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "timber-railway-trestle",
+        "creek-log-footbridge"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Bark014"
+      ],
+      "reworkNotes": "Heavy braced timber decking for railway trestle & creek footbridge"
+    },
+    {
+      "key": "ph_dead_tree_trunk",
+      "slug": "dead_tree_trunk",
+      "title": "Dead Tree Trunk",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/dead_tree_trunk",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "stacked-railway-sleepers"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "Planks040"
+      ],
+      "reworkNotes": "Cut spruce logs stacked on north creek shore"
+    },
+    {
+      "key": "ph_wooden_crate_01",
+      "slug": "wooden_crate_01",
+      "title": "Wooden Crate 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_crate_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "klondike-ore-sacks-crates"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "1900 freight shipping crate"
+    },
+    {
+      "key": "ph_compost_bags",
+      "slug": "compost_bags",
+      "title": "Compost Bags",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/compost_bags",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "klondike-ore-sacks-crates"
+      ],
+      "pbrMaterials": [
+        "Fabric030"
+      ],
+      "reworkNotes": "Burlap ore sample & provision sacks"
+    },
+    {
+      "key": "ph_cement_bag",
+      "slug": "cement_bag",
+      "title": "Cement Bag",
+      "author": "PierreB3D",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/cement_bag",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "klondike-ore-sacks-crates"
+      ],
+      "pbrMaterials": [
+        "Fabric030"
+      ],
+      "reworkNotes": "Heavy canvas ore bag"
+    },
+    {
+      "key": "ph_wooden_barrels_01",
+      "slug": "wooden_barrels_01",
+      "title": "Wooden Barrels 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_barrels_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "klondike-water-barrels"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Oak depot water barrel"
+    },
+    {
+      "key": "ph_wine_barrel_01",
+      "slug": "wine_barrel_01",
+      "title": "Wine Barrel 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wine_barrel_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "klondike-water-barrels"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Second railway water barrel"
+    },
+    {
+      "key": "ph_small_oil_can_01",
+      "slug": "small_oil_can_01",
+      "title": "Small Oil Can 01",
+      "author": "Raven van de Werken",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/small_oil_can_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "klondike-water-barrels"
+      ],
+      "pbrMaterials": [
+        "Metal048A"
+      ],
+      "reworkNotes": "Brass railway axle-oil can"
+    },
+    {
+      "key": "ph_brass_pan_01",
+      "slug": "brass_pan_01",
+      "title": "Brass Pan 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_pan_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "gold-rush-sluice-box",
+        "gold-panning-gear-bucket"
+      ],
+      "pbrMaterials": [
+        "Metal048A"
+      ],
+      "reworkNotes": "Hammered brass Klondike gold-panning dish!"
+    },
+    {
+      "key": "ph_wooden_bucket_01",
+      "slug": "wooden_bucket_01",
+      "title": "Wooden Bucket 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bucket_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "gold-panning-gear-bucket"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Iron-hooped oak gravel washing bucket"
+    },
+    {
+      "key": "ph_pot_enamel_01",
+      "slug": "pot_enamel_01",
+      "title": "Pot Enamel 01",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pot_enamel_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "gold-panning-gear-bucket"
+      ],
+      "pbrMaterials": [
+        "Metal038"
+      ],
+      "reworkNotes": "Enamel miner camp kettle"
+    },
+    {
+      "key": "ph_brass_pot_02",
+      "slug": "brass_pot_02",
+      "title": "Brass Pot 02",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_pot_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "prospector-campfire-hearth"
+      ],
+      "pbrMaterials": [
+        "Metal048A"
+      ],
+      "reworkNotes": "Camp kettle over miner cobble hearth"
+    },
+    {
+      "key": "ph_barrel_stove",
+      "slug": "barrel_stove",
+      "title": "Barrel Stove",
+      "author": "MP",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/barrel_stove",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "klondike-barrel-stove"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust009"
+      ],
+      "reworkNotes": "Klondike Yukon sheet-iron camp stove"
+    },
+    {
+      "key": "ph_picke_dirty_01",
+      "slug": "picke_dirty_01",
+      "title": "Picke Dirty 01",
+      "author": "Dennis Halbeck",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/picke_dirty_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "gold-mining-tools-set"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009",
+        "Rust009"
+      ],
+      "reworkNotes": "Authentic dirt-caked Klondike gold-mining pickaxe"
+    },
+    {
+      "key": "ph_rusted_spade_01",
+      "slug": "rusted_spade_01",
+      "title": "Rusted Spade 01",
+      "author": "Blemonade",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rusted_spade_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "gold-mining-tools-set"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009",
+        "Rust009"
+      ],
+      "reworkNotes": "Ore-shoveling rusted iron spade"
+    },
+    {
+      "key": "ph_sledgehammer_01",
+      "slug": "sledgehammer_01",
+      "title": "Sledgehammer 01",
+      "author": "Dylan Guzman",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/sledgehammer_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "gold-mining-tools-set"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Wood051"
+      ],
+      "reworkNotes": "Heavy iron rail-spike driving sledgehammer"
+    },
+    {
+      "key": "ph_crowbar_01",
+      "slug": "crowbar_01",
+      "title": "Crowbar 01",
+      "author": "Alexander Otterbeck",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/crowbar_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "gold-mining-tools-set"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Rust009"
+      ],
+      "reworkNotes": "Track-lining iron crowbar"
+    },
+    {
+      "key": "ph_wooden_axe_03",
+      "slug": "wooden_axe_03",
+      "title": "Wooden Axe 03",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_axe_03",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "timber-saw-stump-camp"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Tie-hewing camp axe"
+    },
+    {
+      "key": "ph_handsaw_wood",
+      "slug": "handsaw_wood",
+      "title": "Handsaw Wood",
+      "author": "Konrad Szałankiewicz",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/handsaw_wood",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "timber-saw-stump-camp"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Crosstie handsaw"
+    },
+    {
+      "key": "ph_lantern_01",
+      "slug": "Lantern_01",
+      "title": "Lantern 01",
+      "author": "Rajil Jose Macatangay",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/Lantern_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "railroad-kerosene-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal048A"
+      ],
+      "reworkNotes": "Secondary camp oil lantern"
+    },
+    {
+      "key": "ph_hand_truck",
+      "slug": "hand_truck",
+      "title": "Hand Truck",
+      "author": "Mutanzom3D",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/hand_truck",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "rail-freight-handtruck"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Planks023A"
+      ],
+      "reworkNotes": "1900 freight siding hand truck"
+    },
+    {
+      "key": "ph_treasure_chest",
+      "slug": "treasure_chest",
+      "title": "Treasure Chest",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/treasure_chest",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "rail-freight-handtruck"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal048A"
+      ],
+      "reworkNotes": "Gold-dust express strongbox"
+    },
+    {
+      "key": "inn_rail_track_10m",
+      "slug": "rail-track-section-10-m-60231487",
+      "title": "Rail track section, 10 m",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/rail-track-section-10-m-60231487",
+      "downloadUrl": "https://www.innerscene.com/api/library/rail-track-section-10-m-60231487/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "narrow-gauge-railroad-track"
+      ],
+      "pbrMaterials": [
+        "Metal012",
+        "Metal038",
+        "Planks023A",
+        "Gravel043"
+      ],
+      "reworkNotes": "Clean CC0 10m rail-and-sleeper track assembly; scale to 36-inch Klondike narrow gauge, re-texture rails with polished Metal012 crown & Rust009 web over crushed Gravel043 ballast!"
+    },
+    {
+      "key": "inn_railway_viaduct",
+      "slug": "railway-viaduct-1103bbaa",
+      "title": "Railway viaduct",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/railway-viaduct-1103bbaa",
+      "downloadUrl": "https://www.innerscene.com/api/library/railway-viaduct-1103bbaa/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "timber-railway-trestle"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Rock058",
+        "Metal038"
+      ],
+      "reworkNotes": "Bridge abutment structural base; re-skin with heavy creosote bridge timber Planks040"
+    },
+    {
+      "key": "inn_timber_sleeper_wall",
+      "slug": "timber-sleeper-retaining-wall-852bd9eb",
+      "title": "Timber sleeper retaining wall",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/timber-sleeper-retaining-wall-852bd9eb",
+      "downloadUrl": "https://www.innerscene.com/api/library/timber-sleeper-retaining-wall-852bd9eb/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "timber-railway-trestle",
+        "timber-sleeper-retaining-wall"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Planks040",
+        "Gravel043"
+      ],
+      "reworkNotes": "Authentic stacked railway-sleeper retaining wall bracing the diagonal gravel ballast embankment!"
+    },
+    {
+      "key": "inn_railroad_crossing",
+      "slug": "railroad-crossing-83b346c1",
+      "title": "Railroad crossing",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/railroad-crossing-83b346c1",
+      "downloadUrl": "https://www.innerscene.com/api/library/railroad-crossing-83b346c1/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "railroad-crossing-signal"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal038",
+        "rusty_painted_metal"
+      ],
+      "reworkNotes": "Clean CC0 timber railroad crossing & signage base"
+    },
+    {
+      "key": "inn_railway_flatcar",
+      "slug": "railway-flatcar-480a678c",
+      "title": "Railway flatcar",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/railway-flatcar-480a678c",
+      "downloadUrl": "https://www.innerscene.com/api/library/railway-flatcar-480a678c/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "timber-railway-flatcar"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal038",
+        "Rust009"
+      ],
+      "reworkNotes": "Clean CC0 railway flatcar; re-texture timber deck & load with cut spruce logs"
+    },
+    {
+      "key": "inn_water_tower",
+      "slug": "water-tower-f497060c",
+      "title": "Water tower",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/water-tower-f497060c",
+      "downloadUrl": "https://www.innerscene.com/api/library/water-tower-f497060c/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "frontier-railway-water-tower"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Wood051",
+        "Metal038",
+        "Rust009"
+      ],
+      "reworkNotes": "Clean CC0 railway steam-locomotive water tower; weather cedar staves & iron hoops"
+    },
+    {
+      "key": "inn_steel_warren_truss",
+      "slug": "footbridge-steel-warren-truss-9675cebf",
+      "title": "Footbridge steel Warren truss",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/footbridge-steel-warren-truss-9675cebf",
+      "downloadUrl": "https://www.innerscene.com/api/library/footbridge-steel-warren-truss-9675cebf/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "railway-steel-truss-span"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust009",
+        "Planks040"
+      ],
+      "reworkNotes": "Riveted steel Warren-truss bridge span continuing the SE narrow-gauge track off-tray"
+    },
+    {
+      "key": "inn_canvas_field_tent",
+      "slug": "canvas-field-tent-d91cd3aa",
+      "title": "Canvas field tent",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/canvas-field-tent-d91cd3aa",
+      "downloadUrl": "https://www.innerscene.com/api/library/canvas-field-tent-d91cd3aa/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "klondike-prospector-tent"
+      ],
+      "pbrMaterials": [
+        "Fabric061",
+        "rough_linen",
+        "Rope001"
+      ],
+      "reworkNotes": "CC0 1900 Klondike prospector canvas wall tent"
+    },
+    {
+      "key": "inn_brass_hurricane_lantern",
+      "slug": "brass-hurricane-lantern-c91f8ff4",
+      "title": "Brass hurricane lantern",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/brass-hurricane-lantern-c91f8ff4",
+      "downloadUrl": "https://www.innerscene.com/api/library/brass-hurricane-lantern-c91f8ff4/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "railroad-crossing-signal",
+        "railroad-kerosene-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal038"
+      ],
+      "reworkNotes": "Classic brass railroad/camp hurricane lantern"
+    },
+    {
+      "key": "inn_canyon_wall",
+      "slug": "canyon-wall-cf1dd925",
+      "title": "Canyon wall",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/canyon-wall-cf1dd925",
+      "downloadUrl": "https://www.innerscene.com/api/library/canyon-wall-cf1dd925/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "west-granite-canyon-cliff"
+      ],
+      "pbrMaterials": [
+        "Rock063",
+        "cliff_side"
+      ],
+      "reworkNotes": "Western granite gorge cliff formation"
+    },
+    {
+      "key": "sf_narrow_gauge_track",
+      "uid": "2f3b7696fe8241ea9556b2dd702e41a9",
+      "title": "Narrow Gauge Railway Track",
+      "author": "kylestrasbourg",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/2f3b7696fe8241ea9556b2dd702e41a9",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "train",
+        "rails",
+        "rail",
+        "railroad",
+        "track",
+        "railway",
+        "3d",
+        "blender"
+      ],
+      "format": "glTF (984 faces)",
+      "targetPropKeys": [
+        "narrow-gauge-railroad-track"
+      ],
+      "pbrMaterials": [
+        "Metal012",
+        "Planks023A",
+        "Gravel043"
+      ],
+      "reworkNotes": "Authentic Narrow Gauge Railway Track (984 faces) matching 1900 Yukon White Pass & Yukon Route gauge; pair with Innerscene CC0 10m track"
+    },
+    {
+      "key": "sf_handcar",
+      "uid": "dcff32f2c9e940079c49e89a59c469e7",
+      "title": "Handcar",
+      "author": "DmitryO",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/dcff32f2c9e940079c49e89a59c469e7",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "railroad",
+        "pushcar",
+        "handcar"
+      ],
+      "format": "glTF (739,070 faces)",
+      "targetPropKeys": [
+        "railroad-handcar"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal038",
+        "Rust009"
+      ],
+      "reworkNotes": "Detailed 1900 railroad pump handcar (decimate cleanly to <= 12k tris + bake 2K DX normal)"
+    },
+    {
+      "key": "sf_mine_cart_rusted",
+      "uid": "0b391322171c449fa0eb9092416fd2a6",
+      "title": "Mine cart Rusted",
+      "author": "Gustavo Simas",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/0b391322171c449fa0eb9092416fd2a6",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "mine",
+        "rust",
+        "cart",
+        "substanceminecart",
+        "substancepainter",
+        "substance",
+        "blender"
+      ],
+      "format": "glTF (7,462 faces)",
+      "targetPropKeys": [
+        "rusted-ore-minecart"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust009",
+        "Gravel043"
+      ],
+      "reworkNotes": "Game-ready rusted iron gold-ore minecart (7.4k faces); fill tub with crushed quartz gravel"
+    },
+    {
+      "key": "sf_railway_crossing_signal",
+      "uid": "c709604c9e06403895552a639039dbd6",
+      "title": "Railway Crossing Signal",
+      "author": "Daniel Yaroshenko",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/c709604c9e06403895552a639039dbd6",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "train",
+        "lights",
+        "rails",
+        "railroad",
+        "sign",
+        "gameasset",
+        "simple",
+        "crossing-signals"
+      ],
+      "format": "glTF (13,602 faces)",
+      "targetPropKeys": [
+        "railroad-crossing-signal"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal038",
+        "rusty_painted_metal"
+      ],
+      "reworkNotes": "Railroad crossing signal post (decimate 13.6k → <= 6k); swap modern lamps for brass kerosene switch lantern for 1900 accuracy"
+    },
+    {
+      "key": "sf_gunpowder_dynamite",
+      "uid": "c75d997dd6e94cb685067ff0a091a0a6",
+      "title": "Gunpowder Keg and Dynamite",
+      "author": "Miguel Adão",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/c75d997dd6e94cb685067ff0a091a0a6",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "barrel",
+        "oak",
+        "bomb",
+        "barrels",
+        "explosive",
+        "fbx",
+        "stock",
+        "metal"
+      ],
+      "format": "glTF (14,064 faces)",
+      "targetPropKeys": [
+        "dynamite-blasting-crate"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "rusty_painted_metal",
+        "Rope001"
+      ],
+      "reworkNotes": "Vintage gunpowder keg & dynamite sticks (decimate 14k → <= 4.5k) for railway blasting rock-cut"
+    },
+    {
+      "key": "sf_spruce",
+      "uid": "a50a5df3164246a5af97992cec33a143",
+      "title": "Spruce",
+      "author": "evolveduk",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/a50a5df3164246a5af97992cec33a143",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "tree",
+        "spruce",
+        "free",
+        "treeit"
+      ],
+      "format": "glTF (7,822 faces)",
+      "targetPropKeys": [
+        "emerald-riverside-spruce"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Crisp realistic emerald boreal spruce (7.8k faces)"
+    },
+    {
+      "key": "sf_coniferous_forest_pack",
+      "uid": "240ce9cf0ad3474f809a59f9446e63cd",
+      "title": "Coniferous Forest Assets Pack",
+      "author": "Dari",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/240ce9cf0ad3474f809a59f9446e63cd",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "tree",
+        "forest",
+        "assets",
+        "pine",
+        "dead",
+        "pack",
+        "boulder",
+        "trunk"
+      ],
+      "format": "glTF (58,390 faces)",
+      "targetPropKeys": [
+        "emerald-riverside-spruce"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Coniferous spruce/pine pack (58.4k faces across pack)"
+    },
+    {
+      "key": "sf_autumn_maple",
+      "uid": "fe8ce41c430140c1bf125ea830fe5907",
+      "title": "Autumn maple",
+      "author": "MasterOfTheMadWorld",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/fe8ce41c430140c1bf125ea830fe5907",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "tree",
+        "autumn",
+        "leaf-tree",
+        "environment",
+        "mapletree"
+      ],
+      "format": "glTF (120,648 faces)",
+      "targetPropKeys": [
+        "west-autumn-aspen-contrast"
+      ],
+      "pbrMaterials": [
+        "Bark007",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Fiery autumn deciduous tree (decimate 120k → <= 62k) strictly for West slope contrast"
+    },
+    {
+      "key": "sf_wood_bridge",
+      "uid": "d35c4486f7e141c4a222c9bae8775a66",
+      "title": "Wood Bridge wooden path",
+      "author": "Mehdi Shahsavan",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/d35c4486f7e141c4a222c9bae8775a66",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "wooden",
+        "path",
+        "wood",
+        "bridge"
+      ],
+      "format": "glTF (5,944 faces)",
+      "targetPropKeys": [
+        "creek-log-footbridge"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Bark014",
+        "Moss002"
+      ],
+      "reworkNotes": "Rustic timber creek footbridge (5.9k faces)"
+    },
+    {
+      "key": "sf_mossy_old_tree_log",
+      "uid": "c65a00ca4a174653beb4c59cb42b9143",
+      "title": "Mossy old tree log",
+      "author": "Julian Malik",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/c65a00ca4a174653beb4c59cb42b9143",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "tree",
+        "plant",
+        "forest",
+        "fallen",
+        "leaf",
+        "vegetation",
+        "trunk",
+        "old"
+      ],
+      "format": "glTF (20,390 faces)",
+      "targetPropKeys": [
+        "riverbank-driftwood-log"
+      ],
+      "pbrMaterials": [
+        "Bark013",
+        "Moss002"
+      ],
+      "reworkNotes": "Photogrammetry mossy creek driftwood log (decimate 20.4k → <= 4.5k)"
+    },
+    {
+      "key": "sf_log_pile",
+      "uid": "a5254e74947c4c4d97762b5d59e5548e",
+      "title": "Log Pile",
+      "author": "Jakub",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/a5254e74947c4c4d97762b5d59e5548e",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "trees",
+        "tree",
+        "wooden",
+        "forest",
+        "archviz",
+        "3d-scan",
+        "prop",
+        "medieval"
+      ],
+      "format": "glTF (809,071 faces)",
+      "targetPropKeys": [
+        "timber-railway-flatcar",
+        "stacked-railway-sleepers"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "Planks040"
+      ],
+      "reworkNotes": "Photogrammetry stacked spruce logs/ties (decimate to <= 4.5k)"
+    },
+    {
+      "key": "sf_kerosene_lantern",
+      "uid": "db09a6bddee14139a51f53da91951450",
+      "title": "Kerosene Lantern",
+      "author": "Siarožka",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/db09a6bddee14139a51f53da91951450",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "lamp",
+        "lantern",
+        "torch",
+        "pbr-game-ready",
+        "light"
+      ],
+      "format": "glTF (11,973 faces)",
+      "targetPropKeys": [
+        "railroad-kerosene-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal048A"
+      ],
+      "reworkNotes": "Game-ready PBR kerosene signal lantern (decimate 11.9k → <= 3.5k)"
+    },
+    {
+      "key": "sf_pickaxe",
+      "uid": "83e334fc83ed4bb19592154e60e529c5",
+      "title": "Pickaxe",
+      "author": "Multipainkiller Studio",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/83e334fc83ed4bb19592154e60e529c5",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "garden",
+        "tools",
+        "mid-poly",
+        "pickaxe",
+        "blender-3d",
+        "unrealengine4",
+        "pbr-game-ready",
+        "substancepainter"
+      ],
+      "format": "glTF (2,340 faces)",
+      "targetPropKeys": [
+        "gold-mining-tools-set"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Klondike mining pickaxe (2.3k faces)"
+    },
+    {
+      "key": "sf_old_shovel",
+      "uid": "50ec3232e4ee4100a5f1ccf4acc4018c",
+      "title": "Old Shovel",
+      "author": "Aki_Kato",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/50ec3232e4ee4100a5f1ccf4acc4018c",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "stuff",
+        "shovel",
+        "pbr"
+      ],
+      "format": "glTF (780 faces)",
+      "targetPropKeys": [
+        "gold-mining-tools-set"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Rust009"
+      ],
+      "reworkNotes": "Old mining ore shovel (780 faces)"
+    },
+    {
+      "key": "sf_tent",
+      "uid": "fa46028e8d3849399ba5271df07ed99c",
+      "title": "Tent",
+      "author": "Musaev H.N.",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/fa46028e8d3849399ba5271df07ed99c",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "forest",
+        "tent",
+        "exterior",
+        "travel",
+        "outdoor",
+        "nature",
+        "selfmade",
+        "survive"
+      ],
+      "format": "glTF (9,201 faces)",
+      "targetPropKeys": [
+        "klondike-prospector-tent"
+      ],
+      "pbrMaterials": [
+        "Fabric061",
+        "Rope001"
+      ],
+      "reworkNotes": "Secondary prospector camp tent (decimate 9.2k → <= 6.5k)"
+    },
+    {
+      "key": "sf_granite_brown_02",
+      "uid": "585b09b796e745be960f80fdb6bcd4a0",
+      "title": "Granite stone brown 02",
+      "author": "3dhdscan",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/585b09b796e745be960f80fdb6bcd4a0",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "object",
+        "assets",
+        "prop",
+        "ground",
+        "cz",
+        "vr",
+        "reference",
+        "props"
+      ],
+      "format": "glTF (34,188 faces)",
+      "targetPropKeys": [
+        "west-granite-boulders-dry"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock063"
+      ],
+      "reworkNotes": "Western granite boulder scan (decimate 34.2k → <= 4k)"
+    },
+    {
+      "key": "sf_granite_yellowish",
+      "uid": "519c813e95af46a59e010539cd02ac5f",
+      "title": "Granite rock yellowish brown",
+      "author": "3dhdscan",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/519c813e95af46a59e010539cd02ac5f",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "object",
+        "prop",
+        "reality",
+        "ground",
+        "cz",
+        "brown",
+        "vr",
+        "reference"
+      ],
+      "format": "glTF (30,006 faces)",
+      "targetPropKeys": [
+        "west-granite-boulders-dry"
+      ],
+      "pbrMaterials": [
+        "Rock063"
+      ],
+      "reworkNotes": "Warm-tinted granite boulder scan (decimate 30k → <= 4k)"
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "id": "Gravel043",
+      "title": "Crushed Fine Grey Railway Ballast Gravel 043",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Gravel043",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Raised crushed pale-gray granite railroad ballast bed along the NE->SE diagonal track"
+    },
+    {
+      "id": "Gravel041",
+      "title": "Smooth Glacial River Pebbles 041",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Gravel041",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Wet turquoise creek shingle bars and stepping cobbles"
+    },
+    {
+      "id": "Planks040",
+      "title": "Bolted Heavy Creosote Timber Planks 040",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Planks040",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Railway crossties, sleeper retaining wall, trestle beams, and sluice box"
+    },
+    {
+      "id": "Rock063",
+      "title": "Fractured Yukon Canyon Cliff Rock 063",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock063",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Western slate-gray granite cliff wall"
+    },
+    {
+      "id": "Rock059",
+      "title": "Mossy Wet Glacial Creek Rock 059",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock059",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Splash-zone river boulders along the turquoise creek"
+    },
+    {
+      "id": "Rock051",
+      "title": "Mountain Cliff Strata 051",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock051",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Steep canyon gorge walls"
+    },
+    {
+      "id": "Rock030",
+      "title": "Grey Granite Rock 030",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock030",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Crushed ballast pile and dry western rocks"
+    },
+    {
+      "id": "Bark007",
+      "title": "Pale Light Aspen Bark 007",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bark007",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Contrasting red-orange autumn aspens on the west slope"
+    },
+    {
+      "id": "Bark013",
+      "title": "Wet Mossy Driftwood Bark 013",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bark013",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Waterlogged spruce driftwood logs on creek sandbars"
+    },
+    {
+      "id": "Bark014",
+      "title": "Northern Spruce & Fir Bark 014",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bark014",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Emerald riverside spruces, felled crosstie logs, and camp firewood"
+    },
+    {
+      "id": "Rope001",
+      "title": "Braided Hemp Rope 001",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rope001",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Tent guy lines, footbridge lashings, and blasting fuse cord"
+    },
+    {
+      "id": "Rust009",
+      "title": "Aged Industrial Iron Rust 009",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rust009",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Rail webs, ore minecart, handcar, truss girders, and water-tower hoops"
+    },
+    {
+      "id": "cliff_side",
+      "title": "Cliff Side",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/cliff_side",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Rugged Yukon canyon gorge cliff rock"
+    },
+    {
+      "id": "knotted_pine_bark",
+      "title": "Knotted Pine Bark",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/knotted_pine_bark",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Textured boreal spruce and pine trunk bark"
+    },
+    {
+      "id": "rusty_painted_metal",
+      "title": "Rusty Painted Metal",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/rusty_painted_metal",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Peeling white/red railway crossing sign paint and dynamite crate stenciling"
+    },
+    {
+      "id": "rough_linen",
+      "title": "Rough Linen",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/rough_linen",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Heavy weathered canvas for 1900 Klondike prospector tent"
+    }
+  ],
+  "blenderProcedural": [
+    {
+      "key": "proc_glacial_creek_bed",
+      "targetPropKeys": [
+        "glacial-creek-rapids-bed"
+      ],
+      "materials": [
+        "Gravel021",
+        "Gravel041",
+        "water_ripple",
+        "Rock058"
+      ],
+      "trisMax": 6500,
+      "notes": "Carved rocky mountain creek bed on N & SE aprons with flow-UV translucent milky-turquoise glacial water ribbon (WaterMaterials + T_Ground_WaterRipple_N, whitewater foam masks around boulders)"
+    },
+    {
+      "key": "proc_klondike_sluice_box",
+      "targetPropKeys": [
+        "gold-rush-sluice-box"
+      ],
+      "materials": [
+        "Planks023A",
+        "Planks040",
+        "Metal009",
+        "Metal048A",
+        "Gravel021"
+      ],
+      "trisMax": 4200,
+      "notes": "Inclined wooden Klondike gold-washing sluice trough with 12 iron riffle slats, hopper box, and crossed wooden support stakes resting in the creek shallows"
+    },
+    {
+      "key": "proc_ballast_gravel_mound",
+      "targetPropKeys": [
+        "crushed-ballast-gravel-mound"
+      ],
+      "materials": [
+        "Gravel043",
+        "Rock030"
+      ],
+      "trisMax": 2200,
+      "notes": "Low trapezoidal crushed gray granite railway ballast mound & shoulder transition (height <= 16 UU)"
+    },
+    {
+      "key": "proc_railway_milepost_1900",
+      "targetPropKeys": [
+        "yukon-1900-milepost-sign"
+      ],
+      "materials": [
+        "Planks023A",
+        "Wood051",
+        "Gravel043"
+      ],
+      "trisMax": 1800,
+      "notes": "Whitewashed chamfered timber 1900 White Pass & Yukon narrow-gauge milepost ('YUKON 1900 — MILE 14')"
+    }
+  ],
+  "customTripoShortlist": [],
+  "propAcquisitionMap": {
+    "narrow-gauge-railroad-track": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "inn_rail_track_10m",
+        "sf_narrow_gauge_track"
+      ],
+      "materialIds": [
+        "Metal012",
+        "Metal038",
+        "Rust009",
+        "Planks023A",
+        "Gravel043"
+      ]
+    },
+    "glacial-creek-rapids-bed": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_glacial_creek_bed",
+        "fab_water_materials",
+        "ph_coast_rocks_01"
+      ],
+      "materialIds": [
+        "Gravel021",
+        "Gravel041",
+        "water_ripple",
+        "Rock058"
+      ]
+    },
+    "timber-railway-trestle": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "inn_railway_viaduct",
+        "ph_modular_wooden_pier",
+        "inn_timber_sleeper_wall"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Planks040",
+        "Bark014",
+        "Metal038",
+        "Rock058"
+      ]
+    },
+    "timber-sleeper-retaining-wall": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "inn_timber_sleeper_wall"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Planks040",
+        "Gravel043",
+        "Metal038"
+      ]
+    },
+    "railroad-handcar": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf_handcar"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Metal038",
+        "Metal009",
+        "Rust009"
+      ]
+    },
+    "railroad-crossing-signal": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "inn_railroad_crossing",
+        "sf_railway_crossing_signal",
+        "inn_brass_hurricane_lantern"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Metal038",
+        "rusty_painted_metal",
+        "Metal048A"
+      ]
+    },
+    "emerald-riverside-spruce": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_fir_tree_01",
+        "ph_pine_tree_01",
+        "sf_spruce",
+        "sf_coniferous_forest_pack"
+      ],
+      "materialIds": [
+        "Bark014",
+        "knotted_pine_bark",
+        "LeafSet024"
+      ]
+    },
+    "west-autumn-aspen-contrast": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf_autumn_maple",
+        "ph_island_tree_01"
+      ],
+      "materialIds": [
+        "Bark007",
+        "LeafSet024"
+      ]
+    },
+    "west-granite-canyon-cliff": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_mountainside",
+        "ph_namaqualand_cliff_01",
+        "inn_canyon_wall"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Rock063",
+        "Rock051",
+        "cliff_side"
+      ]
+    },
+    "emerald-creekbank-shrubs": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_shrub_02",
+        "ph_shrub_01",
+        "ph_shrub_03",
+        "ph_shrub_04"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ]
+    },
+    "south-glacial-shingle-skirt": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_rock_face_01",
+        "ph_rock_face_02",
+        "ph_coastal_cliff_01",
+        "ph_coast_rocks_01"
+      ],
+      "materialIds": [
+        "Gravel021",
+        "Rock058",
+        "Rock063",
+        "Moss002"
+      ]
+    },
+    "rusted-ore-minecart": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf_mine_cart_rusted"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Rust009",
+        "Gravel043"
+      ]
+    },
+    "timber-railway-flatcar": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "inn_railway_flatcar",
+        "sf_log_pile"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Metal038",
+        "Bark014",
+        "Rust009"
+      ]
+    },
+    "frontier-railway-water-tower": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "inn_water_tower"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Metal038",
+        "Rust009"
+      ]
+    },
+    "gold-rush-sluice-box": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_klondike_sluice_box",
+        "ph_brass_pan_01"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Planks040",
+        "Metal009",
+        "Metal048A",
+        "Gravel021"
+      ]
+    },
+    "wet-glacial-river-boulders": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_rock_moss_set_01",
+        "ph_rock_moss_set_02",
+        "ph_coast_rocks_01",
+        "ph_coast_rocks_02"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Rock059",
+        "Gravel021",
+        "Moss002"
+      ]
+    },
+    "dynamite-blasting-crate": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf_gunpowder_dynamite",
+        "ph_wooden_crate_02"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "rusty_painted_metal",
+        "Metal009",
+        "Rope001"
+      ]
+    },
+    "stacked-railway-sleepers": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf_log_pile",
+        "ph_dead_tree_trunk"
+      ],
+      "materialIds": [
+        "Planks040",
+        "Bark014",
+        "Wood051"
+      ]
+    },
+    "klondike-prospector-tent": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "inn_canvas_field_tent",
+        "sf_tent"
+      ],
+      "materialIds": [
+        "Fabric061",
+        "rough_linen",
+        "Bark014",
+        "Rope001"
+      ]
+    },
+    "railroad-kerosene-lantern": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf_kerosene_lantern",
+        "inn_brass_hurricane_lantern",
+        "ph_lantern_01"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Metal038",
+        "Wood051"
+      ]
+    },
+    "gold-mining-tools-set": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_picke_dirty_01",
+        "ph_rusted_spade_01",
+        "ph_sledgehammer_01",
+        "ph_crowbar_01",
+        "sf_pickaxe",
+        "sf_old_shovel"
+      ],
+      "materialIds": [
+        "Metal009",
+        "Wood051",
+        "Rust009"
+      ]
+    },
+    "creek-log-footbridge": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf_wood_bridge",
+        "ph_modular_wooden_pier"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Bark014",
+        "Rope001",
+        "Moss002"
+      ]
+    },
+    "emerald-riverside-ferns": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_fern_02",
+        "ph_moss_01",
+        "ph_grass_medium_02"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Moss002",
+        "Grass005"
+      ]
+    },
+    "riverbank-driftwood-log": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "sf_mossy_old_tree_log",
+        "ph_dead_tree_trunk_02"
+      ],
+      "materialIds": [
+        "Bark014",
+        "Bark013",
+        "Moss002"
+      ]
+    },
+    "crushed-ballast-gravel-mound": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_ballast_gravel_mound",
+        "ph_sand_rocks_small_01"
+      ],
+      "materialIds": [
+        "Gravel043",
+        "Rock030"
+      ]
+    },
+    "boreal-spruce-saplings": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_fir_sapling_medium",
+        "ph_fir_sapling",
+        "ph_pine_sapling_medium"
+      ],
+      "materialIds": [
+        "Bark014",
+        "LeafSet024"
+      ]
+    },
+    "klondike-barrel-stove": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_barrel_stove"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Rust009"
+      ]
+    },
+    "gold-panning-gear-bucket": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_brass_pan_01",
+        "ph_wooden_bucket_01",
+        "ph_pot_enamel_01"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Planks023A",
+        "Metal009"
+      ]
+    },
+    "klondike-ore-sacks-crates": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_wooden_crate_02",
+        "ph_wooden_crate_01",
+        "ph_compost_bags",
+        "ph_cement_bag"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Fabric030",
+        "Metal009"
+      ]
+    },
+    "klondike-water-barrels": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_wooden_barrels_01",
+        "ph_wine_barrel_01",
+        "ph_small_oil_can_01"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Metal048A"
+      ]
+    },
+    "prospector-campfire-hearth": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_stone_fire_pit",
+        "ph_brass_pot_02",
+        "fab_stylish_fire_vfx"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Bark014",
+        "Metal048A"
+      ]
+    },
+    "railway-steel-truss-span": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "inn_steel_warren_truss"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Rust009",
+        "Planks040"
+      ]
+    },
+    "rail-freight-handtruck": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_hand_truck",
+        "ph_treasure_chest"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Planks023A",
+        "Metal048A"
+      ]
+    },
+    "west-granite-boulders-dry": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_namaqualand_boulders_01",
+        "sf_granite_brown_02",
+        "sf_granite_yellowish"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Rock063",
+        "Rock030"
+      ]
+    },
+    "creek-stepping-cobbles": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_coast_rocks_02",
+        "ph_sand_rocks_small_01"
+      ],
+      "materialIds": [
+        "Gravel021",
+        "Gravel041",
+        "Rock058"
+      ]
+    },
+    "timber-saw-stump-camp": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_tree_stump_01",
+        "ph_wooden_axe_03",
+        "ph_handsaw_wood"
+      ],
+      "materialIds": [
+        "Bark014",
+        "Wood051",
+        "Metal009"
+      ]
+    },
+    "exposed-creekbank-roots": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_pine_roots",
+        "ph_root_cluster_02"
+      ],
+      "materialIds": [
+        "Bark014",
+        "Moss002",
+        "Gravel021"
+      ]
+    },
+    "yukon-1900-milepost-sign": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_railway_milepost_1900"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Gravel043"
+      ]
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "naglfar",
+  "boardName": "Naglfar",
+  "boardNameRu": "Нагльфар",
+  "set": "The Witcher - Realms Fall",
+  "scrapedId": 25,
+  "deTopology": {
+    "field": "Naglfar",
+    "cells": 28,
+    "zones": 7,
+    "verticalDeckConnections": 4,
+    "starts": 4
+  },
+  "heroes": [
+    "Eredin",
+    "Philippa",
+    "Yennefer & Triss"
+  ],
+  "whyChosenRu": "Флагманская арена набора The Witcher: Realms Fall (Эредин, Филиппа, Йеннифэр и Трисс). 28 клеток, 7 зон и уникальная для всей серии двухуровневая планировка-разрез призрачного корабля Дикой Охоты: верхняя обледеневшая палуба с дрейфующими льдинами (сверху) и тёплый освещённый фонарями нижний трюм (снизу), соединённые 4 цветовыми переходами, которые по официальным правилам считаются смежными для всех целей.",
+  "moodRu": "Фотореалистичная потёртая тёмнофэнтезийная PBR-диорама спектрального драккара-корабля Дикой Охоты «Нагльфар», рассекающего ледяной северный шторм среди треснувших арктических льдин и торосов. Сморщенные смоляные борта с шипастыми костяными ребрами фальшборта и резной драконьей носовой фигурой, три обледеневшие мачты с рваными графитовыми парусами и заснеженным такелажем, ледяные сталактиты, вмёрзшая шлюпка у носа и павшие воины на верхней палубе — в драматическом цветовом контрасте с тёплыми масляными фонарями, бочками, ящиками и тёмными переборками нижнего грузового трюма и холодным ледяно-голубым сиянием магии Дикой Охоты.",
+  "paletteHex": [
+    "#07111c",
+    "#182d42",
+    "#9cd0f0",
+    "#93b0a9",
+    "#7073ae",
+    "#e1faff",
+    "#dbb58e",
+    "#dbabab",
+    "#9f714e",
+    "#5cc4ff",
+    "#ffa044"
+  ],
+  "lightingRu": "Арктический ледяной шторм с двойной температурной драматургией верх/низ (EV100 = 2.05, DX12/SM6 + Lumen): холодный штормовой лунный ключ 3.4 lux [-55,30,0] ([0.54, 0.72, 1.0]) + холодный небесный купол 2.8 + сдержанный широкий arctic-storm-pool (215 cd) над доской для защиты белых льдин (white L*=96.7) от пересвета D3. Принцип локального практического света Мармореали: ровно 5 безтеневых наружных практических источников (итого 6/6 бюджета) — 2 ледяно-голубых очага Дикой Охоты (СЗ кормовой фонарь #5CC4FF 64 cd и СВ носовой портал-жаровня #48AEFF 72 cd), холодный ледниковый контрсвет на Севере (#86C8FF 52 cd) и 2 тёплых янтарных фонаря нижнего трюма (#FFA044/#FF9838, 68/64 cd, строго за границей поля |X|>535) на ЮЗ и ЮВ. HeroLight (Ch1, litPedestal=false): ключ 6.0 lux #EEF4FF + ледяной рим 3.1 lux #78BEFF. mapGrade (nightEV=-0.36, maskSaturation=1.44, liftSaturation=1.26) спасает критические пары yellow↔pink (20.58 → ≥25.4) и blue↔white (22.46 → ≥26.8), удерживая D3 ≤ 0.5%.",
+  "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18, как Marmoreal ENV-U16 и Soho Review-28: 8K зарегистрированная плита + AnimMask RGBA + 38 внешних 3D-пропсов с планом отката в lit3d при T5 > 6 px). Север (-Y, 202.33 UU): стена арктического ледника и торосов, возвышающиеся обледеневшие мачты Нагльфара с рваными парусами, вантами и знаменем Дикой Охоты; Восток (+X, 310.33 UU): резная костяно-драконья носовая фигура и бушприт, вмёрзшая деревянная шлюпка на треснувших льдинах, массивный якорь и ледяно-голубой навигационный портал; Запад (-X, 310.33 UU): высокий костяной фальшборт кормы, штурвал, готический кормовой фонарь, переборки трюма и трап; Юг (+Y, 112.33 UU, строго ≤ 25 UU): тёмная ледяная вода северного моря с плоскими дрейфующими льдинами (≤ 14 UU), обломками борта, низким бортом пришвартованной ЮВ-шлюпки (≤ 22 UU), цепями и мокрыми базальтовыми рифами — нулевое перекрытие клеток нижнего трюма.",
+  "scopeNoteRu": "Производственный чертёж, аудит локации/освещения/VFX/SFX и каталог проверенных бесплатных 3D-ассетов (audit.md + props.json + sourcing.json). Топология, S08ArtBoardProfiles.json и EnvLayouts в этом проходе не редактируются; статус-файл status.json не создаётся до старта производства ассетов.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/kfknNF0EGiY-YgcM-klKR.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "topologyStatus": {
+    "compiledTopologyExists": false,
+    "graphJsonExists": false,
+    "ueProfileExists": false,
+    "expectedFixturePath": "backend/prisma/fixtures/boards/naglfar.topology.json",
+    "expectedGraphPath": "docs/art-pipeline/map-kits/naglfar/naglfar.graph.json",
+    "expectedUeProfileId": "naglfar-authored",
+    "deckConnectionsMechanicNoteRu": "Уникальная механика Нагльфара (официальные правила Unmatched: The Witcher — Realms Fall): поле разделено горизонтальным разрезом на верхнюю палубу (+ 2 льдины у носа) и нижний трюм, связанные 4 цветовыми символами переходов — пурпурная звезда ✦ (кормовой пролом), зелёная спираль 🌀 (трап мидель-палубы), бирюзовый крест ✕ (люк левого борта) и оранжевая вспышка ✴ (носовой люк правого борта). КРИТИЧЕСКОЕ ОТЛИЧИЕ ОТ ТАЙНЫХ ПРОХОДОВ COBBLE & FOG: на Нагльфаре клетки, соединённые одинаковым цветным символом, СЧИТАЮТСЯ СМЕЖНЫМИ ДЛЯ ВСЕХ ЦЕЛЕЙ (перемещение, ближние атаки, эффекты карт, расчёт расстояния). В unmatched.board-topology/1 это полноценные двунаправленные рёбра смежности с дополнительным метаполем deckConnectorColor для визуальной подсветки пути при наведении; на 4K-плите символы обязаны сохранять контраст ΔL* ≥ 32 и читаемую чёрно-белую окантовку."
+  },
+  "lightingSpec": {
+    "profileIdDraft": "naglfar-frost-storm",
+    "exposureEv100": 2.05,
+    "directional": {
+      "rotation": [-55, 30, 0],
+      "intensityLux": 3.4,
+      "colorLinear": [0.54, 0.72, 1.0],
+      "csmDistanceUU": 3600
+    },
+    "sky": {
+      "intensity": 2.8,
+      "colorLinear": [0.50, 0.68, 0.98]
+    },
+    "pointLightCount": 6,
+    "pointLightBudgetMax": 6,
+    "heroLight": {
+      "keyLux": 6.0,
+      "keyColorSrgb": "#EEF4FF",
+      "rimLux": 3.1,
+      "rimColorSrgb": "#78BEFF",
+      "litPedestal": false
+    },
+    "mapGrade": {
+      "nightEV": -0.36,
+      "nightSaturation": 0.84,
+      "lift": 1.36,
+      "nightTintLinear": [0.95, 0.99, 1.06],
+      "maskSaturation": 1.44,
+      "liftSaturation": 1.26,
+      "maskInverseTintLinear": [0.97, 1.0, 1.04]
+    },
+    "fog": {
+      "colorLinear": [0.09, 0.17, 0.28],
+      "density": 0.30,
+      "heightFalloff": 0.24,
+      "heightZ": -280,
+      "startDistanceUU": 2750,
+      "endDistanceUU": 5900,
+      "maxOpacity": 0.90
+    }
+  },
+  "vfxMotionSpec": {
+    "backdropDefault": "paste",
+    "fallbackMode": "lit3d",
+    "animMaskChannels": {
+      "R": "Dual-temperature flicker: spectral frost-blue stern/portal pulse (0.85-1.7 Hz) on upper margins + warm amber lower-hold oil lantern flicker (1.5-2.1 Hz) on SW/SE margins",
+      "G": "Tattered storm-sail billowing, shroud ratline vibration & Wild Hunt banner gale flutter (ampPx 0.40 @ 0.36 Hz)",
+      "B": "Freezing arctic sea-swell ripples & frost-breach vapour drifting across outer sea ice and dark water skirt (opacity 0.28, #12283E)",
+      "A": "Outer Niagara particle spawn zones (driving blizzard snow, icy arcane motes near prow, warm lantern chimney haze)"
+    },
+    "niagaraEmitters": [
+      "NS_Env_NaglfarBlizzard (CPU wind-driven horizontal arctic snow & spindrift across dark N/W/E outer margins, <=46 particles)",
+      "NS_Env_NaglfarFrostMotes (CPU glacial cyan-blue spectral frost motes curling off the bow portal & bone prow, <=28 particles)",
+      "NS_Env_NaglfarSpectralFlame (tinted cold-blue Stylish_Fire_VFX core on stern lantern & deck brazier, built-in lights OFF)",
+      "NS_Env_NaglfarSeaSpray (subtle dark-ocean spray & cold hull-breach fog wisps over South water & East ice floes, Z < -10 UU)"
+    ],
+    "actorSways": [
+      "tattered-frozen-sail (WPO wind billow via MPC_EnvScene @ 0.42 Hz)",
+      "tattered-wild-hunt-banner (WPO gale flutter @ 0.55 Hz)",
+      "gothic-stern-ship-lantern (pendulum gale swing 2.1 deg @ 0.48 Hz)",
+      "hold-bulkhead-oil-lantern (gentle ship-roll sway 1.1 deg @ 0.31 Hz)",
+      "rope-rigging-ladder (micro-shiver in northern gale, frozen in -Bench & reducedMotion)"
+    ]
+  },
+  "ambienceSfxSpec": {
+    "bus": "Ambience (60% default, -4 dB combat, -10 dB pause, muted in -Bench & reducedMotion)",
+    "stereoBed": "90 s seamless loop (-38 LUFS): freezing northern sea gale whistling through taut ship rigging + dark glacial swells lapping against wooden warship hull & crunching sea-ice floes",
+    "pointOneShotsMax3": [
+      "Heavy tarred warship timber hull creak & straining mast groan (pan -0.45 / +0.35, every 18-42 s, -30 LUFS)",
+      "Shifting sea-ice floe grind & brittle frost crack off eastern bow (pan +0.62, every 26-58 s, -31 LUFS)",
+      "Hollow distant Wild Hunt horn resonance carried by arctic wind or tattered sail snap (pan -0.55 / +0.50, every 75-150 s, -32 LUFS)"
+    ],
+    "musicCompatibility": "Tonic A minor/Locrian Nordic dark-fantasy bowed tagelharpa, brass drones & choir compatibility; high-pass ship hull groans above 90 Hz so low brass/war drums stay clean, tame 3-5 kHz wind shriek, and avoid sharp cracking impacts that could read as melee hits or freezes."
+  }
+}

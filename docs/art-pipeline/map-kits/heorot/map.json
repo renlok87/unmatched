@@ -8,25 +8,31 @@
   "deTopology": {
     "field": "Heorot",
     "cells": 30,
-    "edges": 51
+    "edges": 51,
+    "zones": 7,
+    "doorTokens": 3,
+    "hallEntrances": 4
   },
   "heroes": [
     "Beowulf",
     "Little Red"
   ],
-  "whyChosenRu": "Beowulf уже в игре, Little Red — волна C ростера. Есть в топологии DE (30 клеток, 51 ребро). Карта противостояния, где один герой уже готов.",
-  "moodRu": "Медовый зал короля Хротгара: резные столбы, длинные столы и скамьи, очаг и вертел, трон; снаружи заснеженный берег, лёд, причал с драккаром и горящие жаровни.",
+  "whyChosenRu": "Beowulf уже в игре, Little Red — волна C ростера. Есть в топологии DE (30 клеток, 51 ребро, 7 зон, уникальная механика 3 закрывающихся дверей зала). В репозитории пока нет скомпилированного графа/топологии и профиля UE5 — зафиксировано в audit.md (§1, §8).",
+  "moodRu": "Фотореалистичная потёртая PBR-диорама тёмных веков Скандинавии (уровень детализации Marmoreal): медовый зал короля Хротгара Хеорот в разрезе на заснеженном скалистом берегу ледяного фьорда в полярную ночь. Копчёные дубовые балки и резные драконьи причелины (Урнес/Осеберг), окованные красно-охристые двери с механикой открывания/закрывания, центральный каменный очаг с вертелом и тёплое янтарно-золотое свечение сквозь пороги; снаружи — тёмный влажный базальт западных утёсов, полупрозрачные бирюзовые торосы и дрейфующие льдины, просмолённый причал с носом драккара и 5 пылающих кованых жаровен, заснеженные северные ели и трофейная лапа Гренделя.",
   "paletteHex": [
+    "#0e2534",
     "#1f3a4a",
-    "#e0a33a",
-    "#c4562d",
-    "#8a5a2b",
+    "#6b92c9",
+    "#2ea3c4",
     "#d9e6ee",
-    "#4a6b7a"
+    "#3b281b",
+    "#8c3123",
+    "#e89b3c",
+    "#ff8c32"
   ],
-  "lightingRu": "Золотой огонь очага и жаровен внутри и на причале, синяя снежная ночь снаружи.",
-  "backdropRu": "Нарисованный задник: фьорд, лёд, снежные ели; 3D — огонь очага, жаровни, знамёна, вода у причала.",
-  "scopeNoteRu": "Подготовка ассетов: доска в игру не включается, дефолты игры и раскладки EnvLayouts не меняются (AGENTS.md «Board scenes and heroes»).",
+  "lightingRu": "Полярная ночь (EV100=2.05, DX12/SM6 + Lumen): холодный арктический лунный ключ 3.4 lux [-55,30,0] (#8AB2FA) + купол неба 2.8 + широкий холодный arctic-moon-pool (245 cd) над полем; 5 локальных безтеневых источников строго снаружи рамки (итого 6/6 лимита) — тёплое свечение портала зала (#FF9238) и 3 мерцающие жаровни/кострища восточного причала (#FF8C32/#FF9A42, 1.37–2.41 Hz) против ледяного синего акцента на западных торосах (#7EB6F0). HeroLight (Ch1, litPedestal=false): тёпло-нейтральный ключ 6.0 lux #FFF0E0 + ледяной рим 3.0 lux #A6CEFF. mapGrade защищает ΔE76 ≥ 23.2 между тёплой триадой Yellow/Orange/Red и клиппинг Light-Grey.",
+  "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18, как Marmoreal ENV-U16 и Soho Review-28: 8K/4K зарегистрированная плита + AnimMask RGBA + ~40–48 внешних 3D-пропсов с откатом в lit3d при T5 > 6 px). Север (-Y): монументальный гонтовый фронтон Хеорота с драконьим коньком, черепом оленя, лапой Гренделя, резным порталом и дымом из конька; Восток (+X): просмолённый деревянный причал на сваях, нос драккара Осеберг, жаровни и бочки; Запад (-X): тёмные базальтовые утёсы, сухостойная сосна, рунный камень, ледяные торосы и дрейфующие льдины; Юг (+Y, строго ≤ 25 UU): низкий базальтовый обрыв со снежными карнизами (спад до −260 UU в сине-сланцевый туман фьорда).",
+  "scopeNoteRu": "Подготовка ассетов и производственного чертежа (audit.md + sourcing.json + props.json): доска в игру пока не включается, дефолты игры, S08ArtBoardProfiles.json и EnvLayouts не меняются (AGENTS.md «Board scenes and heroes»).",
   "concepts": [
     {
       "kind": "base",
@@ -48,5 +54,112 @@
     }
   ],
   "propsFile": "props.json",
-  "statusFile": "status.json"
+  "statusFile": "status.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "topologyStatus": {
+    "compiledTopologyExists": false,
+    "graphJsonExists": false,
+    "ueProfileExists": false,
+    "expectedFixturePath": "backend/prisma/fixtures/boards/heorot.topology.json",
+    "expectedGraphPath": "docs/art-pipeline/map-kits/heorot/heorot.graph.json",
+    "expectedUeProfileId": "heorot-authored",
+    "doorsMechanicNoteRu": "Уникальная механика Хеорота (правила Little Red Riding Hood vs. Beowulf): 4 входа в медовый зал, 3 токена дверей (на старте партии все двери ОТКРЫТЫ — 3 токена лежат рядом с полем, startClosed: 0). Закрытие при маневре — 0 движения, открытие — 1 движение; закрытая дверь разрывает связи между клетками и блокирует движение, смежность, атаки и линию видимости (LoS). Требует поддержки реберных дверей в FS08BoardModel / topology schema и 3D-токенов SM_Env_HeorotHallDoor_Token с шарниром у косяка (клиренс ≥ 4 px до кругов клеток)."
+  },
+  "lightingSpec": {
+    "profileIdDraft": "heorot-night",
+    "exposureEv100": 2.05,
+    "directional": {
+      "rotation": [
+        -55,
+        30,
+        0
+      ],
+      "intensityLux": 3.4,
+      "colorLinear": [
+        0.54,
+        0.7,
+        0.98
+      ],
+      "csmDistanceUU": 3600
+    },
+    "sky": {
+      "intensity": 2.8,
+      "colorLinear": [
+        0.52,
+        0.68,
+        1.0
+      ]
+    },
+    "pointLightCount": 6,
+    "pointLightBudgetMax": 6,
+    "heroLight": {
+      "keyLux": 6.0,
+      "keyColorSrgb": "#FFF0E0",
+      "rimLux": 3.0,
+      "rimColorSrgb": "#A6CEFF",
+      "litPedestal": false
+    },
+    "mapGrade": {
+      "nightEV": -0.28,
+      "nightSaturation": 0.8,
+      "lift": 1.48,
+      "nightTintLinear": [
+        0.95,
+        1.0,
+        1.07
+      ],
+      "maskSaturation": 1.32,
+      "liftSaturation": 1.22,
+      "maskInverseTintLinear": [
+        1.03,
+        0.99,
+        0.93
+      ]
+    },
+    "fog": {
+      "colorLinear": [
+        0.14,
+        0.23,
+        0.4
+      ],
+      "density": 0.28,
+      "heightFalloff": 0.22,
+      "heightZ": -340,
+      "startDistanceUU": 2880,
+      "endDistanceUU": 6200,
+      "maxOpacity": 0.85
+    }
+  },
+  "vfxMotionSpec": {
+    "backdropDefault": "paste",
+    "fallbackMode": "lit3d",
+    "animMaskChannels": {
+      "R": "Synced brazier/portal/hearth-louvre flicker (amp 0.16-0.38)",
+      "G": "Nordic pine & snow-bough wind sway (ampPx 0.35 @ 0.22 Hz)",
+      "B": "Arctic fjord freezing mist drift along S cliff & W shore (opacity 0.24, #1E324C)",
+      "A": "Outer Niagara spawn mask (snow flurries, embers, chimney woodsmoke)"
+    },
+    "niagaraEmitters": [
+      "NS_Env_HeorotSnow (CPU angled snow flurries over dark W/N/E margins, <=45 particles)",
+      "NS_Env_HeorotEmbers (CPU hearth/brazier sparks over NE/E/SE pyres, <=30 particles)",
+      "NS_Env_HeorotChimneySmoke (soft pale-slate woodsmoke from north gable smoke-louvre, never red)",
+      "NS_Env_HeorotFire_Layered (Stylish_Fire_VFX core+tongues on 3-5 outer braziers, built-in lights OFF)"
+    ],
+    "actorSways": [
+      "longship-prow (subtle ice-water roll 1.1 deg @ 0.26 Hz)",
+      "drift-ice-floe (slow vertical bob / 1.4 deg @ 0.22 Hz)",
+      "dane-banner (WPO cloth flutter via MPC_EnvScene)"
+    ]
+  },
+  "ambienceSfxSpec": {
+    "bus": "Ambience (60% default, -4 dB combat, -10 dB pause, muted in -Bench & reducedMotion)",
+    "stereoBed": "60-120 s seamless loop (-38 LUFS): howling arctic fjord wind around timber eaves + deep muffled hearth fire roar + distant icy lap against pilings",
+    "pointOneShotsMax3": [
+      "Hearth & brazier pine-log crackle/pop (pan +0.35 / 0.0, every 18-45 s, -30 LUFS)",
+      "Fjord sea-ice groan & timber hull/pier creak (pan -0.55 / +0.60, every 25-65 s, -31 LUFS)",
+      "Arctic wind gust with distant raven call (pan -0.40, every 75-150 s, -32 LUFS)"
+    ],
+    "musicCompatibility": "Tonic A minor/Dorian Nordic tagelharpa & horn compatibility; carve >6 kHz slightly for snow/wind hiss and keep 200-700 Hz clear for sea-ice creak & hearth rumble; zero combat-confusable bangs or weapon clangs."
+  }
 }

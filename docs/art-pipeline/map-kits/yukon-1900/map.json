@@ -1,0 +1,83 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "yukon-1900",
+  "boardName": "Yukon 1900",
+  "boardNameRu": "Юкон 1900",
+  "set": "Robin Hood vs Bigfoot (Yukon 1900 promo variant)",
+  "deTopology": {
+    "field": "Yukon1900",
+    "cells": 31,
+    "zones": 7
+  },
+  "heroes": [
+    "Robin Hood",
+    "Bigfoot"
+  ],
+  "whyChosenRu": "Официальный промо-вариант карты Yukon в сеттинге Клондайкской золотой лихорадки 1900 года (компактная 2p 1337×742 px, общая 31-клеточная / 7-зонная топология с yukon, но ПРИНЦИПИАЛЬНО ДРУГОЙ АРТ). Вместо сухого грунтового тракта и фургона здесь диагональная узкоколейная железная дорога на сером щебне, бурный бирюзовый ледниковый ручей и изумрудно-зелёные прибрежные ели.",
+  "moodRu": "Фотореалистичная потёртая PBR-диорама Клондайкской золотой лихорадки 1900 года на Юконе: через восточный хребет по диагонали проложена узкоколейная железная дорога со стальными рельсами, просмолёнными шпалами, серым гранитным балластом, деревянной эстакадой, дрезиной, ржавой рудной вагонеткой и водонапорной башней; по центру долины вместо пыльной дороги несётся бирюзовый ледниковый ручей с белой пеной порогов, сплавным лесом и промывочным лотком золотоискателей; сочные изумрудные ели восточного берега контрастируют с огненно-красными осинами западного гранитного утёса.",
+  "paletteHex": [
+    "#c45545",
+    "#d1824f",
+    "#9f978e",
+    "#a48189",
+    "#e6b768",
+    "#905744",
+    "#937a51",
+    "#39a6be",
+    "#2e6b3e"
+  ],
+  "lightingRu": "Свежее высокогорное солнце Клондайка (EV100=2.05, ключ [-55,30,0], 5.15 lux чистое прохладно-тёплое солнце [1.0, 0.90, 0.72] + яркое высокогорное небо SkyLight 2.70 [0.54, 0.74, 0.96]) и ровно 6 точечных источников без теней: широкий klondike-sky-pool + 5 практических вне рамки (тёплый семафорный керосиновый фонарь на СВ-переезде #FFA040, бирюзовый блик ледникового ручья на Севере #72CEE4, путевой фонарь у ЮВ-вагонетки и динамита #FF9A3E, золотой луч по красным осинам СЗ #FFD082 и прохладный рефлекс порогов на ЮВ-выходе #70C8DE). HeroLight (Ch1, litPedestal=false): ключ 8.2 lux #FFF4E6 + рим 4.2 lux #A6DCFF.",
+  "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18: 4K плита 891.333×494.667 UU + AnimMask RGBA с живым течением бирюзового ручья + 38 внешних 3D-пропсов; откат lit3d при T5 > 6 px). Компактные фартуки на подносе T2: Север 243.67 UU (исток бирюзового ручья, промывочный лоток, мостик старателей, штабель шпал, палатка), Восток/СВ 310.33 UU (узкоколейка, деревянный виадук, дрезина, грузовая платформа с брёвнами, водонапорная башня, стрелочный фонарь, рудная вагонетка, ящик динамита и изумрудные ели), Запад 310.33 UU (гранитный утёс и огненные осины), Юг 153.67 UU (мокрая галька выходящего ручья, перекат и щебень строго ≤ 22 UU).",
+  "scopeNoteRu": "Полный самостоятельный аудит варианта Yukon 1900 с явным разведением от yukon, 38-пропсовый ж/д и приисковый набор, спасение смежных пар ΔE76 и 100% проверенные бесплатные CC0/CC-BY модели (0 кредитов Tripo). Дефолты UE5 и S08ArtBoardProfiles.json не затрагиваются.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/y2s7RNI0dMCdxd47wSHBZ.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "realismBar": "photorealistic-pbr-klondike-1900-railroad-glacial-creek-diorama",
+  "backdropModeDefault": "paste",
+  "lightingSummary": {
+    "timeOfDay": "crisp Klondike 1900 mountain afternoon sunlight over glacial creek & railway",
+    "exposureEv100": 2.05,
+    "directionalKeyRot": [
+      -55,
+      30,
+      0
+    ],
+    "directionalKeyLux": 5.15,
+    "pointLightBudgetUsed": 6,
+    "pointLightBudgetMax": 6,
+    "heroLightKeySrgb": "#FFF4E6",
+    "heroLightRimSrgb": "#A6DCFF",
+    "minZonePairRisk": {
+      "pair": [
+        "gray",
+        "violet"
+      ],
+      "rawDe76": 15.31,
+      "gateMinDe76": 23.2
+    }
+  },
+  "vfxSummary": {
+    "niagaraEmitters": [
+      "glacial-creek-rapids-spray-n",
+      "glacial-creek-rapids-spray-se",
+      "glacial-water-steam-wisps",
+      "miner-camp-stove-smoke-nw",
+      "west-aspen-falling-leaves"
+    ],
+    "mpcWind": "MPC_EnvScene",
+    "reducedMotionCompliant": true
+  },
+  "sfxSummary": {
+    "bus": "Ambience",
+    "bedId": "AMB-Y19-BED",
+    "pointIds": [
+      "AMB-Y19-RAPIDS",
+      "AMB-Y19-RAIL-CREAK",
+      "AMB-Y19-SPRUCE-WIND"
+    ],
+    "musicTonic": "A",
+    "musicMode": "A Mixolydian / 1900 Klondike banjo, harmonica & rhythmic rail pulse"
+  }
+}

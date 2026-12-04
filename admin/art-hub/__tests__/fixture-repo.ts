@@ -548,7 +548,11 @@ export function addMapKitFixtures(repo: FixtureRepo): void {
     ],
     propsFile: 'props.json',
     statusFile: 'status.json',
+    auditFile: 'audit.md',
+    sourcingFile: 'sourcing.json',
   });
+  write(`${kits}/alpha/audit.md`, '# Аудит локации Alpha Manor\n\n## Освещение\n');
+  json(`${kits}/alpha/sourcing.json`, { schema: 'unmatched.map-kit.sourcing/1', map: 'alpha', externalFreeModels: [] });
   json(`${kits}/alpha/props.json`, {
     schema: 'unmatched.map-kit.props/1',
     map: 'alpha',

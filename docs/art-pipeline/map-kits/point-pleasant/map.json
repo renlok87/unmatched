@@ -1,0 +1,90 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "point-pleasant",
+  "boardName": "Point Pleasant",
+  "boardNameRu": "Пойнт-Плезант",
+  "set": "Adventures: Tales to Amaze",
+  "boardId": "scraped-22-point-pleasant",
+  "deTopology": {
+    "field": "PointPleasant",
+    "cells": 42,
+    "zones": 7,
+    "sizeClass": "lg",
+    "boardDimensionsMm": [
+      505,
+      405
+    ],
+    "imagePixels": [
+      1637,
+      1131
+    ],
+    "coopMechanicsNoteRu": "Большая кооперативная доска 1637×1131 px (505×405 мм, 42 клетки, 7 зон, 5 стартов включая спавн Мотылька в центре). В кооперативном сценарии Mothman на доске действуют 4 пронумерованных моста (1–4, Bridges, включая Серебряный мост): злодей и миньоны копят на них маркеры рока (Doom); герой или помощник на смежной с мостом клетке после Манёвра может сбросить карту, чтобы одновременно снять число Doom, равное значению BOOST карты, и (по желанию) активировать эффект моста. В конце раунда трек угрозы (Threat) продвигается на 1 + число Doom на активном мосту с наименьшим номером, а при достижении конца шкалы Mothman разрушает этот активный мост с наименьшим номером (переводя фокус на следующий по номеру активный мост без переноса Doom на младшие мосты)."
+  },
+  "heroes": [
+    "Annie Christmas",
+    "Dr. Jill Trent",
+    "Golden Bat",
+    "Nikola Tesla"
+  ],
+  "coopVillainsAndMinions": [
+    "Ant Queen",
+    "Blob",
+    "Jersey Devil",
+    "Martian Invader",
+    "Mothman",
+    "Skunk Ape",
+    "Tarantula",
+    "The Loveland Frog"
+  ],
+  "whyChosenRu": "Вторая крупная кооперативная и соревновательная карта из Unmatched Adventures: Tales to Amaze (сценарий Mothman). Реальный речной городок Пойнт-Плезант (Западная Виргиния, 1966–1967) с легендарным стальным Серебряным мостом, бункерами зоны TNT и резким художественным контрастом ледяной лунной чащи на западе против тревожного алого зарева набережной на юго-востоке.",
+  "moodRu": "Фотореалистичная ночная PBR-диорама аппалачского речного городка Западной Виргинии 1960-х: ледяной сине-индиговый лунный свет над тёмными соснами, туманным лесным озером, белой деревянной церковью, алюминиевым кемпером и бетонными бункерами Второй мировой зоны TNT на западе; против тёплых янтарных витрин ретро-дайнера, клёпаной водонапорной башни, химических резервуаров и ало-красной подсветки стальной фермы Серебряного моста над тёмной рекой Огайо.",
+  "paletteHex": [
+    "#273265",
+    "#266279",
+    "#9B7A65",
+    "#91A2B8",
+    "#598061",
+    "#926377",
+    "#5F0D2B",
+    "#FFA24A",
+    "#FF4248"
+  ],
+  "lightingRu": "Эталонная схема Marmoreal (1 направленная холодная луна 3.2 lux [-55,30,0], расширенный CSM 4600 UU + SkyLight 2.5 + строго 6 точечных источников без теней при EV100=2.05): 1 расширенный холодный пул appalachian-moon-pool (235 cd, r 1600 UU) + 5 локальных практических очагов строго за рамкой |X|>571.67 / |Y|>403.00 (тёплый янтарь дайнера СВ #FFA24A, тревожный алый маяк Серебряного моста ЮВ #FF4248, ржаво-янтарная лампа складов Ю #FF8844, холодный прожектор бункера TNT СЗ #8CC4FF и тусклый фонарь западной церкви #FFBC72). Все 7 зон на скетче имеют природный ΔE76 ≥ 30.7; mapGrade (maskInverseTintLinear [0.96,1.02,1.03]) защищает пару pink↔burgundy от алого перелива.",
+  "backdropRu": "Основной режим — paste (зарегистрированная ночная панорама долины Огайо и городских кварталов PlateA 4096×2048 + outpaint PlateB с AnimMask + 38 внешних 3D-пропсов по расширенному подносу T2-LG: halfX=880, halfY=570, offsetY=-50, рамка ASSET-MAP-FRAME-002-LG |X|≤569.67, |Y|≤401.00). Южная ближняя полоса |X|<569.67, Y>401.00 ограничена высотой ≤25 UU (дорожный отбойник, лодка, валуны, папоротник, декали). Резервный профиль отката — lit3d.",
+  "scopeNoteRu": "Полный визуальный аудит и производственный чертёж (версия 2026-12-04) по эталону Marmoreal ENV-U16 и Soho Review-28. Содержит 38 пропсов (37/38 из живых бесплатных CC0/CC-BY и процедурных источников, только 1 кастомная скульптура — силуэт-статуя Человека-мотылька). Скетч в git не коммитится (ENV-U3); ссылка зафиксирована в referenceImageUrl.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/bU9NPyCvFRtxN0sPMyTff.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "blueprint": {
+    "updatedAt": "2026-12-04",
+    "benchmark": "Marmoreal (ENV-U16) + Soho Review-28 (Expanded Co-op T2-LG)",
+    "recommendedBackdropMode": "paste",
+    "fallbackBackdropMode": "lit3d",
+    "pointLightBudget": 6,
+    "plateSizeUU": [
+      1091.333,
+      754.0
+    ],
+    "frameOuterHalfUU": [
+      569.667,
+      401.0
+    ],
+    "trayT2LG": {
+      "halfX": 880,
+      "halfY": 570,
+      "offsetY": -50
+    },
+    "propCounts": {
+      "total": 38,
+      "reuse_existing": 4,
+      "free_direct": 27,
+      "free_kitbash": 4,
+      "blender_procedural": 2,
+      "custom_tripo": 1
+    },
+    "audioTonic": "A (A Phrygian / A Natural Minor, 76-86 BPM)",
+    "ambientPointSfxMax": 3
+  }
+}

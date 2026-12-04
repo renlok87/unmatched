@@ -1,0 +1,2162 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "sherwood-forest",
+  "boardName": "Sherwood Forest",
+  "boardNameRu": "Шервудский лес",
+  "updatedAt": "2026-12-04",
+  "auditDoc": "docs/art-pipeline/map-kits/sherwood-forest/audit.md",
+  "propsFile": "docs/art-pipeline/map-kits/sherwood-forest/props.json",
+  "policy": {
+    "realismBar": "photorealistic weathered PBR ancient English woodland diorama matching Marmoreal visual density; reject cartoon/toy/flat low-poly meshes",
+    "aiCompliance": "Strict NoAI exclusion: every external listing verified aiAllowed=true with zero NoAI flag or description clause. Megaplant_Library, StyleHex_Studio, Quixel Megascans/Megaplants, Nest Stylized Tree, and Glowbox3D NoAI packs are explicitly forbidden in default layouts and AI-reviewed renders.",
+    "meshContract": "UM_FBX_v1: pivot at base center (minZ=0), local +X=front, +Y=width, +Z=up, NoCollision, Nanite OFF, DirectX normal (flip G from glTF nor_gl), PBR roughness 0.58-0.92 for matte wood/stone/foliage and 0.16-0.32 for wet stream stones/mud",
+    "polycountCaps": {
+      "dressing": 4000,
+      "heroProp": 12000,
+      "largeStructureOrCliff": 20000,
+      "heroTree": 95000,
+      "totalEnvInstanceTrisMax": 450000
+    }
+  },
+  "excludedNoAiPacks": [
+    {
+      "name": "Megaplants: Yoshino Cherry / All Quixel Megaplants & Megascans",
+      "folderOrSource": "Content/Megaplant_Library (Fab Quixel)",
+      "reason": "NoAI license restriction — forbidden in default layouts and AI-reviewed frames (CREDITS-fab.md)"
+    },
+    {
+      "name": "FREE Stylized Rocks Pack / FREE Stylized Forest Sample",
+      "folderOrSource": "Content/StyleHex_Studio (Fab StyleHex Studio)",
+      "reason": "NoAI license restriction — forbidden in default layouts and AI-reviewed frames (CREDITS-fab.md)"
+    },
+    {
+      "name": "Stylized Tree (Nest) / Tiny Talisman / Dungeon Mason / Low Poly Cliffs & Rocks (Jay Creations)",
+      "folderOrSource": "Fab NoAI shortlist",
+      "reason": "NoAI license restriction (fab-free-assets-research-2026-10-01.md)"
+    },
+    {
+      "name": "Hollowed Tree Trunk (terrielsimmons) & Mushrooms - Blue Oyster (hialda)",
+      "folderOrSource": "Sketchfab noai-tagged listings (rejected during tag verification 2026-12-04)",
+      "reason": "Sketchfab API tags include 'noai' (and 'stylized' on Blue Oyster) — strictly excluded"
+    }
+  ],
+  "reusedProjectAssets": {
+    "polyHavenInstalled": [
+      {
+        "key": "ph_tree_small_02",
+        "slug": "tree_small_02",
+        "title": "Tree Small 02",
+        "author": "Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/tree_small_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackages": [
+          "/Game/EnvKit/MapKitLibrary/tree_small_02/SM_MapKit_CanopyTree"
+        ],
+        "targetPropKeys": [
+          "oak-tree",
+          "canopy-sapling-cluster"
+        ],
+        "notes": "Already imported at 94k tris LOD1; demote from sole tree species to mid-story oak sapling mixed with island_tree_01/02/03 & birch trees"
+      },
+      {
+        "key": "ph_fern_02",
+        "slug": "fern_02",
+        "title": "Fern 02",
+        "author": "Rob Tuytel, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/fern_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackages": [
+          "/Game/EnvKit/MapKitLibrary/fern_02/SM_MapKit_FernArch",
+          "/Game/EnvKit/MapKitLibrary/fern_02/SM_MapKit_FernFan",
+          "/Game/EnvKit/MapKitLibrary/fern_02/SM_MapKit_FernLow"
+        ],
+        "targetPropKeys": [
+          "fern-cluster"
+        ],
+        "notes": "Solves Tripo F20 fern failure completely with 3 realistic alpha-masked frond variants"
+      },
+      {
+        "key": "ph_shrub_02",
+        "slug": "shrub_02",
+        "title": "Shrub 02",
+        "author": "Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/shrub_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackages": [
+          "/Game/EnvKit/MapKitLibrary/shrub_02/SM_MapKit_ShrubWide",
+          "/Game/EnvKit/MapKitLibrary/shrub_02/SM_MapKit_ShrubHigh"
+        ],
+        "targetPropKeys": [
+          "woodland-shrub-thicket"
+        ],
+        "notes": "Already installed; pair with shrub_01/03/04 & nettle_plant to build dense Marmoreal-grade understory"
+      },
+      {
+        "key": "ph_dead_tree_trunk_02",
+        "slug": "dead_tree_trunk_02",
+        "title": "Dead Tree Trunk 02",
+        "author": "Jenelle van Heerden, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/dead_tree_trunk_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackages": [
+          "/Game/EnvKit/MapKitLibrary/dead_tree_trunk_02/SM_MapKit_Deadwood"
+        ],
+        "targetPropKeys": [
+          "fallen-log"
+        ],
+        "notes": "Secondary perimeter deadwood; upgrade interior centerpiece fallen-log with thicker hollow trunk + moss + bracket fungi"
+      },
+      {
+        "key": "ph_tree_stump_01",
+        "slug": "tree_stump_01",
+        "title": "Tree Stump 01",
+        "author": "Rob Tuytel",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/tree_stump_01",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackages": [
+          "/Game/EnvKit/MapKitLibrary/tree_stump_01/SM_MapKit_RootStump"
+        ],
+        "targetPropKeys": [
+          "hollow-stump"
+        ],
+        "notes": "Already installed; supplement with Old Oak Stump Obora for larger hollow stash cavity"
+      },
+      {
+        "key": "ph_rock_moss_set_01",
+        "slug": "rock_moss_set_01",
+        "title": "Rock Moss Set 01",
+        "author": "Kless Gyzen",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/rock_moss_set_01",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackages": [
+          "/Game/EnvKit/MapKitLibrary/rock_moss_set_01/SM_MapKit_MossBoulder",
+          "/Game/EnvKit/MapKitLibrary/rock_moss_set_01/SM_MapKit_MossSlab",
+          "/Game/EnvKit/MapKitLibrary/rock_moss_set_01/SM_MapKit_MossCobble"
+        ],
+        "targetPropKeys": [
+          "mossy-boulder",
+          "rock-cluster"
+        ],
+        "notes": "Core mossy woodland boulders already in UE5; maintain matte roughness >= 0.78"
+      },
+      {
+        "key": "ph_stone_fire_pit",
+        "slug": "stone_fire_pit",
+        "title": "Stone Fire Pit",
+        "author": "Sebastian Platen",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/stone_fire_pit",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackages": [
+          "/Game/EnvKit/MapKitLibrary/stone_fire_pit/SM_MapKit_FireRing"
+        ],
+        "targetPropKeys": [
+          "outlaw-campfire"
+        ],
+        "notes": "Already in UE5; darken top stone albedo & clamp roughness >= 0.85 to eliminate firelight highlight clipping (D3 <= 0.5%)"
+      },
+      {
+        "key": "ph_wooden_crate_02",
+        "slug": "wooden_crate_02",
+        "title": "Wooden Crate 02",
+        "author": "James Ray Cock, Jurita Burger",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/wooden_crate_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackages": [
+          "/Game/EnvKit/MapKitLibrary/wooden_crate_02/SM_MapKit_CampCrate"
+        ],
+        "targetPropKeys": [
+          "camp-supply-crates"
+        ],
+        "notes": "Already in UE5; cluster tightly near lean-to and campfire"
+      },
+      {
+        "key": "ph_pine_roots",
+        "slug": "pine_roots",
+        "title": "Pine Roots",
+        "author": "Rob Tuytel",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/pine_roots",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackages": [
+          "/Game/EnvKit/MapKitLibrary/pine_roots/SM_MapKit_GroveRootPlate"
+        ],
+        "targetPropKeys": [
+          "exposed-roots"
+        ],
+        "notes": "Already in UE5; drape over NW and south-west earth banks"
+      },
+      {
+        "key": "ph_root_cluster_02",
+        "slug": "root_cluster_02",
+        "title": "Root Cluster 02",
+        "author": "Jenelle van Heerden",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/root_cluster_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackages": [
+          "/Game/EnvKit/MapKitLibrary/root_cluster_02/SM_MapKit_GroveRootsLong",
+          "/Game/EnvKit/MapKitLibrary/root_cluster_02/SM_MapKit_GroveRootsBroken"
+        ],
+        "targetPropKeys": [
+          "exposed-roots",
+          "south-mossy-bank-skirt"
+        ],
+        "notes": "Already in UE5; stitch into south near-band rocky skirt under 22 UU height cap"
+      },
+      {
+        "key": "ph_rock_face_02",
+        "slug": "rock_face_02",
+        "title": "Rock Face 02",
+        "author": "Dario Barresi, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/rock_face_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackages": [
+          "/Game/EnvKit/MapKitLibrary/rock_face_02/SM_MapKit_GroveLedge"
+        ],
+        "targetPropKeys": [
+          "mossy-gritstone-ledge",
+          "south-mossy-bank-skirt"
+        ],
+        "notes": "Already in UE5; extend along eastern ridge and south embankment skirt"
+      },
+      {
+        "key": "ph_grass_medium_02",
+        "slug": "grass_medium_02",
+        "title": "Grass Medium 02",
+        "author": "Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/grass_medium_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackages": [
+          "/Game/EnvKit/MapKitLibrary/grass_medium_02/SM_MapKit_GroveGrassSweep",
+          "/Game/EnvKit/MapKitLibrary/grass_medium_02/SM_MapKit_GroveGrassTuft"
+        ],
+        "targetPropKeys": [
+          "wildflower-meadow-tufts"
+        ],
+        "notes": "Already in UE5; increase scatter density across south meadow apron and stream banks"
+      },
+      {
+        "key": "ph_moss_01",
+        "slug": "moss_01",
+        "title": "Moss 01",
+        "author": "Rob Tuytel",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/moss_01",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackages": [
+          "/Game/EnvKit/MapKitLibrary/moss_01/SM_MapKit_GroveMossPad"
+        ],
+        "targetPropKeys": [
+          "wildflower-meadow-tufts",
+          "bigfoot-nest",
+          "toadstool-ring"
+        ],
+        "notes": "Already in UE5; layer atop fallen logs, rocks, and south near-band earth"
+      }
+    ],
+    "envKitAccepted": [
+      {
+        "key": "envkit_sherwood_mossy_boulder",
+        "uePackage": "/Game/EnvKit/Sherwood/SM_Env_SherwoodMossyBoulder",
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "mossy-boulder"
+        ],
+        "notes": "Accepted 2026-10-21; blend with Poly Haven rock_moss_set_01/02 for silhouette variety"
+      },
+      {
+        "key": "envkit_sherwood_rock_cluster",
+        "uePackage": "/Game/EnvKit/Sherwood/SM_Env_SherwoodRockCluster",
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "rock-cluster"
+        ],
+        "notes": "Accepted 2026-10-21; retint roughness >= 0.80 to match Poly Haven gritstone"
+      },
+      {
+        "key": "envkit_sherwood_bow_rack",
+        "uePackage": "/Game/EnvKit/Sherwood/SM_Env_SherwoodBowRack",
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "bow-rack"
+        ],
+        "notes": "Accepted & live in sherwoodforest.scene.layout.json; refine wood/leather PBR roughness"
+      },
+      {
+        "key": "envkit_sherwood_venison_rack",
+        "uePackage": "/Game/EnvKit/Sherwood/SM_Env_SherwoodVenisonRack",
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "venison-rack"
+        ],
+        "notes": "Accepted 2026-10-21; place behind north outlaw camp beside stew cauldron"
+      },
+      {
+        "key": "envkit_sherwood_tax_cart",
+        "uePackage": "/Game/EnvKit/Sherwood/SM_Env_SherwoodTaxCart",
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "tax-cart"
+        ],
+        "notes": "Accepted & live; optionally upgrade/kitbash with Sketchfab medieval cart + Poly Haven treasure_chest for sharper spoked wheels"
+      },
+      {
+        "key": "envkit_sherwood_wanted_post",
+        "uePackage": "/Game/EnvKit/Sherwood/SM_Env_SherwoodWantedPost",
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "wanted-post"
+        ],
+        "notes": "Accepted & live; add CC0 wooden arrow pinning parchment and place beside eastern road ambush"
+      },
+      {
+        "key": "envkit_sherwood_camp_cooking_pot",
+        "uePackage": "/Game/EnvKit/Sherwood/SM_Env_SherwoodCampCookingPot",
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "camp-cooking-pot"
+        ],
+        "notes": "Accepted & live; keep as side hearth kettle while camp-stew-tripod straddles main campfire"
+      },
+      {
+        "key": "envkit_sherwood_ivy_stump",
+        "uePackage": "/Game/EnvKit/Sherwood/SM_Env_SherwoodIvyStump",
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "ivy-stump"
+        ],
+        "notes": "Accepted 2026-10-21; enhance ivy foliage cards via Vine_Plants MI override"
+      },
+      {
+        "key": "envkit_sherwood_beehive_skep",
+        "uePackage": "/Game/EnvKit/Sherwood/SM_Env_SherwoodBeehiveSkep",
+        "acceptanceScore": 9.2,
+        "targetPropKeys": [
+          "beehive-skep"
+        ],
+        "notes": "High-scoring accepted asset (9.2); optional CC0 photogrammetry swap available (Rothe House skep)"
+      },
+      {
+        "key": "envkit_sherwood_log_bench",
+        "uePackage": "/Game/EnvKit/Sherwood/SM_Env_SherwoodLogBench",
+        "acceptanceScore": 9.2,
+        "targetPropKeys": [
+          "log-bench"
+        ],
+        "notes": "Accepted (9.2) & live; darken overly bright split-wood top albedo to weathered oak (Planks023A)"
+      },
+      {
+        "key": "envkit_sherwood_tree_lantern",
+        "uePackage": "/Game/EnvKit/Sherwood/SM_Env_SherwoodTreeLantern",
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "tree-lantern"
+        ],
+        "notes": "Accepted & live; duplicate on eastern tax-cart ambush post with warm #FFA248 practical pool"
+      },
+      {
+        "key": "envkit_sherwood_quarterstaff_rack",
+        "uePackage": "/Game/EnvKit/Sherwood/SM_Env_SherwoodQuarterstaffRack",
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "quarterstaff-rack"
+        ],
+        "notes": "Accepted 2026-10-21; place outside outlaw lean-to shelter"
+      },
+      {
+        "key": "envkit_sherwood_hollow_log_tunnel",
+        "uePackage": "/Game/EnvKit/Sherwood/SM_Env_SherwoodHollowLogTunnel",
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "hollow-log-tunnel"
+        ],
+        "notes": "Accepted 2026-10-21; place along deep western forest floor beside Bigfoot zone"
+      },
+      {
+        "key": "envkit_baskerville_moor_dead_tree",
+        "uePackage": "/Game/EnvKit/Baskerville/SM_Env_BaskervilleMoorDeadTree",
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "dead-snag"
+        ],
+        "notes": "Already reused in sherwoodforest.scene.layout.json (oak-near-left); pair with Poly Haven dead_tree_trunk"
+      }
+    ],
+    "fabAiAllowedInstalled": [
+      {
+        "key": "fab_vine_plants",
+        "title": "Vine_Plants",
+        "author": "Gairisa",
+        "listingUrl": "https://www.fab.com/listings/23286ced-250a-4720-bb61-9017fbdc2446",
+        "license": "Fab Standard (Personal, AI-allowed)",
+        "aiAllowed": true,
+        "contentFolder": "/Game/Vine_Plants",
+        "targetPropKeys": [
+          "hollow-stump",
+          "ivy-stump"
+        ],
+        "notes": "Already in Content/ (CREDITS-fab.md); apply dark matte forest-ivy MI override (desaturate bright stems)"
+      },
+      {
+        "key": "fab_stylish_fire_vfx",
+        "title": "Stylish Fire VFX (Free asset)",
+        "author": "VfxSTOCK",
+        "listingUrl": "https://www.fab.com/listings/01e8534c-5877-4ce2-8948-9a696100de11",
+        "license": "Fab Standard (Personal, AI-allowed)",
+        "aiAllowed": true,
+        "contentFolder": "/Game/Stylish_Fire_VFX",
+        "targetPropKeys": [
+          "outlaw-campfire"
+        ],
+        "notes": "Already in Content/ & powers NS_Env_FireCore/FireTongues/FireSmoke; retune core color from clipped red to warm amber-gold (#FF9436)"
+      },
+      {
+        "key": "fab_free_niagara_particles",
+        "title": "Free Niagara Particles (CC BY 4.0)",
+        "author": "SoftTofuVFX",
+        "listingUrl": "https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c",
+        "license": "CC-BY-4.0",
+        "attributionRequired": true,
+        "aiAllowed": true,
+        "contentFolder": "/Game/FreeParticle_SoftTofu",
+        "targetPropKeys": [],
+        "notes": "Already in Content/ (CREDITS-fab.md); drives falling oak leaves (NS_Env_OakLeaves from NS_leaf), campfire embers (NS_Env_FireEmbers), and sun pollen motes"
+      },
+      {
+        "key": "fab_water_materials",
+        "title": "Water Materials",
+        "author": "tharlevfx",
+        "listingUrl": "https://www.fab.com/listings/063155ea-d9d2-4f29-b09f-33270b0bc861",
+        "license": "CC-BY-4.0",
+        "attributionRequired": true,
+        "aiAllowed": true,
+        "contentFolder": "/Game/WaterMaterials",
+        "targetPropKeys": [
+          "woodland-stream-bed"
+        ],
+        "notes": "Already in Content/ (CREDITS-fab.md); reuse T_Water_Normal and T_Ocean_Foam in clear shallow woodland brook MI"
+      }
+    ],
+    "materialLibraryIds": [
+      "Bark012",
+      "Moss002",
+      "Ground076",
+      "Grass005",
+      "LeafSet024",
+      "Gravel021",
+      "Rock058",
+      "Planks023A",
+      "Wood051",
+      "Fabric030",
+      "Fabric061",
+      "Leather030",
+      "Metal009",
+      "Metal038",
+      "Metal042A",
+      "Metal048A",
+      "PavingStones138",
+      "water_ripple",
+      "feathers"
+    ]
+  },
+  "externalModels": [
+    {
+      "key": "ph_island_tree_01",
+      "title": "Island Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/island_tree_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K + blend",
+      "targetPropKeys": [
+        "oak-tree"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Sprawling broadleaf canopy tree from verdant_trail; decimate foliage cards to <= 85k tris, add vertex-color height gradient for MPC_EnvScene wind sway, flip glTF normal G to DX"
+    },
+    {
+      "key": "ph_island_tree_02",
+      "title": "Island Tree 02",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/island_tree_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K + blend",
+      "targetPropKeys": [
+        "ancient-beech-tree"
+      ],
+      "pbrMaterials": [
+        "Bark007",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Broad asymmetrical canopy; retint trunk bark to silver-grey mossy beech (Bark007 + Moss002) and warm sunlit green-gold leaf tips"
+    },
+    {
+      "key": "ph_island_tree_03",
+      "title": "Island Tree 03",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/island_tree_03",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K + blend",
+      "targetPropKeys": [
+        "canopy-sapling-cluster"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Smaller broadleaf understory tree breaking silhouette repetition alongside tree_small_02"
+    },
+    {
+      "key": "ph_jacaranda_tree",
+      "title": "Jacaranda Tree",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/jacaranda_tree",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K + blend",
+      "targetPropKeys": [
+        "major-oak"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "jolcham_oak_bark_01",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Massive spreading crown donor for Major Oak; replace purple blossom cards with deep English oak green leaf-card atlas (LeafSet024), kitbash atop Skovfogedegen gnarled oak trunk"
+    },
+    {
+      "key": "ph_pine_sapling_medium",
+      "title": "Pine Sapling Medium",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pine_sapling_medium",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K + blend",
+      "targetPropKeys": [
+        "canopy-sapling-cluster"
+      ],
+      "pbrMaterials": [
+        "Bark012"
+      ],
+      "reworkNotes": "Dark evergreen accent tucked into far NW/NE woodland skyline for depth contrast behind broadleaf oaks"
+    },
+    {
+      "key": "ph_shrub_01",
+      "title": "Shrub 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "woodland-shrub-thicket",
+        "wild-rose"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Low woodland shrub variant 1 from verdant_trail; enable TwoSided Foliage subsurface tint"
+    },
+    {
+      "key": "ph_shrub_03",
+      "title": "Shrub 03",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_03",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "woodland-shrub-thicket",
+        "bramble-bush",
+        "wild-rose"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Bark012"
+      ],
+      "reworkNotes": "Arching woody shrub ideal for bramble base; darken leaves and add small glossy blackberry clusters in Blender"
+    },
+    {
+      "key": "ph_shrub_04",
+      "title": "Shrub 04",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_04",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "woodland-shrub-thicket",
+        "bramble-bush"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Compact woodland shrub variant 4 for framing apron edges without encroaching frame-002"
+    },
+    {
+      "key": "ph_nettle_plant",
+      "title": "Nettle Plant",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/nettle_plant",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "woodland-shrub-thicket"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Classic English stinging nettle clumps around old stumps, boulders, and camp perimeter"
+    },
+    {
+      "key": "ph_celandine_01",
+      "title": "Celandine 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/celandine_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "wildflower-meadow-tufts",
+        "wild-rose"
+      ],
+      "pbrMaterials": [
+        "Grass005"
+      ],
+      "reworkNotes": "Native English woodland yellow lesser celandine; scale under 16 UU for south sunlit meadow near-band; also donor of 5-petaled flower cards retinted pale pink for wild-rose kitbash"
+    },
+    {
+      "key": "ph_periwinkle_plant",
+      "title": "Periwinkle Plant",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/periwinkle_plant",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "bluebells"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "CC0 blue-violet woodland floor bloom companion to Sketchfab bluebell clusters; keep <= 14 UU on south near-band"
+    },
+    {
+      "key": "ph_dandelion_01",
+      "title": "Dandelion 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/dandelion_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "wildflower-meadow-tufts"
+      ],
+      "pbrMaterials": [
+        "Grass005"
+      ],
+      "reworkNotes": "Low meadow wildflower scatter for sunny southern glade edge"
+    },
+    {
+      "key": "ph_grass_medium_01",
+      "title": "Grass Medium 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/grass_medium_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "wildflower-meadow-tufts",
+        "toadstool-ring"
+      ],
+      "pbrMaterials": [
+        "Grass005",
+        "leafy_grass"
+      ],
+      "reworkNotes": "Woodland grass blades from pine_forest complementing existing grass_medium_02"
+    },
+    {
+      "key": "ph_dead_tree_trunk",
+      "title": "Dead Tree Trunk",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/dead_tree_trunk",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "dead-snag",
+        "stick-structure",
+        "outlaw-ambush-barricade"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "moss_wood"
+      ],
+      "reworkNotes": "Weathered fallen/upright deadwood trunk (already downloaded in P8); use upright for dead-snag and angled for road barricade & Bigfoot stick teepee"
+    },
+    {
+      "key": "ph_tree_stump_02",
+      "title": "Tree Stump 02",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/tree_stump_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "chopped-log-pile",
+        "ivy-stump",
+        "ale-barrel-forest"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Wood051"
+      ],
+      "reworkNotes": "Second stump silhouette; serves as axe chopping block and ale-barrel pedestal"
+    },
+    {
+      "key": "ph_root_cluster_01",
+      "title": "Root Cluster 01",
+      "author": "Jenelle van Heerden, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/root_cluster_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "major-oak",
+        "exposed-roots"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Moss002"
+      ],
+      "reworkNotes": "Heavy gnarled buttress root scan ideal for anchoring Major Oak base and NW earth embankment"
+    },
+    {
+      "key": "ph_single_root",
+      "title": "Single Root",
+      "author": "Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/single_root",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "exposed-roots",
+        "stick-structure"
+      ],
+      "pbrMaterials": [
+        "Bark012"
+      ],
+      "reworkNotes": "Individual gnarled root piece for stitching south embankment and Bigfoot branch teepee"
+    },
+    {
+      "key": "ph_dry_branches_medium_01",
+      "title": "Dry Branches Medium 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/dry_branches_medium_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "forest-leaf-litter-drift",
+        "stick-structure",
+        "bigfoot-nest",
+        "bramble-bush",
+        "lean-to-shelter",
+        "outlaw-ambush-barricade"
+      ],
+      "pbrMaterials": [
+        "Bark012"
+      ],
+      "reworkNotes": "Essential ground-level dead twig and branch scatter erasing bare mud floors across all aprons"
+    },
+    {
+      "key": "ph_bark_debris_01",
+      "title": "Bark Debris 01",
+      "author": "Greg Zaal, Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/bark_debris_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "forest-leaf-litter-drift"
+      ],
+      "pbrMaterials": [
+        "Bark012"
+      ],
+      "reworkNotes": "Flaked bark chips around chopping block, stumps, and fallen hollow log"
+    },
+    {
+      "key": "ph_rock_moss_set_02",
+      "title": "Rock Moss Set 02",
+      "author": "Kless Gyzen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_moss_set_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "mossy-boulder",
+        "outlaw-ambush-barricade"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock059",
+        "Moss002"
+      ],
+      "reworkNotes": "Already downloaded in P8; doubles mossy rock silhouette variety across perimeter & ambush road"
+    },
+    {
+      "key": "ph_rock_face_01",
+      "title": "Rock Face 01",
+      "author": "Dario Barresi",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_face_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "mossy-gritstone-ledge",
+        "south-mossy-bank-skirt"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock059",
+        "rock_pitted_mossy"
+      ],
+      "reworkNotes": "Already downloaded in P8; tilt downward along south near-band (top <= 22 UU) to form Marmoreal-grade cliff skirt"
+    },
+    {
+      "key": "ph_boulder_01",
+      "title": "Boulder 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/boulder_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "mossy-gritstone-ledge"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Moss002"
+      ],
+      "reworkNotes": "Already downloaded in P8; blend world-aligned top moss mask"
+    },
+    {
+      "key": "ph_rock_07",
+      "title": "Rock 07",
+      "author": "Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_07",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "stepping-stones"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Gravel021"
+      ],
+      "reworkNotes": "Already downloaded in P8; scale Z=0.45 and lower roughness to 0.28 for wet stream stepping stones"
+    },
+    {
+      "key": "ph_rock_09",
+      "title": "Rock 09",
+      "author": "Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_09",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "stepping-stones"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Gravel021"
+      ],
+      "reworkNotes": "Flat water-worn stone ideal for shallow brook ford crossing"
+    },
+    {
+      "key": "ph_stone_01",
+      "title": "Stone 01",
+      "author": "Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/stone_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "rock-cluster",
+        "stepping-stones"
+      ],
+      "pbrMaterials": [
+        "Rock058"
+      ],
+      "reworkNotes": "Small stream-edge cobbles and path-edge fieldstones"
+    },
+    {
+      "key": "ph_sand_rocks_small_01",
+      "title": "Sand Rocks Small 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/sand_rocks_small_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "woodland-stream-bed",
+        "stepping-stones"
+      ],
+      "pbrMaterials": [
+        "Gravel021"
+      ],
+      "reworkNotes": "Pebble cluster for shallow brook gravel bed; tint dark wet slate-brown"
+    },
+    {
+      "key": "ph_coastal_cliff_01",
+      "title": "Coastal Cliff 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coastal_cliff_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "south-mossy-bank-skirt"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock059",
+        "Moss002"
+      ],
+      "reworkNotes": "Already downloaded in P8; slice and decimate to <= 12k tris as dark mossy cliff skirt plunging from Z=-3 to Z=-240 UU under south tray lip"
+    },
+    {
+      "key": "ph_wooden_barrels_01",
+      "title": "Wooden Barrels 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_barrels_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "arrow-barrel"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Already downloaded in P8; open top lid and pack with Sketchfab CC0 wooden arrows"
+    },
+    {
+      "key": "ph_wine_barrel_01",
+      "title": "Wine Barrel 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wine_barrel_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "ale-barrel-forest"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Classic oak ale cask; mount horizontally/upright on tree_stump_02 with wooden spigot and tankards"
+    },
+    {
+      "key": "ph_wooden_crate_01",
+      "title": "Wooden Crate 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_crate_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "camp-supply-crates"
+      ],
+      "pbrMaterials": [
+        "Planks023A"
+      ],
+      "reworkNotes": "Already downloaded in P8; pairs with wooden_crate_02 around outlaw camp"
+    },
+    {
+      "key": "ph_wooden_lantern_01",
+      "title": "Wooden Lantern 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_lantern_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "tree-lantern"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038"
+      ],
+      "reworkNotes": "Already downloaded in P8; rustic medieval wood-and-glass lantern head for camp & tax-cart posts"
+    },
+    {
+      "key": "ph_lantern_01",
+      "title": "Lantern 01",
+      "author": "Rajil Jose Macatangay",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/Lantern_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "tree-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal048A"
+      ],
+      "reworkNotes": "Alternate metal lantern silhouette for eastern road cart hook"
+    },
+    {
+      "key": "ph_treasure_chest",
+      "title": "Treasure Chest",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/treasure_chest",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "gold-chest",
+        "tax-cart"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009",
+        "Metal042A"
+      ],
+      "reworkNotes": "Weathered oak & riveted iron chest from smugglers_cove; hinge lid open 55 deg and insert Blender coin mound for gold-chest; closed version sits in Sheriff's tax-cart"
+    },
+    {
+      "key": "ph_wooden_axe",
+      "title": "Wooden Axe",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_axe",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "chopped-log-pile"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Weathered woodcutter's axe embedded at 22 deg angle into tree_stump_02 beside firewood stack"
+    },
+    {
+      "key": "ph_brass_pot_02",
+      "title": "Brass Pot 02",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_pot_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "camp-stew-tripod",
+        "camp-cooking-pot"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal009"
+      ],
+      "reworkNotes": "CC0 backup stew pot; tint to blackened soot-coated cast iron (Metal038) if needed"
+    },
+    {
+      "key": "ph_wooden_bucket_01",
+      "title": "Wooden Bucket 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bucket_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "camp-supply-crates"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Staved oak water bucket placed near campfire & stew cauldron"
+    },
+    {
+      "key": "ph_wooden_table_02",
+      "title": "Wooden Table 02",
+      "author": "Serhii Khromov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_table_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "feast-trestle"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "weathered_brown_planks"
+      ],
+      "reworkNotes": "Rustic timber table base re-textured with split-oak Planks023A and dressed with bowls, plates, and basket"
+    },
+    {
+      "key": "ph_wooden_stool_01",
+      "title": "Wooden Stool 01",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_stool_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "beehive-skep"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Rough timber stand supporting the woven straw beehive skep"
+    },
+    {
+      "key": "ph_wooden_bowl_01",
+      "title": "Wooden Bowl 01",
+      "author": "Oliver Harries",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bowl_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "feast-trestle"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Merged tableware dressing for outlaw feast trestle (decimate <= 400 tris)"
+    },
+    {
+      "key": "ph_carved_wooden_plate",
+      "title": "Carved Wooden Plate",
+      "author": "Jan Martens",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/carved_wooden_plate",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "feast-trestle"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Medieval wooden trencher plates merged onto feast-trestle"
+    },
+    {
+      "key": "ph_wooden_spoon",
+      "title": "Wooden Spoon",
+      "author": "Ronnie Barter",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_spoon",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "feast-trestle",
+        "camp-cooking-pot"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Cooking ladle & tableware accent"
+    },
+    {
+      "key": "ph_wicker_basket_01",
+      "title": "Wicker Basket 01",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wicker_basket_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "feast-trestle",
+        "camp-supply-crates"
+      ],
+      "pbrMaterials": [
+        "ThatchedRoof001A"
+      ],
+      "reworkNotes": "Woven camp provision basket beside crates and trestle"
+    },
+    {
+      "key": "ph_modular_wooden_pier",
+      "title": "Modular Wooden Pier",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_wooden_pier",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "lookout-platform",
+        "plank-footbridge"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "weathered_brown_planks",
+        "Rope001"
+      ],
+      "reworkNotes": "Already downloaded in P8; harvest rough weathered plank deck & posts in Blender to assemble treetop lookout platform and footbridge sleepers"
+    },
+    {
+      "key": "ph_wooden_ladder",
+      "title": "Wooden Ladder",
+      "author": "Miroslav Turura",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_ladder",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "lookout-platform"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Rope001"
+      ],
+      "reworkNotes": "Harvest wooden rungs and pair with curved hemp side ropes (Rope001) hanging from lookout platform"
+    },
+    {
+      "key": "sf_skovfogedegen_oak",
+      "title": "Skovfogedegen oak tree",
+      "author": "rigsters",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/skovfogedegen-oak-tree-fd582b0d4a8c4af1a1b5c4f21a481c93",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF / FBX (54,484 faces)",
+      "targetPropKeys": [
+        "major-oak"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "jolcham_oak_bark_01",
+        "Moss002"
+      ],
+      "reworkNotes": "Authentic photogrammetry scan of a centuries-old gnarled European oak trunk! Decimate trunk to ~20k tris, bake 2K DX normal, graft Poly Haven jacaranda/island_tree_01 green oak leaf-card crown (<= 95k tris total)"
+    },
+    {
+      "key": "sf_mossy_old_tree_log",
+      "title": "Mossy old tree log",
+      "author": "julianmalik",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/mossy-old-tree-log-c65a00ca4a174653beb4c59cb42b9143",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF (20,390 faces)",
+      "targetPropKeys": [
+        "fallen-log",
+        "hollow-log-tunnel"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Bark013",
+        "Moss002",
+        "moss_wood"
+      ],
+      "reworkNotes": "Verified clean noai-free mossy log photogrammetry scan; decimate to <= 8k tris, hollow out rotten core in Blender, blend velvety top moss (Moss002) and attach Polyporus bracket fungi for the iconic south-central fallen log & hollow-log-tunnel"
+    },
+    {
+      "key": "sf_polyporus_mushroom",
+      "title": "Polyporus mushroom",
+      "author": "matousekfoto",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/polyporus-mushroom-fc7ef8ede6bd4301a9fb51987c73f10d",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF / OBJ (227,184 faces)",
+      "targetPropKeys": [
+        "shelf-fungi-cluster",
+        "fallen-log",
+        "hollow-stump"
+      ],
+      "pbrMaterials": [
+        "Bark013"
+      ],
+      "reworkNotes": "Photogrammetry shelf/bracket fungus; decimate to <= 2k tris with baked 2K DX normal and scatter on fallen-log and hollow-stump"
+    },
+    {
+      "key": "sf_polypore_fungus_scan",
+      "title": "Polypore Fungus - Photogrammetry Scan",
+      "author": "Sircher",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/polypore-fungus-photogrammetry-scan-aa1079ad9aac440da348d4b48bdcdad2",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF (500,000 faces)",
+      "targetPropKeys": [
+        "shelf-fungi-cluster"
+      ],
+      "pbrMaterials": [
+        "Bark013"
+      ],
+      "reworkNotes": "Secondary tiered polypore bracket fungus scan; decimate to <= 2k tris"
+    },
+    {
+      "key": "sf_medieval_archery_target",
+      "title": "Medieval Archery Target",
+      "author": "CaptainHC",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/medieval-archery-target-723158d09acf45098a54165ebc24e9f2",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF / FBX (888 faces)",
+      "targetPropKeys": [
+        "archery-target"
+      ],
+      "pbrMaterials": [
+        "ThatchedRoof001A",
+        "Wood051",
+        "Rope001"
+      ],
+      "reworkNotes": "Clean A-frame straw archery butt; bevel silhouette & re-texture with CC0 coiled straw (ThatchedRoof001A), weathered painted rings, and 3 embedded CC0 wooden arrows"
+    },
+    {
+      "key": "sf_cc0_wooden_arrow",
+      "title": "CC0 - Wooden Arrow",
+      "author": "plaggy",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/cc0-wooden-arrow-cab3cc4e956e469db3b9e431110fbbcd",
+      "license": "CC-BY-4.0 (CC0 in title)",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF / FBX (724 faces)",
+      "targetPropKeys": [
+        "archery-target",
+        "arrow-barrel",
+        "quiver-arrow-sheaf",
+        "wanted-post"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "feathers",
+        "Metal038"
+      ],
+      "reworkNotes": "Reusable fletched arrow (API license CC-BY-4.0, keep plaggy attribution); instance into archery-target bullseye, arrow-barrel sheaf, leather quiver, and wanted-post"
+    },
+    {
+      "key": "sf_firewood_pile",
+      "title": "Firewood LOW POLY",
+      "author": "IgorSnitzer",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/firewood-low-poly-4929d9f83c4c465792dcdc07fa342e57",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF (16,018 faces)",
+      "targetPropKeys": [
+        "chopped-log-pile",
+        "outlaw-campfire"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Wood051"
+      ],
+      "reworkNotes": "Realistic split oak logs; decimate to <= 4k tris, combine with Poly Haven wooden_axe + tree_stump_02, and char 5 billets for campfire bed"
+    },
+    {
+      "key": "sf_old_oak_stump_obora",
+      "title": "Old Oak Stump Obora",
+      "author": "3dhdscan",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/old-oak-stump-obora-5f5bb2305d534283be08f534ece9c9db",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF / OBJ (156,499 faces)",
+      "targetPropKeys": [
+        "hollow-stump"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Moss002"
+      ],
+      "reworkNotes": "High-detail oak stump photogrammetry; decimate to <= 4.5k tris, darken hollow interior cavity, dress with shelf fungi & Vine_Plants ivy"
+    },
+    {
+      "key": "sf_small_mossy_oak",
+      "title": "Small, mossy oak tree",
+      "author": "ZiemniaQ",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/small-mossy-oak-tree-8672184bb1894a02ac7a7f63033a3968",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF (48,137 faces)",
+      "targetPropKeys": [
+        "oak-tree"
+      ],
+      "pbrMaterials": [
+        "Bark008",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Authentic mossy European oak silhouette; verifies well under 50k tris with real branch structure"
+    },
+    {
+      "key": "sf_realistic_tree_pack",
+      "title": "Realistic Tree Pack — Oak, Birch, Pine & Willow",
+      "author": "sattorov-murodjon",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/realistic-tree-pack-oak-birch-pine-willow-57b29f264f6b49fa8e15f59d56986d7c",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF / FBX (96,469 faces across 4 trees)",
+      "targetPropKeys": [
+        "oak-tree",
+        "birch-tree"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Bark007",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Multi-species broadleaf pack (~24k tris/tree); split Oak and Silver Birch into standalone UM_FBX_v1 assets with MPC_EnvScene canopy wind"
+    },
+    {
+      "key": "sf_realistic_trees_collection",
+      "title": "Realistic Trees Collection",
+      "author": "jungle_jim",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/realistic-trees-collection-fe67c886eebf4bcb988d7c45e69995ad",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF (127,660 faces multi-tree pack)",
+      "targetPropKeys": [
+        "ancient-beech-tree"
+      ],
+      "pbrMaterials": [
+        "Bark007",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Extract wide-crowned European deciduous tree (~35k tris) for perimeter beech skyline variety"
+    },
+    {
+      "key": "sf_five_birch_trees_pack",
+      "title": "Five Birch trees pack (lowpoly, LODs)",
+      "author": "lolipop_1707",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/five-birch-trees-pack-lowpoly-lods-08fe5117138e4fdaa7ca440ef1201e07",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF / FBX (136,008 faces across 5 trees with LODs)",
+      "targetPropKeys": [
+        "birch-tree"
+      ],
+      "pbrMaterials": [
+        "Bark007",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Five distinct silver birch variations (~25-30k tris each at LOD0) breaking up dark oak canopy on N/E/W rim; solves F20 birch failure"
+    },
+    {
+      "key": "sf_wooden_footbridge",
+      "title": "small wooden bridgelike structure / Holzbruecke",
+      "author": "tyrkir4",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/small-wooden-bridgelike-structure-holzbruecke-39befcc1b84342ccb5e7361cf80e3c45",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF (650,000 faces photogrammetry)",
+      "targetPropKeys": [
+        "plank-footbridge"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "weathered_brown_planks",
+        "Rope001"
+      ],
+      "reworkNotes": "Authentic woodland timber footbridge scan; decimate to <= 5k tris, bake 2K DX normal, add crooked oak handrail stakes + hemp rope (Rope001)"
+    },
+    {
+      "key": "sf_amanita_muscaria_mantast",
+      "title": "Musmire - Amanita muscaria",
+      "author": "mantasT",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/musmire-amanita-muscaria-8b804eac1165473fbf80a57caf82b8cb",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF (6,230 faces)",
+      "targetPropKeys": [
+        "fly-agaric"
+      ],
+      "pbrMaterials": [
+        "Moss002"
+      ],
+      "reworkNotes": "Clean realistic fly agaric; decimate to <= 3k tris and group 4-5 varied scales on a moss cushion"
+    },
+    {
+      "key": "sf_amanita_muscaria_jevinj",
+      "title": "Amanita muscaria mushroom",
+      "author": "JevinJ",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/amanita-muscaria-mushroom-e5964d20519f41afba07e01cf1aa96a4",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF (14,844 faces)",
+      "targetPropKeys": [
+        "fly-agaric",
+        "toadstool-ring"
+      ],
+      "pbrMaterials": [
+        "Moss002",
+        "Grass005"
+      ],
+      "reworkNotes": "Verified clean realistic mushroom scan; decimate to <= 3k tris — use red-spotted variant for fly-agaric and re-tint cap BC to matte pale ochre-brown (removing warts) arrayed in a curved fairy ring with ph_moss_01 & ph_grass_medium_01 for toadstool-ring"
+    },
+    {
+      "key": "sf_medieval_archer_outfit",
+      "title": "Medieval Archer Longbowman Outfit",
+      "author": "ergin3d.com",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/medieval-archer-longbowman-outfit-f4359e82f5f1478487da252a7e9201e0",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF (7,326 faces)",
+      "targetPropKeys": [
+        "arrow-barrel"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Leather030"
+      ],
+      "reworkNotes": "Extract only the medieval English yew longbow mesh to lean against Poly Haven wooden_barrels_01; discard character body"
+    },
+    {
+      "key": "sf_medieval_wooden_cart",
+      "title": "Medieval wooden cart",
+      "author": "rakutin",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/medieval-wooden-cart-c4ee19920e9b45aaa6ebe37839b1ad2a",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF / FBX (11,388 faces)",
+      "targetPropKeys": [
+        "tax-cart"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009",
+        "Fabric030"
+      ],
+      "reworkNotes": "Crisp realistic spoked medieval cart; load bed with closed Poly Haven treasure_chest + crimson Sheriff pennant on staff (WPO banner wind)"
+    },
+    {
+      "key": "sf_cast_iron_cauldron",
+      "title": "Cast iron cauldron",
+      "author": "TatariN_174",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/cast-iron-cauldron-1fd99e3986d74554a8ad2b70b4b22a0f",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF (14,412 faces)",
+      "targetPropKeys": [
+        "camp-stew-tripod"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal009",
+        "Bark012"
+      ],
+      "reworkNotes": "Authentic medieval iron stew cauldron solving Tripo F25 clogged cauldron mouth; decimate to <= 3k tris and suspend from 3-pole bark tripod over stone_fire_pit"
+    },
+    {
+      "key": "sf_large_pile_of_leaves",
+      "title": "Large pile of leaves",
+      "author": "matousekfoto",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/large-pile-of-leaves-48807f86fd03406aa6b813ca026b0ad1",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF / OBJ (309,572 faces photogrammetry)",
+      "targetPropKeys": [
+        "forest-leaf-litter-drift"
+      ],
+      "pbrMaterials": [
+        "ScatteredLeaves008",
+        "forest_leaves_02"
+      ],
+      "reworkNotes": "Photogrammetry fallen forest leaf drift; decimate to <= 2.5k tris, flatten Z <= 10 UU for near-band & trail edges"
+    },
+    {
+      "key": "sf_dartmoor_standing_stone",
+      "title": "Dartmoor Standing Stone Menhir",
+      "author": "artfletch",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/dartmoor-standing-stone-menhir-ff0e907b2b3045e78f97cbd100d77e66",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF / OBJ (2,153,624 faces photogrammetry)",
+      "targetPropKeys": [
+        "standing-stone"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock059",
+        "rock_pitted_mossy"
+      ],
+      "reworkNotes": "Genuine British Dartmoor granite menhir scan! Decimate cleanly to <= 3.5k tris, bake 2K DX normal + cavity AO, overlay green moss collar at base"
+    },
+    {
+      "key": "sf_menhirs",
+      "title": "Menhirs",
+      "author": "DragonJojo",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/menhirs-12340f47ccd74aa6a87e25ad692fab10",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF (4,588 faces)",
+      "targetPropKeys": [
+        "standing-stone"
+      ],
+      "pbrMaterials": [
+        "Rock059"
+      ],
+      "reworkNotes": "Lightweight ready-to-import fallback menhir cluster if Dartmoor bake is deferred"
+    },
+    {
+      "key": "sf_bluebell_downloadable",
+      "title": "Bluebell (Downloadable)",
+      "author": "rhcreations",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/bluebell-downloadable-f2468a7546654b329728f6cb5bc245e8",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF (18,073 faces)",
+      "targetPropKeys": [
+        "bluebells"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Authentic English bluebell stalks solving F20 flower failure; decimate to <= 3.5k tris and cluster around oak roots and south near-band (<= 14 UU)"
+    },
+    {
+      "key": "sf_straw_beehive_skep_cc0",
+      "title": "Skep - Straw Beehive - Rothe House",
+      "author": "Kilkenny3D",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/skep-straw-beehive-rothe-house-1c7fcf31196b42cdb6fdcafe7200b64a",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF (400,000 faces museum scan)",
+      "targetPropKeys": [
+        "beehive-skep"
+      ],
+      "pbrMaterials": [
+        "ThatchedRoof001A"
+      ],
+      "reworkNotes": "Optional photoreal CC0 museum scan upgrade to existing accepted SM_Env_SherwoodBeehiveSkep; decimate to <= 2.5k tris"
+    },
+    {
+      "key": "sf_medieval_wooden_tankard",
+      "title": "Medieval Wooden Tankard",
+      "author": "Kigha",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/medieval-wooden-tankard-222e119436654a498913c10250cc1328",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "format": "glTF (2,108 faces)",
+      "targetPropKeys": [
+        "ale-barrel-forest"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Decimate to ~800 tris each and kitbash 2 tankards atop Poly Haven wine_barrel_01"
+    },
+    {
+      "key": "fab_realistic_rock_limestone",
+      "title": "Free Sample - Realistic Rock Set (Limestone Rock Strata)",
+      "author": "Ancraite",
+      "sourceLibrary": "Fab Free (verified in fab-free-assets-shortlist-2026-10-01.json)",
+      "listingUrl": "https://www.fab.com/listings/d2c74eb7-4278-40ab-861a-fdca41855f5a",
+      "license": "Fab Standard (Personal, AI-allowed)",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "UE Package",
+      "targetPropKeys": [
+        "mossy-gritstone-ledge"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock059"
+      ],
+      "reworkNotes": "Verified non-NoAI realistic stratified rock sample in repo shortlist; overlay dark moss MI on upper Z normals for eastern rocky bank"
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "id": "Bark007",
+      "title": "Light Rough Bark (Birch / Beech)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bark007",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Silver birch and smooth silver-grey English beech trunks"
+    },
+    {
+      "id": "Bark008",
+      "title": "Moss-Streaked Oak Bark",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bark008",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Damp mossy lower oak & beech trunks facing north/west shade"
+    },
+    {
+      "id": "Bark013",
+      "title": "Heavy Mossy Rotten Bark",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bark013",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Fallen hollow oak log, decayed hollow stumps, and Bigfoot stick marker"
+    },
+    {
+      "id": "Ground071",
+      "title": "Forest Mud & Twigs",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Ground071",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Damp forest track verges and Bigfoot mud footprint basin"
+    },
+    {
+      "id": "Ground078",
+      "title": "Woodland Forest Path Soil",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Ground078",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Winding trodden woodland paths across live-field & camp approach"
+    },
+    {
+      "id": "Rock059",
+      "title": "Mossy Grey-Green Cliff Rock",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock059",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "South mossy cliff embankment, eastern gritstone ridge, and standing menhir"
+    },
+    {
+      "id": "Rock064",
+      "title": "Irregular Forest Rock",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock064",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "North-central rocky clearing outcrop blend on live-field terrain"
+    },
+    {
+      "id": "ScatteredLeaves008",
+      "title": "Fallen Forest Floor Leaves",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=ScatteredLeaves008",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Ground splat leaf-litter layer (paint_forest_ground.py) and leaf drift meshes"
+    },
+    {
+      "id": "ThatchedRoof001A",
+      "title": "Medieval Woven Straw / Thatch",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=ThatchedRoof001A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Coiled straw archery target butt and medieval beehive skep"
+    },
+    {
+      "id": "Rope001",
+      "title": "Braided Hemp Rope",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rope001",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Lean-to guy lines, plank footbridge handrail, lookout rope ladder, timber lashings"
+    },
+    {
+      "id": "red_dirt_mud_01",
+      "title": "Red Dirt Mud 01",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/red_dirt_mud_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Signature warm terracotta / red-ochre Sherwood winding forest trails matching sherwood-forest-wide-base.png"
+    },
+    {
+      "id": "forest_leaves_02",
+      "title": "Forest Leaves 02",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/forest_leaves_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Dense oak/beech autumn-brown leaf litter ground blend around perimeter trunks"
+    },
+    {
+      "id": "leaves_forest_ground",
+      "title": "Leaves Forest Ground",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/leaves_forest_ground",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Damp forest humus with fine leaves & twigs for camp clearing transition"
+    },
+    {
+      "id": "rock_pitted_mossy",
+      "title": "Rock Pitted Mossy",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/rock_pitted_mossy",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Weathered pitted mossy limestone/gritstone for boulders & Dartmoor menhir"
+    },
+    {
+      "id": "jolcham_oak_bark_01",
+      "title": "Jolcham Oak Bark 01",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/jolcham_oak_bark_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Deeply furrowed ancient oak trunk bark for Major Oak"
+    },
+    {
+      "id": "moss_wood",
+      "title": "Moss Wood",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/moss_wood",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Moss-grown decaying deadwood on fallen hollow log & snags"
+    },
+    {
+      "id": "rough_linen",
+      "title": "Rough Linen",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/rough_linen",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Waxed Lincoln-green outlaw lean-to tarp (tinted olive-forest green, roughness 0.86)"
+    },
+    {
+      "id": "weathered_brown_planks",
+      "title": "Weathered Brown Planks",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/weathered_brown_planks",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Footbridge planks, lookout platform deck, and outlaw feast trestle"
+    },
+    {
+      "id": "leafy_grass",
+      "title": "Leafy Grass",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/leafy_grass",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Sunlit southern glade meadow turf transition"
+    }
+  ],
+  "blenderProcedural": [
+    {
+      "key": "proc_lean_to_shelter",
+      "targetPropKeys": [
+        "lean-to-shelter"
+      ],
+      "materials": [
+        "Fabric030",
+        "rough_linen",
+        "Bark012",
+        "Rope001",
+        "Leather030"
+      ],
+      "trisMax": 8000,
+      "notes": "Cloth-sim taut waxed-canvas tarp draped over 5 crooked oak poles with hemp lashings and rolled wool bedroll inside; angled toward campfire at N perimeter to catch warm orange fire bounce!"
+    },
+    {
+      "key": "proc_woodland_stream_bed",
+      "targetPropKeys": [
+        "woodland-stream-bed"
+      ],
+      "materials": [
+        "Gravel021",
+        "water_ripple",
+        "Moss002",
+        "Rock059"
+      ],
+      "trisMax": 8000,
+      "notes": "Carved sinuous sunken brook channel mesh along SE perimeter gully with wet dark pebble bottom and planar flow-UV water ribbon reusing WaterMaterials + T_Ground_WaterRipple_N"
+    },
+    {
+      "key": "proc_gold_coin_pile",
+      "targetPropKeys": [
+        "gold-chest"
+      ],
+      "materials": [
+        "Metal042A",
+        "Metal048A"
+      ],
+      "trisMax": 1500,
+      "notes": "Low-poly sculpted coin mound + medieval chased goblet inserted inside open Poly Haven treasure_chest"
+    },
+    {
+      "key": "proc_leather_quiver",
+      "targetPropKeys": [
+        "quiver-arrow-sheaf"
+      ],
+      "materials": [
+        "Leather030",
+        "Metal048A"
+      ],
+      "trisMax": 1200,
+      "notes": "Stitched cylindrical leather quiver with strap & brass buckle holding 7 instances of Sketchfab CC0 wooden arrow"
+    },
+    {
+      "key": "proc_bigfoot_mud_footprint",
+      "targetPropKeys": [
+        "bigfoot-mud-footprint"
+      ],
+      "materials": [
+        "red_dirt_mud_01",
+        "Ground071",
+        "Moss002"
+      ],
+      "trisMax": 2000,
+      "notes": "Sculpted low-profile recessed barefoot giant footprint in wet red-ochre mud slab (height <= 10 UU) with glossy puddle sheen (roughness 0.16) inside depression"
+    }
+  ],
+  "customTripoShortlist": [
+    {
+      "key": "custom_bigfoot_nest",
+      "targetPropKeys": [
+        "bigfoot-nest"
+      ],
+      "priority": "P1",
+      "reason": "Bespoke cryptid woven-sapling ground nest with organic tangled branches and coarse dark-brown fur tufts — no photorealistic free equivalent exists.",
+      "zeroCreditFallback": "Kitbash ring of Poly Haven dry_branches_medium_01 + moss_01 + dead_tree_trunk + sculpted dark fur clump with Fabric030"
+    },
+    {
+      "key": "custom_bigfoot_claw_trunk",
+      "targetPropKeys": [
+        "bigfoot-claw-scarred-trunk"
+      ],
+      "priority": "P2",
+      "reason": "Unique Robin Hood vs Bigfoot narrative landmark: moss-crusted broken oak trunk deeply slashed by four giant cryptid claw gouges with snagged fur.",
+      "zeroCreditFallback": "Blender Boolean/Sculpt claw grooves into Poly Haven dead_tree_trunk with Wood051 fresh pale sapwood vertex mask"
+    }
+  ],
+  "propAcquisitionMap": {
+    "major-oak": { "route": "free_kitbash", "sourcingKeys": ["sf_skovfogedegen_oak", "ph_jacaranda_tree", "ph_root_cluster_01"], "materialIds": ["Bark012", "jolcham_oak_bark_01", "Moss002", "LeafSet024"] },
+    "fallen-log": { "route": "free_kitbash", "sourcingKeys": ["sf_mossy_old_tree_log", "ph_dead_tree_trunk_02", "sf_polyporus_mushroom"], "materialIds": ["Bark012", "Bark013", "Moss002", "moss_wood"] },
+    "mossy-boulder": { "route": "reuse_existing", "sourcingKeys": ["ph_rock_moss_set_01", "ph_rock_moss_set_02", "envkit_sherwood_mossy_boulder"], "materialIds": ["Rock058", "Rock059", "Moss002", "rock_pitted_mossy"] },
+    "archery-target": { "route": "free_kitbash", "sourcingKeys": ["sf_medieval_archery_target", "sf_cc0_wooden_arrow"], "materialIds": ["ThatchedRoof001A", "Wood051", "Rope001", "feathers"] },
+    "outlaw-campfire": { "route": "free_kitbash", "sourcingKeys": ["ph_stone_fire_pit", "sf_firewood_pile", "fab_stylish_fire_vfx"], "materialIds": ["Rock058", "Bark012", "Gravel021"] },
+    "hollow-stump": { "route": "free_kitbash", "sourcingKeys": ["sf_old_oak_stump_obora", "ph_tree_stump_01", "sf_polyporus_mushroom", "fab_vine_plants"], "materialIds": ["Bark012", "Bark013", "Moss002", "moss_wood"] },
+    "oak-tree": { "route": "free_direct", "sourcingKeys": ["ph_island_tree_01", "sf_small_mossy_oak", "sf_realistic_tree_pack", "ph_tree_small_02"], "materialIds": ["Bark012", "Bark008", "LeafSet024"] },
+    "fern-cluster": { "route": "reuse_existing", "sourcingKeys": ["ph_fern_02"], "materialIds": ["LeafSet024", "Moss002"] },
+    "lean-to-shelter": { "route": "blender_procedural", "sourcingKeys": ["proc_lean_to_shelter", "ph_dry_branches_medium_01"], "materialIds": ["Fabric030", "rough_linen", "Bark012", "Rope001", "Leather030"] },
+    "ancient-beech-tree": { "route": "free_direct", "sourcingKeys": ["ph_island_tree_02", "sf_realistic_trees_collection"], "materialIds": ["Bark007", "Bark008", "LeafSet024"] },
+    "canopy-sapling-cluster": { "route": "reuse_existing", "sourcingKeys": ["ph_tree_small_02", "ph_island_tree_03", "ph_pine_sapling_medium"], "materialIds": ["Bark012", "LeafSet024"] },
+    "woodland-shrub-thicket": { "route": "free_direct", "sourcingKeys": ["ph_shrub_02", "ph_shrub_01", "ph_shrub_03", "ph_shrub_04", "ph_nettle_plant"], "materialIds": ["LeafSet024", "Moss002"] },
+    "south-mossy-bank-skirt": { "route": "free_kitbash", "sourcingKeys": ["ph_rock_face_01", "ph_rock_face_02", "ph_coastal_cliff_01", "ph_root_cluster_02"], "materialIds": ["Rock058", "Rock059", "Moss002", "Ground076"] },
+    "woodland-stream-bed": { "route": "blender_procedural", "sourcingKeys": ["proc_woodland_stream_bed", "fab_water_materials", "ph_sand_rocks_small_01"], "materialIds": ["Gravel021", "water_ripple", "Moss002", "Rock059"] },
+    "mossy-gritstone-ledge": { "route": "reuse_existing", "sourcingKeys": ["ph_rock_face_02", "ph_rock_face_01", "ph_boulder_01", "fab_realistic_rock_limestone"], "materialIds": ["Rock058", "Rock059", "Rock064", "rock_pitted_mossy"] },
+    "plank-footbridge": { "route": "free_kitbash", "sourcingKeys": ["sf_wooden_footbridge", "ph_modular_wooden_pier"], "materialIds": ["Planks023A", "weathered_brown_planks", "Rope001", "Moss002"] },
+    "fly-agaric": { "route": "free_direct", "sourcingKeys": ["sf_amanita_muscaria_mantast", "sf_amanita_muscaria_jevinj"], "materialIds": ["Moss002", "ScatteredLeaves008"] },
+    "bramble-bush": { "route": "free_kitbash", "sourcingKeys": ["ph_shrub_03", "ph_shrub_04", "ph_dry_branches_medium_01"], "materialIds": ["LeafSet024", "Bark012"] },
+    "birch-tree": { "route": "free_direct", "sourcingKeys": ["sf_five_birch_trees_pack", "sf_realistic_tree_pack"], "materialIds": ["Bark007", "LeafSet024"] },
+    "exposed-roots": { "route": "reuse_existing", "sourcingKeys": ["ph_pine_roots", "ph_root_cluster_02", "ph_root_cluster_01", "ph_single_root"], "materialIds": ["Bark012", "Moss002", "Ground076", "red_dirt_mud_01"] },
+    "rock-cluster": { "route": "reuse_existing", "sourcingKeys": ["ph_rock_moss_set_01", "ph_stone_01", "envkit_sherwood_rock_cluster"], "materialIds": ["Rock058", "Rock059", "Moss002"] },
+    "chopped-log-pile": { "route": "free_kitbash", "sourcingKeys": ["sf_firewood_pile", "ph_wooden_axe", "ph_tree_stump_02"], "materialIds": ["Bark012", "Wood051", "Metal009"] },
+    "arrow-barrel": { "route": "free_kitbash", "sourcingKeys": ["ph_wooden_barrels_01", "sf_cc0_wooden_arrow", "sf_medieval_archer_outfit"], "materialIds": ["Planks023A", "Metal009", "Wood051", "feathers"] },
+    "bow-rack": { "route": "reuse_existing", "sourcingKeys": ["envkit_sherwood_bow_rack"], "materialIds": ["Wood051", "Leather030", "Rope001"] },
+    "venison-rack": { "route": "reuse_existing", "sourcingKeys": ["envkit_sherwood_venison_rack"], "materialIds": ["Bark012", "Rope001", "Leather030"] },
+    "tax-cart": { "route": "free_kitbash", "sourcingKeys": ["sf_medieval_wooden_cart", "ph_treasure_chest", "envkit_sherwood_tax_cart"], "materialIds": ["Planks023A", "Metal009", "Fabric030"] },
+    "gold-chest": { "route": "free_kitbash", "sourcingKeys": ["ph_treasure_chest", "proc_gold_coin_pile"], "materialIds": ["Planks023A", "Metal009", "Metal042A", "Metal048A"] },
+    "wanted-post": { "route": "reuse_existing", "sourcingKeys": ["envkit_sherwood_wanted_post", "sf_cc0_wooden_arrow"], "materialIds": ["Wood051", "Fabric061", "feathers"] },
+    "lookout-platform": { "route": "free_kitbash", "sourcingKeys": ["ph_modular_wooden_pier", "ph_wooden_ladder"], "materialIds": ["Planks023A", "weathered_brown_planks", "Rope001", "Bark012"] },
+    "bigfoot-nest": { "route": "custom_tripo", "sourcingKeys": ["custom_bigfoot_nest", "ph_dry_branches_medium_01", "ph_moss_01"], "materialIds": ["Bark012", "Moss002", "Fabric030"] },
+    "stick-structure": { "route": "free_kitbash", "sourcingKeys": ["ph_dead_tree_trunk", "ph_dry_branches_medium_01", "ph_single_root"], "materialIds": ["Bark012", "Bark013", "moss_wood"] },
+    "camp-supply-crates": { "route": "reuse_existing", "sourcingKeys": ["ph_wooden_crate_02", "ph_wooden_crate_01", "ph_wooden_bucket_01", "ph_wicker_basket_01"], "materialIds": ["Planks023A", "Metal009", "Wood051"] },
+    "camp-stew-tripod": { "route": "free_kitbash", "sourcingKeys": ["sf_cast_iron_cauldron", "ph_brass_pot_02"], "materialIds": ["Metal038", "Metal009", "Bark012"] },
+    "quiver-arrow-sheaf": { "route": "free_kitbash", "sourcingKeys": ["sf_cc0_wooden_arrow", "proc_leather_quiver"], "materialIds": ["Leather030", "Wood051", "feathers"] },
+    "bigfoot-mud-footprint": { "route": "blender_procedural", "sourcingKeys": ["proc_bigfoot_mud_footprint"], "materialIds": ["red_dirt_mud_01", "Ground071", "Moss002"] },
+    "shelf-fungi-cluster": { "route": "free_direct", "sourcingKeys": ["sf_polyporus_mushroom", "sf_polypore_fungus_scan"], "materialIds": ["Bark013", "Moss002"] },
+    "forest-leaf-litter-drift": { "route": "free_direct", "sourcingKeys": ["sf_large_pile_of_leaves", "ph_bark_debris_01", "ph_dry_branches_medium_01"], "materialIds": ["ScatteredLeaves008", "forest_leaves_02", "leaves_forest_ground"] },
+    "wildflower-meadow-tufts": { "route": "reuse_existing", "sourcingKeys": ["ph_grass_medium_02", "ph_grass_medium_01", "ph_moss_01", "ph_celandine_01", "ph_dandelion_01"], "materialIds": ["Grass005", "Moss002", "leafy_grass"] },
+    "camp-cooking-pot": { "route": "reuse_existing", "sourcingKeys": ["envkit_sherwood_camp_cooking_pot", "ph_brass_pot_02", "ph_wooden_spoon"], "materialIds": ["Metal038", "Wood051"] },
+    "standing-stone": { "route": "free_direct", "sourcingKeys": ["sf_dartmoor_standing_stone", "sf_menhirs"], "materialIds": ["Rock058", "Rock059", "rock_pitted_mossy"] },
+    "stepping-stones": { "route": "free_kitbash", "sourcingKeys": ["ph_rock_07", "ph_rock_09", "ph_stone_01", "ph_sand_rocks_small_01"], "materialIds": ["Gravel021", "Rock058", "Moss002"] },
+    "bluebells": { "route": "free_direct", "sourcingKeys": ["sf_bluebell_downloadable", "ph_periwinkle_plant"], "materialIds": ["LeafSet024", "Moss002"] },
+    "ivy-stump": { "route": "reuse_existing", "sourcingKeys": ["envkit_sherwood_ivy_stump", "ph_tree_stump_02", "fab_vine_plants"], "materialIds": ["Bark012", "Moss002", "LeafSet024"] },
+    "beehive-skep": { "route": "reuse_existing", "sourcingKeys": ["envkit_sherwood_beehive_skep", "sf_straw_beehive_skep_cc0", "ph_wooden_stool_01"], "materialIds": ["ThatchedRoof001A", "Wood051"] },
+    "ale-barrel-forest": { "route": "free_kitbash", "sourcingKeys": ["ph_wine_barrel_01", "sf_medieval_wooden_tankard", "ph_tree_stump_02"], "materialIds": ["Planks023A", "Metal009", "Wood051"] },
+    "feast-trestle": { "route": "free_kitbash", "sourcingKeys": ["ph_wooden_table_02", "ph_wooden_bowl_01", "ph_carved_wooden_plate", "ph_wooden_spoon", "ph_wicker_basket_01"], "materialIds": ["Planks023A", "weathered_brown_planks", "Wood051"] },
+    "log-bench": { "route": "reuse_existing", "sourcingKeys": ["envkit_sherwood_log_bench"], "materialIds": ["Planks023A", "Bark012"] },
+    "tree-lantern": { "route": "reuse_existing", "sourcingKeys": ["envkit_sherwood_tree_lantern", "ph_wooden_lantern_01", "ph_lantern_01"], "materialIds": ["Metal038", "Wood051"] },
+    "quarterstaff-rack": { "route": "reuse_existing", "sourcingKeys": ["envkit_sherwood_quarterstaff_rack"], "materialIds": ["Wood051", "Metal009", "Fabric030"] },
+    "hollow-log-tunnel": { "route": "reuse_existing", "sourcingKeys": ["envkit_sherwood_hollow_log_tunnel", "sf_mossy_old_tree_log"], "materialIds": ["Bark012", "Moss002", "moss_wood"] },
+    "toadstool-ring": { "route": "free_kitbash", "sourcingKeys": ["sf_amanita_muscaria_jevinj", "ph_moss_01", "ph_grass_medium_01"], "materialIds": ["Moss002", "Grass005"] },
+    "wild-rose": { "route": "free_kitbash", "sourcingKeys": ["ph_shrub_01", "ph_shrub_03", "ph_celandine_01"], "materialIds": ["LeafSet024", "Bark012"] },
+    "dead-snag": { "route": "free_direct", "sourcingKeys": ["ph_dead_tree_trunk", "envkit_baskerville_moor_dead_tree"], "materialIds": ["Bark012", "moss_wood"] },
+    "bigfoot-claw-scarred-trunk": { "route": "custom_tripo", "sourcingKeys": ["custom_bigfoot_claw_trunk"], "materialIds": ["Bark012", "Wood051", "Moss002"] },
+    "outlaw-ambush-barricade": { "route": "free_kitbash", "sourcingKeys": ["ph_dead_tree_trunk", "ph_dry_branches_medium_01", "ph_rock_moss_set_02"], "materialIds": ["Bark012", "Rope001", "Moss002"] }
+  }
+}

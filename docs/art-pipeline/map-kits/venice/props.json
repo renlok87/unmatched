@@ -1,0 +1,1113 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "venice",
+  "boardName": "Venice",
+  "boardNameRu": "Венеция",
+  "set": "Battle of Legends, Volume Three",
+  "styleEn": "photorealistic weathered PBR tabletop diorama asset, 16th-century Renaissance Venice canal quarter at Adriatic blue-hour dusk, aged terracotta barrel-tile coppi roofs, crumbling warm ochre and rose lime stucco exposing red Venetian brick, damp pale Istrian limestone quays with green lagoon algae tide-lines, black lacquered gondolas, forged wrought-iron streetlamps and shimmering turquoise-teal canals calibrated for fixed EV100 2.05, zero cartoon or flat low-poly shading",
+  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 1.8 m human; South near-band Y > 312.67, |X| < 469.67 capped at <= 25 UU)",
+  "props": [
+    {
+      "key": "venetian-palazzo-facade",
+      "nameRu": "Фасад венецианского палаццо",
+      "nameEn": "Weathered Renaissance Venetian palazzo facade",
+      "descEn": "photorealistic 16th-century Venetian stucco palazzo facade in warm weathered ochre and faded rose plaster with exposed brick patches, Gothic trefoil arched windows, dark louvered shutters and clay barrel-tile coppi roof",
+      "descRu": "Фасад ренессансного венецианского палаццо из тёплой осыпающейся охристой и розовой штукатурки с терракотовой черепицей и арочными окнами на севере и флангах",
+      "role": "backdrop",
+      "zone": "north and outer flank skyline",
+      "sizeM": [
+        10.5,
+        4.6,
+        7.6
+      ],
+      "material": "weathered ochre & rose lime plaster, aged red brick, terracotta barrel tiles, Istrian limestone trim",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 24000,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "red_plaster_weathered",
+        "yellow_plaster",
+        "clay_roof_tiles",
+        "red_brick_plaster_patch_02",
+        "Marble012"
+      ],
+      "sourcingKeys": [
+        "is-classic-brick-facade",
+        "is-row-of-three-townhouses",
+        "ph-modular-urban-apartments-facade"
+      ]
+    },
+    {
+      "key": "venetian-arched-canal-bridge",
+      "nameRu": "Арочный венецианский мост понте",
+      "nameEn": "Arched Istrian-stone and brick Venetian canal bridge",
+      "descEn": "photorealistic stepped Renaissance Venetian pedestrian arch bridge built from weathered red brick and white Istrian limestone coping with carved stone balusters and damp moss waterline",
+      "descRu": "Ступенчатый арочный мост из красного кирпича и белого истрийского камня над венецианскими каналами на западном и восточном подходах",
+      "role": "hero",
+      "zone": "canal crossings (west and east)",
+      "sizeM": [
+        6.2,
+        2.8,
+        2.6
+      ],
+      "material": "weathered brick masonry, dressed Istrian limestone steps and coping, iron rail trim, damp algae",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 12000,
+      "placement": "perimeter_we_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "red_brick_plaster_patch_02",
+        "plaster_stone_wall_01",
+        "Marble012",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf-bridge-venetian",
+        "sf-trepponti-comacchio",
+        "sf-multi-story-arch-bridge"
+      ]
+    },
+    {
+      "key": "venetian-gondola",
+      "nameRu": "Венецианская гондола",
+      "nameEn": "Black lacquered Venetian canal gondola with ferro prow",
+      "descEn": "photorealistic traditional sleek black lacquered wooden Venetian gondola with curved steel ferro bow ornament, dark crimson velvet passenger cushion, brass seahorse trim and long wooden oar floating in canal",
+      "descRu": "Чёрная лакированная венецианская гондола со стальным носовым ферро и бархатным сиденьем у пристаней каналов (плавное покачивание 2.2° @ 0.30 Гц)",
+      "role": "animated",
+      "zone": "west, east and south canals",
+      "sizeM": [
+        1.4,
+        7.2,
+        0.8
+      ],
+      "material": "black tarred & lacquered timber hull, polished steel ferro, burgundy velvet cushion, brass",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 6500,
+      "placement": "perimeter_s_water",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood066",
+        "Planks023A",
+        "Metal012",
+        "velour_velvet"
+      ],
+      "sourcingKeys": [
+        "sf-silver-venetian-gondola",
+        "ph-ship-pinnace"
+      ]
+    },
+    {
+      "key": "venetian-street-lantern",
+      "nameRu": "Кованый венецианский фонарь",
+      "nameEn": "Ornate wrought-iron Venetian canal streetlamp",
+      "descEn": "photorealistic dark forged wrought-iron Venetian canal lamp post with scrolled bracket collar, six-sided seeded glass lantern head glowing warm amber-gold and Istrian stone plinth base",
+      "descRu": "Кованый чугунный венецианский фонарь с шестигранной головкой и тёплым янтарным стеклом вдоль набережных фондамента (якорь локального света)",
+      "role": "animated",
+      "zone": "fondamenta quays and bridgeheads",
+      "sizeM": [
+        0.55,
+        0.55,
+        3.3
+      ],
+      "material": "black wrought iron, tarnished brass finials, warm seeded glass, stone plinth",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 3800,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal029",
+        "Metal048A",
+        "Marble012"
+      ],
+      "sourcingKeys": [
+        "ph-street-lamp-01",
+        "ph-lantern-chandelier-01"
+      ]
+    },
+    {
+      "key": "venetian-wall-bracket-lamp",
+      "nameRu": "Настенный венецианский фонарь-бра",
+      "nameEn": "Wall-mounted scrolled wrought-iron Venetian lantern",
+      "descEn": "photorealistic scrolled black wrought-iron wall bracket lantern bolted to stucco palazzo masonry beside canal doorways and narrow calli alleys with warm flickering mantle glow",
+      "descRu": "Настенный кованый фонарь на фасадах венецианских палаццо и у арок переулков калли",
+      "role": "animated",
+      "zone": "palazzo walls and alleys",
+      "sizeM": [
+        0.45,
+        0.55,
+        0.85
+      ],
+      "material": "black wrought iron, warm amber glass panes, bronze rivets",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 2800,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal029",
+        "Metal009",
+        "Metal008"
+      ],
+      "sourcingKeys": [
+        "ph-street-lamp-02",
+        "fab-wall-lantern"
+      ]
+    },
+    {
+      "key": "fondamenta-quay-wall-south",
+      "nameRu": "Набережная фондамента из истрийского камня",
+      "nameEn": "Istrian-stone Venetian fondamenta canal quay wall",
+      "descEn": "photorealistic weathered pale Istrian limestone Venetian canal embankment promenade with worn flagstone paving, damp green algae tide-line, bronze mooring rings and steps descending into teal canal water (strictly capped <= 22 UU on South near-band)",
+      "descRu": "Каменная набережная фондамента из белого истрийского известняка с зелёной водорослевой ватерлинией вдоль южного и боковых каналов (≤22 UU на юге)",
+      "role": "hero",
+      "zone": "south near-band waterfront and side canals",
+      "sizeM": [
+        5.0,
+        1.8,
+        0.72
+      ],
+      "material": "weathered Istrian limestone slabs, damp green moss/algae waterline, bronze rings",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 4200,
+      "placement": "perimeter_s_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Tiles143",
+        "Marble012",
+        "Moss002",
+        "Leaking013A",
+        "Metal008"
+      ],
+      "sourcingKeys": [
+        "proc-fondamenta-quay",
+        "ph-tex-marble-tiles"
+      ]
+    },
+    {
+      "key": "venetian-cone-chimney",
+      "nameRu": "Венецианский раструбный дымоход камино",
+      "nameEn": "Flared inverted-cone Venetian terracotta chimney pot",
+      "descEn": "photorealistic signature Renaissance Venetian rooftop chimney (camino veneziano) with weathered stucco brick shaft and wide flared inverted-bell terracotta crown stained by hearth smoke",
+      "descRu": "Знаменитый венецианский дымоход-раструб в форме перевёрнутого колокола (отчётливо виден десятками на крышах эскиза venice.png!)",
+      "role": "animated",
+      "zone": "palazzo rooftops (N/W/E)",
+      "sizeM": [
+        0.95,
+        0.95,
+        1.9
+      ],
+      "material": "weathered lime stucco, aged red brick, soot-stained terracotta bell crown",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_n_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "clay_roof_tiles",
+        "red_plaster_weathered",
+        "Bricks094",
+        "Leaking013A"
+      ],
+      "sourcingKeys": [
+        "proc-venetian-chimney",
+        "ph-tex-clay-roof-tiles"
+      ]
+    },
+    {
+      "key": "pali-da-casada-mooring-posts",
+      "nameRu": "Швартовые столбы пали да казада",
+      "nameEn": "Weathered striped Venetian canal mooring pilings",
+      "descEn": "photorealistic cluster of tall timber Venetian canal mooring poles (pali da casada) with peeling faded crimson-and-cream spiral paint above a dark algae-encrusted waterline and heavy hemp mooring rope",
+      "descRu": "Вбитые в дно канала деревянные швартовые столбы с потёртой спиральной росписью и мокрыми водорослями у воды (на южной полосе верхушки строго ≤23 UU)",
+      "role": "dressing",
+      "zone": "canal banks and gondola moorings",
+      "sizeM": [
+        0.8,
+        0.8,
+        2.4
+      ],
+      "material": "weathered painted oak piling, wet green lagoon algae, hemp mooring rope",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 2600,
+      "placement": "perimeter_s_water",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Planks023A",
+        "Bark012",
+        "Moss002",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "proc-pali-mooring-posts",
+        "reuse-ph-modular-wooden-pier"
+      ]
+    },
+    {
+      "key": "winged-lion-column-statue",
+      "nameRu": "Крылатый лев Святого Марка",
+      "nameEn": "Weathered stone Winged Lion of Saint Mark sculpture",
+      "descEn": "photorealistic carved Istrian stone and patinated bronze Winged Lion of Venice monument resting on an architectural plinth beside the North piazza bridgehead",
+      "descRu": "Скульптура крылатого льва Святого Марка из выветренного камня и патинированной бронзы — главный геральдический ориентир северного кампо",
+      "role": "hero",
+      "zone": "north campo square",
+      "sizeM": [
+        1.8,
+        1.1,
+        2.2
+      ],
+      "material": "carved Istrian limestone, patinated antique bronze patina, moss crevices",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 9500,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Marble012",
+        "Metal008",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf-winged-lion-statue"
+      ]
+    },
+    {
+      "key": "venetian-balcony-balustrade",
+      "nameRu": "Каменная балюстрада и балкон палаццо",
+      "nameEn": "Carved Istrian-stone Venetian balustrade and balcony",
+      "descEn": "photorealistic Renaissance Venetian carved limestone balustrade with turned colonnettes, weathered cornice sill and subtle moss staining bordering upper palazzo loggias and quays",
+      "descRu": "Резная каменная балюстрада венецианских балконов, террас и набережных",
+      "role": "hero",
+      "zone": "palazzo facades and canal terraces",
+      "sizeM": [
+        2.8,
+        0.65,
+        1.15
+      ],
+      "material": "carved pale Istrian limestone, damp mortar joints",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 4200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Marble012",
+        "plaster_stone_wall_01",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf-mas-balustrade"
+      ]
+    },
+    {
+      "key": "terracotta-coppi-roof-block",
+      "nameRu": "Скат крыши из терракотовой черепицы коппи",
+      "nameEn": "Mediterranean terracotta barrel-tile coppi roof section",
+      "descEn": "photorealistic sloped Renaissance Venetian roof module clad in sun-baked irregular terracotta barrel tiles (coppi) with mossy shadow valleys, copper guttering and timber eave beams",
+      "descRu": "Модульный скат крыши с рельефной полукруглой терракотовой черепицей коппи для обрамления крыш периметра",
+      "role": "backdrop",
+      "zone": "outer flank and north roofs",
+      "sizeM": [
+        6.5,
+        4.2,
+        2.8
+      ],
+      "material": "aged terracotta barrel tiles, weathered copper gutters, dark eaves timber",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 6500,
+      "placement": "perimeter_n_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "clay_roof_tiles",
+        "clay_roof_tiles_02",
+        "clay_roof_tiles_03",
+        "RoofingTiles014B",
+        "Metal008"
+      ],
+      "sourcingKeys": [
+        "proc-coppi-roof",
+        "ph-tex-clay-roof-tiles",
+        "ph-modular-metal-gutter"
+      ]
+    },
+    {
+      "key": "campo-checkered-plaza-apron",
+      "nameRu": "Шахматная мраморная мостовая кампо",
+      "nameEn": "Venetian checkered Istrian and Verona marble campo paving",
+      "descEn": "photorealistic weathered Venetian square (campo) pavement alternating pale Istrian stone and dark grey-rose Verona marble slabs with worn mortar grooves (echoing the central square visible on venice.png)",
+      "descRu": "Выветренная шахматная мостовая венецианской площади кампо (эхо шахматного двора у центрального моста на эскизе)",
+      "role": "dressing",
+      "zone": "north and flank squares",
+      "sizeM": [
+        4.5,
+        4.5,
+        0.08
+      ],
+      "material": "worn Istrian white stone, dark grey-rose Verona marble, gritty mortar",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 1200,
+      "placement": "perimeter_n_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "checkered_pavement_tiles",
+        "marble_mosaic_tiles",
+        "PavingStones138",
+        "PavingStones130"
+      ],
+      "sourcingKeys": [
+        "proc-campo-paving",
+        "ph-tex-checkered-pavement"
+      ]
+    },
+    {
+      "key": "alley-clothesline-drapes",
+      "nameRu": "Верёвки с бельём над переулком калли",
+      "nameEn": "Hanging linen laundry clotheslines across Venetian alley",
+      "descEn": "photorealistic taut hemp lines strung between weathered stucco palazzo windows carrying softly billowing ivory linen sheets and faded terracotta cloths (exact landmark from SW corner of venice.png)",
+      "descRu": "Натянутые между окнами переулков верёвки с колышущимся льняным бельём (характерная живая деталь с юго-западного угла эскиза venice.png!)",
+      "role": "animated",
+      "zone": "west and east narrow alleys",
+      "sizeM": [
+        3.8,
+        0.35,
+        1.35
+      ],
+      "material": "rough matte ivory linen cloth, hemp cord, iron wall hooks",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 3200,
+      "placement": "perimeter_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "rough_linen",
+        "Fabric061",
+        "Rope001",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "proc-alley-clothesline",
+        "ph-tex-rough-linen"
+      ]
+    },
+    {
+      "key": "canal-timber-landing-dock",
+      "nameRu": "Деревянный причал для гондол",
+      "nameEn": "Damp weathered timber gondola landing stage",
+      "descEn": "photorealistic low tarred-oak Venetian canal boat landing stage with moss-slick edge planks, rusted iron tie rings and low timber pilings (maxZ <= 21 UU on South apron)",
+      "descRu": "Низкий деревянный причал для швартовки гондол и грузовых барж с мокрыми досками на южном и западном каналах (≤21 UU)",
+      "role": "hero",
+      "zone": "south and west canal edges",
+      "sizeM": [
+        3.2,
+        2.4,
+        0.7
+      ],
+      "material": "wet weathered oak deck planks, green algae edge, rusted iron rings",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_s_near",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "Planks039",
+        "Moss002",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "reuse-ph-modular-wooden-pier"
+      ]
+    },
+    {
+      "key": "venetian-stone-wellhead",
+      "nameRu": "Венецианский каменный колодец вера да поццо",
+      "nameEn": "Carved stone Venetian courtyard fountain and wellhead",
+      "descEn": "photorealistic carved weathered limestone Venetian campo cistern wellhead (vera da pozzo) / tiered courtyard fountain seated on an octagonal stone step",
+      "descRu": "Резной каменный колодец-цистерна вера да поццо / фонтан на северной венецианской площади кампо",
+      "role": "hero",
+      "zone": "north campo square",
+      "sizeM": [
+        2.2,
+        2.2,
+        1.55
+      ],
+      "material": "carved weathered Istrian limestone, damp moss grooves, bronze spout",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 6500,
+      "placement": "perimeter_n_we",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Marble012",
+        "Rock058",
+        "Moss002",
+        "water_ripple"
+      ],
+      "sourcingKeys": [
+        "reuse-mint-stone-fountain",
+        "fab-hebe-fountain"
+      ]
+    },
+    {
+      "key": "carved-palazzo-archway-door",
+      "nameRu": "Резной каменный портал палаццо",
+      "nameEn": "Carved Renaissance stone doorway portal with oak door",
+      "descEn": "photorealistic arched carved stone Renaissance palazzo entrance doorway with heavy paneled dark walnut doors, bronze lion-head knockers and water-gate stone steps",
+      "descRu": "Каменный арочный входной портал венецианского палаццо с тяжёлыми створками и ступенями к воде",
+      "role": "hero",
+      "zone": "palazzo ground floors (N/W/E)",
+      "sizeM": [
+        2.4,
+        0.8,
+        3.4
+      ],
+      "material": "carved Istrian limestone arch, aged walnut panels, patinated bronze hardware",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 7500,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Marble012",
+        "Wood051",
+        "Metal008"
+      ],
+      "sourcingKeys": [
+        "sf-diamond-house-door",
+        "reuse-is-arched-entry-door",
+        "ph-large-castle-door"
+      ]
+    },
+    {
+      "key": "doges-palace-relief-column",
+      "nameRu": "Резная готическая колонна с барельефом",
+      "nameEn": "Carved Venetian Gothic relief corner sculpture column",
+      "descEn": "photorealistic photogrammetry Renaissance Venetian limestone sculptural corner relief inspired by the Doge's Palace and Bridge of Sighs framing the North palazzo arcade",
+      "descRu": "Аутентичный венецианский резной угловой барельеф в духе Дворца дожей (фотограмметрия реальной Венеции) на северной аркаде",
+      "role": "hero",
+      "zone": "north palazzo arcade",
+      "sizeM": [
+        1.2,
+        1.2,
+        3.6
+      ],
+      "material": "carved weathered Istrian limestone, subtle salt patina",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 8500,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Marble012",
+        "plaster_stone_wall_01"
+      ],
+      "sourcingKeys": [
+        "sf-venice-bridge-of-sighs-relief"
+      ]
+    },
+    {
+      "key": "rooftop-altana-terrace",
+      "nameRu": "Кровельная деревянная терраса альтана",
+      "nameEn": "Venetian wooden rooftop altana viewing terrace",
+      "descEn": "photorealistic traditional Venetian slatted timber rooftop deck (altana) supported on brick piers over terracotta roof tiles with weathered wooden railings and potted terracotta herbs",
+      "descRu": "Традиционная венецианская деревянная площадка-альтана поверх черепичной крыши на северном и западном фасадах",
+      "role": "hero",
+      "zone": "palazzo rooftops (N/W)",
+      "sizeM": [
+        3.8,
+        2.6,
+        1.3
+      ],
+      "material": "sun-bleached weathered oak planks, brick pier supports, clay pots",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 4200,
+      "placement": "perimeter_n_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Bricks094"
+      ],
+      "sourcingKeys": [
+        "proc-altana-terrace"
+      ]
+    },
+    {
+      "key": "wrought-iron-courtyard-gate",
+      "nameRu": "Кованые ворота дворика корте",
+      "nameEn": "Ornate Venetian wrought-iron courtyard gate",
+      "descEn": "photorealistic tall black wrought-iron Renaissance courtyard gate with scrollwork cresting closing off a shadowed side passage off the main canal",
+      "descRu": "Кованые решётчатые ворота венецианского дворика корте между фасадами палаццо",
+      "role": "hero",
+      "zone": "west and east side alleys",
+      "sizeM": [
+        2.8,
+        0.25,
+        3.0
+      ],
+      "material": "forged black iron with salt-air rust patina",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 6800,
+      "placement": "perimeter_n_we",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Metal029",
+        "Metal038",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "reuse-ph-large-iron-gate"
+      ]
+    },
+    {
+      "key": "canal-cafe-table-set",
+      "nameRu": "Столик и стулья венецианской остерии",
+      "nameEn": "Waterside Venetian osteria timber table and chairs",
+      "descEn": "photorealistic weathered dark-timber and wrought-iron café table with paired wooden chairs set on the cobblestone fondamenta quay beside a warm lantern",
+      "descRu": "Столик и стулья венецианской прибрежной остерии на западной и восточной набережных",
+      "role": "dressing",
+      "zone": "west and east fondamenta",
+      "sizeM": [
+        1.6,
+        1.6,
+        0.85
+      ],
+      "material": "weathered stained wood, painted wrought iron, linen napkin",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 4500,
+      "placement": "perimeter_we_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal029",
+        "Fabric061"
+      ],
+      "sourcingKeys": [
+        "ph-outdoor-table-chair-set-01",
+        "ph-gallinera-table",
+        "ph-gallinera-chair"
+      ]
+    },
+    {
+      "key": "terracotta-olive-planter",
+      "nameRu": "Терракотовый вазон с лавром и геранью",
+      "nameEn": "Aged terracotta urn planter with Mediterranean foliage",
+      "descEn": "photorealistic hand-thrown Tuscan/Venetian terracotta clay planter pot and marble urn filled with dark evergreen laurel sprigs and trailing muted crimson geraniums",
+      "descRu": "Терракотовые кадки и мраморные вазоны с вечнозелёной зеленью и цветами на балконах, мостах и набережных",
+      "role": "dressing",
+      "zone": "balconies, bridges and quays",
+      "sizeM": [
+        0.72,
+        0.72,
+        0.82
+      ],
+      "material": "aged terracotta clay with white salt efflorescence, dark soil, matte foliage",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3400,
+      "placement": "perimeter_all",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "terracotta_floor_tiles",
+        "Marble012",
+        "LeafSet024",
+        "Ground076"
+      ],
+      "sourcingKeys": [
+        "ph-planter-pot-clay",
+        "ph-potted-plant-01",
+        "fab-marble-vase-001",
+        "reuse-fab-flowers-pots"
+      ]
+    },
+    {
+      "key": "window-flower-planter-box",
+      "nameRu": "Балконный ящик с вьющимися цветами",
+      "nameEn": "Weathered timber balcony planter box with trailing greenery",
+      "descEn": "photorealistic weathered timber window-sill planter box packed with lush dark trailing ivy and muted crimson blossoms mounted along stucco palazzo sills",
+      "descRu": "Деревянные цветочные ящики на подоконниках и балконах палаццо",
+      "role": "dressing",
+      "zone": "palazzo windows and balconies",
+      "sizeM": [
+        1.1,
+        0.35,
+        0.45
+      ],
+      "material": "weathered wood slats, dark loam, trailing ivy leaves",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2800,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph-planter-box-01",
+        "ph-planter-box-02",
+        "reuse-fab-vine-plants"
+      ]
+    },
+    {
+      "key": "palazzo-climbing-ivy",
+      "nameRu": "Вьющийся плющ на каменных стенах",
+      "nameEn": "Trailing Mediterranean ivy on weathered Venetian plaster",
+      "descEn": "photorealistic dark green climbing ivy curtains draping over cracked stucco courtyard walls, arched bridge abutments and marble balustrades",
+      "descRu": "Куртины вьющегося плюща на выветренных стенах палаццо и устоях арочных мостов",
+      "role": "dressing",
+      "zone": "palazzo walls and bridge piers",
+      "sizeM": [
+        2.4,
+        0.4,
+        3.2
+      ],
+      "material": "deep matte ivy leaf cards, woody climbing stems",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_n_we",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Bark012",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "reuse-fab-vine-plants"
+      ]
+    },
+    {
+      "key": "venetian-cargo-barrels",
+      "nameRu": "Бочки венецианского вина и масла",
+      "nameEn": "Weathered oak Mediterranean wine and olive-oil casks",
+      "descEn": "photorealistic damp oak merchant wine barrels with forged iron hoops stacked beside canal landing docks and osteria cellars (<=22.5 UU on South quay)",
+      "descRu": "Дубовые купеческие бочки вина на пристанях каналов и у входа в остерию (≤22.5 UU на южном крае)",
+      "role": "dressing",
+      "zone": "canal docks and osteria alleys",
+      "sizeM": [
+        0.7,
+        0.7,
+        0.75
+      ],
+      "material": "aged wine-stained oak staves, corroded iron hoops",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3200,
+      "placement": "perimeter_we_s",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph-wine-barrel-01",
+        "ph-wooden-barrels-01"
+      ]
+    },
+    {
+      "key": "merchant-cargo-crates",
+      "nameRu": "Купеческие ящики с пряностями",
+      "nameEn": "Slatted wooden Venetian merchant shipping crates",
+      "descEn": "photorealistic weathered timber Venetian trading crates bound with iron corner bands and rope handles piled along canal quays (<=21 UU in South near-band)",
+      "descRu": "Деревянные купеческие ящики с пряностями и стеклом Мурано на пристани и набережных (≤21 UU)",
+      "role": "dressing",
+      "zone": "south dock and west quay",
+      "sizeM": [
+        0.85,
+        0.85,
+        0.7
+      ],
+      "material": "weathered pine slats, dark iron straps, hemp rope",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2800,
+      "placement": "perimeter_we_s",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "reuse-ph-wooden-crate-02",
+        "ph-wooden-crate-01"
+      ]
+    },
+    {
+      "key": "leaning-canal-ladder",
+      "nameRu": "Приставная деревянная лестница у палаццо",
+      "nameEn": "Weathered timber maintenance ladder leaning on stucco wall",
+      "descEn": "photorealistic weathered wooden builder's ladder leaning against an ochre Venetian stucco canal wall (echoing the leaning wooden ladder visible in the SE quarter of venice.png)",
+      "descRu": "Деревянная приставная лестница у стены палаццо (точная микродеталь из юго-восточного квартала на эскизе venice.png!)",
+      "role": "dressing",
+      "zone": "east and south-east canal walls",
+      "sizeM": [
+        0.55,
+        0.25,
+        3.1
+      ],
+      "material": "sun-weathered timber rails and worn rungs",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 1800,
+      "placement": "perimeter_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Planks023A"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-ladder"
+      ]
+    },
+    {
+      "key": "marble-campo-bench",
+      "nameRu": "Скамья венецианской набережной",
+      "nameEn": "Weathered stone and timber Venetian promenade bench",
+      "descEn": "photorealistic low weathered bench positioned along the Istrian-stone fondamenta promenade (height 24 UU <= 25 UU near-band cap)",
+      "descRu": "Низкая скамья вдоль каменной набережной фондамента (высота 24 UU — строго в лимите южной ближней полосы)",
+      "role": "dressing",
+      "zone": "south and side promenades",
+      "sizeM": [
+        1.8,
+        0.6,
+        0.8
+      ],
+      "material": "aged painted wood slats, weathered stone/iron legs",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2800,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks023A",
+        "Marble012",
+        "Metal029"
+      ],
+      "sourcingKeys": [
+        "ph-painted-wooden-bench"
+      ]
+    },
+    {
+      "key": "copper-palazzo-gutter",
+      "nameRu": "Медный водосток венецианской крыши",
+      "nameEn": "Patinated copper rooftop gutter and downspout",
+      "descEn": "photorealistic oxidized verdigris-copper Venetian eaves guttering and wall downspouts breaking flat stucco vertical walls above canals",
+      "descRu": "Патинированные медные жёлоба и вертикальные водостоки на фасадах палаццо над каналами",
+      "role": "dressing",
+      "zone": "palazzo facades (N/W/E)",
+      "sizeM": [
+        0.3,
+        0.3,
+        5.2
+      ],
+      "material": "oxidized verdigris copper, dark iron wall brackets",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal008",
+        "Metal029"
+      ],
+      "sourcingKeys": [
+        "ph-modular-metal-gutter"
+      ]
+    },
+    {
+      "key": "classical-palazzo-statue",
+      "nameRu": "Мраморная нишевая статуя палаццо",
+      "nameEn": "Weathered Renaissance marble palazzo alcove statue and bust",
+      "descEn": "photorealistic carved Renaissance marble figure and classical portrait bust set in shadowed stucco façade niches and courtyard corners",
+      "descRu": "Резная мраморная статуя и бюст в фасадных нишах северных венецианских палаццо",
+      "role": "dressing",
+      "zone": "north palazzo facade niches",
+      "sizeM": [
+        0.75,
+        0.75,
+        1.85
+      ],
+      "material": "aged veined white Carrara marble, subtle lichen patina",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 5200,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Marble012",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph-gothic-statue",
+        "ph-marble-bust-01"
+      ]
+    },
+    {
+      "key": "venetian-carnival-mask-display",
+      "nameRu": "Венецианская карнавальная маска в витрине",
+      "nameEn": "Gilded Venetian carnival mask workshop display",
+      "descEn": "photorealistic structured-light scanned Renaissance Venetian carnival mask finished in antique ivory, gold leaf and crimson lacquer displayed outside an artisan workshop window",
+      "descRu": "Подлинный оптический скан венецианской карнавальной маски с позолотой в витрине ремесленной лавки",
+      "role": "dressing",
+      "zone": "west artisan shopfront",
+      "sizeM": [
+        0.35,
+        0.25,
+        0.45
+      ],
+      "material": "gesso plaster, antique gold leaf, aged crimson lacquer",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2400,
+      "placement": "perimeter_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal042A",
+        "Plaster004"
+      ],
+      "sourcingKeys": [
+        "sf-venetian-mask-colored"
+      ]
+    },
+    {
+      "key": "venetian-wine-bottles-crate",
+      "nameRu": "Бутыли венецианского вина в корзине",
+      "nameEn": "Glass Venetian wine bottles and wicker market baskets",
+      "descEn": "photorealistic dark green blown-glass Venetian wine bottles nested beside woven willow market baskets on an osteria table and canal pier",
+      "descRu": "Тёмно-зелёные стеклянные бутыли вина и плетёные корзины на пристани и столике остерии",
+      "role": "dressing",
+      "zone": "osteria tables and south pier",
+      "sizeM": [
+        0.65,
+        0.65,
+        0.52
+      ],
+      "material": "dark olive blown glass, cork stoppers, woven willow wicker",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2600,
+      "placement": "perimeter_we_s",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wicker008A",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph-wine-bottles-01",
+        "ph-wicker-basket-01"
+      ]
+    },
+    {
+      "key": "ceramic-amphora-urn",
+      "nameRu": "Глазурованная венецианская амфора",
+      "nameEn": "Glazed Renaissance terracotta oil amphora",
+      "descEn": "photorealistic weathered clay and glazed ceramic Mediterranean storage amphorae grouped by cellar steps and bridgeheads",
+      "descRu": "Глиняные и глазурованные средиземноморские амфоры у ступеней подвалов и набережной",
+      "role": "dressing",
+      "zone": "canal steps and bridge piers",
+      "sizeM": [
+        0.48,
+        0.48,
+        0.68
+      ],
+      "material": "weathered terracotta and aged majolica glaze",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2000,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "terracotta_floor_tiles",
+        "Plaster004"
+      ],
+      "sourcingKeys": [
+        "ph-ceramic-vase-01",
+        "ph-ceramic-vase-02"
+      ]
+    },
+    {
+      "key": "venetian-sidesword-trophy",
+      "nameRu": "Венецианская шпага скьявона у входа",
+      "nameEn": "Renaissance Venetian infantry sidesword display",
+      "descEn": "photorealistic 16th-century Venetian Renaissance basket-hilt sidesword (spada da lato / schiavona) leaning beside a merchant guard booth as a subtle thematic nod to Blackbeard and duels in the canals",
+      "descRu": "Ренессансная венецианская шпага у сторожевой арки палаццо — тонкий дуэльный акцент",
+      "role": "dressing",
+      "zone": "east canal watch arch",
+      "sizeM": [
+        0.22,
+        0.22,
+        1.05
+      ],
+      "material": "polished steel blade, blackened forged steel hilt, leather grip",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2800,
+      "placement": "perimeter_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal012",
+        "Metal038",
+        "Leather030"
+      ],
+      "sourcingKeys": [
+        "sf-venetian-sidesword"
+      ]
+    },
+    {
+      "key": "canal-mooring-ring-lifebuoy",
+      "nameRu": "Причальный круг и канатные бухты",
+      "nameEn": "Weathered cork lifebuoy and coiled canal mooring rope",
+      "descEn": "photorealistic salt-weathered canvas-wrapped cork harbor lifebuoy (muted cream/crimson, no clipping) and damp coiled hemp gondola line on the low South landing dock (<=22 UU)",
+      "descRu": "Потёртый причальный круг и бухта пенькового каната на южном деревянном причале (≤22 UU)",
+      "role": "dressing",
+      "zone": "south landing pier",
+      "sizeM": [
+        0.72,
+        0.72,
+        0.24
+      ],
+      "material": "weathered canvas, damp hemp rope, rusted iron ring",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Fabric061",
+        "Rope001",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph-lifebuoy"
+      ]
+    },
+    {
+      "key": "gilded-artisan-wall-mirror",
+      "nameRu": "Позолоченное венецианское зеркало-вывеска",
+      "nameEn": "Ornate gilded Venetian mirror frame shopfront plaque",
+      "descEn": "photorealistic antique gilt carved wood Venetian mirror frame mounted as a glassmaker's workshop emblem beneath a glowing palazzo wall lamp",
+      "descRu": "Резная позолоченная рама венецианской зеркальной мастерской под фасадным фонарём",
+      "role": "dressing",
+      "zone": "north and west artisan shops",
+      "sizeM": [
+        0.75,
+        0.14,
+        1.05
+      ],
+      "material": "tarnished antique gold leaf on carved wood, dark aged mercury glass",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2800,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal042A",
+        "Wood066"
+      ],
+      "sourcingKeys": [
+        "ph-ornate-mirror-01",
+        "reuse-ph-fancy-picture-frame-02"
+      ]
+    },
+    {
+      "key": "coastal-limestone-canal-footing",
+      "nameRu": "Известняковые устои и камни канала",
+      "nameEn": "Weathered Adriatic limestone canal footing blocks",
+      "descEn": "photorealistic stratified pale-grey Adriatic limestone foundation ledges protruding at the canal waterline beneath palazzi and bridges",
+      "descRu": "Выветренные известняковые устои и фундаментные блоки у ватерлинии каналов",
+      "role": "dressing",
+      "zone": "canal waterlines",
+      "sizeM": [
+        1.8,
+        1.2,
+        0.65
+      ],
+      "material": "weathered Adriatic limestone, wet green algae base",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2800,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rock058",
+        "Moss002",
+        "Leaking013A"
+      ],
+      "sourcingKeys": [
+        "fab-realistic-limestone-rocks",
+        "ph-stone-01"
+      ]
+    },
+    {
+      "key": "lagoon-cypress-accent",
+      "nameRu": "Садовый кипарис венецианского дворика",
+      "nameEn": "Mediterranean walled-garden cypress and bay laurel tree",
+      "descEn": "photorealistic slender Mediterranean cypress and courtyard bay-laurel greenery rising behind a walled Venetian palazzo garden on the far NW/NE corners",
+      "descRu": "Стройный средиземноморский кипарис и зелень закрытого венецианского сада за дальними углами палаццо",
+      "role": "animated",
+      "zone": "far north-west and north-east walled gardens",
+      "sizeM": [
+        2.2,
+        2.2,
+        6.2
+      ],
+      "material": "furrowed warm bark, dense deep Mediterranean evergreen foliage",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 42000,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph-island-tree-02",
+        "ph-shrub-03"
+      ]
+    },
+    {
+      "key": "canal-waterline-moss-decal",
+      "nameRu": "Декали водорослевой ватерлинии и сырости",
+      "nameEn": "Venetian canal green-algae waterline and damp plaster decals",
+      "descEn": "photorealistic DBuffer decals adding authentic Venetian green lagoon tide-line algae, salt efflorescence, damp brick seepage and wet flagstone sheen along canal embankments and steps",
+      "descRu": "DBuffer-декали зелёной венецианской ватерлинии, солевых высолов и сырых потёков на камне набережных и штукатурке фасадов (≤1 UU)",
+      "role": "dressing",
+      "zone": "all canal walls and quays",
+      "sizeM": [
+        2.6,
+        1.6,
+        0.02
+      ],
+      "material": "wet green lagoon algae, white salt crust, damp roughness mask",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 120,
+      "placement": "perimeter_all",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Moss002",
+        "Leaking013A",
+        "Leaking012A",
+        "water_ripple"
+      ],
+      "sourcingKeys": [
+        "proc-waterline-decal"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "streets-of-novigrad",
+  "boardName": "Streets of Novigrad",
+  "boardNameRu": "Улицы Новиграда",
+  "set": "The Witcher - Realms Fall",
+  "scrapedId": 26,
+  "deTopology": {
+    "field": "StreetsOfNovigrad",
+    "cells": 34,
+    "zones": 8,
+    "starts": 4
+  },
+  "heroes": [
+    "Eredin",
+    "Philippa",
+    "Yennefer & Triss"
+  ],
+  "whyChosenRu": "Городская арена набора The Witcher: Realms Fall — Вольный Город Новиград, столица магов, купцов и охотников на колдуний. 34 клетки, 8 плотных городских зон (городской канал с лодками, каменный арочный мост, рыночная площадь с палатками, терракотовые крыши, гавань с краном и тесные брусчатые переулки).",
+  "moodRu": "Фотореалистичная потёртая средневековая PBR-диорама Вольного Города Новиграда в промозглые сумерки после дождя: плотная фахверковая застройка с нависающими этажами и крутой терракотовой черепицей, закопчённые дымящие трубы, мокрая гранитная брусчатка, тёмный судоходный канал с деревянными набережными, лодками и арочным каменным мостом, полотняные рыночные прилавки, доска объявлений с ведьмачьими заказами, средневековая виселица и пылающие жаровни Вечного Огня в контрасте с прохладным туманом Понтара.",
+  "paletteHex": [
+    "#182430",
+    "#358081",
+    "#b1c5bd",
+    "#2b8c55",
+    "#9cb354",
+    "#e4b433",
+    "#c6522e",
+    "#9e553d",
+    "#aa7381",
+    "#ff9840",
+    "#86b8dc"
+  ],
+  "lightingRu": "Влажные сумерки Новиграда (EV100 = 2.05, DX12/SM6 + Lumen, по принципу Soho Review-28 + Marmoreal): холодный сумеречно-лунный ключ 3.4 lux [-55,30,0] ([0.58, 0.71, 0.96]) + низкое сланцевое небо 2.65 + широкий pontar-moon-pool (210 cd) над полем. Ровно 5 наружных безтеневых источников (6/6 бюджета) — 4 тёплых городских пула (#FF943C–#FFA84E, 42–66 cd) у северного моста/жаровни Вечного Огня, западного рынка, ЮЗ таверны и СВ башни гавани, плюс 1 холодный водный акцент восточного канала (#86B8DC, 44 cd), защищающий критическую пару зон orange↔brown (исходный ΔE76 = 23.59!) от янтарного слияния. HeroLight (Ch1, litPedestal=false): ключ 6.5 lux #FFF0E0 + холодный рим 3.2 lux #B2D0FF.",
+  "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18, как Marmoreal ENV-U16 и Soho Review-28: 8K зарегистрированная плита города + AnimMask RGBA + 42 внешних 3D-пропса с планом отката в lit3d при T5 > 6 px). Север (-Y, 202.33 UU): плотный ряд фахверковых домов Новиграда с терракотовой черепицей, дымоходами, центральным каменным арочным мостом-воротами, вывеской таверны и жаровней Вечного Огня; Запад (-X, 310.33 UU): брусчатая рыночная площадь с полотняными прилавками, доской объявлений, каменным колодцем, телегой и швартовкой лодки в канале; Восток (+X, 310.33 UU): портовая набережная с деревянным портовым краном-колесом, сторожевой башней, виселицей охотников на ведьм и складами; Юг (+Y, 112.33 UU, строго ≤ 25 UU): каменная набережная с парапетным бордюром (спуск до -250 UU в туман), причальными тумбами, канатами, низкими ящиками и решётками стоков.",
+  "scopeNoteRu": "Производственный чертёж, аудит локации/освещения/VFX/SFX и каталог проверенных бесплатных 3D-ассетов (audit.md + props.json + sourcing.json). Топология, S08ArtBoardProfiles.json и EnvLayouts в этом проходе не редактируются; файл status.json не создаётся до старта производства.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/OqAKWrYtZfMHeEVSjihgi.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "topologyStatus": {
+    "compiledTopologyExists": false,
+    "graphJsonExists": false,
+    "ueProfileExists": false,
+    "expectedFixturePath": "backend/prisma/fixtures/boards/streets-of-novigrad.topology.json",
+    "expectedGraphPath": "docs/art-pipeline/map-kits/streets-of-novigrad/streets-of-novigrad.graph.json",
+    "expectedUeProfileId": "streets-of-novigrad-authored",
+    "specialRulesNoteRu": "Стандартная однослойная городская арена Unmatched (34 клетки, 8 зон, 4 старта, без односторонних стрелок и секретных проходов; подтверждено правилами The Witcher: Realms Fall). Высокая плотность мультизоновых клеток вдоль канала и юго-восточных переулков (brown+pink+green-dark)."
+  },
+  "lightingSpec": {
+    "profileIdDraft": "novigrad-dusk",
+    "exposureEv100": 2.05,
+    "directional": {
+      "rotation": [-55, 30, 0],
+      "intensityLux": 3.4,
+      "colorLinear": [0.58, 0.71, 0.96],
+      "csmDistanceUU": 3600
+    },
+    "sky": {
+      "intensity": 2.65,
+      "colorLinear": [0.55, 0.68, 0.96]
+    },
+    "pointLightCount": 6,
+    "pointLightBudgetMax": 6,
+    "heroLight": {
+      "keyLux": 6.5,
+      "keyColorSrgb": "#FFF0E0",
+      "rimLux": 3.2,
+      "rimColorSrgb": "#B2D0FF",
+      "litPedestal": false
+    },
+    "mapGrade": {
+      "nightEV": -0.26,
+      "nightSaturation": 0.86,
+      "lift": 1.48,
+      "nightTintLinear": [0.98, 1.0, 1.03],
+      "maskSaturation": 1.42,
+      "liftSaturation": 1.24,
+      "maskInverseTintLinear": [1.01, 1.0, 0.95]
+    },
+    "fog": {
+      "colorLinear": [0.15, 0.21, 0.31],
+      "density": 0.25,
+      "heightFalloff": 0.24,
+      "heightZ": -270,
+      "startDistanceUU": 2860,
+      "endDistanceUU": 6400,
+      "maxOpacity": 0.65
+    }
+  },
+  "vfxMotionSpec": {
+    "backdropDefault": "paste",
+    "fallbackMode": "lit3d",
+    "animMaskChannels": {
+      "R": "Synced street lantern, tavern sconce, recessed half-timber window & Eternal Fire brazier flicker (amp 0.09-0.32)",
+      "G": "Courtyard tree canopy, market tent awning & Novigrad guild banner wind sway (ampPx 0.35 @ 0.26 Hz)",
+      "B": "Damp Pontar river mist drifting over canal exits & South embankment drop (opacity 0.22, #1A2838)",
+      "A": "Outer Niagara spawn zones (chimney woodsmoke, Eternal Fire embers, subtle canal drizzle mist)"
+    },
+    "niagaraEmitters": [
+      "NS_Env_NovigradChimneySmoke (soft pale-slate hearth woodsmoke rising from North terracotta chimneys, never red, <=30 particles)",
+      "NS_Env_EternalFireBrazier (layered Stylish_Fire_VFX core+tongues + golden embers at North plaza brazier, built-in lights OFF)",
+      "NS_Env_NovigradCanalMist (low creeping twilight vapor over W/E canal channels & South stone drop, opacity 0.20)",
+      "NS_Env_NovigradLanternMotes (subtle warm moth/ash dust specks near outer lanterns >= 80 UU from board, <=20 particles)"
+    ],
+    "actorSways": [
+      "canal-wooden-skiff (gentle canal water bob & roll 1.8 deg @ 0.31 Hz, frozen in -Bench & reducedMotion)",
+      "tavern-hanging-sign (iron-chain breeze swing 1.6 deg @ 0.44 Hz)",
+      "novigrad-guild-banner (WPO cloth flutter via MPC_EnvScene @ 0.36 Hz)"
+    ]
+  },
+  "ambienceSfxSpec": {
+    "bus": "Ambience (60% default, -4 dB combat, -10 dB pause, muted in -Bench & reducedMotion)",
+    "stereoBed": "90 s seamless loop (-38 LUFS): muted distant evening medieval city murmur across stone canals + gentle water lap against timber pilings + cool breeze across slate and clay roofs",
+    "pointOneShotsMax3": [
+      "Distant Novigrad church bell toll & harbor gull cry across Pontar mist (pan +0.55, NE harbor, every 55-120 s, -32 LUFS)",
+      "Eternal Fire brazier wood crackle & creaking iron tavern signboard in breeze (pan -0.20 / -0.55, every 18-44 s, -30 LUFS)",
+      "Wooden canal skiff hull knock & harbor crane rope creak (pan +0.62, East quay, every 28-65 s, -31 LUFS)"
+    ],
+    "musicCompatibility": "Tonic A minor/Dorian lively-yet-gritty Northern Kingdoms medieval tavern lute, hurdy-gurdy & bowed fiddle compatibility; leave >6 kHz open for fire crackle/breeze and carve 220-600 Hz cleanly for distant bell & canal water; zero shouts, sword draws, or crowd screams confusable with combat cues."
+  }
+}

@@ -1,0 +1,1901 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "globe-theatre",
+  "boardName": "Globe Theatre",
+  "boardNameRu": "Театр «Глобус»",
+  "updatedAt": "2026-12-04",
+  "auditDoc": "docs/art-pipeline/map-kits/globe-theatre/audit.md",
+  "propsFile": "docs/art-pipeline/map-kits/globe-theatre/props.json",
+  "policy": {
+    "realismBar": "Photorealistic weathered 1599 Elizabethan Bankside London PBR diorama matching Marmoreal ENV-U16 tactile density (aged oak framing, cracked lime wattle-and-daub, thick wheat-reed thatch roughness 0.65-0.92, forged iron braziers & rich theatrical props; zero cartoon or flat low-poly meshes).",
+    "aiPolicy": "Strict NoAI exclusion: zero Quixel Megascans/Megaplants, zero Fab NoAI packs (Megaplant_Library, StyleHex_Studio, Glowbox3D), zero Sketchfab noai/createdwithai models (AI-generated CC0 skull/altar models f2855a87 & 7c28d490 explicitly rejected!).",
+    "sketchfabPreImportGate": "All Sketchfab candidates passed live v3 search license=by + tag filtering (0 noai/stylized/cartoon/createdwithai tags) and live sketchfab.com/oembed HTTP 200 verification on 2026-12-04. Prior to asset download, verify full v3/models/<uid> description for zero hidden NoAI clauses; if any listing fails, fall back to the paired CC0 Poly Haven / Blender asset.",
+    "meshContract": "UM_FBX_v1: base-center pivot (minZ=0), +X front, +Y width, +Z up, NoCollision, Nanite OFF, DirectX normal (flip G from glTF nor_gl), calibrated for fixed EV100 = 2.05."
+  },
+  "excludedNoAiPacks": [
+    {
+      "name": "Tomb Lord's Greatsword (f2855a87) & Cursed Altar (7c28d490) — noobozkurt",
+      "source": "Sketchfab (ai-generated / createdwithai tag)",
+      "reason": "Tagged 'ai-generated' / 'createdwithai' during 2026-12-04 live API audit — strictly rejected."
+    },
+    {
+      "name": "Quixel Megascans Tudor Timber / Megaplant_Library / StyleHex_Studio / Glowbox3D",
+      "source": "Fab / Quixel NoAI",
+      "reason": "NoAI license restriction — strictly forbidden in default layouts and AI-reviewed renders."
+    }
+  ],
+  "reusedProjectAssets": {
+    "materialLibraryCC0": [
+      {
+        "id": "Wood051",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Planks023A",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Bark012",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Grass005",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Moss002",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Ground076",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "LeafSet024",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "PavingStones138",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Rock058",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Marble012",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal038",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal009",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal012",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal042A",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal048A",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal008",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Leather030",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Fabric030",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Fabric061",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      }
+    ],
+    "installedCc0Models": [
+      {
+        "key": "reuse-ph-tree-small-02",
+        "slug": "tree_small_02",
+        "title": "Tree Small 02",
+        "author": "Rico Cilliers",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/tree_small_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackage": "/Game/EnvKit/MapKitLibrary/tree_small_02/SM_MapKit_CanopyTree",
+        "targetPropKeys": [
+          "bankside-english-oak-tree"
+        ]
+      },
+      {
+        "key": "reuse-ph-shrub-02",
+        "slug": "shrub_02",
+        "title": "Shrub 02",
+        "author": "Rico Cilliers",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/shrub_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "bankside-meadow-shrubs-hedges"
+        ]
+      },
+      {
+        "key": "reuse-ph-fern-02",
+        "slug": "fern_02",
+        "title": "Fern 02",
+        "author": "Rob Tuytel, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/fern_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "bankside-meadow-shrubs-hedges"
+        ]
+      },
+      {
+        "key": "reuse-ph-grass-medium-02",
+        "slug": "grass_medium_02",
+        "title": "Grass Medium 02",
+        "author": "Rico Cilliers",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/grass_medium_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "bankside-meadow-shrubs-hedges"
+        ]
+      },
+      {
+        "key": "reuse-ph-rock-moss-set-01",
+        "slug": "rock_moss_set_01",
+        "title": "Rock Moss Set 01",
+        "author": "Kless Gyzen",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/rock_moss_set_01",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "weathered-meadow-rocks"
+        ]
+      },
+      {
+        "key": "reuse-ph-stone-fire-pit",
+        "slug": "stone_fire_pit",
+        "title": "Stone Fire Pit",
+        "author": "Sebastian Platen",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/stone_fire_pit",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "wayward-sisters-cauldron-hearth"
+        ]
+      },
+      {
+        "key": "reuse-ph-wooden-crate-02",
+        "slug": "wooden_crate_02",
+        "title": "Wooden Crate 02",
+        "author": "James Ray Cock, Jurita Burger",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/wooden_crate_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "theatrical-prop-crates"
+        ]
+      },
+      {
+        "key": "reuse-ph-wooden-chair-01",
+        "slug": "WoodenChair_01",
+        "title": "Wooden Chair 01",
+        "author": "Jake Mobley",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/WoodenChair_01",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "elizabethan-gallery-chairs-stools"
+        ]
+      },
+      {
+        "key": "reuse-ph-chandelier-03",
+        "slug": "Chandelier_03",
+        "title": "Chandelier 03",
+        "author": "Kirill Sannikov",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/Chandelier_03",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "wrought-iron-candle-chandelier"
+        ],
+        "reworkNotes": "Re-material metal frame to blackened wrought iron Metal038 for Tudor gallery chandelier."
+      }
+    ],
+    "installedFabAiAllowedPacks": [
+      {
+        "key": "reuse-fab-stylish-fire-vfx",
+        "title": "Stylish Fire VFX (Free asset)",
+        "author": "VfxSTOCK",
+        "sourceLibrary": "Fab (Content/Stylish_Fire_VFX)",
+        "listingUrl": "https://www.fab.com/listings/01e8534c-5877-4ce2-8948-9a696100de11",
+        "license": "Fab Standard Personal (AI-allowed)",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "elizabethan-iron-cresset-brazier",
+          "tudor-wall-torch-sconce"
+        ],
+        "reworkNotes": "Sarpedon P9 layered fire recipe (NS_Stylish_Fire_4 core + _1 tongues + _2 smoke) for cresset braziers & wall torches; built-in Niagara lights OFF."
+      },
+      {
+        "key": "reuse-fab-free-niagara",
+        "title": "Free Niagara Particles (CC BY 4.0)",
+        "author": "SoftTofuVFX",
+        "sourceLibrary": "Fab (Content/FreeParticle_SoftTofu)",
+        "listingUrl": "https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c",
+        "license": "CC BY 4.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "elizabethan-iron-cresset-brazier",
+          "bankside-english-oak-tree"
+        ],
+        "reworkNotes": "NS_Sparkling_Noise for subtle brazier/torch embers (NS_Env_GlobeEmbers) and rare twilight fairy-motes near Titania's East Bankside oaks (strictly outside frame)."
+      },
+      {
+        "key": "reuse-fab-vine-plants",
+        "title": "Vine_Plants",
+        "author": "Gairisa",
+        "sourceLibrary": "Fab (Content/Vine_Plants)",
+        "listingUrl": "https://www.fab.com/listings/23286ced-250a-4720-bb61-9017fbdc2446",
+        "license": "Fab Standard Personal (AI-allowed)",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "tudor-climbing-ivy-walls"
+        ]
+      }
+    ]
+  },
+  "externalFreeModels": [
+    {
+      "key": "ph-antique-estoc",
+      "slug": "antique_estoc",
+      "title": "Antique Estoc",
+      "author": "James Ray Cock, Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/antique_estoc",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "stage-prop-weapon-rack"
+      ],
+      "reworkNotes": "Authentic Renaissance/Elizabethan dueling sword (estoc/rapier) for Hamlet backstage weapon rack."
+    },
+    {
+      "key": "ph-wooden-axe-02",
+      "slug": "wooden_axe_02",
+      "title": "Wooden Axe 02",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_axe_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "stage-prop-weapon-rack"
+      ],
+      "reworkNotes": "Secondary medieval theatre stage prop weapon."
+    },
+    {
+      "key": "ph-marble-bust-01",
+      "slug": "marble_bust_01",
+      "title": "Marble Bust 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/marble_bust_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "shakespeare-classical-bust"
+      ],
+      "reworkNotes": "Classical marble bust mirroring the backstage stone bust visible in globe-theatre.webp."
+    },
+    {
+      "key": "ph-gothic-statue",
+      "slug": "gothic_statue",
+      "title": "Gothic Statue",
+      "author": "Benny Weimer",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/gothic_statue",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "gothic-stone-stage-statue"
+      ],
+      "reworkNotes": "Tall stone theatrical prop statue outside backstage entry."
+    },
+    {
+      "key": "ph-treasure-chest",
+      "slug": "treasure_chest",
+      "title": "Treasure Chest",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/treasure_chest",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "tiring-house-costume-trunk"
+      ],
+      "reworkNotes": "Domed iron-strapped Elizabethan wardrobe/prop chest."
+    },
+    {
+      "key": "ph-standing-chalkboard-01",
+      "slug": "standing_chalkboard_01",
+      "title": "Standing Chalkboard 01",
+      "author": "ParzivalCG",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/standing_chalkboard_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "playbill-announcement-board"
+      ],
+      "reworkNotes": "Re-skin board face with parchment Paper003 Elizabethan playbills (Hamlet / Midsummer Night's Dream)."
+    },
+    {
+      "key": "ph-wooden-stool-01",
+      "slug": "wooden_stool_01",
+      "title": "Wooden Stool 01",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_stool_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "elizabethan-gallery-chairs-stools"
+      ],
+      "reworkNotes": "Rustic Elizabethan wooden theatre stool variant A."
+    },
+    {
+      "key": "ph-wooden-stool-02",
+      "slug": "wooden_stool_02",
+      "title": "Wooden Stool 02",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_stool_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "elizabethan-gallery-chairs-stools"
+      ],
+      "reworkNotes": "Rustic three-legged wooden gallery stool variant B."
+    },
+    {
+      "key": "ph-folding-wooden-stool",
+      "slug": "folding_wooden_stool",
+      "title": "Folding Wooden Stool",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/folding_wooden_stool",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "elizabethan-gallery-chairs-stools"
+      ],
+      "reworkNotes": "Compact folding Tudor camp stool for backstage/boxes."
+    },
+    {
+      "key": "ph-painted-wooden-bench",
+      "slug": "painted_wooden_bench",
+      "title": "Painted Wooden Bench",
+      "author": "Kirill Sannikov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/painted_wooden_bench",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "theatre-gallery-oak-bench"
+      ],
+      "reworkNotes": "Stained dark oak spectator bench (24 UU <= 25 UU South cap)."
+    },
+    {
+      "key": "ph-wooden-picnic-table",
+      "slug": "wooden_picnic_table",
+      "title": "Wooden Picnic Table",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_picnic_table",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "theatre-gallery-oak-bench"
+      ],
+      "reworkNotes": "Extract plank timber bench & trestle for Bankside yard."
+    },
+    {
+      "key": "ph-chandelier-01",
+      "slug": "Chandelier_01",
+      "title": "Chandelier 01",
+      "author": "Kirill Sannikov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/Chandelier_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "wrought-iron-candle-chandelier"
+      ],
+      "reworkNotes": "Iron candle ring chandelier alternative under North gallery roof."
+    },
+    {
+      "key": "ph-lantern-chandelier-01",
+      "slug": "lantern_chandelier_01",
+      "title": "Lantern Chandelier 01",
+      "author": "Kirill Sannikov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/lantern_chandelier_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "wrought-iron-candle-chandelier"
+      ],
+      "reworkNotes": "Hanging wrought-iron lantern chandelier for covered portico."
+    },
+    {
+      "key": "ph-wooden-lantern-01",
+      "slug": "wooden_lantern_01",
+      "title": "Wooden Lantern 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_lantern_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "tudor-gate-lantern"
+      ],
+      "reworkNotes": "Rustic Tudor timber-and-iron doorway lantern."
+    },
+    {
+      "key": "ph-lantern-01",
+      "slug": "Lantern_01",
+      "title": "Lantern 01",
+      "author": "Rajil Jose Macatangay",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/Lantern_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "tudor-gate-lantern"
+      ],
+      "reworkNotes": "Metal hurricane/watchman lantern beside ticket door."
+    },
+    {
+      "key": "ph-street-lamp-02",
+      "slug": "street_lamp_02",
+      "title": "Street Lamp 02",
+      "author": "Josh Dean",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/street_lamp_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "tudor-gate-lantern"
+      ],
+      "reworkNotes": "Forged wall bracket lantern for outer timber playhouse walls."
+    },
+    {
+      "key": "ph-large-castle-door",
+      "slug": "large_castle_door",
+      "title": "Large Castle Door",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/large_castle_door",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "playhouse-oak-entry-door"
+      ],
+      "reworkNotes": "Iron-studded oak double doors for Bankside playhouse gates."
+    },
+    {
+      "key": "ph-wooden-barrels-01",
+      "slug": "wooden_barrels_01",
+      "title": "Wooden Barrels 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_barrels_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "bankside-tavern-ale-barrels"
+      ],
+      "reworkNotes": "Weathered oak ale barrels for Bankside tavern stall & South lane."
+    },
+    {
+      "key": "ph-wine-barrel-01",
+      "slug": "wine_barrel_01",
+      "title": "Wine Barrel 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wine_barrel_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "bankside-tavern-ale-barrels"
+      ],
+      "reworkNotes": "Secondary Tudor sack-wine cask."
+    },
+    {
+      "key": "ph-wooden-crate-01",
+      "slug": "wooden_crate_01",
+      "title": "Wooden Crate 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_crate_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "theatrical-prop-crates"
+      ],
+      "reworkNotes": "Slatted backstage prop crate paired with installed wooden_crate_02."
+    },
+    {
+      "key": "ph-wooden-table-01",
+      "slug": "WoodenTable_01",
+      "title": "Wooden Table 01",
+      "author": "Ethan Place",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/WoodenTable_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "backstage-script-desk"
+      ],
+      "reworkNotes": "Heavy oak playwright & prompter's trestle table."
+    },
+    {
+      "key": "ph-wooden-table-02",
+      "slug": "WoodenTable_02",
+      "title": "Wooden Table 02",
+      "author": "Fran Calvente",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/WoodenTable_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "backstage-script-desk"
+      ],
+      "reworkNotes": "Secondary backstage prop table."
+    },
+    {
+      "key": "ph-decorative-book-set-01",
+      "slug": "decorative_book_set_01",
+      "title": "Decorative Book Set 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/decorative_book_set_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "leather-quarto-folio-stack",
+        "backstage-script-desk"
+      ],
+      "reworkNotes": "Leather-bound Elizabethan playbooks & folio stacks."
+    },
+    {
+      "key": "ph-brass-candleholders",
+      "slug": "brass_candleholders",
+      "title": "Brass Candleholders",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_candleholders",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "elizabethan-tallow-candlestands",
+        "backstage-script-desk"
+      ],
+      "reworkNotes": "Tarnished brass stage candlesticks."
+    },
+    {
+      "key": "ph-wooden-candlestick",
+      "slug": "wooden_candlestick",
+      "title": "Wooden Candlestick",
+      "author": "Josh Dean",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_candlestick",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "elizabethan-tallow-candlestands"
+      ],
+      "reworkNotes": "Turned dark oak gallery candlestick."
+    },
+    {
+      "key": "ph-brass-goblets",
+      "slug": "brass_goblets",
+      "title": "Brass Goblets",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_goblets",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "tavern-goblets-and-pitcher"
+      ],
+      "reworkNotes": "Antique brass banquet goblets (Hamlet stage chalice)."
+    },
+    {
+      "key": "ph-metal-jug",
+      "slug": "metal_jug",
+      "title": "Metal Jug",
+      "author": "Anzor Lezhava",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/metal_jug",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "tavern-goblets-and-pitcher"
+      ],
+      "reworkNotes": "Hammered metal Bankside tavern pitcher."
+    },
+    {
+      "key": "ph-carved-wooden-plate",
+      "slug": "carved_wooden_plate",
+      "title": "Carved Wooden Plate",
+      "author": "Jan Martens",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/carved_wooden_plate",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "tavern-goblets-and-pitcher"
+      ],
+      "reworkNotes": "Turned wooden trencher plate."
+    },
+    {
+      "key": "ph-wooden-bowl-01",
+      "slug": "wooden_bowl_01",
+      "title": "Wooden Bowl 01",
+      "author": "Oliver Harries",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bowl_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "tavern-goblets-and-pitcher"
+      ],
+      "reworkNotes": "Turned wooden bowl prop."
+    },
+    {
+      "key": "ph-wooden-bucket-01",
+      "slug": "wooden_bucket_01",
+      "title": "Wooden Bucket 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bucket_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "stage-fire-watch-bucket"
+      ],
+      "reworkNotes": "Oak fire-watch water bucket beside braziers."
+    },
+    {
+      "key": "ph-wicker-basket-01",
+      "slug": "wicker_basket_01",
+      "title": "Wicker Basket 01",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wicker_basket_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "wicker-prop-baskets"
+      ],
+      "reworkNotes": "Woven willow hazelnut/apple vendor baskets."
+    },
+    {
+      "key": "ph-brass-pot-01",
+      "slug": "brass_pot_01",
+      "title": "Brass Pot 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_pot_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "wayward-sisters-cauldron-hearth"
+      ],
+      "reworkNotes": "Re-material with blackened cast iron Metal038 as Macbeth witch cauldron prop over stone_fire_pit."
+    },
+    {
+      "key": "ph-island-tree-01",
+      "slug": "island_tree_01",
+      "title": "Island Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/island_tree_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "bankside-english-oak-tree"
+      ],
+      "reworkNotes": "Broadleaf oak canopy complementing installed tree_small_02."
+    },
+    {
+      "key": "ph-shrub-01",
+      "slug": "shrub_01",
+      "title": "Shrub 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "bankside-meadow-shrubs-hedges"
+      ],
+      "reworkNotes": "English meadow shrub cluster A."
+    },
+    {
+      "key": "ph-shrub-04",
+      "slug": "shrub_04",
+      "title": "Shrub 04",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_04",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "bankside-meadow-shrubs-hedges"
+      ],
+      "reworkNotes": "Low English hedgerow bush B."
+    },
+    {
+      "key": "ph-stone-01",
+      "slug": "stone_01",
+      "title": "Stone 01",
+      "author": "Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/stone_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "weathered-meadow-rocks"
+      ],
+      "reworkNotes": "Low riverside sandstone boundary rocks."
+    },
+    {
+      "key": "fab-medieval-village-props",
+      "title": "Medieval Village Props – Furniture, Containers & Clutter",
+      "author": "DuplexG",
+      "sourceLibrary": "Fab Free (AI-allowed shortlist)",
+      "listingUrl": "https://www.fab.com/listings/b8fc5a33-8dce-48d1-8175-1015aa4c9436",
+      "license": "Fab Standard Personal (AI-allowed)",
+      "aiAllowed": true,
+      "format": "UE5 uasset",
+      "targetPropKeys": [
+        "tiring-house-costume-trunk"
+      ],
+      "reworkNotes": "Verified aiForbidden=false in fab-free-assets-shortlist-2026-10-01.json; supplies additional realistic Tudor chests, crates & village clutter."
+    },
+    {
+      "key": "sf-st-bartholomews-gatehouse",
+      "uid": "921c4b566c174448a88dee9344cdb2e5",
+      "title": "St Bartholomew’s Gatehouse",
+      "author": "artfletch",
+      "authorName": "artfletch",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/921c4b566c174448a88dee9344cdb2e5",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 1237024,
+      "targetPropKeys": [
+        "tudor-gallery-wall-bay"
+      ],
+      "reworkNotes": "Authentic London photogrammetry of 1595 Elizabethan half-timbered St Bartholomew's Gatehouse (built 4 yrs before Globe!); extract timber-and-plaster facade bays (<=24k tris) and cap with reed thatch."
+    },
+    {
+      "key": "sf-hamlet-facade-left",
+      "uid": "707f26fd46704bd3898ba3f553a5047a",
+      "title": "Hamlet Facade Left",
+      "author": "lee.johansson",
+      "authorName": "Lee Johansson",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/707f26fd46704bd3898ba3f553a5047a",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 85018,
+      "targetPropKeys": [
+        "tudor-gallery-wall-bay"
+      ],
+      "reworkNotes": "Substance Painter PBR Tudor timber facade literally themed for Hamlet; decimate <=16k tris for flank gallery wall variety."
+    },
+    {
+      "key": "sf-oatlands-tudor-carving",
+      "uid": "d74fe57bb6e04a218280415d40ad34d8",
+      "title": "Oatlands Park Fireplace",
+      "author": "glasgowmuseums",
+      "authorName": "glasgowmuseums",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/d74fe57bb6e04a218280415d40ad34d8",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 95330,
+      "targetPropKeys": [
+        "tudor-carved-oak-mantel-screen",
+        "heavens-painted-stage-pillar"
+      ],
+      "reworkNotes": "Genuine Glasgow Museums 3D scan of 16th-century Tudor carved oak timberwork; retopo/bake <=6.5k tris."
+    },
+    {
+      "key": "sf-middle-age-noble-house",
+      "uid": "a1e53ba0833444fea23369ff38316282",
+      "title": "Middle age noble house",
+      "author": "skodvirr",
+      "authorName": "Skodvirr",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/a1e53ba0833444fea23369ff38316282",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 33736,
+      "targetPropKeys": [
+        "tudor-gallery-wall-bay"
+      ],
+      "reworkNotes": "Half-timbered Renaissance building; extract flank timber wall & dormer sections (<=14k tris)."
+    },
+    {
+      "key": "sf-medieval-half-timbered",
+      "uid": "55df021409ac4fd28e908932e7574624",
+      "title": "Medieval Half Timbered House",
+      "author": "digital_lance",
+      "authorName": "digital_lance",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/55df021409ac4fd28e908932e7574624",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 31684,
+      "targetPropKeys": [
+        "tudor-gallery-wall-bay"
+      ],
+      "reworkNotes": "Secondary half-timbered Elizabethan Bankside adjacent house (<=14k tris)."
+    },
+    {
+      "key": "sf-shakespeare-bust",
+      "uid": "ce24c6f89911447e82e098aec4c6e54e",
+      "title": "ShakesPeare Berlin, opposite DOB",
+      "author": "farbentrost",
+      "authorName": "farbentrost",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/ce24c6f89911447e82e098aec4c6e54e",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 63238,
+      "targetPropKeys": [
+        "shakespeare-classical-bust"
+      ],
+      "reworkNotes": "Bronze Shakespeare sculpture photogrammetry scan; decimate <=5.2k tris, mount on oak plinth."
+    },
+    {
+      "key": "sf-ten-polearms",
+      "uid": "31f7cd2d75914dc2af54a360039a1a05",
+      "title": "10 Polearms",
+      "author": "Gintoki1234",
+      "authorName": "Gintoki1234",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/31f7cd2d75914dc2af54a360039a1a05",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 27531,
+      "targetPropKeys": [
+        "stage-prop-weapon-rack"
+      ],
+      "reworkNotes": "Extract medieval halberd & ceremonial trident (<=2.8k tris) mirroring the golden polearm in the West Pit of globe-theatre.webp."
+    },
+    {
+      "key": "sf-medieval-wall-torch",
+      "uid": "77db436da2844cbfb4dde0bb9b396835",
+      "title": "Medieval Wall Torch",
+      "author": "Kigha",
+      "authorName": "Kigha",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/77db436da2844cbfb4dde0bb9b396835",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 1748,
+      "targetPropKeys": [
+        "tudor-wall-torch-sconce"
+      ],
+      "reworkNotes": "Photoreal game-ready 1.7k-face wall torch; attach Stylish_Fire_VFX layered flame."
+    },
+    {
+      "key": "sf-iron-brazier-short",
+      "uid": "7e9e83d1abc24113adec8b9c1ec3a7bb",
+      "title": "Brazier_short",
+      "author": "ddorsey",
+      "authorName": "ddorsey",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/7e9e83d1abc24113adec8b9c1ec3a7bb",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 1420,
+      "targetPropKeys": [
+        "elizabethan-iron-cresset-brazier"
+      ],
+      "reworkNotes": "Game-ready 1.4k-face rusted forged-iron fire brazier."
+    },
+    {
+      "key": "sf-iron-brazier-tall",
+      "uid": "1e1d14f791dc4196acc413f4a727b759",
+      "title": "Brazier",
+      "author": "Gatturnart",
+      "authorName": "Just-Peeps",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/1e1d14f791dc4196acc413f4a727b759",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 3388,
+      "targetPropKeys": [
+        "elizabethan-iron-cresset-brazier"
+      ],
+      "reworkNotes": "PBR 3.3k-face tall standing iron cresset brazier for courtyard entrances."
+    },
+    {
+      "key": "sf-worn-medieval-banner",
+      "uid": "5f20fa1e87fb4042822356cc489bd984",
+      "title": "Worn Medieval Banner",
+      "author": "LewisBaker",
+      "authorName": "LewisBaker",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/5f20fa1e87fb4042822356cc489bd984",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 416,
+      "targetPropKeys": [
+        "globe-playhouse-flag-pole"
+      ],
+      "reworkNotes": "Clean 416-face Substance Painter worn banner; re-tint crimson-and-gold Globe playhouse flag with WPO wind."
+    },
+    {
+      "key": "sf-long-banner",
+      "uid": "1b9956e1c98742a5bab251d81ac364ff",
+      "title": "Long Banner",
+      "author": "awenram",
+      "authorName": "awramos",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/1b9956e1c98742a5bab251d81ac364ff",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 2080,
+      "targetPropKeys": [
+        "globe-playhouse-flag-pole",
+        "velvet-stage-curtain-drape"
+      ],
+      "reworkNotes": "2k-face hanging fabric banner for gallery arras drapes & turret flag."
+    },
+    {
+      "key": "sf-medieval-wooden-cart",
+      "uid": "c4ee19920e9b45aaa6ebe37839b1ad2a",
+      "title": "Medieval wooden cart",
+      "author": "rakutin",
+      "authorName": "rakutin",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/c4ee19920e9b45aaa6ebe37839b1ad2a",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 11388,
+      "targetPropKeys": [
+        "players-prop-wagon-cart"
+      ],
+      "reworkNotes": "Substance Painter PBR 11k-face wooden cart; decimate <=7.8k tris, dress with rolled scenery canvas & prop crates."
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "key": "ph-tex-thatch-roof-angled",
+      "id": "thatch_roof_angled",
+      "title": "Thatch Roof Angled",
+      "author": "Rob Tuytel, Dimitrios Savva",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/thatch_roof_angled",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Authentic Elizabethan wheat-reed thatched roof slopes crowning the Globe galleries"
+    },
+    {
+      "key": "ph-tex-reed-roof-03",
+      "id": "reed_roof_03",
+      "title": "Reed Roof 03",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/reed_roof_03",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Secondary aged reed thatch variation for North hut turret eaves"
+    },
+    {
+      "key": "ph-tex-medieval-wood",
+      "id": "medieval_wood",
+      "title": "Medieval Wood",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/medieval_wood",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Adzed dark 16th-century English oak beams & half-timbered gallery framing"
+    },
+    {
+      "key": "ph-tex-oak-wood-planks",
+      "id": "oak_wood_planks",
+      "title": "Oak Wood Planks",
+      "author": "Dimitrios Savva",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/oak_wood_planks",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Stage planks, gallery balustrades, benches and prompter's desk"
+    },
+    {
+      "key": "ph-tex-medieval-wall-01",
+      "id": "medieval_wall_01",
+      "title": "Medieval Wall 01",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/medieval_wall_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Weathered stone-and-plaster painted scenic castle flat texture"
+    },
+    {
+      "key": "ph-tex-medieval-red-brick",
+      "id": "medieval_red_brick",
+      "title": "Medieval Red Brick",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/medieval_red_brick",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Handmade Tudor red brickwork for the Globe's foundation plinth"
+    },
+    {
+      "key": "ph-tex-plaster-brick-01",
+      "id": "plaster_brick_01",
+      "title": "Plaster Brick 01",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/plaster_brick_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Exposed brick patches beneath crumbling lime plaster on lower bays"
+    },
+    {
+      "key": "ph-tex-white-plaster-rough-01",
+      "id": "white_plaster_rough_01",
+      "title": "White Plaster Rough 01",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/white_plaster_rough_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Matte lime-washed wattle-and-daub infill panels (capped <=205 sRGB)"
+    },
+    {
+      "key": "ph-tex-damaged-plaster",
+      "id": "damaged_plaster",
+      "title": "Damaged Plaster",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/damaged_plaster",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Aged cracked wattle-and-daub variation breaking façade uniformity"
+    },
+    {
+      "key": "ph-tex-cobblestone-floor-02",
+      "id": "cobblestone_floor_02",
+      "title": "Cobblestone Floor 02",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/cobblestone_floor_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Uneven damp Southwark Bankside lane cobblestones"
+    },
+    {
+      "key": "ph-tex-grassy-cobblestone",
+      "id": "grassy_cobblestone",
+      "title": "Grassy Cobblestone",
+      "author": "Dario Barresi, Charlotte Baglioni",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/grassy_cobblestone",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Natural transition from Bankside cobbled path into surrounding English meadow"
+    },
+    {
+      "key": "ph-tex-velour-velvet",
+      "id": "velour_velvet",
+      "title": "Velour Velvet",
+      "author": "colormass, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/velour_velvet",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Rich plum and crimson velvet gallery arras curtains & costume fabric"
+    },
+    {
+      "key": "ph-tex-quatrefoil-jacquard",
+      "id": "quatrefoil_jacquard_fabric",
+      "title": "Quatrefoil Jacquard Fabric",
+      "author": "colormass, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/quatrefoil_jacquard_fabric",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Elizabethan gold-embroidered brocade trim for royal gallery hangings"
+    },
+    {
+      "key": "ph-tex-rough-linen",
+      "id": "rough_linen",
+      "title": "Rough Linen",
+      "author": "colormass, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rough_linen",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Painted canvas stage scenery flats & vendor basket liners"
+    },
+    {
+      "key": "ph-tex-hessian-230",
+      "id": "hessian_230",
+      "title": "Hessian 230",
+      "author": "colormass, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/hessian_230",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Coarse burlap sacking & prop-cart tarpaulins"
+    },
+    {
+      "key": "acg-tex-thatchedroof001a",
+      "id": "ThatchedRoof001A",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=ThatchedRoof001A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Deep-relief medieval thatch normal & roughness for roof ridges & straw decals"
+    },
+    {
+      "key": "acg-tex-thatchedroof002a",
+      "id": "ThatchedRoof002A",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=ThatchedRoof002A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Weathered darker thatch shade for damp shaded northern eaves"
+    },
+    {
+      "key": "acg-tex-paper003",
+      "id": "Paper003",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Paper003",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Creased handmade Elizabethan rag paper for playbills & playwright scripts"
+    },
+    {
+      "key": "acg-tex-rope001",
+      "id": "Rope001",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rope001",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Twisted hemp rigging ropes for the Globe 'Heavens' stage machinery & flag halyard"
+    },
+    {
+      "key": "acg-tex-wicker008a",
+      "id": "Wicker008A",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Wicker008A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Woven willow hazelnut & apple vendor baskets"
+    },
+    {
+      "key": "acg-tex-leaking013a",
+      "id": "Leaking013A",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Leaking013A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "DBuffer rainwater drip streaks under thatched eaves on lime-washed plaster"
+    }
+  ],
+  "blenderProceduralAssets": [
+    {
+      "key": "proc-thatched-eaves",
+      "propKey": "thatched-playhouse-roof-eaves",
+      "reason": "Polygonal canted wheat-reed thatch roof bays matching the 12/16-sided Globe silhouette & upper hut turret.",
+      "pbrMaterials": [
+        "thatch_roof_angled",
+        "reed_roof_03",
+        "ThatchedRoof001A",
+        "ThatchedRoof002A",
+        "Moss002"
+      ]
+    },
+    {
+      "key": "proc-tudor-balustrade",
+      "propKey": "tudor-turned-gallery-balustrade",
+      "reason": "Modular turned Elizabethan oak gallery railing bays & staircase banisters.",
+      "pbrMaterials": [
+        "oak_wood_planks",
+        "medieval_wood",
+        "Wood051"
+      ]
+    },
+    {
+      "key": "proc-scenic-stage-flats",
+      "propKey": "painted-scenery-castle-flat",
+      "reason": "Braced timber theatrical flats (castle battlement & woodland cutouts directly matching West/East Pit props on globe-theatre.webp).",
+      "pbrMaterials": [
+        "Planks023A",
+        "rough_linen",
+        "medieval_wall_01",
+        "LeafSet024"
+      ]
+    },
+    {
+      "key": "proc-bankside-lane-south",
+      "propKey": "bankside-cobble-lane-south",
+      "reason": "Uneven Bankside cobblestone lane & low oak rail strictly capped <=22 UU along South near-band.",
+      "pbrMaterials": [
+        "cobblestone_floor_02",
+        "grassy_cobblestone",
+        "PavingStones138",
+        "oak_wood_planks"
+      ]
+    },
+    {
+      "key": "proc-tudor-brick-plinth",
+      "propKey": "brick-plinth-foundation-curb",
+      "reason": "Modular Tudor red-brick base plinth beneath polygonal half-timbered gallery walls.",
+      "pbrMaterials": [
+        "medieval_red_brick",
+        "plaster_brick_01",
+        "Moss002"
+      ]
+    },
+    {
+      "key": "proc-stage-rope-coils",
+      "propKey": "stage-rigging-rope-coils",
+      "reason": "Curve-extruded coiled hemp rigging lines & oak pulley block (<=12 UU in South rim).",
+      "pbrMaterials": [
+        "Rope001",
+        "Wood051"
+      ]
+    },
+    {
+      "key": "proc-bankside-decal",
+      "propKey": "bankside-mud-straw-decal",
+      "reason": "DBuffer decals of Bankside mud, scattered thatch straw & fallen oak leaves.",
+      "pbrMaterials": [
+        "Ground076",
+        "ThatchedRoof001A",
+        "LeafSet024",
+        "Leaking013A"
+      ]
+    }
+  ],
+  "customTripoShortlist": [],
+  "propAcquisitionMap": {
+    "tudor-gallery-wall-bay": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-st-bartholomews-gatehouse",
+        "sf-hamlet-facade-left",
+        "sf-middle-age-noble-house",
+        "sf-medieval-half-timbered"
+      ],
+      "materialIds": [
+        "medieval_wood",
+        "white_plaster_rough_01",
+        "damaged_plaster",
+        "oak_wood_planks",
+        "Metal038"
+      ]
+    },
+    "thatched-playhouse-roof-eaves": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-thatched-eaves",
+        "ph-tex-thatch-roof-angled",
+        "acg-tex-thatchedroof001a"
+      ],
+      "materialIds": [
+        "thatch_roof_angled",
+        "reed_roof_03",
+        "ThatchedRoof001A",
+        "ThatchedRoof002A",
+        "Moss002"
+      ]
+    },
+    "globe-playhouse-flag-pole": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-worn-medieval-banner",
+        "sf-long-banner"
+      ],
+      "materialIds": [
+        "Fabric030",
+        "Fabric061",
+        "Wood051",
+        "Rope001"
+      ]
+    },
+    "heavens-painted-stage-pillar": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-oatlands-tudor-carving",
+        "proc-tudor-balustrade"
+      ],
+      "materialIds": [
+        "oak_wood_planks",
+        "Marble012",
+        "Metal042A",
+        "Wood051"
+      ]
+    },
+    "elizabethan-iron-cresset-brazier": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-iron-brazier-short",
+        "sf-iron-brazier-tall",
+        "reuse-fab-stylish-fire-vfx"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Bark012"
+      ]
+    },
+    "tudor-wall-torch-sconce": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-medieval-wall-torch",
+        "reuse-fab-stylish-fire-vfx"
+      ],
+      "materialIds": [
+        "Metal009",
+        "Wood051",
+        "Fabric030"
+      ]
+    },
+    "tudor-turned-gallery-balustrade": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-tudor-balustrade",
+        "ph-tex-oak-wood-planks"
+      ],
+      "materialIds": [
+        "oak_wood_planks",
+        "medieval_wood",
+        "Wood051"
+      ]
+    },
+    "tiring-house-costume-trunk": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-treasure-chest",
+        "fab-medieval-village-props"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal038",
+        "Metal048A",
+        "velour_velvet"
+      ]
+    },
+    "players-prop-wagon-cart": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-medieval-wooden-cart"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Metal009",
+        "hessian_230"
+      ]
+    },
+    "painted-scenery-castle-flat": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-scenic-stage-flats"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "rough_linen",
+        "medieval_wall_01",
+        "LeafSet024"
+      ]
+    },
+    "shakespeare-classical-bust": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-marble-bust-01",
+        "sf-shakespeare-bust"
+      ],
+      "materialIds": [
+        "Marble012",
+        "Metal008",
+        "Wood051"
+      ]
+    },
+    "bankside-english-oak-tree": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse-ph-tree-small-02",
+        "ph-island-tree-01"
+      ],
+      "materialIds": [
+        "Bark012",
+        "LeafSet024",
+        "Moss002"
+      ]
+    },
+    "bankside-cobble-lane-south": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-bankside-lane-south",
+        "ph-tex-cobblestone-floor-02",
+        "ph-tex-grassy-cobblestone"
+      ],
+      "materialIds": [
+        "cobblestone_floor_02",
+        "grassy_cobblestone",
+        "PavingStones138",
+        "oak_wood_planks"
+      ]
+    },
+    "playbill-announcement-board": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-standing-chalkboard-01"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Paper003",
+        "Metal009"
+      ]
+    },
+    "elizabethan-gallery-chairs-stools": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wooden-stool-01",
+        "ph-wooden-stool-02",
+        "ph-folding-wooden-stool",
+        "reuse-ph-wooden-chair-01"
+      ],
+      "materialIds": [
+        "Wood051",
+        "oak_wood_planks",
+        "Fabric030"
+      ]
+    },
+    "theatre-gallery-oak-bench": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-painted-wooden-bench",
+        "ph-wooden-picnic-table"
+      ],
+      "materialIds": [
+        "oak_wood_planks",
+        "Wood051"
+      ]
+    },
+    "wrought-iron-candle-chandelier": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse-ph-chandelier-03",
+        "ph-chandelier-01",
+        "ph-lantern-chandelier-01"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal048A"
+      ]
+    },
+    "tudor-gate-lantern": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wooden-lantern-01",
+        "ph-lantern-01",
+        "ph-street-lamp-02"
+      ],
+      "materialIds": [
+        "Metal009",
+        "Wood051",
+        "Metal048A"
+      ]
+    },
+    "stage-prop-weapon-rack": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-antique-estoc",
+        "sf-ten-polearms",
+        "ph-wooden-axe-02"
+      ],
+      "materialIds": [
+        "Metal012",
+        "Metal042A",
+        "Wood051",
+        "Leather030"
+      ]
+    },
+    "playhouse-oak-entry-door": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-large-castle-door"
+      ],
+      "materialIds": [
+        "oak_wood_planks",
+        "Metal038",
+        "Metal009"
+      ]
+    },
+    "bankside-tavern-ale-barrels": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wooden-barrels-01",
+        "ph-wine-barrel-01"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal009"
+      ]
+    },
+    "theatrical-prop-crates": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse-ph-wooden-crate-02",
+        "ph-wooden-crate-01"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Metal009"
+      ]
+    },
+    "backstage-script-desk": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-wooden-table-01",
+        "ph-wooden-table-02",
+        "ph-decorative-book-set-01",
+        "ph-brass-candleholders"
+      ],
+      "materialIds": [
+        "oak_wood_planks",
+        "Leather030",
+        "Paper003",
+        "Metal048A"
+      ]
+    },
+    "tudor-carved-oak-mantel-screen": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-oatlands-tudor-carving"
+      ],
+      "materialIds": [
+        "medieval_wood",
+        "Wood051"
+      ]
+    },
+    "velvet-stage-curtain-drape": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-long-banner",
+        "ph-tex-velour-velvet",
+        "ph-tex-quatrefoil-jacquard"
+      ],
+      "materialIds": [
+        "velour_velvet",
+        "quatrefoil_jacquard_fabric",
+        "Metal038"
+      ]
+    },
+    "bankside-meadow-shrubs-hedges": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse-ph-shrub-02",
+        "reuse-ph-fern-02",
+        "reuse-ph-grass-medium-02",
+        "ph-shrub-01",
+        "ph-shrub-04"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Grass005",
+        "Moss002",
+        "Ground076"
+      ]
+    },
+    "tudor-climbing-ivy-walls": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse-fab-vine-plants"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Bark012"
+      ]
+    },
+    "brick-plinth-foundation-curb": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-tudor-brick-plinth",
+        "ph-tex-medieval-red-brick"
+      ],
+      "materialIds": [
+        "medieval_red_brick",
+        "plaster_brick_01",
+        "Moss002"
+      ]
+    },
+    "tavern-goblets-and-pitcher": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-brass-goblets",
+        "ph-metal-jug",
+        "ph-carved-wooden-plate",
+        "ph-wooden-bowl-01"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Metal038",
+        "Wood051"
+      ]
+    },
+    "leather-quarto-folio-stack": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-decorative-book-set-01"
+      ],
+      "materialIds": [
+        "Leather030",
+        "Paper003",
+        "Metal042A"
+      ]
+    },
+    "gothic-stone-stage-statue": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-gothic-statue"
+      ],
+      "materialIds": [
+        "Marble012",
+        "Rock058"
+      ]
+    },
+    "stage-fire-watch-bucket": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wooden-bucket-01"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal009"
+      ]
+    },
+    "wicker-prop-baskets": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wicker-basket-01"
+      ],
+      "materialIds": [
+        "Wicker008A",
+        "Fabric061"
+      ]
+    },
+    "elizabethan-tallow-candlestands": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-brass-candleholders",
+        "ph-wooden-candlestick"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Wood051"
+      ]
+    },
+    "weathered-meadow-rocks": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse-ph-rock-moss-set-01",
+        "ph-stone-01"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Moss002"
+      ]
+    },
+    "wayward-sisters-cauldron-hearth": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "reuse-ph-stone-fire-pit",
+        "ph-brass-pot-01"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Rock058",
+        "Moss002"
+      ]
+    },
+    "stage-rigging-rope-coils": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-stage-rope-coils",
+        "acg-tex-rope001"
+      ],
+      "materialIds": [
+        "Rope001",
+        "Wood051"
+      ]
+    },
+    "bankside-mud-straw-decal": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-bankside-decal"
+      ],
+      "materialIds": [
+        "Ground076",
+        "ThatchedRoof001A",
+        "LeafSet024",
+        "Leaking013A"
+      ]
+    }
+  }
+}

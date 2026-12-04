@@ -1,0 +1,56 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "king-solomons-mine",
+  "boardName": "King Solomon's Mine",
+  "boardNameRu": "Копи царя Соломона",
+  "set": "Houdini vs. The Genie",
+  "deTopology": {
+    "field": "KingSolomonsMine",
+    "cells": 29,
+    "zones": 7,
+    "starts": 2,
+    "secretPassageSpaces": 6
+  },
+  "heroes": [
+    "Harry Houdini",
+    "The Genie"
+  ],
+  "whyChosenRu": "Уникальная компактная дуэльная доска набора Houdini vs. The Genie (1337×742 px, 29 клеток, 7 зон, 6 клеток с тайными ходами) — легендарные подземные сокровищницы и золотые копи царя Соломона с карстовыми пропастями, верёвочными мостами, изумрудным гротом и духом приключенческой экспедиции начала XX века.",
+  "moodRu": "Таинственная подземная пещера-сокровищница с золотыми жилами и древним храмом царя Соломона: на севере — резной каменный портал, впускающий сноп тёплого золотого света в багровый мозаичный зал; на северо-западе — горы золотых монет, сундуки и пробитые в скале тайные ходы с замочными скважинами; на северо-востоке — креплёная брёвнами шахта с ржавыми рельсами, вагонеткой, динамитом и кирками; на юго-востоке — затопленный изумрудно-бирюзовый подземный грот со сталагмитами и кристаллами; в центре и на юге — бездонная чёрная расселина с каменным круглым алтарём и шаткими верёвочными мостами.",
+  "paletteHex": [
+    "#161414",
+    "#42291A",
+    "#7A2032",
+    "#AE7E3A",
+    "#DEC492",
+    "#4D6071",
+    "#66635F",
+    "#6F8B79"
+  ],
+  "lightingRu": "Драматичное подземное пещерное освещение по принципу Мармореали (EV100 = 2.05, min=max=4.14106): 1 направленный холодно-нейтральный ключ [-55,30,0] 3.1 lux [0.68,0.76,0.92] + низкий пещерный SkyLight 2.1 [0.50,0.62,0.82] + строго 6 точечных источников без теней (1 верхний луч света cavern-shaft-fill 235 cd r=1200 UU над полем + 5 локальных практиков за рамой: тёплый золотой сноп северного портала solomon-portal-sunbeam 78 cd #FFD07A, тёплый факел СЗ сокровищницы vault-torch-nw 54 cd #FF983E, шахтная лампа СВ тоннеля shaft-lantern-ne 48 cd #FFA84C, факел ЮЗ экспедиции tunnel-torch-sw 50 cd #FF923B и прохладный изумрудно-бирюзовый отсвет подземного грота grotto-emerald-pool 46 cd #54D2B8 на ЮВ). Свет миниатюр heroLight Channel 1 (key 7.5 lux #FFF2DC, rim 3.75 lux #98DCE0, litPedestal: false). Критические пары blue↔gray (исх. 15.16) и gray↔green (19.69) разводятся за счёт калибровки BC 4K + maskSaturation 1.42.",
+  "backdropRu": "Рекомендуемый режим — paste (T_KingSolomonsMine_ConceptPlateB 8064×4536 + AnimMask RGBA) с 38 внешними 3D PBR-пропсами по периметру (опция lit3d при необходимости глубоких объёмных скальных теней). Компактная 2p-плита 1337×742 px (891.333 × 494.667 UU) даёт расширенные полки подноса T2 (Север 243.67 UU, Юг 153.67 UU, Запад/Восток 310.33 UU). Вся ближняя южная кромка (Y > 271.33, |X| < 469.67) строго ≤ 25 UU, обрываясь отвесной скалой в чёрную пропасть Z = -280 UU.",
+  "scopeNoteRu": "Полный визуальный аудит компактного эскиза Houdini vs. The Genie (1337×742 px), официальный разбор правил 6 клеток Тайных ходов (Secret Passages), 38-пропсовый фотореалистичный пещерно-шахтный PBR-комплект и 100% проверенный каталог бесплатных CC0/CC-BY/AI-allowed ассетов (включая CC0-сталагмиты/кварц/чаши, шахтную вагонетку, рельсы, верёвочные мосты и лампу Джинна; 0 кредитов Tripo, 0 NoAI-паков).",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/m05jiTT66JWG0Zjtoxvz8.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "blueprint": {
+    "updatedAt": "2026-12-04",
+    "role": "full_visual_audit",
+    "benchmark": "Marmoreal (ENV-U16 / GD-058)",
+    "recommendedBackdropMode": "paste",
+    "fallbackBackdropMode": "lit3d",
+    "pointLightBudget": 6,
+    "audioTonic": "A (A Harmonic Minor / subterranean resonant strings, brass & echoing chimes, 78-86 BPM)",
+    "ambientPointSfxMax": 3,
+    "propCounts": {
+      "total": 38,
+      "reuse_existing": 0,
+      "free_direct": 22,
+      "free_kitbash": 10,
+      "blender_procedural": 6,
+      "custom_tripo": 0
+    }
+  }
+}

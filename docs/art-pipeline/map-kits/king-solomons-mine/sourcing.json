@@ -1,0 +1,2752 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "king-solomons-mine",
+  "boardName": "King Solomon's Mine",
+  "boardNameRu": "Копи царя Соломона",
+  "set": "Houdini vs. The Genie",
+  "updatedAt": "2026-12-04",
+  "auditDoc": "docs/art-pipeline/map-kits/king-solomons-mine/audit.md",
+  "propsFile": "docs/art-pipeline/map-kits/king-solomons-mine/props.json",
+  "qaPolicy": {
+    "realismBar": "Photorealistic weathered PBR subterranean ancient treasure cavern and 1910s gold-mine diorama (matching Marmoreal ENV-U16 richness; zero cartoon/stylized/flat low-poly meshes).",
+    "aiCompliance": "Strict NoAI exclusion: zero Quixel Megascans/Megaplants, zero StyleHex_Studio, zero Megaplant_Library, zero Glowbox3D. Every external model verified CC0-1.0, CC BY 4.0, or AI-allowed Fab Personal.",
+    "sketchfabPreImportGate": "All Sketchfab candidates passed live v3 search isDownloadable=true, CC0/CC-BY license, non-stylized tags/description filtering AND live oEmbed HTTP 200 verification (2026-12-04). Mandatory pre-import gate: re-verify /v3/models/<uid> tags array has zero noai tag before downloading; CC0 Poly Haven / procedural fallbacks documented.",
+    "importContract": "UM_FBX_v1: base-center pivot (minZ = 0), +X front, +Y width, +Z up, NoCollision, Nanite OFF, DirectX normal (flip G from nor_gl), roughness calibrated for EV100 = 2.05."
+  },
+  "excludedNoAiPacks": [
+    {
+      "name": "Quixel Megascans Cave Rocks / Mines / Crystals / Barrels",
+      "source": "Fab / Quixel (Content/Megaplant_Library)",
+      "reason": "NoAI license restriction — strictly excluded; replaced by CC0 Poly Haven moon_rock / rock_face / picke_dirty_01 / treasure_chest and CC0 museum stalagmites/quartz."
+    },
+    {
+      "name": "FREE Stylized Rocks Pack - Stylized Stones & Boulders",
+      "source": "Fab / StyleHex Studio (Content/StyleHex_Studio)",
+      "reason": "NoAI license restriction — strictly excluded (CREDITS-fab.md)."
+    },
+    {
+      "name": "Treasures VOL.1 (Dekogon) & Stylized Treasure Chest Scene / Dungeon Props NoAI",
+      "source": "Fab NoAI shortlist (fab-free-assets-shortlist-2026-10-01.json)",
+      "reason": "NoAI flag; replaced by Poly Haven CC0 treasure_chest / brass_goblets and Virtual Museums CC0 Chalice."
+    }
+  ],
+  "reusedProjectAssets": {
+    "existingAiAllowedFabPacks": [
+      {
+        "key": "fab-stylish-fire-vfx",
+        "title": "Stylish Fire VFX (Free asset)",
+        "author": "VfxSTOCK",
+        "sourceLibrary": "Fab (Installed)",
+        "listingUrl": "https://www.fab.com/listings/01e8534c-5877-4ce2-8948-9a696100de11",
+        "license": "Fab Standard (Personal)",
+        "aiAllowed": true,
+        "ueFolder": "Content/Stylish_Fire_VFX",
+        "targetPropKeys": [
+          "iron-cavern-wall-torch",
+          "iron-cavern-fire-brazier"
+        ]
+      },
+      {
+        "key": "fab-water-materials",
+        "title": "Water Materials",
+        "author": "tharlevfx",
+        "sourceLibrary": "Fab (Installed)",
+        "listingUrl": "https://www.fab.com/listings/063155ea-d9d2-4f29-b09f-33270b0bc861",
+        "license": "CC BY 4.0",
+        "aiAllowed": true,
+        "ueFolder": "Content/WaterMaterials",
+        "targetPropKeys": [
+          "subterranean-emerald-grotto-pool"
+        ]
+      }
+    ],
+    "existingMaterialLibrarySets": [
+      {
+        "id": "Rock058",
+        "envClass": "rough_rock",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Rough cavern rubble, boulder clusters and brazier stone base"
+      },
+      {
+        "id": "Gravel021",
+        "envClass": "river_rock",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Wet dark grotto shore pebbles and rail track gravel ballast"
+      },
+      {
+        "id": "Moss002",
+        "envClass": "moss_forest_floor",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Damp dark-emerald subterranean moss around SE mineral lagoon"
+      },
+      {
+        "id": "Bark012",
+        "envClass": "bark_logs",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Rough barked mine shaft timber posts and penetrating cavern roots"
+      },
+      {
+        "id": "Planks023A",
+        "envClass": "deck_planks",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Supply crates, dynamite boxes, bridge slats and catwalk boards"
+      },
+      {
+        "id": "Wood051",
+        "envClass": "wood",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Pickaxe/spade handles, barrels, hoist winch, treasure chests and ladders"
+      },
+      {
+        "id": "Metal038",
+        "envClass": "steel_blued",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Forged dark iron wall torches, keyhole escutcheons, chains and tool chest"
+      },
+      {
+        "id": "Metal009",
+        "envClass": "metal_forged",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Bridge pitons, barrel hoops, crate brackets and chain rings"
+      },
+      {
+        "id": "Metal012",
+        "envClass": "steel_polished",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Ancient ceremonial blade edges in the royal treasury"
+      },
+      {
+        "id": "Metal042A",
+        "envClass": "gold_antique",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Hammered royal gold coins, chalices, portal trim and banner embroidery"
+      },
+      {
+        "id": "Metal048A",
+        "envClass": "brass",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Genie brass oil lamp, 1900s miner safety lamps, Houdini pocket watch & fittings"
+      },
+      {
+        "id": "Metal008",
+        "envClass": "bronze",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Patinated bronze Solomonic temple reliefs, chest bands and temple urns"
+      },
+      {
+        "id": "Leather030",
+        "envClass": "leather_worn",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Houdini battered expedition steamer trunk and leather field straps"
+      },
+      {
+        "id": "Fabric030",
+        "envClass": "wool_coarse",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Woven ore baskets and heavy tattered crimson temple banner backing"
+      },
+      {
+        "id": "Fabric061",
+        "envClass": "linen",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Expedition field maps and aged parchment scrolls"
+      },
+      {
+        "id": "water_ripple",
+        "envClass": "water_ripple",
+        "source": "Procedural FFT (sources.json)",
+        "useFor": "T_Ground_WaterRipple_N for SE emerald grotto water ripples"
+      }
+    ]
+  },
+  "externalModels": [
+    {
+      "key": "ph-large-castle-door",
+      "slug": "large_castle_door",
+      "title": "Large Castle Door",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/large_castle_door",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "solomon-temple-portal"
+      ],
+      "pbrMaterials": [
+        "old_stone_wall_02",
+        "Metal008"
+      ],
+      "reworkNotes": "Heavy recessed temple portal doors behind carved sandstone lintel."
+    },
+    {
+      "key": "ph-rock-face-01",
+      "slug": "rock_face_01",
+      "title": "Rock Face 01",
+      "author": "Dario Barresi",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_face_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "subterranean-cavern-rock-walls"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "rock_wall_04"
+      ],
+      "reworkNotes": "High-relief fractured subterranean rock wall face framing North/West cavern sides."
+    },
+    {
+      "key": "ph-rock-face-02",
+      "slug": "rock_face_02",
+      "title": "Rock Face 02",
+      "author": "Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_face_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "subterranean-cavern-rock-walls"
+      ],
+      "pbrMaterials": [
+        "Rock031",
+        "rock_wall_08"
+      ],
+      "reworkNotes": "Already installed in MapKitLibrary; shade dark charcoal cave basalt."
+    },
+    {
+      "key": "ph-moon-rock-01",
+      "slug": "moon_rock_01",
+      "title": "Moon Rock 01",
+      "author": "Greg Zaal, Rico Cilliers, Jenelle van Heerden, Dario Barresi",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/moon_rock_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "subterranean-cavern-rock-walls"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Rock063"
+      ],
+      "reworkNotes": "Craggy jagged subterranean rock mass for chasm ledges."
+    },
+    {
+      "key": "ph-moon-rock-02",
+      "slug": "moon_rock_02",
+      "title": "Moon Rock 02",
+      "author": "Rico Cilliers, Greg Zaal, Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/moon_rock_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "subterranean-cavern-rock-walls"
+      ],
+      "pbrMaterials": [
+        "Rock035"
+      ],
+      "reworkNotes": "Secondary angular cave cliff boulder."
+    },
+    {
+      "key": "ph-moon-rock-03",
+      "slug": "moon_rock_03",
+      "title": "Moon Rock 03",
+      "author": "Greg Zaal, Rico Cilliers, Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/moon_rock_03",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "subterranean-cavern-rock-walls"
+      ],
+      "pbrMaterials": [
+        "Rock031"
+      ],
+      "reworkNotes": "Fractured subterranean outcrop flanking SE grotto."
+    },
+    {
+      "key": "ph-moon-rock-05",
+      "slug": "moon_rock_05",
+      "title": "Moon Rock 05",
+      "author": "Greg Zaal, Rico Cilliers, Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/moon_rock_05",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "gold-ore-vein-outcrop"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Metal048C"
+      ],
+      "reworkNotes": "Host quartz-basalt boulder blended with metallic gold vein mask."
+    },
+    {
+      "key": "ph-moon-rock-06",
+      "slug": "moon_rock_06",
+      "title": "Moon Rock 06",
+      "author": "Greg Zaal, Jenelle van Heerden, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/moon_rock_06",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "gold-ore-vein-outcrop"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Metal042A"
+      ],
+      "reworkNotes": "Secondary gold-veined ore rock mass in NW vault."
+    },
+    {
+      "key": "ph-moon-rock-07",
+      "slug": "moon_rock_07",
+      "title": "Moon Rock 07",
+      "author": "Greg Zaal, Rico Cilliers, Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/moon_rock_07",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "cavern-rubble-and-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock063",
+        "Rock058"
+      ],
+      "reworkNotes": "Broken rockfall rubble chunks beside tracks."
+    },
+    {
+      "key": "ph-boulder-01",
+      "slug": "boulder_01",
+      "title": "Boulder 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/boulder_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "subterranean-cavern-rock-walls"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Rock058"
+      ],
+      "reworkNotes": "Heavy subterranean cave boulder anchoring tunnel walls."
+    },
+    {
+      "key": "ph-rock-07",
+      "slug": "rock_07",
+      "title": "Rock 07",
+      "author": "Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_07",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "cavern-rubble-and-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock063"
+      ],
+      "reworkNotes": "Angular limestone floor rock cluster."
+    },
+    {
+      "key": "ph-rock-09",
+      "slug": "rock_09",
+      "title": "Rock 09",
+      "author": "Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_09",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "cavern-rubble-and-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Rock058"
+      ],
+      "reworkNotes": "Low cavern scree rock suitable near South chasm corners (<= 18 UU)."
+    },
+    {
+      "key": "ph-stone-01",
+      "slug": "stone_01",
+      "title": "Stone 01",
+      "author": "Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/stone_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "cavern-rubble-and-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock058"
+      ],
+      "reworkNotes": "Single fractured mine floor boulder."
+    },
+    {
+      "key": "ph-sand-rocks-small-01",
+      "slug": "sand_rocks_small_01",
+      "title": "Sand Rocks Small 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/sand_rocks_small_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "cavern-rubble-and-boulders"
+      ],
+      "pbrMaterials": [
+        "Gravel021",
+        "Rock063"
+      ],
+      "reworkNotes": "Low rubble scree along rail sleepers and chasm rim (<= 8 UU)."
+    },
+    {
+      "key": "ph-treasure-chest",
+      "slug": "treasure_chest",
+      "title": "Treasure Chest",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/treasure_chest",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "solomons-treasure-chest-hoard"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal008",
+        "Metal042A"
+      ],
+      "reworkNotes": "Ironbound royal treasure chest; re-tint bands aged bronze and fill with gold coins."
+    },
+    {
+      "key": "ph-brass-goblets",
+      "slug": "brass_goblets",
+      "title": "Brass Goblets",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_goblets",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "ancient-golden-chalice-relics"
+      ],
+      "pbrMaterials": [
+        "Metal042A",
+        "Metal048A"
+      ],
+      "reworkNotes": "Royal hammered antique gold/brass goblets scattered around NW treasury."
+    },
+    {
+      "key": "ph-ornate-medieval-dagger",
+      "slug": "ornate_medieval_dagger",
+      "title": "Ornate Medieval Dagger",
+      "author": "Sofia Pahaoja",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ornate_medieval_dagger",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "ancient-golden-chalice-relics"
+      ],
+      "pbrMaterials": [
+        "Metal012",
+        "Metal042A"
+      ],
+      "reworkNotes": "Ornate gilded ceremonial dagger relic among treasure hoard."
+    },
+    {
+      "key": "ph-ornate-medieval-mace",
+      "slug": "ornate_medieval_mace",
+      "title": "Ornate Medieval Mace",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ornate_medieval_mace",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "ancient-golden-chalice-relics"
+      ],
+      "pbrMaterials": [
+        "Metal042A",
+        "Metal008"
+      ],
+      "reworkNotes": "Ancient ceremonial scepter/mace relic beside treasure chest."
+    },
+    {
+      "key": "ph-brass-diya-lantern",
+      "slug": "brass_diya_lantern",
+      "title": "Brass Diya Lantern",
+      "author": "Bhargav Kubal",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_diya_lantern",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "genies-antique-brass-lamp"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal042A"
+      ],
+      "reworkNotes": "CC0 fallback antique chased brass oil lamp."
+    },
+    {
+      "key": "ph-brass-vase-01",
+      "slug": "brass_vase_01",
+      "title": "Brass Vase 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_vase_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "ancient-terracotta-urns"
+      ],
+      "pbrMaterials": [
+        "Metal008",
+        "Metal048A"
+      ],
+      "reworkNotes": "Tarnished ancient palace metal jar in North portal recess."
+    },
+    {
+      "key": "ph-antique-ceramic-vase-01",
+      "slug": "antique_ceramic_vase_01",
+      "title": "Antique Ceramic Vase 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/antique_ceramic_vase_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "ancient-terracotta-urns"
+      ],
+      "pbrMaterials": [
+        "excavated_soil_wall"
+      ],
+      "reworkNotes": "Dust-caked ancient clay amphora beside stone portal."
+    },
+    {
+      "key": "ph-vintage-suitcase",
+      "slug": "vintage_suitcase",
+      "title": "Vintage Suitcase",
+      "author": "Maximilian Schuster",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/vintage_suitcase",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "houdini-expedition-trunk"
+      ],
+      "pbrMaterials": [
+        "Leather030",
+        "Metal048A"
+      ],
+      "reworkNotes": "Early-1900s battered leather expedition trunk (signature Houdini storytelling prop!)."
+    },
+    {
+      "key": "ph-vintage-pocket-watch",
+      "slug": "vintage_pocket_watch",
+      "title": "Vintage Pocket Watch",
+      "author": "Tal Swicegood",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/vintage_pocket_watch",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "houdini-expedition-trunk"
+      ],
+      "pbrMaterials": [
+        "Metal048A"
+      ],
+      "reworkNotes": "Antique brass pocket watch resting beside Houdini expedition trunk."
+    },
+    {
+      "key": "ph-magnifying-glass-01",
+      "slug": "magnifying_glass_01",
+      "title": "Magnifying Glass 01",
+      "author": "Nazar Borodavka",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/magnifying_glass_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "houdini-expedition-trunk"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Wood051"
+      ],
+      "reworkNotes": "Explorer brass magnifying glass for inspecting gold seams & secret locks."
+    },
+    {
+      "key": "ph-book-encyclopedia-set",
+      "slug": "book_encyclopedia_set_01",
+      "title": "Book Encyclopedia Set 01",
+      "author": "John Malcolm",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "houdini-expedition-trunk"
+      ],
+      "pbrMaterials": [
+        "Leather030",
+        "Fabric061"
+      ],
+      "reworkNotes": "Leather-bound expedition journals stacked beside steamer trunk."
+    },
+    {
+      "key": "ph-picke-dirty-01",
+      "slug": "picke_dirty_01",
+      "title": "Picke Dirty 01",
+      "author": "Dennis Halbeck",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/picke_dirty_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mining-pickaxe-and-spade"
+      ],
+      "pbrMaterials": [
+        "Metal053C",
+        "Wood051"
+      ],
+      "reworkNotes": "Authentic dust-caked forged-iron mining pickaxe (direct CC0 hero tool!)."
+    },
+    {
+      "key": "ph-rusted-spade-01",
+      "slug": "rusted_spade_01",
+      "title": "Rusted Spade 01",
+      "author": "Blemonade",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rusted_spade_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mining-pickaxe-and-spade"
+      ],
+      "pbrMaterials": [
+        "Metal053C",
+        "Wood051"
+      ],
+      "reworkNotes": "Rusted mining ore spade leaned against timber shoring."
+    },
+    {
+      "key": "ph-sledgehammer-01",
+      "slug": "sledgehammer_01",
+      "title": "Sledgehammer 01",
+      "author": "Dylan Guzman",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/sledgehammer_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mining-pickaxe-and-spade"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Wood051"
+      ],
+      "reworkNotes": "Heavy rock-breaking mining sledgehammer."
+    },
+    {
+      "key": "ph-crowbar-01",
+      "slug": "crowbar_01",
+      "title": "Crowbar 01",
+      "author": "Alexander Otterbeck",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/crowbar_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mining-pickaxe-and-spade"
+      ],
+      "pbrMaterials": [
+        "Metal053C"
+      ],
+      "reworkNotes": "Forged iron pry-bar for prying treasure coffers and timber crates."
+    },
+    {
+      "key": "ph-wooden-military-crate",
+      "slug": "wooden_military_crate",
+      "title": "Wooden Military Crate",
+      "author": "Prabhjinder Singh",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_military_crate",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "dynamite-and-blasting-crate"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Sturdy timber blasting-cap & dynamite storage crate."
+    },
+    {
+      "key": "ph-wooden-crate-01",
+      "slug": "wooden_crate_01",
+      "title": "Wooden Crate 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_crate_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "dynamite-and-blasting-crate",
+        "mine-supply-crates-and-barrels"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Wood051"
+      ],
+      "reworkNotes": "Open slatted crate housing bundled dynamite sticks and ore supplies."
+    },
+    {
+      "key": "ph-wooden-crate-02",
+      "slug": "wooden_crate_02",
+      "title": "Wooden Crate 02",
+      "author": "James Ray Cock, Jurita Burger",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_crate_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mine-supply-crates-and-barrels"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal053C"
+      ],
+      "reworkNotes": "Already in MapKitLibrary; expedition equipment box."
+    },
+    {
+      "key": "ph-wooden-barrels-01",
+      "slug": "wooden_barrels_01",
+      "title": "Wooden Barrels 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_barrels_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mine-supply-crates-and-barrels"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal053C"
+      ],
+      "reworkNotes": "Oak water and blasting-powder barrels along mine tracks."
+    },
+    {
+      "key": "ph-wooden-bucket-01",
+      "slug": "wooden_bucket_01",
+      "title": "Wooden Bucket 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bucket_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mine-supply-crates-and-barrels"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Muddy wooden ore-hauling bucket."
+    },
+    {
+      "key": "ph-wooden-bucket-02",
+      "slug": "wooden_bucket_02",
+      "title": "Wooden Bucket 02",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bucket_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "ore-hand-barrow-cart"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal053C"
+      ],
+      "reworkNotes": "Secondary wooden mine bucket on hand-truck."
+    },
+    {
+      "key": "ph-wooden-ladder",
+      "slug": "wooden_ladder",
+      "title": "Wooden Ladder",
+      "author": "Miroslav Turura",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_ladder",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mine-timber-ladders"
+      ],
+      "pbrMaterials": [
+        "Planks039",
+        "Wood051"
+      ],
+      "reworkNotes": "Splintered timber ladder reaching upper cavern ledges."
+    },
+    {
+      "key": "ph-wooden-ladder-02",
+      "slug": "wooden_ladder_02",
+      "title": "Wooden Ladder 02",
+      "author": "JN_3DPRINTINGNERD",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_ladder_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mine-timber-ladders"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal053C"
+      ],
+      "reworkNotes": "Secondary rough wooden mine ladder variant."
+    },
+    {
+      "key": "ph-lantern-01",
+      "slug": "Lantern_01",
+      "title": "Lantern 01",
+      "author": "Rajil Jose Macatangay",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/Lantern_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "vintage-brass-miner-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal038"
+      ],
+      "reworkNotes": "CC0 portable oil miner lantern hung on shaft timber."
+    },
+    {
+      "key": "ph-vintage-oil-lamp",
+      "slug": "vintage_oil_lamp",
+      "title": "Vintage Oil Lamp",
+      "author": "Monsta3D",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/vintage_oil_lamp",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "vintage-brass-miner-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal048A"
+      ],
+      "reworkNotes": "Antique brass oil lamp resting on expedition crate."
+    },
+    {
+      "key": "ph-caged-hanging-light",
+      "slug": "caged_hanging_light",
+      "title": "Caged Hanging Light",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/caged_hanging_light",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "caged-mine-gallery-lamp"
+      ],
+      "pbrMaterials": [
+        "Metal053C",
+        "Metal038"
+      ],
+      "reworkNotes": "Wire-caged hanging mine gallery lantern (emissive bulb/flame core only)."
+    },
+    {
+      "key": "ph-industrial-caged-sconce",
+      "slug": "industrial_caged_sconce",
+      "title": "Industrial Caged Sconce",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/industrial_caged_sconce",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "caged-mine-gallery-lamp"
+      ],
+      "pbrMaterials": [
+        "Metal053C"
+      ],
+      "reworkNotes": "Wall-bolted caged mine timber sconce (emissive only)."
+    },
+    {
+      "key": "ph-stone-fire-pit",
+      "slug": "stone_fire_pit",
+      "title": "Stone Fire Pit",
+      "author": "Sebastian Platen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/stone_fire_pit",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "iron-cavern-fire-brazier"
+      ],
+      "pbrMaterials": [
+        "Rock058"
+      ],
+      "reworkNotes": "Already in MapKitLibrary; stone base plinth under ancient portal braziers."
+    },
+    {
+      "key": "ph-hand-truck",
+      "slug": "hand_truck",
+      "title": "Hand Truck",
+      "author": "Mutanzom3D",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/hand_truck",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "ore-hand-barrow-cart"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal053C"
+      ],
+      "reworkNotes": "Wooden-frame expedition sack/ore barrow beside narrow-gauge tracks."
+    },
+    {
+      "key": "ph-wicker-basket-01",
+      "slug": "wicker_basket_01",
+      "title": "Wicker Basket 01",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wicker_basket_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "ore-hand-barrow-cart"
+      ],
+      "pbrMaterials": [
+        "Fabric030",
+        "Wood051"
+      ],
+      "reworkNotes": "Woven ore-sorting basket filled with quartz chunks."
+    },
+    {
+      "key": "ph-metal-tool-chest",
+      "slug": "metal_tool_chest",
+      "title": "Metal Tool Chest",
+      "author": "Yann Kervran, John Hutcheson",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/metal_tool_chest",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "miners-tools-and-oil-can"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal053C"
+      ],
+      "reworkNotes": "Scratched expedition iron tool box."
+    },
+    {
+      "key": "ph-small-oil-can-01",
+      "slug": "small_oil_can_01",
+      "title": "Small Oil Can 01",
+      "author": "Raven van de Werken",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/small_oil_can_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "miners-tools-and-oil-can"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal053C"
+      ],
+      "reworkNotes": "Tin lamp-oil & track-grease oiler can."
+    },
+    {
+      "key": "ph-wooden-hammer-01",
+      "slug": "wooden_hammer_01",
+      "title": "Wooden Hammer 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_hammer_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "miners-tools-and-oil-can"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Timber shoring wooden mallet."
+    },
+    {
+      "key": "ph-hatchet",
+      "slug": "hatchet",
+      "title": "Hatchet",
+      "author": "James Ray Cock, Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/hatchet",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "miners-tools-and-oil-can"
+      ],
+      "pbrMaterials": [
+        "Metal053C",
+        "Wood051"
+      ],
+      "reworkNotes": "Short timber-trimming camp hatchet."
+    },
+    {
+      "key": "ph-modular-wooden-pier",
+      "slug": "modular_wooden_pier",
+      "title": "Modular Wooden Pier",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_wooden_pier",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "wooden-plank-catwalk-shoring"
+      ],
+      "pbrMaterials": [
+        "Planks039",
+        "Planks023A"
+      ],
+      "reworkNotes": "Low rough-hewn plank duckboards over damp cavern gravel."
+    },
+    {
+      "key": "ph-moss-01",
+      "slug": "moss_01",
+      "title": "Moss 01",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/moss_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "cave-moss-and-damp-roots"
+      ],
+      "pbrMaterials": [
+        "Moss002"
+      ],
+      "reworkNotes": "Already in MapKitLibrary; damp emerald cave moss patches lining SE grotto."
+    },
+    {
+      "key": "ph-root-cluster-01",
+      "slug": "root_cluster_01",
+      "title": "Root Cluster 01",
+      "author": "Jenelle van Heerden, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/root_cluster_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "cave-moss-and-damp-roots"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Rock035"
+      ],
+      "reworkNotes": "Gnarled pale roots penetrating upper cavern ceiling cracks."
+    },
+    {
+      "key": "ph-pine-roots",
+      "slug": "pine_roots",
+      "title": "Pine Roots",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pine_roots",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "cave-moss-and-damp-roots"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Moss002"
+      ],
+      "reworkNotes": "Already in MapKitLibrary; creeping roots along damp rock fissures."
+    },
+    {
+      "key": "sf-sunken-temple-doorway",
+      "uid": "d8c51384b32842cc8d5267b1a12b7493",
+      "title": "Sunken Ancient Temple Doorway",
+      "author": "Pigcraft",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/d8c51384b32842cc8d5267b1a12b7493",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1899964,
+      "targetPropKeys": [
+        "solomon-temple-portal"
+      ],
+      "pbrMaterials": [
+        "old_stone_wall_02",
+        "Metal008"
+      ],
+      "reworkNotes": "Rich ancient carved stone temple entrance; decimate/bake normal to <=16k tris and frame North center sunbeam shaft."
+    },
+    {
+      "key": "sf-sandstone-archway-gate",
+      "uid": "76fe696447c54e9ca4fa97c591e75ccc",
+      "title": "Ancient Ruined Sandstone Archway & Gate",
+      "author": "mana5677",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/76fe696447c54e9ca4fa97c591e75ccc",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 17065,
+      "targetPropKeys": [
+        "solomon-temple-portal",
+        "secret-passage-keyhole-arch"
+      ],
+      "pbrMaterials": [
+        "old_stone_wall_02",
+        "Rock035"
+      ],
+      "reworkNotes": "Clean 17k-face carved sandstone archway; scale down for recessed Secret Passage tunnel mouths."
+    },
+    {
+      "key": "sf-abandoned-mine-portal",
+      "uid": "3610d41ccd0e4b8e834ec73cb61a70f6",
+      "title": "Abandoned Mine Entrance Portal",
+      "author": "Pigcraft",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/3610d41ccd0e4b8e834ec73cb61a70f6",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1871078,
+      "targetPropKeys": [
+        "mine-timber-shaft-portal"
+      ],
+      "pbrMaterials": [
+        "Planks039",
+        "Rock035",
+        "Metal053C"
+      ],
+      "reworkNotes": "Authentic timber-framed mine shaft entrance; decimate/bake to <=15k tris for NE tunnel matching sketch."
+    },
+    {
+      "key": "sf-ferriere-mine-tunnels",
+      "uid": "17ba7a7ddbfb4d17a86ea1b405c9f5ea",
+      "title": "Ferriere Mines - Lower Tunnels",
+      "author": "Riccardo Rocca",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/17ba7a7ddbfb4d17a86ea1b405c9f5ea",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1005043,
+      "targetPropKeys": [
+        "mine-timber-shaft-portal"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "rock_wall_08"
+      ],
+      "reworkNotes": "Real iron-mine tunnel photogrammetry; extract entrance rock arch collar (<=8k tris)."
+    },
+    {
+      "key": "sf-mine-cart-rusted",
+      "uid": "0b391322171c449fa0eb9092416fd2a6",
+      "title": "Mine cart Rusted",
+      "author": "Gustavo Simas",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/0b391322171c449fa0eb9092416fd2a6",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 7462,
+      "targetPropKeys": [
+        "rusted-iron-minecart"
+      ],
+      "pbrMaterials": [
+        "Metal053C",
+        "Metal038"
+      ],
+      "reworkNotes": "Game-ready 7.4k-face rusted iron minecart PBR asset; pack interior bed with glittering raw gold ore."
+    },
+    {
+      "key": "sf-train-track-modular",
+      "uid": "e662a834e5fb4b65ad4f8194f8af515b",
+      "title": "Train Track - Modular Pack",
+      "author": "Digital Goblin",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/e662a834e5fb4b65ad4f8194f8af515b",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 18816,
+      "targetPropKeys": [
+        "narrow-gauge-mine-rails"
+      ],
+      "pbrMaterials": [
+        "Metal053C",
+        "Planks039"
+      ],
+      "reworkNotes": "Modular 18.8k-face straight/curved rail pack; scale width to narrow-gauge 0.75 m mine track (<=4.5k tris/section)."
+    },
+    {
+      "key": "sf-rail-section",
+      "uid": "03567c431e4548f88435eb249a979dfe",
+      "title": "Rail Section",
+      "author": "Xillute | Dev",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/03567c431e4548f88435eb249a979dfe",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1928,
+      "targetPropKeys": [
+        "narrow-gauge-mine-rails"
+      ],
+      "pbrMaterials": [
+        "Metal053C",
+        "Planks039"
+      ],
+      "reworkNotes": "Lightweight 1.9k-face mine rail section with wooden sleepers."
+    },
+    {
+      "key": "sf-modular-suspension-bridge",
+      "uid": "80f6c7d08c124218a1bdaf5519a087fd",
+      "title": "Modular Wooden Suspension Bridge",
+      "author": "abdoshaaban05",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/80f6c7d08c124218a1bdaf5519a087fd",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 101098,
+      "targetPropKeys": [
+        "chasm-rope-suspension-bridge"
+      ],
+      "pbrMaterials": [
+        "Planks039",
+        "Rope001",
+        "Metal009"
+      ],
+      "reworkNotes": "Detailed wooden plank & rope suspension bridge; decimate to <=7.5k tris for SW/E perimeter chasm spans."
+    },
+    {
+      "key": "sf-wooden-rope-bridge",
+      "uid": "54773600fbdb48ef9853e553515f61ca",
+      "title": "Wooden rope bridge",
+      "author": "DoniTodorov",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/54773600fbdb48ef9853e553515f61ca",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 5568,
+      "targetPropKeys": [
+        "chasm-rope-suspension-bridge"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Rope001"
+      ],
+      "reworkNotes": "Game-ready 5.5k-face weathered wooden rope footbridge."
+    },
+    {
+      "key": "sf-salt-stalagmite-cc0",
+      "uid": "997b65c1df8d4fc68ddc2cfc50252745",
+      "title": "Salt stalagmite",
+      "author": "Virtual Museums of Małopolska",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/997b65c1df8d4fc68ddc2cfc50252745",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 183504,
+      "targetPropKeys": [
+        "stalactite-stalagmite-clusters"
+      ],
+      "pbrMaterials": [
+        "Rock063",
+        "Leaking013A"
+      ],
+      "reworkNotes": "Virtual Museums of Malopolska CC0-1.0 real subterranean mineral stalagmite scan; decimate to <=5k tris."
+    },
+    {
+      "key": "sf-stalagmite-formation-1",
+      "uid": "da1f7a9e2fe04549a03d479d938b3088",
+      "title": "Stalagmite Formation 1",
+      "author": "Kallvin",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/da1f7a9e2fe04549a03d479d938b3088",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 3124,
+      "targetPropKeys": [
+        "stalactite-stalagmite-clusters"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Rock063"
+      ],
+      "reworkNotes": "Game-ready 3.1k-face clustered limestone cave stalagmites."
+    },
+    {
+      "key": "sf-speleothem-stalactite",
+      "uid": "ed9f281af08449eaa5feea2d3d32ff89",
+      "title": "Spéléothème - Stalagtite en coupe",
+      "author": "Ecole Nationale Supérieure de Géologie",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/ed9f281af08449eaa5feea2d3d32ff89",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 219556,
+      "targetPropKeys": [
+        "stalactite-stalagmite-clusters"
+      ],
+      "pbrMaterials": [
+        "Rock063",
+        "Leaking013A"
+      ],
+      "reworkNotes": "ENS Geologie real karst speleothem limestone scan; decimate to <=4k tris."
+    },
+    {
+      "key": "sf-gold-nugget-single",
+      "uid": "c6e0507e1f5a48abae4b2fff5639fd90",
+      "title": "Gold Nugget",
+      "author": "Full Circle CS Inc.",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/c6e0507e1f5a48abae4b2fff5639fd90",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 2572,
+      "targetPropKeys": [
+        "gold-ore-vein-outcrop",
+        "spilled-gold-nuggets-scatter"
+      ],
+      "pbrMaterials": [
+        "Metal048C",
+        "Metal042A"
+      ],
+      "reworkNotes": "Clean 2.5k-face raw metallic gold nugget; embed along rock veins and vault floor."
+    },
+    {
+      "key": "sf-gold-nuggets-pile",
+      "uid": "10e561482c3d45148a977c979500344d",
+      "title": "Gold nuggets",
+      "author": "quedlin",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/10e561482c3d45148a977c979500344d",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 638976,
+      "targetPropKeys": [
+        "gold-ore-vein-outcrop",
+        "rusted-iron-minecart",
+        "spilled-gold-nuggets-scatter"
+      ],
+      "pbrMaterials": [
+        "Metal048C",
+        "Metal042A"
+      ],
+      "reworkNotes": "Clustered raw gold ore nuggets; decimate to <=3k tris for minecart load and vault floor."
+    },
+    {
+      "key": "sf-ferruginous-quartz-cc0",
+      "uid": "8b0d17248c9c4445ab5a95ddaf77557b",
+      "title": "Ferruginous quartz",
+      "author": "Virtual Museums of Małopolska",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/8b0d17248c9c4445ab5a95ddaf77557b",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 17774,
+      "targetPropKeys": [
+        "emerald-mineral-crystal-cluster"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "water_ripple"
+      ],
+      "reworkNotes": "Virtual Museums of Malopolska CC0-1.0 real quartz crystal cluster; decimate to <=4k tris and shade translucent seafoam-emerald."
+    },
+    {
+      "key": "sf-amethyst-crystal",
+      "uid": "671adaa900014ca88993fa81c27f7e5e",
+      "title": "Amethyst crystal",
+      "author": "Panomedia",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/671adaa900014ca88993fa81c27f7e5e",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 196094,
+      "targetPropKeys": [
+        "emerald-mineral-crystal-cluster"
+      ],
+      "pbrMaterials": [
+        "Rock063"
+      ],
+      "reworkNotes": "Natural faceted mineral crystal cluster; decimate to <=4.5k tris and re-tint subterranean emerald-teal."
+    },
+    {
+      "key": "sf-crystal-refraction",
+      "uid": "dfb36ef5b58046db80db55c732976687",
+      "title": "Crystal Refraction",
+      "author": "JonParrish",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/dfb36ef5b58046db80db55c732976687",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 177524,
+      "targetPropKeys": [
+        "emerald-mineral-crystal-cluster"
+      ],
+      "pbrMaterials": [
+        "Rock035"
+      ],
+      "reworkNotes": "Sharp crystal spire group; decimate to <=3.5k tris for SE grotto rim accents."
+    },
+    {
+      "key": "sf-medieval-wall-torch",
+      "uid": "77db436da2844cbfb4dde0bb9b396835",
+      "title": "Medieval Wall Torch",
+      "author": "Kigha",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/77db436da2844cbfb4dde0bb9b396835",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1748,
+      "targetPropKeys": [
+        "iron-cavern-wall-torch"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Wood051"
+      ],
+      "reworkNotes": "Game-ready 1.7k-face iron wall torch sconce mounted on NW/SW rock pillars under Stylish_Fire_VFX."
+    },
+    {
+      "key": "sf-miners-lamp-1900s",
+      "uid": "2f19acd1a8ff4bf8ba587e35bb1fe6a1",
+      "title": "Miners lamp - early 1900s",
+      "author": "Andy Woodhead",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/2f19acd1a8ff4bf8ba587e35bb1fe6a1",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 67832,
+      "targetPropKeys": [
+        "vintage-brass-miner-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal038"
+      ],
+      "reworkNotes": "Authentic early-1900s Davy miner brass safety lamp; decimate to <=3.5k tris for NE shaft & Houdini camp."
+    },
+    {
+      "key": "sf-miners-oil-lamp",
+      "uid": "9cfb6d5121a14c3691bdf9c92a37c8d9",
+      "title": "Miners oil lamp",
+      "author": "Shannen Art",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/9cfb6d5121a14c3691bdf9c92a37c8d9",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 36572,
+      "targetPropKeys": [
+        "vintage-brass-miner-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal009"
+      ],
+      "reworkNotes": "Classic 19th/20th-century miner oil lamp; decimate to <=3k tris."
+    },
+    {
+      "key": "sf-hanging-mine-lamp",
+      "uid": "4d18ba843ae24b94a5ffc77717256c8c",
+      "title": "Hanging mine lamp",
+      "author": "Shannen Art",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/4d18ba843ae24b94a5ffc77717256c8c",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 88176,
+      "targetPropKeys": [
+        "vintage-brass-miner-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal038"
+      ],
+      "reworkNotes": "Hook-suspended mine shaft lantern with gentle sway."
+    },
+    {
+      "key": "sf-railroad-oil-lamps",
+      "uid": "62f6c24afc4d438fa0742fe0294bee87",
+      "title": "Early 1900s Railroad Oil Lamps",
+      "author": "Mad_Lobster_Workshop",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/62f6c24afc4d438fa0742fe0294bee87",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 72230,
+      "targetPropKeys": [
+        "caged-mine-gallery-lamp"
+      ],
+      "pbrMaterials": [
+        "Metal053C",
+        "Metal048A"
+      ],
+      "reworkNotes": "Early-1900s railroad/mine oil lamps; decimate to <=2.5k tris."
+    },
+    {
+      "key": "sf-rusty-oil-lantern",
+      "uid": "de28cba29f58414c914298f648da90bf",
+      "title": "Rusty Old Oil Lantern",
+      "author": "chrisg4919",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/de28cba29f58414c914298f648da90bf",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 7566,
+      "targetPropKeys": [
+        "caged-mine-gallery-lamp"
+      ],
+      "pbrMaterials": [
+        "Metal053C"
+      ],
+      "reworkNotes": "Game-ready 7.5k->2.5k PBR rusted oil lantern for dark tunnel alcoves."
+    },
+    {
+      "key": "sf-old-lock-and-key",
+      "uid": "4db4428ca1944142a5185b0223474631",
+      "title": "Old Lock and Key",
+      "author": "Tiago Lopes",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/4db4428ca1944142a5185b0223474631",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1688,
+      "targetPropKeys": [
+        "secret-passage-keyhole-arch"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal008"
+      ],
+      "reworkNotes": "Game-ready 1.6k-face antique iron keyhole lock mechanism scaled as carved Secret Passage seal plate."
+    },
+    {
+      "key": "sf-spilled-gold-hoard",
+      "uid": "568eaede14c1486694d933a3e8200c89",
+      "title": "Spilled Gold Treasure Hoard Prop",
+      "author": "Pigcraft",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/568eaede14c1486694d933a3e8200c89",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1907936,
+      "targetPropKeys": [
+        "solomons-treasure-chest-hoard"
+      ],
+      "pbrMaterials": [
+        "Metal042A",
+        "Metal048A"
+      ],
+      "reworkNotes": "Spilled coins and jewels heap; decimate to <=3k tris around NW treasure chests."
+    },
+    {
+      "key": "sf-pile-of-coins",
+      "uid": "d7036943cf8047519481e985fc999418",
+      "title": "Pile of Coins (4)",
+      "author": "SebastianSosnowski",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/d7036943cf8047519481e985fc999418",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 86360,
+      "targetPropKeys": [
+        "solomons-treasure-chest-hoard",
+        "spilled-gold-nuggets-scatter"
+      ],
+      "pbrMaterials": [
+        "Metal042A",
+        "Metal042B"
+      ],
+      "reworkNotes": "Detailed ancient gold coin pile decimated to <=2k tris."
+    },
+    {
+      "key": "sf-chalice-cc0",
+      "uid": "18d6d563555a423485104c638a5e3d57",
+      "title": "Chalice",
+      "author": "Virtual Museums of Małopolska",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/18d6d563555a423485104c638a5e3d57",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 249827,
+      "targetPropKeys": [
+        "ancient-golden-chalice-relics"
+      ],
+      "pbrMaterials": [
+        "Metal042A",
+        "Metal048A"
+      ],
+      "reworkNotes": "Virtual Museums of Malopolska CC0-1.0 museum chalice scan; decimate to <=2.5k tris and tint antique royal gold."
+    },
+    {
+      "key": "sf-gothic-chalice",
+      "uid": "3a6e31a795034157b43fdfa835ff1720",
+      "title": "Gothic chalice",
+      "author": "Virtual Museums of Małopolska",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/3a6e31a795034157b43fdfa835ff1720",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1616751,
+      "targetPropKeys": [
+        "ancient-golden-chalice-relics"
+      ],
+      "pbrMaterials": [
+        "Metal042A"
+      ],
+      "reworkNotes": "Ornate museum chalice scan decimated to <=3k tris for NW treasure alcove."
+    },
+    {
+      "key": "sf-genie-lamp",
+      "uid": "1f517175aa1649e9baa72f964b938448",
+      "title": "Genie Lamp",
+      "author": "RafaelScopel",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/1f517175aa1649e9baa72f964b938448",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 4982,
+      "targetPropKeys": [
+        "genies-antique-brass-lamp"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal042A"
+      ],
+      "reworkNotes": "Clean 4.9k-face antique curved-spout Genie oil lamp for NW treasure shelf hero easter-egg."
+    },
+    {
+      "key": "sf-aladdin-golden-lamp",
+      "uid": "26fbefd773044b8f8f77339e19a4a346",
+      "title": "Genie Lamp – Magic Aladdin-Style Golden Lamp",
+      "author": "BenAissa_Karim",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/26fbefd773044b8f8f77339e19a4a346",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 54400,
+      "targetPropKeys": [
+        "genies-antique-brass-lamp"
+      ],
+      "pbrMaterials": [
+        "Metal042A",
+        "Metal048A"
+      ],
+      "reworkNotes": "Ornate chased golden Arabian lamp alternative (decimate to <=3.5k tris)."
+    },
+    {
+      "key": "sf-sail-ship-winch",
+      "uid": "77ce957ad88a4ce9a888a25ea429480c",
+      "title": "Sail ship winch",
+      "author": "max_imum",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/77ce957ad88a4ce9a888a25ea429480c",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1964,
+      "targetPropKeys": [
+        "wooden-mine-hoist-winch"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal053C",
+        "Rope001"
+      ],
+      "reworkNotes": "Game-ready 1.9k-face timber-and-iron rope windlass adapted as mine shaft pulley hoist."
+    },
+    {
+      "key": "sf-medieval-winch",
+      "uid": "77b949bf6ce84b588489c4700a812a26",
+      "title": "Medieval winch",
+      "author": "zmodpix",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/77b949bf6ce84b588489c4700a812a26",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 9566,
+      "targetPropKeys": [
+        "wooden-mine-hoist-winch"
+      ],
+      "pbrMaterials": [
+        "Planks039",
+        "Metal053C"
+      ],
+      "reworkNotes": "9.5k->5k wooden crank winch framing chasm lowering rig."
+    },
+    {
+      "key": "sf-simple-dynamite",
+      "uid": "d687651c3c5c44eaa8838f93892002a4",
+      "title": "Simple Dynamite",
+      "author": "Blender3D",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/d687651c3c5c44eaa8838f93892002a4",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1230,
+      "targetPropKeys": [
+        "dynamite-and-blasting-crate"
+      ],
+      "pbrMaterials": [
+        "Rope001"
+      ],
+      "reworkNotes": "Clean 1.2k-face bundled red dynamite sticks seated inside wooden_crate_01."
+    },
+    {
+      "key": "sf-gunpowder-keg-dynamite",
+      "uid": "c75d997dd6e94cb685067ff0a091a0a6",
+      "title": "Gunpowder Keg and Dynamite",
+      "author": "Miguel Adão",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/c75d997dd6e94cb685067ff0a091a0a6",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 14064,
+      "targetPropKeys": [
+        "dynamite-and-blasting-crate"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "14k->4k oak blasting powder keg and dynamite bundle."
+    },
+    {
+      "key": "sf-iron-fire-brazier",
+      "uid": "2666e5fcd7a34fc78fa5faea0e0ba78c",
+      "title": "Fantasy Fire Pit Brazier ( Medieval Iron Stand )",
+      "author": "ThE-BeAsT45459",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/2666e5fcd7a34fc78fa5faea0e0ba78c",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1448,
+      "targetPropKeys": [
+        "iron-cavern-fire-brazier"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal008"
+      ],
+      "reworkNotes": "Game-ready 1.4k-face iron tripod fire brazier flanking North Solomon portal."
+    },
+    {
+      "key": "sf-doric-order-columns",
+      "uid": "e27b5b5c101c480dbf1a9781ae289155",
+      "title": "Doric Order Columns - Asset Pack",
+      "author": "Samuel F. Angrick-Johanns (Oneironauticus)",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/e27b5b5c101c480dbf1a9781ae289155",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 21696,
+      "targetPropKeys": [
+        "carved-temple-pillar-ruins"
+      ],
+      "pbrMaterials": [
+        "old_stone_wall_02",
+        "Rock063"
+      ],
+      "reworkNotes": "Fluted carved stone columns fractured and retextured in dark ancient temple stone."
+    },
+    {
+      "key": "sf-ancient-corinth",
+      "uid": "d44e108cdbf644a492330e94ca20dfc7",
+      "title": "Ancient Corinth",
+      "author": "333DDD",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/d44e108cdbf644a492330e94ca20dfc7",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 999968,
+      "targetPropKeys": [
+        "carved-temple-pillar-ruins"
+      ],
+      "pbrMaterials": [
+        "old_stone_wall_02"
+      ],
+      "reworkNotes": "Broken ancient stone drum & entablature fragments half-buried in cave rubble."
+    },
+    {
+      "key": "sf-cleveland-neck-amphora",
+      "uid": "0bb2525bdd734bf69d5a7b2b051928ad",
+      "title": "1970.16 Neck Amphora",
+      "author": "Cleveland Museum of Art",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/0bb2525bdd734bf69d5a7b2b051928ad",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 113342,
+      "targetPropKeys": [
+        "ancient-terracotta-urns"
+      ],
+      "pbrMaterials": [
+        "excavated_soil_wall"
+      ],
+      "reworkNotes": "Cleveland Museum of Art CC0-1.0 ancient terracotta urn coated in cave dust."
+    },
+    {
+      "key": "sf-long-banner",
+      "uid": "1b9956e1c98742a5bab251d81ac364ff",
+      "title": "Long Banner",
+      "author": "awramos",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/1b9956e1c98742a5bab251d81ac364ff",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 2080,
+      "targetPropKeys": [
+        "crimson-solomon-banner-drape"
+      ],
+      "pbrMaterials": [
+        "velour_velvet",
+        "Metal042A"
+      ],
+      "reworkNotes": "2k-face hanging vertical wall banner shaded royal burgundy & antique gold beside North portal."
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "id": "rock_wall_04",
+      "title": "Rock Wall 04",
+      "author": "Dario Barresi, Charlotte Baglioni",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/rock_wall_04",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Stratified rough subterranean cavern walls around North temple portal"
+    },
+    {
+      "id": "rock_wall_08",
+      "title": "Rock Wall 08",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/rock_wall_08",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Dark jagged underground excavation rock faces in NE mine shaft"
+    },
+    {
+      "id": "old_stone_wall_02",
+      "title": "Old Stone Wall 02",
+      "author": "Charlotte Baglioni",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/old_stone_wall_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Ancient carved weathered temple masonry for King Solomons portal, pillars and stone coffer"
+    },
+    {
+      "id": "slate_floor",
+      "title": "Slate Floor",
+      "author": "Dimitrios Savva",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/slate_floor",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Dark charcoal-blue chasm slate ledges echoing the blue bridge zone"
+    },
+    {
+      "id": "excavated_soil_wall",
+      "title": "Excavated Soil Wall",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/excavated_soil_wall",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Rich earthy brown excavated mine floor soil and dusty ancient clay urns"
+    },
+    {
+      "id": "velour_velvet",
+      "title": "Velour Velvet",
+      "author": "colormass, Rico Cilliers",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/velour_velvet",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Deep royal burgundy-crimson velvet tapestry matching the central red carpet zone"
+    },
+    {
+      "id": "Rock035",
+      "title": "Rock035 (Rock)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock035",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Black-charcoal cave cliff rock for subterranean walls, chasm drop and dark ore host rock"
+    },
+    {
+      "id": "Rock031",
+      "title": "Rock031 (Rock)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock031",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Dark wet basalt cave outcrops along South abyss and SE grotto"
+    },
+    {
+      "id": "Rock063",
+      "title": "Rock063 (Rock)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock063",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Cracked grey karst limestone floor, stalagmites and fallen rubble (gray cavern zone match)"
+    },
+    {
+      "id": "Planks039",
+      "title": "Planks039 (Planks)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Planks039",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Old damp dark pine mine timbers, sleepers, ladders and suspension bridge slats"
+    },
+    {
+      "id": "Metal053C",
+      "title": "Metal053C (Metal)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Metal053C",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Heavily damaged rusted iron for minecart, narrow-gauge rails, pickaxes and hoist gears"
+    },
+    {
+      "id": "Metal048C",
+      "title": "Metal048C (Metal)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Metal048C",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Rough impure raw gold ore metallic texture embedded in quartz veins and nuggets"
+    },
+    {
+      "id": "Metal042B",
+      "title": "Metal042B (Metal)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Metal042B",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Dirty dust-patinated antique gold for ancient coins and Solomonic treasury relics"
+    },
+    {
+      "id": "Rope001",
+      "title": "Rope001 (Rope)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rope001",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Frayed braided hemp suspension bridge cables, hoist ropes and dynamite fuses"
+    },
+    {
+      "id": "Leaking013A",
+      "title": "Leaking013A (Leaking)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Leaking013A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "DBuffer damp subterranean mineral seepage drips on stalagmites, grotto walls and frame seam"
+    }
+  ],
+  "blenderProceduralAssets": [
+    {
+      "key": "proc-ksm-timber-shoring",
+      "targetPropKeys": [
+        "cavern-timber-shoring-bents"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Planks039",
+        "Wood051",
+        "Metal053C"
+      ],
+      "trisMax": 5500,
+      "notes": "Modular notched mine drift timber frame bents with overhead lagging planks and bolted iron gussets."
+    },
+    {
+      "key": "proc-ksm-south-chasm-drop",
+      "targetPropKeys": [
+        "south-chasm-abyss-drop"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Rock031",
+        "slate_floor",
+        "Planks039",
+        "Leaking013A"
+      ],
+      "trisMax": 10000,
+      "notes": "Near-band South cavern chasm rim strictly <= 22 UU above Z=0 plunging into pitch-black abyss at Z=-280 UU with snapped bridge pilings."
+    },
+    {
+      "key": "proc-ksm-emerald-grotto",
+      "targetPropKeys": [
+        "subterranean-emerald-grotto-pool"
+      ],
+      "pbrMaterials": [
+        "water_ripple",
+        "Gravel021",
+        "Rock035",
+        "Moss002"
+      ],
+      "trisMax": 2000,
+      "notes": "Sunken translucent mineral seafoam-emerald underground lagoon plane reusing WaterMaterials + T_Ground_WaterRipple_N."
+    },
+    {
+      "key": "proc-ksm-iron-chains",
+      "targetPropKeys": [
+        "heavy-iron-chasm-chains"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal053C",
+        "Metal009"
+      ],
+      "trisMax": 3200,
+      "notes": "Catenary heavy forged iron chain links anchored to wall piton rings (nod to Harry Houdini)."
+    },
+    {
+      "key": "proc-ksm-stone-coffer",
+      "targetPropKeys": [
+        "ancient-stone-coffer-sarcophagus"
+      ],
+      "pbrMaterials": [
+        "old_stone_wall_02",
+        "Rock063",
+        "Metal008"
+      ],
+      "trisMax": 3000,
+      "notes": "Carved ancient stone treasury chest with slightly offset cracked lid revealing gold glint."
+    },
+    {
+      "key": "proc-ksm-wet-decal",
+      "targetPropKeys": [
+        "wet-cavern-seepage-decal"
+      ],
+      "pbrMaterials": [
+        "Leaking013A",
+        "Rock035",
+        "Metal048C",
+        "Moss002"
+      ],
+      "trisMax": 200,
+      "notes": "Flat Z=-2.8 UU DBuffer decals for cave water seepage, torch soot plumes and frame-002 edge grounding."
+    }
+  ],
+  "customTripoShortlist": [],
+  "propAcquisitionMap": {
+    "solomon-temple-portal": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-sunken-temple-doorway",
+        "sf-sandstone-archway-gate",
+        "ph-large-castle-door"
+      ],
+      "materialIds": [
+        "old_stone_wall_02",
+        "rock_wall_04",
+        "Metal008",
+        "Metal042A"
+      ]
+    },
+    "mine-timber-shaft-portal": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-abandoned-mine-portal",
+        "sf-ferriere-mine-tunnels"
+      ],
+      "materialIds": [
+        "Planks039",
+        "Bark012",
+        "Rock035",
+        "Metal053C"
+      ]
+    },
+    "rusted-iron-minecart": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-mine-cart-rusted",
+        "sf-gold-nuggets-pile"
+      ],
+      "materialIds": [
+        "Metal053C",
+        "Metal038",
+        "Rock035",
+        "Metal048C"
+      ]
+    },
+    "narrow-gauge-mine-rails": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-train-track-modular",
+        "sf-rail-section"
+      ],
+      "materialIds": [
+        "Metal053C",
+        "Planks039",
+        "Gravel021"
+      ]
+    },
+    "cavern-timber-shoring-bents": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-ksm-timber-shoring"
+      ],
+      "materialIds": [
+        "Bark012",
+        "Planks039",
+        "Wood051",
+        "Metal053C"
+      ]
+    },
+    "chasm-rope-suspension-bridge": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-modular-suspension-bridge",
+        "sf-wooden-rope-bridge"
+      ],
+      "materialIds": [
+        "Planks039",
+        "Planks023A",
+        "Rope001",
+        "Metal009"
+      ]
+    },
+    "subterranean-cavern-rock-walls": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-rock-face-01",
+        "ph-rock-face-02",
+        "ph-moon-rock-01",
+        "ph-moon-rock-02",
+        "ph-moon-rock-03",
+        "ph-boulder-01"
+      ],
+      "materialIds": [
+        "Rock035",
+        "Rock031",
+        "Rock063",
+        "rock_wall_04",
+        "rock_wall_08"
+      ]
+    },
+    "stalactite-stalagmite-clusters": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-salt-stalagmite-cc0",
+        "sf-stalagmite-formation-1",
+        "sf-speleothem-stalactite"
+      ],
+      "materialIds": [
+        "Rock063",
+        "Rock035",
+        "Leaking013A"
+      ]
+    },
+    "gold-ore-vein-outcrop": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-gold-nugget-single",
+        "sf-gold-nuggets-pile",
+        "ph-moon-rock-05",
+        "ph-moon-rock-06"
+      ],
+      "materialIds": [
+        "Rock035",
+        "Metal048C",
+        "Metal042A",
+        "Metal042B"
+      ]
+    },
+    "emerald-mineral-crystal-cluster": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-ferruginous-quartz-cc0",
+        "sf-amethyst-crystal",
+        "sf-crystal-refraction"
+      ],
+      "materialIds": [
+        "Rock035",
+        "Rock063",
+        "water_ripple"
+      ]
+    },
+    "iron-cavern-wall-torch": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-medieval-wall-torch",
+        "fab-stylish-fire-vfx"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Wood051"
+      ]
+    },
+    "vintage-brass-miner-lantern": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-miners-lamp-1900s",
+        "sf-miners-oil-lamp",
+        "sf-hanging-mine-lamp",
+        "ph-lantern-01",
+        "ph-vintage-oil-lamp"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Metal038",
+        "Metal009"
+      ]
+    },
+    "secret-passage-keyhole-arch": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-sandstone-archway-gate",
+        "sf-old-lock-and-key"
+      ],
+      "materialIds": [
+        "old_stone_wall_02",
+        "Rock035",
+        "Metal038",
+        "Metal008"
+      ]
+    },
+    "south-chasm-abyss-drop": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-ksm-south-chasm-drop"
+      ],
+      "materialIds": [
+        "Rock035",
+        "Rock031",
+        "slate_floor",
+        "Planks039",
+        "Leaking013A"
+      ]
+    },
+    "solomons-treasure-chest-hoard": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-treasure-chest",
+        "sf-spilled-gold-hoard",
+        "sf-pile-of-coins"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal008",
+        "Metal042A",
+        "Metal048A"
+      ]
+    },
+    "ancient-golden-chalice-relics": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-chalice-cc0",
+        "sf-gothic-chalice",
+        "ph-brass-goblets",
+        "ph-ornate-medieval-dagger",
+        "ph-ornate-medieval-mace"
+      ],
+      "materialIds": [
+        "Metal042A",
+        "Metal042B",
+        "Metal048A",
+        "Metal012"
+      ]
+    },
+    "genies-antique-brass-lamp": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-genie-lamp",
+        "sf-aladdin-golden-lamp",
+        "ph-brass-diya-lantern"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Metal042A"
+      ]
+    },
+    "houdini-expedition-trunk": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-vintage-suitcase",
+        "ph-vintage-pocket-watch",
+        "ph-magnifying-glass-01",
+        "ph-book-encyclopedia-set"
+      ],
+      "materialIds": [
+        "Leather030",
+        "Metal048A",
+        "Fabric061",
+        "Wood051"
+      ]
+    },
+    "wooden-mine-hoist-winch": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-sail-ship-winch",
+        "sf-medieval-winch"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Planks039",
+        "Metal053C",
+        "Rope001"
+      ]
+    },
+    "mining-pickaxe-and-spade": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-picke-dirty-01",
+        "ph-rusted-spade-01",
+        "ph-sledgehammer-01",
+        "ph-crowbar-01"
+      ],
+      "materialIds": [
+        "Metal053C",
+        "Metal009",
+        "Wood051"
+      ]
+    },
+    "dynamite-and-blasting-crate": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-simple-dynamite",
+        "sf-gunpowder-keg-dynamite",
+        "ph-wooden-military-crate",
+        "ph-wooden-crate-01"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Metal009",
+        "Rope001"
+      ]
+    },
+    "mine-timber-ladders": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wooden-ladder",
+        "ph-wooden-ladder-02"
+      ],
+      "materialIds": [
+        "Planks039",
+        "Wood051",
+        "Metal053C"
+      ]
+    },
+    "subterranean-emerald-grotto-pool": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-ksm-emerald-grotto",
+        "fab-water-materials"
+      ],
+      "materialIds": [
+        "water_ripple",
+        "Gravel021",
+        "Rock035",
+        "Moss002"
+      ]
+    },
+    "iron-cavern-fire-brazier": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-iron-fire-brazier",
+        "ph-stone-fire-pit",
+        "fab-stylish-fire-vfx"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal008",
+        "Rock058"
+      ]
+    },
+    "mine-supply-crates-and-barrels": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wooden-crate-01",
+        "ph-wooden-crate-02",
+        "ph-wooden-barrels-01",
+        "ph-wooden-bucket-01"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Metal053C"
+      ]
+    },
+    "carved-temple-pillar-ruins": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-doric-order-columns",
+        "sf-ancient-corinth"
+      ],
+      "materialIds": [
+        "old_stone_wall_02",
+        "Rock063",
+        "rock_wall_04"
+      ]
+    },
+    "cavern-rubble-and-boulders": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-rock-07",
+        "ph-rock-09",
+        "ph-stone-01",
+        "ph-moon-rock-07",
+        "ph-sand-rocks-small-01"
+      ],
+      "materialIds": [
+        "Rock035",
+        "Rock063",
+        "Rock058",
+        "Gravel021"
+      ]
+    },
+    "heavy-iron-chasm-chains": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-ksm-iron-chains"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal053C",
+        "Metal009"
+      ]
+    },
+    "caged-mine-gallery-lamp": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-caged-hanging-light",
+        "ph-industrial-caged-sconce",
+        "sf-railroad-oil-lamps",
+        "sf-rusty-oil-lantern"
+      ],
+      "materialIds": [
+        "Metal053C",
+        "Metal048A",
+        "Metal038"
+      ]
+    },
+    "ancient-stone-coffer-sarcophagus": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-ksm-stone-coffer"
+      ],
+      "materialIds": [
+        "old_stone_wall_02",
+        "Rock063",
+        "Metal008"
+      ]
+    },
+    "ore-hand-barrow-cart": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-hand-truck",
+        "ph-wooden-bucket-02",
+        "ph-wicker-basket-01"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal053C",
+        "Fabric030"
+      ]
+    },
+    "miners-tools-and-oil-can": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-metal-tool-chest",
+        "ph-small-oil-can-01",
+        "ph-wooden-hammer-01",
+        "ph-hatchet"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal053C",
+        "Metal048A",
+        "Wood051"
+      ]
+    },
+    "ancient-terracotta-urns": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-cleveland-neck-amphora",
+        "ph-antique-ceramic-vase-01",
+        "ph-brass-vase-01"
+      ],
+      "materialIds": [
+        "excavated_soil_wall",
+        "Metal008"
+      ]
+    },
+    "spilled-gold-nuggets-scatter": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-gold-nugget-single",
+        "sf-gold-nuggets-pile",
+        "sf-pile-of-coins"
+      ],
+      "materialIds": [
+        "Metal048C",
+        "Metal042A",
+        "Metal042B"
+      ]
+    },
+    "wooden-plank-catwalk-shoring": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-modular-wooden-pier"
+      ],
+      "materialIds": [
+        "Planks039",
+        "Planks023A",
+        "excavated_soil_wall"
+      ]
+    },
+    "cave-moss-and-damp-roots": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-moss-01",
+        "ph-root-cluster-01",
+        "ph-pine-roots"
+      ],
+      "materialIds": [
+        "Bark012",
+        "Moss002",
+        "Rock035"
+      ]
+    },
+    "crimson-solomon-banner-drape": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-long-banner"
+      ],
+      "materialIds": [
+        "velour_velvet",
+        "Fabric030",
+        "Metal042A"
+      ]
+    },
+    "wet-cavern-seepage-decal": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-ksm-wet-decal"
+      ],
+      "materialIds": [
+        "Leaking013A",
+        "Rock035",
+        "Metal048C",
+        "Moss002"
+      ]
+    }
+  }
+}

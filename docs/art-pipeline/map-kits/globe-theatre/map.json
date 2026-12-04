@@ -1,0 +1,60 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "globe-theatre",
+  "boardName": "Globe Theatre",
+  "boardNameRu": "Театр «Глобус»",
+  "set": "Slings and Arrows",
+  "deTopology": {
+    "field": "GlobeTheatre",
+    "cells": 32,
+    "zones": 10,
+    "starts": 4,
+    "specialMapRules": "none (standard core Unmatched rules; 10 compact pocket zones ringing the thrust stage and pit)"
+  },
+  "heroes": [
+    "Hamlet",
+    "Shakespeare",
+    "The Wayward Sisters",
+    "Titania"
+  ],
+  "whyChosenRu": "Единственная арена шекспировского набора Slings and Arrows (2–4 игрока, 32 клетки, 10 зон) из каталога Docker-админки. Разрез елизаветинского театра «Глобус» 1599 года с рекордными 10 компактными зонами-ложами и партером — уникальный архитектурный и колористический вызов (самая плотная проверка ΔE76 ≥ 23.2 среди всех исторических карт).",
+  "moodRu": "Фотореалистичная вечерняя PBR-диорама лондонского театра «Глобус» на Бэнксайде в 1599 году во время факельного представления: многоугольный фахверковый амфитеатр из тёмного английского дуба и белёного самана под густой соломенной кровлей с развевающимся алым флагом спектакля; внутри — приподнятая дубовая сцена с люком «Ада», двумя колоннами «Небес», горящим факелом и закулисьем с бюстом и реквизитом, партер с расписными ширмами замка и сказочного леса, ярусные ложи со стульями и балюстрадами; снаружи — зелёный луг Бэнксайда с дубами, повозка труппы, бочки эля, афиши и пылающие железные жаровни.",
+  "paletteHex": [
+    "#4F3830",
+    "#765640",
+    "#A2553E",
+    "#BB7447",
+    "#B5B466",
+    "#68754C",
+    "#2C494D",
+    "#507095",
+    "#696694",
+    "#694563",
+    "#FF9C42"
+  ],
+  "lightingRu": "Вечерний спектакль при факелах по эталону Marmoreal (EV100 = 2.05, ключ [-55,30,0] 3.45 lux прохладных сумерек Темзы linear [0.65,0.74,0.96] + SkyLight 2.8 [0.60,0.70,0.96] + строго 6 точечных источников без теней): 1 широкий прохладный пул bankside-dusk-pool (250 cd, r=1250 UU) над ареной + 5 локальных практических пулов вне рамки (#FF9C42–#FFB258, 48–66 cd, мерцание 2.37–4.8 Гц) у СЗ/СВ входов, северной свечной люстры «Ложи лордов», западной повозки реквизита и восточной жаровни закулисья. Повышенная насыщенность маски mapGrade (maskSaturation = 1.52, liftSaturation = 1.32) защищает 10 приглушённых тюдоровских зон (особенно пары violet↔blue и red↔orange) для прохождения ΔE76 ≥ 23.2. Миниатюры: heroLight Channel 1 (key 6.5 lux #FFF0E0, rim 3.2 lux #C8D8FF, litPedestal: false).",
+  "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18: 8064×4536 T_GlobeTheatre_ConceptPlateB + AnimMask RGBA с мерцанием жаровен/факелов, колыханием флага, занавесов и английских дубов + 38 внешних PBR-пропсов; откат -NoConceptPaste → lit3d). На южной ближней полосе (Y > 312.67, |X| < 469.67) строгий потолок ≤ 25 UU: брусчатка Бэнксайда с низкой дубовой оградой (21 UU), скамья (24 UU), корзины орехов, бочки эля и бухты сценических канатов.",
+  "scopeNoteRu": "Полный визуальный аудит официального эскиза globe-theatre.webp (32 клетки, 10 зон, 4 старта, логотип в левом ВЕРХНЕМ углу под зачистку), 38-пропсовый кит и 100% бесплатный CC0/CC-BY план ассетов (0 кредитов Tripo, 0 NoAI и 0 AI-generated листингов; включена подлинная фотограмметрия елизаветинского Лондона 1595 года St Bartholomew's Gatehouse!). Топология globe-theatre.topology.json и сборка UE 5.9 выполняются на следующем этапе.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/Rzqy2iT4Lt5EunE-iE1wy.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "blueprint": {
+    "updatedAt": "2026-12-04",
+    "benchmark": "Marmoreal (ENV-U16) + Soho Review-28",
+    "recommendedBackdropMode": "paste",
+    "fallbackBackdropMode": "lit3d",
+    "pointLightBudget": 6,
+    "propCounts": {
+      "total": 38,
+      "reuse_existing": 6,
+      "free_direct": 19,
+      "free_kitbash": 6,
+      "blender_procedural": 7,
+      "custom_tripo": 0
+    },
+    "audioTonic": "A (A Dorian / Elizabethan lute, viol da gamba & recorder consort, 86-94 BPM)",
+    "ambientPointSfxMax": 3
+  }
+}

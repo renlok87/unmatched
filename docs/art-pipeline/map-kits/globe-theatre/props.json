@@ -1,0 +1,1122 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "globe-theatre",
+  "boardName": "Globe Theatre",
+  "boardNameRu": "Театр «Глобус»",
+  "set": "Slings and Arrows",
+  "styleEn": "photorealistic weathered PBR tabletop diorama asset, 1599 Elizabethan Bankside London Globe Theatre at torchlit dusk, adzed dark English oak timber framing, lime-washed wattle-and-daub plaster with hairline cracks, thick golden-brown wheat-reed thatch roofs, worn Southwark cobbles, forged wrought-iron cresset braziers, backstage theatrical props and lush riverside English oak meadow calibrated for fixed EV100 2.05, zero cartoon or flat low-poly shading",
+  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 1.8 m human; South near-band Y > 312.67, |X| < 469.67 capped at <= 25 UU)",
+  "props": [
+    {
+      "key": "tudor-gallery-wall-bay",
+      "nameRu": "Фахверковая стена галереи Глобуса",
+      "nameEn": "Elizabethan half-timbered Globe Theatre outer gallery bay",
+      "descEn": "photorealistic 1599 Elizabethan Bankside London polygonal timber-framed playhouse wall bay built from dark adzed English oak beams, lime-washed wattle-and-daub plaster panels and leaded diamond-pane casement windows",
+      "descRu": "Фахверковая стена многоугольного театра «Глобус» из тёмного английского дуба, белёной известковой штукатурки и свинцовых переплётов окон на севере и флангах",
+      "role": "backdrop",
+      "zone": "north and flank theatre exterior",
+      "sizeM": [
+        9.5,
+        4.2,
+        7.4
+      ],
+      "material": "aged dark English oak timber framing, lime-washed wattle-and-daub plaster, leaded diamond glass",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 24000,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "medieval_wood",
+        "white_plaster_rough_01",
+        "damaged_plaster",
+        "oak_wood_planks",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "sf-st-bartholomews-gatehouse",
+        "sf-hamlet-facade-left",
+        "sf-middle-age-noble-house",
+        "sf-medieval-half-timbered"
+      ]
+    },
+    {
+      "key": "thatched-playhouse-roof-eaves",
+      "nameRu": "Соломенная крыша и башенка «Хат»",
+      "nameEn": "Elizabethan wheat-reed thatched playhouse roof and hut turret",
+      "descEn": "photorealistic thick layered Elizabethan wheat-reed thatch roof eaves crowning the polygonal Globe galleries and upper stage hut gable with weathered moss streaks and oak verge boards",
+      "descRu": "Толстая соломенная кровля из тростника над ярусами «Глобуса» и верхней сценической башенкой «Хат» на северном горизонте",
+      "role": "backdrop",
+      "zone": "north theatre roofline",
+      "sizeM": [
+        8.5,
+        4.4,
+        3.6
+      ],
+      "material": "weathered golden-brown reed thatch, damp roof moss, dark oak ridge beams",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_n_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "thatch_roof_angled",
+        "reed_roof_03",
+        "ThatchedRoof001A",
+        "ThatchedRoof002A",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "proc-thatched-eaves",
+        "ph-tex-thatch-roof-angled",
+        "acg-tex-thatchedroof001a"
+      ]
+    },
+    {
+      "key": "globe-playhouse-flag-pole",
+      "nameRu": "Театральное знамя «Глобуса» на шпиле",
+      "nameEn": "Elizabethan crimson theatre playhouse banner flag on mast",
+      "descEn": "photorealistic tall oak roof mast flying a weathered crimson-and-gold linen theatre performance flag signaling a play in progress atop the North Globe hut turret (gentle WPO wind ripple)",
+      "descRu": "Высокий дубовый флагшток с развевающимся ало-золотым знаменем спектакля над крышей театра «Глобус» (флаг поднимали в дни представлений)",
+      "role": "animated",
+      "zone": "north hut roof peak",
+      "sizeM": [
+        1.8,
+        0.35,
+        4.8
+      ],
+      "material": "weathered woven crimson wool/linen banner, gilded emblem, aged oak flagpole, hemp halyard",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 3200,
+      "placement": "perimeter_n_skyline",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Fabric030",
+        "Fabric061",
+        "Wood051",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "sf-worn-medieval-banner",
+        "sf-long-banner"
+      ]
+    },
+    {
+      "key": "heavens-painted-stage-pillar",
+      "nameRu": "Резная дубовая колонна сцены",
+      "nameEn": "Turned Elizabethan marbleized oak thrust-stage pillar",
+      "descEn": "photorealistic heavy classical Elizabethan timber column painted in weathered faux-marble ochre and gilded Tudor cornice trim supporting the stage canopy edge (echoing the two central stage pillars on globe-theatre.webp)",
+      "descRu": "Массивная резная колонна сцены «Глобуса» из окрашенного под мрамор дуба с позолоченной капителью (прямое эхо двух колонн на сцене эскиза)",
+      "role": "hero",
+      "zone": "north gallery portico and stage flank",
+      "sizeM": [
+        0.9,
+        0.9,
+        4.2
+      ],
+      "material": "painted marbleized oak timber, weathered gold-leaf capital, dark plinth",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 4500,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "oak_wood_planks",
+        "Marble012",
+        "Metal042A",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "sf-oatlands-tudor-carving",
+        "proc-tudor-balustrade"
+      ]
+    },
+    {
+      "key": "elizabethan-iron-cresset-brazier",
+      "nameRu": "Кованая железная жаровня-крессет",
+      "nameEn": "Elizabethan wrought-iron tripod cresset fire brazier",
+      "descEn": "photorealistic rusted forged-iron standing cresset fire basket on tripod legs filled with glowing wood embers and flickering flame tongues lighting the Bankside courtyard entrances and gallery corners",
+      "descRu": "Кованая железная жаровня на треноге с пылающими углями у входов в «Глобус» (якорь тёплых локальных пулов освещения)",
+      "role": "animated",
+      "zone": "bankside courtyard entrances",
+      "sizeM": [
+        0.75,
+        0.75,
+        1.35
+      ],
+      "material": "sooty rusted wrought iron, charred oak billets, glowing ember bed",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 3400,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "sf-iron-brazier-short",
+        "sf-iron-brazier-tall",
+        "reuse-fab-stylish-fire-vfx"
+      ]
+    },
+    {
+      "key": "tudor-wall-torch-sconce",
+      "nameRu": "Факел в кованом настенном кольце",
+      "nameEn": "Elizabethan pitch-soaked wooden wall torch in iron sconce",
+      "descEn": "photorealistic weathered forged-iron wall torch bracket holding a pitch-wrapped oak firebrand with layered flickering flame and ember sparks (echoing the burning torch on the NW corner of the stage in globe-theatre.webp)",
+      "descRu": "Смоляной факел в кованом кронштейне на дубовых столбах и стенах галерей (эхо горящего факела на углу сцены эскиза)",
+      "role": "animated",
+      "zone": "gallery timber walls and doorways",
+      "sizeM": [
+        0.35,
+        0.45,
+        0.95
+      ],
+      "material": "forged blackened iron sconce, charred oak handle, tarred pitch rag",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Wood051",
+        "Fabric030"
+      ],
+      "sourcingKeys": [
+        "sf-medieval-wall-torch",
+        "reuse-fab-stylish-fire-vfx"
+      ]
+    },
+    {
+      "key": "tudor-turned-gallery-balustrade",
+      "nameRu": "Резная дубовая балюстрада лож",
+      "nameEn": "Turned oak Elizabethan theatre gallery balustrade",
+      "descEn": "photorealistic weathered dark-oak theatre balcony railing with turned wooden balusters, molded handrail and mortised corner newel posts mirroring the tiered gallery rails of globe-theatre.webp",
+      "descRu": "Модульная точёная дубовая балюстрада зрительских ярусов и лестничных сходов театра",
+      "role": "hero",
+      "zone": "gallery edges and exterior stairs",
+      "sizeM": [
+        3.2,
+        0.35,
+        1.05
+      ],
+      "material": "weathered stained English oak, dark hand-rubbed patina",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 3200,
+      "placement": "perimeter_n_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "oak_wood_planks",
+        "medieval_wood",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "proc-tudor-balustrade",
+        "ph-tex-oak-wood-planks"
+      ]
+    },
+    {
+      "key": "tiring-house-costume-trunk",
+      "nameRu": "Театральный реквизитный сундук",
+      "nameEn": "Iron-bound Elizabethan theatrical costume and prop trunk",
+      "descEn": "photorealistic domed oak theatrical wardrobe chest strapped with hammered iron bands, brass studs and spilled folded velvet doublet fabric (echoing the tiring-house backstage behind the stage)",
+      "descRu": "Кованый дубовый сундук для театральных костюмов и реквизита актёров в закулисье и у служебного входа",
+      "role": "hero",
+      "zone": "backstage yard and south-west/east approaches",
+      "sizeM": [
+        1.15,
+        0.72,
+        0.72
+      ],
+      "material": "aged oak boards, rusted iron straps, tarnished brass lock, velvet drape",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 4200,
+      "placement": "perimeter_we_s",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal038",
+        "Metal048A",
+        "velour_velvet"
+      ],
+      "sourcingKeys": [
+        "ph-treasure-chest",
+        "fab-medieval-village-props"
+      ]
+    },
+    {
+      "key": "players-prop-wagon-cart",
+      "nameRu": "Повозка странствующей труппы с реквизитом",
+      "nameEn": "Elizabethan travelling players' wooden two-wheel prop cart",
+      "descEn": "photorealistic weathered timber medieval/Elizabethan wooden cargo cart with iron-rimmed spoked wheels piled with rolled painted canvas scenery backdrops, chests and crates outside the Bankside gate",
+      "descRu": "Деревянная повозка актёрской труппы со скатанными декорациями и ящиками реквизита на западном дворе Бэнксайда",
+      "role": "hero",
+      "zone": "west bankside cobbled courtyard",
+      "sizeM": [
+        1.8,
+        3.2,
+        1.55
+      ],
+      "material": "weathered oak planks, rusted iron wheel rims, damp painted canvas rolls",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 7800,
+      "placement": "perimeter_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Metal009",
+        "hessian_230"
+      ],
+      "sourcingKeys": [
+        "sf-medieval-wooden-cart"
+      ]
+    },
+    {
+      "key": "painted-scenery-castle-flat",
+      "nameRu": "Расписная деревянная ширма-декорация",
+      "nameEn": "Elizabethan theatrical painted wood castle & woodland flats",
+      "descEn": "photorealistic braced wooden backstage theatrical scenery flats painted in muted matte tempera (stone castle battlements on West, Midsummer woodland thicket on East — directly mirroring the Pit props on globe-theatre.webp!)",
+      "descRu": "Деревянные подпорные ширмы-декорации (крепостная башня и сказочный лес «Сна в летнюю ночь» — прямое эхо декораций в партере эскиза!)",
+      "role": "hero",
+      "zone": "west and east backstage yards",
+      "sizeM": [
+        2.2,
+        0.85,
+        2.5
+      ],
+      "material": "rough pine backing frames, matte scenic tempera painted canvas, iron braces",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 3400,
+      "placement": "perimeter_we_n",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Planks023A",
+        "rough_linen",
+        "medieval_wall_01",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "proc-scenic-stage-flats"
+      ]
+    },
+    {
+      "key": "shakespeare-classical-bust",
+      "nameRu": "Театральный бюст и античная статуя",
+      "nameEn": "Classical marble and bronze Shakespearean backstage bust",
+      "descEn": "photorealistic sculpted classical marble bust and bronze poet portrait bust set on backstage timber plinth (directly matching the stone bust resting in the South tiring-house of globe-theatre.webp)",
+      "descRu": "Классический каменный бюст и бронзовый портрет Шекспира у входа и в реквизитной (точное эхо каменного бюста в закулисье на эскизе!)",
+      "role": "hero",
+      "zone": "north portico and backstage alcove",
+      "sizeM": [
+        0.65,
+        0.65,
+        1.45
+      ],
+      "material": "aged veined marble, patinated dark bronze, carved oak pedestal",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 5200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Marble012",
+        "Metal008",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph-marble-bust-01",
+        "sf-shakespeare-bust"
+      ]
+    },
+    {
+      "key": "bankside-english-oak-tree",
+      "nameRu": "Английский дуб Бэнксайда",
+      "nameEn": "Broadleaf English Bankside oak tree framing outer corners",
+      "descEn": "photorealistic mature English broadleaf oak with furrowed dark bark and lush rounded summer-dusk green foliage canopy matching the lush green trees visible in all four corners of globe-theatre.webp",
+      "descRu": "Раскидистый английский дуб и садовые купы деревьев по углам лужайки вокруг многоугольных стен «Глобуса» (видны во всех 4 углах эскиза!)",
+      "role": "animated",
+      "zone": "outer NW, NE, W and E Bankside meadow",
+      "sizeM": [
+        5.4,
+        5.2,
+        6.8
+      ],
+      "material": "furrowed English oak bark, dense deep summer-dusk oak leaf cards",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 75000,
+      "placement": "perimeter_n_we",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "reuse-ph-tree-small-02",
+        "ph-island-tree-01"
+      ]
+    },
+    {
+      "key": "bankside-cobble-lane-south",
+      "nameRu": "Брусчатка и низкая ограда Бэнксайда (юг)",
+      "nameEn": "Weathered Elizabethan Southwark cobble verge and low rail",
+      "descEn": "photorealistic uneven damp Southwark cobblestone lane bordered by low weathered oak post-and-rail timber edging and meadow grass verge strictly capped <= 22 UU across the South near-band",
+      "descRu": "Выветренная брусчатка лондонского Бэнксайда с низкой дубовой оградой и луговой кромкой вдоль южной ближней полосы (строго ≤22 UU)",
+      "role": "hero",
+      "zone": "south near-band Bankside lane",
+      "sizeM": [
+        5.0,
+        2.2,
+        0.7
+      ],
+      "material": "uneven damp English cobbles, grassy joints, weathered split oak rail",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 3200,
+      "placement": "perimeter_s_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "cobblestone_floor_02",
+        "grassy_cobblestone",
+        "PavingStones138",
+        "oak_wood_planks"
+      ],
+      "sourcingKeys": [
+        "proc-bankside-lane-south",
+        "ph-tex-cobblestone-floor-02",
+        "ph-tex-grassy-cobblestone"
+      ]
+    },
+    {
+      "key": "playbill-announcement-board",
+      "nameRu": "Афишная тумба с анонсом спектаклей",
+      "nameEn": "Elizabethan timber playbill announcement A-frame board",
+      "descEn": "photorealistic weathered dark oak street sandwich board and timber post pasted with parchment Elizabethan playbills announcing Hamlet and A Midsummer Night's Dream beside the theatre entry",
+      "descRu": "Деревянный афишный стенд с пергаментными листками спектаклей «Гамлет» и «Сон в летнюю ночь» у главного входа в театр",
+      "role": "hero",
+      "zone": "west and east theatre gates",
+      "sizeM": [
+        0.85,
+        0.55,
+        1.45
+      ],
+      "material": "aged dark oak frame, weathered parchment playbill paper, iron hinges",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 2400,
+      "placement": "perimeter_we_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Paper003",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph-standing-chalkboard-01"
+      ]
+    },
+    {
+      "key": "elizabethan-gallery-chairs-stools",
+      "nameRu": "Тюдоровские дубовые табуреты и стулья лож",
+      "nameEn": "Elizabethan turned oak gallery stools and theatre chairs",
+      "descEn": "photorealistic rustic 16th-century English oak three-legged stools and high-backed wooden theatre box chairs (matching the numerous chairs scattered across the SE purple and SW brown boxes on globe-theatre.webp)",
+      "descRu": "Тюдоровские дубовые стулья и табуреты (прямо срисованы с россыпи деревянных стульев в ЮВ и ЮЗ ложах эскиза!)",
+      "role": "dressing",
+      "zone": "gallery landings and backstage yard",
+      "sizeM": [
+        0.55,
+        0.55,
+        0.85
+      ],
+      "material": "aged turned English oak, subtle wool seat pad",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2800,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "oak_wood_planks",
+        "Fabric030"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-stool-01",
+        "ph-wooden-stool-02",
+        "ph-folding-wooden-stool",
+        "reuse-ph-wooden-chair-01"
+      ]
+    },
+    {
+      "key": "theatre-gallery-oak-bench",
+      "nameRu": "Зрительская дубовая скамья галереи",
+      "nameEn": "Heavy timber Elizabethan gallery spectator bench",
+      "descEn": "photorealistic long plank oak bench worn smooth by Elizabethan playgoers positioned along outer courtyard seating and South near-band (height 24 UU <= 25 UU)",
+      "descRu": "Массивная дубовая зрительская скамья у входа и вдоль южной брусчатки (24 UU ≤ 25 UU)",
+      "role": "dressing",
+      "zone": "courtyard and south lane",
+      "sizeM": [
+        2.0,
+        0.55,
+        0.78
+      ],
+      "material": "worn solid oak planks, pegged trestle legs",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2400,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "oak_wood_planks",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph-painted-wooden-bench",
+        "ph-wooden-picnic-table"
+      ]
+    },
+    {
+      "key": "wrought-iron-candle-chandelier",
+      "nameRu": "Кованая свечная люстра галереи",
+      "nameEn": "Hanging Elizabethan wrought-iron hoop candle chandelier",
+      "descEn": "photorealistic suspended blackened-iron ring chandelier studded with dripping tallow tapers hanging beneath the North Lord's Gallery timber overhang",
+      "descRu": "Подвесная кованая свечная люстра с оплывшими свечами под навесом северной «Ложи лордов»",
+      "role": "animated",
+      "zone": "north covered gallery eaves",
+      "sizeM": [
+        1.3,
+        1.3,
+        1.1
+      ],
+      "material": "blackened hammered wrought iron, beeswax candles, warm emissive wicks",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 4500,
+      "placement": "perimeter_n",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Metal038",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "reuse-ph-chandelier-03",
+        "ph-chandelier-01",
+        "ph-lantern-chandelier-01"
+      ]
+    },
+    {
+      "key": "tudor-gate-lantern",
+      "nameRu": "Тюдоровский кованый фонарь входа",
+      "nameEn": "Elizabethan forged-iron timber-bracket tavern lantern",
+      "descEn": "photorealistic rustic wooden-and-iron Elizabethan horn-pane hanging lantern lighting the Bankside ticket doors and tavern yard",
+      "descRu": "Кованый и деревянный тюдоровский фонарь на кронштейнах у билетных дверей «Глобуса»",
+      "role": "animated",
+      "zone": "theatre doorways (W/E/N)",
+      "sizeM": [
+        0.4,
+        0.45,
+        0.75
+      ],
+      "material": "weathered oak and black forged iron, translucent warm amber horn panes",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2600,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Wood051",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-lantern-01",
+        "ph-lantern-01",
+        "ph-street-lamp-02"
+      ]
+    },
+    {
+      "key": "stage-prop-weapon-rack",
+      "nameRu": "Стойка бутафорских шпаг и алебард",
+      "nameEn": "Backstage theatrical rapier and halberd prop weapon rack",
+      "descEn": "photorealistic wooden backstage rack holding Elizabethan dueling rapiers (estocs) and a gilded ceremonial halberd/trident (echoing the golden halberd prop visible in the West Pit of globe-theatre.webp!)",
+      "descRu": "Закулисная стойка с бутафорскими рапирами-эстоками для «Гамлета» и золочёной алебардой (эхо золотой алебарды в западном партере эскиза!)",
+      "role": "hero",
+      "zone": "west backstage prop yard",
+      "sizeM": [
+        1.4,
+        0.5,
+        1.9
+      ],
+      "material": "polished steel blades, gilded halberd head, stained oak rack",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 5200,
+      "placement": "perimeter_we_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal012",
+        "Metal042A",
+        "Wood051",
+        "Leather030"
+      ],
+      "sourcingKeys": [
+        "ph-antique-estoc",
+        "sf-ten-polearms",
+        "ph-wooden-axe-02"
+      ]
+    },
+    {
+      "key": "playhouse-oak-entry-door",
+      "nameRu": "Дубовые ворота входа в театр",
+      "nameEn": "Iron-studded arched oak Elizabethan playhouse gate",
+      "descEn": "photorealistic heavy planked English oak double door with hammered black-iron strap hinges set into the outer half-timbered Bankside playhouse entrance",
+      "descRu": "Тяжёлые дубовые ворота с коваными петлями главного зрительского входа в театр",
+      "role": "hero",
+      "zone": "north-west and north-east entrances",
+      "sizeM": [
+        2.6,
+        0.55,
+        3.1
+      ],
+      "material": "aged English oak planks, forged black-iron strap hinges and ring latch",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 5500,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "oak_wood_planks",
+        "Metal038",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph-large-castle-door"
+      ]
+    },
+    {
+      "key": "bankside-tavern-ale-barrels",
+      "nameRu": "Бочки эля таверны Бэнксайда",
+      "nameEn": "Weathered oak Elizabethan Bankside tavern ale barrels",
+      "descEn": "photorealistic damp English oak ale and sack-wine casks with rusted iron hoops stacked outside the Globe refreshment stall (<=22.5 UU on South lane)",
+      "descRu": "Дубовые бочки эля и хереса у лотка театральной таверны и вдоль южной брусчатки (≤22.5 UU)",
+      "role": "dressing",
+      "zone": "east tavern yard and south lane",
+      "sizeM": [
+        0.7,
+        0.7,
+        0.75
+      ],
+      "material": "damp oak staves, rusted iron hoops, wooden spigots",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3200,
+      "placement": "perimeter_we_s",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-barrels-01",
+        "ph-wine-barrel-01"
+      ]
+    },
+    {
+      "key": "theatrical-prop-crates",
+      "nameRu": "Ящики театрального реквизита",
+      "nameEn": "Slatted timber Elizabethan backstage prop crates",
+      "descEn": "photorealistic rough-sawn pine backstage equipment crates packed with straw and rolled canvas backdrops (<=21 UU in South near-band)",
+      "descRu": "Реечные ящики с театральным инвентарём у повозки труппы и служебного хода (≤21 UU)",
+      "role": "dressing",
+      "zone": "backstage yard and south edge",
+      "sizeM": [
+        0.85,
+        0.85,
+        0.7
+      ],
+      "material": "rough pine boards, dark iron nails, straw packing",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2800,
+      "placement": "perimeter_we_s",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "reuse-ph-wooden-crate-02",
+        "ph-wooden-crate-01"
+      ]
+    },
+    {
+      "key": "backstage-script-desk",
+      "nameRu": "Стол суфлёра со свитками пьес",
+      "nameEn": "Weathered oak Elizabethan playwright and prompter's table",
+      "descEn": "photorealistic scarred Tudor oak trestle table stacked with bound leather folios, rolled quarto scripts, brass candlesticks and goblet in the backstage yard",
+      "descRu": "Дубовый стол Шекспира и суфлёра со стопками кожаных фолиантов и подсвечником у закулисного входа",
+      "role": "dressing",
+      "zone": "north-east and east backstage alcove",
+      "sizeM": [
+        1.5,
+        0.85,
+        0.8
+      ],
+      "material": "scarred English oak timber, leather-bound folios, antique brass",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3800,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "oak_wood_planks",
+        "Leather030",
+        "Paper003",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-table-01",
+        "ph-wooden-table-02",
+        "ph-decorative-book-set-01",
+        "ph-brass-candleholders"
+      ]
+    },
+    {
+      "key": "tudor-carved-oak-mantel-screen",
+      "nameRu": "Резная тюдоровская дубовая панель сцены",
+      "nameEn": "16th-century carved Tudor oak tiring-house facade panel",
+      "descEn": "photorealistic museum-scanned 16th-century carved Tudor oak architectural screen and mantel paneling decorating the North Lords' Box exterior frieze",
+      "descRu": "Подлинный музейный скан резной дубовой панели XVI века (Glasgow Museums) для отделки ложи знати",
+      "role": "hero",
+      "zone": "north gallery upper frieze",
+      "sizeM": [
+        2.8,
+        0.55,
+        2.4
+      ],
+      "material": "carved dark 16th-century English oak with waxed patina",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 6500,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "medieval_wood",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "sf-oatlands-tudor-carving"
+      ]
+    },
+    {
+      "key": "velvet-stage-curtain-drape",
+      "nameRu": "Бархатный занавес и геральдический гобелен",
+      "nameEn": "Draped plum and crimson velvet Elizabethan stage arras",
+      "descEn": "photorealistic heavy pleated plum-burgundy and gold-trimmed brocade curtain arras hanging across gallery arches and North box rails (subtle wind sway)",
+      "descRu": "Тяжёлый сливово-багряный бархатный занавес-аррас на арках верхних галерей (эхо палитры ЮВ пурпурной и СЗ алой лож)",
+      "role": "animated",
+      "zone": "north and flank gallery arches",
+      "sizeM": [
+        1.8,
+        0.35,
+        2.8
+      ],
+      "material": "heavy matte plum-crimson velour velvet, jacquard gold trim, iron rod",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "velour_velvet",
+        "quatrefoil_jacquard_fabric",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "sf-long-banner",
+        "ph-tex-velour-velvet",
+        "ph-tex-quatrefoil-jacquard"
+      ]
+    },
+    {
+      "key": "bankside-meadow-shrubs-hedges",
+      "nameRu": "Луговые кусты и папоротники Бэнксайда",
+      "nameEn": "Lush English meadow bushes, ferns and Bankside hedgerows",
+      "descEn": "photorealistic rounded English hawthorn shrubs, bracken ferns and tall meadow grass clusters hugging the outer polygonal timber walls (directly echoing the green perimeter foliage of globe-theatre.webp)",
+      "descRu": "Густые английские кустарники, папоротники и высокая луговая трава вокруг наружных стен «Глобуса» (как по всем 4 углам эскиза)",
+      "role": "dressing",
+      "zone": "all outer meadow borders",
+      "sizeM": [
+        1.6,
+        1.5,
+        0.85
+      ],
+      "material": "deep matte English meadow foliage, woodland ferns, damp earth",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3800,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Grass005",
+        "Moss002",
+        "Ground076"
+      ],
+      "sourcingKeys": [
+        "reuse-ph-shrub-02",
+        "reuse-ph-fern-02",
+        "reuse-ph-grass-medium-02",
+        "ph-shrub-01",
+        "ph-shrub-04"
+      ]
+    },
+    {
+      "key": "tudor-climbing-ivy-walls",
+      "nameRu": "Вьющийся плющ на фахверке",
+      "nameEn": "English ivy climbing half-timbered plaster playhouse walls",
+      "descEn": "photorealistic trailing dark English ivy creeping up weathered lime-plaster gallery bays and mossy brick foundation plinths",
+      "descRu": "Английский плющ, обвивающий наружные фахверковые стены и кирпичный цоколь театра",
+      "role": "dressing",
+      "zone": "outer timber-framed walls",
+      "sizeM": [
+        2.2,
+        0.35,
+        3.0
+      ],
+      "material": "deep matte dark-green English ivy leaf cards, woody tendrils",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3400,
+      "placement": "perimeter_n_we",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "reuse-fab-vine-plants"
+      ]
+    },
+    {
+      "key": "brick-plinth-foundation-curb",
+      "nameRu": "Кирпичный цоколь театра «Глобус»",
+      "nameEn": "Weathered Tudor red-brick playhouse foundation plinth",
+      "descEn": "photorealistic aged Tudor red-brick and lime-mortar footing wall supporting the half-timbered Globe walls above damp Bankside earth and cobbles",
+      "descRu": "Выветренный тюдоровский кирпичный цоколь со мхом в основании многоугольных стен «Глобуса»",
+      "role": "dressing",
+      "zone": "wall bases (N/W/E)",
+      "sizeM": [
+        4.0,
+        0.65,
+        0.9
+      ],
+      "material": "aged handmade Tudor red brick, crumbling lime mortar, base moss",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_n_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "medieval_red_brick",
+        "plaster_brick_01",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "proc-tudor-brick-plinth",
+        "ph-tex-medieval-red-brick"
+      ]
+    },
+    {
+      "key": "tavern-goblets-and-pitcher",
+      "nameRu": "Латунные кубки и оловянный кувшин",
+      "nameEn": "Elizabethan brass theatrical goblets, wooden plates and pewter jug",
+      "descEn": "photorealistic tarnished brass stage banquet goblets (Hamlet's poisoned chalice!), turned wooden trenchers and a hammered pewter ale jug on the prompter's table",
+      "descRu": "Театральные латунные кубки («чаша Гамлета»), деревянные миски и оловянный кувшин на столе суфлёра",
+      "role": "dressing",
+      "zone": "prompter table and tavern barrels",
+      "sizeM": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "material": "tarnished antique brass, hammered pewter steel, turned ash wood",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2400,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal048A",
+        "Metal038",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph-brass-goblets",
+        "ph-metal-jug",
+        "ph-carved-wooden-plate",
+        "ph-wooden-bowl-01"
+      ]
+    },
+    {
+      "key": "leather-quarto-folio-stack",
+      "nameRu": "Стопка кожаных фолиантов пьес",
+      "nameEn": "Leather-bound Elizabethan playbooks and parchment folios",
+      "descEn": "photorealistic worn calfskin-bound theatrical folios and tied parchment script bundles resting on backstage trunks and stools",
+      "descRu": "Потёртые кожаные фолианты и связки свитков пьес Шекспира на сундуках и столе",
+      "role": "dressing",
+      "zone": "backstage table and trunks",
+      "sizeM": [
+        0.45,
+        0.35,
+        0.32
+      ],
+      "material": "worn brown calfskin leather, aged rag parchment, gilt spine bands",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2000,
+      "placement": "perimeter_n_we_s",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Leather030",
+        "Paper003",
+        "Metal042A"
+      ],
+      "sourcingKeys": [
+        "ph-decorative-book-set-01"
+      ]
+    },
+    {
+      "key": "gothic-stone-stage-statue",
+      "nameRu": "Каменная театральная статуя-реквизит",
+      "nameEn": "Weathered carved stone classical prop statue",
+      "descEn": "photorealistic aged sandstone/limestone theatrical statue prop standing beside the backstage entrance waiting to be wheeled onstage",
+      "descRu": "Каменная статуя-реквизит у служебного входа в «Глобус»",
+      "role": "dressing",
+      "zone": "north-west backstage yard",
+      "sizeM": [
+        0.8,
+        0.8,
+        1.9
+      ],
+      "material": "aged carved limestone, subtle backstage dust",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 5200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Marble012",
+        "Rock058"
+      ],
+      "sourcingKeys": [
+        "ph-gothic-statue"
+      ]
+    },
+    {
+      "key": "stage-fire-watch-bucket",
+      "nameRu": "Пожарное ведро со смолой и водой",
+      "nameEn": "Staved oak theatre fire-watch water bucket",
+      "descEn": "photorealistic weathered oak fire-watch bucket bound with dark iron hoops placed beside cresset braziers (a genuine historical necessity for the thatched 1599 Globe!)",
+      "descRu": "Дубовая пожарная бадья с водой рядом с жаровнями — подлинная деталь безопасности соломенного театра «Глобус»",
+      "role": "dressing",
+      "zone": "near braziers and south lane",
+      "sizeM": [
+        0.42,
+        0.42,
+        0.45
+      ],
+      "material": "weathered oak staves, rusted iron hoops",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 1800,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-bucket-01"
+      ]
+    },
+    {
+      "key": "wicker-prop-baskets",
+      "nameRu": "Плетёные корзины с реквизитом и орехами",
+      "nameEn": "Woven willow Elizabethan market and hazelnut vendor baskets",
+      "descEn": "photorealistic stacked rustic willow baskets sold by Bankside groundling vendors (hazelnuts and apples — historically eaten in the Globe pit! <=21 UU on South lane)",
+      "descRu": "Плетёные ивовые корзины торговцев орехами и яблоками для зрителей партера у входа и южной кромки (≤21 UU)",
+      "role": "dressing",
+      "zone": "south entrance lane and east yard",
+      "sizeM": [
+        0.68,
+        0.68,
+        0.65
+      ],
+      "material": "woven raw willow wicker, coarse linen cloth liner",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_we_s",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wicker008A",
+        "Fabric061"
+      ],
+      "sourcingKeys": [
+        "ph-wicker-basket-01"
+      ]
+    },
+    {
+      "key": "elizabethan-tallow-candlestands",
+      "nameRu": "Деревянные и латунные подсвечники сцены",
+      "nameEn": "Clustered Elizabethan brass and turned-wood stage candlestands",
+      "descEn": "photorealistic grouped turned-oak and tarnished-brass candlesticks holding half-burned beeswax tapers near gallery thresholds and backstage tables",
+      "descRu": "Группы точёных деревянных и латунных подсвечников с огарками восковых свечей у входов в ложи",
+      "role": "dressing",
+      "zone": "gallery doorways and backstage",
+      "sizeM": [
+        0.35,
+        0.35,
+        0.55
+      ],
+      "material": "tarnished brass, dark turned oak, dripping beeswax",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal048A",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph-brass-candleholders",
+        "ph-wooden-candlestick"
+      ]
+    },
+    {
+      "key": "weathered-meadow-rocks",
+      "nameRu": "Замшелые прибрежные камни Бэнксайда",
+      "nameEn": "Mossy English riverside boundary stones and boulders",
+      "descEn": "photorealistic low mossy sandstone boundary stones edging the muddy Bankside lane and oak tree roots (strictly <= 20 UU on South edge)",
+      "descRu": "Низкие замшелые межевые камни вдоль луговой обочины Бэнксайда (≤20 UU на юге)",
+      "role": "dressing",
+      "zone": "meadow edges and south lane",
+      "sizeM": [
+        1.1,
+        0.9,
+        0.62
+      ],
+      "material": "weathered damp English sandstone, cushion moss",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2800,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "reuse-ph-rock-moss-set-01",
+        "ph-stone-01"
+      ]
+    },
+    {
+      "key": "wayward-sisters-cauldron-hearth",
+      "nameRu": "Театральный котёл и очаг Ведьм",
+      "nameEn": "Backstage iron witch cauldron prop on stone hearth ring",
+      "descEn": "photorealistic blackened cast-iron theatrical cauldron prop nested beside a low stone brazier ring in the shadowed East backstage yard (thematic nod to The Wayward Sisters of Slings and Arrows!)",
+      "descRu": "Закулисный театральный чугунный котёл на каменном кольце (сюжетный реверанс героиням набора — Вещим сёстрам из «Макбета»!)",
+      "role": "animated",
+      "zone": "east backstage prop yard",
+      "sizeM": [
+        0.9,
+        0.9,
+        0.72
+      ],
+      "material": "sooty cast iron, weathered hearth stones, faint theatrical mist wisp",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 3400,
+      "placement": "perimeter_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Rock058",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "reuse-ph-stone-fire-pit",
+        "ph-brass-pot-01"
+      ]
+    },
+    {
+      "key": "stage-rigging-rope-coils",
+      "nameRu": "Бухты сценических канатов «Небес»",
+      "nameEn": "Coiled hemp stage-machinery rigging ropes and block",
+      "descEn": "photorealistic thick twisted hemp stage-hoist rope coils used to lower actors from the Globe's 'Heavens' canopy, piled by backstage stairs (<=12 UU on South rim)",
+      "descRu": "Бухты толстых пеньковых канатов сценической машины («Небеса» театра «Глобус») у лестниц и на южной обочине (≤12 UU)",
+      "role": "dressing",
+      "zone": "backstage stairs and south rim",
+      "sizeM": [
+        0.75,
+        0.75,
+        0.35
+      ],
+      "material": "coarse frayed hemp rope, dark oak pulley block",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 1800,
+      "placement": "perimeter_we_s",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Rope001",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "proc-stage-rope-coils",
+        "acg-tex-rope001"
+      ]
+    },
+    {
+      "key": "bankside-mud-straw-decal",
+      "nameRu": "Декали луговой грязи, соломы и лепестков",
+      "nameEn": "Bankside muddy cobble, scattered straw and nutshell DBuffer decals",
+      "descEn": "photorealistic flat ground DBuffer decals blending Bankside river-lane mud tracks, scattered straw wisps from the thatched eaves and fallen oak leaves across cobbles and thresholds (<=1 UU)",
+      "descRu": "Плоские DBuffer-декали грязи, рассыпанной кровельной соломы и опавших дубовых листьев на брусчатке вокруг театра (≤1 UU)",
+      "role": "dressing",
+      "zone": "all perimeter aprons",
+      "sizeM": [
+        2.4,
+        2.0,
+        0.02
+      ],
+      "material": "damp Bankside mud, scattered golden straw, matte oak leaves",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 120,
+      "placement": "perimeter_all",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Ground076",
+        "ThatchedRoof001A",
+        "LeafSet024",
+        "Leaking013A"
+      ],
+      "sourcingKeys": [
+        "proc-bankside-decal"
+      ]
+    }
+  ]
+}

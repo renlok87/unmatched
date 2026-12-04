@@ -1,0 +1,1144 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "raptor-paddock",
+  "boardName": "Raptor Paddock",
+  "boardNameRu": "Загон велоцирапторов",
+  "set": "Jurassic Park - Ingen vs. Raptors",
+  "styleEn": "photorealistic weathered PBR tabletop diorama prop, 1993 Isla Nublar brutalist concrete velociraptor containment facility & humid Costa Rican rainforest (Jurassic Park: InGen vs. Raptors), board-formed poured concrete with moss and tropical rain runoff, galvanized steel chain-link fencing with ceramic high-voltage insulators, chipped safety-yellow industrial paint over rust, glossy wet tropical palms, monstera and sword ferns, dark volcanic basalt and mud, matte-to-honed concrete/earth roughness 0.62-0.92 and wet foliage/mud roughness 0.18-0.38, crisp miniature silhouette readable from pitch -55 deg",
+  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 55 UU = 1.8 m human); giant tropical palms & rainforest canopy trees compressed to 0.16-0.20x (~150-210 UU); south near-band props strictly <= 25 UU (target <= 22 UU)",
+  "props": [
+    {
+      "key": "concrete-watchtower-nw",
+      "nameRu": "Бетонная смотровая башня СЗ",
+      "nameEn": "NW brutalist concrete raptor observation watchtower",
+      "descEn": "brutalist board-formed poured concrete Isla Nublar observation watchtower with stepped pyramidal concrete roof, dark narrow viewing slits, steel railing parapet, weathered tropical rain streaks, and algae stains",
+      "descRu": "Бруталистская бетонная смотровая башня с пирамидальной крышей, бойницами наблюдения и потёками тропического мха в СЗ-углу загона",
+      "role": "hero",
+      "zone": "NW concrete bunker corner",
+      "sizeM": [
+        4.2,
+        4.2,
+        6.2
+      ],
+      "material": "board-formed concrete, wet moss streaks, galvanized steel",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 16000,
+      "placement": "perimeter_nw",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Concrete031",
+        "Concrete042C",
+        "concrete_moss",
+        "Metal038",
+        "MetalWalkway014"
+      ],
+      "sourcingKeys": [
+        "inn_board_formed_concrete_wall",
+        "inn_scaffold_tower",
+        "proc_raptor_watchtower_roof"
+      ]
+    },
+    {
+      "key": "bunker-parapet-wall",
+      "nameRu": "Бетонный бруствер загона",
+      "nameEn": "Brutalist concrete paddock bunker parapet wall",
+      "descEn": "heavy chamfered poured-concrete containment bunker retaining wall with formwork tie-holes, chipped edges, moss-streaked tropical runoff, and steel cable anchor plates",
+      "descRu": "Массивная скошенная бетонная стена-бруствер загона со следами опалубки, сколами и мхом",
+      "role": "backdrop",
+      "zone": "paddock perimeter",
+      "sizeM": [
+        6.0,
+        1.4,
+        3.2
+      ],
+      "material": "weathered brutalist concrete, damp moss, steel anchor bolts",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 12000,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Concrete031",
+        "Concrete046",
+        "concrete_moss",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "inn_board_formed_concrete_wall",
+        "inn_concrete_barrier_fence"
+      ]
+    },
+    {
+      "key": "electric-paddock-fence",
+      "nameRu": "Электрифицированное ограждение загона",
+      "nameEn": "High-voltage electrified raptor containment fence",
+      "descEn": "industrial galvanized steel security fence with inward-angled cantilever arms, ceramic high-voltage strain insulators, taut multi-strand steel cables, and heavy chain-link mesh",
+      "descRu": "Высоковольтный забор загона с наклонными стальными консолями, фарфоровыми изоляторами, натянутыми тросами и сеткой-рабицей",
+      "role": "hero",
+      "zone": "paddock perimeter",
+      "sizeM": [
+        3.6,
+        0.8,
+        4.2
+      ],
+      "material": "galvanized steel, chain-link wire, ceramic insulators, high-voltage cable",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 10000,
+      "placement": "perimeter_ring",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal009",
+        "Fence007A",
+        "Rope002",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "ph_modular_chainlink_fence",
+        "inn_vmesh_fence_panel",
+        "inn_busbar_insulators",
+        "sf_spiky_iron_fence"
+      ]
+    },
+    {
+      "key": "feeding-crane-hoist",
+      "nameRu": "Кормовой стальной кран-лебёдка",
+      "nameEn": "Overhead steel raptor feeding crane gantry",
+      "descEn": "industrial yellow-and-charcoal weathered steel I-beam overhead winch gantry with pulley block, heavy steel chains, and harness rig used to lower feed into the raptor pit",
+      "descRu": "Промышленная стальная кран-балка с лебёдкой и цепным подвесом для спуска корма в яму загона",
+      "role": "hero",
+      "zone": "north parapet gantry",
+      "sizeM": [
+        4.4,
+        2.2,
+        5.2
+      ],
+      "material": "chipped hazard-yellow painted steel, rusted iron chains, grease",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Rust009",
+        "rusty_painted_metal",
+        "Rope002"
+      ],
+      "sourcingKeys": [
+        "ph_overhead_crane",
+        "inn_scaffold_tower"
+      ]
+    },
+    {
+      "key": "concrete-access-stairs",
+      "nameRu": "Бетонная лестница доступа",
+      "nameEn": "Weathered exterior concrete stairs with steel handrail",
+      "descEn": "poured-concrete exterior access stairway descending from the elevated watchtower deck to the sandy west clearing, fitted with rusted tubular galvanized handrails",
+      "descRu": "Внешняя бетонная лестница со стальными поручнями, ведущая с западной стороны к смотровой башне",
+      "role": "dressing",
+      "zone": "west concrete steps",
+      "sizeM": [
+        2.2,
+        3.4,
+        2.0
+      ],
+      "material": "rough concrete, galvanized pipe handrail, sandy dust",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 6500,
+      "placement": "perimeter_w",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Concrete048",
+        "Concrete031",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "inn_concrete_steps_handrails"
+      ]
+    },
+    {
+      "key": "steel-catwalk-platform",
+      "nameRu": "Стальной настил и трап обслуживания",
+      "nameEn": "Industrial grated steel paddock catwalk and stairs",
+      "descEn": "elevated perforated-grating steel maintenance catwalk with yellow safety kick-plates, tubular railings, and angled inspection stairs overlooking the raptor enclosure",
+      "descRu": "Решётчатый стальной мостик и трап обслуживания вдоль верхнего парапета загона",
+      "role": "hero",
+      "zone": "north-west walkway",
+      "sizeM": [
+        3.8,
+        1.5,
+        3.2
+      ],
+      "material": "rusted steel grating, painted safety rail, bolted I-beams",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 11000,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "MetalWalkway014",
+        "MetalWalkway013",
+        "Metal038",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "ph_modular_fire_escape",
+        "sf_steel_stair",
+        "sf_ladder_railing_floodlight"
+      ]
+    },
+    {
+      "key": "containment-sliding-gate",
+      "nameRu": "Моторизованные ворота шлюза",
+      "nameEn": "Motorized heavy steel paddock sliding containment gate",
+      "descEn": "massive steel-framed welded-mesh security sliding gate on heavy ground track with electric motor housing and yellow-black hazard striping",
+      "descRu": "Тяжёлые откатные стальные ворота периметра на рельсовой направляющей с электроприводом",
+      "role": "hero",
+      "zone": "east-north service entry",
+      "sizeM": [
+        4.8,
+        0.8,
+        3.2
+      ],
+      "material": "galvanized welded mesh, heavy structural steel, hazard paint",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 9500,
+      "placement": "perimeter_ne",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Fence008A",
+        "rusty_painted_metal"
+      ],
+      "sourcingKeys": [
+        "inn_cantilever_sliding_gate",
+        "ph_rollershutter_door",
+        "ph_gate_latch_01"
+      ]
+    },
+    {
+      "key": "paddock-floodlight-mast",
+      "nameRu": "Мачта с двойным прожектором",
+      "nameEn": "Twin halogen industrial paddock floodlight rig",
+      "descEn": "weatherproof cast-aluminum twin halogen paddock floodlight mounted on galvanized steel bracket with protective wire cage and power conduit",
+      "descRu": "Двойной промышленный галогеновый прожектор на стальной стойке у парапета и смотровой башни",
+      "role": "animated",
+      "zone": "tower and north parapet",
+      "sizeM": [
+        0.9,
+        0.7,
+        3.4
+      ],
+      "material": "painted aluminum housing, wire guard, tempered glass, galvanized mast",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 5500,
+      "placement": "perimeter_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "ph_flood_lights",
+        "sf_flood_light",
+        "inn_post_top_area_light"
+      ]
+    },
+    {
+      "key": "jungle-palm-tall",
+      "nameRu": "Высокая тропическая пальма Исла-Нублар",
+      "nameEn": "Tall Isla Nublar tropical rainforest palm tree",
+      "descEn": "lush tropical coastal palm with ringed fibrous bark trunk and layered arching alpha-masked pinnate palm fronds swaying in humid island breeze",
+      "descRu": "Высокая тропическая пальма с кольчатым стволом и раскидистой кроной перистых листьев по восточному и северному краям",
+      "role": "backdrop",
+      "zone": "east and NE jungle",
+      "sizeM": [
+        5.5,
+        5.5,
+        11.5
+      ],
+      "material": "fibrous palm bark, glossy wet pinnate palm frond cards",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 65000,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "palm_bark",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "sf_realistic_palm_2",
+        "sf_realistic_palm_1",
+        "inn_coconut_palm"
+      ]
+    },
+    {
+      "key": "tropical-fan-palm",
+      "nameRu": "Веерная тропическая пальма (Равенала)",
+      "nameEn": "Tropical fan palm cluster (Traveller's palm)",
+      "descEn": "dramatic Isla Nublar fan-shaped Traveller's palm with broad split paddle fronds framing the concrete paddock flanks",
+      "descRu": "Широколистная тропическая веерная пальма, создающая характерный доисторический силуэт джунглей",
+      "role": "backdrop",
+      "zone": "NE and SE jungle fringe",
+      "sizeM": [
+        4.5,
+        2.2,
+        7.5
+      ],
+      "material": "green palm petioles, glossy split tropical fan fronds",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 35000,
+      "placement": "perimeter_ne",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "palm_bark",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "inn_travellers_palm",
+        "sf_realistic_palm_4"
+      ]
+    },
+    {
+      "key": "jungle-canopy-tree",
+      "nameRu": "Тропическое дерево полога джунглей",
+      "nameEn": "Broadleaf Isla Nublar rainforest canopy tree",
+      "descEn": "dense coastal rainforest broadleaf tree with buttressed moss-patched trunk and layered sunlit tropical foliage crown",
+      "descRu": "Густое широколиственное дерево тропического полога с замшелым стволом для восточной стены джунглей",
+      "role": "backdrop",
+      "zone": "east rainforest wall",
+      "sizeM": [
+        7.5,
+        7.5,
+        11.0
+      ],
+      "material": "humid tropical bark, moss, broadleaf foliage cards",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 80000,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "Bark008",
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_island_tree_01",
+        "ph_island_tree_02",
+        "ph_pachira_aquatica_01"
+      ]
+    },
+    {
+      "key": "tropical-fern-cluster",
+      "nameRu": "Заросли тропических папоротников",
+      "nameEn": "Dense Isla Nublar tropical fern cluster",
+      "descEn": "layered prehistoric-looking tropical sword and Phlebodium fern fronds clustered around bunker footings, boulders, and damp jungle verges",
+      "descRu": "Пышные пучки тропических папоротников у бетонного цоколя, валунов и на кромке джунглей",
+      "role": "dressing",
+      "zone": "all jungle verges",
+      "sizeM": [
+        1.5,
+        1.5,
+        0.85
+      ],
+      "material": "glossy wet tropical fern fronds, damp earth base",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_ring",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_fern_02",
+        "sf_tropical_fern_phlebodium"
+      ]
+    },
+    {
+      "key": "monstera-banana-understory",
+      "nameRu": "Монстера и тропические бананы",
+      "nameEn": "Monstera deliciosa and wild banana understory clump",
+      "descEn": "broad fenestrated Monstera deliciosa leaves mixed with towering tattered wild banana stalks and glossy Calathea foliage",
+      "descRu": "Крупные резные листья монстеры, диких бананов и калатеи — нижний ярус тропических джунглей",
+      "role": "dressing",
+      "zone": "NE, E and SE jungle floor",
+      "sizeM": [
+        2.2,
+        2.0,
+        2.4
+      ],
+      "material": "glossy dark green tropical leaves, fibrous banana stems",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf_tropical_plants_pack",
+        "sf_monstera_deliciosa",
+        "sf_banana_tree",
+        "ph_calathea_orbifolia_01",
+        "ph_anthurium_botany_01"
+      ]
+    },
+    {
+      "key": "south-mud-volcanic-skirt",
+      "nameRu": "Южный вулканический откос дренажа",
+      "nameEn": "South near-band volcanic rock and jungle mud skirt",
+      "descEn": "low-profile tropical dark volcanic basalt embankment draped with wet mud, concrete drainage lip, and low ferns descending into humid jungle mist (strictly <= 22 UU above frame)",
+      "descRu": "Низкий южный откос из мокрого вулканического базальта, грязи и папоротников со спадом в тропическую дымку (строго ≤ 22 UU)",
+      "role": "backdrop",
+      "zone": "south near-band",
+      "sizeM": [
+        6.0,
+        2.2,
+        0.72
+      ],
+      "material": "dark volcanic basalt, wet jungle mud, moss, low fern tufts",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 16000,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Rock058",
+        "Rock059",
+        "brown_mud_leaves_01",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_rock_face_01",
+        "ph_rock_face_02",
+        "ph_coastal_cliff_01",
+        "ph_fern_02"
+      ]
+    },
+    {
+      "key": "hazard-oil-drums",
+      "nameRu": "Жёлтые бочки ГСМ (ориентир скетча)",
+      "nameEn": "Weathered yellow 55-gallon industrial hazard oil drums",
+      "descEn": "pair of dented safety-yellow and rust-streaked 55-gallon ribbed steel industrial drums matching the exact barrels visible along the NE jungle border on the board sketch",
+      "descRu": "Пара помятых жёлтых промышленных стальных бочек со следами ржавчины — прямой ориентир со скетча на границе СВ-джунглей",
+      "role": "hero",
+      "zone": "NE dirt-jungle border",
+      "sizeM": [
+        1.3,
+        0.9,
+        0.92
+      ],
+      "material": "chipped safety-yellow painted steel, rust streaks, oil grime",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 4000,
+      "placement": "perimeter_ne",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "rusty_painted_metal",
+        "Rust009",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "ph_barrel_01",
+        "ph_barrel_02",
+        "ph_barrel_03"
+      ]
+    },
+    {
+      "key": "warning-amber-beacon",
+      "nameRu": "Сигнальный маячок высокого напряжения",
+      "nameEn": "Rotating amber high-voltage paddock warning beacon",
+      "descEn": "industrial caged amber rotating warning beacon bolted to steel fence stanchion with weathered hazard yellow collar and armored conduit",
+      "descRu": "Промышленный оранжевый сигнальный маячок тревоги в защитной решётке на столбе ограждения",
+      "role": "animated",
+      "zone": "NE gate & perimeter corners",
+      "sizeM": [
+        0.35,
+        0.35,
+        0.65
+      ],
+      "material": "ribbed amber Fresnel glass, rusted cast-iron cage, conduit",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_ne",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "sf_abandoned_warning_light"
+      ]
+    },
+    {
+      "key": "diesel-backup-generator",
+      "nameRu": "Дизель-генератор резервного питания",
+      "nameEn": "Isla Nublar 100 kVA industrial diesel backup generator",
+      "descEn": "heavy skid-mounted industrial diesel backup generator powering the electrified perimeter fence, weathered olive-gray housing, exhaust stack, fuel gauges, and heavy rubber feeder cables",
+      "descRu": "Промышленный дизельный генератор резервного питания электрического контура загона на стальной раме",
+      "role": "hero",
+      "zone": "east utility pad",
+      "sizeM": [
+        2.8,
+        1.3,
+        1.8
+      ],
+      "material": "weathered industrial enamel steel, exhaust soot, rubber hoses, rust",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Rust009",
+        "CorrugatedSteel009",
+        "Rope002"
+      ],
+      "sourcingKeys": [
+        "inn_diesel_generator",
+        "sf_industrial_generator_ig42",
+        "ph_portable_generator"
+      ]
+    },
+    {
+      "key": "high-voltage-switchgear",
+      "nameRu": "Высоковольтный распределительный щит",
+      "nameEn": "High-voltage fence breaker cabinet and power box",
+      "descEn": "weathered steel outdoor electrical breaker cabinet with lever switches, voltage gauges, warning decal, and armored conduits running to fence posts",
+      "descRu": "Уличный стальной силовой шкаф с рубильниками и бронированными кабель-каналами к забору",
+      "role": "dressing",
+      "zone": "east utility pad & NW tower",
+      "sizeM": [
+        1.1,
+        0.65,
+        1.75
+      ],
+      "material": "painted galvanized steel, rubber seals, copper busbars, rust",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "MetalPlates013",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "ph_power_box_01",
+        "ph_utility_box_01",
+        "ph_utility_box_02"
+      ]
+    },
+    {
+      "key": "high-voltage-warning-sign",
+      "nameRu": "Табличка «10 000 ВОЛЬТ — ОПАСНО»",
+      "nameEn": "Weathered high-voltage danger warning placard",
+      "descEn": "bolted galvanized steel perimeter warning sign reading DANGER 10,000 VOLTS with high-voltage lightning bolt iconography, faded yellow-red enamel, and chipped rust edges",
+      "descRu": "Металлическая табличка «10 000 В — Смертельно опасно» на стойке ограждения со сколами краски",
+      "role": "dressing",
+      "zone": "perimeter fence posts",
+      "sizeM": [
+        0.95,
+        0.12,
+        1.35
+      ],
+      "material": "chipped enameled steel, galvanized bolts, rust",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2000,
+      "placement": "perimeter_ring",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "rusty_painted_metal",
+        "Metal009",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "proc_high_voltage_sign",
+        "ph_wet_floor_sign"
+      ]
+    },
+    {
+      "key": "raptor-transport-crate",
+      "nameRu": "Стальной транспортный контейнер раптора",
+      "nameEn": "InGen steel-reinforced raptor transfer containment cage",
+      "descEn": "heavy bolted steel-plate and iron-bar animal transfer crate with vertical guillotine sliding gate, forklift slots, claw-scratched interior, and hazard stenciling",
+      "descRu": "Тяжёлый стальной транспортный контейнер InGen со сдвижной решётчатой заслонкой и следами когтей",
+      "role": "hero",
+      "zone": "NW loading clearing",
+      "sizeM": [
+        3.2,
+        1.7,
+        2.2
+      ],
+      "material": "riveted dark steel plate, heavy iron bars, chipped stencil paint, mud",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 10000,
+      "placement": "perimeter_nw",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "MetalPlates013",
+        "Rust009",
+        "rusty_painted_metal"
+      ],
+      "sourcingKeys": [
+        "sf_steel_cage",
+        "ph_rollershutter_door",
+        "proc_raptor_transfer_crate"
+      ]
+    },
+    {
+      "key": "concrete-jersey-barrier",
+      "nameRu": "Бетонный дорожный отбойник",
+      "nameEn": "Weathered precast concrete jersey barrier",
+      "descEn": "cracked precast concrete jersey barrier stained with tropical mud splatter and yellow hazard corner scuffs flanking the west loading approach",
+      "descRu": "Треснувший бетонный дорожный блок с потёками тропической грязи у западного подъезда",
+      "role": "dressing",
+      "zone": "west sandy clearing",
+      "sizeM": [
+        2.4,
+        0.7,
+        0.95
+      ],
+      "material": "weathered precast concrete, chipped rebar edges, mud splatter",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3000,
+      "placement": "perimeter_w",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Concrete049",
+        "Concrete042C",
+        "concrete_moss"
+      ],
+      "sourcingKeys": [
+        "ph_concrete_road_barrier",
+        "ph_concrete_road_barrier_02"
+      ]
+    },
+    {
+      "key": "cctv-surveillance-mast",
+      "nameRu": "Камера видеонаблюдения на мачте",
+      "nameEn": "Perimeter security CCTV surveillance camera on pole",
+      "descEn": "weatherproof boxy 1990s CCTV security camera in rain hood mounted atop a galvanized steel corner mast with coiled signal cable",
+      "descRu": "Уличная камера видеонаблюдения 1990-х в защитном кожухе на стальной угловой мачте",
+      "role": "animated",
+      "zone": "NW tower & NE corner",
+      "sizeM": [
+        0.45,
+        0.6,
+        3.6
+      ],
+      "material": "off-white weathered plastic/aluminum housing, dark glass lens, galvanized pole",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3800,
+      "placement": "perimeter_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Metal038",
+        "Rope002"
+      ],
+      "sourcingKeys": [
+        "ph_security_camera_01",
+        "ph_security_camera_02",
+        "sf_surveillance_cam"
+      ]
+    },
+    {
+      "key": "utility-power-pole",
+      "nameRu": "Опора ЛЭП с кабелями питания",
+      "nameEn": "Concrete industrial power pole with high-voltage insulators",
+      "descEn": "weathered concrete and steel utility pole carrying ceramic cross-arm insulators and sagging high-voltage feeder cables from the generator to the paddock fence",
+      "descRu": "Бетонная промышленная опора ЛЭП с траверсой, изоляторами и провисающими кабелями питания загона",
+      "role": "backdrop",
+      "zone": "north-east utility line",
+      "sizeM": [
+        1.4,
+        0.9,
+        6.8
+      ],
+      "material": "aged concrete pole, rusted steel cross-arm, ceramic insulators, steel cable",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 7500,
+      "placement": "perimeter_ne",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Concrete046",
+        "Metal038",
+        "Rope002"
+      ],
+      "sourcingKeys": [
+        "ph_modular_electricity_poles",
+        "sf_concrete_utility_pole",
+        "ph_modular_electric_cables"
+      ]
+    },
+    {
+      "key": "muldoon-ranger-gear-crate",
+      "nameRu": "Снаряжение егеря Малдуна",
+      "nameEn": "InGen game warden weapon, ammo, and field gear crate",
+      "descEn": "open olive-drab military field crate holding spare ammunition box, field binoculars, vintage radio transceiver, and leaned safari bolt-action rifle beside the watchtower steps",
+      "descRu": "Открытый армейский ящик егеря Роберта Малдуна с патронным цинком, биноклем, рацией и винтовкой у входа в башню",
+      "role": "hero",
+      "zone": "west watchtower base",
+      "sizeM": [
+        1.2,
+        0.85,
+        0.95
+      ],
+      "material": "olive painted wood/steel crate, blued steel rifle, worn leather strap",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 8500,
+      "placement": "perimeter_w",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood051",
+        "Metal038",
+        "Leather030",
+        "Planks023A"
+      ],
+      "sourcingKeys": [
+        "ph_old_military_crate",
+        "ph_ammo_box",
+        "ph_binoculars",
+        "ph_bolt_action_rifle",
+        "ph_vintage_radio"
+      ]
+    },
+    {
+      "key": "ingen-supply-crates",
+      "nameRu": "Грузовые ящики и палеты InGen",
+      "nameEn": "Stacked InGen industrial wooden and plastic supply crates",
+      "descEn": "clustered slatted timber shipping crates and heavy olive/yellow industrial utility bins stacked near the service ramp",
+      "descRu": "Штабель деревянных и пластиковых промышленных контейнеров InGen у технической рампы",
+      "role": "dressing",
+      "zone": "north-west & SE service edge",
+      "sizeM": [
+        1.6,
+        1.3,
+        1.05
+      ],
+      "material": "weathered shipping timber, scratched HDPE plastic, steel straps",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_nw",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "rusty_painted_metal"
+      ],
+      "sourcingKeys": [
+        "ph_wooden_crate_02",
+        "ph_wooden_military_crate",
+        "ph_plastic_crate_01",
+        "ph_plastic_crate_03"
+      ]
+    },
+    {
+      "key": "jungle-shrub-thicket",
+      "nameRu": "Густой тропический подлесок",
+      "nameEn": "Dense tropical rainforest broadleaf shrub thicket",
+      "descEn": "overlapping dark emerald and sunlit lime rainforest bushes packing the East, NE, and SE perimeter edges seamlessly",
+      "descRu": "Плотная стена тропического кустарника вдоль восточной, СВ и ЮВ кромки поля",
+      "role": "dressing",
+      "zone": "E, NE and SE jungle",
+      "sizeM": [
+        2.4,
+        2.0,
+        1.4
+      ],
+      "material": "tropical broadleaf foliage cards, damp twigs",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_e",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_shrub_02",
+        "ph_shrub_01",
+        "ph_shrub_03",
+        "ph_shrub_04"
+      ]
+    },
+    {
+      "key": "hanging-jungle-vines",
+      "nameRu": "Тропические лианы на бетоне и заборе",
+      "nameEn": "Trailing rainforest lianas and creeping jungle vines",
+      "descEn": "thick creeping tropical vines cascading over the weathered concrete bunker parapet, chain-link mesh, and tall palm trunks",
+      "descRu": "Свисающие тропические лианы и плющ, оплетающие бетонный парапет, сетку забора и стволы",
+      "role": "dressing",
+      "zone": "paddock wall & jungle rim",
+      "sizeM": [
+        1.8,
+        0.5,
+        2.8
+      ],
+      "material": "woody liana tendrils, glossy green jungle leaves",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 6000,
+      "placement": "perimeter_ring",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "fab_vine_plants"
+      ]
+    },
+    {
+      "key": "volcanic-moss-boulders",
+      "nameRu": "Вулканические валуны во мху",
+      "nameEn": "Moss-crusted dark Costa Rican volcanic basalt boulders",
+      "descEn": "angular dark volcanic basalt rocks partially blanketed in humid green rainforest moss nestled along the jungle edge and sandy embankment",
+      "descRu": "Тёмные вулканические базальтовые валуны в зелёном тропическом мху вдоль кромки джунглей",
+      "role": "dressing",
+      "zone": "W, S and SE borders",
+      "sizeM": [
+        1.9,
+        1.5,
+        1.1
+      ],
+      "material": "dark pitted basalt, wet tropical moss",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_ring",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Rock059",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_rock_moss_set_01",
+        "ph_rock_moss_set_02",
+        "ph_boulder_01"
+      ]
+    },
+    {
+      "key": "concrete-drainage-culvert",
+      "nameRu": "Бетонный дренажный коллектор",
+      "nameEn": "Concrete stormwater drainage pipe culvert with iron grate",
+      "descEn": "recessed concrete rainwater runoff pipe emerging beneath the bunker footing with rusted steel bars, algae film, and muddy trickle",
+      "descRu": "Бетонная дренажная труба с ржавой решёткой под основанием загона для отвода ливневых вод",
+      "role": "dressing",
+      "zone": "SE concrete base & S near-band",
+      "sizeM": [
+        1.6,
+        1.2,
+        0.7
+      ],
+      "material": "wet algae-stained concrete, rusted steel bars, mud",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Concrete031",
+        "concrete_moss",
+        "Metal038",
+        "brown_mud_leaves_01"
+      ],
+      "sourcingKeys": [
+        "ph_modular_industrial_pipes_01",
+        "ph_water_manhole_cover"
+      ]
+    },
+    {
+      "key": "caged-bulkhead-sconce",
+      "nameRu": "Промышленный светильник в решётке",
+      "nameEn": "Industrial caged bunker wall bulkhead lamp",
+      "descEn": "heavy cast-metal marine-grade bulkhead wall light with wire protective cage mounted beside utility boxes and bunker doorways",
+      "descRu": "Влагозащищённый промышленный настенный фонарь в металлической решётке на стене бункера и генераторной",
+      "role": "animated",
+      "zone": "east generator & NW tower wall",
+      "sizeM": [
+        0.35,
+        0.35,
+        0.5
+      ],
+      "material": "painted cast iron, frosted glass globe, steel guard",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2500,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph_industrial_caged_sconce",
+        "ph_caged_hanging_light",
+        "inn_guarded_bulkhead_light"
+      ]
+    },
+    {
+      "key": "pa-megaphone-alarm",
+      "nameRu": "Рупор оповещения и сирена тревоги",
+      "nameEn": "Watchtower PA horn speaker and red breach alarm bell",
+      "descEn": "weathered metal PA megaphone horn paired with an industrial red emergency breach alarm housing bolted to the watchtower parapet",
+      "descRu": "Уличный рупор громкой связи и красный блок аварийной сигнализации на стене смотровой башни",
+      "role": "dressing",
+      "zone": "NW watchtower cornice",
+      "sizeM": [
+        0.55,
+        0.55,
+        0.5
+      ],
+      "material": "chipped enamel metal, dark steel bracket",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2800,
+      "placement": "perimeter_nw",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal009",
+        "rusty_painted_metal"
+      ],
+      "sourcingKeys": [
+        "ph_megaphone_01",
+        "ph_fire_alarm"
+      ]
+    },
+    {
+      "key": "fuel-jerrycans-propane",
+      "nameRu": "Канистры с топливом и баллоны",
+      "nameEn": "Steel fuel jerrycans and industrial LPG propane tanks",
+      "descEn": "clustered olive-green and red-rusted steel diesel jerrycans beside twin weathered LPG cylinders next to the backup generator",
+      "descRu": "Стальные канистры с дизелем и газовые баллоны рядом с генератором на восточной площадке",
+      "role": "dressing",
+      "zone": "east generator pad",
+      "sizeM": [
+        1.1,
+        0.75,
+        0.8
+      ],
+      "material": "painted stamped steel, brass valves, grime",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "rusty_painted_metal",
+        "Metal048A",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "ph_metal_jerrycan",
+        "ph_metal_jerrycan_green",
+        "ph_propane_tank"
+      ]
+    },
+    {
+      "key": "maintenance-tool-cart",
+      "nameRu": "Тележка с инструментом механика",
+      "nameEn": "Industrial maintenance tool chest, bolt cutters, and hand truck",
+      "descEn": "weathered metal toolbox, heavy bolt cutters, crowbar, and upright industrial hand truck parked near the paddock service gate",
+      "descRu": "Ящик с инструментами, болторез, лом и грузовая тележка у служебных ворот загона",
+      "role": "dressing",
+      "zone": "north-east utility pad",
+      "sizeM": [
+        1.1,
+        0.8,
+        1.15
+      ],
+      "material": "scratched red/gray enameled steel, forged tool steel, rubber wheels",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_ne",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "rusty_painted_metal"
+      ],
+      "sourcingKeys": [
+        "ph_metal_toolbox",
+        "ph_bolt_cutters_01",
+        "ph_crowbar_01",
+        "ph_hand_truck"
+      ]
+    },
+    {
+      "key": "corrugated-utility-shed",
+      "nameRu": "Гофрированный сарай трансформаторной",
+      "nameEn": "Rusted corrugated steel paddock pump and switchgear shed",
+      "descEn": "compact corrugated galvanized-iron utility hut with ventilation louvers and rusted roof panels housing paddock hydraulic controls",
+      "descRu": "Небольшая хозпостройка из гофрированного оцинкованного железа с ржавой кровлей на восточном краю",
+      "role": "backdrop",
+      "zone": "far east utility flank",
+      "sizeM": [
+        2.8,
+        2.2,
+        2.5
+      ],
+      "material": "corrugated galvanized steel, rust streaks, concrete pad",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 9500,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "CorrugatedSteel009",
+        "rusty_corrugated_iron",
+        "Concrete046"
+      ],
+      "sourcingKeys": [
+        "sf_rusty_storage_shed",
+        "ph_exterior_aircon_unit"
+      ]
+    },
+    {
+      "key": "ingen-trap-snare-kit",
+      "nameRu": "Ящик капканов и сетей InGen",
+      "nameEn": "InGen ranger snare-trap case and warning cones",
+      "descEn": "low-profile open ranger field case with coiled steel snare cable and folded trap plates echoing Muldoon's 8 Trap tokens mechanic",
+      "descRu": "Низкопрофильный кейс егеря со стальными петлями и пластинами ловушек (отсылка к механике 8 жетонов капканов Малдуна)",
+      "role": "dressing",
+      "zone": "south-west near-band edge",
+      "sizeM": [
+        0.9,
+        0.7,
+        0.45
+      ],
+      "material": "olive steel case, coiled galvanized cable, mud",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Rope002",
+        "Leather030"
+      ],
+      "sourcingKeys": [
+        "ph_medical_box",
+        "ph_modular_electric_cables"
+      ]
+    },
+    {
+      "key": "safety-ladder-extinguisher",
+      "nameRu": "Приставная лестница и огнетушитель",
+      "nameEn": "Sectioned steel maintenance ladder and red fire extinguisher",
+      "descEn": "galvanized steel utility ladder leaning against the concrete watchtower parapet beside a weathered red industrial fire extinguisher",
+      "descRu": "Секционная стальная лестница, прислонённая к бетонному парапету, и красный промышленный огнетушитель",
+      "role": "dressing",
+      "zone": "NW parapet & service ramp",
+      "sizeM": [
+        0.75,
+        0.55,
+        2.9
+      ],
+      "material": "galvanized steel, chipped crimson enamel cylinder",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "rusty_painted_metal"
+      ],
+      "sourcingKeys": [
+        "ph_ladder_sectioned_01",
+        "ph_fire_extinguisher"
+      ]
+    },
+    {
+      "key": "fallen-jungle-deadwood",
+      "nameRu": "Замшелый валежник джунглей",
+      "nameEn": "Mossy fallen tropical timber trunk and forest root cluster",
+      "descEn": "decaying rainforest log blanketed in damp emerald moss and exposed buttress roots half-sunk in muddy humus along the south-east jungle rim",
+      "descRu": "Замшелый поваленный ствол и вывороченные корни во влажном перегное вдоль ЮВ-кромки джунглей",
+      "role": "dressing",
+      "zone": "SE and S jungle fringe",
+      "sizeM": [
+        2.2,
+        1.1,
+        0.65
+      ],
+      "material": "wet decaying bark, tropical velvet moss, dark humus",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_s_near",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "Bark013",
+        "Moss002",
+        "brown_mud_leaves_01"
+      ],
+      "sourcingKeys": [
+        "ph_dead_tree_trunk_02",
+        "ph_root_cluster_02",
+        "ph_moss_01"
+      ]
+    },
+    {
+      "key": "raptor-claw-mud-tracks",
+      "nameRu": "Следы когтей велоцираптора в грязи",
+      "nameEn": "Sculpted sickle-claw velociraptor footprints in wet jungle mud",
+      "descEn": "low-profile wet red-brown mud depression slab stamped with three crisp three-toed sickle-claw raptor tracks pooled with glossy rainwater (height <= 10 UU)",
+      "descRu": "Низкопрофильная плита сырой грязи с тремя чёткими серповидными следами когтей велоцираптора и блестящей дождевой водой (≤ 10 UU)",
+      "role": "dressing",
+      "zone": "south near-band verge",
+      "sizeM": [
+        1.1,
+        1.5,
+        0.14
+      ],
+      "material": "wet tropical mud, rainwater specular sheen, scattered palm litter",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2000,
+      "placement": "perimeter_s_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "brown_mud_leaves_01",
+        "Ground071",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "proc_raptor_mud_tracks"
+      ]
+    }
+  ]
+}

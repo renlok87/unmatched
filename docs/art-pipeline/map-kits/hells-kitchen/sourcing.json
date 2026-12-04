@@ -1,0 +1,845 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "hells-kitchen",
+  "boardName": "Hell's Kitchen",
+  "boardNameRu": "Адская кухня",
+  "set": "Hell's Kitchen",
+  "heroes": [
+    "Daredevil",
+    "Elektra",
+    "Bullseye"
+  ],
+  "sourceSketch": {
+    "path": "public/assets/boards/hells-kitchen.webp",
+    "sizePx": [
+      1337,
+      866
+    ],
+    "spacesCount": 30,
+    "zonesCount": 7,
+    "specialMechanics": [
+      "6 item token spaces (3 purple shield-burst + 3 gold lightning-bolt slots)"
+    ],
+    "note": "Promoted into docs/art-pipeline/map-kits/hells-kitchen/ (ENV-U3 compliant: scraped board image stays out of git; referenceImageUrl recorded in map.json).",
+    "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/_1RZko5rUiGE0KTT_xIN-.webp"
+  },
+  "visualBenchmark": {
+    "referenceMap": "marmoreal",
+    "secondaryReference": "soho-review-28",
+    "styleEn": "photorealistic rain-slick nocturnal Manhattan urban PBR diorama, weathered dark red brick tenements, rusted wrought-iron fire escapes, wet cracked asphalt with puddles, yellow NYC vehicles and construction machinery, warm amber alley/worklight pools vs cold green-cyan mercury streetlamps, zero cartoon/low-poly styling",
+    "backdropMode": "paste",
+    "heightFactor": 0.3,
+    "noAiPolicy": "strict — zero NoAI packs (no Megaplants, no StyleHex, no Glowbox3D)"
+  },
+  "reusedProjectAssets": [
+    {
+      "key": "heritage-brick-factory-block-with-chimney-bc93e137",
+      "title": "Heritage brick factory block with chimney",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/heritage-brick-factory-block-with-chimney-bc93e137",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "existingRef": "docs/art-pipeline/evidence/soho-review-followup-2026-11-28/external-models.json",
+      "existingUnrealPackage": "/Game/EnvKit/Soho/Arch/Review28/External/SM_Env_SohoExt_HeritageFactory",
+      "triangles": 8724,
+      "targetPropKeys": [
+        "heritage-brick-warehouse"
+      ],
+      "pbrMaterials": [
+        "Bricks038",
+        "Metal038"
+      ],
+      "reworkNotes": "Reuse existing mesh; swap material instance to nocturnal NYC dark brick (Bricks038) + wet soot roughness for NE industrial skyline behind junkyard."
+    },
+    {
+      "key": "wooden_crate_02",
+      "title": "Wooden Crate 02",
+      "author": "James Ray Cock, Jurita Burger",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_crate_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "existingRef": "tools/art/map_surface/mapkit_polyhaven.json",
+      "existingUnrealPackage": "/Game/EnvKit/Soho/Arch/Review28/External/SM_Env_SohoExt_WoodenCrate02",
+      "triangles": 1388,
+      "targetPropKeys": [
+        "spilled-cargo-crates"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Wood051"
+      ],
+      "reworkNotes": "Scale x0.3; scatter tilted/open clusters behind FISK delivery box truck on SW street apron."
+    },
+    {
+      "key": "tree_small_02",
+      "title": "Tree Small 02",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/tree_small_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 1K (LOD1 decimated)",
+      "existingRef": "tools/art/map_surface/mapkit_polyhaven.json",
+      "targetPropKeys": [
+        "roundabout-urban-tree"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024",
+        "Grass005"
+      ],
+      "reworkNotes": "Apply nocturnal wet-foliage MI + MPC_EnvScene gentle wind sway; place on outer avenue aprons and bake central roundabout canopy onto 4K playable plate."
+    }
+  ],
+  "externalFreeModels": [
+    {
+      "key": "concrete_road_barrier",
+      "title": "Concrete Road Barrier",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/concrete_road_barrier",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "concrete-jersey-barrier"
+      ],
+      "pbrMaterials": [
+        "Concrete034",
+        "Concrete042A"
+      ],
+      "reworkNotes": "Scale x0.3 (game height 25.5 UU); flip normal G to DirectX; add dark wet base grime band."
+    },
+    {
+      "key": "concrete_road_barrier_02",
+      "title": "Concrete Road Barrier 02",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/concrete_road_barrier_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "concrete-jersey-barrier"
+      ],
+      "pbrMaterials": [
+        "Concrete034",
+        "Concrete042A"
+      ],
+      "reworkNotes": "Chipped variant paired with concrete_road_barrier along roundabout curve and SE excavation edge."
+    },
+    {
+      "key": "fire_hydrant",
+      "title": "Fire Hydrant",
+      "author": "Goncalo Felicio",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/fire_hydrant",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "fire-hydrant"
+      ],
+      "pbrMaterials": [
+        "Rust001"
+      ],
+      "reworkNotes": "Scale x0.3; desaturate red paint slightly under EV100 2.05 so it never clashes with red rooftop zone."
+    },
+    {
+      "key": "metal_trash_can",
+      "title": "Metal Trash Can",
+      "author": "GurJas Studios",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/metal_trash_can",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "metal-trash-can"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Rust004"
+      ],
+      "reworkNotes": "Scale x0.3; place on West alley and North sidewalk aprons; echoes iconic Hell's Kitchen trash-can-lid item token."
+    },
+    {
+      "key": "barrel_03",
+      "title": "Barrel 03 (Weathered Steel Drum)",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/barrel_03",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "steel-oil-drum"
+      ],
+      "pbrMaterials": [
+        "Metal017",
+        "Rust004"
+      ],
+      "reworkNotes": "Scale x0.3; create 2 tinted MI variants (slate-blue & rusted olive) for NE junkyard and SE pit."
+    },
+    {
+      "key": "utility_box_01",
+      "title": "Utility Box 01",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/utility_box_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "utility-control-box"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Rust001"
+      ],
+      "reworkNotes": "Scale x0.3; mount at street corners and alley entrances."
+    },
+    {
+      "key": "utility_box_02",
+      "title": "Utility Box 02",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/utility_box_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "utility-control-box"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Rust001"
+      ],
+      "reworkNotes": "Secondary outdoor electrical enclosure variant."
+    },
+    {
+      "key": "power_box_01",
+      "title": "Power Box 01",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/power_box_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "utility-control-box"
+      ],
+      "pbrMaterials": [
+        "Metal009"
+      ],
+      "reworkNotes": "Wall-mounted breaker box for tenement rooftop and alley walls."
+    },
+    {
+      "key": "cardboard_box_01",
+      "title": "Cardboard Box 01",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/cardboard_box_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "cardboard-box-cluster"
+      ],
+      "pbrMaterials": [],
+      "reworkNotes": "Darken albedo 25% and lower roughness in patches for rain-soaked cardboard behind FISK truck and West alley."
+    },
+    {
+      "key": "modular_chainlink_fence",
+      "title": "Modular Chainlink Fence",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_chainlink_fence",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "chainlink-fence-section"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Rust001"
+      ],
+      "reworkNotes": "Two-sided masked wire material; disable shadow casting near playable circles; enclose NE junkyard and SE excavation rim."
+    },
+    {
+      "key": "modular_airduct_rectangular_01",
+      "title": "Modular Airduct Rectangular 01",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_airduct_rectangular_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "rooftop-airducts"
+      ],
+      "pbrMaterials": [
+        "Metal009"
+      ],
+      "reworkNotes": "Assemble L-runs connecting rooftop HVAC units on West and North tenement roofs."
+    },
+    {
+      "key": "modular_pipes",
+      "title": "Modular Pipes",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_pipes",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "rooftop-exhaust-pipes"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust001"
+      ],
+      "reworkNotes": "Rooftop vent stacks, alley conduits, and construction pit dewatering pipes."
+    },
+    {
+      "key": "modular_metal_gutter",
+      "title": "Modular Metal Gutter",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_metal_gutter",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "rooftop-exhaust-pipes"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal009"
+      ],
+      "reworkNotes": "Attach vertical downspouts and parapet gutters to West and North brick facades."
+    },
+    {
+      "key": "modular_electric_cables",
+      "title": "Modular Electric Cables",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_electric_cables",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "overhead-power-cables"
+      ],
+      "pbrMaterials": [
+        "Metal038"
+      ],
+      "reworkNotes": "Span sagging cables along West tenement walls and rooftop utility feeds."
+    },
+    {
+      "key": "old_tyre",
+      "title": "Old Tyre",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/old_tyre",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "tire-stack-pile"
+      ],
+      "pbrMaterials": [
+        "Ground076"
+      ],
+      "reworkNotes": "Merge 4–7 rotated instances into 2 pre-baked stack meshes in Blender for NE junkyard tire piles around the wrecked school bus."
+    },
+    {
+      "key": "water_manhole_cover",
+      "title": "Water Manhole Cover",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/water_manhole_cover",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "steaming-manhole-cover"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust001"
+      ],
+      "reworkNotes": "Embed flush into wet asphalt aprons (outside frame) with Niagara steam emitter anchors."
+    },
+    {
+      "key": "industrial_pipe_lamp",
+      "title": "Industrial Pipe Lamp",
+      "author": "Poly Haven",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/industrial_pipe_lamp",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "alley-wall-sconce"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust001"
+      ],
+      "reworkNotes": "Desk/workshop heavy-base lamp kitbashed in Blender (free_kitbash): remove tabletop base plate, rotate pipe bracket 90 deg for wall mounting, and add warm amber emissive bulb synced to alley-neon-warm."
+    },
+    {
+      "key": "detailed-facade-building-classic-brick-6-storeys-83165656",
+      "title": "Detailed facade building, classic brick (6 storeys)",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/detailed-facade-building-classic-brick-6-storeys-83165656",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": [
+        "tenement-brick-facade",
+        "steel-fire-escape"
+      ],
+      "pbrMaterials": [
+        "Bricks038",
+        "Concrete042A",
+        "Metal038",
+        "Rust001"
+      ],
+      "reworkNotes": "Includes brick sash-window facade, side steel fire escape, roof plant and timber water tank; split fire-escape module in Blender, decimate to <=28k tris, apply Bricks038 + lit interior window emissive mask."
+    },
+    {
+      "key": "innerscene-city-street-block",
+      "title": "Detailed city street block (120 x 120 m)",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": [
+        "manhattan-midrise-silhouette"
+      ],
+      "pbrMaterials": [
+        "Bricks038",
+        "Concrete031",
+        "Concrete042A"
+      ],
+      "reworkNotes": "Extract 2-3 individual mid-rise brick/stone perimeter buildings for far North/West skyline backdrop; decimate to <=20k tris per block."
+    },
+    {
+      "key": "innerscene-rooftop-packaged-ac",
+      "title": "Rooftop packaged air conditioning unit (and Outdoor air-conditioning unit)",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": [
+        "rooftop-hvac-unit"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Metal038",
+        "Rust004"
+      ],
+      "reworkNotes": "3.7x1.7x1.4 m packaged unit + 1.8x0.37x0.93 m outdoor split unit (Poly Haven PBR). Separate fan blade mesh for slow continuous rotation animation."
+    },
+    {
+      "key": "innerscene-water-tower",
+      "title": "Water tower",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": [
+        "rooftop-water-tower"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal038",
+        "Rust004"
+      ],
+      "reworkNotes": "Kitbash steel strut legs & conical cap from Innerscene Water tower (or extract cedar tank from detailed-facade-building-classic-brick-6-storeys-83165656) with Planks023A stave barrel for authentic NYC rooftop silhouette."
+    },
+    {
+      "key": "innerscene-box-truck-75t",
+      "title": "7.5 t class box truck (with roll-up door)",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": [
+        "fisk-box-truck"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Rust001"
+      ],
+      "reworkNotes": "Open rear cargo doors in Blender, apply weathered off-white painted PBR material + crisp top-roof & side 'FISK' stencil decal; place on SW street apron."
+    },
+    {
+      "key": "innerscene-city-taxi-and-sedan",
+      "title": "Generic city taxi with a roof sign & Four-door sedan",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": [
+        "nyc-yellow-cab",
+        "parked-urban-sedan"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Rust004"
+      ],
+      "reworkNotes": "Realistic real-world-scale CC0 vehicles (zero toy/cartoon styling). Apply weathered NYC yellow taxi PBR + faint headlight/taillight & roof-sign emissive for North Ave cab (<=10k tris); apply rain-weathered olive-green and teal PBR + minor bumper wear in Blender (free_kitbash) on Four-door sedan for parked-urban-sedan. Optional Sketchfab realistic alternative: 2002 Ford Crown Victoria New York Taxi by andrasfi1027."
+    },
+    {
+      "key": "compact-tracked-excavator-76c41cd5",
+      "title": "Compact tracked excavator",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/compact-tracked-excavator-76c41cd5",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": [
+        "tracked-excavator"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust001",
+        "Ground076"
+      ],
+      "reworkNotes": "Pose boom reaching over SE excavation pit rim; texture industrial safety yellow with mud-caked tracks (Ground076)."
+    },
+    {
+      "key": "innerscene-tower-crane",
+      "title": "Tower crane",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": [
+        "lattice-tower-crane"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust001"
+      ],
+      "reworkNotes": "CC0 structural fallback for lattice-tower-crane (alternative to Sketchfab Chamod1999 crane); retexture weathered construction yellow + verify jib clears all playable space circles by >=4 px."
+    },
+    {
+      "key": "sketchfab-dumpster-4096px",
+      "title": "Dumpster - 4096px²",
+      "author": "Mark Peters (@mark-peters)",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/dumpster-4096px-da3f4396263e464c8d5006d649cfc4f4",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF / FBX 4K -> downsample 2K",
+      "targetPropKeys": [
+        "alley-dumpster"
+      ],
+      "pbrMaterials": [
+        "Metal017",
+        "Rust001"
+      ],
+      "reworkNotes": "Log CC BY 4.0 attribution in CREDITS; decimate from 33.5k to <=5k tris and downsample 4K maps to 2K BC/N/ORM; tint dark olive-green/blue for West tenement alley."
+    },
+    {
+      "key": "sketchfab-free-trash-can-cc0",
+      "title": "Free Trash Can - CC0",
+      "author": "A Normal Game Developer",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/free-trash-can-cc0-22b5788784d6438699b244795b5e326b",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF",
+      "targetPropKeys": [
+        "metal-trash-can"
+      ],
+      "pbrMaterials": [
+        "Metal009"
+      ],
+      "reworkNotes": "Secondary CC0 trash bin variant alongside Poly Haven metal_trash_can."
+    },
+    {
+      "key": "sketchfab-nyc-streetlights-pack",
+      "title": "NYC Streetlights pack (Cooper OVZ NYC)",
+      "author": "Mercuri-sodyum (@-French-toast)",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/nyc-streetlights-pack-c8b1af4be7e44a0e9bc52504aece1d64",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF / FBX",
+      "targetPropKeys": [
+        "nyc-cobra-streetlamp"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal009"
+      ],
+      "reworkNotes": "Verify CC license badge on listing upon download and log attribution. Authentic Manhattan Cooper OVZ cobra-head poles; wire lens emissive to green-cyan streetlamp flicker."
+    },
+    {
+      "key": "sketchfab-thomas-fs65-school-bus",
+      "title": "Thomas Freightliner FS-65 School Bus",
+      "author": "Dummiesman",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/thomas-freightliner-fs-65-school-bus-4f64fcb9b2df40dfb0b9777f975764d8",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF / FBX",
+      "targetPropKeys": [
+        "wrecked-school-bus"
+      ],
+      "pbrMaterials": [
+        "Rust001",
+        "Rust004",
+        "Metal017"
+      ],
+      "reworkNotes": "Decimate to <=14k tris, add crumpled roof/side dents & broken window openings in Blender, overlay heavy rust/grime mask, tilt 12 deg into NE junkyard rubble."
+    },
+    {
+      "key": "sketchfab-tower-crane",
+      "title": "Tower Crane",
+      "author": "Chamod1999",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/tower-crane-49851dc951c34a2e82f50bf93c394bf3",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF / FBX (Substance PBR)",
+      "targetPropKeys": [
+        "lattice-tower-crane"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust001"
+      ],
+      "reworkNotes": "Primary textured yellow lattice crane for SE excavation pit; verify base pivot at minZ=0, cap <=18k tris, orient jib outward/diagonal so zero playable circles are occluded."
+    },
+    {
+      "key": "sketchfab-renafox-junkyard-scans",
+      "title": "Renafox (@kryik1023) Raw Junkyard Scans & Wrecks Free Collection",
+      "author": "Renafox (@kryik1023) / apo11o",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/kryik1023",
+      "secondaryUrl": "https://sketchfab.com/apo11o/collections/wrecks-free",
+      "license": "CC BY 4.0 (verify individual listing on download)",
+      "aiAllowed": true,
+      "format": "glTF (photogrammetry)",
+      "targetPropKeys": [
+        "junkyard-car-wreck"
+      ],
+      "pbrMaterials": [
+        "Metal017",
+        "Rust001",
+        "Rust004"
+      ],
+      "reworkNotes": "Pick 3 realistic photogrammetry scans by @kryik1023 (Old Rusty Car 3, Junkyard Car Gameready from Scan, Abandoned Car Free Raw Scan), decimate to <=8k tris each, bake clean 2K ORM maps, tint muted blue/teal/green rust variants for NE junkyard piles."
+    }
+  ],
+  "pbrTextures": {
+    "reusedFromMaterialLibrary": [
+      "Metal038",
+      "Metal009",
+      "Metal017",
+      "Ground076",
+      "Gravel021",
+      "Rock058",
+      "PavingStones138",
+      "Planks023A",
+      "Bark012",
+      "LeafSet024",
+      "Grass005",
+      "T_Ground_WaterRipple_N"
+    ],
+    "newAmbientCGCC0": [
+      {
+        "id": "Asphalt024A",
+        "listingUrl": "https://ambientcg.com/view?id=Asphalt024A",
+        "license": "CC0-1.0",
+        "use": "Primary smooth wet Manhattan avenue & roundabout asphalt (with puddle roughness mask)"
+      },
+      {
+        "id": "Asphalt012",
+        "listingUrl": "https://ambientcg.com/view?id=Asphalt012",
+        "license": "CC0-1.0",
+        "use": "Cracked dark flat asphalt for NE junkyard and NW alley lot"
+      },
+      {
+        "id": "Bricks038",
+        "listingUrl": "https://ambientcg.com/view?id=Bricks038",
+        "license": "CC0-1.0",
+        "use": "Weathered dark red Manhattan tenement brickwork"
+      },
+      {
+        "id": "Concrete031",
+        "listingUrl": "https://ambientcg.com/view?id=Concrete031",
+        "license": "CC0-1.0",
+        "use": "Sidewalk slabs and junkyard retaining wall"
+      },
+      {
+        "id": "Concrete034",
+        "listingUrl": "https://ambientcg.com/view?id=Concrete034",
+        "license": "CC0-1.0",
+        "use": "Jersey barriers, excavation pit lining, skyscraper spandrels"
+      },
+      {
+        "id": "Concrete042A",
+        "listingUrl": "https://ambientcg.com/view?id=Concrete042A",
+        "license": "CC0-1.0",
+        "use": "Stained rooftop parapets and weathered curbs"
+      },
+      {
+        "id": "CorrugatedSteel005",
+        "listingUrl": "https://ambientcg.com/view?id=CorrugatedSteel005",
+        "license": "CC0-1.0",
+        "use": "Junkyard shed walls, roof awnings, construction hoarding"
+      },
+      {
+        "id": "CorrugatedSteel009",
+        "listingUrl": "https://ambientcg.com/view?id=CorrugatedSteel009",
+        "license": "CC0-1.0",
+        "use": "Rusted corrugated steel variant for scrapyard debris"
+      },
+      {
+        "id": "Rust001",
+        "listingUrl": "https://ambientcg.com/view?id=Rust001",
+        "license": "CC0-1.0",
+        "use": "Heavy oxidized steel overlay for wrecked bus, cars, fire escapes"
+      },
+      {
+        "id": "Rust004",
+        "listingUrl": "https://ambientcg.com/view?id=Rust004",
+        "license": "CC0-1.0",
+        "use": "Subtle rust streaks for steel drums, HVAC frames, water-tower hoops"
+      },
+      {
+        "id": "PavingStones081",
+        "listingUrl": "https://ambientcg.com/view?id=PavingStones081",
+        "license": "CC0-1.0",
+        "use": "Roundabout island stone curb apron & crosswalk border"
+      }
+    ]
+  },
+  "blenderProceduralAssets": [
+    {
+      "propKey": "rooftop-billboard",
+      "reason": "Simple steel lattice A-frame truss + catwalk + backlit vinyl panel; fastest and cleanest custom fit to NW roof parapet using Metal038 + custom weathered graphic.",
+      "pbrMaterials": [
+        "Metal038",
+        "Metal009"
+      ]
+    },
+    {
+      "propKey": "skyscraper-curtain-wall-drop",
+      "reason": "Bespoke downward-plunging glass-and-steel Manhattan tower facade fitted strictly to South tray cliff drop (top <=25 UU above Z=0, plunging to Z=-280 UU).",
+      "pbrMaterials": [
+        "Concrete034",
+        "Metal038"
+      ]
+    },
+    {
+      "propKey": "neon-bar-sign",
+      "reason": "Simple steel bracket + emissive glass tube silhouettes for Hell's Kitchen alley warm practical accent.",
+      "pbrMaterials": [
+        "Metal038"
+      ]
+    },
+    {
+      "propKey": "construction-warning-beacon",
+      "reason": "Modular sawhorse/post with amber pulsing lens emissive at SE excavation rim.",
+      "pbrMaterials": [
+        "Metal038"
+      ]
+    },
+    {
+      "propKey": "pit-shoring-barricade",
+      "reason": "Steel I-beams and horizontal timber lagging fitted to SE excavation pit contour using Planks023A + Metal038 + Ground076.",
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal038",
+        "Ground076"
+      ]
+    },
+    {
+      "propKey": "item-token-emblem-markers",
+      "reason": "6 flat tactical item spots (3 shield-burst + 3 lightning-bolt) authored directly onto 4K playable board/marker layer so miniatures and clicks stay unobstructed.",
+      "pbrMaterials": []
+    },
+    {
+      "propKey": "corrugated-junkyard-shed",
+      "reason": "Compact scrapyard office/lean-to built from CorrugatedSteel005 + Rust001 + Concrete034 in Far NE corner.",
+      "pbrMaterials": [
+        "CorrugatedSteel005",
+        "Rust001",
+        "Concrete034"
+      ]
+    },
+    {
+      "propKey": "distant-midtown-skyline-cards",
+      "reason": "Low-poly fog-veiled Midtown tower silhouette ring beyond ExponentialHeightFog startDistanceUU.",
+      "pbrMaterials": []
+    }
+  ],
+  "customTripoShortlist": [],
+  "propAcquisitionMap": {
+    "tenement-brick-facade": "free_direct",
+    "steel-fire-escape": "free_kitbash",
+    "rooftop-water-tower": "free_kitbash",
+    "rooftop-billboard": "blender_procedural",
+    "fisk-box-truck": "free_kitbash",
+    "nyc-yellow-cab": "free_direct",
+    "wrecked-school-bus": "free_kitbash",
+    "junkyard-car-wreck": "free_direct",
+    "tracked-excavator": "free_direct",
+    "lattice-tower-crane": "free_direct",
+    "skyscraper-curtain-wall-drop": "blender_procedural",
+    "nyc-cobra-streetlamp": "free_direct",
+    "alley-wall-sconce": "free_kitbash",
+    "neon-bar-sign": "blender_procedural",
+    "steaming-manhole-cover": "free_direct",
+    "rooftop-hvac-unit": "free_direct",
+    "roundabout-urban-tree": "reuse_existing",
+    "construction-warning-beacon": "blender_procedural",
+    "alley-dumpster": "free_direct",
+    "metal-trash-can": "free_direct",
+    "fire-hydrant": "free_direct",
+    "concrete-jersey-barrier": "free_direct",
+    "chainlink-fence-section": "free_direct",
+    "tire-stack-pile": "free_direct",
+    "steel-oil-drum": "free_direct",
+    "spilled-cargo-crates": "reuse_existing",
+    "cardboard-box-cluster": "free_direct",
+    "utility-control-box": "free_direct",
+    "rooftop-airducts": "free_direct",
+    "rooftop-exhaust-pipes": "free_direct",
+    "overhead-power-cables": "free_direct",
+    "parked-urban-sedan": "free_kitbash",
+    "pit-shoring-barricade": "blender_procedural",
+    "item-token-emblem-markers": "blender_procedural",
+    "manhattan-midrise-silhouette": "free_direct",
+    "heritage-brick-warehouse": "reuse_existing",
+    "corrugated-junkyard-shed": "blender_procedural",
+    "distant-midtown-skyline-cards": "blender_procedural"
+  }
+}

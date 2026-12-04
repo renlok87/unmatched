@@ -1,0 +1,2254 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "sarpedon",
+  "boardName": "Sarpedon",
+  "boardNameRu": "Сарпедон",
+  "set": "Battle of Legends, Volume One",
+  "updatedAt": "2026-12-04",
+  "auditDoc": "docs/art-pipeline/map-kits/sarpedon/audit.md",
+  "propsFile": "docs/art-pipeline/map-kits/sarpedon/props.json",
+  "qaPolicy": {
+    "realismBar": "Photorealistic weathered PBR nocturnal Aegean mythic island + 17th-century pirate galleon tabletop diorama (matching Marmoreal ENV-U16 tactile density; replacing stylized/puffy canopies and muddy projected rock meshes at K2x1.6).",
+    "aiCompliance": "Strict NoAI exclusion: zero Quixel Megascans/Megaplants, zero Fab NoAI packs (Megaplant_Library, StyleHex_Studio, Glowbox3D, NelloF Age of Sail ship). Every external model verified CC0-1.0, CC BY 4.0, or AI-allowed Fab Personal.",
+    "sketchfabPreImportGate": "All Sketchfab candidates passed live v3 search isDownloadable=true, CC0/CC-BY license, non-stylized tags/description filtering AND live oEmbed HTTP 200 verification (2026-12-04). Mandatory pre-import step: re-verify /v3/models/<uid> tags array has zero noai tag before downloading; fallback to CC0 Poly Haven / project EnvKit meshes listed on the same prop.",
+    "importContract": "UM_FBX_v1: base-center pivot (minZ = 0), +X front, +Y width, +Z up, NoCollision, Nanite OFF, DirectX normal (flip G from nor_gl), roughness calibrated for EV100 = 2.05."
+  },
+  "excludedNoAiPacks": [
+    {
+      "name": "Megaplants: Yoshino Cherry & Quixel Megascans Coastal Cliffs/Rocks/Barrels",
+      "source": "Fab / Quixel (Content/Megaplant_Library)",
+      "reason": "NoAI license restriction — strictly excluded from default layouts and AI-reviewed renders (CREDITS-fab.md)."
+    },
+    {
+      "name": "FREE Stylized Rocks Pack - Stylized Stones & Boulders",
+      "source": "Fab / StyleHex Studio (Content/StyleHex_Studio)",
+      "reason": "NoAI license restriction — strictly excluded (CREDITS-fab.md)."
+    },
+    {
+      "name": "Age of sail Blender ship (NelloF, 7fc31661) & Harbor Props Pack / Stylized Cannon",
+      "source": "Fab NoAI shortlist (fab-free-assets-shortlist-2026-10-01.json)",
+      "reason": "NoAI license flag; replaced by Poly Haven CC0 dutch_ship_large_01 / dutch_ship_medium / cannon_01."
+    }
+  ],
+  "reusedProjectAssets": {
+    "existingUe5SceneMeshes": [
+      {
+        "key": "envkit-sarp-ship",
+        "title": "SM_Env_S_Ship",
+        "uePath": "/Game/EnvMaps/Sarpedon/Scene/SM_Env_S_Ship",
+        "sourceLibrary": "Project EnvMaps (P8.1 from CC0 dutch_ship_large_01)",
+        "license": "CC0-1.0 / Project-Owned",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "pirate-galleon-hull"
+        ],
+        "notes": "Existing lit3d galleon hull; upgrade mast/rigging/furled sail geometry & bake AO to close EN-23 SSIM (0.4446 -> >=0.46)."
+      },
+      {
+        "key": "envkit-sarp-island",
+        "title": "SM_Env_S_Island",
+        "uePath": "/Game/EnvMaps/Sarpedon/Scene/SM_Env_S_Island",
+        "sourceLibrary": "Project EnvMaps (P8 lit3d)",
+        "license": "Project-Owned",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "coastal-cliff-island-base"
+        ],
+        "notes": "Existing lit3d sculpted island shell; blend real PBR cliff modules (coastal_cliff_01/02/04) on exposed K2x1.6 ledges."
+      },
+      {
+        "key": "envkit-sarp-fort",
+        "title": "SM_Env_S_Fort / SM_Env_FortRuin",
+        "uePath": "/Game/EnvMaps/Sarpedon/Scene/SM_Env_S_Fort",
+        "sourceLibrary": "Project EnvMaps / EnvKit",
+        "license": "Project-Owned",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "island-fort-ruin"
+        ],
+        "notes": "Existing NW stone ruin; re-texture with true CC0 seaworn_sandstone_brick + Moss002 and flank with Greek Doric columns."
+      },
+      {
+        "key": "envkit-sarp-palisade",
+        "title": "SM_Env_S_Palisade / SM_Env_Palisade",
+        "uePath": "/Game/EnvMaps/Sarpedon/Scene/SM_Env_S_Palisade",
+        "sourceLibrary": "Project EnvMaps / EnvKit",
+        "license": "Project-Owned",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "timber-palisade-wall"
+        ],
+        "notes": "Existing timber log wall; upgrade projected albedo with Bark012 normal/roughness and hemp lashings."
+      },
+      {
+        "key": "envkit-sarp-piles",
+        "title": "SM_Env_S_Piles",
+        "uePath": "/Game/EnvMaps/Sarpedon/Scene/SM_Env_S_Piles",
+        "sourceLibrary": "Project EnvMaps (P8 lit3d)",
+        "license": "Project-Owned",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "timber-wharf-pilings"
+        ],
+        "notes": "Existing dock & cliff pilings; enforce Z <= 22 UU in South near-band and apply wet algae tide-line."
+      },
+      {
+        "key": "envkit-sarp-cascade",
+        "title": "SM_Env_S_Cascade + SM_Env_S_CascadeFoam",
+        "uePath": "/Game/EnvMaps/Sarpedon/Scene/SM_Env_S_Cascade",
+        "sourceLibrary": "Project EnvMaps (EN-19)",
+        "license": "Project-Owned",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "south-cliff-waterfall-cascade"
+        ],
+        "notes": "3-stream EN-19 cascade (PASS: 13 px edge run, dE76 4.41, G7 26-28%). Split foam MI to lift plunge-pool foam 0.5 -> 0.65 (VR-VS8-46)."
+      },
+      {
+        "key": "envkit-sarp-banner",
+        "title": "SM_Env_S_Banner",
+        "uePath": "/Game/EnvMaps/Sarpedon/Scene/SM_Env_S_Banner",
+        "sourceLibrary": "Project EnvMaps (EN-20)",
+        "license": "Project-Owned",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "crimson-ship-banner"
+        ],
+        "notes": "Existing 230 UU WPO banner; widen upper cloth & tune WPO wind amplitude so G7 live sway rises from 3.8% to >=6% and IoU >=0.60."
+      },
+      {
+        "key": "envkit-sarp-cannon",
+        "title": "SM_EnvCP_Cannon / SM_Env_Cannon",
+        "uePath": "/Game/EnvKit/ConceptPaste/SM_EnvCP_Cannon",
+        "sourceLibrary": "Project EnvKit (EN-23)",
+        "license": "Project-Owned",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "broadside-iron-cannon"
+        ],
+        "notes": "3 broadside cannons on MI_EnvCP_CannonIron_Port (PASS p90 dL* 22.6/13.0/16.1); upgrade carriage detail from CC0 cannon_01."
+      },
+      {
+        "key": "envkit-sarp-lantern",
+        "title": "SM_EnvCP_LanternHead",
+        "uePath": "/Game/EnvKit/ConceptPaste/SM_EnvCP_LanternHead",
+        "sourceLibrary": "Project EnvKit (EN-21)",
+        "license": "Project-Owned",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "ship-deck-lantern"
+        ],
+        "notes": "6/6 G6 PASS lantern heads with NS_Env_LanternFlame; pair with Poly Haven wooden_lantern_01 / Lantern_01 for close-up K2x1.6 fidelity."
+      },
+      {
+        "key": "envkit-sarp-campfire",
+        "title": "SM_Env_Campfire",
+        "uePath": "/Game/EnvKit/Sarpedon/SM_Env_Campfire",
+        "sourceLibrary": "Project EnvKit",
+        "license": "Project-Owned",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "fort-campfire-pit"
+        ],
+        "notes": "Existing fort campfire base under 4-layer EN-22 Niagara fire; replace stones with higher-detail CC0 stone_fire_pit."
+      },
+      {
+        "key": "envkit-sarp-barrel",
+        "title": "SM_Env_Barrel",
+        "uePath": "/Game/EnvKit/Sarpedon/SM_Env_Barrel",
+        "sourceLibrary": "Project EnvKit",
+        "license": "Project-Owned",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "wooden-cargo-barrels"
+        ],
+        "notes": "6 placed barrels; mix with Poly Haven wooden_barrels_01 / wine_barrel_01 to break identical silhouette repetition."
+      },
+      {
+        "key": "envkit-sarp-crates",
+        "title": "SM_Env_CrateStack",
+        "uePath": "/Game/EnvKit/Sarpedon/SM_Env_CrateStack",
+        "sourceLibrary": "Project EnvKit",
+        "license": "Project-Owned",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "slatted-cargo-crates"
+        ],
+        "notes": "4 placed crate stacks; mix with Poly Haven wooden_crate_01 / wooden_crate_02."
+      },
+      {
+        "key": "envkit-sarp-rope",
+        "title": "SM_Env_Rope",
+        "uePath": "/Game/EnvKit/Sarpedon/SM_Env_Rope",
+        "sourceLibrary": "Project EnvKit",
+        "license": "Project-Owned",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "coiled-mooring-rope"
+        ],
+        "notes": "Existing coiled rope; upgrade normal/roughness with AmbientCG Rope001."
+      },
+      {
+        "key": "envkit-sarp-rock",
+        "title": "SM_Env_RockOutcrop / SM_EnvFab_RockWet",
+        "uePath": "/Game/EnvKit/Sarpedon/SM_Env_RockOutcrop",
+        "sourceLibrary": "Project EnvKit / StylizedForest (AI-allowed)",
+        "license": "Project-Owned / Fab Personal",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "coastal-mossy-boulders"
+        ],
+        "notes": "Retain EN-24 dropIds clear of frame edges; gradually replace stylized wet rocks with CC0 coast_rocks_01/02 & rock_moss_set_01."
+      }
+    ],
+    "existingAiAllowedFabPacks": [
+      {
+        "key": "fab-stylish-fire-vfx",
+        "title": "Stylish Fire VFX (Free asset)",
+        "author": "VfxSTOCK",
+        "sourceLibrary": "Fab (Installed)",
+        "listingUrl": "https://www.fab.com/listings/01e8534c-5877-4ce2-8948-9a696100de11",
+        "license": "Fab Standard (Personal)",
+        "aiAllowed": true,
+        "ueFolder": "Content/Stylish_Fire_VFX",
+        "targetPropKeys": [
+          "fort-campfire-pit",
+          "iron-cliff-brazier"
+        ]
+      },
+      {
+        "key": "fab-softtofu-vfx",
+        "title": "Free Niagara Particles (CC BY 4.0)",
+        "author": "SoftTofuVFX",
+        "sourceLibrary": "Fab (Installed)",
+        "listingUrl": "https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c",
+        "license": "CC BY 4.0",
+        "aiAllowed": true,
+        "ueFolder": "Content/FreeParticle_SoftTofu",
+        "targetPropKeys": [
+          "south-cliff-waterfall-cascade"
+        ]
+      },
+      {
+        "key": "fab-water-materials",
+        "title": "Water Materials",
+        "author": "tharlevfx",
+        "sourceLibrary": "Fab (Installed)",
+        "listingUrl": "https://www.fab.com/listings/063155ea-d9d2-4f29-b09f-33270b0bc861",
+        "license": "CC BY 4.0",
+        "aiAllowed": true,
+        "ueFolder": "Content/WaterMaterials",
+        "targetPropKeys": [
+          "south-cliff-waterfall-cascade"
+        ]
+      },
+      {
+        "key": "fab-vine-plants",
+        "title": "Vine_Plants",
+        "author": "Gairisa",
+        "sourceLibrary": "Fab (Installed)",
+        "listingUrl": "https://www.fab.com/listings/23286ced-250a-4720-bb61-9017fbdc2446",
+        "license": "Fab Standard (Personal)",
+        "aiAllowed": true,
+        "ueFolder": "Content/Vine_Plants",
+        "targetPropKeys": [
+          "ruin-climbing-ivy"
+        ]
+      },
+      {
+        "key": "fab-date-palm-barsh",
+        "title": "Date palm and vegetation",
+        "author": "Barsh",
+        "sourceLibrary": "Fab Free Shortlist (AI-allowed)",
+        "listingUrl": "https://www.fab.com/listings/48b44812-8895-47de-aec1-b1cda046a24d",
+        "license": "CC BY 4.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "coconut-beach-palm"
+        ]
+      }
+    ],
+    "existingMaterialLibrarySets": [
+      {
+        "id": "Planks023A",
+        "envClass": "deck_planks",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Weathered dark pirate ship deck planks, crates and chart table"
+      },
+      {
+        "id": "Bark012",
+        "envClass": "bark_logs",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Palisade logs, wharf pilings, oak/pine trunks and beach driftwood"
+      },
+      {
+        "id": "Ground055S",
+        "envClass": "sand_beach",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Rippled North cove beach sand"
+      },
+      {
+        "id": "Ground076",
+        "envClass": "earth_soil",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Western forest floor humus and terracotta dirt"
+      },
+      {
+        "id": "Grass005",
+        "envClass": "grass",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Western glade turf base under dark oaks"
+      },
+      {
+        "id": "Moss002",
+        "envClass": "moss_forest_floor",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Damp coastal moss on Greek ruins, fort mortar and cliff boulders"
+      },
+      {
+        "id": "LeafSet024",
+        "envClass": "foliage",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Alpha-masked canopy leaf cards, ferns and ivy"
+      },
+      {
+        "id": "Gravel021",
+        "envClass": "river_rock",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Wet dark cove pebbles, river bed and waterfall plunge rocks"
+      },
+      {
+        "id": "Rock058",
+        "envClass": "rough_rock",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Craggy basalt island cliffs, fort rubble and firepit ring"
+      },
+      {
+        "id": "PavingStones138",
+        "envClass": "stone_paving",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Weathered stone paving around Greek sanctuary apron"
+      },
+      {
+        "id": "Marble012",
+        "envClass": "stone_base",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Veined classical Greek marble for Doric columns, statue and bust"
+      },
+      {
+        "id": "Wood051",
+        "envClass": "wood",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Oak barrels, cannon carriages, capstan, helm wheel and buckets"
+      },
+      {
+        "id": "Metal038",
+        "envClass": "steel_blued",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Dark pitted cast-iron cannons, cannonballs, brazier and anchor"
+      },
+      {
+        "id": "Metal009",
+        "envClass": "metal_forged",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Barrel hoops, crate brackets, chest straps and lantern frames"
+      },
+      {
+        "id": "Metal012",
+        "envClass": "steel_polished",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Worn boarding cutlass blade edge"
+      },
+      {
+        "id": "Metal042A",
+        "envClass": "gold_antique",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Hammered antique gold coins and banner trim"
+      },
+      {
+        "id": "Metal048A",
+        "envClass": "brass",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Seadog compass, lantern trim and ship wheel hub"
+      },
+      {
+        "id": "Leather030",
+        "envClass": "leather_worn",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Sword grip, shield straps and chest bindings"
+      },
+      {
+        "id": "Fabric030",
+        "envClass": "wool_coarse",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Heavy damp crimson ship banner and folded sailcloth awning"
+      },
+      {
+        "id": "Fabric061",
+        "envClass": "linen",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Furled yardarm sail canvas and captain parchment map"
+      },
+      {
+        "id": "water_ripple",
+        "envClass": "water_ripple",
+        "source": "Procedural FFT (sources.json)",
+        "useFor": "T_Ground_WaterRipple_N for sea ring and waterfall surface ripples"
+      }
+    ]
+  },
+  "externalModels": [
+    {
+      "key": "ph-dutch-ship-large-01",
+      "slug": "dutch_ship_large_01",
+      "title": "Dutch Ship Large 01",
+      "author": "James Ray Cock, Rico Cilliers, Nicolò Zubbini",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/dutch_ship_large_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "pirate-galleon-hull"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Planks039",
+        "Rope001",
+        "Fabric061"
+      ],
+      "reworkNotes": "Already referenced in CREDITS-fab.md P8.1; extract detailed mast shrouds, deadeyes, furled sail & transom carvings to lift EN-23 ship SSIM above 0.45."
+    },
+    {
+      "key": "ph-dutch-ship-medium",
+      "slug": "dutch_ship_medium",
+      "title": "Dutch Ship Medium",
+      "author": "James Ray Cock, Rico Cilliers, Nicolò Zubbini",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/dutch_ship_medium",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "pirate-galleon-hull"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "weathered_planks"
+      ],
+      "reworkNotes": "Secondary hull rail & rigging detail donor for aft deck seam."
+    },
+    {
+      "key": "ph-cannon-01",
+      "slug": "cannon_01",
+      "title": "Cannon 01",
+      "author": "Yann Kervran, James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/cannon_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "broadside-iron-cannon"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Wood051"
+      ],
+      "reworkNotes": "Realistic CC0 wooden carriage & iron barrel upgrading SM_EnvCP_Cannon silhouette on K2x1.6."
+    },
+    {
+      "key": "ph-modular-fort-01",
+      "slug": "modular_fort_01",
+      "title": "Modular Fort 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_fort_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "island-fort-ruin"
+      ],
+      "pbrMaterials": [
+        "seaworn_sandstone_brick",
+        "castle_brick_01",
+        "Moss002"
+      ],
+      "reworkNotes": "Scale to 0.3x diorama and extract ruined corner parapet & weathered masonry blocks replacing flat projected fort walls."
+    },
+    {
+      "key": "ph-modular-wooden-pier",
+      "slug": "modular_wooden_pier",
+      "title": "Modular Wooden Pier",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_wooden_pier",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "timber-wharf-pilings",
+        "wooden-gangplank-bridge"
+      ],
+      "pbrMaterials": [
+        "Planks039",
+        "Bark012",
+        "Rope001"
+      ],
+      "reworkNotes": "Direct CC0 wooden pier pilings and plank spans for cove jetty and eastern gangplank."
+    },
+    {
+      "key": "ph-coastal-cliff-01",
+      "slug": "coastal_cliff_01",
+      "title": "Coastal Cliff 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coastal_cliff_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "coastal-cliff-island-base"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "cliff_side",
+        "low_tide_rocks"
+      ],
+      "reworkNotes": "High-relief coastal cliff face dressing exposed South/West island flanks."
+    },
+    {
+      "key": "ph-coastal-cliff-02",
+      "slug": "coastal_cliff_02",
+      "title": "Coastal Cliff 02",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coastal_cliff_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "coastal-cliff-island-base"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock030",
+        "Rock020"
+      ],
+      "reworkNotes": "Secondary stratified dark cliff module flanking the 3-stream South waterfall."
+    },
+    {
+      "key": "ph-coastal-cliff-04",
+      "slug": "coastal_cliff_04",
+      "title": "Coastal Cliff 04",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coastal_cliff_04",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "coastal-cliff-island-base"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "cliff_side",
+        "Moss002"
+      ],
+      "reworkNotes": "Outer cove promontory rocks sealing West/North tray drop."
+    },
+    {
+      "key": "ph-coast-rocks-01",
+      "slug": "coast_rocks_01",
+      "title": "Coast Rocks 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coast_rocks_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "coastal-mossy-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock020",
+        "low_tide_rocks",
+        "Moss002"
+      ],
+      "reworkNotes": "Photorealistic tide-washed rocky outcrop clusters for cove and waterfall sides."
+    },
+    {
+      "key": "ph-coast-rocks-02",
+      "slug": "coast_rocks_02",
+      "title": "Coast Rocks 02",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coast_rocks_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "coastal-mossy-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock030",
+        "Rock058"
+      ],
+      "reworkNotes": "Secondary dark coastal rock cluster replacing low-detail stylized stones."
+    },
+    {
+      "key": "ph-rock-moss-set-01",
+      "slug": "rock_moss_set_01",
+      "title": "Rock Moss Set 01",
+      "author": "Kless Gyzen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "coastal-mossy-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Moss002"
+      ],
+      "reworkNotes": "Already in project mapkit_polyhaven.json; reuse on shaded western forest slope."
+    },
+    {
+      "key": "ph-island-tree-01",
+      "slug": "island_tree_01",
+      "title": "Island Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/island_tree_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "dark-coastal-oak-tree"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Wind-sculpted coastal tree with realistic leaf cards replacing cartoon Fantasy_Forest canopies; darken albedo for moonlight."
+    },
+    {
+      "key": "ph-island-tree-02",
+      "slug": "island_tree_02",
+      "title": "Island Tree 02",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/island_tree_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "dark-coastal-oak-tree"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Second realistic coastal woodland tree silhouette for West/NW grove."
+    },
+    {
+      "key": "ph-pine-tree-01",
+      "slug": "pine_tree_01",
+      "title": "Pine Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pine_tree_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "dark-coastal-oak-tree"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Mediterranean coastal pine adding vertical dark needles behind the NW Greek ruins."
+    },
+    {
+      "key": "ph-fern-02",
+      "slug": "fern_02",
+      "title": "Fern 02",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/fern_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "coastal-fern-undergrowth"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "reworkNotes": "Already installed in MapKitLibrary (mapkit_polyhaven.json); scatter across dark West forest floor."
+    },
+    {
+      "key": "ph-shrub-01",
+      "slug": "shrub_01",
+      "title": "Shrub 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "coastal-fern-undergrowth"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Realistic coastal scrub bush breaking base of Doric ruins and cliffs."
+    },
+    {
+      "key": "ph-shrub-02",
+      "slug": "shrub_02",
+      "title": "Shrub 02",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "coastal-fern-undergrowth"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Already installed in MapKitLibrary; shade dark olive-teal under moonlight."
+    },
+    {
+      "key": "ph-wooden-lantern-01",
+      "slug": "wooden_lantern_01",
+      "title": "Wooden Lantern 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_lantern_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "ship-deck-lantern"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038"
+      ],
+      "reworkNotes": "Maritime timber-and-iron lantern housing for cove posts & ship crate tops."
+    },
+    {
+      "key": "ph-lantern-01",
+      "slug": "Lantern_01",
+      "title": "Lantern 01",
+      "author": "Rajil Jose Macatangay",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/Lantern_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "ship-deck-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal048A"
+      ],
+      "reworkNotes": "Metal ship deck lantern variant with glass pane for warm amber emissive core."
+    },
+    {
+      "key": "ph-stone-fire-pit",
+      "slug": "stone_fire_pit",
+      "title": "Stone Fire Pit",
+      "author": "Sebastian Platen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/stone_fire_pit",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "fort-campfire-pit",
+        "iron-cliff-brazier"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Bark012"
+      ],
+      "reworkNotes": "Already in mapkit_polyhaven.json; upgrade fort campfire ring & cliff brazier stone base."
+    },
+    {
+      "key": "ph-wooden-barrels-01",
+      "slug": "wooden_barrels_01",
+      "title": "Wooden Barrels 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_barrels_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "wooden-cargo-barrels"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Photorealistic banded oak cargo barrels for galleon deck & cove landing."
+    },
+    {
+      "key": "ph-wine-barrel-01",
+      "slug": "wine_barrel_01",
+      "title": "Wine Barrel 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wine_barrel_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "wooden-cargo-barrels"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Weathered horizontal/upright oak barrel variant."
+    },
+    {
+      "key": "ph-wooden-crate-01",
+      "slug": "wooden_crate_01",
+      "title": "Wooden Crate 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_crate_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "slatted-cargo-crates"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "weathered_planks"
+      ],
+      "reworkNotes": "Slatted maritime shipping crate stacked near ship rail & beach."
+    },
+    {
+      "key": "ph-wooden-crate-02",
+      "slug": "wooden_crate_02",
+      "title": "Wooden Crate 02",
+      "author": "James Ray Cock, Jurita Burger",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_crate_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "slatted-cargo-crates"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Already installed in MapKitLibrary & Soho Review-28; closed wooden supply crate."
+    },
+    {
+      "key": "ph-wooden-table-01",
+      "slug": "WoodenTable_01",
+      "title": "Wooden Table 01",
+      "author": "Ethan Place",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/WoodenTable_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "captains-chart-table"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Wood051"
+      ],
+      "reworkNotes": "Heavy weathered plank table base for east-aft captain chart & treasure dressing."
+    },
+    {
+      "key": "ph-seadogs-compass",
+      "slug": "seadogs_compass",
+      "title": "Seadogs Compass",
+      "author": "Benny Weimer",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/seadogs_compass",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "captains-chart-table"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Wood051"
+      ],
+      "reworkNotes": "Authentic antique brass nautical compass placed atop the chart table map."
+    },
+    {
+      "key": "ph-treasure-chest",
+      "slug": "treasure_chest",
+      "title": "Treasure Chest",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/treasure_chest",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "pirate-treasure-chest",
+        "captains-chart-table"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009",
+        "Metal042A"
+      ],
+      "reworkNotes": "Ironbound wooden treasure chest; hinge open slightly and seat coin heap inside."
+    },
+    {
+      "key": "ph-antique-ceramic-vase-01",
+      "slug": "antique_ceramic_vase_01",
+      "title": "Antique Ceramic Vase 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/antique_ceramic_vase_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "greek-terracotta-amphora"
+      ],
+      "pbrMaterials": [
+        "seaworn_sandstone_brick"
+      ],
+      "reworkNotes": "Weathered antique clay amphora vessel alongside museum Neck Amphora."
+    },
+    {
+      "key": "ph-ceramic-vase-03",
+      "slug": "ceramic_vase_03",
+      "title": "Ceramic Vase 03",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ceramic_vase_03",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "greek-terracotta-amphora"
+      ],
+      "pbrMaterials": [
+        "Ground076"
+      ],
+      "reworkNotes": "Secondary unglazed terracotta pot shard/jar dressing for West ruins."
+    },
+    {
+      "key": "ph-marble-bust-01",
+      "slug": "marble_bust_01",
+      "title": "Marble Bust 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/marble_bust_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "broken-classical-marble-bust"
+      ],
+      "pbrMaterials": [
+        "Marble012",
+        "marble_01",
+        "Moss002"
+      ],
+      "reworkNotes": "Classical marble bust angled partly buried in moss by the Doric ruins."
+    },
+    {
+      "key": "ph-wooden-handle-saber",
+      "slug": "wooden_handle_saber",
+      "title": "Wooden Handle Saber",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_handle_saber",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "pirate-cutlass-and-shield"
+      ],
+      "pbrMaterials": [
+        "Metal012",
+        "Wood051",
+        "Leather030"
+      ],
+      "reworkNotes": "Pirate boarding saber leaned against deck barrels and fort camp crates."
+    },
+    {
+      "key": "ph-kite-shield",
+      "slug": "kite_shield",
+      "title": "Kite Shield",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/kite_shield",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "pirate-cutlass-and-shield"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Weathered battle shield propped by NW fort ruin (Battle of Legends Arthur/Medusa storytelling)."
+    },
+    {
+      "key": "ph-wooden-bucket-01",
+      "slug": "wooden_bucket_01",
+      "title": "Wooden Bucket 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bucket_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "wooden-deck-buckets"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Oak-stave deck bucket beside broadside cannons."
+    },
+    {
+      "key": "ph-wooden-bucket-02",
+      "slug": "wooden_bucket_02",
+      "title": "Wooden Bucket 02",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bucket_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "wooden-deck-buckets"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Rope001"
+      ],
+      "reworkNotes": "Secondary weathered ship bucket variant."
+    },
+    {
+      "key": "ph-dead-tree-trunk",
+      "slug": "dead_tree_trunk",
+      "title": "Dead Tree Trunk",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/dead_tree_trunk",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "beach-driftwood-snags"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Wood051"
+      ],
+      "reworkNotes": "Bleached fallen trunk for North beach driftwood & West woodland edge."
+    },
+    {
+      "key": "ph-dead-tree-trunk-02",
+      "slug": "dead_tree_trunk_02",
+      "title": "Dead Tree Trunk 02",
+      "author": "Jenelle van Heerden, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/dead_tree_trunk_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "beach-driftwood-snags"
+      ],
+      "pbrMaterials": [
+        "Bark012"
+      ],
+      "reworkNotes": "Already in mapkit_polyhaven.json; secondary storm-tossed coastal snag."
+    },
+    {
+      "key": "ph-bark-debris-01",
+      "slug": "bark_debris_01",
+      "title": "Bark Debris 01",
+      "author": "Greg Zaal, Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/bark_debris_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "beach-driftwood-snags"
+      ],
+      "pbrMaterials": [
+        "Bark012"
+      ],
+      "reworkNotes": "Low-profile timber splinters & bark scatter (safe near South apron <= 8 UU)."
+    },
+    {
+      "key": "ph-lambis-shell",
+      "slug": "lambis_shell",
+      "title": "Lambis Shell",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/lambis_shell",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "sea-conch-and-pebbles"
+      ],
+      "pbrMaterials": [
+        "Ground055S"
+      ],
+      "reworkNotes": "Aegean conch shell cluster accenting North beach tideline."
+    },
+    {
+      "key": "ph-sand-rocks-small-01",
+      "slug": "sand_rocks_small_01",
+      "title": "Sand Rocks Small 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/sand_rocks_small_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "sea-conch-and-pebbles"
+      ],
+      "pbrMaterials": [
+        "Gravel021",
+        "damp_beach_sand"
+      ],
+      "reworkNotes": "Small wave-washed shore pebbles scattered along beach sand edge."
+    },
+    {
+      "key": "sf-doric-order-columns",
+      "uid": "e27b5b5c101c480dbf1a9781ae289155",
+      "title": "Doric Order Columns - Asset Pack",
+      "author": "Samuel F. Angrick-Johanns (Oneironauticus)",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/e27b5b5c101c480dbf1a9781ae289155",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 21696,
+      "targetPropKeys": [
+        "doric-temple-ruin-columns",
+        "greek-ruin-architrave-blocks"
+      ],
+      "pbrMaterials": [
+        "Marble012",
+        "marble_01",
+        "Moss002"
+      ],
+      "reworkNotes": "Authentic fluted Greek Doric column modules (21.7k faces); fracture two columns mid-shaft, decimate to <=8k tris, apply weathered limestone/moss."
+    },
+    {
+      "key": "sf-corinthian-column",
+      "uid": "b0616d71f2d34f9a85c51ba82f457d65",
+      "title": "Corinthian Column",
+      "author": "Max Doroszewski",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/b0616d71f2d34f9a85c51ba82f457d65",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1970256,
+      "targetPropKeys": [
+        "doric-temple-ruin-columns"
+      ],
+      "pbrMaterials": [
+        "Marble012",
+        "seaworn_sandstone_brick"
+      ],
+      "reworkNotes": "Photogrammetry Athens ruin column; decimate/bake normal to <=6k tris for hero broken sanctuary pillar."
+    },
+    {
+      "key": "sf-ancient-corinth",
+      "uid": "d44e108cdbf644a492330e94ca20dfc7",
+      "title": "Ancient Corinth",
+      "author": "333DDD",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/d44e108cdbf644a492330e94ca20dfc7",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 999968,
+      "targetPropKeys": [
+        "greek-ruin-architrave-blocks"
+      ],
+      "pbrMaterials": [
+        "seaworn_sandstone_brick",
+        "Moss002"
+      ],
+      "reworkNotes": "Extract tumbled limestone entablature blocks & fractured temple steps; decimate to <=4k tris."
+    },
+    {
+      "key": "sf-medusa-statue",
+      "uid": "050017bf46f5468cbf4cafc691b725ee",
+      "title": "Medusa Statue",
+      "author": "Igrium",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/050017bf46f5468cbf4cafc691b725ee",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 48924,
+      "targetPropKeys": [
+        "petrified-medusa-statue"
+      ],
+      "pbrMaterials": [
+        "Marble012",
+        "Rock058",
+        "Moss002"
+      ],
+      "reworkNotes": "Real stone sculpture scan (48.9k faces); decimate to <=8k tris, weather with dark crevices & sea-moss for West sanctuary landmark."
+    },
+    {
+      "key": "sf-caryatid-greece",
+      "uid": "fc0ac58d0ab14c3a939da89063f8f57e",
+      "title": "Caryatid - Ancient Greece Collection",
+      "author": "3Dystopia",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/fc0ac58d0ab14c3a939da89063f8f57e",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 452518,
+      "targetPropKeys": [
+        "petrified-medusa-statue"
+      ],
+      "pbrMaterials": [
+        "Marble012",
+        "Moss002"
+      ],
+      "reworkNotes": "Classical Greek draped stone figure; decimate to <=8k tris as petrified victim twin on SW ruins."
+    },
+    {
+      "key": "sf-ship-capstan",
+      "uid": "e8537c1d32d4401b91d0332107a4560d",
+      "title": "Capstan / Anchor Winches",
+      "author": "max_imum",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/e8537c1d32d4401b91d0332107a4560d",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 13548,
+      "targetPropKeys": [
+        "wooden-ship-capstan"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038",
+        "Rope001"
+      ],
+      "reworkNotes": "Historic wooden anchor capstan winch (13.5k faces); decimate to <=5.5k tris and place on East ship maindeck."
+    },
+    {
+      "key": "sf-ship-wheel",
+      "uid": "eda936bf1f0a4b2b8adb8548cb92f880",
+      "title": "Ship Wheel",
+      "author": "demidrew",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/eda936bf1f0a4b2b8adb8548cb92f880",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 17796,
+      "targetPropKeys": [
+        "ship-helm-wheel"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal048A"
+      ],
+      "reworkNotes": "Weathered wooden ship helm wheel (17.8k faces); decimate to <=4k tris for aft quarterdeck."
+    },
+    {
+      "key": "sf-old-boat",
+      "uid": "a9ce4ca0cac14f448c72bb94ad193437",
+      "title": "Old Boat",
+      "author": "donnichols",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/a9ce4ca0cac14f448c72bb94ad193437",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 8358,
+      "targetPropKeys": [
+        "shipwrecked-rowboat"
+      ],
+      "pbrMaterials": [
+        "Planks039",
+        "Wood051"
+      ],
+      "reworkNotes": "Weathered wooden boat (8.3k faces); tilt partially into North beach sand with broken hull plank for authentic cove wreck."
+    },
+    {
+      "key": "sf-victorian-row-boat",
+      "uid": "3e9093b6f0ce474da4d8cfea7e01f420",
+      "title": "Victorian Row Boat",
+      "author": "Ashley Aslett",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/3e9093b6f0ce474da4d8cfea7e01f420",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 7046,
+      "targetPropKeys": [
+        "shipwrecked-rowboat"
+      ],
+      "pbrMaterials": [
+        "Planks039",
+        "Planks023A"
+      ],
+      "reworkNotes": "Clean 7k-face clinker rowboat (already vetted in Soho) as intact moored ship tender option."
+    },
+    {
+      "key": "sf-stern-ss-rifle",
+      "uid": "a985cbd68bd54063a838abd95f401174",
+      "title": "Stern Of SS Rifle",
+      "author": "Scottish Maritime Museum",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/a985cbd68bd54063a838abd95f401174",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 249984,
+      "targetPropKeys": [
+        "shipwrecked-rowboat"
+      ],
+      "pbrMaterials": [
+        "Planks039",
+        "Rock058"
+      ],
+      "reworkNotes": "Scottish Maritime Museum CC0-1.0 shipwreck timber laser scan; decimate to <=5k tris for half-submerged cove wreck ribs."
+    },
+    {
+      "key": "sf-anchor-isprogfun",
+      "uid": "c9ba1a9fdb7e461cac8dedb617d9312b",
+      "title": "Anchor",
+      "author": "isprogfun",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/c9ba1a9fdb7e461cac8dedb617d9312b",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 14926,
+      "targetPropKeys": [
+        "iron-ship-anchor"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal009"
+      ],
+      "reworkNotes": "Clean 14.9k-face rusty anchor (vetted in Soho); decimate to <=3.5k tris for rocky North cove edge."
+    },
+    {
+      "key": "sf-medieval-anchor",
+      "uid": "5896ac54d63e4b84bd32e0b232619dfd",
+      "title": "Medieval Anchor (Free)",
+      "author": "wolfgar74",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/5896ac54d63e4b84bd32e0b232619dfd",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 2356,
+      "targetPropKeys": [
+        "iron-ship-anchor"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Wood051"
+      ],
+      "reworkNotes": "Game-ready 2.3k-face wooden-stock anchor for SE hull gunwale/beach."
+    },
+    {
+      "key": "sf-palisade-logs",
+      "uid": "e05e9b816eac4d5f88f1f0afd2ff7121",
+      "title": "Free Palisade logs",
+      "author": "Joan LP",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/e05e9b816eac4d5f88f1f0afd2ff7121",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 640,
+      "targetPropKeys": [
+        "timber-palisade-wall"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Rope001"
+      ],
+      "reworkNotes": "Modular sharpened fort log fence (640 faces); add sculpted Bark012 normal & hemp lashing."
+    },
+    {
+      "key": "sf-coconut-palm",
+      "uid": "26e787f2ff2e4c0fb004c3b0210805a3",
+      "title": "Coconut Palm",
+      "author": "evolveduk",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/26e787f2ff2e4c0fb004c3b0210805a3",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 7432,
+      "targetPropKeys": [
+        "coconut-beach-palm"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Clean 7.4k-face realistic coastal palm; darken fronds slightly for moonlit Aegean night palette."
+    },
+    {
+      "key": "sf-long-banner",
+      "uid": "1b9956e1c98742a5bab251d81ac364ff",
+      "title": "Long Banner",
+      "author": "awramos",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/1b9956e1c98742a5bab251d81ac364ff",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 2080,
+      "targetPropKeys": [
+        "crimson-ship-banner"
+      ],
+      "pbrMaterials": [
+        "Fabric030",
+        "Metal042A"
+      ],
+      "reworkNotes": "2k-face hanging cloth banner with natural vertical drape; map golden star-ring Sarpedon emblem and WPO vertex wind mask."
+    },
+    {
+      "key": "sf-iron-fire-brazier",
+      "uid": "2666e5fcd7a34fc78fa5faea0e0ba78c",
+      "title": "Fantasy Fire Pit Brazier ( Medieval Iron Stand )",
+      "author": "ThE-BeAsT45459",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/2666e5fcd7a34fc78fa5faea0e0ba78c",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1448,
+      "targetPropKeys": [
+        "iron-cliff-brazier"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal009"
+      ],
+      "reworkNotes": "Clean 1.4k-face forged iron brazier basket; mount on mossy rock/timber cliff plinth for SW fire-brazier."
+    },
+    {
+      "key": "sf-pile-of-coins",
+      "uid": "d7036943cf8047519481e985fc999418",
+      "title": "Pile of Coins (4)",
+      "author": "SebastianSosnowski",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/d7036943cf8047519481e985fc999418",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 86360,
+      "targetPropKeys": [
+        "pirate-treasure-chest",
+        "captains-chart-table"
+      ],
+      "pbrMaterials": [
+        "Metal042A",
+        "Metal048A"
+      ],
+      "reworkNotes": "Detailed gold coin mound; decimate/bake to <=2k tris for captain chart table and open treasure chest."
+    },
+    {
+      "key": "sf-spilled-gold-hoard",
+      "uid": "568eaede14c1486694d933a3e8200c89",
+      "title": "Spilled Gold Treasure Hoard Prop",
+      "author": "Pigcraft",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/568eaede14c1486694d933a3e8200c89",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1907936,
+      "targetPropKeys": [
+        "pirate-treasure-chest"
+      ],
+      "pbrMaterials": [
+        "Metal042A",
+        "Metal048A"
+      ],
+      "reworkNotes": "Spilled coins & loot pile; decimate/bake normal to <=2.5k tris around chest base."
+    },
+    {
+      "key": "sf-cleveland-neck-amphora",
+      "uid": "0bb2525bdd734bf69d5a7b2b051928ad",
+      "title": "1970.16 Neck Amphora",
+      "author": "Cleveland Museum of Art",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/0bb2525bdd734bf69d5a7b2b051928ad",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 113342,
+      "targetPropKeys": [
+        "greek-terracotta-amphora"
+      ],
+      "pbrMaterials": [
+        "seaworn_sandstone_brick"
+      ],
+      "reworkNotes": "Cleveland Museum of Art CC0-1.0 authentic Greek Neck Amphora scan; decimate to <=2.5k tris and weather with coastal dust/salt."
+    },
+    {
+      "key": "sf-modular-vines",
+      "uid": "eccf0e6839954dca8eabfb504d572394",
+      "title": "Modular Vines",
+      "author": "Somersby",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/eccf0e6839954dca8eabfb504d572394",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 63220,
+      "targetPropKeys": [
+        "ruin-climbing-ivy"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "reworkNotes": "Realistic creeping vine modules upgrading stylized Vine_Plants on Greek columns and fort ruins."
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "id": "seaworn_sandstone_brick",
+      "title": "Seaworn Sandstone Brick",
+      "author": "Dimitrios Savva",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/seaworn_sandstone_brick",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Salt-eroded ancient Greek temple & coastal fort limestone ashlar walls"
+    },
+    {
+      "id": "castle_brick_01",
+      "title": "Castle Brick 01",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/castle_brick_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Weathered rough fortress wall blocks for NW ruin bastion"
+    },
+    {
+      "id": "marble_01",
+      "title": "Marble 01",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/marble_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Secondary veined Aegean marble for Doric columns, architraves and fallen bust"
+    },
+    {
+      "id": "damp_beach_sand",
+      "title": "Damp Beach Sand",
+      "author": "Dimitrios Savva",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/damp_beach_sand",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Wet dark-rimmed tidal cove sand around shipwreck and North shoreline (tames EN-24/G4 sand-beach dE 9.09)"
+    },
+    {
+      "id": "cliff_side",
+      "title": "Cliff Side",
+      "author": "James Ray Cock, Jenelle van Heerden, Dario Barresi",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/cliff_side",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Stratified dark coastal island cliffs replacing smeared concept-albedo rock walls at K2x1.6"
+    },
+    {
+      "id": "low_tide_rocks",
+      "title": "Low Tide Rocks",
+      "author": "Dimitrios Savva",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/low_tide_rocks",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Barnacle-and-kelp encrusted dark tidal rocks flanking South waterfall and sea ring"
+    },
+    {
+      "id": "weathered_planks",
+      "title": "Weathered Planks",
+      "author": "Dario Barresi, Dimitrios Savva",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/weathered_planks",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Salt-bleached oak hull and deck planking variation complementing Planks023A"
+    },
+    {
+      "id": "Planks039",
+      "title": "Planks039 (Planks)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Planks039",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Dark tarred wet ship hull timbers, shipwrecked rowboat and wharf gangplanks"
+    },
+    {
+      "id": "Rock030",
+      "title": "Rock030 (Rock)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock030",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Dark fractured coastal cliff stone for South drop and NW promontory"
+    },
+    {
+      "id": "Rock020",
+      "title": "Rock020 (Rock)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock020",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Wet smooth water-worn rock directly under South waterfall streams (roughness 0.18-0.35)"
+    },
+    {
+      "id": "Rope001",
+      "title": "Rope001 (Rope)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rope001",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Braided hemp mooring hawsers, rigging shrouds, capstan cables and palisade lashings"
+    },
+    {
+      "id": "Leaking012A",
+      "title": "Leaking012A (Leaking)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Leaking012A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "DBuffer wet tide-line water streaks and damp mossy seam along frame-002 West/South foot"
+    }
+  ],
+  "blenderProceduralAssets": [
+    {
+      "key": "proc-sarp-cannonball-rack",
+      "targetPropKeys": [
+        "ship-cannonball-rack"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038",
+        "Metal009"
+      ],
+      "trisMax": 1500,
+      "notes": "Bolted oak shot-garland trough holding 10 instanced pitted cast-iron spheres beside each broadside cannon."
+    },
+    {
+      "key": "proc-sarp-crimson-awning",
+      "targetPropKeys": [
+        "crimson-awning-drape"
+      ],
+      "pbrMaterials": [
+        "Fabric030",
+        "Fabric061",
+        "Rope001"
+      ],
+      "trisMax": 2400,
+      "notes": "Cloth-draped folded crimson-and-gold sail awning lashed along SE gunwale echoing the original board sketch."
+    },
+    {
+      "key": "proc-sarp-wet-decal",
+      "targetPropKeys": [
+        "wet-coastal-algae-decal"
+      ],
+      "pbrMaterials": [
+        "Leaking012A",
+        "Moss002",
+        "damp_beach_sand",
+        "Gravel021"
+      ],
+      "trisMax": 200,
+      "notes": "Flat Z=-2.8 UU DBuffer decals eliminating 4 dark G2 frame-west gap lines on K2x1.6 and grounding cove foam."
+    }
+  ],
+  "customTripoShortlist": [],
+  "propAcquisitionMap": {
+    "pirate-galleon-hull": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "envkit-sarp-ship",
+        "ph-dutch-ship-large-01",
+        "ph-dutch-ship-medium"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Planks039",
+        "weathered_planks",
+        "Metal038",
+        "Rope001",
+        "Fabric061"
+      ]
+    },
+    "broadside-iron-cannon": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "envkit-sarp-cannon",
+        "ph-cannon-01"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Wood051",
+        "Rope001"
+      ]
+    },
+    "crimson-ship-banner": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "envkit-sarp-banner",
+        "sf-long-banner"
+      ],
+      "materialIds": [
+        "Fabric030",
+        "Metal042A",
+        "Wood051"
+      ]
+    },
+    "island-fort-ruin": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "envkit-sarp-fort",
+        "ph-modular-fort-01"
+      ],
+      "materialIds": [
+        "seaworn_sandstone_brick",
+        "castle_brick_01",
+        "Moss002",
+        "Rock058"
+      ]
+    },
+    "doric-temple-ruin-columns": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-doric-order-columns",
+        "sf-corinthian-column"
+      ],
+      "materialIds": [
+        "Marble012",
+        "marble_01",
+        "seaworn_sandstone_brick",
+        "Moss002"
+      ]
+    },
+    "petrified-medusa-statue": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-medusa-statue",
+        "sf-caryatid-greece"
+      ],
+      "materialIds": [
+        "Marble012",
+        "Rock058",
+        "Moss002"
+      ]
+    },
+    "timber-palisade-wall": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "envkit-sarp-palisade",
+        "sf-palisade-logs"
+      ],
+      "materialIds": [
+        "Bark012",
+        "Wood051",
+        "Rope001",
+        "Moss002"
+      ]
+    },
+    "ship-deck-lantern": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "envkit-sarp-lantern",
+        "ph-wooden-lantern-01",
+        "ph-lantern-01"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal048A",
+        "Wood051"
+      ]
+    },
+    "fort-campfire-pit": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "envkit-sarp-campfire",
+        "ph-stone-fire-pit",
+        "fab-stylish-fire-vfx"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Bark012",
+        "Gravel021"
+      ]
+    },
+    "iron-cliff-brazier": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-iron-fire-brazier",
+        "ph-stone-fire-pit",
+        "fab-stylish-fire-vfx"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Rock058",
+        "Rope001"
+      ]
+    },
+    "south-cliff-waterfall-cascade": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "envkit-sarp-cascade",
+        "fab-water-materials",
+        "fab-softtofu-vfx"
+      ],
+      "materialIds": [
+        "water_ripple",
+        "Gravel021",
+        "Rock020"
+      ]
+    },
+    "timber-wharf-pilings": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "envkit-sarp-piles",
+        "ph-modular-wooden-pier"
+      ],
+      "materialIds": [
+        "Bark012",
+        "Planks039",
+        "Rope001",
+        "Moss002"
+      ]
+    },
+    "coastal-cliff-island-base": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "envkit-sarp-island",
+        "ph-coastal-cliff-01",
+        "ph-coastal-cliff-02",
+        "ph-coastal-cliff-04"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Rock030",
+        "Rock020",
+        "cliff_side",
+        "low_tide_rocks",
+        "Moss002"
+      ]
+    },
+    "dark-coastal-oak-tree": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-island-tree-01",
+        "ph-island-tree-02",
+        "ph-pine-tree-01"
+      ],
+      "materialIds": [
+        "Bark012",
+        "LeafSet024",
+        "Moss002"
+      ]
+    },
+    "shipwrecked-rowboat": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-old-boat",
+        "sf-victorian-row-boat",
+        "sf-stern-ss-rifle"
+      ],
+      "materialIds": [
+        "Planks039",
+        "Planks023A",
+        "Wood051",
+        "damp_beach_sand"
+      ]
+    },
+    "wooden-ship-capstan": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-ship-capstan"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal038",
+        "Rope001"
+      ]
+    },
+    "captains-chart-table": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-wooden-table-01",
+        "ph-seadogs-compass",
+        "ph-treasure-chest",
+        "sf-pile-of-coins"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Metal048A",
+        "Metal042A",
+        "Fabric061"
+      ]
+    },
+    "pirate-treasure-chest": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-treasure-chest",
+        "sf-spilled-gold-hoard",
+        "sf-pile-of-coins"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Metal042A",
+        "Metal048A"
+      ]
+    },
+    "wooden-cargo-barrels": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "envkit-sarp-barrel",
+        "ph-wooden-barrels-01",
+        "ph-wine-barrel-01"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Planks023A",
+        "Metal009"
+      ]
+    },
+    "slatted-cargo-crates": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "envkit-sarp-crates",
+        "ph-wooden-crate-01",
+        "ph-wooden-crate-02"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "weathered_planks",
+        "Metal009"
+      ]
+    },
+    "coiled-mooring-rope": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "envkit-sarp-rope"
+      ],
+      "materialIds": [
+        "Rope001",
+        "Fabric030"
+      ]
+    },
+    "coastal-mossy-boulders": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "envkit-sarp-rock",
+        "ph-coast-rocks-01",
+        "ph-coast-rocks-02",
+        "ph-rock-moss-set-01"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Rock030",
+        "Rock020",
+        "Moss002",
+        "low_tide_rocks"
+      ]
+    },
+    "iron-ship-anchor": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-anchor-isprogfun",
+        "sf-medieval-anchor"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Wood051",
+        "Rope001"
+      ]
+    },
+    "coconut-beach-palm": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-coconut-palm",
+        "fab-date-palm-barsh"
+      ],
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ]
+    },
+    "wooden-gangplank-bridge": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-modular-wooden-pier"
+      ],
+      "materialIds": [
+        "Planks039",
+        "Planks023A",
+        "Rope001"
+      ]
+    },
+    "ship-helm-wheel": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-ship-wheel"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal048A",
+        "Metal038"
+      ]
+    },
+    "greek-ruin-architrave-blocks": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-ancient-corinth",
+        "sf-doric-order-columns"
+      ],
+      "materialIds": [
+        "seaworn_sandstone_brick",
+        "Marble012",
+        "Moss002",
+        "PavingStones138"
+      ]
+    },
+    "coastal-fern-undergrowth": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph-fern-02",
+        "ph-shrub-01",
+        "ph-shrub-02"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Moss002",
+        "Grass005"
+      ]
+    },
+    "ship-cannonball-rack": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-sarp-cannonball-rack"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal038",
+        "Metal009"
+      ]
+    },
+    "greek-terracotta-amphora": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-cleveland-neck-amphora",
+        "ph-antique-ceramic-vase-01",
+        "ph-ceramic-vase-03"
+      ],
+      "materialIds": [
+        "seaworn_sandstone_brick",
+        "Ground076"
+      ]
+    },
+    "broken-classical-marble-bust": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-marble-bust-01"
+      ],
+      "materialIds": [
+        "Marble012",
+        "marble_01",
+        "Moss002"
+      ]
+    },
+    "pirate-cutlass-and-shield": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wooden-handle-saber",
+        "ph-kite-shield"
+      ],
+      "materialIds": [
+        "Metal012",
+        "Metal009",
+        "Wood051",
+        "Leather030"
+      ]
+    },
+    "wooden-deck-buckets": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wooden-bucket-01",
+        "ph-wooden-bucket-02"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Rope001"
+      ]
+    },
+    "beach-driftwood-snags": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-dead-tree-trunk",
+        "ph-dead-tree-trunk-02",
+        "ph-bark-debris-01"
+      ],
+      "materialIds": [
+        "Bark012",
+        "Wood051",
+        "damp_beach_sand"
+      ]
+    },
+    "sea-conch-and-pebbles": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-lambis-shell",
+        "ph-sand-rocks-small-01"
+      ],
+      "materialIds": [
+        "Gravel021",
+        "Ground055S",
+        "damp_beach_sand"
+      ]
+    },
+    "ruin-climbing-ivy": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "fab-vine-plants",
+        "sf-modular-vines"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Moss002",
+        "Bark012"
+      ]
+    },
+    "crimson-awning-drape": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-sarp-crimson-awning"
+      ],
+      "materialIds": [
+        "Fabric030",
+        "Fabric061",
+        "Rope001"
+      ]
+    },
+    "wet-coastal-algae-decal": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-sarp-wet-decal"
+      ],
+      "materialIds": [
+        "Leaking012A",
+        "Moss002",
+        "damp_beach_sand",
+        "Gravel021"
+      ]
+    }
+  }
+}

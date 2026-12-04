@@ -8,6 +8,8 @@
  *   docs/art-pipeline/map-kits/<map>/map.json     — board, reference topology, gameplay acceptance, heroes, mood, palette, concepts
  *   docs/art-pipeline/map-kits/<map>/props.json   — the prop list (key, names, role, zone, size, material, priority, symmetry)
  *   docs/art-pipeline/map-kits/<map>/status.json  — OPTIONAL progress per prop key (stage, views, tripo, preview, build, acceptance)
+ *   docs/art-pipeline/map-kits/<map>/audit.md     — OPTIONAL location/lighting visual audit & blueprint
+ *   docs/art-pipeline/map-kits/<map>/sourcing.json — OPTIONAL free 3D asset & PBR material sourcing manifest
  *   art/imagegen/mapkit-<map>/                    — Gemini images (concepts, moodboards, bases, prop views)
  *   art/pipeline-candidates/ASSET-MAPKIT-<MAP>-001/ — Tripo/Blender runs of the kit asset (fingerprint only)
  *
@@ -67,10 +69,15 @@ const rankOf = (order: string[], v: string) => {
   return i < 0 ? order.length : i;
 };
 const HEX_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
-/** `props.json` / `status.json` names from map.json: a plain file name only. */
+/** `props.json` / `status.json` / `sourcing.json` names from map.json: a plain file name only. */
 const safeJsonName = (v: unknown, fallback: string) => {
   const s = asStr(v);
   return s && /^[A-Za-z0-9][\w.-]*\.json$/.test(s) ? s : fallback;
+};
+/** `audit.md` name from map.json: a plain markdown file name only. */
+const safeMarkdownName = (v: unknown, fallback: string) => {
+  const s = asStr(v);
+  return s && /^[A-Za-z0-9][\w.-]*\.md$/i.test(s) ? s : fallback;
 };
 
 function abs(h: OverviewHelpers, rel: string): string {
@@ -160,6 +167,8 @@ function buildMap(h: OverviewHelpers, id: string, files: WalkEntry[]): MapKitVie
   }
   const propsRel = `${dir}/${safeJsonName(m.propsFile, 'props.json')}`;
   const statusRel = `${dir}/${safeJsonName(m.statusFile, 'status.json')}`;
+  const auditRel = `${dir}/${safeMarkdownName(m.auditFile, 'audit.md')}`;
+  const sourcingRel = `${dir}/${safeJsonName(m.sourcingFile, 'sourcing.json')}`;
 
   const referenced = new Set<string>();
   const refOf = (p: unknown, role: string, what?: string): FileRef | undefined => {
@@ -206,6 +215,8 @@ function buildMap(h: OverviewHelpers, id: string, files: WalkEntry[]): MapKitVie
   // ---- props.json
   const propsFile = h.makeRef(propsRel, { role: 'список пропсов' });
   const statusFile = h.makeRef(statusRel, { role: 'прогресс пропсов' });
+  const auditFile = present(auditRel) ? h.makeRef(auditRel, { role: 'Аудит локации и освещения' }) : undefined;
+  const sourcingFile = present(sourcingRel) ? h.makeRef(sourcingRel, { role: 'Каталог бесплатных 3D-ассетов' }) : undefined;
   let propsDoc: J | undefined;
   if (!propsFile.exists) problems.add(`нет ${path.posix.basename(propsRel)} — список пропсов пуст`);
   else {
@@ -368,7 +379,13 @@ function buildMap(h: OverviewHelpers, id: string, files: WalkEntry[]): MapKitVie
     paletteHex: asArr(m.paletteHex).map(asStr).filter((s): s is string => s !== undefined && HEX_RE.test(s)),
     styleEn: cut(asStr(propsDoc?.styleEn), 1500),
     scale: cut(asStr(propsDoc?.scale), 300),
-    files: { map: h.makeRef(mapRel, { role: 'описание карты' }), props: propsFile, status: statusFile },
+    files: {
+      map: h.makeRef(mapRel, { role: 'описание карты' }),
+      props: propsFile,
+      status: statusFile,
+      ...(auditFile ? { audit: auditFile } : {}),
+      ...(sourcingFile ? { sourcing: sourcingFile } : {}),
+    },
     statusUpdatedAt: asStr(statusDoc?.updatedAt),
     concepts,
     images: {

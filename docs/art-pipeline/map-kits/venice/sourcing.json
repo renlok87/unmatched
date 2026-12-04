@@ -1,0 +1,1841 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "venice",
+  "boardName": "Venice",
+  "boardNameRu": "Венеция",
+  "updatedAt": "2026-12-04",
+  "auditDoc": "docs/art-pipeline/map-kits/venice/audit.md",
+  "propsFile": "docs/art-pipeline/map-kits/venice/props.json",
+  "policy": {
+    "realismBar": "Photorealistic weathered 16th-century Renaissance Venice PBR diorama matching Marmoreal ENV-U16 tactile density (matte weathered stucco/terracotta/Istrian stone roughness 0.58-0.90; wet canal tide-lines & lacquered gondola sheen 0.16-0.36; zero cartoon or flat low-poly meshes).",
+    "aiPolicy": "Strict NoAI exclusion: zero Quixel Megascans/Megaplants, zero Fab NoAI packs (Megaplant_Library, StyleHex_Studio, Glowbox3D), zero Sketchfab noai/createdwithai models (AI-generated Venetian gondolas abb482ec & ac862674 explicitly rejected!).",
+    "sketchfabPreImportGate": "All Sketchfab candidates passed live v3 search license=cc0/by + tag filtering (0 noai/stylized/cartoon/createdwithai tags) and live sketchfab.com/oembed HTTP 200 verification on 2026-12-04. Prior to asset download, verify full v3/models/<uid> description for zero hidden NoAI clauses; if any listing fails, fall back to the paired CC0 Poly Haven / Innerscene / Blender asset.",
+    "meshContract": "UM_FBX_v1: base-center pivot (minZ=0), +X front, +Y width, +Z up, NoCollision, Nanite OFF, DirectX normal (flip G from glTF nor_gl), calibrated for fixed EV100 = 2.05."
+  },
+  "excludedNoAiPacks": [
+    {
+      "name": "Venetian Gondola, Real Boat (abb482ec) & Steampunk Gondola (ac862674) — mittierose",
+      "source": "Sketchfab (createdwithai tag)",
+      "reason": "Tagged 'createdwithai' during 2026-12-04 live API audit — rejected in favor of real RealityScan photogrammetry gondola (8d4e1d56) + Poly Haven CC0 ship_pinnace hull kitbash."
+    },
+    {
+      "name": "Winged Lion Statue (cbcf083d) — adstxn",
+      "source": "Sketchfab (createdwithai/meshy tag)",
+      "reason": "AI-generated Meshy scan — rejected in favor of ZBrush/Substance sculptor scan Winged Lion statue (c1021705, jordanfletcher, CC BY 4.0)."
+    },
+    {
+      "name": "Quixel Megascans Italian Plaster / Megaplant_Library / StyleHex_Studio / Glowbox3D",
+      "source": "Fab / Quixel NoAI",
+      "reason": "NoAI license restriction — strictly forbidden in default layouts and AI-reviewed renders."
+    }
+  ],
+  "reusedProjectAssets": {
+    "materialLibraryCC0": [
+      {
+        "id": "Marble012",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Tiles143",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "PavingStones138",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Rock058",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Moss002",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Ground076",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "LeafSet024",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Bark012",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Planks023A",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Wood051",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Wood066",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal038",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal009",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal012",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal042A",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal048A",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal008",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Leather030",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Fabric061",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "water_ripple",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "Project Procedural",
+        "aiAllowed": true
+      }
+    ],
+    "installedCc0Models": [
+      {
+        "key": "reuse-ph-modular-wooden-pier",
+        "slug": "modular_wooden_pier",
+        "title": "Modular Wooden Pier",
+        "author": "Rico Cilliers",
+        "sourceLibrary": "Poly Haven (CREDITS-fab.md / Soho Review-28)",
+        "listingUrl": "https://polyhaven.com/a/modular_wooden_pier",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "canal-timber-landing-dock",
+          "pali-da-casada-mooring-posts"
+        ]
+      },
+      {
+        "key": "reuse-ph-large-iron-gate",
+        "slug": "large_iron_gate",
+        "title": "Large Iron Gate",
+        "author": "Josh Dean",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/large_iron_gate",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackage": "/Game/EnvKit/MapKitLibrary/large_iron_gate/SM_MapKit_IronGate",
+        "targetPropKeys": [
+          "wrought-iron-courtyard-gate"
+        ]
+      },
+      {
+        "key": "reuse-ph-wooden-crate-02",
+        "slug": "wooden_crate_02",
+        "title": "Wooden Crate 02",
+        "author": "James Ray Cock, Jurita Burger",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/wooden_crate_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "merchant-cargo-crates"
+        ]
+      },
+      {
+        "key": "reuse-ph-fancy-picture-frame-02",
+        "slug": "fancy_picture_frame_02",
+        "title": "Fancy Picture Frame 02",
+        "author": "Rob Tuytel, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/fancy_picture_frame_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "gilded-artisan-wall-mirror"
+        ]
+      },
+      {
+        "key": "reuse-is-arched-entry-door",
+        "title": "Arch - Arched Entry Door",
+        "author": "Innerscene",
+        "sourceLibrary": "Innerscene (mapkit_polyhaven.json)",
+        "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/arch-arched-entry-door-1c4aca9b",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "carved-palazzo-archway-door"
+        ]
+      },
+      {
+        "key": "reuse-mint-stone-fountain",
+        "title": "Stone Garden Fountain",
+        "author": "Mint.gg",
+        "sourceLibrary": "Mint.gg (mapkit_polyhaven.json)",
+        "listingUrl": "https://mint.gg/free-3d-models/stone-garden-fountain",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackage": "/Game/EnvKit/MapKitLibrary/stone_garden_fountain/SM_MapKit_CarvedFountain",
+        "targetPropKeys": [
+          "venetian-stone-wellhead"
+        ],
+        "reworkNotes": "Re-material with weathered Istrian Marble012 + Moss002 + M_MapKit_FountainWater (eliminate smooth pale clay look)."
+      }
+    ],
+    "installedFabAiAllowedPacks": [
+      {
+        "key": "reuse-fab-water-materials",
+        "title": "Water Materials",
+        "author": "tharlevfx",
+        "sourceLibrary": "Fab (Content/WaterMaterials)",
+        "listingUrl": "https://www.fab.com/listings/063155ea-d9d2-4f29-b09f-33270b0bc861",
+        "license": "CC BY 4.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "fondamenta-quay-wall-south",
+          "venetian-gondola"
+        ],
+        "reworkNotes": "Drive Venetian turquoise-teal canal water shader (MI_EnvCanal_Venice, #2B7D82 → #6AAEAD highlights) with T_Water_Normal + gentle ripple reflection of warm amber canal lanterns."
+      },
+      {
+        "key": "reuse-fab-vine-plants",
+        "title": "Vine_Plants",
+        "author": "Gairisa",
+        "sourceLibrary": "Fab (Content/Vine_Plants)",
+        "listingUrl": "https://www.fab.com/listings/23286ced-250a-4720-bb61-9017fbdc2446",
+        "license": "Fab Standard Personal (AI-allowed)",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "palazzo-climbing-ivy",
+          "window-flower-planter-box"
+        ]
+      },
+      {
+        "key": "reuse-fab-flowers-pots",
+        "title": "Stylized Flowers Pots",
+        "author": "Gairisa",
+        "sourceLibrary": "Fab (Content/Flowers_Pots)",
+        "listingUrl": "https://www.fab.com/listings/4615cf5f-d95d-4e92-b815-65575488d4be",
+        "license": "Fab Standard Personal (AI-allowed)",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "terracotta-olive-planter"
+        ],
+        "reworkNotes": "Use desaturated flower clusters inserted into photoreal terracotta clay pots (ph-planter-pot-clay) and marble urns."
+      },
+      {
+        "key": "reuse-fab-free-niagara",
+        "title": "Free Niagara Particles (CC BY 4.0)",
+        "author": "SoftTofuVFX",
+        "sourceLibrary": "Fab (Content/FreeParticle_SoftTofu)",
+        "listingUrl": "https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c",
+        "license": "CC BY 4.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "venetian-street-lantern",
+          "venetian-cone-chimney"
+        ],
+        "reworkNotes": "Subtle warm evening canal motes around wrought-iron lamps & whisper-soft pale chimney hearth smoke (strictly outside frame)."
+      }
+    ]
+  },
+  "externalFreeModels": [
+    {
+      "key": "is-classic-brick-facade",
+      "title": "Detailed facade building, classic brick (6 storeys)",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/detailed-facade-building-classic-brick-6-storeys-83165656",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": [
+        "venetian-palazzo-facade"
+      ],
+      "reworkNotes": "Crop to 2.5-3 stories (~225 UU), re-skin with ochre/rose weathered Venetian stucco (yellow_plaster, red_plaster_weathered), add sloped terracotta coppi roof & flared Venetian chimneys."
+    },
+    {
+      "key": "is-row-of-three-townhouses",
+      "title": "Row of three townhouses",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/row-of-three-townhouses-c954dc27",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": [
+        "venetian-palazzo-facade"
+      ],
+      "reworkNotes": "Re-texture as staggered narrow Venetian canal houses with shuttered windows, Istrian stone lintels and warm backlit panes."
+    },
+    {
+      "key": "ph-modular-urban-apartments-facade",
+      "slug": "modular_urban_apartments_facade",
+      "title": "Modular Urban Apartments Facade",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_urban_apartments_facade",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "venetian-palazzo-facade"
+      ],
+      "reworkNotes": "Outer flank Venetian stucco townhouse fill behind canal aprons."
+    },
+    {
+      "key": "ph-modular-metal-gutter",
+      "slug": "modular_metal_gutter",
+      "title": "Modular Metal Gutter",
+      "author": "Maxim Domnin",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_metal_gutter",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "copper-palazzo-gutter",
+        "terracotta-coppi-roof-block"
+      ],
+      "reworkNotes": "Re-material with oxidized bronze/copper Metal008 for Venetian roof eaves."
+    },
+    {
+      "key": "ph-ship-pinnace",
+      "slug": "ship_pinnace",
+      "title": "Ship Pinnace",
+      "author": "James Ray Cock, Rico Cilliers, Nicolò Zubbini, Yann Kervran",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ship_pinnace",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "venetian-gondola"
+      ],
+      "reworkNotes": "CC0 wooden hull donor; elongate bow/stern taper and paint glossy black lacquer Wood066 to build authentic gondola alongside photogrammetry scan."
+    },
+    {
+      "key": "ph-street-lamp-01",
+      "slug": "street_lamp_01",
+      "title": "Street Lamp 01",
+      "author": "Josh Dean",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/street_lamp_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "venetian-street-lantern"
+      ],
+      "reworkNotes": "Decimate <=3.8k tris; mount on carved Istrian stone base with warm amber emissive glass."
+    },
+    {
+      "key": "ph-street-lamp-02",
+      "slug": "street_lamp_02",
+      "title": "Street Lamp 02",
+      "author": "Josh Dean",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/street_lamp_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "venetian-wall-bracket-lamp"
+      ],
+      "reworkNotes": "Wrought-iron wall bracket lantern for Venetian calli alleys and palazzo water-gates."
+    },
+    {
+      "key": "ph-lantern-chandelier-01",
+      "slug": "lantern_chandelier_01",
+      "title": "Lantern Chandelier 01",
+      "author": "Kirill Sannikov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/lantern_chandelier_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "venetian-street-lantern"
+      ],
+      "reworkNotes": "Extract ornate hexagonal Venetian glass lantern head to crown wrought-iron posts & arches."
+    },
+    {
+      "key": "ph-large-castle-door",
+      "slug": "large_castle_door",
+      "title": "Large Castle Door",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/large_castle_door",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "carved-palazzo-archway-door"
+      ],
+      "reworkNotes": "Arched heavy timber water-gate doors set inside Istrian limestone portals."
+    },
+    {
+      "key": "ph-outdoor-table-chair-set-01",
+      "slug": "outdoor_table_chair_set_01",
+      "title": "Outdoor Table Chair Set 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "canal-cafe-table-set"
+      ],
+      "reworkNotes": "Waterside Venetian osteria dining set."
+    },
+    {
+      "key": "ph-gallinera-table",
+      "slug": "gallinera_table",
+      "title": "Gallinera Table",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/gallinera_table",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "canal-cafe-table-set"
+      ],
+      "reworkNotes": "Rustic dark timber canal tavern table variant."
+    },
+    {
+      "key": "ph-gallinera-chair",
+      "slug": "gallinera_chair",
+      "title": "Gallinera Chair",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/gallinera_chair",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "canal-cafe-table-set"
+      ],
+      "reworkNotes": "Paired rustic Mediterranean tavern chair."
+    },
+    {
+      "key": "ph-planter-pot-clay",
+      "slug": "planter_pot_clay",
+      "title": "Planter Pot Clay",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/planter_pot_clay",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "terracotta-olive-planter"
+      ],
+      "reworkNotes": "Authentic aged terracotta pot for Venetian balconies and bridge steps."
+    },
+    {
+      "key": "ph-potted-plant-01",
+      "slug": "potted_plant_01",
+      "title": "Potted Plant 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/potted_plant_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "terracotta-olive-planter"
+      ],
+      "reworkNotes": "Evergreen foliage crown inserted into terracotta/marble urns."
+    },
+    {
+      "key": "ph-planter-box-01",
+      "slug": "planter_box_01",
+      "title": "Planter Box 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/planter_box_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "window-flower-planter-box"
+      ],
+      "reworkNotes": "Weathered wooden window-sill planter."
+    },
+    {
+      "key": "ph-planter-box-02",
+      "slug": "planter_box_02",
+      "title": "Planter Box 02",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/planter_box_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "window-flower-planter-box"
+      ],
+      "reworkNotes": "Long balcony railing planter box."
+    },
+    {
+      "key": "ph-wine-barrel-01",
+      "slug": "wine_barrel_01",
+      "title": "Wine Barrel 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wine_barrel_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "venetian-cargo-barrels"
+      ],
+      "reworkNotes": "Mediterranean oak wine barrel for canal quays & osteria."
+    },
+    {
+      "key": "ph-wooden-barrels-01",
+      "slug": "wooden_barrels_01",
+      "title": "Wooden Barrels 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_barrels_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "venetian-cargo-barrels"
+      ],
+      "reworkNotes": "Secondary stacked merchant barrels."
+    },
+    {
+      "key": "ph-wooden-crate-01",
+      "slug": "wooden_crate_01",
+      "title": "Wooden Crate 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_crate_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "merchant-cargo-crates"
+      ],
+      "reworkNotes": "Slatted trading crate paired with installed wooden_crate_02."
+    },
+    {
+      "key": "ph-wooden-ladder",
+      "slug": "wooden_ladder",
+      "title": "Wooden Ladder",
+      "author": "Miroslav Turura",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_ladder",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "leaning-canal-ladder"
+      ],
+      "reworkNotes": "Leaning timber canal maintenance ladder matching SE corner of venice.png."
+    },
+    {
+      "key": "ph-painted-wooden-bench",
+      "slug": "painted_wooden_bench",
+      "title": "Painted Wooden Bench",
+      "author": "Kirill Sannikov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/painted_wooden_bench",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "marble-campo-bench"
+      ],
+      "reworkNotes": "Low promenade bench (24 UU <= 25 UU near-band cap)."
+    },
+    {
+      "key": "ph-gothic-statue",
+      "slug": "gothic_statue",
+      "title": "Gothic Statue",
+      "author": "Benny Weimer",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/gothic_statue",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "classical-palazzo-statue"
+      ],
+      "reworkNotes": "Weathered niche sculpture for North Venetian Gothic palazzo."
+    },
+    {
+      "key": "ph-marble-bust-01",
+      "slug": "marble_bust_01",
+      "title": "Marble Bust 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/marble_bust_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "classical-palazzo-statue"
+      ],
+      "reworkNotes": "Renaissance marble bust for palazzo portico ledge."
+    },
+    {
+      "key": "ph-wine-bottles-01",
+      "slug": "wine_bottles_01",
+      "title": "Wine Bottles 01",
+      "author": "Rico Cilliers, Jurita Burger",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wine_bottles_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "venetian-wine-bottles-crate"
+      ],
+      "reworkNotes": "Blown-glass wine bottles for canal osteria tables."
+    },
+    {
+      "key": "ph-wicker-basket-01",
+      "slug": "wicker_basket_01",
+      "title": "Wicker Basket 01",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wicker_basket_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "venetian-wine-bottles-crate"
+      ],
+      "reworkNotes": "Woven market basket along fondamenta quay."
+    },
+    {
+      "key": "ph-ceramic-vase-01",
+      "slug": "ceramic_vase_01",
+      "title": "Ceramic Vase 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ceramic_vase_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "ceramic-amphora-urn"
+      ],
+      "reworkNotes": "Terracotta/majolica amphora variant A."
+    },
+    {
+      "key": "ph-ceramic-vase-02",
+      "slug": "ceramic_vase_02",
+      "title": "Ceramic Vase 02",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ceramic_vase_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "ceramic-amphora-urn"
+      ],
+      "reworkNotes": "Terracotta/majolica amphora variant B."
+    },
+    {
+      "key": "ph-lifebuoy",
+      "slug": "lifebuoy",
+      "title": "Lifebuoy",
+      "author": "Hank Kaamura",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/lifebuoy",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "canal-mooring-ring-lifebuoy"
+      ],
+      "reworkNotes": "Muted salt-worn cork harbor lifebuoy for South gondola dock."
+    },
+    {
+      "key": "ph-ornate-mirror-01",
+      "slug": "ornate_mirror_01",
+      "title": "Ornate Mirror 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ornate_mirror_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "gilded-artisan-wall-mirror"
+      ],
+      "reworkNotes": "Gilded antique Venetian mirror emblem outside artisan workshop."
+    },
+    {
+      "key": "ph-stone-01",
+      "slug": "stone_01",
+      "title": "Stone 01",
+      "author": "Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/stone_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "coastal-limestone-canal-footing"
+      ],
+      "reworkNotes": "Adriatic limestone foundation boulders."
+    },
+    {
+      "key": "ph-island-tree-02",
+      "slug": "island_tree_02",
+      "title": "Island Tree 02",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/island_tree_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "lagoon-cypress-accent"
+      ],
+      "reworkNotes": "Walled courtyard Mediterranean greenery behind North palazzo walls."
+    },
+    {
+      "key": "ph-shrub-03",
+      "slug": "shrub_03",
+      "title": "Shrub 03",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_03",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "lagoon-cypress-accent"
+      ],
+      "reworkNotes": "Courtyard bay-laurel hedging."
+    },
+    {
+      "key": "fab-hebe-fountain",
+      "title": "Hebe Fountain - Animated Courtyard Fountain",
+      "author": "Pierogi3",
+      "sourceLibrary": "Fab Free (AI-allowed shortlist)",
+      "listingUrl": "https://www.fab.com/listings/cd1dc9b7-be6e-46c8-8e7d-7367b1c4ac92",
+      "license": "Fab Standard Personal (AI-allowed)",
+      "aiAllowed": true,
+      "format": "UE5 uasset",
+      "targetPropKeys": [
+        "venetian-stone-wellhead"
+      ],
+      "reworkNotes": "Photoreal classical Italian courtyard fountain alternative for North campo square (aiForbidden=false verified in shortlist)."
+    },
+    {
+      "key": "fab-marble-vase-001",
+      "title": "Marble Vase 001",
+      "author": "PK 3D Art",
+      "sourceLibrary": "Fab Free (AI-allowed shortlist)",
+      "listingUrl": "https://www.fab.com/listings/9512a274-8d76-489f-a9e4-b5574c47b3cb",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "FBX / glTF",
+      "targetPropKeys": [
+        "terracotta-olive-planter"
+      ],
+      "reworkNotes": "Carved marble urn capping bridgehead plinths and palazzo staircases."
+    },
+    {
+      "key": "fab-wall-lantern",
+      "title": "Wall Lantern",
+      "author": "Mikhail Kadilnikov",
+      "sourceLibrary": "Fab Free (AI-allowed shortlist)",
+      "listingUrl": "https://www.fab.com/listings/a9f8b364-6ae6-4887-8d12-db16493c6142",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "FBX / PBR",
+      "targetPropKeys": [
+        "venetian-wall-bracket-lamp"
+      ],
+      "reworkNotes": "Secondary forged wall lantern silhouette alongside Poly Haven street_lamp_02."
+    },
+    {
+      "key": "fab-realistic-limestone-rocks",
+      "title": "Free Sample - Realistic Rock Set (Limestone Rock Strata)",
+      "author": "Ancraite",
+      "sourceLibrary": "Fab Free (AI-allowed shortlist)",
+      "listingUrl": "https://www.fab.com/listings/d2c74eb7-4278-40ab-861a-fdca41855f5a",
+      "license": "Fab Standard Personal (AI-allowed)",
+      "aiAllowed": true,
+      "format": "UE5 uasset",
+      "targetPropKeys": [
+        "coastal-limestone-canal-footing"
+      ],
+      "reworkNotes": "Realistic stratified pale limestone blocks for canal footings and lagoon edge."
+    },
+    {
+      "key": "sf-bridge-venetian",
+      "uid": "0b869295f06d425488751db900de8141",
+      "title": "Bridge Venetian",
+      "author": "Kevin.Piemontois",
+      "authorName": "Kevin.Piemontois",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/0b869295f06d425488751db900de8141",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 197540,
+      "targetPropKeys": [
+        "venetian-arched-canal-bridge"
+      ],
+      "reworkNotes": "Substance Painter PBR Venetian arched brick & stone canal bridge; decimate <=12k tris."
+    },
+    {
+      "key": "sf-trepponti-comacchio",
+      "uid": "d6223fa536f649249f2a3b1ae4458ffa",
+      "title": "Trepponti in Comacchio, Italy",
+      "author": "luca95yeah",
+      "authorName": "luca95yeah",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/d6223fa536f649249f2a3b1ae4458ffa",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 51962,
+      "targetPropKeys": [
+        "venetian-arched-canal-bridge"
+      ],
+      "reworkNotes": "Authentic Veneto/Adriatic multi-arch canal bridge; isolate single arch span (<=10k tris) for flank variety."
+    },
+    {
+      "key": "sf-multi-story-arch-bridge",
+      "uid": "42befed15e8343488b3f3f127a6c9a5d",
+      "title": "Medieval Multi-Story Arch Bridge",
+      "author": "Sereib",
+      "authorName": "Sereib",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/42befed15e8343488b3f3f127a6c9a5d",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 346984,
+      "targetPropKeys": [
+        "venetian-arched-canal-bridge"
+      ],
+      "reworkNotes": "Enclosed Bridge-of-Sighs style upper arch gallery donor connecting North palazzi (decimate <=10k)."
+    },
+    {
+      "key": "sf-silver-venetian-gondola",
+      "uid": "8d4e1d56ec4d4b8f952194cf81c88bd1",
+      "title": "Silver Venetian Gondola",
+      "author": "RR322RR",
+      "authorName": "RR322RR",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/8d4e1d56ec4d4b8f952194cf81c88bd1",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 48048,
+      "targetPropKeys": [
+        "venetian-gondola"
+      ],
+      "reworkNotes": "Real RealityScan photogrammetry silhouette of authentic Venetian gondola; decimate <=6.5k tris and re-texture hull to black Wood066 lacquer + crimson velvet + steel ferro."
+    },
+    {
+      "key": "sf-winged-lion-statue",
+      "uid": "c1021705b8994e92b7543cd12d5a8c9b",
+      "title": "Winged Lion statue",
+      "author": "jordanfletcher",
+      "authorName": "jordanfletcher",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/c1021705b8994e92b7543cd12d5a8c9b",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 80486,
+      "targetPropKeys": [
+        "winged-lion-column-statue"
+      ],
+      "reworkNotes": "Sculpted PBR Winged Lion of Saint Mark; decimate <=9.5k tris, mount on carved Istrian stone plinth."
+    },
+    {
+      "key": "sf-mas-balustrade",
+      "uid": "661ccf999c4a48a18418518ad5e71e30",
+      "title": "MAS Balustrade 1-10 scale",
+      "author": "3dprintnortheast",
+      "authorName": "3dprintnortheast",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/661ccf999c4a48a18418518ad5e71e30",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 39398,
+      "targetPropKeys": [
+        "venetian-balcony-balustrade"
+      ],
+      "reworkNotes": "Carved classical stone balustrade section; decimate <=4.2k tris and texture with pale Istrian Marble012."
+    },
+    {
+      "key": "sf-venice-bridge-of-sighs-relief",
+      "uid": "a9cc00fa94414a4aa26b4b049dfc3b0b",
+      "title": "Drunkenness of Noah (Bridge of Sighs - Venice)",
+      "author": "Jeremy.Christopher",
+      "authorName": "jeremy@avrod.org",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/a9cc00fa94414a4aa26b4b049dfc3b0b",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 216348,
+      "targetPropKeys": [
+        "doges-palace-relief-column"
+      ],
+      "reworkNotes": "Genuine photogrammetry of Venetian Renaissance stone relief at Bridge of Sighs; bake & decimate <=8.5k tris."
+    },
+    {
+      "key": "sf-diamond-house-door",
+      "uid": "c423a98e228c43f2b5d77f6c035f2555",
+      "title": "Door of The Diamond House Scan 4k : Photoscan",
+      "author": "NGCND",
+      "authorName": "FAC SIMILE",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/c423a98e228c43f2b5d77f6c035f2555",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 1604987,
+      "targetPropKeys": [
+        "carved-palazzo-archway-door"
+      ],
+      "reworkNotes": "4K heritage photogrammetry carved Renaissance stone doorway; retopo/bake <=7.5k tris."
+    },
+    {
+      "key": "sf-venetian-mask-colored",
+      "uid": "1baaaeffa7a74e6ca153bf8c82590fc2",
+      "title": "Venetian Mask 2 - colored",
+      "author": "TetraVision",
+      "authorName": "TetraVision",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/1baaaeffa7a74e6ca153bf8c82590fc2",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 182592,
+      "targetPropKeys": [
+        "venetian-carnival-mask-display"
+      ],
+      "reworkNotes": "Optical 3D scan of colored Venetian carnival mask; decimate <=2.4k tris for workshop window accent."
+    },
+    {
+      "key": "sf-venetian-sidesword",
+      "uid": "ea8c6ee739914d7ba46f022c66c69685",
+      "title": "Venetian Infantry Sidesword",
+      "author": "leeeck",
+      "authorName": "leeeck",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/ea8c6ee739914d7ba46f022c66c69685",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 100888,
+      "targetPropKeys": [
+        "venetian-sidesword-trophy"
+      ],
+      "reworkNotes": "Renaissance Venetian infantry sidesword; decimate <=2.8k tris."
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "key": "ph-tex-clay-roof-tiles",
+      "id": "clay_roof_tiles",
+      "title": "Clay Roof Tiles",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/clay_roof_tiles",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Primary aged Mediterranean terracotta barrel roof tiles (coppi)"
+    },
+    {
+      "key": "ph-tex-clay-roof-tiles-02",
+      "id": "clay_roof_tiles_02",
+      "title": "Clay Roof Tiles 02",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Secondary warm ochre-orange terracotta roof tiles breaking façade repetition"
+    },
+    {
+      "key": "ph-tex-clay-roof-tiles-03",
+      "id": "clay_roof_tiles_03",
+      "title": "Clay Roof Tiles 03",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/clay_roof_tiles_03",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Weathered sun-faded roof tile variant for older alley houses"
+    },
+    {
+      "key": "ph-tex-red-plaster-weathered",
+      "id": "red_plaster_weathered",
+      "title": "Red Plaster Weathered",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/red_plaster_weathered",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Iconic faded Venetian rose-terracotta palazzo lime stucco"
+    },
+    {
+      "key": "ph-tex-yellow-plaster",
+      "id": "yellow_plaster",
+      "title": "Yellow Plaster",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/yellow_plaster",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Warm Venetian ochre-gold palazzo stucco facades"
+    },
+    {
+      "key": "ph-tex-yellow-plaster-02",
+      "id": "yellow_plaster_02",
+      "title": "Yellow Plaster 02",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/yellow_plaster_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Weathered cream-ochre secondary plaster variation"
+    },
+    {
+      "key": "ph-tex-red-brick-plaster-patch",
+      "id": "red_brick_plaster_patch_02",
+      "title": "Red Brick Plaster Patch 02",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/red_brick_plaster_patch_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Crumbling Venetian lime plaster revealing damp aged red clay brickwork beneath"
+    },
+    {
+      "key": "ph-tex-plaster-stone-wall-01",
+      "id": "plaster_stone_wall_01",
+      "title": "Plaster Stone Wall 01",
+      "author": "Charlotte Baglioni",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/plaster_stone_wall_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Plastered stone lower Venetian foundation masonry"
+    },
+    {
+      "key": "ph-tex-checkered-pavement",
+      "id": "checkered_pavement_tiles",
+      "title": "Checkered Pavement Tiles",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/checkered_pavement_tiles",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Checkered white Istrian & dark Verona marble campo courtyard floor (visible on venice.png)"
+    },
+    {
+      "key": "ph-tex-marble-mosaic-tiles",
+      "id": "marble_mosaic_tiles",
+      "title": "Marble Mosaic Tiles",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/marble_mosaic_tiles",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Decorative Venetian piazza marble paving trim"
+    },
+    {
+      "key": "ph-tex-marble-tiles",
+      "id": "marble_tiles",
+      "title": "Marble Tiles",
+      "author": "Charlotte Baglioni",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/marble_tiles",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Dressed Istrian limestone fondamenta embankment flagstones"
+    },
+    {
+      "key": "ph-tex-terracotta-floor-tiles",
+      "id": "terracotta_floor_tiles",
+      "title": "Terracotta Floor Tiles",
+      "author": "Dimitrios Savva",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/terracotta_floor_tiles",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Sun-baked clay tiles & aged terracotta planter texture"
+    },
+    {
+      "key": "ph-tex-rough-linen",
+      "id": "rough_linen",
+      "title": "Rough Linen",
+      "author": "colormass, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rough_linen",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Matte ivory linen sheets hanging on Venetian alley clotheslines"
+    },
+    {
+      "key": "ph-tex-velour-velvet",
+      "id": "velour_velvet",
+      "title": "Velour Velvet",
+      "author": "colormass, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/velour_velvet",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Deep crimson gondola seating cushions"
+    },
+    {
+      "key": "acg-tex-roofingtiles014b",
+      "id": "RoofingTiles014B",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=RoofingTiles014B",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Dirty mossy aged terracotta clay roof tiles for damp north-facing eaves"
+    },
+    {
+      "key": "acg-tex-pavingstones130",
+      "id": "PavingStones130",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=PavingStones130",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Hexagonal Venetian stone paving (matching SE gray hexagonal zone on venice.png)"
+    },
+    {
+      "key": "acg-tex-bricks094",
+      "id": "Bricks094",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bricks094",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Dirty medieval-renaissance red-brown brickwork for chimney shafts & bridges"
+    },
+    {
+      "key": "acg-tex-planks039",
+      "id": "Planks039",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Planks039",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Wet tarred canal landing stage planks"
+    },
+    {
+      "key": "acg-tex-metal029",
+      "id": "Metal029",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Metal029",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Painted matte-black wrought iron for Venetian canal lamps and gates"
+    },
+    {
+      "key": "acg-tex-plaster004",
+      "id": "Plaster004",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Plaster004",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Fine matte white Venetian lime stucco base"
+    },
+    {
+      "key": "acg-tex-rope001",
+      "id": "Rope001",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rope001",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Damp hemp canal mooring lines & alley clotheslines"
+    },
+    {
+      "key": "acg-tex-wicker008a",
+      "id": "Wicker008A",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Wicker008A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Woven willow wine-flask & market baskets"
+    },
+    {
+      "key": "acg-tex-leaking013a",
+      "id": "Leaking013A",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Leaking013A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "DBuffer vertical rainwater & lagoon damp streaks on stucco facades"
+    },
+    {
+      "key": "acg-tex-leaking012a",
+      "id": "Leaking012A",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Leaking012A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "DBuffer wet waterline seepage along Istrian fondamenta embankments"
+    }
+  ],
+  "blenderProceduralAssets": [
+    {
+      "key": "proc-fondamenta-quay",
+      "propKey": "fondamenta-quay-wall-south",
+      "reason": "Parametric Istrian-stone Venetian canal embankment & steps capped <=22 UU along South near-band.",
+      "pbrMaterials": [
+        "Tiles143",
+        "Marble012",
+        "Moss002",
+        "Leaking013A",
+        "Metal008"
+      ]
+    },
+    {
+      "key": "proc-venetian-chimney",
+      "propKey": "venetian-cone-chimney",
+      "reason": "Iconic flared inverted-cone camini veneziani chimneys visible across every roof on venice.png.",
+      "pbrMaterials": [
+        "clay_roof_tiles",
+        "red_plaster_weathered",
+        "Bricks094",
+        "Leaking013A"
+      ]
+    },
+    {
+      "key": "proc-pali-mooring-posts",
+      "propKey": "pali-da-casada-mooring-posts",
+      "reason": "Clustered timber canal mooring poles with spiral Venetian paint bands and waterline algae.",
+      "pbrMaterials": [
+        "Planks023A",
+        "Bark012",
+        "Moss002",
+        "Rope001"
+      ]
+    },
+    {
+      "key": "proc-coppi-roof",
+      "propKey": "terracotta-coppi-roof-block",
+      "reason": "Modular sloped Mediterranean barrel-tile roofs crowning Innerscene/Poly Haven palazzo facades.",
+      "pbrMaterials": [
+        "clay_roof_tiles",
+        "clay_roof_tiles_02",
+        "clay_roof_tiles_03",
+        "RoofingTiles014B",
+        "Metal008"
+      ]
+    },
+    {
+      "key": "proc-campo-paving",
+      "propKey": "campo-checkered-plaza-apron",
+      "reason": "Checkered Istrian/Verona marble courtyard slabs framing canal bridges and squares.",
+      "pbrMaterials": [
+        "checkered_pavement_tiles",
+        "marble_mosaic_tiles",
+        "PavingStones138",
+        "PavingStones130"
+      ]
+    },
+    {
+      "key": "proc-alley-clothesline",
+      "propKey": "alley-clothesline-drapes",
+      "reason": "Catenary alley clotheslines with vertex-animated hanging linen sheets matching SW venice.png.",
+      "pbrMaterials": [
+        "rough_linen",
+        "Fabric061",
+        "Rope001",
+        "Metal009"
+      ]
+    },
+    {
+      "key": "proc-altana-terrace",
+      "propKey": "rooftop-altana-terrace",
+      "reason": "Timber slatted Venetian rooftop altana deck perched over sloped terracotta tiles.",
+      "pbrMaterials": [
+        "Planks023A",
+        "Wood051",
+        "Bricks094"
+      ]
+    },
+    {
+      "key": "proc-waterline-decal",
+      "propKey": "canal-waterline-moss-decal",
+      "reason": "DBuffer green lagoon algae waterline, salt crust and wet stone sheen decals.",
+      "pbrMaterials": [
+        "Moss002",
+        "Leaking013A",
+        "Leaking012A",
+        "water_ripple"
+      ]
+    }
+  ],
+  "customTripoShortlist": [],
+  "propAcquisitionMap": {
+    "venetian-palazzo-facade": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "is-classic-brick-facade",
+        "is-row-of-three-townhouses",
+        "ph-modular-urban-apartments-facade"
+      ],
+      "materialIds": [
+        "red_plaster_weathered",
+        "yellow_plaster",
+        "clay_roof_tiles",
+        "red_brick_plaster_patch_02",
+        "Marble012"
+      ]
+    },
+    "venetian-arched-canal-bridge": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-bridge-venetian",
+        "sf-trepponti-comacchio",
+        "sf-multi-story-arch-bridge"
+      ],
+      "materialIds": [
+        "red_brick_plaster_patch_02",
+        "plaster_stone_wall_01",
+        "Marble012",
+        "Moss002"
+      ]
+    },
+    "venetian-gondola": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-silver-venetian-gondola",
+        "ph-ship-pinnace"
+      ],
+      "materialIds": [
+        "Wood066",
+        "Planks023A",
+        "Metal012",
+        "velour_velvet"
+      ]
+    },
+    "venetian-street-lantern": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-street-lamp-01",
+        "ph-lantern-chandelier-01"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal029",
+        "Metal048A",
+        "Marble012"
+      ]
+    },
+    "venetian-wall-bracket-lamp": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-street-lamp-02",
+        "fab-wall-lantern"
+      ],
+      "materialIds": [
+        "Metal029",
+        "Metal009",
+        "Metal008"
+      ]
+    },
+    "fondamenta-quay-wall-south": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-fondamenta-quay",
+        "ph-tex-marble-tiles"
+      ],
+      "materialIds": [
+        "Tiles143",
+        "Marble012",
+        "Moss002",
+        "Leaking013A",
+        "Metal008"
+      ]
+    },
+    "venetian-cone-chimney": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-venetian-chimney",
+        "ph-tex-clay-roof-tiles"
+      ],
+      "materialIds": [
+        "clay_roof_tiles",
+        "red_plaster_weathered",
+        "Bricks094",
+        "Leaking013A"
+      ]
+    },
+    "pali-da-casada-mooring-posts": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-pali-mooring-posts",
+        "reuse-ph-modular-wooden-pier"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Bark012",
+        "Moss002",
+        "Rope001"
+      ]
+    },
+    "winged-lion-column-statue": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-winged-lion-statue"
+      ],
+      "materialIds": [
+        "Marble012",
+        "Metal008",
+        "Moss002"
+      ]
+    },
+    "venetian-balcony-balustrade": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-mas-balustrade"
+      ],
+      "materialIds": [
+        "Marble012",
+        "plaster_stone_wall_01",
+        "Moss002"
+      ]
+    },
+    "terracotta-coppi-roof-block": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-coppi-roof",
+        "ph-tex-clay-roof-tiles",
+        "ph-modular-metal-gutter"
+      ],
+      "materialIds": [
+        "clay_roof_tiles",
+        "clay_roof_tiles_02",
+        "clay_roof_tiles_03",
+        "RoofingTiles014B",
+        "Metal008"
+      ]
+    },
+    "campo-checkered-plaza-apron": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-campo-paving",
+        "ph-tex-checkered-pavement"
+      ],
+      "materialIds": [
+        "checkered_pavement_tiles",
+        "marble_mosaic_tiles",
+        "PavingStones138",
+        "PavingStones130"
+      ]
+    },
+    "alley-clothesline-drapes": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-alley-clothesline",
+        "ph-tex-rough-linen"
+      ],
+      "materialIds": [
+        "rough_linen",
+        "Fabric061",
+        "Rope001",
+        "Metal009"
+      ]
+    },
+    "canal-timber-landing-dock": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse-ph-modular-wooden-pier"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Planks039",
+        "Moss002",
+        "Metal009"
+      ]
+    },
+    "venetian-stone-wellhead": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse-mint-stone-fountain",
+        "fab-hebe-fountain"
+      ],
+      "materialIds": [
+        "Marble012",
+        "Rock058",
+        "Moss002",
+        "water_ripple"
+      ]
+    },
+    "carved-palazzo-archway-door": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-diamond-house-door",
+        "reuse-is-arched-entry-door",
+        "ph-large-castle-door"
+      ],
+      "materialIds": [
+        "Marble012",
+        "Wood051",
+        "Metal008"
+      ]
+    },
+    "doges-palace-relief-column": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-venice-bridge-of-sighs-relief"
+      ],
+      "materialIds": [
+        "Marble012",
+        "plaster_stone_wall_01"
+      ]
+    },
+    "rooftop-altana-terrace": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-altana-terrace"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Bricks094"
+      ]
+    },
+    "wrought-iron-courtyard-gate": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse-ph-large-iron-gate"
+      ],
+      "materialIds": [
+        "Metal029",
+        "Metal038",
+        "Metal009"
+      ]
+    },
+    "canal-cafe-table-set": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-outdoor-table-chair-set-01",
+        "ph-gallinera-table",
+        "ph-gallinera-chair"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal029",
+        "Fabric061"
+      ]
+    },
+    "terracotta-olive-planter": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-planter-pot-clay",
+        "ph-potted-plant-01",
+        "fab-marble-vase-001",
+        "reuse-fab-flowers-pots"
+      ],
+      "materialIds": [
+        "terracotta_floor_tiles",
+        "Marble012",
+        "LeafSet024",
+        "Ground076"
+      ]
+    },
+    "window-flower-planter-box": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-planter-box-01",
+        "ph-planter-box-02",
+        "reuse-fab-vine-plants"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "LeafSet024"
+      ]
+    },
+    "palazzo-climbing-ivy": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse-fab-vine-plants"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Bark012",
+        "Moss002"
+      ]
+    },
+    "venetian-cargo-barrels": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wine-barrel-01",
+        "ph-wooden-barrels-01"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal009"
+      ]
+    },
+    "merchant-cargo-crates": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse-ph-wooden-crate-02",
+        "ph-wooden-crate-01"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Rope001"
+      ]
+    },
+    "leaning-canal-ladder": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wooden-ladder"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Planks023A"
+      ]
+    },
+    "marble-campo-bench": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-painted-wooden-bench"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Marble012",
+        "Metal029"
+      ]
+    },
+    "copper-palazzo-gutter": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-modular-metal-gutter"
+      ],
+      "materialIds": [
+        "Metal008",
+        "Metal029"
+      ]
+    },
+    "classical-palazzo-statue": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-gothic-statue",
+        "ph-marble-bust-01"
+      ],
+      "materialIds": [
+        "Marble012",
+        "Moss002"
+      ]
+    },
+    "venetian-carnival-mask-display": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-venetian-mask-colored"
+      ],
+      "materialIds": [
+        "Metal042A",
+        "Plaster004"
+      ]
+    },
+    "venetian-wine-bottles-crate": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wine-bottles-01",
+        "ph-wicker-basket-01"
+      ],
+      "materialIds": [
+        "Wicker008A",
+        "Wood051"
+      ]
+    },
+    "ceramic-amphora-urn": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-ceramic-vase-01",
+        "ph-ceramic-vase-02"
+      ],
+      "materialIds": [
+        "terracotta_floor_tiles",
+        "Plaster004"
+      ]
+    },
+    "venetian-sidesword-trophy": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-venetian-sidesword"
+      ],
+      "materialIds": [
+        "Metal012",
+        "Metal038",
+        "Leather030"
+      ]
+    },
+    "canal-mooring-ring-lifebuoy": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-lifebuoy"
+      ],
+      "materialIds": [
+        "Fabric061",
+        "Rope001",
+        "Metal009"
+      ]
+    },
+    "gilded-artisan-wall-mirror": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-ornate-mirror-01",
+        "reuse-ph-fancy-picture-frame-02"
+      ],
+      "materialIds": [
+        "Metal042A",
+        "Wood066"
+      ]
+    },
+    "coastal-limestone-canal-footing": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "fab-realistic-limestone-rocks",
+        "ph-stone-01"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Moss002",
+        "Leaking013A"
+      ]
+    },
+    "lagoon-cypress-accent": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-island-tree-02",
+        "ph-shrub-03"
+      ],
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ]
+    },
+    "canal-waterline-moss-decal": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-waterline-decal"
+      ],
+      "materialIds": [
+        "Moss002",
+        "Leaking013A",
+        "Leaking012A",
+        "water_ripple"
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "hanging-gardens",
+  "boardName": "Hanging Gardens",
+  "boardNameRu": "Висячие сады",
+  "set": "Battle of Legends, Volume Two",
+  "deTopology": {
+    "field": "HangingGardens",
+    "cells": 33,
+    "zones": 8,
+    "starts": 4,
+    "highGroundArrows": 19
+  },
+  "heroes": [
+    "Achilles",
+    "Bloody Mary",
+    "Sun Wukong",
+    "Yennenga"
+  ],
+  "whyChosenRu": "Культовая доска набора Battle of Legends, Volume Two — легендарные террасные Висячие сады Вавилона с уникальной механикой возвышенности (стрелки +1 к атаке по смежному защитнику). Яркий архитектурно-ботанический антипод ночных европейских досок: ступенчатый песчаник, лазуритовые фризы ворот Иштар, каскады бирюзовых акведуков, финиковые пальмы и бугенвиллея.",
+  "moodRu": "Вавилонский террасный дворцовый оазис в глубоких золотых сумерках над долиной Евфрата: ярусные стены и лестницы из тёплого резного песчаника и травертина, кобальтово-золотые глазурованные фризы со шагающими львами ворот Иштар, падающие бирюзовые водопады из бронзовых львиных горгулий, стройные кипарисы и раскидистые финиковые пальмы, густые каскады пурпурно-малиновой бугенвиллеи, терракотовые амфоры и тёплые бронзовые жаровни на колоннаде.",
+  "paletteHex": [
+    "#23311D",
+    "#4C7039",
+    "#90AD6D",
+    "#76B0E3",
+    "#DBBF51",
+    "#FFF4AD",
+    "#BB938D",
+    "#B5B296"
+  ],
+  "lightingRu": "Сбалансированные вавилонские сумерки (Golden-Blue Hour Oasis, EV100 = 2.05, min=max=4.14106): 1 направленный сумеречный ключ [-55,30,0] 3.8 lux прохладно-золотой лазури [0.78,0.82,0.96] + SkyLight 2.8 [0.64,0.74,0.98] + строго 6 точечных источников без теней (1 общий нейтрально-прохладный купол oasis-twilight-fill 215 cd r=1250 UU + 4 тёплые бронзовые жаровни #FF9E44–#FFB35C 52–68 cd по четырём флангам колоннад + 1 прохладный бирюзовый отсвет водопада aqueduct-cascade-glow #64C6EB 38 cd на южном каскаде). Свет миниатюр heroLight Channel 1 (key 6.5 lux #FFF0E0, rim 3.25 lux #B4D4FF, litPedestal: false). Сумеречный грейд защищает светлый травертин yellow-light (L*=95.6) от клиппинга D3 > 0.5% и разводит критические пары roze↔gray и gray↔green-light выше ΔE76 ≥ 23.2.",
+  "backdropRu": "Рекомендуемый режим — paste (T_HangingGardens_ConceptPlateB 8064×4536 + AnimMask RGBA + шейдер потоков акведуков) с 40 внешними 3D PBR-пропсами по периметру (запасной вариант — lit3d, если ярусная аркада севера потребует усиленного параллакса на K2×1.6). Вся 4K-плита хранит 33 круга, 19 стрелок возвышенности (+1) и ступени строго внутри GameMask_4K. Южная ближняя полоса (Y > 312.67, |X| < 469.67) строго ≤ 25 UU (сливной парапет ≤ 22 UU и каскад водопада, падающий вниз до Z = -260 UU).",
+  "scopeNoteRu": "Полный визуальный аудит эскиза Battle of Legends Vol. 2, официальный разбор механики High Ground (+1), 40-пропсовый фотореалистичный вавилонский PBR-комплект и 100% проверенный каталог бесплатных CC0/CC-BY/AI-allowed ассетов (включая музейные сканы львов ворот Иштар, ламассу Персеполя, амфору CC0 и HD-пальмы; 0 кредитов Tripo, 0 NoAI-паков).",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/jQMcOtSeK_Wg0BCUy1vDe.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "blueprint": {
+    "updatedAt": "2026-12-04",
+    "role": "full_visual_audit",
+    "benchmark": "Marmoreal (ENV-U16 / GD-058)",
+    "recommendedBackdropMode": "paste",
+    "fallbackBackdropMode": "lit3d",
+    "pointLightBudget": 6,
+    "audioTonic": "A (A Phrygian Dominant / Mesopotamian oud, harp & water pulse, 82-90 BPM)",
+    "ambientPointSfxMax": 3,
+    "propCounts": {
+      "total": 40,
+      "reuse_existing": 0,
+      "free_direct": 22,
+      "free_kitbash": 8,
+      "blender_procedural": 10,
+      "custom_tripo": 0
+    }
+  }
+}

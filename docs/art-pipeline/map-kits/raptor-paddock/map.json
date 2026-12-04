@@ -1,0 +1,83 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "raptor-paddock",
+  "boardName": "Raptor Paddock",
+  "boardNameRu": "Загон велоцирапторов",
+  "set": "Jurassic Park - Ingen vs. Raptors",
+  "deTopology": {
+    "field": "RaptorPaddock",
+    "cells": 28,
+    "zones": 6,
+    "oneWayPaths": 6
+  },
+  "heroes": [
+    "Raptors",
+    "Robert Muldoon"
+  ],
+  "whyChosenRu": "Официальная компактная 2-игровая карта набора Jurassic Park: InGen vs. Raptors (1337×742 px, 28 клеток, 6 зон, уникальная механика 6 односторонних оранжевых стрелок прыжка/спуска внутрь заглублённого загона). Даёт переиспользуемый CC0-фонд бруталистского бетона, высоковольтных ограждений, промышленного света и тропической флоры Исла-Нублар для T. Rex Paddock.",
+  "moodRu": "Фотореалистичная потёртая PBR-диорама бетонного кормового загона велоцирапторов на острове Исла-Нублар в душный тропический день под рассеянным солнцем: заглублённый восьмиугольный бетонный бункер с наклонным электрифицированным забором 10 000 В, СЗ-смотровая башня с пирамидальной крышей и внешней бетонной лестницей, стальная кран-лебёдка для спуска корма, жёлтые бочки ГСМ на границе джунглей, дизель-генератор, стальной контейнер InGen и плотная стена влажных тропических пальм, монстер, бананов и папоротников.",
+  "paletteHex": [
+    "#efcaac",
+    "#a78e7c",
+    "#8f481f",
+    "#89ab9a",
+    "#4c942c",
+    "#c8a220",
+    "#384539",
+    "#d4a226"
+  ],
+  "lightingRu": "Душный тропический полдень с облачной дымкой (EV100=2.05, ключ [-55,30,0], 5.10 lux тёпло-нейтральное тропическое солнце [1.0, 0.93, 0.78] + SkyLight 2.75 [0.62, 0.78, 0.96]) и ровно 6 точечных источников без теней: широкий верхний nublar-canopy-pool + 5 практических вне рамки (галогеновый прожектор СЗ-башни, лампа кормовой кран-балки на Севере, оранжевый аварийный маячок 10 000 В у СВ-ворот, фонарь дизель-генератора на Востоке и прохладный рефлекс влажных джунглей на ЮВ). HeroLight (Ch1, litPedestal=false): ключ 8.0 lux #FFF3E4 + прохладный контровик 4.0 lux #B2D4FF.",
+  "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18, как Marmoreal ENV-U16 и Soho Review-28: 4K плита 891.333×494.667 UU + 20% outpaint + AnimMask RGBA + ~38 внешних 3D-пропсов; откат lit3d при T5 > 6 px). Компактный формат 2p (1337×742 px) даёт расширенные фартуки на подносе T2: Север 243.67 UU (смотровая башня, кран-балка, стальной трап), Восток/Запад 310.33 UU (стена пальм/монстер, дизель-генератор, бетонные ступени и ящик Малдуна), Юг 153.67 UU (вулканический дренажный откос строго ≤ 22 UU).",
+  "scopeNoteRu": "Полный аудит локации, освещения, VFX/SFX, 38-пропсовый набор и каталог бесплатных реалистичных 3D-ассетов (0 кредитов Tripo). В UE5 и S08ArtBoardProfiles.json изменения пока не вносятся — черновик профиля в audit.md §8.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/UwnVaagt0fbTu0cm-PZ9A.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "realismBar": "photorealistic-pbr-jurassic-industrial-jungle-diorama",
+  "backdropModeDefault": "paste",
+  "lightingSummary": {
+    "timeOfDay": "humid tropical overcast-sunlit late morning on Isla Nublar",
+    "exposureEv100": 2.05,
+    "directionalKeyRot": [
+      -55,
+      30,
+      0
+    ],
+    "directionalKeyLux": 5.1,
+    "pointLightBudgetUsed": 6,
+    "pointLightBudgetMax": 6,
+    "heroLightKeySrgb": "#FFF3E4",
+    "heroLightRimSrgb": "#B2D4FF",
+    "minZonePairRisk": {
+      "pair": [
+        "gray",
+        "blue"
+      ],
+      "rawDe76": 23.99,
+      "gateMinDe76": 23.2
+    }
+  },
+  "vfxSummary": {
+    "niagaraEmitters": [
+      "electric-fence-sparks-ne",
+      "electric-fence-sparks-n",
+      "tropical-pollen-insects",
+      "jungle-falling-frond-bits",
+      "south-drainage-humidity-mist"
+    ],
+    "mpcWind": "MPC_EnvScene",
+    "reducedMotionCompliant": true
+  },
+  "sfxSummary": {
+    "bus": "Ambience",
+    "bedId": "AMB-RAP-BED",
+    "pointIds": [
+      "AMB-RAP-FENCE-HUM",
+      "AMB-RAP-JUNGLE-CALLS",
+      "AMB-RAP-CRANE-CREAK"
+    ],
+    "musicTonic": "A",
+    "musicMode": "A Phrygian / tense jungle percussion & low strings"
+  }
+}

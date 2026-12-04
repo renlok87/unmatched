@@ -1,0 +1,1143 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "sarpedon",
+  "boardName": "Sarpedon",
+  "boardNameRu": "Сарпедон",
+  "set": "Battle of Legends, Volume One",
+  "styleEn": "photorealistic weathered PBR tabletop diorama asset, moonlit nocturnal Aegean mythic island and 17th-century pirate galleon deck, salt-bleached oak timbers, tarred hull planks, forged dark iron cannons, fractured fluted Greek limestone and marble sanctuary ruins, wet coastal cliff basalt, damp beach sand with sea-foam edge, calibrated for fixed EV100 2.05, zero cartoon, stylized, or flat low-poly shading",
+  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 55 UU; South near-band Y > 312.67, |X| < 469.67 capped <= 25 UU)",
+  "props": [
+    {
+      "key": "pirate-galleon-hull",
+      "nameRu": "Корпус и такелаж пиратского галеона",
+      "nameEn": "Weathered wooden pirate galleon hull and mast rigging",
+      "descEn": "photorealistic salt-weathered 17th-century dark oak and crimson-painted wooden galleon broadside hull with open gunports, wooden deadeyes, hemp shrouds, furled linen canvas sail on lower yardarm and iron chainplates",
+      "descRu": "Восточный борт пиратского галеона с орудийными портами, мачтой, свёрнутым парусом и такелажем (апгрейд SM_Env_S_Ship против EN-23 SSIM 0.4446)",
+      "role": "backdrop",
+      "zone": "east ship flank",
+      "sizeM": [
+        3.2,
+        11.0,
+        6.2
+      ],
+      "material": "tarred oak planks, weathered crimson paint, hemp rigging, iron fittings",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 38000,
+      "placement": "perimeter_e",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "Planks039",
+        "weathered_planks",
+        "Metal038",
+        "Rope001",
+        "Fabric061"
+      ],
+      "sourcingKeys": [
+        "envkit-sarp-ship",
+        "ph-dutch-ship-large-01",
+        "ph-dutch-ship-medium"
+      ]
+    },
+    {
+      "key": "broadside-iron-cannon",
+      "nameRu": "Бортовая чугунная пушка",
+      "nameEn": "Broadside dark cast-iron naval cannon on wooden carriage",
+      "descEn": "photorealistic pitted dark cast-iron 17th-century naval broadside cannon barrel mounted on a heavy oak truck carriage with iron bands, breeching tackle rings and subtle salt corrosion",
+      "descRu": "Три чугунные пушки левого борта галеона, нацеленные через реку на берег острова (SM_EnvCP_Cannon / апгрейд Poly Haven cannon_01)",
+      "role": "hero",
+      "zone": "east ship gunports",
+      "sizeM": [
+        0.85,
+        2.2,
+        0.95
+      ],
+      "material": "dark forged cast iron, weathered oak carriage, hemp breeching rope",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 6500,
+      "placement": "perimeter_e",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Wood051",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "envkit-sarp-cannon",
+        "ph-cannon-01"
+      ]
+    },
+    {
+      "key": "crimson-ship-banner",
+      "nameRu": "Алое корабельное знамя",
+      "nameEn": "Tattered crimson-and-gold pirate ship banner",
+      "descEn": "photorealistic heavy damp crimson woollen ship banner hanging from a timber crossbar along the starboard-aft hull with weathered golden geometric emblem, frayed hem and subtle cloth folds for WPO wind sway",
+      "descRu": "Длинное алое полотнище с золотым узором на борту галеона с шейдерной анимацией ветра (закрытие хвоста EN-20 IoU и G7)",
+      "role": "animated",
+      "zone": "east ship aft rail",
+      "sizeM": [
+        0.95,
+        0.15,
+        3.6
+      ],
+      "material": "heavy damp wool cloth, weathered gold embroidery, timber crossbar",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_e",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Fabric030",
+        "Metal042A",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "envkit-sarp-banner",
+        "sf-long-banner"
+      ]
+    },
+    {
+      "key": "island-fort-ruin",
+      "nameRu": "Руина каменного форта",
+      "nameEn": "Weathered stone island fort bastion ruin",
+      "descEn": "photorealistic crumbling coastal ashlar limestone bastion corner with broken crenellations, sea-salt erosion, mossy mortar joints and scorched stone around campfire alcove",
+      "descRu": "Северо-западная каменная руина форта за костром, переведённая с размытой проекции на реальный каменный PBR-рельеф",
+      "role": "backdrop",
+      "zone": "northwest cliff fortress",
+      "sizeM": [
+        4.2,
+        3.4,
+        3.8
+      ],
+      "material": "weathered coastal limestone blocks, mossy mortar, soot-darkened stone",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 18000,
+      "placement": "perimeter_nw",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "seaworn_sandstone_brick",
+        "castle_brick_01",
+        "Moss002",
+        "Rock058"
+      ],
+      "sourcingKeys": [
+        "envkit-sarp-fort",
+        "ph-modular-fort-01"
+      ]
+    },
+    {
+      "key": "doric-temple-ruin-columns",
+      "nameRu": "Руины греческих дорических колонн",
+      "nameEn": "Fractured Greek Doric temple marble columns",
+      "descEn": "photorealistic ancient Aegean fluted Doric limestone and veined marble column drums, half-standing weathered pillars with echinus capitals, cracked stylobate stones and creeping coastal moss",
+      "descRu": "Сломанные античные греческие дорические колонны и обломки портика на западном фланге (возврат греческой мифологической идентичности эскиза, закрытие пробела S4)",
+      "role": "hero",
+      "zone": "west Greek sanctuary ruins",
+      "sizeM": [
+        2.6,
+        1.8,
+        3.4
+      ],
+      "material": "weathered fluted Aegean marble, aged limestone, coastal moss",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_w_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Marble012",
+        "marble_01",
+        "seaworn_sandstone_brick",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf-doric-order-columns",
+        "sf-corinthian-column"
+      ]
+    },
+    {
+      "key": "petrified-medusa-statue",
+      "nameRu": "Окаменевшая античная статуя",
+      "nameEn": "Petrified classical Greek stone statue (Medusa victim)",
+      "descEn": "photorealistic weathered grey-limestone classical Greek draped figure statue cracked by sea wind and salt lichen, evoking Medusa petrified victims on the western sanctuary edge of Sarpedon",
+      "descRu": "Выветренная каменная античная статуя жертвы Медузы среди западных руин (ключевой сюжетный ориентир с оригинального эскиза Сарпедона)",
+      "role": "hero",
+      "zone": "west sanctuary ruin",
+      "sizeM": [
+        0.8,
+        0.8,
+        2.05
+      ],
+      "material": "weathered grey carved limestone, pale salt lichen, fine surface cracks",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 10000,
+      "placement": "perimeter_w",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Marble012",
+        "Rock058",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf-medusa-statue",
+        "sf-caryatid-greece"
+      ]
+    },
+    {
+      "key": "timber-palisade-wall",
+      "nameRu": "Деревянный частокол форта",
+      "nameEn": "Sharpened weathered timber palisade wall",
+      "descEn": "photorealistic uneven row of salt-weathered sharpened oak and pine palisade logs bound with horizontal cross-rails and hemp rope lashings along the cliffside camp edge",
+      "descRu": "Заострённый бревенчатый частокол между фортом и западным лесом (SM_Env_S_Palisade + детализация коры Bark012)",
+      "role": "backdrop",
+      "zone": "northwest and west cliff rim",
+      "sizeM": [
+        4.5,
+        0.5,
+        2.6
+      ],
+      "material": "rough barked oak logs, hemp rope lashing, damp moss base",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 9000,
+      "placement": "perimeter_nw_w",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "Wood051",
+        "Rope001",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "envkit-sarp-palisade",
+        "sf-palisade-logs"
+      ]
+    },
+    {
+      "key": "ship-deck-lantern",
+      "nameRu": "Корабельный и портовый фонарь",
+      "nameEn": "Wrought-iron and brass maritime lantern head",
+      "descEn": "photorealistic weathered dark forged-iron and tarnished brass hexagonal maritime lantern housing with salt-frosted seeded glass panes, iron suspension bail and warm amber internal flame glow",
+      "descRu": "Шесть корабельных и прибрежных фонарей на столбах, борту и ящиках (4 практических пула света #FFA552 + пламя NS_Env_LanternFlame; lantern-rail с покачиванием 4° @ 0.4 Гц)",
+      "role": "animated",
+      "zone": "bay posts and ship deck",
+      "sizeM": [
+        0.45,
+        0.45,
+        0.85
+      ],
+      "material": "forged iron, oxidized brass trim, seeded amber glass",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_n_w_e",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Metal038",
+        "Metal048A",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "envkit-sarp-lantern",
+        "ph-wooden-lantern-01",
+        "ph-lantern-01"
+      ]
+    },
+    {
+      "key": "fort-campfire-pit",
+      "nameRu": "Кострище у руин форта",
+      "nameEn": "Stone-ringed island campfire pit with charred logs",
+      "descEn": "photorealistic circular ring of soot-blackened coastal stones filled with glowing ash bed and crossed charred driftwood logs feeding layered Niagara fire flames and rising embers",
+      "descRu": "Каменное кострище у руин северного форта (источник света fire-fort 30 cd #FF8A3D и 4-слойного VFX огня/дыма/искр)",
+      "role": "animated",
+      "zone": "northwest fort courtyard",
+      "sizeM": [
+        1.3,
+        1.3,
+        0.55
+      ],
+      "material": "soot-blackened basalt stones, charred driftwood, glowing embers",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_nw",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Bark012",
+        "Gravel021"
+      ],
+      "sourcingKeys": [
+        "envkit-sarp-campfire",
+        "ph-stone-fire-pit",
+        "fab-stylish-fire-vfx"
+      ]
+    },
+    {
+      "key": "iron-cliff-brazier",
+      "nameRu": "Железная жаровня на скальном столбе",
+      "nameEn": "Wrought-iron cliffside fire brazier on timber-rock post",
+      "descEn": "photorealistic riveted black wrought-iron fire basket bowl mounted on a rope-bound timber and mossy rock plinth overlooking the southwest cliff (flickering 140 cd @ 1.37 Hz fire-brazier)",
+      "descRu": "Кованая жаровня на юго-западном утёсе (источник fire-brazier 140 cd, r=180 UU, 1.37 Гц по rev 28 для стабильного G7)",
+      "role": "animated",
+      "zone": "southwest cliff overlook",
+      "sizeM": [
+        0.95,
+        0.95,
+        1.65
+      ],
+      "material": "forged rusted iron basket, charred oak coals, weathered timber-stone stand",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 4500,
+      "placement": "perimeter_sw",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Rock058",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "sf-iron-fire-brazier",
+        "ph-stone-fire-pit",
+        "fab-stylish-fire-vfx"
+      ]
+    },
+    {
+      "key": "south-cliff-waterfall-cascade",
+      "nameRu": "Трёхструйный южный водопад",
+      "nameEn": "Three-stream nocturnal cliffside waterfall cascade and foam",
+      "descEn": "photorealistic sculpted three-stream waterfall sheet descending from beneath the southern board river mouth into the dark Aegean sea ring at Z=-300 UU with layered white-foam plunge cushions",
+      "descRu": "Три пенные струи водопада, срывающиеся с южного обрыва острова в ночное море (EN-19 SM_Env_S_Cascade + SM_Env_S_CascadeFoam + NS_Env_FallsSpray)",
+      "role": "animated",
+      "zone": "south cliff drop",
+      "sizeM": [
+        7.8,
+        2.2,
+        4.0
+      ],
+      "material": "translucent animated flowing water shader, sea foam normal maps",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 2200,
+      "placement": "perimeter_s_drop",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "water_ripple",
+        "Gravel021",
+        "Rock020"
+      ],
+      "sourcingKeys": [
+        "envkit-sarp-cascade",
+        "fab-water-materials",
+        "fab-softtofu-vfx"
+      ]
+    },
+    {
+      "key": "timber-wharf-pilings",
+      "nameRu": "Деревянные сваи пристани",
+      "nameEn": "Barnacle-encrusted tarred timber wharf pilings",
+      "descEn": "photorealistic heavy tarred oak mooring pilings wrapped with weathered hemp mooring rope, dark wet algae tide-line and iron cleats descending along the southern cliff edge and bay jetty",
+      "descRu": "Просмолённые сваи причала с канатами и водорослями у бухты и южного обрыва (в ближней южной полосе верхушки строго ≤ 22 UU)",
+      "role": "backdrop",
+      "zone": "north cove and south cliff drop",
+      "sizeM": [
+        0.45,
+        0.45,
+        2.8
+      ],
+      "material": "tarred damp oak logs, braided hemp rope, dark marine algae",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 3000,
+      "placement": "perimeter_n_s_low",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "Planks039",
+        "Rope001",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "envkit-sarp-piles",
+        "ph-modular-wooden-pier"
+      ]
+    },
+    {
+      "key": "coastal-cliff-island-base",
+      "nameRu": "Скальное основание и обрывы острова",
+      "nameEn": "Nocturnal coastal basalt and limestone cliff base",
+      "descEn": "photorealistic craggy dark Aegean volcanic and limestone island cliffs plunging from tray rim Z=-3 UU down to Z=-300 UU night sea with wet tidal ledges, horizontal rock strata and moss pockets",
+      "descRu": "Скальный массив острова Сарпедон с южными обрывами и северной бухтой (SM_Env_S_Island + реальные скальные модули Poly Haven coastal_cliff_01/02/04 для устранения размытия на K2×1.6)",
+      "role": "backdrop",
+      "zone": "outer island cliff skirt",
+      "sizeM": [
+        16.0,
+        10.0,
+        4.5
+      ],
+      "material": "dark wet coastal rock, limestone strata, damp tide-line moss",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 35000,
+      "placement": "perimeter_all_skirt",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Rock030",
+        "Rock020",
+        "cliff_side",
+        "low_tide_rocks",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "envkit-sarp-island",
+        "ph-coastal-cliff-01",
+        "ph-coastal-cliff-02",
+        "ph-coastal-cliff-04"
+      ]
+    },
+    {
+      "key": "dark-coastal-oak-tree",
+      "nameRu": "Прибрежный дуб и средиземноморская сосна",
+      "nameEn": "Dark nocturnal Mediterranean oak and coastal pine tree",
+      "descEn": "photorealistic gnarled dark-barked coastal oak and Aegean maritime pine trees with layered realistic alpha-masked leaf cards catching subtle moonlight and warm lantern rim light",
+      "descRu": "Реалистичные прибрежные дубы и сосны западной дубравы (замена мультяшных пухлых крон StylizedForest/Fantasy_Forest на фотореалистичные CC0 деревья Poly Haven)",
+      "role": "animated",
+      "zone": "west and northwest forest perimeter",
+      "sizeM": [
+        4.2,
+        4.2,
+        6.0
+      ],
+      "material": "furrowed oak and pine bark, dark nocturnal Mediterranean foliage cards",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 65000,
+      "placement": "perimeter_w_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph-island-tree-01",
+        "ph-island-tree-02",
+        "ph-pine-tree-01"
+      ]
+    },
+    {
+      "key": "shipwrecked-rowboat",
+      "nameRu": "Разбитая шлюпка на пляже бухты",
+      "nameEn": "Weathered wrecked wooden ship rowboat half-buried in cove sand",
+      "descEn": "photorealistic splintered clinker-built wooden ship longboat resting canted in damp beach sand with broken strakes, mossy gunwale, barnacle waterline and tangled painter rope",
+      "descRu": "Полузанесённая песком деревянная шлюпка на северном пляже бухты (видна на UE5 K1 — перевод из плоской подложки в полноценный PBR-меш)",
+      "role": "hero",
+      "zone": "north sandy cove beach",
+      "sizeM": [
+        1.45,
+        3.6,
+        0.85
+      ],
+      "material": "salt-bleached splintered oak planks, rusted iron fasteners, wet sand",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 6500,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks039",
+        "Planks023A",
+        "Wood051",
+        "damp_beach_sand"
+      ],
+      "sourcingKeys": [
+        "sf-old-boat",
+        "sf-victorian-row-boat",
+        "sf-stern-ss-rifle"
+      ]
+    },
+    {
+      "key": "wooden-ship-capstan",
+      "nameRu": "Корабельный деревянный шпиль",
+      "nameEn": "Six-spoke wooden ship anchor capstan winch",
+      "descEn": "photorealistic heavy turned oak maritime anchor capstan with iron pawl ring, six removable hardwood capstan bars and coiled anchor hawser around the whelps",
+      "descRu": "Шестиручный корабельный шпиль для подъёма якоря (прямое отражение шпиля с эскиза палубы Сарпедона)",
+      "role": "hero",
+      "zone": "east ship maindeck",
+      "sizeM": [
+        1.8,
+        1.8,
+        1.25
+      ],
+      "material": "weathered oak timber, forged iron pawls, thick hemp hawser",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 5500,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal038",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "sf-ship-capstan"
+      ]
+    },
+    {
+      "key": "captains-chart-table",
+      "nameRu": "Капитанский стол с картой и кладом",
+      "nameEn": "Weathered timber captain deck table with map, compass and coins",
+      "descEn": "photorealistic rugged ship deck plank table strewn with parchment sea chart, brass seadog pocket compass, spilled gold coins and small ironbound strongbox",
+      "descRu": "Деревянный капитанский стол с картой сокровищ, компасом и золотом на восточной палубе (прямая отсылка к столу у старта S32 на эскизе)",
+      "role": "hero",
+      "zone": "east aft deck apron",
+      "sizeM": [
+        1.8,
+        1.1,
+        0.85
+      ],
+      "material": "dark oak planks, aged parchment, antique brass compass, gold coins",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 6000,
+      "placement": "perimeter_e_se",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Metal048A",
+        "Metal042A",
+        "Fabric061"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-table-01",
+        "ph-seadogs-compass",
+        "ph-treasure-chest",
+        "sf-pile-of-coins"
+      ]
+    },
+    {
+      "key": "pirate-treasure-chest",
+      "nameRu": "Сундук с пиратскими сокровищами",
+      "nameEn": "Ironbound oak pirate treasure chest brimming with gold coins",
+      "descEn": "photorealistic banded dark oak sea chest with corroded wrought-iron straps, arched lid propped slightly open revealing heaped gold coins, goblets and pearls catching lantern light",
+      "descRu": "Окованный железом пиратский сундук с россыпью золотых монет у восточного борта и северного склада контрабандистов",
+      "role": "hero",
+      "zone": "east ship deck and north cove",
+      "sizeM": [
+        1.0,
+        0.65,
+        0.68
+      ],
+      "material": "weathered oak, corroded forged iron straps, hammered antique gold",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 5500,
+      "placement": "perimeter_e_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Metal042A",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph-treasure-chest",
+        "sf-spilled-gold-hoard",
+        "sf-pile-of-coins"
+      ]
+    },
+    {
+      "key": "wooden-cargo-barrels",
+      "nameRu": "Дубовые корабельные бочки",
+      "nameEn": "Weathered oak ship cargo and gunpowder barrels",
+      "descEn": "photorealistic banded oak rum and powder casks with darkened damp staves, rusted forged-iron hoops and bung stoppers clustered on the ship deck, cove beach and fort camp",
+      "descRu": "Дубовые корабельные бочки с порохом и ромом на палубе, пляже и у форта (SM_Env_Barrel + Poly Haven wooden_barrels_01 / wine_barrel_01)",
+      "role": "dressing",
+      "zone": "deck, beach and fort camp",
+      "sizeM": [
+        0.72,
+        0.72,
+        0.96
+      ],
+      "material": "damp oak staves, rusted iron hoops",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_n_e_nw",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Wood051",
+        "Planks023A",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "envkit-sarp-barrel",
+        "ph-wooden-barrels-01",
+        "ph-wine-barrel-01"
+      ]
+    },
+    {
+      "key": "slatted-cargo-crates",
+      "nameRu": "Корабельные грузовые ящики",
+      "nameEn": "Weathered slatted timber maritime supply crates",
+      "descEn": "photorealistic nailed pine and oak shipping crates stamped with faded maritime cargo marks, stacked beneath deck lanterns and beside the cove landing",
+      "descRu": "Штабели деревянных грузовых ящиков на палубе галеона (включая опору под lantern-deck-se и lantern-deck-n) и на северной пристани",
+      "role": "dressing",
+      "zone": "ship deck and cove landing",
+      "sizeM": [
+        0.95,
+        0.95,
+        0.85
+      ],
+      "material": "weathered pine planks, oxidized iron nails",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2800,
+      "placement": "perimeter_e_n",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "weathered_planks",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "envkit-sarp-crates",
+        "ph-wooden-crate-01",
+        "ph-wooden-crate-02"
+      ]
+    },
+    {
+      "key": "coiled-mooring-rope",
+      "nameRu": "Бухты корабельного каната",
+      "nameEn": "Heavy coiled hemp ship mooring hawser",
+      "descEn": "photorealistic thick braided manila hemp anchor hawser coiled cleanly on damp deck timber and stone quay corners with frayed whip ends",
+      "descRu": "Толстые бухты пенькового корабельного каната на палубе галеона и у свай причала (улучшение текстуры SM_Env_Rope картой Rope001)",
+      "role": "dressing",
+      "zone": "ship deck and north/south quay",
+      "sizeM": [
+        0.85,
+        0.85,
+        0.35
+      ],
+      "material": "coarse braided damp hemp rope",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2500,
+      "placement": "perimeter_e_n_s",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rope001",
+        "Fabric030"
+      ],
+      "sourcingKeys": [
+        "envkit-sarp-rope"
+      ]
+    },
+    {
+      "key": "coastal-mossy-boulders",
+      "nameRu": "Прибрежные скальные валуны",
+      "nameEn": "Wet coastal mossy boulders and shore rock clusters",
+      "descEn": "photorealistic jagged coastal limestone and dark grey wet basalt boulders encrusted with damp green sea-moss along the north cove, western forest edge and south waterfall flanks",
+      "descRu": "Прибрежные валуны и каменные осыпи (замена части низкодетальных камней на Poly Haven coast_rocks / rock_moss_set с соблюдением запрета EN-24 у самой кромки рамы)",
+      "role": "dressing",
+      "zone": "north beach, west edge and south cliff",
+      "sizeM": [
+        1.8,
+        1.5,
+        1.15
+      ],
+      "material": "wet dark basalt, pitted limestone, coastal moss",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_all_outer",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Rock030",
+        "Rock020",
+        "Moss002",
+        "low_tide_rocks"
+      ],
+      "sourcingKeys": [
+        "envkit-sarp-rock",
+        "ph-coast-rocks-01",
+        "ph-coast-rocks-02",
+        "ph-rock-moss-set-01"
+      ]
+    },
+    {
+      "key": "iron-ship-anchor",
+      "nameRu": "Тяжёлый железный корабельный якорь",
+      "nameEn": "Corroded forged-iron admiralty ship anchor",
+      "descEn": "photorealistic heavy forged-iron maritime anchor with oak wooden stock, iron shackle ring, marine rust patina and entangled seaweed resting on the rocky cove shore",
+      "descRu": "Тяжёлый ржавый адмиралтейский якорь с деревянным штоком на каменистом берегу бухты и у борта галеона",
+      "role": "hero",
+      "zone": "north cove and southeast hull base",
+      "sizeM": [
+        1.2,
+        0.65,
+        1.75
+      ],
+      "material": "corroded forged iron, salt-bleached oak stock, hemp cable",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_n_se",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Wood051",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "sf-anchor-isprogfun",
+        "sf-medieval-anchor"
+      ]
+    },
+    {
+      "key": "coconut-beach-palm",
+      "nameRu": "Прибрежная эгейская пальма",
+      "nameEn": "Curved coastal coconut and Mediterranean palm tree",
+      "descEn": "photorealistic wind-curved coastal palm tree with ringed fibrous trunk and feathered dark-moonlit green fronds leaning over the north-east cove shoreline",
+      "descRu": "Изогнутая прибрежная пальма у северо-восточной бухты (дополняет тёмные дубы и создаёт средиземноморский силуэт бухты)",
+      "role": "animated",
+      "zone": "northeast cove shoreline",
+      "sizeM": [
+        3.2,
+        3.2,
+        5.4
+      ],
+      "material": "ringed palm trunk bark, alpha-masked feathery fronds",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 14000,
+      "placement": "perimeter_ne_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "sf-coconut-palm",
+        "fab-date-palm-barsh"
+      ]
+    },
+    {
+      "key": "wooden-gangplank-bridge",
+      "nameRu": "Дощатые сходни причала",
+      "nameEn": "Weathered timber ship gangplank and jetty walkway",
+      "descEn": "photorealistic rough-hewn tarred oak deck planks nailed over twin stringer beams with rope side-lashing bridging the eastern quay margin beside the pirate hull",
+      "descRu": "Дощатый настил и корабельные сходни вдоль восточной кромки причала (перекликается с двумя переправами через реку на игровой плите)",
+      "role": "backdrop",
+      "zone": "east quay and cove landing",
+      "sizeM": [
+        1.4,
+        3.8,
+        0.35
+      ],
+      "material": "tarred weathered oak planks, iron spikes, hemp lashings",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3200,
+      "placement": "perimeter_e_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks039",
+        "Planks023A",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "ph-modular-wooden-pier"
+      ]
+    },
+    {
+      "key": "ship-helm-wheel",
+      "nameRu": "Штурвал пиратского галеона",
+      "nameEn": "Carved hardwood ship steering helm wheel",
+      "descEn": "photorealistic eight-spoke turned hardwood nautical helm wheel with tarnished brass hub cap and iron rudder drum mounted on the raised east aft quarterdeck",
+      "descRu": "Деревянный штурвал с латунной ступицей на юте пиратского галеона (усиливает читаемость силуэта корабля на восточном фланге)",
+      "role": "hero",
+      "zone": "east ship quarterdeck",
+      "sizeM": [
+        1.1,
+        0.55,
+        1.35
+      ],
+      "material": "oiled dark oak, tarnished brass hub, iron shaft",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 4000,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal048A",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "sf-ship-wheel"
+      ]
+    },
+    {
+      "key": "greek-ruin-architrave-blocks",
+      "nameRu": "Обломки античного антаблемента",
+      "nameEn": "Tumbled Greek temple limestone architrave and frieze blocks",
+      "descEn": "photorealistic mossy fractured classical Greek limestone architrave beams, carved triglyph fragments and scattered temple flagstones framing the west sanctuary perimeter",
+      "descRu": "Поваленные известняковые блоки античного антаблемента и ступени храма вдоль западного и северо-западного периметра",
+      "role": "dressing",
+      "zone": "west sanctuary ruin apron",
+      "sizeM": [
+        2.2,
+        1.2,
+        0.75
+      ],
+      "material": "weathered carved Aegean limestone, veined marble, moss",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_w_nw",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "seaworn_sandstone_brick",
+        "Marble012",
+        "Moss002",
+        "PavingStones138"
+      ],
+      "sourcingKeys": [
+        "sf-ancient-corinth",
+        "sf-doric-order-columns"
+      ]
+    },
+    {
+      "key": "coastal-fern-undergrowth",
+      "nameRu": "Папоротники и кустарник дубравы",
+      "nameEn": "Nocturnal coastal ferns and wild island scrub undergrowth",
+      "descEn": "photorealistic clustered woodland ferns, low coastal maquis shrubs and damp grass tufts filling the shaded transition between western oak trunks and stone ruins",
+      "descRu": "Папоротники и прибрежный подлесок западного леса (Poly Haven CC0 fern_02 + shrub_01..03, заменяющие плоские кусты)",
+      "role": "animated",
+      "zone": "west woodland and cliff ledges",
+      "sizeM": [
+        1.2,
+        1.2,
+        0.75
+      ],
+      "material": "matte dark green botanical foliage cards with subtle wind sway",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_w_nw_s",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002",
+        "Grass005"
+      ],
+      "sourcingKeys": [
+        "ph-fern-02",
+        "ph-shrub-01",
+        "ph-shrub-02"
+      ]
+    },
+    {
+      "key": "ship-cannonball-rack",
+      "nameRu": "Пирамида пушечных ядер в раме",
+      "nameEn": "Wooden garland rack with stacked cast-iron cannonballs",
+      "descEn": "photorealistic bolted oak deck shot-garland frame holding a compact pyramid of pitted dark cast-iron roundshot beside the broadside guns",
+      "descRu": "Деревянная обойма с пирамидой чугунных ядер у бортовых пушек галеона (точное соответствие ящикам с ядрами на эскизе)",
+      "role": "dressing",
+      "zone": "east ship gun deck",
+      "sizeM": [
+        0.7,
+        0.7,
+        0.45
+      ],
+      "material": "weathered oak frame, pitted cast iron",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 1500,
+      "placement": "perimeter_e",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Wood051",
+        "Metal038",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "proc-sarp-cannonball-rack"
+      ]
+    },
+    {
+      "key": "greek-terracotta-amphora",
+      "nameRu": "Античные греческие амфоры",
+      "nameEn": "Weathered ancient Greek terracotta neck amphorae",
+      "descEn": "photorealistic museum-authentic ancient Aegean terracotta neck amphorae with salt crust, chipped twin handles and leaning broken jar shards nestled among the west sanctuary ruins and cove cargo",
+      "descRu": "Античные терракотовые греческие амфоры (целые и разбитые) среди западных руин святилища и в трюмной добыче на берегу",
+      "role": "dressing",
+      "zone": "west Greek ruins and north beach",
+      "sizeM": [
+        0.45,
+        0.45,
+        0.85
+      ],
+      "material": "weathered terracotta clay, sea-salt mineral patina",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2500,
+      "placement": "perimeter_w_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "seaworn_sandstone_brick",
+        "Ground076"
+      ],
+      "sourcingKeys": [
+        "sf-cleveland-neck-amphora",
+        "ph-antique-ceramic-vase-01",
+        "ph-ceramic-vase-03"
+      ]
+    },
+    {
+      "key": "broken-classical-marble-bust",
+      "nameRu": "Поваленный мраморный античный бюст",
+      "nameEn": "Fallen weathered classical marble bust in ruins",
+      "descEn": "photorealistic cracked pale-veined Aegean marble classical bust half-buried in moss and soil beside the broken western Doric columns",
+      "descRu": "Расколотый античный мраморный бюст в траве у западного святилища (поддерживает сюжет окаменения Медузы)",
+      "role": "dressing",
+      "zone": "west sanctuary ruin",
+      "sizeM": [
+        0.45,
+        0.35,
+        0.65
+      ],
+      "material": "weathered veined marble, crevice dirt and moss",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_w",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Marble012",
+        "marble_01",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph-marble-bust-01"
+      ]
+    },
+    {
+      "key": "pirate-cutlass-and-shield",
+      "nameRu": "Абордажная сабля и щит у лагеря",
+      "nameEn": "Weathered pirate cutlass saber and ancient kite shield",
+      "descEn": "photorealistic battered wooden-handled boarding saber leaned against a weathered battle-scarred shield beside the fort campfire and captain crates",
+      "descRu": "Абордажная сабля и побитый щит, прислонённые к бочкам у костра и на палубе галеона (микро-сторителлинг столкновения героев Vol. 1)",
+      "role": "dressing",
+      "zone": "fort camp and ship deck",
+      "sizeM": [
+        0.65,
+        0.25,
+        1.05
+      ],
+      "material": "forged worn steel, leather grip, painted weathered timber",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_nw_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal012",
+        "Metal009",
+        "Wood051",
+        "Leather030"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-handle-saber",
+        "ph-kite-shield"
+      ]
+    },
+    {
+      "key": "wooden-deck-buckets",
+      "nameRu": "Деревянные палубные вёдра",
+      "nameEn": "Iron-banded wooden ship swabbing buckets",
+      "descEn": "photorealistic damp oak-stave ship buckets with rusted iron bands and rope handles placed beside cannon carriages and cove pier posts",
+      "descRu": "Деревянные окованные палубные вёдра рядом с пушками и причалом",
+      "role": "dressing",
+      "zone": "ship gun deck and cove",
+      "sizeM": [
+        0.38,
+        0.38,
+        0.42
+      ],
+      "material": "damp oak staves, rusted iron hoops, hemp handle",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 1800,
+      "placement": "perimeter_e_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-bucket-01",
+        "ph-wooden-bucket-02"
+      ]
+    },
+    {
+      "key": "beach-driftwood-snags",
+      "nameRu": "Прибрежный плавник и коряги",
+      "nameEn": "Salt-bleached beach driftwood trunks and dead branches",
+      "descEn": "photorealistic weathered silver-brown driftwood logs, gnarled roots and storm-tossed dead branches resting along the sandy cove tideline and western forest floor",
+      "descRu": "Выбеленный солью плавник и поваленные стволы на северном песчаном пляже и кромке западного леса (в ближней южной зоне ≤ 18 UU)",
+      "role": "dressing",
+      "zone": "north cove beach and west forest",
+      "sizeM": [
+        2.2,
+        0.75,
+        0.55
+      ],
+      "material": "salt-bleached weathered deadwood, bark scraps",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_n_w_s",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "Wood051",
+        "damp_beach_sand"
+      ],
+      "sourcingKeys": [
+        "ph-dead-tree-trunk",
+        "ph-dead-tree-trunk-02",
+        "ph-bark-debris-01"
+      ]
+    },
+    {
+      "key": "sea-conch-and-pebbles",
+      "nameRu": "Морские раковины и прибрежная галька",
+      "nameEn": "Aegean conch shells and wet beach pebble clusters",
+      "descEn": "photorealistic natural ridged sea conch shells scattered among damp tide-rounded cove pebbles along the beach water margin (ultra-low profile <= 6 UU)",
+      "descRu": "Морские раковины и мокрая прибрежная галька вдоль кромки северного пляжа и южных скальных карманов (высота ≤ 6 UU)",
+      "role": "dressing",
+      "zone": "north sandy beach and wet ledges",
+      "sizeM": [
+        0.65,
+        0.65,
+        0.18
+      ],
+      "material": "calcified matte sea shell, wet smooth shore pebbles",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 1500,
+      "placement": "perimeter_n_s_low",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Gravel021",
+        "Ground055S",
+        "damp_beach_sand"
+      ],
+      "sourcingKeys": [
+        "ph-lambis-shell",
+        "ph-sand-rocks-small-01"
+      ]
+    },
+    {
+      "key": "ruin-climbing-ivy",
+      "nameRu": "Плющ на руинах и частоколе",
+      "nameEn": "Trailing coastal ivy vines over fort ruins and columns",
+      "descEn": "photorealistic dark-green creeping Mediterranean ivy vines clinging to the crumbling limestone fort walls, broken Doric column drums and timber palisade posts",
+      "descRu": "Вьющийся ночной плющ на стенах руины форта, греческих колоннах и столбах частокола (существующие меши Vine_Plants + Modular Vines)",
+      "role": "dressing",
+      "zone": "northwest fort and west ruins",
+      "sizeM": [
+        1.8,
+        0.45,
+        2.2
+      ],
+      "material": "dark matte ivy leaves, woody climbing stems",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_nw_w",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "fab-vine-plants",
+        "sf-modular-vines"
+      ]
+    },
+    {
+      "key": "crimson-awning-drape",
+      "nameRu": "Сложенный алый парус-тент",
+      "nameEn": "Folded crimson-and-gold sailcloth awning on aft rail",
+      "descEn": "photorealistic heavy damp crimson canvas awning folded over the southeast ship gunwale with faded ochre geometric border echoing the original Sarpedon aft deck illustration",
+      "descRu": "Сложенный алый с золотой каймой парус-тент вдоль юго-восточного борта галеона (повторяет красно-золотую драпировку правого нижнего угла эскиза)",
+      "role": "dressing",
+      "zone": "southeast ship gunwale",
+      "sizeM": [
+        1.4,
+        3.2,
+        0.75
+      ],
+      "material": "damp dyed coarse sail canvas, hemp lashings",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2400,
+      "placement": "perimeter_se",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Fabric030",
+        "Fabric061",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "proc-sarp-crimson-awning"
+      ]
+    },
+    {
+      "key": "wet-coastal-algae-decal",
+      "nameRu": "Декали мокрой кромки, пены и мха у рамы",
+      "nameEn": "DBuffer wet tide-line, sea foam and frame-edge moss decal",
+      "descEn": "photorealistic flat DBuffer surface decals blending dark wet sand tidelines, pale sea-foam lace and damp mossy ground shadow directly up to the outer foot of ASSET-MAP-FRAME-002",
+      "descRu": "Плоские DBuffer-декали сырого песка, пены прибоя и мшистого стыка вокруг рамы frame-002 (закрытие 4 тёмных зазорных линий frame-west на K2×1.6 в G2)",
+      "role": "dressing",
+      "zone": "frame perimeter seam and cove shore",
+      "sizeM": [
+        2.5,
+        2.5,
+        0.05
+      ],
+      "material": "DBuffer wet roughness 0.18-0.35, moss & foam alpha masks",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 200,
+      "placement": "perimeter_frame_seam",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Leaking012A",
+        "Moss002",
+        "damp_beach_sand",
+        "Gravel021"
+      ],
+      "sourcingKeys": [
+        "proc-sarp-wet-decal"
+      ]
+    }
+  ]
+}

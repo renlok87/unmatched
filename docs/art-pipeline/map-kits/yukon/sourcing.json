@@ -1,0 +1,2688 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "yukon",
+  "boardName": "Yukon",
+  "boardNameRu": "Юкон",
+  "updatedAt": "2026-12-04",
+  "auditDoc": "docs/art-pipeline/map-kits/yukon/audit.md",
+  "propsFile": "docs/art-pipeline/map-kits/yukon/props.json",
+  "qaPolicy": {
+    "realismBar": "Photorealistic weathered PBR golden-hour autumn frontier Yukon canyon & pioneer wilderness trail diorama matching Marmoreal visual density; strictly reject cartoon/toy/low-poly meshes",
+    "noAiForbidden": true,
+    "aiCompliance": "Every external asset verified aiAllowed=true with zero NoAI flag or description clause. Megaplant_Library, StyleHex_Studio, Quixel Megascans/Megaplants, and Glowbox3D NoAI packs are strictly forbidden.",
+    "sketchfabPreImportGate": "All listed Sketchfab UIDs passed live v3/search tag inspection (zero noai/stylized/cartoon/toy/createdwithai tags, isDownloadable=true, CC-BY-4.0) plus oEmbed HTTP 200 verification on 2026-12-04. Pipeline downloaders MUST re-verify the full tags array & description text before download; CC0 Poly Haven / Innerscene fallbacks are documented for every key slot.",
+    "meshContract": "UM_FBX_v1: pivot at base center (minZ=0), local +X=front, +Y=width, +Z=up, NoCollision, Nanite OFF, DirectX normal (flip G from glTF nor_gl), dry autumn PBR roughness 0.68-0.94 for granite/dust/timber/canvas and 0.42-0.65 for forged iron/brass",
+    "polycountCaps": {
+      "dressing": 4500,
+      "heroProp": 12000,
+      "largeStructure": 18000,
+      "heroTree": 65000,
+      "totalEnvInstanceTrisMax": 450000
+    }
+  },
+  "excludedNoAiPacks": [
+    {
+      "name": "Quixel Megaplants & Megascans (all conifers/cliffs/autumn foliage)",
+      "folderOrSource": "Content/Megaplant_Library (Fab Quixel)",
+      "reason": "NoAI license restriction — forbidden in default layouts and AI-reviewed frames (CREDITS-fab.md)"
+    },
+    {
+      "name": "FREE Stylized Rocks Pack / StyleHex Studio",
+      "folderOrSource": "Content/StyleHex_Studio",
+      "reason": "NoAI + stylized — forbidden"
+    },
+    {
+      "name": "Old West Fort (Mini), Tiny Talisman & Glowbox3D packs",
+      "folderOrSource": "Fab NoAI shortlist",
+      "reason": "NoAI restriction logged in fab-free-assets-shortlist-2026-10-01.json"
+    }
+  ],
+  "reusedProjectAssets": {
+    "materialLibraryCC0": [
+      {
+        "id": "Bark012",
+        "class": "bark_logs",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Bark012",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Weathered conifer deadwood and autumn shrub stems"
+      },
+      {
+        "id": "Grass005",
+        "class": "grass",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Grass005",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Re-tinted golden dry alpine grass tufts along canyon shelves"
+      },
+      {
+        "id": "LeafSet024",
+        "class": "foliage",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=LeafSet024",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Opacity-masked foliage cards tinted golden-amber, russet-orange & boreal pine"
+      },
+      {
+        "id": "Rock058",
+        "class": "reserve",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Rock058",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Fractured gray Yukon granite cliffs, boulders, cairns, and fire ring"
+      },
+      {
+        "id": "Planks023A",
+        "class": "deck_planks",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Planks023A",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Sun-bleached weathered planks for pioneer wagon, crates, log crossing, and trail signs"
+      },
+      {
+        "id": "Wood051",
+        "class": "wood",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Wood051",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Wagon wheel spokes, tool handles, camp ladder, and wooden signpost"
+      },
+      {
+        "id": "Fabric030",
+        "class": "wool_coarse",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Fabric030",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Coarse dusty burlap provision sacks spilled from the pioneer wagon"
+      },
+      {
+        "id": "Fabric061",
+        "class": "linen",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Fabric061",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Sun-faded cream canvas pioneer tent and torn wagon cover"
+      },
+      {
+        "id": "Metal009",
+        "class": "metal_forged",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal009",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Forged iron wagon wheel rims, barrel hoops, axes, hammers, and tools"
+      },
+      {
+        "id": "Metal038",
+        "class": "steel_blued",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal038",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Soot-darkened cast-iron camp barrel stove, enamel pot, and lantern frames"
+      },
+      {
+        "id": "Metal048A",
+        "class": "brass",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal048A",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Tarnished brass hurricane lantern, camp kettle, wash pan, and pocket compass"
+      }
+    ],
+    "polyHavenInstalled": [
+      {
+        "key": "ph_fern_02",
+        "slug": "fern_02",
+        "title": "Fern 02",
+        "author": "Rob Tuytel, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/fern_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "dry-bracken-autumn-ferns"
+        ],
+        "pbrMaterials": [
+          "LeafSet024",
+          "Grass005"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; tint frost-touched russet-copper autumn bracken"
+      },
+      {
+        "key": "ph_shrub_02",
+        "slug": "shrub_02",
+        "title": "Shrub 02",
+        "author": "Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/shrub_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "autumn-scrub-thicket"
+        ],
+        "pbrMaterials": [
+          "LeafSet024",
+          "Bark012"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; shift foliage MI to warm amber/rust autumn scrub"
+      },
+      {
+        "key": "ph_stone_fire_pit",
+        "slug": "stone_fire_pit",
+        "title": "Stone Fire Pit",
+        "author": "Sebastian Platen",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/stone_fire_pit",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "frontier-campfire-ring"
+        ],
+        "pbrMaterials": [
+          "Rock058",
+          "Bark014"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; darken top stone albedo & clamp roughness >= 0.85"
+      },
+      {
+        "key": "ph_wooden_crate_02",
+        "slug": "wooden_crate_02",
+        "title": "Wooden Crate 02",
+        "author": "James Ray Cock, Jurita Burger",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/wooden_crate_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "spilled-pioneer-crates"
+        ],
+        "pbrMaterials": [
+          "Planks023A",
+          "Metal009"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; tilt & cluster beside overturned wagon"
+      },
+      {
+        "key": "ph_pine_roots",
+        "slug": "pine_roots",
+        "title": "Pine Roots",
+        "author": "Rob Tuytel",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/pine_roots",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "exposed-canyon-pine-roots"
+        ],
+        "pbrMaterials": [
+          "Bark014",
+          "Ground078"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; drape over dry NW/SW canyon rim"
+      },
+      {
+        "key": "ph_root_cluster_02",
+        "slug": "root_cluster_02",
+        "title": "Root Cluster 02",
+        "author": "Jenelle van Heerden",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/root_cluster_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "exposed-canyon-pine-roots"
+        ],
+        "pbrMaterials": [
+          "Bark014",
+          "Rock063"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; anchor cliff-edge pines"
+      },
+      {
+        "key": "ph_rock_face_02",
+        "slug": "rock_face_02",
+        "title": "Rock Face 02",
+        "author": "Dario Barresi, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/rock_face_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "south-canyon-scree-skirt"
+        ],
+        "pbrMaterials": [
+          "Rock058",
+          "Rock063",
+          "dry_ground_rocks"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; dry granite skirt <= 22 UU on south edge"
+      },
+      {
+        "key": "ph_dead_tree_trunk_02",
+        "slug": "dead_tree_trunk_02",
+        "title": "Dead Tree Trunk 02",
+        "author": "Jenelle van Heerden, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/dead_tree_trunk_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "fallen-dry-pine-trunk"
+        ],
+        "pbrMaterials": [
+          "Bark014",
+          "Bark015"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; bleach bark toward silver-gray dry mountain deadwood"
+      },
+      {
+        "key": "ph_tree_stump_01",
+        "slug": "tree_stump_01",
+        "title": "Tree Stump 01",
+        "author": "Rob Tuytel",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/tree_stump_01",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "chopping-stump-hatchet"
+        ],
+        "pbrMaterials": [
+          "Bark014",
+          "Wood051"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; dry camp chopping block"
+      },
+      {
+        "key": "ph_grass_medium_02",
+        "slug": "grass_medium_02",
+        "title": "Grass Medium 02",
+        "author": "Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/grass_medium_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "dry-bracken-autumn-ferns"
+        ],
+        "pbrMaterials": [
+          "Grass005",
+          "LeafSet024"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; warm golden-tan dry grass"
+      }
+    ],
+    "fabAiAllowedPacks": [
+      {
+        "key": "fab_stylish_fire_vfx",
+        "title": "Stylish Fire VFX (Free asset)",
+        "author": "VfxSTOCK",
+        "sourceLibrary": "Fab Free (installed in Content/Stylish_Fire_VFX)",
+        "listingUrl": "https://www.fab.com/listings/01e8534c-5877-4ce2-8948-9a696100de11",
+        "license": "Fab Standard (Personal, AI-allowed)",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "frontier-campfire-ring"
+        ],
+        "notes": "Layered amber frontier campfire flame & soft woodsmoke (never crimson)"
+      },
+      {
+        "key": "fab_free_particles_softtofu",
+        "title": "Free Niagara Particles (CC BY 4.0)",
+        "author": "SoftTofuVFX",
+        "sourceLibrary": "Fab Free (installed in Content/FreeParticle_SoftTofu)",
+        "listingUrl": "https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c",
+        "license": "CC-BY-4.0",
+        "attributionRequired": true,
+        "aiAllowed": true,
+        "targetPropKeys": [],
+        "notes": "Source for drifting golden-amber autumn aspen leaves, canyon dust motes, and campfire embers"
+      }
+    ]
+  },
+  "newExternalFreeModels": [
+    {
+      "key": "ph_mountainside",
+      "slug": "mountainside",
+      "title": "Mountainside",
+      "author": "Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/mountainside",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "canyon-granite-ridge"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock063",
+        "cliff_side"
+      ],
+      "reworkNotes": "Large fractured granite mountainside formation for west/NW Yukon canyon wall"
+    },
+    {
+      "key": "ph_namaqualand_cliff_01",
+      "slug": "namaqualand_cliff_01",
+      "title": "Namaqualand Cliff 01",
+      "author": "Jenelle van Heerden, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/namaqualand_cliff_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "canyon-granite-ridge",
+        "south-canyon-scree-skirt"
+      ],
+      "pbrMaterials": [
+        "Rock063",
+        "cliff_side"
+      ],
+      "reworkNotes": "Dry layered canyon cliff module (cap <= 22 UU on south edge)"
+    },
+    {
+      "key": "ph_namaqualand_cliff_02",
+      "slug": "namaqualand_cliff_02",
+      "title": "Namaqualand Cliff 02",
+      "author": "Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/namaqualand_cliff_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "canyon-granite-ridge"
+      ],
+      "pbrMaterials": [
+        "Rock051",
+        "cliff_side"
+      ],
+      "reworkNotes": "Secondary arid rocky ridge silhouette"
+    },
+    {
+      "key": "ph_namaqualand_boulders_01",
+      "slug": "namaqualand_boulders_01",
+      "title": "Namaqualand Boulders 01",
+      "author": "Greg Zaal, Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/namaqualand_boulders_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "dusty-canyon-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock063",
+        "dry_ground_rocks"
+      ],
+      "reworkNotes": "Cluster of sun-baked canyon boulders"
+    },
+    {
+      "key": "ph_namaqualand_boulder_02",
+      "slug": "namaqualand_boulder_02",
+      "title": "Namaqualand Boulder 02",
+      "author": "Greg Zaal, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/namaqualand_boulder_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "dusty-canyon-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock063",
+        "Rock030"
+      ],
+      "reworkNotes": "Angular dry granite trail boulder"
+    },
+    {
+      "key": "ph_namaqualand_boulder_04",
+      "slug": "namaqualand_boulder_04",
+      "title": "Namaqualand Boulder 04",
+      "author": "Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/namaqualand_boulder_04",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "dusty-canyon-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "dry_ground_rocks"
+      ],
+      "reworkNotes": "Flat-topped weathered canyon rock"
+    },
+    {
+      "key": "ph_namaqualand_stones_01",
+      "slug": "namaqualand_stones_01",
+      "title": "Namaqualand Stones 01",
+      "author": "Greg Zaal, Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/namaqualand_stones_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "south-canyon-scree-skirt",
+        "canyon-talus-gravel-pile"
+      ],
+      "pbrMaterials": [
+        "Rock030",
+        "Gravel023"
+      ],
+      "reworkNotes": "Low scree stones for dry south rim & trail edges (<= 12 UU)"
+    },
+    {
+      "key": "ph_rock_face_01",
+      "slug": "rock_face_01",
+      "title": "Rock Face 01",
+      "author": "Dario Barresi",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_face_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "south-canyon-scree-skirt"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock063"
+      ],
+      "reworkNotes": "South near-band canyon drop skirt <= 22 UU"
+    },
+    {
+      "key": "ph_stone_01",
+      "slug": "stone_01",
+      "title": "Stone 01",
+      "author": "Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/stone_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "canyon-stone-cairn"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock030"
+      ],
+      "reworkNotes": "Base stone slabs stacked into trailhead cairn"
+    },
+    {
+      "key": "ph_rock_07",
+      "slug": "rock_07",
+      "title": "Rock 07",
+      "author": "Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_07",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "canyon-stone-cairn"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "dry_ground_rocks"
+      ],
+      "reworkNotes": "Mid-tier cairn stone"
+    },
+    {
+      "key": "ph_rock_09",
+      "slug": "rock_09",
+      "title": "Rock 09",
+      "author": "Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_09",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "canyon-stone-cairn"
+      ],
+      "pbrMaterials": [
+        "Rock030"
+      ],
+      "reworkNotes": "Cairn capstone"
+    },
+    {
+      "key": "ph_sand_rocks_small_01",
+      "slug": "sand_rocks_small_01",
+      "title": "Sand Rocks Small 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/sand_rocks_small_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "canyon-talus-gravel-pile"
+      ],
+      "pbrMaterials": [
+        "Gravel023",
+        "dry_ground_rocks"
+      ],
+      "reworkNotes": "Fine dusty trailhead pebbles"
+    },
+    {
+      "key": "ph_pine_tree_01",
+      "slug": "pine_tree_01",
+      "title": "Pine Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pine_tree_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "yukon-lodgepole-pine"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "knotted_pine_bark",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Authentic boreal pine tree for Yukon skyline (decimate <= 60k)"
+    },
+    {
+      "key": "ph_fir_tree_01",
+      "slug": "fir_tree_01",
+      "title": "Fir Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/fir_tree_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "yukon-lodgepole-pine"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Tall northern spruce/fir conifer adding dark contrast to golden aspens"
+    },
+    {
+      "key": "ph_pine_sapling_medium",
+      "slug": "pine_sapling_medium",
+      "title": "Pine Sapling Medium",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pine_sapling_medium",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "pine-sapling-cluster"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Mid-size rocky-rim lodgepole pine sapling"
+    },
+    {
+      "key": "ph_pine_sapling_small",
+      "slug": "pine_sapling_small",
+      "title": "Pine Sapling Small",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pine_sapling_small",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "pine-sapling-cluster"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Compact young subarctic pine"
+    },
+    {
+      "key": "ph_fir_sapling_medium",
+      "slug": "fir_sapling_medium",
+      "title": "Fir Sapling Medium",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/fir_sapling_medium",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "pine-sapling-cluster"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Young boreal fir along canyon ledges"
+    },
+    {
+      "key": "ph_island_tree_01",
+      "slug": "island_tree_01",
+      "title": "Island Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/island_tree_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "autumn-aspen-birch-gold"
+      ],
+      "pbrMaterials": [
+        "Bark007",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Re-skin bark to pale aspen Bark007 & tint foliage cards burnt-orange/golden-amber for yukon.webp palette"
+    },
+    {
+      "key": "ph_island_tree_02",
+      "slug": "island_tree_02",
+      "title": "Island Tree 02",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/island_tree_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "autumn-aspen-birch-gold"
+      ],
+      "pbrMaterials": [
+        "Bark007",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Secondary golden-rust autumn broadleaf crown"
+    },
+    {
+      "key": "ph_shrub_01",
+      "slug": "shrub_01",
+      "title": "Shrub 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "autumn-scrub-thicket"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Bark012"
+      ],
+      "reworkNotes": "Tint fiery rust-orange for dry autumn canyon brush"
+    },
+    {
+      "key": "ph_shrub_03",
+      "slug": "shrub_03",
+      "title": "Shrub 03",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_03",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "autumn-scrub-thicket"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Bark012"
+      ],
+      "reworkNotes": "Tint golden-ochre for eastern slope scrub"
+    },
+    {
+      "key": "ph_wild_rooibos_bush",
+      "slug": "wild_rooibos_bush",
+      "title": "Wild Rooibos Bush",
+      "author": "James Ray Cock, Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wild_rooibos_bush",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "autumn-scrub-thicket"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Bark012"
+      ],
+      "reworkNotes": "Arid fine-branched canyon scrub bush"
+    },
+    {
+      "key": "ph_grass_medium_01",
+      "slug": "grass_medium_01",
+      "title": "Grass Medium 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/grass_medium_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "dry-bracken-autumn-ferns"
+      ],
+      "pbrMaterials": [
+        "Grass005"
+      ],
+      "reworkNotes": "Dry autumn prairie/canyon grass clump"
+    },
+    {
+      "key": "ph_dead_tree_trunk",
+      "slug": "dead_tree_trunk",
+      "title": "Dead Tree Trunk",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/dead_tree_trunk",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "dry-log-gully-crossing",
+        "stacked-pine-firewood",
+        "fallen-dry-pine-trunk",
+        "bigfoot-yukon-stick-marker"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "Bark015"
+      ],
+      "reworkNotes": "Weathered felled pine trunks for crossing & firewood"
+    },
+    {
+      "key": "ph_dead_quiver_trunk",
+      "slug": "dead_quiver_trunk",
+      "title": "Dead Quiver Trunk",
+      "author": "James Ray Cock, Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/dead_quiver_trunk",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "dry-canyon-dead-snag"
+      ],
+      "pbrMaterials": [
+        "Bark015",
+        "Bark014"
+      ],
+      "reworkNotes": "Twisted bleached canyon cliff deadwood snag"
+    },
+    {
+      "key": "ph_root_cluster_01",
+      "slug": "root_cluster_01",
+      "title": "Root Cluster 01",
+      "author": "Jenelle van Heerden, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/root_cluster_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "fallen-dry-pine-trunk"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "Bark015"
+      ],
+      "reworkNotes": "Exposed upturned pine root flare"
+    },
+    {
+      "key": "ph_single_root",
+      "slug": "single_root",
+      "title": "Single Root",
+      "author": "Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/single_root",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "exposed-canyon-pine-roots",
+        "bigfoot-yukon-stick-marker"
+      ],
+      "pbrMaterials": [
+        "Bark014"
+      ],
+      "reworkNotes": "Crooked canyon branch/root pole"
+    },
+    {
+      "key": "ph_dry_branches_medium_01",
+      "slug": "dry_branches_medium_01",
+      "title": "Dry Branches Medium 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/dry_branches_medium_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "autumn-leaf-needle-drift",
+        "bigfoot-yukon-stick-marker"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "Bark015"
+      ],
+      "reworkNotes": "Dry fallen mountain pine branches & cryptid stick teepee"
+    },
+    {
+      "key": "ph_bark_debris_01",
+      "slug": "bark_debris_01",
+      "title": "Bark Debris 01",
+      "author": "Greg Zaal, Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/bark_debris_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "autumn-leaf-needle-drift"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "dry_decay_leaves"
+      ],
+      "reworkNotes": "Scattered dry bark chips & forest floor litter"
+    },
+    {
+      "key": "ph_modular_wooden_pier",
+      "slug": "modular_wooden_pier",
+      "title": "Modular Wooden Pier",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_wooden_pier",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "dry-log-gully-crossing"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Bark014"
+      ],
+      "reworkNotes": "Heavy cross-timber planking donor for dry gully crossing"
+    },
+    {
+      "key": "ph_wooden_crate_01",
+      "slug": "wooden_crate_01",
+      "title": "Wooden Crate 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_crate_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "overturned-pioneer-wagon",
+        "spilled-pioneer-crates"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Weathered pioneer cargo crate"
+    },
+    {
+      "key": "ph_wooden_barrels_01",
+      "slug": "wooden_barrels_01",
+      "title": "Wooden Barrels 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_barrels_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "spilled-pioneer-crates"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Oak frontier provision barrel"
+    },
+    {
+      "key": "ph_wine_barrel_01",
+      "slug": "wine_barrel_01",
+      "title": "Wine Barrel 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wine_barrel_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "frontier-oak-water-barrel"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009",
+        "Rust009"
+      ],
+      "reworkNotes": "Upright oak trail water barrel"
+    },
+    {
+      "key": "ph_compost_bags",
+      "slug": "compost_bags",
+      "title": "Compost Bags",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/compost_bags",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "spilled-pioneer-crates",
+        "wagon-canvas-bales"
+      ],
+      "pbrMaterials": [
+        "Fabric030",
+        "Rope001"
+      ],
+      "reworkNotes": "Re-texture as dusty burlap flour & grain sacks"
+    },
+    {
+      "key": "ph_cement_bag",
+      "slug": "cement_bag",
+      "title": "Cement Bag",
+      "author": "PierreB3D",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/cement_bag",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "wagon-canvas-bales"
+      ],
+      "pbrMaterials": [
+        "Fabric061",
+        "Fabric030"
+      ],
+      "reworkNotes": "Spilled dry frontier provision bag"
+    },
+    {
+      "key": "ph_picke_dirty_01",
+      "slug": "picke_dirty_01",
+      "title": "Picke Dirty 01",
+      "author": "Dennis Halbeck",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/picke_dirty_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "prospector-tools-cache"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009",
+        "Rust009"
+      ],
+      "reworkNotes": "Authentic dirt-caked frontier prospector pickaxe"
+    },
+    {
+      "key": "ph_rusted_spade_01",
+      "slug": "rusted_spade_01",
+      "title": "Rusted Spade 01",
+      "author": "Blemonade",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rusted_spade_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "prospector-tools-cache"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009",
+        "Rust009"
+      ],
+      "reworkNotes": "Weathered iron digging spade"
+    },
+    {
+      "key": "ph_wooden_axe_03",
+      "slug": "wooden_axe_03",
+      "title": "Wooden Axe 03",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_axe_03",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "prospector-tools-cache"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Frontier felling axe"
+    },
+    {
+      "key": "ph_hatchet",
+      "slug": "hatchet",
+      "title": "Hatchet",
+      "author": "James Ray Cock, Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/hatchet",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "chopping-stump-hatchet"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Camp hatchet embedded in pine stump"
+    },
+    {
+      "key": "ph_handsaw_wood",
+      "slug": "handsaw_wood",
+      "title": "Handsaw Wood",
+      "author": "Konrad Szałankiewicz",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/handsaw_wood",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "chopping-stump-hatchet"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Vintage pioneer wood saw"
+    },
+    {
+      "key": "ph_sledgehammer_01",
+      "slug": "sledgehammer_01",
+      "title": "Sledgehammer 01",
+      "author": "Dylan Guzman",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/sledgehammer_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "frontier-hammer-tools"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Wood051"
+      ],
+      "reworkNotes": "Heavy iron wagon-repair sledgehammer"
+    },
+    {
+      "key": "ph_wooden_hammer_01",
+      "slug": "wooden_hammer_01",
+      "title": "Wooden Hammer 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_hammer_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "frontier-hammer-tools"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Wooden wheelwright mallet"
+    },
+    {
+      "key": "ph_crowbar_01",
+      "slug": "crowbar_01",
+      "title": "Crowbar 01",
+      "author": "Alexander Otterbeck",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/crowbar_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "frontier-hammer-tools"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Rust009"
+      ],
+      "reworkNotes": "Forged pry bar"
+    },
+    {
+      "key": "ph_barrel_stove",
+      "slug": "barrel_stove",
+      "title": "Barrel Stove",
+      "author": "MP",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/barrel_stove",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "cast-iron-camp-stove"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust009"
+      ],
+      "reworkNotes": "Authentic frontier Yukon sheet-iron camp barrel stove"
+    },
+    {
+      "key": "ph_pot_enamel_01",
+      "slug": "pot_enamel_01",
+      "title": "Pot Enamel 01",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pot_enamel_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "frontier-campfire-ring",
+        "pioneer-cookware-set"
+      ],
+      "pbrMaterials": [
+        "Metal038"
+      ],
+      "reworkNotes": "Chipped enamel frontier camp cooking pot"
+    },
+    {
+      "key": "ph_brass_pot_02",
+      "slug": "brass_pot_02",
+      "title": "Brass Pot 02",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_pot_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "pioneer-cookware-set"
+      ],
+      "pbrMaterials": [
+        "Metal048A"
+      ],
+      "reworkNotes": "Tarnished camp kettle"
+    },
+    {
+      "key": "ph_brass_pan_01",
+      "slug": "brass_pan_01",
+      "title": "Brass Pan 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_pan_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "prospector-water-buckets"
+      ],
+      "pbrMaterials": [
+        "Metal048A"
+      ],
+      "reworkNotes": "Hammered brass wash/panning dish"
+    },
+    {
+      "key": "ph_wicker_basket_01",
+      "slug": "wicker_basket_01",
+      "title": "Wicker Basket 01",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wicker_basket_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "pioneer-cookware-set"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Woven trail provision basket"
+    },
+    {
+      "key": "ph_wooden_bucket_01",
+      "slug": "wooden_bucket_01",
+      "title": "Wooden Bucket 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bucket_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "prospector-water-buckets"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Iron-hooped frontier oak water bucket"
+    },
+    {
+      "key": "ph_wooden_bucket_02",
+      "slug": "wooden_bucket_02",
+      "title": "Wooden Bucket 02",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bucket_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "prospector-water-buckets"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Second oak camp bucket"
+    },
+    {
+      "key": "ph_treasure_chest",
+      "slug": "treasure_chest",
+      "title": "Treasure Chest",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/treasure_chest",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "prospector-water-buckets",
+        "robin-hood-trail-cache"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Iron-strapped pioneer strongbox"
+    },
+    {
+      "key": "ph_seadogs_compass",
+      "slug": "seadogs_compass",
+      "title": "Seadogs Compass",
+      "author": "Benny Weimer",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/seadogs_compass",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "robin-hood-trail-cache"
+      ],
+      "pbrMaterials": [
+        "Metal048A"
+      ],
+      "reworkNotes": "Vintage brass pocket compass"
+    },
+    {
+      "key": "ph_wooden_lantern_01",
+      "slug": "wooden_lantern_01",
+      "title": "Wooden Lantern 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_lantern_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "robin-hood-trail-cache"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal038"
+      ],
+      "reworkNotes": "Trail camp lantern"
+    },
+    {
+      "key": "ph_lantern_01",
+      "slug": "Lantern_01",
+      "title": "Lantern 01",
+      "author": "Rajil Jose Macatangay",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/Lantern_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "frontier-hurricane-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal048A"
+      ],
+      "reworkNotes": "Secondary camp oil lantern"
+    },
+    {
+      "key": "ph_vintage_oil_lamp",
+      "slug": "vintage_oil_lamp",
+      "title": "Vintage Oil Lamp",
+      "author": "Monsta3D",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/vintage_oil_lamp",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "frontier-oak-water-barrel"
+      ],
+      "pbrMaterials": [
+        "Metal048A"
+      ],
+      "reworkNotes": "Small brass trail oil lamp atop oak barrel"
+    },
+    {
+      "key": "ph_wooden_ladder",
+      "slug": "wooden_ladder",
+      "title": "Wooden Ladder",
+      "author": "Miroslav Turura",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_ladder",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "weathered-wood-ladder"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Planks023A"
+      ],
+      "reworkNotes": "Rough timber camp ladder"
+    },
+    {
+      "key": "inn_canyon_wall",
+      "slug": "canyon-wall-cf1dd925",
+      "title": "Canyon wall",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/canyon-wall-cf1dd925",
+      "downloadUrl": "https://www.innerscene.com/api/library/canyon-wall-cf1dd925/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "canyon-granite-ridge"
+      ],
+      "pbrMaterials": [
+        "Rock063",
+        "cliff_side"
+      ],
+      "reworkNotes": "Large sculpted canyon cliff wall base re-textured with Rock063 & cliff_side"
+    },
+    {
+      "key": "inn_canvas_field_tent",
+      "slug": "canvas-field-tent-d91cd3aa",
+      "title": "Canvas field tent",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/canvas-field-tent-d91cd3aa",
+      "downloadUrl": "https://www.innerscene.com/api/library/canvas-field-tent-d91cd3aa/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "pioneer-canvas-tent"
+      ],
+      "pbrMaterials": [
+        "Fabric061",
+        "rough_linen",
+        "Rope001"
+      ],
+      "reworkNotes": "Clean CC0 frontier A-frame canvas wall tent; re-texture with weathered sun-bleached linen"
+    },
+    {
+      "key": "inn_brass_hurricane_lantern",
+      "slug": "brass-hurricane-lantern-c91f8ff4",
+      "title": "Brass hurricane lantern",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/brass-hurricane-lantern-c91f8ff4",
+      "downloadUrl": "https://www.innerscene.com/api/library/brass-hurricane-lantern-c91f8ff4/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "frontier-hurricane-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal038"
+      ],
+      "reworkNotes": "Classic 19th-century brass storm hurricane lantern for trail posts"
+    },
+    {
+      "key": "sf_weathered_covered_wagon",
+      "uid": "60e5473a1e0b47ed85923fbb42afb443",
+      "title": "Weathered Frontier Covered Wagon",
+      "author": "mana5677",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/60e5473a1e0b47ed85923fbb42afb443",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "wheel",
+        "rpg",
+        "wooden",
+        "prop",
+        "vintage",
+        "transport",
+        "medieval",
+        "caravan"
+      ],
+      "format": "glTF (16,328 faces)",
+      "targetPropKeys": [
+        "overturned-pioneer-wagon"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Fabric061",
+        "Metal009"
+      ],
+      "reworkNotes": "Authentic Weathered Frontier Covered Wagon (16.3k → decimate <= 12k); roll 115 deg onto side & snap canvas hoop to match yukon.webp overturned wagon!"
+    },
+    {
+      "key": "sf_wooden_wagon_wheel",
+      "uid": "f34db841e72d422098891c5341e25089",
+      "title": "Wooden Wagon Wheel",
+      "author": "BytesCrafter",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/f34db841e72d422098891c5341e25089",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "wheel",
+        "medieval",
+        "wagon",
+        "wood"
+      ],
+      "format": "glTF (2,916 faces)",
+      "targetPropKeys": [
+        "overturned-pioneer-wagon",
+        "broken-wagon-wheel-debris"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Crisp spoked wooden wagon wheel (2.9k faces); snap 2 spokes in Blender for trailside wreck"
+    },
+    {
+      "key": "sf_wooden_wagon_wheel_old",
+      "uid": "0c0d1242688d4a8ba30bf59f637c71f2",
+      "title": "Wooden Wagon Wheel (Old)",
+      "author": "Richeeze",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/0c0d1242688d4a8ba30bf59f637c71f2",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "wheel",
+        "wooden",
+        "woodworking",
+        "medieval",
+        "wagon",
+        "oldschool"
+      ],
+      "format": "glTF (3,000 faces)",
+      "targetPropKeys": [
+        "broken-wagon-wheel-debris"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Rust009"
+      ],
+      "reworkNotes": "Aged splintered wagon wheel variant (3.0k faces)"
+    },
+    {
+      "key": "sf_autumn_maple",
+      "uid": "fe8ce41c430140c1bf125ea830fe5907",
+      "title": "Autumn maple",
+      "author": "MasterOfTheMadWorld",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/fe8ce41c430140c1bf125ea830fe5907",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "tree",
+        "autumn",
+        "leaf-tree",
+        "environment",
+        "mapletree"
+      ],
+      "format": "glTF (120,648 faces)",
+      "targetPropKeys": [
+        "autumn-aspen-birch-gold"
+      ],
+      "pbrMaterials": [
+        "Bark007",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Lush realistic fiery orange-gold autumn tree (decimate 120k → <= 62k) matching yukon.webp NW/E autumn crowns"
+    },
+    {
+      "key": "sf_spruce",
+      "uid": "a50a5df3164246a5af97992cec33a143",
+      "title": "Spruce",
+      "author": "evolveduk",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/a50a5df3164246a5af97992cec33a143",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "tree",
+        "spruce",
+        "free",
+        "treeit"
+      ],
+      "format": "glTF (7,822 faces)",
+      "targetPropKeys": [
+        "yukon-lodgepole-pine"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Lightweight realistic northern spruce conifer (7.8k faces)"
+    },
+    {
+      "key": "sf_coniferous_forest_pack",
+      "uid": "240ce9cf0ad3474f809a59f9446e63cd",
+      "title": "Coniferous Forest Assets Pack",
+      "author": "Dari",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/240ce9cf0ad3474f809a59f9446e63cd",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "tree",
+        "forest",
+        "assets",
+        "pine",
+        "dead",
+        "pack",
+        "boulder",
+        "trunk"
+      ],
+      "format": "glTF (58,390 faces)",
+      "targetPropKeys": [
+        "yukon-lodgepole-pine"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Multi-tree boreal pine & deadwood pack (58.4k total across pack)"
+    },
+    {
+      "key": "sf_granite_brown_02",
+      "uid": "585b09b796e745be960f80fdb6bcd4a0",
+      "title": "Granite stone brown 02",
+      "author": "3dhdscan",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/585b09b796e745be960f80fdb6bcd4a0",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "object",
+        "assets",
+        "prop",
+        "ground",
+        "cz",
+        "vr",
+        "reference",
+        "props"
+      ],
+      "format": "glTF (34,188 faces)",
+      "targetPropKeys": [
+        "dusty-canyon-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock063"
+      ],
+      "reworkNotes": "Photogrammetry brown-gray canyon granite boulder (decimate 34.2k → <= 4k)"
+    },
+    {
+      "key": "sf_granite_yellowish",
+      "uid": "519c813e95af46a59e010539cd02ac5f",
+      "title": "Granite rock yellowish brown",
+      "author": "3dhdscan",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/519c813e95af46a59e010539cd02ac5f",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "object",
+        "prop",
+        "reality",
+        "ground",
+        "cz",
+        "brown",
+        "vr",
+        "reference"
+      ],
+      "format": "glTF (30,006 faces)",
+      "targetPropKeys": [
+        "dusty-canyon-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock063",
+        "dry_ground_rocks"
+      ],
+      "reworkNotes": "Ochre-tinted granite rock scan (decimate 30k → <= 4k)"
+    },
+    {
+      "key": "sf_wood_bridge",
+      "uid": "d35c4486f7e141c4a222c9bae8775a66",
+      "title": "Wood Bridge wooden path",
+      "author": "Mehdi Shahsavan",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/d35c4486f7e141c4a222c9bae8775a66",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "wooden",
+        "path",
+        "wood",
+        "bridge"
+      ],
+      "format": "glTF (5,944 faces)",
+      "targetPropKeys": [
+        "dry-log-gully-crossing"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Bark014"
+      ],
+      "reworkNotes": "Rustic timber trail gully crossing bridge (5.9k faces)"
+    },
+    {
+      "key": "sf_tent",
+      "uid": "fa46028e8d3849399ba5271df07ed99c",
+      "title": "Tent",
+      "author": "Musaev H.N.",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/fa46028e8d3849399ba5271df07ed99c",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "forest",
+        "tent",
+        "exterior",
+        "travel",
+        "outdoor",
+        "nature",
+        "selfmade",
+        "survive"
+      ],
+      "format": "glTF (9,201 faces)",
+      "targetPropKeys": [
+        "pioneer-canvas-tent"
+      ],
+      "pbrMaterials": [
+        "Fabric061",
+        "Rope001"
+      ],
+      "reworkNotes": "Secondary weathered trail tent (9.2k → decimate <= 6.5k)"
+    },
+    {
+      "key": "sf_kerosene_lantern",
+      "uid": "db09a6bddee14139a51f53da91951450",
+      "title": "Kerosene Lantern",
+      "author": "Siarožka",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/db09a6bddee14139a51f53da91951450",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "lamp",
+        "lantern",
+        "torch",
+        "pbr-game-ready",
+        "light"
+      ],
+      "format": "glTF (11,973 faces)",
+      "targetPropKeys": [
+        "frontier-hurricane-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal048A"
+      ],
+      "reworkNotes": "Game-ready PBR kerosene storm lantern (decimate 11.9k → <= 3.5k)"
+    },
+    {
+      "key": "sf_pickaxe",
+      "uid": "83e334fc83ed4bb19592154e60e529c5",
+      "title": "Pickaxe",
+      "author": "Multipainkiller Studio",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/83e334fc83ed4bb19592154e60e529c5",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "garden",
+        "tools",
+        "mid-poly",
+        "pickaxe",
+        "blender-3d",
+        "unrealengine4",
+        "pbr-game-ready",
+        "substancepainter"
+      ],
+      "format": "glTF (2,340 faces)",
+      "targetPropKeys": [
+        "prospector-tools-cache"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Mid-poly frontier pickaxe (2.3k faces)"
+    },
+    {
+      "key": "sf_old_shovel",
+      "uid": "50ec3232e4ee4100a5f1ccf4acc4018c",
+      "title": "Old Shovel",
+      "author": "Aki_Kato",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/50ec3232e4ee4100a5f1ccf4acc4018c",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "stuff",
+        "shovel",
+        "pbr"
+      ],
+      "format": "glTF (780 faces)",
+      "targetPropKeys": [
+        "prospector-tools-cache"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Rust009"
+      ],
+      "reworkNotes": "Compact PBR old dirt shovel (780 faces)"
+    },
+    {
+      "key": "sf_log_pile",
+      "uid": "a5254e74947c4c4d97762b5d59e5548e",
+      "title": "Log Pile",
+      "author": "Jakub",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/a5254e74947c4c4d97762b5d59e5548e",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "trees",
+        "tree",
+        "wooden",
+        "forest",
+        "archviz",
+        "3d-scan",
+        "prop",
+        "medieval"
+      ],
+      "format": "glTF (809,071 faces)",
+      "targetPropKeys": [
+        "stacked-pine-firewood"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "Wood051"
+      ],
+      "reworkNotes": "Real photogrammetry timber log pile (decimate to <= 4.5k + 2K DX normal)"
+    },
+    {
+      "key": "sf_pine_needles_ground",
+      "uid": "c9f8f46dd7ea4e4bb175b6a6c6bc646a",
+      "title": "Forest pine tree needles ground soil - free",
+      "author": "matousekfoto",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/c9f8f46dd7ea4e4bb175b6a6c6bc646a",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "forest",
+        "pine",
+        "3d-scan",
+        "prop",
+        "ground",
+        "cone",
+        "pattern",
+        "vegetation"
+      ],
+      "format": "glTF (415,680 faces)",
+      "targetPropKeys": [
+        "autumn-leaf-needle-drift"
+      ],
+      "pbrMaterials": [
+        "ScatteredLeaves008",
+        "Ground078"
+      ],
+      "reworkNotes": "Photogrammetry pine needle & cone floor patch (decimate to <= 3k, Z <= 8 UU)"
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "id": "Rock063",
+      "title": "Aged Eroded Canyon Cliff Rock 063",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock063",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Fractured western granite ridge and dry canyon outcrops"
+    },
+    {
+      "id": "Rock051",
+      "title": "Mountain Cliff Rock Wall 051",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock051",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Steep slate-gray Yukon granite cliff faces"
+    },
+    {
+      "id": "Rock030",
+      "title": "Dry Grey Granite Rock 030",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock030",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Trailhead stone cairn, boulders, and south talus scree"
+    },
+    {
+      "id": "Bark007",
+      "title": "Pale Light Aspen & Birch Bark 007",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bark007",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Slender pale-barked Yukon autumn aspens & birches"
+    },
+    {
+      "id": "Bark014",
+      "title": "Northern Fir & Pine Bark 014",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bark014",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Boreal lodgepole pines, spruces, felled log crossing, and firewood"
+    },
+    {
+      "id": "Bark015",
+      "title": "Layered Sun-Bleached Bark 015",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bark015",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Wind-bleached deadwood snags and dry canyon fallen logs"
+    },
+    {
+      "id": "Ground078",
+      "title": "Dry Rocky Brown Trail Soil 078",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Ground078",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Ochre frontier dirt wagon trail and dusty camp perimeter"
+    },
+    {
+      "id": "Gravel023",
+      "title": "Dry Light Canyon Gravel 023",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Gravel023",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Trailhead talus gravel scatter and dusty wheel ruts"
+    },
+    {
+      "id": "ScatteredLeaves008",
+      "title": "Fallen Autumn Forest Leaves 008",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=ScatteredLeaves008",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Golden-orange aspen leaf drifts along trail borders and south near-band"
+    },
+    {
+      "id": "Rope001",
+      "title": "Braided Hemp Rope 001",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rope001",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Canvas tent guy lines, lashed log crossing, and wagon cargo ties"
+    },
+    {
+      "id": "Rust009",
+      "title": "Aged Iron Corrosion Rust 009",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rust009",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Wagon wheel bands, barrel stove, prospector tools, and iron hoops"
+    },
+    {
+      "id": "cliff_side",
+      "title": "Cliff Side",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/cliff_side",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Layered rugged arid canyon cliff rock strata"
+    },
+    {
+      "id": "dry_ground_rocks",
+      "title": "Dry Ground Rocks",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/dry_ground_rocks",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Dry rocky ochre canyon floor and boulder dust blend"
+    },
+    {
+      "id": "cracked_red_ground",
+      "title": "Cracked Red Ground",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/cracked_red_ground",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Warm burnt-terracotta cracked dry dirt matching NW red/orange canyon slopes"
+    },
+    {
+      "id": "knotted_pine_bark",
+      "title": "Knotted Pine Bark",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/knotted_pine_bark",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Deeply textured boreal pine bark for Yukon conifers"
+    },
+    {
+      "id": "dry_decay_leaves",
+      "title": "Dry Decay Leaves",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/dry_decay_leaves",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Dry curled autumn leaf litter and canyon humus"
+    },
+    {
+      "id": "rough_linen",
+      "title": "Rough Linen",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/rough_linen",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Heavy weathered unbleached canvas for pioneer tent & torn wagon top"
+    }
+  ],
+  "blenderProcedural": [
+    {
+      "key": "proc_yukon_trail_signpost",
+      "targetPropKeys": [
+        "frontier-trail-signpost"
+      ],
+      "materials": [
+        "Planks023A",
+        "Wood051",
+        "Metal009"
+      ],
+      "trisMax": 2200,
+      "notes": "Crooked square-hewn pine post with two beveled directional arrow boards ('YUKON PASS', 'DAWSON TRAIL') and rusted square nail heads"
+    },
+    {
+      "key": "proc_split_rail_fence",
+      "targetPropKeys": [
+        "weathered-timber-fence-rail"
+      ],
+      "materials": [
+        "Bark014",
+        "Bark015",
+        "Planks023A"
+      ],
+      "trisMax": 3000,
+      "notes": "Modular rustic frontier zigzag split-rail pine fence guarding steep eastern canyon curve"
+    },
+    {
+      "key": "proc_yukon_bigfoot_print",
+      "targetPropKeys": [
+        "bigfoot-dusty-footprint"
+      ],
+      "materials": [
+        "Ground078",
+        "cracked_red_ground",
+        "dry_ground_rocks"
+      ],
+      "trisMax": 1800,
+      "notes": "Low-profile sculpted dry ochre dust slab (height <= 8 UU) with deep five-toed oversized barefoot print & displaced dust rim"
+    }
+  ],
+  "customTripoShortlist": [],
+  "propAcquisitionMap": {
+    "overturned-pioneer-wagon": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf_weathered_covered_wagon",
+        "sf_wooden_wagon_wheel",
+        "ph_wooden_crate_01"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Metal009",
+        "Fabric061",
+        "Rust009"
+      ]
+    },
+    "canyon-granite-ridge": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_mountainside",
+        "ph_namaqualand_cliff_01",
+        "ph_namaqualand_cliff_02",
+        "inn_canyon_wall"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Rock063",
+        "Rock051",
+        "cliff_side"
+      ]
+    },
+    "autumn-aspen-birch-gold": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf_autumn_maple",
+        "ph_island_tree_01",
+        "ph_island_tree_02"
+      ],
+      "materialIds": [
+        "Bark007",
+        "LeafSet024"
+      ]
+    },
+    "yukon-lodgepole-pine": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_pine_tree_01",
+        "ph_fir_tree_01",
+        "sf_spruce",
+        "sf_coniferous_forest_pack"
+      ],
+      "materialIds": [
+        "Bark014",
+        "knotted_pine_bark",
+        "LeafSet024"
+      ]
+    },
+    "dusty-canyon-boulders": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_namaqualand_boulders_01",
+        "ph_namaqualand_boulder_02",
+        "ph_namaqualand_boulder_04",
+        "sf_granite_brown_02",
+        "sf_granite_yellowish"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Rock063",
+        "Rock030",
+        "dry_ground_rocks"
+      ]
+    },
+    "broken-wagon-wheel-debris": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf_wooden_wagon_wheel",
+        "sf_wooden_wagon_wheel_old"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Rust009"
+      ]
+    },
+    "autumn-scrub-thicket": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_shrub_02",
+        "ph_shrub_01",
+        "ph_shrub_03",
+        "ph_wild_rooibos_bush"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Bark012"
+      ]
+    },
+    "dry-log-gully-crossing": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf_wood_bridge",
+        "ph_dead_tree_trunk",
+        "ph_modular_wooden_pier"
+      ],
+      "materialIds": [
+        "Bark014",
+        "Bark012",
+        "Planks023A",
+        "Rope001"
+      ]
+    },
+    "frontier-campfire-ring": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_stone_fire_pit",
+        "ph_pot_enamel_01",
+        "fab_stylish_fire_vfx"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Bark014",
+        "Metal038"
+      ]
+    },
+    "south-canyon-scree-skirt": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_rock_face_01",
+        "ph_rock_face_02",
+        "ph_namaqualand_cliff_01",
+        "ph_namaqualand_stones_01"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Rock063",
+        "Rock030",
+        "dry_ground_rocks"
+      ]
+    },
+    "pioneer-canvas-tent": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "inn_canvas_field_tent",
+        "sf_tent"
+      ],
+      "materialIds": [
+        "Fabric061",
+        "rough_linen",
+        "Bark014",
+        "Rope001"
+      ]
+    },
+    "frontier-hurricane-lantern": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "inn_brass_hurricane_lantern",
+        "sf_kerosene_lantern",
+        "ph_lantern_01"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Metal038",
+        "Wood051"
+      ]
+    },
+    "spilled-pioneer-crates": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_wooden_crate_02",
+        "ph_wooden_crate_01",
+        "ph_wooden_barrels_01",
+        "ph_compost_bags"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Fabric030"
+      ]
+    },
+    "prospector-tools-cache": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_picke_dirty_01",
+        "ph_rusted_spade_01",
+        "ph_wooden_axe_03",
+        "sf_pickaxe",
+        "sf_old_shovel"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Rust009",
+        "Bark014"
+      ]
+    },
+    "stacked-pine-firewood": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf_log_pile",
+        "ph_dead_tree_trunk"
+      ],
+      "materialIds": [
+        "Bark014",
+        "Wood051",
+        "Bark012"
+      ]
+    },
+    "pine-sapling-cluster": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_pine_sapling_medium",
+        "ph_pine_sapling_small",
+        "ph_fir_sapling_medium"
+      ],
+      "materialIds": [
+        "Bark014",
+        "LeafSet024"
+      ]
+    },
+    "fallen-dry-pine-trunk": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_dead_tree_trunk_02",
+        "ph_dead_tree_trunk",
+        "ph_root_cluster_01"
+      ],
+      "materialIds": [
+        "Bark014",
+        "Bark015",
+        "Wood051"
+      ]
+    },
+    "dry-bracken-autumn-ferns": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_fern_02",
+        "ph_grass_medium_02",
+        "ph_grass_medium_01"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Grass005"
+      ]
+    },
+    "autumn-leaf-needle-drift": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf_pine_needles_ground",
+        "ph_bark_debris_01",
+        "ph_dry_branches_medium_01"
+      ],
+      "materialIds": [
+        "ScatteredLeaves008",
+        "dry_decay_leaves",
+        "Ground078"
+      ]
+    },
+    "exposed-canyon-pine-roots": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_pine_roots",
+        "ph_root_cluster_02",
+        "ph_single_root"
+      ],
+      "materialIds": [
+        "Bark014",
+        "Ground078",
+        "Rock063"
+      ]
+    },
+    "frontier-trail-signpost": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_yukon_trail_signpost"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Metal009"
+      ]
+    },
+    "canyon-stone-cairn": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_stone_01",
+        "ph_rock_07",
+        "ph_rock_09"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Rock030",
+        "dry_ground_rocks"
+      ]
+    },
+    "cast-iron-camp-stove": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_barrel_stove"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Rust009"
+      ]
+    },
+    "prospector-water-buckets": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_wooden_bucket_01",
+        "ph_wooden_bucket_02",
+        "ph_brass_pan_01",
+        "ph_treasure_chest"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Metal048A"
+      ]
+    },
+    "pioneer-cookware-set": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_brass_pot_02",
+        "ph_pot_enamel_01",
+        "ph_wicker_basket_01"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Metal038",
+        "Wood051"
+      ]
+    },
+    "chopping-stump-hatchet": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_tree_stump_01",
+        "ph_hatchet",
+        "ph_handsaw_wood"
+      ],
+      "materialIds": [
+        "Bark014",
+        "Wood051",
+        "Metal009"
+      ]
+    },
+    "dry-canyon-dead-snag": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_dead_quiver_trunk",
+        "ph_dead_tree_trunk"
+      ],
+      "materialIds": [
+        "Bark015",
+        "Bark014"
+      ]
+    },
+    "weathered-timber-fence-rail": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_split_rail_fence"
+      ],
+      "materialIds": [
+        "Bark014",
+        "Bark015",
+        "Planks023A"
+      ]
+    },
+    "frontier-oak-water-barrel": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_wine_barrel_01",
+        "ph_vintage_oil_lamp"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Rust009"
+      ]
+    },
+    "bigfoot-yukon-stick-marker": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_dead_tree_trunk",
+        "ph_dry_branches_medium_01",
+        "ph_single_root"
+      ],
+      "materialIds": [
+        "Bark014",
+        "Bark015",
+        "Wood051"
+      ]
+    },
+    "bigfoot-dusty-footprint": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_yukon_bigfoot_print"
+      ],
+      "materialIds": [
+        "Ground078",
+        "cracked_red_ground",
+        "dry_ground_rocks"
+      ]
+    },
+    "robin-hood-trail-cache": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_treasure_chest",
+        "ph_seadogs_compass",
+        "ph_wooden_lantern_01"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Metal048A",
+        "Metal009"
+      ]
+    },
+    "wagon-canvas-bales": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_compost_bags",
+        "ph_cement_bag"
+      ],
+      "materialIds": [
+        "Fabric030",
+        "Fabric061",
+        "Rope001"
+      ]
+    },
+    "canyon-talus-gravel-pile": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_namaqualand_stones_01",
+        "ph_sand_rocks_small_01"
+      ],
+      "materialIds": [
+        "Rock030",
+        "Gravel023",
+        "dry_ground_rocks"
+      ]
+    },
+    "weathered-wood-ladder": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_wooden_ladder"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Planks023A",
+        "Metal009"
+      ]
+    },
+    "frontier-hammer-tools": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_sledgehammer_01",
+        "ph_wooden_hammer_01",
+        "ph_crowbar_01"
+      ],
+      "materialIds": [
+        "Metal009",
+        "Wood051",
+        "Rust009"
+      ]
+    }
+  }
+}

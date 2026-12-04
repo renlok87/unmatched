@@ -1,0 +1,76 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "sarpedon",
+  "boardName": "Sarpedon",
+  "boardNameRu": "Сарпедон",
+  "set": "Battle of Legends, Volume One",
+  "boardId": "c7fa64a26c29a0835f2383e63",
+  "deTopology": {
+    "field": "Sarpedon",
+    "cells": 38,
+    "edges": 61,
+    "zones": 6,
+    "starts": 4
+  },
+  "gameplay": {
+    "cells": 38,
+    "edges": 61,
+    "starts": [
+      "S20",
+      "S32",
+      "S03",
+      "S14"
+    ],
+    "summaryRu": "Оригинальная доска Battle of Legends Vol. 1 (38 клеток, 61 ребро, 6 зон, 4 старта S20/S32/S03/S14, 4 мультизонные клетки включая 2 тройные S22/S25) собрана в UE 5.9 в режиме lit3d путь 1 (p10b-sarpedon-2026-10-09, rev 28). Пройдены G5 (mapY 105.3, blue-purple ΔE76 = 25.14 ≥ 23.2, warm 0.137 ≥ 0.12, кольцо ΔL* 36.5 ≥ 30), G8 (GPU K1 2.59 мс ≤ 3.50, K2×1.6 2.52 мс ≤ 3.80), EN-19 (3 струи водопада), EN-21 (6/6 фонарей) и EN-22 (слоистый огонь). Открытые хвосты vs эталон Мармореаль: EN-23 SSIM корабля 0.4446 (<0.45), EN-20 IoU знамени 0.32–0.50 (<0.60), G4 SSIM 0.4879 (<0.49), G2 зазор западной рамы на K2×1.6 и замена запечённой руины/мультяшной листвы на фотореалистичный PBR греческого святилища и такелажа.",
+    "frames": [
+      "docs/game-design/evidence/ENV-MAPS/p10b-sarpedon-2026-10-09/final/bench-K1-1920x1080.jpg",
+      "docs/game-design/evidence/ENV-MAPS/p10b-sarpedon-2026-10-09/sarpedon-packaged/bench-K2x1p6-1920x1080.jpg",
+      "docs/game-design/evidence/ENV-MAPS/p10b-sarpedon-2026-10-09/sarpedon-packaged/bench-Fitx1p45-1920x1080.jpg"
+    ],
+    "report": "docs/game-design/evidence/ENV-MAPS/p10b-sarpedon-2026-10-09/README.md"
+  },
+  "heroes": [
+    "Alice",
+    "King Arthur",
+    "Medusa",
+    "Sinbad"
+  ],
+  "whyChosenRu": "Вторая оригинальная карта стартового набора Battle of Legends, Volume One — мифический эгейский остров горгон (Сарпедон), к берегу которого пришвартован пиратский галеон. Уже имеет измеренную 38-клеточную топологию и рабочую сборку UE 5.9 lit3d (p10b-sarpedon-2026-10-09), но требует полного аудита пробелов против золотого эталона Мармореаль, возврата греческой античной идентичности и перевода ассетов на бесплатный реалистичный PBR-каталог.",
+  "moodRu": "Ночной скалистый остров в Эгейском море под холодным лунным светом: на западе — тёмная прибрежная дубрава и сосновый бор, увитые плющом руины древнегреческого святилища с расколотыми дорическими колоннами и окаменевшей жертвой Медузы; в центре — серебрящийся песчаный пляж и пенящийся речной пролив, срывающийся тремя струями водопада с южного утёса в тёмное море; на востоке — борт пиратского галеона с тремя чугунными пушками, шпилем, картой сокровищ, алым парусом-знаменем и тёплыми янтарными корабельными фонарями.",
+  "paletteHex": [
+    "#142234",
+    "#2F8564",
+    "#90AABB",
+    "#DCC88E",
+    "#B182A2",
+    "#8C6034",
+    "#A43839",
+    "#FFA552"
+  ],
+  "lightingRu": "Режим ночной бухты sarpedon-night (EV100 = 2.05, min=max=4.14106): 1 направленный холодный лунный ключ 3.5 lux [-55,30,0] linear [0.60,0.71,0.97] + SkyLight 3.0 [0.58,0.70,1.00] + строго 6 точечных источников без теней (1 общий moon-pool 260 cd r=1250 UU над полем + 5 локальных практиков lit3d за рамой: fire-fort 30 cd #FF8A3D, fire-brazier 140 cd r=180 #FF9A4A мерцание 0.5 @ 1.37 Гц, lantern-left 45 cd, lantern-bay 95 cd [целевой тюнинг 75–80 cd против пересвета пляжа], lantern-deck-se 60 cd #FFA552). Свет миниатюр P9b Channel 1 (key 7.0 lux #FFF0E0, rim 3.5 lux #A8C0FF, litPedestal: false).",
+  "backdropRu": "Режим lit3d путь 1 (M_EnvScene + Lumen GI, sea ring Z = -300 UU, 3-струйный водопад SM_Env_S_Cascade) с опцией переключения -ConceptPaste=paste и P5c-отката. В рамках апгрейда vs Мармореаль: доработка мачты/такелажа/знамени корабля (EN-20/EN-23), замена мультяшной листвы StylizedForest/Fantasy_Forest на фотореалистичные CC0 деревья/скалы Poly Haven и добавление греческих дорических руин на западный периметр. Южная кромка (Y > 312.67, |X| < 469.67) строго ≤ 25 UU (каскад и сваи уходят вниз).",
+  "scopeNoteRu": "Полный аудит исходного эскиза Battle of Legends Vol. 1 и существующей UE5-сцены lit3d (p10b-sarpedon-2026-10-09, S08ArtBoardProfiles.json rev 28, EnvLayouts/sarpedon.scene.layout.json), 38-пропсовый реалистичный PBR-комплект и 100% проверенный каталог CC0/CC-BY/AI-allowed ассетов (NoAI-паки Megaplant_Library, StyleHex_Studio и Quixel строго исключены).",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/wXY3UjRnLE112sSEaf3Kc.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "blueprint": {
+    "updatedAt": "2026-12-04",
+    "role": "lit3d_upgrade_audit",
+    "benchmark": "Marmoreal (ENV-U16 / GD-058) vs Sarpedon P10b (2026-10-09)",
+    "recommendedBackdropMode": "lit3d",
+    "fallbackBackdropMode": "paste",
+    "pointLightBudget": 6,
+    "audioTonic": "A (A Aeolian / maritime Aegean strings & low percussion, 88-96 BPM)",
+    "ambientPointSfxMax": 3,
+    "propCounts": {
+      "total": 38,
+      "reuse_existing": 16,
+      "free_direct": 12,
+      "free_kitbash": 7,
+      "blender_procedural": 3,
+      "custom_tripo": 0
+    }
+  }
+}

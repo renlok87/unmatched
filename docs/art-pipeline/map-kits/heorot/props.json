@@ -4,33 +4,47 @@
   "boardName": "Heorot",
   "boardNameRu": "Хеорот",
   "set": "Little Red Riding Hood vs. Beowulf",
-  "styleEn": "stylized hand-painted tabletop miniature prop, Anglo-Saxon and Norse mead hall of King Hrothgar, carved dark oak, wrought iron, furs, gold, snow and ice, clean readable silhouette, PBR friendly",
-  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 1.8 m human)",
+  "styleEn": "photorealistic weathered Dark-Age Nordic and Anglo-Saxon PBR tabletop miniature diorama, King Hrothgar's timber mead hall Heorot on a freezing arctic fjord shore at polar night, charred and smoked pine beams, carved Urnes/Oseberg oak reliefs, hammered dark wrought iron, wet dark columnar basalt crags, translucent sea ice and wind-packed snow, rough wolf and bear pelts, tarnished antique bronze and horn vessels, matte-to-honed PBR roughness calibrated for UE5 Lumen diorama lighting, crisp readable miniature silhouette, zero cartoon or flat low-poly look",
+  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 1.8 m human; 1 m real = 30 UU in UE5)",
   "props": [
     {
       "key": "hearth-firepit",
       "nameRu": "Очаг зала",
-      "nameEn": "Long hearth fire pit",
-      "descEn": "long rectangular stone-lined hearth fire pit with burning logs, embers and an iron spit frame",
-      "descRu": "Центральный каменный очаг с поленьями (огонь — анимация)",
+      "nameEn": "Long stone hearth fire pit",
+      "descEn": "rectangular soot-darkened fieldstone hearth curb lined with charred pine logs, glowing ash bed, and forged iron spit brackets, weathered Dark-Age Nordic PBR",
+      "descRu": "Центральный каменный очаг зала с обугленными поленьями, углями и коваными опорами (огонь и угольки — Niagara VFX; на играбельной плите — 4K-печать, в периметре — наружный очаг/жаровня)",
       "role": "animated",
-      "zone": "hall centre",
+      "zone": "hall centre / north courtyard",
       "sizeM": [
         1.5,
         3.0,
         0.6
       ],
-      "material": "stone, wood, iron, embers",
+      "material": "soot-stained stone, charred pine, wrought iron, glowing embers",
       "priority": "P0",
       "symmetry": "asymmetric",
-      "trisMax": 7000
+      "trisMax": 7000,
+      "placement": "plate-baked + perimeter-north-courtyard",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "PavingStones138",
+        "Metal038",
+        "Bark012",
+        "burned_ground_01"
+      ],
+      "sourcingKeys": [
+        "ph-stone-fire-pit",
+        "fab-stylish-fire-vfx",
+        "fab-free-sparks-embers",
+        "tripo-heorot-hearth-firepit"
+      ]
     },
     {
       "key": "mead-table",
       "nameRu": "Пиршественный стол",
-      "nameEn": "Mead hall long table",
-      "descEn": "heavy long plank feasting table on trestle legs with drinking horns, wooden bowls and bread",
-      "descRu": "Длинный дощатый стол пира",
+      "nameEn": "Mead hall long trestle table",
+      "descEn": "heavy dark smoked-oak plank feasting table on mortised trestle legs, adze-hewn edges, knife scars, weathered medieval Nordic PBR wood",
+      "descRu": "Тяжёлый пиршественный стол из тёмного копчёного дуба на козлах с потёртыми краями и следами ножей",
       "role": "hero",
       "zone": "hall (yellow/orange)",
       "sizeM": [
@@ -38,694 +52,1707 @@
         3.5,
         0.8
       ],
-      "material": "oak, horn, wood",
+      "material": "smoked oak, iron pegs, weathered wood",
       "priority": "P0",
       "symmetry": "asymmetric",
-      "trisMax": 7000
+      "trisMax": 7000,
+      "placement": "plate-baked + perimeter-courtyard",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Planks023A",
+        "wood_table_worn"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-table-02",
+        "sf-wooden-table-lloydrostek",
+        "tripo-heorot-mead-table"
+      ]
     },
     {
       "key": "long-bench",
       "nameRu": "Длинная скамья",
-      "nameEn": "Long plank bench",
-      "descEn": "heavy split-log bench on four stout legs with a fur thrown over one end",
-      "descRu": "Скамья из колотого бревна со шкурой",
+      "nameEn": "Split-oak long bench",
+      "descEn": "heavy split-oak plank bench on pegged timber legs with a weathered grey wool throw and rough wolf pelt over one end, realistic PBR",
+      "descRu": "Массивная дубовая скамья на врубных ногах с наброшенной волчьей шкурой и грубой шерстью",
       "role": "dressing",
-      "zone": "hall",
+      "zone": "hall / north porch",
       "sizeM": [
         0.4,
         3.0,
         0.5
       ],
-      "material": "oak, fur",
+      "material": "weathered oak, coarse wool, wolf fur",
       "priority": "P0",
       "symmetry": "asymmetric",
-      "trisMax": 3000
+      "trisMax": 3000,
+      "placement": "plate-baked + perimeter-north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Fabric030",
+        "Fabric084"
+      ],
+      "sourcingKeys": [
+        "ph-painted-wooden-bench",
+        "fab-medieval-village-props",
+        "tripo-heorot-long-bench"
+      ]
     },
     {
       "key": "high-seat-throne",
       "nameRu": "Трон Хротгара",
-      "nameEn": "Hrothgar's high seat",
-      "descEn": "carved oak high seat throne with dragon-head finials, interlace carving and a bear pelt",
-      "descRu": "Резной трон с драконьими головами и медвежьей шкурой",
+      "nameEn": "Hrothgar's carved oak high seat",
+      "descEn": "monumental Anglo-Saxon/Nordic high seat throne carved from blackened oak with fierce dragon-head post finials, Urnes interlace panels, tarnished antique gold bands, and draped brown bearskin pelt, photoreal PBR",
+      "descRu": "Резной дубовый трон короля Хротгара с драконьими навершиями, орнаментом Урнес, потёртой позолотой и медвежьей шкурой",
       "role": "hero",
-      "zone": "hall dais (right)",
+      "zone": "hall dais (east) / north portal interior",
       "sizeM": [
         1.2,
         1.0,
         2.0
       ],
-      "material": "carved oak, fur, gold",
+      "material": "carved dark oak, bearskin fur, antique gold, bronze rivets",
       "priority": "P0",
       "symmetry": "asymmetric",
-      "trisMax": 8000
+      "trisMax": 8000,
+      "placement": "perimeter-north-portal",
+      "acquisition": "custom_tripo",
+      "materialIds": [
+        "Wood051",
+        "Metal042A",
+        "Fabric084"
+      ],
+      "sourcingKeys": [
+        "tripo-heorot-high-seat-throne",
+        "sf-bear-skin-rug"
+      ]
     },
     {
       "key": "iron-brazier",
       "nameRu": "Жаровня",
-      "nameEn": "Iron tripod brazier",
-      "descEn": "wrought-iron tripod fire brazier with a burning bowl of logs",
-      "descRu": "Треногая железная жаровня (огонь — анимация)",
+      "nameEn": "Hammered iron tripod brazier",
+      "descEn": "forged black wrought-iron tripod fire brazier with riveted iron rings, soot-crusted ash bowl, and charred birch logs, paired with layered Niagara fire and embers",
+      "descRu": "Кованая железная треногая жаровня с клёпаными кольцами и горящими поленьями (5 внешних жаровен-огнищ по кромке зала и причала; огонь — Stylish_Fire_VFX)",
       "role": "animated",
-      "zone": "pier and doors",
+      "zone": "pier, doors, N/E/S perimeter",
       "sizeM": [
         0.7,
         0.7,
         1.3
       ],
-      "material": "wrought iron, fire",
+      "material": "hammered wrought iron, oxidized rust, charred wood, embers",
       "priority": "P0",
       "symmetry": "axial",
-      "trisMax": 3500
+      "trisMax": 3500,
+      "placement": "perimeter-north-east-south",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal041B",
+        "burned_ground_01"
+      ],
+      "sourcingKeys": [
+        "sf-iron-brazier-gatturnart",
+        "sf-fire-pit-brazier",
+        "fab-stylish-fire-vfx",
+        "fab-free-sparks-embers"
+      ]
     },
     {
       "key": "mead-barrel",
       "nameRu": "Бочка мёда",
-      "nameEn": "Mead barrel",
-      "descEn": "oak mead barrel with iron hoops and a wooden tap, standing upright",
-      "descRu": "Бочка медовухи с краником",
+      "nameEn": "Coopered oak mead barrel",
+      "descEn": "weathered stave-built oak mead barrel bound with dark oxidized iron hoops, wooden bung and tap, frost rim on top stave edge, realistic 2K PBR",
+      "descRu": "Дубовая клёпочная бочка медовухи в тёмных железных обручах с краником и лёгким инеем на ободе",
       "role": "dressing",
-      "zone": "hall corners",
+      "zone": "hall corners / east jetty",
       "sizeM": [
         0.7,
         0.7,
         0.9
       ],
-      "material": "oak, iron",
+      "material": "weathered oak, oxidized iron hoops",
       "priority": "P0",
       "symmetry": "axial",
-      "trisMax": 2500
+      "trisMax": 2500,
+      "placement": "perimeter-north-east",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Wood051",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-barrels-01",
+        "ph-wine-barrel-01",
+        "tripo-heorot-mead-barrel"
+      ]
     },
     {
       "key": "round-shield",
       "nameRu": "Круглый щит",
-      "nameEn": "Painted round shield",
-      "descEn": "Norse round wooden shield with iron boss, painted red and white swirl pattern, leather rim",
-      "descRu": "Расписной круглый щит с умбоном",
+      "nameEn": "Viking-Age painted round shield",
+      "descEn": "authentic Viking-Age linden-plank round shield with forged steel central umbo boss, stitched rawhide rim, weathered oxblood-red and bone-white painted swirl with axe gouges, realistic PBR",
+      "descRu": "Историчный круглый скандинавский щит из досок с кованым умбоном, сыромятной окантовкой, боевыми зарубками и потёртой красно-белой росписью",
       "role": "dressing",
-      "zone": "hall walls",
+      "zone": "hall walls / longship gunwale / palisade",
       "sizeM": [
         0.9,
         0.15,
         0.9
       ],
-      "material": "painted wood, iron, leather",
+      "material": "painted linden wood, forged iron boss, worn rawhide",
       "priority": "P0",
       "symmetry": "axial",
-      "trisMax": 2000
+      "trisMax": 2500,
+      "placement": "perimeter-north-east",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Leather030"
+      ],
+      "sourcingKeys": [
+        "sf-viking-age-round-shield",
+        "sf-worn-round-shield",
+        "tripo-heorot-round-shield"
+      ]
     },
     {
       "key": "carved-pillar",
       "nameRu": "Резной столб",
-      "nameEn": "Carved roof pillar",
-      "descEn": "tall carved oak roof-support pillar with interlaced dragon carvings and a gilded band",
-      "descRu": "Опорный столб с драконьей резьбой",
+      "nameEn": "Carved Urnes oak roof pillar",
+      "descEn": "tall soot-darkened oak structural pillar with deep Urnes/Oseberg interlaced dragon relief carvings, hammered iron brackets and tarnished antique gold collar band, weathered PBR",
+      "descRu": "Высокий несущий столб из копчёного дуба с глубокой драконьей резьбой, железными скобами и потемневшим золотым пояском",
       "role": "hero",
-      "zone": "hall aisles",
+      "zone": "hall aisles / north portal",
       "sizeM": [
         0.5,
         0.5,
         4.0
       ],
-      "material": "carved oak, gold",
+      "material": "carved dark oak, antique gold, forged iron",
       "priority": "P0",
       "symmetry": "axial",
-      "trisMax": 5000
+      "trisMax": 5000,
+      "placement": "perimeter-north",
+      "acquisition": "custom_tripo",
+      "materialIds": [
+        "Wood051",
+        "Metal042A",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "tripo-heorot-carved-pillar",
+        "sf-viking-nose-carvings"
+      ]
     },
     {
       "key": "longship-prow",
       "nameRu": "Нос драккара",
-      "nameEn": "Longship dragon prow",
-      "descEn": "front section of a Norse longship with a carved dragon-head prow and round shields along the gunwale, moored",
-      "descRu": "Носовая часть драккара у причала",
+      "nameEn": "Clinker Viking longship dragon prow",
+      "descEn": "bow section of a tarred-oak clinker-built Viking longship modeled on the Oseberg ship, soaring carved dragon-head stempost, row of battle-scarred round shields along the gunwale, frost-crusted hemp mooring lines and snow on thwarts, photoreal PBR",
+      "descRu": "Носовая часть просмолённого клинкерного драккара типа Осеберг с резной головой дракона, рядом щитов вдоль борта и инеем на снастях — ключевой силуэт восточного причала",
       "role": "hero",
-      "zone": "pier (right)",
+      "zone": "east pier / fjord water (+X)",
       "sizeM": [
         2.5,
         5.0,
         4.0
       ],
-      "material": "tarred oak, painted shields",
+      "material": "tarred clinker oak, painted shields, frozen hemp rope, iron rivets",
       "priority": "P0",
       "symmetry": "asymmetric",
-      "trisMax": 9000
+      "trisMax": 12000,
+      "placement": "perimeter-east-fjord",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Rope003",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "sf-oseberg-ship",
+        "sf-viking-longship-foxx",
+        "sf-viking-nose-carvings",
+        "sf-dragon-wood-carving",
+        "sf-viking-age-round-shield"
+      ]
     },
     {
       "key": "weapon-rack",
       "nameRu": "Стойка оружия",
-      "nameEn": "Weapon rack",
-      "descEn": "wooden weapon rack holding spears, a bearded axe and two swords",
-      "descRu": "Стойка с копьями, топором и мечами",
+      "nameEn": "Nordic timber weapon rack",
+      "descEn": "rough-hewn dark oak rack holding ash-shafted Viking spears, forged bearded axes, and pattern-welded Migration-period swords in worn leather scabbards, realistic PBR",
+      "descRu": "Дубовая стойка с ясеневыми копьями, бородовидными топорами и мечами в потёртых кожаных ножнах",
       "role": "dressing",
-      "zone": "hall entrance",
+      "zone": "hall entrance / north porch",
       "sizeM": [
         1.5,
         0.5,
         2.0
       ],
-      "material": "wood, steel",
+      "material": "dark oak, forged steel, polished blades, worn leather",
       "priority": "P0",
       "symmetry": "asymmetric",
-      "trisMax": 5000
+      "trisMax": 5000,
+      "placement": "perimeter-north",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Metal012",
+        "Leather030"
+      ],
+      "sourcingKeys": [
+        "sf-medieval-weapon-rack-2",
+        "sf-viking-axe",
+        "ph-antique-estoc",
+        "tripo-heorot-weapon-rack"
+      ]
     },
     {
       "key": "drinking-horns",
       "nameRu": "Рога для мёда",
-      "nameEn": "Drinking horn stand",
-      "descEn": "iron stand holding three ornate silver-rimmed drinking horns",
-      "descRu": "Подставка с рогами для мёда",
+      "nameEn": "Silver-mounted drinking horn stand",
+      "descEn": "forged iron stand holding three curved polished ox-horn drinking vessels with hammered antique silver and bronze rim fittings, realistic PBR",
+      "descRu": "Кованая подставка с тремя полированными рогами для мёда в чеканной серебряно-бронзовой оправе",
       "role": "dressing",
-      "zone": "tables",
+      "zone": "feast tables / north porch",
       "sizeM": [
         0.4,
         0.3,
         0.4
       ],
-      "material": "horn, silver, iron",
+      "material": "polished ox horn, tarnished silver, bronze, forged iron",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 3000
+      "trisMax": 3000,
+      "placement": "perimeter-north-props",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal012",
+        "Metal008",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "sf-drinking-horn-grbavikrompir",
+        "sf-drinking-horn-diabolicmaggot"
+      ]
     },
     {
       "key": "rune-stone",
       "nameRu": "Рунный камень",
-      "nameEn": "Carved rune stone",
-      "descEn": "tall granite rune stone with a carved serpent band of runes, red paint traces",
-      "descRu": "Рунический камень у входа",
+      "nameEn": "Nordic carved granite rune stone",
+      "descEn": "tall weathered grey Scandinavian granite monolith with deeply chiseled serpent-band Younger Futhark runes, faded red-ochre pigment in crevices, lichen and snow cap, photogrammetry PBR",
+      "descRu": "Высокий гранитный рунический камень со змеиной лентой рун, следами охры, лишайником и снежной шапкой у входа в зал",
       "role": "hero",
-      "zone": "outside, snow",
+      "zone": "northwest snow shore / hall approach",
       "sizeM": [
         0.8,
         0.4,
         2.2
       ],
-      "material": "granite, paint",
+      "material": "weathered Nordic granite, red ochre pigment, lichen, packed snow",
       "priority": "P0",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 4500,
+      "placement": "perimeter-northwest",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rock058",
+        "Snow004",
+        "lichen_rock"
+      ],
+      "sourcingKeys": [
+        "sf-malstastenen-runestone",
+        "sf-bromma-runestone",
+        "sf-runestone-roberto-ortiz"
+      ]
     },
     {
       "key": "fur-pile",
       "nameRu": "Груда шкур",
-      "nameEn": "Pile of furs",
-      "descEn": "pile of wolf and bear pelts with a folded woollen cloak",
-      "descRu": "Груда волчьих и медвежьих шкур",
+      "nameEn": "Layered bear and wolf pelts",
+      "descEn": "realistic bundle of thick brown bearskin and grey wolf pelts stacked with a coarse dyed woollen cloak and leather straps, matte cloth/fur PBR",
+      "descRu": "Сложенные медвежьи и волчьи шкуры с грубым шерстяным плащом и кожаными ремнями",
       "role": "dressing",
-      "zone": "hall",
+      "zone": "hall benches / sled cargo / north porch",
       "sizeM": [
         1.2,
         1.0,
         0.5
       ],
-      "material": "fur, wool",
+      "material": "animal fur pelt, coarse woven wool, worn leather",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 4000,
+      "placement": "perimeter-north-east",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Fabric084",
+        "Fabric030",
+        "Leather030",
+        "wool_boucle"
+      ],
+      "sourcingKeys": [
+        "sf-bear-skin-rug"
+      ]
     },
     {
       "key": "iron-bound-chest",
       "nameRu": "Окованный сундук",
-      "nameEn": "Iron-bound chest",
-      "descEn": "heavy oak chest bound with iron straps and a large padlock",
-      "descRu": "Дубовый сундук в железных полосах",
+      "nameEn": "Mästermyr iron-bound oak chest",
+      "descEn": "heavy trapezoidal Viking oak sea-chest bound with riveted forged-iron straps, iron side lifting rings, and heavy padlock, weathered dark wood PBR",
+      "descRu": "Тяжёлый викингский сундук из тёмного дуба, окованный клёпаными железными полосами с замком",
       "role": "dressing",
-      "zone": "hall corners",
+      "zone": "hall corners / east jetty cargo",
       "sizeM": [
         1.0,
         0.6,
         0.7
       ],
-      "material": "oak, iron",
+      "material": "weathered oak, hammered dark iron, rust",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 2500
+      "trisMax": 3000,
+      "placement": "perimeter-north-east",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal038",
+        "Metal041B"
+      ],
+      "sourcingKeys": [
+        "sf-viking-chest-ellisrb",
+        "sf-medieval-chest-sousinho",
+        "ph-treasure-chest",
+        "tripo-heorot-iron-bound-chest"
+      ]
     },
     {
       "key": "keg-stack",
       "nameRu": "Бочонки",
-      "nameEn": "Stack of small kegs",
-      "descEn": "pyramid stack of small oak kegs lying on their sides",
-      "descRu": "Пирамида бочонков",
+      "nameEn": "Stacked oak ale kegs",
+      "descEn": "pyramid stack of small tarred-oak mead kegs lying on timber chocks with iron hoops, frost dusting on top staves, realistic PBR",
+      "descRu": "Пирамида малых дубовых бочонков на деревянных подкладках у стен и на пристани",
       "role": "dressing",
-      "zone": "hall corners",
+      "zone": "hall corners / east jetty",
       "sizeM": [
         1.0,
         0.6,
         0.9
       ],
-      "material": "oak, iron",
+      "material": "tarred oak, oxidized iron, frost",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 4000,
+      "placement": "perimeter-east-north",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood051",
+        "Metal038",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-barrels-01",
+        "ph-wine-barrel-01"
+      ]
     },
     {
       "key": "roasting-spit",
       "nameRu": "Вертел с кабаном",
-      "nameEn": "Boar on roasting spit",
-      "descEn": "whole roasted boar on an iron roasting spit between two forked supports over coals",
-      "descRu": "Кабан на вертеле",
+      "nameEn": "Roasting boar on forged iron spit",
+      "descEn": "whole hearth-roasted boar skewered on a hand-forged iron spit rod between forked iron supports over glowing charcoal embers, dark smoked PBR",
+      "descRu": "Целый зажаренный кабан на кованом железном вертеле между рогатинами над углями",
       "role": "hero",
-      "zone": "hall centre",
+      "zone": "hall centre hearth",
       "sizeM": [
         0.8,
         1.6,
         1.0
       ],
-      "material": "iron, meat, wood",
+      "material": "forged iron, browned roast hide, charred oak, glowing coals",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 5000
+      "trisMax": 5000,
+      "placement": "plate-baked + perimeter-courtyard",
+      "acquisition": "custom_tripo",
+      "materialIds": [
+        "Metal009",
+        "Metal038",
+        "burned_ground_01"
+      ],
+      "sourcingKeys": [
+        "tripo-heorot-roasting-spit"
+      ]
     },
     {
       "key": "hanging-cauldron",
       "nameRu": "Котёл на треноге",
-      "nameEn": "Cauldron on tripod",
-      "descEn": "black iron cauldron hanging from a chain on a wooden tripod over a small fire",
-      "descRu": "Котёл на треноге (пар — анимация)",
+      "nameEn": "Iron cauldron on timber tripod",
+      "descEn": "soot-blackened riveted iron cauldron hanging by forged chain from a lashed oak tripod over low coals with rising steam VFX",
+      "descRu": "Закопчённый клёпаный железный котёл на цепи и дубовой треноге над углями (пар — Niagara VFX)",
       "role": "animated",
-      "zone": "kitchen corner",
+      "zone": "north courtyard / cooking fire",
       "sizeM": [
         1.0,
         1.0,
         1.5
       ],
-      "material": "iron, wood",
+      "material": "blackened forged iron, weathered oak poles, iron chain",
       "priority": "P1",
       "symmetry": "axial",
-      "trisMax": 3500
+      "trisMax": 3500,
+      "placement": "perimeter-north-west",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Bark012",
+        "burned_ground_01"
+      ],
+      "sourcingKeys": [
+        "sf-iron-cauldron",
+        "ph-stone-fire-pit",
+        "tripo-heorot-hanging-cauldron"
+      ]
     },
     {
       "key": "wooden-bucket",
       "nameRu": "Деревянное ведро",
-      "nameEn": "Wooden bucket",
-      "descEn": "stave-built wooden bucket with rope handle, filled with water",
-      "descRu": "Ведро из клёпок",
+      "nameEn": "Stave-built wooden bucket",
+      "descEn": "weathered oak stave bucket bound with rusted iron straps and stiff frozen hemp rope bail, thin ice film inside, realistic 2K PBR",
+      "descRu": "Деревянное ведро из клёпок с железными обручами и обледеневшей верёвкой у причала",
       "role": "dressing",
-      "zone": "pier",
+      "zone": "east pier / courtyard",
       "sizeM": [
         0.35,
         0.35,
         0.4
       ],
-      "material": "wood, rope",
+      "material": "weathered oak, rusted iron, hemp rope, ice film",
       "priority": "P2",
       "symmetry": "axial",
-      "trisMax": 1500
+      "trisMax": 1500,
+      "placement": "perimeter-east-north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal041B",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-bucket-01",
+        "ph-wooden-bucket-02",
+        "tripo-heorot-wooden-bucket"
+      ]
     },
     {
       "key": "firewood-stack",
       "nameRu": "Поленница",
-      "nameEn": "Firewood stack",
-      "descEn": "neat stack of split firewood logs under a light dusting of snow",
-      "descRu": "Поленница под снегом",
+      "nameEn": "Snow-dusted split firewood stack",
+      "descEn": "stacked cord of split Nordic pine and birch firewood logs braced between timber stakes with packed snow drift along the top row, photoreal 2K PBR",
+      "descRu": "Поленница колотых сосновых и берёзовых дров под шапкой снега вдоль внешней стены зала",
       "role": "dressing",
-      "zone": "outside walls",
+      "zone": "outside hall walls (N/NW/NE)",
       "sizeM": [
         1.5,
         0.6,
         1.0
       ],
-      "material": "wood, snow",
+      "material": "split pine wood, birch bark, packed snow",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 4000,
+      "placement": "perimeter-north-west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "Bark014",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "sf-woodpile-apariciosilva",
+        "sf-small-wood-stack"
+      ]
     },
     {
       "key": "grain-sacks-norse",
       "nameRu": "Мешки с зерном",
-      "nameEn": "Wool grain sacks",
-      "descEn": "pile of rough woollen sacks of grain tied with cord",
-      "descRu": "Мешки с зерном",
+      "nameEn": "Coarse woven wool grain sacks",
+      "descEn": "slumped stack of heavy undyed rough linen and coarse wool provision sacks tied with tarred hemp cord, light frost along seams, realistic PBR",
+      "descRu": "Стопка грубых тканых мешков с припасами, перевязанных бечёвкой, у пристани и кладовой",
       "role": "dressing",
-      "zone": "storehouse",
+      "zone": "east jetty / north storehouse",
       "sizeM": [
         1.0,
         0.8,
         0.7
       ],
-      "material": "wool, cord",
+      "material": "coarse woven wool, linen burlap, hemp cord",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 3000
+      "trisMax": 3000,
+      "placement": "perimeter-east-north",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Fabric030",
+        "Fabric061",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "tripo-heorot-grain-sacks-norse",
+        "Fabric030",
+        "acg-rope001"
+      ]
     },
     {
       "key": "dane-banner",
       "nameRu": "Знамя данов",
-      "nameEn": "Danish woven banner",
-      "descEn": "hanging woven wool banner with a black raven on red, on a cross-pole",
-      "descRu": "Тканое знамя с вороном (колыхание — анимация)",
+      "nameEn": "Danish woven raven banner",
+      "descEn": "weathered madder-red heavy woven wool wall banner with frayed lower hem and stitched black Hrafnsmerki raven emblem on an iron-capped ash crossbar, animated WPO wind sway",
+      "descRu": "Тяжёлое тканое шерстяное знамя данов с чёрным вороном и обтрёпанной каймой (WPO-колыхание на ветру)",
       "role": "animated",
-      "zone": "hall walls",
+      "zone": "north hall facade / east pier posts",
       "sizeM": [
         1.0,
         0.1,
         1.8
       ],
-      "material": "wool, wood",
+      "material": "coarse red wool, dark linen applique, ash pole, iron caps",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 2000
+      "trisMax": 2200,
+      "placement": "perimeter-north-east",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Fabric085",
+        "Fabric030",
+        "Wood051",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "sf-medieval-banner-ejtam",
+        "sf-renaissance-hanging-banner"
+      ]
     },
     {
       "key": "antler-chandelier",
       "nameRu": "Светильник из рогов",
-      "nameEn": "Antler candle ring",
-      "descEn": "hanging iron ring chandelier decorated with antlers and tallow candles",
-      "descRu": "Подвесное кольцо с рогами и свечами",
+      "nameEn": "Stag-antler iron candle ring",
+      "descEn": "forged iron wheel chandelier hung by three chains, adorned with branching stag antlers and melted tallow candles, flickering warm glow under north porch eaves",
+      "descRu": "Кованое железное кольцо-паникадило с оленьими рогами и оплывшими свечами под навесом входа в Хеорот",
       "role": "animated",
-      "zone": "hall ceiling",
+      "zone": "north hall portal eaves",
       "sizeM": [
         1.2,
         1.2,
         0.8
       ],
-      "material": "iron, antler, wax",
+      "material": "forged iron, bone antler, beeswax tallow, emissive flame",
       "priority": "P1",
       "symmetry": "axial",
-      "trisMax": 5000
+      "trisMax": 5000,
+      "placement": "perimeter-north-portal",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "sf-large-antler-chandelier",
+        "ph-brass-candleholders"
+      ]
     },
     {
       "key": "wall-torch",
       "nameRu": "Настенный факел",
-      "nameEn": "Wall torch sconce",
-      "descEn": "iron wall sconce holding a burning pitch torch",
-      "descRu": "Факел в железном держателе (огонь — анимация)",
+      "nameEn": "Forged iron wall torch sconce",
+      "descEn": "hammered black wrought-iron wall bracket holding a tar-soaked pitch-pine torch wrapped in charred linen, paired with subtle Niagara flame & sparks",
+      "descRu": "Кованый настенный держатель с просмолённым факелом на столбах портала и частокола (огонь — Niagara VFX)",
       "role": "animated",
-      "zone": "hall walls",
+      "zone": "hall walls / portal posts / palisade",
       "sizeM": [
         0.3,
         0.4,
         0.8
       ],
-      "material": "iron, wood, fire",
+      "material": "forged iron, tarred pine, charred rag, flame VFX",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 1500
+      "trisMax": 1800,
+      "placement": "perimeter-north-east",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "sf-medieval-wall-torch",
+        "fab-stylish-fire-vfx",
+        "tripo-heorot-wall-torch"
+      ]
     },
     {
       "key": "mooring-post",
       "nameRu": "Причальный столб",
-      "nameEn": "Pier mooring post",
-      "descEn": "thick carved wooden mooring post with a frozen rope and icicles",
-      "descRu": "Причальный столб с обледеневшим канатом",
+      "nameEn": "Frosted oak pier mooring post",
+      "descEn": "thick adze-cut tarred oak bollard post wrapped with frozen hemp mooring hawser, iron ring cleat, snow cap and translucent icicles, realistic PBR",
+      "descRu": "Массивный просмолённый причальный столб с обледеневшим канатом, железным кольцом и сосульками",
       "role": "dressing",
-      "zone": "pier",
+      "zone": "east fjord pier (+X)",
       "sizeM": [
         0.5,
         0.5,
         1.4
       ],
-      "material": "wood, rope, ice",
+      "material": "tarred oak, frozen hemp rope, oxidized iron, clear ice",
       "priority": "P1",
       "symmetry": "axial",
-      "trisMax": 2500
+      "trisMax": 2500,
+      "placement": "perimeter-east-jetty",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Wood051",
+        "Rope003",
+        "Ice003",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "tripo-heorot-mooring-post",
+        "ph-modular-wooden-pier",
+        "acg-rope003"
+      ]
     },
     {
       "key": "faering-boat",
       "nameRu": "Лодка-фэринг",
-      "nameEn": "Small Norse faering boat",
-      "descEn": "small clinker-built Norse faering rowing boat with two oars, snow on the thwarts",
-      "descRu": "Малая норманнская лодка",
+      "nameEn": "Clinker-built Norse faering boat",
+      "descEn": "small weathered clinker-built Nordic four-oared wooden rowing boat pulled half ashore onto snowy basalt shingle with two wooden oars and snow drifted in the bilge, photoreal PBR",
+      "descRu": "Малая клинкерная скандинавская лодка-фэринг с вёслами, вытащенная на заснеженный берег фьорда",
       "role": "dressing",
-      "zone": "shore",
+      "zone": "southwest/east icy shore",
       "sizeM": [
         1.4,
         4.5,
         0.9
       ],
-      "material": "tarred wood, snow",
+      "material": "tarred clinker pine, weathered oars, iron nails, packed snow",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 5000
+      "trisMax": 6000,
+      "placement": "perimeter-east-south-shore",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "sf-old-boat-donnichols",
+        "sf-wooden-boat-donnichols"
+      ]
     },
     {
       "key": "net-drying-rack",
       "nameRu": "Сушилка сетей",
-      "nameEn": "Fishing net drying rack",
-      "descEn": "wooden A-frame rack with fishing nets and dried fish hanging",
-      "descRu": "Рама с сетями и вяленой рыбой",
+      "nameEn": "Nordic fishing net drying rack",
+      "descEn": "lashed driftwood and pine A-frame drying rack draped with frost-stiffened knotted hemp fishing nets and hanging air-dried Arctic cod stockfish",
+      "descRu": "Деревянная А-образная рама на берегу с обледеневшими рыбацкими сетями и вяленой треской",
       "role": "dressing",
-      "zone": "shore",
+      "zone": "east/northeast icy shore",
       "sizeM": [
         2.0,
         0.8,
         1.8
       ],
-      "material": "wood, net, fish",
+      "material": "weathered pine poles, knotted hemp net, frost, dried fish",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 5000
+      "trisMax": 4500,
+      "placement": "perimeter-northeast-shore",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Bark012",
+        "Net001A",
+        "Net002B",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "acg-net001a",
+        "acg-net002b",
+        "acg-rope001"
+      ]
     },
     {
       "key": "snow-boulder",
       "nameRu": "Заснеженный валун",
-      "nameEn": "Snow-capped boulder",
-      "descEn": "dark granite boulder with a thick snow cap and icicles",
-      "descRu": "Валун под снежной шапкой",
+      "nameEn": "Snow-capped dark basalt boulder",
+      "descEn": "angular wet dark Nordic basalt/granite coastal boulder with thick wind-packed snow cap on top faces and ice glaze near base, photoreal 2K PBR",
+      "descRu": "Тёмный влажный базальтово-гранитный валун с плотной снежной шапкой и обледенением у основания",
       "role": "backdrop",
-      "zone": "icy shore (left)",
+      "zone": "west icy shore (-X) & south cliff margin",
       "sizeM": [
         1.8,
         1.5,
         1.2
       ],
-      "material": "granite, snow, ice",
+      "material": "dark basalt rock, packed snow, frozen spray glaze",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 4000,
+      "placement": "perimeter-west-south",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock035",
+        "Rock058",
+        "Snow004",
+        "Ice003"
+      ],
+      "sourcingKeys": [
+        "ph-boulder-01",
+        "ph-coast-rocks-01",
+        "ph-coast-rocks-02",
+        "tripo-heorot-snow-boulder"
+      ]
     },
     {
       "key": "ice-shards",
       "nameRu": "Ледяные глыбы",
-      "nameEn": "Ice shard cluster",
-      "descEn": "cluster of jagged translucent blue ice shards breaking through snow",
-      "descRu": "Ледяные осколки на берегу",
+      "nameEn": "Jagged arctic sea-ice shard cluster",
+      "descEn": "thrust pressure-ridge cluster of jagged translucent arctic cyan-blue glacial ice slabs and frost-white snow crusts jutting from frozen fjord water, subsurface-like PBR",
+      "descRu": "Торосы и острые полупрозрачные глыбы арктического сине-голубого льда, вздымающиеся у западного берега фьорда",
       "role": "backdrop",
-      "zone": "frozen water (left)",
+      "zone": "west/southwest frozen fjord (-X/+Y)",
       "sizeM": [
         1.5,
         1.2,
         1.0
       ],
-      "material": "ice, snow",
+      "material": "translucent glacial blue ice, white frost crust, snow",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 4000,
+      "placement": "perimeter-west-southwest",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Ice003",
+        "Ice002",
+        "Snow014"
+      ],
+      "sourcingKeys": [
+        "sf-svalbard-iceberg",
+        "acg-ice003",
+        "acg-ice002"
+      ]
     },
     {
       "key": "snowy-pine",
       "nameRu": "Заснеженная ель",
-      "nameEn": "Snow-laden pine",
-      "descEn": "dark spruce pine tree heavy with snow on its branches",
-      "descRu": "Ель под снегом",
+      "nameEn": "Snow-laden Nordic spruce pine",
+      "descEn": "tall wind-weathered Norway spruce / Nordic Scots pine with dark fissured bark and heavy snow-laden downward-drooping needle boughs, realistic alpha-card foliage PBR (WPO wind sway)",
+      "descRu": "Высокая северная ель/сосна с тёмной корой и тяжёлыми заснеженными лапами хвои по северо-западному и северо-восточному флангам",
       "role": "backdrop",
-      "zone": "around the hall",
+      "zone": "NW / N / NE outer perimeter flanks",
       "sizeM": [
         3.0,
         3.0,
         6.0
       ],
-      "material": "foliage, snow, bark",
-      "priority": "P1",
+      "material": "conifer bark, dark spruce needles, heavy snow boughs",
+      "priority": "P0",
       "symmetry": "axial",
-      "trisMax": 6000
+      "trisMax": 45000,
+      "placement": "perimeter-nw-n-ne",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark014",
+        "pine_bark",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "ph-fir-tree-01",
+        "ph-pine-tree-01",
+        "ph-fir-sapling-medium",
+        "fab-fantasy-forest"
+      ]
     },
     {
       "key": "grendel-arm-trophy",
       "nameRu": "Лапа Гренделя",
-      "nameEn": "Grendel's arm trophy",
-      "descEn": "huge clawed monstrous arm torn off and hung from an iron hook on a wooden beam, dark scaly skin",
-      "descRu": "Трофей — оторванная лапа Гренделя над дверью",
+      "nameEn": "Grendel's clawed arm trophy",
+      "descEn": "monstrous gnarled dark-scaled clawed arm of Grendel suspended by a forged iron hook and chain from a snow-dusted carved oak beam frame, iconic Beowulf centerpiece, weathered PBR",
+      "descRu": "Культовый трофей Беовульфа — чудовищная когтистая лапа Гренделя на кованом крюке под балкой портала Хеорота",
       "role": "hero",
-      "zone": "hall gable",
+      "zone": "north hall gable / portal",
       "sizeM": [
         0.8,
         0.5,
         2.2
       ],
-      "material": "scaly skin, claws, iron, wood",
+      "material": "dark gnarled monster hide, horn claws, forged iron hook, dark oak",
       "priority": "P0",
       "symmetry": "asymmetric",
-      "trisMax": 6000
+      "trisMax": 6000,
+      "placement": "perimeter-north-portal",
+      "acquisition": "custom_tripo",
+      "materialIds": [
+        "Wood051",
+        "Metal038",
+        "skin"
+      ],
+      "sourcingKeys": [
+        "tripo-heorot-grendel-arm-trophy"
+      ]
     },
     {
       "key": "treasure-hoard",
       "nameRu": "Груда сокровищ",
-      "nameEn": "Gold treasure hoard",
-      "descEn": "pile of gold arm-rings, cups, coins and a jewelled helmet on a fur",
-      "descRu": "Дары конунга: кольца, кубки, монеты",
+      "nameEn": "Hrothgar's gold ring-hoard",
+      "descEn": "Anglo-Saxon royal gift hoard of hammered antique gold arm-rings, torcs, silver-gilt goblets, hack-silver coins, and dark garnet clasps laid over a wolf pelt",
+      "descRu": "Дары конунга Хротгара: кованые золотые браслеты, гривны, кубки и монеты на волчьей шкуре",
       "role": "hero",
-      "zone": "throne dais",
+      "zone": "throne dais / north portal alcove",
       "sizeM": [
         1.0,
         0.8,
         0.6
       ],
-      "material": "gold, gems, fur",
+      "material": "antique hammered gold, bronze, tarnished silver, wolf pelt",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 6000
+      "trisMax": 5000,
+      "placement": "perimeter-north-portal",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal042A",
+        "Metal048A",
+        "Metal008",
+        "Fabric084"
+      ],
+      "sourcingKeys": [
+        "ph-brass-goblets",
+        "ph-treasure-chest",
+        "sf-bear-skin-rug"
+      ]
     },
     {
       "key": "smith-anvil",
       "nameRu": "Наковальня",
-      "nameEn": "Smith's anvil",
-      "descEn": "iron anvil on a tree-stump base with tongs and hammer",
-      "descRu": "Наковальня на пне с клещами",
+      "nameEn": "Viking smith anvil on oak stump",
+      "descEn": "forged dark-iron Viking blacksmith anvil spiked into a massive bark-clad oak stump with iron tongs and cross-pein forging hammer, realistic PBR",
+      "descRu": "Кованая кузнечная наковальня на массивном дубовом пне с клещами и молотом у северной пристройки",
       "role": "dressing",
-      "zone": "outbuilding",
+      "zone": "northeast outbuilding / courtyard",
       "sizeM": [
         0.6,
         0.4,
         0.8
       ],
-      "material": "iron, wood",
+      "material": "forged dark iron, weathered oak stump, bark",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 3000
+      "trisMax": 3500,
+      "placement": "perimeter-northeast",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal009",
+        "Metal038",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "sf-blacksmith-anvil",
+        "ph-tree-stump-01",
+        "ph-cross-pein-hammer"
+      ]
     },
     {
       "key": "warp-loom",
       "nameRu": "Ткацкий станок",
-      "nameEn": "Warp-weighted loom",
-      "descEn": "upright Norse warp-weighted loom with stone loom weights and half-woven red cloth",
-      "descRu": "Вертикальный станок с грузилами",
+      "nameEn": "Norse warp-weighted loom",
+      "descEn": "upright early-medieval Norse oak warp-weighted loom with hanging perforated stone loom weights and half-woven madder-red woollen tapestry, realistic PBR",
+      "descRu": "Вертикальный скандинавский ткацкий станок с каменными грузилами и недотканным красным шерстяным полотном",
       "role": "dressing",
-      "zone": "women's corner",
+      "zone": "hall side aisle / north interior",
       "sizeM": [
         1.8,
         0.6,
         2.0
       ],
-      "material": "wood, wool, stone",
+      "material": "weathered oak, coarse red wool, rough stone weights",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 4000,
+      "placement": "perimeter-north-interior",
+      "acquisition": "custom_tripo",
+      "materialIds": [
+        "Wood051",
+        "Fabric085",
+        "Rock058"
+      ],
+      "sourcingKeys": [
+        "tripo-heorot-warp-loom"
+      ]
     },
     {
       "key": "three-leg-stool",
       "nameRu": "Табурет",
-      "nameEn": "Three-legged stool",
-      "descEn": "simple three-legged wooden stool with a round seat",
-      "descRu": "Трёхногий табурет",
+      "nameEn": "Hewn three-legged oak stool",
+      "descEn": "rustic hand-hewn three-legged oak wooden stool with thick split seat and worn mortise pegs, realistic 2K PBR",
+      "descRu": "Простой рубленный трёхногий дубовый табурет со следами тесла",
       "role": "dressing",
-      "zone": "hall",
+      "zone": "hall / north porch",
       "sizeM": [
         0.4,
         0.4,
         0.45
       ],
-      "material": "wood",
+      "material": "aged smoked oak",
       "priority": "P2",
       "symmetry": "axial",
-      "trisMax": 1200
+      "trisMax": 1500,
+      "placement": "perimeter-north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "wood_table_worn"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-stool-02",
+        "ph-wooden-stool-01"
+      ]
     },
     {
       "key": "helmet-stand",
       "nameRu": "Шлем на стойке",
-      "nameEn": "Helmet on stand",
-      "descEn": "Anglo-Saxon crested face-mask helmet (Sutton Hoo style) on a wooden stand with mail shirt",
-      "descRu": "Шлем в стиле Саттон-Ху на стойке с кольчугой",
+      "nameEn": "Migration-period crested helmet on stand",
+      "descEn": "Anglo-Saxon / Vendel crested iron and gilded-bronze helmet with riveted chainmail aventail displayed on a carved dark oak armor stand, photoreal PBR",
+      "descRu": "Шлем вендельского / Саттон-Ху типа из воронёного железа и бронзы с бармицей на дубовой стойке",
       "role": "hero",
-      "zone": "throne dais",
+      "zone": "throne dais / north portal",
       "sizeM": [
         0.5,
         0.4,
         1.6
       ],
-      "material": "iron, bronze, wood",
+      "material": "blued steel, antique bronze, antique gold trim, dark oak",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 5000
+      "trisMax": 5500,
+      "placement": "perimeter-north-portal",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Metal008",
+        "Metal042A",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "sf-early-medieval-nasal-helmet",
+        "sf-viking-berserk-helmet"
+      ]
     },
     {
       "key": "axe-chopping-block",
       "nameRu": "Колода с топором",
-      "nameEn": "Axe in chopping block",
-      "descEn": "thick chopping block stump with a bearded axe stuck in it and wood chips",
-      "descRu": "Колода для рубки с воткнутым топором",
+      "nameEn": "Bearded axe in chopping stump",
+      "descEn": "massive snow-dusted pine chopping block stump with a forged Viking bearded axe wedged into the split top grain and scattered wood chips around base, photoreal 2K PBR",
+      "descRu": "Заснеженная дубовая колода для рубки дров с воткнутым кованым бородовидным топором и щепой",
       "role": "dressing",
-      "zone": "outside",
+      "zone": "outside hall walls (NW/NE)",
       "sizeM": [
         0.6,
         0.6,
         0.9
       ],
-      "material": "wood, iron",
+      "material": "pine bark, split wood, forged steel, snow",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 2500
+      "trisMax": 2500,
+      "placement": "perimeter-northwest",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Bark012",
+        "Metal009",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "ph-tree-stump-01",
+        "ph-wooden-axe-02",
+        "sf-viking-axe",
+        "tripo-heorot-axe-chopping-block"
+      ]
     },
     {
       "key": "feast-platter",
       "nameRu": "Блюдо пира",
-      "nameEn": "Feast platter",
-      "descEn": "wooden trencher board with roasted meats, bread loaves and apples",
-      "descRu": "Деревянное блюдо с мясом и хлебом",
+      "nameEn": "Carved oak feast trencher platter",
+      "descEn": "thick carved wooden trencher board heaped with roast venison, dark rye bread loaves, wooden bowls and winter apples, realistic PBR",
+      "descRu": "Резное деревянное блюдо с жареным мясом, ржаным хлебом и яблоками на пиршественном столе",
       "role": "dressing",
-      "zone": "tables",
+      "zone": "feast tables",
       "sizeM": [
         0.6,
         0.4,
         0.2
       ],
-      "material": "wood, food",
+      "material": "carved oak, bread crust, roast meat, apples",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 3000
+      "trisMax": 3000,
+      "placement": "perimeter-north-props",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph-carved-wooden-plate",
+        "ph-wooden-bowl-01",
+        "ph-food-apple-01",
+        "tripo-heorot-feast-platter"
+      ]
     },
     {
       "key": "scop-lyre",
       "nameRu": "Лира скопа",
-      "nameEn": "Anglo-Saxon lyre",
-      "descEn": "Anglo-Saxon round lyre with six strings resting on a stand",
-      "descRu": "Англосаксонская лира сказителя",
+      "nameEn": "Anglo-Saxon round scop lyre",
+      "descEn": "historical six-string Anglo-Saxon / Sutton Hoo round maple lyre with carved bird-head escutcheons, bronze rivets and gut strings resting on a wooden stand, realistic PBR",
+      "descRu": "Англосаксонская шестиструнная лира сказителя-скопа с бронзовыми накладками на подставке",
       "role": "dressing",
-      "zone": "hall",
+      "zone": "hall dais / north porch",
       "sizeM": [
         0.25,
         0.1,
         0.8
       ],
-      "material": "maple, gut strings",
+      "material": "aged maple wood, bronze fittings, gut strings",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 2000
+      "trisMax": 2000,
+      "placement": "perimeter-north-interior",
+      "acquisition": "custom_tripo",
+      "materialIds": [
+        "Wood051",
+        "Metal008"
+      ],
+      "sourcingKeys": [
+        "tripo-heorot-scop-lyre"
+      ]
     },
     {
       "key": "wooden-sled",
       "nameRu": "Сани",
-      "nameEn": "Wooden sled",
-      "descEn": "Norse wooden cargo sled with carved runners loaded with furs and a barrel",
-      "descRu": "Грузовые сани с поклажей",
+      "nameEn": "Norse timber cargo sled",
+      "descEn": "weathered Norse wooden cargo sledge with iron-shod curved runners, lashed rope harness, wolf pelts and oak supply barrel, dusted with snow, realistic PBR",
+      "descRu": "Скандинавские грузовые сани на окованных полозьях со шкурами и бочонком на снегу у зала",
       "role": "dressing",
-      "zone": "snowfield",
+      "zone": "NW/NE snowy approach",
       "sizeM": [
         1.0,
         2.0,
         0.8
       ],
-      "material": "wood, fur",
+      "material": "weathered pine, iron runners, hemp rope, fur, snow",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 4500,
+      "placement": "perimeter-northwest",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal038",
+        "Rope001",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "sf-wooden-sled-julialemke",
+        "ph-wooden-barrels-01"
+      ]
     },
     {
       "key": "stone-cairn",
       "nameRu": "Каменная пирамидка",
-      "nameEn": "Stone cairn",
-      "descEn": "stacked stone cairn with snow and a raven feather offering",
-      "descRu": "Сложенная пирамидка камней",
+      "nameEn": "Nordic coastal stone cairn",
+      "descEn": "stacked cairn of flat frost-rimed dark Nordic basalt slabs with wind-packed snow wedges and frozen lichen, realistic PBR",
+      "descRu": "Сложенная из плоских тёмных базальтовых камней береговая пирамидка-ориентир в инее и снегу",
       "role": "backdrop",
-      "zone": "shore",
+      "zone": "west/southwest icy headland",
       "sizeM": [
         0.8,
         0.8,
         1.2
       ],
-      "material": "stone, snow",
+      "material": "dark basalt slabs, lichen, packed snow",
       "priority": "P2",
       "symmetry": "axial",
-      "trisMax": 3000
+      "trisMax": 3000,
+      "placement": "perimeter-west",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Rock035",
+        "Rock058",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "ph-stone-01",
+        "ph-rock-07",
+        "tripo-heorot-stone-cairn"
+      ]
+    },
+    {
+      "key": "hall-gable-facade",
+      "nameRu": "Фронтон и стены медового зала",
+      "nameEn": "Viking stave mead-hall gable facade",
+      "descEn": "monumental Dark-Age Nordic stave-and-plank mead hall gable elevation for the north diorama backdrop, steep tarred wood-shingle roof weighted with drifted snow, carved vertical plank walls, timber buttresses, and warm amber hearth-glow louvres beneath the smoke ridge, photoreal 2K PBR",
+      "descRu": "Монументальный северный фасад и щипцовая крыша медового зала Хеорот со скандинавским гонтом под снегом, резными досками и тёплым свечением очага из-под конька (северная доминанта диорамы — аналог дворца Marmoreal)",
+      "role": "backdrop",
+      "zone": "north apron (-Y, far backdrop)",
+      "sizeM": [
+        7.5,
+        2.8,
+        7.2
+      ],
+      "material": "charred pine planks, weathered wood shingles, packed snow, iron straps, warm emissive louvres",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 28000,
+      "placement": "perimeter-north-backdrop",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "WoodSiding001",
+        "WoodSiding011",
+        "Planks023A",
+        "Snow004",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "sf-nordic-longhouse",
+        "sf-heddal-stavkirke",
+        "acg-woodsiding001",
+        "acg-woodsiding011",
+        "acg-snow004"
+      ]
+    },
+    {
+      "key": "dragon-roof-ridge",
+      "nameRu": "Резной драконий конёк крыши",
+      "nameEn": "Carved dragon-head roof ridge finials",
+      "descEn": "crossed dark tarred-oak Viking gable bargeboards terminating in snarling Urnes-style dragon heads and carved ridge cresting dusted with frost, mounted atop the north hall gable, photoreal PBR",
+      "descRu": "Перекрещённые причелины с резными драконьими головами и гребнем на коньке крыши Хеорота (главный силуэтный маркер северной кромки на K1)",
+      "role": "hero",
+      "zone": "north apron roof ridge (-Y)",
+      "sizeM": [
+        1.6,
+        0.6,
+        2.4
+      ],
+      "material": "tarred carved oak, frost glaze, iron spikes",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 9000,
+      "placement": "perimeter-north-backdrop",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood051",
+        "Bark012",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "sf-dragon-wood-carving",
+        "sf-viking-nose-carvings",
+        "sf-heddal-stavkirke"
+      ]
+    },
+    {
+      "key": "hall-door-panel",
+      "nameRu": "Окованная дверь зала (механика дверей)",
+      "nameEn": "Iron-banded oak hall door leaf (open/closed mechanic)",
+      "descEn": "heavy red-ochre stained and charred dark-oak plank door bound with forged wrought-iron hinge straps, rivets and iron ring pull; supports both diorama north-portal doors and compact board-threshold interactive door tokens (open swung 85° vs closed barrier for Heorot's 3-door movement & line-of-sight mechanic)",
+      "descRu": "Массивная дубовая дверь красно-охристого тона в кованых железных полосах с кольцом — используется на северном портале и как компактный интерактивный токен 3 дверей Хеорота (открыто/закрыто, блокирует ход и линию видимости)",
+      "role": "animated",
+      "zone": "hall thresholds (4 entrances, 3 door tokens) + north portal",
+      "sizeM": [
+        1.2,
+        0.2,
+        2.3
+      ],
+      "material": "red-stained weathered oak, hammered wrought iron, iron rivets",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter-north-portal + gameplay-door-token",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Planks039",
+        "Metal038",
+        "Metal041B"
+      ],
+      "sourcingKeys": [
+        "sf-viking-door-kitnorthman",
+        "ph-large-castle-door",
+        "sf-old-wood-door"
+      ]
+    },
+    {
+      "key": "hall-doorframe-portal",
+      "nameRu": "Резной портал входа",
+      "nameEn": "Carved timber mead-hall doorway portal",
+      "descEn": "massive post-and-lintel Viking hall entrance portal with Urnes dragon-interlace carved oak jambs, heavy stone threshold step, frost-dusted eaves and recessed warm hearth glow behind the doorway",
+      "descRu": "Мощный резной дубовый портал входа в зал Хротгара с каменным порогом и тёплым золотым свечением изнутри",
+      "role": "hero",
+      "zone": "north apron centre (-Y)",
+      "sizeM": [
+        2.4,
+        0.8,
+        3.4
+      ],
+      "material": "carved dark oak, wrought iron brackets, weathered stone threshold, snow",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 8000,
+      "placement": "perimeter-north-portal",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood051",
+        "PavingStones138",
+        "Metal038",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "ph-large-castle-door",
+        "sf-viking-door-kitnorthman",
+        "sf-viking-nose-carvings",
+        "innerscene-arched-entry-door"
+      ]
+    },
+    {
+      "key": "timber-palisade-wall",
+      "nameRu": "Бревенчатый частокол двора",
+      "nameEn": "Sharpened-log Nordic timber palisade",
+      "descEn": "weathered Nordic defensive log palisade section of sharpened pine trunks lashed with iron-pegged crossbeams and heavy snow caps along the top tips, framing the north-east and north-west yard",
+      "descRu": "Секция оборонительного бревенчатого частокола с заострёнными заснеженными верхушками вдоль двора и выхода к причалу",
+      "role": "backdrop",
+      "zone": "NW / NE / E outer courtyard",
+      "sizeM": [
+        3.2,
+        0.6,
+        2.6
+      ],
+      "material": "weathered pine logs, bark, frost, packed snow",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter-nw-ne-east",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Bark012",
+        "Bark014",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "fab-free-palisade-logs",
+        "acg-bark014"
+      ]
+    },
+    {
+      "key": "wooden-jetty-section",
+      "nameRu": "Секция деревянного причала",
+      "nameEn": "Frosted Viking timber fjord jetty",
+      "descEn": "weathered dark tarred-oak pier decking on rough timber pilings with cross-bracing, iron bolts, snow patches along plank seams and glazed ice waterline collar, photoreal PBR",
+      "descRu": "Модульная секция тёмного просмолённого деревянного причала на сваях с наледью и снегом в щелях досок — основа восточного фланга фьорда",
+      "role": "backdrop",
+      "zone": "east apron (+X, fjord jetty)",
+      "sizeM": [
+        3.5,
+        2.4,
+        1.4
+      ],
+      "material": "weathered dark deck planks, tarred pilings, ice collar, packed snow",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 6000,
+      "placement": "perimeter-east-jetty",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "weathered_planks",
+        "Ice003",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "ph-modular-wooden-pier",
+        "sf-simple-wooden-pier",
+        "fab-dock-pier"
+      ]
+    },
+    {
+      "key": "basalt-cliff-south",
+      "nameRu": "Базальтовый обрыв южного края",
+      "nameEn": "Low south columnar basalt cliff escarpment",
+      "descEn": "dark fractured wet Nordic basalt cliff skirt lining the south near-band drop below the tray top (protrusion strictly <= 25 UU above tray top, falling down to -260 UU into icy fjord mist), snow-dusted ledges and hanging icicles, photoreal PBR",
+      "descRu": "Южный обрыв из тёмного колотого базальта со снежными карнизами (строго <= 25 UU над подносом, уходит вниз до -260 UU в туман фьорда — аналог обрыва Marmoreal)",
+      "role": "backdrop",
+      "zone": "south near-band apron (+Y, <= 25 UU cap)",
+      "sizeM": [
+        4.0,
+        1.8,
+        0.75
+      ],
+      "material": "wet dark basalt cliff, fractured granite, packed snow ledges, icicles",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 8000,
+      "placement": "perimeter-south-nearband",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Rock035",
+        "Rock020",
+        "Rock058",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "ph-coastal-cliff-01",
+        "ph-coastal-cliff-02",
+        "ph-rock-face-01",
+        "fab-rock-pack-vol01"
+      ]
+    },
+    {
+      "key": "fjord-crag-west",
+      "nameRu": "Западные базальтовые утёсы фьорда",
+      "nameEn": "Snowy west fjord basalt crag",
+      "descEn": "jagged dark wet coastal basalt headland outcrop with angular rock strata, wind-scoured snow ledges and icy sea-spray glaze framing the west frozen shoreline, photoreal 2K PBR",
+      "descRu": "Тёмные влажные скалы-утёсы западного берега фьорда со снежными полками и наледью (продолжают скальный край на доске)",
+      "role": "backdrop",
+      "zone": "west / northwest fjord crags (-X)",
+      "sizeM": [
+        3.4,
+        2.8,
+        4.2
+      ],
+      "material": "dark basalt strata, wet coastal stone, wind-packed snow, ice glaze",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 10000,
+      "placement": "perimeter-west-crags",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock035",
+        "seaside_rock",
+        "cliff_side",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "ph-coastal-cliff-04",
+        "ph-rock-face-02",
+        "ph-coast-land-rocks-02",
+        "ph-coast-land-rocks-03"
+      ]
+    },
+    {
+      "key": "drift-ice-floe",
+      "nameRu": "Дрейфующая льдина фьорда",
+      "nameEn": "Fractured fjord sea-ice floe",
+      "descEn": "low tabular fractured arctic sea-ice floe with rough snow-crusted top, translucent cyan-blue undercut waterline edge and slush rim, slow bobbing sway in dark fjord water",
+      "descRu": "Плоская расколотая морская льдина со снежной коркой и бирюзовым подтаявшим краем в ледяной воде фьорда (лёгкое покачивание)",
+      "role": "animated",
+      "zone": "SW / W / SE icy fjord water",
+      "sizeM": [
+        2.8,
+        2.2,
+        0.35
+      ],
+      "material": "translucent arctic sea ice, rough frost snow crust",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 2500,
+      "placement": "perimeter-west-south-east-water",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Ice003",
+        "Ice002",
+        "Snow014"
+      ],
+      "sourcingKeys": [
+        "sf-svalbard-iceberg",
+        "acg-ice003",
+        "acg-snow014"
+      ]
+    },
+    {
+      "key": "outdoor-fire-pyre",
+      "nameRu": "Уличное кострище-маяк",
+      "nameEn": "Nordic coastal iron-cage fire pyre",
+      "descEn": "wide stone-ringed Nordic coastal signal fire-pyre with iron grate basket, stacked burning pine logs, glowing ember bed and rising sparks, anchoring the east jetty and shore light pools",
+      "descRu": "Широкое каменное кострище с железной решёткой и пылающими брёвнами на пристани и мысу (источник тёплых локальных пулов света)",
+      "role": "animated",
+      "zone": "NE shore / E jetty / SE dock",
+      "sizeM": [
+        1.2,
+        1.2,
+        1.6
+      ],
+      "material": "soot-stained stone ring, hammered iron grate, burning pine logs, embers",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 4500,
+      "placement": "perimeter-ne-east-se",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "PavingStones138",
+        "burned_ground_01"
+      ],
+      "sourcingKeys": [
+        "ph-stone-fire-pit",
+        "sf-fire-pit-brazier",
+        "fab-campfire-stone-pack",
+        "fab-stylish-fire-vfx"
+      ]
+    },
+    {
+      "key": "stag-skull-trophy",
+      "nameRu": "Череп и рога оленя над входом",
+      "nameEn": "Monumental hart skull & antlers trophy",
+      "descEn": "weathered bone-white royal stag skull with sweeping multi-point antlers mounted on a carved oak shield plaque over Heorot's north lintel — literal heraldry of Heorot ('Hall of the Hart')",
+      "descRu": "Выбеленный череп благородного оленя с раскидистыми рогами на дубовом щите над входом — буквальный геральдический символ «Хеорота» (Чертога Оленя)",
+      "role": "hero",
+      "zone": "north hall portal lintel (-Y)",
+      "sizeM": [
+        1.4,
+        0.6,
+        1.1
+      ],
+      "material": "weathered bone skull, dark antler horn, carved oak mount, iron spikes",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 5000,
+      "placement": "perimeter-north-portal",
+      "acquisition": "custom_tripo",
+      "materialIds": [
+        "Wood051",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "sf-large-antler-chandelier"
+      ]
+    },
+    {
+      "key": "snowdrift-bank",
+      "nameRu": "Наметённый сугроб",
+      "nameEn": "Wind-sculpted snowdrift bank",
+      "descEn": "low wind-carved sastrugi snowdrift mound banking seamlessly against palisades, boulder bases, and along the south near-band tray edge (<= 18 UU), subtle sparkle micro-roughness PBR",
+      "descRu": "Низкий выдутый ветром сугроб со снежной рябью вдоль частокола, скал и южной кромки подноса (<= 18 UU, не перекрывает поле)",
+      "role": "backdrop",
+      "zone": "N / W / S / E snow transitions",
+      "sizeM": [
+        2.4,
+        1.4,
+        0.55
+      ],
+      "material": "wind-packed snow, fine frost crystals",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 1800,
+      "placement": "perimeter-all-aprons",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Snow008A",
+        "Snow004",
+        "snow_02"
+      ],
+      "sourcingKeys": [
+        "acg-snow008a",
+        "acg-snow004",
+        "ph-tex-snow-02"
+      ]
+    },
+    {
+      "key": "windbent-deadwood-pine",
+      "nameRu": "Сухостойная северная сосна",
+      "nameEn": "Wind-bent frosted deadwood pine",
+      "descEn": "gnarled silver-grey wind-twisted dead Nordic pine trunk with exposed roots and snow-crusted dead boughs gripping the west basalt crags, dramatic jagged silhouette",
+      "descRu": "Искривлённая ветрами сухостойная северная сосна с оголёнными корнями и инеем на западном скалистом мысу",
+      "role": "backdrop",
+      "zone": "west / northwest rocky headland (-X)",
+      "sizeM": [
+        2.2,
+        1.8,
+        4.5
+      ],
+      "material": "silvered weathered pine deadwood, frozen bark, snow patches",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 8000,
+      "placement": "perimeter-west-nw",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "pine_bark",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "ph-dead-tree-trunk",
+        "ph-dead-tree-trunk-02",
+        "ph-pine-roots",
+        "ph-dry-branches-medium-01"
+      ]
+    },
+    {
+      "key": "frozen-shore-piling",
+      "nameRu": "Обледеневшие сваи у берега",
+      "nameEn": "Ice-encrusted fjord shore pilings",
+      "descEn": "cluster of weathered tarred-pine jetty pilings and angled ice-breaker stakes rising from dark slushy fjord water with thick white ice collars and icicles (low <= 22 UU stub variant for south near-band)",
+      "descRu": "Группа просмолённых береговых свай и ледорезов с ледяными воротниками у кромки фьорда (низкий вариант <= 22 UU для южной полосы)",
+      "role": "dressing",
+      "zone": "east jetty / south-east & south-west water edge",
+      "sizeM": [
+        0.45,
+        0.45,
+        1.8
+      ],
+      "material": "wet tarred pine, translucent sea ice collar, frozen rope",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2000,
+      "placement": "perimeter-east-south-water",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Bark012",
+        "Ice003",
+        "Rope003"
+      ],
+      "sourcingKeys": [
+        "ph-modular-wooden-pier",
+        "acg-ice003",
+        "acg-rope003"
+      ]
+    },
+    {
+      "key": "shield-wall-rack",
+      "nameRu": "Ряд щитов на стене зала",
+      "nameEn": "Mounted Viking shield-wall display rail",
+      "descEn": "horizontal dark oak mounting rail hung with four overlapping battle-scarred Viking round shields painted in weathered madder red, ochre yellow, bone white and slate blue, frost along top rims",
+      "descRu": "Дубовый брус с четырьмя перекрывающимися боевыми круглыми щитами на фасаде Хеорота и частоколе",
+      "role": "dressing",
+      "zone": "north hall facade / NE palisade",
+      "sizeM": [
+        2.6,
+        0.35,
+        1.0
+      ],
+      "material": "painted linden wood, forged iron bosses, worn leather rims, dark oak",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 6000,
+      "placement": "perimeter-north-ne",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Leather030",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "sf-viking-age-round-shield",
+        "sf-worn-round-shield",
+        "sf-viking-round-shield-ddamlayagli"
+      ]
+    },
+    {
+      "key": "fallen-shield-snow",
+      "nameRu": "Расколотый щит в снегу",
+      "nameEn": "Battle-split shield half-buried in snow",
+      "descEn": "micro-storytelling scatter prop: cleft Viking round shield with rusted boss and snapped ash spear shaft half-buried in wind-packed snow outside the hall threshold, photoreal PBR",
+      "descRu": "Сюжетный микро-пропс: разрубленный круглый щит и сломанное древко копья, наполовину занесённые снегом у подхода к залу (след набега Гренделя)",
+      "role": "dressing",
+      "zone": "west/north/south snow margins (safe for near-band <= 10 UU)",
+      "sizeM": [
+        1.1,
+        1.0,
+        0.28
+      ],
+      "material": "splintered painted wood, rusted iron boss, packed snow",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2200,
+      "placement": "perimeter-west-south-north",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood051",
+        "Metal041B",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "sf-worn-round-shield",
+        "acg-snow004"
+      ]
+    },
+    {
+      "key": "frost-rock-scatter",
+      "nameRu": "Россыпь обледеневших камней",
+      "nameEn": "Frost-rimed dark basalt rock scatter",
+      "descEn": "low cluster of wet dark basalt cobbles, frost-heaved stone fragments and ice-glazed shoreline pebbles bridging snowdrifts, cliffs, and pier foundations (<= 12 UU, near-band safe)",
+      "descRu": "Низкая россыпь тёмных обледеневших базальтовых камней для плавных переходов между снегом, скалами и сваями причала (<= 12 UU)",
+      "role": "dressing",
+      "zone": "all perimeter aprons & shoreline transitions",
+      "sizeM": [
+        1.2,
+        1.0,
+        0.4
+      ],
+      "material": "wet dark basalt, frost crust, ice glaze",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2000,
+      "placement": "perimeter-all-aprons",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock035",
+        "Gravel021",
+        "Snow004"
+      ],
+      "sourcingKeys": [
+        "ph-stone-01",
+        "ph-coast-rocks-03",
+        "ph-coast-rocks-05",
+        "ph-rock-09"
+      ]
+    },
+    {
+      "key": "snow-tracks-decal",
+      "nameRu": "Следы в снегу и талая грязь у порогов",
+      "nameEn": "Trampled snow footprints, sled tracks & ash slush decal",
+      "descEn": "DBuffer ground decal / splat layer showing boot footprints, cargo sled runner ruts, thawed dark mud and scattered hearth soot/ash around hall doorways, braziers and jetty planks",
+      "descRu": "Декали и сплот-маска грунта: протоптанные в снегу тропы, колеи от саней, подтаявшая грязь и пепел вокруг жаровен и порогов зала",
+      "role": "dressing",
+      "zone": "door thresholds, brazier rings, pier approach",
+      "sizeM": [
+        2.0,
+        1.4,
+        0.05
+      ],
+      "material": "trampled snow, dark thawed mud, charcoal ash, frost",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 400,
+      "placement": "perimeter-ground-decal",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Snow013",
+        "Snow012",
+        "Ground076",
+        "burned_ground_01"
+      ],
+      "sourcingKeys": [
+        "acg-snow013",
+        "acg-snow012",
+        "ph-tex-snow-01",
+        "ph-tex-snow-03",
+        "ph-tex-burned-ground-01"
+      ]
     }
   ]
 }

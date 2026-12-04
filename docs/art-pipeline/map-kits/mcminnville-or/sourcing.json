@@ -1,0 +1,1744 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "mcminnville-or",
+  "boardName": "McMinnville OR",
+  "boardNameRu": "Макминнвилл, Орегон",
+  "updatedAt": "2026-12-04",
+  "auditDoc": "docs/art-pipeline/map-kits/mcminnville-or/audit.md",
+  "propsFile": "docs/art-pipeline/map-kits/mcminnville-or/props.json",
+  "policy": {
+    "realismBar": "Photorealistic weathered 1950s rural Oregon farmland PBR diorama (Marmoreal + Soho Review-28 standard). Zero cartoon/toy/low-poly meshes; matte weathered wood/soil/straw roughness 0.65-0.94, oxidized galvanized zinc 0.42-0.65.",
+    "noAiStrict": true,
+    "forbidNoAiPacks": [
+      "Megaplant_Library",
+      "StyleHex_Studio",
+      "Quixel Megascans NoAI",
+      "Glowbox3D NoAI"
+    ],
+    "sketchfabPreImportGate": "All Sketchfab candidates verified live on 2026-12-04 via api.sketchfab.com/v3 with isDownloadable=true, exact 32-char UID, CC BY 4.0 license, and zero noai/stylized/cartoon/toy/lowpoly tags. Re-verify v3/models/<uid> tags array immediately prior to download; CC0 Poly Haven + Innerscene backups are mapped for every category.",
+    "meshContract": "UM_FBX_v1: base-center pivot (minZ=0), +X front, +Y width, +Z up, NoCollision, Nanite OFF, DirectX normal (flip G from nor_gl).",
+    "scaleContract": "MAP_KIT_HEIGHT_FACTOR = 0.3; expanded co-op plate 1091.333x754 UU, frame |X|<=569.667 |Y|<=401.000, South near-band <= 25 UU."
+  },
+  "excludedNoAiPacks": [
+    {
+      "name": "Quixel Megascans / Megaplants",
+      "source": "Fab",
+      "reason": "NoAI license restriction"
+    },
+    {
+      "name": "Innerscene low-poly-farm-* slugs",
+      "source": "Innerscene",
+      "reason": "Rejected low-poly aesthetic — only realistic CAD/architectural CC0 meshes selected"
+    },
+    {
+      "name": "StyleHex_Studio & Glowbox3D NoAI",
+      "source": "Fab",
+      "reason": "NoAI restriction in license/description"
+    }
+  ],
+  "reusedProjectAssets": [
+    {
+      "key": "reuse_ph_wooden_barrels_01",
+      "slug": "wooden_barrels_01",
+      "title": "Wooden Barrels 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/wooden_barrels_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "wooden-water-barrel"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Уже учтён в CREDITS-fab.md (Poly Haven CC0). Покрыть матовым состаренным дубом Planks023A и ржавыми обручами Metal009 у северного амбара.",
+      "unrealPackage": "/Game/EnvKit/MapKitLibrary/wooden_barrels_01/"
+    },
+    {
+      "key": "reuse_ph_wooden_crate_02",
+      "slug": "wooden_crate_02",
+      "title": "Wooden Crate 02",
+      "author": "James Ray Cock, Jurita Burger",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/wooden_crate_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "wooden-apple-orchard-crates"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Wood051"
+      ],
+      "reworkNotes": "Уже в mapkit_polyhaven.json и Soho Review-28 (1388 tris). Использовать в штабелях у ЮВ тыквенной делянки и амбаров.",
+      "unrealPackage": "/Game/EnvKit/Soho/Arch/Review28/External/SM_Env_SohoExt_WoodenCrate02"
+    },
+    {
+      "key": "reuse_ph_dead_tree_trunk",
+      "slug": "dead_tree_trunk",
+      "title": "Dead Tree Trunk",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/dead_tree_trunk",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "stacked-felled-logs"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Moss002"
+      ],
+      "reworkNotes": "Уже в CREDITS-fab.md / MapKitLibrary. Уложить штабелем у западной кромки дороги рядом с сеновозом.",
+      "unrealPackage": "/Game/EnvKit/MapKitLibrary/dead_tree_trunk_02/SM_MapKit_Deadwood"
+    },
+    {
+      "key": "reuse_ph_grass_medium_02",
+      "slug": "grass_medium_02",
+      "title": "Grass Medium 02",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/grass_medium_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "cornfield-stalk-clump"
+      ],
+      "pbrMaterials": [
+        "Grass005",
+        "Ground076"
+      ],
+      "reworkNotes": "Уже в mapkit_polyhaven.json. Сухой подлесок и сорняки по кромке кукурузных полей (тонировка в осеннюю охру/тёмную зелень).",
+      "unrealPackage": "/Game/EnvKit/MapKitLibrary/grass_medium_02/"
+    },
+    {
+      "key": "reuse_ph_rock_07",
+      "slug": "rock_07",
+      "title": "Rock 07",
+      "author": "Jenelle van Heerden",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/rock_07",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "dirt-road-rut-and-crop-scorch-decal"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Ground076"
+      ],
+      "reworkNotes": "Уже в CREDITS-fab.md. Мелкие полевые камни вдоль обочин грунтовых дорог и каменных межей.",
+      "unrealPackage": "/Game/EnvKit/MapKitLibrary/"
+    },
+    {
+      "key": "reuse_fab_ai_allowed_vfx_foliage",
+      "title": "Installed AI-Allowed Fab Packs (FreeParticle_SoftTofu, Fantasy_Forest)",
+      "author": "SoftTofuVFX / Gairisa",
+      "sourceLibrary": "fab-free-installed",
+      "listingUrl": "https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c",
+      "license": "CC BY 4.0 / Fab Personal (aiAllowed=true)",
+      "aiAllowed": true,
+      "attributionRequired": true,
+      "format": "uasset",
+      "targetPropKeys": [
+        "autumn-oak-windbreak-tree"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "FreeParticle_SoftTofu (CC BY 4.0) питает Niagara-частицы пыли/искр (NS_Sparkling_Noise); листва деревьев перекрашена в осеннюю охру/медь Орегона, NoAI-паки исключены."
+    }
+  ],
+  "externalModels": [
+    {
+      "key": "sf_old_wooden_barn",
+      "uid": "4887c7e3de244a9db3eb5b4974418b1b",
+      "title": "Old wooden barn",
+      "author": "Elizabeth Watts (@mitin41401)",
+      "sourceLibrary": "sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/4887c7e3de244a9db3eb5b4974418b1b",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "attributionRequired": true,
+      "verifiedTags": [
+        "wooden",
+        "games",
+        "medieval",
+        "barn",
+        "old",
+        "shack",
+        "gameassetpipeline",
+        "architecture",
+        "asset",
+        "gameart"
+      ],
+      "faceCount": 23968,
+      "format": "gltf/fbx",
+      "targetPropKeys": [
+        "classic-red-gambrel-barn"
+      ],
+      "pbrMaterials": [
+        "WoodSiding008",
+        "PaintedWood007A",
+        "corrugated_iron"
+      ],
+      "reworkNotes": "Децимация до <=14k tris; перекраска обшивки в выцветший американский амбарный красный (oxide red #6B2A22, roughness 0.78–0.90) с белой обводкой фронтонов по скетчу."
+    },
+    {
+      "key": "sf_old_wooden_shed",
+      "uid": "761c0879b18041e1a42bc10de88d2228",
+      "title": "Old Wooden Shed",
+      "author": "donnichols (@donnichols)",
+      "sourceLibrary": "sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/761c0879b18041e1a42bc10de88d2228",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "attributionRequired": true,
+      "verifiedTags": [
+        "abandoned",
+        "forest",
+        "country",
+        "shed",
+        "cabin",
+        "barn",
+        "hut",
+        "farm",
+        "hangar",
+        "shelter"
+      ],
+      "faceCount": 18278,
+      "format": "gltf/fbx",
+      "targetPropKeys": [
+        "wooden-utility-shed"
+      ],
+      "pbrMaterials": [
+        "weathered_plank_siding",
+        "worn_corrugated_iron"
+      ],
+      "reworkNotes": "Децимация до <=6k tris; хозяйственный сарай у северной и центральной фермы; добавить потёртую шиферную/жестяную крышу."
+    },
+    {
+      "key": "sf_vintage_tractor",
+      "uid": "e6bf1c015dc04c94a146c019efddbad4",
+      "title": "Scrap Vintage Tractor",
+      "author": "fantasticmrcox (@fantasticmrcox)",
+      "sourceLibrary": "sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/e6bf1c015dc04c94a146c019efddbad4",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "attributionRequired": true,
+      "verifiedTags": [
+        "vintage",
+        "scrap",
+        "metal",
+        "tractor",
+        "farm",
+        "old",
+        "vehicle",
+        "car"
+      ],
+      "faceCount": 162541,
+      "format": "gltf/fbx",
+      "targetPropKeys": [
+        "vintage-1950s-tractor"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "PaintedWood007A",
+        "Metal038"
+      ],
+      "reworkNotes": "Ретопо/децимация с 162k до <=10k tris в Blender (UM_FBX_v1); 3 MI-варианта покраски по скетчу (зелёный у СЗ, оранжевый у центра, красный у ЮВ) + эмиссивные жёлтые фары."
+    },
+    {
+      "key": "sf_rustic_hay_bales",
+      "uid": "7436214250ae43cc92cc8fc6b8a71089",
+      "title": "Golden Harvest – Rustic Hay Bales",
+      "author": "mana5677 (@mana5677)",
+      "sourceLibrary": "sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/7436214250ae43cc92cc8fc6b8a71089",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "attributionRequired": true,
+      "verifiedTags": [
+        "grass",
+        "organic",
+        "life",
+        "prop",
+        "heritage",
+        "rough",
+        "rustic",
+        "natural",
+        "hay",
+        "rope"
+      ],
+      "faceCount": 17155,
+      "format": "gltf/fbx",
+      "targetPropKeys": [
+        "stacked-straw-hay-bales"
+      ],
+      "pbrMaterials": [
+        "ThatchedRoof001A",
+        "Ground106"
+      ],
+      "reworkNotes": "Децимация до <=3.5k tris; прямоугольные тюки сена с верёвочной обвязкой на западном скошенном поле и в кузове грузовика."
+    },
+    {
+      "key": "is_farmhouse_porch",
+      "slug": "two-storey-farmhouse-with-wraparound-porch-and-metal-roof-e7674089",
+      "title": "Two-Storey Farmhouse with Wraparound Porch and Metal Roof",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/two-storey-farmhouse-with-wraparound-porch-and-metal-roof-e7674089",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "oregon-two-story-farmhouse"
+      ],
+      "pbrMaterials": [
+        "WoodSiding005",
+        "corrugated_iron",
+        "Bricks097"
+      ],
+      "reworkNotes": "Американский двухэтажный фермерский дом 1950-х с верандой и металлической крышей; назначить состаренный белый сайдинг WoodSiding005 и мягкое тёплое свечение окон."
+    },
+    {
+      "key": "is_corrugated_grain_bin",
+      "slug": "corrugated-grain-bin-10-m-with-roof-ladder-and-catwalk-gener-235a1392",
+      "title": "Corrugated Grain Bin 10 m with Roof Ladder and Catwalk",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/corrugated-grain-bin-10-m-with-roof-ladder-and-catwalk-gener-235a1392",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "corrugated-grain-silo-pair"
+      ],
+      "pbrMaterials": [
+        "CorrugatedSteel007A",
+        "corrugated_iron",
+        "Metal063"
+      ],
+      "reworkNotes": "Оцинкованный зерновой силос с кровельной лестницей; парная постановка у северного и центрально-западного амбаров (перетекстурировать в CorrugatedSteel007A)."
+    },
+    {
+      "key": "is_silo_with_legs",
+      "slug": "silo-with-legs-a52efa8a",
+      "title": "Silo with Legs",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/silo-with-legs-a52efa8a",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "corrugated-grain-silo-pair"
+      ],
+      "pbrMaterials": [
+        "CorrugatedSteel009",
+        "Metal063"
+      ],
+      "reworkNotes": "Малый бункерный силос на опорах для разнообразия силуэтов на северном и северо-восточном флангах."
+    },
+    {
+      "key": "is_quonset_hut_barn",
+      "slug": "quonset-hut-9-x-15-m-semicircular-1f162905",
+      "title": "Quonset Hut 9 X 15 M Semicircular",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/quonset-hut-9-x-15-m-semicircular-1f162905",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "green-quonset-barn"
+      ],
+      "pbrMaterials": [
+        "CorrugatedSteel007A",
+        "rusty_corrugated_iron",
+        "PaintedWood007A"
+      ],
+      "reworkNotes": "Арочный ангар-амбар (Quonset) для северо-восточной зелёной постройки со скетча; темно-зелёная выцветшая эмаль с ржавыми швами."
+    },
+    {
+      "key": "is_arch_storage_barn",
+      "slug": "arch-storage-barn-15-x-30-m-open-ends-with-round-bales-d5044896",
+      "title": "Arch Storage Barn 15 X 30 M Open Ends With Round Bales",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/arch-storage-barn-15-x-30-m-open-ends-with-round-bales-d5044896",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "green-quonset-barn",
+        "stacked-straw-hay-bales"
+      ],
+      "pbrMaterials": [
+        "CorrugatedSteel009",
+        "ThatchedRoof001A"
+      ],
+      "reworkNotes": "Донор арочного навеса и рулонов сена для дальнего северного периметра."
+    },
+    {
+      "key": "is_transmission_tower_132kv",
+      "slug": "transmission-tower-132-kv-double-circuit-lattice-generic-ff9f7ca0",
+      "title": "Transmission Tower 132 Kv Double Circuit Lattice Generic",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/transmission-tower-132-kv-double-circuit-lattice-generic-ff9f7ca0",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "steel-transmission-pylon"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "Metal009",
+        "rust_coarse_01"
+      ],
+      "reworkNotes": "Точная решётчатая стальная опора ЛЭП с восточного края скетча; текстура окисленной гальванизированной стали + керамические изоляторы."
+    },
+    {
+      "key": "is_pickup_truck_open",
+      "slug": "crew-cab-pickup-with-open-bed-4f02e0cc",
+      "title": "Crew Cab Pickup With Open Bed",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/crew-cab-pickup-with-open-bed-4f02e0cc",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "flatbed-hay-farm-truck"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "PaintedWood007A",
+        "Planks023A"
+      ],
+      "reworkNotes": "Китбаш с деревянными бортами и тюками сена в кузове под сине-бирюзовый фермерский грузовик 1950-х с западного края скетча."
+    },
+    {
+      "key": "is_grain_trailer_red",
+      "slug": "grain-trailer-tandem-axle-generic-red-0cf01dfe",
+      "title": "Grain Trailer Tandem Axle Generic Red",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/grain-trailer-tandem-axle-generic-red-0cf01dfe",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "tandem-grain-trailer",
+        "flatbed-hay-farm-truck"
+      ],
+      "pbrMaterials": [
+        "PaintedWood007A",
+        "Metal063",
+        "Planks023A"
+      ],
+      "reworkNotes": "Двухосный фермерский прицеп; состарить краску, загрузить тюками сена за трактором/грузовиком."
+    },
+    {
+      "key": "is_combine_harvester",
+      "slug": "combine-harvester-with-9-m-grain-header-unloading-auger-out--44adc0e5",
+      "title": "Combine Harvester With 9 M Grain Header Unloading Auger Out ",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/combine-harvester-with-9-m-grain-header-unloading-auger-out--44adc0e5",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "combine-harvester-unit"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "rust_coarse_01",
+        "PaintedWood007A"
+      ],
+      "reworkNotes": "Оранжево-красный комбайн у северного зернового силоса (подгонка пропорций и покраски под ретро-силуэт 1950-х)."
+    },
+    {
+      "key": "is_hay_baler",
+      "slug": "large-square-baler-with-a-bale-on-the-chute-generic-red-d45f4563",
+      "title": "Large Square Baler With A Bale On The Chute Generic Red",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/large-square-baler-with-a-bale-on-the-chute-generic-red-d45f4563",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "hay-baler-implement"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "ThatchedRoof001A"
+      ],
+      "reworkNotes": "Пресс-подборщик с выходящим тюком сена на западной скошенной полосе."
+    },
+    {
+      "key": "is_post_and_rail_fence",
+      "slug": "post-and-rail-fence-1-2-m-three-rails-3-panel-run-with-posts-cf152133",
+      "title": "Post And Rail Fence 1 2 M Three Rails 3 Panel Run With Posts",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/post-and-rail-fence-1-2-m-three-rails-3-panel-run-with-posts-cf152133",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "post-and-rail-farm-fence"
+      ],
+      "pbrMaterials": [
+        "weathered_plank_siding",
+        "Wood051"
+      ],
+      "reworkNotes": "Трёхжердевая фермерская изгородь по границам пастбищ и дорог (состаренная серо-коричневая древесина, roughness 0.84)."
+    },
+    {
+      "key": "is_water_tower",
+      "slug": "water-tower-f497060c",
+      "title": "Water Tower",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/water-tower-f497060c",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "rural-water-tower"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "CorrugatedSteel007A",
+        "WoodSiding008"
+      ],
+      "reworkNotes": "Высокая водонапорная башня дальнего северного горизонта (доминанта силуэта вне зоны перекрытия клеток)."
+    },
+    {
+      "key": "is_chicken_coop",
+      "slug": "chicken-coop-with-nest-boxes-and-fenced-run-6478f088",
+      "title": "Chicken Coop With Nest Boxes And Fenced Run",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/chicken-coop-with-nest-boxes-and-fenced-run-6478f088",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "chicken-coop-run"
+      ],
+      "pbrMaterials": [
+        "WoodSiding008",
+        "Fence007A",
+        "corrugated_iron"
+      ],
+      "reworkNotes": "Курятник с выгулом рядом с северным фермерским домом — аутентичная деталь 1950-х."
+    },
+    {
+      "key": "is_pumpkin",
+      "slug": "pumpkin-11add5f5",
+      "title": "Pumpkin",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/pumpkin-11add5f5",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "pumpkin-patch-cluster"
+      ],
+      "pbrMaterials": [
+        "Ground106",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Реалистичная тыква; сгруппировать по 5–8 штук с сухими плетями для ЮВ тыквенной делянки на скетче."
+    },
+    {
+      "key": "is_crate_of_apples",
+      "slug": "crate-of-apples-ba92c836",
+      "title": "Crate Of Apples",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/crate-of-apples-ba92c836",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "wooden-apple-orchard-crates"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Wood051"
+      ],
+      "reworkNotes": "Фермерские ящики с урожаем долины Уилламетт (Орегон) для ЮВ площадки."
+    },
+    {
+      "key": "is_curbside_mailbox",
+      "slug": "us-curbside-mailbox-8cdda551",
+      "title": "Us Curbside Mailbox",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/us-curbside-mailbox-8cdda551",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "rural-curbside-mailbox"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "Wood051"
+      ],
+      "reworkNotes": "Классический американский сельский почтовый ящик на деревянном столбе у грунтового съезда."
+    },
+    {
+      "key": "is_barn_sliding_door",
+      "slug": "barn-sliding-barn-door-58976f94",
+      "title": "Barn Sliding Barn Door",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/barn-sliding-barn-door-58976f94",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "barn-sliding-door-module"
+      ],
+      "pbrMaterials": [
+        "WoodSiding008",
+        "Metal009"
+      ],
+      "reworkNotes": "Откатные амбарные ворота с кованым рельсом (приоткрыты, чтобы выпускать тёплый свет из амбара)."
+    },
+    {
+      "key": "is_wooden_wheelbarrow",
+      "slug": "traditional-wooden-wheelbarrow-b450aab3",
+      "title": "Traditional Wooden Wheelbarrow",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/traditional-wooden-wheelbarrow-b450aab3",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "wooden-farm-wheelbarrow"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009",
+        "Ground076"
+      ],
+      "reworkNotes": "Деревянная садово-фермерская тачка у хозпостройки и тыквенной грядки."
+    },
+    {
+      "key": "is_pole_transformer",
+      "slug": "pole-mounted-distribution-transformer-7ef8a644",
+      "title": "Pole Mounted Distribution Transformer",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/pole-mounted-distribution-transformer-7ef8a644",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "pole-mounted-transformer"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "Metal038"
+      ],
+      "reworkNotes": "Столбовой трансформатор на деревянных опорах ЛЭП (якорь для искрящих разрядов от НЛО)."
+    },
+    {
+      "key": "ph_electricity_poles",
+      "slug": "modular_electricity_poles",
+      "title": "Modular Electricity Poles",
+      "author": "James Ray Cock",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/modular_electricity_poles",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "power-line-wooden-pole"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Metal063"
+      ],
+      "reworkNotes": "Деревянные столбы сельской линии электропередач с провисшими проводами по северной и восточной обочинам."
+    },
+    {
+      "key": "ph_street_lamp_02",
+      "slug": "street_lamp_02",
+      "title": "Street Lamp 02",
+      "author": "Josh Dean",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/street_lamp_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "farm-yard-pole-lamp"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "Metal009"
+      ],
+      "reworkNotes": "Дворовый прожектор на столбе у красного амбара (физический носитель источника north-red-barn-yard-lamp)."
+    },
+    {
+      "key": "ph_barrel_01",
+      "slug": "Barrel_01",
+      "title": "Barrel_01",
+      "author": "Jorge Camacho",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/Barrel_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "galvanized-oil-drum"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "rust_coarse_01"
+      ],
+      "reworkNotes": "Ржавые 200-литровые топливные бочки у тракторов и навесов."
+    },
+    {
+      "key": "ph_propane_tank",
+      "slug": "propane_tank",
+      "title": "Propane Tank",
+      "author": "Slinc",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/propane_tank",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "horizontal-fuel-storage-tank"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "MetalPlates013"
+      ],
+      "reworkNotes": "Китбаш с металлической рамой в горизонтальную фермерскую цистерну ГСМ, видимую прямо рядом с красным амбаром на скетче."
+    },
+    {
+      "key": "ph_island_tree_01",
+      "slug": "island_tree_01",
+      "title": "Island Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/island_tree_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "autumn-oak-windbreak-tree"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Орегонские листопадные деревья лесополос (перекраска листвы в сдержанную осеннюю охру, ржавчину и оливково-зелёный по скетчу)."
+    },
+    {
+      "key": "ph_pine_tree_01",
+      "slug": "pine_tree_01",
+      "title": "Pine Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/pine_tree_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "dry-pine-shelterbelt-tree"
+      ],
+      "pbrMaterials": [
+        "knotted_pine_bark",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Высокие дугласовы пихты/сосны Тихоокеанского Северо-Запада (Орегон) для северного и северо-западного силуэта."
+    },
+    {
+      "key": "ph_old_tyre",
+      "slug": "old_tyre",
+      "title": "Old Tyre",
+      "author": "MP",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/old_tyre",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "rusty-tractor-tire-pile"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "brown_mud_dry"
+      ],
+      "reworkNotes": "Стопки старых тракторных и грузовых шин в засохшей грязи у сарая."
+    },
+    {
+      "key": "ph_rusted_wheel_rim_01",
+      "slug": "rusted_wheel_rim_01",
+      "title": "Rusted Wheel Rim 01",
+      "author": "John Hutcheson",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/rusted_wheel_rim_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "rusted-wheel-rim-scrap"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "rust_coarse_01"
+      ],
+      "reworkNotes": "Ржавые колёсные диски и металлолом у амбарной стенки."
+    },
+    {
+      "key": "ph_lantern_01",
+      "slug": "Lantern_01",
+      "title": "Lantern 01",
+      "author": "Rajil Jose Macatangay",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/Lantern_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "vintage-farm-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Metal048A"
+      ],
+      "reworkNotes": "Керосиновый фонарь на столбе крыльца и у ЮВ тыквенной площадки (носитель se-pumpkin-farm-lantern)."
+    },
+    {
+      "key": "ph_wooden_ladder",
+      "slug": "wooden_ladder",
+      "title": "Wooden Ladder",
+      "author": "Miroslav Turura",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/wooden_ladder",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "wooden-ladder-barn"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Wood051"
+      ],
+      "reworkNotes": "Приставная деревянная лестница на стене красного амбара."
+    },
+    {
+      "key": "ph_watering_can",
+      "slug": "watering_can_metal_01",
+      "title": "Watering Can Metal 01",
+      "author": "Charles Nderitu",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/watering_can_metal_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "galvanized-watering-can"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "MetalPlates013"
+      ],
+      "reworkNotes": "Оцинкованная садовая лейка на крыльце фермерского дома."
+    },
+    {
+      "key": "ph_metal_jerrycan",
+      "slug": "metal_jerrycan",
+      "title": "Metal Jerrycan",
+      "author": "Sean Buckley",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/metal_jerrycan",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "farm-gas-jerrycan"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "PaintedWood007A"
+      ],
+      "reworkNotes": "Металлические канистры с бензином у трактора и топливного бака."
+    }
+  ],
+  "reusedPbrMaterials": [
+    {
+      "id": "Planks023A",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Planks023A",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Выветренные доски амбаров, кузова грузовика, ящиков и лестниц"
+    },
+    {
+      "id": "Wood051",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Wood051",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Тёмное дерево столбов изгороди, рукоятей и оконных переплётов"
+    },
+    {
+      "id": "Bark012",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Bark012",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Кора орегонских дубов, брёвен и деревянных столбов ЛЭП"
+    },
+    {
+      "id": "Grass005",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Grass005",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Травяные обочины и пастбища вокруг полей"
+    },
+    {
+      "id": "Ground076",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Ground076",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Бурая почва и опад вдоль лесополос"
+    },
+    {
+      "id": "Gravel021",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Gravel021",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Гравийная отсыпка сельских грунтовых просёлочных дорог"
+    },
+    {
+      "id": "Rock058",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Rock058",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Полевые камни и каменные межи по краям пашни"
+    },
+    {
+      "id": "Moss002",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Moss002",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Сырой мох на северных скатах крыш и брёвнах"
+    },
+    {
+      "id": "LeafSet024",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=LeafSet024",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Листовые карточки осенних лесополос и кукурузных листьев"
+    },
+    {
+      "id": "Metal009",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal009",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Кованые петли, рельсы откатных ворот и решётчатые узлы"
+    },
+    {
+      "id": "Metal038",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal038",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Тёмная воронёная сталь осей тракторов и корпусов приборов"
+    },
+    {
+      "id": "Metal048A",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal048A",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Латунные детали фонарей и ретро-маяков пришельцев"
+    },
+    {
+      "id": "Metal012",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal012",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Полированный алюминий/хром ретро-тарелки НЛО (с царапинами и окислением)"
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "id": "WoodSiding008",
+      "title": "Wood Siding 008",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=WoodSiding008",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Американская вертикальная дощатая обшивка красных и зелёных амбаров"
+    },
+    {
+      "id": "WoodSiding005",
+      "title": "Wood Siding 005",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=WoodSiding005",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Горизонтальная вагонка (clapboard) белого двухэтажного фермерского дома 1950-х"
+    },
+    {
+      "id": "PaintedWood007A",
+      "title": "Painted Wood 007 A",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=PaintedWood007A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Облупившаяся матовая краска кузовов, рам и деревянных построек"
+    },
+    {
+      "id": "CorrugatedSteel007A",
+      "title": "Corrugated Steel 007 A",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=CorrugatedSteel007A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Окисленный гофрированный оцинкованный лист зерновых силосов и ангаров Quonset"
+    },
+    {
+      "id": "CorrugatedSteel009",
+      "title": "Corrugated Steel 009",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=CorrugatedSteel009",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Светлый волнистый шифер/металлопрофиль крыш хозяйственных навесов"
+    },
+    {
+      "id": "Metal063",
+      "title": "Metal 063",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal063",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Ржавая сталь сельхозтехники, опоры ЛЭП, бочек и ветряка"
+    },
+    {
+      "id": "MetalPlates013",
+      "title": "Metal Plates 013",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=MetalPlates013",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Клёпаные стальные листы топливных цистерн и башни"
+    },
+    {
+      "id": "ThatchedRoof001A",
+      "title": "Thatched Roof 001 A",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=ThatchedRoof001A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Сухая золотистая солома прямоугольных тюков сена и стерни"
+    },
+    {
+      "id": "Ground106",
+      "title": "Ground 106",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Ground106",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Сухая вспаханная суглинистая пашня полей долины Уилламетт"
+    },
+    {
+      "id": "Ground103",
+      "title": "Ground 103",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Ground103",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Влажный рыхлый грунт колёсных колей и грядок"
+    },
+    {
+      "id": "Fence007A",
+      "title": "Fence 007 A",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Fence007A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Сетка-рабица курятника и загонов"
+    },
+    {
+      "id": "Bricks097",
+      "title": "Bricks 097",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Bricks097",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Красный кирпич дымохода и цоколя фермерского дома"
+    },
+    {
+      "id": "corrugated_iron",
+      "title": "Corrugated Iron",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/corrugated_iron",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Реалистичный профилированный металл крыш амбаров и силосов (2K PBR)"
+    },
+    {
+      "id": "rusty_corrugated_iron",
+      "title": "Rusty Corrugated Iron",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/rusty_corrugated_iron",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Проржавевший гофролист старых сараев и ангара Quonset"
+    },
+    {
+      "id": "worn_corrugated_iron",
+      "title": "Worn Corrugated Iron",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/worn_corrugated_iron",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Потёртая кровля хозяйственных построек"
+    },
+    {
+      "id": "weathered_plank_siding",
+      "title": "Weathered Plank Siding",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/weathered_plank_siding",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Состаренная древесина заборов и сараев"
+    },
+    {
+      "id": "rust_coarse_01",
+      "title": "Rust Coarse 01",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/rust_coarse_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Глубокая слоистая ржавчина для колёсных дисков, ЛЭП и комбайна"
+    },
+    {
+      "id": "brown_mud_dry",
+      "title": "Brown Mud Dry",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/brown_mud_dry",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Засохшие грязные борозды просёлочных дорог и налипшая грязь шин"
+    },
+    {
+      "id": "burned_ground_01",
+      "title": "Burned Ground 01",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/burned_ground_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Выжженная земля под кругами на полях и местом зависания тарелки НЛО"
+    },
+    {
+      "id": "knotted_pine_bark",
+      "title": "Knotted Pine Bark",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/knotted_pine_bark",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Кора орегонских сосен и пихт лесополосы"
+    }
+  ],
+  "blenderProcedural": [
+    {
+      "key": "proc_cornfield_rows",
+      "title": "Modular 1950s Tall Cornfield Stalk Clumps & Flattened Crop-Circle Edge Strips",
+      "tool": "Blender 5.x + CC0 PBR MIs",
+      "targetPropKeys": [
+        "cornfield-stalk-clump"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Grass005",
+        "Ground106",
+        "burned_ground_01"
+      ],
+      "notes": "Кластеры высоких кукурузных стеблей с початками и сухими листьями по периметру рамки (внутри поля кукуруза и все 8 пронумерованных полей 1–8 остаются на 4K плите без перекрытия клеток). Слегка примятые по спирали края стеблей возле СВ кругов."
+    },
+    {
+      "key": "proc_farm_windmill",
+      "title": "1950s American Aermotor-Style Steel Lattice Farm Windmill",
+      "tool": "Blender 5.x + CC0 PBR MIs",
+      "targetPropKeys": [
+        "vintage-farm-windmill"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "Metal009",
+        "rust_coarse_01"
+      ],
+      "notes": "Классический американский 4-опорный стальной ветряк с 18-лопастным колесом и флюгером; лопасть выведена отдельным подмешем для плавного вращения (0.12 Гц, заморожено в -Bench)."
+    },
+    {
+      "key": "proc_dirt_scorch_decals",
+      "title": "DBuffer Tractor Tire Ruts, Straw Scatter & Radioactive Crop-Circle Scorch Decals",
+      "tool": "Blender 5.x / Substance / UE5 DBuffer Decal",
+      "targetPropKeys": [
+        "dirt-road-rut-and-crop-scorch-decal"
+      ],
+      "pbrMaterials": [
+        "brown_mud_dry",
+        "burned_ground_01",
+        "ThatchedRoof001A",
+        "Gravel021"
+      ],
+      "notes": "Наземные декали колей грузовика, рассыпанной соломы и слабо светящейся выжженной почвы на периметре (высота 0 UU — безопасны для Южной полосы <=25 UU)."
+    }
+  ],
+  "customTripoShortlist": [
+    {
+      "key": "custom_martian_flying_saucer",
+      "title": "1950s Trent-Photo Brushed-Aluminum Martian Flying Saucer",
+      "targetPropKeys": [
+        "martian-flying-saucer"
+      ],
+      "route": "custom_tripo",
+      "priority": "P0",
+      "justification": "Главный иконический образ McMinnville, OR (историческое фото Пола Трента 1950 года + злодей Martian Invader): клёпаная матово-алюминиевая летающая тарелка 1950-х с куполом, швами панелей, нижними эмиссивными иллюминаторами и лёгким креном 12° над СВ кукурузным полем.",
+      "pipeline": "Gemini realistic retro-metal reference -> Tripo3D Studio smart-mesh -> Blender hard-surface panel re-bevel + Metal012/Metal038/MetalPlates013 4K PBR bake (<=8k tris, UM_FBX_v1).",
+      "zeroCreditFallback": "Процедурный hard-surface lathe-меш в Blender с клёпаными швами MetalPlates013 и матовым алюминием Metal012."
+    },
+    {
+      "key": "custom_alien_field_beacon",
+      "title": "1950s Retro-Sci-Fi Martian Invader Field Pylon Beacon",
+      "targetPropKeys": [
+        "crop-circle-alien-pylon-beacon"
+      ],
+      "route": "custom_tripo",
+      "priority": "P2",
+      "justification": "Сюжетная отсылка к кооперативной механике Alien Fields: воткнутый в выжженную землю СВ-периметра ретро-футуристичный треногий зонд-маяк пришельцев из потемневшей латуни, стали и стеклянной колбы со слабым изумрудным свечением.",
+      "pipeline": "Gemini pulp-1950s technical reference -> Tripo3D Studio -> Blender cleanup + Metal048A/Metal038 PBR (<=4k tris).",
+      "zeroCreditFallback": "Blender lathe-сборка из цилиндров, латунных колец Metal048A и колбы."
+    }
+  ],
+  "propAcquisitionMap": {
+    "classic-red-gambrel-barn": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf_old_wooden_barn"
+      ],
+      "materialIds": [
+        "WoodSiding008",
+        "PaintedWood007A",
+        "corrugated_iron"
+      ],
+      "trisMax": 14000
+    },
+    "corrugated-grain-silo-pair": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_corrugated_grain_bin",
+        "is_silo_with_legs"
+      ],
+      "materialIds": [
+        "CorrugatedSteel007A",
+        "CorrugatedSteel009",
+        "Metal063"
+      ],
+      "trisMax": 10000
+    },
+    "green-quonset-barn": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "is_quonset_hut_barn",
+        "is_arch_storage_barn"
+      ],
+      "materialIds": [
+        "CorrugatedSteel007A",
+        "rusty_corrugated_iron",
+        "PaintedWood007A"
+      ],
+      "trisMax": 10000
+    },
+    "oregon-two-story-farmhouse": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_farmhouse_porch"
+      ],
+      "materialIds": [
+        "WoodSiding005",
+        "corrugated_iron",
+        "Bricks097"
+      ],
+      "trisMax": 16000
+    },
+    "steel-transmission-pylon": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_transmission_tower_132kv"
+      ],
+      "materialIds": [
+        "Metal063",
+        "Metal009",
+        "rust_coarse_01"
+      ],
+      "trisMax": 12000
+    },
+    "vintage-1950s-tractor": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf_vintage_tractor"
+      ],
+      "materialIds": [
+        "Metal063",
+        "PaintedWood007A",
+        "Metal038"
+      ],
+      "trisMax": 10000
+    },
+    "flatbed-hay-farm-truck": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "is_pickup_truck_open",
+        "is_grain_trailer_red"
+      ],
+      "materialIds": [
+        "Metal063",
+        "PaintedWood007A",
+        "Planks023A"
+      ],
+      "trisMax": 11000
+    },
+    "martian-flying-saucer": {
+      "route": "custom_tripo",
+      "sourcingKeys": [
+        "custom_martian_flying_saucer"
+      ],
+      "materialIds": [
+        "Metal012",
+        "Metal038",
+        "MetalPlates013"
+      ],
+      "trisMax": 8000
+    },
+    "cornfield-stalk-clump": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_cornfield_rows",
+        "reuse_ph_grass_medium_02"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Grass005",
+        "Ground106",
+        "burned_ground_01"
+      ],
+      "trisMax": 4500
+    },
+    "stacked-straw-hay-bales": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf_rustic_hay_bales",
+        "is_arch_storage_barn"
+      ],
+      "materialIds": [
+        "ThatchedRoof001A",
+        "Ground106"
+      ],
+      "trisMax": 3500
+    },
+    "post-and-rail-farm-fence": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_post_and_rail_fence"
+      ],
+      "materialIds": [
+        "weathered_plank_siding",
+        "Wood051"
+      ],
+      "trisMax": 2200
+    },
+    "rural-water-tower": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_water_tower"
+      ],
+      "materialIds": [
+        "Metal063",
+        "CorrugatedSteel007A",
+        "WoodSiding008"
+      ],
+      "trisMax": 10000
+    },
+    "combine-harvester-unit": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "is_combine_harvester"
+      ],
+      "materialIds": [
+        "Metal063",
+        "rust_coarse_01",
+        "PaintedWood007A"
+      ],
+      "trisMax": 12000
+    },
+    "farm-yard-pole-lamp": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_street_lamp_02"
+      ],
+      "materialIds": [
+        "Metal063",
+        "Metal009"
+      ],
+      "trisMax": 3000
+    },
+    "vintage-farm-windmill": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_farm_windmill"
+      ],
+      "materialIds": [
+        "Metal063",
+        "Metal009",
+        "rust_coarse_01"
+      ],
+      "trisMax": 7500
+    },
+    "wooden-utility-shed": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf_old_wooden_shed"
+      ],
+      "materialIds": [
+        "weathered_plank_siding",
+        "worn_corrugated_iron"
+      ],
+      "trisMax": 6000
+    },
+    "chicken-coop-run": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_chicken_coop"
+      ],
+      "materialIds": [
+        "WoodSiding008",
+        "Fence007A",
+        "corrugated_iron"
+      ],
+      "trisMax": 4500
+    },
+    "horizontal-fuel-storage-tank": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_propane_tank"
+      ],
+      "materialIds": [
+        "Metal063",
+        "MetalPlates013"
+      ],
+      "trisMax": 4000
+    },
+    "tandem-grain-trailer": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_grain_trailer_red"
+      ],
+      "materialIds": [
+        "PaintedWood007A",
+        "Metal063",
+        "Planks023A"
+      ],
+      "trisMax": 6500
+    },
+    "hay-baler-implement": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_hay_baler"
+      ],
+      "materialIds": [
+        "Metal063",
+        "ThatchedRoof001A"
+      ],
+      "trisMax": 7000
+    },
+    "galvanized-oil-drum": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_barrel_01"
+      ],
+      "materialIds": [
+        "Metal063",
+        "rust_coarse_01"
+      ],
+      "trisMax": 2000
+    },
+    "autumn-oak-windbreak-tree": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_island_tree_01",
+        "reuse_fab_ai_allowed_vfx_foliage"
+      ],
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "trisMax": 45000
+    },
+    "dry-pine-shelterbelt-tree": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_pine_tree_01"
+      ],
+      "materialIds": [
+        "knotted_pine_bark",
+        "LeafSet024"
+      ],
+      "trisMax": 45000
+    },
+    "pumpkin-patch-cluster": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_pumpkin"
+      ],
+      "materialIds": [
+        "Ground106",
+        "LeafSet024"
+      ],
+      "trisMax": 3000
+    },
+    "wooden-apple-orchard-crates": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse_ph_wooden_crate_02",
+        "is_crate_of_apples"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Wood051"
+      ],
+      "trisMax": 2500
+    },
+    "power-line-wooden-pole": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_electricity_poles"
+      ],
+      "materialIds": [
+        "Bark012",
+        "Metal063"
+      ],
+      "trisMax": 4000
+    },
+    "pole-mounted-transformer": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_pole_transformer"
+      ],
+      "materialIds": [
+        "Metal063",
+        "Metal038"
+      ],
+      "trisMax": 3000
+    },
+    "rural-curbside-mailbox": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_curbside_mailbox"
+      ],
+      "materialIds": [
+        "Metal063",
+        "Wood051"
+      ],
+      "trisMax": 1800
+    },
+    "barn-sliding-door-module": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_barn_sliding_door"
+      ],
+      "materialIds": [
+        "WoodSiding008",
+        "Metal009"
+      ],
+      "trisMax": 2500
+    },
+    "wooden-farm-wheelbarrow": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_wooden_wheelbarrow"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Ground076"
+      ],
+      "trisMax": 3000
+    },
+    "rusty-tractor-tire-pile": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_old_tyre"
+      ],
+      "materialIds": [
+        "Metal063",
+        "brown_mud_dry"
+      ],
+      "trisMax": 2200
+    },
+    "stacked-felled-logs": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse_ph_dead_tree_trunk"
+      ],
+      "materialIds": [
+        "Bark012",
+        "Moss002"
+      ],
+      "trisMax": 3000
+    },
+    "dirt-road-rut-and-crop-scorch-decal": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_dirt_scorch_decals",
+        "reuse_ph_rock_07"
+      ],
+      "materialIds": [
+        "brown_mud_dry",
+        "burned_ground_01",
+        "ThatchedRoof001A",
+        "Gravel021"
+      ],
+      "trisMax": 1200
+    },
+    "vintage-farm-lantern": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_lantern_01"
+      ],
+      "materialIds": [
+        "Metal009",
+        "Metal048A"
+      ],
+      "trisMax": 2200
+    },
+    "wooden-water-barrel": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse_ph_wooden_barrels_01"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "trisMax": 2200
+    },
+    "wooden-ladder-barn": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_wooden_ladder"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Wood051"
+      ],
+      "trisMax": 1600
+    },
+    "rusted-wheel-rim-scrap": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_rusted_wheel_rim_01"
+      ],
+      "materialIds": [
+        "Metal063",
+        "rust_coarse_01"
+      ],
+      "trisMax": 1800
+    },
+    "galvanized-watering-can": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_watering_can"
+      ],
+      "materialIds": [
+        "Metal063",
+        "MetalPlates013"
+      ],
+      "trisMax": 1600
+    },
+    "farm-gas-jerrycan": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_metal_jerrycan"
+      ],
+      "materialIds": [
+        "Metal063",
+        "PaintedWood007A"
+      ],
+      "trisMax": 1500
+    },
+    "crop-circle-alien-pylon-beacon": {
+      "route": "custom_tripo",
+      "sourcingKeys": [
+        "custom_alien_field_beacon"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Metal038",
+        "burned_ground_01"
+      ],
+      "trisMax": 4000
+    }
+  }
+}

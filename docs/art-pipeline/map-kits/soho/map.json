@@ -10,31 +10,52 @@
     "cells": 29,
     "edges": 36
   },
+  "gameplay": {
+    "cells": 29,
+    "edges": 36,
+    "starts": ["SO01", "SO29"],
+    "summaryRu": "В UE 5.9 (Review-28) собрана и проверена авторская доска Сохо (29 клеток, 36 связей, 7 зон, boardId cc92745cc858c94223a24c9be): 46 пропсов окружения (9 принятых из Art Hub + 3 внешних CC0: фабрика Innerscene, кованые ворота и ящики Poly Haven), 6 эффектов (дым труб NS_Env_SohoChimneySmoke, языки газовых фонарей, туман Темзы), 6 точечных источников света в бюджете. Пройдены гейты ΔE76 25,44/30,38 (≥23,2), ΔL* 47,1/45,2 (≥30), D4edge 1,186/1,269 (≥1,15), пересвет ≤0,428% (≤0,5%), 62 проверки UE и 32 Python.",
+    "frames": [
+      "docs/art-pipeline/evidence/soho-review-followup-2026-11-28/after/bench-K1-1920x1080.png",
+      "docs/art-pipeline/evidence/soho-review-followup-2026-11-28/after/bench-K2x1p6-1920x1080.png",
+      "docs/art-pipeline/evidence/soho-review-followup-2026-11-28/after/bench-K2x2p5-1920x1080.png",
+      "docs/art-pipeline/evidence/soho-review-followup-2026-11-28/after/motion.jpg"
+    ],
+    "report": "docs/art-pipeline/evidence/soho-review-followup-2026-11-28/README.md"
+  },
   "heroes": [
     "Sherlock Holmes",
     "Dracula",
     "Invisible Man",
     "Jekyll & Hyde"
   ],
-  "whyChosenRu": "Вторая карта Cobble & Fog: те же волны A и D ростера. Есть в топологии DE (29 клеток, 36 рёбер). Уличный викторианский Лондон — контраст с усадьбой при общем наборе.",
-  "moodRu": "Лондон 1880-х ночью в густом тумане: синие сланцевые крыши с трубами, склад TEXTILES, лавки, булыжные мостовые, газовые фонари, набережная Темзы с лодками.",
+  "whyChosenRu": "Вторая карта Cobble & Fog: те же волны A и D ростера. Есть в топологии DE и авторском графе (29 клеток, 36 рёбер, 7 зон). Уличный ночной викторианский Лондон с рынком, текстильным складом и пристанью Темзы — контраст с интерьером Баскервиль-холла.",
+  "moodRu": "Викторианский Лондон 1880-х ночью после дождя в густом тумане: закопчённый лондонский кирпич доходных домов и склада TEXTILES, мокрая сланцевая черепица с дымящимися глиняными трубами, блестящая гранитная брусчатка с лужами, чугунные газовые фонари, уличная торговля, кованые переулки и тёмная набережная Темзы с деревянным причалом и качающейся лодкой.",
   "paletteHex": [
+    "#131f2e",
     "#2b3a4f",
     "#5d6f86",
+    "#3b5b5c",
+    "#6b3a2e",
     "#c6713a",
-    "#e8b04a",
-    "#8a4a3a",
-    "#3b5b3f"
+    "#ffa64b",
+    "#93b7dc"
   ],
-  "lightingRu": "Тёплые конусы газовых фонарей и окон в оранжевом тумане, холодная тёмная вода и крыши.",
-  "backdropRu": "Нарисованный задник: силуэты домов, заводские трубы, туман над Темзой; 3D — фонари, дым труб, вода у причала.",
-  "scopeNoteRu": "Авторская доска Сохо включена в игровой каталог и раскладку EnvLayouts/soho.layout.json (boardId cc92745cc858c94223a24c9be).",
+  "lightingRu": "Режим ночи после дождя (EV100 = 2.05, ключ [-55,30,0] 3.4 лк холодной луны + низкое сланцевое небо 2.6 + thames-moon-fill 190 кд). Принцип локального света Мармореали: 4 тёплых газовых пула (#FFA64B–#EB8D42, 34–56 кд, мерцание 3.7–5.4 Гц) на западных воротах рынка, северном рынке, восточных воротах и фабрике в контрасте с холодным причальным фонарём (#93B7DC, 42 кд) и тёмной водой Темзы. Миниатюры: H-key 27 лк #FFF0E0 (spec 0.24) + H-rim 12 лк #B8D0FF (spec 0.47), litPedestal=false.",
+  "backdropRu": "Гибрид paste + плотный 3D-периметр (ENV-BACKDROP-RULES EN-18): 8064×4536 T_Soho_ConceptPlateB (T4 ≥ 1.06 на K2×2.5, T5 = 0.0 px) с анимированной рябью Темзы, мерцанием пятен света и дрейфом тумана + модульные 3D-фасады викторианских домов и склада TEXTILES, гранитные тротуары с решётками, рынок, кэб/тележки, деревянный причал, лодка, дым труб NS_Env_SohoChimneySmoke и прибрежная дымка.",
+  "scopeNoteRu": "Авторская доска Сохо включена в игровой каталог (boardId cc92745cc858c94223a24c9be), S08ArtBoardProfiles.json (soho-authored) и EnvLayouts/soho.layout.json. Аудит перехода от Review-28 к эталону Мармореали и реестр бесплатных реалистичных PBR-ассетов — в audit.md и sourcing.json.",
   "concepts": [
     {
       "kind": "base",
       "path": "art/imagegen/mapkit-soho/base/soho-wide-base.png",
       "title": "Поле DE 1920x1080 (скрейп, только референс, D-06; в git не идёт)",
       "status": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "path": "docs/art-pipeline/map-kits/soho/soho-movement.png",
+      "title": "Схема графа перемещения Сохо (29 клеток, 36 связей, 3 маршрута и 9 ориентиров)",
+      "status": "verified"
     },
     {
       "kind": "concept",
@@ -50,5 +71,8 @@
     }
   ],
   "propsFile": "props.json",
-  "statusFile": "status.json"
+  "statusFile": "status.json",
+  "graphFile": "soho.graph.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json"
 }

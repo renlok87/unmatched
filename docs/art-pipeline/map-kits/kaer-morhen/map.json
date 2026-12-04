@@ -1,0 +1,124 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "kaer-morhen",
+  "boardName": "Kaer Morhen",
+  "boardNameRu": "Каэр Морхен",
+  "set": "The Witcher - Steel & Silver",
+  "scrapedId": 24,
+  "deTopology": {
+    "field": "KaerMorhen",
+    "cells": 32,
+    "zones": 8,
+    "oneWayArrows": 13,
+    "starts": 4
+  },
+  "heroes": [
+    "Ancient Leshen",
+    "Ciri",
+    "Geralt of Rivia"
+  ],
+  "whyChosenRu": "Ключевая арена набора The Witcher: Steel & Silver (Геральт из Ривии, Цири, Древний Леший). 32 клетки, 8 зон и уникальная для серии вертикальная механика 13 односторонних спрыгов (оранжево-жёлтые стрелки с полуразрушенных стен, парапетов и бастионов в нижний тренировочный двор).",
+  "moodRu": "Фотореалистичная потёртая тёмнофэнтезийная PBR-диорама заброшенной ведьмачьей крепости Школы Волка высоко в Синих горах Каэдвена в холодные предзимние сумерки во время снегопада. Обветренные зубчатые стены и обрушенные башни из серого горного известняка с наледью и сугробами на мерлонах, треснутые плиты двора с ледяными проталинами, деревянные подмостки и тренировочные манекены в жёлтой стёганой броне, брошенные стальной и серебряный мечи, тёплые кованые жаровни и факелы в контрасте с холодным высокогорным лунным светом, тёмными альпийскими елями и пропастью в туман.",
+  "paletteHex": [
+    "#182636",
+    "#334a62",
+    "#bfc9d5",
+    "#71a0b2",
+    "#4959a4",
+    "#53703e",
+    "#896083",
+    "#6b6d6a",
+    "#ae9c5e",
+    "#b8733e",
+    "#ff963c"
+  ],
+  "lightingRu": "Высокогорные зимние сумерки (EV100 = 2.05, DX12/SM6 + Lumen): холодный горный лунный ключ 3.5 lux [-55,30,0] ([0.58, 0.72, 0.98]) + холодный небесный купол 2.9 + широкий alpine-moon-pool (240 cd) над доской. Принцип локального практического света Мармореали: ровно 5 безтеневых наружных источников (итого 6/6 бюджета) — 4 тёплых очага жаровен и ворот (#FF9238–#FFA84C, 46–74 cd, мерцание 1.37–4.3 Hz) на СЗ тренировочной террасе, в северных воротах, на СВ дозорной башне и восточном бастионе в контрасте с холодным ледяным рефлексом западных утёсов (#7CB4F0, 50 cd). HeroLight (Ch1, litPedestal=false): ключ 6.0 lux #FFF0E0 + морозный рим 3.0 lux #A8CEFF. mapGrade поднимает ΔE76 критической пары blue-light↔blue-medium (21.30 → ≥24.5) без пересвета снега.",
+  "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18, как Marmoreal ENV-U16 и Soho Review-28: 8K зарегистрированная плита + AnimMask RGBA + 38 внешних 3D-пропсов с планом отката в lit3d при T5 > 6 px). Север (-Y, 202.33 UU): полуразрушенный главный донжон и арочные ворота Каэр Морхена, СВ руинированная сторожевая башня, обломанные зубцы крепостной стены, знамёна Школы Волка и заснеженные горные ели; Запад (-X, 310.33 UU): тренировочный двор с ведьмачьим «маятником», манекенами, оружейной стойкой, бочками и гранитными скалами; Восток (+X, 310.33 UU): обрушенный бастион, каменная лестница, деревянные подмостки, ящики и хвойный склон; Юг (+Y, 112.33 UU, строго ≤ 25 UU): обрыв Синих гор с низкими сугробами, обломками кладки и брошенным щитом в снегу над туманным ущельем.",
+  "scopeNoteRu": "Производственный чертёж, аудит локации/освещения/VFX/SFX и каталог проверенных бесплатных 3D-ассетов (audit.md + props.json + sourcing.json). Топология, S08ArtBoardProfiles.json и EnvLayouts в этом проходе не редактируются; статус-файл status.json не создаётся до старта производства ассетов.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/fyOjO8Q8tHlt4xMz8BJel.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "topologyStatus": {
+    "compiledTopologyExists": false,
+    "graphJsonExists": false,
+    "ueProfileExists": false,
+    "expectedFixturePath": "backend/prisma/fixtures/boards/kaer-morhen.topology.json",
+    "expectedGraphPath": "docs/art-pipeline/map-kits/kaer-morhen/kaer-morhen.graph.json",
+    "expectedUeProfileId": "kaer-morhen-authored",
+    "oneWayMechanicNoteRu": "Уникальная механика Каэр Морхена (официальные правила Unmatched: The Witcher — Steel & Silver): 13 оранжево-жёлтых односторонних стрелок (перепады высоты с парапетов, стен и бастионов в нижний двор). Бойцы могут перемещаться по таким связям ТОЛЬКО в направлении стрелки (как при манёвре, так и при перемещении от эффектов карт). Эффекты «поместите» (place) игнорируют стрелки. Связанные стрелкой клетки остаются смежными для ближних атак и эффектов, деление на зоны не меняется. Крупные бойцы (Large figures) являются исключением и могут двигаться по односторонним стрелкам в обе стороны. Требует поля directed/oneWay на рёбрах в unmatched.board-topology/1 и визуального контраста стрелок (ΔL* ≥ 30) поверх 4K-плиты."
+  },
+  "lightingSpec": {
+    "profileIdDraft": "kaer-morhen-twilight",
+    "exposureEv100": 2.05,
+    "directional": {
+      "rotation": [-55, 30, 0],
+      "intensityLux": 3.5,
+      "colorLinear": [0.58, 0.72, 0.98],
+      "csmDistanceUU": 3600
+    },
+    "sky": {
+      "intensity": 2.9,
+      "colorLinear": [0.56, 0.70, 1.0]
+    },
+    "pointLightCount": 6,
+    "pointLightBudgetMax": 6,
+    "heroLight": {
+      "keyLux": 6.0,
+      "keyColorSrgb": "#FFF0E0",
+      "rimLux": 3.0,
+      "rimColorSrgb": "#A8CEFF",
+      "litPedestal": false
+    },
+    "mapGrade": {
+      "nightEV": -0.32,
+      "nightSaturation": 0.80,
+      "lift": 1.46,
+      "nightTintLinear": [0.96, 1.0, 1.05],
+      "maskSaturation": 1.40,
+      "liftSaturation": 1.24,
+      "maskInverseTintLinear": [1.02, 0.99, 0.93]
+    },
+    "fog": {
+      "colorLinear": [0.16, 0.24, 0.39],
+      "density": 0.27,
+      "heightFalloff": 0.22,
+      "heightZ": -320,
+      "startDistanceUU": 2880,
+      "endDistanceUU": 6200,
+      "maxOpacity": 0.88
+    }
+  },
+  "vfxMotionSpec": {
+    "backdropDefault": "paste",
+    "fallbackMode": "lit3d",
+    "animMaskChannels": {
+      "R": "Synced battlement brazier, gatehouse sconce & bastion lantern flicker (amp 0.10-0.36)",
+      "G": "Snow-laden alpine spruce & pine wind sway + tattered Wolf banner flutter (ampPx 0.35 @ 0.22 Hz)",
+      "B": "Blue Mountains chasm mist drift along South cliff drop & outer NW/NE valleys (opacity 0.24, #1C2E46)",
+      "A": "Outer Niagara particle spawn zones (angled snowfall, brazier sparks, thin hearth chimney smoke)"
+    },
+    "niagaraEmitters": [
+      "NS_Env_KaerMorhenSnow (CPU angled mountain snow flurries over dark N/W/E outer margins, <=44 particles)",
+      "NS_Env_KaerMorhenEmbers (CPU golden brazier sparks over NW training yard & NE watchtower, <=26 particles)",
+      "NS_Env_KaerMorhenFire (layered Stylish_Fire_VFX core+tongues on 3 outer iron braziers, built-in lights OFF)",
+      "NS_Env_KaerMorhenChasmMist (soft pale-slate valley mist wisps drifting below South cliff Z < -20 UU)"
+    ],
+    "actorSways": [
+      "wolf-school-banner (WPO cloth flutter via MPC_EnvScene @ 0.34 Hz)",
+      "hanging-fortress-lantern (iron bracket wind sway 1.35 deg @ 0.41 Hz)",
+      "kaer-morhen-pendulum-rig (slow eerie wind oscillation 1.8 deg @ 0.27 Hz, frozen in -Bench & reducedMotion)"
+    ]
+  },
+  "ambienceSfxSpec": {
+    "bus": "Ambience (60% default, -4 dB combat, -10 dB pause, muted in -Bench & reducedMotion)",
+    "stereoBed": "90 s seamless loop (-38 LUFS): cold alpine mountain wind whistling through ruined stone battlements + soft dry snow drift rustling across slate & pine needles",
+    "pointOneShotsMax3": [
+      "Iron brazier pine-ember crackle & flame gust (pan -0.45 / +0.48, every 16-38 s, -30 LUFS)",
+      "Creaking weathered timber scaffold & slow iron pendulum chain sway (pan -0.60, every 28-62 s, -31 LUFS)",
+      "Distant Blue Mountains wolf howl or alpine raven caw echoing off stone walls (pan +0.30 / -0.35, every 80-165 s, -32 LUFS)"
+    ],
+    "musicCompatibility": "Tonic A minor/Phrygian Slavic dark-fantasy bowed strings (suka/cello) & lute compatibility; carve >6 kHz lightly for alpine wind hiss and leave 250-650 Hz open for distant wind-in-stone resonance; zero sword clangs, metal impacts, or heavy stone collapses that could be confused with combat cues."
+  }
+}

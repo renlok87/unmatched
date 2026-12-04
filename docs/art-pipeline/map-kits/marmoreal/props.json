@@ -1,0 +1,903 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "marmoreal",
+  "styleEn": "photorealistic moonlit classical marble palace garden PBR diorama with blossoming pink cherry trees (sakura), weathered veined white marble arcades and curved staircases, dark clipped boxwood parterre hedges, warm flickering iron garden lanterns on marble plinths, drifting pink cherry petals and cool indigo night mist, zero cartoon/toy styling",
+  "scale": "game height = real height x 0.3 (MK-03; plate 2/3 UU/px = 891.333x577.333 UU; hero miniature ~55 UU; sakura/cypress compressed x0.18-0.25; South near-band <= 25 UU)",
+  "props": [
+    {
+      "key": "palace-garden-portal",
+      "nameRu": "Парадный мраморный портал",
+      "nameEn": "Carved Marble Palace Portal",
+      "descEn": "photorealistic moonlit marble palace garden carved marble palace portal for Marmoreal cherry orchard diorama (Marble012, PavingStones138, Metal048A)",
+      "descRu": "Парадный мраморный портал для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (North center)",
+      "role": "hero",
+      "zone": "North center",
+      "sizeM": [
+        5.2,
+        2.2,
+        6.4
+      ],
+      "material": "Marble012, PavingStones138, Metal048A",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 12000,
+      "placement": "perimeter_north",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Marble012",
+        "PavingStones138",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "envkit-marmoreal-portal"
+      ]
+    },
+    {
+      "key": "palace-backwall-centre",
+      "nameRu": "Центральный фасад дворца",
+      "nameEn": "Marble Palace Centre Facade Wall",
+      "descEn": "photorealistic moonlit marble palace garden marble palace centre facade wall for Marmoreal cherry orchard diorama (Marble012, Tiles143)",
+      "descRu": "Центральный фасад дворца для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (North facade center)",
+      "role": "backdrop",
+      "zone": "North facade center",
+      "sizeM": [
+        6.0,
+        1.4,
+        5.8
+      ],
+      "material": "Marble012, Tiles143",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 9000,
+      "placement": "perimeter_north",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Marble012",
+        "Tiles143"
+      ],
+      "sourcingKeys": [
+        "envkit-marmoreal-backwall-centre"
+      ]
+    },
+    {
+      "key": "palace-backwall-bay-door",
+      "nameRu": "Секция стены с арочной дверью",
+      "nameEn": "Palace Wall Arched Door Bay",
+      "descEn": "photorealistic moonlit marble palace garden palace wall arched door bay for Marmoreal cherry orchard diorama (Marble012, Wood051, Metal038)",
+      "descRu": "Секция стены с арочной дверью для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (North facade wings)",
+      "role": "backdrop",
+      "zone": "North facade wings",
+      "sizeM": [
+        4.2,
+        1.2,
+        5.2
+      ],
+      "material": "Marble012, Wood051, Metal038",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 7500,
+      "placement": "perimeter_north",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Marble012",
+        "Wood051",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "envkit-marmoreal-backwall-baydoor"
+      ]
+    },
+    {
+      "key": "palace-backwall-bay-windows",
+      "nameRu": "Секция стены с высокими окнами",
+      "nameEn": "Palace Wall Mullioned Window Bay",
+      "descEn": "photorealistic moonlit marble palace garden palace wall mullioned window bay for Marmoreal cherry orchard diorama (Marble012, Metal038, warm window emissive)",
+      "descRu": "Секция стены с высокими окнами для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (North facade wings)",
+      "role": "animated",
+      "zone": "North facade wings",
+      "sizeM": [
+        4.5,
+        1.2,
+        5.4
+      ],
+      "material": "Marble012, Metal038, warm window emissive",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 8000,
+      "placement": "perimeter_north",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Marble012",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "envkit-marmoreal-backwall-baywindows"
+      ]
+    },
+    {
+      "key": "marble-arcade-bay",
+      "nameRu": "Мраморная садовая аркада",
+      "nameEn": "Vaulted Marble Garden Arcade Bay",
+      "descEn": "photorealistic moonlit marble palace garden vaulted marble garden arcade bay for Marmoreal cherry orchard diorama (Marble012, Moss002)",
+      "descRu": "Мраморная садовая аркада для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (NW / NE colonnade)",
+      "role": "hero",
+      "zone": "NW / NE colonnade",
+      "sizeM": [
+        4.0,
+        1.8,
+        4.4
+      ],
+      "material": "Marble012, Moss002",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 8500,
+      "placement": "perimeter_north",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Marble012",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "envkit-marmoreal-arcade-bay"
+      ]
+    },
+    {
+      "key": "marble-balustrade-section",
+      "nameRu": "Мраморная балюстрада",
+      "nameEn": "Turned Marble Terrace Balustrade",
+      "descEn": "photorealistic moonlit marble palace garden turned marble terrace balustrade for Marmoreal cherry orchard diorama (Marble012, Moss002)",
+      "descRu": "Мраморная балюстрада для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (North / E / W terrace rims)",
+      "role": "hero",
+      "zone": "North / E / W terrace rims",
+      "sizeM": [
+        3.2,
+        0.55,
+        1.15
+      ],
+      "material": "Marble012, Moss002",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 4500,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Marble012",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "envkit-marmoreal-balustrade"
+      ]
+    },
+    {
+      "key": "lantern-marble-plinth",
+      "nameRu": "Мраморная тумба фонаря",
+      "nameEn": "Fluted Marble Lantern Pedestal Plinth",
+      "descEn": "photorealistic moonlit marble palace garden fluted marble lantern pedestal plinth for Marmoreal cherry orchard diorama (Marble012, Moss002)",
+      "descRu": "Мраморная тумба фонаря для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (NW / NE / W / E light anchors)",
+      "role": "hero",
+      "zone": "NW / NE / W / E light anchors",
+      "sizeM": [
+        0.75,
+        0.75,
+        1.9
+      ],
+      "material": "Marble012, Moss002",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Marble012",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "envkit-marmoreal-lantern-plinth"
+      ]
+    },
+    {
+      "key": "marble-plinth-ball-finial",
+      "nameRu": "Мраморный шар-навершие",
+      "nameEn": "Carved Marble Pier Ball Finial",
+      "descEn": "photorealistic moonlit marble palace garden carved marble pier ball finial for Marmoreal cherry orchard diorama (Marble012, Moss002)",
+      "descRu": "Мраморный шар-навершие для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (Balustrade piers & stair posts)",
+      "role": "dressing",
+      "zone": "Balustrade piers & stair posts",
+      "sizeM": [
+        0.48,
+        0.48,
+        0.58
+      ],
+      "material": "Marble012, Moss002",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 1800,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Marble012",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "envkit-marmoreal-plinth-ball"
+      ]
+    },
+    {
+      "key": "classical-marble-urn",
+      "nameRu": "Классическая мраморная ваза",
+      "nameEn": "Classical Carved Marble Garden Urn",
+      "descEn": "photorealistic moonlit marble palace garden classical carved marble garden urn for Marmoreal cherry orchard diorama (Marble012, Moss002)",
+      "descRu": "Классическая мраморная ваза для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (Terrace corners & portal flanks)",
+      "role": "dressing",
+      "zone": "Terrace corners & portal flanks",
+      "sizeM": [
+        0.7,
+        0.7,
+        1.25
+      ],
+      "material": "Marble012, Moss002",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 4000,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Marble012",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "envkit-marmoreal-urn"
+      ]
+    },
+    {
+      "key": "formal-boxwood-hedge-bed",
+      "nameRu": "Стриженая изгородь самшита",
+      "nameEn": "Clipped Formal Boxwood Hedge Bed",
+      "descEn": "photorealistic moonlit marble palace garden clipped formal boxwood hedge bed for Marmoreal cherry orchard diorama (LeafSet024, Grass005, Moss002)",
+      "descRu": "Стриженая изгородь самшита для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (W / E / N garden borders)",
+      "role": "dressing",
+      "zone": "W / E / N garden borders",
+      "sizeM": [
+        2.6,
+        1.1,
+        0.95
+      ],
+      "material": "LeafSet024, Grass005, Moss002",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 4500,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Grass005",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "envkit-marmoreal-hedge-bed"
+      ]
+    },
+    {
+      "key": "tuscan-cypress-spire",
+      "nameRu": "Стройный садовый кипарис",
+      "nameEn": "Slender Tuscan Garden Cypress",
+      "descEn": "photorealistic moonlit marble palace garden slender tuscan garden cypress for Marmoreal cherry orchard diorama (Bark012, LeafSet024)",
+      "descRu": "Стройный садовый кипарис для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (Far NW / NE palace corners)",
+      "role": "backdrop",
+      "zone": "Far NW / NE palace corners",
+      "sizeM": [
+        1.5,
+        1.5,
+        6.2
+      ],
+      "material": "Bark012, LeafSet024",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 14000,
+      "placement": "perimeter_north",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "envkit-marmoreal-cypress"
+      ]
+    },
+    {
+      "key": "sakura-cherry-birch-tree",
+      "nameRu": "Цветущая вишня (стройная)",
+      "nameEn": "Blossoming Cherry Orchard Tree (Slender)",
+      "descEn": "photorealistic moonlit marble palace garden blossoming cherry orchard tree (slender) for Marmoreal cherry orchard diorama (Bark012, LeafSet024)",
+      "descRu": "Цветущая вишня (стройная) для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (W / E / SW / SE orchard canopy)",
+      "role": "animated",
+      "zone": "W / E / SW / SE orchard canopy",
+      "sizeM": [
+        4.2,
+        4.2,
+        6.0
+      ],
+      "material": "Bark012, LeafSet024",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 28000,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "envkit-fab-sakura-birch",
+        "fab-stylized-forest"
+      ]
+    },
+    {
+      "key": "sakura-cherry-twisted-tree",
+      "nameRu": "Раскидистая цветущая вишня",
+      "nameEn": "Gnarled Blossoming Cherry Tree (Hero Canopy)",
+      "descEn": "photorealistic moonlit marble palace garden gnarled blossoming cherry tree (hero canopy) for Marmoreal cherry orchard diorama (Bark012, LeafSet024, Moss002)",
+      "descRu": "Раскидистая цветущая вишня для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (W / E / corners cherry orchard)",
+      "role": "animated",
+      "zone": "W / E / corners cherry orchard",
+      "sizeM": [
+        5.2,
+        4.8,
+        6.4
+      ],
+      "material": "Bark012, LeafSet024, Moss002",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 36000,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "envkit-fab-sakura-twisted",
+        "fab-stylized-forest"
+      ]
+    },
+    {
+      "key": "arcade-climbing-vine",
+      "nameRu": "Плетистый плющ аркады",
+      "nameEn": "Flowering Climbing Vine for Marble Arcade",
+      "descEn": "photorealistic moonlit marble palace garden flowering climbing vine for marble arcade for Marmoreal cherry orchard diorama (LeafSet024, Moss002)",
+      "descRu": "Плетистый плющ аркады для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (North arcade arches)",
+      "role": "animated",
+      "zone": "North arcade arches",
+      "sizeM": [
+        2.8,
+        0.4,
+        3.2
+      ],
+      "material": "LeafSet024, Moss002",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 5000,
+      "placement": "perimeter_north",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "envkit-fab-vine-arcade",
+        "fab-vine-plants"
+      ]
+    },
+    {
+      "key": "wall-vine-curtain-a",
+      "nameRu": "Занавес плюща (вариант А)",
+      "nameEn": "Trailing Palace Wall Vine Curtain A",
+      "descEn": "photorealistic moonlit marble palace garden trailing palace wall vine curtain a for Marmoreal cherry orchard diorama (LeafSet024, Moss002)",
+      "descRu": "Занавес плюща (вариант А) для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (Back wall & terrace drop)",
+      "role": "animated",
+      "zone": "Back wall & terrace drop",
+      "sizeM": [
+        2.2,
+        0.35,
+        3.6
+      ],
+      "material": "LeafSet024, Moss002",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 4500,
+      "placement": "perimeter_north",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "envkit-fab-vine-curtain",
+        "fab-vine-plants"
+      ]
+    },
+    {
+      "key": "wall-vine-curtain-b",
+      "nameRu": "Занавес плюща (вариант Б)",
+      "nameEn": "Trailing Palace Wall Vine Curtain B",
+      "descEn": "photorealistic moonlit marble palace garden trailing palace wall vine curtain b for Marmoreal cherry orchard diorama (LeafSet024, Moss002)",
+      "descRu": "Занавес плюща (вариант Б) для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (Side balustrade & arches)",
+      "role": "animated",
+      "zone": "Side balustrade & arches",
+      "sizeM": [
+        2.0,
+        0.35,
+        3.0
+      ],
+      "material": "LeafSet024, Moss002",
+      "priority": "P2",
+      "symmetry": "bilateral",
+      "trisMax": 4200,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "envkit-fab-vine-curtain-b",
+        "fab-vine-plants"
+      ]
+    },
+    {
+      "key": "portal-vine-garland",
+      "nameRu": "Цветочная гирлянда портала",
+      "nameEn": "Draped Portal Vine Garland",
+      "descEn": "photorealistic moonlit marble palace garden draped portal vine garland for Marmoreal cherry orchard diorama (LeafSet024)",
+      "descRu": "Цветочная гирлянда портала для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (North portal architrave)",
+      "role": "dressing",
+      "zone": "North portal architrave",
+      "sizeM": [
+        3.2,
+        0.45,
+        0.9
+      ],
+      "material": "LeafSet024",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 3500,
+      "placement": "perimeter_north",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "envkit-fab-vine-garland",
+        "fab-vine-plants"
+      ]
+    },
+    {
+      "key": "garden-flower-bed-a",
+      "nameRu": "Цветочная клумба (розы А)",
+      "nameEn": "Palace Parterre Rose Flower Bed A",
+      "descEn": "photorealistic moonlit marble palace garden palace parterre rose flower bed a for Marmoreal cherry orchard diorama (LeafSet024, Grass005)",
+      "descRu": "Цветочная клумба (розы А) для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (NW / NE / W / E borders)",
+      "role": "dressing",
+      "zone": "NW / NE / W / E borders",
+      "sizeM": [
+        1.8,
+        1.2,
+        0.55
+      ],
+      "material": "LeafSet024, Grass005",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 3800,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Grass005"
+      ],
+      "sourcingKeys": [
+        "envkit-fab-flower-bed",
+        "fab-flowers-pots"
+      ]
+    },
+    {
+      "key": "garden-flower-bed-b",
+      "nameRu": "Цветочная клумба (розы Б)",
+      "nameEn": "Palace Parterre Rose Flower Bed B",
+      "descEn": "photorealistic moonlit marble palace garden palace parterre rose flower bed b for Marmoreal cherry orchard diorama (LeafSet024, Grass005)",
+      "descRu": "Цветочная клумба (розы Б) для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (W / E terrace borders)",
+      "role": "dressing",
+      "zone": "W / E terrace borders",
+      "sizeM": [
+        1.6,
+        1.1,
+        0.5
+      ],
+      "material": "LeafSet024, Grass005",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 3500,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Grass005"
+      ],
+      "sourcingKeys": [
+        "envkit-fab-flower-bed-b",
+        "fab-flowers-pots"
+      ]
+    },
+    {
+      "key": "lavender-border-cluster",
+      "nameRu": "Куртина ночной лаванды",
+      "nameEn": "Nocturnal Lavender Border Cluster",
+      "descEn": "photorealistic moonlit marble palace garden nocturnal lavender border cluster for Marmoreal cherry orchard diorama (LeafSet024, Grass005)",
+      "descRu": "Куртина ночной лаванды для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (Terrace path edges & S rim)",
+      "role": "animated",
+      "zone": "Terrace path edges & S rim",
+      "sizeM": [
+        1.2,
+        0.9,
+        0.65
+      ],
+      "material": "LeafSet024, Grass005",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 2800,
+      "placement": "perimeter_south_near",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Grass005"
+      ],
+      "sourcingKeys": [
+        "envkit-fab-flower-lavender",
+        "fab-flowers-pots"
+      ]
+    },
+    {
+      "key": "flowering-urn-insert",
+      "nameRu": "Цветы для мраморных ваз",
+      "nameEn": "Blooming Floral Urn Insert",
+      "descEn": "photorealistic moonlit marble palace garden blooming floral urn insert for Marmoreal cherry orchard diorama (LeafSet024)",
+      "descRu": "Цветы для мраморных ваз для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (Inside classical marble urns)",
+      "role": "dressing",
+      "zone": "Inside classical marble urns",
+      "sizeM": [
+        0.65,
+        0.65,
+        0.55
+      ],
+      "material": "LeafSet024",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2400,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "envkit-fab-flower-urn",
+        "fab-flowers-pots"
+      ]
+    },
+    {
+      "key": "courtyard-lantern-head",
+      "nameRu": "Кованый садовый фонарь",
+      "nameEn": "Wrought-Iron Courtyard Lantern Head",
+      "descEn": "photorealistic moonlit marble palace garden wrought-iron courtyard lantern head for Marmoreal cherry orchard diorama (Metal038, Metal048A, warm glass emissive)",
+      "descRu": "Кованый садовый фонарь для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (Top of 4 marble lantern plinths)",
+      "role": "animated",
+      "zone": "Top of 4 marble lantern plinths",
+      "sizeM": [
+        0.45,
+        0.45,
+        0.85
+      ],
+      "material": "Metal038, Metal048A, warm glass emissive",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 3000,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph-lantern-01",
+        "ph-street-lamp-01"
+      ]
+    },
+    {
+      "key": "portal-wall-sconce",
+      "nameRu": "Настенное бра у портала",
+      "nameEn": "Wrought-Iron Portal Wall Sconce",
+      "descEn": "photorealistic moonlit marble palace garden wrought-iron portal wall sconce for Marmoreal cherry orchard diorama (Metal038, Metal048A, warm glass emissive)",
+      "descRu": "Настенное бра у портала для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (Flanking North portal doors (W/E))",
+      "role": "animated",
+      "zone": "Flanking North portal doors (W/E)",
+      "sizeM": [
+        0.35,
+        0.42,
+        0.72
+      ],
+      "material": "Metal038, Metal048A, warm glass emissive",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 2500,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph-street-lamp-02"
+      ]
+    },
+    {
+      "key": "wooden-garden-ladder",
+      "nameRu": "Деревянная садовая лестница",
+      "nameEn": "Weathered Wooden Terrace Ladder",
+      "descEn": "photorealistic moonlit marble palace garden weathered wooden terrace ladder for Marmoreal cherry orchard diorama (Wood051, Planks023A)",
+      "descRu": "Деревянная садовая лестница для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (5 terrace transitions on plate + outer prop)",
+      "role": "hero",
+      "zone": "5 terrace transitions on plate + outer prop",
+      "sizeM": [
+        0.65,
+        0.18,
+        2.4
+      ],
+      "material": "Wood051, Planks023A",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 2200,
+      "placement": "interior_plate_or_perimeter",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Planks023A"
+      ],
+      "sourcingKeys": [
+        "ph-ladder-sectioned-01"
+      ]
+    },
+    {
+      "key": "marble-palace-bust",
+      "nameRu": "Мраморный бюст в нише",
+      "nameEn": "Classical Marble Bust Sculpture",
+      "descEn": "photorealistic moonlit marble palace garden classical marble bust sculpture for Marmoreal cherry orchard diorama (Marble012, marble_01)",
+      "descRu": "Мраморный бюст в нише для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (North arcade alcoves & stair piers)",
+      "role": "dressing",
+      "zone": "North arcade alcoves & stair piers",
+      "sizeM": [
+        0.48,
+        0.45,
+        0.78
+      ],
+      "material": "Marble012, marble_01",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 4800,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Marble012"
+      ],
+      "sourcingKeys": [
+        "ph-marble-bust-01"
+      ]
+    },
+    {
+      "key": "garden-moss-rocks",
+      "nameRu": "Замшелые камни террасы",
+      "nameEn": "Mossy Limestone Garden Border Rocks",
+      "descEn": "photorealistic moonlit marble palace garden mossy limestone garden border rocks for Marmoreal cherry orchard diorama (Rock058, Moss002, Gravel021)",
+      "descRu": "Замшелые камни террасы для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (South near-band (<=25 UU) & orchard floor)",
+      "role": "dressing",
+      "zone": "South near-band (<=25 UU) & orchard floor",
+      "sizeM": [
+        1.1,
+        0.9,
+        0.48
+      ],
+      "material": "Rock058, Moss002, Gravel021",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 3500,
+      "placement": "perimeter_south_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rock058",
+        "Moss002",
+        "Gravel021"
+      ],
+      "sourcingKeys": [
+        "ph-rock-moss-set-01",
+        "ph-moss-01",
+        "ph-fern-02"
+      ]
+    },
+    {
+      "key": "orchard-fern-grass-tufts",
+      "nameRu": "Папоротник и трава сада",
+      "nameEn": "Shaded Orchard Fern & Grass Tufts",
+      "descEn": "photorealistic moonlit marble palace garden shaded orchard fern & grass tufts for Marmoreal cherry orchard diorama (Grass005, LeafSet024, Moss002)",
+      "descRu": "Папоротник и трава сада для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (Under cherry trees & S near-band (<=25 UU))",
+      "role": "animated",
+      "zone": "Under cherry trees & S near-band (<=25 UU)",
+      "sizeM": [
+        0.95,
+        0.95,
+        0.42
+      ],
+      "material": "Grass005, LeafSet024, Moss002",
+      "priority": "P2",
+      "symmetry": "bilateral",
+      "trisMax": 2600,
+      "placement": "perimeter_south_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Grass005",
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph-fern-02",
+        "ph-grass-medium-02",
+        "ph-shrub-01"
+      ]
+    },
+    {
+      "key": "palace-garden-bench",
+      "nameRu": "Мраморно-деревянная садовая скамья",
+      "nameEn": "Classical Palace Garden Bench",
+      "descEn": "photorealistic moonlit marble palace garden classical palace garden bench for Marmoreal cherry orchard diorama (Marble012, Wood051, Moss002)",
+      "descRu": "Мраморно-деревянная садовая скамья для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (NW / NE terrace walkways)",
+      "role": "dressing",
+      "zone": "NW / NE terrace walkways",
+      "sizeM": [
+        1.75,
+        0.62,
+        0.88
+      ],
+      "material": "Marble012, Wood051, Moss002",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 3800,
+      "placement": "perimeter_north",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Marble012",
+        "Wood051",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph-painted-wooden-bench"
+      ]
+    },
+    {
+      "key": "cracked-marble-rubble",
+      "nameRu": "Осколки и блоки мрамора",
+      "nameEn": "Weathered Cracked Marble Rubble & Blocks",
+      "descEn": "photorealistic moonlit marble palace garden weathered cracked marble rubble & blocks for Marmoreal cherry orchard diorama (Marble012, Rock058, Moss002)",
+      "descRu": "Осколки и блоки мрамора для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (Stair base & W/S broken balustrade corners)",
+      "role": "dressing",
+      "zone": "Stair base & W/S broken balustrade corners",
+      "sizeM": [
+        1.2,
+        0.95,
+        0.42
+      ],
+      "material": "Marble012, Rock058, Moss002",
+      "priority": "P2",
+      "symmetry": "bilateral",
+      "trisMax": 2500,
+      "placement": "perimeter_south_near",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Marble012",
+        "Rock058",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph-rock-07",
+        "ph-boulder-01"
+      ]
+    },
+    {
+      "key": "grand-marble-staircase",
+      "nameRu": "Парадная полукруглая лестница",
+      "nameEn": "Curved Twin Marble Garden Staircase",
+      "descEn": "photorealistic moonlit marble palace garden curved twin marble garden staircase for Marmoreal cherry orchard diorama (Marble012, PavingStones138, Moss002)",
+      "descRu": "Парадная полукруглая лестница для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (Plate baked S terraces + outer wing steps)",
+      "role": "hero",
+      "zone": "Plate baked S terraces + outer wing steps",
+      "sizeM": [
+        5.6,
+        2.8,
+        1.8
+      ],
+      "material": "Marble012, PavingStones138, Moss002",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 8000,
+      "placement": "interior_plate_or_perimeter",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Marble012",
+        "PavingStones138",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "Marble012",
+        "PavingStones138",
+        "Moss002"
+      ]
+    },
+    {
+      "key": "south-terrace-cliff-rim",
+      "nameRu": "Южный каменный обрыв террасы",
+      "nameEn": "South Terrace Limestone Rim & Tray Cliff",
+      "descEn": "photorealistic moonlit marble palace garden south terrace limestone rim & tray cliff for Marmoreal cherry orchard diorama (Rock058, PavingStones138, Moss002, Ground076)",
+      "descRu": "Южный каменный обрыв террасы для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (South near-band (<=25 UU above Z=0))",
+      "role": "backdrop",
+      "zone": "South near-band (<=25 UU above Z=0)",
+      "sizeM": [
+        12.0,
+        2.4,
+        0.72
+      ],
+      "material": "Rock058, PavingStones138, Moss002, Ground076",
+      "priority": "P0",
+      "symmetry": "bilateral",
+      "trisMax": 6000,
+      "placement": "perimeter_south_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Rock058",
+        "PavingStones138",
+        "Moss002",
+        "Ground076"
+      ],
+      "sourcingKeys": [
+        "Rock058",
+        "PavingStones138",
+        "Moss002"
+      ]
+    },
+    {
+      "key": "fallen-cherry-petals-decal",
+      "nameRu": "Опавшие лепестки вишни",
+      "nameEn": "Drifted Pink Cherry Petal Ground Decals",
+      "descEn": "photorealistic moonlit marble palace garden drifted pink cherry petal ground decals for Marmoreal cherry orchard diorama (Gravel021, Grass005, PavingStones138)",
+      "descRu": "Опавшие лепестки вишни для эталонной ночной PBR-диорамы вишнёвого сада Мармореали (All aprons around cherry trees & steps)",
+      "role": "dressing",
+      "zone": "All aprons around cherry trees & steps",
+      "sizeM": [
+        2.2,
+        2.2,
+        0.02
+      ],
+      "material": "Gravel021, Grass005, PavingStones138",
+      "priority": "P1",
+      "symmetry": "bilateral",
+      "trisMax": 200,
+      "placement": "perimeter_all",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Gravel021",
+        "Grass005",
+        "PavingStones138"
+      ],
+      "sourcingKeys": [
+        "Gravel021",
+        "Grass005",
+        "PavingStones138"
+      ]
+    }
+  ]
+}

@@ -12,6 +12,8 @@ export function collectMapKits(ctx: Ctx, overviewHelpers: OverviewHelpers, mapKi
     trackSource(ctx, mk.files.map.path, mk.files.map.exists ? undefined : 'нет файла');
     trackSource(ctx, mk.files.props.path, mk.files.props.exists ? undefined : 'нет файла');
     if (mk.files.status.exists) trackSource(ctx, mk.files.status.path);
+    if (mk.files.audit?.exists) trackSource(ctx, mk.files.audit.path);
+    if (mk.files.sourcing?.exists) trackSource(ctx, mk.files.sourcing.path);
   }
   return mapKits;
 }

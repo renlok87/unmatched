@@ -1,0 +1,1145 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "yukon-1900",
+  "boardName": "Yukon 1900",
+  "boardNameRu": "Юкон 1900",
+  "set": "Robin Hood vs Bigfoot (Yukon 1900 promo variant)",
+  "styleEn": "photorealistic weathered PBR tabletop diorama prop, 1900 Klondike Gold-Rush Yukon narrow-gauge railway & turquoise glacial mountain creek (distinct Yukon 1900 promo variant — NOT dry wagon trail), gleaming-top narrow-gauge steel rails spiked to creosote timber crossties over crushed pale-gray granite ballast, wooden railway trestle, iron pump handcar, rusted ore minecart, timber water tower, milky-turquoise glacial rapids with wet slate boulders, lush emerald riverside spruce conifers contrasting with fiery autumn red aspens on west granite cliffs, PBR roughness 0.65-0.92 for crushed ballast/timber/granite and 0.14-0.30 for glacial river water, wet cobbles and steel rail heads, crisp miniature silhouette readable from pitch -55 deg",
+  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 55 UU = 1.8 m human); tall emerald spruces & west aspens compressed to 0.16-0.20x (~160-215 UU); south near-band props strictly <= 25 UU (target <= 22 UU)",
+  "props": [
+    {
+      "key": "narrow-gauge-railroad-track",
+      "nameRu": "Узкоколейный ж/д путь 1900 г. с балластом",
+      "nameEn": "1900 Klondike narrow-gauge steel railroad track on gravel ballast",
+      "descEn": "authentic 1900 gold-rush narrow-gauge twin rusted-web steel rails spiked to creosote-dark timber crossties bedded in raised crushed gray granite ballast continuing the diagonal NE->SE railway from yukon-1900.webp",
+      "descRu": "Узкоколейная железная дорога 1900 г. — стальные рельсы с блестящей головкой, просмолённые деревянные шпалы и насыпь серого щебня (главная доминанта yukon-1900.webp)",
+      "role": "hero",
+      "zone": "NE & SE diagonal railway embankment",
+      "sizeM": [
+        2.8,
+        7.5,
+        0.55
+      ],
+      "material": "polished-top steel rails, rusted rail webs, creosote oak crossties, crushed gray granite ballast",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 12000,
+      "placement": "perimeter_ne",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal012",
+        "Metal038",
+        "Rust009",
+        "Planks023A",
+        "Gravel043"
+      ],
+      "sourcingKeys": [
+        "inn_rail_track_10m",
+        "sf_narrow_gauge_track"
+      ]
+    },
+    {
+      "key": "glacial-creek-rapids-bed",
+      "nameRu": "Русло бирюзового ледникового ручья",
+      "nameEn": "Turquoise glacial Yukon creek channel with frothy whitewater rapids",
+      "descEn": "carved rocky mountain creek channel filled with milky-turquoise glacial meltwater, animated whitewater foam streaks, wet slate boulders, and washed gravel bars continuing the central valley river off-plate",
+      "descRu": "Каменистое русло горного ручья с бирюзовой ледниковой водой, белой пеной порогов и мокрой галькой на северном и ЮВ фартуках",
+      "role": "animated",
+      "zone": "N inlet & SE creek outlet",
+      "sizeM": [
+        3.2,
+        6.8,
+        0.45
+      ],
+      "material": "animated turquoise glacial water shader, white rapids foam, wet dark river pebbles",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 9000,
+      "placement": "perimeter_n",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Gravel021",
+        "Gravel041",
+        "water_ripple",
+        "Rock058"
+      ],
+      "sourcingKeys": [
+        "proc_glacial_creek_bed",
+        "fab_water_materials",
+        "ph_coast_rocks_01"
+      ]
+    },
+    {
+      "key": "timber-railway-trestle",
+      "nameRu": "Деревянный ж/д виадук-эстакада",
+      "nameEn": "1900 Klondike timber railway trestle abutment and bent",
+      "descEn": "heavy braced log-and-beam narrow-gauge railway trestle abutment supporting the gold-rush track where it exits the northeast canyon rim",
+      "descRu": "Массивный деревянный железнодорожный мост-эстакада с раскосами на выходе пути за СВ-кромку поля",
+      "role": "hero",
+      "zone": "NE railway exit",
+      "sizeM": [
+        3.4,
+        4.6,
+        3.6
+      ],
+      "material": "heavy creosote bridge timbers, forged iron tie bolts, stone pier footing",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 14000,
+      "placement": "perimeter_ne",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Planks040",
+        "Bark014",
+        "Metal038",
+        "Rock058"
+      ],
+      "sourcingKeys": [
+        "inn_railway_viaduct",
+        "ph_modular_wooden_pier",
+        "inn_timber_sleeper_wall"
+      ]
+    },
+    {
+      "key": "timber-sleeper-retaining-wall",
+      "nameRu": "Подпорная стенка ж/д насыпи из шпал",
+      "nameEn": "Creosote timber-sleeper railway embankment retaining wall",
+      "descEn": "stepped dark timber railway-tie retaining wall bracing the crushed gray gravel ballast slope above the turquoise creek valley",
+      "descRu": "Ступенчатая подпорная стенка из просмолённых шпал, удерживающая щебёночную ж/д насыпь вдоль восточного фланга",
+      "role": "backdrop",
+      "zone": "east railway slope",
+      "sizeM": [
+        5.2,
+        1.2,
+        1.8
+      ],
+      "material": "tar-stained timber sleepers, rusted iron spikes, gray gravel ballast",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 7500,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks023A",
+        "Planks040",
+        "Gravel043",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "inn_timber_sleeper_wall"
+      ]
+    },
+    {
+      "key": "railroad-handcar",
+      "nameRu": "Железнодорожная ручная дрезина",
+      "nameEn": "1900 Klondike pump-lever railroad maintenance handcar",
+      "descEn": "weathered timber-deck four-wheel iron railroad pump handcar parked on the northeast siding spur with rocking T-bar handle and brass brake lever",
+      "descRu": "Железнодорожная ручная дрезина с рычажной качалкой на путях золотой лихорадки на СВ-фланге",
+      "role": "hero",
+      "zone": "NE railroad spur",
+      "sizeM": [
+        1.7,
+        2.3,
+        1.5
+      ],
+      "material": "oiled weathered timber deck, cast-iron flanged wheels, rusted pump lever",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_ne",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks023A",
+        "Metal038",
+        "Metal009",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "sf_handcar"
+      ]
+    },
+    {
+      "key": "railroad-crossing-signal",
+      "nameRu": "Ж/д семафор и стрелочный фонарь",
+      "nameEn": "1900 wooden railroad crossing post and kerosene switch signal",
+      "descEn": "weathered white-and-black painted timber railroad crossing crossbuck paired with an iron switch-stand lantern glowing warm amber above the ballast",
+      "descRu": "Деревянный железнодорожный крест-переезд и стрелочный фонарь с тёплым янтарным светом у СВ-насыпи",
+      "role": "animated",
+      "zone": "NE railroad crossing",
+      "sizeM": [
+        1.2,
+        0.7,
+        3.3
+      ],
+      "material": "peeling painted timber crossbuck, blackened iron stand, glowing kerosene signal lens",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 6500,
+      "placement": "perimeter_ne",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Metal038",
+        "rusty_painted_metal",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "inn_railroad_crossing",
+        "sf_railway_crossing_signal",
+        "inn_brass_hurricane_lantern"
+      ]
+    },
+    {
+      "key": "emerald-riverside-spruce",
+      "nameRu": "Изумрудная прибрежная ель (контраст 1900)",
+      "nameEn": "Lush emerald-green Yukon riverside spruce and fir conifers",
+      "descEn": "vibrant deep-emerald boreal spruce and fir conifers thriving along the glacial creek banks and eastern railway slope — signature green foliage contrast of yukon-1900.webp",
+      "descRu": "Сочные изумрудно-зелёные прибрежные ели и пихты вдоль бирюзового ручья и ж/д насыпи — ключевой цветовой контраст yukon-1900",
+      "role": "backdrop",
+      "zone": "NE, E & central-bank green belt",
+      "sizeM": [
+        4.8,
+        4.8,
+        12.0
+      ],
+      "material": "dark fir bark, lush emerald-green conifer needle clusters",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 60000,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark014",
+        "knotted_pine_bark",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph_fir_tree_01",
+        "ph_pine_tree_01",
+        "sf_spruce",
+        "sf_coniferous_forest_pack"
+      ]
+    },
+    {
+      "key": "west-autumn-aspen-contrast",
+      "nameRu": "Огненная осина западного склона",
+      "nameEn": "Fiery rust-red autumn aspen tree on west canyon slope",
+      "descEn": "slender pale-barked autumn trembling aspens in vibrant vermilion-orange foliage preserving the warm western ridge contrast against the cool turquoise creek & green east spruce",
+      "descRu": "Огненно-красные осенние осины на западном гранитном склоне, создающие драматичный тепло-холодный контраст с бирюзовым ручьём",
+      "role": "backdrop",
+      "zone": "NW & W autumn canyon wall",
+      "sizeM": [
+        5.2,
+        5.2,
+        10.5
+      ],
+      "material": "pale birch/aspen bark, vivid rust-orange autumn foliage cards",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 65000,
+      "placement": "perimeter_w",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Bark007",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "sf_autumn_maple",
+        "ph_island_tree_01"
+      ]
+    },
+    {
+      "key": "west-granite-canyon-cliff",
+      "nameRu": "Гранитный утёс западного каньона",
+      "nameEn": "Stepped slate-gray Yukon granite cliff face",
+      "descEn": "fractured dark slate granite canyon outcrop rising along the west edge above the turquoise meltwater gorge",
+      "descRu": "Ступенчатый сланцево-гранитный утёс западного берега каньона над ледниковым ручьём",
+      "role": "backdrop",
+      "zone": "west canyon wall",
+      "sizeM": [
+        5.8,
+        3.2,
+        3.8
+      ],
+      "material": "fractured gray Yukon granite, alpine scree, moss in damp crevices",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 16000,
+      "placement": "perimeter_w",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Rock058",
+        "Rock063",
+        "Rock051",
+        "cliff_side"
+      ],
+      "sourcingKeys": [
+        "ph_mountainside",
+        "ph_namaqualand_cliff_01",
+        "inn_canyon_wall"
+      ]
+    },
+    {
+      "key": "emerald-creekbank-shrubs",
+      "nameRu": "Зелёный прибрежный кустарник ручья",
+      "nameEn": "Lush emerald-green riverside willow and alder thicket",
+      "descEn": "vibrant moss-green riverside shrubs lining the wet glacial creek edges and railway ballast toes (visually replacing the dry orange brush of original yukon)",
+      "descRu": "Сочные зелёные ивовые и ольховые кусты вдоль влажных берегов бирюзового ручья и ж/д насыпи",
+      "role": "dressing",
+      "zone": "creek banks & east slope",
+      "sizeM": [
+        2.2,
+        1.8,
+        1.2
+      ],
+      "material": "lush emerald-green broadleaf foliage cards, damp twigs",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_e",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_shrub_02",
+        "ph_shrub_01",
+        "ph_shrub_03",
+        "ph_shrub_04"
+      ]
+    },
+    {
+      "key": "south-glacial-shingle-skirt",
+      "nameRu": "Южный береговой обрыв и речная галька",
+      "nameEn": "South near-band wet glacial shingle, granite scree, and creek drop-off",
+      "descEn": "low-profile fractured granite embankment transitioning into wet dark glacial shingle cobbles and misty rapids runoff on the SE outlet (strictly <= 22 UU above frame)",
+      "descRu": "Низкий южный каменистый обрыв, переходящий в мокрую речную гальку и пороги выходящего на ЮВ ручья (строго ≤ 22 UU)",
+      "role": "backdrop",
+      "zone": "south near-band",
+      "sizeM": [
+        6.0,
+        2.2,
+        0.72
+      ],
+      "material": "wet dark river shingle, gray granite rock, damp emerald moss, mist",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 16000,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Gravel021",
+        "Rock058",
+        "Rock063",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_rock_face_01",
+        "ph_rock_face_02",
+        "ph_coastal_cliff_01",
+        "ph_coast_rocks_01"
+      ]
+    },
+    {
+      "key": "rusted-ore-minecart",
+      "nameRu": "Ржавая рудная вагонетка на рельсах",
+      "nameEn": "Rusted 1900 Klondike iron ore tipping minecart",
+      "descEn": "riveted rusted steel gold-ore tipping cart loaded with crushed quartz gravel perched on a short narrow-gauge siding spur on the southeast railway embankment",
+      "descRu": "Клёпаная ржавая рудная вагонетка с дроблёной породой на коротком тупиковом ответвлении на ЮВ-фланге",
+      "role": "hero",
+      "zone": "SE railway mining siding",
+      "sizeM": [
+        1.3,
+        1.9,
+        1.3
+      ],
+      "material": "riveted rusted steel tub, cast-iron wheels, crushed quartz ore gravel",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 8000,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Rust009",
+        "Gravel043"
+      ],
+      "sourcingKeys": [
+        "sf_mine_cart_rusted"
+      ]
+    },
+    {
+      "key": "timber-railway-flatcar",
+      "nameRu": "Железнодорожная платформа с брёвнами",
+      "nameEn": "Vintage 1900 wooden railway flatcar loaded with timber ties",
+      "descEn": "heavy timber-deck narrow-gauge freight flatcar chained with freshly sawn spruce logs and steel rails on the northeast rail head",
+      "descRu": "Старинная узкоколейная грузовая платформа с увязанными брёвнами и запасными шпалами",
+      "role": "hero",
+      "zone": "NE railroad track",
+      "sizeM": [
+        2.2,
+        4.6,
+        1.7
+      ],
+      "material": "weathered oak deck, forged iron bogies, peeled spruce logs, rusted chains",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_ne",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Metal038",
+        "Bark014",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "inn_railway_flatcar",
+        "sf_log_pile"
+      ]
+    },
+    {
+      "key": "frontier-railway-water-tower",
+      "nameRu": "Деревянная водонапорная башня ж/д",
+      "nameEn": "1900 frontier wooden railway steam-locomotive water tower",
+      "descEn": "tall iron-hooped cedar stave cylindrical water tank elevated on braced timber trestle legs with hinged iron spout serving Klondike steam trains",
+      "descRu": "Высокая деревянная водонапорная башня с железными обручами и откидным жёлобом для паровозов на дальнем СВ-углу",
+      "role": "backdrop",
+      "zone": "far NE railway depot",
+      "sizeM": [
+        3.2,
+        3.2,
+        6.2
+      ],
+      "material": "weathered cedar tank staves, rusted iron tension hoops, heavy pine trestle legs",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 12000,
+      "placement": "perimeter_ne",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Metal038",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "inn_water_tower"
+      ]
+    },
+    {
+      "key": "gold-rush-sluice-box",
+      "nameRu": "Промывочный лоток золотоискателей",
+      "nameEn": "1900 Klondike wooden gold-washing sluice box in creek",
+      "descEn": "long inclined timber riffle sluice trough propped on crossed stakes in the glacial creek shallows with wet gravel, iron riffle bars, and brass gold pan beside it",
+      "descRu": "Деревянный промывочный шлюз-жёлоб с перегородками-рифлями на мелководье бирюзового ручья и латунный лоток рядом",
+      "role": "hero",
+      "zone": "north glacial creek bank",
+      "sizeM": [
+        0.95,
+        3.2,
+        0.85
+      ],
+      "material": "water-darkened pine boards, rusted iron riffle bars, wet river gravel, brass pan",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 5500,
+      "placement": "perimeter_n",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Planks023A",
+        "Planks040",
+        "Metal009",
+        "Metal048A",
+        "Gravel021"
+      ],
+      "sourcingKeys": [
+        "proc_klondike_sluice_box",
+        "ph_brass_pan_01"
+      ]
+    },
+    {
+      "key": "wet-glacial-river-boulders",
+      "nameRu": "Мокрые ледниковые валуны ручья",
+      "nameEn": "Wet dark slate and mossy granite glacial creek boulders",
+      "descEn": "water-polished dark boulders ringed by white rapids foam and damp emerald moss cushions lining the central turquoise stream inlet and SE outlet",
+      "descRu": "Обкатанные ледниковым потоком тёмные мокрые валуны во мху по берегам и на порогах ручья",
+      "role": "dressing",
+      "zone": "N creek inlet & SE outlet",
+      "sizeM": [
+        1.8,
+        1.5,
+        1.0
+      ],
+      "material": "wet polished dark granite (roughness 0.20-0.32), bright green moss",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_ring",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Rock059",
+        "Gravel021",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_rock_moss_set_01",
+        "ph_rock_moss_set_02",
+        "ph_coast_rocks_01",
+        "ph_coast_rocks_02"
+      ]
+    },
+    {
+      "key": "dynamite-blasting-crate",
+      "nameRu": "Ящик динамита и бочонок пороха",
+      "nameEn": "1900 Klondike railway blasting dynamite crate and powder keg",
+      "descEn": "stenciled wooden blasting-powder crate with red wax dynamite sticks, coiled fuse cord, and iron-bound black-powder keg stacked beside the railway rock cut",
+      "descRu": "Деревянный ящик со связками динамита и пороховой бочонок у скальной выемки железной дороги",
+      "role": "hero",
+      "zone": "SE railway siding",
+      "sizeM": [
+        1.1,
+        0.85,
+        0.75
+      ],
+      "material": "stenciled pine slats, red waxed dynamite cylinders, oak powder keg, hemp fuse",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 5000,
+      "placement": "perimeter_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "rusty_painted_metal",
+        "Metal009",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "sf_gunpowder_dynamite",
+        "ph_wooden_crate_02"
+      ]
+    },
+    {
+      "key": "stacked-railway-sleepers",
+      "nameRu": "Штабель запасных ж/д шпал и брёвен",
+      "nameEn": "Stacked creosote timber railway ties and cut riverbank logs",
+      "descEn": "crisscross stack of squared creosote railway sleepers and cut river-bank timber beams echoing the cut beams visible at the north bank on yukon-1900.webp",
+      "descRu": "Штабель запасных просмолённых шпал и сложенных на берегу брёвен (прямая деталь северного берега yukon-1900.webp)",
+      "role": "dressing",
+      "zone": "north creek bank & E ballast toe",
+      "sizeM": [
+        2.2,
+        1.4,
+        0.95
+      ],
+      "material": "creosote-stained oak ties, rough sawn spruce timber, iron bands",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks040",
+        "Bark014",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "sf_log_pile",
+        "ph_dead_tree_trunk"
+      ]
+    },
+    {
+      "key": "klondike-prospector-tent",
+      "nameRu": "Палатка артели золотоискателей",
+      "nameEn": "1900 Klondike gold-rush canvas prospector camp tent",
+      "descEn": "weathered heavy canvas wall tent pitched on the NW canyon shelf above the turquoise creek with hemp lashings and rolled gear",
+      "descRu": "Брезентовая палатка старательской артели 1900 года на СЗ-террасе над ручьём",
+      "role": "hero",
+      "zone": "NW canyon camp",
+      "sizeM": [
+        2.6,
+        3.1,
+        2.0
+      ],
+      "material": "weathered canvas linen, pine ridge pole, hemp ropes",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 7500,
+      "placement": "perimeter_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Fabric061",
+        "rough_linen",
+        "Bark014",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "inn_canvas_field_tent",
+        "sf_tent"
+      ]
+    },
+    {
+      "key": "railroad-kerosene-lantern",
+      "nameRu": "Железнодорожный сигнальный фонарь",
+      "nameEn": "1900 brass & iron railroad inspector kerosene signal lantern",
+      "descEn": "heavy wire-caged railroad signal lantern hung from a timber post beside the SE siding switch casting warm amber glow on steel rails",
+      "descRu": "Железнодорожный керосиновый фонарь путевого обходчика у ЮВ-стрелки и вагонетки",
+      "role": "animated",
+      "zone": "SE railway siding & N creek camp",
+      "sizeM": [
+        0.4,
+        0.4,
+        1.4
+      ],
+      "material": "tarnished brass, blackened steel wire cage, glowing amber chimney",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal048A",
+        "Metal038",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "sf_kerosene_lantern",
+        "inn_brass_hurricane_lantern",
+        "ph_lantern_01"
+      ]
+    },
+    {
+      "key": "gold-mining-tools-set",
+      "nameRu": "Старательская кирка, лопата и кувалда",
+      "nameEn": "Klondike rail-spike sledgehammer, mining pickaxe, and ore shovel",
+      "descEn": "forged iron track-driving spike maul, dirt-caked gold-mining pickaxe, iron crowbar, and worn ore shovel leaned against railway ties",
+      "descRu": "Железнодорожная кувалда-костыльник, старательская кирка, лом и лопата у шпал",
+      "role": "dressing",
+      "zone": "NE & SE railway verge",
+      "sizeM": [
+        1.1,
+        0.8,
+        1.0
+      ],
+      "material": "forged rusted iron, oiled ash wood handles",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4200,
+      "placement": "perimeter_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal009",
+        "Wood051",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "ph_picke_dirty_01",
+        "ph_rusted_spade_01",
+        "ph_sledgehammer_01",
+        "ph_crowbar_01",
+        "sf_pickaxe",
+        "sf_old_shovel"
+      ]
+    },
+    {
+      "key": "creek-log-footbridge",
+      "nameRu": "Дощатый мостик старателей через ручей",
+      "nameEn": "Timber prospector plank footbridge over glacial creek",
+      "descEn": "rough timber plank-and-log footbridge spanning the northern glacial creek inlet connecting the prospector camp to the railway embankment",
+      "descRu": "Грубый деревянный мостик старателей, перекинутый через северный приток бирюзового ручья к ж/д насыпи",
+      "role": "hero",
+      "zone": "north glacial creek fork",
+      "sizeM": [
+        1.5,
+        3.4,
+        0.95
+      ],
+      "material": "wet weathered pine planks, stripped log stringers, hemp rope handrail",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 6000,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Bark014",
+        "Rope001",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf_wood_bridge",
+        "ph_modular_wooden_pier"
+      ]
+    },
+    {
+      "key": "emerald-riverside-ferns",
+      "nameRu": "Изумрудные прибрежные папоротники",
+      "nameEn": "Lush green damp riverside ferns and mossy grass tufts",
+      "descEn": "vibrant wet-green sword ferns and emerald moss cushions clinging to the damp glacial creek banks and south near-band rocks",
+      "descRu": "Ярко-зелёные влажные папоротники и подушки мха по берегам ледникового ручья и южному краю",
+      "role": "dressing",
+      "zone": "creek banks & south near-band",
+      "sizeM": [
+        1.4,
+        1.4,
+        0.65
+      ],
+      "material": "lush emerald damp fern fronds, velvet moss",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_s_near",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002",
+        "Grass005"
+      ],
+      "sourcingKeys": [
+        "ph_fern_02",
+        "ph_moss_01",
+        "ph_grass_medium_02"
+      ]
+    },
+    {
+      "key": "riverbank-driftwood-log",
+      "nameRu": "Мокрый сплавной ствол на отмели",
+      "nameEn": "Water-logged mossy driftwood spruce log on creek gravel bar",
+      "descEn": "bark-stripped wet driftwood spruce trunk wedged against glacial boulders on the rocky creek bend",
+      "descRu": "Выброшенный ледниковым потоком мокрый ствол ели в зелёном мху на галечной отмели",
+      "role": "dressing",
+      "zone": "N & SE creek banks",
+      "sizeM": [
+        2.8,
+        1.0,
+        0.65
+      ],
+      "material": "wet waterlogged timber, bright creek moss",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_s_near",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark014",
+        "Bark013",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf_mossy_old_tree_log",
+        "ph_dead_tree_trunk_02"
+      ]
+    },
+    {
+      "key": "crushed-ballast-gravel-mound",
+      "nameRu": "Насыпь серого ж/д щебня-балласта",
+      "nameEn": "Heaped crushed gray granite railway ballast gravel pile",
+      "descEn": "low working stockpile of sharp angular gray crushed granite ballast dumped beside the track for railway tie packing (height <= 16 UU)",
+      "descRu": "Низкая куча острого серого гранитного щебня-балласта для подсыпки шпал вдоль ж/д полотна (≤ 16 UU)",
+      "role": "dressing",
+      "zone": "east & SE railway shoulder",
+      "sizeM": [
+        2.0,
+        1.6,
+        0.52
+      ],
+      "material": "crushed gray granite gravel ballast",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_s_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Gravel043",
+        "Rock030"
+      ],
+      "sourcingKeys": [
+        "proc_ballast_gravel_mound",
+        "ph_sand_rocks_small_01"
+      ]
+    },
+    {
+      "key": "boreal-spruce-saplings",
+      "nameRu": "Молодой ельник вдоль насыпи",
+      "nameEn": "Young emerald boreal fir and spruce saplings",
+      "descEn": "dense cluster of fresh green spruce and fir saplings softening the transition from crushed gray ballast to the mountain slopes",
+      "descRu": "Густой молодой ельник, обрамляющий переход от серого балласта железной дороги к склонам долины",
+      "role": "backdrop",
+      "zone": "NE, E & SE railway corridor",
+      "sizeM": [
+        2.8,
+        2.8,
+        4.4
+      ],
+      "material": "conifer bark, vivid green fir needles",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 28000,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark014",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph_fir_sapling_medium",
+        "ph_fir_sapling",
+        "ph_pine_sapling_medium"
+      ]
+    },
+    {
+      "key": "klondike-barrel-stove",
+      "nameRu": "Чугунная печь-буржуйка артели",
+      "nameEn": "Klondike sheet-iron camp barrel stove with stovepipe",
+      "descEn": "soot-blackened frontier drum stove venting light woodsmoke beside the prospector canvas wall tent",
+      "descRu": "Походная печь-бочка с железной трубой у брезентовой палатки старателей 1900 года",
+      "role": "dressing",
+      "zone": "NW prospector camp",
+      "sizeM": [
+        0.75,
+        0.95,
+        1.45
+      ],
+      "material": "sooted sheet steel, rusted stovepipe",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3800,
+      "placement": "perimeter_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "ph_barrel_stove"
+      ]
+    },
+    {
+      "key": "gold-panning-gear-bucket",
+      "nameRu": "Лоток для промывки золота и вёдра",
+      "nameEn": "Hammered brass gold pan, oak water buckets, and enamel kettle",
+      "descEn": "wide tarnished brass gold-panning dish resting atop wet creek pebbles beside iron-hooped wooden ore buckets",
+      "descRu": "Латунный лоток для намыва золотого песка на мокрой гальке рядом с деревянными вёдрами",
+      "role": "dressing",
+      "zone": "north creek shore & S near-band",
+      "sizeM": [
+        1.1,
+        0.85,
+        0.55
+      ],
+      "material": "tarnished brass, wet oak staves, iron hoops",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal048A",
+        "Planks023A",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph_brass_pan_01",
+        "ph_wooden_bucket_01",
+        "ph_pot_enamel_01"
+      ]
+    },
+    {
+      "key": "klondike-ore-sacks-crates",
+      "nameRu": "Мешки с рудой и ящики снабжения",
+      "nameEn": "Burlap gold-ore sample sacks and stenciled 1900 freight crates",
+      "descEn": "heavy tied burlap ore sacks and iron-strapped wooden railway freight crates stacked beside the siding flatcar",
+      "descRu": "Тяжёлые джутовые мешки с образцами породы и транспортные ящики 1900 года у платформы",
+      "role": "dressing",
+      "zone": "NE & E railway siding",
+      "sizeM": [
+        1.6,
+        1.2,
+        0.9
+      ],
+      "material": "coarse burlap fabric, stenciled shipping planks, iron straps",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_ne",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "Fabric030",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph_wooden_crate_02",
+        "ph_wooden_crate_01",
+        "ph_compost_bags",
+        "ph_cement_bag"
+      ]
+    },
+    {
+      "key": "klondike-water-barrels",
+      "nameRu": "Бочки воды и смазочного масла ж/д",
+      "nameEn": "Oak railway water barrels and vintage oil can",
+      "descEn": "pair of damp iron-hooped oak barrels and a brass axle-oil can stationed under the railway water tower",
+      "descRu": "Дубовые бочки с водой и старинная маслёнка для смазки вагонных букс под водонапорной башней",
+      "role": "dressing",
+      "zone": "NE railway depot",
+      "sizeM": [
+        1.3,
+        0.9,
+        1.05
+      ],
+      "material": "damp oak staves, rusted iron hoops, brass oil can",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 3800,
+      "placement": "perimeter_ne",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph_wooden_barrels_01",
+        "ph_wine_barrel_01",
+        "ph_small_oil_can_01"
+      ]
+    },
+    {
+      "key": "prospector-campfire-hearth",
+      "nameRu": "Каменный костёр старателей",
+      "nameEn": "Creek-cobble Klondike miner campfire ring",
+      "descEn": "ring of wet river cobbles cradling warm glowing logs and brass camp kettle near the NW canvas tent",
+      "descRu": "Кольцо речных валунов с горячими углями и котелком у палатки старателей",
+      "role": "animated",
+      "zone": "NW prospector camp",
+      "sizeM": [
+        1.3,
+        1.3,
+        0.52
+      ],
+      "material": "sooted river cobbles, charred spruce logs, brass kettle",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 4200,
+      "placement": "perimeter_nw",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Bark014",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph_stone_fire_pit",
+        "ph_brass_pot_02",
+        "fab_stylish_fire_vfx"
+      ]
+    },
+    {
+      "key": "railway-steel-truss-span",
+      "nameRu": "Стальная ферма ж/д пролёта",
+      "nameEn": "Riveted steel Warren-truss narrow-gauge bridge span section",
+      "descEn": "dark riveted steel bridge truss girder visible on the distant SE railway continuation beyond the frame",
+      "descRu": "Клёпаная стальная пролётная ферма узкоколейного моста на дальнем ЮВ-продолжении трассы",
+      "role": "backdrop",
+      "zone": "far SE railway continuation",
+      "sizeM": [
+        2.8,
+        5.2,
+        2.4
+      ],
+      "material": "dark weathered riveted structural steel, rust streaks",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 9500,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Rust009",
+        "Planks040"
+      ],
+      "sourcingKeys": [
+        "inn_steel_warren_truss"
+      ]
+    },
+    {
+      "key": "rail-freight-handtruck",
+      "nameRu": "Грузовая тележка и ящик путейцев",
+      "nameEn": "Vintage freight hand truck and iron-bound tool chest",
+      "descEn": "heavy timber-and-iron luggage/freight hand truck parked beside a bolted strongbox on the NE timber tie platform",
+      "descRu": "Складская тележка путейцев и окованный сундук с золотым песком на СВ-площадке",
+      "role": "dressing",
+      "zone": "NE depot platform",
+      "sizeM": [
+        1.1,
+        0.85,
+        1.2
+      ],
+      "material": "forged iron frame, worn timber, tarnished brass clasp",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_ne",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Planks023A",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph_hand_truck",
+        "ph_treasure_chest"
+      ]
+    },
+    {
+      "key": "west-granite-boulders-dry",
+      "nameRu": "Сухие валуны западного склона",
+      "nameEn": "Dry autumn-dusted granite boulders on west ridge",
+      "descEn": "warm-lit dry gray-ochre granite boulders anchoring the red-orange aspen slope on the west flank",
+      "descRu": "Сухие гранитные валуны на западном осеннем склоне (сохраняют геологическую преемственность с yukon)",
+      "role": "dressing",
+      "zone": "west & SW ridge",
+      "sizeM": [
+        1.9,
+        1.5,
+        1.1
+      ],
+      "material": "dry rough gray granite, warm ochre dust",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_w",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rock058",
+        "Rock063",
+        "Rock030"
+      ],
+      "sourcingKeys": [
+        "ph_namaqualand_boulders_01",
+        "sf_granite_brown_02",
+        "sf_granite_yellowish"
+      ]
+    },
+    {
+      "key": "creek-stepping-cobbles",
+      "nameRu": "Мокрая галька и перекат ручья",
+      "nameEn": "Low wet glacial cobbles and flat creek stepping stones",
+      "descEn": "low glossy wet river cobbles emerging from turquoise meltwater along the south-east creek exit (height <= 12 UU)",
+      "descRu": "Низкие мокрые речные валуны и плоские камни переката у выхода ручья на ЮВ (≤ 12 UU)",
+      "role": "dressing",
+      "zone": "south-east near-band creek exit",
+      "sizeM": [
+        1.4,
+        1.6,
+        0.35
+      ],
+      "material": "wet polished river slate (roughness 0.18), white foam rim",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Gravel021",
+        "Gravel041",
+        "Rock058"
+      ],
+      "sourcingKeys": [
+        "ph_coast_rocks_02",
+        "ph_sand_rocks_small_01"
+      ]
+    },
+    {
+      "key": "timber-saw-stump-camp",
+      "nameRu": "Пень лесорубов с топором и пилой",
+      "nameEn": "Freshly cut spruce tie-cutting stump with axe and handsaw",
+      "descEn": "freshly felled spruce stump scattered with sawdust where railway crew hewed crossties beside the creek bank",
+      "descRu": "Свежеспиленный еловый пень с топором и пилой бригады заготовщиков шпал",
+      "role": "dressing",
+      "zone": "north creek bank",
+      "sizeM": [
+        1.1,
+        1.1,
+        0.85
+      ],
+      "material": "spruce bark, pale fresh sapwood, forged steel axe & saw",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_n",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark014",
+        "Wood051",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph_tree_stump_01",
+        "ph_wooden_axe_03",
+        "ph_handsaw_wood"
+      ]
+    },
+    {
+      "key": "exposed-creekbank-roots",
+      "nameRu": "Подмытые водой корни елей",
+      "nameEn": "Water-eroded spruce roots overhanging glacial creek bank",
+      "descEn": "damp moss-trimmed conifer roots exposed by rushing turquoise meltwater along the steep western creek bank",
+      "descRu": "Подмытые быстрым течением корни елей во мху вдоль берега ледникового ручья",
+      "role": "dressing",
+      "zone": "west creek bank & NW overhang",
+      "sizeM": [
+        2.2,
+        1.5,
+        0.65
+      ],
+      "material": "wet dark conifer root bark, emerald creek moss",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 5000,
+      "placement": "perimeter_w",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark014",
+        "Moss002",
+        "Gravel021"
+      ],
+      "sourcingKeys": [
+        "ph_pine_roots",
+        "ph_root_cluster_02"
+      ]
+    },
+    {
+      "key": "yukon-1900-milepost-sign",
+      "nameRu": "Ж/д верстовой столб «KLONDIKE 1900»",
+      "nameEn": "1900 narrow-gauge railway milepost marker",
+      "descEn": "whitewashed weathered wooden railway milepost with black stenciled 'YUKON 1900 — MILE 14' planted in gray ballast beside the track",
+      "descRu": "Побелённый деревянный железнодорожный верстовой столб «YUKON 1900» на кромке щебёночного балласта",
+      "role": "dressing",
+      "zone": "east railway shoulder",
+      "sizeM": [
+        0.45,
+        0.3,
+        1.65
+      ],
+      "material": "peeling whitewashed pine post, stenciled black paint, gray gravel base",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 1800,
+      "placement": "perimeter_e",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Gravel043"
+      ],
+      "sourcingKeys": [
+        "proc_railway_milepost_1900"
+      ]
+    }
+  ]
+}

@@ -206,8 +206,80 @@ describe('map kits section on a fixture repo', () => {
     const src = (p: string) => data.pipelineHealth.sources.find((s) => s.path === p);
     expect(src('docs/art-pipeline/map-kits/alpha/map.json')).toMatchObject({ exists: true });
     expect(src('docs/art-pipeline/map-kits/alpha/status.json')).toMatchObject({ exists: true });
+    expect(src('docs/art-pipeline/map-kits/alpha/audit.md')).toMatchObject({ exists: true });
+    expect(src('docs/art-pipeline/map-kits/alpha/sourcing.json')).toMatchObject({ exists: true });
     expect(src('docs/art-pipeline/map-kits/beta/status.json')).toBeUndefined();
+    expect(src('docs/art-pipeline/map-kits/beta/audit.md')).toBeUndefined();
+    expect(src('docs/art-pipeline/map-kits/beta/sourcing.json')).toBeUndefined();
     expect(src('docs/art-pipeline/map-kits/gamma/map.json')).toMatchObject({ exists: false, error: 'нет файла' });
+  });
+
+  it('exposes optional audit.md and sourcing.json refs safely without warning when absent', () => {
+    const alpha = mapOf(data, 'alpha');
+    expect(alpha.files.audit).toMatchObject({
+      path: 'docs/art-pipeline/map-kits/alpha/audit.md',
+      kind: 'markdown',
+      role: 'Аудит локации и освещения',
+      exists: true,
+      servable: true,
+    });
+    expect(alpha.files.sourcing).toMatchObject({
+      path: 'docs/art-pipeline/map-kits/alpha/sourcing.json',
+      kind: 'json',
+      role: 'Каталог бесплатных 3D-ассетов',
+      exists: true,
+      servable: true,
+    });
+
+    const beta = mapOf(data, 'beta');
+    expect(beta.files.audit).toBeUndefined();
+    expect(beta.files.sourcing).toBeUndefined();
+    expect(beta.problems).toEqual([]);
+
+    const customRepo = makeFixtureRepo();
+    try {
+      const kits = 'docs/art-pipeline/map-kits';
+      customRepo.write(
+        `${kits}/custom/map.json`,
+        JSON.stringify({
+          schema: 'unmatched.map-kit/1',
+          map: 'custom',
+          boardName: 'Custom Map',
+          auditFile: 'location-audit.md',
+          sourcingFile: 'free-assets.json',
+        }),
+      );
+      customRepo.write(`${kits}/custom/props.json`, JSON.stringify({ schema: 'unmatched.map-kit.props/1', map: 'custom', props: [] }));
+      customRepo.write(`${kits}/custom/location-audit.md`, '# Custom Audit\n');
+      customRepo.write(`${kits}/custom/free-assets.json`, '{"schema":"unmatched.map-kit.sourcing/1"}');
+
+      customRepo.write(
+        `${kits}/unsafe/map.json`,
+        JSON.stringify({
+          schema: 'unmatched.map-kit/1',
+          map: 'unsafe',
+          boardName: 'Unsafe Paths',
+          auditFile: '../secret.md',
+          sourcingFile: '../../escape.json',
+        }),
+      );
+      customRepo.write(`${kits}/unsafe/props.json`, JSON.stringify({ schema: 'unmatched.map-kit.props/1', map: 'unsafe', props: [] }));
+      customRepo.write(`${kits}/secret.md`, '# should not be referenced\n');
+      customRepo.write(`${kits}/unsafe/audit.md`, '# Fallback Audit\n');
+
+      const d = aggregate(customRepo.root);
+      const custom = mapOf(d, 'custom');
+      expect(custom.files.audit).toMatchObject({ path: `${kits}/custom/location-audit.md`, exists: true, servable: true });
+      expect(custom.files.sourcing).toMatchObject({ path: `${kits}/custom/free-assets.json`, exists: true, servable: true });
+      expect(custom.problems).toEqual([]);
+
+      const unsafe = mapOf(d, 'unsafe');
+      expect(unsafe.files.audit).toMatchObject({ path: `${kits}/unsafe/audit.md`, exists: true, servable: true });
+      expect(unsafe.files.sourcing).toBeUndefined();
+      expect(unsafe.problems).toEqual([]);
+    } finally {
+      customRepo.cleanup();
+    }
   });
 });
 

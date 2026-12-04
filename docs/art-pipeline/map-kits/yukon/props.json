@@ -1,0 +1,1086 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "yukon",
+  "boardName": "Yukon",
+  "boardNameRu": "Юкон",
+  "set": "Robin Hood vs Bigfoot",
+  "styleEn": "photorealistic weathered PBR tabletop diorama prop, late-autumn frontier Yukon wilderness canyon (Robin Hood vs Bigfoot — classic dusty trail variant, NO river and NO railroad), dry terracotta-ochre dirt wagon road, overturned sun-bleached wooden pioneer covered wagon with iron-rimmed spoked wheels, fractured slate-gray granite cliffs, fiery burnt-orange and golden-amber autumn aspen foliage, dark boreal lodgepole pines, dusty canvas trapper tent, rough split-pine logs, matte dry PBR roughness 0.68-0.94 on granite/dust/timber/canvas and 0.42-0.65 on forged iron/brass, crisp miniature silhouette readable from pitch -55 deg",
+  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 55 UU = 1.8 m human); tall boreal pines & autumn aspens compressed to 0.16-0.20x (~160-215 UU); south near-band props strictly <= 25 UU (target <= 22 UU)",
+  "props": [
+    {
+      "key": "overturned-pioneer-wagon",
+      "nameRu": "Опрокинутый деревянный фургон пионеров",
+      "nameEn": "Overturned frontier covered wooden pioneer wagon wreck",
+      "descEn": "weathered frontier timber covered wagon tumbled onto its side down a dry ochre gully slope with snapped canvas bows, splintered floorboards, and one bent iron-rimmed spoked wheel pointing skyward — iconic centerpiece of yukon.webp",
+      "descRu": "Перевёрнутый на склоне деревянный фургон пионеров с поломанными дугами и спицованными колёсами — главный ориентир северного центра yukon.webp",
+      "role": "hero",
+      "zone": "north canyon gully",
+      "sizeM": [
+        2.2,
+        4.1,
+        1.9
+      ],
+      "material": "sun-bleached pine planks, forged rusted iron rims, torn dusty linen canvas",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Metal009",
+        "Fabric061",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "sf_weathered_covered_wagon",
+        "sf_wooden_wagon_wheel",
+        "ph_wooden_crate_01"
+      ]
+    },
+    {
+      "key": "canyon-granite-ridge",
+      "nameRu": "Сухой гранитный хребет каньона",
+      "nameEn": "Weathered grey-slate Yukon granite canyon ridge outcrop",
+      "descEn": "dramatic stepped slate-gray granite cliff ledge and fractured alpine strata dusted with ochre scree matching the steep western canyon wall on yukon.webp",
+      "descRu": "Ступенчатый серый гранитный обрыв и слоистые скалы каньона, присыпанные охристой осыпью",
+      "role": "backdrop",
+      "zone": "west & NW canyon wall",
+      "sizeM": [
+        5.8,
+        3.2,
+        3.8
+      ],
+      "material": "fractured slate-gray Yukon granite, ochre canyon dust, dry lichen",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 16000,
+      "placement": "perimeter_w",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Rock058",
+        "Rock063",
+        "Rock051",
+        "cliff_side"
+      ],
+      "sourcingKeys": [
+        "ph_mountainside",
+        "ph_namaqualand_cliff_01",
+        "ph_namaqualand_cliff_02",
+        "inn_canyon_wall"
+      ]
+    },
+    {
+      "key": "autumn-aspen-birch-gold",
+      "nameRu": "Золотисто-янтарная осенняя осина",
+      "nameEn": "Golden-amber and fiery rust autumn Yukon aspen tree",
+      "descEn": "slender pale-barked boreal trembling aspen and Yukon paper birch crowned with vibrant burnt-orange, rust-red, and golden-amber autumn leaf cards",
+      "descRu": "Тонкоствольные северные осины и берёзы в огненно-рыжей и золотисто-янтарной осенней листве",
+      "role": "backdrop",
+      "zone": "NW, W & E canyon slopes",
+      "sizeM": [
+        5.2,
+        5.2,
+        10.5
+      ],
+      "material": "pale furrowed aspen bark, golden-amber & russet autumn leaf cards",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 65000,
+      "placement": "perimeter_ring",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Bark007",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "sf_autumn_maple",
+        "ph_island_tree_01",
+        "ph_island_tree_02"
+      ]
+    },
+    {
+      "key": "yukon-lodgepole-pine",
+      "nameRu": "Северная сосна и таёжная ель Юкона",
+      "nameEn": "Boreal Yukon lodgepole pine and dry subarctic spruce",
+      "descEn": "tall dark-needled boreal conifer with scaly reddish-brown bark framing the dry ochre canyon skyline against golden aspens",
+      "descRu": "Высокие хвойные сосны и ели с тёмной кроной, контрастирующие с золотой осенней листвой по периметру каньона",
+      "role": "backdrop",
+      "zone": "N, NE & SW ridge skyline",
+      "sizeM": [
+        4.8,
+        4.8,
+        12.0
+      ],
+      "material": "scaly pine bark, dark boreal conifer needles",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 60000,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark014",
+        "knotted_pine_bark",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph_pine_tree_01",
+        "ph_fir_tree_01",
+        "sf_spruce",
+        "sf_coniferous_forest_pack"
+      ]
+    },
+    {
+      "key": "dusty-canyon-boulders",
+      "nameRu": "Пыльные валуны сухого каньона",
+      "nameEn": "Dry ochre-dusted granite canyon boulders and talus rocks",
+      "descEn": "angular weathered granite boulders coated in warm terracotta-ochre canyon dust scattered along the dry dirt wagon road and gullies",
+      "descRu": "Гранитные валуны и обломки скал в сухой охристой пыли вдоль тропы и сухого русла",
+      "role": "dressing",
+      "zone": "all canyon borders",
+      "sizeM": [
+        2.0,
+        1.6,
+        1.2
+      ],
+      "material": "dry rough granite, warm ochre dust, sparse lichen",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_ring",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rock058",
+        "Rock063",
+        "Rock030",
+        "dry_ground_rocks"
+      ],
+      "sourcingKeys": [
+        "ph_namaqualand_boulders_01",
+        "ph_namaqualand_boulder_02",
+        "ph_namaqualand_boulder_04",
+        "sf_granite_brown_02",
+        "sf_granite_yellowish"
+      ]
+    },
+    {
+      "key": "broken-wagon-wheel-debris",
+      "nameRu": "Сломанное колесо и обломки оси фургона",
+      "nameEn": "Detached spoked wooden wagon wheel and splintered axle",
+      "descEn": "iron-banded wooden wagon wheel with missing spokes half-buried in dry trail gravel next to snapped hardwood tongue beams",
+      "descRu": "Отлетевшее деревянное спицованное колесо в железном ободе и обломки дышла на сухой дороге",
+      "role": "hero",
+      "zone": "north trail embankment",
+      "sizeM": [
+        1.3,
+        1.2,
+        0.55
+      ],
+      "material": "weathered oak spokes, rusted iron tire band, trail dust",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "sf_wooden_wagon_wheel",
+        "sf_wooden_wagon_wheel_old"
+      ]
+    },
+    {
+      "key": "autumn-scrub-thicket",
+      "nameRu": "Осенний рыжий кустарник каньона",
+      "nameEn": "Russet-amber and burnt-orange frontier autumn scrub bushes",
+      "descEn": "dense clusters of dry autumn willow, dwarf birch, and fiery amber brush lining the eastern dry gully and rocky ledges",
+      "descRu": "Плотные заросли осеннего карликового березняка и рыжего кустарника по восточному и западному склонам",
+      "role": "dressing",
+      "zone": "E, W & N slopes",
+      "sizeM": [
+        2.2,
+        1.8,
+        1.2
+      ],
+      "material": "dry russet/amber autumn foliage cards, woody stems",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_ring",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "ph_shrub_02",
+        "ph_shrub_01",
+        "ph_shrub_03",
+        "ph_wild_rooibos_bush"
+      ]
+    },
+    {
+      "key": "dry-log-gully-crossing",
+      "nameRu": "Переправа из сухих сосновых брёвен",
+      "nameEn": "Rough frontier felled-pine log gully crossing bridge",
+      "descEn": "three heavy bark-peeled dry lodgepole pine trunks lashed over a dry canyon wash on the eastern dirt trail approach",
+      "descRu": "Грубая переправа из обтёсанных сухих сосновых брёвен через овраг на восточном подходе к тропе",
+      "role": "hero",
+      "zone": "east dry gully crossing",
+      "sizeM": [
+        1.6,
+        3.6,
+        0.75
+      ],
+      "material": "sun-bleached pine logs, hemp rope lashings, dry earth",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 6000,
+      "placement": "perimeter_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Bark014",
+        "Bark012",
+        "Planks023A",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "sf_wood_bridge",
+        "ph_dead_tree_trunk",
+        "ph_modular_wooden_pier"
+      ]
+    },
+    {
+      "key": "frontier-campfire-ring",
+      "nameRu": "Кострище пионеров в камнях",
+      "nameEn": "Frontier stone-ring trail campfire with cast-iron skillet",
+      "descEn": "soot-stained canyon cobble fire ring with crackling pine logs, charred embers, and enamel camp pot beside the wagon camp",
+      "descRu": "Кольцо закопчённых камней с тлеющими сосновыми поленьями и походным котелком у лагеря пионеров",
+      "role": "animated",
+      "zone": "north trail camp",
+      "sizeM": [
+        1.3,
+        1.3,
+        0.55
+      ],
+      "material": "soot-blackened granite cobbles, charred pine logs, ash, enamel iron",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 4500,
+      "placement": "perimeter_n",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Bark014",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "ph_stone_fire_pit",
+        "ph_pot_enamel_01",
+        "fab_stylish_fire_vfx"
+      ]
+    },
+    {
+      "key": "south-canyon-scree-skirt",
+      "nameRu": "Южный гранитный обрыв и осыпь",
+      "nameEn": "South near-band dry granite scree and ochre cliff drop-off",
+      "descEn": "low-profile fractured slate-gray canyon rim rock, mauve-dust talus scree, and dry autumn needle tufts dropping into cool mountain mist (strictly <= 22 UU above frame)",
+      "descRu": "Низкая южная кромка серого гранита, фиолетово-серой осыпи и сухой хвои со спадом в каньонную дымку (строго ≤ 22 UU)",
+      "role": "backdrop",
+      "zone": "south near-band",
+      "sizeM": [
+        6.0,
+        2.2,
+        0.7
+      ],
+      "material": "fractured gray granite, dry scree gravel, ochre dust, fallen autumn needles",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 16000,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Rock058",
+        "Rock063",
+        "Rock030",
+        "dry_ground_rocks"
+      ],
+      "sourcingKeys": [
+        "ph_rock_face_01",
+        "ph_rock_face_02",
+        "ph_namaqualand_cliff_01",
+        "ph_namaqualand_stones_01"
+      ]
+    },
+    {
+      "key": "pioneer-canvas-tent",
+      "nameRu": "Брезентовая палатка траппера",
+      "nameEn": "Weathered frontier canvas A-frame prospector tent",
+      "descEn": "sun-faded cream-and-ochre canvas wall tent pitched on crooked pine poles with hemp guy ropes near the overturned wagon",
+      "descRu": "Выгоревшая на солнце брезентовая палатка траппера на сосновых кольях с верёвочными оттяжками на северном фартуке",
+      "role": "hero",
+      "zone": "NW frontier camp",
+      "sizeM": [
+        2.6,
+        3.1,
+        2.0
+      ],
+      "material": "weathered heavy linen canvas, pine tent poles, hemp guy lines",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 7500,
+      "placement": "perimeter_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Fabric061",
+        "rough_linen",
+        "Bark014",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "inn_canvas_field_tent",
+        "sf_tent"
+      ]
+    },
+    {
+      "key": "frontier-hurricane-lantern",
+      "nameRu": "Керосиновый фонарь на столбе тропы",
+      "nameEn": "Weathered brass frontier kerosene hurricane lantern on post",
+      "descEn": "vintage brass-and-iron storm kerosene lantern hung from a rough timber trail stake casting warm amber light across the dusty wagon road",
+      "descRu": "Латунно-железный ветроустойчивый керосиновый фонарь на деревянном дорожном столбе",
+      "role": "animated",
+      "zone": "NE trailhead & E log crossing",
+      "sizeM": [
+        0.4,
+        0.4,
+        1.5
+      ],
+      "material": "aged brass, blackened iron wire guard, warm glowing glass chimney, rough pine post",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_ne",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal048A",
+        "Metal038",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "inn_brass_hurricane_lantern",
+        "sf_kerosene_lantern",
+        "ph_lantern_01"
+      ]
+    },
+    {
+      "key": "spilled-pioneer-crates",
+      "nameRu": "Рассыпанные ящики и бочки с фургона",
+      "nameEn": "Tumbled wooden pioneer supply crates and oak water barrels",
+      "descEn": "weathered nailed pine crates, iron-hooped oak water barrel, and burst burlap flour sacks spilled downhill from the overturned wagon",
+      "descRu": "Свалившиеся с фургона деревянные ящики с припасами, окованная дубовая бочка и мешки с мукой",
+      "role": "dressing",
+      "zone": "north gully beside wagon",
+      "sizeM": [
+        1.8,
+        1.4,
+        0.95
+      ],
+      "material": "weathered pine slats, iron barrel hoops, coarse burlap fabric",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 5000,
+      "placement": "perimeter_n",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Fabric030"
+      ],
+      "sourcingKeys": [
+        "ph_wooden_crate_02",
+        "ph_wooden_crate_01",
+        "ph_wooden_barrels_01",
+        "ph_compost_bags"
+      ]
+    },
+    {
+      "key": "prospector-tools-cache",
+      "nameRu": "Кирка, лопата и топор траппера",
+      "nameEn": "Frontier prospector pickaxe, rusty spade, and camp axe",
+      "descEn": "rusted iron-head mining pickaxe, worn wooden-handle dirt shovel, and hickory hatchet wedged into a split pine stump",
+      "descRu": "Ржавая кирка, старая лопата и топор, воткнутый в расколотый сосновый пень у лагеря",
+      "role": "dressing",
+      "zone": "north frontier camp",
+      "sizeM": [
+        1.0,
+        0.9,
+        1.05
+      ],
+      "material": "forged rusted tool steel, oiled ash/hickory wood handles, pine stump",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Rust009",
+        "Bark014"
+      ],
+      "sourcingKeys": [
+        "ph_picke_dirty_01",
+        "ph_rusted_spade_01",
+        "ph_wooden_axe_03",
+        "sf_pickaxe",
+        "sf_old_shovel"
+      ]
+    },
+    {
+      "key": "stacked-pine-firewood",
+      "nameRu": "Поленница и заготовка сушняка",
+      "nameEn": "Stacked split Yukon pine firewood and weathered timber logs",
+      "descEn": "neat stack of split resinous pine billets and peeled deadwood logs beside the trail campfire",
+      "descRu": "Сложенная поленница колотых сосновых дров и окорённых брёвен у костра",
+      "role": "dressing",
+      "zone": "NW frontier camp",
+      "sizeM": [
+        1.8,
+        1.1,
+        0.85
+      ],
+      "material": "split pale pine heartwood, furrowed bark",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark014",
+        "Wood051",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "sf_log_pile",
+        "ph_dead_tree_trunk"
+      ]
+    },
+    {
+      "key": "pine-sapling-cluster",
+      "nameRu": "Подрост ели и сосны на склонах",
+      "nameEn": "Young boreal fir and pine saplings on rocky canyon rim",
+      "descEn": "hardy stunted subarctic fir and lodgepole pine saplings rooted in granite cracks along the canyon edge",
+      "descRu": "Молодые таёжные сосенки и ёлочки в трещинах гранитного хребта",
+      "role": "backdrop",
+      "zone": "N, W & E rocky rims",
+      "sizeM": [
+        2.8,
+        2.8,
+        4.5
+      ],
+      "material": "young conifer bark, dark pine needles",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 28000,
+      "placement": "perimeter_ring",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark014",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph_pine_sapling_medium",
+        "ph_pine_sapling_small",
+        "ph_fir_sapling_medium"
+      ]
+    },
+    {
+      "key": "fallen-dry-pine-trunk",
+      "nameRu": "Сухой поваленный ствол сосны",
+      "nameEn": "Sun-bleached fallen Yukon pine trunk with gnarled roots",
+      "descEn": "silver-gray wind-felled boreal pine trunk stripped of bark by subarctic wind resting along the western canyon ridge",
+      "descRu": "Выбеленный ветрами поваленный ствол северной сосны на западном скальном склоне",
+      "role": "dressing",
+      "zone": "west & SE dry ridge",
+      "sizeM": [
+        3.5,
+        1.2,
+        0.9
+      ],
+      "material": "sun-bleached silver-gray deadwood, exposed roots",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_w",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark014",
+        "Bark015",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph_dead_tree_trunk_02",
+        "ph_dead_tree_trunk",
+        "ph_root_cluster_01"
+      ]
+    },
+    {
+      "key": "dry-bracken-autumn-ferns",
+      "nameRu": "Пожухлый осенний папоротник-орляк",
+      "nameEn": "Copper-brown autumn bracken ferns and dry grass tufts",
+      "descEn": "warm russet-copper frost-touched bracken fronds and golden dry alpine grass framing boulders and near-band ledges",
+      "descRu": "Тронутый осенними заморозками медно-рыжий папоротник-орляк и сухая горная трава у валунов и южной кромки",
+      "role": "dressing",
+      "zone": "all rocky edges & south near-band",
+      "sizeM": [
+        1.3,
+        1.3,
+        0.55
+      ],
+      "material": "dry russet autumn fern fronds, golden alpine grass",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_s_near",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Grass005"
+      ],
+      "sourcingKeys": [
+        "ph_fern_02",
+        "ph_grass_medium_02",
+        "ph_grass_medium_01"
+      ]
+    },
+    {
+      "key": "autumn-leaf-needle-drift",
+      "nameRu": "Ковёр опавшей золотой листвы и хвои",
+      "nameEn": "Fallen golden aspen leaves and pine needle forest floor drift",
+      "descEn": "low-profile wind-blown drifts of golden-orange aspen leaves, dry spruce needles, and bark flakes along trail borders (height <= 8 UU)",
+      "descRu": "Низкие наносы опавшей золотой осиновой листвы, сухой хвои и коры вдоль тропы и южного края (≤ 8 UU)",
+      "role": "dressing",
+      "zone": "south near-band & trail verges",
+      "sizeM": [
+        2.0,
+        1.6,
+        0.2
+      ],
+      "material": "dry autumn aspen leaves, pine needles, bark flakes",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "ScatteredLeaves008",
+        "dry_decay_leaves",
+        "Ground078"
+      ],
+      "sourcingKeys": [
+        "sf_pine_needles_ground",
+        "ph_bark_debris_01",
+        "ph_dry_branches_medium_01"
+      ]
+    },
+    {
+      "key": "exposed-canyon-pine-roots",
+      "nameRu": "Обнажённые корни сосен на обрыве",
+      "nameEn": "Eroded exposed pine roots gripping canyon granite",
+      "descEn": "knotted weathered conifer roots clinging over dusty ochre soil ledges on the NW and SW rocky overhangs",
+      "descRu": "Узловатые оголённые корни сосен, оплетающие осыпающийся край западного каньона",
+      "role": "dressing",
+      "zone": "NW & SW rocky ledges",
+      "sizeM": [
+        2.2,
+        1.5,
+        0.65
+      ],
+      "material": "dry weathered pine root bark, ochre gravel",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 5000,
+      "placement": "perimeter_w",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark014",
+        "Ground078",
+        "Rock063"
+      ],
+      "sourcingKeys": [
+        "ph_pine_roots",
+        "ph_root_cluster_02",
+        "ph_single_root"
+      ]
+    },
+    {
+      "key": "frontier-trail-signpost",
+      "nameRu": "Деревянный указатель «YUKON TRAIL»",
+      "nameEn": "Weathered split-timber frontier trail directional signpost",
+      "descEn": "crooked sun-cracked timber milepost nailed with hand-painted arrow boards pointing along the Yukon trail pass",
+      "descRu": "Покосившийся деревянный дорожный столб с дощатыми указателями перевала Юкон",
+      "role": "dressing",
+      "zone": "NE trailhead",
+      "sizeM": [
+        0.9,
+        0.35,
+        2.2
+      ],
+      "material": "sun-cracked bleached pine, rusted square nails, faded black paint",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2200,
+      "placement": "perimeter_ne",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "proc_yukon_trail_signpost"
+      ]
+    },
+    {
+      "key": "canyon-stone-cairn",
+      "nameRu": "Каменный тур-ориентир тропы",
+      "nameEn": "Stacked frontier trailhead granite stone cairn",
+      "descEn": "balanced pyramid of flat gray and ochre canyon stones marking the rugged mountain pass trail",
+      "descRu": "Пирамидка-тур из плоских серых гранитных камней, отмечающая горную тропу на перевале",
+      "role": "dressing",
+      "zone": "west ridge & SE trail",
+      "sizeM": [
+        0.95,
+        0.95,
+        1.15
+      ],
+      "material": "stacked weathered granite slabs, ochre dust",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2800,
+      "placement": "perimeter_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Rock058",
+        "Rock030",
+        "dry_ground_rocks"
+      ],
+      "sourcingKeys": [
+        "ph_stone_01",
+        "ph_rock_07",
+        "ph_rock_09"
+      ]
+    },
+    {
+      "key": "cast-iron-camp-stove",
+      "nameRu": "Чугунная походная печь-буржуйка",
+      "nameEn": "Rusted frontier sheet-iron camp barrel stove with stovepipe",
+      "descEn": "weathered frontier tin-and-iron drum stove with crooked flue pipe set outside the trapper canvas tent",
+      "descRu": "Закопчённая жестяная походная печь-бочка с дымовой трубой у брезентовой палатки",
+      "role": "dressing",
+      "zone": "NW frontier camp",
+      "sizeM": [
+        0.75,
+        0.95,
+        1.45
+      ],
+      "material": "soot-darkened sheet iron, heat-blued rust",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3800,
+      "placement": "perimeter_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "ph_barrel_stove"
+      ]
+    },
+    {
+      "key": "prospector-water-buckets",
+      "nameRu": "Деревянные вёдра и дорожный сундук",
+      "nameEn": "Iron-hooped oak buckets, brass wash pan, and pioneer trunk",
+      "descEn": "pair of iron-banded wooden buckets, hammered brass wash pan, and iron-bound pioneer strongbox unloaded beside the campfire",
+      "descRu": "Окованные деревянные вёдра, латунный таз и дорожный сундук пионеров рядом с кострищем",
+      "role": "dressing",
+      "zone": "north frontier camp",
+      "sizeM": [
+        1.3,
+        0.9,
+        0.7
+      ],
+      "material": "aged oak staves, forged iron bands, tarnished brass",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 4200,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph_wooden_bucket_01",
+        "ph_wooden_bucket_02",
+        "ph_brass_pan_01",
+        "ph_treasure_chest"
+      ]
+    },
+    {
+      "key": "pioneer-cookware-set",
+      "nameRu": "Походный котелок, фляга и корзина",
+      "nameEn": "Frontier copper kettle, enamel pot, and wicker provision basket",
+      "descEn": "soot-bottomed brass camp pot, chipped enamel kettle, and woven provision basket resting on a flat stone near the fire",
+      "descRu": "Закопчённый латунный котелок, эмалированная кастрюля и плетёная корзина с провиантом у костра",
+      "role": "dressing",
+      "zone": "north camp hearth",
+      "sizeM": [
+        0.9,
+        0.7,
+        0.45
+      ],
+      "material": "tarnished brass, chipped blue enamel, woven willow",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3200,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal048A",
+        "Metal038",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph_brass_pot_02",
+        "ph_pot_enamel_01",
+        "ph_wicker_basket_01"
+      ]
+    },
+    {
+      "key": "chopping-stump-hatchet",
+      "nameRu": "Пень-колода с топором и пилой",
+      "nameEn": "Pine chopping stump with embedded frontier hatchet and handsaw",
+      "descEn": "weathered sawn Yukon pine stump surrounded by fresh pale wood chips with a frontier hatchet buried in the top grain",
+      "descRu": "Сосновый пень-колода со щепой, воткнутым топором и двуручной пилой в лагере",
+      "role": "dressing",
+      "zone": "NW frontier camp",
+      "sizeM": [
+        1.1,
+        1.1,
+        0.85
+      ],
+      "material": "furrowed pine bark, fresh pale sapwood, forged steel blade",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_nw",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark014",
+        "Wood051",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph_tree_stump_01",
+        "ph_hatchet",
+        "ph_handsaw_wood"
+      ]
+    },
+    {
+      "key": "dry-canyon-dead-snag",
+      "nameRu": "Выветренный сухостой на скале",
+      "nameEn": "Twisted wind-sculpted subarctic deadwood snag",
+      "descEn": "bleached twisted dead conifer trunk jutting from the dry canyon cliff edge, creating dramatic frontier silhouette depth",
+      "descRu": "Скрученный северными ветрами выбеленный сухостой на кромке западного скального уступа",
+      "role": "backdrop",
+      "zone": "SW & NW rocky rim",
+      "sizeM": [
+        1.4,
+        1.4,
+        5.2
+      ],
+      "material": "bleached cracked deadwood bark",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 5500,
+      "placement": "perimeter_w",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark015",
+        "Bark014"
+      ],
+      "sourcingKeys": [
+        "ph_dead_quiver_trunk",
+        "ph_dead_tree_trunk"
+      ]
+    },
+    {
+      "key": "weathered-timber-fence-rail",
+      "nameRu": "Покосившаяся жердевая изгородь",
+      "nameEn": "Split-rail wooden frontier canyon trail guardrail",
+      "descEn": "rough split-pine post-and-rail fence guarding a steep bend of the dry dirt wagon road on the eastern flank",
+      "descRu": "Грубая жердевая ограда из расколотых сосновых стволов на крутом повороте восточной дороги",
+      "role": "dressing",
+      "zone": "east canyon trail edge",
+      "sizeM": [
+        3.2,
+        0.4,
+        1.1
+      ],
+      "material": "weathered silver-brown split pine rails, hemp twine",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 3000,
+      "placement": "perimeter_e",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Bark014",
+        "Bark015",
+        "Planks023A"
+      ],
+      "sourcingKeys": [
+        "proc_split_rail_fence"
+      ]
+    },
+    {
+      "key": "frontier-oak-water-barrel",
+      "nameRu": "Дорожная дубовая бочка и кувшин",
+      "nameEn": "Weathered iron-hooped frontier oak barrel and oil lamp",
+      "descEn": "sun-dried oak stave water barrel propped upright on flat canyon stones beside the eastern timber log crossing",
+      "descRu": "Рассохшаяся на горном ветру дубовая бочка с железными обручами у восточной переправы",
+      "role": "dressing",
+      "zone": "east log crossing",
+      "sizeM": [
+        0.85,
+        0.85,
+        1.05
+      ],
+      "material": "weathered oak staves, rusted iron hoops, ochre dust",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "ph_wine_barrel_01",
+        "ph_vintage_oil_lamp"
+      ]
+    },
+    {
+      "key": "bigfoot-yukon-stick-marker",
+      "nameRu": "Знак Бигфута из сломанных стволов",
+      "nameEn": "Cryptid Bigfoot twisted-branch canyon territory teepee marker",
+      "descEn": "eerie interlocking cone of snapped pine trunks and stripped branches wedged against a granite boulder on the western cliff (narrative nod to Bigfoot)",
+      "descRu": "Загадочный конус из переломленных сосновых жердей у западных скал — территориальная метка Бигфута",
+      "role": "dressing",
+      "zone": "SW secluded cliff pocket",
+      "sizeM": [
+        1.8,
+        1.8,
+        2.3
+      ],
+      "material": "snapped weathered pine branches, dry lichen",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_w",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Bark014",
+        "Bark015",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph_dead_tree_trunk",
+        "ph_dry_branches_medium_01",
+        "ph_single_root"
+      ]
+    },
+    {
+      "key": "bigfoot-dusty-footprint",
+      "nameRu": "Гигантский след Бигфута в пыли",
+      "nameEn": "Giant barefoot cryptid track pressed into ochre trail dust",
+      "descEn": "low-profile compacted dry terracotta-ochre dirt patch bearing an oversized deep barefoot footprint along the south near-band trail edge (height <= 8 UU)",
+      "descRu": "Низкопрофильный участок рыхлой охристой пыли с гигантским босым следом Бигфута на южной обочине тропы (≤ 8 UU)",
+      "role": "dressing",
+      "zone": "south near-band trail edge",
+      "sizeM": [
+        0.9,
+        1.35,
+        0.12
+      ],
+      "material": "dry dusty ochre canyon clay, tiny gravel pebbles",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 1800,
+      "placement": "perimeter_s_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Ground078",
+        "cracked_red_ground",
+        "dry_ground_rocks"
+      ],
+      "sourcingKeys": [
+        "proc_yukon_bigfoot_print"
+      ]
+    },
+    {
+      "key": "robin-hood-trail-cache",
+      "nameRu": "Тайник Робина Гуда у скалы",
+      "nameEn": "Outlaw leather pack, brass compass, and wooden chest under ledge",
+      "descEn": "weathered iron-strapped wooden chest, brass pocket compass, and oil lantern tucked beneath a dry granite overhang on the east flank",
+      "descRu": "Походный сундук, латунный компас и фонарь под скальным козырьком восточной тропы",
+      "role": "dressing",
+      "zone": "SE granite ledge",
+      "sizeM": [
+        0.95,
+        0.65,
+        0.65
+      ],
+      "material": "dark oak planks, tarnished brass, forged iron",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3800,
+      "placement": "perimeter_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Metal048A",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph_treasure_chest",
+        "ph_seadogs_compass",
+        "ph_wooden_lantern_01"
+      ]
+    },
+    {
+      "key": "wagon-canvas-bales",
+      "nameRu": "Тюки брезента и верёвочные бухты",
+      "nameEn": "Spilled frontier burlap provision sacks and dry canvas rolls",
+      "descEn": "low tumbled burlap grain sacks and dusty rolled canvas tarp spilled near the north-south canyon trail rim",
+      "descRu": "Выпавшие из фургона мешки с провиантом и свёрнутый пыльный брезент на кромке тропы",
+      "role": "dressing",
+      "zone": "south-east & north trail verges",
+      "sizeM": [
+        1.3,
+        1.0,
+        0.45
+      ],
+      "material": "coarse dusty burlap, frayed hemp rope, faded linen tarp",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Fabric030",
+        "Fabric061",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "ph_compost_bags",
+        "ph_cement_bag"
+      ]
+    },
+    {
+      "key": "canyon-talus-gravel-pile",
+      "nameRu": "Осыпь гранитного щебня",
+      "nameEn": "Dry angular canyon talus stones and pebble clusters",
+      "descEn": "low scatter of angular gray granite scree and ochre pebbles transitioning the frame smoothly into the dusty trail apron (height <= 12 UU)",
+      "descRu": "Низкая россыпь угловатого гранитного щебня и гальки вдоль южной кромки рамки (≤ 12 UU)",
+      "role": "dressing",
+      "zone": "south near-band & trail verges",
+      "sizeM": [
+        1.5,
+        1.3,
+        0.35
+      ],
+      "material": "dry angular granite scree, ochre silt",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2800,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rock030",
+        "Gravel023",
+        "dry_ground_rocks"
+      ],
+      "sourcingKeys": [
+        "ph_namaqualand_stones_01",
+        "ph_sand_rocks_small_01"
+      ]
+    },
+    {
+      "key": "weathered-wood-ladder",
+      "nameRu": "Приставная деревянная лестница лагеря",
+      "nameEn": "Rough-hewn frontier wooden camp ladder",
+      "descEn": "weathered timber utility ladder leaning against a flat granite outcrop near the pioneer supply dump",
+      "descRu": "Самодельная деревянная лестница, прислонённая к гранитному уступу у лагеря пионеров",
+      "role": "dressing",
+      "zone": "NW rocky cliff ledge",
+      "sizeM": [
+        0.6,
+        0.2,
+        2.5
+      ],
+      "material": "sun-weathered rough pine, rusted iron nails",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2500,
+      "placement": "perimeter_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood051",
+        "Planks023A",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph_wooden_ladder"
+      ]
+    },
+    {
+      "key": "frontier-hammer-tools",
+      "nameRu": "Плотницкий инструмент ремонта телеги",
+      "nameEn": "Frontier sledgehammer, wooden mallet, and iron crowbar",
+      "descEn": "heavy iron sledgehammer, wooden wagon-wright mallet, and pry bar dropped beside the broken wagon wheel",
+      "descRu": "Кувалда, деревянная киянка и лом, брошенные при попытке починить перевёрнутый фургон",
+      "role": "dressing",
+      "zone": "north wagon wreck",
+      "sizeM": [
+        0.8,
+        0.6,
+        0.35
+      ],
+      "material": "forged rusted iron, worn ash wood handles",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2500,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Wood051",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "ph_sledgehammer_01",
+        "ph_wooden_hammer_01",
+        "ph_crowbar_01"
+      ]
+    }
+  ]
+}

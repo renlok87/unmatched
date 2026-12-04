@@ -1,0 +1,83 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "t-rex-paddock",
+  "boardName": "T. Rex Paddock",
+  "boardNameRu": "Загон тираннозавра",
+  "set": "Jurassic Park - Sattler vs. T-Rex",
+  "deTopology": {
+    "field": "TRexPaddock",
+    "cells": 26,
+    "zones": 6,
+    "largeFighter": true
+  },
+  "heroes": [
+    "Dr. Sattler",
+    "T. Rex"
+  ],
+  "whyChosenRu": "Знаковая ночная штормовая карта набора Jurassic Park: Dr. Sattler vs. T. Rex (компактная 2p 1337×742 px, 26 клеток, 6 зон, дебют механики Крупного бойца / Large Fighter на овальной базе 2 клеток). Идеальная площадка для демонстрации ночного штормового PBR-света с мокрым асфальтом и сигнальным файером на уровне Marmoreal/Soho.",
+  "moodRu": "Фотореалистичная потёртая PBR-диорама легендарной ночной бури на острове Исла-Нублар: залитая проливным тропическим ливнем изогнутая экскурсионная дорога, перевёрнутый и остановленный внедорожники парка, малиново-красный аварийный файер с клубами дыма на мокром асфальте, разнесённый в щепки деревянный павильон на ЮЗ, вырванный высоковольтный забор 10 000 В с искрящими оборванными тросами над бетонным рвом и глубокие индигово-изумрудные джунгли.",
+  "paletteHex": [
+    "#4f6999",
+    "#4b5b4e",
+    "#b5ae83",
+    "#454059",
+    "#7a8499",
+    "#2f626f",
+    "#1b264d",
+    "#ff4d5e"
+  ],
+  "lightingRu": "Ночной тропический шторм (EV100=2.05, ключ [-55,30,0], 3.20 lux холодный штормовой лунный свет [0.50, 0.66, 1.0] + SkyLight 2.45 [0.46, 0.62, 0.96]) и ровно 6 точечных источников без теней: широкий storm-moon-pool + 5 практических строго за рамкой (тёплые фары внедорожника на Севере #FFF0CC, малиново-красный аварийный файер на южной обочине #FF4D5E, сбоящий оранжевый маячок прорыва на Востоке #FF7632, уцелевший аварийный фонарь в обломках ЮЗ-павильона #FFA852 и холодный грозовой отсвет рва на СВ #7CA8FF). HeroLight (Ch1, litPedestal=false, расширенный конус для Large Fighter): ключ 6.5 lux #FFF2E4 + рим 3.4 lux #98BEFF. Агрессивный mapGrade спасает смежные ночные пары gray↔blue-green (raw 21.52) и blue↔purple (raw 22.14) выше порога ΔE76 ≥ 23.2.",
+  "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18, как Marmoreal ENV-U16 и Soho Review-28: 4K плита 891.333×494.667 UU + AnimMask RGBA с пульсацией нарисованного центрального файера + ~36 внешних 3D-пропсов; откат lit3d при T5 > 6 px). Компактные фартуки на подносе T2: Север 243.67 UU (экскурсионная дорога, внедорожники, Armco), Восток 310.33 UU (стена рва, вырванный электрозабор, кормовая платформа, сломанная ЛЭП), Запад 310.33 UU (обломки павильона, тропическая стена под ливнем), Юг 153.67 UU (мокрая обочина, файер, гигантский след T. Rex с кругами ряби строго ≤ 22 UU).",
+  "scopeNoteRu": "Полный аудит штормовой локации, 36-пропсовый набор, спасение ночного разделения зон ΔE76 и каталог бесплатных реалистичных CC0/CC-BY ассетов (0 кредитов Tripo). Дефолты UE5 и S08ArtBoardProfiles.json не затрагиваются.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/vVdkXXW4bp5UYGV3lNyZ0.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "realismBar": "photorealistic-pbr-jurassic-storm-night-diorama",
+  "backdropModeDefault": "paste",
+  "lightingSummary": {
+    "timeOfDay": "torrential tropical storm night on Isla Nublar",
+    "exposureEv100": 2.05,
+    "directionalKeyRot": [
+      -55,
+      30,
+      0
+    ],
+    "directionalKeyLux": 3.2,
+    "pointLightBudgetUsed": 6,
+    "pointLightBudgetMax": 6,
+    "heroLightKeySrgb": "#FFF2E4",
+    "heroLightRimSrgb": "#98BEFF",
+    "minZonePairRisk": {
+      "pair": [
+        "gray",
+        "blue-green"
+      ],
+      "rawDe76": 21.52,
+      "gateMinDe76": 23.2
+    }
+  },
+  "vfxSummary": {
+    "niagaraEmitters": [
+      "tropical-rain-curtain-outer",
+      "puddle-rain-splashes-outer",
+      "road-flare-crimson-smoke",
+      "broken-fence-arc-sparks",
+      "moat-storm-mist-drift"
+    ],
+    "mpcWind": "MPC_EnvScene",
+    "reducedMotionCompliant": true
+  },
+  "sfxSummary": {
+    "bus": "Ambience",
+    "bedId": "AMB-TRX-BED",
+    "pointIds": [
+      "AMB-TRX-THUNDER",
+      "AMB-TRX-FLARE-FENCE",
+      "AMB-TRX-GUST-PALMS"
+    ],
+    "musicTonic": "A",
+    "musicMode": "A Minor / ominous storm bass & tense brass pulses"
+  }
+}

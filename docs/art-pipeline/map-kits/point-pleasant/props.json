@@ -1,0 +1,1070 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "point-pleasant",
+  "boardName": "Point Pleasant",
+  "boardNameRu": "Пойнт-Плезант",
+  "set": "Adventures: Tales to Amaze",
+  "styleEn": "photorealistic 1960s nocturnal West Virginia Appalachian river-town PBR tabletop diorama, riveted weathered steel Silver Bridge truss, mossy WWII reinforced-concrete TNT bunkers, dark pine woods, wet Ohio River shoreline, aged clapboard houses, vintage chrome-and-brick Main Street diner, industrial chemical tanks and eerie moonlit blue vs crimson Mothman atmosphere; Marmoreal & Soho Review-28 realism bar, strictly non-cartoon",
+  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 55 UU = 1.8 m human; bridge truss, water tower & tall pines compressed 0.16-0.22x on far flanks)",
+  "sourcingFile": "sourcing.json",
+  "auditFile": "audit.md",
+  "props": [
+    {
+      "key": "silver-bridge-steel-truss",
+      "nameRu": "Стальная ферма Серебряного моста",
+      "nameEn": "Silver Bridge steel truss span",
+      "descEn": "monumental 1960s riveted grey-steel eyebar truss section of the Point Pleasant Silver Bridge with cross-braced overhead girders, weathered rust seams, cracked asphalt roadway and pulsing red aviation warning beacons",
+      "descRu": "Монументальная стальная ферменная секция Серебряного моста (Silver Bridge) на восточно-юго-восточном берегу реки Огайо с алыми габаритными огнями",
+      "role": "hero",
+      "zone": "southeast riverfront (burgundy)",
+      "sizeM": [
+        7.2,
+        16.0,
+        9.2
+      ],
+      "material": "riveted weathered grey steel, rust seams, cracked asphalt deck",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 22000,
+      "placement": "perimeter_east",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal063",
+        "MetalPlates013",
+        "rust_coarse_01",
+        "Asphalt031"
+      ],
+      "sourcingKeys": [
+        "sf_steel_truss_bridge",
+        "is_steel_truss_bridge_cc0"
+      ]
+    },
+    {
+      "key": "riveted-steel-water-tower",
+      "nameRu": "Городская водонапорная башня",
+      "nameEn": "Point Pleasant riveted steel water tower",
+      "descEn": "tall 1960s municipal riveted-steel spherical-bottom water tower on four cross-braced trestle legs with weathered grey-blue paint, rusted ladder cage and faded town stencil on the NE hill",
+      "descRu": "Клёпаная стальная водонапорная башня на 4 опорах — точная доминанта северо-востока скетча Point Pleasant",
+      "role": "hero",
+      "zone": "northeast downtown (brown)",
+      "sizeM": [
+        5.8,
+        5.8,
+        13.8
+      ],
+      "material": "riveted painted steel, rust streaking",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 10000,
+      "placement": "perimeter_northeast",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "MetalPlates013",
+        "rust_coarse_01"
+      ],
+      "sourcingKeys": [
+        "is_water_tower"
+      ]
+    },
+    {
+      "key": "ww2-tnt-concrete-bunker",
+      "nameRu": "Бетонный бункер зоны TNT",
+      "nameEn": "WWII TNT-area concrete bunker",
+      "descEn": "weathered reinforced-concrete WWII munitions bunker half-submerged in mossy Appalachian hillside earth with rusted blast doorway, water-stained concrete parapet and warning stencils",
+      "descRu": "Заброшенный железобетонный бункер боеприпасов Второй мировой (зона TNT под Пойнт-Плезантом) на СЗ опушке леса",
+      "role": "hero",
+      "zone": "northwest TNT woods (blue)",
+      "sizeM": [
+        6.5,
+        8.2,
+        3.8
+      ],
+      "material": "damp weathered reinforced concrete, moss, rusted blast steel",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 10000,
+      "placement": "perimeter_northwest",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Concrete046",
+        "Concrete034",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf_ww2_concrete_bunker"
+      ]
+    },
+    {
+      "key": "tnt-quonset-igloo-dome",
+      "nameRu": "Полуподземное иглу-хранилище TNT",
+      "nameEn": "TNT-area Quonset igloo dome",
+      "descEn": "semicircular corrugated-steel and concrete munitions storage igloo embedded in mossy dark forest soil behind rusted chainlink perimeter fencing",
+      "descRu": "Полуцилиндрическое хранилище-иглу зоны TNT на западном краю леса",
+      "role": "backdrop",
+      "zone": "west TNT woods (blue)",
+      "sizeM": [
+        6.0,
+        9.5,
+        3.6
+      ],
+      "material": "corrugated oxidized steel, mossy concrete headwall",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 8000,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Concrete046",
+        "CorrugatedSteel007A",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "is_quonset_tnt_igloo"
+      ]
+    },
+    {
+      "key": "industrial-chemical-storage-tank",
+      "nameRu": "Промышленные резервуары TNT",
+      "nameEn": "Industrial cylindrical storage tanks",
+      "descEn": "paired weathered white-grey riveted steel cylindrical chemical storage tanks with conical roofs, spiral exterior stairs and low concrete bund walls matching the south industrial edge of the sketch",
+      "descRu": "Парные цилиндрические промышленные резервуары с коническими крышами на южной промзоне со скетча",
+      "role": "hero",
+      "zone": "south industrial edge (pink/burgundy)",
+      "sizeM": [
+        5.4,
+        5.4,
+        6.2
+      ],
+      "material": "riveted painted industrial steel, rust streaks, concrete bund",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 10000,
+      "placement": "perimeter_southeast",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "MetalPlates013",
+        "Metal063",
+        "Concrete034"
+      ],
+      "sourcingKeys": [
+        "is_cone_roof_storage_tank"
+      ]
+    },
+    {
+      "key": "corrugated-riverfront-warehouse",
+      "nameRu": "Прибрежный склад с верхними окнами",
+      "nameEn": "Corrugated riverfront warehouse",
+      "descEn": "long 1960s industrial corrugated-metal and brick riverfront warehouse with glowing warm-amber clerestory upper strip windows, loading dock canopy and rusted roof vents",
+      "descRu": "Крупный склад со светящейся полосой верхних окон на юго-востоке скетча (граница pink/burgundy)",
+      "role": "hero",
+      "zone": "south-east riverfront (pink/burgundy)",
+      "sizeM": [
+        9.5,
+        14.0,
+        6.4
+      ],
+      "material": "rusty corrugated sheet metal, aged brick base, warm lit clerestory glass",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_east",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "CorrugatedSteel007A",
+        "Bricks097",
+        "rusty_corrugated_iron"
+      ],
+      "sourcingKeys": [
+        "is_godown_warehouse",
+        "is_heritage_brick_factory"
+      ]
+    },
+    {
+      "key": "retro-1960s-diner-facade",
+      "nameRu": "Фасад ретро-дайнера 1960-х и Main Street",
+      "nameEn": "1960s small-town diner and Main Street facade",
+      "descEn": "1960s Appalachian Main Street brick commercial storefront adjoining a fluted stainless-steel chrome roadside diner with warm glowing plate-glass windows and wet sidewalk curb",
+      "descRu": "Кирпичные витрины Main Street и ретро-дайнер 1960-х с тёплым янтарно-красным свечением окон на северо-востоке скетча",
+      "role": "hero",
+      "zone": "northeast downtown (brown)",
+      "sizeM": [
+        8.5,
+        11.5,
+        6.2
+      ],
+      "material": "aged red brick, fluted stainless steel, warm lit window glass",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_northeast",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Bricks105",
+        "Metal012",
+        "Concrete034",
+        "dark_brick_wall"
+      ],
+      "sourcingKeys": [
+        "proc_diner_facade_shell",
+        "is_heritage_brick_factory"
+      ]
+    },
+    {
+      "key": "vintage-gas-station-canopy",
+      "nameRu": "Ретро-АЗС 1960-х с навесом",
+      "nameEn": "1960s roadside gas station canopy",
+      "descEn": "weathered mid-century small-town service station with cantilevered canopy, vintage fuel pumps, oil-stained concrete island and buzzing cool-warm soffit lamps",
+      "descRu": "Придорожная автозаправка 1960-х с навесом рядом с дайнером на СВ-въезде",
+      "role": "hero",
+      "zone": "northeast downtown (brown)",
+      "sizeM": [
+        7.5,
+        9.0,
+        4.6
+      ],
+      "material": "weathered painted steel canopy, oil-stained concrete, glass office",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 10000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Concrete034",
+        "MetalPlates013",
+        "PaintedWood007A"
+      ],
+      "sourcingKeys": [
+        "is_gas_station"
+      ]
+    },
+    {
+      "key": "white-steepled-town-church",
+      "nameRu": "Белая деревянная церковь со шпилем",
+      "nameEn": "White-steepled Appalachian timber church",
+      "descEn": "weathered white clapboard rural West Virginia wooden church with slender gabled steeple, dark shingle roof and faint warm lantern light by the double front doors",
+      "descRu": "Небольшая белая деревянная церковь со шпилем, чётко видная в западном лесу на скетче Point Pleasant",
+      "role": "hero",
+      "zone": "west woods (blue/gray)",
+      "sizeM": [
+        6.5,
+        10.0,
+        10.5
+      ],
+      "material": "weathered white clapboard wood, dark roof shingles, warm porch glass",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 10000,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "WoodSiding005",
+        "RoofingTiles006",
+        "Bricks097"
+      ],
+      "sourcingKeys": [
+        "is_parish_church_spire"
+      ]
+    },
+    {
+      "key": "vintage-1960s-camper-trailer",
+      "nameRu": "Серебристый кемпер-трейлер 1960-х",
+      "nameEn": "1960s aluminum travel camper trailer",
+      "descEn": "riveted brushed-aluminum 1960s Airstream-style travel trailer parked in a dark pine clearing with muted warm curtain glow inside the porthole window, matching the NW woods of the sketch",
+      "descRu": "Обтекаемый серебристый жилой прицеп в стиле Airstream на СЗ лесной поляне (виден на скетче в зоне blue)",
+      "role": "hero",
+      "zone": "northwest clearing (blue)",
+      "sizeM": [
+        2.3,
+        5.2,
+        2.5
+      ],
+      "material": "riveted brushed aluminum, dark rubber tires, warm window glass",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 7500,
+      "placement": "perimeter_northwest",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal012",
+        "MetalPlates013",
+        "Metal063"
+      ],
+      "sourcingKeys": [
+        "is_teardrop_trailer",
+        "is_1960s_camper"
+      ]
+    },
+    {
+      "key": "clapboard-appalachian-house",
+      "nameRu": "Аппалачский деревянный домик",
+      "nameEn": "Clapboard Appalachian small-town house",
+      "descEn": "modest 1960s wooden clapboard West Virginia family house with pitched shingle roof, stone chimney, timber porch and dim yellow kitchen window",
+      "descRu": "Небольшие деревянные дома с двускатными крышами вокруг северного лесного озера и западных улиц",
+      "role": "backdrop",
+      "zone": "north lake & west town",
+      "sizeM": [
+        7.0,
+        8.5,
+        5.8
+      ],
+      "material": "weathered painted clapboard, dark roof shingles, brick chimney",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 9000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "WoodSiding005",
+        "RoofingTiles006",
+        "Bricks097"
+      ],
+      "sourcingKeys": [
+        "is_cottage_pitched"
+      ]
+    },
+    {
+      "key": "appalachian-tall-pine-tree",
+      "nameRu": "Высокая аппалачская сосна",
+      "nameEn": "Tall nocturnal Appalachian pine tree",
+      "descEn": "towering dark-barked Appalachian white pine with moonlit indigo-slate needle clusters framing the western and northern forest skyline",
+      "descRu": "Высокие аппалачские сосны западного и северного лесных массивов под холодным лунным светом",
+      "role": "animated",
+      "zone": "northwest & west forest",
+      "sizeM": [
+        4.5,
+        4.5,
+        11.5
+      ],
+      "material": "knotted pine bark, dark nocturnal pine needles",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 45000,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "knotted_pine_bark",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph_pine_tree_01"
+      ]
+    },
+    {
+      "key": "norway-spruce-ridge-tree",
+      "nameRu": "Тёмная аппалачская ель",
+      "nameEn": "Dense Appalachian dark spruce tree",
+      "descEn": "dense conical dark-green spruce framing the misty northern pond and deep western hollow shadows",
+      "descRu": "Густые конические ели для плотной стены ночного леса СЗ и севера",
+      "role": "animated",
+      "zone": "north & west ridges",
+      "sizeM": [
+        4.2,
+        4.2,
+        10.5
+      ],
+      "material": "dark spruce bark, dense nocturnal needles",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 40000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "knotted_pine_bark",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "is_norway_spruce"
+      ]
+    },
+    {
+      "key": "mothman-memorial-red-eye-statue",
+      "nameRu": "Силуэт-статуя Человека-мотылька",
+      "nameEn": "Mothman dark-steel sentinel statue",
+      "descEn": "eerie weathered dark-forged steel winged humanoid Mothman silhouette perched atop a stained concrete bridge pier with two subtly glowing deep-crimson optical lenses overlooking the Silver Bridge",
+      "descRu": "Мрачная тёмно-стальная крылатая фигура Человека-мотылька с тусклыми алыми глазами на бетонном устое Серебряного моста (ЮВ периметр)",
+      "role": "animated",
+      "zone": "southeast bridge pier (burgundy)",
+      "sizeM": [
+        1.8,
+        1.4,
+        3.1
+      ],
+      "material": "weathered dark forged steel, stained concrete pier, crimson glass lenses",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 7000,
+      "placement": "perimeter_east",
+      "acquisition": "custom_tripo",
+      "materialIds": [
+        "Metal038",
+        "Metal063",
+        "Concrete046"
+      ],
+      "sourcingKeys": [
+        "custom_mothman_memorial_statue"
+      ]
+    },
+    {
+      "key": "two-car-town-garage",
+      "nameRu": "Гараж на две машины у озера",
+      "nameEn": "1960s two-car timber garage",
+      "descEn": "small clapboard two-bay suburban garage with white paneled roll-up doors and gravel driveway matching the building northeast of the forest pond on the sketch",
+      "descRu": "Двухместный гараж с подъёмными воротами к северо-востоку от лесного озера (виден на скетче)",
+      "role": "backdrop",
+      "zone": "north-east lake shore (blue-light/brown)",
+      "sizeM": [
+        6.4,
+        6.2,
+        4.2
+      ],
+      "material": "weathered clapboard, painted garage doors, concrete pad",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 7500,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "WoodSiding005",
+        "Concrete034",
+        "RoofingTiles006"
+      ],
+      "sourcingKeys": [
+        "is_bungalow_garage"
+      ]
+    },
+    {
+      "key": "vintage-streetlamp-post",
+      "nameRu": "Уличный фонарь 1960-х",
+      "nameEn": "1960s small-town streetlamp post",
+      "descEn": "weathered cast-iron gooseneck American small-town streetlamp with misty amber sodium halo along Main Street and bridge approach",
+      "descRu": "Чугунный уличный фонарь Main Street и подъезда к мосту (носитель локальных пятен света и мотыльков)",
+      "role": "animated",
+      "zone": "northeast & east streets",
+      "sizeM": [
+        0.8,
+        0.8,
+        5.4
+      ],
+      "material": "painted cast iron, weathered glass globe",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3200,
+      "placement": "perimeter_northeast",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Metal063"
+      ],
+      "sourcingKeys": [
+        "ph_street_lamp_01"
+      ]
+    },
+    {
+      "key": "utility-power-pole-lines",
+      "nameRu": "Деревянные опоры ЛЭП городка",
+      "nameEn": "Small-town timber utility poles",
+      "descEn": "weathered wooden utility power poles with crossarms and sagging dark cables running between downtown Point Pleasant and the TNT bunker woods",
+      "descRu": "Столбы электросети с проводами вдоль ночных улиц и промзоны",
+      "role": "backdrop",
+      "zone": "north & east roadside",
+      "sizeM": [
+        1.5,
+        0.6,
+        8.8
+      ],
+      "material": "creosote wood, rusted steel cross-braces",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "Metal063"
+      ],
+      "sourcingKeys": [
+        "ph_electricity_poles"
+      ]
+    },
+    {
+      "key": "pad-mounted-transformer",
+      "nameRu": "Трансформатор промзоны TNT",
+      "nameEn": "Industrial pad-mounted transformer",
+      "descEn": "weathered olive-grey steel electrical transformer cabinet bolted to a cracked concrete pad beside the riverfront warehouse",
+      "descRu": "Стальной трансформатор на бетонном основании возле складов зоны TNT",
+      "role": "dressing",
+      "zone": "south industrial (pink)",
+      "sizeM": [
+        1.4,
+        1.3,
+        1.5
+      ],
+      "material": "oxidized industrial steel, weathered concrete",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3200,
+      "placement": "perimeter_east",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "Concrete034"
+      ],
+      "sourcingKeys": [
+        "is_pad_transformer"
+      ]
+    },
+    {
+      "key": "chainlink-tnt-security-fence",
+      "nameRu": "Ограждение из сетки-рабицы TNT",
+      "nameEn": "Rusted chainlink TNT perimeter fence",
+      "descEn": "weathered galvanized chainlink security fence sections with angled barbed-wire top arms enclosing the restricted WWII TNT bunker zone",
+      "descRu": "Ржавый сетчатый забор с колючей проволокой вокруг военных бункеров TNT на СЗ и З",
+      "role": "backdrop",
+      "zone": "northwest & west TNT perimeter",
+      "sizeM": [
+        3.2,
+        0.25,
+        2.4
+      ],
+      "material": "oxidized steel wire mesh, galvanized pipes",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2800,
+      "placement": "perimeter_northwest",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Fence007A",
+        "Metal063"
+      ],
+      "sourcingKeys": [
+        "ph_chainlink_fence"
+      ]
+    },
+    {
+      "key": "diner-neon-open-sign",
+      "nameRu": "Неоновая вывеска OPEN дайнера",
+      "nameEn": "Glowing retro neon OPEN sign",
+      "descEn": "bent glass-tube crimson-amber neon OPEN sign mounted inside the dark streetfront diner window with dark steel transformer box",
+      "descRu": "Тёпло-красная стеклянная неоновая вывеска в окне ночного дайнера на СВ",
+      "role": "animated",
+      "zone": "northeast diner (brown)",
+      "sizeM": [
+        0.95,
+        0.15,
+        0.45
+      ],
+      "material": "dark blued steel housing, glowing neon glass tubing",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2000,
+      "placement": "perimeter_northeast",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal012"
+      ],
+      "sourcingKeys": [
+        "is_neon_sign_open"
+      ]
+    },
+    {
+      "key": "diner-counter-and-booth-vignette",
+      "nameRu": "Стойка и кабинки дайнера 1960-х",
+      "nameEn": "1960s diner counter and vinyl booth vignette",
+      "descEn": "interior glimpse of red-vinyl chrome-trimmed diner booths and pie-case counter visible through the warm glowing window of the Main Street diner",
+      "descRu": "Внутренняя виньетка дайнера 1960-х (стойка с витриной и виниловые кабинки), видимая за стеклом на СВ",
+      "role": "dressing",
+      "zone": "northeast diner interior",
+      "sizeM": [
+        2.8,
+        1.8,
+        1.15
+      ],
+      "material": "worn red vinyl leather, brushed chrome, laminate counter",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 6000,
+      "placement": "perimeter_northeast",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal012",
+        "Leather030",
+        "Tiles139",
+        "Wood066"
+      ],
+      "sourcingKeys": [
+        "is_diner_counter_pie",
+        "is_diner_booth"
+      ]
+    },
+    {
+      "key": "retro-payphone-booth",
+      "nameRu": "Уличная телефонная будка 1960-х",
+      "nameEn": "1960s street payphone booth",
+      "descEn": "weathered aluminum-and-glass roadside public telephone booth standing beside the gas station with faint dim overhead bulb",
+      "descRu": "Алюминиево-стеклянная телефонная будка 1960-х у заправки и дайнера",
+      "role": "dressing",
+      "zone": "northeast downtown",
+      "sizeM": [
+        0.95,
+        0.95,
+        2.25
+      ],
+      "material": "anodized dark metal, scratched glass panels",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_northeast",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal012",
+        "Concrete034"
+      ],
+      "sourcingKeys": [
+        "is_acoustic_phone_booth"
+      ]
+    },
+    {
+      "key": "concrete-road-barrier",
+      "nameRu": "Бетонный дорожный барьер",
+      "nameEn": "Weathered concrete highway barrier",
+      "descEn": "chipped Jersey-style concrete highway safety barrier streaked with tire scuffs and damp moss along the southern bridge approach (height 24 UU safe for near-band)",
+      "descRu": "Потёртый бетонный дорожный отбойник у южного подъезда к мосту (высота 24 UU — укладывается в лимит ≤25 UU)",
+      "role": "dressing",
+      "zone": "south-east bridge approach",
+      "sizeM": [
+        2.4,
+        0.65,
+        0.8
+      ],
+      "material": "chipped weathered concrete, rubber scuff marks",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 1800,
+      "placement": "perimeter_south_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Concrete034",
+        "Concrete046"
+      ],
+      "sourcingKeys": [
+        "ph_concrete_barrier"
+      ]
+    },
+    {
+      "key": "highway-bridge-beam-ramp",
+      "nameRu": "Бетонная эстакада подъезда к мосту",
+      "nameEn": "Concrete highway bridge ramp",
+      "descEn": "weathered concrete girder bridge approach ramp carrying wet asphalt roadway onto the Silver Bridge deck at the far-SE edge",
+      "descRu": "Бетонная эстакада подъезда к Серебряному мосту на юго-восточном фланге",
+      "role": "backdrop",
+      "zone": "southeast riverfront (burgundy)",
+      "sizeM": [
+        6.5,
+        9.5,
+        4.2
+      ],
+      "material": "stained structural concrete, wet asphalt",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 8500,
+      "placement": "perimeter_southeast",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Concrete034",
+        "Asphalt031",
+        "Metal063"
+      ],
+      "sourcingKeys": [
+        "is_highway_beam_bridge"
+      ]
+    },
+    {
+      "key": "wooden-lake-pier-dock",
+      "nameRu": "Деревянный причал лесного озера",
+      "nameEn": "Weathered timber lake pier dock",
+      "descEn": "damp mossy plank timber fishing pier on creosote pilings extending into the dark northern pond and Ohio River shallows",
+      "descRu": "Замшелый деревянный причал на сваях у северного озера и берега реки Огайо (низкий профиль)",
+      "role": "dressing",
+      "zone": "north lake & east riverbank",
+      "sizeM": [
+        2.4,
+        4.8,
+        0.9
+      ],
+      "material": "damp weathered planks, mossy timber pilings",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_north",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "reuse_ph_modular_wooden_pier"
+      ]
+    },
+    {
+      "key": "weathered-wooden-rowboat",
+      "nameRu": "Старая деревянная лодка",
+      "nameEn": "Weathered wooden river rowboat",
+      "descEn": "peeling-paint wooden clinker rowboat half-drawn onto muddy Ohio River gravel beside the timber pier (height 21 UU safe for low edges)",
+      "descRu": "Старая деревянная лодка, вытащенная на илистый берег реки Огайо (высота 21 UU)",
+      "role": "animated",
+      "zone": "east & south riverbank",
+      "sizeM": [
+        1.45,
+        3.6,
+        0.7
+      ],
+      "material": "weathered damp wood planks, moss line",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4200,
+      "placement": "perimeter_south_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "is_wooden_lifeboat"
+      ]
+    },
+    {
+      "key": "fire-hydrant-downtown",
+      "nameRu": "Пожарный гидрант Main Street",
+      "nameEn": "Weathered iron street fire hydrant",
+      "descEn": "chipped faded-red cast-iron American street fire hydrant on wet concrete curb outside the Main Street storefronts",
+      "descRu": "Облупившийся чугунный пожарный гидрант на мокром тротуаре Main Street",
+      "role": "dressing",
+      "zone": "northeast downtown",
+      "sizeM": [
+        0.42,
+        0.42,
+        0.8
+      ],
+      "material": "chipped painted cast iron",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_northeast",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "PaintedWood007A"
+      ],
+      "sourcingKeys": [
+        "ph_fire_hydrant"
+      ]
+    },
+    {
+      "key": "industrial-metal-oil-drum",
+      "nameRu": "Ржавые химические бочки TNT",
+      "nameEn": "Corroded industrial chemical drums",
+      "descEn": "weathered 55-gallon rusted chemical storage drums clustered beside the TNT warehouse loading dock (height <= 27 UU placed strictly outside center near-band)",
+      "descRu": "Корродированные промышленные бочки у погрузочной рампы прибрежного склада",
+      "role": "dressing",
+      "zone": "south-east warehouse",
+      "sizeM": [
+        0.6,
+        0.6,
+        0.9
+      ],
+      "material": "corroded painted steel",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2000,
+      "placement": "perimeter_east",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "rust_coarse_01"
+      ],
+      "sourcingKeys": [
+        "ph_barrel_02"
+      ]
+    },
+    {
+      "key": "portable-work-searchlight",
+      "nameRu": "Полевой прожектор бункера",
+      "nameEn": "Portable tripod field searchlight",
+      "descEn": "weathered steel tripod work searchlight aiming a cold steel-blue beam across the WWII TNT bunker entrance",
+      "descRu": "Полевой штативный прожектор у входа в бункер TNT — физический носитель nw-bunker-searchlight-cool",
+      "role": "animated",
+      "zone": "northwest bunker (blue)",
+      "sizeM": [
+        0.8,
+        0.8,
+        1.55
+      ],
+      "material": "dark blued steel, glass Fresnel lens",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_northwest",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal063"
+      ],
+      "sourcingKeys": [
+        "ph_portable_searchlight"
+      ]
+    },
+    {
+      "key": "high-voltage-warning-sign",
+      "nameRu": "Предупреждающий знак зоны TNT",
+      "nameEn": "Rusted TNT restricted area warning sign",
+      "descEn": "weathered yellow-and-black rusted enamel metal warning placard bolted to the TNT chainlink security fence",
+      "descRu": "Ржавый металлический знак предупреждения на сетчатом ограждении зоны TNT",
+      "role": "dressing",
+      "zone": "northwest fence",
+      "sizeM": [
+        0.45,
+        0.08,
+        0.6
+      ],
+      "material": "chipped enamel steel, rust edges",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 800,
+      "placement": "perimeter_northwest",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "PaintedWood007A"
+      ],
+      "sourcingKeys": [
+        "is_caution_hv_sign"
+      ]
+    },
+    {
+      "key": "appalachian-river-boulder",
+      "nameRu": "Прибрежные валуны реки Огайо",
+      "nameEn": "Mossy Appalachian riverbank boulders",
+      "descEn": "damp moss-crusted dark slate and sandstone boulders lining the misty southwest creek hollow and Ohio River bank (low profile <= 20 UU for south near-band)",
+      "descRu": "Сырые замшелые сланцевые валуны в туманной ЮЗ лощине и вдоль южного берега (высота ≤20 UU)",
+      "role": "dressing",
+      "zone": "southwest hollow & south bank",
+      "sizeM": [
+        1.8,
+        1.5,
+        0.65
+      ],
+      "material": "wet dark sandstone, damp moss",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_south_near",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Moss002",
+        "Gravel021"
+      ],
+      "sourcingKeys": [
+        "reuse_ph_rock_moss_set_01"
+      ]
+    },
+    {
+      "key": "dead-swamp-snag-tree",
+      "nameRu": "Болотный сухостой ЮЗ лощины",
+      "nameEn": "Gnarled creek-hollow dead snag",
+      "descEn": "twisted moss-draped dead tree trunk and fallen limbs rising from the misty moonlit southwest creek hollow",
+      "descRu": "Искривлённый замшелый сухостой на краю туманной юго-западной болотной лощины",
+      "role": "dressing",
+      "zone": "southwest creek hollow (gray)",
+      "sizeM": [
+        2.2,
+        1.8,
+        3.8
+      ],
+      "material": "wet rotting bark, green moss",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_west",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "reuse_ph_dead_tree_trunk_02"
+      ]
+    },
+    {
+      "key": "pine-undergrowth-fern-shrub",
+      "nameRu": "Аппалачский папоротник и подлесок",
+      "nameEn": "Appalachian nocturnal ferns and shrubs",
+      "descEn": "clusters of damp woodland ferns and low dark-leaved undergrowth rooting the pine trunks and bordering the misty creek hollow (height <= 18 UU safe for south edge)",
+      "descRu": "Куртины влажных папоротников и низкого подлеска у корней сосен и по южной туманной кромке (≤18 UU)",
+      "role": "animated",
+      "zone": "west & south forest floor",
+      "sizeM": [
+        1.6,
+        1.6,
+        0.55
+      ],
+      "material": "dark damp woodland foliage, moss",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2500,
+      "placement": "perimeter_south_near",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "reuse_ph_fern_02",
+        "reuse_ph_shrub_02"
+      ]
+    },
+    {
+      "key": "wet-asphalt-and-riverbank-decal",
+      "nameRu": "Декали мокрого асфальта и берега",
+      "nameEn": "Wet asphalt puddles and riverbank decals",
+      "descEn": "DBuffer decals creating rain-slick asphalt reflections, faded highway centerlines and wet gravelly mud along the Ohio River edge and south near-band",
+      "descRu": "Наземные декали мокрых дорожных луж, выцветшей разметки шоссе и сырой речной гальки (высота 0 UU)",
+      "role": "dressing",
+      "zone": "all perimeter roads & riverbanks",
+      "sizeM": [
+        4.5,
+        4.5,
+        0.05
+      ],
+      "material": "wet asphalt, faded road paint, dark river mud",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 1200,
+      "placement": "perimeter_south_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "asphalt_02",
+        "Road007",
+        "Gravel021",
+        "water_ripple"
+      ],
+      "sourcingKeys": [
+        "proc_wet_riverbank_decals",
+        "reuse_fab_ai_allowed_water_vfx"
+      ]
+    },
+    {
+      "key": "vintage-propane-tank",
+      "nameRu": "Газовый баллон кемпера",
+      "nameEn": "Weathered domestic propane tank",
+      "descEn": "rust-streaked white painted propane cylinder sitting beside the NW aluminum travel trailer and diner service door",
+      "descRu": "Ржавый газовый баллон возле СЗ кемпера и заднего входа дайнера",
+      "role": "dressing",
+      "zone": "northwest & northeast",
+      "sizeM": [
+        0.4,
+        0.4,
+        0.95
+      ],
+      "material": "chipped white painted steel, rust",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 1800,
+      "placement": "perimeter_northwest",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "MetalPlates013"
+      ],
+      "sourcingKeys": [
+        "ph_propane_tank"
+      ]
+    },
+    {
+      "key": "portable-field-generator",
+      "nameRu": "Полевой генератор у бункера",
+      "nameEn": "Portable field generator",
+      "descEn": "weathered steel-framed gasoline field generator supplying power to the WWII bunker searchlight",
+      "descRu": "Переносной бензиновый генератор на площадке перед бункером TNT",
+      "role": "dressing",
+      "zone": "northwest bunker",
+      "sizeM": [
+        0.65,
+        0.85,
+        0.65
+      ],
+      "material": "weathered steel frame, oily engine metal",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3200,
+      "placement": "perimeter_northwest",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "ph_portable_generator"
+      ]
+    },
+    {
+      "key": "vintage-radio-transceiver",
+      "nameRu": "Ретро-радиопередатчик 1960-х",
+      "nameEn": "1960s military field radio transceiver",
+      "descEn": "olive-drab metal vacuum-tube field transceiver with brass dials and whip antenna set outside the TNT bunker to track nocturnal sightings",
+      "descRu": "Ламповый армейский радиопередатчик 1960-х у бункера TNT (микро-сторителлинг расследования)",
+      "role": "dressing",
+      "zone": "northwest bunker",
+      "sizeM": [
+        0.45,
+        0.35,
+        0.38
+      ],
+      "material": "olive painted steel, brass dials",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2200,
+      "placement": "perimeter_northwest",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph_vintage_radio"
+      ]
+    },
+    {
+      "key": "metal-trash-can-alley",
+      "nameRu": "Оцинкованный уличный бак",
+      "nameEn": "Galvanized alley metal trash can",
+      "descEn": "dented corrugated galvanized steel trash can with askew lid standing beside the Point Pleasant diner alleyway",
+      "descRu": "Помятый оцинкованный мусорный бак у бокового входа дайнера",
+      "role": "dressing",
+      "zone": "northeast downtown",
+      "sizeM": [
+        0.55,
+        0.55,
+        0.82
+      ],
+      "material": "galvanized corrugated metal",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 1600,
+      "placement": "perimeter_northeast",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "CorrugatedSteel007A"
+      ],
+      "sourcingKeys": [
+        "ph_metal_trash_can"
+      ]
+    }
+  ]
+}

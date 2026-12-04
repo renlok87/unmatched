@@ -1,0 +1,65 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "sanctum-sanctorum",
+  "boardName": "Sanctum Sanctorum",
+  "boardNameRu": "Санктум Санкторум",
+  "set": "Brains and Brawn",
+  "boardId": "scraped-11",
+  "deTopology": {
+    "field": "SanctumSanctorum",
+    "cells": 29,
+    "zones": 7,
+    "zoneKeys": [
+      "blue",
+      "brown",
+      "green",
+      "orange",
+      "red",
+      "violet",
+      "yellow"
+    ],
+    "itemTokenSlots": 6
+  },
+  "heroes": [
+    "Doctor Strange",
+    "She Hulk",
+    "Spiderman"
+  ],
+  "whyChosenRu": "Знаковый оккультный таунхаус Доктора Стрэнджа на Бликер-стрит 177А (набор Brains and Brawn, Marvel): интерьерный разрез в духе Баскервиль-холла с золотой Печатью Вишанти, изогнутой парадной лестницей, оккультной библиотекой и следами магического сражения.",
+  "moodRu": "Фотореалистичная ночная оккультно-викторианская PBR-диорама особняка Гринвич-Виллидж после магического боя: полированное красное дерево книжных шкафов и изогнутой лестницы, алые и изумрудные персидские ковры, пылающий каменный камин на западе, золотистая инкрустация Печати Вишанти в центре, расколотые мраморные колонны, опрокинутый шкаф с фолиантами, стеклянные витрины артефактов, латунная армиллярная сфера и знаменитое круглое мансардное окно Вишанти в обрамлении нью-йоркского браунстоуна.",
+  "paletteHex": [
+    "#1C2332",
+    "#6A8A9C",
+    "#557A50",
+    "#B04136",
+    "#E8C378",
+    "#6D629B",
+    "#B57432",
+    "#6C5B4F",
+    "#FF8A38"
+  ],
+  "lightingRu": "Схема Marmoreal (1 направленный лунный ключ 3.2 lux [-55,30,0] + SkyLight 2.4 + строго 6 точечных источников без теней при EV100=2.05): 1 общий прохладный ночной пул (bleecker-moon-fill, 195 cd) + 5 практических очагов вне рамки (пылающий западный камин west-hearth-fire 64 cd с мерцанием 2.13 Гц, ЮЗ канделябр sw-candelabra-warm 42 cd, латунная лампа СЗ библиотеки nw-library-lamp 48 cd, золотое сияние круглого окна Вишанти vishanti-window-amber 54 cd и прохладный лунный свет из СВ высоких окон ne-gallery-sconce-cool 44 cd). Калиброванные пары зон держат ΔE76 ≥ 29.41.",
+  "backdropRu": "Рекомендуемый режим — lit3d (как Баскервиль-холл и Сарпедон P8) ради глубокого объёмного параллакса интерьерного разреза, северной мансарды с круглым окном Печати Вишанти, книжных галерей, изогнутой лестницы и наружной оболочки нью-йоркского браунстоуна; южная кромка строго ≤ 25 UU над Z=0 с обрывом в ночную дымку Бликер-стрит. Резерв отката — paste.",
+  "scopeNoteRu": "Полный визуальный аудит, каталог 40 фотореалистичных пропсов и реестр живых проверенных бесплатных CC0/CC-BY ассетов (2026-12-04; повторно использованы 9 CC0-моделей MapKitLibrary Баскервиля + 1 кастомная реликвия Плаща Левитации). Граф ходов (29 клеток, 7 зон, 6 слотов предметов) и профиль UE5 ещё не заведены; status.json не создаётся до 3D-производства.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/PqEPved2tCJ0rzrKZex1m.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "blueprint": {
+    "updatedAt": "2026-12-04",
+    "benchmark": "Marmoreal (ENV-U16) + Baskerville Manor lit3d + Soho Review-28",
+    "recommendedBackdropMode": "lit3d",
+    "fallbackBackdropMode": "paste",
+    "pointLightBudget": 6,
+    "propCounts": {
+      "total": 40,
+      "p0": 14,
+      "p1": 15,
+      "p2": 11,
+      "customTripoShortlist": 1
+    },
+    "audioTonic": "A (A Harmonic Minor / A Phrygian mystical chamber, 82-92 BPM)",
+    "ambientPointSfxMax": 3
+  }
+}

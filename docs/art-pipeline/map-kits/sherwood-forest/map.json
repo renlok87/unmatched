@@ -13,8 +13,11 @@
   "gameplay": {
     "cells": 23,
     "edges": 32,
-    "starts": ["S04", "S23"],
-    "summaryRu": "В UE 5.9 собраны рельеф, поляна и лесное окружение. Внутри поля размещены 10 пропсов. Приглушены блики на кронах и камнях кострища. В матче Win64 Development принят шаг S05 → S06, отклонён S05 → S11, ход передан сопернику.",
+    "starts": [
+      "S04",
+      "S23"
+    ],
+    "summaryRu": "В UE 5.9 собраны 3D-рельеф поля (live-field Z=-2.65 UU), лесное окружение lit3d и 10 проверенных пропсов внутри поля. В матче Win64 Development (b854bb77d) принят шаг S05 -> S06, отклонён S05 -> S11, ход передан сопернику. Аудит 2026-12-04 выявил пробелы плотности периметра и света относительно эталона Marmoreal и подготовил план апгрейда (audit.md, sourcing.json, 55 пропсов).",
     "frames": [
       "docs/game-design/evidence/ENV-MAPS/2026-11-27-mapkit-boards/sherwood-k1.jpg",
       "docs/game-design/evidence/ENV-MAPS/2026-11-27-mapkit-boards/sherwood-turn-2.jpg"
@@ -25,19 +28,21 @@
     "Robin Hood",
     "Bigfoot"
   ],
-  "whyChosenRu": "Robin Hood — волна C ростера. Есть в топологии DE (30 клеток, 39 рёбер). Лесная карта даёт деревья, камни и лагерь разбойников — переиспользуемые пропсы для любых лесных карт (Yukon, Fayrlund Forest).",
-  "moodRu": "Древний Шервуд: огромные дубы, поваленный ствол в центре, замшелые камни, папоротники, лагерь разбойников с мишенью и костром, следы Бигфута.",
+  "whyChosenRu": "Robin Hood — волна C ростера. Есть в топологии DE (30 клеток, 39 рёбер) и утверждённая авторская топология в UE 5.9 (23 клетки, 32 ребра, 4 зоны). Фотореалистичная лесная диорама Шервуда даёт переиспользуемую CC0/CC-BY библиотеку дубов, берёз, замшелых валунов, папоротников, подлеска и средневекового лагеря для любых лесных карт (Yukon, Fayrlund Forest).",
+  "moodRu": "Фотореалистичная диорама древнего средневекового Шервудского леса в золотой предвечерний час: могучие узловатые дубы и буки с ажурными кронами на карточках листвы, гигантское полое поваленное бревно во мху и трутовиках в центре поляны, извилистые красно-охристые тропы, живой северный лагерь разбойников Робина Гуда (шалаш из вощёного сукна, котёл на треноге над костром, соломенная мишень со стрелами, бочка эля и казна шерифа), восточная дорога с засадой на обоз и галечный лесной ручей с мостиком, западная глухая чаща со следами Бигфута (гнездо из веток, конус из жердей, гигантский след в грязи, исцарапанный ствол).",
   "paletteHex": [
+    "#1c3318",
     "#2d4a24",
-    "#6f9a3a",
-    "#8a5a33",
-    "#c47a3a",
-    "#9aa3a8",
-    "#d8b25a"
+    "#5d7e36",
+    "#8e5432",
+    "#c97a36",
+    "#e8a44a",
+    "#6b7479",
+    "#2f485e"
   ],
-  "lightingRu": "Пятнистый зелёный дневной свет сквозь кроны; тёплый костёр лагеря.",
-  "backdropRu": "Нарисованный задник: стена леса; 3D — костёр, фонари, листва с ветром.",
-  "scopeNoteRu": "Утверждённая доска проверена в режиме 1×1 из штатного лобби с тестовым сервером S09. Изменения в fix/admin-panel, проверенный пакет собран из b854bb77d.",
+  "lightingRu": "Предвечернее золотое солнце сквозь кроны (ключ [-55, 30, 0], 4.85 lux тёплый янтарь [1.0, 0.86, 0.64], EV100=2.05) против прохладной глубокой изумрудно-сизой тени леса (SkyLight 2.65 [0.56, 0.72, 0.92]) и 6 локальных точечных источников без теней: общий прохладный glade-sky-pool + тёплые костёр лагеря, фонарь лагеря, солнечный луч СЗ-дубравы, фонарь обоза на востоке и прохладный отсвет ручья на ЮВ. HeroLight: нейтрально-тёплый ключ 8.5 lux #FFF2E2 + прохладный небесный контровик 4.25 lux #B6D4FF (без зелёного оттенка) для чёткого отделения миниатюр.",
+  "backdropRu": "Режим lit3d по умолчанию (3D-периметр + live-field Z=-2.65 UU): северная и фланговая стена древних дубов, буков и берёз с плотным подлеском (Poly Haven CC0 + Sketchfab CC-BY), южный замшелый каменно-корневой откос <= 22 UU в прохладную дымку ExponentialHeightFog, русло лесного ручья на ЮВ; Niagara-костёр, дымок, падающие дубовые листья, пыльца в лучах, покачивание крон и папоротников (MPC_EnvScene) с поддержкой reducedMotion.",
+  "scopeNoteRu": "Утверждённая доска проверена в режиме 1x1 из штатного лобби (b854bb77d). Аудит 2026-12-04 (audit.md, sourcing.json) переводит набор с устаревшего стилизованного Tripo-пайплайна (27 пропсов / 3175 кредитов в очереди, блок F20 по листве) на фотореалистичный PBR-уровень эталона Marmoreal через проверенные бесплатные CC0/CC-BY модели без NoAI (оставлены лишь 2 уникальных криптид-пропса в custom_tripo).",
   "concepts": [
     {
       "kind": "base",
@@ -59,5 +64,58 @@
     }
   ],
   "propsFile": "props.json",
-  "statusFile": "status.json"
+  "statusFile": "status.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "topologyFile": "backend/prisma/fixtures/boards/sherwood-forest.topology.json",
+  "realismBar": "photorealistic-pbr-woodland-diorama",
+  "backdropModeDefault": "lit3d",
+  "lightingSummary": {
+    "timeOfDay": "late-afternoon golden hour in ancient English woodland",
+    "exposureEv100": 2.05,
+    "directionalKeyRot": [
+      -55,
+      30,
+      0
+    ],
+    "directionalKeyLux": 4.85,
+    "pointLightBudgetUsed": 6,
+    "pointLightBudgetMax": 6,
+    "heroLightKeySrgb": "#FFF2E2",
+    "heroLightRimSrgb": "#B6D4FF",
+    "minZonePairRisk": {
+      "pair": [
+        "orange",
+        "yellow"
+      ],
+      "rawDe76": 25.88,
+      "gateMinDe76": 23.2
+    }
+  },
+  "vfxSummary": {
+    "niagaraEmitters": [
+      "camp-core",
+      "camp-flame",
+      "camp-embers",
+      "camp-smoke",
+      "lantern-flame-camp",
+      "lantern-flame-cart",
+      "woodland-falling-leaves",
+      "sun-pollen-motes",
+      "brook-mist-wisps"
+    ],
+    "mpcWind": "MPC_EnvScene",
+    "reducedMotionCompliant": true
+  },
+  "sfxSummary": {
+    "bus": "Ambience",
+    "bedId": "AMB-SHW-BED",
+    "pointIds": [
+      "AMB-SHW-FIRE",
+      "AMB-SHW-GUST-BIRDS",
+      "AMB-SHW-BROOK"
+    ],
+    "musicTonic": "A",
+    "musicMode": "A Dorian / English medieval folk"
+  }
 }

@@ -1,0 +1,1100 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "soho",
+  "boardName": "Soho",
+  "boardNameRu": "Сохо",
+  "updatedAt": "2026-12-04",
+  "auditDoc": "docs/art-pipeline/map-kits/soho/audit.md",
+  "propsFile": "docs/art-pipeline/map-kits/soho/props.json",
+  "policy": {
+    "visualBar": "Photorealistic weathered PBR Victorian London 1880s tabletop diorama (matching Marmoreal ENV-U16 tactile density and Soho Review-28 wet-night lighting; NO cartoon/stylized/flat low-poly meshes).",
+    "aiPolicy": "Strict NoAI filter enforced: zero Quixel Megascans, zero Fab NoAI packs (Megaplant_Library, StyleHex_Studio, Glowbox3D). Every external model verified as CC0-1.0, CC BY 4.0 (with attribution), or AI-allowed Fab Personal.",
+    "importContract": "UM_FBX_v1: base-center pivot (minZ = 0), +X front, +Y width, +Z up, NoCollision, Nanite OFF, DirectX normal (flip G from nor_gl), roughness calibrated for fixed EV100 = 2.05."
+  },
+  "reusedProjectAssets": {
+    "acceptedArtHubProps": [
+      {
+        "key": "gas-street-lamp",
+        "uePath": "/Game/EnvKit/Soho/Arch/Review28/Internal/SM_Env_SohoGasStreetLamp",
+        "status": "placed_in_review28",
+        "acceptanceScore": 9.2,
+        "tris": 5035,
+        "notes": "Accepted Art Hub Tripo FBX with M_Soho_WarmLampGlass + M_Soho_LitLampPBR; pair with Poly Haven street_lamp_01 and Sketchfab old-english-street-lamp for silhouette variety."
+      },
+      {
+        "key": "market-stall",
+        "uePath": "/Game/EnvKit/Soho/Arch/Review28/Internal/SM_Env_SohoMarketStall",
+        "status": "placed_in_review28",
+        "acceptanceScore": 8.3,
+        "tris": 4739,
+        "notes": "Placed on North and West market clusters; weather awning stripes slightly darker & damper to match wet-night PBR."
+      },
+      {
+        "key": "shop-awning",
+        "uePath": "/Game/EnvKit/Soho/Arch/Review28/Internal/SM_Env_SohoShopAwning",
+        "status": "placed_in_review28",
+        "acceptanceScore": 8.3,
+        "tris": 5418,
+        "notes": "Mounted on West shopfront; duplicate with desat green/burgundy MI variants onto North & East shopfronts."
+      },
+      {
+        "key": "hanging-shop-sign",
+        "uePath": "/Game/EnvKit/Soho/Arch/Review28/Internal/SM_Env_SohoHangingShopSign",
+        "status": "placed_in_review28",
+        "acceptanceScore": 8.3,
+        "tris": 5042,
+        "notes": "Placed on West flank; also serves as base donor for hanging-pub-sign kitbash."
+      },
+      {
+        "key": "handcart",
+        "uePath": "/Game/EnvKit/Soho/Arch/Review28/Internal/SM_Env_SohoHandcart",
+        "status": "placed_in_review28",
+        "acceptanceScore": 8.3,
+        "tris": 4874,
+        "notes": "Placed on West sidewalk and South quay; supplement with Sketchfab hand-cart-eacornell for silhouette variety."
+      },
+      {
+        "key": "textile-bales",
+        "uePath": "/Game/EnvKit/Soho/Arch/Review28/Internal/SM_Env_SohoTextileBales",
+        "status": "placed_in_review28",
+        "acceptanceScore": 8.3,
+        "tris": 4900,
+        "notes": "Signature prop for TEXTILES warehouse cluster; multiply around NW & West loading bays."
+      },
+      {
+        "key": "dock-bollard",
+        "uePath": "/Game/EnvKit/Soho/Arch/Review28/Internal/SM_Env_SohoDockBollard",
+        "status": "placed_in_review28",
+        "acceptanceScore": 9.2,
+        "tris": 5226,
+        "notes": "Placed at 4 quay positions; complement with authentic Thames cannon bollard scan (artfletch) for visual variety."
+      },
+      {
+        "key": "rope-coil",
+        "uePath": "/Game/EnvKit/Soho/Arch/Review28/Internal/SM_Env_SohoRopeCoil",
+        "status": "placed_in_review28",
+        "acceptanceScore": 8.3,
+        "tris": 5106,
+        "notes": "Placed at 3 quay positions; keep low-profile in South near-band (height 9 UU)."
+      },
+      {
+        "key": "wall-carriage-lamp",
+        "uePath": "/Game/EnvKit/Soho/Arch/Review28/Internal/SM_Env_SohoWallCarriageLamp",
+        "status": "placed_in_review28",
+        "acceptanceScore": 8.3,
+        "tris": 5011,
+        "notes": "Mounted on North market facade; deploy onto East pub/alley wall to fix East flank sparseness."
+      },
+      {
+        "key": "ale-barrel",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoAleBarrel.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 8.3,
+        "tris": 4518,
+        "notes": "Accepted in Art Hub, not yet imported to Soho Review-28; pair with Poly Haven wooden_barrels_01 / wine_barrel_01."
+      },
+      {
+        "key": "cargo-crate",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoCargoCrate.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 8.3,
+        "tris": 4384,
+        "notes": "Accepted in Art Hub; pair with Poly Haven wooden_crate_01 / wooden_crate_02 for wharf/yard stacking."
+      },
+      {
+        "key": "chimney-stack",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoChimneyStack.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 8.3,
+        "tris": 5492,
+        "notes": "Accepted 4-pot terracotta brick chimney stack; replace procedural Arch chimney and distribute across all North & flank rooftops."
+      },
+      {
+        "key": "fire-escape-ladder",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoFireEscapeLadder.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 8.3,
+        "tris": 4794,
+        "notes": "Accepted iron wall access ladder; mount on North warehouse & East townhouse side alleys."
+      },
+      {
+        "key": "wharf-crane",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoWharfCrane.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 8.3,
+        "tris": 5079,
+        "notes": "Accepted wooden jib crane; place on outer SW/SE flank apron (|X| > 475, outside South near-band height cap)."
+      },
+      {
+        "key": "street-pump",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoStreetPump.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 9.2,
+        "tris": 4860,
+        "notes": "Accepted green cast-iron Victorian water pump; place on East square apron; optional photogrammetry twin from artfletch."
+      },
+      {
+        "key": "horse-trough",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoHorseTrough.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 9.2,
+        "tris": 4895,
+        "notes": "Accepted granite horse trough; place beside East/West cab stand with wet water plane."
+      },
+      {
+        "key": "grain-sacks",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoGrainSacks.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 8.3,
+        "tris": 5154,
+        "notes": "Accepted burlap sacks; pair with Sketchfab old-burlap-bag-scan for wharf & market piles."
+      },
+      {
+        "key": "newspaper-stand",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoNewspaperStand.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 9.2,
+        "tris": 4902,
+        "notes": "Accepted newsvendor stand; pair with Poly Haven standing_chalkboard_01 and Sketchfab cc0-newspaper-stack."
+      },
+      {
+        "key": "weathervane",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoWeathervane.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 8.3,
+        "tris": 5426,
+        "notes": "Accepted iron cockerel weathervane; mount atop North corner townhouse / warehouse ridge with slow wind-pivot animation."
+      },
+      {
+        "key": "wicker-baskets",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoWickerBaskets.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 8.3,
+        "tris": 4768,
+        "notes": "Accepted stacked wicker baskets; complement with Poly Haven wicker_basket_01 / 02 on wharf & market."
+      },
+      {
+        "key": "hand-lantern",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoHandLantern.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 9.2,
+        "tris": 4669,
+        "notes": "Accepted bullseye lantern (emissive glass only, no extra point light); pair with Poly Haven vintage_oil_lamp / Lantern_01."
+      },
+      {
+        "key": "tea-chest",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoTeaChest.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 8.3,
+        "tris": 4902,
+        "notes": "Accepted East India tea chest; stack on South quay near-band (height 18 UU <= 25 UU) and East warehouse yard."
+      },
+      {
+        "key": "cart-wheel",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoCartWheel.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 9.2,
+        "tris": 5089,
+        "notes": "Accepted spoked timber cart wheel; lean against East courtyard brick wall / carriage alley."
+      },
+      {
+        "key": "window-flowerbox",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoWindowFlowerbox.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 8.3,
+        "tris": 4038,
+        "notes": "Accepted window planter; desaturate geranium foliage slightly for night mood; supplement with Poly Haven planter_box_01."
+      },
+      {
+        "key": "pub-barrel-table",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoPubBarrelTable.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 8.3,
+        "tris": 5160,
+        "notes": "Accepted pub barrel table with tankards; place outside East Victorian corner pub facade."
+      },
+      {
+        "key": "police-rattle-box",
+        "fbxPath": "art/pipeline-candidates/ASSET-MAPKIT-SOHO-001/20261021-smartmesh/export/SM_Env_SohoPoliceRattleBox.fbx",
+        "status": "accepted_not_yet_placed",
+        "acceptanceScore": 8.3,
+        "tris": 4559,
+        "notes": "Accepted watchman sentry box; anchor outer East street apron near SO29 East lamp gate."
+      }
+    ],
+    "existingReview28Cc0Meshes": [
+      {
+        "key": "heritage-brick-factory-block-with-chimney-bc93e137",
+        "title": "Heritage brick factory block with chimney",
+        "author": "Innerscene",
+        "sourceLibrary": "Innerscene",
+        "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/heritage-brick-factory-block-with-chimney-bc93e137",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePath": "/Game/EnvKit/Soho/Arch/Review28/External/SM_Env_SohoExt_HeritageFactory",
+        "tris": 8724,
+        "sha256": "6e681b2d3dd43292a0cb3b248d732a981ca39ac2a0dbd48f4cf8367ba397c9e9",
+        "targetPropKeys": ["textiles-warehouse-facade", "factory-chimney"],
+        "auditNotes": "Preserved from external-models.json. Upgrade flat grey roof slab with WetSlateRoof pitched ridge + skylight + soot Leaking006 streaks + varied window emissive mask so lit panes do not read as uniform orange grids."
+      },
+      {
+        "key": "large_iron_gate",
+        "title": "Large Iron Gate",
+        "author": "Josh Dean",
+        "sourceLibrary": "Poly Haven",
+        "listingUrl": "https://polyhaven.com/a/large_iron_gate",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePath": "/Game/EnvKit/Soho/Arch/Review28/External/SM_Env_SohoExt_LargeIronGate",
+        "tris": 6760,
+        "sha256": "a9058e591152941fab38f9951964526e2e263b0c7a1ab992462ab0c56e5bbe8c",
+        "targetPropKeys": ["wrought-iron-courtyard-gate", "hanging-pub-sign"],
+        "auditNotes": "Preserved from external-models.json. Add brick gate piers + warm wall carriage lamp grazing iron bars so silhouette reads cleanly on East flank."
+      },
+      {
+        "key": "wooden_crate_02",
+        "title": "Wooden Crate 02",
+        "author": "James Ray Cock, Jurita Burger",
+        "sourceLibrary": "Poly Haven",
+        "listingUrl": "https://polyhaven.com/a/wooden_crate_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePath": "/Game/EnvKit/Soho/Arch/Review28/External/SM_Env_SohoExt_WoodenCrate02",
+        "tris": 1388,
+        "sha256": "0cedea3c3942fa2cd6896235f2d704ebdabcf9b1490fd451cef79c94da9cb782",
+        "targetPropKeys": ["cargo-crate", "produce-crates"],
+        "auditNotes": "Preserved from external-models.json. Reuse across West/East yards and South quay stacked with wooden_crate_01."
+      },
+      {
+        "key": "street_lamp_01",
+        "title": "Street Lamp 01",
+        "author": "Josh Dean",
+        "sourceLibrary": "Poly Haven",
+        "listingUrl": "https://polyhaven.com/a/street_lamp_01",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePath": "/Game/EnvKit/Soho/PolyHaven/street_lamp_01/street_lamp_01_1k/StaticMeshes/SM_PH_StreetLamp01",
+        "targetPropKeys": ["gas-street-lamp"],
+        "auditNotes": "Already imported in Soho Review-28 (lamp-east-gate, lamp-quay-sw). Note: move lamp-quay-sw outside |X|<469.67 near-band or replace with low wharf bollard lantern to honor <=25 UU near-band rule."
+      },
+      {
+        "key": "street_lamp_02",
+        "title": "Street Lamp 02",
+        "author": "Josh Dean",
+        "sourceLibrary": "Poly Haven",
+        "listingUrl": "https://polyhaven.com/a/street_lamp_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePath": "/Game/EnvKit/Soho/PolyHaven/street_lamp_02/street_lamp_02_1k/StaticMeshes/SM_PH_StreetLamp02",
+        "targetPropKeys": ["wall-carriage-lamp"],
+        "auditNotes": "Already imported in Soho Review-28 (lamp-wall-warehouse-ne)."
+      },
+      {
+        "key": "modular_wooden_pier",
+        "title": "Modular Wooden Pier",
+        "author": "Rico Cilliers",
+        "sourceLibrary": "Poly Haven",
+        "listingUrl": "https://polyhaven.com/a/modular_wooden_pier",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePath": "/Game/EnvKit/Soho/PolyHaven/modular_wooden_pier/modular_wooden_pier_1k/StaticMeshes/modular_wooden_pier_section_01",
+        "targetPropKeys": ["timber-pier-deck", "mooring-pilings"],
+        "auditNotes": "Already imported in Soho Review-28 (wharf-pier-main, wharf-pier-ext, wharf-pilings-w). Re-grade deck planks darker & rain-slick (Planks039/Planks023A + damp roughness 0.25-0.48) and add iron cleats & lifebuoy."
+      }
+    ],
+    "existingAiAllowedFabPacks": [
+      {
+        "pack": "WaterMaterials",
+        "author": "tharlevfx",
+        "listingUrl": "https://www.fab.com/listings/063155ea-d9d2-4f29-b09f-33270b0bc861",
+        "license": "CC BY 4.0",
+        "aiAllowed": true,
+        "ueFolder": "Content/WaterMaterials",
+        "useFor": "Thames dark rippling water normal maps (T_Water_Normal, T_Water_Normal_Large) and subtle shoreline foam (T_Ocean_Foam) for amber lamp reflections."
+      },
+      {
+        "pack": "FreeParticle_SoftTofu",
+        "author": "SoftTofuVFX",
+        "listingUrl": "https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c",
+        "license": "CC BY 4.0",
+        "aiAllowed": true,
+        "ueFolder": "Content/FreeParticle_SoftTofu",
+        "useFor": "Soft translucent sprite basis for NS_Env_SohoChimneySmoke and Thames mist drift."
+      },
+      {
+        "pack": "Stylish_Fire_VFX",
+        "author": "VfxSTOCK",
+        "listingUrl": "https://www.fab.com/listings/01e8534c-5877-4ce2-8948-9a696100de11",
+        "license": "Fab Standard (Personal)",
+        "aiAllowed": true,
+        "ueFolder": "Content/Stylish_Fire_VFX",
+        "useFor": "Tiny gas-mantle flame cores inside glass lanterns (NS_Env_LanternFlame; never large campfire flames on Soho streets)."
+      }
+    ],
+    "existingMaterialLibrarySets": [
+      { "id": "PavingStones138", "envClass": "stone_paving", "source": "AmbientCG CC0", "useFor": "Weathered granite quay paving & alleyway stone base" },
+      { "id": "Planks023A", "envClass": "deck_planks", "source": "AmbientCG CC0", "useFor": "Dark weathered timber wharf deck, handcart beds, crates" },
+      { "id": "Wood051", "envClass": "wood", "source": "AmbientCG CC0", "useFor": "Oak ale barrels, wharf crane timber, carriage shafts" },
+      { "id": "Wood066", "envClass": "lacquered_wood", "source": "AmbientCG CC0", "useFor": "Victorian shopfront timber panelling, pub doors, hansom cab body" },
+      { "id": "Metal038", "envClass": "steel_blued", "source": "AmbientCG CC0", "useFor": "Dark weathered cast-iron gas lamps, railings, bollards" },
+      { "id": "Metal009", "envClass": "metal_forged", "source": "AmbientCG CC0", "useFor": "Wrought-iron brackets, fire escapes, gate hinges, barrel hoops" },
+      { "id": "Metal048A", "envClass": "brass", "source": "AmbientCG CC0", "useFor": "Bullseye lantern lens rings, pub fittings, carriage lamps" },
+      { "id": "Metal008", "envClass": "bronze", "source": "AmbientCG CC0", "useFor": "Oxidized brass/bronze signage accents and weathered plaque frames" },
+      { "id": "Fabric030", "envClass": "wool_coarse", "source": "AmbientCG CC0", "useFor": "Heavy canvas textile bales, burlap grain sacks, market awnings" },
+      { "id": "Fabric061", "envClass": "linen", "source": "AmbientCG CC0", "useFor": "Striped shop awnings, fine folded cloth bolts inside opened bales" },
+      { "id": "Leather030", "envClass": "leather_worn", "source": "AmbientCG CC0", "useFor": "Hansom cab folding hood, carriage seats and straps" },
+      { "id": "Moss002", "envClass": "moss_forest_floor", "source": "AmbientCG CC0", "useFor": "Damp algae & moss along Thames stone quay steps and tide-line" },
+      { "id": "Rock058", "envClass": "rough_rock", "source": "AmbientCG CC0", "useFor": "Rough Cornish granite embankment blocks & anthracite coal chunks" },
+      { "id": "Gravel021", "envClass": "river_rock", "source": "AmbientCG CC0", "useFor": "Wet Thames foreshore mud/shingle beneath pier pilings" },
+      { "id": "water_ripple", "envClass": "water_ripple", "source": "Procedural FFT (sources.json)", "useFor": "T_Ground_WaterRipple_N for wet puddle micro-ripples and Thames surface" }
+    ]
+  },
+  "rejectedOrBlacklisted": [
+    {
+      "key": "stone-quay-section",
+      "source": "3D Assets (CC0-1.0, Review-28 test import)",
+      "reason": "Rejected in Review-28: low-poly 1492-tri flat blue-grey deck slab conflicted visually with photoreal PBR pier and read as flat plastic blocks. Replace with blender_procedural thames-embankment-wall using Rock058 + PavingStones138 + Leaking006."
+    },
+    {
+      "key": "quay-stairs",
+      "source": "3D Assets (CC0-1.0, Review-28 test import)",
+      "reason": "Rejected in Review-28: 658-tri flat low-poly steps clashed with photoreal PBR quay. Replace with blender_procedural thames-river-steps using PavingStones150 + Moss002."
+    },
+    {
+      "key": "quixel-megascans-victorian",
+      "source": "Fab / Quixel Megascans",
+      "reason": "BLACKLISTED: NoAI license flag (aiForbidden=true). Never place in AI-reviewed or default layouts."
+    },
+    {
+      "key": "glowbox3d-burlap-apple-sack",
+      "source": "Sketchfab / Fab (Glowbox3D)",
+      "reason": "BLACKLISTED: description contains explicit NoAI clause (verified in fab-free-assets-shortlist-2026-10-01.json)."
+    },
+    {
+      "key": "megaplant-and-stylehex",
+      "source": "Fab (Megaplant_Library, StyleHex_Studio)",
+      "reason": "BLACKLISTED: NoAI flag in CREDITS-fab.md."
+    },
+    {
+      "key": "sketchfab-milk-churn",
+      "source": "Sketchfab (wittybacon, d5aeb3ea0de74d3f989a1649da50aae0)",
+      "reason": "BLACKLISTED: live Sketchfab v3 API tags array explicitly contains tag 'noai'. Replaced milk-churns with clean blender_procedural lathe-turned tin-steel churns using CC0 Metal009/Metal038/Metal048A."
+    }
+  ],
+  "externalModels": [
+    {
+      "key": "innerscene-classic-brick-facade",
+      "title": "Detailed facade building, classic brick (6 storeys)",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/detailed-facade-building-classic-brick-6-storeys-83165656",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": ["victorian-townhouse-row", "victorian-corner-pub-facade"],
+      "pbrMaterials": ["Bricks051", "Bricks085", "Wood066", "RoofingTiles012C", "Leaking005"],
+      "reworkNotes": "Crop to 2.5-3 storeys for tabletop 0.3x diorama height (~180-235 UU); keep ground-floor shopfronts, recessed sash windows, stone sills, keystone lintels & dentil cornice; replace flat textures with soot-stained London brick & glowing warm amber shopfront panes."
+    },
+    {
+      "key": "innerscene-row-of-three-townhouses",
+      "title": "Row of three townhouses",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/row-of-three-townhouses-c954dc27",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": ["victorian-townhouse-row"],
+      "pbrMaterials": ["Bricks097", "RoofingTiles013A", "Wood066", "Leaking006"],
+      "reworkNotes": "Replaces blocky procedural SM_Env_SohoWarehouseNorth boxes along North perimeter; kitbash pitched Welsh slate roofs, chimney stacks, dormers and recessed sash windows with irregular warm lit/unlit rooms."
+    },
+    {
+      "key": "innerscene-brick-chimney",
+      "title": "Brick chimney - Original exterior model",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/brick-chimney-original-exterior-model-ea110770",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": ["chimney-stack", "factory-chimney"],
+      "pbrMaterials": ["Bricks085", "Leaking006"],
+      "reworkNotes": "Real-scale masonry stack (~0.84x0.64x1.61 m); top with terracotta chimney pots and soot gradient to diversify North & flank rooftops alongside accepted SM_Env_SohoChimneyStack."
+    },
+    {
+      "key": "innerscene-retail-strip",
+      "title": "Retail strip with four units",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/retail-strip-with-four-units-448904d3",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": ["victorian-corner-pub-facade"],
+      "pbrMaterials": ["Wood066", "Bricks051", "Metal048A"],
+      "reworkNotes": "Use recessed storefront bays & fascia signboards as ground-floor Victorian shopfront / tavern plinth beneath upper brick townhouse storeys."
+    },
+    {
+      "key": "innerscene-arched-entry-door",
+      "title": "Arch - Arched Entry Door",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/arch-arched-entry-door-1c4aca9b",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": ["brick-alley-archway"],
+      "pbrMaterials": ["Bricks051", "Wood051", "Metal009"],
+      "reworkNotes": "Already cataloged in tools/art/map_surface/mapkit_polyhaven.json; embed inside vaulted London brick return piers to frame West market gate and East alley entrance."
+    },
+    {
+      "key": "polyhaven-modular-factory-facade",
+      "title": "Modular Factory Facade",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_factory_facade",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["textiles-warehouse-facade"],
+      "pbrMaterials": ["Bricks051", "Metal029", "Leaking006"],
+      "reworkNotes": "Textures already used in Review-28; import full 3D modular brick bays, iron factory windows & loading openings to build the TEXTILES warehouse corner on NW/West apron."
+    },
+    {
+      "key": "polyhaven-modular-urban-apartments-facade",
+      "title": "Modular Urban Apartments Facade",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_urban_apartments_facade",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["victorian-townhouse-row"],
+      "pbrMaterials": ["Bricks097", "RoofingTiles012C", "Wood066"],
+      "reworkNotes": "High-detail modular brick bays with recessed window frames and sills; fill bare far West (X < -580) & East (X > 580) perimeter aprons to eliminate the empty cobblestone void seen in Review-28 K1/K2."
+    },
+    {
+      "key": "polyhaven-rollershutter-door",
+      "title": "Rollershutter Door",
+      "author": "MP",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rollershutter_door",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["textiles-warehouse-facade"],
+      "pbrMaterials": ["Metal022", "Metal029"],
+      "reworkNotes": "Kitbash into ground-floor TEXTILES warehouse freight loading bay with dark weathered painted steel/timber material."
+    },
+    {
+      "key": "polyhaven-modular-metal-gutter",
+      "title": "Modular Metal Gutter",
+      "author": "Maxim Domnin",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_metal_gutter",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["cast-iron-drainpipe"],
+      "pbrMaterials": ["Metal029", "Metal022"],
+      "reworkNotes": "Direct fit for eaves guttering and rainwater downpipes breaking flat brick wall facades; darken albedo to damp Victorian black cast iron."
+    },
+    {
+      "key": "polyhaven-modular-industrial-pipes-01",
+      "title": "Modular Industrial Pipes 01",
+      "author": "Jorge Camacho",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_industrial_pipes_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["cast-iron-drainpipe"],
+      "pbrMaterials": ["Metal022", "Metal038"],
+      "reworkNotes": "Factory wall exhaust/drain piping for TEXTILES warehouse and NE heritage factory walls."
+    },
+    {
+      "key": "polyhaven-modular-electricity-poles",
+      "title": "Modular Electricity Poles",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_electricity_poles",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["telegraph-pole"],
+      "pbrMaterials": ["Wood051", "Metal009"],
+      "reworkNotes": "Direct CC0 replacement for rejected Art Hub telegraph-pole (6.7); strip modern transformers, retain creosoted wood mast, crossarms & white ceramic insulators for far North rooftop skyline."
+    },
+    {
+      "key": "polyhaven-wooden-barrels-01",
+      "title": "Wooden Barrels 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_barrels_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["ale-barrel", "pub-barrel-table"],
+      "pbrMaterials": ["Wood051", "Metal022"],
+      "reworkNotes": "Already listed in CREDITS-fab.md Poly Haven archive; realistic wet oak staves and rusted iron hoops for pub alley and wharf clusters."
+    },
+    {
+      "key": "polyhaven-wine-barrel-01",
+      "title": "Wine Barrel 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wine_barrel_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["ale-barrel"],
+      "pbrMaterials": ["Wood051", "Metal009"],
+      "reworkNotes": "High-detail horizontal/upright oak barrel variant paired with wooden_barrels_01 and accepted SM_Env_SohoAleBarrel."
+    },
+    {
+      "key": "polyhaven-barrel-01",
+      "title": "Barrel 01",
+      "author": "Jorge Camacho",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/Barrel_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["wharf-oil-drums"],
+      "pbrMaterials": ["Metal022", "Metal029"],
+      "reworkNotes": "Weathered riveted iron wharf oil/tar drum; re-grade dark rusted iron (roughness 0.35-0.65 wet sheen), scale <= 24 UU when placed in South near-band."
+    },
+    {
+      "key": "polyhaven-barrel-03",
+      "title": "Barrel 03",
+      "author": "Serhii Khromov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/barrel_03",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["wharf-oil-drums"],
+      "pbrMaterials": ["Metal022"],
+      "reworkNotes": "Second weathered wharf metal drum variant to break repetition on East yard and South quay."
+    },
+    {
+      "key": "polyhaven-wooden-crate-01",
+      "title": "Wooden Crate 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_crate_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["cargo-crate", "produce-crates", "tea-chest"],
+      "pbrMaterials": ["Planks023A", "Planks039"],
+      "reworkNotes": "Open/slatted wooden crate companion to wooden_crate_02; kitbash with produce meshes for produce-crates (replacing 6.7 rework Tripo prop)."
+    },
+    {
+      "key": "polyhaven-lifebuoy",
+      "title": "Lifebuoy",
+      "author": "Hank Kaamura",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/lifebuoy",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["wharf-lifebuoy"],
+      "pbrMaterials": ["Fabric030"],
+      "reworkNotes": "Mount on South pier piling / quay stanchion; weather white & crimson canvas slightly so brightness does not clip (<= 210 sRGB) under quay-cold-lamp."
+    },
+    {
+      "key": "polyhaven-water-manhole-cover",
+      "title": "Water Manhole Cover",
+      "author": "Raunox",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/water_manhole_cover",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["cast-iron-drain-grate"],
+      "pbrMaterials": ["Metal038", "Metal022"],
+      "reworkNotes": "Seat flush (+0.5 UU) in rain-wet street gutters along West/East aprons; low-roughness damp rim catches warm gaslight."
+    },
+    {
+      "key": "polyhaven-wicker-basket-01",
+      "title": "Wicker Basket 01",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wicker_basket_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["wicker-baskets"],
+      "pbrMaterials": ["Wood051"],
+      "reworkNotes": "Realistic woven wicker wharf/market basket (pairs with wicker_basket_02 and accepted SM_Env_SohoWickerBaskets)."
+    },
+    {
+      "key": "polyhaven-vintage-oil-lamp",
+      "title": "Vintage Oil Lamp",
+      "author": "Monsta3D",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/vintage_oil_lamp",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["hand-lantern"],
+      "pbrMaterials": ["Metal048A", "Metal009"],
+      "reworkNotes": "Authentic brass/tin oil lamp with emissive glass core (no extra point light; complements accepted SM_Env_SohoHandLantern and Poly Haven Lantern_01)."
+    },
+    {
+      "key": "polyhaven-standing-chalkboard-01",
+      "title": "Standing Chalkboard 01",
+      "author": "ParzivalCG",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/standing_chalkboard_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["newspaper-stand"],
+      "pbrMaterials": ["Wood051"],
+      "reworkNotes": "Victorian A-frame news/pub placard beside newspaper-stand and corner pub doorway."
+    },
+    {
+      "key": "polyhaven-painted-wooden-bench",
+      "title": "Painted Wooden Bench",
+      "author": "Kirill Sannikov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/painted_wooden_bench",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["street-bench"],
+      "pbrMaterials": ["Wood051", "Metal029"],
+      "reworkNotes": "Clean CC0 backup bench; pair with ornate cast-iron Sketchfab bench along South embankment & East square."
+    },
+    {
+      "key": "polyhaven-hand-truck",
+      "title": "Hand Truck",
+      "author": "Mutanzom3D",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/hand_truck",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["wheelbarrow", "handcart"],
+      "pbrMaterials": ["Wood051", "Metal022"],
+      "reworkNotes": "Wharf sack-barrow / wheel & handle donor for Victorian wooden wheelbarrow kitbash."
+    },
+    {
+      "key": "polyhaven-planter-box-01",
+      "title": "Planter Box 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/planter_box_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": ["window-flowerbox"],
+      "pbrMaterials": ["Planks023A", "Moss002"],
+      "reworkNotes": "Timber window/stoop planter supplementing accepted SM_Env_SohoWindowFlowerbox."
+    },
+    {
+      "key": "sketchfab-victorian-row-boat",
+      "title": "Victorian Row Boat",
+      "author": "AshleyAslett",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/victorian-row-boat-3e9093b6f0ce474da4d8cfea7e01f420",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF / FBX",
+      "trisSource": 7046,
+      "targetPropKeys": ["thames-rowboat"],
+      "pbrMaterials": ["Planks039", "Wood051", "Metal022"],
+      "reworkNotes": "DIRECT REPLACEMENT for rejected Tripo thames-rowboat (score 6.7). Clean 7k-face clinker hull with oars; decimate slightly to <=5k tris, darken hull waterline with damp tar/algae roughness, preserve 2.4 deg @ 0.32 Hz rocking animation."
+    },
+    {
+      "key": "sketchfab-gravesend-post-box",
+      "title": "Gravesend Post Box (Victorian London photogrammetry)",
+      "author": "artfletch",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/gravesend-post-box-e5afd4780a084e23b9f61f81fc8e1f0f",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF",
+      "trisSource": 50054,
+      "targetPropKeys": ["pillar-box"],
+      "pbrMaterials": ["Metal029", "Metal038"],
+      "reworkNotes": "Replaces rework Tripo pillar-box (score 6.7, overly glossy red in Review-28 K2). Retopo/decimate to <=2.5k tris, bake 2K normal, deepen crimson paint to weathered rain-wet Victorian post-office red (#7B1E1E, roughness 0.38-0.55). Alternative hexagonal Penfold scan by same author: https://sketchfab.com/3d-models/penfold-postbox-replica-7d2998f4f8bc480e8551b5fe225cf031."
+    },
+    {
+      "key": "sketchfab-east-india-dock-bollard",
+      "title": "East India Dock Cannon Bollard",
+      "author": "artfletch",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/east-india-dock-cannon-bollard-3ffb244757f74eccafa70e5f3e425a87",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF",
+      "trisSource": 999952,
+      "targetPropKeys": ["dock-bollard"],
+      "pbrMaterials": ["Metal038", "Metal022"],
+      "reworkNotes": "Authentic London Thames dockland photogrammetry; decimate/bake to <=2k tris for hero quay corner bollard variant alongside accepted SM_Env_SohoDockBollard and St Katharine Docks Bollard (https://sketchfab.com/3d-models/st-katharine-docks-bollard-c4c3548d6aab46c9ae40a2c86ea01c3f)."
+    },
+    {
+      "key": "sketchfab-victorian-carriage",
+      "title": "Victorian Carriage",
+      "author": "borcore",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/victorian-carriage-2f0f66556ae8458d863215cf528fe41a",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF / FBX",
+      "trisSource": 26060,
+      "targetPropKeys": ["hansom-cab"],
+      "pbrMaterials": ["Wood066", "Leather030", "Metal048A", "Metal029"],
+      "reworkNotes": "Realistic 19th-century black lacquered carriage; decimate to <=8k tris and kitbash rear high driver box / two-wheel axle (or use directly as parked Brougham cab on bare West/East street apron to fill Review-28 empty apron void)."
+    },
+    {
+      "key": "sketchfab-hand-cart",
+      "title": "Hand Cart",
+      "author": "E.A.Cornell",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/hand-cart-46f64ce7a6614bf7b59e887d58bcbffa",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF / FBX",
+      "trisSource": 6760,
+      "targetPropKeys": ["handcart", "wheelbarrow"],
+      "pbrMaterials": ["Planks039", "Metal022"],
+      "reworkNotes": "Clean 6.7k-face wooden costermonger handcart; decimate to <=4k tris for East market apron and reuse spoked wheel + timber tray for wheelbarrow kitbash."
+    },
+    {
+      "key": "sketchfab-old-english-street-lamp",
+      "title": "Old English Street Lamp (.obj)",
+      "author": "rhcreations",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/old-english-street-lamp-obj-6341be23fc704d19967944359a410d68",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "OBJ / glTF",
+      "trisSource": 10408,
+      "targetPropKeys": ["gas-street-lamp"],
+      "pbrMaterials": ["Metal029", "Metal038"],
+      "reworkNotes": "Decimate to <=3.5k tris, assign M_Soho_WarmLampGlass to four-pane head; authentic fluted London gas lamppost variant alongside SM_Env_SohoGasStreetLamp and street_lamp_01."
+    },
+    {
+      "key": "sketchfab-ornate-victorian-park-bench",
+      "title": "Ornate Victorian Park Bench",
+      "author": "MeowLord",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/ornate-victorian-park-bench-7906e39ff25c41cdb608e20181e7baf0",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF",
+      "trisSource": 591936,
+      "targetPropKeys": ["street-bench"],
+      "pbrMaterials": ["Metal029", "Planks023A"],
+      "reworkNotes": "DIRECT REPLACEMENT for rework Tripo street-bench (score 7.5); decimate/bake ornate cast-iron side scrolls to <=3.5k tris and apply dark damp timber slats."
+    },
+    {
+      "key": "sketchfab-ornate-cast-iron-railing",
+      "title": "Ornate rusty cast Iron botanic railing piece",
+      "author": "domingos",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/ornate-rusty-cast-iron-botanic-railing-piece-cab355d1445a44ef8005f34b779dd584",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF",
+      "trisSource": 222485,
+      "targetPropKeys": ["area-railings"],
+      "pbrMaterials": ["Metal029", "Metal022", "PavingStones141"],
+      "reworkNotes": "DIRECT REPLACEMENT for rework Tripo area-railings (score 7.5) and crude procedural SM_Env_SohoIronFence; decimate/bake to <=3k tris per 2m bay on granite kerb plinth."
+    },
+    {
+      "key": "sketchfab-old-drain-grate",
+      "title": "Old Drain Grate",
+      "author": "Zhuier",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/old-drain-grate-6c95d5646f4e4e5a8114c0b38841d6fd",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF",
+      "trisSource": 47488,
+      "targetPropKeys": ["cast-iron-drain-grate"],
+      "pbrMaterials": ["Metal022", "Metal038"],
+      "reworkNotes": "Decimate/bake to <=1.5k tris; embed along beveled granite-curb-sidewalk gutters with rain-puddle-decal sheen."
+    },
+    {
+      "key": "sketchfab-anchor",
+      "title": "Anchor",
+      "author": "isprogfun",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/anchor-c9ba1a9fdb7e461cac8dedb617d9312b",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF / FBX",
+      "trisSource": 14926,
+      "targetPropKeys": ["old-anchor"],
+      "pbrMaterials": ["Metal022", "rusty_metal_04"],
+      "reworkNotes": "DIRECT REPLACEMENT for rework Tripo old-anchor (score 6.7); decimate to <=3k tris, lean at low angle against SW/SE quay flank crate."
+    },
+    {
+      "key": "sketchfab-old-burlap-bag-scan",
+      "title": "Old burlap bag photo scan",
+      "author": "teilorandersen",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/old-burlap-bag-photo-scan-d52b9c947f994d528e872f71a1cabba1",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF",
+      "trisSource": 4906,
+      "targetPropKeys": ["grain-sacks", "cargo-net"],
+      "pbrMaterials": ["Fabric030"],
+      "reworkNotes": "Photogrammetry burlap sack (4.9k faces); decimate to <=2.5k tris and combine with accepted SM_Env_SohoGrainSacks for organic wharf stacks."
+    },
+    {
+      "key": "sketchfab-cast-iron-water-pump",
+      "title": "Cast Iron Water Hand Pump",
+      "author": "james16bayer",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/cast-iron-water-hand-pump-9af93cb82a6b4804b61975c5b9975264",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF",
+      "trisSource": 10840,
+      "targetPropKeys": ["street-pump"],
+      "pbrMaterials": ["Metal029", "Metal022"],
+      "reworkNotes": "Realistic cast-iron pump variant supplementing accepted SM_Env_SohoStreetPump; authentic London photogrammetry alternative: Queen Square Water Pump by artfletch (https://sketchfab.com/3d-models/queen-square-water-pump-a15845a15c704131812419ca0aa5bb78)."
+    },
+    {
+      "key": "sketchfab-cc0-newspaper-stack",
+      "title": "[CC0] Newspaper Stack - Ready to Unity HDRP",
+      "author": "karlwirbelwind",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/cc0-newspaper-stack-ready-to-unity-hdrp-c4311a0b918643af97904e10c7a34efc",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF / FBX",
+      "trisSource": 2132,
+      "targetPropKeys": ["wet-newspaper-debris", "newspaper-stand"],
+      "pbrMaterials": ["Fabric061", "Leaking005"],
+      "reworkNotes": "Game-ready 2.1k-face newspaper stack; apply damp sepia Victorian broadsheet albedo & roughness 0.40-0.65 along wet sidewalk kerbs and beside newspaper-stand."
+    },
+    {
+      "key": "sketchfab-red-coal-scuttle",
+      "title": "Red coal scuttle",
+      "author": "UofA-CDH",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/red-coal-scuttle-d1f0ec38224543adade8c19d4ad08b71",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF",
+      "trisSource": 999999,
+      "targetPropKeys": ["coal-scuttle-pile"],
+      "pbrMaterials": ["Metal029", "Rock058"],
+      "reworkNotes": "Museum 19th-century coal scuttle scan; decimate/bake to <=1.8k tris, re-tint sooty black cast iron and pair with scattered anthracite coal chunks near shop stoops."
+    },
+    {
+      "key": "sketchfab-medieval-wooden-crane",
+      "title": "Medieval Wooden Crane",
+      "author": "rautkrutant055",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/medieval-wooden-crane-6bf347756e374d17ab4cbf3fb33f6a10",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "format": "glTF",
+      "trisSource": 75260,
+      "targetPropKeys": ["wharf-crane"],
+      "pbrMaterials": ["Wood051", "Metal022"],
+      "reworkNotes": "Optional realistic jib-crane fallback/upgrade to accepted SM_Env_SohoWharfCrane (decimate to <=5k tris)."
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "id": "PavingStones115B",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=PavingStones115B",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Rain-wet stone paving with natural standing puddles for Soho street aprons and DBuffer puddle roughness masks"
+    },
+    {
+      "id": "PavingStones141",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=PavingStones141",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Granite street setts and beveled sidewalk kerbstones (granite-curb-sidewalk)"
+    },
+    {
+      "id": "PavingStones150",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=PavingStones150",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Worn granite slabs for Thames embankment promenade and thames-river-steps"
+    },
+    {
+      "id": "Bricks051",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bricks051",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Weathered dark red-brown Victorian London warehouse & alley archway brickwork"
+    },
+    {
+      "id": "Bricks085",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bricks085",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Soot-stained London stock brick for townhouse rows & chimney stacks"
+    },
+    {
+      "id": "Bricks097",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bricks097",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Secondary brick tone breaking visual repetition across North/East/West building facades"
+    },
+    {
+      "id": "RoofingTiles012C",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=RoofingTiles012C",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Dark blue-grey Welsh slate pitched roofs (M_Soho_WetSlateRoof upgrade)"
+    },
+    {
+      "id": "RoofingTiles013A",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=RoofingTiles013A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Oxidized dark green-slate / teal warehouse roof variant (TEXTILES district)"
+    },
+    {
+      "id": "Planks039",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Planks039",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Tarred rain-soaked Thames jetty planks, coal bunker, and rowboat hull"
+    },
+    {
+      "id": "Metal022",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Metal022",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Rusty wet iron with drip streaks (mooring chains, anchor, wharf drums, drain grates)"
+    },
+    {
+      "id": "Metal029",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Metal029",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Painted matte-black Victorian cast iron (lampposts, railings, drainpipes, street pump)"
+    },
+    {
+      "id": "Leaking005",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Leaking005",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "DBuffer soot & rain-runoff decal beneath brick window sills, eaves, and gutter pipes"
+    },
+    {
+      "id": "Leaking006",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Leaking006",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Dark damp tide-line staining on Thames granite embankment wall and chimney caps"
+    },
+    {
+      "id": "Leaking012A",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Leaking012A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Wet rain-puddle roughness & water-streak overlay on cobblestones & sidewalks"
+    },
+    {
+      "id": "pavement_05",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pavement_05",
+      "author": "Jan Burghardt",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Already in Review-28 Soho street base; blend with cobblestone_01 and PavingStones115B puddle mask"
+    },
+    {
+      "id": "cobblestone_01",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/cobblestone_01",
+      "author": "Rob Tuytel",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Deep-jointed historic London granite cobbles breaking flat pavement_05 tiling on aprons"
+    },
+    {
+      "id": "roof_slates_02",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/roof_slates_02",
+      "author": "Rob Tuytel",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "High-relief wet slate shingles for townhouse & corner pub roofs"
+    },
+    {
+      "id": "granite_tile",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/granite_tile",
+      "author": "Charlotte Baglioni",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Dressed granite kerbstones and Thames embankment coping slabs"
+    },
+    {
+      "id": "rusty_metal_04",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rusty_metal_04",
+      "author": "Amal Kumar",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Corroded riverfront ironwork (anchor, mooring chains, wharf fittings)"
+    }
+  ],
+  "customTripoShortlist": [
+    {
+      "key": "hansom-cab",
+      "reason": "Iconic 1880s two-wheeled London Hansom cab with high rear driver box and folding front apron has no exact CC0 model. Free fallback: kitbash Sketchfab victorian-carriage-2f0f66556ae8458d863215cf528fe41a (borcore, CC BY 4.0) into a 2-wheel Hansom silhouette or keep as parked Victorian Brougham cab.",
+      "priority": "P0",
+      "fallbackRoute": "free_kitbash"
+    },
+    {
+      "key": "cargo-net",
+      "reason": "Irregular rope-netted wharf bundle of crates and sacks with lifting ring (status.json rework 7.5). Free fallback: Blender curve/cloth-net wrap around Poly Haven wooden_crate_01 + Sketchfab old-burlap-bag-scan.",
+      "priority": "P2",
+      "fallbackRoute": "free_kitbash"
+    }
+  ]
+}

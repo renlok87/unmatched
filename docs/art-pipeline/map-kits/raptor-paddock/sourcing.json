@@ -1,0 +1,3021 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "raptor-paddock",
+  "boardName": "Raptor Paddock",
+  "boardNameRu": "Загон велоцирапторов",
+  "updatedAt": "2026-12-04",
+  "auditDoc": "docs/art-pipeline/map-kits/raptor-paddock/audit.md",
+  "propsFile": "docs/art-pipeline/map-kits/raptor-paddock/props.json",
+  "qaPolicy": {
+    "realismBar": "Photorealistic weathered PBR Isla Nublar brutalist concrete containment facility & humid tropical rainforest diorama matching Marmoreal visual density; strictly reject cartoon/toy/low-poly meshes",
+    "noAiForbidden": true,
+    "aiCompliance": "Every external asset verified aiAllowed=true with zero NoAI flag or description clause. Megaplant_Library, StyleHex_Studio, Quixel Megascans/Megaplants, and Glowbox3D NoAI packs are strictly forbidden.",
+    "sketchfabPreImportGate": "All listed Sketchfab UIDs passed live v3/search tag inspection (zero noai/stylized/cartoon/toy/createdwithai tags, isDownloadable=true, CC-BY-4.0) plus oEmbed HTTP 200 verification on 2026-12-04. Because api.sketchfab.com/v3/models/<uid> was under CloudFront 429 cooldown during single-item checks, pipeline downloaders MUST re-verify the full tags array & description text of each Sketchfab UID before download; every Sketchfab slot also carries a CC0 Poly Haven / Innerscene fallback.",
+    "meshContract": "UM_FBX_v1: pivot at base center (minZ=0), local +X=front, +Y=width, +Z=up, NoCollision, Nanite OFF, DirectX normal (flip G from glTF nor_gl), roughness 0.58-0.92 for weathered concrete/earth/bark and 0.18-0.38 for wet jungle mud/fronds/painted steel",
+    "polycountCaps": {
+      "dressing": 4500,
+      "heroProp": 16000,
+      "largeStructure": 20000,
+      "heroTree": 80000,
+      "totalEnvInstanceTrisMax": 450000
+    }
+  },
+  "excludedNoAiPacks": [
+    {
+      "name": "Quixel Megaplants & Megascans (all tropical palms/ferns/concrete)",
+      "folderOrSource": "Content/Megaplant_Library (Fab Quixel)",
+      "reason": "NoAI license restriction — forbidden in default layouts and AI-reviewed frames (CREDITS-fab.md)"
+    },
+    {
+      "name": "FREE Stylized Rocks Pack / StyleHex Studio",
+      "folderOrSource": "Content/StyleHex_Studio",
+      "reason": "NoAI + stylized — forbidden"
+    },
+    {
+      "name": "Palms Pack 01 Trachycarpus (9f81069d) & Glowbox3D packs",
+      "folderOrSource": "Fab NoAI shortlist",
+      "reason": "NoAI restriction logged in fab-free-assets-shortlist-2026-10-01.json"
+    }
+  ],
+  "reusedProjectAssets": {
+    "materialLibraryCC0": [
+      {
+        "id": "Bark012",
+        "class": "bark_logs",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Bark012",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Rainforest broadleaf trunks, liana woody stems, and jungle deadwood"
+      },
+      {
+        "id": "Moss002",
+        "class": "moss_forest_floor",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Moss002",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Humid emerald moss blanket on volcanic boulders, bunker footings, and deadwood"
+      },
+      {
+        "id": "Ground076",
+        "class": "earth_soil",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Ground076",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Rich dark tropical rainforest earth humus along jungle rim"
+      },
+      {
+        "id": "LeafSet024",
+        "class": "foliage",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=LeafSet024",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Opacity-masked foliage cards for tropical canopy trees, shrubs, and vines"
+      },
+      {
+        "id": "Rock058",
+        "class": "reserve",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Rock058",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Dark Costa Rican volcanic basalt boulders and south drainage cliff"
+      },
+      {
+        "id": "Planks023A",
+        "class": "deck_planks",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Planks023A",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Weathered timber shipping crates and service decking"
+      },
+      {
+        "id": "Wood051",
+        "class": "wood",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Wood051",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Rifle stock and wooden field equipment crates"
+      },
+      {
+        "id": "Metal038",
+        "class": "steel_blued",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal038",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Dark gunmetal steel for bunker frames, generator housing, rifle, electrical cabinets, and crane beams"
+      },
+      {
+        "id": "Metal009",
+        "class": "metal_forged",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal009",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Galvanized brushed steel for fence posts, handrails, ladders, bolts, and conduits"
+      },
+      {
+        "id": "Metal048A",
+        "class": "brass",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal048A",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Brass valves and gauge fittings on LPG tanks and diesel generator"
+      },
+      {
+        "id": "Leather030",
+        "class": "leather_worn",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Leather030",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useFor": "Worn safari leather rifle sling, binocular strap, and ranger gear pouch"
+      }
+    ],
+    "polyHavenInstalled": [
+      {
+        "key": "ph_fern_02",
+        "slug": "fern_02",
+        "title": "Fern 02",
+        "author": "Rob Tuytel, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/fern_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "tropical-fern-cluster",
+          "south-mud-volcanic-skirt"
+        ],
+        "pbrMaterials": [
+          "LeafSet024",
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; lush glossy tropical fern base"
+      },
+      {
+        "key": "ph_shrub_02",
+        "slug": "shrub_02",
+        "title": "Shrub 02",
+        "author": "Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/shrub_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "jungle-shrub-thicket"
+        ],
+        "pbrMaterials": [
+          "LeafSet024",
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; tint deeper tropical emerald"
+      },
+      {
+        "key": "ph_rock_moss_set_01",
+        "slug": "rock_moss_set_01",
+        "title": "Rock Moss Set 01",
+        "author": "Kless Gyzen",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/rock_moss_set_01",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "volcanic-moss-boulders"
+        ],
+        "pbrMaterials": [
+          "Rock058",
+          "Rock059",
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; darken rock BC to wet Costa Rican volcanic basalt"
+      },
+      {
+        "key": "ph_rock_face_02",
+        "slug": "rock_face_02",
+        "title": "Rock Face 02",
+        "author": "Dario Barresi, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/rock_face_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "south-mud-volcanic-skirt"
+        ],
+        "pbrMaterials": [
+          "Rock058",
+          "Rock059",
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; stitch into south near-band embankment <= 22 UU"
+      },
+      {
+        "key": "ph_dead_tree_trunk_02",
+        "slug": "dead_tree_trunk_02",
+        "title": "Dead Tree Trunk 02",
+        "author": "Jenelle van Heerden, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/dead_tree_trunk_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "fallen-jungle-deadwood"
+        ],
+        "pbrMaterials": [
+          "Bark012",
+          "Bark013",
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; wet moss deadwood on SE/S verge"
+      },
+      {
+        "key": "ph_root_cluster_02",
+        "slug": "root_cluster_02",
+        "title": "Root Cluster 02",
+        "author": "Jenelle van Heerden",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/root_cluster_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "fallen-jungle-deadwood"
+        ],
+        "pbrMaterials": [
+          "Bark012",
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; buttress roots along damp embankment"
+      },
+      {
+        "key": "ph_moss_01",
+        "slug": "moss_01",
+        "title": "Moss 01",
+        "author": "Rob Tuytel",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/moss_01",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "fallen-jungle-deadwood"
+        ],
+        "pbrMaterials": [
+          "Moss002"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; mossy pads over logs and bunker lips"
+      },
+      {
+        "key": "ph_wooden_crate_02",
+        "slug": "wooden_crate_02",
+        "title": "Wooden Crate 02",
+        "author": "James Ray Cock, Jurita Burger",
+        "sourceLibrary": "Poly Haven (installed via mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/wooden_crate_02",
+        "license": "CC0-1.0",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "format": "glTF 2.0 (2K PBR)",
+        "targetPropKeys": [
+          "ingen-supply-crates"
+        ],
+        "pbrMaterials": [
+          "Planks023A",
+          "Metal009"
+        ],
+        "reworkNotes": "Already in MapKitLibrary; InGen logistics crates"
+      }
+    ],
+    "fabAiAllowedPacks": [
+      {
+        "key": "fab_vine_plants",
+        "title": "Vine_Plants",
+        "author": "Gairisa",
+        "sourceLibrary": "Fab Free (installed in Content/Vine_Plants)",
+        "listingUrl": "https://www.fab.com/listings/23286ced-250a-4720-bb61-9017fbdc2446",
+        "license": "Fab Standard (Personal, AI-allowed)",
+        "attributionRequired": false,
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "hanging-jungle-vines"
+        ],
+        "notes": "Already installed; darken/desaturate slightly for realistic damp rainforest lianas on bunker walls"
+      },
+      {
+        "key": "fab_free_particles_softtofu",
+        "title": "Free Niagara Particles (CC BY 4.0)",
+        "author": "SoftTofuVFX",
+        "sourceLibrary": "Fab Free (installed in Content/FreeParticle_SoftTofu)",
+        "listingUrl": "https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c",
+        "license": "CC-BY-4.0",
+        "attributionRequired": true,
+        "aiAllowed": true,
+        "targetPropKeys": [],
+        "notes": "Source for outer electric fence spark bursts and drifting tropical pollen/leaves Niagara emitters"
+      }
+    ]
+  },
+  "newExternalFreeModels": [
+    {
+      "key": "ph_modular_chainlink_fence",
+      "slug": "modular_chainlink_fence",
+      "title": "Modular Chainlink Fence",
+      "author": "James Ray Cock, Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_chainlink_fence",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "electric-paddock-fence"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Fence007A",
+        "Rust009"
+      ],
+      "reworkNotes": "Core galvanized security chain-link mesh; kitbash with inward-angled cantilever arms & ceramic insulators"
+    },
+    {
+      "key": "ph_overhead_crane",
+      "slug": "overhead_crane",
+      "title": "Overhead Crane",
+      "author": "Timothy3D",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/overhead_crane",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "feeding-crane-hoist"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust009",
+        "rusty_painted_metal"
+      ],
+      "reworkNotes": "Scale & kitbash steel I-beam hoist gantry over north concrete parapet as Isla Nublar raptor feeding winch"
+    },
+    {
+      "key": "ph_modular_fire_escape",
+      "slug": "modular_fire_escape",
+      "title": "Modular Fire Escape",
+      "author": "Juniix",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_fire_escape",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "steel-catwalk-platform"
+      ],
+      "pbrMaterials": [
+        "MetalWalkway014",
+        "Metal038",
+        "Rust009"
+      ],
+      "reworkNotes": "Industrial grated steel walkway & rail modules along elevated paddock observation deck"
+    },
+    {
+      "key": "ph_rollershutter_door",
+      "slug": "rollershutter_door",
+      "title": "Rollershutter Door",
+      "author": "MP",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rollershutter_door",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "containment-sliding-gate",
+        "raptor-transport-crate"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "MetalPlates013"
+      ],
+      "reworkNotes": "Heavy ribbed steel blast/guillotine gate shutter for bunker service bay & raptor crate"
+    },
+    {
+      "key": "ph_gate_latch_01",
+      "slug": "gate_latch_01",
+      "title": "Gate Latch 01",
+      "author": "Desktoy",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/gate_latch_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "containment-sliding-gate"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Rust009"
+      ],
+      "reworkNotes": "Heavy mechanical latch hardware detail on perimeter gate"
+    },
+    {
+      "key": "ph_flood_lights",
+      "slug": "flood_lights",
+      "title": "Flood Lights",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/flood_lights",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "paddock-floodlight-mast"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal009"
+      ],
+      "reworkNotes": "Authentic twin halogen paddock floodlight fixture mounted on watchtower & north gantry"
+    },
+    {
+      "key": "ph_barrel_01",
+      "slug": "Barrel_01",
+      "title": "Barrel_01",
+      "author": "Jorge Camacho",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/Barrel_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "hazard-oil-drums"
+      ],
+      "pbrMaterials": [
+        "rusty_painted_metal",
+        "Rust009"
+      ],
+      "reworkNotes": "Tint safety-yellow (#D4A226) with mud/rust wear to match NE oil drums directly on raptor-paddock.webp"
+    },
+    {
+      "key": "ph_barrel_02",
+      "slug": "Barrel_02",
+      "title": "Barrel 02",
+      "author": "Jorge Camacho",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/Barrel_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "hazard-oil-drums"
+      ],
+      "pbrMaterials": [
+        "rusty_painted_metal",
+        "Rust009"
+      ],
+      "reworkNotes": "Second dented yellow industrial drum variant for NE sketch pair"
+    },
+    {
+      "key": "ph_barrel_03",
+      "slug": "barrel_03",
+      "title": "Barrel 03",
+      "author": "Serhii Khromov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/barrel_03",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "hazard-oil-drums"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust009"
+      ],
+      "reworkNotes": "Dark charcoal auxiliary fuel drum beside backup diesel generator"
+    },
+    {
+      "key": "ph_portable_generator",
+      "slug": "portable_generator",
+      "title": "Portable Generator",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/portable_generator",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "diesel-backup-generator"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust009"
+      ],
+      "reworkNotes": "Secondary portable backup generator unit next to main 100 kVA skid"
+    },
+    {
+      "key": "ph_power_box_01",
+      "slug": "power_box_01",
+      "title": "Power Box 01",
+      "author": "Rico Cilliers, Yann Kervran",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/power_box_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "high-voltage-switchgear"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "MetalPlates013"
+      ],
+      "reworkNotes": "Detailed weathered outdoor electrical breaker box with hinged cover"
+    },
+    {
+      "key": "ph_utility_box_01",
+      "slug": "utility_box_01",
+      "title": "Utility Box 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/utility_box_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "high-voltage-switchgear"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust009"
+      ],
+      "reworkNotes": "Industrial wall-mounted fence controller box"
+    },
+    {
+      "key": "ph_utility_box_02",
+      "slug": "utility_box_02",
+      "title": "Utility Box 02",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/utility_box_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "high-voltage-switchgear"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust009"
+      ],
+      "reworkNotes": "Secondary steel conduit relay cabinet"
+    },
+    {
+      "key": "ph_wet_floor_sign",
+      "slug": "WetFloorSign_01",
+      "title": "Wet Floor Sign 01",
+      "author": "Fran Calvente",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/WetFloorSign_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "high-voltage-warning-sign"
+      ],
+      "pbrMaterials": [
+        "rusty_painted_metal"
+      ],
+      "reworkNotes": "Optional low A-frame caution marker donor near service gate"
+    },
+    {
+      "key": "ph_concrete_road_barrier",
+      "slug": "concrete_road_barrier",
+      "title": "Concrete Road Barrier",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/concrete_road_barrier",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "concrete-jersey-barrier"
+      ],
+      "pbrMaterials": [
+        "Concrete049",
+        "concrete_moss"
+      ],
+      "reworkNotes": "Precast weathered concrete road barrier for west loading apron"
+    },
+    {
+      "key": "ph_concrete_road_barrier_02",
+      "slug": "concrete_road_barrier_02",
+      "title": "Concrete Road Barrier 02",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/concrete_road_barrier_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "concrete-jersey-barrier"
+      ],
+      "pbrMaterials": [
+        "Concrete042C",
+        "concrete_moss"
+      ],
+      "reworkNotes": "Chipped concrete barrier variant with mud splatter"
+    },
+    {
+      "key": "ph_security_camera_01",
+      "slug": "security_camera_01",
+      "title": "Security Camera 01",
+      "author": "Alexander Otterbeck, Yann Kervran",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/security_camera_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "cctv-surveillance-mast"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Metal038"
+      ],
+      "reworkNotes": "1990s boxy outdoor CCTV surveillance camera (slow pan animation in UE5)"
+    },
+    {
+      "key": "ph_security_camera_02",
+      "slug": "security_camera_02",
+      "title": "Security Camera 02",
+      "author": "Garrison Gager, Yann Kervran",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/security_camera_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "cctv-surveillance-mast"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Metal038"
+      ],
+      "reworkNotes": "Secondary security dome/hood camera variant"
+    },
+    {
+      "key": "ph_modular_electricity_poles",
+      "slug": "modular_electricity_poles",
+      "title": "Modular Electricity Poles",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_electricity_poles",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "utility-power-pole"
+      ],
+      "pbrMaterials": [
+        "Concrete046",
+        "Metal038",
+        "Rope002"
+      ],
+      "reworkNotes": "Industrial utility pole + cross-arms carrying high-voltage perimeter feed"
+    },
+    {
+      "key": "ph_modular_electric_cables",
+      "slug": "modular_electric_cables",
+      "title": "Modular Electric Cables",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_electric_cables",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "utility-power-pole",
+        "ingen-trap-snare-kit"
+      ],
+      "pbrMaterials": [
+        "Rope002",
+        "Metal038"
+      ],
+      "reworkNotes": "Heavy insulated steel-braided feeder cables & coiled snare cable"
+    },
+    {
+      "key": "ph_old_military_crate",
+      "slug": "old_military_crate",
+      "title": "Old Military Crate",
+      "author": "Jack Mava",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/old_military_crate",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "muldoon-ranger-gear-crate"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038"
+      ],
+      "reworkNotes": "Olive military field trunk for Muldoon's ranger station"
+    },
+    {
+      "key": "ph_ammo_box",
+      "slug": "ammo_box",
+      "title": "Ammo Box",
+      "author": "DanKit",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ammo_box",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "muldoon-ranger-gear-crate"
+      ],
+      "pbrMaterials": [
+        "Metal038"
+      ],
+      "reworkNotes": "Steel ammunition box beside watchtower steps"
+    },
+    {
+      "key": "ph_binoculars",
+      "slug": "binoculars",
+      "title": "Binoculars",
+      "author": "Derek Wight",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/binoculars",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "muldoon-ranger-gear-crate"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Leather030"
+      ],
+      "reworkNotes": "Ranger field binoculars resting on crate lid"
+    },
+    {
+      "key": "ph_bolt_action_rifle",
+      "slug": "bolt_action_rifle_7_62",
+      "title": "Bolt Action Rifle 7.62",
+      "author": "Mateusz Sadek",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/bolt_action_rifle_7_62",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "muldoon-ranger-gear-crate"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038",
+        "Leather030"
+      ],
+      "reworkNotes": "Safari hunting rifle leaned against ranger supply crate"
+    },
+    {
+      "key": "ph_vintage_radio",
+      "slug": "vintage_radio_transceiver",
+      "title": "Vintage Radio Transceiver",
+      "author": "Mateusz Sadek",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/vintage_radio_transceiver",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "muldoon-ranger-gear-crate"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Leather030"
+      ],
+      "reworkNotes": "1990s park-ranger field radio transceiver"
+    },
+    {
+      "key": "ph_wooden_military_crate",
+      "slug": "wooden_military_crate",
+      "title": "Wooden Military Crate",
+      "author": "Prabhjinder Singh",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_military_crate",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "ingen-supply-crates"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "reworkNotes": "Heavy timber shipping crate with InGen stencil"
+    },
+    {
+      "key": "ph_plastic_crate_01",
+      "slug": "plastic_crate_01",
+      "title": "Plastic Crate 01",
+      "author": "PierreB3D",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/plastic_crate_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "ingen-supply-crates"
+      ],
+      "pbrMaterials": [
+        "rusty_painted_metal"
+      ],
+      "reworkNotes": "Industrial utility plastic crate"
+    },
+    {
+      "key": "ph_plastic_crate_03",
+      "slug": "plastic_crate_03",
+      "title": "Plastic Crate 03",
+      "author": "Pacific Penguin",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/plastic_crate_03",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "ingen-supply-crates"
+      ],
+      "pbrMaterials": [
+        "rusty_painted_metal"
+      ],
+      "reworkNotes": "Stackable paddock logistics bin"
+    },
+    {
+      "key": "ph_island_tree_01",
+      "slug": "island_tree_01",
+      "title": "Island Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/island_tree_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "jungle-canopy-tree"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Lush coastal broadleaf tree; decimate <= 80k tris, deepen foliage for Isla Nublar rainforest"
+    },
+    {
+      "key": "ph_island_tree_02",
+      "slug": "island_tree_02",
+      "title": "Island Tree 02",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/island_tree_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "jungle-canopy-tree"
+      ],
+      "pbrMaterials": [
+        "Bark008",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Second broadleaf canopy species for east rainforest skyline"
+    },
+    {
+      "key": "ph_pachira_aquatica_01",
+      "slug": "pachira_aquatica_01",
+      "title": "Pachira Aquatica 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pachira_aquatica_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "jungle-canopy-tree"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Glossy tropical Pachira broadleaf mid-story tree"
+    },
+    {
+      "key": "ph_calathea_orbifolia_01",
+      "slug": "calathea_orbifolia_01",
+      "title": "Calathea Orbifolia 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/calathea_orbifolia_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "monstera-banana-understory"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Broad striped tropical ground-cover clump"
+    },
+    {
+      "key": "ph_anthurium_botany_01",
+      "slug": "anthurium_botany_01",
+      "title": "Anthurium Botany 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/anthurium_botany_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "monstera-banana-understory"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Glossy tropical understory foliage"
+    },
+    {
+      "key": "ph_shrub_01",
+      "slug": "shrub_01",
+      "title": "Shrub 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "jungle-shrub-thicket"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "reworkNotes": "Tropical foliage shrub filler"
+    },
+    {
+      "key": "ph_shrub_03",
+      "slug": "shrub_03",
+      "title": "Shrub 03",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_03",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "jungle-shrub-thicket"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "reworkNotes": "Dense rainforest edge bush"
+    },
+    {
+      "key": "ph_shrub_04",
+      "slug": "shrub_04",
+      "title": "Shrub 04",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_04",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "jungle-shrub-thicket"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "reworkNotes": "Tall tropical understory bush"
+    },
+    {
+      "key": "ph_rock_moss_set_02",
+      "slug": "rock_moss_set_02",
+      "title": "Rock Moss Set 02",
+      "author": "Kless Gyzen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_moss_set_02",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "volcanic-moss-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock059",
+        "Moss002"
+      ],
+      "reworkNotes": "Secondary mossy volcanic rock pack"
+    },
+    {
+      "key": "ph_boulder_01",
+      "slug": "boulder_01",
+      "title": "Boulder 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/boulder_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "volcanic-moss-boulders"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Moss002"
+      ],
+      "reworkNotes": "Large perimeter volcanic anchor boulder"
+    },
+    {
+      "key": "ph_rock_face_01",
+      "slug": "rock_face_01",
+      "title": "Rock Face 01",
+      "author": "Dario Barresi",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_face_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "south-mud-volcanic-skirt"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Rock059",
+        "Moss002"
+      ],
+      "reworkNotes": "South embankment rock cliff skirt capped <= 22 UU above frame"
+    },
+    {
+      "key": "ph_coastal_cliff_01",
+      "slug": "coastal_cliff_01",
+      "title": "Coastal Cliff 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coastal_cliff_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "south-mud-volcanic-skirt"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "brown_mud_leaves_01"
+      ],
+      "reworkNotes": "Lower volcanic drop-off into south mist"
+    },
+    {
+      "key": "ph_modular_industrial_pipes_01",
+      "slug": "modular_industrial_pipes_01",
+      "title": "Modular Industrial Pipes 01",
+      "author": "Jorge Camacho",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/modular_industrial_pipes_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "concrete-drainage-culvert"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Concrete031"
+      ],
+      "reworkNotes": "Drainage runoff conduit pipes along concrete footing"
+    },
+    {
+      "key": "ph_water_manhole_cover",
+      "slug": "water_manhole_cover",
+      "title": "Water Manhole Cover",
+      "author": "Raunox",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/water_manhole_cover",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "concrete-drainage-culvert"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Concrete031"
+      ],
+      "reworkNotes": "Rusted steel drainage grate & access hatch"
+    },
+    {
+      "key": "ph_industrial_caged_sconce",
+      "slug": "industrial_caged_sconce",
+      "title": "Industrial Caged Sconce",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/industrial_caged_sconce",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "caged-bulkhead-sconce"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal009"
+      ],
+      "reworkNotes": "Marine/bunker caged wall lamp next to generator"
+    },
+    {
+      "key": "ph_caged_hanging_light",
+      "slug": "caged_hanging_light",
+      "title": "Caged Hanging Light",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/caged_hanging_light",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "caged-bulkhead-sconce"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal009"
+      ],
+      "reworkNotes": "Caged work light under watchtower eaves"
+    },
+    {
+      "key": "ph_megaphone_01",
+      "slug": "Megaphone_01",
+      "title": "Megaphone 01",
+      "author": "Ethan Simon-Law",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/Megaphone_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "pa-megaphone-alarm"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "rusty_painted_metal"
+      ],
+      "reworkNotes": "Mounted PA speaker horn on watchtower corner"
+    },
+    {
+      "key": "ph_fire_alarm",
+      "slug": "fire_alarm",
+      "title": "Fire Alarm",
+      "author": "Slinc",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/fire_alarm",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "pa-megaphone-alarm"
+      ],
+      "pbrMaterials": [
+        "rusty_painted_metal",
+        "Metal038"
+      ],
+      "reworkNotes": "Red perimeter containment breach alarm bell"
+    },
+    {
+      "key": "ph_metal_jerrycan",
+      "slug": "metal_jerrycan",
+      "title": "Metal Jerrycan",
+      "author": "Sean Buckley",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/metal_jerrycan",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "fuel-jerrycans-propane"
+      ],
+      "pbrMaterials": [
+        "rusty_painted_metal",
+        "Rust009"
+      ],
+      "reworkNotes": "Red-rusted diesel fuel jerrycan"
+    },
+    {
+      "key": "ph_metal_jerrycan_green",
+      "slug": "metal_jerrycan_green",
+      "title": "Metal Jerrycan Green",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/metal_jerrycan_green",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "fuel-jerrycans-propane"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust009"
+      ],
+      "reworkNotes": "Olive military diesel jerrycan"
+    },
+    {
+      "key": "ph_propane_tank",
+      "slug": "propane_tank",
+      "title": "Propane Tank",
+      "author": "Slinc",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/propane_tank",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "fuel-jerrycans-propane"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Rust009"
+      ],
+      "reworkNotes": "Weathered LPG utility tank"
+    },
+    {
+      "key": "ph_metal_toolbox",
+      "slug": "metal_toolbox",
+      "title": "Metal Toolbox",
+      "author": "Mateusz Sadek",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/metal_toolbox",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "maintenance-tool-cart"
+      ],
+      "pbrMaterials": [
+        "rusty_painted_metal",
+        "Metal038"
+      ],
+      "reworkNotes": "Mechanic steel toolbox"
+    },
+    {
+      "key": "ph_bolt_cutters_01",
+      "slug": "bolt_cutters_01",
+      "title": "Bolt Cutters 01",
+      "author": "Yann Kervran, Antanas Kep",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/bolt_cutters_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "maintenance-tool-cart"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "rusty_painted_metal"
+      ],
+      "reworkNotes": "Heavy fence-maintenance bolt cutters"
+    },
+    {
+      "key": "ph_crowbar_01",
+      "slug": "crowbar_01",
+      "title": "Crowbar 01",
+      "author": "Alexander Otterbeck",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/crowbar_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "maintenance-tool-cart"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Rust009"
+      ],
+      "reworkNotes": "Forged steel pry bar"
+    },
+    {
+      "key": "ph_hand_truck",
+      "slug": "hand_truck",
+      "title": "Hand Truck",
+      "author": "Mutanzom3D",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/hand_truck",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "maintenance-tool-cart"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "rusty_painted_metal"
+      ],
+      "reworkNotes": "Upright industrial sack/drum hand truck"
+    },
+    {
+      "key": "ph_exterior_aircon_unit",
+      "slug": "exterior_aircon_unit",
+      "title": "Exterior Aircon Unit",
+      "author": "Monsta3D",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/exterior_aircon_unit",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "corrugated-utility-shed"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "CorrugatedSteel009"
+      ],
+      "reworkNotes": "Mounted rusted HVAC louver unit on utility hut wall"
+    },
+    {
+      "key": "ph_medical_box",
+      "slug": "medical_box",
+      "title": "Medical Box",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/medical_box",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "ingen-trap-snare-kit"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Leather030"
+      ],
+      "reworkNotes": "Repainted olive-drab ranger trap/field kit case (<= 14 UU)"
+    },
+    {
+      "key": "ph_ladder_sectioned_01",
+      "slug": "ladder_sectioned_01",
+      "title": "Ladder Sectioned 01",
+      "author": "MP",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ladder_sectioned_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "safety-ladder-extinguisher"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Rust009"
+      ],
+      "reworkNotes": "Sectioned galvanized utility ladder against bunker wall"
+    },
+    {
+      "key": "ph_fire_extinguisher",
+      "slug": "korean_fire_extinguisher_01",
+      "title": "Korean Fire Extinguisher 01",
+      "author": "UM JOORIN",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/korean_fire_extinguisher_01",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "glTF 2.0 (2K PBR)",
+      "targetPropKeys": [
+        "safety-ladder-extinguisher"
+      ],
+      "pbrMaterials": [
+        "rusty_painted_metal",
+        "Metal009"
+      ],
+      "reworkNotes": "Red steel extinguisher near service hatch"
+    },
+    {
+      "key": "inn_board_formed_concrete_wall",
+      "slug": "board-formed-in-situ-exposed-concrete-wall-6-m-sample-bay-on-b4a929ca",
+      "title": "Board-formed in-situ exposed concrete wall - 6 m sample bay on three slab edges",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/board-formed-in-situ-exposed-concrete-wall-6-m-sample-bay-on-b4a929ca",
+      "downloadUrl": "https://www.innerscene.com/api/library/board-formed-in-situ-exposed-concrete-wall-6-m-sample-bay-on-b4a929ca/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "concrete-watchtower-nw",
+        "bunker-parapet-wall"
+      ],
+      "pbrMaterials": [
+        "Concrete031",
+        "Concrete046",
+        "concrete_moss"
+      ],
+      "reworkNotes": "Authentic brutalist board-formed concrete bunker wall; bevel chamfers & re-texture with Concrete031 + tropical moss vertex blend"
+    },
+    {
+      "key": "inn_concrete_barrier_fence",
+      "slug": "concrete-barrier-with-debris-fence-12-m-d5b18746",
+      "title": "Concrete barrier with debris fence, 12 m",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/concrete-barrier-with-debris-fence-12-m-d5b18746",
+      "downloadUrl": "https://www.innerscene.com/api/library/concrete-barrier-with-debris-fence-12-m-d5b18746/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "bunker-parapet-wall"
+      ],
+      "pbrMaterials": [
+        "Concrete031",
+        "Fence007A"
+      ],
+      "reworkNotes": "Modular precast concrete parapet base + steel upper security posts"
+    },
+    {
+      "key": "inn_vmesh_fence_panel",
+      "slug": "3d-v-mesh-fence-panel-2500-x-2030-with-posts-5831d227",
+      "title": "3D V-mesh fence panel 2500 x 2030 with posts",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/3d-v-mesh-fence-panel-2500-x-2030-with-posts-5831d227",
+      "downloadUrl": "https://www.innerscene.com/api/library/3d-v-mesh-fence-panel-2500-x-2030-with-posts-5831d227/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "electric-paddock-fence"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Fence008A"
+      ],
+      "reworkNotes": "Rigid industrial security mesh fence panels with steel posts"
+    },
+    {
+      "key": "inn_busbar_insulators",
+      "slug": "busbar-gantry-with-strain-insulators-generic-88140cf5",
+      "title": "Busbar gantry with strain insulators (generic): Free GLB 3D model (CC0) 3D Parts Library",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/busbar-gantry-with-strain-insulators-generic-88140cf5",
+      "downloadUrl": "https://www.innerscene.com/api/library/busbar-gantry-with-strain-insulators-generic-88140cf5/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "electric-paddock-fence"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Rope002"
+      ],
+      "reworkNotes": "Extract ceramic high-voltage strain insulators & steel tension arms for 10,000-Volt paddock wire runs"
+    },
+    {
+      "key": "inn_concrete_steps_handrails",
+      "slug": "exterior-concrete-steps-with-handrails-7a5bc936",
+      "title": "Exterior concrete steps with handrails: Free STEP 3D model (CC0) 3D Parts Library",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/exterior-concrete-steps-with-handrails-7a5bc936",
+      "downloadUrl": "https://www.innerscene.com/api/library/exterior-concrete-steps-with-handrails-7a5bc936/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "concrete-access-stairs"
+      ],
+      "pbrMaterials": [
+        "Concrete048",
+        "Metal009"
+      ],
+      "reworkNotes": "Exact match for west exterior bunker steps leading up to the NW watchtower on raptor-paddock.webp"
+    },
+    {
+      "key": "inn_cantilever_sliding_gate",
+      "slug": "cantilever-sliding-gate-6-m-welded-mesh-with-motor-255bef48",
+      "title": "Cantilever sliding gate 6 m, welded mesh, with motor: Free GLB 3D model (CC0) 3D Parts Library",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/cantilever-sliding-gate-6-m-welded-mesh-with-motor-255bef48",
+      "downloadUrl": "https://www.innerscene.com/api/library/cantilever-sliding-gate-6-m-welded-mesh-with-motor-255bef48/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "containment-sliding-gate"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Fence008A",
+        "rusty_painted_metal"
+      ],
+      "reworkNotes": "Motorized welded-mesh containment gate; weather with rust & yellow-black hazard chevrons"
+    },
+    {
+      "key": "inn_diesel_generator",
+      "slug": "diesel-generator-set-open-skid-about-100-kva-b56d0cc6",
+      "title": "Diesel generator set, open skid, about 100 kVA",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/diesel-generator-set-open-skid-about-100-kva-b56d0cc6",
+      "downloadUrl": "https://www.innerscene.com/api/library/diesel-generator-set-open-skid-about-100-kva-b56d0cc6/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "diesel-backup-generator"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust009",
+        "CorrugatedSteel009"
+      ],
+      "reworkNotes": "Heavy 100 kVA open-skid industrial diesel backup generator for Isla Nublar fence power"
+    },
+    {
+      "key": "inn_scaffold_tower",
+      "slug": "frame-scaffold-tower-two-lifts-16dce245",
+      "title": "Frame scaffold tower, two lifts",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/frame-scaffold-tower-two-lifts-16dce245",
+      "downloadUrl": "https://www.innerscene.com/api/library/frame-scaffold-tower-two-lifts-16dce245/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "concrete-watchtower-nw",
+        "feeding-crane-hoist"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "MetalWalkway014"
+      ],
+      "reworkNotes": "Structural steel framing donor for crane gantry legs & watchtower exterior maintenance platform"
+    },
+    {
+      "key": "inn_post_top_area_light",
+      "slug": "4-m-post-top-area-light-1657b1f7",
+      "title": "4 m post-top area light",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/4-m-post-top-area-light-1657b1f7",
+      "downloadUrl": "https://www.innerscene.com/api/library/4-m-post-top-area-light-1657b1f7/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "paddock-floodlight-mast"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Metal038"
+      ],
+      "reworkNotes": "4m galvanized steel floodlight mast donor"
+    },
+    {
+      "key": "inn_guarded_bulkhead_light",
+      "slug": "250-mm-guarded-bulkhead-light-7581d647",
+      "title": "250 mm guarded bulkhead light",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/250-mm-guarded-bulkhead-light-7581d647",
+      "downloadUrl": "https://www.innerscene.com/api/library/250-mm-guarded-bulkhead-light-7581d647/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "caged-bulkhead-sconce"
+      ],
+      "pbrMaterials": [
+        "Metal038"
+      ],
+      "reworkNotes": "Heavy industrial caged bunker wall sconce"
+    },
+    {
+      "key": "inn_travellers_palm",
+      "slug": "traveller-s-palm-fan-of-leaves-8-m-65df30f0",
+      "title": "Traveller's palm (fan of leaves), 8 m",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/traveller-s-palm-fan-of-leaves-8-m-65df30f0",
+      "downloadUrl": "https://www.innerscene.com/api/library/traveller-s-palm-fan-of-leaves-8-m-65df30f0/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "tropical-fan-palm"
+      ],
+      "pbrMaterials": [
+        "palm_bark",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Iconic tropical Isla Nublar fan-shaped palm; replace flat shader with PBR glossy tropical frond MI"
+    },
+    {
+      "key": "inn_coconut_palm",
+      "slug": "coconut-palm-with-curved-trunk-15-m-3ac10ffa",
+      "title": "Coconut palm with curved trunk, 15 m",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene 3D Parts Library",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/coconut-palm-with-curved-trunk-15-m-3ac10ffa",
+      "downloadUrl": "https://www.innerscene.com/api/library/coconut-palm-with-curved-trunk-15-m-3ac10ffa/download",
+      "license": "CC0-1.0",
+      "attributionRequired": false,
+      "aiAllowed": true,
+      "format": "GLB (re-textured with CC0 PBR MI)",
+      "targetPropKeys": [
+        "jungle-palm-tall"
+      ],
+      "pbrMaterials": [
+        "palm_bark",
+        "LeafSet024"
+      ],
+      "reworkNotes": "CC0 tall curved tropical palm fallback/variety alongside NextSpring Sketchfab palms"
+    },
+    {
+      "key": "sf_realistic_palm_2",
+      "uid": "d05c8ffb6ec64a7184c4b673e21f7224",
+      "title": "Realistic Palm Tree 2 Free",
+      "author": "Next Spring",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/d05c8ffb6ec64a7184c4b673e21f7224",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "tree",
+        "palm",
+        "unreal",
+        "realistic",
+        "game-ready",
+        "2025",
+        "unity",
+        "game"
+      ],
+      "format": "glTF (60,764 faces)",
+      "targetPropKeys": [
+        "jungle-palm-tall"
+      ],
+      "pbrMaterials": [
+        "palm_bark",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Game-ready Unreal realistic tropical palm (60.7k faces); decimate LOD0 <= 55k, add MPC_EnvScene frond wind"
+    },
+    {
+      "key": "sf_realistic_palm_1",
+      "uid": "39052ea764c945858449e699318efa53",
+      "title": "Realistic Palm Tree Free",
+      "author": "Next Spring",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/39052ea764c945858449e699318efa53",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "tree",
+        "palm",
+        "unreal",
+        "realistic",
+        "game-ready",
+        "2025",
+        "unity",
+        "game"
+      ],
+      "format": "glTF (27,152 faces)",
+      "targetPropKeys": [
+        "jungle-palm-tall"
+      ],
+      "pbrMaterials": [
+        "palm_bark",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Mid-poly realistic rainforest palm (27.1k faces) for dense E/NE jungle canopy variety"
+    },
+    {
+      "key": "sf_realistic_palm_4",
+      "uid": "917c18d6b2d04d33950dea6e20bc074f",
+      "title": "Realistic Palm Tree 4 Free",
+      "author": "Next Spring",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/917c18d6b2d04d33950dea6e20bc074f",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "tree",
+        "palm",
+        "unreal",
+        "realistic",
+        "game-ready",
+        "2025",
+        "unity",
+        "game"
+      ],
+      "format": "glTF (8,096 faces)",
+      "targetPropKeys": [
+        "tropical-fan-palm"
+      ],
+      "pbrMaterials": [
+        "palm_bark",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Compact lower-canopy tropical palm (8.1k faces) breaking up mid-story jungle skyline"
+    },
+    {
+      "key": "sf_tropical_plants_pack",
+      "uid": "2f093afb792742438f0f7ba7eaab90f0",
+      "title": "Tropical Plants Pack M02P",
+      "author": "MozzarellaARC",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/2f093afb792742438f0f7ba7eaab90f0",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "tree",
+        "plants",
+        "tropical",
+        "palm",
+        "banana",
+        "fern",
+        "monstera"
+      ],
+      "format": "glTF (46,575 faces)",
+      "targetPropKeys": [
+        "monstera-banana-understory"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Split into standalone tropical banana/monstera/elephant-ear understory clumps (<= 10k each)"
+    },
+    {
+      "key": "sf_monstera_deliciosa",
+      "uid": "2fa12ba0af5442c9af8f9bead1a7d020",
+      "title": "Tropical Plant monstera deliciosa",
+      "author": "evolveduk",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/2fa12ba0af5442c9af8f9bead1a7d020",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "plant",
+        "tropical",
+        "monstera",
+        "free",
+        "deliciosa",
+        "treeit"
+      ],
+      "format": "glTF (1,716 faces)",
+      "targetPropKeys": [
+        "monstera-banana-understory"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Crisp fenestrated Monstera deliciosa (1.7k faces); wet clearcoat roughness 0.28"
+    },
+    {
+      "key": "sf_banana_tree",
+      "uid": "5cb46e64d7fc40978c3d6798017eced1",
+      "title": "Banana Tree",
+      "author": "Garecra",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/5cb46e64d7fc40978c3d6798017eced1",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "tree",
+        "tropical",
+        "palm",
+        "banana",
+        "realistic",
+        "palmtree",
+        "gameready",
+        "tropical-tree"
+      ],
+      "format": "glTF (5,662 faces)",
+      "targetPropKeys": [
+        "monstera-banana-understory"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Bark012"
+      ],
+      "reworkNotes": "Realistic tattered tropical banana tree (5.6k faces) for humid jungle flanks"
+    },
+    {
+      "key": "sf_tropical_fern_phlebodium",
+      "uid": "6008e9741f244dfda3dec50b78760488",
+      "title": "Tropical Fern Phlebodium",
+      "author": "The_Structure_World",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/6008e9741f244dfda3dec50b78760488",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "green",
+        "plant",
+        "tropical",
+        "ground",
+        "wet",
+        "dirt",
+        "fern",
+        "nature"
+      ],
+      "format": "glTF (1,680 faces)",
+      "targetPropKeys": [
+        "tropical-fern-cluster"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Low broad-lobed tropical fern (1.6k faces) mixing with Poly Haven fern_02"
+    },
+    {
+      "key": "sf_spiky_iron_fence",
+      "uid": "0eef9c3486a64fd7bd9a9a7f92d17ce5",
+      "title": "Spiky Iron Fence",
+      "author": "GetDeadEntertainment",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/0eef9c3486a64fd7bd9a9a7f92d17ce5",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "fence",
+        "gate",
+        "link",
+        "diamond",
+        "wire",
+        "iron",
+        "chain",
+        "spiky"
+      ],
+      "format": "glTF (1,118 faces)",
+      "targetPropKeys": [
+        "electric-paddock-fence"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Fence007A"
+      ],
+      "reworkNotes": "Chain-link security top barbed/spiky rail detail (1.1k faces)"
+    },
+    {
+      "key": "sf_steel_stair",
+      "uid": "3a664dcd8baa499d8b4bbad8fbba3b33",
+      "title": "Steel stair",
+      "author": "bighlerm8888",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/3a664dcd8baa499d8b4bbad8fbba3b33",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "office",
+        "modern",
+        "rail",
+        "concrete",
+        "railway",
+        "metal",
+        "railways",
+        "fire"
+      ],
+      "format": "glTF (16,866 faces)",
+      "targetPropKeys": [
+        "steel-catwalk-platform"
+      ],
+      "pbrMaterials": [
+        "MetalWalkway014",
+        "Metal038"
+      ],
+      "reworkNotes": "Industrial steel grating stairs (16.8k → decimate <= 9k) connecting watchtower catwalk"
+    },
+    {
+      "key": "sf_ladder_railing_floodlight",
+      "uid": "c75451c06c09431b908790bce04d329d",
+      "title": "Ladder, Railing and Flood Light Set Up",
+      "author": "Dumokan Art",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/c75451c06c09431b908790bce04d329d",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "railings",
+        "carnage",
+        "ladders",
+        "floodlights",
+        "substancepainter",
+        "maya",
+        "gameasset"
+      ],
+      "format": "glTF (10,744 faces)",
+      "targetPropKeys": [
+        "steel-catwalk-platform"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "MetalWalkway013"
+      ],
+      "reworkNotes": "Railing, ladder & mounted floodlight kit (10.7k faces) for bunker parapet catwalk"
+    },
+    {
+      "key": "sf_flood_light",
+      "uid": "6fe77032f4e94011a78d321d47df09e8",
+      "title": "Flood Light",
+      "author": "HippoStance",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/6fe77032f4e94011a78d321d47df09e8",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "lamp",
+        "floodlight",
+        "unity",
+        "light"
+      ],
+      "format": "glTF (4,726 faces)",
+      "targetPropKeys": [
+        "paddock-floodlight-mast"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal009"
+      ],
+      "reworkNotes": "Compact industrial halogen floodlight head (4.7k faces)"
+    },
+    {
+      "key": "sf_abandoned_warning_light",
+      "uid": "7b12be1b4bd74ee0b10511ddcabf5cc8",
+      "title": "Abandoned Factory Warning Light",
+      "author": "x4vier28",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/7b12be1b4bd74ee0b10511ddcabf5cc8",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "lamp",
+        "abandoned",
+        "prop",
+        "rusty",
+        "alarm",
+        "postapocalyptic",
+        "beacon",
+        "emergency"
+      ],
+      "format": "glTF (9,222 faces)",
+      "targetPropKeys": [
+        "warning-amber-beacon"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust009"
+      ],
+      "reworkNotes": "Weathered caged industrial amber warning beacon (9.2k → decimate <= 3.5k), emissive rotating lens"
+    },
+    {
+      "key": "sf_industrial_generator_ig42",
+      "uid": "061af5cf489d46bf825516d5dddf65b9",
+      "title": "Industrial Generator IG-42 | Free Download",
+      "author": "CrimSs00",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/061af5cf489d46bf825516d5dddf65b9",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "machinery",
+        "generator",
+        "diesel",
+        "equipment",
+        "engine",
+        "weathered",
+        "pbr",
+        "industrial"
+      ],
+      "format": "glTF (63,604 faces)",
+      "targetPropKeys": [
+        "diesel-backup-generator"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust009"
+      ],
+      "reworkNotes": "Weathered industrial diesel generator housing (decimate 63.6k → <= 11k) optional upgrade to Innerscene skid"
+    },
+    {
+      "key": "sf_surveillance_cam",
+      "uid": "3d7f98993ee340179af212e465dd8b4e",
+      "title": "Surveillance Cam",
+      "author": "Marcel Schanz",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/3d7f98993ee340179af212e465dd8b4e",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "spy",
+        "security",
+        "surveillance",
+        "cctv",
+        "prison",
+        "camera",
+        "animated",
+        "panoptikum"
+      ],
+      "format": "glTF (1,370 faces)",
+      "targetPropKeys": [
+        "cctv-surveillance-mast"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Metal038"
+      ],
+      "reworkNotes": "Lightweight weathered prison/perimeter CCTV camera (1.37k faces)"
+    },
+    {
+      "key": "sf_concrete_utility_pole",
+      "uid": "f8b3249e56484746b193389914df9331",
+      "title": "Rural Area Old Concrete Electric Utility Pole",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/f8b3249e56484746b193389914df9331",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "power",
+        "generator",
+        "concrete",
+        "electricity",
+        "electronic",
+        "electronics",
+        "grunge",
+        "rural"
+      ],
+      "format": "glTF (3,404 faces)",
+      "targetPropKeys": [
+        "utility-power-pole"
+      ],
+      "pbrMaterials": [
+        "Concrete046",
+        "Metal038"
+      ],
+      "reworkNotes": "Old concrete utility power pole (3.4k faces) matching tropical island infrastructure"
+    },
+    {
+      "key": "sf_steel_cage",
+      "uid": "04710957808d4d00b9e4f890b5859ce4",
+      "title": "jail cage",
+      "author": "BuntyS",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/04710957808d4d00b9e4f890b5859ce4",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "room",
+        "dungeon",
+        "cage",
+        "cell",
+        "prop",
+        "ready",
+        "survival",
+        "bars"
+      ],
+      "format": "glTF (6,440 faces)",
+      "targetPropKeys": [
+        "raptor-transport-crate"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Rust009"
+      ],
+      "reworkNotes": "Heavy iron bar cage structure (6.4k faces) wrapped with bolted steel plate sheathing for InGen raptor transfer crate"
+    },
+    {
+      "key": "sf_rusty_storage_shed",
+      "uid": "4dd95416d9e84bcd98ad4ea4bca4c9ca",
+      "title": "Rusty Storage Shed",
+      "author": "Sam Constance",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/4dd95416d9e84bcd98ad4ea4bca4c9ca",
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "verifiedTagsSample": [
+        "rust",
+        "prop",
+        "shed",
+        "rusty",
+        "metal",
+        "old",
+        "fusion360",
+        "muddy"
+      ],
+      "format": "glTF (13,273 faces)",
+      "targetPropKeys": [
+        "corrugated-utility-shed"
+      ],
+      "pbrMaterials": [
+        "CorrugatedSteel009",
+        "rusty_corrugated_iron"
+      ],
+      "reworkNotes": "Weathered corrugated metal pump/switchgear utility shed (13.2k → decimate <= 9.5k)"
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "id": "Concrete031",
+      "title": "Bunker Concrete 031 (weathered gray-green panels)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Concrete031",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Brutalist Raptor Paddock bunker walls, watchtower, and moss-tinted concrete parapet"
+    },
+    {
+      "id": "Concrete042C",
+      "title": "Damaged Concrete & Exposed Rebar Mesh 042C",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Concrete042C",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Chipped bunker corners, claw-gouged concrete lips, and damaged jersey barriers"
+    },
+    {
+      "id": "Concrete046",
+      "title": "Smooth Structural Concrete Wall 046",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Concrete046",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Upper bunker watchtower walls and concrete utility power poles"
+    },
+    {
+      "id": "Concrete048",
+      "title": "Beige-Gray Walkable Concrete 048",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Concrete048",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "West concrete exterior stairs and SE service access ramp"
+    },
+    {
+      "id": "Concrete049",
+      "title": "Aggregate Weathered Concrete 049",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Concrete049",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Precast concrete jersey barriers and heavy footing slabs"
+    },
+    {
+      "id": "MetalWalkway014",
+      "title": "Rusted Steel Grating Walkway 014",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=MetalWalkway014",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Elevated paddock maintenance catwalks and inspection stair treads"
+    },
+    {
+      "id": "MetalWalkway013",
+      "title": "Perforated Steel Grid Walkway 013",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=MetalWalkway013",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Secondary catwalk deck and security kick-grates"
+    },
+    {
+      "id": "Fence007A",
+      "title": "Galvanized Chain-Link Wire Fence 007A (Alpha)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Fence007A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Electrified raptor containment perimeter fencing panels"
+    },
+    {
+      "id": "Fence008A",
+      "title": "Heavy Welded Security Wire Mesh 008A (Alpha)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Fence008A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Motorized sliding containment gate and upper security mesh"
+    },
+    {
+      "id": "CorrugatedSteel009",
+      "title": "Dark Industrial Corrugated Steel 009",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=CorrugatedSteel009",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Utility pump shed walls and generator acoustic panels"
+    },
+    {
+      "id": "Rust009",
+      "title": "Heavy Tropical Corrosion Rust 009",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rust009",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Humid salt-air corrosion on fence posts, floodlights, crane chains, and oil drums"
+    },
+    {
+      "id": "MetalPlates013",
+      "title": "Rusted Industrial Steel Plates 013",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=MetalPlates013",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "InGen raptor transport container plating and electrical breaker doors"
+    },
+    {
+      "id": "Rope002",
+      "title": "Braided Steel High-Voltage Wire Cable 002",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rope002",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Electrified horizontal containment cables, crane winch lines, and ranger snare cables"
+    },
+    {
+      "id": "Rock059",
+      "title": "Mossy Tropical Basalt Cliff Rock 059",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock059",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "South drainage embankment skirt and volcanic jungle boulders"
+    },
+    {
+      "id": "Bark008",
+      "title": "Moss-Streaked Rainforest Tree Bark 008",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bark008",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Humid broadleaf jungle tree trunks along East flank"
+    },
+    {
+      "id": "Bark013",
+      "title": "Decaying Mossy Deadwood Bark 013",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bark013",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Fallen rainforest deadwood and rotting jungle logs"
+    },
+    {
+      "id": "Ground071",
+      "title": "Wet Tropical Mud & Twigs 071",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Ground071",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Sunken feeding pit floor, drainage verges, and velociraptor track basin"
+    },
+    {
+      "id": "concrete_moss",
+      "title": "Concrete Moss",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/concrete_moss",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Weathered moss-streaked concrete for brutalist bunker walls & tropical drainage runoff"
+    },
+    {
+      "id": "rusty_painted_metal",
+      "title": "Rusty Painted Metal",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/rusty_painted_metal",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Chipped hazard-yellow & red industrial paint over rust for oil drums, crane, and warning signs"
+    },
+    {
+      "id": "rusty_corrugated_iron",
+      "title": "Rusty Corrugated Iron",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/rusty_corrugated_iron",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Tropical salt-rusted corrugated roofing for utility switchgear shed"
+    },
+    {
+      "id": "brown_mud_leaves_01",
+      "title": "Brown Mud Leaves 01",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/brown_mud_leaves_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Wet tropical mud littered with fallen rainforest leaves along paddock verges & south skirt"
+    },
+    {
+      "id": "palm_bark",
+      "title": "Palm Bark",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/palm_bark",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Ringed fibrous tropical palm trunk bark for Isla Nublar coconut & fan palms"
+    }
+  ],
+  "blenderProcedural": [
+    {
+      "key": "proc_raptor_watchtower_roof",
+      "targetPropKeys": [
+        "concrete-watchtower-nw"
+      ],
+      "materials": [
+        "Concrete031",
+        "Concrete042C",
+        "concrete_moss",
+        "Metal038"
+      ],
+      "trisMax": 4500,
+      "notes": "Stepped chamfered pyramidal poured-concrete watchtower cap with recessed horizontal observation slit and rainwater drip lip matching the NW roof on raptor-paddock.webp"
+    },
+    {
+      "key": "proc_high_voltage_sign",
+      "targetPropKeys": [
+        "high-voltage-warning-sign"
+      ],
+      "materials": [
+        "rusty_painted_metal",
+        "Metal009",
+        "Rust009"
+      ],
+      "trisMax": 1200,
+      "notes": "Bolted galvanized steel frame & bent placard with high-contrast 2K decal texture ('DANGER — 10,000 VOLTS — HIGH VOLTAGE' with lightning glyph, chipped enamel roughness mask)"
+    },
+    {
+      "key": "proc_raptor_transfer_crate",
+      "targetPropKeys": [
+        "raptor-transport-crate"
+      ],
+      "materials": [
+        "Metal038",
+        "MetalPlates013",
+        "Rust009",
+        "rusty_painted_metal"
+      ],
+      "trisMax": 3500,
+      "notes": "Riveted steel-plate armored outer shell, top ventilation slots, and forklift channels built around Sketchfab steel cage bars"
+    },
+    {
+      "key": "proc_raptor_mud_tracks",
+      "targetPropKeys": [
+        "raptor-claw-mud-tracks"
+      ],
+      "materials": [
+        "brown_mud_leaves_01",
+        "Ground071",
+        "Moss002"
+      ],
+      "trisMax": 2000,
+      "notes": "Low-profile sculpted wet tropical mud slab (height <= 10 UU for south near-band) with three sharp three-toed velociraptor sickle-claw prints filled with glossy rainwater (roughness 0.14)"
+    }
+  ],
+  "customTripoShortlist": [],
+  "propAcquisitionMap": {
+    "concrete-watchtower-nw": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "inn_board_formed_concrete_wall",
+        "inn_scaffold_tower",
+        "proc_raptor_watchtower_roof"
+      ],
+      "materialIds": [
+        "Concrete031",
+        "Concrete042C",
+        "concrete_moss",
+        "Metal038",
+        "MetalWalkway014"
+      ]
+    },
+    "bunker-parapet-wall": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "inn_board_formed_concrete_wall",
+        "inn_concrete_barrier_fence"
+      ],
+      "materialIds": [
+        "Concrete031",
+        "Concrete046",
+        "concrete_moss",
+        "Metal009"
+      ]
+    },
+    "electric-paddock-fence": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_modular_chainlink_fence",
+        "inn_vmesh_fence_panel",
+        "inn_busbar_insulators",
+        "sf_spiky_iron_fence"
+      ],
+      "materialIds": [
+        "Metal009",
+        "Fence007A",
+        "Rope002",
+        "Rust009"
+      ]
+    },
+    "feeding-crane-hoist": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_overhead_crane",
+        "inn_scaffold_tower"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Rust009",
+        "rusty_painted_metal",
+        "Rope002"
+      ]
+    },
+    "concrete-access-stairs": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "inn_concrete_steps_handrails"
+      ],
+      "materialIds": [
+        "Concrete048",
+        "Concrete031",
+        "Metal009"
+      ]
+    },
+    "steel-catwalk-platform": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_modular_fire_escape",
+        "sf_steel_stair",
+        "sf_ladder_railing_floodlight"
+      ],
+      "materialIds": [
+        "MetalWalkway014",
+        "MetalWalkway013",
+        "Metal038",
+        "Rust009"
+      ]
+    },
+    "containment-sliding-gate": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "inn_cantilever_sliding_gate",
+        "ph_rollershutter_door",
+        "ph_gate_latch_01"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Fence008A",
+        "rusty_painted_metal"
+      ]
+    },
+    "paddock-floodlight-mast": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_flood_lights",
+        "sf_flood_light",
+        "inn_post_top_area_light"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Rust009"
+      ]
+    },
+    "jungle-palm-tall": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf_realistic_palm_2",
+        "sf_realistic_palm_1",
+        "inn_coconut_palm"
+      ],
+      "materialIds": [
+        "palm_bark",
+        "LeafSet024"
+      ]
+    },
+    "tropical-fan-palm": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "inn_travellers_palm",
+        "sf_realistic_palm_4"
+      ],
+      "materialIds": [
+        "palm_bark",
+        "LeafSet024"
+      ]
+    },
+    "jungle-canopy-tree": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_island_tree_01",
+        "ph_island_tree_02",
+        "ph_pachira_aquatica_01"
+      ],
+      "materialIds": [
+        "Bark012",
+        "Bark008",
+        "LeafSet024",
+        "Moss002"
+      ]
+    },
+    "tropical-fern-cluster": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_fern_02",
+        "sf_tropical_fern_phlebodium"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ]
+    },
+    "monstera-banana-understory": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf_tropical_plants_pack",
+        "sf_monstera_deliciosa",
+        "sf_banana_tree",
+        "ph_calathea_orbifolia_01",
+        "ph_anthurium_botany_01"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ]
+    },
+    "south-mud-volcanic-skirt": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_rock_face_01",
+        "ph_rock_face_02",
+        "ph_coastal_cliff_01",
+        "ph_fern_02"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Rock059",
+        "brown_mud_leaves_01",
+        "Moss002"
+      ]
+    },
+    "hazard-oil-drums": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_barrel_01",
+        "ph_barrel_02",
+        "ph_barrel_03"
+      ],
+      "materialIds": [
+        "rusty_painted_metal",
+        "Rust009",
+        "Metal038"
+      ]
+    },
+    "warning-amber-beacon": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf_abandoned_warning_light"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Rust009"
+      ]
+    },
+    "diesel-backup-generator": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "inn_diesel_generator",
+        "sf_industrial_generator_ig42",
+        "ph_portable_generator"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Rust009",
+        "CorrugatedSteel009",
+        "Rope002"
+      ]
+    },
+    "high-voltage-switchgear": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_power_box_01",
+        "ph_utility_box_01",
+        "ph_utility_box_02"
+      ],
+      "materialIds": [
+        "Metal038",
+        "MetalPlates013",
+        "Rust009"
+      ]
+    },
+    "high-voltage-warning-sign": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_high_voltage_sign",
+        "ph_wet_floor_sign"
+      ],
+      "materialIds": [
+        "rusty_painted_metal",
+        "Metal009",
+        "Rust009"
+      ]
+    },
+    "raptor-transport-crate": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf_steel_cage",
+        "ph_rollershutter_door",
+        "proc_raptor_transfer_crate"
+      ],
+      "materialIds": [
+        "Metal038",
+        "MetalPlates013",
+        "Rust009",
+        "rusty_painted_metal"
+      ]
+    },
+    "concrete-jersey-barrier": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_concrete_road_barrier",
+        "ph_concrete_road_barrier_02"
+      ],
+      "materialIds": [
+        "Concrete049",
+        "Concrete042C",
+        "concrete_moss"
+      ]
+    },
+    "cctv-surveillance-mast": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_security_camera_01",
+        "ph_security_camera_02",
+        "sf_surveillance_cam"
+      ],
+      "materialIds": [
+        "Metal009",
+        "Metal038",
+        "Rope002"
+      ]
+    },
+    "utility-power-pole": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_modular_electricity_poles",
+        "sf_concrete_utility_pole",
+        "ph_modular_electric_cables"
+      ],
+      "materialIds": [
+        "Concrete046",
+        "Metal038",
+        "Rope002"
+      ]
+    },
+    "muldoon-ranger-gear-crate": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_old_military_crate",
+        "ph_ammo_box",
+        "ph_binoculars",
+        "ph_bolt_action_rifle",
+        "ph_vintage_radio"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal038",
+        "Leather030",
+        "Planks023A"
+      ]
+    },
+    "ingen-supply-crates": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_wooden_crate_02",
+        "ph_wooden_military_crate",
+        "ph_plastic_crate_01",
+        "ph_plastic_crate_03"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "rusty_painted_metal"
+      ]
+    },
+    "jungle-shrub-thicket": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_shrub_02",
+        "ph_shrub_01",
+        "ph_shrub_03",
+        "ph_shrub_04"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ]
+    },
+    "hanging-jungle-vines": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "fab_vine_plants"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Bark012"
+      ]
+    },
+    "volcanic-moss-boulders": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_rock_moss_set_01",
+        "ph_rock_moss_set_02",
+        "ph_boulder_01"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Rock059",
+        "Moss002"
+      ]
+    },
+    "concrete-drainage-culvert": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_modular_industrial_pipes_01",
+        "ph_water_manhole_cover"
+      ],
+      "materialIds": [
+        "Concrete031",
+        "concrete_moss",
+        "Metal038",
+        "brown_mud_leaves_01"
+      ]
+    },
+    "caged-bulkhead-sconce": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_industrial_caged_sconce",
+        "ph_caged_hanging_light",
+        "inn_guarded_bulkhead_light"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal009"
+      ]
+    },
+    "pa-megaphone-alarm": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_megaphone_01",
+        "ph_fire_alarm"
+      ],
+      "materialIds": [
+        "Metal009",
+        "rusty_painted_metal"
+      ]
+    },
+    "fuel-jerrycans-propane": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_metal_jerrycan",
+        "ph_metal_jerrycan_green",
+        "ph_propane_tank"
+      ],
+      "materialIds": [
+        "rusty_painted_metal",
+        "Metal048A",
+        "Rust009"
+      ]
+    },
+    "maintenance-tool-cart": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_metal_toolbox",
+        "ph_bolt_cutters_01",
+        "ph_crowbar_01",
+        "ph_hand_truck"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "rusty_painted_metal"
+      ]
+    },
+    "corrugated-utility-shed": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf_rusty_storage_shed",
+        "ph_exterior_aircon_unit"
+      ],
+      "materialIds": [
+        "CorrugatedSteel009",
+        "rusty_corrugated_iron",
+        "Concrete046"
+      ]
+    },
+    "ingen-trap-snare-kit": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph_medical_box",
+        "ph_modular_electric_cables"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Rope002",
+        "Leather030"
+      ]
+    },
+    "safety-ladder-extinguisher": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_ladder_sectioned_01",
+        "ph_fire_extinguisher"
+      ],
+      "materialIds": [
+        "Metal009",
+        "rusty_painted_metal"
+      ]
+    },
+    "fallen-jungle-deadwood": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "ph_dead_tree_trunk_02",
+        "ph_root_cluster_02",
+        "ph_moss_01"
+      ],
+      "materialIds": [
+        "Bark012",
+        "Bark013",
+        "Moss002",
+        "brown_mud_leaves_01"
+      ]
+    },
+    "raptor-claw-mud-tracks": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_raptor_mud_tracks"
+      ],
+      "materialIds": [
+        "brown_mud_leaves_01",
+        "Ground071",
+        "Moss002"
+      ]
+    }
+  }
+}

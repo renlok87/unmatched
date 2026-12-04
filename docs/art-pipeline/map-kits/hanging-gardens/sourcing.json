@@ -1,0 +1,2576 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "hanging-gardens",
+  "boardName": "Hanging Gardens",
+  "boardNameRu": "Висячие сады",
+  "set": "Battle of Legends, Volume Two",
+  "updatedAt": "2026-12-04",
+  "auditDoc": "docs/art-pipeline/map-kits/hanging-gardens/audit.md",
+  "propsFile": "docs/art-pipeline/map-kits/hanging-gardens/props.json",
+  "qaPolicy": {
+    "realismBar": "Photorealistic weathered PBR Neo-Babylonian terraced palace garden diorama at golden blue-hour twilight (matching Marmoreal ENV-U16 richness; zero stylized/cartoon/low-poly meshes).",
+    "aiCompliance": "Strict NoAI exclusion: zero Quixel Megascans/Megaplants (including Palms Pack 01 Trachycarpus NoAI, Megaplant_Library), zero StyleHex_Studio, zero Glowbox3D. Every asset verified CC0-1.0, CC BY 4.0, or AI-allowed Fab Personal.",
+    "sketchfabPreImportGate": "All Sketchfab models passed live v3 search isDownloadable=true, CC0/CC-BY license, non-stylized tags/description filtering AND live oEmbed HTTP 200 verification (2026-12-04). Mandatory pre-import gate: re-verify /v3/models/<uid> tags array has zero noai tag before downloading; CC0 Poly Haven / procedural fallbacks documented.",
+    "importContract": "UM_FBX_v1: base-center pivot (minZ = 0), +X front, +Y width, +Z up, NoCollision, Nanite OFF, DirectX normal (flip G from nor_gl), roughness calibrated for EV100 = 2.05."
+  },
+  "excludedNoAiPacks": [
+    {
+      "name": "Palms Pack 01 Trachycarpus (9f81069d) & Quixel Megaplants / Megascans",
+      "source": "Fab NoAI (fab-free-assets-shortlist-2026-10-01.json)",
+      "reason": "NoAI license restriction — strictly excluded; replaced by verified CC-BY PlantCatalog HD Date Palms and Barsh Date Palm."
+    },
+    {
+      "name": "Megaplant_Library (Yoshino Cherry) & StyleHex_Studio Rocks",
+      "source": "Fab NoAI (CREDITS-fab.md)",
+      "reason": "NoAI license restriction — forbidden in default layouts and AI-reviewed renders."
+    },
+    {
+      "name": "Quixel Desert Ruins / Corinthian Column / Paestum Column NoAI",
+      "source": "Fab NoAI (fab-free-assets-shortlist-2026-10-01.json)",
+      "reason": "NoAI flag; replaced by CC-BY museum scans (Striding Lion, Lamassu, Nimrud relief, Cleveland Museum CC0 Amphora) and Poly Haven CC0 sandstone PBR."
+    }
+  ],
+  "reusedProjectAssets": {
+    "existingAiAllowedFabPacks": [
+      {
+        "key": "fab-water-materials",
+        "title": "Water Materials",
+        "author": "tharlevfx",
+        "sourceLibrary": "Fab (Installed)",
+        "listingUrl": "https://www.fab.com/listings/063155ea-d9d2-4f29-b09f-33270b0bc861",
+        "license": "CC BY 4.0",
+        "aiAllowed": true,
+        "ueFolder": "Content/WaterMaterials",
+        "targetPropKeys": [
+          "cascading-aqueduct-waterfall",
+          "carved-stone-water-basin",
+          "south-lower-aqueduct-spillway"
+        ]
+      },
+      {
+        "key": "fab-stylish-fire-vfx",
+        "title": "Stylish Fire VFX (Free asset)",
+        "author": "VfxSTOCK",
+        "sourceLibrary": "Fab (Installed)",
+        "listingUrl": "https://www.fab.com/listings/01e8534c-5877-4ce2-8948-9a696100de11",
+        "license": "Fab Standard (Personal)",
+        "aiAllowed": true,
+        "ueFolder": "Content/Stylish_Fire_VFX",
+        "targetPropKeys": [
+          "bronze-tripod-brazier"
+        ]
+      },
+      {
+        "key": "fab-softtofu-vfx",
+        "title": "Free Niagara Particles (CC BY 4.0)",
+        "author": "SoftTofuVFX",
+        "sourceLibrary": "Fab (Installed)",
+        "listingUrl": "https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c",
+        "license": "CC BY 4.0",
+        "aiAllowed": true,
+        "ueFolder": "Content/FreeParticle_SoftTofu",
+        "targetPropKeys": [
+          "cascading-aqueduct-waterfall"
+        ]
+      },
+      {
+        "key": "fab-vine-plants",
+        "title": "Vine_Plants",
+        "author": "Gairisa",
+        "sourceLibrary": "Fab (Installed)",
+        "listingUrl": "https://www.fab.com/listings/23286ced-250a-4720-bb61-9017fbdc2446",
+        "license": "Fab Standard (Personal)",
+        "aiAllowed": true,
+        "ueFolder": "Content/Vine_Plants",
+        "targetPropKeys": [
+          "cascading-bougainvillea-vines"
+        ]
+      },
+      {
+        "key": "fab-date-palm-barsh",
+        "title": "Date palm and vegetation",
+        "author": "Barsh",
+        "sourceLibrary": "Fab Free Shortlist (AI-allowed)",
+        "listingUrl": "https://www.fab.com/listings/48b44812-8895-47de-aec1-b1cda046a24d",
+        "license": "CC BY 4.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "babylonian-date-palm"
+        ]
+      }
+    ],
+    "existingMaterialLibrarySets": [
+      {
+        "id": "Tiles143",
+        "envClass": "marble_paving",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Warm sunlit Babylonian limestone plaza slabs"
+      },
+      {
+        "id": "Marble012",
+        "envClass": "stone_base",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Carved garden benches, Lamassu accents and relief steles"
+      },
+      {
+        "id": "Rock058",
+        "envClass": "rough_rock",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Foundation cliff rocks and dark carved basalt obelisk base"
+      },
+      {
+        "id": "Gravel021",
+        "envClass": "river_rock",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Wet pool-bed river pebbles and spillway margin"
+      },
+      {
+        "id": "Ground076",
+        "envClass": "earth_soil",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Dark irrigated potting soil inside terrace planters and beds"
+      },
+      {
+        "id": "Grass005",
+        "envClass": "grass",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Lush irrigated garden turf pockets on middle terraces"
+      },
+      {
+        "id": "Moss002",
+        "envClass": "moss_forest_floor",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Humid oasis moss along aqueduct stone edges, urns and stairs"
+      },
+      {
+        "id": "Bark012",
+        "envClass": "bark_logs",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Palm trunks, cypress bark and woody vine stems"
+      },
+      {
+        "id": "LeafSet024",
+        "envClass": "foliage",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Botanical leaf cards for palms, vines, cypresses and shrubs"
+      },
+      {
+        "id": "Wood051",
+        "envClass": "wood",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Dark Lebanese cedar pergola beams, sluice shutter and fruit bowls"
+      },
+      {
+        "id": "Planks023A",
+        "envClass": "deck_planks",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Weathered cedar pergola cross-rafters and timber supports"
+      },
+      {
+        "id": "Metal008",
+        "envClass": "bronze",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Verdigris-patinated bronze lion spouts, braziers, bull medallions and censers"
+      },
+      {
+        "id": "Metal048A",
+        "envClass": "brass",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Chased palace brass vessels, hanging oil lamps and ceremonial goblets"
+      },
+      {
+        "id": "Metal042A",
+        "envClass": "gold_antique",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Glazed gold Ishtar frieze highlights and royal silk curtain trim"
+      },
+      {
+        "id": "Fabric030",
+        "envClass": "wool_coarse",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Woven reed basket trim and heavy colonnade shade drape backing"
+      },
+      {
+        "id": "Fabric061",
+        "envClass": "linen",
+        "source": "AmbientCG CC0 (sources.json)",
+        "useFor": "Royal indigo-and-gold linen-silk arcade curtains"
+      },
+      {
+        "id": "water_ripple",
+        "envClass": "water_ripple",
+        "source": "Procedural FFT (sources.json)",
+        "useFor": "T_Ground_WaterRipple_N for aqueduct flows and reflection basins"
+      }
+    ]
+  },
+  "externalModels": [
+    {
+      "key": "ph-lion-head",
+      "slug": "lion_head",
+      "title": "Lion Head",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/lion_head",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "lion-head-waterspout"
+      ],
+      "pbrMaterials": [
+        "Metal008",
+        "sandstone_blocks_04"
+      ],
+      "reworkNotes": "Direct CC0 sculpted lion head; bore mouth spout channel and mount into sandstone aqueduct retaining walls."
+    },
+    {
+      "key": "ph-bull-head",
+      "slug": "bull_head",
+      "title": "Bull Head",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/bull_head",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "carved-bull-head-medallion"
+      ],
+      "pbrMaterials": [
+        "Metal008",
+        "Metal042A"
+      ],
+      "reworkNotes": "Direct CC0 sculpted bull head; finish in patinated bronze/gold as Ishtar colonnade pilaster boss."
+    },
+    {
+      "key": "ph-fir-tree-01",
+      "slug": "fir_tree_01",
+      "title": "Fir Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/fir_tree_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mediterranean-cypress-spire"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Backup CC0 narrow conifer scaled X/Y 0.55x into slender dark cypress spire silhouette."
+    },
+    {
+      "key": "ph-jacaranda-tree",
+      "slug": "jacaranda_tree",
+      "title": "Jacaranda Tree",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/jacaranda_tree",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "jacaranda-flowering-canopy-tree"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Authentic CC0 purple-flowering canopy tree echoing violet/magenta blossoms on the west garden flank."
+    },
+    {
+      "key": "ph-anthurium-botany-01",
+      "slug": "anthurium_botany_01",
+      "title": "Anthurium Botany 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/anthurium_botany_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "lush-tropical-understory-border",
+        "broadleaf-banana-palm-clump"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Photorealistic tropical broadleaf oasis plant for terrace corners."
+    },
+    {
+      "key": "ph-calathea-orbifolia-01",
+      "slug": "calathea_orbifolia_01",
+      "title": "Calathea Orbifolia 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/calathea_orbifolia_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "lush-tropical-understory-border",
+        "broadleaf-banana-palm-clump"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Striped broad tropical leaves enriching lush east/west garden borders."
+    },
+    {
+      "key": "ph-pachira-aquatica-01",
+      "slug": "pachira_aquatica_01",
+      "title": "Pachira Aquatica 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pachira_aquatica_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "lush-tropical-understory-border",
+        "broadleaf-banana-palm-clump"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Bark012"
+      ],
+      "reworkNotes": "Braided-stem lush tropical oasis shrub/treelet."
+    },
+    {
+      "key": "ph-fern-02",
+      "slug": "fern_02",
+      "title": "Fern 02",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/fern_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "lush-tropical-understory-border"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "reworkNotes": "Already installed in MapKitLibrary; shade rich emerald around humid water basins."
+    },
+    {
+      "key": "ph-shrub-01",
+      "slug": "shrub_01",
+      "title": "Shrub 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "lush-tropical-understory-border"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Dense garden foliage shrub framing outer wall bases."
+    },
+    {
+      "key": "ph-shrub-02",
+      "slug": "shrub_02",
+      "title": "Shrub 02",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "lush-tropical-understory-border"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Already installed in MapKitLibrary; mix with flowering shrubs along E/W terraces."
+    },
+    {
+      "key": "ph-potted-plant-01",
+      "slug": "potted_plant_01",
+      "title": "Potted Plant 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/potted_plant_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "terraced-flowerbed-planter"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Ground076"
+      ],
+      "reworkNotes": "Lush potted terrace botanical cluster."
+    },
+    {
+      "key": "ph-potted-plant-02",
+      "slug": "potted_plant_02",
+      "title": "Potted Plant 02",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/potted_plant_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "terracotta-clay-pots-cluster"
+      ],
+      "pbrMaterials": [
+        "terracotta_floor_tiles",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Terracotta herb/foliage pot for stairway ledges."
+    },
+    {
+      "key": "ph-potted-plant-04",
+      "slug": "potted_plant_04",
+      "title": "Potted Plant 04",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/potted_plant_04",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "broadleaf-banana-palm-clump"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Tall leafy oasis accent for corner planters."
+    },
+    {
+      "key": "ph-planter-pot-clay",
+      "slug": "planter_pot_clay",
+      "title": "Planter Pot Clay",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/planter_pot_clay",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "carved-limestone-planter-urn",
+        "terracotta-clay-pots-cluster"
+      ],
+      "pbrMaterials": [
+        "terracotta_floor_tiles",
+        "Ground076"
+      ],
+      "reworkNotes": "Weathered fired-clay planter pot."
+    },
+    {
+      "key": "ph-planter-box-01",
+      "slug": "planter_box_01",
+      "title": "Planter Box 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/planter_box_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "terraced-flowerbed-planter"
+      ],
+      "pbrMaterials": [
+        "sandstone_blocks_04",
+        "Ground076"
+      ],
+      "reworkNotes": "Retexture in dressed sandstone slabs as modular raised terrace flowerbed."
+    },
+    {
+      "key": "ph-planter-box-02",
+      "slug": "planter_box_02",
+      "title": "Planter Box 02",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/planter_box_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "terraced-flowerbed-planter"
+      ],
+      "pbrMaterials": [
+        "sandstone_blocks_04",
+        "Moss002"
+      ],
+      "reworkNotes": "Secondary raised garden planter bed variant."
+    },
+    {
+      "key": "ph-flower-gazania",
+      "slug": "flower_gazania",
+      "title": "Flower Gazania",
+      "author": "James Ray Cock, Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/flower_gazania",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "terraced-flowerbed-planter"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Warm golden-orange Mediterranean blooms brightening dark green garden beds."
+    },
+    {
+      "key": "ph-flower-ursinia",
+      "slug": "flower_ursinia",
+      "title": "Flower Ursinia",
+      "author": "Jenelle van Heerden, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/flower_ursinia",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "terraced-flowerbed-planter"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Delicate sunlit blossom clusters for terrace planters."
+    },
+    {
+      "key": "ph-flower-heliophila",
+      "slug": "flower_heliophila",
+      "title": "Flower Heliophila",
+      "author": "Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/flower_heliophila",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "fallen-blossom-and-leaf-scatter"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Tiny violet-blue floral accents scattering along terrace stone joints."
+    },
+    {
+      "key": "ph-brass-diya-lantern",
+      "slug": "brass_diya_lantern",
+      "title": "Brass Diya Lantern",
+      "author": "Bhargav Kubal",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_diya_lantern",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "hanging-brass-oil-lantern",
+        "bronze-incense-censer"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal008"
+      ],
+      "reworkNotes": "Authentic ancient chased brass oil lamp with warm emissive flame core."
+    },
+    {
+      "key": "ph-brass-candleholders",
+      "slug": "brass_candleholders",
+      "title": "Brass Candleholders",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_candleholders",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "hanging-brass-oil-lantern",
+        "bronze-incense-censer"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal008"
+      ],
+      "reworkNotes": "Turned antique brass stands for portal censers & colonnade oil lights."
+    },
+    {
+      "key": "ph-lantern-01",
+      "slug": "Lantern_01",
+      "title": "Lantern 01",
+      "author": "Rajil Jose Macatangay",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/Lantern_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "hanging-brass-oil-lantern"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal008"
+      ],
+      "reworkNotes": "Hanging metal lantern re-tinted antique Mesopotamian bronze."
+    },
+    {
+      "key": "ph-brass-pot-01",
+      "slug": "brass_pot_01",
+      "title": "Brass Pot 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_pot_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "bronze-tripod-brazier"
+      ],
+      "pbrMaterials": [
+        "Metal008",
+        "Metal048A"
+      ],
+      "reworkNotes": "Wide hammered bronze bowl ideal for fire-brazier kitbash atop carved stone plinth."
+    },
+    {
+      "key": "ph-brass-pot-02",
+      "slug": "brass_pot_02",
+      "title": "Brass Pot 02",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_pot_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "chased-brass-water-vessels"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal008"
+      ],
+      "reworkNotes": "Hammered palace water basin vessel beside aqueduct pools."
+    },
+    {
+      "key": "ph-brass-vase-01",
+      "slug": "brass_vase_01",
+      "title": "Brass Vase 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_vase_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "chased-brass-water-vessels"
+      ],
+      "pbrMaterials": [
+        "Metal048A"
+      ],
+      "reworkNotes": "Tall ornamental Mesopotamian-silhouette brass vessel."
+    },
+    {
+      "key": "ph-brass-vase-02",
+      "slug": "brass_vase_02",
+      "title": "Brass Vase 02",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_vase_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "chased-brass-water-vessels"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal008"
+      ],
+      "reworkNotes": "Chased brass amphora-necked ceremonial vase."
+    },
+    {
+      "key": "ph-brass-vase-03",
+      "slug": "brass_vase_03",
+      "title": "Brass Vase 03",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_vase_03",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "chased-brass-water-vessels"
+      ],
+      "pbrMaterials": [
+        "Metal008"
+      ],
+      "reworkNotes": "Flared antique bronze garden vessel."
+    },
+    {
+      "key": "ph-brass-vase-04",
+      "slug": "brass_vase_04",
+      "title": "Brass Vase 04",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_vase_04",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "chased-brass-water-vessels"
+      ],
+      "pbrMaterials": [
+        "Metal048A"
+      ],
+      "reworkNotes": "Wide-bellied chased brass ewer."
+    },
+    {
+      "key": "ph-brass-goblets",
+      "slug": "brass_goblets",
+      "title": "Brass Goblets",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_goblets",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "pomegranate-offering-bowl"
+      ],
+      "pbrMaterials": [
+        "Metal048A",
+        "Metal042A"
+      ],
+      "reworkNotes": "Royal hammered brass goblets paired with pomegranates on terrace ledge."
+    },
+    {
+      "key": "ph-antique-ceramic-vase-01",
+      "slug": "antique_ceramic_vase_01",
+      "title": "Antique Ceramic Vase 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/antique_ceramic_vase_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mesopotamian-terracotta-amphora"
+      ],
+      "pbrMaterials": [
+        "terracotta_floor_tiles"
+      ],
+      "reworkNotes": "Aged clay amphora vessel for stair landings."
+    },
+    {
+      "key": "ph-ceramic-vase-01",
+      "slug": "ceramic_vase_01",
+      "title": "Ceramic Vase 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ceramic_vase_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mesopotamian-terracotta-amphora"
+      ],
+      "pbrMaterials": [
+        "terracotta_floor_tiles"
+      ],
+      "reworkNotes": "Tall narrow clay water jar."
+    },
+    {
+      "key": "ph-ceramic-vase-02",
+      "slug": "ceramic_vase_02",
+      "title": "Ceramic Vase 02",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ceramic_vase_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "terracotta-clay-pots-cluster"
+      ],
+      "pbrMaterials": [
+        "terracotta_floor_tiles"
+      ],
+      "reworkNotes": "Medium unglazed terracotta pot."
+    },
+    {
+      "key": "ph-ceramic-vase-03",
+      "slug": "ceramic_vase_03",
+      "title": "Ceramic Vase 03",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ceramic_vase_03",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mesopotamian-terracotta-amphora"
+      ],
+      "pbrMaterials": [
+        "Ground076"
+      ],
+      "reworkNotes": "Weathered terracotta storage jar."
+    },
+    {
+      "key": "ph-ceramic-vase-04",
+      "slug": "ceramic_vase_04",
+      "title": "Ceramic Vase 04",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ceramic_vase_04",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "terracotta-clay-pots-cluster"
+      ],
+      "pbrMaterials": [
+        "terracotta_floor_tiles"
+      ],
+      "reworkNotes": "Low wide terracotta bowl planter."
+    },
+    {
+      "key": "ph-ceramic-pot",
+      "slug": "ceramic_pot",
+      "title": "Ceramic Pot",
+      "author": "Aron Łyczek",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ceramic_pot",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "carved-limestone-planter-urn"
+      ],
+      "pbrMaterials": [
+        "terracotta_floor_tiles",
+        "Moss002"
+      ],
+      "reworkNotes": "Wide ceramic garden planter pot."
+    },
+    {
+      "key": "ph-food-pomegranate-01",
+      "slug": "food_pomegranate_01",
+      "title": "Food Pomegranate 01",
+      "author": "Oliver Harries",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/food_pomegranate_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "pomegranate-offering-bowl"
+      ],
+      "pbrMaterials": [
+        "Metal042A"
+      ],
+      "reworkNotes": "Photorealistic Mesopotamian ruby pomegranates (signature ancient Babylonian fruit!)."
+    },
+    {
+      "key": "ph-carved-wooden-plate",
+      "slug": "carved_wooden_plate",
+      "title": "Carved Wooden Plate",
+      "author": "Jan Martens",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/carved_wooden_plate",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "pomegranate-offering-bowl"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Carved dark cedar platter holding royal pomegranates."
+    },
+    {
+      "key": "ph-wicker-basket-01",
+      "slug": "wicker_basket_01",
+      "title": "Wicker Basket 01",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wicker_basket_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "woven-garden-baskets"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Fabric030"
+      ],
+      "reworkNotes": "Woven reed orchard harvest basket."
+    },
+    {
+      "key": "ph-wicker-basket-02",
+      "slug": "wicker_basket_02",
+      "title": "Wicker Basket 02",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wicker_basket_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "woven-garden-baskets"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Secondary round woven garden basket."
+    },
+    {
+      "key": "ph-namaqualand-cliff-01",
+      "slug": "namaqualand_cliff_01",
+      "title": "Namaqualand Cliff 01",
+      "author": "Jenelle van Heerden, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/namaqualand_cliff_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "desert-cliff-foundation-skirt"
+      ],
+      "pbrMaterials": [
+        "sandstone_blocks_08",
+        "old_sandstone_02"
+      ],
+      "reworkNotes": "Warm arid sandstone escarpment skirt supporting Hanging Gardens above valley mist."
+    },
+    {
+      "key": "ph-namaqualand-cliff-02",
+      "slug": "namaqualand_cliff_02",
+      "title": "Namaqualand Cliff 02",
+      "author": "Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/namaqualand_cliff_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "desert-cliff-foundation-skirt"
+      ],
+      "pbrMaterials": [
+        "old_sandstone_02",
+        "Rock058"
+      ],
+      "reworkNotes": "Secondary desert cliff buttress flanking South waterfall drop."
+    },
+    {
+      "key": "ph-namaqualand-boulders-01",
+      "slug": "namaqualand_boulders_01",
+      "title": "Namaqualand Boulders 01",
+      "author": "Greg Zaal, Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/namaqualand_boulders_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "desert-cliff-foundation-skirt"
+      ],
+      "pbrMaterials": [
+        "sandstone_blocks_08",
+        "Moss002"
+      ],
+      "reworkNotes": "Warm sandstone boulder outcrops grounding lower cliff ledges."
+    },
+    {
+      "key": "ph-rock-face-01",
+      "slug": "rock_face_01",
+      "title": "Rock Face 01",
+      "author": "Dario Barresi",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_face_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "desert-cliff-foundation-skirt"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "mossy_sandstone"
+      ],
+      "reworkNotes": "Vertical stone cliff face under North/East terraces."
+    },
+    {
+      "key": "ph-rock-moss-set-01",
+      "slug": "rock_moss_set_01",
+      "title": "Rock Moss Set 01",
+      "author": "Kless Gyzen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mossy-stepping-stones"
+      ],
+      "pbrMaterials": [
+        "mossy_sandstone",
+        "Moss002"
+      ],
+      "reworkNotes": "Already in mapkit_polyhaven.json; tint warm limestone with damp emerald moss."
+    },
+    {
+      "key": "ph-sand-rocks-small-01",
+      "slug": "sand_rocks_small_01",
+      "title": "Sand Rocks Small 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/sand_rocks_small_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mossy-stepping-stones"
+      ],
+      "pbrMaterials": [
+        "Gravel021",
+        "mossy_sandstone"
+      ],
+      "reworkNotes": "Low-profile pool edging stones (safe for South near-band <= 10 UU)."
+    },
+    {
+      "key": "ph-stone-01",
+      "slug": "stone_01",
+      "title": "Stone 01",
+      "author": "Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/stone_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "mossy-stepping-stones"
+      ],
+      "pbrMaterials": [
+        "mossy_sandstone"
+      ],
+      "reworkNotes": "Single weathered garden boulder."
+    },
+    {
+      "key": "ph-bark-debris-01",
+      "slug": "bark_debris_01",
+      "title": "Bark Debris 01",
+      "author": "Greg Zaal, Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/bark_debris_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "fallen-blossom-and-leaf-scatter"
+      ],
+      "pbrMaterials": [
+        "Ground076",
+        "Moss002"
+      ],
+      "reworkNotes": "Organic garden litter along shaded stone corners."
+    },
+    {
+      "key": "ph-moss-01",
+      "slug": "moss_01",
+      "title": "Moss 01",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/moss_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF (2K PBR)",
+      "targetPropKeys": [
+        "fallen-blossom-and-leaf-scatter"
+      ],
+      "pbrMaterials": [
+        "Moss002"
+      ],
+      "reworkNotes": "Already in mapkit_polyhaven.json; lush cushion moss tufts along damp aqueduct cracks."
+    },
+    {
+      "key": "sf-babylon-striding-lion",
+      "uid": "802a58a23c784d2f8f2718854ef2f366",
+      "title": "Babylon / Iraq - Striding Lion - SMÄK - Gl. 306",
+      "author": "Krvavac Ratko",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/802a58a23c784d2f8f2718854ef2f366",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 404476,
+      "targetPropKeys": [
+        "ishtar-glazed-lion-frieze"
+      ],
+      "pbrMaterials": [
+        "Tiles135B",
+        "Bricks084",
+        "Metal042A"
+      ],
+      "reworkNotes": "AUTHENTIC MUSEUM SCAN of Babylon Ishtar Gate Striding Lion (SMÄK Gl. 306)! Decimate/bake 2K normal to <=4k tris and tile into cobalt-gold frieze bands matching the exact lion borders on hanging-gardens.webp."
+    },
+    {
+      "key": "sf-guardians-ishtar-gate",
+      "uid": "a44e7bdf5e2c467e8f21820e89342fe9",
+      "title": "Guardians of the Ishtar Gate",
+      "author": "Moshe Caine",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/a44e7bdf5e2c467e8f21820e89342fe9",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1000000,
+      "targetPropKeys": [
+        "ishtar-glazed-lion-frieze"
+      ],
+      "pbrMaterials": [
+        "Tiles135B",
+        "Bricks084"
+      ],
+      "reworkNotes": "Pergamon Museum Ishtar Gate guardian relief photogrammetry; decimate/bake normal to <=4k tris for portal flanking panels."
+    },
+    {
+      "key": "sf-ishtar-lion-relief",
+      "uid": "0d6429c1460d40d6a1f837358a8bb2e0",
+      "title": "Ishtar Lion Relief",
+      "author": "YenalOrman",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/0d6429c1460d40d6a1f837358a8bb2e0",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 655382,
+      "targetPropKeys": [
+        "ishtar-glazed-lion-frieze"
+      ],
+      "pbrMaterials": [
+        "Tiles135B",
+        "Metal042A"
+      ],
+      "reworkNotes": "Secondary striding lion relief tile variation preventing repetition along long balustrades."
+    },
+    {
+      "key": "sf-ishtar-gate-babylon",
+      "uid": "6e83e791e8d541eebd4f4e720414c0ad",
+      "title": "Ishtar Gate (Babylon)",
+      "author": "Hassan Hadi",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/6e83e791e8d541eebd4f4e720414c0ad",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 18956,
+      "targetPropKeys": [
+        "babylonian-sandstone-arcade",
+        "sandstone-garden-archway"
+      ],
+      "pbrMaterials": [
+        "Tiles135B",
+        "large_sandstone_blocks",
+        "Bricks084"
+      ],
+      "reworkNotes": "Clean 18.9k-face Babylonian arched Ishtar Gate geometry; retexture with photorealistic sandstone + glazed cobalt brick MIs."
+    },
+    {
+      "key": "sf-stone-aqueduct-arcade",
+      "uid": "d36bb936545e40b3920315ac5400e35a",
+      "title": "Ancient Roman Stone Aqueduct Arcade",
+      "author": "mana5677",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/d36bb936545e40b3920315ac5400e35a",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 15858,
+      "targetPropKeys": [
+        "babylonian-sandstone-arcade"
+      ],
+      "pbrMaterials": [
+        "large_sandstone_blocks",
+        "sandstone_blocks_04",
+        "Travertine001"
+      ],
+      "reworkNotes": "15.8k-face multi-bay stone aqueduct colonnade; kitbash Babylonian stepped crenellations & lapis lion friezes along the North upper horizon."
+    },
+    {
+      "key": "sf-persian-lamassu",
+      "uid": "ffc567af93da4c208664194f50b3e71a",
+      "title": "Persian Lamassu Gates of All Nations Persepolis",
+      "author": "Shahriar Shahrabi",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/ffc567af93da4c208664194f50b3e71a",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 15011,
+      "targetPropKeys": [
+        "winged-lamassu-guardian"
+      ],
+      "pbrMaterials": [
+        "large_sandstone_blocks",
+        "Travertine001"
+      ],
+      "reworkNotes": "Clean 15k-face monumental Persepolis Gate of All Nations winged Lamassu; mirror pair flanking central North palace archway."
+    },
+    {
+      "key": "sf-winged-spirit-nimrud",
+      "uid": "a900f8d652ab45798c3343fbce17c1a0",
+      "title": "Winged protective spirit, Nimrud",
+      "author": "danielpett",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/a900f8d652ab45798c3343fbce17c1a0",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1123882,
+      "targetPropKeys": [
+        "winged-lamassu-guardian",
+        "assyrian-relief-stele"
+      ],
+      "pbrMaterials": [
+        "Travertine001",
+        "Marble012"
+      ],
+      "reworkNotes": "British Museum Nimrud winged protective spirit photogrammetry; decimate/bake to <=6k tris for North palace alcove relief."
+    },
+    {
+      "key": "sf-eagle-headed-relief",
+      "uid": "b383470903ea4865b799938d531c1076",
+      "title": "Relief of eagle-headed demon",
+      "author": "Fitzwilliam Museum",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/b383470903ea4865b799938d531c1076",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 188288,
+      "targetPropKeys": [
+        "assyrian-relief-stele"
+      ],
+      "pbrMaterials": [
+        "Marble012",
+        "Travertine001"
+      ],
+      "reworkNotes": "Fitzwilliam Museum Mesopotamian relief scan; decimate to <=4k tris for colonnade wall plaque."
+    },
+    {
+      "key": "sf-black-obelisk-assyria",
+      "uid": "6a217030e4584539a3a2198dd50e46c6",
+      "title": "Black Obelisk of Shalmaneser III - Assyria",
+      "author": "Nate Loper  🗺️ ⛏🏺",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/6a217030e4584539a3a2198dd50e46c6",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 302632,
+      "targetPropKeys": [
+        "assyrian-relief-stele"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Marble012"
+      ],
+      "reworkNotes": "Authentic Black Obelisk of Shalmaneser III museum scan; decimate to <=6k tris as terraced garden monument."
+    },
+    {
+      "key": "sf-date-palm-40",
+      "uid": "229821eafcd5480eb43bd6df1f35e5f1",
+      "title": "Realistic HD Date palm (40/78)",
+      "author": "PlantCatalog",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/229821eafcd5480eb43bd6df1f35e5f1",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1509086,
+      "targetPropKeys": [
+        "babylonian-date-palm"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Photorealistic PlantCatalog HD Date Palm; decimate/bake frond cards to <=45k tris for hero W/E oasis palms."
+    },
+    {
+      "key": "sf-canary-date-palm-31",
+      "uid": "622ffb9dc2904166a1b6f58de6cee854",
+      "title": "Realistic HD Canary Island date palm (31/40)",
+      "author": "PlantCatalog",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/622ffb9dc2904166a1b6f58de6cee854",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 54605,
+      "targetPropKeys": [
+        "babylonian-date-palm"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Lighter 54.6k-face PlantCatalog Date Palm variant ideal for SW/NE terraces without heavy decimation."
+    },
+    {
+      "key": "sf-cypress-tree",
+      "uid": "249d8cb553a8469e9d645713f8e96ed1",
+      "title": "Cypress tree",
+      "author": "ElectroNick",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/249d8cb553a8469e9d645713f8e96ed1",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 29205,
+      "targetPropKeys": [
+        "mediterranean-cypress-spire"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Clean 29.2k-face game-ready Mediterranean cypress spire framing every water pool just like the sketch."
+    },
+    {
+      "key": "sf-cleveland-neck-amphora",
+      "uid": "0bb2525bdd734bf69d5a7b2b051928ad",
+      "title": "1970.16 Neck Amphora",
+      "author": "Cleveland Museum of Art",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/0bb2525bdd734bf69d5a7b2b051928ad",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 113342,
+      "targetPropKeys": [
+        "mesopotamian-terracotta-amphora"
+      ],
+      "pbrMaterials": [
+        "terracotta_floor_tiles"
+      ],
+      "reworkNotes": "Cleveland Museum of Art CC0-1.0 ancient terracotta amphora scan; decimate to <=2.5k tris."
+    },
+    {
+      "key": "sf-ancient-potteries",
+      "uid": "024a0d26f2ab4be8bacf86127e23e6aa",
+      "title": "Ancient potteries",
+      "author": "Skodvirr",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/024a0d26f2ab4be8bacf86127e23e6aa",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 84006,
+      "targetPropKeys": [
+        "mesopotamian-terracotta-amphora"
+      ],
+      "pbrMaterials": [
+        "terracotta_floor_tiles",
+        "Ground076"
+      ],
+      "reworkNotes": "Multi-vessel antique terracotta pottery set; split into 3 grouped jar clusters (<=3k tris each)."
+    },
+    {
+      "key": "sf-lion-fountain-head",
+      "uid": "44393a46a9d44fbbb4bb0bec6dc31d2a",
+      "title": "Lion fountain head",
+      "author": "jerryfisher",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/44393a46a9d44fbbb4bb0bec6dc31d2a",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 107933,
+      "targetPropKeys": [
+        "lion-head-waterspout"
+      ],
+      "pbrMaterials": [
+        "Metal008",
+        "sandstone_blocks_04"
+      ],
+      "reworkNotes": "Realistic sculpted bronze lion fountain head scan; decimate to <=4k tris and embed above each waterfall drop."
+    },
+    {
+      "key": "sf-bronze-water-spout",
+      "uid": "ef7beb2761224c1fbe5bbc17b7d3bd6b",
+      "title": "Bronze Water Spout",
+      "author": "cachgill",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/ef7beb2761224c1fbe5bbc17b7d3bd6b",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 52295,
+      "targetPropKeys": [
+        "lion-head-waterspout"
+      ],
+      "pbrMaterials": [
+        "Metal008"
+      ],
+      "reworkNotes": "Met Museum antique bronze lion water spout scan (52k faces -> <=3.5k tris)."
+    },
+    {
+      "key": "sf-abney-memorial-urn",
+      "uid": "9ada37e2f85a432496e8ce03a277d6ce",
+      "title": "Abney Park Memorial Urn",
+      "author": "artfletch",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/9ada37e2f85a432496e8ce03a277d6ce",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 796022,
+      "targetPropKeys": [
+        "carved-limestone-planter-urn"
+      ],
+      "pbrMaterials": [
+        "Travertine001",
+        "Moss002"
+      ],
+      "reworkNotes": "Photogrammetry carved stone urn; decimate to <=4.5k tris, tint warm honey sandstone and fill with hanging vines/flowers."
+    },
+    {
+      "key": "sf-little-basin",
+      "uid": "abe0f02513574b15bc6c7463f2ddd50d",
+      "title": "Little basin",
+      "author": "leoyone",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/abe0f02513574b15bc6c7463f2ddd50d",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1896,
+      "targetPropKeys": [
+        "carved-stone-water-basin"
+      ],
+      "pbrMaterials": [
+        "Tiles132A",
+        "mossy_sandstone"
+      ],
+      "reworkNotes": "Game-ready 1.9k-face stone pool basin; retexture with turquoise pool tiles & WaterMaterials shader."
+    },
+    {
+      "key": "sf-overgrown-courtyard-ruin",
+      "uid": "11474bc1b25b475486b58536cd20c90f",
+      "title": "Overgrown Courtyard Patio Ruin",
+      "author": "Pigcraft",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/11474bc1b25b475486b58536cd20c90f",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1910497,
+      "targetPropKeys": [
+        "carved-stone-water-basin"
+      ],
+      "pbrMaterials": [
+        "mossy_sandstone",
+        "Tiles144",
+        "Moss002"
+      ],
+      "reworkNotes": "Extract weathered sunken stone basin rim & mossy courtyard slabs; decimate to <=5k tris."
+    },
+    {
+      "key": "sf-roman-marble-stairs",
+      "uid": "3a26ffc0044a4ca4a41d244f2f528a5a",
+      "title": "Roman marble stairs",
+      "author": "chabychab",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/3a26ffc0044a4ca4a41d244f2f528a5a",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 160839,
+      "targetPropKeys": [
+        "carved-sandstone-staircase"
+      ],
+      "pbrMaterials": [
+        "Tiles144",
+        "Travertine001"
+      ],
+      "reworkNotes": "Photogrammetry Pompeii ancient stone steps; decimate to <=5k tris and tint warm Babylonian sandstone."
+    },
+    {
+      "key": "sf-mossy-stone-staircase",
+      "uid": "3a1d2ee4a107439284b13c5cf89c972e",
+      "title": "Weathered Mossy Stone Staircase & Steps",
+      "author": "mana5677",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/3a1d2ee4a107439284b13c5cf89c972e",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 17518,
+      "targetPropKeys": [
+        "carved-sandstone-staircase"
+      ],
+      "pbrMaterials": [
+        "sandstone_blocks_04",
+        "Moss002"
+      ],
+      "reworkNotes": "Clean 17.5k-face weathered mossy staircase; decimate to <=7k tris for side terrace flights."
+    },
+    {
+      "key": "sf-sandstone-archway-gate",
+      "uid": "76fe696447c54e9ca4fa97c591e75ccc",
+      "title": "Ancient Ruined Sandstone Archway & Gate",
+      "author": "mana5677",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/76fe696447c54e9ca4fa97c591e75ccc",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 17065,
+      "targetPropKeys": [
+        "sandstone-garden-archway"
+      ],
+      "pbrMaterials": [
+        "sandstone_blocks_04",
+        "Bricks084"
+      ],
+      "reworkNotes": "Clean 17k-face ancient sandstone archway; trim ruin breaks cleanly and inlay cobalt glazed voussoirs."
+    },
+    {
+      "key": "sf-doric-order-columns",
+      "uid": "e27b5b5c101c480dbf1a9781ae289155",
+      "title": "Doric Order Columns - Asset Pack",
+      "author": "Samuel F. Angrick-Johanns (Oneironauticus)",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/e27b5b5c101c480dbf1a9781ae289155",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 21696,
+      "targetPropKeys": [
+        "carved-stone-column-pillar"
+      ],
+      "pbrMaterials": [
+        "Travertine001",
+        "large_sandstone_blocks"
+      ],
+      "reworkNotes": "Modular fluted stone column pack (21.7k faces -> <=6k tris/column) re-textured in warm Mesopotamian travertine."
+    },
+    {
+      "key": "sf-corinthian-column",
+      "uid": "b0616d71f2d34f9a85c51ba82f457d65",
+      "title": "Corinthian Column",
+      "author": "Max Doroszewski",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/b0616d71f2d34f9a85c51ba82f457d65",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 1970256,
+      "targetPropKeys": [
+        "carved-stone-column-pillar"
+      ],
+      "pbrMaterials": [
+        "Travertine001"
+      ],
+      "reworkNotes": "Ornate botanical-capital stone column decimated to <=6.5k tris for royal portal flank."
+    },
+    {
+      "key": "sf-modular-vines",
+      "uid": "eccf0e6839954dca8eabfb504d572394",
+      "title": "Modular Vines",
+      "author": "Somersby",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/eccf0e6839954dca8eabfb504d572394",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 63220,
+      "targetPropKeys": [
+        "cascading-bougainvillea-vines"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Bark012"
+      ],
+      "reworkNotes": "Modular realistic draping vine curtains for sandstone terrace drops."
+    },
+    {
+      "key": "sf-hanging-plants-pack",
+      "uid": "4adf9301069143ba8a855a451dc5b476",
+      "title": "Hanging Plants Pack (LODs, game-ready)",
+      "author": "LOLIPOP",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/4adf9301069143ba8a855a451dc5b476",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 154402,
+      "targetPropKeys": [
+        "cascading-bougainvillea-vines"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Game-ready LOD hanging flowering garden plants cascading from parapets and cedar pergolas."
+    },
+    {
+      "key": "sf-bougainvillea-scan",
+      "uid": "83fa4bf428f7444c80b8ca67d3f43477",
+      "title": "Bougainvillea [Day 26]",
+      "author": "Keith Ito",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/83fa4bf428f7444c80b8ca67d3f43477",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 859664,
+      "targetPropKeys": [
+        "cascading-bougainvillea-vines"
+      ],
+      "pbrMaterials": [
+        "LeafSet024"
+      ],
+      "reworkNotes": "Real photogrammetry vibrant magenta bougainvillea shrub; decimate/bake alpha cards to <=8k tris matching sketch floral borders."
+    },
+    {
+      "key": "sf-roman-bathhouse-props",
+      "uid": "86a8069b16ce4e79aa7086386a5e9ec2",
+      "title": "Ancient Roman Bathhouse Props",
+      "author": "Madison",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/86a8069b16ce4e79aa7086386a5e9ec2",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 9009,
+      "targetPropKeys": [
+        "bronze-tripod-brazier",
+        "ornate-garden-bench"
+      ],
+      "pbrMaterials": [
+        "Metal008",
+        "Travertine001",
+        "Marble012"
+      ],
+      "reworkNotes": "Clean 9k-face ancient bronze brazier & carved stone garden bench prop pack."
+    },
+    {
+      "key": "sf-fruit-bowl",
+      "uid": "373c679b7bd644aea12373945834e973",
+      "title": "Fruit Bowl",
+      "author": "Meerschaum Digital",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/373c679b7bd644aea12373945834e973",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "verifiedDownloadable": true,
+      "oembedStatus": 200,
+      "format": "glTF / FBX",
+      "trisSource": 22736,
+      "targetPropKeys": [
+        "pomegranate-offering-bowl"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal048A"
+      ],
+      "reworkNotes": "Detailed fruit bowl; decimate to <=2.5k tris and combine with Poly Haven food_pomegranate_01."
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "id": "large_sandstone_blocks",
+      "title": "Large Sandstone Blocks",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/large_sandstone_blocks",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Monumental Babylonian ziggurat retaining walls, colonnade piers and Lamassu plinths"
+    },
+    {
+      "id": "sandstone_blocks_04",
+      "title": "Sandstone Blocks 04",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/sandstone_blocks_04",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Dressed honey-buff sandstone masonry for garden arches, parapets and flowerbeds"
+    },
+    {
+      "id": "sandstone_blocks_08",
+      "title": "Sandstone Blocks 08",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/sandstone_blocks_08",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Rougher lower-tier sandstone blocks and desert escarpment ledges"
+    },
+    {
+      "id": "mossy_sandstone",
+      "title": "Mossy Sandstone",
+      "author": "Dimitrios Savva",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/mossy_sandstone",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Humid moss-streaked sandstone directly flanking aqueduct channels, pools and South spillway"
+    },
+    {
+      "id": "old_sandstone_02",
+      "title": "Old Sandstone 02",
+      "author": "Dimitrios Savva",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/old_sandstone_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Weathered ancient desert cliff foundation stone below the hanging terraces"
+    },
+    {
+      "id": "marble_mosaic_tiles",
+      "title": "Marble Mosaic Tiles",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/marble_mosaic_tiles",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Intricate palace walkway mosaic inlays along perimeter paths"
+    },
+    {
+      "id": "patterned_terracotta_tiling",
+      "title": "Patterned Terracotta Tiling",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/patterned_terracotta_tiling",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Warm rose-terracotta tiled borders echoing the western roze zone palette"
+    },
+    {
+      "id": "terracotta_floor_tiles",
+      "title": "Terracotta Floor Tiles",
+      "author": "Dimitrios Savva",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/terracotta_floor_tiles",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Unglazed Mesopotamian fired-clay pots, amphorae and irrigation pipes"
+    },
+    {
+      "id": "Travertine001",
+      "title": "Travertine001 (Travertine)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Travertine001",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Porous honey-beige carved travertine columns, staircases, urns and palace benches"
+    },
+    {
+      "id": "Tiles144",
+      "title": "Tiles144 (Tiles)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Tiles144",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Aged golden limestone square terrace paving matching the sketch sunlit stone grid"
+    },
+    {
+      "id": "Bricks084",
+      "title": "Bricks084 (Bricks)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bricks084",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Yellow-ochre baked Babylonian sandstone bricks for ziggurat walls and relief backgrounds"
+    },
+    {
+      "id": "Tiles132A",
+      "title": "Tiles132A (Tiles)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Tiles132A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Clean turquoise-cerulean glazed pool tiles lining submerged aqueduct basins (desaturated slightly for twilight)"
+    },
+    {
+      "id": "Tiles135B",
+      "title": "Tiles135B (Tiles)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Tiles135B",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Aged deep cobalt-lapis glazed Babylonian wall bricks for Ishtar lion friezes and parapets"
+    },
+    {
+      "id": "Leaking012A",
+      "title": "Leaking012A (Leaking)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Leaking012A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "DBuffer wet water seepage and glossy damp streaks beneath lion spouts and cascades"
+    },
+    {
+      "id": "Leaking017B",
+      "title": "Leaking017B (Leaking)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Leaking017B",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "DBuffer vertical rainwater mineral stains beneath colonnade cornices and terrace lips"
+    },
+    {
+      "id": "Rope001",
+      "title": "Rope001 (Rope)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rope001",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Braided curtain tieback cords for royal North colonnade drapes"
+    }
+  ],
+  "blenderProceduralAssets": [
+    {
+      "key": "proc-hg-terrace-wall",
+      "targetPropKeys": [
+        "stepped-ziggurat-terrace-wall"
+      ],
+      "pbrMaterials": [
+        "large_sandstone_blocks",
+        "sandstone_blocks_08",
+        "mossy_sandstone",
+        "Leaking017B"
+      ],
+      "trisMax": 14000,
+      "notes": "Modular battered Babylonian retaining walls with stepped buttresses and inset strips ready to host Ishtar striding-lion friezes."
+    },
+    {
+      "key": "proc-hg-aqueduct-waterfall",
+      "targetPropKeys": [
+        "cascading-aqueduct-waterfall"
+      ],
+      "pbrMaterials": [
+        "water_ripple",
+        "Tiles132A",
+        "mossy_sandstone",
+        "Leaking012A"
+      ],
+      "trisMax": 6500,
+      "notes": "Sculpted multi-tier water flumes and curved falling water sheets reusing M_EnvWaterfall / WaterMaterials with animated UV flow and plunge rings."
+    },
+    {
+      "key": "proc-hg-south-spillway",
+      "targetPropKeys": [
+        "south-lower-aqueduct-spillway"
+      ],
+      "pbrMaterials": [
+        "mossy_sandstone",
+        "large_sandstone_blocks",
+        "Tiles135B",
+        "water_ripple",
+        "Leaking012A"
+      ],
+      "trisMax": 9500,
+      "notes": "Near-band South stone spillway parapet strictly <= 22 UU above Z=0 with twin overflow waterfalls plunging to Z=-260 UU."
+    },
+    {
+      "key": "proc-hg-crenellated-parapet",
+      "targetPropKeys": [
+        "babylonian-crenellated-parapet"
+      ],
+      "pbrMaterials": [
+        "sandstone_blocks_04",
+        "Bricks084",
+        "Tiles135B",
+        "Moss002"
+      ],
+      "trisMax": 4500,
+      "notes": "Authentic Neo-Babylonian crow-step merlon parapets capping N/W/E terrace walls."
+    },
+    {
+      "key": "proc-hg-cedar-pergola",
+      "targetPropKeys": [
+        "cedar-garden-pergola"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Planks023A",
+        "Metal008",
+        "LeafSet024"
+      ],
+      "trisMax": 4800,
+      "notes": "Notched Lebanese cedar shade pergola beams supporting cascading magenta bougainvillea."
+    },
+    {
+      "key": "proc-hg-mosaic-walkway",
+      "targetPropKeys": [
+        "mosaic-terrace-walkway-slabs"
+      ],
+      "pbrMaterials": [
+        "Tiles143",
+        "Tiles144",
+        "marble_mosaic_tiles",
+        "patterned_terracotta_tiling",
+        "Moss002"
+      ],
+      "trisMax": 3500,
+      "notes": "Beveled sandstone and mosaic walkway border bridging ASSET-MAP-FRAME-002 cleanly to outer garden tiers."
+    },
+    {
+      "key": "proc-hg-sluice-gate",
+      "targetPropKeys": [
+        "stone-aqueduct-sluice-gate"
+      ],
+      "pbrMaterials": [
+        "mossy_sandstone",
+        "Wood051",
+        "Metal008"
+      ],
+      "trisMax": 2200,
+      "notes": "Grooved limestone irrigation sluice with dark cedar board and bronze lifting ring."
+    },
+    {
+      "key": "proc-hg-terracotta-pipes",
+      "targetPropKeys": [
+        "terracotta-canal-pipes"
+      ],
+      "pbrMaterials": [
+        "terracotta_floor_tiles",
+        "mossy_sandstone",
+        "Leaking012A"
+      ],
+      "trisMax": 1600,
+      "notes": "Socketed baked-clay Babylonian irrigation conduits embedded under terrace lips."
+    },
+    {
+      "key": "proc-hg-silk-canopy",
+      "targetPropKeys": [
+        "draped-silk-canopy-curtain"
+      ],
+      "pbrMaterials": [
+        "Fabric061",
+        "Fabric030",
+        "Metal042A",
+        "Rope001"
+      ],
+      "trisMax": 3200,
+      "notes": "Cloth-sim indigo & gold tied-back palace drapes between North colonnade arches with WPO vertex-color wind mask."
+    },
+    {
+      "key": "proc-hg-wet-decal",
+      "targetPropKeys": [
+        "wet-aqueduct-moss-decal"
+      ],
+      "pbrMaterials": [
+        "Leaking012A",
+        "Leaking017B",
+        "Moss002",
+        "mossy_sandstone"
+      ],
+      "trisMax": 200,
+      "notes": "Flat Z=-2.8 UU DBuffer water seepage, pool moss and fallen magenta petal decals."
+    }
+  ],
+  "customTripoShortlist": [],
+  "propAcquisitionMap": {
+    "ishtar-glazed-lion-frieze": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-babylon-striding-lion",
+        "sf-guardians-ishtar-gate",
+        "sf-ishtar-lion-relief"
+      ],
+      "materialIds": [
+        "Tiles135B",
+        "Bricks084",
+        "large_sandstone_blocks",
+        "Metal042A"
+      ]
+    },
+    "babylonian-sandstone-arcade": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-stone-aqueduct-arcade",
+        "sf-ishtar-gate-babylon"
+      ],
+      "materialIds": [
+        "large_sandstone_blocks",
+        "sandstone_blocks_04",
+        "Travertine001",
+        "Tiles135B",
+        "Leaking017B"
+      ]
+    },
+    "stepped-ziggurat-terrace-wall": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-hg-terrace-wall"
+      ],
+      "materialIds": [
+        "large_sandstone_blocks",
+        "sandstone_blocks_08",
+        "mossy_sandstone",
+        "Leaking017B"
+      ]
+    },
+    "carved-sandstone-staircase": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-roman-marble-stairs",
+        "sf-mossy-stone-staircase"
+      ],
+      "materialIds": [
+        "Tiles144",
+        "Travertine001",
+        "sandstone_blocks_04",
+        "Moss002"
+      ]
+    },
+    "cascading-aqueduct-waterfall": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-hg-aqueduct-waterfall",
+        "fab-water-materials",
+        "fab-softtofu-vfx"
+      ],
+      "materialIds": [
+        "water_ripple",
+        "Tiles132A",
+        "mossy_sandstone",
+        "Leaking012A"
+      ]
+    },
+    "lion-head-waterspout": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-lion-fountain-head",
+        "sf-bronze-water-spout",
+        "ph-lion-head"
+      ],
+      "materialIds": [
+        "Metal008",
+        "sandstone_blocks_04",
+        "Leaking012A"
+      ]
+    },
+    "babylonian-date-palm": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-date-palm-40",
+        "sf-canary-date-palm-31",
+        "fab-date-palm-barsh"
+      ],
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ]
+    },
+    "mediterranean-cypress-spire": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-cypress-tree",
+        "ph-fir-tree-01"
+      ],
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ]
+    },
+    "cascading-bougainvillea-vines": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-bougainvillea-scan",
+        "sf-hanging-plants-pack",
+        "sf-modular-vines",
+        "fab-vine-plants"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Bark012",
+        "Moss002"
+      ]
+    },
+    "winged-lamassu-guardian": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-persian-lamassu",
+        "sf-winged-spirit-nimrud"
+      ],
+      "materialIds": [
+        "large_sandstone_blocks",
+        "Travertine001",
+        "Marble012"
+      ]
+    },
+    "bronze-tripod-brazier": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-roman-bathhouse-props",
+        "ph-brass-pot-01",
+        "fab-stylish-fire-vfx"
+      ],
+      "materialIds": [
+        "Metal008",
+        "Metal048A",
+        "Travertine001"
+      ]
+    },
+    "carved-stone-water-basin": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-little-basin",
+        "sf-overgrown-courtyard-ruin",
+        "fab-water-materials"
+      ],
+      "materialIds": [
+        "Tiles132A",
+        "Tiles144",
+        "mossy_sandstone",
+        "water_ripple"
+      ]
+    },
+    "lush-tropical-understory-border": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-anthurium-botany-01",
+        "ph-calathea-orbifolia-01",
+        "ph-pachira-aquatica-01",
+        "ph-fern-02",
+        "ph-shrub-01",
+        "ph-shrub-02"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Grass005",
+        "Moss002",
+        "Ground076"
+      ]
+    },
+    "south-lower-aqueduct-spillway": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-hg-south-spillway",
+        "fab-water-materials"
+      ],
+      "materialIds": [
+        "mossy_sandstone",
+        "large_sandstone_blocks",
+        "Tiles135B",
+        "water_ripple",
+        "Leaking012A"
+      ]
+    },
+    "babylonian-crenellated-parapet": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-hg-crenellated-parapet"
+      ],
+      "materialIds": [
+        "sandstone_blocks_04",
+        "Bricks084",
+        "Tiles135B",
+        "Moss002"
+      ]
+    },
+    "carved-stone-column-pillar": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-doric-order-columns",
+        "sf-corinthian-column"
+      ],
+      "materialIds": [
+        "Travertine001",
+        "large_sandstone_blocks",
+        "Moss002"
+      ]
+    },
+    "sandstone-garden-archway": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-sandstone-archway-gate",
+        "sf-ishtar-gate-babylon"
+      ],
+      "materialIds": [
+        "sandstone_blocks_04",
+        "Bricks084",
+        "Tiles135B",
+        "mossy_sandstone"
+      ]
+    },
+    "assyrian-relief-stele": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-black-obelisk-assyria",
+        "sf-eagle-headed-relief",
+        "sf-winged-spirit-nimrud"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Marble012",
+        "Travertine001"
+      ]
+    },
+    "mesopotamian-terracotta-amphora": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-cleveland-neck-amphora",
+        "sf-ancient-potteries",
+        "ph-antique-ceramic-vase-01",
+        "ph-ceramic-vase-01",
+        "ph-ceramic-vase-03"
+      ],
+      "materialIds": [
+        "terracotta_floor_tiles",
+        "Ground076"
+      ]
+    },
+    "carved-limestone-planter-urn": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-abney-memorial-urn",
+        "ph-planter-pot-clay",
+        "ph-ceramic-pot"
+      ],
+      "materialIds": [
+        "Travertine001",
+        "Tiles144",
+        "Moss002",
+        "LeafSet024"
+      ]
+    },
+    "hanging-brass-oil-lantern": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-brass-diya-lantern",
+        "ph-brass-candleholders",
+        "ph-lantern-01"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Metal008"
+      ]
+    },
+    "cedar-garden-pergola": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-hg-cedar-pergola"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Planks023A",
+        "Metal008",
+        "LeafSet024"
+      ]
+    },
+    "terraced-flowerbed-planter": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-planter-box-01",
+        "ph-planter-box-02",
+        "ph-flower-gazania",
+        "ph-flower-ursinia",
+        "ph-potted-plant-01"
+      ],
+      "materialIds": [
+        "sandstone_blocks_04",
+        "Ground076",
+        "Moss002",
+        "LeafSet024"
+      ]
+    },
+    "carved-bull-head-medallion": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-bull-head"
+      ],
+      "materialIds": [
+        "Metal008",
+        "Metal042A"
+      ]
+    },
+    "chased-brass-water-vessels": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-brass-vase-01",
+        "ph-brass-vase-02",
+        "ph-brass-vase-03",
+        "ph-brass-vase-04",
+        "ph-brass-pot-02"
+      ],
+      "materialIds": [
+        "Metal048A",
+        "Metal008",
+        "Metal042A"
+      ]
+    },
+    "ornate-garden-bench": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-roman-bathhouse-props"
+      ],
+      "materialIds": [
+        "Travertine001",
+        "Marble012",
+        "Moss002"
+      ]
+    },
+    "desert-cliff-foundation-skirt": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-namaqualand-cliff-01",
+        "ph-namaqualand-cliff-02",
+        "ph-namaqualand-boulders-01",
+        "ph-rock-face-01"
+      ],
+      "materialIds": [
+        "sandstone_blocks_08",
+        "old_sandstone_02",
+        "Rock058",
+        "Moss002"
+      ]
+    },
+    "broadleaf-banana-palm-clump": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-calathea-orbifolia-01",
+        "ph-anthurium-botany-01",
+        "ph-pachira-aquatica-01",
+        "ph-potted-plant-04"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Bark012"
+      ]
+    },
+    "mosaic-terrace-walkway-slabs": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-hg-mosaic-walkway"
+      ],
+      "materialIds": [
+        "Tiles143",
+        "Tiles144",
+        "marble_mosaic_tiles",
+        "patterned_terracotta_tiling",
+        "Moss002"
+      ]
+    },
+    "jacaranda-flowering-canopy-tree": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-jacaranda-tree"
+      ],
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ]
+    },
+    "pomegranate-offering-bowl": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-food-pomegranate-01",
+        "ph-brass-goblets",
+        "ph-carved-wooden-plate",
+        "sf-fruit-bowl"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Metal048A",
+        "Metal042A"
+      ]
+    },
+    "stone-aqueduct-sluice-gate": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-hg-sluice-gate"
+      ],
+      "materialIds": [
+        "mossy_sandstone",
+        "Wood051",
+        "Metal008"
+      ]
+    },
+    "terracotta-clay-pots-cluster": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-planter-pot-clay",
+        "ph-ceramic-vase-02",
+        "ph-ceramic-vase-04",
+        "ph-potted-plant-02"
+      ],
+      "materialIds": [
+        "terracotta_floor_tiles",
+        "Ground076",
+        "LeafSet024"
+      ]
+    },
+    "woven-garden-baskets": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wicker-basket-01",
+        "ph-wicker-basket-02"
+      ],
+      "materialIds": [
+        "Wood051",
+        "Fabric030"
+      ]
+    },
+    "bronze-incense-censer": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-brass-diya-lantern",
+        "ph-brass-candleholders"
+      ],
+      "materialIds": [
+        "Metal008",
+        "Metal048A"
+      ]
+    },
+    "mossy-stepping-stones": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-rock-moss-set-01",
+        "ph-sand-rocks-small-01",
+        "ph-stone-01"
+      ],
+      "materialIds": [
+        "mossy_sandstone",
+        "Moss002",
+        "Gravel021"
+      ]
+    },
+    "fallen-blossom-and-leaf-scatter": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-bark-debris-01",
+        "ph-moss-01",
+        "ph-flower-heliophila"
+      ],
+      "materialIds": [
+        "Moss002",
+        "Ground076",
+        "LeafSet024"
+      ]
+    },
+    "terracotta-canal-pipes": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-hg-terracotta-pipes"
+      ],
+      "materialIds": [
+        "terracotta_floor_tiles",
+        "mossy_sandstone",
+        "Leaking012A"
+      ]
+    },
+    "draped-silk-canopy-curtain": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-hg-silk-canopy"
+      ],
+      "materialIds": [
+        "Fabric061",
+        "Fabric030",
+        "Metal042A",
+        "Rope001"
+      ]
+    },
+    "wet-aqueduct-moss-decal": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-hg-wet-decal"
+      ],
+      "materialIds": [
+        "Leaking012A",
+        "Leaking017B",
+        "Moss002",
+        "mossy_sandstone"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1120 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "mcminnville-or",
+  "boardName": "McMinnville OR",
+  "boardNameRu": "Макминнвилл, Орегон",
+  "set": "Adventures: Tales to Amaze",
+  "styleEn": "photorealistic weathered 1950s rural Oregon PBR tabletop diorama, faded red-oxide barn wood, galvanized corrugated steel silos, plowed Willamette Valley loam, dry golden straw bales, rusted farm tractors, lattice steel power pylons, tall autumn cornfields and eerie retro-metallic UFO glow at dusk; Marmoreal & Soho Review-28 tactile realism bar, strictly non-cartoon and non-plastic",
+  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 55 UU = 1.8 m human; tall silos/pylons/trees compressed 0.16-0.22x on far skyline)",
+  "sourcingFile": "sourcing.json",
+  "auditFile": "audit.md",
+  "props": [
+    {
+      "key": "classic-red-gambrel-barn",
+      "nameRu": "Красный амбар с ломаной крышей",
+      "nameEn": "Classic red gambrel barn",
+      "descEn": "weathered 1950s American red-painted gambrel-roof timber barn with faded white gable trim, hayloft door, rusty corrugated roof panels and subtle mud splash at foundation",
+      "descRu": "Состаренный американский красный деревянный амбар 1950-х с ломаной крышей, белой отделкой фронтонов и шиферной кровлей; северный центр",
+      "role": "hero",
+      "zone": "north farmland (gray/pink)",
+      "sizeM": [
+        9.5,
+        13.0,
+        8.2
+      ],
+      "material": "weathered red painted barn siding, corrugated iron roof",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 14000,
+      "placement": "perimeter_north",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "WoodSiding008",
+        "PaintedWood007A",
+        "corrugated_iron"
+      ],
+      "sourcingKeys": [
+        "sf_old_wooden_barn"
+      ]
+    },
+    {
+      "key": "corrugated-grain-silo-pair",
+      "nameRu": "Парные зерновые силосы",
+      "nameEn": "Corrugated grain silo pair",
+      "descEn": "paired cylindrical galvanized corrugated-steel farm grain silos with conical ribbed roofs, vertical exterior steel ladder, chute and weathered rust streaking near base",
+      "descRu": "Парные цилиндрические оцинкованные зерновые силосы с коническими крышами и лестницей рядом с северным и западным амбарами",
+      "role": "hero",
+      "zone": "north & center-west farms",
+      "sizeM": [
+        4.8,
+        4.8,
+        10.5
+      ],
+      "material": "galvanized corrugated steel, oxidized zinc, rust streaks",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 10000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "CorrugatedSteel007A",
+        "CorrugatedSteel009",
+        "Metal063"
+      ],
+      "sourcingKeys": [
+        "is_corrugated_grain_bin",
+        "is_silo_with_legs"
+      ]
+    },
+    {
+      "key": "green-quonset-barn",
+      "nameRu": "Зелёный арочный ангар-амбар",
+      "nameEn": "Green Quonset corrugated barn",
+      "descEn": "curved-roof 1950s dark-green painted corrugated-steel Quonset farm barn with rusted seam bolts, timber end-wall double doors and gravel apron",
+      "descRu": "Арочный тёмно-зелёный амбар-ангар Quonset с гофрированной обшивкой на северо-восточной ферме со скетча",
+      "role": "hero",
+      "zone": "northeast farm (pink/gray-dark)",
+      "sizeM": [
+        8.5,
+        12.0,
+        5.2
+      ],
+      "material": "painted corrugated steel, rust seams, aged wood doors",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 10000,
+      "placement": "perimeter_north",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "CorrugatedSteel007A",
+        "rusty_corrugated_iron",
+        "PaintedWood007A"
+      ],
+      "sourcingKeys": [
+        "is_quonset_hut_barn",
+        "is_arch_storage_barn"
+      ]
+    },
+    {
+      "key": "oregon-two-story-farmhouse",
+      "nameRu": "Орегонский двухэтажный фермерский дом",
+      "nameEn": "1950s Oregon two-story farmhouse",
+      "descEn": "classic 1950s Willamette Valley clapboard two-story wooden farmhouse with wraparound timber porch, pitched metal roof, red brick chimney and warm tungsten window glow",
+      "descRu": "Двухэтажный деревянный фермерский дом 1950-х с верандой, кирпичной трубой и тёплым светом в окнах; северный периметр",
+      "role": "hero",
+      "zone": "north homestead",
+      "sizeM": [
+        9.0,
+        10.5,
+        7.6
+      ],
+      "material": "weathered white clapboard siding, corrugated metal roof, red brick chimney",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 16000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "WoodSiding005",
+        "corrugated_iron",
+        "Bricks097"
+      ],
+      "sourcingKeys": [
+        "is_farmhouse_porch"
+      ]
+    },
+    {
+      "key": "steel-transmission-pylon",
+      "nameRu": "Стальная решётчатая опора ЛЭП",
+      "nameEn": "Steel lattice transmission pylon",
+      "descEn": "tall 1950s riveted galvanized-steel lattice electrical transmission pylon with cross-arms, ceramic suspension insulators and subtle oxidized patina on the eastern farmland ridge",
+      "descRu": "Высокая стальная решётчатая опора ЛЭП с восточного края скетча — доминанта правого фланга и источник искровых наводок от НЛО",
+      "role": "hero",
+      "zone": "east ridge (orange)",
+      "sizeM": [
+        4.2,
+        4.2,
+        14.0
+      ],
+      "material": "galvanized structural steel, rust patina, ceramic insulators",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 12000,
+      "placement": "perimeter_east",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "Metal009",
+        "rust_coarse_01"
+      ],
+      "sourcingKeys": [
+        "is_transmission_tower_132kv"
+      ]
+    },
+    {
+      "key": "vintage-1950s-tractor",
+      "nameRu": "Фермерский трактор 1950-х",
+      "nameEn": "Vintage 1950s farm tractor",
+      "descEn": "weathered mid-century open-cab row-crop farm tractor with oversized mud-caked rear lugged tires, rusted exhaust stack, faded enamel hood and warm yellow headlights",
+      "descRu": "Ретро-трактор 1950-х с крупными грязными колёсами и тёплыми фарами (варианты покраски: зелёный СЗ, оранжевый центр, красный ЮВ)",
+      "role": "hero",
+      "zone": "farmland roads (nw/n/se)",
+      "sizeM": [
+        2.1,
+        3.6,
+        2.2
+      ],
+      "material": "faded painted steel, caked mud rubber tires, rusty exhaust",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 10000,
+      "placement": "perimeter_west",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal063",
+        "PaintedWood007A",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "sf_vintage_tractor"
+      ]
+    },
+    {
+      "key": "flatbed-hay-farm-truck",
+      "nameRu": "Фермерский грузовик с сеном",
+      "nameEn": "1950s flatbed hay farm truck",
+      "descEn": "dusty 1950s teal-blue farm pickup truck fitted with timber side racks piled high with rectangular straw hay bales, faded fenders and lit warm halogen headlights",
+      "descRu": "Пыльный сине-бирюзовый фермерский грузовик 1950-х с деревянными бортами, гружёный тюками сена на западной дороге со скетча",
+      "role": "animated",
+      "zone": "west hay field (blue)",
+      "sizeM": [
+        2.2,
+        5.4,
+        2.4
+      ],
+      "material": "faded teal enamel steel, weathered planks, straw bales",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 11000,
+      "placement": "perimeter_west",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal063",
+        "PaintedWood007A",
+        "Planks023A"
+      ],
+      "sourcingKeys": [
+        "is_pickup_truck_open",
+        "is_grain_trailer_red"
+      ]
+    },
+    {
+      "key": "martian-flying-saucer",
+      "nameRu": "Летающая тарелка пришельцев 1950-х",
+      "nameEn": "1950s Martian flying saucer",
+      "descEn": "iconic 1950s McMinnville Trent-photo metallic flying saucer crafted from brushed riveted aluminum plates, upper observation dome, subtle panel scorching and recessed eerie emerald-cyan ventral beam ports, hovering at a 12-degree tilt",
+      "descRu": "Культовая клёпаная алюминиевая летающая тарелка 1950-х (отсылка к фото Трента из Макминнвилла), зависшая под наклоном 12° над СВ кукурузным полем",
+      "role": "animated",
+      "zone": "northeast sky (gray-dark)",
+      "sizeM": [
+        6.5,
+        6.5,
+        2.4
+      ],
+      "material": "brushed riveted aluminum, dark blued steel seams, glass viewport",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 8000,
+      "placement": "perimeter_northeast",
+      "acquisition": "custom_tripo",
+      "materialIds": [
+        "Metal012",
+        "Metal038",
+        "MetalPlates013"
+      ],
+      "sourcingKeys": [
+        "custom_martian_flying_saucer"
+      ]
+    },
+    {
+      "key": "cornfield-stalk-clump",
+      "nameRu": "Кластер высоких кукурузных стеблей",
+      "nameEn": "Tall cornfield stalk cluster",
+      "descEn": "dense realistic rows of mature late-summer Oregon corn stalks with dry rustling leaves, golden tassels, husked ears and swirled bent stalks along crop-circle perimeter edges",
+      "descRu": "Плотные ряды высокой кукурузы с сухими листьями и примятыми по спирали краями у периметра кругов на полях",
+      "role": "animated",
+      "zone": "all crop-field perimeters",
+      "sizeM": [
+        2.8,
+        2.8,
+        2.3
+      ],
+      "material": "dry green-ochre corn leaves, fibrous stalks, dark loam",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_all",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "LeafSet024",
+        "Grass005",
+        "Ground106",
+        "burned_ground_01"
+      ],
+      "sourcingKeys": [
+        "proc_cornfield_rows",
+        "reuse_ph_grass_medium_02"
+      ]
+    },
+    {
+      "key": "stacked-straw-hay-bales",
+      "nameRu": "Штабель прямоугольных тюков сена",
+      "nameEn": "Stacked rectangular straw hay bales",
+      "descEn": "weathered golden-ochre rectangular straw hay bales bound with rough sisal twine, loose stray stalks scattered on dry harvested stubble",
+      "descRu": "Связанные шпагатом прямоугольные тюки золотистого сена на западном и юго-восточном полях со скетча",
+      "role": "dressing",
+      "zone": "west & southeast fields",
+      "sizeM": [
+        1.8,
+        1.4,
+        1.1
+      ],
+      "material": "dry golden straw, sisal twine",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "ThatchedRoof001A",
+        "Ground106"
+      ],
+      "sourcingKeys": [
+        "sf_rustic_hay_bales",
+        "is_arch_storage_barn"
+      ]
+    },
+    {
+      "key": "post-and-rail-farm-fence",
+      "nameRu": "Фермерская жердевая изгородь",
+      "nameEn": "Split post-and-rail farm fence",
+      "descEn": "sun-bleached silvered cedar three-rail American farm fence sections with rough-hewn posts, leaning slightly along muddy dirt country lanes",
+      "descRu": "Выцветшая деревянная трёхжердевая изгородь вдоль просёлочных дорог и пастбищ (низкий профиль допустим на краях)",
+      "role": "backdrop",
+      "zone": "road borders & pastures",
+      "sizeM": [
+        3.6,
+        0.25,
+        1.2
+      ],
+      "material": "sun-bleached cedar timber",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 2200,
+      "placement": "perimeter_all",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "weathered_plank_siding",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "is_post_and_rail_fence"
+      ]
+    },
+    {
+      "key": "rural-water-tower",
+      "nameRu": "Сельская водонапорная башня",
+      "nameEn": "Rural steel water tower",
+      "descEn": "elevated riveted steel municipal farm-town water tower on cross-braced iron trestle legs with weathered grey paint and rust stains along the far northern horizon",
+      "descRu": "Высокая клёпаная водонапорная башня на ферменных опорах для дальнего северного горизонта Орегона",
+      "role": "backdrop",
+      "zone": "north skyline",
+      "sizeM": [
+        5.5,
+        5.5,
+        13.5
+      ],
+      "material": "riveted painted steel, rust streaking",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 10000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "CorrugatedSteel007A",
+        "WoodSiding008"
+      ],
+      "sourcingKeys": [
+        "is_water_tower"
+      ]
+    },
+    {
+      "key": "combine-harvester-unit",
+      "nameRu": "Зерноуборочный комбайн",
+      "nameEn": "Mid-century grain combine harvester",
+      "descEn": "dusty faded-orange grain combine harvester with front cutting header, unloading auger pipe and caked harvest chaff parked beside the northern silos",
+      "descRu": "Пыльный оранжево-красный комбайн с жаткой у северных зерновых силосов со скетча",
+      "role": "hero",
+      "zone": "north farmyard (gray)",
+      "sizeM": [
+        3.6,
+        6.2,
+        3.3
+      ],
+      "material": "faded orange enamel metal, dusty steel, rubber tires",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_north",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal063",
+        "rust_coarse_01",
+        "PaintedWood007A"
+      ],
+      "sourcingKeys": [
+        "is_combine_harvester"
+      ]
+    },
+    {
+      "key": "farm-yard-pole-lamp",
+      "nameRu": "Дворовый фонарь на столбе",
+      "nameEn": "Farmyard timber pole yard lamp",
+      "descEn": "tall creosote timber pole mounted with a galvanized gooseneck enamel shade yard lamp casting warm amber tungsten light across the red barn apron",
+      "descRu": "Фермерский прожектор с эмалированным плафоном на деревянном столбе — носитель тёплого света у северного амбара",
+      "role": "animated",
+      "zone": "north barn yard",
+      "sizeM": [
+        0.7,
+        0.7,
+        5.2
+      ],
+      "material": "creosote timber, galvanized steel, warm glass bulb",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph_street_lamp_02"
+      ]
+    },
+    {
+      "key": "vintage-farm-windmill",
+      "nameRu": "Стальной фермерский ветряк",
+      "nameEn": "1950s steel lattice farm windmill",
+      "descEn": "tall galvanized steel four-legged American farm water-pumping windmill with multi-blade rotor wheel and sheet-metal tail vane rotating lazily in the Oregon twilight breeze",
+      "descRu": "Американский решётчатый ветряк-водокачка с вращающимся в ветре многолопастным колесом на западном/северо-западном периметре",
+      "role": "animated",
+      "zone": "northwest/west pasture",
+      "sizeM": [
+        2.8,
+        2.8,
+        10.5
+      ],
+      "material": "galvanized weathered steel, rust joints",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 7500,
+      "placement": "perimeter_west",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Metal063",
+        "Metal009",
+        "rust_coarse_01"
+      ],
+      "sourcingKeys": [
+        "proc_farm_windmill"
+      ]
+    },
+    {
+      "key": "wooden-utility-shed",
+      "nameRu": "Деревянный хозсарай",
+      "nameEn": "Weathered wooden farm utility shed",
+      "descEn": "small leaning timber farm tool shed with mismatched corrugated sheet roofing, weathered gray boards and rusty hinges",
+      "descRu": "Небольшой потемневший деревянный хозсарай с гофрированной крышей возле северной и юго-западной ферм",
+      "role": "backdrop",
+      "zone": "north & southwest yards",
+      "sizeM": [
+        3.5,
+        4.5,
+        3.2
+      ],
+      "material": "weathered wood planks, rusty corrugated iron",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 6000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "weathered_plank_siding",
+        "worn_corrugated_iron"
+      ],
+      "sourcingKeys": [
+        "sf_old_wooden_shed"
+      ]
+    },
+    {
+      "key": "chicken-coop-run",
+      "nameRu": "Курятник с проволочным загоном",
+      "nameEn": "Timber chicken coop with wire run",
+      "descEn": "rustic timber farmhouse chicken coop with nesting box roof, chicken-wire mesh fenced enclosure and scattered straw bedding",
+      "descRu": "Деревянный курятник с сетчатым выгулом у жилого фермерского двора",
+      "role": "dressing",
+      "zone": "north homestead yard",
+      "sizeM": [
+        2.4,
+        3.6,
+        1.8
+      ],
+      "material": "weathered wood siding, galvanized chicken wire, corrugated roof",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "WoodSiding008",
+        "Fence007A",
+        "corrugated_iron"
+      ],
+      "sourcingKeys": [
+        "is_chicken_coop"
+      ]
+    },
+    {
+      "key": "horizontal-fuel-storage-tank",
+      "nameRu": "Горизонтальная цистерна ГСМ",
+      "nameEn": "Horizontal farm fuel storage tank",
+      "descEn": "elevated cylindrical riveted-steel farm diesel storage tank on welded iron A-frame legs with rubber gravity hose and faded silver-rust paint, matching the tank next to the north red barn",
+      "descRu": "Горизонтальная фермерская топливная цистерна на подставках прямо рядом с красным амбаром (видна на скетче)",
+      "role": "dressing",
+      "zone": "north red barn apron",
+      "sizeM": [
+        1.6,
+        3.2,
+        2.0
+      ],
+      "material": "weathered silver-painted steel, rust stains",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_north",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal063",
+        "MetalPlates013"
+      ],
+      "sourcingKeys": [
+        "ph_propane_tank"
+      ]
+    },
+    {
+      "key": "tandem-grain-trailer",
+      "nameRu": "Двухосный зерновой прицеп",
+      "nameEn": "Tandem-axle grain trailer",
+      "descEn": "dusty red-painted steel farm grain trailer with chipped paint, mud-spattered tandem wheels and steel hitch tongue parked beside barn",
+      "descRu": "Фермерский прицеп для зерна и сена с облупившейся красной краской на северном и западном флангах",
+      "role": "dressing",
+      "zone": "west & north farmyards",
+      "sizeM": [
+        2.3,
+        4.8,
+        2.2
+      ],
+      "material": "chipped red enamel steel, muddy rubber tires",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 6500,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "PaintedWood007A",
+        "Metal063",
+        "Planks023A"
+      ],
+      "sourcingKeys": [
+        "is_grain_trailer_red"
+      ]
+    },
+    {
+      "key": "hay-baler-implement",
+      "nameRu": "Пресс-подборщик сена",
+      "nameEn": "Vintage square hay baler",
+      "descEn": "mid-century trailed square hay baler with iron pickup tines, chute holding a bound straw bale and weathered red paint",
+      "descRu": "Прицепной пресс-подборщик с выходящим тюком сена на западной полосе покоса",
+      "role": "dressing",
+      "zone": "west hay field",
+      "sizeM": [
+        2.4,
+        4.4,
+        1.8
+      ],
+      "material": "weathered painted steel, straw, iron chains",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 7000,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "ThatchedRoof001A"
+      ],
+      "sourcingKeys": [
+        "is_hay_baler"
+      ]
+    },
+    {
+      "key": "galvanized-oil-drum",
+      "nameRu": "Ржавые топливные бочки",
+      "nameEn": "Rusted steel oil drums",
+      "descEn": "dented 55-gallon steel oil and fuel drums with chipped oxide paint, oil stains and rusted rims grouped beside the barn wall",
+      "descRu": "Помятые ржавые 200-литровые топливные бочки у гаражей и навесов",
+      "role": "dressing",
+      "zone": "north & east yards",
+      "sizeM": [
+        0.6,
+        0.6,
+        0.9
+      ],
+      "material": "rusted painted sheet steel",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2000,
+      "placement": "perimeter_east",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "rust_coarse_01"
+      ],
+      "sourcingKeys": [
+        "ph_barrel_01"
+      ]
+    },
+    {
+      "key": "autumn-oak-windbreak-tree",
+      "nameRu": "Осенние дубы лесополосы",
+      "nameEn": "Oregon autumn oak windbreak tree",
+      "descEn": "broad gnarled Willamette Valley oak tree with muted russet-ochre and olive-brown late-autumn foliage lining farm fence windbreaks",
+      "descRu": "Раскидистые орегонские дубы в сдержанной осенней охре и оливке вдоль границ полей (на ЮЗ/ЮВ за рамкой — только вне створа клеток)",
+      "role": "animated",
+      "zone": "farm windbreaks (nw/ne/e)",
+      "sizeM": [
+        5.5,
+        5.5,
+        8.0
+      ],
+      "material": "rough oak bark, autumn ochre-olive leaf cards",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 45000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph_island_tree_01",
+        "reuse_fab_ai_allowed_vfx_foliage"
+      ]
+    },
+    {
+      "key": "dry-pine-shelterbelt-tree",
+      "nameRu": "Орегонская дугласова сосна",
+      "nameEn": "Pacific Northwest Douglas fir pine",
+      "descEn": "tall dark-needle Pacific Northwest conifer framing the northern Oregon valley horizon and framing the hovering flying saucer silhouette",
+      "descRu": "Высокая тёмная тихоокеанская сосна на дальнем СЗ/СВ горизонте, обрамляющая силуэт тарелки НЛО",
+      "role": "animated",
+      "zone": "north horizon shelterbelt",
+      "sizeM": [
+        4.2,
+        4.2,
+        11.0
+      ],
+      "material": "knotted pine bark, dark conifer needles",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 45000,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "knotted_pine_bark",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph_pine_tree_01"
+      ]
+    },
+    {
+      "key": "pumpkin-patch-cluster",
+      "nameRu": "Грядка осенних тыкв",
+      "nameEn": "Harvest pumpkin patch cluster",
+      "descEn": "organic cluster of ribbed field pumpkins in muted burnt-orange and dusty ochre resting on dry soil with tangled vines, matching the SE corner of the sketch",
+      "descRu": "Осенние тыквы на сухой почве в юго-восточном углу поля со скетча (низкий профиль — безопасно для ЮВ кромки <=25 UU)",
+      "role": "dressing",
+      "zone": "southeast patch (yellow)",
+      "sizeM": [
+        1.8,
+        1.8,
+        0.45
+      ],
+      "material": "matte ribbed pumpkin skin, dry vines, soil",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_south_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Ground106",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "is_pumpkin"
+      ]
+    },
+    {
+      "key": "wooden-apple-orchard-crates",
+      "nameRu": "Ящики с урожаем и яблоками",
+      "nameEn": "Wooden orchard harvest crates",
+      "descEn": "slatted pine orchard harvest crates stacked on dry earth beside the SE pumpkin patch, several overflowing with dark red Willamette Valley apples",
+      "descRu": "Реечные деревянные ящики с урожаем у ЮВ делянки (низкая раскладка в 1 ярус на южном краю <=18 UU)",
+      "role": "dressing",
+      "zone": "southeast patch (yellow)",
+      "sizeM": [
+        1.1,
+        0.9,
+        0.55
+      ],
+      "material": "weathered slatted pine wood",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2500,
+      "placement": "perimeter_south_near",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "reuse_ph_wooden_crate_02",
+        "is_crate_of_apples"
+      ]
+    },
+    {
+      "key": "power-line-wooden-pole",
+      "nameRu": "Деревянный столб ЛЭП",
+      "nameEn": "Rural wooden utility power pole",
+      "descEn": "creosote-stained timber utility pole with wooden crossarm, glass pin insulators and sagging power cables running along the rural Oregon highway edge",
+      "descRu": "Деревянные столбы сельской электросети с провисшими проводами вдоль северной и восточной границ",
+      "role": "backdrop",
+      "zone": "north & east road verge",
+      "sizeM": [
+        1.6,
+        0.6,
+        9.2
+      ],
+      "material": "creosote wood pole, rusted brackets, glass insulators",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_east",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "Metal063"
+      ],
+      "sourcingKeys": [
+        "ph_electricity_poles"
+      ]
+    },
+    {
+      "key": "pole-mounted-transformer",
+      "nameRu": "Столбовой трансформатор",
+      "nameEn": "Pole-mounted distribution transformer",
+      "descEn": "cylindrical weathered grey-steel electrical transformer drum with porcelain high-voltage bushings mounted near the top of the farm utility pole",
+      "descRu": "Столбовой цилиндрический трансформатор на опоре ЛЭП — источник слабых синих искр при наводке от НЛО",
+      "role": "dressing",
+      "zone": "east utility pole",
+      "sizeM": [
+        0.7,
+        0.7,
+        1.1
+      ],
+      "material": "weathered grey painted steel, porcelain bushings",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_east",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "is_pole_transformer"
+      ]
+    },
+    {
+      "key": "rural-curbside-mailbox",
+      "nameRu": "Сельский почтовый ящик США",
+      "nameEn": "1950s US rural curbside mailbox",
+      "descEn": "dented galvanized sheet-metal rounded rural American mailbox with faded red signal flag mounted on a crooked weathered cedar post at the gravel driveway",
+      "descRu": "Классический американский закруглённый сельский почтовый ящик с красным флажком у съезда к ферме",
+      "role": "dressing",
+      "zone": "west & south roadside",
+      "sizeM": [
+        0.35,
+        0.65,
+        1.2
+      ],
+      "material": "oxidized galvanized metal, weathered cedar post",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 1800,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "is_curbside_mailbox"
+      ]
+    },
+    {
+      "key": "barn-sliding-door-module",
+      "nameRu": "Откатные ворота амбара",
+      "nameEn": "Sliding timber barn door",
+      "descEn": "cross-braced red-stained timber sliding barn door hanging from forged iron roller track, propped slightly open to spill warm amber interior light",
+      "descRu": "Приоткрытые откатные амбарные ворота с кованым рельсом, выпускающие тёплый янтарный свет на грунт",
+      "role": "dressing",
+      "zone": "north barn facade",
+      "sizeM": [
+        2.6,
+        0.2,
+        3.0
+      ],
+      "material": "red-stained barn planks, forged iron rail",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2500,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "WoodSiding008",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "is_barn_sliding_door"
+      ]
+    },
+    {
+      "key": "wooden-farm-wheelbarrow",
+      "nameRu": "Деревянная фермерская тачка",
+      "nameEn": "Traditional wooden farm wheelbarrow",
+      "descEn": "weathered plank wooden wheelbarrow with iron-rimmed spoked wheel and dried dirt crust parked beside the utility shed",
+      "descRu": "Старая деревянная тачка с железным ободом у хозсарая и тыквенного участка",
+      "role": "dressing",
+      "zone": "north & southeast yards",
+      "sizeM": [
+        0.75,
+        1.45,
+        0.72
+      ],
+      "material": "weathered wood planks, forged iron wheel",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_south_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Ground076"
+      ],
+      "sourcingKeys": [
+        "is_wooden_wheelbarrow"
+      ]
+    },
+    {
+      "key": "rusty-tractor-tire-pile",
+      "nameRu": "Стопка старых тракторных шин",
+      "nameEn": "Muddy tractor tire stack",
+      "descEn": "weathered cracked black rubber farm tires dusted with dry Oregon loam, stacked flat beside the barn fence (height <= 18 UU safe for near edges)",
+      "descRu": "Потрескавшиеся старые тракторные шины в сухой грязи у забора (низкий профиль <=18 UU)",
+      "role": "dressing",
+      "zone": "west & south edges",
+      "sizeM": [
+        1.2,
+        1.2,
+        0.6
+      ],
+      "material": "aged matte rubber, dried mud",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_south_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "brown_mud_dry"
+      ],
+      "sourcingKeys": [
+        "ph_old_tyre"
+      ]
+    },
+    {
+      "key": "stacked-felled-logs",
+      "nameRu": "Штабель спиленных брёвен",
+      "nameEn": "Stacked felled timber logs",
+      "descEn": "rough-barked felled fir logs stacked horizontally along the far-west roadside edge of the sketch, subtle moss on shaded bark",
+      "descRu": "Штабель спиленных брёвен на крайнем западном обрезе скетча рядом с сеновозом",
+      "role": "dressing",
+      "zone": "far-west roadside (blue/violet)",
+      "sizeM": [
+        2.8,
+        1.4,
+        0.75
+      ],
+      "material": "rough fir bark, damp moss",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_west",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "reuse_ph_dead_tree_trunk"
+      ]
+    },
+    {
+      "key": "dirt-road-rut-and-crop-scorch-decal",
+      "nameRu": "Декали колей и выжженных кругов",
+      "nameEn": "Dirt ruts and crop-scorch decals",
+      "descEn": "DBuffer ground decals blending muddy tractor tire ruts, scattered straw chaff, roadside pebbles and faintly scorched circular earth marks beneath the UFO flight path",
+      "descRu": "Наземные DBuffer-декали колёсных колей, рассыпанной соломы и выжженных кругов от посадки НЛО",
+      "role": "dressing",
+      "zone": "all perimeter aprons",
+      "sizeM": [
+        4.5,
+        4.5,
+        0.05
+      ],
+      "material": "dry mud, scorched earth, scattered straw",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 1200,
+      "placement": "perimeter_south_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "brown_mud_dry",
+        "burned_ground_01",
+        "ThatchedRoof001A",
+        "Gravel021"
+      ],
+      "sourcingKeys": [
+        "proc_dirt_scorch_decals",
+        "reuse_ph_rock_07"
+      ]
+    },
+    {
+      "key": "vintage-farm-lantern",
+      "nameRu": "Фермерский керосиновый фонарь",
+      "nameEn": "Vintage kerosene farm lantern",
+      "descEn": "weathered metal hurricane kerosene lantern with warm glowing glass chimney hung on a timber post at the SE pumpkin patch",
+      "descRu": "Металлический керосиновый фонарь на столбе у ЮВ угла — практический носитель se-pumpkin-farm-lantern",
+      "role": "animated",
+      "zone": "southeast farm corner",
+      "sizeM": [
+        0.25,
+        0.25,
+        0.42
+      ],
+      "material": "weathered iron, brass burner, warm glass",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_southeast",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph_lantern_01"
+      ]
+    },
+    {
+      "key": "wooden-water-barrel",
+      "nameRu": "Деревянная бочка для дождевой воды",
+      "nameEn": "Wooden rain water barrel",
+      "descEn": "weathered oak-stave rain catch barrel banded with rusty wrought-iron hoops standing under the barn gutter downspout",
+      "descRu": "Деревянная дождевая бочка с ржавыми обручами под водостоком северного амбара",
+      "role": "dressing",
+      "zone": "north barn eaves",
+      "sizeM": [
+        0.68,
+        0.68,
+        0.92
+      ],
+      "material": "weathered oak staves, rusty iron hoops",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_north",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "reuse_ph_wooden_barrels_01"
+      ]
+    },
+    {
+      "key": "wooden-ladder-barn",
+      "nameRu": "Приставная лестница амбара",
+      "nameEn": "Weathered wooden barn ladder",
+      "descEn": "tall worn pine farm ladder leaning against the red barn hayloft door",
+      "descRu": "Деревянная приставная лестница у сеновала красного амбара",
+      "role": "dressing",
+      "zone": "north red barn",
+      "sizeM": [
+        0.55,
+        0.2,
+        3.6
+      ],
+      "material": "weathered pine wood",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 1600,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Planks023A",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph_wooden_ladder"
+      ]
+    },
+    {
+      "key": "rusted-wheel-rim-scrap",
+      "nameRu": "Ржавые колёсные диски",
+      "nameEn": "Rusted farm wheel rim scrap",
+      "descEn": "corroded steel tractor wheel rims half-buried in dry weeds alongside the farm shed",
+      "descRu": "Проржавевшие металлические ободья колёс в бурьяне у сарая (высота <=12 UU)",
+      "role": "dressing",
+      "zone": "west & south edges",
+      "sizeM": [
+        0.65,
+        0.65,
+        0.28
+      ],
+      "material": "heavily rusted steel",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 1800,
+      "placement": "perimeter_south_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "rust_coarse_01"
+      ],
+      "sourcingKeys": [
+        "ph_rusted_wheel_rim_01"
+      ]
+    },
+    {
+      "key": "galvanized-watering-can",
+      "nameRu": "Оцинкованная садовая лейка",
+      "nameEn": "Galvanized steel watering can",
+      "descEn": "dented vintage galvanized metal watering can sitting by the farmhouse porch steps",
+      "descRu": "Винтажная оцинкованная лейка у ступеней фермерского дома",
+      "role": "dressing",
+      "zone": "north farmhouse porch",
+      "sizeM": [
+        0.28,
+        0.52,
+        0.36
+      ],
+      "material": "galvanized zinc metal",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 1600,
+      "placement": "perimeter_north",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "MetalPlates013"
+      ],
+      "sourcingKeys": [
+        "ph_watering_can"
+      ]
+    },
+    {
+      "key": "farm-gas-jerrycan",
+      "nameRu": "Канистра для топлива",
+      "nameEn": "Weathered metal fuel jerrycan",
+      "descEn": "scratched red-oxide 1950s steel fuel jerrycan resting beside the tractor and horizontal diesel tank",
+      "descRu": "Потёртая металлическая канистра ГСМ возле трактора и топливной цистерны",
+      "role": "dressing",
+      "zone": "north & west yards",
+      "sizeM": [
+        0.22,
+        0.36,
+        0.48
+      ],
+      "material": "chipped red-painted steel",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 1500,
+      "placement": "perimeter_west",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal063",
+        "PaintedWood007A"
+      ],
+      "sourcingKeys": [
+        "ph_metal_jerrycan"
+      ]
+    },
+    {
+      "key": "crop-circle-alien-pylon-beacon",
+      "nameRu": "Инопланетный маяк-зонд поля",
+      "nameEn": "1950s alien field pylon beacon",
+      "descEn": "retro-1950s tripod alien field sensor beacon crafted from tarnished brass rings, blued steel fins and a faintly pulsing emerald vacuum-tube core planted in scorched soil",
+      "descRu": "Ретро-футуристичный треногий зонд пришельцев 1950-х с тусклым изумрудным свечением на СВ-периметре (отсылка к механике Alien Fields)",
+      "role": "animated",
+      "zone": "northeast alien field",
+      "sizeM": [
+        0.75,
+        0.75,
+        1.55
+      ],
+      "material": "tarnished brass, blued steel, glowing glass tube",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 4000,
+      "placement": "perimeter_northeast",
+      "acquisition": "custom_tripo",
+      "materialIds": [
+        "Metal048A",
+        "Metal038",
+        "burned_ground_01"
+      ],
+      "sourcingKeys": [
+        "custom_alien_field_beacon"
+      ]
+    }
+  ]
+}

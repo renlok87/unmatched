@@ -1,0 +1,63 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "the-bronze",
+  "boardName": "The Bronze",
+  "boardNameRu": "Клуб «Бронза»",
+  "set": "Buffy the Vampire Slayer",
+  "boardId": "scraped-10",
+  "deTopology": {
+    "field": "TheBronze",
+    "cells": 35,
+    "zones": 6,
+    "zoneKeys": [
+      "green",
+      "green-dark",
+      "red",
+      "pink",
+      "violet",
+      "violet-dark"
+    ]
+  },
+  "heroes": [
+    "Angel",
+    "Buffy",
+    "Spike",
+    "Willow"
+  ],
+  "whyChosenRu": "Культовый ночной рок-клуб Саннидейла в переоборудованном кирпичном складе (набор Buffy the Vampire Slayer): разрез объединяет неоново-алый танцпол, сцену живой группы с барабанами и стеками Marshall, верхнюю галерею-мезонин, бильярдный лаунж и бар — в резком контрасте с ночным кладбищем Саннидейла на западе и мокрым переулком с мусорными контейнерами и пожарной лестницей на юге.",
+  "moodRu": "Фотореалистичная полуночная неоново-готическая PBR-диорама альтернативного клуба 1990-х: закопчённый красный складской кирпич и стальные фермы софитов, светящаяся неоновая вывеска THE BRONZE, деревянный настил сцены с ударной установкой, гитарным комбо Marshall и микрофоном, зелёное сукно бильярдного стола под витражной лампой, потёртая барная стойка с кранами и хромированными табуретами, плюшевые бордовые диваны — а за кирпичной стеной на западе стелется изумрудный лунный туман кладбища Саннидейла с наклонёнными гранитными надгробиями, каменными крестами, кованой оградой и кирпичным домом с чёрными пожарными балконами.",
+  "paletteHex": [
+    "#BF3076",
+    "#529668",
+    "#0A5E63",
+    "#7E639C",
+    "#D65645",
+    "#521536",
+    "#FF4D6A",
+    "#4CE09B"
+  ],
+  "lightingRu": "Схема Marmoreal (1 направленный холодный лунный ключ 3.1 lux [-55,30,0] + SkyLight 2.2 + строго 6 точечных источников без теней при EV100=2.05): 1 общий ночной купол (sunnydale-midnight-fill, 180 cd) + 5 практических очагов вне рамки (малиновый неон западного дома west-tenement-neon-magenta 52 cd, изумрудная лунная дымка СЗ кладбища nw-cemetery-mist-emerald 42 cd, тёплая лампа бильярда и бара north-lounge-billiard-amber 54 cd, алые сценические прожекторы PAR east-stage-crimson-par 64 cd и прохладный бирюзовый фонарь южного переулка se-alley-sodium-lamp 44 cd). Калиброванные 6 зон устраняют риск violet↔violet-dark (23.49 → 36.43) и держат ΔE76 ≥ 36.12.",
+  "backdropRu": "Рекомендуемый режим — lit3d (по образцу Баскервиль-холла и Сарпедона P8) ради объёмного параллакса кирпичного склада клуба, сценических ферм с софитами, мезонинного балкона, западного дома с пожарными лестницами и объёмных надгробий кладбища Саннидейла; южная кромка переулка строго ≤ 25 UU над Z=0. Профиль отката — paste.",
+  "scopeNoteRu": "Полный визуальный аудит эскиза, каталог 38 фотореалистичных PBR-пропсов и реестр живых проверенных бесплатных CC0/CC-BY ассетов (2026-12-04; 1 кастомный скульпт — скорбящий каменный ангел кладбища Саннидейла). Топология графа (35 клеток, 6 зон) и профиль UE5 ещё не заведены; status.json не создаётся до 3D-производства.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/V4Y0JM2LzZaJrUnl6mKoH.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "blueprint": {
+    "updatedAt": "2026-12-04",
+    "benchmark": "Marmoreal (ENV-U16) + Soho Review-28 wet-night + Baskerville Manor lit3d",
+    "recommendedBackdropMode": "lit3d",
+    "fallbackBackdropMode": "paste",
+    "pointLightBudget": 6,
+    "propCounts": {
+      "total": 38,
+      "p0": 13,
+      "p1": 15,
+      "p2": 10,
+      "customTripoShortlist": 1
+    },
+    "audioTonic": "A (A Minor / A Phrygian 1990s shoegaze/alt-rock bass pulse + nocturnal graveyard wind, 102-112 BPM)",
+    "ambientPointSfxMax": 3
+  }
+}

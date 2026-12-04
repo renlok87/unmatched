@@ -1,0 +1,590 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "marmoreal",
+  "boardName": "Marmoreal",
+  "boardNameRu": "Мармореаль",
+  "set": "Battle of Legends, Volume One",
+  "heroes": [
+    "King Arthur",
+    "Alice",
+    "Medusa",
+    "Sinbad"
+  ],
+  "updatedAt": "2026-12-04",
+  "visualBenchmark": {
+    "role": "gold_reference",
+    "referenceEvidence": "docs/game-design/evidence/GD-058/marmoreal-paste-2026-10-08/README.md",
+    "ue5Profile": "unreal/Unmatched/Config/ArtBoards/S08ArtBoardProfiles.json (marmoreal-original / marmoreal-night)",
+    "ue5Layout": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/marmoreal.layout.json",
+    "backdropMode": "paste (ENV-U16 default) + lit3d (-NoConceptPaste fallback)",
+    "heightFactor": 0.3,
+    "noAiPolicy": "strict — Megaplant_Library (Yoshino Cherry NoAI) and StyleHex_Studio (NoAI) are strictly excluded from AI/automated reference pipelines; only AI-allowed Fab packs and CC0 Poly Haven / AmbientCG assets are used."
+  },
+  "excludedNoAiPacks": [
+    {
+      "id": "megaplant-yoshino-cherry",
+      "source": "Fab / Quixel Megaplants",
+      "listingUrl": "https://www.fab.com/listings/97f6cdb0-810d-470d-9e3a-3c9f059e6763",
+      "reason": "NoAI license restriction (user-only manual variant; excluded from automated/AI benchmark)"
+    },
+    {
+      "id": "stylehex-stylized-rocks",
+      "source": "Fab / StyleHex Studio",
+      "reason": "NoAI license restriction (excluded from automated/AI benchmark)"
+    }
+  ],
+  "reusedProjectAssets": [
+    {
+      "key": "envkit-marmoreal-portal",
+      "title": "SM_Env_Portal",
+      "sourceLibrary": "Project EnvKit",
+      "existingUnrealPackage": "/Game/EnvKit/Marmoreal/SM_Env_Portal",
+      "license": "Project-Owned",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "palace-garden-portal"
+      ]
+    },
+    {
+      "key": "envkit-marmoreal-backwall-centre",
+      "title": "SM_Env_BackWall_Centre",
+      "sourceLibrary": "Project EnvKit",
+      "existingUnrealPackage": "/Game/EnvKit/Marmoreal/SM_Env_BackWall_Centre",
+      "license": "Project-Owned",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "palace-backwall-centre"
+      ]
+    },
+    {
+      "key": "envkit-marmoreal-backwall-baydoor",
+      "title": "SM_Env_BackWall_BayDoor",
+      "sourceLibrary": "Project EnvKit",
+      "existingUnrealPackage": "/Game/EnvKit/Marmoreal/SM_Env_BackWall_BayDoor",
+      "license": "Project-Owned",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "palace-backwall-bay-door"
+      ]
+    },
+    {
+      "key": "envkit-marmoreal-backwall-baywindows",
+      "title": "SM_Env_BackWall_BayWindows",
+      "sourceLibrary": "Project EnvKit",
+      "existingUnrealPackage": "/Game/EnvKit/Marmoreal/SM_Env_BackWall_BayWindows",
+      "license": "Project-Owned",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "palace-backwall-bay-windows"
+      ]
+    },
+    {
+      "key": "envkit-marmoreal-arcade-bay",
+      "title": "SM_Env_ArcadeBay",
+      "sourceLibrary": "Project EnvKit",
+      "existingUnrealPackage": "/Game/EnvKit/Marmoreal/SM_Env_ArcadeBay",
+      "license": "Project-Owned",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "marble-arcade-bay"
+      ]
+    },
+    {
+      "key": "envkit-marmoreal-balustrade",
+      "title": "SM_Env_Balustrade",
+      "sourceLibrary": "Project EnvKit",
+      "existingUnrealPackage": "/Game/EnvKit/Marmoreal/SM_Env_Balustrade",
+      "license": "Project-Owned",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "marble-balustrade-section"
+      ]
+    },
+    {
+      "key": "envkit-marmoreal-lantern-plinth",
+      "title": "SM_Env_LanternPlinth",
+      "sourceLibrary": "Project EnvKit",
+      "existingUnrealPackage": "/Game/EnvKit/Marmoreal/SM_Env_LanternPlinth",
+      "license": "Project-Owned",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "lantern-marble-plinth"
+      ]
+    },
+    {
+      "key": "envkit-marmoreal-plinth-ball",
+      "title": "SM_Env_PlinthBall",
+      "sourceLibrary": "Project EnvKit",
+      "existingUnrealPackage": "/Game/EnvKit/Marmoreal/SM_Env_PlinthBall",
+      "license": "Project-Owned",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "marble-plinth-ball-finial"
+      ]
+    },
+    {
+      "key": "envkit-marmoreal-urn",
+      "title": "SM_Env_Urn",
+      "sourceLibrary": "Project EnvKit",
+      "existingUnrealPackage": "/Game/EnvKit/Marmoreal/SM_Env_Urn",
+      "license": "Project-Owned",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "classical-marble-urn"
+      ]
+    },
+    {
+      "key": "envkit-marmoreal-hedge-bed",
+      "title": "SM_Env_HedgeBed",
+      "sourceLibrary": "Project EnvKit",
+      "existingUnrealPackage": "/Game/EnvKit/Marmoreal/SM_Env_HedgeBed",
+      "license": "Project-Owned",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "formal-boxwood-hedge-bed"
+      ]
+    },
+    {
+      "key": "envkit-marmoreal-cypress",
+      "title": "SM_Env_Cypress",
+      "sourceLibrary": "Project EnvKit",
+      "existingUnrealPackage": "/Game/EnvKit/Marmoreal/SM_Env_Cypress",
+      "license": "Project-Owned",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "tuscan-cypress-spire"
+      ]
+    },
+    {
+      "key": "envkit-fab-sakura-birch",
+      "title": "SM_EnvFab_SakuraBirch",
+      "sourceLibrary": "Project EnvKit (Fab AI-allowed)",
+      "existingUnrealPackage": "/Game/EnvKit/Fab/Marmoreal/SM_EnvFab_SakuraBirch",
+      "license": "Fab Standard (Personal)",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "sakura-cherry-birch-tree"
+      ]
+    },
+    {
+      "key": "envkit-fab-sakura-twisted",
+      "title": "SM_EnvFab_SakuraTwisted",
+      "sourceLibrary": "Project EnvKit (Fab AI-allowed)",
+      "existingUnrealPackage": "/Game/EnvKit/Fab/Marmoreal/SM_EnvFab_SakuraTwisted",
+      "license": "Fab Standard (Personal)",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "sakura-cherry-twisted-tree"
+      ]
+    },
+    {
+      "key": "envkit-fab-vine-arcade",
+      "title": "SM_EnvFab_VineArcade",
+      "sourceLibrary": "Project EnvKit (Fab AI-allowed)",
+      "existingUnrealPackage": "/Game/EnvKit/Fab/Marmoreal/SM_EnvFab_VineArcade",
+      "license": "Fab Standard (Personal)",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "arcade-climbing-vine"
+      ]
+    },
+    {
+      "key": "envkit-fab-vine-curtain",
+      "title": "SM_EnvFab_VineCurtain",
+      "sourceLibrary": "Project EnvKit (Fab AI-allowed)",
+      "existingUnrealPackage": "/Game/EnvKit/Fab/Marmoreal/SM_EnvFab_VineCurtain",
+      "license": "Fab Standard (Personal)",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "wall-vine-curtain-a"
+      ]
+    },
+    {
+      "key": "envkit-fab-vine-curtain-b",
+      "title": "SM_EnvFab_VineCurtainB",
+      "sourceLibrary": "Project EnvKit (Fab AI-allowed)",
+      "existingUnrealPackage": "/Game/EnvKit/Fab/Marmoreal/SM_EnvFab_VineCurtainB",
+      "license": "Fab Standard (Personal)",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "wall-vine-curtain-b"
+      ]
+    },
+    {
+      "key": "envkit-fab-vine-garland",
+      "title": "SM_EnvFab_VineGarland",
+      "sourceLibrary": "Project EnvKit (Fab AI-allowed)",
+      "existingUnrealPackage": "/Game/EnvKit/Fab/Marmoreal/SM_EnvFab_VineGarland",
+      "license": "Fab Standard (Personal)",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "portal-vine-garland"
+      ]
+    },
+    {
+      "key": "envkit-fab-flower-bed",
+      "title": "SM_EnvFab_FlowerBed",
+      "sourceLibrary": "Project EnvKit (Fab AI-allowed)",
+      "existingUnrealPackage": "/Game/EnvKit/Fab/Marmoreal/SM_EnvFab_FlowerBed",
+      "license": "Fab Standard (Personal)",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "garden-flower-bed-a"
+      ]
+    },
+    {
+      "key": "envkit-fab-flower-bed-b",
+      "title": "SM_EnvFab_FlowerBedB",
+      "sourceLibrary": "Project EnvKit (Fab AI-allowed)",
+      "existingUnrealPackage": "/Game/EnvKit/Fab/Marmoreal/SM_EnvFab_FlowerBedB",
+      "license": "Fab Standard (Personal)",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "garden-flower-bed-b"
+      ]
+    },
+    {
+      "key": "envkit-fab-flower-lavender",
+      "title": "SM_EnvFab_FlowerLavender",
+      "sourceLibrary": "Project EnvKit (Fab AI-allowed)",
+      "existingUnrealPackage": "/Game/EnvKit/Fab/Marmoreal/SM_EnvFab_FlowerLavender",
+      "license": "Fab Standard (Personal)",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "lavender-border-cluster"
+      ]
+    },
+    {
+      "key": "envkit-fab-flower-urn",
+      "title": "SM_EnvFab_FlowerUrn",
+      "sourceLibrary": "Project EnvKit (Fab AI-allowed)",
+      "existingUnrealPackage": "/Game/EnvKit/Fab/Marmoreal/SM_EnvFab_FlowerUrn",
+      "license": "Fab Standard (Personal)",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "flowering-urn-insert"
+      ]
+    },
+    {
+      "key": "fab-stylized-forest",
+      "title": "Stylized Environment - Forest (SilverSet Studios)",
+      "sourceLibrary": "Fab Free (CREDITS-fab.md)",
+      "listingUrl": "https://www.fab.com/listings/7b06f300-f295-40fe-9972-b9de3a0abe03",
+      "license": "Fab Standard (Personal)",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "sakura-cherry-birch-tree",
+        "sakura-cherry-twisted-tree"
+      ]
+    },
+    {
+      "key": "fab-vine-plants",
+      "title": "Vine_Plants (Gairisa)",
+      "sourceLibrary": "Fab Free (CREDITS-fab.md)",
+      "listingUrl": "https://www.fab.com/listings/23286ced-250a-4720-bb61-9017fbdc2446",
+      "license": "Fab Standard (Personal)",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "arcade-climbing-vine",
+        "wall-vine-curtain-a",
+        "wall-vine-curtain-b",
+        "portal-vine-garland"
+      ]
+    },
+    {
+      "key": "fab-flowers-pots",
+      "title": "Stylized Flowers Pots (Gairisa)",
+      "sourceLibrary": "Fab Free (CREDITS-fab.md)",
+      "listingUrl": "https://www.fab.com/listings/4615cf5f-d95d-4e92-b815-65575488d4be",
+      "license": "Fab Standard (Personal)",
+      "aiAllowed": true,
+      "targetPropKeys": [
+        "garden-flower-bed-a",
+        "garden-flower-bed-b",
+        "lavender-border-cluster",
+        "flowering-urn-insert"
+      ]
+    },
+    {
+      "key": "fab-free-niagara-softtofu",
+      "title": "Free Niagara Particles (SoftTofuVFX)",
+      "sourceLibrary": "Fab Free (CREDITS-fab.md)",
+      "listingUrl": "https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "reworkNotes": "Powers NS_Env_CherryPetals (NS_leaf retinted pale sakura pink) and NS_Env_Fireflies (NS_Sparkling_Animate_2, zero PointLight)."
+    },
+    {
+      "key": "fab-stylish-fire-vfx",
+      "title": "Stylish Fire VFX (VfxSTOCK)",
+      "sourceLibrary": "Fab Free (CREDITS-fab.md)",
+      "listingUrl": "https://www.fab.com/listings/01e8534c-5877-4ce2-8948-9a696100de11",
+      "license": "Fab Standard (Personal)",
+      "aiAllowed": true,
+      "reworkNotes": "Powers NS_Env_LanternFlame on the 4 courtyard lanterns."
+    }
+  ],
+  "externalFreeModels": [
+    {
+      "key": "ph-lantern-01",
+      "title": "Lantern 01",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/Lantern_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "courtyard-lantern-head"
+      ]
+    },
+    {
+      "key": "ph-street-lamp-01",
+      "title": "Street Lamp 01",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/street_lamp_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "courtyard-lantern-head"
+      ]
+    },
+    {
+      "key": "ph-street-lamp-02",
+      "title": "Street Lamp 02",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/street_lamp_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "portal-wall-sconce"
+      ]
+    },
+    {
+      "key": "ph-ladder-sectioned-01",
+      "title": "Ladder Sectioned 01",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ladder_sectioned_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "wooden-garden-ladder"
+      ]
+    },
+    {
+      "key": "ph-marble-bust-01",
+      "title": "Marble Bust 01",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/marble_bust_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "marble-palace-bust"
+      ]
+    },
+    {
+      "key": "ph-painted-wooden-bench",
+      "title": "Painted Wooden Bench",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/painted_wooden_bench",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "palace-garden-bench"
+      ],
+      "reworkNotes": "Kitbash marble legs/endcaps (Marble012) + aged timber slats (Wood051) for palace alcove seating."
+    },
+    {
+      "key": "ph-rock-moss-set-01",
+      "title": "Rock Moss Set 01",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "garden-moss-rocks"
+      ]
+    },
+    {
+      "key": "ph-moss-01",
+      "title": "Moss 01",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/moss_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 1K",
+      "targetPropKeys": [
+        "garden-moss-rocks"
+      ]
+    },
+    {
+      "key": "ph-fern-02",
+      "title": "Fern 02",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/fern_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "garden-moss-rocks",
+        "orchard-fern-grass-tufts"
+      ]
+    },
+    {
+      "key": "ph-grass-medium-02",
+      "title": "Grass Medium 02",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/grass_medium_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 1K",
+      "targetPropKeys": [
+        "orchard-fern-grass-tufts"
+      ]
+    },
+    {
+      "key": "ph-shrub-01",
+      "title": "Shrub 01",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/shrub_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "orchard-fern-grass-tufts"
+      ]
+    },
+    {
+      "key": "ph-rock-07",
+      "title": "Rock 07",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_07",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "cracked-marble-rubble"
+      ],
+      "reworkNotes": "Re-material with Marble012 / marble_01 + Moss002 for fractured palace terrace blocks."
+    },
+    {
+      "key": "ph-boulder-01",
+      "title": "Boulder 01",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/boulder_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "cracked-marble-rubble"
+      ]
+    }
+  ],
+  "pbrTextures": {
+    "reusedFromMaterialLibrary": [
+      "Marble012",
+      "PavingStones138",
+      "Tiles143",
+      "Gravel021",
+      "Grass005",
+      "Moss002",
+      "Bark012",
+      "LeafSet024",
+      "Ground076",
+      "Rock058",
+      "Wood051",
+      "Planks023A",
+      "Metal038",
+      "Metal048A"
+    ],
+    "newPolyHavenCC0": [
+      {
+        "id": "marble_01",
+        "listingUrl": "https://polyhaven.com/a/marble_01",
+        "license": "CC0-1.0",
+        "use": "Secondary veined marble variation for busts, stairs, and fractured marble blocks"
+      },
+      {
+        "id": "marble_tiles",
+        "listingUrl": "https://polyhaven.com/a/marble_tiles",
+        "license": "CC0-1.0",
+        "use": "Palace upper gallery floor slabs"
+      },
+      {
+        "id": "brown_mud_leaves_01",
+        "listingUrl": "https://polyhaven.com/a/brown_mud_leaves_01",
+        "license": "CC0-1.0",
+        "use": "Damp orchard floor beneath cherry tree canopies"
+      }
+    ]
+  },
+  "blenderProceduralAssets": [
+    {
+      "propKey": "grand-marble-staircase",
+      "reason": "Parametric curved twin marble steps matching Marmoreal terrace geometry (Marble012 + PavingStones138 + Moss002).",
+      "pbrMaterials": [
+        "Marble012",
+        "PavingStones138",
+        "Moss002"
+      ]
+    },
+    {
+      "propKey": "south-terrace-cliff-rim",
+      "reason": "Tray T2 South cliff apron strictly capped <= 25 UU above Z=0 plunging into night fog.",
+      "pbrMaterials": [
+        "Rock058",
+        "PavingStones138",
+        "Moss002"
+      ]
+    },
+    {
+      "propKey": "fallen-cherry-petals-decal",
+      "reason": "Flat ground DBuffer decals scattering soft pink blossoms along steps and gravel walkways.",
+      "pbrMaterials": [
+        "Gravel021",
+        "Grass005",
+        "PavingStones138"
+      ]
+    }
+  ],
+  "customTripoShortlist": [],
+  "propAcquisitionMap": {
+    "palace-garden-portal": "reuse_existing",
+    "palace-backwall-centre": "reuse_existing",
+    "palace-backwall-bay-door": "reuse_existing",
+    "palace-backwall-bay-windows": "reuse_existing",
+    "marble-arcade-bay": "reuse_existing",
+    "marble-balustrade-section": "reuse_existing",
+    "lantern-marble-plinth": "reuse_existing",
+    "marble-plinth-ball-finial": "reuse_existing",
+    "classical-marble-urn": "reuse_existing",
+    "formal-boxwood-hedge-bed": "reuse_existing",
+    "tuscan-cypress-spire": "reuse_existing",
+    "sakura-cherry-birch-tree": "reuse_existing",
+    "sakura-cherry-twisted-tree": "reuse_existing",
+    "arcade-climbing-vine": "reuse_existing",
+    "wall-vine-curtain-a": "reuse_existing",
+    "wall-vine-curtain-b": "reuse_existing",
+    "portal-vine-garland": "reuse_existing",
+    "garden-flower-bed-a": "reuse_existing",
+    "garden-flower-bed-b": "reuse_existing",
+    "lavender-border-cluster": "reuse_existing",
+    "flowering-urn-insert": "reuse_existing",
+    "courtyard-lantern-head": "free_direct",
+    "portal-wall-sconce": "free_direct",
+    "wooden-garden-ladder": "free_direct",
+    "marble-palace-bust": "free_direct",
+    "garden-moss-rocks": "free_direct",
+    "orchard-fern-grass-tufts": "free_direct",
+    "palace-garden-bench": "free_kitbash",
+    "cracked-marble-rubble": "free_kitbash",
+    "grand-marble-staircase": "blender_procedural",
+    "south-terrace-cliff-rim": "blender_procedural",
+    "fallen-cherry-petals-decal": "blender_procedural"
+  }
+}

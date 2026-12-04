@@ -1,0 +1,3175 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "heorot",
+  "boardName": "Heorot",
+  "boardNameRu": "Хеорот",
+  "verifiedAt": "2026-12-04",
+  "qaPolicy": {
+    "noAiForbidden": true,
+    "allowedLicenses": [
+      "CC0-1.0",
+      "CC-BY-4.0",
+      "Fab Standard Personal (AI-allowed, local private use)",
+      "UE Marketplace Permanent Collection (AI-allowed)"
+    ],
+    "meshContract": "UM_FBX_v1 (pivot base-center minZ=0, +X front, +Y width, +Z up, DirectX normal flip-G from nor_gl, NoCollision, Nanite OFF)",
+    "realismBar": "Photorealistic weathered Dark-Age Nordic/Viking PBR diorama matching Marmoreal & Soho Review-28 (matte-to-honed masonry/wood roughness 0.55-0.92 except wet basalt/ice/polished steel)",
+    "sketchfabPreImportGate": "MANDATORY pre-import check: api.sketchfab.com/v3 hit CloudFront HTTP 429 IP cooldown during the second tags-array re-pass (39/39 listing URLs confirmed HTTP 200 via Sketchfab oEmbed and 36/39 checked via v3/models description/license/downloadable). Before downloading ANY Sketchfab model for Blender/UE5 import, query api.sketchfab.com/v3/models/<uid> and confirm the tags array contains ZERO noai/no-ai/stylized/cartoon tags; if any candidate is flagged, immediately drop it and use one of the 43 verified CC0 Poly Haven or 7 AI-allowed Fab fallback models."
+  },
+  "reusedProjectAssets": {
+    "materialLibraryCC0": [
+      {
+        "id": "Planks023A",
+        "envClass": "deck_planks",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Planks023A",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Dark weathered pier decking, hall floor planks, longship/faering clinker hull strakes, gable planking"
+      },
+      {
+        "id": "Wood051",
+        "class": "wood",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Wood051",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Dark grained smoked oak for hall pillars, throne, doors, tables, benches, chests, shields, weapon shafts"
+      },
+      {
+        "id": "Bark012",
+        "envClass": "bark_logs",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Bark012",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Sharpened palisade logs, firewood bark, jetty pilings, deadwood pines, anvil & chopping stumps"
+      },
+      {
+        "id": "Rock058",
+        "envClass": "rock_rough",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Rock058",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Nordic granite boulders, runestone monolith, basalt cliff drop base, stone cairn, loom weights"
+      },
+      {
+        "id": "PavingStones138",
+        "envClass": "stone_paving",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=PavingStones138",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Central stone hearth curb, outdoor fire-pyre stone rings, north portal threshold steps"
+      },
+      {
+        "id": "Gravel021",
+        "envClass": "river_rock",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Gravel021",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Wet dark coastal fjord shingle and frost-rock shoreline scatter"
+      },
+      {
+        "id": "Ground076",
+        "envClass": "earth_soil",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Ground076",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Thawed mud slush around hall doorway thresholds and under glowing outdoor braziers"
+      },
+      {
+        "id": "Metal038",
+        "class": "steel_blued",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal038",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Blackened hammered wrought iron for braziers, door hinge straps, chest bands, cauldron, fire-pyre cage, torch sconces, chandelier ring"
+      },
+      {
+        "id": "Metal009",
+        "class": "metal_forged",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal009",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Forged steel shield bosses, bearded axes, spearheads, blacksmith anvil, roasting spit"
+      },
+      {
+        "id": "Metal012",
+        "class": "steel_polished",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal012",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Sword blades, silver drinking-horn mounts, hack-silver accents"
+      },
+      {
+        "id": "Metal042A",
+        "class": "gold_antique",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal042A",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Hammered antique gold treasure hoard arm-rings, gilded throne bands, pillar collars, Sutton Hoo helmet trim"
+      },
+      {
+        "id": "Metal048A",
+        "class": "brass",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal048A",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Royal feast goblets and gilded clasps in treasure hoard"
+      },
+      {
+        "id": "Metal008",
+        "class": "bronze",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Metal008",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Patinated bronze helmet brow-ridge, drinking horn fittings, scop lyre escutcheons"
+      },
+      {
+        "id": "Leather030",
+        "class": "leather_worn",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Leather030",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Stitched rawhide shield rims, scabbards, fur-bundle straps, weapon grip wrappings"
+      },
+      {
+        "key": "Fabric030",
+        "id": "Fabric030",
+        "class": "wool_coarse",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Fabric030",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Coarse woven wool banners, bench throws, grain sacks, cloak folds"
+      },
+      {
+        "id": "Fabric061",
+        "class": "linen",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "listingUrl": "https://ambientcg.com/view?id=Fabric061",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "useInHeorot": "Linen provision sacks, banner backing and cloth trim"
+      },
+      {
+        "id": "water_ripple",
+        "class": "water_ripple",
+        "source": "docs/art-pipeline/material-library/sources.json (procedural:water_ripple_normal)",
+        "listingUrl": "local://tools/art/env_kit/ue_import_env_ground.py",
+        "license": "Project CC0/Internal",
+        "aiAllowed": true,
+        "useInHeorot": "Slow cold fjord water normal ripple under sea-ice floes and around east pier pilings"
+      },
+      {
+        "id": "skin",
+        "class": "skin",
+        "source": "docs/art-pipeline/material-library/sources.json (procedural:skin)",
+        "listingUrl": "local://docs/art-pipeline/material-library/um-material-presets-v1.json",
+        "license": "Project CC0/Internal",
+        "aiAllowed": true,
+        "useInHeorot": "Organic hide/scale roughness modulation for Grendel's arm trophy"
+      }
+    ],
+    "installedFabContentPacks": [
+      {
+        "key": "fab-stylish-fire-vfx",
+        "title": "Stylish Fire VFX (Free asset)",
+        "author": "VfxSTOCK",
+        "sourceLibrary": "Fab (already installed in Content/Stylish_Fire_VFX)",
+        "listingUrl": "https://www.fab.com/listings/01e8534c-5877-4ce2-8948-9a696100de11",
+        "license": "Fab Standard Personal (AI-allowed)",
+        "aiAllowed": true,
+        "contentPath": "/Game/Stylish_Fire_VFX",
+        "targetPropKeys": [
+          "hearth-firepit",
+          "iron-brazier",
+          "outdoor-fire-pyre",
+          "wall-torch"
+        ],
+        "reworkNotes": "Reuse Sarpedon P9 layered fire recipe (NS_Stylish_Fire_4 core + _1 tongues + _2 smoke), disable Niagara built-in lights, keep <=6 profile+layout point lights."
+      },
+      {
+        "key": "fab-free-niagara-particles",
+        "title": "Free Niagara Particles (CC BY 4.0)",
+        "author": "SoftTofuVFX",
+        "sourceLibrary": "Fab (already installed in Content/FreeParticle_SoftTofu)",
+        "listingUrl": "https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c",
+        "license": "CC-BY-4.0",
+        "aiAllowed": true,
+        "contentPath": "/Game/FreeParticle_SoftTofu",
+        "targetPropKeys": [
+          "hearth-firepit",
+          "iron-brazier",
+          "outdoor-fire-pyre"
+        ],
+        "reworkNotes": "Adapt NS_Sparkling_Noise for hearth/brazier embers (NS_Env_HeorotEmbers) and soft angled arctic snow flurries (NS_Env_HeorotSnow) on outer perimeter only (CPU, warmupS, frozen in -Bench)."
+      },
+      {
+        "key": "fab-water-materials",
+        "title": "Water Materials",
+        "author": "tharlevfx",
+        "sourceLibrary": "Fab (already installed in Content/WaterMaterials)",
+        "listingUrl": "https://www.fab.com/listings/063155ea-d9d2-4f29-b09f-33270b0bc861",
+        "license": "CC-BY-4.0",
+        "aiAllowed": true,
+        "contentPath": "/Game/WaterMaterials",
+        "targetPropKeys": [
+          "drift-ice-floe",
+          "wooden-jetty-section",
+          "frozen-shore-piling"
+        ],
+        "reworkNotes": "Reuse T_Ocean_Foam, T_Water_Normal, T_Water_Normal_Large inside MI_EnvSea_Heorot tuned to dark polar-fjord teal (#0E2534) with icy slush foam rim around pier pilings & ice floes."
+      },
+      {
+        "key": "fab-fantasy-forest",
+        "title": "Fantasy_Forest",
+        "author": "Gairisa",
+        "sourceLibrary": "Fab (already installed in Content/Fantasy_Forest)",
+        "listingUrl": "https://www.fab.com/listings/ece3a551-6c18-47db-8fc3-d3d12698265f",
+        "license": "Fab Standard Personal (AI-allowed)",
+        "aiAllowed": true,
+        "contentPath": "/Game/Fantasy_Forest",
+        "targetPropKeys": [
+          "snowy-pine"
+        ],
+        "reworkNotes": "Optional secondary dark-foliage filler only if darkened and snow-topped; primary Nordic conifers should use photoreal Poly Haven fir_tree_01 & pine_tree_01."
+      }
+    ],
+    "existingAcceptedTripoMeshes": [
+      {
+        "key": "tripo-heorot-high-seat-throne",
+        "assetId": "MK-HEO-HIGH-SEAT-THRONE",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotHighSeatThrone.fbx",
+        "tris": 5058,
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "high-seat-throne"
+        ],
+        "reworkNotes": "Keep accepted bespoke sculpt; upgrade textures in Blender/UE5 using Wood051, Metal042A and matte bearskin roughness (0.78-0.90) to remove stylized shine."
+      },
+      {
+        "key": "tripo-heorot-grendel-arm-trophy",
+        "assetId": "MK-HEO-GRENDEL-ARM-TROPHY",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotGrendelArmTrophy.fbx",
+        "tris": 5038,
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "grendel-arm-trophy"
+        ],
+        "reworkNotes": "Keep accepted bespoke Beowulf trophy; upgrade beam to Wood051 + snow cap, iron hook to Metal038, monster hide roughness 0.45-0.70 with dark frost highlights."
+      },
+      {
+        "key": "tripo-heorot-carved-pillar",
+        "assetId": "MK-HEO-CARVED-PILLAR",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotCarvedPillar.fbx",
+        "tris": 5121,
+        "acceptanceScore": 9.2,
+        "targetPropKeys": [
+          "carved-pillar"
+        ],
+        "reworkNotes": "Keep high-scoring (9.2) carved dragon pillar; overlay Wood051 micro-normal & Metal042A antique gold band."
+      },
+      {
+        "key": "tripo-heorot-roasting-spit",
+        "assetId": "MK-HEO-ROASTING-SPIT",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotRoastingSpit.fbx",
+        "tris": 5265,
+        "acceptanceScore": 9.2,
+        "targetPropKeys": [
+          "roasting-spit"
+        ],
+        "reworkNotes": "Keep high-scoring (9.2) sculpt; tune iron spit to Metal009 and warm glazed specular."
+      },
+      {
+        "key": "tripo-heorot-scop-lyre",
+        "assetId": "MK-HEO-SCOP-LYRE",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotScopLyre.fbx",
+        "tris": 5085,
+        "acceptanceScore": 9.2,
+        "targetPropKeys": [
+          "scop-lyre"
+        ],
+        "reworkNotes": "Keep high-scoring (9.2) Anglo-Saxon lyre; tune maple wood and bronze rivets (Metal008)."
+      },
+      {
+        "key": "tripo-heorot-warp-loom",
+        "assetId": "MK-HEO-WARP-LOOM",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotWarpLoom.fbx",
+        "tris": 4413,
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "warp-loom"
+        ],
+        "reworkNotes": "Keep accepted loom; apply Cloth shading model with Fabric085 madder-red wool."
+      },
+      {
+        "key": "tripo-heorot-hearth-firepit",
+        "assetId": "MK-HEO-HEARTH-FIREPIT",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotHearthFirepit.fbx",
+        "tris": 5240,
+        "acceptanceScore": 9.2,
+        "targetPropKeys": [
+          "hearth-firepit"
+        ],
+        "reworkNotes": "Keep as alternate rectangular hall hearth alongside CC0 Poly Haven stone_fire_pit; re-texture stone with PavingStones138 + burned_ground_01 ash bed."
+      },
+      {
+        "key": "tripo-heorot-mead-table",
+        "assetId": "MK-HEO-MEAD-TABLE",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotMeadTable.fbx",
+        "tris": 4843,
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "mead-table"
+        ],
+        "reworkNotes": "Secondary dressed variant; primary photoreal table uses Poly Haven wooden_table_02 or Sketchfab Wooden Table (lloydrostek)."
+      },
+      {
+        "key": "tripo-heorot-long-bench",
+        "assetId": "MK-HEO-LONG-BENCH",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotLongBench.fbx",
+        "tris": 4839,
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "long-bench"
+        ],
+        "reworkNotes": "Secondary fur-draped bench variant; primary photoreal bench uses Poly Haven painted_wooden_bench re-textured to smoked oak."
+      },
+      {
+        "key": "tripo-heorot-mead-barrel",
+        "assetId": "MK-HEO-MEAD-BARREL",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotMeadBarrel.fbx",
+        "tris": 4198,
+        "acceptanceScore": 9.2,
+        "targetPropKeys": [
+          "mead-barrel"
+        ],
+        "reworkNotes": "Secondary tapped-barrel variant; primary photoreal barrels reuse Poly Haven CC0 wooden_barrels_01."
+      },
+      {
+        "key": "tripo-heorot-round-shield",
+        "assetId": "MK-HEO-ROUND-SHIELD",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotRoundShield.fbx",
+        "tris": 4120,
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "round-shield"
+        ],
+        "reworkNotes": "Secondary paint-variant shield; primary photoreal hero shield uses Sketchfab CC-BY Viking Age Round Shield (rigsters)."
+      },
+      {
+        "key": "tripo-heorot-weapon-rack",
+        "assetId": "MK-HEO-WEAPON-RACK",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotWeaponRack.fbx",
+        "tris": 5034,
+        "acceptanceScore": 9.2,
+        "targetPropKeys": [
+          "weapon-rack"
+        ],
+        "reworkNotes": "Secondary variant; primary photoreal rack kitbashes Sketchfab Medieval weapon rack 2 + Viking Axe + Poly Haven antique_estoc."
+      },
+      {
+        "key": "tripo-heorot-iron-bound-chest",
+        "assetId": "MK-HEO-IRON-BOUND-CHEST",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotIronBoundChest.fbx",
+        "tris": 4107,
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "iron-bound-chest"
+        ],
+        "reworkNotes": "Secondary variant; primary photoreal chest uses Sketchfab CC-BY Viking Chest (ellisrb) or Poly Haven treasure_chest."
+      },
+      {
+        "key": "tripo-heorot-hanging-cauldron",
+        "assetId": "MK-HEO-HANGING-CAULDRON",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotHangingCauldron.fbx",
+        "tris": 4857,
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "hanging-cauldron"
+        ],
+        "reworkNotes": "Secondary variant; primary photoreal iron cauldron uses Sketchfab Iron Cauldron (apariciosilva3D) on procedural oak tripod."
+      },
+      {
+        "key": "tripo-heorot-wooden-bucket",
+        "assetId": "MK-HEO-WOODEN-BUCKET",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotWoodenBucket.fbx",
+        "tris": 4991,
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "wooden-bucket"
+        ],
+        "reworkNotes": "Prefer photoreal Poly Haven CC0 wooden_bucket_01/02 (lower tris & sharper stave normals)."
+      },
+      {
+        "key": "tripo-heorot-grain-sacks-norse",
+        "assetId": "MK-HEO-GRAIN-SACKS-NORSE",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotGrainSacksNorse.fbx",
+        "tris": 5464,
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "grain-sacks-norse"
+        ],
+        "reworkNotes": "Can reuse accepted mesh with Fabric030/Fabric061 normal detail tile or replace with 1.5k-tris Blender cloth sacks."
+      },
+      {
+        "key": "tripo-heorot-wall-torch",
+        "assetId": "MK-HEO-WALL-TORCH",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotWallTorch.fbx",
+        "tris": 4839,
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "wall-torch"
+        ],
+        "reworkNotes": "Prefer Sketchfab CC-BY Medieval Wall Torch (Kigha, 1.7k tris) + Stylish_Fire_VFX; keep Tripo torch as fallback."
+      },
+      {
+        "key": "tripo-heorot-mooring-post",
+        "assetId": "MK-HEO-MOORING-POST",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotMooringPost.fbx",
+        "tris": 4605,
+        "acceptanceScore": 9.2,
+        "targetPropKeys": [
+          "mooring-post"
+        ],
+        "reworkNotes": "High-scoring (9.2) bollard with coiled rope; upgrade bark/rope/ice materials using Wood051, Rope003, Ice003."
+      },
+      {
+        "key": "tripo-heorot-snow-boulder",
+        "assetId": "MK-HEO-SNOW-BOULDER",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotSnowBoulder.fbx",
+        "tris": 4748,
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "snow-boulder"
+        ],
+        "reworkNotes": "Prefer photoreal Poly Haven CC0 boulder_01 & coast_rocks_01/02 with world-aligned snow-top shader for consistent cliff continuity."
+      },
+      {
+        "key": "tripo-heorot-axe-chopping-block",
+        "assetId": "MK-HEO-AXE-CHOPPING-BLOCK",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotAxeChoppingBlock.fbx",
+        "tris": 4970,
+        "acceptanceScore": 9.2,
+        "targetPropKeys": [
+          "axe-chopping-block"
+        ],
+        "reworkNotes": "High-scoring (9.2) or kitbash from Poly Haven tree_stump_01 + wooden_axe_02 / Sketchfab Viking Axe."
+      },
+      {
+        "key": "tripo-heorot-feast-platter",
+        "assetId": "MK-HEO-FEAST-PLATTER",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotFeastPlatter.fbx",
+        "tris": 4732,
+        "acceptanceScore": 8.3,
+        "targetPropKeys": [
+          "feast-platter"
+        ],
+        "reworkNotes": "Can reuse accepted mesh or kitbash from Poly Haven carved_wooden_plate + wooden_bowl_01 + food_apple_01."
+      },
+      {
+        "key": "tripo-heorot-stone-cairn",
+        "assetId": "MK-HEO-STONE-CAIRN",
+        "fbx": "art/pipeline-candidates/ASSET-MAPKIT-HEOROT-001/20261021-smartmesh/export/SM_Env_HeorotStoneCairn.fbx",
+        "tris": 4911,
+        "acceptanceScore": 9.2,
+        "targetPropKeys": [
+          "stone-cairn"
+        ],
+        "reworkNotes": "High-scoring (9.2) cairn; upgrade stone material to Rock035/Rock058 + snow cap."
+      }
+    ]
+  },
+  "externalFreeModels": [
+    {
+      "key": "ph-fir-tree-01",
+      "title": "Fir Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/fir_tree_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K + .blend",
+      "targetPropKeys": [
+        "snowy-pine"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "Snow004"
+      ],
+      "reworkNotes": "Primary photoreal Nordic spruce; decimate canopy cards to <=45k tris, blend world-space +Z snow accumulation (Snow004) onto upper needle cards, enable MPC_EnvScene wind sway."
+    },
+    {
+      "key": "ph-pine-tree-01",
+      "title": "Pine Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pine_tree_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K + .blend",
+      "targetPropKeys": [
+        "snowy-pine"
+      ],
+      "pbrMaterials": [
+        "pine_bark",
+        "Snow004"
+      ],
+      "reworkNotes": "Tall Nordic Scots pine silhouette contrast alongside fir_tree_01 on NW and NE outer corners; add +Z snow-cap material layer and compress height to ~150-180 UU."
+    },
+    {
+      "key": "ph-fir-sapling-medium",
+      "title": "Fir Sapling Medium",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/fir_sapling_medium",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K + .blend",
+      "targetPropKeys": [
+        "snowy-pine"
+      ],
+      "pbrMaterials": [
+        "Bark014",
+        "Snow004"
+      ],
+      "reworkNotes": "Mid-height snow-laden conifer understory flanking the north hall gables and west headland."
+    },
+    {
+      "key": "ph-modular-wooden-pier",
+      "title": "Modular Wooden Pier",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven (also cataloged in CREDITS-fab.md)",
+      "listingUrl": "https://polyhaven.com/a/modular_wooden_pier",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "wooden-jetty-section",
+        "mooring-post",
+        "frozen-shore-piling"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "weathered_planks",
+        "Ice003",
+        "Snow004"
+      ],
+      "reworkNotes": "Darken sun-bleached tropical pier planks into cold tarred Nordic oak (Planks023A), add frost waterline collar (Ice003) and snow in plank gaps."
+    },
+    {
+      "key": "ph-wooden-barrels-01",
+      "title": "Wooden Barrels 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven (also cataloged in CREDITS-fab.md)",
+      "listingUrl": "https://polyhaven.com/a/wooden_barrels_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "mead-barrel",
+        "keg-stack",
+        "wooden-sled"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038"
+      ],
+      "reworkNotes": "Direct photoreal reuse; tint oak darker smoked brown, add frost dusting on top rim and stack 3 small scaled kegs on timber chocks for keg-stack."
+    },
+    {
+      "key": "ph-wine-barrel-01",
+      "title": "Wine Barrel 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wine_barrel_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "mead-barrel",
+        "keg-stack"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038"
+      ],
+      "reworkNotes": "Secondary upright mead barrel silhouette with metal hoops for courtyard & jetty variety."
+    },
+    {
+      "key": "ph-wooden-bucket-01",
+      "title": "Wooden Bucket 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bucket_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "wooden-bucket"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal041B"
+      ],
+      "reworkNotes": "Direct 2K glTF -> UM_FBX_v1; add frozen water/ice disc plane inside rim."
+    },
+    {
+      "key": "ph-wooden-bucket-02",
+      "title": "Wooden Bucket 02",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bucket_02",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "wooden-bucket"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Rope001"
+      ],
+      "reworkNotes": "Variant wooden bucket for east pier dressing."
+    },
+    {
+      "key": "ph-stone-fire-pit",
+      "title": "Stone Fire Pit",
+      "author": "Sebastian Platen",
+      "sourceLibrary": "Poly Haven (already cataloged in mapkit_polyhaven.json)",
+      "listingUrl": "https://polyhaven.com/a/stone_fire_pit",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "hearth-firepit",
+        "outdoor-fire-pyre",
+        "hanging-cauldron"
+      ],
+      "pbrMaterials": [
+        "PavingStones138",
+        "burned_ground_01"
+      ],
+      "reworkNotes": "Darken stones with soot/ash gradient around interior rim; pair with Stylish_Fire_VFX and glowing ember decal."
+    },
+    {
+      "key": "ph-large-castle-door",
+      "title": "Large Castle Door",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/large_castle_door",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "hall-door-panel",
+        "hall-doorframe-portal"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038",
+        "Metal041B"
+      ],
+      "reworkNotes": "Heavy iron-banded plank door and frame; re-tint planks deep oxblood-red/charred-oak to match Heorot's board sketch doors, separate leaf pivot to hinge edge for open/closed door-token animation."
+    },
+    {
+      "key": "ph-treasure-chest",
+      "title": "Treasure Chest",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/treasure_chest",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "iron-bound-chest",
+        "treasure-hoard"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038",
+        "Metal042A"
+      ],
+      "reworkNotes": "Desaturate tropical brightness into smoked Nordic oak & dark forged iron (Metal038) for jetty/hall corners."
+    },
+    {
+      "key": "ph-wooden-table-02",
+      "title": "Wooden Table 02",
+      "author": "Serhii Khromov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_table_02",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "mead-table"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "wood_table_worn"
+      ],
+      "reworkNotes": "Elongate plank proportions in Blender to 3.5 m feast trestle length and darken to smoked oak."
+    },
+    {
+      "key": "ph-painted-wooden-bench",
+      "title": "Painted Wooden Bench",
+      "author": "Kirill Sannikov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/painted_wooden_bench",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "long-bench"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Fabric030"
+      ],
+      "reworkNotes": "Replace pale paint albedo with smoked oak (Wood051) and drape a folded wool/fur pelt mesh over one end."
+    },
+    {
+      "key": "ph-wooden-stool-02",
+      "title": "Wooden Stool 02",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_stool_02",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "three-leg-stool"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Replaces Oct-21 rejected Tripo stool (score 5.8) at zero credit cost; darken wood albedo to smoked oak."
+    },
+    {
+      "key": "ph-wooden-stool-01",
+      "title": "Wooden Stool 01",
+      "author": "Kuutti Siitonen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_stool_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "three-leg-stool"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Alternate rough workshop stool for hearth/smithy corner."
+    },
+    {
+      "key": "ph-coastal-cliff-01",
+      "title": "Coastal Cliff 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven (already cataloged in CREDITS-fab.md)",
+      "listingUrl": "https://polyhaven.com/a/coastal_cliff_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "basalt-cliff-south"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Rock020",
+        "Snow004"
+      ],
+      "reworkNotes": "Slice and kitbash into modular south near-band basalt drop skirt (strictly <=25 UU above tray top, extending down to Z=-260 UU); remap to dark wet Nordic basalt (Rock035) + +Z snow ledges."
+    },
+    {
+      "key": "ph-coastal-cliff-02",
+      "title": "Coastal Cliff 02",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coastal_cliff_02",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "basalt-cliff-south"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Snow004"
+      ],
+      "reworkNotes": "Secondary cliff module to break tiling along the south tray drop."
+    },
+    {
+      "key": "ph-coastal-cliff-04",
+      "title": "Coastal Cliff 04",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coastal_cliff_04",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "fjord-crag-west"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "seaside_rock",
+        "Snow004"
+      ],
+      "reworkNotes": "Primary dramatic west fjord headland cliff mass; darken sandstone tint into cold wet charcoal basalt with snow ledges."
+    },
+    {
+      "key": "ph-rock-face-01",
+      "title": "Rock Face 01",
+      "author": "Dario Barresi",
+      "sourceLibrary": "Poly Haven (already cataloged in CREDITS-fab.md)",
+      "listingUrl": "https://polyhaven.com/a/rock_face_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "basalt-cliff-south"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Snow004"
+      ],
+      "reworkNotes": "Angular fractured rock face ideal for south basalt cliff corners."
+    },
+    {
+      "key": "ph-rock-face-02",
+      "title": "Rock Face 02",
+      "author": "Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "Poly Haven (already cataloged in mapkit_polyhaven.json)",
+      "listingUrl": "https://polyhaven.com/a/rock_face_02",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "fjord-crag-west"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Snow004"
+      ],
+      "reworkNotes": "Reuse existing repo CC0 rock face with dark basalt + snow-top shader for west shore."
+    },
+    {
+      "key": "ph-coast-land-rocks-02",
+      "title": "Coast Land Rocks 02",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coast_land_rocks_02",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "fjord-crag-west"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Snow004"
+      ],
+      "reworkNotes": "Coastal strata outcrop for west/NW fjord transition."
+    },
+    {
+      "key": "ph-coast-land-rocks-03",
+      "title": "Coast Land Rocks 03",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coast_land_rocks_03",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "fjord-crag-west"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Snow004"
+      ],
+      "reworkNotes": "Secondary west shore crag cluster."
+    },
+    {
+      "key": "ph-boulder-01",
+      "title": "Boulder 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven (already cataloged in CREDITS-fab.md)",
+      "listingUrl": "https://polyhaven.com/a/boulder_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "snow-boulder"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Snow004"
+      ],
+      "reworkNotes": "Apply dark basalt tint + world-space +Z snow cap."
+    },
+    {
+      "key": "ph-coast-rocks-01",
+      "title": "Coast Rocks 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coast_rocks_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "snow-boulder"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Snow004",
+        "Ice003"
+      ],
+      "reworkNotes": "Angular shoreline boulders with glossy wet ice-spray waterline."
+    },
+    {
+      "key": "ph-coast-rocks-02",
+      "title": "Coast Rocks 02",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coast_rocks_02",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "snow-boulder"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Snow004"
+      ],
+      "reworkNotes": "Variant coastal boulder set for W & SW shoreline."
+    },
+    {
+      "key": "ph-coast-rocks-03",
+      "title": "Coast Rocks 03",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coast_rocks_03",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "frost-rock-scatter"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Gravel021"
+      ],
+      "reworkNotes": "Low shoreline rock scatter safe for south near-band (<=12 UU)."
+    },
+    {
+      "key": "ph-coast-rocks-05",
+      "title": "Coast Rocks 05",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/coast_rocks_05",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "frost-rock-scatter"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Snow004"
+      ],
+      "reworkNotes": "Low weathered rock cluster for jetty & cliff seams."
+    },
+    {
+      "key": "ph-stone-01",
+      "title": "Stone 01",
+      "author": "Dario Barresi, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/stone_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "stone-cairn",
+        "frost-rock-scatter"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Snow004"
+      ],
+      "reworkNotes": "Stack flat scaled stones in Blender for coastal cairn and scatter."
+    },
+    {
+      "key": "ph-rock-07",
+      "title": "Rock 07",
+      "author": "Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven (already cataloged in CREDITS-fab.md)",
+      "listingUrl": "https://polyhaven.com/a/rock_07",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "stone-cairn"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Snow004"
+      ],
+      "reworkNotes": "Weathered stone base for cairn kitbash."
+    },
+    {
+      "key": "ph-rock-09",
+      "title": "Rock 09",
+      "author": "Jenelle van Heerden",
+      "sourceLibrary": "Poly Haven (already cataloged in CREDITS-fab.md)",
+      "listingUrl": "https://polyhaven.com/a/rock_09",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "frost-rock-scatter"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Snow004"
+      ],
+      "reworkNotes": "Low-profile rock scatter around palisade & snowdrifts."
+    },
+    {
+      "key": "ph-dead-tree-trunk",
+      "title": "Dead Tree Trunk",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven (already cataloged in CREDITS-fab.md)",
+      "listingUrl": "https://polyhaven.com/a/dead_tree_trunk",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "windbent-deadwood-pine"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Snow004"
+      ],
+      "reworkNotes": "Tilt and combine with pine_roots & frost shader for wind-twisted coastal deadwood."
+    },
+    {
+      "key": "ph-dead-tree-trunk-02",
+      "title": "Dead Tree Trunk 02",
+      "author": "Jenelle van Heerden, Rico Cilliers",
+      "sourceLibrary": "Poly Haven (already cataloged in mapkit_polyhaven.json)",
+      "listingUrl": "https://polyhaven.com/a/dead_tree_trunk_02",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "windbent-deadwood-pine"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Snow004"
+      ],
+      "reworkNotes": "Gnarled silvered deadwood trunk for west crags."
+    },
+    {
+      "key": "ph-pine-roots",
+      "title": "Pine Roots",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven (already cataloged in mapkit_polyhaven.json)",
+      "listingUrl": "https://polyhaven.com/a/pine_roots",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "windbent-deadwood-pine"
+      ],
+      "pbrMaterials": [
+        "pine_bark",
+        "Snow004"
+      ],
+      "reworkNotes": "Exposed conifer root flare anchoring pines & deadwood to west basalt rocks."
+    },
+    {
+      "key": "ph-dry-branches-medium-01",
+      "title": "Dry Branches Medium 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/dry_branches_medium_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "windbent-deadwood-pine"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Snow004"
+      ],
+      "reworkNotes": "Dead snow-dusted branches scattered around west shoreline & fire-pyres."
+    },
+    {
+      "key": "ph-tree-stump-01",
+      "title": "Tree Stump 01",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven (already cataloged in mapkit_polyhaven.json)",
+      "listingUrl": "https://polyhaven.com/a/tree_stump_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "axe-chopping-block",
+        "smith-anvil"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Snow004"
+      ],
+      "reworkNotes": "Heavy stump base for both chopping block and blacksmith anvil."
+    },
+    {
+      "key": "ph-wooden-axe-02",
+      "title": "Wooden Axe 02",
+      "author": "Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_axe_02",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "axe-chopping-block"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Embed blade into tree_stump_01 at 20° angle with scattered wood splinters."
+    },
+    {
+      "key": "ph-cross-pein-hammer",
+      "title": "Cross Pein Hammer",
+      "author": "Tics",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/cross_pein_hammer",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "smith-anvil"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Lay across Blacksmith Anvil face for authentic smithy storytelling."
+    },
+    {
+      "key": "ph-antique-estoc",
+      "title": "Antique Estoc",
+      "author": "James Ray Cock, Ulan Cabanilla",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/antique_estoc",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "weapon-rack"
+      ],
+      "pbrMaterials": [
+        "Metal012",
+        "Leather030"
+      ],
+      "reworkNotes": "Shorten crossguard in Blender to Migration-period sword profile for weapon rack."
+    },
+    {
+      "key": "ph-brass-goblets",
+      "title": "Brass Goblets",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_goblets",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "treasure-hoard"
+      ],
+      "pbrMaterials": [
+        "Metal042A",
+        "Metal048A"
+      ],
+      "reworkNotes": "Antique gilded feast cups piled into Hrothgar's ring-hoard."
+    },
+    {
+      "key": "ph-brass-candleholders",
+      "title": "Brass Candleholders",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_candleholders",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "antler-chandelier"
+      ],
+      "pbrMaterials": [
+        "Metal038"
+      ],
+      "reworkNotes": "Extract wax candles/cups for iron antler-chandelier ring."
+    },
+    {
+      "key": "ph-carved-wooden-plate",
+      "title": "Carved Wooden Plate",
+      "author": "Jan Martens",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/carved_wooden_plate",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "feast-platter"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Hand-carved wooden trencher platter base."
+    },
+    {
+      "key": "ph-wooden-bowl-01",
+      "title": "Wooden Bowl 01",
+      "author": "Oliver Harries",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bowl_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "feast-platter"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Turned wooden bowl for feast tables."
+    },
+    {
+      "key": "ph-food-apple-01",
+      "title": "Food Apple 01",
+      "author": "Oliver Harries",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/food_apple_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "aiAllowed": true,
+      "format": "glTF 2K",
+      "targetPropKeys": [
+        "feast-platter"
+      ],
+      "pbrMaterials": [],
+      "reworkNotes": "Winter apples accenting wooden feast trencher."
+    },
+    {
+      "key": "innerscene-arched-entry-door",
+      "title": "Arched Entry Door",
+      "author": "Innerscene",
+      "sourceLibrary": "Innerscene (already cataloged in mapkit_polyhaven.json, HTTP 200 verified)",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/arch-arched-entry-door-1c4aca9b",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "aiAllowed": true,
+      "format": "GLB",
+      "targetPropKeys": [
+        "hall-doorframe-portal"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038"
+      ],
+      "reworkNotes": "Optional clean arch/jamb blocking donor; re-texture completely with smoked oak (Wood051) and carved Urnes lintel trim."
+    },
+    {
+      "key": "sf-oseberg-ship",
+      "title": "Oseberg Ship",
+      "author": "n-malmberg",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/oseberg-ship-ce8bd14aff7c4816af28c66c25a83aac",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / FBX",
+      "sourceFaces": 57102,
+      "targetPropKeys": [
+        "longship-prow"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Wood051",
+        "Snow004"
+      ],
+      "reworkNotes": "Authentic Oseberg clinker longship hull; slice bow section for east pier berth, decimate to <=12k tris, add gunwale shield rack & frost."
+    },
+    {
+      "key": "sf-viking-longship-foxx",
+      "title": "Viking Longship",
+      "author": "FoxxAssets",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/viking-longship-ecc03f0875e34a0cb2e66c40b22383e5",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / 2K PBR",
+      "sourceFaces": 14813,
+      "targetPropKeys": [
+        "longship-prow"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Wood051"
+      ],
+      "reworkNotes": "Game-ready 14.8k-face alternative longship hull if lighter silhouette is needed."
+    },
+    {
+      "key": "sf-viking-nose-carvings",
+      "title": "Viking ship nose carvings",
+      "author": "trivial.cat",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/viking-ship-nose-carvings-a36ded93aa634d848fa0ea12dcaf0c87",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 25100,
+      "targetPropKeys": [
+        "longship-prow",
+        "dragon-roof-ridge",
+        "hall-doorframe-portal",
+        "carved-pillar"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Authentic Oseberg interlace stempost relief; bake normal/AO onto 4k-6k decimated prow, ridge finials, and portal jambs."
+    },
+    {
+      "key": "sf-dragon-wood-carving",
+      "title": "Dragon wood carving for viking ships",
+      "author": "EiKoool",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/dragon-wood-carving-for-viking-ships-df23014bda574ea993175aea08f0363f",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 8280,
+      "targetPropKeys": [
+        "dragon-roof-ridge",
+        "longship-prow"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Snow004"
+      ],
+      "reworkNotes": "Crisp 8.2k-face carved dragon head ideal for Heorot's crossed gable ridge finials and drakkar stempost."
+    },
+    {
+      "key": "sf-nordic-longhouse",
+      "title": "Nordic Longhouse",
+      "author": "yonimantz09",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/nordic-longhouse-66c0ad3b1b684f29b00a6cfaf17eee5a",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 41708,
+      "targetPropKeys": [
+        "hall-gable-facade"
+      ],
+      "pbrMaterials": [
+        "WoodSiding001",
+        "WoodSiding011",
+        "Snow004"
+      ],
+      "reworkNotes": "Extract south-facing gable facade & roof pitch, trim hidden rear geometry, re-texture with CC0 WoodSiding001/011 & snow blanket (<=28k tris)."
+    },
+    {
+      "key": "sf-heddal-stavkirke",
+      "title": "Heddal stavkirke",
+      "author": "sindrearn",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/heddal-stavkirke-70ca2fbacde140339ab18effe7010084",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 470380,
+      "targetPropKeys": [
+        "hall-gable-facade",
+        "dragon-roof-ridge"
+      ],
+      "pbrMaterials": [
+        "WoodSiding011",
+        "Wood051"
+      ],
+      "reworkNotes": "Real Norwegian medieval stave-church roof silhouette & tiered shingle gables; use solely as kitbash donor for upper roof dragon cresting/shingle eaves (remove Christian crosses, decimate)."
+    },
+    {
+      "key": "sf-viking-door-kitnorthman",
+      "title": "Fantasy Viking Door Game Ready Model",
+      "author": "KitNorthman",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/fantasy-viking-door-game-ready-model-c4b048568a7e43baab1df547f7efb4f1",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / 4K PBR",
+      "sourceFaces": 2362,
+      "targetPropKeys": [
+        "hall-door-panel",
+        "hall-doorframe-portal"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038"
+      ],
+      "reworkNotes": "Clean 2.3k-face 4K PBR carved Viking door; re-tint deep oxblood-red/dark-oak to match Heorot sketch doors and rig pivot on hinge edge for open/closed door mechanic."
+    },
+    {
+      "key": "sf-old-wood-door",
+      "title": "Old Wood Door",
+      "author": "photonmammoth",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/old-wood-door-2f1197a2c9f5405dabcc731d84036951",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 45818,
+      "targetPropKeys": [
+        "hall-door-panel"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038"
+      ],
+      "reworkNotes": "High-detail iron-hinged rustic plank door alternate (decimate to <=3.5k tris)."
+    },
+    {
+      "key": "sf-viking-age-round-shield",
+      "title": "Viking Age Round Shield",
+      "author": "rigsters",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/viking-age-round-shield-b6aeee50315a437fa261d20ad0e39aae",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 9992,
+      "targetPropKeys": [
+        "round-shield",
+        "shield-wall-rack",
+        "longship-prow"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009",
+        "Leather030"
+      ],
+      "reworkNotes": "Authentic archaeological reconstruction ('The Viking Shield' project); decimate to <=2.5k tris and create 3 weathered paint MI color swaps (red/white, ochre/black, slate-blue/bone)."
+    },
+    {
+      "key": "sf-worn-round-shield",
+      "title": "Worn Round Shield",
+      "author": "iedalton",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/worn-round-shield-d848db788bc041ddab8a51c7836979d2",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 4032,
+      "targetPropKeys": [
+        "round-shield",
+        "shield-wall-rack",
+        "fallen-shield-snow"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal041B",
+        "Snow004"
+      ],
+      "reworkNotes": "Battle-scarred round shield; boolean-cleft in Blender and merge with low snow mound for fallen-shield-snow."
+    },
+    {
+      "key": "sf-viking-round-shield-ddamlayagli",
+      "title": "Viking round shield",
+      "author": "ddamlayagli",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/viking-round-shield-106a3c79b827407890396feaf5110722",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 6528,
+      "targetPropKeys": [
+        "shield-wall-rack"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal009"
+      ],
+      "reworkNotes": "Third shield pattern variation for non-repetitive shield-wall rail & drakkar gunwale."
+    },
+    {
+      "key": "sf-malstastenen-runestone",
+      "title": "Malstastenen",
+      "author": "halsinglands (Hälsinglands Museum)",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/malstastenen-669d8edfee834f9699c8fd6fdecdffa2",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF (photogrammetry scan)",
+      "sourceFaces": 168083,
+      "targetPropKeys": [
+        "rune-stone"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Snow004"
+      ],
+      "reworkNotes": "Real 11th-century Swedish Viking runestone photogrammetry scan; decimate to 4k tris, bake normal map from 168k high-poly, accentuate rune grooves with subtle faded red-ochre mask and top snow cap."
+    },
+    {
+      "key": "sf-bromma-runestone",
+      "title": "Runestone, RAÄ nummer: Bromma 38:1",
+      "author": "HagaeusBygghantverk",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/runestone-raa-nummer-bromma-381-913d55ca95b34060935eff3bfb894a5a",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF (photogrammetry scan)",
+      "sourceFaces": 499804,
+      "targetPropKeys": [
+        "rune-stone"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Snow004"
+      ],
+      "reworkNotes": "Alternate authentic Swedish heritage runestone scan (decimate + bake normal to 4k tris)."
+    },
+    {
+      "key": "sf-runestone-roberto-ortiz",
+      "title": "Runestone",
+      "author": "roberto_ortiz",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/runestone-1aa38beb0c3049a188edf2096a9731fb",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 10122,
+      "targetPropKeys": [
+        "rune-stone"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Snow004"
+      ],
+      "reworkNotes": "Pre-optimized 10k-face game-ready runestone alternative."
+    },
+    {
+      "key": "sf-iron-brazier-gatturnart",
+      "title": "Brazier",
+      "author": "Gatturnart",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/brazier-1e1d14f791dc4196acc413f4a727b759",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 3388,
+      "targetPropKeys": [
+        "iron-brazier"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal041B",
+        "burned_ground_01"
+      ],
+      "reworkNotes": "Clean 3.4k-face wrought-iron tripod brazier replacing Oct-21 rework Tripo mesh; assign blackened hammered iron (Metal038), add charred pine logs & Stylish_Fire_VFX."
+    },
+    {
+      "key": "sf-fire-pit-brazier",
+      "title": "Fantasy Fire Pit Brazier ( Medieval Iron Stand )",
+      "author": "ThE-BeAsT45459",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/fantasy-fire-pit-brazier-medieval-iron-stand-2666e5fcd7a34fc78fa5faea0e0ba78c",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 1448,
+      "targetPropKeys": [
+        "iron-brazier",
+        "outdoor-fire-pyre"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "burned_ground_01"
+      ],
+      "reworkNotes": "Wide iron-cage basket brazier (1.4k faces) ideal for coastal signal fire-pyres along the jetty."
+    },
+    {
+      "key": "sf-medieval-wall-torch",
+      "title": "Medieval Wall Torch",
+      "author": "Kigha",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/medieval-wall-torch-77db436da2844cbfb4dde0bb9b396835",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / PBR",
+      "sourceFaces": 1748,
+      "targetPropKeys": [
+        "wall-torch"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Wood051"
+      ],
+      "reworkNotes": "Game-ready 1.7k-face iron sconce + pitch torch; mount on north portal posts and palisade gate."
+    },
+    {
+      "key": "sf-viking-chest-ellisrb",
+      "title": "Viking Chest",
+      "author": "ellisrb",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/viking-chest-787c722c74f548fb96dbee3a6d7175d2",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / PBR",
+      "sourceFaces": 2726,
+      "targetPropKeys": [
+        "iron-bound-chest"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038"
+      ],
+      "reworkNotes": "Authentic trapezoidal Mästermyr-style Viking chest (2.7k faces)."
+    },
+    {
+      "key": "sf-medieval-chest-sousinho",
+      "title": "Medevial Chest",
+      "author": "sousinho",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/medevial-chest-4fc697a6dc25426ea920cf89f737a764",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / 4K PBR",
+      "sourceFaces": 11348,
+      "targetPropKeys": [
+        "iron-bound-chest"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038"
+      ],
+      "reworkNotes": "High-detail 4K PBR iron-strapped chest variant (decimate to <=3k tris for jetty/courtyard)."
+    },
+    {
+      "key": "sf-viking-axe",
+      "title": "Viking Axe",
+      "author": "re1monsen",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/viking-axe-e167efcb7a01479babb99a2997878211",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / PBR",
+      "sourceFaces": 8910,
+      "targetPropKeys": [
+        "weapon-rack",
+        "axe-chopping-block"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Wood051",
+        "Leather030"
+      ],
+      "reworkNotes": "Authentic bearded Viking axe replica; decimate to ~1.5k tris for weapon rack & chopping stump."
+    },
+    {
+      "key": "sf-medieval-weapon-rack-2",
+      "title": "Medieval weapon rack 2",
+      "author": "JosueBorghi",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/medieval-weapon-rack-2-03488181835f47f09db9d81131a2036e",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / PBR",
+      "sourceFaces": 1076,
+      "targetPropKeys": [
+        "weapon-rack"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Clean 1k-face timber rack frame; populate with Viking Axe, spears, and shortened antique_estoc."
+    },
+    {
+      "key": "sf-early-medieval-nasal-helmet",
+      "title": "Early medieval nasal helmet",
+      "author": "SebastianSosnowski",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/early-medieval-nasal-helmet-a2eb9626031e4ed28445d1229afd3b48",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 323917,
+      "targetPropKeys": [
+        "helmet-stand"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal008",
+        "Metal042A"
+      ],
+      "reworkNotes": "Photoreal riveted helmet with chainmail collar; decimate/bake to 4k tris, mount on carved dark oak stand, add antique bronze crest strip (Metal008)."
+    },
+    {
+      "key": "sf-viking-berserk-helmet",
+      "title": "Viking Berserk Helmet free model",
+      "author": "zeroartproject",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/viking-berserk-helmet-free-model-8616da4916484ce391ea5758f4a4ecd9",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / PBR",
+      "sourceFaces": 2176,
+      "targetPropKeys": [
+        "helmet-stand"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal008"
+      ],
+      "reworkNotes": "Pre-optimized 2.2k-face spectacle/Gjermundbu Viking helmet alternative."
+    },
+    {
+      "key": "sf-drinking-horn-grbavikrompir",
+      "title": "Drinking Horn",
+      "author": "grbavikrompir",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/drinking-horn-7f4bf2343e5d428dac2d3dd2d026b460",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / PBR",
+      "sourceFaces": 3590,
+      "targetPropKeys": [
+        "drinking-horns"
+      ],
+      "pbrMaterials": [
+        "Metal012",
+        "Metal008"
+      ],
+      "reworkNotes": "Replaces Oct-21 rejected Tripo drinking horns (score 5.8); array 3 scaled horns onto a simple forged-iron Blender rack."
+    },
+    {
+      "key": "sf-drinking-horn-diabolicmaggot",
+      "title": "Drinking Horn",
+      "author": "DiabolicMaggot",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/drinking-horn-c6a2882389e346b6b22869af16812060",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / PBR",
+      "sourceFaces": 6336,
+      "targetPropKeys": [
+        "drinking-horns"
+      ],
+      "pbrMaterials": [
+        "Metal008"
+      ],
+      "reworkNotes": "Secondary polished ox-horn variant for feast tables."
+    },
+    {
+      "key": "sf-iron-cauldron",
+      "title": "Iron Cauldron (game ready asset)",
+      "author": "apariciosilva3D",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/iron-cauldron-game-ready-asset-bf6ccff9968f49bfbe483b5d2fa1cedd",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / 2K PBR",
+      "sourceFaces": 7456,
+      "targetPropKeys": [
+        "hanging-cauldron"
+      ],
+      "pbrMaterials": [
+        "Metal038"
+      ],
+      "reworkNotes": "Decimate to <=3k tris, suspend by forged chain from 3 lashed Bark012 oak poles over stone_fire_pit."
+    },
+    {
+      "key": "sf-blacksmith-anvil",
+      "title": "Blacksmith Anvil (game ready asset)",
+      "author": "apariciosilva3D",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/blacksmith-anvil-game-ready-asset-e63f1154ee0b41f8a797db683526142a",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / 2K PBR",
+      "sourceFaces": 4520,
+      "targetPropKeys": [
+        "smith-anvil"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Metal038"
+      ],
+      "reworkNotes": "Replaces Oct-21 rework Tripo anvil; seat onto Poly Haven tree_stump_01 with cross_pein_hammer."
+    },
+    {
+      "key": "sf-woodpile-apariciosilva",
+      "title": "Woodpile (game ready asset)",
+      "author": "apariciosilva3D",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/woodpile-game-ready-asset-fcd5d5993be64ca38ef8ae2926574874",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / 2K PBR",
+      "sourceFaces": 3440,
+      "targetPropKeys": [
+        "firewood-stack"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Snow004"
+      ],
+      "reworkNotes": "Replaces Oct-21 rework Tripo woodpile (score 6.7); clean 3.4k tris, add world-aligned +Z snow blanket (Snow004)."
+    },
+    {
+      "key": "sf-small-wood-stack",
+      "title": "Small wood stack",
+      "author": "matousekfoto",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/small-wood-stack-003b7bc7b771476dafcf24b8b2a2ddaa",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF (photogrammetry)",
+      "sourceFaces": 267091,
+      "targetPropKeys": [
+        "firewood-stack"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Snow004"
+      ],
+      "reworkNotes": "Photogrammetry firewood stack alternate (decimate + bake normal to 3.5k tris, crop grass base)."
+    },
+    {
+      "key": "sf-large-antler-chandelier",
+      "title": "Large_Antler_Chandelier_FBX",
+      "author": "GetDeadEntertainment",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/large-antler-chandelier-fbx-84641f3024424a9983bd14146e5df4cb",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "FBX / glTF",
+      "sourceFaces": 259352,
+      "targetPropKeys": [
+        "antler-chandelier",
+        "stag-skull-trophy"
+      ],
+      "pbrMaterials": [
+        "Metal038"
+      ],
+      "reworkNotes": "Replaces Oct-21 rework chandelier; decimate to <=5k tris, swap modern bulbs for brass_candleholders tallow candles; antlers also serve as kitbash donor for stag-skull-trophy."
+    },
+    {
+      "key": "sf-old-boat-donnichols",
+      "title": "Old Boat",
+      "author": "donnichols",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/old-boat-a9ce4ca0cac14f448c72bb94ad193437",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / PBR",
+      "sourceFaces": 8358,
+      "targetPropKeys": [
+        "faering-boat"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Snow004"
+      ],
+      "reworkNotes": "Replaces Oct-21 rework faering boat; 8.3k faces with 2 separate oars, darken to tarred Nordic pine & add snow drift inside bilge."
+    },
+    {
+      "key": "sf-wooden-boat-donnichols",
+      "title": "Wooden Boat",
+      "author": "donnichols",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/wooden-boat-627ba38e06aa4536b90706a8626c74d4",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / PBR",
+      "sourceFaces": 8770,
+      "targetPropKeys": [
+        "faering-boat"
+      ],
+      "pbrMaterials": [
+        "Planks023A"
+      ],
+      "reworkNotes": "Alternate clinker rowing boat with paddles."
+    },
+    {
+      "key": "sf-wooden-sled-julialemke",
+      "title": "Wooden Sled",
+      "author": "julialemke",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/wooden-sled-d6e1788fac4145cea6c80a08f30958d1",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / PBR",
+      "sourceFaces": 28520,
+      "targetPropKeys": [
+        "wooden-sled"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038",
+        "Snow004"
+      ],
+      "reworkNotes": "Replaces Oct-21 rework sled (and rejects NoAI Snowy old kicksled); decimate to <=4.5k tris, darken runners to weathered pine/iron, lash wooden_barrels_01 + fur bundle on deck."
+    },
+    {
+      "key": "sf-bear-skin-rug",
+      "title": "Bear Skin Rug",
+      "author": "Jepson",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/bear-skin-rug-3936fd147e5843809dc2a42ee37412a6",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 548660,
+      "targetPropKeys": [
+        "fur-pile",
+        "high-seat-throne",
+        "treasure-hoard"
+      ],
+      "pbrMaterials": [
+        "Fabric084",
+        "Fabric030"
+      ],
+      "reworkNotes": "Replaces Oct-21 rework fur-pile; decimate to 3.5k tris, bake hair-card normal/AO from high-poly, calibrate matte fur roughness 0.80-0.92."
+    },
+    {
+      "key": "sf-svalbard-iceberg",
+      "title": "Recent iceberg in Magdalenefjorden, Svalbard",
+      "author": "ErikSH",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/recent-iceberg-in-magdalenefjorden-svalbard-2cd12687125b40debad99cb25174b332",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF (Arctic photogrammetry)",
+      "sourceFaces": 350000,
+      "targetPropKeys": [
+        "ice-shards",
+        "drift-ice-floe"
+      ],
+      "pbrMaterials": [
+        "Ice003",
+        "Ice002",
+        "Snow014"
+      ],
+      "reworkNotes": "Authentic Arctic Svalbard glacial ice scan replacing Oct-21 rejected Tripo ice-shards (score 4.2); slice into jagged pressure-ridge shards & flat tabular drift floes (2.5k-4k tris), assign translucent cyan-blue ice MI with Fresnel rim."
+    },
+    {
+      "key": "sf-medieval-banner-ejtam",
+      "title": "Medieval banner",
+      "author": "ejtam",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/medieval-banner-0a87672db9ef4059ae559d25f199baf2",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 2468,
+      "targetPropKeys": [
+        "dane-banner"
+      ],
+      "pbrMaterials": [
+        "Fabric085",
+        "Fabric030"
+      ],
+      "reworkNotes": "Replaces Oct-21 rework banner (score 5.8); clean 2.4k-face wall banner, apply Cloth shading model + black Hrafnsmerki raven emblem + WPO wind mask (vertex color B gradient top->bottom)."
+    },
+    {
+      "key": "sf-renaissance-hanging-banner",
+      "title": "Renaissance Hanging Banner",
+      "author": "sunboxgames",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/renaissance-hanging-banner-81ce658d58494768b98a31e9bf1157d3",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 14112,
+      "targetPropKeys": [
+        "dane-banner"
+      ],
+      "pbrMaterials": [
+        "Fabric085"
+      ],
+      "reworkNotes": "Secondary folded-cloth banner variant (decimate to <=2.5k tris, paint Danish raven crest)."
+    },
+    {
+      "key": "sf-wooden-table-lloydrostek",
+      "title": "Wooden Table",
+      "author": "lloydrostek",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/wooden-table-31ab9f9ad2fa425aa75e8bb76cad8fc1",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF / 2K PBR",
+      "sourceFaces": 1993,
+      "targetPropKeys": [
+        "mead-table"
+      ],
+      "pbrMaterials": [
+        "Wood051"
+      ],
+      "reworkNotes": "Game-ready 2k-face sculpted timber table with strong bevel edges readable from K1."
+    },
+    {
+      "key": "sf-simple-wooden-pier",
+      "title": "Simple Wooden Pier or Dock",
+      "author": "jungle_jim",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/simple-wooden-pier-or-dock-5bf117cb734a46559d10971c3098165c",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "glTF",
+      "sourceFaces": 6300,
+      "targetPropKeys": [
+        "wooden-jetty-section"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Ice003"
+      ],
+      "reworkNotes": "Secondary rough rustic dock module alongside Poly Haven modular_wooden_pier."
+    },
+    {
+      "key": "fab-medieval-village-props",
+      "title": "Medieval Village Props – Furniture, Containers & Clutter",
+      "author": "DuplexG",
+      "sourceLibrary": "Fab (vetted aiForbidden=false in fab-free-assets-shortlist-2026-10-01.json)",
+      "listingUrl": "https://www.fab.com/listings/b8fc5a33-8dce-48d1-8175-1015aa4c9436",
+      "license": "Fab Standard Personal (AI-allowed)",
+      "aiAllowed": true,
+      "format": "UE Pack",
+      "targetPropKeys": [
+        "long-bench",
+        "mead-table",
+        "iron-brazier"
+      ],
+      "pbrMaterials": [
+        "Wood051",
+        "Metal038"
+      ],
+      "reworkNotes": "70 semi-realistic medieval UE props (benches, tables, mugs, braziers); darken albedo and increase roughness >=0.72 under polar-night LUT."
+    },
+    {
+      "key": "fab-free-sparks-embers",
+      "title": "Free Sparks & Embers Pack",
+      "author": "CGHOW",
+      "sourceLibrary": "Fab (vetted aiForbidden=false in fab-free-assets-shortlist-2026-10-01.json)",
+      "listingUrl": "https://www.fab.com/listings/48e20eb7-0812-4670-b206-44d3b5aa8a01",
+      "license": "CC-BY-4.0",
+      "aiAllowed": true,
+      "format": "UE Pack (Niagara)",
+      "targetPropKeys": [
+        "hearth-firepit",
+        "iron-brazier",
+        "outdoor-fire-pyre"
+      ],
+      "pbrMaterials": [],
+      "reworkNotes": "Rising glowing hearth embers & wind-blown brazier sparks; cap <=25 particles/emitter, CPU simulation, strictly outside playable markers."
+    },
+    {
+      "key": "fab-stylized-smoke-vfx",
+      "title": "Stylized Smoke VFX - Fully Customizable",
+      "author": "PotaVFX",
+      "sourceLibrary": "Fab (vetted aiForbidden=false in fab-free-assets-shortlist-2026-10-01.json)",
+      "listingUrl": "https://www.fab.com/listings/172235df-7a05-4d60-ac7b-23472e530ee7",
+      "license": "CC-BY-4.0",
+      "aiAllowed": true,
+      "format": "UE Pack (Niagara)",
+      "targetPropKeys": [
+        "hall-gable-facade",
+        "hanging-cauldron"
+      ],
+      "pbrMaterials": [],
+      "reworkNotes": "Soft pale-slate woodsmoke rising from Heorot's north roof smoke-louvre & boiling cauldron steam (never fiery red; follow Soho Review-28 smoke lesson)."
+    },
+    {
+      "key": "fab-rock-pack-vol01",
+      "title": "Rock Pack Vol 01",
+      "author": "Vampawn",
+      "sourceLibrary": "Fab (vetted aiForbidden=false in fab-free-assets-shortlist-2026-10-01.json)",
+      "listingUrl": "https://www.fab.com/listings/f66023d1-7951-4c62-8ad5-121b4b0df349",
+      "license": "Fab Standard Personal (AI-allowed)",
+      "aiAllowed": true,
+      "format": "FBX / UE Pack",
+      "targetPropKeys": [
+        "basalt-cliff-south",
+        "fjord-crag-west"
+      ],
+      "pbrMaterials": [
+        "Rock035",
+        "Snow004"
+      ],
+      "reworkNotes": "Dark grey semi-realistic rocky slabs for lower south basalt drop skirt."
+    },
+    {
+      "key": "fab-free-palisade-logs",
+      "title": "Free Palisade logs",
+      "author": "Joan Lahoz (shortlist uid 740dd47b)",
+      "sourceLibrary": "Fab (vetted aiForbidden=false in fab-free-assets-shortlist-2026-10-01.json)",
+      "listingUrl": "https://www.fab.com/listings/740dd47b-a35b-441b-875b-e26e7e1a3994",
+      "license": "Fab Standard Personal (AI-allowed)",
+      "aiAllowed": true,
+      "format": "FBX / UE Pack",
+      "targetPropKeys": [
+        "timber-palisade-wall"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Bark014",
+        "Snow004"
+      ],
+      "reworkNotes": "Sharpened timber stakes arrayed into modular Viking courtyard palisade with Bark014 + snow-capped tips."
+    },
+    {
+      "key": "fab-campfire-stone-pack",
+      "title": "Campfire Stone Pack — 3 Sizes | PBR Ready",
+      "author": "BabyOfficiel",
+      "sourceLibrary": "Fab (vetted aiForbidden=false in fab-free-assets-shortlist-2026-10-01.json)",
+      "listingUrl": "https://www.fab.com/listings/831443c8-cffc-4ec8-ba07-74a5594e1035",
+      "license": "Fab Standard Personal (AI-allowed)",
+      "aiAllowed": true,
+      "format": "FBX",
+      "targetPropKeys": [
+        "outdoor-fire-pyre"
+      ],
+      "pbrMaterials": [
+        "PavingStones138",
+        "burned_ground_01"
+      ],
+      "reworkNotes": "Darkened stone base rings grounding outdoor coastal braziers/pyres so no fire pit looks pasted onto snow."
+    },
+    {
+      "key": "fab-dock-pier",
+      "title": "Dock Pier",
+      "author": "Pixol3d",
+      "sourceLibrary": "Fab (vetted aiForbidden=false in fab-free-assets-shortlist-2026-10-01.json)",
+      "listingUrl": "https://www.fab.com/listings/1c5a08b3-008e-4090-aa89-6902914ba895",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "aiAllowed": true,
+      "format": "FBX",
+      "targetPropKeys": [
+        "wooden-jetty-section"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Ice003"
+      ],
+      "reworkNotes": "Optional semi-realistic grey-timber pier pilings backup if additional east dock spans are needed."
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "key": "acg-snow004",
+      "id": "Snow004",
+      "title": "Snow 004 (Clean Light Winter Snow)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Snow004",
+      "downloadUrl": "https://ambientcg.com/get?file=Snow004_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Primary clean snow cover for tray aprons, roof eaves, pine boughs, boulder snow caps, and world-aligned +Z snow blend"
+    },
+    {
+      "key": "acg-snow008a",
+      "id": "Snow008A",
+      "title": "Snow 008 A (Wind-Sculpted Snow Dunes / Sastrugi)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Snow008A",
+      "downloadUrl": "https://ambientcg.com/get?file=Snow008A_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Wind-rippled arctic snowdrifts (snowdrift-bank) and NW/SW open snow banks"
+    },
+    {
+      "key": "acg-snow013",
+      "id": "Snow013",
+      "title": "Snow 013 (Trampled Footprints & Frosty Snow)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Snow013",
+      "downloadUrl": "https://ambientcg.com/get?file=Snow013_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Footprints & heavily trodden courtyard snow between hall doors and east pier (snow-tracks-decal)"
+    },
+    {
+      "key": "acg-snow012",
+      "id": "Snow012",
+      "title": "Snow 012 (Melting Muddy Snow Path)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Snow012",
+      "downloadUrl": "https://ambientcg.com/get?file=Snow012_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Thawed slush/mud ring around burning outdoor braziers and hall threshold steps"
+    },
+    {
+      "key": "acg-snow014",
+      "id": "Snow014",
+      "title": "Snow 014 (Frozen Smooth Ice-Crusted Snow)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Snow014",
+      "downloadUrl": "https://ambientcg.com/get?file=Snow014_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Glazed crust on drift-ice floes and ice-shard shelves"
+    },
+    {
+      "key": "acg-ice003",
+      "id": "Ice003",
+      "title": "Ice 003 (Fractured Frozen Lake / Sea Ice)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Ice003",
+      "downloadUrl": "https://ambientcg.com/get?file=Ice003_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Primary translucent fractured sea ice for fjord ice floes, ice shards, and waterline piling collars (tint toward arctic cyan #4BA5C4)"
+    },
+    {
+      "key": "acg-ice002",
+      "id": "Ice002",
+      "title": "Ice 002 (Glacial Surface Ice)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Ice002",
+      "downloadUrl": "https://ambientcg.com/get?file=Ice002_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Secondary ice-crack normal detail for W/SW frozen shoreline"
+    },
+    {
+      "key": "acg-woodsiding001",
+      "id": "WoodSiding001",
+      "title": "Wood Siding 001 (Dark Grungy Nailed Timber Planks)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=WoodSiding001",
+      "downloadUrl": "https://ambientcg.com/get?file=WoodSiding001_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Dark tarred stave-wall vertical planking for Heorot north hall facade"
+    },
+    {
+      "key": "acg-woodsiding011",
+      "id": "WoodSiding011",
+      "title": "Wood Siding 011 (Weathered Wooden Shingles)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=WoodSiding011",
+      "downloadUrl": "https://ambientcg.com/get?file=WoodSiding011_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Dark tarred Nordic stave-hall wooden roof shingles (spån) under snow drift"
+    },
+    {
+      "key": "acg-planks039",
+      "id": "Planks039",
+      "title": "Planks 039 (Rough Large Medieval Planks)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Planks039",
+      "downloadUrl": "https://ambientcg.com/get?file=Planks039_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Heavy door planks and red-ochre stained hall entrance leaves"
+    },
+    {
+      "key": "acg-rock035",
+      "id": "Rock035",
+      "title": "Rock 035 (Black Basalt / Cave Cliff Rock)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock035",
+      "downloadUrl": "https://ambientcg.com/get?file=Rock035_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Primary wet dark Nordic basalt for south cliff drop, west crags, and snow boulders"
+    },
+    {
+      "key": "acg-rock020",
+      "id": "Rock020",
+      "title": "Rock 020 (Smooth Wet Coastal Rock)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rock020",
+      "downloadUrl": "https://ambientcg.com/get?file=Rock020_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Ice-glazed waterline basalt slabs at fjord water level"
+    },
+    {
+      "key": "acg-metal041b",
+      "id": "Metal041B",
+      "title": "Metal 041 B (Rusted Hammered Iron)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Metal041B",
+      "downloadUrl": "https://ambientcg.com/get?file=Metal041B_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Salt-corroded iron braziers, door hinge straps, bucket hoops, fallen shield boss"
+    },
+    {
+      "key": "acg-bark014",
+      "id": "Bark014",
+      "title": "Bark 014 (Fir Conifer Bark)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bark014",
+      "downloadUrl": "https://ambientcg.com/get?file=Bark014_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Nordic spruce/fir trunks, firewood logs, palisade stakes"
+    },
+    {
+      "key": "acg-fabric084",
+      "id": "Fabric084",
+      "title": "Fabric 084 (Blue Microfiber Fur — Requires Desaturation & Warm Pelt Tint)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Fabric084",
+      "downloadUrl": "https://ambientcg.com/get?file=Fabric084_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Source map is blue microfiber fur; must be desaturated and re-tinted in MI_Env_HeorotFur to warm brown/charcoal matte fur detail base for wolf & bear pelts (throne, benches, fur-pile)"
+    },
+    {
+      "key": "acg-fabric085",
+      "id": "Fabric085",
+      "title": "Fabric 085 (Red/Orange Coarse Woven Wool)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Fabric085",
+      "downloadUrl": "https://ambientcg.com/get?file=Fabric085_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Madder-red woven wool for Danish raven banners and warp-weighted loom tapestry"
+    },
+    {
+      "key": "acg-rope001",
+      "id": "Rope001",
+      "title": "Rope 001 (Hemp Rope & Cord)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rope001",
+      "downloadUrl": "https://ambientcg.com/get?file=Rope001_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Bucket handles, sack ties, sled harness lashings, net frame lashing"
+    },
+    {
+      "key": "acg-rope003",
+      "id": "Rope003",
+      "title": "Rope 003 (Dark Weathered Mooring Rope)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rope003",
+      "downloadUrl": "https://ambientcg.com/get?file=Rope003_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Heavy tarred & frosted longship mooring hawsers around bollards and jetty pilings"
+    },
+    {
+      "key": "acg-net001a",
+      "id": "Net001A",
+      "title": "Net 001 A (Knotted Rope Fishing Net)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Net001A",
+      "downloadUrl": "https://ambientcg.com/get?file=Net001A_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Opacity-masked fishing nets draped over net-drying-rack"
+    },
+    {
+      "key": "acg-net002b",
+      "id": "Net002B",
+      "title": "Net 002 B (Torn Old Rope Net)",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Net002B",
+      "downloadUrl": "https://ambientcg.com/get?file=Net002B_2K-JPG.zip",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Weathered frayed fishing net variant for shore storytelling"
+    },
+    {
+      "key": "ph-tex-burned-ground-01",
+      "id": "burned_ground_01",
+      "title": "Burned Ground 01 (Ash & Charred Debris)",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/burned_ground_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Ash, charcoal & glowing-ember bed inside hearth-firepit, iron-brazier, outdoor-fire-pyre, and soot scatter around fire rings"
+    },
+    {
+      "key": "ph-tex-snow-01",
+      "id": "snow_01",
+      "title": "Snow 01 (Footprints Powdery Trail Snow)",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/snow_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Alternate footprint-marked courtyard snow"
+    },
+    {
+      "key": "ph-tex-snow-02",
+      "id": "snow_02",
+      "title": "Snow 02 (Smooth Wind-Swept Snowfield)",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/snow_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Smooth drifted snow surface for snowdrift-bank & outer ground splat"
+    },
+    {
+      "key": "ph-tex-snow-03",
+      "id": "snow_03",
+      "title": "Snow 03 (Trampled Muddy Snow)",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/snow_03",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Thawed trampled entrance snow near doors & braziers"
+    },
+    {
+      "key": "ph-tex-weathered-planks",
+      "id": "weathered_planks",
+      "title": "Weathered Planks",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/weathered_planks",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Aged bridge/pier decking planks for wooden-jetty-section"
+    },
+    {
+      "key": "ph-tex-wood-table-worn",
+      "id": "wood_table_worn",
+      "title": "Wood Table Worn",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/wood_table_worn",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Scarred feast-table & stool plank surface"
+    },
+    {
+      "key": "ph-tex-seaside-rock",
+      "id": "seaside_rock",
+      "title": "Seaside Rock",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/seaside_rock",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Wave-eroded coastal fjord crag detail"
+    },
+    {
+      "key": "ph-tex-cliff-side",
+      "id": "cliff_side",
+      "title": "Cliff Side",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/cliff_side",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Vertical fractured cliff face normal/roughness for south & west crags"
+    },
+    {
+      "key": "ph-tex-lichen-rock",
+      "id": "lichen_rock",
+      "title": "Lichen Rock",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/lichen_rock",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Nordic weathered stone lichen detail for rune-stone and coastal cairns"
+    },
+    {
+      "key": "ph-tex-pine-bark",
+      "id": "pine_bark",
+      "title": "Pine Bark",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/pine_bark",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Nordic Scots pine trunks, exposed pine roots & deadwood"
+    },
+    {
+      "key": "ph-tex-wool-boucle",
+      "id": "wool_boucle",
+      "title": "Wool Boucle",
+      "sourceLibrary": "Poly Haven Textures",
+      "listingUrl": "https://polyhaven.com/a/wool_boucle",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "useInHeorot": "Heavy raw sheepskin/wool backing for bench throws & fur bundles"
+    }
+  ],
+  "customShortlist": [
+    {
+      "propKey": "grendel-arm-trophy",
+      "existingTripoAccepted": true,
+      "existingScore": 8.3,
+      "reason": "Iconic Beowulf narrative monster trophy unavailable in realistic free 3D libraries; already accepted in status.json (MK-HEO-GRENDEL-ARM-TROPHY) — upgrade PBR materials only, zero new Tripo credits."
+    },
+    {
+      "propKey": "high-seat-throne",
+      "existingTripoAccepted": true,
+      "existingScore": 8.3,
+      "reason": "Bespoke King Hrothgar dragon-head oak throne with bearskin; already accepted in status.json (MK-HEO-HIGH-SEAT-THRONE) — upgrade PBR materials with Wood051/Metal042A/Fabric084."
+    },
+    {
+      "propKey": "carved-pillar",
+      "existingTripoAccepted": true,
+      "existingScore": 9.2,
+      "reason": "Bespoke Urnes dragon-carved oak hall pillar; already accepted at 9.2 (MK-HEO-CARVED-PILLAR) — apply PBR relookdev pass only."
+    },
+    {
+      "propKey": "roasting-spit",
+      "existingTripoAccepted": true,
+      "existingScore": 9.2,
+      "reason": "Whole roasted boar on iron spit over hearth coals; already accepted at 9.2 (MK-HEO-ROASTING-SPIT) — PBR relookdev only."
+    },
+    {
+      "propKey": "scop-lyre",
+      "existingTripoAccepted": true,
+      "existingScore": 9.2,
+      "reason": "Historical Anglo-Saxon Sutton Hoo / Trossingen 6-string round lyre; already accepted at 9.2 (MK-HEO-SCOP-LYRE) — PBR relookdev only."
+    },
+    {
+      "propKey": "warp-loom",
+      "existingTripoAccepted": true,
+      "existingScore": 8.3,
+      "reason": "Authentic early-medieval upright warp-weighted loom; already accepted at 8.3 (MK-HEO-WARP-LOOM) — upgrade cloth to Fabric085."
+    },
+    {
+      "propKey": "stag-skull-trophy",
+      "existingTripoAccepted": false,
+      "existingScore": null,
+      "reason": "Monumental royal hart skull & antlers above Heorot's gable ('Hall of the Hart') — ONLY net-new custom hero sculpture candidate (can alternatively be kitbashed in Blender from Sketchfab Large_Antler_Chandelier_FBX antlers + sculpted skull)."
+    }
+  ],
+  "rejectedNoAiLog": [
+    {
+      "title": "Snowy old kicksled",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/snowy-old-kicksled-2990604b2cc84ecbb78a07bcfbf8d095",
+      "author": "NoodePoodle",
+      "reason": "Explicit '***NoAI' restriction found in model description text during API audit. Replaced by julialemke Wooden Sled (CC-BY-4.0, AI-allowed)."
+    },
+    {
+      "title": "Quixel Megascans / Megaplants (Nordic Coastal Cliffs, Snow, Pine/Spruce)",
+      "sourceLibrary": "Fab / Quixel",
+      "listingUrl": "https://www.fab.com/sellers/Quixel",
+      "author": "Quixel",
+      "reason": "Project-wide NoAI restriction (CREDITS-fab.md & fab-free-assets-research-2026-10-01.md) — forbidden in default layouts and AI-reviewed frames. Replaced by Poly Haven CC0 coastal cliffs, conifers, and AmbientCG CC0 Snow/Ice/Rock sets."
+    },
+    {
+      "title": "StyleHex_Studio FREE Stylized Rocks / Forest Packs",
+      "sourceLibrary": "Fab",
+      "listingUrl": "https://www.fab.com/listings/3c1a31b6-e523-4a0f-97d0-26b0db69b6bc",
+      "author": "StyleHex Studio",
+      "reason": "NoAI flag + stylized look unsuitable for Heorot photorealistic Dark-Age PBR diorama."
+    },
+    {
+      "title": "Innerscene unverified slug paths (log-cabin-3-x-3-m-apex-roof, etc.)",
+      "sourceLibrary": "Innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts",
+      "author": "Innerscene",
+      "reason": "Returned HTTP 404 without exact UUID hash suffix; excluded to keep 100% live-verified URLs only (kept only HTTP-200 verified arch-arched-entry-door-1c4aca9b)."
+    }
+  ],
+  "propCoverage": {
+    "hearth-firepit": {
+      "route": "reuse_existing",
+      "primarySources": [
+        "ph-stone-fire-pit",
+        "tripo-heorot-hearth-firepit",
+        "fab-stylish-fire-vfx"
+      ],
+      "legacyStatus": "accepted (9.2)"
+    },
+    "mead-table": {
+      "route": "free_direct",
+      "primarySources": [
+        "ph-wooden-table-02",
+        "sf-wooden-table-lloydrostek"
+      ],
+      "legacyStatus": "accepted (8.3)"
+    },
+    "long-bench": {
+      "route": "free_direct",
+      "primarySources": [
+        "ph-painted-wooden-bench",
+        "fab-medieval-village-props"
+      ],
+      "legacyStatus": "accepted (8.3)"
+    },
+    "high-seat-throne": {
+      "route": "custom_tripo",
+      "primarySources": [
+        "tripo-heorot-high-seat-throne",
+        "sf-bear-skin-rug"
+      ],
+      "legacyStatus": "accepted (8.3)"
+    },
+    "iron-brazier": {
+      "route": "free_direct",
+      "primarySources": [
+        "sf-iron-brazier-gatturnart",
+        "sf-fire-pit-brazier",
+        "fab-stylish-fire-vfx"
+      ],
+      "legacyStatus": "rework (7.5)"
+    },
+    "mead-barrel": {
+      "route": "reuse_existing",
+      "primarySources": [
+        "ph-wooden-barrels-01",
+        "ph-wine-barrel-01"
+      ],
+      "legacyStatus": "accepted (9.2)"
+    },
+    "round-shield": {
+      "route": "free_direct",
+      "primarySources": [
+        "sf-viking-age-round-shield",
+        "sf-worn-round-shield"
+      ],
+      "legacyStatus": "accepted (8.3)"
+    },
+    "carved-pillar": {
+      "route": "custom_tripo",
+      "primarySources": [
+        "tripo-heorot-carved-pillar",
+        "sf-viking-nose-carvings"
+      ],
+      "legacyStatus": "accepted (9.2)"
+    },
+    "longship-prow": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "sf-oseberg-ship",
+        "sf-viking-nose-carvings",
+        "sf-dragon-wood-carving",
+        "sf-viking-age-round-shield"
+      ],
+      "legacyStatus": "rework (5.8)"
+    },
+    "weapon-rack": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "sf-medieval-weapon-rack-2",
+        "sf-viking-axe",
+        "ph-antique-estoc"
+      ],
+      "legacyStatus": "accepted (9.2)"
+    },
+    "drinking-horns": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "sf-drinking-horn-grbavikrompir",
+        "sf-drinking-horn-diabolicmaggot"
+      ],
+      "legacyStatus": "rejected (5.8)"
+    },
+    "rune-stone": {
+      "route": "free_direct",
+      "primarySources": [
+        "sf-malstastenen-runestone",
+        "sf-bromma-runestone"
+      ],
+      "legacyStatus": "rework (7.5)"
+    },
+    "fur-pile": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "sf-bear-skin-rug"
+      ],
+      "legacyStatus": "rework (7.5)"
+    },
+    "iron-bound-chest": {
+      "route": "free_direct",
+      "primarySources": [
+        "sf-viking-chest-ellisrb",
+        "sf-medieval-chest-sousinho",
+        "ph-treasure-chest"
+      ],
+      "legacyStatus": "accepted (8.3)"
+    },
+    "keg-stack": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "ph-wooden-barrels-01",
+        "ph-wine-barrel-01"
+      ],
+      "legacyStatus": "rework (7.5)"
+    },
+    "roasting-spit": {
+      "route": "custom_tripo",
+      "primarySources": [
+        "tripo-heorot-roasting-spit"
+      ],
+      "legacyStatus": "accepted (9.2)"
+    },
+    "hanging-cauldron": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "sf-iron-cauldron",
+        "ph-stone-fire-pit"
+      ],
+      "legacyStatus": "accepted (8.3)"
+    },
+    "wooden-bucket": {
+      "route": "free_direct",
+      "primarySources": [
+        "ph-wooden-bucket-01",
+        "ph-wooden-bucket-02"
+      ],
+      "legacyStatus": "accepted (8.3)"
+    },
+    "firewood-stack": {
+      "route": "free_direct",
+      "primarySources": [
+        "sf-woodpile-apariciosilva",
+        "sf-small-wood-stack"
+      ],
+      "legacyStatus": "rework (6.7)"
+    },
+    "grain-sacks-norse": {
+      "route": "blender_procedural",
+      "primarySources": [
+        "tripo-heorot-grain-sacks-norse",
+        "Fabric030",
+        "acg-rope001"
+      ],
+      "legacyStatus": "accepted (8.3)"
+    },
+    "dane-banner": {
+      "route": "free_direct",
+      "primarySources": [
+        "sf-medieval-banner-ejtam",
+        "sf-renaissance-hanging-banner"
+      ],
+      "legacyStatus": "rework (5.8)"
+    },
+    "antler-chandelier": {
+      "route": "free_direct",
+      "primarySources": [
+        "sf-large-antler-chandelier",
+        "ph-brass-candleholders"
+      ],
+      "legacyStatus": "rework (7.5)"
+    },
+    "wall-torch": {
+      "route": "free_direct",
+      "primarySources": [
+        "sf-medieval-wall-torch",
+        "fab-stylish-fire-vfx"
+      ],
+      "legacyStatus": "accepted (8.3)"
+    },
+    "mooring-post": {
+      "route": "blender_procedural",
+      "primarySources": [
+        "tripo-heorot-mooring-post",
+        "ph-modular-wooden-pier",
+        "acg-rope003"
+      ],
+      "legacyStatus": "accepted (9.2)"
+    },
+    "faering-boat": {
+      "route": "free_direct",
+      "primarySources": [
+        "sf-old-boat-donnichols",
+        "sf-wooden-boat-donnichols"
+      ],
+      "legacyStatus": "rework (7.5)"
+    },
+    "net-drying-rack": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "acg-net001a",
+        "acg-net002b",
+        "acg-rope001"
+      ],
+      "legacyStatus": "rework (6.7)"
+    },
+    "snow-boulder": {
+      "route": "reuse_existing",
+      "primarySources": [
+        "ph-boulder-01",
+        "ph-coast-rocks-01",
+        "ph-coast-rocks-02"
+      ],
+      "legacyStatus": "accepted (8.3)"
+    },
+    "ice-shards": {
+      "route": "free_direct",
+      "primarySources": [
+        "sf-svalbard-iceberg",
+        "acg-ice003",
+        "acg-ice002"
+      ],
+      "legacyStatus": "rejected (4.2)"
+    },
+    "snowy-pine": {
+      "route": "free_direct",
+      "primarySources": [
+        "ph-fir-tree-01",
+        "ph-pine-tree-01",
+        "ph-fir-sapling-medium"
+      ],
+      "legacyStatus": "rejected (6.7)"
+    },
+    "grendel-arm-trophy": {
+      "route": "custom_tripo",
+      "primarySources": [
+        "tripo-heorot-grendel-arm-trophy"
+      ],
+      "legacyStatus": "accepted (8.3)"
+    },
+    "treasure-hoard": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "ph-brass-goblets",
+        "ph-treasure-chest",
+        "sf-bear-skin-rug"
+      ],
+      "legacyStatus": "rejected (5.0)"
+    },
+    "smith-anvil": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "sf-blacksmith-anvil",
+        "ph-tree-stump-01",
+        "ph-cross-pein-hammer"
+      ],
+      "legacyStatus": "rework (7.5)"
+    },
+    "warp-loom": {
+      "route": "custom_tripo",
+      "primarySources": [
+        "tripo-heorot-warp-loom"
+      ],
+      "legacyStatus": "accepted (8.3)"
+    },
+    "three-leg-stool": {
+      "route": "free_direct",
+      "primarySources": [
+        "ph-wooden-stool-02",
+        "ph-wooden-stool-01"
+      ],
+      "legacyStatus": "rejected (5.8)"
+    },
+    "helmet-stand": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "sf-early-medieval-nasal-helmet",
+        "sf-viking-berserk-helmet"
+      ],
+      "legacyStatus": "rework (7.5)"
+    },
+    "axe-chopping-block": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "ph-tree-stump-01",
+        "ph-wooden-axe-02",
+        "sf-viking-axe"
+      ],
+      "legacyStatus": "accepted (9.2)"
+    },
+    "feast-platter": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "ph-carved-wooden-plate",
+        "ph-wooden-bowl-01",
+        "ph-food-apple-01"
+      ],
+      "legacyStatus": "accepted (8.3)"
+    },
+    "scop-lyre": {
+      "route": "custom_tripo",
+      "primarySources": [
+        "tripo-heorot-scop-lyre"
+      ],
+      "legacyStatus": "accepted (9.2)"
+    },
+    "wooden-sled": {
+      "route": "free_direct",
+      "primarySources": [
+        "sf-wooden-sled-julialemke",
+        "ph-wooden-barrels-01"
+      ],
+      "legacyStatus": "rework (7.5)"
+    },
+    "stone-cairn": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "ph-stone-01",
+        "ph-rock-07",
+        "tripo-heorot-stone-cairn"
+      ],
+      "legacyStatus": "accepted (9.2)"
+    },
+    "hall-gable-facade": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "sf-nordic-longhouse",
+        "sf-heddal-stavkirke",
+        "acg-woodsiding001",
+        "acg-woodsiding011"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "dragon-roof-ridge": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "sf-dragon-wood-carving",
+        "sf-viking-nose-carvings",
+        "sf-heddal-stavkirke"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "hall-door-panel": {
+      "route": "free_direct",
+      "primarySources": [
+        "sf-viking-door-kitnorthman",
+        "ph-large-castle-door",
+        "sf-old-wood-door"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "hall-doorframe-portal": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "ph-large-castle-door",
+        "sf-viking-door-kitnorthman",
+        "sf-viking-nose-carvings",
+        "innerscene-arched-entry-door"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "timber-palisade-wall": {
+      "route": "blender_procedural",
+      "primarySources": [
+        "fab-free-palisade-logs",
+        "acg-bark014"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "wooden-jetty-section": {
+      "route": "reuse_existing",
+      "primarySources": [
+        "ph-modular-wooden-pier",
+        "sf-simple-wooden-pier",
+        "fab-dock-pier"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "basalt-cliff-south": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "ph-coastal-cliff-01",
+        "ph-coastal-cliff-02",
+        "ph-rock-face-01",
+        "fab-rock-pack-vol01"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "fjord-crag-west": {
+      "route": "reuse_existing",
+      "primarySources": [
+        "ph-coastal-cliff-04",
+        "ph-rock-face-02",
+        "ph-coast-land-rocks-02",
+        "ph-coast-land-rocks-03"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "drift-ice-floe": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "sf-svalbard-iceberg",
+        "acg-ice003",
+        "acg-snow014"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "outdoor-fire-pyre": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "ph-stone-fire-pit",
+        "sf-fire-pit-brazier",
+        "fab-campfire-stone-pack",
+        "fab-stylish-fire-vfx"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "stag-skull-trophy": {
+      "route": "custom_tripo",
+      "primarySources": [
+        "sf-large-antler-chandelier"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "snowdrift-bank": {
+      "route": "blender_procedural",
+      "primarySources": [
+        "acg-snow008a",
+        "acg-snow004",
+        "ph-tex-snow-02"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "windbent-deadwood-pine": {
+      "route": "reuse_existing",
+      "primarySources": [
+        "ph-dead-tree-trunk",
+        "ph-dead-tree-trunk-02",
+        "ph-pine-roots",
+        "ph-dry-branches-medium-01"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "frozen-shore-piling": {
+      "route": "blender_procedural",
+      "primarySources": [
+        "ph-modular-wooden-pier",
+        "acg-ice003",
+        "acg-rope003"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "shield-wall-rack": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "sf-viking-age-round-shield",
+        "sf-worn-round-shield",
+        "sf-viking-round-shield-ddamlayagli"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "fallen-shield-snow": {
+      "route": "free_kitbash",
+      "primarySources": [
+        "sf-worn-round-shield",
+        "acg-snow004"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "frost-rock-scatter": {
+      "route": "reuse_existing",
+      "primarySources": [
+        "ph-stone-01",
+        "ph-coast-rocks-03",
+        "ph-coast-rocks-05",
+        "ph-rock-09"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    },
+    "snow-tracks-decal": {
+      "route": "blender_procedural",
+      "primarySources": [
+        "acg-snow013",
+        "acg-snow012",
+        "ph-tex-snow-01",
+        "ph-tex-snow-03",
+        "ph-tex-burned-ground-01"
+      ],
+      "legacyStatus": "new (2026-12-04)"
+    }
+  }
+}

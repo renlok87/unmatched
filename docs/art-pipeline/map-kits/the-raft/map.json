@@ -1,0 +1,66 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "the-raft",
+  "boardName": "The Raft",
+  "boardNameRu": "Рафт",
+  "set": "Redemption Row",
+  "boardId": "scraped-12",
+  "deTopology": {
+    "field": "TheRaft",
+    "cells": 31,
+    "zones": 8,
+    "zoneKeys": [
+      "blue",
+      "blue-dark",
+      "blue-light",
+      "brown",
+      "gray",
+      "green",
+      "violet",
+      "yellow"
+    ],
+    "itemTokenSlots": 6
+  },
+  "heroes": [
+    "Ghost Rider",
+    "Luke Cage",
+    "Moon Knight"
+  ],
+  "whyChosenRu": "Офшорная сверхзащищённая тюрьма суперзлодеев посреди штормового Атлантического океана (набор Redemption Row, Marvel): бруталистский индустриальный разрез паноптикума с самой высокой плотностью зон батча (8 зон, 31 клетка), вертолётной площадкой и пультовой наблюдения.",
+  "moodRu": "Фотореалистичная ночная штормовая индустриальная PBR-диорама морской тюрьмы строгого режима: мокрый бункерный бетон и клёпаная сталь, терракотово-красный броневой воротник центрального колодца паноптикума, холодные бело-голубые люминесцентные коридоры камер на севере, веер из шести экранов охраны и серверных стоек на востоке, оранжевый спасательно-транспортный вертолёт на ЮЗ площадке «5» и бушующие тёмные волны Атлантики с белой пеной вдоль западных и южных волнорезов.",
+  "paletteHex": [
+    "#0E4263",
+    "#617C94",
+    "#4BB4CA",
+    "#AAB7BD",
+    "#A1563C",
+    "#C6863C",
+    "#3B8F56",
+    "#6D5FA6",
+    "#FF943C"
+  ],
+  "lightingRu": "Схема Marmoreal (1 направленный штормовой лунный ключ 3.2 lux [-55,30,0] + SkyLight 2.3 + строго 6 точечных источников без теней при EV100=2.05): 1 общий холодный океанический купол (atlantic-storm-fill, 190 cd) + 5 индустриальных практических пулов вне рамки (янтарный маяк ЮЗ вертолётной площадки sw-helipad-beacon-amber 54 cd, резкий бело-голубой свет северного блока камер north-cellblock-cyan 52 cd, прожектор СЗ волнореза nw-seawall-flood-cool 46 cd, изумрудное свечение мониторов восточной пультовой east-console-emerald 48 cd и вращающийся оранжевый сигнал тревоги se-alarm-strobe-amber 46 cd). Калибровка всех 8 зон держит ΔE76 ≥ 25.54.",
+  "backdropRu": "Рекомендуемый режим — lit3d (как Баскервиль-холл и Сарпедон P8) ради глубокого индустриального 3D-разреза яруса тюремных камер на севере, стеклянно-стальной пультовой на востоке, береговой вышки и оранжевого вертолёта на западе и отвесных мокрых стен-волнорезов, уходящих в бушующий Атлантический океан (южная кромка строго ≤ 25 UU над Z=0). Резерв отката — paste.",
+  "scopeNoteRu": "Полный визуальный аудит, каталог 38 фотореалистичных пропсов и реестр живых проверенных бесплатных CC0/NASA/CC-BY ассетов (2026-12-04). Особое внимание уделено разведению 8 близких холодных зон (ΔE76 ≥ 25.54). Граф ходов (31 клетка, 8 зон, 6 слотов предметов) и профиль UE5 ещё не заведены; status.json не создаётся до 3D-производства.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/FIajsLAgZZoCrXJENfxj4.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "blueprint": {
+    "updatedAt": "2026-12-04",
+    "benchmark": "Marmoreal (ENV-U16) + Sarpedon lit3d + Soho Review-28",
+    "recommendedBackdropMode": "lit3d",
+    "fallbackBackdropMode": "paste",
+    "pointLightBudget": 6,
+    "propCounts": {
+      "total": 38,
+      "p0": 14,
+      "p1": 14,
+      "p2": 10,
+      "customTripoShortlist": 0
+    },
+    "audioTonic": "A (A Phrygian / A Minor industrial maritime drone, 84-96 BPM)",
+    "ambientPointSfxMax": 3
+  }
+}

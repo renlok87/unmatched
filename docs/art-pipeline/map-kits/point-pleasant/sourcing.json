@@ -1,0 +1,1675 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "point-pleasant",
+  "boardName": "Point Pleasant",
+  "boardNameRu": "Пойнт-Плезант",
+  "updatedAt": "2026-12-04",
+  "auditDoc": "docs/art-pipeline/map-kits/point-pleasant/audit.md",
+  "propsFile": "docs/art-pipeline/map-kits/point-pleasant/props.json",
+  "policy": {
+    "realismBar": "Photorealistic 1960s nocturnal Appalachian river-town & industrial PBR diorama (Marmoreal + Soho Review-28 bar). Matte damp concrete/wood/asphalt roughness 0.58-0.92, wet river shoreline/puddles 0.16-0.30, weathered riveted steel 0.44-0.68.",
+    "noAiStrict": true,
+    "forbidNoAiPacks": [
+      "Megaplant_Library",
+      "StyleHex_Studio",
+      "Quixel Megascans NoAI",
+      "Glowbox3D NoAI"
+    ],
+    "sketchfabPreImportGate": "Both Sketchfab candidates (ed8a104e1e2847eab43fccadcab197f6, 52982f5a24834be48dab4057d2df1c3d) verified live on 2026-12-04 via api.sketchfab.com/v3 (isDownloadable=true, CC BY 4.0, zero noai/stylized/cartoon/toy tags). Re-check tags array prior to download; Innerscene CC0 steel-truss-bridge-0e87a809 & quonset-hut-6-x-12-m-semicircular-1126bb74 serve as zero-attribution CC0 backups.",
+    "meshContract": "UM_FBX_v1: base-center pivot (minZ=0), +X front, +Y width, +Z up, NoCollision, Nanite OFF, DirectX normal (flip G from nor_gl).",
+    "scaleContract": "MAP_KIT_HEIGHT_FACTOR = 0.3; expanded co-op plate 1091.333x754 UU, frame |X|<=569.667 |Y|<=401.000, South near-band <= 25 UU."
+  },
+  "excludedNoAiPacks": [
+    {
+      "name": "Quixel Megascans / Megaplants",
+      "source": "Fab",
+      "reason": "NoAI license restriction"
+    },
+    {
+      "name": "Innerscene low-poly-nature-conical-pine-tree-*",
+      "source": "Innerscene",
+      "reason": "Rejected low-poly pine slugs — realistic Poly Haven pine_tree_01 & Innerscene mature-norway-spruce-tree selected"
+    },
+    {
+      "name": "StyleHex_Studio & Glowbox3D NoAI",
+      "source": "Fab",
+      "reason": "NoAI restriction in license/description"
+    }
+  ],
+  "reusedProjectAssets": [
+    {
+      "key": "reuse_ph_fern_02",
+      "slug": "fern_02",
+      "title": "Fern 02",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/fern_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "pine-undergrowth-fern-shrub"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "reworkNotes": "Уже в mapkit_polyhaven.json. Аппалачский папоротник на влажных склонах западной лощины и берега озера (тонировка в холодный ночной сине-зелёный).",
+      "unrealPackage": "/Game/EnvKit/MapKitLibrary/fern_02/SM_MapKit_FernArch"
+    },
+    {
+      "key": "reuse_ph_shrub_02",
+      "slug": "shrub_02",
+      "title": "Shrub 02",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/shrub_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "pine-undergrowth-fern-shrub"
+      ],
+      "pbrMaterials": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "reworkNotes": "Уже в mapkit_polyhaven.json. Прибрежный кустарник вдоль озера и западных просёлочных дорог.",
+      "unrealPackage": "/Game/EnvKit/MapKitLibrary/shrub_02/SM_MapKit_ShrubWide"
+    },
+    {
+      "key": "reuse_ph_dead_tree_trunk_02",
+      "slug": "dead_tree_trunk_02",
+      "title": "Dead Tree Trunk 02",
+      "author": "Jenelle van Heerden, Rico Cilliers",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/dead_tree_trunk_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "dead-swamp-snag-tree"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Moss002"
+      ],
+      "reworkNotes": "Уже в mapkit_polyhaven.json. Сухостой и коряги в туманной юго-западной болотистой лощине.",
+      "unrealPackage": "/Game/EnvKit/MapKitLibrary/dead_tree_trunk_02/SM_MapKit_Deadwood"
+    },
+    {
+      "key": "reuse_ph_rock_moss_set_01",
+      "slug": "rock_moss_set_01",
+      "title": "Rock Moss Set 01",
+      "author": "Kless Gyzen",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "appalachian-river-boulder"
+      ],
+      "pbrMaterials": [
+        "Rock058",
+        "Moss002",
+        "Gravel021"
+      ],
+      "reworkNotes": "Уже в mapkit_polyhaven.json. Замшелые береговые валуны реки Огайо и северного озера (низкий профиль для южной кромки).",
+      "unrealPackage": "/Game/EnvKit/MapKitLibrary/rock_moss_set_01/"
+    },
+    {
+      "key": "reuse_ph_modular_wooden_pier",
+      "slug": "modular_wooden_pier",
+      "title": "Modular Wooden Pier",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/modular_wooden_pier",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "wooden-lake-pier-dock"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Wood051",
+        "Moss002"
+      ],
+      "reworkNotes": "Уже в CREDITS-fab.md (Poly Haven CC0). Деревянный причал на северном лесном озере и восточном берегу реки Огайо.",
+      "unrealPackage": "/Game/EnvKit/MapKitLibrary/"
+    },
+    {
+      "key": "reuse_fab_ai_allowed_water_vfx",
+      "title": "Installed AI-Allowed Fab Packs (WaterMaterials, FreeParticle_SoftTofu, Fantasy_Forest)",
+      "author": "tharlevfx / SoftTofuVFX / Gairisa",
+      "sourceLibrary": "fab-free-installed",
+      "listingUrl": "https://www.fab.com/listings/063155ea-d9d2-4f29-b09f-33270b0bc861",
+      "license": "CC BY 4.0 / Fab Personal (aiAllowed=true)",
+      "aiAllowed": true,
+      "attributionRequired": true,
+      "format": "uasset",
+      "targetPropKeys": [
+        "wet-asphalt-and-riverbank-decal"
+      ],
+      "pbrMaterials": [
+        "water_ripple",
+        "asphalt_02",
+        "Gravel021"
+      ],
+      "reworkNotes": "Текстуры ряби воды WaterMaterials (CC BY 4.0) для тёмной реки Огайо и озера + частицы FreeParticle_SoftTofu (CC BY 4.0) для мотыльков и тумана."
+    }
+  ],
+  "externalModels": [
+    {
+      "key": "sf_steel_truss_bridge",
+      "uid": "ed8a104e1e2847eab43fccadcab197f6",
+      "title": "Steel truss bridge structure.",
+      "author": "soysascha (@soysascha)",
+      "sourceLibrary": "sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/ed8a104e1e2847eab43fccadcab197f6",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "attributionRequired": true,
+      "verifiedTags": [
+        "truss",
+        "bridge",
+        "steel"
+      ],
+      "faceCount": 120000,
+      "format": "gltf/fbx",
+      "targetPropKeys": [
+        "silver-bridge-steel-truss"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "MetalPlates013",
+        "rust_coarse_01",
+        "Asphalt031"
+      ],
+      "reworkNotes": "Децимация до <=22k tris в Blender; иконическая стальная ферменная секция Серебряного моста (Silver Bridge, 1967) с потёртой серебристо-серой краской, ржавыми заклёпками и красными габаритными огнями на ЮВ берегу реки Огайо."
+    },
+    {
+      "key": "sf_ww2_concrete_bunker",
+      "uid": "52982f5a24834be48dab4057d2df1c3d",
+      "title": "Devil's Slide Bunker - Pacifica, CA",
+      "author": "Azad Balabanian (@azadbal)",
+      "sourceLibrary": "sketchfab",
+      "listingUrl": "https://sketchfab.com/3d-models/52982f5a24834be48dab4057d2df1c3d",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "attributionRequired": true,
+      "verifiedTags": [
+        "ww2",
+        "california",
+        "photogrammetry"
+      ],
+      "faceCount": 90833,
+      "format": "gltf/fbx",
+      "targetPropKeys": [
+        "ww2-tnt-concrete-bunker"
+      ],
+      "pbrMaterials": [
+        "Concrete046",
+        "Concrete034",
+        "Moss002"
+      ],
+      "reworkNotes": "Фотограмметрия реального бетонного бункера Второй мировой (децимация с 90k до <=10k tris); идеально передаёт заброшенные бетонные бункеры зоны TNT под Пойнт-Плезантом (Западная Виргиния)."
+    },
+    {
+      "key": "is_steel_truss_bridge_cc0",
+      "slug": "steel-truss-bridge-0e87a809",
+      "title": "Steel Truss Bridge",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/steel-truss-bridge-0e87a809",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "silver-bridge-steel-truss"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "MetalPlates013",
+        "Asphalt031"
+      ],
+      "reworkNotes": "Чистый CC0-резерв и модульный донор пролётов/опор Серебряного моста (ретекстур под ржаво-серебристую сталь 1960-х)."
+    },
+    {
+      "key": "is_highway_beam_bridge",
+      "slug": "beam-highway-bridge-888bd57d",
+      "title": "Beam Highway Bridge",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/beam-highway-bridge-888bd57d",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "highway-bridge-beam-ramp"
+      ],
+      "pbrMaterials": [
+        "Concrete034",
+        "Asphalt031",
+        "Metal063"
+      ],
+      "reworkNotes": "Подъездная бетонная эстакада к Серебряному мосту на крайнем ЮВ обрезе скетча."
+    },
+    {
+      "key": "is_water_tower",
+      "slug": "water-tower-f497060c",
+      "title": "Water Tower",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/water-tower-f497060c",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "riveted-steel-water-tower"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "MetalPlates013",
+        "rust_coarse_01"
+      ],
+      "reworkNotes": "Знаменитая городская клёпаная водонапорная башня на 4 опорах, стоящая точно в СВ секторе скетча Point Pleasant."
+    },
+    {
+      "key": "is_quonset_tnt_igloo",
+      "slug": "quonset-hut-6-x-12-m-semicircular-1126bb74",
+      "title": "Quonset Hut 6 X 12 M Semicircular",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/quonset-hut-6-x-12-m-semicircular-1126bb74",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "tnt-quonset-igloo-dome"
+      ],
+      "pbrMaterials": [
+        "Concrete046",
+        "CorrugatedSteel007A",
+        "Moss002"
+      ],
+      "reworkNotes": "Полуцилиндрическое хранилище-иглу зоны TNT (присыпать края замшелой землёй Ground076 + Moss002)."
+    },
+    {
+      "key": "is_cone_roof_storage_tank",
+      "slug": "cone-roof-storage-tank-12-m-with-spiral-stair-and-bund-wall-6b104bf0",
+      "title": "Cone Roof Storage Tank 12 M With Spiral Stair And Bund Wall",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/cone-roof-storage-tank-12-m-with-spiral-stair-and-bund-wall-6b104bf0",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "industrial-chemical-storage-tank"
+      ],
+      "pbrMaterials": [
+        "MetalPlates013",
+        "Metal063",
+        "Concrete034"
+      ],
+      "reworkNotes": "Точные парные промышленные резервуары (химические баки зоны TNT), видимые в нижней части скетча на границе pink/burgundy."
+    },
+    {
+      "key": "is_godown_warehouse",
+      "slug": "godown-warehouse-30-x-20-m-with-loading-dock-3d-model-c8599c4b",
+      "title": "Godown Warehouse 30 X 20 M With Loading Dock 3d Model",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/godown-warehouse-30-x-20-m-with-loading-dock-3d-model-c8599c4b",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "corrugated-riverfront-warehouse"
+      ],
+      "pbrMaterials": [
+        "CorrugatedSteel007A",
+        "Bricks097",
+        "rusty_corrugated_iron"
+      ],
+      "reworkNotes": "Крупный прибрежный склад/цех со светящейся полосой верхних окон, видимый в ЮВ-секторе скетча."
+    },
+    {
+      "key": "is_heritage_brick_factory",
+      "slug": "heritage-brick-factory-block-with-chimney-bc93e137",
+      "title": "Heritage Brick Factory Block With Chimney",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/heritage-brick-factory-block-with-chimney-bc93e137",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "corrugated-riverfront-warehouse",
+        "retro-1960s-diner-facade"
+      ],
+      "pbrMaterials": [
+        "Bricks105",
+        "dark_brick_wall",
+        "Concrete034"
+      ],
+      "reworkNotes": "Уже верифицирован и собран в Soho Review-28 (8724 tris)! Адаптируется под кирпичную коммерческую застройку Main Street в СВ центре городка."
+    },
+    {
+      "key": "is_gas_station",
+      "slug": "gas-station-8c240866",
+      "title": "Gas Station",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/gas-station-8c240866",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "vintage-gas-station-canopy"
+      ],
+      "pbrMaterials": [
+        "Concrete034",
+        "MetalPlates013",
+        "PaintedWood007A"
+      ],
+      "reworkNotes": "Придорожная автозаправка 1960-х с навесом и колонками на СВ-въезде в город."
+    },
+    {
+      "key": "is_diner_counter_pie",
+      "slug": "diner-counter-section-with-pie-case-0539159d",
+      "title": "Diner Counter Section With Pie Case",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/diner-counter-section-with-pie-case-0539159d",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "diner-counter-and-booth-vignette"
+      ],
+      "pbrMaterials": [
+        "Metal012",
+        "Leather030",
+        "Tiles139"
+      ],
+      "reworkNotes": "Интерьерная виньетка за витринным стеклом 1960s Point Pleasant Diner (стойка, витрина, хромированные табуреты)."
+    },
+    {
+      "key": "is_diner_booth",
+      "slug": "diner-booth-with-table-and-napkin-dispenser-c599e09d",
+      "title": "Diner Booth With Table And Napkin Dispenser",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/diner-booth-with-table-and-napkin-dispenser-c599e09d",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "diner-counter-and-booth-vignette"
+      ],
+      "pbrMaterials": [
+        "Leather030",
+        "Metal012",
+        "Wood066"
+      ],
+      "reworkNotes": "Классическая кабинка американского дайнера 1960-х, видимая сквозь тёплое янтарное окно на СВ-периметре."
+    },
+    {
+      "key": "is_neon_sign_open",
+      "slug": "neon-sign-open-c20ba576",
+      "title": "Neon Sign Open",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/neon-sign-open-c20ba576",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "diner-neon-open-sign"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal012"
+      ],
+      "reworkNotes": "Светящаяся неоновая вывеска OPEN в окне ночного дайнера (якорь тёпло-красноватого акцента СВ)."
+    },
+    {
+      "key": "is_parish_church_spire",
+      "slug": "parish-church-with-spire-e75f89d4",
+      "title": "Parish Church With Spire",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/parish-church-with-spire-e75f89d4",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "white-steepled-town-church"
+      ],
+      "pbrMaterials": [
+        "WoodSiding005",
+        "RoofingTiles006",
+        "Bricks097"
+      ],
+      "reworkNotes": "Белая деревянная церквушка со шпилем, чётко прорисованная в западной части скетча Point Pleasant."
+    },
+    {
+      "key": "is_1960s_camper",
+      "slug": "generic-1960s-split-window-camper-1cc14c6e",
+      "title": "Generic 1960s Split Window Camper",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/generic-1960s-split-window-camper-1cc14c6e",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "vintage-1960s-camper-trailer"
+      ],
+      "pbrMaterials": [
+        "Metal012",
+        "MetalPlates013",
+        "Metal063"
+      ],
+      "reworkNotes": "Винтажный автодом/трейлер 1960-х; дополняется обтекаемым алюминиевым прицепом teardrop (отсылка к серебристому трейлеру в СЗ лесу на скетче)."
+    },
+    {
+      "key": "is_teardrop_trailer",
+      "slug": "generic-teardrop-travel-trailer-601b8038",
+      "title": "Generic Teardrop Travel Trailer",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/generic-teardrop-travel-trailer-601b8038",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "vintage-1960s-camper-trailer"
+      ],
+      "pbrMaterials": [
+        "Metal012",
+        "Metal063"
+      ],
+      "reworkNotes": "Обтекаемый алюминиевый кемпер-прицеп в стиле Airstream прямо на лесной поляне СЗ (виден на скетче в зоне blue!)."
+    },
+    {
+      "key": "is_cottage_pitched",
+      "slug": "cottage-with-pitched-roof-bc88ab4f",
+      "title": "Cottage With Pitched Roof",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/cottage-with-pitched-roof-bc88ab4f",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "clapboard-appalachian-house"
+      ],
+      "pbrMaterials": [
+        "WoodSiding005",
+        "RoofingTiles006",
+        "Bricks097"
+      ],
+      "reworkNotes": "Аппалачские деревянные дома с двускатными крышами вокруг северного озера и в ЮЗ лощине."
+    },
+    {
+      "key": "is_bungalow_garage",
+      "slug": "bungalow-with-garage-ca7f1397",
+      "title": "Bungalow With Garage",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/bungalow-with-garage-ca7f1397",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "two-car-town-garage"
+      ],
+      "pbrMaterials": [
+        "WoodSiding005",
+        "Concrete034",
+        "RoofingTiles006"
+      ],
+      "reworkNotes": "Гараж/мастерская на 2 машины к северо-востоку от лесного озера (точно совпадает со скетчем!)."
+    },
+    {
+      "key": "is_norway_spruce",
+      "slug": "mature-norway-spruce-tree-48c2566f",
+      "title": "Mature Norway Spruce Tree",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/mature-norway-spruce-tree-48c2566f",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "norway-spruce-ridge-tree"
+      ],
+      "pbrMaterials": [
+        "knotted_pine_bark",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Густые тёмные аппалачские ели, образующие плотную ночную стену леса на СЗ и З периметре."
+    },
+    {
+      "key": "is_acoustic_phone_booth",
+      "slug": "acoustic-telephone-booth-ae00e7f2",
+      "title": "Acoustic Telephone Booth",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/acoustic-telephone-booth-ae00e7f2",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "retro-payphone-booth"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal012",
+        "Concrete034"
+      ],
+      "reworkNotes": "Винтажная уличная телефонная будка 1960-х со слабым внутренним свечением у дайнера."
+    },
+    {
+      "key": "is_pad_transformer",
+      "slug": "pad-mounted-distribution-transformer-c2ef02c1",
+      "title": "Pad Mounted Distribution Transformer",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/pad-mounted-distribution-transformer-c2ef02c1",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "pad-mounted-transformer"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "Concrete034"
+      ],
+      "reworkNotes": "Промышленный трансформатор подстанции возле складов и бункеров зоны TNT."
+    },
+    {
+      "key": "is_caution_hv_sign",
+      "slug": "caution-high-voltage-sign-178-x-254-mm-2d45b5ea",
+      "title": "Caution High Voltage Sign 178 X 254 Mm",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/caution-high-voltage-sign-178-x-254-mm-2d45b5ea",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "high-voltage-warning-sign"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "PaintedWood007A"
+      ],
+      "reworkNotes": "Предупреждающие таблички «DANGER / TNT AREA / RESTRICTED» на сетчатом заборе."
+    },
+    {
+      "key": "is_wooden_lifeboat",
+      "slug": "lifeboat-9b072091",
+      "title": "Lifeboat",
+      "author": "Innerscene",
+      "sourceLibrary": "innerscene",
+      "listingUrl": "https://www.innerscene.com/tools/library/3d-parts/lifeboat-9b072091",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glb",
+      "targetPropKeys": [
+        "weathered-wooden-rowboat"
+      ],
+      "pbrMaterials": [
+        "Planks023A",
+        "Wood051",
+        "Moss002"
+      ],
+      "reworkNotes": "Старая деревянная лодка у лесного озера и берега реки Огайо."
+    },
+    {
+      "key": "ph_pine_tree_01",
+      "slug": "pine_tree_01",
+      "title": "Pine Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/pine_tree_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "appalachian-tall-pine-tree"
+      ],
+      "pbrMaterials": [
+        "knotted_pine_bark",
+        "LeafSet024"
+      ],
+      "reworkNotes": "Высокие аппалачские сосны западного склона и СЗ периметра (холодная ночная десатурация листвы)."
+    },
+    {
+      "key": "ph_street_lamp_01",
+      "slug": "street_lamp_01",
+      "title": "Street Lamp 01",
+      "author": "Josh Dean",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/street_lamp_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "vintage-streetlamp-post"
+      ],
+      "pbrMaterials": [
+        "Metal009",
+        "Metal063"
+      ],
+      "reworkNotes": "Уличные фонари 1960-х вдоль Main Street и подъезда к Серебряному мосту."
+    },
+    {
+      "key": "ph_electricity_poles",
+      "slug": "modular_electricity_poles",
+      "title": "Modular Electricity Poles",
+      "author": "James Ray Cock",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/modular_electricity_poles",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "utility-power-pole-lines"
+      ],
+      "pbrMaterials": [
+        "Bark012",
+        "Metal063"
+      ],
+      "reworkNotes": "Деревянные столбы электросети вдоль шоссе и промзоны."
+    },
+    {
+      "key": "ph_chainlink_fence",
+      "slug": "modular_chainlink_fence",
+      "title": "Modular Chainlink Fence",
+      "author": "James Ray Cock, Amal Kumar",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/modular_chainlink_fence",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "chainlink-tnt-security-fence"
+      ],
+      "pbrMaterials": [
+        "Fence007A",
+        "Metal063"
+      ],
+      "reworkNotes": "Ржавый забор из сетки-рабицы с колючей проволокой, огораживающий бывшую военную зону TNT."
+    },
+    {
+      "key": "ph_concrete_barrier",
+      "slug": "concrete_road_barrier",
+      "title": "Concrete Road Barrier",
+      "author": "Amal Kumar",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/concrete_road_barrier",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "concrete-road-barrier"
+      ],
+      "pbrMaterials": [
+        "Concrete034",
+        "Concrete046"
+      ],
+      "reworkNotes": "Бетонные дорожные отбойники у съезда на Серебряный мост (высота `24 UU` — безопасны для ЮВ кромки!)."
+    },
+    {
+      "key": "ph_fire_hydrant",
+      "slug": "fire_hydrant",
+      "title": "Fire Hydrant",
+      "author": "Gonçalo Felício",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/fire_hydrant",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "fire-hydrant-downtown"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "PaintedWood007A"
+      ],
+      "reworkNotes": "Американский чугунный пожарный гидрант на углу Main Street."
+    },
+    {
+      "key": "ph_barrel_02",
+      "slug": "Barrel_02",
+      "title": "Barrel 02",
+      "author": "Jorge Camacho",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/Barrel_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "industrial-metal-oil-drum"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "rust_coarse_01"
+      ],
+      "reworkNotes": "Ржавые химические и топливные бочки у складов зоны TNT."
+    },
+    {
+      "key": "ph_portable_searchlight",
+      "slug": "portable_searchlight",
+      "title": "Portable Searchlight",
+      "author": "Elijah Cragg",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/portable_searchlight",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "portable-work-searchlight"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal063"
+      ],
+      "reworkNotes": "Полевой прожектор у входа в бетонный бункер TNT (носитель холодного света nw-bunker-searchlight-cool)."
+    },
+    {
+      "key": "ph_propane_tank",
+      "slug": "propane_tank",
+      "title": "Propane Tank",
+      "author": "Slinc",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/propane_tank",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "vintage-propane-tank"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "MetalPlates013"
+      ],
+      "reworkNotes": "Старый газовый баллон у кемпера-прицепа и заднего двора дайнера."
+    },
+    {
+      "key": "ph_portable_generator",
+      "slug": "portable_generator",
+      "title": "Portable Generator",
+      "author": "James Ray Cock",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/portable_generator",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "portable-field-generator"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "Metal038"
+      ],
+      "reworkNotes": "Бензиновый генератор на площадке перед бункером TNT."
+    },
+    {
+      "key": "ph_vintage_radio",
+      "slug": "vintage_radio_transceiver",
+      "title": "Vintage Radio Transceiver",
+      "author": "Mateusz Sadek",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/vintage_radio_transceiver",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "vintage-radio-transceiver"
+      ],
+      "pbrMaterials": [
+        "Metal038",
+        "Metal048A"
+      ],
+      "reworkNotes": "Армейский ламповый радиопередатчик 1960-х на ящике у бункера (сюжетная отсылка к исследователям Человека-мотылька)."
+    },
+    {
+      "key": "ph_metal_trash_can",
+      "slug": "metal_trash_can",
+      "title": "Metal Trash Can",
+      "author": "GurJas Studios",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/metal_trash_can",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "gltf-2k",
+      "targetPropKeys": [
+        "metal-trash-can-alley"
+      ],
+      "pbrMaterials": [
+        "Metal063",
+        "CorrugatedSteel007A"
+      ],
+      "reworkNotes": "Оцинкованный уличный мусорный бак у дайнера и заправки."
+    }
+  ],
+  "reusedPbrMaterials": [
+    {
+      "id": "Planks023A",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Planks023A",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Сырые доски причала, лодки и сельских мостиков"
+    },
+    {
+      "id": "Wood051",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Wood051",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Тёмное дерево столбов, лодочных скамей и оконных рам"
+    },
+    {
+      "id": "Wood066",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Wood066",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Лакированная столешница и отделка дайнера"
+    },
+    {
+      "id": "Bark012",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Bark012",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Кора сухостоя и опор электропередачи"
+    },
+    {
+      "id": "Moss002",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Moss002",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Влажный мох на бетоне бункеров TNT, валунах и причалах"
+    },
+    {
+      "id": "Ground076",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Ground076",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Тёмная влажная лесная подстилка Аппалачей"
+    },
+    {
+      "id": "Gravel021",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Gravel021",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Мокрая галька берегов реки Огайо и северного пруда"
+    },
+    {
+      "id": "Rock058",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Rock058",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Сланцевые прибрежные скалы и валуны"
+    },
+    {
+      "id": "LeafSet024",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=LeafSet024",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Хвоя и подлесок аппалачского ночного леса"
+    },
+    {
+      "id": "Metal009",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal009",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Кованые и стальные элементы фонарей и перил"
+    },
+    {
+      "id": "Metal012",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal012",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Полированный алюминий трейлера Airstream и хром дайнера"
+    },
+    {
+      "id": "Metal038",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal038",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Тёмная сталь корпусов прожекторов, радиостанции и будки"
+    },
+    {
+      "id": "Metal048A",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal048A",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Латунные шкалы приборов и таблички"
+    },
+    {
+      "id": "Leather030",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Leather030",
+      "license": "CC0-1.0",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Потёртый винил/кожа кабинок дайнера 1960-х"
+    },
+    {
+      "id": "water_ripple",
+      "sourceLibrary": "procedural",
+      "listingUrl": "docs/art-pipeline/material-library/sources.json",
+      "license": "CC0 / Internal",
+      "repoCatalog": "docs/art-pipeline/material-library/sources.json",
+      "usage": "Тёмная речная рябь реки Огайо и ночного лесного озера"
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "id": "Asphalt031",
+      "title": "Asphalt 031",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Asphalt031",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Потрескавшийся влажный асфальт шоссе, настила Серебряного моста и улицы Main Street"
+    },
+    {
+      "id": "Road007",
+      "title": "Road 007",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Road007",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Разметка американского шоссе 1960-х на подъезде к мосту"
+    },
+    {
+      "id": "Concrete046",
+      "title": "Concrete 046",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Concrete046",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Сырой потёртый армированный бетон бункеров Второй мировой зоны TNT"
+    },
+    {
+      "id": "Concrete034",
+      "title": "Concrete 034",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Concrete034",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Монолитный бетон опор моста, дорожных барьеров и фундаментов"
+    },
+    {
+      "id": "Metal063",
+      "title": "Metal 063",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Metal063",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Ржавая конструкционная сталь ферм Серебряного моста, башни и резервуаров"
+    },
+    {
+      "id": "MetalPlates013",
+      "title": "Metal Plates 013",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=MetalPlates013",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Клёпаная промышленная сталь химических баков и водонапорной башни"
+    },
+    {
+      "id": "CorrugatedSteel007A",
+      "title": "Corrugated Steel 007 A",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=CorrugatedSteel007A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Профилированное железо прибрежных складов и бункерных сводов"
+    },
+    {
+      "id": "WoodSiding005",
+      "title": "Wood Siding 005",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=WoodSiding005",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Окрашенная дощатая обшивка (clapboard) домов и церкви Пойнт-Плезанта"
+    },
+    {
+      "id": "PaintedWood007A",
+      "title": "Painted Wood 007 A",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=PaintedWood007A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Выцветшая краска вывесок, заправки и деревянных крылец"
+    },
+    {
+      "id": "RoofingTiles006",
+      "title": "Roofing Tiles 006",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=RoofingTiles006",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Тёмная битумная/сланцевая черепица жилых домов и церкви"
+    },
+    {
+      "id": "Bricks105",
+      "title": "Bricks 105",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Bricks105",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Состаренный тёмно-красный кирпич витрин Main Street"
+    },
+    {
+      "id": "Bricks097",
+      "title": "Bricks 097",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Bricks097",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Кирпич дымоходов и складских цоколей"
+    },
+    {
+      "id": "Fence007A",
+      "title": "Fence 007 A",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Fence007A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Сетка-рабица периметра военной зоны TNT"
+    },
+    {
+      "id": "Tiles139",
+      "title": "Tiles 139",
+      "sourceLibrary": "ambientcg",
+      "listingUrl": "https://ambientcg.com/view?id=Tiles139",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "usage": "Керамическая плитка пола за витриной дайнера"
+    },
+    {
+      "id": "asphalt_02",
+      "title": "Asphalt 02",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/asphalt_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Мокрый зернистый асфальт прибрежной промзоны с лужами"
+    },
+    {
+      "id": "dark_brick_wall",
+      "title": "Dark Brick Wall",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/dark_brick_wall",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Тёмный влажный кирпич коммерческих зданий городка"
+    },
+    {
+      "id": "rusty_corrugated_iron",
+      "title": "Rusty Corrugated Iron",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/rusty_corrugated_iron",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Проржавевшие стены речного склада"
+    },
+    {
+      "id": "rust_coarse_01",
+      "title": "Rust Coarse 01",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/rust_coarse_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Коррозия заклёпок и проушин (eyebars) Серебряного моста"
+    },
+    {
+      "id": "knotted_pine_bark",
+      "title": "Knotted Pine Bark",
+      "sourceLibrary": "polyhaven",
+      "listingUrl": "https://polyhaven.com/a/knotted_pine_bark",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "usage": "Кора высоких аппалачских сосен и елей"
+    }
+  ],
+  "blenderProcedural": [
+    {
+      "key": "proc_diner_facade_shell",
+      "title": "1960s Small-Town Point Pleasant Brick Main Street & Stainless Diner Facade Shell",
+      "tool": "Blender 5.x + CC0 PBR MIs",
+      "targetPropKeys": [
+        "retro-1960s-diner-facade"
+      ],
+      "pbrMaterials": [
+        "Bricks105",
+        "Metal012",
+        "Concrete034",
+        "dark_brick_wall"
+      ],
+      "notes": "Угловой фасад ретро-дайнера 1960-х с рифлёной нержавейкой, тёплыми витринами (за которыми видны кабинки is_diner_booth) и кирпичным коммерческим блоком на СВ-периметре."
+    },
+    {
+      "key": "proc_wet_riverbank_decals",
+      "title": "DBuffer Wet Asphalt Puddles, Ohio River Muddy Bank & Bridge Skid Decals",
+      "tool": "Blender 5.x / UE5 DBuffer Decal",
+      "targetPropKeys": [
+        "wet-asphalt-and-riverbank-decal"
+      ],
+      "pbrMaterials": [
+        "asphalt_02",
+        "Road007",
+        "Gravel021",
+        "water_ripple"
+      ],
+      "notes": "Влажные дорожные лужи, следы шин на подъезде к Серебряному мосту и переход кромки реки Огайо в ночной туман (высота 0 UU — безопасны для Южной полосы <=25 UU)."
+    }
+  ],
+  "customTripoShortlist": [
+    {
+      "key": "custom_mothman_memorial_statue",
+      "title": "Weathered Dark-Steel Mothman Bridge-Pier Sentinel Statue",
+      "targetPropKeys": [
+        "mothman-memorial-red-eye-statue"
+      ],
+      "route": "custom_tripo",
+      "priority": "P0",
+      "justification": "Знаковый символ Пойнт-Плезанта (легендарная статуя Человека-мотылька и одноимённый злодей сценария): тёмная ковано-стальная крылатая фигура с двумя едва тлеющими алыми линзами-глазами, сидящая на бетонном устое у восточной фермы Серебряного моста.",
+      "pipeline": "Gemini realistic weathered-steel sculpture reference -> Tripo3D Studio smart-mesh -> Blender wing reinforcement + Metal038/Metal063 4K PBR bake (<=7k tris, UM_FBX_v1).",
+      "zeroCreditFallback": "Каменный мемориальный обелиск Пойнт-Плезанта из бетона Concrete046 с табличкой Metal048A (Blender)."
+    }
+  ],
+  "propAcquisitionMap": {
+    "silver-bridge-steel-truss": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf_steel_truss_bridge",
+        "is_steel_truss_bridge_cc0"
+      ],
+      "materialIds": [
+        "Metal063",
+        "MetalPlates013",
+        "rust_coarse_01",
+        "Asphalt031"
+      ],
+      "trisMax": 22000
+    },
+    "riveted-steel-water-tower": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_water_tower"
+      ],
+      "materialIds": [
+        "Metal063",
+        "MetalPlates013",
+        "rust_coarse_01"
+      ],
+      "trisMax": 10000
+    },
+    "ww2-tnt-concrete-bunker": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf_ww2_concrete_bunker"
+      ],
+      "materialIds": [
+        "Concrete046",
+        "Concrete034",
+        "Moss002"
+      ],
+      "trisMax": 10000
+    },
+    "tnt-quonset-igloo-dome": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_quonset_tnt_igloo"
+      ],
+      "materialIds": [
+        "Concrete046",
+        "CorrugatedSteel007A",
+        "Moss002"
+      ],
+      "trisMax": 8000
+    },
+    "industrial-chemical-storage-tank": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_cone_roof_storage_tank"
+      ],
+      "materialIds": [
+        "MetalPlates013",
+        "Metal063",
+        "Concrete034"
+      ],
+      "trisMax": 10000
+    },
+    "corrugated-riverfront-warehouse": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "is_godown_warehouse",
+        "is_heritage_brick_factory"
+      ],
+      "materialIds": [
+        "CorrugatedSteel007A",
+        "Bricks097",
+        "rusty_corrugated_iron"
+      ],
+      "trisMax": 12000
+    },
+    "retro-1960s-diner-facade": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_diner_facade_shell",
+        "is_heritage_brick_factory"
+      ],
+      "materialIds": [
+        "Bricks105",
+        "Metal012",
+        "Concrete034",
+        "dark_brick_wall"
+      ],
+      "trisMax": 12000
+    },
+    "vintage-gas-station-canopy": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_gas_station"
+      ],
+      "materialIds": [
+        "Concrete034",
+        "MetalPlates013",
+        "PaintedWood007A"
+      ],
+      "trisMax": 10000
+    },
+    "white-steepled-town-church": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_parish_church_spire"
+      ],
+      "materialIds": [
+        "WoodSiding005",
+        "RoofingTiles006",
+        "Bricks097"
+      ],
+      "trisMax": 10000
+    },
+    "vintage-1960s-camper-trailer": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "is_teardrop_trailer",
+        "is_1960s_camper"
+      ],
+      "materialIds": [
+        "Metal012",
+        "MetalPlates013",
+        "Metal063"
+      ],
+      "trisMax": 7500
+    },
+    "clapboard-appalachian-house": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_cottage_pitched"
+      ],
+      "materialIds": [
+        "WoodSiding005",
+        "RoofingTiles006",
+        "Bricks097"
+      ],
+      "trisMax": 9000
+    },
+    "appalachian-tall-pine-tree": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_pine_tree_01"
+      ],
+      "materialIds": [
+        "knotted_pine_bark",
+        "LeafSet024"
+      ],
+      "trisMax": 45000
+    },
+    "norway-spruce-ridge-tree": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_norway_spruce"
+      ],
+      "materialIds": [
+        "knotted_pine_bark",
+        "LeafSet024"
+      ],
+      "trisMax": 40000
+    },
+    "mothman-memorial-red-eye-statue": {
+      "route": "custom_tripo",
+      "sourcingKeys": [
+        "custom_mothman_memorial_statue"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal063",
+        "Concrete046"
+      ],
+      "trisMax": 7000
+    },
+    "two-car-town-garage": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_bungalow_garage"
+      ],
+      "materialIds": [
+        "WoodSiding005",
+        "Concrete034",
+        "RoofingTiles006"
+      ],
+      "trisMax": 7500
+    },
+    "vintage-streetlamp-post": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_street_lamp_01"
+      ],
+      "materialIds": [
+        "Metal009",
+        "Metal063"
+      ],
+      "trisMax": 3200
+    },
+    "utility-power-pole-lines": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_electricity_poles"
+      ],
+      "materialIds": [
+        "Bark012",
+        "Metal063"
+      ],
+      "trisMax": 4000
+    },
+    "pad-mounted-transformer": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_pad_transformer"
+      ],
+      "materialIds": [
+        "Metal063",
+        "Concrete034"
+      ],
+      "trisMax": 3200
+    },
+    "chainlink-tnt-security-fence": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_chainlink_fence"
+      ],
+      "materialIds": [
+        "Fence007A",
+        "Metal063"
+      ],
+      "trisMax": 2800
+    },
+    "diner-neon-open-sign": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_neon_sign_open"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal012"
+      ],
+      "trisMax": 2000
+    },
+    "diner-counter-and-booth-vignette": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "is_diner_counter_pie",
+        "is_diner_booth"
+      ],
+      "materialIds": [
+        "Metal012",
+        "Leather030",
+        "Tiles139",
+        "Wood066"
+      ],
+      "trisMax": 6000
+    },
+    "retro-payphone-booth": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_acoustic_phone_booth"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal012",
+        "Concrete034"
+      ],
+      "trisMax": 3500
+    },
+    "concrete-road-barrier": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_concrete_barrier"
+      ],
+      "materialIds": [
+        "Concrete034",
+        "Concrete046"
+      ],
+      "trisMax": 1800
+    },
+    "highway-bridge-beam-ramp": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_highway_beam_bridge"
+      ],
+      "materialIds": [
+        "Concrete034",
+        "Asphalt031",
+        "Metal063"
+      ],
+      "trisMax": 8500
+    },
+    "wooden-lake-pier-dock": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse_ph_modular_wooden_pier"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Moss002"
+      ],
+      "trisMax": 3500
+    },
+    "weathered-wooden-rowboat": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_wooden_lifeboat"
+      ],
+      "materialIds": [
+        "Planks023A",
+        "Wood051",
+        "Moss002"
+      ],
+      "trisMax": 4200
+    },
+    "fire-hydrant-downtown": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_fire_hydrant"
+      ],
+      "materialIds": [
+        "Metal063",
+        "PaintedWood007A"
+      ],
+      "trisMax": 2200
+    },
+    "industrial-metal-oil-drum": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_barrel_02"
+      ],
+      "materialIds": [
+        "Metal063",
+        "rust_coarse_01"
+      ],
+      "trisMax": 2000
+    },
+    "portable-work-searchlight": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_portable_searchlight"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal063"
+      ],
+      "trisMax": 3000
+    },
+    "high-voltage-warning-sign": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "is_caution_hv_sign"
+      ],
+      "materialIds": [
+        "Metal063",
+        "PaintedWood007A"
+      ],
+      "trisMax": 800
+    },
+    "appalachian-river-boulder": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse_ph_rock_moss_set_01"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Moss002",
+        "Gravel021"
+      ],
+      "trisMax": 3000
+    },
+    "dead-swamp-snag-tree": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse_ph_dead_tree_trunk_02"
+      ],
+      "materialIds": [
+        "Bark012",
+        "Moss002"
+      ],
+      "trisMax": 4500
+    },
+    "pine-undergrowth-fern-shrub": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse_ph_fern_02",
+        "reuse_ph_shrub_02"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "trisMax": 2500
+    },
+    "wet-asphalt-and-riverbank-decal": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc_wet_riverbank_decals",
+        "reuse_fab_ai_allowed_water_vfx"
+      ],
+      "materialIds": [
+        "asphalt_02",
+        "Road007",
+        "Gravel021",
+        "water_ripple"
+      ],
+      "trisMax": 1200
+    },
+    "vintage-propane-tank": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_propane_tank"
+      ],
+      "materialIds": [
+        "Metal063",
+        "MetalPlates013"
+      ],
+      "trisMax": 1800
+    },
+    "portable-field-generator": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_portable_generator"
+      ],
+      "materialIds": [
+        "Metal063",
+        "Metal038"
+      ],
+      "trisMax": 3200
+    },
+    "vintage-radio-transceiver": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_vintage_radio"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal048A"
+      ],
+      "trisMax": 2200
+    },
+    "metal-trash-can-alley": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph_metal_trash_can"
+      ],
+      "materialIds": [
+        "Metal063",
+        "CorrugatedSteel007A"
+      ],
+      "trisMax": 1600
+    }
+  }
+}

@@ -913,7 +913,7 @@ export interface MapKitView {
   styleEn?: string;
   /** props.json `scale` (rule of the game height) */
   scale?: string;
-  files: { map: FileRef; props: FileRef; status: FileRef };
+  files: { map: FileRef; props: FileRef; status: FileRef; audit?: FileRef; sourcing?: FileRef };
   /** status.json `updatedAt` */
   statusUpdatedAt?: string;
   concepts: MapKitConceptView[];

@@ -1,0 +1,1069 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "t-rex-paddock",
+  "boardName": "T. Rex Paddock",
+  "boardNameRu": "Загон тираннозавра",
+  "set": "Jurassic Park - Sattler vs. T-Rex",
+  "styleEn": "photorealistic weathered PBR wet-night tabletop diorama prop, 1993 Isla Nublar torrential storm night T. Rex breakout (Jurassic Park: Dr. Sattler vs. T. Rex), rain-slicked dark asphalt road with reflective puddles, battered muddy 1990s park tour SUVs, splintered wet timber shelter wreckage, snapped galvanized high-voltage fence posts and whipping steel cables, dark wet volcanic basalt moat wall, glistening indigo-emerald tropical palms and monstera, wet-night PBR roughness 0.14-0.36 for rain-soaked metal/asphalt/mud/foliage and 0.55-0.82 for damp concrete/timber, crisp miniature silhouette readable from pitch -55 deg",
+  "scale": "game height = real height x 0.3 (standard hero 0.55 m = 55 UU; Large Fighter T. Rex ~95-110 UU spanning 2 spaces); tall storm palms & jungle trees compressed to 0.16-0.20x (~155-215 UU); south near-band props strictly <= 25 UU (target <= 22 UU)",
+  "props": [
+    {
+      "key": "overturned-tour-suv",
+      "nameRu": "Перевёрнутый экскурсионный внедорожник",
+      "nameEn": "Overturned rain-drenched park tour SUV wreck",
+      "descEn": "smashed 1990s five-door park tour SUV overturned onto its roof and battered flank along the wet asphalt road edge, muddy knobby off-road tires exposed, cracked sunroof glass, crushed hood, and rain-slicked painted body",
+      "descRu": "Разбитый и перевёрнутый на крышу/бок экскурсионный внедорожник с грязными колёсами на мокрой дороге — ключевой ориентир скетча",
+      "role": "hero",
+      "zone": "NE road curve",
+      "sizeM": [
+        2.2,
+        4.6,
+        1.85
+      ],
+      "material": "wet chipped enamel bodywork, muddy rubber off-road tires, shattered glass, rusted chassis",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 16000,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "rusty_painted_metal",
+        "Rust009",
+        "brown_mud"
+      ],
+      "sourcingKeys": [
+        "inn_crossover_suv",
+        "sf_1989_suburban_suv",
+        "ph_old_tyre"
+      ]
+    },
+    {
+      "key": "stranded-tour-suv",
+      "nameRu": "Остановленный экскурсионный внедорожник",
+      "nameEn": "Stranded upright park tour SUV with glowing headlights",
+      "descEn": "1990s park tour SUV parked askew across the rain-slicked tour road shoulder with bullbar, roof excursion glass canopy, glowing warm halogen headlights, and mud-spattered wheel arches",
+      "descRu": "Второй экскурсионный внедорожник на колёсах с включёнными фарами, пробивающими ночной тропический ливень",
+      "role": "hero",
+      "zone": "north tour road approach",
+      "sizeM": [
+        2.1,
+        4.6,
+        1.9
+      ],
+      "material": "wet painted bodywork, glass sunroof, rubber tires, emissive halogen headlamps",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 16000,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "rusty_painted_metal",
+        "Metal012",
+        "brown_mud"
+      ],
+      "sourcingKeys": [
+        "inn_compact_suv",
+        "sf_jeep_wrangler",
+        "inn_1940s_4x4_utility"
+      ]
+    },
+    {
+      "key": "collapsed-restroom-wreckage",
+      "nameRu": "Разрушенная деревянная постройка (SW)",
+      "nameEn": "Demolished wooden Isla Nublar restroom shelter wreckage",
+      "descEn": "collapsed splintered-timber and corrugated-roof park restroom pavilion smashed into jagged plank piles matching the iconic southwest debris landmark on t-rex-paddock.webp",
+      "descRu": "Разнесённый тираннозавром деревянный павильон с грудой щепок, сломанных балок и кровли — прямой ориентир в ЮЗ-секторе скетча",
+      "role": "hero",
+      "zone": "SW jungle clearing",
+      "sizeM": [
+        3.4,
+        2.8,
+        1.55
+      ],
+      "material": "splintered rain-darkened timber planks, crushed corrugated metal, wet concrete slab",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 11000,
+      "placement": "perimeter_w",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Planks040",
+        "CorrugatedSteel009",
+        "Concrete042C"
+      ],
+      "sourcingKeys": [
+        "sf_rusty_storage_shed",
+        "ph_wooden_crate_01",
+        "proc_collapsed_restroom_debris"
+      ]
+    },
+    {
+      "key": "broken-electric-fence",
+      "nameRu": "Разорванный электрозабор загона",
+      "nameEn": "Snapped high-voltage T. Rex paddock fence with dangling cables",
+      "descEn": "tall heavy steel H-beam containment fence posts bent outward toward the tour road with snapped ceramic insulators and frayed whipping high-voltage steel cables hanging over the east moat",
+      "descRu": "Выгнутые стальные опоры ограждения 10 000 В с оборванными высоковольтными тросами на восточной дуге дороги",
+      "role": "hero",
+      "zone": "east paddock moat arc",
+      "sizeM": [
+        4.2,
+        1.1,
+        4.8
+      ],
+      "material": "wet galvanized steel beams, snapped steel cables, ceramic insulators, rust",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 11000,
+      "placement": "perimeter_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal009",
+        "Metal038",
+        "Rope002",
+        "Fence007A",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "ph_modular_chainlink_fence",
+        "inn_vmesh_fence_panel",
+        "inn_busbar_insulators",
+        "sf_barbed_wire_fence"
+      ]
+    },
+    {
+      "key": "moat-retaining-wall",
+      "nameRu": "Бетонная стена рва тираннозавра",
+      "nameEn": "Curved concrete T. Rex paddock moat retaining wall and curb",
+      "descEn": "heavy curved poured-concrete roadside retaining wall and drainage curb separating the wet asphalt tour road from the steep jungle moat drop",
+      "descRu": "Изогнутый бетонный парапет и подпорная стена глубокого рва между асфальтовой дорогой и восточными джунглями",
+      "role": "backdrop",
+      "zone": "east moat edge",
+      "sizeM": [
+        6.0,
+        1.5,
+        2.8
+      ],
+      "material": "rain-darkened poured concrete, wet moss streaks, mud runoff",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Concrete031",
+        "Concrete042C",
+        "concrete_moss",
+        "Asphalt033"
+      ],
+      "sourcingKeys": [
+        "inn_board_formed_concrete_wall",
+        "inn_concrete_barrier_fence",
+        "ph_concrete_road_barrier"
+      ]
+    },
+    {
+      "key": "goat-feeding-platform",
+      "nameRu": "Бетонная платформа кормушки",
+      "nameEn": "Concrete T. Rex live-bait feeding riser platform",
+      "descEn": "sunken concrete hydraulic feeder pad with heavy steel tethering ring, snapped chain, warning bollard, and muddy rim inside the east paddock edge",
+      "descRu": "Бетонная кормовая площадка с гидравлическим люком, оборванной цепью и сигнальным столбиком на краю загона",
+      "role": "hero",
+      "zone": "east paddock interior",
+      "sizeM": [
+        2.4,
+        2.4,
+        0.85
+      ],
+      "material": "wet concrete pad, galvanized steel hatch, rusted chain, mud",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 6000,
+      "placement": "perimeter_ne",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Concrete049",
+        "Metal038",
+        "MetalPlates013",
+        "Rope002"
+      ],
+      "sourcingKeys": [
+        "proc_goat_feeding_platform",
+        "ph_water_manhole_cover"
+      ]
+    },
+    {
+      "key": "storm-palm-tall",
+      "nameRu": "Тропическая пальма под ливнем",
+      "nameEn": "Storm-whipped Isla Nublar rainforest palm tree",
+      "descEn": "tall leaning tropical palm with rain-darkened fibrous trunk and wind-bent glossy pinnate fronds glistening in storm moonlight",
+      "descRu": "Высокая тропическая пальма с гнущимися под шквальным ветром и ливнем глянцевыми листьями",
+      "role": "backdrop",
+      "zone": "west & east storm jungle",
+      "sizeM": [
+        5.5,
+        5.5,
+        12.0
+      ],
+      "material": "wet dark palm bark, rain-slicked frond cards",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 65000,
+      "placement": "perimeter_ring",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "palm_bark",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "sf_realistic_palm_2",
+        "sf_realistic_palm_1",
+        "inn_coconut_palm"
+      ]
+    },
+    {
+      "key": "storm-fan-palm",
+      "nameRu": "Веерная пальма тропического шторма",
+      "nameEn": "Rain-drenched Traveller's fan palm",
+      "descEn": "dramatic wet broad-fan tropical palm catching cool storm-blue moonlight and amber fence-beacon rim light",
+      "descRu": "Широколистная веерная пальма, ловящая холодный свет грозы и оранжевые отблески аварийного маяка",
+      "role": "backdrop",
+      "zone": "east T. Rex paddock & NW jungle",
+      "sizeM": [
+        4.5,
+        2.2,
+        7.8
+      ],
+      "material": "wet tropical palm stalks, glossy dark teal-green fan fronds",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 35000,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "palm_bark",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "inn_travellers_palm",
+        "sf_realistic_palm_4"
+      ]
+    },
+    {
+      "key": "rainforest-canopy-storm",
+      "nameRu": "Стена ночного тропического леса",
+      "nameEn": "Dark storm-soaked Isla Nublar rainforest canopy tree",
+      "descEn": "towering rain-heavy broadleaf jungle tree creating a deep indigo-emerald perimeter silhouette framing the tour road",
+      "descRu": "Могучее широколиственное дерево дождевого леса, формирующее плотную грозовую стену запада и востока",
+      "role": "backdrop",
+      "zone": "W, NW & E rainforest wall",
+      "sizeM": [
+        7.5,
+        7.5,
+        11.5
+      ],
+      "material": "wet dark tropical bark, moss, deep emerald leaf cards",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 80000,
+      "placement": "perimeter_w",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "Bark008",
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_island_tree_01",
+        "ph_island_tree_02",
+        "ph_pachira_aquatica_01"
+      ]
+    },
+    {
+      "key": "wet-tropical-ferns",
+      "nameRu": "Мокрые папоротники джунглей",
+      "nameEn": "Rain-slicked prehistoric jungle fern clusters",
+      "descEn": "glossy wet tropical ferns drooping under torrential rain along both jungle verges and moat embankment",
+      "descRu": "Мокрые блестящие под ливнем папоротники вдоль западной и восточной кромок дороги",
+      "role": "dressing",
+      "zone": "W, E & S jungle verges",
+      "sizeM": [
+        1.5,
+        1.5,
+        0.85
+      ],
+      "material": "wet glossy dark-green fern fronds, mud",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_ring",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_fern_02",
+        "sf_tropical_fern_phlebodium"
+      ]
+    },
+    {
+      "key": "wet-monstera-banana",
+      "nameRu": "Мокрые монстеры и банановые листья",
+      "nameEn": "Rain-soaked Monstera and wild banana jungle undergrowth",
+      "descEn": "broad glossy Monstera deliciosa leaves and torn banana fronds reflecting blue storm lightning and magenta road-flare glow",
+      "descRu": "Крупные листья монстер и диких бананов, отражающие синий свет грозы и малиновый отблеск файера",
+      "role": "dressing",
+      "zone": "W & E dense rainforest floor",
+      "sizeM": [
+        2.2,
+        2.0,
+        2.3
+      ],
+      "material": "wet waxy dark tropical foliage, fibrous stems",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_w",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf_tropical_plants_pack",
+        "sf_monstera_deliciosa",
+        "sf_banana_tree",
+        "ph_calathea_orbifolia_01",
+        "ph_anthurium_botany_01"
+      ]
+    },
+    {
+      "key": "emergency-road-flare",
+      "nameRu": "Красный дорожный сигнальный файер",
+      "nameEn": "Burning crimson emergency road flare on wet asphalt",
+      "descEn": "compact red cardboard-and-wax emergency highway road flare with glowing incandescent tip lying on the wet south road verge (outer perimeter twin of the painted road flare on the plate)",
+      "descRu": "Горящий малиново-красный аварийный дорожный файер на мокром асфальте южной обочины (внешний 3D-компаньон центрального файера на скетче)",
+      "role": "animated",
+      "zone": "south asphalt road verge",
+      "sizeM": [
+        0.45,
+        0.16,
+        0.14
+      ],
+      "material": "red waxed flare tube, glowing ember slag, wet asphalt reflection",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 1800,
+      "placement": "perimeter_s_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "rusty_painted_metal",
+        "Asphalt033"
+      ],
+      "sourcingKeys": [
+        "proc_road_flare_stick"
+      ]
+    },
+    {
+      "key": "south-rain-road-skirt",
+      "nameRu": "Южная мокрая обочина и обрыв рва",
+      "nameEn": "South near-band rain-slicked asphalt shoulder and muddy drop-off",
+      "descEn": "low-profile cracked storm-wet asphalt curb and dark basalt mud embankment plunging down into rain-lashed jungle mist (strictly <= 22 UU above frame)",
+      "descRu": "Низкая южная кромка мокрого асфальта, луж и грязного базальтового откоса со спадом в грозовой туман (строго ≤ 22 UU)",
+      "role": "backdrop",
+      "zone": "south near-band",
+      "sizeM": [
+        6.0,
+        2.2,
+        0.72
+      ],
+      "material": "wet cracked asphalt, reflective mud puddles, dark volcanic rock, low ferns",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 16000,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Asphalt033",
+        "Road013A",
+        "Rock058",
+        "brown_mud"
+      ],
+      "sourcingKeys": [
+        "ph_rock_face_01",
+        "ph_rock_face_02",
+        "ph_coastal_cliff_01",
+        "ph_fern_02"
+      ]
+    },
+    {
+      "key": "armco-road-guardrail",
+      "nameRu": "Погнутый дорожный отбойник Armco",
+      "nameEn": "Bent galvanized steel highway crash guardrail",
+      "descEn": "corrugated galvanized steel roadside guardrail with buckled mid-section where the overturned tour vehicle slammed into the perimeter shoulder",
+      "descRu": "Помятый металлический дорожный отбойник вдоль края мокрой экскурсионной дороги",
+      "role": "dressing",
+      "zone": "north & east road shoulder",
+      "sizeM": [
+        4.2,
+        0.45,
+        0.85
+      ],
+      "material": "wet galvanized corrugated steel, mud streaks, reflector strip",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 4500,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "inn_armco_guardrail"
+      ]
+    },
+    {
+      "key": "failing-warning-beacon",
+      "nameRu": "Мигающий аварийный маячок прорыва",
+      "nameEn": "Short-circuiting paddock fence amber-red warning beacon",
+      "descEn": "caged industrial warning beacon mounted atop a leaning steel fence pylon, pulsing erratic amber-red light onto the snapped fence cables",
+      "descRu": "Мерцающий аварийный фонарь в решётке на погнутой мачте у проломленного восточного забора",
+      "role": "animated",
+      "zone": "east breached fence pylon",
+      "sizeM": [
+        0.4,
+        0.4,
+        1.1
+      ],
+      "material": "ribbed amber-red Fresnel glass, rusted iron cage, bent steel pylon",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "sf_abandoned_warning_light"
+      ]
+    },
+    {
+      "key": "broken-utility-pole",
+      "nameRu": "Сломанная опора ЛЭП с трансформатором",
+      "nameEn": "Storm-snapped electric utility pole with hanging transformer",
+      "descEn": "leaning concrete-and-steel utility pole with tilted cylindrical high-voltage transformer and snapped sagging power lines arcing in the storm",
+      "descRu": "Накренившаяся под штормом опора электропередачи с трансформатором и оборванными проводами",
+      "role": "backdrop",
+      "zone": "NE paddock power line",
+      "sizeM": [
+        1.8,
+        1.4,
+        6.5
+      ],
+      "material": "weathered concrete, rusted steel transformer drum, braided steel wire",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 9500,
+      "placement": "perimeter_ne",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Concrete046",
+        "Metal038",
+        "Rust009",
+        "Rope002"
+      ],
+      "sourcingKeys": [
+        "sf_broken_utility_pole",
+        "sf_transformers",
+        "ph_modular_electric_cables"
+      ]
+    },
+    {
+      "key": "trex-paddock-warning-sign",
+      "nameRu": "Знак «T. REX PADDOCK — 10 000 ВОЛЬТ»",
+      "nameEn": "Storm-battered T. Rex Paddock 10,000 Volts warning sign",
+      "descEn": "tilted yellow-and-red bolted perimeter steel hazard placard reading DANGER 10,000 VOLTS — T. REX ENCLOSURE spattered with rain mud",
+      "descRu": "Покосившаяся предупреждающая табличка «10 000 В — Загон тираннозавра», забрызганная грязью",
+      "role": "dressing",
+      "zone": "east moat fence line",
+      "sizeM": [
+        1.0,
+        0.14,
+        1.4
+      ],
+      "material": "wet chipped enameled steel, rusted galvanized post",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2000,
+      "placement": "perimeter_e",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "rusty_painted_metal",
+        "Metal009",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "proc_trex_warning_sign"
+      ]
+    },
+    {
+      "key": "wet-asphalt-tour-track",
+      "nameRu": "Полотно мокрой экскурсионной дороги",
+      "nameEn": "Wet storm-slicked Isla Nublar electric tour track road section",
+      "descEn": "rain-glazed dark asphalt road extension on North/South aprons featuring embedded steel tour-vehicle center guide rail and standing puddle sheen",
+      "descRu": "Продолжение мокрой асфальтовой дороги со стальной направляющей колеёй экскурсионных машин и лужами на северном и южном фартуках",
+      "role": "backdrop",
+      "zone": "north & south road continuation",
+      "sizeM": [
+        4.8,
+        3.8,
+        0.25
+      ],
+      "material": "wet dark asphalt, brushed steel center guide rail, reflective puddles",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 5000,
+      "placement": "perimeter_n",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Asphalt033",
+        "Road012A",
+        "Road013A",
+        "Metal012"
+      ],
+      "sourcingKeys": [
+        "proc_tour_track_road"
+      ]
+    },
+    {
+      "key": "trex-mud-footprint",
+      "nameRu": "Гигантский след тираннозавра с лужей",
+      "nameEn": "Massive three-toed T. Rex mud footprint filled with rainwater",
+      "descEn": "deep iconic three-toed giant dinosaur track stamped into wet mud verge beside the road, filled with rippling rain-lit dark water (height <= 12 UU)",
+      "descRu": "Знаменитый огромный трёхпалый след тираннозавра в раскисшей грязи, заполненный дождевой водой с рябью (≤ 12 UU)",
+      "role": "hero",
+      "zone": "south-east near-band mud verge",
+      "sizeM": [
+        1.4,
+        1.7,
+        0.16
+      ],
+      "material": "wet dark volcanic mud, rainwater mirror pool, crushed fern fronds",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2500,
+      "placement": "perimeter_s_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "brown_mud",
+        "Ground071",
+        "water_ripple"
+      ],
+      "sourcingKeys": [
+        "proc_trex_mud_footprint"
+      ]
+    },
+    {
+      "key": "restroom-bulkhead-lamp",
+      "nameRu": "Аварийный фонарь под обломками павильона",
+      "nameEn": "Glowing emergency bulkhead lamp under collapsed timber beams",
+      "descEn": "intact caged marine-grade emergency lamp flickering warm amber beneath splintered wooden beams of the demolished SW restroom",
+      "descRu": "Уцелевший тёплый аварийный фонарь в защитной решётке, светящий из-под рухнувших досок ЮЗ-павильона",
+      "role": "animated",
+      "zone": "SW restroom wreckage",
+      "sizeM": [
+        0.35,
+        0.35,
+        0.45
+      ],
+      "material": "cast iron cage, warm glowing glass, wet splintered timber",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2500,
+      "placement": "perimeter_w",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph_industrial_caged_sconce",
+        "inn_guarded_bulkhead_light"
+      ]
+    },
+    {
+      "key": "perimeter-storm-lightpole",
+      "nameRu": "Покосившийся фонарный столб трассы",
+      "nameEn": "Tilted 4m galvanized park road area light pole",
+      "descEn": "storm-tilted galvanized park tour-road lamp post with cracked diffuser glass and hanging power wire along the NW road curve",
+      "descRu": "Наклонённый штормом уличный фонарный столб вдоль СЗ-поворота экскурсионной дороги",
+      "role": "dressing",
+      "zone": "NW road curve",
+      "sizeM": [
+        0.7,
+        0.7,
+        4.2
+      ],
+      "material": "wet galvanized steel mast, glass housing, tangled vines",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_nw",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "inn_post_top_area_light",
+        "ph_street_lamp_01"
+      ]
+    },
+    {
+      "key": "paddock-power-junction",
+      "nameRu": "Искрящийся силовой шкаф забора",
+      "nameEn": "Rain-shorted high-voltage fence power box and generator",
+      "descEn": "open rain-drenched electrical switchgear box with burnt relay panel next to an auxiliary emergency diesel generator",
+      "descRu": "Залитый ливнем силовой щит с распахнутой дверцей и подпаленными контактами у резервного генератора",
+      "role": "dressing",
+      "zone": "NE paddock service pad",
+      "sizeM": [
+        1.5,
+        0.9,
+        1.5
+      ],
+      "material": "wet painted steel, scorched copper wiring, rust",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 6000,
+      "placement": "perimeter_ne",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "MetalPlates013",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "ph_power_box_01",
+        "ph_utility_box_01",
+        "ph_portable_generator"
+      ]
+    },
+    {
+      "key": "sattler-field-kit",
+      "nameRu": "Полевая аптечка и фонарь д-ра Сэттлер",
+      "nameEn": "Dr. Sattler paleobotany field medical kit, flashlight, and radio",
+      "descEn": "dropped yellow/white medical emergency box, heavy 6V field torch, and park transceiver beside the wet west road edge (narrative nod to Dr. Sattler & Ian Malcolm)",
+      "descRu": "Брошенная на обочине полевая аптечка, мощный 6-вольтовый фонарь и рация (нарративный акцент д-ра Сэттлер и Малкольма)",
+      "role": "dressing",
+      "zone": "south-west road verge",
+      "sizeM": [
+        0.85,
+        0.65,
+        0.4
+      ],
+      "material": "wet painted metal kit, heavy plastic flashlight, rubberized radio",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "rusty_painted_metal",
+        "Metal038",
+        "Leather030"
+      ],
+      "sourcingKeys": [
+        "ph_medical_box",
+        "ph_plastic_torch_6v",
+        "ph_vintage_radio"
+      ]
+    },
+    {
+      "key": "rainforest-shrub-wall",
+      "nameRu": "Стена мокрого подлеска джунглей",
+      "nameEn": "Dense storm-drenched rainforest understory thicket",
+      "descEn": "deep indigo-emerald wet tropical shrubbery packing the west and east perimeter flanks behind the boulders and fence",
+      "descRu": "Густой влажный подлесок тропического леса, закрывающий западный и восточный края подноса",
+      "role": "dressing",
+      "zone": "W & E rainforest flanks",
+      "sizeM": [
+        2.4,
+        2.0,
+        1.4
+      ],
+      "material": "wet dark green foliage cards, dripping twigs",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_ring",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_shrub_02",
+        "ph_shrub_01",
+        "ph_shrub_03",
+        "ph_shrub_04"
+      ]
+    },
+    {
+      "key": "wet-volcanic-boulders",
+      "nameRu": "Мокрые вулканические валуны рва",
+      "nameEn": "Rain-slicked dark volcanic basalt boulders and moat cliff rocks",
+      "descEn": "glossy rain-darkened Costa Rican volcanic basalt boulders lining the east moat chasm and west jungle bank",
+      "descRu": "Блестящие от дождя тёмные базальтовые валуны вдоль обрыва рва и западной кромки леса",
+      "role": "dressing",
+      "zone": "E moat & W forest edge",
+      "sizeM": [
+        2.0,
+        1.6,
+        1.2
+      ],
+      "material": "wet dark basalt (roughness 0.28), emerald moss",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_ring",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Rock059",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_rock_moss_set_01",
+        "ph_rock_moss_set_02",
+        "ph_boulder_01"
+      ]
+    },
+    {
+      "key": "draped-storm-vines",
+      "nameRu": "Лианы на проломленном заборе",
+      "nameEn": "Rain-heavy jungle lianas tangled on snapped fence and cliff",
+      "descEn": "wet tangled tropical vines cascading down the concrete moat wall and snagged onto bent steel fence arms",
+      "descRu": "Мокрые тропические лианы, свешивающиеся с бетонной стены рва и погнутых столбов",
+      "role": "dressing",
+      "zone": "E moat wall & W trees",
+      "sizeM": [
+        1.8,
+        0.5,
+        2.8
+      ],
+      "material": "wet woody vines, glossy dark leaves",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 6000,
+      "placement": "perimeter_e",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "fab_vine_plants"
+      ]
+    },
+    {
+      "key": "storm-drainage-culvert",
+      "nameRu": "Переполненный ливневый сток",
+      "nameEn": "Flooded concrete storm culvert and road drainage grate",
+      "descEn": "concrete roadside storm drain and rusted iron grate overflowing with muddy tropical rainwater beneath the south-east curb",
+      "descRu": "Бетонный придорожный водосток с решёткой, захлёбывающийся в потоках тропического ливня",
+      "role": "dressing",
+      "zone": "SE road curb",
+      "sizeM": [
+        1.5,
+        1.1,
+        0.55
+      ],
+      "material": "wet algae concrete, rusted iron grate, muddy water",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3000,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Concrete031",
+        "Metal038",
+        "brown_mud",
+        "water_ripple"
+      ],
+      "sourcingKeys": [
+        "ph_water_manhole_cover",
+        "ph_modular_industrial_pipes_01"
+      ]
+    },
+    {
+      "key": "spare-offroad-tires-debris",
+      "nameRu": "Сорванные колёса и обломки шасси",
+      "nameEn": "Torn knobby off-road SUV tire and bent steel wheel rims",
+      "descEn": "mud-caked spare off-road tire and rusted torn wheel rim thrown onto the wet grass verge from the T. Rex vehicle attack",
+      "descRu": "Сорванное внедорожное колесо и погнутый ржавый диск на мокрой обочине после атаки тираннозавра",
+      "role": "dressing",
+      "zone": "NW & S road verge",
+      "sizeM": [
+        0.95,
+        0.95,
+        0.45
+      ],
+      "material": "wet black rubber tread, rusted steel rim, mud",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 3500,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Rust009",
+        "brown_mud"
+      ],
+      "sourcingKeys": [
+        "ph_old_tyre",
+        "ph_rusted_wheel_rim_01",
+        "ph_rusted_wheel_rim_02"
+      ]
+    },
+    {
+      "key": "torn-chainlink-gate",
+      "nameRu": "Вырванная секция калитки периметра",
+      "nameEn": "Twisted torn chain-link service gate panel",
+      "descEn": "bent galvanized chain-link maintenance gate wrenched off its hinges and half-buried in wet mud along the east moat curb",
+      "descRu": "Сорванная с петель и покорёженная секция сетчатой калитки в грязи у восточного рва",
+      "role": "dressing",
+      "zone": "SE moat breach",
+      "sizeM": [
+        1.8,
+        0.35,
+        1.6
+      ],
+      "material": "twisted galvanized chain-link wire, bent tubular steel",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_e",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Fence007A",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "inn_chainlink_gate",
+        "inn_chainlink_run"
+      ]
+    },
+    {
+      "key": "shattered-timber-debris",
+      "nameRu": "Россыпь сломанных досок и ящиков",
+      "nameEn": "Scattered rain-soaked broken wooden planks and smashed crate",
+      "descEn": "low-profile splinters, soaked roof boards, and shattered park maintenance crate strewn outward from the demolished SW restroom (height <= 16 UU)",
+      "descRu": "Низкая россыпь мокрых щепок, досок и разбитого ящика вокруг разрушенного ЮЗ-павильона (≤ 16 UU)",
+      "role": "dressing",
+      "zone": "SW near-band verge",
+      "sizeM": [
+        1.8,
+        1.4,
+        0.48
+      ],
+      "material": "wet splintered timber planks, bent nails, dark mud",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Planks040",
+        "brown_mud"
+      ],
+      "sourcingKeys": [
+        "ph_wooden_crate_02",
+        "ph_dry_branches_medium_01"
+      ]
+    },
+    {
+      "key": "park-concrete-bollards",
+      "nameRu": "Дорожные бетонные блоки-отбойники",
+      "nameEn": "Rain-streaked precast concrete road barriers",
+      "descEn": "weathered low concrete barrier blocks flanking the northern park service turnout with peeling yellow reflective hazard paint",
+      "descRu": "Мокрые бетонные дорожные отбойники с облезлой жёлтой разметкой на северном кармане дороги",
+      "role": "dressing",
+      "zone": "north service turnout",
+      "sizeM": [
+        2.4,
+        0.7,
+        0.9
+      ],
+      "material": "wet precast concrete, peeling reflective yellow paint",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 3000,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Concrete049",
+        "rusty_painted_metal"
+      ],
+      "sourcingKeys": [
+        "ph_concrete_road_barrier",
+        "ph_concrete_road_barrier_02"
+      ]
+    },
+    {
+      "key": "storm-fallen-tree-trunk",
+      "nameRu": "Поваленный бурей ствол в грязи",
+      "nameEn": "Storm-uprooted mossy tropical log and tangled roots",
+      "descEn": "snapped wet rainforest trunk uprooted by wind and T. Rex impact, resting partially down the west jungle bank",
+      "descRu": "Вывороченный бурей замшелый тропический ствол на западном склоне джунглей",
+      "role": "dressing",
+      "zone": "west jungle bank",
+      "sizeM": [
+        3.2,
+        1.2,
+        0.9
+      ],
+      "material": "wet mossy bark, torn pale heartwood, mud",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_w",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "Bark013",
+        "Moss002",
+        "brown_mud"
+      ],
+      "sourcingKeys": [
+        "ph_dead_tree_trunk_02",
+        "ph_root_cluster_02"
+      ]
+    },
+    {
+      "key": "paddock-cctv-pole",
+      "nameRu": "Камера слежения на восточном столбе",
+      "nameEn": "Rain-streaked perimeter CCTV camera on steel bracket",
+      "descEn": "tilted 1990s outdoor security camera dripping rainwater atop the intact NE fence corner post",
+      "descRu": "Покосившаяся камера видеонаблюдения 1990-х на уцелевшем СВ-столбе периметра",
+      "role": "animated",
+      "zone": "NE fence corner",
+      "sizeM": [
+        0.45,
+        0.55,
+        3.2
+      ],
+      "material": "wet off-white aluminum housing, dark lens, galvanized bracket",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_ne",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal009",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "ph_security_camera_01",
+        "sf_surveillance_cam"
+      ]
+    },
+    {
+      "key": "abandoned-fuel-drums",
+      "nameRu": "Ржавые бочки и канистры обслуживания",
+      "nameEn": "Wet rusted maintenance drums and fuel jerrycans",
+      "descEn": "pair of rain-slicked dark steel service drums and an overturned diesel jerrycan near the NE paddock power cabinet",
+      "descRu": "Мокрые ржавые технические бочки и опрокинутая канистра у СВ-силового узла",
+      "role": "dressing",
+      "zone": "NE service pad",
+      "sizeM": [
+        1.3,
+        0.9,
+        0.92
+      ],
+      "material": "wet rusted steel, dark oil sheen, chipped paint",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 3800,
+      "placement": "perimeter_ne",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Rust009",
+        "rusty_painted_metal"
+      ],
+      "sourcingKeys": [
+        "ph_barrel_02",
+        "ph_barrel_03",
+        "ph_metal_jerrycan_green"
+      ]
+    },
+    {
+      "key": "maintenance-emergency-tools",
+      "nameRu": "Брошенный инструмент ремонтников",
+      "nameEn": "Abandoned rain-wet toolbox, crowbar, and heavy bolt cutters",
+      "descEn": "open mechanic toolbox, crowbar, and heavy bolt cutters left on the mud verge beside the breached fence",
+      "descRu": "Брошенный под дождём ящик с инструментами, лом и болторез у проломленной секции забора",
+      "role": "dressing",
+      "zone": "east service verge",
+      "sizeM": [
+        0.9,
+        0.65,
+        0.45
+      ],
+      "material": "wet enameled steel, forged steel tools, mud",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3200,
+      "placement": "perimeter_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal009",
+        "rusty_painted_metal",
+        "Rust009"
+      ],
+      "sourcingKeys": [
+        "ph_metal_toolbox",
+        "ph_crowbar_01",
+        "ph_bolt_cutters_01"
+      ]
+    },
+    {
+      "key": "portable-searchlight-tripod",
+      "nameRu": "Переносной аварийный прожектор",
+      "nameEn": "Dropped waterproof emergency searchlight on wet verge",
+      "descEn": "heavy-duty yellow-and-black portable emergency searchlight lying angled on the wet gravel beside the stranded tour SUV",
+      "descRu": "Брошенный водонепроницаемый переносной прожектор у обочины рядом со сломанным внедорожником",
+      "role": "dressing",
+      "zone": "north road shoulder",
+      "sizeM": [
+        0.55,
+        0.55,
+        0.45
+      ],
+      "material": "wet rubberized polymer, steel cage, glass reflector",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2800,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "rusty_painted_metal"
+      ],
+      "sourcingKeys": [
+        "ph_portable_searchlight",
+        "ph_signal_flashlight"
+      ]
+    }
+  ]
+}

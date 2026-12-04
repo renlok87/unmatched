@@ -4,51 +4,77 @@
   "boardName": "Sherwood Forest",
   "boardNameRu": "Шервудский лес",
   "set": "Robin Hood vs Bigfoot",
-  "styleEn": "stylized hand-painted tabletop miniature prop, ancient English greenwood of Robin Hood's outlaws, gnarled oak bark, moss, ferns, leather, rough timber, clean readable silhouette, PBR friendly",
-  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 1.8 m human); trees compressed to 0.15-0.2",
+  "styleEn": "photorealistic weathered PBR tabletop diorama prop, ancient medieval English woodland of Sherwood Forest (Robin Hood vs Bigfoot), deeply furrowed gnarled oak and silver birch bark, real alpha-masked leaf-card crowns, velvety forest moss, wet red-ochre loam soil, mossy gritstone boulders, bracken ferns, rough-hewn medieval timber, waxed linen tarp, forged black iron, matte-to-honed PBR roughness 0.58-0.92, crisp tabletop miniature silhouette readable from pitch -55 deg",
+  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 55 UU = 1.8 m human); giant perimeter oaks/beeches/birches compressed to 0.15-0.2x (~160-240 UU); near-band south props strictly <= 25 UU",
   "props": [
     {
       "key": "major-oak",
       "nameRu": "Великий дуб",
       "nameEn": "Major Oak",
-      "descEn": "huge ancient gnarled oak with a massive split trunk, wide spreading crown of dense leaf clusters and exposed roots",
-      "descRu": "Огромный древний дуб — символ Шервуда",
+      "descEn": "monumental ancient gnarled English oak with hollow buttressed split trunk, twisting mossy root flare, and wide spreading multi-layered alpha-masked oak leaf-card canopy",
+      "descRu": "Огромный древний узловатый дуб с мощными корнями и ажурной кроной — символ Шервуда",
       "role": "hero",
-      "zone": "behind the field",
+      "zone": "behind the field (NW)",
       "sizeM": [
         12.0,
         12.0,
         15.0
       ],
-      "material": "bark, foliage",
+      "material": "gnarled oak bark, forest moss, alpha-masked oak leaf cards",
       "priority": "P0",
       "symmetry": "asymmetric",
-      "trisMax": 12000
+      "trisMax": 95000,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Bark012",
+        "jolcham_oak_bark_01",
+        "Moss002",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "sf_skovfogedegen_oak",
+        "ph_jacaranda_tree",
+        "ph_root_cluster_01"
+      ]
     },
     {
       "key": "fallen-log",
       "nameRu": "Поваленное бревно",
-      "nameEn": "Mossy fallen log",
-      "descEn": "long fallen oak trunk covered in moss and shelf fungi, broken root end, ferns growing alongside",
-      "descRu": "Поваленный ствол во мху (центр карты)",
+      "nameEn": "Mossy fallen hollow oak log",
+      "descEn": "massive fallen hollow English oak trunk draped in thick velvet moss cushions, tiered woody Polyporus bracket fungi, splintered hollow root end, and hugging bracken fronds",
+      "descRu": "Крупный поваленный полый ствол дуба во мху с трутовиками и папоротниками (центр карты)",
       "role": "hero",
       "zone": "field centre",
       "sizeM": [
-        1.0,
+        1.2,
         6.0,
-        1.0
+        1.1
       ],
-      "material": "bark, moss, fungus",
+      "material": "weathered oak bark, damp moss, bracket fungi, rotten heartwood",
       "priority": "P0",
       "symmetry": "asymmetric",
-      "trisMax": 7000
+      "trisMax": 9000,
+      "placement": "interior_live_field",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Bark012",
+        "Bark013",
+        "Moss002",
+        "moss_wood"
+      ],
+      "sourcingKeys": [
+        "sf_mossy_old_tree_log",
+        "ph_dead_tree_trunk_02",
+        "sf_polyporus_mushroom"
+      ]
     },
     {
       "key": "mossy-boulder",
       "nameRu": "Замшелый валун",
-      "nameEn": "Large mossy boulder",
-      "descEn": "large rounded grey boulder half covered in thick green moss with small ferns at its base",
-      "descRu": "Большой валун во мху",
+      "nameEn": "Large mossy gritstone boulder",
+      "descEn": "weathered grey Nottinghamshire gritstone boulder half-blanketed in thick damp woodland moss, pale crustose lichen, and nestled fern tufts at the base",
+      "descRu": "Крупный замшелый гранитно-песчаниковый валун с лишайником",
       "role": "dressing",
       "zone": "rocky clearing (grey)",
       "sizeM": [
@@ -56,17 +82,30 @@
         1.6,
         1.3
       ],
-      "material": "stone, moss",
+      "material": "rough grey gritstone, velvet moss, lichen",
       "priority": "P0",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 4000,
+      "placement": "perimeter_ring",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Rock059",
+        "Moss002",
+        "rock_pitted_mossy"
+      ],
+      "sourcingKeys": [
+        "ph_rock_moss_set_01",
+        "ph_rock_moss_set_02",
+        "envkit_sherwood_mossy_boulder"
+      ]
     },
     {
       "key": "archery-target",
       "nameRu": "Мишень",
-      "nameEn": "Straw archery target",
-      "descEn": "round woven straw archery butt with painted rings on a wooden A-frame stand, three arrows stuck in it",
-      "descRu": "Соломенная мишень с тремя стрелами",
+      "nameEn": "Medieval woven straw archery butt",
+      "descEn": "thick coiled golden-straw medieval archery butt with weathered crimson-and-ochre painted target rings lashed to a rough-hewn oak A-frame tripod, three goose-fletched arrows embedded near the bullseye",
+      "descRu": "Плетёная соломенная мишень на деревянной треноге с тремя вонзёнными стрелами",
       "role": "hero",
       "zone": "outlaw camp",
       "sizeM": [
@@ -74,35 +113,59 @@
         0.8,
         1.6
       ],
-      "material": "straw, wood, feathers",
+      "material": "coiled straw, rough oak timber, hemp rope, feathered arrows",
       "priority": "P0",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 6000,
+      "placement": "perimeter_camp_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "ThatchedRoof001A",
+        "Wood051",
+        "Rope001",
+        "feathers"
+      ],
+      "sourcingKeys": [
+        "sf_medieval_archery_target",
+        "sf_cc0_wooden_arrow"
+      ]
     },
     {
       "key": "outlaw-campfire",
       "nameRu": "Костёр разбойников",
-      "nameEn": "Outlaw campfire",
-      "descEn": "campfire in a ring of stones with crossed burning logs and a small cooking pot on a hook",
-      "descRu": "Костёр в кольце камней (огонь — анимация)",
+      "nameEn": "Outlaw stone-ring campfire",
+      "descEn": "soot-blackened cobble stone fire ring packed with glowing charred oak logs, grey wood ash bed, and radiant amber embers (layered Niagara flame/embers/smoke separate from mesh)",
+      "descRu": "Кострище в кольце закопчённых камней с тлеющими поленьями (пламя и искры — Niagara)",
       "role": "animated",
       "zone": "outlaw camp",
       "sizeM": [
-        1.2,
-        1.2,
-        0.8
+        1.3,
+        1.3,
+        0.55
       ],
-      "material": "stone, wood, fire",
+      "material": "soot-blackened stone, charred oak logs, glowing ash",
       "priority": "P0",
       "symmetry": "axial",
-      "trisMax": 4000
+      "trisMax": 4500,
+      "placement": "perimeter_camp_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Rock058",
+        "Bark012",
+        "Gravel021"
+      ],
+      "sourcingKeys": [
+        "ph_stone_fire_pit",
+        "sf_firewood_pile",
+        "fab_stylish_fire_vfx"
+      ]
     },
     {
       "key": "hollow-stump",
       "nameRu": "Дуплистый пень",
-      "nameEn": "Hollow tree stump",
-      "descEn": "wide hollow oak stump with a dark opening, bracket fungi and ivy",
-      "descRu": "Пень с дуплом — тайник",
+      "nameEn": "Ancient hollow oak stump",
+      "descEn": "wide decaying hollow oak stump with dark interior cavity, gnarled buttress roots, damp green moss collar, Polyporus shelf fungi, and trailing ivy runners",
+      "descRu": "Широкий замшелый дуплистый пень-тайник с трутовиками и плющом",
       "role": "dressing",
       "zone": "forest floor",
       "sizeM": [
@@ -110,89 +173,334 @@
         1.5,
         1.2
       ],
-      "material": "bark, fungus, ivy",
+      "material": "furrowed oak bark, moss, bracket fungi, ivy leaves",
       "priority": "P0",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 5000,
+      "placement": "perimeter_ring",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Bark012",
+        "Bark013",
+        "Moss002",
+        "moss_wood"
+      ],
+      "sourcingKeys": [
+        "sf_old_oak_stump_obora",
+        "ph_tree_stump_01",
+        "sf_polyporus_mushroom",
+        "fab_vine_plants"
+      ]
     },
     {
       "key": "oak-tree",
       "nameRu": "Дуб",
-      "nameEn": "Oak tree",
-      "descEn": "medium English oak tree with a thick crooked trunk and a round dense crown",
-      "descRu": "Средний дуб",
+      "nameEn": "English woodland oak tree",
+      "descEn": "mature English oak with crooked moss-streaked trunk, sturdy horizontal boughs, and dense airy multi-card green foliage canopy catching dappled late-afternoon sun",
+      "descRu": "Зрелый английский дуб с раскидистой ажурной кроной на карточках листвы",
       "role": "backdrop",
       "zone": "forest ring",
       "sizeM": [
-        8.0,
-        8.0,
-        10.0
+        8.5,
+        8.5,
+        11.0
       ],
-      "material": "bark, foliage",
+      "material": "furrowed oak bark, mossy trunk base, alpha-masked oak foliage",
       "priority": "P0",
-      "symmetry": "axial",
-      "trisMax": 8000
+      "symmetry": "asymmetric",
+      "trisMax": 85000,
+      "placement": "perimeter_ring",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "Bark008",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph_island_tree_01",
+        "sf_small_mossy_oak",
+        "sf_realistic_tree_pack",
+        "ph_tree_small_02"
+      ]
     },
     {
       "key": "fern-cluster",
       "nameRu": "Папоротник",
-      "nameEn": "Fern cluster",
-      "descEn": "lush cluster of bracken fern fronds",
-      "descRu": "Куст папоротника",
+      "nameEn": "Woodland bracken fern cluster",
+      "descEn": "lush arching cluster of realistic woodland bracken and lady fern fronds with translucent backlit veins and dry curled brown basal stems",
+      "descRu": "Пышный куст лесного папоротника-орляка с ажурными вайями",
       "role": "dressing",
       "zone": "forest floor",
       "sizeM": [
         1.2,
         1.2,
-        0.8
+        0.75
       ],
-      "material": "foliage",
+      "material": "two-sided alpha-masked fern fronds, organic stems",
       "priority": "P0",
       "symmetry": "axial",
-      "trisMax": 4000
+      "trisMax": 4000,
+      "placement": "perimeter_ring",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_fern_02"
+      ]
     },
     {
       "key": "lean-to-shelter",
       "nameRu": "Шалаш",
-      "nameEn": "Outlaw lean-to shelter",
-      "descEn": "lean-to shelter of branches and a stretched green canvas tarp with a bedroll inside",
-      "descRu": "Шалаш из веток и зелёного полотна",
+      "nameEn": "Outlaw waxed-canvas lean-to shelter",
+      "descEn": "medieval outlaw camp lean-to built from lashed mossy oak poles and a taut weathered Lincoln-green waxed linen tarp pegged with hemp ropes, wool bedroll and leather satchel tucked inside",
+      "descRu": "Разбойничий шалаш-навес из жердей и вощёного зелёного полотна с подстилкой",
       "role": "hero",
       "zone": "outlaw camp",
       "sizeM": [
-        2.5,
-        2.0,
-        1.6
+        2.8,
+        2.1,
+        1.7
       ],
-      "material": "wood, canvas, leaves",
+      "material": "weathered waxed linen tarp, bark poles, hemp rope, coarse wool bedroll",
       "priority": "P0",
       "symmetry": "asymmetric",
-      "trisMax": 6000
+      "trisMax": 8000,
+      "placement": "perimeter_camp_n",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Fabric030",
+        "rough_linen",
+        "Bark012",
+        "Rope001",
+        "Leather030"
+      ],
+      "sourcingKeys": [
+        "proc_lean_to_shelter",
+        "ph_dry_branches_medium_01"
+      ]
+    },
+    {
+      "key": "ancient-beech-tree",
+      "nameRu": "Древний бук",
+      "nameEn": "Ancient spreading English beech tree",
+      "descEn": "broad-canopied ancient beech tree with smooth silver-grey mossy fluted bark, gnarled surface roots, and translucent sunlit green-gold leaf-card crown adding skyline species contrast",
+      "descRu": "Раскидистый древний бук с серебристо-серой корой и просвечивающей кроной для разнообразия силуэтов",
+      "role": "backdrop",
+      "zone": "forest ring (N/E/W)",
+      "sizeM": [
+        9.5,
+        9.0,
+        12.5
+      ],
+      "material": "smooth grey mossy beech bark, alpha-masked beech foliage",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 85000,
+      "placement": "perimeter_ring",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark007",
+        "Bark008",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph_island_tree_02",
+        "sf_realistic_trees_collection"
+      ]
+    },
+    {
+      "key": "canopy-sapling-cluster",
+      "nameRu": "Подрост дуба и орешника",
+      "nameEn": "Woodland oak and hazel sapling cluster",
+      "descEn": "mid-story cluster of slender oak, hazel, and young forest saplings bridging the visual gap between towering perimeter trunks and fern undergrowth",
+      "descRu": "Подлесок из молодых дубков и орешника, закрывающий просветы между стволами по периметру",
+      "role": "backdrop",
+      "zone": "forest ring (N/W/E)",
+      "sizeM": [
+        3.5,
+        3.5,
+        5.5
+      ],
+      "material": "young tree bark, alpha-masked woodland foliage",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 45000,
+      "placement": "perimeter_ring",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "ph_tree_small_02",
+        "ph_island_tree_03",
+        "ph_pine_sapling_medium"
+      ]
+    },
+    {
+      "key": "woodland-shrub-thicket",
+      "nameRu": "Густой лесной кустарник",
+      "nameEn": "Dense woodland shrub and nettle thicket",
+      "descEn": "layered thickets of realistic English woodland shrubs, hazel shoots, and stinging nettle undergrowth filling bare soil aprons around the frame edges",
+      "descRu": "Плотные куртины лесного подлеска и крапивы, убирающие пустой грунт вдоль кромки рамки",
+      "role": "dressing",
+      "zone": "forest floor & apron rim",
+      "sizeM": [
+        2.2,
+        1.8,
+        1.2
+      ],
+      "material": "alpha-masked shrub leaves, woody stems, moss",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_ring",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_shrub_02",
+        "ph_shrub_01",
+        "ph_shrub_03",
+        "ph_shrub_04",
+        "ph_nettle_plant"
+      ]
+    },
+    {
+      "key": "south-mossy-bank-skirt",
+      "nameRu": "Южный замшелый обрыв-откос",
+      "nameEn": "South mossy gritstone and root embankment skirt",
+      "descEn": "low-profile craggy mossy gritstone and root-bound woodland floor drop framing the southern near-band apron down into cool forest mist, strictly capped below 22 UU above board plane",
+      "descRu": "Южный откос из замшелого камня и корней, опускающийся в туман (высота строго <= 22 UU)",
+      "role": "backdrop",
+      "zone": "south near-band drop",
+      "sizeM": [
+        6.0,
+        2.2,
+        0.7
+      ],
+      "material": "mossy gritstone cliff, exposed roots, damp forest earth",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 18000,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Rock058",
+        "Rock059",
+        "Moss002",
+        "Ground076"
+      ],
+      "sourcingKeys": [
+        "ph_rock_face_01",
+        "ph_rock_face_02",
+        "ph_coastal_cliff_01",
+        "ph_root_cluster_02"
+      ]
+    },
+    {
+      "key": "woodland-stream-bed",
+      "nameRu": "Русло лесного ручья",
+      "nameEn": "Sunken woodland creek bed with clear flowing water",
+      "descEn": "shallow winding woodland brook channel lined with wet river pebbles, dark mossy stones, overhanging grass blades, and clear animated rippling stream surface along the SE gully",
+      "descRu": "Неглубокое галечное русло лесного ручья с влажными камнями и живой рябью воды на ЮВ",
+      "role": "animated",
+      "zone": "stream (SE gully)",
+      "sizeM": [
+        2.4,
+        7.5,
+        0.35
+      ],
+      "material": "wet river gravel, mossy stone, animated clear stream water shader",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 8000,
+      "placement": "perimeter_stream_se",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "Gravel021",
+        "water_ripple",
+        "Moss002",
+        "Rock059"
+      ],
+      "sourcingKeys": [
+        "proc_woodland_stream_bed",
+        "fab_water_materials",
+        "ph_sand_rocks_small_01"
+      ]
+    },
+    {
+      "key": "mossy-gritstone-ledge",
+      "nameRu": "Замшелая каменная гряда",
+      "nameEn": "Layered mossy gritstone outcrop ledge",
+      "descEn": "stratified mossy grey-green sandstone rock face and stepped boulders shaping the eastern gully ridge and echoing the stony north-central clearing of the sketch",
+      "descRu": "Слоистая замшелая скальная гряда и каменные уступы восточного склона",
+      "role": "dressing",
+      "zone": "rocky clearing & east ridge",
+      "sizeM": [
+        3.2,
+        2.4,
+        1.8
+      ],
+      "material": "layered grey gritstone, damp moss, crevice lichen",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 12000,
+      "placement": "perimeter_e",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Rock059",
+        "Rock064",
+        "rock_pitted_mossy"
+      ],
+      "sourcingKeys": [
+        "ph_rock_face_02",
+        "ph_rock_face_01",
+        "ph_boulder_01",
+        "fab_realistic_rock_limestone"
+      ]
     },
     {
       "key": "plank-footbridge",
       "nameRu": "Мостик",
-      "nameEn": "Plank footbridge",
-      "descEn": "small rough-hewn plank footbridge with a single rope handrail on stakes",
-      "descRu": "Дощатый мостик через ручей",
+      "nameEn": "Weathered timber plank footbridge",
+      "descEn": "rough-hewn moss-edged oak plank footbridge spanning the woodland brook on low timber sleepers with a weathered hemp rope handrail tied to crooked bark stakes",
+      "descRu": "Грубый дощатый мостик на сваях с верёвочным поручнем через лесной ручей",
       "role": "dressing",
       "zone": "stream",
       "sizeM": [
-        1.2,
-        3.0,
+        1.3,
+        3.2,
         1.0
       ],
-      "material": "wood, rope",
+      "material": "weathered oak planks, mossy timber, hemp rope",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 5500,
+      "placement": "perimeter_stream_se",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "weathered_brown_planks",
+        "Rope001",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf_wooden_footbridge",
+        "ph_modular_wooden_pier"
+      ]
     },
     {
       "key": "fly-agaric",
       "nameRu": "Мухоморы",
-      "nameEn": "Fly agaric mushrooms",
-      "descEn": "cluster of red-capped white-spotted fly agaric mushrooms of different sizes on moss",
-      "descRu": "Группа мухоморов",
+      "nameEn": "Fly agaric mushroom cluster",
+      "descEn": "photorealistic cluster of scarlet-capped white-warted Amanita muscaria mushrooms at varied growth stages emerging from damp green moss and oak leaf litter",
+      "descRu": "Реалистичная группа красных мухоморов с белыми крапинками во мху",
       "role": "dressing",
       "zone": "forest floor",
       "sizeM": [
@@ -200,71 +508,116 @@
         0.5,
         0.3
       ],
-      "material": "mushroom, moss",
+      "material": "matte organic mushroom cap, gills, forest moss",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 3000
+      "trisMax": 3500,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Moss002",
+        "ScatteredLeaves008"
+      ],
+      "sourcingKeys": [
+        "sf_amanita_muscaria_mantast",
+        "sf_amanita_muscaria_jevinj"
+      ]
     },
     {
       "key": "bramble-bush",
       "nameRu": "Ежевичник",
-      "nameEn": "Bramble bush",
-      "descEn": "tangled thorny bramble bush with blackberries",
-      "descRu": "Колючий ежевичник с ягодами",
+      "nameEn": "Thorny woodland blackberry bramble",
+      "descEn": "tangled low arching blackberry bramble thicket with serrated dark-green leaves, thorny reddish canes, and clusters of glossy dark berries near Bigfoot trails",
+      "descRu": "Густой колючий ежевичник с тёмными ягодами вдоль лесных троп",
       "role": "dressing",
       "zone": "path edges",
       "sizeM": [
-        1.5,
-        1.2,
-        1.0
+        1.6,
+        1.3,
+        0.95
       ],
-      "material": "foliage, thorns",
+      "material": "woodland bramble foliage, thorny canes, dark berries",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 5000
+      "trisMax": 6000,
+      "placement": "perimeter_w",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "LeafSet024",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "ph_shrub_03",
+        "ph_shrub_04",
+        "ph_dry_branches_medium_01"
+      ]
     },
     {
       "key": "birch-tree",
       "nameRu": "Берёза",
-      "nameEn": "Young birch tree",
-      "descEn": "slender young silver birch with white peeling bark and light airy leaves",
-      "descRu": "Молодая берёза",
+      "nameEn": "English silver birch tree",
+      "descEn": "slender European silver birch with peeling chalk-white dark-fissured bark and airy sunlit canopy of delicate pale-green diamond leaves contrasting dark oaks",
+      "descRu": "Стройная белая берёза с ажурной светлой листвой для контраста с тёмными дубами",
       "role": "backdrop",
       "zone": "forest ring",
       "sizeM": [
-        3.0,
-        3.0,
-        8.0
+        3.5,
+        3.5,
+        9.0
       ],
-      "material": "bark, foliage",
+      "material": "peeling white birch bark, airy alpha-masked birch leaves",
       "priority": "P1",
-      "symmetry": "axial",
-      "trisMax": 6000
+      "symmetry": "asymmetric",
+      "trisMax": 45000,
+      "placement": "perimeter_ring",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark007",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "sf_five_birch_trees_pack",
+        "sf_realistic_tree_pack"
+      ]
     },
     {
       "key": "exposed-roots",
       "nameRu": "Корни",
-      "nameEn": "Exposed tree roots",
-      "descEn": "arching exposed oak roots emerging from an earth bank with moss",
-      "descRu": "Выступающие корни на откосе",
+      "nameEn": "Gnarled exposed oak roots",
+      "descEn": "twisting moss-draped surface roots clawing out of a damp red-ochre earth embankment, framing the NW ancient grove and near-band margins",
+      "descRu": "Узловатые выступающие корни дуба во мху на земляном откосе",
       "role": "dressing",
-      "zone": "path edges",
+      "zone": "path edges (NW & S)",
       "sizeM": [
-        2.0,
-        1.5,
-        0.8
+        2.2,
+        1.6,
+        0.7
       ],
-      "material": "bark, earth, moss",
+      "material": "gnarled bark roots, damp earth, velvet moss",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 5000
+      "trisMax": 6000,
+      "placement": "perimeter_ring",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "Moss002",
+        "Ground076",
+        "red_dirt_mud_01"
+      ],
+      "sourcingKeys": [
+        "ph_pine_roots",
+        "ph_root_cluster_02",
+        "ph_root_cluster_01",
+        "ph_single_root"
+      ]
     },
     {
       "key": "rock-cluster",
       "nameRu": "Камни",
-      "nameEn": "Small rock cluster",
-      "descEn": "cluster of four small grey rocks with lichen and grass tufts",
-      "descRu": "Группа мелких камней",
+      "nameEn": "Mossy woodland stone cluster",
+      "descEn": "grouped angular and weathered grey fieldstones flecked with green moss, pale lichen, and woodland grass blades",
+      "descRu": "Группа мелких замшелых лесных камней с лишайником",
       "role": "dressing",
       "zone": "rocky clearing",
       "sizeM": [
@@ -272,17 +625,29 @@
         1.0,
         0.4
       ],
-      "material": "stone, lichen",
+      "material": "weathered stone, moss, lichen",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 3000
+      "trisMax": 3000,
+      "placement": "perimeter_ring",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Rock059",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_rock_moss_set_01",
+        "ph_stone_01",
+        "envkit_sherwood_rock_cluster"
+      ]
     },
     {
       "key": "chopped-log-pile",
       "nameRu": "Колотые дрова",
-      "nameEn": "Chopped log pile",
-      "descEn": "pile of chopped round logs with an axe leaning against it",
-      "descRu": "Куча чурбаков с топором",
+      "nameEn": "Split oak firewood pile with felling axe",
+      "descEn": "stacked pile of rough-split oak firewood billets beside a scarred chopping stump with a weathered forged-iron woodcutter's axe driven cleanly into the top grain",
+      "descRu": "Поленница колотых дубовых чурбаков и плаха с воткнутым кованым топором",
       "role": "dressing",
       "zone": "outlaw camp",
       "sizeM": [
@@ -290,35 +655,60 @@
         1.0,
         0.8
       ],
-      "material": "wood, iron",
+      "material": "split oak heartwood, bark, forged iron axe head",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 4500,
+      "placement": "perimeter_camp_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Bark012",
+        "Wood051",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "sf_firewood_pile",
+        "ph_wooden_axe",
+        "ph_tree_stump_02"
+      ]
     },
     {
       "key": "arrow-barrel",
       "nameRu": "Бочка стрел",
-      "nameEn": "Barrel of arrows",
-      "descEn": "open wooden barrel packed with fletched arrows, a longbow leaning against it",
-      "descRu": "Бочка со стрелами и длинный лук",
+      "nameEn": "Oak cask packed with war arrows and longbow",
+      "descEn": "iron-hooped weathered oak barrel brimming with tightly bundled ash war arrows with white-and-scarlet goose fletching, an unstrung English yew longbow leaning against the staves",
+      "descRu": "Дубовая бочка со стрелами с белым и алым оперением и прислонённый длинный лук",
       "role": "hero",
       "zone": "outlaw camp",
       "sizeM": [
-        0.7,
-        0.7,
-        1.2
+        0.75,
+        0.75,
+        1.35
       ],
-      "material": "wood, feathers, yew",
+      "material": "weathered oak staves, rusted iron hoops, yew wood, feathers",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 5000,
+      "placement": "perimeter_camp_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Wood051",
+        "feathers"
+      ],
+      "sourcingKeys": [
+        "ph_wooden_barrels_01",
+        "sf_cc0_wooden_arrow",
+        "sf_medieval_archer_outfit"
+      ]
     },
     {
       "key": "bow-rack",
       "nameRu": "Стойка луков",
-      "nameEn": "Longbow rack",
-      "descEn": "rustic wooden rack holding four unstrung yew longbows and quivers",
-      "descRu": "Стойка с длинными луками и колчанами",
+      "nameEn": "Outlaw longbow and quiver rack",
+      "descEn": "rustic timber weapon rack lashed with hemp twine holding four hand-tillered English yew longbows and stitched brown leather quivers",
+      "descRu": "Деревянная стойка с английскими тисовыми луками и кожаными колчанами",
       "role": "dressing",
       "zone": "outlaw camp",
       "sizeM": [
@@ -326,17 +716,27 @@
         0.5,
         1.8
       ],
-      "material": "wood, yew, leather",
+      "material": "weathered timber, polished yew wood, worn leather, hemp",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 4500,
+      "placement": "perimeter_camp_n",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Wood051",
+        "Leather030",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "envkit_sherwood_bow_rack"
+      ]
     },
     {
       "key": "venison-rack",
       "nameRu": "Вяление дичи",
-      "nameEn": "Venison drying rack",
-      "descEn": "wooden tripod rack with a hanging deer haunch and strips of drying meat",
-      "descRu": "Треножник с олениной (королевская дичь)",
+      "nameEn": "Camp venison drying tripod",
+      "descEn": "bark-peeled oak tripod frame with hanging poached royal venison haunch and cured meat strips suspended on hemp twine",
+      "descRu": "Треножник из жердей с подвешенной королевской олениной",
       "role": "dressing",
       "zone": "outlaw camp",
       "sizeM": [
@@ -344,53 +744,57 @@
         1.2,
         1.8
       ],
-      "material": "wood, meat, rope",
+      "material": "peeled timber poles, hemp rope, smoked venison",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 4000
-    },
-    {
-      "key": "camp-cooking-pot",
-      "nameRu": "Котелок",
-      "nameEn": "Camp cooking pot",
-      "descEn": "iron cooking pot hanging from a forked-stick crossbar with ladle",
-      "descRu": "Котелок на рогатинах",
-      "role": "dressing",
-      "zone": "outlaw camp",
-      "sizeM": [
-        1.0,
-        0.5,
-        1.0
+      "trisMax": 5000,
+      "placement": "perimeter_camp_n",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "Rope001",
+        "Leather030"
       ],
-      "material": "iron, wood",
-      "priority": "P2",
-      "symmetry": "asymmetric",
-      "trisMax": 3000
+      "sourcingKeys": [
+        "envkit_sherwood_venison_rack"
+      ]
     },
     {
       "key": "tax-cart",
       "nameRu": "Обоз шерифа",
-      "nameEn": "Sheriff's tax cart",
-      "descEn": "sturdy wooden two-wheeled cart with iron-banded strongbox and the Sheriff of Nottingham's red banner pole",
-      "descRu": "Телега с казной шерифа Ноттингема",
+      "nameEn": "Ambushed Sheriff's tax cart",
+      "descEn": "heavy spoked medieval two-wheeled oak wain halted off the eastern track, laden with an iron-strapped strongbox, oak barrels, and the tattered crimson heraldic pennant of the Sheriff of Nottingham",
+      "descRu": "Средневековая телега-обоз шерифа Ноттингема с окованным ларцом и алым вымпелом",
       "role": "hero",
-      "zone": "road",
+      "zone": "road (east)",
       "sizeM": [
         1.6,
         2.8,
         1.8
       ],
-      "material": "wood, iron, cloth",
+      "material": "weathered oak timber, forged iron rims, crimson coarse wool pennant",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 7000
+      "trisMax": 11500,
+      "placement": "perimeter_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Fabric030"
+      ],
+      "sourcingKeys": [
+        "sf_medieval_wooden_cart",
+        "ph_treasure_chest",
+        "envkit_sherwood_tax_cart"
+      ]
     },
     {
       "key": "gold-chest",
       "nameRu": "Сундук с золотом",
-      "nameEn": "Chest of gold coins",
-      "descEn": "open iron-bound wooden chest overflowing with gold coins and a jewelled goblet",
-      "descRu": "Открытый сундук с монетами",
+      "nameEn": "Open iron-banded tax strongbox of gold",
+      "descEn": "open dark-oak iron-strapped medieval strongbox overflowing with hammered gold groats, silver pennies, and a chased antique goblet beside the camp bench",
+      "descRu": "Открытый окованный сундук с награбленной золотой казной и кубком",
       "role": "hero",
       "zone": "outlaw camp",
       "sizeM": [
@@ -398,125 +802,444 @@
         0.6,
         0.7
       ],
-      "material": "wood, iron, gold",
+      "material": "dark oak planks, riveted forged iron bands, hammered antique gold",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 5000
+      "trisMax": 6000,
+      "placement": "perimeter_camp_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Metal042A",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph_treasure_chest",
+        "proc_gold_coin_pile"
+      ]
     },
     {
       "key": "wanted-post",
       "nameRu": "Столб с объявлением",
-      "nameEn": "Wanted notice post",
-      "descEn": "wooden post with a nailed parchment wanted notice and an arrow pinning it",
-      "descRu": "Столб с объявлением о розыске, пробитым стрелой",
+      "nameEn": "Roadside wanted notice post",
+      "descEn": "weathered oak trail post with a rain-stained parchment Sheriff's bounty decree nailed to a cross-board and pierced through the seal by a fletched outlaw arrow",
+      "descRu": "Дорожный дубовый столб с грамотой о розыске Робина Гуда, пробитой стрелой",
       "role": "dressing",
-      "zone": "road edge",
+      "zone": "road edge (east)",
       "sizeM": [
         0.4,
         0.3,
         1.8
       ],
-      "material": "wood, parchment",
+      "material": "weathered oak post, parchment, feathered arrow",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 2000
+      "trisMax": 3000,
+      "placement": "perimeter_e",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Wood051",
+        "Fabric061",
+        "feathers"
+      ],
+      "sourcingKeys": [
+        "envkit_sherwood_wanted_post",
+        "sf_cc0_wooden_arrow"
+      ]
     },
     {
       "key": "lookout-platform",
       "nameRu": "Дозорный помост",
-      "nameEn": "Treetop lookout platform",
-      "descEn": "wooden lookout platform built around a tree trunk section with a rope ladder hanging down",
-      "descRu": "Помост на дереве с верёвочной лестницей",
+      "nameEn": "Outlaw treetop lookout platform",
+      "descEn": "weathered split-plank archer's watch platform bolted into the upper fork of a perimeter oak with low timber parapet and knotted hemp rope ladder hanging down the trunk",
+      "descRu": "Дозорный помост лучников в кроне дуба со свисающей верёвочной лестницей",
       "role": "hero",
-      "zone": "forest ring",
+      "zone": "forest ring (NW/NE)",
       "sizeM": [
         2.5,
         2.5,
         4.0
       ],
-      "material": "wood, rope, bark",
+      "material": "weathered oak planks, hemp rope ladder, rough bark",
       "priority": "P1",
       "symmetry": "asymmetric",
-      "trisMax": 7000
+      "trisMax": 8500,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "weathered_brown_planks",
+        "Rope001",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "ph_modular_wooden_pier",
+        "ph_wooden_ladder"
+      ]
     },
     {
       "key": "bigfoot-nest",
       "nameRu": "Гнездо Бигфута",
-      "nameEn": "Bigfoot nest",
-      "descEn": "huge nest woven from broken branches and moss on the ground, with a few large tufts of brown fur",
-      "descRu": "Гигантское гнездо из веток с клочьями шерсти",
+      "nameEn": "Giant woven Bigfoot forest nest",
+      "descEn": "huge circular cryptid ground nest twisted together from snapped green saplings, thick mossy deadwood branches, fern bedding, and snagged tufts of coarse dark-brown fur",
+      "descRu": "Гигантское свитое из веток и мха лежбище Бигфута с клочьями бурой шерсти в глухом лесу",
       "role": "hero",
-      "zone": "deep forest",
+      "zone": "deep forest (west)",
       "sizeM": [
         3.0,
         3.0,
         1.0
       ],
-      "material": "branches, moss, fur",
+      "material": "snapped branches, woodland moss, dried ferns, coarse brown fur",
       "priority": "P1",
-      "symmetry": "axial",
-      "trisMax": 6000
+      "symmetry": "asymmetric",
+      "trisMax": 10000,
+      "placement": "perimeter_w",
+      "acquisition": "custom_tripo",
+      "materialIds": [
+        "Bark012",
+        "Moss002",
+        "Fabric030"
+      ],
+      "sourcingKeys": [
+        "custom_bigfoot_nest",
+        "ph_dry_branches_medium_01",
+        "ph_moss_01"
+      ]
     },
     {
       "key": "stick-structure",
       "nameRu": "Шалаш из жердей",
-      "nameEn": "Bigfoot stick structure",
-      "descEn": "teepee-like structure of large broken branches leaning together, mysterious forest sign",
-      "descRu": "Конус из жердей — знак Бигфута",
+      "nameEn": "Cryptid twisted-branch teepee marker",
+      "descEn": "eerie conical lean-to stack of heavy snapped oak limbs and bare roots interlaced together without rope, an unmistakable territorial Bigfoot forest marker in the western thicket",
+      "descRu": "Загадочный конус из переплетённых сломанных жердей и корней — метка Бигфута",
       "role": "dressing",
-      "zone": "deep forest",
+      "zone": "deep forest (west)",
       "sizeM": [
         2.0,
         2.0,
-        2.8
+        2.6
       ],
-      "material": "branches",
+      "material": "weathered bark limbs, deadwood, lichen",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 5000,
+      "placement": "perimeter_w",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Bark012",
+        "Bark013",
+        "moss_wood"
+      ],
+      "sourcingKeys": [
+        "ph_dead_tree_trunk",
+        "ph_dry_branches_medium_01",
+        "ph_single_root"
+      ]
+    },
+    {
+      "key": "camp-supply-crates",
+      "nameRu": "Ящики и бадья лагеря",
+      "nameEn": "Outlaw camp supply crates and oak bucket",
+      "descEn": "cluster of iron-nailed rough wooden supply crates, staved oak water bucket, and wicker provision basket beside the campfire and lean-to",
+      "descRu": "Деревянные ящики с припасами, дубовая бадья и плетёная корзина у лагеря",
+      "role": "dressing",
+      "zone": "outlaw camp",
+      "sizeM": [
+        1.4,
+        1.1,
+        0.75
+      ],
+      "material": "weathered pine/oak planks, forged iron bands, wicker",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4000,
+      "placement": "perimeter_camp_n",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph_wooden_crate_02",
+        "ph_wooden_crate_01",
+        "ph_wooden_bucket_01",
+        "ph_wicker_basket_01"
+      ]
+    },
+    {
+      "key": "camp-stew-tripod",
+      "nameRu": "Котёл на треноге над костром",
+      "nameEn": "Blackened cast-iron stew cauldron on timber tripod",
+      "descEn": "soot-darkened heavy cast-iron medieval stew cauldron suspended by a forged iron hook and chain from a lashed three-pole oak tripod straddling the stone campfire ring",
+      "descRu": "Закопчённый чугунный котёл на цепи и деревянной треноге прямо над костром",
+      "role": "hero",
+      "zone": "outlaw camp",
+      "sizeM": [
+        1.2,
+        1.2,
+        1.45
+      ],
+      "material": "forged black cast iron, charred bark poles, soot",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 5000,
+      "placement": "perimeter_camp_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Metal009",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "sf_cast_iron_cauldron",
+        "ph_brass_pot_02"
+      ]
+    },
+    {
+      "key": "quiver-arrow-sheaf",
+      "nameRu": "Колчан со стрелами",
+      "nameEn": "Stitched leather quiver with fletched arrows",
+      "descEn": "worn brown stitched-leather archer's quiver filled with feathered war arrows propped against the archery butt and camp log",
+      "descRu": "Потёртый кожаный колчан со стрелами у мишени и лагерного костра",
+      "role": "dressing",
+      "zone": "outlaw camp",
+      "sizeM": [
+        0.35,
+        0.35,
+        0.85
+      ],
+      "material": "worn brown leather, ash shafts, goose feathers",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2500,
+      "placement": "perimeter_camp_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Leather030",
+        "Wood051",
+        "feathers"
+      ],
+      "sourcingKeys": [
+        "sf_cc0_wooden_arrow",
+        "proc_leather_quiver"
+      ]
+    },
+    {
+      "key": "bigfoot-mud-footprint",
+      "nameRu": "Гигантский след в грязи",
+      "nameEn": "Giant Bigfoot mud footprint depression",
+      "descEn": "unmistakable oversized barefoot cryptid footprint deeply pressed into wet red-ochre forest mud with glossy rainwater sheen in the sole recess and crushed moss rim (height <= 10 UU)",
+      "descRu": "Глубокий гигантский след Бигфута в сырой красно-охристой грязи с блеском воды на дне",
+      "role": "dressing",
+      "zone": "west trail & south edge",
+      "sizeM": [
+        0.9,
+        1.4,
+        0.15
+      ],
+      "material": "wet red-ochre mud, glossy puddle sheen, crushed moss",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2000,
+      "placement": "perimeter_s_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "red_dirt_mud_01",
+        "Ground071",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "proc_bigfoot_mud_footprint"
+      ]
+    },
+    {
+      "key": "shelf-fungi-cluster",
+      "nameRu": "Трутовики на коре",
+      "nameEn": "Woody Polyporus bracket fungi cluster",
+      "descEn": "photogrammetry-scanned tiered fans of pale-rimmed brown Polyporus bracket fungi sprouting along fallen oak trunks, stumps, and gnarled roots",
+      "descRu": "Реалистичные веерные трутовики на стволах, пнях и поваленном бревне",
+      "role": "dressing",
+      "zone": "forest floor & fallen log",
+      "sizeM": [
+        0.6,
+        0.45,
+        0.35
+      ],
+      "material": "matte woody polypore fungus, mossy oak bark",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 2500,
+      "placement": "perimeter_ring",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark013",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf_polyporus_mushroom",
+        "sf_polypore_fungus_scan"
+      ]
+    },
+    {
+      "key": "forest-leaf-litter-drift",
+      "nameRu": "Опавшие дубовые листья и хворост",
+      "nameEn": "Fallen oak leaf litter and dry twig drift",
+      "descEn": "low organic mounds of curled golden-brown oak leaves, flaked bark debris, and dry twigs breaking up flat ground transitions across all perimeter edges and the near-band (height <= 10 UU)",
+      "descRu": "Низкие россыпи опавшей листвы, кусочков коры и хвороста, убирающие пустоту грунта",
+      "role": "dressing",
+      "zone": "all forest aprons & near-band",
+      "sizeM": [
+        2.0,
+        1.6,
+        0.2
+      ],
+      "material": "dried oak leaves, bark flakes, dry twigs, damp humus",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3000,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "ScatteredLeaves008",
+        "forest_leaves_02",
+        "leaves_forest_ground"
+      ],
+      "sourcingKeys": [
+        "sf_large_pile_of_leaves",
+        "ph_bark_debris_01",
+        "ph_dry_branches_medium_01"
+      ]
+    },
+    {
+      "key": "wildflower-meadow-tufts",
+      "nameRu": "Лугово-лесное разнотравье",
+      "nameEn": "Sunlit woodland grass, moss pad and celandine tufts",
+      "descEn": "low lush cushions of woodland grass, velvety forest moss, and golden English lesser celandine flowers framing the southern sunlit meadow apron (height <= 18 UU)",
+      "descRu": "Низкие пучки лесной травы, подушки мха и золотистого чистяка на южной поляне (<= 18 UU)",
+      "role": "dressing",
+      "zone": "sunlit south clearing",
+      "sizeM": [
+        1.5,
+        1.4,
+        0.45
+      ],
+      "material": "woodland grass blades, cushion moss, yellow celandine blossoms",
       "priority": "P1",
       "symmetry": "axial",
-      "trisMax": 4000
+      "trisMax": 4000,
+      "placement": "perimeter_s_near",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Grass005",
+        "Moss002",
+        "leafy_grass"
+      ],
+      "sourcingKeys": [
+        "ph_grass_medium_02",
+        "ph_grass_medium_01",
+        "ph_moss_01",
+        "ph_celandine_01",
+        "ph_dandelion_01"
+      ]
+    },
+    {
+      "key": "camp-cooking-pot",
+      "nameRu": "Котелок",
+      "nameEn": "Camp kettle on forked crossbar",
+      "descEn": "small blackened forged-iron side kettle with wooden ladle resting by the hearth embers",
+      "descRu": "Закопчённый железный котелок с деревянным черпаком у костра",
+      "role": "dressing",
+      "zone": "outlaw camp",
+      "sizeM": [
+        1.0,
+        0.5,
+        1.0
+      ],
+      "material": "forged black iron, weathered oak",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_camp_n",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Metal038",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "envkit_sherwood_camp_cooking_pot",
+        "ph_brass_pot_02",
+        "ph_wooden_spoon"
+      ]
     },
     {
       "key": "standing-stone",
       "nameRu": "Стоячий камень",
-      "nameEn": "Mossy standing stone",
-      "descEn": "ancient tall standing stone with moss and faint carved spirals",
-      "descRu": "Древний менгир во мху",
+      "nameEn": "Mossy ancient standing menhir",
+      "descEn": "weathered prehistoric English gritstone standing boundary menhir coated in damp moss, pale lichen, and faint eroded spiral weatherings on the stony ridge",
+      "descRu": "Древний замшелый гранитный межевой камень-менгир на северной каменной гряде",
       "role": "dressing",
       "zone": "rocky clearing",
       "sizeM": [
-        0.8,
-        0.6,
+        0.85,
+        0.65,
         2.2
       ],
-      "material": "stone, moss",
+      "material": "lichen-encrusted rough stone, woodland moss",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 3000
+      "trisMax": 3500,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rock058",
+        "Rock059",
+        "rock_pitted_mossy"
+      ],
+      "sourcingKeys": [
+        "sf_dartmoor_standing_stone",
+        "sf_menhirs"
+      ]
     },
     {
       "key": "stepping-stones",
       "nameRu": "Камни-переходы",
-      "nameEn": "Stream stepping stones",
-      "descEn": "row of flat wet stepping stones with pebbles and reeds",
-      "descRu": "Камни для перехода ручья",
+      "nameEn": "Wet mossy stream stepping stones",
+      "descEn": "line of flat water-worn wet river stones flanked by glossy dark pebbles and overhanging grass tufts crossing the SE woodland stream",
+      "descRu": "Ряд плоских мокрых валунов и гальки для перехода через лесной ручей",
       "role": "dressing",
       "zone": "stream",
       "sizeM": [
         1.0,
         2.5,
-        0.3
+        0.25
       ],
-      "material": "stone, reeds",
+      "material": "wet river stone, damp moss, stream gravel",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 3000
+      "trisMax": 3000,
+      "placement": "perimeter_stream_se",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Gravel021",
+        "Rock058",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_rock_07",
+        "ph_rock_09",
+        "ph_stone_01",
+        "ph_sand_rocks_small_01"
+      ]
     },
     {
       "key": "bluebells",
       "nameRu": "Колокольчики",
-      "nameEn": "Bluebell patch",
-      "descEn": "dense patch of English bluebell flowers with green leaves",
-      "descRu": "Поляна пролесок",
+      "nameEn": "English woodland bluebell patch",
+      "descEn": "dense spring carpet of nodding indigo-blue English woodland bluebells (Hyacinthoides non-scripta) with arching glossy leaves brightening shaded oak roots",
+      "descRu": "Густая полянка английских лесных колокольчиков у корней дубов",
       "role": "dressing",
       "zone": "forest floor",
       "sizeM": [
@@ -524,17 +1247,27 @@
         1.2,
         0.35
       ],
-      "material": "foliage, flowers",
+      "material": "indigo-violet bell blossoms, glossy green leaves",
       "priority": "P2",
       "symmetry": "axial",
-      "trisMax": 4000
+      "trisMax": 4000,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf_bluebell_downloadable",
+        "ph_periwinkle_plant"
+      ]
     },
     {
       "key": "ivy-stump",
       "nameRu": "Пень в плюще",
-      "nameEn": "Ivy-covered stump",
-      "descEn": "tall broken tree stump wrapped in climbing ivy",
-      "descRu": "Обломанный ствол в плюще",
+      "nameEn": "Ivy-draped broken oak stump",
+      "descEn": "tall splintered oak snag stump wrapped tightly in dark glossy English ivy vines and cushion moss",
+      "descRu": "Высокий обломанный дубовый пень, увитый тёмным английским плющом",
       "role": "dressing",
       "zone": "forest floor",
       "sizeM": [
@@ -542,17 +1275,29 @@
         0.8,
         1.8
       ],
-      "material": "bark, ivy",
+      "material": "weathered oak bark, dark glossy ivy foliage, moss",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 4000,
+      "placement": "perimeter_ring",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "Moss002",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "envkit_sherwood_ivy_stump",
+        "ph_tree_stump_02",
+        "fab_vine_plants"
+      ]
     },
     {
       "key": "beehive-skep",
       "nameRu": "Улей-колода",
-      "nameEn": "Straw beehive skep",
-      "descEn": "dome-shaped woven straw beehive skep on a wooden stand",
-      "descRu": "Плетёный соломенный улей",
+      "nameEn": "Medieval coiled-straw beehive skep",
+      "descEn": "traditional dome-shaped medieval woven-straw beehive skep resting on a rough oak stool at the sunny edge of the outlaw camp",
+      "descRu": "Традиционный средневековый плетёный соломенный улей на деревянной подставке",
       "role": "dressing",
       "zone": "camp edge",
       "sizeM": [
@@ -560,17 +1305,28 @@
         0.6,
         1.1
       ],
-      "material": "straw, wood",
+      "material": "woven golden straw, weathered oak stool",
       "priority": "P2",
       "symmetry": "axial",
-      "trisMax": 2500
+      "trisMax": 3000,
+      "placement": "perimeter_camp_n",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "ThatchedRoof001A",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "envkit_sherwood_beehive_skep",
+        "sf_straw_beehive_skep_cc0",
+        "ph_wooden_stool_01"
+      ]
     },
     {
       "key": "ale-barrel-forest",
       "nameRu": "Бочка эля",
-      "nameEn": "Ale barrel with tankards",
-      "descEn": "oak ale barrel on a log stand with wooden tankards on top",
-      "descRu": "Бочка эля с кружками на пне",
+      "nameEn": "Oak ale barrel with medieval wooden tankards",
+      "descEn": "iron-banded oak ale cask tapped with a wooden spigot atop a sawn stump, two staved wooden tankards and a pewter flagon resting on the head",
+      "descRu": "Дубовая бочка эля с деревянным краном и кружками на пне",
       "role": "dressing",
       "zone": "outlaw camp",
       "sizeM": [
@@ -578,35 +1334,61 @@
         0.8,
         1.1
       ],
-      "material": "oak, iron, wood",
+      "material": "weathered oak staves, forged iron hoops, carved wooden tankards",
       "priority": "P2",
       "symmetry": "axial",
-      "trisMax": 3000
+      "trisMax": 4000,
+      "placement": "perimeter_camp_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "Metal009",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph_wine_barrel_01",
+        "sf_medieval_wooden_tankard",
+        "ph_tree_stump_02"
+      ]
     },
     {
       "key": "feast-trestle",
       "nameRu": "Стол пира",
-      "nameEn": "Outlaw feast table",
-      "descEn": "rough trestle table of split logs with roast fowl, bread, apples and wooden cups",
-      "descRu": "Грубый стол с жареной птицей и хлебом",
+      "nameEn": "Outlaw rough-timber feast trestle",
+      "descEn": "split-oak plank trestle table laid with carved trencher plates, wooden stew bowls, wooden spoons, wicker bread basket, and tankards from Friar Tuck's outlaw feast",
+      "descRu": "Грубый дощатый стол разбойничьего пира с деревянными мисками, хлебом и кружками",
       "role": "dressing",
       "zone": "outlaw camp",
       "sizeM": [
         1.0,
-        2.5,
+        2.4,
         0.8
       ],
-      "material": "wood, food",
+      "material": "rough split oak planks, carved wooden tableware, wicker",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 6000
+      "trisMax": 6500,
+      "placement": "perimeter_camp_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Planks023A",
+        "weathered_brown_planks",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "ph_wooden_table_02",
+        "ph_wooden_bowl_01",
+        "ph_carved_wooden_plate",
+        "ph_wooden_spoon",
+        "ph_wicker_basket_01"
+      ]
     },
     {
       "key": "log-bench",
       "nameRu": "Скамья-бревно",
-      "nameEn": "Split log bench",
-      "descEn": "half-log bench on two short stumps",
-      "descRu": "Скамья из половины бревна",
+      "nameEn": "Split oak log campfire bench",
+      "descEn": "hewn half-oak log bench with rough bark undersides seated on two notched mossy stump blocks facing the campfire",
+      "descRu": "Скамья из расколотого дубового бревна на чурбаках у костра",
       "role": "dressing",
       "zone": "outlaw camp",
       "sizeM": [
@@ -614,35 +1396,55 @@
         2.0,
         0.5
       ],
-      "material": "wood",
+      "material": "split oak timber, rough oak bark",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 2000
+      "trisMax": 2500,
+      "placement": "perimeter_camp_n",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Planks023A",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "envkit_sherwood_log_bench"
+      ]
     },
     {
       "key": "tree-lantern",
       "nameRu": "Фонарь на суку",
-      "nameEn": "Lantern on branch",
-      "descEn": "iron candle lantern hanging from a short forked branch stake",
-      "descRu": "Фонарь на воткнутой рогатине (свет — анимация)",
+      "nameEn": "Hanging iron-and-oak camp lantern",
+      "descEn": "weathered wood-and-forged-iron tallow lantern with warm amber paned glass suspended from a crooked oak post or bough (animated pendulum sway & warm candle flicker)",
+      "descRu": "Кованый походный фонарь на суку или столбе (покачивание и тёплое мерцание)",
       "role": "animated",
-      "zone": "camp paths",
+      "zone": "camp paths & east road",
       "sizeM": [
         0.4,
         0.4,
         1.6
       ],
-      "material": "iron, glass, wood",
+      "material": "forged dark iron, weathered oak frame, warm emissive glass",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 2000
+      "trisMax": 3000,
+      "placement": "perimeter_camp_n",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Metal038",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "envkit_sherwood_tree_lantern",
+        "ph_wooden_lantern_01",
+        "ph_lantern_01"
+      ]
     },
     {
       "key": "quarterstaff-rack",
       "nameRu": "Стойка посохов",
-      "nameEn": "Quarterstaff rack",
-      "descEn": "simple rack of crossed poles holding three quarterstaves and a hanging green hood",
-      "descRu": "Стойка с посохами Маленького Джона",
+      "nameEn": "Little John's quarterstaff rack",
+      "descEn": "crossed-pole ash rack holding three heavy iron-shod oak quarterstaves and a draped Lincoln-green coarse wool outlaw hood",
+      "descRu": "Стойка с окованными боевыми посохами Маленького Джона и зелёным капюшоном",
       "role": "dressing",
       "zone": "outlaw camp",
       "sizeM": [
@@ -650,82 +1452,193 @@
         0.5,
         2.0
       ],
-      "material": "wood, cloth",
+      "material": "seasoned ash wood, forged iron ferrules, coarse Lincoln-green wool",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 2500
+      "trisMax": 3000,
+      "placement": "perimeter_camp_n",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Wood051",
+        "Metal009",
+        "Fabric030"
+      ],
+      "sourcingKeys": [
+        "envkit_sherwood_quarterstaff_rack"
+      ]
     },
     {
       "key": "hollow-log-tunnel",
       "nameRu": "Полое бревно",
-      "nameEn": "Hollow log",
-      "descEn": "large hollow fallen log forming a tunnel, moss on top and mushrooms inside",
-      "descRu": "Полое бревно-лаз",
+      "nameEn": "Hollow mossy deadwood crawl log",
+      "descEn": "wide decayed hollow tree trunk resting in the damp forest edge, thick moss carpet on top and bracket mushrooms inside the shadowed bore",
+      "descRu": "Крупное полое бревно-лаз во мху с грибами внутри на кромке чащи",
       "role": "dressing",
       "zone": "forest floor",
       "sizeM": [
         1.2,
         3.0,
-        1.2
+        1.1
       ],
-      "material": "bark, moss",
+      "material": "decayed oak bark, thick moss, shelf fungi",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 5000,
+      "placement": "perimeter_w",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Bark012",
+        "Moss002",
+        "moss_wood"
+      ],
+      "sourcingKeys": [
+        "envkit_sherwood_hollow_log_tunnel",
+        "sf_mossy_old_tree_log"
+      ]
     },
     {
       "key": "toadstool-ring",
       "nameRu": "Ведьмин круг",
-      "nameEn": "Toadstool fairy ring",
-      "descEn": "ring of pale brown toadstools in grass",
-      "descRu": "Кольцо поганок",
+      "nameEn": "Woodland toadstool fairy ring",
+      "descEn": "curved fairy ring of pale ochre and oyster-toned woodland toadstools emerging from damp moss and clover tufts",
+      "descRu": "Лесной «ведьмин круг» из бледных поганок на мшистой лужайке",
       "role": "dressing",
       "zone": "clearing",
       "sizeM": [
-        1.5,
-        1.5,
+        1.4,
+        1.4,
         0.2
       ],
-      "material": "mushroom, grass",
+      "material": "matte toadstool caps, moss, short woodland grass",
       "priority": "P2",
       "symmetry": "axial",
-      "trisMax": 4000
+      "trisMax": 3500,
+      "placement": "perimeter_s_near",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Moss002",
+        "Grass005"
+      ],
+      "sourcingKeys": [
+        "sf_amanita_muscaria_jevinj",
+        "ph_moss_01",
+        "ph_grass_medium_01"
+      ]
     },
     {
       "key": "wild-rose",
       "nameRu": "Шиповник",
-      "nameEn": "Wild dog rose bush",
-      "descEn": "wild dog rose bush with pale pink flowers and red hips",
-      "descRu": "Куст шиповника",
+      "nameEn": "English wild dog-rose bush",
+      "descEn": "arching wild English dog-rose shrub studded with delicate pale-pink five-petaled blossoms and crimson autumn rosehips along the sunny path verge",
+      "descRu": "Куст дикого шиповника с бледно-розовыми цветками и алыми плодами",
       "role": "dressing",
       "zone": "path edges",
       "sizeM": [
         1.2,
         1.0,
-        1.2
+        1.1
       ],
-      "material": "foliage, flowers",
+      "material": "alpha-masked rose foliage, pale-pink petals, crimson hips",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 4000
+      "trisMax": 4500,
+      "placement": "perimeter_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "LeafSet024",
+        "Bark012"
+      ],
+      "sourcingKeys": [
+        "ph_shrub_01",
+        "ph_shrub_03",
+        "ph_celandine_01"
+      ]
     },
     {
       "key": "dead-snag",
       "nameRu": "Сухостой",
-      "nameEn": "Dead tree snag",
-      "descEn": "tall dead broken tree trunk with woodpecker holes and a single bare branch",
-      "descRu": "Сухой обломанный ствол",
+      "nameEn": "Lightning-split dead oak snag",
+      "descEn": "tall silver-bleached dead oak trunk with fractured lightning-split crown, woodpecker hollows, and stark bare limbs silhouetting the deep western border",
+      "descRu": "Высокий сухой обломанный дубовый ствол с голыми сучьями в западной чаще",
       "role": "backdrop",
-      "zone": "forest ring",
+      "zone": "forest ring (SW/W)",
       "sizeM": [
-        1.0,
-        1.0,
-        5.0
+        1.2,
+        1.2,
+        5.5
       ],
-      "material": "dead wood",
+      "material": "bleached dead wood, peeling bark, lichen",
       "priority": "P2",
       "symmetry": "asymmetric",
-      "trisMax": 3000
+      "trisMax": 6000,
+      "placement": "perimeter_w",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "moss_wood"
+      ],
+      "sourcingKeys": [
+        "ph_dead_tree_trunk",
+        "envkit_baskerville_moor_dead_tree"
+      ]
+    },
+    {
+      "key": "bigfoot-claw-scarred-trunk",
+      "nameRu": "Ствол со следами когтей Бигфута",
+      "nameEn": "Bigfoot claw-scarred boundary oak trunk",
+      "descEn": "gnarled moss-crusted broken oak trunk gouged by four deep parallel cryptid claw slashes into pale fresh sapwood with snagged dark-brown fur strands caught in splinters",
+      "descRu": "Замшелый ствол дуба с глубокими параллельными бороздами когтей и клочками шерсти Бигфута",
+      "role": "hero",
+      "zone": "deep forest (NW/W)",
+      "sizeM": [
+        1.1,
+        1.1,
+        2.6
+      ],
+      "material": "gnarled oak bark, raw pale sapwood gouges, coarse brown fur, moss",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 6000,
+      "placement": "perimeter_w",
+      "acquisition": "custom_tripo",
+      "materialIds": [
+        "Bark012",
+        "Wood051",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "custom_bigfoot_claw_trunk"
+      ]
+    },
+    {
+      "key": "outlaw-ambush-barricade",
+      "nameRu": "Лесная засада-завал",
+      "nameEn": "Outlaw felled-timber road ambush barricade",
+      "descEn": "felled moss-bark sapling trunk propped across mossy boulders and notched stakes blocking the eastern woodland road directly ahead of the Sheriff's tax cart",
+      "descRu": "Завал из поваленного ствола и кольев поперёк восточной дороги перед обозом шерифа",
+      "role": "dressing",
+      "zone": "road (east)",
+      "sizeM": [
+        2.6,
+        1.1,
+        0.95
+      ],
+      "material": "felled bark trunk, sharpened timber stakes, hemp rope, moss",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_e",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Bark012",
+        "Rope001",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "ph_dead_tree_trunk",
+        "ph_dry_branches_medium_01",
+        "ph_rock_moss_set_02"
+      ]
     }
   ]
 }

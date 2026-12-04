@@ -1,0 +1,1116 @@
+{
+  "schema": "unmatched.map-kit.props/1",
+  "map": "azuchi-castle",
+  "boardName": "Azuchi Castle",
+  "boardNameRu": "Замок Адзути",
+  "set": "Sun's Origin",
+  "styleEn": "photorealistic weathered PBR tabletop diorama asset, 1579 Sengoku-era Japanese fortress keep (Azuchi Castle on Lake Biwa at dusk), unpainted aged hinoki cypress, deep vermilion urushi lacquer, smoked dark ceramic kawara roof tiles, battered mossy dry-laid granite ishigaki masonry, translucent washi shoji paper, woven igusa tatami rush, antique gold leaf and blackened iron hardware calibrated for fixed EV100 2.05, zero cartoon, anime or flat low-poly shading",
+  "scale": "game height = real height x 0.3 (hero figure 0.55 m = 1.8 m human; South near-band Y > 271.33, |X| < 469.67 capped at <= 25 UU)",
+  "props": [
+    {
+      "key": "tenshu-curved-eaves-roof",
+      "nameRu": "Загнутая черепичная крыша тэнсю",
+      "nameEn": "Curved Sengoku tenshu kawara roof eaves",
+      "descEn": "photorealistic dark-grey smoked ceramic kawara tiled Japanese castle keep roof eaves with swept irimoya gables, white shikkui mortar end-caps, weathered dark hinoki rafters and tarnished gold shachihoko ridge finials",
+      "descRu": "Загнутые тёмно-серые керамические свесы крыши тэнсю с белой известковой обмазкой торцов и золочёными навершиями конька на северном горизонте",
+      "role": "backdrop",
+      "zone": "north castle skyline",
+      "sizeM": [
+        10.0,
+        4.8,
+        7.2
+      ],
+      "material": "smoked ceramic kawara tiles, white shikkui plaster, aged hinoki timber, antique gold trim",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 24000,
+      "placement": "perimeter_n_skyline",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "ceramic_roof_01",
+        "grey_roof_tiles_02",
+        "japanese_cedar_planks",
+        "white_stucco",
+        "Metal042A"
+      ],
+      "sourcingKeys": [
+        "sf-japanese-temple",
+        "ph-tex-ceramic-roof-01",
+        "ph-tex-grey-roof-tiles-02"
+      ]
+    },
+    {
+      "key": "ishigaki-castle-wall-south",
+      "nameRu": "Каменная крепостная стена исигаки",
+      "nameEn": "Battered ishigaki granite castle foundation wall",
+      "descEn": "photorealistic dry-laid polygonal Japanese granite ishigaki castle rampart wall with curved batter slope, mossy crevices, dark lake-mist damp staining and flat dressed coping stones strictly capped under 22 UU along South near-band",
+      "descRu": "Наклонная сухая гранитная кладка основания замка исигаки со мхом в швах, уходящая с южной кромки (≤22 UU) вниз в сумеречную дымку озера Бива",
+      "role": "hero",
+      "zone": "south castle bastion drop",
+      "sizeM": [
+        5.5,
+        1.4,
+        0.72
+      ],
+      "material": "dry-laid rough granite blocks, damp moss joints, water-mist patina",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 5500,
+      "placement": "perimeter_s_near",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "japanese_stone_wall",
+        "Rock058",
+        "Moss002",
+        "Leaking013A"
+      ],
+      "sourcingKeys": [
+        "proc-ishigaki-wall",
+        "ph-tex-japanese-stone-wall"
+      ]
+    },
+    {
+      "key": "kasuga-stone-lantern",
+      "nameRu": "Гранитный фонарь торо (Касуга)",
+      "nameEn": "Mossy granite Kasuga toro stone lantern",
+      "descEn": "photorealistic weathered carved granite Japanese Kasuga-style stone garden lantern (toro) with mossy hexagonal pedestal, carved firebox lattice glowing warm amber-gold and swept stone cap",
+      "descRu": "Резной замшелый гранитный фонарь Касуга-доро с тёплым янтарным мерцанием внутри топки на углах энгава и сада (якорь 4 локальных огней)",
+      "role": "animated",
+      "zone": "garden corners and engawa",
+      "sizeM": [
+        0.85,
+        0.85,
+        2.2
+      ],
+      "material": "weathered granite, lichen moss, warm paper firebox pane",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 4500,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rock058",
+        "Moss002",
+        "Paper001"
+      ],
+      "sourcingKeys": [
+        "sf-japanese-stone-lantern",
+        "sf-japanese-stone-lanterns-set"
+      ]
+    },
+    {
+      "key": "samurai-armor-stand-indigo",
+      "nameRu": "Самурайский доспех о-ёрой (индиго)",
+      "nameEn": "Indigo-laced Sengoku do-maru samurai armor stand",
+      "descEn": "photorealistic 16th-century Sengoku dark-indigo silk-laced iron lamellar do-maru samurai armor mounted on a dark lacquered wooden display box with horned kabuto helmet, menpo face mask and gilded crest",
+      "descRu": "Полный самурайский доспех до-мару тёмно-синего шнурования на деревянном постаменте (эхо северо-западного доспеха в атриуме эскиза)",
+      "role": "hero",
+      "zone": "castle gallery and veranda alcove",
+      "sizeM": [
+        0.95,
+        0.85,
+        1.75
+      ],
+      "material": "lacquered iron scales, dark indigo silk odoshi lacing, antique gold maedate, dark cedar stand",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 9500,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal042A",
+        "Fabric061",
+        "Wood066"
+      ],
+      "sourcingKeys": [
+        "sf-samurai-armor-domaru",
+        "sf-samurai-kabuto-helmet"
+      ]
+    },
+    {
+      "key": "samurai-armor-stand-crimson",
+      "nameRu": "Алый самурайский доспех акадзонаэ",
+      "nameEn": "Crimson lacquered akazonae samurai armor stand",
+      "descEn": "photorealistic Sengoku vermilion-lacquered akazonae samurai armor on dark cedar armor chest with gilded bronze trims, red silk lacing and wide shoulder sode plates",
+      "descRu": "Алый лакированный доспех акадзонаэ на сундуке гусоку-бицу (эхо юго-восточного красного доспеха в центральном зале Адзути)",
+      "role": "hero",
+      "zone": "east armory veranda and north alcove",
+      "sizeM": [
+        0.95,
+        0.85,
+        1.75
+      ],
+      "material": "vermilion urushi lacquer iron, gold leaf trim, braided silk cords, dark lacquer box",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 9500,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood066",
+        "Metal042A",
+        "Metal038",
+        "Fabric061"
+      ],
+      "sourcingKeys": [
+        "sf-samurai-armor-domaru",
+        "sf-samurai-kabuto-helmet",
+        "sf-antique-lacquered-box"
+      ]
+    },
+    {
+      "key": "golden-byobu-screen",
+      "nameRu": "Золотая расписная ширма бёбу",
+      "nameEn": "Gilded Kanō-school byobu folding screen",
+      "descEn": "photorealistic multi-panel Sengoku Japanese byobu folding screen framed in black urushi lacquer with hammered antique gold-leaf panels painted with ink pines and misty mountains",
+      "descRu": "Расписная золотая складная ширма бёбу школы Кано в чёрной лаковой раме (эхо северо-восточного токонома эскиза Адзути)",
+      "role": "hero",
+      "zone": "north war-room gallery",
+      "sizeM": [
+        2.6,
+        0.45,
+        1.75
+      ],
+      "material": "black urushi lacquered wood, antique gold leaf paper, sumi ink pigment, brass hinges",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 4200,
+      "placement": "perimeter_n",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal042A",
+        "Wood066",
+        "Paper003",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "ph-chinese-screen-panels",
+        "sf-shoji-screen"
+      ]
+    },
+    {
+      "key": "shoji-sliding-screen",
+      "nameRu": "Раздвижная перегородка сёдзи",
+      "nameEn": "Hinoki timber and washi paper shoji screen",
+      "descEn": "photorealistic traditional Japanese shoji sliding lattice door made of finely planed unpainted hinoki cypress kumiko grid and warm translucent mulberry washi paper panels",
+      "descRu": "Раздвижные решётчатые двери сёдзи из светлого кипариса хиноки и тёплой полупрозрачной бумаги васи по северному и боковым фасадам",
+      "role": "hero",
+      "zone": "castle gallery facade",
+      "sizeM": [
+        1.8,
+        0.12,
+        2.2
+      ],
+      "material": "hinoki cypress lattice, translucent handmade washi paper, dark wood rail",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 2400,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "hinoki_planks",
+        "Paper001",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "sf-shoji-screen"
+      ]
+    },
+    {
+      "key": "atrium-pagoda-shrine",
+      "nameRu": "Ярусная пагода-святилище тэнсю",
+      "nameEn": "Multi-tiered gilded wooden hoto pagoda spire",
+      "descEn": "photorealistic miniature multi-tiered Japanese castle sanctuary pagoda with dark smoked cedar brackets, curved dark tile eaves and antique gold finial spire echoing Azuchi Castle's hollow central atrium shrine",
+      "descRu": "Многоярусная позолоченная башенка-пагода (хото) на дальнем северном коньке — архитектурное эхо центрального святилища на эскизе Адзути",
+      "role": "hero",
+      "zone": "north central skyline",
+      "sizeM": [
+        3.2,
+        3.2,
+        5.4
+      ],
+      "material": "dark cedar timber, smoked ceramic roof tiles, antique gold bronze finial",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 12000,
+      "placement": "perimeter_n_skyline",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "japanese_cedar_planks",
+        "ceramic_roof_01",
+        "Metal042A",
+        "Wood066"
+      ],
+      "sourcingKeys": [
+        "sf-japanese-temple",
+        "ph-tex-ceramic-roof-01"
+      ]
+    },
+    {
+      "key": "engawa-veranda-railing",
+      "nameRu": "Галерея энгава с красными перилами",
+      "nameEn": "Lacquered cedar engawa veranda deck and balustrade",
+      "descEn": "photorealistic modular exterior Japanese castle veranda deck crafted from weathered hinoki planks with deep vermilion-lacquered cedar railing posts and tarnished brass giboshi post caps",
+      "descRu": "Модульная наружная деревянная галерея энгава из выветренного хиноки с багряно-лаковыми перилами и латунными навершиями гибоси вдоль З/В/С полок",
+      "role": "hero",
+      "zone": "perimeter walkways",
+      "sizeM": [
+        4.0,
+        1.8,
+        1.1
+      ],
+      "material": "hinoki cypress deck planks, vermilion lacquered cedar rail, tarnished brass caps",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 3600,
+      "placement": "perimeter_n_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "hinoki_planks",
+        "japanese_cedar_planks",
+        "Wood066",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "proc-engawa-veranda",
+        "ph-tex-hinoki-planks"
+      ]
+    },
+    {
+      "key": "japanese-red-maple",
+      "nameRu": "Багряный японский клён момидзи",
+      "nameEn": "Sculptural crimson Japanese maple momiji tree",
+      "descEn": "photorealistic spreading Japanese red maple (Acer palmatum) with twisted mossy pale-grey bark and layered deep crimson-burgundy autumn foliage catching warm stone-lantern sidelight",
+      "descRu": "Раскидистый японский клён момидзи с багряной осенней листвой, нависающей над восточным и западным краями диорамы (лёгкое колыхание WPO)",
+      "role": "animated",
+      "zone": "east and west garden flanks",
+      "sizeM": [
+        4.8,
+        4.6,
+        6.2
+      ],
+      "material": "smooth grey-brown maple bark, translucent crimson leaf cards",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 65000,
+      "placement": "perimeter_we_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "sakura_bark",
+        "LeafSet024",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "sf-japanese-red-maple"
+      ]
+    },
+    {
+      "key": "daimyo-black-pine",
+      "nameRu": "Даймёская чёрная сосна куроматсу",
+      "nameEn": "Sculpted Japanese black pine kuromatsu tree",
+      "descEn": "photorealistic gnarled historic Japanese garden black pine (kuromatsu) with furrowed dark bark, horizontal wind-trained boughs and dense deep-emerald needle pads framing the castle ramparts",
+      "descRu": "Узловатая сосна куроматсу с горизонтальными ветвями на каменных уступах СЗ и СВ углов (скан исторического сада эпохи Эдо)",
+      "role": "animated",
+      "zone": "north-west and north-east ramparts",
+      "sizeM": [
+        5.2,
+        4.8,
+        6.8
+      ],
+      "material": "furrowed dark pine bark, dense deep-green needle clusters",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 75000,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "japanese_cedar_bark",
+        "Bark012",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "sf-edo-garden-pine",
+        "ph-pine-tree-01",
+        "ph-pine-sapling-medium"
+      ]
+    },
+    {
+      "key": "shokudai-floor-candle",
+      "nameRu": "Напольный подсвечник сёкудай",
+      "nameEn": "Japanese iron and lacquer shokudai floor candlestand",
+      "descEn": "photorealistic Sengoku Japanese floor candlestand (shokudai) with tripod blackened iron legs, tall lacquered wood shaft, brass drip dish and warm beeswax Japanese warosoku candle",
+      "descRu": "Высокий японский напольный подсвечник сёкудай со свечой варосоку — визитная карточка освещения северной и южной галерей на эскизе Адзути",
+      "role": "animated",
+      "zone": "north gallery and engawa thresholds",
+      "sizeM": [
+        0.35,
+        0.35,
+        0.95
+      ],
+      "material": "blackened forged iron, lacquered wood shaft, tarnished brass dish, beeswax",
+      "priority": "P0",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal038",
+        "Metal048A",
+        "Wood066"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-candlestick",
+        "ph-brass-candleholders"
+      ]
+    },
+    {
+      "key": "katana-sword-rack",
+      "nameRu": "Стойка для катан катана-какэ",
+      "nameEn": "Lacquered katana-kake samurai sword rack",
+      "descEn": "photorealistic black urushi lacquered wooden two-tier sword stand holding a curved Sengoku katana and companion wakizashi with ray-skin silk-wrapped hilts and gilded tsuba guards",
+      "descRu": "Лакированная подставка катана-какэ с парой клинков Оды Нобунаги (катана и вакидзаси) у северной галереи и оружейной",
+      "role": "hero",
+      "zone": "armory gallery and war-room edge",
+      "sizeM": [
+        0.95,
+        0.35,
+        0.65
+      ],
+      "material": "black lacquer timber, polished tamahagane steel, gold tsuba, wrapped silk tsuka",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 4800,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal012",
+        "Metal042A",
+        "Wood066",
+        "Fabric061"
+      ],
+      "sourcingKeys": [
+        "ph-antique-katana-01",
+        "ph-chinese-stool"
+      ]
+    },
+    {
+      "key": "twilight-sakura-tree",
+      "nameRu": "Сумеречная сакура на бастионе",
+      "nameEn": "Pale twilight Japanese cherry blossom accent tree",
+      "descEn": "photorealistic spreading gnarled sakura cherry tree with dark lenticel bark and restrained pale-blush twilight blossoms framing the outer castle corners (built from CC0/AI-allowed foliage, zero NoAI Megaplants)",
+      "descRu": "Акцентная сакура с приглушённым бледно-розовым сумеречным цветом на внешнем откосе исигаки (на базе CC0/AI-allowed листвы, строго без NoAI Megaplants)",
+      "role": "animated",
+      "zone": "outer west and east corners",
+      "sizeM": [
+        4.5,
+        4.2,
+        5.8
+      ],
+      "material": "dark sakura lenticel bark, desaturated twilight blossom leaf cards",
+      "priority": "P0",
+      "symmetry": "asymmetric",
+      "trisMax": 60000,
+      "placement": "perimeter_we_n",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "sakura_bark",
+        "Bark012",
+        "LeafSet024"
+      ],
+      "sourcingKeys": [
+        "reuse-fab-stylized-forest",
+        "ph-jacaranda-tree"
+      ]
+    },
+    {
+      "key": "naginata-polearm-rack",
+      "nameRu": "Стойка с нагинатой Томоэ Годзэн",
+      "nameEn": "Samurai naginata polearm display rack",
+      "descEn": "photorealistic curved-blade Japanese naginata glaive polearm with dark lacquered oak shaft, brass collars and woven silk tassel mounted on a low wooden wall rack",
+      "descRu": "Древковая нагината с изогнутым стальным клинком на деревянной стойке — сюжетный реверанс героине набора Томоэ Годзэн",
+      "role": "hero",
+      "zone": "east gallery and armory flank",
+      "sizeM": [
+        1.8,
+        0.35,
+        0.85
+      ],
+      "material": "polished steel blade, dark lacquered oak shaft, antique brass collars",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Metal012",
+        "Wood066",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "sf-ten-polearms"
+      ]
+    },
+    {
+      "key": "vermilion-torii-gate",
+      "nameRu": "Киноварные ворота тории",
+      "nameEn": "Weathered vermilion wooden torii shrine gate",
+      "descEn": "photorealistic weathered vermilion-painted cedar Japanese torii gate with black copper-sheathed lintel cap, stone column shoes and subtle moss at base marking the distant castle shrine path",
+      "descRu": "Выветренные киноварные ворота тории с потемневшей крышей касаги на дальнем восточном/северном подступе к замку",
+      "role": "backdrop",
+      "zone": "far east shrine approach",
+      "sizeM": [
+        3.8,
+        0.9,
+        4.6
+      ],
+      "material": "weathered vermilion lacquered cedar, blackened copper cap, granite plinths",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 7500,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "japanese_cedar_planks",
+        "Wood066",
+        "Metal038",
+        "Rock058"
+      ],
+      "sourcingKeys": [
+        "sf-japanese-torii-gate"
+      ]
+    },
+    {
+      "key": "bronze-koro-incense-burner",
+      "nameRu": "Бронзовая курильница коро",
+      "nameEn": "Cast bronze lidded koro incense censer",
+      "descEn": "photorealistic antique cast-bronze lidded East Asian mountain-motif incense burner (koro/xianglu) with verdigris bronze patina and fine pierced lid vents for delicate rising smoke wisps",
+      "descRu": "Антикварная литая бронзовая курильница коро на юго-восточном столике и северном алтаре (подлинный CC0 музейный скан Смитсоновского института)",
+      "role": "animated",
+      "zone": "east altar and north gallery",
+      "sizeM": [
+        0.42,
+        0.42,
+        0.55
+      ],
+      "material": "patinated antique cast bronze, dark soot interior",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3800,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal008",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "sf-smithsonian-incense-burner"
+      ]
+    },
+    {
+      "key": "lacquered-fuzukue-desk",
+      "nameRu": "Низкий лаковый столик фудзукуэ",
+      "nameEn": "Low black-lacquered Japanese fuzukue writing desk",
+      "descEn": "photorealistic low dark-lacquered Japanese floor table (fuzukue/chabudai) with curved legs, subtle wear along table edges and recessed apron trim for scrolls and tea",
+      "descRu": "Низкий лакированный столик фудзукуэ для свитков и чая (эхо столиков в западной комнате и СВ-токонома эскиза)",
+      "role": "dressing",
+      "zone": "west tatami room and north-east study",
+      "sizeM": [
+        1.1,
+        0.7,
+        0.42
+      ],
+      "material": "dark urushi lacquered hardwood, subtle brass corner fittings",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood066",
+        "Wood051",
+        "Metal048A"
+      ],
+      "sourcingKeys": [
+        "sf-japanese-tea-table",
+        "ph-chinese-tea-table"
+      ]
+    },
+    {
+      "key": "lacquered-altar-console",
+      "nameRu": "Лаковый алтарный стол-консоль",
+      "nameEn": "Dark lacquered carved timber console altar table",
+      "descEn": "photorealistic tall dark-brown lacquered East Asian altar console table with upturned scroll ends and dark bronze pulls matching the south-east tatami wing console",
+      "descRu": "Тёмный лаковый консольный стол под курильницу и подсвечники (прямое эхо юго-восточного столика на эскизе Адзути)",
+      "role": "dressing",
+      "zone": "east and north gallery alcoves",
+      "sizeM": [
+        1.45,
+        0.55,
+        0.92
+      ],
+      "material": "dark lacquered cedar wood, aged bronze pulls",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3800,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood066",
+        "Metal008"
+      ],
+      "sourcingKeys": [
+        "ph-chinese-console-table"
+      ]
+    },
+    {
+      "key": "tansu-drawer-chest",
+      "nameRu": "Сундук-комод тансу с оковкой",
+      "nameEn": "Iron-bound cedar Japanese tansu drawer chest",
+      "descEn": "photorealistic weathered cedar Japanese tansu storage cabinet fitted with hammered black-iron corner plates, lock escutcheons and bail drawer handles",
+      "descRu": "Кедровый комод тансу с коваными чёрными железными накладками на галереях замка",
+      "role": "dressing",
+      "zone": "north and west castle corridors",
+      "sizeM": [
+        1.15,
+        0.52,
+        1.05
+      ],
+      "material": "aged oiled cedar wood, hammered blackened iron hardware",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3800,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "japanese_cedar_planks",
+        "Wood051",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "sf-japanese-drawer-chest",
+        "ph-chinese-cabinet"
+      ]
+    },
+    {
+      "key": "lacquered-armor-coffer",
+      "nameRu": "Лакированный сундук гусоку-бицу",
+      "nameEn": "Antique gold-inlaid lacquer armor coffer",
+      "descEn": "photorealistic dark lacquered Japanese military storage coffer (gusoku-bitsu) with gold maki-e crest accents, worn corners and iron carry handles",
+      "descRu": "Антикварный лакированный сундук для доспехов и военных свитков с позолоченной инкрустацией",
+      "role": "dressing",
+      "zone": "armory and veranda corners",
+      "sizeM": [
+        0.75,
+        0.58,
+        0.62
+      ],
+      "material": "aged black urushi lacquer, antique gold trim, blued iron clasps",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3600,
+      "placement": "perimeter_n_we_s",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood066",
+        "Metal042A",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "sf-antique-lacquered-box"
+      ]
+    },
+    {
+      "key": "wooden-mezzanine-ladder",
+      "nameRu": "Деревянная приставная лестница",
+      "nameEn": "Dark cedar castle mezzanine wooden ladder",
+      "descEn": "photorealistic weathered dark-stained hinoki wooden assault and mezzanine ladder with mortised rungs and worn tread patina echoing Azuchi Castle's central atrium ladders",
+      "descRu": "Тёмная деревянная лестница с врезными ступенями (визуальная рифма к двум приставным лестницам центрального атриума на эскизе)",
+      "role": "dressing",
+      "zone": "outer veranda and service walls",
+      "sizeM": [
+        0.6,
+        0.25,
+        2.8
+      ],
+      "material": "dark stained hinoki timber, forged iron pegs",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "hinoki_planks",
+        "Wood051",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-ladder",
+        "ph-wooden-ladder-02"
+      ]
+    },
+    {
+      "key": "hanging-chochin-lantern",
+      "nameRu": "Подвесной фонарь тётин под свесом",
+      "nameEn": "Hanging wooden-frame veranda lantern",
+      "descEn": "photorealistic dark timber-and-paper Japanese eaves hanging lantern suspended by blackened iron hook with warm amber backlit washi panels gently swaying in lake breeze",
+      "descRu": "Подвесной фонарь под загнутыми свесами северной и боковых галерей энгава (покачивание 1.6° @ 0.26 Гц, эмиссив синхронизирован с пулами света)",
+      "role": "animated",
+      "zone": "veranda eaves (N/W/E)",
+      "sizeM": [
+        0.45,
+        0.45,
+        0.72
+      ],
+      "material": "dark lacquered wood frame, translucent warm washi paper, blackened iron chain",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 3200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wood066",
+        "Paper001",
+        "Metal038"
+      ],
+      "sourcingKeys": [
+        "ph-chinese-chandelier",
+        "ph-wooden-lantern-01"
+      ]
+    },
+    {
+      "key": "mossy-garden-boulder",
+      "nameRu": "Замшелые гранитные валуны сада",
+      "nameEn": "Moss-covered Japanese garden granite boulders",
+      "descEn": "photorealistic weathered grey-slate mountain granite garden boulders dressed in velvety green cushion moss flanking the castle ishigaki base and South rim (capped <= 22 UU on South apron)",
+      "descRu": "Крупные замшелые гранитные камни сада и подножия стен исигаки (повторное использование проверенных CC0-сканов Poly Haven)",
+      "role": "dressing",
+      "zone": "garden borders and south cliff rim",
+      "sizeM": [
+        1.4,
+        1.1,
+        0.7
+      ],
+      "material": "weathered dark mountain granite, velvety green moss",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 3500,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Rock058",
+        "Moss002",
+        "Gravel021"
+      ],
+      "sourcingKeys": [
+        "reuse-ph-rock-moss-set-01",
+        "ph-rock-moss-set-02",
+        "ph-boulder-01"
+      ]
+    },
+    {
+      "key": "bamboo-garden-fence",
+      "nameRu": "Бамбуковая изгородь такэгаки",
+      "nameEn": "Bound bamboo takegaki Japanese garden fence",
+      "descEn": "photorealistic traditional Japanese kenninji-gaki split-bamboo garden privacy fence lashed with dark hemp-palm shuro-nawa cord knots between aged cedar posts",
+      "descRu": "Плетёная бамбуковая ограда такэгаки с чёрными пеньковыми узлами вдоль западного и восточного садовых проходов",
+      "role": "dressing",
+      "zone": "west and east garden perimeter",
+      "sizeM": [
+        2.4,
+        0.22,
+        1.65
+      ],
+      "material": "aged split bamboo canes, weathered cedar posts, dark palm-hemp rope",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2400,
+      "placement": "perimeter_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "bamboo_wall",
+        "Bamboo001C",
+        "Bamboo002B",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "proc-bamboo-fence",
+        "ph-tex-bamboo-wall"
+      ]
+    },
+    {
+      "key": "shikkui-plaster-wall-bay",
+      "nameRu": "Белая стена сиккуй с бойницами сама",
+      "nameEn": "White shikkui plaster castle wall bay with arrow slits",
+      "descEn": "photorealistic Sengoku Japanese castle defensive wall bay in weathered white shikkui lime plaster over dark cedar timber base-boarding with recessed triangular and square sama arrow slits and ceramic coping tiles",
+      "descRu": "Модульная крепостная стена из белой известковой штукатурки сиккуй с тёмным кедровым цоколем, черепичным гребнем и бойницами сама на севере",
+      "role": "backdrop",
+      "zone": "north and upper flank walls",
+      "sizeM": [
+        4.5,
+        0.75,
+        4.2
+      ],
+      "material": "weathered white shikkui lime plaster, charred cedar siding, smoked ceramic tiles",
+      "priority": "P1",
+      "symmetry": "asymmetric",
+      "trisMax": 4200,
+      "placement": "perimeter_n_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "white_stucco",
+        "Plaster004",
+        "japanese_cedar_planks",
+        "ceramic_roof_01",
+        "Leaking013A"
+      ],
+      "sourcingKeys": [
+        "proc-shikkui-wall",
+        "ph-tex-white-stucco"
+      ]
+    },
+    {
+      "key": "stone-castle-steps",
+      "nameRu": "Каменные ступени бастиона",
+      "nameEn": "Worn dry-laid granite castle rampart steps",
+      "descEn": "photorealistic irregular hand-dressed granite temple and castle approach steps with mossy riser seams and damp twilight sheen descending along outer rampart paths",
+      "descRu": "Изношенные гранитные ступени внешнего бастиона со мхом в швах, соединяющие уровни садового периметра",
+      "role": "dressing",
+      "zone": "west and east rampart terraces",
+      "sizeM": [
+        2.4,
+        2.2,
+        0.72
+      ],
+      "material": "hand-dressed grey granite slabs, dark moss joints",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 2200,
+      "placement": "perimeter_we_s",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "japanese_stone_wall",
+        "PavingStones138",
+        "Moss002"
+      ],
+      "sourcingKeys": [
+        "proc-stone-castle-steps",
+        "ph-tex-japanese-stone-wall"
+      ]
+    },
+    {
+      "key": "castle-wood-gate",
+      "nameRu": "Крепостные ворота отэмон",
+      "nameEn": "Iron-studded cedar castle otemon gate",
+      "descEn": "photorealistic heavy dark-cedar double castle gateway reinforced with forged black-iron hinge straps, hammered boss studs and timber threshold beam set into the outer bastion wall",
+      "descRu": "Массивные кедровые ворота с коваными железными полосами и заклёпками на дальнем западном подступе к замку",
+      "role": "hero",
+      "zone": "west bastion approach",
+      "sizeM": [
+        2.8,
+        0.65,
+        3.2
+      ],
+      "material": "dark weathered cedar timber, forged blackened iron straps and rivets",
+      "priority": "P1",
+      "symmetry": "axial",
+      "trisMax": 6000,
+      "placement": "perimeter_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "japanese_cedar_planks",
+        "Wood051",
+        "Metal038",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph-large-castle-door"
+      ]
+    },
+    {
+      "key": "ceramic-tea-set",
+      "nameRu": "Каменный чайный сервиз тядо",
+      "nameEn": "Dark stoneware Japanese tea set on tray",
+      "descEn": "photorealistic hand-thrown dark stoneware Japanese teapot (kyusu) and handleless yunomi tea bowls arranged on a small lacquered serving tray",
+      "descRu": "Тёмный керамический чайник и пиалы на лаковом подносе для столика западной комнаты и галереи",
+      "role": "dressing",
+      "zone": "west study and veranda table",
+      "sizeM": [
+        0.45,
+        0.35,
+        0.22
+      ],
+      "material": "glazed dark raku stoneware, black lacquer tray",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 2200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood066",
+        "Rock058"
+      ],
+      "sourcingKeys": [
+        "sf-japanese-tea-set",
+        "ph-tea-set-01"
+      ]
+    },
+    {
+      "key": "antique-ceramic-jar",
+      "nameRu": "Глазурованный сосуд цубо",
+      "nameEn": "Glazed stoneware tsubo storage jar",
+      "descEn": "photorealistic antique ash-glazed Japanese ceramic storage jar (tsubo) with subtle crackle sheen and braided silk mouth cord resting beside veranda columns",
+      "descRu": "Антикварный керамический кувшин цубо с тёмной глазурью у колонн галереи и алтаря",
+      "role": "dressing",
+      "zone": "gallery corners and engawa",
+      "sizeM": [
+        0.48,
+        0.48,
+        0.65
+      ],
+      "material": "ash-glazed stoneware ceramic, hemp cord",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2000,
+      "placement": "perimeter_n_we_s",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Rock058",
+        "Rope001"
+      ],
+      "sourcingKeys": [
+        "ph-antique-ceramic-vase-01",
+        "ph-ceramic-vase-01",
+        "ph-ceramic-vase-02"
+      ]
+    },
+    {
+      "key": "bonsai-pine-planter",
+      "nameRu": "Карликовая сосна бонсай в плошке",
+      "nameEn": "Trained pine bonsai tree in stoneware tray",
+      "descEn": "photorealistic aged miniature Japanese black-pine bonsai with mossy soil bed seated in a dark unglazed rectangular stoneware planter on the engawa terrace",
+      "descRu": "Формированная сосна бонсай в тёмной каменной плошке со мхом на перилах и столиках энгава",
+      "role": "dressing",
+      "zone": "veranda terrace",
+      "sizeM": [
+        0.65,
+        0.5,
+        0.68
+      ],
+      "material": "miniature furrowed pine bark, green needles, mossy soil, dark stoneware pot",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 4500,
+      "placement": "perimeter_n_we_s",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Bark012",
+        "Moss002",
+        "LeafSet024",
+        "Rock058"
+      ],
+      "sourcingKeys": [
+        "sf-pine-bonsai-tree"
+      ]
+    },
+    {
+      "key": "kabuto-display-helmet",
+      "nameRu": "Парадный шлем кабуто на стойке",
+      "nameEn": "Horned Sengoku iron kabuto helmet on wood stand",
+      "descEn": "photorealistic riveted black-iron Sengoku samurai kabuto helmet with tiered neck guard (shikoro) and tarnished antique-gold crescent crest on a compact timber stand",
+      "descRu": "Клёпаный железный шлем кабуто с позолоченным гребнем кувагата на деревянной подставке",
+      "role": "dressing",
+      "zone": "north war-room and armory flank",
+      "sizeM": [
+        0.5,
+        0.5,
+        0.62
+      ],
+      "material": "riveted blued iron, antique gold crest, laced silk neck plates, dark wood stand",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 4200,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Metal038",
+        "Metal042A",
+        "Wood051"
+      ],
+      "sourcingKeys": [
+        "sf-samurai-kabuto-helmet"
+      ]
+    },
+    {
+      "key": "noh-demon-wall-mask",
+      "nameRu": "Резная маска Но сиси-гути",
+      "nameEn": "Carved wooden Edo Noh theatre wall mask",
+      "descEn": "photorealistic lacquered and gilded carved hinoki wood Japanese Noh mask (Shishi-guchi) mounted as a decorative cultural wall plaque in the castle reception gallery",
+      "descRu": "Аутентичная резная деревянная маска театра Но с позолотой (музейный 3D-скан) для стены приёмной галереи",
+      "role": "dressing",
+      "zone": "north gallery wall",
+      "sizeM": [
+        0.3,
+        0.22,
+        0.38
+      ],
+      "material": "carved painted hinoki wood, antique gold leaf eyes, aged lacquer",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2400,
+      "placement": "perimeter_n",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "Wood066",
+        "Metal042A"
+      ],
+      "sourcingKeys": [
+        "sf-edo-noh-mask"
+      ]
+    },
+    {
+      "key": "silk-zabuton-cushion",
+      "nameRu": "Шёлковая подушка дзабутон",
+      "nameEn": "Quilted purple silk zabuton floor cushion",
+      "descEn": "photorealistic plump square Japanese floor seating cushion (zabuton) upholstered in muted plum-indigo woven silk brocade with corner tassels echoing the west room sketch",
+      "descRu": "Квадратная шёлковая напольная подушка дзабутон лилово-индигового цвета (эхо фиолетовой подушки у столика в западном зале эскиза)",
+      "role": "dressing",
+      "zone": "west veranda and study alcove",
+      "sizeM": [
+        0.68,
+        0.68,
+        0.14
+      ],
+      "material": "muted plum-indigo woven silk brocade, silk corner tassels",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 1200,
+      "placement": "perimeter_n_we",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "velour_velvet",
+        "Fabric061",
+        "silk"
+      ],
+      "sourcingKeys": [
+        "proc-zabuton-cushion",
+        "ph-tex-velour-velvet"
+      ]
+    },
+    {
+      "key": "wooden-water-bucket",
+      "nameRu": "Кедровая пожарная бадья окэ",
+      "nameEn": "Cedar fire-watch wooden water bucket oke",
+      "descEn": "photorealistic staved Japanese cedar wooden water bucket bound with braided bamboo/iron hoops placed along the exterior veranda for fire safety beside floor candles",
+      "descRu": "Деревянная пожарная бадья окэ с водой на наружной галерее энгава (историческая деталь противопожарного быта деревянного замка)",
+      "role": "dressing",
+      "zone": "engawa corners",
+      "sizeM": [
+        0.42,
+        0.42,
+        0.45
+      ],
+      "material": "weathered cedar staves, darkened metal/bamboo hoops, wet interior",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 1800,
+      "placement": "perimeter_we_s",
+      "acquisition": "free_direct",
+      "materialIds": [
+        "japanese_cedar_planks",
+        "Wood051",
+        "Metal009"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-bucket-01"
+      ]
+    },
+    {
+      "key": "sake-storage-cask",
+      "nameRu": "Бочонок сакэ комодару",
+      "nameEn": "Straw-wrapped wooden komodaru sake barrel",
+      "descEn": "photorealistic wooden cedar sake barrel wrapped in tightly woven rice-straw matting and bound with taut hemp cords near the castle storehouse terrace",
+      "descRu": "Кедровый бочонок сакэ в соломенной оплётке с пеньковой обвязкой у северного хозяйственного входа",
+      "role": "dressing",
+      "zone": "north-west service terrace",
+      "sizeM": [
+        0.65,
+        0.65,
+        0.7
+      ],
+      "material": "woven straw mat wrap, hemp rope binding, cedar barrel lid",
+      "priority": "P2",
+      "symmetry": "axial",
+      "trisMax": 2600,
+      "placement": "perimeter_n_we",
+      "acquisition": "free_kitbash",
+      "materialIds": [
+        "Wicker008A",
+        "Rope001",
+        "japanese_cedar_planks"
+      ],
+      "sourcingKeys": [
+        "ph-wooden-barrels-01",
+        "acg-tex-wicker008a"
+      ]
+    },
+    {
+      "key": "garden-fern-moss-cluster",
+      "nameRu": "Папоротники и куртины мха",
+      "nameEn": "Shade ferns, moss mounds and garden shrubs",
+      "descEn": "photorealistic damp woodland fern fronds, cushion moss tufts and low shade shrubs softening the transition between granite ishigaki stone walls, lanterns and pine roots",
+      "descRu": "Тенелюбивые папоротники, подушки мха и низкие кусты вокруг оснований гранитных фонарей торо и бастиона исигаки",
+      "role": "dressing",
+      "zone": "garden crevices and south rim",
+      "sizeM": [
+        1.1,
+        1.0,
+        0.55
+      ],
+      "material": "deep matte fern foliage, velvety cushion moss, dark soil",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 3200,
+      "placement": "perimeter_all",
+      "acquisition": "reuse_existing",
+      "materialIds": [
+        "Moss002",
+        "LeafSet024",
+        "Ground076"
+      ],
+      "sourcingKeys": [
+        "reuse-ph-fern-02",
+        "reuse-ph-moss-01",
+        "reuse-ph-shrub-02"
+      ]
+    },
+    {
+      "key": "fallen-maple-petals-decal",
+      "nameRu": "Декали опавших листьев клёна и лепестков",
+      "nameEn": "Fallen crimson maple leaf and blossom DBuffer decals",
+      "descEn": "photorealistic flat ground DBuffer decal scatter of damp fallen crimson Japanese maple leaves and pale twilight petals resting along hinoki engawa planks, granite steps and South rim",
+      "descRu": "Плоские DBuffer-декали опавших багряных листьев момидзи и сумеречных лепестков вдоль досок энгава, каменных ступеней и южного парапета (≤1 UU)",
+      "role": "dressing",
+      "zone": "all perimeter aprons",
+      "sizeM": [
+        2.2,
+        1.8,
+        0.02
+      ],
+      "material": "matte-to-damp autumn crimson leaves, pale blossoms, subtle AO contact",
+      "priority": "P2",
+      "symmetry": "asymmetric",
+      "trisMax": 120,
+      "placement": "perimeter_all",
+      "acquisition": "blender_procedural",
+      "materialIds": [
+        "LeafSet024",
+        "PavingStones138",
+        "hinoki_planks"
+      ],
+      "sourcingKeys": [
+        "proc-maple-decal"
+      ]
+    }
+  ]
+}

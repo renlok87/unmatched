@@ -7,7 +7,7 @@
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Alert, Button, Card, Col, Collapse, Descriptions, Empty, Row, Space, Statistic, Tag, Tooltip, Typography } from 'antd';
-import { ArrowLeftOutlined } from '@ant-design/icons';
+import { ArrowLeftOutlined, FileSearchOutlined } from '@ant-design/icons';
 import type { MapKitConceptView, MapKitsOverview, MapKitView } from '../../../../art-hub/types';
 import { fileUrl } from '../api';
 import { FileTable, Gallery, LongText, useArtHubUi } from '../components/common';
@@ -108,6 +108,8 @@ const MapCard: React.FC<{ map: MapKitView; onOpen: () => void }> = ({ map, onOpe
         {map.set ? <Tag color="purple">{map.set}</Tag> : null}
         <Topology map={map} />
         <Tag color="blue">пропсов {map.counts.total}</Tag>
+        {map.files.audit?.exists ? <Tag color="cyan">аудит</Tag> : null}
+        {map.files.sourcing?.exists ? <Tag color="geekblue">3D-ассеты</Tag> : null}
       </Space>
       {map.heroes.length ? (
         <Space size={[2, 2]} wrap>
@@ -137,7 +139,7 @@ const Landing: React.FC<{ kits: MapKitsOverview; onOpen: (id: string) => void }>
       message="Наборы пропсов карт"
       description={
         <span>
-          Данные — <Text code>{kits.root}/&lt;карта&gt;/&#123;map,props,status&#125;.json</Text> и картинки в <Text code>art/imagegen/mapkit-&lt;карта&gt;/</Text>.
+          Данные — <Text code>{kits.root}/&lt;карта&gt;/&#123;map,props,status&#125;.json</Text> (плюс опциональные <Text code>audit.md</Text>, <Text code>sourcing.json</Text>) и картинки в <Text code>art/imagegen/mapkit-&lt;карта&gt;/</Text>.
           На карточках карт доступны стадии пропсов и результаты игровых проверок. Пропс без записи в <Text code>status.json</Text> считается «в списке».
         </span>
       }
@@ -228,7 +230,15 @@ const ConceptGroups: React.FC<{ concepts: MapKitConceptView[] }> = ({ concepts }
 const MapDetail: React.FC<{ map: MapKitView; onBack: () => void }> = ({ map, onBack }) => {
   const { previewText } = useArtHubUi();
   const report = map.gameplay?.report;
-  const files = [map.files.map, map.files.props, ...(map.files.status.exists ? [map.files.status] : [])];
+  const audit = map.files.audit?.exists ? map.files.audit : undefined;
+  const sourcing = map.files.sourcing?.exists ? map.files.sourcing : undefined;
+  const files = [
+    ...(audit ? [audit] : []),
+    ...(sourcing ? [sourcing] : []),
+    map.files.map,
+    map.files.props,
+    ...(map.files.status.exists ? [map.files.status] : []),
+  ];
   if (report) files.unshift(report);
   return (
     <Space direction="vertical" size={16} style={{ width: '100%' }} data-testid={`art-hub-map-${map.id}`}>
@@ -245,7 +255,23 @@ const MapDetail: React.FC<{ map: MapKitView; onBack: () => void }> = ({ map, onB
             {map.set ? <Tag color="purple">{map.set}</Tag> : null}
             <Topology map={map} />
             <Tag color="blue">пропсов {map.counts.total}</Tag>
+            {audit ? <Tag color="cyan">аудит</Tag> : null}
+            {sourcing ? <Tag color="geekblue">3D-ассеты</Tag> : null}
           </Space>
+          {audit?.servable || sourcing?.servable ? (
+            <Space wrap size={8} data-testid="art-hub-map-audit-actions">
+              {audit?.servable ? (
+                <Button size="small" icon={<FileSearchOutlined />} onClick={() => previewText(audit)} data-testid="art-hub-map-open-audit">
+                  Аудит локации и освещения
+                </Button>
+              ) : null}
+              {sourcing?.servable ? (
+                <Button size="small" icon={<FileSearchOutlined />} onClick={() => previewText(sourcing)} data-testid="art-hub-map-open-sourcing">
+                  Каталог бесплатных 3D-ассетов
+                </Button>
+              ) : null}
+            </Space>
+          ) : null}
           <Space wrap size={[4, 4]}>
             <Text type="secondary">Герои набора:</Text>
             {map.heroes.length ? map.heroes.map((h) => <Tag key={h}>{h}</Tag>) : <Text type="secondary">—</Text>}

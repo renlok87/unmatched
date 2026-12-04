@@ -1,0 +1,123 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "fayrlund-forest",
+  "boardName": "Fayrlund Forest",
+  "boardNameRu": "Лес Фэйрлунд",
+  "set": "The Witcher - Steel & Silver",
+  "scrapedId": 23,
+  "deTopology": {
+    "field": "FayrlundForest",
+    "cells": 30,
+    "zones": 8,
+    "starts": 4
+  },
+  "heroes": [
+    "Ancient Leshen",
+    "Ciri",
+    "Geralt of Rivia"
+  ],
+  "whyChosenRu": "Вторая арена набора The Witcher: Steel & Silver — древний славянский хвойно-берёзовый лес на Скеллиге, родина Древнего Лешего. 30 клеток, 8 визуально контрастных биомных зон (светлая поляна, глухая чаща, выжженная роща Лешего, горная река, лесопилка дровосеков, золотой луг и центральный гигантский пень).",
+  "moodRu": "Фотореалистичная потёртая тёмнофэнтезийная славянская PBR-диорама леса Фэйрлунд в туманные сумерки: густые тёмные ели, сосны и белые берёзы, пенящаяся диагональная горная река с дощатым мостиком и замшелыми валунами, бревенчатая лесопилка и штабели сосновых брёвен с тёплыми кострами и фонарями дровосеков на юге, и контрастирующая с ними на северо-востоке мрачная мёртвая роща Древнего Лешего с обугленными стволами, тотемом из оленьего черепа и замшелыми менгирами в холодном болотном тумане.",
+  "paletteHex": [
+    "#182a2c",
+    "#217c4a",
+    "#72d67c",
+    "#60859a",
+    "#8ad7e5",
+    "#97523e",
+    "#b08f5a",
+    "#f4b147",
+    "#f6f4b9",
+    "#ff913a",
+    "#66b8ce"
+  ],
+  "lightingRu": "Туманные сумерки в славянской чаще (EV100 = 2.05, DX12/SM6 + Lumen): прохладный лесной лунно-сумеречный ключ 3.6 lux [-55,30,0] ([0.60, 0.75, 0.94]) + небо 2.75 + сдержанный forest-canopy-pool (215 cd) над полем (защита сверхсветлой зоны brown-light #F6F4B9 от клиппинга D3 ≤ 0.5%). Принцип локального света Мармореали: ровно 5 безтеневых наружных источников (6/6 бюджета) — 3 тёплых очага дровосеков (#FF9038–#FFA448, 46–64 cd) у костра ЮЗ-берега, лесопилки ЮВ и штабеля брёвен против 2 холодных акцентов (мистическая бирюзовая дымка тотема Лешего #66B8CE на СВ и лунный отблеск порогов реки #82BCE0 на В). HeroLight (Ch1, litPedestal=false): ключ 6.2 lux #FFF1E2 + холодный голубой рим 3.1 lux #A8D4FF.",
+  "backdropRu": "Режим по умолчанию — paste (ENV-BACKDROP-RULES EN-18: 8K зарегистрированная плита + AnimMask RGBA + 38 внешних 3D-пропсов с планом отката в lit3d для честных теней крон и водного русла). Север (-Y, 202.33 UU): слева — многоярусная стена елей, сосен и берёз над папоротниками; справа (СВ) — мрачная роща Древнего Лешего с мёртвыми скрюченными стволами, тотемом из оленьего черепа и древними менгирами; Запад (-X, 310.33 UU): выход пенящейся реки, костёр на берегу, замшелые валуны, поваленный ствол и хижина дровосека; Восток (+X, 310.33 UU): каменное святилище у луга и верхних порогов + бревенчатая лесопилка с водяным колесом, штабелями брёвен и телегой; Юг (+Y, 112.33 UU, строго ≤ 25 UU): замшелый корневой обрыв лесного оврага с мухоморами, папоротниками и щепой над холодным туманом.",
+  "scopeNoteRu": "Производственный чертёж, аудит локации/освещения/VFX/SFX и каталог проверенных бесплатных 3D-ассетов (audit.md + props.json + sourcing.json). Топология, S08ArtBoardProfiles.json и EnvLayouts в этом проходе не редактируются; файл status.json не создаётся до старта производства.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/4xVgm6gteBxekpcwcc3JY.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "topologyStatus": {
+    "compiledTopologyExists": false,
+    "graphJsonExists": false,
+    "ueProfileExists": false,
+    "expectedFixturePath": "backend/prisma/fixtures/boards/fayrlund-forest.topology.json",
+    "expectedGraphPath": "docs/art-pipeline/map-kits/fayrlund-forest/fayrlund-forest.graph.json",
+    "expectedUeProfileId": "fayrlund-forest-authored",
+    "specialRulesNoteRu": "Стандартный однослойный неориентированный граф Unmatched (30 клеток, 8 зон, 4 старта, без односторонних стрелок и секретных проходов). Ключевой тактический узел карты — центрально-восточная оранжевая клетка гигантского пня (6 связей, соединяет рощу Лешего, восточный луг и оба берега реки)."
+  },
+  "lightingSpec": {
+    "profileIdDraft": "fayrlund-forest-dusk",
+    "exposureEv100": 2.05,
+    "directional": {
+      "rotation": [-55, 30, 0],
+      "intensityLux": 3.6,
+      "colorLinear": [0.60, 0.75, 0.94],
+      "csmDistanceUU": 3600
+    },
+    "sky": {
+      "intensity": 2.75,
+      "colorLinear": [0.54, 0.72, 0.96]
+    },
+    "pointLightCount": 6,
+    "pointLightBudgetMax": 6,
+    "heroLight": {
+      "keyLux": 6.2,
+      "keyColorSrgb": "#FFF1E2",
+      "rimLux": 3.1,
+      "rimColorSrgb": "#A8D4FF",
+      "litPedestal": false
+    },
+    "mapGrade": {
+      "nightEV": -0.34,
+      "nightSaturation": 0.82,
+      "lift": 1.28,
+      "nightTintLinear": [0.95, 0.99, 1.04],
+      "maskSaturation": 1.22,
+      "liftSaturation": 1.14,
+      "maskInverseTintLinear": [0.99, 1.0, 0.97]
+    },
+    "fog": {
+      "colorLinear": [0.14, 0.24, 0.30],
+      "density": 0.28,
+      "heightFalloff": 0.23,
+      "heightZ": -280,
+      "startDistanceUU": 2860,
+      "endDistanceUU": 6200,
+      "maxOpacity": 0.78
+    }
+  },
+  "vfxMotionSpec": {
+    "backdropDefault": "paste",
+    "fallbackMode": "lit3d",
+    "animMaskChannels": {
+      "R": "Synced riverbank campfire, sawmill lantern & lumber-yard torch flicker (amp 0.10-0.34)",
+      "G": "Spruce, Scots pine, birch canopy & riverside fern wind sway (ampPx 0.40 @ 0.23 Hz)",
+      "B": "Swirling Slavic woodland mist over NE Leshen grove & South ravine drop (opacity 0.25, #182E34)",
+      "A": "Outer Niagara spawn zones (drifting forest spores/needles, campfire sparks, river white-water spray)"
+    },
+    "niagaraEmitters": [
+      "NS_Env_FayrlundSpores (CPU eerie pale-teal/cream forest spores & drifting pine needles over NE/NW margins, <=34 particles)",
+      "NS_Env_FayrlundCampfire (layered Stylish_Fire_VFX core+tongues + woodsmoke on SW riverbank fire, built-in lights OFF)",
+      "NS_Env_FayrlundRiverSpray (CPU misty white-water foam spray at E & W river exits, <=28 particles)",
+      "NS_Env_FayrlundGroveMist (low creeping twilight fog wisps in NE Leshen grove & South ravine, opacity 0.22)"
+    ],
+    "actorSways": [
+      "sawmill-waterwheel (continuous slow timber wheel rotation 4.5 deg/s @ E creek, frozen in -Bench & reducedMotion)",
+      "lumber-camp-lantern (gentle wind sway 1.3 deg @ 0.39 Hz)",
+      "woodland-fern-cluster (organic frond sway 1.1-1.6 deg @ 0.24 Hz, staggered phases)"
+    ]
+  },
+  "ambienceSfxSpec": {
+    "bus": "Ambience (60% default, -4 dB combat, -10 dB pause, muted in -Bench & reducedMotion)",
+    "stereoBed": "90 s seamless loop (-38 LUFS): steady rushing mountain woodland stream over boulders + deep sighing wind through dark spruce and birch boughs",
+    "pointOneShotsMax3": [
+      "Distant croak of Leshen ravens & eerie creak of gnarled dead pine branches (pan +0.55, NE grove, every 22-52 s, -31 LUFS)",
+      "Woodcutter riverbank campfire pine-log crackle & soft timber creak of sawmill wheel (pan -0.58 / +0.62, every 18-42 s, -30 LUFS)",
+      "Evening forest owl hoot or distant rustle of fern undergrowth (pan -0.35, NW glade, every 65-145 s, -32 LUFS)"
+    ],
+    "musicCompatibility": "Tonic A minor/Dorian haunting Slavic bowed strings (tagelharpa/fiddle), wooden flute & low frame drum; keep >6 kHz gentle for pine wind & river spray and carve 220-700 Hz gently so stream rush stays clean; zero wolf growls, wood-chopping impacts, or roaring monster sounds that conflict with combat SFX."
+  }
+}

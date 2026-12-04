@@ -1,0 +1,1691 @@
+{
+  "schema": "unmatched.map-kit.sourcing/1",
+  "map": "azuchi-castle",
+  "boardName": "Azuchi Castle",
+  "boardNameRu": "Замок Адзути",
+  "updatedAt": "2026-12-04",
+  "auditDoc": "docs/art-pipeline/map-kits/azuchi-castle/audit.md",
+  "propsFile": "docs/art-pipeline/map-kits/azuchi-castle/props.json",
+  "policy": {
+    "realismBar": "Photorealistic weathered 1579 Sengoku Japanese castle PBR diorama matching Marmoreal ENV-U16 & Soho Review-28 tactile density (matte hinoki, tatami, ishigaki stone roughness 0.58-0.92; deep urushi lacquer 0.28-0.42; zero anime/cartoon/toy low-poly).",
+    "aiPolicy": "Strict NoAI exclusion: zero Quixel Megascans/Megaplants (explicitly excludes Megaplant_Library Yoshino Cherry & Japanese Cypress NoAI), zero StyleHex_Studio, zero Glowbox3D NoAI, zero Sketchfab noai/createdwithai listings.",
+    "sketchfabPreImportGate": "All Sketchfab candidates passed live v3 search license=cc0/by + tag filtering (0 noai/stylized/cartoon/createdwithai tags) and live sketchfab.com/oembed HTTP 200 verification on 2026-12-04. Prior to asset download, run automated v3/models/<uid> full-description check to confirm zero hidden NoAI clauses; if any listing later adds NoAI, fall back to the paired CC0 Poly Haven or Blender procedural asset.",
+    "meshContract": "UM_FBX_v1: base-center pivot (minZ=0), +X front, +Y width, +Z up, NoCollision, Nanite OFF, DirectX normal (flip G from glTF nor_gl), calibrated for fixed EV100 = 2.05."
+  },
+  "excludedNoAiPacks": [
+    {
+      "name": "Megaplants: Yoshino Cherry & Japanese Cypress",
+      "source": "Fab / Quixel Megaplants (Content/Megaplant_Library)",
+      "listingUrl": "https://www.fab.com/listings/97f6cdb0-810d-470d-9e3a-3c9f059e6763",
+      "reason": "NoAI license restriction (CREDITS-fab.md) — strictly forbidden in default layouts and AI-reviewed renders; replaced with CC0 Poly Haven jacaranda_tree / pine_tree_01 + AI-allowed StylizedForest sakura & Sketchfab CC-BY Edo garden pine."
+    },
+    {
+      "name": "Quixel Japanese Stone Lantern / Komainu / Megascans Japanese Mossy Boulder",
+      "source": "Fab / Quixel Megascans",
+      "reason": "NoAI license restriction (fab-free-assets-shortlist-2026-10-01.json rejectedNotable) — replaced with verified Sketchfab CC-BY Kasuga toro lanterns and CC0 Poly Haven rock_moss_set_01/02."
+    },
+    {
+      "name": "FREE Stylized Rocks Pack (StyleHex Studio) & Glowbox3D NoAI listings",
+      "source": "Fab / Sketchfab NoAI",
+      "reason": "NoAI clause in metadata or description text."
+    }
+  ],
+  "reusedProjectAssets": {
+    "materialLibraryCC0": [
+      {
+        "id": "Wood051",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Wood066",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Planks023A",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Bark012",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Rock058",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "PavingStones138",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Gravel021",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Moss002",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Ground076",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "LeafSet024",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal038",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal009",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal012",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal042A",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal048A",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Metal008",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "Fabric061",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "CC0-1.0",
+        "aiAllowed": true
+      },
+      {
+        "id": "silk",
+        "source": "docs/art-pipeline/material-library/sources.json",
+        "license": "Project Procedural",
+        "aiAllowed": true
+      }
+    ],
+    "installedCc0Models": [
+      {
+        "key": "reuse-ph-rock-moss-set-01",
+        "slug": "rock_moss_set_01",
+        "title": "Rock Moss Set 01",
+        "author": "Kless Gyzen",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/rock_moss_set_01",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackage": "/Game/EnvKit/MapKitLibrary/rock_moss_set_01",
+        "targetPropKeys": [
+          "mossy-garden-boulder"
+        ]
+      },
+      {
+        "key": "reuse-ph-fern-02",
+        "slug": "fern_02",
+        "title": "Fern 02",
+        "author": "Rob Tuytel, Rico Cilliers",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/fern_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackage": "/Game/EnvKit/MapKitLibrary/fern_02",
+        "targetPropKeys": [
+          "garden-fern-moss-cluster"
+        ]
+      },
+      {
+        "key": "reuse-ph-moss-01",
+        "slug": "moss_01",
+        "title": "Moss 01",
+        "author": "Rob Tuytel",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/moss_01",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackage": "/Game/EnvKit/MapKitLibrary/moss_01",
+        "targetPropKeys": [
+          "garden-fern-moss-cluster"
+        ]
+      },
+      {
+        "key": "reuse-ph-shrub-02",
+        "slug": "shrub_02",
+        "title": "Shrub 02",
+        "author": "Rico Cilliers",
+        "sourceLibrary": "Poly Haven (mapkit_polyhaven.json)",
+        "listingUrl": "https://polyhaven.com/a/shrub_02",
+        "license": "CC0-1.0",
+        "aiAllowed": true,
+        "uePackage": "/Game/EnvKit/MapKitLibrary/shrub_02",
+        "targetPropKeys": [
+          "garden-fern-moss-cluster"
+        ]
+      }
+    ],
+    "installedFabAiAllowedPacks": [
+      {
+        "key": "reuse-fab-stylized-forest",
+        "title": "Stylized Environment - Forest",
+        "author": "SilverSet Studios",
+        "sourceLibrary": "Fab (Content/StylizedForest)",
+        "listingUrl": "https://www.fab.com/listings/7b06f300-f295-40fe-9972-b9de3a0abe03",
+        "license": "Fab Standard Personal (AI-allowed)",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "twilight-sakura-tree"
+        ],
+        "reworkNotes": "Reuse Marmoreal sakura crown silhouette with darker realistic sakura_bark trunk & desaturated twilight blush foliage MI (or pair with Poly Haven jacaranda_tree)."
+      },
+      {
+        "key": "reuse-fab-free-niagara",
+        "title": "Free Niagara Particles (CC BY 4.0)",
+        "author": "SoftTofuVFX",
+        "sourceLibrary": "Fab (Content/FreeParticle_SoftTofu)",
+        "listingUrl": "https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c",
+        "license": "CC BY 4.0",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "japanese-red-maple",
+          "twilight-sakura-tree",
+          "kasuga-stone-lantern"
+        ],
+        "reworkNotes": "Reuse NS_leaf tinted deep crimson maple/blush petal (NS_Env_AzuchiMapleLeaves) and NS_Sparkling_Animate_2 for twilight Lake Biwa fireflies (strictly outside frame)."
+      },
+      {
+        "key": "reuse-fab-stylish-fire-vfx",
+        "title": "Stylish Fire VFX (Free asset)",
+        "author": "VfxSTOCK",
+        "sourceLibrary": "Fab (Content/Stylish_Fire_VFX)",
+        "listingUrl": "https://www.fab.com/listings/01e8534c-5877-4ce2-8948-9a696100de11",
+        "license": "Fab Standard Personal (AI-allowed)",
+        "aiAllowed": true,
+        "targetPropKeys": [
+          "shokudai-floor-candle",
+          "bronze-koro-incense-burner"
+        ],
+        "reworkNotes": "Tiny scaled candle flame tongues & delicate pale incense smoke wisp (_2 smoke), built-in lights OFF."
+      }
+    ]
+  },
+  "externalFreeModels": [
+    {
+      "key": "ph-antique-katana-01",
+      "slug": "antique_katana_01",
+      "title": "Antique Katana 01",
+      "author": "Tal Swicegood",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/antique_katana_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "katana-sword-rack"
+      ],
+      "reworkNotes": "Authentic curved katana; pair with scaled wakizashi companion on simple lacquered timber rack (<=4.8k tris)."
+    },
+    {
+      "key": "ph-chinese-screen-panels",
+      "slug": "chinese_screen_panels",
+      "title": "Chinese Screen Panels",
+      "author": "Kirill Sannikov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/chinese_screen_panels",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "golden-byobu-screen"
+      ],
+      "reworkNotes": "Decimate <=4.2k tris; re-texture inner panels with antique gold leaf Metal042A + sumi-e pine mountain painting and black lacquer frame Wood066."
+    },
+    {
+      "key": "ph-chinese-tea-table",
+      "slug": "chinese_tea_table",
+      "title": "Chinese Tea Table",
+      "author": "Kirill Sannikov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/chinese_tea_table",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "lacquered-fuzukue-desk"
+      ],
+      "reworkNotes": "Secondary low dark-lacquered fuzukue writing/tea desk variant."
+    },
+    {
+      "key": "ph-chinese-console-table",
+      "slug": "chinese_console_table",
+      "title": "Chinese Console Table",
+      "author": "Kirill Sannikov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/chinese_console_table",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "lacquered-altar-console"
+      ],
+      "reworkNotes": "Direct fit for SE/North lacquered altar console table holding incense burner and candlestands."
+    },
+    {
+      "key": "ph-chinese-cabinet",
+      "slug": "chinese_cabinet",
+      "title": "Chinese Cabinet",
+      "author": "Kirill Sannikov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/chinese_cabinet",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "tansu-drawer-chest"
+      ],
+      "reworkNotes": "Pair with Sketchfab Japanese Drawer Chest; darken wood grain and iron escutcheons."
+    },
+    {
+      "key": "ph-chinese-stool",
+      "slug": "chinese_stool",
+      "title": "Chinese Stool",
+      "author": "Kirill Sannikov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/chinese_stool",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "katana-sword-rack"
+      ],
+      "reworkNotes": "Kitbash lower wooden trestle base for lacquered katana stand / armor plinth."
+    },
+    {
+      "key": "ph-chinese-chandelier",
+      "slug": "chinese_chandelier",
+      "title": "Chinese Chandelier",
+      "author": "Kirill Sannikov",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/chinese_chandelier",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "hanging-chochin-lantern"
+      ],
+      "reworkNotes": "Extract single timber-framed lantern body; replace glass with warm emissive washi paper Paper001."
+    },
+    {
+      "key": "ph-wooden-lantern-01",
+      "slug": "wooden_lantern_01",
+      "title": "Wooden Lantern 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_lantern_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "hanging-chochin-lantern"
+      ],
+      "reworkNotes": "Alternative simple weathered wooden castle veranda lantern."
+    },
+    {
+      "key": "ph-wooden-candlestick",
+      "slug": "wooden_candlestick",
+      "title": "Wooden Candlestick",
+      "author": "Josh Dean",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_candlestick",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "shokudai-floor-candle"
+      ],
+      "reworkNotes": "Elongate shaft and add slender tripod base in Blender to form Sengoku shokudai floor candlestand."
+    },
+    {
+      "key": "ph-brass-candleholders",
+      "slug": "brass_candleholders",
+      "title": "Brass Candleholders",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/brass_candleholders",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "shokudai-floor-candle"
+      ],
+      "reworkNotes": "Extract brass wax-drip cup and pricket spike for shokudai top assembly."
+    },
+    {
+      "key": "ph-wooden-ladder",
+      "slug": "wooden_ladder",
+      "title": "Wooden Ladder",
+      "author": "Miroslav Turura",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_ladder",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "wooden-mezzanine-ladder"
+      ],
+      "reworkNotes": "Stain dark hinoki timber to echo Azuchi atrium wooden assault ladders."
+    },
+    {
+      "key": "ph-wooden-ladder-02",
+      "slug": "wooden_ladder_02",
+      "title": "Wooden Ladder 02",
+      "author": "JN_3DPRINTINGNERD",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_ladder_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "wooden-mezzanine-ladder"
+      ],
+      "reworkNotes": "Secondary shorter cedar step ladder variant."
+    },
+    {
+      "key": "ph-pine-tree-01",
+      "slug": "pine_tree_01",
+      "title": "Pine Tree 01",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pine_tree_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "daimyo-black-pine"
+      ],
+      "reworkNotes": "CC0 conifer fallback & secondary perimeter black pine beside Edo garden pine scan."
+    },
+    {
+      "key": "ph-pine-sapling-medium",
+      "slug": "pine_sapling_medium",
+      "title": "Pine Sapling Medium",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/pine_sapling_medium",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "daimyo-black-pine"
+      ],
+      "reworkNotes": "Compact rocky-ledge pine sapling on outer ishigaki corners."
+    },
+    {
+      "key": "ph-jacaranda-tree",
+      "slug": "jacaranda_tree",
+      "title": "Jacaranda Tree",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/jacaranda_tree",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "twilight-sakura-tree"
+      ],
+      "reworkNotes": "Photorealistic spreading tree canopy; shift purple blossom cards to pale blush twilight sakura + sakura_bark trunk (100% CC0 replacement for NoAI Yoshino Cherry)."
+    },
+    {
+      "key": "ph-rock-moss-set-02",
+      "slug": "rock_moss_set_02",
+      "title": "Rock Moss Set 02",
+      "author": "Kless Gyzen",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/rock_moss_set_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "mossy-garden-boulder"
+      ],
+      "reworkNotes": "Additional mossy granite rock clusters along garden & South rampart rim."
+    },
+    {
+      "key": "ph-boulder-01",
+      "slug": "boulder_01",
+      "title": "Boulder 01",
+      "author": "Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/boulder_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "mossy-garden-boulder"
+      ],
+      "reworkNotes": "Large mossy granite anchor boulder for outer castle terrace."
+    },
+    {
+      "key": "ph-large-castle-door",
+      "slug": "large_castle_door",
+      "title": "Large Castle Door",
+      "author": "Tina",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/large_castle_door",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "castle-wood-gate"
+      ],
+      "reworkNotes": "Re-material with japanese_cedar_planks + blackened Metal038 iron straps and square castle timber frame."
+    },
+    {
+      "key": "ph-tea-set-01",
+      "slug": "tea_set_01",
+      "title": "Tea Set 01",
+      "author": "James Ray Cock, Rico Cilliers, Jurita Burger",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/tea_set_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "ceramic-tea-set"
+      ],
+      "reworkNotes": "Fallback CC0 tea vessels; glaze dark iron-brown raku ceramic."
+    },
+    {
+      "key": "ph-antique-ceramic-vase-01",
+      "slug": "antique_ceramic_vase_01",
+      "title": "Antique Ceramic Vase 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/antique_ceramic_vase_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "antique-ceramic-jar"
+      ],
+      "reworkNotes": "Re-glaze deep earthy iron-ash celadon for tsubo tea/water storage jar."
+    },
+    {
+      "key": "ph-ceramic-vase-01",
+      "slug": "ceramic_vase_01",
+      "title": "Ceramic Vase 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ceramic_vase_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "antique-ceramic-jar"
+      ],
+      "reworkNotes": "Tall gallery ceramic vessel variant."
+    },
+    {
+      "key": "ph-ceramic-vase-02",
+      "slug": "ceramic_vase_02",
+      "title": "Ceramic Vase 02",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ceramic_vase_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "antique-ceramic-jar"
+      ],
+      "reworkNotes": "Wide-shouldered stoneware tsubo jar variant."
+    },
+    {
+      "key": "ph-wooden-bucket-01",
+      "slug": "wooden_bucket_01",
+      "title": "Wooden Bucket 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_bucket_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "wooden-water-bucket"
+      ],
+      "reworkNotes": "Fire-watch cedar bucket oke for castle veranda."
+    },
+    {
+      "key": "ph-wooden-barrels-01",
+      "slug": "wooden_barrels_01",
+      "title": "Wooden Barrels 01",
+      "author": "James Ray Cock",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/wooden_barrels_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "format": "glTF 2K + PBR",
+      "targetPropKeys": [
+        "sake-storage-cask"
+      ],
+      "reworkNotes": "Wrap cylinder body in Wicker008A woven straw + Rope001 cords for authentic komodaru sake barrel."
+    },
+    {
+      "key": "sf-smithsonian-incense-burner",
+      "uid": "6469bce920fc45abbb065eb6915d7ce4",
+      "title": "Lidded incense burner (xianglu)",
+      "author": "Smithsonian",
+      "authorName": "The Smithsonian Institution",
+      "sourceLibrary": "Smithsonian 3D / Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/6469bce920fc45abbb065eb6915d7ce4",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 150000,
+      "targetPropKeys": [
+        "bronze-koro-incense-burner"
+      ],
+      "reworkNotes": "Authentic Smithsonian Institution CC0 bronze lidded censer scan; decimate & bake to <=3.8k tris with subtle incense wisp."
+    },
+    {
+      "key": "sf-japanese-stone-lantern",
+      "uid": "e0417d1e05984727a50f9ab1451d162d",
+      "title": "Japanese Stone Lantern",
+      "author": "sahirvirmani",
+      "authorName": "Sahir Virmani",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/e0417d1e05984727a50f9ab1451d162d",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 3140,
+      "targetPropKeys": [
+        "kasuga-stone-lantern"
+      ],
+      "reworkNotes": "Game-ready 3.1k-face PBR granite toro lantern; separate firebox pane for warm synced amber emissive flicker."
+    },
+    {
+      "key": "sf-japanese-stone-lanterns-set",
+      "uid": "bc153f0de79442289c449141834703c0",
+      "title": "Japanese stone lanterns",
+      "author": "patrakeevasveta",
+      "authorName": "patrakeevasveta",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/bc153f0de79442289c449141834703c0",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 19686,
+      "targetPropKeys": [
+        "kasuga-stone-lantern"
+      ],
+      "reworkNotes": "Secondary carved stone lantern silhouettes (decimate to <=4.5k tris each) for NW/NE/W/E variety."
+    },
+    {
+      "key": "sf-samurai-armor-domaru",
+      "uid": "b35366f45556412d98b70276e03853af",
+      "title": "Armadura Samurai Do-maru, BMVB",
+      "author": "giravolt",
+      "authorName": "Giravolt",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/b35366f45556412d98b70276e03853af",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 1055313,
+      "targetPropKeys": [
+        "samurai-armor-stand-indigo",
+        "samurai-armor-stand-crimson"
+      ],
+      "reworkNotes": "Authentic museum photogrammetry scan of Japanese Do-maru samurai armor (BMVB Catalonia); retopo/bake to <=9.5k tris and create indigo & crimson akazonae MI variants."
+    },
+    {
+      "key": "sf-samurai-kabuto-helmet",
+      "uid": "4fd37a6195c74ffdb749ff55f89e9510",
+      "title": "Samurai Helmet (Game Res)",
+      "author": "Sigil0fSaturn",
+      "authorName": "Sigil0fSaturn",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/4fd37a6195c74ffdb749ff55f89e9510",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 27857,
+      "targetPropKeys": [
+        "kabuto-display-helmet",
+        "samurai-armor-stand-indigo",
+        "samurai-armor-stand-crimson"
+      ],
+      "reworkNotes": "Clean Substance Painter PBR kabuto helmet; decimate <=4.2k tris, add simple timber display stand."
+    },
+    {
+      "key": "sf-japanese-temple",
+      "uid": "a210febbec4f454dbd0df1d142be06bc",
+      "title": "Japanese Temple",
+      "author": "spectraut2",
+      "authorName": "Jainesh Pathak",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/a210febbec4f454dbd0df1d142be06bc",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 29702,
+      "targetPropKeys": [
+        "tenshu-curved-eaves-roof",
+        "atrium-pagoda-shrine"
+      ],
+      "reworkNotes": "Extract curved kawara eaves/brackets & upper roof tier for Azuchi North skyline tenshu eaves and miniature atrium pagoda finial; re-texture with ceramic_roof_01 & white_stucco."
+    },
+    {
+      "key": "sf-shoji-screen",
+      "uid": "d3dec406af444af7b5025134005a9696",
+      "title": "Shoji Screen",
+      "author": "juyo",
+      "authorName": "Geraldo Pratama Wahyu Teddy",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/d3dec406af444af7b5025134005a9696",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 1672,
+      "targetPropKeys": [
+        "shoji-sliding-screen",
+        "golden-byobu-screen"
+      ],
+      "reworkNotes": "Game-ready 1.6k-face shoji lattice screen; swap albedo to warm backlit translucent washi paper + hinoki_planks."
+    },
+    {
+      "key": "sf-japanese-tea-table",
+      "uid": "c59fbfc80a7f4cc7b691934359eb4b9e",
+      "title": "Japanese Tea Table",
+      "author": "juyo",
+      "authorName": "Geraldo Pratama Wahyu Teddy",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/c59fbfc80a7f4cc7b691934359eb4b9e",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 8760,
+      "targetPropKeys": [
+        "lacquered-fuzukue-desk"
+      ],
+      "reworkNotes": "Clean 8.7k-face low Japanese table; decimate <=3.2k tris, apply dark Wood066 lacquer."
+    },
+    {
+      "key": "sf-japanese-tea-set",
+      "uid": "99c0bcbb59fa4efebbb918df747e86a5",
+      "title": "Japanese Tea Set",
+      "author": "juyo",
+      "authorName": "Geraldo Pratama Wahyu Teddy",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/99c0bcbb59fa4efebbb918df747e86a5",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 9566,
+      "targetPropKeys": [
+        "ceramic-tea-set"
+      ],
+      "reworkNotes": "Decimate <=2.2k tris; dark glazed stoneware teapot and yunomi cups."
+    },
+    {
+      "key": "sf-edo-garden-pine",
+      "uid": "ad9727462fad4835a12c7601aaa395ad",
+      "title": "旧芝離宮恩賜庭園の松    A pine tree in Japanese garden",
+      "author": "TerraPictures",
+      "authorName": "TerraPictures",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/ad9727462fad4835a12c7601aaa395ad",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 1500000,
+      "targetPropKeys": [
+        "daimyo-black-pine"
+      ],
+      "reworkNotes": "Real photogrammetry scan of historic Kyu-Shiba Edo daimyo garden sculpted pine; retopo/bake trunk + instanced needle cards to <=75k tris."
+    },
+    {
+      "key": "sf-japanese-red-maple",
+      "uid": "7593d53e3e954240ad69220da9a6e9ff",
+      "title": "Japanese Red Maple",
+      "author": "Tokuwa",
+      "authorName": "Tokuwa",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/7593d53e3e954240ad69220da9a6e9ff",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 93176,
+      "targetPropKeys": [
+        "japanese-red-maple"
+      ],
+      "reworkNotes": "Decimate/optimize foliage cards to <=65k tris; desaturate crimson slightly for evening EV100=2.05 twilight balance."
+    },
+    {
+      "key": "sf-japanese-torii-gate",
+      "uid": "e12d2fa1b2b94928b8b87cb7787e2462",
+      "title": "Japanese Torii gate Game Asset",
+      "author": "Bazylonator",
+      "authorName": "Bazylonator",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/e12d2fa1b2b94928b8b87cb7787e2462",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 15564,
+      "targetPropKeys": [
+        "vermilion-torii-gate"
+      ],
+      "reworkNotes": "Decimate <=7.5k tris; tone vermilion lacquer slightly muted/weathered for Sengoku night-dusk realism."
+    },
+    {
+      "key": "sf-antique-lacquered-box",
+      "uid": "dd3e0b0a5ef24803ac0608b2264ad53f",
+      "title": "Antique lacquered box",
+      "author": "DaniilVink_Insta3D",
+      "authorName": "Insta3D",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/dd3e0b0a5ef24803ac0608b2264ad53f",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 10808,
+      "targetPropKeys": [
+        "lacquered-armor-coffer",
+        "samurai-armor-stand-crimson"
+      ],
+      "reworkNotes": "Baked Marmoset PBR antique Asian lacquered casket; decimate <=3.6k tris."
+    },
+    {
+      "key": "sf-japanese-drawer-chest",
+      "uid": "8fa883cbdee34379a25384442da0ab62",
+      "title": "Japanese Drawer Chest",
+      "author": "GiyoP",
+      "authorName": "GiyoP",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/8fa883cbdee34379a25384442da0ab62",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 6350,
+      "targetPropKeys": [
+        "tansu-drawer-chest"
+      ],
+      "reworkNotes": "Decimate <=3.8k tris; enhance cedar grain with japanese_cedar_planks & Metal038 iron fittings."
+    },
+    {
+      "key": "sf-edo-noh-mask",
+      "uid": "5fa38a9c6b2a420ca4b679caf73ac8f5",
+      "title": "Edo Dynasty Noh Theatre Mask - Shishi-guchi",
+      "author": "xanscan",
+      "authorName": "xanscan",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/5fa38a9c6b2a420ca4b679caf73ac8f5",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 787534,
+      "targetPropKeys": [
+        "noh-demon-wall-mask"
+      ],
+      "reworkNotes": "Museum photogrammetry Edo Noh mask; bake normal & decimate to <=2.4k tris."
+    },
+    {
+      "key": "sf-pine-bonsai-tree",
+      "uid": "526fa2b9bc344bfdb663d0a16e308b8a",
+      "title": "Pine bonsai tree",
+      "author": "lannoo.niels",
+      "authorName": "lannoo.niels",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/526fa2b9bc344bfdb663d0a16e308b8a",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 107305,
+      "targetPropKeys": [
+        "bonsai-pine-planter"
+      ],
+      "reworkNotes": "Decimate <=4.5k tris for compact veranda terrace accent."
+    },
+    {
+      "key": "sf-ten-polearms",
+      "uid": "31f7cd2d75914dc2af54a360039a1a05",
+      "title": "10 Polearms",
+      "author": "Gintoki1234",
+      "authorName": "Gintoki1234",
+      "sourceLibrary": "Sketchfab",
+      "listingUrl": "https://sketchfab.com/models/31f7cd2d75914dc2af54a360039a1a05",
+      "license": "CC BY 4.0",
+      "aiAllowed": true,
+      "isDownloadable": true,
+      "oembedVerified": true,
+      "format": "glTF / FBX",
+      "trisSource": 27531,
+      "targetPropKeys": [
+        "naginata-polearm-rack"
+      ],
+      "reworkNotes": "Isolate curved Japanese naginata polearm from CC-BY pack (<=2.5k tris) and mount on lacquered wood rack."
+    }
+  ],
+  "newPbrTextures": [
+    {
+      "key": "ph-tex-tatami-mat",
+      "id": "tatami_mat",
+      "title": "Tatami Mat",
+      "author": "Charlotte Baglioni",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/tatami_mat",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Woven rush igusa tatami floor mats with dark cloth heri borders (4K plate repaint & veranda threshold)"
+    },
+    {
+      "key": "ph-tex-japanese-stone-wall",
+      "id": "japanese_stone_wall",
+      "title": "Japanese Stone Wall",
+      "author": "Rico Cilliers, Charlotte Baglioni, Dario Barresi",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/japanese_stone_wall",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Dry-laid polygonal granite ishigaki castle rampart walls & bastion steps"
+    },
+    {
+      "key": "ph-tex-hinoki-planks",
+      "id": "hinoki_planks",
+      "title": "Hinoki Planks",
+      "author": "Charlotte Baglioni",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/hinoki_planks",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Pale Japanese hinoki cypress floorboards, engawa veranda planks, shoji frames & ladders"
+    },
+    {
+      "key": "ph-tex-japanese-cedar-planks",
+      "id": "japanese_cedar_planks",
+      "title": "Japanese Cedar Planks",
+      "author": "Charlotte Baglioni, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/japanese_cedar_planks",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Weathered dark Japanese sugi cedar exterior cladding, eaves rafters & tansu chests"
+    },
+    {
+      "key": "ph-tex-japanese-cedar-bark",
+      "id": "japanese_cedar_bark",
+      "title": "Japanese Cedar Bark",
+      "author": "Charlotte Baglioni",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/japanese_cedar_bark",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Furrowed coniferous bark for Japanese black pines kuromatsu"
+    },
+    {
+      "key": "ph-tex-sakura-bark",
+      "id": "sakura_bark",
+      "title": "Sakura Bark",
+      "author": "Charlotte Baglioni",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/sakura_bark",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Horizontal-lenticel cherry & maple bark for twilight sakura & momiji trees"
+    },
+    {
+      "key": "ph-tex-bamboo-wall",
+      "id": "bamboo_wall",
+      "title": "Bamboo Wall",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/bamboo_wall",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Natural bound bamboo canes for takegaki garden fencing"
+    },
+    {
+      "key": "ph-tex-ceramic-roof-01",
+      "id": "ceramic_roof_01",
+      "title": "Ceramic Roof 01",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/ceramic_roof_01",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Smoked dark-grey curved ceramic kawara roof tiles for tenshu eaves & pagoda"
+    },
+    {
+      "key": "ph-tex-grey-roof-tiles-02",
+      "id": "grey_roof_tiles_02",
+      "title": "Grey Roof Tiles 02",
+      "author": "Rob Tuytel",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/grey_roof_tiles_02",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Secondary dark roof tile variation preventing repetition on multi-tier eaves"
+    },
+    {
+      "key": "ph-tex-white-stucco",
+      "id": "white_stucco",
+      "title": "White Stucco",
+      "author": "Amal Kumar",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/white_stucco",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Weathered white shikkui castle lime plaster walls"
+    },
+    {
+      "key": "ph-tex-velour-velvet",
+      "id": "velour_velvet",
+      "title": "Velour Velvet",
+      "author": "colormass, Rico Cilliers",
+      "sourceLibrary": "Poly Haven",
+      "listingUrl": "https://polyhaven.com/a/velour_velvet",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K",
+      "useFor": "Soft muted plum/indigo fabric sheen for zabuton floor cushions"
+    },
+    {
+      "key": "acg-tex-bamboo001c",
+      "id": "Bamboo001C",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bamboo001C",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Aged dark bamboo poles for weathered garden fencing"
+    },
+    {
+      "key": "acg-tex-bamboo002b",
+      "id": "Bamboo002B",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Bamboo002B",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Beige split-bamboo lath screens for kenninji-gaki fences"
+    },
+    {
+      "key": "acg-tex-paper001",
+      "id": "Paper001",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Paper001",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Translucent mulberry washi paper for glowing shoji screens & chochin lanterns"
+    },
+    {
+      "key": "acg-tex-paper003",
+      "id": "Paper003",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Paper003",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Creased handmade washi backing for gilded byobu folding screens & scrolls"
+    },
+    {
+      "key": "acg-tex-plaster004",
+      "id": "Plaster004",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Plaster004",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Fine matte white shikkui plaster detail normal"
+    },
+    {
+      "key": "acg-tex-rope001",
+      "id": "Rope001",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Rope001",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Braided hemp-palm cord lashings for takegaki fences & komodaru sake casks"
+    },
+    {
+      "key": "acg-tex-wicker008a",
+      "id": "Wicker008A",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Wicker008A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "Woven rice-straw wrapping for komodaru sake casks"
+    },
+    {
+      "key": "acg-tex-leaking013a",
+      "id": "Leaking013A",
+      "sourceLibrary": "AmbientCG",
+      "listingUrl": "https://ambientcg.com/view?id=Leaking013A",
+      "license": "CC0-1.0",
+      "aiAllowed": true,
+      "resolution": "2K-JPG",
+      "useFor": "DBuffer rain-runoff & lake-mist damp staining beneath shikkui eaves and ishigaki coping"
+    }
+  ],
+  "blenderProceduralAssets": [
+    {
+      "key": "proc-ishigaki-wall",
+      "propKey": "ishigaki-castle-wall-south",
+      "reason": "Parametric battered polygonal ishigaki castle wall fitting exact South apron (maxZ <= 22 UU above Z=0, dropping to Z=-280 UU).",
+      "pbrMaterials": [
+        "japanese_stone_wall",
+        "Rock058",
+        "Moss002",
+        "Leaking013A"
+      ]
+    },
+    {
+      "key": "proc-engawa-veranda",
+      "propKey": "engawa-veranda-railing",
+      "reason": "Modular hinoki timber engawa deck & vermilion-lacquered balustrade flush against ASSET-MAP-FRAME-002.",
+      "pbrMaterials": [
+        "hinoki_planks",
+        "japanese_cedar_planks",
+        "Wood066",
+        "Metal048A"
+      ]
+    },
+    {
+      "key": "proc-bamboo-fence",
+      "propKey": "bamboo-garden-fence",
+      "reason": "Modular split-bamboo takegaki garden fence with palm-cord lashings.",
+      "pbrMaterials": [
+        "bamboo_wall",
+        "Bamboo001C",
+        "Bamboo002B",
+        "Rope001"
+      ]
+    },
+    {
+      "key": "proc-shikkui-wall",
+      "propKey": "shikkui-plaster-wall-bay",
+      "reason": "Sengoku white shikkui plaster curtain wall with charred cedar wainscot and sama arrow slits.",
+      "pbrMaterials": [
+        "white_stucco",
+        "Plaster004",
+        "japanese_cedar_planks",
+        "ceramic_roof_01",
+        "Leaking013A"
+      ]
+    },
+    {
+      "key": "proc-stone-castle-steps",
+      "propKey": "stone-castle-steps",
+      "reason": "Dry-laid irregular granite castle garden steps.",
+      "pbrMaterials": [
+        "japanese_stone_wall",
+        "PavingStones138",
+        "Moss002"
+      ]
+    },
+    {
+      "key": "proc-zabuton-cushion",
+      "propKey": "silk-zabuton-cushion",
+      "reason": "Sub-D cloth-sculpted square silk zabuton cushion with corner tufts.",
+      "pbrMaterials": [
+        "velour_velvet",
+        "Fabric061",
+        "silk"
+      ]
+    },
+    {
+      "key": "proc-maple-decal",
+      "propKey": "fallen-maple-petals-decal",
+      "reason": "Flat DBuffer scatter decals of fallen crimson maple leaves & twilight petals.",
+      "pbrMaterials": [
+        "LeafSet024",
+        "PavingStones138",
+        "hinoki_planks"
+      ]
+    }
+  ],
+  "customTripoShortlist": [],
+  "propAcquisitionMap": {
+    "tenshu-curved-eaves-roof": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-japanese-temple",
+        "ph-tex-ceramic-roof-01",
+        "ph-tex-grey-roof-tiles-02"
+      ],
+      "materialIds": [
+        "ceramic_roof_01",
+        "grey_roof_tiles_02",
+        "japanese_cedar_planks",
+        "white_stucco",
+        "Metal042A"
+      ]
+    },
+    "ishigaki-castle-wall-south": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-ishigaki-wall",
+        "ph-tex-japanese-stone-wall"
+      ],
+      "materialIds": [
+        "japanese_stone_wall",
+        "Rock058",
+        "Moss002",
+        "Leaking013A"
+      ]
+    },
+    "kasuga-stone-lantern": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-japanese-stone-lantern",
+        "sf-japanese-stone-lanterns-set"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Moss002",
+        "Paper001"
+      ]
+    },
+    "samurai-armor-stand-indigo": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-samurai-armor-domaru",
+        "sf-samurai-kabuto-helmet"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal042A",
+        "Fabric061",
+        "Wood066"
+      ]
+    },
+    "samurai-armor-stand-crimson": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-samurai-armor-domaru",
+        "sf-samurai-kabuto-helmet",
+        "sf-antique-lacquered-box"
+      ],
+      "materialIds": [
+        "Wood066",
+        "Metal042A",
+        "Metal038",
+        "Fabric061"
+      ]
+    },
+    "golden-byobu-screen": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-chinese-screen-panels",
+        "sf-shoji-screen"
+      ],
+      "materialIds": [
+        "Metal042A",
+        "Wood066",
+        "Paper003",
+        "Metal048A"
+      ]
+    },
+    "shoji-sliding-screen": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-shoji-screen"
+      ],
+      "materialIds": [
+        "hinoki_planks",
+        "Paper001",
+        "Wood051"
+      ]
+    },
+    "atrium-pagoda-shrine": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-japanese-temple",
+        "ph-tex-ceramic-roof-01"
+      ],
+      "materialIds": [
+        "japanese_cedar_planks",
+        "ceramic_roof_01",
+        "Metal042A",
+        "Wood066"
+      ]
+    },
+    "engawa-veranda-railing": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-engawa-veranda",
+        "ph-tex-hinoki-planks"
+      ],
+      "materialIds": [
+        "hinoki_planks",
+        "japanese_cedar_planks",
+        "Wood066",
+        "Metal048A"
+      ]
+    },
+    "japanese-red-maple": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-japanese-red-maple"
+      ],
+      "materialIds": [
+        "sakura_bark",
+        "LeafSet024",
+        "Moss002"
+      ]
+    },
+    "daimyo-black-pine": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-edo-garden-pine",
+        "ph-pine-tree-01",
+        "ph-pine-sapling-medium"
+      ],
+      "materialIds": [
+        "japanese_cedar_bark",
+        "Bark012",
+        "LeafSet024"
+      ]
+    },
+    "shokudai-floor-candle": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-wooden-candlestick",
+        "ph-brass-candleholders"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal048A",
+        "Wood066"
+      ]
+    },
+    "katana-sword-rack": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-antique-katana-01",
+        "ph-chinese-stool"
+      ],
+      "materialIds": [
+        "Metal012",
+        "Metal042A",
+        "Wood066",
+        "Fabric061"
+      ]
+    },
+    "twilight-sakura-tree": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse-fab-stylized-forest",
+        "ph-jacaranda-tree"
+      ],
+      "materialIds": [
+        "sakura_bark",
+        "Bark012",
+        "LeafSet024"
+      ]
+    },
+    "naginata-polearm-rack": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "sf-ten-polearms"
+      ],
+      "materialIds": [
+        "Metal012",
+        "Wood066",
+        "Metal048A"
+      ]
+    },
+    "vermilion-torii-gate": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-japanese-torii-gate"
+      ],
+      "materialIds": [
+        "japanese_cedar_planks",
+        "Wood066",
+        "Metal038",
+        "Rock058"
+      ]
+    },
+    "bronze-koro-incense-burner": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-smithsonian-incense-burner"
+      ],
+      "materialIds": [
+        "Metal008",
+        "Metal048A"
+      ]
+    },
+    "lacquered-fuzukue-desk": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-japanese-tea-table",
+        "ph-chinese-tea-table"
+      ],
+      "materialIds": [
+        "Wood066",
+        "Wood051",
+        "Metal048A"
+      ]
+    },
+    "lacquered-altar-console": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-chinese-console-table"
+      ],
+      "materialIds": [
+        "Wood066",
+        "Metal008"
+      ]
+    },
+    "tansu-drawer-chest": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-japanese-drawer-chest",
+        "ph-chinese-cabinet"
+      ],
+      "materialIds": [
+        "japanese_cedar_planks",
+        "Wood051",
+        "Metal038"
+      ]
+    },
+    "lacquered-armor-coffer": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-antique-lacquered-box"
+      ],
+      "materialIds": [
+        "Wood066",
+        "Metal042A",
+        "Metal038"
+      ]
+    },
+    "wooden-mezzanine-ladder": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wooden-ladder",
+        "ph-wooden-ladder-02"
+      ],
+      "materialIds": [
+        "hinoki_planks",
+        "Wood051",
+        "Metal009"
+      ]
+    },
+    "hanging-chochin-lantern": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-chinese-chandelier",
+        "ph-wooden-lantern-01"
+      ],
+      "materialIds": [
+        "Wood066",
+        "Paper001",
+        "Metal038"
+      ]
+    },
+    "mossy-garden-boulder": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse-ph-rock-moss-set-01",
+        "ph-rock-moss-set-02",
+        "ph-boulder-01"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Moss002",
+        "Gravel021"
+      ]
+    },
+    "bamboo-garden-fence": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-bamboo-fence",
+        "ph-tex-bamboo-wall"
+      ],
+      "materialIds": [
+        "bamboo_wall",
+        "Bamboo001C",
+        "Bamboo002B",
+        "Rope001"
+      ]
+    },
+    "shikkui-plaster-wall-bay": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-shikkui-wall",
+        "ph-tex-white-stucco"
+      ],
+      "materialIds": [
+        "white_stucco",
+        "Plaster004",
+        "japanese_cedar_planks",
+        "ceramic_roof_01",
+        "Leaking013A"
+      ]
+    },
+    "stone-castle-steps": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-stone-castle-steps",
+        "ph-tex-japanese-stone-wall"
+      ],
+      "materialIds": [
+        "japanese_stone_wall",
+        "PavingStones138",
+        "Moss002"
+      ]
+    },
+    "castle-wood-gate": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-large-castle-door"
+      ],
+      "materialIds": [
+        "japanese_cedar_planks",
+        "Wood051",
+        "Metal038",
+        "Metal009"
+      ]
+    },
+    "ceramic-tea-set": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-japanese-tea-set",
+        "ph-tea-set-01"
+      ],
+      "materialIds": [
+        "Wood066",
+        "Rock058"
+      ]
+    },
+    "antique-ceramic-jar": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-antique-ceramic-vase-01",
+        "ph-ceramic-vase-01",
+        "ph-ceramic-vase-02"
+      ],
+      "materialIds": [
+        "Rock058",
+        "Rope001"
+      ]
+    },
+    "bonsai-pine-planter": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-pine-bonsai-tree"
+      ],
+      "materialIds": [
+        "Bark012",
+        "Moss002",
+        "LeafSet024",
+        "Rock058"
+      ]
+    },
+    "kabuto-display-helmet": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-samurai-kabuto-helmet"
+      ],
+      "materialIds": [
+        "Metal038",
+        "Metal042A",
+        "Wood051"
+      ]
+    },
+    "noh-demon-wall-mask": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "sf-edo-noh-mask"
+      ],
+      "materialIds": [
+        "Wood066",
+        "Metal042A"
+      ]
+    },
+    "silk-zabuton-cushion": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-zabuton-cushion",
+        "ph-tex-velour-velvet"
+      ],
+      "materialIds": [
+        "velour_velvet",
+        "Fabric061",
+        "silk"
+      ]
+    },
+    "wooden-water-bucket": {
+      "route": "free_direct",
+      "sourcingKeys": [
+        "ph-wooden-bucket-01"
+      ],
+      "materialIds": [
+        "japanese_cedar_planks",
+        "Wood051",
+        "Metal009"
+      ]
+    },
+    "sake-storage-cask": {
+      "route": "free_kitbash",
+      "sourcingKeys": [
+        "ph-wooden-barrels-01",
+        "acg-tex-wicker008a"
+      ],
+      "materialIds": [
+        "Wicker008A",
+        "Rope001",
+        "japanese_cedar_planks"
+      ]
+    },
+    "garden-fern-moss-cluster": {
+      "route": "reuse_existing",
+      "sourcingKeys": [
+        "reuse-ph-fern-02",
+        "reuse-ph-moss-01",
+        "reuse-ph-shrub-02"
+      ],
+      "materialIds": [
+        "Moss002",
+        "LeafSet024",
+        "Ground076"
+      ]
+    },
+    "fallen-maple-petals-decal": {
+      "route": "blender_procedural",
+      "sourcingKeys": [
+        "proc-maple-decal"
+      ],
+      "materialIds": [
+        "LeafSet024",
+        "PavingStones138",
+        "hinoki_planks"
+      ]
+    }
+  }
+}

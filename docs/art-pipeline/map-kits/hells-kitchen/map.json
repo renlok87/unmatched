@@ -1,0 +1,53 @@
+{
+  "schema": "unmatched.map-kit/1",
+  "map": "hells-kitchen",
+  "boardName": "Hell's Kitchen",
+  "boardNameRu": "Адская кухня",
+  "set": "Hell's Kitchen",
+  "deTopology": {
+    "field": "HellsKitchen",
+    "cells": 30,
+    "zones": 7,
+    "starts": 4,
+    "itemTokenSpaces": 6
+  },
+  "heroes": [
+    "Daredevil",
+    "Elektra",
+    "Bullseye"
+  ],
+  "whyChosenRu": "Набор Hell's Kitchen (Marvel) входит в каталог досок Docker-админки и раскрывает ночную городскую диораму Манхэттена с уникальной механикой 6 жетонов предметов (3 щита, 3 молнии) и вертикальным обрывом небоскрёба на южной кромке.",
+  "moodRu": "Фотореалистичная ночная дождливая PBR-диорама Адской кухни Манхэттена: тёмно-красные кирпичные доходные дома с чёрными пожарными лестницами, парящие канализационные люки, фургон «FISK» с рассыпавшимися ящиками, центральная развязка с жёлтым такси и зелёно-голубыми фонарями-кобрами, северо-восточная автосвалка со школьным автобусом и шинами, юго-восточный котлован с экскаватором и башенным краном, а на ближней южной кромке — уходящий вниз фасад стеклянного небоскрёба.",
+  "paletteHex": [
+    "#1A242E",
+    "#3C595E",
+    "#8E4438",
+    "#D9A13B",
+    "#FF9C47",
+    "#5E6B73"
+  ],
+  "lightingRu": "Эталонная схема Marmoreal (1 направленный холодный лунный ключ 3.3 lux [-55,30,0] + SkyLight 2.4 + строго 6 точечных источников без теней при EV100=2.05): 1 общий холодный купол (urban-overcast-fill, 185 cd) + 5 локальных практических пулов вне рамки (тёплый неон переулка #FF9C47, холодно-бирюзовый фонарь-кобра/билборд #72C8A8, янтарная выгрузка FISK #FFA852, прожектор свалки #85B8D8, галогеновый прожектор стройки #FFB454). Подсветка миниатюр heroLight Channel 1 (24/11 lux, litPedestal: false).",
+  "backdropRu": "Рекомендуемый режим — paste (T_HellsKitchen_ConceptPlateB 8064×4536 + AnimMask RGBA) + 38 внешних 3D PBR-пропсов по периметру без перекрытия клеток и 6 слотов жетонов предметов. На южной ближней полосе (Y > 312.67) — строгий потолок высоты ≤ 25 UU над Z=0 с отвесным фасадом небоскрёба, уходящим вниз до Z=-280 UU.",
+  "scopeNoteRu": "Полный визуальный аудит эскиза, каталог из 38 пропсов и 100% бесплатный CC0/CC-BY план ассетов (0 кредитов Tripo, 0 NoAI-паков). Граф ходов (hells-kitchen.topology.json) и сборка в UE 5.9 планируются на следующем этапе.",
+  "referenceImageUrl": "https://yptpnirqgfmxphjvsdjz.supabase.co/storage/v1/object/public/maps/_1RZko5rUiGE0KTT_xIN-.webp",
+  "concepts": [],
+  "propsFile": "props.json",
+  "auditFile": "audit.md",
+  "sourcingFile": "sourcing.json",
+  "blueprint": {
+    "updatedAt": "2026-12-04",
+    "benchmark": "Marmoreal (ENV-U16) + Soho Review-28",
+    "recommendedBackdropMode": "paste",
+    "pointLightBudget": 6,
+    "propCounts": {
+      "total": 38,
+      "reuse_existing": 3,
+      "free_direct": 21,
+      "free_kitbash": 6,
+      "blender_procedural": 8,
+      "custom_tripo": 0
+    },
+    "audioTonic": "A (A minor noir, 84-92 BPM)",
+    "ambientPointSfxMax": 3
+  }
+}
