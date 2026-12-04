@@ -590,20 +590,33 @@ bool OptionalColor(const TSharedPtr<FJsonObject>& O, const TCHAR* Field, FLinear
   return true;
 }
 
-// ENV-MAPS P5 track C: the "mapFrame" block of a map-image board ({"kit": "frame-002"}).
+// ENV-MAPS P5 track C + Stage E: the "mapFrame" block of a map-image board ({"kit": "frame-002" | "frame-002-lg"}).
 bool ParseMapFrame(const FString& BoardId, const TSharedPtr<FJsonObject>& Object, const FS08MapImageSpec& Map,
                    FS08MapFrameSpec& Out, TArray<FString>& Errors) {
   Out = FS08MapFrameSpec();
   FString Kit;
-  if (!Object->TryGetStringField(TEXT("kit"), Kit) || Kit != S08MapSurfaceSpec::Frame002Kit) {
-    Errors.Add(FString::Printf(TEXT("board %s: mapFrame.kit must be '%s'"), *BoardId, S08MapSurfaceSpec::Frame002Kit));
+  if (!Object->TryGetStringField(TEXT("kit"), Kit) ||
+      (Kit != S08MapSurfaceSpec::Frame002Kit && Kit != S08MapSurfaceSpec::Frame002LgKit)) {
+    Errors.Add(FString::Printf(TEXT("board %s: mapFrame.kit must be '%s' or '%s'"), *BoardId,
+                               S08MapSurfaceSpec::Frame002Kit, S08MapSurfaceSpec::Frame002LgKit));
     return false;
   }
   for (const TPair<FString, TSharedPtr<FJsonValue>>& Field : Object->Values) {
-    if (Field.Key != TEXT("kit") && Field.Key != TEXT("note")) {
-      Errors.Add(FString::Printf(TEXT("board %s: mapFrame.%s is not a field (kit, note)"), *BoardId, *Field.Key));
+    if (Field.Key != TEXT("kit") && Field.Key != TEXT("frameAsset") && Field.Key != TEXT("note")) {
+      Errors.Add(FString::Printf(TEXT("board %s: mapFrame.%s is not a field (kit, frameAsset, note)"), *BoardId,
+                                 *Field.Key));
       return false;
     }
+  }
+  if (Object->HasField(TEXT("frameAsset"))) {
+    FString Asset;
+    if (!Object->TryGetStringField(TEXT("frameAsset"), Asset) || !Asset.StartsWith(TEXT("/Game/")) ||
+        Asset.Contains(TEXT(" "))) {
+      Errors.Add(FString::Printf(TEXT("board %s: mapFrame.frameAsset '%s' must be a /Game/ package path"), *BoardId,
+                                 *Asset));
+      return false;
+    }
+    Out.FrameAsset = Asset;
   }
   // The modules are 24 uu wide (wood out to FrameHalf exactly): another frame width would move the camera fit, the
   // tray apron and the env layouts' frame clearance against the bars it replaces.
@@ -1338,6 +1351,49 @@ bool FS08BoardArtData::ParseJson(const FString& Text, TArray<FString>& OutErrors
         }
       }
       if (!bBlocksOk) continue;
+      // Stage E: optional board-level frameAsset, trayAsset, and trayPreset ("T2" | "T2-LG") on map-image boards.
+      {
+        bool bStageEOk = true;
+        for (const TPair<const TCHAR*, FString*>& AssetField :
+             {TPair<const TCHAR*, FString*>(TEXT("frameAsset"), &B.FrameAsset),
+              TPair<const TCHAR*, FString*>(TEXT("trayAsset"), &B.TrayAsset)}) {
+          if (!(*Obj)->HasField(AssetField.Key)) continue;
+          if (B.Surface != ES08BoardSurface::MapImage) {
+            OutErrors.Add(FString::Printf(TEXT("board %s: %s is for map-image boards only"), *B.Id, AssetField.Key));
+            bStageEOk = false;
+            break;
+          }
+          FString AssetPath;
+          if (!(*Obj)->TryGetStringField(AssetField.Key, AssetPath) || !AssetPath.StartsWith(TEXT("/Game/")) ||
+              AssetPath.Contains(TEXT(" "))) {
+            OutErrors.Add(FString::Printf(TEXT("board %s: %s '%s' must be a /Game/ package path"), *B.Id,
+                                          AssetField.Key, *AssetPath));
+            bStageEOk = false;
+            break;
+          }
+          *AssetField.Value = AssetPath;
+        }
+        if (bStageEOk && (*Obj)->HasField(TEXT("trayPreset"))) {
+          if (B.Surface != ES08BoardSurface::MapImage) {
+            OutErrors.Add(FString::Printf(TEXT("board %s: trayPreset is for map-image boards only"), *B.Id));
+            bStageEOk = false;
+          } else {
+            FString Preset;
+            if (!(*Obj)->TryGetStringField(TEXT("trayPreset"), Preset) ||
+                (!Preset.Equals(S08MapSurfaceSpec::TrayPresetT2, ESearchCase::IgnoreCase) &&
+                 !Preset.Equals(S08MapSurfaceSpec::TrayPresetT2Lg, ESearchCase::IgnoreCase))) {
+              OutErrors.Add(FString::Printf(TEXT("board %s: trayPreset '%s' must be 'T2' or 'T2-LG'"), *B.Id,
+                                            *Preset));
+              bStageEOk = false;
+            } else {
+              B.TrayPreset = Preset.Equals(S08MapSurfaceSpec::TrayPresetT2Lg, ESearchCase::IgnoreCase)
+                                 ? FString(S08MapSurfaceSpec::TrayPresetT2Lg)
+                                 : FString(S08MapSurfaceSpec::TrayPresetT2);
+            }
+          }
+        }
+        if (!bStageEOk) continue;
+      }
       // ENV-MAPS P7 (ENV-U15): optional concept paste, map-image boards only (grids bit for bit); its point lights share
       // the budget with the light profile's points (1 key + <= 6 points; the block hides the env-layout lights).
       if ((*Obj)->HasField(TEXT("conceptPaste"))) {
@@ -1896,6 +1952,34 @@ FS08FrameLayout S08MapFrame002Layout(const FVector2D& MapHalf, double SegmentUU,
   }
   Out.bExactFit = bExact;
   return Out;
+}
+
+bool S08ValidateLargeCoopFrameBounds(const FBox& LocalBounds, FString* OutReason) {
+  using namespace S08MapSurfaceSpec;
+  if (!LocalBounds.IsValid) {
+    if (OutReason) *OutReason = TEXT("invalid bounding box");
+    return false;
+  }
+  constexpr double Tol = 1.0;
+  // Frame outer rails must span beyond the 1637x1131 map aperture (+-545.67 x +-377.00 UU) and stay within
+  // the large co-op exclusion guard (+-571.67 x +-403.00 UU).
+  if (LocalBounds.Max.X < Frame002LgInnerHalfX || LocalBounds.Min.X > -Frame002LgInnerHalfX ||
+      LocalBounds.Max.Y < Frame002LgInnerHalfY || LocalBounds.Min.Y > -Frame002LgInnerHalfY) {
+    if (OutReason) {
+      *OutReason = FString::Printf(TEXT("frame bounds %s smaller than large co-op aperture +-%.2f x +-%.2f"),
+                                   *LocalBounds.ToString(), Frame002LgInnerHalfX, Frame002LgInnerHalfY);
+    }
+    return false;
+  }
+  if (LocalBounds.Max.X > Frame002LgExclusionHalfX + Tol || LocalBounds.Min.X < -(Frame002LgExclusionHalfX + Tol) ||
+      LocalBounds.Max.Y > Frame002LgExclusionHalfY + Tol || LocalBounds.Min.Y < -(Frame002LgExclusionHalfY + Tol)) {
+    if (OutReason) {
+      *OutReason = FString::Printf(TEXT("frame bounds %s exceed large co-op exclusion +-%.2f x +-%.2f"),
+                                   *LocalBounds.ToString(), Frame002LgExclusionHalfX, Frame002LgExclusionHalfY);
+    }
+    return false;
+  }
+  return true;
 }
 
 FS08BoardView FS08BoardView::AtDistance(double DistanceUU) {

@@ -199,12 +199,32 @@ void UUmScreenRoom::BindParts() {
 
 void UUmScreenRoom::BuildBoards() {
   if (!BoardCards || !WidgetTree || !Boards.IsEmpty()) return;
-  for (int32 I = 0; I < UmLobby::BoardCount; ++I) {
-    UUmBoardCard* Card = WidgetTree->ConstructWidget<UUmBoardCard>(UUmBoardCard::StaticClass(), FName(*FString::Printf(TEXT("BoardCard%d"), I)));
-    BoardCards->AddChild(Card);
+  if (!BoardCardsScroll) {
+    BoardCardsScroll =
+        WidgetTree->ConstructWidget<UScrollBox>(UScrollBox::StaticClass(), FName(TEXT("BoardCardsScroll")));
+    BoardCardsScroll->SetOrientation(Orient_Horizontal);
+    BoardCardsScroll->SetAllowOverscroll(false);
+    BoardCardsScroll->SetClipping(EWidgetClipping::ClipToBounds);
+    BoardCards->AddChild(BoardCardsScroll);
+  }
+  if (!BoardCardsBox) {
+    BoardCardsBox = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass(), FName(TEXT("BoardCardsBox")));
+    BoardCardsScroll->AddChild(BoardCardsBox);
+  }
+  if (!BoardCardsGrid) {
+    BoardCardsGrid =
+        WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), FName(TEXT("BoardCardsGrid")));
+    BoardCardsGrid->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+    BoardCardsBox->AddChild(BoardCardsGrid);
+  }
+  const TArray<UmLobby::FBoardCatalogEntry>& Catalog = UmLobby::GetBoardCatalog();
+  for (int32 I = 0; I < Catalog.Num(); ++I) {
+    UUmBoardCard* Card = WidgetTree->ConstructWidget<UUmBoardCard>(
+        UUmBoardCard::StaticClass(), FName(*FString::Printf(TEXT("BoardCard%d"), I)));
+    BoardCardsGrid->AddChild(Card);
+    Card->Setup(Catalog[I].BoardId, UmLobby::BoardName(Catalog[I].BoardId));
     Boards.Add(Card);
   }
-  for (int32 I = 0; I < Boards.Num(); ++I) Boards[I]->Setup(UmLobby::BoardIds[I], UmLobby::BoardName(UmLobby::BoardIds[I]));
 }
 
 bool UUmScreenRoom::Initialize() {
@@ -296,7 +316,7 @@ bool UUmScreenRoom::HasAllParts(FString* OutMissing) const {
   Need(CountVeil, TEXT("CountVeil"));
   Need(CountPanel, TEXT("CountPanel"));
   Need(CountText, TEXT("CountText"));
-  if (Boards.Num() != UmLobby::BoardCount) Missing.Add(TEXT("BoardCards"));
+  if (Boards.Num() < UmLobby::BoardCount) Missing.Add(TEXT("BoardCards"));
   if (OutMissing) *OutMissing = FString::Join(Missing, TEXT(","));
   return Missing.Num() == 0;
 }
@@ -426,8 +446,21 @@ void UUmScreenRoom::Layout() {
   for (const UUmBoardCard* Board : Boards) {
     Available += UmLobby::IsBoardAvailable(Model.BoardNames, Board->GetBoardId()) ? 1 : 0;
   }
-  const float WPerCard = Available > 0 ? (CardsW - (Available - 1) * CardGap) / Available : 0.0f;
+  const bool bScrollCards = Available > 5;
+  const float WPerCard =
+      bScrollCards ? FMath::Max(136.0f, CardH * 1.35f)
+                   : (Available > 0 ? (CardsW - (Available - 1) * CardGap) / Available : 0.0f);
+  const float TotalCardsW =
+      Available > 0 ? (Available * WPerCard + FMath::Max(0, Available - 1) * CardGap) : CardsW;
   P(BoardCards, CardsX, CardsY, CardsW, CardH);
+  if (BoardCardsScroll) {
+    Place(BoardCardsScroll, FVector2D::ZeroVector, FVector2D(CardsW, CardH));
+    BoardCardsScroll->SetScrollBarVisibility(bScrollCards ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
+  }
+  if (BoardCardsBox) {
+    BoardCardsBox->SetWidthOverride(FMath::Max(CardsW, TotalCardsW));
+    BoardCardsBox->SetHeightOverride(CardH);
+  }
   int32 Column = 0;
   for (UUmBoardCard* Board : Boards) {
     const bool bAvailable = UmLobby::IsBoardAvailable(Model.BoardNames, Board->GetBoardId());

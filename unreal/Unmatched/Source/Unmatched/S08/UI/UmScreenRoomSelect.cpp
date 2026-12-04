@@ -16,6 +16,7 @@
 #include "Components/CanvasPanel.h"
 #include "Components/Image.h"
 #include "Components/ScrollBox.h"
+#include "Components/SizeBox.h"
 #include "Components/TextBlock.h"
 #include "Engine/Texture2D.h"
 #include "Engine/TextureRenderTarget2D.h"
@@ -202,13 +203,24 @@ void UUmScreenRoom::SelBuild() {
   BoardRow = Tree.ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), FName(TEXT("BoardRow")));
   BoardRow->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
   Sel->AddChild(BoardRow);
-  BoardThumbs.SetNum(UmLobby::BoardCount);
-  BoardPreviews.SetNum(UmLobby::BoardCount);
+  BoardRowScroll = Tree.ConstructWidget<UScrollBox>(UScrollBox::StaticClass(), FName(TEXT("BoardRowScroll")));
+  BoardRowScroll->SetAllowOverscroll(false);
+  BoardRowScroll->SetClipping(EWidgetClipping::ClipToBounds);
+  BoardRow->AddChild(BoardRowScroll);
+  BoardRowBox = Tree.ConstructWidget<USizeBox>(USizeBox::StaticClass(), FName(TEXT("BoardRowBox")));
+  BoardRowScroll->AddChild(BoardRowBox);
+  BoardRowGrid = Tree.ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), FName(TEXT("BoardRowGrid")));
+  BoardRowGrid->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+  BoardRowBox->AddChild(BoardRowGrid);
+  const TArray<UmLobby::FBoardCatalogEntry>& Catalog = UmLobby::GetBoardCatalog();
+  const int32 BoardN = Catalog.Num();
+  BoardThumbs.SetNum(BoardN);
+  BoardPreviews.SetNum(BoardN);
   const TWeakObjectPtr<UUmScreenRoom> WeakThis(this);
-  for (int32 I = 0; I <= UmLobby::BoardCount; ++I) {
+  for (int32 I = 0; I <= BoardN; ++I) {
     UUmSelectTile* T = CreateWidget<UUmSelectTile>(this, UUmSelectTile::StaticClass());
     if (!T) continue;
-    BoardRow->AddChild(T);
+    BoardRowGrid->AddChild(T);
     T->OnClick = [WeakThis, I]() {
       if (UUmScreenRoom* Self = WeakThis.Get()) Self->SelBoardClick(I);
     };
@@ -216,10 +228,17 @@ void UUmScreenRoom::SelBuild() {
       if (UUmScreenRoom* Self = WeakThis.Get()) Self->SelBoardHover(I, bOn);
     };
     BoardTiles.Add(T);
-    if (I < UmLobby::BoardCount) {
-      const FString Id = UmLobby::BoardIds[I];
-      BoardThumbs[I] = SelLoadTexture(*UmBoardChip::ThumbPath(Id));
-      BoardPreviews[I] = SelLoadOptionalTexture(FString::Printf(TEXT("/Game/S08/UI/Boards/T_BoardPreview_%s"), UmLobby::BoardKey(Id)));
+    if (I < BoardN) {
+      const UmLobby::FBoardCatalogEntry& Entry = Catalog[I];
+      BoardThumbs[I] = UmBoardChip::LoadThumbTexture(Entry.BoardId);
+      BoardPreviews[I] = SelLoadOptionalTexture(
+          FString::Printf(TEXT("/Game/S08/UI/Boards/T_BoardPreview_%s"), *Entry.Key));
+      if (!BoardPreviews[I] && !Entry.BaseColorPath.IsEmpty()) {
+        BoardPreviews[I] = SelLoadOptionalTexture(Entry.BaseColorPath);
+      }
+      if (!BoardPreviews[I] && !Entry.ShortBaseColorPath.IsEmpty()) {
+        BoardPreviews[I] = SelLoadOptionalTexture(Entry.ShortBaseColorPath);
+      }
       if (!BoardPreviews[I]) BoardPreviews[I] = BoardThumbs[I];
     }
   }
@@ -351,15 +370,18 @@ FString UUmScreenRoom::GetHoveredHeroId() const {
 
 void UUmScreenRoom::SelBoardClick(int32 Index) {
   if (Phase != EUmRoomPhase::Room || !Model.bHost || Model.bBusy) return;
-  if (Index < 0 || Index > UmLobby::BoardCount) return;
-  if (Index == UmLobby::BoardCount) {
-    TArray<int32, TInlineAllocator<UmLobby::BoardCount>> Choices;
-    for (int32 I = 0; I < UmLobby::BoardCount; ++I) {
-      if (UmLobby::IsBoardAvailable(Model.BoardNames, UmLobby::BoardIds[I])) Choices.Add(I);
+  const TArray<UmLobby::FBoardCatalogEntry>& Catalog = UmLobby::GetBoardCatalog();
+  const int32 BoardN = Catalog.Num();
+  if (Index < 0 || Index > BoardN) return;
+  if (Index == BoardN) {
+    TArray<int32> Choices;
+    for (int32 I = 0; I < BoardN; ++I) {
+      if (UmLobby::IsBoardAvailable(Model.BoardNames, Catalog[I].BoardId)) Choices.Add(I);
     }
+    if (Choices.IsEmpty()) return;
     Index = Choices[FMath::RandRange(0, Choices.Num() - 1)];
   }
-  const FString Id = UmLobby::BoardIds[Index];
+  const FString& Id = Catalog[Index].BoardId;
   if (!UmLobby::IsBoardAvailable(Model.BoardNames, Id)) return;
   if (Id == Model.BoardId) return;
   Sound(TEXT("UI-SELECT"));
@@ -425,7 +447,8 @@ UUmSelectTile* UUmScreenRoom::GetTile(int32 Index) const { return Index >= 0 && 
 UUmSelectTile* UUmScreenRoom::GetBoardTile(int32 Index) const { return BoardTiles.IsValidIndex(Index) ? BoardTiles[Index].Get() : nullptr; }
 
 FString UUmScreenRoom::GetPreviewBoardId() const {
-  if (HoverBoard >= 0 && HoverBoard < UmLobby::BoardCount) return UmLobby::BoardIds[HoverBoard];
+  const TArray<UmLobby::FBoardCatalogEntry>& Catalog = UmLobby::GetBoardCatalog();
+  if (Catalog.IsValidIndex(HoverBoard)) return Catalog[HoverBoard].BoardId;
   return Model.BoardId;
 }
 
@@ -555,11 +578,13 @@ void UUmScreenRoom::SelRefresh() {
     }
     Tiles[I]->Apply(M, FVector2D(SelTileW, SelTileH), ViewerLook);
   }
-  // ---- step 2: the preview, the board tiles
+  // ---- step 2: the preview, the board tiles (all 29 profiled boards + Random)
   {
+    const TArray<UmLobby::FBoardCatalogEntry>& Catalog = UmLobby::GetBoardCatalog();
+    const int32 BoardN = Catalog.Num();
     const FString PreviewId = GetPreviewBoardId();
     const int32 PrevIdx = FMath::Max(0, UmLobby::BoardIndex(PreviewId));
-    if (UTexture2D* Tex = BoardPreviews[PrevIdx]) {
+    if (UTexture2D* Tex = BoardPreviews.IsValidIndex(PrevIdx) ? BoardPreviews[PrevIdx].Get() : nullptr) {
       FSlateBrush B;
       B.SetResourceObject(Tex);
       B.ImageSize = FVector2D(Tex->GetSizeX(), Tex->GetSizeY());
@@ -576,13 +601,19 @@ void UUmScreenRoom::SelRefresh() {
     } else {
       Hint = SelT(TEXT("screens.sel.board.pick"), TEXT("Выберите поле партии"), TEXT("Pick the match board"));
     }
+    if (const UmLobby::FBoardCatalogEntry* Entry = UmLobby::FindCatalogEntry(PreviewId)) {
+      const FString Meta = UmLobby::BoardMetaText(*Entry);
+      if (!Meta.IsEmpty()) {
+        Hint = FText::FromString(FString::Printf(TEXT("%s  —  %s"), *Meta, *Hint.ToString()));
+      }
+    }
     PreviewHint->SetText(Hint);
     for (int32 I = 0; I < BoardTiles.Num(); ++I) {
       FUmSelectTileModel M;
-      if (I < UmLobby::BoardCount) {
-        M.Id = UmLobby::BoardIds[I];
+      if (I < BoardN) {
+        M.Id = Catalog[I].BoardId;
         M.Label = UmLobby::BoardName(Model.BoardNames, M.Id);
-        M.Image = BoardThumbs[I];
+        M.Image = BoardThumbs.IsValidIndex(I) ? BoardThumbs[I].Get() : nullptr;
         M.bSelected = M.Id == Model.BoardId;
         M.bBadge = M.bSelected;
         M.BadgeLook = SelLookOfSide(Own, Model.bHost ? 0 : 1);
@@ -741,23 +772,65 @@ void UUmScreenRoom::SelLayout() {
     P(Preview, PX, PY, PW, PHh);
     P(PreviewName, CX0, PY + PHh + 16.0f * K, CW, 40.0f);
     P(PreviewHint, CX0, PY + PHh + 58.0f * K, CW, 24.0f);
+    const TArray<UmLobby::FBoardCatalogEntry>& Catalog = UmLobby::GetBoardCatalog();
+    const int32 BoardN = Catalog.Num();
     const float BH = SelBoardTileH * K, G = SelGap * K;
     int32 N = 0;
     for (int32 I = 0; I < BoardTiles.Num(); ++I) {
-      const bool bAvailable = I == UmLobby::BoardCount || UmLobby::IsBoardAvailable(Model.BoardNames, UmLobby::BoardIds[I]);
+      const bool bAvailable =
+          I == BoardN || (Catalog.IsValidIndex(I) && UmLobby::IsBoardAvailable(Model.BoardNames, Catalog[I].BoardId));
       Vis(BoardTiles[I], bAvailable, true);
       N += bAvailable ? 1 : 0;
     }
     if (N == 0) return;
-    const float BW = FMath::Min(SelBoardTileW * K, (CW - (N - 1) * G) / N);
-    const float RowW = N * BW + (N - 1) * G;
-    const float RowY = PY + PHh + 100.0f * K;
-    P(BoardRow, Mid - 0.5f * RowW, RowY, RowW, BH + 8.0f);
-    int32 Column = 0;
-    for (UUmSelectTile* Tile : BoardTiles) {
-      if (Tile->GetVisibility() == ESlateVisibility::Collapsed) continue;
-      Place(Tile, FVector2D(Column++ * (BW + G), 8.0f), FVector2D(BW, BH));
-      Tile->Apply(Tile->GetModel(), FVector2D(BW, BH), SelLookOfSide(FMath::Clamp(Model.OwnSeat, 0, 1), 0));
+    const float RowY = PY + PHh + 96.0f * K;
+    const ES08TeamSlot ViewerLook = SelLookOfSide(FMath::Clamp(Model.OwnSeat, 0, 1), 0);
+    if (N <= 6) {
+      const float BW = FMath::Min(SelBoardTileW * K, (CW - (N - 1) * G) / N);
+      const float RowW = N * BW + (N - 1) * G;
+      P(BoardRow, Mid - 0.5f * RowW, RowY, RowW, BH + 8.0f);
+      if (BoardRowScroll) {
+        Place(BoardRowScroll, FVector2D::ZeroVector, FVector2D(RowW, BH + 8.0f));
+        BoardRowScroll->SetScrollBarVisibility(ESlateVisibility::Collapsed);
+      }
+      if (BoardRowBox) {
+        BoardRowBox->SetWidthOverride(RowW);
+        BoardRowBox->SetHeightOverride(BH + 8.0f);
+      }
+      int32 Column = 0;
+      for (UUmSelectTile* Tile : BoardTiles) {
+        if (Tile->GetVisibility() == ESlateVisibility::Collapsed) continue;
+        Place(Tile, FVector2D(Column++ * (BW + G), 8.0f), FVector2D(BW, BH));
+        Tile->Apply(Tile->GetModel(), FVector2D(BW, BH), ViewerLook);
+      }
+    } else {
+      const float FooterY = UmRoom::Layout(CanvasSu, bClassS).Bottom.Y;
+      const float AvailH = FMath::Max(110.0f, FooterY - RowY - 8.0f);
+      const float GridW = FMath::Max(160.0f, CW - 14.0f);
+      const float GridG = 10.0f * K;
+      const int32 PerRow = FMath::Clamp(FMath::FloorToInt((GridW + GridG) / (132.0f * K + GridG)), 3, 6);
+      const float BW = FMath::Min(SelBoardTileW * K, (GridW - (PerRow - 1) * GridG) / PerRow);
+      const float TileH = BW * (SelBoardTileH / SelBoardTileW);
+      const int32 Rows = FMath::DivideAndRoundUp(N, PerRow);
+      const float TotalH = Rows * TileH + FMath::Max(0, Rows - 1) * GridG + 12.0f;
+      P(BoardRow, CX0, RowY, CW, AvailH);
+      if (BoardRowScroll) {
+        Place(BoardRowScroll, FVector2D::ZeroVector, FVector2D(CW, AvailH));
+        BoardRowScroll->SetScrollBarVisibility(ESlateVisibility::Visible);
+      }
+      if (BoardRowBox) {
+        BoardRowBox->SetWidthOverride(GridW);
+        BoardRowBox->SetHeightOverride(FMath::Max(AvailH, TotalH));
+      }
+      int32 VisibleIdx = 0;
+      for (UUmSelectTile* Tile : BoardTiles) {
+        if (Tile->GetVisibility() == ESlateVisibility::Collapsed) continue;
+        const int32 R = VisibleIdx / PerRow;
+        const int32 C = VisibleIdx % PerRow;
+        ++VisibleIdx;
+        Place(Tile, FVector2D(C * (BW + GridG), 4.0f + R * (TileH + GridG)), FVector2D(BW, TileH));
+        Tile->Apply(Tile->GetModel(), FVector2D(BW, TileH), ViewerLook);
+      }
     }
   }
   // the back button next to «Выйти» in the bottom strip

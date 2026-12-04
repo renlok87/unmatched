@@ -141,10 +141,24 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
   // W4-A -Bench has no room: the fixture names the board row and the viewer.
   const FString RoomBoardId = bBench ? BenchBoardId : Flow->GetRoom().BoardId;
   const FString ViewerId = bBench ? BenchViewerId : Flow->GetUserId();
-  if (RoomBoardId == UmLobby::SohoId && MatchState.BoardModel.bHasTopology) {
+  if (RoomBoardId == UmLobby::SohoId && MatchState.BoardModel.bHasTopology && !MatchState.BoardModel.LayoutFrame.bSet) {
     MatchState.BoardModel.SetLayoutFrame(FVector2D(FS08LayoutFrame::DefaultSrcWidthPx, FS08LayoutFrame::DefaultSrcHeightPx),
                               FS08LayoutFrame::DefaultUuPerPx, 51.0f);
   }
+  auto ApplyProfileLayoutFrameIfUnset = [this, &RoomBoardId]() {
+    // Non-1337x866 topology boards (1337x742 2P & 1637x1131 large co-op): when the decoded boardState did not
+    // carry an explicit layoutFrame, derive it from the matched map-image profile before BoardActor->Rebuild so
+    // CellToWorld/WorldToCell and the map plane share the exact frame (explicit bSet frames stay untouched).
+    if (!BoardActor || !MatchState.BoardModel.bHasTopology || MatchState.BoardModel.LayoutFrame.bSet) return;
+    ES08ProfileMatch Match = ES08ProfileMatch::None;
+    const FS08BoardArtProfile* Profile = BoardActor->GetArtData().Select(MatchState.BoardModel, RoomBoardId, Match);
+    if (Profile && Profile->Surface == ES08BoardSurface::MapImage && Profile->Map.bSet &&
+        Profile->Map.SrcSizePx.X > 0 && Profile->Map.SrcSizePx.Y > 0 && Profile->Map.UuPerPx > 0.0f) {
+      const float RadiusPx =
+          RoomBoardId == UmLobby::SohoId ? 51.0f : FS08LayoutFrame::DefaultSpaceRadiusPx;
+      MatchState.BoardModel.SetLayoutFrame(FVector2D(Profile->Map.SrcSizePx), Profile->Map.UuPerPx, RadiusPx);
+    }
+  };
   if (!BoardActor) {
     FActorSpawnParameters Params;
     Params.Owner = this;
@@ -167,6 +181,7 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
             return Self ? Self->BuildMoveDraftViewFor(FighterId, Reachable, OutView) : false;
           });
       FiguresAttachBoard();  // Z-1: the board's game clock for the FACING traces (S08FlowGameModeFigures.cpp)
+      ApplyProfileLayoutFrameIfUnset();
       S08FxBoardReady();     // Z-2 FX-03: the FX prewarm, the CUE asset resolver and the profile grade
       BoardActor->Rebuild(MatchState.BoardModel);
       SetupCameraForBoard();
@@ -211,6 +226,7 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
     }
   } else {
     BoardActor->SetRoomBoardId(RoomBoardId);
+    ApplyProfileLayoutFrameIfUnset();
     BoardActor->Rebuild(MatchState.BoardModel);
   }
   if (BoardActor) {

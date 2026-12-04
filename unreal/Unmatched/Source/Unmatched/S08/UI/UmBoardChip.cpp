@@ -12,18 +12,59 @@
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
 #include "Engine/Texture2D.h"
+#include "HAL/PlatformProperties.h"
+#include "Misc/PackageName.h"
 
 namespace UmBoardChip {
 FString ThumbPath(const FString& BoardId) {
   if (BoardId == UmLobby::SohoId) return TEXT("/Game/S08/UI/Boards/T_BoardThumb_soho");
-  // Each playable board has a full-field thumbnail.
+  // Each playable board has a full-field thumbnail (dedicated Wave-1 thumbs, else EnvMaps 4K/BC textures).
   if (BoardId == UmLobby::MarmorealId) return TEXT("/Game/S08/UI/Boards/T_BoardThumb_marmoreal.T_BoardThumb_marmoreal");
   if (BoardId == UmLobby::SarpedonId) return TEXT("/Game/S08/UI/Boards/T_BoardThumb_sarpedon.T_BoardThumb_sarpedon");
   if (BoardId == UmLobby::BaskervilleId)
     return TEXT("/Game/S08/UI/Boards/T_BoardThumb_baskerville_manor");
   if (BoardId == UmLobby::SherwoodId)
     return TEXT("/Game/S08/UI/Boards/T_BoardThumb_sherwood_forest");
+  if (const UmLobby::FBoardCatalogEntry* Entry = UmLobby::FindCatalogEntry(BoardId)) {
+    if (!Entry->ThumbTexturePath.IsEmpty()) return Entry->ThumbTexturePath;
+    if (!Entry->BaseColorPath.IsEmpty()) return Entry->BaseColorPath;
+    if (!Entry->ShortBaseColorPath.IsEmpty()) return Entry->ShortBaseColorPath;
+  }
   return FString();
+}
+
+TArray<FString> ThumbCandidatePaths(const FString& BoardId) {
+  TArray<FString> Out;
+  auto AddUniqueNonEmpty = [&Out](const FString& P) {
+    if (!P.IsEmpty() && !Out.Contains(P)) Out.Add(P);
+  };
+  AddUniqueNonEmpty(ThumbPath(BoardId));
+  if (const UmLobby::FBoardCatalogEntry* Entry = UmLobby::FindCatalogEntry(BoardId)) {
+    if (!Entry->Key.IsEmpty()) {
+      AddUniqueNonEmpty(FString::Printf(TEXT("/Game/S08/UI/Boards/T_BoardThumb_%s"), *Entry->Key));
+    }
+    AddUniqueNonEmpty(Entry->BaseColorPath);
+    AddUniqueNonEmpty(Entry->ShortBaseColorPath);
+  }
+  return Out;
+}
+
+UTexture2D* LoadThumbTexture(const FString& BoardId, FString* OutResolvedPath) {
+  if (OutResolvedPath) OutResolvedPath->Reset();
+  for (const FString& Candidate : ThumbCandidatePaths(BoardId)) {
+    int32 Dot = INDEX_NONE;
+    const FString PackagePath = Candidate.FindChar(TEXT('.'), Dot) ? Candidate.Left(Dot) : Candidate;
+    if (!FPlatformProperties::RequiresCookedData() && !FPackageName::DoesPackageExist(PackagePath)) {
+      continue;
+    }
+    const FString FullPath =
+        Dot != INDEX_NONE ? Candidate : FString::Printf(TEXT("%s.%s"), *PackagePath, *FPackageName::GetShortName(PackagePath));
+    if (UTexture2D* Tex = LoadObject<UTexture2D>(nullptr, *FullPath, nullptr, LOAD_NoWarn | LOAD_Quiet)) {
+      if (OutResolvedPath) *OutResolvedPath = Candidate;
+      return Tex;
+    }
+  }
+  return nullptr;
 }
 
 FBox2D ImageRect(const FVector2D& TileSu, const FVector2D& SrcPx) {
@@ -67,11 +108,20 @@ bool UUmBoardChip::Initialize() {
     NameText->SetClipping(EWidgetClipping::ClipToBounds);
 
     Canvas->AddChild(NameText);
+    BadgeText = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), FName(TEXT("BadgeText")));
+    BadgeText->SetVisibility(ESlateVisibility::HitTestInvisible);
+    BadgeText->SetJustification(ETextJustify::Right);
+    BadgeText->SetClipping(EWidgetClipping::ClipToBounds);
+    Canvas->AddChild(BadgeText);
   }
   const UUmHudTheme& Theme = UUmHudTheme::Get();
   if (NameText) {
     NameText->SetFont(Theme.Font(TEXT("type.body")));
     NameText->SetShadowOffset(FVector2D::ZeroVector);
+  }
+  if (BadgeText) {
+    BadgeText->SetFont(Theme.Font(TEXT("type.caption")));
+    BadgeText->SetShadowOffset(FVector2D(1.0f, 1.0f));
   }
   return bFirst;
 }
@@ -79,10 +129,21 @@ bool UUmBoardChip::Initialize() {
 void UUmBoardChip::Setup(const FString& InBoardId, const FText& InName) {
   BoardId = InBoardId;
   if (NameText) NameText->SetText(InName);
-  ThumbTexture = nullptr;
-  const FString Path = UmBoardChip::ThumbPath(BoardId);
-  if (!Path.IsEmpty()) ThumbTexture = LoadObject<UTexture2D>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
-  if (!ThumbTexture) UE_LOG(LogTemp, Log, TEXT("BOARDTHUMB missing=%s board=%s"), Path.IsEmpty() ? TEXT("-") : *Path, *BoardId);
+  const UmLobby::FBoardCatalogEntry* Entry = UmLobby::FindCatalogEntry(BoardId);
+  if (BadgeText) {
+    BadgeText->SetText(Entry ? FText::FromString(UmLobby::BoardBadgeText(*Entry)) : FText::GetEmpty());
+  }
+  if (Entry) {
+    SetToolTipText(FText::FromString(UmLobby::BoardMetaText(*Entry)));
+  } else {
+    SetToolTipText(FText::GetEmpty());
+  }
+  FString ResolvedPath;
+  ThumbTexture = UmBoardChip::LoadThumbTexture(BoardId, &ResolvedPath);
+  if (!ThumbTexture) {
+    const FString Path = UmBoardChip::ThumbPath(BoardId);
+    UE_LOG(LogTemp, Log, TEXT("BOARDTHUMB missing=%s board=%s"), Path.IsEmpty() ? TEXT("-") : *Path, *BoardId);
+  }
   if (Thumb) {
     if (ThumbTexture) Thumb->SetBrushFromTexture(ThumbTexture, false);
     Thumb->SetVisibility(ThumbTexture ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
@@ -96,6 +157,7 @@ void UUmBoardChip::SetPress(FName Id, const TSharedPtr<FS09HudPressArbiter>& Arb
 
 bool UUmBoardChip::HasThumb() const { return ThumbTexture != nullptr; }
 FString UUmBoardChip::GetNameText() const { return NameText ? NameText->GetText().ToString() : FString(); }
+FString UUmBoardChip::GetBadgeText() const { return BadgeText ? BadgeText->GetText().ToString() : FString(); }
 
 void UUmBoardChip::Apply(const FVector2D& InSizeSu, bool bInSelected, bool bInFocused, bool bInEnabled) {
   SizeSu = InSizeSu;
@@ -132,5 +194,18 @@ void UUmBoardChip::Apply(const FVector2D& InSizeSu, bool bInSelected, bool bInFo
     NameText->SetWrapTextAt(Available);
     NameText->SetFont(Font);
     NameText->SetColorAndOpacity(FSlateColor(Theme.Color(bSelected ? TEXT("card.glyph") : TEXT("text.primary"))));
+  }
+  if (BadgeText) {
+    const UUmHudTheme& Theme = UUmHudTheme::Get();
+    const bool bShowBadge = !BadgeText->GetText().IsEmpty() && SizeSu.X >= 96.0;
+    BadgeText->SetVisibility(bShowBadge ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
+    if (bShowBadge) {
+      const UmLobby::FBoardCatalogEntry* Entry = UmLobby::FindCatalogEntry(BoardId);
+      const float BadgeW = FMath::Min(96.0f, static_cast<float>(SizeSu.X) - 2.0f * UmBoardChip::InsetSu);
+      UmBcPlace(BadgeText, FVector2D(SizeSu.X - UmBoardChip::InsetSu - BadgeW, UmBoardChip::InsetSu),
+                FVector2D(BadgeW, 18.0f));
+      BadgeText->SetColorAndOpacity(FSlateColor(Theme.Color(
+          (Entry && Entry->bIsCoop) ? TEXT("state.pending") : (bSelected ? TEXT("card.glyph") : TEXT("text.secondary")))));
+    }
   }
 }

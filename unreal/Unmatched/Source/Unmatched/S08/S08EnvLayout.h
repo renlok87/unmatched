@@ -120,6 +120,9 @@ struct UNMATCHED_API FS08EnvTray {
   float HalfY = 0.0f;
   /** Signed world Y of the tray centre: < 0 = shifted to the far side (-Y, away from the K1 camera). */
   float OffsetY = 0.0f;
+  /** Stage E: optional "preset" ("T2" | "T2-LG") and "asset" ("/Game/...") overrides. */
+  FString Preset;
+  FString Asset;
 };
 
 /** "apron": width of the decor band outside the wooden frame per side (n = far -Y, s = near +Y, w = -X, e = +X). */
@@ -463,5 +466,5 @@ UNMATCHED_API bool ApplyTray(const FS08EnvLayoutRuntime& Runtime, const FVector2
  *  'ARTPREVIEW envlayout tray map=.. source=.. outerHalf=.. offsetY=.. frameHalf=.. mesh=T2 t2Top=.. mismatchUU=..';
  *  otherwise the inputs (the T2 default) stay, OutSource is untouched and a refused layout tray is traced. */
 UNMATCHED_API bool ApplyTrayT2(const FS08EnvLayoutRuntime& Runtime, const FVector2D& FrameHalf, FVector2D& InOutHalf,
-                               float& InOutOffsetY, FString& OutSource);
+                               float& InOutOffsetY, FString& OutSource, bool bLargeTray = false);
 }  // namespace S08EnvLayout

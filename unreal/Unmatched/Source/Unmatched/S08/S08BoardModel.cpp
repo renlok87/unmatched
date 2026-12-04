@@ -172,6 +172,7 @@ bool FS08BoardModel::Decode(const TSharedPtr<FJsonValue>& BoardState) {
   FogCells.Reset();
   bHasTopology = false;
   LinkIndex.Reset();
+  Mechanics.Reset();
   // LayoutFrame is NOT reset: it belongs to the art profile, not the state.
   const TSharedPtr<FJsonObject> Board = BoardState.IsValid() ? BoardState->AsObject() : nullptr;
   if (!Board.IsValid()) return false;
@@ -249,6 +250,32 @@ bool FS08BoardModel::Decode(const TSharedPtr<FJsonValue>& BoardState) {
     }
   }
   RebuildTopology();
+  DecodeMechanics(Board);
+  // Optional layoutFrame: {srcSize:[W,H], uuPerPx, spaceRadiusPx} for non-1337x866 topology boards
+  // (e.g. 1337x742 2P boards and 1637x1131 large co-op boards). Absent -> keep current LayoutFrame untouched.
+  const TSharedPtr<FJsonObject>* FrameObj = nullptr;
+  if (Board->TryGetObjectField(TEXT("layoutFrame"), FrameObj) && FrameObj && FrameObj->IsValid()) {
+    double SrcW = 0.0, SrcH = 0.0;
+    const TArray<TSharedPtr<FJsonValue>>* SrcSizeArr = nullptr;
+    bool bGotSize = false;
+    if ((*FrameObj)->TryGetArrayField(TEXT("srcSize"), SrcSizeArr) && SrcSizeArr && SrcSizeArr->Num() >= 2 &&
+        (*SrcSizeArr)[0].IsValid() && (*SrcSizeArr)[1].IsValid() &&
+        (*SrcSizeArr)[0]->TryGetNumber(SrcW) && (*SrcSizeArr)[1]->TryGetNumber(SrcH)) {
+      bGotSize = true;
+    } else if (((*FrameObj)->TryGetNumberField(TEXT("srcWidth"), SrcW) &&
+                (*FrameObj)->TryGetNumberField(TEXT("srcHeight"), SrcH)) ||
+               ((*FrameObj)->TryGetNumberField(TEXT("width"), SrcW) &&
+                (*FrameObj)->TryGetNumberField(TEXT("height"), SrcH))) {
+      bGotSize = true;
+    }
+    if (bGotSize && SrcW > 0.0 && SrcH > 0.0) {
+      double UuPerPx = FS08LayoutFrame::DefaultUuPerPx;
+      (*FrameObj)->TryGetNumberField(TEXT("uuPerPx"), UuPerPx);
+      double SpaceRadiusPx = FS08LayoutFrame::DefaultSpaceRadiusPx;
+      (*FrameObj)->TryGetNumberField(TEXT("spaceRadiusPx"), SpaceRadiusPx);
+      SetLayoutFrame(FVector2D(SrcW, SrcH), static_cast<float>(UuPerPx), static_cast<float>(SpaceRadiusPx));
+    }
+  }
   const TSharedPtr<FJsonObject>* Fog = nullptr;
   if (Board->TryGetObjectField(TEXT("fog"), Fog) && Fog && Fog->IsValid()) {
     for (const auto& Pair : (*Fog)->Values) {
@@ -306,6 +333,20 @@ void FS08BoardModel::RebuildTopology() {
   if (bHasTopology) BuildLinkIndex(*this, LinkIndex);
 }
 
+bool FS08BoardModel::DecodeMechanics(const TSharedPtr<FJsonObject>& SourceObject) {
+  if (!Mechanics.DecodeFromJson(SourceObject)) return false;
+  if (bHasTopology && Mechanics.ConveyorTrack.Num() > 0 && Mechanics.GiftBinSpaces.IsEmpty() &&
+      !Mechanics.ConveyorLaunchZone.IsEmpty()) {
+    for (const FS08Cell& Cell : Cells) {
+      if (Cell.bHasLayout && !Cell.SpaceId.IsEmpty() && Cell.Zones.Contains(Mechanics.ConveyorLaunchZone) &&
+          !Mechanics.IsOnConveyor(Cell.SpaceId)) {
+        Mechanics.GiftBinSpaces.AddUnique(Cell.SpaceId);
+      }
+    }
+  }
+  return true;
+}
+
 bool FS08BoardModel::SetLayoutFrame(const FVector2D& SrcSizePx, float UuPerPx,
                                     float SpaceRadiusPx) {
   if (!(SrcSizePx.X > 0.0) || !(SrcSizePx.Y > 0.0) || !(UuPerPx > 0.0f) ||
@@ -322,13 +363,43 @@ bool FS08BoardModel::SetLayoutFrame(const FVector2D& SrcSizePx, float UuPerPx,
 TArray<FIntPoint> FS08BoardModel::Neighbours(const FIntPoint& Cell) const {
   TArray<FIntPoint> Out;
   if (bHasTopology) {
-    if (!CellAt(Cell.X, Cell.Y)) return Out;
+    const FS08Cell* FromCell = CellAt(Cell.X, Cell.Y);
+    if (!FromCell) return Out;
     const int32 Index = Cell.Y * Width + Cell.X;
-    if (LinkIndex.Num() == Width * Height) return LinkIndex[Index];
-    // Stale index (cells resized after RebuildTopology): derive on the fly.
-    TArray<TArray<FIntPoint>> Fresh;
-    BuildLinkIndex(*this, Fresh);
-    return Fresh.IsValidIndex(Index) ? Fresh[Index] : Out;
+    if (LinkIndex.Num() == Width * Height) {
+      Out = LinkIndex[Index];
+    } else {
+      // Stale index (cells resized after RebuildTopology): derive on the fly.
+      TArray<TArray<FIntPoint>> Fresh;
+      BuildLinkIndex(*this, Fresh);
+      if (Fresh.IsValidIndex(Index)) Out = Fresh[Index];
+    }
+    if (Mechanics.HasAnyMechanics() && !FromCell->SpaceId.IsEmpty()) {
+      const FString& FromId = FromCell->SpaceId;
+      // Group 3c: Naglfar deck connectors are adjacent for all purposes.
+      for (const FString& PeerId : Mechanics.GetDeckConnectorPeers(FromId)) {
+        if (const FS08Cell* PeerCell = FindSpace(PeerId)) {
+          Out.AddUnique(FIntPoint(PeerCell->X, PeerCell->Y));
+        }
+      }
+      // Group 6b: Point Pleasant intact co-op bridges act as bidirectional adjacency connections.
+      if (Mechanics.bCoopModeActive) {
+        for (const FString& PeerId : Mechanics.GetIntactBridgePeers(FromId)) {
+          if (const FS08Cell* PeerCell = FindSpace(PeerId)) {
+            Out.AddUnique(FIntPoint(PeerCell->X, PeerCell->Y));
+          }
+        }
+      }
+      // Group 2: Heorot closed doors sever adjacency across their threshold edges.
+      if (!Mechanics.DoorState.ClosedDoorwayIds.IsEmpty()) {
+        Out.RemoveAll([this, &FromId](const FIntPoint& Pt) {
+          const FS08Cell* ToCell = CellAt(Pt.X, Pt.Y);
+          return ToCell && !ToCell->SpaceId.IsEmpty() &&
+                 Mechanics.DoorState.IsEdgeBlockedByDoor(FromId, ToCell->SpaceId);
+        });
+      }
+    }
+    return Out;
   }
   // Historical client order of every S08/S09 grid BFS: +X, -X, +Y, -Y.
   static const int32 Dx[4] = {1, -1, 0, 0};
@@ -343,7 +414,61 @@ TArray<FIntPoint> FS08BoardModel::Neighbours(const FIntPoint& Cell) const {
 
 TArray<FIntPoint> FS08BoardModel::MovementNeighbours(const FIntPoint& Cell, const FS08BoardFighter* Mover) const {
   TArray<FIntPoint> Out = Neighbours(Cell);
+  const bool bIsLarge = Mover && Mover->bIsLarge;
+  if (bHasTopology && Mechanics.HasAnyMechanics()) {
+    const FS08Cell* FromCell = CellAt(Cell.X, Cell.Y);
+    if (FromCell && !FromCell->SpaceId.IsEmpty()) {
+      const FString& FromId = FromCell->SpaceId;
+      // Group 3b: one-way drop arrows restrict movement direction only (combat/adjacency stay 2-way).
+      if (Mechanics.HasDirectedMovementRestrictions()) {
+        Out.RemoveAll([this, &FromId, bIsLarge](const FIntPoint& Pt) {
+          const FS08Cell* ToCell = CellAt(Pt.X, Pt.Y);
+          return ToCell && !ToCell->SpaceId.IsEmpty() &&
+                 !Mechanics.CanTraverseDirectedEdge(FromId, ToCell->SpaceId, bIsLarge);
+        });
+      }
+      // Group 1: secret passages add 1-step movement links for non-Large fighters (never adjacent for combat).
+      if (Mechanics.SecretPassagePairs.Num() > 0) {
+        for (const FString& DestId : Mechanics.GetSecretPassageDestinations(FromId, bIsLarge)) {
+          if (const FS08Cell* DestCell = FindSpace(DestId)) {
+            Out.AddUnique(FIntPoint(DestCell->X, DestCell->Y));
+          }
+        }
+      }
+    }
+  }
   // AUD-P2-13: match Invisible Man by canonical HeroSlug (fallback to display name when HeroSlug is absent in tests).
+  const bool bIsInvisibleMan = Mover && (Mover->HeroSlug.Equals(TEXT("invisible-man"), ESearchCase::IgnoreCase) ||
+                                         (Mover->HeroSlug.IsEmpty() &&
+                                          Mover->Name.Equals(TEXT("Invisible Man"), ESearchCase::IgnoreCase)));
+  if (bIsInvisibleMan && FogCells.Contains(Cell)) {
+    for (const FIntPoint& Token : FogCells) if (Token != Cell) Out.AddUnique(Token);
+  }
+  return Out;
+}
+
+TArray<FIntPoint> FS08BoardModel::ReverseMovementNeighbours(const FIntPoint& Cell, const FS08BoardFighter* Mover) const {
+  if (!bHasTopology || !Mechanics.HasDirectedMovementRestrictions()) {
+    return MovementNeighbours(Cell, Mover);
+  }
+  TArray<FIntPoint> Out = Neighbours(Cell);
+  const bool bIsLarge = Mover && Mover->bIsLarge;
+  const FS08Cell* ToCell = CellAt(Cell.X, Cell.Y);
+  if (ToCell && !ToCell->SpaceId.IsEmpty()) {
+    const FString& ToId = ToCell->SpaceId;
+    Out.RemoveAll([this, &ToId, bIsLarge](const FIntPoint& Pt) {
+      const FS08Cell* FromCell = CellAt(Pt.X, Pt.Y);
+      return FromCell && !FromCell->SpaceId.IsEmpty() &&
+             !Mechanics.CanTraverseDirectedEdge(FromCell->SpaceId, ToId, bIsLarge);
+    });
+    if (Mechanics.SecretPassagePairs.Num() > 0) {
+      for (const FString& SrcId : Mechanics.GetSecretPassageDestinations(ToId, bIsLarge)) {
+        if (const FS08Cell* SrcCell = FindSpace(SrcId)) {
+          Out.AddUnique(FIntPoint(SrcCell->X, SrcCell->Y));
+        }
+      }
+    }
+  }
   const bool bIsInvisibleMan = Mover && (Mover->HeroSlug.Equals(TEXT("invisible-man"), ESearchCase::IgnoreCase) ||
                                          (Mover->HeroSlug.IsEmpty() &&
                                           Mover->Name.Equals(TEXT("Invisible Man"), ESearchCase::IgnoreCase)));
@@ -434,7 +559,7 @@ const FS08BoardFighter* FS08BoardModel::FighterAt(const TArray<FS08BoardFighter>
   // a position (X < 0) is not on the board.
   for (const FS08BoardFighter& Fighter : Fighters) {
     if (SameId(Fighter.Id, IgnoreFighterId) || !Fighter.IsAliveBlocker() || Fighter.X < 0) continue;
-    if (Fighter.X == X && Fighter.Y == Y) return &Fighter;
+    if (Fighter.OccupiesCell(X, Y)) return &Fighter;
   }
   return nullptr;
 }
@@ -521,7 +646,12 @@ FS08ReachMap FS08BoardModel::ComputeReachMap(const FS08BoardModel& Board,
     for (const FS08BoardFighter& Other : Fighters) {
       if (SameId(Other.Id, MoverId) || !Other.IsAliveBlocker() || Other.X < 0) continue;
       if (Options.bPassThroughEnemySidekicks && Other.bIsSidekick) continue;
-      if (!SameId(Other.OwnerId, Mover->OwnerId)) EnemyCells.Add(CellKey(Other.X, Other.Y));
+      if (!SameId(Other.OwnerId, Mover->OwnerId)) {
+        EnemyCells.Add(CellKey(Other.X, Other.Y));
+        if (Other.bIsLarge && Other.SecondaryX >= 0 && Other.SecondaryY >= 0) {
+          EnemyCells.Add(CellKey(Other.SecondaryX, Other.SecondaryY));
+        }
+      }
     }
   }
 
@@ -582,7 +712,7 @@ bool FS08BoardModel::BuildCanonicalPath(const FS08BoardModel& Board, const TArra
   for (int32 D = Steps; D > 1; --D) {
     bool bFound = false;
     FIntPoint Best(-1, -1);
-    for (const FIntPoint& Candidate : Board.MovementNeighbours(Current, Mover)) {
+    for (const FIntPoint& Candidate : Board.ReverseMovementNeighbours(Current, Mover)) {
       if (Reach.DistanceTo(Candidate) != D - 1) continue;
       if (!bFound || CompareCanonical(Board, Candidate, Best) < 0) {
         Best = Candidate;
@@ -654,7 +784,7 @@ bool FS08BoardModel::BuildManeuverPath(const FS08BoardModel& Board,
     Reversed.Add(Current);
     --Steps;
     bool bAdvanced = false;
-    for (const FIntPoint& Prev : Board.MovementNeighbours(Current, Mover)) {
+    for (const FIntPoint& Prev : Board.ReverseMovementNeighbours(Current, Mover)) {
       if (Reach.DistanceTo(Prev) == Steps) {
         Current = Prev;
         bAdvanced = true;
@@ -818,6 +948,19 @@ bool FS08BoardModel::DecodeFighters(const TSharedPtr<FJsonValue>& FightersValue,
       if (FS08Contracts::ReadIntLike(Pos, TEXT("x"), Entry.X, PosPresent) && !PosPresent) Entry.X = -1;
       if (FS08Contracts::ReadIntLike(Pos, TEXT("y"), Entry.Y, PosPresent) && !PosPresent) Entry.Y = -1;
     }
+    Entry.bIsLarge = JsTruthy(Fighter->TryGetField(TEXT("isLarge")));
+    const TSharedPtr<FJsonObject>* SecPosition = nullptr;
+    if (Fighter->TryGetObjectField(TEXT("secondaryPosition"), SecPosition) && SecPosition && SecPosition->IsValid()) {
+      const TSharedRef<FJsonObject> SecPos = SecPosition->ToSharedRef();
+      bool SecPresent = false;
+      if (FS08Contracts::ReadIntLike(SecPos, TEXT("x"), Entry.SecondaryX, SecPresent) && !SecPresent) {
+        Entry.SecondaryX = -1;
+      }
+      if (FS08Contracts::ReadIntLike(SecPos, TEXT("y"), Entry.SecondaryY, SecPresent) && !SecPresent) {
+        Entry.SecondaryY = -1;
+      }
+    }
+    Fighter->TryGetStringField(TEXT("secondarySpaceId"), Entry.SecondarySpaceId);
     OutFighters.Add(MoveTemp(Entry));
   }
 

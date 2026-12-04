@@ -2586,7 +2586,8 @@ bool FS08BoardArtFrameBackdropParserTest::RunTest(const FString&) {
         continue;
       }
       ++Maps;
-      TestTrue(B.Id + TEXT(": mapFrame frame-002"), B.MapFrame.bSet && B.MapFrame.Kit == Frame002Kit);
+      TestTrue(B.Id + TEXT(": mapFrame frame-002 / frame-002-lg"),
+               B.MapFrame.bSet && (B.MapFrame.Kit == Frame002Kit || B.MapFrame.Kit == Frame002LgKit));
       if (B.Id == TEXT("sarpedon-original")) {
         TestFalse("sarpedon: no backdrop (the sea ring is under the island)", B.Backdrop.bSet);
         continue;

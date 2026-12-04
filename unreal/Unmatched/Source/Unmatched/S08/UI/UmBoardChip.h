@@ -24,8 +24,12 @@ class UUmButton;
 namespace UmBoardChip {
 inline constexpr float InsetSu = 8.0f;
 inline constexpr float NameRowSu = 28.0f;
-/** The thumbnail of a real board (its slug: marmoreal / sarpedon); empty for any other id. */
+/** The primary thumbnail path of any catalog board (dedicated T_BoardThumb_* for Wave 1, else /Game/EnvMaps/<Map>/T_<Map>_Map_BC_4K or T_<Map>_BC). */
 UNMATCHED_API FString ThumbPath(const FString& BoardId);
+/** Ordered thumbnail texture candidate paths (dedicated thumb -> 4K BC -> short BC) for safe resolution. */
+UNMATCHED_API TArray<FString> ThumbCandidatePaths(const FString& BoardId);
+/** Loads the first existing thumbnail texture for BoardId without SkipPackage warnings in uncooked builds. */
+UNMATCHED_API UTexture2D* LoadThumbTexture(const FString& BoardId, FString* OutResolvedPath = nullptr);
 /** The image rectangle (su, tile-local) of a WxH source inside a tile, aspect kept, centred in the area above the name. */
 UNMATCHED_API FBox2D ImageRect(const FVector2D& TileSu, const FVector2D& SrcPx);
 }  // namespace UmBoardChip
@@ -42,12 +46,14 @@ class UNMATCHED_API UUmBoardChip : public UUserWidget {
   void Apply(const FVector2D& InSizeSu, bool bInSelected, bool bInFocused, bool bInEnabled);
   const FString& GetBoardId() const { return BoardId; }
   FString GetNameText() const;
+  FString GetBadgeText() const;
   bool IsSelected() const { return bSelected; }
   bool HasThumb() const;
 
   UPROPERTY() TObjectPtr<UUmButton> Button;
   UPROPERTY() TObjectPtr<UImage> Thumb;
   UPROPERTY() TObjectPtr<UTextBlock> NameText;
+  UPROPERTY() TObjectPtr<UTextBlock> BadgeText;
   UPROPERTY() TObjectPtr<UTexture2D> ThumbTexture;
 
  private:

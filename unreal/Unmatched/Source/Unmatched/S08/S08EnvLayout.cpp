@@ -589,6 +589,27 @@ bool FS08EnvLayout::ParseJson(const FString& Text, TArray<FString>& OutErrors) {
       Tray.HalfX = static_cast<float>(HalfX);
       Tray.HalfY = static_cast<float>(HalfY);
       Tray.OffsetY = static_cast<float>(OffsetY);
+      if ((*TrayObj)->HasField(TEXT("preset"))) {
+        FString Preset;
+        if (!(*TrayObj)->TryGetStringField(TEXT("preset"), Preset) ||
+            (!Preset.Equals(TEXT("T2"), ESearchCase::IgnoreCase) &&
+             !Preset.Equals(TEXT("T2-LG"), ESearchCase::IgnoreCase))) {
+          OutErrors.Add(TEXT("tray.preset must be 'T2' or 'T2-LG'"));
+          Tray.bSet = false;
+        } else {
+          Tray.Preset = Preset.Equals(TEXT("T2-LG"), ESearchCase::IgnoreCase) ? TEXT("T2-LG") : TEXT("T2");
+        }
+      }
+      if (Tray.bSet && (*TrayObj)->HasField(TEXT("asset"))) {
+        FString Asset;
+        if (!(*TrayObj)->TryGetStringField(TEXT("asset"), Asset) || !Asset.StartsWith(TEXT("/Game/")) ||
+            Asset.Contains(TEXT(" "))) {
+          OutErrors.Add(TEXT("tray.asset must be a /Game/ package path"));
+          Tray.bSet = false;
+        } else {
+          Tray.Asset = Asset;
+        }
+      }
     }
   }
   if (Root->HasField(TEXT("apron"))) {
@@ -1690,28 +1711,35 @@ bool ApplyTray(const FS08EnvLayoutRuntime& Runtime, const FVector2D& FrameHalf, 
 }
 
 bool ApplyTrayT2(const FS08EnvLayoutRuntime& Runtime, const FVector2D& FrameHalf, FVector2D& InOutHalf,
-                 float& InOutOffsetY, FString& OutSource) {
+                 float& InOutOffsetY, FString& OutSource, bool bLargeTray) {
   if (!Runtime.bApplied || !Runtime.bLayoutValid) return false;
+  const bool bUseLarge = bLargeTray || Runtime.Layout.Tray.Preset.Equals(TEXT("T2-LG"), ESearchCase::IgnoreCase);
+  const TCHAR* MeshTag = bUseLarge ? TEXT("T2-LG") : TEXT("T2");
   FVector2D Half, Offset;
   FString Source, Reason;
   if (!TrayFit(Runtime.Layout, FrameHalf, Half, Offset, Source, Reason)) {
     if (Runtime.Layout.Tray.bSet || Runtime.Layout.Apron.bSet) {
-      FS08Trace::Write(FString::Printf(TEXT("ARTPREVIEW envlayout tray map=%s mesh=T2 source=default refused=%s"),
-                                       *Runtime.MapKey, *Reason));
+      FS08Trace::Write(FString::Printf(TEXT("ARTPREVIEW envlayout tray map=%s mesh=%s source=default refused=%s"),
+                                       *Runtime.MapKey, MeshTag, *Reason));
     }
     return false;
   }
   // TrayFit inverted S08Diorama::FitTray; the forward fit is the layout's outer tray (halfX x halfY at (0, offsetY)).
   const S08Diorama::FTrayFit Outer = S08Diorama::FitTray(Half, Offset);
   float MismatchUU = 0.0f;
-  S08Diorama::FitTrayT2(Outer.WorldHalf, static_cast<float>(Offset.Y), MismatchUU);
+  if (bUseLarge) {
+    S08Diorama::FitTrayT2Lg(Outer.WorldHalf, static_cast<float>(Offset.Y), MismatchUU);
+  } else {
+    S08Diorama::FitTrayT2(Outer.WorldHalf, static_cast<float>(Offset.Y), MismatchUU);
+  }
   InOutHalf = Outer.WorldHalf;
   InOutOffsetY = static_cast<float>(Offset.Y);
   OutSource = Source;
   FS08Trace::Write(FString::Printf(
-      TEXT("ARTPREVIEW envlayout tray map=%s source=%s outerHalf=%.1fx%.1f offsetY=%.1f frameHalf=%.1fx%.1f mesh=T2 t2Top=%.1fx%.1f mismatchUU=%.1f"),
-      *Runtime.MapKey, *Source, Outer.WorldHalf.X, Outer.WorldHalf.Y, Offset.Y, FrameHalf.X, FrameHalf.Y,
-      S08Diorama::T2TopHalfX, S08Diorama::T2TopHalfY, MismatchUU));
+      TEXT("ARTPREVIEW envlayout tray map=%s source=%s outerHalf=%.1fx%.1f offsetY=%.1f frameHalf=%.1fx%.1f mesh=%s t2Top=%.1fx%.1f mismatchUU=%.1f"),
+      *Runtime.MapKey, *Source, Outer.WorldHalf.X, Outer.WorldHalf.Y, Offset.Y, FrameHalf.X, FrameHalf.Y, MeshTag,
+      bUseLarge ? S08Diorama::T2LgTopHalfX : S08Diorama::T2TopHalfX,
+      bUseLarge ? S08Diorama::T2LgTopHalfY : S08Diorama::T2TopHalfY, MismatchUU));
   return true;
 }
 

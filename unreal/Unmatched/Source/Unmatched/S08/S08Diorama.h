@@ -98,8 +98,14 @@ constexpr float T2bMaxOverhangUU = 40.0f;
 constexpr float T2bMinDepthUU = 180.0f;
 constexpr float T2bMaxDepthUU = 230.0f;
 
+/** Stage E (T2-LG): large co-op tabletop diorama tray for 1637 x 1131 px boards (McMinnville OR, Point Pleasant). */
+inline const TCHAR* const T2LgMeshPath = TEXT("/Game/EnvKit/MapKitLibrary/Wave34/Frame/SM_EnvTray_T2_LG");
+constexpr float T2LgTopHalfX = 880.0f;
+constexpr float T2LgTopHalfY = 570.0f;
+constexpr float T2LgDefaultOffsetY = -50.0f;
+
 /** Which shared tray mesh a map-image board shows (None: neither is in the build -> the T1 placeholder). */
-enum class ETrayT2Kind : uint8 { None, T2, T2b };
+enum class ETrayT2Kind : uint8 { None, T2, T2b, T2Lg };
 /** "none" / "T2" / "T2b" (the 'kind=' field of the tray trace line). */
 UNMATCHED_API const TCHAR* TrayT2KindName(ETrayT2Kind Kind);
 /** World-free choice: T2b when its mesh is in the build, else T2, else None. */
@@ -126,6 +132,12 @@ struct FTrayT2Assets {
 /** Loads the map-image tray: T2b if its package is in the build (cooked runs: if it loads), else T2; Material =
  *  LoadTrayT2Material(Kind, MapName). Uncooked runs never touch a package that does not exist (no loader warning). */
 UNMATCHED_API FTrayT2Assets LoadTrayT2(const FString& MapName);
+/** Stage E: loads the T2-LG large co-op tray (AssetOverride or default T2LgMeshPath). Returns Kind=None without
+ *  loader warnings when the uasset has not been imported yet. */
+UNMATCHED_API FTrayT2Assets LoadTrayT2Lg(const FString& AssetOverride = FString());
+/** Validates an imported T2-LG tray mesh bounding box against the large co-op frame exclusion (+-571.67 x +-403.00 UU)
+ *  and recessed tabletop depth envelope. */
+UNMATCHED_API bool ValidateLargeCoopTrayBounds(const FBox& LocalBounds, FString* OutReason = nullptr);
 /** The tray material of a kind on a map: T2b -> MI_TableBase_T2b_<Map> when in the build, else MI_TableBase_T2b;
  *  T2 -> MI_TableBase_T2; None -> nullptr. OutPath (optional) = the path that loaded (empty when none did). */
 UNMATCHED_API UMaterialInterface* LoadTrayT2Material(ETrayT2Kind Kind, const FString& MapName,
@@ -175,6 +187,10 @@ UNMATCHED_API FTrayFit FitTrayT2(const FVector2D& LayoutHalf, float OffsetY, flo
 /** ENV-U10 T2: the shortest distance from a board frame (half extent FrameHalf, centred at the origin) to the edge of the
  *  T2 top at (0, OffsetY) - the narrowest apron (negative = the frame sticks out of the tray). */
 UNMATCHED_API float T2MinApronUU(const FVector2D& FrameHalf, float OffsetY);
+/** Stage E T2-LG placement for a large co-op layout tray (880 x 570 half extent, offsetY -50): scale 1, yaw 0. */
+UNMATCHED_API FTrayFit FitTrayT2Lg(const FVector2D& LayoutHalf, float OffsetY, float& OutMismatchUU);
+/** Stage E T2-LG: shortest distance from a large co-op board frame to the T2-LG top edge. */
+UNMATCHED_API float T2LgMinApronUU(const FVector2D& FrameHalf, float OffsetY);
 
 /** World half extent of the 'tiles' art surface frame of a W x H board (cells 100 uu + wood frame FrameUU). */
 inline FVector2D TilesFrameHalf(int32 Width, int32 Height, float CellUU, float FrameUU) {

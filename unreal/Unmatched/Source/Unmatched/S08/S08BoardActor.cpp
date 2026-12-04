@@ -1139,6 +1139,57 @@ bool AS08BoardActor::PlaceDioramaTrayT2(const FVector2D& FrameHalf, const FVecto
   return true;
 }
 
+bool AS08BoardActor::PlaceDioramaTrayT2Lg(const FVector2D& FrameHalf, const FVector2D& LayoutHalf, float OffsetY,
+                                          const TCHAR* Source, const FString& AssetOverride) {
+  if (!DioramaTray) return false;
+  const FString TargetPath = AssetOverride.IsEmpty() ? FString(S08Diorama::T2LgMeshPath) : AssetOverride;
+  if (TrayT2LgLoadedPath != TargetPath) {
+    TrayT2LgLoadedPath = TargetPath;
+    const S08Diorama::FTrayT2Assets Assets = S08Diorama::LoadTrayT2Lg(TargetPath);
+    TrayT2LgMesh = Assets.Mesh;
+    FS08Trace::Write(FString::Printf(
+        TEXT("ARTPREVIEW diorama tray-t2-lg %s mesh=%s%s"),
+        TrayT2LgMesh ? TEXT("loaded") : TEXT("absent"), *TargetPath,
+        TrayT2LgMesh ? TEXT("") : TEXT(" -> T1 placeholder fallback")));
+  }
+  if (!TrayT2LgMesh) return false;
+  FString BoundsReason;
+  if (!S08Diorama::ValidateLargeCoopTrayBounds(TrayT2LgMesh->GetBoundingBox(), &BoundsReason)) {
+    FS08Trace::Write(FString::Printf(
+        TEXT("ARTPREVIEW diorama tray-t2-lg bounds-invalid mesh=%s reason=%s -> T1 placeholder fallback"),
+        *TrayT2LgMesh->GetPathName(), *BoundsReason));
+    return false;
+  }
+  if (DioramaTray->GetStaticMesh() != TrayT2LgMesh) DioramaTray->SetStaticMesh(TrayT2LgMesh);
+  // Clear any slot-0 override carried over from a previous T1/T2b board so SM_EnvTray_T2_LG keeps its authored PBR MI.
+  DioramaTray->SetMaterial(0, nullptr);
+  float MismatchUU = 0.0f;
+  const S08Diorama::FTrayFit Fit = S08Diorama::FitTrayT2Lg(LayoutHalf, OffsetY, MismatchUU);
+  DioramaTray->SetRelativeLocationAndRotation(FVector(Fit.Location.X, Fit.Location.Y, 0.0),
+                                              FRotator(0.0f, Fit.YawDeg, 0.0f));
+  DioramaTray->SetRelativeScale3D(Fit.Scale);
+  DioramaTray->SetVisibility(true);
+  const FBox Box = TrayT2LgMesh->GetBoundingBox().TransformBy(DioramaTray->GetComponentTransform());
+  const UMaterialInterface* Mi = DioramaTray->GetMaterial(0);
+  const FVector Size = Box.GetSize();
+  const int32 bMatch = MismatchUU <= S08Diorama::T2MatchToleranceUU ? 1 : 0;
+  FS08Trace::Write(FString::Printf(
+      TEXT("ARTPREVIEW diorama tray=%s mi=%s surface=%s yaw=%.1f scale=%.3fx%.3fx%.3f bounds=(%.1f,%.1f,%.1f)..(%.1f,%.1f,%.1f) size=%.1fx%.1fx%.1f topZ=%.1f boardHalf=%.1fx%.1f rimUU=%.1f collision=none kind=%s topHalf=%.1fx%.1f layoutHalf=%.1fx%.1f offset=(%.1f,%.1f) source=%s mismatchUU=%.1f match=%d anisotropy=%.3f lipTopZ=%.1f lipBandUU=%.1f"),
+      *TrayT2LgMesh->GetPathName(), Mi ? *Mi->GetName() : TEXT("-"), S08BoardSurfaceName(ES08BoardSurface::MapImage),
+      Fit.YawDeg, Fit.Scale.X, Fit.Scale.Y, Fit.Scale.Z, Box.Min.X, Box.Min.Y, Box.Min.Z, Box.Max.X, Box.Max.Y,
+      Box.Max.Z, Size.X, Size.Y, Size.Z, S08Diorama::TopZ, FrameHalf.X, FrameHalf.Y,
+      S08Diorama::T2LgMinApronUU(FrameHalf, OffsetY),
+      S08Diorama::TrayT2KindName(S08Diorama::ETrayT2Kind::T2Lg), Fit.WorldHalf.X, Fit.WorldHalf.Y, LayoutHalf.X,
+      LayoutHalf.Y, Fit.Location.X, Fit.Location.Y, Source, MismatchUU, bMatch, Fit.Anisotropy(), Box.Max.Z,
+      S08Diorama::T2RimUU));
+  if (!bMatch) {
+    FS08Trace::Write(FString::Printf(
+        TEXT("ARTPREVIEW diorama tray-t2-lg mismatch layoutHalf=%.1fx%.1f t2LgTop=%.1fx%.1f mismatchUU=%.1f"),
+        LayoutHalf.X, LayoutHalf.Y, S08Diorama::T2LgTopHalfX, S08Diorama::T2LgTopHalfY, MismatchUU));
+  }
+  return true;
+}
+
 void AS08BoardActor::UpdateDioramaTray(const FS08BoardModel& Board) {
   // ENV-MAPS track C: the environment first (it does not need the tray mesh; its layout may carry the tray extents).
   UpdateEnvLayout();
@@ -1172,21 +1223,38 @@ void AS08BoardActor::UpdateDioramaTray(const FS08BoardModel& Board) {
     return;
   }
   if (bMapImageActive) {
-    // ENV-U10 track TRAY: the shared rocky tray T2 (S08Diorama.h) at scale 1 - no stretch, no waiver - centred on the
-    // applied env layout's tray (S08EnvLayout::ApplyTrayT2: its "tray" / apron, traced 'ARTPREVIEW envlayout tray
-    // ... mesh=T2'), else on the shared default (-ArtPreviewNoEnv, no / invalid layout).
+    // ENV-U10 track TRAY + Stage E T2-LG: large co-op 1637x1131 boards (mcminnville-or, point-pleasant) use the
+    // dedicated T2-LG tray (880x570, offsetY -50) with graceful T1 fallback when not yet imported; standard boards use
+    // the shared rocky tray T2/T2b (780x470, offsetY -45) at scale 1.
     const FVector2D Frame = ActiveProfile.Map.FrameHalfUU();
-    FVector2D LayoutHalf(S08Diorama::T2TopHalfX, S08Diorama::T2TopHalfY);
-    float OffsetY = S08Diorama::T2DefaultOffsetY;
-    FString Source = TEXT("default");
-    S08EnvLayout::ApplyTrayT2(EnvRuntime, Frame, LayoutHalf, OffsetY, Source);
-    if (PlaceDioramaTrayT2(Frame, LayoutHalf, OffsetY, *Source)) {
-      HideTrayForConceptPaste();  // ENV-MAPS P7: the painted island replaces the tray in concept mode
-      return;
+    const bool bLargeTray =
+        ActiveProfile.IsLargeCoopBoard() ||
+        EnvRuntime.Layout.Tray.Preset.Equals(S08MapSurfaceSpec::TrayPresetT2Lg, ESearchCase::IgnoreCase) ||
+        ActiveProfile.EffectiveTrayPreset().Equals(S08MapSurfaceSpec::TrayPresetT2Lg, ESearchCase::IgnoreCase);
+    if (bLargeTray) {
+      FVector2D LayoutHalf(S08Diorama::T2LgTopHalfX, S08Diorama::T2LgTopHalfY);
+      float OffsetY = S08Diorama::T2LgDefaultOffsetY;
+      FString Source = TEXT("default");
+      S08EnvLayout::ApplyTrayT2(EnvRuntime, Frame, LayoutHalf, OffsetY, Source, /*bLargeTray=*/true);
+      const FString TrayAssetPath =
+          !EnvRuntime.Layout.Tray.Asset.IsEmpty() ? EnvRuntime.Layout.Tray.Asset : ActiveProfile.EffectiveTrayAsset();
+      if (PlaceDioramaTrayT2Lg(Frame, LayoutHalf, OffsetY, *Source, TrayAssetPath)) {
+        HideTrayForConceptPaste();
+        return;
+      }
+    } else {
+      FVector2D LayoutHalf(S08Diorama::T2TopHalfX, S08Diorama::T2TopHalfY);
+      float OffsetY = S08Diorama::T2DefaultOffsetY;
+      FString Source = TEXT("default");
+      S08EnvLayout::ApplyTrayT2(EnvRuntime, Frame, LayoutHalf, OffsetY, Source, /*bLargeTray=*/false);
+      if (PlaceDioramaTrayT2(Frame, LayoutHalf, OffsetY, *Source)) {
+        HideTrayForConceptPaste();  // ENV-MAPS P7: the painted island replaces the tray in concept mode
+        return;
+      }
     }
-    // T2 not in the build: the ENV-O8 T1 placeholder (explicit waiver, S08Diorama.h) - the Cobble-sized SM_TableBase
-    // stretched non-uniformly around the map + wooden frame (or the layout's outer tray, S08EnvLayout::ApplyTray);
-    // the <= 5 % non-uniformity rule of the tray is waived for this fallback only, and the trace line says so.
+    // T2 / T2-LG not in the build: the ENV-O8 T1 placeholder (explicit waiver, S08Diorama.h) - the Cobble-sized
+    // SM_TableBase stretched non-uniformly around the map + wooden frame (or the layout's outer tray,
+    // S08EnvLayout::ApplyTray); the <= 5 % non-uniformity rule is waived for this fallback only, and traced.
     FVector2D TrayHalf = Frame;
     FVector2D TrayOffset = ActiveProfile.Map.TrayOffsetUU;
     S08EnvLayout::ApplyTray(EnvRuntime, Frame, TrayHalf, TrayOffset);
@@ -2465,7 +2533,8 @@ void AS08BoardActor::BuildMapImageSurface(const FS08BoardModel& Board, const FS0
   // ENV-MAPS P5 track C (gap 9 full): a profile "mapFrame" block replaces both with the heavy modular frame
   // ASSET-MAP-FRAME-002 (same footprint: wood exactly to FrameHalf); not imported -> the bars + brackets below.
   bool bFrameKit = false;
-  if (!ActiveProfile.MapFrame.bSet) MapFrameKitSource = TEXT("bars");
+  const bool bHasFrameSpec = ActiveProfile.MapFrame.bSet || !ActiveProfile.EffectiveFrameAsset().IsEmpty();
+  if (!bHasFrameSpec) MapFrameKitSource = TEXT("bars");
   if (Map.FrameUU > 0.0f) {
     const double F = Map.FrameUU;
     const double SpanX = (Size.X + 2.0 * F) / 100.0;
@@ -2473,7 +2542,7 @@ void AS08BoardActor::BuildMapImageSurface(const FS08BoardModel& Board, const FS0
     const double T = F / 100.0;
     // ENV-MAPS P4 (review gap 9, quick): a profile "frameWood" block puts the frame on the darker M_MapFrameWood.
     UMaterialInterface* FrameWood = MapFrameMaterial();
-    bFrameKit = ActiveProfile.MapFrame.bSet && BuildMapFrame002(FrameWood);
+    bFrameKit = bHasFrameSpec && BuildMapFrame002(FrameWood);
     if (!bFrameKit) {
       for (const FTransform& Bar : {
                FTransform(FRotator::ZeroRotator, FVector(0, Half.Y + F * 0.5, FrameCentreZ), FVector(SpanX, T, 0.14)),
@@ -2551,6 +2620,71 @@ void AS08BoardActor::ClearMapFrameParts() {
 
 bool AS08BoardActor::BuildMapFrame002(UMaterialInterface* Wood) {
   using namespace S08MapSurfaceSpec;
+  // Stage E (Wave 4 large co-op 1637x1131 / explicit frameAsset): try single-mesh custom frame first
+  // (e.g. /Game/EnvKit/MapKitLibrary/Wave34/Frame/SM_MapFrame002_LG); if absent or invalid, fall through cleanly to
+  // the modular 20-piece frame-002 (or cube bars + corners).
+  const FString CustomFramePath = ActiveProfile.EffectiveFrameAsset();
+  if (!CustomFramePath.IsEmpty()) {
+    if (CustomFrameLoadedPath != CustomFramePath) {
+      CustomFrameLoadedPath = CustomFramePath;
+      CustomFrameMesh = nullptr;
+      int32 Dot = INDEX_NONE;
+      const FString PackagePath =
+          CustomFramePath.FindChar(TEXT('.'), Dot) ? CustomFramePath.Left(Dot) : CustomFramePath;
+      const bool bMayExist =
+          FPlatformProperties::RequiresCookedData() || FPackageName::DoesPackageExist(PackagePath);
+      if (bMayExist) {
+        CustomFrameMesh = LoadObject<UStaticMesh>(nullptr, *CustomFramePath, nullptr, LOAD_NoWarn);
+      }
+    }
+    if (CustomFrameMesh) {
+      FString BoundsReason;
+      const bool bBoundsOk = !ActiveProfile.IsLargeCoopBoard() ||
+                             S08ValidateLargeCoopFrameBounds(CustomFrameMesh->GetBoundingBox(), &BoundsReason);
+      if (bBoundsOk) {
+        UStaticMeshComponent* Part = NewObject<UStaticMeshComponent>(
+            this, MakeUniqueObjectName(this, UStaticMeshComponent::StaticClass(), FName(TEXT("MapFrame_Single"))));
+        Part->SetupAttachment(RootComponent);
+        Part->SetStaticMesh(CustomFrameMesh);
+        Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Part->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
+        Part->SetGenerateOverlapEvents(false);
+        Part->SetCanEverAffectNavigation(false);
+        Part->SetRelativeTransform(FTransform::Identity);
+        // Preserve authored PBR materials on SM_MapFrame002_LG when present; fill empty slots with frame wood/iron.
+        const int32 WoodIndex = Part->GetMaterialIndex(FName(Frame002WoodSlot));
+        if (WoodIndex != INDEX_NONE && !Part->GetMaterial(WoodIndex) && Wood) {
+          Part->SetMaterial(WoodIndex, Wood);
+        }
+        const int32 IronIndex = Part->GetMaterialIndex(FName(Frame002IronSlot));
+        if (IronIndex != INDEX_NONE && !Part->GetMaterial(IronIndex)) {
+          if (!Frame002Iron) {
+            Frame002Iron = LoadObject<UMaterialInterface>(nullptr, Frame002IronMaterialPath, nullptr, LOAD_NoWarn);
+          }
+          if (Frame002Iron) Part->SetMaterial(IronIndex, Frame002Iron);
+        }
+        Part->RegisterComponent();
+        MapFrameParts.Add(Part);
+        MapFrameKitSource = ActiveProfile.IsLargeCoopBoard() ? FString(Frame002LgKit) : FString(TEXT("custom-frame"));
+        const FBox Box = CustomFrameMesh->GetBoundingBox();
+        FS08Trace::Write(FString::Printf(
+            TEXT("ARTPREVIEW map frame kit=%s parts=1 mesh=%s bounds=(%.2f,%.2f,%.2f)..(%.2f,%.2f,%.2f) replaces=bars+corners"),
+            *MapFrameKitSource, *CustomFrameMesh->GetPathName(), Box.Min.X, Box.Min.Y, Box.Min.Z, Box.Max.X, Box.Max.Y,
+            Box.Max.Z));
+        return true;
+      }
+      FS08Trace::Write(FString::Printf(
+          TEXT("ARTPREVIEW map frame custom=%s bounds-invalid reason=%s -> fallback to modular frame-002"),
+          *CustomFrameMesh->GetPathName(), *BoundsReason));
+    } else {
+      FS08Trace::Write(FString::Printf(
+          TEXT("ARTPREVIEW map frame custom=%s absent -> fallback to modular frame-002"), *CustomFramePath));
+    }
+    if (!ActiveProfile.MapFrame.bSet) {
+      MapFrameKitSource = TEXT("missing");
+      return false;
+    }
+  }
   const ES08FrameModule Modules[] = {ES08FrameModule::Corner, ES08FrameModule::SegA, ES08FrameModule::SegB,
                                      ES08FrameModule::SegMid};
   if (!bFrame002Tried) {

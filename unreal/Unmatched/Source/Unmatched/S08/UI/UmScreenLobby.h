@@ -49,6 +49,7 @@ class UCanvasPanel;
 class UEditableTextBox;
 class UImage;
 class UScrollBox;
+class USizeBox;
 class UTextBlock;
 class UUmBoardChip;
 class UUmButton;
@@ -82,6 +83,36 @@ inline const TCHAR* const SherwoodId = TEXT("c21e8cafc978d16d3f55accd4");
 inline const TCHAR* const SohoId = TEXT("cc92745cc858c94223a24c9be");
 inline const TCHAR* const BoardIds[] = {MarmorealId, SarpedonId, BaskervilleId, SherwoodId, SohoId};
 inline constexpr int32 BoardCount = UE_ARRAY_COUNT(BoardIds);
+
+/** Stage E 29-board lobby/room catalog entry discovered dynamically from S08ArtBoardProfiles.json. */
+struct UNMATCHED_API FBoardCatalogEntry {
+  FString BoardId;
+  FString ProfileId;
+  FString Key;
+  FString MapAssetName;
+  FString DisplayNameEn;
+  FString DisplayNameRu;
+  FString Wave;
+  FString Category;
+  int32 MaxPlayers = 4;
+  bool bIsCoop = false;
+  FString TrayPreset;
+  FString ThumbTexturePath;
+  FString BaseColorPath;
+  FString ShortBaseColorPath;
+};
+
+/** Discovers every map-image board profile from S08ArtBoardProfiles.json (or ProfilesPath override); falls back
+ *  cleanly to the 5 built-in Wave-1 boards only when the config file cannot be read. */
+UNMATCHED_API TArray<FBoardCatalogEntry> DiscoverBoardCatalog(const FString& ProfilesPath = FString());
+/** Cached board catalog (all 29 profiled boards in S08ArtBoardProfiles.json order; indices 0..4 match BoardIds). */
+UNMATCHED_API const TArray<FBoardCatalogEntry>& GetBoardCatalog();
+UNMATCHED_API const FBoardCatalogEntry* FindCatalogEntry(const FString& BoardId);
+UNMATCHED_API int32 CatalogCount();
+/** Short player/co-op badge text (e.g. "2P", "4P", "4P · CO-OP"). */
+UNMATCHED_API FString BoardBadgeText(const FBoardCatalogEntry& Entry);
+/** Full metadata subtitle (e.g. "Wave 4 · Tales to Amaze · 4P · CO-OP"). */
+UNMATCHED_API FString BoardMetaText(const FBoardCatalogEntry& Entry);
 
 UNMATCHED_API int32 BoardIndex(const FString& Id);
 UNMATCHED_API bool IsBoardAvailable(const TMap<FString, FString>& Names, const FString& Id,
@@ -193,6 +224,8 @@ class UNMATCHED_API UUmScreenLobby : public UUmScreenBase {
   int32 GetUnavailableCount() const;
   UUmLobbyGameRow* GetRow(int32 Index) const;
   UUmBoardChip* GetBoardChip(int32 Index) const;
+  int32 GetBoardChipCount() const { return Boards.Num(); }
+  int32 GetVisibleBoardCount() const;
   bool IsRecoverVisible() const { return bRecover; }
   bool IsSkeletonShown() const;
   bool IsCreateSpinnerShown() const;
@@ -249,6 +282,9 @@ class UNMATCHED_API UUmScreenLobby : public UUmScreenBase {
   UPROPERTY(BlueprintReadOnly, Category = "Um Screen", meta = (BindWidgetOptional)) TObjectPtr<US08AnimatedIconWidget> CodeErrorIcon;
 
   UPROPERTY() TArray<TObjectPtr<UUmLobbyGameRow>> RowPool;
+  UPROPERTY() TObjectPtr<UScrollBox> BoardChipsScroll;
+  UPROPERTY() TObjectPtr<USizeBox> BoardChipsBox;
+  UPROPERTY() TObjectPtr<UCanvasPanel> BoardChipsGrid;
   UPROPERTY() TArray<TObjectPtr<UUmBoardChip>> Boards;
   UPROPERTY() TArray<TObjectPtr<UBorder>> CellBoxes;
   UPROPERTY() TArray<TObjectPtr<UTextBlock>> CellChars;
@@ -282,8 +318,9 @@ class UNMATCHED_API UUmScreenLobby : public UUmScreenBase {
   TArray<FUmLobbyRowModel> RowModels;
   EUmLobbyMode Mode = EUmLobbyMode::OneVOne;
   FString BoardId = FString(UmLobby::MarmorealId);
-  FString BoardNames[UmLobby::BoardCount];
-  bool BoardAvailable[UmLobby::BoardCount] = {true, true};
+  TArray<FString> CatalogBoardIds;
+  TArray<FString> BoardNames;
+  TArray<bool> BoardAvailable;
   bool bCreateTouched = false;
   bool bCreateBusy = false;
   bool bCreateError = false;

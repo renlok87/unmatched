@@ -64,10 +64,12 @@ bool UUmBoardCard::Initialize() {
 void UUmBoardCard::Setup(const FString& InBoardId, const FString& InName) {
   BoardId = InBoardId;
   if (NameText) NameText->SetText(FText::FromString(InName));
-  ThumbTexture = nullptr;
-  const FString Path = UmBoardChip::ThumbPath(BoardId);
-  if (!Path.IsEmpty()) ThumbTexture = LoadObject<UTexture2D>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
-  if (!ThumbTexture) UE_LOG(LogTemp, Log, TEXT("BOARDTHUMB missing=%s board=%s show=room"), Path.IsEmpty() ? TEXT("-") : *Path, *BoardId);
+  FString ResolvedPath;
+  ThumbTexture = UmBoardChip::LoadThumbTexture(BoardId, &ResolvedPath);
+  if (!ThumbTexture) {
+    const FString Path = UmBoardChip::ThumbPath(BoardId);
+    UE_LOG(LogTemp, Log, TEXT("BOARDTHUMB missing=%s board=%s show=room"), Path.IsEmpty() ? TEXT("-") : *Path, *BoardId);
+  }
   if (Thumb) {
     if (ThumbTexture) Thumb->SetBrushFromTexture(ThumbTexture, false);
     Vis(Thumb, ThumbTexture != nullptr);

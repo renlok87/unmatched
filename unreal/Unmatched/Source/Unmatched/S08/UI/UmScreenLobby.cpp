@@ -1,6 +1,7 @@
 // VS-7 SC-08...SC-13: LOBBY - see UmScreenLobby.h.
 #include "UmScreenLobby.h"
 #include "../S08ArtLook.h"
+#include "../S08BoardArt.h"
 
 #include "../S08AnimatedIconWidget.h"
 #include "../S08IconMotion.h"
@@ -20,6 +21,7 @@
 #include "Components/Image.h"
 #include "Components/NamedSlot.h"
 #include "Components/ScrollBox.h"
+#include "Components/SizeBox.h"
 #include "Components/TextBlock.h"
 #include "Components/VerticalBox.h"
 #include "Components/VerticalBoxSlot.h"
@@ -38,13 +40,228 @@ UClass* UUmScreenLobby::WidgetClass() { return UmGameHudSlots::WbpOrNative(UUmSc
 // ------------------------------------------------------------------------------------------------ the model
 
 namespace UmLobby {
+namespace {
+struct FKnownBoardMeta {
+  const TCHAR* ProfileId;
+  const TCHAR* Key;
+  const TCHAR* NameEn;
+  const TCHAR* NameRu;
+  const TCHAR* Wave;
+  const TCHAR* Category;
+  int32 MaxPlayers;
+  bool bIsCoop;
+  const TCHAR* DedicatedThumb;
+};
+
+const FKnownBoardMeta* FindKnownBoardMeta(const FString& ProfileId) {
+  static const FKnownBoardMeta Table[] = {
+      {TEXT("marmoreal-original"), TEXT("marmoreal"), TEXT("Marmoreal"), TEXT("Мармореаль"),
+       TEXT("Wave 1"), TEXT("Battle of Legends Vol. 1"), 4, false,
+       TEXT("/Game/S08/UI/Boards/T_BoardThumb_marmoreal.T_BoardThumb_marmoreal")},
+      {TEXT("sarpedon-original"), TEXT("sarpedon"), TEXT("Sarpedon"), TEXT("Сарпедон"),
+       TEXT("Wave 1"), TEXT("Battle of Legends Vol. 1"), 4, false,
+       TEXT("/Game/S08/UI/Boards/T_BoardThumb_sarpedon.T_BoardThumb_sarpedon")},
+      {TEXT("baskerville-manor-authored"), TEXT("baskerville_manor"), TEXT("Baskerville Manor"),
+       TEXT("Поместье Баскервилей"), TEXT("Wave 1"), TEXT("Cobble & Fog"), 4, false,
+       TEXT("/Game/S08/UI/Boards/T_BoardThumb_baskerville_manor")},
+      {TEXT("sherwood-forest-authored"), TEXT("sherwood_forest"), TEXT("Sherwood Forest"),
+       TEXT("Шервудский лес"), TEXT("Wave 1"), TEXT("Robin Hood vs. Bigfoot"), 2, false,
+       TEXT("/Game/S08/UI/Boards/T_BoardThumb_sherwood_forest")},
+      {TEXT("soho-authored"), TEXT("soho"), TEXT("Soho"), TEXT("Сохо"),
+       TEXT("Wave 1"), TEXT("Cobble & Fog"), 4, false,
+       TEXT("/Game/S08/UI/Boards/T_BoardThumb_soho")},
+      {TEXT("azuchi-castle-authored"), TEXT("azuchi_castle"), TEXT("Azuchi Castle"), TEXT("Замок Адзути"),
+       TEXT("Wave 2"), TEXT("Sun's Origin"), 2, false, nullptr},
+      {TEXT("venice-authored"), TEXT("venice"), TEXT("Venice"), TEXT("Венеция"),
+       TEXT("Wave 2"), TEXT("Slings & Arrows"), 4, false, nullptr},
+      {TEXT("globe-theatre-authored"), TEXT("globe_theatre"), TEXT("The Globe Theatre"), TEXT("Театр «Глобус»"),
+       TEXT("Wave 2"), TEXT("Slings & Arrows"), 4, false, nullptr},
+      {TEXT("yukon-authored"), TEXT("yukon"), TEXT("Yukon"), TEXT("Юкон"),
+       TEXT("Wave 2"), TEXT("Robin Hood vs. Bigfoot"), 2, false, nullptr},
+      {TEXT("yukon-1900-klondike"), TEXT("yukon_1900_klondike"), TEXT("Yukon 1900 (Klondike)"),
+       TEXT("Юкон 1900 (Клондайк)"), TEXT("Wave 2"), TEXT("Klondike"), 2, false, nullptr},
+      {TEXT("heorot-authored"), TEXT("heorot"), TEXT("Heorot"), TEXT("Хеорот"),
+       TEXT("Wave 3"), TEXT("Little Red vs. Beowulf"), 2, false, nullptr},
+      {TEXT("hanging-gardens-authored"), TEXT("hanging_gardens"), TEXT("Hanging Gardens"), TEXT("Висячие сады"),
+       TEXT("Wave 3"), TEXT("Battle of Legends Vol. 2"), 4, false, nullptr},
+      {TEXT("king-solomons-mine-authored"), TEXT("king_solomons_mine"), TEXT("King Solomon's Mine"),
+       TEXT("Копи царя Соломона"), TEXT("Wave 3"), TEXT("Houdini vs. The Genie"), 2, false, nullptr},
+      {TEXT("raptor-paddock-authored"), TEXT("raptor_paddock"), TEXT("Raptor Paddock"), TEXT("Загон велоцирапторов"),
+       TEXT("Wave 3"), TEXT("Jurassic Park"), 2, false, nullptr},
+      {TEXT("t-rex-paddock-authored"), TEXT("t_rex_paddock"), TEXT("T. Rex Paddock"), TEXT("Загон тираннозавра"),
+       TEXT("Wave 3"), TEXT("Jurassic Park"), 2, false, nullptr},
+      {TEXT("hells-kitchen-authored"), TEXT("hells_kitchen"), TEXT("Hell's Kitchen"), TEXT("Адская кухня"),
+       TEXT("Wave 3"), TEXT("Marvel: Hell's Kitchen"), 4, false, nullptr},
+      {TEXT("helicarrier-authored"), TEXT("helicarrier"), TEXT("Helicarrier"), TEXT("Хеликэрриер"),
+       TEXT("Wave 3"), TEXT("Marvel: Redemption Row"), 4, false, nullptr},
+      {TEXT("navy-pier-authored"), TEXT("navy_pier"), TEXT("Navy Pier"), TEXT("Нейви-Пир"),
+       TEXT("Wave 3"), TEXT("Marvel: For King & Country"), 4, false, nullptr},
+      {TEXT("sanctum-sanctorum-authored"), TEXT("sanctum_sanctorum"), TEXT("Sanctum Sanctorum"),
+       TEXT("Санктум Санкторум"), TEXT("Wave 3"), TEXT("Marvel: Brains & Brawn"), 4, false, nullptr},
+      {TEXT("the-raft-authored"), TEXT("the_raft"), TEXT("The Raft"), TEXT("Рафт"),
+       TEXT("Wave 3"), TEXT("Marvel: Redemption Row"), 4, false, nullptr},
+      {TEXT("kaer-morhen-authored"), TEXT("kaer_morhen"), TEXT("Kaer Morhen"), TEXT("Каэр Морхен"),
+       TEXT("Wave 3"), TEXT("The Witcher: Steel & Silver"), 4, false, nullptr},
+      {TEXT("fayrlund-forest-authored"), TEXT("fayrlund_forest"), TEXT("Fayrlund Forest"), TEXT("Лес Фэйрлунд"),
+       TEXT("Wave 3"), TEXT("The Witcher: Steel & Silver"), 4, false, nullptr},
+      {TEXT("streets-of-novigrad-authored"), TEXT("streets_of_novigrad"), TEXT("Streets of Novigrad"),
+       TEXT("Улицы Новиграда"), TEXT("Wave 3"), TEXT("The Witcher: Realms Fall"), 4, false, nullptr},
+      {TEXT("naglfar-authored"), TEXT("naglfar"), TEXT("Naglfar"), TEXT("Нагльфар"),
+       TEXT("Wave 3"), TEXT("The Witcher: Realms Fall"), 4, false, nullptr},
+      {TEXT("sunnydale-high-authored"), TEXT("sunnydale_high"), TEXT("Sunnydale High"), TEXT("Школа Саннидейл"),
+       TEXT("Wave 3"), TEXT("Buffy the Vampire Slayer"), 4, false, nullptr},
+      {TEXT("the-bronze-authored"), TEXT("the_bronze"), TEXT("The Bronze"), TEXT("Бронза"),
+       TEXT("Wave 3"), TEXT("Buffy the Vampire Slayer"), 4, false, nullptr},
+      {TEXT("santas-workshop-authored"), TEXT("santas_workshop"), TEXT("Santa's Workshop"), TEXT("Мастерская Санты"),
+       TEXT("Wave 3"), TEXT("Battle of Legends Vol. 3"), 4, false, nullptr},
+      {TEXT("mcminnville-or-authored"), TEXT("mcminnville_or"), TEXT("McMinnville, OR"),
+       TEXT("Макминнвилл, Орегон"), TEXT("Wave 4"), TEXT("Tales to Amaze"), 4, true, nullptr},
+      {TEXT("point-pleasant-authored"), TEXT("point_pleasant"), TEXT("Point Pleasant"), TEXT("Пойнт-Плезант"),
+       TEXT("Wave 4"), TEXT("Tales to Amaze"), 4, true, nullptr},
+  };
+  for (const FKnownBoardMeta& Row : Table) {
+    if (ProfileId.Equals(Row.ProfileId, ESearchCase::IgnoreCase)) return &Row;
+  }
+  return nullptr;
+}
+
+FString DeriveBoardKey(const FString& ProfileId) {
+  FString Slug = ProfileId.ToLower();
+  Slug.RemoveFromEnd(TEXT("-authored"));
+  Slug.RemoveFromEnd(TEXT("-original"));
+  return Slug.Replace(TEXT("-"), TEXT("_"));
+}
+
+FString DeriveDisplayName(const FS08BoardArtProfile& Profile) {
+  if (!Profile.Map.Name.IsEmpty()) {
+    FString Spaced;
+    const FString& Name = Profile.Map.Name;
+    for (int32 I = 0; I < Name.Len(); ++I) {
+      if (I > 0 && FChar::IsUpper(Name[I]) && FChar::IsLower(Name[I - 1])) {
+        Spaced.AppendChar(TEXT(' '));
+      }
+      Spaced.AppendChar(Name[I]);
+    }
+    return Spaced;
+  }
+  return Profile.Id;
+}
+
+TArray<FBoardCatalogEntry> BuiltinFallbackCatalog() {
+  TArray<FBoardCatalogEntry> Out;
+  const TCHAR* Profiles[BoardCount] = {
+      TEXT("marmoreal-original"), TEXT("sarpedon-original"), TEXT("baskerville-manor-authored"),
+      TEXT("sherwood-forest-authored"), TEXT("soho-authored")};
+  const TCHAR* MapNames[BoardCount] = {
+      TEXT("Marmoreal"), TEXT("Sarpedon"), TEXT("BaskervilleManor"), TEXT("SherwoodForest"), TEXT("Soho")};
+  for (int32 I = 0; I < BoardCount; ++I) {
+    FBoardCatalogEntry E;
+    E.BoardId = BoardIds[I];
+    E.ProfileId = Profiles[I];
+    E.MapAssetName = MapNames[I];
+    E.BaseColorPath = FString::Printf(TEXT("/Game/EnvMaps/%s/T_%s_Map_BC_4K"), MapNames[I], MapNames[I]);
+    E.ShortBaseColorPath = FString::Printf(TEXT("/Game/EnvMaps/%s/T_%s_BC"), MapNames[I], MapNames[I]);
+    E.TrayPreset = S08MapSurfaceSpec::TrayPresetT2;
+    if (const FKnownBoardMeta* M = FindKnownBoardMeta(E.ProfileId)) {
+      E.Key = M->Key;
+      E.DisplayNameEn = M->NameEn;
+      E.DisplayNameRu = M->NameRu;
+      E.Wave = M->Wave;
+      E.Category = M->Category;
+      E.MaxPlayers = M->MaxPlayers;
+      E.bIsCoop = M->bIsCoop;
+      E.ThumbTexturePath = M->DedicatedThumb ? FString(M->DedicatedThumb) : E.BaseColorPath;
+    }
+    Out.Add(MoveTemp(E));
+  }
+  return Out;
+}
+}  // namespace
+
+TArray<FBoardCatalogEntry> DiscoverBoardCatalog(const FString& ProfilesPath) {
+  const FString Path = ProfilesPath.IsEmpty() ? FS08BoardArtData::DefaultPath() : ProfilesPath;
+  FS08BoardArtData Data;
+  TArray<FString> Errors;
+  if (!Data.LoadFile(Path, Errors)) {
+    return BuiltinFallbackCatalog();
+  }
+  TArray<FBoardCatalogEntry> Out;
+  TSet<FString> SeenIds;
+  for (const FS08BoardArtProfile& B : Data.Boards) {
+    if (B.Surface != ES08BoardSurface::MapImage || !B.Map.bSet || B.MatchBoardIds.IsEmpty()) continue;
+    const FString Bid = B.MatchBoardIds[0];
+    if (Bid.IsEmpty() || SeenIds.Contains(Bid)) continue;
+    SeenIds.Add(Bid);
+
+    FBoardCatalogEntry E;
+    E.BoardId = Bid;
+    E.ProfileId = B.Id;
+    E.MapAssetName = B.Map.Name;
+    E.BaseColorPath = B.Map.BaseColorPath;
+    E.ShortBaseColorPath = FString::Printf(TEXT("/Game/EnvMaps/%s/T_%s_BC"), *B.Map.Name, *B.Map.Name);
+    E.bIsCoop = B.IsLargeCoopBoard();
+    E.TrayPreset = B.EffectiveTrayPreset();
+
+    if (const FKnownBoardMeta* M = FindKnownBoardMeta(B.Id)) {
+      E.Key = M->Key;
+      E.DisplayNameEn = M->NameEn;
+      E.DisplayNameRu = M->NameRu;
+      E.Wave = M->Wave;
+      E.Category = M->Category;
+      E.MaxPlayers = M->MaxPlayers;
+      E.bIsCoop = M->bIsCoop || B.IsLargeCoopBoard();
+      E.ThumbTexturePath = M->DedicatedThumb ? FString(M->DedicatedThumb)
+                                             : (!E.BaseColorPath.IsEmpty() ? E.BaseColorPath : E.ShortBaseColorPath);
+    } else {
+      E.Key = DeriveBoardKey(B.Id);
+      E.DisplayNameEn = DeriveDisplayName(B);
+      E.DisplayNameRu = E.DisplayNameEn;
+      E.Wave = E.bIsCoop ? TEXT("Wave 4") : TEXT("Wave 3");
+      E.Category = E.bIsCoop ? TEXT("Co-op") : TEXT("Unmatched");
+      E.MaxPlayers = B.Map.SrcSizePx.Y <= 760 ? 2 : 4;
+      E.ThumbTexturePath = !E.BaseColorPath.IsEmpty() ? E.BaseColorPath : E.ShortBaseColorPath;
+    }
+    Out.Add(MoveTemp(E));
+  }
+  return Out.IsEmpty() ? BuiltinFallbackCatalog() : Out;
+}
+
+const TArray<FBoardCatalogEntry>& GetBoardCatalog() {
+  static TArray<FBoardCatalogEntry> Cached;
+  if (Cached.IsEmpty()) Cached = DiscoverBoardCatalog();
+  return Cached;
+}
+
+const FBoardCatalogEntry* FindCatalogEntry(const FString& BoardId) {
+  for (const FBoardCatalogEntry& E : GetBoardCatalog()) {
+    if (E.BoardId == BoardId) return &E;
+  }
+  return nullptr;
+}
+
+int32 CatalogCount() { return GetBoardCatalog().Num(); }
+
+FString BoardBadgeText(const FBoardCatalogEntry& Entry) {
+  if (Entry.bIsCoop) return FString::Printf(TEXT("%dP · CO-OP"), Entry.MaxPlayers);
+  return FString::Printf(TEXT("%dP"), Entry.MaxPlayers);
+}
+
+FString BoardMetaText(const FBoardCatalogEntry& Entry) {
+  TArray<FString> Parts;
+  if (!Entry.Wave.IsEmpty()) Parts.Add(Entry.Wave);
+  if (!Entry.Category.IsEmpty()) Parts.Add(Entry.Category);
+  Parts.Add(BoardBadgeText(Entry));
+  return FString::Join(Parts, TEXT(" · "));
+}
+
 FString AiBotName() { return UmText::Get(EUmTable::Screens, TEXT("screens.ai.name")).ToString(); }
 FString MarmorealName() { return UmText::Get(EUmTable::Screens, TEXT("screens.board.marmoreal")).ToString(); }
 FString SarpedonName() { return UmText::Get(EUmTable::Screens, TEXT("screens.board.sarpedon")).ToString(); }
 
 int32 BoardIndex(const FString& Id) {
-  for (int32 I = 0; I < BoardCount; ++I) {
-    if (Id == BoardIds[I]) return I;
+  const TArray<FBoardCatalogEntry>& Catalog = GetBoardCatalog();
+  for (int32 I = 0; I < Catalog.Num(); ++I) {
+    if (Catalog[I].BoardId == Id) return I;
   }
   return INDEX_NONE;
 }
@@ -55,11 +272,9 @@ bool IsBoardAvailable(const TMap<FString, FString>& Names, const FString& Id, co
 }
 
 const TCHAR* BoardKey(const FString& Id) {
-  static const TCHAR* Keys[] = {TEXT("marmoreal"), TEXT("sarpedon"), TEXT("baskerville_manor"), TEXT("sherwood_forest"),
-                               TEXT("soho")};
-  static_assert(UE_ARRAY_COUNT(Keys) == BoardCount);
+  const TArray<FBoardCatalogEntry>& Catalog = GetBoardCatalog();
   const int32 I = BoardIndex(Id);
-  return I == INDEX_NONE ? TEXT("other") : Keys[I];
+  return Catalog.IsValidIndex(I) ? *Catalog[I].Key : TEXT("other");
 }
 
 FString BoardName(const FString& Id) {
@@ -68,6 +283,10 @@ FString BoardName(const FString& Id) {
   if (Id == BaskervilleId) return UmText::Get(EUmTable::Screens, TEXT("screens.board.baskerville")).ToString();
   if (Id == SherwoodId) return UmText::Get(EUmTable::Screens, TEXT("screens.board.sherwood")).ToString();
   if (Id == SohoId) return UmText::Get(EUmTable::Screens, TEXT("screens.board.soho")).ToString();
+  if (const FBoardCatalogEntry* Entry = FindCatalogEntry(Id)) {
+    const bool bRu = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName() == TEXT("ru");
+    return (bRu && !Entry->DisplayNameRu.IsEmpty()) ? Entry->DisplayNameRu : Entry->DisplayNameEn;
+  }
   return Id;
 }
 
@@ -342,10 +561,26 @@ void UUmScreenLobby::BuildCodeParts() {
 
 void UUmScreenLobby::BuildBoardChips() {
   if (!BoardChips || !WidgetTree || !Boards.IsEmpty()) return;
-  for (int32 I = 0; I < UmLobby::BoardCount; ++I) {
-    UUmBoardChip* Chip = WidgetTree->ConstructWidget<UUmBoardChip>(UUmBoardChip::StaticClass(), FName(*FString::Printf(TEXT("BoardChip%d"), I)));
-    BoardChips->AddChild(Chip);
-    Chip->Setup(UmLobby::BoardIds[I], FText::FromString(BoardNames[I]));
+  if (!BoardChipsScroll) {
+    BoardChipsScroll = WidgetTree->ConstructWidget<UScrollBox>(UScrollBox::StaticClass(), FName(TEXT("BoardChipsScroll")));
+    BoardChipsScroll->SetAllowOverscroll(false);
+    BoardChipsScroll->SetClipping(EWidgetClipping::ClipToBounds);
+    BoardChips->AddChild(BoardChipsScroll);
+  }
+  if (!BoardChipsBox) {
+    BoardChipsBox = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass(), FName(TEXT("BoardChipsBox")));
+    BoardChipsScroll->AddChild(BoardChipsBox);
+  }
+  if (!BoardChipsGrid) {
+    BoardChipsGrid = WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), FName(TEXT("BoardChipsGrid")));
+    BoardChipsGrid->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+    BoardChipsBox->AddChild(BoardChipsGrid);
+  }
+  for (int32 I = 0; I < CatalogBoardIds.Num(); ++I) {
+    UUmBoardChip* Chip = WidgetTree->ConstructWidget<UUmBoardChip>(UUmBoardChip::StaticClass(),
+                                                                   FName(*FString::Printf(TEXT("BoardChip%d"), I)));
+    BoardChipsGrid->AddChild(Chip);
+    Chip->Setup(CatalogBoardIds[I], FText::FromString(BoardNames[I]));
     Boards.Add(Chip);
   }
 }
@@ -356,7 +591,16 @@ bool UUmScreenLobby::Initialize() {
   if (!bFirst || !WidgetTree) return bFirst;
   SetUiId(TEXT("UI-SCR-LOBBY"));
   SetScreenState(FName(TEXT("loading")));
-  for (int32 I = 0; I < UmLobby::BoardCount; ++I) BoardNames[I] = UmLobby::BoardName(UmLobby::BoardIds[I]);
+  const TArray<UmLobby::FBoardCatalogEntry>& Catalog = UmLobby::GetBoardCatalog();
+  CatalogBoardIds.Reset(Catalog.Num());
+  BoardNames.Reset(Catalog.Num());
+  BoardAvailable.Reset(Catalog.Num());
+  const TMap<FString, FString> EmptyNames;
+  for (const UmLobby::FBoardCatalogEntry& Entry : Catalog) {
+    CatalogBoardIds.Add(Entry.BoardId);
+    BoardNames.Add(UmLobby::BoardName(Entry.BoardId));
+    BoardAvailable.Add(UmLobby::IsBoardAvailable(EmptyNames, Entry.BoardId));
+  }
   BindParts();
   const UUmHudTheme& Theme = UUmHudTheme::Get();
   const float ScalePx = UmHudScale::Current().PxPerSu();
@@ -445,7 +689,7 @@ bool UUmScreenLobby::HasAllParts(FString* OutMissing) const {
   Need(CodeJoinButton, TEXT("CodeJoinButton"));
   Need(CodeError, TEXT("CodeError"));
   Need(RecoverButton, TEXT("RecoverButton"));
-  if (Boards.Num() != UmLobby::BoardCount) Missing.Add(TEXT("BoardChips"));
+  if (Boards.Num() < UmLobby::BoardCount || Boards.Num() != CatalogBoardIds.Num()) Missing.Add(TEXT("BoardChips"));
   if (CellBoxes.Num() != UmLobby::CodeLength) Missing.Add(TEXT("CodeCells[6]"));
   if (OutMissing) *OutMissing = FString::Join(Missing, TEXT(","));
   return Missing.Num() == 0;
@@ -548,16 +792,26 @@ void UUmScreenLobby::Layout() {
   constexpr float Gap = 8.0f;
   int32 Available = 0;
   for (const bool bAvailable : BoardAvailable) Available += bAvailable ? 1 : 0;
-  const bool bTwoRows = Available >= 4 && TilesH >= 180.0f;
-  const int32 ColCount = bTwoRows ? (Available + 1) / 2 : FMath::Max(1, Available);
-  const int32 RowCount = bTwoRows ? 2 : 1;
-  const float TileW = Available > 0 ? (Iw - (ColCount - 1) * Gap) / ColCount : 0.0f;
-  const float TileH = (TilesH - (RowCount - 1) * Gap) / RowCount;
   P(BoardChips, Cr.X + 16.0f, TilesY, Iw, TilesH);
+  const bool bScrollGrid = Available > 5;
+  const int32 ColCount = bScrollGrid ? (bClassS ? 2 : 3) : (Available >= 4 && TilesH >= 180.0f ? (Available + 1) / 2 : FMath::Max(1, Available));
+  const int32 RowCount = bScrollGrid ? FMath::DivideAndRoundUp(FMath::Max(1, Available), ColCount) : (Available >= 4 && TilesH >= 180.0f ? 2 : 1);
+  const float GridW = bScrollGrid ? FMath::Max(120.0f, Iw - 14.0f) : Iw;
+  const float TileW = Available > 0 ? (GridW - (ColCount - 1) * Gap) / ColCount : 0.0f;
+  const float TileH = bScrollGrid ? (bClassS ? 112.0f : 114.0f) : (TilesH - (RowCount - 1) * Gap) / RowCount;
+  const float TotalGridH = bScrollGrid ? (RowCount * TileH + FMath::Max(0, RowCount - 1) * Gap) : TilesH;
+  if (BoardChipsScroll) {
+    UmLbPlace(BoardChipsScroll, FVector2D::ZeroVector, FVector2D(Iw, TilesH));
+    BoardChipsScroll->SetScrollBarVisibility(bScrollGrid ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
+  }
+  if (BoardChipsBox) {
+    BoardChipsBox->SetWidthOverride(GridW);
+    BoardChipsBox->SetHeightOverride(FMath::Max(TilesH, TotalGridH));
+  }
   int32 VisibleIdx = 0;
   for (int32 I = 0; I < Boards.Num(); ++I) {
     UUmBoardChip* Board = Boards[I];
-    const bool bAvailable = BoardAvailable[I];
+    const bool bAvailable = BoardAvailable.IsValidIndex(I) && BoardAvailable[I];
     Board->SetVisibility(bAvailable ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
     if (!bAvailable) continue;
     const int32 Col = VisibleIdx % ColCount;
@@ -636,8 +890,8 @@ void UUmScreenLobby::SetNickname(const FString& Name) {
 void UUmScreenLobby::SetBoardNames(const TMap<FString, FString>& Names) {
   if (!UmLobby::IsBoardAvailable(Names, BoardId)) BoardId = UmLobby::MarmorealId;
   bool bLayoutChanged = false;
-  for (int32 I = 0; I < Boards.Num(); ++I) {
-    const TCHAR* Id = UmLobby::BoardIds[I];
+  for (int32 I = 0; I < Boards.Num() && I < CatalogBoardIds.Num(); ++I) {
+    const FString& Id = CatalogBoardIds[I];
     const bool bAvailable = UmLobby::IsBoardAvailable(Names, Id);
     bLayoutChanged |= BoardAvailable[I] != bAvailable;
     BoardAvailable[I] = bAvailable;
@@ -752,6 +1006,11 @@ int32 UUmScreenLobby::GetUnavailableCount() const {
 }
 UUmLobbyGameRow* UUmScreenLobby::GetRow(int32 Index) const { return RowPool.IsValidIndex(Index) && Index < RowModels.Num() ? RowPool[Index].Get() : nullptr; }
 UUmBoardChip* UUmScreenLobby::GetBoardChip(int32 Index) const { return Boards.IsValidIndex(Index) ? Boards[Index].Get() : nullptr; }
+int32 UUmScreenLobby::GetVisibleBoardCount() const {
+  int32 Count = 0;
+  for (const bool bAvail : BoardAvailable) Count += bAvail ? 1 : 0;
+  return Count;
+}
 bool UUmScreenLobby::IsSkeletonShown() const { return Skeleton && Skeleton->IsShown(); }
 bool UUmScreenLobby::IsCreateSpinnerShown() const { return CreateSpinner && CreateSpinner->IsShown(); }
 FString UUmScreenLobby::GetCreateLabel() const { return CreateButton ? CreateButton->GetModel().Label.ToString() : FString(); }

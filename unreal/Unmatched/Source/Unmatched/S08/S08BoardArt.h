@@ -137,6 +137,19 @@ inline const TCHAR* const TrayWaiver = TEXT("T1-placeholder");
  *  M_MapFrame002_Wood takes the frame-wood material of the profile (MapFrameMaterial), slot M_MapFrame002_Iron keeps
  *  its MI (child of M_EnvProp). */
 inline const TCHAR* const Frame002Kit = TEXT("frame-002");
+inline const TCHAR* const Frame002LgKit = TEXT("frame-002-lg");
+inline const TCHAR* const Frame002LgAssetPath = TEXT("/Game/EnvKit/MapKitLibrary/Wave34/Frame/SM_MapFrame002_LG");
+inline const TCHAR* const TrayT2LgAssetPath = TEXT("/Game/EnvKit/MapKitLibrary/Wave34/Frame/SM_EnvTray_T2_LG");
+inline const TCHAR* const TrayPresetT2 = TEXT("T2");
+inline const TCHAR* const TrayPresetT2Lg = TEXT("T2-LG");
+constexpr int32 LargeCoopSrcWidthPx = 1637;
+constexpr int32 LargeCoopSrcHeightPx = 1131;
+constexpr float Frame002LgInnerHalfX = 1637.0f * (2.0f / 3.0f) * 0.5f;   // 545.667 uu
+constexpr float Frame002LgInnerHalfY = 1131.0f * (2.0f / 3.0f) * 0.5f;   // 377.000 uu
+constexpr float Frame002LgOuterHalfX = 569.67f;                           // inner + 24 uu wood rail
+constexpr float Frame002LgOuterHalfY = 401.00f;                           // inner + 24 uu wood rail
+constexpr float Frame002LgExclusionHalfX = 571.67f;                       // outer + 2 uu iron strap guard
+constexpr float Frame002LgExclusionHalfY = 403.00f;                       // outer + 2 uu iron strap guard
 inline const TCHAR* const Frame002CornerPath = TEXT("/Game/EnvMaps/Frame/SM_MapFrame002_Corner.SM_MapFrame002_Corner");
 inline const TCHAR* const Frame002SegAPath = TEXT("/Game/EnvMaps/Frame/SM_MapFrame002_SegA.SM_MapFrame002_SegA");
 inline const TCHAR* const Frame002SegBPath = TEXT("/Game/EnvMaps/Frame/SM_MapFrame002_SegB.SM_MapFrame002_SegB");
@@ -382,6 +395,10 @@ struct UNMATCHED_API FS08MapImageSpec {
 
   FVector2D SizeUU() const { return FVector2D(SrcSizePx.X * UuPerPx, SrcSizePx.Y * UuPerPx); }
   FVector2D HalfUU() const { return SizeUU() * 0.5; }
+  /** Stage E: true for 1637 x 1131 px large co-op boards (McMinnville OR, Point Pleasant). */
+  bool IsLargeCoop() const {
+    return SrcSizePx == FIntPoint(S08MapSurfaceSpec::LargeCoopSrcWidthPx, S08MapSurfaceSpec::LargeCoopSrcHeightPx);
+  }
   /** Half extent of the map plus its wooden frame (the tray fits around this). */
   FVector2D FrameHalfUU() const { return HalfUU() + FVector2D(FrameUU, FrameUU); }
   /** Map px (continuous, x right / y down as the topology layout) -> world (map centre at the origin, Z = 0):
@@ -426,11 +443,12 @@ struct UNMATCHED_API FS08BoardReadabilitySpec {
   float FrameValueScaleLinear() const { return FMath::Pow(FMath::Clamp(FrameValueScaleSrgb, 0.0f, 1.0f), 2.2f); }
 };
 
-/** ENV-MAPS P5 track C (gap 9 full): the optional "mapFrame" block of a map-image board ({"kit": "frame-002"}, the
- *  only kit; the profile's mapImage.frameUU must be the modules' 24 uu). Absent = the cube bars + ART-005 brackets. */
+/** ENV-MAPS P5 track C (gap 9 full): the optional "mapFrame" block of a map-image board ({"kit": "frame-002"} or
+ *  "frame-002-lg", with optional "frameAsset" override for single-mesh large co-op frames). */
 struct UNMATCHED_API FS08MapFrameSpec {
   bool bSet = false;
   FString Kit;
+  FString FrameAsset;
 };
 
 /** One mist plane of the backdrop: the engine plane (100 uu, normal +Z) scaled to 2 x HalfUU at (CenterUU, ZUU). */
@@ -589,6 +607,32 @@ struct UNMATCHED_API FS08BoardArtProfile {
   /** ENV-MAPS P5 track C: optional "mapFrame" / "backdrop" blocks (map-image boards only). */
   FS08MapFrameSpec MapFrame;
   FS08BackdropSpec Backdrop;
+  /** Stage E: optional board-level "frameAsset", "trayAsset", and "trayPreset" ("T2" | "T2-LG") overrides for
+   *  large co-op boards (1637x1131: SM_MapFrame002_LG + SM_EnvTray_T2_LG); empty = default T2 / frame-002 or
+   *  inferred from Map.IsLargeCoop(). */
+  FString FrameAsset;
+  FString TrayAsset;
+  FString TrayPreset;
+
+  bool IsLargeCoopBoard() const {
+    return TrayPreset.Equals(S08MapSurfaceSpec::TrayPresetT2Lg, ESearchCase::IgnoreCase) || Map.IsLargeCoop();
+  }
+  FString EffectiveTrayPreset() const {
+    if (!TrayPreset.IsEmpty()) return TrayPreset;
+    return Map.IsLargeCoop() ? FString(S08MapSurfaceSpec::TrayPresetT2Lg) : FString(S08MapSurfaceSpec::TrayPresetT2);
+  }
+  FString EffectiveFrameAsset() const {
+    if (!FrameAsset.IsEmpty()) return FrameAsset;
+    if (!MapFrame.FrameAsset.IsEmpty()) return MapFrame.FrameAsset;
+    if (MapFrame.Kit == S08MapSurfaceSpec::Frame002LgKit || Map.IsLargeCoop()) {
+      return FString(S08MapSurfaceSpec::Frame002LgAssetPath);
+    }
+    return FString();
+  }
+  FString EffectiveTrayAsset() const {
+    if (!TrayAsset.IsEmpty()) return TrayAsset;
+    return IsLargeCoopBoard() ? FString(S08MapSurfaceSpec::TrayT2LgAssetPath) : FString();
+  }
   /** ENV-MAPS P7 (ENV-U15): optional "conceptPaste" block (map-image boards only; S08ConceptPaste.h). Its lights count
    *  against the light profile's points (profile points + block lights <= 6, the block hides the layout lights). */
   FS08ConceptPasteSpec ConceptPaste;
@@ -810,6 +854,10 @@ struct UNMATCHED_API FS08FrameLayout {
 UNMATCHED_API FS08FrameLayout S08MapFrame002Layout(const FVector2D& MapHalf,
                                                    double SegmentUU = S08MapSurfaceSpec::Frame002SegmentUU,
                                                    double CornerLegUU = S08MapSurfaceSpec::Frame002CornerLegUU);
+
+/** Stage E: validates an imported SM_MapFrame002_LG mesh's local bounds against the 1637x1131 inner aperture
+ *  (+-545.67 x +-377.00 UU) and outer exclusion (+-571.67 x +-403.00 UU). */
+UNMATCHED_API bool S08ValidateLargeCoopFrameBounds(const FBox& LocalBounds, FString* OutReason = nullptr);
 
 /** The K1 camera of AS08FlowGameMode::SetupCameraForBoard at a distance: location (0, D cos 55, D sin 55), pitch -55,
  *  yaw -90 (looks along -Y; screen right = +X, screen up = far = -Y), horizontal fov 35, 16:9. */

@@ -178,8 +178,10 @@ bool FS08DioramaT2ShippedTest::RunTest(const FString&) {
   TArray<FString> Errors;
   if (!TestTrue("shipped board profiles", Data.LoadFile(FS08BoardArtData::DefaultPath(), Errors))) return false;
   int32 Checked = 0;
+  int32 MapProfiles = 0;
   for (const FS08BoardArtProfile& B : Data.Boards) {
     if (B.Surface != ES08BoardSurface::MapImage) continue;
+    ++MapProfiles;
     const FString Key = S08EnvLayout::MapKeyOf(B.Map.Name);
     const FString File = S08EnvLayout::FileFor(S08EnvLayout::DefaultDir(), Key);
     FS08EnvLayout L;
@@ -191,10 +193,19 @@ bool FS08DioramaT2ShippedTest::RunTest(const FString&) {
     ++Checked;
     const FVector2D Frame = B.Map.FrameHalfUU();
     TestTrue(FString::Printf(TEXT("%s: has a tray"), *Key), L.Tray.bSet);
+    const bool bLargeTray =
+        B.IsLargeCoopBoard() || L.Tray.Preset.Equals(S08MapSurfaceSpec::TrayPresetT2Lg, ESearchCase::IgnoreCase);
     const bool bCustomWideTray = Key.Equals(TEXT("soho"), ESearchCase::IgnoreCase);
-    const float ExpectHalfX = bCustomWideTray ? L.Tray.HalfX : T2TopHalfX;
-    const float ExpectHalfY = bCustomWideTray ? L.Tray.HalfY : T2TopHalfY;
-    if (bCustomWideTray) {
+    const float ExpectHalfX = bLargeTray ? T2LgTopHalfX : (bCustomWideTray ? L.Tray.HalfX : T2TopHalfX);
+    const float ExpectHalfY = bLargeTray ? T2LgTopHalfY : (bCustomWideTray ? L.Tray.HalfY : T2TopHalfY);
+    const float ExpectOffsetY = bLargeTray ? T2LgDefaultOffsetY : T2DefaultOffsetY;
+    if (bLargeTray) {
+      float Mismatch = -1.0f;
+      FitTrayT2Lg(FVector2D(L.Tray.HalfX, L.Tray.HalfY), L.Tray.OffsetY, Mismatch);
+      TestTrue(FString::Printf(TEXT("%s: tray %.2f x %.2f == the T2-LG top %.0f x %.0f (mismatch %.3f)"), *Key,
+                               L.Tray.HalfX, L.Tray.HalfY, T2LgTopHalfX, T2LgTopHalfY, Mismatch),
+               Mismatch <= T2MatchToleranceUU);
+    } else if (bCustomWideTray) {
       TestTrue(FString::Printf(TEXT("%s: custom wide tray %.2f x %.2f covers at least the T2 top %.0f x %.0f"), *Key,
                                L.Tray.HalfX, L.Tray.HalfY, T2TopHalfX, T2TopHalfY),
                L.Tray.HalfX >= T2TopHalfX - T2MatchToleranceUU && L.Tray.HalfY >= T2TopHalfY - T2MatchToleranceUU);
@@ -205,17 +216,17 @@ bool FS08DioramaT2ShippedTest::RunTest(const FString&) {
                                L.Tray.HalfY, T2TopHalfX, T2TopHalfY, Mismatch),
                Mismatch <= T2MatchToleranceUU);
     }
-    TestTrue(FString::Printf(TEXT("%s: offsetY %.2f == the shared %.0f"), *Key, L.Tray.OffsetY, T2DefaultOffsetY),
-             FMath::IsNearlyEqual(L.Tray.OffsetY, T2DefaultOffsetY, T2MatchToleranceUU));
+    TestTrue(FString::Printf(TEXT("%s: offsetY %.2f == the shared %.0f"), *Key, L.Tray.OffsetY, ExpectOffsetY),
+             FMath::IsNearlyEqual(L.Tray.OffsetY, ExpectOffsetY, T2MatchToleranceUU));
     if (L.Apron.bSet) {
       const FS08EnvTray Implied = L.Apron.ImpliedTray(Frame);
       TestTrue(FString::Printf(TEXT("%s: apron-implied %.2f x %.2f / %.2f == layout tray %.2f x %.2f"), *Key, Implied.HalfX,
                                Implied.HalfY, Implied.OffsetY, ExpectHalfX, ExpectHalfY),
                FMath::IsNearlyEqual(Implied.HalfX, ExpectHalfX, T2MatchToleranceUU) &&
                    FMath::IsNearlyEqual(Implied.HalfY, ExpectHalfY, T2MatchToleranceUU) &&
-                   FMath::IsNearlyEqual(Implied.OffsetY, T2DefaultOffsetY, T2MatchToleranceUU));
+                   FMath::IsNearlyEqual(Implied.OffsetY, ExpectOffsetY, T2MatchToleranceUU));
     }
-    const float Apron = T2MinApronUU(Frame, L.Tray.OffsetY);
+    const float Apron = bLargeTray ? T2LgMinApronUU(Frame, L.Tray.OffsetY) : T2MinApronUU(Frame, L.Tray.OffsetY);
     TestTrue(FString::Printf(TEXT("%s: narrowest apron %.1f > the lip band %.0f"), *Key, Apron, T2RimUU), Apron > T2RimUU);
     // every prop pivot inside the layout tray top (the env layout's own outsideTray count uses the same rectangle)
     for (const FS08EnvProp& P : L.Props) {
@@ -223,7 +234,7 @@ bool FS08DioramaT2ShippedTest::RunTest(const FString&) {
                FMath::Abs(P.Loc.X) < ExpectHalfX && FMath::Abs(P.Loc.Y - L.Tray.OffsetY) < ExpectHalfY);
     }
   }
-  TestEqual("five playable map-image layouts checked", Checked, 5);
+  TestTrue("all playable map-image layouts checked (>= 29)", Checked >= 29 && Checked == MapProfiles);
   return true;
 }
 

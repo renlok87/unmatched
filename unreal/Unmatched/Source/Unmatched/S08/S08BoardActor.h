@@ -74,6 +74,12 @@ public:
    *  'ARTPREVIEW diorama tray=... kind=T2 ...' line (no waiver). False (nothing changed) when T2 is not in the build -
    *  the caller then keeps the T1 placeholder. Public for the automation test. */
   bool PlaceDioramaTrayT2(const FVector2D& FrameHalf, const FVector2D& LayoutHalf, float OffsetY, const TCHAR* Source);
+  /** Stage E (Wave 4 large co-op 1637x1131): shows the large rocky tray T2-LG (S08Diorama::T2LgMeshPath or profile
+   *  trayAsset) at (0, OffsetY, 0), yaw 0, scale 1 (S08Diorama::FitTrayT2Lg). Validates bounds against +-571.67 x
+   *  +-403.00 UU large co-op exclusion; returns false cleanly if the asset is not yet imported so the caller falls
+   *  back to the T1 stretched tray without clipping. Public for automation tests. */
+  bool PlaceDioramaTrayT2Lg(const FVector2D& FrameHalf, const FVector2D& LayoutHalf, float OffsetY, const TCHAR* Source,
+                            const FString& AssetOverride = FString());
   /** ENV-MAPS track C (S08EnvLayout.h): arms the environment around map-image boards when
    *  S08EnvLayout::Enabled(bArtLook) (the art look with the tray - both default -, no -ArtPreviewNoEnv); creates
    *  nothing by itself (called from BeginPlay; a grid board never gets a component). Returns the gate. */
@@ -547,6 +553,9 @@ private:
   UPROPERTY()
   TObjectPtr<UMaterialInterface> TrayT2Mi;
   bool bTrayT2Tried = false;
+  UPROPERTY()
+  TObjectPtr<UStaticMesh> TrayT2LgMesh;
+  FString TrayT2LgLoadedPath;
   // ENV-MAPS track C (S08EnvLayout.h): environment props / point lights of the active map-image board, created at
   // runtime only on the art look with the tray (both default; S08ArtLook.h); destroyed on a board change.
   UPROPERTY()
@@ -614,6 +623,9 @@ private:
   UPROPERTY()
   TObjectPtr<UMaterialInterface> Frame002Iron;
   bool bFrame002Tried = false;
+  UPROPERTY()
+  TObjectPtr<UStaticMesh> CustomFrameMesh;
+  FString CustomFrameLoadedPath;
   FString MapFrameKitSource;
   UPROPERTY()
   TArray<TObjectPtr<UStaticMeshComponent>> BackdropParts;

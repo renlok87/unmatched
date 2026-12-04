@@ -156,6 +156,8 @@ class UNMATCHED_API UUmScreenRoom : public UUmScreenBase {
   UUmHeroCard* GetHeroCard(int32 Index) const;
   UUmRoomSlot* GetSlot(int32 Index) const;
   UUmBoardCard* GetBoardCard(int32 Index) const;
+  int32 GetBoardCardCount() const { return Boards.Num(); }
+  int32 GetBoardTileCount() const { return BoardTiles.Num(); }
   bool IsStartShown() const;
   bool IsStartEnabled() const;
   bool IsStartPrimary() const;
@@ -241,6 +243,9 @@ class UNMATCHED_API UUmScreenRoom : public UUmScreenBase {
   UPROPERTY() TObjectPtr<UTextBlock> PreviewName;
   UPROPERTY() TObjectPtr<UTextBlock> PreviewHint;
   UPROPERTY() TObjectPtr<UCanvasPanel> BoardRow;
+  UPROPERTY() TObjectPtr<UScrollBox> BoardRowScroll;
+  UPROPERTY() TObjectPtr<USizeBox> BoardRowBox;
+  UPROPERTY() TObjectPtr<UCanvasPanel> BoardRowGrid;
   UPROPERTY() TArray<TObjectPtr<UUmSelectTile>> BoardTiles;
   UPROPERTY() TObjectPtr<UUmButton> BackButton;
   UPROPERTY() TArray<TObjectPtr<UTexture2D>> BoardThumbs;
@@ -262,6 +267,9 @@ class UNMATCHED_API UUmScreenRoom : public UUmScreenBase {
 
   UPROPERTY() TArray<TObjectPtr<UUmHeroCard>> CardPool;
   UPROPERTY() TArray<TObjectPtr<USizeBox>> CardBoxes;
+  UPROPERTY() TObjectPtr<UScrollBox> BoardCardsScroll;
+  UPROPERTY() TObjectPtr<USizeBox> BoardCardsBox;
+  UPROPERTY() TObjectPtr<UCanvasPanel> BoardCardsGrid;
   UPROPERTY() TArray<TObjectPtr<UUmBoardCard>> Boards;
 
  protected:

@@ -32,6 +32,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "S08BoardMechanics.h"
 #include "S08Contracts.h"
 
 enum class ES08CellType : uint8 { Normal, Wall, Obstacle, Door, Unknown };
@@ -95,6 +96,14 @@ struct UNMATCHED_API FS08BoardFighter {
   int32 MaxHealth = 0;
   int32 X = -1;
   int32 Y = -1;
+  // Stage C/E: Large fighter 2-space occupancy (t-rex-paddock + general Large rules).
+  bool bIsLarge = false;
+  int32 SecondaryX = -1;
+  int32 SecondaryY = -1;
+  FString SecondarySpaceId;
+  bool OccupiesCell(int32 InX, int32 InY) const {
+    return (X == InX && Y == InY) || (bIsLarge && SecondaryX >= 0 && SecondaryY >= 0 && SecondaryX == InX && SecondaryY == InY);
+  }
   // Legacy int decode of `movement` (ReadIntLike: 3.5 -> 3, absent/0 -> 0).
   // Kept for the callers MS-T-04 moves to FS08BoardModel::FighterMovement;
   // the movement RULE is FighterMovement on MovementRaw (MS-E-04, MS-E-107).
@@ -187,10 +196,17 @@ public:
   /** ENV-MAPS layout frame (map-image px -> uu). Survives Decode: the art
    *  layer sets it once per map-image profile; defaults = ENV-O1 mapping. */
   FS08LayoutFrame LayoutFrame;
+  /** Stage C/E: special board mechanics (secret passages, Heorot doors, high ground,
+   *  one-way drops, deck connectors, conveyor, Marvel item tokens, Large rules, co-op). */
+  FS08BoardMechanics Mechanics;
 
   /** Decodes boardState projection (cells[y][x] rows, doors map). Returns
    *  false when the projection is not a usable board object. */
   bool Decode(const TSharedPtr<FJsonValue>& BoardState);
+
+  /** Decodes special mechanics from a topology / graph / mechanics JSON object and
+   *  populates board-derived fields such as conveyor gift-bin spaces. */
+  bool DecodeMechanics(const TSharedPtr<FJsonObject>& SourceObject);
 
   /** Recomputes bHasTopology and the symmetrised link index from
    *  Cells[].bHasLinks/Links (Decode calls it; hand-built test boards call
@@ -217,6 +233,9 @@ public:
    *  Terrain and fighters are NOT checked here. */
   TArray<FIntPoint> Neighbours(const FIntPoint& Cell) const;
   TArray<FIntPoint> MovementNeighbours(const FIntPoint& Cell, const FS08BoardFighter* Mover) const;
+  /** Predecessors that may legally step INTO Cell (equals MovementNeighbours on undirected boards;
+   *  respects directed one-way edges when backtracking shortest paths). */
+  TArray<FIntPoint> ReverseMovementNeighbours(const FIntPoint& Cell, const FS08BoardFighter* Mover) const;
   /** Topology: linked; grid: manhattan 1 (no bounds check, the old attack
    *  rule). A cell is never adjacent to itself. */
   bool IsAdjacent(const FIntPoint& A, const FIntPoint& B) const;

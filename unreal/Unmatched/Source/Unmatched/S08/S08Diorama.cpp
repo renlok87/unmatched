@@ -68,6 +68,24 @@ float T2MinApronUU(const FVector2D& FrameHalf, float OffsetY) {
   return static_cast<float>(FMath::Min(Side, FMath::Min(Far, Near)));
 }
 
+FTrayFit FitTrayT2Lg(const FVector2D& LayoutHalf, float OffsetY, float& OutMismatchUU) {
+  FTrayFit Fit;
+  Fit.YawDeg = 0.0f;
+  Fit.Scale = FVector::OneVector;
+  Fit.WorldHalf = FVector2D(T2LgTopHalfX, T2LgTopHalfY);
+  Fit.Location = FVector2D(0.0, OffsetY);
+  OutMismatchUU = static_cast<float>(
+      FMath::Max(FMath::Abs(LayoutHalf.X - T2LgTopHalfX), FMath::Abs(LayoutHalf.Y - T2LgTopHalfY)));
+  return Fit;
+}
+
+float T2LgMinApronUU(const FVector2D& FrameHalf, float OffsetY) {
+  const double Side = T2LgTopHalfX - FrameHalf.X;
+  const double Far = (T2LgTopHalfY - OffsetY) - FrameHalf.Y;
+  const double Near = (T2LgTopHalfY + OffsetY) - FrameHalf.Y;
+  return static_cast<float>(FMath::Min(Side, FMath::Min(Far, Near)));
+}
+
 // ---------------------------------------------------------------------------------------------- P5 track B: T2b
 namespace {
 /** TBUG-015: the 5 authored boards that ship per-map MI_TableBase_T2b_<Map> instances. */
@@ -98,6 +116,8 @@ const TCHAR* TrayT2KindName(ETrayT2Kind Kind) {
       return TEXT("T2");
     case ETrayT2Kind::T2b:
       return TEXT("T2b");
+    case ETrayT2Kind::T2Lg:
+      return TEXT("T2-LG");
     default:
       return TEXT("none");
   }
@@ -114,6 +134,8 @@ const TCHAR* TrayT2MeshPath(ETrayT2Kind Kind) {
       return T2MeshPath;
     case ETrayT2Kind::T2b:
       return T2bMeshPath;
+    case ETrayT2Kind::T2Lg:
+      return T2LgMeshPath;
     default:
       return nullptr;
   }
@@ -147,6 +169,9 @@ ETrayT2Kind TrayT2KindOf(const UStaticMesh* Mesh) {
   // package paths followed by '.' + object name: ".../T2b/SM_TableBase_T2b.SM_TableBase_T2b"
   if (Path.StartsWith(FString(T2bMeshPath) + TEXT("."))) return ETrayT2Kind::T2b;
   if (Path.StartsWith(FString(T2MeshPath) + TEXT("."))) return ETrayT2Kind::T2;
+  if (Path.StartsWith(FString(T2LgMeshPath) + TEXT(".")) || Path.Contains(TEXT("SM_EnvTray_T2_LG"))) {
+    return ETrayT2Kind::T2Lg;
+  }
   return ETrayT2Kind::None;
 }
 
@@ -190,6 +215,47 @@ FTrayT2Assets LoadTrayT2(const FString& MapName) {
     break;
   }
   return Out;
+}
+
+FTrayT2Assets LoadTrayT2Lg(const FString& AssetOverride) {
+  FTrayT2Assets Out;
+  const FString TargetPath = AssetOverride.IsEmpty() ? FString(T2LgMeshPath) : AssetOverride;
+  int32 Dot = INDEX_NONE;
+  const FString PackagePath = TargetPath.FindChar(TEXT('.'), Dot) ? TargetPath.Left(Dot) : TargetPath;
+  if (!TrayPackageMayExist(*PackagePath, true)) return Out;
+  UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, *TargetPath, nullptr, LOAD_NoWarn);
+  if (!Mesh) return Out;
+  Out.Kind = ETrayT2Kind::T2Lg;
+  Out.Mesh = Mesh;
+  return Out;
+}
+
+bool ValidateLargeCoopTrayBounds(const FBox& LocalBounds, FString* OutReason) {
+  if (!LocalBounds.IsValid) {
+    if (OutReason) *OutReason = TEXT("invalid bounding box");
+    return false;
+  }
+  // Must cover the 1637x1131 large co-op frame exclusion (+-571.67 x +-403.00 UU) with comfortable apron and stay
+  // below play plane Z so there is zero Z-fighting with the board surface.
+  constexpr double MinHalfX = 571.67;
+  constexpr double MinHalfY = 403.00;
+  constexpr double Tol = 1.0;
+  if (LocalBounds.Min.X > -MinHalfX + Tol || LocalBounds.Max.X < MinHalfX - Tol ||
+      LocalBounds.Min.Y > -MinHalfY + Tol || LocalBounds.Max.Y < MinHalfY - Tol) {
+    if (OutReason) {
+      *OutReason = FString::Printf(TEXT("tray XY bounds %s do not cover large co-op exclusion +-%.2f x +-%.2f"),
+                                   *LocalBounds.ToString(), MinHalfX, MinHalfY);
+    }
+    return false;
+  }
+  if (LocalBounds.Max.Z > 15.0 || LocalBounds.Min.Z >= TopZ) {
+    if (OutReason) {
+      *OutReason = FString::Printf(TEXT("tray Z bounds %.2f..%.2f invalid relative to TopZ %.1f"),
+                                   LocalBounds.Min.Z, LocalBounds.Max.Z, TopZ);
+    }
+    return false;
+  }
+  return true;
 }
 
 FString TrayT2LoadTraceLine(const FTrayT2Assets& Assets) {
