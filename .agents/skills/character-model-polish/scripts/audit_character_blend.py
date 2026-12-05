@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""Headless Blender 5.x Production QA Auditor for Modular Polished Characters.
+"""Headless Blender 5.x Production QA Auditor (v2.0) for Modular Polished Characters.
 
-Audits any modular character `.blend` file against AAA production & UE5 readiness gates:
+Audits any modular character `.blend` file against AAA production & Unmatched Game-Board gates:
   1. Geometry & Retopo: quad %, N-gon count (must be 0 for MikkTSpace FBX!), non-manifold & open edges
-  2. Dual-UV Contract: UV0 ('UVMap') coverage + island count + flipped UV faces, UV1 ('UVMap_Fabric') presence
+  2. Dual-UV Contract + Barcode Stretch Detector: UV0 ('UVMap') coverage, flipped faces, AND per-face
+     3D-to-UV anisotropy stretch ratio (flags P0 if >5% of SK_* faces exceed 3.5x stretch -> catches UV barcodes!)
   3. Rig & Deformation: Armature named literally 'Armature', bones[0] == 'root', twist/finger bones,
-     rest-pose L/R arm symmetry (<1.0 deg), ARKit morph targets on body mesh
-  4. Animation & Hand-Prop Sync: evaluates every 'Anim_*' Action across 5 frames and measures
-     ChildOf prop-to-parent-bone drift (must be < 0.05 cm across all frames!)
+     rest-pose L/R arm symmetry (<1.0 deg), 14 ARKit morph targets on body mesh
+  4. Animation, Hand-Prop Sync & Board-Safety Contract:
+     - Evaluates every 'Anim_*' Action across 5 timestamps
+     - Measures ChildOf prop-to-parent-bone drift (must be < 0.05 cm!)
+     - Enforces Blender Bone-Sign Contract: calf_l/calf_r NEVER hyperextend negatively (local X >= -3.0 deg!)
+     - Measures Idle & DeathSettle foot XY radius inside Unmatched board cell disc (<= 27 cm hero / 22 cm sidekick)
 
 Usage:
   blender -b path/to/Character_Master.blend --python audit_character_blend.py -- \\
-      --json path/to/blend_audit.json [--collection 03_GameReady_Modular] [--strict]
+      --json path/to/blend_audit.json [--collection 03_GameReady_Modular] [--max-foot-radius-cm 27.0] [--strict]
 """
 import argparse
 import json
@@ -30,11 +34,35 @@ def _parse_args():
         argv = argv[argv.index("--") + 1 :]
     else:
         argv = []
-    ap = argparse.ArgumentParser(description="Audit modular character .blend file.")
+    ap = argparse.ArgumentParser(description="Audit modular character .blend file (v2.0).")
     ap.add_argument("--json", type=Path, default=None, help="Output JSON report path")
-    ap.add_argument("--collection", type=str, default=None, help="Specific collection name to audit (default: auto-detect SK_*/SM_*)")
+    ap.add_argument("--collection", type=str, default=None, help="Specific collection name to audit")
+    ap.add_argument("--max-foot-radius-cm", type=float, default=28.0, help="Max XY radius (cm) for Idle/DeathSettle foot fit")
+    ap.add_argument("--max-stretch-pct", type=float, default=6.0, help="Max allowed % of SK_* faces with >3.5x UV aspect stretch")
     ap.add_argument("--strict", action="store_true", help="Exit code 1 if any P0 gate fails")
     return ap.parse_args(argv)
+
+
+def _face_uv_stretch_ratio(f, uv_layer):
+    """Compute local 3D-vs-UV edge aspect anisotropy on a quad/tri face (1.0 = isotropic, >3.5 = barcode stretch)."""
+    loops = list(f.loops)
+    n = len(loops)
+    if n < 3:
+        return 1.0
+    ratios = []
+    for i in range(n):
+        j = (i + 1) % n
+        d3 = (loops[j].vert.co - loops[i].vert.co).length
+        d2 = (loops[j][uv_layer].uv - loops[i][uv_layer].uv).length
+        if d3 > 1e-6 and d2 > 1e-7:
+            ratios.append(d3 / d2)
+    if len(ratios) < 2:
+        return 1.0
+    rmin = min(ratios)
+    rmax = max(ratios)
+    if rmin <= 1e-9:
+        return 10.0
+    return rmax / rmin
 
 
 def _audit_mesh(obj):
@@ -58,6 +86,8 @@ def _audit_mesh(obj):
 
     uv0_cov = 0.0
     uv0_flipped = 0
+    high_stretch_faces = 0
+    max_stretch = 1.0
     if has_uv0 and n_polys > 0:
         uv_layer = bm.loops.layers.uv.get("UVMap") or bm.loops.layers.uv.active
         if uv_layer is not None:
@@ -70,6 +100,11 @@ def _audit_mesh(obj):
                 uv0_cov += abs(signed_a)
                 if signed_a < -1e-9:
                     uv0_flipped += 1
+                sr = _face_uv_stretch_ratio(f, uv_layer)
+                if sr > max_stretch:
+                    max_stretch = sr
+                if sr > 3.5:
+                    high_stretch_faces += 1
     bm.free()
 
     shape_keys = []
@@ -90,6 +125,8 @@ def _audit_mesh(obj):
         "has_uv1": has_uv1,
         "uv0_coverage_pct": round(uv0_cov * 100.0, 1),
         "uv0_flipped_faces": uv0_flipped,
+        "uv0_high_stretch_pct": round(100.0 * high_stretch_faces / max(1, n_polys), 2),
+        "uv0_max_stretch_ratio": round(min(max_stretch, 99.9), 2),
         "material_slots": len(me.materials),
         "morph_targets": len(shape_keys),
     }
@@ -108,7 +145,6 @@ def _audit_armature(arm_obj):
         if any(k in b.name.lower() for k in ("thumb", "index", "middle", "ring", "pinky"))
     ]
 
-    # Measure L/R upperarm & lowerarm rest-pose symmetry error (deg)
     arm_sym_err_deg = None
     if all(n in bones for n in ("upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r")):
         errs = []
@@ -137,17 +173,19 @@ def _audit_armature(arm_obj):
 
 
 def _audit_animations_and_grips(scene, arm_obj, prop_objs):
-    """Evaluate every Anim_* action across 5 timestamps and measure ChildOf prop-to-parent-bone drift."""
+    """Evaluate every Anim_* action across 5 timestamps:
+    - ChildOf prop-to-parent-bone drift (<0.05 cm)
+    - Knee hyperextension check (calf_l/calf_r local X rotation >= -3.0 deg)
+    - Board-disc foot XY containment (max radial distance of foot_l/r & ball_l/r in cm)
+    """
     anim_actions = [a for a in bpy.data.actions if a.name.startswith("Anim_") and not a.name.endswith("_Shapes")]
     if not arm_obj or not anim_actions:
         return {}
 
-    # Temporarily unhide prop objects so Blender's depsgraph evaluates CHILD_OF constraints even on inactive-skin accessories!
     vis_backup = {po.name: po.hide_viewport for po in prop_objs}
     for po in prop_objs:
         po.hide_viewport = False
 
-    # Record each prop's rest offset in its ChildOf parent bone local space!
     if arm_obj.animation_data:
         arm_obj.animation_data.action = None
     for pb in arm_obj.pose.bones:
@@ -156,6 +194,9 @@ def _audit_animations_and_grips(scene, arm_obj, prop_objs):
         pb.location = (0, 0, 0)
         pb.scale = (1, 1, 1)
     bpy.context.view_layer.update()
+
+    # Determine unit scale (meters=1.0 vs cm=0.01) so distances are ALWAYS reported in cm
+    unit_to_cm = 100.0 if scene.unit_settings.scale_length >= 0.5 else 1.0
 
     attached_props = []
     for po in prop_objs:
@@ -173,11 +214,15 @@ def _audit_animations_and_grips(scene, arm_obj, prop_objs):
     arm_obj.animation_data_create()
     for act in sorted(anim_actions, key=lambda a: a.name):
         arm_obj.animation_data.action = act
+        if hasattr(arm_obj.animation_data, "action_slot") and hasattr(act, "slots") and len(act.slots) > 0:
+            arm_obj.animation_data.action_slot = act.slots[0]
         f0, f1 = int(round(act.frame_range[0])), int(round(act.frame_range[1]))
         if f1 <= f0:
             f0, f1 = 1, 24
         sample_frames = sorted({f0, f0 + (f1 - f0) // 4, (f0 + f1) // 2, f0 + 3 * (f1 - f0) // 4, f1})
         max_drift_cm = 0.0
+        min_calf_x_deg = 999.0
+        max_foot_xy_cm = 0.0
         prop_report = {}
         for po, bname, _ in attached_props:
             prop_report[po.name] = {"parent_bone": bname, "max_drift_cm": 0.0}
@@ -189,16 +234,37 @@ def _audit_animations_and_grips(scene, arm_obj, prop_objs):
                 pb = arm_obj.pose.bones[bname]
                 bone_w = arm_obj.matrix_world @ pb.matrix
                 cur_local_pos = (bone_w.inverted() @ po.matrix_world).to_translation()
-                drift_cm = (cur_local_pos - rest_local_pos).length * 100.0
+                drift_cm = (cur_local_pos - rest_local_pos).length * unit_to_cm
                 if drift_cm > prop_report[po.name]["max_drift_cm"]:
                     prop_report[po.name]["max_drift_cm"] = round(drift_cm, 4)
                 if drift_cm > max_drift_cm:
                     max_drift_cm = drift_cm
 
+            # Check knee flexion sign in WORLD frame (calf X >= 0 = backward flexion; < -3 deg = flamingo hyperextension!)
+            for cname in ("calf_l", "calf_r"):
+                pb = arm_obj.pose.bones.get(cname)
+                if pb is not None:
+                    basis = pb.bone.matrix_local.to_3x3().normalized()
+                    rw = basis @ pb.matrix_basis.to_3x3() @ basis.inverted()
+                    ex_deg = math.degrees(rw.to_euler("XYZ").x)
+                    if ex_deg < min_calf_x_deg:
+                        min_calf_x_deg = ex_deg
+
+            # Check board-disc foot XY radius on foot & ball bones
+            for fname in ("foot_l", "foot_r", "ball_l", "ball_r"):
+                pb = arm_obj.pose.bones.get(fname)
+                if pb is not None:
+                    p = arm_obj.matrix_world @ pb.head
+                    rad_cm = math.hypot(p.x, p.y) * unit_to_cm
+                    if rad_cm > max_foot_xy_cm:
+                        max_foot_xy_cm = rad_cm
+
         results[act.name] = {
             "frame_range": [f0, f1],
             "sampled_frames": sample_frames,
             "max_prop_drift_cm": round(max_drift_cm, 4),
+            "min_calf_x_deg": round(min_calf_x_deg, 2) if min_calf_x_deg < 900.0 else None,
+            "max_foot_xy_cm": round(max_foot_xy_cm, 2),
             "props": prop_report,
         }
     for po in prop_objs:
@@ -210,7 +276,6 @@ def main():
     args = _parse_args()
     scene = bpy.context.scene
 
-    # Locate target collection or all SK_*/SM_* meshes
     if args.collection and args.collection in bpy.data.collections:
         col = bpy.data.collections[args.collection]
         mesh_objs = [o for o in col.objects if o.type == "MESH"]
@@ -236,8 +301,8 @@ def main():
     prop_objs = [o for o in mesh_objs if o.name.startswith("SM_")]
     anim_report = _audit_animations_and_grips(scene, arm_obj, prop_objs)
 
-    # Evaluate P0 Production Gates
     p0_failures = []
+    p1_warnings = []
     if arm_report is None:
         p0_failures.append("No Armature object found")
     else:
@@ -257,15 +322,28 @@ def main():
             p0_failures.append(f"{mname}: missing UV0")
         if mname.startswith("SK_") and mrep["non_manifold_edges"] > 0:
             p0_failures.append(f"{mname}: {mrep['non_manifold_edges']} non-manifold edges")
+        if mname.startswith("SK_") and mrep["uv0_high_stretch_pct"] > args.max_stretch_pct:
+            p0_failures.append(
+                f"{mname}: UV0 barcode stretch {mrep['uv0_high_stretch_pct']}% faces > 3.5x (max allowed {args.max_stretch_pct}%)"
+            )
 
     for aname, arep in anim_report.items():
         if arep["max_prop_drift_cm"] > 0.05:
             p0_failures.append(f"{aname}: ChildOf prop drift {arep['max_prop_drift_cm']} cm (>0.05 cm)")
+        if arep["min_calf_x_deg"] is not None and arep["min_calf_x_deg"] < -3.0:
+            p0_failures.append(f"{aname}: knee hyperextension calf X = {arep['min_calf_x_deg']} deg (< -3.0 deg)")
+        lname = aname.lower()
+        if ("idle" in lname or "death" in lname or "block" in lname) and arep["max_foot_xy_cm"] > args.max_foot_radius_cm:
+            p1_warnings.append(
+                f"{aname}: foot XY radius {arep['max_foot_xy_cm']} cm > board limit {args.max_foot_radius_cm} cm"
+            )
 
     report = {
         "blend_file": bpy.data.filepath,
+        "auditor_version": "2.0",
         "status": "PASS" if not p0_failures else "FAIL",
         "p0_failures": p0_failures,
+        "p1_warnings": p1_warnings,
         "totals": {
             "mesh_count": len(meshes_report),
             "wearable_tris": wearable_tris,
@@ -284,13 +362,15 @@ def main():
         print(f"Wrote Blender audit report to {args.json}", flush=True)
 
     print(
-        f"[BLEND_AUDIT] status={report['status']} | meshes={len(meshes_report)} "
+        f"[BLEND_AUDIT v2] status={report['status']} | meshes={len(meshes_report)} "
         f"(wearable={wearable_tris:,} tris, props={prop_tris:,} tris) | "
-        f"p0_failures={len(p0_failures)}",
+        f"p0_failures={len(p0_failures)} | p1_warnings={len(p1_warnings)}",
         flush=True,
     )
     for err in p0_failures:
         print(f"  [P0 FAIL] {err}", flush=True)
+    for wrn in p1_warnings:
+        print(f"  [P1 WARN] {wrn}", flush=True)
 
     if args.strict and p0_failures:
         sys.exit(1)

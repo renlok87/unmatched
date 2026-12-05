@@ -1,0 +1,84 @@
+"""Parametric configuration for AAA Modular Dracula (Unmatched: Cobble & Fog, Pipeline v2.0)."""
+from pathlib import Path
+from mathutils import Vector
+
+REPO_ROOT = Path(r"c:\Users\ren\WebstormProjects\unmached\unmached")
+EXP_ROOT = REPO_ROOT / "art" / "experiments" / "dracula-modular"
+WORK_DIR = EXP_ROOT / "work"
+TEX_DIR = EXP_ROOT / "textures"
+BAKED_DIR = TEX_DIR / "baked"
+FABRIC_DIR = TEX_DIR / "fabrics"
+EXPORT_DIR = EXP_ROOT / "export"
+FBX_DIR = EXPORT_DIR / "fbx"
+RENDER_DIR = EXP_ROOT / "renders"
+UE_RENDER_DIR = RENDER_DIR / "ue5"
+
+RAW_GLB = REPO_ROOT / "art/pipeline-candidates/ASSET-DRACULA-001/20261127-h2-tripo/source/dracula-h2-tripo-629e3e8b-parts12.glb"
+CONCEPT_FRONT = REPO_ROOT / "art/imagegen/concept-dracula-codex/design/dracula-front.png"
+
+# Empirically measured from dracula-h2-tripo-629e3e8b-parts12.glb -> 1.82m tall aristocratic vampire
+RAW_CENTER_X = 0.0000
+RAW_CENTER_Y = -0.0057
+RAW_FLOOR_Z = 0.0511
+SCALE = 1.9181
+
+# Empirically measured from tripo_part_5 (Head: Z=[1.540, 1.820], nose=(+0.0029, -0.1127, 1.6461))
+FACE_LANDMARKS = {
+    "neck_base":    Vector(( 0.000,  0.008, 1.485)),
+    "head_pivot":   Vector(( 0.000,  0.002, 1.568)),
+    "head_top":     Vector(( 0.000,  0.002, 1.820)),
+    "jaw_pivot":    Vector(( 0.000, -0.014, 1.592)),
+    "nose_tip":     Vector(( 0.000, -0.113, 1.646)),
+    "mouth_center": Vector(( 0.000, -0.088, 1.613)),
+    "eye_l":        Vector(( 0.0300, -0.0628, 1.6772)),
+    "eye_r":        Vector((-0.0300, -0.0628, 1.6772)),
+}
+
+# Pixel-verified from calib_dracula.png (1086x1448, bottom-up Y)
+PROJ_CALIB = {
+    "cx": 540.0,
+    "cy_eye": 1321.0,
+    "sx": 700.0,
+    "sz": 685.0,
+}
+
+
+def ensure_dirs():
+    for d in (WORK_DIR, BAKED_DIR, FABRIC_DIR, EXPORT_DIR, FBX_DIR, RENDER_DIR, UE_RENDER_DIR):
+        d.mkdir(parents=True, exist_ok=True)
+
+
+def apose_arm_chain(side: int):
+    """Symmetric 45-degree A-Pose arm chain (+1 = Left/+X, -1 = Right/-X) for 1.82m Dracula."""
+    s = float(side)
+    clav = Vector((s * 0.048,  0.008, 1.448))
+    sh   = Vector((s * 0.186,  0.010, 1.430))
+    elb  = Vector((s * 0.402,  0.022, 1.215))
+    wri  = Vector((s * 0.600,  0.014, 1.018))
+    hy = (wri - elb).normalized()
+    hx = Vector((0.0, -1.0, 0.0))  # +thumb forward (-Y)
+    hz = hx.cross(hy).normalized()
+    if hz.z < 0.0:
+        hz = -hz
+    hx = hy.cross(hz).normalized()
+    if hx.y > 0.0:
+        hx = -hx
+    # Ensure palm faces inward/downward (-hz)
+    palm_grip = wri + hy * 0.056 - hz * 0.026
+    return {
+        "clav": clav, "shoulder": sh, "elbow": elb, "wrist": wri,
+        "hx_thumb": hx, "hy_distal": hy, "hz_dorsal": hz,
+        "palm_grip": palm_grip,
+    }
+
+
+def apose_leg_chain(side: int):
+    """Symmetric standing leg chain matching Tripo shoes (X=+-0.21, grounded at Z=0.0)."""
+    s = float(side)
+    return {
+        "hip":   Vector((s * 0.102,  0.002, 0.905)),
+        "knee":  Vector((s * 0.155, -0.010, 0.490)),
+        "ankle": Vector((s * 0.210,  0.010, 0.088)),
+        "ball":  Vector((s * 0.228, -0.105, 0.026)),
+        "toe":   Vector((s * 0.236, -0.175, 0.020)),
+    }

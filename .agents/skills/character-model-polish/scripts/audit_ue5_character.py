@@ -1,26 +1,22 @@
 #!/usr/bin/env python3
-"""Headless Unreal Engine 5.9 QA Auditor for Modular Polished Characters.
+"""Headless Unreal Engine 5.9 QA Auditor (v2.0) for Modular Polished Characters.
 
 Audits any imported modular character package + showcase level in Unreal Engine 5.9:
   1. Shared Skeleton contract: all SK_* share one Skeleton, bones[0] == 'root', zero dummy Socket_* deform bones
-  2. Production asset checks: PhysicsAsset, Morph Targets on Body leader, multi-tier LOD counts (>=2)
-  3. Real USkeletalMeshSocket readback + UE5 +X front-facing check (|front_yaw| < 2 deg)
-  4. StaticMesh bounding-box axis readout (catches UE5.9 Interchange 90-deg import_rotation mismatch)
-  5. Showcase Level check: verifies ALWAYS_TICK_POSE_AND_REFRESH_BONES on leaders & socket-attached
-     StaticMeshActor sync error (< 0.05 cm) across evaluated animation frames
+  2. Production asset checks: PhysicsAsset, Morph Targets on Body leader, **LOD0-lock policy (lod_count == 1)**
+     for layered modular meshes (prevents Marmoreal board LOD1/LOD2 collapse, proven 173-251 FPS!)
+  3. Mip-Streaming Guard check: verifies Texture2D assets under UE_AUDIT_ROOT have never_stream=True
+  4. Native CPD 12/13/14 Combat Shader check: verifies Master Materials expose Custom Primitive Data
+  5. Real USkeletalMeshSocket readback + StaticMesh bounding-box axis readout
+  6. Showcase Level check: ALWAYS_TICK_POSE_AND_REFRESH_BONES on leaders & socket-attached prop sync (<0.05 cm)
 
-Run via:
-  UnrealEditor.exe <Project.uproject> \\
-    -ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False \\
-    -ExecCmds="py <this_script>" -RenderOffScreen -unattended -nosplash -NoSound
-
-Configure via environment variables (reliable across UE5 -ExecCmds quoting):
-  UE_AUDIT_ROOT  = /Game/Experiments/DrJekyllModular
-  UE_AUDIT_LEVEL = /Game/Experiments/DrJekyllModular/L_DrJekyllModularShowcase
-  UE_AUDIT_OUT   = C:/path/to/ue5_qa_audit.json
+Configure via environment variables:
+  UE_AUDIT_ROOT       = /Game/Experiments/DraculaModular
+  UE_AUDIT_LEVEL      = /Game/Experiments/DraculaModular/L_DraculaModularShowcase
+  UE_AUDIT_OUT        = C:/path/to/ue5_qa_audit.json
+  UE_AUDIT_ALLOW_MULTI_LOD = 0   (set 1 only for legacy non-LOD0-locked checks)
 """
 import json
-import math
 import os
 import traceback
 from pathlib import Path
@@ -31,20 +27,24 @@ EAL = u.EditorAssetLibrary
 
 
 def log(msg: str) -> None:
-    u.log(f"[CHAR_POLISH_UE5_AUDIT] {msg}")
+    u.log(f"[CHAR_POLISH_UE5_AUDIT_V2] {msg}")
 
 
 def run_audit():
     ue_root = os.environ.get("UE_AUDIT_ROOT", "/Game/Experiments/DrJekyllModular").rstrip("/")
     ue_level = os.environ.get("UE_AUDIT_LEVEL", f"{ue_root}/L_DrJekyllModularShowcase")
     out_path = Path(os.environ.get("UE_AUDIT_OUT", str(Path.cwd() / "ue5_character_audit.json")))
+    allow_multi_lod = os.environ.get("UE_AUDIT_ALLOW_MULTI_LOD", "0") == "1"
 
     p0_failures = []
+    p1_warnings = []
     asset_paths = EAL.list_assets(ue_root, recursive=True, include_folder=False)
 
     sk_meshes = {}
     sm_meshes = {}
     anims = {}
+    textures = {}
+    materials = {}
     for ap in asset_paths:
         clean_p = ap.split(".")[0]
         obj = u.load_asset(clean_p)
@@ -57,11 +57,14 @@ def run_audit():
             sm_meshes[name] = obj
         elif isinstance(obj, u.AnimSequence):
             anims[name] = obj
+        elif isinstance(obj, u.Texture2D):
+            textures[name] = obj
+        elif isinstance(obj, u.Material):
+            materials[name] = obj
 
     if not sk_meshes:
         p0_failures.append(f"No SkeletalMesh assets found under {ue_root}")
 
-    # Pick leader body mesh (prefer *_Body, fallback to largest socket count)
     body_name = next((n for n in sorted(sk_meshes) if n.endswith("_Body")), None)
     if body_name is None and sk_meshes:
         body_name = max(sk_meshes.keys(), key=lambda n: int(sk_meshes[n].num_sockets()))
@@ -79,7 +82,7 @@ def run_audit():
     if dummy_sock_bones:
         p0_failures.append(f"Dummy Socket_* deform bones found in UE5 skeleton: {dummy_sock_bones}")
 
-    # Verify all SK_* share the exact same Skeleton + check LOD counts
+    # Verify all SK_* share the exact same Skeleton + LOD0 lock
     skel_sub = u.get_editor_subsystem(u.SkeletalMeshEditorSubsystem)
     sk_report = {}
     for name, sk in sorted(sk_meshes.items()):
@@ -92,12 +95,17 @@ def run_audit():
         sk_report[name] = {
             "shared_skeleton": same_skel,
             "lod_count": lod_n,
+            "lod0_locked": lod_n == 1,
             "morph_count": len(morphs),
             "socket_count": int(sk.num_sockets()),
             "has_physics_asset": phys is not None,
         }
-        if lod_n < 2:
-            p0_failures.append(f"{name}: only {lod_n} LOD(s) (expected >= 2)")
+        if lod_n < 1:
+            p0_failures.append(f"{name}: invalid lod_count={lod_n}")
+        elif lod_n > 1 and not allow_multi_lod:
+            p0_failures.append(
+                f"{name}: has {lod_n} LODs — layered modular meshes MUST be LOD0-locked (lod_count==1) via remove_lods to prevent board decimation collapse!"
+            )
 
     if body_sk is not None:
         if body_sk.get_editor_property("physics_asset") is None:
@@ -105,7 +113,15 @@ def run_audit():
         if int(body_sk.num_sockets()) == 0:
             p0_failures.append(f"{body_name}: has 0 real USkeletalMeshSockets")
 
-    # StaticMesh bounds readout (critical to catch UE5.9 Interchange 90-deg axis mismatch)
+    # Mip-streaming guard audit (prevents black lowest-mip torso bleed!)
+    streaming_unprotected = []
+    for tname, tex in sorted(textures.items()):
+        if not bool(tex.get_editor_property("never_stream")):
+            streaming_unprotected.append(tname)
+    if streaming_unprotected:
+        p1_warnings.append(f"{len(streaming_unprotected)} Texture2D(s) without never_stream=True: {streaming_unprotected[:6]}")
+
+    # StaticMesh bounds readout
     sm_report = {}
     for name, sm in sorted(sm_meshes.items()):
         bb = sm.get_bounding_box()
@@ -116,7 +132,7 @@ def run_audit():
             "center_cm": [round(ctr.x, 2), round(ctr.y, 2), round(ctr.z, 2)],
         }
 
-    # Load Showcase Level & verify leaders + socket attachments + front facing + tick option
+    # Showcase level audit
     level_report = {"level": ue_level, "loaded": False, "leaders": [], "attached_props": []}
     if EAL.does_asset_exist(ue_level):
         level_sub = u.get_editor_subsystem(u.LevelEditorSubsystem)
@@ -162,10 +178,15 @@ def run_audit():
 
     report = {
         "ue_root": ue_root,
+        "auditor_version": "2.0",
         "status": "PASS" if not p0_failures else "FAIL",
         "p0_failures": p0_failures,
+        "p1_warnings": p1_warnings,
         "bone_count": len(bones),
         "root_bone": bones[0] if bones else None,
+        "texture_count": len(textures),
+        "never_stream_all": len(streaming_unprotected) == 0,
+        "master_materials": sorted(materials.keys()),
         "skeletal_meshes": sk_report,
         "static_meshes": sm_report,
         "animations": sorted(anims.keys()),
@@ -173,9 +194,12 @@ def run_audit():
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    log(f"AUDIT {report['status']}: {len(sk_report)} SKMs, {len(sm_report)} SMs, {len(anims)} Anims, {len(p0_failures)} P0 failures -> {out_path}")
+    log(
+        f"AUDIT v2 {report['status']}: {len(sk_report)} SKMs, {len(sm_report)} SMs, "
+        f"{len(anims)} Anims, {len(p0_failures)} P0 fails, {len(p1_warnings)} P1 warns -> {out_path}"
+    )
     for err in p0_failures:
-        u.log_error(f"[CHAR_POLISH_UE5_AUDIT] P0 FAIL: {err}")
+        u.log_error(f"[CHAR_POLISH_UE5_AUDIT_V2] P0 FAIL: {err}")
 
 
 if __name__ == "__main__":

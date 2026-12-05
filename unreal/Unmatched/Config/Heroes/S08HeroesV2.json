@@ -242,7 +242,232 @@
       "artHubAssetId": "ASSET-SINBAD-001",
       "ownerHeroSlug": "sinbad",
       "artHubPreview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-03/marmoreal/K2-Sinbad.png",
-      "showcaseVideoPath": "Movies/Showcases/Sinbad.mp4"
+      "showcaseVideoPath": "Movies/Showcases/Sinbad.mp4",
+      "modular": {
+        "enabled": true,
+        "bodyMeshPath": "/Game/Experiments/SinbadModular/Meshes/SK_Sinbad_Body",
+        "pedestalMeshPath": "/Game/Experiments/SinbadModular/Meshes/SM_Sinbad_Pedestal",
+        "defaultSkin": "classic",
+        "figureTopUU": 180.0,
+        "boundsTopUU": 192.0,
+        "lungeContactFrame": 8,
+        "parts": [
+          {
+            "id": "Turban",
+            "meshPath": "/Game/Experiments/SinbadModular/Meshes/SK_Sinbad_Turban"
+          },
+          {
+            "id": "Vest",
+            "meshPath": "/Game/Experiments/SinbadModular/Meshes/SK_Sinbad_Vest"
+          },
+          {
+            "id": "Shirt",
+            "meshPath": "/Game/Experiments/SinbadModular/Meshes/SK_Sinbad_Shirt"
+          },
+          {
+            "id": "SashBelt",
+            "meshPath": "/Game/Experiments/SinbadModular/Meshes/SK_Sinbad_SashBelt"
+          },
+          {
+            "id": "Trousers",
+            "meshPath": "/Game/Experiments/SinbadModular/Meshes/SK_Sinbad_Trousers"
+          },
+          {
+            "id": "Bracers",
+            "meshPath": "/Game/Experiments/SinbadModular/Meshes/SK_Sinbad_Bracers"
+          },
+          {
+            "id": "Shoes",
+            "meshPath": "/Game/Experiments/SinbadModular/Meshes/SK_Sinbad_Shoes"
+          }
+        ],
+        "props": [
+          {
+            "id": "Scimitar",
+            "meshPath": "/Game/Experiments/SinbadModular/Meshes/SM_Sinbad_Prop_Scimitar",
+            "socketName": "Socket_HandR_Weapon"
+          },
+          {
+            "id": "Scabbard",
+            "meshPath": "/Game/Experiments/SinbadModular/Meshes/SM_Sinbad_Prop_Scabbard",
+            "socketName": "Socket_HipL_Scabbard"
+          },
+          {
+            "id": "Plume",
+            "meshPath": "/Game/Experiments/SinbadModular/Meshes/SM_Sinbad_Acc_Plume",
+            "socketName": "Socket_Head_Plume"
+          }
+        ],
+        "clips": {
+          "Idle": "/Game/Experiments/SinbadModular/Animations/Anim_Sinbad_Idle",
+          "Walk": "/Game/Experiments/SinbadModular/Animations/Anim_Sinbad_WalkCycle",
+          "LungeAttack": "/Game/Experiments/SinbadModular/Animations/Anim_Sinbad_LungeAttack",
+          "HitReact": "/Game/Experiments/SinbadModular/Animations/Anim_Sinbad_HitReact",
+          "DeathSettle": "/Game/Experiments/SinbadModular/Animations/Anim_Sinbad_DeathSettle",
+          "DefenseBlock": "/Game/Experiments/SinbadModular/Animations/Anim_Sinbad_DefenseBlock",
+          "Victory": "/Game/Experiments/SinbadModular/Animations/Anim_Sinbad_Victory"
+        },
+        "skins": [
+          {
+            "id": "classic",
+            "displayName": "Classic Voyager",
+            "hiddenParts": [],
+            "hiddenProps": [
+              "Plume"
+            ],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Sinbad_Body_Shared",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Sinbad_Eye_Shared"
+              ],
+              "Turban": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_TurbanWrap",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_TurbanBand"
+              ],
+              "Vest": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_Vest"
+              ],
+              "Shirt": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_Shirt"
+              ],
+              "SashBelt": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_Sash",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_Baldric",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_Metal_Brass"
+              ],
+              "Trousers": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_Trousers"
+              ],
+              "Bracers": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_Bracers",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_Metal_Brass"
+              ],
+              "Shoes": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_ShoesUp",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_ShoesSole"
+              ],
+              "Scimitar": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Sinbad_Scimitar_Damascus",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_Scimitar_Guard",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_ScimGrip"
+              ],
+              "Scabbard": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_Scabbard",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin1_Metal_Brass"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Sinbad_Pedestal_Shared"
+              ]
+            }
+          },
+          {
+            "id": "crimson_corsair",
+            "displayName": "Crimson Corsair",
+            "hiddenParts": [],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Sinbad_Body_Shared",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Sinbad_Eye_Shared"
+              ],
+              "Turban": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_TurbanWrap",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_TurbanBand"
+              ],
+              "Vest": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_Vest"
+              ],
+              "Shirt": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_Shirt"
+              ],
+              "SashBelt": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_Sash",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_Baldric",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_Metal_Silver"
+              ],
+              "Trousers": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_Trousers"
+              ],
+              "Bracers": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_Bracers",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_Metal_Silver"
+              ],
+              "Shoes": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_ShoesUp",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_ShoesSole"
+              ],
+              "Scimitar": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Sinbad_Scimitar_Damascus",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_Scimitar_Guard",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_ScimGrip"
+              ],
+              "Scabbard": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_Scabbard",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_Metal_Silver"
+              ],
+              "Plume": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_Metal_Silver",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_Plume_Ruby",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin2_PlumeFeather"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Sinbad_Pedestal_Shared"
+              ]
+            }
+          },
+          {
+            "id": "deck_sailor",
+            "displayName": "Deck Sailor",
+            "hiddenParts": [
+              "Vest"
+            ],
+            "hiddenProps": [
+              "Plume"
+            ],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Sinbad_Body_Shared",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Sinbad_Eye_Shared"
+              ],
+              "Turban": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_TurbanWrap",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_TurbanBand"
+              ],
+              "Shirt": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_Shirt"
+              ],
+              "SashBelt": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_Sash",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_Baldric",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_Metal_Copper"
+              ],
+              "Trousers": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_Trousers"
+              ],
+              "Bracers": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_Bracers",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_Metal_Copper"
+              ],
+              "Shoes": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_ShoesUp",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_ShoesSole"
+              ],
+              "Scimitar": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Sinbad_Scimitar_Damascus",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_Scimitar_Guard",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_ScimGrip"
+              ],
+              "Scabbard": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_Scabbard",
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Skin3_Metal_Copper"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/SinbadModular/Materials/Skins/MI_Sinbad_Pedestal_Shared"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "fighterName": "The Porter",
@@ -260,7 +485,232 @@
       "hitType": "BLUNT",
       "artHubAssetId": "ASSET-THE-PORTER-001",
       "ownerHeroSlug": "sinbad",
-      "artHubPreview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-03/marmoreal/K2-ThePorter.png"
+      "artHubPreview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-03/marmoreal/K2-ThePorter.png",
+      "modular": {
+        "enabled": true,
+        "bodyMeshPath": "/Game/Experiments/ThePorterModular/Meshes/SK_Porter_Body",
+        "pedestalMeshPath": "/Game/Experiments/ThePorterModular/Meshes/SM_Porter_Pedestal",
+        "defaultSkin": "classic",
+        "figureTopUU": 175.0,
+        "boundsTopUU": 184.0,
+        "lungeContactFrame": 8,
+        "parts": [
+          {
+            "id": "Headcloth",
+            "meshPath": "/Game/Experiments/ThePorterModular/Meshes/SK_Porter_Headcloth"
+          },
+          {
+            "id": "Tunic",
+            "meshPath": "/Game/Experiments/ThePorterModular/Meshes/SK_Porter_Tunic"
+          },
+          {
+            "id": "SashBelt",
+            "meshPath": "/Game/Experiments/ThePorterModular/Meshes/SK_Porter_SashBelt"
+          },
+          {
+            "id": "Trousers",
+            "meshPath": "/Game/Experiments/ThePorterModular/Meshes/SK_Porter_Trousers"
+          },
+          {
+            "id": "LegWraps",
+            "meshPath": "/Game/Experiments/ThePorterModular/Meshes/SK_Porter_LegWraps"
+          },
+          {
+            "id": "Shoes",
+            "meshPath": "/Game/Experiments/ThePorterModular/Meshes/SK_Porter_Shoes"
+          }
+        ],
+        "props": [
+          {
+            "id": "Club",
+            "meshPath": "/Game/Experiments/ThePorterModular/Meshes/SM_Porter_Prop_Club",
+            "socketName": "Socket_HandR_Weapon"
+          },
+          {
+            "id": "Basket",
+            "meshPath": "/Game/Experiments/ThePorterModular/Meshes/SM_Porter_Prop_Basket",
+            "socketName": "Socket_Spine_Basket"
+          },
+          {
+            "id": "Pouch",
+            "meshPath": "/Game/Experiments/ThePorterModular/Meshes/SM_Porter_Prop_Pouch",
+            "socketName": "Socket_HipL_Pouch"
+          },
+          {
+            "id": "Lantern",
+            "meshPath": "/Game/Experiments/ThePorterModular/Meshes/SM_Porter_Acc_Lantern",
+            "socketName": "Socket_HipR_Lantern"
+          }
+        ],
+        "clips": {
+          "Idle": "/Game/Experiments/ThePorterModular/Animations/Anim_Porter_Idle",
+          "Walk": "/Game/Experiments/ThePorterModular/Animations/Anim_Porter_WalkCycle",
+          "LungeAttack": "/Game/Experiments/ThePorterModular/Animations/Anim_Porter_LungeAttack",
+          "HitReact": "/Game/Experiments/ThePorterModular/Animations/Anim_Porter_HitReact",
+          "DeathSettle": "/Game/Experiments/ThePorterModular/Animations/Anim_Porter_DeathSettle",
+          "DefenseBlock": "/Game/Experiments/ThePorterModular/Animations/Anim_Porter_DefenseBlock",
+          "Victory": "/Game/Experiments/ThePorterModular/Animations/Anim_Porter_Victory"
+        },
+        "skins": [
+          {
+            "id": "classic",
+            "displayName": "Classic Porter",
+            "hiddenParts": [],
+            "hiddenProps": [
+              "Lantern"
+            ],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Porter_Body_Shared",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Porter_Eye_Shared"
+              ],
+              "Headcloth": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_Headcloth"
+              ],
+              "Tunic": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_Tunic",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_Undershirt"
+              ],
+              "SashBelt": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_Sash",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_Strap",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_Metal_Brass"
+              ],
+              "Trousers": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_Trousers"
+              ],
+              "LegWraps": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_LegWraps"
+              ],
+              "Shoes": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_ShoeUpper",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_ShoeSole"
+              ],
+              "Club": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_ClubWood",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_ClubRope",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_Metal_Brass"
+              ],
+              "Basket": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_BasketWicker",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_BasketRope",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_BasketSacks"
+              ],
+              "Pouch": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_Pouch",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin1_Metal_Brass"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Porter_Pedestal_Shared"
+              ]
+            }
+          },
+          {
+            "id": "caravan_merchant",
+            "displayName": "Caravan Merchant",
+            "hiddenParts": [],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Porter_Body_Shared",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Porter_Eye_Shared"
+              ],
+              "Headcloth": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_Headcloth"
+              ],
+              "Tunic": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_Tunic",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_Undershirt"
+              ],
+              "SashBelt": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_Sash",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_Strap",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_Metal_GoldBrass"
+              ],
+              "Trousers": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_Trousers"
+              ],
+              "LegWraps": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_LegWraps"
+              ],
+              "Shoes": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_ShoeUpper",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_ShoeSole"
+              ],
+              "Club": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_ClubWood",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_ClubRope",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_Metal_GoldBrass"
+              ],
+              "Basket": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_BasketWicker",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_BasketRope",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_BasketSacks"
+              ],
+              "Pouch": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_Pouch",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_Metal_GoldBrass"
+              ],
+              "Lantern": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_Metal_GoldBrass",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin2_LanternGlass"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Porter_Pedestal_Shared"
+              ]
+            }
+          },
+          {
+            "id": "unburdened_dockhand",
+            "displayName": "Unburdened Dockhand",
+            "hiddenParts": [],
+            "hiddenProps": [
+              "Basket",
+              "Lantern"
+            ],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Porter_Body_Shared",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Porter_Eye_Shared"
+              ],
+              "Headcloth": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_Headcloth"
+              ],
+              "Tunic": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_Tunic",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_Undershirt"
+              ],
+              "SashBelt": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_Sash",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_Strap",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_Metal_Copper"
+              ],
+              "Trousers": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_Trousers"
+              ],
+              "LegWraps": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_LegWraps"
+              ],
+              "Shoes": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_ShoeUpper",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_ShoeSole"
+              ],
+              "Club": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_ClubWood",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_ClubRope",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_Metal_Copper"
+              ],
+              "Pouch": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_Pouch",
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Skin3_Metal_Copper"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/ThePorterModular/Materials/Skins/MI_Porter_Pedestal_Shared"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "fighterName": "Sherlock Holmes",
@@ -279,7 +729,235 @@
       "artHubAssetId": "ASSET-SHERLOCK-HOLMES-001",
       "ownerHeroSlug": "sherlock-holmes",
       "artHubPreview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-03/marmoreal/K2-SherlockHolmes.png",
-      "showcaseVideoPath": "Movies/Showcases/SherlockHolmes.mp4"
+      "showcaseVideoPath": "Movies/Showcases/SherlockHolmes.mp4",
+      "modular": {
+        "enabled": true,
+        "bodyMeshPath": "/Game/Experiments/SherlockHolmesModular/Meshes/SK_Sherlock_Body",
+        "pedestalMeshPath": "/Game/Experiments/SherlockHolmesModular/Meshes/SM_Sherlock_Pedestal",
+        "defaultSkin": "classic",
+        "figureTopUU": 180.0,
+        "boundsTopUU": 186.0,
+        "lungeContactFrame": 8,
+        "parts": [
+          {
+            "id": "Hair",
+            "meshPath": "/Game/Experiments/SherlockHolmesModular/Meshes/SK_Sherlock_Hair"
+          },
+          {
+            "id": "CapeCoat",
+            "meshPath": "/Game/Experiments/SherlockHolmesModular/Meshes/SK_Sherlock_CapeCoat"
+          },
+          {
+            "id": "Jacket",
+            "meshPath": "/Game/Experiments/SherlockHolmesModular/Meshes/SK_Sherlock_Jacket"
+          },
+          {
+            "id": "Waistcoat",
+            "meshPath": "/Game/Experiments/SherlockHolmesModular/Meshes/SK_Sherlock_Waistcoat"
+          },
+          {
+            "id": "ShirtTie",
+            "meshPath": "/Game/Experiments/SherlockHolmesModular/Meshes/SK_Sherlock_ShirtTie"
+          },
+          {
+            "id": "Trousers",
+            "meshPath": "/Game/Experiments/SherlockHolmesModular/Meshes/SK_Sherlock_Trousers"
+          },
+          {
+            "id": "Shoes",
+            "meshPath": "/Game/Experiments/SherlockHolmesModular/Meshes/SK_Sherlock_Shoes"
+          }
+        ],
+        "props": [
+          {
+            "id": "Magnifier",
+            "meshPath": "/Game/Experiments/SherlockHolmesModular/Meshes/SM_Sherlock_Prop_Magnifier",
+            "socketName": "Socket_HandR_Magnifier"
+          },
+          {
+            "id": "Pipe",
+            "meshPath": "/Game/Experiments/SherlockHolmesModular/Meshes/SM_Sherlock_Prop_Pipe",
+            "socketName": "Socket_Jaw_Pipe"
+          },
+          {
+            "id": "Deerstalker",
+            "meshPath": "/Game/Experiments/SherlockHolmesModular/Meshes/SM_Sherlock_Acc_Deerstalker",
+            "socketName": "Socket_Head_Hat"
+          }
+        ],
+        "clips": {
+          "Idle": "/Game/Experiments/SherlockHolmesModular/Animations/Anim_Sherlock_Idle",
+          "Walk": "/Game/Experiments/SherlockHolmesModular/Animations/Anim_Sherlock_WalkCycle",
+          "LungeAttack": "/Game/Experiments/SherlockHolmesModular/Animations/Anim_Sherlock_LungeAttack",
+          "HitReact": "/Game/Experiments/SherlockHolmesModular/Animations/Anim_Sherlock_HitReact",
+          "DeathSettle": "/Game/Experiments/SherlockHolmesModular/Animations/Anim_Sherlock_DeathSettle",
+          "DefenseBlock": "/Game/Experiments/SherlockHolmesModular/Animations/Anim_Sherlock_DefenseBlock",
+          "Victory": "/Game/Experiments/SherlockHolmesModular/Animations/Anim_Sherlock_Victory"
+        },
+        "skins": [
+          {
+            "id": "classic",
+            "displayName": "Classic Baker Street",
+            "hiddenParts": [],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_Body_Shared",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_Eye_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_Hair"
+              ],
+              "CapeCoat": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_CapeExt",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_CapeLin",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_CapeButtons"
+              ],
+              "Jacket": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_JacketTweed",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_Metal_BrassGold"
+              ],
+              "Waistcoat": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_VestTweed",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_Metal_BrassGold"
+              ],
+              "ShirtTie": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_ShirtCream",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_TieBrown"
+              ],
+              "Trousers": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_TrousersTweed"
+              ],
+              "Shoes": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_ShoesUp",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_ShoesSole"
+              ],
+              "Deerstalker": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_HatTweed",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_HatBow"
+              ],
+              "Magnifier": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_Metal_BrassGold",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_EbonyHandle",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_MagnifierLens"
+              ],
+              "Pipe": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_PipeBriar",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_PipeVulcanite",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin1_Metal_BrassGold"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_Pedestal_Shared"
+              ]
+            }
+          },
+          {
+            "id": "baskerville_noir",
+            "displayName": "Midnight Baskerville Noir",
+            "hiddenParts": [],
+            "hiddenProps": [
+              "Deerstalker"
+            ],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_Body_Shared",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_Eye_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_Hair"
+              ],
+              "CapeCoat": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_CapeVelvet",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_CapeLinRuby",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_Metal_Silver"
+              ],
+              "Jacket": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_JacketNoir",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_Metal_Silver"
+              ],
+              "Waistcoat": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_VestRubyBrocade",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_Metal_Silver"
+              ],
+              "ShirtTie": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_ShirtIvory",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_TieCrimson"
+              ],
+              "Trousers": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_TrousersPinstripe"
+              ],
+              "Shoes": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_ShoesBlack",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_ShoesSole"
+              ],
+              "Magnifier": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_Metal_Silver",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_EbonyHandle",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_MagnifierLens"
+              ],
+              "Pipe": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_PipeBriar",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_PipeVulcanite",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin2_Metal_Silver"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_Pedestal_Shared"
+              ]
+            }
+          },
+          {
+            "id": "study_221b",
+            "displayName": "221B Study",
+            "hiddenParts": [
+              "CapeCoat"
+            ],
+            "hiddenProps": [
+              "Deerstalker"
+            ],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_Body_Shared",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_Eye_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin3_Hair"
+              ],
+              "Jacket": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin3_JacketOliveTweed",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin3_Metal_AgedCopper"
+              ],
+              "Waistcoat": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin3_VestOliveTweed",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin3_Metal_AgedCopper"
+              ],
+              "ShirtTie": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin3_ShirtParchment",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin3_TieRust"
+              ],
+              "Trousers": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin3_TrousersSand"
+              ],
+              "Shoes": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin3_ShoesCognac",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin3_ShoesSole"
+              ],
+              "Magnifier": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin3_Metal_AgedCopper",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_EbonyHandle",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_MagnifierLens"
+              ],
+              "Pipe": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_PipeBriar",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_PipeVulcanite",
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Skin3_Metal_AgedCopper"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/SherlockHolmesModular/Materials/Skins/MI_Sherlock_Pedestal_Shared"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "fighterName": "Patroclus",
@@ -391,7 +1069,256 @@
       "artHubAssetId": "ASSET-ROBIN-HOOD-001",
       "ownerHeroSlug": "robin-hood",
       "showcaseMeshPath": "/Game/PipelineCandidates/RobinHood/HP2/robin-hood-h2-tripo-9b24d073-parts16-clean.robin-hood-h2-tripo-9b24d073-parts16-clean",
-      "artHubPreview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-13/marmoreal/K2-RobinHood.png"
+      "artHubPreview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-13/marmoreal/K2-RobinHood.png",
+      "modular": {
+        "enabled": true,
+        "bodyMeshPath": "/Game/Experiments/RobinHoodModular/Meshes/SK_RobinHood_Body",
+        "pedestalMeshPath": "/Game/Experiments/RobinHoodModular/Meshes/SM_RobinHood_Pedestal",
+        "defaultSkin": "classic",
+        "figureTopUU": 180.0,
+        "boundsTopUU": 188.0,
+        "lungeContactFrame": 8,
+        "parts": [
+          {
+            "id": "Hair",
+            "meshPath": "/Game/Experiments/RobinHoodModular/Meshes/SK_RobinHood_Hair"
+          },
+          {
+            "id": "Cloak",
+            "meshPath": "/Game/Experiments/RobinHoodModular/Meshes/SK_RobinHood_Cloak"
+          },
+          {
+            "id": "Jerkin",
+            "meshPath": "/Game/Experiments/RobinHoodModular/Meshes/SK_RobinHood_Jerkin"
+          },
+          {
+            "id": "Tunic",
+            "meshPath": "/Game/Experiments/RobinHoodModular/Meshes/SK_RobinHood_Tunic"
+          },
+          {
+            "id": "Bracers",
+            "meshPath": "/Game/Experiments/RobinHoodModular/Meshes/SK_RobinHood_Bracers"
+          },
+          {
+            "id": "Trousers",
+            "meshPath": "/Game/Experiments/RobinHoodModular/Meshes/SK_RobinHood_Trousers"
+          },
+          {
+            "id": "Boots",
+            "meshPath": "/Game/Experiments/RobinHoodModular/Meshes/SK_RobinHood_Boots"
+          },
+          {
+            "id": "Hardware",
+            "meshPath": "/Game/Experiments/RobinHoodModular/Meshes/SK_RobinHood_Acc_Hardware"
+          },
+          {
+            "id": "Longbow",
+            "meshPath": "/Game/Experiments/RobinHoodModular/Meshes/SK_RobinHood_Longbow"
+          },
+          {
+            "id": "Arrow",
+            "meshPath": "/Game/Experiments/RobinHoodModular/Meshes/SK_RobinHood_Arrow"
+          }
+        ],
+        "props": [
+          {
+            "id": "Quiver",
+            "meshPath": "/Game/Experiments/RobinHoodModular/Meshes/SM_RobinHood_Prop_Quiver",
+            "socketName": "Socket_Back_Quiver"
+          }
+        ],
+        "clips": {
+          "Idle": "/Game/Experiments/RobinHoodModular/Animations/Anim_RobinHood_Idle",
+          "Walk": "/Game/Experiments/RobinHoodModular/Animations/Anim_RobinHood_WalkCycle",
+          "LungeAttack": "/Game/Experiments/RobinHoodModular/Animations/Anim_RobinHood_LungeAttack",
+          "HitReact": "/Game/Experiments/RobinHoodModular/Animations/Anim_RobinHood_HitReact",
+          "DeathSettle": "/Game/Experiments/RobinHoodModular/Animations/Anim_RobinHood_DeathSettle",
+          "DefenseBlock": "/Game/Experiments/RobinHoodModular/Animations/Anim_RobinHood_DefenseBlock",
+          "Victory": "/Game/Experiments/RobinHoodModular/Animations/Anim_RobinHood_Victory"
+        },
+        "skins": [
+          {
+            "id": "classic",
+            "displayName": "Sherwood Outlaw",
+            "hiddenParts": [],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Body_Shared",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Eye_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Hair_Shared"
+              ],
+              "Cloak": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin1_Cloak",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Brass",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_StrapLeather"
+              ],
+              "Jerkin": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin1_Jerkin"
+              ],
+              "Tunic": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin1_Tunic",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin1_UnderTunicGreen"
+              ],
+              "Bracers": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin1_Bracers"
+              ],
+              "Trousers": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin1_Trousers"
+              ],
+              "Boots": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin1_BootsUp",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin1_BootsSole"
+              ],
+              "Hardware": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_StrapLeather",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Brass"
+              ],
+              "Longbow": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_YewWood",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_GripLeather",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_HornNock",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Bowstring"
+              ],
+              "Quiver": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_StrapLeather",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Brass",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_ArrowShaft",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_FletchRed"
+              ],
+              "Arrow": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_DarkSteel",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_ArrowShaft",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_FletchRed"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Pedestal_Shared"
+              ]
+            }
+          },
+          {
+            "id": "nottingham_shadow",
+            "displayName": "Midnight Ranger",
+            "hiddenParts": [],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Body_Shared",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Eye_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Hair_Shared"
+              ],
+              "Cloak": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin2_Cloak",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_DarkSteel",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_StrapDark"
+              ],
+              "Jerkin": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin2_Jerkin"
+              ],
+              "Tunic": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin2_Tunic",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin2_UnderTunicSlate"
+              ],
+              "Bracers": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin2_Bracers"
+              ],
+              "Trousers": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin2_Trousers"
+              ],
+              "Boots": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin2_BootsUp",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin1_BootsSole"
+              ],
+              "Hardware": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_StrapDark",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_DarkSteel"
+              ],
+              "Longbow": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_AshWood",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_StrapDark",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_HornNock",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Bowstring"
+              ],
+              "Quiver": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_StrapDark",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_DarkSteel",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_ArrowShaft",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_FletchCream"
+              ],
+              "Arrow": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_DarkSteel",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_ArrowShaft",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_FletchCream"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Pedestal_Shared"
+              ]
+            }
+          },
+          {
+            "id": "locksley_archer",
+            "displayName": "Locksley Woodsman",
+            "hiddenParts": [
+              "Cloak"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Body_Shared",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Eye_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Hair_Shared"
+              ],
+              "Jerkin": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin3_Jerkin"
+              ],
+              "Tunic": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin1_Tunic",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin3_UnderTunicLinen"
+              ],
+              "Bracers": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin1_Bracers"
+              ],
+              "Trousers": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin3_Trousers"
+              ],
+              "Boots": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin1_BootsUp",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_Skin1_BootsSole"
+              ],
+              "Hardware": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_StrapLeather",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Brass"
+              ],
+              "Longbow": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_YewWood",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_GripLeather",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_HornNock",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Bowstring"
+              ],
+              "Quiver": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_StrapLeather",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Brass",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_ArrowShaft",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_FletchRed"
+              ],
+              "Arrow": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_DarkSteel",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_ArrowShaft",
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_FletchRed"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/RobinHoodModular/Materials/Skins/MI_RobinHood_Pedestal_Shared"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "fighterName": "Chupacabra",
@@ -648,7 +1575,228 @@
       "artHubAssetId": "ASSET-DRACULA-001",
       "ownerHeroSlug": "dracula",
       "artHubPreview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-09/marmoreal/K2-Dracula.png",
-      "showcaseMeshPath": "/Game/PipelineCandidates/Dracula/HP2/dracula-h2-tripo-629e3e8b-parts12-clean.dracula-h2-tripo-629e3e8b-parts12-clean"
+      "showcaseMeshPath": "/Game/PipelineCandidates/Dracula/HP2/dracula-h2-tripo-629e3e8b-parts12-clean.dracula-h2-tripo-629e3e8b-parts12-clean",
+      "modular": {
+        "enabled": true,
+        "bodyMeshPath": "/Game/Experiments/DraculaModular/Meshes/SK_Dracula_Body",
+        "pedestalMeshPath": "/Game/Experiments/DraculaModular/Meshes/SM_Dracula_Pedestal",
+        "defaultSkin": "classic",
+        "figureTopUU": 182.0,
+        "boundsTopUU": 188.0,
+        "lungeContactFrame": 8,
+        "parts": [
+          {
+            "id": "Hair",
+            "meshPath": "/Game/Experiments/DraculaModular/Meshes/SK_Dracula_Hair"
+          },
+          {
+            "id": "Cape",
+            "meshPath": "/Game/Experiments/DraculaModular/Meshes/SK_Dracula_Cape"
+          },
+          {
+            "id": "Coat",
+            "meshPath": "/Game/Experiments/DraculaModular/Meshes/SK_Dracula_Coat"
+          },
+          {
+            "id": "Waistcoat",
+            "meshPath": "/Game/Experiments/DraculaModular/Meshes/SK_Dracula_Waistcoat"
+          },
+          {
+            "id": "ShirtCuffs",
+            "meshPath": "/Game/Experiments/DraculaModular/Meshes/SK_Dracula_ShirtCuffs"
+          },
+          {
+            "id": "Trousers",
+            "meshPath": "/Game/Experiments/DraculaModular/Meshes/SK_Dracula_Trousers"
+          },
+          {
+            "id": "Shoes",
+            "meshPath": "/Game/Experiments/DraculaModular/Meshes/SK_Dracula_Shoes"
+          },
+          {
+            "id": "Medallion",
+            "meshPath": "/Game/Experiments/DraculaModular/Meshes/SK_Dracula_Acc_Medallion"
+          }
+        ],
+        "props": [
+          {
+            "id": "Goblet",
+            "meshPath": "/Game/Experiments/DraculaModular/Meshes/SM_Dracula_Prop_Goblet",
+            "socketName": "Socket_HandL_Goblet"
+          },
+          {
+            "id": "Cane",
+            "meshPath": "/Game/Experiments/DraculaModular/Meshes/SM_Dracula_Prop_Cane",
+            "socketName": "Socket_HandR_Cane"
+          }
+        ],
+        "clips": {
+          "Idle": "/Game/Experiments/DraculaModular/Animations/Anim_Dracula_Idle",
+          "Walk": "/Game/Experiments/DraculaModular/Animations/Anim_Dracula_WalkCycle",
+          "LungeAttack": "/Game/Experiments/DraculaModular/Animations/Anim_Dracula_LungeAttack",
+          "HitReact": "/Game/Experiments/DraculaModular/Animations/Anim_Dracula_HitReact",
+          "DeathSettle": "/Game/Experiments/DraculaModular/Animations/Anim_Dracula_DeathSettle",
+          "DefenseBlock": "/Game/Experiments/DraculaModular/Animations/Anim_Dracula_DefenseBlock",
+          "Victory": "/Game/Experiments/DraculaModular/Animations/Anim_Dracula_Victory"
+        },
+        "skins": [
+          {
+            "id": "classic",
+            "displayName": "Classic Carfax Abbey",
+            "hiddenParts": [],
+            "hiddenProps": [
+              "Goblet",
+              "Cane"
+            ],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Body_Shared",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Eye_Shared",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Claws_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Hair_Shared"
+              ],
+              "Cape": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin1_CapeExt",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin1_CapeLin",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Gold"
+              ],
+              "Coat": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin1_Coat",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin1_CoatLapel"
+              ],
+              "Waistcoat": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin1_Waistcoat"
+              ],
+              "ShirtCuffs": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin1_Shirt"
+              ],
+              "Trousers": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin1_Trousers"
+              ],
+              "Shoes": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin1_ShoesUp",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin1_ShoesSole",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Gold"
+              ],
+              "Medallion": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Gold",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Ruby",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_RibbonCrimson"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Pedestal_Shared"
+              ]
+            }
+          },
+          {
+            "id": "vlad_impaler",
+            "displayName": "Prince of Wallachia",
+            "hiddenParts": [],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Body_Shared",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Eye_Shared",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Claws_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Hair_Shared"
+              ],
+              "Cape": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin2_CapeExt",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin2_CapeLin",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Silver"
+              ],
+              "Coat": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin2_Coat",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin2_CoatLapel"
+              ],
+              "Waistcoat": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin2_Waistcoat"
+              ],
+              "ShirtCuffs": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin2_Shirt"
+              ],
+              "Trousers": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin2_Trousers"
+              ],
+              "Shoes": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin1_ShoesUp",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin1_ShoesSole",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Silver"
+              ],
+              "Medallion": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Silver",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Ruby",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_RibbonObsidian"
+              ],
+              "Goblet": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Gold",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_CrimsonWine"
+              ],
+              "Cane": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Silver",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Ebony"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Pedestal_Shared"
+              ]
+            }
+          },
+          {
+            "id": "nocturne_aristocrat",
+            "displayName": "Castle Nocturne",
+            "hiddenParts": [
+              "Cape"
+            ],
+            "hiddenProps": [
+              "Cane"
+            ],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Body_Shared",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Eye_Shared",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Claws_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Hair_Shared"
+              ],
+              "Coat": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin3_Coat",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin3_CoatLapel"
+              ],
+              "Waistcoat": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin3_Waistcoat"
+              ],
+              "ShirtCuffs": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin1_Shirt"
+              ],
+              "Trousers": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin3_Trousers"
+              ],
+              "Shoes": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin1_ShoesUp",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Skin1_ShoesSole",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Silver"
+              ],
+              "Medallion": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Silver",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Ruby",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_RibbonCrimson"
+              ],
+              "Goblet": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Silver",
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_CrimsonWine"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/DraculaModular/Materials/Skins/MI_Dracula_Pedestal_Shared"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "fighterName": "The Sisters",
@@ -705,7 +1853,242 @@
       "ownerHeroSlug": "jekyll-hyde",
       "gameplayAlias": "Jekyll & Hyde",
       "artHubPreview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-09/marmoreal/K2-DrJekyll.png",
-      "showcaseVideoPath": "Movies/Showcases/DrJekyll.mp4"
+      "showcaseVideoPath": "Movies/Showcases/DrJekyll.mp4",
+      "modular": {
+        "enabled": true,
+        "bodyMeshPath": "/Game/Experiments/DrJekyllModular/Meshes/SK_Jekyll_Body",
+        "pedestalMeshPath": "/Game/Experiments/DrJekyllModular/Meshes/SM_Jekyll_Pedestal",
+        "defaultSkin": "classic",
+        "figureTopUU": 180.0,
+        "boundsTopUU": 185.0,
+        "lungeContactFrame": 8,
+        "parts": [
+          {
+            "id": "Hair",
+            "meshPath": "/Game/Experiments/DrJekyllModular/Meshes/SK_Jekyll_Hair"
+          },
+          {
+            "id": "Coat",
+            "meshPath": "/Game/Experiments/DrJekyllModular/Meshes/SK_Jekyll_Coat"
+          },
+          {
+            "id": "Waistcoat",
+            "meshPath": "/Game/Experiments/DrJekyllModular/Meshes/SK_Jekyll_Waistcoat"
+          },
+          {
+            "id": "ShirtCravat",
+            "meshPath": "/Game/Experiments/DrJekyllModular/Meshes/SK_Jekyll_ShirtCravat"
+          },
+          {
+            "id": "Trousers",
+            "meshPath": "/Game/Experiments/DrJekyllModular/Meshes/SK_Jekyll_Trousers"
+          },
+          {
+            "id": "Shoes",
+            "meshPath": "/Game/Experiments/DrJekyllModular/Meshes/SK_Jekyll_Shoes"
+          },
+          {
+            "id": "WatchChain",
+            "meshPath": "/Game/Experiments/DrJekyllModular/Meshes/SM_Jekyll_Acc_WatchChain"
+          }
+        ],
+        "props": [
+          {
+            "id": "Bag",
+            "meshPath": "/Game/Experiments/DrJekyllModular/Meshes/SM_Jekyll_Prop_Bag",
+            "socketName": "Socket_HandR_Bag"
+          },
+          {
+            "id": "Flask",
+            "meshPath": "/Game/Experiments/DrJekyllModular/Meshes/SM_Jekyll_Prop_Flask",
+            "socketName": "Socket_HandL_Flask"
+          },
+          {
+            "id": "TopHat",
+            "meshPath": "/Game/Experiments/DrJekyllModular/Meshes/SM_Jekyll_Acc_TopHat",
+            "socketName": "Socket_Head_Hat"
+          },
+          {
+            "id": "Spectacles",
+            "meshPath": "/Game/Experiments/DrJekyllModular/Meshes/SM_Jekyll_Acc_Spectacles",
+            "socketName": "Socket_Head_Specs"
+          }
+        ],
+        "clips": {
+          "Idle": "/Game/Experiments/DrJekyllModular/Animations/Anim_DrJekyll_Idle",
+          "Walk": "/Game/Experiments/DrJekyllModular/Animations/Anim_DrJekyll_WalkCycle",
+          "LungeAttack": "/Game/Experiments/DrJekyllModular/Animations/Anim_DrJekyll_LungeAttack",
+          "HitReact": "/Game/Experiments/DrJekyllModular/Animations/Anim_DrJekyll_HitReact",
+          "DeathSettle": "/Game/Experiments/DrJekyllModular/Animations/Anim_DrJekyll_DeathSettle",
+          "DefenseBlock": "/Game/Experiments/DrJekyllModular/Animations/Anim_DrJekyll_DefenseBlock",
+          "Victory": "/Game/Experiments/DrJekyllModular/Animations/Anim_DrJekyll_Victory"
+        },
+        "skins": [
+          {
+            "id": "classic",
+            "displayName": "Classic Victorian",
+            "hiddenParts": [],
+            "hiddenProps": [
+              "TopHat",
+              "Spectacles"
+            ],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Body_Shared",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Eye_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_Hair"
+              ],
+              "Coat": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_CoatExt",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_CoatLin",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_Metal_Brass"
+              ],
+              "Waistcoat": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_VestFront",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_VestBack",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_Metal_Brass"
+              ],
+              "ShirtCravat": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_Shirt",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_Cravat"
+              ],
+              "Trousers": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_Trousers"
+              ],
+              "Shoes": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_ShoesUp",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_ShoesSole"
+              ],
+              "WatchChain": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_Metal_Brass"
+              ],
+              "Bag": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_BagLeather",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_Metal_Brass"
+              ],
+              "Flask": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Glass_Shared",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin1_Liquid_Emerald",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Cork_Shared"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Pedestal_Shared"
+              ]
+            }
+          },
+          {
+            "id": "aristocrat",
+            "displayName": "Gothic Oxblood Aristocrat",
+            "hiddenParts": [],
+            "hiddenProps": [
+              "Spectacles"
+            ],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Body_Shared",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Eye_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_Hair"
+              ],
+              "Coat": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_CoatVelvet",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_CoatLin",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_Metal_Silver"
+              ],
+              "Waistcoat": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_VestBrocade",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_VestBack",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_Metal_Silver"
+              ],
+              "ShirtCravat": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_Shirt",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_Cravat"
+              ],
+              "Trousers": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_TrousersPinstripe"
+              ],
+              "Shoes": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_ShoesUp",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_ShoesSole"
+              ],
+              "WatchChain": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_Metal_Silver"
+              ],
+              "Bag": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_BagBlack",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_Metal_Silver"
+              ],
+              "Flask": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Glass_Shared",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_Liquid_Crimson",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Cork_Shared"
+              ],
+              "TopHat": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_HatSilk",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_HatBand",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin2_Metal_Silver"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Pedestal_Shared"
+              ]
+            }
+          },
+          {
+            "id": "lab_coatless",
+            "displayName": "Victorian Alchemist",
+            "hiddenParts": [
+              "Coat"
+            ],
+            "hiddenProps": [
+              "Bag",
+              "TopHat"
+            ],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Body_Shared",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Eye_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin3_Hair"
+              ],
+              "Waistcoat": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin3_VestEmerald",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin3_VestBackEmerald",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin3_Metal_Copper"
+              ],
+              "ShirtCravat": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin3_Shirt",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin3_Cravat"
+              ],
+              "Trousers": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin3_TrousersTaupe"
+              ],
+              "Shoes": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin3_ShoesUp",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin3_ShoesSole"
+              ],
+              "WatchChain": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin3_Metal_Copper"
+              ],
+              "Flask": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Glass_Shared",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin3_Liquid_Amber",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Cork_Shared"
+              ],
+              "Spectacles": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Skin3_Metal_Copper",
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Glass_Shared"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/DrJekyllModular/Materials/Skins/MI_Jekyll_Pedestal_Shared"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "fighterName": "Mr. Hyde",

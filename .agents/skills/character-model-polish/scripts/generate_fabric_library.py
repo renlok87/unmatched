@@ -107,26 +107,36 @@ def generate_all(out_dir: Path, size: int = 1024, directx: bool = False) -> list
     _emit_normal_and_rough(out_dir, "T_Fabric_Velvet", h_velvet, r_velvet, strength=0.85, directx=directx)
     written += ["T_Fabric_Velvet_N.png", "T_Fabric_Velvet_R.png"]
 
-    # 4. Damask Brocade: symmetric baroque floral medallion pattern + raised silk satin thread relief
-    rep = 4.0
-    au = 2.0 * math.pi * u * rep
-    av = 2.0 * math.pi * v * rep
-    medallion = (
-        np.cos(au) * np.cos(av)
-        + 0.48 * np.cos(2.0 * au) * np.cos(2.0 * av)
-        + 0.32 * np.cos(au + av) * np.cos(au - av)
-        - 0.24 * np.cos(3.0 * au) * np.cos(av)
-        - 0.24 * np.cos(au) * np.cos(3.0 * av)
-    )
-    ornament = np.clip((medallion + 0.20) * 0.85, 0.0, 1.0)
+    # 4. Authentic Victorian Ogee Damask Brocade: fine diamond lattice + baroque fleur-de-lis scrollwork + silk satin weave!
+    rep = 8.0
+    du = (u * rep) % 1.0 - 0.5
+    dv = (v * rep) % 1.0 - 0.5
+    # Offset half-drop damask tiling (classic Savile Row silk waistcoat!)
+    du2 = ((u * rep + 0.5) % 1.0) - 0.5
+    dv2 = ((v * rep + 0.5) % 1.0) - 0.5
+
+    def _fleur_motif(lx, ly):
+        # Curved ogee diamond trellis frame
+        ogee = np.exp(-((np.abs(np.abs(lx) + 0.85 * np.abs(ly) - 0.46) / 0.045) ** 2))
+        # Central vertical fleur-de-lis spear + twin curled side petals + tie-band
+        center_petal = np.exp(-(((lx / (0.065 * (1.0 - 0.5 * np.abs(ly)))) ** 2) + ((ly - 0.04) / 0.24) ** 2))
+        side_l = np.exp(-((((lx + 0.12 - 0.06 * np.sin(ly * 9.0)) / 0.052) ** 2) + ((ly + 0.02) / 0.16) ** 2))
+        side_r = np.exp(-((((lx - 0.12 + 0.06 * np.sin(ly * 9.0)) / 0.052) ** 2) + ((ly + 0.02) / 0.16) ** 2))
+        tie = np.exp(-(((lx / 0.14) ** 2) + ((ly + 0.11) / 0.028) ** 2))
+        scroll = np.exp(-((((np.abs(lx) - 0.22) / 0.042) ** 2) + (((np.abs(ly) - 0.20) / 0.055) ** 2))) * 0.65
+        return np.clip(np.maximum.reduce([ogee * 0.72, center_petal, side_l * 0.92, side_r * 0.92, tie * 0.88, scroll]), 0.0, 1.0)
+
+    ornament = np.maximum(_fleur_motif(du, dv), _fleur_motif(du2, dv2))
     ornament = ornament * ornament * (3.0 - 2.0 * ornament)
-    satin_u = np.sin(2.0 * math.pi * u * 96.0) * 0.18
-    satin_v = np.sin(2.0 * math.pi * v * 96.0) * 0.18
-    h_brocade = (0.75 * ornament + ornament * satin_u + (1.0 - ornament) * satin_v).astype(np.float32)
-    r_brocade = np.clip(0.76 - 0.52 * ornament + 0.06 * satin_v, 0.10, 0.95)
-    b_brocade = np.clip(0.62 + 0.38 * ornament, 0.0, 1.0)
+    satin_u = np.sin(2.0 * math.pi * u * 160.0) * 0.14
+    satin_v = np.sin(2.0 * math.pi * v * 160.0) * 0.14
+    twill_bg = np.sin(2.0 * math.pi * (u * 128.0 + v * 128.0)) * 0.10
+    h_brocade = (0.68 * ornament + ornament * satin_u + (1.0 - ornament) * (satin_v + twill_bg)).astype(np.float32)
+    r_brocade = np.clip(0.74 - 0.44 * ornament + 0.05 * satin_v, 0.14, 0.94)
+    # Subtle tone-on-tone aristocratic damask contrast (0.76..1.0 -> rich silk sheen, ZERO loud checkerboard!)
+    b_brocade = np.clip(0.76 + 0.24 * ornament, 0.0, 1.0)
     _save_png(np.repeat(b_brocade[..., None], 3, axis=-1), out_dir / "T_Fabric_Brocade_B.png")
-    _emit_normal_and_rough(out_dir, "T_Fabric_Brocade", h_brocade, r_brocade, strength=1.55, directx=directx)
+    _emit_normal_and_rough(out_dir, "T_Fabric_Brocade", h_brocade, r_brocade, strength=1.45, directx=directx)
     written += ["T_Fabric_Brocade_B.png", "T_Fabric_Brocade_N.png", "T_Fabric_Brocade_R.png"]
 
     # 5. Linen: fine crisp orthogonal warp/weft shirting weave with natural slub irregularity

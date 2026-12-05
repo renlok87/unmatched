@@ -1,81 +1,59 @@
 ---
 name: character-model-polish
-description: "Доводка сырой 3D-модели персонажа (обычно статуи из Tripo3D Studio и концепт-арта) до продакшен-уровня AAA в Blender 5.x и Unreal Engine 5.9: сохранение 1:1 деталей скульпта без замыливания (Zero-Blur), разделение на независимые модули одежды и тела с 1-клик заменой тканей (Dual-UV) и скинов, перевод в симметричную A-Pose с 5-палыми кистями и 3D-глазами, pure-quad QuadriFlow, изолированное 4K-запекание, 75+ костей рига с 14 ARKit морфами, точный безгимбальный хват пропсов на USkeletalMeshSocket, UE5 Look-Dev и обязательный adversarial-аудит. Триггеры — «довести модель персонажа до ума», «доработай 3D-модель», «сделай модульного персонажа», «раздели одежду на модули / сменные ткани / скины», «исправь хват рук и пропсов», «убери эффект детской фигурки», «character model polish». НЕ для первичной генерации нового героя с нуля в Tripo и регистрации на доске (для этого — 3d-model-pipeline) и НЕ для сцен карт/окружения."
+description: "Доводка сырой 3D-модели персонажа (обычно статуи из Tripo3D Studio и концепт-арта) до продакшен-уровня AAA в Blender 5.x и Unreal Engine 5.9: сохранение 1:1 деталей скульпта без замыливания (Zero-Blur), чистая модульность без пилообразных краёв, замена hard-surface пропов чистой геометрией, 360° анатомичные подслои и 5-палые кисти, Dual-UV без штрихкод-растяжек, изолированное 4K-запекание, 75+ костей UE5-рига с 14 ARKit морфами и 7 боевыми клипами Unmatched (с сохранением библиотеки KayKit как CC0-референса), LOD0-лок без схлопа слоёв, нативный CPD 12/13/14 (HitTint + Ash Dissolve), UE5 Look-Dev под свет доски и обязательная проверка 2×-кропами на реальной игровой доске Marmoreal + слепой adversarial-аудит. Триггеры — «довести модель персонажа до ума», «доработай 3D-модель», «сделай модульного персонажа», «раздели одежду на модули / сменные ткани / скины», «исправь хват рук и пропсов», «убери эффект детской фигурки», «character model polish». НЕ для первичной генерации концепта/статуи с нуля в Tripo (для этого — 3d-model-pipeline) и НЕ для сцен карт/окружения."
 ---
 
-# character-model-polish
+# character-model-polish (v2.5 — Dracula & Robin Hood Board-Verified AAA Pipeline)
 
-Сквозной регламент доведения сырой 3D-модели персонажа (`.glb`/`.fbx` из Tripo3D + фронтальный концепт-арт) до модульного AAA-ассета в Blender 5.x и Unreal Engine 5.9 с независимой заменой одежды, тканей, фурнитуры, скинов, точным хватом пропсов в анимации и фотореалистичным Look-Dev.
+Сквозной регламент доведения сырой 3D-модели персонажа (multi-part `.glb`/`.fbx` из Tripo3D + фронтальный концепт-арт) до модульного AAA-ассета в Blender 5.x и Unreal Engine 5.9, готового **с первого прогона** как к студийным макро-кадрам, так и к реальной игровой доске Unmatched (`S08Arena`, `K1` / `K2x2.5`, 55° камера сверху, `marmoreal-night` `skyIntensity=3.0`).
 
-Эталонная рабочая реализация пайплайна в репозитории: `art/experiments/dr-jekyll-modular/scripts/` (`01_segment_and_reconstruct.py` … `07_ue5_import_and_render.py`, `focus_showcase_camera.py`).
+Общие переиспользуемые модули пайплайна v2.0 (использовать вместо копипасты устаревших скриптов!):
+- `.agents/skills/character-model-polish/scripts/modular_common_blender.py` — Zero-Blur `watertight_voxel_fuse`, сглаживание кромок без «пилы», 5-палая анатомичная кисть v2, `BVHTree`-прижим ремней, QuadriFlow `10×`, Tutte-диск лица, Dual-UV + автопроверка UV-растяжки, `set_bone_world_basis`, контракт знаков костей доски.
+- `.agents/skills/character-model-polish/scripts/modular_common_ue5.py` — `never_stream=True` + 2-проходный прогрев мипов, **LOD0-лок** (`remove_lods`), мастер-материалы с **нативным CPD 12/13/14** (Fresnel `HitTint` + 2-октавный `Ash Dissolve` с обугленной изнанкой) и калибровкой сухой шерсти под `skyIntensity=3.0`, рантайм-компас осей StaticMesh, студия без засвета конусов и без фотобомбинга соседних скинов.
+- Боевой конвейер 7 клипов и интеграция доски: `tools/art/modular/` (`author_hero_combat_clips.py`, `upgrade_modular_materials_cpd.py`, `register_modular_heroes_json.py`, `setup_modular_combat_and_retarget.py`).
+- **Библиотека анимаций KayKit:** сохраняется в проекте как штатный CC0-источник/референс стилизованной локомоции (без удаления и без замены на NoAI-паки).
 
 ## 1. Изоляция и входы (Этап 0)
 
-1. Определи рабочую папку в `art/experiments/<hero-slug>-modular/` (или указанную пользователем) и целевую папку UE5 `/Game/Experiments/<HeroKey>Modular/` с отдельным витринным уровнем `L_<HeroKey>ModularShowcase`.
-2. **Никогда** не изменяй боевые карты (`S08Arena.umap`), `S08HeroesV2.json` и `PipelineCandidates/` без явной команды пользователя.
+1. Рабочая папка: `art/experiments/<hero-slug>-modular/`, целевая папка UE5: `/Game/Experiments/<HeroKey>Modular/`, витринный уровень: `L_<HeroKey>ModularShowcase`.
+2. **Безопасность карт и процессов:**
+   - **Никогда** не изменяй и не сохраняй `S08Arena.umap` (прогон реальной доски идёт строго read-only через `-Bench -S08ModularNextLevel -BenchFixture=...`).
+   - **Никогда** не трогай, не фокусируй и не закрывай чужие окна `UnrealEditor.exe` (проверяй `Win32_Process.CommandLine` перед закрытием только своего старого окна!).
 3. Подготовь входы:
-   - сырой высокополигональный меш (`raw.glb` / multi-part Tripo),
-   - фронтальный концепт-арт (`concept-front.png`) для калибровки портрета, палитры и пропорций,
-   - библиотеку бесшовных PBR-тканей и микропор кожи — сгенерируй за 2 секунды встроенным скриптом:
+   - сырой multi-part высокополигональный Tripo-меш (`*parts*.glb`, ~40–45 MB, ~950k вершин) — предварительно проинспектируй список частей и их габариты в Blender,
+   - фронтальный (и тыльный, если есть) концепт-арт (`concept-front.png`),
+   - бесшовную библиотеку PBR-тканей и микропор кожи:
      ```powershell
      python .agents/skills/character-model-polish/scripts/generate_fabric_library.py `
        --out-dir art/experiments/<hero-slug>-modular/textures/fabrics
      ```
-4. Опиши параметрический конфиг (`<hero>_config.py`): `SCALE`, `RAW_CENTER_X/Y`, `RAW_FLOOR_Z`, `FACE_LANDMARKS` (глаза, нос, рот, шея, челюсть) и симметричные функции `apose_arm_chain(±1)`, `apose_leg_chain(±1)`.
+4. Опиши параметрический конфиг (`<hero>_config.py`): `SCALE`, `RAW_CENTER_X/Y`, `RAW_FLOOR_Z`, `FACE_LANDMARKS`, симметричные `apose_arm_chain(±1)` / `apose_leg_chain(±1)` и таблицу сопоставления `tripo_part_*` → модули одежды/тела/пропов.
 
-## 2. Карта этапов 1–7
+## 2. Карта этапов 1–8 (без лишних переделок)
 
-| Этап | Цель | Ключевые требования | Справочник |
+| Этап | Цель | Ключевые требования v2.0 | Справочник |
 |---|---|---|---|
-| **1. Сегментация и High-Poly** | Разделить статую на независимые модули (`Body`, `Hair`, одежда, обувь, пропсы), перевести в 45° A-Pose | Политика Zero-Blur (2-проходный `core_voxel` + BVH-маскированный `Shrinkwrap` на сырой Tripo), 5-палые pure-quad кисти + `hand_joints.json`, углублённые глазницы под нависающими веками | [geometry-retopo-bake.md](references/geometry-retopo-bake.md) |
-| **2. Геройские пропсы и 3D-глаза** | Собрать чистые 3D-глаза, фурнитуру (пуговицы, пряжки, цепочки) и сменные аксессуары | Реальные сферические 3D-глаза с полярной UV0 (`T_Eye_Iris_BC`), оптимизированный бюджет пропсов (~2k tris), выравнивание по A-Pose и `BVHTree.ray_cast` | [geometry-retopo-bake.md](references/geometry-retopo-bake.md) |
-| **3. Ретопология, Dual-UV и 4K-запекание** | Pure-quad LOD0 (~85–100k квадов), портновские UV0 + метрический UV1, 4K/2K запекание | QuadriFlow с `10×` масштабом и `use_mesh_symmetry=False`, `polish_iters=0`, 1-петлевой диск лица Tutte (`flipped==0`), 100% изоляция сцены при запекании, `ao_floor=0.14`, проекция концепт-портрета | [geometry-retopo-bake.md](references/geometry-retopo-bake.md) |
-| **4. Риг, Скиннинг, Хват и Анимации** | 75+ костей, 14 ARKit морфов, канонические пропсы, 3 клипа (`Idle`, `WalkCycle`, `CombatLunge`) | Арматура ровно `Armature` (`bones[0]=="root"`), 0 фиктивных `Socket_*` костей, авто-твисты, капсульный скиннинг рукавов и пол, пересборка ручек пропсов в канонические оси, безгимбальный `set_bone_world_basis`, расчёт `sockets_ue5.json` из позы `HeroConcept` | [rig-grips-animation.md](references/rig-grips-animation.md) |
-| **5. Материалы, Скины и FBX-экспорт** | 3 модульных скина (ткани + фурнитура + съёмная одежда) и нативный cm-экспорт FBX | `scale_length=0.01`, снэпшот edit-костей перед `×100`, `use_mesh_modifiers=False` (сохраняет морфы), 0 N-гонов на всех мешах, 3 клипа с кривыми морфов | [rig-grips-animation.md](references/rig-grips-animation.md) |
-| **6. Blender QA и макро-рендеры** | Автоаудит `.blend` + визуальная проверка рук, лица, спины и деформаций | Запуск `scripts/audit_character_blend.py --strict` + 4 макро-рендера кистей (`hand_l/r` в `idle` и `walk`) + проверка глазами | [adversarial-audit-checklist.md](references/adversarial-audit-checklist.md) |
-| **7. UE 5.9 Look-Dev, Импорт и Живая Проверка** | Мастер-материалы (`MSM_CLOTH`, `MSM_SUBSURFACE`, `MP_REFRACTION`), сокеты, витрина, Lumen-макро, показ на рабочем столе | Удаление старых ассетов перед импортом, `assert` имени мира, рантайм-компас осей StaticMesh, `ALWAYS_TICK_POSE_AND_REFRESH_BONES`, `scripts/audit_ue5_character.py`, 8 Lumen-рендеров (включая макро рук `06–08`), видимый запуск через `browser-mcp-worker` + Game View (`G`) + 2-кадровый тест `Simulate` (`Alt+S`) | [ue5-lookdev-and-verification.md](references/ue5-lookdev-and-verification.md) |
+| **1. Сегментация, A-Pose и High-Poly** | Разделить статую на чистые 360° модули (`Body`, `Hair`, одежда, обувь), перевести в 45° A-Pose | Zero-Blur (`core_voxel` + BVH-Shrinkwrap с исключением 2-колец среза), **0 пилообразных кромок**, открытые полые манжеты (никаких глухих дисков!), анатомичные 360° спины и брюки (0 полок на бёдрах и 0 картонных труб), улучшенные 5-палые кисти v2 (`>= 2400` квадов/кисть, без шва у большого пальца), герметичные спинные пропы (корзины/колчаны без выгрызенной передней стенки) | [geometry-retopo-bake.md](references/geometry-retopo-bake.md) |
+| **2. Геройские Hard-Surface пропы и 3D-глаза** | Собрать 3D-глаза + заменить шумные Tripo-оружие/оптику/фурнитуру чистой геометрией | **Правило Hard-Surface замены:** клинки, луки, тетивы, стрелы, пробки, линзы, пряжки, медальоны и ремни моделируются чистым sub-D (`>= 32` сегментов), а не берутся из пожёванного Tripo-скана! Все ремни/портупеи прижаты к телу через `BVHTree.closest_point` (`+3 мм`, 0 висящих обручей). 3D-глаза с тенью верхнего века и тёпло-серой склерой | [geometry-retopo-bake.md](references/geometry-retopo-bake.md) |
+| **3. Pure-Quad Ретопо, Dual-UV и 4K-запекание** | Pure-quad LOD0 (~75–100k квадов), чистый UV0 + UV1 без «штрихкодов», 100% изолированное запекание | QuadriFlow `10×` (`use_mesh_symmetry=False`, `polish_iters=0`), 1-петлевой диск лица Tutte (`flipped==0`), **автоконтроль UV-растяжки (`<= 3.5×`)**, плавный переход проекции портрета в шею (0 белого шва на челюсти!), не-vantablack волосы/бороды (`albedo >= 0.035`), `ao_floor=0.14` | [geometry-retopo-bake.md](references/geometry-retopo-bake.md) |
+| **4. Риг, Скиннинг, Хват и 7 Боевых Клипов** | 75+ костей UE5-именований (`root`/`pelvis`/`thigh_l`...), 14 ARKit морфов, сокеты + **все 7 клипов Unmatched** | `Armature` → `bones[0]=="root"`, 0 `Socket_*`-костей, **контракт знаков костей доски (`calf X >= 0°` жёсткий кламп!)**, посадка всех ступней внутри радиуса клетки (`R<=26 см` герой / `21 см` помощник), подъём подбородка `-6°..-14°` для 55° камеры доски, приземлённый `DeathSettle` (`+24°`, без «искания монеток»), `set_bone_world_basis`, защита `clamped_ids` | [rig-grips-animation.md](references/rig-grips-animation.md) |
+| **5. Материалы, 3 Курированных Скина и FBX** | 3 сдержанных AAA-скина (без кислотной «гачи»!) + нативный cm-экспорт FBX | `scale_length=0.01`, снэпшот edit-костей до `×100`, `use_mesh_modifiers=False`, 0 N-гонов; 3-й скин всегда снимает верхний слой (`Cape`/`Coat`/`Cloak`) для честной проверки 360° спины | [rig-grips-animation.md](references/rig-grips-animation.md) |
+| **6. Blender QA и макро-рендеры** | Автоаудит `.blend` + визуальный осмотр рук, лица, спины | `audit_character_blend.py --strict` (вкл. UV-растяжку, знаки коленей, посадку ступней в диск и дрейф пропов `< 0.05 см`) + осмотр глазами макро кистей | [adversarial-audit-checklist.md](references/adversarial-audit-checklist.md) |
+| **7. UE 5.9 Look-Dev, LOD0-лок, CPD и Showcase** | Импорт с **LOD0-локом**, `never_stream=True` + 2-проходный прогрев мипов, нативный CPD 12/13/14, студийный Look-Dev | Удаление старых ассетов, `assert` имени мира, **LOD0-лок (`remove_lods`)** без деградации слоёв, калибровка сухой шерсти под `skyIntensity=3.0` (`Specular=0.06, Rough=0.90-0.99`), `PointLight <= 0.12 cd`, скрытие соседних скинов в сольных кадрах `02/04/05/06/07/08`, чистый градиентный фон, `audit_ue5_character.py`, осмотр всех 8 Lumen-кадров | [ue5-lookdev-and-verification.md](references/ue5-lookdev-and-verification.md) |
+| **8. Реальная доска Marmoreal (2× кропы) + Слепой аудит** | Проверка на реальной карте `S08Arena` + независимый жёсткий критик + живой UE5 | Регистрация `modular`-блока в `S08HeroesV2.json`, прогон `-Bench -S08ModularNextLevel` (read-only!) для `Idle`, `Walk`, `LungeAttack`, `DefenseBlock`, `DeathSettle` + `Ash Dissolve`, **2× nearest-neighbor кропы** каждого состояния + осмотр глазами, C++-тесты `Unmatched.S08.Modular`, **свежий слепой adversarial-критик** (все фиксы до 0 P0), живой показ через `browser-mcp-worker` (`G` Game View) | [adversarial-audit-checklist.md](references/adversarial-audit-checklist.md) |
 
-## 3. Необсуждаемые правила (Hard Guardrails)
+## 3. Необсуждаемые правила (Hard Guardrails v2.0)
 
-1. **Zero-Blur:** никогда не сдавай замыленную «игрушечную» фигурку. Всегда прижимай High-Poly к сырому скульпту Tripo через BVH-маску, отключай пост-сглаживание после QuadriFlow и не задирай `ao_floor` выше `0.14` (`0.24` на светлых сорочках).
-2. **Честная модульность:** тело, волосы, верхняя одежда, жилет/средний слой, рубашка, брюки, обувь и пропсы — отдельные ассеты на одном общем `Skeleton` через `LeaderPoseComponent` (одежда) и реальные `USkeletalMeshSocket` (пропсы). Каждый слой обязан быть завершён на 360° и запечён в 100% изоляции сцены (без «призрачных теней» от снятого пальто).
-3. **Точность хвата в анимации:**
-   - пересобирай обрубленные ручки пропсов в канонические локальные оси с центром `(0, 0, 0)` в точке хвата и триангулируй любые >4-угольники,
-   - задавай кисти через мировой базис `set_bone_world_basis`, а не подбором Эйлера,
-   - калибруй оси импортированных `StaticMesh` в UE5 рантайм-компасом (защита от 90° бага UE 5.9 Interchange),
-   - включай `ALWAYS_TICK_POSE_AND_REFRESH_BONES` на всех `_Body_Leader`.
-4. **Безопасность процессов и карт:** перед headless UE5-импортом закрывай **только** свой прежний процесс showcase-редактора (сверив `Win32_Process.CommandLine`); никогда не убивай чужой Unreal Editor. В скрипте импорта всегда проверяй `assert "L_<Key>ModularShowcase" in world.get_name()`.
-5. **Видимый запуск только через `browser-mcp-worker`:** `run_command` работает в скрытом десктопе `WinSta0\exebox-*`. Открытие финальной витрины для пользователя и съёмку живой анимации (`G` + `Alt+S`) всегда делегируй `browser-mcp-worker` (`Model: "flash"`) через `windows-mcp`.
-
-## 4. Обязательный цикл Adversarial Review и автопроверок
-
-Не завершай задачу до прохождения **всех трёх** проверок без единого P0-дефекта (полный чек-лист и таблица симптомов — в [adversarial-audit-checklist.md](references/adversarial-audit-checklist.md)):
-
-1. **Blender-аудит (после Этапа 5):**
-   ```powershell
-   & "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b `
-     art/experiments/<hero-slug>-modular/export/<Hero>_Modular_Master.blend `
-     --python .agents/skills/character-model-polish/scripts/audit_character_blend.py -- `
-     --json art/experiments/<hero-slug>-modular/work/blend_qa_audit.json --strict
-   ```
-   Обязательно открой глазами (`read_file`) 4 макро-рендера кистей (`hand_l_idle`, `hand_r_idle`, `hand_l_walk`, `hand_r_walk`) — при малейшем клиппинге пальцев в стекло/ручку или зазоре поправь сдвиг в Stage 4 и перегони (~12 с) до 10/10.
-
-2. **UE5-аудит и Lumen-макро (после Этапа 7):**
-   ```powershell
-   $env:UE_AUDIT_ROOT  = "/Game/Experiments/<HeroKey>Modular"
-   $env:UE_AUDIT_LEVEL = "/Game/Experiments/<HeroKey>Modular/L_<HeroKey>ModularShowcase"
-   $env:UE_AUDIT_OUT   = "art/experiments/<hero-slug>-modular/work/ue5_qa_audit.json"
-   Start-Process "C:\Program Files\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe" `
-     -ArgumentList @(
-       "`"unreal\Unmatched\Unmatched.uproject`"",
-       "-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False",
-       "-ExecCmds=`"py .agents/skills/character-model-polish/scripts/audit_ue5_character.py`"",
-       "-RenderOffScreen -unattended -nosplash -NoSound"
-     ) -Wait
-   ```
-   Открой глазами все UE5 Lumen-рендеры (`01`–`08`), особенно портрет `02`, полный рост `05` в сравнении с концептом и три макро-кадра кистей `06–08`.
-
-3. **Живой тест на рабочем столе (через `browser-mcp-worker`):**
-   - запусти интерактивный `UnrealEditor.exe` с `focus_showcase_camera.py` на `WinSta0\Default`,
-   - переключи вьюпорт в Game View (`G`), запусти `Simulate` (`Alt+S`), сними 2 кадра с паузой `1.2–1.5 с` и убедись глазами, что персонаж анимируется, а пропсы намертво следуют за кистями,
-   - останови `Simulate` (`Esc`), проверь, что чистый Game View (`G`) активен (без иконок ламп и окна `Sign in`), и оставь редактор открытым пользователю.
+1. **Zero-Blur + Zero-Sawtooth:** прижим к оригиналу Tripo по BVH-маске с исключением 2-колец среза, `polish_iters=0`, `ao_floor=0.14`, открытые полые манжеты, гладкие портновские кромки воротников/лацканов/подолов — никаких «бумажных формочек для кексов» и пилообразных треугольников.
+2. **Hard-Surface Replacement & Surface-Conformed Straps:** оружие (клинки, луки, стрелы), оптика, пробки и металлическая фурнитура строятся чистым sub-D; все ремни и портупеи прижимаются по `BVHTree` к телу (`+3 мм`, 0 висящих обручей).
+3. **Честная 360° модульность:** каждый слой одежды завершён на 360° (анатомичная спина, вытачки/швы, естественные складки брюк и рукавов, без полок на ягодицах и без 12-гранных цилиндров) и запечён в 100% изоляции сцены.
+4. **LOD0-лок для модульных героев (доказано 173–251 FPS на `S08Arena`):** никогда не оставляй автодецимированные LOD1/LOD2 на многослойной модульной одежде — на камере доски они схлопывают лица и пробивают слои. В UE 5.9 Python `lod_info` недоступен — удаляй лишние LOD через `SkeletalMeshEditorSubsystem.remove_lods(sk, list(range(1, n)))`.
+5. **Защита от чёрных текстур при захвате (Mip-Streaming Guard):** на всех импортируемых текстурах ставь `never_stream = True`, а перед любым `SceneCapture2D` вызывай `r.Streaming.PoolSize 4096`, `r.Streaming.FullyLoadUsedTextures 1`, `r.Streaming.Boost 10`, `r.MipMapLODBias 0` и 2-проходный прогрев захвата.
+6. **Контракт доски 55° (Board-First Poses & Materials):**
+   - `calf X >= 0°` (никогда отрицательный сгиб назад!), все ступни в `Idle`/`LungeAttack`/`DefenseBlock`/`DeathSettle` внутри круга/гекса клетки, подбородок приподнят (`-6°..-14°`) под шляпами/капюшонами/тюрбанами;
+   - тёмная шерсть откалибрована под `skyIntensity=3.0` (`Specular=0.06`, `RoughMin=0.90`, `AOStrength=0.90`, `CavityStrength=0.80`);
+   - нативный **CPD 12/13/14** в каждом Master-материале: Fresnel-ободок `HitTint` (без розовой заливки!) и плавный 2-октавный `Ash Dissolve` (`freq=0.048`) с обугленной изнанкой (`TwoSidedSign < 0 -> bc *= 0.08`).
+7. **Никакого «принято по логам»:** каждый кадр (`01`–`08` + все 2× кропы с реальной доски Marmoreal) открывается и проверяется глазами (`read_file`), затем прогоняется через свежего слепого критика без истории правок (предварительно сверив реальные имена файлов через `Get-ChildItem`!). Видимый запуск редактора на `WinSta0\Default` — только через `browser-mcp-worker` (`Model: "flash"`).
+8. **Последовательный 4K OptiX бейк (анти-CUDA OOM):** никогда не запускай два параллельных 4K Cycles OptiX запекания одновременно на одной GPU — выполняй запекание героев строго последовательно.
+9. **Lockstep-скиннинг слоёв и наружные рейкасты для ремней поверх толстых тканей:** ремни поверх плащей/накидок проецируются рейкастом **снаружи внутрь** (`ray_cast(core + dir*0.55, -dir)`) с копированием весов 1:1 с ближайшей вершины ткани под ремнём, а трекинг головы капюшона ограничивается строго по `|x| <= 0.15 м`, чтобы плечи и перевязь никогда не выкручивались и не резали плащ.
+10. **55° Marmoreal Camera-Ray Guards + Bracers в клиренс-ассертах:** любой длинный проп (лук, трость, клинок) проверяется и против наручей (`Bracers`), и по 55° ракурсу доски (вынос верхнего рога лука строго наружу `top_x >= grip_x + 5 см`, чтобы лук не схлопывался визуально в торс).
