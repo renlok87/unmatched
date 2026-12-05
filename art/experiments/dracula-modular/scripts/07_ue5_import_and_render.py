@@ -142,7 +142,7 @@ def build_skins(masters, tex):
     mi_hair = mcu.make_mi(
         UE_MIS, "MI_Dracula_Hair_Shared", masters["Hair"],
         vectors={"RootColor": (0.012, 0.013, 0.020, 1.0), "TipColor": (0.056, 0.060, 0.078, 1.0)},
-        scalars={"Roughness": 0.56, "Specular": 0.22, "HairNormalBoost": 1.15, "TempleSilverStrength": 0.0},
+        scalars={"Roughness": 0.44, "Specular": 0.28, "HairNormalBoost": 1.25, "TempleSilverStrength": 0.48},
         textures={"BakedAO": tex["Hair_AO"], "BakedCavity": tex["Hair_Cav"], "BakedNormal": tex["Hair_N"]},
     )
     # Sherlock-matched matte charcoal stone display pedestal!

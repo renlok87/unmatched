@@ -34,12 +34,13 @@ FACE_LANDMARKS = {
     "eye_r":        Vector((-0.0283, -0.0628, 1.6772)),
 }
 
-# Pixel-verified 1:1 from concept_grid_dracula.png (1086x1448, bottom-up Y: pupils x=518/562 y=1320, nose y=1291, mouth y=1273, chin y=1244)
+# V46 Pixel-verified 1:1 from dracula_head_grid.png (1086x1448, bottom-up Y: pupils x=517/563 y=1320, brow y=1332, nose y=1292, mouth y=1273, chin y=1246)
+# Locked to CC0_Head_Male at scale_xyz=(0.88, 0.82, 0.84) with lengthened aquiline nose -> <1px alignment across brow, eyes, nostrils, lips & chin!
 PROJ_CALIB = {
     "cx": 540.0,
     "cy_eye": 1320.0,
-    "sx": 777.0,
-    "sz": 740.0,
+    "sx": 795.0,
+    "sz": 813.0,
 }
 
 

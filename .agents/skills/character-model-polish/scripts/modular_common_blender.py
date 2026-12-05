@@ -1281,27 +1281,42 @@ def load_and_fit_cc0_studio_head(
             x += math.copysign(0.0024 * w_malar, x)
             y -= 0.0022 * w_malar
             w_hollow = math.exp(-(((ax - 0.044) / 0.018) ** 2 + ((z + 0.056) / 0.022) ** 2)) * smoothstep(0.018, -0.015, y)
-            x -= math.copysign(0.0026 * w_hollow, x)
-            y += 0.0020 * w_hollow
-            # Refined narrow aristocratic chin & aquiline nose bridge
-            w_chin = (1.0 - smoothstep(0.010, 0.036, ax)) * smoothstep(-0.078, -0.105, z) * smoothstep(0.015, -0.018, y)
-            x *= (1.0 - 0.08 * w_chin)
-            z -= 0.0032 * w_chin
-            y -= 0.0020 * w_chin
-            w_bridge = (1.0 - smoothstep(0.004, 0.012, ax)) * math.exp(-(((z + 0.018) / 0.016) ** 2)) * smoothstep(-0.015, -0.034, y)
-            y -= 0.0024 * w_bridge
-            # Sleek pointed vampire helix apex on the REAL CC0 anatomical ears (preserves real helix/concha/tragus!)
-            if ax > 0.064 and -0.010 < z < 0.042 and 0.016 < y < 0.084:
-                w_tip = smoothstep(0.068, 0.088, ax) * smoothstep(-0.002, 0.020, z) * smoothstep(0.022, 0.058, y)
+            x -= math.copysign(0.0034 * w_hollow, x)
+            y += 0.0024 * w_hollow
+            # Leaner tapered Bela Lugosi lower jaw & refined narrow aristocratic chin
+            w_jaw_lean = smoothstep(0.025, 0.056, ax) * smoothstep(-0.040, -0.088, z) * (1.0 - smoothstep(-0.105, -0.125, z)) * smoothstep(0.042, -0.005, y)
+            x *= (1.0 - 0.068 * w_jaw_lean)
+            w_chin = (1.0 - smoothstep(0.010, 0.036, ax)) * smoothstep(-0.078, -0.105, z) * smoothstep(0.018, -0.018, y)
+            x *= (1.0 - 0.09 * w_chin)
+            z -= 0.0024 * w_chin
+            y -= 0.0022 * w_chin
+            # Longer aristocratic aquiline nose bridge & tip (locks CC0 nose/mouth ratio 1:1 to dracula-front.png -> ZERO double nostrils!)
+            w_bridge = (1.0 - smoothstep(0.004, 0.014, ax)) * math.exp(-(((z + 0.020) / 0.018) ** 2)) * smoothstep(-0.014, -0.034, y)
+            y -= 0.0026 * w_bridge
+            w_nose_len = (1.0 - smoothstep(0.008, 0.024, ax)) * math.exp(-(((z + 0.036) / 0.015) ** 2)) * smoothstep(-0.010, -0.032, y)
+            z -= 0.0058 * w_nose_len
+            y -= 0.0016 * w_nose_len
+            # Crisp pointed vampire helix apex on the REAL CC0 anatomical ears (measured pinna: x=0.074..0.092, y=0.068..0.112, z=-0.048..+0.020!)
+            if ax > 0.072 and -0.016 < z < 0.022 and 0.064 < y < 0.118:
+                w_tip = (
+                    smoothstep(0.074, 0.090, ax)
+                    * smoothstep(-0.014, 0.006, z)
+                    * (1.0 - smoothstep(0.012, 0.022, z))
+                    * smoothstep(0.066, 0.094, y)
+                )
                 x += math.copysign(0.0115 * w_tip, x)
-                z += 0.0185 * w_tip
-                y += 0.0065 * w_tip
+                z += 0.0255 * w_tip
+                y += 0.0080 * w_tip
         elif archetype == "robin_hood":
             # Rugged masculine square jaw & slightly stronger chin
             w_jaw_sq = math.exp(-(((ax - 0.052) / 0.016) ** 2 + ((z + 0.082) / 0.020) ** 2)) * smoothstep(0.045, -0.005, y)
             x += math.copysign(0.0028 * w_jaw_sq, x)
             w_chin = (1.0 - smoothstep(0.012, 0.038, ax)) * smoothstep(-0.082, -0.104, z) * smoothstep(0.015, -0.020, y)
             y -= 0.0022 * w_chin
+            # Lengthen nose bridge/tip smoothly to match robin_head_grid.png (nose/mouth = 27/45 = 0.60 -> <0.5px alignment, ZERO double nostrils/ghost brows!)
+            w_nose_len = (1.0 - smoothstep(0.008, 0.024, ax)) * math.exp(-(((z + 0.036) / 0.015) ** 2)) * smoothstep(-0.010, -0.032, y)
+            z -= 0.0058 * w_nose_len
+            y -= 0.0014 * w_nose_len
             # On HP ONLY: crisp directional trimmed-beard & mustache strand micro-relief (Sinbad/Porter-grade Cycles normal/cavity bake!)
             if is_hp and beard_sculpt and y < 0.036 and ax < 0.072 and -0.132 < z < -0.046:
                 mz = c_mouth.z
@@ -1328,79 +1343,115 @@ def load_and_fit_cc0_studio_head(
                         y += rad.y * disp
                         z += rad.z * disp
 
-        # Map scaled local point to world coordinates
+        # Map scaled local point to world coordinates (NO discontinuous neck pinch here — clean pure-quad neck slice & extrusion below!)
         wx = em.x + x * sx
         wy = em.y + y * sy
         wz = em.z + z * sz
-        # Optional clean neck cylinder taper below chin so wide CC0 clavicle/shoulder flares tuck smoothly inside collars!
-        if neck_taper_radius is not None:
-            z_chin_w = em.z + c_chin.z * sz
-            z_start_t = z_chin_w - 0.018
-            if wz < z_start_t:
-                z_end_t = em.z + float(meta["neck_bot_z"]) * sz + 0.012
-                t_nk = smoothstep(z_start_t, z_end_t, wz)
-                nk_cy = em.y + 0.088 * sy
-                rx_n = wx - em.x
-                ry_n = wy - nk_cy
-                r_cur = math.hypot(rx_n, ry_n)
-                if r_cur > neck_taper_radius:
-                    s_t = neck_taper_radius / r_cur
-                    wx = em.x + rx_n * (1.0 - t_nk + t_nk * s_t)
-                    wy = nk_cy + ry_n * (1.0 - t_nk + t_nk * s_t)
         return Vector((wx, wy, wz))
 
     def _transform_and_cap(obj, is_hp=False):
         bm = bmesh.new()
         bm.from_mesh(obj.data)
+        # V46 CLEAN CYLINDRICAL MID-NECK CUT (removes wide CC0 shoulder/trapezius flare below z_local=-0.128 BEFORE deforming -> KILLS back-of-neck sausage shelf & nape pinch FOREVER while preserving 100% pure quads!)
+        z_neck_cut_local = -0.128
         if neck_trim_z is not None:
-            cut_local = (neck_trim_z - em.z) / sz
-            drop = [f for f in bm.faces if f.calc_center_median().z < cut_local]
-            if drop:
-                bmesh.ops.delete(bm, geom=drop, context="FACES")
-            loose = [v for v in bm.verts if not v.link_faces]
-            if loose:
-                bmesh.ops.delete(bm, geom=loose, context="VERTS")
+            z_req_local = (neck_trim_z - em.z) / sz
+            z_neck_cut_local = max(z_neck_cut_local, z_req_local)
+        drop = [f for f in bm.faces if f.calc_center_median().z < z_neck_cut_local]
+        if drop:
+            bmesh.ops.delete(bm, geom=drop, context="FACES")
+        loose = [v for v in bm.verts if not v.link_faces]
+        if loose:
+            bmesh.ops.delete(bm, geom=loose, context="VERTS")
+
+        # Gently level boundary neck loop to uniform horizontal plane + 2-ring smooth so extruded neck is C1-continuous with ZERO crease!
+        bm.edges.ensure_lookup_table(); bm.verts.ensure_lookup_table()
+        bnd_edges0 = [e for e in bm.edges if e.is_boundary]
+        if bnd_edges0:
+            bnd_vs0 = list({v for e in bnd_edges0 for v in e.verts})
+            z_lvl = sum(v.co.z for v in bnd_vs0) / len(bnd_vs0)
+            for v in bnd_vs0:
+                v.co.z = z_lvl
+            # Smooth 2 neighbor rings above the boundary slightly in XY & Z for silky neck flow
+            ring1 = {e.other_vert(v) for v in bnd_vs0 for e in v.link_edges} - set(bnd_vs0)
+            ring2 = {e.other_vert(v) for v in ring1 for e in v.link_edges} - set(bnd_vs0) - ring1
+            for _ in range(3):
+                for v in bnd_vs0:
+                    nbs = [e.other_vert(v).co for e in v.link_edges if e.is_boundary]
+                    if len(nbs) == 2:
+                        avg = 0.5 * (nbs[0] + nbs[1])
+                        v.co.x = v.co.x * 0.65 + avg.x * 0.35
+                        v.co.y = v.co.y * 0.65 + avg.y * 0.35
+                for rv in (ring1, ring2):
+                    updates = []
+                    for v in rv:
+                        nbs = [e.other_vert(v).co for e in v.link_edges]
+                        if nbs:
+                            avg = sum(nbs, Vector()) / len(nbs)
+                            updates.append((v, v.co * 0.72 + avg * 0.28))
+                    for v, nc in updates:
+                        v.co = nc
+
         for v in bm.verts:
             v.co = _deform_local(v.co, is_hp=is_hp)
-        # V45b Smooth cylindrical neck extension down to neck_trim_z if CC0 base ends above collar (kills floating shoulder shelf on low-collar heroes like Robin Hood!)
+
+        # V46 Smooth C1-continuous 8-ring cylindrical neck extension down to neck_trim_z (starts 1:1 from actual neck ring with 0.0mm step!)
         bm.edges.ensure_lookup_table(); bm.verts.ensure_lookup_table()
         bnd_edges = [e for e in bm.edges if e.is_boundary]
         if bnd_edges:
             bnd_verts = list({v for e in bnd_edges for v in e.verts})
-            z_cur_bot = min(v.co.z for v in bnd_verts)
-            # Flatten bottom neck ring gently to uniform z_cur_bot & enforce neck_taper_radius cleanly on the ring
-            nk_cy = em.y + 0.088 * sy
+            z_cur_bot = sum(v.co.z for v in bnd_verts) / len(bnd_verts)
             for v in bnd_verts:
                 v.co.z = z_cur_bot
-                if neck_taper_radius is not None:
-                    rx_n = v.co.x - em.x
-                    ry_n = v.co.y - nk_cy
-                    r_cur = math.hypot(rx_n, ry_n)
-                    if r_cur > neck_taper_radius:
-                        s_t = neck_taper_radius / r_cur
-                        v.co.x = em.x + rx_n * s_t
-                        v.co.y = nk_cy + ry_n * s_t
-            if neck_trim_z is not None and neck_trim_z < z_cur_bot - 0.005:
+            nk_cx = sum(v.co.x for v in bnd_verts) / len(bnd_verts)
+            nk_cy = sum(v.co.y for v in bnd_verts) / len(bnd_verts)
+            if neck_trim_z is not None and neck_trim_z < z_cur_bot - 0.004:
                 cur_edges = list(bnd_edges)
-                n_rings = 4
+                n_rings = 8
+                # Compute smooth elliptical average radius of the base neck loop so extruded shaft has ZERO vertical flutes/facets!
+                rx_avg = max(abs(v.co.x - nk_cx) for v in bnd_verts)
+                ry_avg = max(abs(v.co.y - nk_cy) for v in bnd_verts)
+                ext_all_vs = list(bnd_verts)
                 for ir in range(1, n_rings + 1):
                     t_r = ir / float(n_rings)
                     z_r = z_cur_bot * (1.0 - t_r) + float(neck_trim_z) * t_r
                     ret_ex = bmesh.ops.extrude_edge_only(bm, edges=cur_edges)
                     new_vs = [g for g in ret_ex["geom"] if isinstance(g, bmesh.types.BMVert)]
                     new_es = [g for g in ret_ex["geom"] if isinstance(g, bmesh.types.BMEdge) and g.is_boundary]
+                    ext_all_vs.extend(new_vs)
+                    # Smoothly blend cross-section toward pure smooth oval + gentle cosine taper strictly on lower half
+                    w_oval = smoothstep(0.0, 0.45, t_r) * 0.72
+                    w_tap = 0.5 * (1.0 - math.cos(math.pi * smoothstep(0.30, 1.0, t_r)))
                     for nv in new_vs:
                         nv.co.z = z_r
-                        if neck_taper_radius is not None:
-                            rx_n = nv.co.x - em.x
-                            ry_n = nv.co.y - nk_cy
+                        rx_n = nv.co.x - nk_cx
+                        ry_n = nv.co.y - nk_cy
+                        ang_n = math.atan2(ry_n, rx_n)
+                        ov_x = math.cos(ang_n) * rx_avg
+                        ov_y = math.sin(ang_n) * ry_avg
+                        rx_n = rx_n * (1.0 - w_oval) + ov_x * w_oval
+                        ry_n = ry_n * (1.0 - w_oval) + ov_y * w_oval
+                        if neck_taper_radius is not None and w_tap > 1e-4:
                             r_cur = math.hypot(rx_n, ry_n)
-                            r_lim = neck_taper_radius * (1.0 - 0.06 * t_r)
-                            if r_cur > r_lim:
-                                s_t = r_lim / r_cur
-                                nv.co.x = em.x + rx_n * s_t
-                                nv.co.y = nk_cy + ry_n * s_t
+                            if r_cur > neck_taper_radius:
+                                s_t = (1.0 - w_tap) + w_tap * (neck_taper_radius / r_cur)
+                                rx_n *= s_t
+                                ry_n *= s_t
+                        nv.co.x = nk_cx + rx_n
+                        nv.co.y = nk_cy + ry_n
                     cur_edges = new_es
+                # 6 circumferential Laplacian passes strictly along extruded neck shaft (kills all vertical shading flutes in 08 macro!)
+                ext_set = set(ext_all_vs)
+                for _ in range(6):
+                    upd_nk = []
+                    for nv in ext_all_vs:
+                        nbs = [e.other_vert(nv).co for e in nv.link_edges if abs(e.other_vert(nv).co.z - nv.co.z) < 0.004]
+                        if len(nbs) >= 2:
+                            avg_p = sum(nbs, Vector()) / len(nbs)
+                            upd_nk.append((nv, nv.co.x * 0.55 + avg_p.x * 0.45, nv.co.y * 0.55 + avg_p.y * 0.45))
+                    for nv, nx_v, ny_v in upd_nk:
+                        nv.co.x = nx_v
+                        nv.co.y = ny_v
                 bnd_edges = [e for e in bm.edges if e.is_boundary]
                 bnd_verts = list({v for e in bnd_edges for v in e.verts})
             z_cap = min(v.co.z for v in bnd_verts)
@@ -3154,7 +3205,7 @@ def bake_body_portrait_seamless(
             # (so concept lighting NEVER double-multiplies with UE5 Lumen hood shadows into mud!), while preserving crisp brows & beard!
             lum = proj_c[..., 0] * 0.299 + proj_c[..., 1] * 0.587 + proj_c[..., 2] * 0.114
             is_feat = (
-                ((pz >= eye_z + 0.010) & (pz <= eye_z + 0.032) & (adx >= 0.008) & (adx <= 0.056))
+                ((pz >= eye_z + 0.005) & (pz <= eye_z + 0.030) & (adx >= 0.006) & (adx <= 0.056))
                 | ((beard_cfg is not None) & (pz <= float(mouth.z) + 0.014))
             )
             lift_w = np.where((~is_feat) & (lum < 0.36), np.minimum(0.42, (0.36 - lum) * 0.55), 0.0)

@@ -169,11 +169,11 @@ def build_skins(masters, tex):
         "materials": {
             "Body":     [mi_body, mi_eye],
             "Hair":     [mi_hair],
-            "Cloak":    [fab_mi("MI_Skin1_Cloak", "Cloak", (0.048, 0.104, 0.040), (0.215, 0.305, 0.138), wool_n, wool_r, wool_b, 0.94, tile=9.6, rmin=0.76, rmax=0.98, spec=0.07, ao_s=0.94, cav_s=1.34, bn_s=1.72, dn_s=2.48, sheen_w=0.38, patina_s=1.28, edge_col=(0.245, 0.335, 0.158)), mi_brass, mi_strap_brn],
+            "Cloak":    [fab_mi("MI_Skin1_Cloak", "Cloak", (0.074, 0.096, 0.048), (0.205, 0.236, 0.132), wool_n, wool_r, wool_b, 0.94, tile=9.6, rmin=0.78, rmax=0.98, spec=0.06, ao_s=0.94, cav_s=1.34, bn_s=1.72, dn_s=2.48, sheen_w=0.36, patina_s=1.28, edge_col=(0.255, 0.285, 0.168)), mi_brass, mi_strap_brn],
             "Jerkin":   [fab_mi("MI_Skin1_Jerkin", "Jerkin", (0.095, 0.048, 0.022), (0.305, 0.192, 0.092), "Leather_N", "Leather_R", wool_b, 0.96, tile=14.5, rmin=0.42, rmax=0.88, spec=0.22, ao_s=0.98, cav_s=1.72, bn_s=2.05, dn_s=3.05, sheen_w=0.06, patina_s=1.28, edge_col=(0.46, 0.295, 0.135))],
             "Tunic":    [
                 fab_mi("MI_Skin1_Tunic", "Tunic", (0.238, 0.210, 0.165), (0.37, 0.335, 0.275), "Linen_N", "Linen_R", wool_b, 0.84, tile=12.0, rmin=0.80, rmax=0.98, spec=0.05, ao_s=0.92, cav_s=1.32, bn_s=1.55, dn_s=2.25, patina_s=1.18, edge_col=(0.42, 0.37, 0.30)),
-                fab_mi("MI_Skin1_UnderTunicGreen", "Tunic", (0.048, 0.090, 0.038), (0.165, 0.225, 0.112), wool_n, wool_r, wool_b, 0.80, tile=7.8, rmin=0.80, rmax=0.96, spec=0.05, ao_s=0.94, cav_s=1.20, bn_s=1.52, dn_s=1.92, patina_s=1.06, edge_col=(0.195, 0.265, 0.125)),
+                fab_mi("MI_Skin1_UnderTunicGreen", "Tunic", (0.068, 0.088, 0.046), (0.175, 0.202, 0.118), wool_n, wool_r, wool_b, 0.80, tile=7.8, rmin=0.80, rmax=0.96, spec=0.05, ao_s=0.94, cav_s=1.20, bn_s=1.52, dn_s=1.92, patina_s=1.06, edge_col=(0.210, 0.242, 0.138)),
             ],
             "Bracers":  [fab_mi("MI_Skin1_Bracers", "Bracers", (0.152, 0.080, 0.036), (0.32, 0.195, 0.098), "Leather_N", "Leather_R", wool_b, 0.72, tile=8.2, rmin=0.50, rmax=0.78, spec=0.22, ao_s=0.88, cav_s=1.24, bn_s=1.48, dn_s=1.55, sheen_w=0.05, patina_s=0.96, edge_col=(0.41, 0.245, 0.112))],
             "Trousers": [fab_mi("MI_Skin1_Trousers", "Trousers", (0.118, 0.146, 0.080), (0.22, 0.265, 0.155), "WoolTwill_N", "WoolTwill_R", wool_b, 0.72, tile=5.8, rmin=0.84, rmax=0.96, spec=0.05, ao_s=0.90, cav_s=1.06, bn_s=1.38, dn_s=1.68, patina_s=0.94, edge_col=(0.24, 0.285, 0.160))],

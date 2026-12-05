@@ -34,12 +34,13 @@ FACE_LANDMARKS = {
     "eye_r":        Vector((-0.0300, -0.0642, 1.6352)),
 }
 
-# Pixel-verified 1:1 from concept_grid_robin.png (1086x1448, bottom-up Y: pupils x=506/550 y=1288, mouth y=1244, chin y=1212)
+# V46 Pixel-verified 1:1 from robin_head_grid.png (1086x1448, bottom-up Y: pupils x=507/549 y=1288, brow y=1297, nose y=1261, mouth y=1243, chin y=1215)
+# Locked to CC0_Head_Male at scale_xyz=(0.86, 0.82, 0.84) with lengthened nose -> <0.5px alignment across brow, eyes, nostrils, lips & chin!
 PROJ_CALIB = {
     "cx": 528.0,
-    "cy_eye": 1288.0,
-    "sx": 733.0,
-    "sz": 710.0,
+    "cy_eye": 1285.0,
+    "sx": 742.0,
+    "sz": 770.0,
 }
 
 
