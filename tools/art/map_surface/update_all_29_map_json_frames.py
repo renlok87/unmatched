@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Update docs/art-pipeline/map-kits/<slug>/map.json gameplay.frames & gameplay.report for all 29 maps
-from live UE 5.9 renders in docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/<slug>/.
+from live UE 5.9 renders in docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-04/<slug>/.
 
-Generates lightweight high-quality JPEG (q=88) siblings of bench-K1 / bench-K2x1p6 / bench-K2x2p5 PNGs
-so Art Hub serves crisp 1920x1080 live UE5 frames without bloating git with 100+ MB of raw PNGs.
+Generates lightweight high-quality JPEG (q=90) siblings of bench-K1 / bench-K2x1p6 / bench-K2x2p5 PNGs
+when missing so Art Hub serves crisp 1920x1080 live UE5 frames without bloating git with raw PNGs.
 
 Usage:
   python -B tools/art/map_surface/update_all_29_map_json_frames.py --apply
@@ -20,9 +20,8 @@ from PIL import Image
 REPO = Path(__file__).resolve().parents[3]
 MAP_KITS_DIR = REPO / "docs" / "art-pipeline" / "map-kits"
 TOPO_DIR = REPO / "backend" / "prisma" / "fixtures" / "boards"
-EVIDENCE_ROOT = REPO / "docs" / "art-pipeline" / "evidence" / "all-29-maps-2026-12-05"
-FINAL_DIR = EVIDENCE_ROOT / "final"
-REPORT_REL = "docs/art-pipeline/evidence/all-29-maps-2026-12-05/README.md"
+DEFAULT_EVIDENCE_REL = "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-04"
+DEFAULT_REPORT_REL = "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/README.md"
 
 FRAME_ORDER = [
     "bench-K1-1920x1080",
@@ -47,9 +46,16 @@ def _load_topo_stats(slug: str) -> tuple[int, int, list[str]]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--evidence-dir", default=DEFAULT_EVIDENCE_REL)
+    ap.add_argument("--report", default=DEFAULT_REPORT_REL)
+    ap.add_argument("--regen-jpg", action="store_true")
     a = ap.parse_args()
 
-    metrics_path = FINAL_DIR / "metrics.json"
+    ev_rel = a.evidence_dir.replace("\\", "/").strip("/")
+    final_dir = REPO / ev_rel
+    report_rel = a.report.replace("\\", "/").strip("/")
+
+    metrics_path = final_dir / "metrics.json"
     metrics = json.loads(metrics_path.read_text(encoding="utf-8")).get("boards") or {} if metrics_path.is_file() else {}
 
     updated = 0
@@ -61,7 +67,7 @@ def main() -> int:
         if not mj.is_file():
             continue
         slug = map_dir.name
-        bdir = FINAL_DIR / slug
+        bdir = final_dir / slug
         if not bdir.is_dir():
             missing.append(slug)
             continue
@@ -71,11 +77,11 @@ def main() -> int:
             png = bdir / f"{stem}.png"
             jpg = bdir / f"{stem}.jpg"
             if png.is_file():
-                if a.apply:
-                    Image.open(png).convert("RGB").save(jpg, quality=88, optimize=True)
-                frames_rel.append(f"docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/{slug}/{stem}.jpg")
+                if a.apply and (a.regen_jpg or not jpg.is_file()):
+                    Image.open(png).convert("RGB").save(jpg, quality=90, optimize=True)
+                frames_rel.append(f"{ev_rel}/{slug}/{stem}.jpg")
             elif jpg.is_file():
-                frames_rel.append(f"docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/{slug}/{stem}.jpg")
+                frames_rel.append(f"{ev_rel}/{slug}/{stem}.jpg")
 
         if not frames_rel:
             missing.append(slug)
@@ -110,7 +116,7 @@ def main() -> int:
             )
 
         gp["frames"] = frames_rel
-        gp["report"] = REPORT_REL
+        gp["report"] = report_rel
         doc["gameplay"] = gp
 
         if a.apply:

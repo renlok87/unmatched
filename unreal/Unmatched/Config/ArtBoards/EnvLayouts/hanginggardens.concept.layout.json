@@ -1,0 +1,104 @@
+{
+  "schema": "unmatched.env-layout-overlay/1",
+  "map": "hanginggardens",
+  "variant": "concept",
+  "boardId": "c71a64d31063a846ab0b4e4a7",
+  "props": {
+    "remove": [
+      "hg-arch-n",
+      "hg-arch-nw",
+      "hg-arch-ne",
+      "hg-arch-w",
+      "hg-arch-e",
+      "hg-planter-nw",
+      "hg-planter-ne",
+      "hg-planter-n1",
+      "hg-planter-n2",
+      "hg-palm-nw",
+      "hg-palm-ne",
+      "hg-palm-sw",
+      "hg-palm-se",
+      "hg-fan-w",
+      "hg-fan-e",
+      "hg-anth-w",
+      "hg-anth-e",
+      "hg-vase-nw",
+      "hg-vase-ne",
+      "hg-diya-w",
+      "hg-diya-e",
+      "hg-rocks-sw",
+      "hg-rocks-se",
+      "hg-s-anth-w",
+      "hg-s-diya-c",
+      "hg-s-rocks-e"
+    ],
+    "add": []
+  },
+  "fx": {
+    "remove": [
+      "hg-fl-w",
+      "hg-fl-e",
+      "hg-ff-w",
+      "hg-ff-e"
+    ],
+    "add": [
+      {
+        "id": "ambient-fireflies-w",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          -585.0,
+          130.0,
+          38.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 569446056,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.2,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 24.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            3.4,
+            2.4,
+            0.55
+          ]
+        }
+      },
+      {
+        "id": "ambient-fireflies-e",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          585.0,
+          130.0,
+          38.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 569446130,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.2,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 24.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            3.4,
+            2.4,
+            0.55
+          ]
+        }
+      }
+    ]
+  },
+  "notes": "Universal ConceptPaste painted 3D-relief diorama surround for hanging-gardens: removes all conflicting base props (26) and base fx (4), keeping optional subtle atmospheric FX only."
+}

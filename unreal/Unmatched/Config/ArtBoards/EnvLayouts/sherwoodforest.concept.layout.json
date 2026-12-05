@@ -1,8 +1,83 @@
 {
- "schema": "unmatched.env-layout-overlay/1",
- "map": "sherwoodforest",
- "variant": "concept",
- "boardId": "c21e8cafc978d16d3f55accd4",
- "props": {},
- "notes": "The surround is painted. The live props are absent from the plate."
+  "schema": "unmatched.env-layout-overlay/1",
+  "map": "sherwoodforest",
+  "variant": "concept",
+  "boardId": "c21e8cafc978d16d3f55accd4",
+  "props": {
+    "remove": [
+      "old-oak",
+      "camp-oak",
+      "west-oak",
+      "campfire",
+      "hollow-stump",
+      "fallen-log",
+      "west-fern",
+      "camp-fern",
+      "east-fern",
+      "stump-fern"
+    ],
+    "add": []
+  },
+  "fx": {
+    "remove": [],
+    "add": [
+      {
+        "id": "ambient-fireflies-w",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          -585.0,
+          130.0,
+          38.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 1778448028,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.5,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 24.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            3.55,
+            2.25,
+            0.35
+          ]
+        }
+      },
+      {
+        "id": "ambient-fireflies-e",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          585.0,
+          130.0,
+          38.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 1778448102,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.5,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 24.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            3.55,
+            2.25,
+            0.35
+          ]
+        }
+      }
+    ]
+  },
+  "notes": "Universal ConceptPaste painted 3D-relief diorama surround for sherwood-forest: removes all conflicting base props (10) and base fx (0), keeping optional subtle atmospheric FX only."
 }

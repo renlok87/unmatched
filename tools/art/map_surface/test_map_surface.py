@@ -378,9 +378,9 @@ class Backdrop(unittest.TestCase):
     def test_shipped_blocks_valid_and_below_the_board(self):
         import backdrop as bd
         blocks = bd.shipped_blocks()
-        # P5b tune: Sarpedon has no backdrop (Track B's opaque sea ring under the island hid the moon card);
-        # Marmoreal + 24 Wave 2/3/4 boards ship validated backdrop blocks (25 total).
-        self.assertEqual(len(blocks), 25)
+        # All 27 non-anchor boards now ship universal ConceptPaste surrounds (no backdrop block);
+        # Sarpedon has no backdrop (sea ring under island); only Marmoreal retains backdrop for -NoConceptPaste rollback.
+        self.assertEqual(len(blocks), 1)
         self.assertIn("marmoreal-original", blocks)
         self.assertNotIn("sarpedon-original", blocks)
         for bid, board in blocks.items():
@@ -388,11 +388,8 @@ class Backdrop(unittest.TestCase):
             self.assertEqual(bd.validate_block(board["backdrop"], half, bid), [])
             rep = bd.report(board["backdrop"], half)
             moon = rep.get("moon")
-            if moon is not None:
-                self.assertLessEqual(moon["topZ"], bd.MAX_Z)
-            else:
-                # Underground board (King Solomon's Mine) legitimately ships mist without a moon card
-                self.assertEqual(bid, "king-solomons-mine-authored")
+            self.assertIsNotNone(moon, bid)
+            self.assertLessEqual(moon["topZ"], bd.MAX_Z)
             for m in board["backdrop"].get("mist", []):
                 self.assertLessEqual(m["zUU"], bd.MAX_Z)
         marmoreal_rep = bd.report(blocks["marmoreal-original"]["backdrop"], bd.map_half(blocks["marmoreal-original"]))

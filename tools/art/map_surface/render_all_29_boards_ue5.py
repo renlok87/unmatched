@@ -451,7 +451,7 @@ def parse_trace_summary(trace_path: Path) -> dict[str, Any]:
             ctx = (vals[:3], vals[3], vals[4])
             fighters_cur = []
             continue
-        m_fig = re.search(r"SHOT fighter id=(\S+).*screen=\(([-\d.]+),([-\d.]+)\)", ln)
+        m_fig = re.search(r"SHOT fighter (?:id=)?(\S+).*screen=\(([-\d.]+),([-\d.]+)\)", ln)
         if m_fig:
             fighters_cur.append({"id": m_fig.group(1), "sx": float(m_fig.group(2)), "sy": float(m_fig.group(3))})
             continue
@@ -530,18 +530,26 @@ def compute_light_jaccard(slug: str, profile_entry: dict[str, Any]) -> dict[str,
         for z in s["zones"]:
             zone_sets.setdefault(z, set()).add(s["id"])
 
-    # Gather profile points + layout lights
+    # Gather active lights: profile points + conceptPaste lights (if default on & hides layoutLights) or layout lights
     lights_xyr: list[tuple[str, float, float, float]] = []
     for p in light.get("points") or []:
         at = p.get("at") or [0, 0, 0]
         lights_xyr.append((f"profile:{p.get('name', '?')}", float(at[0]) * map_w, float(at[1]) * map_h, float(p.get("radiusUU", 0))))
-    env_slug = slug.replace("-", "")
-    layout_path = REPO / "unreal/Unmatched/Config/ArtBoards/EnvLayouts" / f"{env_slug}.layout.json"
-    if layout_path.is_file():
-        lay = json.loads(layout_path.read_text(encoding="utf-8"))
-        for p in lay.get("lights") or []:
+    cp = board.get("conceptPaste") or {}
+    cp_hides_layout = cp.get("default") == "on" and "layoutLights" in (cp.get("hide") or [])
+    if cp_hides_layout:
+        cp_lights = (cp.get("lit3d") or {}).get("lights") if cp.get("mode") == "lit3d" else cp.get("lights")
+        for p in cp_lights or []:
             loc = p.get("loc") or [0, 0, 0]
-            lights_xyr.append((f"layout:{p.get('id', '?')}", float(loc[0]), float(loc[1]), float(p.get("radius", p.get("radiusUU", 0)))))
+            lights_xyr.append((f"cp:{p.get('id', '?')}", float(loc[0]), float(loc[1]), float(p.get("radius", 0))))
+    else:
+        env_slug = slug.replace("-", "")
+        layout_path = REPO / "unreal/Unmatched/Config/ArtBoards/EnvLayouts" / f"{env_slug}.layout.json"
+        if layout_path.is_file():
+            lay = json.loads(layout_path.read_text(encoding="utf-8"))
+            for p in lay.get("lights") or []:
+                loc = p.get("loc") or [0, 0, 0]
+                lights_xyr.append((f"layout:{p.get('id', '?')}", float(loc[0]), float(loc[1]), float(p.get("radius", p.get("radiusUU", 0)))))
 
     max_j = 0.0
     worst = None
@@ -572,7 +580,17 @@ def measure_board_view(slug: str, png_path: Path, shot_meta: dict[str, Any], pro
     frame_uu = float(mi.get("frameUU") or 24.0)
     hx, hy = src_w * uu / 2.0, src_h * uu / 2.0
     fhx, fhy = hx + frame_uu, hy + frame_uu
-    r_uu = float(topo["spaceRadiusPx"]) * uu
+    space_r_px = float(topo["spaceRadiusPx"])
+    vl_path = REPO / "art" / "mapkit-library" / "collector-playfields" / slug / f"{slug}.vector-layer.json"
+    if vl_path.is_file():
+        try:
+            vl_doc = json.loads(vl_path.read_text(encoding="utf-8"))
+            rc = (vl_doc.get("ring") or {}).get("r_center_px")
+            if rc is not None and float(rc) > 10.0:
+                space_r_px = float(rc)
+        except Exception:
+            pass
+    r_uu = space_r_px * uu
 
     # Tray extents from layout if present
     env_slug = slug.replace("-", "")
@@ -830,6 +848,13 @@ def run_board_capture(
     elapsed = round(time.time() - t0, 1)
     tr = parse_trace_summary(trace_path) if trace_path.is_file() else {"done": False, "failed": "trace missing"}
     pngs = sorted(p.name for p in out_dir.glob("bench-*-1920x1080.png"))
+    for pname in pngs:
+        pp = out_dir / pname
+        jp = pp.with_suffix(".jpg")
+        try:
+            Image.open(pp).convert("RGB").save(jp, quality=92, subsampling=1)
+        except Exception:
+            pass
     rec = {
         "slug": slug,
         "views": views,
@@ -870,6 +895,8 @@ def build_contact_sheet(
     tiles: list[tuple[str, Path]] = []
     for slug in slugs:
         p = in_dir / slug / f"bench-{view}-1920x1080.png"
+        if not p.is_file():
+            p = in_dir / slug / f"bench-{view}-1920x1080.jpg"
         if p.is_file():
             tiles.append((slug, p))
 

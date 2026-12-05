@@ -1,0 +1,101 @@
+{
+  "schema": "unmatched.env-layout-overlay/1",
+  "map": "fayrlundforest",
+  "variant": "concept",
+  "boardId": "c917ff772c37a085a5235d04a",
+  "props": {
+    "remove": [
+      "ff-totem-n",
+      "ff-totem-w",
+      "ff-totem-e",
+      "ff-stone-nw",
+      "ff-stone-ne",
+      "ff-stone-sw",
+      "ff-stone-se",
+      "ff-pine-nw",
+      "ff-pine-ne",
+      "ff-pine-sw",
+      "ff-pine-se",
+      "ff-tree-w",
+      "ff-tree-e",
+      "ff-log-nw",
+      "ff-log-ne",
+      "ff-fern-w1",
+      "ff-fern-w2",
+      "ff-fern-e1",
+      "ff-fern-e2",
+      "ff-table-w",
+      "ff-rock-e",
+      "ff-s-fern-w",
+      "ff-s-boulder-c",
+      "ff-s-fern-e"
+    ],
+    "add": []
+  },
+  "fx": {
+    "remove": [
+      "ff-ff-n",
+      "ff-ff-w",
+      "ff-ff-e"
+    ],
+    "add": [
+      {
+        "id": "ambient-fireflies-w",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          -585.0,
+          130.0,
+          38.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 1912936861,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.5,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 24.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            1.8,
+            3.4,
+            2.1
+          ]
+        }
+      },
+      {
+        "id": "ambient-fireflies-e",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          585.0,
+          130.0,
+          38.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 1912936935,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.5,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 24.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            1.8,
+            3.4,
+            2.1
+          ]
+        }
+      }
+    ]
+  },
+  "notes": "Universal ConceptPaste painted 3D-relief diorama surround for fayrlund-forest: removes all conflicting base props (24) and base fx (3), keeping optional subtle atmospheric FX only."
+}

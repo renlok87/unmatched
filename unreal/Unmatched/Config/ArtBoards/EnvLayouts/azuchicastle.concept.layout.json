@@ -1,0 +1,105 @@
+{
+  "schema": "unmatched.env-layout-overlay/1",
+  "map": "azuchicastle",
+  "variant": "concept",
+  "boardId": "c35694c90dad4a499f4bfa0bd",
+  "props": {
+    "remove": [
+      "az-torii-n",
+      "az-ishigaki-nw",
+      "az-ishigaki-ne",
+      "az-eave-nw",
+      "az-eave-ne",
+      "az-ishigaki-w",
+      "az-ishigaki-e",
+      "az-eave-w",
+      "az-eave-e",
+      "az-shoji-nw",
+      "az-shoji-ne",
+      "az-shoji-w",
+      "az-shoji-e",
+      "az-doro-nw",
+      "az-doro-ne",
+      "az-doro-sw",
+      "az-doro-se",
+      "az-door-w",
+      "az-pine-nw",
+      "az-pine-ne",
+      "az-tree-sw",
+      "az-tree-se",
+      "az-screen-e",
+      "az-s-boulder-w",
+      "az-s-lantern-c",
+      "az-s-boulder-e"
+    ],
+    "add": []
+  },
+  "fx": {
+    "remove": [
+      "az-fl-nw",
+      "az-fl-ne",
+      "az-fl-sw",
+      "az-fl-se",
+      "az-maple-glint"
+    ],
+    "add": [
+      {
+        "id": "ambient-fireflies-w",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          -585.0,
+          130.0,
+          38.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 947063602,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.0,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 24.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            3.6,
+            2.1,
+            0.5
+          ]
+        }
+      },
+      {
+        "id": "ambient-fireflies-e",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          585.0,
+          130.0,
+          38.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 947063676,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.0,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 24.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            3.6,
+            2.1,
+            0.5
+          ]
+        }
+      }
+    ]
+  },
+  "notes": "Universal ConceptPaste painted 3D-relief diorama surround for azuchi-castle: removes all conflicting base props (26) and base fx (5), keeping optional subtle atmospheric FX only."
+}
