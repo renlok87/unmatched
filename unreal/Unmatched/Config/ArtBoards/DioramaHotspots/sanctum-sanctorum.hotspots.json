@@ -1,0 +1,201 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "sanctum-sanctorum",
+  "profileId": "sanctum-sanctorum-authored",
+  "mapKey": "SANCTUMSANCTORUM",
+  "musicKey": "BASKERVILLEMANOR",
+  "frameHalf": [
+    469.7,
+    312.7
+  ],
+  "hotspots": [
+    {
+      "id": "hs-sanc-window",
+      "labelRu": "Окно Миров",
+      "labelEn": "Seal of Vishanti",
+      "objectDesc": "Знаменитое круглое золотое окно с Печатью Вишанти на севере (lantern-1)",
+      "loc": [
+        0.0,
+        -390.0,
+        40.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.4,
+        2.4,
+        0.7
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-ARCANE-CHIME",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-1"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.5,
+        0.1186
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-GONG-SOFT",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "hs-sanc-cloak",
+        "pulseLightIds": [
+          "lantern-1",
+          "lantern-2",
+          "lantern-3",
+          "lantern-4",
+          "lantern-5"
+        ],
+        "noteRu": "Печать Вишанти раскручивается порталом и пробуждает витрину Плаща!"
+      }
+    },
+    {
+      "id": "hs-sanc-cloak",
+      "labelRu": "Витрина Плаща левитации",
+      "labelEn": "Cloak Reliquary",
+      "objectDesc": "Светящаяся золотая витрина артефактов у западной стены (lantern-4)",
+      "loc": [
+        -535.0,
+        75.0,
+        35.0
+      ],
+      "radiusUU": 54.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.4,
+        1.7,
+        0.55
+      ],
+      "burstDurationS": 1.5,
+      "sfxBankId": "DIO-ARCANE-CHIME",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-4"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.126,
+        0.5514
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-LEAF-GUST",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-4"
+        ],
+        "noteRu": "Плащ левитации отзывается алым всполохом магических искр"
+      }
+    },
+    {
+      "id": "hs-sanc-artifact",
+      "labelRu": "Пьедестал артефакта",
+      "labelEn": "Levitating Relic",
+      "objectDesc": "Светящаяся магическая витрина артефакта справа (lantern-5)",
+      "loc": [
+        540.0,
+        85.0,
+        35.0
+      ],
+      "radiusUU": 54.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+      "burstScale": 1.0,
+      "burstColor": [
+        2.6,
+        1.4,
+        3.4
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-ARCANE-CHIME",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-5"
+      ],
+      "combatReactive": false,
+      "screenUV": [
+        0.8784,
+        0.5617
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-GONG-SOFT",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-5"
+        ],
+        "noteRu": "Артефакт испускает фиолетовое кольцо мистической энергии"
+      }
+    },
+    {
+      "id": "hs-sanc-tome",
+      "labelRu": "Книга Вишанти",
+      "labelEn": "Floating Spellbook",
+      "objectDesc": "Антикварный стол с раскрытым гримуаром на юге (lantern-3)",
+      "loc": [
+        15.0,
+        385.0,
+        25.0
+      ],
+      "radiusUU": 62.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.0,
+        2.4,
+        1.3
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-ARCANE-CHIME",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-3"
+      ],
+      "combatReactive": false,
+      "screenUV": [
+        0.5113,
+        0.9043
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-LEAF-GUST",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-3"
+        ],
+        "noteRu": "Страницы перелистываются сами собой в вихре золотых рун"
+      }
+    }
+  ]
+}

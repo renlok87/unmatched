@@ -1,0 +1,189 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "fayrlund-forest",
+  "profileId": "fayrlund-forest-authored",
+  "mapKey": "FAYRLUNDFOREST",
+  "musicKey": "SHERWOODFOREST",
+  "frameHalf": [
+    469.7,
+    312.7
+  ],
+  "hotspots": [
+    {
+      "id": "hs-fay-campfire",
+      "labelRu": "Каменный костёр",
+      "labelEn": "Woodland Campfire",
+      "objectDesc": "Круглый каменный костёр путников на северной опушке (lantern-2)",
+      "loc": [
+        220.0,
+        -385.0,
+        25.0
+      ],
+      "radiusUU": 64.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.3,
+        1.7,
+        0.45
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-TORCH-FLARE",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-2"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.6373,
+        0.1341
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_EmeraldRune",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-ARCANE-CHIME",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-2"
+        ],
+        "noteRu": "Огонь вспыхивает изумрудно-золотыми искрами лесной магии"
+      }
+    },
+    {
+      "id": "hs-fay-lantern",
+      "labelRu": "Фонарь фей",
+      "labelEn": "Giant Brass Faerie Lantern",
+      "objectDesc": "Большой подвесной латунный фонарь в древних корнях слева (lantern-1)",
+      "loc": [
+        -565.0,
+        -185.0,
+        35.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.3,
+        2.5,
+        0.9
+      ],
+      "burstDurationS": 1.5,
+      "sfxBankId": "DIO-LANTERN-CLINK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-1"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.1294,
+        0.2999
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-ARCANE-CHIME",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "hs-fay-arch",
+        "pulseLightIds": [
+          "lantern-1"
+        ],
+        "noteRu": "Из фонаря вылетает рой золотых фей и пробуждает эльфийскую арку!"
+      }
+    },
+    {
+      "id": "hs-fay-arch",
+      "labelRu": "Эльфийские руины",
+      "labelEn": "Mossy Elven Archway",
+      "objectDesc": "Проём поросшей мхом древней каменной арки справа вверху",
+      "loc": [
+        625.0,
+        -150.0,
+        35.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_EmeraldRune",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.85,
+        3.15,
+        1.65
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-ARCANE-CHIME",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.9134,
+        0.3319
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-GONG-SOFT",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "На древнем камне на миг вспыхивают изумрудные руны под храмовый звон"
+      }
+    },
+    {
+      "id": "hs-fay-roots",
+      "labelRu": "Корни и грибы",
+      "labelEn": "Glowing Forest Floor",
+      "objectDesc": "Заросший мхом и грибами южный край чащи",
+      "loc": [
+        -100.0,
+        390.0,
+        15.0
+      ],
+      "radiusUU": 64.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_LeafFlurry",
+      "burstScale": 1.0,
+      "burstColor": [
+        1.0,
+        1.4,
+        0.65
+      ],
+      "burstDurationS": 1.8,
+      "sfxBankId": "DIO-LEAF-GUST",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.4246,
+        0.9165
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_EmeraldRune",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-MARMOREAL-BIRD",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Лесная чаща отзывается шорохом листвы и голосом ночной совы"
+      }
+    }
+  ]
+}

@@ -13,6 +13,7 @@ struct FBankRow {
 const FBankRow GBankRows[] = {
 #include "S08AudioBankData.inl"
 #include "S08StageMagicAudioBankData.inl"
+#include "S08DioramaAudioBankData.inl"
 };
 #undef S08_AUDIO_BANK
 

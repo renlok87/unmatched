@@ -3,6 +3,7 @@
 #include "S08FlowGameModeInternal.h"
 #include "S08BoardActor.h"
 #include "S08FighterActor.h"
+#include "S08IconMotion.h"
 #include "S08DevExec.h"
 #include "S08TraceLog.h"
 #include "S08WhyText.h"
@@ -63,6 +64,33 @@ bool PickGameplayCursor(APlayerController& Controller, FHitResult& Hit, FVector2
 }
 }  // namespace S08GmInternal
 
+bool AS08FlowGameMode::TryHandleDioramaHotspotClick(APlayerController* PC) {
+  if (!PC || !BoardActor || CursorOverHud() || HasModalInput() || ArtView.IsValid() || Hud.bGameOver) return false;
+  if (BoardActor->GetDioramaHotspotCount() <= 0) return false;
+  FVector Origin = FVector::ZeroVector;
+  FVector Direction = FVector::ZeroVector;
+  if (!PC->DeprojectMousePositionToWorld(Origin, Direction) || FMath::IsNearlyZero(Direction.Z)) return false;
+  const double T = -Origin.Z / Direction.Z;
+  if (T <= 0.0) return false;
+  const FVector HitAtZ0 = Origin + Direction * T;
+  const FS08DioramaClickResult ClickRes =
+      BoardActor->TryClickDioramaHotspot(HitAtZ0, static_cast<double>(Elapsed), S08IconMotion::IsReducedMotion());
+  if (ClickRes.bTriggered) {
+    if (!bBench) {
+      for (const FS08DioramaSfxEvent& Sfx : ClickRes.SfxEvents) {
+        if (Sfx.DelayS <= 0.0f && !Sfx.BankId.IsEmpty()) {
+          PlayBankSfx(Sfx.BankId, TEXT("SFX"), TEXT("diorama"), Sfx.GainMul);
+        }
+      }
+    }
+    FS08Trace::Write(FString::Printf(
+        TEXT("DIORAMA click id=%s tap=%d combo=%d scale=%.2f lights=%d reduced=%d burst=%s"), *ClickRes.HotspotId,
+        ClickRes.TapIndex, ClickRes.bCombo ? 1 : 0, ClickRes.BurstScale, ClickRes.LightPulses.Num(),
+        ClickRes.bReducedMotion ? 1 : 0, *ClickRes.BurstSystem));
+  }
+  return ClickRes.bHit;
+}
+
 void AS08FlowGameMode::HandleClick() {
   auto* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
   if (!PC || !BoardActor) return;
@@ -108,8 +136,15 @@ void AS08FlowGameMode::HandleClick() {
     if (CommandUi.bCommandInFlight || Flow->IsManeuverInFlight()) {
       if (bLeftDown) BoardInput->MoveInput.OnPointerPressed(Cell, HitFighterId);
       if (bLeftUp) {
+        const bool bStartedOffBoard = !BoardInput->MoveInput.bPressed ||
+                                      (BoardInput->MoveInput.PressedCell.X < 0 &&
+                                       BoardInput->MoveInput.PressedFighterId.IsEmpty());
         const FS09InputResult Gated =
             BoardInput->MoveInput.OnPointerReleasedGated(Cell, HitFighterId, FS09Reason::Make(TEXT("why.syncing")));
+        if (bStartedOffBoard && !Gated.Toast.IsSet() && Cell.X < 0 && HitFighterId.IsEmpty() && !CursorOverHud() &&
+            !HasModalInput() && TryHandleDioramaHotspotClick(PC)) {
+          return;
+        }
         if (Gated.Toast.IsSet()) {
           FS08Trace::Write(FString::Printf(TEXT("INPUT release src=os cell=%s gated=in-flight why=%s"),
                                            Cell.X >= 0 ? *MatchState.BoardModel.CellLabel(Cell.X, Cell.Y) : TEXT("none"),
@@ -129,8 +164,20 @@ void AS08FlowGameMode::HandleClick() {
     if (bLeftDown) BoardInput->MoveInput.OnPointerPressed(Cell, HitFighterId);
     if (bLeftUp) {
       const bool bWasPressed = BoardInput->MoveInput.bPressed;
+      const bool bStartedOffBoard = !bWasPressed ||
+                                    (BoardInput->MoveInput.PressedCell.X < 0 &&
+                                     BoardInput->MoveInput.PressedFighterId.IsEmpty());
       const FS09InputResult Result =
           BoardInput->MoveInput.OnPointerReleased(Cell, HitFighterId, CommandUi, Flow->GetAppliedSnapshot(), MatchState.BoardModel, MatchState.Fighters);
+      // 29-Map Interactive Diorama Hotspots: off-board release without a gameplay action triggers diorama props
+      // (including during opponent's turn; never resets selection or emits UI-REJECT).
+      const bool bGameplayHandled = Result.Toast.IsSet() || Result.bSelectionChanged || Result.bBeginManeuver ||
+                                    Result.bConfirmManeuver || Result.bCloseDiscardBrowser || Result.bCloseInspector ||
+                                    Result.IllegalCell.X >= 0 || !Result.ToastText.IsEmpty();
+      if (bStartedOffBoard && !bGameplayHandled && Cell.X < 0 && HitFighterId.IsEmpty() && !CursorOverHud() &&
+          !HasModalInput() && !ArtView.IsValid()) {
+        if (TryHandleDioramaHotspotClick(PC)) return;
+      }
       if (bWasPressed) {
         FS08Trace::Write(FString::Printf(TEXT("INPUT release src=os cell=%s fighter=%s handled=%d mode=%d"),
                                          Cell.X >= 0 ? *MatchState.BoardModel.CellLabel(Cell.X, Cell.Y) : TEXT("none"),
@@ -149,6 +196,16 @@ void AS08FlowGameMode::HandleClick() {
     ReachableCells.Reset();
     BoardActor->ClearSelection();
     return;
+  }
+  // Off-board diorama click support outside RoutesMoveSelection (e.g. opponent turn / combat window / preview).
+  if (PC->WasInputKeyJustReleased(EKeys::LeftMouseButton) && ViewportHasFocus() && !CursorOverHud() &&
+      !HasModalInput() && !ArtView.IsValid()) {
+    FIntPoint OffCell(-1, -1);
+    FString OffFighter;
+    PickBoardUnderCursor(PC, OffCell, OffFighter);
+    if (OffCell.X < 0 && OffFighter.IsEmpty() && TryHandleDioramaHotspotClick(PC)) {
+      return;
+    }
   }
   if (!PC->WasInputKeyJustPressed(EKeys::LeftMouseButton)) return;
 

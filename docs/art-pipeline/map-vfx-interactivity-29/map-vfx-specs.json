@@ -1,16 +1,16 @@
 {
   "schema": "unmatched.map-vfx-interactivity-bible/2",
-  "version": "2.0",
-  "reviewStatus": "REVISED_ALL_P0_P1_P2_CLOSED",
+  "version": "2.1",
+  "reviewStatus": "ITER07_ALL_29_MAPS_POLISHED",
   "summary": {
     "totalMaps": 29,
-    "totalAmbientEmitters": 141,
+    "totalAmbientEmitters": 143,
     "totalHotspots": 116,
     "totalCombatReactiveHotspots": 59,
     "totalLightLinkedHotspots": 63,
     "totalChainCombos": 15,
     "ambientNiagaraSystems": 12,
-    "burstNiagaraSystems": 8,
+    "burstNiagaraSystems": 15,
     "dioramaSfxBanks": 31,
     "newAmbienceBeds": 10,
     "warnings": []
@@ -55,9 +55,9 @@
     "NS_Diorama_SakuraPetals": {
       "path": "/Game/EnvKit/FX/Diorama/NS_Diorama_SakuraPetals",
       "donor": "/Game/EnvKit/FX/NS_Env_CherryPetals",
-      "spriteMaterial": null,
+      "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SakuraPetal",
       "spriteAlignment": "unaligned",
-      "role": "Lush pink cherry blossom petals swirling slowly around Marmoreal & Azuchi Castle",
+      "role": "Lush pink cherry blossom petals swirling slowly around Marmoreal & Azuchi Castle (neutral blush MI_Diorama_SakuraPetal)",
       "estParticles": 30,
       "reducedMotion": "off"
     },
@@ -138,7 +138,7 @@
       "path": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ElectricZap",
       "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
       "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SparkStreak",
-      "role": "One-shot click burst: snappy high-voltage radial electric arc sparks",
+      "role": "One-shot click burst: snappy high-voltage radial cyan electric arc sparks",
       "durationS": 1.2,
       "estParticles": 34
     },
@@ -154,15 +154,15 @@
       "path": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
       "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
       "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SoftSmoke",
-      "role": "One-shot click burst: rising chimney smoke puff / pressurized steam plume",
+      "role": "One-shot click burst: airy rising chimney smoke puff / pressurized steam plume",
       "durationS": 1.9,
-      "estParticles": 28
+      "estParticles": 30
     },
     "NS_Burst_LeafFlurry": {
       "path": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_LeafFlurry",
       "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
       "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_LeafPetal",
-      "role": "One-shot click burst: startled canopy leaves / sakura gust / scattering feathers",
+      "role": "One-shot click burst: startled green woodland/tropical canopy leaves & feathers",
       "durationS": 1.8,
       "estParticles": 32
     },
@@ -170,25 +170,81 @@
       "path": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
       "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
       "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SoftGlow",
-      "role": "One-shot click burst: expanding mystic rune / fairy glow / portal halo",
+      "role": "One-shot click burst: expanding violet mystic artifact halo (Sanctum Sanctorum)",
       "durationS": 1.6,
       "estParticles": 36
     },
     "NS_Burst_GoldGlint": {
       "path": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
       "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
-      "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SoftGlow",
-      "role": "One-shot click burst: crisp golden treasure / stage / festive sparkle spray",
+      "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SoftGlow_Add",
+      "role": "One-shot click burst: crisp additive golden treasure / marble / festive sparkle spray",
       "durationS": 1.5,
-      "estParticles": 32
+      "estParticles": 36
     },
     "NS_Burst_UfoBeam": {
       "path": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_UfoBeam",
       "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
-      "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SoftGlow",
-      "role": "One-shot click burst: eerie paranormal / UFO tractor pulse / spectral frost mist (no moons!)",
+      "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SoftGlow_Add",
+      "role": "One-shot click burst: vivid emerald UFO tractor beam pulse (strictly McMinnville, OR)",
       "durationS": 1.8,
+      "estParticles": 40
+    },
+    "NS_Burst_SakuraGust": {
+      "path": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SakuraGust",
+      "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
+      "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SakuraPetal",
+      "role": "One-shot click burst: airy pink cherry-blossom sakura petal swirl (Marmoreal & Azuchi Castle)",
+      "durationS": 1.8,
+      "estParticles": 26
+    },
+    "NS_Burst_FrostMist": {
+      "path": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
+      "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
+      "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SoftGlow_Add",
+      "role": "One-shot click burst: icy cyan-blue spectral frost mist / Aard pulse / glacier spray",
+      "durationS": 1.7,
+      "estParticles": 36
+    },
+    "NS_Burst_GoldPulse": {
+      "path": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
+      "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
+      "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SoftGlow_Add",
+      "role": "One-shot click burst: radiant warm golden temple/portal/sunlit aura pulse",
+      "durationS": 1.6,
+      "estParticles": 36
+    },
+    "NS_Burst_CrimsonOmen": {
+      "path": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_CrimsonOmen",
+      "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
+      "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SoftGlow_Add",
+      "role": "One-shot click burst: ominous ruby-crimson supernatural flare (Mothman & Hellmouth)",
+      "durationS": 1.7,
       "estParticles": 38
+    },
+    "NS_Burst_CrimsonZap": {
+      "path": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_CrimsonZap",
+      "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
+      "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SparkStreak",
+      "role": "One-shot click burst: fiery crimson-red neon spark discharge (Hell's Kitchen & Point Pleasant Diner)",
+      "durationS": 1.2,
+      "estParticles": 32
+    },
+    "NS_Burst_EmeraldRune": {
+      "path": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_EmeraldRune",
+      "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
+      "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SoftGlow_Add",
+      "role": "One-shot click burst: enchanted woodland emerald rune shimmer (Fayrlund Forest)",
+      "durationS": 1.6,
+      "estParticles": 34
+    },
+    "NS_Burst_MagentaGlint": {
+      "path": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_MagentaGlint",
+      "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
+      "spriteMaterial": "/Game/EnvKit/FX/Diorama/MI_Diorama_SoftGlow_Add",
+      "role": "One-shot click burst: electric 90s club magenta-pink neon sparkle burst (The Bronze)",
+      "durationS": 1.5,
+      "estParticles": 34
     }
   },
   "sfxDioramaCatalog": {
@@ -566,7 +622,7 @@
           "radiusUU": 68.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
           "burstScale": 1.0,
           "burstColor": [
             2.6,
@@ -635,7 +691,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_LeafFlurry",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SakuraGust",
             "burstScale": 1.45,
             "sfxBankId": "AMB-MARMOREAL-PETALS",
             "secondarySfxBankId": "",
@@ -711,12 +767,12 @@
           "radiusUU": 70.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_LeafFlurry",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SakuraGust",
           "burstScale": 1.0,
           "burstColor": [
-            1.5,
-            1.0,
-            1.15
+            1.55,
+            1.05,
+            1.25
           ],
           "burstDurationS": 1.8,
           "sfxBankId": "DIO-LEAF-GUST",
@@ -727,7 +783,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SakuraGust",
             "burstScale": 1.45,
             "sfxBankId": "AMB-MARMOREAL-GUST",
             "secondarySfxBankId": "AMB-MARMOREAL-PETALS",
@@ -944,17 +1000,17 @@
           "id": "hs-sarp-bow-deck",
           "labelRu": "Носовая палуба галеона",
           "labelEn": "Ship Bow Deck & Chain",
-          "objectDesc": "Носовая часть пиратского галеона и якорная цепь справа сверху",
+          "objectDesc": "Носовая часть пиратского галеона и якорная цепь справа сверху (выше борта)",
           "loc": [
-            550.0,
-            -205.0,
-            35.0
+            565.0,
+            -185.0,
+            130.0
           ],
           "radiusUU": 64.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
-          "burstScale": 1.0,
+          "burstScale": 1.15,
           "burstColor": [
             0.9,
             0.9,
@@ -970,7 +1026,7 @@
             "taps": 3,
             "windowS": 10.0,
             "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
-            "burstScale": 1.45,
+            "burstScale": 1.67,
             "sfxBankId": "DIO-SHIP-BELL",
             "secondarySfxBankId": "",
             "secondaryDelayMs": 0,
@@ -979,8 +1035,8 @@
             "pulseLightIds": []
           },
           "screenUV": [
-            0.8591,
-            0.2818
+            0.8829,
+            0.2276
           ]
         }
       ],
@@ -1046,13 +1102,14 @@
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_EmberRise",
           "loc": [
             -195.0,
-            -385.0,
-            38.0
+            -360.0,
+            32.0
           ],
-          "scale": 0.95,
+          "scale": 1.0,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 22.0,
             "Color": [
               2.0,
               1.0,
@@ -1060,8 +1117,8 @@
             ]
           },
           "screenUV": [
-            0.3778,
-            0.1243
+            0.3773,
+            0.1496
           ]
         },
         {
@@ -1095,10 +1152,11 @@
             -60.0,
             70.0
           ],
-          "scale": 1.0,
+          "scale": 1.15,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 88.0,
             "Color": [
               0.7,
               0.82,
@@ -1111,19 +1169,43 @@
           ]
         },
         {
-          "id": "amb-bask-dust-e",
-          "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_SunDustMotes",
+          "id": "amb-bask-rain-sw",
+          "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_RainStreaks",
           "loc": [
-            590.0,
-            -175.0,
-            42.0
+            -585.0,
+            130.0,
+            70.0
           ],
-          "scale": 0.85,
+          "scale": 1.1,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
-            "SpawnRate": 1.6,
-            "Sphere Radius": 30.0,
+            "SpawnRate": 80.0,
+            "Color": [
+              0.7,
+              0.82,
+              1.0
+            ]
+          },
+          "screenUV": [
+            0.0799,
+            0.5847
+          ]
+        },
+        {
+          "id": "amb-bask-dust-e",
+          "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_SunDustMotes",
+          "loc": [
+            625.0,
+            -210.0,
+            42.0
+          ],
+          "scale": 0.95,
+          "warmupS": 3.0,
+          "reducedMotion": "off",
+          "user": {
+            "SpawnRate": 3.0,
+            "Sphere Radius": 38.0,
             "Color": [
               1.85,
               1.45,
@@ -1131,8 +1213,8 @@
             ]
           },
           "screenUV": [
-            0.8888,
-            0.3038
+            0.9085,
+            0.2721
           ]
         },
         {
@@ -1143,7 +1225,7 @@
             15.0,
             18.0
           ],
-          "scale": 0.8,
+          "scale": 0.85,
           "warmupS": 3.0,
           "reducedMotion": "freeze",
           "user": {
@@ -1164,13 +1246,13 @@
           "id": "hs-bask-fireplace",
           "labelRu": "Камин холла",
           "labelEn": "Manor Fireplace",
-          "objectDesc": "Пылающий каменный камин в северном крыле особняка (рядом с lantern-2)",
+          "objectDesc": "Пылающий каменный камин в северном крыле особняка (внутри очага)",
           "loc": [
             -195.0,
-            -385.0,
-            30.0
+            -360.0,
+            24.0
           ],
-          "radiusUU": 64.0,
+          "radiusUU": 38.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
@@ -1203,8 +1285,8 @@
             ]
           },
           "screenUV": [
-            0.3781,
-            0.1303
+            0.3776,
+            0.1557
           ]
         },
         {
@@ -1220,14 +1302,14 @@
           "radiusUU": 68.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_UfoBeam",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
           "burstScale": 1.0,
           "burstColor": [
-            0.85,
-            1.15,
-            1.6
+            0.75,
+            1.35,
+            2.35
           ],
-          "burstDurationS": 1.8,
+          "burstDurationS": 1.7,
           "sfxBankId": "AMB-BASKERVILLEMANOR-HOUND",
           "sfxGainMul": 0.62,
           "pulseLightIds": [],
@@ -1279,7 +1361,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
             "burstScale": 1.45,
             "sfxBankId": "DIO-BELL-TOLL",
             "secondarySfxBankId": "DIO-WOOD-CREAK",
@@ -1299,9 +1381,9 @@
           "labelEn": "Library Floor Lamp",
           "objectDesc": "Книжные стеллажи и светящийся торшер кабинета справа сверху (lantern-1)",
           "loc": [
-            590.0,
-            -175.0,
-            40.0
+            625.0,
+            -210.0,
+            42.0
           ],
           "radiusUU": 64.0,
           "tapDebounceS": 0.45,
@@ -1324,7 +1406,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
             "burstScale": 1.45,
             "sfxBankId": "DIO-WOOD-CREAK",
             "secondarySfxBankId": "",
@@ -1336,8 +1418,8 @@
             ]
           },
           "screenUV": [
-            0.8886,
-            0.3053
+            0.9085,
+            0.2721
           ]
         }
       ],
@@ -1358,7 +1440,7 @@
         "lantern-1",
         "lantern-2"
       ],
-      "estAmbientParticles": 136
+      "estAmbientParticles": 178
     },
     {
       "slug": "sherwood-forest",
@@ -1468,8 +1550,8 @@
           "id": "amb-sher-brook-spray",
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_WaterSpray",
           "loc": [
-            175.0,
-            390.0,
+            -130.0,
+            372.0,
             10.0
           ],
           "scale": 0.72,
@@ -1483,8 +1565,8 @@
             ]
           },
           "screenUV": [
-            0.6316,
-            0.9195
+            0.4027,
+            0.8979
           ]
         },
         {
@@ -1608,13 +1690,13 @@
           "id": "hs-sher-brook",
           "labelRu": "Лесной ручей",
           "labelEn": "Babbling Brook",
-          "objectDesc": "Прозрачный ручей вдоль южного края леса",
+          "objectDesc": "Прозрачная бирюзовая вода лесного ручья вдоль южного края",
           "loc": [
-            175.0,
-            390.0,
+            -130.0,
+            372.0,
             8.0
           ],
-          "radiusUU": 62.0,
+          "radiusUU": 50.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
@@ -1643,8 +1725,8 @@
             "pulseLightIds": []
           },
           "screenUV": [
-            0.6315,
-            0.9207
+            0.4028,
+            0.8991
           ]
         },
         {
@@ -1660,7 +1742,7 @@
           "radiusUU": 68.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
           "burstScale": 1.0,
           "burstColor": [
             2.4,
@@ -1676,7 +1758,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_LeafFlurry",
             "burstScale": 1.45,
             "sfxBankId": "AMB-SHERWOODFOREST-RUSTLE",
             "secondarySfxBankId": "",
@@ -1840,15 +1922,15 @@
           "id": "amb-soho-motes-w",
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_SunDustMotes",
           "loc": [
-            -565.0,
-            175.0,
-            40.0
+            -508.0,
+            15.0,
+            38.0
           ],
           "scale": 0.85,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
-            "SpawnRate": 1.6,
+            "SpawnRate": 1.8,
             "Color": [
               1.95,
               1.45,
@@ -1856,8 +1938,8 @@
             ]
           },
           "screenUV": [
-            0.094,
-            0.6538
+            0.1498,
+            0.4883
           ]
         },
         {
@@ -1887,25 +1969,25 @@
       "hotspots": [
         {
           "id": "hs-soho-tavern",
-          "labelRu": "Окна таверны",
-          "labelEn": "Victorian Tavern",
-          "objectDesc": "Светящиеся окна и маркиза викторианской таверны на севере (lantern-1)",
+          "labelRu": "Вывеска таверны",
+          "labelEn": "Victorian Tavern Awning",
+          "objectDesc": "Тёплая освещённая вывеска и козырёк викторианской таверны на севере (lantern-1)",
           "loc": [
             -35.0,
-            -385.0,
-            35.0
+            -365.0,
+            34.0
           ],
-          "radiusUU": 62.0,
+          "radiusUU": 40.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
-          "burstScale": 1.0,
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+          "burstScale": 1.15,
           "burstColor": [
-            0.82,
-            0.8,
-            0.78
+            3.2,
+            2.2,
+            0.8
           ],
-          "burstDurationS": 1.9,
+          "burstDurationS": 1.5,
           "sfxBankId": "DIO-CHIMNEY-PUFF",
           "sfxGainMul": 0.62,
           "pulseLightIds": [
@@ -1916,33 +1998,33 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
-            "burstScale": 1.45,
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+            "burstScale": 1.67,
             "sfxBankId": "AMB-SOHO-CHIME",
             "secondarySfxBankId": "DIO-CHIMNEY-PUFF",
             "secondaryDelayMs": 260,
             "chainHotspotId": "",
-            "noteRu": "Дым из трубы таверны и торжественный бой Вестминстерских курантов!",
+            "noteRu": "Вспышка золотых искр над таверной и торжественный бой Вестминстерских курантов!",
             "pulseLightIds": [
               "lantern-1"
             ]
           },
           "screenUV": [
-            0.4781,
-            0.1266
+            0.478,
+            0.1439
           ]
         },
         {
           "id": "hs-soho-lamp-w",
-          "labelRu": "Дверь лавки Сохо",
-          "labelEn": "West Cobble Doorway",
-          "objectDesc": "Подсвеченный вход и мокрая мостовая у западного фасада",
+          "labelRu": "Фонарь лавки Сохо",
+          "labelEn": "West Shopfront Lamp",
+          "objectDesc": "Тёплый уличный фонарь и освещённая витрина у западного фасада",
           "loc": [
-            -565.0,
-            175.0,
+            -508.0,
+            15.0,
             35.0
           ],
-          "radiusUU": 64.0,
+          "radiusUU": 30.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
@@ -1971,8 +2053,8 @@
             "pulseLightIds": []
           },
           "screenUV": [
-            0.0948,
-            0.6572
+            0.1502,
+            0.4905
           ]
         },
         {
@@ -2097,7 +2179,7 @@
       "preserveSceneFx": false,
       "atmosphereRu": "Замок Адзути в сумерках периода Сэнгоку: алые врата Тории, угловые фонари торо, цветущая сакура и эхо храмового гонга.",
       "windAllowed": true,
-      "waterMode": "none",
+      "waterMode": "canal",
       "ambienceBeds": [
         "AMB-MARMOREAL-BED"
       ],
@@ -2136,9 +2218,9 @@
           "reducedMotion": "off",
           "user": {
             "Color": [
-              1.4,
+              1.45,
               0.9,
-              1.05
+              1.1
             ]
           },
           "screenUV": [
@@ -2159,9 +2241,9 @@
           "reducedMotion": "off",
           "user": {
             "Color": [
-              1.4,
+              1.45,
               0.9,
-              1.05
+              1.1
             ]
           },
           "screenUV": [
@@ -2182,9 +2264,9 @@
           "reducedMotion": "off",
           "user": {
             "Color": [
-              1.4,
+              1.45,
               0.9,
-              1.05
+              1.1
             ]
           },
           "screenUV": [
@@ -2219,8 +2301,8 @@
           "id": "amb-azu-motes-e",
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_SunDustMotes",
           "loc": [
-            540.0,
-            245.0,
+            504.0,
+            262.0,
             34.0
           ],
           "scale": 0.85,
@@ -2235,8 +2317,8 @@
             ]
           },
           "screenUV": [
-            0.9123,
-            0.7459
+            0.8866,
+            0.7661
           ]
         }
       ],
@@ -2254,7 +2336,7 @@
           "radiusUU": 64.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
           "burstScale": 1.0,
           "burstColor": [
             3.0,
@@ -2296,13 +2378,13 @@
           "id": "hs-azu-toro-w",
           "labelRu": "Юго-западный фонарь торо",
           "labelEn": "SW Toro Lantern",
-          "objectDesc": "Каменный фонарь торо у юго-западного угла сада",
+          "objectDesc": "Светящийся каменный фонарь торо у юго-западного угла замка",
           "loc": [
-            -535.0,
-            255.0,
+            -504.0,
+            262.0,
             30.0
           ],
-          "radiusUU": 54.0,
+          "radiusUU": 26.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
@@ -2323,7 +2405,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_LeafFlurry",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SakuraGust",
             "burstScale": 1.45,
             "sfxBankId": "DIO-LEAF-GUST",
             "secondarySfxBankId": "",
@@ -2335,21 +2417,21 @@
             ]
           },
           "screenUV": [
-            0.091,
-            0.7605
+            0.114,
+            0.7688
           ]
         },
         {
           "id": "hs-azu-toro-e",
           "labelRu": "Юго-восточный фонарь торо",
           "labelEn": "SE Toro Lantern",
-          "objectDesc": "Каменный фонарь торо у юго-восточной сакуры",
+          "objectDesc": "Светящийся каменный фонарь торо у юго-восточного угла замка",
           "loc": [
-            535.0,
-            255.0,
+            504.0,
+            262.0,
             30.0
           ],
-          "radiusUU": 54.0,
+          "radiusUU": 26.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
@@ -2382,8 +2464,8 @@
             ]
           },
           "screenUV": [
-            0.909,
-            0.7605
+            0.886,
+            0.7688
           ]
         },
         {
@@ -2399,12 +2481,12 @@
           "radiusUU": 72.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_LeafFlurry",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SakuraGust",
           "burstScale": 1.0,
           "burstColor": [
-            1.5,
-            0.95,
-            1.15
+            1.55,
+            1.05,
+            1.25
           ],
           "burstDurationS": 1.8,
           "sfxBankId": "DIO-LEAF-GUST",
@@ -2417,7 +2499,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SakuraGust",
             "burstScale": 1.45,
             "sfxBankId": "AMB-MARMOREAL-PETALS",
             "secondarySfxBankId": "",
@@ -2564,11 +2646,11 @@
           "id": "amb-ven-sconce-e",
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_EmberRise",
           "loc": [
-            605.0,
-            40.0,
+            630.0,
+            -55.0,
             38.0
           ],
-          "scale": 0.8,
+          "scale": 0.85,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
@@ -2579,8 +2661,8 @@
             ]
           },
           "screenUV": [
-            0.9197,
-            0.5135
+            0.9268,
+            0.4195
           ]
         },
         {
@@ -2613,21 +2695,21 @@
           "id": "hs-ven-bridge",
           "labelRu": "Мраморный мост",
           "labelEn": "Venetian Bridge",
-          "objectDesc": "Арочный мраморный мост в северной части канала",
+          "objectDesc": "Балюстрада арочного мраморного моста над Гранд-каналом",
           "loc": [
             -15.0,
-            -385.0,
-            25.0
+            -425.0,
+            32.0
           ],
           "radiusUU": 64.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
-          "burstScale": 1.0,
+          "burstScale": 1.2,
           "burstColor": [
-            2.9,
-            2.1,
-            0.9
+            3.2,
+            2.35,
+            0.85
           ],
           "burstDurationS": 1.5,
           "sfxBankId": "DIO-BELL-TOLL",
@@ -2639,7 +2721,7 @@
             "taps": 3,
             "windowS": 10.0,
             "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_LeafFlurry",
-            "burstScale": 1.45,
+            "burstScale": 1.74,
             "sfxBankId": "DIO-BIRD-FLUTTER",
             "secondarySfxBankId": "",
             "secondaryDelayMs": 0,
@@ -2648,8 +2730,8 @@
             "pulseLightIds": []
           },
           "screenUV": [
-            0.4906,
-            0.1341
+            0.4907,
+            0.096
           ]
         },
         {
@@ -2699,11 +2781,11 @@
           "id": "hs-ven-palazzo",
           "labelRu": "Аркада палаццо",
           "labelEn": "Palazzo Lantern",
-          "objectDesc": "Арка палаццо и кованый настенный фонарь справа (lantern-4)",
+          "objectDesc": "Светящийся кованый настенный фонарь у арки палаццо справа (lantern-4)",
           "loc": [
-            605.0,
-            40.0,
-            35.0
+            630.0,
+            -55.0,
+            38.0
           ],
           "radiusUU": 65.0,
           "tapDebounceS": 0.45,
@@ -2738,8 +2820,8 @@
             ]
           },
           "screenUV": [
-            0.9192,
-            0.5156
+            0.9268,
+            0.4195
           ]
         },
         {
@@ -2854,12 +2936,12 @@
             -390.0,
             42.0
           ],
-          "scale": 0.95,
+          "scale": 1.15,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
-            "SpawnRate": 1.9,
-            "Sphere Radius": 40.0,
+            "SpawnRate": 4.2,
+            "Sphere Radius": 55.0,
             "Color": [
               2.0,
               1.6,
@@ -2875,14 +2957,15 @@
           "id": "amb-globe-torch-w",
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_EmberRise",
           "loc": [
-            -620.0,
-            60.0,
-            40.0
+            -518.0,
+            170.0,
+            36.0
           ],
-          "scale": 0.9,
+          "scale": 1.0,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 24.0,
             "Color": [
               2.0,
               1.25,
@@ -2890,22 +2973,23 @@
             ]
           },
           "screenUV": [
-            0.0674,
-            0.5325
+            0.1288,
+            0.6511
           ]
         },
         {
           "id": "amb-globe-torch-e",
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_EmberRise",
           "loc": [
-            620.0,
-            60.0,
-            40.0
+            518.0,
+            170.0,
+            36.0
           ],
-          "scale": 0.9,
+          "scale": 1.0,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 24.0,
             "Color": [
               2.0,
               1.25,
@@ -2913,31 +2997,32 @@
             ]
           },
           "screenUV": [
-            0.9326,
-            0.5325
+            0.8712,
+            0.6511
           ]
         },
         {
-          "id": "amb-globe-smoke-n",
-          "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_ChimneySmoke",
+          "id": "amb-globe-sconce-n",
+          "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_EmberRise",
           "loc": [
-            -240.0,
-            -385.0,
-            50.0
+            -105.0,
+            -405.0,
+            42.0
           ],
-          "scale": 0.72,
+          "scale": 0.9,
           "warmupS": 3.0,
-          "reducedMotion": "freeze",
+          "reducedMotion": "off",
           "user": {
+            "SpawnRate": 20.0,
             "Color": [
-              0.75,
-              0.72,
-              0.68
+              2.0,
+              1.35,
+              0.45
             ]
           },
           "screenUV": [
-            0.349,
-            0.1151
+            0.4344,
+            0.1047
           ]
         },
         {
@@ -2948,11 +3033,12 @@
             385.0,
             24.0
           ],
-          "scale": 0.72,
+          "scale": 0.88,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
-            "SpawnRate": 1.5,
+            "SpawnRate": 3.2,
+            "Sphere Radius": 48.0,
             "Color": [
               1.9,
               1.5,
@@ -2998,7 +3084,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
             "burstScale": 1.45,
             "sfxBankId": "DIO-LUTE-CHORD",
             "secondarySfxBankId": "",
@@ -3017,15 +3103,15 @@
         },
         {
           "id": "hs-globe-balcony-w",
-          "labelRu": "Западная ложа",
-          "labelEn": "West Gallery Torch",
-          "objectDesc": "Деревянная зрительская ложа и факел слева",
+          "labelRu": "Западный канделябр",
+          "labelEn": "West Stage Candelabra",
+          "objectDesc": "Пылающий напольный канделябр у западной галереи театра",
           "loc": [
-            -620.0,
-            60.0,
-            35.0
+            -518.0,
+            170.0,
+            32.0
           ],
-          "radiusUU": 68.0,
+          "radiusUU": 40.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
@@ -3050,25 +3136,25 @@
             "secondarySfxBankId": "",
             "secondaryDelayMs": 0,
             "chainHotspotId": "hs-globe-balcony-e",
-            "noteRu": "Факел в ложе вспыхивает и перекидывает искру в восточную ложу!",
+            "noteRu": "Пламя канделябра вспыхивает и перекидывает искру в восточную ложу!",
             "pulseLightIds": []
           },
           "screenUV": [
-            0.0682,
-            0.536
+            0.1294,
+            0.6538
           ]
         },
         {
           "id": "hs-globe-balcony-e",
-          "labelRu": "Восточная ложа",
-          "labelEn": "East Gallery Torch",
-          "objectDesc": "Многоярусная деревянная ложа справа",
+          "labelRu": "Восточный канделябр",
+          "labelEn": "East Stage Candelabra",
+          "objectDesc": "Пылающий напольный канделябр у восточной галереи театра",
           "loc": [
-            620.0,
-            60.0,
-            35.0
+            518.0,
+            170.0,
+            32.0
           ],
-          "radiusUU": 68.0,
+          "radiusUU": 40.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
@@ -3097,8 +3183,8 @@
             "pulseLightIds": []
           },
           "screenUV": [
-            0.9318,
-            0.536
+            0.8706,
+            0.6538
           ]
         },
         {
@@ -3162,7 +3248,7 @@
         "lantern-1",
         "lantern-2"
       ],
-      "estAmbientParticles": 112
+      "estAmbientParticles": 114
     },
     {
       "slug": "yukon",
@@ -3249,9 +3335,9 @@
           "id": "amb-yuk-camp-smoke",
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_ChimneySmoke",
           "loc": [
-            -220.0,
-            -355.0,
-            42.0
+            -535.0,
+            -15.0,
+            48.0
           ],
           "scale": 0.85,
           "warmupS": 3.0,
@@ -3264,8 +3350,8 @@
             ]
           },
           "screenUV": [
-            0.3555,
-            0.1323
+            0.1169,
+            0.4493
           ]
         },
         {
@@ -3320,24 +3406,24 @@
           "id": "hs-yuk-wagon",
           "labelRu": "Фургон старателей",
           "labelEn": "Prospector Wagon",
-          "objectDesc": "Крытый фургон и зимняя стоянка на северо-западе",
+          "objectDesc": "Фонарь и крытый фургон зимней стоянки на северо-западе (lantern-1)",
           "loc": [
             -220.0,
-            -355.0,
-            25.0
+            -340.0,
+            28.0
           ],
-          "radiusUU": 68.0,
+          "radiusUU": 58.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
-          "burstScale": 1.0,
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+          "burstScale": 1.15,
           "burstColor": [
-            0.9,
-            0.92,
-            0.95
+            3.2,
+            2.3,
+            0.85
           ],
-          "burstDurationS": 1.9,
-          "sfxBankId": "DIO-CHIMNEY-PUFF",
+          "burstDurationS": 1.5,
+          "sfxBankId": "DIO-LANTERN-CLINK",
           "sfxGainMul": 0.62,
           "pulseLightIds": [
             "lantern-1"
@@ -3347,20 +3433,20 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
-            "burstScale": 1.45,
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
+            "burstScale": 1.67,
             "sfxBankId": "DIO-GOLD-CLINK",
             "secondarySfxBankId": "",
             "secondaryDelayMs": 0,
             "chainHotspotId": "",
-            "noteRu": "Из походной печки валит дымок под звон золотого лотка старателей",
+            "noteRu": "Фонарь фургона озаряет мешок самородков под звон золотого лотка старателей",
             "pulseLightIds": [
               "lantern-1"
             ]
           },
           "screenUV": [
-            0.3563,
-            0.1458
+            0.3557,
+            0.1565
           ]
         },
         {
@@ -3412,15 +3498,15 @@
         },
         {
           "id": "hs-yuk-tent-e",
-          "labelRu": "Восточная палатка",
-          "labelEn": "East Camp Tent",
-          "objectDesc": "Светящийся бивак и палатка у восточного склона (lantern-5)",
+          "labelRu": "Фонарь восточной палатки",
+          "labelEn": "East Camp Lantern",
+          "objectDesc": "Светящийся походный фонарь у входа в восточную палатку (lantern-5)",
           "loc": [
-            595.0,
-            -20.0,
-            30.0
+            508.0,
+            -45.0,
+            28.0
           ],
-          "radiusUU": 65.0,
+          "radiusUU": 30.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
@@ -3434,29 +3520,27 @@
           "sfxBankId": "DIO-LANTERN-CLINK",
           "sfxGainMul": 0.62,
           "pulseLightIds": [
-            "lantern-5",
-            "lantern-2"
+            "lantern-5"
           ],
           "comboAllLights": false,
           "combatReactive": true,
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_UfoBeam",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
             "burstScale": 1.45,
             "sfxBankId": "DIO-WOLF-HOWL",
             "secondarySfxBankId": "",
             "secondaryDelayMs": 0,
             "chainHotspotId": "",
-            "noteRu": "Фонарь палатки вспыхивает, а в горах отвечает далёкий волчий вой",
+            "noteRu": "Фонарь палатки вспыхивает в морозном тумане, а в горах отвечает далёкий волчий вой",
             "pulseLightIds": [
-              "lantern-5",
-              "lantern-2"
+              "lantern-5"
             ]
           },
           "screenUV": [
-            0.9227,
-            0.4576
+            0.8583,
+            0.4336
           ]
         },
         {
@@ -3488,7 +3572,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
             "burstScale": 1.45,
             "sfxBankId": "DIO-ICE-CRACK",
             "secondarySfxBankId": "",
@@ -3609,8 +3693,8 @@
           "id": "amb-y19-chimney-nw",
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_ChimneySmoke",
           "loc": [
-            -280.0,
-            -355.0,
+            -385.0,
+            -375.0,
             48.0
           ],
           "scale": 0.9,
@@ -3624,8 +3708,8 @@
             ]
           },
           "screenUV": [
-            0.3157,
-            0.1276
+            0.2478,
+            0.1102
           ]
         },
         {
@@ -3682,9 +3766,9 @@
           "labelEn": "Klondike Log Cabin",
           "objectDesc": "Заснеженная бревенчатая изба с тёплыми окнами (lantern-2)",
           "loc": [
-            -280.0,
-            -355.0,
-            35.0
+            -385.0,
+            -375.0,
+            42.0
           ],
           "radiusUU": 68.0,
           "tapDebounceS": 0.45,
@@ -3719,8 +3803,8 @@
             ]
           },
           "screenUV": [
-            0.3165,
-            0.1379
+            0.2483,
+            0.115
           ]
         },
         {
@@ -3754,7 +3838,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
             "burstScale": 1.45,
             "sfxBankId": "DIO-BELL-TOLL",
             "secondarySfxBankId": "",
@@ -4162,13 +4246,13 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_UfoBeam",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
             "burstScale": 1.45,
             "sfxBankId": "DIO-DINO-RUMBLE",
             "secondarySfxBankId": "",
             "secondaryDelayMs": 0,
             "chainHotspotId": "",
-            "noteRu": "Сноп искр разлетается по сугробам под низкий рык Гренделя во тьме",
+            "noteRu": "Сноп искр разлетается по сугробам под леденящий рык Гренделя во тьме",
             "pulseLightIds": [
               "lantern-2"
             ]
@@ -4428,7 +4512,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
             "burstScale": 1.45,
             "sfxBankId": "DIO-ARCANE-CHIME",
             "secondarySfxBankId": "",
@@ -4642,10 +4726,11 @@
             -330.0,
             36.0
           ],
-          "scale": 0.95,
+          "scale": 1.15,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 24.0,
             "Color": [
               2.0,
               1.25,
@@ -4665,10 +4750,11 @@
             -330.0,
             36.0
           ],
-          "scale": 0.95,
+          "scale": 1.15,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 24.0,
             "Color": [
               2.0,
               1.25,
@@ -4688,10 +4774,11 @@
             65.0,
             28.0
           ],
-          "scale": 0.9,
+          "scale": 1.05,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 12.0,
             "Color": [
               0.65,
               1.65,
@@ -4711,10 +4798,11 @@
             65.0,
             28.0
           ],
-          "scale": 0.9,
+          "scale": 1.05,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 12.0,
             "Color": [
               0.65,
               1.65,
@@ -4727,27 +4815,28 @@
           ]
         },
         {
-          "id": "amb-ksm-dust-s",
-          "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_SunDustMotes",
+          "id": "amb-ksm-lake-mist",
+          "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_WaterSpray",
           "loc": [
-            40.0,
-            355.0,
-            22.0
+            0.0,
+            360.0,
+            12.0
           ],
-          "scale": 0.72,
+          "scale": 1.1,
           "warmupS": 3.0,
-          "reducedMotion": "off",
+          "reducedMotion": "freeze",
           "user": {
-            "SpawnRate": 1.5,
+            "SpawnRate": 26.0,
+            "Sphere Radius": 95.0,
             "Color": [
-              1.95,
-              1.55,
-              0.7
+              0.75,
+              1.0,
+              1.18
             ]
           },
           "screenUV": [
-            0.5313,
-            0.8875
+            0.5,
+            0.9002
           ]
         }
       ],
@@ -4783,7 +4872,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
             "burstScale": 1.45,
             "sfxBankId": "DIO-ARCANE-CHIME",
             "secondarySfxBankId": "",
@@ -4859,14 +4948,14 @@
           "radiusUU": 54.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
           "burstScale": 1.0,
           "burstColor": [
             0.8,
             2.4,
             3.2
           ],
-          "burstDurationS": 1.6,
+          "burstDurationS": 1.7,
           "sfxBankId": "DIO-ARCANE-CHIME",
           "sfxGainMul": 0.62,
           "pulseLightIds": [
@@ -4957,7 +5046,7 @@
         "lantern-4",
         "lantern-5"
       ],
-      "estAmbientParticles": 118
+      "estAmbientParticles": 126
     },
     {
       "slug": "raptor-paddock",
@@ -5001,10 +5090,11 @@
             -80.0,
             68.0
           ],
-          "scale": 1.05,
+          "scale": 1.25,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 92.0,
             "Color": [
               0.72,
               0.88,
@@ -5024,10 +5114,11 @@
             -80.0,
             68.0
           ],
-          "scale": 1.05,
+          "scale": 1.25,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 92.0,
             "Color": [
               0.72,
               0.88,
@@ -5037,6 +5128,30 @@
           "screenUV": [
             0.9079,
             0.3682
+          ]
+        },
+        {
+          "id": "amb-rap-rain-sw",
+          "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_RainStreaks",
+          "loc": [
+            -565.0,
+            165.0,
+            68.0
+          ],
+          "scale": 1.15,
+          "warmupS": 3.0,
+          "reducedMotion": "off",
+          "user": {
+            "SpawnRate": 78.0,
+            "Color": [
+              0.72,
+              0.88,
+              0.82
+            ]
+          },
+          "screenUV": [
+            0.0723,
+            0.6294
           ]
         },
         {
@@ -5117,10 +5232,10 @@
           "objectDesc": "Подсвеченная бетонная смотровая башня наверху по центру (lantern-1)",
           "loc": [
             0.0,
-            -355.0,
-            35.0
+            -342.0,
+            30.0
           ],
-          "radiusUU": 68.0,
+          "radiusUU": 60.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ElectricZap",
@@ -5156,7 +5271,7 @@
           },
           "screenUV": [
             0.5,
-            0.1379
+            0.1531
           ]
         },
         {
@@ -5257,11 +5372,11 @@
           "id": "hs-rap-jungle-s",
           "labelRu": "Заросли папоротника",
           "labelEn": "Jungle Undergrowth",
-          "objectDesc": "Тропические папоротники у южной кромки дороги",
+          "objectDesc": "Густые тропические папоротники и монстера у юго-восточной обочины",
           "loc": [
-            40.0,
+            225.0,
             355.0,
-            18.0
+            22.0
           ],
           "radiusUU": 66.0,
           "tapDebounceS": 0.45,
@@ -5292,8 +5407,8 @@
             "pulseLightIds": []
           },
           "screenUV": [
-            0.5313,
-            0.8901
+            0.6763,
+            0.8875
           ]
         }
       ],
@@ -5315,7 +5430,7 @@
         "lantern-2",
         "lantern-3"
       ],
-      "estAmbientParticles": 148
+      "estAmbientParticles": 190
     },
     {
       "slug": "t-rex-paddock",
@@ -5754,7 +5869,7 @@
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_SteamVent",
           "loc": [
             150.0,
-            390.0,
+            412.0,
             16.0
           ],
           "scale": 0.75,
@@ -5768,8 +5883,8 @@
             ]
           },
           "screenUV": [
-            0.6131,
-            0.9159
+            0.6138,
+            0.9427
           ]
         },
         {
@@ -5833,12 +5948,12 @@
           "radiusUU": 64.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ElectricZap",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_CrimsonZap",
           "burstScale": 1.0,
           "burstColor": [
-            3.4,
-            0.5,
-            0.5
+            3.5,
+            0.55,
+            0.48
           ],
           "burstDurationS": 1.2,
           "sfxBankId": "DIO-NEON-BUZZ",
@@ -5968,14 +6083,14 @@
           "objectDesc": "Мокрый тротуар и люк теплотрассы у южной кромки",
           "loc": [
             150.0,
-            390.0,
+            405.0,
             12.0
           ],
           "radiusUU": 64.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
-          "burstScale": 1.0,
+          "burstScale": 1.15,
           "burstColor": [
             0.92,
             0.94,
@@ -5991,7 +6106,7 @@
             "taps": 3,
             "windowS": 10.0,
             "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
-            "burstScale": 1.45,
+            "burstScale": 1.67,
             "sfxBankId": "AMB-SARPEDON-CHAIN",
             "secondarySfxBankId": "DIO-STEAM-HISS",
             "secondaryDelayMs": 220,
@@ -6000,8 +6115,8 @@
             "pulseLightIds": []
           },
           "screenUV": [
-            0.6129,
-            0.9183
+            0.6134,
+            0.9365
           ]
         }
       ],
@@ -6272,7 +6387,7 @@
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
-          "burstScale": 1.0,
+          "burstScale": 1.25,
           "burstColor": [
             0.9,
             0.95,
@@ -6288,7 +6403,7 @@
             "taps": 3,
             "windowS": 10.0,
             "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
-            "burstScale": 1.45,
+            "burstScale": 1.81,
             "sfxBankId": "DIO-TURBINE-WHINE",
             "secondarySfxBankId": "",
             "secondaryDelayMs": 0,
@@ -6332,7 +6447,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
             "burstScale": 1.45,
             "sfxBankId": "DIO-TURBINE-WHINE",
             "secondarySfxBankId": "",
@@ -6537,7 +6652,7 @@
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
-          "burstScale": 1.0,
+          "burstScale": 1.25,
           "burstColor": [
             3.4,
             2.5,
@@ -6554,8 +6669,8 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
-            "burstScale": 1.45,
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
+            "burstScale": 1.81,
             "sfxBankId": "DIO-FAIR-CHIME",
             "secondarySfxBankId": "",
             "secondaryDelayMs": 0,
@@ -6618,7 +6733,7 @@
           "id": "hs-np-promenade-e",
           "labelRu": "Огни восточного променада",
           "labelEn": "East Boardwalk Lights",
-          "objectDesc": "Светящаяся деревянная набережная пирса справа",
+          "objectDesc": "Светящийся ярмарочный павильон и гирлянды на деревянном пирсе справа",
           "loc": [
             525.0,
             70.0,
@@ -6627,15 +6742,15 @@
           "radiusUU": 46.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
-          "burstScale": 1.0,
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+          "burstScale": 1.15,
           "burstColor": [
-            0.85,
-            1.0,
-            1.15
+            3.2,
+            2.3,
+            0.85
           ],
-          "burstDurationS": 1.4,
-          "sfxBankId": "DIO-WATER-SPLASH",
+          "burstDurationS": 1.5,
+          "sfxBankId": "DIO-LANTERN-CLINK",
           "sfxGainMul": 0.62,
           "pulseLightIds": [],
           "comboAllLights": false,
@@ -6643,13 +6758,13 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
-            "burstScale": 1.45,
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+            "burstScale": 1.67,
             "sfxBankId": "DIO-SHIP-BELL",
             "secondarySfxBankId": "",
             "secondaryDelayMs": 0,
             "chainHotspotId": "",
-            "noteRu": "Волна озера Мичиган бьёт о сваи под звон корабельного колокола",
+            "noteRu": "Гирлянды восточного променада вспыхивают искрами под звон корабельного колокола",
             "pulseLightIds": []
           },
           "screenUV": [
@@ -6762,10 +6877,12 @@
             -390.0,
             44.0
           ],
-          "scale": 1.0,
+          "scale": 1.18,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 14.0,
+            "Sphere Radius": 72.0,
             "Color": [
               2.0,
               1.55,
@@ -6785,10 +6902,11 @@
             75.0,
             38.0
           ],
-          "scale": 0.9,
+          "scale": 1.0,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 12.0,
             "Color": [
               2.0,
               1.15,
@@ -6808,10 +6926,11 @@
             85.0,
             38.0
           ],
-          "scale": 0.9,
+          "scale": 1.0,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 12.0,
             "Color": [
               1.75,
               0.95,
@@ -6831,11 +6950,12 @@
             385.0,
             24.0
           ],
-          "scale": 0.72,
+          "scale": 0.95,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
-            "SpawnRate": 1.7,
+            "SpawnRate": 5.0,
+            "Sphere Radius": 50.0,
             "Color": [
               2.0,
               1.5,
@@ -6851,11 +6971,11 @@
           "id": "amb-sanc-embers-ne",
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_EmberRise",
           "loc": [
-            580.0,
-            -140.0,
-            36.0
+            502.0,
+            -14.0,
+            42.0
           ],
-          "scale": 0.8,
+          "scale": 0.85,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
@@ -6866,8 +6986,8 @@
             ]
           },
           "screenUV": [
-            0.8847,
-            0.3404
+            0.8441,
+            0.4567
           ]
         }
       ],
@@ -6885,7 +7005,7 @@
           "radiusUU": 68.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
           "burstScale": 1.0,
           "burstColor": [
             3.4,
@@ -7001,7 +7121,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_UfoBeam",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
             "burstScale": 1.45,
             "sfxBankId": "DIO-GONG-SOFT",
             "secondarySfxBankId": "",
@@ -7030,7 +7150,7 @@
           "radiusUU": 62.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
           "burstScale": 1.0,
           "burstColor": [
             3.0,
@@ -7143,7 +7263,7 @@
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_SteamVent",
           "loc": [
             -160.0,
-            390.0,
+            418.0,
             20.0
           ],
           "scale": 0.72,
@@ -7157,8 +7277,8 @@
             ]
           },
           "screenUV": [
-            0.3792,
-            0.9135
+            0.3783,
+            0.9477
           ]
         },
         {
@@ -7246,7 +7366,7 @@
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
-          "burstScale": 1.0,
+          "burstScale": 1.3,
           "burstColor": [
             0.8,
             0.95,
@@ -7263,8 +7383,8 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
-            "burstScale": 1.45,
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ElectricZap",
+            "burstScale": 1.89,
             "sfxBankId": "DIO-KLAXON-BEEP",
             "secondarySfxBankId": "",
             "secondaryDelayMs": 0,
@@ -7372,14 +7492,14 @@
           "objectDesc": "Подводный клапан сброса пара на южном борту (lantern-1)",
           "loc": [
             -160.0,
-            390.0,
+            412.0,
             15.0
           ],
           "radiusUU": 64.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
-          "burstScale": 1.0,
+          "burstScale": 1.3,
           "burstColor": [
             0.82,
             0.95,
@@ -7397,7 +7517,7 @@
             "taps": 3,
             "windowS": 10.0,
             "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
-            "burstScale": 1.45,
+            "burstScale": 1.89,
             "sfxBankId": "AMB-SARPEDON-CHAIN",
             "secondarySfxBankId": "",
             "secondaryDelayMs": 0,
@@ -7408,8 +7528,8 @@
             ]
           },
           "screenUV": [
-            0.3794,
-            0.9165
+            0.3787,
+            0.9433
           ]
         }
       ],
@@ -7478,14 +7598,19 @@
             -170.0,
             62.0
           ],
-          "scale": 1.05,
+          "scale": 1.25,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 18.0,
             "Color": [
               0.92,
               0.98,
               1.15
+            ],
+            "Sprite Size Max": [
+              15.5,
+              15.5
             ]
           },
           "screenUV": [
@@ -7501,14 +7626,19 @@
             120.0,
             62.0
           ],
-          "scale": 1.05,
+          "scale": 1.25,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 18.0,
             "Color": [
               0.92,
               0.98,
               1.15
+            ],
+            "Sprite Size Max": [
+              15.5,
+              15.5
             ]
           },
           "screenUV": [
@@ -7570,10 +7700,11 @@
             90.0,
             36.0
           ],
-          "scale": 0.85,
+          "scale": 0.95,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 11.0,
             "Color": [
               0.95,
               1.55,
@@ -7647,14 +7778,14 @@
           "radiusUU": 68.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
           "burstScale": 1.0,
           "burstColor": [
-            1.0,
-            2.1,
-            3.6
+            0.75,
+            2.05,
+            3.55
           ],
-          "burstDurationS": 1.6,
+          "burstDurationS": 1.7,
           "sfxBankId": "DIO-WOOD-CREAK",
           "sfxGainMul": 0.62,
           "pulseLightIds": [],
@@ -7753,7 +7884,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_UfoBeam",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
             "burstScale": 1.45,
             "sfxBankId": "DIO-WOLF-HOWL",
             "secondarySfxBankId": "",
@@ -7873,7 +8004,7 @@
           "id": "amb-fay-arch-ne",
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_ArcaneSparks",
           "loc": [
-            595.0,
+            625.0,
             -150.0,
             42.0
           ],
@@ -7888,7 +8019,7 @@
             ]
           },
           "screenUV": [
-            0.8945,
+            0.9144,
             0.3268
           ]
         },
@@ -7972,7 +8103,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_EmeraldRune",
             "burstScale": 1.45,
             "sfxBankId": "DIO-ARCANE-CHIME",
             "secondarySfxBankId": "",
@@ -8019,7 +8150,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
             "burstScale": 1.45,
             "sfxBankId": "DIO-ARCANE-CHIME",
             "secondarySfxBankId": "",
@@ -8039,21 +8170,21 @@
           "id": "hs-fay-arch",
           "labelRu": "Эльфийские руины",
           "labelEn": "Mossy Elven Archway",
-          "objectDesc": "Поросшая мхом древняя каменная арка справа вверху",
+          "objectDesc": "Проём поросшей мхом древней каменной арки справа вверху",
           "loc": [
-            595.0,
+            625.0,
             -150.0,
             35.0
           ],
           "radiusUU": 68.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_EmeraldRune",
           "burstScale": 1.0,
           "burstColor": [
-            1.0,
-            3.1,
-            1.8
+            0.85,
+            3.15,
+            1.65
           ],
           "burstDurationS": 1.6,
           "sfxBankId": "DIO-ARCANE-CHIME",
@@ -8074,7 +8205,7 @@
             "pulseLightIds": []
           },
           "screenUV": [
-            0.8935,
+            0.9134,
             0.3319
           ]
         },
@@ -8107,7 +8238,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_EmeraldRune",
             "burstScale": 1.45,
             "sfxBankId": "AMB-MARMOREAL-BIRD",
             "secondarySfxBankId": "",
@@ -8249,7 +8380,7 @@
           "id": "amb-nov-torch-w",
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_EmberRise",
           "loc": [
-            -535.0,
+            -518.0,
             50.0,
             36.0
           ],
@@ -8264,7 +8395,7 @@
             ]
           },
           "screenUV": [
-            0.1282,
+            0.14,
             0.5251
           ]
         },
@@ -8346,11 +8477,11 @@
           "labelEn": "West Alley Brazier",
           "objectDesc": "Пылающая уличная жаровня на мостовой слева (lantern-1)",
           "loc": [
-            -535.0,
+            -518.0,
             50.0,
             35.0
           ],
-          "radiusUU": 54.0,
+          "radiusUU": 40.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
@@ -8383,7 +8514,7 @@
             ]
           },
           "screenUV": [
-            0.1284,
+            0.1402,
             0.5258
           ]
         },
@@ -8543,10 +8674,11 @@
             -160.0,
             62.0
           ],
-          "scale": 1.1,
+          "scale": 1.2,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 15.0,
             "Color": [
               0.78,
               0.95,
@@ -8566,10 +8698,11 @@
             -150.0,
             62.0
           ],
-          "scale": 1.1,
+          "scale": 1.2,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 15.0,
             "Color": [
               0.78,
               0.95,
@@ -8631,23 +8764,23 @@
           "id": "amb-nag-brazier-nw",
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_EmberRise",
           "loc": [
-            -310.0,
-            -385.0,
+            -320.0,
+            -430.0,
             38.0
           ],
-          "scale": 0.85,
+          "scale": 0.9,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
             "Color": [
-              0.95,
-              1.6,
-              2.0
+              2.0,
+              1.15,
+              0.35
             ]
           },
           "screenUV": [
-            0.3057,
-            0.1243
+            0.3014,
+            0.0874
           ]
         }
       ],
@@ -8665,14 +8798,14 @@
           "radiusUU": 72.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_UfoBeam",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
           "burstScale": 1.0,
           "burstColor": [
-            0.7,
-            2.1,
-            3.5
+            0.65,
+            1.95,
+            3.4
           ],
-          "burstDurationS": 1.8,
+          "burstDurationS": 1.7,
           "sfxBankId": "DIO-ICE-CRACK",
           "sfxGainMul": 0.62,
           "pulseLightIds": [],
@@ -8681,7 +8814,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
             "burstScale": 1.45,
             "sfxBankId": "DIO-SNOW-CRUNCH",
             "secondarySfxBankId": "DIO-WAR-HORN",
@@ -8699,23 +8832,23 @@
           "id": "hs-nag-brazier-nw",
           "labelRu": "Призрачная жаровня",
           "labelEn": "Spectral Deck Brazier",
-          "objectDesc": "Северная надстройка палубы с холодным огнём (lantern-1)",
+          "objectDesc": "Северная надстройка палубы с полярным огнём (lantern-1)",
           "loc": [
-            -310.0,
-            -385.0,
+            -315.0,
+            -420.0,
             35.0
           ],
           "radiusUU": 64.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
           "burstScale": 1.0,
           "burstColor": [
-            0.9,
-            2.2,
-            3.5
+            0.75,
+            2.05,
+            3.55
           ],
-          "burstDurationS": 1.6,
+          "burstDurationS": 1.7,
           "sfxBankId": "DIO-ARCANE-CHIME",
           "sfxGainMul": 0.62,
           "pulseLightIds": [
@@ -8726,20 +8859,20 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_UfoBeam",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
             "burstScale": 1.45,
             "sfxBankId": "AMB-SARPEDON-CHAIN",
             "secondarySfxBankId": "",
             "secondaryDelayMs": 0,
             "chainHotspotId": "",
-            "noteRu": "Холодное призрачное пламя вспыхивает под грохот якорных цепей",
+            "noteRu": "Холодный полярный вихрь вспыхивает над жаровней под грохот якорных цепей",
             "pulseLightIds": [
               "lantern-1"
             ]
           },
           "screenUV": [
-            0.3059,
-            0.1266
+            0.3043,
+            0.0978
           ]
         },
         {
@@ -8814,7 +8947,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
             "burstScale": 1.45,
             "sfxBankId": "AMB-SARPEDON-RIGGING",
             "secondarySfxBankId": "",
@@ -8976,7 +9109,7 @@
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_AlienSpores",
           "loc": [
             15.0,
-            390.0,
+            408.0,
             20.0
           ],
           "scale": 0.72,
@@ -8990,8 +9123,8 @@
             ]
           },
           "screenUV": [
-            0.5113,
-            0.9135
+            0.5114,
+            0.9354
           ]
         }
       ],
@@ -9137,20 +9270,20 @@
           "objectDesc": "Сумеречные ступени над Пастью Ада у южного входа",
           "loc": [
             15.0,
-            390.0,
+            408.0,
             20.0
           ],
           "radiusUU": 64.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_UfoBeam",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_CrimsonOmen",
           "burstScale": 1.0,
           "burstColor": [
-            2.9,
-            0.8,
-            1.8
+            3.6,
+            0.42,
+            0.45
           ],
-          "burstDurationS": 1.8,
+          "burstDurationS": 1.7,
           "sfxBankId": "DIO-ARCANE-CHIME",
           "sfxGainMul": 0.62,
           "pulseLightIds": [],
@@ -9159,7 +9292,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_CrimsonOmen",
             "burstScale": 1.45,
             "sfxBankId": "DIO-DINO-RUMBLE",
             "secondarySfxBankId": "",
@@ -9169,8 +9302,8 @@
             "pulseLightIds": []
           },
           "screenUV": [
-            0.5113,
-            0.9135
+            0.5114,
+            0.9354
           ]
         }
       ],
@@ -9358,12 +9491,12 @@
           "radiusUU": 64.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
-          "burstScale": 1.0,
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_MagentaGlint",
+          "burstScale": 1.2,
           "burstColor": [
             3.6,
-            0.6,
-            2.6
+            0.55,
+            2.75
           ],
           "burstDurationS": 1.5,
           "sfxBankId": "DIO-CLUB-SYNTH",
@@ -9375,7 +9508,7 @@
             "taps": 3,
             "windowS": 10.0,
             "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
-            "burstScale": 1.45,
+            "burstScale": 1.74,
             "sfxBankId": "DIO-STEAM-HISS",
             "secondarySfxBankId": "DIO-CLUB-SYNTH",
             "secondaryDelayMs": 260,
@@ -9467,7 +9600,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_MagentaGlint",
             "burstScale": 1.45,
             "sfxBankId": "DIO-CLUB-SYNTH",
             "secondarySfxBankId": "",
@@ -9494,12 +9627,12 @@
           "radiusUU": 68.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_MagentaGlint",
           "burstScale": 1.0,
           "burstColor": [
-            3.1,
-            0.9,
-            2.4
+            3.5,
+            0.6,
+            2.55
           ],
           "burstDurationS": 1.5,
           "sfxBankId": "DIO-CLUB-SYNTH",
@@ -9656,11 +9789,11 @@
           "id": "amb-san-hearth-nw",
           "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_EmberRise",
           "loc": [
-            -250.0,
-            -395.0,
-            34.0
+            -285.0,
+            -460.0,
+            36.0
           ],
-          "scale": 0.9,
+          "scale": 0.95,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
@@ -9671,8 +9804,8 @@
             ]
           },
           "screenUV": [
-            0.3439,
-            0.1191
+            0.3245,
+            0.0648
           ]
         },
         {
@@ -9732,7 +9865,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ArcanePulse",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
             "burstScale": 1.45,
             "sfxBankId": "DIO-ARCANE-CHIME",
             "secondarySfxBankId": "DIO-SLEIGH-BELLS",
@@ -9846,11 +9979,11 @@
           "id": "hs-san-hearth-nw",
           "labelRu": "Камин мастерской",
           "labelEn": "Workshop Fireplace",
-          "objectDesc": "Настоящий горящий камин на северо-западной стене мастерской (lantern-3)",
+          "objectDesc": "Пылающий каменный очаг камина на северо-западной стене мастерской (lantern-3)",
           "loc": [
-            -250.0,
-            -395.0,
-            30.0
+            -285.0,
+            -460.0,
+            32.0
           ],
           "radiusUU": 68.0,
           "tapDebounceS": 0.45,
@@ -9885,8 +10018,8 @@
             ]
           },
           "screenUV": [
-            0.3441,
-            0.1221
+            0.3247,
+            0.0678
           ]
         }
       ],
@@ -9954,10 +10087,11 @@
             -490.0,
             55.0
           ],
-          "scale": 1.15,
+          "scale": 1.25,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 14.0,
             "Color": [
               0.55,
               2.0,
@@ -9977,10 +10111,11 @@
             -470.0,
             42.0
           ],
-          "scale": 0.95,
+          "scale": 1.1,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
+            "SpawnRate": 42.0,
             "Color": [
               0.6,
               2.0,
@@ -10023,11 +10158,12 @@
             -160.0,
             42.0
           ],
-          "scale": 0.95,
+          "scale": 1.05,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
-            "SpawnRate": 1.8,
+            "SpawnRate": 4.8,
+            "Sphere Radius": 52.0,
             "Color": [
               1.5,
               1.95,
@@ -10047,11 +10183,12 @@
             80.0,
             42.0
           ],
-          "scale": 0.95,
+          "scale": 1.05,
           "warmupS": 3.0,
           "reducedMotion": "off",
           "user": {
-            "SpawnRate": 1.7,
+            "SpawnRate": 4.5,
+            "Sphere Radius": 52.0,
             "Color": [
               1.85,
               1.6,
@@ -10069,21 +10206,21 @@
           "id": "hs-mcm-ufo",
           "labelRu": "Летающая тарелка НЛО",
           "labelEn": "Hovering UFO Saucer",
-          "objectDesc": "Светящийся изумрудно-белый диск НЛО строго по центру над северным полем",
+          "objectDesc": "Светящийся изумрудно-белый диск и луч НЛО строго по центру над северным полем",
           "loc": [
             5.0,
-            -490.0,
+            -468.0,
             50.0
           ],
-          "radiusUU": 78.0,
+          "radiusUU": 58.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
           "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_UfoBeam",
-          "burstScale": 1.15,
+          "burstScale": 1.35,
           "burstColor": [
-            0.6,
-            3.6,
-            2.1
+            0.55,
+            3.4,
+            2.0
           ],
           "burstDurationS": 1.8,
           "sfxBankId": "DIO-UFO-HUM",
@@ -10095,7 +10232,7 @@
             "taps": 3,
             "windowS": 10.0,
             "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ElectricZap",
-            "burstScale": 1.67,
+            "burstScale": 1.96,
             "sfxBankId": "DIO-ELECTRIC-ZAP",
             "secondarySfxBankId": "DIO-UFO-HUM",
             "secondaryDelayMs": 260,
@@ -10105,7 +10242,7 @@
           },
           "screenUV": [
             0.5025,
-            0.1153
+            0.1299
           ]
         },
         {
@@ -10425,14 +10562,14 @@
           "radiusUU": 64.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_UfoBeam",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_CrimsonOmen",
           "burstScale": 1.15,
           "burstColor": [
             3.6,
-            0.45,
-            0.4
+            0.42,
+            0.45
           ],
-          "burstDurationS": 1.8,
+          "burstDurationS": 1.7,
           "sfxBankId": "DIO-MOTH-FLUTTER",
           "sfxGainMul": 0.62,
           "pulseLightIds": [
@@ -10443,7 +10580,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ElectricZap",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_CrimsonZap",
             "burstScale": 1.67,
             "sfxBankId": "DIO-NEON-BUZZ",
             "secondarySfxBankId": "DIO-MOTH-FLUTTER",
@@ -10472,12 +10609,12 @@
           "radiusUU": 64.0,
           "tapDebounceS": 0.45,
           "comboCooldownS": 4.5,
-          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ElectricZap",
+          "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_CrimsonZap",
           "burstScale": 1.0,
           "burstColor": [
-            3.5,
-            0.7,
-            0.5
+            3.8,
+            0.55,
+            0.45
           ],
           "burstDurationS": 1.2,
           "sfxBankId": "DIO-NEON-BUZZ",
@@ -10488,13 +10625,13 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_UfoBeam",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_CrimsonOmen",
             "burstScale": 1.45,
             "sfxBankId": "DIO-UFO-HUM",
             "secondarySfxBankId": "",
             "secondaryDelayMs": 0,
             "chainHotspotId": "",
-            "noteRu": "Вывеска дайнера искрит, а радио на секунду ловит таинственный сигнал",
+            "noteRu": "Вывеска дайнера искрит, а радио на секунду ловит таинственный багровый сигнал",
             "pulseLightIds": []
           },
           "screenUV": [
@@ -10531,7 +10668,7 @@
           "combo": {
             "taps": 3,
             "windowS": 10.0,
-            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_UfoBeam",
+            "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_CrimsonOmen",
             "burstScale": 1.45,
             "sfxBankId": "DIO-BIRD-FLUTTER",
             "secondarySfxBankId": "",

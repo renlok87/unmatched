@@ -212,7 +212,67 @@
       4.0,
       1.0
     ],
-    "blossom": true
+    "blossom": true,
+    "blossomOnly": true,
+    "blossomTight": true,
+    "windYMaxPx": 855.0,
+    "windErodePx": 2,
+    "windBlurSigma": 1.8,
+    "windExcludeRects": [
+      [
+        420.0,
+        -300.0,
+        1500.0,
+        420.0
+      ],
+      [
+        165.0,
+        265.0,
+        350.0,
+        500.0
+      ],
+      [
+        1575.0,
+        265.0,
+        1840.0,
+        565.0
+      ]
+    ],
+    "waterYMinPx": 900.0,
+    "waterLumMin": 0.02,
+    "waterLumMinHigh": 0.06,
+    "waterLumMax": 0.24,
+    "waterLumMaxHigh": 0.3,
+    "waterRMax": 0.11,
+    "waterRMaxHigh": 0.15,
+    "waterBlueDiffMin": 0.03,
+    "waterBlueDiffHigh": 0.08,
+    "waterBluePurityMin": 0.38,
+    "waterBluePurityHigh": 0.52,
+    "waterErodePx": 4,
+    "waterBlurSigma": 1.5,
+    "waterMinArea": 0.0005,
+    "waterFlankPolyBounds": {
+      "westMaxX": [
+        136.0,
+        -0.08,
+        100.0
+      ],
+      "eastMinX": [
+        1774.0,
+        0.08,
+        100.0
+      ],
+      "maxY": 640.0
+    },
+    "waterExcludeRects": [
+      [
+        1670.0,
+        440.0,
+        1850.0,
+        550.0
+      ]
+    ]
   },
   "mistColorSrgb": "#102433",
   "outputs": {
@@ -246,17 +306,17 @@
         1024
       ],
       "linear": true,
-      "sha256": "51bcf27b1797c148a9ef5ac17c682e4a7cbfbe2db957fc01fd2fe037ac87640c",
-      "bytes": 203120,
+      "sha256": "53fc83aae8301a34d72ae6f9e75e040151a44d24beba0035da2645e193c932dc",
+      "bytes": 229660,
       "channelMax": {
         "R": 1.0,
-        "G": 0.04,
+        "G": 0.994,
         "B": 0.85,
         "A": 1.0
       },
       "channelMean": {
         "R": 0.0009,
-        "G": 0.0,
+        "G": 0.0022,
         "B": 0.572,
         "A": 0.7038
       }
@@ -269,8 +329,8 @@
         1024
       ],
       "linear": true,
-      "sha256": "5f591c96d35cbdb4e17eefb5947e42892ef83b0369813e689b02368f2ad549d8",
-      "bytes": 116916,
+      "sha256": "c566afec66b21826e54f2f8cbc30e529af07d4a73260feed2644bc67da1ae8f5",
+      "bytes": 44749,
       "channelMax": {
         "R": 1.0,
         "G": 1.0,
@@ -278,8 +338,8 @@
         "A": 1.0
       },
       "channelMean": {
-        "R": 0.059,
-        "G": 0.034,
+        "R": 0.0424,
+        "G": 0.0026,
         "B": 0.0,
         "A": 1.0
       }
@@ -570,5 +630,5 @@
     "plateB_alpha_cut_ok": true
   },
   "checksPassed": true,
-  "seconds": 85.79
+  "seconds": 56.02
 }

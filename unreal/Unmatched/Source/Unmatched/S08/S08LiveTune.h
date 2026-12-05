@@ -45,11 +45,11 @@ inline const TCHAR* const TraceFile = TEXT("bench.trace.log");
 /** The -Bench post-measure wait before a shot (ProfileGPU frame), RunRenderBench case 4 -> 5. */
 constexpr float BenchPostSeconds = 3.0f;
 inline const TCHAR* const ActionList =
-    TEXT("reload | shot | state | quit | tune | tunerState | tunerSave | tunerReset | tunerPanel | artView");
+    TEXT("reload | shot | state | quit | tune | tunerState | tunerSave | tunerReset | tunerPanel | artView | hotspot");
 }  // namespace S08LiveTuneSpec
 
 enum class ES08LiveAction : uint8 {
-  None, Reload, Shot, State, Quit, Tune, TunerState, TunerSave, TunerReset, TunerPanel, ArtView
+  None, Reload, Shot, State, Quit, Tune, TunerState, TunerSave, TunerReset, TunerPanel, ArtView, Hotspot
 };
 
 UNMATCHED_API const TCHAR* S08LiveActionName(ES08LiveAction Action);
@@ -77,6 +77,7 @@ struct UNMATCHED_API FS08LiveCommand {
   bool bFresh = true;
   bool bBenchClock = true;  // anim + world clocks of a fresh -Bench run at each capture ("clock":"free" = off)
   bool bAppendTrace = false;
+  FString Hotspot;          // optional diorama hotspot trigger ("all" | "<id>" | "clear") on shot or hotspot action
   // bench clock model (default: the session's -BenchWarmup / -BenchSettle / -BenchMeasure)
   float BenchWarmup = -1.0f;
   float BenchSettle = -1.0f;
@@ -218,6 +219,7 @@ struct UNMATCHED_API FS08LiveTuneSession {
   float ClockAtLastShot = 0.0f;
   float LastShotElapsed = 0.0f;
   bool bRestoreFx = false;
+  bool bClearHotspotsAfterShot = false;
   bool bDropMipsActive = false;  // r.Streaming.DropMips=1 until the first view's capture ("fresh")
   int32 PrevDropMips = 0;
   TArray<FString> Files;

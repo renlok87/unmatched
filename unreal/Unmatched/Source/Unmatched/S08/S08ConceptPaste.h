@@ -742,6 +742,15 @@ class UNMATCHED_API US08ConceptPasteAnimComponent : public UActorComponent {
 public:
   US08ConceptPasteAnimComponent();
   void AddFlicker(UPointLightComponent* Light, const FS08ConceptLight& Spec);
+  /** Registers any active concept/lit3d point light (including steady FlickerAmp == 0 lights) so TriggerLightPulse
+   *  can pulse it cleanly without drifting BaseIntensity. */
+  void AddLight(UPointLightComponent* Light, const FS08ConceptLight& Spec);
+  int32 NumFlickeringLights() const;
+  /** Smooth 0.08s attack + 0.57s decay pulse (clamped <= BaseIntensity * 1.6f), synced into LanternFlicker_i. */
+  void TriggerLightPulse(const FString& LightId, float BoostMul, float DurationS = 0.65f, bool bStaticBenchPeak = false);
+  void ClearLightPulses();
+  float PulseMultiplierFor(const FString& LightId, double TimeS) const;
+  static float EvalLightPulseEnvelope(double ElapsedS, float DurationS, bool bStaticBenchPeak = false);
   void AddSway(USceneComponent* Prop, const FS08ConceptAnim& Spec);
   /** P7c: the material wind of a prop (a MID per slot with WindLive = 1; RestoreBase sets 0). */
   void AddWind(UStaticMeshComponent* Prop);
@@ -783,7 +792,15 @@ private:
     TWeakObjectPtr<UMaterialInstanceDynamic> Mid;
     bool bAnim = false;
   };
+  struct FLightPulse {
+    FString LightId;
+    double StartTimeS = 0.0;
+    float BoostMul = 1.35f;
+    float DurationS = 0.65f;
+    bool bStaticBenchPeak = false;
+  };
   TArray<FPasteMid> PasteMids;
+  TArray<FLightPulse> LightPulses;
   FS08ConceptPasteAnimSpec AnimSpec;
   TArray<FS08ConceptLight> AnimLights;
 };

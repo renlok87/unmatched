@@ -1,0 +1,185 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "naglfar",
+  "profileId": "naglfar-authored",
+  "mapKey": "NAGLFAR",
+  "musicKey": "SARPEDON",
+  "frameHalf": [
+    469.7,
+    312.7
+  ],
+  "hotspots": [
+    {
+      "id": "hs-nag-prow",
+      "labelRu": "Пасть ледяного дракона",
+      "labelEn": "Ice Dragon Prow",
+      "objectDesc": "Резная пасть ледяного дракона на носу Нагльфара слева вверху",
+      "loc": [
+        -655.0,
+        -75.0,
+        45.0
+      ],
+      "radiusUU": 72.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.65,
+        1.95,
+        3.4
+      ],
+      "burstDurationS": 1.7,
+      "sfxBankId": "DIO-ICE-CRACK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": true,
+      "screenUV": [
+        0.0573,
+        0.3952
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-SNOW-CRUNCH",
+        "secondarySfxBankId": "DIO-WAR-HORN",
+        "secondaryDelayMs": 260,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Ледяная пасть выдыхает морозную бурю Дикой Охоты!"
+      }
+    },
+    {
+      "id": "hs-nag-brazier-nw",
+      "labelRu": "Призрачная жаровня",
+      "labelEn": "Spectral Deck Brazier",
+      "objectDesc": "Северная надстройка палубы с полярным огнём (lantern-1)",
+      "loc": [
+        -315.0,
+        -420.0,
+        35.0
+      ],
+      "radiusUU": 64.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.75,
+        2.05,
+        3.55
+      ],
+      "burstDurationS": 1.7,
+      "sfxBankId": "DIO-ARCANE-CHIME",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-1"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.3043,
+        0.0978
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-SARPEDON-CHAIN",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-1"
+        ],
+        "noteRu": "Холодный полярный вихрь вспыхивает над жаровней под грохот якорных цепей"
+      }
+    },
+    {
+      "id": "hs-nag-floes-e",
+      "labelRu": "Ледяные торосы",
+      "labelEn": "Polar Ice Floes",
+      "objectDesc": "Острые дрейфующие льдины у правого борта",
+      "loc": [
+        595.0,
+        160.0,
+        12.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.75,
+        1.05,
+        1.3
+      ],
+      "burstDurationS": 1.4,
+      "sfxBankId": "DIO-ICE-CRACK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.9215,
+        0.6564
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-WATER-SPLASH",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Айсберг раскалывается с треском и брызгами ледяной воды"
+      }
+    },
+    {
+      "id": "hs-nag-waves-s",
+      "labelRu": "Чёрное полярное море",
+      "labelEn": "Arctic Sea Swell",
+      "objectDesc": "Ледяные волны и плавучие глыбы у южного борта",
+      "loc": [
+        -80.0,
+        390.0,
+        8.0
+      ],
+      "radiusUU": 64.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.7,
+        0.98,
+        1.25
+      ],
+      "burstDurationS": 1.4,
+      "sfxBankId": "DIO-WATER-SPLASH",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.4399,
+        0.9207
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-SARPEDON-RIGGING",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Морская волна бьётся о борт под скрип обледеневших снастей"
+      }
+    }
+  ]
+}

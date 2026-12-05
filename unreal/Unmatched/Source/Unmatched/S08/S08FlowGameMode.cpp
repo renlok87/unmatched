@@ -2,6 +2,7 @@
 #include "S08FlowGameMode.h"
 #include "S08FlowGameModeInternal.h"
 #include "S08BoardActor.h"
+#include "S08IconMotion.h"
 #include "S08ArtLook.h"
 #include "S08Render.h"
 #include "S08ArtHudViews.h"
@@ -576,6 +577,16 @@ void AS08FlowGameMode::Tick(float DeltaSeconds) {
   // MS-T-16: the moves advance on the game clock; a skip key lands them this frame, then the due cascade damage.
   // DE-021 -BenchMovePose: the bench hero's move is held at its review moment.
   if (BoardActor) BoardActor->TickFighterMoves(bBenchMovePose ? BenchMovePoseClockMs : NowMs());
+  if (BoardActor) {
+    TArray<FS08DioramaSfxEvent> DioramaSfx;
+    BoardActor->TickDioramaHotspots(DeltaSeconds, static_cast<double>(Elapsed), S08IconMotion::IsReducedMotion(),
+                                    DioramaSfx);
+    if (!bBench) {
+      for (const FS08DioramaSfxEvent& Sfx : DioramaSfx) {
+        if (!Sfx.BankId.IsEmpty()) PlayBankSfx(Sfx.BankId, TEXT("SFX"), TEXT("diorama"), Sfx.GainMul);
+      }
+    }
+  }
   if (!bBenchMovePose) TickStepSounds();  // DE-032: the step sound in the frame its edge starts
   TickAudioRuntime();  // AU-S4: hits of the frame, delayed sounds, music gains, VO end, subtitles, ambience
   TryMoveSkip();

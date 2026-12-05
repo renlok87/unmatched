@@ -3,6 +3,7 @@
 #include "S08FlowGameModeInternal.h"
 #include "S08BoardActor.h"
 #include "S08FighterActor.h"
+#include "S08IconMotion.h"
 #include "S08ArtHudStyle.h"
 #include "S08ArtHudViews.h"
 #include "S08ArtHudWidgets.h"
@@ -181,6 +182,25 @@ void AS08FlowGameMode::UpdateHover() {
     FS08Trace::Write(FString::Printf(TEXT("INPUT hover src=os screen=(%.0f,%.0f) fighter=%s"), X, Y,
                                      Id.IsEmpty() ? TEXT("none") : *Id));
     S08FxHoverChanged(Id, Prev);  // Z-2 FX-06: the CUE-001 rim follows the hovered figure
+  }
+  // 29-Map Interactive Diorama Hotspots: lightweight off-board hover cue (+8% light pulse on entry, throttled).
+  if (Id.IsEmpty() && !CursorOverHud() && !HasModalInput() && !ArtView.IsValid() && !Hud.bGameOver &&
+      BoardActor->GetDioramaHotspotCount() > 0) {
+    FVector Origin = FVector::ZeroVector;
+    FVector Direction = FVector::ZeroVector;
+    if (PC->DeprojectScreenPositionToWorld(X, Y, Origin, Direction) && !FMath::IsNearlyZero(Direction.Z)) {
+      const double T = -Origin.Z / Direction.Z;
+      if (T > 0.0) {
+        BoardActor->UpdateDioramaHover(Origin + Direction * T, static_cast<double>(Elapsed),
+                                       S08IconMotion::IsReducedMotion());
+      } else {
+        BoardActor->ClearDioramaHover();
+      }
+    } else {
+      BoardActor->ClearDioramaHover();
+    }
+  } else {
+    BoardActor->ClearDioramaHover();
   }
 }
 

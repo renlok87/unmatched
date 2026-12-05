@@ -10,6 +10,7 @@
 #include "S08BoardModel.h"
 #include "S08BoardArt.h"
 #include "S08ConceptPaste.h"
+#include "S08DioramaHotspots.h"
 #include "S08EnvLayout.h"
 #include "S08MapBackdrop.h"
 #include "S08ArtHud.h"
@@ -160,6 +161,22 @@ public:
   const US08ConceptPasteAnimComponent* GetConceptPasteAnim() const { return ConceptAnim; }
   /** True while the paste is on and its parts exist (the painted surround replaces tray / ground / props). */
   bool IsConceptPasteOn() const { return ConceptMode.bOn && ConceptRuntime.Status == TEXT("ok"); }
+
+  // ---- 29-Map Interactive Diorama Hotspots (S08DioramaHotspots.h) ----
+  void TriggerDioramaLightPulse(const FString& LightId, float BoostMul, float DurationS = 0.65f,
+                                bool bStaticBenchPeak = false);
+  void ClearDioramaLightPulses();
+  FS08DioramaClickResult TryClickDioramaHotspot(const FVector& WorldHitAtZ0, double NowS, bool bReducedMotion);
+  bool UpdateDioramaHover(const FVector& WorldHitAtZ0, double NowS, bool bReducedMotion, FString* OutHoveredId = nullptr);
+  void ClearDioramaHover();
+  void NotifyDioramaCombatImpact(const FVector& ImpactWorldLoc, int32 Damage, bool bLethal, double NowS,
+                                 bool bReducedMotion, TArray<FS08DioramaSfxEvent>& OutSfx);
+  int32 TriggerBenchHotspots(const FString& Filter);
+  void ClearBenchHotspots();
+  void TickDioramaHotspots(float DeltaSeconds, double NowS, bool bReducedMotion,
+                           TArray<FS08DioramaSfxEvent>& OutSfx);
+  int32 GetDioramaHotspotCount() const { return DioramaHotspots.HotspotCount(); }
+  const FS08DioramaHotspotsRuntime& GetDioramaHotspotsRuntime() const { return DioramaHotspots; }
   /** FX-03 (VS-6 Z-2): the paste spec of the active map-image profile - its measured grade fit (FitScale /
    *  FitPower) feeds the inverse tone curve of M_FX_Print even when the paste itself is off (the fit is a
    *  property of the engine tone curve, not of the painted layer). */
@@ -645,6 +662,8 @@ private:
   /** After the env layout: off if the concept overlay did not apply; spawns / keeps / clears the parts, hides what the
    *  block lists (env components, fog), drives the anim component; traced. */
   void UpdateConceptPaste();
+  /** 29-Map Interactive Diorama Hotspots: loads/clears the active map's hotspot runtime after concept paste. */
+  void UpdateDioramaHotspots();
   /** The tray part of the hide list (after the tray placement of UpdateDioramaTray). */
   void HideTrayForConceptPaste();
   UPROPERTY()
@@ -663,6 +682,7 @@ private:
   FS08ConceptPasteInputs ConceptInputs;
   FS08ConceptPasteMode ConceptMode;
   FS08ConceptPasteRuntime ConceptRuntime;
+  FS08DioramaHotspotsRuntime DioramaHotspots;
   /** VS-5 EN-13: dedupe key (profile | backdrop) and value of the 'ARTLOOK board=' line. */
   FString ArtLookBackdropKey;
   FString ArtLookBackdrop;

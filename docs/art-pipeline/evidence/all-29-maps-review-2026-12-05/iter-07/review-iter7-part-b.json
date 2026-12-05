@@ -1,0 +1,810 @@
+{
+  "schema": "unmatched.diorama-vfx-review/1",
+  "iteration": "iter-07",
+  "part": "part-b",
+  "reviewer": "vfx-auditor-iter7-b",
+  "generatedAt": "2026-12-05T12:32:00Z",
+  "evidenceRoot": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-07",
+  "previousReview": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-06/review-iter6-part-b.json",
+  "specsSource": "docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json",
+  "vfxReportSource": "docs/art-pipeline/map-vfx-interactivity-29/diorama-vfx-report.json",
+  "audioAuditSource": "docs/art-pipeline/map-vfx-interactivity-29/diorama-audio-audit.json",
+  "mapsInspected": [
+    "hells-kitchen",
+    "helicarrier",
+    "navy-pier",
+    "sanctum-sanctorum",
+    "the-raft",
+    "kaer-morhen",
+    "fayrlund-forest",
+    "streets-of-novigrad",
+    "naglfar",
+    "sunnydale-high",
+    "the-bronze",
+    "santas-workshop",
+    "mcminnville-or",
+    "point-pleasant"
+  ],
+  "visualInspectionCoverage": {
+    "contactSheetsInspected": [
+      "sheet_k1_all29.jpg",
+      "sheet_hotspots_all29.jpg",
+      "sheet_hotspot_diffs_all29.jpg",
+      "sheet_motion_all29.jpg"
+    ],
+    "perMapRendersInspectedPerMap": [
+      "bench-K1-1920x1080.jpg",
+      "bench-Hotspots-1920x1080.jpg",
+      "hotspot-diff-960x540.jpg",
+      "live-motion-diff-960x540.jpg"
+    ],
+    "totalMapsInspected": 14,
+    "totalFullResImagesInspected": 60
+  },
+  "rubricWeights": {
+    "V1": 0.22,
+    "V2": 0.26,
+    "V3": 0.20,
+    "V4": 0.20,
+    "V5": 0.12
+  },
+  "passGate": {
+    "minOverall": 9.0,
+    "maxDefects": 0,
+    "maxSurroundOverMap": 0.78,
+    "minAdjZoneDE76": 23.0,
+    "maxClipPct": 0.0,
+    "maxMissingFx": 0,
+    "maxUserMissing": 0
+  },
+  "summary": {
+    "totalMaps": 14,
+    "passCount": 13,
+    "failCount": 1,
+    "passingMaps": [
+      "hells-kitchen",
+      "helicarrier",
+      "navy-pier",
+      "sanctum-sanctorum",
+      "the-raft",
+      "fayrlund-forest",
+      "streets-of-novigrad",
+      "naglfar",
+      "sunnydale-high",
+      "the-bronze",
+      "santas-workshop",
+      "mcminnville-or",
+      "point-pleasant"
+    ],
+    "failingMaps": [
+      "kaer-morhen"
+    ],
+    "meanOverall": 9.40,
+    "minOverall": 8.9,
+    "maxOverall": 9.6,
+    "deltaVsIter06": {
+      "passCount": "+12 (1/14 -> 13/14)",
+      "meanOverall": "+0.70 (8.70 -> 9.40)",
+      "minOverall": "+1.40 (7.5 -> 8.9)",
+      "maxOverall": "+0.30 (9.3 -> 9.6)"
+    },
+    "vfxLibraryStatus": "PASS (27/27 Niagara systems, 41/41 disk assets verified, toolVersion=4, 0 errors, 0 userMissing)",
+    "audioAuditStatus": "PASS (72/72 SoundWaves verified, 0 UE problems, 10/10 seamless loops, max loudness error 0.1 LU)"
+  },
+  "iter06SystemicResolution": [
+    {
+      "id": "SYS-01",
+      "status": "RESOLVED",
+      "summary": "All 6 new color-authentic bursts (CrimsonOmen, CrimsonZap, FrostMist, EmeraldRune, GoldPulse, MagentaGlint) + upgraded additive GoldGlint/UfoBeam verified in UE 5.9 renders across all 8 previously affected Part-B maps. Zero alien-emerald, cyan-on-crimson, lavender-on-gold/frost/emerald, or gold-on-magenta clashes remain."
+    },
+    {
+      "id": "SYS-02",
+      "status": "RESOLVED",
+      "summary": "ConceptWater masks on naglfar (mov4% 6.94% -> 0.53%, surP99 13.67 -> 2.33) and streets-of-novigrad (mov4% 3.32% -> 1.01%, surP99 9.33 -> 4.0) completely eliminated solid-architecture warping. Carved dragon prow, NW/NE shipwreck hulls, solid icebergs, southern cobblestone quay, bollards, central harbor staircase, and moored rowboat are 100% rigid in live-motion-diff."
+    },
+    {
+      "id": "SYS-03",
+      "status": "UNRESOLVED-P0",
+      "summary": "kaer-morhen STILL fails the hard readability gate (minAdjZoneDE76 = 22.78 < 23.0 on blue-light-gray, zoneDE23Pass=false). Root cause pinpointed: Iter-07 edited S08ArtBoardProfiles.json -> kaer-morhen-authored.zoneIconSrgb, which ONLY tints 2D UI zone badges (S08BoardArt.h:642, UmZoneBadges.h:12). The 3D K1 board renders the baked 4K texture /Game/EnvMaps/KaerMorhen/T_KaerMorhen_Map_BC_4K authored by tools/art/map_surface/build_collector_playfields.py:335-344 (still '#C8D8E4' / '#949088') and imported via tools/art/map_surface/import_collector_playfields_ue5.py. Rebaking and re-importing ONLY kaer-morhen's playfield texture resolves this last P0 gate."
+    },
+    {
+      "id": "SYS-04",
+      "status": "RESOLVED",
+      "summary": "sanctum-sanctorum floating NE embers relocated cleanly onto the real lit east floor candelabra ([502,-14,42]) and ambient activity boosted across sanctum-sanctorum (0.43% -> 0.57%), kaer-morhen (0.51% -> 0.79%, sMax 58.7 -> 87.0, snow now visibly falling in K1), and mcminnville-or (0.52% -> 0.66%, W/E fireflies & UFO spores clearly active in live-motion-diff, UFO burst maxDiff 50.0 -> 91.0)."
+    }
+  ],
+  "maps": [
+    {
+      "index": 16,
+      "slug": "hells-kitchen",
+      "scores": {
+        "V1": 9.3,
+        "V2": 9.4,
+        "V3": 9.5,
+        "V4": 9.6,
+        "V5": 9.5
+      },
+      "overall": 9.5,
+      "pass": true,
+      "metrics": {
+        "surroundOverMap": 0.582,
+        "minAdjZoneDE76": 34.35,
+        "minAdjZonePair": "blue-light-gray",
+        "zoneDE23Pass": true,
+        "mapClipPct": 0.0,
+        "movingPctGe4": 1.448,
+        "movingPctGe8": 0.608,
+        "surroundMaxDiff": 52.67,
+        "surroundP99Diff": 5.33,
+        "playfieldMeanDiff": 0.765,
+        "playfieldP99Diff": 5.67,
+        "hotspotsVisible": "4/4",
+        "hotspotMaxDiffs": {
+          "hs-hk-neon": 100.67,
+          "hs-hk-josies": 148.33,
+          "hs-hk-corner-e": 120.67,
+          "hs-hk-grate": 49.67
+        },
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "iter06ReworkVerification": {
+        "hs-hk-neon-crimson": "VERIFIED RESOLVED — NS_Burst_CrimsonZap renders fiery crimson-red velocity-aligned electric sparks (maxDiff=100.67, px12=3140) dead-center over the glowing crimson landmark; zero cyan clash.",
+        "amb-hk-steam-s-frame-clear": "VERIFIED RESOLVED — relocated to y=412; steam plume stays cleanly below the black 3D board frame rail; hs-hk-grate (scale=1.15) reads as a soft, realistic street steam cloud (maxDiff=49.67, px6=5516)."
+      },
+      "visualNotes": {
+        "ambient": "Crisp diagonal NYC rain streaks on W/E, crackling crimson neon sparks at top center, NW rooftop chimney smoke, and south street steam cleanly below the 3D frame (mov4%=1.45%, sP99=5.33).",
+        "hotspots": "All 4 hotspots dead-center and color-authentic: fiery crimson sparks on the top neon sign, warm orange SparkFlare on JOSIE'S BAR and TURK'S CAFE, airy translucent steam cloud at the southern street grate.",
+        "stability": "100% rock-solid NYC brick tenements, lit windows, fire escapes, and water towers.",
+        "audio": "SOHO music + urban rain bed + neon buzz/steam hiss/lantern clink + neon->josies chain is cohesive."
+      },
+      "defects": [],
+      "reworkOrders": []
+    },
+    {
+      "index": 17,
+      "slug": "helicarrier",
+      "scores": {
+        "V1": 9.3,
+        "V2": 9.0,
+        "V3": 9.3,
+        "V4": 9.7,
+        "V5": 9.5
+      },
+      "overall": 9.3,
+      "pass": true,
+      "metrics": {
+        "surroundOverMap": 0.726,
+        "minAdjZoneDE76": 36.61,
+        "minAdjZonePair": "green-yellow",
+        "zoneDE23Pass": true,
+        "mapClipPct": 0.0,
+        "movingPctGe4": 1.491,
+        "movingPctGe8": 0.636,
+        "surroundMaxDiff": 88.33,
+        "surroundP99Diff": 5.67,
+        "playfieldMeanDiff": 0.755,
+        "playfieldP99Diff": 6.67,
+        "hotspotsVisible": "4/4",
+        "hotspotMaxDiffs": {
+          "hs-heli-turb-nw": 126.0,
+          "hs-heli-turb-se": 140.67,
+          "hs-heli-quinjet": 42.67,
+          "hs-heli-beacon": 148.33
+        },
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "iter06ReworkVerification": {
+        "carryover": "VERIFIED CLEAN — carried over from Iter-06 PASS (9.3) with full-res K1/Hotspots/diffs confirmed intact; specs also upgraded hs-heli-quinjet scale to 1.25 and hs-heli-beacon.combo to NS_Burst_GoldPulse."
+      },
+      "visualNotes": {
+        "ambient": "All 4 cyan VTOL turbines animate cleanly (NW/NE vapor plumes, SW/SE snappy electric arcs inside hubs) plus soft S.H.I.E.L.D. Quinjet deck steam (mov4%=1.49%, sMax=88.3).",
+        "hotspots": "NW & SE turbines fire crisp cyan ElectricZap; Flight Control Beacon fires bright GoldGlint; Quinjet emits subtle soft SmokePuff (maxDiff=42.67, px12=1686).",
+        "stability": "100% rock-solid carrier deck plating, bridge tower, radar arrays, and Quinjet.",
+        "audio": "SARPEDON + sci-fi bed + turbine whine/steam/klaxon + quinjet->turb-nw chain fits cleanly."
+      },
+      "defects": [],
+      "reworkOrders": []
+    },
+    {
+      "index": 18,
+      "slug": "navy-pier",
+      "scores": {
+        "V1": 9.4,
+        "V2": 9.4,
+        "V3": 9.4,
+        "V4": 9.6,
+        "V5": 9.4
+      },
+      "overall": 9.4,
+      "pass": true,
+      "metrics": {
+        "surroundOverMap": 0.559,
+        "minAdjZoneDE76": 26.99,
+        "minAdjZonePair": "green-light-yellow",
+        "zoneDE23Pass": true,
+        "mapClipPct": 0.0,
+        "movingPctGe4": 2.057,
+        "movingPctGe8": 0.983,
+        "surroundMaxDiff": 104.67,
+        "surroundP99Diff": 7.67,
+        "playfieldMeanDiff": 0.808,
+        "playfieldP99Diff": 6.67,
+        "hotspotsVisible": "4/4",
+        "hotspotMaxDiffs": {
+          "hs-np-pavilion": 100.67,
+          "hs-np-dock-w": 116.33,
+          "hs-np-promenade-e": 167.33,
+          "hs-np-lake": 99.0
+        },
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "iter06ReworkVerification": {
+        "hs-np-promenade-e-dry-tent": "VERIFIED RESOLVED — switched from WaterSplash to additive NS_Burst_GoldGlint + DIO-LANTERN-CLINK (maxDiff=167.33, px12=6173); radiant warm carnival lights sparkle naturally over the lit boardwalk stall.",
+        "hs-np-pavilion-contrast": "VERIFIED RESOLVED — additive GoldGlint + burstScale=1.25 lifted cupola contrast from maxDiff=58.67 (px12=968) to 100.67 (px12=2538)."
+      },
+      "visualNotes": {
+        "ambient": "Rich Lake Michigan shimmering golden reflections along south/west/east water edges (mov4%=2.06%, sMax=104.7), warm pavilion motes, and subtle lake spray.",
+        "hotspots": "All 4 hotspots dead-center, punchy, and 100% thematically coherent: Ferris wheel cupola golden glints, west pier booth warm sparks, east boardwalk carnival lights, and south lake splash.",
+        "stability": "100% rigid brick pavilions, Ferris wheel spokes, and wooden pier planks; water motion strictly on lake surface.",
+        "audio": "SOHO + harbor bed + DIO-LANTERN-CLINK alignment on promenade-e is completely cohesive."
+      },
+      "defects": [],
+      "reworkOrders": []
+    },
+    {
+      "index": 19,
+      "slug": "sanctum-sanctorum",
+      "scores": {
+        "V1": 8.9,
+        "V2": 9.5,
+        "V3": 9.5,
+        "V4": 9.7,
+        "V5": 9.4
+      },
+      "overall": 9.4,
+      "pass": true,
+      "metrics": {
+        "surroundOverMap": 0.616,
+        "minAdjZoneDE76": 38.19,
+        "minAdjZonePair": "orange-yellow",
+        "zoneDE23Pass": true,
+        "mapClipPct": 0.0,
+        "movingPctGe4": 0.567,
+        "movingPctGe8": 0.239,
+        "surroundMaxDiff": 76.67,
+        "surroundP99Diff": 2.67,
+        "playfieldMeanDiff": 0.887,
+        "playfieldP99Diff": 5.67,
+        "hotspotsVisible": "4/4",
+        "hotspotMaxDiffs": {
+          "hs-sanc-window": 121.33,
+          "hs-sanc-cloak": 142.67,
+          "hs-sanc-artifact": 143.67,
+          "hs-sanc-tome": 135.33
+        },
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "iter06ReworkVerification": {
+        "hs-sanc-window-and-tome-gold": "VERIFIED RESOLVED — NS_Burst_GoldPulse renders radiant golden mystical energy on both the Seal of Vishanti (maxDiff=121.33) and Floating Spellbook (maxDiff=135.33); hs-sanc-artifact.combo switched from emerald UfoBeam to violet ArcanePulse.",
+        "amb-sanc-embers-ne-candelabra": "VERIFIED RESOLVED — relocated from empty dark NE floor to [502, -14, 42] dead-center over the lit east multi-branch floor candelabra in live-motion-diff.",
+        "ambient-density-boost": "VERIFIED IMPROVED — mov4% rose +31% (0.434% -> 0.567%, sMax=76.67); all 5 pinpoint magical landmark clusters (Window of Worlds, Cloak Reliquary, East Relic, Lit East Candelabra, Spellbook) sparkle cleanly in live-motion-diff without clutter."
+      },
+      "visualNotes": {
+        "ambient": "Tasteful interior mystical sparkle around all 5 landmarks (Seal, Cloak, Relic, lit East Candelabra, Spellbook table) plus subtle balcony sconce flicker. Pinpoint spark sprites remain restrained in static K1 (mov4%=0.57%, sP99=2.67) but read cleanly and purposefully.",
+        "hotspots": "All 4 hotspots dead-center, vivid (maxDiff=121–144), and color-authentic: golden Seal of Vishanti, golden Cloak Reliquary, violet Levitating Relic, radiant golden Floating Spellbook.",
+        "stability": "100% rock-solid wood paneling, staircases, bookcases, and rugs.",
+        "audio": "BASKERVILLEMANOR + arcane bed + chimes/wood creak/lantern + window->cloak chain."
+      },
+      "defects": [],
+      "reworkOrders": [],
+      "optionalPolish": [
+        "If desiring bolder idle presence in static K1, slightly increase sprite size on amb-sanc-seal and amb-sanc-book-s to nudge mov4% toward ~0.9%."
+      ]
+    },
+    {
+      "index": 20,
+      "slug": "the-raft",
+      "scores": {
+        "V1": 9.1,
+        "V2": 9.0,
+        "V3": 9.3,
+        "V4": 9.7,
+        "V5": 9.5
+      },
+      "overall": 9.3,
+      "pass": true,
+      "metrics": {
+        "surroundOverMap": 0.691,
+        "minAdjZoneDE76": 27.23,
+        "minAdjZonePair": "blue-blue-dark",
+        "zoneDE23Pass": true,
+        "mapClipPct": 0.0,
+        "movingPctGe4": 1.432,
+        "movingPctGe8": 0.79,
+        "surroundMaxDiff": 80.67,
+        "surroundP99Diff": 6.0,
+        "playfieldMeanDiff": 0.853,
+        "playfieldP99Diff": 7.0,
+        "hotspotsVisible": "4/4",
+        "hotspotMaxDiffs": {
+          "hs-raft-gantry": 45.0,
+          "hs-raft-bulkhead-w": 178.33,
+          "hs-raft-sector-e": 171.0,
+          "hs-raft-vent-s": 44.33
+        },
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "iter06ReworkVerification": {
+        "amb-raft-steam-s-frame-clear": "VERIFIED RESOLVED — shifted y=390 -> 418; black 3D frame border is completely clean in K1 and Hotspots (only an imperceptible wispy tail kisses the outer hazard stripe in 8x amplified motion-diff).",
+        "hs-raft-gantry-combo-and-smoke": "VERIFIED RESOLVED — hs-raft-gantry.combo switched from violet ArcanePulse to cyan ElectricZap; airy SmokePuff at scale=1.30 renders translucent pressurized steam over both gantry (maxDiff=45.0, px6=3151) and vent-s (maxDiff=44.33, px6=4360)."
+      },
+      "visualNotes": {
+        "ambient": "Industrial prison steam vents and snapping high-voltage cyan arcs around armored cells & catwalk look sharp and alive (mov4%=1.43%, sMax=80.7, sP99=6.0).",
+        "hotspots": "West conduit (maxDiff=178.3) and East sector (maxDiff=171.0) electric arcs are razor-sharp; Gantry and South Vent render airy translucent pressurized steam (still understated at maxDiff=44–45 against bright lit steel/floodlight, but clearly legible and authentic).",
+        "stability": "100% rock-solid armored steel bulkheads, octagonal glass cells, pipes, and steel catwalk grating.",
+        "audio": "BASKERVILLEMANOR + sci-fi bed + steam/chains/klaxon + bulkhead-w->sector-e chain."
+      },
+      "defects": [],
+      "reworkOrders": [],
+      "optionalPolish": [
+        "Optional: nudge amb-raft-steam-s y=418 -> 430 so even the 8x amplified diff tail stays below the hazard stripe apron."
+      ]
+    },
+    {
+      "index": 21,
+      "slug": "kaer-morhen",
+      "scores": {
+        "V1": 9.0,
+        "V2": 9.5,
+        "V3": 6.8,
+        "V4": 9.6,
+        "V5": 9.4
+      },
+      "overall": 8.9,
+      "pass": false,
+      "metrics": {
+        "surroundOverMap": 0.649,
+        "minAdjZoneDE76": 22.78,
+        "minAdjZonePair": "blue-light-gray",
+        "zoneDE23Pass": false,
+        "mapClipPct": 0.0,
+        "movingPctGe4": 0.79,
+        "movingPctGe8": 0.344,
+        "surroundMaxDiff": 87.0,
+        "surroundP99Diff": 3.0,
+        "playfieldMeanDiff": 0.83,
+        "playfieldP99Diff": 6.33,
+        "hotspotsVisible": "4/4",
+        "hotspotMaxDiffs": {
+          "hs-km-hearth": 136.33,
+          "hs-km-pendulum": 192.67,
+          "hs-km-brazier-se": 118.0,
+          "hs-km-snow-s": 50.0
+        },
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "iter06ReworkVerification": {
+        "hs-km-pendulum-and-combo-frost": "VERIFIED RESOLVED — NS_Burst_FrostMist renders a dramatic icy frost-blue Witcher Aard blast (maxDiff=192.67, px12=6872) dead-center on the west training pendulum; hs-km-snow-s.combo also switched to FrostMist. Zero lavender or alien-emerald clash!",
+        "amb-km-snow-visibility": "VERIFIED RESOLVED — scale=1.25, SpawnRate=18.0, Sprite Size Max=[15.5,15.5] lifted mov4% +54% (0.514% -> 0.79%) and sMax (58.67 -> 87.0); crisp alpine snowflakes visibly drift across both NW and SE courtyards in K1 and live-motion-diff.",
+        "readability-dE76-gate": "FAILED — STILL 22.78 < 23.0 (blue-light-gray, zoneDE23Pass=false)! Editing S08ArtBoardProfiles.json -> kaer-morhen-authored.zoneIconSrgb ONLY updates 2D UI zone badges (S08BoardArt.h:642), NOT the baked 4K board texture /Game/EnvMaps/KaerMorhen/T_KaerMorhen_Map_BC_4K generated by tools/art/map_surface/build_collector_playfields.py:335-344."
+      },
+      "visualNotes": {
+        "ambient": "Great improvement: alpine snowfall clearly visible across NW and SE stone courtyards alongside crackling hearth embers, SE brazier fire, and icy Aard sparks (mov4%=0.79%, sMax=87.0).",
+        "hotspots": "All 4 hotspots dead-center and thematic: icy frost-blue Aard blast on pendulum (maxDiff=192.7), warm fiery hearth & SE brazier, crisp courtyard snow puff.",
+        "readability": "HARD P0 GATE FAILURE: minAdjZoneDE76 = 22.78 < 23.0 on blue-light-gray (zoneDE23Pass=false) because /Game/EnvMaps/KaerMorhen/T_KaerMorhen_Map_BC_4K still has baked '#C8D8E4' / '#949088' from build_collector_playfields.py:335-344 (only S08ArtBoardProfiles.json zoneIconSrgb was edited in Iter-07, leaving the 3D playfield texture unchanged and out of sync with UI badge colors).",
+        "stability": "100% rock-solid fortress walls, timber walkways, snowbanks, and training pendulums.",
+        "audio": "BASKERVILLEMANOR + winter/brazier beds + wolf howl/snow crunch/arcane chime nails Kaer Morhen."
+      },
+      "defects": [
+        "V3-DE76-GATE-FAIL (P0): minAdjZoneDE76 = 22.78 < 23.0 on pair blue-light-gray (zoneDE23Pass=false). Editing S08ArtBoardProfiles.json -> zoneIconSrgb does NOT modify the rendered 3D playfield texture T_KaerMorhen_Map_BC_4K."
+      ],
+      "reworkOrders": [
+        {
+          "priority": "P0",
+          "target": "tools/art/map_surface/build_collector_playfields.py:335-344 (kaer-morhen palette) -> /Game/EnvMaps/KaerMorhen/T_KaerMorhen_Map_BC_4K + S08ArtBoardProfiles.json",
+          "action": "Update kaer-morhen zone palette in build_collector_playfields.py:335-344: change 'blue-light' from '#C8D8E4' to '#C4E4FA' and 'gray' from '#949088' to '#7E776C'. Re-bake ONLY kaer-morhen (`build_collector_playfields.py --slugs kaer-morhen`) and re-import into UE 5.9 (`import_collector_playfields_ue5.py --slugs kaer-morhen`, which updates T_KaerMorhen_Map_BC_4K and auto-syncs kaer-morhen-authored.zoneIconSrgb without touching EnvLayouts/Hotspots/ConceptPaste). Re-capture kaer-morhen and verify minAdjZoneDE76 >= 26.0 (zoneDE23Pass=true) with mapClipPct=0.0% and all other adjacent pairs >= 28."
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "slug": "fayrlund-forest",
+      "scores": {
+        "V1": 9.3,
+        "V2": 9.6,
+        "V3": 9.4,
+        "V4": 9.5,
+        "V5": 9.5
+      },
+      "overall": 9.5,
+      "pass": true,
+      "metrics": {
+        "surroundOverMap": 0.605,
+        "minAdjZoneDE76": 26.61,
+        "minAdjZonePair": "green-dark-green-light",
+        "zoneDE23Pass": true,
+        "mapClipPct": 0.0,
+        "movingPctGe4": 0.71,
+        "movingPctGe8": 0.359,
+        "surroundMaxDiff": 164.67,
+        "surroundP99Diff": 2.67,
+        "playfieldMeanDiff": 0.828,
+        "playfieldP99Diff": 6.67,
+        "hotspotsVisible": "4/4",
+        "hotspotMaxDiffs": {
+          "hs-fay-campfire": 119.0,
+          "hs-fay-lantern": 164.33,
+          "hs-fay-arch": 170.33,
+          "hs-fay-roots": 62.33
+        },
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "iter06ReworkVerification": {
+        "hs-fay-arch-emerald": "VERIFIED RESOLVED — NS_Burst_EmeraldRune shifted to x=625 blooms luminous emerald-green elven magic (maxDiff=170.33, px12=5633) centered squarely inside the mossy stone archway; zero pink-violet clash."
+      },
+      "visualNotes": {
+        "ambient": "Enchanted storybook woodland ambiance: warm campfire embers, brass lantern golden sparkles, emerald arch shimmer, falling autumn leaves, mossy fireflies (mov4%=0.71%, sMax=164.7).",
+        "hotspots": "All 4 hotspots dead-center and magical: glowing emerald elven arch, bright additive gold lantern (maxDiff=164.3), crackling campfire, fluttering root leaves.",
+        "stability": "Gentle organic woodland foliage sway while stone archway, brass lantern, and campfire stones stay rock-solid.",
+        "audio": "SHERWOODFOREST + woodland/arcane beds + birds/rustle/chimes + lantern->arch chain."
+      },
+      "defects": [],
+      "reworkOrders": []
+    },
+    {
+      "index": 23,
+      "slug": "streets-of-novigrad",
+      "scores": {
+        "V1": 9.3,
+        "V2": 9.5,
+        "V3": 9.4,
+        "V4": 9.6,
+        "V5": 9.5
+      },
+      "overall": 9.5,
+      "pass": true,
+      "metrics": {
+        "surroundOverMap": 0.68,
+        "minAdjZoneDE76": 29.07,
+        "minAdjZonePair": "green-light-yellow",
+        "zoneDE23Pass": true,
+        "mapClipPct": 0.0,
+        "movingPctGe4": 1.007,
+        "movingPctGe8": 0.317,
+        "surroundMaxDiff": 111.0,
+        "surroundP99Diff": 4.0,
+        "playfieldMeanDiff": 0.84,
+        "playfieldP99Diff": 6.0,
+        "hotspotsVisible": "4/4",
+        "hotspotMaxDiffs": {
+          "hs-nov-inn": 82.67,
+          "hs-nov-torch-w": 110.67,
+          "hs-nov-stall-e": 164.0,
+          "hs-nov-boat": 109.0
+        },
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "iter06ReworkVerification": {
+        "water-mask-stone-quay-and-stairs": "VERIFIED RESOLVED 100% — in live-motion-diff, the entire southern cobblestone quay promenade, stone bollards, central harbor staircase, and moored wooden rowboat are 100% rigid (zero warping!). ONLY the dark harbor canal surface below the retaining wall shimmers gently (mov4% 3.319% -> 1.007%, sP99 9.33 -> 4.0).",
+        "hs-nov-torch-w-centering": "VERIFIED RESOLVED — nudged to x=-518 (R=40), dead-center directly on the glowing west alley brazier bowl (maxDiff=110.67)."
+      },
+      "visualNotes": {
+        "ambient": "Three crackling medieval braziers, tavern chimney smoke, harbor mist spray, and subtle dark canal ripples strictly below the stone quay wall (mov4%=1.01%, sMax=111.0).",
+        "hotspots": "All 4 hotspots dead-center and bold: north inn brazier, centered west brazier, bright additive gold east market stall (maxDiff=164.0), and crisp harbor boat water splash (maxDiff=109.0).",
+        "stability": "Massive turnaround from Iter-06 (V4 5.6 -> 9.6): 100% rigid medieval stone quay, bollards, harbor stairs, half-timbered houses, and wooden boat.",
+        "audio": "SOHO + tavern/harbor beds + bell/lute/gulls/gold clink/ship bell."
+      },
+      "defects": [],
+      "reworkOrders": []
+    },
+    {
+      "index": 24,
+      "slug": "naglfar",
+      "scores": {
+        "V1": 8.7,
+        "V2": 9.3,
+        "V3": 9.4,
+        "V4": 9.7,
+        "V5": 9.5
+      },
+      "overall": 9.3,
+      "pass": true,
+      "metrics": {
+        "surroundOverMap": 0.606,
+        "minAdjZoneDE76": 28.7,
+        "minAdjZonePair": "blue-green",
+        "zoneDE23Pass": true,
+        "mapClipPct": 0.0,
+        "movingPctGe4": 0.533,
+        "movingPctGe8": 0.215,
+        "surroundMaxDiff": 68.0,
+        "surroundP99Diff": 2.33,
+        "playfieldMeanDiff": 0.861,
+        "playfieldP99Diff": 5.7,
+        "hotspotsVisible": "4/4",
+        "hotspotMaxDiffs": {
+          "hs-nag-prow": 162.33,
+          "hs-nag-brazier-nw": 199.0,
+          "hs-nag-floes-e": 76.33,
+          "hs-nag-waves-s": 127.67
+        },
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "iter06ReworkVerification": {
+        "water-mask-solid-hulls-prow-ice": "VERIFIED RESOLVED 100% — carved wooden dragon prow, both NW/NE shattered timber shipwrecks, and all floating solid icebergs are 100% rigid in live-motion-diff (mov4% dropped from catastrophic 6.944% / sP99=13.67 to clean 0.533% / sP99=2.33; V4 jumped 4.8 -> 9.7!).",
+        "hs-nag-prow-and-brazier-frost": "VERIFIED RESOLVED — NS_Burst_FrostMist gives icy frost-blue dragon breath out of the prow jaws (maxDiff=162.33, px12=7444) and spectral White Frost magic on the NW deck brazier (maxDiff=199.0, px12=6597); zero alien-emerald or pink-lavender clashes.",
+        "amb-nag-brazier-nw-amber": "VERIFIED RESOLVED — switched from cyan to warm amber embers [2.0, 1.15, 0.35] centered inside the painted orange fire brazier bowl [-320, -430, 38]."
+      },
+      "visualNotes": {
+        "ambient": "Clean brooding Wild Hunt Arctic atmosphere: warm embers rising from the NW deck fire brazier, icy prow wisps, falling NW/NE snow flurries, and SE polar spray. Now that false hull warping is gone, ambient coverage is understated (mov4%=0.53%, sMax=68.0) though cleanly visible across all 4 perimeter quadrants.",
+        "hotspots": "All 4 hotspots dead-center and dramatic (maxDiff=76–199): icy frost-blue dragon breath on prow, spectral frost burst on NW brazier, and crisp polar water splashes in east & south ice gaps.",
+        "stability": "Spectacular turnaround from Iter-06 worst V4 (4.8 -> 9.7): zero melting or warping on dragon prow, timber wrecks, or ice floes.",
+        "audio": "SARPEDON + winter/sea beds + ice crack/rigging/chains/war horn."
+      },
+      "defects": [],
+      "reworkOrders": [],
+      "optionalPolish": [
+        "Optional: increase amb-nag-snow-nw/ne SpawnRate 15 -> 22 and Sprite Size Max [15.5, 15.5] (matching kaer-morhen) to push Arctic blizzard mov4% from 0.53% toward ~1.0%."
+      ]
+    },
+    {
+      "index": 25,
+      "slug": "sunnydale-high",
+      "scores": {
+        "V1": 9.2,
+        "V2": 9.5,
+        "V3": 9.7,
+        "V4": 9.7,
+        "V5": 9.4
+      },
+      "overall": 9.5,
+      "pass": true,
+      "metrics": {
+        "surroundOverMap": 0.566,
+        "minAdjZoneDE76": 44.3,
+        "minAdjZonePair": "green-yellow",
+        "zoneDE23Pass": true,
+        "mapClipPct": 0.0,
+        "movingPctGe4": 0.898,
+        "movingPctGe8": 0.469,
+        "surroundMaxDiff": 100.67,
+        "surroundP99Diff": 3.33,
+        "playfieldMeanDiff": 0.809,
+        "playfieldP99Diff": 7.67,
+        "hotspotsVisible": "4/4",
+        "hotspotMaxDiffs": {
+          "hs-sun-arch": 114.0,
+          "hs-sun-fountain-w": 48.0,
+          "hs-sun-fountain-e": 48.33,
+          "hs-sun-hellmouth": 148.0
+        },
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "iter06ReworkVerification": {
+        "hs-sun-hellmouth-crimson": "VERIFIED RESOLVED — NS_Burst_CrimsonOmen at y=408 erupts ominous ruby-crimson Hellmouth energy (maxDiff=148.0, px12=8349) cleanly inside the southern doorway with full margin below the board frame shadow; zero alien emerald!"
+      },
+      "visualNotes": {
+        "ambient": "Symmetric sparkling courtyard fountains, warm dusk motes in the Spanish Mission arch, drifting NW courtyard leaves, and subtle rising crimson Hellmouth spores (mov4%=0.90%, sMax=100.7).",
+        "hotspots": "All 4 hotspots dead-center and iconic: glowing golden Mission arch (maxDiff=114.0), twin sparkling courtyard fountains, and blazing crimson Hellmouth portal (maxDiff=148.0).",
+        "readability": "Best readability in Part-B: dE76=44.3, sur/map=0.566, clip=0.0%.",
+        "stability": "100% rock-solid Spanish Mission stucco walls, tiled roofs, lockers, library, and marble fountain basins.",
+        "audio": "BASKERVILLEMANOR + courtyard/brook beds + school bell + Hellmouth rumble + fountain chain."
+      },
+      "defects": [],
+      "reworkOrders": []
+    },
+    {
+      "index": 26,
+      "slug": "the-bronze",
+      "scores": {
+        "V1": 9.4,
+        "V2": 9.6,
+        "V3": 9.6,
+        "V4": 9.7,
+        "V5": 9.5
+      },
+      "overall": 9.6,
+      "pass": true,
+      "metrics": {
+        "surroundOverMap": 0.591,
+        "minAdjZoneDE76": 38.87,
+        "minAdjZonePair": "violet-violet-dark",
+        "zoneDE23Pass": true,
+        "mapClipPct": 0.0,
+        "movingPctGe4": 0.859,
+        "movingPctGe8": 0.357,
+        "surroundMaxDiff": 81.33,
+        "surroundP99Diff": 3.33,
+        "playfieldMeanDiff": 0.754,
+        "playfieldP99Diff": 5.67,
+        "hotspotsVisible": "4/4",
+        "hotspotMaxDiffs": {
+          "hs-brz-stage": 91.33,
+          "hs-brz-spot-nw": 85.33,
+          "hs-brz-spot-ne": 98.0,
+          "hs-brz-bar-w": 173.67
+        },
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "iter06ReworkVerification": {
+        "hs-brz-stage-and-bar-magenta": "VERIFIED RESOLVED — NS_Burst_MagentaGlint pops electric hot-magenta club sparkles over both the pink drum stage (scale=1.2, maxDiff=91.33, px12=2014) and neon west bar shelf (maxDiff=173.67, px12=5365); zero yellow-gold clash!"
+      },
+      "visualNotes": {
+        "ambient": "Spot-on 90s indie-rock club atmosphere: amber & cyan stage haze plumes, hot-magenta drum-stage motes, neon bar sparks on both walls (mov4%=0.86%, sMax=81.3).",
+        "hotspots": "Showstopper color harmony across all 4 landmarks: warm amber NW rig, blazing hot-magenta center stage, crisp cyan NE rig, and electric magenta west bar shelf.",
+        "stability": "100% rock-solid brick club walls, steel catwalks, amp stacks, wooden kegs, and bar counters.",
+        "audio": "SOHO + club bed + synth/neon buzz/steam hiss nails The Bronze vibe."
+      },
+      "defects": [],
+      "reworkOrders": []
+    },
+    {
+      "index": 27,
+      "slug": "santas-workshop",
+      "scores": {
+        "V1": 9.4,
+        "V2": 9.7,
+        "V3": 9.5,
+        "V4": 9.7,
+        "V5": 9.6
+      },
+      "overall": 9.6,
+      "pass": true,
+      "metrics": {
+        "surroundOverMap": 0.667,
+        "minAdjZoneDE76": 36.39,
+        "minAdjZonePair": "blue-green-dark",
+        "zoneDE23Pass": true,
+        "mapClipPct": 0.0,
+        "movingPctGe4": 1.171,
+        "movingPctGe8": 0.316,
+        "surroundMaxDiff": 90.67,
+        "surroundP99Diff": 4.33,
+        "playfieldMeanDiff": 0.78,
+        "playfieldP99Diff": 6.33,
+        "hotspotsVisible": "4/4",
+        "hotspotMaxDiffs": {
+          "hs-san-sleigh": 191.67,
+          "hs-san-gifts-w": 185.33,
+          "hs-san-bench-e": 137.0,
+          "hs-san-hearth-nw": 125.0
+        },
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "iter06ReworkVerification": {
+        "hs-and-amb-san-hearth-nw-alignment": "VERIFIED RESOLVED — both hs-san-hearth-nw (maxDiff=125.0, px12=4692) and amb-san-hearth-nw relocated to [-285, -460] dead-center INSIDE the roaring stone fireplace opening on the north wall, completely clear of the foreground wooden gift bench!"
+      },
+      "visualNotes": {
+        "ambient": "Delightfully cozy North Pole workshop: frosted pine corner snow flurries, golden sleigh sparkles, roaring embers inside the real NW fireplace, warm toy-bench motes (mov4%=1.17%, sMax=90.7).",
+        "hotspots": "All 4 hotspots dead-center and super vibrant (maxDiff=125–192): radiant additive gold Santa's sleigh, glowing west gift bench, fiery east toy sleigh, and roaring NW stone fireplace hearth.",
+        "stability": "100% rock-solid wooden floorboards, fireplaces, Christmas tree, and workbenches.",
+        "audio": "SHERWOODFOREST + tavern/winter beds + sleigh bells/chimney puff/gold clink."
+      },
+      "defects": [],
+      "reworkOrders": []
+    },
+    {
+      "index": 28,
+      "slug": "mcminnville-or",
+      "scores": {
+        "V1": 8.7,
+        "V2": 9.4,
+        "V3": 9.5,
+        "V4": 9.6,
+        "V5": 9.5
+      },
+      "overall": 9.3,
+      "pass": true,
+      "metrics": {
+        "surroundOverMap": 0.63,
+        "minAdjZoneDE76": 28.38,
+        "minAdjZonePair": "blue-violet",
+        "zoneDE23Pass": true,
+        "mapClipPct": 0.0,
+        "movingPctGe4": 0.664,
+        "movingPctGe8": 0.236,
+        "surroundMaxDiff": 48.0,
+        "surroundP99Diff": 3.0,
+        "playfieldMeanDiff": 0.584,
+        "playfieldP99Diff": 3.0,
+        "hotspotsVisible": "4/4",
+        "hotspotMaxDiffs": {
+          "hs-mcm-ufo": 91.0,
+          "hs-mcm-barn": 144.67,
+          "hs-mcm-farmhouse": 81.67,
+          "hs-mcm-silo-e": 145.33
+        },
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "iter06ReworkVerification": {
+        "hs-mcm-ufo-vibrancy": "VERIFIED RESOLVED — upgraded additive NS_Burst_UfoBeam + y=-468 + burstScale=1.35 nearly doubled UFO burst punch from maxDiff=50.0 (px12=1304) to 91.0 (px12=2294), glowing vividly beneath the silver saucer.",
+        "ambient-visibility-boost": "VERIFIED IMPROVED — mov4% lifted +28% (0.52% -> 0.664%, sMax 45.3 -> 48.0); UFO spores/arcs, farmhouse chimney smoke, and W/E Oregon dusk firefly clusters are all clearly active in live-motion-diff."
+      },
+      "visualNotes": {
+        "ambient": "Atmospheric 1950 Oregon rural dusk: swirling UFO spores/arcs around the saucer, warm farmhouse chimney smoke, visible dusk firefly clusters by the west silo and east barn road, gentle pine sway. Subtle peak amplitude (sMax=48.0, mov4%=0.66%) fits a quiet country twilight without noise.",
+        "hotspots": "All 4 hotspots dead-center and crisp (maxDiff=82–145): vibrant emerald UFO beam surge, red barn leaf flurry, warm farmhouse spark burst, and bright silver-cyan static crackling off the metallic east grain silo.",
+        "stability": "100% rock-solid barns, silver silos, farmhouse, pickup truck, and wooden fences; gentle pine sway.",
+        "audio": "BASKERVILLEMANOR + rural dusk bed + UFO hum/birds/wood creak/car horn + ufo->silo-e chain."
+      },
+      "defects": [],
+      "reworkOrders": [],
+      "optionalPolish": [
+        "Optional: slightly bump firefly sprite brightness on amb-mcm-motes-w/e if wanting higher idle contrast (sMax > 65)."
+      ]
+    },
+    {
+      "index": 29,
+      "slug": "point-pleasant",
+      "scores": {
+        "V1": 9.4,
+        "V2": 9.5,
+        "V3": 9.6,
+        "V4": 9.5,
+        "V5": 9.5
+      },
+      "overall": 9.5,
+      "pass": true,
+      "metrics": {
+        "surroundOverMap": 0.587,
+        "minAdjZoneDE76": 34.14,
+        "minAdjZonePair": "gray-pink",
+        "zoneDE23Pass": true,
+        "mapClipPct": 0.0,
+        "movingPctGe4": 1.206,
+        "movingPctGe8": 0.389,
+        "surroundMaxDiff": 148.33,
+        "surroundP99Diff": 4.0,
+        "playfieldMeanDiff": 0.649,
+        "playfieldP99Diff": 3.0,
+        "hotspotsVisible": "4/4",
+        "hotspotMaxDiffs": {
+          "hs-pp-moth-w": 137.67,
+          "hs-pp-diner": 92.33,
+          "hs-pp-bunker-w": 140.67,
+          "hs-pp-ohio": 46.33
+        },
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "iter06ReworkVerification": {
+        "hs-pp-moth-w-crimson": "VERIFIED RESOLVED — NS_Burst_CrimsonOmen (scale=1.15) blazes deep ominous ruby-crimson (maxDiff=137.67, px12=4253) right over the Mothman statue; zero alien-emerald clash!",
+        "hs-pp-diner-crimson-and-combos": "VERIFIED RESOLVED — NS_Burst_CrimsonZap crackles fiery crimson-red sparks (maxDiff=92.33, px12=1726) right off the glowing red DINER sign; both hs-pp-diner.combo and hs-pp-bunker-w.combo switched to CrimsonOmen."
+      },
+      "visualNotes": {
+        "ambient": "Rich 1966 Mothman atmosphere: crimson Mothman spores, red Diner sparks, crisp western rain streaks, and sparkling Ohio River mist (mov4%=1.21%, sMax=148.3, sP99=4.0).",
+        "hotspots": "Huge turnaround from Iter-06 worst hotspot clash (V2 6.6 -> 9.5): ruby-crimson Mothman omen, fiery crimson DINER neon sparks, crisp TNT bunker leaves, and natural Ohio River splash — all 4 dead-center.",
+        "stability": "Rock-solid Main Street facades, Diner, Silver Bridge steel truss, and corrugated TNT bunker; soft autumn tree sway and subtle river shimmer.",
+        "audio": "BASKERVILLEMANOR + rural/urban beds + moth flutter/neon buzz/foghorn + moth-w->diner chain."
+      },
+      "defects": [],
+      "reworkOrders": []
+    }
+  ]
+}

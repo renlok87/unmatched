@@ -332,6 +332,7 @@ void AS08BoardActor::BeginPlay() {
 }
 
 void AS08BoardActor::EndPlay(const EEndPlayReason::Type Reason) {
+  DioramaHotspots.Clear();
   ClearArtLights();
   ClearArtSurface();
   ClearChildren();
@@ -1197,6 +1198,8 @@ void AS08BoardActor::UpdateDioramaTray(const FS08BoardModel& Board) {
   UpdateBackdrop();
   // ENV-MAPS P7 (ENV-U15): the concept paste after the layout it hides parts of (a no-op on grid-only runs).
   UpdateConceptPaste();
+  // 29-Map Interactive Diorama Hotspots (S08DioramaHotspots.h): active map-image boards load their hotspot set.
+  UpdateDioramaHotspots();
   // VS-6 F4: the shown paste picks the hero-light variant (heroLightNoPaste) - re-rig the figures already on the board
   if (FighterActors.Num() > 0) UpdateHeroLights();
   // VS-5 EN-13 (ВР-VS5-17): the backdrop of this map board in its ARTLOOK board line (once per change; grids: none)
@@ -1521,13 +1524,15 @@ void AS08BoardActor::UpdateConceptPaste() {
   if (!FxOptions.bFreeze) {
     US08ConceptPasteAnimComponent* Anim = NewObject<US08ConceptPasteAnimComponent>(
         this, MakeUniqueObjectName(this, US08ConceptPasteAnimComponent::StaticClass(), TEXT("ConceptPasteAnim")));
-    // P8 gate G1: no flicker over the zeroed lights of -ArtPreviewLightsOff
+    // P8 gate G1: no flicker/pulse over the zeroed lights of -ArtPreviewLightsOff.
+    // Register ALL active lights (including steady FlickerAmp == 0 lights) so TriggerLightPulse never drifts base.
     for (int32 I = 0; !ConceptInputs.bLightsOff && I < LightSpecs.Num() && I < ConceptLights.Num(); ++I) {
-      Anim->AddFlicker(ConceptLights[I], LightSpecs[I]);
+      Anim->AddLight(ConceptLights[I], LightSpecs[I]);
     }
-    Flickers = Anim->Num();
+    Flickers = Anim->NumFlickeringLights();
+    const int32 RegisteredLights = Anim->Num();
     for (int32 I = 0; I < AnimSpecs.Num(); ++I) Anim->AddSway(SwayTargets[I], AnimSpecs[I]);
-    Sways = Anim->Num() - Flickers;
+    Sways = Anim->Num() - RegisteredLights;
     for (UStaticMeshComponent* Target : WindTargets) Anim->AddWind(Target);
     Winds = Anim->NumWinds();
     // VS-5 EN-06: AnimTime of the paste sheet / sea MIDs (anim channels, flows) and the lantern slots' flicker
@@ -1558,6 +1563,115 @@ void AS08BoardActor::HideTrayForConceptPaste() {
   FS08Trace::Write(FString::Printf(TEXT("ARTPREVIEW concept-paste tray hidden profile=%s mesh=%s (the painted island replaces it)"),
                                    *ActiveProfile.Id,
                                    DioramaTray->GetStaticMesh() ? *DioramaTray->GetStaticMesh()->GetName() : TEXT("-")));
+}
+
+void AS08BoardActor::UpdateDioramaHotspots() {
+  if (!bArtActive || !bMapImageActive) {
+    DioramaHotspots.Clear();
+    return;
+  }
+  const FString Key = !ActiveProfile.Id.IsEmpty() ? ActiveProfile.Id : ActiveProfile.Map.Name;
+  DioramaHotspots.LoadForMap(Key, ActiveProfile.Map.FrameHalfUU());
+}
+
+void AS08BoardActor::TriggerDioramaLightPulse(const FString& LightId, float BoostMul, float DurationS,
+                                              bool bStaticBenchPeak) {
+  if (LightId.IsEmpty() || ConceptInputs.bLightsOff) return;
+  const float ClampedBoost = FMath::Clamp(BoostMul, 1.0f, 1.6f);
+  if (ConceptAnim) {
+    ConceptAnim->TriggerLightPulse(LightId, ClampedBoost, DurationS, bStaticBenchPeak);
+    return;
+  }
+  // Frozen (-Bench) or steady run without ConceptAnim: apply directly to matching ConceptLight + SheetMid halo.
+  if (!IsConceptPasteOn()) return;
+  const TArray<FS08ConceptLight>& Specs = ActiveProfile.ConceptPaste.LightsFor(ConceptMode.Kind);
+  for (int32 I = 0; I < Specs.Num() && I < ConceptLights.Num(); ++I) {
+    if (Specs[I].Id == LightId) {
+      if (UPointLightComponent* L = ConceptLights[I].Get()) {
+        L->SetIntensity(Specs[I].IntensityCd * ClampedBoost);
+      }
+    }
+  }
+  if (ConceptMode.Kind == ES08ConceptKind::Paste && ConceptRuntime.bUseAnim) {
+    if (UMaterialInstanceDynamic* Mid = ConceptRuntime.SheetMid.Get()) {
+      const FS08ConceptPasteAnimSpec& AnimSpec = ActiveProfile.ConceptPaste.Anim;
+      for (int32 I = 0; I < AnimSpec.Lanterns.Num() && I < S08ConceptPasteSpec::MaxAnimLanterns; ++I) {
+        if (AnimSpec.Lanterns[I].LightId == LightId) {
+          Mid->SetScalarParameterValue(S08ConceptPasteAnim::LanternFlickerName(I), ClampedBoost);
+        }
+      }
+    }
+  }
+}
+
+void AS08BoardActor::ClearDioramaLightPulses() {
+  if (ConceptAnim) {
+    ConceptAnim->ClearLightPulses();
+    return;
+  }
+  if (!IsConceptPasteOn() || ConceptInputs.bLightsOff) return;
+  const TArray<FS08ConceptLight>& Specs = ActiveProfile.ConceptPaste.LightsFor(ConceptMode.Kind);
+  for (int32 I = 0; I < Specs.Num() && I < ConceptLights.Num(); ++I) {
+    if (UPointLightComponent* L = ConceptLights[I].Get()) {
+      L->SetIntensity(Specs[I].IntensityCd);
+    }
+  }
+  if (ConceptMode.Kind == ES08ConceptKind::Paste && ConceptRuntime.bUseAnim) {
+    if (UMaterialInstanceDynamic* Mid = ConceptRuntime.SheetMid.Get()) {
+      const FS08ConceptPasteAnimSpec& AnimSpec = ActiveProfile.ConceptPaste.Anim;
+      for (int32 I = 0; I < AnimSpec.Lanterns.Num() && I < S08ConceptPasteSpec::MaxAnimLanterns; ++I) {
+        Mid->SetScalarParameterValue(S08ConceptPasteAnim::LanternFlickerName(I), 1.0f);
+      }
+    }
+  }
+}
+
+FS08DioramaClickResult AS08BoardActor::TryClickDioramaHotspot(const FVector& WorldHitAtZ0, double NowS,
+                                                              bool bReducedMotion) {
+  auto LightFn = [this](const FString& LightId, float BoostMul, float DurationS, bool bStaticPeak) {
+    TriggerDioramaLightPulse(LightId, BoostMul, DurationS, bStaticPeak);
+  };
+  return DioramaHotspots.TryClick(*this, RootComponent, WorldHitAtZ0, NowS, bReducedMotion, LightFn);
+}
+
+bool AS08BoardActor::UpdateDioramaHover(const FVector& WorldHitAtZ0, double NowS, bool bReducedMotion,
+                                        FString* OutHoveredId) {
+  auto LightFn = [this](const FString& LightId, float BoostMul, float DurationS, bool bStaticPeak) {
+    TriggerDioramaLightPulse(LightId, BoostMul, DurationS, bStaticPeak);
+  };
+  return DioramaHotspots.UpdateHover(WorldHitAtZ0, NowS, bReducedMotion, LightFn, OutHoveredId);
+}
+
+void AS08BoardActor::ClearDioramaHover() { DioramaHotspots.ClearHover(); }
+
+void AS08BoardActor::NotifyDioramaCombatImpact(const FVector& ImpactWorldLoc, int32 Damage, bool bLethal, double NowS,
+                                               bool bReducedMotion, TArray<FS08DioramaSfxEvent>& OutSfx) {
+  auto LightFn = [this](const FString& LightId, float BoostMul, float DurationS, bool bStaticPeak) {
+    TriggerDioramaLightPulse(LightId, BoostMul, DurationS, bStaticPeak);
+  };
+  DioramaHotspots.NotifyCombatImpact(*this, RootComponent, ImpactWorldLoc, Damage, bLethal, NowS, bReducedMotion,
+                                     LightFn, OutSfx);
+}
+
+int32 AS08BoardActor::TriggerBenchHotspots(const FString& Filter) {
+  ClearDioramaLightPulses();
+  auto LightFn = [this](const FString& LightId, float BoostMul, float DurationS, bool bStaticPeak) {
+    TriggerDioramaLightPulse(LightId, BoostMul, DurationS, bStaticPeak);
+  };
+  return DioramaHotspots.TriggerBenchHotspots(*this, RootComponent, Filter, LightFn);
+}
+
+void AS08BoardActor::ClearBenchHotspots() {
+  DioramaHotspots.ClearActiveBursts();
+  ClearDioramaLightPulses();
+}
+
+void AS08BoardActor::TickDioramaHotspots(float DeltaSeconds, double NowS, bool bReducedMotion,
+                                         TArray<FS08DioramaSfxEvent>& OutSfx) {
+  auto LightFn = [this](const FString& LightId, float BoostMul, float DurationS, bool bStaticPeak) {
+    TriggerDioramaLightPulse(LightId, BoostMul, DurationS, bStaticPeak);
+  };
+  DioramaHotspots.Tick(*this, RootComponent, DeltaSeconds, NowS, bReducedMotion, LightFn, OutSfx);
 }
 
 bool AS08BoardActor::Rebuild(const FS08BoardModel& Board) {
@@ -2946,6 +3060,7 @@ FS08EnvFxOptions AS08BoardActor::GetFxOptions() const {
 void AS08BoardActor::ResetArtRuntimeForReload() {
   // Back to the state right after BeginPlay, so the next (forced) Rebuild walks the first build's path: no runtime key of
   // the previous build may keep a component (env layout key, concept-paste key, backdrop profile, light profile id).
+  DioramaHotspots.Clear();
   if (ConceptAnim) {
     ConceptAnim->RestoreBase();
     ConceptAnim->DestroyComponent();

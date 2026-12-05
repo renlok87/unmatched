@@ -1,0 +1,189 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "sarpedon",
+  "profileId": "sarpedon-original",
+  "mapKey": "SARPEDON",
+  "musicKey": "SARPEDON",
+  "frameHalf": [
+    469.7,
+    312.7
+  ],
+  "hotspots": [
+    {
+      "id": "hs-sarp-fortfire",
+      "labelRu": "Костёр крепости",
+      "labelEn": "Fortress Bonfire",
+      "objectDesc": "Пылающий сигнальный костёр у северо-западного форта (fire-fort-core)",
+      "loc": [
+        -490.0,
+        -425.0,
+        20.0
+      ],
+      "radiusUU": 72.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.2,
+        1.5,
+        0.35
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-TORCH-FLARE",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "fire-fort"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.1974,
+        0.1051
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-CHIMNEY-PUFF",
+        "secondarySfxBankId": "DIO-TORCH-FLARE",
+        "secondaryDelayMs": 220,
+        "chainHotspotId": "hs-sarp-ship-bell",
+        "pulseLightIds": [
+          "fire-fort"
+        ],
+        "noteRu": "Сигнальный огонь форта взметает сноп углей и подаёт сигнал кормовому фонарю галеона!"
+      }
+    },
+    {
+      "id": "hs-sarp-waterfall",
+      "labelRu": "Южный водопад",
+      "labelEn": "Southern Waterfall Cascade",
+      "objectDesc": "Бурный водопадный каскад у южной скалы острова (scene-cascade)",
+      "loc": [
+        -115.0,
+        395.0,
+        5.0
+      ],
+      "radiusUU": 64.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.85,
+        0.98,
+        1.2
+      ],
+      "burstDurationS": 1.4,
+      "sfxBankId": "DIO-WATER-SPLASH",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.4136,
+        0.9286
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-SARPEDON-GULLS",
+        "secondarySfxBankId": "DIO-BIRD-FLUTTER",
+        "secondaryDelayMs": 300,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Мощный всплеск каскада окатывает скалы и спугивает морских чаек"
+      }
+    },
+    {
+      "id": "hs-sarp-ship-bell",
+      "labelRu": "Кормовой фонарь галеона",
+      "labelEn": "Ship Stern Brazier",
+      "objectDesc": "Светящийся кормовой фонарь пиратского корабля справа внизу (lantern-deck-se)",
+      "loc": [
+        650.0,
+        165.0,
+        40.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.0,
+        1.9,
+        0.6
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-SHIP-BELL",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-deck-se"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.9658,
+        0.643
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-SARPEDON-RIGGING",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-deck-se"
+        ],
+        "noteRu": "Корабельный колокол отбивает склянки под скрип снастей галеона"
+      }
+    },
+    {
+      "id": "hs-sarp-bow-deck",
+      "labelRu": "Носовая палуба галеона",
+      "labelEn": "Ship Bow Deck & Chain",
+      "objectDesc": "Носовая часть пиратского галеона и якорная цепь справа сверху (выше борта)",
+      "loc": [
+        565.0,
+        -185.0,
+        130.0
+      ],
+      "radiusUU": 64.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+      "burstScale": 1.15,
+      "burstColor": [
+        0.9,
+        0.9,
+        0.95
+      ],
+      "burstDurationS": 1.9,
+      "sfxBankId": "AMB-SARPEDON-CHAIN",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.8829,
+        0.2276
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+        "burstScale": 1.67,
+        "sfxBankId": "DIO-SHIP-BELL",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Якорная цепь с грохотом натягивается под звон корабельного колокола"
+      }
+    }
+  ]
+}

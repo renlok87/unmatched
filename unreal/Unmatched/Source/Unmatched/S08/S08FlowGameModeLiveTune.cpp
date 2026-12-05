@@ -141,6 +141,7 @@ TSharedPtr<FJsonObject> AS08FlowGameMode::LiveTuneState() const {
   Board->SetNumberField(TEXT("buildCount"), B.GetBuildCount());
   Board->SetStringField(TEXT("fx"), B.GetFxOptions().Mode());
   Board->SetNumberField(TEXT("fighters"), B.GetFighters().Num());
+  Board->SetNumberField(TEXT("dioramaHotspots"), B.GetDioramaHotspotCount());
   Root->SetObjectField(TEXT("board"), Board);
   const FS08EnvLayoutRuntime& Env = B.GetEnvLayoutRuntime();
   TSharedRef<FJsonObject> EnvObj = MakeShared<FJsonObject>();
@@ -312,6 +313,11 @@ void AS08FlowGameMode::LiveTuneHandleCommand(const FString& Path, int32 Seq) {
       Result.bOk = Result.Errors.IsEmpty();
       LiveTuneWriteDone(Result);
       return;
+    case ES08LiveAction::Hotspot:
+      LiveTuneHotspot(Cmd, Result);
+      Result.bOk = Result.Errors.IsEmpty();
+      LiveTuneWriteDone(Result);
+      return;
     default:
       Result.Errors.Add(TEXT("unknown action"));
       LiveTuneWriteDone(Result);
@@ -378,6 +384,24 @@ void AS08FlowGameMode::LiveTuneReload(const FS08LiveCommand& Cmd, FS08LiveResult
   Result.Extra->SetObjectField(TEXT("state"), LiveTuneState());
 }
 
+void AS08FlowGameMode::LiveTuneHotspot(const FS08LiveCommand& Cmd, FS08LiveResult& Result) {
+  if (!BoardActor) {
+    Result.Errors.Add(TEXT("no board actor"));
+    return;
+  }
+  const FString Mode = Cmd.Hotspot.IsEmpty() ? FString(TEXT("all")) : Cmd.Hotspot;
+  int32 Spawned = 0;
+  if (Mode.Equals(TEXT("clear"), ESearchCase::IgnoreCase)) {
+    BoardActor->ClearBenchHotspots();
+  } else {
+    Spawned = BoardActor->TriggerBenchHotspots(Mode);
+  }
+  Result.Extra = MakeShared<FJsonObject>();
+  Result.Extra->SetStringField(TEXT("hotspot"), Mode);
+  Result.Extra->SetNumberField(TEXT("spawned"), Spawned);
+  Result.Extra->SetObjectField(TEXT("state"), LiveTuneState());
+}
+
 void AS08FlowGameMode::LiveTuneStartShot() {
   FS08LiveTuneSession& S = *LiveTune;
   const FS08LiveCommand& Cmd = S.Cmd;
@@ -414,6 +438,15 @@ void AS08FlowGameMode::LiveTuneStartShot() {
     S.SpawnElapsed = Elapsed;
     S.BuildLines = FS08Trace::JournalSlice(0, FS08Trace::JournalNum());
     S.bRestoreFx = true;
+  }
+  S.bClearHotspotsAfterShot = false;
+  if (BoardActor && !Cmd.Hotspot.IsEmpty()) {
+    if (Cmd.Hotspot.Equals(TEXT("clear"), ESearchCase::IgnoreCase)) {
+      BoardActor->ClearBenchHotspots();
+    } else {
+      BoardActor->TriggerBenchHotspots(Cmd.Hotspot);
+      S.bClearHotspotsAfterShot = true;
+    }
   }
   // the camera and selection a -Bench run starts its first view with
   SetupCameraForBoard();
@@ -652,6 +685,10 @@ void AS08FlowGameMode::LiveTuneFinishShot(bool bOk, const FString& Error) {
   if (S.bDropMipsActive) {
     S.bDropMipsActive = false;
     LiveSetCvar(TEXT("r.Streaming.DropMips"), FString::FromInt(S.PrevDropMips));
+  }
+  if (S.bClearHotspotsAfterShot && BoardActor) {
+    S.bClearHotspotsAfterShot = false;
+    BoardActor->ClearBenchHotspots();
   }
   if (S.bRestoreFx && BoardActor) {
     // back to the -Bench freeze (the build the next shots and reloads start from)

@@ -281,6 +281,11 @@ void AS08FlowGameMode::RunRenderBench() {
         !BenchFxSpec.TrimStartAndEnd().IsEmpty()) {
       S08FxBenchStep(BenchFxSpec);
     }
+    // 29-Map Interactive Diorama Hotspots: -BenchHotspot=<id|all> spawns frozen deterministic bursts + +35% light peak.
+    FString BenchHotspotSpec;
+    if (FParse::Value(Cmd, TEXT("BenchHotspot="), BenchHotspotSpec) && !BenchHotspotSpec.TrimStartAndEnd().IsEmpty()) {
+      if (BoardActor) BoardActor->TriggerBenchHotspots(BenchHotspotSpec.TrimStartAndEnd());
+    }
     FS08Trace::Write(FString::Printf(
         TEXT("BENCH scene fixture=%s board=%dx%d fighters=%d viewer=%s hero=%s art=%d profile=%s views=%s warmup=%.0f settle=%.0f measure=%.0f fps=%.0f profileGpu=%d csv=%d"),
         *FPaths::GetCleanFilename(Fixture), MatchState.BoardModel.Width, MatchState.BoardModel.Height, MatchState.Fighters.Num(),

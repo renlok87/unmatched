@@ -1,0 +1,186 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "sunnydale-high",
+  "profileId": "sunnydale-high-authored",
+  "mapKey": "SUNNYDALEHIGH",
+  "musicKey": "BASKERVILLEMANOR",
+  "frameHalf": [
+    469.7,
+    312.7
+  ],
+  "hotspots": [
+    {
+      "id": "hs-sun-arch",
+      "labelRu": "Главный вход школы",
+      "labelEn": "Spanish Mission Arch",
+      "objectDesc": "Золотая освещённая арка главного входа школы сверху (lantern-1)",
+      "loc": [
+        20.0,
+        -390.0,
+        35.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.3,
+        2.4,
+        0.9
+      ],
+      "burstDurationS": 1.5,
+      "sfxBankId": "DIO-SCHOOL-BELL",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-1"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.5125,
+        0.1224
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-BELL-TOLL",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-1",
+          "lantern-2"
+        ],
+        "noteRu": "Звенит школьный звонок Саннидейла и вспыхивают вечерние фонари!"
+      }
+    },
+    {
+      "id": "hs-sun-fountain-w",
+      "labelRu": "Западный фонтан",
+      "labelEn": "West Courtyard Fountain",
+      "objectDesc": "Центр водной чаши мраморного фонтана в левом дворике",
+      "loc": [
+        -585.0,
+        85.0,
+        25.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.8,
+        1.1,
+        1.3
+      ],
+      "burstDurationS": 1.4,
+      "sfxBankId": "DIO-WATER-SPLASH",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.0915,
+        0.5686
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-ARCANE-CHIME",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "hs-sun-fountain-e",
+        "pulseLightIds": [],
+        "noteRu": "Струя фонтана взлетает выше и будит парный восточный фонтан!"
+      }
+    },
+    {
+      "id": "hs-sun-fountain-e",
+      "labelRu": "Восточный фонтан",
+      "labelEn": "East Courtyard Fountain",
+      "objectDesc": "Центр водной чаши мраморного фонтана в правом дворике",
+      "loc": [
+        585.0,
+        85.0,
+        25.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.8,
+        1.1,
+        1.3
+      ],
+      "burstDurationS": 1.4,
+      "sfxBankId": "DIO-WATER-SPLASH",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.9085,
+        0.5686
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_LeafFlurry",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-BIRD-FLUTTER",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Брызги фонтана спугивают ночную птицу с пальм школьного двора"
+      }
+    },
+    {
+      "id": "hs-sun-hellmouth",
+      "labelRu": "Тень Пасти Ада",
+      "labelEn": "Hellmouth Steps",
+      "objectDesc": "Сумеречные ступени над Пастью Ада у южного входа",
+      "loc": [
+        15.0,
+        408.0,
+        20.0
+      ],
+      "radiusUU": 64.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_CrimsonOmen",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.6,
+        0.42,
+        0.45
+      ],
+      "burstDurationS": 1.7,
+      "sfxBankId": "DIO-ARCANE-CHIME",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": true,
+      "screenUV": [
+        0.5114,
+        0.9354
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_CrimsonOmen",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-DINO-RUMBLE",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Из-под фундамента школы пробивается багровый всполох и подземный гул!"
+      }
+    }
+  ]
+}

@@ -1,0 +1,773 @@
+{
+  "schema": "unmatched.diorama-configs-audit/1",
+  "ok": true,
+  "vfxReportUsed": "docs/art-pipeline/map-vfx-interactivity-29/diorama-vfx-report.json",
+  "summary": {
+    "totalMaps": 29,
+    "hotspotFilesChecked": 29,
+    "totalHotspots": 116,
+    "hotspotFrameViolations": 0,
+    "minHotspotMarginOverRPlus8UU": 0.33,
+    "invalidPulseLightIds": 0,
+    "invalidAudioBankIds": 0,
+    "conceptLayoutsChecked": 28,
+    "totalAmbientEmitters": 143,
+    "emittersInsideFramePlus22": 0,
+    "minAmbientFxDistToFrameUU": 32.33,
+    "ambientColorChannelsOver2": 0,
+    "maxMergedFxPerBoard": 6,
+    "userParamsChecked": 203,
+    "userMissing": 0,
+    "crlfFiles": 0,
+    "sarpedonSceneUntouched": true,
+    "sarpedonSceneStatus": "clean",
+    "sarpedonSceneSha256": "75282f4bc2f511abc333796a8b00ea9885f8dcf78ff6f89ef0d1a93043b76e72",
+    "sarpedonConceptUntouched": true,
+    "sarpedonConceptStatus": "clean",
+    "sarpedonConceptSha256": "0956fee749ed401d8bc1b53e74a6d3bfb33a805f1ae7eeb466c61cfe852b3abb",
+    "errorsCount": 0,
+    "warningsCount": 0
+  },
+  "systemSupportedUserParams": {
+    "NS_Burst_ArcanePulse": {},
+    "NS_Burst_CrimsonOmen": {},
+    "NS_Burst_CrimsonZap": {},
+    "NS_Burst_ElectricZap": {},
+    "NS_Burst_EmeraldRune": {},
+    "NS_Burst_FrostMist": {},
+    "NS_Burst_GoldGlint": {},
+    "NS_Burst_GoldPulse": {},
+    "NS_Burst_LeafFlurry": {},
+    "NS_Burst_MagentaGlint": {},
+    "NS_Burst_SakuraGust": {},
+    "NS_Burst_SmokePuff": {},
+    "NS_Burst_SparkFlare": {},
+    "NS_Burst_UfoBeam": {},
+    "NS_Burst_WaterSplash": {},
+    "NS_Diorama_AlienSpores": {
+      "Color": "Vector3f",
+      "ColorStrength_Sparkling": "NiagaraFloat",
+      "Lifetime Max": "NiagaraFloat",
+      "Lifetime Min": "NiagaraFloat",
+      "Noise Frequency": "NiagaraFloat",
+      "Noise Strength": "NiagaraFloat",
+      "Size_Sparkling": "NiagaraFloat",
+      "Sparkling_Speed_Max": "NiagaraFloat",
+      "Sparkling_Speed_Min": "NiagaraFloat",
+      "SpawnRate": "NiagaraFloat",
+      "Sphere Radius": "NiagaraFloat",
+      "Uniform Sprite Size Max": "NiagaraFloat",
+      "Uniform Sprite Size Min": "NiagaraFloat"
+    },
+    "NS_Diorama_ArcaneSparks": {
+      "Color": "Vector3f",
+      "ColorStrength_Sparkling": "NiagaraFloat",
+      "Lifetime Max": "NiagaraFloat",
+      "Lifetime Min": "NiagaraFloat",
+      "Noise Frequency": "NiagaraFloat",
+      "Noise Strength": "NiagaraFloat",
+      "Size_Sparkling": "NiagaraFloat",
+      "Sparkling_Speed_Max": "NiagaraFloat",
+      "Sparkling_Speed_Min": "NiagaraFloat",
+      "SpawnRate": "NiagaraFloat",
+      "Sphere Radius": "NiagaraFloat",
+      "Uniform Sprite Size Max": "NiagaraFloat",
+      "Uniform Sprite Size Min": "NiagaraFloat"
+    },
+    "NS_Diorama_ChimneySmoke": {
+      "Alpha": "NiagaraFloat",
+      "Color": "Vector3f",
+      "Drag": "NiagaraFloat",
+      "Gravity": "Vector3f",
+      "Lifetime Max": "NiagaraFloat",
+      "Lifetime Min": "NiagaraFloat",
+      "Maximum_Noise Strength": "NiagaraFloat",
+      "Maximum_Rotation": "Vector3f",
+      "Maximum_Rotation_Value": "NiagaraFloat",
+      "Minimum_Noise Strength": "NiagaraFloat",
+      "Minimum_Rotation": "Vector3f",
+      "Minimum_Rotation_Value": "NiagaraFloat",
+      "Noise Frequency": "NiagaraFloat",
+      "SpawnRate": "NiagaraFloat",
+      "Sphere Radius": "NiagaraFloat",
+      "Sprite Size Max": "Vector2f",
+      "Sprite Size Min": "Vector2f"
+    },
+    "NS_Diorama_ElectricArc": {
+      "Color": "Vector3f",
+      "ColorStrength_Sparkling": "NiagaraFloat",
+      "Lifetime Max": "NiagaraFloat",
+      "Lifetime Min": "NiagaraFloat",
+      "Noise Frequency": "NiagaraFloat",
+      "Noise Strength": "NiagaraFloat",
+      "Size_Sparkling": "NiagaraFloat",
+      "Sparkling_Speed_Max": "NiagaraFloat",
+      "Sparkling_Speed_Min": "NiagaraFloat",
+      "SpawnRate": "NiagaraFloat",
+      "Sphere Radius": "NiagaraFloat",
+      "Uniform Sprite Size Max": "NiagaraFloat",
+      "Uniform Sprite Size Min": "NiagaraFloat"
+    },
+    "NS_Diorama_EmberRise": {
+      " Size Min": "NiagaraFloat",
+      "Color": "Vector3f",
+      "ColorStrength_Sparkling": "NiagaraFloat",
+      "Drag": "NiagaraFloat",
+      "Lifetime Max": "NiagaraFloat",
+      "Lifetime Min": "NiagaraFloat",
+      "Noise Frequency": "NiagaraFloat",
+      "Noise Strength": "NiagaraFloat",
+      "Size Max": "NiagaraFloat",
+      "Size_Sparkling": "NiagaraFloat",
+      "Sparkling_Speed_Max": "NiagaraFloat",
+      "Sparkling_Speed_Min": "NiagaraFloat",
+      "SpawnRate": "NiagaraFloat",
+      "Sphere Radius": "NiagaraFloat"
+    },
+    "NS_Diorama_FallingLeaves": {
+      "Alpha": "NiagaraFloat",
+      "Color": "Vector3f",
+      "Drag": "NiagaraFloat",
+      "Gravity": "Vector3f",
+      "Lifetime Max": "NiagaraFloat",
+      "Lifetime Min": "NiagaraFloat",
+      "Maximum_Noise Strength": "NiagaraFloat",
+      "Maximum_Rotation": "Vector3f",
+      "Maximum_Rotation_Value": "NiagaraFloat",
+      "Minimum_Noise Strength": "NiagaraFloat",
+      "Minimum_Rotation": "Vector3f",
+      "Minimum_Rotation_Value": "NiagaraFloat",
+      "Noise Frequency": "NiagaraFloat",
+      "SpawnRate": "NiagaraFloat",
+      "Sphere Radius": "NiagaraFloat",
+      "Sprite Size Max": "Vector2f",
+      "Sprite Size Min": "Vector2f"
+    },
+    "NS_Diorama_RainStreaks": {
+      "Alpha": "NiagaraFloat",
+      "Color": "Vector3f",
+      "Drag": "NiagaraFloat",
+      "Gravity": "Vector3f",
+      "Lifetime Max": "NiagaraFloat",
+      "Lifetime Min": "NiagaraFloat",
+      "Maximum_Noise Strength": "NiagaraFloat",
+      "Maximum_Rotation": "Vector3f",
+      "Maximum_Rotation_Value": "NiagaraFloat",
+      "Minimum_Noise Strength": "NiagaraFloat",
+      "Minimum_Rotation": "Vector3f",
+      "Minimum_Rotation_Value": "NiagaraFloat",
+      "Noise Frequency": "NiagaraFloat",
+      "SpawnRate": "NiagaraFloat",
+      "Sphere Radius": "NiagaraFloat",
+      "Sprite Size Max": "Vector2f",
+      "Sprite Size Min": "Vector2f"
+    },
+    "NS_Diorama_SakuraPetals": {
+      "Alpha": "NiagaraFloat",
+      "Color": "Vector3f",
+      "Drag": "NiagaraFloat",
+      "Gravity": "Vector3f",
+      "Lifetime Max": "NiagaraFloat",
+      "Lifetime Min": "NiagaraFloat",
+      "Maximum_Noise Strength": "NiagaraFloat",
+      "Maximum_Rotation": "Vector3f",
+      "Maximum_Rotation_Value": "NiagaraFloat",
+      "Minimum_Noise Strength": "NiagaraFloat",
+      "Minimum_Rotation": "Vector3f",
+      "Minimum_Rotation_Value": "NiagaraFloat",
+      "Noise Frequency": "NiagaraFloat",
+      "SpawnRate": "NiagaraFloat",
+      "Sphere Radius": "NiagaraFloat",
+      "Sprite Size Max": "Vector2f",
+      "Sprite Size Min": "Vector2f"
+    },
+    "NS_Diorama_SnowFlurries": {
+      "Alpha": "NiagaraFloat",
+      "Color": "Vector3f",
+      "Drag": "NiagaraFloat",
+      "Gravity": "Vector3f",
+      "Lifetime Max": "NiagaraFloat",
+      "Lifetime Min": "NiagaraFloat",
+      "Maximum_Noise Strength": "NiagaraFloat",
+      "Maximum_Rotation": "Vector3f",
+      "Maximum_Rotation_Value": "NiagaraFloat",
+      "Minimum_Noise Strength": "NiagaraFloat",
+      "Minimum_Rotation": "Vector3f",
+      "Minimum_Rotation_Value": "NiagaraFloat",
+      "Noise Frequency": "NiagaraFloat",
+      "SpawnRate": "NiagaraFloat",
+      "Sphere Radius": "NiagaraFloat",
+      "Sprite Size Max": "Vector2f",
+      "Sprite Size Min": "Vector2f"
+    },
+    "NS_Diorama_SteamVent": {
+      "Alpha": "NiagaraFloat",
+      "Color": "Vector3f",
+      "Drag": "NiagaraFloat",
+      "Gravity": "Vector3f",
+      "Lifetime Max": "NiagaraFloat",
+      "Lifetime Min": "NiagaraFloat",
+      "Maximum_Noise Strength": "NiagaraFloat",
+      "Maximum_Rotation": "Vector3f",
+      "Maximum_Rotation_Value": "NiagaraFloat",
+      "Minimum_Noise Strength": "NiagaraFloat",
+      "Minimum_Rotation": "Vector3f",
+      "Minimum_Rotation_Value": "NiagaraFloat",
+      "Noise Frequency": "NiagaraFloat",
+      "SpawnRate": "NiagaraFloat",
+      "Sphere Radius": "NiagaraFloat",
+      "Sprite Size Max": "Vector2f",
+      "Sprite Size Min": "Vector2f"
+    },
+    "NS_Diorama_SunDustMotes": {
+      "Color": "Vector3f",
+      "ColorStrength_Sparkling": "NiagaraFloat",
+      "Lifetime Max": "NiagaraFloat",
+      "Lifetime Min": "NiagaraFloat",
+      "Noise Frequency": "NiagaraFloat",
+      "Noise Strength": "NiagaraFloat",
+      "Size_Sparkling": "NiagaraFloat",
+      "Sparkling_Speed_Max": "NiagaraFloat",
+      "Sparkling_Speed_Min": "NiagaraFloat",
+      "SpawnRate": "NiagaraFloat",
+      "Sphere Radius": "NiagaraFloat",
+      "Uniform Sprite Size Max": "NiagaraFloat",
+      "Uniform Sprite Size Min": "NiagaraFloat"
+    },
+    "NS_Diorama_WaterSpray": {
+      " Size Min": "NiagaraFloat",
+      "Color": "Vector3f",
+      "ColorStrength_Sparkling": "NiagaraFloat",
+      "Drag": "NiagaraFloat",
+      "Lifetime Max": "NiagaraFloat",
+      "Lifetime Min": "NiagaraFloat",
+      "Noise Frequency": "NiagaraFloat",
+      "Noise Strength": "NiagaraFloat",
+      "Size Max": "NiagaraFloat",
+      "Size_Sparkling": "NiagaraFloat",
+      "Sparkling_Speed_Max": "NiagaraFloat",
+      "Sparkling_Speed_Min": "NiagaraFloat",
+      "SpawnRate": "NiagaraFloat",
+      "Sphere Radius": "NiagaraFloat"
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "perMap": [
+    {
+      "slug": "marmoreal",
+      "layoutKey": "marmoreal",
+      "profileId": "marmoreal-original",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 6.33,
+      "activeLights": [
+        "lantern-e",
+        "lantern-ne",
+        "lantern-nw",
+        "lantern-w",
+        "portal-glow"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 82.33
+    },
+    {
+      "slug": "sarpedon",
+      "layoutKey": "sarpedon",
+      "profileId": "sarpedon-original",
+      "preserveSceneFx": true,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 10.33,
+      "activeLights": [
+        "fire-brazier",
+        "fire-fort",
+        "lantern-bay",
+        "lantern-deck-se",
+        "lantern-left"
+      ],
+      "ambientFxCount": 0,
+      "mergedFxCount": 0,
+      "minAmbientFxDistToFrameUU": null
+    },
+    {
+      "slug": "baskerville-manor",
+      "layoutKey": "baskervillemanor",
+      "profileId": "baskerville-manor-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 1.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2"
+      ],
+      "ambientFxCount": 6,
+      "mergedFxCount": 6,
+      "minAmbientFxDistToFrameUU": 47.33
+    },
+    {
+      "slug": "sherwood-forest",
+      "layoutKey": "sherwoodforest",
+      "profileId": "sherwood-forest-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 0.33,
+      "activeLights": [
+        "lantern-1"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 59.33
+    },
+    {
+      "slug": "soho",
+      "layoutKey": "soho",
+      "profileId": "soho-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 0.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3"
+      ],
+      "ambientFxCount": 6,
+      "mergedFxCount": 6,
+      "minAmbientFxDistToFrameUU": 38.33
+    },
+    {
+      "slug": "azuchi-castle",
+      "layoutKey": "azuchicastle",
+      "profileId": "azuchi-castle-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 0.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3",
+        "lantern-4",
+        "lantern-5"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 34.33
+    },
+    {
+      "slug": "venice",
+      "layoutKey": "venice",
+      "profileId": "venice-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 7.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3",
+        "lantern-4",
+        "lantern-5"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 72.33
+    },
+    {
+      "slug": "globe-theatre",
+      "layoutKey": "globetheatre",
+      "profileId": "globe-theatre-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 0.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 48.33
+    },
+    {
+      "slug": "yukon",
+      "layoutKey": "yukon",
+      "profileId": "yukon-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 0.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3",
+        "lantern-4",
+        "lantern-5"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 65.33
+    },
+    {
+      "slug": "yukon-1900",
+      "layoutKey": "yukon1900",
+      "profileId": "yukon-1900-klondike",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 7.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 75.33
+    },
+    {
+      "slug": "heorot",
+      "layoutKey": "heorot",
+      "profileId": "heorot-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 1.67,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3",
+        "lantern-4"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 73.67
+    },
+    {
+      "slug": "hanging-gardens",
+      "layoutKey": "hanginggardens",
+      "profileId": "hanging-gardens-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 5.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3",
+        "lantern-4"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 77.33
+    },
+    {
+      "slug": "king-solomons-mine",
+      "layoutKey": "kingsolomonsmine",
+      "profileId": "king-solomons-mine-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 0.67,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3",
+        "lantern-4",
+        "lantern-5"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 58.67
+    },
+    {
+      "slug": "raptor-paddock",
+      "layoutKey": "raptorpaddock",
+      "profileId": "raptor-paddock-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 2.67,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3"
+      ],
+      "ambientFxCount": 6,
+      "mergedFxCount": 6,
+      "minAmbientFxDistToFrameUU": 83.67
+    },
+    {
+      "slug": "t-rex-paddock",
+      "layoutKey": "trexpaddock",
+      "profileId": "t-rex-paddock-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 7.67,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 83.67
+    },
+    {
+      "slug": "hells-kitchen",
+      "layoutKey": "hellskitchen",
+      "profileId": "hells-kitchen-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 5.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3",
+        "lantern-4",
+        "lantern-5"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 77.33
+    },
+    {
+      "slug": "helicarrier",
+      "layoutKey": "helicarrier",
+      "profileId": "helicarrier-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 0.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 72.33
+    },
+    {
+      "slug": "navy-pier",
+      "layoutKey": "navypier",
+      "profileId": "navy-pier-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 0.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 55.33
+    },
+    {
+      "slug": "sanctum-sanctorum",
+      "layoutKey": "sanctumsanctorum",
+      "profileId": "sanctum-sanctorum-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 1.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3",
+        "lantern-4",
+        "lantern-5"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 32.33
+    },
+    {
+      "slug": "the-raft",
+      "layoutKey": "theraft",
+      "profileId": "the-raft-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 5.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3",
+        "lantern-4",
+        "lantern-5"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 77.33
+    },
+    {
+      "slug": "kaer-morhen",
+      "layoutKey": "kaermorhen",
+      "profileId": "kaer-morhen-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 0.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 62.33
+    },
+    {
+      "slug": "fayrlund-forest",
+      "layoutKey": "fayrlundforest",
+      "profileId": "fayrlund-forest-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 0.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 72.33
+    },
+    {
+      "slug": "streets-of-novigrad",
+      "layoutKey": "streetsofnovigrad",
+      "profileId": "streets-of-novigrad-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 0.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3",
+        "lantern-4",
+        "lantern-5"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 48.33
+    },
+    {
+      "slug": "naglfar",
+      "layoutKey": "naglfar",
+      "profileId": "naglfar-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 5.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 100.33
+    },
+    {
+      "slug": "sunnydale-high",
+      "layoutKey": "sunnydalehigh",
+      "profileId": "sunnydale-high-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 1.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 77.33
+    },
+    {
+      "slug": "the-bronze",
+      "layoutKey": "thebronze",
+      "profileId": "the-bronze-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 0.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 72.33
+    },
+    {
+      "slug": "santas-workshop",
+      "layoutKey": "santasworkshop",
+      "profileId": "santas-workshop-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 0.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2",
+        "lantern-3",
+        "lantern-4",
+        "lantern-5"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 72.33
+    },
+    {
+      "slug": "mcminnville-or",
+      "layoutKey": "mcminnvilleor",
+      "profileId": "mcminnville-or-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 1.0,
+      "activeLights": [
+        "lantern-1"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 69.0
+    },
+    {
+      "slug": "point-pleasant",
+      "layoutKey": "pointpleasant",
+      "profileId": "point-pleasant-authored",
+      "preserveSceneFx": false,
+      "hotspotsOk": true,
+      "hotspotsCount": 4,
+      "minHotspotMarginOverRPlus8UU": 1.33,
+      "activeLights": [
+        "lantern-1",
+        "lantern-2"
+      ],
+      "ambientFxCount": 5,
+      "mergedFxCount": 5,
+      "minAmbientFxDistToFrameUU": 74.0
+    }
+  ],
+  "lastApply": {
+    "hotspotsWritten": 29,
+    "conceptLayoutsUpdated": 28,
+    "preservedSkipped": [
+      "sarpedon"
+    ],
+    "ambientFxWritten": 143,
+    "userParamsKept": 203,
+    "userParamsDropped": 0,
+    "droppedBySystem": {}
+  }
+}

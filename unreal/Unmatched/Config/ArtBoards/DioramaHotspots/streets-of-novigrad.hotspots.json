@@ -1,0 +1,193 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "streets-of-novigrad",
+  "profileId": "streets-of-novigrad-authored",
+  "mapKey": "STREETSOFNOVIGRAD",
+  "musicKey": "SOHO",
+  "frameHalf": [
+    469.7,
+    312.7
+  ],
+  "hotspots": [
+    {
+      "id": "hs-nov-inn",
+      "labelRu": "Таверна площади",
+      "labelEn": "Market Inn Brazier",
+      "objectDesc": "Пылающие жаровни у входа в фахверковую таверну на севере (lantern-3)",
+      "loc": [
+        -170.0,
+        -385.0,
+        30.0
+      ],
+      "radiusUU": 64.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.3,
+        1.7,
+        0.4
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-TORCH-FLARE",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-3"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.3937,
+        0.1303
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-LUTE-CHORD",
+        "secondarySfxBankId": "DIO-GOLD-CLINK",
+        "secondaryDelayMs": 280,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-3"
+        ],
+        "noteRu": "Из таверны доносится задорный аккорд барда и звон новиградских крон!"
+      }
+    },
+    {
+      "id": "hs-nov-torch-w",
+      "labelRu": "Жаровня переулка",
+      "labelEn": "West Alley Brazier",
+      "objectDesc": "Пылающая уличная жаровня на мостовой слева (lantern-1)",
+      "loc": [
+        -518.0,
+        50.0,
+        35.0
+      ],
+      "radiusUU": 40.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.2,
+        1.7,
+        0.45
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-TORCH-FLARE",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-1"
+      ],
+      "combatReactive": false,
+      "screenUV": [
+        0.1402,
+        0.5258
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-BELL-TOLL",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-1"
+        ],
+        "noteRu": "Искра жаровни озаряет улочку под бой ратушных часов Новиграда"
+      }
+    },
+    {
+      "id": "hs-nov-stall-e",
+      "labelRu": "Лавка купца",
+      "labelEn": "East Merchant Awning",
+      "objectDesc": "Торговый навес и прилавок купца справа (lantern-2)",
+      "loc": [
+        590.0,
+        -75.0,
+        35.0
+      ],
+      "radiusUU": 65.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.1,
+        2.3,
+        0.75
+      ],
+      "burstDurationS": 1.5,
+      "sfxBankId": "DIO-GOLD-CLINK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-2"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.8974,
+        0.4024
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-LUTE-CHORD",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-2"
+        ],
+        "noteRu": "Купец ссыпает пригоршню крон в сундук под звонкий перебор лютни"
+      }
+    },
+    {
+      "id": "hs-nov-boat",
+      "labelRu": "Лодка гавани",
+      "labelEn": "Harbor Quay Boat",
+      "objectDesc": "Деревянная лодка у каменной набережной гавани внизу справа",
+      "loc": [
+        280.0,
+        405.0,
+        8.0
+      ],
+      "radiusUU": 60.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.85,
+        0.95,
+        1.05
+      ],
+      "burstDurationS": 1.4,
+      "sfxBankId": "DIO-WATER-SPLASH",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.7113,
+        0.9389
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-SHIP-BELL",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Всплеск весла и звон портового корабельного колокола"
+      }
+    }
+  ]
+}

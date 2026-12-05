@@ -664,7 +664,7 @@ def _import_sheet_mesh_ue(item: dict, force: bool) -> dict:
     return {"action": action, "material": mat_path if mat is not None else None, "changes": changes, "boundsErrUU": round(err, 3)}
 
 
-def run_ue_import(plan: dict, force: bool, use_bc7: bool) -> bool:
+def run_ue_import(plan: dict, force: bool, use_bc7: bool, only_masks: bool = False) -> bool:
     ok = True
     for slug, entry in plan["maps"].items():
         entry["ue"] = {}
@@ -673,16 +673,22 @@ def run_ue_import(plan: dict, force: bool, use_bc7: bool) -> bool:
             ok = False
             continue
         for tkey, item in entry["textures"].items():
+            if only_masks and tkey not in ("Anim", "Water"):
+                entry["ue"][tkey] = {"action": "skipped-only-masks"}
+                continue
             try:
                 entry["ue"][tkey] = _import_texture_ue(item, force=force, use_bc7=use_bc7)
             except Exception as exc:
                 entry["ue"][tkey] = {"action": "failed", "error": str(exc)}
                 ok = False
-        try:
-            entry["ue"]["Sheet"] = _import_sheet_mesh_ue(entry["mesh"], force=force)
-        except Exception as exc:
-            entry["ue"]["Sheet"] = {"action": "failed", "error": str(exc)}
-            ok = False
+        if only_masks:
+            entry["ue"]["Sheet"] = {"action": "skipped-only-masks"}
+        else:
+            try:
+                entry["ue"]["Sheet"] = _import_sheet_mesh_ue(entry["mesh"], force=force)
+            except Exception as exc:
+                entry["ue"]["Sheet"] = {"action": "failed", "error": str(exc)}
+                ok = False
     return ok
 
 
@@ -693,6 +699,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--all-ready", action="store_true", help="Only process maps whose bake report has checksPassed=true")
     ap.add_argument("--check", action="store_true", help="Offline verification only (never runs UE import or writes configs)")
     ap.add_argument("--write-configs", action="store_true", help="Write EnvLayouts/*.concept.layout.json & S08ArtBoardProfiles.json")
+    ap.add_argument("--only-masks", action="store_true", help="Import ONLY ConceptAnim and ConceptWater textures (preserve PlateA/PlateB/Sheet and configs)")
     ap.add_argument("--force", action="store_true", help="Force re-import even when EnvMapsConceptSha256 matches")
     ap.add_argument("--bc7", action="store_true", help="Use TC_BC7 instead of TC_Default for PlateA/PlateB")
     ap.add_argument("--report", type=Path, default=None)
@@ -718,7 +725,7 @@ def main(argv: list[str] | None = None) -> int:
     }
 
     if mode == "import":
-        ok = run_ue_import(plan, force=args.force, use_bc7=args.bc7) and ok
+        ok = run_ue_import(plan, force=args.force, use_bc7=args.bc7, only_masks=args.only_masks) and ok
         for slug, e in plan["maps"].items():
             report["maps"][slug]["ue"] = e.get("ue")
             for k, v in (e.get("ue") or {}).items():

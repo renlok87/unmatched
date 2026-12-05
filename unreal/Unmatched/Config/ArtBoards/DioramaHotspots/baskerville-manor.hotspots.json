@@ -1,0 +1,189 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "baskerville-manor",
+  "profileId": "baskerville-manor-authored",
+  "mapKey": "BASKERVILLEMANOR",
+  "musicKey": "BASKERVILLEMANOR",
+  "frameHalf": [
+    469.7,
+    312.7
+  ],
+  "hotspots": [
+    {
+      "id": "hs-bask-fireplace",
+      "labelRu": "Камин холла",
+      "labelEn": "Manor Fireplace",
+      "objectDesc": "Пылающий каменный камин в северном крыле особняка (внутри очага)",
+      "loc": [
+        -195.0,
+        -360.0,
+        24.0
+      ],
+      "radiusUU": 38.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.2,
+        1.45,
+        0.35
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-TORCH-FLARE",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-2"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.3776,
+        0.1557
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-BASKERVILLEMANOR-THUNDER",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-2"
+        ],
+        "noteRu": "Сквозняк раздувает пламя камина под отдалённый раскат грозы"
+      }
+    },
+    {
+      "id": "hs-bask-hound",
+      "labelRu": "Статуя Баскервильского пса",
+      "labelEn": "Baskerville Hound Statue",
+      "objectDesc": "Бронзовая статуя гончей в дождливом западном саду поместья",
+      "loc": [
+        -595.0,
+        185.0,
+        30.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.75,
+        1.35,
+        2.35
+      ],
+      "burstDurationS": 1.7,
+      "sfxBankId": "AMB-BASKERVILLEMANOR-HOUND",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": true,
+      "screenUV": [
+        0.073,
+        0.6714
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ElectricZap",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-BASKERVILLEMANOR-THUNDER",
+        "secondarySfxBankId": "AMB-BASKERVILLEMANOR-HOUND",
+        "secondaryDelayMs": 480,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Вспышка молнии озаряет сад под раскат грома и леденящий вой пса!"
+      }
+    },
+    {
+      "id": "hs-bask-stairs",
+      "labelRu": "Дубовая лестница",
+      "labelEn": "Grand Staircase",
+      "objectDesc": "Скрипучая парадная лестница на северном балконе",
+      "loc": [
+        175.0,
+        -395.0,
+        35.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.8,
+        0.78,
+        0.72
+      ],
+      "burstDurationS": 1.9,
+      "sfxBankId": "AMB-BASKERVILLEMANOR-CREAK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.6093,
+        0.1183
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-BELL-TOLL",
+        "secondarySfxBankId": "DIO-WOOD-CREAK",
+        "secondaryDelayMs": 320,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Невидимые шаги поднимаются по старым ступеням под бой напольных часов"
+      }
+    },
+    {
+      "id": "hs-bask-library",
+      "labelRu": "Торшер библиотеки",
+      "labelEn": "Library Floor Lamp",
+      "objectDesc": "Книжные стеллажи и светящийся торшер кабинета справа сверху (lantern-1)",
+      "loc": [
+        625.0,
+        -210.0,
+        42.0
+      ],
+      "radiusUU": 64.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+      "burstScale": 1.0,
+      "burstColor": [
+        2.6,
+        1.9,
+        0.8
+      ],
+      "burstDurationS": 1.5,
+      "sfxBankId": "DIO-LANTERN-CLINK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-1"
+      ],
+      "combatReactive": false,
+      "screenUV": [
+        0.9085,
+        0.2721
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-WOOD-CREAK",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-1"
+        ],
+        "noteRu": "Торшер вспыхивает, приоткрывая тайный механизм книжного шкафа"
+      }
+    }
+  ]
+}

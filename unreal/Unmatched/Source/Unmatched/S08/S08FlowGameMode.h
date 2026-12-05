@@ -253,6 +253,7 @@ private:
   void UpdateBoardCamera(float DeltaSeconds);
   // ---- TASK-022 input ----
   void HandleClick();
+  bool TryHandleDioramaHotspotClick(class APlayerController* PC);
   void SelectFighter(const FString& FighterId);
   void TryManeuverTo(int32 CellX, int32 CellY);
   void FinishPendingManeuver(int32 CellX, int32 CellY);
@@ -1099,6 +1100,7 @@ private:
   TSharedPtr<class FJsonObject> ArtTunerState() const;
   void LiveTuneTuner(const struct FS08LiveCommand& Cmd, struct FS08LiveResult& Result);
   void LiveTuneArtView(const struct FS08LiveCommand& Cmd, struct FS08LiveResult& Result);
+  void LiveTuneHotspot(const struct FS08LiveCommand& Cmd, struct FS08LiveResult& Result);
   // -S09HudProbe=<dir>: backend-less packaged probe - renders the fixture-04
   // HUD states and captures UI-inclusive shots + a Slate key-input check.
   bool bS09Probe = false;

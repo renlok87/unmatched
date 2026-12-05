@@ -1745,10 +1745,112 @@ US08ConceptPasteAnimComponent::US08ConceptPasteAnimComponent() {
 
 void US08ConceptPasteAnimComponent::AddFlicker(UPointLightComponent* Light, const FS08ConceptLight& Spec) {
   if (!Light || Spec.FlickerAmp <= 0.0f || Spec.FlickerHz <= 0.0f) return;
+  AddLight(Light, Spec);
+}
+
+void US08ConceptPasteAnimComponent::AddLight(UPointLightComponent* Light, const FS08ConceptLight& Spec) {
+  if (!Light) return;
+  for (FFlicker& Existing : Flickers) {
+    if (Existing.Light.Get() == Light) {
+      Existing.Spec = Spec;
+      Existing.BaseIntensity = Light->Intensity;
+      return;
+    }
+  }
   FFlicker& F = Flickers.AddDefaulted_GetRef();
   F.Light = Light;
   F.Spec = Spec;
   F.BaseIntensity = Light->Intensity;
+}
+
+int32 US08ConceptPasteAnimComponent::NumFlickeringLights() const {
+  int32 Count = 0;
+  for (const FFlicker& F : Flickers) {
+    if (F.Spec.FlickerAmp > 0.0f && F.Spec.FlickerHz > 0.0f) ++Count;
+  }
+  return Count;
+}
+
+float US08ConceptPasteAnimComponent::EvalLightPulseEnvelope(double ElapsedS, float DurationS, bool bStaticBenchPeak) {
+  if (bStaticBenchPeak) return 1.0f;
+  if (ElapsedS < 0.0 || DurationS <= 0.0f || ElapsedS >= static_cast<double>(DurationS)) return 0.0f;
+  const float AttackS = FMath::Min(0.08f, DurationS * 0.25f);
+  if (ElapsedS < static_cast<double>(AttackS)) {
+    const float U = AttackS > 0.0f ? static_cast<float>(ElapsedS / static_cast<double>(AttackS)) : 1.0f;
+    return U * U * (3.0f - 2.0f * U);
+  }
+  const float DecayS = FMath::Max(0.001f, DurationS - AttackS);
+  const float U = FMath::Clamp(static_cast<float>((ElapsedS - static_cast<double>(AttackS)) / static_cast<double>(DecayS)),
+                               0.0f, 1.0f);
+  return (1.0f - U) * (1.0f - U);
+}
+
+float US08ConceptPasteAnimComponent::PulseMultiplierFor(const FString& LightId, double TimeS) const {
+  if (LightId.IsEmpty() || LightPulses.IsEmpty()) return 1.0f;
+  float Best = 1.0f;
+  for (const FLightPulse& P : LightPulses) {
+    if (P.LightId != LightId) continue;
+    const float Env = EvalLightPulseEnvelope(TimeS - P.StartTimeS, P.DurationS, P.bStaticBenchPeak);
+    if (Env <= 0.0f) continue;
+    const float ClampedBoost = FMath::Clamp(P.BoostMul, 1.0f, 1.6f);
+    const float Mul = 1.0f + Env * (ClampedBoost - 1.0f);
+    Best = FMath::Max(Best, Mul);
+  }
+  return FMath::Clamp(Best, 1.0f, 1.6f);
+}
+
+void US08ConceptPasteAnimComponent::TriggerLightPulse(const FString& LightId, float BoostMul, float DurationS,
+                                                      bool bStaticBenchPeak) {
+  if (LightId.IsEmpty()) return;
+  const UWorld* World = GetWorld();
+  const double Now = World ? World->GetTimeSeconds() : 0.0;
+  const float ClampedBoost = FMath::Clamp(BoostMul, 1.0f, 1.6f);
+  const float EffectiveDur = FMath::Max(0.05f, DurationS);
+  FLightPulse* Existing =
+      LightPulses.FindByPredicate([&LightId](const FLightPulse& P) { return P.LightId == LightId; });
+  if (Existing) {
+    Existing->StartTimeS = Now;
+    Existing->BoostMul = ClampedBoost;
+    Existing->DurationS = EffectiveDur;
+    Existing->bStaticBenchPeak = bStaticBenchPeak;
+  } else {
+    FLightPulse& P = LightPulses.AddDefaulted_GetRef();
+    P.LightId = LightId;
+    P.StartTimeS = Now;
+    P.BoostMul = ClampedBoost;
+    P.DurationS = EffectiveDur;
+    P.bStaticBenchPeak = bStaticBenchPeak;
+  }
+  if (bStaticBenchPeak) {
+    for (const FFlicker& F : Flickers) {
+      if (F.Spec.Id == LightId) {
+        if (UPointLightComponent* L = F.Light.Get()) L->SetIntensity(F.BaseIntensity * ClampedBoost);
+      }
+    }
+    for (const FPasteMid& PM : PasteMids) {
+      UMaterialInstanceDynamic* Mid = PM.Mid.Get();
+      if (!Mid || !PM.bAnim) continue;
+      for (int32 I = 0; I < AnimSpec.Lanterns.Num() && I < S08ConceptPasteSpec::MaxAnimLanterns; ++I) {
+        if (AnimSpec.Lanterns[I].LightId == LightId) {
+          Mid->SetScalarParameterValue(S08ConceptPasteAnim::LanternFlickerName(I), ClampedBoost);
+        }
+      }
+    }
+  }
+}
+
+void US08ConceptPasteAnimComponent::ClearLightPulses() {
+  LightPulses.Reset();
+  for (const FFlicker& F : Flickers) {
+    if (UPointLightComponent* L = F.Light.Get()) L->SetIntensity(F.BaseIntensity);
+  }
+  for (const FPasteMid& PM : PasteMids) {
+    UMaterialInstanceDynamic* Mid = PM.Mid.Get();
+    if (!Mid || !PM.bAnim) continue;
+    for (int32 I = 0; I < AnimSpec.Lanterns.Num() && I < S08ConceptPasteSpec::MaxAnimLanterns; ++I) {
+      Mid->SetScalarParameterValue(S08ConceptPasteAnim::LanternFlickerName(I), 1.0f);
+    }
+  }
 }
 
 void US08ConceptPasteAnimComponent::AddSway(USceneComponent* Prop, const FS08ConceptAnim& Spec) {
@@ -1825,16 +1927,14 @@ void US08ConceptPasteAnimComponent::UpdateFlicker(UPointLightComponent* Light, c
   if (!Light) return;
   for (int32 I = 0; I < Flickers.Num(); ++I) {
     if (Flickers[I].Light.Get() != Light) continue;
-    if (Spec.FlickerAmp <= 0.0f || Spec.FlickerHz <= 0.0f) {
-      Flickers.RemoveAt(I);
-      Light->SetIntensity(Spec.IntensityCd);
-      return;
-    }
     Flickers[I].Spec = Spec;
     Flickers[I].BaseIntensity = Spec.IntensityCd;
+    if (Spec.FlickerAmp <= 0.0f || Spec.FlickerHz <= 0.0f) {
+      Light->SetIntensity(Spec.IntensityCd);
+    }
     return;
   }
-  AddFlicker(Light, Spec);
+  AddLight(Light, Spec);
 }
 
 void US08ConceptPasteAnimComponent::AddPasteMid(UMaterialInstanceDynamic* Mid, bool bAnim, const FS08ConceptPasteAnimSpec& Anim,
@@ -1850,6 +1950,7 @@ void US08ConceptPasteAnimComponent::AddPasteMid(UMaterialInstanceDynamic* Mid, b
 }
 
 void US08ConceptPasteAnimComponent::RestoreBase() {
+  LightPulses.Reset();
   for (const FPasteMid& P : PasteMids) {
     UMaterialInstanceDynamic* Mid = P.Mid.Get();
     if (!Mid) continue;
@@ -1884,8 +1985,17 @@ void US08ConceptPasteAnimComponent::TickComponent(float DeltaTime, ELevelTick Ti
   Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
   const UWorld* World = GetWorld();
   const double T = World ? World->GetTimeSeconds() : 0.0;
+  for (int32 I = LightPulses.Num() - 1; I >= 0; --I) {
+    const FLightPulse& P = LightPulses[I];
+    if (!P.bStaticBenchPeak && (T - P.StartTimeS) >= static_cast<double>(P.DurationS)) {
+      LightPulses.RemoveAtSwap(I);
+    }
+  }
   for (const FFlicker& F : Flickers) {
-    if (UPointLightComponent* L = F.Light.Get()) L->SetIntensity(F.BaseIntensity * S08ConceptPaste::FlickerScale(F.Spec, T));
+    if (UPointLightComponent* L = F.Light.Get()) {
+      const float Scale = FMath::Min(S08ConceptPaste::FlickerScale(F.Spec, T) * PulseMultiplierFor(F.Spec.Id, T), 1.6f);
+      L->SetIntensity(F.BaseIntensity * Scale);
+    }
   }
   for (const FSway& S : Sways) {
     USceneComponent* P = S.Prop.Get();
@@ -1894,8 +2004,8 @@ void US08ConceptPasteAnimComponent::TickComponent(float DeltaTime, ELevelTick Ti
     const FQuat Delta(S.Spec.bAxisY ? FVector::YAxisVector : FVector::XAxisVector, Angle);
     P->SetRelativeRotation(S.BaseRotation.Quaternion() * Delta);
   }
-  // VS-5 EN-06: AnimTime of the paste MIDs and the lantern slots' flicker - a linked slot takes its light's current spec
-  // (Art Tuner may have changed it) and the same T as the light above: one value per frame for the paint and the light
+  // VS-5 EN-06 + 29-Map Interactive Diorama Hotspots: AnimTime of the paste MIDs and the lantern slots' flicker,
+  // multiplied synchronously with any active diorama light pulse so the painted glow pulses in unison with the light.
   if (PasteMids.Num() > 0) {
     TArray<FS08ConceptLight> Live = AnimLights;
     for (FS08ConceptLight& L : Live) {
@@ -1903,7 +2013,12 @@ void US08ConceptPasteAnimComponent::TickComponent(float DeltaTime, ELevelTick Ti
         if (F.Spec.Id == L.Id) L = F.Spec;
       }
     }
-    const FS08ConceptAnimParams Now = S08ConceptPasteAnim::Params(AnimSpec, Live, false, T);
+    FS08ConceptAnimParams Now = S08ConceptPasteAnim::Params(AnimSpec, Live, false, T);
+    for (int32 I = 0; I < AnimSpec.Lanterns.Num() && I < S08ConceptPasteSpec::MaxAnimLanterns; ++I) {
+      if (!AnimSpec.Lanterns[I].LightId.IsEmpty()) {
+        Now.LanternFlicker[I] = FMath::Min(Now.LanternFlicker[I] * PulseMultiplierFor(AnimSpec.Lanterns[I].LightId, T), 1.6f);
+      }
+    }
     for (const FPasteMid& P : PasteMids) {
       UMaterialInstanceDynamic* Mid = P.Mid.Get();
       if (!Mid) continue;

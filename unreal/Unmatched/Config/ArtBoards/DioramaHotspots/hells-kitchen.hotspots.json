@@ -1,0 +1,193 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "hells-kitchen",
+  "profileId": "hells-kitchen-authored",
+  "mapKey": "HELLSKITCHEN",
+  "musicKey": "SOHO",
+  "frameHalf": [
+    469.7,
+    312.7
+  ],
+  "hotspots": [
+    {
+      "id": "hs-hk-neon",
+      "labelRu": "Багровый неон",
+      "labelEn": "Crimson Neon Sign",
+      "objectDesc": "Яркая красная неоновая вывеска на северном фасаде (lantern-1)",
+      "loc": [
+        -10.0,
+        -390.0,
+        40.0
+      ],
+      "radiusUU": 64.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_CrimsonZap",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.5,
+        0.55,
+        0.48
+      ],
+      "burstDurationS": 1.2,
+      "sfxBankId": "DIO-NEON-BUZZ",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-1"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.4937,
+        0.1186
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-ELECTRIC-ZAP",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "hs-hk-josies",
+        "pulseLightIds": [
+          "lantern-1"
+        ],
+        "noteRu": "Неоновая трубка искрит замыканием и перемаргивается с Josie's Bar!"
+      }
+    },
+    {
+      "id": "hs-hk-josies",
+      "labelRu": "Вывеска Josie's Bar",
+      "labelEn": "Josie's Bar Neon",
+      "objectDesc": "Культовая светящаяся вывеска «JOSIE'S BAR» в западном переулке",
+      "loc": [
+        -545.0,
+        15.0,
+        35.0
+      ],
+      "radiusUU": 60.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.2,
+        1.8,
+        0.6
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-NEON-BUZZ",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-2"
+      ],
+      "combatReactive": false,
+      "screenUV": [
+        0.1247,
+        0.4905
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_LeafFlurry",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-BIRD-FLUTTER",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-2"
+        ],
+        "noteRu": "Неон бара мигает, с крыши срывается стая ночных голубей"
+      }
+    },
+    {
+      "id": "hs-hk-corner-e",
+      "labelRu": "Угловая витрина",
+      "labelEn": "East Tenement Corner",
+      "objectDesc": "Оранжевый свет витрины и уличный угол справа (lantern-3)",
+      "loc": [
+        585.0,
+        190.0,
+        35.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.3,
+        1.7,
+        0.5
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-LANTERN-CLINK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-3"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.9212,
+        0.6735
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ElectricZap",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-CAR-HORN-SHORT",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-3"
+        ],
+        "noteRu": "Витрина вспыхивает под короткий клаксон ночного такси на перекрёстке"
+      }
+    },
+    {
+      "id": "hs-hk-grate",
+      "labelRu": "Паровая решётка",
+      "labelEn": "NYC Steam Grate",
+      "objectDesc": "Мокрый тротуар и люк теплотрассы у южной кромки",
+      "loc": [
+        150.0,
+        405.0,
+        12.0
+      ],
+      "radiusUU": 64.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+      "burstScale": 1.15,
+      "burstColor": [
+        0.92,
+        0.94,
+        1.0
+      ],
+      "burstDurationS": 1.9,
+      "sfxBankId": "DIO-STEAM-HISS",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.6134,
+        0.9365
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
+        "burstScale": 1.67,
+        "sfxBankId": "AMB-SARPEDON-CHAIN",
+        "secondarySfxBankId": "DIO-STEAM-HISS",
+        "secondaryDelayMs": 220,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Мощный столб горячего нью-йоркского пара вырывается под грохот люка!"
+      }
+    }
+  ]
+}

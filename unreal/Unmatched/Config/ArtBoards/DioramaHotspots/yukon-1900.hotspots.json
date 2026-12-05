@@ -1,0 +1,193 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "yukon-1900",
+  "profileId": "yukon-1900-klondike",
+  "mapKey": "YUKON1900",
+  "musicKey": "SHERWOODFOREST",
+  "frameHalf": [
+    469.7,
+    271.3
+  ],
+  "hotspots": [
+    {
+      "id": "hs-y19-cabin-nw",
+      "labelRu": "Изба золотоискателей",
+      "labelEn": "Klondike Log Cabin",
+      "objectDesc": "Заснеженная бревенчатая изба с тёплыми окнами (lantern-2)",
+      "loc": [
+        -385.0,
+        -375.0,
+        42.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.88,
+        0.88,
+        0.92
+      ],
+      "burstDurationS": 1.9,
+      "sfxBankId": "DIO-CHIMNEY-PUFF",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-2"
+      ],
+      "combatReactive": false,
+      "screenUV": [
+        0.2483,
+        0.115
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-GOLD-CLINK",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-2"
+        ],
+        "noteRu": "Труба пыхтит искрами, а из избы доносится весёлый звон золотых монет"
+      }
+    },
+    {
+      "id": "hs-y19-assay-ne",
+      "labelRu": "Пробирная палата",
+      "labelEn": "Assay Office",
+      "objectDesc": "Светящийся сруб пробирной конторы Клондайка (lantern-1)",
+      "loc": [
+        330.0,
+        -355.0,
+        35.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.1,
+        2.3,
+        0.8
+      ],
+      "burstDurationS": 1.5,
+      "sfxBankId": "DIO-GOLD-CLINK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-1"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.7162,
+        0.1379
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-BELL-TOLL",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-1"
+        ],
+        "noteRu": "Взвешивание крупного самородка Клондайка под удар станционного колокола!"
+      }
+    },
+    {
+      "id": "hs-y19-trestle",
+      "labelRu": "Железнодорожный мост",
+      "labelEn": "Railroad Trestle",
+      "objectDesc": "Заснеженная деревянная ж/д эстакада и рельсы слева",
+      "loc": [
+        -545.0,
+        20.0,
+        25.0
+      ],
+      "radiusUU": 60.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.92,
+        0.95,
+        1.0
+      ],
+      "burstDurationS": 1.9,
+      "sfxBankId": "DIO-STEAM-HISS",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": true,
+      "screenUV": [
+        0.1095,
+        0.5026
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-WOOD-CREAK",
+        "secondarySfxBankId": "DIO-STEAM-HISS",
+        "secondaryDelayMs": 260,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Скрип промёрзших шпал и мощный выхлоп пара невидимого паровоза"
+      }
+    },
+    {
+      "id": "hs-y19-minehead",
+      "labelRu": "Шахтный копёр",
+      "labelEn": "Mine Headframe",
+      "objectDesc": "Деревянная вышка прииска с фонарём справа",
+      "loc": [
+        605.0,
+        -105.0,
+        35.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.0,
+        2.0,
+        0.7
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-LANTERN-CLINK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-3"
+      ],
+      "combatReactive": false,
+      "screenUV": [
+        0.9214,
+        0.3686
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-SARPEDON-CHAIN",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-3"
+        ],
+        "noteRu": "Шахтный подъёмник звякает цепью и осыпает золотую породу"
+      }
+    }
+  ]
+}

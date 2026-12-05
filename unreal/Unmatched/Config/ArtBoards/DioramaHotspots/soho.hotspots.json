@@ -1,0 +1,191 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "soho",
+  "profileId": "soho-authored",
+  "mapKey": "SOHO",
+  "musicKey": "SOHO",
+  "frameHalf": [
+    469.7,
+    312.7
+  ],
+  "hotspots": [
+    {
+      "id": "hs-soho-tavern",
+      "labelRu": "Вывеска таверны",
+      "labelEn": "Victorian Tavern Awning",
+      "objectDesc": "Тёплая освещённая вывеска и козырёк викторианской таверны на севере (lantern-1)",
+      "loc": [
+        -35.0,
+        -365.0,
+        34.0
+      ],
+      "radiusUU": 40.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+      "burstScale": 1.15,
+      "burstColor": [
+        3.2,
+        2.2,
+        0.8
+      ],
+      "burstDurationS": 1.5,
+      "sfxBankId": "DIO-CHIMNEY-PUFF",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-1"
+      ],
+      "combatReactive": false,
+      "screenUV": [
+        0.478,
+        0.1439
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+        "burstScale": 1.67,
+        "sfxBankId": "AMB-SOHO-CHIME",
+        "secondarySfxBankId": "DIO-CHIMNEY-PUFF",
+        "secondaryDelayMs": 260,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-1"
+        ],
+        "noteRu": "Вспышка золотых искр над таверной и торжественный бой Вестминстерских курантов!"
+      }
+    },
+    {
+      "id": "hs-soho-lamp-w",
+      "labelRu": "Фонарь лавки Сохо",
+      "labelEn": "West Shopfront Lamp",
+      "objectDesc": "Тёплый уличный фонарь и освещённая витрина у западного фасада",
+      "loc": [
+        -508.0,
+        15.0,
+        35.0
+      ],
+      "radiusUU": 30.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        2.9,
+        2.0,
+        0.7
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-LANTERN-CLINK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": true,
+      "screenUV": [
+        0.1502,
+        0.4905
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-SOHO-CARRIAGE",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Стук дверного молотка в тумане под цокот проезжающего кэба"
+      }
+    },
+    {
+      "id": "hs-soho-lamp-e",
+      "labelRu": "Восточный газовый фонарь",
+      "labelEn": "East Corner Gaslamp",
+      "objectDesc": "Яркий газовый фонарь у правого кирпичного угла (lantern-2/3)",
+      "loc": [
+        625.0,
+        210.0,
+        35.0
+      ],
+      "radiusUU": 65.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.0,
+        2.0,
+        0.7
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-STEAM-HISS",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-3",
+        "lantern-2"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.9523,
+        0.6955
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-LANTERN-CLINK",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-3",
+          "lantern-2"
+        ],
+        "noteRu": "Газовый рожок вспыхивает искрами с шипением лондонского вентиля"
+      }
+    },
+    {
+      "id": "hs-soho-rowboat",
+      "labelRu": "Лодка на Темзе",
+      "labelEn": "Thames Rowboat",
+      "objectDesc": "Деревянная шлюпка, покачивающаяся у южной пристани Темзы",
+      "loc": [
+        155.0,
+        385.0,
+        8.0
+      ],
+      "radiusUU": 60.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.8,
+        0.9,
+        1.05
+      ],
+      "burstDurationS": 1.4,
+      "sfxBankId": "DIO-WATER-SPLASH",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.6163,
+        0.9147
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-SOHO-FOGHORN",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Лодка качается на волне под протяжный гудок баржи в тумане"
+      }
+    }
+  ]
+}

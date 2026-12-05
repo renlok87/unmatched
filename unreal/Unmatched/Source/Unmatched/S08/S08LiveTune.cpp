@@ -22,6 +22,7 @@ const TCHAR* S08LiveActionName(ES08LiveAction Action) {
     case ES08LiveAction::TunerReset: return TEXT("tunerReset");
     case ES08LiveAction::TunerPanel: return TEXT("tunerPanel");
     case ES08LiveAction::ArtView: return TEXT("artView");
+    case ES08LiveAction::Hotspot: return TEXT("hotspot");
     default: return TEXT("none");
   }
 }
@@ -104,7 +105,8 @@ bool FS08LiveCommand::Parse(const FString& Text, int32 FileSeq, FS08LiveCommand&
   }
   for (ES08LiveAction A : {ES08LiveAction::Reload, ES08LiveAction::Shot, ES08LiveAction::State, ES08LiveAction::Quit,
                            ES08LiveAction::Tune, ES08LiveAction::TunerState, ES08LiveAction::TunerSave,
-                           ES08LiveAction::TunerReset, ES08LiveAction::TunerPanel, ES08LiveAction::ArtView}) {
+                           ES08LiveAction::TunerReset, ES08LiveAction::TunerPanel, ES08LiveAction::ArtView,
+                           ES08LiveAction::Hotspot}) {
     if (Action == S08LiveActionName(A)) Out.Action = A;
   }
   if (Out.Action == ES08LiveAction::None) {
@@ -177,6 +179,13 @@ bool FS08LiveCommand::Parse(const FString& Text, int32 FileSeq, FS08LiveCommand&
       if (Root->HasField(Names[I]) && LiveBool(Root, Names[I], B, OutErrors)) *Slots[I] = B ? 1 : 0;
     }
   }
+  if (Out.Action == ES08LiveAction::Hotspot) {
+    LiveString(Root, TEXT("hotspot"), Out.Hotspot, OutErrors);
+    if (Out.Hotspot.IsEmpty()) LiveString(Root, TEXT("id"), Out.Hotspot, OutErrors);
+    if (Out.Hotspot.IsEmpty()) LiveString(Root, TEXT("target"), Out.Hotspot, OutErrors);
+    Out.Hotspot = Out.Hotspot.TrimStartAndEnd();
+    if (Out.Hotspot.IsEmpty()) Out.Hotspot = TEXT("all");
+  }
   if (Out.Action == ES08LiveAction::Reload) {
     LiveString(Root, TEXT("profiles"), Out.ProfilesPath, OutErrors);
     LiveString(Root, TEXT("envDir"), Out.EnvDir, OutErrors);
@@ -204,6 +213,8 @@ bool FS08LiveCommand::Parse(const FString& Text, int32 FileSeq, FS08LiveCommand&
       Out.OutDir = LiveNormalizeDir(Out.OutDir);
     }
     LiveString(Root, TEXT("tag"), Out.Tag, OutErrors);
+    LiveString(Root, TEXT("hotspot"), Out.Hotspot, OutErrors);
+    Out.Hotspot = Out.Hotspot.TrimStartAndEnd();
     LiveNumber(Root, TEXT("warmup"), 0.0f, 600.0f, Out.Warmup, OutErrors);
     LiveNumber(Root, TEXT("settle"), 0.0f, 120.0f, Out.Settle, OutErrors);
     LiveNumber(Root, TEXT("measure"), 0.0f, 120.0f, Out.Measure, OutErrors);

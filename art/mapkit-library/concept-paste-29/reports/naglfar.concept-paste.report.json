@@ -210,6 +210,33 @@
     "waterVel": [
       6.5,
       1.8
+    ],
+    "waterYMinPx": 760.0,
+    "waterFlanksDisabled": true,
+    "waterLumMin": 0.015,
+    "waterLumMinHigh": 0.045,
+    "waterLumMax": 0.2,
+    "waterLumMaxHigh": 0.26,
+    "waterRMax": 0.065,
+    "waterRMaxHigh": 0.095,
+    "waterBlueDiffMin": 0.025,
+    "waterBlueDiffHigh": 0.065,
+    "waterErodePx": 5,
+    "waterBlurSigma": 1.5,
+    "waterMinArea": 0.001,
+    "waterExcludeRects": [
+      [
+        -400.0,
+        -300.0,
+        460.0,
+        1300.0
+      ],
+      [
+        -400.0,
+        -300.0,
+        2400.0,
+        460.0
+      ]
     ]
   },
   "mistColorSrgb": "#0D272D",
@@ -267,17 +294,17 @@
         1024
       ],
       "linear": true,
-      "sha256": "be60f1604590d761798a604b585d9da01c57deb0f47e6b9653799468ea05291f",
-      "bytes": 387790,
+      "sha256": "ebebf2a399263e2cc531ff4181e34f5a044c369914780641a7595cc2be2e9937",
+      "bytes": 86100,
       "channelMax": {
         "R": 1.0,
-        "G": 1.0,
+        "G": 0.0,
         "B": 0.0,
         "A": 1.0
       },
       "channelMean": {
-        "R": 0.1437,
-        "G": 0.219,
+        "R": 0.0487,
+        "G": 0.0,
         "B": 0.0,
         "A": 1.0
       }
@@ -481,20 +508,6 @@
             1.8
           ],
           "ampPx": 1.1
-        },
-        {
-          "id": "water-flanks",
-          "rectPx": [
-            -180,
-            120,
-            2280,
-            760
-          ],
-          "velocityPx": [
-            2.93,
-            4.38
-          ],
-          "ampPx": 0.95
         }
       ]
     }
@@ -513,5 +526,5 @@
     "plateB_alpha_cut_ok": true
   },
   "checksPassed": true,
-  "seconds": 37.06
+  "seconds": 32.3
 }

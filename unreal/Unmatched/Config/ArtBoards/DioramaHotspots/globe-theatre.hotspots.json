@@ -1,0 +1,187 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "globe-theatre",
+  "profileId": "globe-theatre-authored",
+  "mapKey": "GLOBETHEATRE",
+  "musicKey": "SOHO",
+  "frameHalf": [
+    469.7,
+    312.7
+  ],
+  "hotspots": [
+    {
+      "id": "hs-globe-stage",
+      "labelRu": "Авансцена и кулисы",
+      "labelEn": "Backstage Arch",
+      "objectDesc": "Светящийся портал сцены под балдахином на севере (lantern-1/2)",
+      "loc": [
+        20.0,
+        -390.0,
+        35.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.2,
+        2.4,
+        1.0
+      ],
+      "burstDurationS": 1.5,
+      "sfxBankId": "DIO-WOOD-CREAK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-2",
+        "lantern-1"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.5125,
+        0.1224
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-LUTE-CHORD",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-1",
+          "lantern-2"
+        ],
+        "noteRu": "Вспышка всей театральной рампы и триумфальный аккорд лютни!"
+      }
+    },
+    {
+      "id": "hs-globe-balcony-w",
+      "labelRu": "Западный канделябр",
+      "labelEn": "West Stage Candelabra",
+      "objectDesc": "Пылающий напольный канделябр у западной галереи театра",
+      "loc": [
+        -518.0,
+        170.0,
+        32.0
+      ],
+      "radiusUU": 40.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.0,
+        1.9,
+        0.6
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-TORCH-FLARE",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.1294,
+        0.6538
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-WOOD-CREAK",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "hs-globe-balcony-e",
+        "pulseLightIds": [],
+        "noteRu": "Пламя канделябра вспыхивает и перекидывает искру в восточную ложу!"
+      }
+    },
+    {
+      "id": "hs-globe-balcony-e",
+      "labelRu": "Восточный канделябр",
+      "labelEn": "East Stage Candelabra",
+      "objectDesc": "Пылающий напольный канделябр у восточной галереи театра",
+      "loc": [
+        518.0,
+        170.0,
+        32.0
+      ],
+      "radiusUU": 40.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.0,
+        1.9,
+        0.6
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-LANTERN-CLINK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": true,
+      "screenUV": [
+        0.8706,
+        0.6538
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-LUTE-CHORD",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Сценический светильник разбрасывает золотые искры под перебор лютни"
+      }
+    },
+    {
+      "id": "hs-globe-props",
+      "labelRu": "Сундук реквизита",
+      "labelEn": "Stage Prop Crates",
+      "objectDesc": "Театральные ящики и реквизит у юго-западного входа",
+      "loc": [
+        -290.0,
+        385.0,
+        20.0
+      ],
+      "radiusUU": 62.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.95,
+        0.9,
+        0.8
+      ],
+      "burstDurationS": 1.9,
+      "sfxBankId": "DIO-WOOD-CREAK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.2813,
+        0.9074
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-GOLD-CLINK",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Из реквизитного сундука вылетает облако театральной пудры и золотой звон"
+      }
+    }
+  ]
+}

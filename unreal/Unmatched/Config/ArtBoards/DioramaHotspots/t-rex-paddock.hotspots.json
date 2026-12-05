@@ -1,0 +1,189 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "t-rex-paddock",
+  "profileId": "t-rex-paddock-authored",
+  "mapKey": "TREXPADDOCK",
+  "musicKey": "SARPEDON",
+  "frameHalf": [
+    469.7,
+    271.3
+  ],
+  "hotspots": [
+    {
+      "id": "hs-trex-fence",
+      "labelRu": "Пробитый электрозабор",
+      "labelEn": "Breached Steel Fence",
+      "objectDesc": "Разорванные высоковольтные тросы забора на севере",
+      "loc": [
+        -80.0,
+        -355.0,
+        35.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ElectricZap",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.8,
+        2.5,
+        3.6
+      ],
+      "burstDurationS": 1.2,
+      "sfxBankId": "DIO-ELECTRIC-ZAP",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": true,
+      "screenUV": [
+        0.4476,
+        0.1379
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-BASKERVILLEMANOR-THUNDER",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Обрыв кабеля взрывается синей дугой под оглушительный раскат грома!"
+      }
+    },
+    {
+      "id": "hs-trex-suv",
+      "labelRu": "Внедорожник Explorer",
+      "labelEn": "Jurassic Explorer SUV",
+      "objectDesc": "Стоящий на колёсах жёлто-зелёный Ford Explorer со светящимися фарами слева (lantern-2)",
+      "loc": [
+        -565.0,
+        130.0,
+        25.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ElectricZap",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.0,
+        2.6,
+        0.8
+      ],
+      "burstDurationS": 1.2,
+      "sfxBankId": "DIO-CAR-HORN-SHORT",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-2"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.0833,
+        0.6208
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-CAR-HORN-SHORT",
+        "secondarySfxBankId": "DIO-DINO-RUMBLE",
+        "secondaryDelayMs": 440,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-2"
+        ],
+        "noteRu": "Фары мигают, гудок внедорожника будит грозный рёв Ти-Рекса!"
+      }
+    },
+    {
+      "id": "hs-trex-shelter",
+      "labelRu": "Аварийный бункер",
+      "labelEn": "Emergency Floodlight",
+      "objectDesc": "Бетонное укрытие с тёплым аварийным прожектором справа (lantern-1)",
+      "loc": [
+        595.0,
+        -120.0,
+        30.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.2,
+        2.4,
+        0.9
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-KLAXON-BEEP",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-1"
+      ],
+      "combatReactive": false,
+      "screenUV": [
+        0.9121,
+        0.3578
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_ElectricZap",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-ELECTRIC-ZAP",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-1"
+        ],
+        "noteRu": "Аварийный прожектор мигает, выхватывая струи тропического ливня"
+      }
+    },
+    {
+      "id": "hs-trex-puddle",
+      "labelRu": "Дрожащая лужа",
+      "labelEn": "Tremor Puddle",
+      "objectDesc": "Дождевая лужа на южной дороге парка",
+      "loc": [
+        -100.0,
+        355.0,
+        8.0
+      ],
+      "radiusUU": 66.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.75,
+        0.95,
+        1.15
+      ],
+      "burstDurationS": 1.4,
+      "sfxBankId": "DIO-WATER-SPLASH",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": true,
+      "screenUV": [
+        0.4221,
+        0.8965
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-DINO-RUMBLE",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Концентрическая рябь вздымается от тяжёлой поступи Ти-Рекса!"
+      }
+    }
+  ]
+}

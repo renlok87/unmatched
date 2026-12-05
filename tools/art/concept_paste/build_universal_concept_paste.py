@@ -71,14 +71,103 @@ LUMA_W = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
 #           "foliage" (forest/garden/trees -> G masked strictly to foliage canopies only, never walls)
 # waterMode: "none" | "south-river" | "canals" | "cascade" | "brook"
 MAP_ANIM_PROFILES: dict[str, dict] = {
-    "soho": {"windMode": "none", "waterMode": "south-river", "mistOpacity": 0.17, "waterVel": [5.5, 0.4]},
+    "soho": {
+        "windMode": "none",
+        "waterMode": "south-river",
+        "mistOpacity": 0.17,
+        "waterVel": [5.5, 0.4],
+        "waterYMinPx": 864.0,
+        "waterLumMin": 0.02,
+        "waterLumMinHigh": 0.06,
+        "waterLumMax": 0.65,
+        "waterLumMaxHigh": 0.85,
+        "waterBlueDiffMin": -0.04,
+        "waterBlueDiffHigh": 0.03,
+        "waterClosePx": 5,
+        "waterErodePx": 3,
+        "waterBlurSigma": 1.5,
+        "waterExcludeRects": [
+            [820.0, 835.0, 922.0, 914.0],    # central stone harbor steps
+            [906.0, 835.0, 1000.0, 972.0],   # central wooden jetty pier
+            [1236.0, 845.0, 1288.0, 895.0],  # east wooden pier ladder
+        ],
+        "waterExcludeEllipses": [
+            [1116.0, 882.0, 82.0, 38.0],     # Thames wooden rowboat
+        ],
+    },
     "venice": {"windMode": "none", "waterMode": "canals", "mistOpacity": 0.10, "waterVel": [4.5, 1.2]},
     "baskerville-manor": {"windMode": "foliage", "waterMode": "none", "mistOpacity": 0.18, "windAmp": 0.34},
     "sherwood-forest": {"windMode": "foliage", "waterMode": "brook", "mistOpacity": 0.14, "windAmp": 0.36, "waterVel": [5.0, 2.5]},
-    "azuchi-castle": {"windMode": "foliage", "waterMode": "canals", "mistOpacity": 0.12, "windAmp": 0.36, "waterVel": [4.0, 1.0], "blossom": True},
+    "azuchi-castle": {
+        "windMode": "foliage",
+        "waterMode": "canals",
+        "mistOpacity": 0.12,
+        "windAmp": 0.36,
+        "waterVel": [4.0, 1.0],
+        "blossom": True,
+        "blossomOnly": True,
+        "blossomTight": True,
+        "windYMaxPx": 855.0,
+        "windErodePx": 2,
+        "windBlurSigma": 1.8,
+        "windExcludeRects": [
+            [420.0, -300.0, 1500.0, 420.0],  # north wall, Torii, north stone bastions
+            [165.0, 265.0, 350.0, 500.0],    # west gray-tile gatehouse roof
+            [1575.0, 265.0, 1840.0, 565.0],  # east gray-tile gatehouse roof & right eave
+        ],
+        "waterYMinPx": 900.0,
+        "waterLumMin": 0.02,
+        "waterLumMinHigh": 0.06,
+        "waterLumMax": 0.24,
+        "waterLumMaxHigh": 0.30,
+        "waterRMax": 0.11,
+        "waterRMaxHigh": 0.15,
+        "waterBlueDiffMin": 0.03,
+        "waterBlueDiffHigh": 0.08,
+        "waterBluePurityMin": 0.38,
+        "waterBluePurityHigh": 0.52,
+        "waterErodePx": 4,
+        "waterBlurSigma": 1.5,
+        "waterMinArea": 0.0005,
+        "waterFlankPolyBounds": {
+            "westMaxX": [136.0, -0.08, 100.0],
+            "eastMinX": [1774.0, 0.08, 100.0],
+            "maxY": 640.0,
+        },
+        "waterExcludeRects": [
+            [1670.0, 440.0, 1850.0, 550.0],  # jutting right gray-tile roof eave
+        ],
+    },
     "globe-theatre": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.08},
-    "yukon": {"windMode": "foliage", "waterMode": "south-river", "mistOpacity": 0.16, "windAmp": 0.32, "waterVel": [8.0, 0.6]},
-    "yukon-1900": {"windMode": "foliage", "waterMode": "south-river", "mistOpacity": 0.16, "windAmp": 0.30, "waterVel": [7.5, 0.6]},
+    "yukon": {
+        "windMode": "foliage",
+        "waterMode": "south-river",
+        "mistOpacity": 0.16,
+        "windAmp": 0.32,
+        "waterVel": [8.0, 0.6],
+        "waterYMinPx": 824.0,
+        "waterYMaxPx": 970.0,
+        "waterLumMin": 0.04,
+        "waterLumMinHigh": 0.09,
+        "waterLumMax": 0.48,
+        "waterLumMaxHigh": 0.54,
+        "waterRMax": 0.21,
+        "waterRMaxHigh": 0.26,
+        "waterBlueDiffMin": 0.09,
+        "waterBlueDiffHigh": 0.15,
+        "waterBluePurityMin": 0.56,
+        "waterBluePurityHigh": 0.68,
+        "waterBlueOverGreenMin": 0.28,
+        "waterBlueOverGreenHigh": 0.40,
+        "waterClosePx": 5,
+        "waterErodePx": 4,
+        "waterBlurSigma": 1.5,
+        "waterExcludeEllipses": [
+            [634.0, 878.0, 34.0, 24.0],      # west snow-capped rock in river
+            [1310.0, 878.0, 28.0, 26.0],     # east snow-capped rock in river
+        ],
+    },
+    "yukon-1900": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.16},
     "heorot": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.12},
     "hanging-gardens": {"windMode": "foliage", "waterMode": "cascade", "mistOpacity": 0.13, "windAmp": 0.34, "waterVel": [0.8, 11.0]},
     "king-solomons-mine": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.16},
@@ -91,8 +180,51 @@ MAP_ANIM_PROFILES: dict[str, dict] = {
     "the-raft": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.16},
     "kaer-morhen": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.15},
     "fayrlund-forest": {"windMode": "foliage", "waterMode": "none", "mistOpacity": 0.16, "windAmp": 0.36},
-    "streets-of-novigrad": {"windMode": "none", "waterMode": "south-river", "mistOpacity": 0.14, "waterVel": [5.0, 0.5]},
-    "naglfar": {"windMode": "none", "waterMode": "canals", "mistOpacity": 0.18, "waterVel": [6.5, 1.8]},
+    "streets-of-novigrad": {
+        "windMode": "none",
+        "waterMode": "south-river",
+        "mistOpacity": 0.14,
+        "waterVel": [5.0, 0.5],
+        "waterYMinPx": 956.0,
+        "waterLumMin": 0.015,
+        "waterLumMinHigh": 0.05,
+        "waterLumMax": 0.65,
+        "waterLumMaxHigh": 0.85,
+        "waterBlueDiffMin": 0.01,
+        "waterBlueDiffHigh": 0.06,
+        "waterErodePx": 3,
+        "waterBlurSigma": 1.5,
+        "waterExcludeRects": [
+            [858.0, 840.0, 1004.0, 988.0],   # central harbor steps (left flight)
+            [990.0, 840.0, 1110.0, 978.0],   # central wooden pier landing & posts
+        ],
+        "waterExcludeEllipses": [
+            [1280.0, 982.0, 138.0, 48.0],    # moored wooden rowboat
+        ],
+    },
+    "naglfar": {
+        "windMode": "none",
+        "waterMode": "canals",
+        "mistOpacity": 0.18,
+        "waterVel": [6.5, 1.8],
+        "waterYMinPx": 760.0,
+        "waterFlanksDisabled": True,
+        "waterLumMin": 0.015,
+        "waterLumMinHigh": 0.045,
+        "waterLumMax": 0.20,
+        "waterLumMaxHigh": 0.26,
+        "waterRMax": 0.065,
+        "waterRMaxHigh": 0.095,
+        "waterBlueDiffMin": 0.025,
+        "waterBlueDiffHigh": 0.065,
+        "waterErodePx": 5,
+        "waterBlurSigma": 1.5,
+        "waterMinArea": 0.001,
+        "waterExcludeRects": [
+            [-400.0, -300.0, 460.0, 1300.0],  # carved ice-dragon prow, NW shipwreck & left ice shelf
+            [-400.0, -300.0, 2400.0, 460.0],  # north ship superstructure & NW/NE shipwreck hulls
+        ],
+    },
     "sunnydale-high": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.10},
     "the-bronze": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.14},
     "santas-workshop": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.10},
@@ -1720,6 +1852,25 @@ def build_anim_and_lights(
     )
     anim_r = (halo * picked_halo_gate * smoothstep(14.0, 32.0, dist_frame)).astype(np.float32)
 
+    def _disk_struct(radius_px: int) -> np.ndarray:
+        r = max(1, int(radius_px))
+        yy, xx = np.ogrid[-r : r + 1, -r : r + 1]
+        return (xx * xx + yy * yy) <= (r * r)
+
+    def _geom_keep_mask(rects: list | None, ellipses: list | None, feather_px: float = 4.0) -> np.ndarray:
+        keep = np.ones((h, w), dtype=np.float32)
+        for rect in rects or ():
+            rx0, ry0, rx1, ry1 = (float(v) for v in rect)
+            dx = np.maximum(np.maximum(rx0 - FX, FX - rx1), 0.0)
+            dy = np.maximum(np.maximum(ry0 - FY, FY - ry1), 0.0)
+            dist = np.hypot(dx, dy)
+            keep *= smoothstep(0.0, feather_px, dist).astype(np.float32)
+        for ell in ellipses or ():
+            cx, cy, rx, ry = (float(v) for v in ell)
+            nrm = np.hypot((FX - cx) / max(rx, 1.0), (FY - cy) / max(ry, 1.0))
+            keep *= smoothstep(1.0, 1.0 + feather_px / max(min(rx, ry), 1.0), nrm).astype(np.float32)
+        return keep
+
     # --- G channel: STRICT foliage-only wind sway (EXACT ZERO on all buildings/walls/stone/indoor maps!) ---
     if wind_mode == "foliage":
         green_dom = (
@@ -1729,27 +1880,50 @@ def build_anim_and_lights(
             * smoothstep(0.04, 0.12, lum)
             * (1.0 - smoothstep(0.55, 0.78, lum))
         ).astype(np.float32)
-        foliage = green_dom
+        foliage = np.zeros((h, w), dtype=np.float32) if prof.get("blossomOnly") else green_dom
         if prof.get("blossom"):
-            # Cherry blossoms / autumn maple crowns on Azuchi Castle (pink/magenta-red crowns away from warm brick)
-            blossom = (
-                smoothstep(0.08, 0.22, r_ch - g_ch)
-                * smoothstep(0.03, 0.16, b_ch - g_ch * 0.75)
-                * smoothstep(0.18, 0.35, sat)
-                * smoothstep(0.28, 0.55, lum)
-                * (1.0 - smoothstep(0.76, 0.90, lum))
-            ).astype(np.float32)
+            if prof.get("blossomTight"):
+                # True pink/rose/magenta sakura blossoms ONLY (green strictly lowest channel; rejects gray roofs, stone, warm brown)
+                blossom = (
+                    smoothstep(0.06, 0.13, r_ch - g_ch)
+                    * smoothstep(0.02, 0.065, b_ch - g_ch)
+                    * smoothstep(-0.04, 0.02, r_ch - b_ch)
+                    * smoothstep(0.09, 0.18, sat)
+                    * smoothstep(0.14, 0.26, lum)
+                    * (1.0 - smoothstep(0.68, 0.84, lum))
+                ).astype(np.float32)
+            else:
+                # Cherry blossoms / autumn maple crowns (pink/magenta-red crowns away from warm brick)
+                blossom = (
+                    smoothstep(0.08, 0.22, r_ch - g_ch)
+                    * smoothstep(0.03, 0.16, b_ch - g_ch * 0.75)
+                    * smoothstep(0.18, 0.35, sat)
+                    * smoothstep(0.28, 0.55, lum)
+                    * (1.0 - smoothstep(0.76, 0.90, lum))
+                ).astype(np.float32)
             foliage = np.maximum(foliage, blossom)
         # Morphological clean + soft feather, strictly outside frame and away from lantern cores
         fol_bin = ndimage.binary_opening(foliage > 0.25, structure=np.ones((5, 5)))
-        fol_clean = foliage * ndimage.gaussian_filter(fol_bin.astype(np.float32), sigma=4.0)
+        wind_erode = int(prof.get("windErodePx", 0))
+        wind_blur = float(prof.get("windBlurSigma", 4.0))
+        if wind_erode > 0:
+            fol_bin = ndimage.binary_erosion(fol_bin, structure=_disk_struct(wind_erode))
+        fol_clean = foliage * ndimage.gaussian_filter(fol_bin.astype(np.float32), sigma=wind_blur)
         anim_g = (
             fol_clean
             * smoothstep(55.0 * scale, 115.0 * scale, dist_frame).astype(np.float32)
             * (1.0 - 0.95 * np.clip(halo * 2.0, 0.0, 1.0))
             * valid_src.astype(np.float32)
         ).astype(np.float32)
-        anim_g = np.clip(ndimage.gaussian_filter(anim_g, sigma=4.0), 0.0, 1.0).astype(np.float32)
+        anim_g = np.clip(ndimage.gaussian_filter(anim_g, sigma=wind_blur), 0.0, 1.0).astype(np.float32)
+        if prof.get("blossomTight"):
+            # Re-gate after blur so sakura wind never bleeds onto adjacent gray roof tiles or stonework
+            anim_g *= smoothstep(0.04, 0.10, r_ch - g_ch).astype(np.float32) * smoothstep(0.005, 0.035, b_ch - g_ch).astype(np.float32)
+        if prof.get("windYMaxPx") is not None:
+            wy_max = float(prof["windYMaxPx"])
+            anim_g *= (1.0 - smoothstep(wy_max - 6.0, wy_max, FY)).astype(np.float32)
+        if prof.get("windExcludeRects"):
+            anim_g *= _geom_keep_mask(prof.get("windExcludeRects"), None, feather_px=4.0)
     else:
         # Architectural / stone / brick / indoor / metal maps: ZERO UV wind distortion!
         anim_g = np.zeros((h, w), dtype=np.float32)
@@ -1781,38 +1955,119 @@ def build_anim_and_lights(
     water_rgba: np.ndarray | None = None
     flow_spec: dict | None = None
     if water_mode != "none":
+        w_bdiff_lo = float(prof.get("waterBlueDiffMin", -0.015))
+        w_bdiff_hi = float(prof.get("waterBlueDiffHigh", 0.065))
+        w_lum_lo = float(prof.get("waterLumMin", 0.03))
+        w_lum_lo_hi = float(prof.get("waterLumMinHigh", w_lum_lo + 0.07))
+        w_lum_hi = float(prof.get("waterLumMax", 0.46))
+        w_lum_hi_hi = float(prof.get("waterLumMaxHigh", 0.72))
+
         # Water color detector: cool/blue/teal/slate water surfaces (strictly rejects warm brick/stone/gold!)
         cool_water = (
-            smoothstep(-0.015, 0.065, b_ch - r_ch)
+            smoothstep(w_bdiff_lo, w_bdiff_hi, b_ch - r_ch)
             * (1.0 - smoothstep(0.08, 0.22, r_ch - g_ch))
-            * smoothstep(0.03, 0.10, lum)
-            * (1.0 - smoothstep(0.46, 0.72, lum))
+            * smoothstep(w_lum_lo, w_lum_lo_hi, lum)
+            * (1.0 - smoothstep(w_lum_hi, w_lum_hi_hi, lum))
             * smoothstep(14.0, 32.0, dist_frame).astype(np.float32)
             * (1.0 - np.clip(halo * 1.8, 0.0, 1.0))
             * valid_src.astype(np.float32)
         ).astype(np.float32)
+        if prof.get("waterRMax") is not None:
+            r_lo = float(prof["waterRMax"])
+            r_hi = float(prof.get("waterRMaxHigh", r_lo + 0.04))
+            cool_water *= (1.0 - smoothstep(r_lo, r_hi, r_ch)).astype(np.float32)
+        if prof.get("waterBluePurityMin") is not None:
+            bp_lo = float(prof["waterBluePurityMin"])
+            bp_hi = float(prof.get("waterBluePurityHigh", bp_lo + 0.14))
+            b_purity = (b_ch - r_ch) / np.maximum(b_ch, 0.05)
+            cool_water *= smoothstep(bp_lo, bp_hi, b_purity).astype(np.float32)
+        if prof.get("waterBlueOverGreenMin") is not None:
+            bg_lo = float(prof["waterBlueOverGreenMin"])
+            bg_hi = float(prof.get("waterBlueOverGreenHigh", bg_lo + 0.12))
+            bg_purity = (b_ch - g_ch) / np.maximum(b_ch, 0.05)
+            cool_water *= smoothstep(bg_lo, bg_hi, bg_purity).astype(np.float32)
+
         w_bin = ndimage.binary_opening(cool_water > 0.22, structure=np.ones((5, 5)))
-        w_clean = np.clip(ndimage.gaussian_filter(cool_water * w_bin.astype(np.float32), sigma=4.0), 0.0, 1.0)
+        w_close = int(prof.get("waterClosePx", 0))
+        w_erode = int(prof.get("waterErodePx", 0))
+        w_blur = float(prof.get("waterBlurSigma", 4.0))
+        if w_close > 0:
+            w_bin = ndimage.binary_closing(w_bin, structure=_disk_struct(w_close))
+        if w_erode > 0:
+            w_bin = ndimage.binary_erosion(w_bin, structure=_disk_struct(w_erode))
+        # When w_close filled tiny specular/foam flecks inside the water body, use smoothed binary core
+        w_src = np.maximum(cool_water, 0.85 * w_bin.astype(np.float32)) if w_close > 0 else cool_water
+        w_clean = np.clip(ndimage.gaussian_filter(w_src * w_bin.astype(np.float32), sigma=w_blur), 0.0, 1.0)
+        if w_erode > 0 and w_close == 0:
+            # Post-blur shoreline color guardrail: never smear flow onto bright icebergs, snowbanks, or roofs
+            w_clean *= (1.0 - smoothstep(w_lum_hi, w_lum_hi_hi, lum)).astype(np.float32)
+            if prof.get("waterRMax") is not None:
+                r_lo = float(prof["waterRMax"])
+                r_hi = float(prof.get("waterRMaxHigh", r_lo + 0.04))
+                w_clean *= (1.0 - smoothstep(r_lo, r_hi, r_ch)).astype(np.float32)
+        elif w_erode > 0 and w_close > 0:
+            # Keep hard shoreline guard on outer perimeter (allow tiny interior water glints to flow cleanly)
+            w_clean *= (1.0 - smoothstep(max(w_lum_hi, 0.50), max(w_lum_hi_hi, 0.56), lum)).astype(np.float32)
+            if prof.get("waterRMax") is not None:
+                r_lo = float(prof["waterRMax"])
+                r_hi = float(prof.get("waterRMaxHigh", r_lo + 0.04))
+                w_clean *= (1.0 - smoothstep(r_lo, r_hi, r_ch)).astype(np.float32)
+
+        geom_keep = _geom_keep_mask(prof.get("waterExcludeRects"), prof.get("waterExcludeEllipses"), feather_px=4.0)
+        w_clean = (w_clean * geom_keep).astype(np.float32)
 
         vel = prof.get("waterVel", [5.5, 1.0])
         regions: list[dict] = []
         wr = np.zeros((h, w), dtype=np.float32)
         wg = np.zeros((h, w), dtype=np.float32)
+        min_area_r = float(prof.get("waterMinArea", 0.004 if water_mode == "south-river" else 0.003))
+        min_area_g = float(prof.get("waterMinArea", 0.003))
 
         if water_mode == "south-river":
-            zone0 = (FY >= 720.0) & (FY <= 1120.0) & (FX >= -100.0) & (FX <= 2020.0)
-            wr = (w_clean * zone0.astype(np.float32)).astype(np.float32)
-            if float((wr > 0.2).mean()) >= 0.004:
+            y_min = float(prof.get("waterYMinPx", 720.0))
+            y_max = float(prof.get("waterYMaxPx", 1120.0))
+            z0_w = (
+                smoothstep(y_min - 2.0, y_min + 4.0, FY)
+                * (1.0 - smoothstep(y_max - 4.0, y_max + 2.0, FY))
+                * ((FX >= -100.0) & (FX <= 2020.0)).astype(np.float64)
+            ).astype(np.float32)
+            wr = (w_clean * z0_w).astype(np.float32)
+            if float((wr > 0.2).mean()) >= min_area_r:
                 regions.append({"id": "river-south", "rectPx": [-100, 720, 2120, 400], "velocityPx": [float(vel[0]), float(vel[1])], "ampPx": 1.05})
         elif water_mode == "canals":
             # Region 0: south canal / harbor / sea; Region 1: west+east flank canals / sea
-            zone0 = (FY >= 700.0) & (FY <= 1140.0) & (FX >= -180.0) & (FX <= 2100.0)
-            zone1 = (FY >= 120.0) & (FY <= 880.0) & ((FX <= 560.0) | (FX >= 1360.0))
-            wr = (w_clean * zone0.astype(np.float32)).astype(np.float32)
-            wg = (w_clean * zone1.astype(np.float32)).astype(np.float32)
-            if float((wr > 0.2).mean()) >= 0.003:
+            y_min0 = float(prof.get("waterYMinPx", 700.0))
+            y_max0 = float(prof.get("waterYMaxPx", 1140.0))
+            z0_w = (
+                smoothstep(y_min0 - 2.0, y_min0 + 4.0, FY)
+                * (1.0 - smoothstep(y_max0 - 4.0, y_max0 + 2.0, FY))
+                * ((FX >= -180.0) & (FX <= 2100.0)).astype(np.float64)
+            ).astype(np.float32)
+            wr = (w_clean * z0_w).astype(np.float32)
+            if not prof.get("waterFlanksDisabled", False):
+                y_min1 = float(prof.get("waterFlanksYMinPx", 120.0))
+                poly = prof.get("waterFlankPolyBounds")
+                if poly:
+                    wx0, wslope, wy0 = (float(v) for v in poly["westMaxX"])
+                    ex0, eslope, ey0 = (float(v) for v in poly["eastMinX"])
+                    max_y1 = float(poly.get("maxY", 880.0))
+                    west_x = wx0 + wslope * (FY - wy0)
+                    east_x = ex0 + eslope * (FY - ey0)
+                    flank_x = np.maximum(
+                        1.0 - smoothstep(-4.0, 2.0, FX - west_x),
+                        smoothstep(-2.0, 4.0, FX - east_x),
+                    )
+                    z1_w = (
+                        smoothstep(y_min1 - 2.0, y_min1 + 4.0, FY)
+                        * (1.0 - smoothstep(max_y1 - 6.0, max_y1, FY))
+                        * flank_x
+                    ).astype(np.float32)
+                else:
+                    z1_w = ((FY >= y_min1) & (FY <= 880.0) & ((FX <= 560.0) | (FX >= 1360.0))).astype(np.float32)
+                wg = (w_clean * z1_w).astype(np.float32)
+            if float((wr > 0.2).mean()) >= min_area_r:
                 regions.append({"id": "water-south", "rectPx": [-180, 700, 2280, 440], "velocityPx": [float(vel[0]), float(vel[1])], "ampPx": 1.1})
-            if float((wg > 0.2).mean()) >= 0.003:
+            if float((wg > 0.2).mean()) >= min_area_g:
                 regions.append({"id": "water-flanks", "rectPx": [-180, 120, 2280, 760], "velocityPx": [round(float(vel[0]) * 0.45, 2), round(float(vel[1]) * 1.6 + 1.5, 2)], "ampPx": 0.95})
         elif water_mode == "cascade":
             zone0 = (FY >= 40.0) & (FY <= 1080.0) & (FX >= -80.0) & (FX <= 2000.0)

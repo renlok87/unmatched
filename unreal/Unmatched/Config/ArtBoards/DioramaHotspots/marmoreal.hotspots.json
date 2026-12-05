@@ -1,0 +1,197 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "marmoreal",
+  "profileId": "marmoreal-original",
+  "mapKey": "MARMOREAL",
+  "musicKey": "MARMOREAL",
+  "frameHalf": [
+    469.7,
+    312.7
+  ],
+  "hotspots": [
+    {
+      "id": "hs-marm-portal",
+      "labelRu": "Портальная арка",
+      "labelEn": "Marble Archway",
+      "objectDesc": "Центральная золотая арка и мраморная лестница (север)",
+      "loc": [
+        0.0,
+        -395.0,
+        30.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
+      "burstScale": 1.0,
+      "burstColor": [
+        2.6,
+        2.1,
+        0.95
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-ARCANE-CHIME",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "portal-glow"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.5,
+        0.1221
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-GONG-SOFT",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-nw",
+          "lantern-ne",
+          "lantern-w",
+          "lantern-e",
+          "portal-glow"
+        ],
+        "noteRu": "Три касания пробуждают золотую волну света по всем фонарям Мармореали"
+      }
+    },
+    {
+      "id": "hs-marm-lantern-w",
+      "labelRu": "Западный фонарь",
+      "labelEn": "West Stone Lantern",
+      "objectDesc": "Тёплый каменный фонарь среди сакуры у западного края",
+      "loc": [
+        -655.0,
+        55.0,
+        45.0
+      ],
+      "radiusUU": 65.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        2.8,
+        1.9,
+        0.7
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-LANTERN-CLINK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-w"
+      ],
+      "combatReactive": false,
+      "screenUV": [
+        0.0428,
+        0.5239
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SakuraGust",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-MARMOREAL-PETALS",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "hs-marm-lantern-e",
+        "pulseLightIds": [
+          "lantern-w"
+        ],
+        "noteRu": "Вспышка западного фонаря перекидывает искру прямо на восточный фонарь!"
+      }
+    },
+    {
+      "id": "hs-marm-lantern-e",
+      "labelRu": "Восточный фонарь",
+      "labelEn": "East Stone Lantern",
+      "objectDesc": "Тёплый каменный фонарь среди сакуры у восточного края",
+      "loc": [
+        655.0,
+        55.0,
+        45.0
+      ],
+      "radiusUU": 65.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        2.8,
+        1.9,
+        0.7
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-LANTERN-CLINK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-e"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.9572,
+        0.5239
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-MARMOREAL-BIRD",
+        "secondarySfxBankId": "DIO-BIRD-FLUTTER",
+        "secondaryDelayMs": 260,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-e"
+        ],
+        "noteRu": "Ответное сияние фонаря будит ночную сову над дворцом"
+      }
+    },
+    {
+      "id": "hs-marm-sakura-nw",
+      "labelRu": "Крона сакуры",
+      "labelEn": "Sakura Canopy",
+      "objectDesc": "Цветущая крона сакуры у северо-западной балюстрады",
+      "loc": [
+        -650.0,
+        -185.0,
+        55.0
+      ],
+      "radiusUU": 70.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SakuraGust",
+      "burstScale": 1.0,
+      "burstColor": [
+        1.55,
+        1.05,
+        1.25
+      ],
+      "burstDurationS": 1.8,
+      "sfxBankId": "DIO-LEAF-GUST",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.0707,
+        0.285
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SakuraGust",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-MARMOREAL-GUST",
+        "secondarySfxBankId": "AMB-MARMOREAL-PETALS",
+        "secondaryDelayMs": 280,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Порыв ветра закручивает праздничный вихрь розовых лепестков"
+      }
+    }
+  ]
+}

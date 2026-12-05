@@ -1,0 +1,809 @@
+{
+  "schema": "unmatched.diorama-vfx-review/1",
+  "iteration": "iter-06",
+  "part": "part-b",
+  "reviewer": "vfx-reviewer-b",
+  "generatedAt": "2026-12-05T11:45:00Z",
+  "evidenceRoot": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-06",
+  "specsSource": "docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json",
+  "audioAuditSource": "docs/art-pipeline/map-vfx-interactivity-29/diorama-audio-audit.json",
+  "mapsInspected": [
+    "hells-kitchen",
+    "helicarrier",
+    "navy-pier",
+    "sanctum-sanctorum",
+    "the-raft",
+    "kaer-morhen",
+    "fayrlund-forest",
+    "streets-of-novigrad",
+    "naglfar",
+    "sunnydale-high",
+    "the-bronze",
+    "santas-workshop",
+    "mcminnville-or",
+    "point-pleasant"
+  ],
+  "visualInspectionCoverage": {
+    "contactSheetsInspected": [
+      "sheet_k1_all29.jpg",
+      "sheet_hotspots_all29.jpg",
+      "sheet_hotspot_diffs_all29.jpg",
+      "sheet_motion_all29.jpg"
+    ],
+    "perMapRendersInspectedPerMap": [
+      "bench-K1-1920x1080.jpg",
+      "bench-Hotspots-1920x1080.jpg",
+      "hotspot-diff-960x540.jpg",
+      "live-motion-diff-960x540.jpg"
+    ],
+    "totalMapsInspected": 14,
+    "totalFullResImagesInspected": 60
+  },
+  "rubricWeights": {
+    "V1": 0.22,
+    "V2": 0.26,
+    "V3": 0.20,
+    "V4": 0.20,
+    "V5": 0.12
+  },
+  "passGate": {
+    "minOverall": 9.0,
+    "maxDefects": 0,
+    "maxSurroundOverMap": 0.78,
+    "minAdjZoneDE76": 23.0,
+    "maxClipPct": 0.0,
+    "maxMissingFx": 0,
+    "maxUserMissing": 0
+  },
+  "summary": {
+    "totalMaps": 14,
+    "passCount": 1,
+    "failCount": 13,
+    "passingMaps": [
+      "helicarrier"
+    ],
+    "failingMaps": [
+      "hells-kitchen",
+      "navy-pier",
+      "sanctum-sanctorum",
+      "the-raft",
+      "kaer-morhen",
+      "fayrlund-forest",
+      "streets-of-novigrad",
+      "naglfar",
+      "sunnydale-high",
+      "the-bronze",
+      "santas-workshop",
+      "mcminnville-or",
+      "point-pleasant"
+    ],
+    "meanOverall": 8.7,
+    "minOverall": 7.5,
+    "maxOverall": 9.3,
+    "audioAuditStatus": "PASS (72/72 SoundWaves verified, 0 UE problems, 10/10 seamless loops, max loudness error 0.1 LU)"
+  },
+  "systemicFindings": [
+    {
+      "id": "SYS-01",
+      "severity": "P0-CRITICAL",
+      "title": "Baked Burst Niagara Colors Ignore Per-Hotspot burstColor (8 Maps Broken)",
+      "rootCause": "S08DioramaHotspots.cpp:134-162 (ApplyBurstUserParams) and :887 (TriggerBenchHotspots) ALREADY forward each hotspot's burstColor via Comp.SetVariableLinearColor(\"User.Color\", Color). However, tools/art/diorama/ue_build_diorama_vfx.py:833-1114 clones all 8 NS_Burst_* assets from /Niagara/DefaultAssets/Templates/Systems/DirectionalBurst with \"user\": {} (zero exposed User.Color) and hard-bakes one fixed RGB constant into *InitializeParticle.Color. Consequently, NS_Burst_UfoBeam always renders neon alien emerald-green [0.65, 2.65, 1.85], NS_Burst_ElectricZap always renders icy cyan-blue [0.85, 2.35, 3.6], NS_Burst_ArcanePulse always renders pink-lavender [2.45, 1.80, 2.95], and NS_Burst_GoldGlint always renders yellow-gold [3.0, 2.15, 0.65] regardless of the map's palette.",
+      "affectedMaps": [
+        "point-pleasant",
+        "naglfar",
+        "sunnydale-high",
+        "hells-kitchen",
+        "kaer-morhen",
+        "fayrlund-forest",
+        "sanctum-sanctorum",
+        "the-bronze"
+      ],
+      "recommendedFix": "PREFERRED (Option A — Runtime Tint): Bind User.Color (LinearColor) to InitializeParticle.Color on all 8 NS_Burst_* systems (via S08EnvFxAuthoringLibrary / Niagara graph user-param binding in ue_build_diorama_vfx.py) so S08DioramaHotspots.cpp:145 drives every hotspot's exact burstColor dynamically (and also pass combo burstColor if desired). ALTERNATIVE (Option B — Dedicated Burst Assets, zero C++ changes): Add 6 themed burst assets in tools/art/diorama/ue_build_diorama_vfx.py: NS_Burst_CrimsonOmen ([3.5, 0.45, 0.45, 1.0] for Mothman & Hellmouth), NS_Burst_FrostMist ([0.75, 2.05, 3.55, 1.0] for Naglfar Ice Dragon, Spectral Brazier & Kaer Morhen Snowdrift/Aard), NS_Burst_CrimsonZap ([3.5, 0.55, 0.48, 1.0] for Hell's Kitchen Neon & Point Pleasant Diner), NS_Burst_EmeraldRune ([0.85, 3.15, 1.65, 1.0] for Fayrlund Elven Arch), NS_Burst_GoldPulse ([3.3, 2.35, 0.70, 1.0] for Sanctum Seal of Vishanti & Spellbook), and NS_Burst_MagentaGlint ([3.4, 0.65, 2.55, 1.0] for The Bronze Stage & Bar), update map-vfx-specs.json (both primary and combo burstSystem!), and re-run apply_diorama_configs.py --apply --check."
+    },
+    {
+      "id": "SYS-02",
+      "severity": "P0-CRITICAL",
+      "title": "ConceptWater Mask Warps Solid Stone Quay/Stairs (streets-of-novigrad) and Carved Dragon Prow/Ship Hulls/Icebergs (naglfar)",
+      "rootCause": "tools/art/concept_paste/build_universal_concept_paste.py:1785-1816 detects water purely via cool_water (b_ch - r_ch > -0.015, lum in 0.03..0.72) inside broad rectangular zones (zone0 FY>=720 for south-river; zone0 FY>=700 + zone1 FY>=120 on flanks for canals). On streets-of-novigrad, moonlit slate cobblestones & harbor steps at FY 860..995 trigger cool_water and ripple like liquid (mov4%=3.32%). On naglfar, the entire Arctic blue-lit carved dragon prow, shattered NW/NE timber hulls, and bright solid ice floes trigger cool_water and wobble like jelly (mov4%=6.94%, surP99=13.67!).",
+      "affectedMaps": [
+        "streets-of-novigrad",
+        "naglfar"
+      ],
+      "recommendedFix": "In tools/art/concept_paste/build_universal_concept_paste.py (MAP_ANIM_PROFILES + build_anim_and_lights water block): add per-map waterYMinPx, waterLumMax, and waterExcludeRects. For streets-of-novigrad: set waterYMinPx=1005 and exclude central harbor steps [840, 860, 1120, 1060] so ONLY dark harbor water ripples. For naglfar: set waterLumMax=0.14, waterYMinPx=520, and exclude dragon prow [0, 320, 220, 1080] and upper timber hulls [0, 0, 1920, 480] (or switch naglfar waterMode to 'none' and let Niagara Arctic spray + stronger snow carry ocean life). Rebuild & re-import T_StreetsOfNovigrad_ConceptWater and T_Naglfar_ConceptWater."
+    },
+    {
+      "id": "SYS-03",
+      "severity": "P0-CRITICAL",
+      "title": "kaer-morhen Board Readability Fails dE76 >= 23.0 Gate (22.79 on blue-light-gray)",
+      "rootCause": "In unreal/Unmatched/Config/ArtBoards/S08ArtBoardProfiles.json (kaer-morhen-authored.zoneIconSrgb), blue-light (#B8CCDC) is heavily desaturated and gray (#8D867A) sits in mid-value; under cool kaer-morhen-twilight (coolFrac=0.628) and the iter-05/06 C0 perspective lock (mapY shifted 100.6 -> 97.6), blue-light-gray dropped from 23.33 to 22.79 (< 23.0).",
+      "affectedMaps": [
+        "kaer-morhen"
+      ],
+      "recommendedFix": "In unreal/Unmatched/Config/ArtBoards/S08ArtBoardProfiles.json -> kaer-morhen-authored.zoneIconSrgb, brighten/saturate blue-light from #B8CCDC to #C2E2F8 and deepen gray from #8D867A to #7A7368 (raises blue-light-gray dE76 from 22.79 to ~29-31 while keeping blue-light-blue-medium >= 30 and brown-dark-gray >= 42)."
+    },
+    {
+      "id": "SYS-04",
+      "severity": "P1-MAJOR",
+      "title": "Underpowered Ambient VFX (mov4% ~0.43%-0.52%) on 3 Maps",
+      "rootCause": "sanctum-sanctorum (0.43%), kaer-morhen (0.51%), and mcminnville-or (0.52%) use low SpawnRate overrides (1.7-1.8 on SunDustMotes) or faint snow/arcane densities that barely register in 1920x1080 K1 renders.",
+      "affectedMaps": [
+        "sanctum-sanctorum",
+        "kaer-morhen",
+        "mcminnville-or"
+      ],
+      "recommendedFix": "Increase user.SpawnRate and scale on ambient emitters in map-vfx-specs.json (targeting mov4% in 1.0%-1.8% without clutter) and relocate sanctum-sanctorum's floating amb-sanc-embers-ne onto an actual lit candelabra."
+    }
+  ],
+  "maps": [
+    {
+      "index": 16,
+      "slug": "hells-kitchen",
+      "scores": {
+        "V1": 8.9,
+        "V2": 7.6,
+        "V3": 9.2,
+        "V4": 9.6,
+        "V5": 9.5
+      },
+      "overall": 8.8,
+      "pass": false,
+      "metrics": {
+        "surroundOverMap": 0.582,
+        "minAdjZoneDE76": 34.35,
+        "minAdjZonePair": "blue-light-gray",
+        "mapClipPct": 0.0,
+        "movingPctGe4": 1.275,
+        "movingPctGe8": 0.566,
+        "surroundMaxDiff": 55.67,
+        "surroundP99Diff": 4.67,
+        "playfieldMeanDiff": 0.759,
+        "playfieldP99Diff": 5.67,
+        "hotspotsVisible": "4/4",
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "visualNotes": {
+        "ambient": "Diagonal rain streaks on W/E (amb-hk-rain-w/e) are crisp and atmospheric; red sparks at top neon (amb-hk-neon-n) and NW chimney smoke look natural; mov4%=1.28% is well balanced. However, in live-motion-diff, the top edge of amb-hk-steam-s (y=390) slightly kisses the outer bottom lip of the 3D board frame.",
+        "hotspots": "hs-hk-josies (JOSIE'S BAR) and hs-hk-corner-e (TURK'S CAFE) are dead-center with gorgeous warm orange SparkFlare bursts; hs-hk-grate is clean soft street steam (maxDiff=55). CRITICAL DEFECT: hs-hk-neon (Crimson Neon Sign, spec burstColor=[3.4, 0.5, 0.5]) fires bright electric cyan-blue sparks (NS_Burst_ElectricZap baked [0.85, 2.35, 3.6], cos=0.385) right over the glowing deep crimson landmark at top center — blatant color clash.",
+        "stability": "100% rock-solid NYC tenement brick facades, lit windows, and fire escapes in live-motion-diff.",
+        "audio": "SOHO music + AMB-DIORAMA-URBAN/AMB-SOHO-BED + neon buzz/steam hiss/thunder + chain hs-hk-neon -> hs-hk-josies is highly cohesive."
+      },
+      "defects": [
+        "V2-COLOR-MISMATCH: hs-hk-neon (Crimson Neon Sign) renders bright cyan-blue sparks instead of crimson red [3.4, 0.5, 0.5] because NS_Burst_ElectricZap has baked cyan color and no exposed User.Color.",
+        "V3-FRAME-RIM-TOUCH: amb-hk-steam-s at loc=[150, 390, 16] has rising steam tips touching the bottom outer edge of the 3D frame in live-motion-diff."
+      ],
+      "reworkOrders": [
+        {
+          "priority": "P0",
+          "target": "tools/art/diorama/ue_build_diorama_vfx.py + docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (hells-kitchen -> hs-hk-neon)",
+          "action": "Expose User.Color on NS_Burst_ElectricZap (Option A) OR create NS_Burst_CrimsonZap with baked color [3.5, 0.55, 0.48, 1.0] (Option B) and assign it to hs-hk-neon so the crimson sign sparks true crimson red."
+        },
+        {
+          "priority": "P2",
+          "target": "docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (hells-kitchen -> amb-hk-steam-s, hs-hk-grate)",
+          "action": "Move amb-hk-steam-s loc.y from 390.0 to 412.0 (and optionally bump hs-hk-grate burstScale 1.0 -> 1.15) so rising steam clears the bottom 3D frame rim with 100% margin."
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "slug": "helicarrier",
+      "scores": {
+        "V1": 9.3,
+        "V2": 9.0,
+        "V3": 9.3,
+        "V4": 9.7,
+        "V5": 9.5
+      },
+      "overall": 9.3,
+      "pass": true,
+      "metrics": {
+        "surroundOverMap": 0.726,
+        "minAdjZoneDE76": 36.61,
+        "minAdjZonePair": "green-yellow",
+        "mapClipPct": 0.0,
+        "movingPctGe4": 1.491,
+        "movingPctGe8": 0.64,
+        "surroundMaxDiff": 88.33,
+        "surroundP99Diff": 5.67,
+        "playfieldMeanDiff": 0.755,
+        "playfieldP99Diff": 6.67,
+        "hotspotsVisible": "4/4",
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "visualNotes": {
+        "ambient": "All 4 cyan VTOL turbines animate cleanly (NW/NE cool cyan-white vapor, SW/SE snappy cyan electric arcs inside turbine hubs) plus soft deck steam on the S.H.I.E.L.D. Quinjet; mov4%=1.49% feels alive and authentic.",
+        "hotspots": "hs-heli-turb-nw and hs-heli-turb-se sit dead-center on turbine hubs with matching cyan ElectricZap; hs-heli-beacon sits dead-center on the golden flight-control pad with crisp GoldGlint; hs-heli-quinjet sits squarely on the Quinjet with soft SmokePuff (subtle maxDiff=42.67 on grey steel, still visible with px12=1686 and zero defects).",
+        "stability": "100% rock-solid carrier deck plating, bridge tower, radar dishes, and Quinjet hull.",
+        "audio": "SARPEDON music + AMB-DIORAMA-SCIFI + turbine whine/steam hiss/klaxon + chain hs-heli-quinjet -> hs-heli-turb-nw is spot-on."
+      },
+      "defects": [],
+      "reworkOrders": [],
+      "optionalPolish": [
+        "Bump hs-heli-quinjet burstScale 1.0 -> 1.25 (or shift x slightly aft -280 -> -335 over rear exhaust) so smoke burst reads even bolder on grey steel (currently maxDiff=42.67).",
+        "Once User.Color is exposed on NS_Burst_ArcanePulse (SYS-01), hs-heli-beacon combo pulse will render golden radar energy instead of lavender."
+      ]
+    },
+    {
+      "index": 18,
+      "slug": "navy-pier",
+      "scores": {
+        "V1": 9.4,
+        "V2": 7.6,
+        "V3": 9.4,
+        "V4": 9.5,
+        "V5": 9.2
+      },
+      "overall": 8.9,
+      "pass": false,
+      "metrics": {
+        "surroundOverMap": 0.559,
+        "minAdjZoneDE76": 26.95,
+        "minAdjZonePair": "green-light-yellow",
+        "mapClipPct": 0.0,
+        "movingPctGe4": 2.059,
+        "movingPctGe8": 0.97,
+        "surroundMaxDiff": 104.0,
+        "surroundP99Diff": 7.67,
+        "playfieldMeanDiff": 0.792,
+        "playfieldP99Diff": 6.33,
+        "hotspotsVisible": "4/4",
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "visualNotes": {
+        "ambient": "Gorgeous Lake Michigan night water reflections along south and west pier edges (mov4%=2.06%), warm golden Ferris-wheel/pavilion motes, and natural lake mist.",
+        "hotspots": "hs-np-pavilion (Ferris wheel cupola, golden sparkles), hs-np-dock-w (west pier booth, warm SparkFlare), and hs-np-lake (south lake light reflections, WaterSplash) are dead-center and thematic. DEFECT: hs-np-promenade-e ('East Boardwalk Lights', loc=[525, 70, 25]) fires NS_Burst_WaterSplash (and DIO-WATER-SPLASH) directly out of the roof of a DRY illuminated carnival stall on the wooden pier boardwalk! Also hs-np-pavilion is somewhat subdued over the bright golden arch (maxDiff=58.67, px12=968).",
+        "stability": "100% rock-solid brick pavilions, Ferris wheel spokes, and pier timber; water ripples stay strictly on lake water.",
+        "audio": "SOHO music + AMB-DIORAMA-HARBOR + gulls/foghorn/fair chime feels authentic (align hs-np-promenade-e SFX with chosen fix)."
+      },
+      "defects": [
+        "V2-LANDMARK-VFX-MISMATCH: hs-np-promenade-e ('East Boardwalk Lights' at [525, 70, 25]) erupts NS_Burst_WaterSplash directly out of a dry lit carnival stall on the wooden boardwalk instead of water (or warm carnival lights)."
+      ],
+      "reworkOrders": [
+        {
+          "priority": "P1",
+          "target": "docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (navy-pier -> hs-np-promenade-e, hs-np-pavilion)",
+          "action": "Either (a) move hs-np-promenade-e loc east into open Lake Michigan water [645, 95, 10] and rename labelEn to 'East Pier Pilings' so the water splash hits real water, OR (b) keep loc=[525, 70, 25] on the East Boardwalk Lights and change burstSystem to NS_Burst_GoldGlint + sfxBankId to DIO-LANTERN-CLINK. Also raise hs-np-pavilion burstScale from 1.0 to 1.25 for bolder sparkle contrast over the glowing cupola."
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "slug": "sanctum-sanctorum",
+      "scores": {
+        "V1": 7.6,
+        "V2": 8.0,
+        "V3": 9.5,
+        "V4": 9.7,
+        "V5": 9.3
+      },
+      "overall": 8.7,
+      "pass": false,
+      "metrics": {
+        "surroundOverMap": 0.616,
+        "minAdjZoneDE76": 38.08,
+        "minAdjZonePair": "orange-yellow",
+        "mapClipPct": 0.0,
+        "movingPctGe4": 0.434,
+        "movingPctGe8": 0.18,
+        "surroundMaxDiff": 73.67,
+        "surroundP99Diff": 2.67,
+        "playfieldMeanDiff": 0.936,
+        "playfieldP99Diff": 5.67,
+        "hotspotsVisible": "4/4",
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "visualNotes": {
+        "ambient": "TOO FAINT: mov4%=0.434% (lowest of all 14 maps, mov8%=0.18%, surP99=2.67). amb-sanc-book-s (SpawnRate=1.7) produces only ~3 barely visible specks on the spellbook table; arcane motes at Seal of Vishanti and reliquaries are too sparse to read in K1. PLACEMENT DEFECT: amb-sanc-embers-ne (NS_Diorama_EmberRise at [580, -140, 36]) spawns glowing embers in mid-air over an empty dark floor/corner next to an unlit bookcase on the upper-right landing — no candle or flame exists there!",
+        "hotspots": "All 4 landmarks (Seal of Vishanti, Cloak Reliquary, Levitating Relic, Floating Spellbook) are dead-center, and Cloak (GoldGlint) + Artifact (ArcanePulse violet) look good. COLOR MISMATCH: hs-sanc-window (Seal of Vishanti, spec gold [3.4, 2.4, 0.7]) and hs-sanc-tome (spec gold [3.0, 2.4, 1.3]) render pale pink-lavender because NS_Burst_ArcanePulse is hard-baked [2.45, 1.80, 2.95]. Also hs-sanc-artifact combo invokes baked emerald NS_Burst_UfoBeam despite noteRu specifying a violet ring ('фиолетовое кольцо мистической энергии').",
+        "stability": "100% rock-solid wood paneling, grand staircases, bookcases, and rugs.",
+        "audio": "BASKERVILLEMANOR music + AMB-DIORAMA-ARCANE + arcane chimes/wood creak/lantern + chain window -> cloak works very well."
+      },
+      "defects": [
+        "V1-TOO-FAINT: Ambient motion mov4%=0.434% (mov8%=0.18%, surP99=2.67) is overly static; amb-sanc-book-s (SpawnRate=1.7) and Seal/reliquary arcane sparks are barely perceptible in K1.",
+        "V1-FLOATING-EMBERS: amb-sanc-embers-ne at [580, -140, 36] emits fire embers from empty dark wood floor/bookcase corner with no visible flame source.",
+        "V2-COLOR-MISMATCH: hs-sanc-window (Seal of Vishanti, spec golden [3.4, 2.4, 0.7]) and hs-sanc-tome render lavender-pink via baked NS_Burst_ArcanePulse; hs-sanc-artifact combo fires emerald NS_Burst_UfoBeam instead of violet."
+      ],
+      "reworkOrders": [
+        {
+          "priority": "P1",
+          "target": "docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (sanctum-sanctorum -> ambientVfx)",
+          "action": "Boost ambient motion into 1.0%-1.5%: set user.SpawnRate=14.0 & scale=1.18 on amb-sanc-seal, user.SpawnRate=12.0 on amb-sanc-reliquary-w & amb-sanc-pedestal-e, user.SpawnRate=5.0 & scale=0.95 on amb-sanc-book-s. Relocate amb-sanc-embers-ne from [580, -140, 36] onto the glowing lower-right brass armillary sphere at [595, 290, 38] (as NS_Diorama_ArcaneSparks warm gold) OR onto the lit east staircase candelabra at [555, -20, 42]."
+        },
+        {
+          "priority": "P0",
+          "target": "tools/art/diorama/ue_build_diorama_vfx.py + docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (sanctum-sanctorum -> hs-sanc-window, hs-sanc-tome, hs-sanc-artifact.combo)",
+          "action": "Fix burst colors via SYS-01 (User.Color on NS_Burst_ArcanePulse OR dedicated NS_Burst_GoldPulse [3.3, 2.35, 0.70, 1.0] for Seal of Vishanti & Spellbook), and switch hs-sanc-artifact.combo.burstSystem from NS_Burst_UfoBeam to NS_Burst_ArcanePulse (violet)."
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "slug": "the-raft",
+      "scores": {
+        "V1": 8.7,
+        "V2": 8.3,
+        "V3": 9.0,
+        "V4": 9.7,
+        "V5": 9.4
+      },
+      "overall": 8.9,
+      "pass": false,
+      "metrics": {
+        "surroundOverMap": 0.691,
+        "minAdjZoneDE76": 27.3,
+        "minAdjZonePair": "blue-blue-dark",
+        "mapClipPct": 0.0,
+        "movingPctGe4": 1.311,
+        "movingPctGe8": 0.72,
+        "surroundMaxDiff": 71.33,
+        "surroundP99Diff": 5.33,
+        "playfieldMeanDiff": 0.843,
+        "playfieldP99Diff": 6.67,
+        "hotspotsVisible": "4/4",
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "visualNotes": {
+        "ambient": "Industrial steam vents and high-voltage electric arcs around the armored cells & catwalk look crisp (mov4%=1.31%). MINOR DEFECT: amb-raft-steam-s at [-160, 390, 20] produces a rising steam tip that overlaps the bottom black-and-yellow hazard edge of the 3D board frame in live-motion-diff.",
+        "hotspots": "hs-raft-bulkhead-w (maxDiff=178) and hs-raft-sector-e (maxDiff=173) are dead-center with razor-sharp cyan electric zaps. DEFECTS: (1) hs-raft-gantry (maxDiff=51.67) and hs-raft-vent-s (maxDiff=45.67) SmokePuff bursts are barely discernible against the bright lit steel/deck lamp in bench-Hotspots-1920x1080.jpg; (2) hs-raft-gantry combo fires baked pink-violet NS_Burst_ArcanePulse on a gritty sci-fi underwater prison sonar/pressure duct.",
+        "stability": "100% rock-solid armored steel bulkheads, octagonal glass cells, pipes, and catwalk grating.",
+        "audio": "BASKERVILLEMANOR + AMB-DIORAMA-SCIFI + steam/chains/klaxon + chain bulkhead-w -> sector-e is super cohesive."
+      },
+      "defects": [
+        "V1/V3-FRAME-RIM-OVERLAP: amb-raft-steam-s at loc=[-160, 390, 20] visibly clips onto the bottom edge of the 3D board frame in live-motion-diff.",
+        "V2-FAINT-SMOKE-AND-COMBO-COLOR: hs-raft-gantry (maxDiff=51.7) and hs-raft-vent-s (maxDiff=45.7) smoke bursts are too faint on lit steel in bench-Hotspots; hs-raft-gantry combo triggers baked violet-magenta NS_Burst_ArcanePulse on a cold steel underwater pressure duct."
+      ],
+      "reworkOrders": [
+        {
+          "priority": "P1",
+          "target": "docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (the-raft -> amb-raft-steam-s, hs-raft-gantry, hs-raft-vent-s)",
+          "action": "Move amb-raft-steam-s loc.y from 390.0 to 418.0 so steam clears the bottom 3D frame completely; raise burstScale on hs-raft-gantry and hs-raft-vent-s from 1.0 to 1.30 (and increase NS_Burst_SmokePuff particle opacity/count slightly if needed); switch hs-raft-gantry.combo.burstSystem from NS_Burst_ArcanePulse to NS_Burst_ElectricZap (or cyan-tinted burst via SYS-01)."
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "slug": "kaer-morhen",
+      "scores": {
+        "V1": 7.6,
+        "V2": 7.6,
+        "V3": 6.8,
+        "V4": 9.6,
+        "V5": 9.4
+      },
+      "overall": 8.1,
+      "pass": false,
+      "metrics": {
+        "surroundOverMap": 0.649,
+        "minAdjZoneDE76": 22.79,
+        "minAdjZonePair": "blue-light-gray",
+        "mapClipPct": 0.0,
+        "movingPctGe4": 0.514,
+        "movingPctGe8": 0.2,
+        "surroundMaxDiff": 58.67,
+        "surroundP99Diff": 2.33,
+        "playfieldMeanDiff": 0.824,
+        "playfieldP99Diff": 6.33,
+        "hotspotsVisible": "4/4",
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "visualNotes": {
+        "ambient": "TOO FAINT SNOW: mov4%=0.514% (mov8%=0.20%, surP99=2.33). Falling snow flurries (amb-km-snow-nw/se) are barely perceptible in bench-K1-1920x1080.jpg — does not sell the 'горная метель' (mountain snowfall) theme. Hearth/brazier embers and Aard sparks on the left pendulum are clean.",
+        "hotspots": "hs-km-hearth (stone courtyard firepit) and hs-km-brazier-se (corner brazier) are dead-center with vivid warm SparkFlare bursts; hs-km-snow-s kicks up a nice snow puff. COLOR MISMATCHES: (1) hs-km-pendulum (Witcher Training Pendulum / Aard Sign, spec steel-blue [1.0, 2.1, 3.6]) fires bright pink-lavender orbs (NS_Burst_ArcanePulse baked [2.45, 1.80, 2.95]) instead of Aard frost-blue! (2) hs-km-snow-s combo ('Морозная позёмка') fires neon alien emerald-green NS_Burst_UfoBeam!",
+        "readability": "HARD GATE FAILURE: minAdjZoneDE76 = 22.79 < 23.0 on blue-light-gray (zoneDE23Pass=false). Visually in K1, pale snowy blue-light (#B8CCDC) and neutral stone gray (#8D867A) sit close under cool twilight (coolFrac=0.628, mapY=97.6 vs 100.6 in iter-02..04 where it barely cleared at 23.33).",
+        "stability": "100% rock-solid fortress walls, timber walkways, snowbanks, and wooden pendulums.",
+        "audio": "BASKERVILLEMANOR + AMB-DIORAMA-WINTER + AMB-SARPEDON-FIRE-BRAZIER + wolf howl/snow crunch/arcane chime nails The Witcher atmosphere."
+      },
+      "defects": [
+        "V3-DE76-GATE-FAIL: minAdjZoneDE76 = 22.79 < 23.0 on pair blue-light-gray (zoneDE23Pass=false).",
+        "V1-TOO-FAINT-SNOW: mov4%=0.514% (surP99=2.33) — alpine snow flurries (amb-km-snow-nw/se) barely read in K1.",
+        "V2-COLOR-MISMATCH-AARD: hs-km-pendulum (Aard Sign, spec steel-blue [1.0, 2.1, 3.6]) renders pink-lavender via baked NS_Burst_ArcanePulse.",
+        "V2-COLOR-MISMATCH-COMBO: hs-km-snow-s combo ('Морозная позёмка') triggers alien emerald-green NS_Burst_UfoBeam."
+      ],
+      "reworkOrders": [
+        {
+          "priority": "P0",
+          "target": "unreal/Unmatched/Config/ArtBoards/S08ArtBoardProfiles.json (kaer-morhen-authored.zoneIconSrgb)",
+          "action": "Change blue-light from #B8CCDC to #C2E2F8 and gray from #8D867A to #7A7368 to lift blue-light-gray dE76 from 22.79 to ~29-31 (>= 23.0 with comfortable margin) while preserving blue-light-blue-medium >= 30 and brown-dark-gray >= 42."
+        },
+        {
+          "priority": "P0",
+          "target": "tools/art/diorama/ue_build_diorama_vfx.py + docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (kaer-morhen -> hs-km-pendulum, hs-km-snow-s.combo)",
+          "action": "Fix via SYS-01: expose User.Color on NS_Burst_ArcanePulse & NS_Burst_UfoBeam (Option A) OR assign dedicated NS_Burst_FrostMist ([0.75, 2.05, 3.55, 1.0]) to both hs-km-pendulum and hs-km-snow-s.combo so Aard Sign and courtyard blizzard mist render true Witcher frost-blue."
+        },
+        {
+          "priority": "P1",
+          "target": "docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (kaer-morhen -> amb-km-snow-nw, amb-km-snow-se)",
+          "action": "Increase snow visibility: set scale=1.25 and user.SpawnRate=18.0 (and Sprite Size Max [15.5, 15.5] if supported) on amb-km-snow-nw and amb-km-snow-se so falling alpine snow reads crisply in K1 and mov4% rises from 0.51% to ~1.2%-1.6%."
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "slug": "fayrlund-forest",
+      "scores": {
+        "V1": 9.2,
+        "V2": 7.7,
+        "V3": 9.4,
+        "V4": 9.4,
+        "V5": 9.5
+      },
+      "overall": 8.9,
+      "pass": false,
+      "metrics": {
+        "surroundOverMap": 0.605,
+        "minAdjZoneDE76": 26.61,
+        "minAdjZonePair": "green-dark-green-light",
+        "mapClipPct": 0.0,
+        "movingPctGe4": 0.722,
+        "movingPctGe8": 0.39,
+        "surroundMaxDiff": 158.33,
+        "surroundP99Diff": 2.67,
+        "playfieldMeanDiff": 0.824,
+        "playfieldP99Diff": 6.67,
+        "hotspotsVisible": "4/4",
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "visualNotes": {
+        "ambient": "Enchanted storybook woodland atmosphere: warm campfire embers, brass lantern golden sparkles, mossy arch emerald sparks, drifting woodland leaves, and mossy ground fireflies look delicate and natural (mov4%=0.72%, sMax=158.3).",
+        "hotspots": "hs-fay-campfire, hs-fay-lantern (giant brass lantern), and hs-fay-roots (scattering leaves) are dead-center and charming. COLOR MISMATCH: hs-fay-arch ('Mossy Elven Archway', spec emerald forest green [1.0, 3.1, 1.8], noteRu='изумрудные руны') fires bright pink-violet orbs (NS_Burst_ArcanePulse baked [2.45, 1.80, 2.95], cos=0.846) on the left stone pillar of the mossy green arch! Also nudging x from 595 -> 625 centers it cleaner in the arch opening.",
+        "stability": "Gentle woodland foliage sway (wind.ampPx=0.36) while stone archway, brass lantern, and campfire stones stay rock-solid.",
+        "audio": "SHERWOODFOREST + AMB-SHERWOODFOREST-BED + AMB-DIORAMA-ARCANE + birds/rustle/chimes + chain lantern -> arch is magical."
+      },
+      "defects": [
+        "V2-COLOR-MISMATCH: hs-fay-arch (Mossy Elven Archway, spec emerald [1.0, 3.1, 1.8]) renders bright pink-violet via baked NS_Burst_ArcanePulse instead of emerald elven runes."
+      ],
+      "reworkOrders": [
+        {
+          "priority": "P0",
+          "target": "tools/art/diorama/ue_build_diorama_vfx.py + docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (fayrlund-forest -> hs-fay-arch)",
+          "action": "Fix via SYS-01: expose User.Color on NS_Burst_ArcanePulse (Option A) OR assign dedicated NS_Burst_EmeraldRune ([0.85, 3.15, 1.65, 1.0]) to hs-fay-arch (and optionally shift hs-fay-arch loc.x from 595.0 to 625.0 to sit squarely inside the mossy archway opening)."
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "slug": "streets-of-novigrad",
+      "scores": {
+        "V1": 9.2,
+        "V2": 9.0,
+        "V3": 9.4,
+        "V4": 5.6,
+        "V5": 9.5
+      },
+      "overall": 8.5,
+      "pass": false,
+      "metrics": {
+        "surroundOverMap": 0.68,
+        "minAdjZoneDE76": 29.06,
+        "minAdjZonePair": "green-light-yellow",
+        "mapClipPct": 0.0,
+        "movingPctGe4": 3.319,
+        "movingPctGe8": 1.31,
+        "surroundMaxDiff": 110.0,
+        "surroundP99Diff": 9.33,
+        "playfieldMeanDiff": 0.831,
+        "playfieldP99Diff": 6.33,
+        "hotspotsVisible": "4/4",
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "visualNotes": {
+        "ambient": "Three crackling medieval braziers, tavern chimney smoke, and harbor quay spray look great and atmospheric.",
+        "hotspots": "All 4 hotspots (hs-nov-inn, hs-nov-torch-w, hs-nov-stall-e, hs-nov-boat) are crisp, color-accurate, and clearly readable (minor centering tweak: hs-nov-torch-w x=-535 sits ~20 UU left of the west brazier bowl center at ~-512).",
+        "stability": "SEVERE ARCHITECTURAL WOBBLE DEFECT: In live-motion-diff-960x540.jpg (mov4%=3.32%, surP99=9.33), the ENTIRE horizontal southern stone quay promenade, stone bollards, AND the central stone/wooden harbor staircase ripple and warp like liquid water! Cause: T_StreetsOfNovigrad_ConceptWater (waterMode='south-river', zone0 FY>=720) falsely masks cool moonlit slate flagstones & stairs (FY 860..995) as water.",
+        "audio": "SOHO + AMB-DIORAMA-TAVERN + AMB-DIORAMA-HARBOR + bell/lute/gulls/gold clink/ship bell is awesome Novigrad immersion."
+      },
+      "defects": [
+        "V4-STONE-QUAY-WATER-WARP: Entire southern stone quay wall, cobblestone promenade, stone bollards, and central harbor staircase warp like liquid water in live-motion-diff because T_StreetsOfNovigrad_ConceptWater masks cool-lit stone above the true waterline (FY < 1005)."
+      ],
+      "reworkOrders": [
+        {
+          "priority": "P0",
+          "target": "tools/art/concept_paste/build_universal_concept_paste.py (MAP_ANIM_PROFILES['streets-of-novigrad'] & water mask generator) -> T_StreetsOfNovigrad_ConceptWater",
+          "action": "Constrain streets-of-novigrad south-river water mask strictly below the stone quay edge: set waterYMinPx=1005 (instead of 720) and mask out the central harbor steps rectangle FX=[840..1120], FY=[860..1060], then rebuild and re-import T_StreetsOfNovigrad_ConceptWater so stone paving & stairs are 100% rigid (0.0 water alpha) while only the dark harbor canal ripples."
+        },
+        {
+          "priority": "P2",
+          "target": "docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (streets-of-novigrad -> hs-nov-torch-w)",
+          "action": "Nudge hs-nov-torch-w loc.x from -535.0 to -515.0 to center dead-on the west alley brazier bowl."
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "slug": "naglfar",
+      "scores": {
+        "V1": 8.2,
+        "V2": 6.8,
+        "V3": 9.3,
+        "V4": 4.8,
+        "V5": 9.5
+      },
+      "overall": 7.5,
+      "pass": false,
+      "metrics": {
+        "surroundOverMap": 0.607,
+        "minAdjZoneDE76": 28.69,
+        "minAdjZonePair": "blue-green",
+        "mapClipPct": 0.0,
+        "movingPctGe4": 6.944,
+        "movingPctGe8": 2.89,
+        "surroundMaxDiff": 89.67,
+        "surroundP99Diff": 13.67,
+        "playfieldMeanDiff": 0.909,
+        "playfieldP99Diff": 6.33,
+        "hotspotsVisible": "4/4",
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "visualNotes": {
+        "ambient": "Arctic snow flurries, prow wisp, and polar water spray fit the Wild Hunt ship theme, though amb-nag-brazier-nw spawns cool icy-cyan embers right over a painted WARM ORANGE fire brazier (visually dissonant with the orange flame).",
+        "hotspots": "SEVERE DOUBLE COLOR MISMATCH: (1) hs-nag-prow (Ice Dragon Prow, spec frost-blue [0.7, 2.1, 3.5]) spews bright neon alien emerald-green (NS_Burst_UfoBeam baked [0.65, 2.65, 1.85]) out of the ice dragon's jaws! (2) hs-nag-brazier-nw (Spectral Deck Brazier, spec frost-blue [0.9, 2.2, 3.5]) fires bright pink-violet orbs (NS_Burst_ArcanePulse baked [2.45, 1.80, 2.95]) directly in front of the warm orange Viking fire brazier, and its combo fires alien emerald NS_Burst_UfoBeam! (hs-nag-floes-e and hs-nag-waves-s water splashes look clean.)",
+        "stability": "CRITICAL SOLID-PROP WARPING DEFECT (WORST IN PART-B): mov4%=6.944%, mov8%=2.89%, surP99=13.67! In live-motion-diff-960x540.jpg, the ENTIRE carved wooden dragon prow statue on the left, BOTH shattered timber shipwreck hulls at NW and NE, AND every solid floating iceberg/floe along the south and east ripple and melt like liquid water because T_Naglfar_ConceptWater (waterMode='canals') flags all cool Arctic blue-slate pixels (lum up to 0.72) as water!",
+        "audio": "SARPEDON + AMB-DIORAMA-WINTER + AMB-SARPEDON-BED + ice crack/rigging/chains/war horn is epic Wild Hunt audio."
+      },
+      "defects": [
+        "V4-SOLID-HULL-PROW-ICE-WARP: Carved wooden dragon prow, both NW/NE shattered wooden ship hulls, and all solid icebergs warp like liquid water (mov4%=6.94%, surP99=13.67) due to over-broad cool_water mask in T_Naglfar_ConceptWater.",
+        "V2-COLOR-MISMATCH-DRAGON-PROW: hs-nag-prow (Ice Dragon Prow, spec icy frost-blue [0.7, 2.1, 3.5]) renders neon alien emerald-green via baked NS_Burst_UfoBeam.",
+        "V2-COLOR-MISMATCH-BRAZIER: hs-nag-brazier-nw (Spectral Deck Brazier) renders bright pink-lavender via baked NS_Burst_ArcanePulse over a warm orange fire brazier, and its combo triggers alien emerald NS_Burst_UfoBeam.",
+        "V1-COLOR-CLASH-BRAZIER: amb-nag-brazier-nw emits cyan-blue embers [0.95, 1.6, 2.0] directly over a painted warm-orange flame brazier."
+      ],
+      "reworkOrders": [
+        {
+          "priority": "P0",
+          "target": "tools/art/concept_paste/build_universal_concept_paste.py (MAP_ANIM_PROFILES['naglfar'] & water mask generator) -> T_Naglfar_ConceptWater",
+          "action": "Fix severe solid-object warping: either restrict naglfar water mask strictly to dark ocean gaps (waterLumMax=0.14, waterYMinPx=520, exclude dragon prow FX=[0..220] & shipwreck hulls FY=[0..480] & bright ice floes lum>=0.14), OR set naglfar waterMode='none' so the dragon prow, ship hulls, and icebergs are 100% solid while enhanced Niagara snow + Arctic sea spray drive ambient life (target mov4% ~1.4%-2.2%). Rebuild & re-import T_Naglfar_ConceptWater."
+        },
+        {
+          "priority": "P0",
+          "target": "tools/art/diorama/ue_build_diorama_vfx.py + docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (naglfar -> hs-nag-prow, hs-nag-brazier-nw, amb-nag-brazier-nw)",
+          "action": "Fix via SYS-01: expose User.Color (Option A) OR create NS_Burst_FrostMist ([0.75, 2.05, 3.55, 1.0]) and assign it to hs-nag-prow (and combo). For hs-nag-brazier-nw and amb-nag-brazier-nw (which sit on the visibly warm-orange Viking deck brazier), either match the painted fire with warm golden-amber NS_Burst_SparkFlare + warm amber amb-nag-brazier-nw color [2.0, 1.15, 0.35], OR if keeping spectral frost, use NS_Burst_FrostMist (never pink-violet or alien emerald!)."
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "slug": "sunnydale-high",
+      "scores": {
+        "V1": 9.1,
+        "V2": 7.2,
+        "V3": 9.6,
+        "V4": 9.7,
+        "V5": 9.4
+      },
+      "overall": 8.9,
+      "pass": false,
+      "metrics": {
+        "surroundOverMap": 0.566,
+        "minAdjZoneDE76": 44.32,
+        "minAdjZonePair": "green-yellow",
+        "mapClipPct": 0.0,
+        "movingPctGe4": 0.856,
+        "movingPctGe8": 0.41,
+        "surroundMaxDiff": 100.33,
+        "surroundP99Diff": 3.0,
+        "playfieldMeanDiff": 0.776,
+        "playfieldP99Diff": 6.67,
+        "hotspotsVisible": "4/4",
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "visualNotes": {
+        "ambient": "Twin courtyard fountains sparkle cleanly, warm dusk motes drift in the Spanish Mission arch, NW leaves fall naturally, and tiny crimson-magenta Hellmouth spores rise from the southern doorway (mov4%=0.86%).",
+        "hotspots": "hs-sun-arch (golden mission entrance), hs-sun-fountain-w, and hs-sun-fountain-e are dead-center and natural! FLAGRANT COLOR MISMATCH: hs-sun-hellmouth (Hellmouth Steps, spec crimson-magenta [2.9, 0.8, 1.8], noteRu='багровый всполох') erupts bright neon alien emerald-green (NS_Burst_UfoBeam baked [0.65, 2.65, 1.85], cos=0.635) at the bottom of Sunnydale High — reads like an alien UFO instead of the Hellmouth! Also shifting y=390 -> 408 keeps the burst clear of the lower frame shadow.",
+        "readability": "Best board readability in part-b: dE76=44.32, sur/map=0.566, clip=0%.",
+        "stability": "100% rock-solid Spanish Mission stucco walls, tiled roofs, lockers, library, and marble fountain basins.",
+        "audio": "BASKERVILLEMANOR + AMB-MARMOREAL-BED + AMB-SHERWOODFOREST-BROOK + school bell + Hellmouth subterranean rumble + chain fountain-w -> fountain-e is awesome."
+      },
+      "defects": [
+        "V2-COLOR-MISMATCH-HELLMOUTH: hs-sun-hellmouth (Hellmouth Steps, spec crimson-magenta [2.9, 0.8, 1.8]) renders neon alien emerald-green via baked NS_Burst_UfoBeam."
+      ],
+      "reworkOrders": [
+        {
+          "priority": "P0",
+          "target": "tools/art/diorama/ue_build_diorama_vfx.py + docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (sunnydale-high -> hs-sun-hellmouth)",
+          "action": "Fix via SYS-01: expose User.Color on NS_Burst_UfoBeam (Option A) OR create NS_Burst_CrimsonOmen ([3.4, 0.55, 1.15, 1.0] or crimson [3.5, 0.45, 0.45, 1.0]) and assign it to hs-sun-hellmouth so the Hellmouth blazes crimson-magenta. Also nudge hs-sun-hellmouth loc.y from 390.0 to 408.0 for extra margin below the frame shadow."
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "slug": "the-bronze",
+      "scores": {
+        "V1": 9.3,
+        "V2": 7.4,
+        "V3": 9.5,
+        "V4": 9.7,
+        "V5": 9.4
+      },
+      "overall": 8.9,
+      "pass": false,
+      "metrics": {
+        "surroundOverMap": 0.591,
+        "minAdjZoneDE76": 38.87,
+        "minAdjZonePair": "violet-violet-dark",
+        "mapClipPct": 0.0,
+        "movingPctGe4": 0.801,
+        "movingPctGe8": 0.28,
+        "surroundMaxDiff": 75.0,
+        "surroundP99Diff": 3.33,
+        "playfieldMeanDiff": 0.765,
+        "playfieldP99Diff": 5.33,
+        "hotspotsVisible": "4/4",
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "visualNotes": {
+        "ambient": "Fantastic 90s indie-rock club atmosphere: amber & cyan stage haze plumes, hot-magenta drum-stage motes, magenta & cyan neon bar sparks (mov4%=0.80%).",
+        "hotspots": "hs-brz-spot-nw (amber stage rig) and hs-brz-spot-ne (cyan stage rig) look 10/10! COLOR MISMATCHES: hs-brz-stage (Live Club Stage, spec hot magenta [3.6, 0.6, 2.6]) and hs-brz-bar-w (West Club Bar, spec magenta [3.1, 0.9, 2.4]) both fire warm yellow-gold orbs (NS_Burst_GoldGlint baked [3.0, 2.15, 0.65], cos=0.821 / 0.849), muddying the hot-pink stage spotlight and clashing yellow over the cyan/pink neon bar shelf.",
+        "stability": "100% rock-solid brick club walls, steel catwalks, amp stacks, wooden kegs, and bar counters.",
+        "audio": "SOHO + AMB-DIORAMA-CLUB + club synth/neon buzz/steam hiss nails The Bronze vibe."
+      },
+      "defects": [
+        "V2-COLOR-MISMATCH-NEON: hs-brz-stage (spec hot magenta [3.6, 0.6, 2.6]) and hs-brz-bar-w (spec magenta [3.1, 0.9, 2.4]) render warm yellow-gold via baked NS_Burst_GoldGlint instead of club neon magenta."
+      ],
+      "reworkOrders": [
+        {
+          "priority": "P0",
+          "target": "tools/art/diorama/ue_build_diorama_vfx.py + docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (the-bronze -> hs-brz-stage, hs-brz-bar-w)",
+          "action": "Fix via SYS-01: expose User.Color on NS_Burst_GoldGlint (Option A) OR create NS_Burst_MagentaGlint ([3.5, 0.60, 2.55, 1.0]) and assign it to hs-brz-stage (with burstScale 1.0 -> 1.2 for stronger pop over the bright spotlight) and hs-brz-bar-w."
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "slug": "santas-workshop",
+      "scores": {
+        "V1": 8.8,
+        "V2": 7.8,
+        "V3": 9.5,
+        "V4": 9.7,
+        "V5": 9.5
+      },
+      "overall": 8.9,
+      "pass": false,
+      "metrics": {
+        "surroundOverMap": 0.667,
+        "minAdjZoneDE76": 36.28,
+        "minAdjZonePair": "blue-green-dark",
+        "mapClipPct": 0.0,
+        "movingPctGe4": 1.124,
+        "movingPctGe8": 0.27,
+        "surroundMaxDiff": 88.67,
+        "surroundP99Diff": 4.33,
+        "playfieldMeanDiff": 0.765,
+        "playfieldP99Diff": 6.33,
+        "hotspotsVisible": "4/4",
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "visualNotes": {
+        "ambient": "Charming festive North Pole workshop: frosted corner pine snow flurries, golden sleigh glints, warm toy-bench motes (mov4%=1.12%). Placement miss: amb-san-hearth-nw ([-250, -395, 34]) emits fire embers over the wooden table/bench in front of the NW fireplace rather than inside the glowing stone hearth against the north wall.",
+        "hotspots": "hs-san-sleigh (Santa's red-and-gold sleigh), hs-san-gifts-w (west gift table), and hs-san-bench-e (east red toy cart/sleigh) are dead-center, crisp, and joyful! LANDMARK ALIGNMENT DEFECT: hs-san-hearth-nw ('Workshop Fireplace', loc=[-250, -395, 30]) bursts out of the right corner of the wooden dark gift bench IN FRONT of the fireplace instead of out of the roaring fire inside the stone fireplace hearth against the north wall (loc ~ [-285, -460, 32])!",
+        "stability": "100% rock-solid wood plank floors, fireplaces, Christmas tree, and workbenches.",
+        "audio": "SHERWOODFOREST + AMB-DIORAMA-TAVERN + AMB-DIORAMA-WINTER + sleigh bells/chimney puff/gold clink is wonderfully cozy."
+      },
+      "defects": [
+        "V2/V1-LANDMARK-OFFSET-FIREPLACE: Both hs-san-hearth-nw and amb-san-hearth-nw at loc=[-250, -395, 30/34] sit on the wooden gift bench in front of the fireplace instead of inside the actual glowing stone fireplace hearth on the north wall (~[-285, -460, 32])."
+      ],
+      "reworkOrders": [
+        {
+          "priority": "P1",
+          "target": "docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (santas-workshop -> hs-san-hearth-nw, amb-san-hearth-nw)",
+          "action": "Relocate hs-san-hearth-nw and amb-san-hearth-nw from [-250.0, -395.0, 30/34] north-west into the actual glowing hearth fire opening at [-285.0, -460.0, 32/36] (verify dead-center on the NW fireplace flame in K1), then re-run apply_diorama_configs.py --apply --check."
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "slug": "mcminnville-or",
+      "scores": {
+        "V1": 7.6,
+        "V2": 8.8,
+        "V3": 9.5,
+        "V4": 9.6,
+        "V5": 9.5
+      },
+      "overall": 8.9,
+      "pass": false,
+      "metrics": {
+        "surroundOverMap": 0.63,
+        "minAdjZoneDE76": 28.62,
+        "minAdjZonePair": "blue-violet",
+        "mapClipPct": 0.0,
+        "movingPctGe4": 0.52,
+        "movingPctGe8": 0.18,
+        "surroundMaxDiff": 45.33,
+        "surroundP99Diff": 2.67,
+        "playfieldMeanDiff": 0.574,
+        "playfieldP99Diff": 3.0,
+        "hotspotsVisible": "4/4",
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "visualNotes": {
+        "ambient": "TOO FAINT: mov4%=0.52% (mov8%=0.18%, surMax=45.33 — lowest peak motion diff of all 14 maps!). Oregon dusk fireflies (amb-mcm-motes-w/e, SpawnRate=1.8/1.7) are nearly invisible (~6 tiny specks each in live-motion-diff), farmhouse smoke is faint, and UFO emerald spores/arcs barely register over the bright silver saucer in K1.",
+        "hotspots": "All 4 hotspots are dead-center on their landmarks! hs-mcm-ufo is THE map where emerald NS_Burst_UfoBeam fits 100% naturally, though over the bright silver saucer top its contrast is modest (maxDiff=50.0, px12=1304 — bumping burstScale 1.15 -> 1.35 or shifting y slightly onto the emerald tractor beam glow at y=-465 makes it pop!). hs-mcm-barn (LeafFlurry) and hs-mcm-farmhouse (SparkFlare) are super crisp. Minor tint note: hs-mcm-silo-e spec wanted emerald-cyan UFO static [0.8, 3.3, 2.0] vs baked cyan-blue NS_Burst_ElectricZap (resolved automatically by SYS-01).",
+        "stability": "100% rock-solid barns, silver silos, farmhouse, pickup truck, and wooden fences; gentle pine sway (wind.ampPx=0.32).",
+        "audio": "BASKERVILLEMANOR + AMB-DIORAMA-RURAL + UFO hum/birds/wood creak/car horn + chain ufo -> silo-e nails 1950 Oregon mystery."
+      },
+      "defects": [
+        "V1-TOO-FAINT-AMBIENT: mov4%=0.52% (mov8%=0.18%, surMax=45.33) — UFO spores/arcs and rural dusk fireflies (SpawnRate=1.7-1.8) are barely visible in K1.",
+        "V2-SUBTLE-UFO-BURST: hs-mcm-ufo burst contrast over bright metallic saucer top is understated (maxDiff=50.0, px12=1304); hs-mcm-silo-e renders icy blue instead of emerald-cyan UFO induction [0.8, 3.3, 2.0]."
+      ],
+      "reworkOrders": [
+        {
+          "priority": "P1",
+          "target": "docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (mcminnville-or -> ambientVfx, hs-mcm-ufo, hs-mcm-silo-e)",
+          "action": "Boost ambient motion into 1.1%-1.6%: set user.SpawnRate=14.0 & scale=1.25 on amb-mcm-ufo-spores, user.SpawnRate=42.0 & scale=1.10 on amb-mcm-ufo-arc, and user.SpawnRate=4.8 / 4.5 on amb-mcm-motes-w / amb-mcm-motes-e. On hs-mcm-ufo, bump burstScale 1.15 -> 1.35 (and nudge loc.y from -490.0 to -468.0 toward the glowing green tractor beam beneath the saucer). Apply SYS-01 User.Color to hs-mcm-silo-e so silo static gleams emerald-cyan [0.8, 3.3, 2.0]."
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "slug": "point-pleasant",
+      "scores": {
+        "V1": 9.2,
+        "V2": 6.6,
+        "V3": 9.5,
+        "V4": 9.3,
+        "V5": 9.5
+      },
+      "overall": 8.6,
+      "pass": false,
+      "metrics": {
+        "surroundOverMap": 0.587,
+        "minAdjZoneDE76": 34.15,
+        "minAdjZonePair": "gray-pink",
+        "mapClipPct": 0.0,
+        "movingPctGe4": 1.229,
+        "movingPctGe8": 0.39,
+        "surroundMaxDiff": 149.33,
+        "surroundP99Diff": 4.33,
+        "playfieldMeanDiff": 0.632,
+        "playfieldP99Diff": 3.0,
+        "hotspotsVisible": "4/4",
+        "fxActive": 5,
+        "missingFx": 0,
+        "userMissing": 0
+      },
+      "visualNotes": {
+        "ambient": "Awesome 1966 Mothman atmosphere: crimson Mothman spores (amb-pp-moth-nw), warm red Diner sparks (amb-pp-diner-ne), crisp western rain streaks (amb-pp-rain-w), and sparkling Ohio River mist (mov4%=1.23%).",
+        "hotspots": "WORST HOTSPOT COLOR CLASH IN PART-B: (1) hs-pp-moth-w ('Crimson Mothman Wings', spec ruby-crimson [3.6, 0.45, 0.4], noteRu='Два рубиновых глаза') fires a giant NEON ALIEN EMERALD-GREEN blob (NS_Burst_UfoBeam baked [0.65, 2.65, 1.85], cos=0.355) directly over the glowing red Mothman statue! (2) hs-pp-diner ('Main Street Diner Neon', spec red retro neon [3.5, 0.7, 0.5]) fires bright ICY CYAN-BLUE sparks (NS_Burst_ElectricZap baked [0.85, 2.35, 3.6], cos=0.406) over the red DINER sign! (3) Both hs-pp-diner and hs-pp-bunker-w combos also invoke emerald NS_Burst_UfoBeam! (hs-pp-bunker-w leaves and hs-pp-ohio river splash are dead-center and good.)",
+        "stability": "Main Street buildings, Diner, Silver Bridge steel truss, and corrugated TNT bunker stay rock-solid; soft autumn tree sway and subtle river shoreline shimmer.",
+        "audio": "BASKERVILLEMANOR + AMB-DIORAMA-RURAL + AMB-DIORAMA-URBAN + moth flutter/neon buzz/foghorn + chain moth-w -> diner is atmospheric perfection."
+      },
+      "defects": [
+        "V2-SEVERE-COLOR-MISMATCH-MOTHMAN: hs-pp-moth-w (Crimson Mothman Wings, spec crimson [3.6, 0.45, 0.4]) fires a neon alien emerald-green cloud via baked NS_Burst_UfoBeam (cos=0.355).",
+        "V2-SEVERE-COLOR-MISMATCH-DINER: hs-pp-diner (Main Street Diner Neon, spec red [3.5, 0.7, 0.5]) fires icy electric cyan-blue sparks via baked NS_Burst_ElectricZap (cos=0.406); combos on hs-pp-diner & hs-pp-bunker-w also fire emerald NS_Burst_UfoBeam."
+      ],
+      "reworkOrders": [
+        {
+          "priority": "P0",
+          "target": "tools/art/diorama/ue_build_diorama_vfx.py + docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json (point-pleasant -> hs-pp-moth-w, hs-pp-diner, hs-pp-bunker-w.combo)",
+          "action": "Fix via SYS-01: expose User.Color on NS_Burst_UfoBeam & NS_Burst_ElectricZap (Option A) OR create dedicated NS_Burst_CrimsonOmen ([3.6, 0.45, 0.40, 1.0]) + NS_Burst_CrimsonZap ([3.5, 0.65, 0.48, 1.0]) and assign NS_Burst_CrimsonOmen to hs-pp-moth-w (and combos on hs-pp-diner & hs-pp-bunker-w) and NS_Burst_CrimsonZap to hs-pp-diner (and hs-pp-moth-w.combo)."
+        }
+      ]
+    }
+  ]
+}

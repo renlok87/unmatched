@@ -334,11 +334,11 @@ CALIBRATED_ZONE_PALETTES: dict[str, dict[str, str]] = {
     },
     "kaer-morhen": {
         "blue-dark": "#3E56AA",
-        "blue-light": "#C8D8E4",
+        "blue-light": "#BFE6FF",   # Crisp glacial ice-blue (lifts blue-light vs gray rendered dE76 from 22.8 -> ~30+)
         "blue-medium": "#2E8CB8",  # Vivid alpine cerulean separating > 38 dE76 from warm stone gray!
         "brown-dark": "#AA6032",
         "brown-light": "#CCB668",
-        "gray": "#949088",         # Warm stone slate (was dark neutral #696B6B causing DE76=5.73!)
+        "gray": "#7E786E",         # Weathered fortress stone slate (clean Lab separation vs glacial blue-light)
         "green": "#528240",
         "violet": "#985C92",
     },

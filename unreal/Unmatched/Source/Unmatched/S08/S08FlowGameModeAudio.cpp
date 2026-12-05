@@ -357,7 +357,9 @@ void AS08FlowGameMode::TickAudioRuntime() {
     US08AudioDirectorComponent::ApplyManagedAudioGain(Bed, AmbBus * AmbDuck);
   }
   if (!bBench && A.AmbBeds.Num()) {
-    for (const FString& Spot : A.Ambience.TakeDue(Now, Lines)) PlayBankSfx(Spot, TEXT("Ambience"), TEXT("spot"), AmbDuck);
+    for (const FS08AmbDueSpot& Spot : A.Ambience.TakeDueWeighted(Now, Lines)) {
+      PlayBankSfx(Spot.BankId, TEXT("Ambience"), TEXT("spot"), AmbDuck * Spot.GainMul);
+    }
   }
   // idle: 45 s of the own turn without an input (02 §3.2), at most once per turn
   if (A.bAudioMatchStarted && Hud.bViewerTurn && !Hud.bGameOver && !A.bIdleOffered && A.AudioLastInputMs > 0 &&
@@ -510,7 +512,7 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
       A.Vo.NewMatch(Snapshot.SequenceNumber * 7919 + 17);
       const bool bPlayIntro = Snapshot.SequenceNumber <= 1 && (!Flow.IsValid() || !Flow->GetRoom().bResuming);
       if (!bBench) {
-        A.Music.StartMatch(A.AudioMapKey.IsEmpty() ? TEXT("MARMOREAL") : A.AudioMapKey, Now, Lines, bPlayIntro);
+        A.Music.StartMatch(S08Ambience::MusicKeyOf(A.AudioMapKey), Now, Lines, bPlayIntro);
         StartAmbience(A.AudioMapKey, Lines);
         StartAudioRecording();
         if (bPlayIntro) {

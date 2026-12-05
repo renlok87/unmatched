@@ -43,6 +43,9 @@ public class Unmatched : ModuleRules {
     // build (FileFilter.ResolveWildcard; an absent folder stages nothing): a layout added later needs a
     // rebuild of the target before packaging.
     RuntimeDependencies.Add("$(ProjectDir)/Config/ArtBoards/EnvLayouts/*.layout.json", StagedFileType.UFS);
+    // 29-Map Interactive Diorama Hotspots (S08DioramaHotspots.h): per-map interactive hotspot definitions read at
+    // runtime from <Project>/Config/ArtBoards/DioramaHotspots/<slug>.hotspots.json.
+    RuntimeDependencies.Add("$(ProjectDir)/Config/ArtBoards/DioramaHotspots/*.json", StagedFileType.UFS);
     // AUD-P1-17: exclude dev/test bench fixtures and Art Tuner params from Shipping builds.
     if (Target.Configuration != UnrealTargetConfiguration.Shipping) {
       // W4-A -Bench: the game states the backend-less render bench replays (S08FlowGameMode.cpp RunRenderBench),

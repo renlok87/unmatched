@@ -1,0 +1,776 @@
+{
+  "schema": "unmatched.diorama-review-iter7/1",
+  "reviewer": "vfx-auditor-iter7-a",
+  "role": "Adversarial Art Director + VFX Specialist",
+  "iteration": "iter-07",
+  "previousReview": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-06/review-iter6-part-a.json",
+  "evidenceRoot": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-07/",
+  "scope": {
+    "part": "A",
+    "mapRange": "1-15",
+    "slugs": [
+      "marmoreal",
+      "soho",
+      "baskerville-manor",
+      "sherwood-forest",
+      "sarpedon",
+      "azuchi-castle",
+      "venice",
+      "globe-theatre",
+      "yukon",
+      "yukon-1900",
+      "heorot",
+      "hanging-gardens",
+      "king-solomons-mine",
+      "raptor-paddock",
+      "t-rex-paddock"
+    ],
+    "reworkedMapsAudited": 13,
+    "carryoverMapsVerified": [
+      "hanging-gardens",
+      "t-rex-paddock"
+    ]
+  },
+  "inspectionVerification": {
+    "overviewSheetsInspected": [
+      "sheet_k1_all29.jpg",
+      "sheet_hotspots_all29.jpg",
+      "sheet_hotspot_diffs_all29.jpg",
+      "sheet_motion_all29.jpg"
+    ],
+    "perMapRendersInspected": 56,
+    "perMapFilesChecked": [
+      "bench-K1-1920x1080.jpg",
+      "bench-Hotspots-1920x1080.jpg",
+      "hotspot-diff-960x540.jpg",
+      "live-motion-diff-960x540.jpg",
+      "metrics.json",
+      "live-anim-audit.json",
+      "hotspot-proof-audit.json"
+    ],
+    "pixelZoomCropsVerified": 20,
+    "iter6VsIter7SideBySideVerified": [
+      "soho (live-motion-diff + hotspot-diff)",
+      "azuchi-castle (live-motion-diff)",
+      "yukon (live-motion-diff)",
+      "yukon-1900 (live-motion-diff)",
+      "king-solomons-mine (K1 south lake + live-motion-diff)",
+      "globe-theatre (live-motion-diff)",
+      "baskerville-manor (live-motion-diff)",
+      "raptor-paddock (live-motion-diff)"
+    ],
+    "configsAndBuilderAudited": [
+      "tools/art/diorama/ue_build_diorama_vfx.py",
+      "unreal/Unmatched/Config/ArtBoards/DioramaHotspots/*.hotspots.json (15/15 primary + combo burstSystems)",
+      "unreal/Unmatched/Config/ArtBoards/EnvLayouts/*.concept.layout.json (15/15 ambient FX)"
+    ]
+  },
+  "summary": {
+    "totalMaps": 15,
+    "passCount": 14,
+    "failCount": 1,
+    "passRatePct": 93.3,
+    "iter6PassCount": 2,
+    "iter6MeanOverall": 8.95,
+    "meanOverall": 9.54,
+    "passMaps": [
+      "sarpedon",
+      "sherwood-forest",
+      "venice",
+      "heorot",
+      "marmoreal",
+      "yukon",
+      "azuchi-castle",
+      "baskerville-manor",
+      "t-rex-paddock",
+      "yukon-1900",
+      "hanging-gardens",
+      "king-solomons-mine",
+      "raptor-paddock",
+      "globe-theatre"
+    ],
+    "failMaps": [
+      "soho"
+    ],
+    "allBoardReadabilityContractsPass": true,
+    "zeroMissingFxAndUserParams": true,
+    "zeroBurstPlayfieldSpillover": true,
+    "zeroUfoBeamOrArcanePulsePaletteClashes": true,
+    "zeroGreenLeavesOnSakuraMaps": true,
+    "zeroDryGroundMaskWobbleOnReworkedMaps": true
+  },
+  "systemicOrderVerification": [
+    {
+      "id": "SYS-01",
+      "status": "VERIFIED_FIXED",
+      "verification": "Dedicated palette burst systems NS_Burst_FrostMist (icy cyan-blue, MI_Diorama_SoftGlow_Add) and NS_Burst_GoldPulse (radiant warm gold, MI_Diorama_SoftGlow_Add) were built in ue_build_diorama_vfx.py and assigned across all affected primary and combo bursts. Audit of all 60 primary + 60 combo hotspots across Maps 1-15 confirms ZERO remaining NS_Burst_UfoBeam or NS_Burst_ArcanePulse clashes. Visually verified at 2x zoom on baskerville-manor hound, king-solomons-mine grotto, marmoreal portal, azuchi-castle Torii, and sherwood-forest glade."
+    },
+    {
+      "id": "SYS-02",
+      "status": "VERIFIED_FIXED",
+      "verification": "Neutral pearl-blush procedural petal texture T_Diorama_SakuraPetal + MI_Diorama_SakuraPetal + NS_Burst_SakuraGust built and assigned to NS_Diorama_SakuraPetals and sakura hotspots on marmoreal and azuchi-castle. Verified at 2x zoom: delicate notched pink cherry petals with ZERO green oak leaf pixels."
+    },
+    {
+      "id": "SYS-03",
+      "status": "VERIFIED_FIXED_WITH_ONE_MAP_PLACEMENT_REGRESSION",
+      "verification": "MI_Diorama_SoftGlow_Add upgraded NS_Burst_GoldGlint dramatically (venice hs-ven-bridge 30.33 -> 161.67; yukon hs-yuk-wagon 35.0 -> 154.33; baskerville library 188.33; globe stage 177.67). NS_Burst_SmokePuff was widened (cone_angle 92, speed 140..235, OpacityMul 0.54) and reads cleanly as an airy plume on sarpedon bow-deck (67.67), globe props (65.67), yukon-1900 trestle (62.33), baskerville stairs (60.67), and yukon-1900 cabin-nw (49.0). Only soho hs-soho-tavern regressed (47.67 -> 36.33) due to spawning SmokePuff at top viewport border uv.y=0.0661 against bright gray sky fog."
+    },
+    {
+      "id": "SYS-04",
+      "status": "VERIFIED_FIXED",
+      "verification": "Side-by-side iter-06 vs iter-07 live-motion-diff comparison confirms ZERO residual dry-ground/architecture wobble on all 4 maps: soho SW cobble quay (5.014%), azuchi-castle south stone retaining wall & east roof eave (1.453%), yukon snowy riverbanks (7.254% -> 1.94%), and yukon-1900 SW railcar roof & south mud/snowbanks (7.866% -> 1.295%)."
+    }
+  ],
+  "remainingReworkOrders": [
+    {
+      "id": "RW-SOHO-04",
+      "map": "soho",
+      "priority": "P1",
+      "file": "docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json -> unreal/Unmatched/Config/ArtBoards/DioramaHotspots/soho.hotspots.json",
+      "target": "hs-soho-tavern",
+      "action": "Relocate hs-soho-tavern from [-35.0, -445.0, 50.0] (chimneyless top slate roof ridge where rising SmokePuff clips off y=0 into gray sky fog and regresses maxDiff to 36.33) down to [-35.0, -345.0, 32.0] (uv ~ [0.478, 0.195], dead-center on the glowing striped tavern entrance awning) and switch burstSystem to additive NS_Burst_GoldGlint (burstScale=1.1, burstColor=[3.2, 2.2, 0.8], labelRu='Вывеска таверны', target maxDiff >= 120)."
+    }
+  ],
+  "maps": {
+    "marmoreal": {
+      "index": 1,
+      "wave": "Gold Anchor",
+      "backdrop": "paste(default)",
+      "iter6Overall": 8.92,
+      "iter6OrdersStatus": {
+        "RW-MARM-01": "FIXED — 2x zoom confirms delicate notched pink sakura petals on NS_Diorama_SakuraPetals and hs-marm-sakura-nw (NS_Burst_SakuraGust, maxDiff=118.0), ZERO green oak leaves.",
+        "RW-MARM-02": "FIXED — 2x zoom confirms radiant warm golden NS_Burst_GoldPulse on hs-marm-portal (maxDiff=174.67, activePxGe6=3821), ZERO lavender smudge."
+      },
+      "metrics": {
+        "surroundOverMap": 0.634,
+        "minAdjZoneDE76": 25.82,
+        "minAdjZonePair": "blue-violet",
+        "mapClipPct": 0.001,
+        "figApproxClipPct": 0.022,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 5,
+        "surroundMovingPctGe4": 4.996,
+        "surroundP99Diff": 14.67,
+        "playfieldMeanDiff": 0.996,
+        "hotspotMaxDiffs": {
+          "hs-marm-portal": 174.67,
+          "hs-marm-lantern-w": 61.33,
+          "hs-marm-lantern-e": 66.33,
+          "hs-marm-sakura-nw": 118.0
+        }
+      },
+      "scores": {
+        "V1": 9.6,
+        "V2": 9.5,
+        "V3": 9.4,
+        "V4": 9.8,
+        "V5": 9.7
+      },
+      "overall": 9.6,
+      "pass": true,
+      "defects": [],
+      "visualNotes": "GOLD-ANCHOR PASS. Delicate pink cherry blossom petals drift across both sakura flanks and explode cleanly on hs-marm-sakura-nw with zero green tint. hs-marm-portal now emits a luminous warm golden marble aura (174.67). Marble balustrades, steps, and columns remain 100% rock-solid (mov4=4.996%). All 4 combos palette-authentic (GoldGlint / SakuraGust).",
+      "reworkOrders": []
+    },
+    "soho": {
+      "index": 2,
+      "wave": "Wave 1",
+      "backdrop": "paste(default)",
+      "iter6Overall": 8.94,
+      "iter6OrdersStatus": {
+        "RW-SOHO-01": "FIXED — hs-soho-lamp-w relocated north to [-508.0, 15.0, 35.0] (uv=[0.1502, 0.4905], maxDiff=98.33) right beside the warm glowing west shopfront awning light spill (minor ~40px offset west of board-tucked awning dictated by frameHalf.x guard; spark tips kiss the lit awning).",
+        "RW-SOHO-02": "REGRESSED — taking Option A ([-35.0, -445.0, 50.0], NS_Burst_SmokePuff) spawns at uv.y=0.0661 on a chimneyless slate roof ridge where upward-buoyant smoke clips off the top viewport border (y=0) and blends into light-gray London sky fog, dropping maxDiff from 47.67 to 36.33 (lowest of all 60 hotspots; diff circle nearly hollow).",
+        "RW-SOHO-03": "FIXED — side-by-side live-motion-diff confirms SW cobblestone quay and barrels are 100% static with zero Thames water mask bleed (mov4 tightened 6.005% -> 5.014%)."
+      },
+      "metrics": {
+        "surroundOverMap": 0.596,
+        "minAdjZoneDE76": 34.33,
+        "minAdjZonePair": "blue-gray",
+        "mapClipPct": 0.0,
+        "figApproxClipPct": 0.0,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 6,
+        "surroundMovingPctGe4": 5.014,
+        "surroundP99Diff": 23.0,
+        "playfieldMeanDiff": 0.893,
+        "hotspotMaxDiffs": {
+          "hs-soho-tavern": 36.33,
+          "hs-soho-lamp-w": 98.33,
+          "hs-soho-lamp-e": 149.67,
+          "hs-soho-rowboat": 115.33
+        }
+      },
+      "scores": {
+        "V1": 9.3,
+        "V2": 7.6,
+        "V3": 9.8,
+        "V4": 9.8,
+        "V5": 9.5
+      },
+      "overall": 9.2,
+      "pass": false,
+      "defects": [
+        {
+          "severity": "major",
+          "priority": "P1",
+          "category": "V2",
+          "target": "hs-soho-tavern",
+          "finding": "Moving NS_Burst_SmokePuff up to [-35.0, -445.0, 50.0] (uv=[0.4783, 0.0661]) regressed visibility from maxDiff=47.67 down to 36.33 (only 1.33 above the 35.0 failure floor; lowest of all 60 hotspots in Maps 1-15). Upward buoyancy shoots the gray plume off the top viewport border (y=0) into bright gray fog over a blank slate roof ridge with no chimney stack, leaving the green circle in hotspot-diff-960x540.jpg nearly empty (verified at 2x zoom)."
+        }
+      ],
+      "visualNotes": "Everything else on Soho is production-ready: SW cobblestone quay is now razor-sharp and 100% static, Thames water sparkles cleanly, hs-soho-lamp-e (149.67) and hs-soho-rowboat (115.33) are dead-center, and hs-soho-lamp-w (98.33) now illuminates the lit west shopfront threshold. Switching hs-soho-tavern onto the glowing striped tavern awning with additive NS_Burst_GoldGlint will lift Soho to ~9.6 PASS.",
+      "reworkOrders": [
+        {
+          "id": "RW-SOHO-04",
+          "priority": "P1",
+          "file": "docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json -> unreal/Unmatched/Config/ArtBoards/DioramaHotspots/soho.hotspots.json",
+          "target": "hs-soho-tavern",
+          "action": "Move loc from [-35.0, -445.0, 50.0] down to [-35.0, -345.0, 32.0] (dead-center on the glowing striped tavern entrance awning, uv ~ [0.478, 0.195]) and switch burstSystem from NS_Burst_SmokePuff to additive NS_Burst_GoldGlint (burstScale=1.1, burstColor=[3.2, 2.2, 0.8], labelRu='Вывеска таверны', target maxDiff >= 120)."
+        }
+      ]
+    },
+    "baskerville-manor": {
+      "index": 3,
+      "wave": "Wave 1",
+      "backdrop": "paste(default)",
+      "iter6Overall": 8.74,
+      "iter6OrdersStatus": {
+        "RW-BASK-01": "FIXED — 2x zoom confirms luminous icy spectral-blue NS_Burst_FrostMist swirling around the bronze Hound statue (maxDiff=186.33, activePxGe6=9717), ZERO alien green.",
+        "RW-BASK-02": "FIXED — hs-bask-fireplace shifted south to [-195.0, -360.0, 24.0] across the hearth/mantel (89.0); hs-bask-stairs widened airy SmokePuff (60.67); hs-bask-library laser dead-center on glowing floor lampshade [625.0, -210.0, 42.0] with additive GoldGlint (188.33).",
+        "RW-BASK-03": "FIXED — boosted amb-bask-rain-w + added amb-bask-rain-sw visibly drench the entire west moorland garden with diagonal rain streaks in live-motion-diff (mov4=0.831%, p99=3.33, balanced for a half-interior manor)."
+      },
+      "metrics": {
+        "surroundOverMap": 0.588,
+        "minAdjZoneDE76": 49.73,
+        "minAdjZonePair": "green-yellow",
+        "mapClipPct": 0.0,
+        "figApproxClipPct": 0.0,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 6,
+        "surroundMovingPctGe4": 0.831,
+        "surroundP99Diff": 3.33,
+        "playfieldMeanDiff": 0.784,
+        "hotspotMaxDiffs": {
+          "hs-bask-fireplace": 89.0,
+          "hs-bask-hound": 186.33,
+          "hs-bask-stairs": 60.67,
+          "hs-bask-library": 188.33
+        }
+      },
+      "scores": {
+        "V1": 9.0,
+        "V2": 9.4,
+        "V3": 9.9,
+        "V4": 9.8,
+        "V5": 9.6
+      },
+      "overall": 9.54,
+      "pass": true,
+      "defects": [],
+      "visualNotes": "OUTSTANDING TURNAROUND PASS. The spectral icy-blue FrostMist around the bronze Hound of the Baskervilles looks cinematic and 100% true to Sherlock Holmes Gothic horror. Library lampshade glints and fireplace sparks are spot-on, moorland rain streaks sweep cleanly across the west courtyard, interior walls/stairs/sofa/piano are 100% solid, and board readability (dE76=49.73) is best in slice.",
+      "reworkOrders": []
+    },
+    "sherwood-forest": {
+      "index": 4,
+      "wave": "Wave 1",
+      "backdrop": "paste(default)",
+      "iter6Overall": 8.96,
+      "iter6OrdersStatus": {
+        "RW-SHER-01": "FIXED — 2x zoom confirms warm sunlit golden pollen NS_Burst_GoldPulse on hs-sher-glade (maxDiff=180.67, activePxGe6=8064) and combo switched to NS_Burst_LeafFlurry; ZERO purple magic.",
+        "RW-SHER-02": "FIXED — hs-sher-brook and amb-sher-brook-spray moved to [-130.0, 372.0, 8.0] (uv=[0.4028, 0.8991], maxDiff=66.0), cleanly centered in open turquoise brook water above the bottom UV edge."
+      },
+      "metrics": {
+        "surroundOverMap": 0.592,
+        "minAdjZoneDE76": 46.81,
+        "minAdjZonePair": "green-yellow",
+        "mapClipPct": 0.0,
+        "figApproxClipPct": 0.0,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 5,
+        "surroundMovingPctGe4": 2.608,
+        "surroundP99Diff": 8.0,
+        "playfieldMeanDiff": 0.788,
+        "hotspotMaxDiffs": {
+          "hs-sher-targets": 145.33,
+          "hs-sher-oak": 119.67,
+          "hs-sher-brook": 66.0,
+          "hs-sher-glade": 180.67
+        }
+      },
+      "scores": {
+        "V1": 9.5,
+        "V2": 9.5,
+        "V3": 9.9,
+        "V4": 9.7,
+        "V5": 9.7
+      },
+      "overall": 9.66,
+      "pass": true,
+      "defects": [],
+      "visualNotes": "GOLD-STANDARD PASS. All 4 hotspots (archery bullseye, ancient oak leaves, open turquoise brook splash, sunlit golden glade pollen) and all 4 combos are dead-center, high-contrast (66-181), and 100% tonally faithful to medieval Sherwood Forest.",
+      "reworkOrders": []
+    },
+    "sarpedon": {
+      "index": 5,
+      "wave": "Gold Anchor",
+      "backdrop": "lit3d(default)",
+      "iter6Overall": 9.12,
+      "iter6OrdersStatus": {
+        "RW-SARP-01": "FIXED — hs-sarp-bow-deck raised to [565.0, -185.0, 130.0] (burstScale=1.15); 2x zoom confirms billowing gray-white cannon smoke cleanly clears the 3D pirate galleon hull right by the gunport (activePxGe6 jumped 6x from 757 -> 4546, activePxGe12=4031, maxDiff=67.67)."
+      },
+      "metrics": {
+        "surroundOverMap": 0.375,
+        "minAdjZoneDE76": 26.61,
+        "minAdjZonePair": "blue-purple",
+        "mapClipPct": 0.0,
+        "figApproxClipPct": 0.0,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 19,
+        "intrusions": 4,
+        "surroundMovingPctGe4": 8.771,
+        "surroundP99Diff": 22.67,
+        "playfieldMeanDiff": 0.871,
+        "hotspotMaxDiffs": {
+          "hs-sarp-fortfire": 127.33,
+          "hs-sarp-waterfall": 116.33,
+          "hs-sarp-ship-bell": 116.33,
+          "hs-sarp-bow-deck": 67.67
+        },
+        "hotspotActivePxGe6": {
+          "hs-sarp-fortfire": 22356,
+          "hs-sarp-waterfall": 8192,
+          "hs-sarp-ship-bell": 14157,
+          "hs-sarp-bow-deck": 4546
+        }
+      },
+      "scores": {
+        "V1": 9.8,
+        "V2": 9.5,
+        "V3": 9.7,
+        "V4": 9.8,
+        "V5": 9.8
+      },
+      "overall": 9.72,
+      "pass": true,
+      "defects": [],
+      "visualNotes": "HIGHEST-SCORING GOLD ANCHOR PASS (9.72). Unobstructed galleon deck cannon smoke joins dramatic fort fire, roaring waterfall, and glowing stern ship-bell flares on true lit3d geometry (19 active FX, mov4=8.771%). Legacy intrusions=4 belong to untouched scene meshes outside playable spaces (P0-05 preserved).",
+      "reworkOrders": []
+    },
+    "azuchi-castle": {
+      "index": 6,
+      "wave": "Wave 2",
+      "backdrop": "paste(default)",
+      "iter6Overall": 8.46,
+      "iter6OrdersStatus": {
+        "RW-AZU-01": "FIXED — 2x zoom confirms crisp notched pink sakura petals on amb-azu-sakura-nw/ne/sw and hs-azu-sakura-ne (NS_Burst_SakuraGust, maxDiff=95.33), ZERO green oak leaves.",
+        "RW-AZU-02": "FIXED — 2x zoom confirms radiant warm golden NS_Burst_GoldPulse beneath the vermilion Torii gate (maxDiff=160.67, zero lavender); hs-azu-toro-w/e shifted inward to [+-504.0, 262.0, 30.0] (112.0/109.67, closest legal guard margin from frameHalf.x, flares radiate right across both stone lanterns).",
+        "RW-AZU-03": "FIXED — side-by-side live-motion-diff confirms south stone moat retaining blocks and far-right tile roof eave are 100% static (mov4 tightened 3.489% -> 1.453%). Spec waterMode='canal' also synced."
+      },
+      "metrics": {
+        "surroundOverMap": 0.659,
+        "minAdjZoneDE76": 42.97,
+        "minAdjZonePair": "biege-violet",
+        "mapClipPct": 0.0,
+        "figApproxClipPct": 0.0,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 5,
+        "surroundMovingPctGe4": 1.453,
+        "surroundP99Diff": 5.67,
+        "playfieldMeanDiff": 0.866,
+        "hotspotMaxDiffs": {
+          "hs-azu-torii": 160.67,
+          "hs-azu-toro-w": 112.0,
+          "hs-azu-toro-e": 109.67,
+          "hs-azu-sakura-ne": 95.33
+        }
+      },
+      "scores": {
+        "V1": 9.5,
+        "V2": 9.2,
+        "V3": 9.8,
+        "V4": 9.8,
+        "V5": 9.5
+      },
+      "overall": 9.56,
+      "pass": true,
+      "defects": [],
+      "visualNotes": "BIGGEST JUMP IN SLICE (+1.10 from 8.46 -> 9.56 PASS). Every single iter-06 defect resolved cleanly: pink cherry blossoms everywhere, warm golden Torii pulse, tightened moat and roof masks with rock-solid stone walls, and stone toro sparks overlapping both lanterns (minor ~35px outward center offset due to board-frame guard is completely clean in gameplay view).",
+      "reworkOrders": []
+    },
+    "venice": {
+      "index": 7,
+      "wave": "Wave 2",
+      "backdrop": "paste(default)",
+      "iter6Overall": 8.98,
+      "iter6OrdersStatus": {
+        "RW-VEN-01": "FIXED — additive NS_Burst_GoldGlint (MI_Diorama_SoftGlow_Add) at [-15.0, -425.0, 32.0] (scale=1.2) lifted hs-ven-bridge from washed-out 30.33 to crisp luminous 161.67 (activePxGe6=5077, activePxGe12=4261); verified at 2x zoom.",
+        "RW-VEN-02": "FIXED — hs-ven-palazzo and amb-ven-sconce-e shifted to [630.0, -55.0, 38.0] (uv=[0.9268, 0.4195], maxDiff=120.33); 2x zoom confirms laser dead-center hit on the wrought-iron wall sconce lantern."
+      },
+      "metrics": {
+        "surroundOverMap": 0.645,
+        "minAdjZoneDE76": 26.05,
+        "minAdjZonePair": "blue-gray",
+        "mapClipPct": 0.0,
+        "figApproxClipPct": 0.0,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 5,
+        "surroundMovingPctGe4": 1.703,
+        "surroundP99Diff": 6.0,
+        "playfieldMeanDiff": 0.813,
+        "hotspotMaxDiffs": {
+          "hs-ven-bridge": 161.67,
+          "hs-ven-gondola": 107.0,
+          "hs-ven-palazzo": 120.33,
+          "hs-ven-canal": 57.0
+        }
+      },
+      "scores": {
+        "V1": 9.5,
+        "V2": 9.5,
+        "V3": 9.7,
+        "V4": 9.9,
+        "V5": 9.5
+      },
+      "overall": 9.62,
+      "pass": true,
+      "defects": [],
+      "visualNotes": "GOLD-STANDARD PASS. Additive golden stars sparkle brightly over the white marble bridge, palazzo wall sconce sparks are pixel-exact, Grand Canal shimmers peacefully, and every Venetian palazzo facade, bridge, and roof is 100.0% static. Minor optional P2 note: hs-ven-bridge 3-tap pigeon combo (DIO-BIRD-FLUTTER) still triggers NS_Burst_LeafFlurry (green leaves); swapping to a neutral feather sprite or GoldPulse in a future pass would be even cleaner.",
+      "reworkOrders": []
+    },
+    "globe-theatre": {
+      "index": 8,
+      "wave": "Wave 2",
+      "backdrop": "paste(default)",
+      "iter6Overall": 8.82,
+      "iter6OrdersStatus": {
+        "RW-GLOBE-01": "FIXED — hs-globe-balcony-w/e and amb-globe-torch-w/e moved from unlit slate roofs onto the flaming SW/SE standing floor candelabras [+-518.0, 170.0, 32.0] (127.33 / 121.33); dead-center alignment on the flames.",
+        "RW-GLOBE-02": "FIXED — erroneous indoor chest ChimneySmoke removed and replaced with warm NS_Diorama_EmberRise on the NW wall sconce (amb-globe-sconce-n [-105.0, -405.0, 42.0]) plus boosted stage dust motes. Numerical mov4=0.452% (p99=2.0) reflects removal of the oversized erroneous opaque smoke plume; visually all 5 emitters are warm, diegetic, and fitting for a calm indoor Elizabethan theatre."
+      },
+      "metrics": {
+        "surroundOverMap": 0.685,
+        "minAdjZoneDE76": 27.88,
+        "minAdjZonePair": "blue-green-dark",
+        "mapClipPct": 0.0,
+        "figApproxClipPct": 0.0,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 5,
+        "surroundMovingPctGe4": 0.452,
+        "surroundP99Diff": 2.0,
+        "playfieldMeanDiff": 0.825,
+        "hotspotMaxDiffs": {
+          "hs-globe-stage": 177.67,
+          "hs-globe-balcony-w": 127.33,
+          "hs-globe-balcony-e": 121.33,
+          "hs-globe-props": 65.67
+        }
+      },
+      "scores": {
+        "V1": 8.8,
+        "V2": 9.4,
+        "V3": 9.7,
+        "V4": 9.9,
+        "V5": 9.5
+      },
+      "overall": 9.46,
+      "pass": true,
+      "defects": [],
+      "visualNotes": "CLEAN PASS. All 4 hotspots (stage portal additive gold glints 177.67, SW/SE standing candelabras 127/121, SW prop crates airy dust puff 65.67) are dead-center and theatrical; indoor chest smoke is gone; timber galleries, beams, and floorboards remain 100.0% rock-solid. Optional P2 polish: boosting amb-globe-stage-dust SpawnRate (4.2 -> 10.0) or adding embers on the NW/NE standing candelabras would make indoor ambient shimmer more readable in still K1 shots.",
+      "reworkOrders": []
+    },
+    "yukon": {
+      "index": 9,
+      "wave": "Wave 2",
+      "backdrop": "paste(default)",
+      "iter6Overall": 8.54,
+      "iter6OrdersStatus": {
+        "RW-YUK-01": "FIXED — hs-yuk-tent-e shifted to [508.0, -45.0, 28.0] (131.33), laser dead-center on the glowing camp lantern outside the east tent; hs-yuk-tent-e combo (was UfoBeam) and hs-yuk-river combo (was ArcanePulse) both switched to icy NS_Burst_FrostMist.",
+        "RW-YUK-02": "FIXED — hs-yuk-wagon switched from near-invisible SmokePuff (35.0) to additive NS_Burst_GoldGlint (154.33, activePxGe6=8063); amb-yuk-camp-smoke relocated from covered wagon onto the blazing west campfire [-535.0, -15.0, 48.0].",
+        "RW-YUK-03": "FIXED — side-by-side live-motion-diff confirms south riverbank water mask is strictly confined inside the dark blue river channel with ZERO snowbank or bush wobble (mov4 tightened 7.254% -> 1.94%)."
+      },
+      "metrics": {
+        "surroundOverMap": 0.682,
+        "minAdjZoneDE76": 31.08,
+        "minAdjZonePair": "brown-ligt-orange",
+        "mapClipPct": 0.0,
+        "figApproxClipPct": 0.0,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 5,
+        "surroundMovingPctGe4": 1.94,
+        "surroundP99Diff": 7.33,
+        "playfieldMeanDiff": 0.745,
+        "hotspotMaxDiffs": {
+          "hs-yuk-wagon": 154.33,
+          "hs-yuk-camp-w": 112.67,
+          "hs-yuk-tent-e": 131.33,
+          "hs-yuk-river": 78.0
+        }
+      },
+      "scores": {
+        "V1": 9.4,
+        "V2": 9.5,
+        "V3": 9.7,
+        "V4": 9.7,
+        "V5": 9.6
+      },
+      "overall": 9.58,
+      "pass": true,
+      "defects": [],
+      "visualNotes": "MASSIVE TURNAROUND PASS (+1.04 from 8.54 -> 9.58). All 4 bursts (prospector wagon gold glints, blazing campfire sparks, tent camp lantern sparks, icy river splash) are dead-center and crisp (78-154), zero UFO/arcane clashes, clean snow flurries, soft warm lantern flicker inside covered wagon canvas, and razor-sharp riverbank mask.",
+      "reworkOrders": []
+    },
+    "yukon-1900": {
+      "index": 10,
+      "wave": "Wave 2",
+      "backdrop": "paste(default)",
+      "iter6Overall": 8.54,
+      "iter6OrdersStatus": {
+        "RW-Y19-01": "FIXED — hs-y19-cabin-nw and amb-y19-chimney-nw shifted west to [-385.0, -375.0, 42.0/48.0] directly onto the NW log cabin (maxDiff=49.0, activePxGe6=3575); hs-y19-assay-ne combo switched from violet ArcanePulse to NS_Burst_GoldPulse.",
+        "RW-Y19-02": "FIXED — side-by-side live-motion-diff confirms SW wooden railcar roof and south mud/snowbanks are 100% rock-solid static (useWater=False, wind=-, mov4 tightened 7.866% -> 1.295%).",
+        "RW-Y19-03": "RESOLVED — runtime useWater=False now matches spec waterMode='none' (frozen winter 1900 Klondike creek) cleanly."
+      },
+      "metrics": {
+        "surroundOverMap": 0.59,
+        "minAdjZoneDE76": 33.38,
+        "minAdjZonePair": "brown-brown-ligt",
+        "mapClipPct": 0.0,
+        "figApproxClipPct": 0.0,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 5,
+        "surroundMovingPctGe4": 1.295,
+        "surroundP99Diff": 5.33,
+        "playfieldMeanDiff": 0.783,
+        "hotspotMaxDiffs": {
+          "hs-y19-cabin-nw": 49.0,
+          "hs-y19-assay-ne": 177.33,
+          "hs-y19-trestle": 62.33,
+          "hs-y19-minehead": 131.0
+        }
+      },
+      "scores": {
+        "V1": 9.2,
+        "V2": 9.2,
+        "V3": 9.8,
+        "V4": 9.9,
+        "V5": 9.4
+      },
+      "overall": 9.5,
+      "pass": true,
+      "defects": [],
+      "visualNotes": "CLEAN TURNAROUND PASS (+0.96 from 8.54 -> 9.50). Both north log cabins smoke cleanly, railcar roof and muddy snowbanks are 100% static, snow flurries and rail trestle steam animate richly, and all 4 hotspots + combos are dead-center and palette-accurate.",
+      "reworkOrders": []
+    },
+    "heorot": {
+      "index": 11,
+      "wave": "Wave 2",
+      "backdrop": "paste(default)",
+      "iter6Overall": 9.36,
+      "iter6OrdersStatus": {
+        "RW-HEO-01": "FIXED — hs-heo-brazier-e combo replaced emerald NS_Burst_UfoBeam with chilling Nordic spectral frost NS_Burst_FrostMist."
+      },
+      "metrics": {
+        "surroundOverMap": 0.671,
+        "minAdjZoneDE76": 30.57,
+        "minAdjZonePair": "blue-gray",
+        "mapClipPct": 0.0,
+        "figApproxClipPct": 0.0,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 5,
+        "surroundMovingPctGe4": 1.133,
+        "surroundP99Diff": 4.33,
+        "playfieldMeanDiff": 0.838,
+        "hotspotMaxDiffs": {
+          "hs-heo-bonfire": 126.0,
+          "hs-heo-brazier-w": 130.67,
+          "hs-heo-brazier-e": 123.0,
+          "hs-heo-fjord": 77.33
+        }
+      },
+      "scores": {
+        "V1": 9.3,
+        "V2": 9.5,
+        "V3": 9.8,
+        "V4": 9.9,
+        "V5": 9.6
+      },
+      "overall": 9.62,
+      "pass": true,
+      "defects": [],
+      "visualNotes": "GOLD-STANDARD PASS. All 4 primary bursts (bonfire, west/east braziers, frozen fjord) and all 4 combos are dead-center, high-contrast (77-131), and 100% faithful to the Beowulf Nordic mead-hall fire/frost aesthetic with rock-solid timber palisades.",
+      "reworkOrders": []
+    },
+    "hanging-gardens": {
+      "index": 12,
+      "wave": "Wave 3",
+      "backdrop": "paste(default)",
+      "iter6Overall": 9.48,
+      "iter6OrdersStatus": {
+        "CARRYOVER": "VERIFIED_CLEAN — zero regressions in iter-07; hs-hg-ishtar combo upgraded to NS_Burst_GoldPulse."
+      },
+      "metrics": {
+        "surroundOverMap": 0.663,
+        "minAdjZoneDE76": 24.33,
+        "minAdjZonePair": "gray-yellow-light",
+        "mapClipPct": 0.0,
+        "figApproxClipPct": 0.0,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 5,
+        "surroundMovingPctGe4": 4.951,
+        "surroundP99Diff": 10.33,
+        "playfieldMeanDiff": 0.774,
+        "hotspotMaxDiffs": {
+          "hs-hg-ishtar": 84.0,
+          "hs-hg-terrace-w": 96.0,
+          "hs-hg-brazier-e": 125.67,
+          "hs-hg-oasis": 93.33
+        }
+      },
+      "scores": {
+        "V1": 9.5,
+        "V2": 9.3,
+        "V3": 9.5,
+        "V4": 9.6,
+        "V5": 9.5
+      },
+      "overall": 9.48,
+      "pass": true,
+      "defects": [],
+      "visualNotes": "CARRYOVER GOLD-STANDARD PASS VERIFIED. Lush Babylonian waterfall, terrace mist, natural green palm leaves, Ishtar motes, SE brazier embers, dead-center hotspots (84-126), zero regressions.",
+      "reworkOrders": []
+    },
+    "king-solomons-mine": {
+      "index": 13,
+      "wave": "Wave 3",
+      "backdrop": "paste(default)",
+      "iter6Overall": 8.96,
+      "iter6OrdersStatus": {
+        "RW-KSM-01": "FIXED — 2x zoom confirms luminous icy cyan NS_Burst_FrostMist on hs-ksm-grotto-w (maxDiff=132.0, activePxGe6=6603), ZERO magenta/violet halo; hs-ksm-vault combo switched to NS_Burst_GoldPulse.",
+        "RW-KSM-02": "FIXED — boosted amb-ksm-altar-nw/ne (scale=1.15, SpawnRate=24) and amb-ksm-crystal-w/e (scale=1.05, SpawnRate=12) plus replaced tiny south dust with amb-ksm-lake-mist (NS_Diorama_WaterSpray, scale=1.1, Sphere Radius=95); side-by-side live-motion-diff confirms all 5 cavern zones visibly alive (+38% mov4: 0.484% -> 0.669%, p99=3.33) with mist rising over the south lake."
+      },
+      "metrics": {
+        "surroundOverMap": 0.704,
+        "minAdjZoneDE76": 35.53,
+        "minAdjZonePair": "gray-yellow",
+        "mapClipPct": 0.0,
+        "figApproxClipPct": 0.0,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 5,
+        "surroundMovingPctGe4": 0.669,
+        "surroundP99Diff": 3.33,
+        "playfieldMeanDiff": 0.848,
+        "hotspotMaxDiffs": {
+          "hs-ksm-vault": 160.67,
+          "hs-ksm-brazier-ne": 126.0,
+          "hs-ksm-grotto-w": 132.0,
+          "hs-ksm-pool-e": 81.0
+        }
+      },
+      "scores": {
+        "V1": 8.8,
+        "V2": 9.4,
+        "V3": 9.7,
+        "V4": 9.9,
+        "V5": 9.6
+      },
+      "overall": 9.48,
+      "pass": true,
+      "defects": [],
+      "visualNotes": "CLEAN PASS. Icy cyan crystal grotto burst (132.0) and additive golden treasure vault glints (160.67) look rich and tonally unified; subterranean lake mist rises cleanly over the painted bioluminescent reflections (verified via iter-06 vs iter-07 K1 crop that the bright white specks are original concept art reflections, not particle noise); stone temple pillars and mine shafts are 100.0% solid. Optional P2 polish: enabling subtle ConceptAnim water ripple on the south lake would push mov4 above 1.5%.",
+      "reworkOrders": []
+    },
+    "raptor-paddock": {
+      "index": 14,
+      "wave": "Wave 3",
+      "backdrop": "paste(default)",
+      "iter6Overall": 8.92,
+      "iter6OrdersStatus": {
+        "RW-RAP-01": "FIXED — hs-rap-jungle-s moved from muddy tire tracks to [225.0, 355.0, 22.0] (uv=[0.6763, 0.8875], maxDiff=185.33); 2x zoom confirms crisp green leaves exploding directly out of dense tropical ferns.",
+        "RW-RAP-02": "FIXED — boosted amb-rap-rain-w/e (scale=1.25, SpawnRate=92) + added amb-rap-rain-sw (scale=1.15, SpawnRate=78); side-by-side live-motion-diff and bench-K1 confirm clear tropical downpour streaks across both west and east jungle canopies (+38% mov4: 0.631% -> 0.872%, p99=3.67).",
+        "RW-RAP-03": "FIXED — hs-rap-bunker shifted south to [0.0, -342.0, 30.0] below watchtower floodlight glare so electric arcs contrast crisply (113.0)."
+      },
+      "metrics": {
+        "surroundOverMap": 0.6,
+        "minAdjZoneDE76": 23.15,
+        "minAdjZonePair": "biege-gray",
+        "mapClipPct": 0.0,
+        "figApproxClipPct": 0.0,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 6,
+        "surroundMovingPctGe4": 0.872,
+        "surroundP99Diff": 3.67,
+        "playfieldMeanDiff": 0.84,
+        "hotspotMaxDiffs": {
+          "hs-rap-bunker": 113.0,
+          "hs-rap-fence-w": 141.67,
+          "hs-rap-fence-e": 147.33,
+          "hs-rap-jungle-s": 185.33
+        }
+      },
+      "scores": {
+        "V1": 9.0,
+        "V2": 9.4,
+        "V3": 9.4,
+        "V4": 9.9,
+        "V5": 9.7
+      },
+      "overall": 9.48,
+      "pass": true,
+      "defects": [],
+      "visualNotes": "CLEAN PASS. Nocturnal Jurassic storm rain streaks clearly through the jungle perimeter, twin electric fence beacons crackle, watchtower arcs sit crisply below floodlight glare, fern leaf flurry erupts dead-center out of tropical foliage, and concrete/fence structures remain 100.0% static.",
+      "reworkOrders": []
+    },
+    "t-rex-paddock": {
+      "index": 15,
+      "wave": "Wave 3",
+      "backdrop": "paste(default)",
+      "iter6Overall": 9.54,
+      "iter6OrdersStatus": {
+        "CARRYOVER": "VERIFIED_CLEAN — zero regressions in iter-07."
+      },
+      "metrics": {
+        "surroundOverMap": 0.592,
+        "minAdjZoneDE76": 31.0,
+        "minAdjZonePair": "blue-green-gray",
+        "mapClipPct": 0.0,
+        "figApproxClipPct": 0.0,
+        "missingFx": 0,
+        "userMissing": 0,
+        "fxActive": 5,
+        "surroundMovingPctGe4": 0.984,
+        "surroundP99Diff": 3.67,
+        "playfieldMeanDiff": 0.883,
+        "hotspotMaxDiffs": {
+          "hs-trex-fence": 147.0,
+          "hs-trex-suv": 129.67,
+          "hs-trex-shelter": 156.0,
+          "hs-trex-puddle": 86.33
+        }
+      },
+      "scores": {
+        "V1": 9.1,
+        "V2": 9.1,
+        "V3": 9.9,
+        "V4": 9.9,
+        "V5": 9.7
+      },
+      "overall": 9.54,
+      "pass": true,
+      "defects": [],
+      "visualNotes": "CARRYOVER GOLD-STANDARD PASS VERIFIED. Crackling breached fence arcs, Ford Explorer SUV sparks/hood steam, bunker doorway floodlight, asphalt puddle splash, steady tropical rainfall (mov4=0.984%), and 100.0% rock-solid geometry.",
+      "reworkOrders": []
+    }
+  }
+}

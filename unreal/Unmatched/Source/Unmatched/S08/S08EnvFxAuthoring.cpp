@@ -168,6 +168,13 @@ TSharedRef<FJsonObject> FxDescribe(UNiagaraSystem& System) {
         RO->SetBoolField(TEXT("enabled"), Rp->GetIsEnabled());
         RO->SetBoolField(TEXT("light"), Rp->IsA<UNiagaraLightRendererProperties>());
         RO->SetBoolField(TEXT("component"), Rp->IsA<UNiagaraComponentRendererProperties>());
+        if (const UNiagaraSpriteRendererProperties* Sp = Cast<UNiagaraSpriteRendererProperties>(Rp)) {
+          const TCHAR* AlignName = Sp->Alignment == ENiagaraSpriteAlignment::VelocityAligned ? TEXT("velocity")
+                                 : Sp->Alignment == ENiagaraSpriteAlignment::Unaligned       ? TEXT("unaligned")
+                                 : Sp->Alignment == ENiagaraSpriteAlignment::CustomAlignment ? TEXT("custom")
+                                                                                             : TEXT("automatic");
+          RO->SetStringField(TEXT("alignment"), AlignName);
+        }
         Renderers.Add(MakeShared<FJsonValueObject>(RO));
       }
       E->SetArrayField(TEXT("renderers"), Renderers);
@@ -271,8 +278,12 @@ FString US08EnvFxAuthoringLibrary::TuneNiagaraSystem(const FString& SystemPath, 
   Spec->TryGetObjectField(TEXT("emitters"), EmitterOps);
   const TSharedPtr<FJsonObject>* SpriteMaterials = nullptr;  // FX-03: "<handle or '*'>" -> MI path
   Spec->TryGetObjectField(TEXT("spriteMaterials"), SpriteMaterials);
+  FString GlobalSpriteAlignment;
+  Spec->TryGetStringField(TEXT("spriteAlignment"), GlobalSpriteAlignment);
+  const TSharedPtr<FJsonObject>* SpriteAlignments = nullptr;
+  if (GlobalSpriteAlignment.IsEmpty()) Spec->TryGetObjectField(TEXT("spriteAlignment"), SpriteAlignments);
   TArray<TSharedPtr<FJsonValue>> EmitterChanges;
-  int32 LightsOff = 0, ComponentsOff = 0, MaterialsSet = 0;
+  int32 LightsOff = 0, ComponentsOff = 0, MaterialsSet = 0, AlignmentsSet = 0;
   TArray<FNiagaraEmitterHandle>& Handles = System->GetEmitterHandles();
   for (int32 Index = 0; Index < Handles.Num(); ++Index) {
     FNiagaraEmitterHandle& H = Handles[Index];
@@ -321,19 +332,54 @@ FString US08EnvFxAuthoringLibrary::TuneNiagaraSystem(const FString& SystemPath, 
         Rp->Modify();
         Rp->SetIsEnabled(false);
         ++ComponentsOff;
-      } else if (SpriteMaterials && Rp->IsA<UNiagaraSpriteRendererProperties>()) {
-        // FX-03 (VS-6 Z-2): the print material of the S08 FX systems - "<emitter handle or '*'>" -> the MI path
-        const TSharedPtr<FJsonObject> M = SpriteMaterials->ToSharedRef();
-        FString MaterialName;
-        if (!M->TryGetStringField(Name, MaterialName)) M->TryGetStringField(TEXT("*"), MaterialName);
-        if (!MaterialName.IsEmpty()) {
-          if (UMaterialInterface* Material = LoadObject<UMaterialInterface>(nullptr, *MaterialName)) {
-            Rp->Modify();
-            Cast<UNiagaraSpriteRendererProperties>(Rp)->Material = Material;
-            ++MaterialsSet;
+      } else if (Rp->IsA<UNiagaraSpriteRendererProperties>()) {
+        UNiagaraSpriteRendererProperties* Sprite = Cast<UNiagaraSpriteRendererProperties>(Rp);
+        if (SpriteMaterials && SpriteMaterials->IsValid()) {
+          // FX-03 (VS-6 Z-2): the print material of the S08 FX systems - "<emitter handle or '*'>" -> the MI path
+          const TSharedPtr<FJsonObject> M = SpriteMaterials->ToSharedRef();
+          FString MaterialName;
+          if (!M->TryGetStringField(Name, MaterialName)) M->TryGetStringField(TEXT("*"), MaterialName);
+          if (!MaterialName.IsEmpty()) {
+            if (UMaterialInterface* Material = LoadObject<UMaterialInterface>(nullptr, *MaterialName)) {
+              Rp->Modify();
+              Sprite->Material = Material;
+              ++MaterialsSet;
+            } else {
+              Errors.Add(MakeShared<FJsonValueString>(
+                  FString::Printf(TEXT("spriteMaterials: %s not loaded"), *MaterialName)));
+            }
+          }
+        }
+        FString AlignStr = GlobalSpriteAlignment;
+        if (AlignStr.IsEmpty() && SpriteAlignments && SpriteAlignments->IsValid()) {
+          if (!(*SpriteAlignments)->TryGetStringField(Name, AlignStr)) {
+            (*SpriteAlignments)->TryGetStringField(TEXT("*"), AlignStr);
+          }
+        }
+        AlignStr = AlignStr.TrimStartAndEnd();
+        if (!AlignStr.IsEmpty()) {
+          ENiagaraSpriteAlignment TargetAlign = Sprite->Alignment;
+          bool bValidAlign = true;
+          if (AlignStr.Equals(TEXT("velocity"), ESearchCase::IgnoreCase) ||
+              AlignStr.Equals(TEXT("VelocityAligned"), ESearchCase::IgnoreCase)) {
+            TargetAlign = ENiagaraSpriteAlignment::VelocityAligned;
+          } else if (AlignStr.Equals(TEXT("unaligned"), ESearchCase::IgnoreCase)) {
+            TargetAlign = ENiagaraSpriteAlignment::Unaligned;
+          } else if (AlignStr.Equals(TEXT("automatic"), ESearchCase::IgnoreCase)) {
+            TargetAlign = ENiagaraSpriteAlignment::Automatic;
+          } else if (AlignStr.Equals(TEXT("custom"), ESearchCase::IgnoreCase) ||
+                     AlignStr.Equals(TEXT("CustomAlignment"), ESearchCase::IgnoreCase)) {
+            TargetAlign = ENiagaraSpriteAlignment::CustomAlignment;
           } else {
+            bValidAlign = false;
             Errors.Add(MakeShared<FJsonValueString>(
-                FString::Printf(TEXT("spriteMaterials: %s not loaded"), *MaterialName)));
+                FString::Printf(TEXT("spriteAlignment: unknown mode '%s' (use velocity | unaligned | automatic | custom)"),
+                                *AlignStr)));
+          }
+          if (bValidAlign) {
+            Rp->Modify();
+            Sprite->Alignment = TargetAlign;
+            ++AlignmentsSet;
           }
         }
       }
@@ -343,6 +389,7 @@ FString US08EnvFxAuthoringLibrary::TuneNiagaraSystem(const FString& SystemPath, 
   Report->SetArrayField(TEXT("emitters"), EmitterChanges);
   Report->SetNumberField(TEXT("lightRenderersDisabled"), LightsOff);
   Report->SetNumberField(TEXT("spriteMaterialsSet"), MaterialsSet);
+  Report->SetNumberField(TEXT("spriteAlignmentsSet"), AlignmentsSet);
   Report->SetNumberField(TEXT("componentRenderersDisabled"), ComponentsOff);
 
   // rapid-iteration constants (module inputs): every store of every script holding a matching name

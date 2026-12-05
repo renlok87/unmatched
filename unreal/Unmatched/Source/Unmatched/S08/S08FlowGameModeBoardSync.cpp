@@ -472,6 +472,23 @@ void AS08FlowGameMode::PresentDamageNumber(const FString& FighterId, int32 Damag
   // VS-6 F2 FX-22: reduced motion - 450 ms without the rise (04 §3.5)
   LifeSeconds = S08CombatFx::NumberLifeMs(false, FMath::RoundToInt(LifeSeconds * 1000.0f), S08IconMotion::IsReducedMotion()) / 1000.0f;
   BoardActor->ShowDamageNumber(FighterId, Damage, Seq, LifeSeconds);
+  // 29-Map Interactive Diorama Hotspots: combat reactivity on heavy hits (Damage >= 3) and lethal KOs.
+  if (!bBench && BoardActor->GetDioramaHotspotCount() > 0) {
+    const FS08BoardFighter* Target = MatchState.FindFighter(FighterId);
+    const bool bLethal = (Target && (Target->Health <= 0 || Target->bDefeated)) ||
+                         (MatchPresentation && MatchPresentation->CombatStage.IsActive() &&
+                          MatchPresentation->CombatStage.GetInput().TargetId == FighterId &&
+                          MatchPresentation->CombatStage.GetInput().bLethal);
+    if (Damage >= 3 || bLethal) {
+      const FVector ImpactLoc = Target ? BoardActor->CellToWorld(Target->X, Target->Y) : FVector::ZeroVector;
+      TArray<FS08DioramaSfxEvent> CombatSfx;
+      BoardActor->NotifyDioramaCombatImpact(ImpactLoc, Damage, bLethal, static_cast<double>(Elapsed),
+                                            S08IconMotion::IsReducedMotion(), CombatSfx);
+      for (const FS08DioramaSfxEvent& Sfx : CombatSfx) {
+        if (!Sfx.BankId.IsEmpty()) PlayBankSfx(Sfx.BankId, TEXT("SFX"), TEXT("diorama-combat"), Sfx.GainMul);
+      }
+    }
+  }
   if (BoardActor->IsArtActive() && !bS09ShotDamage && DamageShotAtElapsed < 0.0f && !S09ShotDir.IsEmpty()) {
     DamageShotAtElapsed = Elapsed + 0.2f;
   }

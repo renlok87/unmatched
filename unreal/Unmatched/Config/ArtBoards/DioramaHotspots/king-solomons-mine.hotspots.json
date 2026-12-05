@@ -1,0 +1,193 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "king-solomons-mine",
+  "profileId": "king-solomons-mine-authored",
+  "mapKey": "KINGSOLOMONSMINE",
+  "musicKey": "SARPEDON",
+  "frameHalf": [
+    469.7,
+    271.3
+  ],
+  "hotspots": [
+    {
+      "id": "hs-ksm-vault",
+      "labelRu": "Западная чаша алтаря",
+      "labelEn": "West Treasure Brazier",
+      "objectDesc": "Пылающая золотая чаша сокровищницы слева на севере (lantern-2)",
+      "loc": [
+        -180.0,
+        -330.0,
+        30.0
+      ],
+      "radiusUU": 50.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.4,
+        2.4,
+        0.7
+      ],
+      "burstDurationS": 1.5,
+      "sfxBankId": "DIO-GOLD-CLINK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-2"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.3816,
+        0.1637
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-ARCANE-CHIME",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "hs-ksm-brazier-ne",
+        "pulseLightIds": [
+          "lantern-2"
+        ],
+        "noteRu": "Тайник Соломона озаряется каскадом золота и зажигает парную чашу!"
+      }
+    },
+    {
+      "id": "hs-ksm-brazier-ne",
+      "labelRu": "Восточная чаша алтаря",
+      "labelEn": "East Altar Brazier",
+      "objectDesc": "Пылающая ритуальная чаша справа на севере (lantern-1)",
+      "loc": [
+        185.0,
+        -330.0,
+        30.0
+      ],
+      "radiusUU": 50.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        3.4,
+        1.7,
+        0.4
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-TORCH-FLARE",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-1"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.6217,
+        0.1637
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-GONG-SOFT",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-1"
+        ],
+        "noteRu": "Древний огонь вспыхивает и отдаётся гулким ударом гонга в сводах"
+      }
+    },
+    {
+      "id": "hs-ksm-grotto-w",
+      "labelRu": "Западное кристальное озеро",
+      "labelEn": "West Crystal Grotto",
+      "objectDesc": "Светящееся голубое озеро у западной стены грота (lantern-4)",
+      "loc": [
+        -535.0,
+        65.0,
+        25.0
+      ],
+      "radiusUU": 54.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_FrostMist",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.8,
+        2.4,
+        3.2
+      ],
+      "burstDurationS": 1.7,
+      "sfxBankId": "DIO-ARCANE-CHIME",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-4"
+      ],
+      "combatReactive": false,
+      "screenUV": [
+        0.1122,
+        0.5501
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-WATER-SPLASH",
+        "secondarySfxBankId": "DIO-ARCANE-CHIME",
+        "secondaryDelayMs": 260,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-4"
+        ],
+        "noteRu": "Кристаллы отзываются перезвоном и всплеском подземного ключа"
+      }
+    },
+    {
+      "id": "hs-ksm-pool-e",
+      "labelRu": "Восточное кристальное озеро",
+      "labelEn": "East Crystal Pool",
+      "objectDesc": "Светящееся бирюзовое озеро справа у рудника",
+      "loc": [
+        535.0,
+        65.0,
+        25.0
+      ],
+      "radiusUU": 54.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.7,
+        2.0,
+        2.8
+      ],
+      "burstDurationS": 1.4,
+      "sfxBankId": "DIO-WATER-SPLASH",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.8878,
+        0.5501
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-GOLD-CLINK",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Капля с потолка вызывает бирюзовый всплеск и блеск самородков"
+      }
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "schema": "unmatched.diorama-hotspots/1",
+  "map": "sherwood-forest",
+  "profileId": "sherwood-forest-authored",
+  "mapKey": "SHERWOODFOREST",
+  "musicKey": "SHERWOODFOREST",
+  "frameHalf": [
+    469.7,
+    312.7
+  ],
+  "hotspots": [
+    {
+      "id": "hs-sher-targets",
+      "labelRu": "Мишени лучников",
+      "labelEn": "Archery Targets",
+      "objectDesc": "Соломенные мишени и костёр лагеря Робин Гуда на севере",
+      "loc": [
+        45.0,
+        -385.0,
+        25.0
+      ],
+      "radiusUU": 64.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SparkFlare",
+      "burstScale": 1.0,
+      "burstColor": [
+        2.9,
+        1.9,
+        0.6
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-TARGET-THWACK",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [
+        "lantern-1"
+      ],
+      "combatReactive": true,
+      "screenUV": [
+        0.5281,
+        0.1341
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-SHERWOODFOREST-HORN",
+        "secondarySfxBankId": "DIO-TARGET-THWACK",
+        "secondaryDelayMs": 240,
+        "chainHotspotId": "",
+        "pulseLightIds": [
+          "lantern-1"
+        ],
+        "noteRu": "Точное попадание в яблочко и победный клич рога Робин Гуда!"
+      }
+    },
+    {
+      "id": "hs-sher-oak",
+      "labelRu": "Древний дуб",
+      "labelEn": "Ancient Sherwood Oak",
+      "objectDesc": "Могучий ствол и раскидистая крона Шервудского дуба слева сверху",
+      "loc": [
+        -565.0,
+        -205.0,
+        45.0
+      ],
+      "radiusUU": 70.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_LeafFlurry",
+      "burstScale": 1.0,
+      "burstColor": [
+        1.1,
+        1.2,
+        0.55
+      ],
+      "burstDurationS": 1.8,
+      "sfxBankId": "DIO-BIRD-FLUTTER",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": true,
+      "screenUV": [
+        0.1299,
+        0.2744
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-SHERWOODFOREST-BIRDS",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "С кроны срывается стайка лесных птиц под переливы Шервуда"
+      }
+    },
+    {
+      "id": "hs-sher-brook",
+      "labelRu": "Лесной ручей",
+      "labelEn": "Babbling Brook",
+      "objectDesc": "Прозрачная бирюзовая вода лесного ручья вдоль южного края",
+      "loc": [
+        -130.0,
+        372.0,
+        8.0
+      ],
+      "radiusUU": 50.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_WaterSplash",
+      "burstScale": 1.0,
+      "burstColor": [
+        0.85,
+        1.05,
+        1.15
+      ],
+      "burstDurationS": 1.4,
+      "sfxBankId": "DIO-WATER-SPLASH",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.4028,
+        0.8991
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldGlint",
+        "burstScale": 1.45,
+        "sfxBankId": "DIO-LEAF-GUST",
+        "secondarySfxBankId": "DIO-WATER-SPLASH",
+        "secondaryDelayMs": 260,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Всплеск речной форели осыпает берег серебристыми искрами"
+      }
+    },
+    {
+      "id": "hs-sher-glade",
+      "labelRu": "Солнечная поляна",
+      "labelEn": "Sunlit Boulders",
+      "objectDesc": "Мшистые валуны и золотая опушка справа",
+      "loc": [
+        595.0,
+        75.0,
+        30.0
+      ],
+      "radiusUU": 68.0,
+      "tapDebounceS": 0.45,
+      "comboCooldownS": 4.5,
+      "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_GoldPulse",
+      "burstScale": 1.0,
+      "burstColor": [
+        2.4,
+        2.1,
+        0.85
+      ],
+      "burstDurationS": 1.6,
+      "sfxBankId": "DIO-LEAF-GUST",
+      "sfxGainMul": 0.62,
+      "pulseLightIds": [],
+      "combatReactive": false,
+      "screenUV": [
+        0.9152,
+        0.5549
+      ],
+      "combo": {
+        "taps": 3,
+        "windowS": 10.0,
+        "burstSystem": "/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_LeafFlurry",
+        "burstScale": 1.45,
+        "sfxBankId": "AMB-SHERWOODFOREST-RUSTLE",
+        "secondarySfxBankId": "",
+        "secondaryDelayMs": 0,
+        "chainHotspotId": "",
+        "pulseLightIds": [],
+        "noteRu": "Золотой рой светлячков взлетает под шорох дубовых листьев"
+      }
+    }
+  ]
+}
