@@ -1,0 +1,608 @@
+{
+  "schema": "unmatched.all-29-maps-review/1",
+  "iteration": 0,
+  "shard": "w2",
+  "reviewer": "review-iter0-w2",
+  "date": "2026-12-05",
+  "anchors": {
+    "marmoreal": {
+      "score": 9.2,
+      "benchmark": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/marmoreal/bench-K1-1920x1080.jpg"
+    },
+    "sarpedon": {
+      "score": 9.2,
+      "benchmark": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/sarpedon/bench-K1-1920x1080.jpg"
+    }
+  },
+  "target": {
+    "overallMin": 8.8,
+    "overallMax": 9.5,
+    "axisMin": 8.5,
+    "gameDesignerVerdict": "PASS"
+  },
+  "summary": {
+    "totalMaps": 10,
+    "gdPassCount": 0,
+    "gdFailCount": 10,
+    "meetsTargetCount": 0,
+    "meanOverall": 5.81,
+    "minOverall": 5.67,
+    "maxOverall": 5.96
+  },
+  "maps": {
+    "azuchi-castle": {
+      "slug": "azuchi-castle",
+      "metricsSnapshot": {
+        "K1": {
+          "mapY": 88.6,
+          "surroundY": 66.7,
+          "surroundOverMap": 0.753,
+          "mapClipPct": 0.006,
+          "figApproxClipPct": 0.128,
+          "ringDL50": 45.3,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 28.79,
+          "minAdjZonePair": "biege-violet",
+          "zoneDEPass": true
+        },
+        "K2x1p6": {
+          "mapY": 78.6,
+          "surroundY": 60.5,
+          "surroundOverMap": 0.77,
+          "mapClipPct": 0.056,
+          "figApproxClipPct": 0.839,
+          "ringDL50": 22.7,
+          "ringDLPass": false,
+          "minAdjZoneDE76": 17.91,
+          "minAdjZonePair": "biege-green",
+          "zoneDEPass": false
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": "FAIL",
+          "graphArtworkAlignment": "PASS",
+          "mechanicSignposting": "FAIL",
+          "miniatureErgonomics": "FAIL"
+        },
+        "defects": [
+          "K2x1p6 fails both tactical readability metrics: ringDL50=22.7 (ringDLPass=false; yellow UE selection rings wash out against cream/beige and yellow space fills) and minAdjZoneDE76=17.91 for biege-green (zoneDEPass=false).",
+          "Start spaces 1 (AZ31) and 2 (AZ10) lack exterior numbered start diamond tabs and are completely occluded once miniatures are placed (only blank cardinal ticks remain visible).",
+          "Severe miniature specular clipping in K2x1p6 (figApproxClipPct=0.839) washes out Medusa's metallic sculpt on AZ31, while bright surround (surroundOverMap=0.753 K1 / 0.770 K2) competes with board readability.",
+          "Zero architectural landmarks from azuchi-castle.graph.json (northwestStairway, westAtriumLadder, eastAtriumLadder, southAtriumBridge, nobunagaTokonoma, crimsonArmorAlcove) are illustrated on the playfield to aid spatial orientation."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.8,
+        "A2_dioramaComposition": 5.6,
+        "A3_lightingAtmosphere": 6.4,
+        "A4_materialRealism": 6.2,
+        "A5_thematicCohesion": 6.0,
+        "overall": 5.96,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "PLAYFIELD (A1 + GD): Replace flat procedural PIL tatami rectangles and opaque aliased MS-Paint circles with a hand-illustrated Mondo Sengoku castle interior (textured tatami weave, lacquer pillars, stairs at AZ02/AZ27, ladders at AZ08/AZ20, crimson armor alcove at AZ21, sunken irori hearth) with translucent textured Unmatched zone washes, crisp anti-aliased ink borders, exterior numbered start diamonds (1/2), and darkened beige/cream contrast so K2 ringDL50>=35 and minAdjZoneDE76>=25.",
+          "DIORAMA (A2 + A5): Eliminate the floating rectangular slab edges visible on all 4 sides and break the 100% mirror-cloned perimeter. Remove the 4 nonsensical freestanding outdoor shoji screens standing on courtyard tiles. Build an asymmetric Azuchi hilltop keep surround: terraced stone ishigaki walls, curved kawara-tiled eaves framing north/west, overhanging sakura/maple canopy with varied scale, and a recessed masonry moat embankment instead of a flat painted bottom water stripe.",
+          "LIGHTING & MATERIALS (A3 + A4): Replace the raw circular orange point-light pools under the torii and 4 corner lanterns with motivated twilight Lake Biwa bounce + soft warm lantern spill; reduce surroundOverMap from 0.75-0.77 to 0.45-0.60 and clamp hero specular hotspots so K2 figApproxClipPct<0.15; break up repetitive courtyard tiles and dark pebble mounds with weathered flagstones and grounded foliage."
+        ]
+      }
+    },
+    "venice": {
+      "slug": "venice",
+      "metricsSnapshot": {
+        "K1": {
+          "mapY": 96.5,
+          "surroundY": 65.7,
+          "surroundOverMap": 0.681,
+          "mapClipPct": 0.457,
+          "figApproxClipPct": 0.217,
+          "ringDL50": 38.6,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 13.56,
+          "minAdjZonePair": "gray-violet",
+          "zoneDEPass": false
+        },
+        "K2x1p6": {
+          "mapY": 92.4,
+          "surroundY": 72.5,
+          "surroundOverMap": 0.785,
+          "mapClipPct": 0.086,
+          "figApproxClipPct": 0.389,
+          "ringDL50": 45.6,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 41.35,
+          "minAdjZonePair": "blue-violet",
+          "zoneDEPass": true
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": "FAIL",
+          "graphArtworkAlignment": "FAIL",
+          "mechanicSignposting": "FAIL",
+          "miniatureErgonomics": "PASS"
+        },
+        "defects": [
+          "CATASTROPHIC GRAPH-ARTWORK BREAK: Space VN10 (x=1020.1, y=216.8, violet/cyan) has ZERO drawn connecting paths on the printed playfield despite having 2 live edges (VN05-VN10 and VN06-VN10) in venice.graph.json; VN10 visually floats as an unreachable island on both K1 and K2x1p6.",
+          "K1 fails adjacent zone contrast gate with minAdjZoneDE76=13.56 for gray-violet (VN20-VN28, zoneDEPass=false) and suffers elevated playfield highlight clipping (mapClipPct=0.457).",
+          "All 3 non-junction crossings (VN01-VN07 x VN02-VN13, VN04-VN09 x VN05-VN08, VN09-VN16 x VN08-VN17) are poorly differentiated — especially VN04-VN09 x VN05-VN08 over the canal, which reads as cluttered intersecting sticks instead of a clear overpass bridge.",
+          "Start numbers 1 (VN12) and 2 (VN21) are printed in the circle center and 100% occluded by placed miniatures (3 and 4 only read because unoccupied), and K2x1p6 exhibits hot figure clipping (figApproxClipPct=0.389)."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.5,
+        "A2_dioramaComposition": 5.4,
+        "A3_lightingAtmosphere": 6.1,
+        "A4_materialRealism": 5.9,
+        "A5_thematicCohesion": 5.6,
+        "overall": 5.67,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "PLAYFIELD & GRAPH INTEGRITY (A1 + GD): Immediately restore missing printed paths VN05-VN10 and VN06-VN10 so all 44 edges match venice.graph.json. Repaint the entire playfield in hand-illustrated Mondo Venetian style (terracotta tiled roofs, carved marble bridges clearly elevating the 3 non-junction overpasses with drop shadows, detailed Grand Canal ripples, checkered campo stone, laundry alleys) with muted translucent textured Unmatched zone washes (fixing gray-violet DE76>=28 and eliminating blinding neon cyan/yellow fills) and exterior numbered start diamonds (1-4).",
+          "DIORAMA (A2 + A5): Eliminate the floating rectangular slab edges over empty void and break the mirror-cloned palazzo/gondola/statue symmetry. Fix the glaring architectural absurdities: place the Venetian arched stone bridge over an actual recessed canal instead of dry cobblestones, and remove the dry-land sailing ship parked on top-right pavement. Build an authentic asymmetric Venetian canal basin with recessed wet brick quays, multi-height weathered palazzos, wrought-iron streetlamps, moored gondolas along pilings, and receding lagoon fog.",
+          "LIGHTING & MATERIALS (A3 + A4): Replace isolated raw yellow lantern hotspots and the solitary blue bottom-canal spotlight with warm Renaissance window glow balanced against cool twilight Adriatic mist; bring K1 mapClipPct<0.05, K2 surroundOverMap<=0.60, and K2 figApproxClipPct<0.15; upgrade boxy terracotta facades and black pebble blotches to richly weathered plaster, travertine, and wet waterlines."
+        ]
+      }
+    },
+    "globe-theatre": {
+      "slug": "globe-theatre",
+      "metricsSnapshot": {
+        "K1": {
+          "mapY": 75.7,
+          "surroundY": 37.3,
+          "surroundOverMap": 0.493,
+          "mapClipPct": 0.092,
+          "figApproxClipPct": 0.151,
+          "ringDL50": 46.5,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 28.93,
+          "minAdjZonePair": "blue-violet",
+          "zoneDEPass": true
+        },
+        "K2x1p6": {
+          "mapY": 70.7,
+          "surroundY": 39.0,
+          "surroundOverMap": 0.552,
+          "mapClipPct": 0.045,
+          "figApproxClipPct": 0.583,
+          "ringDL50": 44.6,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 31.07,
+          "minAdjZonePair": "green-dark-purple",
+          "zoneDEPass": true
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": "PASS",
+          "graphArtworkAlignment": "PASS",
+          "mechanicSignposting": "FAIL",
+          "miniatureErgonomics": "FAIL"
+        },
+        "defects": [
+          "Start spaces 1 (GT32) and 2 (GT02) print their numerals dead-center inside the circle and are completely occluded when occupied (only 3 and 4 show because empty), violating tabletop start-space persistence.",
+          "Harsh localized spotlighting bleaches Merlin on GT03 in K1 into a near-white hotspot and causes heavy miniature clipping in K2x1p6 (figApproxClipPct=0.583, notably hot-spotting Harpy 1 on GT26).",
+          "Loud opaque neon lime (green-light) and magenta (purple) MS-Paint fills diverge heavily from the refined palette in globe-theatre.graph.json (#B5B465 / #694563) and bleed green anti-aliasing halos along SE spaces (GT26/GT31/GT32)."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 6.0,
+        "A2_dioramaComposition": 5.5,
+        "A3_lightingAtmosphere": 6.2,
+        "A4_materialRealism": 5.9,
+        "A5_thematicCohesion": 5.8,
+        "overall": 5.87,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "PLAYFIELD (A1 + GD): Replace flat PIL grass/dirt oval, boxy black thrust-stage rectangle, and opaque aliased neon circles with a hand-illustrated Mondo Elizabethan theatre floorplan (detailed oak stage planking, carved stage pillars, ornate trapdoor, tiered timber seating benches, tiring-house curtains, groundling pit flagstones) with translucent textured Unmatched zone washes faithful to the earthy Tudor palette and exterior numbered start diamonds (1-4).",
+          "DIORAMA (A2 + A5): Destroy the blatant floating rectangular grass-and-cliff block suspended over black void (especially exposed in K2x1p6 bottom/right). Eliminate the 6 mirror-cloned Tudor stub boxes, the 2 freestanding wooden doors standing on nothing, and the 2 recycled Venice statues mirrored at bottom corners. Frame the board inside a cohesive multi-tiered octagonal Bankside Globe Theatre exterior/gallery courtyard with thatched eaves, warm-lit playhouse balconies, wooden theatrical props, banners, and atmospheric London Thames dusk horizon.",
+          "LIGHTING & MATERIALS (A3 + A4): Remove the harsh bleaching spotlight over GT03 and the raw orange point light glowing through the left wooden table; tune hero lighting to keep K2 figApproxClipPct<0.15 while raising playfield luminance toward mapY 90-105; replace the awkward single-row white cobblestone trim and uniform black pebble noise with authentic worn timber decks and Bankside cobbles."
+        ]
+      }
+    },
+    "yukon": {
+      "slug": "yukon",
+      "metricsSnapshot": {
+        "K1": {
+          "mapY": 91.8,
+          "surroundY": 79.5,
+          "surroundOverMap": 0.866,
+          "mapClipPct": 0.018,
+          "figApproxClipPct": 0.045,
+          "ringDL50": 55.1,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 29.66,
+          "minAdjZonePair": "brown-ligt-yellow",
+          "zoneDEPass": true
+        },
+        "K2x1p6": {
+          "mapY": 87.6,
+          "surroundY": 85.3,
+          "surroundOverMap": 0.974,
+          "mapClipPct": 0.018,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 59.7,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 27.42,
+          "minAdjZonePair": "brown-ligt-yellow",
+          "zoneDEPass": true
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": "FAIL",
+          "graphArtworkAlignment": "PASS",
+          "mechanicSignposting": "FAIL",
+          "miniatureErgonomics": "PASS"
+        },
+        "defects": [
+          "Surround luminance competes directly with the playfield (surroundOverMap=0.866 in K1 and 0.974 in K2x1p6), destroying tabletop figure-ground hierarchy against the glaring white rippled sand.",
+          "Start spaces 1 (YK25) and 2 (YK02) have no visible numbered start diamond tabs and are 100% occluded beneath placed miniatures.",
+          "Clusters of flat solid brown/orange circles used as decorative 'rocks/trees' closely mimic space circle geometry directly adjacent to YK01/YK02/YK10/YK12/YK16/YK21/YK31, adding silhouette noise while iconic landmarks (overturnedPioneerWagon, dryLogGullyCrossing, westGraniteRidge) are unreadable."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.6,
+        "A2_dioramaComposition": 5.6,
+        "A3_lightingAtmosphere": 5.9,
+        "A4_materialRealism": 5.8,
+        "A5_thematicCohesion": 5.5,
+        "overall": 5.68,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "PLAYFIELD (A1 + GD): Replace flat procedural mud noise, poker-chip brown circle clusters, and opaque aliased MS-Paint spaces with a hand-illustrated Mondo Yukon wilderness canyon (autumn aspens, granite ledges, fallen-log gully at YK12, detailed overturned pioneer wagon at YK10, worn dusty wagon ruts) with translucent textured Unmatched zone washes and exterior numbered start diamonds (1/2).",
+          "DIORAMA (A2 + A4 + A5): Replace the rippled white beach-sand ground plane (completely wrong biome for Yukon!) and eliminate the floating rectangular slab edges and ruler-straight bottom ocean-foam canal. Remove the two nonsensical dry-land wooden piers/docks sitting on sand. Sculpt rugged asymmetric sub-arctic pine ridges, granite talus, mossy riverbanks with natural rocky eddies, weathered camp canvas with folds, stacked timber, and dense conifers framing all 4 edges into misty northern mountain depth.",
+          "LIGHTING (A3): Drop surroundOverMap from 0.87-0.97 down to 0.45-0.60 so the playfield leads visually; eliminate the nuclear-white blown-out wagon tops, the glaring glowing crater pit on the left, and the artificial cyan center spotlight in the bottom river; use crisp cool northern twilight sky fill against restrained warm campfire amber."
+        ]
+      }
+    },
+    "yukon-1900": {
+      "slug": "yukon-1900",
+      "metricsSnapshot": {
+        "K1": {
+          "mapY": 96.9,
+          "surroundY": 83.1,
+          "surroundOverMap": 0.858,
+          "mapClipPct": 0.008,
+          "figApproxClipPct": 0.068,
+          "ringDL50": 57.5,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 25.45,
+          "minAdjZonePair": "brown-ligt-yellow",
+          "zoneDEPass": true
+        },
+        "K2x1p6": {
+          "mapY": 93.1,
+          "surroundY": 85.6,
+          "surroundOverMap": 0.919,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 60.8,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 24.11,
+          "minAdjZonePair": "brown-ligt-yellow",
+          "zoneDEPass": true
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": "FAIL",
+          "graphArtworkAlignment": "PASS",
+          "mechanicSignposting": "FAIL",
+          "miniatureErgonomics": "PASS"
+        },
+        "defects": [
+          "Bright rippled-sand surround nearly matches playfield luminance (surroundOverMap=0.858 K1 / 0.919 K2x1p6), degrading figure-ground separation.",
+          "High-contrast procedural cyan/white zigzag river stripes run directly beneath central yellow spaces (YK04/YK11/YK20/YK25/YK30) and connecting links, visually colliding with circle rims and paths, while flat green poker-chip tree circles echo space silhouettes.",
+          "Start spaces 1 (YK25) and 2 (YK02) are completely occluded under miniatures with no exterior numbered diamonds, and although both official Yukon 1900 variant shortcut edges (YK14-YK18 and YK22-YK27) are drawn, neither has distinct diegetic terrain signposting (cliff pass / timber steps) highlighting the variant topology change."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.7,
+        "A2_dioramaComposition": 5.5,
+        "A3_lightingAtmosphere": 5.8,
+        "A4_materialRealism": 5.8,
+        "A5_thematicCohesion": 5.7,
+        "overall": 5.69,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "PLAYFIELD (A1 + GD): Stop recycling half of base yukon's mud/coin PIL sheet. Illustrate a cohesive Mondo Klondike 1900 Gold Rush playfield uniting glacial turquoise creek rapids (softened beneath paths so bridges/fords read cleanly), weathered narrow-gauge railway embankment with timber trestle, illustrated spruce groves (not flat green poker chips), and clearly drawn timber/rock shortcut steps on YK14-YK18 and YK22-YK27, plus translucent textured Unmatched circles and exterior start diamonds (1/2).",
+          "DIORAMA (A2 + A4 + A5): Eliminate the floating rectangular slab, rippled beach sand, and straight bottom ocean canal recycled from yukon. Fix the major collision where the right-side timber trestle clips straight through the canvas tent; break the mirrored cabin/minecart symmetry along the north edge; connect the railhead spur logically to a trestle and sluice box over an organic rocky creek bed surrounded by dense Klondike spruce timber and mining camp clutter.",
+          "LIGHTING (A3): Bring surroundOverMap down from 0.86-0.92 to 0.45-0.60; eliminate the nuclear-yellow blown cabin facades, molten-lava glowing top-left oil drum, and central blue spotlight in the foreground water."
+        ]
+      }
+    },
+    "heorot": {
+      "slug": "heorot",
+      "metricsSnapshot": {
+        "K1": {
+          "mapY": 82.9,
+          "surroundY": 59.8,
+          "surroundOverMap": 0.721,
+          "mapClipPct": 0.146,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 32.6,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 37.7,
+          "minAdjZonePair": "blue-gray",
+          "zoneDEPass": true
+        },
+        "K2x1p6": {
+          "mapY": 77.0,
+          "surroundY": 70.2,
+          "surroundOverMap": 0.912,
+          "mapClipPct": 0.081,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 34.5,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 33.64,
+          "minAdjZonePair": "blue-gray",
+          "zoneDEPass": true
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": "FAIL",
+          "graphArtworkAlignment": "PASS",
+          "mechanicSignposting": "FAIL",
+          "miniatureErgonomics": "PASS"
+        },
+        "defects": [
+          "CRITICAL HEOROT DOOR SIGNPOSTING FAILURE: Official rules specify 4 mead-hall entrances with 3 portable door tokens that start OPEN (startClosed=0), yet the board draws glowing red-orange barrier bars across ALL FOUR doorways simultaneously — visually reading as 4 closed/blocked doors (impossible with 3 tokens) — paired with raw developer debug labels 'D1', 'D2', 'D3', 'D4' in black boxes and ZERO visual representation of the 3 portable door tokens.",
+          "K2x1p6 surround luminance nearly matches the playfield (surroundOverMap=0.912) and K1 mapClipPct reaches 0.146, while wavy procedural sea stripes compete visually with dark-blue eastern circles.",
+          "Start spaces 1 (HE15) and 2 (HE11) have no exterior numbered start diamonds and are completely occluded once figures occupy them."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.7,
+        "A2_dioramaComposition": 5.6,
+        "A3_lightingAtmosphere": 6.2,
+        "A4_materialRealism": 5.9,
+        "A5_thematicCohesion": 5.8,
+        "overall": 5.82,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "MECHANIC SIGNPOSTING & PLAYFIELD (A1 + GD): Remove the developer debug labels 'D1'-'D4' and the 4 closed-looking glowing red-orange bars. Illustrate authentic open carved-timber mead-hall doorways/jambs showing clean open thresholds at game start (clearly communicating which crossing edges each doorway controls) and stage 3 physical/diegetic portable iron-bound Norse door tokens in a dedicated tray/rack beside the hall so players immediately grasp '4 entrances, 3 portable doors, start OPEN'. Replace the flat PIL plank box, flat rectangle 'table', bullseye 'hearth', and wavy pixel-striped sea with hand-illustrated Mondo Anglo-Saxon hall art (feast benches, central crackling hearth, carved dragon columns, icy coastal rocks and longship pier) + translucent textured circles + exterior start diamonds (1/2).",
+          "DIORAMA (A2 + A4 + A5): Eliminate the recycled yukon floating rectangular tray, rippled white beach sand, glowing crater pit on the left, and straight horizontal bottom canal. Remove the 2 nonsensical freestanding wooden doorframes planted in open sand and break the mirror-symmetrical mini-huts and shield racks along the top. Build an authentic craggy snow-dusted Danish fjord surround with carved timber gable eaves, roaring Norse braziers, weathered longship prow/dock on the east coast matching the eastern blue water zone, snowdrifts, and pine cliffs fading into arctic night.",
+          "LIGHTING (A3): Reduce K2 surroundOverMap from 0.912 to <=0.58 and K1 mapClipPct<0.05; balance cool sub-arctic moonlight against motivated warm hearth/brazier glow without nuclear orange wall blowouts."
+        ]
+      }
+    },
+    "hanging-gardens": {
+      "slug": "hanging-gardens",
+      "metricsSnapshot": {
+        "K1": {
+          "mapY": 108.2,
+          "surroundY": 83.2,
+          "surroundOverMap": 0.769,
+          "mapClipPct": 0.041,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 50.4,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 23.52,
+          "minAdjZonePair": "yellow-yellow-light",
+          "zoneDEPass": true
+        },
+        "K2x1p6": {
+          "mapY": 99.1,
+          "surroundY": 78.2,
+          "surroundOverMap": 0.789,
+          "mapClipPct": 0.036,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 54.4,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 39.88,
+          "minAdjZonePair": "brown-roze",
+          "zoneDEPass": true
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": "FAIL",
+          "graphArtworkAlignment": "PASS",
+          "mechanicSignposting": "FAIL",
+          "miniatureErgonomics": "PASS"
+        },
+        "defects": [
+          "HIGH GROUND +1 SIGNPOSTING DEFICIENCY: While all 20 highGroundArrows match hanging-gardens.graph.json in direction, the '+1' badges are microscopic (~6-8px tall) and virtually illegible at full-board K1 play distance; several badges crowd or touch circle rims/miniature bases (HG10->HG04, HG11->HG04, HG16->HG24, HG24->HG31), and the completely flat tile artwork shows ZERO stepped terraces/stairs to justify high-ground elevation visually.",
+          "Overwhelming warm glare (warmFrac=0.334 K1 / 0.371 K2, surroundOverMap=0.769 / 0.789) and borderline yellow vs yellow-light separation (minAdjZoneDE76=23.52 on HG32) wash out board contrast and bleach Medusa's silhouette on HG04.",
+          "Start numbers 1 (HG04) and 2 (HG31) are printed in circle centers and completely hidden beneath miniatures (3 and 4 only read while unoccupied)."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.9,
+        "A2_dioramaComposition": 5.7,
+        "A3_lightingAtmosphere": 5.8,
+        "A4_materialRealism": 5.8,
+        "A5_thematicCohesion": 6.0,
+        "overall": 5.83,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "HIGH GROUND SIGNPOSTING & PLAYFIELD (A1 + GD): Repaint the playfield as a richly illustrated Mondo terraced Babylonian garden showing unmistakable stepped masonry retaining walls, stone staircases, shaded colonnades, cascading aqueduct falls, and lush botanical palms/vines (removing the 8-spoke stick-starburst palm doodles). Integrate bold, crisp, K1-legible Unmatched High Ground chevrons with clean '+1' medallions positioned at path midpoints clear of bases, deepen yellow vs yellow-light separation (DE76>=28), use translucent textured zone washes, and move start numbers (1-4) to exterior diamond tabs.",
+          "DIORAMA (A2 + A4 + A5): Eliminate the floating rectangular slab cut off into dark void and scrap the 100% mirror-symmetrical Playmobil layout of 5 glossy blue-and-yellow Lego arches and 4 blocky miniature planters. Sculpt asymmetric multi-level Babylonian sandstone terraces overflowing with realistic cascading ivy, date palms, flowering bougainvillea, weathered glazed lapis-lazuli brick reliefs, carved stone water channels with waterfalls spilling organically around the board frame.",
+          "LIGHTING (A3): Remove the blinding solar point-light orb under the north-center arch and the bizarre neon cyan-white/yellow LED spotlights glowing inside the left and right poolside bushes; reduce warmFrac below 0.22 and surroundOverMap to 0.48-0.62 using warm golden dusk key light balanced by cool blue Babylonian twilight shadows."
+        ]
+      }
+    },
+    "king-solomons-mine": {
+      "slug": "king-solomons-mine",
+      "metricsSnapshot": {
+        "K1": {
+          "mapY": 60.5,
+          "surroundY": 38.2,
+          "surroundOverMap": 0.631,
+          "mapClipPct": 0.038,
+          "figApproxClipPct": 0.108,
+          "ringDL50": 34.3,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 42.25,
+          "minAdjZonePair": "gold-yellow",
+          "zoneDEPass": true
+        },
+        "K2x1p6": {
+          "mapY": 56.6,
+          "surroundY": 38.1,
+          "surroundOverMap": 0.673,
+          "mapClipPct": 0.032,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 29.2,
+          "ringDLPass": false,
+          "minAdjZoneDE76": 37.52,
+          "minAdjZonePair": "gold-yellow",
+          "zoneDEPass": true
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": "FAIL",
+          "graphArtworkAlignment": "PASS",
+          "mechanicSignposting": "FAIL",
+          "miniatureErgonomics": "PASS"
+        },
+        "defects": [
+          "K2x1p6 fails ring visibility gate with ringDL50=29.2 (ringDLPass=false) because golden UE movement highlight rings blend into the gold and cream-yellow space fills (KS01-KS05, KS08-KS10).",
+          "Playfield is severely under-lit (mapY=60.5 K1 / 56.6 K2x1p6, roughly half of Marmoreal/Sarpedon gold anchors), causing dark brown zones (#3F2519 on KS15/KS16/KS18/KS24) to nearly merge into the pitch-dark cavern floor.",
+          "SECRET PASSAGE KEYHOLE DEFECTS: Although all 6 secret passage spaces (KS01, KS02, KS12, KS15, KS22, KS24) carry keyhole badges, on KS02 in K2x1p6 the yellow UE selection ring directly overlaps/clips the keyhole icon; at K1 distance the tiny (~16px) yellow keyhole dots visually camouflage into nearby decorative yellow coin dots (KS01/KS02) and lack diegetic tunnel/portal framing.",
+          "Start spaces 1 (KS18) and 2 (KS07) lack exterior numbered start diamonds and are completely occluded under placed figures."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.8,
+        "A2_dioramaComposition": 5.8,
+        "A3_lightingAtmosphere": 6.2,
+        "A4_materialRealism": 6.1,
+        "A5_thematicCohesion": 5.9,
+        "overall": 5.94,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "SECRET PASSAGES & PLAYFIELD (A1 + GD): Repaint the playfield as a richly illustrated Mondo subterranean treasure mine (carved temple stone floor, timber-braced gold vaults, deep shaded chasm with illustrated rope bridges at KS25 and KS14, minecart tracks, emerald grotto crystals) with lifted midtone legibility (target mapY 82-98) so dark brown spaces read clearly and K2 ringDL50>=38. Redesign the 6 secret passage keyholes (KS01/KS02/KS12/KS15/KS22/KS24) as bold, high-contrast silver/obsidian-framed carved stone keyhole medallions anchored cleanly outside the UE selection ring sweep (fixing KS02 ring overlap and eliminating coin-dot camouflage), and add exterior start diamonds (1/2).",
+          "DIORAMA (A2 + A4 + A5): Remove the absurd outdoor white-foam ocean shoreline running across the bottom of an underground mine cavern and eliminate the floating top slab edge. Scrap the rigidly mirror-cloned neon cyan crystal rocks and the 2 glowing yellow craters recycled from yukon/heorot, plus the awkward sideways mine beam against a smooth blue rock. Enclose the board in asymmetric jagged subterranean cavern walls, carved ancient Solomon gold reliefs, timber mine supports with iron lanterns, ore carts, treasure chests, and a deep misty abyss below the foreground.",
+          "LIGHTING (A3): Replace gaudy artificial cyan/molten-orange RGB light blobs with dramatic warm torchlight/lantern shafts and soft natural cavern skylight bounce onto the playfield, raising playfield exposure to match Marmoreal/Sarpedon readability while keeping surroundOverMap at 0.45-0.60."
+        ]
+      }
+    },
+    "raptor-paddock": {
+      "slug": "raptor-paddock",
+      "metricsSnapshot": {
+        "K1": {
+          "mapY": 81.0,
+          "surroundY": 39.0,
+          "surroundOverMap": 0.481,
+          "mapClipPct": 0.001,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 49.1,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 29.24,
+          "minAdjZonePair": "biege-gray",
+          "zoneDEPass": true
+        },
+        "K2x1p6": {
+          "mapY": 75.9,
+          "surroundY": 38.3,
+          "surroundOverMap": 0.505,
+          "mapClipPct": 0.01,
+          "figApproxClipPct": 0.135,
+          "ringDL50": 52.1,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 34.94,
+          "minAdjZonePair": "blue-green",
+          "zoneDEPass": true
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": "PASS",
+          "graphArtworkAlignment": "PASS",
+          "mechanicSignposting": "FAIL",
+          "miniatureErgonomics": "FAIL"
+        },
+        "defects": [
+          "CRITICAL ONE-WAY DROP OCCLUSION & TOPOLOGY MISMATCH: At standard K1 camera angle, Arthur's standing miniature on RP18 completely occludes the RP18->RP10 one-way drop arrow (due to tight vertical span and camera projection), leaving only 5 of 6 one-way drops legible.",
+          "The yellow-and-black hazard-striped 'sunken pit' rectangle only encloses RP11/RP19/RP20 while placing RP10 outside on the same flat gray concrete as RP18 — visually contradicting both the RP18->RP10 one-way drop and the bidirectional RP10<->RP11 edge that crosses directly over the west hazard stripe without an arrow.",
+          "One-way arrows use bright lemon yellow (matching UE movement ring yellow instead of distinct safety-orange drop chevrons per raptor-paddock.graph.json) and sit on flat concrete with zero illustrated drop-off ledge/parapet height cues.",
+          "Start spaces 1 (RP07) and 2 (RP18) lack exterior numbered start diamond tabs and are fully occluded by placed figures."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.9,
+        "A2_dioramaComposition": 5.7,
+        "A3_lightingAtmosphere": 6.2,
+        "A4_materialRealism": 6.0,
+        "A5_thematicCohesion": 6.1,
+        "overall": 5.96,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "ONE-WAY DROP SIGNPOSTING & PLAYFIELD (A1 + GD): Repaint the playfield as a richly illustrated Mondo Isla Nublar raptor containment pen (lush layered jungle canopy fronds replacing the 6 stick-starburst doodles, weathered reinforced concrete catwalks with shadows clearly delineating the elevated parapet from the sunken pit + recessed pit access ramp/stair at RP10/RP17, watchtower roof at RP09, oil drums at RP13, heavy steel pit gate at RP21). Render all 6 one-way drop paths in unmistakable safety-orange angled drop chevrons integrated into concrete wall drop-offs (offsetting/lengthening RP18->RP10 indicator signage so an occupied RP18 hero never hides the arrow in K1), use translucent textured zone washes free of SE green edge halos, and add exterior numbered start diamonds (1/2).",
+          "DIORAMA (A2 + A4 + A5): Eliminate the floating rectangular grass slab hanging over dark void on all 4 sides (exposed in K2 right edge). Replace the 6 short disconnected fence stubs with a continuous perimeter of high-voltage Isla Nublar steel fencing, warning signs, catwalk grating, and dense multi-layered tropical rainforest palms/ferns/vines encroaching right up to the steel containment wall (plus weathered detailed control bunker and watchtower instead of boxy stubs with Play-Doh roof moss).",
+          "LIGHTING (A3): Remove the nuclear-white blowout inside the watchtower, the glaring glowing yellow generator bottom-left, and the bizarre neon-green spotlight on a tiny gray box bottom-right; craft moody tropical twilight canopy shafts with restrained warm amber sodium floodlights on the containment perimeter."
+        ]
+      }
+    },
+    "t-rex-paddock": {
+      "slug": "t-rex-paddock",
+      "metricsSnapshot": {
+        "K1": {
+          "mapY": 64.4,
+          "surroundY": 27.7,
+          "surroundOverMap": 0.43,
+          "mapClipPct": 0.003,
+          "figApproxClipPct": 0.064,
+          "ringDL50": 38.1,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 27.21,
+          "minAdjZonePair": "blue-green-gray",
+          "zoneDEPass": true
+        },
+        "K2x1p6": {
+          "mapY": 65.1,
+          "surroundY": 28.4,
+          "surroundOverMap": 0.436,
+          "mapClipPct": 0.005,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 36.5,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 48.83,
+          "minAdjZonePair": "green-yellow",
+          "zoneDEPass": true
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": "FAIL",
+          "graphArtworkAlignment": "PASS",
+          "mechanicSignposting": "FAIL",
+          "miniatureErgonomics": "FAIL"
+        },
+        "defects": [
+          "LARGE FIGHTER 2-SPACE ERGONOMICS FAILURE: Adjacent space center-to-center spans vary by 1.83x — from tight 150px pairs (TR01-TR07, TR02-TR03) up to cavernous 255-274px gaps (TR04-TR05, TR13-TR14, TR09-TR15) — preventing a fixed 2-space Large Fighter (T. Rex) oval base from cleanly straddling adjacent space pairs without either crowding neighbors or hanging over empty space.",
+          "Zero visual signposting for Large Fighter 2-space setup/movement or iconic paddock landmarks: start markers 1 (TR07) and 2 (TR17) are completely occluded under placed figures, overturnedSuvNorth (TR09) is a tiny green flag-like rectangle, collapsedRestroom (TR19) is two crossed brown sticks, moatBreachNorth/South are 1px bent lines, and strandedSuvRoad (TR15) is absent.",
+          "Both playfield (mapY=64.4 K1 / 65.1 K2) and surround (surroundY=27.7 / 28.4) are severely dark and muddy, compressing contrast around dark navy moat water and dark green/purple zones."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.6,
+        "A2_dioramaComposition": 5.5,
+        "A3_lightingAtmosphere": 5.9,
+        "A4_materialRealism": 5.8,
+        "A5_thematicCohesion": 5.8,
+        "overall": 5.7,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "LARGE FIGHTER CLARITY & PLAYFIELD (A1 + GD): Re-illustrate the playfield in dramatic Mondo storm-night style with clearly legible rainwater-slicked asphalt tour road, detailed overturned yellow-green-red Jurassic Park Explorer SUVs (at TR09/TR15), snapped high-voltage cables & concrete moat drop-off (TR10/TR16), shattered timber restroom ruins (TR19), glowing red road flare (TR14), and deep lush jungle foliage. Normalize visual path connectors and add subtle dual-space Large Fighter footprint clarity + exterior numbered start diamonds (1/2) while raising playfield luminance to mapY 82-96 with translucent textured Unmatched zone washes.",
+          "DIORAMA (A2 + A4 + A5): Stop recycling raptor-paddock's floating rectangular tray, bunker, watchtower, blue barrel, and disconnected fence stubs! Eliminate the floating left/bottom/right polygon edges over empty void. Build a distinct iconic T. Rex Main Road breakout surround: towering rain-soaked Isla Nublar jungle canopy wrapping all 4 edges, massive snapped 10,000-volt paddock fence cables dangling across wet mud, a half-crushed Explorer tour SUV with glowing headlights/red taillights in the ditch, splintered wooden restroom debris, and glistening wet rainforest mud/ferns instead of flat gray puddle decals.",
+          "LIGHTING (A3): Lift crushed surround shadows from Y=27.7 to Y=40-52 (keeping surroundOverMap 0.45-0.58) with cinematic cool storm-sky rim lighting, motivated warm tour-vehicle headlights and crimson road-flare bounce on wet foliage, eliminating the blown-out white watchtower cube and arbitrary neon-red bunker/barrier glow."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "schema": "unmatched.all-29-adversarial-review-shard/1",
+  "iteration": 1,
+  "shard": "w1",
+  "wave": "Wave 0/1",
+  "reviewer": "review-iter1-w1",
+  "role": "Fresh Independent Adversarial Game Designer + Art Director",
+  "generatedAt": "2026-12-05T02:23:00Z",
+  "calibratedAnchors": [
+    "marmoreal",
+    "sarpedon"
+  ],
+  "rubricWeights": {
+    "A1_playfieldCraft": 0.25,
+    "A2_dioramaComposition": 0.25,
+    "A3_lightingAtmosphere": 0.20,
+    "A4_materialRealism": 0.15,
+    "A5_thematicCohesion": 0.15
+  },
+  "targetGate": {
+    "overallMin": 8.80,
+    "overallMax": 9.50,
+    "subscoreMin": 8.5,
+    "gameDesignerVerdict": "PASS"
+  },
+  "summary": {
+    "totalMaps": 5,
+    "meetsTarget": 3,
+    "failedTarget": 2,
+    "gdPass": 4,
+    "gdFail": 1,
+    "iter0MeanOverall": 7.10,
+    "meanOverall": 8.90,
+    "meanDelta": 1.81
+  },
+  "maps": [
+    {
+      "slug": "marmoreal",
+      "name": "Marmoreal",
+      "iter0Overall": 9.22,
+      "delta": 0.0,
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/marmoreal/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/marmoreal/bench-K2x1p6-1920x1080.jpg",
+        "k2x2p5": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/marmoreal/bench-K2x2p5-1920x1080.jpg",
+        "topology": "backend/prisma/fixtures/boards/marmoreal.topology.json",
+        "metrics": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/metrics.json"
+      },
+      "metricsSnapshot": {
+        "profile": "marmoreal-original",
+        "backdrop": "paste(default)",
+        "intrusions": 0,
+        "k1MapY": 111.5,
+        "k1SurroundY": 70.7,
+        "k1SurroundOverMap": 0.634,
+        "k2x1p6SurroundOverMap": 0.736,
+        "k2x2p5SurroundOverMap": 0.701,
+        "k1MapClipPct": 0.001,
+        "k1RingDL50": 34.9,
+        "k1MinAdjZoneDE76": 23.04,
+        "k1MinAdjZonePair": "blue-violet",
+        "k2x1p6MinAdjZoneDE76": 25.56,
+        "k1WarmFrac": 0.086,
+        "k1CoolFrac": 0.471,
+        "k1FigLocalContrast": 1.039,
+        "jaccardMax": 0.452,
+        "jaccardPass": true
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "Gold-standard collector Mondo hand-illustrated board (byte-identical render to Iter-0 anchor) with distinct interior zone patterns, crisp inked connectors, and clear stone-arch overpass crossings (M25-M26 over M22-M29/M30). K1 blue-violet ΔE76 remains 23.04 (0.16 shy of 23.2 gate) while visually unmistakable via hue + pattern."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "All 31 spaces (M01-M31), 42 edges, 8 zones (21 multizone, 7 triple-zone), and 2 non-junction crossings align 1:1 with marmoreal.topology.json."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Standard Unmatched ruleset; all 4 numbered black-diamond start markers (1=M13, 2=M31, 3=M03, 4=M11) are present and aligned, with '4' slightly tight next to the ladder line at K1 scale."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Zero intrusions (intrusions=0); generous 63px space radius keeps every occupied dual-zone split (Medusa on M13 red/yellow, Arthur on M31 violet/brown) cleanly visible around pedestals across K1, K2x1.6, and K2x2.5; jaccard now passes cleanly at 0.452."
+          }
+        },
+        "defects": [
+          "Minor polish (unchanged anchor): K1 blue-violet ΔE76 (23.04) sits 0.16 shy of 23.2.",
+          "Minor polish (unchanged anchor): Start diamond '4' next to M11 is slightly crowded by the illustrated ladder line at K1 overview scale."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 9.4,
+        "A2_dioramaComposition": 9.0,
+        "A3_lightingAtmosphere": 9.3,
+        "A4_materialRealism": 9.0,
+        "A5_thematicCohesion": 9.4,
+        "overall": 9.22,
+        "iter0Overall": 9.22,
+        "delta": 0.0,
+        "meetsTarget": true,
+        "notes": {
+          "A1": "Calibrated collector gold anchor (byte-identical to Iter-0): hand-illustrated Mondo marble garden with textured translucent zone fills, crisp ladders/masonry, cherry blossoms, and flush weathered wood-and-metal hinged frame.",
+          "A2": "Lush 4-sided ConceptPaste marble terrace, flowering cherry boughs, stone balustrades, and mossy cliff drop-off with zero bare voids; minor corner-pedestal symmetry and faint pink projection stretch immediately above the NW frame corner in K2x1.6 remain.",
+          "A3": "Textbook warm amber lantern glow against cool twilight blue-violet stone shadows (sur/map=0.634 K1, 0.736 K2x1.6, 0.701 K2x2.5; 0.001% clip; jaccard=0.452 pass).",
+          "A4": "Convincing painterly marble veining, mossy flagstones, scattered blossom petals, and aged hinged wood border with mild 2D paste relief flatness on close K2x2.5 zoom.",
+          "A5": "Iconic Battle of Legends moonlit sanctuary identity where the folding board rests naturally on the temple terrace."
+        },
+        "reworkOrders": [
+          "[P2 - Optional Gold Polish] Clean up the subtle projection/UV stretch directly above the NW board corner hinge visible at K2x1.6 and nudge violet chroma slightly so K1 blue-violet ΔE76 clears 23.2."
+        ]
+      }
+    },
+    {
+      "slug": "sarpedon",
+      "name": "Sarpedon",
+      "iter0Overall": 9.05,
+      "delta": 0.0,
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/sarpedon/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/sarpedon/bench-K2x1p6-1920x1080.jpg",
+        "k2x2p5": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/sarpedon/bench-K2x2p5-1920x1080.jpg",
+        "topology": "backend/prisma/fixtures/boards/sarpedon.topology.json",
+        "metrics": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/metrics.json"
+      },
+      "metricsSnapshot": {
+        "profile": "sarpedon-original",
+        "backdrop": "lit3d(default)",
+        "intrusions": 4,
+        "k1MapY": 105.3,
+        "k1SurroundY": 39.6,
+        "k1SurroundOverMap": 0.376,
+        "k2x1p6SurroundOverMap": 0.514,
+        "k2x2p5SurroundOverMap": 0.284,
+        "k1MapClipPct": 0.0,
+        "k1RingDL50": 33.1,
+        "k1MinAdjZoneDE76": 24.16,
+        "k1MinAdjZonePair": "blue-purple",
+        "k2x1p6MinAdjZoneDE76": 22.94,
+        "k1WarmFrac": 0.119,
+        "k1CoolFrac": 0.074,
+        "k1FigLocalContrast": 1.08,
+        "jaccardMax": 0.289,
+        "jaccardPass": true
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "Calibrated Mondo island-and-galleon anchor (byte-identical render to Iter-0) with unmistakable interior zone textures and crisp wooden gangplanks aligned 1:1 with edges across the blue channel. K2x1.6 blue-purple ΔE76 remains 22.94 (0.26 below 23.2; K1=24.16 and K2x2.5=24.95 pass)."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "All 38 spaces (S01-S38), 61 edges, 6 zones (2 dual-zone, 2 triple-zone), and 0 crossings align 1:1 with sarpedon.topology.json."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Standard Unmatched board; all 4 numbered black-diamond start markers (1=S20, 2=S32, 3=S03, 4=S14) are present and aligned."
+          },
+          "miniatureErgonomics": {
+            "status": "WARN",
+            "note": "Generous 63px circles keep zone fills clearly readable around Medusa, Harpies 1-3, Arthur, and Merlin with 0.0% clip; metrics.json still logs 4 perimeter prop bbox overlaps (intrusions=4) along the outer frame rail with zero playable-space occlusion."
+          }
+        },
+        "defects": [
+          "Metrics/layout hygiene (unchanged anchor): 4 perimeter prop bounding-box overlaps against the board frame footprint (intrusions=4).",
+          "Minor polish (unchanged anchor): K2x1.6 blue-purple ΔE76 dips to 22.94 (0.26 below 23.2)."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 9.3,
+        "A2_dioramaComposition": 9.1,
+        "A3_lightingAtmosphere": 8.6,
+        "A4_materialRealism": 9.0,
+        "A5_thematicCohesion": 9.2,
+        "overall": 9.05,
+        "iter0Overall": 9.05,
+        "delta": 0.0,
+        "meetsTarget": true,
+        "notes": {
+          "A1": "Calibrated collector gold anchor (byte-identical to Iter-0): coastal ruins, blue inlet, cannons, chart table, ship wheel, and seamlessly blended textured zone circles inside the hinged dark wood frame.",
+          "A2": "Asymmetric story-rich 3D lit3d diorama around all 4 edges (NW campfire ruin, N wrecked-skiff cove, E red-timbered galleon stern, S waterfall cliffs, SW brazier); minor blemishes remain (4 frame bbox intrusions and harsh black post cap below SW brazier in K2x1.6).",
+          "A3": "Atmospheric campfire/lantern pools with 0.0% clip and clean jaccard (0.289), but outer coastal cliffs and south waterfall stay notably dark (K1 sur/map=0.376, K2x2.5=0.284) relative to the bright board (mapY=105.3).",
+          "A4": "Crisp weathered ship timber, iron cannons, island stonework, and cascading surf foam; minor deduction for harsh dark cutout below the SW brazier post.",
+          "A5": "Unmistakable high-seas pirate cove identity extending the playfield's island-west / galleon-east geography into the 3D surround."
+        },
+        "reworkOrders": [
+          "[P1 - Optional Polish] Lift cool moonlight fill on outer rocks and south waterfall so K1 sur/map rises from 0.376 into 0.55-0.65 (and K2x2.5 from 0.284 into >=0.50).",
+          "[P1 - Optional Polish] Nudge the 4 frame-border props outward to reach intrusions=0 and refine the dark post cap beneath the SW brazier."
+        ]
+      }
+    },
+    {
+      "slug": "soho",
+      "name": "Soho",
+      "iter0Overall": 6.13,
+      "delta": 2.36,
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/soho/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/soho/bench-K2x1p6-1920x1080.jpg",
+        "k2x2p5": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/soho/bench-K2x2p5-1920x1080.jpg",
+        "topology": "backend/prisma/fixtures/boards/soho.topology.json",
+        "metrics": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/metrics.json"
+      },
+      "metricsSnapshot": {
+        "profile": "soho-authored",
+        "backdrop": "paste(default)",
+        "intrusions": 0,
+        "k1MapY": 92.1,
+        "k1SurroundY": 66.0,
+        "k1SurroundOverMap": 0.717,
+        "k2x1p6SurroundOverMap": 1.027,
+        "k2x2p5SurroundOverMap": 1.012,
+        "k1MapClipPct": 0.0,
+        "k1RingDL50": 47.1,
+        "k1MinAdjZoneDE76": 32.08,
+        "k1MinAdjZonePair": "blue-gray",
+        "k2x1p6MinAdjZoneDE76": 40.22,
+        "k1WarmFrac": 0.116,
+        "k1CoolFrac": 0.358,
+        "k1FigLocalContrast": 1.167,
+        "k1D3clipOnPct": 0.0,
+        "k1D4edge": 1.2674,
+        "k1D4edgePass": true,
+        "k2x1p6D4edge": 1.2758,
+        "k2x2p5D4edge": 1.3025,
+        "jaccardMax": 0.276,
+        "jaccardPass": true
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "Massive overhaul from Iter-0: all 7 zones now use textured translucent Mondo fills (inked cobbles, slate roofs, waterfront planks) with generous contrast well above every numeric gate (ringDL50=47.1 K1 / 43.2 K2x1.6 / 43.2 K2x2.5; minAdjZoneDE76=32.08 K1 blue-gray / 40.22 K2x1.6 / 43.06 K2x2.5)."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "All 29 spaces (SO01-SO29), 36 edges, 7 zones, 12 dual-zone splits, and 4 secret passages match soho.topology.json 1:1; connector lines track Victorian street/alley gaps and waterfront timber docks cleanly with zero walls or river wrongly cutting across edges."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Iter-0 blockers completely resolved: all 4 Secret Passages (SO02, SO09, SO17, SO25) display crisp high-contrast gold-ringed black keyhole medallions placed outside miniature footprints (100% readable even with Harpy 1 on SO02, Merlin on SO09, and Harpy 3 on SO17), and Start Diamonds '1' (SO01) and '2' (SO29) are razor-sharp at all zooms."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Iter-0 blockers resolved: intrusions=0 (south pier clipping fixed), pairedHeroLight passes all 3 zooms cleanly (D3=0.0%, D4edge=1.2674 K1 / 1.2758 K2x1.6 / 1.3025 K2x2.5), and enlarged visual space circles leave unmistakable 360-degree rings of brown around Medusa (SO01) and gray around Arthur (SO29) as well as all Harpies and Merlin."
+          }
+        },
+        "defects": [
+          "Non-blocking visual polish: K2x1.6/K2x2.5 playfield luminance sits slightly dim (mapY=83.8/81.3) relative to the bright west surround (sur/map=1.027/1.012), though readability metrics (ΔL*, ΔE76, D4edge) still pass with wide margin."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 8.9,
+        "A2_dioramaComposition": 8.1,
+        "A3_lightingAtmosphere": 8.3,
+        "A4_materialRealism": 8.4,
+        "A5_thematicCohesion": 8.8,
+        "overall": 8.49,
+        "iter0Overall": 6.13,
+        "delta": 2.36,
+        "meetsTarget": false,
+        "notes": {
+          "A1": "Night-and-day leap from Iter-0 (6.0 -> 8.9): authentic hand-inked Mondo Victorian Soho rooftops, half-timbered gables, timber piers, painted Thames ripples, translucent textured zone fills, crisp keyholes, and flush 3D SM_MapFrame002 with zero grey leaks or double rims. Slightly shy of Marmoreal (9.4) due to somewhat repetitive slate-blue roof palette and graphic-bright cyan/yellow fills.",
+          "A2": "K1 diorama composition is genuinely rich (wet cobblestone street, glossy black hansom cab, red pillar boxes, glowing Victorian pubs/market cart, brick alley with barrels & cellar grates, weathered Thames timber quay with moored rowboat, zero intrusions). HOWEVER, held down to 8.1 by two unmistakable ConceptPaste projection flaws: (1) K2x1.6 pans into the left paste wrap/mirror boundary (x=0..280), producing glaring mirrored '< >' chevron brick/window seams down the west facade and a blurred ghost duplicate red postbox; (2) in K1 (x~1615, y~780), an unexplained half-cropped brown/gold artifact resembling severed boots juts out from under the SE board frame rail onto the alley flagstones (plus minor far-SE barrel mirror fold).",
+          "A3": "K1 establishes strong warm-gaslight vs cool-fog atmosphere (sur/map=0.717, warmFrac=0.116, coolFrac=0.358, clip=0.0%). HOWEVER, BOTH zoom cameras invert board-vs-surround brightness (K2x1p6 sur/map=1.027, K2x2p5 sur/map=1.012) as hot cab-roof specular and left lamp haze (surroundY=86.1) overpower the dimmer slate-blue playfield (mapY=81.3-83.8), aggravated by a floating blurry orange lamp flare smear on K2x1.6's mirrored far-left edge.",
+          "A4": "Wet cobblestones, glowing leaded shopfront panes, weathered dock planks, and glossy carriage enamel read convincingly in K1; deducted for the mirrored chevron brick distortion in K2x1.6, mild 2D paste flatness on carriage roof/postboxes at K2x2.5, and the garbled SE-frame artifact.",
+          "A5": "Strong Cobble & Fog Victorian London identity with smooth visual flow from the slate-roofed Thames board into the gaslit cobblestone quay; slight immersion penalty from the K2x1.6 mirrored left edge."
+        },
+        "reworkOrders": [
+          "[P0 - ConceptPaste Margin Outpaint & SE Artifact Removal] Outpaint/extend the Soho ConceptPaste surround horizontally on the West (and far-SE) margin so K2x1.6 panning never reaches a UV mirror/wrap seam — eliminating the chevron-mirrored west brick facade, blurred ghost duplicate red pillar box, and floating far-left orange lamp smear. Also paint out the mangled brown/gold boot-like clutter artifact protruding beneath the SE board frame corner (K1 x~1615, y~780).",
+          "[P0 - Zoom Brightness Balance] Lift Soho playfield fill/albedo so K2x1.6 and K2x2.5 mapY rises from 81.3-83.8 to 95-105 while taming the bright west gaslamp haze and hansom-cab roof specular so surroundOverMap stays strictly within 0.60-0.78 on K2x1.6 (currently 1.027) and K2x2.5 (currently 1.012)."
+        ]
+      }
+    },
+    {
+      "slug": "baskerville-manor",
+      "name": "Baskerville Manor",
+      "iter0Overall": 5.85,
+      "delta": 2.9,
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/baskerville-manor/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/baskerville-manor/bench-K2x1p6-1920x1080.jpg",
+        "k2x2p5": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/baskerville-manor/bench-K2x2p5-1920x1080.jpg",
+        "topology": "backend/prisma/fixtures/boards/baskerville-manor.topology.json",
+        "metrics": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/metrics.json"
+      },
+      "metricsSnapshot": {
+        "profile": "baskerville-manor-authored",
+        "backdrop": "paste(default)",
+        "intrusions": 0,
+        "k1MapY": 101.0,
+        "k1SurroundY": 68.3,
+        "k1SurroundOverMap": 0.676,
+        "k2x1p6SurroundOverMap": 0.861,
+        "k2x2p5SurroundOverMap": 0.762,
+        "k1MapClipPct": 0.019,
+        "k1RingDL50": 50.2,
+        "k1MinAdjZoneDE76": 42.58,
+        "k1MinAdjZonePair": "green-yellow",
+        "k2x1p6MinAdjZoneDE76": 39.48,
+        "k1WarmFrac": 0.064,
+        "k1CoolFrac": 0.441,
+        "k1FigLocalContrast": 1.063,
+        "k1D3clipOnPct": 0.035,
+        "k1D4edge": 1.1391,
+        "k1D4edgePass": false,
+        "k2x1p6D4edge": 1.1708,
+        "k2x2p5D4edge": 1.1614,
+        "jaccardMax": 0.333,
+        "jaccardPass": true
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "WARN",
+            "note": "Huge improvement over Iter-0: textured Mondo manor floorplan & flagstone garden fills pass ΔL* (50.2) and ΔE76 (42.58 K1 / 39.48 K2x1.6) easily. However, K1 figure-edge separation fails the hard D4edge >= 1.15 gate (1.1391), and K2x2.5 yellow courtyard spaces run hot (mapY=121.2), pulling Medusa's figLocalContrast down to 0.913."
+          },
+          "graphArtworkAlignment": {
+            "status": "WARN",
+            "note": "All 26 spaces (B01-B26), 34 edges, 5 zones, 6 multizone spaces, and 4 secret passages align 1:1 with baskerville-manor.topology.json, and inked walls/hedges now cleanly block B15-B20, B13 north/south, and B18-B19. HOWEVER, a solid inked green yew hedge cuts straight between B02 and B08 without a walkway opening, forcing the valid B02-B08 connector bar to pierce awkwardly across the hedge bush (clearly visible in K1, K2x1.6, and K2x2.5)."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Iter-0 blockers completely resolved: all 4 signature Secret Passages (B01, B06, B17, B26) display crisp high-contrast gold-ringed keyhole badges outside miniature footprints, and Start Diamonds '1' (B07) and '2' (B16) are bold and legible."
+          },
+          "miniatureErgonomics": {
+            "status": "FAIL",
+            "note": "Frame clipping is fixed (intrusions=0) and D3 passes (0.035%), HOWEVER two hard Game Designer blockers remain: (1) automated K1 hero-edge contrast gate FAILS with pairedHeroLight.D4edge = 1.1391 < 1.15 (D4edgePass=false, gain=0.1485, figApproxClipPct=0.234%); (2) on dual-zone start space B16 (violet/brown), the north-south horizontal split places brown exclusively behind Arthur's upright 3D hero miniature & 51px-space pedestal at K1 pitch, occluding ~95% of the brown half so B16 visually misreads as solid violet."
+          }
+        },
+        "defects": [
+          "BLOCKER (Automated Readability Gate): K1 pairedHeroLight.D4edge = 1.1391 fails the >= 1.15 threshold (D4edgePass=false); boost hero rim/key separation and cool down hot K2x2.5 yellow courtyard spaces (mapY=121.2, figLocalContrast=0.913).",
+          "BLOCKER (Dual-Zone Occlusion on B16): Arthur's hero miniature & pedestal on B16 (violet/brown) occlude ~95% of the upper brown semicircle at K1 camera angle, making B16 read falsely as solid violet; rotate B16's split to vertical/diagonal (matching B06/B11 if consistent, or diagonal split) and/or widen the rendered space radius so both violet and brown are unmistakably visible around Arthur.",
+          "Graph-Art Conflict (B02-B08): A solid inked yew hedge runs directly across the valid B02-B08 edge; carve a clean flagstone opening through the hedge so the connector never pierces solid foliage."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 8.6,
+        "A2_dioramaComposition": 9.0,
+        "A3_lightingAtmosphere": 8.4,
+        "A4_materialRealism": 8.8,
+        "A5_thematicCohesion": 9.0,
+        "overall": 8.75,
+        "iter0Overall": 5.85,
+        "delta": 2.9,
+        "meetsTarget": false,
+        "notes": {
+          "A1": "Tremendous leap from Iter-0 (5.5 -> 8.6): cohesive hand-inked Mondo manor floorplan (herringbone parquet, crimson rugs, libraries, dining table, octagonal stone fountain, trimmed hedges) with textured translucent zone fills, crisp keyholes/start diamonds, and flush 3D frame with zero grey leaks. Held to 8.6 for the solid hedge intersecting the valid B02-B08 edge, Arthur hiding B16's brown dual-zone half, and slightly overly bright/flat lemon-yellow courtyard spaces (B01/B02/B07/B08/B12).",
+          "A2": "Gorgeous 4-sided gothic ConceptPaste diorama with zero clipping (intrusions=0) and zero K2x1.6/K2x2.5 seam/stretch flaws: misty NW Dartmoor courtyard with gnarled bare tree, carved mossy tiered fountain, bronze Hound of the Baskervilles statue, and gaslamps; warm North cutaway foyer with roaring hearth, Persian rugs, and curved grand staircase; richly dressed East drawing room with grand piano, chesterfield sofa, oil portrait, and warm floor lamps; South estate wall with wet rain-slicked iron gates and purple heather.",
+          "A3": "Strong warm-hearth vs cool-Dartmoor-mist contrast in K1 (sur/map=0.676, coolFrac=0.441, warmFrac=0.064, clip=0.019%), BUT deducted to 8.4 (below 8.5 gate) because K1 hero rim separation fails D4edge (1.1391 < 1.15), K2x1.6 NW courtyard mist runs bright (sur/map=0.861, surroundY=94.1), and K2x2.5 yellow courtyard spaces blow slightly hot (mapY=121.2, figLocalContrast=0.913).",
+          "A4": "Huge upgrade over Iter-0's clay bowl fountain: weathered tiered stone fountain with animated-feel water ripples, rain-wet flagstones, wood paneling, crimson velvet carpets, and tufted leather chesterfield; minor 2D paste relief flatness on close K2x2.5 zoom.",
+          "A5": "Evocative Hound of the Baskervilles gothic estate where the board's west courtyard / east manor interior aligns 1:1 with the surrounding Dartmoor garden and parlor cutaway; minor nod to Marmoreal/Sherwood (9.2-9.4) only because the strict 6x5 orthogonal grid still reads slightly more structured."
+        },
+        "reworkOrders": [
+          "[P0 - Hero Lighting & Zoom Balance] Tune Baskerville Manor's paired hero lighting/rim contrast so K1 D4edge rises from 1.1391 to >= 1.18 (clearing the 1.15 gate with margin while keeping D3 <= 0.1%), slightly dim/warm-tone the yellow courtyard circles (bringing K2x2.5 mapY from 121.2 into ~100-108 and figLocalContrast >= 1.00), and darken the NW misty courtyard surround slightly so K2x1.6 sur/map drops from 0.861 into 0.65-0.75.",
+          "[P0 - Dual-Zone B16 Legibility] Reorient B16's violet/brown split to vertical (left/right) or diagonal (and/or slightly increase rendered circle diameter) so both violet and brown remain clearly visible outside Arthur's 3D body & pedestal silhouette at K1 pitch.",
+          "[P1 - Hedge Gap on B02-B08] Open a clean paved garden gap in the inked yew hedge directly between B02 and B08 so the valid connector no longer slices through solid foliage."
+        ]
+      }
+    },
+    {
+      "slug": "sherwood-forest",
+      "name": "Sherwood Forest",
+      "iter0Overall": 5.23,
+      "delta": 3.77,
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/sherwood-forest/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/sherwood-forest/bench-K2x1p6-1920x1080.jpg",
+        "k2x2p5": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/sherwood-forest/bench-K2x2p5-1920x1080.jpg",
+        "topology": "backend/prisma/fixtures/boards/sherwood-forest.topology.json",
+        "metrics": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/metrics.json"
+      },
+      "metricsSnapshot": {
+        "profile": "sherwood-forest-authored",
+        "backdrop": "paste(default)",
+        "intrusions": 0,
+        "k1MapY": 99.1,
+        "k1SurroundY": 67.6,
+        "k1SurroundOverMap": 0.682,
+        "k2x1p6SurroundOverMap": 0.773,
+        "k2x2p5SurroundOverMap": 0.825,
+        "k1MapClipPct": 0.013,
+        "k1RingDL50": 49.0,
+        "k1MinAdjZoneDE76": 25.34,
+        "k1MinAdjZonePair": "brown-orange",
+        "k2x1p6MinAdjZoneDE76": 49.69,
+        "k1WarmFrac": 0.15,
+        "k1CoolFrac": 0.047,
+        "k1FigLocalContrast": 1.267,
+        "k1D3clipOnPct": 0.0,
+        "k1D4edge": 1.2217,
+        "k1D4edgePass": true,
+        "k2x1p6D4edge": 1.2009,
+        "k2x2p5D4edge": 1.2261,
+        "jaccardMax": 0.435,
+        "jaccardPass": true
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "Complete transformation from Iter-0: all 4 zones now carry unmistakable Mondo woodland textures (emerald moss/fern, golden sunlit foliage, earthy umber mushrooms/oak leaves, vivid autumn tangerine) and clear every numeric gate across all zooms (ringDL50=49.0/47.7/49.9; minAdjZoneDE76=25.34 K1 brown-orange / 49.69 K2x1.6 / 30.38 K2x2.5 — outperforming both Marmoreal and Sarpedon)."
+          },
+          "graphArtworkAlignment": {
+            "status": "WARN",
+            "note": "All 23 spaces (S01-S23), 32 edges, 4 zones, and 4 dual-zone splits (S12, S16, S17, S21) align 1:1 with sherwood-forest.topology.json, and a heroic hollow mossy fallen oak trunk now fills the impassable center clearing (solving Iter-0's empty-mud void). Minor non-blocking polish: the painted wooden plank footbridge over the eastern brook angles between S12 and S18 (not an edge) rather than sitting directly under the valid S12-S13 edge ~15px north, and S09-S13 crosses the narrow brook without stepping stones; because the cream-and-black connectors remain unambiguous, gameplay legality is never obscured."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Standard Unmatched ruleset; Iter-0 start-marker blocker fully resolved with crisp black-and-gold Start Diamonds '1' (S04) and '2' (S23) clearly visible at K1, K2x1.6, and K2x2.5."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Iter-0 occlusion & intrusion blockers completely resolved: intrusions=0, D3=0.0% across all zooms, D4edge=1.2217 K1 / 1.2009 K2x1.6 / 1.2261 K2x2.5 (all >= 1.15), and enlarged visual space circles expose crisp 360-degree zone rings around Medusa (S04 green), Arthur (S23 orange), Merlin (S18 orange), and Harpies 1-3 (S01/S05/S10 green)."
+          }
+        },
+        "defects": [
+          "Minor polish (non-blocking): Slide the illustrated eastern plank footbridge ~15px north so it sits directly beneath the valid S12-S13 connector (instead of bridging between non-adjacent S12 and S18) and add small stepping stones under S09-S13."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 8.9,
+        "A2_dioramaComposition": 9.2,
+        "A3_lightingAtmosphere": 8.8,
+        "A4_materialRealism": 8.9,
+        "A5_thematicCohesion": 9.2,
+        "overall": 9.0,
+        "iter0Overall": 5.23,
+        "delta": 3.77,
+        "meetsTarget": true,
+        "notes": {
+          "A1": "Extraordinary leap from Iter-0 (5.0 -> 8.9): lush hand-inked Mondo medieval woodland with layered oak canopies, gnarled roots, forest-floor mushrooms/acorns, mossy hollow fallen oak centerpiece, pebbled brook, textured translucent zone circles, crisp start diamonds, and flush 3D frame with zero leaks or double wood rims. Slightly below Marmoreal (9.4) / Sarpedon (9.3) only for the slightly misaimed plank bridge (between S12 and S18 instead of directly under S12-S13) and slightly bright/opaque yellow fills.",
+          "A2": "Outstanding 360-degree Robin Hood outlaw camp & ancient forest diorama with zero intrusions (0) and zero K2x1.6/K2x2.5 UV stretch artifacts (cleaner NW zoom seam than Marmoreal!): NW mossy hollow log, boulders & hanging lantern; North crackling campfire with iron cauldron, crates, wooden lean-to shelter, quivers & twin arrow-pierced archery targets; East mossy woodland trail & rustic timber bridge over a cascading SE brook; South low moss-covered dry-stone wall & ferns keeping camera sightlines 100% unobstructed.",
+          "A3": "Warm crackling campfire & lantern pools spill convincingly onto logs, crates, and the north wooden rail against deep shaded woodland mist; balanced board-vs-surround luminance across all cameras (K1 mapY=99.1, sur/map=0.682; K2x1.6=0.773; K2x2.5=0.825), minimal clipping (0.013%), clean jaccard (0.435), and strong hero contrast (D4edge=1.20-1.23, D3=0%). Held at 8.8 (vs Marmoreal 9.3) because cool-blue chroma fraction remains modest (k1CoolFrac=0.047, K2x1.6=0.007) amidst warm foliage and campfire tones.",
+          "A4": "Rich mossy bark, weathered dry-stone wall, glistening whitewater brook foam, textured archery targets, worn timber bridge planks, and solid wood-and-brass board frame; minor 2D paste relief flatness on close K2x2.5 zoom comparable to Marmoreal (9.0).",
+          "A5": "Unmistakable storybook Sherwood Forest (Robin Hood vs Bigfoot) identity: the playfield's mossy hollow oak and SE forest brook flow organically into the surround's cascading stream, wooden bridge, outlaw campfire, and dense mossy hollow-log thicket — matching Sarpedon (9.2) in thematic unity."
+        },
+        "reworkOrders": [
+          "[P2 - Optional Gold Polish] Align the painted eastern plank bridge directly beneath the valid S12-S13 edge (and add stepping stones under S09-S13) so every water crossing matches graph legality 1:1 like Sarpedon.",
+          "[P2 - Optional Gold Polish] Add a subtle cool moonlit-mist tint in the deep NW/NE canopy shadows to lift coolFrac slightly without muting the cozy golden campfire glow."
+        ]
+      }
+    }
+  ]
+}

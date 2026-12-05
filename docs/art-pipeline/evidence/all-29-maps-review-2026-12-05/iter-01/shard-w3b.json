@@ -1,0 +1,418 @@
+{
+  "schema": "unmatched.map-review-shard/1",
+  "iteration": 1,
+  "shard": "w3b",
+  "reviewer": "review-iter1-w3b",
+  "timestamp": "2026-12-05T07:24:00+05:00",
+  "calibrationAnchors": {
+    "marmoreal": {
+      "targetScore": 9.22,
+      "render": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/marmoreal/bench-K1-1920x1080.jpg",
+      "benchmark": "Hand-illustrated Mondo playfield with textured translucent zone spaces, crisp double-stroke connectors, and integrated stone stairs/garden hedges; lush asymmetric ConceptPaste veranda bleeding seamlessly off all 4 screen edges with zero double frame; motivated warm lanterns vs cool twilight moonlight (mapY=111.5, sur/map=0.634 K1 / 0.736 K2x1p6, mapClipPct=0.001)."
+    },
+    "sarpedon": {
+      "targetScore": 9.05,
+      "render": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/sarpedon/bench-K1-1920x1080.jpg",
+      "benchmark": "Hand-illustrated Greek island and ship deck with wood-plank, sand, and stone grain visible through translucent zone circles; dense asymmetric pirate ship, campfire cove, and cliff waterfall with zero visible tray edges (mapY=105.3, sur/map=0.376 K1 / 0.514 K2x1p6, mapClipPct=0.0)."
+    }
+  },
+  "targetGate": {
+    "overallMin": 8.8,
+    "overallMax": 9.5,
+    "subscoreMin": 8.5,
+    "gameDesignerRequired": "PASS"
+  },
+  "maps": {
+    "sunnydale-high": {
+      "slug": "sunnydale-high",
+      "group": "Buffy",
+      "boardSizeClass": "std",
+      "canvasPx": [1337, 866],
+      "spaceCount": 31,
+      "zoneCount": 6,
+      "iter0Overall": 5.75,
+      "delta": 2.51,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/sunnydale-high/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/sunnydale-high/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 101.7,
+          "surroundY": 66.5,
+          "surroundOverMap": 0.654,
+          "mapClipPct": 0.015,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 44.4,
+          "minAdjZoneDE76": 43.32
+        },
+        "K2x1p6": {
+          "mapY": 93.9,
+          "surroundY": 63.3,
+          "surroundOverMap": 0.674,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 46.2,
+          "minAdjZoneDE76": 44.09
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.29
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "All 31 spaces, 45 edges, and 6 zones read crisply at both K1 and K2x1p6 (minAdjZoneDE76=43.32/44.09, ringDL50=44.4/46.2, mapClipPct=0.015%/0.0%); K1 spaces now use clean thin dark ink outlines over translucent textured terrain, purple light blobs are gone, and K2x1p6 surroundOverMap dropped cleanly from 0.938 to 0.674."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Although SH16-SH22 (librarySouthDoor), SH14-SH15, SH15-SH21, SH28-SH29, and the north arcade arches (SH01-SH04/SH05) now show clear openings, key Iter-0 wall-piercing defects remain: SH02-SH03 crosses straight over an unbroken vertical stucco corridor wall with zero doorway, SH03-SH06 (libraryArchway) pierces the solid unbroken brown NW wooden corner wall of Giles's Library, SH02-SH10 and SH05-SH10 (northQuadSteps) cross the unbroken quad perimeter wall with no illustrated steps/archway, SH21-SH25 crosses a brown interior library wall/bookshelf partition, and the west arcade wall is unbroken across SH08-SH04, SH08-SH13, and SH13-SH17."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Standard 4-start competitive board with no special mechanics; start diamonds 1-4 cleanly match SH09, SH26, SH06, SH18."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Clean 62px spacing with zero intrusions (intrusions=0, figLocalContrast=1.153/1.130) and unobstructed miniature bases."
+          }
+        },
+        "defects": [
+          "SH02-SH03 crosses a solid continuous vertical stucco wall and SH03-SH06 (libraryArchway) pierces the unbroken brown wooden NW corner wall of Giles's Library with zero open doorway or arch.",
+          "SH02-SH10 and SH05-SH10 (northQuadSteps) still cross the unbroken quad-to-corridor stucco wall with no illustrated steps or archway threshold.",
+          "West courtyard stucco wall is solid and unbroken across edges SH08-SH04, SH08-SH13, and SH13-SH17, and SH21-SH25 pierces an interior brown library bookshelf/wall partition."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 8.3,
+        "A2_dioramaComposition": 7.6,
+        "A3_lightingAtmosphere": 8.9,
+        "A4_materialRealism": 8.2,
+        "A5_thematicCohesion": 8.5,
+        "overall": 8.26,
+        "iter0Overall": 5.75,
+        "delta": 2.51,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Surround/ConceptPaste (A2+A4): Repaint the entire east ConceptPaste apron to eliminate the jarring flat pure-black (#000000) architectural floorplan cutaway roof slab over the stucco arch/locker hall and the chopped-black top of the foreground SE pillar; replace with a complete red-tile Spanish Mission colonnade eave or open-air courtyard arcade matching the high-quality N/W/S surround.",
+          "P0 Playfield Doorways (GD+A1): Cut unmistakable open arched doorways/thresholds into the playfield art at SH02-SH03 (corridor arch), SH03-SH06 (Giles's Library NW double-doorway), SH02-SH10 & SH05-SH10 (stone quad steps/archway opening), SH21-SH25 (open passage between library stacks), and arched colonnade openings along the west quad wall at SH08-SH04, SH08-SH13, and SH13-SH17."
+        ]
+      }
+    },
+    "the-bronze": {
+      "slug": "the-bronze",
+      "group": "Buffy",
+      "boardSizeClass": "std",
+      "canvasPx": [1337, 866],
+      "spaceCount": 35,
+      "zoneCount": 6,
+      "iter0Overall": 5.33,
+      "delta": 3.27,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/the-bronze/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/the-bronze/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 90.3,
+          "surroundY": 60.7,
+          "surroundOverMap": 0.672,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 40.0,
+          "minAdjZoneDE76": 37.24
+        },
+        "K2x1p6": {
+          "mapY": 91.2,
+          "surroundY": 70.0,
+          "surroundOverMap": 0.768,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 43.8,
+          "minAdjZoneDE76": 59.35
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.257
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "Playfield exposure jumped from 54.0 to mapY=90.3 (K1) / 91.2 (K2x1p6) with 0.0% clip and crisp zone contrast across all 6 zones including violet-dark (minAdjZoneDE76=37.24 K1 / 59.35 K2x1p6, ringDL50=40.0/43.8). Warm hardwood and violet-lit club floor read cleanly."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Although TB02-TB13 (stairs), TB12-TB13, and TB24-TB31 (south doorway) read cleanly, core Iter-0 interior barrier defects persist: large non-adjacent interior gaps sit on wide-open bare hardwood/concrete floor with ZERO railings, couches, pool table, bar counter, or partition explaining blocked movement (TB17 vs TB24 and TB18; TB13 vs TB24; TB14 vs TB19; TB26 vs TB33; pink west spaces TB11/TB21 vs green TB16/TB22), while edges TB30-TB31 and TB28-TB29 pierce straight through solid interior wall corners without doorway openings."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Standard 4-start competitive board; starts 1-4 cleanly match TB01, TB18, TB32, TB10 with zero specular washout."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Zero intrusions, clean base readability (figLocalContrast=1.204/1.136), and zero green slab lip."
+          }
+        },
+        "defects": [
+          "Central dancefloor non-adjacent voids (TB17-TB24, TB17-TB18, TB13-TB24) and east/south voids (TB14-TB19, TB26-TB33) sit on bare unobstructed wood/purple floor with no railing, balustrade, pool table, couches, or wall clarifying why adjacent-looking spaces cannot connect.",
+          "West column non-adjacent gap between pink spaces (TB11, TB21) and green spaces (TB16, TB22) is bare open concrete with no illustrated barrier or railing.",
+          "Edges TB30-TB31 and TB28-TB29 cut straight across solid dark interior wall corners with zero doorway openings.",
+          "Playfield interior is sparse compared to the lush surround, missing signature The Bronze storytelling props (pool table, lounge sofas/tables, drum kit/amps on the east stage)."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 7.9,
+        "A2_dioramaComposition": 9.1,
+        "A3_lightingAtmosphere": 8.7,
+        "A4_materialRealism": 8.8,
+        "A5_thematicCohesion": 8.6,
+        "overall": 8.6,
+        "iter0Overall": 5.33,
+        "delta": 3.27,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Playfield Barriers & Doors (GD+A1+A5): Keep the 9.1 ConceptPaste surround intact and revise ONLY the playfield artwork to place physical club obstacles inside every non-adjacent void: mezzanine balustrade/velvet lounge couches & green-felt pool table between TB17/TB13 and TB24/TB18; elevated stage lip/monitor wedge barrier between TB14 and TB19; back-room brick/railing partition between TB26 and TB33 (framing explicit exit doors at TB27-TB34/TB35); low brick/iron divider between pink TB11/TB21 and green TB16/TB22. Cut clean open doorways at TB30-TB31 and TB28-TB29, and add band drum kit/amps on the east stage.",
+          "P2 Lighting Polish (A3): Trim the north brick backwall spotlight intensity ~10% so K2x1p6 allSurroundOverMap eases from 0.807 down to <= 0.75 while keeping K1 mapY >= 90."
+        ]
+      }
+    },
+    "santas-workshop": {
+      "slug": "santas-workshop",
+      "group": "Holiday",
+      "boardSizeClass": "std",
+      "canvasPx": [1337, 866],
+      "spaceCount": 34,
+      "zoneCount": 6,
+      "iter0Overall": 5.38,
+      "delta": 3.58,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/santas-workshop/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/santas-workshop/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 99.9,
+          "surroundY": 66.7,
+          "surroundOverMap": 0.668,
+          "mapClipPct": 0.385,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 47.5,
+          "minAdjZoneDE76": 34.88
+        },
+        "K2x1p6": {
+          "mapY": 96.0,
+          "surroundY": 54.2,
+          "surroundOverMap": 0.565,
+          "mapClipPct": 0.049,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 54.9,
+          "minAdjZoneDE76": 38.6
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.3
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "Stray SW cream horizontal bar is completely gone; Santa's Office (SW21/22/28/29) reads cleanly with zero false-edge confusion. Surround luminance dropped from 0.973/1.022 to textbook 0.668 (K1) / 0.565 (K2x1p6), all 6 zones separate clearly (minAdjZoneDE76=34.88/38.60), and mapClipPct=0.385% (K1) / 0.049% (K2x1p6) stays safely within <= 0.50%."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "All 3 bidirectional loft crossings (SW01-SW13, SW05-SW10, SW07-SW12) feature crisp illustrated wooden ladders with rungs, contrasting unmistakably against all 6 golden-white one-way drop arrows (SW01->08, SW02->08, SW03->09, SW06->11, SW18->26, SW20->27). The golden Gift Bin outline encloses SW11/12/18/19/20 and extends a matching subtle golden loft bracket around SW06/SW07 so all 7 yellow Gift Bin spaces are harmonized."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "All 6 conveyor spaces (SW16->SW24->SW31->SW32->SW33->SW34) connect via a unified golden mechanical rail with crisp triple chevrons (>>>) and glowing rims, terminating at an unambiguous coiled-spring launcher badge on SW34 whose curved golden arrow arcs cleanly into the Gift Bin at SW20 without clashing with drop arrow SW20->SW27."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Clean 62px spacing with zero intrusions (figLocalContrast=1.255/1.165, figApproxClipPct=0.0%); drop arrow SW01->SW08 remains cleanly legible even between Arthur and Merlin's bases."
+          }
+        },
+        "defects": []
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 8.9,
+        "A2_dioramaComposition": 9.1,
+        "A3_lightingAtmosphere": 8.8,
+        "A4_materialRealism": 8.9,
+        "A5_thematicCohesion": 9.1,
+        "overall": 8.96,
+        "iter0Overall": 5.38,
+        "delta": 3.58,
+        "meetsTarget": true,
+        "reworkOrders": []
+      }
+    },
+    "mcminnville-or": {
+      "slug": "mcminnville-or",
+      "group": "Wave4-Coop-T2LG",
+      "boardSizeClass": "lg",
+      "canvasPx": [1637, 1131],
+      "spaceCount": 42,
+      "zoneCount": 10,
+      "iter0Overall": 5.56,
+      "delta": 2.5,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/mcminnville-or/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/mcminnville-or/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 94.6,
+          "surroundY": 67.5,
+          "surroundOverMap": 0.714,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 37.0,
+          "minAdjZoneDE76": 33.11
+        },
+        "K2x1p6": {
+          "mapY": 88.7,
+          "surroundY": 86.4,
+          "surroundOverMap": 0.974,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 54.3,
+          "minAdjZoneDE76": 37.04
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.167
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "WARN",
+            "note": "All 42 spaces, 67 edges, and 10 zones read crisply at T2-LG 1637x1131 with 0.0% map/figure clip (mapY=94.6 K1, minAdjZoneDE76=33.11/37.04, ringDL50=37.0/54.3), BUT K2x1p6 surroundOverMap regressed to 0.974 (surroundY=86.4 vs mapY=88.7 — worse than Iter-0's 0.908) due to the glaring bright cyan-white UFO mist bank and silver silo filling the upper zoomed surround."
+          },
+          "graphArtworkAlignment": {
+            "status": "WARN",
+            "note": "All 8 chalk-emerald Alien Field polygons (Fields 1-8) now accurately trace and touch EVERY rule-defined perimeterSpace in alienFields[] (fixing all Iter-0 MC01/MC21/MC25/MC38 exclusions). However, the underlying illustrated dirt roads and wooden fences do not align to the graph perimeters and cut straight through the interiors of 7 of 8 fields (Fields 1, 2, 4, 5, 6, 7, 8 — placing medallions 1, 2, 4, 5, 6, 7, 8 on dirt roads or straddling fences, while wooden fences enclose unnumbered non-field corn pockets such as MC09-MC10-MC16-MC23)."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "All 8 bold brass-and-emerald 1-8 field medallions are legible at 1637x1131, and Villain Start 5 (MC24) now has an unmistakable crimson crowned shield crest cleanly distinct from black/gold diamond Hero Starts 1-4 and circular Field 1-8 medallions."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Generous T2-LG spacing across all 42 nodes with zero intrusions and 0.0% figure highlight clip (down from 0.529%)."
+          }
+        },
+        "defects": [
+          "K2x1p6 surroundOverMap spikes to 0.974 (surroundY=86.4 vs mapY=88.7) from the overly bright cyan-white UFO mist cloud and specular saucer/silo, weakening figure-ground focus during zoomed play.",
+          "Illustrated dirt farm roads and wooden rail fences slice diagonally through 7 of 8 numbered Alien Fields (Fields 1, 2, 4, 5, 6, 7, 8) instead of tracing the road-graph perimeters, leaving medallions on bare dirt/fences and enclosing unnumbered non-field corn pockets."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 8.3,
+        "A2_dioramaComposition": 7.5,
+        "A3_lightingAtmosphere": 7.8,
+        "A4_materialRealism": 8.4,
+        "A5_thematicCohesion": 8.6,
+        "overall": 8.06,
+        "iter0Overall": 5.56,
+        "delta": 2.5,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 ConceptPaste T2-LG Frame Seam (A2+A4): Eliminate the blatant DOUBLE WOODEN FRAME around SM_MapFrame002_LG — a wide painted brown wooden border from the ConceptPaste texture protrudes 15-25px outside the black 3D frame mesh on all 4 sides in both K1 and K2x1p6 (with a bright pale seam line along the top edge). Crop/rescale/inpaint the ConceptPaste surround so terrain meets the 3D SM_MapFrame002_LG outer bevel seamlessly (matching point-pleasant's clean T2-LG seam). Also pull the UFO saucer slightly lower and weather its smooth CG-chrome underside so it is not cropped off the top edge of K1.",
+          "P0 K2x1p6 Lighting Hierarchy (A3+GD): Dim the cyan-white UFO tractor-beam mist cloud and upper-left silo/saucer specular by ~35-45% so K2x1p6 surroundOverMap drops from 0.974 into 0.62-0.74 while preserving K1 mapY ~94 and 0.0% clip.",
+          "P1 Playfield Cornfield/Road Alignment (A1+GD): Re-route the playfield dirt farm roads and split-rail fences to trace the 8 Alien Field perimeters so each numbered medallion (1-8) sits inside a contiguous fenced cornfield rather than on a cross-cutting dirt highway."
+        ]
+      }
+    },
+    "point-pleasant": {
+      "slug": "point-pleasant",
+      "group": "Wave4-Coop-T2LG",
+      "boardSizeClass": "lg",
+      "canvasPx": [1637, 1131],
+      "spaceCount": 42,
+      "zoneCount": 7,
+      "iter0Overall": 4.98,
+      "delta": 3.63,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/point-pleasant/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-01/point-pleasant/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 94.9,
+          "surroundY": 69.2,
+          "surroundOverMap": 0.729,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 44.3,
+          "minAdjZoneDE76": 32.96
+        },
+        "K2x1p6": {
+          "mapY": 82.5,
+          "surroundY": 69.8,
+          "surroundOverMap": 0.846,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 48.1,
+          "minAdjZoneDE76": 41.37
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.262
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "Massive exposure recovery from Iter-0's dark 58.2/48.4 up to mapY=94.9 (K1) / 82.5 (K2x1p6) with 0.0% map/figure clip, crisp blue and burgundy zone separation (minAdjZoneDE76=32.96/41.37, ringDL50=44.3/48.1), and zero red-light bleed onto PP01; minor note that K2x1p6 surroundOverMap is slightly high at 0.846."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Catastrophic bridge/waterway inversion: NONE of the 4 riveted Mothman Bridges span water — Bridge 1 (PP12-PP13) sits over dry dirt/forest grass, Bridge 2 (PP28-PP35) sits over dry gray town asphalt/houses, Bridge 3 (PP26-PP32) sits over dry street/house roofs, and Bridge 4 (PP23-PP30) sits over dry meadow. Conversely, the painted blue Ohio River curves directly across 10 normal non-bridge undirected edges (PP22-PP29, PP29-PP30, PP30-PP36, PP36-PP37, PP37-PP38, PP38-PP39, PP39-PP40, PP40-PP41, PP41-PP42, and PP35-PP42), placing spaces PP29, PP36, PP41, and PP42 directly inside the river with bare white edges jumping wide open water without bridges."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "All 4 riveted-steel bridge spans sit on the exact bridges[].between pairs (PP12-13, PP28-35, PP26-32, PP23-30) with bold amber-bronze rectangular [1]-[4] plaques clearly distinct from both the crimson crowned Villain Start 5 crest (PP18) and black/gold diamond Hero Starts 1-4."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Clean T2-LG spacing across all 42 spaces with zero intrusions and crisp base contrast (figLocalContrast=1.167/1.259)."
+          }
+        },
+        "defects": [
+          "Zero water sits beneath any of the 4 destructible Mothman Bridges: Bridge 1 (PP12-PP13), Bridge 2 (PP28-PP35), Bridge 3 (PP26-PP32), and Bridge 4 (PP23-PP30) all span dry land, dirt trails, or paved town streets/houses, undermining the physical logic of bridge destruction.",
+          "The painted blue Ohio River cuts directly beneath 10 normal non-bridge undirected edges (PP22-PP29, PP29-PP30, PP30-PP36, PP36-PP37, PP37-PP38, PP38-PP39, PP39-PP40, PP40-PP41, PP41-PP42, PP35-PP42), submerging PP29/PP36/PP41/PP42 and breaking tactical clarity of impassable water vs legal crossings.",
+          "K2x1p6 surroundOverMap is slightly elevated at 0.846 (surroundY=69.8 vs mapY=82.5) due to the bright foggy river backdrop behind the Silver Bridge contrasting against the darker NW TNT blue forest spaces.",
+          "Named landmarks (white clapboard church at PP17, retro diner/water tower at PP14) are still absent from the playfield."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 7.8,
+        "A2_dioramaComposition": 9.2,
+        "A3_lightingAtmosphere": 8.6,
+        "A4_materialRealism": 9.0,
+        "A5_thematicCohesion": 8.6,
+        "overall": 8.61,
+        "iter0Overall": 4.98,
+        "delta": 3.63,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Playfield Waterways & Bridges (GD+A1+A5): Keep the 9.2 gold-tier ConceptPaste surround and seamless SM_MapFrame002_LG fit untouched, and repaint ONLY the playfield waterway geography so water exists EXCLUSIVELY under the 4 riveted bridges and NEVER crosses any undirected non-bridge edge: (1) pull the Ohio River south/west off the SW/SE road rim so PP22-PP29, PP29-PP30, PP30-PP36..PP41-PP42, and PP35-PP42 sit cleanly on dry riverbank/street; (2) paint 4 localized moonlit water bodies strictly under Bridges 1-4 (North Lake under Bridge 1 PP12-PP13, East Ohio River inlet/channel under Bridge 2 PP28-PP35, South-Center Creek under Bridge 3 PP26-PP32, Southwest Pond under Bridge 4 PP23-PP30) terminated cleanly by banks before touching any adjacent non-bridge edge; (3) add recognizable white clapboard church at PP17 and diner/water tower at PP14.",
+          "P1 K2x1p6 Balance (A3): Soften the backlit river fog behind the Silver Bridge by ~15% and lift NW TNT forest playfield brightness ~8% so K2x1p6 surroundOverMap drops from 0.846 into <= 0.74 (mapY >= 88)."
+        ]
+      }
+    }
+  },
+  "summary": {
+    "totalMaps": 5,
+    "gdPassCount": 2,
+    "gdFailCount": 3,
+    "meetsTargetCount": 1,
+    "iter0MeanOverall": 5.4,
+    "meanOverall": 8.5,
+    "meanDelta": 3.1,
+    "lowestMap": { "slug": "mcminnville-or", "overall": 8.06 },
+    "highestMap": { "slug": "santas-workshop", "overall": 8.96 }
+  }
+}

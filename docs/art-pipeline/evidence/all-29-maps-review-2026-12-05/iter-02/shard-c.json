@@ -1,0 +1,512 @@
+{
+  "schema": "unmatched.map-review-shard/1",
+  "iteration": 2,
+  "shard": "c",
+  "reviewer": "review-iter2-c",
+  "timestamp": "2026-12-05T08:23:00+05:00",
+  "calibrationAnchors": {
+    "marmoreal": {
+      "targetScore": 9.22,
+      "render": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/marmoreal/bench-K1-1920x1080.jpg",
+      "benchmark": "Hand-illustrated Mondo playfield with textured translucent zone spaces, crisp double-stroke connectors, and integrated stone stairs/garden hedges; lush asymmetric ConceptPaste veranda bleeding seamlessly off all 4 screen edges with zero double frame or UV clamp seams; motivated warm lanterns vs cool twilight moonlight (mapY=111.5, sur/map=0.634 K1 / 0.736 K2x1p6, mapClipPct=0.001)."
+    },
+    "sarpedon": {
+      "targetScore": 9.05,
+      "render": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/sarpedon/bench-K1-1920x1080.jpg",
+      "benchmark": "Hand-illustrated Greek island and ship deck with wood-plank, sand, and stone grain visible through translucent zone circles and explicit wooden gangplanks over water; dense asymmetric pirate ship, campfire cove, and cliff waterfall with zero visible tray edges (mapY=105.3, sur/map=0.376 K1 / 0.514 K2x1p6, mapClipPct=0.0)."
+    }
+  },
+  "targetGate": {
+    "overallMin": 8.8,
+    "overallMax": 9.5,
+    "subscoreMin": 8.5,
+    "gameDesignerRequired": "PASS"
+  },
+  "maps": {
+    "naglfar": {
+      "slug": "naglfar",
+      "pack": "Witcher",
+      "group": "Wave3a-Witcher",
+      "boardSizeClass": "std",
+      "canvasPx": [
+        1337,
+        866
+      ],
+      "spaceCount": 28,
+      "zoneCount": 7,
+      "iter0Overall": 5.08,
+      "iter1Overall": 8.63,
+      "overall": 8.96,
+      "deltaFromIter1": 0.33,
+      "deltaFromIter0": 3.88,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/naglfar/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/naglfar/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 102.8,
+          "surroundY": 61.1,
+          "surroundOverMap": 0.594,
+          "allSurroundOverMap": 0.587,
+          "warmFrac": 0.006,
+          "coolFrac": 0.451,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.024,
+          "ringDL50": 46.0,
+          "minAdjZoneDE76": 28.77,
+          "minAdjZonePair": "blue-green"
+        },
+        "K2x1p6": {
+          "mapY": 98.2,
+          "surroundY": 71.5,
+          "surroundOverMap": 0.728,
+          "allSurroundOverMap": 0.7,
+          "warmFrac": 0.005,
+          "coolFrac": 0.427,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.049,
+          "ringDL50": 49.2,
+          "minAdjZoneDE76": 36.45,
+          "minAdjZonePair": "pink-violet"
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.25
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "K1 figApproxClipPct dropped cleanly from 0.258% to 0.0% (<= 0.15% gate cleared with full margin) alongside 0.0% mapClipPct in both K1 and K2x1p6. Strong figure-ground hierarchy (sur/map=0.594 K1 / 0.728 K2x1p6, mapY=102.8/98.2), crisp zone contrast across all 7 zones (DE76=28.77 K1 blue-green / 36.45 K2 pink-violet), and strong ring contrast (ringDL50=46.0/49.2)."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "Upper frosted Viking deck (planking, coiled rope, helm at NG10, bow ice floes NG14/NG15) and lower cargo hold (ribbed timber bulkheads, crates) remain sharply delineated by the carved Norse knotwork divider beam with zero movement links crossing the divider."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "All 4 runic deck-connector pairs remain crisp, unobstructed, and unambiguous at both K1 and K2x1p6: magenta 4-point star (NG06<->NG16), green spiral (NG10<->NG23), teal cross (NG04<->NG20, 100% unclipped above ring), and orange sunburst (NG15<->NG28, clear of edge NG12-NG15)."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Zero intrusions, crisp Start 1-4 diamond badges, clean metallic hero separation (figLocalContrast=1.024 K1 / 1.049 K2) and 0.0% specular clipping."
+          }
+        },
+        "defects": []
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 9.1,
+        "A2_dioramaComposition": 8.9,
+        "A3_lightingAtmosphere": 8.8,
+        "A4_materialRealism": 8.8,
+        "A5_thematicCohesion": 9.2,
+        "iter0Overall": 5.08,
+        "iter1Overall": 8.63,
+        "overall": 8.96,
+        "deltaFromIter1": 0.33,
+        "meetsTarget": true,
+        "notes": "Both Iter-1 P0 mirror-fold defects are 100% eliminated: K2x1p6 far-right edge (x~1200..1920) now renders genuine un-mirrored splintered Viking hull wreckage and teal glacial ice with zero X-reflection, and K1 bottom strip (y~880..1080) renders varied asymmetric Arctic ice floes over dark sea with zero horizontal mirror seam. Top flanking iron braziers add warm amber focal accents without breaking K1/K2 hierarchy, while K1 figApproxClipPct dropped from 0.258% to 0.0%. Held slightly below Sarpedon (9.05) and Marmoreal (9.22) because the ConceptPaste snowpack reads slightly softer/painterly at K2x1p6 zoom and overall warmFrac remains cold-heavy (0.006/0.005).",
+        "reworkOrders": []
+      }
+    },
+    "sunnydale-high": {
+      "slug": "sunnydale-high",
+      "pack": "Buffy",
+      "group": "Wave3b-Buffy",
+      "boardSizeClass": "std",
+      "canvasPx": [
+        1337,
+        866
+      ],
+      "spaceCount": 31,
+      "zoneCount": 6,
+      "iter0Overall": 5.75,
+      "iter1Overall": 8.26,
+      "overall": 8.94,
+      "deltaFromIter1": 0.68,
+      "deltaFromIter0": 3.19,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/sunnydale-high/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/sunnydale-high/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 98.2,
+          "surroundY": 58.3,
+          "surroundOverMap": 0.594,
+          "allSurroundOverMap": 0.581,
+          "warmFrac": 0.248,
+          "coolFrac": 0.001,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.088,
+          "ringDL50": 44.4,
+          "minAdjZoneDE76": 44.36,
+          "minAdjZonePair": "green-yellow"
+        },
+        "K2x1p6": {
+          "mapY": 90.6,
+          "surroundY": 58.9,
+          "surroundOverMap": 0.65,
+          "allSurroundOverMap": 0.65,
+          "warmFrac": 0.159,
+          "coolFrac": 0.0,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.01,
+          "ringDL50": 43.0,
+          "minAdjZoneDE76": 44.27,
+          "minAdjZonePair": "green-yellow"
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.29
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "Crisp figure-ground separation across all 31 spaces, 45 edges, and 6 zones (mapY=98.2 K1 / 90.6 K2, sur/map=0.594/0.650, 0.0% map/figure clip, DE76=44.36/44.27, ringDL50=44.4/43.0)."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "ALL 8 Iter-1 wall-piercing defects are resolved and verified against exact topology coordinates: clear arched thresholds/stone steps now sit directly under SH02-SH03 (corridor arch), SH03-SH06 (Giles's Library NW doorway), SH02-SH10 and SH05-SH10 (north quad stone steps), SH21-SH25 (open passage through library stacks), and SH08-SH04, SH08-SH13, and SH13-SH17 (west colonnade walkway steps). All remaining 37 edges align cleanly with open arches, courtyards, and library aisles."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Standard 4-start competitive board; Start 1-4 diamond badges cleanly match SH09, SH26, SH06, SH18 with zero occlusion."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Zero intrusions, generous spacing, strong metallic contrast (figLocalContrast=1.088 K1 / 1.010 K2)."
+          }
+        },
+        "defects": []
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 8.8,
+        "A2_dioramaComposition": 9.0,
+        "A3_lightingAtmosphere": 9.0,
+        "A4_materialRealism": 8.8,
+        "A5_thematicCohesion": 9.1,
+        "iter0Overall": 5.75,
+        "iter1Overall": 8.26,
+        "overall": 8.94,
+        "deltaFromIter1": 0.68,
+        "meetsTarget": true,
+        "notes": "East flat #000000 cutaway slab is 100% eliminated and replaced by a cohesive exterior Spanish Mission terracotta walkway and stucco arched colonnade wrapped in purple bougainvillea, seamlessly meeting the 3D frame with zero double border or mirror seams across K1 and K2x1p6. All 8 Iter-1 doorway/step openings are cleanly painted under SH02-03, SH03-06, SH02/05-10, SH21-25, SH08-04/13, and SH13-17. Held at A1=8.8 (vs 9.1+) because the patched stone stairways over SH05-10, SH02-03, and the west arcade read slightly like crisp overlaid stepped gangways rather than recessed architectural archways.",
+        "reworkOrders": []
+      }
+    },
+    "the-bronze": {
+      "slug": "the-bronze",
+      "pack": "Buffy",
+      "group": "Wave3b-Buffy",
+      "boardSizeClass": "std",
+      "canvasPx": [
+        1337,
+        866
+      ],
+      "spaceCount": 35,
+      "zoneCount": 6,
+      "iter0Overall": 5.33,
+      "iter1Overall": 8.6,
+      "overall": 8.96,
+      "deltaFromIter1": 0.36,
+      "deltaFromIter0": 3.63,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/the-bronze/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/the-bronze/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 91.1,
+          "surroundY": 53.9,
+          "surroundOverMap": 0.592,
+          "allSurroundOverMap": 0.607,
+          "warmFrac": 0.117,
+          "coolFrac": 0.167,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.028,
+          "ringDL50": 42.1,
+          "minAdjZoneDE76": 38.94,
+          "minAdjZonePair": "violet-violet-dark"
+        },
+        "K2x1p6": {
+          "mapY": 89.1,
+          "surroundY": 62.1,
+          "surroundOverMap": 0.697,
+          "allSurroundOverMap": 0.732,
+          "warmFrac": 0.214,
+          "coolFrac": 0.196,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 0.987,
+          "ringDL50": 45.6,
+          "minAdjZoneDE76": 81.49,
+          "minAdjZonePair": "green-violet"
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.257
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "Clean club exposure and zone legibility across all 35 spaces and 6 zones (mapY=91.1 K1 / 89.1 K2, sur/map=0.592/0.697, allSurroundOverMap=0.607/0.732 <= 0.80, 0.0% map/figure clip, DE76=38.94/81.49, ringDL50=42.1/45.6)."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "Iter-1 bare-floor barrier and wall-corner defects are resolved: all 5 major non-adjacent interior voids now hold unmistakable physical club barriers (wrought-iron railing between pink TB11/TB21 and green TB16/TB22; horizontal red VIP velvet-rope stanchions across the dancefloor between TB13/TB17 and TB24/TB25; vertical red VIP velvet ropes separating TB17 from TB14/TB18 and TB14/TB18 from TB19; south mezzanine brick/iron parapet and railing between TB25/TB26 and TB32/TB33), and all 7 targeted wall/mezzanine transitions (TB28-TB29, TB30-TB31, TB24-TB31, TB02-TB13, TB03-TB13, TB12-TB13, TB04-TB14) now feature explicit stairways/doorway pass-throughs. Minor non-blocking note: TB22-TB29 steps over the curved bar counter top without a bar flap and TB06-TB11 crosses a thin upper rail line."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Standard 4-start competitive board; Starts 1-4 cleanly match TB01, TB18, TB32, TB10 with crisp contrast."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Zero intrusions, clear base separation (figLocalContrast=1.028 K1 / 0.987 K2), and 0.0% figure clip."
+          }
+        },
+        "defects": []
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 8.8,
+        "A2_dioramaComposition": 9.1,
+        "A3_lightingAtmosphere": 8.9,
+        "A4_materialRealism": 8.9,
+        "A5_thematicCohesion": 9.1,
+        "iter0Overall": 5.33,
+        "iter1Overall": 8.6,
+        "overall": 8.96,
+        "deltaFromIter1": 0.36,
+        "meetsTarget": true,
+        "notes": "Major playfield turnaround from Iter-1 (7.9 -> 8.8): added green-felt pool table under TB01, deep velvet booths along west/north/south walls, curved mahogany bar & stools SW, raised hardwood stage with guitar amps/monitors east, 5 clear VIP velvet-rope/wrought-iron barriers in non-adjacent voids, and 7 clear wooden staircases/doorways at TB28-29, TB30-31, TB24-31, TB02/03/12-13, and TB04-14. Gold-tier nightclub surround (Marshall stacks, warm glowing bar, steel I-beams, mezzanine booths, crowd barricades) remains seamless at K1 and K2x1p6 with improved K2 balance (sur/map=0.697, allSurround=0.732). Held at A1=8.8 because the overlaid brass-stanchion stairs/velvet ropes read slightly procedural-crisp compared to organic inked furniture, plus minor bar-top crossing on TB22-29.",
+        "reworkOrders": []
+      }
+    },
+    "mcminnville-or": {
+      "slug": "mcminnville-or",
+      "pack": "Tales to Amaze",
+      "group": "Wave4-Coop-T2LG",
+      "boardSizeClass": "lg",
+      "canvasPx": [
+        1637,
+        1131
+      ],
+      "spaceCount": 42,
+      "zoneCount": 10,
+      "iter0Overall": 5.56,
+      "iter1Overall": 8.06,
+      "overall": 8.39,
+      "deltaFromIter1": 0.33,
+      "deltaFromIter0": 2.83,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/mcminnville-or/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/mcminnville-or/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 95.9,
+          "surroundY": 59.6,
+          "surroundOverMap": 0.621,
+          "allSurroundOverMap": 0.628,
+          "warmFrac": 0.006,
+          "coolFrac": 0.125,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.111,
+          "ringDL50": 36.7,
+          "minAdjZoneDE76": 28.61,
+          "minAdjZonePair": "blue-violet"
+        },
+        "K2x1p6": {
+          "mapY": 91.2,
+          "surroundY": 63.5,
+          "surroundOverMap": 0.696,
+          "allSurroundOverMap": 0.715,
+          "warmFrac": 0.0,
+          "coolFrac": 0.284,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.124,
+          "ringDL50": 53.8,
+          "minAdjZoneDE76": 38.3,
+          "minAdjZonePair": "gray-pink"
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.167
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "Iter-1 K2x1p6 glare regression RESOLVED: surroundOverMap dropped from 0.974 to 0.696 (allSurround=0.715) and K1 sits at 0.621 (mapY=95.9 K1 / 91.2 K2, 0.0% clip). All 42 T2-LG spaces, 67 edges, and 10 zones read crisply (DE76=28.61 K1 / 38.30 K2, ringDL50=36.7/53.8)."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "Iter-1 bisecting dirt-road defect RESOLVED: all 8 numbered Alien Fields (Fields 1-8) now render as clean, cohesive emerald crop pastures with glowing perimeters and crop-circle rings touching EVERY rule-defined perimeterSpace in alienFields[] (Field 1: MC01/02/03/10/09/08; Field 2: MC07/14/20/13; Field 3: MC19/26/31/30; Field 4: MC17/18/25/24/16; Field 5: MC29/33/39/38; Field 6: MC04/05/12/18/17; Field 7: MC22/23/28/37/36/27/21; Field 8: MC30/31/35/34/33) with zero diagonal roads cutting across any field."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "All 8 brass/emerald Field 1-8 medallions read cleanly over unbroken emerald crop rows, and Villain Start 5 (MC24) crimson crowned shield crest stands unmistakably apart from Hero Start 1-4 diamonds."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Generous T2-LG spacing across 42 spaces, zero intrusions, strong figure contrast (figLocalContrast=1.111 K1 / 1.124 K2), 0.0% clip."
+          }
+        },
+        "defects": []
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 8.9,
+        "A2_dioramaComposition": 7.8,
+        "A3_lightingAtmosphere": 8.4,
+        "A4_materialRealism": 8.6,
+        "A5_thematicCohesion": 8.3,
+        "iter0Overall": 5.56,
+        "iter1Overall": 8.06,
+        "overall": 8.39,
+        "deltaFromIter1": 0.33,
+        "meetsTarget": false,
+        "notes": "Playfield Alien Fields (8.3 -> 8.9), double wooden frame elimination around SM_MapFrame002_LG, and K2x1p6 sur/map hierarchy (0.974 -> 0.696) are ALL genuinely fixed — BUT the ConceptPaste surround framing regressed fatally on the iconic UFO hero landmark: in K1 (bench-K1-1920x1080.jpg) the brushed-metal UFO is 100% MISSING / cropped completely off the top edge (y < 0), leaving only an empty blurry cyan-teal mist smudge over flat grass with ZERO starry sky and ZERO Oregon forested ridge/windmill, while the top-left metal grain silo is decapitated mid-cylinder (no conical roof visible) and the warm golden barn-loft and farmhouse-porch lights were extinguished (warmFrac crashed to 0.006 K1 / 0.000 K2). Even in K2x1p6, only the bottom ~45px sliver of the UFO rim peeks down from y=0..45 (still ~90% cropped off the top edge with zero dome or sky). Held honestly below 8.80 (A2=7.8, A3=8.4, A5=8.3) for targeted Iter-3 surround reframing.",
+        "reworkOrders": [
+          "P0 ConceptPaste Upper-Surround Reframing & Full Uncropped UFO (A2+A5 — BLOCKER): Keep the 8.9 playfield and the clean seamless SM_MapFrame002_LG board-frame edge (zero double wooden frame) untouched, and re-compose/re-scale ONLY the upper ConceptPaste surround plate so that at K1 (1920x1080) camera framing: (1) the FULL uncropped brushed-metal 1950s UFO saucer (both weathered hull and dome) hovers cleanly inside the upper-center apron (approx y=20..185 in K1) with visible starry Oregon night sky and pine-tree mountain ridge above/behind it (zero top-edge clipping in K1, and no 45px rim-only stub in K2x1p6); (2) the top-left corrugated grain silo retains its intact conical metal roof rather than being chopped mid-cylinder off the top edge; (3) the empty blurry cyan fog band above the board is replaced by crisp rural dusk horizon storytelling (pine ridge, windmill silhouette, starry sky).",
+          "P1 Warm-vs-Cool Practical Light Balance (A3): Restore warm amber interior glow inside the left red barn hayloft window and on the right farmhouse porch lamp (raising K1 warmFrac from 0.006 back into ~0.04-0.09 for Marmoreal/Point Pleasant-grade warm-vs-cool focal contrast) while maintaining the muted cyan UFO mist and keeping K1/K2x1p6 surroundOverMap strictly <= 0.75 with 0.0% clip."
+        ]
+      }
+    },
+    "point-pleasant": {
+      "slug": "point-pleasant",
+      "pack": "Tales to Amaze",
+      "group": "Wave4-Coop-T2LG",
+      "boardSizeClass": "lg",
+      "canvasPx": [
+        1637,
+        1131
+      ],
+      "spaceCount": 42,
+      "zoneCount": 7,
+      "iter0Overall": 4.98,
+      "iter1Overall": 8.61,
+      "overall": 8.94,
+      "deltaFromIter1": 0.33,
+      "deltaFromIter0": 3.96,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/point-pleasant/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/point-pleasant/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 94.2,
+          "surroundY": 57.5,
+          "surroundOverMap": 0.61,
+          "allSurroundOverMap": 0.589,
+          "warmFrac": 0.049,
+          "coolFrac": 0.298,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.098,
+          "ringDL50": 40.8,
+          "minAdjZoneDE76": 34.22,
+          "minAdjZonePair": "gray-pink"
+        },
+        "K2x1p6": {
+          "mapY": 91.1,
+          "surroundY": 58.6,
+          "surroundOverMap": 0.643,
+          "allSurroundOverMap": 0.628,
+          "warmFrac": 0.021,
+          "coolFrac": 0.372,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.058,
+          "ringDL50": 44.4,
+          "minAdjZoneDE76": 40.41,
+          "minAdjZonePair": "brown-green"
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.262
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "Iter-1 K2x1p6 surroundOverMap elevation RESOLVED decisively: dropped from 0.846 down to 0.643 (allSurround=0.628) as K2 mapY lifted from 82.5 to 91.1 (K1 mapY=94.2, sur/map=0.610, 0.0% clip). All 42 spaces and 7 zones pass DE76 (34.22 K1 / 40.41 K2) and ringDL50 (40.8/44.4) with wide margin."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "CRITICAL Iter-1 bridge/waterway inversion 100% RESOLVED (verified space-by-space on K1 labeled overlay and 2x crops): ALL 4 Mothman Bridges visibly span painted moonlit blue water bodies — Bridge 1 (PP12-PP13) over North Lake, Bridge 2 (PP28-PP35) over East Ohio River inlet, Bridge 3 (PP26-PP32) over South-Center Creek/Pond, and Bridge 4 (PP23-PP30) over Southwest Pond — AND ALL 67 non-bridge undirected edges (including all 10 formerly flooded southern edges PP22-29, PP29-30, PP30-36, PP36-37, PP37-38, PP38-39, PP39-40, PP40-41, PP41-42, PP35-42) sit 100% on dry land, gravel roads, and asphalt streets with zero water crossings."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "All 4 riveted bridge spans sit on exact bridges[].between pairs with unmistakable amber-bronze [1]-[4] plaques, cleanly separated from the crimson crowned Villain Start 5 crest (PP18) and black/gold diamond Hero Starts 1-4. Recognizable town landmarks are present: retro flat-roof chrome diner & water tower in NW downtown (PP01-09-10-11), white clapboard church/chapel & buildings at PP17-18, plus concrete TNT bunkers."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Clean T2-LG spacing across 42 spaces, zero intrusions, crisp miniature separation (figLocalContrast=1.098 K1 / 1.058 K2), 0.0% clip."
+          }
+        },
+        "defects": []
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 8.9,
+        "A2_dioramaComposition": 8.8,
+        "A3_lightingAtmosphere": 9.0,
+        "A4_materialRealism": 8.9,
+        "A5_thematicCohesion": 9.2,
+        "iter0Overall": 4.98,
+        "iter1Overall": 8.61,
+        "overall": 8.94,
+        "deltaFromIter1": 0.33,
+        "meetsTarget": true,
+        "notes": "Decisive GD + playfield + lighting turnaround: all 4 bridges span painted blue waterways, all 67 non-bridge edges sit on 100% dry land, diner/water tower and white clapboard church landmarks are clearly illustrated, and K2x1p6 sur/map dropped from 0.846 to 0.643 (mapY=91.1). K1 diorama surround (Silver Bridge, red-eyed Mothman on cliff, mossy TNT bunker, rain-slicked brick Main Street with vintage car & glowing awning, seamless SM_MapFrame002_LG edge) is stellar; however, fresh adversarial inspection of K2x1p6 caught a subtle dark-shadow UV clamp-stretch wedge along the extreme far-left viewport border (x=0..135, y=240..1080, ~4% width, inherited from Iter-1's untouched surround plate), honestly pulling A2 from Iter-1's 9.2 to 8.8 while still clearing every target gate comfortably. Minor A1 observation: Ponds 1, 3, and 4 read slightly compact/oval to stay strictly clear of dense adjacent dry-land edges.",
+        "reworkOrders": [
+          "P2 Optional Polish (non-blocking): Extend the Point Pleasant ConceptPaste left-margin pine forest by ~8-10% so K2x1p6 zoom never reveals the subtle dark-shadow UV clamp-stretch wedge along the extreme bottom-left edge (x=0..135, y=240..1080)."
+        ]
+      }
+    }
+  },
+  "summary": {
+    "totalMaps": 5,
+    "gdPassCount": 5,
+    "gdFailCount": 0,
+    "meetsTargetCount": 4,
+    "failedTargetCount": 1,
+    "passingSlugs": [
+      "naglfar",
+      "sunnydale-high",
+      "the-bronze",
+      "point-pleasant"
+    ],
+    "iter3ReworkSlugs": [
+      "mcminnville-or"
+    ],
+    "iter0MeanOverall": 5.34,
+    "iter1MeanOverall": 8.43,
+    "meanOverall": 8.84,
+    "meanDeltaFromIter1": 0.41,
+    "meanDeltaFromIter0": 3.5,
+    "lowestMap": {
+      "slug": "mcminnville-or",
+      "overall": 8.39
+    },
+    "highestMaps": [
+      {
+        "slug": "naglfar",
+        "overall": 8.96
+      },
+      {
+        "slug": "the-bronze",
+        "overall": 8.96
+      }
+    ]
+  }
+}

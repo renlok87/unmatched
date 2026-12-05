@@ -1,0 +1,313 @@
+{
+  "schema": "unmatched.all-29-maps-review/4",
+  "iteration": 4,
+  "shard": "shard-final2",
+  "reviewer": "review-iter4-final",
+  "role": "Fresh Independent Adversarial Game Designer + Art Director",
+  "date": "2026-12-05",
+  "timestamp": "2026-12-05T04:50:00Z",
+  "goldAnchors": {
+    "marmoreal": {
+      "score": 9.22,
+      "benchmark": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-04/marmoreal/bench-K1-1920x1080.jpg",
+      "metrics": {
+        "k1_surroundOverMap": 0.634,
+        "k2_surroundOverMap": 0.736,
+        "k2x2p5_surroundOverMap": 0.701,
+        "k1_minAdjZoneDE76": 25.86,
+        "k1_mapClipPct": 0.001,
+        "k1_figApproxClipPct": 0.044
+      }
+    },
+    "sarpedon": {
+      "score": 9.05,
+      "benchmark": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-04/sarpedon/bench-K1-1920x1080.jpg",
+      "metrics": {
+        "k1_surroundOverMap": 0.376,
+        "k2_surroundOverMap": 0.514,
+        "k2x2p5_surroundOverMap": 0.284,
+        "k1_minAdjZoneDE76": 26.68,
+        "k1_mapClipPct": 0.0,
+        "k1_figApproxClipPct": 0.0
+      }
+    }
+  },
+  "rubricWeights": {
+    "A1_playfieldCraft": 0.25,
+    "A2_dioramaComposition": 0.25,
+    "A3_lightingAtmosphere": 0.2,
+    "A4_materialRealism": 0.15,
+    "A5_thematicCohesion": 0.15
+  },
+  "targetGate": {
+    "overallMin": 8.8,
+    "overallMax": 9.5,
+    "axisMin": 8.5,
+    "gameDesignerVerdict": "PASS"
+  },
+  "summary": {
+    "totalMaps": 2,
+    "gdPassCount": 2,
+    "gdFailCount": 0,
+    "meetsTargetCount": 2,
+    "failedTargetCount": 0,
+    "passingSlugs": [
+      "mcminnville-or",
+      "globe-theatre"
+    ],
+    "iter5ReworkSlugs": [],
+    "iter0MeanOverall": 5.72,
+    "iter1MeanOverall": 8.43,
+    "iter2MeanOverall": 8.47,
+    "iter3MeanOverall": 8.73,
+    "meanOverall": 9.02,
+    "meanDeltaFromIter3": 0.29,
+    "meanDeltaFromIter2": 0.55,
+    "meanDeltaFromIter1": 0.59,
+    "meanDeltaFromIter0": 3.3,
+    "minOverall": 8.96,
+    "maxOverall": 9.07
+  },
+  "maps": {
+    "mcminnville-or": {
+      "slug": "mcminnville-or",
+      "name": "McMinnville OR",
+      "wave": "Wave 3b/4 (Buffy + Holiday + Co-op T2-LG)",
+      "boardSizeClass": "lg",
+      "iter0Overall": 5.56,
+      "iter1Overall": 8.06,
+      "iter2Overall": 8.39,
+      "iter3Overall": 8.75,
+      "overall": 8.96,
+      "deltaFromIter3": 0.21,
+      "deltaFromIter2": 0.57,
+      "deltaFromIter1": 0.9,
+      "deltaFromIter0": 3.4,
+      "meetsTarget": true,
+      "failingGates": [],
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-04/mcminnville-or/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-04/mcminnville-or/bench-K2x1p6-1920x1080.jpg",
+        "topology": "backend/prisma/fixtures/boards/mcminnville-or.topology.json",
+        "metrics": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-04/metrics.json"
+      },
+      "metricsSnapshot": {
+        "profile": "mcminnville-or-authored",
+        "backdrop": "paste(default)",
+        "missingMeshes": 0,
+        "missingFx": 0,
+        "intrusions": 0,
+        "maxJaccard": 0.167,
+        "jaccardPass": true,
+        "K1": {
+          "mapY": 96.0,
+          "surroundY": 49.4,
+          "allSurroundY": 46.6,
+          "surroundOverMap": 0.515,
+          "allSurroundOverMap": 0.485,
+          "warmFrac": 0.041,
+          "coolFrac": 0.24,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.115,
+          "ringDL50": 36.8,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 28.59,
+          "minAdjZonePair": "blue-violet",
+          "zoneDEPass": true,
+          "zoneDE23Pass": true
+        },
+        "K2x1p6": {
+          "mapY": 91.2,
+          "surroundY": 65.1,
+          "allSurroundY": 61.5,
+          "surroundOverMap": 0.714,
+          "allSurroundOverMap": 0.674,
+          "warmFrac": 0.044,
+          "coolFrac": 0.505,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.123,
+          "ringDL50": 53.7,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 38.3,
+          "minAdjZonePair": "gray-pink",
+          "zoneDEPass": true,
+          "zoneDE23Pass": true
+        }
+      },
+      "iter3DefectAudit": {
+        "k2x1p6NorthSkyUvClampEliminated": "COMPLETELY FIXED - Iter-3 held mcminnville-or strictly for a 79px full-width northern UV-clamp band (y=0..79) dragging ~15 edge stars into diagonal white streaks directly above the UFO dome. Lossless PNG + 3x-boosted forensic crop audit of Iter-4 K2x1p6 verifies 0/0/0/0px UV clamping across all 4 edges, zero stretched star streaks, natural pinpoint stars right up to y=0, and zero visible horizontal seam (top y=0..15 dy jumped from 0.12-0.53 clamped to 0.54-1.23 natural starfield; max row-mean luma step across y=0..100 is 0.80/255).",
+        "k1CompositionAndLandmarksPreserved": "LOCKED & INTACT - Pixel-by-pixel Iter-3 vs Iter-4 K1 diff confirms faithful preservation (MAD=1.27, p99=6.0): full 100% uncropped riveted brushed-metal 1950s UFO saucer + dome hovering over cyan mist, intact conical-roof corrugated silver grain silo (NW), Oregon pine ridge, wooden windmill (NE), warm red barn & vintage pickup truck headlights (W/SW), glowing farmhouse porch & windows (E), and south split-rail dirt road with warm hanging post lantern (S).",
+        "lightingBalanceAndAlienFieldsPlayfield": "PASS - Balanced hierarchy (sur/map=0.515 K1 / 0.714 K2, allSur/map=0.485 / 0.674), warmFrac=0.041 K1 / 0.044 K2 (both >= 0.04) against cool Oregon night & cyan UFO glow (coolFrac=0.240 / 0.505), 0.0% map/fig clip (p99=188.3/188.9, >220=0.001%/0.002%), intrusions=0, minAdjZoneDE76=28.59 K1 / 38.30 K2, and all 8 Alien Fields + Villain Start 5 crimson crowned shield + Hero Starts 1-4 razor-sharp."
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "All 42 T2-LG spaces, 67 edges, and 10 zones read crisply (minAdjZoneDE76=28.59 K1 blue-violet / 38.30 K2 gray-pink; ringDL50=36.8 / 53.7; sur/map=0.515 K1 / 0.714 K2; 0.0% clip)."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "All 8 Alien Fields (Fields 1-8) render as cohesive emerald crop pastures touching every rule-defined perimeter space with zero bisecting roads, aligned 1:1 with mcminnville-or.topology.json."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "All 8 brass/emerald Field 1-8 medallions and Villain Start 5 (MC24) crimson crowned shield crest stand unmistakably clear of Hero Start 1-4 yellow diamonds."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Generous T2-LG spacing across 42 spaces, zero intrusions, strong silhouette separation (figLocalContrast=1.115 K1 / 1.123 K2), 0.0% figure/map clip."
+          }
+        },
+        "defects": []
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 8.9,
+        "A2_dioramaComposition": 9.0,
+        "A3_lightingAtmosphere": 8.9,
+        "A4_materialRealism": 8.9,
+        "A5_thematicCohesion": 9.1,
+        "overall": 8.96,
+        "iter0Overall": 5.56,
+        "iter1Overall": 8.06,
+        "iter2Overall": 8.39,
+        "iter3Overall": 8.75,
+        "deltaFromIter3": 0.21,
+        "deltaFromIter2": 0.57,
+        "deltaFromIter1": 0.9,
+        "deltaFromIter0": 3.4,
+        "meetsTarget": true,
+        "notes": {
+          "A1": "Locked T2-LG playfield craft (8.9): clean 8 Alien Fields, distinct Villain 5 shield & Hero 1-4 starts, DE76=28.59/38.30, flush SM_MapFrame002_LG with zero double frame.",
+          "A2": "Iter-3 A2 BLOCKER COMPLETELY RESOLVED (8.3 -> 9.0, +0.7): K2x1p6 north sky outpaint cleanly eliminated the 79px UV-clamp star-streak band (0/0/0/0px clamp across K1 & K2x1p6, natural pinpoint stars right to y=0, zero visible horizontal seam) while preserving the entire stellar K1 Oregon farm composition (full uncropped UFO, intact conical silo roof, pine ridge, windmill, glowing red barn & pickup truck, farmhouse porch, split-rail lane & post lantern). Calibrated at 9.0 matching Marmoreal parity.",
+          "A3": "Locked balanced night-farm lighting (8.9): warm amber barn hayloft/doorway, pickup headlights, farmhouse porch, and south post lantern hold warmFrac=0.041 K1 / 0.044 K2 (>= 0.04) against deep starry sky & cyan UFO tractor glow (coolFrac=0.240 / 0.505); balanced sur/map=0.515 / 0.714 (allSur=0.485 / 0.674) and 0.0% clip (p99=188.3 / 188.9).",
+          "A4": "Restored 8.7 -> 8.9 (+0.2): With the 79px K2 sky smear eradicated, riveted brushed-metal UFO plates, corrugated silver silo ribs, red timber barn boards, clapboard farmhouse, and dirt road hold crisp at K2x1p6 zoom (honestly 0.1 below Marmoreal 9.0 due to gentle 2D painterly softness in the cyan-lit grass mist directly beneath the saucer).",
+          "A5": "Unmistakable 1950s McMinnville Oregon UFO sighting tabletop world unifying the 8 Alien Fields and nocturnal rural farm diorama (9.1)."
+        },
+        "reworkOrders": []
+      }
+    },
+    "globe-theatre": {
+      "slug": "globe-theatre",
+      "name": "Globe Theatre",
+      "wave": "Wave 2",
+      "boardSizeClass": "std",
+      "iter0Overall": 5.87,
+      "iter1Overall": 8.79,
+      "iter2Overall": 8.54,
+      "iter3Overall": 8.71,
+      "overall": 9.07,
+      "deltaFromIter3": 0.36,
+      "deltaFromIter2": 0.53,
+      "deltaFromIter1": 0.28,
+      "deltaFromIter0": 3.2,
+      "meetsTarget": true,
+      "failingGates": [],
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-04/globe-theatre/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-04/globe-theatre/bench-K2x1p6-1920x1080.jpg",
+        "topology": "backend/prisma/fixtures/boards/globe-theatre.topology.json",
+        "metrics": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-04/metrics.json"
+      },
+      "metricsSnapshot": {
+        "profile": "globe-theatre-authored",
+        "backdrop": "paste(default)",
+        "missingMeshes": 0,
+        "missingFx": 0,
+        "intrusions": 0,
+        "maxJaccard": 0.219,
+        "jaccardPass": true,
+        "K1": {
+          "mapY": 94.9,
+          "surroundY": 52.9,
+          "allSurroundY": 53.8,
+          "surroundOverMap": 0.557,
+          "allSurroundOverMap": 0.567,
+          "warmFrac": 0.087,
+          "coolFrac": 0.003,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.132,
+          "ringDL50": 43.7,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 27.85,
+          "minAdjZonePair": "blue-green-dark",
+          "zoneDEPass": true,
+          "zoneDE23Pass": true
+        },
+        "K2x1p6": {
+          "mapY": 93.0,
+          "surroundY": 56.6,
+          "allSurroundY": 52.7,
+          "surroundOverMap": 0.609,
+          "allSurroundOverMap": 0.567,
+          "warmFrac": 0.057,
+          "coolFrac": 0.027,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.088,
+          "ringDL50": 44.4,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 30.68,
+          "minAdjZonePair": "green-green-light",
+          "zoneDEPass": true,
+          "zoneDE23Pass": true
+        }
+      },
+      "iter3DefectAudit": {
+        "k2x1p6SeUvClampAndBrownVoidEliminated": "COMPLETELY FIXED - Iter-3 held globe-theatre strictly for 25.6% (531,071 px) SE UV-clamp smearing (115px full-width vertical bottom stripes y=965..1080 + 129-529px blurred brown void along right/SE edge x=1391..1920). Lossless PNG + 2x zoomed crop audit of Iter-4 K2x1p6 confirms 0/0/0/0px UV clamping across all 4 borders, 0% brown void, 0% bottom smear, and 0.000% white exterior plaster wall (SE bright desaturated=0.000%). Curved multi-tier oak gallery benches, turned balusters, cobblestone yard, coiled rope, prop chests, and warm iron brazier extend seamlessly to x=1920 and y=1080 (SE dy median=2.59, dx median=2.51, bot last 15 dy=2.44-6.92).",
+        "k1ThreeStoryInteriorAmphitheatreAndDrapery": "UPGRADED & COHESIVE - Iter-4 presents a richly detailed 4-sided 3-story interior Elizabethan wooden amphitheatre: ornate carved north tiring-house stage facade (frons scenae) with veined marbled columns, central double oak stage doors, twin red-curtained side arches, and carved upper gallery balustrades (keeping the overhead camera view cleanly clear of ceiling obstruction); 3-story curved timber side galleries dressed with pleated crimson theatre drapery and warm sconces; cobblestone pit with oak benches, leather-strapped prop chests, coiled ropes, twin blazing iron braziers, and curved south balustrade.",
+        "lightingHierarchyAndZeroGt02Gt03Clip": "PASS & IMPROVED - GT02 (Arthur) and GT03 (Merlin) remain 100% clip-free (mapClipPct=0.0%, figApproxClipPct=0.0% across K1 & K2x1p6; p99=196.0/191.4, >220=0.007%/0.016%), warmFrac holds 0.087 K1 / 0.057 K2 (both >= 0.05) with subtle cool slate cobblestone contrast in K2 (coolFrac=0.027), and board-first luminance hierarchy tightened cleanly from 0.628/0.678 to 0.557 K1 / 0.609 K2 (allSur/map=0.567 / 0.567)."
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "All 32 spaces, 10 zones, and 49 edges read crisply (minAdjZoneDE76=27.85 K1 blue-green-dark / 30.68 K2 green-green-light; ringDL50=43.7 / 44.4; sur/map=0.557 K1 / 0.609 K2; 0.0% clip)."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "All 32 spaces (GT01-GT32), 49 edges, 10 zones, and dual/triple-zone splits match globe-theatre.topology.json 1:1."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Standard Unmatched ruleset; all 4 Start Diamonds (1=GT32, 2=GT02, 3=GT17, 4=GT20) remain razor-sharp and cleanly unobstructed."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Zero intrusions, 0.0% figure/map clip across K1 & K2x1p6 including GT02 (Arthur) & GT03 (Merlin), strong figure contrast (figLocalContrast=1.132 K1 / 1.088 K2)."
+          }
+        },
+        "defects": []
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 9.2,
+        "A2_dioramaComposition": 9.0,
+        "A3_lightingAtmosphere": 9.0,
+        "A4_materialRealism": 8.9,
+        "A5_thematicCohesion": 9.2,
+        "overall": 9.07,
+        "iter0Overall": 5.87,
+        "iter1Overall": 8.79,
+        "iter2Overall": 8.54,
+        "iter3Overall": 8.71,
+        "deltaFromIter3": 0.36,
+        "deltaFromIter2": 0.53,
+        "deltaFromIter1": 0.28,
+        "deltaFromIter0": 3.2,
+        "meetsTarget": true,
+        "notes": {
+          "A1": "Locked collector-grade Elizabethan Globe playfield (9.2): crisp oak stage planking, cobbled pit, radial gallery booths, DE76=27.85/30.68, flush 3D frame.",
+          "A2": "Iter-3 A2 BLOCKER COMPLETELY RESOLVED (8.0 -> 9.0, +1.0): 25.6% SE UV-clamp smear & brown void eradicated (0/0/0/0px clamp across K1 & K2x1p6, 0% exterior plaster wall) and upgraded to a richer 4-sided 3-story interior Tudor amphitheatre — carved marbled tiring-house stage wall North, crimson-draped 3-story curved timber balconies East/West, cobblestone yard with benches, prop chests, coiled ropes & blazing iron braziers, and continuous multi-tier curved oak seating all the way to x=1920 & y=1080 in K2x1p6. Honestly held at 9.0 (below 9.2) because the twin southern iron braziers sit tightly tucked beneath the SW/SE corners of the raised 3D board frame (partially clipping the upper flame tips) and the K2 SE second bench tier shows a dark aisle step cutout.",
+          "A3": "Sustained gold-tier theatre lighting (9.0): 0.0% clip on GT02/GT03 and across both views (p99=196.0/191.4), rich warm candle sconce & brazier firelight across the cobbles (warmFrac=0.087 K1 / 0.057 K2, both >= 0.05), subtle cool slate stone balance in K2 (coolFrac=0.027), and even crisper board-first hierarchy (sur/map=0.557 K1 / 0.609 K2, allSur=0.567 / 0.567).",
+          "A4": "Iter-3 A4 BLOCKER COMPLETELY RESOLVED (8.3 -> 8.9, +0.6): Replacing 531k px of smeared void with grained curved oak gallery benches, turned balusters, worn cobblestones, braided hemp rope, leather-strapped trunks, pleated crimson velvet drapes, and veined marble columns delivers tactile material fidelity across 100% of K1 & K2x1p6 (honestly 0.1 below Marmoreal 9.0 due to gentle 2D painterly softness on brazier flames and extreme SE shaded bench planks at 1.6x zoom).",
+          "A5": "Upgraded 9.1 -> 9.2 (+0.1): Pleated crimson Elizabethan gallery drapery, classical marbled tiring-house architecture, 3-story timber amphitheatre framing, and firelit pit braziers deliver authentic Marmoreal/Venice-parity Shakespearean Globe Theatre identity."
+        },
+        "reworkOrders": []
+      }
+    }
+  }
+}

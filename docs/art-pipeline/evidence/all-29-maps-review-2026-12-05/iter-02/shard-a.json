@@ -1,0 +1,821 @@
+{
+  "schema": "unmatched.all-29-maps-review/2",
+  "iteration": 2,
+  "shard": "shard-a",
+  "reviewer": "review-iter2-a",
+  "role": "Fresh Independent Adversarial Game Designer + Art Director",
+  "date": "2026-12-05",
+  "timestamp": "2026-12-05T08:24:00+05:00",
+  "goldAnchors": {
+    "marmoreal": {
+      "score": 9.22,
+      "benchmark": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/marmoreal/bench-K1-1920x1080.jpg",
+      "metrics": {
+        "k1_surroundOverMap": 0.634,
+        "k2_surroundOverMap": 0.736,
+        "k2x2p5_surroundOverMap": 0.701,
+        "k1_minAdjZoneDE76": 25.86,
+        "k1_mapClipPct": 0.001,
+        "k1_figApproxClipPct": 0.044
+      }
+    },
+    "sarpedon": {
+      "score": 9.05,
+      "benchmark": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/sarpedon/bench-K1-1920x1080.jpg",
+      "metrics": {
+        "k1_surroundOverMap": 0.376,
+        "k2_surroundOverMap": 0.514,
+        "k2x2p5_surroundOverMap": 0.284,
+        "k1_minAdjZoneDE76": 26.68,
+        "k1_mapClipPct": 0.0,
+        "k1_figApproxClipPct": 0.0
+      }
+    }
+  },
+  "rubricWeights": {
+    "A1_playfieldCraft": 0.25,
+    "A2_dioramaComposition": 0.25,
+    "A3_lightingAtmosphere": 0.2,
+    "A4_materialRealism": 0.15,
+    "A5_thematicCohesion": 0.15
+  },
+  "targetGate": {
+    "overallMin": 8.8,
+    "overallMax": 9.5,
+    "axisMin": 8.5,
+    "gameDesignerVerdict": "PASS"
+  },
+  "summary": {
+    "totalMaps": 6,
+    "gdPassCount": 5,
+    "gdFailCount": 1,
+    "meetsTargetCount": 3,
+    "failedTargetCount": 3,
+    "passingSlugs": [
+      "soho",
+      "baskerville-manor",
+      "yukon"
+    ],
+    "iter3ReworkSlugs": [
+      "globe-theatre",
+      "yukon-1900",
+      "hanging-gardens"
+    ],
+    "iter0MeanOverall": 5.84,
+    "iter1MeanOverall": 8.62,
+    "meanOverall": 8.72,
+    "meanDeltaFromIter1": 0.09,
+    "meanDeltaFromIter0": 2.88,
+    "minOverall": 8.32,
+    "maxOverall": 9.07
+  },
+  "maps": {
+    "soho": {
+      "slug": "soho",
+      "name": "Soho",
+      "wave": "Wave 0/1",
+      "iter0Overall": 6.13,
+      "iter1Overall": 8.49,
+      "overall": 8.97,
+      "deltaFromIter1": 0.48,
+      "deltaFromIter0": 2.84,
+      "meetsTarget": true,
+      "failingGates": [],
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/soho/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/soho/bench-K2x1p6-1920x1080.jpg",
+        "k2x2p5": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/soho/bench-K2x2p5-1920x1080.jpg",
+        "topology": "backend/prisma/fixtures/boards/soho.topology.json",
+        "metrics": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/metrics.json"
+      },
+      "metricsSnapshot": {
+        "profile": "soho-authored",
+        "backdrop": "paste(default)",
+        "missingMeshes": 0,
+        "missingFx": 0,
+        "intrusions": 0,
+        "maxJaccard": 0.276,
+        "jaccardPass": true,
+        "K1": {
+          "mapY": 97.6,
+          "surroundY": 61.2,
+          "surroundOverMap": 0.627,
+          "allSurroundOverMap": 0.618,
+          "warmFrac": 0.072,
+          "coolFrac": 0.177,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.034,
+          "ringDL50": 48.3,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 34.41,
+          "minAdjZonePair": "blue-gray",
+          "zoneDEPass": true,
+          "zoneDE23Pass": true,
+          "D3clipOnPct": 0.0,
+          "D3Pass": true,
+          "D4edge": 1.2771,
+          "D4edgePass": true
+        },
+        "K2x1p6": {
+          "mapY": 90.9,
+          "surroundY": 68.4,
+          "surroundOverMap": 0.752,
+          "allSurroundOverMap": 0.74,
+          "warmFrac": 0.053,
+          "coolFrac": 0.262,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 0.983,
+          "ringDL50": 46.4,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 37.13,
+          "minAdjZonePair": "green-yellow",
+          "zoneDEPass": true,
+          "zoneDE23Pass": true,
+          "D3clipOnPct": 0.0,
+          "D3Pass": true,
+          "D4edge": 1.2922,
+          "D4edgePass": true
+        },
+        "K2x2p5": {
+          "mapY": 87.5,
+          "surroundY": 66.3,
+          "surroundOverMap": 0.758,
+          "allSurroundOverMap": 0.758,
+          "warmFrac": 0.009,
+          "coolFrac": 0.124,
+          "mapClipPct": 0.001,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 0.981,
+          "ringDL50": 47.3,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 45.38,
+          "minAdjZonePair": "brown-orange",
+          "zoneDEPass": true,
+          "zoneDE23Pass": true,
+          "D3clipOnPct": 0.0,
+          "D3Pass": true,
+          "D4edge": 1.2733,
+          "D4edgePass": true
+        }
+      },
+      "iter1DefectAudit": {
+        "k2x1p6WestMirrorSeam": "FIXED - West margin cleanly outpainted past K2x1p6 bounds: chevron-mirrored brick seam, ghost duplicate red postbox, and floating far-left orange lamp smear are completely eliminated; clean wet cobblestone street, glossy black hansom cab, single crisp Royal Mail pillar box, and warm brick pub facade fill the west flank.",
+        "k2SurroundOverMapHierarchy": "FIXED - K2x1p6 surroundOverMap dropped from 1.027 to 0.752 (allSurroundOverMap=0.740) and K2x2p5 dropped from 1.012 to 0.758, both cleanly <= 0.80, while K1 tightened from 0.717 to 0.627 (matching Marmoreal's 0.634) and playfield luminance lifted across all 3 views.",
+        "seFrameClutterSliver": "FIXED - Verified via zoomed K1 SE crop: the mangled brown/gold boot-like artifact protruding beneath the SE board frame corner is completely gone, replaced by clean wet flagstones and coiled mooring rope on the timber quay.",
+        "secretPassagesAndStartMarkers": "PASS - All 4 gold-ringed black keyhole medallions (SO02, SO09, SO17, SO25) remain crisp and 100% unobstructed outside occupied miniature bases, and Start Diamonds '1' (SO01) and '2' (SO29) read cleanly across K1, K2x1p6, and K2x2p5."
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "All 7 textured translucent Mondo zones separate with wide margin across every camera (minAdjZoneDE76=34.41 K1 blue-gray / 37.13 K2x1p6 green-yellow / 45.38 K2x2p5 brown-orange; ringDL50=48.3 / 46.4 / 47.3; 0.0% clip; sur/map <= 0.758 everywhere)."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "All 29 spaces (SO01-SO29), 36 edges, 7 zones, 12 dual-zone splits, and 4 secret passages match soho.topology.json 1:1 with connectors running cleanly along cobbled streets, alleys, and waterfront timber docks."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "All 4 Secret Passage gold keyhole medallions (SO02, SO09, SO17, SO25) sit cleanly clear of miniature pedestals (100% legible beneath Harpy 1, Merlin, Harpy 3) and Start Diamonds '1' (SO01) and '2' (SO29) are bold at all zooms."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Zero intrusions, 0.0% figure clip, strong pairedHeroLight edge separation across all 3 cameras (D4edge=1.2771 K1 / 1.2922 K2x1p6 / 1.2733 K2x2p5, D3=0.0%), and wide visual circle rings around all occupied spaces."
+          }
+        },
+        "defects": []
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 9.0,
+        "A2_dioramaComposition": 9.0,
+        "A3_lightingAtmosphere": 8.9,
+        "A4_materialRealism": 8.8,
+        "A5_thematicCohesion": 9.1,
+        "overall": 8.97,
+        "iter0Overall": 6.13,
+        "iter1Overall": 8.49,
+        "deltaFromIter1": 0.48,
+        "deltaFromIter0": 2.84,
+        "meetsTarget": true,
+        "notes": {
+          "A1": "Crisp hand-inked Mondo Victorian Soho rooftops, timber docks, painted Thames ripples, translucent textured zone fills, unobstructed keyholes/start diamonds, and flush 3D SM_MapFrame002; slightly behind Marmoreal (9.4) due to more uniform slate-blue roof repetition.",
+          "A2": "All Iter-1 ConceptPaste flaws fully resolved: lush 4-sided gaslit London diorama (curving wet cobblestone street, glossy black hansom cab, red Royal Mail pillar box, glowing brick pubs with wrought-iron balcony, timber quay with bollards, rope coils, and moored rowboat) with zero mirror seams, zero SE clutter artifact, and zero intrusions across K1/K2x1p6/K2x2p5.",
+          "A3": "Balanced warm gaslight vs cool Thames fog across all 3 cameras (sur/map=0.627 K1 / 0.752 K2x1p6 / 0.758 K2x2p5; 0.0% clip; D4edge >= 1.273; jaccard=0.276). Slightly below Marmoreal (9.3) only because K2x2p5 playfield luminance (mapY=87.5) remains moderately moody.",
+          "A4": "Convincing rain-wet cobblestones, leaded pub panes, weathered dock pilings, and carriage enamel; minor 2D ConceptPaste softness on the red pillar box and cobbles at K2x2p5 close-up.",
+          "A5": "Strong Cobble & Fog Victorian London identity with seamless visual flow from the slate-roofed Thames board into the gaslit cobblestone quay."
+        },
+        "reworkOrders": []
+      }
+    },
+    "baskerville-manor": {
+      "slug": "baskerville-manor",
+      "name": "Baskerville Manor",
+      "wave": "Wave 0/1",
+      "iter0Overall": 5.85,
+      "iter1Overall": 8.75,
+      "overall": 9.07,
+      "deltaFromIter1": 0.32,
+      "deltaFromIter0": 3.22,
+      "meetsTarget": true,
+      "failingGates": [],
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/baskerville-manor/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/baskerville-manor/bench-K2x1p6-1920x1080.jpg",
+        "k2x2p5": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/baskerville-manor/bench-K2x2p5-1920x1080.jpg",
+        "topology": "backend/prisma/fixtures/boards/baskerville-manor.topology.json",
+        "metrics": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/metrics.json"
+      },
+      "metricsSnapshot": {
+        "profile": "baskerville-manor-authored",
+        "backdrop": "paste(default)",
+        "missingMeshes": 0,
+        "missingFx": 0,
+        "intrusions": 0,
+        "maxJaccard": 0.308,
+        "jaccardPass": true,
+        "K1": {
+          "mapY": 90.3,
+          "surroundY": 51.3,
+          "surroundOverMap": 0.568,
+          "allSurroundOverMap": 0.577,
+          "warmFrac": 0.046,
+          "coolFrac": 0.416,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 0.998,
+          "ringDL50": 46.3,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 49.86,
+          "minAdjZonePair": "green-yellow",
+          "zoneDEPass": true,
+          "zoneDE23Pass": true,
+          "D3clipOnPct": 0.0,
+          "D3Pass": true,
+          "D4edge": 1.2441,
+          "D4edgePass": true
+        },
+        "K2x1p6": {
+          "mapY": 102.1,
+          "surroundY": 73.5,
+          "surroundOverMap": 0.72,
+          "allSurroundOverMap": 0.736,
+          "warmFrac": 0.075,
+          "coolFrac": 0.634,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 0.938,
+          "ringDL50": 54.0,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 52.28,
+          "minAdjZonePair": "green-yellow",
+          "zoneDEPass": true,
+          "zoneDE23Pass": true,
+          "D3clipOnPct": 0.0,
+          "D3Pass": true,
+          "D4edge": 1.2286,
+          "D4edgePass": true
+        },
+        "K2x2p5": {
+          "mapY": 113.8,
+          "surroundY": 70.5,
+          "surroundOverMap": 0.62,
+          "allSurroundOverMap": 0.62,
+          "warmFrac": 0.034,
+          "coolFrac": 0.648,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 0.953,
+          "ringDL50": 51.6,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 85.01,
+          "minAdjZonePair": "blue-yellow",
+          "zoneDEPass": true,
+          "zoneDE23Pass": true,
+          "D3clipOnPct": 0.0,
+          "D3Pass": true,
+          "D4edge": 1.2651,
+          "D4edgePass": true
+        }
+      },
+      "iter1DefectAudit": {
+        "k1D4edgePass": "FIXED - K1 pairedHeroLight.D4edge climbed from 1.1391 (FAIL) to 1.2441 (PASS with +0.094 margin), with K2x1p6=1.2286 and K2x2p5=1.2651, while D3clipOnPct, mapClipPct, and figApproxClipPct dropped to 0.0% across all 3 cameras.",
+        "b16VerticalDualZoneSplit": "FIXED - Verified via zoomed K1 crop: B16 now uses a clean vertical brown (left) / violet (right) split so both warm brown (west/SW arc) and vibrant violet (east/SE arc next to Start 2) are unmistakably visible around Arthur's miniature and pedestal; B11 (Merlin) and B06 also read 100% cleanly.",
+        "yewHedgeFootpathB02B08": "FIXED - Verified across K1, K2x1p6, and K2x2p5: a crisp hand-inked flagstone garden walkway with stone piers is carved straight through the green yew hedge directly under the valid B02-B08 connector bar, completely eliminating the foliage-piercing conflict.",
+        "k2SurroundOverMapAndYellowBalance": "FIXED - K2x1p6 surroundOverMap dropped from 0.861 to 0.720 (<= 0.80), K1 tightened to 0.568, K2x2p5 cooled from hot mapY=121.2 to 113.8 (sur/map=0.620), and figLocalContrast rose from 0.913 to 0.953 (matching Marmoreal's 0.946)."
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "All 5 zones separate effortlessly (minAdjZoneDE76=49.86 K1 / 52.28 K2x1p6 / 85.01 K2x2p5; ringDL50=46.3 / 54.0 / 51.6; 0.0% map/figure clip; K1 D4edge=1.2441 PASS; sur/map <= 0.720 across all zooms)."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "All 26 spaces (B01-B26), 34 edges, 5 zones, 6 multizone spaces, and 4 secret passages align 1:1 with baskerville-manor.topology.json; the newly carved stone-pier garden walkway cleanly resolves the B02-B08 hedge crossing while all interior walls remain faithful."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "All 4 Secret Passages (B01, B06, B17, B26) display crisp gold-ringed keyhole medallions outside miniature footprints, and Start Diamonds '1' (B07) and '2' (B16) are razor-sharp."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Iter-1 blockers completely cleared: intrusions=0, K1/K2 D4edge >= 1.2286 with D3=0.0% and 0.0% clip, and B16's vertical brown/violet split keeps both zones clearly legible around Arthur's standing silhouette and pedestal at K1."
+          }
+        },
+        "defects": []
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 9.1,
+        "A2_dioramaComposition": 9.1,
+        "A3_lightingAtmosphere": 9.0,
+        "A4_materialRealism": 8.9,
+        "A5_thematicCohesion": 9.2,
+        "overall": 9.07,
+        "iter0Overall": 5.85,
+        "iter1Overall": 8.75,
+        "deltaFromIter1": 0.32,
+        "deltaFromIter0": 3.22,
+        "meetsTarget": true,
+        "notes": {
+          "A1": "Cohesive hand-inked Mondo gothic estate floorplan (herringbone parquet, crimson carpets, libraries, octagonal fountain, trimmed yew hedges with newly carved stone-pier footpath gap on B02-B08), vertical B16 dual-zone split clearly visible past Arthur, warm balanced yellow courtyard circles, 49.86+ DE76, and flush 3D frame.",
+          "A2": "Showcase 4-sided asymmetric ConceptPaste diorama with zero intrusions and zero seams across all 3 cameras: misty NW Dartmoor courtyard with gnarled oak, 3-tier mossy stone fountain, bronze Hound statue, and gaslamps; warm North cutaway foyer with roaring fireplace and grand curved staircase; cozy East drawing room with grand piano, chesterfield sofa, oil portrait, and floor lamps; South stone estate wall with wet iron gates and purple heather.",
+          "A3": "Dramatic warm-hearth vs cool-Dartmoor-mist lighting with textbook figure-ground hierarchy (sur/map=0.568 K1 / 0.720 K2x1p6 / 0.620 K2x2p5), 0.0% clip across all 3 views, strong hero rim separation (D4edge >= 1.2286), and clean jaccard (0.308).",
+          "A4": "Crisp weathered tiered fountain stone and water ripples, rain-wet flagstones, dark wood paneling, velvet rugs, and tufted leather sofa; mild 2D paste relief softness on close K2x2p5 zoom comparable to Marmoreal.",
+          "A5": "Iconic Hound of the Baskervilles gothic estate where the board's west courtyard / east manor interior flows 1:1 into the surrounding Dartmoor garden and Victorian parlor cutaway."
+        },
+        "reworkOrders": []
+      }
+    },
+    "globe-theatre": {
+      "slug": "globe-theatre",
+      "name": "Globe Theatre",
+      "wave": "Wave 2",
+      "iter0Overall": 5.87,
+      "iter1Overall": 8.79,
+      "overall": 8.54,
+      "deltaFromIter1": -0.25,
+      "deltaFromIter0": 2.67,
+      "meetsTarget": false,
+      "failingGates": [
+        "OVERALL<8.80 (8.54)",
+        "SUBSCORE<8.5 (A2=8.0, A3=8.2, A4=8.4)"
+      ],
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/globe-theatre/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/globe-theatre/bench-K2x1p6-1920x1080.jpg",
+        "topology": "backend/prisma/fixtures/boards/globe-theatre.topology.json",
+        "metrics": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/metrics.json"
+      },
+      "metricsSnapshot": {
+        "profile": "globe-theatre-authored",
+        "backdrop": "paste(default)",
+        "missingMeshes": 0,
+        "missingFx": 0,
+        "intrusions": 0,
+        "maxJaccard": 0.219,
+        "jaccardPass": true,
+        "K1": {
+          "mapY": 100.6,
+          "surroundY": 54.5,
+          "surroundOverMap": 0.542,
+          "allSurroundOverMap": 0.544,
+          "warmFrac": 0.043,
+          "coolFrac": 0.059,
+          "mapClipPct": 0.425,
+          "figApproxClipPct": 0.381,
+          "figLocalContrast": 1.106,
+          "ringDL50": 44.4,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 26.46,
+          "minAdjZonePair": "blue-green-dark",
+          "zoneDEPass": true,
+          "zoneDE23Pass": true
+        },
+        "K2x1p6": {
+          "mapY": 95.2,
+          "surroundY": 74.3,
+          "surroundOverMap": 0.78,
+          "allSurroundOverMap": 0.826,
+          "warmFrac": 0.018,
+          "coolFrac": 0.163,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.082,
+          "ringDL50": 45.2,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 30.61,
+          "minAdjZonePair": "green-green-light",
+          "zoneDEPass": true,
+          "zoneDE23Pass": true
+        }
+      },
+      "iter1DefectAudit": {
+        "k2x1p6MirrorPadAndDuplicateBrazier": "FIXED WITH COMPOSITIONAL REGRESSION - The blurred mirror-padding band and upside-down duplicate brazier are gone, BUT the replacement ConceptPaste surround substitutes a flat, vertical exterior white-plaster Tudor wall along the bottom and right sides, creating an abrupt perspective disconnect (board hovers mid-air in front of an exterior wall) and filling ~60% of K2x1p6 with bright, blurry, prop-less plaster panels (allSurroundOverMap jumped to 0.826).",
+        "k1ZoneDE76Polish": "FIXED - K1 minAdjZoneDE76 (blue-green-dark) climbed cleanly from 23.05 to 26.46 (K2x1p6=30.61), clearing >= 23.2 with margin (zoneDE23Pass=true on both).",
+        "newIter2RegressionNorthSpecularClip": "REGRESSION - K1 mapClipPct surged from 0.003% to 0.425% and K1 figApproxClipPct surged from 0.022% to 0.381% (breaching the <= 0.25% miniature highlight cap); 2,975 pixels with max(RGB)>=245 concentrate across x=[709..1199], y=[250..323] directly over Arthur (GT02), Merlin (GT03), the north stage railing, and the top wooden frame rail."
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "All 32 spaces, 10 zones, and 49 edges read crisply with improved zone separation (K1 minAdjZoneDE76=26.46 blue-green-dark, K2x1p6=30.61 green-green-light; ringDL50=44.4/45.2; zoneDE23Pass=true)."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "All 32 spaces (GT01-GT32), 49 edges, 10 zones, and dual/triple-zone splits align 1:1 with globe-theatre.topology.json across the central timber thrust stage, dirt yard, and tiered galleries."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Standard Unmatched ruleset; all 4 numbered black-gold start diamonds (1=GT32, 2=GT02, 3=GT17, 4=GT20) are crisp and cleanly placed clear of pedestals."
+          },
+          "miniatureErgonomics": {
+            "status": "WARN",
+            "note": "Zero intrusions and all miniatures/bases remain tactically legible, BUT Iter-2 introduced a bright north specular hotspot scorching GT02 (Arthur) and GT03 (Merlin) (K1 figApproxClipPct=0.381% > 0.25% hygiene cap, mapClipPct=0.425%, up from 0.022% / 0.003% in Iter-1)."
+          }
+        },
+        "defects": [
+          "NEW ITER-2 LIGHTING REGRESSION (Miniature/Map Clip): K1 figApproxClipPct regressed from 0.022% to 0.381% (exceeding 0.25%) and mapClipPct from 0.003% to 0.425% due to a bright north specular hotspot across GT02 (Arthur), GT03 (Merlin), and the north stage balcony.",
+          "NEW ITER-2 K2 HIERARCHY REGRESSION: Bright cream-white exterior plaster wall filling the bottom/right 60% of K2x1p6 pushes allSurroundOverMap to 0.826 (surroundOverMap=0.780, up from 0.632)."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 9.2,
+        "A2_dioramaComposition": 8.0,
+        "A3_lightingAtmosphere": 8.2,
+        "A4_materialRealism": 8.4,
+        "A5_thematicCohesion": 8.9,
+        "overall": 8.54,
+        "iter0Overall": 5.87,
+        "iter1Overall": 8.79,
+        "deltaFromIter1": -0.25,
+        "deltaFromIter0": 2.67,
+        "meetsTarget": false,
+        "notes": {
+          "A1": "Playfield craft remains collector-grade and improved on zone separation (K1 DE76 23.05 -> 26.46, K2 23.79 -> 30.61): crisp Elizabethan oak stage planking, cobblestone pit, radial gallery booths, translucent textured fills, all 4 crisp start diamonds, flush 3D frame.",
+          "A2": "BLOCKER (< 8.5): Removing the Iter-1 mirror seam replaced the grounded theatre yard with a jarring perspective mismatch — the upper half shows rigidly mirror-symmetric interior oak galleries, while a thatched eave cuts abruptly to a flat, vertical exterior whitewashed Tudor plaster wall along the entire bottom and east flank, making the top-down board float mid-air in front of an exterior wall and filling ~60% of K2x1p6 with empty plaster panels and zero theatre props.",
+          "A3": "BLOCKER (< 8.5): Severe Iter-2 north specular regression (K1 mapClipPct=0.425%, figApproxClipPct=0.381% across 2,975 px over Arthur/Merlin/north frame), plus bright whitewashed plaster in K2x1p6 driving allSurroundOverMap=0.826 (surroundOverMap=0.780) while draining warm theatre torchlight drama (K1 warmFrac=0.043, K2x1p6 warmFrac=0.018).",
+          "A4": "BELOW 8.5: Playfield inkwork and top timber galleries read well, but ~60% of K2x1p6 is blurry, low-detail AI-painted white plaster and flat brown beams lacking crisp material micro-detail, paired with harsh golden specular sheen on the north wood frame.",
+          "A5": "Unmistakably Shakespeare's Globe Theatre, deducted from 9.1 because the interior-top / exterior-wall-bottom split breaks tabletop spatial immersion."
+        },
+        "reworkOrders": [
+          "[P0 - ConceptPaste Grounded Interior Yard & K2x1p6 Outpaint (A2/A4)] Replace the perspective-clashing vertical white-plaster exterior wall along the bottom and east sides with a properly top-down-grounded Globe Theatre cobblestone yard, curved wooden gallery rail/balustrade, blazing iron braziers/lanterns, and Elizabethan backstage props (costume trunks, lute, barrels, playbill scrolls) cleanly outpainted past K2x1p6 camera bounds with zero mirror padding and natural left-right asymmetry (matching Iter-1's grounded spatial concept WITHOUT its bottom/right mirror-pad seam).",
+          "[P0 - North Specular Clip & Warm/Cool Hierarchy Fix (A3/GD)] Attenuate the north sconce/key spotlight scorching GT02 (Arthur), GT03 (Merlin), and the north stage balcony so K1 mapClipPct drops from 0.425% to <= 0.05% and K1 figApproxClipPct drops from 0.381% to <= 0.10%; lower K2x1p6 allSurroundOverMap from 0.826 into 0.58-0.72 and restore warm torch/brazier glow (warmFrac >= 0.08)."
+        ]
+      }
+    },
+    "yukon": {
+      "slug": "yukon",
+      "name": "Yukon",
+      "wave": "Wave 2",
+      "iter0Overall": 5.68,
+      "iter1Overall": 8.59,
+      "overall": 9.03,
+      "deltaFromIter1": 0.44,
+      "deltaFromIter0": 3.35,
+      "meetsTarget": true,
+      "failingGates": [],
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/yukon/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/yukon/bench-K2x1p6-1920x1080.jpg",
+        "topology": "backend/prisma/fixtures/boards/yukon.topology.json",
+        "metrics": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/metrics.json"
+      },
+      "metricsSnapshot": {
+        "profile": "yukon-authored",
+        "backdrop": "paste(default)",
+        "missingMeshes": 0,
+        "missingFx": 0,
+        "intrusions": 0,
+        "maxJaccard": 0.323,
+        "jaccardPass": true,
+        "K1": {
+          "mapY": 84.1,
+          "surroundY": 53.0,
+          "surroundOverMap": 0.63,
+          "allSurroundOverMap": 0.642,
+          "warmFrac": 0.056,
+          "coolFrac": 0.303,
+          "mapClipPct": 0.082,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.087,
+          "ringDL50": 43.3,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 31.86,
+          "minAdjZonePair": "brown-brown-ligt",
+          "brownLigtYellowDE76": 50.45,
+          "zoneDEPass": true,
+          "zoneDE23Pass": true
+        },
+        "K2x1p6": {
+          "mapY": 83.8,
+          "surroundY": 47.2,
+          "surroundOverMap": 0.563,
+          "allSurroundOverMap": 0.563,
+          "warmFrac": 0.005,
+          "coolFrac": 0.338,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.025,
+          "ringDL50": 45.8,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 31.29,
+          "minAdjZonePair": "brown-brown-ligt",
+          "brownLigtYellowDE76": 50.14,
+          "zoneDEPass": true,
+          "zoneDE23Pass": true
+        }
+      },
+      "iter1DefectAudit": {
+        "leftDoublePictureFrame": "FIXED - The protruding ~50px light-brown molded wooden second frame along the left edge of K1 is 100% eliminated; dark mossy forest floor, glowing canvas tent, wooden sluice box, and river rocks now meet the flush black-wood UE frame cleanly on all 4 sides.",
+        "bottomRiverMirrorSeam": "FIXED - The bottom-5% horizontal mirror-padding seam is completely replaced by continuous foaming icy river rapids and mossy river boulders running seamlessly to y=1080 across both K1 and K2x1p6.",
+        "k1MapClipReduction": "FIXED - K1 mapClipPct dropped from 0.454% down to 0.082% (well below <= 0.15%), K2x1p6 is 0.0%, and figApproxClipPct is 0.0% on both cameras.",
+        "brownLigtYellowContrast": "FIXED - brown-ligt vs yellow DE76 surged from 23.71 K1 / 21.93 K2 to 50.45 K1 / 50.14 K2; global minimum across all adjacent zone pairs is now brown-brown-ligt at 31.86 K1 / 31.29 K2 (zoneDE23Pass=true on both)."
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "All 7 Yukon zones separate cleanly across K1 and K2x1p6 (brown-ligt-yellow=50.45/50.14, global minAdjZoneDE76=31.86/31.29; ringDL50=43.3/45.8; K1 mapClipPct=0.082%, figApproxClipPct=0.0%; sur/map=0.630 K1 / 0.563 K2)."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "All 31 spaces, 39 edges, 7 zones, and dual/triple-zone splits align 1:1 with yukon.topology.json, with both inked wooden timber bridges cleanly carrying cross-river links."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Standard Unmatched ruleset; Start Diamonds '1' (YK25) and '2' (YK02) are crisp and cleanly clear of miniature pedestals."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Zero intrusions, 0.0% figure clip, high figure contrast (1.087 K1 / 1.025 K2), and dual-zone YK02 (orange/red) clearly shows both colors around Arthur."
+          }
+        },
+        "defects": []
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 9.1,
+        "A2_dioramaComposition": 9.1,
+        "A3_lightingAtmosphere": 8.8,
+        "A4_materialRealism": 9.0,
+        "A5_thematicCohesion": 9.1,
+        "overall": 9.03,
+        "iter0Overall": 5.68,
+        "iter1Overall": 8.59,
+        "deltaFromIter1": 0.44,
+        "deltaFromIter0": 3.35,
+        "meetsTarget": true,
+        "notes": {
+          "A1": "Crisp Mondo Yukon wilderness board with winding icy creek, two inked timber bridges aligned to edges, mossy boulders, dirt trails, 7 vividly separated textured translucent zones (DE76 >= 31.29), crisp Start 1/2 diamonds, and flush 3D frame.",
+          "A2": "Full 4-sided asymmetric wilderness diorama matching Sarpedon's storytelling density with zero double frame and zero mirror seams across K1/K2x1p6: warmly lit prospector canvas tent + kerosene lantern + sluice box & wash tub on west; crackling stone-ringed campfire + mossy fallen log + covered pioneer chuckwagon + dark pines on north; spruce woods + felled timber + gold-panning wooden buckets on east; foaming glacial rapids and mossy river stones on south.",
+          "A3": "Atmospheric campfire & tent-lantern warmth against cool blue-slate twilight rapids (sur/map=0.630 K1 / 0.563 K2x1p6, mapClipPct=0.082%/0.0%, figApproxClipPct=0.0%, jaccard=0.323 PASS). Modest deduction vs Marmoreal (9.3) because playfield luminance sits slightly dark/moody (mapY=84.1/83.8) and K2x1p6 SE framing has minimal warm fill (warmFrac=0.005).",
+          "A4": "Razor-sharp mossy river stones, foaming whitewater rapids, canvas tent texture, weathered chuckwagon timber & spoked wheels, evergreen boughs, and crisp inked brushwork holding up cleanly even on K2x1p6.",
+          "A5": "Cohesive Yukon wilderness identity seamlessly connecting the board's glacial stream and forested bank into the foaming river foreground and pioneer camp backdrop."
+        },
+        "reworkOrders": []
+      }
+    },
+    "yukon-1900": {
+      "slug": "yukon-1900",
+      "name": "Yukon 1900",
+      "wave": "Wave 2",
+      "iter0Overall": 5.69,
+      "iter1Overall": 8.46,
+      "overall": 8.32,
+      "deltaFromIter1": -0.14,
+      "deltaFromIter0": 2.63,
+      "meetsTarget": false,
+      "failingGates": [
+        "OVERALL<8.80 (8.32)",
+        "SUBSCORE<8.5 (A2=7.5, A3=8.1, A4=8.2)"
+      ],
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/yukon-1900/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/yukon-1900/bench-K2x1p6-1920x1080.jpg",
+        "topology": "backend/prisma/fixtures/boards/yukon-1900.topology.json",
+        "metrics": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/metrics.json"
+      },
+      "metricsSnapshot": {
+        "profile": "yukon-1900-klondike",
+        "backdrop": "paste(default)",
+        "missingMeshes": 0,
+        "missingFx": 0,
+        "intrusions": 0,
+        "maxJaccard": 0.323,
+        "jaccardPass": true,
+        "K1": {
+          "mapY": 108.8,
+          "surroundY": 62.4,
+          "surroundOverMap": 0.574,
+          "allSurroundOverMap": 0.561,
+          "warmFrac": 0.001,
+          "coolFrac": 0.585,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 1.038,
+          "ringDL50": 45.7,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 33.19,
+          "minAdjZonePair": "brown-brown-ligt",
+          "brownLigtYellowDE76": 57.05,
+          "zoneDEPass": true,
+          "zoneDE23Pass": true
+        },
+        "K2x1p6": {
+          "mapY": 107.1,
+          "surroundY": 69.4,
+          "surroundOverMap": 0.648,
+          "allSurroundOverMap": 0.648,
+          "warmFrac": 0.0,
+          "coolFrac": 0.503,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "figLocalContrast": 0.981,
+          "ringDL50": 49.6,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 32.66,
+          "minAdjZonePair": "brown-brown-ligt",
+          "brownLigtYellowDE76": 56.98,
+          "zoneDEPass": true,
+          "zoneDE23Pass": true
+        }
+      },
+      "iter1DefectAudit": {
+        "brownLigtYellowDE76": "FIXED - brown-ligt vs yellow DE76 vaulted from 19.05 K1 / 15.60 K2 (FAIL) to 57.05 K1 / 56.98 K2; global min adjacent pair is now brown-brown-ligt at 33.19 K1 / 32.66 K2 (zoneDEPass=true, zoneDE23Pass=true on both).",
+        "arthurSpecularClip": "FIXED - K1 figApproxClipPct dropped from 0.514% (GD FAIL) to 0.0% (mapClipPct=0.0% across both K1 and K2x1p6); Arthur on YK02 reads crisply with zero blowout.",
+        "bottomBridgeMirrorSeam": "FIXED WITH MAJOR SURROUND REGRESSION - The bottom-7% mirror seam is gone, BUT the new ConceptPaste surround stripped away nearly all props along the West, East, and South/K2x1p6 margins (replacing Iter-1's timber mine trestle, ore cart, glowing lanterns, log piles, saloon porch, and snowy pines with bare, blurry monochrome grey-blue snow void, collapsing warmFrac to 0.001 K1 / 0.0 K2)."
+      },
+      "gameDesigner": {
+        "verdict": "PASS",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "Iter-1 GD BLOCKER COMPLETELY RESOLVED: brown-ligt vs yellow jumped from 19.05/15.60 to 57.05/56.98 (global minAdjZoneDE76=33.19 K1 / 32.66 K2; ringDL50=45.7/49.6; 0.0% map/figure clip; balanced playfield mapY=108.8/107.1 and sur/map=0.574/0.648)."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "All 31 spaces, 41 edges, 7 zones, and multizone splits align 1:1 with yukon-1900.topology.json across the snowy narrow-gauge railroad, dirt haul road, and timber boardwalk."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Standard Unmatched ruleset; Start Diamonds '1' (YK25) and '2' (YK02) are crisp and cleanly unobstructed."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Iter-1 GD BLOCKER COMPLETELY RESOLVED: Arthur's specular blowout on YK02 dropped from 0.514% to 0.0%, intrusions=0, and both red and orange halves of YK02 read cleanly around Arthur's base."
+          }
+        },
+        "defects": []
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 9.1,
+        "A2_dioramaComposition": 7.5,
+        "A3_lightingAtmosphere": 8.1,
+        "A4_materialRealism": 8.2,
+        "A5_thematicCohesion": 8.8,
+        "overall": 8.32,
+        "iter0Overall": 5.69,
+        "iter1Overall": 8.46,
+        "deltaFromIter1": -0.14,
+        "deltaFromIter0": 2.63,
+        "meetsTarget": false,
+        "notes": {
+          "A1": "Massive playfield upgrade from Iter-1 (8.4 -> 9.1): crisp hand-inked Klondike snow, iron narrow-gauge rail tracks, timber dock, 7 sharply differentiated textured translucent zones (brown-ligt-yellow DE76=57.05, global min=33.19/32.66), 0.0% clip, and flush 3D frame — ready to lock.",
+          "A2": "SEVERE BLOCKER (< 8.5): The replacement Iter-2 ConceptPaste surround stripped away 3 entire sides of environmental storytelling — the full West flank (x=0..300), nearly the full East flank (x=1620..1920), and the entire right-16% / bottom-15% of K2x1p6 are now bare, featureless blurry grey-blue snow void with only cropped log cabins at the top edge and two chopped bridge-post stubs peeking at the bottom of K2x1p6.",
+          "A3": "BLOCKER (< 8.5): While playfield exposure (mapY=108.8/107.1), sur/map (0.574/0.648), and 0.0% hero clip are now technically clean, erasing every lantern and hearth pool collapsed warm lighting contrast to K1 warmFrac=0.001 and K2x1p6 warmFrac=0.0 (dead monochrome blue-grey snow surround vs Marmoreal's warm-lantern vs cool-twilight balance).",
+          "A4": "BELOW 8.5: Crisp inked playfield brushwork is undermined by heavy low-res painterly blur across the empty snow margins on the West, East, and K2x1p6 bottom-right edges.",
+          "A5": "Klondike 1900 gold-rush railroad theme is unmistakable on the board and north cabins, but diluted by the generic empty snow slab surrounding three sides."
+        },
+        "reworkOrders": [
+          "[P0 - ConceptPaste 4-Sided Klondike Diorama Restoration (A2/A4)] LOCK the Iter-2 playfield artwork and hero exposure (already 9.1 / GD PASS) and replace the bare snow ConceptPaste surround with a crisp, richly dressed 4-sided 1900 Klondike mining camp diorama outpainted cleanly past K2x1p6 bounds with ZERO mirror padding: snowy timber mine trestle with ore cart, stacked cordwood, and frosted spruce pines along West; timber saloon/assay porch with wooden barrels, crates, and frosted pines along East; authentic snowy bridge/creek bank with snow-dusted boulders and timber sled/barrels along South & SE (visible in K2x1p6).",
+          "[P0 - Warm Lantern vs Cool Twilight Contrast (A3)] Restore warm golden practical lantern/window pools around the trestle, cabins, and east porch (raising warmFrac from 0.001/0.0 into 0.06-0.14 against cool snow shadows) while strictly preserving K1/K2 figApproxClipPct=0.0%, mapClipPct <= 0.05%, and surroundOverMap <= 0.72."
+        ]
+      }
+    },
+    "hanging-gardens": {
+      "slug": "hanging-gardens",
+      "name": "Hanging Gardens",
+      "wave": "Wave 2",
+      "iter0Overall": 5.83,
+      "iter1Overall": 8.66,
+      "overall": 8.37,
+      "deltaFromIter1": -0.29,
+      "deltaFromIter0": 2.54,
+      "meetsTarget": false,
+      "failingGates": [
+        "GD_FAIL",
+        "OVERALL<8.80 (8.37)",
+        "SUBSCORE<8.5 (A2=8.2, A3=7.4, A4=8.0)"
+      ],
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/hanging-gardens/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/hanging-gardens/bench-K2x1p6-1920x1080.jpg",
+        "topology": "backend/prisma/fixtures/boards/hanging-gardens.topology.json",
+        "metrics": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/iter-02/metrics.json"
+      },
+      "metricsSnapshot": {
+        "profile": "hanging-gardens-authored",
+        "backdrop": "paste(default)",
+        "missingMeshes": 0,
+        "missingFx": 0,
+        "intrusions": 0,
+        "maxJaccard": 0.242,
+        "jaccardPass": true,
+        "K1": {
+          "mapY": 105.0,
+          "surroundY": 61.4,
+          "surroundOverMap": 0.585,
+          "allSurroundOverMap": 0.577,
+          "warmFrac": 0.307,
+          "coolFrac": 0.006,
+          "mapClipPct": 0.115,
+          "figApproxClipPct": 1.962,
+          "figLocalContrast": 0.985,
+          "ringDL50": 47.9,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 24.34,
+          "minAdjZonePair": "gray-yellow-light",
+          "yellowYellowLightDE76": 50.31,
+          "zoneDEPass": true,
+          "zoneDE23Pass": true
+        },
+        "K2x1p6": {
+          "mapY": 95.4,
+          "surroundY": 63.8,
+          "surroundOverMap": 0.669,
+          "allSurroundOverMap": 0.602,
+          "warmFrac": 0.344,
+          "coolFrac": 0.004,
+          "mapClipPct": 0.147,
+          "figApproxClipPct": 1.651,
+          "figLocalContrast": 1.04,
+          "ringDL50": 51.6,
+          "ringDLPass": true,
+          "minAdjZoneDE76": 25.67,
+          "minAdjZonePair": "gray-yellow-light",
+          "zoneDEPass": true,
+          "zoneDE23Pass": true
+        }
+      },
+      "iter1DefectAudit": {
+        "doubleCarvedWoodenFrame": "FIXED WITH MATERIAL/DETAIL REGRESSION - The 75-100px carved brown wooden second frame and bottom mirror seam are 100% gone, BUT the replacement Babylonian courtyard surround is noticeably soft, airbrushed, and low-detail across the upper courtyard, stairs, and Ishtar Gate (especially mushy/blurry across the entire top half of K2x1p6).",
+        "yellowYellowLightDE76": "FIXED - yellow vs yellow-light DE76 jumped from 21.53 to 50.31 on K1; global min adjacent pair is now gray-yellow-light at 24.34 K1 / 25.67 K2x1p6 (zoneDE23Pass=true on both).",
+        "allTwentyHighGroundChevrons": "FIXED - All 20 highGroundArrows match hanging-gardens.topology.json in position and direction, reading crisply outside bases, and 4x zoom confirms HG06->HG11 '+1' text is now upright and legible.",
+        "newIter2RegressionHarpy1SpotlightBlowout": "SEVERE BLOCKER REGRESSION - K1 figApproxClipPct exploded from 0.0% to 1.962% (nearly 8x the 0.25% cap) and K2x1p6 exploded from 0.0% to 1.651% (mapClipPct=0.115%/0.147%), with 793 px (K1) and 1,611 px (K2x1p6) at max(RGB)>=245 locked directly onto Harpy 1 on dual-zone HG03 (gray/green-light), blasting Harpy 1's silver sculpt and base into blinding yellow-white glare and scorching bright golden hotspots onto both the top-left and bottom-right dark wood frame rails."
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "Playfield zone separation improved cleanly (yellow-yellow-light=50.31, global minAdjZoneDE76=24.34 K1 / 25.67 K2 gray-yellow-light; ringDL50=47.9/51.6; zoneDE23Pass=true; sur/map=0.585 K1 / 0.669 K2)."
+          },
+          "graphArtworkAlignment": {
+            "status": "PASS",
+            "note": "All 33 spaces (HG01-HG33), 49 edges, 8 zones, and stepped terrace staircases match hanging-gardens.topology.json 1:1."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "All 20 '+1' high-ground arrows match hanging-gardens.topology.json in position and direction, stay clear of occupied miniature pedestals, and HG06->HG11 '+1' text now renders upright and crisp alongside all 4 Start Diamonds (1-4)."
+          },
+          "miniatureErgonomics": {
+            "status": "FAIL",
+            "note": "SEVERE NEW ITER-2 SPECULAR BLOWOUT BLOCKER: An unshielded spotlight directly above HG03 drives figApproxClipPct to 1.962% on K1 and 1.651% on K2x1p6 (vs 0.0% in Iter-1; nearly 8x over the 0.25% threshold), blasting Harpy 1's silver chest, wings, and pedestal into blinding nuclear yellow-white glare and distorting dual-zone HG03 (gray/green-light) readability."
+          }
+        },
+        "defects": [
+          "BLOCKER (GD FAIL — Severe Miniature Specular Blowout on HG03): K1 figApproxClipPct=1.962% and K2x1p6 figApproxClipPct=1.651% (up from 0.0% in Iter-1) blast Harpy 1's miniature and pedestal on dual-zone HG03 into pure yellow-white highlight clip (793 px K1 / 1,611 px K2 with max>=245), washing out sculpt detail and HG03's upper green-light half."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 9.2,
+        "A2_dioramaComposition": 8.2,
+        "A3_lightingAtmosphere": 7.4,
+        "A4_materialRealism": 8.0,
+        "A5_thematicCohesion": 8.9,
+        "overall": 8.37,
+        "iter0Overall": 5.83,
+        "iter1Overall": 8.66,
+        "deltaFromIter1": -0.29,
+        "deltaFromIter0": 2.54,
+        "meetsTarget": false,
+        "notes": {
+          "A1": "Collector-grade Babylonian playfield craft (upgraded from 9.1 -> 9.2): crisp stone terraces, lapis blue mosaic basins, palm borders, 8 cleanly separated translucent textured zones (yellow-yellow-light DE76=50.31, global min=24.34/25.67), all 20 upright '+1' high-ground chevrons, crisp Start 1-4 diamonds, and flush 3D frame — ready to lock.",
+          "A2": "BLOCKER (< 8.5): Removing the double carved wooden frame and bottom mirror seam was essential, BUT the new ConceptPaste surround leaves a large bare tan courtyard expanse across upper-center K1 and the entire upper half of K2x1p6, losing Iter-1's cascading terraced waterfall, lush bougainvillea cascades, and twin blazing staircase braziers.",
+          "A3": "SEVERE BLOCKER (7.4): Nuclear spotlight blowout over Harpy 1 (HG03) sending figApproxClipPct to 1.962% K1 / 1.651% K2x1p6 and mapClipPct to 0.115%/0.147%, plus glaring orange-gold specular hotspots burning across both the top-left and bottom-right dark wood frame rails, and monochromatic hazy warm surround wash (coolFrac=0.006/0.004) with zero glowing practical braziers or cool twilight water contrast.",
+          "A4": "BLOCKER (< 8.5): Replacement ConceptPaste surround renders soft, blurry, airbrushed clay-like sandstone, mushy stair treads, and out-of-focus Ishtar Gate reliefs across K2x1p6 — a sharp step down from Marmoreal/Sarpedon's crisp stone and botanical surface realism.",
+          "A5": "Unmistakable Hanging Gardens of Babylon + Ishtar Gate identity, modestly held back from 9.1 by the jarring sharpness/material gap between the crisp inked board and the soft airbrushed surround."
+        },
+        "reworkOrders": [
+          "[P0 - Eliminate Harpy 1 / HG03 & Frame Spotlight Blowout (A3/GD — BLOCKER)] Remove or drastically attenuate/relocate the harsh north-west and south-east point/spot lights burning onto HG03 (Harpy 1) and the top-left / bottom-right dark wood frame rails so K1 and K2x1p6 figApproxClipPct drop from 1.962% / 1.651% back to <= 0.05% and mapClipPct drops to <= 0.02%, while restoring warm golden brazier pools vs cool turquoise water/twilight shadow accents (coolFrac >= 0.05).",
+          "[P0 - Crisp High-Detail Babylonian Terrace ConceptPaste Upgrade (A2/A4)] LOCK the Iter-2 playfield (A1=9.2) and zero-double-frame footprint, and upgrade the blurry airbrushed sandstone surround to crisp, photoreal/Marmoreal-sharp Babylonian stonework directly abutting the black UE frame: detailed carved sandstone flagstones, terraced cascading waterfall & turquoise pools, lush date palms & blooming garden beds, twin warm glowing stone braziers flanking the upper stairs (positioned safely outside the board light falloff), and crisp glazed-brick Ishtar Gate reliefs that hold sharp micro-detail at K2x1p6."
+        ]
+      }
+    }
+  }
+}

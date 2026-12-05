@@ -1,0 +1,620 @@
+{
+  "schema": "unmatched.all-29-maps-review/1",
+  "iteration": 0,
+  "shard": "w3a",
+  "reviewer": "review-iter0-w3a",
+  "role": "Independent Adversarial Game Designer + Art Director",
+  "timestamp": "2026-12-05T05:50:00+05:00",
+  "goldAnchors": {
+    "marmoreal": {
+      "score": 9.2,
+      "benchmark": "Hand-illustrated Mondo tabletop board with textured translucent Unmatched circles + rich asymmetric ConceptPaste marble courtyard diorama, warm lantern vs cool twilight lighting"
+    },
+    "sarpedon": {
+      "score": 9.2,
+      "benchmark": "Hand-illustrated coastal ruin/ship deck board with seamless underlying texture in circles + dense asymmetric 3D/ConceptPaste shoreline, shipwreck, pirate galleon, waterfall diorama"
+    }
+  },
+  "rubricWeights": {
+    "A1_playfieldCraft": 0.25,
+    "A2_dioramaComposition": 0.25,
+    "A3_lightingAtmosphere": 0.20,
+    "A4_materialRealism": 0.15,
+    "A5_thematicCohesion": 0.15
+  },
+  "targetCriteria": {
+    "overallMin": 8.8,
+    "overallMax": 9.5,
+    "minSubscore": 8.5,
+    "gameDesignerVerdict": "PASS"
+  },
+  "maps": {
+    "hells-kitchen": {
+      "slug": "hells-kitchen",
+      "pack": "Marvel",
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/hells-kitchen/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/hells-kitchen/bench-K2x1p6-1920x1080.jpg",
+        "graph": "docs/art-pipeline/map-kits/hells-kitchen/hells-kitchen.graph.json",
+        "metricsSummary": {
+          "k1_mapY": 70.4,
+          "k1_surroundOverMap": 0.526,
+          "k1_minAdjZoneDE76": 33.85,
+          "k1_zoneDEPass": true,
+          "k1_ringDL50": 32.1,
+          "k1_mapClipPct": 0.001,
+          "k1_figApproxClipPct": 0.021,
+          "k2_surroundOverMap": 0.567,
+          "k2_minAdjZoneDE76": 34.07
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "All 30 spaces and 7 zones separate cleanly (K1 minAdjZoneDE76=33.85 blue-light/yellow, K2=34.07 blue/violet; ringDL50=32.1; figLocalContrast=1.286; mapClipPct=0.001%). Tri-zone HK14 and HK20 remain readable around Harpy #1."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Playfield is an abstract schematic missing all 11 graph landmarks (no Fisk truck at HK27, no taxi at HK03, no school bus at HK11, no plaza tree at HK16, no excavation crane at HK29). No walls, alleys, fire escapes, or barriers explain non-adjacencies like HK13-HK14, HK07-HK14, or HK15-HK21; edges cross the flat brick rectangle border arbitrarily."
+          },
+          "mechanicSignposting": {
+            "status": "FAIL",
+            "note": "All 6 Marvel Battlefield Item tokens (combat: HK03, HK14, HK17; scheme: HK10, HK12, HK21) exist, but HK21's yellow lightning icon at (286, 643.5) sits directly across the HK20-HK27 movement edge in K2x1p6, creating ownership ambiguity between HK21, HK20, and Start 1 (HK27). All 6 are tiny flat 2D pips with low contrast (especially purple star at HK14 on dark brick)."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Clean node spacing (spaceRadiusPx=63), zero mesh intrusions, Start 1-4 badges cleanly placed without miniature collision."
+          }
+        },
+        "defects": [
+          "HK21 Battlefield Item scheme token at (286, 643.5) collides with the HK20-HK27 movement edge, creating tactical ownership ambiguity with Start 1 (HK27) and HK20.",
+          "Zero visual barriers/elevation cues on the playfield to explain why adjacent-looking pairs (HK13-HK14, HK07-HK14, HK15-HK21, HK11-HK12) are not connected.",
+          "All named landmarks in hells-kitchen.graph.json (Fisk truck, north avenue taxi, school bus scrapyard, central plaza tree, construction crane pit) are completely absent from the board art.",
+          "All 6 Battlefield Item token slots are tiny low-affordance flat 2D pips rather than legible diegetic token sockets."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.8,
+        "A2_dioramaComposition": 5.3,
+        "A3_lightingAtmosphere": 5.7,
+        "A4_materialRealism": 5.4,
+        "A5_thematicCohesion": 5.5,
+        "overall": 5.55,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Playfield (A1/GD): Replace flat procedural PIL tarmac, pasted brick box, and loud opaque checkerboard circles with collector-grade Mondo hand-illustrated Hell's Kitchen street/rooftop/scrapyard art featuring all named landmarks (Fisk armored truck, yellow cab, wrecked school bus, tenement roof with fire escapes/skylights, excavation pit crane) and translucent textured Unmatched zone circles.",
+          "P0 Mechanics (GD): Relocate HK21 scheme token anchor clear of the HK20-HK27 edge (e.g., south-east rim of HK21) and upgrade all 6 Marvel Battlefield Item markers to crisp high-contrast framed socket medallions.",
+          "P1 Diorama Surround (A2/A4/A5): Eliminate the floating concrete patio slab, blotchy black gravel noise masks, green mossy cliff edges peeking under NYC pavement, and 4-way symmetric streetlights/facades; build a dense, asymmetric ConceptPaste/3D Hell's Kitchen street & tenement perimeter (fire escapes, wet asphalt, parked cars, brick stoops, steam vents, neon storefront signs, alley trash).",
+          "P1 Lighting (A3): Remove the unmotivated demonic red spotlight blasting from the top-center wooden water tower; replace with motivated warm sodium streetlamps, tenement window glow, subtle red neon bar signage, and cool NYC rain-slicked twilight ambience keeping sur/map ~0.55-0.70."
+        ]
+      }
+    },
+    "helicarrier": {
+      "slug": "helicarrier",
+      "pack": "Marvel",
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/helicarrier/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/helicarrier/bench-K2x1p6-1920x1080.jpg",
+        "graph": "docs/art-pipeline/map-kits/helicarrier/helicarrier.graph.json",
+        "metricsSummary": {
+          "k1_mapY": 67.7,
+          "k1_surroundOverMap": 0.775,
+          "k1_minAdjZoneDE76": 39.22,
+          "k1_zoneDEPass": true,
+          "k1_ringDL50": 43.5,
+          "k1_mapClipPct": 0.0,
+          "k1_figApproxClipPct": 0.0,
+          "k1_warmFrac": 0.02,
+          "k1_coolFrac": 0.548,
+          "k2_surroundOverMap": 0.689,
+          "k2_minAdjZoneDE76": 30.07
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "PASS",
+            "note": "All 29 spaces and 7 zones separate cleanly (K1 minAdjZoneDE76=39.22 green/yellow, K2=30.07 brown-light/orange; ringDL50=43.5; zero clipping; figLocalContrast=1.385). Tri-zone HC09 arcs remain visible around Harpy #3."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Spaces HC21 and HC27 sit over open spinning VTOL turbine rotor circles with no catwalk/grating artwork explaining foot traffic. No obstacles, parked jets, or deck walls explain missing edges (HC18-HC23, HC18-HC17, HC03/HC04 to HC09/HC10). Stealth fighter apron (HC06) has zero Quinjet/aircraft artwork."
+          },
+          "mechanicSignposting": {
+            "status": "WARN",
+            "note": "All 6 Battlefield Item tokens (scheme: HC02, HC17, HC19; combat: HC14, HC16, HC27) are present and tethered without crossing edges, but HC16 and HC27 purple combat stars are tiny low-contrast 2D pips that blend into the busy dark-blue turbine spokes."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Clean node spacing, zero intrusions, Starts 1-4 cleanly positioned without overlap."
+          }
+        },
+        "defects": [
+          "Playable nodes HC21/HC27 and adjacent edges cross open VTOL turbine rotors without structural walkways/catwalk grates.",
+          "Missing deck obstacles, command-island stairs/barriers, and Quinjet at stealthFighterApron (HC06) leave non-adjacencies (HC18-HC23, HC18-HC17, HC03/HC04 southward) visually unexplained.",
+          "Battlefield Item combat tokens at HC16 and HC27 sit inside dark-blue turbine ring graphics with weak figure-ground contrast and flat 2D pip styling."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.8,
+        "A2_dioramaComposition": 5.0,
+        "A3_lightingAtmosphere": 5.5,
+        "A4_materialRealism": 5.3,
+        "A5_thematicCohesion": 5.3,
+        "overall": 5.39,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Playfield (A1/GD): Replace flat procedural deck grid, vector pie-chart turbines, and opaque neon checkerboard circles with hand-illustrated S.H.I.E.L.D. Helicarrier flight deck art (armored steel plating, weathered runway markings, armored glass/grate catwalks across VTOL turbines, Quinjet on HC06 apron, command island railings/ramps) and translucent textured Unmatched zone circles.",
+          "P0 Diorama Surround (A2/A4/A5): Immediately remove the green grassy cliff edges hanging underneath a flying stratospheric aircraft carrier and replace the mud-splodged concrete sidewalk surround with an asymmetric high-altitude S.H.I.E.L.D. hull/catwalk perimeter surrounded by layered cloudbank vistas, asymmetric radar/bridge superstructure, deck tractors, parked Quinjets, and realistic recessed turbine housings.",
+          "P1 Lighting (A3): Break the monotonous monochrome cyan wash (K1 coolFrac=0.548 vs warmFrac=0.020) and pitch-black blast-deflector silhouettes; introduce warm amber flight-deck approach/runway lights, sunlit cloud-top bounce, and controlled blue turbine exhaust glow while bringing K1 sur/map down from 0.775 to ~0.60-0.70.",
+          "P1 Mechanics (GD): Upgrade all 6 Battlefield Item tokens (especially HC16, HC27) to high-contrast diegetic deck-pad medallions with clear dark backing collars."
+        ]
+      }
+    },
+    "navy-pier": {
+      "slug": "navy-pier",
+      "pack": "Marvel",
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/navy-pier/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/navy-pier/bench-K2x1p6-1920x1080.jpg",
+        "graph": "docs/art-pipeline/map-kits/navy-pier/navy-pier.graph.json",
+        "metricsSummary": {
+          "k1_mapY": 86.0,
+          "k1_surroundOverMap": 0.574,
+          "k1_minAdjZoneDE76": 30.36,
+          "k1_zoneDEPass": true,
+          "k1_ringDL50": 50.4,
+          "k1_mapClipPct": 0.35,
+          "k1_figApproxClipPct": 0.214,
+          "k1_coolFrac": 0.492,
+          "k2_surroundOverMap": 0.676,
+          "k2_minAdjZoneDE76": 36.65
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "FAIL",
+            "note": "Two non-junction edge crossings around NP20 (NP12-NP21 crossing NP05-NP20, and NP19-NP21 crossing NP20-NP28) are drawn as flat unbroken white X-intersections with zero overpass/underpass break-gaps, misleading players into reading them as junctions or connections to NP20. Elevated K1 mapClipPct=0.35%."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "No elevated Ferris wheel structure or footbridge art justifies the two crossings; named landmarks (Centennial Ferris wheel at NP20, carousel at NP12, Crystal Gardens conservatory at NP14, pavilion hub at NP21, Polk Bros Park fountain/paths) are reduced to bare geometric outlines or absent."
+          },
+          "mechanicSignposting": {
+            "status": "FAIL",
+            "note": "Non-junction crossing signposting fails completely (crossings[0..1] junction:false has zero visual separation). All 6 Battlefield Item tokens (scheme: NP01, NP10, NP29; combat: NP04, NP20, NP24) are present, but NP01 lightning icon at (47, 49) crowds tightly behind Harpy #1's wing in K2x1p6 and NP20 star sits cramped inside the un-separated crossing tangle."
+          },
+          "miniatureErgonomics": {
+            "status": "WARN",
+            "note": "Zero intrusions and clean start positioning, though Harpy #1 on NP01 visually crowds its corner item token and K1 figApproxClipPct=0.214%."
+          }
+        },
+        "defects": [
+          "CRITICAL: Non-junction edge crossings (NP12-NP21 x NP05-NP20 and NP19-NP21 x NP20-NP28) have zero break-gap, drop-shadow, or overpass bridge styling, falsely reading as playable X-intersections.",
+          "NP01 scheme lightning token at (47, 49) is crowded against the corner and Harpy #1's wing silhouette; NP20 combat token sits cramped beside the un-separated crossing tangle.",
+          "Playfield lacks illustrated Ferris wheel, carousel, Crystal Gardens glasshouse, and pier pavilion obstacles explaining why outer promenade nodes (NP03, NP06) do not connect inward."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.7,
+        "A2_dioramaComposition": 5.0,
+        "A3_lightingAtmosphere": 5.5,
+        "A4_materialRealism": 5.3,
+        "A5_thematicCohesion": 5.2,
+        "overall": 5.35,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Mechanics & Playfield (A1/GD): Redesign Navy Pier as a lush hand-illustrated Mondo lakeside amusement pier (Polk Bros Park gardens, ornate carousel canopy at NP12, towering Ferris wheel & shadowed overpass bridges at NP20 with unmistakable broken-edge underpass separation for both crossings[], glass-roofed Crystal Gardens palm pavilion at NP14, detailed timber pier & Lake Michigan ripples) with textured translucent Unmatched zone circles.",
+          "P0 Diorama Surround (A2/A4/A5): Remove all 4 out-of-place industrial blue shipping containers, muddy black gravel floor blotches, airbrushed white foam stripe, and green mossy cliff rocks sticking out of Lake Michigan; build an asymmetric Chicago Navy Pier harbor perimeter with illuminated boardwalk pavilions, full architectural Ferris wheel framing, vintage carnival string lights, sailboats/water taxi moorings, and realistic dark Lake Michigan water.",
+          "P1 Lighting (A3): Remove the unmotivated glaring blue spotlight on the bottom-right container and hot amber glare on the clipped top arch; balance warm twilight carnival string lights/lanterns against cool Lake Michigan dusk blue, lowering K1 mapClipPct below 0.05% and figApproxClipPct below 0.05%.",
+          "P1 Mechanics (GD): Reposition NP01 scheme token slightly away from the frame corner/figure wing and upgrade all 6 Battlefield Item slots to framed high-contrast medallions."
+        ]
+      }
+    },
+    "sanctum-sanctorum": {
+      "slug": "sanctum-sanctorum",
+      "pack": "Marvel",
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/sanctum-sanctorum/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/sanctum-sanctorum/bench-K2x1p6-1920x1080.jpg",
+        "graph": "docs/art-pipeline/map-kits/sanctum-sanctorum/sanctum-sanctorum.graph.json",
+        "metricsSummary": {
+          "k1_mapY": 60.3,
+          "k1_surroundOverMap": 0.711,
+          "k1_minAdjZoneDE76": 33.39,
+          "k1_zoneDEPass": true,
+          "k1_ringDL50": 32.2,
+          "k1_mapClipPct": 0.0,
+          "k1_figApproxClipPct": 0.0,
+          "k1_coolFrac": 0.343,
+          "k2_surroundOverMap": 0.793,
+          "k2_minAdjZoneDE76": 29.37
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "WARN",
+            "note": "All 29 spaces and 7 zones pass ΔE76 (K1=33.39 brown/violet, K2=29.37 blue/violet; ringDL50=32.2; zero clipping), but a harsh straight diagonal shadow edge cuts across the right-middle playfield (SS11/SS17/SS28) creating uneven illumination across zones."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Blank dark wood planks lack interior walls, banisters, bookshelves (SS01), parlor hearth (SS15), and fallen column (SS23). Nothing visually explains why center Seal node SS16 cannot reach adjacent open-floor spaces SS09/SS10/SS15 or why SS04 does not connect to SS05; staircases at SS11/SS28 are bare flat grid boxes."
+          },
+          "mechanicSignposting": {
+            "status": "WARN",
+            "note": "All 6 Marvel Battlefield Item tokens (scheme: SS02, SS16, SS28; combat: SS05, SS09, SS23) are present and tethered without edge collisions, but SS16's yellow lightning icon overlaps bright gold Seal of the Vishanti linework, and all 6 are tiny flat 2D pips lacking socket depth."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Clean node spacing, zero intrusions, Starts 1-4 clearly readable and unobstructed."
+          }
+        },
+        "defects": [
+          "Playfield lacks interior architectural barriers (walls, grand staircase balustrades, hearth, fallen column at SS23) explaining key non-adjacencies around SS16, SS04-SS05, and SS17-SS18.",
+          "Harsh diagonal shadow seam crosses directly over the playfield around SS11/SS17/SS28, shifting local value readability.",
+          "SS16 scheme lightning token sits directly over bright gold Seal vector rings, reducing instant glance clarity."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.8,
+        "A2_dioramaComposition": 5.1,
+        "A3_lightingAtmosphere": 5.0,
+        "A4_materialRealism": 5.2,
+        "A5_thematicCohesion": 5.3,
+        "overall": 5.3,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Lighting (A3): Eliminate the unmotivated neon pink/magenta/purple light blobs splashed onto the top-left and top-right surround corners and eliminate the sharp diagonal shadow line cutting across the board; author warm Victorian candelabra/hearth lighting balanced with cool moonlight streaming through a single iconic Seal of the Vishanti window (target K1/K2 sur/map ~0.55-0.70).",
+          "P0 Diorama Surround (A2/A4/A5): Rip out the 100% mirror-symmetric prop layout (3 redundant Seal windows, 4 pitch-black silhouette bookcases, 2 blocky opaque-yellow glass pedestal boxes, tiny chandelier sticking straight out of the stone floor) and eliminate the outdoor green moss patches, gravel mounds, and green grassy cliff skirt framing an indoor Greenwich Village townhouse! Build an asymmetric, richly curated arcane library/gallery interior surround (carved mahogany shelves, relics, Cloak display case, glowing hearth, Persian rugs, astral orrery, stacked grimoires).",
+          "P0 Playfield (A1/GD): Replace flat dark wood planks, plain maroon box, and opaque checkerboard circles with collector-grade Mondo architectural interior art (ornate inlaid Vishanti medallion, sweeping carved grand staircase at SS11, parlor fireplace & Persian carpet at SS15/SS20, library alcoves at SS01, tumbled arcane column at SS23, walls/railings matching every non-edge) with textured translucent zone circles.",
+          "P1 Mechanics (GD): Add dark backing collars and recessed socket framing to all 6 Battlefield Item tokens so SS16 separates crisply from the Seal floor inlay."
+        ]
+      }
+    },
+    "the-raft": {
+      "slug": "the-raft",
+      "pack": "Marvel",
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/the-raft/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/the-raft/bench-K2x1p6-1920x1080.jpg",
+        "graph": "docs/art-pipeline/map-kits/the-raft/the-raft.graph.json",
+        "metricsSummary": {
+          "k1_mapY": 68.2,
+          "k1_surroundOverMap": 0.475,
+          "k1_minAdjZoneDE76": 41.77,
+          "k1_zoneDEPass": true,
+          "k1_ringDL50": 32.7,
+          "k1_mapClipPct": 0.004,
+          "k1_figApproxClipPct": 0.448,
+          "k1_warmFrac": 0.023,
+          "k1_coolFrac": 0.654,
+          "k2_surroundOverMap": 0.503,
+          "k2_minAdjZoneDE76": 42.46
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "FAIL",
+            "note": "Zone ΔE76 passes strongly (K1=41.77 blue/gray, K2=42.46 blue/blue-dark; ringDL50=32.7), BUT a giant yellow '5' painted directly beside Start 1 (RF25) on the helipad creates false Unmatched start-space marker confusion, K1 figApproxClipPct spikes to 0.448%, and dark navy blue-dark circles read nearly black."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Wavy Atlantic Ocean water flows directly underneath playable spaces RF01, RF14, and RF19 with no seawall/pier decking. Panopticon core RF16 has no visible cellblock walls/bulkheads explaining why it only connects vertically (RF10/RF22) and never horizontally (RF09/RF11/RF17/RF21); westAirlockBridge (RF20) and northCellblock (RF04) lack structural art."
+          },
+          "mechanicSignposting": {
+            "status": "WARN",
+            "note": "All 6 Marvel Battlefield Item tokens (scheme: RF09, RF15, RF17; combat: RF14, RF16, RF18) are present and cleanly tethered without crossing edges, though tiny flat 2D pips lack tactile socket affordance and the giant helipad '5' conflicts with start-number signposting."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Clean spacing across all 31 nodes, zero intrusions, Starts 1-4 cleanly positioned."
+          }
+        },
+        "defects": [
+          "Giant yellow '5' painted directly beside Start 1 (RF25) mimics an Unmatched start-space / co-op villain start badge and must be replaced with standard non-numeric helipad 'H' markings.",
+          "Playable seawall spaces RF01, RF14, and RF19 sit directly atop open ocean waves without seawall decking or catwalks.",
+          "Missing reinforced Panopticon blast walls and cellblock dividers around RF16 leave horizontal non-adjacencies (RF16 vs RF09/RF11/RF17/RF21 and outer ring gaps) visually unexplained.",
+          "K1 miniature highlight clipping (figApproxClipPct=0.448%) blows specular peaks on figures."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.8,
+        "A2_dioramaComposition": 4.9,
+        "A3_lightingAtmosphere": 5.2,
+        "A4_materialRealism": 5.1,
+        "A5_thematicCohesion": 5.2,
+        "overall": 5.26,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Playfield (A1/GD): Replace flat grey steel gradient, bare bullseye lines, and opaque checkerboard circles with hand-illustrated S.H.I.E.L.D. supermax ocean fortress art (wet armored seawall deck under RF01/RF14/RF19, non-numeric 'H' helipad at RF25, armored radial containment walls & glass holding cells clearly enclosing Panopticon core RF16 with gates at RF10/RF22, detailed security console bridge on east wing) and translucent textured zone circles (lifting blue-dark luminance slightly for richer detail).",
+          "P0 Diorama Surround (A2/A4/A5): Eliminate the green mossy grass cliff skirt ringing the Atlantic Ocean, the mounds of black gravel/coal dumped across concrete patio tiles, the blurred white airbrushed foam ring, and the rigid mirror symmetry (5 pitch-black octagonal towers, 2 identical catwalks leading into void, 2 floating red life rings). Author an asymmetric stormy Atlantic offshore fortress perimeter (armored concrete seawalls, wave-battered pilings, asymmetric searchlight guard towers with lit interiors, docked security patrol boat, radar mast, storm spray).",
+          "P1 Lighting (A3): Break the oppressive monochrome blue wash (K1 coolFrac=0.654, K2=0.715 vs warmFrac=0.023/0.007) and unmotivated cyan spotlight beaming out of the center tower; add motivated warm amber/red security warning beacons, lit guardroom windows, and subtle volumetric searchlight cones while eliminating K1 figure clipping (figApproxClipPct < 0.05%).",
+          "P1 Mechanics (GD): Upgrade all 6 Battlefield Item tokens to crisp framed security-locker/supply-crate socket medallions."
+        ]
+      }
+    },
+    "kaer-morhen": {
+      "slug": "kaer-morhen",
+      "pack": "Witcher",
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/kaer-morhen/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/kaer-morhen/bench-K2x1p6-1920x1080.jpg",
+        "graph": "docs/art-pipeline/map-kits/kaer-morhen/kaer-morhen.graph.json",
+        "metricsSummary": {
+          "k1_mapY": 84.5,
+          "k1_surroundOverMap": 0.718,
+          "k1_minAdjZoneDE76": 5.73,
+          "k1_minAdjZonePair": "blue-medium-gray",
+          "k1_zoneDEPass": false,
+          "k1_ringDL50": 40.5,
+          "k1_mapClipPct": 0.085,
+          "k1_figApproxClipPct": 0.171,
+          "k2_surroundOverMap": 1.054,
+          "k2_warmFrac": 0.445,
+          "k2_coolFrac": 0.007,
+          "k2_minAdjZoneDE76": 15.62,
+          "k2_zoneDEPass": false
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "FAIL",
+            "note": "metrics.json explicitly FAILS adjacent-zone color separation in BOTH views: minAdjZoneDE76=5.73 (K1) and 15.62 (K2x1p6) for blue-medium vs gray (zoneDEPass=false). K2x1p6 surroundOverMap=1.054 makes the glaring beige surround brighter than the tactical playfield."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Zero elevated parapet walls, masonry ledges, drop shadows, or stairs exist on the board to justify the 13 one-way height drops: KM28/KM29 drop onto KM19/KM23 across identical uninterrupted flat cobblestones, KM16/KM22 drop across flat grey tiles, and KM02 vs KM03 show zero visual difference despite only KM03 dropping. Named landmarks (training dummies KM10, watchtower crates KM06, ruined stairs KM16, scaffolds KM20/KM24) are missing or reduced to tiny dots."
+          },
+          "mechanicSignposting": {
+            "status": "WARN",
+            "note": "All 13 official one-way drop edges from kaer-morhen.graph.json are accurately rendered with orange-yellow arrowheads pointing in the exact legal drop direction. However, without matching parapet/elevation art players cannot intuit why drops are one-way, and arrows KM03->KM08 / KM03->KM09 crowd tightly against selection rings in K2x1p6."
+          },
+          "miniatureErgonomics": {
+            "status": "WARN",
+            "note": "Zero mesh intrusions and clean Start 1-4 placement, but miniature bases on KM08/KM09 cover most of the interior zone fill in K2x1p6 and would heavily narrow quadrant visibility on 4-zone nodes KM20 and KM24."
+          }
+        },
+        "defects": [
+          "CRITICAL: Adjacent-zone color separation FAILS in both K1 (blue-medium vs gray DE76=5.73) and K2x1p6 (DE76=15.62); zone palette/sampling must achieve DE76 >= 28 across all adjacent pairs.",
+          "K2x1p6 surroundOverMap=1.054 causes the over-lit beige courtyard floor to outshine the playfield.",
+          "Zero architectural parapet walls, battlements, elevation drop shadows, or ruined staircases visually motivate the 13 one-way drops (especially south wall drops KM28/KM29 -> KM19/KM23 across flat cobbles).",
+          "Missing iconic playfield landmarks (Witcher training dummies at KM10, timber scaffolds at quad-zone KM20/KM24, ruined staircase at KM16, snow-dusted battlements)."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.9,
+        "A2_dioramaComposition": 5.2,
+        "A3_lightingAtmosphere": 5.3,
+        "A4_materialRealism": 5.4,
+        "A5_thematicCohesion": 5.5,
+        "overall": 5.47,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Playfield & Zone Calibration (A1/GD): Replace flat cobblestone tile, smeared pale-grey strip, and opaque checkerboard circles with collector-grade Mondo ruined alpine fortress art featuring unmistakable elevated masonry parapets, cast drop-wall shadows along every single one of the 13 one-way drop edges, snow-dusted battlements, wooden training yard dummies/scaffolds/timbers, and translucent textured zone circles calibrated so blue-medium vs gray achieves DE76 >= 28 in both K1 and K2x1p6.",
+          "P0 Diorama Surround (A2/A4/A5): Remove the freestanding wooden double-door standing upright in the middle of an open floor with no wall, eliminate the 5 mirrored castle arches, 2 mirrored spinning pendulums, 2 mirrored tan boulders, black gravel blobs on pale concrete tiles, and green mossy cliff edges. Build an asymmetric rugged Blue Mountains alpine fortress perimeter (weathered grey keep towers, Wolf School banners, snowy crags, pine trees, asymmetric Witcher training yard on one side, collapsed masonry bastion on the other).",
+          "P0 Lighting (A3): Eliminate the harsh over-bright warm orange wash on the top-left surround (bringing K2x1p6 sur/map down from 1.054 to ~0.60-0.72) and resolve the jarring split warm-left vs cold-blue-right glare into cohesive alpine twilight moonlight with localized warm torch/brazier accents.",
+          "P1 Mechanics (GD): Keep all 13 one-way orange-gold drop chevrons crisp and unobstructed around KM03/KM08/KM09, integrated over genuine parapet drop shadows."
+        ]
+      }
+    },
+    "fayrlund-forest": {
+      "slug": "fayrlund-forest",
+      "pack": "Witcher",
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/fayrlund-forest/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/fayrlund-forest/bench-K2x1p6-1920x1080.jpg",
+        "graph": "docs/art-pipeline/map-kits/fayrlund-forest/fayrlund-forest.graph.json",
+        "metricsSummary": {
+          "k1_mapY": 80.0,
+          "k1_surroundOverMap": 0.634,
+          "k1_minAdjZoneDE76": 17.35,
+          "k1_minAdjZonePair": "brown-medium-orange",
+          "k1_zoneDEPass": false,
+          "k1_ringDL50": 44.3,
+          "k1_mapClipPct": 0.004,
+          "k1_figApproxClipPct": 0.0,
+          "k2_surroundOverMap": 0.861,
+          "k2_minAdjZoneDE76": 30.04
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "FAIL",
+            "note": "metrics.json K1 explicitly FAILS adjacent-zone separation: minAdjZoneDE76=17.35 for brown-medium vs orange (zoneDEPass=false). Visually, warm golden-orange FF15 blends dangerously closely with adjacent ochre-mustard brown-medium spaces (FF21, FF28) and pale yellow brown-light (FF14, FF22). K2x1p6 surroundOverMap=0.861 is too high."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "CRITICAL CONTRADICTION: A wooden footbridge is painted directly between FF20 and FF21 (Start 3), yet NO edge exists between FF20 and FF21 in fayrlund-forest.graph.json! Conversely, 6+ valid movement edges (FF12-FF17, FF13-FF18, FF17-FF18, FF18-FF25, FF18-FF26, FF19-FF26) cross straight through open striped river water with zero bridges/fords. Lumber yard cabin (FF28) is misplaced to the far bottom-right below FF30."
+          },
+          "mechanicSignposting": {
+            "status": "FAIL",
+            "note": "Standard map with clear Starts 1-4, but the false painted footbridge between unconnected FF20 and FF21 actively mis-signposts an illegal crossing across the central river chokepoint."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Clean node spacing across all 30 nodes, zero intrusions, Starts 1-4 clearly readable."
+          }
+        },
+        "defects": [
+          "CRITICAL GRAPH LIE: Painted wooden footbridge directly connects FF20 to FF21 (Start 3) where NO edge exists in fayrlund-forest.graph.json — must be removed immediately and real bridges/fords aligned strictly to valid graph edges.",
+          "CRITICAL ZONE FAIL: K1 brown-medium vs orange fails DE76 at 17.35 (zoneDEPass=false); orange (FF15) and brown-medium (FF21/FF27/FF28/FF29) read as nearly the same ochre-gold hue.",
+          "Playable spaces FF12/FF17/FF18/FF19/FF20/FF24/FF26 and 6+ edges sit directly on top of open striped river water without stones, sandbars, or wooden footbridges.",
+          "Named landmarks are misplaced or crude (lumberYardCabin tucked below FF30 instead of FF28; leshenBlightedGrove drawn as two flat black X-marks; giantAncientStump drawn as a flat brown sun-wheel)."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.5,
+        "A2_dioramaComposition": 4.8,
+        "A3_lightingAtmosphere": 5.1,
+        "A4_materialRealism": 5.0,
+        "A5_thematicCohesion": 5.1,
+        "overall": 5.11,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Playfield & Graph Alignment (A1/GD): Completely repaint Fayrlund Forest as a rich hand-illustrated dark Slavic Witcher woodland (mossy forest floor, twisted gnarled roots around giant ancient stump at FF15, blighted deadwood grove at FF05/FF06, timber sawmill/lumber cabin at FF28, rocky stream banks & wooden footbridges aligned STRICTLY to actual graph edges — deleting the illegal FF20-FF21 bridge!). Replace opaque neon-lime/mustard checkerboard circles with textured translucent Unmatched zone circles and shift brown-medium vs orange to achieve DE76 >= 28.",
+          "P0 Diorama Surround (A2/A4/A5): Eliminate the cartoon mirrored glowing-green monoliths (whose two base pebbles make an awkward silhouette), mirrored fallen logs, mirrored antler totems, random wooden café table on the left, uniform white confetti/rice dots covering bare lawn, and flat bottom canal strip with cliff skirt. Build a dense, asymmetric ancient primeval Witcher forest framing all 4 sides (towering gnarled oaks/pines overhanging mossy rocks, roots, ferns, stone offering cairn, single weathered Leshen totem, mist-shrouded woodland stream).",
+          "P0 Lighting (A3): Delete the unmotivated radioactive neon-green light blobs blasting out of the top monoliths; author moody dappled forest twilight with cool blue-green woodland mist and subtle warm amber lantern/cairn accents, reducing K2x1p6 sur/map from 0.861 to ~0.55-0.68."
+        ]
+      }
+    },
+    "streets-of-novigrad": {
+      "slug": "streets-of-novigrad",
+      "pack": "Witcher",
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/streets-of-novigrad/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/streets-of-novigrad/bench-K2x1p6-1920x1080.jpg",
+        "graph": "docs/art-pipeline/map-kits/streets-of-novigrad/streets-of-novigrad.graph.json",
+        "metricsSummary": {
+          "k1_mapY": 78.6,
+          "k1_surroundOverMap": 0.506,
+          "k1_minAdjZoneDE76": 33.81,
+          "k1_zoneDEPass": true,
+          "k1_ringDL50": 43.0,
+          "k1_mapClipPct": 0.032,
+          "k1_figApproxClipPct": 1.148,
+          "k2_surroundOverMap": 0.555,
+          "k2_minAdjZoneDE76": 37.86
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "WARN",
+            "note": "All 34 spaces and 8 zones pass DE76 cleanly (K1=33.81 blue/pink, K2=37.86 green-light/yellow; ringDL50=43.0), BUT K1 figure highlight clipping spikes to figApproxClipPct=1.148% (worst in shard), blowing highlights on miniature sculpts."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Movement edges SN01-SN02 and SN26-SN27 cut straight across pitched shingle building roofs in K2x1p6! Seven+ edges (SN09-SN16, SN10-SN17, SN11-SN18, SN11-SN19, SN12-SN19, SN12-SN20, SN14-SN22, SN14-SN23) cross open canal water with zero bridges, while two flat bridge stickers float misaligned off-edge. Named bridges (SN03, SN04, SN33) and harborDomedTower (SN07) are absent."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Standard map with no special mechanics; Start badges 1-4 are cleanly placed and legible."
+          },
+          "miniatureErgonomics": {
+            "status": "WARN",
+            "note": "Good spacing across 34 nodes and zero intrusions, but K1 figApproxClipPct=1.148% degrades miniature surface detail under specular peaks."
+          }
+        },
+        "defects": [
+          "Movement edges SN01-SN02 and SN26-SN27 run directly across illustrated building roofs instead of street corridors.",
+          "7+ playable edges cross the central canal water without bridges while two drawn bridge decals sit misaligned with no matching movement path.",
+          "Missing named landmarks (north stone bridges at SN03/SN04, harbor domed tower at SN07, south canal footbridge at SN33) leave city block topology unmotivated.",
+          "K1 miniature highlight clipping (figApproxClipPct=1.148%) exceeds acceptable threshold."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.8,
+        "A2_dioramaComposition": 5.2,
+        "A3_lightingAtmosphere": 5.6,
+        "A4_materialRealism": 5.4,
+        "A5_thematicCohesion": 5.4,
+        "overall": 5.49,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Playfield & Graph Alignment (A1/GD): Repaint Streets of Novigrad as a dense, hand-illustrated Mondo medieval free-city map where every house roof/courtyard wall frames non-adjacencies cleanly (never placing roofs across edges like SN01-SN02 or SN26-SN27) and arched stone/timber canal bridges sit strictly beneath every canal-crossing edge (SN09-SN16, SN10-SN17, SN11-SN18/19, SN12-SN19/20, SN14-SN22/23), including market stalls, harbor domed tower (SN07), and textured translucent Unmatched zone circles.",
+          "P0 Diorama Surround (A2/A4/A5): Scrap the 7 identical copy-paste toy dollhouses, 4 mirrored braziers, black gravel/mud blobs over beige tiles, and green mossy cliff edge underneath the Novigrad harbor canal! Build an asymmetric, richly layered medieval port-city perimeter (varied tall gabled merchant townhouses with glowing leaded windows, Eternal Fire cathedral spire/shrine, harbor wooden wharf with crane, merchant carts, moored cog/skiffs, wet cobblestone quay).",
+          "P1 Lighting (A3/GD): Tone down hero/specular intensity to bring K1 figApproxClipPct from 1.148% down to <0.05%, remove the unmotivated bright blue hotspot in the bottom-center canal water, and replace identical circular brazier rings with rich warm tavern/torch glow against cool Pontar delta dusk mist."
+        ]
+      }
+    },
+    "naglfar": {
+      "slug": "naglfar",
+      "pack": "Witcher",
+      "evidence": {
+        "k1": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/naglfar/bench-K1-1920x1080.jpg",
+        "k2x1p6": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/naglfar/bench-K2x1p6-1920x1080.jpg",
+        "graph": "docs/art-pipeline/map-kits/naglfar/naglfar.graph.json",
+        "metricsSummary": {
+          "k1_mapY": 67.2,
+          "k1_surroundOverMap": 0.856,
+          "k1_minAdjZoneDE76": 26.17,
+          "k1_zoneDEPass": true,
+          "k1_ringDL50": 54.7,
+          "k1_mapClipPct": 0.002,
+          "k1_figApproxClipPct": 0.196,
+          "k1_warmFrac": 0.026,
+          "k1_coolFrac": 0.749,
+          "k2_surroundOverMap": 0.923,
+          "k2_coolFrac": 0.803,
+          "k2_minAdjZoneDE76": 34.89
+        }
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "WARN",
+            "note": "All 28 spaces and 7 zones pass DE76 (K1=26.17 blue/green, K2=34.89 pink/violet; ringDL50=54.7; figLocalContrast=1.504), BUT glaring white-blue snow surround hits surroundOverMap=0.856 (K1) and 0.923 (K2x1p6), heavily competing with the dark ship playfield."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Flat twin boat silhouettes lack Naglfar bone/fingernail hull craft, stern hull breach (NG06/NG16), companionway stairs (NG10/NG23), deck hatches (NG04/NG20/NG28), cargo hold bulkheads (NG24), and any skiff or gangplank explaining how exterior floating ice floe NG15 connects directly into bow cargo hold NG28."
+          },
+          "mechanicSignposting": {
+            "status": "FAIL",
+            "note": "All 4 color-coded deck connectors exist, BUT in K2x1p6 upper cross-teal (NG04) is ~40% clipped/buried underneath NG04's thick space ring, and upper burst-orange (NG15) sits colliding directly onto the NG12-NG15 movement edge! All 4 connector icons are tiny (~22-26px) flat pips with weak cross-deck pairing salience, and the deck split relies on raw sans-serif UI text 'UPPER DECK ▲ | ▼ CARGO HOLD' rather than diegetic nautical map framing."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Clean spacing across both decks, zero intrusions, Starts 1-4 cleanly positioned."
+          }
+        },
+        "defects": [
+          "CRITICAL: Upper cross-teal deck connector (NG04) is half-clipped underneath NG04's circular space border ring in K2x1p6.",
+          "CRITICAL: Upper burst-orange deck connector (NG15) collides directly onto the NG12-NG15 movement edge, cramping edge/connector readability.",
+          "All 4 cross-deck connector markers (star-magenta NG06<->NG16, spiral-green NG10<->NG23, cross-teal NG04<->NG20, burst-orange NG15<->NG28) are too small (~22-26px) and lack matching diegetic hatch/stair/breach/skiff art.",
+          "Raw computer sans-serif text bar 'UPPER DECK ▲ | ▼ CARGO HOLD' breaks tabletop immersion; bright snow surround (K2 sur/map=0.923) steals focus from the board."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.6,
+        "A2_dioramaComposition": 4.7,
+        "A3_lightingAtmosphere": 5.1,
+        "A4_materialRealism": 5.0,
+        "A5_thematicCohesion": 4.9,
+        "overall": 5.08,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Mechanics & Playfield (A1/GD): Repaint Naglfar as a chilling hand-illustrated Mondo split-deck ghost ship (layered bone-and-frost fingernail hull planking, fractured ice floes with a tethered skiff/boarding planks at NG14/NG15, frosted rigging/masts/breach/hatches on Upper Deck, timber ribs/cages/cargo bulkheads in Cargo Hold, ornate engraved brass/parchment deck divider instead of raw sans-serif UI text, and translucent textured zone circles replacing pastel bubblegum checkerboards). Enlarge all 4 deck-connector emblems by ~1.5x into clear high-contrast rune-medallions positioned completely clear of space borders and edges (fixing NG04 clipping and NG15 edge collision!).",
+          "P0 Diorama Surround (A2/A4/A5): Completely scrap the cartoonish mirrored black smooth tube-dragons with stick antlers, the 3 mirrored stone rail blocks, the 4 mirrored wooden docks with toy crystal rocks, the inexplicable brown wooden café table sitting on Arctic ice, the airbrushed white foam rectangle, and the green mossy grass cliff skirt ringing the frozen Arctic sea! Build a terrifying asymmetric Wild Hunt frozen fjord/sea perimeter (jagged glacial icebergs, frost-crusted spectral longship prow/ribcage timbers, tattered black-and-silver Wild Hunt banners, drifting sea ice, biting blizzard sea spray).",
+          "P0 Lighting (A3): Break the blinding monochromatic ice-blue glare (K1 coolFrac=0.749, K2=0.803 vs warmFrac=0.026/0.013), remove the blown cyan spotlight on the top-center rail, and darken the snow/ice surround so K1/K2 sur/map drops from 0.856/0.923 down to ~0.55-0.68, balancing ghostly glacial moon/aurora light with subtle warm amber lantern/brazier points in the hold/stern."
+        ]
+      }
+    }
+  },
+  "summary": {
+    "totalMaps": 9,
+    "passedGD": 0,
+    "failedGD": 9,
+    "meetsTargetCount": 0,
+    "averageOverall": 5.33,
+    "minOverall": {
+      "slug": "naglfar",
+      "score": 5.08
+    },
+    "maxOverall": {
+      "slug": "hells-kitchen",
+      "score": 5.55
+    },
+    "systemicRootCauses": [
+      "All 9 playfields are flat procedural PIL diagrams with opaque checkerboard-filled Unmatched circles instead of hand-illustrated Mondo/Marmoreal terrain with textured translucent circles.",
+      "All 9 surrounds sit on floating rectangular concrete/gravel/water slabs with visible green mossy cliff edges peeking underneath inappropriate biomes (NYC streets, stratospheric Helicarrier, Lake Michigan, Atlantic Ocean, Greenwich Village interior, Arctic sea).",
+      "Severe copy-paste mirror symmetry across surround layouts (identical corner lamps/turbines/containers/dollhouses/monoliths/tube-dragons) and unmotivated neon point-light blobs (red water tower on hells-kitchen, magenta corners on sanctum-sanctorum, neon green monoliths on fayrlund-forest, cyan glares on helicarrier/the-raft/naglfar).",
+      "Critical Game Designer failures across all 9 maps: un-separated crossing edges on navy-pier, false painted bridge on unconnected FF20-FF21 in fayrlund-forest, failing adjacent-zone DE76 in kaer-morhen (5.73/15.62) and fayrlund-forest (17.35), clipped/colliding deck connectors in naglfar (NG04/NG15), edge-colliding item token in hells-kitchen (HK21), confusing helipad '5' beside Start 1 in the-raft, roof-crossing edges & 1.148% figure clipping in streets-of-novigrad, and absent physical barriers/landmarks across every board."
+    ]
+  }
+}

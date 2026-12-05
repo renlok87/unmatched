@@ -1,0 +1,8 @@
+# Keep compressed live UE5 JPG renders (Q92), contact sheets, metrics JSON/MD, and capture summaries in git;
+# exclude large raw capture PNGs, verbose client logs, temporary bench fixtures, and NoHeroLight control captures.
+*/*.png
+*/client.log
+*/cmdline.txt
+*/bench.trace.log
+_nohero/
+_fixtures/

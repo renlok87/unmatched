@@ -1,0 +1,416 @@
+{
+  "schema": "unmatched.map-review-shard/1",
+  "iteration": 0,
+  "shard": "w3b",
+  "reviewer": "review-iter0-w3b",
+  "timestamp": "2026-12-05T05:50:00+05:00",
+  "calibrationAnchors": {
+    "marmoreal": {
+      "targetScore": 9.2,
+      "render": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/marmoreal/bench-K1-1920x1080.jpg",
+      "benchmark": "Hand-illustrated Mondo playfield with textured translucent zone spaces, crisp double-stroke connectors, and integrated stone stairs/garden hedges; lush asymmetric ConceptPaste veranda bleeding seamlessly off all 4 screen edges; motivated warm lanterns vs cool twilight moonlight (mapY=111.5, sur/map=0.634, mapClipPct=0.001)."
+    },
+    "sarpedon": {
+      "targetScore": 9.2,
+      "render": "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/sarpedon/bench-K1-1920x1080.jpg",
+      "benchmark": "Hand-illustrated Greek island and ship deck with wood-plank, sand, and stone grain visible through translucent zone circles; dense asymmetric 3D/ConceptPaste pirate ship, campfire cove, and cliff waterfall with zero visible tray edges (mapY=105.3, sur/map=0.376, mapClipPct=0.0)."
+    }
+  },
+  "targetGate": {
+    "overallMin": 8.8,
+    "overallMax": 9.5,
+    "subscoreMin": 8.5,
+    "gameDesignerRequired": "PASS"
+  },
+  "maps": {
+    "sunnydale-high": {
+      "slug": "sunnydale-high",
+      "group": "Buffy",
+      "boardSizeClass": "std",
+      "canvasPx": [1337, 866],
+      "spaceCount": 31,
+      "zoneCount": 6,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/sunnydale-high/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/sunnydale-high/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 99.0,
+          "surroundY": 74.1,
+          "surroundOverMap": 0.748,
+          "mapClipPct": 0.099,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 47.9,
+          "minAdjZoneDE76": 51.95
+        },
+        "K2x1p6": {
+          "mapY": 88.3,
+          "surroundY": 82.8,
+          "surroundOverMap": 0.938,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 48.6,
+          "minAdjZoneDE76": 49.87
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.29
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "WARN",
+            "note": "All 31 spaces, 45 edges, and 6 zones separate cleanly (minAdjZoneDE76=51.95, ringDL50=47.9), but K2x1p6 surround brightness (surroundOverMap=0.938) competes with the playfield and loud yellow space rims visually blur into yellow-zone spaces (SH22/27/30/31)."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Movement edges pierce unbroken solid walls with zero illustrated doorways or arches: SH16-SH22 (librarySouthDoor) crosses the exact same unbroken wall line that blocks SH11 from SH21; SH02-SH03/SH03-SH06 (libraryArchway) and SH02-SH10/SH05-SH10 (northQuadSteps) lack legible architectural thresholds; oblique locker strips float under SH04/08/17 without forming readable school corridors."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Standard 4-start competitive board with no special mechanics; start markers 1-4 align with SH09, SH26, SH06, SH18."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Clean 62px space sizing with zero prop/camera intrusion (intrusions=0, figLocalContrast=1.178) and crisp miniature base clearance."
+          }
+        },
+        "defects": [
+          "Library wall line is unbroken at SH16-SH22 (librarySouthDoor) and SH03 (libraryArchway), giving players zero architectural cue why SH16 crosses the wall while adjacent SH11 cannot reach SH21.",
+          "Hallway-to-quad thresholds (SH02-SH10, SH05-SH10, SH13-SH18) lack legible stairs/door openings; locker strips float diagonally without corridor walls.",
+          "K2x1p6 surround is nearly as bright as the board (surroundOverMap=0.938), weakening figure-ground focus on the playfield.",
+          "Thick bright-yellow outer circle borders visually flatten contrast on yellow-zone spaces (SH22/27/30/31) and contribute to diagrammatic visual noise."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.8,
+        "A2_dioramaComposition": 5.7,
+        "A3_lightingAtmosphere": 5.9,
+        "A4_materialRealism": 5.6,
+        "A5_thematicCohesion": 5.7,
+        "overall": 5.75,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Playfield (A1+GD): Replace flat procedural PIL art with a hand-illustrated Mondo/Gemini top-down Sunnydale High campus illustration (terracotta Spanish Mission corridor tiles, detailed Giles's Library bookshelves/study tables/stained skylight, stone quad fountain, real California palms/planters, explicit architectural doorways at SH03, SH16-SH22, and quad steps at SH10/SH13). Replace loud opaque checkerboard circles and bright yellow outlines with subtle textured translucent Unmatched circles and crisp ink strokes matching Marmoreal/Sarpedon.",
+          "P0 Surround/Diorama (A2+A5): Replace the floating rectangular biscuit slab (halfX=780, halfY=470) and 100% bilaterally mirrored props (5 identical SM_W34_SpanishArch, 4 outdoor SM_W34_SchoolLockers sitting randomly on tiles, and twin mirrored SM_W34_HellmouthFountain) with an asymmetric ConceptPaste/lush 3D California campus veranda that bleeds off all 4 screen edges (Spanish Mission red-tile colonnade on N/W, library stained-glass gable on NE, lush bougainvillea/courtyard palms/planters on S/E, single subtle Hellmouth fissure motif instead of twin glowing UFO fountains).",
+          "P1 Lighting (A3): Remove twin garish raw violet point-light pools (hellmouth-w/e #B464FF) and hot unmotivated center spot (quad-warm-n). Author motivated California golden-twilight vs warm Spanish-lantern lighting that keeps K1 and K2x1p6 surroundOverMap strictly within 0.58-0.75 and mapY around 95-110.",
+          "P1 Materials (A4): Eliminate blotchy dark ink-splatter patches on MI_EnvGround_SunnydaleHigh; upgrade terracotta pavers, stucco arches, iron lanterns, and matte paper-grain playfield print finish."
+        ]
+      }
+    },
+    "the-bronze": {
+      "slug": "the-bronze",
+      "group": "Buffy",
+      "boardSizeClass": "std",
+      "canvasPx": [1337, 866],
+      "spaceCount": 35,
+      "zoneCount": 6,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/the-bronze/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/the-bronze/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 54.0,
+          "surroundY": 30.4,
+          "surroundOverMap": 0.563,
+          "mapClipPct": 0.228,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 40.7,
+          "minAdjZoneDE76": 50.2
+        },
+        "K2x1p6": {
+          "mapY": 53.4,
+          "surroundY": 36.5,
+          "surroundOverMap": 0.684,
+          "mapClipPct": 0.133,
+          "figApproxClipPct": 0.154,
+          "ringDL50": 41.9,
+          "minAdjZoneDE76": 63.32
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.257
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "WARN",
+            "note": "Zone DE76 separation is high (50.2) and all 35 spaces/49 edges match the graph, but severe playfield under-exposure (mapY=54.0 K1 / 53.4 K2x1p6 vs Marmoreal 111.5) crushes the dark violet-dark stage corner (TB10) into near-black mud while neon-pink fills and yellow rims vibrate harshly."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Multiple movement edges pierce solid unbroken club walls with zero doors or gates (TB02-TB13 and TB12-TB13 from cemetery into club; TB24-TB31, TB27-TB34, TB27-TB35 from club into south alley), while large non-adjacent interior voids (TB17 vs TB24/TB18, TB04 vs TB09, TB14 vs TB19) show bare empty floor with ZERO railing, balustrade, couch, or mezzanine drop explaining blocked adjacency."
+          },
+          "mechanicSignposting": {
+            "status": "PASS",
+            "note": "Standard 4-start competitive board; starts 1-4 match TB01, TB18, TB32, TB10 (though start 1 under Medusa suffers warm highlight clipping)."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Zero intrusions and good miniature clearance across all 35 spaces (figLocalContrast=1.324, ringDL50=40.7)."
+          }
+        },
+        "defects": [
+          "Edges TB02-TB13, TB12-TB13, TB24-TB31, TB27-TB34, TB27-TB35 pass through unbroken solid dark walls without illustrated cemetery gates or club exit doors.",
+          "Non-adjacent interior gaps (TB17-TB24, TB17-TB18, TB04-TB09, TB14-TB19) sit on bare flat purple/brown floor with no architectural obstacle (mezzanine rail, stairs, bar counter, sofas) clarifying why fighters cannot move across.",
+          "Playfield is severely under-lit (mapY=54.0, less than half of Marmoreal 111.5), darkening violet-dark spaces (TB10/20/25/26/27) and obscuring stage/floor details while still showing 0.228% specular/ring clip in K1.",
+          "Primitive schematic glyphs (green X box for pool table, 3 colored circles for drum kit, tiny stamped T-crosses for graves) fail to convey The Bronze's real club/cemetery/alley zones."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.5,
+        "A2_dioramaComposition": 5.3,
+        "A3_lightingAtmosphere": 5.2,
+        "A4_materialRealism": 5.4,
+        "A5_thematicCohesion": 5.2,
+        "overall": 5.33,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Playfield (A1+GD): Paint a full Mondo/Gemini top-down illustration of The Bronze & adjacent Sunnydale graveyard/back-alley (weathered red-brick tenement alley on W, mossy iron-fenced graveyard with carved tombstones & gate openings at TB02-TB13/TB12-TB13, moody 1990s warehouse lounge with green-felt pool table, velvet couches & mezzanine railings separating non-adjacent gaps TB17-TB24/TB04-TB09, elevated wooden band stage with real drum kit/amps/mic stands on E, rain-slicked brick back-alley with illustrated exit doors at TB24-TB31/TB27-TB34/35). Switch to translucent textured Unmatched spaces matching Marmoreal/Sarpedon.",
+          "P0 Surround/Diorama (A2+A5): Eliminate the floating green-edged rectangular slab and absurd bilateral mirroring (4 identical indoor SM_W34_ClubBarCounter flanking the EXTERIOR of the graveyard/tenement, 3 lined-up identical trusses on N, crushed-black corner catwalks, outdoor brass candleholders on pavement). Build an asymmetric, bleed-to-edge ConceptPaste/3D perimeter anchored to each board edge: gothic iron cemetery fence & foggy cypress trees on the W edge, neon 'THE BRONZE' brick warehouse facade/marquee & stage rigging on N/E, and gritty rain-wet Sunnydale back alley with fire escapes/dumpsters on S.",
+          "P0 Lighting (A3): Delete the 3 raw disco RGB point-light puddles (stage-magenta-n #FF4EA8, stage-amber-nw #FFA246, stage-cyan-ne #4EC8FF) splashing onto bare pavement. Raise playfield exposure cleanly from mapY=54.0 to 82-98 while keeping surround moody (surroundOverMap=0.58-0.72), adding motivated warm tungsten neon/stage keylights against cool midnight blue alley moonlight and subtle volumetric club haze without crushing corner geometry to pure black.",
+          "P1 Materials (A4): Replace blotchy black tar-pile ground noise (MI_EnvGround_TheBronze) and hide the exposed green turf tray lip; render realistic wet asphalt, worn brick, weathered wood planks, and brushed steel rigging."
+        ]
+      }
+    },
+    "santas-workshop": {
+      "slug": "santas-workshop",
+      "group": "Holiday",
+      "boardSizeClass": "std",
+      "canvasPx": [1337, 866],
+      "spaceCount": 34,
+      "zoneCount": 6,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/santas-workshop/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/santas-workshop/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 84.2,
+          "surroundY": 81.9,
+          "surroundOverMap": 0.973,
+          "mapClipPct": 0.064,
+          "figApproxClipPct": 0.235,
+          "ringDL50": 51.5,
+          "minAdjZoneDE76": 44.85
+        },
+        "K2x1p6": {
+          "mapY": 82.7,
+          "surroundY": 84.5,
+          "surroundOverMap": 1.022,
+          "mapClipPct": 0.0,
+          "figApproxClipPct": 0.0,
+          "ringDL50": 55.9,
+          "minAdjZoneDE76": 48.14
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.294
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "FAIL",
+            "note": "A bright cream horizontal scroll/desk line in Santa's Office (green-light SW quadrant) cuts directly across edges SW21-SW28, SW22-SW28, SW22-SW29 with the EXACT same width and cream hue as movement edges, creating false-edge confusion; surround luminance equals or exceeds the playfield (surroundOverMap=0.973 K1, 1.022 K2x1p6) with a blinding orange right-side sleigh stealing focus."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Zero illustrated stairs or ladders at the 3 bidirectional loft connections (SW01-SW13, SW05-SW10, SW07-SW12) to visually separate them from the 4 loft one-way drops (SW01->SW08, SW02->SW08, SW03->SW09, SW06->SW11); the drawn Gift Bin rectangle excludes yellow-split loft spaces SW06/SW07 even though specialRules specifies 'any empty yellow (Gift Bin) space'."
+          },
+          "mechanicSignposting": {
+            "status": "WARN",
+            "note": "All 6 purple-rimmed conveyor spaces (SW16->SW24->SW31->SW32->SW33->SW34) with >>> chevrons, all 6 orange one-way drop arrows, and the curved SW34 catapult arrow are present and accurately placed, but the catapult lacks a clear spring/launch icon (pointing ambiguously at the gray box corner right beside drop SW20->SW27) and the conveyor reads as floating UI vectors over flat slate rather than a physical workshop belt."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Clean miniature spacing and zero prop intrusions (intrusions=0, ringDL50=51.5), though drop arrow SW01->SW08 partially tucks beneath Arthur's base ring when occupied."
+          }
+        },
+        "defects": [
+          "Stray cream-colored horizontal scroll/bar graphic in bottom-left Santa's Office mimics movement-connector stroke width and color right across SW21-SW28, SW22-SW28, and SW22-SW29.",
+          "Surround is brighter than the playfield in K2x1p6 (surroundOverMap=1.022, K1=0.973) due to bright snow glare and an overexposed neon-orange sleigh on the east apron, breaking figure-ground hierarchy.",
+          "Bidirectional loft crossings (SW01-SW13, SW05-SW10, SW07-SW12) have NO illustrated stairs/ladders on the loft ledge to contrast with the 4 one-way drops (SW01->SW08, SW02->SW08, SW03->SW09, SW06->SW11).",
+          "SW34 catapult arrow points vaguely to the gray corner of the Gift Bin wall without a catapult/spring glyph, and Gift Bin border ambiguously excludes yellow-tagged loft spaces SW06/SW07."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.7,
+        "A2_dioramaComposition": 5.4,
+        "A3_lightingAtmosphere": 5.0,
+        "A4_materialRealism": 5.2,
+        "A5_thematicCohesion": 5.5,
+        "overall": 5.38,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Playfield (A1+GD): Commission a cozy storybook Mondo/Gemini top-down Santa's Workshop illustration: warm brick fireplace & hearth rug (W red zone), richly illustrated wooden Santa's Office with desk/naughty-nice scroll cleanly tucked OUT of edge paths (SW green-light zone — remove confusing cream bar), elevated timber loft with unmistakable wooden staircases at SW01-SW13, SW05-SW10, SW07-SW12 and railing-drop gaps at the 4 one-way drops, physical wooden-roller/gear conveyor belt along SW16->SW34 terminating in an illustrated spring-catapult launcher aimed squarely into a brightly piled wooden Toy/Gift Bin (NE yellow zone, clearly harmonizing SW06/SW07 loft overlook). Replace opaque checkerboard circles with textured translucent Unmatched spaces.",
+          "P0 Lighting & Exposure (A3+GD): Drastically tame surround luminance so surroundOverMap drops from 0.973/1.022 down to 0.58-0.72! Delete the unmotivated radioactive mint-green snow puddle (aurora-w #62E8B8) and tone down the nuclear-orange blown-out right sleigh light (sleigh-warm-e). Establish cozy warm golden workshop-window/hearth glow contrasting with deep cool starry Arctic twilight blue on exterior snow.",
+          "P0 Surround/Diorama (A2+A5): Replace the cut-off floating snow-plank rectangle, 4 mirrored outdoor toy conveyors sitting in snow, 4 mirrored boxy candy-cane pillars, 6 identical gift-box copies, and 2 clashing sleigh models with an organic, bleed-to-edge North Pole timber workshop diorama (log-cabin gables with snow-laden eaves & glowing mullioned windows on N, brick chimney & warm hearth glow on W, snow-draped evergreens & one hero gilded sleigh parked by a loading bay on E, pine boughs & frosted lantern railing on S).",
+          "P0 Materials (A4): Immediately replace the awful white confetti-dot snow noise on MI_EnvGround_SantasWorkshop with soft sculpted snowdrifts, frosty timber grain, and matte painted wood; replace plastic glowing red sleigh material on sw-sleigh-e with richly weathered crimson lacquer and brass trim."
+        ]
+      }
+    },
+    "mcminnville-or": {
+      "slug": "mcminnville-or",
+      "group": "Wave4-Coop-T2LG",
+      "boardSizeClass": "lg",
+      "canvasPx": [1637, 1131],
+      "spaceCount": 42,
+      "zoneCount": 10,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/mcminnville-or/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/mcminnville-or/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 70.9,
+          "surroundY": 42.8,
+          "surroundOverMap": 0.604,
+          "mapClipPct": 0.072,
+          "figApproxClipPct": 0.49,
+          "ringDL50": 37.3,
+          "minAdjZoneDE76": 28.44
+        },
+        "K2x1p6": {
+          "mapY": 70.3,
+          "surroundY": 63.8,
+          "surroundOverMap": 0.908,
+          "mapClipPct": 0.124,
+          "figApproxClipPct": 0.529,
+          "ringDL50": 54.8,
+          "minAdjZoneDE76": 33.55
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.4
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "WARN",
+            "note": "T2-LG 1637x1131 layout fits cleanly in 1920x1080 K1 with all 42 spaces and 10 zones mathematically separated (minAdjZoneDE76=28.44, ringDL50=37.3), but brown/orange spaces sink into dark mud terrain, figApproxClipPct is elevated (0.49-0.529%), and K2x1p6 surround jumps to surroundOverMap=0.908 from the glaring silver grain silo and UFO light."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Multiple Alien Field glowing polygons visibly fail to border all of their rule-defined perimeterSpaces in alienFields[]: Field 1 leaves MC01 clearly detached across empty mud; Field 7's edge bypasses MC21; Field 4 leaves 3-zone hub MC25 separated by a wide dirt gap; Field 5 detaches from MC38; Field 2 barely grazes MC20. Connectors float as bare sticks over featureless mud instead of dirt farm roads framing each cornfield."
+          },
+          "mechanicSignposting": {
+            "status": "WARN",
+            "note": "All 8 numbered Alien Fields (1-8) and Villain Start 5 (MC24) are present and accurately indexed, but Villain Start 5 lacks an unmistakable villain/Martian crest silhouette at T2-LG K1 scale (relying on tiny orange corner triangles barely distinct from hero starts 1-4), and glowing neon-green wireframe triangles read as sci-fi HUD overlays rather than rural cornfields."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "Generous T2-LG spacing across 42 nodes (intrusions=0, figLocalContrast=1.245), zero miniature collisions."
+          }
+        },
+        "defects": [
+          "Alien Field polygon boundaries visually contradict alienFields[].perimeterSpaces (MC01 excluded from Field 1, MC21 bypassed by Field 7, MC25 detached from Field 4, MC38 detached from Field 5), causing tabletop adjacency misreads.",
+          "Villain Start 5 (MC24) has no distinctive Martian/Villain icon frame at T2-LG 1637x1131 scale, reading too similarly to Hero Starts 1-4 and potentially visually colliding with nearby Field 5.",
+          "K2x1p6 surroundOverMap spikes to 0.908 (glaring brushed-metal grain bin specular + bright neon-green UFO puddle) while figure highlight clipping hits 0.529%.",
+          "Board landmarks (red barn north of MC11, hay truck west of MC15, power pylon east of MC26, pumpkin patch near MC41) are unrecognizable microscopic flat rectangles/dots."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.6,
+        "A2_dioramaComposition": 5.6,
+        "A3_lightingAtmosphere": 5.4,
+        "A4_materialRealism": 5.4,
+        "A5_thematicCohesion": 5.8,
+        "overall": 5.56,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Playfield (A1+GD): Paint a collector-grade 1950s pulp-sci-fi Mondo/Gemini top-down illustration of rural McMinnville, OR (winding gravel/dirt farm roads literally tracing the 42-space graph edges, 8 lush textured cornfields with subtle glowing alien crop-circles whose fence/furrow edges cleanly kiss EVERY single perimeterSpace in alienFields[], illustrated red wooden barn + twin silos at MC11, vintage hay truck at MC15, steel power tower at MC26, autumn pumpkin patch at MC41). Give Villain Start 5 (MC24) an unmistakable crimson/Martian saucer crest badge and switch all 42 spaces to textured translucent Unmatched circles legible at 1637x1131.",
+          "P0 Surround/Diorama (A2+A5): Eliminate the cut-off rectangular green block tray (halfX=880, halfY=570) and repetitive toy farm layout (3 identical SM_W34_OregonBarn copies, floating single fence segments enclosing nothing, bare south edge). Build a rich asymmetric Pacific Northwest twilight farmland surround bleeding off all 4 screen edges: one detailed weathered red barn & silo complex on NW, timber farmhouse with warm porch light on NE, continuous split-rail fencing & dense 3D cornfield rows/windbreak pines framing W/E/S, and a weathered retro 1950s metallic flying saucer tilted dramatically over the north treeline.",
+          "P0 Lighting (A3): Replace the garish flat neon-green floor light blob (ufo-beam-n #52FF9C, 92 cd) with a subtle, volumetric translucent pale-emerald tractor-beam cone + rim haze; kill the blinding orange hotspot blowing out the silver grain silo (silo-spot-w) so K2x1p6 surroundOverMap drops from 0.908 to 0.58-0.72 and raise playfield luminance from mapY=70.9 to 86-98 with figApproxClipPct < 0.10%.",
+          "P1 Materials (A4): Weather the CG-chrome UFO saucer and grain bin with riveted brushed aluminum patina and subtle roughness breakup; replace toy-like painted barn shaders and patchy flat grass splat with rich soil, dry corn stubble, weathered barnwood, and dusk fog."
+        ]
+      }
+    },
+    "point-pleasant": {
+      "slug": "point-pleasant",
+      "group": "Wave4-Coop-T2LG",
+      "boardSizeClass": "lg",
+      "canvasPx": [1637, 1131],
+      "spaceCount": 42,
+      "zoneCount": 7,
+      "rendersInspected": [
+        "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/point-pleasant/bench-K1-1920x1080.jpg",
+        "docs/art-pipeline/evidence/all-29-maps-2026-12-05/final/point-pleasant/bench-K2x1p6-1920x1080.jpg"
+      ],
+      "metricsSummary": {
+        "K1": {
+          "mapY": 58.2,
+          "surroundY": 28.7,
+          "surroundOverMap": 0.493,
+          "mapClipPct": 0.069,
+          "figApproxClipPct": 0.298,
+          "ringDL50": 44.1,
+          "minAdjZoneDE76": 39.89
+        },
+        "K2x1p6": {
+          "mapY": 48.4,
+          "surroundY": 32.5,
+          "surroundOverMap": 0.671,
+          "mapClipPct": 0.165,
+          "figApproxClipPct": 0.511,
+          "ringDL50": 39.4,
+          "minAdjZoneDE76": 51.21
+        },
+        "intrusions": 0,
+        "maxJaccard": 0.333
+      },
+      "gameDesigner": {
+        "verdict": "FAIL",
+        "checks": {
+          "tacticalReadability": {
+            "status": "FAIL",
+            "note": "Severe under-exposure at T2-LG 1637x1131 scale (mapY=58.2 K1 and 48.4 K2x1p6 — less than half of Marmoreal 111.5) sinks dark blue (#2A3568) and burgundy (#5F0D2B) zones into near-black forest/town mud; mothman-red-nw light bleeds pink-orange glare over blue start space PP01; figApproxClipPct hits 0.511% in K2x1p6."
+          },
+          "graphArtworkAlignment": {
+            "status": "FAIL",
+            "note": "Direct water-barrier contradiction: the drawn creek and Ohio River bands pass straight beneath normal undirected edges (PP25-PP31, PP27-PP32, PP27-PP33, PP27-PP34, PP28-PP34, PP34-PP41, PP35-PP42) with NO bridges, destroying the tactical clarity of why Bridges 2 and 3 are the sole destructible crossings! Landmarks (white church at PP17, diner/water tower at PP14, TNT igloos) are unrecognizable flat gray/pink pills and rectangles."
+          },
+          "mechanicSignposting": {
+            "status": "FAIL",
+            "note": "Bridges 1-4 and Villain Start 5 (PP18) sit on the right graph anchors, but circular red-rimmed Bridge 1-4 badges share almost the exact same red-disc-with-white-numeral visual style as Villain Start 5 right next to Bridge 1 (K2x1p6), lacking distinct elongated bridge-token slot frames ('not a space') and clear 1->2->3->4 Mothman destruction-order cues."
+          },
+          "miniatureErgonomics": {
+            "status": "PASS",
+            "note": "T2-LG 42-space layout maintains clean miniature spacing with zero intrusions (ringDL50=44.1), though active-ring glow + red spill obscures PP01's blue zone under Medusa."
+          }
+        },
+        "defects": [
+          "Drawn creek/Ohio River bands cross beneath normal non-bridge edges (PP25-PP31, PP27-PP32/33/34, PP28-PP34, PP34-PP41, PP35-PP42), breaking tactical clarity of the 4 destructible Mothman Bridges.",
+          "Bridge 1-4 badges use the same circular red-disc-with-white-number iconography as adjacent Villain Start 5 (PP18) instead of rectangular/truss bridge-token slots clearly marked as non-spaces with 1->2->3->4 destruction order.",
+          "Severe playfield darkness (mapY=58.2 K1, 48.4 K2x1p6) crushes dark blue and burgundy zones and reduces T2-LG legibility, while red spill from mothman-red-nw discolors PP01.",
+          "Board landmarks (PP17 white church, PP14 diner/water tower, NW TNT bunkers) are unidentifiable flat pink/gray geometric primitives."
+        ]
+      },
+      "artDirector": {
+        "A1_playfieldCraft": 5.2,
+        "A2_dioramaComposition": 4.8,
+        "A3_lightingAtmosphere": 4.9,
+        "A4_materialRealism": 5.0,
+        "A5_thematicCohesion": 5.0,
+        "overall": 4.98,
+        "meetsTarget": false,
+        "reworkOrders": [
+          "P0 Playfield (A1+GD): Paint a moody 1966 West Virginia noir Mondo/Gemini top-down illustration of Point Pleasant (pine-wooded TNT Area with concrete igloo domes in NW, white clapboard church at PP17, retro diner & water tower at PP14, brick downtown Point Pleasant in NE/E, suburban neighborhood in S). Strictly route the lake, pond, creek, and Ohio River waterways so they ONLY intersect the 4 numbered Mothman Bridges (1-4) and NEVER cross normal undirected edges (replace maroon/blue zebra stripes with painterly moonlit water!). Render Bridges 1-4 as elongated riveted bridge-token slot frames with clear 1->2->3->4 badges, give Villain Start 5 (PP18) an unmistakable glowing Mothman-wing crest, and switch all 42 spaces to brighter textured translucent Unmatched circles (target mapY=82-96).",
+          "P0 Surround/Diorama (A2+A5): Completely rebuild the broken, comically mirrored surround layout! Remove the twin shiny red Playmobil Mothman statues (pp-mothman-nw/ne — keep at most ONE weathered brushed-steel iconic Point Pleasant Mothman statue in an asymmetric town-plaza vignette), fix the geometry collision where pp-bridge-w emerges straight out of Quonset hut pp-quonset-nw and smashes into bunker dome pp-tnt-w, remove the two concrete jersey barriers submerged IN the south water trough (pp-s-barrier-w/e), and eliminate the rigid mirrored bunker domes & floating rectangular tray edge. Build an organic, bleed-to-edge ConceptPaste/3D diorama: riveted Silver Bridge span leading off the Ohio River waterfront on the S/SE edge, overgrown wooded WWII TNT bunker ruins on NW, misty Appalachian pines & 1966 Point Pleasant brick storefronts/streetlamps on N/NE.",
+          "P0 Lighting (A3+GD): Delete the twin garish raw red point lights (mothman-red-nw/ne #FF3E3E, 78 cd) that turn the statues into glowing red rubber dolls and bleed pink-red onto PP01; eliminate the mismatched stark-white LED vs orange bunker glare (river-rim-e vs tnt-lamp-w). Lift overall playfield brightness dramatically (mapY from 48.4/58.2 -> 84-96) and surround from murky 28.7 -> 48-62 (surroundOverMap ~0.60-0.68) with cohesive 1966 moonlit river fog, warm amber bridge sodium lamps, and subtle crimson Mothman eye-glint accents only.",
+          "P1 Materials (A4): Replace smooth red-plastic Mothman shader, untextured smooth metallic Quonset barrel, toy-green grass mounds on TNT bunkers, and flat white-lined river trough with weathered riveted steel, mossy concrete, wet Appalachian foliage, and reflective dark moonlit river water."
+        ]
+      }
+    }
+  },
+  "summary": {
+    "totalMaps": 5,
+    "gdPassCount": 0,
+    "gdFailCount": 5,
+    "meetsTargetCount": 0,
+    "meanOverall": 5.4,
+    "lowestMap": { "slug": "point-pleasant", "overall": 4.98 },
+    "highestMap": { "slug": "sunnydale-high", "overall": 5.75 }
+  }
+}
