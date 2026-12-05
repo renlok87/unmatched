@@ -22,24 +22,24 @@ RAW_CENTER_Y = -0.0040
 RAW_FLOOR_Z = 0.0534
 SCALE = 1.9071
 
-# V21b Midline-profile verified from tripo_part_13 (nose_tip=1.608, mustache_ridge=1.591, actual mouth_part=1.580, mentolabial=1.568, chin=1.536!)
+# V45 CC0 Studio Realistic Male Head calibrated 1:1 to robin-hood-front.png (concept_grid_robin.png)
 FACE_LANDMARKS = {
-    "neck_base":    Vector(( 0.000, -0.002, 1.438)),
-    "head_pivot":   Vector(( 0.000, -0.004, 1.528)),
-    "head_top":     Vector(( 0.000, -0.004, 1.745)),
-    "jaw_pivot":    Vector(( 0.000, -0.018, 1.552)),
-    "nose_tip":     Vector(( 0.000, -0.115, 1.608)),
-    "mouth_center": Vector(( 0.000, -0.095, 1.580)),
-    "eye_l":        Vector(( 0.0305, -0.0642, 1.6352)),
-    "eye_r":        Vector((-0.0305, -0.0642, 1.6352)),
+    "neck_base":    Vector(( 0.000,  0.004, 1.438)),
+    "head_pivot":   Vector(( 0.000,  0.004, 1.528)),
+    "head_top":     Vector(( 0.000,  0.004, 1.724)),
+    "jaw_pivot":    Vector(( 0.000, -0.042, 1.560)),
+    "nose_tip":     Vector(( 0.000, -0.099, 1.6075)),
+    "mouth_center": Vector(( 0.000, -0.082, 1.5732)),
+    "eye_l":        Vector(( 0.0300, -0.0642, 1.6352)),
+    "eye_r":        Vector((-0.0300, -0.0642, 1.6352)),
 }
 
-# V31 Exact 7-landmark verified against robin-hood-front.png (chin pixel matched 1:1 -> sz=768.0!)
+# Pixel-verified 1:1 from concept_grid_robin.png (1086x1448, bottom-up Y: pupils x=506/550 y=1288, mouth y=1244, chin y=1212)
 PROJ_CALIB = {
-    "cx": 529.0,
-    "cy_eye": 1289.0,
-    "sx": 722.0,
-    "sz": 768.0,
+    "cx": 528.0,
+    "cy_eye": 1288.0,
+    "sx": 733.0,
+    "sz": 710.0,
 }
 
 

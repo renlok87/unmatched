@@ -618,28 +618,62 @@ def build_v2_master_materials(ue_mats, tex, skin_sss=(0.16, 0.042, 0.024), eye_e
     g.prop(c_nrm, "", mp.MP_NORMAL)
     masters["Fabric"] = attach_native_cpd_and_finish(m_fab, c_bc)
 
-    # 2. M_Mod_Skin (SSS + MicroPore RNM + Native CPD)
+    # 2. M_Mod_Skin (V2.6 Real Wired PBR Params + Roughness-Masked Beard/Brow-Safe SSS + MicroPore RNM + Native CPD!)
     m_skin = begin_mat(ue_mats, "M_Mod_Skin", two_sided=False, shading_model=msm.MSM_SUBSURFACE, skel=True, morph=True)
     g = MatGraph(m_skin)
     uv0_s = g.uv(0, -1100, 0)
-    pore_tile = g.scalar("PoreTileScale", 20.0, -1100, 620)
+    pore_tile = g.scalar("PoreTileScale", 22.0, -1100, 620)
     uv0_pore = g.expr(u.MaterialExpressionMultiply, -900, 600); g.conn(uv0_s, "", uv0_pore, "A"); g.conn(pore_tile, "", uv0_pore, "B")
-    t_sbc = g.tex2d("BaseColor", st.SAMPLERTYPE_COLOR, tex["Body_BC"], -700, -300); g.conn(uv0_s, "", t_sbc, "UVs")
-    t_sao = g.tex2d("BakedAO", st.SAMPLERTYPE_MASKS, tex["Body_AO"], -700, -80); g.conn(uv0_s, "", t_sao, "UVs")
-    t_scav = g.tex2d("BakedCavity", st.SAMPLERTYPE_MASKS, tex["Body_Cav"], -700, 120); g.conn(uv0_s, "", t_scav, "UVs")
-    t_sr = g.tex2d("RoughnessMap", st.SAMPLERTYPE_MASKS, tex["Body_R"], -700, 320); g.conn(uv0_s, "", t_sr, "UVs")
-    t_sn = g.tex2d("NormalMap", st.SAMPLERTYPE_NORMAL, tex["Body_N"], -700, 500); g.conn(uv0_s, "", t_sn, "UVs")
-    t_spn = g.tex2d("MicroPoreNormal", st.SAMPLERTYPE_NORMAL, tex["SkinPore_N"], -700, 700); g.conn(uv0_pore, "", t_spn, "UVs")
-    c_skin = g.custom("SkinAOBase", cmot.CMOT_FLOAT3, ("BC", "AO", "Cav"),
-                      "float ao_f=lerp(0.48,1.0,pow(saturate(AO),1.04)); float cav_f=0.86+0.26*saturate(Cav); return saturate(BC.rgb*0.93*lerp(1.0,ao_f,0.56)*lerp(1.0,cav_f,0.34));", -260, -120)
+    t_sbc = g.tex2d("BaseColor", st.SAMPLERTYPE_COLOR, tex["Body_BC"], -700, -340); g.conn(uv0_s, "", t_sbc, "UVs")
+    t_sao = g.tex2d("BakedAO", st.SAMPLERTYPE_MASKS, tex["Body_AO"], -700, -120); g.conn(uv0_s, "", t_sao, "UVs")
+    t_scav = g.tex2d("BakedCavity", st.SAMPLERTYPE_MASKS, tex["Body_Cav"], -700, 80); g.conn(uv0_s, "", t_scav, "UVs")
+    t_sr = g.tex2d("RoughnessMap", st.SAMPLERTYPE_MASKS, tex["Body_R"], -700, 280); g.conn(uv0_s, "", t_sr, "UVs")
+    t_sn = g.tex2d("NormalMap", st.SAMPLERTYPE_NORMAL, tex["Body_N"], -700, 480); g.conn(uv0_s, "", t_sn, "UVs")
+    t_spn = g.tex2d("MicroPoreNormal", st.SAMPLERTYPE_NORMAL, tex["SkinPore_N"], -700, 680); g.conn(uv0_pore, "", t_spn, "UVs")
+
+    p_s_ao = g.scalar("AOStrength", 0.85, -480, -240)
+    p_s_cav = g.scalar("CavityStrength", 0.52, -480, -140)
+    p_s_rmin = g.scalar("RoughnessMin", 0.38, -480, 140)
+    p_s_rmax = g.scalar("RoughnessMax", 0.88, -480, 240)
+    p_s_bn = g.scalar("BakedNormalStrength", 1.24, -480, 480)
+    p_s_pore = g.scalar("PoreStrength", 0.36, -480, 580)
+    p_s_sss = g.vector("SubsurfaceColor", (*skin_sss, 1.0), -480, 340)
+
+    c_skin = g.custom(
+        "SkinAOBase", cmot.CMOT_FLOAT3, ("BC", "AO", "Cav", "AOStr", "CavStr"),
+        "float ao_f=lerp(0.30,1.0,pow(saturate(AO),1.08)); float cav_f=0.80+0.36*saturate(Cav); return saturate(BC.rgb*0.95*lerp(1.0,ao_f,saturate(AOStr))*lerp(1.0,cav_f,saturate(CavStr)));",
+        -260, -160,
+    )
     g.conn(t_sbc, "RGB", c_skin, "BC"); g.conn(t_sao, "R", c_skin, "AO"); g.conn(t_scav, "R", c_skin, "Cav")
-    g.prop(t_sr, "R", mp.MP_ROUGHNESS)
-    g.prop(g.scalar("Specular", 0.30, -260, 140), "", mp.MP_SPECULAR)
-    g.prop(g.vector("SubsurfaceColor", (*skin_sss, 1.0), -260, 260), "RGB", mp.MP_SUBSURFACE_COLOR)
-    g.prop(g.scalar("SubsurfaceOpacity", 0.992, -260, 380), "", mp.MP_OPACITY)
-    c_snrm = g.custom("SkinRNMNormal", cmot.CMOT_FLOAT3, ("N1", "N2"),
-                      "float3 n1=normalize(float3(N1.xy*1.26,max(0.05,N1.z))); float3 n2=normalize(float3(N2.xy*0.22,max(0.05,N2.z))); float3 t=n1+float3(0,0,1); float3 u=n2*float3(-1,-1,1); return normalize(t*dot(t,u)/max(t.z,0.001)-u);", -260, 540)
-    g.conn(t_sn, "RGB", c_snrm, "N1"); g.conn(t_spn, "RGB", c_snrm, "N2"); g.prop(c_snrm, "", mp.MP_NORMAL)
+    g.conn(p_s_ao, "", c_skin, "AOStr"); g.conn(p_s_cav, "", c_skin, "CavStr")
+
+    c_srgh = g.custom(
+        "SkinRoughClamp", cmot.CMOT_FLOAT1, ("RIn", "RMin", "RMax"),
+        "return clamp(RIn, RMin, RMax);",
+        -260, 80,
+    )
+    g.conn(t_sr, "R", c_srgh, "RIn"); g.conn(p_s_rmin, "", c_srgh, "RMin"); g.conn(p_s_rmax, "", c_srgh, "RMax")
+    g.prop(c_srgh, "", mp.MP_ROUGHNESS)
+    g.prop(g.scalar("Specular", 0.34, -260, 180), "", mp.MP_SPECULAR)
+
+    # Roughness-Masked Beard/Brow-Safe SSS (Porter/Sinbad grade: RIn > 0.68 masks SSS to 0 -> crisp matte beard & brows!)
+    c_sss = g.custom(
+        "SkinMaskedSSS", cmot.CMOT_FLOAT3, ("SSSCol", "RIn"),
+        "float hair_mask = 1.0 - smoothstep(0.68, 0.80, saturate(RIn)); return SSSCol.rgb * hair_mask;",
+        -260, 290,
+    )
+    g.conn(p_s_sss, "RGBA", c_sss, "SSSCol"); g.conn(t_sr, "R", c_sss, "RIn")
+    g.prop(c_sss, "", mp.MP_SUBSURFACE_COLOR)
+    g.prop(g.scalar("SubsurfaceOpacity", 0.990, -260, 400), "", mp.MP_OPACITY)
+
+    c_snrm = g.custom(
+        "SkinRNMNormal", cmot.CMOT_FLOAT3, ("N1", "N2", "BakedStr", "PoreStr", "RIn"),
+        "float pore_m = (1.0 - smoothstep(0.68, 0.82, saturate(RIn))) * saturate(PoreStr); float3 n1=normalize(float3(N1.xy*BakedStr,max(0.05,N1.z))); float3 n2=normalize(float3(N2.xy*pore_m,max(0.05,N2.z))); float3 t=n1+float3(0,0,1); float3 u=n2*float3(-1,-1,1); return normalize(t*dot(t,u)/max(t.z,0.001)-u);",
+        -260, 540,
+    )
+    g.conn(t_sn, "RGB", c_snrm, "N1"); g.conn(t_spn, "RGB", c_snrm, "N2")
+    g.conn(p_s_bn, "", c_snrm, "BakedStr"); g.conn(p_s_pore, "", c_snrm, "PoreStr"); g.conn(t_sr, "R", c_snrm, "RIn")
+    g.prop(c_snrm, "", mp.MP_NORMAL)
     masters["Skin"] = attach_native_cpd_and_finish(m_skin, c_skin)
 
     # 3. M_Mod_Eye (V2 Natural Living Cornea — Low Emissive <= 0.032, ZERO Chucky glow!)
@@ -902,34 +936,35 @@ def setup_clean_studio_v2(ue_mats):
 
     m_bg = begin_mat(ue_mats, "M_Studio_Backdrop", two_sided=False, skel=False)
     g = MatGraph(m_bg)
-    g.prop(g.vector("BgColor", (0.098, 0.110, 0.132, 1.0), -240, -60), "RGB", u.MaterialProperty.MP_BASE_COLOR)
+    g.prop(g.vector("BgColor", (0.044, 0.048, 0.058, 1.0), -240, -60), "RGB", u.MaterialProperty.MP_BASE_COLOR)
     g.prop(g.scalar("Rough", 0.98, -240, 80), "", u.MaterialProperty.MP_ROUGHNESS)
-    g.prop(g.scalar("Spec", 0.03, -240, 180), "", u.MaterialProperty.MP_SPECULAR)
+    g.prop(g.scalar("Spec", 0.02, -240, 180), "", u.MaterialProperty.MP_SPECULAR)
     MEL.recompile_material(m_bg); save_asset(m_bg)
     floor.static_mesh_component.set_material(0, m_bg)
     wall.static_mesh_component.set_material(0, m_bg)
 
-    key_rot = u.MathLibrary.find_look_at_rotation(u.Vector(340, -290, 340), u.Vector(0, 0, 100))
-    key = u.EditorLevelLibrary.spawn_actor_from_class(u.DirectionalLight, u.Vector(340, -290, 340), key_rot)
+    # V2.6 Sinbad/Porter/Sherlock-Matched 3/4 Rembrandt Studio Key (sculpts cheekbones, brow ridges & orbital shadows cleanly!)
+    key_rot = u.MathLibrary.find_look_at_rotation(u.Vector(340, -310, 350), u.Vector(0, 0, 102))
+    key = u.EditorLevelLibrary.spawn_actor_from_class(u.DirectionalLight, u.Vector(340, -310, 350), key_rot)
     key.set_actor_label("Studio_KeyLight")
-    key.light_component.set_editor_property("intensity", 3.55)
-    key.light_component.set_editor_property("light_color", u.Color(255, 246, 236, 255))
+    key.light_component.set_editor_property("intensity", 4.35)
+    key.light_component.set_editor_property("light_color", u.Color(255, 244, 232, 255))
     key.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     key.light_component.set_editor_property("cast_shadows", True)
     try:
-        key.light_component.set_editor_property("light_source_angle", 2.6)
+        key.light_component.set_editor_property("light_source_angle", 2.0)
     except Exception:
         pass
 
     for lname, lloc, tgt, inten, col, sw, sh in [
-        ("Studio_CoolFill",     u.Vector(360,  380, 190), u.Vector(0,   20, 105), 22.0, u.Color(215, 232, 255, 255), 280.0, 280.0),
-        ("Studio_FrontSoft",    u.Vector(440,  -40, 138), u.Vector(0,  -20, 105), 14.0, u.Color(255, 248, 240, 255), 280.0, 280.0),
-        ("Studio_BackdropWash", u.Vector(140,    0, 240), u.Vector(-460, 0, 150), 28.0, u.Color(185, 204, 230, 255), 720.0, 480.0),
-        ("Studio_RimL",         u.Vector(-240, -340, 250), u.Vector(0,  -40, 115), 52.0, u.Color(225, 238, 255, 255), 280.0, 280.0),
-        ("Studio_RimR",         u.Vector(-240,  420, 250), u.Vector(0,  180, 115), 52.0, u.Color(255, 242, 224, 255), 280.0, 280.0),
-        ("Studio_BackKey",      u.Vector(280,  420, 220), u.Vector(0,  380, 105), 32.0, u.Color(255, 246, 236, 255), 280.0, 280.0),
-        ("Studio_WalkKey",      u.Vector(280, -420, 220), u.Vector(0, -380, 100), 30.0, u.Color(255, 246, 236, 255), 280.0, 280.0),
-        ("Studio_ActionKey",    u.Vector(280, -610, 220), u.Vector(0, -570, 105), 30.0, u.Color(255, 246, 236, 255), 280.0, 280.0),
+        ("Studio_CoolFill",     u.Vector(360,  380, 190), u.Vector(0,   20, 105), 16.0, u.Color(210, 228, 255, 255), 240.0, 240.0),
+        ("Studio_FrontSoft",    u.Vector(440,  -40, 138), u.Vector(0,  -20, 105),  5.5, u.Color(255, 248, 240, 255), 240.0, 240.0),
+        ("Studio_BackdropWash", u.Vector(140,    0, 240), u.Vector(-460, 0, 150), 10.0, u.Color(185, 204, 230, 255), 720.0, 480.0),
+        ("Studio_RimL",         u.Vector(-240, -340, 250), u.Vector(0,  -40, 115), 48.0, u.Color(225, 238, 255, 255), 240.0, 240.0),
+        ("Studio_RimR",         u.Vector(-240,  420, 250), u.Vector(0,  180, 115), 48.0, u.Color(255, 242, 224, 255), 240.0, 240.0),
+        ("Studio_BackKey",      u.Vector(280,  420, 220), u.Vector(0,  380, 105), 26.0, u.Color(255, 246, 236, 255), 240.0, 240.0),
+        ("Studio_WalkKey",      u.Vector(280, -420, 220), u.Vector(0, -380, 100), 26.0, u.Color(255, 246, 236, 255), 240.0, 240.0),
+        ("Studio_ActionKey",    u.Vector(280, -610, 220), u.Vector(0, -570, 105), 26.0, u.Color(255, 246, 236, 255), 240.0, 240.0),
     ]:
         rl = u.EditorLevelLibrary.spawn_actor_from_class(u.RectLight, lloc, u.MathLibrary.find_look_at_rotation(lloc, tgt))
         rl.set_actor_label(lname)
@@ -949,8 +984,8 @@ def setup_clean_studio_v2(ue_mats):
     sky.set_actor_label("Studio_SkyLight")
     sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_CAPTURED_SCENE)
     sky.light_component.set_editor_property("real_time_capture", False)
-    sky.light_component.set_editor_property("intensity", 0.82)
-    sky.light_component.set_editor_property("light_color", u.Color(220, 232, 248, 255))
+    sky.light_component.set_editor_property("intensity", 0.50)
+    sky.light_component.set_editor_property("light_color", u.Color(218, 230, 248, 255))
 
     ppv = u.EditorLevelLibrary.spawn_actor_from_class(u.PostProcessVolume, u.Vector(0, 0, 100), u.Rotator(0, 0, 0))
     ppv.set_actor_label("Studio_PostProcess")
@@ -963,9 +998,9 @@ def setup_clean_studio_v2(ue_mats):
     s.set_editor_property("override_auto_exposure_max_brightness", True)
     s.set_editor_property("auto_exposure_max_brightness", 1.0)
     s.set_editor_property("override_auto_exposure_bias", True)
-    s.set_editor_property("auto_exposure_bias", 0.42)
+    s.set_editor_property("auto_exposure_bias", 0.24)
     s.set_editor_property("override_bloom_intensity", True)
-    s.set_editor_property("bloom_intensity", 0.18)
+    s.set_editor_property("bloom_intensity", 0.16)
     ppv.set_editor_property("settings", s)
 
 
@@ -1013,7 +1048,7 @@ class UE5ShowcaseCaptureV2:
         pps.set_editor_property("override_auto_exposure_max_brightness", True)
         pps.set_editor_property("auto_exposure_max_brightness", 1.0)
         pps.set_editor_property("override_auto_exposure_bias", True)
-        pps.set_editor_property("auto_exposure_bias", 0.42)
+        pps.set_editor_property("auto_exposure_bias", 0.24)
         self.cap.set_editor_property("post_process_settings", pps)
 
         self.render_dir.mkdir(parents=True, exist_ok=True)

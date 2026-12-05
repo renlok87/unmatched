@@ -22,24 +22,24 @@ RAW_CENTER_Y = -0.0057
 RAW_FLOOR_Z = 0.0511
 SCALE = 1.9181
 
-# Empirically measured from tripo_part_5 (Head: Z=[1.540, 1.820], nose=(+0.0029, -0.1127, 1.6461))
+# V45 CC0 Studio Realistic Male Head calibrated 1:1 to dracula-front.png (concept_grid_dracula.png)
 FACE_LANDMARKS = {
-    "neck_base":    Vector(( 0.000,  0.008, 1.485)),
-    "head_pivot":   Vector(( 0.000,  0.002, 1.568)),
-    "head_top":     Vector(( 0.000,  0.002, 1.820)),
-    "jaw_pivot":    Vector(( 0.000, -0.014, 1.592)),
-    "nose_tip":     Vector(( 0.000, -0.113, 1.646)),
-    "mouth_center": Vector(( 0.000, -0.088, 1.613)),
-    "eye_l":        Vector(( 0.0300, -0.0628, 1.6772)),
-    "eye_r":        Vector((-0.0300, -0.0628, 1.6772)),
+    "neck_base":    Vector(( 0.000,  0.004, 1.485)),
+    "head_pivot":   Vector(( 0.000,  0.004, 1.568)),
+    "head_top":     Vector(( 0.000,  0.004, 1.772)),
+    "jaw_pivot":    Vector(( 0.000, -0.042, 1.596)),
+    "nose_tip":     Vector(( 0.000, -0.098, 1.648)),
+    "mouth_center": Vector(( 0.000, -0.080, 1.6114)),
+    "eye_l":        Vector(( 0.0283, -0.0628, 1.6772)),
+    "eye_r":        Vector((-0.0283, -0.0628, 1.6772)),
 }
 
-# Pixel-verified from calib_dracula.png (1086x1448, bottom-up Y)
+# Pixel-verified 1:1 from concept_grid_dracula.png (1086x1448, bottom-up Y: pupils x=518/562 y=1320, nose y=1291, mouth y=1273, chin y=1244)
 PROJ_CALIB = {
     "cx": 540.0,
-    "cy_eye": 1321.0,
-    "sx": 700.0,
-    "sz": 685.0,
+    "cy_eye": 1320.0,
+    "sx": 777.0,
+    "sz": 740.0,
 }
 
 

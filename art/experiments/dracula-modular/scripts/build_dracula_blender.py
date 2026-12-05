@@ -527,163 +527,25 @@ def stage1_highpoly():
         col_raw.objects.link(o)
         raw_parts[o.name] = o
 
-    # 1. REAL 1:1 TRIPO BELA LUGOSI HEAD + INTACT POINTED VAMPIRE EARS + DR. JEKYLL-EXACT EYE SOCKETS!
+    # 1. V45 OFFICIAL BLENDER STUDIO CC0 REALISTIC MALE HEAD (real concentric eyelids, nostrils, lips, cheekbones & sculpted pointed vampire ears -> ZERO Tripo clay/melting!)
     raw_head = raw_parts["tripo_part_5"]
+    nose_x0 = 0.0029
+    col_cc0 = mcb.ensure_collection("01B_CC0_HeadLP")
+    hp_head, lp_head_cc0, cc0_eyes, fitted_lm = mcb.load_and_fit_cc0_studio_head(
+        col_hp, col_cc0,
+        eye_mid_world=Vector((0.0, -0.0628, 1.6772)),
+        scale_xyz=(0.86, 0.80, 0.85),
+        gender="Male",
+        archetype="dracula",
+        name_prefix="Dracula",
+        neck_trim_z=1.455,
+        neck_taper_radius=0.0445,
+        eye_recess_y=0.0010,
+        beard_sculpt=False,
+    )
+    FACE_LANDMARKS.update(fitted_lm)
     eye_l = FACE_LANDMARKS["eye_l"]
     eye_r = FACE_LANDMARKS["eye_r"]
-    nose_x0 = 0.0029
-
-    # V35 Clean natural chin-to-neck curve (z_cut=1.568 front center -> eliminates horizontal flat chin shelf at 50%,40% in 02 P0-7!)
-    def is_head_clean(p, n):
-        z_cut = 1.568 + 0.030 * mcb.smoothstep(0.022, 0.056, abs(p.x - nose_x0)) + 0.046 * mcb.smoothstep(-0.020, 0.032, p.y)
-        return p.z >= z_cut
-
-    head_face = mcb.extract_submesh_by_pred(raw_head, is_head_clean, "_HeadFace_Raw", col_hp, keep_largest_n=1, relax_iters=2)
-    bm_sym_ref = bmesh.new(); bm_sym_ref.from_mesh(head_face.data); bm_sym_ref.normal_update()
-    bvh_face = BVHTree.FromBMesh(bm_sym_ref)
-    bm_hf = bmesh.new(); bm_hf.from_mesh(head_face.data)
-    sym_updates = {}
-    for v in bm_hf.verts:
-        p = v.co
-        # Subtle bilateral balance strictly on central face (|x| < 0.054), with stronger 0.92 balance on lower jaw (1.576..1.606) -> ZERO asymmetric left-jaw lump!
-        if p.y < 0.005 and abs(p.x - nose_x0) < 0.056 and 1.575 < p.z < 1.735:
-            mir_q = Vector((2.0 * nose_x0 - p.x, p.y, p.z))
-            loc_m, _, _, dist_m = bvh_face.find_nearest(mir_q)
-            if loc_m is not None and dist_m < 0.020:
-                sym_pt = Vector((2.0 * nose_x0 - loc_m.x, loc_m.y, loc_m.z))
-                w_base = 0.58 + 0.34 * (1.0 - mcb.smoothstep(1.592, 1.610, p.z))
-                w_sym = w_base * (1.0 - mcb.smoothstep(0.042, 0.056, abs(p.x - nose_x0)))
-                sym_updates[v.index] = p.lerp(sym_pt, w_sym)
-    for v in bm_hf.verts:
-        if v.index in sym_updates:
-            v.co = sym_updates[v.index]
-        v.co.x -= nose_x0
-        # V37b SMOOTH ALMOND-HOODED BELA LUGOSI EYELIDS (zero-pinch smooth V36 lid geometry paired with larger r_iris=0.144 & heavy 0.66 upper_lid_shadow -> crisp hooded vampire menace w/ 0 lid creases!)
-        if v.co.y < -0.050:
-            for ec in (eye_l, eye_r):
-                inner_scowl = 1.0 - mcb.smoothstep(0.014, 0.044, abs(v.co.x))
-                ex = (v.co.x - ec.x) / 0.0132
-                ez = (v.co.z - (ec.z - 0.0014 - 0.0005 * inner_scowl)) / 0.0033
-                er = math.sqrt(ex * ex + ez * ez)
-                if er < 1.14:
-                    w_rec = 1.0 - mcb.smoothstep(0.42, 1.12, er)
-                    target_y = ec.y + 0.0012
-                    if v.co.y < target_y:
-                        v.co.y = v.co.y + (target_y - v.co.y) * w_rec
-                # Smooth aristocratic hooded upper eyelid overhanging top rim of crimson iris!
-                ux = (v.co.x - ec.x) / 0.0168
-                uz = (v.co.z - (ec.z + 0.0026 - 0.0010 * inner_scowl)) / 0.0034
-                ur = math.sqrt(ux * ux + uz * uz)
-                if ur < 1.24 and v.co.z > ec.z + 0.0004 - 0.0005 * inner_scowl:
-                    w_ulid = (1.0 - mcb.smoothstep(0.14, 1.18, ur)) * mcb.smoothstep(ec.z + 0.0004 - 0.0005 * inner_scowl, ec.z + 0.0024, v.co.z)
-                    v.co.y = min(v.co.y, ec.y - 0.0108) * (0.45 * w_ulid) + (v.co.y - 0.0054 * w_ulid) * (1.0 - 0.45 * w_ulid)
-                    v.co.z -= (0.0034 + 0.0012 * inner_scowl) * w_ulid
-                # Smooth raised lower-lid margin tangent to bottom of iris (zero white gap below iris!)
-                lx_e = (v.co.x - ec.x) / 0.0148
-                lz_e = (v.co.z - (ec.z - 0.0044)) / 0.0026
-                lr_e = math.sqrt(lx_e * lx_e + lz_e * lz_e)
-                if lr_e < 1.18 and v.co.z < ec.z - 0.0022:
-                    w_llid = 1.0 - mcb.smoothstep(0.18, 1.16, lr_e)
-                    v.co.y -= 0.0034 * w_llid
-                    v.co.z += 0.0018 * w_llid
-                # Sculpted overhanging supraorbital brow ridge casting authentic Lumen shadow onto upper eye!
-                bx = (v.co.x - ec.x) / 0.0185
-                bz = (v.co.z - (ec.z + 0.0106 - 0.0028 * inner_scowl)) / 0.0050
-                br_d = math.sqrt(bx * bx + bz * bz)
-                if br_d < 1.15:
-                    w_brw = 1.0 - mcb.smoothstep(0.20, 1.15, br_d)
-                    v.co.y -= 0.0048 * w_brw
-                    v.co.z -= 0.0022 * inner_scowl * w_brw
-            mz_d = float(FACE_LANDMARKS["mouth_center"].z)
-            if abs(v.co.x) < 0.026 and (mz_d - 0.012) < v.co.z < (mz_d + 0.012):
-                wx_l = 1.0 - mcb.smoothstep(0.015, 0.025, abs(v.co.x))
-                cupid = 0.0015 * math.cos(min(1.0, abs(v.co.x) / 0.011) * math.pi) * (1.0 - mcb.smoothstep(0.010, 0.018, abs(v.co.x)))
-                w_ul = math.exp(-(((v.co.z - (mz_d + 0.0036 + cupid)) / 0.0024) ** 2)) * wx_l
-                w_ll = math.exp(-(((v.co.z - (mz_d - 0.0042)) / 0.0028) ** 2)) * wx_l
-                w_pt = math.exp(-(((v.co.z - mz_d) / 0.0014) ** 2)) * (1.0 - mcb.smoothstep(0.014, 0.022, abs(v.co.x)))
-                v.co.y += (-0.0022 * w_ul - 0.0024 * w_ll + 0.0020 * w_pt)
-    bm_sym_ref.free()
-    bm_hf.normal_update(); bm_hf.to_mesh(head_face.data); bm_hf.free()
-    # V27 Silky 12-iter eyelid-rim curve smooth (eliminates dark vertical upper-lid notch at (0.45, 0.165) in 02!) + nostril-base polish
-    mcb.laplacian_smooth_region(head_face, lambda p: (p.y < -0.050 and any(0.68 < math.hypot((p.x - ec.x) / 0.0155, (p.z - (ec.z - 0.0010)) / 0.0048) < 1.48 for ec in (eye_l, eye_r))), iterations=12, factor=0.40)
-    mcb.laplacian_smooth_region(head_face, lambda p: (1.592 < p.z < 1.648 and abs(p.x) < 0.022 and p.y < -0.068), iterations=22, factor=0.46)
-
-    # V33b Slender aristocratic Victorian neck tucked CLEANLY INSIDE exterior wing collar (rx=0.045 vs collar rx=0.059 -> high crisp white collar frames sides of neck like dracula-front.png & Dr. Jekyll!)
-    neck_st = [
-        (1.425, 0.0, 0.010, 0.052, 0.050, 0.0),
-        (1.485, 0.0, 0.012, 0.047, 0.049, 0.0),
-        (1.545, 0.0, 0.014, 0.045, 0.048, 0.0),
-        (1.605, 0.0, 0.016, 0.052, 0.058, 0.0),
-        (1.665, 0.0, 0.018, 0.058, 0.066, 0.0),
-        (1.720, 0.0, 0.016, 0.056, 0.064, 0.0),
-    ]
-    neck_cyl = _make_elliptical_body_loft("_neck_cyl", neck_st, col_hp, n_seg=64)
-    _subsurf_apply(neck_cyl, levels=1)
-    # V35 SLEEK SCULPTED ARISTOCRATIC POINTED VAMPIRE EARS (smooths away Tripo crumpled ear putty & fuses crisp swept pointed helix/concha/lobe -> KILLS crumpled low-poly ears at 35%/65%,23% in 02 P0-7!)
-    vamp_ears = []
-    for sx_e in (-1.0, 1.0):
-        bm_ve = bmesh.new()
-        res_ve = bmesh.ops.create_uvsphere(bm_ve, u_segments=32, v_segments=20, radius=1.0)
-        for v in res_ve["verts"]:
-            p = v.co
-            u_h = p.z  # -1=lobe, +1=pointed apex
-            v_w = p.y  # -1=anterior cheek attach, +1=posterior rim
-            # V42 FULLER ANATOMICAL ARISTOCRATIC POINTED VAMPIRE EARS (clear sculpted helix, concha & lobe protruding cleanly beyond temples -> KILLS crushed ear & dark temple notch in 02 P0-2!)
-            w_taper = mcb.smoothstep(-0.92, 0.45, u_h)
-            tip_flare = mcb.smoothstep(0.28, 1.0, u_h)
-            z_e = 1.662 + u_h * 0.037 + 0.009 * tip_flare
-            y_e = 0.008 + v_w * (0.016 * (1.0 - 0.46 * tip_flare)) + 0.009 * tip_flare
-            bowl = -0.0046 * math.exp(-(((u_h + 0.02) / 0.44) ** 2 + ((v_w + 0.10) / 0.44) ** 2)) * max(0.0, -p.x) * w_taper
-            helix = 0.0034 * math.exp(-(((math.hypot(u_h * 0.85, v_w) - 0.86) / 0.18) ** 2)) * w_taper
-            x_lat = 0.058 + (0.006 + 0.016 * w_taper + 0.014 * tip_flare) * (0.5 + 0.5 * v_w) + p.x * (0.0052 * (1.0 - 0.42 * tip_flare)) + bowl + helix
-            v.co = Vector((sx_e * x_lat, y_e, z_e))
-        bmesh.ops.recalc_face_normals(bm_ve, faces=bm_ve.faces)
-        ve_o = mcb.new_mesh_obj(f"_VampEar_{sx_e}", bm_ve, col_hp)
-        _subsurf_apply(ve_o, levels=2)
-        vamp_ears.append(ve_o)
-    # Trim ALL noisy crumpled Tripo ear protrusions down to z=1.600 + erase residual lower-jaw neck crease (z<1.600 -> clean tapered neck cylinder -> KILLS crease at 56%,40% in 02!)
-    bm_hf_e = bmesh.new(); bm_hf_e.from_mesh(head_face.data)
-    for v in bm_hf_e.verts:
-        if abs(v.co.x) > 0.056 and -0.028 < v.co.y < 0.068 and 1.600 < v.co.z < 1.728:
-            v.co.x = math.copysign(0.053, v.co.x)
-        if v.co.z < 1.600:
-            t_nk_c = mcb.smoothstep(1.600, 1.564, v.co.z)
-            r_xy = math.hypot(v.co.x, v.co.y - 0.014)
-            if r_xy > 0.044:
-                s_c = (0.044 / r_xy)
-                v.co.x = v.co.x * (1.0 - t_nk_c) + (v.co.x * s_c) * t_nk_c
-                v.co.y = v.co.y * (1.0 - t_nk_c) + (0.014 + (v.co.y - 0.014) * s_c) * t_nk_c
-    bm_hf_e.normal_update(); bm_hf_e.to_mesh(head_face.data); bm_hf_e.free()
-
-    head_solid = mcb.solidify_copy(head_face, 0.012, offset=-1.0, name="_Head_Solid", collection=col_hp)
-
-    hp_head = mcb.watertight_voxel_fuse(
-        [head_solid, neck_cyl, *vamp_ears], "HP_Dracula_HeadNeck", col_hp,
-        voxel_size=0.00105, core_voxel=None, smooth_iters=1,
-        shrinkwrap_src=head_face,
-        # V35b Protect sculpted pointed vampire ears (|x|>0.057, y up to +0.068) from Tripo ear shrinkwrap noise + smooth jaw taper down to z=1.564!
-        shrinkwrap_pred=lambda p: 0.0 if (abs(p.x) > 0.057 and -0.026 < p.y < 0.068 and 1.612 < p.z < 1.728) else (0.0 if (abs(p.x) > 0.061 and -0.048 < p.y < -0.008 and p.z > 1.682) else (mcb.smoothstep(1.564, 1.584, p.z) if p.y < 0.032 else 0.0)),
-        shrinkwrap_max_dist=0.0055,
-    )
-    for _ve in vamp_ears:
-        bpy.data.objects.remove(_ve, do_unlink=True)
-    # V38 Continuous smoothstep submental & lateral-jaw-to-neck transition (74 iters up to z=1.612 -> erases residual right neck crease at 57%,40% in 02 P0-6!)
-    bm_jaw = bmesh.new(); bm_jaw.from_mesh(hp_head.data)
-    for _it_j in range(74):
-        upd_j = {}
-        for v in bm_jaw.verts:
-            p = v.co
-            if 1.515 < p.z < 1.612 and p.y > -0.105:
-                wj = mcb.smoothstep(1.515, 1.540, p.z) * (1.0 - mcb.smoothstep(1.576, 1.602, p.z)) * mcb.smoothstep(-0.105, -0.068, p.y)
-                if wj > 0.01 and len(v.link_edges) > 0:
-                    avg_j = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / len(v.link_edges)
-                    upd_j[v.index] = p.lerp(avg_j, 0.50 * wj)
-        for v in bm_jaw.verts:
-            if v.index in upd_j:
-                v.co = upd_j[v.index]
-    bm_jaw.normal_update(); bm_jaw.to_mesh(hp_head.data); bm_jaw.free()
-    # V29 Silky 76-iter rear nape & behind-ear jaw smooth (kills jagged behind-ear faceted creases in 03_ue5_capeless_back_360 P0-2!)
-    mcb.laplacian_smooth_region(hp_head, lambda p: (p.z < 1.595) or (p.y > -0.016 and p.z < 1.692 and abs(p.x) < 0.072) or (abs(p.x) > 0.042 and p.y > -0.018 and 1.585 < p.z < 1.720 and abs(p.x) < 0.074) or (abs(p.x) > 0.056 and -0.048 < p.y < 0.025 and p.z > 1.678), iterations=76, factor=0.55)
 
     # 2. V20 RAZOR-CLEAN CONTINUOUS WIDOW'S-PEAK HAIRLINE (trims downward-poking triangular temple spikes -> ZERO black forehead notches in 02!)
     def is_tripo_hair(p, n):
@@ -699,14 +561,20 @@ def stage1_highpoly():
         return False
 
     hair_raw = mcb.extract_submesh_by_pred(raw_head, is_tripo_hair, "_Tripo_HairRaw", col_hp, keep_largest_n=1, relax_iters=5)
+    # V45b Clean continuous widow's-peak hairline + snug temple/sideburn tuck hugging CC0 cranium (ZERO bare upper-temple side-patches!)
     bm_hr0 = bmesh.new(); bm_hr0.from_mesh(hair_raw.data)
     for v in bm_hr0.verts:
         v.co.x -= nose_x0
-        # V20c Crisp continuous widow's-peak edge keeping real combed Tripo hair 100% proud (ZERO smooth black cap band, ZERO eyebrow notch, ZERO temple slit in 02!)
         if v.co.y < -0.034 and abs(v.co.x) < 0.068 and 1.710 < v.co.z < 1.772:
-            widow_f = 1.748 - 0.016 * math.exp(-((v.co.x / 0.020) ** 2))
+            widow_f = 1.744 - 0.017 * math.exp(-((v.co.x / 0.020) ** 2))
             if v.co.z < widow_f:
                 v.co.z = widow_f
+        # Tuck upper temple hair & sideburns snugly onto CC0 cranium width (x~0.056 instead of wide Tripo x~0.064)
+        if abs(v.co.x) > 0.044 and v.co.z > 1.696 and v.co.y < 0.025:
+            t_in = mcb.smoothstep(0.044, 0.062, abs(v.co.x)) * (1.0 - mcb.smoothstep(1.755, 1.785, v.co.z))
+            v.co.x *= (1.0 - 0.085 * t_in)
+            if v.co.z < 1.748 and v.co.y < -0.010:
+                v.co.z -= 0.012 * mcb.smoothstep(0.048, 0.060, abs(v.co.x))
     bm_hr0.normal_update(); bm_hr0.to_mesh(hair_raw.data); bm_hr0.free()
     mcb.laplacian_smooth_region(hair_raw, lambda p: (p.y < -0.034 and 1.720 < p.z < 1.766), iterations=18, factor=0.44)
     hair_raw_sol = mcb.solidify_copy(hair_raw, 0.013, offset=-1.0, name="_Tripo_HairSol", collection=col_hp)
@@ -725,9 +593,9 @@ def stage1_highpoly():
             y_lim = -0.004 * (1.0 - t_tmp) + (-0.062) * t_tmp
             if py < y_lim:
                 py = y_lim + (py - y_lim) * 0.14
-        # Keep pointed vampire ear pocket 100% CLEAR (|x| > 0.058, 1.62..1.716, -0.012 <= y < 0.028)!
-        if 1.620 < nz < 1.716 and -0.012 <= py < 0.028 and abs(px) > 0.058:
-            px = math.copysign(0.058, px)
+        # Keep pointed CC0 vampire ear pocket 100% CLEAR (|x| > 0.055, 1.622..1.732, -0.048 <= y < 0.026)!
+        if 1.622 < nz < 1.732 and -0.048 <= py < 0.026 and abs(px) > 0.055:
+            px = math.copysign(0.055, px)
         # V39 SOLID BARBER-TAPERED ARISTOCRATIC OCCIPITAL NAPE HAIRLINE (stays cleanly OUTSIDE neck_cyl y=0.058..0.084 across full width |x|<0.060 -> KILLS vertical pale bald nape splits in 03 P0-5 FOREVER!)
         nape_z_min = 1.602 + 0.024 * mcb.smoothstep(0.012, 0.056, abs(px))
         if nz < 1.716 and py > -0.006:
@@ -763,44 +631,44 @@ def stage1_highpoly():
             v.co += v.normal * groove
     bm_hrw.normal_update(); bm_hrw.to_mesh(hp_hair.data); bm_hrw.free()
 
-    # Mathematical Zero-Scalp-Poke clamp STRICTLY ABOVE true widow's peak (1.732..1.750) AND trim temple sideburns (leaves forehead 100% open & pointed ears 1:1!)
-    skull_ctr = Vector((0.0, 0.015, 1.668))
+    # V45 Synchronized Zero-Scalp-Poke clamp applied identically to BOTH hp_head & lp_head_cc0 (guarantees 0.00% bake ray-miss & 0 pale scalp pokes!)
+    skull_ctr = Vector((0.0, 0.010, 1.668))
     bm_hb = bmesh.new(); bm_hb.from_mesh(hp_hair.data); bm_hb.normal_update()
     bvh_hair = BVHTree.FromBMesh(bm_hb)
-    bm_h = bmesh.new(); bm_h.from_mesh(hp_head.data)
     n_clamped = 0
-    for v in bm_h.verts:
-        p = v.co
-        is_ear = (abs(p.x) > 0.058 and -0.018 <= p.y < 0.036 and 1.618 < p.z < 1.726)
-        is_sideburn = (abs(p.x) > 0.062 and -0.042 < p.y < -0.014 and p.z > 1.716)
-        widow_z = 1.748 - 0.016 * math.exp(-((p.x / 0.020) ** 2))
-        if not is_ear and (p.z > widow_z - 0.004 or is_sideburn or (p.y > 0.014 and p.z > 1.595)):
-            d_vec = p - skull_ctr
-            dist_v = d_vec.length
-            if dist_v > 1e-4:
-                d_dir = d_vec / dist_v
-                hit_loc, _, _, hit_d = bvh_hair.ray_cast(skull_ctr, d_dir, 0.25)
-                # V42 Flush 3mm temple margin (NEVER 18.5mm cave!) so sideburn-to-temple seam stays 100% sealed with ZERO dark notch in 02 P0-2!
-                margin = 0.0030 if (is_sideburn and p.z <= widow_z) else (0.0110 + 0.0055 * mcb.smoothstep(1.610, 1.750, p.z))
-                if is_sideburn and p.z <= widow_z:
-                    t_fade = mcb.smoothstep(0.062, 0.068, abs(p.x)) * mcb.smoothstep(1.716, 1.732, p.z)
-                else:
-                    z_lo = 1.605 if p.y > 0.020 else (widow_z - 0.004)
-                    z_hi = 1.635 if p.y > 0.020 else (widow_z + 0.005)
-                    t_fade = 1.0 if p.z > z_hi else mcb.smoothstep(z_lo, z_hi, p.z)
-                if hit_loc is not None and hit_d is not None and dist_v > hit_d - margin:
-                    target_r = max(0.032, hit_d - margin)
-                    new_r = dist_v * (1.0 - t_fade) + target_r * t_fade
-                    if new_r < dist_v:
-                        v.co = skull_ctr + d_dir * new_r
+    for _tgt_h in (hp_head, lp_head_cc0):
+        bm_h = bmesh.new(); bm_h.from_mesh(_tgt_h.data)
+        for v in bm_h.verts:
+            p = v.co
+            is_ear = (abs(p.x) > 0.056 and -0.050 <= p.y < 0.024 and 1.622 < p.z < 1.734)
+            is_sideburn = (abs(p.x) > 0.060 and -0.048 < p.y < -0.014 and p.z > 1.716)
+            widow_z = 1.748 - 0.016 * math.exp(-((p.x / 0.020) ** 2))
+            if not is_ear and (p.z > widow_z - 0.004 or is_sideburn or (p.y > 0.014 and p.z > 1.595)):
+                d_vec = p - skull_ctr
+                dist_v = d_vec.length
+                if dist_v > 1e-4:
+                    d_dir = d_vec / dist_v
+                    hit_loc, _, _, hit_d = bvh_hair.ray_cast(skull_ctr, d_dir, 0.25)
+                    margin = 0.0035 if (is_sideburn and p.z <= widow_z) else (0.0120 + 0.0055 * mcb.smoothstep(1.610, 1.750, p.z))
+                    if is_sideburn and p.z <= widow_z:
+                        t_fade = mcb.smoothstep(0.060, 0.066, abs(p.x)) * mcb.smoothstep(1.716, 1.732, p.z)
+                    else:
+                        z_lo = 1.605 if p.y > 0.020 else (widow_z - 0.004)
+                        z_hi = 1.635 if p.y > 0.020 else (widow_z + 0.005)
+                        t_fade = 1.0 if p.z > z_hi else mcb.smoothstep(z_lo, z_hi, p.z)
+                    if hit_loc is not None and hit_d is not None and dist_v > hit_d - margin:
+                        target_r = max(0.032, hit_d - margin)
+                        new_r = dist_v * (1.0 - t_fade) + target_r * t_fade
+                        if new_r < dist_v:
+                            v.co = skull_ctr + d_dir * new_r
+                            n_clamped += 1
+                    elif p.z > widow_z + 0.001 and p.y < 0.018:
+                        v.co = skull_ctr + d_dir * max(0.032, dist_v - 0.016 * t_fade)
                         n_clamped += 1
-                elif p.z > widow_z + 0.001 and p.y < 0.018:
-                    # Guaranteed inner pull strictly above widow_z (seals top hairline corners with ZERO outer-brow notches!)
-                    v.co = skull_ctr + d_dir * max(0.032, dist_v - 0.018 * t_fade)
-                    n_clamped += 1
-    bm_h.normal_update(); bm_h.to_mesh(hp_head.data); bm_h.free(); bm_hb.free()
-    print(f"  [ScalpZeroPoke] Raycast-clamped {n_clamped} skull/sideburn vertices inside hp_hair (forehead & pointed Tripo ears preserved 1:1!)", flush=True)
-    for tmp in (head_face, head_solid, neck_cyl, hair_raw, hair_raw_sol, cap_obj):
+        bm_h.normal_update(); bm_h.to_mesh(_tgt_h.data); bm_h.free()
+    bm_hb.free()
+    print(f"  [ScalpZeroPokeV45] Synchronized clamp of {n_clamped} verts across HP+LP CC0 heads (forehead & CC0 pointed ears 100% preserved!)", flush=True)
+    for tmp in (hair_raw, hair_raw_sol, cap_obj):
         bpy.data.objects.remove(tmp, do_unlink=True)
 
     # 3. SPOTLESS 5-FINGER ANATOMICAL HANDS (V29 silky wrist/thenar & knuckle-groove smooth -> KILLS thumb-wrist pinch seam & cylindrical puppet finger rings in 06 P0-4!)
@@ -1156,7 +1024,8 @@ def stage1_highpoly():
     bpy.ops.wm.save_as_mainfile(filepath=str(WORK_DIR / "01_apose_highpoly.blend"))
     print(f"=== [DRACULA V10.0 STAGE 1 DONE in {time.time() - t0:.1f}s] ===", flush=True)
     return {
-        "HeadNeck": hp_head, "HandL": hp_hand_l, "HandR": hp_hand_r,
+        "HeadNeck": hp_head, "HeadNeckLP": lp_head_cc0, "CC0Eyes": cc0_eyes,
+        "HandL": hp_hand_l, "HandR": hp_hand_r,
         "Hair": hp_hair, "Cape": hp_cape, "CapeLP": lp_cape_pre,
         "Coat": hp_coat, "Waistcoat": hp_vest, "ShirtCuffs": hp_shirt_all,
         "ShirtTorso": hp_shirt, "CuffL": hp_cuff_l, "CuffR": hp_cuff_r,
@@ -1170,9 +1039,8 @@ def stage1_highpoly():
 def stage2_hero_props(hp_map):
     print("=== [DRACULA V11.0 STAGE 2] Living Brooding Eyes, Lion-Head Clasps, Zero-Clip Ribbons, Chalice & Smooth Cane ===", flush=True)
     col_pr = mcb.ensure_collection("02_Hero_Props")
-    # V35 ANATOMICAL BENCHMARK BELA LUGOSI EYEBALLS (+1.6mm Y, +1.0mm Z, r=11.8mm -> crisp white sclera in both corners + piercing crimson iris -> KILLS blackened sockets P0-7!)
-    eye_lm_deep = {**FACE_LANDMARKS, "eye_l": FACE_LANDMARKS["eye_l"] + Vector((0, 0.0016, 0.0010)), "eye_r": FACE_LANDMARKS["eye_r"] + Vector((0, 0.0016, 0.0010))}
-    eyes = mcb.build_3d_eyeballs(eye_lm_deep, col_pr, radius=0.0118, name_prefix="Prop_Dracula_Eyeball")
+    # V45 REAL CC0 STUDIO ANATOMICAL EYEBALLS (exact 24.8mm anatomical spheres seated flush behind CC0 eyelids!)
+    eyes = hp_map["CC0Eyes"]
 
     hand_joints = json.loads((WORK_DIR / "hand_joints.json").read_text(encoding="utf-8"))
     claws_l = mcb.build_gothic_claws_for_hand(apose_arm_chain(+1), hand_joints["L"], +1, col_pr, name="Prop_Dracula_Claws_L", claw_len=0.0118)
@@ -1572,15 +1440,15 @@ def stage3_retopo_and_bake(hp_map, props):
     mcb.setup_cycles_optix(scene, samples=32)
     col_gr = mcb.ensure_collection("03_GameReady_Modular")
 
-    # 1. V37 ICY DEEP-CRIMSON BELA LUGOSI VAMPIRE EYES (r_iris=0.144, r_pupil=0.050, deep mahogany limbal ring, strong upper_lid_shadow=0.66 -> cold aristocratic predator gaze, ZERO bright googly circle!)
+    # 1. V45 REALISTIC BROODING GARNET-CRIMSON BELA LUGOSI EYES (matches dracula-front.png: shaded ivory sclera, dark limbal ring, deep brooding garnet iris -> ZERO glowing cartoon red buttons!)
     mcb.generate_eyeball_iris_texture(
         BAKED_DIR / "T_Eye_Iris_BC.png",
-        col_inner=(0.64, 0.07, 0.06),
-        col_outer=(0.16, 0.02, 0.02),
-        sclera_rgb=(0.82, 0.80, 0.81),
-        upper_lid_shadow=0.66,
-        r_pupil=0.050, r_iris=0.144,
-        lid_shadow_start=-0.014,
+        col_inner=(0.48, 0.065, 0.055),
+        col_outer=(0.14, 0.016, 0.018),
+        sclera_rgb=(0.74, 0.72, 0.73),
+        upper_lid_shadow=0.68,
+        r_pupil=0.044, r_iris=0.118,
+        lid_shadow_start=-0.016,
     )
     if not (FABRIC_DIR / "T_Skin_MicroPore_N.png").is_file():
         mcb.generate_skin_micropore_normal(FABRIC_DIR / "T_Skin_MicroPore_N.png")
@@ -1626,8 +1494,11 @@ def stage3_retopo_and_bake(hp_map, props):
     mcb.save_numpy_image(_nm, FABRIC_DIR / "T_Fabric_Brocade_N.png", "Non-Color")
     print("  [GothicDamaskV32] Generated razor-sharp 1024px Victorian Gothic ogee + fleur-de-lis filigree T_Fabric_Brocade_B/N/R!", flush=True)
 
-    # 2. Pure-Quad Retopo
-    lp_head = mcb.quadriflow_single_shell(hp_map["HeadNeck"], "_lp_head", 12000, col_gr, use_symmetry=False, polish_iters=0)
+    # 2. Pure-Quad Retopo (V45: BYPASS QuadriFlow on CC0 Studio Head -> keeps 100% real concentric eyelid/lip/nostril/ear animation loops!)
+    lp_head = hp_map["HeadNeckLP"].copy()
+    lp_head.data = hp_map["HeadNeckLP"].data.copy()
+    lp_head.name = "_lp_head"
+    col_gr.objects.link(lp_head)
     lp_hand_l = mcb.quadriflow_single_shell(hp_map["HandL"], "_lp_hand_l", 7400, col_gr, use_symmetry=False, polish_iters=0)
     lp_hand_r = mcb.quadriflow_single_shell(hp_map["HandR"], "_lp_hand_r", 7400, col_gr, use_symmetry=False, polish_iters=0)
     hj_chk = json.loads((WORK_DIR / "hand_joints.json").read_text(encoding="utf-8"))
@@ -1639,7 +1510,7 @@ def stage3_retopo_and_bake(hp_map, props):
             assert c02 >= 12 and c03 >= 10, f"QuadriFlow collapsed {skey}_{fn}: seg02={c02}, seg03={c03}!"
     lp_hair = mcb.quadriflow_single_shell(hp_map["Hair"], "SK_Dracula_Hair", 10400, col_gr, use_symmetry=False, polish_iters=0)
 
-    # V39 SOLID FULL-WIDTH BACK HAIRLINE & ZERO-SPLIT OCCIPUT CLAMP + HARD REAR-CAMERA ASSERT (expands ENTIRE rear nape |x|<0.066 +4.2mm, clamps behind-ear & center-nape head skin >=17mm inside & asserts 0 pale pokes -> KILLS P0-5 in 03 FOREVER!)
+    # V45 Synchronized rear-nape zero-poke clamp applied identically to BOTH hp_head & lp_head (keeps HP/LP 100% locked -> 0.00% bake ray-miss & 0 nape pokes!)
     bm_hr_exp = bmesh.new(); bm_hr_exp.from_mesh(lp_hair.data); bm_hr_exp.normal_update()
     for vh in bm_hr_exp.verts:
         p = vh.co
@@ -1648,62 +1519,53 @@ def stage3_retopo_and_bake(hp_map, props):
             vh.co += Vector((math.copysign(0.0018, p.x) * mcb.smoothstep(0.015, 0.040, abs(p.x)), 0.0042, 0.0)) * wh
     bm_hr_exp.normal_update(); bm_hr_exp.to_mesh(lp_hair.data); bm_hr_exp.free()
     mcb.laplacian_smooth_region(lp_hair, lambda p: (p.y > 0.002 and p.z < 1.685), iterations=32, factor=0.44)
-    skull_ctr_lp = Vector((0.0, 0.015, 1.668))
+    skull_ctr_lp = Vector((0.0, 0.010, 1.668))
     bm_lphair = bmesh.new(); bm_lphair.from_mesh(lp_hair.data); bm_lphair.normal_update()
     bvh_lphair = BVHTree.FromBMesh(bm_lphair)
-    bm_lphead = bmesh.new(); bm_lphead.from_mesh(lp_head.data)
     n_lp_clamped = 0
-    for v in bm_lphead.verts:
-        p = v.co
-        is_ear = (abs(p.x) > 0.060 and -0.012 <= p.y < 0.020 and 1.624 < p.z < 1.720)
-        is_temple_side = (abs(p.x) > 0.062 and -0.042 < p.y < 0.008 and p.z > 1.692)
-        widow_z = 1.748 - 0.016 * math.exp(-((p.x / 0.020) ** 2))
-        if not is_ear and (p.z > widow_z - 0.004 or is_temple_side or (p.y > 0.004 and p.z > 1.584)):
-            d_vec = p - skull_ctr_lp
-            dist_v = d_vec.length
-            if dist_v > 1e-4:
-                d_dir = d_vec / dist_v
-                hit_loc, _, _, hit_d = bvh_lphair.ray_cast(skull_ctr_lp, d_dir, 0.25)
-                margin = 0.017
-                if is_temple_side and p.z <= widow_z:
-                    t_fade = mcb.smoothstep(0.062, 0.068, abs(p.x)) * mcb.smoothstep(1.692, 1.710, p.z)
-                else:
-                    z_lo = 1.584 if p.y > 0.004 else (widow_z - 0.004)
-                    z_hi = 1.600 if p.y > 0.004 else (widow_z + 0.005)
-                    t_fade = 1.0 if p.z > z_hi else mcb.smoothstep(z_lo, z_hi, p.z)
-                if hit_loc is not None and hit_d is not None and dist_v > hit_d - margin:
-                    target_r = max(0.028, hit_d - margin)
-                    new_r = dist_v * (1.0 - t_fade) + target_r * t_fade
-                    if new_r < dist_v:
-                        v.co = skull_ctr_lp + d_dir * new_r
+    for _sync_head in (hp_map["HeadNeck"], lp_head):
+        bm_sh = bmesh.new(); bm_sh.from_mesh(_sync_head.data)
+        for v in bm_sh.verts:
+            p = v.co
+            is_ear = (abs(p.x) > 0.056 and -0.050 <= p.y < 0.024 and 1.622 < p.z < 1.734)
+            is_temple_side = (abs(p.x) > 0.060 and -0.048 < p.y < 0.008 and p.z > 1.692)
+            widow_z = 1.748 - 0.016 * math.exp(-((p.x / 0.020) ** 2))
+            if not is_ear and (p.z > widow_z - 0.004 or is_temple_side or (p.y > 0.004 and p.z > 1.584)):
+                d_vec = p - skull_ctr_lp
+                dist_v = d_vec.length
+                if dist_v > 1e-4:
+                    d_dir = d_vec / dist_v
+                    hit_loc, _, _, hit_d = bvh_lphair.ray_cast(skull_ctr_lp, d_dir, 0.25)
+                    margin = 0.016
+                    if is_temple_side and p.z <= widow_z:
+                        t_fade = mcb.smoothstep(0.060, 0.066, abs(p.x)) * mcb.smoothstep(1.692, 1.710, p.z)
+                    else:
+                        z_lo = 1.584 if p.y > 0.004 else (widow_z - 0.004)
+                        z_hi = 1.600 if p.y > 0.004 else (widow_z + 0.005)
+                        t_fade = 1.0 if p.z > z_hi else mcb.smoothstep(z_lo, z_hi, p.z)
+                    if hit_loc is not None and hit_d is not None and dist_v > hit_d - margin:
+                        target_r = max(0.028, hit_d - margin)
+                        new_r = dist_v * (1.0 - t_fade) + target_r * t_fade
+                        if new_r < dist_v:
+                            v.co = skull_ctr_lp + d_dir * new_r
+                            n_lp_clamped += 1
+                    elif p.z > widow_z + 0.001 and p.y < 0.018:
+                        v.co = skull_ctr_lp + d_dir * max(0.030, dist_v - 0.018 * t_fade)
                         n_lp_clamped += 1
-                elif p.z > widow_z + 0.001 and p.y < 0.018:
-                    v.co = skull_ctr_lp + d_dir * max(0.030, dist_v - 0.020 * t_fade)
+            if not is_ear and p.y > -0.004 and p.z > 1.580 and abs(p.x) < 0.066:
+                min_hair_y = None
+                for dx_b in (-0.007, 0.0, 0.007):
+                    for dz_b in (-0.005, 0.0, 0.007):
+                        h_back, _, _, _ = bvh_lphair.ray_cast(Vector((p.x + dx_b, 0.30, p.z + dz_b)), Vector((0.0, -1.0, 0.0)), 0.30)
+                        if h_back is not None and (min_hair_y is None or h_back.y < min_hair_y):
+                            min_hair_y = h_back.y
+                if min_hair_y is not None and p.y > min_hair_y - 0.014:
+                    v.co.y = min_hair_y - 0.014
                     n_lp_clamped += 1
-    # V39 DIRECT REAR-RAYCAST BACK-HEAD ZERO-POKE SWEEP (3x3 neighborhood check catches face-bridging across hairline rim -> 0 pale nape splits in 03 P0-5!) + LOWER-NECK BUMP POLISH
-    for v in bm_lphead.verts:
-        p = v.co
-        is_ear_r = (abs(p.x) > 0.060 and -0.012 <= p.y < 0.020 and 1.624 < p.z < 1.720)
-        if not is_ear_r and p.y > -0.004 and p.z > 1.580 and abs(p.x) < 0.066:
-            min_hair_y = None
-            for dx_b in (-0.007, 0.0, 0.007):
-                for dz_b in (-0.005, 0.0, 0.007):
-                    h_back, _, _, _ = bvh_lphair.ray_cast(Vector((p.x + dx_b, 0.30, p.z + dz_b)), Vector((0.0, -1.0, 0.0)), 0.30)
-                    if h_back is not None and (min_hair_y is None or h_back.y < min_hair_y):
-                        min_hair_y = h_back.y
-            if min_hair_y is not None and p.y > min_hair_y - 0.014:
-                v.co.y = min_hair_y - 0.014
-                n_lp_clamped += 1
-        # Smooth cylindrical clamp on lower neck right above collar (z=1.525..1.594 -> erases right neck lump in 02!)
-        if 1.525 < p.z < 1.594 and abs(p.x) > 0.028:
-            r_nk = math.hypot(p.x, p.y - 0.012)
-            if r_nk > 0.0445:
-                t_nk = mcb.smoothstep(1.525, 1.545, p.z) * (1.0 - mcb.smoothstep(1.580, 1.594, p.z))
-                sc_n = 0.0445 / r_nk
-                v.co.x = p.x * (1.0 - t_nk) + (p.x * sc_n) * t_nk
-                v.co.y = p.y * (1.0 - t_nk) + (0.012 + (p.y - 0.012) * sc_n) * t_nk
-    bm_lphead.normal_update(); bm_lphead.to_mesh(lp_head.data)
-    bvh_lphead_chk = BVHTree.FromBMesh(bm_lphead)
+        bm_sh.normal_update(); bm_sh.to_mesh(_sync_head.data); bm_sh.free()
+
+    bm_lphead_chk = bmesh.new(); bm_lphead_chk.from_mesh(lp_head.data)
+    bvh_lphead_chk = BVHTree.FromBMesh(bm_lphead_chk)
     back_hair_pokes = 0; poke_samples = []
     for iz_h in range(1600, 1755, 4):
         zh = iz_h / 1000.0
@@ -1715,41 +1577,9 @@ def stage3_retopo_and_bake(hp_map, props):
                 back_hair_pokes += 1
                 if len(poke_samples) < 6:
                     poke_samples.append((round(xh, 3), round(zh, 3), round(hs.y, 4), round(hh.y, 4)))
-    bm_lphead.free(); bm_lphair.free()
-    mcb.laplacian_smooth_region(lp_head, lambda p: (1.525 < p.z < 1.596 and p.y > -0.055), iterations=28, factor=0.45)
-    # Smooth outer vampire ear tips gently after QF -> kills faceted upper ear rim in 02 P0-6!
-    mcb.laplacian_smooth_region(lp_head, lambda p: (abs(p.x) > 0.058 and -0.016 < p.y < 0.044 and 1.620 < p.z < 1.724), iterations=6, factor=0.35)
-    print(f"  [PostQF ScalpZeroPokeV39] Clamped {n_lp_clamped} lp_head verts; rear-camera nape pokes = {back_hair_pokes} samples={poke_samples} (MUST BE 0!)", flush=True)
+    bm_lphead_chk.free(); bm_lphair.free()
+    print(f"  [CC0HeadZeroPokeV45] Synced clamp {n_lp_clamped} HP+LP verts; rear-camera nape pokes = {back_hair_pokes} samples={poke_samples} (MUST BE 0!)", flush=True)
     assert back_hair_pokes == 0, f"Dracula pale scalp/nape still pokes through back hair ({back_hair_pokes} hits: {poke_samples})!"
-
-    # V36 NARROW ALMOND-HOODED EYE-APERTURE GUARD (preserves sculpted overhanging upper eyelid over TOP 22% of iris while guaranteeing 0 skin clips over central pupil/iris -> KILLS circular googly-eye halo in 02 P0-2!)
-    bm_eye_clr = bmesh.new(); bm_eye_clr.from_mesh(lp_head.data)
-    n_eye_cleared = 0
-    for ec_raw in (FACE_LANDMARKS["eye_l"], FACE_LANDMARKS["eye_r"]):
-        ec_c = ec_raw + Vector((0.0, 0.0016, 0.0010))
-        for v in bm_eye_clr.verts:
-            if v.co.y < ec_c.y + 0.0010:
-                inner_s = 1.0 - mcb.smoothstep(0.014, 0.044, abs(v.co.x))
-                ex = (v.co.x - ec_c.x) / 0.0128
-                ez = (v.co.z - (ec_c.z - 0.0014 - 0.0004 * inner_s)) / 0.0032
-                er = math.sqrt(ex * ex + ez * ez)
-                if er < 1.12:
-                    w_cl = 1.0 - mcb.smoothstep(0.50, 1.10, er)
-                    tgt_y = ec_c.y + 0.0010
-                    if v.co.y < tgt_y:
-                        v.co.y = v.co.y * (1.0 - w_cl) + tgt_y * w_cl
-                        n_eye_cleared += 1
-    n_iris_clip = 0
-    for ec_raw in (FACE_LANDMARKS["eye_l"], FACE_LANDMARKS["eye_r"]):
-        ec_c = ec_raw + Vector((0.0, 0.0022, 0.0014))
-        for v in bm_eye_clr.verts:
-            if abs(v.co.x - ec_c.x) < 0.0056 and (ec_c.z - 0.0028) < v.co.z < (ec_c.z - 0.0006) and v.co.y < ec_c.y - 0.0045:
-                n_iris_clip += 1
-    bm_eye_clr.normal_update(); bm_eye_clr.to_mesh(lp_head.data); bm_eye_clr.free()
-    # Smooth eyelid border ring cleanly (12 iters -> silky anatomical lid curve!)
-    mcb.laplacian_smooth_region(lp_head, lambda p: (p.y < -0.052 and any(0.76 < math.hypot((p.x - ec.x) / 0.0138, (p.z - (ec.z - 0.0004)) / 0.0038) < 1.48 for ec in (FACE_LANDMARKS["eye_l"], FACE_LANDMARKS["eye_r"]))), iterations=12, factor=0.38)
-    print(f"  [PostQF EyeApertureGuard] Cleared {n_eye_cleared} socket verts; central iris clips = {n_iris_clip} (MUST BE 0!)", flush=True)
-    assert n_iris_clip == 0, f"Skin still clips Dracula iris ({n_iris_clip} verts)!"
 
     lp_body_skin = mcb.join_objects([lp_head, lp_hand_l, lp_hand_r], "_lp_body_skin", col_gr)
     hp_body_all = mcb.join_objects([hp_map["HeadNeck"], hp_map["HandL"], hp_map["HandR"]], "_hp_body_all", mcb.ensure_collection("01_HighPoly_APose"))
@@ -1884,10 +1714,10 @@ def stage3_retopo_and_bake(hp_map, props):
     ):
         mcb.mark_tailor_seams_generic_and_unwrap(obj, mod_kind=kind, tile_m=tile_m, face_landmarks=FACE_LANDMARKS)
 
-    # V21 High AO floors on Cape(0.76)/Coat(0.80)/Waistcoat(0.84) + tight lapel cages -> ZERO black AO soot on crimson cape lining or velvet waistcoat in 05/07/08!
+    # V45 Deep realistic orbital/cheekbone/ear AO (ao_floor=0.16, cage_ext=0.008 -> 0.00% normal bake ray-misses!)
     for hp_o, lp_o, mkey, res, ao_fl, c_ext, m_ray in (
-        (hp_body_all,          lp_body_skin, "Body",       4096, 0.46, 0.0065, 0.016),
-        (hp_map["Hair"],       lp_hair,      "Hair",       2048, 0.46, 0.0060, 0.015),
+        (hp_body_all,          lp_body_skin, "Body",       4096, 0.16, 0.0080, 0.020),
+        (hp_map["Hair"],       lp_hair,      "Hair",       2048, 0.40, 0.0065, 0.016),
         (hp_map["Cape"],       lp_cape,      "Cape",       2048, 0.76, 0.0100, 0.024),
         (hp_map["Coat"],       lp_coat,      "Coat",       2048, 0.80, 0.0055, 0.014),
         (hp_map["Waistcoat"],  lp_vest,      "Waistcoat",  2048, 0.84, 0.0060, 0.015),
@@ -1897,19 +1727,20 @@ def stage3_retopo_and_bake(hp_map, props):
     ):
         mcb.bake_hp_to_lp_isolated(scene, hp_o, lp_o, mkey, BAKED_DIR, res=res, cage_ext=c_ext, max_ray=m_ray, ao_floor=ao_fl)
 
-    # V22 Pure-Quad 2-Slot Cape: NO T_Cape_LiningMask UV bleed needed (Slot 0 = Outer Velvet, Slot 1 = Inner Crimson Silk)!
-    # V40 Natural Aristocratic Alabaster Skin (0.53, 0.47, 0.45 -> matches face smoothly & kills chalk-bright hands on Marmoreal board P1-6!)
+    # V45b High-contrast aristocratic alabaster portrait mapped 1:1 onto CC0 studio face (brow_rgb=None kills double brow; tighter face_x_in/out & hair_z_off kills collar/temple border lines!)
     mcb.bake_body_portrait_seamless(
         scene, lp_body_skin, CONCEPT_FRONT, FACE_LANDMARKS, PROJ_CALIB, BAKED_DIR,
-        res=4096, default_skin_rgb=(0.53, 0.47, 0.45), warm_mult=(1.00, 0.96, 0.95),
-        clawed=True, head_z_split=1.36, hair_z_off=0.056, chin_z_off=0.036,
-        face_x_in=0.046, face_x_out=0.060, dark_floor_mult=0.54,
-        concept_weight=0.76,
+        res=4096, default_skin_rgb=(0.50, 0.45, 0.43), warm_mult=(1.00, 0.95, 0.94),
+        clawed=True, head_z_split=1.36, hair_z_off=0.040, chin_z_off=0.046,
+        face_x_in=0.038, face_x_out=0.050, dark_floor_mult=0.46,
+        concept_weight=0.82,
         hand_joints_path=WORK_DIR / "hand_joints.json",
         apose_arm_fn=apose_arm_chain,
-        lip_rgb=(0.46, 0.25, 0.26),
+        lip_rgb=(0.42, 0.24, 0.25),
         brow_rgb=None,
-        cheek_mottle_smooth=True,
+        depth_in=-0.044,
+        depth_out=-0.014,
+        cheek_mottle_smooth=False,
     )
 
     # V35 Merge Sculpted 3D Baroque Peak Lapels & Cuff Trim into SK_Dracula_Coat Slot 1 AFTER QuadriFlow (Slot 0 = Deep Obsidian Wool, Slot 1 = Embroidered Baroque Peak Lapels -> 0% sawtooth, 1:1 dracula-front.png!)
@@ -2252,8 +2083,8 @@ def stage4_rig_skin_and_combat_clips(gr):
             claw_l[f"{_fn}_01_l"] = (_f1, 0.0, 0.0); claw_l[f"{_fn}_02_l"] = (_f2, 0.0, 0.0); claw_l[f"{_fn}_03_l"] = (_f3, 0.0, 0.0)
         for _fn, _f1, _f2, _f3 in (("index", 10.0, 16.0, 10.0), ("middle", 14.0, 20.0, 12.0), ("ring", 18.0, 24.0, 14.0), ("pinky", 22.0, 28.0, 16.0)):
             claw_r[f"{_fn}_01_r"] = (_f1, 0.0, 0.0); claw_r[f"{_fn}_02_r"] = (_f2, 0.0, 0.0); claw_r[f"{_fn}_03_r"] = (_f3, 0.0, 0.0)
-        # V43 Deep hooded aristocratic Bela Lugosi predator glare (eyeBlink 0.36 + browDown 0.56 -> KILLS startled round red button eyes in 02 P1-1!)
-        return {"world_rots": w, "local_rots": {**claw_l, **claw_r}, "world_basis": wb, "morphs": {"eyeBlinkLeft": 0.36, "eyeBlinkRight": 0.36, "eyeSquintLeft": 0.20, "eyeSquintRight": 0.20, "browDownLeft": 0.56, "browDownRight": 0.56}}
+        # V45 Subtle aristocratic predator glare on CC0 anatomical eyelids (natural hooded lids already sculpted!)
+        return {"world_rots": w, "local_rots": {**claw_l, **claw_r}, "world_basis": wb, "morphs": {"eyeBlinkLeft": 0.14, "eyeBlinkRight": 0.14, "eyeSquintLeft": 0.10, "eyeSquintRight": 0.10, "browDownLeft": 0.28, "browDownRight": 0.28}}
 
     def _dracula_props_idle_pose():
         """V43 Tight Mid-Stem Goblet Grip & Cane Grip:

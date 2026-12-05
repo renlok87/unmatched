@@ -128,13 +128,13 @@ def build_skins(masters, tex):
                       "FabricNormal": tex[fab_n], "FabricRough": tex[fab_r], "PatternMask": tex[pat] if pat else tex["White"]},
         )
 
-    # V38 Natural skin micro-pore roughness & subtle cheek/neck shading (kills flat plastic/waxy neck & cheeks in 02 P1-7!)
-    mi_body = mcu.make_mi(UE_MIS, "MI_RobinHood_Body_Shared", masters["Skin"], scalars={"PoreStrength": 0.72, "RoughnessMin": 0.45, "RoughnessMax": 0.68, "AOStrength": 0.90, "CavityStrength": 0.72})
+    # V45 Rugged weathered outdoorsman skin + matte Roughness-Masked SSS beard (real wired M_Mod_Skin PBR params!)
+    mi_body = mcu.make_mi(UE_MIS, "MI_RobinHood_Body_Shared", masters["Skin"], scalars={"PoreStrength": 0.36, "BakedNormalStrength": 1.28, "RoughnessMin": 0.40, "RoughnessMax": 0.88, "AOStrength": 0.84, "CavityStrength": 0.58})
     mi_eye = mcu.make_mi(UE_MIS, "MI_RobinHood_Eye_Shared", masters["Eye"])
     mi_hair = mcu.make_mi(
         UE_MIS, "MI_RobinHood_Hair_Shared", masters["Hair"],
-        vectors={"RootColor": (0.046, 0.028, 0.016, 1.0), "TipColor": (0.168, 0.104, 0.058, 1.0)},
-        scalars={"Roughness": 0.62, "Specular": 0.18, "HairNormalBoost": 1.88, "TempleSilverStrength": 0.0},
+        vectors={"RootColor": (0.028, 0.018, 0.011, 1.0), "TipColor": (0.105, 0.068, 0.040, 1.0)},
+        scalars={"Roughness": 0.68, "Specular": 0.14, "HairNormalBoost": 1.65, "TempleSilverStrength": 0.0},
         textures={"BakedAO": tex["Hair_AO"], "BakedCavity": tex["Hair_Cav"], "BakedNormal": tex["Hair_N"]},
     )
     # Sherlock-matched matte charcoal stone display pedestal!
@@ -247,7 +247,7 @@ def main():
         sk_meshes["Body"], sm_meshes, FBX_DIR / "sockets_ue5.json",
         compass_prop_name=None,
     )
-    masters = mcu.build_v2_master_materials(UE_MATS, tex, skin_sss=(0.072, 0.036, 0.028), eye_emissive=0.044)
+    masters = mcu.build_v2_master_materials(UE_MATS, tex, skin_sss=(0.088, 0.036, 0.024), eye_emissive=0.014)
     s1, s2, s3, mi_ped = build_skins(masters, tex)
 
     for key, sk in sk_meshes.items():

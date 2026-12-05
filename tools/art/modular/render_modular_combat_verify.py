@@ -256,8 +256,8 @@ def setup_studio_lighting():
         MEL = u.MaterialEditingLibrary
         at = u.AssetToolsHelpers.get_asset_tools()
         for mat_name, bc_col, em_col, rgh in [
-            ("MI_Arena_GalleryFloor", u.LinearColor(0.095, 0.102, 0.118, 1.0), u.LinearColor(0.016, 0.019, 0.024, 1.0), 0.90),
-            ("MI_Arena_GalleryWall",  u.LinearColor(0.088, 0.096, 0.114, 1.0), u.LinearColor(0.056, 0.064, 0.080, 1.0), 0.96),
+            ("MI_Arena_GalleryFloor", u.LinearColor(0.058, 0.062, 0.072, 1.0), u.LinearColor(0.008, 0.010, 0.014, 1.0), 0.92),
+            ("MI_Arena_GalleryWall",  u.LinearColor(0.048, 0.054, 0.066, 1.0), u.LinearColor(0.024, 0.028, 0.036, 1.0), 0.96),
         ]:
             mp = f"/Game/Experiments/ModularCombat/{mat_name}"
             if not EAL.does_asset_exist(mp):
@@ -294,28 +294,32 @@ def setup_studio_lighting():
     if wall_mat:
         wall.static_mesh_component.set_material(0, wall_mat)
 
-    # V13.2 MUSEUM SWEET-SPOT 6-HERO LIGHTING (keyword Rotator pitch/yaw so KeySun shines DOWN from upper-front-left -> crisp grounded shadows, sculpted modeling, ZERO #FFFFFF blowouts, ZERO black void!)
-    key = ELL.spawn_actor_from_class(u.DirectionalLight, u.Vector(0, 0, 400), u.Rotator(pitch=-42.0, yaw=154.0, roll=0.0))
+    # V14 REMBRANDT MUSEUM 6-HERO LIGHTING (strong 3/4 directional KeySun casting sculpted facial shadows + low frontal fill -> ZERO washed-out faces or blown-out Dracula skin!)
+    key = ELL.spawn_actor_from_class(u.DirectionalLight, u.Vector(0, 0, 400), u.Rotator(pitch=-38.0, yaw=146.0, roll=0.0))
     key.set_actor_label("Studio_KeySun")
-    key.light_component.set_editor_property("intensity", 1.35)
-    key.light_component.set_editor_property("light_color", u.Color(255, 246, 234, 255))
+    key.light_component.set_editor_property("intensity", 3.15)
+    key.light_component.set_editor_property("light_color", u.Color(255, 244, 232, 255))
     key.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     key.light_component.set_editor_property("cast_shadows", True)
+    try:
+        key.light_component.set_editor_property("light_source_angle", 2.2)
+    except Exception:
+        pass
 
     for lname, lloc, tgt, inten, col, sw in [
-        ("Studio_FrontFarL",    u.Vector(580, -490, 200), u.Vector(0, -460,  95), 165.0, u.Color(255, 248, 240, 255), 540.0),
-        ("Studio_FrontMid",     u.Vector(760,    0, 220), u.Vector(0,    0,  95),  48.0, u.Color(255, 248, 240, 255), 720.0),
-        ("Studio_FrontFarR",    u.Vector(580,  490, 200), u.Vector(0,  460,  95), 145.0, u.Color(255, 248, 240, 255), 540.0),
-        ("Studio_RimL",         u.Vector(-210, -460, 245), u.Vector(0, -455, 125), 165.0, u.Color(224, 236, 255, 255), 340.0),
-        ("Studio_RimC",         u.Vector(-210,    0, 245), u.Vector(0,    0, 118), 115.0, u.Color(226, 238, 255, 255), 380.0),
-        ("Studio_RimR",         u.Vector(-210,  460, 245), u.Vector(0,  455, 118), 160.0, u.Color(228, 238, 255, 255), 340.0),
+        ("Studio_FrontFarL",    u.Vector(580, -490, 200), u.Vector(0, -460,  95),  44.0, u.Color(224, 236, 255, 255), 420.0),
+        ("Studio_FrontMid",     u.Vector(760,    0, 220), u.Vector(0,    0,  95),  18.0, u.Color(255, 248, 240, 255), 620.0),
+        ("Studio_FrontFarR",    u.Vector(580,  490, 200), u.Vector(0,  460,  95),  40.0, u.Color(224, 236, 255, 255), 420.0),
+        ("Studio_RimL",         u.Vector(-210, -460, 245), u.Vector(0, -455, 125), 118.0, u.Color(224, 236, 255, 255), 320.0),
+        ("Studio_RimC",         u.Vector(-210,    0, 245), u.Vector(0,    0, 118),  86.0, u.Color(226, 238, 255, 255), 360.0),
+        ("Studio_RimR",         u.Vector(-210,  460, 245), u.Vector(0,  455, 118), 115.0, u.Color(228, 238, 255, 255), 320.0),
     ]:
         rl = ELL.spawn_actor_from_class(u.RectLight, lloc, u.MathLibrary.find_look_at_rotation(lloc, tgt))
         rl.set_actor_label(lname)
         rl.light_component.set_editor_property("intensity_units", u.LightUnits.CANDELAS)
         rl.light_component.set_editor_property("intensity", inten)
         rl.light_component.set_editor_property("source_width", sw)
-        rl.light_component.set_editor_property("source_height", 260.0)
+        rl.light_component.set_editor_property("source_height", 240.0)
         rl.light_component.set_editor_property("attenuation_radius", 2400.0)
         rl.light_component.set_editor_property("light_color", col)
         rl.light_component.set_editor_property("cast_shadows", False)
@@ -323,7 +327,7 @@ def setup_studio_lighting():
     sky = ELL.spawn_actor_from_class(u.SkyLight, u.Vector(0, 0, 500), u.Rotator(0, 0, 0))
     sky.set_actor_label("Studio_SkyLight")
     sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_CAPTURED_SCENE)
-    sky.light_component.set_editor_property("intensity", 0.55)
+    sky.light_component.set_editor_property("intensity", 0.42)
     sky.light_component.set_editor_property("real_time_capture", False)
 
     pp = ELL.spawn_actor_from_class(u.PostProcessVolume, u.Vector(0, 0, 0), u.Rotator(0, 0, 0))
@@ -337,7 +341,7 @@ def setup_studio_lighting():
     s.set_editor_property("override_auto_exposure_max_brightness", True)
     s.set_editor_property("auto_exposure_max_brightness", 1.0)
     s.set_editor_property("override_auto_exposure_bias", True)
-    s.set_editor_property("auto_exposure_bias", -0.22)
+    s.set_editor_property("auto_exposure_bias", -0.18)
     s.set_editor_property("override_bloom_intensity", True)
     s.set_editor_property("bloom_intensity", 0.14)
     pp.set_editor_property("settings", s)

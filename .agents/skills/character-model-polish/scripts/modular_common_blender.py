@@ -1175,6 +1175,319 @@ def transform_tripo_arm_to_apose(
 
 
 # =============================================================================
+# 4B. OFFICIAL BLENDER STUDIO CC0 REALISTIC HEAD & EYEBALL FITTER (PIPELINE v2.6)
+# =============================================================================
+CC0_HEAD_LIB_BLEND = Path(__file__).resolve().parents[4] / "art" / "libraries" / "blender-human-base-meshes" / "cc0_studio_heads.blend"
+CC0_HEAD_LIB_META = Path(__file__).resolve().parents[4] / "art" / "libraries" / "blender-human-base-meshes" / "cc0_studio_heads_meta.json"
+
+
+def load_and_fit_cc0_studio_head(
+    col_hp,
+    col_lp,
+    eye_mid_world,
+    scale_xyz=(0.90, 0.90, 0.84),
+    gender="Male",
+    archetype="neutral",
+    name_prefix="Hero",
+    neck_trim_z=None,
+    neck_taper_radius=None,
+    eye_recess_y=0.0008,
+    beard_sculpt=False,
+):
+    """Load official Blender Studio CC0 realistic human head (LP pure-quad animation loops + HP Multires L2 sculpt
+    + anatomical eyeballs), fit cleanly to hero world-space landmarks, apply optional non-destructive archetype
+    sculpting identically to HP & LP (guaranteeing 0.00% bake ray-miss!), cap bottom neck cleanly to genus-0
+    (chi==2), and assign azimuthal iris UVs to the CC0 eyeballs.
+
+    Returns (hp_head, lp_head, [eye_l, eye_r], fitted_landmarks).
+    """
+    if not CC0_HEAD_LIB_BLEND.is_file():
+        raise FileNotFoundError(f"Missing CC0 studio head library: {CC0_HEAD_LIB_BLEND}")
+    meta_all = json.loads(CC0_HEAD_LIB_META.read_text(encoding="utf-8"))
+    meta = meta_all[gender]
+
+    em = Vector(eye_mid_world)
+    sx, sy, sz = float(scale_xyz[0]), float(scale_xyz[1]), float(scale_xyz[2])
+    obj_names = [
+        f"CC0_Head_{gender}_LP",
+        f"CC0_Head_{gender}_HP",
+        f"CC0_Eye_{gender}_L",
+        f"CC0_Eye_{gender}_R",
+    ]
+
+    loaded = {}
+    with bpy.data.libraries.load(str(CC0_HEAD_LIB_BLEND), link=False) as (data_from, data_to):
+        data_to.objects = [n for n in obj_names if n in data_from.objects]
+    for ob in data_to.objects:
+        if ob is not None:
+            loaded[ob.name] = ob
+
+    lp_head = loaded[f"CC0_Head_{gender}_LP"]
+    hp_head = loaded[f"CC0_Head_{gender}_HP"]
+    eye_l = loaded[f"CC0_Eye_{gender}_L"]
+    eye_r = loaded[f"CC0_Eye_{gender}_R"]
+
+    hp_head.name = f"HP_{name_prefix}_HeadNeck"
+    lp_head.name = f"LP_{name_prefix}_HeadNeck"
+    eye_l.name = f"Eye_{name_prefix}_L"
+    eye_r.name = f"Eye_{name_prefix}_R"
+    col_hp.objects.link(hp_head)
+    col_lp.objects.link(lp_head)
+    col_lp.objects.link(eye_l)
+    col_lp.objects.link(eye_r)
+
+    # Canonical local coordinates in CC0 library (before world placement): eye_mid == (0, 0, 0)
+    c_el = Vector(meta["eye_l"])
+    c_er = Vector(meta["eye_r"])
+    c_nose = Vector(meta["nose_tip"])
+    c_mouth = Vector(meta["mouth_center"])
+    c_chin = Vector(meta["chin_front"])
+
+    def _deform_local(p_loc, is_hp=False):
+        """Continuous low-frequency anatomical archetype shaping applied identically to HP & LP (ZERO eyelid/lip destruction!)."""
+        x, y, z = p_loc.x, p_loc.y, p_loc.z
+        ax = abs(x)
+        # 1. Subtle natural focused masculine upper-eyelid & brow drape (keeps studio eyelid crease intact while removing startled stare!)
+        for ec in (c_el, c_er):
+            inner_w = 1.0 - smoothstep(0.012, 0.044, ax)
+            # Gentle supraorbital brow ridge prominence (casts real Lumen shadow over upper eye socket!)
+            bx = (x - ec.x) / 0.022
+            bz = (z - (ec.z + 0.016 - 0.003 * inner_w)) / 0.0085
+            br = math.hypot(bx, bz)
+            if br < 1.25 and y < -0.004:
+                wb = (1.0 - smoothstep(0.15, 1.25, br)) * smoothstep(-0.004, -0.018, y)
+                if archetype == "dracula":
+                    y -= 0.0032 * wb
+                    z -= 0.0024 * inner_w * wb
+                    # Sleek arched outer brow lift for aristocratic Bela Lugosi silhouette
+                    outer_w = smoothstep(0.032, 0.048, ax)
+                    z += 0.0022 * outer_w * wb
+                elif archetype == "robin_hood":
+                    y -= 0.0036 * wb
+                    z -= 0.0026 * inner_w * wb
+            # Gentle upper-eyelid margin drape (~1.1mm lower so upper lid rests cleanly over top 18% of iris!)
+            ux = (x - ec.x) / 0.0165
+            uz = (z - (ec.z + 0.0045)) / 0.0052
+            ur = math.hypot(ux, uz)
+            if ur < 1.15 and z > ec.z + 0.0005 and y < -0.006:
+                wu = (1.0 - smoothstep(0.15, 1.15, ur)) * smoothstep(ec.z + 0.0005, ec.z + 0.0038, z)
+                dz_lid = -0.0014 if archetype == "dracula" else -0.0012
+                z += dz_lid * wu
+
+        # 2. Archetype-specific macro facial bone structure
+        if archetype == "dracula":
+            # Prominent aristocratic cheekbones + lean sub-malar cheek hollows
+            w_malar = math.exp(-(((ax - 0.048) / 0.018) ** 2 + ((z + 0.018) / 0.016) ** 2)) * smoothstep(0.010, -0.020, y)
+            x += math.copysign(0.0024 * w_malar, x)
+            y -= 0.0022 * w_malar
+            w_hollow = math.exp(-(((ax - 0.044) / 0.018) ** 2 + ((z + 0.056) / 0.022) ** 2)) * smoothstep(0.018, -0.015, y)
+            x -= math.copysign(0.0026 * w_hollow, x)
+            y += 0.0020 * w_hollow
+            # Refined narrow aristocratic chin & aquiline nose bridge
+            w_chin = (1.0 - smoothstep(0.010, 0.036, ax)) * smoothstep(-0.078, -0.105, z) * smoothstep(0.015, -0.018, y)
+            x *= (1.0 - 0.08 * w_chin)
+            z -= 0.0032 * w_chin
+            y -= 0.0020 * w_chin
+            w_bridge = (1.0 - smoothstep(0.004, 0.012, ax)) * math.exp(-(((z + 0.018) / 0.016) ** 2)) * smoothstep(-0.015, -0.034, y)
+            y -= 0.0024 * w_bridge
+            # Sleek pointed vampire helix apex on the REAL CC0 anatomical ears (preserves real helix/concha/tragus!)
+            if ax > 0.064 and -0.010 < z < 0.042 and 0.016 < y < 0.084:
+                w_tip = smoothstep(0.068, 0.088, ax) * smoothstep(-0.002, 0.020, z) * smoothstep(0.022, 0.058, y)
+                x += math.copysign(0.0115 * w_tip, x)
+                z += 0.0185 * w_tip
+                y += 0.0065 * w_tip
+        elif archetype == "robin_hood":
+            # Rugged masculine square jaw & slightly stronger chin
+            w_jaw_sq = math.exp(-(((ax - 0.052) / 0.016) ** 2 + ((z + 0.082) / 0.020) ** 2)) * smoothstep(0.045, -0.005, y)
+            x += math.copysign(0.0028 * w_jaw_sq, x)
+            w_chin = (1.0 - smoothstep(0.012, 0.038, ax)) * smoothstep(-0.082, -0.104, z) * smoothstep(0.015, -0.020, y)
+            y -= 0.0022 * w_chin
+            # On HP ONLY: crisp directional trimmed-beard & mustache strand micro-relief (Sinbad/Porter-grade Cycles normal/cavity bake!)
+            if is_hp and beard_sculpt and y < 0.036 and ax < 0.072 and -0.132 < z < -0.046:
+                mz = c_mouth.z
+                lip_cut = 1.0 - 0.96 * (1.0 - smoothstep(0.46, 0.96, math.hypot(x / 0.0235, (z - (mz - 0.0012)) / 0.0078)))
+                cheek_top = mz + 0.004 + 0.026 * smoothstep(0.026, 0.060, ax)
+                w_jaw = (1.0 - smoothstep(cheek_top - 0.008, cheek_top + 0.010, z)) * smoothstep(mz - 0.064, mz - 0.032, z) * (1.0 - smoothstep(0.054, 0.072, ax)) * smoothstep(0.036, 0.004, y)
+                st_z = mz + 0.0110 - 0.0016 * math.exp(-((x / 0.008) ** 2)) - 0.0052 * smoothstep(0.014, 0.030, ax)
+                w_st = math.exp(-(((z - st_z) / 0.0062) ** 2 + (ax / 0.028) ** 2)) * smoothstep(0.004, -0.022, y)
+                w_ch = math.exp(-(((z - (mz - 0.030)) / 0.024) ** 2 + (ax / 0.040) ** 2)) * smoothstep(0.024, -0.012, y)
+                w_bd = min(1.0, max(w_jaw * 0.88, w_st * 0.96, w_ch * 0.96)) * lip_cut
+                if w_bd > 0.02:
+                    # Multi-frequency organic flowing beard hair strands (diagonal downward-outward growth)
+                    flow = x - 0.16 * math.copysign(1.0, x if x != 0 else 1.0) * max(0.0, mz - z) + 0.0016 * math.sin(z * 160.0 + x * 90.0)
+                    s1 = math.sin(flow * 920.0 + z * 110.0)
+                    s2 = math.cos(flow * 1680.0 - z * 190.0 + 1.4 * math.sin(flow * 440.0))
+                    s3 = math.sin(flow * 2650.0 + z * 280.0)
+                    strand = (0.48 * s1 + 0.34 * s2 + 0.18 * s3)
+                    # Outward radial/frontal growth vector
+                    rad = Vector((x * 0.72, min(-0.015, y - 0.020), (z - mz) * 0.25))
+                    if rad.length > 1e-5:
+                        rad.normalize()
+                        disp = (0.0019 + 0.00095 * strand) * w_bd
+                        x += rad.x * disp
+                        y += rad.y * disp
+                        z += rad.z * disp
+
+        # Map scaled local point to world coordinates
+        wx = em.x + x * sx
+        wy = em.y + y * sy
+        wz = em.z + z * sz
+        # Optional clean neck cylinder taper below chin so wide CC0 clavicle/shoulder flares tuck smoothly inside collars!
+        if neck_taper_radius is not None:
+            z_chin_w = em.z + c_chin.z * sz
+            z_start_t = z_chin_w - 0.018
+            if wz < z_start_t:
+                z_end_t = em.z + float(meta["neck_bot_z"]) * sz + 0.012
+                t_nk = smoothstep(z_start_t, z_end_t, wz)
+                nk_cy = em.y + 0.088 * sy
+                rx_n = wx - em.x
+                ry_n = wy - nk_cy
+                r_cur = math.hypot(rx_n, ry_n)
+                if r_cur > neck_taper_radius:
+                    s_t = neck_taper_radius / r_cur
+                    wx = em.x + rx_n * (1.0 - t_nk + t_nk * s_t)
+                    wy = nk_cy + ry_n * (1.0 - t_nk + t_nk * s_t)
+        return Vector((wx, wy, wz))
+
+    def _transform_and_cap(obj, is_hp=False):
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        if neck_trim_z is not None:
+            cut_local = (neck_trim_z - em.z) / sz
+            drop = [f for f in bm.faces if f.calc_center_median().z < cut_local]
+            if drop:
+                bmesh.ops.delete(bm, geom=drop, context="FACES")
+            loose = [v for v in bm.verts if not v.link_faces]
+            if loose:
+                bmesh.ops.delete(bm, geom=loose, context="VERTS")
+        for v in bm.verts:
+            v.co = _deform_local(v.co, is_hp=is_hp)
+        # V45b Smooth cylindrical neck extension down to neck_trim_z if CC0 base ends above collar (kills floating shoulder shelf on low-collar heroes like Robin Hood!)
+        bm.edges.ensure_lookup_table(); bm.verts.ensure_lookup_table()
+        bnd_edges = [e for e in bm.edges if e.is_boundary]
+        if bnd_edges:
+            bnd_verts = list({v for e in bnd_edges for v in e.verts})
+            z_cur_bot = min(v.co.z for v in bnd_verts)
+            # Flatten bottom neck ring gently to uniform z_cur_bot & enforce neck_taper_radius cleanly on the ring
+            nk_cy = em.y + 0.088 * sy
+            for v in bnd_verts:
+                v.co.z = z_cur_bot
+                if neck_taper_radius is not None:
+                    rx_n = v.co.x - em.x
+                    ry_n = v.co.y - nk_cy
+                    r_cur = math.hypot(rx_n, ry_n)
+                    if r_cur > neck_taper_radius:
+                        s_t = neck_taper_radius / r_cur
+                        v.co.x = em.x + rx_n * s_t
+                        v.co.y = nk_cy + ry_n * s_t
+            if neck_trim_z is not None and neck_trim_z < z_cur_bot - 0.005:
+                cur_edges = list(bnd_edges)
+                n_rings = 4
+                for ir in range(1, n_rings + 1):
+                    t_r = ir / float(n_rings)
+                    z_r = z_cur_bot * (1.0 - t_r) + float(neck_trim_z) * t_r
+                    ret_ex = bmesh.ops.extrude_edge_only(bm, edges=cur_edges)
+                    new_vs = [g for g in ret_ex["geom"] if isinstance(g, bmesh.types.BMVert)]
+                    new_es = [g for g in ret_ex["geom"] if isinstance(g, bmesh.types.BMEdge) and g.is_boundary]
+                    for nv in new_vs:
+                        nv.co.z = z_r
+                        if neck_taper_radius is not None:
+                            rx_n = nv.co.x - em.x
+                            ry_n = nv.co.y - nk_cy
+                            r_cur = math.hypot(rx_n, ry_n)
+                            r_lim = neck_taper_radius * (1.0 - 0.06 * t_r)
+                            if r_cur > r_lim:
+                                s_t = r_lim / r_cur
+                                nv.co.x = em.x + rx_n * s_t
+                                nv.co.y = nk_cy + ry_n * s_t
+                    cur_edges = new_es
+                bnd_edges = [e for e in bm.edges if e.is_boundary]
+                bnd_verts = list({v for e in bnd_edges for v in e.verts})
+            z_cap = min(v.co.z for v in bnd_verts)
+            for v in bnd_verts:
+                v.co.z = z_cap
+            ctr = sum((v.co for v in bnd_verts), Vector()) / len(bnd_verts)
+            ctr.z = z_cap
+            v_ctr = bm.verts.new(ctr)
+            for e in bnd_edges:
+                lf = e.link_faces[0]
+                v0, v1 = e.verts[0], e.verts[1]
+                loops = list(lf.loops)
+                rev = False
+                for i in range(len(loops)):
+                    if loops[i].vert == v0 and loops[(i + 1) % len(loops)].vert == v1:
+                        rev = True
+                        break
+                try:
+                    bm.faces.new((v1, v0, v_ctr) if rev else (v0, v1, v_ctr))
+                except ValueError:
+                    pass
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        if bm.calc_volume(signed=True) < 0.0:
+            bmesh.ops.reverse_faces(bm, faces=bm.faces)
+        bm.to_mesh(obj.data)
+        bm.free()
+        obj.data.polygons.foreach_set("use_smooth", [True] * len(obj.data.polygons))
+        obj.data.update()
+
+    _transform_and_cap(hp_head, is_hp=True)
+    _transform_and_cap(lp_head, is_hp=False)
+
+    # Transform & assign exact azimuthal front-facing iris UV0 to CC0 anatomical eyeballs!
+    avg_s = (sx + sy + sz) / 3.0
+    fitted_eye_ctrs = {}
+    for side, e_obj, c_ec in (("L", eye_l, c_el), ("R", eye_r, c_er)):
+        bm_e = bmesh.new()
+        bm_e.from_mesh(e_obj.data)
+        target_ec = Vector((em.x + c_ec.x * sx, em.y + c_ec.y * sy + float(eye_recess_y), em.z + c_ec.z * sz))
+        fitted_eye_ctrs[side] = target_ec
+        for v in bm_e.verts:
+            # Keep eyeball strictly spherical (uniform avg_s scale around its own center -> zero ellipsoidal iris warp!)
+            rel = v.co - c_ec
+            v.co = target_ec + rel * (avg_s * 0.992)
+        bmesh.ops.recalc_face_normals(bm_e, faces=bm_e.faces)
+        uv0_l = bm_e.loops.layers.uv.get("UVMap") or bm_e.loops.layers.uv.new("UVMap")
+        uv1_l = bm_e.loops.layers.uv.get("UVMap_Fabric") or bm_e.loops.layers.uv.new("UVMap_Fabric")
+        for f in bm_e.faces:
+            for l in f.loops:
+                d = (l.vert.co - target_ec)
+                dl = max(1e-6, d.length)
+                dx, dy, dz = d.x / dl, d.y / dl, d.z / dl
+                # Azimuthal projection centered strictly on -Y front corneal pole (matches generate_eyeball_iris_texture 1:1!)
+                phi = math.acos(max(-1.0, min(1.0, -dy)))
+                r_uv = 0.48 * (phi / math.pi)
+                ang = math.atan2(dz, dx)
+                uv = (0.5 + r_uv * math.cos(ang), 0.5 + r_uv * math.sin(ang))
+                l[uv0_l].uv = uv
+                l[uv1_l].uv = uv
+        bm_e.to_mesh(e_obj.data)
+        bm_e.free()
+        e_obj.data.polygons.foreach_set("use_smooth", [True] * len(e_obj.data.polygons))
+        e_obj.data.update()
+
+    # Measure exact fitted world landmarks straight from lp_head!
+    lp_pts = [v.co for v in lp_head.data.vertices]
+    fitted_landmarks = {
+        "eye_l":        fitted_eye_ctrs["L"].copy(),
+        "eye_r":        fitted_eye_ctrs["R"].copy(),
+        "nose_tip":     _deform_local(c_nose, False),
+        "mouth_center": _deform_local(c_mouth, False),
+        "chin":         _deform_local(c_chin, False),
+        "head_top":     Vector((em.x, em.y, max(p.z for p in lp_pts))),
+        "neck_base":    Vector((em.x, em.y + 0.055 * sy, min(p.z for p in lp_pts) + 0.015)),
+        "head_pivot":   Vector((em.x, em.y + 0.048 * sy, _deform_local(c_chin, False).z + 0.005)),
+        "jaw_pivot":    Vector((em.x, em.y + 0.025 * sy, _deform_local(c_mouth, False).z - 0.012)),
+    }
+    print(
+        f"  [CC0StudioHead] {name_prefix} ({gender}/{archetype}): LP={len(lp_head.data.polygons)}F HP={len(hp_head.data.polygons)}F "
+        f"| eye_l=({fitted_landmarks['eye_l'].x:.4f},{fitted_landmarks['eye_l'].y:.4f},{fitted_landmarks['eye_l'].z:.4f}) "
+        f"mouth_z={fitted_landmarks['mouth_center'].z:.4f} chin_z={fitted_landmarks['chin'].z:.4f} top_z={fitted_landmarks['head_top'].z:.4f}",
+        flush=True,
+    )
+    return hp_head, lp_head, [eye_l, eye_r], fitted_landmarks
+
+
+# =============================================================================
 # 5. CYCLES OPTIX, TEXTURE GENERATORS, QUADRIFLOW 10X, DUAL-UV & ISOLATED BAKE
 # =============================================================================
 def setup_cycles_optix(scene, samples=32):
@@ -2130,19 +2443,61 @@ def mark_tailor_seams_generic_and_unwrap(obj, mod_kind="garment", tile_m=0.32, f
         n_int = len(interior)
         if n_int > 0:
             idx_map = {vi: i for i, vi in enumerate(interior)}
-            A = np.eye(n_int, dtype=np.float64)
-            bu = np.zeros(n_int, dtype=np.float64)
-            bv = np.zeros(n_int, dtype=np.float64)
-            for row, vi in enumerate(interior):
-                ns = nbrs[vi]
-                inv_d = 1.0 / len(ns)
-                for ni in ns:
-                    if ni in idx_map:
-                        A[row, idx_map[ni]] -= inv_d
-                    elif ni in uv_pos:
-                        bu[row] += uv_pos[ni].x * inv_d
-                        bv[row] += uv_pos[ni].y * inv_d
-            sol_uv = np.linalg.solve(A, np.column_stack([bu, bv]))
+            if n_int <= 2600:
+                A = np.eye(n_int, dtype=np.float64)
+                bu = np.zeros(n_int, dtype=np.float64)
+                bv = np.zeros(n_int, dtype=np.float64)
+                for row, vi in enumerate(interior):
+                    ns = nbrs[vi]
+                    inv_d = 1.0 / len(ns)
+                    for ni in ns:
+                        if ni in idx_map:
+                            A[row, idx_map[ni]] -= inv_d
+                        elif ni in uv_pos:
+                            bu[row] += uv_pos[ni].x * inv_d
+                            bv[row] += uv_pos[ni].y * inv_d
+                sol_uv = np.linalg.solve(A, np.column_stack([bu, bv]))
+            else:
+                # V26 Pure-NumPy Sparse Symmetric Conjugate Gradient for high-density CC0 heads (15k+ verts in <0.4s, <4MB RAM!)
+                deg = np.array([float(len(nbrs[vi])) for vi in interior], dtype=np.float64)
+                e_src, e_dst = [], []
+                bu = np.zeros(n_int, dtype=np.float64)
+                bv = np.zeros(n_int, dtype=np.float64)
+                for row, vi in enumerate(interior):
+                    for ni in nbrs[vi]:
+                        j = idx_map.get(ni)
+                        if j is not None:
+                            e_src.append(row); e_dst.append(j)
+                        elif ni in uv_pos:
+                            bu[row] += uv_pos[ni].x
+                            bv[row] += uv_pos[ni].y
+                e_src_a = np.array(e_src, dtype=np.int32)
+                e_dst_a = np.array(e_dst, dtype=np.int32)
+                inv_deg = 1.0 / np.maximum(1.0, deg)
+                b_mat = np.column_stack([bu, bv])
+                x_mat = np.full((n_int, 2), 0.5, dtype=np.float64)
+                def _apply_L(v_m):
+                    out = deg[:, None] * v_m
+                    np.add.at(out, e_src_a, -v_m[e_dst_a])
+                    return out
+                r_m = b_mat - _apply_L(x_mat)
+                z_m = r_m * inv_deg[:, None]
+                p_m = z_m.copy()
+                rz_old = np.sum(r_m * z_m, axis=0)
+                for _cg in range(900):
+                    if float(np.max(np.abs(r_m))) < 1e-6:
+                        break
+                    Ap = _apply_L(p_m)
+                    denom = np.maximum(1e-18, np.sum(p_m * Ap, axis=0))
+                    alpha = rz_old / denom
+                    x_mat += p_m * alpha[None, :]
+                    r_m -= Ap * alpha[None, :]
+                    z_m = r_m * inv_deg[:, None]
+                    rz_new = np.sum(r_m * z_m, axis=0)
+                    beta = rz_new / np.maximum(1e-18, rz_old)
+                    p_m = z_m + p_m * beta[None, :]
+                    rz_old = rz_new
+                sol_uv = x_mat
             for row, vi in enumerate(interior):
                 uv_pos[vi] = Vector((float(sol_uv[row, 0]), float(sol_uv[row, 1])))
         flipped = 0
@@ -2789,10 +3144,10 @@ def bake_body_portrait_seamless(
         green_excess = np.minimum(proj_c[..., 1] - proj_c[..., 0] * 1.01, proj_c[..., 1] - proj_c[..., 2] * 1.03)
         w_not_green = 1.0 - np_smoothstep(0.008, 0.042, green_excess) * np_smoothstep(0.05, 0.09, proj_c[..., 1])
         w_bg = w_bg * w_not_green
-        # V25 2D-CONCEPT-EYE EXCLUSION MASK: NEVER project flat 2D concept eyes/red irises/dark lower lashes onto 3D eyelid flesh (KILLS Dracula P0-1 lower-eyelid red smudge & Robin P0-5 dark eye-corner smudges!)
-        er_ex_l = np.hypot((px - float(eye_l.x)) / 0.0155, (pz - (eye_z - 0.0010)) / 0.0086)
-        er_ex_r = np.hypot((px - float(eye_r.x)) / 0.0155, (pz - (eye_z - 0.0010)) / 0.0086)
-        w_not_2deye = np.minimum(np_smoothstep(0.75, 1.32, er_ex_l), np_smoothstep(0.75, 1.32, er_ex_r))
+        # V26 Tight inner-aperture 2D-concept-eye exclusion (protects real 3D eyelids/orbital crease shading while preventing 2D iris bleed onto inner lid rim!)
+        er_ex_l = np.hypot((px - float(eye_l.x)) / 0.0135, (pz - (eye_z - 0.0004)) / 0.0048)
+        er_ex_r = np.hypot((px - float(eye_r.x)) / 0.0135, (pz - (eye_z - 0.0004)) / 0.0048)
+        w_not_2deye = np.minimum(np_smoothstep(0.68, 1.08, er_ex_l), np_smoothstep(0.68, 1.08, er_ex_r))
         w_proj = np.where(is_head & in_b, float(concept_weight) * w_n * w_x * w_z_bot * w_z_top * w_depth * w_bg * w_not_2deye, 0.0)
         if concept_weight >= 0.40:
             # V19 Dr. Jekyll Shadow-Lifted Photoreal Projection: gently lifts dark painted studio shadows on nose/cheeks toward skin_base

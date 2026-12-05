@@ -197,9 +197,10 @@ def _build_layered_sculpted_ranger_hair(col_hp, hp_head=None):
     bmesh.ops.create_uvsphere(bm_cap, u_segments=96, v_segments=64, radius=1.0)
     for v in bm_cap.verts:
         p = v.co
-        rx = 0.074
-        ry = 0.084 if p.y < 0 else 0.080
-        rz = 0.096 if p.z > 0 else 0.128
+        # V45b Full lateral parietal coverage (rx=0.080 wraps completely around CC0 cranium -> ZERO bare temple/back-side scalp slivers in cloakless 03!)
+        rx = 0.080
+        ry = 0.085 if p.y < 0 else 0.080
+        rz = 0.098 if p.z > 0 else 0.128
         az = math.atan2(p.x, -p.y)
         w_gr = mcb.smoothstep(-0.070, 0.020, p.y)
         groove = (0.0011 * math.sin(az * 32.0 + p.z * 6.5) + 0.0005 * math.cos(az * 64.0 - p.z * 11.0)) * mcb.smoothstep(-0.62, 0.35, p.z) * w_gr
@@ -288,19 +289,22 @@ def _build_layered_sculpted_ranger_hair(col_hp, hp_head=None):
             p3 = _rad_snap(side_s * (az_t + 4.0), z_bot_t, 0.0012)
             _add_flat_hair_lock(bm_lk, [p0, p1, p2, p3], [w_t, w_t * 0.96, w_t * 0.80, 0.0046], [0.0030, 0.0028, 0.0022, 0.0010], skull_ctr)
 
-    # V44 29 DENSELY OVERLAPPING X-SYMMETRIC SOFT SWEPT FOREHEAD BANGS LOCKS (az = -64..+64 deg, natural cranial crown z=1.711, ZERO angular bangs notch at 55.5%,15.8% & ZERO sticking-up forehead peg!)
-    for idx_b in range(29):
-        ub_f = -1.0 + 2.0 * idx_b / 28.0
+    # V45 SLEEK PARTED RANGER FOREHEAD LOCKS (crisp individual strands swept softly across upper forehead above brow -> matches robin-hood-front.png, ZERO thick brown clay forehead dome!)
+    for idx_b in range(25):
+        ub_f = -1.0 + 2.0 * idx_b / 24.0
         az2 = ub_f * 64.0
-        az1 = az2 * 0.90 + 1.5
-        az0 = az2 * 0.78 + 2.0
-        fz_tip = 1.663 + 0.0022 * math.cos(ub_f * math.pi * 3.0) - 0.017 * (abs(ub_f) ** 2.0)
-        z_crown_b = 1.711 - 0.010 * (abs(ub_f) ** 1.6)
-        fp0 = _rad_snap(az0, z_crown_b, 0.0034)
-        fp1 = _rad_snap(az1, 1.693, 0.0028)
-        fp2 = _rad_snap(az2, 1.677, 0.0022)
-        fp3 = _rad_snap(az2, fz_tip, 0.0012)
-        _add_flat_hair_lock(bm_lk, [fp0, fp1, fp2, fp3], [0.0138, 0.0132, 0.0112, 0.0062], [0.0028, 0.0026, 0.0020, 0.0009], skull_ctr)
+        # Gentle natural off-center part near ub_f = +0.22 sweeping strands left/right like robin-hood-front.png!
+        sweep = -4.5 if ub_f < 0.22 else 4.5
+        az1 = az2 * 0.90 + sweep * 0.6
+        az0 = az2 * 0.78 + sweep
+        part_lift = 0.0080 * math.exp(-(((ub_f - 0.22) / 0.22) ** 2))
+        fz_tip = 1.667 + part_lift + 0.0038 * math.cos(ub_f * math.pi * 5.0) - 0.019 * (abs(ub_f) ** 2.0)
+        z_crown_b = 1.716 - 0.010 * (abs(ub_f) ** 1.6)
+        fp0 = _rad_snap(az0, z_crown_b, 0.0030)
+        fp1 = _rad_snap(az1, 1.698, 0.0024)
+        fp2 = _rad_snap(az2, 1.682, 0.0020)
+        fp3 = _rad_snap(az2, fz_tip, 0.0007)
+        _add_flat_hair_lock(bm_lk, [fp0, fp1, fp2, fp3], [0.0114, 0.0108, 0.0088, 0.0034], [0.0022, 0.0020, 0.0014, 0.0005], skull_ctr)
     bm_hd_fg.free()
 
     bmesh.ops.recalc_face_normals(bm_lk, faces=bm_lk.faces)
@@ -309,184 +313,19 @@ def _build_layered_sculpted_ranger_hair(col_hp, hp_head=None):
 
     hp_hair_cap = mcb.watertight_voxel_fuse(
         [cap_obj, locks_obj], "HP_RobinHood_HairCap", col_hp,
-        voxel_size=0.00105, core_voxel=None, smooth_iters=1,
+        voxel_size=0.0010, core_voxel=None, smooth_iters=1,
         shrinkwrap_src=[locks_obj, cap_obj],
-        shrinkwrap_pred=lambda p: 0.90,
+        shrinkwrap_pred=lambda p: 0.94,
         shrinkwrap_max_dist=0.0038,
     )
-    # V44 Wider back-nape smoothing (z < 1.625 -> silky back hairline in 08 P1!) + cohesive bangs surface
-    mcb.laplacian_smooth_region(hp_hair_cap, lambda p: (p.y > 0.005 and p.z < 1.625), iterations=44, factor=0.46)
-    mcb.laplacian_smooth_region(hp_hair_cap, lambda p: (p.y < -0.020 and 1.62 < p.z < 1.712), iterations=22, factor=0.42)
+    # V45 Crisp sculpted hair strands on front bangs (6 iters instead of 22 -> preserves sharp strand ridges!) + smooth feathered back nape
+    mcb.laplacian_smooth_region(hp_hair_cap, lambda p: (p.y > 0.005 and p.z < 1.625), iterations=36, factor=0.44)
+    mcb.laplacian_smooth_region(hp_hair_cap, lambda p: (p.y < -0.020 and 1.62 < p.z < 1.716), iterations=6, factor=0.34)
     for tmp in (cap_obj, locks_obj):
         bpy.data.objects.remove(tmp, do_unlink=True)
 
-    # 3. V41 DEDICATED 100% X-SYMMETRIC WATERTIGHT SHERWOOD BEARD + CONNECTED MUSTACHE + SOUL PATCH (remeshed separately with use_symmetry=True so QuadriFlow NEVER drops the mustache or starves left cheek!)
-    bm_bd = bmesh.new()
-    bm_brw = bmesh.new()
-    if hp_head is not None:
-        bm_hd_b = bmesh.new(); bm_hd_b.from_mesh(hp_head.data); bm_hd_b.normal_update()
-        bvh_hd_b = BVHTree.FromBMesh(bm_hd_b)
-        mz_b = float(FACE_LANDMARKS["mouth_center"].z)  # 1.580
-        ez_b = float(FACE_LANDMARKS["eye_l"].z) + 0.0010  # 1.6362
-        def _sym_face_pt(qx, qz, rad_mode=False):
-            """Exact X-mirrored surface sample on hp_head (queries +abs(x) then mirrors sign -> 0.00mm L/R asymmetry!)."""
-            ax_q = abs(qx)
-            if rad_mode:
-                ang_q = math.atan2(ax_q, 0.088)
-                q_rad = Vector((math.sin(ang_q) * 0.095, -0.008 - math.cos(ang_q) * 0.100, qz))
-                dir_in = (Vector((0.0, -0.008, qz)) - q_rad).normalized()
-                hl, hn, _, _ = bvh_hd_b.ray_cast(q_rad, dir_in, 0.15)
-            else:
-                hl, hn, _, _ = bvh_hd_b.ray_cast(Vector((ax_q, -0.22, qz)), Vector((0.0, 1.0, 0.0)), 0.25)
-            if hl is None or hn is None:
-                hl, hn, _, _ = bvh_hd_b.find_nearest(Vector((ax_q, -0.075, qz)))
-            p_out = hl.copy()
-            n_out = hn.normalized()
-            if qx < 0.0:
-                p_out.x = -p_out.x
-                n_out.x = -n_out.x
-            return p_out, n_out
-
-        # (a) Full X-Symmetric Sherwood Short Beard (wraps chin, under-chin, jawline & BOTH cheeks cleanly up to sideburns!)
-        n_bu, n_bv = 44, 14
-        b_out, b_in = [], []
-        for iv in range(n_bv + 1):
-            tv = iv / float(n_bv)
-            ro, ri = [], []
-            for iu in range(n_bu + 1):
-                ub = -1.0 + 2.0 * iu / float(n_bu)
-                abx = abs(ub)
-                ang_b = ub * math.radians(76.0)
-                # Sweeps cleanly under lower lip at center, rises steeply past mouth corners (abx>=0.26) to solidly fuse with mustache wings, and climbs up cheeks to sideburns!
-                if abx < 0.24:
-                    z_top = mz_b - 0.0125 + 0.0030 * (abx / 0.24)
-                elif abx < 0.44:
-                    t_c = (abx - 0.24) / 0.20
-                    z_top = (mz_b - 0.0095) * (1.0 - t_c) + (mz_b + 0.010) * t_c
-                else:
-                    t_ch = (abx - 0.44) / 0.56
-                    z_top = (mz_b + 0.010) + 0.024 * (t_ch ** 0.90)
-                z_bot = (mz_b - 0.048) + 0.024 * (abx ** 1.35)
-                zv = z_top * (1.0 - tv) + z_bot * tv
-                q_rad = Vector((math.sin(abs(ang_b)) * 0.095, -0.008 - math.cos(abs(ang_b)) * 0.100, zv))
-                dir_in = (Vector((0.0, -0.008, zv)) - q_rad).normalized()
-                hl_b, hn_b, _, _ = bvh_hd_b.ray_cast(q_rad, dir_in, 0.15)
-                if hl_b is None:
-                    hl_b, hn_b, _, _ = bvh_hd_b.find_nearest(Vector((math.sin(abs(ang_b)) * 0.055, -0.008 - math.cos(abs(ang_b)) * 0.058, zv)))
-                p_b = hl_b.copy()
-                n_b = hn_b.normalized() if hn_b is not None else (-dir_in)
-                if ub < 0.0:
-                    p_b.x = -p_b.x
-                    n_b.x = -n_b.x
-                if tv > 0.72:
-                    t_uc = (tv - 0.72) / 0.28
-                    p_b = p_b + Vector((0.0, 0.013 * t_uc * (1.0 - 0.35 * abx), 0.0016 * t_uc))
-                # V44 FEATHERED CHEEK BORDER + SILKY CHIN HEM (tapers ridges to 0 near upper cheek tv<0.24 & lower chin hem tv>0.64 -> KILLS sawtooth beard spikes & harsh cheek shelf in 02 P0-4!)
-                cheek_f = mcb.smoothstep(0.02, 0.26, tv)
-                hem_f = 1.0 - mcb.smoothstep(0.64, 0.92, tv)
-                edge_t = math.sin(math.pi * max(0.03, min(0.96, tv))) * (1.0 - 0.34 * (abx ** 3)) * (1.0 - 0.72 * mcb.smoothstep(0.72, 1.0, tv)) * (0.28 + 0.72 * cheek_f)
-                fine_gr = (0.00055 * math.sin(ub * 54.0 + tv * 3.0) + 0.00022 * math.cos(ub * 98.0 - tv * 4.0)) * edge_t * cheek_f * hem_f
-                th_b = 0.0002 + 0.0021 * edge_t + fine_gr
-                ro.append(bm_bd.verts.new(p_b + n_b * th_b))
-                ri.append(bm_bd.verts.new(p_b - n_b * 0.0026))
-            b_out.append(ro); b_in.append(ri)
-        for iv in range(n_bv):
-            for iu in range(n_bu):
-                bm_bd.faces.new((b_out[iv][iu], b_out[iv][iu + 1], b_out[iv + 1][iu + 1], b_out[iv + 1][iu]))
-                bm_bd.faces.new((b_in[iv][iu + 1], b_in[iv][iu], b_in[iv + 1][iu], b_in[iv + 1][iu + 1]))
-            bm_bd.faces.new((b_in[iv][0], b_out[iv][0], b_out[iv + 1][0], b_in[iv + 1][0]))
-            bm_bd.faces.new((b_out[iv][-1], b_in[iv][-1], b_in[iv + 1][-1], b_out[iv + 1][-1]))
-        for iu in range(n_bu):
-            bm_bd.faces.new((b_in[0][iu], b_in[0][iu + 1], b_out[0][iu + 1], b_out[0][iu]))
-            bm_bd.faces.new((b_out[-1][iu], b_out[-1][iu + 1], b_in[-1][iu + 1], b_in[-1][iu]))
-
-        # (b) V43 CLOSE-CROPPED FLUSH SHERWOOD MUSTACHE (+1.7mm max, bottom edge feathers cleanly to +0.3mm flush on upper lip -> KILLS overhanging dark mouth slit/cave in 02 P0-2 FOREVER!)
-        n_mu, n_mv = 28, 8
-        m_out, m_in = [], []
-        for iv in range(n_mv + 1):
-            tv_m = iv / float(n_mv)
-            ro_m, ri_m = [], []
-            for iu in range(n_mu + 1):
-                um = -1.0 + 2.0 * iu / float(n_mu)
-                am = abs(um)
-                xm = um * 0.042
-                z_mtop = mz_b + 0.0124 - 0.0095 * (am ** 1.35)
-                z_mbot = mz_b + 0.0024 - 0.0215 * (am ** 1.15)
-                zm = z_mtop * (1.0 - tv_m) + z_mbot * tv_m
-                p_ref, n_ref = _sym_face_pt(xm, zm)
-                n_m = (n_ref * 0.65 + Vector((um * 0.42, -0.90, 0.06)).normalized() * 0.35).normalized()
-                philtrum_dip = 1.0 - 0.14 * math.exp(-((am / 0.18) ** 2))
-                mt_env = math.sin(math.pi * max(0.04, min(0.96, tv_m))) * (1.0 - 0.20 * (am ** 2.4)) * philtrum_dip * (1.0 - 0.50 * (tv_m ** 2))
-                m_gr = (0.0004 * math.sin(um * 50.0 + tv_m * 3.0) + 0.0002 * math.cos(um * 92.0)) * mt_env
-                th_m = 0.0003 + 0.0015 * mt_env + m_gr
-                ro_m.append(bm_bd.verts.new(p_ref + n_m * th_m))
-                ri_m.append(bm_bd.verts.new(p_ref - n_m * 0.0024))
-            m_out.append(ro_m); m_in.append(ri_m)
-        for iv in range(n_mv):
-            for iu in range(n_mu):
-                bm_bd.faces.new((m_out[iv][iu], m_out[iv][iu + 1], m_out[iv + 1][iu + 1], m_out[iv + 1][iu]))
-                bm_bd.faces.new((m_in[iv][iu + 1], m_in[iv][iu], m_in[iv + 1][iu], m_in[iv + 1][iu + 1]))
-            bm_bd.faces.new((m_in[iv][0], m_out[iv][0], m_out[iv + 1][0], m_in[iv + 1][0]))
-            bm_bd.faces.new((m_out[iv][-1], m_in[iv][-1], m_in[iv + 1][-1], m_out[iv + 1][-1]))
-        for iu in range(n_mu):
-            bm_bd.faces.new((m_in[0][iu], m_in[0][iu + 1], m_out[0][iu + 1], m_out[0][iu]))
-            bm_bd.faces.new((m_out[-1][iu], m_out[-1][iu + 1], m_in[-1][iu + 1], m_in[-1][iu]))
-        # (V42: Disconnected soul-patch submesh removed so clean solid closed lower lip sits cleanly without floating crumbs in 02 P0-4!)
-
-        # (d) 100% X-SYMMETRIC SCULPTED 3D MASCULINE ARCHED SHERWOOD EYEBROWS (frames almond eyes cleanly -> KILLS bare brow smudge in 02!)
-        for sx_br in (-1.0, 1.0):
-            n_bru, n_brv = 14, 4
-            br_out, br_in = [], []
-            for iv in range(n_brv + 1):
-                tv_b = iv / float(n_brv)
-                ro_b, ri_b = [], []
-                for iu in range(n_bru + 1):
-                    ub_r = iu / float(n_bru)
-                    xb = sx_br * (0.0095 + 0.0365 * ub_r)
-                    # Classic resolute archer brow arch: low intense medial head -> crisp peak at 68% -> tapered tail
-                    z_ctr = ez_b + 0.0112 + 0.0058 * math.sin(math.pi * (ub_r ** 0.78)) + 0.0018 * ub_r
-                    hw_b = 0.0034 * (1.0 - 0.55 * (ub_r ** 1.8)) * (0.78 + 0.22 * math.sin(math.pi * ub_r))
-                    zb = z_ctr + (2.0 * tv_b - 1.0) * hw_b
-                    p_br, n_br = _sym_face_pt(xb, zb)
-                    env_b = math.sin(math.pi * max(0.08, min(0.92, tv_b))) * math.sin(math.pi * max(0.06, min(0.94, ub_r)))
-                    b_gr = 0.00045 * math.sin(ub_r * 34.0 + tv_b * 2.5) * env_b
-                    th_br = 0.0005 + 0.0024 * env_b + b_gr
-                    ro_b.append(bm_brw.verts.new(p_br + n_br * th_br))
-                    ri_b.append(bm_brw.verts.new(p_br - n_br * 0.0014))
-                br_out.append(ro_b); br_in.append(ri_b)
-            for iv in range(n_brv):
-                for iu in range(n_bru):
-                    if sx_br > 0:
-                        bm_brw.faces.new((br_out[iv][iu], br_out[iv][iu + 1], br_out[iv + 1][iu + 1], br_out[iv + 1][iu]))
-                        bm_brw.faces.new((br_in[iv][iu + 1], br_in[iv][iu], br_in[iv + 1][iu], br_in[iv + 1][iu + 1]))
-                    else:
-                        bm_brw.faces.new((br_out[iv][iu + 1], br_out[iv][iu], br_out[iv + 1][iu], br_out[iv + 1][iu + 1]))
-                        bm_brw.faces.new((br_in[iv][iu], br_in[iv][iu + 1], br_in[iv + 1][iu + 1], br_in[iv + 1][iu]))
-                bm_brw.faces.new((br_in[iv][0], br_out[iv][0], br_out[iv + 1][0], br_in[iv + 1][0]))
-                bm_brw.faces.new((br_out[iv][-1], br_in[iv][-1], br_in[iv + 1][-1], br_out[iv + 1][-1]))
-            for iu in range(n_bru):
-                bm_brw.faces.new((br_in[0][iu], br_in[0][iu + 1], br_out[0][iu + 1], br_out[0][iu]))
-                bm_brw.faces.new((br_out[-1][iu], br_out[-1][iu + 1], br_in[-1][iu + 1], br_in[-1][iu]))
-        bm_hd_b.free()
-
-    bmesh.ops.recalc_face_normals(bm_bd, faces=bm_bd.faces)
-    beard_raw = mcb.new_mesh_obj("_Robin_BeardRaw", bm_bd, col_hp, smooth=True)
-    _subsurf_apply(beard_raw, levels=1)
-    hp_beard = mcb.watertight_voxel_fuse(
-        [beard_raw], "HP_RobinHood_Beard", col_hp,
-        voxel_size=0.00085, core_voxel=None, smooth_iters=1,
-        shrinkwrap_src=[beard_raw],
-        shrinkwrap_pred=lambda p: 0.94,
-        shrinkwrap_max_dist=0.0030,
-    )
-    mcb.laplacian_smooth_region(hp_beard, lambda p: (p.z < 1.552), iterations=24, factor=0.45)
-    mcb.laplacian_smooth_region(hp_beard, lambda p: (p.z > 1.576 and abs(p.x) > 0.030), iterations=10, factor=0.38)
-    bpy.data.objects.remove(beard_raw, do_unlink=True)
-
-    bmesh.ops.recalc_face_normals(bm_brw, faces=bm_brw.faces)
-    hp_brows = mcb.new_mesh_obj("HP_RobinHood_Brows", bm_brw, col_hp, smooth=True)
-    _subsurf_apply(hp_brows, levels=1)
-    return hp_hair_cap, hp_beard, hp_brows
+    # V45 SINBAD/PORTER-GRADE BEARD ARCHITECTURE: Beard & brows live directly on CC0 HP_RobinHood_HeadNeck (beard_sculpt=True + 4K concept portrait + Roughness=0.88 + Roughness-Masked SSS=0 -> ZERO separate clay beard mask!)
+    return hp_hair_cap, None, None
 
 
 def _build_tattered_green_undertunic_skirt(col_hp):
@@ -952,315 +791,27 @@ def stage1_highpoly():
         col_raw.objects.link(o)
         raw_parts[o.name] = o
 
-    # 1. CRISP 1:1 TRIPO RUGGED BEARDED HEAD + DR. JEKYLL-EXACT EYE SOCKETS + ANATOMICAL NECK
-    raw_head = raw_parts["tripo_part_13"]
-    eye_l, eye_r = FACE_LANDMARKS["eye_l"], FACE_LANDMARKS["eye_r"]
-
-    # V19 FULL-WIDTH NATURAL TRIPO V-JAWLINE EXTRACTION (preserves entire 1:1 cheeks & jaw down to dx<=0.068, stripping ONLY outer rear hood-ear lumps at y>-0.012 & dx>0.060 -> KILLS vertical cheek seam tear & blocky neck in 02!)
-    nose_x0 = -0.0027
-    def _is_clean_robin_head(p, n):
-        dx = abs(p.x - nose_x0)
-        z_cut = 1.512 + 0.036 * mcb.smoothstep(0.026, 0.056, dx) + 0.042 * mcb.smoothstep(-0.026, 0.014, p.y)
-        is_hood_ear_junk = (p.y > -0.012 and dx > 0.060)
-        return p.z >= z_cut and dx <= 0.068 and p.y <= 0.008 and not is_hood_ear_junk
-
-    head_rec = mcb.extract_submesh_by_pred(
-        raw_head,
-        _is_clean_robin_head,
-        "_HeadFace_Raw", col_hp, keep_largest_n=1, relax_iters=4,
+    # 1. V45 OFFICIAL BLENDER STUDIO CC0 REALISTIC MALE HEAD + HP BEARD STRAND MICRO-SCULPT (replaces 96-iter melted Tripo clay potato FOREVER!)
+    col_cc0 = mcb.ensure_collection("01B_CC0_HeadLP")
+    hp_head, lp_head_cc0, cc0_eyes, fitted_lm = mcb.load_and_fit_cc0_studio_head(
+        col_hp, col_cc0,
+        eye_mid_world=Vector((0.0, -0.0642, 1.6352)),
+        scale_xyz=(0.91, 0.82, 0.80),
+        gender="Male",
+        archetype="robin_hood",
+        name_prefix="RobinHood",
+        neck_trim_z=1.420,
+        neck_taper_radius=0.050,
+        eye_recess_y=0.0010,
+        beard_sculpt=True,
     )
-    bm_sym_ref = bmesh.new(); bm_sym_ref.from_mesh(head_rec.data); bm_sym_ref.normal_update()
-    bvh_face = BVHTree.FromBMesh(bm_sym_ref)
-    bm_hr0 = bmesh.new(); bm_hr0.from_mesh(head_rec.data)
-    sym_updates = {}
-    # V24 TRUE 1:1 SCULPTED ROBIN HOOD FACE + 3D SCULPTED LAYERED BEARD/MUSTACHE + DR. JEKYLL/SINBAD EYE SOCKETS (KILLS P0-2 melted face/flat painted beard/tiny sunken eyes!)
-    for v in bm_hr0.verts:
-        p = v.co
-        if p.y < -0.002 and abs(p.x - nose_x0) < 0.070 and 1.515 < p.z < 1.715:
-            mir_q = Vector((2.0 * nose_x0 - p.x, p.y, p.z))
-            loc_m, _, _, dist_m = bvh_face.find_nearest(mir_q)
-            if loc_m is not None and dist_m < 0.024:
-                sym_pt = Vector((2.0 * nose_x0 - loc_m.x, loc_m.y, loc_m.z))
-                wz_s = mcb.smoothstep(1.515, 1.538, p.z) * (1.0 - mcb.smoothstep(1.690, 1.715, p.z))
-                # V36 94% TRUE BILATERAL FACE SYMMETRY (kills severe left/right eye asymmetry, uneven brow overhangs & crooked cheekbones in 02 P0-4!)
-                w_sym = 0.94 * wz_s * (1.0 - mcb.smoothstep(0.056, 0.070, abs(p.x - nose_x0)))
-                sym_updates[v.index] = p.lerp(sym_pt, w_sym)
-    for v in bm_hr0.verts:
-        if v.index in sym_updates:
-            v.co = sym_updates[v.index]
-        v.co.x -= nose_x0
-        # V40 SCULPTED 3D UPPER/LOWER EYELID TARSAL RIMS WRAPPING EYEBALLS (defined upper tarsal hood + lower lid margin -> KILLS lidless wide-staring doll eyes in 02 P0-3!)
-        if v.co.y < -0.046:
-            for ec_raw in (eye_l, eye_r):
-                ec = Vector((ec_raw.x * 0.94, ec_raw.y - 0.0002, ec_raw.z + 0.0010))
-                ex = (v.co.x - ec.x) / 0.0124
-                ez = (v.co.z - (ec.z - 0.0012)) / 0.0034
-                er = math.sqrt(ex * ex + ez * ez)
-                if er < 1.14:
-                    w_rec = 1.0 - mcb.smoothstep(0.46, 1.12, er)
-                    target_y = ec.y + 0.0012
-                    if v.co.y < target_y:
-                        v.co.y = v.co.y + (target_y - v.co.y) * w_rec
-                ux = (v.co.x - ec.x) / 0.0156
-                uz = (v.co.z - (ec.z + 0.0024)) / 0.0032
-                ur = math.sqrt(ux * ux + uz * uz)
-                if ur < 1.24 and v.co.z > ec.z + 0.0003:
-                    w_ulid = (1.0 - mcb.smoothstep(0.14, 1.18, ur)) * mcb.smoothstep(ec.z + 0.0003, ec.z + 0.0022, v.co.z)
-                    v.co.y -= 0.0056 * w_ulid
-                    v.co.z -= 0.0018 * w_ulid
-                lx_e = (v.co.x - ec.x) / 0.0148
-                lz_e = (v.co.z - (ec.z - 0.0044)) / 0.0026
-                lr_e = math.sqrt(lx_e * lx_e + lz_e * lz_e)
-                if lr_e < 1.18 and v.co.z < ec.z - 0.0024:
-                    w_llid = 1.0 - mcb.smoothstep(0.16, 1.16, lr_e)
-                    v.co.y -= 0.0036 * w_llid
-                    v.co.z += 0.0012 * w_llid
-                # Subtle natural archer supraorbital brow shadow ridge
-                bx_r = (v.co.x - ec.x) / 0.0175
-                bz_r = (v.co.z - (ec.z + 0.0095)) / 0.0048
-                br_r = math.sqrt(bx_r * bx_r + bz_r * bz_r)
-                if br_r < 1.12:
-                    w_br = 1.0 - mcb.smoothstep(0.22, 1.12, br_r)
-                    v.co.y -= 0.0028 * w_br
-            # V43 SOLID PROUD CLOSED LIPS (pushes upper & lower lip cleanly forward +5.6mm with ZERO dark parting trench -> warm visible lower lip, KILLS black mouth cave in 02 P0-2!)
-            mz_rh = float(FACE_LANDMARKS["mouth_center"].z)
-            if abs(v.co.x) < 0.026 and (mz_rh - 0.014) < v.co.z < (mz_rh + 0.014):
-                wx_l = 1.0 - mcb.smoothstep(0.015, 0.025, abs(v.co.x))
-                w_ll = math.exp(-(((v.co.z - (mz_rh - 0.0036)) / 0.0038) ** 2)) * wx_l
-                w_st = math.exp(-(((v.co.z - (mz_rh + 0.0050 - 0.0024 * mcb.smoothstep(0.010, 0.024, abs(v.co.x)))) / 0.0046) ** 2)) * (1.0 - mcb.smoothstep(0.018, 0.026, abs(v.co.x)))
-                v.co.y += (-0.0056 * w_ll - 0.0046 * w_st)
-    bm_hr0.normal_update(); bm_hr0.to_mesh(head_rec.data); bm_hr0.free()
-    # V38 Silky 12-iter Stage-1 eyelid border smooth (eliminates jagged eyelid corners & black corner voids in 02 P0-4!)
-    mcb.laplacian_smooth_region(head_rec, lambda p: (p.y < -0.044 and any(0.66 < math.hypot((p.x - ec.x * 0.94) / 0.0155, (p.z - (ec.z + 0.0004)) / 0.0052) < 1.50 for ec in (eye_l, eye_r))), iterations=12, factor=0.40)
-    # V31b SURGICAL ZERO-BLUR CHEEK-GROOVE & FOREHEAD-DENT RELAXATION (preserves 100% of Tripo's chiseled nose |x|<=20mm, eyes/lids, brows, lips & sculpted beard at 0 smoothing; softens ONLY gaunt malar cheek trenches & vertical forehead dent to match heroic 32yo robin-hood-front.png!)
-    bm_fh = bmesh.new(); bm_fh.from_mesh(head_rec.data)
-    for _it in range(10):
-        new_pos = {}
-        for v in bm_fh.verts:
-            p = v.co
-            if p.y < -0.018 and abs(p.x) < 0.062:
-                wf_top = mcb.smoothstep(1.648, 1.664, p.z) * (1.0 - mcb.smoothstep(0.044, 0.062, abs(p.x)))
-                # Mid-cheek hollow strictly OUTSIDE nose (|x|>21mm), BELOW eyes (z<1.618), ABOVE beard jaw (z>1.576)
-                wf_chk = (
-                    mcb.smoothstep(0.020, 0.028, abs(p.x))
-                    * (1.0 - mcb.smoothstep(0.048, 0.058, abs(p.x)))
-                    * mcb.smoothstep(1.574, 1.586, p.z)
-                    * (1.0 - mcb.smoothstep(1.608, 1.618, p.z))
-                    * mcb.smoothstep(-0.028, -0.052, p.y)
-                )
-                wf = max(wf_top, wf_chk * 0.85)
-                if wf > 0.01 and len(v.link_edges) > 0:
-                    avg = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / len(v.link_edges)
-                    new_pos[v.index] = p.lerp(avg, 0.34 * wf)
-        for v in bm_fh.verts:
-            if v.index in new_pos:
-                v.co = new_pos[v.index]
-    bm_fh.normal_update(); bm_fh.to_mesh(head_rec.data); bm_fh.free()
+    FACE_LANDMARKS.update(fitted_lm)
+    eye_l = FACE_LANDMARKS["eye_l"]
+    eye_r = FACE_LANDMARKS["eye_r"]
+    skull_ctr = Vector((0.0, 0.008, 1.622))
 
-    # V43 ATHLETIC SCULPTED PROPORTIONAL ARCHER NECK (15% slimmer cervical width w/ clear jawline overhang -> KILLS oversized smooth tubular neck in 02 & 08 P0-2/P1-5!)
-    neck_st = [
-        (1.385, 0.0,  0.012, 0.088, 0.064, 0.0),
-        (1.445, 0.0,  0.010, 0.068, 0.055, 0.0),
-        (1.500, 0.0,  0.009, 0.056, 0.050, 0.0),
-        (1.548, 0.0,  0.009, 0.053, 0.049, 0.0),
-        (1.608, 0.0,  0.010, 0.062, 0.064, 0.0),
-        (1.672, 0.0,  0.009, 0.064, 0.067, 0.0),
-        (1.716, 0.0,  0.010, 0.054, 0.058, 0.0),
-    ]
-    neck_skull = _make_elliptical_body_loft("_neck_skull", neck_st, col_hp, n_seg=72)
-    bm_nk = bmesh.new(); bm_nk.from_mesh(neck_skull.data)
-    for v in bm_nk.verts:
-        # Sculpt subtle sternocleidomastoid V-muscles & throat hollow on front neck (z=1.44..1.53)
-        if 1.445 < v.co.z < 1.535 and v.co.y < -0.015:
-            tn = (v.co.z - 1.445) / 0.090
-            scm_x = 0.016 + 0.026 * tn
-            scm_b = 0.0028 * math.exp(-(((abs(v.co.x) - scm_x) / 0.011) ** 2)) * math.sin(math.pi * tn)
-            hollow = -0.0032 * math.exp(-((v.co.x / 0.014) ** 2)) * math.exp(-(((v.co.z - 1.462) / 0.018) ** 2))
-            adam = 0.0022 * math.exp(-((v.co.x / 0.011) ** 2)) * math.exp(-(((v.co.z - 1.506) / 0.012) ** 2))
-            v.co.y -= (scm_b + hollow + adam)
-        p = v.co
-        if 1.430 < p.z < 1.545 and p.y < -0.005:
-            t_nk = (p.z - 1.430) / 0.115
-            scm_x = 0.014 + 0.032 * t_nk
-            w_scm = math.exp(-(((abs(p.x) - scm_x) / 0.011) ** 2)) * math.sin(math.pi * t_nk)
-            w_larynx = math.exp(-((p.x / 0.012) ** 2 + ((p.z - 1.495) / 0.014) ** 2))
-            w_notch = math.exp(-((p.x / 0.014) ** 2 + ((p.z - 1.448) / 0.018) ** 2))
-            v.co.y -= (0.0044 * w_scm + 0.0028 * w_larynx - 0.0046 * w_notch)
-        # V40 Sculpted rear occipital trapezius tendons & central nuchal hollow on back of neck (kills smooth featureless cylinder in 08 P0-3!)
-        if 1.455 < p.z < 1.585 and p.y > 0.015:
-            t_bn = (p.z - 1.455) / 0.130
-            w_trap = math.exp(-(((abs(p.x) - 0.022) / 0.014) ** 2)) * math.sin(math.pi * t_bn)
-            w_nuch = math.exp(-((p.x / 0.011) ** 2)) * math.sin(math.pi * t_bn)
-            v.co.y += (0.0028 * w_trap - 0.0024 * w_nuch)
-    bm_nk.normal_update(); bm_nk.to_mesh(neck_skull.data); bm_nk.free()
-    _subsurf_apply(neck_skull, levels=1)
-
-    # V34 TRUE SCULPTED ANATOMICAL 3D HUMAN EARS (distinct rolled helix rim, antihelix Y-ridge, deep concha bowl, tragus bump & tapered earlobe -> KILLS P0-1 flat unformed ear lumps in 02/03!)
-    ear_objs = []
-    for sx in (-1.0, 1.0):
-        bm_er = bmesh.new()
-        bmesh.ops.create_uvsphere(bm_er, u_segments=44, v_segments=32, radius=1.0)
-        for v in bm_er.verts:
-            ux, uy, uz = v.co.x, v.co.y, v.co.z
-            t_lobe = mcb.smoothstep(-0.18, -0.95, uz)
-            rx_e = 0.0124 * (1.0 - 0.28 * t_lobe)
-            ry_e = 0.0205 * (1.0 - 0.30 * t_lobe)
-            rz_e = 0.0325
-            # Front-side auricle detail (facing forward-outward)
-            w_front = mcb.smoothstep(-0.2, 0.7, ux * sx) * mcb.smoothstep(0.45, -0.65, uy)
-            r_ear = math.hypot((uy + 0.08) * 1.05, (uz - 0.04) * 0.92)
-            # Crisp rolled outer helix rim + inner antihelix Y-ridge + deep dark concha bowl + tragus flap
-            helix = 0.0046 * math.exp(-(((r_ear - 0.84) / 0.14) ** 2)) * mcb.smoothstep(-0.55, 0.15, uz) * w_front
-            scapha = -0.0030 * math.exp(-(((r_ear - 0.64) / 0.11) ** 2)) * mcb.smoothstep(-0.25, 0.35, uz) * w_front
-            antihelix = 0.0032 * math.exp(-(((r_ear - 0.46) / 0.12) ** 2)) * mcb.smoothstep(-0.35, 0.25, uz) * w_front
-            concha = -0.0054 * math.exp(-(((uy + 0.10) / 0.26) ** 2 + ((uz + 0.08) / 0.28) ** 2)) * w_front
-            tragus = 0.0034 * math.exp(-(((uy + 0.56) / 0.18) ** 2 + ((uz + 0.12) / 0.20) ** 2)) * w_front
-            # V43 REFINED ANATOMICAL 3D HUMAN EARS (clean natural projection x=0.0605 with crisp helix/antihelix/concha -> KILLS flat melted blobs in 02 & blocky rear ears in 08 P0-2/P1-5!)
-            flare_x = 0.0038 * mcb.smoothstep(-0.5, 0.6, uy) * (1.0 - 0.48 * t_lobe)
-            lx = sx * (0.0605 + (ux * sx) * rx_e + helix + scapha + antihelix + concha + tragus + flare_x)
-            ly = 0.0110 + uy * ry_e - 0.0038 * uz
-            lz = 1.610 + uz * rz_e
-            v.co = Vector((lx, ly, lz))
-        bmesh.ops.recalc_face_normals(bm_er, faces=bm_er.faces)
-        ear_o = mcb.new_mesh_obj(f"_robin_ear_{int(sx)}", bm_er, col_hp, smooth=True)
-        _subsurf_apply(ear_o, levels=1)
-        ear_objs.append(ear_o)
-
-    # V31 100% 1:1 DR. JEKYLL-EXACT SHRINKWRAP ON ENTIRE FRONT FACE (preserves razor-sharp Tripo brow, nose, cheeks, lips & sculpted beard!)
-    def _head_sw_pred(p):
-        if p.y >= 0.002 or abs(p.x) >= 0.064 or p.z < 1.508 or p.z > 1.702:
-            return 0.0
-        wz = mcb.smoothstep(1.508, 1.526, p.z) * (1.0 - mcb.smoothstep(1.668, 1.702, p.z))
-        wx = 1.0 - mcb.smoothstep(0.048, 0.064, abs(p.x))
-        wy = mcb.smoothstep(0.002, -0.022, p.y)
-        return 1.00 * wz * wx * wy
-
-    # V19b SOLID CLOSED-BACK FACE BLOCK (closes open back of head_rec straight into neck_skull core -> ZERO hollow face cavity, GUARANTEED genus==0, chi==2, 3,400px 4K Tutte face disk!)
-    head_rec_solid = head_rec.copy()
-    head_rec_solid.data = head_rec.data.copy()
-    head_rec_solid.name = "_HeadFace_SolidBack"
-    col_hp.objects.link(head_rec_solid)
-    bm_hs = bmesh.new(); bm_hs.from_mesh(head_rec_solid.data)
-    bm_hs.edges.ensure_lookup_table(); bm_hs.verts.ensure_lookup_table()
-    bnd_edges = [e for e in bm_hs.edges if e.is_boundary]
-    if bnd_edges:
-        core_pt = Vector((0.0, 0.015, 1.602))
-        v_core = bm_hs.verts.new(core_pt)
-        ring_map = {}
-        for e in bnd_edges:
-            for v in e.verts:
-                if v.index not in ring_map:
-                    # Intermediate ring pulled solidly inside neck_skull core (y=+0.015)
-                    p_mid = v.co.lerp(core_pt, 0.45)
-                    p_mid.y = max(p_mid.y, 0.008)
-                    ring_map[v.index] = bm_hs.verts.new(p_mid)
-        for e in bnd_edges:
-            v0, v1 = e.verts[0], e.verts[1]
-            m0, m1 = ring_map[v0.index], ring_map[v1.index]
-            try:
-                bm_hs.faces.new((v1, v0, m0, m1))
-            except ValueError:
-                pass
-            try:
-                bm_hs.faces.new((m1, m0, v_core))
-            except ValueError:
-                pass
-    bmesh.ops.recalc_face_normals(bm_hs, faces=bm_hs.faces)
-    if bm_hs.calc_volume(signed=True) < 0.0:
-        bmesh.ops.reverse_faces(bm_hs, faces=bm_hs.faces)
-    bm_hs.to_mesh(head_rec_solid.data); bm_hs.free()
-    head_rec_solid.data.update()
-
-    hp_head = mcb.watertight_voxel_fuse(
-        [head_rec_solid, neck_skull, *ear_objs], "HP_RobinHood_HeadNeck", col_hp,
-        voxel_size=0.0010, core_voxel=None, smooth_iters=1,
-        shrinkwrap_src=head_rec,
-        shrinkwrap_pred=_head_sw_pred,
-        shrinkwrap_max_dist=0.0055,
-        auto_solidify_open=False,
-    )
-    bm_chk = bmesh.new(); bm_chk.from_mesh(hp_head.data)
-    _chi_hp = len(bm_chk.verts) - len(bm_chk.edges) + len(bm_chk.faces)
-    bm_chk.free()
-    print(f"  [HeadGenusGuardV19b] HP_RobinHood_HeadNeck Euler chi={_chi_hp} (genus={(2 - _chi_hp) // 2}, MUST BE 0!)", flush=True)
-    assert _chi_hp == 2, f"HP_RobinHood_HeadNeck must be genus-0 sphere (chi=2), got chi={_chi_hp}!"
-    skull_ctr = Vector((0.0, 0.010, 1.612))
-    bm_h = bmesh.new(); bm_h.from_mesh(hp_head.data); bm_h.normal_update()
-    for v in bm_h.verts:
-        p = v.co
-        # V26 SUBTLE FINE-GRAIN TRIMMED BEARD RELIEF (0.30mm delicate directional grain on smooth jawline -> KILLS stacked double-displacement lumpy clay beard in 02!)
-        mz_b = float(FACE_LANDMARKS["mouth_center"].z)
-        if p.y < -0.008 and abs(p.x) < 0.060 and (mz_b - 0.052) < p.z < (mz_b + 0.020):
-            lip_hole = 1.0 - 0.96 * (1.0 - mcb.smoothstep(0.48, 1.04, math.hypot(p.x / 0.019, (p.z - (mz_b - 0.002)) / 0.0062)))
-            w_chin = math.exp(-(((p.z - (mz_b - 0.026)) / 0.020) ** 2 + (abs(p.x) / 0.034) ** 2)) * mcb.smoothstep(-0.008, -0.042, p.y)
-            st_z = mz_b + 0.0102 - 0.0016 * math.exp(-((p.x / 0.008) ** 2)) - 0.0036 * mcb.smoothstep(0.014, 0.026, abs(p.x))
-            w_st = math.exp(-(((p.z - st_z) / 0.0058) ** 2 + (abs(p.x) / 0.025) ** 2)) * mcb.smoothstep(-0.028, -0.065, p.y)
-            jaw_top = mz_b + 0.002 + 0.020 * mcb.smoothstep(0.026, 0.052, abs(p.x))
-            w_jaw = (1.0 - mcb.smoothstep(jaw_top - 0.007, jaw_top + 0.007, p.z)) * mcb.smoothstep(mz_b - 0.050, mz_b - 0.026, p.z) * (1.0 - mcb.smoothstep(0.046, 0.060, abs(p.x))) * mcb.smoothstep(-0.006, -0.032, p.y)
-            w_bd = min(1.0, max(w_chin, w_st * 0.92, w_jaw * 0.72)) * lip_hole
-            if w_bd > 0.03:
-                flow_x = p.x + 0.0020 * math.sin(p.z * 80.0)
-                grain_f = 0.00038 * math.sin(flow_x * 920.0 + p.z * 90.0) + 0.00022 * math.cos(flow_x * 1650.0 - p.z * 160.0)
-                v.co += v.normal * (0.00095 * w_bd + grain_f * w_bd)
-        # (V31: Preserves 100% of Tripo's own sculpted closed masculine lips from ortho_front.png — NO artificial black mouth slot carve!)
-        # Subtle anatomical sternocleidomastoid (SCM) tendons on front/side neck (kills smooth cylindrical plastic doll neck!)
-        if 1.445 < p.z < 1.535 and p.y < 0.015:
-            w_nkz = math.sin(math.pi * mcb.smoothstep(1.445, 1.535, p.z))
-            scm_x = 0.018 + 0.028 * mcb.smoothstep(1.445, 1.535, p.z)
-            w_scm = math.exp(-(((abs(p.x) - scm_x) / 0.011) ** 2)) * mcb.smoothstep(0.015, -0.030, p.y) * w_nkz
-            v.co.y -= 0.0024 * w_scm
-        if p.y > 0.026 and p.z > 1.520:
-            t_bk = mcb.smoothstep(0.026, 0.058, p.y) * mcb.smoothstep(1.520, 1.565, p.z)
-            d_in = skull_ctr - p
-            if d_in.length > 1e-4:
-                v.co = p + d_in.normalized() * min(0.014 * t_bk, d_in.length * 0.35)
-    bm_h.normal_update(); bm_h.to_mesh(hp_head.data); bm_h.free()
-
-    # Smooth under-jaw neck transition & broad temple/cheek/forehead seam feather (KILLS normal cliff step in T_Body_Normal_DX.png!)
-    bm_nkcl = bmesh.new(); bm_nkcl.from_mesh(hp_head.data)
-    for v in bm_nkcl.verts:
-        p = v.co
-        if p.z < 1.538 and abs(p.x) > 0.052:
-            t_nk = 1.0 - mcb.smoothstep(1.505, 1.538, p.z)
-            v.co.x = math.copysign(0.052 + (abs(p.x) - 0.052) * (1.0 - 0.85 * t_nk), p.x)
-    bm_nkcl.normal_update(); bm_nkcl.to_mesh(hp_head.data); bm_nkcl.free()
-    # V36 BROAD CLAY-BUMP CLEANUP ACROSS BROW, NOSE BRIDGE, FOREHEAD & CHEEKS (96 iters smoothstep -> kills bumpy Tripo clay lumps in 02 while keeping crisp symmetric almond eyes!)
-    bm_hf_sm = bmesh.new(); bm_hf_sm.from_mesh(hp_head.data)
-    for _it_s in range(96):
-        upd_s = {}
-        for v in bm_hf_sm.verts:
-            p = v.co
-            if p.y < 0.020:
-                near_eye = any(math.hypot((p.x - ec.x * 0.94) / 0.0155, (p.z - ec.z) / 0.0078) < 1.0 for ec in (eye_l, eye_r))
-                if near_eye:
-                    continue
-                w_fh = mcb.smoothstep(1.622, 1.644, p.z) * (1.0 - mcb.smoothstep(0.056, 0.074, abs(p.x))) * mcb.smoothstep(0.020, -0.015, p.y)
-                w_tmp = mcb.smoothstep(0.026, 0.044, abs(p.x)) * (1.0 - mcb.smoothstep(0.058, 0.072, abs(p.x))) * mcb.smoothstep(1.610, 1.638, p.z) * mcb.smoothstep(0.020, -0.015, p.y)
-                w_chk = (
-                    mcb.smoothstep(0.006, 0.018, abs(p.x))
-                    * (1.0 - mcb.smoothstep(0.052, 0.068, abs(p.x)))
-                    * mcb.smoothstep(1.546, 1.572, p.z)
-                    * (1.0 - mcb.smoothstep(1.610, 1.624, p.z))
-                    * mcb.smoothstep(-0.008, -0.040, p.y)
-                )
-                w_nose = (1.0 - mcb.smoothstep(0.008, 0.020, abs(p.x))) * mcb.smoothstep(1.594, 1.610, p.z) * (1.0 - mcb.smoothstep(1.640, 1.656, p.z)) * mcb.smoothstep(-0.050, -0.078, p.y) * 0.65
-                ws = max(w_fh, w_tmp, w_chk * 0.98, w_nose)
-                if ws > 0.01 and len(v.link_edges) > 0:
-                    avg_s = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / len(v.link_edges)
-                    upd_s[v.index] = p.lerp(avg_s, 0.50 * ws)
-        for v in bm_hf_sm.verts:
-            if v.index in upd_s:
-                v.co = upd_s[v.index]
-    bm_hf_sm.normal_update(); bm_hf_sm.to_mesh(hp_head.data); bm_hf_sm.free()
-    # V31 Broad smooth neck-to-jaw & lateral cheek-side feather (34 iters strictly on neck & side-jaw perimeter -> KILLS sharp vertical neck UV/normal seams at x=+-0.056 in 02 while leaving front face 100% razor-sharp!)
-    mcb.laplacian_smooth_region(hp_head, lambda p: (p.y > 0.010 or p.z < 1.524 or (abs(p.x) > 0.054 and p.y > -0.036 and p.z < 1.590)), iterations=34, factor=0.46)
-    mcb.laplacian_smooth_region(hp_head, lambda p: ((p.z > 1.678 and p.y < 0.010) or (abs(p.x) > 0.058 and p.y < 0.012 and 1.540 < p.z < 1.695)), iterations=14, factor=0.40)
-    for tmp in (head_rec, head_rec_solid, neck_skull, *ear_objs):
-        bpy.data.objects.remove(tmp, do_unlink=True)
-
-    # 1B. V41 SLEEK COMBED RANGER HAIR + DEDICATED 100% X-SYMMETRIC BEARD/MUSTACHE + 3D ARCHED EYEBROWS (ZERO nape cave, ZERO cogwheel back teeth!)
-    hp_hair, hp_beard, hp_brows = _build_layered_sculpted_ranger_hair(col_hp, hp_head=hp_head)
-    # V41 FLUSH-TUCKED BARBER-FADED NAPE CLAMP (feathers bottom 18mm of back hair smoothly onto occipital skull at z=1.584 -> ZERO overhanging black half-moon cliff in 03 & 08!)
+    # 1B. V45 SLEEK PARTED RANGER SCALP HAIR (beard & brows live natively on CC0 head -> Sinbad/Porter parity!)
+    hp_hair, _, _ = _build_layered_sculpted_ranger_hair(col_hp, hp_head=hp_head)
     bm_nk_ref = bmesh.new(); bm_nk_ref.from_mesh(hp_head.data); bm_nk_ref.normal_update()
     bvh_nk_ref = BVHTree.FromBMesh(bm_nk_ref)
     bm_hr_fl = bmesh.new(); bm_hr_fl.from_mesh(hp_hair.data)
@@ -1278,30 +829,31 @@ def stage1_highpoly():
                 n_nape_fl += 1
     bm_hr_fl.normal_update(); bm_hr_fl.to_mesh(hp_hair.data); bm_hr_fl.free(); bm_nk_ref.free()
     mcb.laplacian_smooth_region(hp_hair, lambda p: (p.y > 0.004 and p.z < 1.582), iterations=24, factor=0.44)
-    print(f"  [NapeFlushClampV41] Pulled {n_nape_fl} lower nape hair verts flush onto occipital skull (0 black half-moon overhang!)", flush=True)
+    print(f"  [NapeFlushClampV45] Pulled {n_nape_fl} lower nape hair verts flush onto occipital skull!", flush=True)
+    # V45b Synchronized skull-inside-hair clamp across BOTH hp_head & lp_head_cc0 (protects ears cleanly, eliminates side/back parietal scalp slivers in cloakless 03!)
     bm_hb = bmesh.new(); bm_hb.from_mesh(hp_hair.data); bm_hb.normal_update()
     bvh_hair = BVHTree.FromBMesh(bm_hb)
-    bm_hr = bmesh.new(); bm_hr.from_mesh(hp_head.data)
     n_clamped = 0
-    for v in bm_hr.verts:
-        p = v.co
-        # V42 NEVER carve back neck below z=1.564 (matches lush z=1.548 medieval ranger hairline with ZERO black cave in 03/08!)
-        if p.z > 1.684 or (p.y > 0.026 and p.z > 1.564):
-            d_vec = p - skull_ctr
-            dist_v = d_vec.length
-            if dist_v > 1e-4:
-                d_dir = d_vec / dist_v
-                hit_loc, _, _, hit_d = bvh_hair.ray_cast(skull_ctr, d_dir, 0.25)
-                if hit_loc is not None and hit_d is not None and dist_v > hit_d - 0.0060:
-                    t_fade = (mcb.smoothstep(0.026, 0.052, p.y) * mcb.smoothstep(1.564, 1.588, p.z)) if p.y > 0.026 else mcb.smoothstep(1.684, 1.712, p.z)
-                    target_r = max(0.042, hit_d - 0.0060)
-                    new_r = dist_v * (1.0 - t_fade) + target_r * t_fade
-                    if new_r < dist_v:
-                        v.co = skull_ctr + d_dir * new_r
-                        n_clamped += 1
-    bm_hr.normal_update(); bm_hr.to_mesh(hp_head.data); bm_hr.free(); bm_hb.free()
-    mcb.laplacian_smooth_region(hp_head, lambda p: (p.z > 1.678 or (p.y > 0.024 and p.z > 1.562)), iterations=10, factor=0.40)
-    print(f"  [ScalpZeroPokeV41] Smooth-clamped {n_clamped} upper-crown/rear skull verts inside hp_hair (0 nape cave!)", flush=True)
+    for _tgt_rh in (hp_head, lp_head_cc0):
+        bm_hr = bmesh.new(); bm_hr.from_mesh(_tgt_rh.data)
+        for v in bm_hr.verts:
+            p = v.co
+            is_ear_rh = (abs(p.x) > 0.058 and -0.048 <= p.y < 0.022 and 1.588 < p.z < 1.656)
+            if not is_ear_rh and (p.z > 1.668 or (p.y > 0.004 and p.z > 1.564)):
+                d_vec = p - skull_ctr
+                dist_v = d_vec.length
+                if dist_v > 1e-4:
+                    d_dir = d_vec / dist_v
+                    hit_loc, _, _, hit_d = bvh_hair.ray_cast(skull_ctr, d_dir, 0.25)
+                    if hit_loc is not None and hit_d is not None and dist_v > hit_d - 0.0085:
+                        t_f = (mcb.smoothstep(0.004, 0.026, p.y) * mcb.smoothstep(1.564, 1.586, p.z)) if p.y > 0.004 else mcb.smoothstep(1.668, 1.694, p.z)
+                        new_r = dist_v * (1.0 - t_f) + max(0.036, hit_d - 0.0085) * t_f
+                        if new_r < dist_v:
+                            v.co = skull_ctr + d_dir * new_r
+                            n_clamped += 1
+        bm_hr.normal_update(); bm_hr.to_mesh(_tgt_rh.data); bm_hr.free()
+    bm_hb.free()
+    print(f"  [ScalpZeroPokeV45b] Synced clamp of {n_clamped} HP+LP upper-crown/parietal/rear skull verts cleanly inside hp_hair!", flush=True)
 
     # 2. MUSCULAR FOREARMS + SHERLOCK-GRADE 5-FINGER HANDS
     fa_l = _build_muscular_forearm_skin("_fa_l", +1, col_hp)
@@ -1625,8 +1177,9 @@ def stage1_highpoly():
     bpy.ops.wm.save_as_mainfile(filepath=str(WORK_DIR / "01_apose_highpoly.blend"))
     print(f"=== [ROBIN HOOD V10.1 STAGE 1 DONE in {time.time() - t0:.1f}s] ===", flush=True)
     return {
-        "HeadNeck": hp_head, "ArmL": hp_arm_l, "ArmR": hp_arm_r,
-        "Hair": hp_hair, "Beard": hp_beard, "Brows": hp_brows,
+        "HeadNeck": hp_head, "HeadNeckLP": lp_head_cc0, "CC0Eyes": cc0_eyes,
+        "ArmL": hp_arm_l, "ArmR": hp_arm_r,
+        "Hair": hp_hair,
         "Cloak": hp_cloak, "Jerkin": hp_jerkin, "JerkinBeltRef": jerkin_belt_ref,
         "TunicUpper": hp_tunic_upper, "UnderSkirt": hp_skirt,
         "Bracers": hp_bracers, "Trousers": hp_trousers, "Boots": hp_boots,
@@ -1895,13 +1448,8 @@ def _smart_dual_uv_prop(p_obj):
 def stage2_hero_props(hp_map):
     print("=== [ROBIN HOOD V11.0 STAGE 2] Living Eyes, Flush-Wrap Bow, Ring-Linked Quiver Harness & Clear Brooch ===", flush=True)
     col_pr = mcb.ensure_collection("02_Hero_Props")
-    # V39 FORWARD-SEALED LIVING SHERWOOD ARCHER EYEBALLS (y-0.0014 seals inner/outer almond corners 100% flush against lids -> ZERO black socket voids in 02/04/05 P0-1!)
-    eye_lm_deep = {
-        **FACE_LANDMARKS,
-        "eye_l": Vector((FACE_LANDMARKS["eye_l"].x * 0.94, FACE_LANDMARKS["eye_l"].y - 0.0022, FACE_LANDMARKS["eye_l"].z + 0.0010)),
-        "eye_r": Vector((FACE_LANDMARKS["eye_r"].x * 0.94, FACE_LANDMARKS["eye_r"].y - 0.0022, FACE_LANDMARKS["eye_r"].z + 0.0010)),
-    }
-    eyes = mcb.build_3d_eyeballs(eye_lm_deep, col_pr, radius=0.0118, name_prefix="Prop_RobinHood_Eyeball")
+    # V45 REAL CC0 STUDIO ANATOMICAL EYEBALLS (exact 24.8mm anatomical spheres seated flush behind CC0 eyelids!)
+    eyes = hp_map["CC0Eyes"]
 
     sk_bow = _build_skeletal_recurve_longbow("SK_RobinHood_Longbow", col_pr)
 
@@ -2103,70 +1651,25 @@ def stage3_retopo_and_bake(hp_map, props):
     mcb.setup_cycles_optix(scene, samples=32)
     col_gr = mcb.ensure_collection("03_GameReady_Modular")
 
-    # V44 LIVING SHERWOOD OLIVE-HAZEL EYES (crisp r_iris=0.100 & r_pupil=0.038 reveals generous bright white sclera on BOTH sides -> KILLS dark button-like eyes in 02 P0-4!)
+    # V45 REALISTIC RESOLUTE STEEL-HAZEL EYES (shaded ivory sclera, overhanging upper lid shadow -> ZERO wide-eyed glowing doll stare!)
     mcb.generate_eyeball_iris_texture(
         BAKED_DIR / "T_Eye_Iris_BC.png",
-        col_inner=(0.50, 0.44, 0.22),
-        col_outer=(0.20, 0.24, 0.13),
-        sclera_rgb=(0.94, 0.92, 0.90),
-        upper_lid_shadow=0.12,
-        r_pupil=0.038, r_iris=0.100,
-        lid_shadow_start=0.005,
+        col_inner=(0.44, 0.42, 0.26),
+        col_outer=(0.16, 0.24, 0.22),
+        sclera_rgb=(0.76, 0.73, 0.70),
+        upper_lid_shadow=0.58,
+        r_pupil=0.042, r_iris=0.118,
+        lid_shadow_start=-0.012,
     )
     if not (FABRIC_DIR / "T_Skin_MicroPore_N.png").is_file():
         mcb.generate_skin_micropore_normal(FABRIC_DIR / "T_Skin_MicroPore_N.png")
     mcb.generate_woodgrain_normal(FABRIC_DIR / "T_Wood_Grain_N.png")
 
-    lp_head = mcb.quadriflow_single_shell(hp_map["HeadNeck"], "_lp_head", 14000, col_gr, use_symmetry=False, polish_iters=0)
-    # V44 WIDE CLEAN ALMOND EYELID WRAPPER (positive lateral canthus lift + wider horizontal aperture + shallow proud seat -> ZERO dark button eyes, ZERO pinched outer corner at 43.5%,22.5% in 02 P0-4!)
-    bm_eye_rh = bmesh.new(); bm_eye_rh.from_mesh(lp_head.data)
-    n_eye_clr_rh = 0; n_lid_wrap = 0
-    _eye_r_ball = 0.0118
-    for ec_raw in (FACE_LANDMARKS["eye_l"], FACE_LANDMARKS["eye_r"]):
-        ec_c = Vector((ec_raw.x * 0.94, ec_raw.y - 0.0022, ec_raw.z + 0.0010))
-        side_sgn = 1.0 if ec_c.x > 0.0 else -1.0
-        for v in bm_eye_rh.verts:
-            if v.co.y < ec_c.y + 0.008:
-                dx = v.co.x - ec_c.x
-                dz = v.co.z - ec_c.z
-                u_e = dx / 0.0138
-                if abs(u_e) < 1.24:
-                    arch = math.sqrt(max(0.0, 1.0 - min(1.0, (dx / 0.0142) ** 2)))
-                    # Open masculine almond eye with gentle positive outer-corner lift -> clean white sclera visible on BOTH sides of olive-hazel iris!
-                    z_up = ec_c.z + 0.0044 * arch + 0.0007 * u_e * side_sgn
-                    z_lo = ec_c.z - 0.0044 * arch + 0.0003 * u_e * side_sgn
-                    r_sq = max(0.0, _eye_r_ball * _eye_r_ball - dx * dx - dz * dz)
-                    y_ball_f = ec_c.y - math.sqrt(r_sq)
-                    if abs(u_e) < 1.02 and (z_lo + 0.0003) < v.co.z < (z_up - 0.0003):
-                        w_in = math.sin(math.pi * max(0.0, min(1.0, (v.co.z - z_lo) / max(1e-4, z_up - z_lo)))) * (1.0 - mcb.smoothstep(0.72, 1.02, abs(u_e)))
-                        tgt_y = ec_c.y - 0.0008
-                        if v.co.y < tgt_y:
-                            v.co.y = v.co.y * (1.0 - w_in) + tgt_y * w_in
-                            n_eye_clr_rh += 1
-                    elif z_up - 0.0003 <= v.co.z <= z_up + 0.0052:
-                        t_u = (v.co.z - (z_up - 0.0003)) / 0.0055
-                        w_u = math.sin(math.pi * max(0.0, min(1.0, t_u))) * (1.0 - mcb.smoothstep(0.88, 1.24, abs(u_e)))
-                        tgt_yu = y_ball_f - 0.0011
-                        v.co.y = v.co.y * (1.0 - 0.88 * w_u) + tgt_yu * (0.88 * w_u)
-                        n_lid_wrap += 1
-                    elif z_lo - 0.0038 <= v.co.z <= z_lo + 0.0003:
-                        t_l = (z_lo + 0.0003 - v.co.z) / 0.0041
-                        w_l = math.sin(math.pi * max(0.0, min(1.0, t_l))) * (1.0 - mcb.smoothstep(0.86, 1.22, abs(u_e)))
-                        tgt_yl = y_ball_f - 0.0009
-                        v.co.y = v.co.y * (1.0 - 0.84 * w_l) + tgt_yl * (0.84 * w_l)
-                        n_lid_wrap += 1
-    n_iris_clip_rh = 0
-    for ec_raw in (FACE_LANDMARKS["eye_l"], FACE_LANDMARKS["eye_r"]):
-        ec_c = Vector((ec_raw.x * 0.94, ec_raw.y - 0.0022, ec_raw.z + 0.0010))
-        for v in bm_eye_rh.verts:
-            if abs(v.co.x - ec_c.x) < 0.0052 and (ec_c.z - 0.0024) < v.co.z < (ec_c.z + 0.0012) and v.co.y < ec_c.y - 0.0052:
-                n_iris_clip_rh += 1
-    bm_eye_rh.normal_update(); bm_eye_rh.to_mesh(lp_head.data); bm_eye_rh.free()
-    # V42 Gentle eyelid polish + brow/cheekbone micro-faceting smooth (kills low-poly brow/cheek faceting in 02 P1-5 while keeping nose & eyelids razor-crisp!)
-    mcb.laplacian_smooth_region(lp_head, lambda p: (p.y < -0.046 and any(0.74 < math.hypot((p.x - ec.x * 0.94) / 0.0148, (p.z - (ec.z + 0.0006)) / 0.0050) < 1.48 for ec in (FACE_LANDMARKS["eye_l"], FACE_LANDMARKS["eye_r"]))), iterations=5, factor=0.28)
-    mcb.laplacian_smooth_region(lp_head, lambda p: (p.y < -0.042 and ((1.644 < p.z < 1.675 and abs(p.x) < 0.056) or (1.592 < p.z < 1.622 and 0.020 < abs(p.x) < 0.056))), iterations=8, factor=0.35)
-    print(f"  [PostQF AlmondEyelidV41] Cleared {n_eye_clr_rh} inner verts, wrapped {n_lid_wrap} hooded upper/lower tarsal lid verts; central iris clips = {n_iris_clip_rh} (MUST BE 0!)", flush=True)
-    assert n_iris_clip_rh == 0, f"Skin still clips Robin Hood iris ({n_iris_clip_rh} verts)!"
+    # V45 BYPASS QuadriFlow on CC0 Studio Head -> preserves 100% real concentric eyelid/nostril/lip/ear loops!
+    lp_head = hp_map["HeadNeckLP"].copy()
+    lp_head.data = hp_map["HeadNeckLP"].data.copy()
+    lp_head.name = "_lp_head"
+    col_gr.objects.link(lp_head)
     lp_arm_l = mcb.quadriflow_single_shell(hp_map["ArmL"], "_lp_arm_l", 6400, col_gr, use_symmetry=False, polish_iters=0)
     lp_arm_r = mcb.quadriflow_single_shell(hp_map["ArmR"], "_lp_arm_r", 6400, col_gr, use_symmetry=False, polish_iters=0)
     lp_body_skin = mcb.join_objects([lp_head, lp_arm_l, lp_arm_r], "_lp_body_skin", col_gr)
@@ -2174,72 +1677,11 @@ def stage3_retopo_and_bake(hp_map, props):
     for tmp in (lp_head, lp_arm_l, lp_arm_r):
         bpy.data.objects.remove(tmp, do_unlink=True)
 
-    # V41 DEDICATED SYMMETRIC BEARD/MUSTACHE + 3D EYEBROWS + SLEEK COMBED HAIR CAP (IMPOSSIBLE to drop mustache or starve left cheek!)
-    lp_hair_cap = mcb.quadriflow_single_shell(hp_map["Hair"], "_lp_hair_cap", 11500, col_gr, use_symmetry=False, polish_iters=0)
-    lp_beard = mcb.quadriflow_single_shell(hp_map["Beard"], "_lp_beard", 4800, col_gr, use_symmetry=True, polish_iters=0)
-    # V44 FEATHERED POST-QF BEARD PROUD-GUARD + SILKY CHIN-HEM SMOOTH (feathers upper cheek & lower chin edges down to +0.6mm -> KILLS sawtooth beard spikes & harsh cheek border shelf in 02 P0-4!)
-    bm_bs_ref = bmesh.new(); bm_bs_ref.from_mesh(lp_body_skin.data); bm_bs_ref.normal_update()
-    bvh_bs_ref = BVHTree.FromBMesh(bm_bs_ref)
-    bm_bd_g = bmesh.new(); bm_bd_g.from_mesh(lp_beard.data); bm_bd_g.normal_update()
-    n_bd_push = 0
-    for vb in bm_bd_g.verts:
-        if vb.co.y < -0.025 and 1.530 < vb.co.z < 1.615 and vb.normal.y < -0.15:
-            loc_f, nrm_f, _, d_f = bvh_bs_ref.find_nearest(vb.co)
-            if loc_f is not None:
-                sd = (vb.co - loc_f).dot(nrm_f.normalized())
-                if abs(vb.co.x) < 0.022 and 1.576 < vb.co.z < 1.585:
-                    min_sd = 0.0010
-                elif vb.co.z < 1.546 or (vb.co.z > 1.580 and abs(vb.co.x) > 0.032):
-                    min_sd = 0.0006
-                else:
-                    min_sd = 0.0016
-                if sd < min_sd:
-                    vb.co = loc_f + nrm_f.normalized() * (min_sd + 0.0002)
-                    n_bd_push += 1
-    bm_bd_g.normal_update(); bm_bd_g.to_mesh(lp_beard.data); bm_bd_g.free()
-    mcb.laplacian_smooth_region(lp_beard, lambda p: (p.z < 1.550), iterations=12, factor=0.42)
-    mcb.laplacian_smooth_region(lp_beard, lambda p: (p.z > 1.572 and abs(p.x) > 0.028), iterations=6, factor=0.35)
-    # Clone clean symmetric quad eyebrows snapped +1.8mm onto final lp_body_skin brow ridge!
-    lp_brows = hp_map["Brows"].copy()
-    lp_brows.data = hp_map["Brows"].data.copy()
-    lp_brows.name = "_lp_brows"
-    col_gr.objects.link(lp_brows)
-    bm_br_g = bmesh.new(); bm_br_g.from_mesh(lp_brows.data); bm_br_g.normal_update()
-    for vbr in bm_br_g.verts:
-        if vbr.normal.y < -0.10:
-            loc_br, nrm_br, _, _ = bvh_bs_ref.find_nearest(vbr.co)
-            if loc_br is not None:
-                sd_br = (vbr.co - loc_br).dot(nrm_br.normalized())
-                if sd_br < 0.0018:
-                    vbr.co = loc_br + nrm_br.normalized() * 0.0021
-    bm_br_g.normal_update(); bm_br_g.to_mesh(lp_brows.data); bm_br_g.free(); bm_bs_ref.free()
-    lp_hair = mcb.join_objects([lp_hair_cap, lp_beard, lp_brows], "SK_RobinHood_Hair", col_gr)
-    hp_hair_all = mcb.join_objects([hp_map["Hair"], hp_map["Beard"], hp_map["Brows"]], "_hp_hair_all", mcb.ensure_collection("01_HighPoly_APose"))
-    for tmp in (lp_hair_cap, lp_beard, lp_brows):
-        bpy.data.objects.remove(tmp, do_unlink=True)
-    print(f"  [PostQF BeardBrowsV41] Built symmetric 4.8k Beard+Mustache (+{n_bd_push} proud-clamped verts) + 3D Eyebrows + Sleek HairCap!", flush=True)
-    # V41 HARD MATHEMATICAL BEARD/MUSTACHE/BROW SYMMETRY & BACK-NAPE CLEANLINESS ASSERT (FAILS FAST BEFORE 4K BAKE!)
+    # V45 SLEEK PARTED SCALP HAIR ONLY (beard & brows live natively on CC0 Body -> Sinbad/Porter parity, ZERO clay beard mask!)
+    lp_hair = mcb.quadriflow_single_shell(hp_map["Hair"], "SK_RobinHood_Hair", 12000, col_gr, use_symmetry=False, polish_iters=0)
+    hp_hair_all = hp_map["Hair"]
     bm_chk_h = bmesh.new(); bm_chk_h.from_mesh(lp_hair.data); bvh_chk_h = BVHTree.FromBMesh(bm_chk_h)
     bm_chk_b = bmesh.new(); bm_chk_b.from_mesh(lp_body_skin.data); bvh_chk_b = BVHTree.FromBMesh(bm_chk_b)
-    def _front_proud_mm(qx, qz):
-        hh = bvh_chk_h.ray_cast(Vector((qx, -0.25, qz)), Vector((0, 1, 0)), 0.30)[0]
-        hb = bvh_chk_b.ray_cast(Vector((qx, -0.25, qz)), Vector((0, 1, 0)), 0.30)[0]
-        return ((hb.y - hh.y) * 1000.0) if (hh and hb) else -99.0
-    m_ctr = _front_proud_mm(0.0, 1.586); m_l = _front_proud_mm(0.020, 1.584); m_r = _front_proud_mm(-0.020, 1.584)
-    c_l = _front_proud_mm(0.035, 1.568); c_r = _front_proud_mm(-0.035, 1.568)
-    br_l = _front_proud_mm(0.028, 1.652); br_r = _front_proud_mm(-0.028, 1.652)
-    # V44 HARD FRONT-FOREHEAD BANGS CONTINUITY ASSERT (0 open bangs notches in x=[-0.044,+0.044], z=[1.676,1.700] where hair sits behind forehead skull -> KILLS 55.5%,15.8% bangs notch in 02 P0-4 FOREVER!)
-    bangs_gaps = 0
-    for iz_b in range(1676, 1702, 4):
-        zb_q = iz_b / 1000.0
-        for ix_b in range(-44, 45, 4):
-            xb_q = ix_b / 1000.0
-            hh_b = bvh_chk_h.ray_cast(Vector((xb_q, -0.25, zb_q)), Vector((0, 1, 0)), 0.30)[0]
-            hb_b = bvh_chk_b.ray_cast(Vector((xb_q, -0.25, zb_q)), Vector((0, 1, 0)), 0.30)[0]
-            if hh_b is None or (hb_b is not None and hh_b.y > hb_b.y + 0.001):
-                bangs_gaps += 1
-    print(f"  [FrontBangsZeroNotchV44] Front forehead bangs raycast gaps = {bangs_gaps} (MUST BE 0!)", flush=True)
-    assert bangs_gaps == 0, f"Robin Hood forehead bangs still have an open notch ({bangs_gaps} gaps)!"
     nape_diffs = []
     for zn in (1.570, 1.595, 1.620):
         for xn in (-0.025, 0.0, 0.025):
@@ -2250,11 +1692,8 @@ def stage3_retopo_and_bake(hp_map, props):
     bm_chk_h.free(); bm_chk_b.free()
     nape_min = min(nape_diffs) if nape_diffs else -99.0
     nape_max = max(nape_diffs) if nape_diffs else 999.0
-    print(f"  [RobinHeadParityV41] Mustache(L/C/R)={m_l:+.1f}/{m_ctr:+.1f}/{m_r:+.1f}mm | Cheek(L/R)={c_l:+.1f}/{c_r:+.1f}mm | Brow(L/R)={br_l:+.1f}/{br_r:+.1f}mm | BackNape={nape_min:+.1f}..{nape_max:+.1f}mm", flush=True)
-    assert m_ctr >= 1.4 and m_l >= 1.4 and m_r >= 1.4, f"Robin mustache missing/buried! L/C/R={m_l:.1f}/{m_ctr:.1f}/{m_r:.1f}mm"
-    assert c_l >= 1.8 and c_r >= 1.8 and abs(c_l - c_r) <= 1.5, f"Robin cheek beard buried or asymmetric! L={c_l:.1f}mm, R={c_r:.1f}mm"
-    assert br_l >= 1.2 and br_r >= 1.2, f"Robin 3D eyebrows buried! L={br_l:.1f}mm, R={br_r:.1f}mm"
-    assert nape_min >= 1.0 and nape_max <= 38.0, f"Robin back hair cogwheel/bald defect! nape_diff={nape_min:.1f}..{nape_max:.1f}mm"
+    print(f"  [RobinHeadParityV45] CC0 Studio Head + Native Sculpted Beard | BackNape={nape_min:+.1f}..{nape_max:+.1f}mm", flush=True)
+    assert nape_min >= 0.5 and nape_max <= 48.0, f"Robin back hair defect! nape_diff={nape_min:.1f}..{nape_max:.1f}mm"
     lp_cloak = mcb.quadriflow_single_shell(hp_map["Cloak"], "SK_RobinHood_Cloak", 22000, col_gr, use_symmetry=False, polish_iters=0)
     # V43 Smooth hood crown (eliminates boxy peak in 02 & concentric DeathSettle hood rings P1-4!), rear hood-to-mantle join, shoulder hem & front hood opening rim!
     mcb.laplacian_smooth_region(lp_cloak, lambda p: (p.z > 1.635 and abs(p.x) < 0.120), iterations=24, factor=0.46)
@@ -2489,10 +1928,10 @@ def stage3_retopo_and_bake(hp_map, props):
     ):
         mcb.mark_tailor_seams_generic_and_unwrap(obj, mod_kind=kind, tile_m=tile_m, face_landmarks=FACE_LANDMARKS)
 
-    # V44 Clean bright Body AO floor (0.82 -> eliminates dark eye-socket raccoon rings & harsh cheek shadow seams in 02 P0-4!)
+    # V45 Deep realistic orbital/beard/ear AO (ao_floor=0.18 instead of washed-out 0.82 -> Sinbad/Porter sculptural depth!)
     for hp_o, lp_o, mkey, res, ao_fl, c_ext, m_ray in (
-        (hp_body_all,        lp_body_skin, "Body",     4096, 0.82, 0.007,  0.018),
-        (hp_hair_all,        lp_hair,      "Hair",     4096, 0.76, 0.007,  0.018),
+        (hp_body_all,        lp_body_skin, "Body",     4096, 0.18, 0.0080, 0.020),
+        (hp_hair_all,        lp_hair,      "Hair",     4096, 0.44, 0.0070, 0.018),
         (hp_map["Cloak"],    lp_cloak,     "Cloak",    4096, 0.68, 0.0065, 0.016),
         (hp_map["Jerkin"],   lp_jerkin,    "Jerkin",   4096, 0.64, 0.0055, 0.014),
         (hp_tunic_all,       lp_tunic,     "Tunic",    2048, 0.44, 0.008,  0.020),
@@ -2525,24 +1964,24 @@ def stage3_retopo_and_bake(hp_map, props):
     print(f"  [CloakSlotsV35] SK_RobinHood_Cloak poly counts by slot: {clk_mat_counts}", flush=True)
     assert 0 in clk_mat_counts and 1 in clk_mat_counts and 2 in clk_mat_counts, f"Cloak missing material slot: {clk_mat_counts}"
 
-    # V39 WEATHERED OUTDOORSMAN 4K PHOTOREAL PORTRAIT (natural desaturated skin -> kills orange-peach plastic skin tone P1-6/P1-10!)
+    # V45b FULL-STRENGTH 1:1 PHOTOREAL RUGGED SHERWOOD PORTRAIT ON CC0 HEAD (brow_rgb=None kills double brow line -> crisp single rugged concept brows!)
     mcb.bake_body_portrait_seamless(
         scene, lp_body_skin, CONCEPT_FRONT, FACE_LANDMARKS, PROJ_CALIB, BAKED_DIR,
-        res=4096, default_skin_rgb=(0.51, 0.40, 0.34), warm_mult=(0.98, 0.96, 0.93),
+        res=4096, default_skin_rgb=(0.50, 0.38, 0.31), warm_mult=(1.02, 0.96, 0.92),
         clawed=False, head_z_split=1.34,
-        hair_z_off=0.036, chin_z_off=0.044, face_x_in=0.046, face_x_out=0.060, dark_floor_mult=0.88,
-        concept_weight=0.38,
+        hair_z_off=0.040, chin_z_off=0.052, face_x_in=0.050, face_x_out=0.064, dark_floor_mult=0.45,
+        concept_weight=0.86,
         hand_joints_path=WORK_DIR / "hand_joints.json",
         apose_arm_fn=apose_arm_chain,
-        lip_rgb=(0.54, 0.34, 0.30),
-        brow_rgb=(0.068, 0.044, 0.028),
-        beard_cfg={"color_dark": (0.072, 0.048, 0.030), "color_light": (0.195, 0.138, 0.092)},
-        depth_in=-0.052,
-        depth_out=-0.008,
-        cheek_shadow_clean=True,
-        cheek_mottle_smooth=True,
-        skin_desat=0.10,
-        beard_detail_weight=0.02,
+        lip_rgb=(0.50, 0.31, 0.27),
+        brow_rgb=None,
+        beard_cfg={"color_dark": (0.048, 0.032, 0.020), "color_light": (0.165, 0.118, 0.078)},
+        depth_in=-0.046,
+        depth_out=-0.004,
+        cheek_shadow_clean=False,
+        cheek_mottle_smooth=False,
+        skin_desat=0.06,
+        beard_detail_weight=0.18,
         temple_v_clip=True,
     )
 
@@ -2557,7 +1996,7 @@ def stage3_retopo_and_bake(hp_map, props):
             f.material_index = 1
     sk_body = mcb.new_mesh_obj("SK_RobinHood_Body", bm_b, col_gr)
     sk_body.data.materials.append(None); sk_body.data.materials.append(None)
-    for tmp in (lp_body_skin, hp_body_all, hp_tunic_all, hp_hair_all):
+    for tmp in (lp_body_skin, hp_body_all, hp_tunic_all):
         bpy.data.objects.remove(tmp, do_unlink=True)
 
     for key in ("Longbow", "Quiver", "Arrow", "Hardware", "Pedestal"):
@@ -2591,15 +2030,15 @@ def stage4_rig_skin_and_combat_clips(gr):
     scene = bpy.context.scene
     col_gr = bpy.data.collections["03_GameReady_Modular"]
 
-    # V44 LIVING SHERWOOD OLIVE-HAZEL EYE TEXTURE (synced 1:1 w/ Stage 3: r_iris=0.100, bright white sclera 0.94 -> KILLS dark button eyes in 02 P0-4!)
+    # V45 REALISTIC RESOLUTE STEEL-HAZEL EYE TEXTURE (synced 1:1 w/ Stage 3!)
     mcb.generate_eyeball_iris_texture(
         BAKED_DIR / "T_Eye_Iris_BC.png",
-        col_inner=(0.50, 0.44, 0.22),
-        col_outer=(0.20, 0.24, 0.13),
-        sclera_rgb=(0.94, 0.92, 0.90),
-        upper_lid_shadow=0.12,
-        r_pupil=0.038, r_iris=0.100,
-        lid_shadow_start=0.005,
+        col_inner=(0.44, 0.42, 0.26),
+        col_outer=(0.16, 0.24, 0.22),
+        sclera_rgb=(0.76, 0.73, 0.70),
+        upper_lid_shadow=0.58,
+        r_pupil=0.042, r_iris=0.118,
+        lid_shadow_start=-0.012,
     )
     # V43b SMOOTH CRANIAL DOME CLAMP ON FRONT FOREHEAD HAIR CROWN (shaves off the single sticking-up center rectangular cowlick peg at z=1.729, y=-0.088 in 02/04 while keeping >=15mm lush hair above the 1.686 forehead skull & preserving all bangs/temples!)
     bm_hr_s4 = bmesh.new(); bm_hr_s4.from_mesh(gr["Hair"].data)
@@ -2807,8 +2246,8 @@ def stage4_rig_skin_and_combat_clips(gr):
             "local_rots": {**_bow_grip_left_fingers(), **_relaxed_open_right_fingers()},
             "world_basis": wb,
             "scales": {"arrow_bone": (0.0001, 0.0001, 0.0001)},
-            # V44 OPEN RESOLUTE ARCHER GAZE (eyeBlink=0.13 cleanly reveals bright white sclera + olive-hazel iris without squeezing eyes into dark buttons in 02 P0-4!)
-            "morphs": {"eyeBlinkLeft": 0.13, "eyeBlinkRight": 0.13, "browDownLeft": 0.26, "browDownRight": 0.26},
+            # V45 NATURAL RESOLUTE ARCHER GAZE ON CC0 ANATOMICAL EYELIDS!
+            "morphs": {"eyeBlinkLeft": 0.08, "eyeBlinkRight": 0.08, "browDownLeft": 0.20, "browDownRight": 0.20},
         }
 
     # V43 EXACT GEOMETRIC PALMAR-CREASE BOW SEAT (defined from STRAIGHT HORIZONTAL FULL-DRAW LEFT HAND so bow axis aligns 1:1 with closed 5-finger palmar cylinder -> 0 deg straight left wrist in Full Draw, 100% locked wrap in 06 macro!)

@@ -133,8 +133,8 @@ def build_skins(masters, tex):
                 "LiningMask": tex["Black"]}
         return mcu.make_mi(UE_MIS, name, masters["Fabric"], vectors=vecs, scalars=scls, textures=texs)
 
-    # V34 Realistic aristocratic skin micro-pore roughness & natural shading (kills waxy porcelain look in 02/06 & board highlight washout in dracula_Idle P1-D1/P1-B1!)
-    mi_body = mcu.make_mi(UE_MIS, "MI_Dracula_Body_Shared", masters["Skin"], scalars={"PoreStrength": 0.72, "RoughnessMin": 0.44, "RoughnessMax": 0.68, "AOStrength": 0.90, "CavityStrength": 0.72})
+    # V45 Realistic aristocratic skin (real wired M_Mod_Skin PBR params: deep orbital AO, fine pores, natural satin-matte roughness!)
+    mi_body = mcu.make_mi(UE_MIS, "MI_Dracula_Body_Shared", masters["Skin"], scalars={"PoreStrength": 0.34, "BakedNormalStrength": 1.24, "RoughnessMin": 0.40, "RoughnessMax": 0.84, "AOStrength": 0.86, "CavityStrength": 0.56})
     mi_eye = mcu.make_mi(UE_MIS, "MI_Dracula_Eye_Shared", masters["Eye"])
     # Natural satin-keratin gothic vampire claws (Body Slot 2 — kills toy vinyl gloss!)
     mi_claws = mcu.make_mi(UE_MIS, "MI_Dracula_Claws_Shared", masters["Simple"], vectors={"BaseColorTint": (0.026, 0.022, 0.028, 1.0)}, scalars={"Roughness": 0.32, "Metallic": 0.04})
@@ -256,7 +256,7 @@ def main():
         sk_meshes["Body"], sm_meshes, FBX_DIR / "sockets_ue5.json",
         compass_prop_name="SM_Dracula_Prop_Cane", compass_expect="front_ctr",
     )
-    masters = mcu.build_v2_master_materials(UE_MATS, tex, skin_sss=(0.08, 0.028, 0.036), eye_emissive=0.046)
+    masters = mcu.build_v2_master_materials(UE_MATS, tex, skin_sss=(0.075, 0.026, 0.032), eye_emissive=0.014)
     s1, s2, s3, mi_ped = build_skins(masters, tex)
 
     # Bind default Skin 1 MIs onto base .uasset meshes + attach US08ContactAnimNotify at frame 8 on LungeAttack!
