@@ -1,0 +1,295 @@
+{
+  "slug": "hells-kitchen",
+  "seconds": 40.1,
+  "pass": true,
+  "bugCount": 0,
+  "p0p1Count": 0,
+  "bugs": [],
+  "k1Metrics": {
+    "mapY": 88.8,
+    "surroundOverMap": 0.515,
+    "minAdjZoneDE76": 34.37,
+    "minAdjZonePair": "blue-light-gray",
+    "ringDL50": 37.5,
+    "mapClipPct": 0.0,
+    "figLocalContrast": 1.04
+  },
+  "k2Metrics": {
+    "mapY": 85.1,
+    "mapClipPct": 0.0,
+    "ringDL50": 43.3,
+    "figLocalContrast": 1.021
+  },
+  "trace": {
+    "profile": "hells-kitchen-authored",
+    "backdrop": "paste(default)",
+    "animStatus": "ok",
+    "useAnim": true,
+    "fxMode": "live",
+    "fxActive": 5,
+    "missingFx": 0,
+    "missingMeshes": 0,
+    "intrusions": 0,
+    "useWater": false,
+    "flows": 0,
+    "flickers": 5,
+    "lanterns": 5,
+    "wind": "-",
+    "mist": "0.16",
+    "budgetOk": true,
+    "userMissing": 0,
+    "hotspotsLoaded": 4,
+    "hotspotsBenchSpawned": 4,
+    "hotspotsBenchIds": [
+      "hs-hk-neon",
+      "hs-hk-josies",
+      "hs-hk-corner-e",
+      "hs-hk-grate"
+    ]
+  },
+  "motion": {
+    "slug": "hells-kitchen",
+    "frames": 4,
+    "trace": {
+      "profile": "hells-kitchen-authored",
+      "backdrop": "paste(default)",
+      "animStatus": "ok",
+      "useAnim": true,
+      "fxMode": "live",
+      "fxActive": 5,
+      "missingFx": 0,
+      "missingMeshes": 0,
+      "intrusions": 0,
+      "useWater": false,
+      "flows": 0,
+      "flickers": 5,
+      "lanterns": 5,
+      "wind": "-",
+      "mist": "0.16",
+      "budgetOk": true,
+      "userMissing": 0,
+      "hotspotsLoaded": 4,
+      "hotspotsBenchSpawned": 4,
+      "hotspotsBenchIds": [
+        "hs-hk-neon",
+        "hs-hk-josies",
+        "hs-hk-corner-e",
+        "hs-hk-grate"
+      ]
+    },
+    "motion": {
+      "surroundMovingPxGe4": 13758,
+      "surroundMovingPxGe8": 7668,
+      "surroundMovingPctGe4": 1.13,
+      "surroundMovingPctGe8": 0.63,
+      "surroundMaxDiff": 48.33,
+      "surroundP99Diff": 4.33,
+      "surroundMeanDiff": 0.634,
+      "boardMeanDiff": 1.049,
+      "stepMeanDiffs": [
+        0.355,
+        0.403,
+        0.445
+      ]
+    },
+    "checks": {
+      "fx_zero_missing": true,
+      "meshes_zero_missing": true,
+      "zero_intrusions": true,
+      "live_motion_verified": true
+    },
+    "livePass": true,
+    "outputs": {
+      "gif": "live-K1-960x540.gif",
+      "diff": "live-motion-diff-960x540.jpg"
+    }
+  },
+  "primaryHotspots": {
+    "slug": "hells-kitchen",
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.68,
+    "playfieldP99Diff": 4.0,
+    "hotspots": [
+      {
+        "id": "hs-hk-neon",
+        "labelRu": "Багровый неон",
+        "screenUV": [
+          0.4937,
+          0.1186
+        ],
+        "maxDiff": 99.0,
+        "activePxGe6": 4172,
+        "activePxGe12": 3036,
+        "visible": true
+      },
+      {
+        "id": "hs-hk-josies",
+        "labelRu": "Вывеска Josie's Bar",
+        "screenUV": [
+          0.1247,
+          0.4905
+        ],
+        "maxDiff": 147.0,
+        "activePxGe6": 4191,
+        "activePxGe12": 3166,
+        "visible": true
+      },
+      {
+        "id": "hs-hk-corner-e",
+        "labelRu": "Угловая витрина",
+        "screenUV": [
+          0.9212,
+          0.6735
+        ],
+        "maxDiff": 131.67,
+        "activePxGe6": 4315,
+        "activePxGe12": 3243,
+        "visible": true
+      },
+      {
+        "id": "hs-hk-grate",
+        "labelRu": "Паровая решётка",
+        "screenUV": [
+          0.6134,
+          0.9365
+        ],
+        "maxDiff": 109.33,
+        "activePxGe6": 11974,
+        "activePxGe12": 11181,
+        "visible": true
+      }
+    ],
+    "hotspotPass": true,
+    "outputs": {
+      "hotspotsJpg": "bench-Hotspots-1920x1080.jpg",
+      "diffJpg": "hotspot-diff-960x540.jpg"
+    }
+  },
+  "comboHotspots": {
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.673,
+    "playfieldP99Diff": 4.33,
+    "hotspots": [
+      {
+        "id": "hs-hk-neon",
+        "comboBurst": "NS_Burst_SparkFlare",
+        "screenUV": [
+          0.4937,
+          0.1186
+        ],
+        "maxDiff": 126.33,
+        "activePxGe6": 4031,
+        "activePxGe12": 3161,
+        "visible": true
+      },
+      {
+        "id": "hs-hk-josies",
+        "comboBurst": "NS_Burst_CrimsonZap",
+        "screenUV": [
+          0.1247,
+          0.4905
+        ],
+        "maxDiff": 102.33,
+        "activePxGe6": 4810,
+        "activePxGe12": 3191,
+        "visible": true
+      },
+      {
+        "id": "hs-hk-corner-e",
+        "comboBurst": "NS_Burst_ElectricZap",
+        "screenUV": [
+          0.9212,
+          0.6735
+        ],
+        "maxDiff": 137.0,
+        "activePxGe6": 5013,
+        "activePxGe12": 3898,
+        "visible": true
+      },
+      {
+        "id": "hs-hk-grate",
+        "comboBurst": "NS_Burst_SmokePuff",
+        "screenUV": [
+          0.6134,
+          0.9365
+        ],
+        "maxDiff": 112.33,
+        "activePxGe6": 12430,
+        "activePxGe12": 11540,
+        "visible": true
+      }
+    ],
+    "pass": true
+  },
+  "zoomout": {
+    "borderBlackFrac": {
+      "top": 0.0,
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 0.0
+    },
+    "maxBorderBlackFrac": 0.0,
+    "edgeGrad": {
+      "top": 0.32,
+      "bot": 0.32,
+      "left": 0.3,
+      "right": 0.3
+    },
+    "issues": [],
+    "pass": true
+  },
+  "audioRuntime": {
+    "seq": 8,
+    "action": "audioqa",
+    "ok": true,
+    "ms": 4004.5,
+    "errors": [],
+    "warnings": [],
+    "files": [
+      "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/hells-kitchen/ue5-audio-mix.wav"
+    ],
+    "mapKey": "HELLSKITCHEN",
+    "musicKey": "SOHO",
+    "theme": "MUS-MAP-SOHO",
+    "musicL1Ok": true,
+    "musicL2Ok": true,
+    "musicL1Playing": true,
+    "musicL2Playing": true,
+    "ambBedsExpected": 2,
+    "ambBedsLoaded": 2,
+    "ambBedsPlaying": 2,
+    "ambSpotsTotal": 3,
+    "ambSpotsMissing": 0,
+    "hotspotsTotal": 4,
+    "raycastHits": 4,
+    "comboHits": 4,
+    "combatReactions": 1,
+    "sfxPlayed": 17,
+    "sfxMissing": 0,
+    "wavWritten": true,
+    "wavFile": "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/hells-kitchen/ue5-audio-mix.wav"
+  },
+  "audioWav": {
+    "exists": true,
+    "durationS": 3.99,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rmsDb": -28.75,
+    "tailRmsDb": -28.29,
+    "peakDb": -12.12,
+    "clipSamples": 0,
+    "dcOffset": 6e-05,
+    "lrDiffDb": 0.1,
+    "pass": true,
+    "issues": []
+  },
+  "engineLog": {
+    "logFound": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": []
+  }
+}

@@ -194,14 +194,14 @@
   },
   "calibration": {
     "gainLinear": 1.08,
-    "rawK1SurroundMeanY": 46.81,
-    "rawK1SurroundMedianY": 36.69,
-    "predictedK1SurroundY": 48.78,
-    "predictedMaxQuadY": 73.51,
+    "rawK1SurroundMeanY": 46.61,
+    "rawK1SurroundMedianY": 36.53,
+    "predictedK1SurroundY": 48.76,
+    "predictedMaxQuadY": 73.3,
     "targetSurroundY": 62.5,
     "expectedMapY": 102.0,
     "predictedSurOverMap": 0.478,
-    "highlightClipPct": 0.004
+    "highlightClipPct": 0.005
   },
   "animProfile": {
     "windMode": "foliage",
@@ -209,7 +209,7 @@
     "mistOpacity": 0.18,
     "windAmp": 0.34
   },
-  "mistColorSrgb": "#222121",
+  "mistColorSrgb": "#212121",
   "outputs": {
     "PlateA": {
       "file": "art/mapkit-library/concept-paste-29/textures/baskerville-manor/T_BaskervilleManor_ConceptPlateA.png",
@@ -219,8 +219,8 @@
         2048
       ],
       "linear": false,
-      "sha256": "7b9e5af5d3546c361fbd896edaddff0c6250f905eeed314a0490b045f2f4cee8",
-      "bytes": 5264340
+      "sha256": "1a2968a20b8d77238cb666c40c2ebf580864845b801e09233c1c2319486e66a8",
+      "bytes": 4884813
     },
     "PlateB": {
       "file": "art/mapkit-library/concept-paste-29/textures/baskerville-manor/T_BaskervilleManor_ConceptPlateB.png",
@@ -230,8 +230,8 @@
         1024
       ],
       "linear": false,
-      "sha256": "35804219fb1f2784b95d6b1eff00f8338dd221fd5c2f902125bc45e3999565da",
-      "bytes": 1238156
+      "sha256": "b566e25f3f37b81a2c87a046e5145875bfb3ea5f5896133b4b89cb004a003a8e",
+      "bytes": 1081925
     },
     "Anim": {
       "file": "art/mapkit-library/concept-paste-29/textures/baskerville-manor/T_BaskervilleManor_ConceptAnim.png",
@@ -241,8 +241,8 @@
         1024
       ],
       "linear": true,
-      "sha256": "c854d7f0264999c3a42f0f42706b79ad0721a39bc68d9354f87c9b324fdb15ed",
-      "bytes": 200345,
+      "sha256": "8186c83d4854f5a47424913e134a8de1e27cb67c3883ef9bf1ef4185058c964d",
+      "bytes": 170713,
       "channelMax": {
         "R": 1.0,
         "G": 0.0,
@@ -250,10 +250,10 @@
         "A": 1.0
       },
       "channelMean": {
-        "R": 0.0005,
+        "R": 0.0007,
         "G": 0.0,
-        "B": 0.5656,
-        "A": 0.6999
+        "B": 0.5787,
+        "A": 0.6998
       }
     }
   },
@@ -265,7 +265,7 @@
     "corners": "art/mapkit-library/concept-paste-29/previews/sheet_baskerville-manor_corners.jpg"
   },
   "conceptPasteBlock": {
-    "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.08, predSurY=48.78, 2 synced lights, wind=foliage, water=off).",
+    "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.08, predSurY=48.76, 3 synced lights, wind=foliage, water=off).",
     "default": "on",
     "mode": "paste",
     "variant": "concept",
@@ -370,16 +370,31 @@
       {
         "id": "lantern-2",
         "loc": [
-          -290.9,
-          -421.7,
-          98.6
+          34.9,
+          -433.1,
+          133.6
         ],
-        "colorSrgb": "#FFD16A",
-        "intensityCd": 20.0,
-        "radius": 225.7,
+        "colorSrgb": "#FFB647",
+        "intensityCd": 30.2,
+        "radius": 239.2,
         "flicker": {
           "amp": 0.105,
           "hz": 4.27
+        }
+      },
+      {
+        "id": "lantern-3",
+        "loc": [
+          -290.8,
+          -421.7,
+          99.1
+        ],
+        "colorSrgb": "#FFD16A",
+        "intensityCd": 20.0,
+        "radius": 225.9,
+        "flicker": {
+          "amp": 0.12,
+          "hz": 4.84
         }
       }
     ],
@@ -398,11 +413,20 @@
         {
           "id": "lantern-2",
           "c0Px": [
-            648.1,
-            165.0
+            997.2,
+            79.7
           ],
-          "radiusPx": 87.3,
+          "radiusPx": 87.5,
           "light": "lantern-2"
+        },
+        {
+          "id": "lantern-3",
+          "c0Px": [
+            648.1,
+            164.9
+          ],
+          "radiusPx": 87.7,
+          "light": "lantern-3"
         }
       ],
       "mist": {
@@ -412,7 +436,7 @@
           -0.8
         ],
         "noisePx": 240,
-        "colorSrgb": "#222121"
+        "colorSrgb": "#212121"
       },
       "wind": {
         "ampPx": 0.34,
@@ -437,5 +461,5 @@
     "plateB_alpha_cut_ok": true
   },
   "checksPassed": true,
-  "seconds": 85.35
+  "seconds": 97.57
 }

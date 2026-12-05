@@ -1,0 +1,295 @@
+{
+  "slug": "raptor-paddock",
+  "seconds": 38.3,
+  "pass": true,
+  "bugCount": 0,
+  "p0p1Count": 0,
+  "bugs": [],
+  "k1Metrics": {
+    "mapY": 99.1,
+    "surroundOverMap": 0.587,
+    "minAdjZoneDE76": 23.16,
+    "minAdjZonePair": "biege-gray",
+    "ringDL50": 47.9,
+    "mapClipPct": 0.0,
+    "figLocalContrast": 1.112
+  },
+  "k2Metrics": {
+    "mapY": 94.7,
+    "mapClipPct": 0.0,
+    "ringDL50": 48.9,
+    "figLocalContrast": 1.043
+  },
+  "trace": {
+    "profile": "raptor-paddock-authored",
+    "backdrop": "paste(default)",
+    "animStatus": "ok",
+    "useAnim": true,
+    "fxMode": "live",
+    "fxActive": 6,
+    "missingFx": 0,
+    "missingMeshes": 0,
+    "intrusions": 0,
+    "useWater": false,
+    "flows": 0,
+    "flickers": 3,
+    "lanterns": 3,
+    "wind": "0.36@0.24",
+    "mist": "0.17",
+    "budgetOk": true,
+    "userMissing": 0,
+    "hotspotsLoaded": 4,
+    "hotspotsBenchSpawned": 4,
+    "hotspotsBenchIds": [
+      "hs-rap-bunker",
+      "hs-rap-fence-w",
+      "hs-rap-fence-e",
+      "hs-rap-jungle-s"
+    ]
+  },
+  "motion": {
+    "slug": "raptor-paddock",
+    "frames": 4,
+    "trace": {
+      "profile": "raptor-paddock-authored",
+      "backdrop": "paste(default)",
+      "animStatus": "ok",
+      "useAnim": true,
+      "fxMode": "live",
+      "fxActive": 6,
+      "missingFx": 0,
+      "missingMeshes": 0,
+      "intrusions": 0,
+      "useWater": false,
+      "flows": 0,
+      "flickers": 3,
+      "lanterns": 3,
+      "wind": "0.36@0.24",
+      "mist": "0.17",
+      "budgetOk": true,
+      "userMissing": 0,
+      "hotspotsLoaded": 4,
+      "hotspotsBenchSpawned": 4,
+      "hotspotsBenchIds": [
+        "hs-rap-bunker",
+        "hs-rap-fence-w",
+        "hs-rap-fence-e",
+        "hs-rap-jungle-s"
+      ]
+    },
+    "motion": {
+      "surroundMovingPxGe4": 9114,
+      "surroundMovingPxGe8": 2850,
+      "surroundMovingPctGe4": 0.72,
+      "surroundMovingPctGe8": 0.225,
+      "surroundMaxDiff": 74.67,
+      "surroundP99Diff": 3.33,
+      "surroundMeanDiff": 0.683,
+      "boardMeanDiff": 1.136,
+      "stepMeanDiffs": [
+        0.399,
+        0.434,
+        0.453
+      ]
+    },
+    "checks": {
+      "fx_zero_missing": true,
+      "meshes_zero_missing": true,
+      "zero_intrusions": true,
+      "live_motion_verified": true
+    },
+    "livePass": true,
+    "outputs": {
+      "gif": "live-K1-960x540.gif",
+      "diff": "live-motion-diff-960x540.jpg"
+    }
+  },
+  "primaryHotspots": {
+    "slug": "raptor-paddock",
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.681,
+    "playfieldP99Diff": 4.67,
+    "hotspots": [
+      {
+        "id": "hs-rap-bunker",
+        "labelRu": "Смотровой бункер",
+        "screenUV": [
+          0.5,
+          0.1531
+        ],
+        "maxDiff": 116.0,
+        "activePxGe6": 3312,
+        "activePxGe12": 1990,
+        "visible": true
+      },
+      {
+        "id": "hs-rap-fence-w",
+        "labelRu": "Северо-западный электрозабор",
+        "screenUV": [
+          0.267,
+          0.1339
+        ],
+        "maxDiff": 140.0,
+        "activePxGe6": 4465,
+        "activePxGe12": 3414,
+        "visible": true
+      },
+      {
+        "id": "hs-rap-fence-e",
+        "labelRu": "Северо-восточный маяк",
+        "screenUV": [
+          0.7264,
+          0.1339
+        ],
+        "maxDiff": 140.0,
+        "activePxGe6": 6098,
+        "activePxGe12": 4896,
+        "visible": true
+      },
+      {
+        "id": "hs-rap-jungle-s",
+        "labelRu": "Заросли папоротника",
+        "screenUV": [
+          0.6763,
+          0.8875
+        ],
+        "maxDiff": 115.33,
+        "activePxGe6": 3405,
+        "activePxGe12": 2520,
+        "visible": true
+      }
+    ],
+    "hotspotPass": true,
+    "outputs": {
+      "hotspotsJpg": "bench-Hotspots-1920x1080.jpg",
+      "diffJpg": "hotspot-diff-960x540.jpg"
+    }
+  },
+  "comboHotspots": {
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.795,
+    "playfieldP99Diff": 6.33,
+    "hotspots": [
+      {
+        "id": "hs-rap-bunker",
+        "comboBurst": "NS_Burst_SparkFlare",
+        "screenUV": [
+          0.5,
+          0.1531
+        ],
+        "maxDiff": 99.67,
+        "activePxGe6": 2082,
+        "activePxGe12": 935,
+        "visible": true
+      },
+      {
+        "id": "hs-rap-fence-w",
+        "comboBurst": "NS_Burst_SparkFlare",
+        "screenUV": [
+          0.267,
+          0.1339
+        ],
+        "maxDiff": 130.0,
+        "activePxGe6": 3959,
+        "activePxGe12": 3020,
+        "visible": true
+      },
+      {
+        "id": "hs-rap-fence-e",
+        "comboBurst": "NS_Burst_CrimsonZap",
+        "screenUV": [
+          0.7264,
+          0.1339
+        ],
+        "maxDiff": 104.0,
+        "activePxGe6": 4215,
+        "activePxGe12": 3145,
+        "visible": true
+      },
+      {
+        "id": "hs-rap-jungle-s",
+        "comboBurst": "NS_Burst_LeafFlurry",
+        "screenUV": [
+          0.6763,
+          0.8875
+        ],
+        "maxDiff": 178.0,
+        "activePxGe6": 3415,
+        "activePxGe12": 2561,
+        "visible": true
+      }
+    ],
+    "pass": true
+  },
+  "zoomout": {
+    "borderBlackFrac": {
+      "top": 0.0,
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 0.0
+    },
+    "maxBorderBlackFrac": 0.0,
+    "edgeGrad": {
+      "top": 0.35,
+      "bot": 0.37,
+      "left": 0.31,
+      "right": 0.3
+    },
+    "issues": [],
+    "pass": true
+  },
+  "audioRuntime": {
+    "seq": 8,
+    "action": "audioqa",
+    "ok": true,
+    "ms": 4004.8,
+    "errors": [],
+    "warnings": [],
+    "files": [
+      "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/raptor-paddock/ue5-audio-mix.wav"
+    ],
+    "mapKey": "RAPTORPADDOCK",
+    "musicKey": "SARPEDON",
+    "theme": "MUS-MAP-SARPEDON",
+    "musicL1Ok": true,
+    "musicL2Ok": true,
+    "musicL1Playing": true,
+    "musicL2Playing": true,
+    "ambBedsExpected": 1,
+    "ambBedsLoaded": 1,
+    "ambBedsPlaying": 1,
+    "ambSpotsTotal": 3,
+    "ambSpotsMissing": 0,
+    "hotspotsTotal": 4,
+    "raycastHits": 4,
+    "comboHits": 4,
+    "combatReactions": 1,
+    "sfxPlayed": 16,
+    "sfxMissing": 0,
+    "wavWritten": true,
+    "wavFile": "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/raptor-paddock/ue5-audio-mix.wav"
+  },
+  "audioWav": {
+    "exists": true,
+    "durationS": 3.99,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rmsDb": -26.76,
+    "tailRmsDb": -26.3,
+    "peakDb": -12.09,
+    "clipSamples": 0,
+    "dcOffset": 0.0011,
+    "lrDiffDb": 0.34,
+    "pass": true,
+    "issues": []
+  },
+  "engineLog": {
+    "logFound": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": []
+  }
+}

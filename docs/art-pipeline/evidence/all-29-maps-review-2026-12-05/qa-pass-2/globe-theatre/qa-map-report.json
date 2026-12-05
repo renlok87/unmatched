@@ -1,0 +1,295 @@
+{
+  "slug": "globe-theatre",
+  "seconds": 40.7,
+  "pass": true,
+  "bugCount": 0,
+  "p0p1Count": 0,
+  "bugs": [],
+  "k1Metrics": {
+    "mapY": 95.1,
+    "surroundOverMap": 0.683,
+    "minAdjZoneDE76": 27.77,
+    "minAdjZonePair": "blue-green-dark",
+    "ringDL50": 43.7,
+    "mapClipPct": 0.0,
+    "figLocalContrast": 1.118
+  },
+  "k2Metrics": {
+    "mapY": 93.2,
+    "mapClipPct": 0.0,
+    "ringDL50": 43.8,
+    "figLocalContrast": 1.081
+  },
+  "trace": {
+    "profile": "globe-theatre-authored",
+    "backdrop": "paste(default)",
+    "animStatus": "ok",
+    "useAnim": true,
+    "fxMode": "live",
+    "fxActive": 6,
+    "missingFx": 0,
+    "missingMeshes": 0,
+    "intrusions": 0,
+    "useWater": false,
+    "flows": 0,
+    "flickers": 2,
+    "lanterns": 2,
+    "wind": "-",
+    "mist": "0.08",
+    "budgetOk": true,
+    "userMissing": 0,
+    "hotspotsLoaded": 4,
+    "hotspotsBenchSpawned": 4,
+    "hotspotsBenchIds": [
+      "hs-globe-stage",
+      "hs-globe-balcony-w",
+      "hs-globe-balcony-e",
+      "hs-globe-props"
+    ]
+  },
+  "motion": {
+    "slug": "globe-theatre",
+    "frames": 4,
+    "trace": {
+      "profile": "globe-theatre-authored",
+      "backdrop": "paste(default)",
+      "animStatus": "ok",
+      "useAnim": true,
+      "fxMode": "live",
+      "fxActive": 6,
+      "missingFx": 0,
+      "missingMeshes": 0,
+      "intrusions": 0,
+      "useWater": false,
+      "flows": 0,
+      "flickers": 2,
+      "lanterns": 2,
+      "wind": "-",
+      "mist": "0.08",
+      "budgetOk": true,
+      "userMissing": 0,
+      "hotspotsLoaded": 4,
+      "hotspotsBenchSpawned": 4,
+      "hotspotsBenchIds": [
+        "hs-globe-stage",
+        "hs-globe-balcony-w",
+        "hs-globe-balcony-e",
+        "hs-globe-props"
+      ]
+    },
+    "motion": {
+      "surroundMovingPxGe4": 4127,
+      "surroundMovingPxGe8": 1363,
+      "surroundMovingPctGe4": 0.339,
+      "surroundMovingPctGe8": 0.112,
+      "surroundMaxDiff": 56.67,
+      "surroundP99Diff": 2.0,
+      "surroundMeanDiff": 0.436,
+      "boardMeanDiff": 1.117,
+      "stepMeanDiffs": [
+        0.276,
+        0.26,
+        0.258
+      ]
+    },
+    "checks": {
+      "fx_zero_missing": true,
+      "meshes_zero_missing": true,
+      "zero_intrusions": true,
+      "live_motion_verified": true
+    },
+    "livePass": true,
+    "outputs": {
+      "gif": "live-K1-960x540.gif",
+      "diff": "live-motion-diff-960x540.jpg"
+    }
+  },
+  "primaryHotspots": {
+    "slug": "globe-theatre",
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.724,
+    "playfieldP99Diff": 4.33,
+    "hotspots": [
+      {
+        "id": "hs-globe-stage",
+        "labelRu": "Авансцена и кулисы",
+        "screenUV": [
+          0.5125,
+          0.1224
+        ],
+        "maxDiff": 177.67,
+        "activePxGe6": 5279,
+        "activePxGe12": 4220,
+        "visible": true
+      },
+      {
+        "id": "hs-globe-balcony-w",
+        "labelRu": "Западный канделябр",
+        "screenUV": [
+          0.1294,
+          0.6538
+        ],
+        "maxDiff": 128.67,
+        "activePxGe6": 4226,
+        "activePxGe12": 3165,
+        "visible": true
+      },
+      {
+        "id": "hs-globe-balcony-e",
+        "labelRu": "Восточный канделябр",
+        "screenUV": [
+          0.8706,
+          0.6538
+        ],
+        "maxDiff": 121.67,
+        "activePxGe6": 4135,
+        "activePxGe12": 2931,
+        "visible": true
+      },
+      {
+        "id": "hs-globe-props",
+        "labelRu": "Сундук реквизита",
+        "screenUV": [
+          0.2813,
+          0.9074
+        ],
+        "maxDiff": 125.33,
+        "activePxGe6": 10735,
+        "activePxGe12": 9992,
+        "visible": true
+      }
+    ],
+    "hotspotPass": true,
+    "outputs": {
+      "hotspotsJpg": "bench-Hotspots-1920x1080.jpg",
+      "diffJpg": "hotspot-diff-960x540.jpg"
+    }
+  },
+  "comboHotspots": {
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.779,
+    "playfieldP99Diff": 5.67,
+    "hotspots": [
+      {
+        "id": "hs-globe-stage",
+        "comboBurst": "NS_Burst_GoldPulse",
+        "screenUV": [
+          0.5125,
+          0.1224
+        ],
+        "maxDiff": 186.33,
+        "activePxGe6": 7268,
+        "activePxGe12": 5178,
+        "visible": true
+      },
+      {
+        "id": "hs-globe-balcony-w",
+        "comboBurst": "NS_Burst_SparkFlare",
+        "screenUV": [
+          0.1294,
+          0.6538
+        ],
+        "maxDiff": 127.33,
+        "activePxGe6": 4002,
+        "activePxGe12": 2948,
+        "visible": true
+      },
+      {
+        "id": "hs-globe-balcony-e",
+        "comboBurst": "NS_Burst_GoldGlint",
+        "screenUV": [
+          0.8706,
+          0.6538
+        ],
+        "maxDiff": 142.33,
+        "activePxGe6": 6620,
+        "activePxGe12": 5670,
+        "visible": true
+      },
+      {
+        "id": "hs-globe-props",
+        "comboBurst": "NS_Burst_SmokePuff",
+        "screenUV": [
+          0.2813,
+          0.9074
+        ],
+        "maxDiff": 124.33,
+        "activePxGe6": 11095,
+        "activePxGe12": 10283,
+        "visible": true
+      }
+    ],
+    "pass": true
+  },
+  "zoomout": {
+    "borderBlackFrac": {
+      "top": 0.0,
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 0.0
+    },
+    "maxBorderBlackFrac": 0.0,
+    "edgeGrad": {
+      "top": 0.52,
+      "bot": 0.5,
+      "left": 0.46,
+      "right": 0.43
+    },
+    "issues": [],
+    "pass": true
+  },
+  "audioRuntime": {
+    "seq": 8,
+    "action": "audioqa",
+    "ok": true,
+    "ms": 4021.2,
+    "errors": [],
+    "warnings": [],
+    "files": [
+      "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/globe-theatre/ue5-audio-mix.wav"
+    ],
+    "mapKey": "GLOBETHEATRE",
+    "musicKey": "SOHO",
+    "theme": "MUS-MAP-SOHO",
+    "musicL1Ok": true,
+    "musicL2Ok": true,
+    "musicL1Playing": true,
+    "musicL2Playing": true,
+    "ambBedsExpected": 1,
+    "ambBedsLoaded": 1,
+    "ambBedsPlaying": 1,
+    "ambSpotsTotal": 3,
+    "ambSpotsMissing": 0,
+    "hotspotsTotal": 4,
+    "raycastHits": 4,
+    "comboHits": 4,
+    "combatReactions": 1,
+    "sfxPlayed": 16,
+    "sfxMissing": 0,
+    "wavWritten": true,
+    "wavFile": "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/globe-theatre/ue5-audio-mix.wav"
+  },
+  "audioWav": {
+    "exists": true,
+    "durationS": 4.03,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rmsDb": -29.11,
+    "tailRmsDb": -28.66,
+    "peakDb": -14.92,
+    "clipSamples": 0,
+    "dcOffset": 3e-05,
+    "lrDiffDb": 0.07,
+    "pass": true,
+    "issues": []
+  },
+  "engineLog": {
+    "logFound": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": []
+  }
+}

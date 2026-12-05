@@ -1,0 +1,295 @@
+{
+  "slug": "soho",
+  "seconds": 39.9,
+  "pass": true,
+  "bugCount": 0,
+  "p0p1Count": 0,
+  "bugs": [],
+  "k1Metrics": {
+    "mapY": 93.7,
+    "surroundOverMap": 0.59,
+    "minAdjZoneDE76": 34.42,
+    "minAdjZonePair": "blue-gray",
+    "ringDL50": 48.2,
+    "mapClipPct": 0.0,
+    "figLocalContrast": 1.05
+  },
+  "k2Metrics": {
+    "mapY": 86.0,
+    "mapClipPct": 0.0,
+    "ringDL50": 44.1,
+    "figLocalContrast": 1.002
+  },
+  "trace": {
+    "profile": "soho-authored",
+    "backdrop": "paste(default)",
+    "animStatus": "ok",
+    "useAnim": true,
+    "fxMode": "live",
+    "fxActive": 6,
+    "missingFx": 0,
+    "missingMeshes": 0,
+    "intrusions": 0,
+    "useWater": true,
+    "flows": 1,
+    "flickers": 3,
+    "lanterns": 3,
+    "wind": "-",
+    "mist": "0.17",
+    "budgetOk": true,
+    "userMissing": 0,
+    "hotspotsLoaded": 4,
+    "hotspotsBenchSpawned": 4,
+    "hotspotsBenchIds": [
+      "hs-soho-tavern",
+      "hs-soho-lamp-w",
+      "hs-soho-lamp-e",
+      "hs-soho-rowboat"
+    ]
+  },
+  "motion": {
+    "slug": "soho",
+    "frames": 4,
+    "trace": {
+      "profile": "soho-authored",
+      "backdrop": "paste(default)",
+      "animStatus": "ok",
+      "useAnim": true,
+      "fxMode": "live",
+      "fxActive": 6,
+      "missingFx": 0,
+      "missingMeshes": 0,
+      "intrusions": 0,
+      "useWater": true,
+      "flows": 1,
+      "flickers": 3,
+      "lanterns": 3,
+      "wind": "-",
+      "mist": "0.17",
+      "budgetOk": true,
+      "userMissing": 0,
+      "hotspotsLoaded": 4,
+      "hotspotsBenchSpawned": 4,
+      "hotspotsBenchIds": [
+        "hs-soho-tavern",
+        "hs-soho-lamp-w",
+        "hs-soho-lamp-e",
+        "hs-soho-rowboat"
+      ]
+    },
+    "motion": {
+      "surroundMovingPxGe4": 48165,
+      "surroundMovingPxGe8": 27458,
+      "surroundMovingPctGe4": 3.957,
+      "surroundMovingPctGe8": 2.256,
+      "surroundMaxDiff": 133.0,
+      "surroundP99Diff": 17.0,
+      "surroundMeanDiff": 1.045,
+      "boardMeanDiff": 1.288,
+      "stepMeanDiffs": [
+        0.537,
+        0.704,
+        0.788
+      ]
+    },
+    "checks": {
+      "fx_zero_missing": true,
+      "meshes_zero_missing": true,
+      "zero_intrusions": true,
+      "live_motion_verified": true
+    },
+    "livePass": true,
+    "outputs": {
+      "gif": "live-K1-960x540.gif",
+      "diff": "live-motion-diff-960x540.jpg"
+    }
+  },
+  "primaryHotspots": {
+    "slug": "soho",
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.857,
+    "playfieldP99Diff": 4.33,
+    "hotspots": [
+      {
+        "id": "hs-soho-tavern",
+        "labelRu": "Вывеска таверны",
+        "screenUV": [
+          0.478,
+          0.1439
+        ],
+        "maxDiff": 136.0,
+        "activePxGe6": 5579,
+        "activePxGe12": 4476,
+        "visible": true
+      },
+      {
+        "id": "hs-soho-lamp-w",
+        "labelRu": "Фонарь лавки Сохо",
+        "screenUV": [
+          0.1502,
+          0.4905
+        ],
+        "maxDiff": 98.67,
+        "activePxGe6": 3395,
+        "activePxGe12": 2531,
+        "visible": true
+      },
+      {
+        "id": "hs-soho-lamp-e",
+        "labelRu": "Восточный газовый фонарь",
+        "screenUV": [
+          0.9089,
+          0.6955
+        ],
+        "maxDiff": 137.67,
+        "activePxGe6": 5235,
+        "activePxGe12": 3519,
+        "visible": true
+      },
+      {
+        "id": "hs-soho-rowboat",
+        "labelRu": "Лодка на Темзе",
+        "screenUV": [
+          0.6163,
+          0.9147
+        ],
+        "maxDiff": 123.67,
+        "activePxGe6": 6531,
+        "activePxGe12": 4952,
+        "visible": true
+      }
+    ],
+    "hotspotPass": true,
+    "outputs": {
+      "hotspotsJpg": "bench-Hotspots-1920x1080.jpg",
+      "diffJpg": "hotspot-diff-960x540.jpg"
+    }
+  },
+  "comboHotspots": {
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.822,
+    "playfieldP99Diff": 5.0,
+    "hotspots": [
+      {
+        "id": "hs-soho-tavern",
+        "comboBurst": "NS_Burst_SparkFlare",
+        "screenUV": [
+          0.478,
+          0.1439
+        ],
+        "maxDiff": 97.33,
+        "activePxGe6": 3938,
+        "activePxGe12": 2443,
+        "visible": true
+      },
+      {
+        "id": "hs-soho-lamp-w",
+        "comboBurst": "NS_Burst_GoldGlint",
+        "screenUV": [
+          0.1502,
+          0.4905
+        ],
+        "maxDiff": 150.67,
+        "activePxGe6": 6135,
+        "activePxGe12": 5501,
+        "visible": true
+      },
+      {
+        "id": "hs-soho-lamp-e",
+        "comboBurst": "NS_Burst_GoldPulse",
+        "screenUV": [
+          0.9089,
+          0.6955
+        ],
+        "maxDiff": 150.33,
+        "activePxGe6": 8995,
+        "activePxGe12": 7638,
+        "visible": true
+      },
+      {
+        "id": "hs-soho-rowboat",
+        "comboBurst": "NS_Burst_WaterSplash",
+        "screenUV": [
+          0.6163,
+          0.9147
+        ],
+        "maxDiff": 121.0,
+        "activePxGe6": 7018,
+        "activePxGe12": 5387,
+        "visible": true
+      }
+    ],
+    "pass": true
+  },
+  "zoomout": {
+    "borderBlackFrac": {
+      "top": 0.0,
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 0.0
+    },
+    "maxBorderBlackFrac": 0.0,
+    "edgeGrad": {
+      "top": 0.24,
+      "bot": 0.26,
+      "left": 0.26,
+      "right": 0.24
+    },
+    "issues": [],
+    "pass": true
+  },
+  "audioRuntime": {
+    "seq": 8,
+    "action": "audioqa",
+    "ok": true,
+    "ms": 4014.8,
+    "errors": [],
+    "warnings": [],
+    "files": [
+      "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/soho/ue5-audio-mix.wav"
+    ],
+    "mapKey": "SOHO",
+    "musicKey": "SOHO",
+    "theme": "MUS-MAP-SOHO",
+    "musicL1Ok": true,
+    "musicL2Ok": true,
+    "musicL1Playing": true,
+    "musicL2Playing": true,
+    "ambBedsExpected": 2,
+    "ambBedsLoaded": 2,
+    "ambBedsPlaying": 2,
+    "ambSpotsTotal": 3,
+    "ambSpotsMissing": 0,
+    "hotspotsTotal": 4,
+    "raycastHits": 4,
+    "comboHits": 4,
+    "combatReactions": 1,
+    "sfxPlayed": 16,
+    "sfxMissing": 0,
+    "wavWritten": true,
+    "wavFile": "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/soho/ue5-audio-mix.wav"
+  },
+  "audioWav": {
+    "exists": true,
+    "durationS": 3.99,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rmsDb": -29.91,
+    "tailRmsDb": -29.45,
+    "peakDb": -14.17,
+    "clipSamples": 0,
+    "dcOffset": 4e-05,
+    "lrDiffDb": 0.43,
+    "pass": true,
+    "issues": []
+  },
+  "engineLog": {
+    "logFound": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": []
+  }
+}

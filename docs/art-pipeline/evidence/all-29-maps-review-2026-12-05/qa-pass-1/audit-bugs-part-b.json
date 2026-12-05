@@ -1,0 +1,928 @@
+{
+  "schema": "unmatched.qa-adversarial-audit/1",
+  "auditor": "qa-visual-auditor-b",
+  "scope": "maps-16-29",
+  "qaRunDir": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-1",
+  "generatedAt": "2026-12-05T20:52:00+05:00",
+  "mapsAudited": [
+    "hells-kitchen",
+    "helicarrier",
+    "navy-pier",
+    "sanctum-sanctorum",
+    "the-raft",
+    "kaer-morhen",
+    "fayrlund-forest",
+    "streets-of-novigrad",
+    "naglfar",
+    "sunnydale-high",
+    "the-bronze",
+    "santas-workshop",
+    "mcminnville-or",
+    "point-pleasant"
+  ],
+  "inspectionCoverage": {
+    "contactSheetsInspected": [
+      "sheet_k1_all29.jpg",
+      "sheet_k1x065_zoomout_all29.jpg",
+      "sheet_k2x1p6_zoom_all29.jpg",
+      "sheet_k2x2p5_closeup_all29.jpg",
+      "sheet_hotspots_primary_all29.jpg",
+      "sheet_hotspots_combo_all29.jpg",
+      "sheet_hotspot_combo_diffs_all29.jpg",
+      "sheet_motion_all29.jpg"
+    ],
+    "fullResImagesInspectedPerMap": [
+      "bench-K1x0p65-1920x1080.jpg (all 14/14)",
+      "bench-K2x2p5-1920x1080.jpg (all 14/14)",
+      "bench-K2x1p6-1920x1080.jpg (all 14/14)",
+      "bench-Hotspots-Combo-1920x1080.jpg (all 14/14)",
+      "hotspot-combo-diff-960x540.jpg (all 14/14)",
+      "live-motion-diff-960x540.jpg (all 14/14)",
+      "hotspot-diff-960x540.jpg (6/14 targeted weak-primary checks: the-raft, helicarrier, hells-kitchen, point-pleasant, santas-workshop, sunnydale-high)"
+    ],
+    "audioAndConfigInspected": [
+      "All 29 qa-map-report.json WAV DSP cross-baseline + 500ms envelope DSP on all 14 ue5-audio-mix.wav",
+      "All 10 AMB-DIORAMA-*.wav and 62 DIO-*.wav source files in scraped-data/audio-src/diorama-final/",
+      "map-vfx-specs.json vs unreal/Unmatched/Config/ArtBoards/DioramaHotspots/*.hotspots.json (0 drift confirmed)",
+      "unreal/Unmatched/Source/Unmatched/S08/S08Ambience.cpp, S08BoardModel.cpp, S08FlowGameModeLiveTune.cpp",
+      "tools/art/concept_paste/build_universal_concept_paste.py & art/mapkit-library/concept-paste-29/reports/*.concept-paste.report.json"
+    ]
+  },
+  "audioCross29Baseline": {
+    "tailRmsDbMedian": -27.54,
+    "tailRmsDbMean": -27.57,
+    "tailRmsDbRange": [-30.11, -24.29],
+    "peakDbMedian": -12.19,
+    "peakDbMean": -11.97,
+    "peakDbRange": [-14.42, -8.23],
+    "partBOutliers": {
+      "highestPeakAll29": { "map": "the-raft", "peakDb": -8.23, "tailRmsDb": -30.06, "crestDb": 22.34, "peakAtS": 2.14 },
+      "loudestTailAll29": { "map": "sanctum-sanctorum", "tailRmsDb": -24.29, "rmsDb": -24.80, "deltaVsMedianDb": 3.25 },
+      "thirdHighestPeakAll29": { "map": "helicarrier", "peakDb": -9.43, "tailRmsDb": -26.35, "crestDb": 17.42, "peakAtS": 1.99 },
+      "highestStereoSkewPartB": { "map": "naglfar", "lrDiffDb": 1.05, "leftDb": -28.28, "rightDb": -27.23 },
+      "quietestPeakAll29": { "map": "fayrlund-forest", "peakDb": -14.42, "tailRmsDb": -28.26 },
+      "secondQuietestPeakAll29": { "map": "santas-workshop", "peakDb": -14.28, "tailRmsDb": -29.29 }
+    }
+  },
+  "systemicRootCauses": [
+    {
+      "id": "SYS-B1",
+      "severity": "P0",
+      "category": "engine.log",
+      "affectedMaps": [
+        "hells-kitchen", "helicarrier", "navy-pier", "sanctum-sanctorum", "the-raft",
+        "kaer-morhen", "fayrlund-forest", "streets-of-novigrad", "naglfar",
+        "sunnydale-high", "the-bronze", "santas-workshop", "mcminnville-or", "point-pleasant"
+      ],
+      "title": "S08BoardModel.cpp:L199 calls DoorsField->AsObject() on JSON Array boardState.doors=[] on every map load",
+      "rootCause": "In all 14 QA fixtures (and backend snapshots with empty doors), boardState.doors is encoded as an empty JSON Array []. S08BoardModel.cpp line 199 executes `DoorsField.IsValid() ? DoorsField->AsObject() : nullptr` without guarding `DoorsField->Type == EJson::Object`, emitting `[1]LogJson: Error: Json Value of type 'Array' used as a 'Object'.` on every single map boot (failing automated QA on 14/14 maps).",
+      "suggestedFix": "In unreal/Unmatched/Source/Unmatched/S08/S08BoardModel.cpp line 199, guard `(DoorsField.IsValid() && DoorsField->Type == EJson::Object) ? DoorsField->AsObject() : nullptr` (and optionally iterate array-form door entries if `DoorsField->Type == EJson::Array`)."
+    },
+    {
+      "id": "SYS-B2",
+      "severity": "P0",
+      "category": "visual.zoomout",
+      "affectedMaps": [
+        "hells-kitchen", "point-pleasant", "sunnydale-high", "the-bronze", "navy-pier",
+        "the-raft", "sanctum-sanctorum", "streets-of-novigrad", "santas-workshop",
+        "kaer-morhen", "mcminnville-or", "helicarrier"
+      ],
+      "title": "ConceptPlateB narrow-margin UV-clamp/edge-replication smear bands at K1x0.65 (11/14 severe + 1/14 localized; leaking into K1/K2 on 5 maps!)",
+      "rootCause": "All 14 maps use `rectA=[0,0,1920,1080]`, `rectB=[-384,-216,2688,1512]`, `outside=clamp`, fed by 1376x768 concept plates. Only `fayrlund-forest` (srcMarginsPx 271/222/365/364) and `naglfar` (259/249/405/403) have enough painted margin to fill K1x0.65 cleanly. The 5 worst maps (`point-pleasant` k1Cov=0.865/B=71px, `hells-kitchen` 0.875/B=96px, `the-bronze` 0.888/B=91px, `sunnydale-high` 0.938/B=83px, `navy-pier` 0.938/B=99px) run out of source pixels BEFORE even reaching K1 edges, smearing into K1 and even K2x1.6/K2x2.5! Automated `zoomout` check missed all 11 because it only tested `borderBlackFrac` (0.0) and low `edgeGrad`.",
+      "suggestedFix": "Generatively outpaint wide-margin source surrounds (target >=260px T/B and >=360px L/R around outerCornersPx, matching fayrlund-forest/naglfar) for all 11 smeared maps (and patch the bridge mast top strip on helicarrier) and re-bake ConceptPlateA/PlateB via `build_universal_concept_paste.py`. As a defense-in-depth guardrail, add a border-streak / horizontal-vertical variance detector to the QA zoom-out check and clamp min camera zoom-out strictly inside true non-clamped source coverage."
+    },
+    {
+      "id": "SYS-B3",
+      "severity": "P1",
+      "category": "visual.combo",
+      "affectedMaps": [
+        "hells-kitchen", "helicarrier", "navy-pier", "the-raft", "kaer-morhen",
+        "streets-of-novigrad", "naglfar", "sunnydale-high", "the-bronze",
+        "santas-workshop", "mcminnville-or", "point-pleasant"
+      ],
+      "title": "Inappropriate combo burst VFX assignments: green woodland LeafFlurry on urban/fountain props, WaterSplash on dry roofs/grates, and dim washed-out SmokePuff combos",
+      "rootCause": "Several 3-tap combos reuse `NS_Burst_LeafFlurry` (vivid green leaves) for birds/pigeons on non-forest landmarks (`hells-kitchen` Josie's Bar neon sign, `sunnydale-high` water fountain), `NS_Burst_WaterSplash` on dry wooden kiosks (`navy-pier`) or hot steam grates (`hells-kitchen`), or pale translucent `NS_Burst_SmokePuff` over bright emissive landmarks (`the-bronze` 3/4 combos 45-67, `point-pleasant` river 32.67, `streets-of-novigrad` brazier 44.33, `santas-workshop` hearth 59.0).",
+      "suggestedFix": "Replace every mismatched `LeafFlurry`/`WaterSplash` and weak `SmokePuff` combo in `map-vfx-specs.json` and `unreal/Unmatched/Config/ArtBoards/DioramaHotspots/*.hotspots.json` with additive or theme-true bursts (`CrimsonZap`, `GoldPulse`, `GoldGlint`, `MagentaGlint`, `FrostMist`, `SparkFlare`, `WaterSplash` on actual water)."
+    },
+    {
+      "id": "SYS-B4",
+      "severity": "P1",
+      "category": "audio.mix",
+      "affectedMaps": [
+        "the-raft", "sanctum-sanctorum", "helicarrier", "naglfar",
+        "sunnydale-high", "santas-workshop", "the-bronze", "mcminnville-or", "point-pleasant"
+      ],
+      "title": "Duplicate hotspot SFX stacking creates WAV peak/RMS outliers (-8.23 dB spike on the-raft, -24.29 dB hot mix on sanctum-sanctorum) + stereo-skewed AMB beds + thematic bed/SFX mismatches",
+      "rootCause": "1) Coherent phase-stacking of duplicate SFX in `audioqa` (and multi-hotspot/chain combos) drives `the-raft` to `-8.23 dB` peak (crest 22.34 dB) and `sanctum-sanctorum` (4x `DIO-ARCANE-CHIME`) to `-24.29 dB` tailRmsDb (+3.25 dB over median). 2) Source beds `AMB-DIORAMA-WINTER.wav` (`L-R = -1.50 dB`) and `AMB-DIORAMA-HARBOR.wav` (`L-R = +1.63 dB`) carry >1.5 dB stereo imbalance, pushing `naglfar` to `lrDiffDb = 1.05 dB`. 3) Several maps have overt thematic mismatches in `S08Ambience.cpp` and hotspot SFX (`sunnydale-high` woodland brook, `santas-workshop` tavern bed, `mcminnville-or` car horn on farmhouse, `point-pleasant` UFO theremin on diner).",
+      "suggestedFix": "1) Deduplicate primary/combo SFX per map and add a per-bank polyphony/cooldown limiter (or subtle per-trigger pitch/delay jitter + -3 dB ducking when >=2 diorama SFX overlap) in `S08AudioDirectorComponent`. 2) Center-balance `AMB-DIORAMA-WINTER.wav` and `AMB-DIORAMA-HARBOR.wav` to |L-R| <= 0.3 dB and normalize map ambience+music beds within +-1.5 dB of -27.5 dB target. 3) Fix per-map beds/SFX in `S08Ambience.cpp` and `DioramaHotspots/*.hotspots.json`."
+    }
+  ],
+  "bugs": [
+    {
+      "id": "BUG-B-001",
+      "severity": "P0",
+      "map": "all-maps-16-29",
+      "affectedMaps": [
+        "hells-kitchen", "helicarrier", "navy-pier", "sanctum-sanctorum", "the-raft",
+        "kaer-morhen", "fayrlund-forest", "streets-of-novigrad", "naglfar",
+        "sunnydale-high", "the-bronze", "santas-workshop", "mcminnville-or", "point-pleasant"
+      ],
+      "category": "engine.log",
+      "target": "S08BoardModel.cpp:L199 (boardState.doors)",
+      "title": "UE5 LogJson Error on every map startup: Json Value of type 'Array' used as a 'Object'",
+      "evidence": "Every single map in Maps 16-29 logs `[1]LogJson: Error: Json Value of type 'Array' used as a 'Object'.` in ue5-engine.log right before `HERO_REGISTRY` and fails `qa-map-report.json` (`pass=false, p0p1Count=1`). Confirmed `boardState.doors` in all 14 fixtures is `[]` (JSON Array), and `unreal/Unmatched/Source/Unmatched/S08/S08BoardModel.cpp:L199` calls `DoorsField->AsObject()` without checking `DoorsField->Type == EJson::Object`.",
+      "metrics": { "affectedMapCount": 14, "errorsPerMap": 1 },
+      "suggestedFix": "In `unreal/Unmatched/Source/Unmatched/S08/S08BoardModel.cpp` line 199, guard `(DoorsField.IsValid() && DoorsField->Type == EJson::Object) ? DoorsField->AsObject() : nullptr` (and handle array-encoded doors cleanly if `EJson::Array`)."
+    },
+
+    {
+      "id": "BUG-B-002",
+      "severity": "P0",
+      "map": "hells-kitchen",
+      "category": "visual.zoomout",
+      "target": "T_HellsKitchen_ConceptPlateB / K1x0.65 surround borders",
+      "title": "Severe UV-clamp smear bands on all 4 borders at K1x0.65 (and bottom border at K1)",
+      "evidence": "`bench-K1x0p65-1920x1080.jpg` shows wide blurry horizontal/vertical UV-clamp smear bands (~10-15% of viewport) on all 4 sides, with a sharp horizontal cut below the board followed by vertical grey streaks. Root cause: `k1SourceCoverage=0.875`, `cappedForCoverage=true`, `srcMarginsPx(T/B/L/R)=147/96/198/198` on 1376x768 source.",
+      "metrics": { "k1SourceCoverage": 0.875, "srcBottomMarginPx": 96, "edgeGrad": { "top": 0.43, "bot": 0.39, "left": 0.34, "right": 0.32 } },
+      "suggestedFix": "Outpaint Hells Kitchen concept surround to wide margins (>=260px T/B, >=360px L/R) extending NYC street/sidewalk/rooftops cleanly south of the board, then re-bake `T_HellsKitchen_ConceptPlateA/B` via `build_universal_concept_paste.py`."
+    },
+    {
+      "id": "BUG-B-003",
+      "severity": "P0",
+      "map": "hells-kitchen",
+      "category": "visual.closeup",
+      "target": "bench-K2x1p6-1920x1080.jpg & bench-K2x2p5-1920x1080.jpg south surround apron",
+      "title": "Razor-sharp horizontal texture cut + vertical barcode UV-clamp smear visible in K2x1.6 & K2x2.5 close-ups",
+      "evidence": "In both `bench-K2x1p6-1920x1080.jpg` and `bench-K2x2p5-1920x1080.jpg`, the SW alleyway abruptly terminates at a hard horizontal seam flush with the board frame bottom, followed by a flat speckled strip and a stark grey vertical-barcode UV-clamp band filling the bottom ~15-20% of the zoomed-in gameplay frame.",
+      "metrics": { "srcBottomMarginPx": 96, "mode": "outer-capped+rubber" },
+      "suggestedFix": "Fix by outpainting real NYC wet asphalt sidewalk/street south of the frame (same root fix as BUG-B-002) and re-registering with `k1SourceCoverage=1.0` so K2 close-ups never sample the clamped border."
+    },
+    {
+      "id": "BUG-B-004",
+      "severity": "P1",
+      "map": "hells-kitchen",
+      "category": "visual.combo",
+      "target": "hs-hk-josies (Josie's Bar Neon) combo burst",
+      "title": "Bright green woodland leaves (NS_Burst_LeafFlurry) explode out of Josie's Bar NYC red neon sign",
+      "evidence": "`bench-Hotspots-Combo-1920x1080.jpg` left center (`uv=[0.1247, 0.4905]`, `maxDiff=175.0`) clearly renders bright green oak/woodland leaves bursting from the glowing red 'JOSIE'S BAR' neon sign in a rainy NYC alley. Combo note intends startled night pigeons, but `MI_Diorama_LeafPetal` renders green leaves.",
+      "metrics": { "comboBurst": "NS_Burst_LeafFlurry", "maxDiff": 175.0 },
+      "suggestedFix": "Switch `hs-hk-josies` combo `burstSystem` from `NS_Burst_LeafFlurry` to `NS_Burst_CrimsonZap` (`burstScale=1.45`) or warm amber `NS_Burst_GoldGlint` matching Josie's glowing neon sign, and update combo note/SFX (`DIO-ELECTRIC-ZAP` or `DIO-NEON-BUZZ`)."
+    },
+    {
+      "id": "BUG-B-005",
+      "severity": "P1",
+      "map": "hells-kitchen",
+      "category": "visual.combo",
+      "target": "hs-hk-grate (NYC Steam Grate) combo burst & placement",
+      "title": "Steam grate combo spawns weak water droplets (NS_Burst_WaterSplash) on a featureless smeared apron ledge",
+      "evidence": "`bench-Hotspots-Combo-1920x1080.jpg` bottom center-right (`loc=[150,405,12]`, `uv=[0.6134,0.9365]`) spawns faint pale-blue water droplets (`NS_Burst_WaterSplash`, `maxDiff=51.67`) over the smeared grey apron edge where no metal street grate exists, contradicting the note 'Мощный столб горячего нью-йоркского пара'. Primary `SmokePuff` is also soft (`maxDiff=50.0`).",
+      "metrics": { "primaryMaxDiff": 50.0, "comboBurst": "NS_Burst_WaterSplash", "comboMaxDiff": 51.67 },
+      "suggestedFix": "After outpainting a visible NYC street steam grate south of the frame (or relocating `hs-hk-grate` to the visible alley street grate/manhole), switch combo `burstSystem` to pressurized `NS_Burst_SmokePuff` (`burstScale=1.85`, warm-white tint) or `NS_Burst_SparkFlare` + `DIO-STEAM-HISS`."
+    },
+    {
+      "id": "BUG-B-006",
+      "severity": "P2",
+      "map": "hells-kitchen",
+      "category": "audio.sfx",
+      "target": "hs-hk-corner-e, hs-hk-grate, hs-hk-neon/josies",
+      "title": "Thematic SFX mismatches: medieval lantern clink on NYC neon cafe sign & pirate anchor chain on NYC steam grate",
+      "evidence": "`hs-hk-corner-e` (visually glowing red 'TURK'S CAFE' neon sign) uses medieval brass/glass `DIO-LANTERN-CLINK` on primary; `hs-hk-grate` combo uses nautical `AMB-SARPEDON-CHAIN` (pirate ship anchor chain); `hs-hk-neon` & `hs-hk-josies` duplicate `DIO-NEON-BUZZ` on primary.",
+      "metrics": { "uniquePrimarySfx": 3 },
+      "suggestedFix": "Assign `DIO-ELECTRIC-ZAP` to `hs-hk-neon` primary (differentiating from `hs-hk-josies` `DIO-NEON-BUZZ`), `DIO-CAR-HORN-SHORT` or `DIO-NEON-BUZZ` to `hs-hk-corner-e`, and replace `AMB-SARPEDON-CHAIN` on `hs-hk-grate` combo with `DIO-STEAM-HISS` + `DIO-KLAXON-BEEP`/`DIO-CAR-HORN-SHORT`."
+    },
+    {
+      "id": "BUG-B-007",
+      "severity": "P2",
+      "map": "hells-kitchen",
+      "category": "visual.vfx",
+      "target": "amb-hk-chimney-nw (loc=[-260,-390,52])",
+      "title": "Ambient chimney smoke floats over apartment windows with no visible chimney",
+      "evidence": "`live-motion-diff-960x540.jpg` top-left (`uv=[0.3365,0.1094]`) shows an isolated smoke plume rising out of tenement building windows rather than a rooftop chimney or vent.",
+      "metrics": { "screenUV": [0.3365, 0.1094] },
+      "suggestedFix": "Relocate `amb-hk-chimney-nw` onto an actual rooftop vent/pipe (e.g. NW tenement roof parapet or near the water tank) or convert to subtle street-level `NS_Diorama_SteamVent` in the SW alleyway."
+    },
+
+    {
+      "id": "BUG-B-008",
+      "severity": "P1",
+      "map": "helicarrier",
+      "category": "visual.combo",
+      "target": "hs-heli-quinjet, hs-heli-turb-nw, hs-heli-turb-se",
+      "title": "Quinjet VFX/bursts sit on mid-wing instead of rear tail nozzles; weak primary SmokePuff (41.0); dim SmokePuff & orange fire sparks clash with cyan turbines",
+      "evidence": "`bench-Hotspots-Combo-1920x1080.jpg`, `hotspot-diff-960x540.jpg`, and `live-motion-diff-960x540.jpg` show: (1) `hs-heli-quinjet` (`loc=[-280,-385,30]`, `uv=[0.3249,0.1303]`) & `amb-heli-deck-steam` sit on the middle fuselage/wing ('SJUELD' text) rather than the rear left tail exhaust nozzles (`x~-385`), making combo `SparkFlare` (`162`) look like a wing fire, while primary `SmokePuff` is weak (`maxDiff=41.0`); (2) `hs-heli-turb-nw` combo promises 'плазменную дугу' but spawns pale grey `SmokePuff` (`maxDiff=65.33`); (3) `hs-heli-turb-se` combo spawns warm orange fireplace `SparkFlare` over a glowing icy-cyan VTOL turbine.",
+      "metrics": { "quinjetPriMaxDiff": 41.0, "turbNwCmbMaxDiff": 65.33 },
+      "suggestedFix": "Move `hs-heli-quinjet` and `amb-heli-deck-steam` left onto the rear jet exhaust tail (`x~-385, y~-385`) and boost primary to `NS_Burst_ElectricZap`/`NS_Burst_SparkFlare` (cyan/amber jet afterburner); switch `hs-heli-turb-nw` combo to `NS_Burst_ElectricZap` (`scale=1.55`) and `hs-heli-turb-se` combo to icy cyan `NS_Burst_FrostMist` (`scale=1.45`) or cyan `NS_Burst_ElectricZap`."
+    },
+    {
+      "id": "BUG-B-009",
+      "severity": "P1",
+      "map": "helicarrier",
+      "category": "audio.mix",
+      "target": "ue5-audio-mix.wav transient peak",
+      "title": "Elevated transient peak (-9.43 dB @ 1.99s, 3rd highest of all 29 maps, crest 17.42 dB)",
+      "evidence": "500ms WAV envelope of `helicarrier/ue5-audio-mix.wav` spikes from `-17.6 dB` (0.5s) to `-9.43 dB` at `1.99s` (1.75s combo round) when duplicate `DIO-ELECTRIC-ZAP` (x2) + `DIO-TURBINE-WHINE` (x2 + chain) stack coherently. Also shows `lrDiffDb=0.80 dB` (`L=-27.27, R=-26.47`).",
+      "metrics": { "peakDb": -9.43, "tailRmsDb": -26.35, "crestDb": 17.42, "lrDiffDb": 0.80, "peakAtS": 1.99 },
+      "suggestedFix": "Deduplicate combo SFX (see BUG-B-010) and trim `DIO-ELECTRIC-ZAP` / `DIO-TURBINE-WHINE` peak gain by -2.5 dB or apply overlap ducking in `S08AudioDirectorComponent`."
+    },
+    {
+      "id": "BUG-B-010",
+      "severity": "P1",
+      "map": "helicarrier",
+      "category": "audio.sfx",
+      "target": "hs-heli-turb-nw/se, hs-heli-beacon, musicKey=SARPEDON",
+      "title": "Duplicate turbine/combo SFX (only 2/4 unique combos), beacon radar combo plays turbine whine, and pirate music (SARPEDON) on sci-fi Helicarrier",
+      "evidence": "`hs-heli-turb-nw` & `hs-heli-turb-se` have identical primary (`DIO-TURBINE-WHINE`) and identical combo (`DIO-ELECTRIC-ZAP`); `hs-heli-beacon` combo describes 'радарный импульс' yet plays `DIO-TURBINE-WHINE` (3rd hotspot with turbine whine!); `S08Ambience::MusicKeyOf('HELICARRIER')` routes to `MUS-MAP-SARPEDON` (pirate galleon swashbuckler score).",
+      "metrics": { "uniquePrimarySfx": 3, "uniqueComboSfx": 2, "musicKey": "SARPEDON" },
+      "suggestedFix": "Differentiate NW vs SE turbines (e.g. `DIO-TURBINE-WHINE` vs `DIO-ELECTRIC-ZAP` primary; `DIO-STEAM-HISS` vs `DIO-KLAXON-BEEP` combo), use `DIO-KLAXON-BEEP` on `hs-heli-beacon` radar combo (with `DIO-ARCANE-CHIME`/`DIO-ELECTRIC-ZAP` on primary), and consider routing Helicarrier/The Raft to a tense dark theme (`BASKERVILLEMANOR` or future sci-fi theme) rather than nautical `SARPEDON`."
+    },
+    {
+      "id": "BUG-B-011",
+      "severity": "P2",
+      "map": "helicarrier",
+      "category": "visual.zoomout",
+      "target": "bench-K1x0p65-1920x1080.jpg top-right radar mast",
+      "title": "Localized vertical grey UV-clamp smear bar above top-right command bridge radar mast at K1x0.65",
+      "evidence": "In `bench-K1x0p65-1920x1080.jpg` at `x~67%, y~0-8%`, the top of the bridge mast hits the edge of source PlateA and smears vertically upward into a grey vertical bar against the purple storm clouds.",
+      "metrics": { "srcTopMarginPx": 184 },
+      "suggestedFix": "Cleanly paint storm clouds above the radar mast tip in `T_Helicarrier_ConceptPlateB`."
+    },
+    {
+      "id": "BUG-B-012",
+      "severity": "P2",
+      "map": "helicarrier",
+      "category": "visual.closeup",
+      "target": "bench-K2x1p6-1920x1080.jpg Quinjet decal & K2 figure contrast",
+      "title": "Garbled AI lettering 'SJUELD' on Quinjet fuselage + slightly low K2 figLocalContrast (0.99)",
+      "evidence": "`bench-K2x1p6-1920x1080.jpg` top-center clearly shows garbled 'SJUELD' fuselage text on the parked Quinjet; `k2Metrics.figLocalContrast = 0.99` (slightly below 1.0 target on metallic grey deck).",
+      "metrics": { "k2FigLocalContrast": 0.99 },
+      "suggestedFix": "Retouch Quinjet text cleanly to 'S.H.I.E.L.D.' (or unmarked dark stealth hull) on the concept source plate and slightly lift hero key rim light (+5-8%) in `helicarrier` profile."
+    },
+
+    {
+      "id": "BUG-B-013",
+      "severity": "P0",
+      "map": "navy-pier",
+      "category": "visual.zoomout",
+      "target": "bench-K1x0p65-1920x1080.jpg top Ferris wheel & lake borders",
+      "title": "Ferris wheel sliced off at top edge and smeared vertically into a bright yellow barcode beam + flat rectangular lake smear at K1x0.65",
+      "evidence": "`bench-K1x0p65-1920x1080.jpg` top center (`x~40-60%, y~0-12%`) slices the glowing Ferris wheel spokes cleanly at a horizontal line and UV-clamps them vertically straight up to `y=0` like a glowing barcode column! Bottom/sides also drop off into flat blurred blue smear bands (`k1SourceCoverage=0.9375`, `srcMarginsPx(T/B/L/R)=157/99/203/203`).",
+      "metrics": { "k1SourceCoverage": 0.9375, "srcTopMarginPx": 157, "srcBottomMarginPx": 99 },
+      "suggestedFix": "Outpaint the full upper arc of the Ferris wheel and deep Lake Michigan ripples on all 4 margins (>=260px T/B, >=360px L/R) and re-bake `T_NavyPier_ConceptPlateA/B`."
+    },
+    {
+      "id": "BUG-B-014",
+      "severity": "P1",
+      "map": "navy-pier",
+      "category": "visual.combo",
+      "target": "hs-np-dock-w (West Pier Pavilion) combo burst",
+      "title": "WaterSplash combo erupts directly out of a dry wooden boardwalk vendor kiosk roof",
+      "evidence": "`bench-Hotspots-Combo-1920x1080.jpg` and `hotspot-combo-diff-960x540.jpg` left side (`2:WaterSplash (67)` at `uv=[0.1157, 0.3495]`) show pale-blue water splashes bursting on top of a dry blue-roofed wooden dock kiosk well away from lake water, contradicting its note 'Огни набережной подмигивают под крик озёрных чаек Мичигана'.",
+      "metrics": { "comboBurst": "NS_Burst_WaterSplash", "comboMaxDiff": 67.33 },
+      "suggestedFix": "Change `hs-np-dock-w` combo `burstSystem` from `NS_Burst_WaterSplash` to warm additive `NS_Burst_GoldGlint` (`burstScale=1.45`) or `NS_Burst_SparkFlare` so the pier lights wink brightly alongside the gull cry."
+    },
+    {
+      "id": "BUG-B-015",
+      "severity": "P2",
+      "map": "navy-pier",
+      "category": "audio.sfx",
+      "target": "hs-np-pavilion, hs-np-dock-w/promenade-e, AMB-DIORAMA-HARBOR, musicKey=SOHO",
+      "title": "Somber church bell toll on Ferris wheel primary, duplicate DIO-LANTERN-CLINK, dark SOHO music on summer boardwalk, and stereo-skewed HARBOR bed (+1.63 dB L-R)",
+      "evidence": "`hs-np-pavilion` (Ferris wheel cupola) plays somber `DIO-BELL-TOLL` on primary instead of festive `DIO-FAIR-CHIME`; `hs-np-dock-w` & `hs-np-promenade-e` duplicate `DIO-LANTERN-CLINK`; `AMB-DIORAMA-HARBOR.wav` has native `L-R = +1.63 dB` left bias (producing `lrDiffDb=0.50 dB` and quiet `tailRmsDb=-28.73 dB`); warm festive Chicago Navy Pier uses foggy Victorian London `MUS-MAP-SOHO`.",
+      "metrics": { "tailRmsDb": -28.73, "lrDiffDb": 0.50, "sourceHarborLrDb": 1.63 },
+      "suggestedFix": "Swap `hs-np-pavilion` primary to `DIO-FAIR-CHIME` (and combo to `DIO-SHIP-BELL` or `DIO-GOLD-CLINK` celebratory chime), differentiate `hs-np-dock-w` primary (`DIO-WOOD-CREAK` or `DIO-SHIP-BELL`), and stereo-balance `AMB-DIORAMA-HARBOR.wav` within +-0.3 dB."
+    },
+
+    {
+      "id": "BUG-B-016",
+      "severity": "P0",
+      "map": "sanctum-sanctorum",
+      "category": "visual.zoomout",
+      "target": "bench-K1x0p65-1920x1080.jpg all 4 edges (and K2x1.6 right border)",
+      "title": "Massive bright UV-clamp smear curtains on all 4 edges at K1x0.65 (sconces smeared horizontally across ~12% width on left/right)",
+      "evidence": "`bench-K1x0p65-1920x1080.jpg` exhibits glaring beige/brown horizontal smear curtains across the outer ~12% on both left and right edges (stretching the wall candelabra glow horizontally) plus vertical smear bands (~10%) top and bottom. The right-side smear even begins creeping into `bench-K2x1p6-1920x1080.jpg` (`x~96-100%`). Source margins are only `156/137/232/232 px`.",
+      "metrics": { "srcMarginsPx": [156, 137, 232, 232], "edgeGrad": { "top": 0.29, "bot": 0.36, "left": 0.34, "right": 0.34 } },
+      "suggestedFix": "Outpaint the dark wood-paneled library galleries and bookshelves outward to wide margins (>=260px T/B, >=360px L/R) and re-bake `T_SanctumSanctorum_ConceptPlateB`."
+    },
+    {
+      "id": "BUG-B-017",
+      "severity": "P1",
+      "map": "sanctum-sanctorum",
+      "category": "audio.mix",
+      "target": "ue5-audio-mix.wav sustained loudness",
+      "title": "Loudest sustained audio mix of ALL 29 maps (tailRmsDb=-24.29 dB, +3.25 dB over median, +5.8 dB hotter than the-raft/soho)",
+      "evidence": "`sanctum-sanctorum/ue5-audio-mix.wav` measures `tailRmsDb=-24.29 dB`, `rmsDb=-24.80 dB`, `max200msRms=-21.43 dB` (0.5s bucket `-22.5 dB`, 1.0s bucket `-22.3 dB`) vs 29-map median `-27.54 dB`. Driven by 4x simultaneous phase-stacking of `DIO-ARCANE-CHIME` (1.93s ringing tail, -27.6 dB source RMS) plus duplicated `DIO-GONG-SOFT` combos.",
+      "metrics": { "tailRmsDb": -24.29, "rmsDb": -24.80, "max200msRms": -21.43, "deltaVs29MedianDb": 3.25 },
+      "suggestedFix": "Deduplicate the 4 primary SFX (BUG-B-018) and lower `DIO-ARCANE-CHIME` hotspot `sfxGainMul` from `0.62` to `0.45` (plus add overlap ducking in `S08AudioDirectorComponent`) so `tailRmsDb` aligns near `-27.5 dB`."
+    },
+    {
+      "id": "BUG-B-018",
+      "severity": "P1",
+      "map": "sanctum-sanctorum",
+      "category": "audio.sfx",
+      "target": "All 4 hotspots (hs-sanc-window, hs-sanc-cloak, hs-sanc-artifact, hs-sanc-tome)",
+      "title": "Zero primary SFX variety (all 4 hotspots play identical DIO-ARCANE-CHIME) + duplicated combo pairs using woodland DIO-LEAF-GUST indoors",
+      "evidence": "All 4 primary hotspots use `DIO-ARCANE-CHIME` (`uniq 1/4` — worst across all 29 maps!). Combos are two repeated pairs: `DIO-GONG-SOFT` x2 (`window`, `artifact`) and `DIO-LEAF-GUST` x2 (`cloak`, `tome` — outdoor foliage/sakura swoosh on Doctor Strange's Cloak of Levitation glass reliquary and Book of Vishanti).",
+      "metrics": { "uniquePrimarySfx": 1, "uniqueComboSfx": 2 },
+      "suggestedFix": "Assign 4 distinct primaries & 4 distinct combos: `hs-sanc-window` PRI `DIO-BELL-TOLL` / CMB `DIO-GONG-SOFT`; `hs-sanc-cloak` PRI `DIO-LANTERN-CLINK` / CMB `DIO-TORCH-FLARE` (scarlet magic flare); `hs-sanc-artifact` PRI `DIO-ARCANE-CHIME` / CMB `DIO-ELECTRIC-ZAP` (mystic energy ring); `hs-sanc-tome` PRI `DIO-WOOD-CREAK` (ancient lectern/binding) / CMB `DIO-ARCANE-CHIME`."
+    },
+    {
+      "id": "BUG-B-019",
+      "severity": "P2",
+      "map": "sanctum-sanctorum",
+      "category": "visual.vfx",
+      "target": "Live ambient motion & hs-sanc-artifact/window/tome bursts",
+      "title": "Very low ambient motion (0.412%), identical PRI==CMB burst on hs-sanc-artifact, and slight white highlight blow-out / highest combo playfield bleed (0.851)",
+      "evidence": "`live-motion-diff-960x540.jpg` shows `surroundMovingPctGe4=0.412%` (2nd lowest in Part B). `hs-sanc-artifact` uses `NS_Burst_ArcanePulse` for both primary and combo; additive `GoldGlint` on already-bright `hs-sanc-window` & `hs-sanc-tome` pushes bright white glare (`playfieldMeanDiff=0.851`, highest in Part B).",
+      "metrics": { "surroundMovingPctGe4": 0.412, "comboPlayfieldMeanDiff": 0.851 },
+      "suggestedFix": "Boost ambient candelabra/arcane-spark density slightly to ~0.7-1.0% moving px, vary `hs-sanc-artifact` primary vs combo (e.g. `NS_Burst_GoldGlint` vs `NS_Burst_ArcanePulse`), and dial back `burstColor` HDR intensity ~15% on `hs-sanc-window`/`hs-sanc-tome`."
+    },
+
+    {
+      "id": "BUG-B-020",
+      "severity": "P0",
+      "map": "the-raft",
+      "category": "visual.zoomout",
+      "target": "bench-K1x0p65-1920x1080.jpg top reactor dome & bottom ocean borders",
+      "title": "Control dome & upper catwalk sliced off along a sharp horizontal seam and UV-clamped upward into grey stripes at K1x0.65 (and touching K1 top edge)",
+      "evidence": "`bench-K1x0p65-1920x1080.jpg` top ~12% shows a razor-sharp horizontal slice straight across the central reactor dome, armored bulkheads, and steel catwalk, smearing them vertically upward into grey bars; bottom ~8% smears churning waves vertically downward. Even standard K1 (`bench-Hotspots-Combo-1920x1080.jpg` top ~2%) touches the cut seam.",
+      "metrics": { "srcMarginsPx": [156, 169, 347, 352], "edgeGrad": { "top": 0.54, "bot": 0.32, "left": 3.37, "right": 2.69 } },
+      "suggestedFix": "Outpaint the upper superstructure roof and dark storm ocean north and south of The Raft (>=260px T/B margins) and re-bake `T_TheRaft_ConceptPlateA/B`."
+    },
+    {
+      "id": "BUG-B-021",
+      "severity": "P1",
+      "map": "the-raft",
+      "category": "audio.mix",
+      "target": "ue5-audio-mix.wav extreme crest factor & peak spike",
+      "title": "Extreme dynamic spike: HIGHEST peak of all 29 maps (-8.23 dB @ 2.14s) over 2nd QUIETEST bed (-30.06 dB tailRmsDb -> 22.34 dB crest!)",
+      "evidence": "500ms envelope of `the-raft/ue5-audio-mix.wav` shows sustained bed dropping to `-34.7..-36.8 dB` (`tailRmsDb=-30.06 dB`, `rmsDb=-30.57 dB`) while the 1.75s combo round spikes to `-8.8 dB` (1.5-2.0s) and `-8.23 dB` at `2.14s` — 22.34 dB crest factor! Caused by 2x `DIO-KLAXON-BEEP` (+ chained 3rd `DIO-KLAXON-BEEP`) + 2x `AMB-SARPEDON-CHAIN` firing coherently over a quiet bed.",
+      "metrics": { "peakDb": -8.23, "tailRmsDb": -30.06, "rmsDb": -30.57, "crestDb": 22.34, "peakAtS": 2.14 },
+      "suggestedFix": "Deduplicate `the-raft` combo SFX (BUG-B-024), trim `AMB-SARPEDON-CHAIN` / `DIO-KLAXON-BEEP` hotspot gain by -3.5 dB (and add overlap ducking), and lift `the-raft` ambience bed by +2.5 dB (adding ocean storm bed) to stabilize `tailRmsDb` around `-27.5 dB` and `peakDb <= -11.5 dB`."
+    },
+    {
+      "id": "BUG-B-022",
+      "severity": "P1",
+      "map": "the-raft",
+      "category": "visual.vfx",
+      "target": "MAP_ANIM_PROFILES['the-raft'] ocean water animation",
+      "title": "100% frozen ocean waves surrounding an open-sea floating prison (waterMode='none', useWater=false)",
+      "evidence": "`bench-K1x0p65-1920x1080.jpg`, `bench-K2x1p6-1920x1080.jpg`, and `live-motion-diff-960x540.jpg` show huge churning white-foam ocean storm waves completely surrounding The Raft on all 4 sides, yet `build_universal_concept_paste.py` line 180 configures `'the-raft': {'windMode': 'none', 'waterMode': 'none'}` (`useWater=false, flows=0`). Not a single ocean pixel moves!",
+      "metrics": { "useWater": false, "flows": 0 },
+      "suggestedFix": "Enable `'waterMode': 'canals'` (or perimeter storm-ocean mask excluding steel platform, glass domes, catwalk, and pipes via `waterExcludeRects`) in `build_universal_concept_paste.py` for `the-raft` and re-bake `T_TheRaft_ConceptAnim`, plus add subtle `NS_Diorama_WaterSpray` over SW/SE crashing waves."
+    },
+    {
+      "id": "BUG-B-023",
+      "severity": "P1",
+      "map": "the-raft",
+      "category": "visual.combo",
+      "target": "hs-raft-vent-s (primary & combo) and hs-raft-bulkhead-w (combo)",
+      "title": "Weakest primary burst in Part B (hs-raft-vent-s maxDiff=39.0 on a deck light with no valve, combo clipping bottom edge) + bulkhead combo fires dim SmokePuff instead of electric arc",
+      "evidence": "`hotspot-diff-960x540.jpg` bottom (`4:vent-s (39)`) shows a barely visible primary `SmokePuff` (`maxDiff=39.0`, lowest of 56 primaries in Part B) sitting on a floor sconce lamp (no hydraulic valve visible) whose combo `WaterSplash` clips the bottom border (`uv.y=0.9433`). `hs-raft-bulkhead-w` combo promises 'яркая дуга и сирена изоляции!' yet spawns pale grey `NS_Burst_SmokePuff` (`maxDiff=70.67`, barely visible on `bench-Hotspots-Combo-1920x1080.jpg`).",
+      "metrics": { "ventSPriMaxDiff": 39.0, "ventSUv": [0.3787, 0.9433], "bulkheadWCmbMaxDiff": 70.67 },
+      "suggestedFix": "Swap `hs-raft-bulkhead-w` combo to bright cyan `NS_Burst_ElectricZap` (`scale=1.55`) or `NS_Burst_FrostMist` forcefield pulse; move `hs-raft-vent-s` up slightly (`y~395`, `uv.y~0.91`) or onto a visible pipe manifold and boost primary to `NS_Burst_WaterSplash`/`NS_Burst_SparkFlare` (`maxDiff >= 90`)."
+    },
+    {
+      "id": "BUG-B-024",
+      "severity": "P1",
+      "map": "the-raft",
+      "category": "audio.ambience",
+      "target": "S08Ambience.cpp L126-129 & the-raft hotspot SFX",
+      "title": "Missing ocean/storm ambience bed on an oceanic prison, gothic Baskerville manor music, and heavy hotspot SFX duplication",
+      "evidence": "`S08Ambience.cpp` L127 gives `THERAFT` only `AMB-DIORAMA-SCIFI` (0 ocean wave/storm beds despite raging ocean waves all around!), routes `MusicKeyOf` to Victorian gothic `MUS-MAP-BASKERVILLEMANOR`, and hotspot banks duplicate `DIO-STEAM-HISS` x2 (pri), `DIO-KLAXON-BEEP` x3 (pri+2 cmb), and `AMB-SARPEDON-CHAIN` x2 (2 cmb).",
+      "metrics": { "ambBedsExpected": 1, "uniquePrimarySfx": 3, "uniqueComboSfx": 2, "musicKey": "BASKERVILLEMANOR" },
+      "suggestedFix": "Add `AMB-DIORAMA-HARBOR` (center-balanced) or `AMB-SARPEDON-BED` (ocean storm swell) as a 2nd ambience bed for `THERAFT`, add `DIO-WATER-SPLASH` / `DIO-KLAXON-BEEP` as ambient spots, and diversify hotspot SFX (`hs-raft-vent-s` PRI `DIO-WATER-SPLASH` / CMB `DIO-STEAM-HISS`, `hs-raft-gantry` CMB `DIO-TURBINE-WHINE`, keeping `DIO-KLAXON-BEEP` & `AMB-SARPEDON-CHAIN` to 1 hotspot each)."
+    },
+
+    {
+      "id": "BUG-B-025",
+      "severity": "P1",
+      "map": "kaer-morhen",
+      "category": "visual.zoomout",
+      "target": "bench-K1x0p65-1920x1080.jpg outer 5-8% borders",
+      "title": "Visible UV-clamp smear strips along all 4 viewport edges at K1x0.65",
+      "evidence": "`bench-K1x0p65-1920x1080.jpg` shows snow-covered pines, upper keep tower walls, and bottom stone steps cutting off at ~5-8% inset and streaking outward to all 4 edges (`srcMarginsPx=184/156/276/276`, `edgeGrad=0.35..0.42`). Clean at K1 and K2.",
+      "metrics": { "srcMarginsPx": [184, 156, 276, 276], "edgeGrad": { "top": 0.35, "bot": 0.41, "left": 0.42, "right": 0.37 } },
+      "suggestedFix": "Outpaint snowy mountain pines, battlements, and foreground stone steps to wide PlateB margins (>=260px T/B, >=360px L/R) and re-bake `T_KaerMorhen_ConceptPlateB`."
+    },
+    {
+      "id": "BUG-B-026",
+      "severity": "P2",
+      "map": "kaer-morhen",
+      "category": "visual.combo",
+      "target": "hs-km-brazier-se (SE Courtyard Brazier) combo burst",
+      "title": "SE brazier combo SmokePuff (69) is faint, offset up-right near viewport edge, and contradicts fire-flare combo note",
+      "evidence": "`bench-Hotspots-Combo-1920x1080.jpg` & `hotspot-combo-diff-960x540.jpg` bottom-right (`3:SmokePuff (69)` at `uv=[0.955, 0.8006]`) show a faint, upward-drifting smoke smudge grazing the right edge while the note states 'Пламя жаровни вспыхивает в снежной буре под звон ведьмачьей стали'.",
+      "metrics": { "comboBurst": "NS_Burst_SmokePuff", "comboMaxDiff": 69.0, "screenUV": [0.955, 0.8006] },
+      "suggestedFix": "Switch `hs-km-brazier-se` combo `burstSystem` to warm additive `NS_Burst_GoldPulse` or `NS_Burst_SparkFlare` (`scale=1.45`) and pull `loc.x` slightly inward (`600` instead of `615`) for clean right-edge clearance."
+    },
+    {
+      "id": "BUG-B-027",
+      "severity": "P2",
+      "map": "kaer-morhen",
+      "category": "audio.sfx",
+      "target": "hs-km-hearth, hs-km-pendulum, hs-km-brazier-se",
+      "title": "Duplicate primary DIO-TORCH-FLARE & combo DIO-ARCANE-CHIME, plus glass lantern clink used for 'Witcher steel sword ring'",
+      "evidence": "`hs-km-hearth` & `hs-km-brazier-se` share `DIO-TORCH-FLARE` on primary; `hs-km-hearth` & `hs-km-pendulum` share `DIO-ARCANE-CHIME` on combo; `hs-km-brazier-se` combo uses brass/glass `DIO-LANTERN-CLINK` for 'звон ведьмачьей стали'.",
+      "metrics": { "uniquePrimarySfx": 3, "uniqueComboSfx": 3 },
+      "suggestedFix": "Assign `DIO-CHIMNEY-PUFF` or `DIO-LANTERN-CLINK` to `hs-km-brazier-se` primary (keeping `DIO-TORCH-FLARE` on main courtyard hearth), `DIO-ICE-CRACK` or `DIO-ELECTRIC-ZAP` to `hs-km-pendulum` Aard combo, and `DIO-GOLD-CLINK`/`DIO-GONG-SOFT` (metallic ring) to `hs-km-brazier-se` steel-ring combo."
+    },
+
+    {
+      "id": "BUG-B-028",
+      "severity": "P2",
+      "map": "fayrlund-forest",
+      "category": "audio.sfx",
+      "target": "hs-fay-campfire, hs-fay-lantern, hs-fay-arch & quietest WAV peak",
+      "title": "DIO-ARCANE-CHIME repeated 3x across hotspots (+ ambient spot) and quietest peak across all 29 maps (-14.42 dB)",
+      "evidence": "`DIO-ARCANE-CHIME` is used on `hs-fay-campfire` combo, `hs-fay-lantern` combo, `hs-fay-arch` primary, AND ambient spots. `fayrlund-forest/ue5-audio-mix.wav` has the lowest peak of all 29 maps (`peakDb=-14.42 dB`, `tailRmsDb=-28.26 dB`).",
+      "metrics": { "peakDb": -14.42, "tailRmsDb": -28.26, "arcaneChimeUses": 4 },
+      "suggestedFix": "Replace `hs-fay-campfire` combo SFX with `DIO-TORCH-FLARE`/`DIO-WOOD-CREAK` (or `DIO-LUTE-CHORD` woodland magic chord) and `hs-fay-lantern` combo with `DIO-GOLD-CLINK` faerie shimmer, reserving `DIO-ARCANE-CHIME` for the Elven Archway."
+    },
+    {
+      "id": "BUG-B-029",
+      "severity": "P2",
+      "map": "fayrlund-forest",
+      "category": "visual.combo",
+      "target": "hs-fay-roots (loc=[-100,390,15]) & ambient foliage/marsh motion",
+      "title": "hs-fay-roots ('Корни и грибы') sits on bare soil/autumn leaves away from painted mushrooms; subtle wind/static marsh pond",
+      "evidence": "`bench-Hotspots-Combo-1920x1080.jpg` bottom (`uv=[0.4246,0.9165]`) places 'Корни и грибы' on bare dirt and fallen orange leaves whereas painted mushroom clusters sit on far bottom-left (`x~0.05`) and bottom-right (`x~0.95`). `live-motion-diff-960x540.jpg` shows `moving(>4)=0.527%` (almost no foliage wind sway despite `wind=0.36@0.24`, and the east misty marsh pond behind the arch has `waterMode=none`).",
+      "metrics": { "surroundMovingPctGe4": 0.527, "screenUV": [0.4246, 0.9165] },
+      "suggestedFix": "Relabel `hs-fay-roots` to 'Заколдованные корни' (or shift onto a mushroom cluster) and modestly boost `windAmp` / add a gentle mist shimmer over the east marsh pond."
+    },
+
+    {
+      "id": "BUG-B-030",
+      "severity": "P1",
+      "map": "streets-of-novigrad",
+      "category": "visual.zoomout",
+      "target": "bench-K1x0p65-1920x1080.jpg all 4 edges",
+      "title": "Wide blurry UV-clamp smear bands (~8-10% margin) on all 4 sides at K1x0.65",
+      "evidence": "`bench-K1x0p65-1920x1080.jpg` shows medieval timber houses on left/right, rooftops on top, and harbor canal water on bottom abruptly ending and smearing outward into blurry slate-blue bands (`srcMarginsPx=183/150/262/261`, `edgeGrad=0.33..0.36`). Clean at K1 and K2.",
+      "metrics": { "srcMarginsPx": [183, 150, 262, 261], "edgeGrad": { "top": 0.33, "bot": 0.36, "left": 0.33, "right": 0.33 } },
+      "suggestedFix": "Outpaint additional Novigrad rooftops and harbor water margins (>=260px T/B, >=360px L/R) and re-bake `T_StreetsOfNovigrad_ConceptPlateB`."
+    },
+    {
+      "id": "BUG-B-031",
+      "severity": "P1",
+      "map": "streets-of-novigrad",
+      "category": "visual.combo",
+      "target": "hs-nov-torch-w (West Alley Brazier) & hs-nov-boat (Harbor Quay Boat)",
+      "title": "Alley brazier combo SmokePuff (44.33) is nearly invisible & contradicts illumination note; harbor rowboat combo fires golden treasure glints instead of oar splash",
+      "evidence": "`bench-Hotspots-Combo-1920x1080.jpg` and `hotspot-combo-diff-960x540.jpg` show: (1) `hs-nov-torch-w` (`2:SmokePuff (44)`) is nearly invisible over the bright orange brazier while the note says 'Искра жаровни озаряет улочку'; (2) `hs-nov-boat` (`4:GoldGlint (187)`) bursts golden treasure sparkles above an empty rowboat while the note describes 'Всплеск весла и звон портового корабельного колокола'.",
+      "metrics": { "torchWCmbMaxDiff": 44.33, "boatCmbBurst": "NS_Burst_GoldGlint" },
+      "suggestedFix": "Switch `hs-nov-torch-w` combo to bright warm `NS_Burst_GoldPulse` (`scale=1.45`) so the brazier visibly lights up the alley, and switch `hs-nov-boat` combo to scaled-up `NS_Burst_WaterSplash` (`scale=1.55`) or icy-white `NS_Burst_FrostMist` water spray matching the oar splash."
+    },
+    {
+      "id": "BUG-B-032",
+      "severity": "P2",
+      "map": "streets-of-novigrad",
+      "category": "audio.sfx",
+      "target": "hs-nov-inn, hs-nov-torch-w, hs-nov-stall-e",
+      "title": "Duplicate primary DIO-TORCH-FLARE and duplicate combo DIO-LUTE-CHORD",
+      "evidence": "`hs-nov-inn` & `hs-nov-torch-w` both play `DIO-TORCH-FLARE` on primary; `hs-nov-inn` & `hs-nov-stall-e` both play `DIO-LUTE-CHORD` on combo.",
+      "metrics": { "uniquePrimarySfx": 3, "uniqueComboSfx": 3 },
+      "suggestedFix": "Use `DIO-LANTERN-CLINK` or `DIO-WOOD-CREAK` on `hs-nov-inn` primary (tavern sign/door) and `DIO-GOLD-CLINK` (coin clink) on `hs-nov-stall-e` combo (keeping `DIO-LUTE-CHORD` exclusive to the Market Inn)."
+    },
+    {
+      "id": "BUG-B-033",
+      "severity": "P2",
+      "map": "streets-of-novigrad",
+      "category": "visual.vfx",
+      "target": "amb-nov-chimney-n (loc=[-20,-400,56])",
+      "title": "Ambient chimney smoke floats over a front roof eave/window without a visible chimney",
+      "evidence": "`live-motion-diff-960x540.jpg` top-center (`uv=[0.4874, 0.0981]`) shows smoke billowing from the front facade/eave of a dark house with no chimney stack at that position.",
+      "metrics": { "screenUV": [0.4874, 0.0981] },
+      "suggestedFix": "Shift `amb-nov-chimney-n` onto an actual brick roof chimney stack or raise Z/shift Y slightly behind the roofline."
+    },
+
+    {
+      "id": "BUG-B-034",
+      "severity": "P1",
+      "map": "naglfar",
+      "category": "visual.vfx",
+      "target": "MAP_ANIM_PROFILES['naglfar'] water mask & unlit NE brazier",
+      "title": "Lowest live ambient motion in Part B (0.349%): polar sea is visually frozen despite useWater=true, and symmetric NE burning brazier has zero embers",
+      "evidence": "`live-motion-diff-960x540.jpg` shows `surroundMovingPctGe4=0.349%`, `moving(>8)=0.129%` — ZERO visible ocean wave motion across the entire dark arctic sea and ice floes at bottom/right despite `useWater=true, flows=2`! Root cause in `build_universal_concept_paste.py` L210-222: overly tight thresholds (`waterLumMax=0.20, waterRMax=0.065, waterErodePx=5`) strip away almost all sea pixels. Furthermore, the burning NE deck brazier (`x~69%, y~9%`) has 0 embers while its identical NW twin burns live.",
+      "metrics": { "surroundMovingPctGe4": 0.349, "surroundMovingPctGe8": 0.129, "useWater": true, "flows": 2 },
+      "suggestedFix": "Relax `naglfar` water mask thresholds in `build_universal_concept_paste.py` (`waterLumMax=0.32, waterRMax=0.14, waterErodePx=2`, keeping ice-floe exclusion clean) and re-bake `T_Naglfar_ConceptAnim` so the black polar sea visibly churns; add a matching `NS_Diorama_EmberRise` emitter on the NE burning brazier."
+    },
+    {
+      "id": "BUG-B-035",
+      "severity": "P1",
+      "map": "naglfar",
+      "category": "visual.combo",
+      "target": "hs-nag-brazier-nw, hs-nag-prow, hs-nag-floes-e",
+      "title": "Icy blue FrostMist slapped onto a roaring warm orange fire brazier (PRI & CMB), 3/4 combos identical FrostMist, and weak SmokePuff (60) on cracking iceberg",
+      "evidence": "`bench-Hotspots-Combo-1920x1080.jpg` top-left (`hs-nag-brazier-nw`, `uv=[0.3043,0.0978]`) overlays cold pale-blue `NS_Burst_FrostMist` directly on a roaring warm orange-yellow fire brazier (on BOTH primary and combo — identical VFX!). `hs-nag-prow` also repeats `FrostMist` for PRI==CMB, 3 of 4 combos are identical `FrostMist`, and `hs-nag-floes-e` combo ('Айсберг раскалывается с треском и брызгами ледяной воды') fires weak grey `SmokePuff` (`maxDiff=60.33`).",
+      "metrics": { "uniqueComboVfx": 2, "floesECmbMaxDiff": 60.33, "samePriCmbIds": ["hs-nag-prow", "hs-nag-brazier-nw"] },
+      "suggestedFix": "Give the roaring orange brazier (`hs-nag-brazier-nw`) warm `NS_Burst_SparkFlare` primary + `NS_Burst_GoldPulse` (or spectral cyan-gold contrast) combo; change `hs-nag-prow` combo to `NS_Burst_ElectricZap` (icy-cyan frost lightning) or `NS_Burst_WaterSplash`; change `hs-nag-floes-e` combo to `NS_Burst_FrostMist` (`scale=1.55`) icy-spray burst."
+    },
+    {
+      "id": "BUG-B-036",
+      "severity": "P1",
+      "map": "naglfar",
+      "category": "audio.mix",
+      "target": "ue5-audio-mix.wav stereo balance (AMB-DIORAMA-WINTER + AMB-SARPEDON-BED)",
+      "title": "Stereo L/R imbalance >1.0 dB on naglfar (lrDiffDb=1.05 dB, right-channel heavy)",
+      "evidence": "`naglfar/ue5-audio-mix.wav` measures `L=-28.28 dB`, `R=-27.23 dB` (`L-R = -1.05 dB`, the only map in Part B exceeding 1.0 dB skew). Root cause confirmed on source WAV: `scraped-data/audio-src/diorama-final/amb/AMB-DIORAMA-WINTER.wav` has native `L-R = -1.50 dB` right bias, compounding `AMB-SARPEDON-BED`'s right bias (Sarpedon itself has `lrDiff=1.35 dB`).",
+      "metrics": { "lrDiffDb": 1.05, "leftDb": -28.28, "rightDb": -27.23, "sourceWinterLrDb": -1.50 },
+      "suggestedFix": "Stereo-balance `AMB-DIORAMA-WINTER.wav` (and `AMB-SARPEDON-BED`) to |L-R| <= 0.25 dB and re-import into UE5."
+    },
+    {
+      "id": "BUG-B-037",
+      "severity": "P2",
+      "map": "naglfar",
+      "category": "audio.sfx",
+      "target": "hs-nag-prow, hs-nag-floes-e, hs-nag-brazier-nw",
+      "title": "Duplicate DIO-ICE-CRACK primary SFX, arcane chime on a fire brazier, and Heorot-exclusive DIO-WAR-HORN reuse",
+      "evidence": "`hs-nag-prow` & `hs-nag-floes-e` duplicate `DIO-ICE-CRACK` on primary; `hs-nag-brazier-nw` (orange fire brazier) plays `DIO-ARCANE-CHIME` instead of `DIO-TORCH-FLARE`; `hs-nag-prow` combo secondary plays `DIO-WAR-HORN` (catalog note: 'Heorot exclusive').",
+      "metrics": { "uniquePrimarySfx": 3 },
+      "suggestedFix": "Use `DIO-TORCH-FLARE` on `hs-nag-brazier-nw` primary and `DIO-SNOW-CRUNCH` or `DIO-WOOD-CREAK` (creaking ice dragon prow) on `hs-nag-prow` primary so all 4 primaries are unique."
+    },
+
+    {
+      "id": "BUG-B-038",
+      "severity": "P0",
+      "map": "sunnydale-high",
+      "category": "visual.zoomout",
+      "target": "bench-K1x0p65-1920x1080.jpg all 4 edges + standard K1 bottom border",
+      "title": "Catastrophic UV-clamp smear bands on all 4 edges at K1x0.65 AND vertical smear strip already visible along bottom edge of standard K1",
+      "evidence": "`bench-K1x0p65-1920x1080.jpg` slices across the southern archway and twin trees with a giant ~15% vertical brown/orange barcode smear at bottom plus ~8-10% smear curtains on top, left, and right (`k1SourceCoverage=0.9375`, `srcMarginsPx(T/B/L/R)=184/83/241/241` — only 83px bottom margin!). Worse, `bench-Hotspots-Combo-1920x1080.jpg` (standard K1 1.0x!) ALREADY displays a blurry vertical brown smear along the bottom ~6% below the red-tiled portico roof.",
+      "metrics": { "k1SourceCoverage": 0.9375, "srcBottomMarginPx": 83, "edgeGrad": { "top": 0.46, "bot": 0.32, "left": 0.25, "right": 0.26 } },
+      "suggestedFix": "Outpaint Sunnydale High campus courtyard, roofs, palm trees, and southern Hellmouth entryway to wide margins (>=260px T/B, >=360px L/R) and re-bake `T_SunnydaleHigh_ConceptPlateA/B`."
+    },
+    {
+      "id": "BUG-B-039",
+      "severity": "P1",
+      "map": "sunnydale-high",
+      "category": "visual.combo",
+      "target": "hs-sun-fountain-e (East Courtyard Fountain) combo burst",
+      "title": "Bright green woodland leaves (NS_Burst_LeafFlurry) erupt straight out of the blue stone courtyard water fountain",
+      "evidence": "`bench-Hotspots-Combo-1920x1080.jpg` and `hotspot-combo-diff-960x540.jpg` right side (`3:LeafFlurry (141)` at `uv=[0.9085, 0.5686]`) visibly burst green woodland leaves from the center of the blue stone water basin, clashing wildly with the water fountain and its paired chained twin (`hs-sun-fountain-w` which fires `GoldGlint`).",
+      "metrics": { "comboBurst": "NS_Burst_LeafFlurry", "comboMaxDiff": 140.67 },
+      "suggestedFix": "Change `hs-sun-fountain-e` combo `burstSystem` from `NS_Burst_LeafFlurry` to `NS_Burst_WaterSplash` (`burstScale=1.55`) or `NS_Burst_GoldGlint` matching `hs-sun-fountain-w`."
+    },
+    {
+      "id": "BUG-B-040",
+      "severity": "P1",
+      "map": "sunnydale-high",
+      "category": "audio.ambience",
+      "target": "S08Ambience.cpp L150-153 (SUNNYDALEHIGH)",
+      "title": "California 1990s high school plays medieval forest brook (AMB-SHERWOODFOREST-BROOK) & fantasy palace wind (AMB-MARMOREAL-BED)",
+      "evidence": "`S08Ambience.cpp` line 151 assigns `Plan.Beds = {TEXT('AMB-MARMOREAL-BED'), TEXT('AMB-SHERWOODFOREST-BROOK')}` and `Plan.Spots = {AMB-MARMOREAL-BIRD, DIO-LEAF-GUST}` to Sunnydale High School — playing a babbling woodland forest stream instead of suburban twilight school ambience.",
+      "metrics": { "beds": ["AMB-MARMOREAL-BED", "AMB-SHERWOODFOREST-BROOK"] },
+      "suggestedFix": "Replace `AMB-SHERWOODFOREST-BROOK` (and `AMB-MARMOREAL-BED`) in `S08Ambience.cpp` L151 with `AMB-DIORAMA-RURAL` (nocturnal California twilight crickets & breeze) + low-gain `DIO-WATER-SPLASH` / `DIO-SCHOOL-BELL` ambient spots."
+    },
+    {
+      "id": "BUG-B-041",
+      "severity": "P2",
+      "map": "sunnydale-high",
+      "category": "audio.sfx",
+      "target": "hs-sun-fountain-w/e, hs-sun-hellmouth",
+      "title": "Duplicate fountain primary SFX, repeated DIO-ARCANE-CHIME, and identical PRI==CMB burst (CrimsonOmen) on Hellmouth",
+      "evidence": "`hs-sun-fountain-w` & `hs-sun-fountain-e` both use `DIO-WATER-SPLASH` on primary; `hs-sun-fountain-w` combo & `hs-sun-hellmouth` primary both play `DIO-ARCANE-CHIME`; `hs-sun-hellmouth` uses identical `NS_Burst_CrimsonOmen` on both primary and combo.",
+      "metrics": { "uniquePrimarySfx": 3, "samePriCmbIds": ["hs-sun-hellmouth"] },
+      "suggestedFix": "Give `hs-sun-hellmouth` primary `NS_Burst_CrimsonZap` (keeping `NS_Burst_CrimsonOmen` for its 3-tap subterranean combo) and switch `hs-sun-fountain-w` combo SFX to `DIO-GOLD-CLINK`/`DIO-WATER-SPLASH`."
+    },
+    {
+      "id": "BUG-B-042",
+      "severity": "P2",
+      "map": "sunnydale-high",
+      "category": "visual.vfx",
+      "target": "amb-sun-leaves-nw (loc=[-580,-180,48])",
+      "title": "Ambient falling leaves spawn over bare terracotta courtyard walkway beside school lockers with no tree overhead",
+      "evidence": "`bench-K2x1p6-1920x1080.jpg` and `live-motion-diff-960x540.jpg` top-left (`uv=[0.1174, 0.2948]`) show falling green leaves drifting over tiled corridor ground next to blue lockers rather than under the NW trees (`uv~[0.06, 0.14]`).",
+      "metrics": { "screenUV": [0.1174, 0.2948] },
+      "suggestedFix": "Move `amb-sun-leaves-nw` to the actual NW courtyard trees (`loc~[-635, -340, 48]`) or SW/SE palm trees next to the fountains."
+    },
+
+    {
+      "id": "BUG-B-043",
+      "severity": "P0",
+      "map": "the-bronze",
+      "category": "visual.zoomout",
+      "target": "bench-K1x0p65-1920x1080.jpg all 4 edges + standard K1 bottom border",
+      "title": "Massive UV-clamp smear bands on all 4 edges at K1x0.65 AND bottom vertical smear already visible at standard K1",
+      "evidence": "`bench-K1x0p65-1920x1080.jpg` displays ~10-15% dark UV-clamp smear curtains on all 4 borders (cutting the mezzanine steel catwalks and brick balcony ledge abruptly into flat blurred stripes; `k1SourceCoverage=0.888`, `cappedForCoverage=true`, `srcMarginsPx(T/B/L/R)=175/91/191/192`). Even standard K1 (`bench-Hotspots-Combo-1920x1080.jpg` bottom ~5%) already shows the horizontal slice and vertical blur under the brick balcony.",
+      "metrics": { "k1SourceCoverage": 0.888, "srcBottomMarginPx": 91, "edgeGrad": { "top": 0.35, "bot": 0.38, "left": 0.32, "right": 0.31 } },
+      "suggestedFix": "Outpaint The Bronze warehouse brick walls, steel catwalk rafters, and lower balcony cleanly to wide margins (>=260px T/B, >=360px L/R) and re-bake `T_TheBronze_ConceptPlateA/B`."
+    },
+    {
+      "id": "BUG-B-044",
+      "severity": "P1",
+      "map": "the-bronze",
+      "category": "visual.combo",
+      "target": "hs-brz-stage, hs-brz-spot-nw, hs-brz-spot-ne, hs-brz-bar-w",
+      "title": "3 of 4 club combos fire weak gray SmokePuff (45-67) swallowed by bright neon stage lights, while Cyan spotlight fires Magenta glint",
+      "evidence": "`bench-Hotspots-Combo-1920x1080.jpg` and `hotspot-combo-diff-960x540.jpg` show `hs-brz-stage` (`1:SmokePuff (45)` — 2nd weakest combo in Part B!), `hs-brz-spot-nw` (`2:SmokePuff (48)`), and `hs-brz-bar-w` (`4:SmokePuff (67)`) nearly invisible against the glowing stage/bar lights. Worse, the magenta stage fires gray smoke while the CYAN spotlight (`hs-brz-spot-ne`, 'Бирюзовый софит') fires `NS_Burst_MagentaGlint` (`99`)!",
+      "metrics": { "stageCmbMaxDiff": 45.0, "spotNwCmbMaxDiff": 47.67, "barWCmbMaxDiff": 66.67, "smokePuffComboCount": 3 },
+      "suggestedFix": "Give `hs-brz-stage` Encore combo vivid `NS_Burst_MagentaGlint` (`scale=1.75`, keeping `comboAllLights=true`), `hs-brz-spot-nw` (Amber Rig) warm `NS_Burst_GoldPulse` (`scale=1.45`), `hs-brz-spot-ne` (Cyan Rig) bright cyan `NS_Burst_FrostMist` or `NS_Burst_ElectricZap` (`scale=1.55`), and `hs-brz-bar-w` vibrant `NS_Burst_SparkFlare` or `NS_Burst_MagentaGlint`."
+    },
+    {
+      "id": "BUG-B-045",
+      "severity": "P1",
+      "map": "the-bronze",
+      "category": "audio.sfx",
+      "target": "the-bronze hotspot SFX & musicKey=SOHO",
+      "title": "Heavy SFX duplication (DIO-CLUB-SYNTH used 4x, DIO-STEAM-HISS 2x) + Victorian foggy London SOHO music in a 90s alternative rock club",
+      "evidence": "`DIO-CLUB-SYNTH` is assigned to `hs-brz-stage` PRI + SEC, `hs-brz-bar-w` PRI, and `hs-brz-spot-ne` CMB (+ ambient spot = 5x!); `DIO-STEAM-HISS` duplicates on `hs-brz-stage` CMB & `hs-brz-spot-nw` CMB; `S08Ambience::MusicKeyOf('THEBRONZE')` plays 19th-century London mystery score `MUS-MAP-SOHO` over a 1990s alternative rock nightclub.",
+      "metrics": { "clubSynthUses": 5, "musicKey": "SOHO" },
+      "suggestedFix": "Differentiate `hs-brz-bar-w` primary to `DIO-LANTERN-CLINK` (neon bar glassware clink) and `hs-brz-spot-ne` combo to `DIO-ELECTRIC-ZAP`/`DIO-KLAXON-BEEP` strobe synth hit, leaving `DIO-CLUB-SYNTH` for stage & ambient spots; flag `THEBRONZE` for a dedicated modern/club music track when new music suites are added."
+    },
+    {
+      "id": "BUG-B-046",
+      "severity": "P2",
+      "map": "the-bronze",
+      "category": "visual.closeup",
+      "target": "k2Metrics.figLocalContrast",
+      "title": "Lowest K2 close-up figure local contrast in Part B (figLocalContrast=0.986 < 1.0)",
+      "evidence": "`qa-map-report.json` records `k2Metrics.figLocalContrast = 0.986` (lowest of Maps 16-29, dipping below 1.0 against bright pink/green/purple nightclub floor zones in `bench-K2x2p5-1920x1080.jpg`).",
+      "metrics": { "k2FigLocalContrast": 0.986 },
+      "suggestedFix": "Slightly boost hero rim/specular fill (+6-8%) in `the-bronze` light profile to restore `k2Metrics.figLocalContrast >= 1.03`."
+    },
+
+    {
+      "id": "BUG-B-047",
+      "severity": "P1",
+      "map": "santas-workshop",
+      "category": "visual.zoomout",
+      "target": "bench-K1x0p65-1920x1080.jpg all 4 edges",
+      "title": "Visible UV-clamp smear bands (~6-8% margin) along all 4 edges at K1x0.65",
+      "evidence": "`bench-K1x0p65-1920x1080.jpg` stretches the wooden cabin walls horizontally left/right and smears the top fireplaces/tree and bottom snow benches vertically (`srcMarginsPx=183/151/270/270`, `edgeGrad=0.33..0.39`). Clean at K1 and K2.",
+      "metrics": { "srcMarginsPx": [183, 151, 270, 270], "edgeGrad": { "top": 0.39, "bot": 0.33, "left": 0.33, "right": 0.36 } },
+      "suggestedFix": "Outpaint Santa's Workshop wooden walls, hearth chimneys, and snow-covered foreground pines to wide PlateB margins (>=260px T/B, >=360px L/R) and re-bake `T_SantasWorkshop_ConceptPlateB`."
+    },
+    {
+      "id": "BUG-B-048",
+      "severity": "P1",
+      "map": "santas-workshop",
+      "category": "visual.combo",
+      "target": "hs-san-hearth-nw (uv=[0.3247, 0.0678]) & hs-san-bench-e (uv=[0.9154, 0.5912])",
+      "title": "NW fireplace hotspot clips in half off top viewport edge (y=0) with faint SmokePuff (59); East 'Workbench' hotspot sits off-target on red teddy-bear sleigh with dim SmokePuff (67)",
+      "evidence": "`hotspot-combo-diff-960x540.jpg` and `hotspot-diff-960x540.jpg` top-left (`4:SmokePuff (59)` at `uv.y=0.0678`) show the hotspot circle and upward-buoyant plume literally sliced in half by `y=0`, barely visible on `bench-Hotspots-Combo-1920x1080.jpg`. Meanwhile `hs-san-bench-e` ('Верстак игрушек', `loc=[590,110,30]`, `uv=[0.9154,0.5912]`) sits on a red toy cradle/sleigh with a teddy bear rather than the wooden workbench above it (`y~-135`), firing faint gray `SmokePuff` (`67.33`).",
+      "metrics": { "hearthNwUv": [0.3247, 0.0678], "hearthNwCmbMaxDiff": 59.0, "benchECmbMaxDiff": 67.33 },
+      "suggestedFix": "Move `hs-san-hearth-nw` (and `amb-san-hearth-nw`) slightly south onto the lower hearth/firebox (`loc=[-285, -420, 28]`, `uv.y~0.105`) and change combo to warm additive `NS_Burst_GoldGlint`/`NS_Burst_SparkFlare`; either move `hs-san-bench-e` north onto the actual wooden toy workbench (`y~-130`) or relabel it 'Красные санки с игрушками' and switch its combo from `SmokePuff` to festive `NS_Burst_GoldGlint`."
+    },
+    {
+      "id": "BUG-B-049",
+      "severity": "P1",
+      "map": "santas-workshop",
+      "category": "audio.ambience",
+      "target": "S08Ambience.cpp L159-163 & santas-workshop hotspot SFX",
+      "title": "Santa's Workshop uses medieval tavern murmur bed (AMB-DIORAMA-TAVERN), Robin Hood forest music (SHERWOODFOREST), and repeats DIO-SLEIGH-BELLS 5x",
+      "evidence": "`S08Ambience.cpp` L160 sets `Plan.Beds = {TEXT('AMB-DIORAMA-TAVERN'), TEXT('AMB-DIORAMA-WINTER')}` (medieval pub murmur/chatter inside Santa's toy workshop!) and `MusicKeyOf` L279 maps to `MUS-MAP-SHERWOODFOREST`. `DIO-SLEIGH-BELLS` fires across 4 hotspot slots (`sleigh` PRI+SEC, `gifts-w` CMB, `bench-e` CMB) + ambient spot = 5x!",
+      "metrics": { "beds": ["AMB-DIORAMA-TAVERN", "AMB-DIORAMA-WINTER"], "musicKey": "SHERWOODFOREST", "sleighBellUses": 5 },
+      "suggestedFix": "Replace `AMB-DIORAMA-TAVERN` with `AMB-BASKERVILLEMANOR-FIREPLACE` (clean cozy hearth crackle without drunken tavern chatter) alongside center-balanced `AMB-DIORAMA-WINTER`; diversify `hs-san-gifts-w` combo to `DIO-GOLD-CLINK` and `hs-san-bench-e` combo to `DIO-WOOD-CREAK` (wooden toy clockwork), keeping `DIO-SLEIGH-BELLS` special on Santa's Sleigh."
+    },
+    {
+      "id": "BUG-B-050",
+      "severity": "P2",
+      "map": "santas-workshop",
+      "category": "visual.vfx",
+      "target": "amb-san-snow-nw, amb-san-snow-ne, unlit center fireplace",
+      "title": "Snow flurries fall INDOORS over wooden cabin floorboards, while the second top-center fireplace is completely static",
+      "evidence": "`live-motion-diff-960x540.jpg` shows `amb-san-snow-nw` (`uv=[0.0744,0.2797]`) and `amb-san-snow-ne` (`uv=[0.9256,0.2797]`) snowing indoors directly over wooden workshop floorboards and gift tables; meanwhile the second roaring fireplace directly behind Santa's sleigh (`x~49%, y~6%`) has zero live ember VFX.",
+      "metrics": { "snowNwUv": [0.0744, 0.2797], "snowNeUv": [0.9256, 0.2797] },
+      "suggestedFix": "Replace indoor `NS_Diorama_SnowFlurries` with warm festive `NS_Diorama_SunDustMotes` (or move snow outside the frosty side windows / bottom outdoor pine trees) and add subtle `NS_Diorama_EmberRise` on the center fireplace."
+    },
+    {
+      "id": "BUG-B-051",
+      "severity": "P2",
+      "map": "santas-workshop",
+      "category": "audio.mix",
+      "target": "ue5-audio-mix.wav quiet mix",
+      "title": "Quiet overall mix (tailRmsDb=-29.29 dB, 4th quietest of 29; peakDb=-14.28 dB, 2nd lowest peak of 29)",
+      "evidence": "`santas-workshop/ue5-audio-mix.wav` sits -1.75 dB below the 29-map median (`-27.54 dB`) with peak `-14.28 dB` (`DIO-SLEIGH-BELLS_01.wav` source RMS is `-30.20 dB`, 4th quietest DIO bank).",
+      "metrics": { "tailRmsDb": -29.29, "peakDb": -14.28, "deltaVs29MedianDb": -1.75 },
+      "suggestedFix": "Lift `DIO-SLEIGH-BELLS` gain / master by +2 dB and warm fireplace bed balance so `tailRmsDb` sits near `-27.5 dB`."
+    },
+
+    {
+      "id": "BUG-B-052",
+      "severity": "P1",
+      "map": "mcminnville-or",
+      "category": "visual.zoomout",
+      "target": "bench-K1x0p65-1920x1080.jpg all 4 edges",
+      "title": "Visible UV-clamp smear bands (~6-8% margin) along all 4 edges at K1x0.65",
+      "evidence": "`bench-K1x0p65-1920x1080.jpg` shows pine forest edges and dirt farm tracks abruptly cut and smeared horizontally/vertically along all 4 viewport edges (`srcMarginsPx=178/147/254/254`, `edgeGrad=0.31..0.48`). Clean at K1.",
+      "metrics": { "srcMarginsPx": [178, 147, 254, 254], "edgeGrad": { "top": 0.43, "bot": 0.36, "left": 0.31, "right": 0.48 } },
+      "suggestedFix": "Outpaint Oregon pine forest and rural farm roads to wide PlateB margins (>=260px T/B, >=360px L/R) and re-bake `T_McMinnvilleOR_ConceptPlateB`."
+    },
+    {
+      "id": "BUG-B-053",
+      "severity": "P1",
+      "map": "mcminnville-or",
+      "category": "audio.sfx",
+      "target": "hs-mcm-farmhouse, hs-mcm-silo-e, DIO-UFO-HUM overuse",
+      "title": "Farmhouse porch hotspot plays car horn (DIO-CAR-HORN-SHORT!), grain silo plays neon buzz (DIO-NEON-BUZZ), and DIO-UFO-HUM repeats 5x",
+      "evidence": "`hs-mcm-farmhouse` ('Фермерский дом', centered on the house porch at `uv=[0.7036,0.1344]`) plays `DIO-CAR-HORN-SHORT` on primary tap and `DIO-UFO-HUM`+`DIO-CAR-HORN-SHORT` on combo (the actual pickup truck is parked far to the right at `uv~[0.78,0.14]`). `hs-mcm-silo-e` ('Восточная силосная башня') plays `DIO-NEON-BUZZ` on a rural metal grain silo with no neon sign. `DIO-UFO-HUM` fires across 4 hotspot slots + ambient spot = 5x!",
+      "metrics": { "ufoHumUses": 5, "farmhousePriSfx": "DIO-CAR-HORN-SHORT", "siloPriSfx": "DIO-NEON-BUZZ" },
+      "suggestedFix": "Replace `hs-mcm-farmhouse` primary SFX with `DIO-LANTERN-CLINK` or `DIO-WOOD-CREAK` (porch lamp/door) and combo with `DIO-ELECTRIC-ZAP` (flickering house lights from UFO interference) — OR relocate the hotspot onto the actual parked pickup truck (`x~555, y~-465`, relabeled 'Фермерский пикап'). Switch `hs-mcm-silo-e` primary SFX to `DIO-ELECTRIC-ZAP` or `DIO-GONG-SOFT` (metallic silo resonance) and combo to `DIO-UFO-HUM` (reserving `DIO-UFO-HUM` to UFO + chained silo)."
+    },
+    {
+      "id": "BUG-B-054",
+      "severity": "P1",
+      "map": "mcminnville-or",
+      "category": "visual.combo",
+      "target": "hs-mcm-farmhouse, hs-mcm-ufo, hs-mcm-barn",
+      "title": "Farmhouse combo off-target from pickup truck; UFO combo ElectricZap (77.67) washed out over bright saucer; Red Barn combo fires SmokePuff for startled owls",
+      "evidence": "`bench-Hotspots-Combo-1920x1080.jpg` and `hotspot-combo-diff-960x540.jpg` show: (1) `hs-mcm-farmhouse` (`3:ElectricZap (79)`) bursts on the house roof/porch while its note claims 'Пикап мигает фарами и сигналит' (pickup is parked right of house at `uv~[0.78,0.14]`); (2) `hs-mcm-ufo` (`1:ElectricZap (78)`) is pale and washed out against the bright silver saucer & green beam; (3) `hs-mcm-barn` (`2:SmokePuff (145)`) shoots gray smoke out of the barn doorway while the note describes startled owls flying off the roof.",
+      "metrics": { "ufoCmbMaxDiff": 77.67, "farmhouseCmbMaxDiff": 79.33 },
+      "suggestedFix": "Align `hs-mcm-farmhouse` note/SFX with the glowing house porch (or relocate onto pickup); switch `hs-mcm-ufo` combo to emerald `NS_Burst_UfoBeam` (`scale=1.9`) or vivid `NS_Burst_EmeraldRune` for bold contrast; switch `hs-mcm-barn` combo to warm `NS_Burst_SparkFlare`/`NS_Burst_GoldGlint` or `NS_Burst_LeafFlurry` (barn straw/owl flurry) matching the note."
+    },
+    {
+      "id": "BUG-B-055",
+      "severity": "P1",
+      "map": "mcminnville-or",
+      "category": "visual.vfx",
+      "target": "amb-mcm-farm-smoke (loc=[405,-475,50]) & low live motion",
+      "title": "Farmhouse chimney smoke erupts from the front porch roof ridge (no chimney — looks like a house fire!) + lowest surMax (49.67) in Part B",
+      "evidence": "`live-motion-diff-960x540.jpg` top-right (`uv=[0.7044, 0.1252]`) shows bright orange-lit smoke billowing straight out of the glowing front porch gable where no chimney exists (making the farmhouse appear on fire). Overall surround motion is muted (`surroundMovingPctGe4=0.48%`, `surroundMaxDiff=49.67` — lowest `surMax` of all 14 maps — with almost zero pine tree wind motion despite `wind=0.32@0.24`).",
+      "metrics": { "surroundMovingPctGe4": 0.48, "surroundMaxDiff": 49.67, "farmSmokeUv": [0.7044, 0.1252] },
+      "suggestedFix": "Remove or relocate `amb-mcm-farm-smoke` off the front gable (replace with warm porch-light `NS_Diorama_SunDustMotes` or subtle `NS_Diorama_AlienSpores` hovering over the west crop/silo), and verify pine-canopy wind mask amplitude in `T_McMinnvilleOR_ConceptAnim`."
+    },
+    {
+      "id": "BUG-B-056",
+      "severity": "P2",
+      "map": "mcminnville-or",
+      "category": "visual.closeup",
+      "target": "bench-K2x2p5-1920x1080.jpg UFO glow & surround grass",
+      "title": "Slightly blown-out white-cyan highlight core on UFO tractor-beam grass patch & soft upscaled grass texture at K2x2.5",
+      "evidence": "`bench-K2x2p5-1920x1080.jpg` top-right shows the bright emerald UFO glow clipping to white-cyan at the core while nearby painted grass exhibits minor painterly streak softness at 2.5x zoom (playfield board itself is razor-sharp).",
+      "metrics": { "k2MapY": 91.7 },
+      "suggestedFix": "Slightly tame the green UFO ground-glow peak luminance (-10-15%) when rebaking `T_McMinnvilleOR_ConceptPlateA`."
+    },
+
+    {
+      "id": "BUG-B-057",
+      "severity": "P0",
+      "map": "point-pleasant",
+      "category": "visual.zoomout",
+      "target": "bench-K1x0p65-1920x1080.jpg all 4 edges + standard K1 bottom border",
+      "title": "Catastrophic UV-clamp smear bands on all 4 edges at K1x0.65 (lowest k1SourceCoverage=0.8646 in Part B, only 71px bottom margin!) + bottom smear at standard K1",
+      "evidence": "`bench-K1x0p65-1920x1080.jpg` slices across the streetlights, bridge truss, autumn forest, and Ohio River sparkles, smearing all 4 edges outward by 10-15% (`k1SourceCoverage=0.8646`, `cappedForCoverage=true`, `srcMarginsPx(T/B/L/R)=136/71/204/204` — worst source margins in Part B!). Bottom UV smear is already visible on standard K1 (`bench-Hotspots-Combo-1920x1080.jpg` bottom ~5%).",
+      "metrics": { "k1SourceCoverage": 0.8646, "srcTopMarginPx": 136, "srcBottomMarginPx": 71 },
+      "suggestedFix": "Outpaint Point Pleasant autumn forest, north Main Street sky/buildings, and south Ohio River surface to wide margins (>=260px T/B, >=360px L/R) and re-bake `T_PointPleasant_ConceptPlateA/B`."
+    },
+    {
+      "id": "BUG-B-058",
+      "severity": "P1",
+      "map": "point-pleasant",
+      "category": "visual.closeup",
+      "target": "bench-K2x1p6-1920x1080.jpg top-left corner",
+      "title": "UV-clamp horizontal/vertical smear band visible even in zoomed-in K2x1.6 gameplay camera",
+      "evidence": "`bench-K2x1p6-1920x1080.jpg` top ~10% and left ~8% clearly display the sharp seam and stretched vertical/horizontal UV-clamp blur above the pine forest and steel truss bridge during normal zoomed-in gameplay.",
+      "metrics": { "k1SourceCoverage": 0.8646, "srcTopMarginPx": 136 },
+      "suggestedFix": "Resolved automatically by outpainting wide surround margins and re-baking `T_PointPleasant_ConceptPlateA/B` (BUG-B-057)."
+    },
+    {
+      "id": "BUG-B-059",
+      "severity": "P1",
+      "map": "point-pleasant",
+      "category": "visual.combo",
+      "target": "hs-pp-ohio (Ohio River Mist) combo burst",
+      "title": "Weakest / practically invisible combo burst across all 14 maps: hs-pp-ohio SmokePuff maxDiff=32.67 (activePxGe12=519)",
+      "evidence": "`bench-Hotspots-Combo-1920x1080.jpg` bottom-left (`uv=[0.2704, 0.9205]`) has NO burst visible to the naked eye over the hazy Ohio River (`maxDiff=32.67`, `activePxGe12=519` — lowest combo burst in Part B!). Its note promises 'Речная волна бьётся о быки моста под далёкий туманный гудок баржи', yet it uses faint gray `NS_Burst_SmokePuff` instead of a crisp river splash/mist burst.",
+      "metrics": { "comboBurst": "NS_Burst_SmokePuff", "comboMaxDiff": 32.67, "activePxGe12": 519 },
+      "suggestedFix": "Replace `hs-pp-ohio` combo `burstSystem` with bright additive icy-blue `NS_Burst_FrostMist` (`burstScale=1.55`, misty river spray tint) or boosted `NS_Burst_WaterSplash` (`burstScale=1.65`) targeting `maxDiff >= 110`."
+    },
+    {
+      "id": "BUG-B-060",
+      "severity": "P1",
+      "map": "point-pleasant",
+      "category": "visual.vfx",
+      "target": "MAP_ANIM_PROFILES['point-pleasant'] water mask on south bridge piers & riverbank",
+      "title": "Solid steel/concrete bridge piers and SW riverbank ledge wobble under the Ohio River water ripple shader",
+      "evidence": "`live-motion-diff-960x540.jpg` along the bottom clearly illuminates both solid bridge piers (`x~33%, y~88%` and `x~66%, y~88%`) AND the solid SW riverbank edge (`x~0-17%, y~79%`) in bright orange, proving water-shader UV distortion is leaking onto rigid masonry/steel! Confirmed in `build_universal_concept_paste.py` line 232: `'point-pleasant'` sets `'waterMode': 'south-river'` with ZERO `waterExcludeRects` (unlike `soho` & `streets-of-novigrad`).",
+      "metrics": { "waterExcludeRects": 0, "surroundMovingPctGe4": 0.828 },
+      "suggestedFix": "Add explicit `waterExcludeRects` for both south bridge piers (`x~580..700` and `x~1200..1330`, `y~840..1080`) and the SW riverbank edge (`waterYMinPx >= 870`, `waterErodePx=3`) in `build_universal_concept_paste.py` line 232 and re-bake `T_PointPleasant_ConceptAnim`."
+    },
+    {
+      "id": "BUG-B-061",
+      "severity": "P1",
+      "map": "point-pleasant",
+      "category": "audio.sfx",
+      "target": "hs-pp-moth-w, hs-pp-bunker-w, hs-pp-diner",
+      "title": "Duplicate DIO-MOTH-FLUTTER on two primary hotspots AND McMinnville alien-saucer theremin (DIO-UFO-HUM) on Point Pleasant retro diner",
+      "evidence": "`hs-pp-moth-w` AND `hs-pp-bunker-w` both use `DIO-MOTH-FLUTTER` on primary (plus `hs-pp-moth-w` secondary = 3x!); `hs-pp-diner` ('Ретро-дайнер DINER') combo plays `DIO-UFO-HUM` (retro sci-fi flying saucer theremin from McMinnville, OR) on a 1960s Mothman West Virginia diner.",
+      "metrics": { "uniquePrimarySfx": 3, "mothFlutterUses": 4, "dinerComboSfx": "DIO-UFO-HUM" },
+      "suggestedFix": "Change `hs-pp-bunker-w` primary SFX to `DIO-WOOD-CREAK` or `DIO-LEAF-GUST` (pine wind/bunker hatch — keeping `DIO-MOTH-FLUTTER` exclusive to Mothman Wings) and change `hs-pp-diner` combo SFX from `DIO-UFO-HUM` to `DIO-ELECTRIC-ZAP` (crackle of neon diner sign & radio static) or `DIO-ARCANE-CHIME`."
+    },
+    {
+      "id": "BUG-B-062",
+      "severity": "P2",
+      "map": "point-pleasant",
+      "category": "visual.vfx",
+      "target": "Symmetric NE Mothman statue & hs-pp-bunker-w VFX",
+      "title": "Twin glowing red Mothman statue at top-right has zero ambient VFX (asymmetric), and TNT bunker primary bursts woodland leaves + duplicates CrimsonOmen combo with diner",
+      "evidence": "`live-motion-diff-960x540.jpg` shows `amb-pp-moth-nw` glowing spores on the NW Mothman statue (`x~34%`) while the identical twin crimson Mothman statue at NE (`x~66%`) is completely static. `hs-pp-bunker-w` ('Купол зоны TNT') fires `NS_Burst_LeafFlurry` on a concrete bunker dome and duplicates `NS_Burst_CrimsonOmen` combo with `hs-pp-diner`.",
+      "metrics": { "crimsonOmenComboCount": 2 },
+      "suggestedFix": "Add subtle crimson `NS_Diorama_AlienSpores` on the twin NE Mothman statue (or shift `hs-pp-bunker-w` primary to `NS_Burst_SmokePuff`/`NS_Burst_SparkFlare` bunker dust/sparks and give `hs-pp-diner` combo `NS_Burst_SparkFlare` warm diner neon burst)."
+    }
+  ],
+  "summary": {
+    "mapsAudited": 14,
+    "totalUniqueBugs": 62,
+    "bySeverity": {
+      "P0": 9,
+      "P1": 33,
+      "P2": 20
+    },
+    "byCategory": {
+      "engine.log": 1,
+      "visual.zoomout": 12,
+      "visual.closeup": 5,
+      "visual.combo": 14,
+      "visual.vfx": 10,
+      "audio.sfx": 12,
+      "audio.ambience": 3,
+      "audio.mix": 5
+    },
+    "zoomoutVerdictMaps16to29": {
+      "cleanZeroSmear": ["fayrlund-forest", "naglfar"],
+      "minorLocalizedSmear": ["helicarrier"],
+      "smearedAtK1x065Only": ["kaer-morhen", "streets-of-novigrad", "santas-workshop", "mcminnville-or"],
+      "severeK1x065OrLeakingIntoK1K2": [
+        "hells-kitchen",
+        "point-pleasant",
+        "sunnydale-high",
+        "the-bronze",
+        "navy-pier",
+        "the-raft",
+        "sanctum-sanctorum"
+      ]
+    }
+  },
+  "perMapSummary": {
+    "hells-kitchen": {
+      "bugIds": ["BUG-B-001", "BUG-B-002", "BUG-B-003", "BUG-B-004", "BUG-B-005", "BUG-B-006", "BUG-B-007"],
+      "p0": 3, "p1": 2, "p2": 2,
+      "headline": "K1x0.65+K1+K2x2.5 bottom barcode UV smear; green LeafFlurry on Josie's Bar neon; WaterSplash on smeared grate; LogJson P0"
+    },
+    "helicarrier": {
+      "bugIds": ["BUG-B-001", "BUG-B-008", "BUG-B-009", "BUG-B-010", "BUG-B-011", "BUG-B-012"],
+      "p0": 1, "p1": 3, "p2": 2,
+      "headline": "Quinjet VFX on mid-wing + weak pri (41); -9.43 dB peak spike; duplicate turbine SFX & pirate SARPEDON music; 'SJUELD' decal; LogJson P0"
+    },
+    "navy-pier": {
+      "bugIds": ["BUG-B-001", "BUG-B-013", "BUG-B-014", "BUG-B-015"],
+      "p0": 2, "p1": 1, "p2": 1,
+      "headline": "Sliced Ferris wheel vertical barcode smear at K1x0.65; WaterSplash combo on dry pier kiosk roof; church bell on Ferris wheel + HARBOR L-R +1.63 dB; LogJson P0"
+    },
+    "sanctum-sanctorum": {
+      "bugIds": ["BUG-B-001", "BUG-B-016", "BUG-B-017", "BUG-B-018", "BUG-B-019"],
+      "p0": 2, "p1": 2, "p2": 1,
+      "headline": "Wide L/R sconce UV smear curtains at K1x0.65; loudest sustained mix of all 29 (-24.29 dB); 4/4 identical DIO-ARCANE-CHIME primaries + indoor LEAF-GUST; LogJson P0"
+    },
+    "the-raft": {
+      "bugIds": ["BUG-B-001", "BUG-B-020", "BUG-B-021", "BUG-B-022", "BUG-B-023", "BUG-B-024"],
+      "p0": 2, "p1": 4, "p2": 0,
+      "headline": "Top dome cut+smear at K1x0.65; -8.23 dB highest peak / -30.06 dB bed (22.3 dB crest!); 100% frozen ocean; weak vent-s (39) & dim bulkhead combo; missing ocean bed; LogJson P0"
+    },
+    "kaer-morhen": {
+      "bugIds": ["BUG-B-001", "BUG-B-025", "BUG-B-026", "BUG-B-027"],
+      "p0": 1, "p1": 1, "p2": 2,
+      "headline": "K1x0.65 outer 5-8% UV smear strips; faint right-edge SE brazier SmokePuff combo (69); duplicate torch/arcane SFX; K2 crisp; LogJson P0"
+    },
+    "fayrlund-forest": {
+      "bugIds": ["BUG-B-001", "BUG-B-028", "BUG-B-029"],
+      "p0": 1, "p1": 0, "p2": 2,
+      "headline": "CLEANEST map visually in Part B (0 K1x0.65 smear, crisp K2); minor DIO-ARCANE-CHIME 4x repetition, quiet peak (-14.42 dB), roots label off mushrooms; LogJson P0"
+    },
+    "streets-of-novigrad": {
+      "bugIds": ["BUG-B-001", "BUG-B-030", "BUG-B-031", "BUG-B-032", "BUG-B-033"],
+      "p0": 1, "p1": 2, "p2": 2,
+      "headline": "K1x0.65 4-edge UV smear; invisible alley brazier SmokePuff combo (44); GoldGlint treasure sparkles on empty rowboat; duplicate torch/lute SFX; LogJson P0"
+    },
+    "naglfar": {
+      "bugIds": ["BUG-B-001", "BUG-B-034", "BUG-B-035", "BUG-B-036", "BUG-B-037"],
+      "p0": 1, "p1": 3, "p2": 1,
+      "headline": "Clean K1x0.65/K2, BUT lowest live motion (0.349% — frozen sea + dead NE brazier), blue FrostMist over orange fire brazier (3/4 FrostMist combos), 1.05 dB stereo skew; LogJson P0"
+    },
+    "sunnydale-high": {
+      "bugIds": ["BUG-B-001", "BUG-B-038", "BUG-B-039", "BUG-B-040", "BUG-B-041", "BUG-B-042"],
+      "p0": 2, "p1": 2, "p2": 2,
+      "headline": "Catastrophic K1x0.65 + K1 bottom UV barcode smear; green LeafFlurry bursting out of blue water fountain; medieval Sherwood forest brook bed on California high school; LogJson P0"
+    },
+    "the-bronze": {
+      "bugIds": ["BUG-B-001", "BUG-B-043", "BUG-B-044", "BUG-B-045", "BUG-B-046"],
+      "p0": 2, "p1": 2, "p2": 1,
+      "headline": "K1x0.65 + K1 bottom UV smear; 3/4 weak gray SmokePuff combos (45-67) & swapped magenta/cyan spotlight; 5x DIO-CLUB-SYNTH + Victorian SOHO music; K2 contrast 0.986; LogJson P0"
+    },
+    "santas-workshop": {
+      "bugIds": ["BUG-B-001", "BUG-B-047", "BUG-B-048", "BUG-B-049", "BUG-B-050", "BUG-B-051"],
+      "p0": 1, "p1": 3, "p2": 2,
+      "headline": "K1x0.65 4-edge smear; NW fireplace clipped in half at y=0 (59) & bench-e off-target on teddy sleigh; tavern murmur bed + Sherwood music + 5x sleigh bells; indoor snow; LogJson P0"
+    },
+    "mcminnville-or": {
+      "bugIds": ["BUG-B-001", "BUG-B-052", "BUG-B-053", "BUG-B-054", "BUG-B-055", "BUG-B-056"],
+      "p0": 1, "p1": 4, "p2": 1,
+      "headline": "K1x0.65 smear; car horn on farmhouse porch (off-target from pickup!) & neon buzz on grain silo; chimney smoke on front gable (house-fire look); weak UFO combo (78); LogJson P0"
+    },
+    "point-pleasant": {
+      "bugIds": ["BUG-B-001", "BUG-B-057", "BUG-B-058", "BUG-B-059", "BUG-B-060", "BUG-B-061", "BUG-B-062"],
+      "p0": 2, "p1": 4, "p2": 1,
+      "headline": "Worst K1x0.65+K1+K2x1.6 UV smear (k1Cov=0.865); weakest combo in Part B (Ohio river 32.67); solid bridge piers wobbling under water mask; dup moth flutter + UFO theremin on diner; LogJson P0"
+    }
+  }
+}

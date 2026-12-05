@@ -1,0 +1,295 @@
+{
+  "slug": "helicarrier",
+  "seconds": 40.0,
+  "pass": true,
+  "bugCount": 0,
+  "p0p1Count": 0,
+  "bugs": [],
+  "k1Metrics": {
+    "mapY": 92.4,
+    "surroundOverMap": 0.726,
+    "minAdjZoneDE76": 36.61,
+    "minAdjZonePair": "green-yellow",
+    "ringDL50": 36.4,
+    "mapClipPct": 0.0,
+    "figLocalContrast": 1.051
+  },
+  "k2Metrics": {
+    "mapY": 95.1,
+    "mapClipPct": 0.0,
+    "ringDL50": 53.2,
+    "figLocalContrast": 0.991
+  },
+  "trace": {
+    "profile": "helicarrier-authored",
+    "backdrop": "paste(default)",
+    "animStatus": "ok",
+    "useAnim": true,
+    "fxMode": "live",
+    "fxActive": 5,
+    "missingFx": 0,
+    "missingMeshes": 0,
+    "intrusions": 0,
+    "useWater": false,
+    "flows": 0,
+    "flickers": 2,
+    "lanterns": 2,
+    "wind": "-",
+    "mist": "0.16",
+    "budgetOk": true,
+    "userMissing": 0,
+    "hotspotsLoaded": 4,
+    "hotspotsBenchSpawned": 4,
+    "hotspotsBenchIds": [
+      "hs-heli-turb-nw",
+      "hs-heli-turb-se",
+      "hs-heli-quinjet",
+      "hs-heli-beacon"
+    ]
+  },
+  "motion": {
+    "slug": "helicarrier",
+    "frames": 4,
+    "trace": {
+      "profile": "helicarrier-authored",
+      "backdrop": "paste(default)",
+      "animStatus": "ok",
+      "useAnim": true,
+      "fxMode": "live",
+      "fxActive": 5,
+      "missingFx": 0,
+      "missingMeshes": 0,
+      "intrusions": 0,
+      "useWater": false,
+      "flows": 0,
+      "flickers": 2,
+      "lanterns": 2,
+      "wind": "-",
+      "mist": "0.16",
+      "budgetOk": true,
+      "userMissing": 0,
+      "hotspotsLoaded": 4,
+      "hotspotsBenchSpawned": 4,
+      "hotspotsBenchIds": [
+        "hs-heli-turb-nw",
+        "hs-heli-turb-se",
+        "hs-heli-quinjet",
+        "hs-heli-beacon"
+      ]
+    },
+    "motion": {
+      "surroundMovingPxGe4": 14172,
+      "surroundMovingPxGe8": 6876,
+      "surroundMovingPctGe4": 1.164,
+      "surroundMovingPctGe8": 0.565,
+      "surroundMaxDiff": 69.33,
+      "surroundP99Diff": 4.67,
+      "surroundMeanDiff": 0.524,
+      "boardMeanDiff": 1.026,
+      "stepMeanDiffs": [
+        0.347,
+        0.329,
+        0.284
+      ]
+    },
+    "checks": {
+      "fx_zero_missing": true,
+      "meshes_zero_missing": true,
+      "zero_intrusions": true,
+      "live_motion_verified": true
+    },
+    "livePass": true,
+    "outputs": {
+      "gif": "live-K1-960x540.gif",
+      "diff": "live-motion-diff-960x540.jpg"
+    }
+  },
+  "primaryHotspots": {
+    "slug": "helicarrier",
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.596,
+    "playfieldP99Diff": 3.33,
+    "hotspots": [
+      {
+        "id": "hs-heli-turb-nw",
+        "labelRu": "Турбина №1 (СЗ)",
+        "screenUV": [
+          0.1077,
+          0.1642
+        ],
+        "maxDiff": 124.67,
+        "activePxGe6": 4846,
+        "activePxGe12": 2677,
+        "visible": true
+      },
+      {
+        "id": "hs-heli-turb-se",
+        "labelRu": "Турбина №4 (ЮВ)",
+        "screenUV": [
+          0.9315,
+          0.7402
+        ],
+        "maxDiff": 140.67,
+        "activePxGe6": 4920,
+        "activePxGe12": 3630,
+        "visible": true
+      },
+      {
+        "id": "hs-heli-quinjet",
+        "labelRu": "Квинджет Щ.И.Т.а",
+        "screenUV": [
+          0.3049,
+          0.1303
+        ],
+        "maxDiff": 99.33,
+        "activePxGe6": 8105,
+        "activePxGe12": 6931,
+        "visible": true
+      },
+      {
+        "id": "hs-heli-beacon",
+        "labelRu": "Командный маяк",
+        "screenUV": [
+          0.4937,
+          0.1266
+        ],
+        "maxDiff": 198.67,
+        "activePxGe6": 6033,
+        "activePxGe12": 5116,
+        "visible": true
+      }
+    ],
+    "hotspotPass": true,
+    "outputs": {
+      "hotspotsJpg": "bench-Hotspots-1920x1080.jpg",
+      "diffJpg": "hotspot-diff-960x540.jpg"
+    }
+  },
+  "comboHotspots": {
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.728,
+    "playfieldP99Diff": 5.33,
+    "hotspots": [
+      {
+        "id": "hs-heli-turb-nw",
+        "comboBurst": "NS_Burst_FrostMist",
+        "screenUV": [
+          0.1077,
+          0.1642
+        ],
+        "maxDiff": 172.67,
+        "activePxGe6": 7076,
+        "activePxGe12": 5270,
+        "visible": true
+      },
+      {
+        "id": "hs-heli-turb-se",
+        "comboBurst": "NS_Burst_ElectricZap",
+        "screenUV": [
+          0.9315,
+          0.7402
+        ],
+        "maxDiff": 137.67,
+        "activePxGe6": 5828,
+        "activePxGe12": 4251,
+        "visible": true
+      },
+      {
+        "id": "hs-heli-quinjet",
+        "comboBurst": "NS_Burst_SparkFlare",
+        "screenUV": [
+          0.3049,
+          0.1303
+        ],
+        "maxDiff": 161.67,
+        "activePxGe6": 4212,
+        "activePxGe12": 2858,
+        "visible": true
+      },
+      {
+        "id": "hs-heli-beacon",
+        "comboBurst": "NS_Burst_GoldPulse",
+        "screenUV": [
+          0.4937,
+          0.1266
+        ],
+        "maxDiff": 201.33,
+        "activePxGe6": 7304,
+        "activePxGe12": 6233,
+        "visible": true
+      }
+    ],
+    "pass": true
+  },
+  "zoomout": {
+    "borderBlackFrac": {
+      "top": 0.0,
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 0.0
+    },
+    "maxBorderBlackFrac": 0.0,
+    "edgeGrad": {
+      "top": 0.47,
+      "bot": 0.34,
+      "left": 0.33,
+      "right": 0.41
+    },
+    "issues": [],
+    "pass": true
+  },
+  "audioRuntime": {
+    "seq": 8,
+    "action": "audioqa",
+    "ok": true,
+    "ms": 4003.4,
+    "errors": [],
+    "warnings": [],
+    "files": [
+      "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/helicarrier/ue5-audio-mix.wav"
+    ],
+    "mapKey": "HELICARRIER",
+    "musicKey": "SARPEDON",
+    "theme": "MUS-MAP-SARPEDON",
+    "musicL1Ok": true,
+    "musicL2Ok": true,
+    "musicL1Playing": true,
+    "musicL2Playing": true,
+    "ambBedsExpected": 1,
+    "ambBedsLoaded": 1,
+    "ambBedsPlaying": 1,
+    "ambSpotsTotal": 2,
+    "ambSpotsMissing": 0,
+    "hotspotsTotal": 4,
+    "raycastHits": 4,
+    "comboHits": 4,
+    "combatReactions": 1,
+    "sfxPlayed": 16,
+    "sfxMissing": 0,
+    "wavWritten": true,
+    "wavFile": "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/helicarrier/ue5-audio-mix.wav"
+  },
+  "audioWav": {
+    "exists": true,
+    "durationS": 3.99,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rmsDb": -27.38,
+    "tailRmsDb": -26.93,
+    "peakDb": -10.37,
+    "clipSamples": 0,
+    "dcOffset": 6e-05,
+    "lrDiffDb": 0.99,
+    "pass": true,
+    "issues": []
+  },
+  "engineLog": {
+    "logFound": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": []
+  }
+}

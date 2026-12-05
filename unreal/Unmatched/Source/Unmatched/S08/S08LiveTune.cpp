@@ -23,6 +23,7 @@ const TCHAR* S08LiveActionName(ES08LiveAction Action) {
     case ES08LiveAction::TunerPanel: return TEXT("tunerPanel");
     case ES08LiveAction::ArtView: return TEXT("artView");
     case ES08LiveAction::Hotspot: return TEXT("hotspot");
+    case ES08LiveAction::AudioQa: return TEXT("audioqa");
     default: return TEXT("none");
   }
 }
@@ -106,7 +107,7 @@ bool FS08LiveCommand::Parse(const FString& Text, int32 FileSeq, FS08LiveCommand&
   for (ES08LiveAction A : {ES08LiveAction::Reload, ES08LiveAction::Shot, ES08LiveAction::State, ES08LiveAction::Quit,
                            ES08LiveAction::Tune, ES08LiveAction::TunerState, ES08LiveAction::TunerSave,
                            ES08LiveAction::TunerReset, ES08LiveAction::TunerPanel, ES08LiveAction::ArtView,
-                           ES08LiveAction::Hotspot}) {
+                           ES08LiveAction::Hotspot, ES08LiveAction::AudioQa}) {
     if (Action == S08LiveActionName(A)) Out.Action = A;
   }
   if (Out.Action == ES08LiveAction::None) {
@@ -185,6 +186,14 @@ bool FS08LiveCommand::Parse(const FString& Text, int32 FileSeq, FS08LiveCommand&
     if (Out.Hotspot.IsEmpty()) LiveString(Root, TEXT("target"), Out.Hotspot, OutErrors);
     Out.Hotspot = Out.Hotspot.TrimStartAndEnd();
     if (Out.Hotspot.IsEmpty()) Out.Hotspot = TEXT("all");
+  }
+  if (Out.Action == ES08LiveAction::AudioQa) {
+    LiveString(Root, TEXT("out"), Out.AudioQaOutFile, OutErrors);
+    Out.AudioQaOutFile = Out.AudioQaOutFile.TrimStartAndEnd();
+    if (!Out.AudioQaOutFile.IsEmpty() && FPaths::IsRelative(Out.AudioQaOutFile)) {
+      OutErrors.Add(TEXT("audioqa: 'out' must be an absolute .wav path"));
+    }
+    LiveNumber(Root, TEXT("duration"), 0.5f, 15.0f, Out.AudioQaDurationS, OutErrors);
   }
   if (Out.Action == ES08LiveAction::Reload) {
     LiveString(Root, TEXT("profiles"), Out.ProfilesPath, OutErrors);

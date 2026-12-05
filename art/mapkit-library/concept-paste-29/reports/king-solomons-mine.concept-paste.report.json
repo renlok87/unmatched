@@ -194,19 +194,33 @@
   },
   "calibration": {
     "gainLinear": 2.5,
-    "rawK1SurroundMeanY": 33.84,
-    "rawK1SurroundMedianY": 22.8,
-    "predictedK1SurroundY": 55.11,
-    "predictedMaxQuadY": 65.9,
+    "rawK1SurroundMeanY": 32.0,
+    "rawK1SurroundMedianY": 19.32,
+    "predictedK1SurroundY": 53.96,
+    "predictedMaxQuadY": 67.35,
     "targetSurroundY": 62.5,
     "expectedMapY": 102.0,
-    "predictedSurOverMap": 0.54,
-    "highlightClipPct": 3.294
+    "predictedSurOverMap": 0.529,
+    "highlightClipPct": 3.45
   },
   "animProfile": {
     "windMode": "none",
-    "waterMode": "none",
-    "mistOpacity": 0.16
+    "waterMode": "south-river",
+    "mistOpacity": 0.16,
+    "waterVel": [
+      3.6,
+      0.3
+    ],
+    "waterYMinPx": 850.0,
+    "waterYMaxPx": 1080.0,
+    "waterLumMin": 0.015,
+    "waterLumMinHigh": 0.045,
+    "waterLumMax": 0.48,
+    "waterLumMaxHigh": 0.58,
+    "waterBlueDiffMin": 0.015,
+    "waterBlueDiffHigh": 0.055,
+    "waterErodePx": 2,
+    "waterBlurSigma": 1.5
   },
   "mistColorSrgb": "#1B2324",
   "outputs": {
@@ -218,8 +232,8 @@
         2048
       ],
       "linear": false,
-      "sha256": "a7b31ce0b7f9faca7e4a9b88db3cdc5861e8c804666b4e5bc9bd8f768533cfa7",
-      "bytes": 4217008
+      "sha256": "5853bfa8c1bf2eed5d181faeb7c033a1ffa0d7685983c4578a5bde5176bd6094",
+      "bytes": 3924864
     },
     "PlateB": {
       "file": "art/mapkit-library/concept-paste-29/textures/king-solomons-mine/T_KingSolomonsMine_ConceptPlateB.png",
@@ -229,8 +243,8 @@
         1024
       ],
       "linear": false,
-      "sha256": "cddd7e0d478a6b6aa864a47427ba8073f27ed39ec182919e2addc3f1e591bead",
-      "bytes": 908745
+      "sha256": "2136361c65c07757a98af84389ab9e1f8b38ccbee011aeb6928e5f4a762d7278",
+      "bytes": 853749
     },
     "Anim": {
       "file": "art/mapkit-library/concept-paste-29/textures/king-solomons-mine/T_KingSolomonsMine_ConceptAnim.png",
@@ -240,8 +254,8 @@
         1024
       ],
       "linear": true,
-      "sha256": "33255cd2231c08b4bfcb0bd6304cfe2a77cb7e69148fbd78af07dacba76aa61f",
-      "bytes": 150901,
+      "sha256": "7059d10c942c94b666df47757a8995fb5bb3a3c23381c419244beb1cfae58568",
+      "bytes": 150531,
       "channelMax": {
         "R": 1.0,
         "G": 0.0,
@@ -251,8 +265,31 @@
       "channelMean": {
         "R": 0.0011,
         "G": 0.0,
-        "B": 0.5931,
+        "B": 0.5932,
         "A": 0.7038
+      }
+    },
+    "Water": {
+      "file": "art/mapkit-library/concept-paste-29/textures/king-solomons-mine/T_KingSolomonsMine_ConceptWater.png",
+      "asset": "/Game/EnvMaps/KingSolomonsMine/ConceptPaste/T_KingSolomonsMine_ConceptWater",
+      "size": [
+        2048,
+        1024
+      ],
+      "linear": true,
+      "sha256": "20ea6c5e7e96c30aa5f4fc81c9c091d3a7947314b76ba9d3d7943197d868d84b",
+      "bytes": 15602,
+      "channelMax": {
+        "R": 1.0,
+        "G": 0.0,
+        "B": 0.0,
+        "A": 1.0
+      },
+      "channelMean": {
+        "R": 0.0194,
+        "G": 0.0,
+        "B": 0.0,
+        "A": 1.0
       }
     }
   },
@@ -264,7 +301,7 @@
     "corners": "art/mapkit-library/concept-paste-29/previews/sheet_king-solomons-mine_corners.jpg"
   },
   "conceptPasteBlock": {
-    "note": "C0-locked ConceptPaste diorama surround (compact, gainLinear=2.5, predSurY=55.11, 5 synced lights, wind=none, water=off).",
+    "note": "C0-locked ConceptPaste diorama surround (compact, gainLinear=2.5, predSurY=53.96, 5 synced lights, wind=none, water=on).",
     "default": "on",
     "mode": "paste",
     "variant": "concept",
@@ -354,13 +391,13 @@
       {
         "id": "lantern-1",
         "loc": [
-          191.0,
+          186.0,
           -380.3,
           96.0
         ],
         "colorSrgb": "#FFC554",
         "intensityCd": 20.0,
-        "radius": 245.0,
+        "radius": 244.7,
         "flicker": {
           "amp": 0.09,
           "hz": 3.7
@@ -369,13 +406,13 @@
       {
         "id": "lantern-2",
         "loc": [
-          -183.1,
+          -178.6,
           -380.3,
           96.0
         ],
         "colorSrgb": "#FFC151",
         "intensityCd": 20.0,
-        "radius": 244.5,
+        "radius": 244.4,
         "flicker": {
           "amp": 0.105,
           "hz": 4.27
@@ -384,13 +421,13 @@
       {
         "id": "lantern-3",
         "loc": [
-          362.2,
+          353.2,
           -380.3,
           96.0
         ],
-        "colorSrgb": "#FFB439",
+        "colorSrgb": "#FFB539",
         "intensityCd": 20.0,
-        "radius": 233.7,
+        "radius": 233.2,
         "flicker": {
           "amp": 0.12,
           "hz": 4.84
@@ -400,12 +437,12 @@
         "id": "lantern-4",
         "loc": [
           -578.7,
-          62.0,
+          55.8,
           97.8
         ],
-        "colorSrgb": "#FFBC46",
+        "colorSrgb": "#FFBC45",
         "intensityCd": 20.0,
-        "radius": 232.7,
+        "radius": 232.5,
         "flicker": {
           "amp": 0.09,
           "hz": 5.41
@@ -414,13 +451,13 @@
       {
         "id": "lantern-5",
         "loc": [
-          -358.2,
+          -349.0,
           -380.3,
-          108.1
+          107.5
         ],
         "colorSrgb": "#FFC353",
-        "intensityCd": 21.6,
-        "radius": 229.8,
+        "intensityCd": 21.5,
+        "radius": 229.7,
         "flicker": {
           "amp": 0.105,
           "hz": 5.98
@@ -433,46 +470,46 @@
         {
           "id": "lantern-1",
           "c0Px": [
-            1178.6,
-            257.1
+            1172.9,
+            257.6
           ],
-          "radiusPx": 96.0,
+          "radiusPx": 94.3,
           "light": "lantern-1"
         },
         {
           "id": "lantern-2",
           "c0Px": [
-            750.5,
-            255.9
+            755.6,
+            256.4
           ],
-          "radiusPx": 97.6,
+          "radiusPx": 96.5,
           "light": "lantern-2"
         },
         {
           "id": "lantern-3",
           "c0Px": [
-            1373.2,
-            244.4
+            1363.0,
+            244.9
           ],
-          "radiusPx": 75.9,
+          "radiusPx": 75.2,
           "light": "lantern-3"
         },
         {
           "id": "lantern-4",
           "c0Px": [
-            262.7,
-            533.5
+            264.3,
+            527.3
           ],
-          "radiusPx": 74.4,
+          "radiusPx": 73.8,
           "light": "lantern-4"
         },
         {
           "id": "lantern-5",
           "c0Px": [
-            557.9,
-            156.1
+            568.2,
+            156.2
           ],
-          "radiusPx": 67.3,
+          "radiusPx": 66.8,
           "light": "lantern-5"
         }
       ],
@@ -485,6 +522,25 @@
         "noisePx": 240,
         "colorSrgb": "#1B2324"
       }
+    },
+    "waterMask": "/Game/EnvMaps/KingSolomonsMine/ConceptPaste/T_KingSolomonsMine_ConceptWater",
+    "flow": {
+      "regions": [
+        {
+          "id": "river-south",
+          "rectPx": [
+            -100,
+            720,
+            2120,
+            400
+          ],
+          "velocityPx": [
+            3.6,
+            0.3
+          ],
+          "ampPx": 1.05
+        }
+      ]
     }
   },
   "checks": {
@@ -501,5 +557,5 @@
     "plateB_alpha_cut_ok": true
   },
   "checksPassed": true,
-  "seconds": 71.62
+  "seconds": 66.72
 }

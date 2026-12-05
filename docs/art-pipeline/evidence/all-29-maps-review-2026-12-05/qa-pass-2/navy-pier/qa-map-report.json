@@ -1,0 +1,295 @@
+{
+  "slug": "navy-pier",
+  "seconds": 39.9,
+  "pass": true,
+  "bugCount": 0,
+  "p0p1Count": 0,
+  "bugs": [],
+  "k1Metrics": {
+    "mapY": 97.8,
+    "surroundOverMap": 0.558,
+    "minAdjZoneDE76": 27.0,
+    "minAdjZonePair": "green-light-yellow",
+    "ringDL50": 43.6,
+    "mapClipPct": 0.0,
+    "figLocalContrast": 1.173
+  },
+  "k2Metrics": {
+    "mapY": 87.9,
+    "mapClipPct": 0.0,
+    "ringDL50": 45.4,
+    "figLocalContrast": 1.08
+  },
+  "trace": {
+    "profile": "navy-pier-authored",
+    "backdrop": "paste(default)",
+    "animStatus": "ok",
+    "useAnim": true,
+    "fxMode": "live",
+    "fxActive": 5,
+    "missingFx": 0,
+    "missingMeshes": 0,
+    "intrusions": 0,
+    "useWater": true,
+    "flows": 2,
+    "flickers": 2,
+    "lanterns": 2,
+    "wind": "-",
+    "mist": "0.13",
+    "budgetOk": true,
+    "userMissing": 0,
+    "hotspotsLoaded": 4,
+    "hotspotsBenchSpawned": 4,
+    "hotspotsBenchIds": [
+      "hs-np-pavilion",
+      "hs-np-dock-w",
+      "hs-np-promenade-e",
+      "hs-np-lake"
+    ]
+  },
+  "motion": {
+    "slug": "navy-pier",
+    "frames": 4,
+    "trace": {
+      "profile": "navy-pier-authored",
+      "backdrop": "paste(default)",
+      "animStatus": "ok",
+      "useAnim": true,
+      "fxMode": "live",
+      "fxActive": 5,
+      "missingFx": 0,
+      "missingMeshes": 0,
+      "intrusions": 0,
+      "useWater": true,
+      "flows": 2,
+      "flickers": 2,
+      "lanterns": 2,
+      "wind": "-",
+      "mist": "0.13",
+      "budgetOk": true,
+      "userMissing": 0,
+      "hotspotsLoaded": 4,
+      "hotspotsBenchSpawned": 4,
+      "hotspotsBenchIds": [
+        "hs-np-pavilion",
+        "hs-np-dock-w",
+        "hs-np-promenade-e",
+        "hs-np-lake"
+      ]
+    },
+    "motion": {
+      "surroundMovingPxGe4": 18621,
+      "surroundMovingPxGe8": 8851,
+      "surroundMovingPctGe4": 1.53,
+      "surroundMovingPctGe8": 0.727,
+      "surroundMaxDiff": 105.0,
+      "surroundP99Diff": 5.67,
+      "surroundMeanDiff": 0.681,
+      "boardMeanDiff": 1.128,
+      "stepMeanDiffs": [
+        0.356,
+        0.449,
+        0.508
+      ]
+    },
+    "checks": {
+      "fx_zero_missing": true,
+      "meshes_zero_missing": true,
+      "zero_intrusions": true,
+      "live_motion_verified": true
+    },
+    "livePass": true,
+    "outputs": {
+      "gif": "live-K1-960x540.gif",
+      "diff": "live-motion-diff-960x540.jpg"
+    }
+  },
+  "primaryHotspots": {
+    "slug": "navy-pier",
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.715,
+    "playfieldP99Diff": 4.0,
+    "hotspots": [
+      {
+        "id": "hs-np-pavilion",
+        "labelRu": "Купол павильона",
+        "screenUV": [
+          0.5,
+          0.1228
+        ],
+        "maxDiff": 102.33,
+        "activePxGe6": 4959,
+        "activePxGe12": 2800,
+        "visible": true
+      },
+      {
+        "id": "hs-np-dock-w",
+        "labelRu": "Западный причал-павильон",
+        "screenUV": [
+          0.1157,
+          0.3495
+        ],
+        "maxDiff": 116.67,
+        "activePxGe6": 3879,
+        "activePxGe12": 2896,
+        "visible": true
+      },
+      {
+        "id": "hs-np-promenade-e",
+        "labelRu": "Огни восточного променада",
+        "screenUV": [
+          0.8652,
+          0.5532
+        ],
+        "maxDiff": 168.0,
+        "activePxGe6": 6952,
+        "activePxGe12": 6217,
+        "visible": true
+      },
+      {
+        "id": "hs-np-lake",
+        "labelRu": "Огни озера Мичиган",
+        "screenUV": [
+          0.5,
+          0.9207
+        ],
+        "maxDiff": 98.67,
+        "activePxGe6": 5412,
+        "activePxGe12": 3739,
+        "visible": true
+      }
+    ],
+    "hotspotPass": true,
+    "outputs": {
+      "hotspotsJpg": "bench-Hotspots-1920x1080.jpg",
+      "diffJpg": "hotspot-diff-960x540.jpg"
+    }
+  },
+  "comboHotspots": {
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.713,
+    "playfieldP99Diff": 4.0,
+    "hotspots": [
+      {
+        "id": "hs-np-pavilion",
+        "comboBurst": "NS_Burst_GoldPulse",
+        "screenUV": [
+          0.5,
+          0.1228
+        ],
+        "maxDiff": 121.67,
+        "activePxGe6": 7440,
+        "activePxGe12": 3743,
+        "visible": true
+      },
+      {
+        "id": "hs-np-dock-w",
+        "comboBurst": "NS_Burst_GoldGlint",
+        "screenUV": [
+          0.1157,
+          0.3495
+        ],
+        "maxDiff": 169.33,
+        "activePxGe6": 5395,
+        "activePxGe12": 4750,
+        "visible": true
+      },
+      {
+        "id": "hs-np-promenade-e",
+        "comboBurst": "NS_Burst_SparkFlare",
+        "screenUV": [
+          0.8652,
+          0.5532
+        ],
+        "maxDiff": 139.33,
+        "activePxGe6": 4655,
+        "activePxGe12": 3653,
+        "visible": true
+      },
+      {
+        "id": "hs-np-lake",
+        "comboBurst": "NS_Burst_GoldGlint",
+        "screenUV": [
+          0.5,
+          0.9207
+        ],
+        "maxDiff": 186.33,
+        "activePxGe6": 8805,
+        "activePxGe12": 7314,
+        "visible": true
+      }
+    ],
+    "pass": true
+  },
+  "zoomout": {
+    "borderBlackFrac": {
+      "top": 0.0,
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 0.0
+    },
+    "maxBorderBlackFrac": 0.0,
+    "edgeGrad": {
+      "top": 0.28,
+      "bot": 0.28,
+      "left": 0.3,
+      "right": 0.3
+    },
+    "issues": [],
+    "pass": true
+  },
+  "audioRuntime": {
+    "seq": 8,
+    "action": "audioqa",
+    "ok": true,
+    "ms": 4002.8,
+    "errors": [],
+    "warnings": [],
+    "files": [
+      "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/navy-pier/ue5-audio-mix.wav"
+    ],
+    "mapKey": "NAVYPIER",
+    "musicKey": "SOHO",
+    "theme": "MUS-MAP-SOHO",
+    "musicL1Ok": true,
+    "musicL2Ok": true,
+    "musicL1Playing": true,
+    "musicL2Playing": true,
+    "ambBedsExpected": 1,
+    "ambBedsLoaded": 1,
+    "ambBedsPlaying": 1,
+    "ambSpotsTotal": 3,
+    "ambSpotsMissing": 0,
+    "hotspotsTotal": 4,
+    "raycastHits": 4,
+    "comboHits": 4,
+    "combatReactions": 1,
+    "sfxPlayed": 15,
+    "sfxMissing": 0,
+    "wavWritten": true,
+    "wavFile": "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/navy-pier/ue5-audio-mix.wav"
+  },
+  "audioWav": {
+    "exists": true,
+    "durationS": 3.99,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rmsDb": -29.71,
+    "tailRmsDb": -29.26,
+    "peakDb": -14.05,
+    "clipSamples": 0,
+    "dcOffset": 6e-05,
+    "lrDiffDb": 0.49,
+    "pass": true,
+    "issues": []
+  },
+  "engineLog": {
+    "logFound": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": []
+  }
+}

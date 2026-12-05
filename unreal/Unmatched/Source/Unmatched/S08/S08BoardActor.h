@@ -167,7 +167,11 @@ public:
                                 bool bStaticBenchPeak = false);
   void ClearDioramaLightPulses();
   FS08DioramaClickResult TryClickDioramaHotspot(const FVector& WorldHitAtZ0, double NowS, bool bReducedMotion);
+  FS08DioramaClickResult TryClickDioramaHotspotRay(const FVector& RayOrigin, const FVector& RayDir, double NowS,
+                                                   bool bReducedMotion);
   bool UpdateDioramaHover(const FVector& WorldHitAtZ0, double NowS, bool bReducedMotion, FString* OutHoveredId = nullptr);
+  bool UpdateDioramaHoverRay(const FVector& RayOrigin, const FVector& RayDir, double NowS, bool bReducedMotion,
+                             FString* OutHoveredId = nullptr);
   void ClearDioramaHover();
   void NotifyDioramaCombatImpact(const FVector& ImpactWorldLoc, int32 Damage, bool bLethal, double NowS,
                                  bool bReducedMotion, TArray<FS08DioramaSfxEvent>& OutSfx);

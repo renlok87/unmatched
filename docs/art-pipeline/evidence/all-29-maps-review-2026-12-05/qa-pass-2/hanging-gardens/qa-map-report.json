@@ -1,0 +1,295 @@
+{
+  "slug": "hanging-gardens",
+  "seconds": 37.1,
+  "pass": true,
+  "bugCount": 0,
+  "p0p1Count": 0,
+  "bugs": [],
+  "k1Metrics": {
+    "mapY": 99.4,
+    "surroundOverMap": 0.662,
+    "minAdjZoneDE76": 24.51,
+    "minAdjZonePair": "gray-yellow-light",
+    "ringDL50": 45.8,
+    "mapClipPct": 0.0,
+    "figLocalContrast": 0.999
+  },
+  "k2Metrics": {
+    "mapY": 91.3,
+    "mapClipPct": 0.0,
+    "ringDL50": 47.9,
+    "figLocalContrast": 1.069
+  },
+  "trace": {
+    "profile": "hanging-gardens-authored",
+    "backdrop": "paste(default)",
+    "animStatus": "ok",
+    "useAnim": true,
+    "fxMode": "live",
+    "fxActive": 6,
+    "missingFx": 0,
+    "missingMeshes": 0,
+    "intrusions": 0,
+    "useWater": true,
+    "flows": 1,
+    "flickers": 4,
+    "lanterns": 4,
+    "wind": "0.34@0.24",
+    "mist": "0.13",
+    "budgetOk": true,
+    "userMissing": 0,
+    "hotspotsLoaded": 4,
+    "hotspotsBenchSpawned": 4,
+    "hotspotsBenchIds": [
+      "hs-hg-ishtar",
+      "hs-hg-terrace-w",
+      "hs-hg-brazier-e",
+      "hs-hg-oasis"
+    ]
+  },
+  "motion": {
+    "slug": "hanging-gardens",
+    "frames": 4,
+    "trace": {
+      "profile": "hanging-gardens-authored",
+      "backdrop": "paste(default)",
+      "animStatus": "ok",
+      "useAnim": true,
+      "fxMode": "live",
+      "fxActive": 6,
+      "missingFx": 0,
+      "missingMeshes": 0,
+      "intrusions": 0,
+      "useWater": true,
+      "flows": 1,
+      "flickers": 4,
+      "lanterns": 4,
+      "wind": "0.34@0.24",
+      "mist": "0.13",
+      "budgetOk": true,
+      "userMissing": 0,
+      "hotspotsLoaded": 4,
+      "hotspotsBenchSpawned": 4,
+      "hotspotsBenchIds": [
+        "hs-hg-ishtar",
+        "hs-hg-terrace-w",
+        "hs-hg-brazier-e",
+        "hs-hg-oasis"
+      ]
+    },
+    "motion": {
+      "surroundMovingPxGe4": 41255,
+      "surroundMovingPxGe8": 14452,
+      "surroundMovingPctGe4": 3.389,
+      "surroundMovingPctGe8": 1.187,
+      "surroundMaxDiff": 135.0,
+      "surroundP99Diff": 8.67,
+      "surroundMeanDiff": 0.781,
+      "boardMeanDiff": 1.08,
+      "stepMeanDiffs": [
+        0.455,
+        0.501,
+        0.513
+      ]
+    },
+    "checks": {
+      "fx_zero_missing": true,
+      "meshes_zero_missing": true,
+      "zero_intrusions": true,
+      "live_motion_verified": true
+    },
+    "livePass": true,
+    "outputs": {
+      "gif": "live-K1-960x540.gif",
+      "diff": "live-motion-diff-960x540.jpg"
+    }
+  },
+  "primaryHotspots": {
+    "slug": "hanging-gardens",
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.667,
+    "playfieldP99Diff": 4.67,
+    "hotspots": [
+      {
+        "id": "hs-hg-ishtar",
+        "labelRu": "Аркада Иштар",
+        "screenUV": [
+          0.5,
+          0.1183
+        ],
+        "maxDiff": 129.33,
+        "activePxGe6": 6477,
+        "activePxGe12": 5251,
+        "visible": true
+      },
+      {
+        "id": "hs-hg-terrace-w",
+        "labelRu": "Террасный водопад",
+        "screenUV": [
+          0.1028,
+          0.5141
+        ],
+        "maxDiff": 96.0,
+        "activePxGe6": 4801,
+        "activePxGe12": 3241,
+        "visible": true
+      },
+      {
+        "id": "hs-hg-brazier-e",
+        "labelRu": "Вавилонская жаровня",
+        "screenUV": [
+          0.9306,
+          0.8533
+        ],
+        "maxDiff": 135.67,
+        "activePxGe6": 5862,
+        "activePxGe12": 4242,
+        "visible": true
+      },
+      {
+        "id": "hs-hg-oasis",
+        "labelRu": "Оазисный бассейн",
+        "screenUV": [
+          0.5451,
+          0.9207
+        ],
+        "maxDiff": 95.0,
+        "activePxGe6": 6114,
+        "activePxGe12": 4111,
+        "visible": true
+      }
+    ],
+    "hotspotPass": true,
+    "outputs": {
+      "hotspotsJpg": "bench-Hotspots-1920x1080.jpg",
+      "diffJpg": "hotspot-diff-960x540.jpg"
+    }
+  },
+  "comboHotspots": {
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.72,
+    "playfieldP99Diff": 5.33,
+    "hotspots": [
+      {
+        "id": "hs-hg-ishtar",
+        "comboBurst": "NS_Burst_GoldPulse",
+        "screenUV": [
+          0.5,
+          0.1183
+        ],
+        "maxDiff": 136.33,
+        "activePxGe6": 7563,
+        "activePxGe12": 6362,
+        "visible": true
+      },
+      {
+        "id": "hs-hg-terrace-w",
+        "comboBurst": "NS_Burst_WaterSplash",
+        "screenUV": [
+          0.1028,
+          0.5141
+        ],
+        "maxDiff": 103.33,
+        "activePxGe6": 4165,
+        "activePxGe12": 2788,
+        "visible": true
+      },
+      {
+        "id": "hs-hg-brazier-e",
+        "comboBurst": "NS_Burst_GoldPulse",
+        "screenUV": [
+          0.9306,
+          0.8533
+        ],
+        "maxDiff": 158.0,
+        "activePxGe6": 12040,
+        "activePxGe12": 10706,
+        "visible": true
+      },
+      {
+        "id": "hs-hg-oasis",
+        "comboBurst": "NS_Burst_GoldGlint",
+        "screenUV": [
+          0.5451,
+          0.9207
+        ],
+        "maxDiff": 173.0,
+        "activePxGe6": 10211,
+        "activePxGe12": 8202,
+        "visible": true
+      }
+    ],
+    "pass": true
+  },
+  "zoomout": {
+    "borderBlackFrac": {
+      "top": 0.0,
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 0.0
+    },
+    "maxBorderBlackFrac": 0.0,
+    "edgeGrad": {
+      "top": 0.43,
+      "bot": 0.42,
+      "left": 0.33,
+      "right": 0.34
+    },
+    "issues": [],
+    "pass": true
+  },
+  "audioRuntime": {
+    "seq": 8,
+    "action": "audioqa",
+    "ok": true,
+    "ms": 4004.6,
+    "errors": [],
+    "warnings": [],
+    "files": [
+      "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/hanging-gardens/ue5-audio-mix.wav"
+    ],
+    "mapKey": "HANGINGGARDENS",
+    "musicKey": "MARMOREAL",
+    "theme": "MUS-MAP-MARMOREAL",
+    "musicL1Ok": true,
+    "musicL2Ok": true,
+    "musicL1Playing": true,
+    "musicL2Playing": true,
+    "ambBedsExpected": 2,
+    "ambBedsLoaded": 2,
+    "ambBedsPlaying": 2,
+    "ambSpotsTotal": 3,
+    "ambSpotsMissing": 0,
+    "hotspotsTotal": 4,
+    "raycastHits": 4,
+    "comboHits": 4,
+    "combatReactions": 1,
+    "sfxPlayed": 15,
+    "sfxMissing": 0,
+    "wavWritten": true,
+    "wavFile": "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/hanging-gardens/ue5-audio-mix.wav"
+  },
+  "audioWav": {
+    "exists": true,
+    "durationS": 3.99,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rmsDb": -26.91,
+    "tailRmsDb": -26.45,
+    "peakDb": -12.94,
+    "clipSamples": 0,
+    "dcOffset": 0.00015,
+    "lrDiffDb": 0.14,
+    "pass": true,
+    "issues": []
+  },
+  "engineLog": {
+    "logFound": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": []
+  }
+}

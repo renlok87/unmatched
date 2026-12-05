@@ -194,14 +194,14 @@
   },
   "calibration": {
     "gainLinear": 1.082,
-    "rawK1SurroundMeanY": 56.77,
-    "rawK1SurroundMedianY": 41.03,
-    "predictedK1SurroundY": 59.12,
-    "predictedMaxQuadY": 70.12,
+    "rawK1SurroundMeanY": 54.39,
+    "rawK1SurroundMedianY": 36.09,
+    "predictedK1SurroundY": 56.96,
+    "predictedMaxQuadY": 70.31,
     "targetSurroundY": 62.5,
     "expectedMapY": 102.0,
-    "predictedSurOverMap": 0.58,
-    "highlightClipPct": 0.183
+    "predictedSurOverMap": 0.558,
+    "highlightClipPct": 0.244
   },
   "animProfile": {
     "windMode": "none",
@@ -218,8 +218,8 @@
         2048
       ],
       "linear": false,
-      "sha256": "eec2960c434caaa5a488fd9d78fe3f7d4475c106759865ef0361ef2ac3c40ca1",
-      "bytes": 4768353
+      "sha256": "bd821444a8d02c702d090a503a2d359e0fb85e1cb638905cb74ed077ee26e6be",
+      "bytes": 4410112
     },
     "PlateB": {
       "file": "art/mapkit-library/concept-paste-29/textures/sunnydale-high/T_SunnydaleHigh_ConceptPlateB.png",
@@ -229,8 +229,8 @@
         1024
       ],
       "linear": false,
-      "sha256": "b42d2cda20406b116005b930299394812bf5916e305c8e66dea1bf4a4681905e",
-      "bytes": 1111903
+      "sha256": "6fbe1fef6cba2871209470990470c422d841843a02f6acfe42eb6bc55823e5f6",
+      "bytes": 982475
     },
     "Anim": {
       "file": "art/mapkit-library/concept-paste-29/textures/sunnydale-high/T_SunnydaleHigh_ConceptAnim.png",
@@ -240,8 +240,8 @@
         1024
       ],
       "linear": true,
-      "sha256": "32407aebab39030a84ee8b5f2ca59a093294baf8f343767e5d0adb191c5cb758",
-      "bytes": 194189,
+      "sha256": "b9d8a84e2d562206784c9d63a2e0916d5905b97123f554d660f124e6732b06c1",
+      "bytes": 171813,
       "channelMax": {
         "R": 1.0,
         "G": 0.0,
@@ -249,10 +249,10 @@
         "A": 1.0
       },
       "channelMean": {
-        "R": 0.0008,
+        "R": 0.0015,
         "G": 0.0,
-        "B": 0.5604,
-        "A": 0.6997
+        "B": 0.5816,
+        "A": 0.6991
       }
     }
   },
@@ -264,7 +264,7 @@
     "corners": "art/mapkit-library/concept-paste-29/previews/sheet_sunnydale-high_corners.jpg"
   },
   "conceptPasteBlock": {
-    "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.082, predSurY=59.12, 2 synced lights, wind=none, water=off).",
+    "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.082, predSurY=56.96, 3 synced lights, wind=none, water=off).",
     "default": "on",
     "mode": "paste",
     "variant": "concept",
@@ -354,13 +354,13 @@
       {
         "id": "lantern-1",
         "loc": [
-          0.0,
-          -421.7,
-          106.6
+          -294.1,
+          -433.3,
+          134.3
         ],
-        "colorSrgb": "#FFC25C",
-        "intensityCd": 21.3,
-        "radius": 251.9,
+        "colorSrgb": "#FFB841",
+        "intensityCd": 30.5,
+        "radius": 255.2,
         "flicker": {
           "amp": 0.09,
           "hz": 3.7
@@ -368,6 +368,21 @@
       },
       {
         "id": "lantern-2",
+        "loc": [
+          0.0,
+          -421.7,
+          106.0
+        ],
+        "colorSrgb": "#FFC25C",
+        "intensityCd": 21.2,
+        "radius": 252.0,
+        "flicker": {
+          "amp": 0.105,
+          "hz": 4.27
+        }
+      },
+      {
+        "id": "lantern-3",
         "loc": [
           354.7,
           -421.7,
@@ -377,8 +392,8 @@
         "intensityCd": 20.0,
         "radius": 237.7,
         "flicker": {
-          "amp": 0.105,
-          "hz": 4.27
+          "amp": 0.12,
+          "hz": 4.84
         }
       }
     ],
@@ -388,20 +403,29 @@
         {
           "id": "lantern-1",
           "c0Px": [
-            960.0,
-            142.8
+            646.2,
+            79.1
           ],
-          "radiusPx": 108.0,
+          "radiusPx": 115.8,
           "light": "lantern-1"
         },
         {
           "id": "lantern-2",
           "c0Px": [
+            960.0,
+            142.8
+          ],
+          "radiusPx": 108.0,
+          "light": "lantern-2"
+        },
+        {
+          "id": "lantern-3",
+          "c0Px": [
             1340.3,
             162.1
           ],
           "radiusPx": 83.8,
-          "light": "lantern-2"
+          "light": "lantern-3"
         }
       ],
       "mist": {
@@ -429,5 +453,5 @@
     "plateB_alpha_cut_ok": true
   },
   "checksPassed": true,
-  "seconds": 50.95
+  "seconds": 95.42
 }

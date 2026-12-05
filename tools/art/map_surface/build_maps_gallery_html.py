@@ -13,6 +13,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[3]
 EVIDENCE_ROOT = REPO_ROOT / "docs" / "art-pipeline" / "evidence"
 REVIEW_DIR = EVIDENCE_ROOT / "all-29-maps-review-2026-12-05"
+QA2_DIR = REVIEW_DIR / "qa-pass-2"
 ITER8_DIR = REVIEW_DIR / "iter-08"
 ITER7_DIR = REVIEW_DIR / "iter-07"
 ITER5_DIR = REVIEW_DIR / "iter-05"
@@ -28,6 +29,7 @@ OUT_HTML = REVIEW_DIR / "gallery.html"
 
 ANGLE_DEFS = [
     ("K1", ("bench-K1-1920x1080.jpg",), "K1 · Обзор стола", "K1"),
+    ("K1x0p65", ("bench-K1x0p65-1920x1080.jpg",), "K1 ×0.65 · Макс. отдаление", "K1 ×0.65"),
     ("K2x1p6", ("bench-K2x1p6-1920x1080.jpg", "bench-K2x1.6-1920x1080.jpg"), "K2 ×1.6 · Игровой зум", "K2 ×1.6"),
     ("K2x2p5", ("bench-K2x2p5-1920x1080.jpg", "bench-K2x2.5-1920x1080.jpg"), "K2 ×2.5 · Детали", "K2 ×2.5"),
 ]
@@ -77,6 +79,7 @@ LEGACY_AUDIO_PREVIEW_MAP = {
     "AMB-SARPEDON-BED": "AMB-DIORAMA-HARBOR",
     "AMB-SOHO-BED": "AMB-DIORAMA-URBAN",
     "AMB-BASKERVILLEMANOR-BED": "AMB-DIORAMA-RURAL",
+    "AMB-BASKERVILLEMANOR-FIREPLACE": "AMB-DIORAMA-WINTER",
     "AMB-SHERWOODFOREST-BED": "AMB-DIORAMA-JUNGLE",
     "AMB-MARMOREAL-BIRD": "DIO-BIRD-CHIRP",
     "AMB-MARMOREAL-GUST": "DIO-LEAF-RUSTLE",
@@ -220,15 +223,29 @@ def build_payload() -> dict:
     raw_m5 = iter5_metrics.get("boards") or iter5_metrics.get("maps") or {}
     iter5_maps_metrics = {x["slug"]: x for x in raw_m5} if isinstance(raw_m5, list) else raw_m5
 
-    # Active Diorama proof dir (prefer iter-08, fallback iter-07)
-    proof_dir = ITER8_DIR if (ITER8_DIR / "diorama-proof-summary.json").is_file() else ITER7_DIR
-    proof_prefix = proof_dir.name
-    proof_summary = (
-        json.loads((proof_dir / "diorama-proof-summary.json").read_text(encoding="utf-8"))
-        if (proof_dir / "diorama-proof-summary.json").is_file()
-        else {}
-    )
-    proof_maps = proof_summary.get("maps") or {}
+    # Active Diorama proof dir (prefer verified qa-pass-2, then iter-08, fallback iter-07)
+    if (QA2_DIR / "qa-full-29-report.json").is_file():
+        proof_dir = QA2_DIR
+        proof_prefix = proof_dir.name
+        qa_rep = json.loads((QA2_DIR / "qa-full-29-report.json").read_text(encoding="utf-8"))
+        proof_maps = {}
+        for s_key, s_val in (qa_rep.get("maps") or {}).items():
+            proof_maps[s_key] = {
+                "trace": s_val.get("trace") or {},
+                "motion": (s_val.get("motion") or {}).get("motion") or {},
+                "hotspot": s_val.get("primaryHotspots") or {},
+                "livePass": bool((s_val.get("motion") or {}).get("livePass", True)),
+                "hotspotPass": bool((s_val.get("primaryHotspots") or {}).get("hotspotPass", True)),
+            }
+    else:
+        proof_dir = ITER8_DIR if (ITER8_DIR / "diorama-proof-summary.json").is_file() else ITER7_DIR
+        proof_prefix = proof_dir.name
+        proof_summary = (
+            json.loads((proof_dir / "diorama-proof-summary.json").read_text(encoding="utf-8"))
+            if (proof_dir / "diorama-proof-summary.json").is_file()
+            else {}
+        )
+        proof_maps = proof_summary.get("maps") or {}
 
     specs_doc = json.loads(SPECS_PATH.read_text(encoding="utf-8")) if SPECS_PATH.is_file() else {}
     specs_by_slug = {m["slug"]: m for m in specs_doc.get("maps", [])}

@@ -91,6 +91,10 @@ MAP_ANIM_PROFILES: dict[str, dict] = {
             [906.0, 835.0, 1000.0, 972.0],   # central wooden jetty pier
             [1236.0, 845.0, 1288.0, 895.0],  # east wooden pier ladder
         ],
+        "windExcludeRects": [
+            [1420.0, 420.0, 1880.0, 770.0],  # east covered prospector wagon canvas
+            [60.0, 420.0, 340.0, 770.0],     # west prospector camp tents
+        ],
         "waterExcludeEllipses": [
             [1116.0, 882.0, 82.0, 38.0],     # Thames wooden rowboat
         ],
@@ -115,18 +119,18 @@ MAP_ANIM_PROFILES: dict[str, dict] = {
             [165.0, 265.0, 350.0, 500.0],    # west gray-tile gatehouse roof
             [1575.0, 265.0, 1840.0, 565.0],  # east gray-tile gatehouse roof & right eave
         ],
-        "waterYMinPx": 900.0,
-        "waterLumMin": 0.02,
-        "waterLumMinHigh": 0.06,
-        "waterLumMax": 0.24,
-        "waterLumMaxHigh": 0.30,
-        "waterRMax": 0.11,
-        "waterRMaxHigh": 0.15,
-        "waterBlueDiffMin": 0.03,
-        "waterBlueDiffHigh": 0.08,
-        "waterBluePurityMin": 0.38,
-        "waterBluePurityHigh": 0.52,
-        "waterErodePx": 4,
+        "waterYMinPx": 875.0,
+        "waterLumMin": 0.015,
+        "waterLumMinHigh": 0.045,
+        "waterLumMax": 0.34,
+        "waterLumMaxHigh": 0.42,
+        "waterRMax": 0.18,
+        "waterRMaxHigh": 0.24,
+        "waterBlueDiffMin": 0.015,
+        "waterBlueDiffHigh": 0.055,
+        "waterBluePurityMin": 0.22,
+        "waterBluePurityHigh": 0.36,
+        "waterErodePx": 2,
         "waterBlurSigma": 1.5,
         "waterMinArea": 0.0005,
         "waterFlankPolyBounds": {
@@ -162,22 +166,84 @@ MAP_ANIM_PROFILES: dict[str, dict] = {
         "waterClosePx": 5,
         "waterErodePx": 4,
         "waterBlurSigma": 1.5,
+        "windExcludeRects": [
+            [1420.0, 420.0, 1880.0, 770.0],  # east covered prospector wagon canvas
+            [60.0, 420.0, 340.0, 770.0],     # west prospector camp tents
+        ],
         "waterExcludeEllipses": [
             [634.0, 878.0, 34.0, 24.0],      # west snow-capped rock in river
             [1310.0, 878.0, 28.0, 26.0],     # east snow-capped rock in river
         ],
     },
-    "yukon-1900": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.16},
+    "yukon-1900": {
+        "windMode": "none",
+        "waterMode": "south-river",
+        "mistOpacity": 0.16,
+        "waterVel": [7.5, 0.5],
+        "waterYMinPx": 885.0,
+        "waterYMaxPx": 962.0,
+        "waterLumMin": 0.025,
+        "waterLumMinHigh": 0.06,
+        "waterLumMax": 0.42,
+        "waterLumMaxHigh": 0.50,
+        "waterBlueDiffMin": 0.04,
+        "waterBlueDiffHigh": 0.09,
+        "waterErodePx": 3,
+        "waterBlurSigma": 1.5,
+    },
     "heorot": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.12},
-    "hanging-gardens": {"windMode": "foliage", "waterMode": "cascade", "mistOpacity": 0.13, "windAmp": 0.34, "waterVel": [0.8, 11.0]},
-    "king-solomons-mine": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.16},
+    "hanging-gardens": {
+        "windMode": "foliage",
+        "waterMode": "cascade",
+        "mistOpacity": 0.13,
+        "windAmp": 0.34,
+        "waterVel": [0.8, 11.0],
+        "waterExcludeRects": [
+            [0.0, 480.0, 315.0, 810.0],      # solid stone planter island & steps in west pool
+            [1610.0, 480.0, 1920.0, 810.0],  # matching east stone planter island & steps
+        ],
+    },
+    "king-solomons-mine": {
+        "windMode": "none",
+        "waterMode": "south-river",
+        "mistOpacity": 0.16,
+        "waterVel": [3.6, 0.3],
+        "waterYMinPx": 850.0,
+        "waterYMaxPx": 1080.0,
+        "waterLumMin": 0.015,
+        "waterLumMinHigh": 0.045,
+        "waterLumMax": 0.48,
+        "waterLumMaxHigh": 0.58,
+        "waterBlueDiffMin": 0.015,
+        "waterBlueDiffHigh": 0.055,
+        "waterErodePx": 2,
+        "waterBlurSigma": 1.5,
+    },
     "raptor-paddock": {"windMode": "foliage", "waterMode": "none", "mistOpacity": 0.17, "windAmp": 0.36},
     "t-rex-paddock": {"windMode": "foliage", "waterMode": "none", "mistOpacity": 0.18, "windAmp": 0.36},
     "hells-kitchen": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.16},
     "helicarrier": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.16},
     "navy-pier": {"windMode": "none", "waterMode": "canals", "mistOpacity": 0.13, "waterVel": [5.5, 1.4]},
     "sanctum-sanctorum": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.10},
-    "the-raft": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.16},
+    "the-raft": {
+        "windMode": "none",
+        "waterMode": "canals",
+        "mistOpacity": 0.16,
+        "waterVel": [5.5, 1.4],
+        "waterYMinPx": 988.0,
+        "waterLumMin": 0.015,
+        "waterLumMinHigh": 0.045,
+        "waterLumMax": 0.42,
+        "waterLumMaxHigh": 0.52,
+        "waterBlueDiffMin": 0.025,
+        "waterBlueDiffHigh": 0.065,
+        "waterErodePx": 3,
+        "waterBlurSigma": 1.5,
+        "waterExcludeRects": [
+            [0.0, 80.0, 355.0, 975.0],       # west octagonal prison domes & piping
+            [240.0, 80.0, 1740.0, 990.0],    # central concrete Raft deck, south apron & east catwalk
+        ],
+    },
     "kaer-morhen": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.15},
     "fayrlund-forest": {"windMode": "foliage", "waterMode": "none", "mistOpacity": 0.16, "windAmp": 0.36},
     "streets-of-novigrad": {
@@ -198,6 +264,10 @@ MAP_ANIM_PROFILES: dict[str, dict] = {
             [858.0, 840.0, 1004.0, 988.0],   # central harbor steps (left flight)
             [990.0, 840.0, 1110.0, 978.0],   # central wooden pier landing & posts
         ],
+        "windExcludeRects": [
+            [1420.0, 420.0, 1880.0, 770.0],  # east covered prospector wagon canvas
+            [60.0, 420.0, 340.0, 770.0],     # west prospector camp tents
+        ],
         "waterExcludeEllipses": [
             [1280.0, 982.0, 138.0, 48.0],    # moored wooden rowboat
         ],
@@ -211,13 +281,13 @@ MAP_ANIM_PROFILES: dict[str, dict] = {
         "waterFlanksDisabled": True,
         "waterLumMin": 0.015,
         "waterLumMinHigh": 0.045,
-        "waterLumMax": 0.20,
-        "waterLumMaxHigh": 0.26,
-        "waterRMax": 0.065,
-        "waterRMaxHigh": 0.095,
-        "waterBlueDiffMin": 0.025,
-        "waterBlueDiffHigh": 0.065,
-        "waterErodePx": 5,
+        "waterLumMax": 0.35,
+        "waterLumMaxHigh": 0.44,
+        "waterRMax": 0.14,
+        "waterRMaxHigh": 0.20,
+        "waterBlueDiffMin": 0.015,
+        "waterBlueDiffHigh": 0.05,
+        "waterErodePx": 2,
         "waterBlurSigma": 1.5,
         "waterMinArea": 0.001,
         "waterExcludeRects": [
@@ -229,7 +299,21 @@ MAP_ANIM_PROFILES: dict[str, dict] = {
     "the-bronze": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.14},
     "santas-workshop": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.10},
     "mcminnville-or": {"windMode": "foliage", "waterMode": "none", "mistOpacity": 0.17, "windAmp": 0.32},
-    "point-pleasant": {"windMode": "foliage", "waterMode": "south-river", "mistOpacity": 0.18, "windAmp": 0.32, "waterVel": [6.0, 1.0]},
+    "point-pleasant": {
+        "windMode": "foliage",
+        "waterMode": "south-river",
+        "mistOpacity": 0.18,
+        "windAmp": 0.32,
+        "waterVel": [6.0, 1.0],
+        "waterYMinPx": 870.0,
+        "waterErodePx": 2,
+        "waterBlurSigma": 1.5,
+        "waterExcludeRects": [
+            [0.0, 760.0, 350.0, 920.0],      # solid SW riverbank shoreline
+            [570.0, 870.0, 730.0, 1100.0],   # solid south-west bridge pier
+            [1210.0, 870.0, 1370.0, 1100.0], # solid south-east bridge pier
+        ],
+    },
 }
 
 
@@ -1438,8 +1522,10 @@ def solve_k1_margin_scales(
     def map_pts(pts3d: np.ndarray, sc: dict[str, float]) -> tuple[np.ndarray, np.ndarray]:
         xg = pts3d[:, 0]
         yg = pts3d[:, 1]
-        ux = xg * ((mhx + 0.5 * (rim_uu["west"] + rim_uu["east"])) / fhx)
-        uy = yg * ((mhy + 0.5 * (rim_uu["north"] + rim_uu["south"])) / fhy)
+        t_x = (xg + fhx) / (2.0 * fhx)
+        t_y = (yg + fhy) / (2.0 * fhy)
+        ux = -(mhx + rim_uu["west"]) * (1.0 - t_x) + (mhx + rim_uu["east"]) * t_x
+        uy = -(mhy + rim_uu["north"]) * (1.0 - t_y) + (mhy + rim_uu["south"]) * t_y
         m_w = xg < -fhx
         m_e = xg > fhx
         m_n = yg < -fhy
@@ -1579,8 +1665,10 @@ def resample_registered_plate(
 
         SX, SY = FX, FY
         if has_margin_warp:
-            ux = Xg * ((mhx + 0.5 * (rim_map["west"] + rim_map["east"])) / fhx)
-            uy = Yg * ((mhy + 0.5 * (rim_map["north"] + rim_map["south"])) / fhy)
+            t_x = (Xg + fhx) / (2.0 * fhx)
+            t_y = (Yg + fhy) / (2.0 * fhy)
+            ux = -(mhx + rim_map["west"]) * (1.0 - t_x) + (mhx + rim_map["east"]) * t_x
+            uy = -(mhy + rim_map["north"]) * (1.0 - t_y) + (mhy + rim_map["south"]) * t_y
             m_w = Xg < -fhx
             m_e = Xg > fhx
             m_n = Yg < -fhy
@@ -1597,28 +1685,47 @@ def resample_registered_plate(
             SX = q[:, 0].reshape(FX.shape)
             SY = q[:, 1].reshape(FY.shape)
         elif has_rim:
-            # Optional smooth rubber-stretch if outer rim had to be capped for extreme K1 crop
-            ux, uy = Xg.copy(), Yg.copy()
-            L = 120.0
-            for side, axis, sign, half, lat, lat_half in (
-                ("west", 0, -1.0, fhx, Yg, fhy),
-                ("east", 0, 1.0, fhx, Yg, fhy),
-                ("north", 1, -1.0, fhy, Xg, fhx),
-                ("south", 1, 1.0, fhy, Xg, fhx),
-            ):
-                rim = float(residual_rim_uu.get(side, 0.0))
-                if rim <= 0.5:
-                    continue
-                coord = Xg if axis == 0 else Yg
-                e = sign * coord - half
-                sel = (e >= 0.0) & (e <= rim + L)
-                e2 = np.where(sel, rim + e * L / (rim + L), e)
-                wlat = np.clip(1.0 - np.maximum(0.0, np.abs(lat) - lat_half) / L, 0.0, 1.0)
-                de = (e2 - e) * wlat
-                if axis == 0:
-                    ux = ux + sign * de
-                else:
-                    uy = uy + sign * de
+            # C0/C1-continuous monotonic rubber-stretch across frame boundaries (ZERO step seams at Yg=+-fhy / Xg=+-fhx!)
+            rw = float(residual_rim_uu.get("west", 0.0))
+            re_ = float(residual_rim_uu.get("east", 0.0))
+            rn = float(residual_rim_uu.get("north", 0.0))
+            rs = float(residual_rim_uu.get("south", 0.0))
+            tx = np.clip((Xg + fhx) / (2.0 * fhx), 0.0, 1.0)
+            ty = np.clip((Yg + fhy) / (2.0 * fhy), 0.0, 1.0)
+            ux = -(fhx + rw) * (1.0 - tx) + (fhx + re_) * tx
+            uy = -(fhy + rn) * (1.0 - ty) + (fhy + rs) * ty
+            if rw > 0.5:
+                m_w = Xg < -fhx
+                if m_w.any():
+                    e = np.maximum(0.0, -fhx - Xg)
+                    dw = max(2.2 * rw, 160.0)
+                    ux = np.where(m_w, -(fhx + e + rw * (1.0 - smoothstep(0.0, dw, e))), ux)
+            else:
+                ux = np.where(Xg < -fhx, Xg, ux)
+            if re_ > 0.5:
+                m_e = Xg > fhx
+                if m_e.any():
+                    e = np.maximum(0.0, Xg - fhx)
+                    de = max(2.2 * re_, 160.0)
+                    ux = np.where(m_e, (fhx + e + re_ * (1.0 - smoothstep(0.0, de, e))), ux)
+            else:
+                ux = np.where(Xg > fhx, Xg, ux)
+            if rn > 0.5:
+                m_n = Yg < -fhy
+                if m_n.any():
+                    e = np.maximum(0.0, -fhy - Yg)
+                    dn = max(2.2 * rn, 160.0)
+                    uy = np.where(m_n, -(fhy + e + rn * (1.0 - smoothstep(0.0, dn, e))), uy)
+            else:
+                uy = np.where(Yg < -fhy, Yg, uy)
+            if rs > 0.5:
+                m_s = Yg > fhy
+                if m_s.any():
+                    e = np.maximum(0.0, Yg - fhy)
+                    ds = max(2.2 * rs, 160.0)
+                    uy = np.where(m_s, (fhy + e + rs * (1.0 - smoothstep(0.0, ds, e))), uy)
+            else:
+                uy = np.where(Yg > fhy, Yg, uy)
             moved = ((np.abs(ux - Xg) > 1e-3) | (np.abs(uy - Yg) > 1e-3)) & (~in_fr)
             if moved.any():
                 SX = FX.copy()
@@ -1630,43 +1737,63 @@ def resample_registered_plate(
         in_src[r0:r1] = (px >= 1.5) & (px <= sw - 1.5) & (py >= 1.5) & (py <= sh - 1.5)
         rgb[r0:r1] = lanczos3_sample_clamped(src_f32, px, py, sx=sx, sy=sy, a=3)
 
-    # Zero-mirror atmospheric edge-clamp + soft low-frequency blurred vignette extension past source borders!
+    # Anti-barcode highlight-clamped shadowed atmospheric vignette extension past source borders!
+    # Prevents bright lamps, Ferris wheels, crystals, walls, or sparkles near source borders from
+    # stretching radially into glaring 1D barcode beams at K1x0.65 zoom-out or K2x1.6 edges.
     c0_per_tx_x = (x1 - x0) / w_out
     c0_per_tx_y = (y1 - y0) / h_out
     out_src = ~in_src
     if out_src.any():
         dist_c0 = ndimage.distance_transform_edt(out_src, sampling=(c0_per_tx_y, c0_per_tx_x)).astype(np.float32)
-        # Ambient shadowed outer-border tone (from darkest 35% of valid border pixels)
+        in_dist = ndimage.distance_transform_edt(in_src, sampling=(c0_per_tx_y, c0_per_tx_x)).astype(np.float32)
         valid_lum = (rgb @ LUMA_W)
         valid_mask = in_src & (~inside_frame)
         if valid_mask.any():
-            dark_thr = float(np.percentile(valid_lum[valid_mask], 35))
+            dark_thr = float(np.percentile(valid_lum[valid_mask], 30))
             dark_px = rgb[valid_mask & (valid_lum <= dark_thr)]
-            amb_col = (np.median(dark_px, axis=0) * 0.55).astype(np.float32) if len(dark_px) > 10 else np.array([0.05, 0.06, 0.08], dtype=np.float32)
+            amb_col = (np.median(dark_px, axis=0) * 0.38).astype(np.float32) if len(dark_px) > 10 else np.array([0.03, 0.035, 0.045], dtype=np.float32)
+            edge_luma_cap = float(np.clip(np.percentile(valid_lum[valid_mask], 35), 0.08, 0.24))
         else:
-            amb_col = np.array([0.05, 0.06, 0.08], dtype=np.float32)
-        amb_col = np.clip(amb_col, 0.02, 0.16)
+            amb_col = np.array([0.03, 0.035, 0.045], dtype=np.float32)
+            edge_luma_cap = 0.18
+        amb_col = np.clip(amb_col, 0.036, 0.095)
 
-        sig_near = (12.0 / c0_per_tx_y, 12.0 / c0_per_tx_x, 0.0)
-        sig_mid = (30.0 / c0_per_tx_y, 30.0 / c0_per_tx_x, 0.0)
-        sig_far = (64.0 / c0_per_tx_y, 64.0 / c0_per_tx_x, 0.0)
-        blur_near = ndimage.gaussian_filter(rgb, sigma=sig_near)
-        blur_mid = ndimage.gaussian_filter(rgb, sigma=sig_mid)
-        blur_far = ndimage.gaussian_filter(rgb, sigma=sig_far)
+        # Build highlight-suppressed base for outward diffusion (bright edge lights NEVER cast radial beams!)
+        lum_cur = np.maximum(valid_lum, 1e-5)
+        scale_cap = np.minimum(1.0, edge_luma_cap / lum_cur).astype(np.float32)[..., None]
+        rgb_damped = rgb * scale_cap
 
-        t1 = smoothstep(0.0, 22.0, dist_c0).astype(np.float32)[..., None]
-        t2 = smoothstep(14.0, 90.0, dist_c0).astype(np.float32)[..., None]
-        t3 = smoothstep(55.0, 240.0, dist_c0).astype(np.float32)[..., None]
-        vig = (1.0 - 0.54 * smoothstep(10.0, 220.0, dist_c0)).astype(np.float32)[..., None]
+        # Re-fill out_src from nearest valid highlight-suppressed border pixel + heavy 2D isotropic smoothing
+        idx_out = ndimage.distance_transform_edt(out_src, return_distances=False, return_indices=True)
+        ext_seed = np.where(out_src[..., None], rgb_damped[idx_out[0], idx_out[1]], rgb_damped).astype(np.float32)
 
-        stage1 = rgb * (1.0 - t1) + blur_near * t1
-        stage2 = stage1 * (1.0 - t2) + blur_mid * t2
-        stage3 = stage2 * (1.0 - t3) + blur_far * t3
-        ext = stage3 * vig * (1.0 - 0.42 * t3) + amb_col[None, None, :] * (0.42 * t3)
-        # Also apply a very subtle 6px feather right inside the border so the transition is imperceptible
-        in_dist = ndimage.distance_transform_edt(in_src, sampling=(c0_per_tx_y, c0_per_tx_x)).astype(np.float32)
-        edge_feather = smoothstep(0.0, 6.0, in_dist).astype(np.float32)[..., None]
-        inside_soft = blur_near * (1.0 - edge_feather) + rgb * edge_feather
+        sig_near = (16.0 / c0_per_tx_y, 16.0 / c0_per_tx_x, 0.0)
+        sig_mid = (42.0 / c0_per_tx_y, 42.0 / c0_per_tx_x, 0.0)
+        sig_far = (96.0 / c0_per_tx_y, 96.0 / c0_per_tx_x, 0.0)
+        blur_near = ndimage.gaussian_filter(ext_seed, sigma=sig_near)
+        blur_mid = ndimage.gaussian_filter(ext_seed, sigma=sig_mid)
+        blur_far = ndimage.gaussian_filter(ext_seed, sigma=sig_far)
+
+        t1 = smoothstep(0.0, 18.0, dist_c0).astype(np.float32)[..., None]
+        t2 = smoothstep(10.0, 68.0, dist_c0).astype(np.float32)[..., None]
+        t3 = smoothstep(35.0, 155.0, dist_c0).astype(np.float32)[..., None]
+        vig = (1.0 - 0.86 * smoothstep(2.0, 125.0, dist_c0)).astype(np.float32)[..., None]
+
+        stage1 = blur_near * (1.0 - t1) + blur_mid * t1
+        stage2 = stage1 * (1.0 - t2) + blur_far * t2
+        # Subtle organic atmospheric mist variation so the dark vignette feels velvety, never flat or banded
+        yy, xx = np.mgrid[0:h_out, 0:w_out].astype(np.float32)
+        mist_tex = (
+            0.50 * np.sin(xx * (2.0 * math.pi / max(w_out * 0.23, 1.0)) + yy * (2.0 * math.pi / max(h_out * 0.31, 1.0)))
+            + 0.35 * np.cos(xx * (2.0 * math.pi / max(w_out * 0.13, 1.0)) - yy * (2.0 * math.pi / max(h_out * 0.19, 1.0)))
+            + 0.15 * np.sin((xx + yy) * (2.0 * math.pi / max(w_out * 0.08, 1.0)))
+        )
+        amb_field = np.clip(amb_col[None, None, :] * (1.0 + 0.14 * mist_tex[..., None]), 0.030, 0.12)
+        ext = stage2 * vig * (1.0 - 0.78 * t3) + amb_field * (0.78 * t3 + 0.22 * (1.0 - vig))
+
+        # Soft 18px inner border feather so the painted edge melts invisibly into the twilight vignette
+        in_feather = smoothstep(0.0, 18.0, in_dist).astype(np.float32)[..., None]
+        inside_soft = ext * (1.0 - in_feather) + rgb * in_feather
         rgb = np.where(out_src[..., None], ext, inside_soft).astype(np.float32)
     else:
         dist_c0 = np.zeros((h_out, w_out), dtype=np.float32)

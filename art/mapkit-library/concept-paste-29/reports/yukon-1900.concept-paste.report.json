@@ -205,8 +205,22 @@
   },
   "animProfile": {
     "windMode": "none",
-    "waterMode": "none",
-    "mistOpacity": 0.16
+    "waterMode": "south-river",
+    "mistOpacity": 0.16,
+    "waterVel": [
+      7.5,
+      0.5
+    ],
+    "waterYMinPx": 885.0,
+    "waterYMaxPx": 962.0,
+    "waterLumMin": 0.025,
+    "waterLumMinHigh": 0.06,
+    "waterLumMax": 0.42,
+    "waterLumMaxHigh": 0.5,
+    "waterBlueDiffMin": 0.04,
+    "waterBlueDiffHigh": 0.09,
+    "waterErodePx": 3,
+    "waterBlurSigma": 1.5
   },
   "mistColorSrgb": "#1C222C",
   "outputs": {
@@ -218,8 +232,8 @@
         2048
       ],
       "linear": false,
-      "sha256": "4cabdfa213a913d54adab5c0093f378d5d0e08fe2396980d599ed3bfaaaca183",
-      "bytes": 6941712
+      "sha256": "039f4581c2166498718cf919dad74ed75a1cea74ef7269e28a25d146e62be6f7",
+      "bytes": 6700081
     },
     "PlateB": {
       "file": "art/mapkit-library/concept-paste-29/textures/yukon-1900/T_Yukon1900_ConceptPlateB.png",
@@ -229,8 +243,8 @@
         1024
       ],
       "linear": false,
-      "sha256": "9bc4140de8e63f3d876d053b0053c5605270bee4eab20ec4636a5425f1e3b9b1",
-      "bytes": 1654100
+      "sha256": "6db18eff66b70d3defded58141f0524f121e99c8f28b89dab09373c7e274140d",
+      "bytes": 1488041
     },
     "Anim": {
       "file": "art/mapkit-library/concept-paste-29/textures/yukon-1900/T_Yukon1900_ConceptAnim.png",
@@ -240,8 +254,8 @@
         1024
       ],
       "linear": true,
-      "sha256": "960758fc2a5e808ab0f00602e73f8dc8ff5dd1e6a7679aec3282574d625f9cb0",
-      "bytes": 270875,
+      "sha256": "a70e9dbf553dd4dfb901f3fa732f1c0c8dcf60e2c926392e0b20b5e2526c36a2",
+      "bytes": 220955,
       "channelMax": {
         "R": 1.0,
         "G": 0.0,
@@ -251,8 +265,31 @@
       "channelMean": {
         "R": 0.0006,
         "G": 0.0,
-        "B": 0.5455,
+        "B": 0.5588,
         "A": 0.7038
+      }
+    },
+    "Water": {
+      "file": "art/mapkit-library/concept-paste-29/textures/yukon-1900/T_Yukon1900_ConceptWater.png",
+      "asset": "/Game/EnvMaps/Yukon1900/ConceptPaste/T_Yukon1900_ConceptWater",
+      "size": [
+        2048,
+        1024
+      ],
+      "linear": true,
+      "sha256": "70890487b32e4d2bbec37e21db6cc483d73f61719f7f5f3813a5a21c19c4662e",
+      "bytes": 55329,
+      "channelMax": {
+        "R": 1.0,
+        "G": 0.0,
+        "B": 0.0,
+        "A": 1.0
+      },
+      "channelMean": {
+        "R": 0.0173,
+        "G": 0.0,
+        "B": 0.0,
+        "A": 1.0
       }
     }
   },
@@ -264,7 +301,7 @@
     "corners": "art/mapkit-library/concept-paste-29/previews/sheet_yukon-1900_corners.jpg"
   },
   "conceptPasteBlock": {
-    "note": "C0-locked ConceptPaste diorama surround (compact, gainLinear=0.649, predSurY=62.51, 3 synced lights, wind=none, water=off).",
+    "note": "C0-locked ConceptPaste diorama surround (compact, gainLinear=0.649, predSurY=62.51, 3 synced lights, wind=none, water=on).",
     "default": "on",
     "mode": "paste",
     "variant": "concept",
@@ -437,6 +474,25 @@
         "noisePx": 240,
         "colorSrgb": "#1C222C"
       }
+    },
+    "waterMask": "/Game/EnvMaps/Yukon1900/ConceptPaste/T_Yukon1900_ConceptWater",
+    "flow": {
+      "regions": [
+        {
+          "id": "river-south",
+          "rectPx": [
+            -100,
+            720,
+            2120,
+            400
+          ],
+          "velocityPx": [
+            7.5,
+            0.5
+          ],
+          "ampPx": 1.05
+        }
+      ]
     }
   },
   "checks": {
@@ -453,5 +509,5 @@
     "plateB_alpha_cut_ok": true
   },
   "checksPassed": true,
-  "seconds": 68.59
+  "seconds": 66.7
 }

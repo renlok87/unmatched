@@ -1,0 +1,295 @@
+{
+  "slug": "marmoreal",
+  "seconds": 37.8,
+  "pass": true,
+  "bugCount": 0,
+  "p0p1Count": 0,
+  "bugs": [],
+  "k1Metrics": {
+    "mapY": 111.4,
+    "surroundOverMap": 0.635,
+    "minAdjZoneDE76": 25.86,
+    "minAdjZonePair": "blue-violet",
+    "ringDL50": 35.0,
+    "mapClipPct": 0.001,
+    "figLocalContrast": 0.966
+  },
+  "k2Metrics": {
+    "mapY": 107.1,
+    "mapClipPct": 0.002,
+    "ringDL50": 40.2,
+    "figLocalContrast": 0.931
+  },
+  "trace": {
+    "profile": "marmoreal-original",
+    "backdrop": "paste(default)",
+    "animStatus": "ok",
+    "useAnim": true,
+    "fxMode": "live",
+    "fxActive": 5,
+    "missingFx": 0,
+    "missingMeshes": 0,
+    "intrusions": 0,
+    "useWater": false,
+    "flows": 0,
+    "flickers": 4,
+    "lanterns": 6,
+    "wind": "0.40@0.25",
+    "mist": "0.22",
+    "budgetOk": true,
+    "userMissing": 0,
+    "hotspotsLoaded": 4,
+    "hotspotsBenchSpawned": 4,
+    "hotspotsBenchIds": [
+      "hs-marm-portal",
+      "hs-marm-lantern-w",
+      "hs-marm-lantern-e",
+      "hs-marm-sakura-nw"
+    ]
+  },
+  "motion": {
+    "slug": "marmoreal",
+    "frames": 4,
+    "trace": {
+      "profile": "marmoreal-original",
+      "backdrop": "paste(default)",
+      "animStatus": "ok",
+      "useAnim": true,
+      "fxMode": "live",
+      "fxActive": 5,
+      "missingFx": 0,
+      "missingMeshes": 0,
+      "intrusions": 0,
+      "useWater": false,
+      "flows": 0,
+      "flickers": 4,
+      "lanterns": 6,
+      "wind": "0.40@0.25",
+      "mist": "0.22",
+      "budgetOk": true,
+      "userMissing": 0,
+      "hotspotsLoaded": 4,
+      "hotspotsBenchSpawned": 4,
+      "hotspotsBenchIds": [
+        "hs-marm-portal",
+        "hs-marm-lantern-w",
+        "hs-marm-lantern-e",
+        "hs-marm-sakura-nw"
+      ]
+    },
+    "motion": {
+      "surroundMovingPxGe4": 53121,
+      "surroundMovingPxGe8": 27233,
+      "surroundMovingPctGe4": 4.364,
+      "surroundMovingPctGe8": 2.237,
+      "surroundMaxDiff": 111.33,
+      "surroundP99Diff": 13.0,
+      "surroundMeanDiff": 0.957,
+      "boardMeanDiff": 1.121,
+      "stepMeanDiffs": [
+        0.692,
+        0.579,
+        0.42
+      ]
+    },
+    "checks": {
+      "fx_zero_missing": true,
+      "meshes_zero_missing": true,
+      "zero_intrusions": true,
+      "live_motion_verified": true
+    },
+    "livePass": true,
+    "outputs": {
+      "gif": "live-K1-960x540.gif",
+      "diff": "live-motion-diff-960x540.jpg"
+    }
+  },
+  "primaryHotspots": {
+    "slug": "marmoreal",
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.863,
+    "playfieldP99Diff": 4.67,
+    "hotspots": [
+      {
+        "id": "hs-marm-portal",
+        "labelRu": "Портальная арка",
+        "screenUV": [
+          0.5,
+          0.1221
+        ],
+        "maxDiff": 174.67,
+        "activePxGe6": 3846,
+        "activePxGe12": 3066,
+        "visible": true
+      },
+      {
+        "id": "hs-marm-lantern-w",
+        "labelRu": "Западный фонарь",
+        "screenUV": [
+          0.1091,
+          0.5239
+        ],
+        "maxDiff": 126.67,
+        "activePxGe6": 5227,
+        "activePxGe12": 3339,
+        "visible": true
+      },
+      {
+        "id": "hs-marm-lantern-e",
+        "labelRu": "Восточный фонарь",
+        "screenUV": [
+          0.8909,
+          0.5239
+        ],
+        "maxDiff": 153.0,
+        "activePxGe6": 4601,
+        "activePxGe12": 2919,
+        "visible": true
+      },
+      {
+        "id": "hs-marm-sakura-nw",
+        "labelRu": "Крона сакуры",
+        "screenUV": [
+          0.0707,
+          0.285
+        ],
+        "maxDiff": 117.67,
+        "activePxGe6": 2475,
+        "activePxGe12": 1152,
+        "visible": true
+      }
+    ],
+    "hotspotPass": true,
+    "outputs": {
+      "hotspotsJpg": "bench-Hotspots-1920x1080.jpg",
+      "diffJpg": "hotspot-diff-960x540.jpg"
+    }
+  },
+  "comboHotspots": {
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 1.164,
+    "playfieldP99Diff": 8.67,
+    "hotspots": [
+      {
+        "id": "hs-marm-portal",
+        "comboBurst": "NS_Burst_GoldGlint",
+        "screenUV": [
+          0.5,
+          0.1221
+        ],
+        "maxDiff": 165.67,
+        "activePxGe6": 3652,
+        "activePxGe12": 2944,
+        "visible": true
+      },
+      {
+        "id": "hs-marm-lantern-w",
+        "comboBurst": "NS_Burst_GoldPulse",
+        "screenUV": [
+          0.1091,
+          0.5239
+        ],
+        "maxDiff": 185.33,
+        "activePxGe6": 10156,
+        "activePxGe12": 6934,
+        "visible": true
+      },
+      {
+        "id": "hs-marm-lantern-e",
+        "comboBurst": "NS_Burst_GoldGlint",
+        "screenUV": [
+          0.8909,
+          0.5239
+        ],
+        "maxDiff": 183.0,
+        "activePxGe6": 10135,
+        "activePxGe12": 6526,
+        "visible": true
+      },
+      {
+        "id": "hs-marm-sakura-nw",
+        "comboBurst": "NS_Burst_GoldGlint",
+        "screenUV": [
+          0.0707,
+          0.285
+        ],
+        "maxDiff": 183.0,
+        "activePxGe6": 4950,
+        "activePxGe12": 2655,
+        "visible": true
+      }
+    ],
+    "pass": true
+  },
+  "zoomout": {
+    "borderBlackFrac": {
+      "top": 0.0124,
+      "bottom": 0.0,
+      "left": 0.0135,
+      "right": 0.1133
+    },
+    "maxBorderBlackFrac": 0.1133,
+    "edgeGrad": {
+      "top": 2.7,
+      "bot": 0.63,
+      "left": 2.88,
+      "right": 2.81
+    },
+    "issues": [],
+    "pass": true
+  },
+  "audioRuntime": {
+    "seq": 8,
+    "action": "audioqa",
+    "ok": true,
+    "ms": 4004.3,
+    "errors": [],
+    "warnings": [],
+    "files": [
+      "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/marmoreal/ue5-audio-mix.wav"
+    ],
+    "mapKey": "MARMOREAL",
+    "musicKey": "MARMOREAL",
+    "theme": "MUS-MAP-MARMOREAL",
+    "musicL1Ok": true,
+    "musicL2Ok": true,
+    "musicL1Playing": true,
+    "musicL2Playing": true,
+    "ambBedsExpected": 1,
+    "ambBedsLoaded": 1,
+    "ambBedsPlaying": 1,
+    "ambSpotsTotal": 4,
+    "ambSpotsMissing": 0,
+    "hotspotsTotal": 4,
+    "raycastHits": 4,
+    "comboHits": 4,
+    "combatReactions": 1,
+    "sfxPlayed": 18,
+    "sfxMissing": 0,
+    "wavWritten": true,
+    "wavFile": "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/marmoreal/ue5-audio-mix.wav"
+  },
+  "audioWav": {
+    "exists": true,
+    "durationS": 4.01,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rmsDb": -26.2,
+    "tailRmsDb": -25.74,
+    "peakDb": -11.46,
+    "clipSamples": 0,
+    "dcOffset": 0.00015,
+    "lrDiffDb": 0.05,
+    "pass": true,
+    "issues": []
+  },
+  "engineLog": {
+    "logFound": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": []
+  }
+}

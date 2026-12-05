@@ -569,7 +569,8 @@ void DecodeSection(const TSharedPtr<FJsonObject>& Obj, FS08BoardMechanics& Out) 
     ParseSecretPassagesValue(Obj->TryGetField(TEXT("secretPassages")), Out);
   }
   const TSharedPtr<FJsonObject>* DoorsObj = nullptr;
-  if (Obj->TryGetObjectField(TEXT("doors"), DoorsObj) && DoorsObj && DoorsObj->IsValid()) {
+  if (Obj->HasTypedField<EJson::Object>(TEXT("doors")) && Obj->TryGetObjectField(TEXT("doors"), DoorsObj) &&
+      DoorsObj && DoorsObj->IsValid()) {
     ParseDoorsObject(*DoorsObj, Out.DoorState);
   }
   if (Obj->HasField(TEXT("highGroundArrows"))) {
@@ -654,7 +655,8 @@ void DecodeSection(const TSharedPtr<FJsonObject>& Obj, FS08BoardMechanics& Out) 
 void ApplyRuntimeStateOverlay(const TSharedPtr<FJsonObject>& StateObj, FS08BoardMechanics& Out) {
   if (!StateObj.IsValid()) return;
   const TSharedPtr<FJsonObject>* DoorsRt = nullptr;
-  if (StateObj->TryGetObjectField(TEXT("doors"), DoorsRt) && DoorsRt && DoorsRt->IsValid()) {
+  if (StateObj->HasTypedField<EJson::Object>(TEXT("doors")) && StateObj->TryGetObjectField(TEXT("doors"), DoorsRt) &&
+      DoorsRt && DoorsRt->IsValid()) {
     const TSharedPtr<FJsonObject>* ClosedMap = nullptr;
     if ((*DoorsRt)->TryGetObjectField(TEXT("closedDoorways"), ClosedMap) && ClosedMap && ClosedMap->IsValid()) {
       Out.DoorState.ClosedDoorwayIds.Reset();

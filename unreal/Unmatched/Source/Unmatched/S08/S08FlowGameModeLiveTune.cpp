@@ -6,14 +6,18 @@
 
 #include "S08BoardActor.h"
 #include "S08BoardArt.h"
+#include "S08Ambience.h"
+#include "S08AudioDirectorComponent.h"
 #include "S08FighterActor.h"
 #include "S08HeroLight.h"
 #include "S08LiveTune.h"
 #include "S08Render.h"
 #include "S08TraceLog.h"
+#include "Components/AudioComponent.h"
 #include "Dom/JsonObject.h"
 #include "Dom/JsonValue.h"
 #include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
 #include "HAL/FileManager.h"
 #include "HAL/IConsoleManager.h"
 #include "HAL/PlatformMisc.h"
@@ -236,6 +240,9 @@ void AS08FlowGameMode::RunLiveTune() {
     case FS08LiveTuneSession::EState::Shot:
       LiveTuneShotTick();
       return;
+    case FS08LiveTuneSession::EState::AudioQa:
+      LiveTuneAudioQaTick();
+      return;
     case FS08LiveTuneSession::EState::Idle:
     default:
       break;
@@ -317,6 +324,9 @@ void AS08FlowGameMode::LiveTuneHandleCommand(const FString& Path, int32 Seq) {
       LiveTuneHotspot(Cmd, Result);
       Result.bOk = Result.Errors.IsEmpty();
       LiveTuneWriteDone(Result);
+      return;
+    case ES08LiveAction::AudioQa:
+      LiveTuneStartAudioQa();
       return;
     default:
       Result.Errors.Add(TEXT("unknown action"));
@@ -400,6 +410,257 @@ void AS08FlowGameMode::LiveTuneHotspot(const FS08LiveCommand& Cmd, FS08LiveResul
   Result.Extra->SetStringField(TEXT("hotspot"), Mode);
   Result.Extra->SetNumberField(TEXT("spawned"), Spawned);
   Result.Extra->SetObjectField(TEXT("state"), LiveTuneState());
+}
+
+void AS08FlowGameMode::LiveTuneStartAudioQa() {
+  FS08LiveTuneSession& S = *LiveTune;
+  const FS08LiveCommand& Cmd = S.Cmd;
+  S.Files.Reset();
+  S.Warnings.Reset();
+  S.AudioQaErrors.Reset();
+  S.AudioQaMissingSpots.Reset();
+  S.AudioQaMissedHotspots.Reset();
+  S.AudioQaMissingSfx.Reset();
+  S.AudioQaStage = 0;
+  S.AudioQaStartElapsed = Elapsed;
+  S.AudioQaEndElapsed = Elapsed + FMath::Clamp(Cmd.AudioQaDurationS, 0.5f, 15.0f);
+  S.AudioQaRaycastHits = 0;
+  S.AudioQaComboHits = 0;
+  S.AudioQaCombatReactions = 0;
+  S.AudioQaSfxPlayed = 0;
+  S.bAudioQaMusicL1Ok = false;
+  S.bAudioQaMusicL2Ok = false;
+  S.bAudioQaMusicL1Playing = false;
+  S.bAudioQaMusicL2Playing = false;
+  S.AudioQaBedsExpected = 0;
+  S.AudioQaBedsLoaded = 0;
+  S.AudioQaBedsPlaying = 0;
+  S.AudioQaSpotsTotal = 0;
+  S.AudioQaHotspotsTotal = BoardActor ? BoardActor->GetDioramaHotspotCount() : 0;
+
+  if (!BoardActor || !AudioDirector) {
+    LiveTuneFinishAudioQa(false, TEXT("audioqa: missing BoardActor or AudioDirector"));
+    return;
+  }
+
+  // Ensure K1 overview camera is active for screen-space raycast testing.
+  BenchSetupView(TEXT("K1"), S.HeroId);
+
+  const FString ProfileId = BoardActor->GetArtProfileId();
+  S.AudioQaMapKey = S08Ambience::MapKeyOf(ProfileId);
+  if (S.AudioQaMapKey.IsEmpty()) {
+    S.AudioQaErrors.Add(FString::Printf(TEXT("MapKeyOf('%s') returned empty"), *ProfileId));
+    LiveTuneFinishAudioQa(false, S.AudioQaErrors[0]);
+    return;
+  }
+  S.AudioQaMusicKey = S08Ambience::MusicKeyOf(S.AudioQaMapKey);
+  S.AudioQaTheme = TEXT("MUS-MAP-") + S.AudioQaMusicKey;
+
+  // Optional silent-speaker live master submix WAV recording (AudioDirector mutes speakers while capturing PCM!).
+  if (!Cmd.AudioQaOutFile.IsEmpty()) {
+    IFileManager::Get().MakeDirectory(*FPaths::GetPath(Cmd.AudioQaOutFile), true);
+    IFileManager::Get().Delete(*Cmd.AudioQaOutFile, false, true, true);
+    AudioDirector->AudioRecordFile = Cmd.AudioQaOutFile;
+    AudioDirector->StartAudioRecording(NowMs());
+  }
+
+  // Start real match music & ambience through the exact live runtime path.
+  TArray<FString> Lines;
+  AudioDirector->AudioMapKey = S.AudioQaMapKey;
+  AudioDirector->Music.StartMatch(S.AudioQaMusicKey, NowMs(), Lines, /*bPlayIntro=*/false);
+  const FS08MusicMix InitMix = AudioDirector->Music.Mix(NowMs());
+  StartTheme(InitMix.Theme.IsEmpty() ? S.AudioQaTheme : InitMix.Theme);
+  S.bAudioQaMusicL1Ok = AudioDirector->MusicL1 != nullptr;
+  S.bAudioQaMusicL2Ok = AudioDirector->MusicL2 != nullptr;
+
+  const FS08AmbPlan Plan = S08Ambience::PlanFor(S.AudioQaMapKey);
+  S.AudioQaBedsExpected = Plan.Beds.Num();
+  S.AudioQaSpotsTotal = Plan.Spots.Num();
+  StartAmbience(S.AudioQaMapKey, Lines);
+  S.AudioQaBedsLoaded = AudioDirector->AmbBeds.Num();
+
+  // Verify every scheduled ambient spot resolves to a valid loaded USoundBase in UE5.
+  for (const FS08AmbSpot& Spot : Plan.Spots) {
+    const FString Path = AudioDirector->CueSound.PickVariant(Spot.BankId);
+    if (Path.IsEmpty() || !AudioDirector->LoadAudio(Path)) {
+      S.AudioQaMissingSpots.AddUnique(Spot.BankId);
+    }
+  }
+  WriteCueLines(Lines);
+
+  // Reset hotspot runtime bursts & tap state before live raycast testing.
+  BoardActor->ClearBenchHotspots();
+  S.State = FS08LiveTuneSession::EState::AudioQa;
+}
+
+void AS08FlowGameMode::LiveTuneAudioQaTick() {
+  FS08LiveTuneSession& S = *LiveTune;
+  if (!BoardActor || !AudioDirector) {
+    LiveTuneFinishAudioQa(false, TEXT("audioqa: lost BoardActor or AudioDirector"));
+    return;
+  }
+  const float RelS = Elapsed - S.AudioQaStartElapsed;
+
+  // Helper: project every hotspot's real 3D Loc to screen -> deproject back to camera ray -> TryClickDioramaHotspotRay!
+  auto RunRaycastRound = [&](bool bExpectCombo, bool bRecordMisses) {
+    APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
+    if (!PC) {
+      S.AudioQaErrors.Add(TEXT("no PlayerController for raycast"));
+      return;
+    }
+    const FS08DioramaHotspotSet& Set = BoardActor->GetDioramaHotspotsRuntime().Set;
+    BoardActor->ClearBenchHotspots();
+    for (const FS08DioramaHotspotSpec& H : Set.Hotspots) {
+      FVector2D ScreenPos = FVector2D::ZeroVector;
+      FVector Origin = FVector::ZeroVector;
+      FVector Dir = FVector::ZeroVector;
+      const bool bProj = PC->ProjectWorldLocationToScreen(H.Loc, ScreenPos, /*bPlayerViewportRelative=*/false);
+      const bool bDeproj = bProj && PC->DeprojectScreenPositionToWorld(ScreenPos.X, ScreenPos.Y, Origin, Dir);
+      if (!bDeproj) {
+        if (bRecordMisses) S.AudioQaMissedHotspots.AddUnique(H.Id + TEXT("(deproj)"));
+        continue;
+      }
+      const FS08DioramaClickResult ClickRes =
+          BoardActor->TryClickDioramaHotspotRay(Origin, Dir, static_cast<double>(Elapsed), /*bReducedMotion=*/false);
+      if (ClickRes.bHit && ClickRes.bTriggered && ClickRes.HotspotId == H.Id) {
+        if (!bExpectCombo && bRecordMisses) ++S.AudioQaRaycastHits;
+        if (bExpectCombo && ClickRes.bCombo) ++S.AudioQaComboHits;
+        for (const FS08DioramaSfxEvent& Sfx : ClickRes.SfxEvents) {
+          if (Sfx.DelayS <= 0.0f && !Sfx.BankId.IsEmpty()) {
+            PlayBankSfx(Sfx.BankId, TEXT("SFX"), TEXT("diorama-qa"), Sfx.GainMul);
+            ++S.AudioQaSfxPlayed;
+            if (!AudioDirector->LoadAudio(AudioDirector->CueSound.PickVariant(Sfx.BankId))) {
+              S.AudioQaMissingSfx.AddUnique(Sfx.BankId);
+            }
+          }
+        }
+      } else if (bRecordMisses) {
+        S.AudioQaMissedHotspots.AddUnique(FString::Printf(
+            TEXT("%s(hit=%d,trig=%d,blkF=%d,blkC=%d,got=%s)"), *H.Id, ClickRes.bHit ? 1 : 0,
+            ClickRes.bTriggered ? 1 : 0, ClickRes.bBlockedByFrame ? 1 : 0, ClickRes.bBlockedByCooldown ? 1 : 0,
+            *ClickRes.HotspotId));
+      }
+    }
+  };
+
+  if (S.AudioQaStage == 0 && RelS >= 0.35f) {
+    // Check live playback state of Music & Ambience beds after real engine audio ticks.
+    S.bAudioQaMusicL1Playing = AudioDirector->MusicL1 && AudioDirector->MusicL1->IsPlaying();
+    S.bAudioQaMusicL2Playing = AudioDirector->MusicL2 && AudioDirector->MusicL2->IsPlaying();
+    int32 PlayingBeds = 0;
+    for (const TObjectPtr<UAudioComponent>& Bed : AudioDirector->AmbBeds) {
+      if (Bed && Bed->IsPlaying()) ++PlayingBeds;
+    }
+    S.AudioQaBedsPlaying = PlayingBeds;
+    RunRaycastRound(/*bExpectCombo=*/false, /*bRecordMisses=*/true);  // Tap 1 on all 4 hotspots
+    S.AudioQaStage = 1;
+  } else if (S.AudioQaStage == 1 && RelS >= 1.05f) {
+    RunRaycastRound(/*bExpectCombo=*/false, /*bRecordMisses=*/false);  // Tap 2 on all 4 hotspots (>= 0.45s debounce)
+    S.AudioQaStage = 2;
+  } else if (S.AudioQaStage == 2 && RelS >= 1.75f) {
+    RunRaycastRound(/*bExpectCombo=*/true, /*bRecordMisses=*/false);  // Tap 3 -> COMBO + secondary SFX + chain!
+    S.AudioQaStage = 3;
+  } else if (S.AudioQaStage == 3 && RelS >= 2.55f) {
+    // Exercise combat reactivity (heavy hit + lethal KO).
+    BoardActor->ClearBenchHotspots();
+    TArray<FS08DioramaSfxEvent> CombatSfx;
+    BoardActor->NotifyDioramaCombatImpact(FVector::ZeroVector, 4, /*bLethal=*/false, static_cast<double>(Elapsed),
+                                          /*bReducedMotion=*/false, CombatSfx);
+    S.AudioQaCombatReactions += CombatSfx.Num();
+    for (const FS08DioramaSfxEvent& Sfx : CombatSfx) {
+      if (!Sfx.BankId.IsEmpty()) {
+        PlayBankSfx(Sfx.BankId, TEXT("SFX"), TEXT("diorama-combat-qa"), Sfx.GainMul);
+        ++S.AudioQaSfxPlayed;
+        if (!AudioDirector->LoadAudio(AudioDirector->CueSound.PickVariant(Sfx.BankId))) {
+          S.AudioQaMissingSfx.AddUnique(Sfx.BankId);
+        }
+      }
+    }
+    CombatSfx.Reset();
+    BoardActor->NotifyDioramaCombatImpact(FVector::ZeroVector, 5, /*bLethal=*/true, static_cast<double>(Elapsed),
+                                          /*bReducedMotion=*/false, CombatSfx);
+    S.AudioQaStage = 4;
+  }
+
+  if (Elapsed >= S.AudioQaEndElapsed) {
+    LiveTuneFinishAudioQa(true, FString());
+  }
+}
+
+void AS08FlowGameMode::LiveTuneFinishAudioQa(bool bOk, const FString& Error) {
+  FS08LiveTuneSession& S = *LiveTune;
+  const FS08LiveCommand& Cmd = S.Cmd;
+  if (AudioDirector) {
+    AudioDirector->StopAmbienceBedsAndEvictPerMatch();
+    US08AudioDirectorComponent::DestroyAudioComp(AudioDirector->MusicL1);
+    US08AudioDirectorComponent::DestroyAudioComp(AudioDirector->MusicL2);
+    if (AudioDirector->bAudioRecording) {
+      AudioDirector->StopAudioRecording(TEXT("audioqa"), NowMs());
+    }
+  }
+  if (BoardActor) {
+    BoardActor->ClearBenchHotspots();
+  }
+  const bool bWavWritten = !Cmd.AudioQaOutFile.IsEmpty() && FPaths::FileExists(Cmd.AudioQaOutFile);
+  if (bWavWritten) S.Files.Add(Cmd.AudioQaOutFile);
+
+  TArray<FString> Errors = S.AudioQaErrors;
+  if (!Error.IsEmpty()) Errors.Add(Error);
+  if (!S.bAudioQaMusicL1Ok || !S.bAudioQaMusicL2Ok) {
+    Errors.Add(FString::Printf(TEXT("music layers missing (L1=%d L2=%d)"), S.bAudioQaMusicL1Ok ? 1 : 0,
+                               S.bAudioQaMusicL2Ok ? 1 : 0));
+  }
+  if (S.AudioQaBedsLoaded != S.AudioQaBedsExpected) {
+    Errors.Add(FString::Printf(TEXT("ambience beds loaded %d != expected %d"), S.AudioQaBedsLoaded,
+                               S.AudioQaBedsExpected));
+  }
+  if (!S.AudioQaMissingSpots.IsEmpty()) {
+    Errors.Add(TEXT("missing ambience spots: ") + FString::Join(S.AudioQaMissingSpots, TEXT(",")));
+  }
+  if (S.AudioQaRaycastHits != S.AudioQaHotspotsTotal) {
+    Errors.Add(FString::Printf(TEXT("raycast hits %d/%d missed=%s"), S.AudioQaRaycastHits, S.AudioQaHotspotsTotal,
+                               *FString::Join(S.AudioQaMissedHotspots, TEXT(","))));
+  }
+  if (S.AudioQaComboHits != S.AudioQaHotspotsTotal) {
+    Errors.Add(FString::Printf(TEXT("combo hits %d/%d"), S.AudioQaComboHits, S.AudioQaHotspotsTotal));
+  }
+  if (!S.AudioQaMissingSfx.IsEmpty()) {
+    Errors.Add(TEXT("missing SFX banks: ") + FString::Join(S.AudioQaMissingSfx, TEXT(",")));
+  }
+  if (!Cmd.AudioQaOutFile.IsEmpty() && !bWavWritten) {
+    Errors.Add(TEXT("audio WAV recording was not written: ") + Cmd.AudioQaOutFile);
+  }
+
+  FS08LiveResult Result;
+  Result.Seq = Cmd.Seq;
+  Result.Action = S08LiveActionName(ES08LiveAction::AudioQa);
+  Result.bOk = bOk && Errors.IsEmpty();
+  Result.Errors = Errors;
+  Result.Warnings = S.Warnings;
+  Result.Files = S.Files;
+  Result.Extra = MakeShared<FJsonObject>();
+  Result.Extra->SetStringField(TEXT("mapKey"), S.AudioQaMapKey);
+  Result.Extra->SetStringField(TEXT("musicKey"), S.AudioQaMusicKey);
+  Result.Extra->SetStringField(TEXT("theme"), S.AudioQaTheme);
+  Result.Extra->SetBoolField(TEXT("musicL1Ok"), S.bAudioQaMusicL1Ok);
+  Result.Extra->SetBoolField(TEXT("musicL2Ok"), S.bAudioQaMusicL2Ok);
+  Result.Extra->SetBoolField(TEXT("musicL1Playing"), S.bAudioQaMusicL1Playing);
+  Result.Extra->SetBoolField(TEXT("musicL2Playing"), S.bAudioQaMusicL2Playing);
+  Result.Extra->SetNumberField(TEXT("ambBedsExpected"), S.AudioQaBedsExpected);
+  Result.Extra->SetNumberField(TEXT("ambBedsLoaded"), S.AudioQaBedsLoaded);
+  Result.Extra->SetNumberField(TEXT("ambBedsPlaying"), S.AudioQaBedsPlaying);
+  Result.Extra->SetNumberField(TEXT("ambSpotsTotal"), S.AudioQaSpotsTotal);
+  Result.Extra->SetNumberField(TEXT("ambSpotsMissing"), S.AudioQaMissingSpots.Num());
+  Result.Extra->SetNumberField(TEXT("hotspotsTotal"), S.AudioQaHotspotsTotal);
+  Result.Extra->SetNumberField(TEXT("raycastHits"), S.AudioQaRaycastHits);
+  Result.Extra->SetNumberField(TEXT("comboHits"), S.AudioQaComboHits);
+  Result.Extra->SetNumberField(TEXT("combatReactions"), S.AudioQaCombatReactions);
+  Result.Extra->SetNumberField(TEXT("sfxPlayed"), S.AudioQaSfxPlayed);
+  Result.Extra->SetNumberField(TEXT("sfxMissing"), S.AudioQaMissingSfx.Num());
+  Result.Extra->SetBoolField(TEXT("wavWritten"), bWavWritten);
+  Result.Extra->SetStringField(TEXT("wavFile"), Cmd.AudioQaOutFile);
+  S.State = FS08LiveTuneSession::EState::Idle;
+  LiveTuneWriteDone(Result);
 }
 
 void AS08FlowGameMode::LiveTuneStartShot() {

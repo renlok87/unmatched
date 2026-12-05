@@ -1,0 +1,820 @@
+{
+  "schema": "unmatched.qa-visual-audio-audit/1",
+  "auditor": "qa-visual-auditor-a",
+  "passDir": "docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-1",
+  "mapsAudited": [
+    "marmoreal",
+    "sarpedon",
+    "baskerville-manor",
+    "sherwood-forest",
+    "soho",
+    "azuchi-castle",
+    "venice",
+    "globe-theatre",
+    "yukon",
+    "yukon-1900",
+    "heorot",
+    "hanging-gardens",
+    "king-solomons-mine",
+    "raptor-paddock",
+    "t-rex-paddock"
+  ],
+  "inspectionCoverage": {
+    "contactSheetsInspected": [
+      "sheet_k1_all29.jpg",
+      "sheet_k1x065_zoomout_all29.jpg",
+      "sheet_k2x1p6_zoom_all29.jpg",
+      "sheet_k2x2p5_closeup_all29.jpg",
+      "sheet_hotspots_primary_all29.jpg",
+      "sheet_hotspots_combo_all29.jpg",
+      "sheet_hotspot_combo_diffs_all29.jpg",
+      "sheet_motion_all29.jpg"
+    ],
+    "fullResMapsInspected": 15,
+    "fullResViewsPerMap": [
+      "bench-K1-1920x1080.jpg",
+      "bench-K1x0p65-1920x1080.jpg",
+      "bench-K2x1p6-1920x1080.jpg",
+      "bench-K2x2p5-1920x1080.jpg",
+      "bench-Hotspots-Combo-1920x1080.jpg",
+      "hotspot-combo-diff-960x540.jpg",
+      "live-motion-diff-960x540.jpg"
+    ],
+    "extraPrimaryDiffsInspected": [
+      "yukon-1900",
+      "venice",
+      "baskerville-manor",
+      "sarpedon",
+      "heorot",
+      "raptor-paddock"
+    ],
+    "audioAndCodeAudited": [
+      "qa-pass-1/<slug>/qa-map-report.json",
+      "qa-pass-1/<slug>/ue5-audio-mix.wav",
+      "qa-pass-1/<slug>/ue5-engine.log",
+      "docs/art-pipeline/map-vfx-interactivity-29/map-vfx-specs.json",
+      "unreal/Unmatched/Source/Unmatched/S08/S08Ambience.cpp",
+      "unreal/Unmatched/Source/Unmatched/S08/S08BoardModel.cpp",
+      "unreal/Unmatched/Source/Unmatched/S08/S08FlowGameModeLiveTune.cpp",
+      "unreal/Unmatched/Config/ArtBoards/S08ArtBoardProfiles.json",
+      "tools/art/concept_paste/build_universal_concept_paste.py"
+    ]
+  },
+  "systemicFindings": [
+    {
+      "id": "SYS-01",
+      "severity": "P0",
+      "category": "visual.zoomout",
+      "affectedMaps": [
+        "sherwood-forest",
+        "soho",
+        "azuchi-castle",
+        "venice",
+        "king-solomons-mine",
+        "raptor-paddock",
+        "t-rex-paddock",
+        "baskerville-manor",
+        "globe-theatre",
+        "yukon",
+        "yukon-1900",
+        "heorot",
+        "hanging-gardens"
+      ],
+      "title": "Universal ConceptPaste UV-clamp barcode smear bands across all 13 non-anchor paste maps (invisible to black-border metric)",
+      "rootCause": "tools/art/concept_paste/build_universal_concept_paste.py (L1367, L1633-1670) builds plateB (2688x1512) by edge-clamping + gaussian blurring a 1920x1080 source image, and S08ArtBoardProfiles.json sets outside='clamp' (unlike marmoreal-original which uses outside='clip' + true outpainted plateB). Because edge-clamped streaks have low gradient (edgeGrad 0.24-0.56) and 0% black pixels, automated zoomout checks falsely passed all 13 maps. On 5 maps (sherwood-forest, soho, king-solomons-mine, raptor-paddock, t-rex-paddock) smear bands invade even DEFAULT K1 (1.0x), and on 7+ maps they invade K2x1.6 gameplay zoom.",
+      "suggestedFix": "Generatively outpaint all 13 ConceptPlateB source plates to full 2688x1512 (covering rectB=[-384,-216,2688,1512] with true art, like Marmoreal), remove pure edge-clamp padding in build_universal_concept_paste.py, and add a low-edgeGrad / 1D-streak detector to the QA zoomout gate so smeared borders fail CI."
+    },
+    {
+      "id": "SYS-02",
+      "severity": "P0",
+      "category": "engine.log",
+      "affectedMaps": [
+        "azuchi-castle",
+        "venice",
+        "globe-theatre",
+        "yukon",
+        "yukon-1900",
+        "heorot",
+        "hanging-gardens",
+        "king-solomons-mine",
+        "raptor-paddock",
+        "t-rex-paddock"
+      ],
+      "title": "LogJson Error ('Json Value of type Array used as a Object') on frame [1] for all 10 non-core maps",
+      "rootCause": "unreal/Unmatched/Source/Unmatched/S08/S08BoardModel.cpp:199 calls DoorsField->AsObject() without verifying DoorsField->Type == EJson::Object. All 24 generated QA fixtures (_fixtures/<slug>.json) serialize state.boardState.doors as [] (JSON Array) instead of {} (JSON Object, as in S08BenchSoho.json); same for fog and tokens.",
+      "suggestedFix": "In S08BoardModel.cpp:198-199 replace DoorsField->AsObject() with const TSharedPtr<FJsonObject>* DoorsPtr = nullptr; if (Board->TryGetObjectField(TEXT(\"doors\"), DoorsPtr) && DoorsPtr && DoorsPtr->IsValid()) ...; and fix the QA fixture generator to emit doors:{}, fog:{}, tokens:{} matching backend schema."
+    },
+    {
+      "id": "SYS-03",
+      "severity": "P1",
+      "category": "visual.combo",
+      "affectedMaps": [
+        "baskerville-manor",
+        "soho",
+        "yukon",
+        "yukon-1900",
+        "heorot",
+        "hanging-gardens",
+        "raptor-paddock",
+        "t-rex-paddock"
+      ],
+      "title": "NS_Burst_SmokePuff (MI_Diorama_SoftSmoke) renders near-invisible or muddy (maxDiff 36-66) across 8 maps",
+      "rootCause": "MI_Diorama_SoftSmoke opacity/emissive/particle density in NS_Burst_SmokePuff is too faint against both bright highlights (fireplace mantel, lanterns) and dark surrounds (Soho streets, T-Rex puddle/SUV), producing maxDiff=36-66 that is unreadable without diff overlays.",
+      "suggestedFix": "Boost NS_Burst_SmokePuff sprite alpha curve, rim-lit contrast, initial velocity spread, and burst particle count (30 -> 48), and replace SmokePuff with thematically appropriate bursts on water/fire/electric hotspots."
+    },
+    {
+      "id": "SYS-04",
+      "severity": "P1",
+      "category": "audio.mix",
+      "affectedMaps": [
+        "soho",
+        "yukon",
+        "sherwood-forest",
+        "yukon-1900",
+        "raptor-paddock",
+        "heorot",
+        "baskerville-manor",
+        "sarpedon",
+        "t-rex-paddock",
+        "king-solomons-mine"
+      ],
+      "title": "5.29 dB cross-map loudness spread (-30.62 to -25.33 dB RMS) and right-channel stereo skew up to 2.59 dB",
+      "rootCause": "MUS-MAP-SHERWOODFOREST (sherwood-forest -30.25, yukon -30.50, yukon-1900 -30.13) and SOHO (-30.62) run 3-5.3 dB quieter than SARPEDON-backed maps (raptor-paddock -25.33, heorot -25.76). Meanwhile AMB-BASKERVILLEMANOR-THUNDER (fired 2x in baskerville-manor combo and 1x in t-rex-paddock) and MUS-MAP-SARPEDON skew heavily to the Right channel (baskerville-manor L-R=-2.58 dB, peaking -4.0 dB at 2.5s; sarpedon -1.35 dB; t-rex-paddock -1.28 dB; king-solomons-mine -1.06 dB).",
+      "suggestedFix": "Loudness-normalize all 5 MUS-MAP-* stems and AMB-* beds to a uniform -27.5 +/- 1.0 dB RMS / -11.5 dB peak target (bringing SHERWOODFOREST & SOHO up ~2.5 dB and attenuating RAPTORPADDOCK/HEOROT/AMB-DIORAMA-JUNGLE/WINTER by ~2 dB), and balance stereo L/R (< 0.5 dB delta) on SW_AMB_BASKERVILLEMANOR_THUNDER_* and SW_MUS_MAP_SARPEDON_*."
+    }
+  ],
+  "summaryCounts": {
+    "P0": 18,
+    "P1": 41,
+    "P2": 15,
+    "total": 74
+  },
+  "bugs": [
+    {
+      "id": "A-MARM-01",
+      "severity": "P1",
+      "map": "marmoreal",
+      "category": "visual.combo",
+      "title": "Combo light pulse leaks heavily across playfield (brdDiff=1.385), side lanterns clip viewport edges, and west lantern combo fires pink petals instead of spark",
+      "evidence": "marmoreal/hotspot-combo-diff-960x540.jpg shows entire top corners and board surface lit magenta (brdDiff=1.385, highest in Maps 1-15) from hs-marm-portal comboAllLights=true; hs-marm-lantern-w (uv=[0.0428,0.5239]) and hs-marm-lantern-e (uv=[0.9572,0.5239]) clip left/right viewport edges; hs-marm-lantern-w combo uses NS_Burst_SakuraGust + AMB-MARMOREAL-PETALS contradicting noteRu ('перекидывает искру прямо на восточный фонарь'); hs-marm-lantern-e combo GoldGlint is weak (maxDiff=57.67) and drowned out by lantern glare in bench-Hotspots-Combo-1920x1080.jpg; hs-marm-portal bursts low on steps (loc=[0,-395,30]) below the archway.",
+      "suggestedFix": "Reduce combo pulse radius/intensity multiplier for lantern-nw/ne/w/e so boardMeanDiff stays <0.85; shift hs-marm-lantern-w/e inward ~25uu or clamp burst scale near viewport edges; switch hs-marm-lantern-w combo burst to NS_Burst_SparkFlare with warm amber spark SFX; raise hs-marm-portal Z/Y slightly onto the archway doorway and boost hs-marm-lantern-e GoldGlint visibility."
+    },
+    {
+      "id": "A-MARM-02",
+      "severity": "P1",
+      "map": "marmoreal",
+      "category": "visual.closeup",
+      "title": "Visible horizontal texture seam & diagonal stretch artifact beside NW corner of board frame",
+      "evidence": "marmoreal/bench-K2x1p6-1920x1080.jpg (x=28%-37%, y=12%-14%, immediately left of NW corner bracket) and top-left of bench-K2x2p5-1920x1080.jpg show a ruler-straight horizontal seam across the petal-strewn stone walkway with diagonally stretched smear stripes above it.",
+      "suggestedFix": "Inspect T_Marmoreal_ConceptPlateA/B and SM_ConceptSheet relief UV unwrap around NW frame corner (-FRAME_HX, -FRAME_HY) and repaint/re-project the transition between upper steps and side stone walkway without UV pinch."
+    },
+    {
+      "id": "A-MARM-03",
+      "severity": "P2",
+      "map": "marmoreal",
+      "category": "audio.sfx",
+      "title": "Duplicate primary SFX on stone lanterns and identical primary/combo burst on Sakura Canopy",
+      "evidence": "map-vfx-specs.json: hs-marm-lantern-w and hs-marm-lantern-e both use primary DIO-LANTERN-CLINK + NS_Burst_SparkFlare; hs-marm-sakura-nw uses NS_Burst_SakuraGust for both primary and 3-tap combo.",
+      "suggestedFix": "Differentiate hs-marm-lantern-w/e primary SFX (e.g. DIO-TORCH-FLARE on one) and give hs-marm-sakura-nw combo a distinct golden-petal burst accent."
+    },
+    {
+      "id": "A-SARP-01",
+      "severity": "P0",
+      "map": "sarpedon",
+      "category": "visual.zoomout",
+      "title": "Razor-sharp straight island/tray cutoff over flat ocean void on all 4 edges at K1x0.65 AND visible at default K1, plus floating detached shards",
+      "evidence": "sarpedon/bench-K1x0p65-1920x1080.jpg shows SM_Env_S_Island terminating in razor-sharp straight edges directly into flat blue ocean on top-right (x=72%-76%, y=0%-22%), top-left (x=0%-12%, y=0%-20%), bottom-left (floating detached rock/paper shard at x=0%-8%, y=65%-80%), and bottom-right (ship stern hanging over flat sea + detached shard at x=90%, y=85%). The top-right straight island cutoff is clearly visible even in default sarpedon/bench-K1-1920x1080.jpg! Waterfall also cuts off abruptly at bottom edge. Automated zoomout QA passed (borderBlackFrac=0.0654).",
+      "suggestedFix": "Extend SM_Env_S_Island coastline mesh with natural sloped cliffs/reefs + shoreline surf foam extending beyond K1x0.65 frustum bounds on all 4 sides, remove the detached floating outer debris meshes at SW/SE, and blend the waterfall base into a 3D splash pool + ocean foam plane."
+    },
+    {
+      "id": "A-SARP-02",
+      "severity": "P1",
+      "map": "sarpedon",
+      "category": "visual.combo",
+      "title": "Ship Bow Deck hotspot bursts off-target on closed hull broadside wall; stern lantern and waterfall bursts clip viewport edges",
+      "evidence": "sarpedon/hotspot-combo-diff-960x540.jpg & bench-Hotspots-Combo-1920x1080.jpg: hs-sarp-bow-deck ('Ship Bow Deck & Chain', loc=[565,-185,130], uv=[0.883,0.228]) spawns over the closed red wooden broadside cannon-port wall with no chain visible (and its combo SFX DIO-SHIP-BELL duplicates hs-sarp-ship-bell primary SFX); hs-sarp-ship-bell (uv=[0.966,0.643]) clips the far-right viewport edge; hs-sarp-waterfall (uv=[0.414,0.929]) clips the bottom edge and renders grey-white spheres floating over the bottom wooden frame border.",
+      "suggestedFix": "Retarget hs-sarp-bow-deck to actual upper deck rigging/mast or cannon port (with matching label/SFX, replacing duplicate DIO-SHIP-BELL combo with AMB-SARPEDON-CHAIN or DIO-WOOD-CREAK); nudge hs-sarp-ship-bell ~25uu inward; move hs-sarp-waterfall Z/Y onto the cascade face below the board frame and tune WaterSplash sprite size/alpha."
+    },
+    {
+      "id": "A-SARP-03",
+      "severity": "P1",
+      "map": "sarpedon",
+      "category": "audio.mix",
+      "title": "Noticeable stereo L/R imbalance (lrDiffDb=1.35 dB, right-heavy)",
+      "evidence": "sarpedon/qa-map-report.json & ue5-audio-mix.wav: L_rms=-28.86 dB vs R_rms=-27.51 dB (L-R=-1.35 dB), skewing to -2.2 dB at 2.0s and -4.0 dB at 3.5s.",
+      "suggestedFix": "Audit and center-balance stereo L/R gain (<0.5 dB delta) on SW_MUS_MAP_SARPEDON_L1/L2 and the 5 AMB-SARPEDON-* beds (especially BED/FALLS/FIRE)."
+    },
+    {
+      "id": "A-SARP-04",
+      "severity": "P2",
+      "map": "sarpedon",
+      "category": "visual.vfx",
+      "title": "4 layout intrusions logged in trace and flat black X-card artifact on SW wooden post in K2x1.6",
+      "evidence": "sarpedon/qa-map-report.json trace.intrusions=4 (live.trace.log shows scene-island, scene-piles, scene-frameband overMap=1); sarpedon/bench-K2x1p6-1920x1080.jpg bottom-left (x=9%, y=90%) shows a flat black X-shaped silhouette on top of the SW palisade post near the red pots.",
+      "suggestedFix": "Verify scene-island/piles Z clearance under board playfield and tag intentional under-board carrier meshes so intrusion count is 0; inspect SW post top cap material/mesh for inverted normals or unmasked alpha card."
+    },
+    {
+      "id": "A-BASK-01",
+      "severity": "P1",
+      "map": "baskerville-manor",
+      "category": "visual.zoomout",
+      "title": "Severe UV-clamp smear bands on all 4 borders at K1x0.65 and visible on left border at K2x1.6",
+      "evidence": "baskerville-manor/bench-K1x0p65-1920x1080.jpg shows 8%-12% thick smeared bands on all 4 edges (top wall sconce stretches into a vertical yellow smudge pillar; left/right/bottom cobblestone & foliage smear to frame edges; edgeGrad=0.25-0.42). Left border smear (x=0%-4%) is also visible in bench-K2x1p6-1920x1080.jpg.",
+      "suggestedFix": "Outpaint T_BaskervilleManor_ConceptPlateB to true 2688x1512 artwork covering rectB without edge clamping (see SYS-01)."
+    },
+    {
+      "id": "A-BASK-02",
+      "severity": "P1",
+      "map": "baskerville-manor",
+      "category": "audio.mix",
+      "title": "Severe stereo L/R channel imbalance (lrDiffDb=2.59 dB, right channel nearly 2x power of left)",
+      "evidence": "baskerville-manor/qa-map-report.json & ue5-audio-mix.wav: L_rms=-29.53 dB vs R_rms=-26.95 dB (L-R=-2.58 dB, worst stereo skew of Maps 1-15). Windowed WAV analysis shows balanced start (0.5s:+0.9 dB, 1.0s:+0.4 dB) then severe right-channel spike at 1.5s:-2.1 dB, 2.0s:-3.3 dB, 2.5s:-4.0 dB, 3.0s:-2.7 dB right when Tap-3 combo fires AMB-BASKERVILLEMANOR-THUNDER twice.",
+      "suggestedFix": "Re-master SW_AMB_BASKERVILLEMANOR_THUNDER_01..03 (and verify SW_AMB_BASKERVILLEMANOR_HOUND_*) to center-balanced stereo (<0.5 dB L/R delta), and remove duplicate THUNDER trigger across two combos."
+    },
+    {
+      "id": "A-BASK-03",
+      "severity": "P1",
+      "map": "baskerville-manor",
+      "category": "visual.combo",
+      "title": "Near-invisible fireplace SmokePuff combo (maxDiff=53.7), misplaced interior chimney smoke, and jarring icy-blue FrostMist over oak staircase",
+      "evidence": "baskerville-manor/bench-Hotspots-Combo-1920x1080.jpg & hotspot-combo-diff-960x540.jpg: hs-bask-fireplace combo (NS_Burst_SmokePuff, maxDiff=53.67) is barely visible over bright marble mantle; hs-bask-stairs combo spawns vivid cyan-blue FrostMist cartoon puffs over warm brown indoor oak stairs; live-motion-diff-960x540.jpg shows amb-bask-chimney (loc=[-195,-405,55]) puffing smoke up through an interior cutaway wall where no exterior chimney exists.",
+      "suggestedFix": "Upgrade hs-bask-fireplace combo to a high-contrast warm ember/soot swirl or intensified SmokePuff; tint hs-bask-stairs combo burst to pale desaturated spectral mist/dust instead of saturated cyan; relocate or remove amb-bask-chimney (keep amb-bask-hearth embers inside the firebox)."
+    },
+    {
+      "id": "A-BASK-04",
+      "severity": "P2",
+      "map": "baskerville-manor",
+      "category": "audio.sfx",
+      "title": "Duplicate combo SFX (AMB-BASKERVILLEMANOR-THUNDER x2) and primary SFX repeated as combo secondary on Hound",
+      "evidence": "map-vfx-specs.json: both hs-bask-fireplace combo and hs-bask-hound combo use AMB-BASKERVILLEMANOR-THUNDER; hs-bask-hound repeats primary AMB-BASKERVILLEMANOR-HOUND as combo secondarySfxBankId.",
+      "suggestedFix": "Give hs-bask-fireplace combo a distinct roaring hearth/bellows SFX (DIO-CHIMNEY-PUFF or DIO-TORCH-FLARE) so THUNDER belongs exclusively to the outdoor garden Hound lightning combo."
+    },
+    {
+      "id": "A-BASK-05",
+      "severity": "P2",
+      "map": "baskerville-manor",
+      "category": "visual.vfx",
+      "title": "Low ambient motion (0.69%) and spec-vs-runtime wind discrepancy (windAllowed=false vs runtime wind=0.34@0.24)",
+      "evidence": "baskerville-manor/qa-map-report.json: surroundMovingPctGe4=0.69%, trace.wind='0.34@0.24', whereas map-vfx-specs.json sets windAllowed=false (build_universal_concept_paste.py:99 sets windMode='foliage').",
+      "suggestedFix": "Sync map-vfx-specs.json windAllowed=true for the outdoor moor tree (masked strictly to west garden foliage) and slightly increase rain streak visibility / hearth flicker so surround motion reaches >1.2%."
+    },
+    {
+      "id": "A-SHER-01",
+      "severity": "P0",
+      "map": "sherwood-forest",
+      "category": "visual.zoomout",
+      "title": "Severe UV-clamp barcode smear bands visible EVEN AT DEFAULT K1 (top & bottom edges), K2x1.6 (left edge), and all 4 edges at K1x0.65",
+      "evidence": "sherwood-forest/bench-K1-1920x1080.jpg shows glaring vertical smear bands along the entire top (y=0%-4%) and bottom (y=94%-100%, grass/water smeared vertically) at default 1.0x camera! bench-K2x1p6-1920x1080.jpg shows 6% horizontal smear band on the left edge (x=0%-6%). bench-K1x0p65-1920x1080.jpg shows massive 10%-15% smear bands wrapping all 4 edges (edgeGrad=0.39-0.44).",
+      "suggestedFix": "Outpaint T_SherwoodForest_ConceptPlateA/B cleanly beyond both K1 and K1x0.65 frustum bounds (rectB) and fix homography margin scaling so zero clamped pixels appear inside K1, K2x1.6, or K1x0.65 (see SYS-01)."
+    },
+    {
+      "id": "A-SHER-02",
+      "severity": "P1",
+      "map": "sherwood-forest",
+      "category": "visual.vfx",
+      "title": "Campfire ember emitter (amb-sher-camp-embers) misplaced directly onto center straw archery target",
+      "evidence": "sherwood-forest/live-motion-diff-960x540.jpg & bench-K1-1920x1080.jpg: amb-sher-camp-embers (loc=[45,-385,32], uv=[0.528,0.129]) emits rising orange fire sparks directly out of the bullseye of the middle straw archery target instead of the glowing campfire pit between the two wooden benches below it.",
+      "suggestedFix": "Shift amb-sher-camp-embers Y southward (e.g. loc=[90,-315,24]) onto the actual campfire between the lit benches, keeping hs-sher-targets on the straw targets."
+    },
+    {
+      "id": "A-SHER-03",
+      "severity": "P1",
+      "map": "sherwood-forest",
+      "category": "visual.combo",
+      "title": "3 of 4 combo bursts are identical yellow GoldGlint orbs, including on a babbling brook and a bird-flock oak tree",
+      "evidence": "sherwood-forest/bench-Hotspots-Combo-1920x1080.jpg & hotspot-combo-diff-960x540.jpg: hs-sher-targets, hs-sher-oak ('стайка лесных птиц'), and hs-sher-brook ('всплеск речной форели') all fire identical yellow NS_Burst_GoldGlint puffballs. hs-sher-brook's golden orb sits half-over the smeared bottom border (uv=[0.403,0.899]).",
+      "suggestedFix": "Change hs-sher-brook combo to vivid silver-blue NS_Burst_WaterSplash (shifted slightly onto clear water) and hs-sher-oak combo to NS_Burst_LeafFlurry (woodland canopy flurry), reserving GoldGlint for hs-sher-targets."
+    },
+    {
+      "id": "A-SHER-04",
+      "severity": "P2",
+      "map": "sherwood-forest",
+      "category": "audio.mix",
+      "title": "Quiet overall audio mix (-30.25 dB RMS) and primary SFX repeated as combo secondary on 2 hotspots",
+      "evidence": "sherwood-forest/qa-map-report.json: rmsDb=-30.25 dB, tailRmsDb=-29.74 dB, peakDb=-13.48 dB (~4.9 dB quieter than loudest maps). map-vfx-specs.json: hs-sher-targets repeats DIO-TARGET-THWACK and hs-sher-brook repeats DIO-WATER-SPLASH as secondary combo SFX.",
+      "suggestedFix": "Boost MUS-MAP-SHERWOODFOREST and AMB-SHERWOODFOREST-* gain by ~2.5 dB to match median -27.7 dB RMS (see SYS-04)."
+    },
+    {
+      "id": "A-SOHO-01",
+      "severity": "P0",
+      "map": "soho",
+      "category": "visual.zoomout",
+      "title": "Severe UV-clamp smear bands visible at DEFAULT K1 (bottom edge), massive 12% left-edge smear at K2x1.6, and all 4 edges at K1x0.65",
+      "evidence": "soho/bench-K1-1920x1080.jpg has a dark horizontal smeared strip across the bottom of the Thames (y=95%-100%); bench-K2x1p6-1920x1080.jpg has a glaring 12% horizontal UV-clamp blur band across the entire left side (x=0%-12%); bench-K1x0p65-1920x1080.jpg has huge smeared bands on all 4 sides (edgeGrad=0.27-0.56).",
+      "suggestedFix": "Outpaint T_Soho_ConceptPlateA/B cleanly across full rectB (including wider left/right Victorian street facades and extended southern Thames water) with zero edge clamping (see SYS-01)."
+    },
+    {
+      "id": "A-SOHO-02",
+      "severity": "P1",
+      "map": "soho",
+      "category": "visual.combo",
+      "title": "3 of 4 combo bursts use weak/invisible SmokePuff (lamp-w maxDiff=36.3 invisible!), off-target lamp-w placement, and right-edge clip on lamp-e",
+      "evidence": "soho/bench-Hotspots-Combo-1920x1080.jpg & hotspot-combo-diff-960x540.jpg: hs-soho-lamp-w combo (NS_Burst_SmokePuff, maxDiff=36.33 — weakest combo burst in Maps 1-15!) and hs-soho-lamp-e combo (maxDiff=59.0) are virtually invisible in the full-res screenshot. hs-soho-lamp-w (loc=[-508,15,35], r=30, uv=[0.150,0.491]) sits on a small stall/crate against the board frame rather than a west shopfront lamp; hs-soho-lamp-e (uv=[0.952,0.696]) clips the far-right viewport edge; hs-soho-rowboat spawns mud-grey SmokePuff over water.",
+      "suggestedFix": "Replace hs-soho-lamp-e combo with bright NS_Burst_SparkFlare (matching its own noteRu 'вспыхивает искрами') and nudge ~25uu inward; replace hs-soho-rowboat combo with crisp NS_Burst_WaterSplash/FrostMist fog; retarget hs-soho-lamp-w onto the actual west gaslamp/facade with r>=48 and a legible GoldGlint/SparkFlare combo."
+    },
+    {
+      "id": "A-SOHO-03",
+      "severity": "P1",
+      "map": "soho",
+      "category": "audio.sfx",
+      "title": "Thematic SFX mismatches on Soho tavern awning (chimney puff) and east gaslamp (primary/combo inverted)",
+      "evidence": "map-vfx-specs.json: hs-soho-tavern ('Victorian Tavern Awning') uses DIO-CHIMNEY-PUFF as primary SFX (and repeats it as combo secondary) even though the brick chimney smokestack is far away at top-right (uv=[0.65,0.03]). hs-soho-lamp-e ('East Corner Gaslamp') uses DIO-STEAM-HISS on primary tap and DIO-LANTERN-CLINK on 3-tap combo, contradicting noteRu ('вспыхивает искрами с шипением лондонского вентиля').",
+      "suggestedFix": "Assign DIO-WOOD-CREAK or DIO-LANTERN-CLINK to hs-soho-tavern primary; swap hs-soho-lamp-e so primary is DIO-LANTERN-CLINK and 3-tap combo climax is DIO-STEAM-HISS + DIO-TORCH-FLARE."
+    },
+    {
+      "id": "A-SOHO-04",
+      "severity": "P1",
+      "map": "soho",
+      "category": "audio.mix",
+      "title": "Quietest audio mix of all 15 maps (-30.62 dB RMS, -14.38 dB peak — 5.29 dB below loudest map)",
+      "evidence": "soho/qa-map-report.json & ue5-audio-mix.wav: rmsDb=-30.62 dB, tailRmsDb=-30.11 dB, peakDb=-14.38 dB, vs raptor-paddock (-25.33 dB RMS, -9.06 dB peak).",
+      "suggestedFix": "Raise MUS-MAP-SOHO and AMB-SOHO-BED/GASLAMP mix gain by +2.5 to +3.0 dB so Soho matches the ~-27.7 dB median loudness across maps (see SYS-04)."
+    },
+    {
+      "id": "A-AZU-01",
+      "severity": "P0",
+      "map": "azuchi-castle",
+      "category": "visual.zoomout",
+      "title": "Severe UV-clamp smear bands across 15% of K2x1.6 right border (pink sakura barcode!) and all 4 borders at K1x0.65",
+      "evidence": "azuchi-castle/bench-K2x1p6-1920x1080.jpg shows the SE sakura tree smeared horizontally into a glaring pink barcode across the entire right 15% (x=85%-100%) of the viewport! bench-K1x0p65-1920x1080.jpg shows massive 10%-14% smears on all 4 edges (watchtowers & sakura smeared up, green moss smeared across bottom moat; edgeGrad=0.31-0.38).",
+      "suggestedFix": "Outpaint T_AzuchiCastle_ConceptPlateB cleanly to full 2688x1512 artwork (extended moat water and castle walls) without edge clamping (see SYS-01)."
+    },
+    {
+      "id": "A-AZU-02",
+      "severity": "P0",
+      "map": "azuchi-castle",
+      "category": "engine.log",
+      "title": "UE5 LogJson Error ('Json Value of type Array used as a Object') on match load",
+      "evidence": "azuchi-castle/ue5-engine.log line 2039: '[2026.12.05-15.16.21:528][ 1]LogJson: Error: Json Value of type Array used as a Object.' caused by S08BoardModel.cpp:199 calling DoorsField->AsObject() on _fixtures/azuchi-castle.json doors:[].",
+      "suggestedFix": "Guard DoorsField type in S08BoardModel.cpp:199 and emit doors:{} in fixture generator (see SYS-02)."
+    },
+    {
+      "id": "A-AZU-03",
+      "severity": "P1",
+      "map": "azuchi-castle",
+      "category": "visual.vfx",
+      "title": "Castle moat water is dead frozen despite waterMode='canal', useWater=true, flows=2",
+      "evidence": "azuchi-castle/live-motion-diff-960x540.jpg shows virtually zero water motion across the entire dark blue south, west, and east castle moat (surPctGe4=0.949% comes almost solely from sakura petals and torii embers). In build_universal_concept_paste.py:118-139, aggressive thresholds (waterLumMax=0.24, waterBluePurityMin=0.38, waterErodePx=4) masked out the moat pixels.",
+      "suggestedFix": "Relax azuchi-castle water mask thresholds in build_universal_concept_paste.py (lower waterBluePurityMin to ~0.22, waterErodePx=2, waterYMinPx=875), verify non-zero B-channel moat mask in sheet_azuchi-castle_anim.jpg, and rebake T_AzuchiCastle_ConceptAnim."
+    },
+    {
+      "id": "A-AZU-04",
+      "severity": "P2",
+      "map": "azuchi-castle",
+      "category": "audio.sfx",
+      "title": "Duplicate primary/combo SFX (DIO-LANTERN-CLINK x2, DIO-ARCANE-CHIME x2), repeated SakuraGust burst, and tight 26uu hit radius on toro lanterns",
+      "evidence": "map-vfx-specs.json: hs-azu-toro-w and hs-azu-toro-e both use DIO-LANTERN-CLINK primary and very tight radiusUU=26.0; hs-azu-torii combo and hs-azu-toro-e combo both use DIO-ARCANE-CHIME; hs-azu-sakura-ne uses NS_Burst_SakuraGust for both primary and combo.",
+      "suggestedFix": "Differentiate one toro lantern primary SFX (e.g. DIO-TORCH-FLARE) and combo SFX (e.g. DIO-BELL-TOLL/DIO-GONG-SOFT); widen toro lantern radiusUU from 26 to ~38 where clear of board frame."
+    },
+    {
+      "id": "A-VEN-01",
+      "severity": "P0",
+      "map": "venice",
+      "category": "visual.zoomout",
+      "title": "Severe UV-clamp smear bands across 12% of K2x1.6 right border and all 4 borders at K1x0.65",
+      "evidence": "venice/bench-K2x1p6-1920x1080.jpg shows a glaring 12% horizontal orange-brown palazzo smear band across the entire right edge (x=88%-100%); bench-K1x0p65-1920x1080.jpg shows 10%-14% smear bands on all 4 edges (edgeGrad=0.27-0.42).",
+      "suggestedFix": "Outpaint T_Venice_ConceptPlateB cleanly to full 2688x1512 artwork (extended palazzos and Grand Canal water) without edge clamping (see SYS-01)."
+    },
+    {
+      "id": "A-VEN-02",
+      "severity": "P0",
+      "map": "venice",
+      "category": "engine.log",
+      "title": "UE5 LogJson Error ('Json Value of type Array used as a Object') on match load",
+      "evidence": "venice/ue5-engine.log: '[2026.12.05-15.17.00:643][ 1]LogJson: Error: Json Value of type Array used as a Object.' (see SYS-02).",
+      "suggestedFix": "Guard DoorsField type in S08BoardModel.cpp:199 and emit doors:{} in fixture generator (see SYS-02)."
+    },
+    {
+      "id": "A-VEN-03",
+      "severity": "P1",
+      "map": "venice",
+      "category": "visual.combo",
+      "title": "Bright GREEN forest leaves (NS_Burst_LeafFlurry) erupt from bare white Venetian marble bridge; other 3 combos are identical GoldGlint orbs",
+      "evidence": "venice/bench-Hotspots-Combo-1920x1080.jpg & hotspot-combo-diff-960x540.jpg: hs-ven-bridge combo ('вспорхнувшие с перил голуби') spawns NS_Burst_LeafFlurry (MI_Diorama_LeafPetal), rendering bright green woodland leaves flying off a white stone bridge over water! Meanwhile hs-ven-gondola, hs-ven-palazzo, and hs-ven-canal all use identical NS_Burst_GoldGlint yellow orb clouds; hs-ven-canal primary burst is also weak (maxDiff=56.0).",
+      "suggestedFix": "Create/tint a pale white/grey feather-flutter burst (or pale GoldPulse/SakuraPetal tinted desaturated ivory-grey) for hs-ven-bridge pigeons instead of green leaves, and vary the other 3 combos (e.g. WaterSplash crown on gondola or canal, SparkFlare on palazzo lantern)."
+    },
+    {
+      "id": "A-VEN-04",
+      "severity": "P1",
+      "map": "venice",
+      "category": "audio.sfx",
+      "title": "Duplicate primary SFX (DIO-WATER-SPLASH x2) and duplicate combo SFX (DIO-LUTE-CHORD x2)",
+      "evidence": "map-vfx-specs.json: hs-ven-gondola and hs-ven-canal both use DIO-WATER-SPLASH primary; hs-ven-gondola combo and hs-ven-palazzo combo both use DIO-LUTE-CHORD.",
+      "suggestedFix": "Assign DIO-WOOD-CREAK (oarlock/hull creak) to hs-ven-gondola primary and DIO-BELL-TOLL or DIO-TORCH-FLARE to hs-ven-palazzo combo so all 4 hotspots have distinct audio signatures."
+    },
+    {
+      "id": "A-GLOB-01",
+      "severity": "P1",
+      "map": "globe-theatre",
+      "category": "visual.zoomout",
+      "title": "Severe UV-clamp smear bands on all 4 borders at K1x0.65 and on right & bottom borders at K2x1.6",
+      "evidence": "globe-theatre/bench-K1x0p65-1920x1080.jpg shows 8%-12% smear bands on all 4 edges (grey roof tiles smeared left/right, cobblestones smeared down; edgeGrad=0.38-0.42); bench-K2x1p6-1920x1080.jpg shows smeared bands along right edge (x=93%-100%) and bottom edge (y=95%-100%).",
+      "suggestedFix": "Outpaint T_GlobeTheatre_ConceptPlateB cleanly to full 2688x1512 theater gallery/yard artwork without edge clamping (see SYS-01)."
+    },
+    {
+      "id": "A-GLOB-02",
+      "severity": "P0",
+      "map": "globe-theatre",
+      "category": "engine.log",
+      "title": "UE5 LogJson Error ('Json Value of type Array used as a Object') on match load",
+      "evidence": "globe-theatre/ue5-engine.log: '[2026.12.05-15.17.38:732][ 1]LogJson: Error: Json Value of type Array used as a Object.' (see SYS-02).",
+      "suggestedFix": "Guard DoorsField type in S08BoardModel.cpp:199 and emit doors:{} in fixture generator (see SYS-02)."
+    },
+    {
+      "id": "A-GLOB-03",
+      "severity": "P1",
+      "map": "globe-theatre",
+      "category": "visual.vfx",
+      "title": "Nearly frozen ambient surround (0.295% motion — lowest of Maps 1-15!) with missing emitters on NW/NE candelabras and NE wall sconce",
+      "evidence": "globe-theatre/live-motion-diff-960x540.jpg & qa-map-report.json: surroundMovingPctGe4=0.295%, surP99=1.67, surMax=57.0 (worst in Maps 1-15). Only 2 flickers/lanterns exist; amb-globe-sconce-n only animates the LEFT north wall sconce (right north sconce is dead), and NW/NE standing candelabras (x=16%/84%, y=35%) have zero embers or flame flicker.",
+      "suggestedFix": "Add ember/flicker motion to the symmetric NE wall sconce and NW/NE standing candelabras (and slightly raise amb-globe-stage-dust visibility/size) so ambient motion exceeds >=1.0% naturally across the full theater."
+    },
+    {
+      "id": "A-GLOB-04",
+      "severity": "P1",
+      "map": "globe-theatre",
+      "category": "visual.combo",
+      "title": "All 4 combo bursts are monotonous yellow orbs (3x GoldGlint + 1x GoldPulse) and hs-globe-props is misaligned left of the prop crates",
+      "evidence": "globe-theatre/bench-Hotspots-Combo-1920x1080.jpg & hotspot-combo-diff-960x540.jpg: all 4 hotspots emit nearly identical yellow-gold orb clouds. hs-globe-props (loc=[-290,385,20], uv=[0.281,0.907]) fires to the left of the wooden prop crate stack over coiled rope/empty floor (crates are at x=31%-37%).",
+      "suggestedFix": "Shift hs-globe-props X right by ~+75uu (x~=-215) directly onto the crate pile, and vary combo bursts (e.g. NS_Burst_SparkFlare on candelabras, intensified theater-dust SmokePuff on props)."
+    },
+    {
+      "id": "A-GLOB-05",
+      "severity": "P1",
+      "map": "globe-theatre",
+      "category": "audio.sfx",
+      "title": "Heavy SFX repetition: DIO-WOOD-CREAK used on 3 of 4 hotspots and DIO-LUTE-CHORD duplicated on 2 combos",
+      "evidence": "map-vfx-specs.json: DIO-WOOD-CREAK is used on hs-globe-stage primary, hs-globe-props primary, and hs-globe-balcony-w combo; DIO-LUTE-CHORD is used on both hs-globe-stage combo and hs-globe-balcony-e combo.",
+      "suggestedFix": "Use DIO-BELL-TOLL/DIO-GONG-SOFT (curtain-rise cue) on hs-globe-stage primary, DIO-TORCH-FLARE on hs-globe-balcony-w combo (matching noteRu 'пламя канделябра вспыхивает'), and reserve DIO-LUTE-CHORD for hs-globe-stage combo only."
+    },
+    {
+      "id": "A-YUK-01",
+      "severity": "P1",
+      "map": "yukon",
+      "category": "visual.zoomout",
+      "title": "Severe UV-clamp smear bands on all 4 borders at K1x0.65 (including blue river smearing horizontally left/right)",
+      "evidence": "yukon/bench-K1x0p65-1920x1080.jpg shows 8%-12% smeared bands on all 4 borders (snow/pines smeared vertically at bottom, blue river smeared horizontally off left & right edges; edgeGrad=0.24-0.37).",
+      "suggestedFix": "Outpaint T_Yukon_ConceptPlateB cleanly to full 2688x1512 winter forest & river artwork without edge clamping (see SYS-01)."
+    },
+    {
+      "id": "A-YUK-02",
+      "severity": "P0",
+      "map": "yukon",
+      "category": "engine.log",
+      "title": "UE5 LogJson Error ('Json Value of type Array used as a Object') on match load",
+      "evidence": "yukon/ue5-engine.log: '[2026.12.05-15.18.17:968][ 1]LogJson: Error: Json Value of type Array used as a Object.' (see SYS-02).",
+      "suggestedFix": "Guard DoorsField type in S08BoardModel.cpp:199 and emit doors:{} in fixture generator (see SYS-02)."
+    },
+    {
+      "id": "A-YUK-03",
+      "severity": "P1",
+      "map": "yukon",
+      "category": "visual.combo",
+      "title": "Campfire combo fires weak grey SmokePuff (maxDiff=53.3) with mismatched DIO-SNOW-CRUNCH SFX despite note describing fire sparks",
+      "evidence": "yukon/bench-Hotspots-Combo-1920x1080.jpg & map-vfx-specs.json: hs-yuk-camp-w ('Prospector Campfire') combo uses NS_Burst_SmokePuff (maxDiff=53.33, barely visible haze) and DIO-SNOW-CRUNCH (snow footsteps!) even though noteRu says 'Костёр взметает сноп искр в морозный воздух'.",
+      "suggestedFix": "Switch hs-yuk-camp-w combo burst to dramatic warm NS_Burst_SparkFlare or GoldGlint ember shower with DIO-CHIMNEY-PUFF / DIO-TORCH-FLARE SFX."
+    },
+    {
+      "id": "A-YUK-04",
+      "severity": "P2",
+      "map": "yukon",
+      "category": "audio.mix",
+      "title": "Very quiet mix (-30.50 dB RMS, 2nd quietest in Maps 1-15) and duplicate primary SFX (DIO-LANTERN-CLINK x2)",
+      "evidence": "yukon/qa-map-report.json: rmsDb=-30.50 dB, tailRmsDb=-30.00 dB, peakDb=-13.29 dB (-5.17 dB below raptor-paddock). Both hs-yuk-wagon and hs-yuk-tent-e use primary DIO-LANTERN-CLINK.",
+      "suggestedFix": "Boost MUS-MAP-SHERWOODFOREST + Yukon ambience bed gain ~2.5 dB (see SYS-04); change hs-yuk-wagon primary SFX to DIO-WOOD-CREAK."
+    },
+    {
+      "id": "A-YUK-05",
+      "severity": "P2",
+      "map": "yukon",
+      "category": "visual.vfx",
+      "title": "Covered wagon canvas roofs show noticeable flicker/motion bands; darkest K1 playfield (mapY=82.3); tight 30uu radius on east tent",
+      "evidence": "yukon/live-motion-diff-960x540.jpg & hotspot-combo-diff-960x540.jpg show pulsing motion bands across the white canvas canopies of both north (x=35%, y=12%) and east (x=92%, y=60%) covered wagons; K1 mapY=82.3 (darkest K1 playfield in Maps 1-15); hs-yuk-tent-e has radiusUU=30.0.",
+      "suggestedFix": "Exclude both white wagon canvas roofs from ConceptAnim wind mask and tame lantern-1/5 flicker amplitude over canvas; verify mapGrade calibration on Yukon playfield (+5% lift); widen hs-yuk-tent-e radiusUU to ~42."
+    },
+    {
+      "id": "A-Y19-01",
+      "severity": "P1",
+      "map": "yukon-1900",
+      "category": "visual.zoomout",
+      "title": "Severe UV-clamp smear bands on all 4 borders at K1x0.65",
+      "evidence": "yukon-1900/bench-K1x0p65-1920x1080.jpg shows 8%-12% smeared bands on all 4 edges (snow pines smeared down at bottom, mountains smeared up, blue river & woods smeared horizontally left/right; edgeGrad=0.33-0.39).",
+      "suggestedFix": "Outpaint T_Yukon1900_ConceptPlateB cleanly to full 2688x1512 artwork without edge clamping (see SYS-01)."
+    },
+    {
+      "id": "A-Y19-02",
+      "severity": "P0",
+      "map": "yukon-1900",
+      "category": "engine.log",
+      "title": "UE5 LogJson Error ('Json Value of type Array used as a Object') on match load",
+      "evidence": "yukon-1900/ue5-engine.log: '[2026.12.05-15.18.56:872][ 1]LogJson: Error: Json Value of type Array used as a Object.' (see SYS-02).",
+      "suggestedFix": "Guard DoorsField type in S08BoardModel.cpp:199 and emit doors:{} in fixture generator (see SYS-02)."
+    },
+    {
+      "id": "A-Y19-03",
+      "severity": "P1",
+      "map": "yukon-1900",
+      "category": "visual.vfx",
+      "title": "Prominent south river is 100% frozen, two burning fire barrels lack ember VFX, and chimney smoke erupts from cabin front porches/windows",
+      "evidence": "yukon-1900/live-motion-diff-960x540.jpg & qa-map-report.json: prominent blue river at y=82%-93% has waterMode='none', useWater=false, flows=0 (and no brook bed in S08Ambience.cpp); burning NW barrel (x=15%, y=22%) and SE barrel (x=87%, y=47%) have zero EmberRise VFX; amb-y19-chimney-nw and amb-y19-chimney-ne emit smoke straight out of front cabin windows/porches because neither cabin roof has a chimney.",
+      "suggestedFix": "Enable south-river waterMode in build_universal_concept_paste.py (mirroring yukon) + add AMB-SHERWOODFOREST-BROOK bed; replace misplaced porch ChimneySmoke emitters with NS_Diorama_EmberRise over the two actual glowing fire barrels (NW and SE)."
+    },
+    {
+      "id": "A-Y19-04",
+      "severity": "P1",
+      "map": "yukon-1900",
+      "category": "visual.combo",
+      "title": "Invisible primary SmokePuff bursts on cabin-nw (maxDiff=47.0) and trestle (maxDiff=52.3); minehead plays DIO-LANTERN-CLINK with no lantern on trestle",
+      "evidence": "yukon-1900/bench-Hotspots-1920x1080.jpg & hotspot-diff-960x540.jpg: hs-y19-cabin-nw (maxDiff=47.0) and hs-y19-trestle (maxDiff=52.33) are completely invisible to the eye in the full-res render. hs-y19-minehead (uv=[0.921,0.369]) sits on a dark wooden rail headframe with no lantern (glowing barrel/lantern post is below at x=87%, y=47%) yet plays DIO-LANTERN-CLINK. Also DIO-GOLD-CLINK and DIO-STEAM-HISS are recycled across hotspots.",
+      "suggestedFix": "Boost NS_Burst_SmokePuff visibility (see SYS-03) or switch hs-y19-cabin-nw primary to warm GoldGlint/window flash; assign mechanical DIO-WOOD-CREAK or AMB-SARPEDON-CHAIN to hs-y19-minehead primary (or move hotspot onto SE fire barrel with DIO-TORCH-FLARE)."
+    },
+    {
+      "id": "A-Y19-05",
+      "severity": "P1",
+      "map": "yukon-1900",
+      "category": "audio.mix",
+      "title": "Captured WAV truncated to 2.99s (vs 3.61s on other maps) and quiet mix (-30.13 dB RMS)",
+      "evidence": "yukon-1900/qa-map-report.json & ue5-audio-mix.wav: durationS=2.99s (0.62s shorter than 3.58-3.63s standard despite audioqa running 3619.4 ms), cutting off the final 0.6s combat-reaction tail; rmsDb=-30.13 dB, tailRmsDb=-29.52 dB.",
+      "suggestedFix": "Flush AudioDirector submix recorder buffer cleanly before StopAudioRecording in S08FlowGameModeLiveTune.cpp:595 so full 3.6s PCM is written; boost MUS-MAP-SHERWOODFOREST + winter bed mix gain ~2.5 dB (see SYS-04)."
+    },
+    {
+      "id": "A-Y19-06",
+      "severity": "P2",
+      "map": "yukon-1900",
+      "category": "audio.ambience",
+      "title": "Missing river ambience bed despite prominent visible southern river (unlike Yukon)",
+      "evidence": "S08Ambience.cpp:77-81 & map-vfx-specs.json: YUKON1900 only plays AMB-DIORAMA-WINTER (omitting AMB-SHERWOODFOREST-BROOK that YUKON uses) even though yukon-1900/bench-K1-1920x1080.jpg shows the same full-width blue mountain river running across the entire southern border.",
+      "suggestedFix": "Add AMB-SHERWOODFOREST-BROOK (or subtle icy stream bed) to YUKON1900 Plan.Beds in S08Ambience.cpp and map-vfx-specs.json alongside enabling southern river water flow."
+    },
+    {
+      "id": "A-HEO-01",
+      "severity": "P1",
+      "map": "heorot",
+      "category": "visual.zoomout",
+      "title": "Severe UV-clamp smear bands on all 4 borders at K1x0.65",
+      "evidence": "heorot/bench-K1x0p65-1920x1080.jpg shows 8%-10% smeared bands on all 4 edges (snowy pines smeared vertically top & bottom, Viking timber wall and blue fjord smeared horizontally left & right; edgeGrad=0.37-0.47).",
+      "suggestedFix": "Outpaint T_Heorot_ConceptPlateB cleanly to full 2688x1512 artwork without edge clamping (see SYS-01)."
+    },
+    {
+      "id": "A-HEO-02",
+      "severity": "P0",
+      "map": "heorot",
+      "category": "engine.log",
+      "title": "UE5 LogJson Error ('Json Value of type Array used as a Object') on match load",
+      "evidence": "heorot/ue5-engine.log: '[2026.12.05-15.19.37:000][ 1]LogJson: Error: Json Value of type Array used as a Object.' (see SYS-02).",
+      "suggestedFix": "Guard DoorsField type in S08BoardModel.cpp:199 and emit doors:{} in fixture generator (see SYS-02)."
+    },
+    {
+      "id": "A-HEO-03",
+      "severity": "P1",
+      "map": "heorot",
+      "category": "visual.combo",
+      "title": "Inverted thematic combo bursts: icy cyan FrostMist erupts from roaring orange fire pit (brazier-e) while Frozen Fjord gets near-invisible grey SmokePuff",
+      "evidence": "heorot/bench-Hotspots-Combo-1920x1080.jpg & hotspot-combo-diff-960x540.jpg: hs-heo-brazier-e (blazing orange fire cauldron at x=92%, y=56%) fires a bright icy cyan-blue NS_Burst_FrostMist cloud (maxDiff=189.33), while hs-heo-fjord ('Frozen Fjord Ice') fires a faint near-invisible grey NS_Burst_SmokePuff (maxDiff=59.0). hs-heo-brazier-w combo (NS_Burst_SmokePuff, maxDiff=55.0) is also near-invisible.",
+      "suggestedFix": "Swap combo bursts so hs-heo-fjord fires icy cyan NS_Burst_FrostMist and hs-heo-brazier-e fires intense warm fire/ember NS_Burst_SparkFlare or GoldPulse; replace hs-heo-brazier-w faint SmokePuff with warm ember flare."
+    },
+    {
+      "id": "A-HEO-04",
+      "severity": "P1",
+      "map": "heorot",
+      "category": "audio.sfx",
+      "title": "3 of 4 primary SFX identical (DIO-TORCH-FLARE x3) plus thematic mismatches (glass DIO-LANTERN-CLINK on open fire pit, DIO-DINO-RUMBLE on Norse brazier)",
+      "evidence": "map-vfx-specs.json: hs-heo-bonfire, hs-heo-brazier-w, and hs-heo-brazier-e all share primary DIO-TORCH-FLARE + NS_Burst_SparkFlare; hs-heo-brazier-w combo uses DIO-LANTERN-CLINK (no glass lantern exists on this Viking fire pit); hs-heo-brazier-e combo uses Jurassic DIO-DINO-RUMBLE.",
+      "suggestedFix": "Differentiate the 3 fire pits (e.g. DIO-TORCH-FLARE, DIO-CHIMNEY-PUFF/hearth crackle, DIO-WOOD-CREAK/shield knock) and replace DIO-LANTERN-CLINK on brazier-w combo with DIO-TORCH-FLARE/DIO-WAR-HORN."
+    },
+    {
+      "id": "A-HEO-05",
+      "severity": "P2",
+      "map": "heorot",
+      "category": "visual.vfx",
+      "title": "West Viking fire pit (brazier-w) missing EmberRise ambient VFX unlike symmetric north & east fire pits",
+      "evidence": "heorot/live-motion-diff-960x540.jpg: amb-heo-bonfire-n and amb-heo-brazier-e both emit rising embers, whereas the west fire pit (x=9%, y=49%) has no EmberRise emitter.",
+      "suggestedFix": "Add an NS_Diorama_EmberRise ambient emitter at loc=[-570,15,35] over the west Viking fire cauldron."
+    },
+    {
+      "id": "A-HEO-06",
+      "severity": "P2",
+      "map": "heorot",
+      "category": "audio.mix",
+      "title": "Loud mix outlier (-25.76 dB RMS, -9.20 dB peak — 2nd loudest in Maps 1-15, +4.86 dB above Soho)",
+      "evidence": "heorot/qa-map-report.json & ue5-audio-mix.wav: rmsDb=-25.76 dB, tailRmsDb=-25.25 dB, peakDb=-9.20 dB (AMB-DIORAMA-WINTER + AMB-SARPEDON-FIRE-FORT + MUS-MAP-SARPEDON stack hot).",
+      "suggestedFix": "Attenuate Heorot ambience bed stack / MUS-MAP-SARPEDON gain by ~2 dB to align with -27.7 dB median across maps (see SYS-04)."
+    },
+    {
+      "id": "A-HG-01",
+      "severity": "P1",
+      "map": "hanging-gardens",
+      "category": "visual.zoomout",
+      "title": "Severe UV-clamp smear bands on all 4 borders at K1x0.65 (including south waterfall cutoff into blurred smear)",
+      "evidence": "hanging-gardens/bench-K1x0p65-1920x1080.jpg shows 8%-10% smear bands on all 4 edges (colonnade smeared up, south waterfall & pool smeared down, side pools & foliage smeared left/right; edgeGrad=0.28-0.35).",
+      "suggestedFix": "Outpaint T_HangingGardens_ConceptPlateB cleanly to full 2688x1512 Babylonian terrace artwork without edge clamping (see SYS-01)."
+    },
+    {
+      "id": "A-HG-02",
+      "severity": "P0",
+      "map": "hanging-gardens",
+      "category": "engine.log",
+      "title": "UE5 LogJson Error ('Json Value of type Array used as a Object') on match load",
+      "evidence": "hanging-gardens/ue5-engine.log: '[2026.12.05-15.20.16:471][ 1]LogJson: Error: Json Value of type Array used as a Object.' (see SYS-02).",
+      "suggestedFix": "Guard DoorsField type in S08BoardModel.cpp:199 and emit doors:{} in fixture generator (see SYS-02)."
+    },
+    {
+      "id": "A-HG-03",
+      "severity": "P1",
+      "map": "hanging-gardens",
+      "category": "visual.vfx",
+      "title": "Stone planter island & steps in west reflecting pool wobble under water/wind mask; symmetric SW fire brazier lacks EmberRise emitter",
+      "evidence": "hanging-gardens/live-motion-diff-960x540.jpg: solid stone steps/pedestal of the west topiary island (x=7%-15%, y=48%-72%) and adjacent pavement distort heavily in the motion diff (garden-cascade flow rectPx=[-80,40,2080,1040] spans the whole plate without excluding the stone islands), while actual mid-pool water on west & east sides is mostly static. Also SW corner brazier (x=4%, y=85%) lacks the EmberRise emitter that SE brazier has.",
+      "suggestedFix": "Add waterExcludeRects/windExcludeRects in build_universal_concept_paste.py for both west & east stone planter pedestals and columns, refine water mask to animate the actual side pools, and add an EmberRise emitter on the SW corner brazier."
+    },
+    {
+      "id": "A-HG-04",
+      "severity": "P1",
+      "map": "hanging-gardens",
+      "category": "audio.sfx",
+      "title": "3 of 4 combo SFX are identical (DIO-ARCANE-CHIME x3) and 2 of 4 primaries are identical (DIO-WATER-SPLASH x2)",
+      "evidence": "map-vfx-specs.json: hs-hg-ishtar, hs-hg-brazier-e (flaming brazier!), and hs-hg-oasis (water pool!) all play DIO-ARCANE-CHIME on 3-tap combo; hs-hg-terrace-w and hs-hg-oasis both play DIO-WATER-SPLASH on primary tap.",
+      "suggestedFix": "Assign DIO-CHIMNEY-PUFF or DIO-TORCH-FLARE to hs-hg-brazier-e combo, DIO-LEAF-GUST or AMB-SHERWOODFOREST-BROOK accent to hs-hg-oasis combo, and keep DIO-ARCANE-CHIME exclusively on hs-hg-ishtar."
+    },
+    {
+      "id": "A-HG-05",
+      "severity": "P1",
+      "map": "hanging-gardens",
+      "category": "visual.combo",
+      "title": "Near-invisible SE brazier SmokePuff (maxDiff=48.0) clips far-right edge; Terrace Waterfall fires green leaves from quiet open pool",
+      "evidence": "hanging-gardens/bench-Hotspots-Combo-1920x1080.jpg & hotspot-combo-diff-960x540.jpg: hs-hg-brazier-e combo (NS_Burst_SmokePuff, maxDiff=48.0, uv=[0.961,0.853]) is barely visible and clips the right viewport border; hs-hg-terrace-w (uv=[0.103,0.514]) fires green NS_Burst_LeafFlurry straight out of the blue reflecting pool (the actual stepped waterfall at x~5% is cropped outside K1).",
+      "suggestedFix": "Replace hs-hg-brazier-e combo with golden incense/ember NS_Burst_GoldPulse shifted ~20uu inward; rename/retarget hs-hg-terrace-w to West Reflecting Pool / Palm Island with WaterSplash combo or move target onto the visible palm canopy."
+    },
+    {
+      "id": "A-HG-06",
+      "severity": "P2",
+      "map": "hanging-gardens",
+      "category": "visual.closeup",
+      "title": "Borderline low adjacent zone color contrast on east playfield (minAdjZoneDE76=24.49, gray vs yellow-light)",
+      "evidence": "hanging-gardens/qa-map-report.json: k1Metrics.minAdjZoneDE76=24.49 (gray-yellow-light), visible in bench-K1-1920x1080.jpg east middle spaces.",
+      "suggestedFix": "Slightly increase saturation/warmth separation between pale-yellow and light-gray zone tints on Hanging Gardens."
+    },
+    {
+      "id": "A-KSM-01",
+      "severity": "P0",
+      "map": "king-solomons-mine",
+      "category": "visual.zoomout",
+      "title": "Glaring vertical white barcode smear band across bottom 12% EVEN AT DEFAULT K1, plus K2x1.6 bottom/left and all 4 edges at K1x0.65",
+      "evidence": "king-solomons-mine/bench-K1-1920x1080.jpg bottom 12% (y=88%-100%): shimmering white reflection dots on the underground lake abruptly freeze into razor-straight vertical white barcode streaks right inside default 1.0x K1! Same vertical barcode streaks appear across the bottom of bench-K2x1p6-1920x1080.jpg (plus 6% left-edge smear), and all 4 edges show massive 10%-14% smears in bench-K1x0p65-1920x1080.jpg (edgeGrad=0.32-0.36).",
+      "suggestedFix": "Outpaint T_KingSolomonsMine_ConceptPlateA/B cleanly across full southern underground lake & cavern walls (covering both K1 and rectB without any edge clamping; see SYS-01)."
+    },
+    {
+      "id": "A-KSM-02",
+      "severity": "P0",
+      "map": "king-solomons-mine",
+      "category": "engine.log",
+      "title": "UE5 LogJson Error ('Json Value of type Array used as a Object') on match load",
+      "evidence": "king-solomons-mine/ue5-engine.log: '[2026.12.05-15.20.55:917][ 1]LogJson: Error: Json Value of type Array used as a Object.' (see SYS-02).",
+      "suggestedFix": "Guard DoorsField type in S08BoardModel.cpp:199 and emit doors:{} in fixture generator (see SYS-02)."
+    },
+    {
+      "id": "A-KSM-03",
+      "severity": "P1",
+      "map": "king-solomons-mine",
+      "category": "visual.vfx",
+      "title": "Huge subterranean lake occupying bottom 20% of screen is 100% dead frozen (surPctGe4=0.433%, 2nd lowest of Maps 1-15)",
+      "evidence": "king-solomons-mine/live-motion-diff-960x540.jpg & qa-map-report.json: waterMode='none', useWater=false, flows=0, surroundMovingPctGe4=0.433% (surP99=2.67). Only sparse amb-ksm-lake-mist particles drift over a completely static dark lake surface.",
+      "suggestedFix": "Enable south-river/lake waterMode in build_universal_concept_paste.py for king-solomons-mine (waterYMinPx~860) to animate subtle subterranean ripples and glistening reflections across the lake."
+    },
+    {
+      "id": "A-KSM-04",
+      "severity": "P1",
+      "map": "king-solomons-mine",
+      "category": "visual.combo",
+      "title": "West crystal combo WaterSplash (maxDiff=72.3) washes out over blinding cyan glow; giant southern underground lake has zero hotspot",
+      "evidence": "king-solomons-mine/bench-Hotspots-Combo-1920x1080.jpg & hotspot-combo-diff-960x540.jpg: hs-ksm-grotto-w combo (NS_Burst_WaterSplash, maxDiff=72.33) is visually drowned out against the already pure-white/cyan emissive crystal basin, while both side hotspots target tiny twin crystal clusters leaving the huge southern lake non-interactive.",
+      "suggestedFix": "Move one crystal pool hotspot (e.g. hs-ksm-pool-e) onto the southern subterranean lake (loc=[0,360,12]) with a dramatic cyan-gold WaterSplash ripple burst, and give hs-ksm-grotto-w a high-contrast ArcanePulse/GoldPulse burst visible above the bright crystal core."
+    },
+    {
+      "id": "A-KSM-05",
+      "severity": "P2",
+      "map": "king-solomons-mine",
+      "category": "audio.sfx",
+      "title": "Heavy SFX recycling across the 4 hotspots (DIO-ARCANE-CHIME x3, DIO-GOLD-CLINK x2, DIO-WATER-SPLASH x2)",
+      "evidence": "map-vfx-specs.json: DIO-ARCANE-CHIME is used on vault combo, grotto-w primary, and grotto-w combo secondary; DIO-GOLD-CLINK on vault primary & pool-e combo; DIO-WATER-SPLASH on grotto-w combo & pool-e primary.",
+      "suggestedFix": "Assign distinct cavern/mine banks (e.g. AMB-SARPEDON-CHAIN / DIO-ICE-CRACK crystal chime / DIO-CHIMNEY-PUFF cavern draft) so each of the 4 hotspots has unique primary & combo SFX."
+    },
+    {
+      "id": "A-KSM-06",
+      "severity": "P2",
+      "map": "king-solomons-mine",
+      "category": "audio.mix",
+      "title": "Moderate stereo L/R imbalance (lrDiffDb=1.06 dB right-heavy) and darkest K2 playfield (K2 mapY=81.3)",
+      "evidence": "king-solomons-mine/qa-map-report.json & ue5-audio-mix.wav: L_rms=-28.27 dB vs R_rms=-27.20 dB (L-R=-1.06 dB, peaking -4.6 dB at 3.5s from MUS-MAP-SARPEDON); k2Metrics.mapY=81.3 (darkest K2 playfield in Maps 1-15).",
+      "suggestedFix": "Center-balance SW_MUS_MAP_SARPEDON_* stereo L/R (see SYS-04) and lift K2 playfield exposure/albedo slightly (+5-8%) if needed."
+    },
+    {
+      "id": "A-RAP-01",
+      "severity": "P0",
+      "map": "raptor-paddock",
+      "category": "visual.zoomout",
+      "title": "Severe UV-clamp smear bands peeking into default K1, 11% right-edge barcode smear at K2x1.6, and 10%-14% smears on all 4 edges at K1x0.65",
+      "evidence": "raptor-paddock/bench-K1-1920x1080.jpg shows smeared borders at top (y=0%-3%) and far-right (x=98%-100%); bench-K2x1p6-1920x1080.jpg shows a glaring 11% horizontal green barcode smear on the right edge (x=89%-100%) and top edge (y=0%-5%); bench-K1x0p65-1920x1080.jpg shows massive 10%-14% smears on all 4 sides (edgeGrad=0.34-0.44).",
+      "suggestedFix": "Outpaint T_RaptorPaddock_ConceptPlateA/B cleanly to full 2688x1512 dense jungle canopy without edge clamping (see SYS-01)."
+    },
+    {
+      "id": "A-RAP-02",
+      "severity": "P0",
+      "map": "raptor-paddock",
+      "category": "engine.log",
+      "title": "UE5 LogJson Error ('Json Value of type Array used as a Object') on match load",
+      "evidence": "raptor-paddock/ue5-engine.log: '[2026.12.05-15.21.35:217][ 1]LogJson: Error: Json Value of type Array used as a Object.' (see SYS-02).",
+      "suggestedFix": "Guard DoorsField type in S08BoardModel.cpp:199 and emit doors:{} in fixture generator (see SYS-02)."
+    },
+    {
+      "id": "A-RAP-03",
+      "severity": "P1",
+      "map": "raptor-paddock",
+      "category": "visual.closeup",
+      "title": "Razor-sharp horizontal texture discontinuity/seam slicing straight through the NE orange concrete gatehouse at K2x2.5 & K2x1.6",
+      "evidence": "raptor-paddock/bench-K2x2p5-1920x1080.jpg (x=70%-84%, y=30%, directly aligned with the top wooden board frame line) and bench-K2x1p6-1920x1080.jpg show a ruler-straight horizontal cut/offset slicing right across the bright orange-lit concrete archway pillar and surrounding palms.",
+      "suggestedFix": "Fix the SM_ConceptSheet_Compact relief-strip seam / UV-split discontinuity along the +Y/-Y frame boundary line (-FRAME_HY) in build_universal_concept_paste.py and rebake SM_ConceptSheet_Compact / T_RaptorPaddock_ConceptPlateA."
+    },
+    {
+      "id": "A-RAP-04",
+      "severity": "P1",
+      "map": "raptor-paddock",
+      "category": "visual.combo",
+      "title": "Severe thematic burst mismatches: WaterSplash on dry ferns (jungle-s), green leaves from red electric beacon (fence-e), weak SmokePuff (fence-w), and washed-out bunker flare",
+      "evidence": "raptor-paddock/bench-Hotspots-Combo-1920x1080.jpg & hotspot-combo-diff-960x540.jpg: hs-rap-jungle-s ('Jungle Undergrowth' on dry fern leaves) fires a grey-blue NS_Burst_WaterSplash blob; hs-rap-fence-e ('NE Warning Gate' electric fence red alarm beacon) bursts bright green oak leaves (NS_Burst_LeafFlurry) out of the red lamp bulb; hs-rap-fence-w combo (NS_Burst_SmokePuff, maxDiff=62.0) is weak/muddy; hs-rap-bunker combo (SparkFlare) washes out over the pure-white blown-out bunker floodlight; 3 of 4 primary bursts are identical NS_Burst_ElectricZap.",
+      "suggestedFix": "Swap bursts: give hs-rap-fence-e combo CrimsonZap/ElectricZap (matching its red warning beacon!), give hs-rap-jungle-s combo intense LeafFlurry + CrimsonOmen eyes/predator flare instead of WaterSplash, boost hs-rap-fence-w combo to ElectricZap/SparkFlare, and tone down bunker floodlight highlight so its burst reads clearly."
+    },
+    {
+      "id": "A-RAP-05",
+      "severity": "P1",
+      "map": "raptor-paddock",
+      "category": "audio.sfx",
+      "title": "Extensive SFX duplication across all 4 hotspots (DIO-ELECTRIC-ZAP x3, DIO-DINO-RUMBLE x2 combo, DIO-LEAF-GUST x2)",
+      "evidence": "map-vfx-specs.json: DIO-ELECTRIC-ZAP is used on fence-w primary, fence-e primary, and bunker combo; DIO-DINO-RUMBLE is used on both fence-w combo and jungle-s combo; DIO-LEAF-GUST is used on jungle-s primary and fence-e combo.",
+      "suggestedFix": "Differentiate fence-e primary (e.g. DIO-NEON-BUZZ or DIO-KLAXON-BEEP alarm) and fence-w combo (e.g. AMB-BASKERVILLEMANOR-THUNDER or DIO-STEAM-HISS) so DIO-DINO-RUMBLE is unique to jungle-s predator ambush."
+    },
+    {
+      "id": "A-RAP-06",
+      "severity": "P1",
+      "map": "raptor-paddock",
+      "category": "audio.mix",
+      "title": "Loudest audio mix across Maps 1-15 (-25.33 dB RMS, -9.06 dB peak — +5.29 dB louder than Soho)",
+      "evidence": "raptor-paddock/qa-map-report.json & ue5-audio-mix.wav: rmsDb=-25.33 dB, tailRmsDb=-24.82 dB, peakDb=-9.06 dB (loudest map in slice, >5 dB above Soho/Yukon/Sherwood).",
+      "suggestedFix": "Attenuate AMB-DIORAMA-JUNGLE and MUS-MAP-SARPEDON gain by ~2.0-2.5 dB to align with -27.7 dB median across maps (see SYS-04)."
+    },
+    {
+      "id": "A-RAP-07",
+      "severity": "P2",
+      "map": "raptor-paddock",
+      "category": "visual.vfx",
+      "title": "Low ambient motion (0.615%) for a jungle rainstorm and lowest adjacent zone color contrast of Maps 1-15 (minAdjZoneDE76=23.22, beige-gray)",
+      "evidence": "raptor-paddock/qa-map-report.json & live-motion-diff-960x540.jpg: surroundMovingPctGe4=0.615% (surP99=3.0) with faint rain streaks; k1Metrics.minAdjZoneDE76=23.22 (biege-gray on SW playfield circles).",
+      "suggestedFix": "Increase RainStreaks opacity/spawn slightly so tropical rain reads vividly (>1.2% motion), and increase hue/value separation between beige and gray zones on Raptor Paddock."
+    },
+    {
+      "id": "A-TREX-01",
+      "severity": "P0",
+      "map": "t-rex-paddock",
+      "category": "visual.zoomout",
+      "title": "UV-clamp smear band visible along bottom edge EVEN AT DEFAULT K1 (y=96%-100%) and 10%-12% top/bottom smear bands at K1x0.65",
+      "evidence": "t-rex-paddock/bench-K1-1920x1080.jpg shows a smeared grey vertical streak band across the bottom of the asphalt road (y=96%-100%); bench-K1x0p65-1920x1080.jpg shows 10%-12% smeared bands across the full bottom & top edges (edgeGrad top=0.47, bot=0.41) plus 3%-4% left/right edge smears.",
+      "suggestedFix": "Outpaint T_TRexPaddock_ConceptPlateA/B cleanly beyond K1 and rectB top/bottom asphalt & jungle canopy without edge clamping (see SYS-01)."
+    },
+    {
+      "id": "A-TREX-02",
+      "severity": "P0",
+      "map": "t-rex-paddock",
+      "category": "engine.log",
+      "title": "UE5 LogJson Error ('Json Value of type Array used as a Object') on match load",
+      "evidence": "t-rex-paddock/ue5-engine.log: '[2026.12.05-15.22.15:105][ 1]LogJson: Error: Json Value of type Array used as a Object.' (see SYS-02).",
+      "suggestedFix": "Guard DoorsField type in S08BoardModel.cpp:199 and emit doors:{} in fixture generator (see SYS-02)."
+    },
+    {
+      "id": "A-TREX-03",
+      "severity": "P1",
+      "map": "t-rex-paddock",
+      "category": "visual.combo",
+      "title": "Invisible SmokePuff combos on SUV (maxDiff=57) & Tremor Puddle (maxDiff=66, smoke on water!), plus orange SparkFlare on fence contradicting 'blue arc' note",
+      "evidence": "t-rex-paddock/bench-Hotspots-Combo-1920x1080.jpg & hotspot-combo-diff-960x540.jpg: hs-trex-suv combo (NS_Burst_SmokePuff, maxDiff=57.0) and hs-trex-puddle combo (NS_Burst_SmokePuff, maxDiff=66.0) are invisible in the full-res screenshot, and using grey smoke for a rainwater puddle ('Концентрическая рябь') is thematically wrong. hs-trex-fence combo fires warm orange/gold NS_Burst_SparkFlare even though noteRu explicitly says 'взрывается синей дугой' ('explodes in a blue arc').",
+      "suggestedFix": "Switch hs-trex-puddle combo to crisp NS_Burst_WaterSplash ripple crown; switch hs-trex-fence combo to vivid cyan-blue NS_Burst_ElectricZap (scale 1.55); switch hs-trex-suv combo to bright headlight GoldPulse/SparkFlare + engine steam so all 4 combos read clearly."
+    },
+    {
+      "id": "A-TREX-04",
+      "severity": "P1",
+      "map": "t-rex-paddock",
+      "category": "audio.sfx",
+      "title": "Identical primary AND combo SFX on Explorer SUV (DIO-CAR-HORN-SHORT), plus duplicated ELECTRIC-ZAP and DINO-RUMBLE",
+      "evidence": "map-vfx-specs.json: hs-trex-suv uses DIO-CAR-HORN-SHORT for BOTH primary sfxBankId and combo sfxBankId! Also DIO-ELECTRIC-ZAP is used on both fence primary and shelter combo, and DIO-DINO-RUMBLE is used on both suv combo secondary and puddle combo.",
+      "suggestedFix": "Make hs-trex-suv combo lead with DIO-DINO-RUMBLE (or DIO-STEAM-HISS + DIO-DINO-RUMBLE) instead of repeating DIO-CAR-HORN-SHORT, and give hs-trex-shelter combo a distinct emergency-generator/klaxon SFX (DIO-NEON-BUZZ or DIO-TURBINE-WHINE)."
+    },
+    {
+      "id": "A-TREX-05",
+      "severity": "P1",
+      "map": "t-rex-paddock",
+      "category": "audio.mix",
+      "title": "Stereo L/R imbalance (lrDiffDb=1.28 dB right-heavy) and slightly shortened WAV capture (3.39s vs 3.61s)",
+      "evidence": "t-rex-paddock/qa-map-report.json & ue5-audio-mix.wav: L_rms=-27.73 dB vs R_rms=-26.45 dB (L-R=-1.28 dB, peaking -1.9 dB at 2.0s during AMB-BASKERVILLEMANOR-THUNDER combo); durationS=3.39s (vs 3.61s norm).",
+      "suggestedFix": "Center-balance SW_AMB_BASKERVILLEMANOR_THUNDER_* and SW_MUS_MAP_SARPEDON_* stereo channels (see SYS-04) and flush submix recorder cleanly on StopAudioRecording."
+    }
+  ]
+}

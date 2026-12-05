@@ -498,4 +498,40 @@ bool FS08DioramaHotspotsShipped29Test::RunTest(const FString&) {
   return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08DioramaHotspotsRay3DParallaxTest,
+                                 "Unmatched.S08.DioramaHotspots.Ray3DParallax",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS08DioramaHotspotsRay3DParallaxTest::RunTest(const FString&) {
+  // Reproduces real Sarpedon elevated bow-deck hotspot (Z=130 UU, R=64 UU) from K1 -55 deg camera:
+  // A Z=0 plane intersection misses by ~118.5 UU (1.85x radius!), whereas HitTestRay hits dead-center (0.0 UU)!
+  FS08DioramaHotspotSet Set;
+  Set.MapSlug = TEXT("sarpedon");
+  Set.FrameHalf = FVector2D(469.7, 312.7);
+  FS08DioramaHotspotSpec Bow;
+  Bow.Id = TEXT("hs-sarp-bow-deck");
+  Bow.Loc = FVector(-645.0, 145.0, 130.0);
+  Bow.RadiusUU = 64.0f;
+  Bow.BurstSystem = TEXT("/Game/EnvKit/FX/Diorama/Bursts/NS_Burst_SmokePuff");
+  Bow.SfxBankId = TEXT("DIO-WOOD-CREAK");
+  Set.Hotspots.Add(Bow);
+
+  // K1 camera at distance 2714.626, pitch -55 deg, yaw -90 deg
+  const double Dist = 2714.626;
+  const FVector CamPos(0.0, Dist * FMath::Cos(FMath::DegreesToRadians(55.0)),
+                       Dist * FMath::Sin(FMath::DegreesToRadians(55.0)));
+  const FVector RayToBow = (Bow.Loc - CamPos).GetSafeNormal();
+
+  bool bBlocked = false;
+  const int32 HitIdx = S08DioramaHotspots::HitTestRay(Set, CamPos, RayToBow, Set.FrameHalf, &bBlocked);
+  TestFalse(TEXT("elevated bow ray not blocked by frame"), bBlocked);
+  TestEqual(TEXT("3D raycast hits elevated Z=130 hotspot dead-center"), HitIdx, 0);
+
+  // Board playfield ray MUST still be strictly blocked by the Z=0 frame guard!
+  const FVector RayToBoard = (FVector(0.0, 0.0, 0.0) - CamPos).GetSafeNormal();
+  const int32 BoardHit = S08DioramaHotspots::HitTestRay(Set, CamPos, RayToBoard, Set.FrameHalf, &bBlocked);
+  TestEqual(TEXT("board ray misses hotspots"), BoardHit, INDEX_NONE);
+  TestTrue(TEXT("board ray strictly blocked by Z=0 frame guard"), bBlocked);
+  return true;
+}
+
 #endif  // WITH_AUTOMATION_TESTS

@@ -1101,6 +1101,9 @@ private:
   void LiveTuneTuner(const struct FS08LiveCommand& Cmd, struct FS08LiveResult& Result);
   void LiveTuneArtView(const struct FS08LiveCommand& Cmd, struct FS08LiveResult& Result);
   void LiveTuneHotspot(const struct FS08LiveCommand& Cmd, struct FS08LiveResult& Result);
+  void LiveTuneStartAudioQa();
+  void LiveTuneAudioQaTick();
+  void LiveTuneFinishAudioQa(bool bOk, const FString& Error);
   // -S09HudProbe=<dir>: backend-less packaged probe - renders the fixture-04
   // HUD states and captures UI-inclusive shots + a Slate key-input check.
   bool bS09Probe = false;

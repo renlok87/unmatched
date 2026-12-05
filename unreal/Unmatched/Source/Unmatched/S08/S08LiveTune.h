@@ -45,11 +45,11 @@ inline const TCHAR* const TraceFile = TEXT("bench.trace.log");
 /** The -Bench post-measure wait before a shot (ProfileGPU frame), RunRenderBench case 4 -> 5. */
 constexpr float BenchPostSeconds = 3.0f;
 inline const TCHAR* const ActionList =
-    TEXT("reload | shot | state | quit | tune | tunerState | tunerSave | tunerReset | tunerPanel | artView | hotspot");
+    TEXT("reload | shot | state | quit | tune | tunerState | tunerSave | tunerReset | tunerPanel | artView | hotspot | audioqa");
 }  // namespace S08LiveTuneSpec
 
 enum class ES08LiveAction : uint8 {
-  None, Reload, Shot, State, Quit, Tune, TunerState, TunerSave, TunerReset, TunerPanel, ArtView, Hotspot
+  None, Reload, Shot, State, Quit, Tune, TunerState, TunerSave, TunerReset, TunerPanel, ArtView, Hotspot, AudioQa
 };
 
 UNMATCHED_API const TCHAR* S08LiveActionName(ES08LiveAction Action);
@@ -77,7 +77,10 @@ struct UNMATCHED_API FS08LiveCommand {
   bool bFresh = true;
   bool bBenchClock = true;  // anim + world clocks of a fresh -Bench run at each capture ("clock":"free" = off)
   bool bAppendTrace = false;
-  FString Hotspot;          // optional diorama hotspot trigger ("all" | "<id>" | "clear") on shot or hotspot action
+  FString Hotspot;          // optional diorama hotspot trigger ("all" | "combo" | "<id>" | "clear") on shot or hotspot action
+  // audioqa: live UE5 audio mixer + 3D raycast hotspot QA across all 29 maps
+  FString AudioQaOutFile;   // optional absolute .wav path for recorded master submix (speakers muted during capture)
+  float AudioQaDurationS = 3.5f;
   // bench clock model (default: the session's -BenchWarmup / -BenchSettle / -BenchMeasure)
   float BenchWarmup = -1.0f;
   float BenchSettle = -1.0f;
@@ -169,7 +172,7 @@ struct UNMATCHED_API FS08LiveBenchClock {
 
 /** The game mode's live-tune state (S08FlowGameModeLiveTune.cpp). */
 struct UNMATCHED_API FS08LiveTuneSession {
-  enum class EState : uint8 { Warming, Idle, Shot };
+  enum class EState : uint8 { Warming, Idle, Shot, AudioQa };
   FString Dir;
   EState State = EState::Warming;
   int32 LastSeq = 0;
@@ -225,6 +228,30 @@ struct UNMATCHED_API FS08LiveTuneSession {
   TArray<FString> Files;
   TArray<FString> Warnings;
   TArray<TSharedPtr<class FJsonValue>> ViewInfos;
+  // audioqa state machine
+  float AudioQaStartElapsed = 0.0f;
+  float AudioQaEndElapsed = 0.0f;
+  int32 AudioQaStage = 0;
+  FString AudioQaMapKey;
+  FString AudioQaMusicKey;
+  FString AudioQaTheme;
+  bool bAudioQaMusicL1Ok = false;
+  bool bAudioQaMusicL2Ok = false;
+  bool bAudioQaMusicL1Playing = false;
+  bool bAudioQaMusicL2Playing = false;
+  int32 AudioQaBedsExpected = 0;
+  int32 AudioQaBedsLoaded = 0;
+  int32 AudioQaBedsPlaying = 0;
+  int32 AudioQaSpotsTotal = 0;
+  TArray<FString> AudioQaMissingSpots;
+  int32 AudioQaHotspotsTotal = 0;
+  int32 AudioQaRaycastHits = 0;
+  int32 AudioQaComboHits = 0;
+  int32 AudioQaCombatReactions = 0;
+  int32 AudioQaSfxPlayed = 0;
+  TArray<FString> AudioQaMissedHotspots;
+  TArray<FString> AudioQaMissingSfx;
+  TArray<FString> AudioQaErrors;
 };
 
 /** The -Bench 'BENCH measure' stats text (S08FlowGameMode.cpp S08PerfStats). */

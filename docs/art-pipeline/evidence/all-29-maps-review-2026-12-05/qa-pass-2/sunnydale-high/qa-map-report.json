@@ -1,0 +1,295 @@
+{
+  "slug": "sunnydale-high",
+  "seconds": 39.1,
+  "pass": true,
+  "bugCount": 0,
+  "p0p1Count": 0,
+  "bugs": [],
+  "k1Metrics": {
+    "mapY": 97.9,
+    "surroundOverMap": 0.552,
+    "minAdjZoneDE76": 44.31,
+    "minAdjZonePair": "green-yellow",
+    "ringDL50": 44.2,
+    "mapClipPct": 0.0,
+    "figLocalContrast": 1.09
+  },
+  "k2Metrics": {
+    "mapY": 91.0,
+    "mapClipPct": 0.0,
+    "ringDL50": 42.8,
+    "figLocalContrast": 1.01
+  },
+  "trace": {
+    "profile": "sunnydale-high-authored",
+    "backdrop": "paste(default)",
+    "animStatus": "ok",
+    "useAnim": true,
+    "fxMode": "live",
+    "fxActive": 5,
+    "missingFx": 0,
+    "missingMeshes": 0,
+    "intrusions": 0,
+    "useWater": false,
+    "flows": 0,
+    "flickers": 3,
+    "lanterns": 3,
+    "wind": "-",
+    "mist": "0.10",
+    "budgetOk": true,
+    "userMissing": 0,
+    "hotspotsLoaded": 4,
+    "hotspotsBenchSpawned": 4,
+    "hotspotsBenchIds": [
+      "hs-sun-arch",
+      "hs-sun-fountain-w",
+      "hs-sun-fountain-e",
+      "hs-sun-hellmouth"
+    ]
+  },
+  "motion": {
+    "slug": "sunnydale-high",
+    "frames": 4,
+    "trace": {
+      "profile": "sunnydale-high-authored",
+      "backdrop": "paste(default)",
+      "animStatus": "ok",
+      "useAnim": true,
+      "fxMode": "live",
+      "fxActive": 5,
+      "missingFx": 0,
+      "missingMeshes": 0,
+      "intrusions": 0,
+      "useWater": false,
+      "flows": 0,
+      "flickers": 3,
+      "lanterns": 3,
+      "wind": "-",
+      "mist": "0.10",
+      "budgetOk": true,
+      "userMissing": 0,
+      "hotspotsLoaded": 4,
+      "hotspotsBenchSpawned": 4,
+      "hotspotsBenchIds": [
+        "hs-sun-arch",
+        "hs-sun-fountain-w",
+        "hs-sun-fountain-e",
+        "hs-sun-hellmouth"
+      ]
+    },
+    "motion": {
+      "surroundMovingPxGe4": 9389,
+      "surroundMovingPxGe8": 3438,
+      "surroundMovingPctGe4": 0.771,
+      "surroundMovingPctGe8": 0.282,
+      "surroundMaxDiff": 86.0,
+      "surroundP99Diff": 2.67,
+      "surroundMeanDiff": 0.425,
+      "boardMeanDiff": 1.091,
+      "stepMeanDiffs": [
+        0.246,
+        0.262,
+        0.242
+      ]
+    },
+    "checks": {
+      "fx_zero_missing": true,
+      "meshes_zero_missing": true,
+      "zero_intrusions": true,
+      "live_motion_verified": true
+    },
+    "livePass": true,
+    "outputs": {
+      "gif": "live-K1-960x540.gif",
+      "diff": "live-motion-diff-960x540.jpg"
+    }
+  },
+  "primaryHotspots": {
+    "slug": "sunnydale-high",
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.674,
+    "playfieldP99Diff": 4.33,
+    "hotspots": [
+      {
+        "id": "hs-sun-arch",
+        "labelRu": "Главный вход школы",
+        "screenUV": [
+          0.5125,
+          0.1224
+        ],
+        "maxDiff": 113.0,
+        "activePxGe6": 5590,
+        "activePxGe12": 3647,
+        "visible": true
+      },
+      {
+        "id": "hs-sun-fountain-w",
+        "labelRu": "Западный фонтан",
+        "screenUV": [
+          0.0915,
+          0.5686
+        ],
+        "maxDiff": 57.33,
+        "activePxGe6": 2579,
+        "activePxGe12": 1465,
+        "visible": true
+      },
+      {
+        "id": "hs-sun-fountain-e",
+        "labelRu": "Восточный фонтан",
+        "screenUV": [
+          0.9085,
+          0.5686
+        ],
+        "maxDiff": 46.67,
+        "activePxGe6": 2636,
+        "activePxGe12": 1554,
+        "visible": true
+      },
+      {
+        "id": "hs-sun-hellmouth",
+        "labelRu": "Тень Пасти Ада",
+        "screenUV": [
+          0.5114,
+          0.9354
+        ],
+        "maxDiff": 161.0,
+        "activePxGe6": 10085,
+        "activePxGe12": 8706,
+        "visible": true
+      }
+    ],
+    "hotspotPass": true,
+    "outputs": {
+      "hotspotsJpg": "bench-Hotspots-1920x1080.jpg",
+      "diffJpg": "hotspot-diff-960x540.jpg"
+    }
+  },
+  "comboHotspots": {
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.723,
+    "playfieldP99Diff": 5.0,
+    "hotspots": [
+      {
+        "id": "hs-sun-arch",
+        "comboBurst": "NS_Burst_SparkFlare",
+        "screenUV": [
+          0.5125,
+          0.1224
+        ],
+        "maxDiff": 117.0,
+        "activePxGe6": 6658,
+        "activePxGe12": 4723,
+        "visible": true
+      },
+      {
+        "id": "hs-sun-fountain-w",
+        "comboBurst": "NS_Burst_GoldGlint",
+        "screenUV": [
+          0.0915,
+          0.5686
+        ],
+        "maxDiff": 133.0,
+        "activePxGe6": 6031,
+        "activePxGe12": 4876,
+        "visible": true
+      },
+      {
+        "id": "hs-sun-fountain-e",
+        "comboBurst": "NS_Burst_WaterSplash",
+        "screenUV": [
+          0.9085,
+          0.5686
+        ],
+        "maxDiff": 45.33,
+        "activePxGe6": 3056,
+        "activePxGe12": 1653,
+        "visible": true
+      },
+      {
+        "id": "hs-sun-hellmouth",
+        "comboBurst": "NS_Burst_CrimsonZap",
+        "screenUV": [
+          0.5114,
+          0.9354
+        ],
+        "maxDiff": 115.67,
+        "activePxGe6": 6140,
+        "activePxGe12": 4448,
+        "visible": true
+      }
+    ],
+    "pass": true
+  },
+  "zoomout": {
+    "borderBlackFrac": {
+      "top": 0.0,
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 0.0
+    },
+    "maxBorderBlackFrac": 0.0,
+    "edgeGrad": {
+      "top": 0.35,
+      "bot": 0.19,
+      "left": 0.19,
+      "right": 0.19
+    },
+    "issues": [],
+    "pass": true
+  },
+  "audioRuntime": {
+    "seq": 8,
+    "action": "audioqa",
+    "ok": true,
+    "ms": 4003,
+    "errors": [],
+    "warnings": [],
+    "files": [
+      "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/sunnydale-high/ue5-audio-mix.wav"
+    ],
+    "mapKey": "SUNNYDALEHIGH",
+    "musicKey": "BASKERVILLEMANOR",
+    "theme": "MUS-MAP-BASKERVILLEMANOR",
+    "musicL1Ok": true,
+    "musicL2Ok": true,
+    "musicL1Playing": true,
+    "musicL2Playing": true,
+    "ambBedsExpected": 1,
+    "ambBedsLoaded": 1,
+    "ambBedsPlaying": 1,
+    "ambSpotsTotal": 3,
+    "ambSpotsMissing": 0,
+    "hotspotsTotal": 4,
+    "raycastHits": 4,
+    "comboHits": 4,
+    "combatReactions": 1,
+    "sfxPlayed": 16,
+    "sfxMissing": 0,
+    "wavWritten": true,
+    "wavFile": "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/sunnydale-high/ue5-audio-mix.wav"
+  },
+  "audioWav": {
+    "exists": true,
+    "durationS": 3.99,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rmsDb": -28.36,
+    "tailRmsDb": -27.9,
+    "peakDb": -13.15,
+    "clipSamples": 0,
+    "dcOffset": 2e-05,
+    "lrDiffDb": 0.04,
+    "pass": true,
+    "issues": []
+  },
+  "engineLog": {
+    "logFound": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": []
+  }
+}

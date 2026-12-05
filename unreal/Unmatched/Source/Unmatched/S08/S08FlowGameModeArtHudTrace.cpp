@@ -189,13 +189,8 @@ void AS08FlowGameMode::UpdateHover() {
     FVector Origin = FVector::ZeroVector;
     FVector Direction = FVector::ZeroVector;
     if (PC->DeprojectScreenPositionToWorld(X, Y, Origin, Direction) && !FMath::IsNearlyZero(Direction.Z)) {
-      const double T = -Origin.Z / Direction.Z;
-      if (T > 0.0) {
-        BoardActor->UpdateDioramaHover(Origin + Direction * T, static_cast<double>(Elapsed),
-                                       S08IconMotion::IsReducedMotion());
-      } else {
-        BoardActor->ClearDioramaHover();
-      }
+      BoardActor->UpdateDioramaHoverRay(Origin, Direction, static_cast<double>(Elapsed),
+                                        S08IconMotion::IsReducedMotion());
     } else {
       BoardActor->ClearDioramaHover();
     }

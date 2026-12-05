@@ -1,0 +1,295 @@
+{
+  "slug": "venice",
+  "seconds": 39.9,
+  "pass": true,
+  "bugCount": 0,
+  "p0p1Count": 0,
+  "bugs": [],
+  "k1Metrics": {
+    "mapY": 103.7,
+    "surroundOverMap": 0.635,
+    "minAdjZoneDE76": 26.08,
+    "minAdjZonePair": "blue-gray",
+    "ringDL50": 37.7,
+    "mapClipPct": 0.0,
+    "figLocalContrast": 1.154
+  },
+  "k2Metrics": {
+    "mapY": 99.0,
+    "mapClipPct": 0.0,
+    "ringDL50": 37.1,
+    "figLocalContrast": 1.111
+  },
+  "trace": {
+    "profile": "venice-authored",
+    "backdrop": "paste(default)",
+    "animStatus": "ok",
+    "useAnim": true,
+    "fxMode": "live",
+    "fxActive": 5,
+    "missingFx": 0,
+    "missingMeshes": 0,
+    "intrusions": 0,
+    "useWater": true,
+    "flows": 2,
+    "flickers": 5,
+    "lanterns": 5,
+    "wind": "-",
+    "mist": "0.10",
+    "budgetOk": true,
+    "userMissing": 0,
+    "hotspotsLoaded": 4,
+    "hotspotsBenchSpawned": 4,
+    "hotspotsBenchIds": [
+      "hs-ven-bridge",
+      "hs-ven-gondola",
+      "hs-ven-palazzo",
+      "hs-ven-canal"
+    ]
+  },
+  "motion": {
+    "slug": "venice",
+    "frames": 4,
+    "trace": {
+      "profile": "venice-authored",
+      "backdrop": "paste(default)",
+      "animStatus": "ok",
+      "useAnim": true,
+      "fxMode": "live",
+      "fxActive": 5,
+      "missingFx": 0,
+      "missingMeshes": 0,
+      "intrusions": 0,
+      "useWater": true,
+      "flows": 2,
+      "flickers": 5,
+      "lanterns": 5,
+      "wind": "-",
+      "mist": "0.10",
+      "budgetOk": true,
+      "userMissing": 0,
+      "hotspotsLoaded": 4,
+      "hotspotsBenchSpawned": 4,
+      "hotspotsBenchIds": [
+        "hs-ven-bridge",
+        "hs-ven-gondola",
+        "hs-ven-palazzo",
+        "hs-ven-canal"
+      ]
+    },
+    "motion": {
+      "surroundMovingPxGe4": 15853,
+      "surroundMovingPxGe8": 6597,
+      "surroundMovingPctGe4": 1.302,
+      "surroundMovingPctGe8": 0.542,
+      "surroundMaxDiff": 78.67,
+      "surroundP99Diff": 5.0,
+      "surroundMeanDiff": 0.575,
+      "boardMeanDiff": 1.13,
+      "stepMeanDiffs": [
+        0.33,
+        0.366,
+        0.393
+      ]
+    },
+    "checks": {
+      "fx_zero_missing": true,
+      "meshes_zero_missing": true,
+      "zero_intrusions": true,
+      "live_motion_verified": true
+    },
+    "livePass": true,
+    "outputs": {
+      "gif": "live-K1-960x540.gif",
+      "diff": "live-motion-diff-960x540.jpg"
+    }
+  },
+  "primaryHotspots": {
+    "slug": "venice",
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.71,
+    "playfieldP99Diff": 4.0,
+    "hotspots": [
+      {
+        "id": "hs-ven-bridge",
+        "labelRu": "Мраморный мост",
+        "screenUV": [
+          0.4907,
+          0.096
+        ],
+        "maxDiff": 162.0,
+        "activePxGe6": 5094,
+        "activePxGe12": 4272,
+        "visible": true
+      },
+      {
+        "id": "hs-ven-gondola",
+        "labelRu": "Венецианская гондола",
+        "screenUV": [
+          0.0876,
+          0.8657
+        ],
+        "maxDiff": 106.0,
+        "activePxGe6": 4451,
+        "activePxGe12": 3694,
+        "visible": true
+      },
+      {
+        "id": "hs-ven-palazzo",
+        "labelRu": "Аркада палаццо",
+        "screenUV": [
+          0.9268,
+          0.4195
+        ],
+        "maxDiff": 120.67,
+        "activePxGe6": 5499,
+        "activePxGe12": 3666,
+        "visible": true
+      },
+      {
+        "id": "hs-ven-canal",
+        "labelRu": "Огни Гранд-канала",
+        "screenUV": [
+          0.485,
+          0.9207
+        ],
+        "maxDiff": 55.0,
+        "activePxGe6": 6952,
+        "activePxGe12": 4167,
+        "visible": true
+      }
+    ],
+    "hotspotPass": true,
+    "outputs": {
+      "hotspotsJpg": "bench-Hotspots-1920x1080.jpg",
+      "diffJpg": "hotspot-diff-960x540.jpg"
+    }
+  },
+  "comboHotspots": {
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.741,
+    "playfieldP99Diff": 4.67,
+    "hotspots": [
+      {
+        "id": "hs-ven-bridge",
+        "comboBurst": "NS_Burst_GoldPulse",
+        "screenUV": [
+          0.4907,
+          0.096
+        ],
+        "maxDiff": 174.33,
+        "activePxGe6": 5885,
+        "activePxGe12": 5095,
+        "visible": true
+      },
+      {
+        "id": "hs-ven-gondola",
+        "comboBurst": "NS_Burst_WaterSplash",
+        "screenUV": [
+          0.0876,
+          0.8657
+        ],
+        "maxDiff": 106.67,
+        "activePxGe6": 4063,
+        "activePxGe12": 3366,
+        "visible": true
+      },
+      {
+        "id": "hs-ven-palazzo",
+        "comboBurst": "NS_Burst_SparkFlare",
+        "screenUV": [
+          0.9268,
+          0.4195
+        ],
+        "maxDiff": 117.67,
+        "activePxGe6": 6646,
+        "activePxGe12": 4421,
+        "visible": true
+      },
+      {
+        "id": "hs-ven-canal",
+        "comboBurst": "NS_Burst_GoldGlint",
+        "screenUV": [
+          0.485,
+          0.9207
+        ],
+        "maxDiff": 141.67,
+        "activePxGe6": 10876,
+        "activePxGe12": 8595,
+        "visible": true
+      }
+    ],
+    "pass": true
+  },
+  "zoomout": {
+    "borderBlackFrac": {
+      "top": 0.0,
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 0.0
+    },
+    "maxBorderBlackFrac": 0.0,
+    "edgeGrad": {
+      "top": 0.45,
+      "bot": 0.27,
+      "left": 0.21,
+      "right": 0.22
+    },
+    "issues": [],
+    "pass": true
+  },
+  "audioRuntime": {
+    "seq": 8,
+    "action": "audioqa",
+    "ok": true,
+    "ms": 4019.9,
+    "errors": [],
+    "warnings": [],
+    "files": [
+      "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/venice/ue5-audio-mix.wav"
+    ],
+    "mapKey": "VENICE",
+    "musicKey": "SOHO",
+    "theme": "MUS-MAP-SOHO",
+    "musicL1Ok": true,
+    "musicL2Ok": true,
+    "musicL1Playing": true,
+    "musicL2Playing": true,
+    "ambBedsExpected": 1,
+    "ambBedsLoaded": 1,
+    "ambBedsPlaying": 1,
+    "ambSpotsTotal": 3,
+    "ambSpotsMissing": 0,
+    "hotspotsTotal": 4,
+    "raycastHits": 4,
+    "comboHits": 4,
+    "combatReactions": 1,
+    "sfxPlayed": 15,
+    "sfxMissing": 0,
+    "wavWritten": true,
+    "wavFile": "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/venice/ue5-audio-mix.wav"
+  },
+  "audioWav": {
+    "exists": true,
+    "durationS": 4.01,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rmsDb": -30.23,
+    "tailRmsDb": -29.78,
+    "peakDb": -14.35,
+    "clipSamples": 0,
+    "dcOffset": 2e-05,
+    "lrDiffDb": 0.06,
+    "pass": true,
+    "issues": []
+  },
+  "engineLog": {
+    "logFound": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": []
+  }
+}

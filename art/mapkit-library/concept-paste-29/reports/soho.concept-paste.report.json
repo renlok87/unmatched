@@ -194,14 +194,14 @@
   },
   "calibration": {
     "gainLinear": 1.309,
-    "rawK1SurroundMeanY": 48.64,
-    "rawK1SurroundMedianY": 48.71,
-    "predictedK1SurroundY": 56.06,
-    "predictedMaxQuadY": 70.39,
+    "rawK1SurroundMeanY": 45.14,
+    "rawK1SurroundMedianY": 41.71,
+    "predictedK1SurroundY": 57.54,
+    "predictedMaxQuadY": 70.33,
     "targetSurroundY": 62.5,
     "expectedMapY": 102.0,
-    "predictedSurOverMap": 0.55,
-    "highlightClipPct": 0.197
+    "predictedSurOverMap": 0.564,
+    "highlightClipPct": 0.475
   },
   "animProfile": {
     "windMode": "none",
@@ -241,6 +241,20 @@
         895.0
       ]
     ],
+    "windExcludeRects": [
+      [
+        1420.0,
+        420.0,
+        1880.0,
+        770.0
+      ],
+      [
+        60.0,
+        420.0,
+        340.0,
+        770.0
+      ]
+    ],
     "waterExcludeEllipses": [
       [
         1116.0,
@@ -250,7 +264,7 @@
       ]
     ]
   },
-  "mistColorSrgb": "#1C2229",
+  "mistColorSrgb": "#1B222A",
   "outputs": {
     "PlateA": {
       "file": "art/mapkit-library/concept-paste-29/textures/soho/T_Soho_ConceptPlateA.png",
@@ -260,8 +274,8 @@
         2048
       ],
       "linear": false,
-      "sha256": "7aafa8d13227d58faa7301c4fd7b34f5560bab701b84df2efda692d288ee6491",
-      "bytes": 4417812
+      "sha256": "2f6247f2f9bc1ae35d6e238dfd53b9905d988d53d5af86be26afda1c253f8d6e",
+      "bytes": 4000572
     },
     "PlateB": {
       "file": "art/mapkit-library/concept-paste-29/textures/soho/T_Soho_ConceptPlateB.png",
@@ -271,8 +285,8 @@
         1024
       ],
       "linear": false,
-      "sha256": "3513cbefbb9ae447d4010dbf063d540dfdb72db32bdff349807c739159d18e9b",
-      "bytes": 979854
+      "sha256": "2a5177742a69d816dce3857bd858ff8dbce89549d2c001934e4492da591edf5b",
+      "bytes": 878437
     },
     "Anim": {
       "file": "art/mapkit-library/concept-paste-29/textures/soho/T_Soho_ConceptAnim.png",
@@ -282,8 +296,8 @@
         1024
       ],
       "linear": true,
-      "sha256": "4ec97516f664ad7a43a9336124d64c4a68bc7a98feeae671f5fdabfaf0e53193",
-      "bytes": 175964,
+      "sha256": "6d08542b22e0909dc70079a85eef52d130747810129f11cfe8103275e4a55cef",
+      "bytes": 142250,
       "channelMax": {
         "R": 1.0,
         "G": 0.0,
@@ -293,7 +307,7 @@
       "channelMean": {
         "R": 0.0001,
         "G": 0.0,
-        "B": 0.5715,
+        "B": 0.5863,
         "A": 0.7003
       }
     },
@@ -305,8 +319,8 @@
         1024
       ],
       "linear": true,
-      "sha256": "1e2db78fd844eefd7c41be49accd3a48b1746a6f5b952f104b3c259895393b59",
-      "bytes": 37088,
+      "sha256": "d28f67817cc7e7d2b15f6c7d0022caa135f795db5ad1436247b5d0157adaf88d",
+      "bytes": 34438,
       "channelMax": {
         "R": 1.0,
         "G": 0.0,
@@ -314,7 +328,7 @@
         "A": 1.0
       },
       "channelMean": {
-        "R": 0.0277,
+        "R": 0.0278,
         "G": 0.0,
         "B": 0.0,
         "A": 1.0
@@ -329,7 +343,7 @@
     "corners": "art/mapkit-library/concept-paste-29/previews/sheet_soho_corners.jpg"
   },
   "conceptPasteBlock": {
-    "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.309, predSurY=56.06, 3 synced lights, wind=none, water=on).",
+    "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.309, predSurY=57.54, 3 synced lights, wind=none, water=on).",
     "default": "on",
     "mode": "paste",
     "variant": "concept",
@@ -500,7 +514,7 @@
           -0.8
         ],
         "noisePx": 240,
-        "colorSrgb": "#1C2229"
+        "colorSrgb": "#1B222A"
       }
     },
     "waterMask": "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptWater",
@@ -537,5 +551,5 @@
     "plateB_alpha_cut_ok": true
   },
   "checksPassed": true,
-  "seconds": 57.16
+  "seconds": 96.91
 }

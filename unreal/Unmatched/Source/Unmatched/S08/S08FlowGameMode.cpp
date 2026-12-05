@@ -2,6 +2,7 @@
 #include "S08FlowGameMode.h"
 #include "S08FlowGameModeInternal.h"
 #include "S08BoardActor.h"
+#include "S08AudioDirectorComponent.h"
 #include "S08IconMotion.h"
 #include "S08ArtLook.h"
 #include "S08Render.h"
@@ -581,9 +582,18 @@ void AS08FlowGameMode::Tick(float DeltaSeconds) {
     TArray<FS08DioramaSfxEvent> DioramaSfx;
     BoardActor->TickDioramaHotspots(DeltaSeconds, static_cast<double>(Elapsed), S08IconMotion::IsReducedMotion(),
                                     DioramaSfx);
-    if (!bBench) {
+    const bool bAudioQaActive = LiveTune.IsValid() && LiveTune->State == FS08LiveTuneSession::EState::AudioQa;
+    if (!bBench || bAudioQaActive) {
       for (const FS08DioramaSfxEvent& Sfx : DioramaSfx) {
-        if (!Sfx.BankId.IsEmpty()) PlayBankSfx(Sfx.BankId, TEXT("SFX"), TEXT("diorama"), Sfx.GainMul);
+        if (!Sfx.BankId.IsEmpty()) {
+          PlayBankSfx(Sfx.BankId, TEXT("SFX"), TEXT("diorama"), Sfx.GainMul);
+          if (bAudioQaActive) {
+            ++LiveTune->AudioQaSfxPlayed;
+            if (!AudioDirector || !AudioDirector->LoadAudio(AudioDirector->CueSound.PickVariant(Sfx.BankId))) {
+              LiveTune->AudioQaMissingSfx.AddUnique(Sfx.BankId);
+            }
+          }
+        }
       }
     }
   }

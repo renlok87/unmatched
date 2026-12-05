@@ -194,10 +194,10 @@
   },
   "calibration": {
     "gainLinear": 0.733,
-    "rawK1SurroundMeanY": 73.02,
-    "rawK1SurroundMedianY": 69.92,
-    "predictedK1SurroundY": 62.48,
-    "predictedMaxQuadY": 65.29,
+    "rawK1SurroundMeanY": 71.39,
+    "rawK1SurroundMedianY": 67.61,
+    "predictedK1SurroundY": 62.52,
+    "predictedMaxQuadY": 66.84,
     "targetSurroundY": 62.5,
     "expectedMapY": 102.0,
     "predictedSurOverMap": 0.613,
@@ -205,8 +205,35 @@
   },
   "animProfile": {
     "windMode": "none",
-    "waterMode": "none",
-    "mistOpacity": 0.16
+    "waterMode": "canals",
+    "mistOpacity": 0.16,
+    "waterVel": [
+      5.5,
+      1.4
+    ],
+    "waterYMinPx": 988.0,
+    "waterLumMin": 0.015,
+    "waterLumMinHigh": 0.045,
+    "waterLumMax": 0.42,
+    "waterLumMaxHigh": 0.52,
+    "waterBlueDiffMin": 0.025,
+    "waterBlueDiffHigh": 0.065,
+    "waterErodePx": 3,
+    "waterBlurSigma": 1.5,
+    "waterExcludeRects": [
+      [
+        0.0,
+        80.0,
+        355.0,
+        975.0
+      ],
+      [
+        240.0,
+        80.0,
+        1740.0,
+        990.0
+      ]
+    ]
   },
   "mistColorSrgb": "#0F2531",
   "outputs": {
@@ -218,8 +245,8 @@
         2048
       ],
       "linear": false,
-      "sha256": "0a39774e1fe6e35bb2eafa9eabdd7121cbc5724115d9f47ff5fd14edf2aec510",
-      "bytes": 7157777
+      "sha256": "e0a2e54ce179b163d567323863df9d2ce31677cf31e2259791035d7f350f673d",
+      "bytes": 6911784
     },
     "PlateB": {
       "file": "art/mapkit-library/concept-paste-29/textures/the-raft/T_TheRaft_ConceptPlateB.png",
@@ -229,8 +256,8 @@
         1024
       ],
       "linear": false,
-      "sha256": "70a379c7498e90998d285a68af053325ddecbd45581b0530ef920f5098964b30",
-      "bytes": 2056239
+      "sha256": "351987e696fc2dc438052b50acc1d575ed70037dfa0b1f10edbda93131fe0a8e",
+      "bytes": 1822648
     },
     "Anim": {
       "file": "art/mapkit-library/concept-paste-29/textures/the-raft/T_TheRaft_ConceptAnim.png",
@@ -240,8 +267,8 @@
         1024
       ],
       "linear": true,
-      "sha256": "f796ff51e2f58cd4863081090c34f9b83752c3586aa2013996005b859084ceac",
-      "bytes": 338429,
+      "sha256": "2345d0e4195d627ae1d41232a4286fc564d0c5bc2ae4288e13639cd233aef154",
+      "bytes": 276762,
       "channelMax": {
         "R": 1.0,
         "G": 0.0,
@@ -251,8 +278,31 @@
       "channelMean": {
         "R": 0.0011,
         "G": 0.0,
-        "B": 0.509,
+        "B": 0.5375,
         "A": 0.6994
+      }
+    },
+    "Water": {
+      "file": "art/mapkit-library/concept-paste-29/textures/the-raft/T_TheRaft_ConceptWater.png",
+      "asset": "/Game/EnvMaps/TheRaft/ConceptPaste/T_TheRaft_ConceptWater",
+      "size": [
+        2048,
+        1024
+      ],
+      "linear": true,
+      "sha256": "ee56bf9496d497d5face03fe018085efb15cfe697397339da2dadbfcc439aa0f",
+      "bytes": 150170,
+      "channelMax": {
+        "R": 1.0,
+        "G": 1.0,
+        "B": 0.0,
+        "A": 1.0
+      },
+      "channelMean": {
+        "R": 0.0346,
+        "G": 0.0649,
+        "B": 0.0,
+        "A": 1.0
       }
     }
   },
@@ -264,7 +314,7 @@
     "corners": "art/mapkit-library/concept-paste-29/previews/sheet_the-raft_corners.jpg"
   },
   "conceptPasteBlock": {
-    "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=0.733, predSurY=62.48, 5 synced lights, wind=none, water=off).",
+    "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=0.733, predSurY=62.52, 5 synced lights, wind=none, water=on).",
     "default": "on",
     "mode": "paste",
     "variant": "concept",
@@ -485,6 +535,39 @@
         "noisePx": 240,
         "colorSrgb": "#0F2531"
       }
+    },
+    "waterMask": "/Game/EnvMaps/TheRaft/ConceptPaste/T_TheRaft_ConceptWater",
+    "flow": {
+      "regions": [
+        {
+          "id": "water-south",
+          "rectPx": [
+            -180,
+            700,
+            2280,
+            440
+          ],
+          "velocityPx": [
+            5.5,
+            1.4
+          ],
+          "ampPx": 1.1
+        },
+        {
+          "id": "water-flanks",
+          "rectPx": [
+            -180,
+            120,
+            2280,
+            760
+          ],
+          "velocityPx": [
+            2.48,
+            3.74
+          ],
+          "ampPx": 0.95
+        }
+      ]
     }
   },
   "checks": {
@@ -501,5 +584,5 @@
     "plateB_alpha_cut_ok": true
   },
   "checksPassed": true,
-  "seconds": 89.46
+  "seconds": 67.04
 }

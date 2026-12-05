@@ -171,11 +171,21 @@ UNMATCHED_API bool IsInsideFrameGuard(const FVector2D& HitXY, const FVector2D& F
 /** Nearest hotspot hit outside the frame guard, or INDEX_NONE. */
 UNMATCHED_API int32 HitTest(const FS08DioramaHotspotSet& Set, const FVector2D& HitXY,
                             const FVector2D& EffectiveFrameHalf, bool* bOutBlockedByFrame = nullptr);
+/** 3D camera raycast hit test: enforces hard Z=0 frame guard first, then intersects each hotspot's own Z=Loc.Z plane
+ *  so elevated landmarks (e.g. Z=35..130 UU at -55 deg camera pitch) hit dead-center with zero parallax offset. */
+UNMATCHED_API int32 HitTestRay(const FS08DioramaHotspotSet& Set, const FVector& RayOrigin, const FVector& RayDir,
+                               const FVector2D& EffectiveFrameHalf, bool* bOutBlockedByFrame = nullptr);
 /** Pure two-stage Hearthstone click & 3-tap combo evaluator. */
 UNMATCHED_API FS08DioramaClickResult EvaluateClick(const FS08DioramaHotspotSet& Set,
                                                    TArray<FS08DioramaHotspotState>& States,
                                                    const FVector2D& HitXY, const FVector2D& EffectiveFrameHalf,
                                                    double NowS, int32 ActiveBursts, bool bReducedMotion);
+/** Pure two-stage Hearthstone click & 3-tap combo evaluator using 3D camera ray (eliminates Z-parallax misses). */
+UNMATCHED_API FS08DioramaClickResult EvaluateClickRay(const FS08DioramaHotspotSet& Set,
+                                                      TArray<FS08DioramaHotspotState>& States,
+                                                      const FVector& RayOrigin, const FVector& RayDir,
+                                                      const FVector2D& EffectiveFrameHalf, double NowS,
+                                                      int32 ActiveBursts, bool bReducedMotion);
 /** Pure chain-reaction payload for a linked hotspot triggered by Combo.ChainHotspotId. */
 UNMATCHED_API bool EvaluateChainTarget(const FS08DioramaHotspotSet& Set, const FString& ChainHotspotId,
                                        bool bReducedMotion, FS08DioramaClickResult& OutResult);
@@ -208,8 +218,13 @@ struct UNMATCHED_API FS08DioramaHotspotsRuntime {
 
   FS08DioramaClickResult TryClick(AActor& Owner, USceneComponent* Root, const FVector& WorldHitAtZ0, double NowS,
                                   bool bReducedMotion, FLightPulseFn LightPulseFn);
+  FS08DioramaClickResult TryClickRay(AActor& Owner, USceneComponent* Root, const FVector& RayOrigin,
+                                     const FVector& RayDir, double NowS, bool bReducedMotion,
+                                     FLightPulseFn LightPulseFn);
   bool UpdateHover(const FVector& WorldHitAtZ0, double NowS, bool bReducedMotion, FLightPulseFn LightPulseFn,
                    FString* OutHoveredId = nullptr);
+  bool UpdateHoverRay(const FVector& RayOrigin, const FVector& RayDir, double NowS, bool bReducedMotion,
+                      FLightPulseFn LightPulseFn, FString* OutHoveredId = nullptr);
   void ClearHover();
   void NotifyCombatImpact(AActor& Owner, USceneComponent* Root, const FVector& ImpactWorldLoc, int32 Damage,
                           bool bLethal, double NowS, bool bReducedMotion, FLightPulseFn LightPulseFn,

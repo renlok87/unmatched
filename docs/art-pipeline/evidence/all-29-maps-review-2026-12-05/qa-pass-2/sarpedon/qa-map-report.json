@@ -1,0 +1,295 @@
+{
+  "slug": "sarpedon",
+  "seconds": 39.0,
+  "pass": true,
+  "bugCount": 0,
+  "p0p1Count": 0,
+  "bugs": [],
+  "k1Metrics": {
+    "mapY": 105.2,
+    "surroundOverMap": 0.375,
+    "minAdjZoneDE76": 26.56,
+    "minAdjZonePair": "blue-purple",
+    "ringDL50": 33.1,
+    "mapClipPct": 0.0,
+    "figLocalContrast": 0.998
+  },
+  "k2Metrics": {
+    "mapY": 109.1,
+    "mapClipPct": 0.0,
+    "ringDL50": 44.4,
+    "figLocalContrast": 0.969
+  },
+  "trace": {
+    "profile": "sarpedon-original",
+    "backdrop": "lit3d(default)",
+    "animStatus": null,
+    "useAnim": false,
+    "fxMode": "live",
+    "fxActive": 19,
+    "missingFx": 0,
+    "missingMeshes": 0,
+    "intrusions": 4,
+    "useWater": false,
+    "flows": 0,
+    "flickers": 5,
+    "lanterns": 0,
+    "wind": "-",
+    "mist": "-",
+    "budgetOk": true,
+    "userMissing": 0,
+    "hotspotsLoaded": 4,
+    "hotspotsBenchSpawned": 4,
+    "hotspotsBenchIds": [
+      "hs-sarp-fortfire",
+      "hs-sarp-waterfall",
+      "hs-sarp-ship-bell",
+      "hs-sarp-bow-deck"
+    ]
+  },
+  "motion": {
+    "slug": "sarpedon",
+    "frames": 4,
+    "trace": {
+      "profile": "sarpedon-original",
+      "backdrop": "lit3d(default)",
+      "animStatus": null,
+      "useAnim": false,
+      "fxMode": "live",
+      "fxActive": 19,
+      "missingFx": 0,
+      "missingMeshes": 0,
+      "intrusions": 4,
+      "useWater": false,
+      "flows": 0,
+      "flickers": 5,
+      "lanterns": 0,
+      "wind": "-",
+      "mist": "-",
+      "budgetOk": true,
+      "userMissing": 0,
+      "hotspotsLoaded": 4,
+      "hotspotsBenchSpawned": 4,
+      "hotspotsBenchIds": [
+        "hs-sarp-fortfire",
+        "hs-sarp-waterfall",
+        "hs-sarp-ship-bell",
+        "hs-sarp-bow-deck"
+      ]
+    },
+    "motion": {
+      "surroundMovingPxGe4": 93638,
+      "surroundMovingPxGe8": 56861,
+      "surroundMovingPctGe4": 7.693,
+      "surroundMovingPctGe8": 4.671,
+      "surroundMaxDiff": 195.33,
+      "surroundP99Diff": 20.33,
+      "surroundMeanDiff": 1.584,
+      "boardMeanDiff": 1.12,
+      "stepMeanDiffs": [
+        0.983,
+        1.033,
+        0.94
+      ]
+    },
+    "checks": {
+      "fx_zero_missing": true,
+      "meshes_zero_missing": true,
+      "zero_intrusions": true,
+      "live_motion_verified": true
+    },
+    "livePass": true,
+    "outputs": {
+      "gif": "live-K1-960x540.gif",
+      "diff": "live-motion-diff-960x540.jpg"
+    }
+  },
+  "primaryHotspots": {
+    "slug": "sarpedon",
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.774,
+    "playfieldP99Diff": 4.33,
+    "hotspots": [
+      {
+        "id": "hs-sarp-fortfire",
+        "labelRu": "Костёр крепости",
+        "screenUV": [
+          0.1974,
+          0.1051
+        ],
+        "maxDiff": 121.67,
+        "activePxGe6": 23962,
+        "activePxGe12": 12697,
+        "visible": true
+      },
+      {
+        "id": "hs-sarp-waterfall",
+        "labelRu": "Южный водопад",
+        "screenUV": [
+          0.4136,
+          0.9249
+        ],
+        "maxDiff": 117.33,
+        "activePxGe6": 8515,
+        "activePxGe12": 6190,
+        "visible": true
+      },
+      {
+        "id": "hs-sarp-ship-bell",
+        "labelRu": "Кормовой фонарь галеона",
+        "screenUV": [
+          0.9658,
+          0.643
+        ],
+        "maxDiff": 115.33,
+        "activePxGe6": 13656,
+        "activePxGe12": 4940,
+        "visible": true
+      },
+      {
+        "id": "hs-sarp-bow-deck",
+        "labelRu": "Носовая палуба галеона",
+        "screenUV": [
+          0.8969,
+          0.1369
+        ],
+        "maxDiff": 107.33,
+        "activePxGe6": 1907,
+        "activePxGe12": 1774,
+        "visible": true
+      }
+    ],
+    "hotspotPass": true,
+    "outputs": {
+      "hotspotsJpg": "bench-Hotspots-1920x1080.jpg",
+      "diffJpg": "hotspot-diff-960x540.jpg"
+    }
+  },
+  "comboHotspots": {
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.808,
+    "playfieldP99Diff": 5.0,
+    "hotspots": [
+      {
+        "id": "hs-sarp-fortfire",
+        "comboBurst": "NS_Burst_SmokePuff",
+        "screenUV": [
+          0.1974,
+          0.1051
+        ],
+        "maxDiff": 126.33,
+        "activePxGe6": 29949,
+        "activePxGe12": 20417,
+        "visible": true
+      },
+      {
+        "id": "hs-sarp-waterfall",
+        "comboBurst": "NS_Burst_WaterSplash",
+        "screenUV": [
+          0.4136,
+          0.9249
+        ],
+        "maxDiff": 127.67,
+        "activePxGe6": 8872,
+        "activePxGe12": 6439,
+        "visible": true
+      },
+      {
+        "id": "hs-sarp-ship-bell",
+        "comboBurst": "NS_Burst_GoldGlint",
+        "screenUV": [
+          0.9658,
+          0.643
+        ],
+        "maxDiff": 172.0,
+        "activePxGe6": 20230,
+        "activePxGe12": 13307,
+        "visible": true
+      },
+      {
+        "id": "hs-sarp-bow-deck",
+        "comboBurst": "NS_Burst_SparkFlare",
+        "screenUV": [
+          0.8969,
+          0.1369
+        ],
+        "maxDiff": 113.67,
+        "activePxGe6": 310,
+        "activePxGe12": 175,
+        "visible": true
+      }
+    ],
+    "pass": true
+  },
+  "zoomout": {
+    "borderBlackFrac": {
+      "top": 0.0165,
+      "bottom": 0.0086,
+      "left": 0.035,
+      "right": 0.0719
+    },
+    "maxBorderBlackFrac": 0.0719,
+    "edgeGrad": {
+      "top": 2.96,
+      "bot": 4.59,
+      "left": 2.6,
+      "right": 3.35
+    },
+    "issues": [],
+    "pass": true
+  },
+  "audioRuntime": {
+    "seq": 8,
+    "action": "audioqa",
+    "ok": true,
+    "ms": 4013.5,
+    "errors": [],
+    "warnings": [],
+    "files": [
+      "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/sarpedon/ue5-audio-mix.wav"
+    ],
+    "mapKey": "SARPEDON",
+    "musicKey": "SARPEDON",
+    "theme": "MUS-MAP-SARPEDON",
+    "musicL1Ok": true,
+    "musicL2Ok": true,
+    "musicL1Playing": true,
+    "musicL2Playing": true,
+    "ambBedsExpected": 5,
+    "ambBedsLoaded": 5,
+    "ambBedsPlaying": 5,
+    "ambSpotsTotal": 3,
+    "ambSpotsMissing": 0,
+    "hotspotsTotal": 4,
+    "raycastHits": 4,
+    "comboHits": 4,
+    "combatReactions": 1,
+    "sfxPlayed": 18,
+    "sfxMissing": 0,
+    "wavWritten": true,
+    "wavFile": "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/sarpedon/ue5-audio-mix.wav"
+  },
+  "audioWav": {
+    "exists": true,
+    "durationS": 3.99,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rmsDb": -28.47,
+    "tailRmsDb": -28.02,
+    "peakDb": -12.23,
+    "clipSamples": 0,
+    "dcOffset": 0.00017,
+    "lrDiffDb": 1.6,
+    "pass": true,
+    "issues": []
+  },
+  "engineLog": {
+    "logFound": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": []
+  }
+}

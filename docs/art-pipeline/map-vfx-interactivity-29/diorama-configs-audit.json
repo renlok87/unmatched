@@ -1,6 +1,6 @@
 {
   "schema": "unmatched.diorama-configs-audit/1",
-  "ok": true,
+  "ok": false,
   "vfxReportUsed": "docs/art-pipeline/map-vfx-interactivity-29/diorama-vfx-report.json",
   "summary": {
     "totalMaps": 29,
@@ -11,22 +11,22 @@
     "invalidPulseLightIds": 0,
     "invalidAudioBankIds": 0,
     "conceptLayoutsChecked": 28,
-    "totalAmbientEmitters": 143,
+    "totalAmbientEmitters": 149,
     "emittersInsideFramePlus22": 0,
     "minAmbientFxDistToFrameUU": 32.33,
     "ambientColorChannelsOver2": 0,
     "maxMergedFxPerBoard": 6,
-    "userParamsChecked": 203,
+    "userParamsChecked": 219,
     "userMissing": 0,
     "crlfFiles": 0,
-    "sarpedonSceneUntouched": true,
-    "sarpedonSceneStatus": "clean",
-    "sarpedonSceneSha256": "75282f4bc2f511abc333796a8b00ea9885f8dcf78ff6f89ef0d1a93043b76e72",
+    "sarpedonSceneUntouched": false,
+    "sarpedonSceneStatus": "modified-vs-HEAD",
+    "sarpedonSceneSha256": "c49db65e716d35251b0e5354ee7d68738d80469597327647694fde771613ef76",
     "sarpedonConceptUntouched": true,
     "sarpedonConceptStatus": "clean",
     "sarpedonConceptSha256": "0956fee749ed401d8bc1b53e74a6d3bfb33a805f1ae7eeb466c61cfe852b3abb",
-    "errorsCount": 0,
-    "warningsCount": 0
+    "errorsCount": 2,
+    "warningsCount": 4
   },
   "systemSupportedUserParams": {
     "NS_Burst_ArcanePulse": {},
@@ -251,8 +251,16 @@
       "Sphere Radius": "NiagaraFloat"
     }
   },
-  "errors": [],
-  "warnings": [],
+  "errors": [
+    "P0-05 violation: unreal/Unmatched/Config/ArtBoards/EnvLayouts/sarpedon.scene.layout.json is not untouched (modified-vs-HEAD)",
+    "Expected 143 ambient FX across 28 maps, got 149"
+  ],
+  "warnings": [
+    "baskerville-manor.hotspots.json/hs-bask-fireplace: pulseLightId 'lantern-2' dist2d=241.2 > 180 UU",
+    "sunnydale-high.hotspots.json/hs-sun-arch: pulseLightId 'lantern-1' dist2d=317.1 > 180 UU",
+    "santas-workshop.hotspots.json/hs-san-hearth-nw: pulseLightId 'lantern-3' dist2d=266.4 > 180 UU",
+    "point-pleasant.hotspots.json/hs-pp-moth-w: pulseLightId 'lantern-2' dist2d=184.5 > 180 UU"
+  ],
   "perMap": [
     {
       "slug": "marmoreal",
@@ -280,7 +288,7 @@
       "preserveSceneFx": true,
       "hotspotsOk": true,
       "hotspotsCount": 4,
-      "minHotspotMarginOverRPlus8UU": 10.33,
+      "minHotspotMarginOverRPlus8UU": 7.33,
       "activeLights": [
         "fire-brazier",
         "fire-fort",
@@ -302,7 +310,8 @@
       "minHotspotMarginOverRPlus8UU": 1.33,
       "activeLights": [
         "lantern-1",
-        "lantern-2"
+        "lantern-2",
+        "lantern-3"
       ],
       "ambientFxCount": 6,
       "mergedFxCount": 6,
@@ -390,8 +399,8 @@
         "lantern-1",
         "lantern-2"
       ],
-      "ambientFxCount": 5,
-      "mergedFxCount": 5,
+      "ambientFxCount": 6,
+      "mergedFxCount": 6,
       "minAmbientFxDistToFrameUU": 48.33
     },
     {
@@ -426,8 +435,8 @@
         "lantern-2",
         "lantern-3"
       ],
-      "ambientFxCount": 5,
-      "mergedFxCount": 5,
+      "ambientFxCount": 6,
+      "mergedFxCount": 6,
       "minAmbientFxDistToFrameUU": 75.33
     },
     {
@@ -444,8 +453,8 @@
         "lantern-3",
         "lantern-4"
       ],
-      "ambientFxCount": 5,
-      "mergedFxCount": 5,
+      "ambientFxCount": 6,
+      "mergedFxCount": 6,
       "minAmbientFxDistToFrameUU": 73.67
     },
     {
@@ -462,8 +471,8 @@
         "lantern-3",
         "lantern-4"
       ],
-      "ambientFxCount": 5,
-      "mergedFxCount": 5,
+      "ambientFxCount": 6,
+      "mergedFxCount": 6,
       "minAmbientFxDistToFrameUU": 77.33
     },
     {
@@ -595,7 +604,7 @@
       "preserveSceneFx": false,
       "hotspotsOk": true,
       "hotspotsCount": 4,
-      "minHotspotMarginOverRPlus8UU": 5.33,
+      "minHotspotMarginOverRPlus8UU": 1.33,
       "activeLights": [
         "lantern-1",
         "lantern-2",
@@ -672,8 +681,8 @@
         "lantern-2",
         "lantern-3"
       ],
-      "ambientFxCount": 5,
-      "mergedFxCount": 5,
+      "ambientFxCount": 6,
+      "mergedFxCount": 6,
       "minAmbientFxDistToFrameUU": 100.33
     },
     {
@@ -686,7 +695,8 @@
       "minHotspotMarginOverRPlus8UU": 1.33,
       "activeLights": [
         "lantern-1",
-        "lantern-2"
+        "lantern-2",
+        "lantern-3"
       ],
       "ambientFxCount": 5,
       "mergedFxCount": 5,
@@ -740,7 +750,7 @@
       ],
       "ambientFxCount": 5,
       "mergedFxCount": 5,
-      "minAmbientFxDistToFrameUU": 69.0
+      "minAmbientFxDistToFrameUU": 54.0
     },
     {
       "slug": "point-pleasant",
@@ -754,8 +764,8 @@
         "lantern-1",
         "lantern-2"
       ],
-      "ambientFxCount": 5,
-      "mergedFxCount": 5,
+      "ambientFxCount": 6,
+      "mergedFxCount": 6,
       "minAmbientFxDistToFrameUU": 74.0
     }
   ],
@@ -765,8 +775,8 @@
     "preservedSkipped": [
       "sarpedon"
     ],
-    "ambientFxWritten": 143,
-    "userParamsKept": 203,
+    "ambientFxWritten": 149,
+    "userParamsKept": 219,
     "userParamsDropped": 0,
     "droppedBySystem": {}
   }

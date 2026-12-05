@@ -463,15 +463,45 @@ int32 HitTest(const FS08DioramaHotspotSet& Set, const FVector2D& HitXY, const FV
   return BestIdx;
 }
 
-FS08DioramaClickResult EvaluateClick(const FS08DioramaHotspotSet& Set, TArray<FS08DioramaHotspotState>& States,
-                                     const FVector2D& HitXY, const FVector2D& EffectiveFrameHalf, double NowS,
-                                     int32 ActiveBursts, bool bReducedMotion) {
+int32 HitTestRay(const FS08DioramaHotspotSet& Set, const FVector& RayOrigin, const FVector& RayDir,
+                 const FVector2D& EffectiveFrameHalf, bool* bOutBlockedByFrame) {
+  if (bOutBlockedByFrame) *bOutBlockedByFrame = false;
+  if (FMath::IsNearlyZero(RayDir.Z)) return INDEX_NONE;
+  const double T0 = -RayOrigin.Z / RayDir.Z;
+  if (T0 <= 0.0) return INDEX_NONE;
+  const FVector HitZ0 = RayOrigin + RayDir * T0;
+  const FVector2D Frame =
+      (EffectiveFrameHalf.X > 0.0 && EffectiveFrameHalf.Y > 0.0) ? EffectiveFrameHalf : Set.FrameHalf;
+  if (IsInsideFrameGuard(FVector2D(HitZ0.X, HitZ0.Y), Frame)) {
+    if (bOutBlockedByFrame) *bOutBlockedByFrame = true;
+    return INDEX_NONE;
+  }
+  int32 BestIdx = INDEX_NONE;
+  double BestDistSq = TNumericLimits<double>::Max();
+  for (int32 I = 0; I < Set.Hotspots.Num(); ++I) {
+    const FS08DioramaHotspotSpec& H = Set.Hotspots[I];
+    const double Th = (H.Loc.Z - RayOrigin.Z) / RayDir.Z;
+    if (Th <= 0.0) continue;
+    const FVector HitH = RayOrigin + RayDir * Th;
+    const double Dx = HitH.X - H.Loc.X;
+    const double Dy = HitH.Y - H.Loc.Y;
+    const double DistSq = Dx * Dx + Dy * Dy;
+    const double RadSq = static_cast<double>(H.RadiusUU) * static_cast<double>(H.RadiusUU);
+    if (DistSq <= RadSq && DistSq < BestDistSq) {
+      BestDistSq = DistSq;
+      BestIdx = I;
+    }
+  }
+  return BestIdx;
+}
+
+namespace {
+FS08DioramaClickResult EvaluateClickResolved(const FS08DioramaHotspotSet& Set, TArray<FS08DioramaHotspotState>& States,
+                                             int32 Idx, bool bBlockedByFrame, double NowS, int32 ActiveBursts,
+                                             bool bReducedMotion) {
   FS08DioramaClickResult Res;
   Res.bReducedMotion = bReducedMotion;
   if (States.Num() != Set.Hotspots.Num()) States.SetNum(Set.Hotspots.Num());
-
-  bool bBlockedByFrame = false;
-  const int32 Idx = HitTest(Set, HitXY, EffectiveFrameHalf, &bBlockedByFrame);
   if (bBlockedByFrame) {
     Res.bBlockedByFrame = true;
     return Res;
@@ -571,6 +601,24 @@ FS08DioramaClickResult EvaluateClick(const FS08DioramaHotspotSet& Set, TArray<FS
     }
   }
   return Res;
+}
+}  // namespace
+
+FS08DioramaClickResult EvaluateClick(const FS08DioramaHotspotSet& Set, TArray<FS08DioramaHotspotState>& States,
+                                     const FVector2D& HitXY, const FVector2D& EffectiveFrameHalf, double NowS,
+                                     int32 ActiveBursts, bool bReducedMotion) {
+  bool bBlockedByFrame = false;
+  const int32 Idx = HitTest(Set, HitXY, EffectiveFrameHalf, &bBlockedByFrame);
+  return EvaluateClickResolved(Set, States, Idx, bBlockedByFrame, NowS, ActiveBursts, bReducedMotion);
+}
+
+FS08DioramaClickResult EvaluateClickRay(const FS08DioramaHotspotSet& Set, TArray<FS08DioramaHotspotState>& States,
+                                        const FVector& RayOrigin, const FVector& RayDir,
+                                        const FVector2D& EffectiveFrameHalf, double NowS, int32 ActiveBursts,
+                                        bool bReducedMotion) {
+  bool bBlockedByFrame = false;
+  const int32 Idx = HitTestRay(Set, RayOrigin, RayDir, EffectiveFrameHalf, &bBlockedByFrame);
+  return EvaluateClickResolved(Set, States, Idx, bBlockedByFrame, NowS, ActiveBursts, bReducedMotion);
 }
 
 bool EvaluateChainTarget(const FS08DioramaHotspotSet& Set, const FString& ChainHotspotId, bool bReducedMotion,
@@ -807,6 +855,41 @@ FS08DioramaClickResult FS08DioramaHotspotsRuntime::TryClick(AActor& Owner, UScen
   return Res;
 }
 
+FS08DioramaClickResult FS08DioramaHotspotsRuntime::TryClickRay(AActor& Owner, USceneComponent* Root,
+                                                               const FVector& RayOrigin, const FVector& RayDir,
+                                                               double NowS, bool bReducedMotion,
+                                                               FLightPulseFn LightPulseFn) {
+  if (Status != TEXT("ok") || Set.Hotspots.IsEmpty()) return FS08DioramaClickResult();
+  const FS08DioramaClickResult Res = S08DioramaHotspots::EvaluateClickRay(
+      Set, States, RayOrigin, RayDir, EffectiveFrameHalf, NowS, ActiveBurstCount(), bReducedMotion);
+  if (!Res.bTriggered) return Res;
+
+  SpawnBurst(Owner, Root, Res.HotspotId, Res.BurstSystem, Res.BurstLoc, Res.BurstScale, Res.BurstColor,
+             Res.BurstDurationS, /*bBenchFrozen=*/false, /*SeedOffset=*/0);
+  for (const FS08DioramaLightPulseEvent& P : Res.LightPulses) {
+    LightPulseFn(P.LightId, P.BoostMul, P.DurationS, P.bStaticBenchPeak);
+  }
+  for (const FS08DioramaSfxEvent& S : Res.SfxEvents) {
+    if (S.DelayS > 0.0f && !S.BankId.IsEmpty()) {
+      FPendingAction Act;
+      Act.Kind = EPendingKind::Sfx;
+      Act.DueTimeS = NowS + static_cast<double>(S.DelayS);
+      Act.Sfx = S;
+      Act.Sfx.DelayS = 0.0f;
+      PendingActions.Add(MoveTemp(Act));
+    }
+  }
+  if (!Res.ChainHotspotId.IsEmpty()) {
+    FPendingAction Chain;
+    Chain.Kind = EPendingKind::Chain;
+    Chain.DueTimeS =
+        NowS + static_cast<double>(Res.ChainDelayS > 0.0f ? Res.ChainDelayS : S08DioramaHotspotsSpec::ChainDelayS);
+    Chain.ChainHotspotId = Res.ChainHotspotId;
+    PendingActions.Add(MoveTemp(Chain));
+  }
+  return Res;
+}
+
 bool FS08DioramaHotspotsRuntime::UpdateHover(const FVector& WorldHitAtZ0, double NowS, bool bReducedMotion,
                                              FLightPulseFn LightPulseFn, FString* OutHoveredId) {
   if (Status != TEXT("ok") || Set.Hotspots.IsEmpty()) {
@@ -815,6 +898,30 @@ bool FS08DioramaHotspotsRuntime::UpdateHover(const FVector& WorldHitAtZ0, double
     return false;
   }
   const int32 Idx = S08DioramaHotspots::HitTest(Set, FVector2D(WorldHitAtZ0.X, WorldHitAtZ0.Y), EffectiveFrameHalf);
+  const FString NewId = Idx != INDEX_NONE ? Set.Hotspots[Idx].Id : FString();
+  if (OutHoveredId) *OutHoveredId = NewId;
+  if (NewId == HoveredHotspotId) return !NewId.IsEmpty();
+  HoveredHotspotId = NewId;
+  if (Idx != INDEX_NONE && !bReducedMotion &&
+      (NowS - LastHoverPulseS) >= static_cast<double>(S08DioramaHotspotsSpec::HoverThrottleS)) {
+    LastHoverPulseS = NowS;
+    for (const FString& LightId : Set.Hotspots[Idx].PulseLightIds) {
+      LightPulseFn(LightId, S08DioramaHotspotsSpec::HoverLightBoostMul, S08DioramaHotspotsSpec::HoverPulseDurationS,
+                   false);
+    }
+  }
+  return !NewId.IsEmpty();
+}
+
+bool FS08DioramaHotspotsRuntime::UpdateHoverRay(const FVector& RayOrigin, const FVector& RayDir, double NowS,
+                                                bool bReducedMotion, FLightPulseFn LightPulseFn,
+                                                FString* OutHoveredId) {
+  if (Status != TEXT("ok") || Set.Hotspots.IsEmpty()) {
+    HoveredHotspotId.Reset();
+    if (OutHoveredId) OutHoveredId->Reset();
+    return false;
+  }
+  const int32 Idx = S08DioramaHotspots::HitTestRay(Set, RayOrigin, RayDir, EffectiveFrameHalf);
   const FString NewId = Idx != INDEX_NONE ? Set.Hotspots[Idx].Id : FString();
   if (OutHoveredId) *OutHoveredId = NewId;
   if (NewId == HoveredHotspotId) return !NewId.IsEmpty();
@@ -875,7 +982,8 @@ int32 FS08DioramaHotspotsRuntime::TriggerBenchHotspots(AActor& Owner, USceneComp
     return 0;
   }
   const FString Trimmed = Filter.TrimStartAndEnd();
-  const bool bAll = Trimmed.Equals(TEXT("all"), ESearchCase::IgnoreCase);
+  const bool bComboMode = Trimmed.Equals(TEXT("combo"), ESearchCase::IgnoreCase);
+  const bool bAll = bComboMode || Trimmed.Equals(TEXT("all"), ESearchCase::IgnoreCase);
   TArray<FString> WantedIds;
   if (!bAll) Trimmed.ParseIntoArray(WantedIds, TEXT(","), true);
 
@@ -883,18 +991,28 @@ int32 FS08DioramaHotspotsRuntime::TriggerBenchHotspots(AActor& Owner, USceneComp
   for (const FS08DioramaHotspotSpec& H : Set.Hotspots) {
     if (SpawnedIds.Num() >= S08DioramaHotspotsSpec::MaxConcurrentBursts) break;
     if (!bAll && !WantedIds.Contains(H.Id)) continue;
-    const int32 Seed = static_cast<int32>(FCrc::StrCrc32(*H.Id));
-    SpawnBurst(Owner, Root, H.Id, H.BurstSystem, H.Loc, H.BurstScale, H.BurstColor, H.BurstDurationS,
+    const FString BurstSys =
+        (bComboMode && !H.Combo.BurstSystem.IsEmpty()) ? H.Combo.BurstSystem : H.BurstSystem;
+    const float BurstScale =
+        bComboMode ? (H.Combo.BurstScale > 0.0f ? H.Combo.BurstScale
+                                                : S08DioramaHotspotsSpec::DefaultComboScale * H.BurstScale)
+                   : H.BurstScale;
+    const int32 Seed = static_cast<int32>(FCrc::StrCrc32(*(bComboMode ? (H.Id + TEXT("_combo")) : H.Id)));
+    SpawnBurst(Owner, Root, H.Id, BurstSys, H.Loc, BurstScale, H.BurstColor, H.BurstDurationS,
                /*bBenchFrozen=*/true, Seed);
-    for (const FString& LightId : H.PulseLightIds) {
-      LightPulseFn(LightId, S08DioramaHotspotsSpec::BenchLightBoostMul, S08DioramaHotspotsSpec::LightPulseDurationS,
-                   /*bStaticBenchPeak=*/true);
+    const TArray<FString>& Lights =
+        (bComboMode && H.Combo.PulseLightIds.Num() > 0) ? H.Combo.PulseLightIds : H.PulseLightIds;
+    const float BoostMul = bComboMode ? S08DioramaHotspotsSpec::ComboLightBoostMul
+                                      : S08DioramaHotspotsSpec::BenchLightBoostMul;
+    for (const FString& LightId : Lights) {
+      LightPulseFn(LightId, BoostMul, S08DioramaHotspotsSpec::LightPulseDurationS, /*bStaticBenchPeak=*/true);
     }
     SpawnedIds.Add(H.Id);
   }
   const FString Line = FString::Printf(
-      TEXT("DIORAMA bench-hotspot map=%s spawned=%d ids=%s"), LoadedSlug.IsEmpty() ? TEXT("-") : *LoadedSlug,
-      SpawnedIds.Num(), SpawnedIds.Num() ? *FString::Join(SpawnedIds, TEXT(",")) : TEXT("-"));
+      TEXT("DIORAMA bench-hotspot map=%s mode=%s spawned=%d ids=%s"), LoadedSlug.IsEmpty() ? TEXT("-") : *LoadedSlug,
+      bComboMode ? TEXT("combo") : TEXT("primary"), SpawnedIds.Num(),
+      SpawnedIds.Num() ? *FString::Join(SpawnedIds, TEXT(",")) : TEXT("-"));
   FS08Trace::Write(Line);
   UE_LOG(LogTemp, Display, TEXT("%s"), *Line);
   return SpawnedIds.Num();

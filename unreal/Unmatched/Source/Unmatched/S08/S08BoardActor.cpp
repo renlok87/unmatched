@@ -1634,12 +1634,28 @@ FS08DioramaClickResult AS08BoardActor::TryClickDioramaHotspot(const FVector& Wor
   return DioramaHotspots.TryClick(*this, RootComponent, WorldHitAtZ0, NowS, bReducedMotion, LightFn);
 }
 
+FS08DioramaClickResult AS08BoardActor::TryClickDioramaHotspotRay(const FVector& RayOrigin, const FVector& RayDir,
+                                                                 double NowS, bool bReducedMotion) {
+  auto LightFn = [this](const FString& LightId, float BoostMul, float DurationS, bool bStaticPeak) {
+    TriggerDioramaLightPulse(LightId, BoostMul, DurationS, bStaticPeak);
+  };
+  return DioramaHotspots.TryClickRay(*this, RootComponent, RayOrigin, RayDir, NowS, bReducedMotion, LightFn);
+}
+
 bool AS08BoardActor::UpdateDioramaHover(const FVector& WorldHitAtZ0, double NowS, bool bReducedMotion,
                                         FString* OutHoveredId) {
   auto LightFn = [this](const FString& LightId, float BoostMul, float DurationS, bool bStaticPeak) {
     TriggerDioramaLightPulse(LightId, BoostMul, DurationS, bStaticPeak);
   };
   return DioramaHotspots.UpdateHover(WorldHitAtZ0, NowS, bReducedMotion, LightFn, OutHoveredId);
+}
+
+bool AS08BoardActor::UpdateDioramaHoverRay(const FVector& RayOrigin, const FVector& RayDir, double NowS,
+                                           bool bReducedMotion, FString* OutHoveredId) {
+  auto LightFn = [this](const FString& LightId, float BoostMul, float DurationS, bool bStaticPeak) {
+    TriggerDioramaLightPulse(LightId, BoostMul, DurationS, bStaticPeak);
+  };
+  return DioramaHotspots.UpdateHoverRay(RayOrigin, RayDir, NowS, bReducedMotion, LightFn, OutHoveredId);
 }
 
 void AS08BoardActor::ClearDioramaHover() { DioramaHotspots.ClearHover(); }

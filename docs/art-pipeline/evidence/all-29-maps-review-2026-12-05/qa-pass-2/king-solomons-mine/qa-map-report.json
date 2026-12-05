@@ -1,0 +1,295 @@
+{
+  "slug": "king-solomons-mine",
+  "seconds": 40.4,
+  "pass": true,
+  "bugCount": 0,
+  "p0p1Count": 0,
+  "bugs": [],
+  "k1Metrics": {
+    "mapY": 86.4,
+    "surroundOverMap": 0.672,
+    "minAdjZoneDE76": 35.73,
+    "minAdjZonePair": "gray-yellow",
+    "ringDL50": 41.3,
+    "mapClipPct": 0.0,
+    "figLocalContrast": 1.082
+  },
+  "k2Metrics": {
+    "mapY": 81.3,
+    "mapClipPct": 0.0,
+    "ringDL50": 34.8,
+    "figLocalContrast": 1.004
+  },
+  "trace": {
+    "profile": "king-solomons-mine-authored",
+    "backdrop": "paste(default)",
+    "animStatus": "ok",
+    "useAnim": true,
+    "fxMode": "live",
+    "fxActive": 5,
+    "missingFx": 0,
+    "missingMeshes": 0,
+    "intrusions": 0,
+    "useWater": true,
+    "flows": 1,
+    "flickers": 5,
+    "lanterns": 5,
+    "wind": "-",
+    "mist": "0.16",
+    "budgetOk": true,
+    "userMissing": 0,
+    "hotspotsLoaded": 4,
+    "hotspotsBenchSpawned": 4,
+    "hotspotsBenchIds": [
+      "hs-ksm-vault",
+      "hs-ksm-brazier-ne",
+      "hs-ksm-grotto-w",
+      "hs-ksm-pool-e"
+    ]
+  },
+  "motion": {
+    "slug": "king-solomons-mine",
+    "frames": 4,
+    "trace": {
+      "profile": "king-solomons-mine-authored",
+      "backdrop": "paste(default)",
+      "animStatus": "ok",
+      "useAnim": true,
+      "fxMode": "live",
+      "fxActive": 5,
+      "missingFx": 0,
+      "missingMeshes": 0,
+      "intrusions": 0,
+      "useWater": true,
+      "flows": 1,
+      "flickers": 5,
+      "lanterns": 5,
+      "wind": "-",
+      "mist": "0.16",
+      "budgetOk": true,
+      "userMissing": 0,
+      "hotspotsLoaded": 4,
+      "hotspotsBenchSpawned": 4,
+      "hotspotsBenchIds": [
+        "hs-ksm-vault",
+        "hs-ksm-brazier-ne",
+        "hs-ksm-grotto-w",
+        "hs-ksm-pool-e"
+      ]
+    },
+    "motion": {
+      "surroundMovingPxGe4": 13472,
+      "surroundMovingPxGe8": 6680,
+      "surroundMovingPctGe4": 1.064,
+      "surroundMovingPctGe8": 0.527,
+      "surroundMaxDiff": 117.0,
+      "surroundP99Diff": 4.0,
+      "surroundMeanDiff": 0.648,
+      "boardMeanDiff": 1.133,
+      "stepMeanDiffs": [
+        0.353,
+        0.42,
+        0.465
+      ]
+    },
+    "checks": {
+      "fx_zero_missing": true,
+      "meshes_zero_missing": true,
+      "zero_intrusions": true,
+      "live_motion_verified": true
+    },
+    "livePass": true,
+    "outputs": {
+      "gif": "live-K1-960x540.gif",
+      "diff": "live-motion-diff-960x540.jpg"
+    }
+  },
+  "primaryHotspots": {
+    "slug": "king-solomons-mine",
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.734,
+    "playfieldP99Diff": 4.67,
+    "hotspots": [
+      {
+        "id": "hs-ksm-vault",
+        "labelRu": "Западная чаша алтаря",
+        "screenUV": [
+          0.3816,
+          0.1637
+        ],
+        "maxDiff": 153.33,
+        "activePxGe6": 5344,
+        "activePxGe12": 4184,
+        "visible": true
+      },
+      {
+        "id": "hs-ksm-brazier-ne",
+        "labelRu": "Восточная чаша алтаря",
+        "screenUV": [
+          0.6217,
+          0.1637
+        ],
+        "maxDiff": 127.67,
+        "activePxGe6": 3152,
+        "activePxGe12": 2032,
+        "visible": true
+      },
+      {
+        "id": "hs-ksm-grotto-w",
+        "labelRu": "Западное кристальное озеро",
+        "screenUV": [
+          0.1122,
+          0.5501
+        ],
+        "maxDiff": 147.67,
+        "activePxGe6": 6692,
+        "activePxGe12": 5592,
+        "visible": true
+      },
+      {
+        "id": "hs-ksm-pool-e",
+        "labelRu": "Восточное кристальное озеро",
+        "screenUV": [
+          0.8878,
+          0.5501
+        ],
+        "maxDiff": 82.33,
+        "activePxGe6": 3018,
+        "activePxGe12": 1960,
+        "visible": true
+      }
+    ],
+    "hotspotPass": true,
+    "outputs": {
+      "hotspotsJpg": "bench-Hotspots-1920x1080.jpg",
+      "diffJpg": "hotspot-diff-960x540.jpg"
+    }
+  },
+  "comboHotspots": {
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.744,
+    "playfieldP99Diff": 5.33,
+    "hotspots": [
+      {
+        "id": "hs-ksm-vault",
+        "comboBurst": "NS_Burst_GoldPulse",
+        "screenUV": [
+          0.3816,
+          0.1637
+        ],
+        "maxDiff": 156.33,
+        "activePxGe6": 6527,
+        "activePxGe12": 5120,
+        "visible": true
+      },
+      {
+        "id": "hs-ksm-brazier-ne",
+        "comboBurst": "NS_Burst_GoldGlint",
+        "screenUV": [
+          0.6217,
+          0.1637
+        ],
+        "maxDiff": 177.33,
+        "activePxGe6": 6133,
+        "activePxGe12": 4655,
+        "visible": true
+      },
+      {
+        "id": "hs-ksm-grotto-w",
+        "comboBurst": "NS_Burst_GoldPulse",
+        "screenUV": [
+          0.1122,
+          0.5501
+        ],
+        "maxDiff": 144.67,
+        "activePxGe6": 6654,
+        "activePxGe12": 5243,
+        "visible": true
+      },
+      {
+        "id": "hs-ksm-pool-e",
+        "comboBurst": "NS_Burst_GoldGlint",
+        "screenUV": [
+          0.8878,
+          0.5501
+        ],
+        "maxDiff": 195.0,
+        "activePxGe6": 5438,
+        "activePxGe12": 4583,
+        "visible": true
+      }
+    ],
+    "pass": true
+  },
+  "zoomout": {
+    "borderBlackFrac": {
+      "top": 0.0,
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 0.0
+    },
+    "maxBorderBlackFrac": 0.0,
+    "edgeGrad": {
+      "top": 0.32,
+      "bot": 0.34,
+      "left": 0.31,
+      "right": 0.3
+    },
+    "issues": [],
+    "pass": true
+  },
+  "audioRuntime": {
+    "seq": 8,
+    "action": "audioqa",
+    "ok": true,
+    "ms": 4022.4,
+    "errors": [],
+    "warnings": [],
+    "files": [
+      "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/king-solomons-mine/ue5-audio-mix.wav"
+    ],
+    "mapKey": "KINGSOLOMONSMINE",
+    "musicKey": "SARPEDON",
+    "theme": "MUS-MAP-SARPEDON",
+    "musicL1Ok": true,
+    "musicL2Ok": true,
+    "musicL1Playing": true,
+    "musicL2Playing": true,
+    "ambBedsExpected": 2,
+    "ambBedsLoaded": 2,
+    "ambBedsPlaying": 2,
+    "ambSpotsTotal": 3,
+    "ambSpotsMissing": 0,
+    "hotspotsTotal": 4,
+    "raycastHits": 4,
+    "comboHits": 4,
+    "combatReactions": 1,
+    "sfxPlayed": 17,
+    "sfxMissing": 0,
+    "wavWritten": true,
+    "wavFile": "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/king-solomons-mine/ue5-audio-mix.wav"
+  },
+  "audioWav": {
+    "exists": true,
+    "durationS": 4.01,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rmsDb": -27.82,
+    "tailRmsDb": -27.36,
+    "peakDb": -11.18,
+    "clipSamples": 0,
+    "dcOffset": 9e-05,
+    "lrDiffDb": 1.13,
+    "pass": true,
+    "issues": []
+  },
+  "engineLog": {
+    "logFound": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": []
+  }
+}

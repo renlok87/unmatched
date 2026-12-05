@@ -1,0 +1,295 @@
+{
+  "slug": "t-rex-paddock",
+  "seconds": 39.4,
+  "pass": true,
+  "bugCount": 0,
+  "p0p1Count": 0,
+  "bugs": [],
+  "k1Metrics": {
+    "mapY": 93.3,
+    "surroundOverMap": 0.584,
+    "minAdjZoneDE76": 30.92,
+    "minAdjZonePair": "blue-green-gray",
+    "ringDL50": 38.9,
+    "mapClipPct": 0.0,
+    "figLocalContrast": 1.097
+  },
+  "k2Metrics": {
+    "mapY": 88.9,
+    "mapClipPct": 0.0,
+    "ringDL50": 43.2,
+    "figLocalContrast": 0.98
+  },
+  "trace": {
+    "profile": "t-rex-paddock-authored",
+    "backdrop": "paste(default)",
+    "animStatus": "ok",
+    "useAnim": true,
+    "fxMode": "live",
+    "fxActive": 5,
+    "missingFx": 0,
+    "missingMeshes": 0,
+    "intrusions": 0,
+    "useWater": false,
+    "flows": 0,
+    "flickers": 2,
+    "lanterns": 2,
+    "wind": "0.36@0.24",
+    "mist": "0.18",
+    "budgetOk": true,
+    "userMissing": 0,
+    "hotspotsLoaded": 4,
+    "hotspotsBenchSpawned": 4,
+    "hotspotsBenchIds": [
+      "hs-trex-fence",
+      "hs-trex-suv",
+      "hs-trex-shelter",
+      "hs-trex-puddle"
+    ]
+  },
+  "motion": {
+    "slug": "t-rex-paddock",
+    "frames": 4,
+    "trace": {
+      "profile": "t-rex-paddock-authored",
+      "backdrop": "paste(default)",
+      "animStatus": "ok",
+      "useAnim": true,
+      "fxMode": "live",
+      "fxActive": 5,
+      "missingFx": 0,
+      "missingMeshes": 0,
+      "intrusions": 0,
+      "useWater": false,
+      "flows": 0,
+      "flickers": 2,
+      "lanterns": 2,
+      "wind": "0.36@0.24",
+      "mist": "0.18",
+      "budgetOk": true,
+      "userMissing": 0,
+      "hotspotsLoaded": 4,
+      "hotspotsBenchSpawned": 4,
+      "hotspotsBenchIds": [
+        "hs-trex-fence",
+        "hs-trex-suv",
+        "hs-trex-shelter",
+        "hs-trex-puddle"
+      ]
+    },
+    "motion": {
+      "surroundMovingPxGe4": 10324,
+      "surroundMovingPxGe8": 3875,
+      "surroundMovingPctGe4": 0.815,
+      "surroundMovingPctGe8": 0.306,
+      "surroundMaxDiff": 75.0,
+      "surroundP99Diff": 3.33,
+      "surroundMeanDiff": 0.568,
+      "boardMeanDiff": 1.229,
+      "stepMeanDiffs": [
+        0.352,
+        0.348,
+        0.374
+      ]
+    },
+    "checks": {
+      "fx_zero_missing": true,
+      "meshes_zero_missing": true,
+      "zero_intrusions": true,
+      "live_motion_verified": true
+    },
+    "livePass": true,
+    "outputs": {
+      "gif": "live-K1-960x540.gif",
+      "diff": "live-motion-diff-960x540.jpg"
+    }
+  },
+  "primaryHotspots": {
+    "slug": "t-rex-paddock",
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.72,
+    "playfieldP99Diff": 4.67,
+    "hotspots": [
+      {
+        "id": "hs-trex-fence",
+        "labelRu": "Пробитый электрозабор",
+        "screenUV": [
+          0.4476,
+          0.1379
+        ],
+        "maxDiff": 146.0,
+        "activePxGe6": 5472,
+        "activePxGe12": 4162,
+        "visible": true
+      },
+      {
+        "id": "hs-trex-suv",
+        "labelRu": "Внедорожник Explorer",
+        "screenUV": [
+          0.0833,
+          0.6208
+        ],
+        "maxDiff": 129.0,
+        "activePxGe6": 7149,
+        "activePxGe12": 5073,
+        "visible": true
+      },
+      {
+        "id": "hs-trex-shelter",
+        "labelRu": "Аварийный бункер",
+        "screenUV": [
+          0.9121,
+          0.3578
+        ],
+        "maxDiff": 156.67,
+        "activePxGe6": 5437,
+        "activePxGe12": 4126,
+        "visible": true
+      },
+      {
+        "id": "hs-trex-puddle",
+        "labelRu": "Дрожащая лужа",
+        "screenUV": [
+          0.4221,
+          0.8965
+        ],
+        "maxDiff": 86.0,
+        "activePxGe6": 2205,
+        "activePxGe12": 1088,
+        "visible": true
+      }
+    ],
+    "hotspotPass": true,
+    "outputs": {
+      "hotspotsJpg": "bench-Hotspots-1920x1080.jpg",
+      "diffJpg": "hotspot-diff-960x540.jpg"
+    }
+  },
+  "comboHotspots": {
+    "spawned": 4,
+    "visibleCount": 4,
+    "playfieldMeanDiff": 0.796,
+    "playfieldP99Diff": 6.33,
+    "hotspots": [
+      {
+        "id": "hs-trex-fence",
+        "comboBurst": "NS_Burst_ElectricZap",
+        "screenUV": [
+          0.4476,
+          0.1379
+        ],
+        "maxDiff": 144.0,
+        "activePxGe6": 5228,
+        "activePxGe12": 4031,
+        "visible": true
+      },
+      {
+        "id": "hs-trex-suv",
+        "comboBurst": "NS_Burst_ElectricZap",
+        "screenUV": [
+          0.0833,
+          0.6208
+        ],
+        "maxDiff": 125.0,
+        "activePxGe6": 7780,
+        "activePxGe12": 5399,
+        "visible": true
+      },
+      {
+        "id": "hs-trex-shelter",
+        "comboBurst": "NS_Burst_ElectricZap",
+        "screenUV": [
+          0.9121,
+          0.3578
+        ],
+        "maxDiff": 153.0,
+        "activePxGe6": 8086,
+        "activePxGe12": 6275,
+        "visible": true
+      },
+      {
+        "id": "hs-trex-puddle",
+        "comboBurst": "NS_Burst_WaterSplash",
+        "screenUV": [
+          0.4221,
+          0.8965
+        ],
+        "maxDiff": 85.0,
+        "activePxGe6": 2273,
+        "activePxGe12": 903,
+        "visible": true
+      }
+    ],
+    "pass": true
+  },
+  "zoomout": {
+    "borderBlackFrac": {
+      "top": 0.0,
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 0.0008
+    },
+    "maxBorderBlackFrac": 0.0008,
+    "edgeGrad": {
+      "top": 0.31,
+      "bot": 0.25,
+      "left": 1.06,
+      "right": 1.14
+    },
+    "issues": [],
+    "pass": true
+  },
+  "audioRuntime": {
+    "seq": 8,
+    "action": "audioqa",
+    "ok": true,
+    "ms": 4004.2,
+    "errors": [],
+    "warnings": [],
+    "files": [
+      "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/t-rex-paddock/ue5-audio-mix.wav"
+    ],
+    "mapKey": "TREXPADDOCK",
+    "musicKey": "SARPEDON",
+    "theme": "MUS-MAP-SARPEDON",
+    "musicL1Ok": true,
+    "musicL2Ok": true,
+    "musicL1Playing": true,
+    "musicL2Playing": true,
+    "ambBedsExpected": 1,
+    "ambBedsLoaded": 1,
+    "ambBedsPlaying": 1,
+    "ambSpotsTotal": 3,
+    "ambSpotsMissing": 0,
+    "hotspotsTotal": 4,
+    "raycastHits": 4,
+    "comboHits": 4,
+    "combatReactions": 1,
+    "sfxPlayed": 16,
+    "sfxMissing": 0,
+    "wavWritten": true,
+    "wavFile": "C:/Users/ren/WebstormProjects/unmached/unmached/docs/art-pipeline/evidence/all-29-maps-review-2026-12-05/qa-pass-2/t-rex-paddock/ue5-audio-mix.wav"
+  },
+  "audioWav": {
+    "exists": true,
+    "durationS": 3.99,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rmsDb": -27.39,
+    "tailRmsDb": -26.93,
+    "peakDb": -12.75,
+    "clipSamples": 0,
+    "dcOffset": 0.00045,
+    "lrDiffDb": 1.58,
+    "pass": true,
+    "issues": []
+  },
+  "engineLog": {
+    "logFound": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": []
+  }
+}

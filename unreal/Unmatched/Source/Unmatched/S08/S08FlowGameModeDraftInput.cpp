@@ -70,11 +70,8 @@ bool AS08FlowGameMode::TryHandleDioramaHotspotClick(APlayerController* PC) {
   FVector Origin = FVector::ZeroVector;
   FVector Direction = FVector::ZeroVector;
   if (!PC->DeprojectMousePositionToWorld(Origin, Direction) || FMath::IsNearlyZero(Direction.Z)) return false;
-  const double T = -Origin.Z / Direction.Z;
-  if (T <= 0.0) return false;
-  const FVector HitAtZ0 = Origin + Direction * T;
-  const FS08DioramaClickResult ClickRes =
-      BoardActor->TryClickDioramaHotspot(HitAtZ0, static_cast<double>(Elapsed), S08IconMotion::IsReducedMotion());
+  const FS08DioramaClickResult ClickRes = BoardActor->TryClickDioramaHotspotRay(
+      Origin, Direction, static_cast<double>(Elapsed), S08IconMotion::IsReducedMotion());
   if (ClickRes.bTriggered) {
     if (!bBench) {
       for (const FS08DioramaSfxEvent& Sfx : ClickRes.SfxEvents) {

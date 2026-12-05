@@ -196,7 +196,8 @@ bool FS08BoardModel::Decode(const TSharedPtr<FJsonValue>& BoardState) {
   // form is accepted, values only ever flip door openness.
   TMap<FString, bool> DoorStates;
   const TSharedPtr<FJsonValue> DoorsField = Board->TryGetField(TEXT("doors"));
-  const TSharedPtr<FJsonObject> Doors = DoorsField.IsValid() ? DoorsField->AsObject() : nullptr;
+  const TSharedPtr<FJsonObject> Doors =
+      (DoorsField.IsValid() && DoorsField->Type == EJson::Object) ? DoorsField->AsObject() : nullptr;
   if (Doors.IsValid()) {
     for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : Doors->Values) {
       bool bOpen = true;
@@ -277,7 +278,8 @@ bool FS08BoardModel::Decode(const TSharedPtr<FJsonValue>& BoardState) {
     }
   }
   const TSharedPtr<FJsonObject>* Fog = nullptr;
-  if (Board->TryGetObjectField(TEXT("fog"), Fog) && Fog && Fog->IsValid()) {
+  if (Board->HasTypedField<EJson::Object>(TEXT("fog")) && Board->TryGetObjectField(TEXT("fog"), Fog) && Fog &&
+      Fog->IsValid()) {
     for (const auto& Pair : (*Fog)->Values) {
       bool bPresent = false;
       FString XText, YText;

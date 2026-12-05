@@ -75,7 +75,7 @@ FS08AmbPlan S08Ambience::PlanFor(const FString& MapKey) {
                   Spot(TEXT("DIO-SNOW-CRUNCH"), 45, 100, DioGain),
                   Spot(TEXT("DIO-WOLF-HOWL"), 110, 210, DioGain)};
   } else if (MapKey == TEXT("YUKON1900")) {
-    Plan.Beds = {TEXT("AMB-DIORAMA-WINTER")};
+    Plan.Beds = {TEXT("AMB-DIORAMA-WINTER"), TEXT("AMB-SHERWOODFOREST-BROOK")};
     Plan.Spots = {Spot(TEXT("DIO-WOOD-CREAK"), 25, 65, DioGain),
                   Spot(TEXT("DIO-GOLD-CLINK"), 55, 130, DioGain),
                   Spot(TEXT("DIO-STEAM-HISS"), 70, 150, DioGain)};
@@ -124,7 +124,7 @@ FS08AmbPlan S08Ambience::PlanFor(const FString& MapKey) {
                   Spot(TEXT("DIO-WOOD-CREAK"), 48, 110, DioGain),
                   Spot(TEXT("AMB-MARMOREAL-LANTERN"), 35, 80)};
   } else if (MapKey == TEXT("THERAFT")) {
-    Plan.Beds = {TEXT("AMB-DIORAMA-SCIFI")};
+    Plan.Beds = {TEXT("AMB-DIORAMA-SCIFI"), TEXT("AMB-DIORAMA-HARBOR")};
     Plan.Spots = {Spot(TEXT("DIO-STEAM-HISS"), 28, 70, DioGain),
                   Spot(TEXT("AMB-SARPEDON-CHAIN"), 75, 165)};
   } else if (MapKey == TEXT("KAERMORHEN")) {
@@ -148,16 +148,17 @@ FS08AmbPlan S08Ambience::PlanFor(const FString& MapKey) {
                   Spot(TEXT("AMB-SARPEDON-RIGGING"), 35, 85),
                   Spot(TEXT("AMB-SARPEDON-CHAIN"), 75, 165)};
   } else if (MapKey == TEXT("SUNNYDALEHIGH")) {
-    Plan.Beds = {TEXT("AMB-MARMOREAL-BED"), TEXT("AMB-SHERWOODFOREST-BROOK")};
+    Plan.Beds = {TEXT("AMB-DIORAMA-RURAL")};
     Plan.Spots = {Spot(TEXT("AMB-MARMOREAL-BIRD"), 65, 150),
-                  Spot(TEXT("DIO-LEAF-GUST"), 30, 75, DioGain)};
+                  Spot(TEXT("DIO-LEAF-GUST"), 30, 75, DioGain),
+                  Spot(TEXT("DIO-WATER-SPLASH"), 45, 110, DioGain)};
   } else if (MapKey == TEXT("THEBRONZE")) {
     Plan.Beds = {TEXT("AMB-DIORAMA-CLUB")};
     Plan.Spots = {Spot(TEXT("DIO-CLUB-SYNTH"), 38, 88, DioGain),
                   Spot(TEXT("DIO-NEON-BUZZ"), 28, 70, DioGain),
                   Spot(TEXT("DIO-STEAM-HISS"), 45, 100, DioGain)};
   } else if (MapKey == TEXT("SANTASWORKSHOP")) {
-    Plan.Beds = {TEXT("AMB-DIORAMA-TAVERN"), TEXT("AMB-DIORAMA-WINTER")};
+    Plan.Beds = {TEXT("AMB-BASKERVILLEMANOR-FIREPLACE"), TEXT("AMB-DIORAMA-WINTER")};
     Plan.Spots = {Spot(TEXT("DIO-SLEIGH-BELLS"), 40, 95, DioGain),
                   Spot(TEXT("DIO-WOOD-CREAK"), 42, 98, DioGain),
                   Spot(TEXT("DIO-GOLD-CLINK"), 52, 120, DioGain)};
