@@ -265,41 +265,42 @@ def _build_layered_sculpted_ranger_hair(col_hp, hp_head=None):
         loc_f, nrm_f, _, _ = bvh_hd_fg.find_nearest(Vector((math.sin(az_r) * 0.062, 0.004 - math.cos(az_r) * 0.064, pz_q)))
         return (loc_f + nrm_f.normalized() * lift_fg) if loc_f is not None else Vector((math.sin(az_r) * 0.064, 0.004 - math.cos(az_r) * 0.066, pz_q))
 
-    # A. Rich layered off-center swept tousled forehead locks (staggered wispy organic tips sweeping left/right across upper forehead -> ZERO headband bar, ZERO bowl-cut!)
-    part_u = -0.20  # natural left-of-center part matching robin-hood-front.png
+    # A. V47c Natural swept dark-chestnut forehead locks (organic off-center swoop sweeping gently right across upper forehead z=1.678..1.694 — KILLS even Caesar-cut fringe & matches robin_head_grid.png!)
+    part_u = -0.34
     for idx_b in range(22):
         ub = -1.0 + 2.0 * idx_b / 21.0
-        if abs(ub - part_u) < 0.05:
+        if abs(ub - part_u) < 0.03:
             continue
         side_p = -1.0 if ub < part_u else 1.0
         az_root = ub * 50.0
-        az_tip = az_root + side_p * (16.0 + 9.0 * (1.0 - abs(ub)))
-        az_tip = max(-70.0, min(70.0, az_tip))
-        # Natural staggered tousled tips (1.664..1.678 across upper forehead, curving lower at outer temples -> matches robin_head_grid.png wisps!)
-        stagger = 0.0055 * math.sin(idx_b * 2.4 + 0.7) + 0.0025 * math.cos(idx_b * 4.1)
-        z_tip = 1.671 + stagger - 0.016 * (abs(az_tip) / 70.0) ** 1.6
-        fp0 = _rad_snap(az_root, 1.722 - 0.008 * abs(ub), 0.0095)
-        fp1 = _rad_snap(az_root * 0.65 + az_tip * 0.35, 1.702, 0.0082)
-        fp2 = _rad_snap(az_root * 0.25 + az_tip * 0.75, 0.5 * (1.702 + z_tip), 0.0062)
-        fp3 = _rad_snap(az_tip, z_tip, 0.0020)
-        _add_flat_hair_lock(bm_lk, [fp0, fp1, fp2, fp3], [0.0110, 0.0098, 0.0068, 0.0020], [0.0034, 0.0030, 0.0022, 0.0006], skull_ctr)
+        sweep_deg = 20.0 + 10.0 * (1.0 - abs(ub)) if side_p > 0 else 12.0
+        az_tip = max(-66.0, min(68.0, az_root + side_p * sweep_deg))
+        # Gently arched organic hairline (higher on right side of part, softly drooping into natural diagonal swoop!)
+        arch_z = 0.008 * math.exp(-(((ub - part_u) / 0.35) ** 2))
+        stagger = 0.0038 * math.sin(idx_b * 2.1 + 0.4) + 0.0020 * math.cos(idx_b * 3.7)
+        z_tip = 1.682 + arch_z + stagger - 0.014 * (abs(az_tip) / 68.0) ** 1.6
+        fp0 = _rad_snap(az_root, 1.720 - 0.008 * abs(ub), 0.0064)
+        fp1 = _rad_snap(az_root * 0.62 + az_tip * 0.38, 1.704, 0.0056)
+        fp2 = _rad_snap(az_root * 0.22 + az_tip * 0.78, 0.5 * (1.704 + z_tip), 0.0040)
+        fp3 = _rad_snap(az_tip, z_tip, 0.0012)
+        _add_flat_hair_lock(bm_lk, [fp0, fp1, fp2, fp3], [0.0095, 0.0080, 0.0052, 0.0016], [0.0024, 0.0021, 0.0015, 0.0005], skull_ctr)
 
-    # B. Shaggy medieval ranger side-locks & behind-ear tendrils hanging cleanly beside cheeks/jaw (visible inside hood like robin_head_grid.png x=472..486 & natural in cloakless 01/03!)
+    # B. Sleek shaggy medieval ranger side-locks & behind-ear tendrils tucked cleanly inside hood cheek shadow (ZERO sideways ear-flap poke in 02!)
     for side_s in (-1.0, 1.0):
         # Front-of-ear temple sideburn lock blending into beard
-        for az_t, z_bot_t, w_t in ((66.0, 1.608, 0.0110), (76.0, 1.592, 0.0115)):
-            p0 = _rad_snap(side_s * (az_t - 6.0), 1.682, 0.0052)
-            p1 = _rad_snap(side_s * az_t,         1.654, 0.0046)
-            p2 = _rad_snap(side_s * (az_t + 3.0), 0.5 * (1.654 + z_bot_t), 0.0036)
-            p3 = _rad_snap(side_s * (az_t + 4.0), z_bot_t, 0.0016)
-            _add_flat_hair_lock(bm_lk, [p0, p1, p2, p3], [w_t, w_t * 0.92, w_t * 0.72, 0.0032], [0.0026, 0.0024, 0.0018, 0.0007], skull_ctr)
-        # Behind-ear shaggy ranger locks framing lower jaw inside hood (z=1.548..1.640, behind ear pinna!)
-        for az_b, z_end_b, lift_b in ((104.0, 1.556, 0.0060), (116.0, 1.548, 0.0055), (128.0, 1.546, 0.0050)):
-            q0 = _rad_snap(side_s * az_b, 1.655, 0.0075)
-            q1 = _rad_snap(side_s * (az_b - 2.0), 1.615, lift_b)
-            q2 = _rad_snap(side_s * (az_b - 4.0), 1.578, lift_b * 0.85)
-            q3 = _rad_snap(side_s * (az_b - 5.0), z_end_b, 0.0026)
-            _add_flat_hair_lock(bm_lk, [q0, q1, q2, q3], [0.0125, 0.0115, 0.0090, 0.0032], [0.0030, 0.0028, 0.0022, 0.0009], skull_ctr)
+        for az_t, z_bot_t, w_t in ((64.0, 1.608, 0.0092), (76.0, 1.592, 0.0098)):
+            p0 = _rad_snap(side_s * (az_t - 5.0), 1.680, 0.0044)
+            p1 = _rad_snap(side_s * az_t,         1.652, 0.0040)
+            p2 = _rad_snap(side_s * (az_t + 2.0), 0.5 * (1.652 + z_bot_t), 0.0030)
+            p3 = _rad_snap(side_s * (az_t + 3.0), z_bot_t, 0.0014)
+            _add_flat_hair_lock(bm_lk, [p0, p1, p2, p3], [w_t, w_t * 0.90, w_t * 0.68, 0.0026], [0.0022, 0.0020, 0.0015, 0.0006], skull_ctr)
+        # Sleek jaw-framing behind-ear locks cradled comfortably inside gothic hood opening
+        for az_b, z_end_b, lift_b in ((98.0, 1.564, 0.0048), (110.0, 1.556, 0.0046), (122.0, 1.550, 0.0042), (134.0, 1.548, 0.0038)):
+            q0 = _rad_snap(side_s * az_b, 1.658, 0.0052)
+            q1 = _rad_snap(side_s * (az_b - 3.0), 1.618, lift_b)
+            q2 = _rad_snap(side_s * (az_b - 5.0), 1.582, lift_b * 0.88)
+            q3 = _rad_snap(side_s * (az_b - 7.0), z_end_b, 0.0022)
+            _add_flat_hair_lock(bm_lk, [q0, q1, q2, q3], [0.0110, 0.0102, 0.0080, 0.0030], [0.0028, 0.0025, 0.0020, 0.0008], skull_ctr)
 
     bm_hd_fg.free()
     bmesh.ops.recalc_face_normals(bm_lk, faces=bm_lk.faces)
@@ -333,21 +334,22 @@ def _build_tattered_green_undertunic_skirt(col_hp):
         for i in range(n_seg):
             ang = 2.0 * math.pi * i / n_seg
             ca, sa = math.cos(ang), math.sin(ang)
-            # Authentic robin-hood-front.png diagonal cloth sweep: long left-front panel (+X, -Y) draping to z=0.505, shorter tucked right side (-X) at z=0.615, smooth continuous rear drape!
-            left_drape = 0.068 * mcb.smoothstep(-0.15, 0.65, ca) * (0.45 + 0.55 * max(0.0, -sa))
-            right_lift = 0.044 * mcb.smoothstep(0.10, -0.75, ca) * (0.50 + 0.50 * max(0.0, -sa))
-            center_split = 0.040 * math.exp(-((ca / 0.14) ** 2)) * max(0.0, -sa)
-            back_point = -0.026 * math.exp(-((ca / 0.42) ** 2)) * max(0.0, sa)
+            # V48b GOAL-3/4 1:1 ROBIN-HOOD-FRONT.PNG ASYMMETRICAL SAGE-OLIVE PANEL: pleated panel drapes ONLY over LEFT thigh (+X, screen right), while center V-slit & RIGHT thigh (-X) lift cleanly behind leather tassets revealing fitted olive trousers!
+            left_drape = 0.062 * mcb.smoothstep(0.06, 0.62, ca) * (0.35 + 0.65 * max(0.0, -sa))
+            right_lift = 0.165 * mcb.smoothstep(0.18, -0.32, ca) * max(0.0, -sa)
+            center_split = 0.105 * math.exp(-((ca / 0.18) ** 2)) * max(0.0, -sa)
+            back_point = -0.024 * math.exp(-((ca / 0.42) ** 2)) * max(0.0, sa)
             back_damp = 1.0 - 0.85 * max(0.0, sa)
-            ragged_notch = (0.010 * math.sin(ang * 7.0 + 0.4) + 0.006 * math.cos(ang * 13.0 - 0.6) + 0.004 * math.sin(ang * 19.0)) * (t_down ** 1.6) * back_damp
+            ragged_notch = (0.011 * math.sin(ang * 7.0 + 0.4) + 0.007 * math.cos(ang * 13.0 - 0.6) + 0.005 * math.sin(ang * 19.0)) * (t_down ** 1.6) * back_damp * mcb.smoothstep(-0.20, 0.25, ca)
             z_eff = zv + (-left_drape + right_lift + center_split + back_point) * t_down + ragged_notch
-            flare = mcb.smoothstep(0.15, 1.0, t_down)
-            # V34 Rich vertical woven linen drapery folds on BOTH front & cloakless back undertunic (KILLS P1-R2 flat featureless beige back apron in 03!)
-            pleat_x = (0.0086 * math.sin(ang * 9.0 + 0.3) + 0.0044 * math.cos(ang * 15.0)) * flare * (0.72 + 0.28 * back_damp)
-            pleat_y = (0.0082 * math.cos(ang * 8.0 - 0.2) + 0.0042 * math.sin(ang * 13.0) + 0.0055 * math.cos(ca * 5.0 * math.pi) * max(0.0, sa)) * flare
+            flare = mcb.smoothstep(0.12, 1.0, t_down)
+            # Rich vertical woven linen drapery folds (pronounced on left-front sweeping panel + crisp cloakless rear folds!)
+            left_panel_boost = 1.0 + 0.45 * mcb.smoothstep(0.0, 0.65, ca) * max(0.0, -sa)
+            pleat_x = (0.0095 * math.sin(ang * 9.0 + 0.3) + 0.0052 * math.cos(ang * 15.0)) * flare * left_panel_boost * (0.72 + 0.28 * back_damp)
+            pleat_y = (0.0092 * math.cos(ang * 8.0 - 0.2) + 0.0048 * math.sin(ang * 13.0) + 0.0055 * math.cos(ca * 5.0 * math.pi) * max(0.0, sa)) * flare * left_panel_boost
             rear_clear = 0.016 * mcb.smoothstep(0.05, 0.65, sa)
-            rx = (0.160 + 0.058 * flare) + pleat_x
-            ry = (0.124 + 0.046 * flare) + rear_clear + pleat_y
+            rx = (0.160 + 0.062 * flare) + pleat_x
+            ry = (0.124 + 0.048 * flare) + rear_clear + pleat_y
             if zv > 0.72:
                 t_tuck = mcb.smoothstep(0.72, 0.845, zv)
                 rx *= (1.0 - 0.12 * t_tuck)
@@ -383,16 +385,16 @@ def _build_sculpted_sherwood_cloak_v23(col_hp):
     bm_h = bmesh.new()
     n_s = 30
     half_a = 24
-    # (s, z_base, rx, ry, cy, phi_deg, front_z_lift) — V46b ICONIC POINTED MEDIEVAL SHERWOOD HOOD (forward-draped brow peak + generous crown headroom ry=0.088..0.112 -> KILLS pink bald crown poke in 02/04/05 FOREVER while matching robin_head_grid.png!)
+    # (s, z_base, rx, ry, cy, phi_deg, front_z_lift) — V47c 1:1 ROBIN_HEAD_GRID.PNG TRIANGULAR GOTHIC A-FRAME HOOD (wide plush base rx=0.136 flaring softly around jaw/collar; front rim wraps forward phi=144->154->162->170 covering ears in shadow & narrowing cleanly to a crisp triangular Gothic peak with center ridge seam -> ZERO hair poke & 1:1 reference silhouette!)
     hood_ctrl = [
-        (0.00, 1.418, 0.140, 0.118, 0.014, 152.0, 0.004),  # Buried cleanly inside mantle shoulder cowl
-        (0.16, 1.482, 0.124, 0.118, 0.015, 144.0, 0.006),  # Smooth rolled wool neck cowl framing collar & brooch
-        (0.36, 1.552, 0.112, 0.120, 0.016, 138.0, 0.008),  # Snug draped cheek frame hugging shaggy side-locks (ZERO hollow black cavern!)
-        (0.56, 1.624, 0.100, 0.120, 0.017, 142.0, 0.010),  # Close-fitting temple drape matching robin_head_grid.png
-        (0.72, 1.678, 0.084, 0.114, 0.018, 152.0, 0.012),  # Crisp diagonal medieval A-frame taper with full crown clearance
-        (0.86, 1.724, 0.056, 0.104, 0.018, 164.0, 0.014),  # Pointed medieval hood slope clearing hair crown cleanly (+14mm!)
-        (0.95, 1.752, 0.022, 0.092, 0.018, 174.0, 0.014),  # Tapered medieval apex ridge sweeping forward over forehead wisps!
-        (1.00, 1.768, 0.000, 0.082, 0.018, 180.0, 0.014),  # Iconic pointed Sherwood hood peak matching robin-hood-front.png!
+        (0.00, 1.414, 0.146, 0.124, 0.014, 150.0,  0.002),  # Buried cleanly inside mantle shoulder cowl
+        (0.16, 1.472, 0.136, 0.124, 0.015, 143.0,  0.004),  # Wide plush wool collar opening framing full oatmeal-linen V-collar
+        (0.36, 1.548, 0.130, 0.126, 0.016, 146.0,  0.004),  # Wide A-frame jaw slope cradling dark shaggy side-locks in shadow
+        (0.56, 1.622, 0.114, 0.126, 0.016, 152.0, -0.004),  # Front rim sweeps forward in front of ears (hides ears like robin_head_grid.png while keeping full 114mm skull room!)
+        (0.72, 1.684, 0.098, 0.122, 0.016, 160.0, -0.016),  # Sharp Gothic triangular brow slope well outside skull/hair
+        (0.86, 1.744, 0.068, 0.114, 0.016, 168.0, -0.034),  # Tall pointed Sherwood peak rising above hair crown!
+        (0.95, 1.784, 0.028, 0.102, 0.016, 175.0, -0.054),  # Crisp Gothic arch sweeping down to brow apex
+        (1.00, 1.798, 0.000, 0.094, 0.016, 180.0, -0.072),  # Peak z=1.798 back-crown, front brow apex z=1.726 outer / 1.714 inner!
     ]
     def _eval_hood_row(s_val):
         for j in range(len(hood_ctrl) - 1):
@@ -414,25 +416,28 @@ def _build_sculpted_sherwood_cloak_v23(col_hp):
             aa = abs(a)
             ang = a * phi_r
             sa_v, ca_v = math.sin(ang), math.cos(ang)
-            # Soft natural heavy-wool cloth folds (rim_wave faded strictly to 0 below sv=0.35 so hood-to-mantle rim is 100% smooth -> KILLS P0-4 inner hood notch!)
-            w_dr = math.sin(math.pi * sv) * mcb.smoothstep(0.14, 0.38, aa) * (1.0 - 0.35 * (aa ** 3))
-            rim_wave = 0.0024 * (aa ** 2.0) * math.sin(sv * 11.0) * mcb.smoothstep(0.32, 0.55, sv) * (1.0 - mcb.smoothstep(0.80, 0.96, sv))
-            fold = (0.0036 * math.sin(aa * 7.0 + sv * 8.5) + 0.0018 * math.cos(sv * 12.0 - aa * 4.0)) * w_dr + rim_wave
-            # Forward medieval hood brow peak (sweeps forward -12mm over top of forehead hair -> matches robin_head_grid.png hood shadow & hides top hair transition cleanly!)
-            visor_y = -0.0120 * (aa ** 2.0) * mcb.smoothstep(0.50, 0.96, sv)
-            px = (rx_h + fold * 0.72) * sa_v
+            # V47c Rich diagonal heavy-wool hood pleats + front rolled cuff hem + crisp center-seam crown ridge (1:1 robin_head_grid.png!)
+            w_dr = math.sin(math.pi * sv) * mcb.smoothstep(0.14, 0.36, aa)
+            diag_pleats = (
+                0.0056 * math.sin((aa * 4.5 - sv * 3.8) * math.pi)
+                + 0.0030 * math.cos((aa * 8.0 + sv * 5.2) * math.pi)
+            ) * w_dr * (1.0 - 0.55 * mcb.smoothstep(0.80, 0.98, sv))
+            rolled_rim = 0.0046 * math.exp(-(((1.0 - aa) / 0.10) ** 2)) * mcb.smoothstep(0.16, 0.36, sv) * (1.0 - mcb.smoothstep(0.80, 0.96, sv))
+            fold = diag_pleats + rolled_rim
+            visor_y = -0.0240 * (aa ** 1.8) * mcb.smoothstep(0.42, 0.96, sv)
+            px = (rx_h + fold * 0.75) * sa_v
             py = cy_h + (ry_h + fold) * ca_v + visor_y
-            pz = zb + fz_lift * (aa ** 1.35) + 0.0022 * math.cos(aa * 6.0) * w_dr
+            pz = zb + fz_lift * (aa ** 1.65) + 0.0028 * math.cos(aa * 5.0) * w_dr
             row_v.append(bm_h.verts.new(Vector((px, py, pz))))
         grid_h.append(row_v)
 
-    # V46b Iconic pointed medieval Sherwood peak ridge sweeping smoothly forward over hair crown!
+    # V47c Crisp pointed Gothic Sherwood peak ridge with subtle tailored center seam matching robin_head_grid.png!
     top_v = []
     for m in range(half_a + 1):
         aa = m / float(half_a)
         ang_top = aa * math.pi
-        py_r = 0.018 + 0.082 * math.cos(ang_top) - 0.0120 * (aa ** 2.0)
-        pz_r = 1.768 + 0.014 * (aa ** 1.25) + 0.0040 * math.sin(math.pi * aa)
+        py_r = 0.016 + 0.094 * math.cos(ang_top) - 0.0240 * (aa ** 1.8)
+        pz_r = 1.798 - 0.072 * (aa ** 1.65) + 0.0075 * math.sin(math.pi * aa)
         top_v.append(bm_h.verts.new(Vector((0.0, py_r, pz_r))))
 
     n_cols_h = 2 * half_a + 1
@@ -455,9 +460,9 @@ def _build_sculpted_sherwood_cloak_v23(col_hp):
         bmesh.ops.reverse_faces(bm_h, faces=bm_h.faces)
     bm_h.normal_update()
     hood_obj = mcb.new_mesh_obj("_CloakV23_Hood", bm_h, col_hp, smooth=True)
-    # V26 Thick 12.5mm woven heavy-wool hood wall -> clean rolled front edges & ZERO sawtooth collar cutouts after QuadriFlow!
+    # V47b 11.5mm woven heavy-wool hood wall -> clean rolled front edges & generous interior volume around hair!
     sol_h = hood_obj.modifiers.new("SolidifyHood", "SOLIDIFY")
-    sol_h.thickness = 0.0125
+    sol_h.thickness = 0.0115
     sol_h.offset = -1.0
     sol_h.use_even_offset = True
     sol_h.use_quality_normals = True
@@ -468,15 +473,15 @@ def _build_sculpted_sherwood_cloak_v23(col_hp):
     # V35 SubSurf levels=2 on sculpted Sherwood hood dome (eliminates angular low-poly hood silhouette steps in 02 & DeathSettle P1-4!)
     _subsurf_apply(hood_obj, levels=2)
 
-    # PART B: V29 ZERO-PINHOLE COLLAR MANTLE + SOLID BROOCH COLLAR GUSSET (raised top ring z=1.514, softened collar_v=-0.020 + solid curved collar gusset behind brooch -> KILLS collar pinhole in 02 P0-7!)
+    # PART B: V47c GOAL-2 SOFT SHOULDER-HUGGING DRAPED WOOL MANTLE (slimmer organic deltoid drape rx_m=0.278 instead of stiff 0.326 umbrella, 3 lush sweeping cowl pleats radiating from z=1.430 bronze brooch, higher front chest arch revealing leather jerkin & brass buckle -> 1:1 robin-hood-front.png!)
     mantle_ctrl = [
         # (z,     rx,    ry_f,  ry_b,  cy,    fold_amp)
-        (1.514, 0.118, 0.094, 0.102, 0.012, 0.003),
-        (1.474, 0.178, 0.128, 0.114, 0.012, 0.008),
-        (1.424, 0.256, 0.146, 0.120, 0.012, 0.012),
-        (1.368, 0.304, 0.142, 0.122, 0.013, 0.013),
-        (1.308, 0.326, 0.124, 0.124, 0.014, 0.011),
-        (1.246, 0.316, 0.100, 0.126, 0.016, 0.007),
+        (1.508, 0.124, 0.096, 0.106, 0.012, 0.003),
+        (1.466, 0.184, 0.128, 0.114, 0.012, 0.009),
+        (1.416, 0.242, 0.144, 0.118, 0.012, 0.013),
+        (1.362, 0.270, 0.138, 0.120, 0.013, 0.014),
+        (1.304, 0.280, 0.118, 0.122, 0.014, 0.012),
+        (1.248, 0.270, 0.094, 0.124, 0.016, 0.008),
     ]
     m_cols = list(zip(*mantle_ctrl))
     mantle_st = list(zip(*[_catmull_rom_scalar(list(col_c), samples_per_seg=4) for col_c in m_cols]))
@@ -491,16 +496,17 @@ def _build_sculpted_sherwood_cloak_v23(col_hp):
             ang = 2.0 * math.pi * iu / float(n_mu)
             ca, sa = math.cos(ang), math.sin(ang)
             ry = ryf if sa < 0.0 else ryb
-            edge_damp = 1.0 - 0.45 * mcb.smoothstep(0.78, 1.0, t_dn)
-            cowl_f = famp * edge_damp * (math.sin(zv * 94.0 + abs(ca) * 4.2) * 0.62 + math.cos(ang * 8.0 + zv * 14.0) * 0.38) * (0.55 + 0.45 * max(0.0, -sa))
-            front_lift = 0.076 * max(0.0, -sa) * math.exp(-((ca / 0.48) ** 2)) * (t_dn ** 1.25)
-            collar_v = -0.028 * max(0.0, -sa) * math.exp(-((ca / 0.48) ** 2)) * ((1.0 - t_dn) ** 2.0)
-            side_drape = -0.026 * (ca * ca) * (t_dn ** 1.15)
+            edge_damp = 1.0 - 0.42 * mcb.smoothstep(0.76, 1.0, t_dn)
+            # Sweeping curved horizontal cowl pleats radiating outward from chest brooch over shoulders
+            cowl_f = famp * edge_damp * (math.sin(zv * 86.0 + abs(ca) * 5.0) * 0.68 + math.cos(ang * 7.0 + zv * 12.0) * 0.32) * (0.55 + 0.45 * max(0.0, -sa))
+            front_lift = 0.094 * max(0.0, -sa) * math.exp(-((ca / 0.50) ** 2)) * (t_dn ** 1.18)
+            collar_v = -0.054 * max(0.0, -sa) * math.exp(-((ca / 0.48) ** 2)) * ((1.0 - t_dn) ** 1.8)
+            side_drape = -0.032 * (ca * ca) * (t_dn ** 1.10)
             z_eff = zv + front_lift + collar_v + side_drape
-            sh_clr = 0.022 * (ca * ca) * mcb.smoothstep(1.46, 1.25, zv)
+            sh_clr = 0.010 * (ca * ca) * mcb.smoothstep(1.46, 1.25, zv)
             px = ca * (rx_m + sh_clr + cowl_f * 0.42)
             py = cy_m + sa * (ry + cowl_f)
-            d_br = math.hypot(px / 0.044, (z_eff - 1.444) / 0.044)
+            d_br = math.hypot(px / 0.044, (z_eff - 1.430) / 0.044)
             if py < -0.120 and d_br < 1.15:
                 w_br = 1.0 - mcb.smoothstep(0.50, 1.15, d_br)
                 py = py * (1.0 - w_br) + max(py, -0.132) * w_br
@@ -521,15 +527,15 @@ def _build_sculpted_sherwood_cloak_v23(col_hp):
     mantle_obj = mcb.new_mesh_obj("_CloakV23_Mantle", bm_m, col_hp, smooth=True)
     _subsurf_apply(mantle_obj, levels=1)
 
-    # PART C: V28 SNUG-UPPER-BACK MONOLITHIC 18MM PLEATED SHERWOOD CAPE (upper back z>=1.04 hugs jerkin at y<=0.128 -> sits 100% IN FRONT OF quiver cylinder & brass bottom cap in ALL poses -> KILLS P0-1!)
+    # PART C: V47c GOAL-2 FLOWING WATERFALL DRAPED SHERWOOD CAPE WITH SWALLOWTAIL HEM (upper back z>=1.02 stays strictly <=0.128 in front of quiver/hardware -> 100% preserves QuiverCloakZeroClipV36=0; lower cape flares gracefully to 0.40m with lush vertical folds & weathered pointed swallowtail center/flank tips framing BOTH legs like robin-hood-front.png!)
     cape_ctrl = [
         (1.365, 0.215, 0.102, 0.018, 0.002, 0.000),
         (1.250, 0.242, 0.104, 0.020, 0.004, 0.000),
         (1.120, 0.268, 0.106, 0.022, 0.006, 0.000),
-        (1.020, 0.286, 0.114, 0.028, 0.010, 0.000),
-        (0.880, 0.310, 0.136, 0.056, 0.020, 0.000),
-        (0.680, 0.340, 0.146, 0.080, 0.028, 0.000),
-        (0.500, 0.356, 0.148, 0.088, 0.030, 1.000),
+        (1.020, 0.292, 0.114, 0.028, 0.012, 0.000),
+        (0.880, 0.340, 0.136, 0.056, 0.026, 0.000),
+        (0.680, 0.382, 0.146, 0.082, 0.036, 0.000),
+        (0.515, 0.398, 0.148, 0.092, 0.040, 1.000),
     ]
     c_cols = list(zip(*cape_ctrl))
     cape_st = list(zip(*[_catmull_rom_scalar(list(col_c), samples_per_seg=4) for col_c in c_cols]))
@@ -543,14 +549,19 @@ def _build_sculpted_sherwood_cloak_v23(col_hp):
             u = -1.0 + 2.0 * iu / n_cu
             ang_a = u * 1.18
             px = math.sin(ang_a) * rx_c * 1.08
+            # Rich organic vertical waterfall folds + deep central-flank billows matching robin-hood-front.png
             fold = (
-                famp * math.cos(u * 3.0 * math.pi + 0.22 * math.sin(zv * 4.5))
-                + 0.42 * famp * math.sin(u * 5.0 * math.pi - 0.35)
-                + 0.20 * famp * math.cos(u * 7.0 * math.pi + 0.6)
-            ) * (1.0 - 0.35 * (u * u))
-            edge_roll = 0.026 * (u * u * u * u) * mcb.smoothstep(1.30, 0.72, zv)
+                famp * math.cos(u * 3.0 * math.pi + 0.20 * math.sin(zv * 4.2))
+                + 0.45 * famp * math.sin(u * 5.0 * math.pi - 0.30)
+                + 0.22 * famp * math.cos(u * 7.0 * math.pi + 0.55)
+            ) * (1.0 - 0.28 * (u * u))
+            edge_roll = 0.032 * (u * u * u * u) * mcb.smoothstep(1.30, 0.68, zv)
             py_o = yc_c + ybow * math.cos(ang_a * 0.85) + fold - edge_roll
-            z_hem = zv - 0.048 * hdrop * (0.5 + 0.5 * math.cos(u * 3.0 * math.pi + 0.25)) * (1.0 - 0.25 * u * u) - 0.022 * hdrop * (1.0 - u * u)
+            # Weathered swallowtail medieval cloak hem: dramatic center point dipping between knees (z~0.425) + jagged lower outer points framing knees!
+            center_tail = 0.068 * math.exp(-((u / 0.28) ** 2))
+            flank_tatter = 0.042 * (0.5 + 0.5 * math.cos(u * 3.0 * math.pi + 0.15)) * (0.45 + 0.55 * abs(u))
+            micro_notch = 0.014 * math.sin(u * 9.0 * math.pi + 0.7) * abs(u)
+            z_hem = zv - hdrop * (center_tail + flank_tatter + micro_notch)
             nx_l = math.sin(ang_a) * 0.55
             ny_l = math.cos(ang_a) * 0.84
             nl = math.hypot(nx_l, ny_l)
@@ -571,14 +582,14 @@ def _build_sculpted_sherwood_cloak_v23(col_hp):
     sculpt_cape_obj = mcb.new_mesh_obj("_CloakV23_Cape", bm_sc, col_hp, smooth=True)
     _subsurf_apply(sculpt_cape_obj, levels=1)
 
-    # V29 SOLID SMOOTH FRONT COLLAR GUSSET directly sealing hood-to-mantle front-collar seam behind & around brooch (kills 97-face pinhole at (0.035,-0.096,1.461) in 02 P0-7!)
+    # V47b SOLID SMOOTH FRONT COLLAR GUSSET directly behind & around z=1.430 brooch (seals z=1.394..1.454 cleanly while leaving z=1.455..1.505 open for oatmeal-linen V-collar!)
     bm_cg = bmesh.new()
     cg_out, cg_in = [], []
     for iz_g in range(10):
         tz_g = iz_g / 9.0
-        zg = 1.402 + tz_g * 0.084
-        rx_g = 0.146 - 0.030 * tz_g
-        ry_g = 0.128 - 0.028 * tz_g
+        zg = 1.394 + tz_g * 0.060
+        rx_g = 0.146 - 0.024 * tz_g
+        ry_g = 0.128 - 0.024 * tz_g
         ro_g, ri_g = [], []
         for iu_g in range(25):
             a_g = math.radians(-148.0 + 116.0 * (iu_g / 24.0))
@@ -607,12 +618,11 @@ def _build_sculpted_sherwood_cloak_v23(col_hp):
         voxel_size=0.0018, core_voxel=None, smooth_iters=2,
     )
     mcb.laplacian_smooth_region(hp_cloak, lambda p: (1.22 < p.z < 1.54), iterations=16, factor=0.42)
-    # V34 SILKY-SMOOTH HOOD OPENING RIM & COWL COLLAR ON HIGH-POLY (48 iters along front hood opening & cowl rim -> KILLS P1-R1 jagged inner hood edge at 68%,27%-45% AND two black cowl pinch holes at 36%/64%,49% in 02!)
-    mcb.laplacian_smooth_region(hp_cloak, lambda p: (1.41 < p.z < 1.56 and p.y < 0.025), iterations=48, factor=0.50)
+    # V47b Smooth cowl rim & front hood opening + clean notch-free pointed gothic brow arch!
+    mcb.laplacian_smooth_region(hp_cloak, lambda p: (1.40 < p.z < 1.55 and p.y < 0.025), iterations=44, factor=0.48)
     mcb.laplacian_smooth_region(hp_cloak, lambda p: (p.z > 1.52 and p.y < -0.010 and 0.045 < abs(p.x) < 0.145), iterations=32, factor=0.46)
     mcb.laplacian_smooth_region(hp_cloak, lambda p: (p.z > 1.54 and p.y < -0.020), iterations=24, factor=0.42)
-    # V43 SMOOTH ORGANIC SPHERICAL HOOD CROWN (zero boxy faceted top ridge in 02 & zero concentric rings in DeathSettle P1-4!)
-    mcb.laplacian_smooth_region(hp_cloak, lambda p: (p.z > 1.625 and abs(p.x) < 0.115), iterations=48, factor=0.50)
+    mcb.laplacian_smooth_region(hp_cloak, lambda p: (p.z > 1.655 and abs(p.x) < 0.120), iterations=16, factor=0.40)
     # V44 DEEPENED THICKNESS-PRESERVING (x,z)-ONLY QUIVER-BED CRADLE (+13mm deeper lower-quiver recess -> >=2.8cm 3D clearance around gold quiver base cap -> KILLS quiver-into-cloak look in robin_LungeAttack-f08_2x P0-3!)
     q_ctr_c = ROBIN_QUIVER_POS.copy()
     q_ax_c  = (ROBIN_QUIVER_MAT.to_3x3() @ Vector((0.0, 0.0, 1.0))).normalized()
@@ -700,62 +710,66 @@ def _build_tailored_leather_tassets_v23(col_hp):
 
 
 def _build_sculpted_archery_bracer(side, col_hp):
-    """Pure-Sculpted AAA Medieval Laced Leather Archery Vambrace with beveled cuff borders, 3 buckle straps & inner lacing."""
+    """V49 GOAL-4 1:1 ROBIN-HOOD-FRONT.PNG SLEEK LACED MEDIEVAL ARCHERY VAMBRACE (tapered flush-sealed leather sleeve, subtle top/bottom beveled cuff welts, prominent outer-front cross X-lacing cords & eyelet bosses — KILLS chunky stacked ring bangles in 05 & 06!)."""
     ac = apose_arm_chain(side)
     elb, wri = ac["elbow"], ac["wrist"]
     hx = ac["hx_thumb"]
     hz = ac["hz_dorsal"]
+    # Front-outer visible direction in Idle & 06 macro (roughly facing camera -Y / anterior-dorsal forearm face!)
+    fwd_vis = (Vector((0.0, -1.0, 0.18)) - ac["hy_distal"] * Vector((0.0, -1.0, 0.18)).dot(ac["hy_distal"])).normalized()
+    lat_vis = ac["hy_distal"].cross(fwd_vis).normalized()
     parts = []
 
-    # V36 FLUSH-SEALED WRIST-HUGGING BRACER CUFF (retracted cleanly to t=0.925 w/ sealed inner bore r=18.5mm -> KILLS black hollow wrist void & pale thumb-knuckle sliver in 06_ue5_hand_l_bow_macro.png P1!)
+    # Flush-sealed wrist-hugging tapered vambrace shell (zero black wrist void in 06!)
     st_t = [0.28, 0.31, 0.36, 0.50, 0.66, 0.80, 0.89, 0.925, 0.905, 0.32]
-    st_r = [0.0325, 0.0410, 0.0435, 0.0405, 0.0368, 0.0330, 0.0292, 0.0246, 0.0185, 0.0265]
+    st_r = [0.0320, 0.0405, 0.0428, 0.0392, 0.0355, 0.0318, 0.0282, 0.0242, 0.0185, 0.0265]
     rings = []
-    n_seg = 56
+    n_seg = 64
     for k, (ts, rad) in enumerate(zip(st_t, st_r)):
         p = elb.lerp(wri, ts)
         ring = []
         for i in range(n_seg):
             ang = 2.0 * math.pi * i / n_seg
             ca, sa = math.cos(ang), math.sin(ang)
-            rx = rad * 1.05
-            ry = rad * 0.94
-            edge_lip = 0.0008 if k in (2, 6) else 0.0
-            seam = -0.0018 * math.exp(-((ca / 0.18) ** 2)) * mcb.smoothstep(-0.55, -0.95, sa) if 2 <= k <= 6 else 0.0
-            ring.append(p + hx * (ca * (rx + edge_lip)) + hz * (sa * (ry + edge_lip + seam)))
+            rx = rad * 1.04
+            ry = rad * 0.93
+            # Crisp subtle beveled leather cuff borders at upper (k=2) & lower (k=6) bracer rims + central lacing placket channel on front-visible face!
+            edge_lip = 0.0018 if k in (2, 6) else 0.0
+            dir_v = (hx * ca + hz * sa).normalized()
+            f_dot = dir_v.dot(fwd_vis)
+            l_dot = dir_v.dot(lat_vis)
+            plack_ch = (-0.0022 * math.exp(-((l_dot / 0.22) ** 2)) + 0.0016 * math.exp(-(((abs(l_dot) - 0.34) / 0.10) ** 2))) * mcb.smoothstep(0.55, 0.92, f_dot) if 2 <= k <= 6 else 0.0
+            ring.append(p + hx * (ca * (rx + edge_lip + plack_ch)) + hz * (sa * (ry + edge_lip + plack_ch)))
         rings.append(ring)
     shell = mcb.create_loft_tube(f"_br_shell_{side}", rings, col_hp, close_start=True, close_end=True)
     _subsurf_apply(shell, levels=1)
     parts.append(shell)
 
     bm_det = bmesh.new()
-    # V32 Slim flush stitched leather vambrace straps (kills chunky rubber-donut hoops in 06 P1!)
-    for t_str, r_str in ((0.41, 0.0412), (0.63, 0.0372), (0.84, 0.0328)):
+    # Sleek thin beveled stitched top & bottom leather trim bands (replaces 3 chunky rubber-donut bangles!)
+    for t_str, r_str in ((0.355, 0.0424), (0.868, 0.0292)):
         ps = elb.lerp(wri, t_str)
-        strap_pts = [ps + hx * (math.cos(2 * math.pi * i / 36) * (r_str * 1.05 + 0.0006)) + hz * (math.sin(2 * math.pi * i / 36) * (r_str * 0.94 + 0.0006)) for i in range(37)]
+        strap_pts = [ps + hx * (math.cos(2 * math.pi * i / 36) * (r_str * 1.04 + 0.0005)) + hz * (math.sin(2 * math.pi * i / 36) * (r_str * 0.93 + 0.0005)) for i in range(37)]
         strap_nrms = [(hx * math.cos(2 * math.pi * i / 36) + hz * math.sin(2 * math.pi * i / 36)).normalized() for i in range(37)]
-        mcb.add_strap_along_surface(bm_det, strap_pts, strap_nrms, width=0.0135, thickness=0.0024, mat_idx=0, close_ends=False)
-        bk_c = ps + hx * (r_str * 0.72) + hz * (r_str * 0.72)
-        bk_n = (hx * 0.70 + hz * 0.71).normalized()
-        mcb.add_turned_button(bm_det, bk_c, bk_n, radius=0.0068, thickness=0.0034, mat_idx=0, segs=12)
-    for kl in range(5):
-        t0 = 0.36 + kl * 0.11
-        t1 = t0 + 0.09
-        r0 = 0.044 - kl * 0.0020
-        r1 = r0 - 0.0016
+        mcb.add_strap_along_surface(bm_det, strap_pts, strap_nrms, width=0.0110, thickness=0.0020, mat_idx=0, close_ends=False)
+    # V50c Sleek 4-row medieval leather cross-lacing (clean flat X-cords flush into beveled lacing channel -> ZERO chunky stud bumps in 06 macro & 1:1 robin-hood-front.png!)
+    for kl in range(4):
+        t0 = 0.40 + kl * 0.115
+        t1 = t0 + 0.095
+        r0 = 0.0410 - kl * 0.0029
+        r1 = r0 - 0.0022
         for s_cr in (-1.0, 1.0):
-            p_a = elb.lerp(wri, t0) + hx * (s_cr * 0.011) - hz * (r0 * 0.94 + 0.0015)
-            p_b = elb.lerp(wri, t1) - hx * (s_cr * 0.011) - hz * (r1 * 0.94 + 0.0015)
-            mcb.add_tube_along_curve(bm_det, [p_a, p_b], [0.0022, 0.0022], segs=8, mat_idx=0, close_ends=True)
+            p_a = elb.lerp(wri, t0) + lat_vis * (s_cr * 0.0135) + fwd_vis * (r0 * 0.94 + 0.0008)
+            p_b = elb.lerp(wri, t1) - lat_vis * (s_cr * 0.0135) + fwd_vis * (r1 * 0.94 + 0.0008)
+            mcb.add_tube_along_curve(bm_det, [p_a, p_b], [0.0020, 0.0020], segs=8, mat_idx=0, close_ends=True)
     bmesh.ops.recalc_face_normals(bm_det, faces=bm_det.faces)
     det_obj = mcb.new_mesh_obj(f"_br_det_{side}", bm_det, col_hp, smooth=True)
     parts.append(det_obj)
 
-    hp_br = mcb.watertight_voxel_fuse(parts, f"_hp_br_{side}", col_hp, voxel_size=0.00095, core_voxel=None, smooth_iters=1)
-    # V25 Smooth upper & lower bracer cuff lips & leather body cleanly (kills corroded bracer texture in 06_ue5_hand_l_bow_macro.png!)
-    p_upper_br = elb.lerp(wri, 0.34)
+    hp_br = mcb.watertight_voxel_fuse(parts, f"_hp_br_{side}", col_hp, voxel_size=0.00090, core_voxel=None, smooth_iters=1)
+    # Gentle smooth strictly on wrist bore rim (6 iters instead of 28 -> keeps crisp leather X-lacing & beveled cuffs razor-sharp in 05 & 06!)
     p_lower_br = elb.lerp(wri, 0.92)
-    mcb.laplacian_smooth_region(hp_br, lambda p: ((p - p_upper_br).length < 0.072 or (p - p_lower_br).length < 0.056), iterations=28, factor=0.46)
+    mcb.laplacian_smooth_region(hp_br, lambda p: ((p - p_lower_br).length < 0.036), iterations=6, factor=0.38)
     for tmp in parts:
         bpy.data.objects.remove(tmp, do_unlink=True)
     return hp_br
@@ -900,31 +914,40 @@ def stage1_highpoly():
                 r_x *= (0.97 + 0.03 * w_belt)
                 r_y *= (1.03 + 0.05 * w_belt)
                 if z > 1.040:
-                    wz_f = mcb.smoothstep(1.040, 1.085, z) * (1.0 - mcb.smoothstep(1.385, 1.430, z))
-                    plack_ch = -0.0072 * math.exp(-((ca / 0.092) ** 2)) * mcb.smoothstep(1.055, 1.085, z) * (1.0 - mcb.smoothstep(1.255, 1.300, z))
-                    plack_ed =  0.0044 * math.exp(-(((abs(ca) - 0.168) / 0.040) ** 2)) * wz_f
-                    princ_f  = -0.0036 * math.exp(-(((abs(ca) - 0.44) / 0.038) ** 2)) * wz_f
-                    pec_pad  =  0.0054 * math.exp(-(((abs(ca) - 0.30) / 0.16) ** 2 + ((z - 1.275) / 0.095) ** 2))
-                    waist_wr =  0.0030 * math.sin((z - 1.05) * 62.0 + ca * 4.0) * math.exp(-(((z - 1.075) / 0.042) ** 2))
-                    r_y += (plack_ch + plack_ed + princ_f + pec_pad + waist_wr + wear_f * 1.1) * sf
+                    # V48 GOAL-3 1:1 ROBIN-HOOD-FRONT.PNG PANELED STITCHED LEATHER JERKIN CHEST (crisp raised front lacing placket borders, stitched princess seams, sculpted pectoral leather paneling & gathered waist compression folds!)
+                    wz_f = mcb.smoothstep(1.040, 1.080, z) * (1.0 - mcb.smoothstep(1.390, 1.432, z))
+                    plack_ch = -0.0092 * math.exp(-((ca / 0.095) ** 2)) * mcb.smoothstep(1.050, 1.082, z) * (1.0 - mcb.smoothstep(1.265, 1.310, z))
+                    plack_ed =  0.0068 * math.exp(-(((abs(ca) - 0.165) / 0.036) ** 2)) * wz_f
+                    princ_f  = -0.0052 * math.exp(-(((abs(ca) - 0.44) / 0.032) ** 2)) * wz_f + 0.0032 * math.exp(-(((abs(ca) - 0.38) / 0.026) ** 2)) * wz_f + 0.0032 * math.exp(-(((abs(ca) - 0.50) / 0.026) ** 2)) * wz_f
+                    pec_pad  =  0.0076 * math.exp(-(((abs(ca) - 0.30) / 0.16) ** 2 + ((z - 1.275) / 0.092) ** 2))
+                    # Diagonal yoke seam across upper chest + cinched leather compression wrinkles right above waist belt
+                    yoke_seam = (-0.0034 * math.exp(-(((z - (1.355 - 0.055 * abs(ca))) / 0.010) ** 2)) + 0.0024 * math.exp(-(((z - (1.342 - 0.055 * abs(ca))) / 0.010) ** 2))) * wz_f
+                    waist_wr =  (0.0052 * math.sin((z - 1.045) * 72.0 + ca * 4.5) + 0.0028 * math.cos((z - 1.045) * 115.0 - ca * 7.0)) * math.exp(-(((z - 1.078) / 0.048) ** 2))
+                    r_y += (plack_ch + plack_ed + princ_f + pec_pad + yoke_seam + waist_wr + wear_f * 1.25) * sf
                 elif z < 0.965:
-                    # V24 BROAD FLAT-PANEL MEDIEVAL LEATHER RIDING TASSETS (subtle tailored seams + crisp stitched welt hem -> KILLS plastic extruded vertical flutes in 05/03!)
-                    t_ts = mcb.smoothstep(0.965, 0.920, z)
-                    g0 = -0.0072 * math.exp(-((ca / 0.036) ** 2))
-                    g1 = -0.0052 * math.exp(-(((abs(ca) - 0.50) / 0.034) ** 2))
-                    g2 = -0.0046 * math.exp(-(((abs(ca) - 0.86) / 0.036) ** 2))
-                    welt = 0.0020 * (
-                        math.exp(-(((abs(ca) - 0.08) / 0.026) ** 2))
-                        + math.exp(-(((abs(ca) - 0.42) / 0.026) ** 2))
-                        + math.exp(-(((abs(ca) - 0.58) / 0.026) ** 2))
+                    # V48 GOAL-3 1:1 ROBIN-HOOD-FRONT.PNG SPLIT RIDING TASSETS (deep sculpted center riding slit + crisp raised double-stitched border trim + embossed vertical leather strap lappets on right-front flap!)
+                    t_ts = mcb.smoothstep(0.965, 0.922, z)
+                    g0 = -0.0115 * math.exp(-((ca / 0.052) ** 2))
+                    g1 = -0.0068 * math.exp(-(((abs(ca) - 0.48) / 0.032) ** 2))
+                    g2 = -0.0056 * math.exp(-(((abs(ca) - 0.84) / 0.034) ** 2))
+                    # Raised stitched border welts framing BOTH front tasset panels + vertical embossed leather tabs on right-front flap (ca < 0)
+                    welt = 0.0044 * (
+                        math.exp(-(((abs(ca) - 0.115) / 0.028) ** 2))
+                        + math.exp(-(((abs(ca) - 0.40) / 0.026) ** 2))
+                        + math.exp(-(((abs(ca) - 0.56) / 0.026) ** 2))
                     )
-                    hem_welt = 0.0028 * math.exp(-(((z - 0.722) / 0.014) ** 2))
-                    t_mod = (g0 + g1 + g2 + welt + hem_welt + 0.0042) * t_ts
+                    right_lappets = 0.0042 * (
+                        math.exp(-(((ca + 0.30) / 0.055) ** 2))
+                        + math.exp(-(((ca + 0.62) / 0.055) ** 2))
+                    ) * mcb.smoothstep(0.955, 0.910, z) * mcb.smoothstep(0.710, 0.745, z)
+                    hem_welt = 0.0048 * math.exp(-(((z - 0.722) / 0.014) ** 2))
+                    belt_cinch_wr = 0.0038 * math.sin((z - 0.95) * 85.0 + ca * 5.0) * math.exp(-(((z - 0.945) / 0.030) ** 2))
+                    t_mod = (g0 + g1 + g2 + welt + right_lappets + hem_welt + belt_cinch_wr + 0.0050) * t_ts
                     r_y += t_mod * sf
-                    r_x += (g2 * 0.45 + 0.0030 * t_ts)
+                    r_x += (g2 * 0.45 + 0.0034 * t_ts)
             if z < 0.720:
-                r_x += 0.0052 * mcb.smoothstep(0.720, 0.695, z)
-                r_y += 0.0052 * mcb.smoothstep(0.720, 0.695, z)
+                r_x += 0.0056 * mcb.smoothstep(0.720, 0.695, z)
+                r_y += 0.0056 * mcb.smoothstep(0.720, 0.695, z)
             elif z > 1.435:
                 r_x += 0.0042; r_y += 0.0042
             # V25 Beveled leather armhole shoulder cap welt (z=1.28..1.43, |ca|>0.72 -> KILLS doll-joint armpit socket pinch in Cloakless 03!)
@@ -933,9 +956,12 @@ def stage1_highpoly():
                 r_x += arm_cap
                 r_y += arm_cap * 0.45
             pz = z - (0.018 * mcb.smoothstep(-0.40, -0.95, sa) if z > 1.428 and sa < -0.40 else 0.0)
-            # Clean inverted-V front center riding notch at hem (matching robin-hood-front.png!)
-            if sa < -0.50 and z < 0.775:
-                pz += 0.042 * math.exp(-((ca / 0.14) ** 2)) * mcb.smoothstep(0.775, 0.695, z) * (-sa)
+            # V48 GOAL-3 DEEP MEDIEVAL FRONT INVERTED-V RIDING SPLIT + ASYMMETRICAL LEFT-HIP CUTAWAY (reveals pleated sage-olive cloth panel cleanly on left thigh +X while keeping bold angled tan leather tasset flap on right thigh -X -> 1:1 robin-hood-front.png!)
+            if sa < -0.35 and z < 0.875:
+                w_hem_f = mcb.smoothstep(0.875, 0.695, z) * mcb.smoothstep(-0.35, -0.78, sa)
+                pz += 0.132 * math.exp(-((ca / 0.165) ** 2)) * w_hem_f
+                # Gentle diagonal lift on outer left-front (+X) so the pleated sage-olive undertunic panel flows prominently down over the left thigh!
+                pz += 0.042 * mcb.smoothstep(0.28, 0.82, ca) * w_hem_f
             if sa > 0.50 and z < 0.765:
                 pz += 0.046 * math.exp(-((ca / 0.14) ** 2)) * mcb.smoothstep(0.765, 0.695, z) * sa
             ring.append(Vector((cx + ca * r_x, cy + sa * r_y, pz)))
@@ -960,48 +986,50 @@ def stage1_highpoly():
         shrinkwrap_max_dist=0.0060,
     )
     mcb.laplacian_smooth_region(hp_jerkin, lambda p: (p.y > 0.008 and p.z > 1.38) or (p.y > -0.010 and p.z < 0.95), iterations=10, factor=0.42)
-    mcb.laplacian_smooth_region(hp_jerkin, lambda p: (-0.22 < p.x < -0.02 and 0.80 < p.z < 1.05 and p.y < -0.02), iterations=22, factor=0.44)
-    mcb.laplacian_smooth_region(hp_jerkin, lambda p: (abs(p.x) < 0.068 and 1.10 < p.z < 1.38 and p.y < -0.075), iterations=18, factor=0.44)
+    # V48 GOAL-3 ZERO-BLUR POUCH & FRONT CHEST PLACKET (4 gentle iters instead of 22/18 -> preserves 1:1 stitched leather flap, pouch buckle & crisp placket seams!)
+    mcb.laplacian_smooth_region(hp_jerkin, lambda p: (-0.22 < p.x < -0.02 and 0.80 < p.z < 1.05 and p.y < -0.02), iterations=4, factor=0.34)
+    mcb.laplacian_smooth_region(hp_jerkin, lambda p: (abs(p.x) < 0.068 and 1.10 < p.z < 1.38 and p.y < -0.075), iterations=3, factor=0.32)
     jerkin_belt_ref = jerkin_shell.copy()
     jerkin_belt_ref.data = jerkin_shell.data.copy()
     jerkin_belt_ref.name = "_JerkinBeltRef"
     col_hp.objects.link(jerkin_belt_ref)
     bpy.data.objects.remove(jerkin_shell, do_unlink=True)
 
-    # 5. V34 VISIBLE HIGH ROLLED CREAM LINEN SPLIT-V UNDERSHIRT COLLAR (rises to z=1.524 sides / 1.504 front V-dip -> visibly frames lower neck INSIDE green cowl opening in 02 & shortens Cloakless neck in 01/03/08 -> KILLS P1-R1 & P1-R2!)
+    # 5. V47b OPEN MEDIEVAL V-NECK OATMEAL-LINEN SHIRT COLLAR (crisp folded cream-linen V-collar lapels rising cleanly above lowered z=1.452 cowl opening & z=1.430 brooch -> 1:1 robin-hood-front.png!)
     tunic_st = [
         (1.060, 0.0, 0.010, 0.112, 0.064, 0.004),
         (1.240, 0.0, 0.010, 0.122, 0.066, 0.004),
         (1.375, 0.0, 0.011, 0.116, 0.065, 0.002),
-        (1.448, 0.0, 0.011, 0.084, 0.062, 0.000),
-        (1.494, 0.0, 0.010, 0.072, 0.062, 0.000),
-        (1.532, 0.0, 0.010, 0.068, 0.060, 0.000),
+        (1.442, 0.0, 0.011, 0.084, 0.062, 0.000),
+        (1.484, 0.0, 0.010, 0.069, 0.059, 0.000),
+        (1.514, 0.0, 0.010, 0.065, 0.057, 0.000),
     ]
     tunic_torso = _make_elliptical_body_loft("_tunic_torso", tunic_st, col_hp, n_seg=72)
     bm_tc = bmesh.new(); bm_tc.from_mesh(tunic_torso.data)
     for v in bm_tc.verts:
         p = v.co
-        r_cap = math.hypot(p.x / 0.068, (p.y - 0.010) / 0.060)
-        if p.z > 1.514 and r_cap < 0.85:
-            v.co.z -= 0.036 * (1.0 - mcb.smoothstep(0.0, 0.85, r_cap))
-        if p.z > 1.442:
+        r_cap = math.hypot(p.x / 0.065, (p.y - 0.010) / 0.057)
+        if p.z > 1.498 and r_cap < 0.85:
+            v.co.z -= 0.044 * (1.0 - mcb.smoothstep(0.0, 0.85, r_cap))
+        if p.z > 1.436:
             ang = math.atan2(p.y - 0.010, p.x)
-            fold = (0.0032 * math.sin(ang * 5.0 + p.z * 38.0) + 0.0020 * math.cos(p.z * 78.0)) * mcb.smoothstep(1.442, 1.512, p.z)
-            # Crisp rolled cream medieval linen split-V collar standing visibly inside cowl opening & shortening bare back neck!
-            roll_lip = 0.0084 * mcb.smoothstep(1.484, 1.532, p.z) * (0.50 + 0.50 * abs(math.cos(ang)))
+            fold = (0.0026 * math.sin(ang * 5.0 + p.z * 38.0) + 0.0016 * math.cos(p.z * 78.0)) * mcb.smoothstep(1.436, 1.498, p.z)
+            # Crisp folded V-collar lapel standing visibly proud along both sides of open throat right above brooch
+            v_lapel = 0.0085 * math.exp(-(((abs(p.x) - 0.038) / 0.018) ** 2)) * mcb.smoothstep(1.446, 1.506, p.z) * mcb.smoothstep(0.015, -0.032, p.y)
+            roll_lip = (0.0060 * mcb.smoothstep(1.474, 1.514, p.z) * (0.45 + 0.55 * abs(math.cos(ang)))) + v_lapel
             r_xy = math.hypot(p.x, p.y - 0.010)
             if r_xy > 0.025:
                 v.co.x += (p.x / r_xy) * (fold + roll_lip)
                 v.co.y += ((p.y - 0.010) / r_xy) * (fold + roll_lip)
-            if p.y < 0.002:
-                w_v = math.exp(-((p.x / 0.036) ** 2)) * mcb.smoothstep(1.452, 1.528, p.z)
-                v.co.z -= 0.028 * w_v
-                if v.co.y < -0.054:
-                    v.co.y = -0.054 + (v.co.y + 0.054) * 0.25
+            if p.y < 0.006:
+                # Crisp open V-neck front plunge down to z~1.448 right behind the brooch at center throat (1:1 robin-hood-front.png!)
+                w_v = math.exp(-((p.x / 0.036) ** 2)) * mcb.smoothstep(1.438, 1.514, p.z)
+                v.co.z -= 0.064 * w_v
+                if v.co.y < -0.058:
+                    v.co.y = -0.058 + (v.co.y + 0.058) * 0.25
     bm_tc.normal_update(); bm_tc.to_mesh(tunic_torso.data); bm_tc.free()
     _subsurf_apply(tunic_torso, levels=1)
-    # V24 Crisp smooth top linen collar rim (kills jagged neck-collar edge in 08_ue5_quiver_back_macro.png!)
-    mcb.laplacian_smooth_region(tunic_torso, lambda p: (p.z > 1.468), iterations=28, factor=0.48)
+    mcb.laplacian_smooth_region(tunic_torso, lambda p: (p.z > 1.450), iterations=14, factor=0.42)
 
     # ZERO-HOLE strictly monotonic deeply-creased rolled medieval linen sleeves (kills black cuff pinhole in 06 forever!)
     slv_cores = []
@@ -1020,7 +1048,7 @@ def stage1_highpoly():
             elb.lerp(wri, 0.30),  # Smoothly tucks snugly right into forearm/bracer (strictly monotonic -> ZERO self-intersecting hollow!)
             elb.lerp(wri, 0.34),
         ]
-        rads = [0.034, 0.044, 0.049, 0.053, 0.056, 0.059, 0.061, 0.053, 0.036, 0.029]
+        rads = [0.032, 0.041, 0.045, 0.052, 0.056, 0.059, 0.061, 0.053, 0.036, 0.029]
         pts = mcb.catmull_rom(ctrl, samples_per_seg=4)
         rs = _catmull_rom_scalar(rads, samples_per_seg=4)
         rings = []
@@ -1053,11 +1081,11 @@ def stage1_highpoly():
     for tmp in (tunic_torso, *slv_cores, hp_skirt_raw):
         bpy.data.objects.remove(tmp, do_unlink=True)
 
-    # 6. PURE-SCULPTED MEDIEVAL LACED LEATHER ARCHERY BRACERS (V39 6-iter crease smooth -> seals tiny bracer pinholes & lumpy ridge in 06 P1-6!)
+    # 6. V49 GOAL-4 SLEEK LACED MEDIEVAL ARCHERY BRACERS (2 subtle smoothing passes -> preserves crisp X-lacing cords & eyelets!)
     br_l = _build_sculpted_archery_bracer(+1, col_hp)
     br_r = _build_sculpted_archery_bracer(-1, col_hp)
     hp_bracers = mcb.join_objects([br_l, br_r], "HP_RobinHood_Bracers", col_hp)
-    mcb.laplacian_smooth_region(hp_bracers, lambda p: True, iterations=6, factor=0.32)
+    mcb.laplacian_smooth_region(hp_bracers, lambda p: True, iterations=2, factor=0.25)
     for tmp in (br_l, br_r):
         bpy.data.objects.remove(tmp, do_unlink=True)
 
@@ -1088,7 +1116,7 @@ def stage1_highpoly():
     for tmp in (pelvis_br, raw_leg_l, raw_leg_r):
         bpy.data.objects.remove(tmp, do_unlink=True)
 
-    # 8. V22 ZERO-PINHOLE SNUG TAILORED RANGER BOOTS (36% cinched calf fit + solid enlarged upper cuff plug + 44-iter rim smooth -> KILLS P0-12 sawtooth cuff rims & dark left-boot pinhole in 03 & flared rain boots in 04!)
+    # 8. V49 GOAL-4 1:1 ROBIN-HOOD-FRONT.PNG POINTED V-CUFF RANGER BOOTS (preserves tripo_part_6/7 crisp pointed folded-over V-cuffs & knotted side-ties -> gentle 16% calf cinch, tucked inner bore plug z<=0.435, full shrinkwrap through z<=0.455 & 5-iter rim-only smooth -> KILLS puffy muffin-top boots in 04/05!)
     boot_plugs = []
     boot_laces = []
     raw_boots_cinched = []
@@ -1097,53 +1125,57 @@ def stage1_highpoly():
         rb_c = raw_b.copy(); rb_c.data = raw_b.data.copy(); rb_c.name = f"_raw_boot_cinch_{side_i}"; col_hp.objects.link(rb_c)
         bm_rb = bmesh.new(); bm_rb.from_mesh(rb_c.data)
         for v in bm_rb.verts:
-            if v.co.z > 0.29:
-                t_cuff = mcb.smoothstep(0.29, 0.45, v.co.z)
+            if v.co.z > 0.30:
+                t_cuff = mcb.smoothstep(0.30, 0.46, v.co.z)
                 dx = v.co.x - cx_b
                 dy = v.co.y - 0.008
-                v.co.x = cx_b + dx * (1.0 - 0.44 * t_cuff)
-                v.co.y = 0.008 + dy * (1.0 - 0.44 * t_cuff)
+                # Gentle 16% cinch preserves crisp flared pointed V-cuff silhouette 1:1 with robin-hood-front.png!
+                v.co.x = cx_b + dx * (1.0 - 0.16 * t_cuff)
+                v.co.y = 0.008 + dy * (1.0 - 0.16 * t_cuff)
         bm_rb.normal_update(); bm_rb.to_mesh(rb_c.data); bm_rb.free()
         raw_boots_cinched.append(rb_c)
+        # Compact inner bore plug strictly recessed INSIDE tripo V-cuff (slender top r=0.044..0.048 reaching z=0.452 -> seals top rear opening cleanly in 03 with ZERO mushroom-cap bulge!)
         b_st = [
-            (0.280, cx_b, 0.010, 0.060, 0.068, 0.0),
-            (0.365, cx_b, 0.010, 0.061, 0.070, 0.0),
-            (0.435, cx_b, 0.010, 0.060, 0.068, 0.0),
-            (0.478, cx_b, 0.009, 0.056, 0.062, 0.0),
+            (0.280, cx_b, 0.010, 0.052, 0.058, 0.0),
+            (0.360, cx_b, 0.010, 0.054, 0.060, 0.0),
+            (0.415, cx_b, 0.010, 0.051, 0.056, 0.0),
+            (0.452, cx_b, 0.011, 0.044, 0.048, 0.0),
         ]
         bp_obj = _make_elliptical_body_loft(f"_boot_plug_{side_i}", b_st, col_hp, n_seg=56)
         _subsurf_apply(bp_obj, levels=1)
         boot_plugs.append(bp_obj)
+        # Crisp medieval knotted leather dangling side-ties on outer V-cuff corners (1:1 robin-hood-front.png!)
         bm_bl = bmesh.new()
-        knot_c = Vector((cx_b + side_i * 0.066, -0.014, 0.422))
-        mcb.add_turned_button(bm_bl, knot_c, Vector((side_i, -0.22, 0.0)).normalized(), radius=0.0115, thickness=0.0085, mat_idx=0, segs=12)
-        for dy_l, dz_l in ((-0.016, -0.095), (0.014, -0.108)):
+        knot_c = Vector((cx_b + side_i * 0.074, -0.012, 0.432))
+        mcb.add_turned_button(bm_bl, knot_c, Vector((side_i, -0.22, 0.0)).normalized(), radius=0.0105, thickness=0.0075, mat_idx=0, segs=12)
+        for dy_l, dz_l in ((-0.016, -0.105), (0.014, -0.118)):
             lace_pts = [
                 knot_c,
-                knot_c + Vector((side_i * 0.012, dy_l * 0.5, dz_l * 0.36)),
-                knot_c + Vector((side_i * 0.015, dy_l, dz_l * 0.72)),
-                knot_c + Vector((side_i * 0.009, dy_l * 1.15, dz_l)),
+                knot_c + Vector((side_i * 0.014, dy_l * 0.5, dz_l * 0.36)),
+                knot_c + Vector((side_i * 0.017, dy_l, dz_l * 0.72)),
+                knot_c + Vector((side_i * 0.011, dy_l * 1.15, dz_l)),
             ]
             lace_sm = mcb.catmull_rom(lace_pts, 4)
-            lace_rads = [0.0052 * (1.0 - 0.42 * (k / max(1, len(lace_sm) - 1))) for k in range(len(lace_sm))]
+            lace_rads = [0.0046 * (1.0 - 0.38 * (k / max(1, len(lace_sm) - 1))) for k in range(len(lace_sm))]
             mcb.add_tube_along_curve(bm_bl, lace_sm, lace_rads, segs=8, mat_idx=0, close_ends=True)
         bmesh.ops.recalc_face_normals(bm_bl, faces=bm_bl.faces)
         boot_laces.append(mcb.new_mesh_obj(f"_boot_lace_{side_i}", bm_bl, col_hp, smooth=True))
-    # V22b Mirror spotless right boot (_boot_r) cleanly to left boot -> KILLS last tiny dark Tripo divot on left boot top rim in 03!
-    boot_sw = lambda p: 0.0 if (p.z > 0.355 or (abs(abs(p.x) - 0.280) < 0.036 and 0.31 < p.z < 0.45)) else (1.0 - mcb.smoothstep(0.320, 0.355, p.z))
-    hp_boot_r = mcb.watertight_voxel_fuse([raw_boots_cinched[1], boot_plugs[1], boot_laces[1]], "_boot_r", col_hp, voxel_size=0.00145, core_voxel=None, smooth_iters=1, shrinkwrap_src=raw_boots_cinched[1], shrinkwrap_pred=boot_sw, shrinkwrap_max_dist=0.008)
+    # Preserve FULL pointed V-cuff geometry up through z=0.458 via active shrinkwrap (skip ONLY outer side-tie knots & top bore opening!)
+    boot_sw = lambda p: 0.0 if (p.z > 0.458 or (abs(abs(p.x) - 0.288) < 0.036 and 0.31 < p.z < 0.46)) else (0.95 * (1.0 - 0.35 * mcb.smoothstep(0.432, 0.458, p.z)))
+    hp_boot_r = mcb.watertight_voxel_fuse([raw_boots_cinched[1], boot_plugs[1], boot_laces[1]], "_boot_r", col_hp, voxel_size=0.00130, core_voxel=None, smooth_iters=1, shrinkwrap_src=raw_boots_cinched[1], shrinkwrap_pred=boot_sw, shrinkwrap_max_dist=0.008)
     # V35 ASYMMETRIC ORGANIC MEDIEVAL LEATHER BOOT SLOUCH WRINKLES (breaks identical mirrored L/R twin wrinkle pattern P1-4!)
     hp_boot_l = mcb.mirror_x_copy(hp_boot_r, "_boot_l", col_hp)
     bm_bl_as = bmesh.new(); bm_bl_as.from_mesh(hp_boot_l.data); bm_bl_as.normal_update()
     for v in bm_bl_as.verts:
-        if 0.11 < v.co.z < 0.34:
+        if 0.11 < v.co.z < 0.33:
             ang_b = math.atan2(v.co.y, v.co.x - 0.214)
-            w_wr = math.sin(math.pi * mcb.smoothstep(0.11, 0.34, v.co.z))
+            w_wr = math.sin(math.pi * mcb.smoothstep(0.11, 0.33, v.co.z))
             asym_fold = (0.0028 * math.sin(v.co.z * 52.0 + ang_b * 1.4 + 1.8) + 0.0018 * math.cos(v.co.z * 84.0 - ang_b * 2.0)) * w_wr
             v.co += v.normal * asym_fold
     bm_bl_as.normal_update(); bm_bl_as.to_mesh(hp_boot_l.data); bm_bl_as.free()
     hp_boots = mcb.join_objects([hp_boot_l, hp_boot_r], "HP_RobinHood_Boots", col_hp)
-    mcb.laplacian_smooth_region(hp_boots, lambda p: (p.z > 0.340), iterations=44, factor=0.50)
+    # Gentle 5-iter smooth strictly on top inner bore rim (z>0.436) -> KEEPS pointed V-cuff flaps & leather creases razor-sharp!
+    mcb.laplacian_smooth_region(hp_boots, lambda p: (p.z > 0.436 and math.hypot(abs(p.x) - 0.214, p.y - 0.010) < 0.056), iterations=5, factor=0.38)
     for tmp in (hp_boot_l, hp_boot_r, *boot_plugs, *boot_laces, *raw_boots_cinched):
         bpy.data.objects.remove(tmp, do_unlink=True)
 
@@ -1240,27 +1272,37 @@ def _add_parabolic_fletching(bm, p_nock, d_toward_tip, mat_idx=3, vane_len=0.095
 
 
 def _build_skeletal_recurve_longbow(name, col_pr):
-    """V26 GOLDILOCKS 1.28M SHERWOOD RECURVE LONGBOW (+-0.64m matching robin-hood-front.png! Crisp longitudinal woodgrain UVs, visible 1.65mm waxed hemp bowstring, carved dark-horn tip nocks & clean 25-deg full-draw limb flex with ZERO boot/hem/hex clip!)."""
+    """V50 GOAL-5 1:1 ROBIN-HOOD-FRONT.PNG SCULPTED S-CURVED ENGLISH RECURVE YEW LONGBOW (graceful outward reflex belly curve sweeping back to string nocks & flicked horn siyah tips, carved decorative woodland limb fade collars, helical leather grip & crisp longitudinal woodgrain UVs!)."""
     bm = bmesh.new()
     bow_ctrl = [
-        Vector((0.0,  0.114, -0.640)),
-        Vector((0.0,  0.098, -0.540)),
-        Vector((0.0,  0.060, -0.380)),
-        Vector((0.0,  0.019, -0.195)),
-        Vector((0.0,  0.000, -0.080)),
+        Vector((0.0,  0.114, -0.640)),  # Exact lower string nock anchor (preserves all clearance/hex asserts!)
+        Vector((0.0,  0.054, -0.545)),  # Lower recurve sweep
+        Vector((0.0, -0.032, -0.405)),  # Sculpted lower outward recurve belly
+        Vector((0.0, -0.044, -0.255)),  # Broadest lower reflex curve (1:1 robin-hood-front.png!)
+        Vector((0.0, -0.014, -0.125)),  # Tapered riser fade-out
+        Vector((0.0,  0.000, -0.068)),  # Lower grip edge
         Vector((0.0,  0.000,  0.000)),  # Dead-center grip origin (0,0,0) seated INSIDE left palm!
-        Vector((0.0,  0.000,  0.080)),
-        Vector((0.0,  0.019,  0.195)),
-        Vector((0.0,  0.060,  0.380)),
-        Vector((0.0,  0.098,  0.540)),
-        Vector((0.0,  0.114,  0.640)),
+        Vector((0.0,  0.000,  0.068)),  # Upper grip edge
+        Vector((0.0, -0.014,  0.125)),  # Tapered riser fade-out
+        Vector((0.0, -0.044,  0.255)),  # Broadest upper reflex curve (1:1 robin-hood-front.png!)
+        Vector((0.0, -0.032,  0.405)),  # Sculpted upper outward recurve belly
+        Vector((0.0,  0.054,  0.545)),  # Upper recurve sweep
+        Vector((0.0,  0.114,  0.640)),  # Exact upper string nock anchor!
     ]
     bow_pts = mcb.catmull_rom(bow_ctrl, samples_per_seg=6)
-    bow_rads = [max(0.0056, (0.0114 if abs(p.z) < 0.094 else 0.0144) * (1.0 - 0.54 * ((abs(p.z) / 0.640) ** 1.28))) for p in bow_pts]
+    # Sculpted D-profile yew limb cross-section with graceful taper toward recurve tips & decorative carved wood flare at limb fades
+    bow_rads = []
+    for p in bow_pts:
+        az = abs(p.z)
+        t_tip = (az / 0.640) ** 1.25
+        base_r = (0.0114 if az < 0.088 else 0.0156) * (1.0 - 0.56 * t_tip)
+        # Subtle carved decorative relief swelling at fade collars (z ~ 0.145 & 0.215) matching robin-hood-front.png!
+        carve_swell = 0.0018 * math.exp(-(((az - 0.138) / 0.018) ** 2)) + 0.0014 * math.exp(-(((az - 0.205) / 0.022) ** 2))
+        bow_rads.append(max(0.0058, base_r + carve_swell))
     mcb.add_tube_along_curve(bm, bow_pts, bow_rads, segs=24, mat_idx=0, close_ends=True)
 
     # Hand-wrapped helical spiral leather grip (sculpted overlapping cord/strip ridges -> tactile photorealism in 06!)
-    grip_z = [-0.080 + 0.160 * k / 48.0 for k in range(49)]
+    grip_z = [-0.078 + 0.156 * k / 48.0 for k in range(49)]
     n_seg = 28
     g_rings = []
     for zv in grip_z:
@@ -1268,9 +1310,9 @@ def _build_skeletal_recurve_longbow(name, col_pr):
         r0 = 0.0128
         for i in range(n_seg):
             ang = 2.0 * math.pi * i / n_seg
-            phase = (zv + 0.080) / 0.0185 * (2.0 * math.pi) - ang
-            ridge = 0.0014 * (0.5 + 0.5 * math.sin(phase))
-            bevel = mcb.smoothstep(-0.080, -0.070, zv) * (1.0 - mcb.smoothstep(0.070, 0.080, zv))
+            phase = (zv + 0.078) / 0.0165 * (2.0 * math.pi) - ang
+            ridge = 0.0016 * (0.5 + 0.5 * math.sin(phase))
+            bevel = mcb.smoothstep(-0.078, -0.068, zv) * (1.0 - mcb.smoothstep(0.068, 0.078, zv))
             rr = r0 + ridge * bevel
             ring.append(bm.verts.new(Vector((math.cos(ang) * rr * 0.94, math.sin(ang) * rr * 1.06, zv))))
         g_rings.append(ring)
@@ -1285,16 +1327,22 @@ def _build_skeletal_recurve_longbow(name, col_pr):
             ni = (i + 1) % n_seg
             bm.faces.new((ring[ni], ring[i], vc) if flip else (ring[i], ring[ni], vc)).material_index = 1
 
-    # Crisp beveled 360-deg flush limb leather reinforcement bands + carved horn tip nocks
+    # Twin braided rawhide/leather riser collar wraps + decorative limb-fade bindings + reflexed carved siyah horn tip nocks!
     for sgn in (-1.0, 1.0):
-        z_a, z_b = sgn * 0.140, sgn * 0.176
-        lo, hi = min(z_a, z_b), max(z_a, z_b)
-        seg_pts = [p.copy() for p in bow_pts if lo <= p.z <= hi]
-        if len(seg_pts) >= 2:
-            seg_rads = [max(0.0130, 0.0148 * (1.0 - 0.54 * ((abs(p.z) / 0.640) ** 1.28)) + 0.0011) for p in seg_pts]
-            mcb.add_tube_along_curve(bm, seg_pts, seg_rads, segs=24, mat_idx=1, close_ends=True)
-        nock_pts = [Vector((0.0, 0.110, sgn * 0.608)), Vector((0.0, 0.114, sgn * 0.642)), Vector((0.0, 0.108, sgn * 0.665))]
-        mcb.add_tube_along_curve(bm, nock_pts, [0.0074, 0.0078, 0.0026], segs=18, mat_idx=2, close_ends=True)
+        for z_a, z_b, r_add in ((sgn * 0.088, sgn * 0.114, 0.0016), (sgn * 0.158, sgn * 0.180, 0.0014), (sgn * 0.568, sgn * 0.592, 0.0013)):
+            lo, hi = min(z_a, z_b), max(z_a, z_b)
+            seg_pts = [p.copy() for p in bow_pts if lo <= p.z <= hi]
+            if len(seg_pts) >= 2:
+                seg_rads = [max(0.0082, 0.0156 * (1.0 - 0.56 * ((abs(p.z) / 0.640) ** 1.25)) + r_add) for p in seg_pts]
+                mcb.add_tube_along_curve(bm, seg_pts, seg_rads, segs=24, mat_idx=1, close_ends=True)
+        # Graceful reflexed recurve horn siyah tip flicking subtly forward past the string nock (1:1 robin-hood-front.png!)
+        nock_pts = [
+            Vector((0.0, 0.098, sgn * 0.614)),
+            Vector((0.0, 0.114, sgn * 0.640)),
+            Vector((0.0, 0.106, sgn * 0.662)),
+            Vector((0.0, 0.090, sgn * 0.680)),
+        ]
+        mcb.add_tube_along_curve(bm, nock_pts, [0.0076, 0.0080, 0.0056, 0.0024], segs=18, mat_idx=2, close_ends=True)
 
     # V38 CONTINUOUS BRIGHT WAXED-LINEN BOWSTRING & SERVING (mat_idx=3 straight through nock apex -> 0 invisible dark-brown serving gap at fingertips in 05_closeup & 07!)
     p_bot   = Vector((0.0, 0.114, -0.638))
@@ -1385,17 +1433,17 @@ def _build_quiver_bmesh():
         mcb.add_tube_along_curve(bm_quiv, [Vector((rl_z + 0.001,  0.010, zl - 0.008)), Vector((rl_z + 0.004, -0.010, zl + 0.008))], [0.0018, 0.0018], segs=6, mat_idx=0, close_ends=True)
 
     arrow_offsets = [
-        ( 0.000,  0.000, 0.445,  0.00,  0.00), ( 0.022,  0.013, 0.432,  0.05,  0.04),
-        (-0.022,  0.015, 0.436, -0.05,  0.04), ( 0.020, -0.017, 0.424,  0.05, -0.04),
-        (-0.020, -0.016, 0.430, -0.05, -0.04), ( 0.002,  0.025, 0.420,  0.01,  0.06),
-        (-0.004, -0.024, 0.415, -0.01, -0.05),
+        ( 0.000,  0.000, 0.455,  0.00,  0.00), ( 0.024,  0.014, 0.442,  0.07,  0.05),
+        (-0.024,  0.016, 0.446, -0.07,  0.05), ( 0.022, -0.018, 0.432,  0.07, -0.05),
+        (-0.022, -0.018, 0.438, -0.07, -0.05), ( 0.003,  0.026, 0.428,  0.01,  0.08),
+        (-0.005, -0.026, 0.422, -0.02, -0.07),
     ]
     for ax, ay, top_z, tx, ty in arrow_offsets:
         p_bot = Vector((ax * 0.55, ay * 0.55, -0.060))
-        p_top = Vector((ax + tx * 0.32, ay + ty * 0.32, top_z))
+        p_top = Vector((ax + tx * 0.34, ay + ty * 0.34, top_z))
         mcb.add_tube_along_curve(bm_quiv, [p_bot, p_top], [0.0041, 0.0039], segs=10, mat_idx=2, close_ends=True)
         mcb.add_tube_along_curve(bm_quiv, [p_top, p_top + (p_top - p_bot).normalized() * 0.010], [0.0043, 0.0032], segs=8, mat_idx=1, close_ends=True)
-        _add_parabolic_fletching(bm_quiv, p_top, (p_bot - p_top).normalized(), mat_idx=3, vane_len=0.092, vane_h=0.015)
+        _add_parabolic_fletching(bm_quiv, p_top, (p_bot - p_top).normalized(), mat_idx=3, vane_len=0.100, vane_h=0.0175)
     bmesh.ops.recalc_face_normals(bm_quiv, faces=bm_quiv.faces)
     return bm_quiv
 
@@ -1452,8 +1500,9 @@ def stage2_hero_props(hp_map):
         Vector((-0.088,  0.114, 1.095)), Vector((-0.036,  0.118, 1.205)), Vector(( 0.022,  0.118, 1.325)),
         Vector(( 0.072,  0.112, 1.428)),
     ]
+    # V48 GOAL-3 BOLDER FRONT CROSS-CHEST HARNESS STRAPS + BRASS STUDS + ICONIC DIAGONAL LEFT-HIP DROP STRAP (keeps back straps <=0.0080 offset so HardwareUnderCloakZeroPokeV34 stays 0!)
     sb_pts, sb_nrms = mcb.conform_curve_to_bvh(mcb.catmull_rom(stab_body, 10), [hp_map["Jerkin"]], offset=0.0068, smooth_passes=6)
-    mcb.add_strap_along_surface(bm_hw, sb_pts, sb_nrms, width=0.024, thickness=0.0044, mat_idx=0, close_ends=True)
+    mcb.add_strap_along_surface(bm_hw, sb_pts, sb_nrms, width=0.028, thickness=0.0046, mat_idx=0, close_ends=True)
 
     # V43 Clean right-shoulder strap entry (z=1.368 -> ZERO stray leather nub peeking over top-right vest collar in 08 P2-2!)
     strap_raw = [
@@ -1470,7 +1519,23 @@ def stage2_hero_props(hp_map):
         elif pt.y > 0.055 and 1.08 < pt.z < 1.38:
             w_cr = math.exp(-(((pt.z - 1.235) / 0.085) ** 2)) * math.exp(-((pt.x / 0.085) ** 2))
             st_pts[ki] = pt + st_nrms[ki] * (0.0054 * w_cr)
-    mcb.add_strap_along_surface(bm_hw, st_pts, st_nrms, width=0.026, thickness=0.0044, mat_idx=0, close_ends=True)
+    mcb.add_strap_along_surface(bm_hw, st_pts, st_nrms, width=0.030, thickness=0.0046, mat_idx=0, close_ends=True)
+    # V48 Subtle antique brass studs along front chest cross-straps (matching robin-hood-front.png riveted cross-harness!)
+    for _stud_p in (Vector((-0.070, -0.118, 1.312)), Vector((0.064, -0.118, 1.120)), Vector((0.064, -0.120, 1.298)), Vector((-0.068, -0.116, 1.108))):
+        _sp, _sn = mcb.conform_curve_to_bvh([_stud_p], [hp_map["Jerkin"]], offset=0.0112, smooth_passes=0)
+        mcb.add_turned_button(bm_hw, _sp[0], _sn[0], radius=0.0038, thickness=0.0028, mat_idx=1, segs=10)
+    # V48b ICONIC DIAGONAL LEFT-HIP DROP BELT STRAP wrapped flush around left hip (tucks cleanly around hip flank so zero stray end pokes into 06 macro!)
+    hip_drop_raw = [
+        Vector((0.036, -0.130, 0.996)),
+        Vector((0.095, -0.120, 0.964)),
+        Vector((0.152, -0.086, 0.922)),
+        Vector((0.180, -0.022, 0.892)),
+        Vector((0.172,  0.048, 0.888)),
+    ]
+    hd_pts, hd_nrms = mcb.conform_curve_to_bvh(mcb.catmull_rom(hip_drop_raw, 8), [hp_map["Jerkin"], hp_map["UnderSkirt"]], offset=0.0072, smooth_passes=5)
+    mcb.add_strap_along_surface(bm_hw, hd_pts, hd_nrms, width=0.026, thickness=0.0052, mat_idx=0, close_ends=True)
+    for _hi_r in (len(hd_pts) // 3, (2 * len(hd_pts)) // 3):
+        mcb.add_turned_button(bm_hw, hd_pts[_hi_r] + hd_nrms[_hi_r] * 0.0036, hd_nrms[_hi_r], radius=0.0040, thickness=0.0028, mat_idx=1, segs=10)
 
     # V38b PROUD RIVETED SQUARE CENTRAL LEATHER X-CROSSING KEEPER PATCH + 4 BRASS CORNER RIVETS (offset=0.0208 sits cleanly ON TOP of BOTH X-straps with 0 diagonal strap slicing over top-right rivet in 08!)
     kp_c_pt, kp_c_nrm = mcb.conform_curve_to_bvh([Vector((0.004, 0.118, 1.242))], [hp_map["Jerkin"]], offset=0.0208, smooth_passes=0)
@@ -1540,19 +1605,19 @@ def stage2_hero_props(hp_map):
 
     # (V20c: Quiver suspension D-rings & baldric hanger loops are built cleanly inside SM_RobinHood_Prop_Quiver -> ZERO misaligned stray straps in 08!)
 
-    # Waist belt buckle
-    bp_wt, bn_wt = mcb.conform_curve_to_bvh([Vector((0.000, -0.145, 1.005))], [hp_map["Jerkin"]], offset=0.0202, smooth_passes=0)
-    _add_rect_frame_buckle(bm_hw, bp_wt[0], bn_wt[0], Vector((1.0, 0.0, 0.0)), width=0.056, height=0.054, bar_r=0.0052, mat_idx=1)
+    # V48 Heroic antique weathered brass waist belt buckle (matching robin-hood-front.png!)
+    bp_wt, bn_wt = mcb.conform_curve_to_bvh([Vector((0.000, -0.145, 1.005))], [hp_map["Jerkin"]], offset=0.0208, smooth_passes=0)
+    _add_rect_frame_buckle(bm_hw, bp_wt[0], bn_wt[0], Vector((1.0, 0.0, 0.0)), width=0.062, height=0.058, bar_r=0.0058, mat_idx=1)
 
     bmesh.ops.recalc_face_normals(bm_hw, faces=bm_hw.faces)
     prop_hw = mcb.new_mesh_obj("SK_RobinHood_Acc_Hardware", bm_hw, col_pr, smooth=True)
     mcb.triangulate_ngons(prop_hw)
 
-    # 4B. V25 RAISED FLUSH-SEATED CLOAK-OWNED SHERWOOD OAK-LEAF BROOCH (z=1.444 seated directly on raised cowl cloth -> KILLS giraffe neck!)
+    # 4B. V47b FLUSH-SEATED CLOAK-OWNED SHERWOOD OAK-LEAF BROOCH (z=1.430, r=0.022 seated flush below open oatmeal-linen V-collar -> 1:1 robin-hood-front.png!)
     bm_brch = bmesh.new()
-    bp_cl, bn_cl = mcb.conform_curve_to_bvh([Vector((0.000, -0.172, 1.444))], [hp_map["Cloak"]], offset=0.0022, smooth_passes=0)
-    brooch_ctr = Vector((0.000, bp_cl[0].y, 1.444))
-    _add_sherwood_oak_leaf_brooch(bm_brch, brooch_ctr, Vector((0.0, -0.96, 0.28)).normalized(), radius=0.025, mat_idx=0)
+    bp_cl, bn_cl = mcb.conform_curve_to_bvh([Vector((0.000, -0.172, 1.430))], [hp_map["Cloak"]], offset=0.0022, smooth_passes=0)
+    brooch_ctr = Vector((0.000, bp_cl[0].y, 1.430))
+    _add_sherwood_oak_leaf_brooch(bm_brch, brooch_ctr, Vector((0.0, -0.96, 0.28)).normalized(), radius=0.022, mat_idx=0)
     bmesh.ops.recalc_face_normals(bm_brch, faces=bm_brch.faces)
     uv0_b = bm_brch.loops.layers.uv.new("UVMap")
     uv1_b = bm_brch.loops.layers.uv.new("UVMap_Fabric")
@@ -1625,34 +1690,73 @@ def stage3_retopo_and_bake(hp_map, props):
     mcb.setup_cycles_optix(scene, samples=32)
     col_gr = mcb.ensure_collection("03_GameReady_Modular")
 
-    # V45 REALISTIC RESOLUTE STEEL-HAZEL EYES (shaded ivory sclera, overhanging upper lid shadow -> ZERO wide-eyed glowing doll stare!)
+    # V47 RESOLUTE HUNTER SAGE-HAZEL-GREY EYES (1:1 robin_head_grid.png cool piercing gaze, shaded sclera & strong upper lid shadow!)
     mcb.generate_eyeball_iris_texture(
         BAKED_DIR / "T_Eye_Iris_BC.png",
-        col_inner=(0.44, 0.42, 0.26),
-        col_outer=(0.16, 0.24, 0.22),
-        sclera_rgb=(0.76, 0.73, 0.70),
-        upper_lid_shadow=0.58,
-        r_pupil=0.042, r_iris=0.118,
-        lid_shadow_start=-0.012,
+        col_inner=(0.35, 0.35, 0.26),
+        col_outer=(0.15, 0.20, 0.19),
+        sclera_rgb=(0.74, 0.71, 0.68),
+        upper_lid_shadow=0.64,
+        r_pupil=0.042, r_iris=0.116,
+        lid_shadow_start=-0.010,
     )
     if not (FABRIC_DIR / "T_Skin_MicroPore_N.png").is_file():
         mcb.generate_skin_micropore_normal(FABRIC_DIR / "T_Skin_MicroPore_N.png")
     mcb.generate_woodgrain_normal(FABRIC_DIR / "T_Wood_Grain_N.png")
 
-    # V45 BYPASS QuadriFlow on CC0 Studio Head -> preserves 100% real concentric eyelid/nostril/lip/ear loops!
-    lp_head = hp_map["HeadNeckLP"].copy()
-    lp_head.data = hp_map["HeadNeckLP"].data.copy()
-    lp_head.name = "_lp_head"
-    col_gr.objects.link(lp_head)
-    lp_arm_l = mcb.quadriflow_single_shell(hp_map["ArmL"], "_lp_arm_l", 6400, col_gr, use_symmetry=False, polish_iters=0)
-    lp_arm_r = mcb.quadriflow_single_shell(hp_map["ArmR"], "_lp_arm_r", 6400, col_gr, use_symmetry=False, polish_iters=0)
-    lp_body_skin = mcb.join_objects([lp_head, lp_arm_l, lp_arm_r], "_lp_body_skin", col_gr)
-    hp_body_all = mcb.join_objects([hp_map["HeadNeck"], hp_map["ArmL"], hp_map["ArmR"]], "_hp_body_all", mcb.ensure_collection("01_HighPoly_APose"))
-    for tmp in (lp_head, lp_arm_l, lp_arm_r):
-        bpy.data.objects.remove(tmp, do_unlink=True)
+    # V49 UV-SAFE FAST --bake-only: if a module is skipped by --bake-only, load its exact cached QuadriFlow+UV mesh from work/03_retopo_baked.blend so UVs ALWAYS match existing PNG maps 1:1 (ZERO stale-UV camo artifacts!)
+    bake_only = None
+    for _arg in sys.argv:
+        if _arg.startswith("--bake-only="):
+            bake_only = set(x.strip() for x in _arg.split("=", 1)[1].split(",") if x.strip())
+    import shutil
+    cached_blend = WORK_DIR / "03_retopo_baked.blend"
+    cached_read = WORK_DIR / "_retopo_cache_read.blend"
+    if bake_only is not None and cached_blend.is_file():
+        shutil.copy2(cached_blend, cached_read)
+    def _reuse_cached_lp(mkey, obj_name, strip_slots_gt=None):
+        if bake_only is None or mkey in bake_only or not cached_read.is_file() or not (BAKED_DIR / f"T_{mkey}_Normal_DX.png").is_file():
+            return None
+        with bpy.data.libraries.load(str(cached_read), link=False) as (df, dt):
+            if obj_name not in df.objects:
+                return None
+            dt.objects = [obj_name]
+        c_obj = dt.objects[0]
+        if c_obj is None:
+            return None
+        c_obj.name = obj_name
+        col_gr.objects.link(c_obj)
+        if strip_slots_gt is not None:
+            bm_cs = bmesh.new(); bm_cs.from_mesh(c_obj.data)
+            del_cs = [f for f in bm_cs.faces if f.material_index > strip_slots_gt]
+            if del_cs:
+                bmesh.ops.delete(bm_cs, geom=del_cs, context="FACES")
+            bm_cs.normal_update(); bm_cs.to_mesh(c_obj.data); bm_cs.free()
+        print(f"  [CacheReuseV49] {mkey:12s} : reused exact UV-locked mesh '{obj_name}' from cached 03_retopo_baked.blend!", flush=True)
+        return c_obj
+
+    lp_body_cached = _reuse_cached_lp("Body", "SK_RobinHood_Body", strip_slots_gt=0)
+    if lp_body_cached is not None:
+        lp_body_cached.name = "_lp_body_skin"
+        lp_body_skin = lp_body_cached
+        hp_body_all = mcb.join_objects([hp_map["HeadNeck"], hp_map["ArmL"], hp_map["ArmR"]], "_hp_body_all", mcb.ensure_collection("01_HighPoly_APose"))
+    else:
+        # V45 BYPASS QuadriFlow on CC0 Studio Head -> preserves 100% real concentric eyelid/nostril/lip/ear loops!
+        lp_head = hp_map["HeadNeckLP"].copy()
+        lp_head.data = hp_map["HeadNeckLP"].data.copy()
+        lp_head.name = "_lp_head"
+        col_gr.objects.link(lp_head)
+        lp_arm_l = mcb.quadriflow_single_shell(hp_map["ArmL"], "_lp_arm_l", 6400, col_gr, use_symmetry=False, polish_iters=0)
+        lp_arm_r = mcb.quadriflow_single_shell(hp_map["ArmR"], "_lp_arm_r", 6400, col_gr, use_symmetry=False, polish_iters=0)
+        lp_body_skin = mcb.join_objects([lp_head, lp_arm_l, lp_arm_r], "_lp_body_skin", col_gr)
+        hp_body_all = mcb.join_objects([hp_map["HeadNeck"], hp_map["ArmL"], hp_map["ArmR"]], "_hp_body_all", mcb.ensure_collection("01_HighPoly_APose"))
+        for tmp in (lp_head, lp_arm_l, lp_arm_r):
+            bpy.data.objects.remove(tmp, do_unlink=True)
 
     # V45 SLEEK PARTED SCALP HAIR ONLY (beard & brows live natively on CC0 Body -> Sinbad/Porter parity, ZERO clay beard mask!)
-    lp_hair = mcb.quadriflow_single_shell(hp_map["Hair"], "SK_RobinHood_Hair", 12000, col_gr, use_symmetry=False, polish_iters=0)
+    lp_hair = _reuse_cached_lp("Hair", "SK_RobinHood_Hair")
+    if lp_hair is None:
+        lp_hair = mcb.quadriflow_single_shell(hp_map["Hair"], "SK_RobinHood_Hair", 12000, col_gr, use_symmetry=False, polish_iters=0)
     hp_hair_all = hp_map["Hair"]
     bm_chk_h = bmesh.new(); bm_chk_h.from_mesh(lp_hair.data); bvh_chk_h = BVHTree.FromBMesh(bm_chk_h)
     bm_chk_b = bmesh.new(); bm_chk_b.from_mesh(lp_body_skin.data); bvh_chk_b = BVHTree.FromBMesh(bm_chk_b)
@@ -1668,12 +1772,16 @@ def stage3_retopo_and_bake(hp_map, props):
     nape_max = max(nape_diffs) if nape_diffs else 999.0
     print(f"  [RobinHeadParityV45] CC0 Studio Head + Native Sculpted Beard | BackNape={nape_min:+.1f}..{nape_max:+.1f}mm", flush=True)
     assert nape_min >= 0.5 and nape_max <= 48.0, f"Robin back hair defect! nape_diff={nape_min:.1f}..{nape_max:.1f}mm"
-    lp_cloak = mcb.quadriflow_single_shell(hp_map["Cloak"], "SK_RobinHood_Cloak", 22000, col_gr, use_symmetry=False, polish_iters=0)
-    # V46 Preserve crisp pointed medieval Sherwood peak (8 gentle iters on peak instead of 24 bowling-ball flatten!) + smooth collar/rim join
-    mcb.laplacian_smooth_region(lp_cloak, lambda p: (p.z > 1.645 and abs(p.x) < 0.110), iterations=8, factor=0.38)
-    mcb.laplacian_smooth_region(lp_cloak, lambda p: (-0.16 < p.x < 0.08 and p.y > 0.05 and 1.36 < p.z < 1.56), iterations=18, factor=0.44)
-    mcb.laplacian_smooth_region(lp_cloak, lambda p: (1.24 < p.z < 1.39 and p.y < 0.06 and abs(p.x) > 0.14), iterations=20, factor=0.46)
-    mcb.laplacian_smooth_region(lp_cloak, lambda p: (0.04 < abs(p.x) < 0.135 and p.y < 0.025 and 1.46 < p.z < 1.75), iterations=14, factor=0.40)
+    lp_cloak_cached = _reuse_cached_lp("Cloak", "SK_RobinHood_Cloak", strip_slots_gt=0)
+    if lp_cloak_cached is not None:
+        lp_cloak = lp_cloak_cached
+    else:
+        lp_cloak = mcb.quadriflow_single_shell(hp_map["Cloak"], "SK_RobinHood_Cloak", 22000, col_gr, use_symmetry=False, polish_iters=0)
+        # V46 Preserve crisp pointed medieval Sherwood peak (8 gentle iters on peak instead of 24 bowling-ball flatten!) + smooth collar/rim join
+        mcb.laplacian_smooth_region(lp_cloak, lambda p: (p.z > 1.645 and abs(p.x) < 0.110), iterations=8, factor=0.38)
+        mcb.laplacian_smooth_region(lp_cloak, lambda p: (-0.16 < p.x < 0.08 and p.y > 0.05 and 1.36 < p.z < 1.56), iterations=18, factor=0.44)
+        mcb.laplacian_smooth_region(lp_cloak, lambda p: (1.24 < p.z < 1.39 and p.y < 0.06 and abs(p.x) > 0.14), iterations=20, factor=0.46)
+        mcb.laplacian_smooth_region(lp_cloak, lambda p: (0.04 < abs(p.x) < 0.135 and p.y < 0.025 and 1.46 < p.z < 1.75), iterations=14, factor=0.40)
 
     # V46b SCALP-SAFE HOOD-OVER-HAIR GUARD (NEVER pushes lp_hair below lp_head + 4.5mm -> KILLS pink bald crown strip poking above hair in 02/04/05 FOREVER!)
     hc_hood = Vector((0.0, 0.008, 1.635))
@@ -1778,16 +1886,16 @@ def stage3_retopo_and_bake(hp_map, props):
     bm_lck_cc.free()
     print(f"  [HoodBackZeroHoleV23d] Hood back-interior raycast holes = {len(hood_holes)}, components={_n_comp_ck}, chi={_chi_lck} (MUST BE 0 holes & 1 component!)", flush=True)
     assert len(hood_holes) == 0 and _n_comp_ck == 1, f"SK_RobinHood_Cloak hood has holes ({hood_holes[:8]}) or split components={_n_comp_ck}!"
-    # V29 HARD FRONT-COLLAR BROOCH-REGION ZERO-PINHOLE ASSERT (casts +Y from front through brooch/collar band x=[-0.06..0.06], z=[1.41..1.48] -> guarantees P0-7 collar pinhole NEVER recurs!)
+    # V47b HARD FRONT-COLLAR BROOCH-REGION ZERO-PINHOLE ASSERT (casts +Y through solid brooch collar band x=[-0.06..0.06], z=[1.40..1.45] directly behind z=1.430 brooch while keeping z>1.455 open for oatmeal-linen V-collar!)
     brooch_collar_holes = []
-    for iz_b in range(141, 149, 2):
+    for iz_b in range(140, 146, 2):
         zb = iz_b / 100.0
         for ix_b in range(-6, 7, 2):
             xb = ix_b / 100.0
             hb, _, _, _ = bvh_ck_hole.ray_cast(Vector((xb, -0.22, zb)), Vector((0.0, 1.0, 0.0)), 0.19)
             if hb is None:
                 brooch_collar_holes.append((round(xb, 2), round(zb, 2)))
-    print(f"  [BroochCollarZeroHoleV29] Front collar/brooch band raycast holes = {len(brooch_collar_holes)} (MUST BE 0!)", flush=True)
+    print(f"  [BroochCollarZeroHoleV47b] Front collar/brooch band raycast holes = {len(brooch_collar_holes)} (MUST BE 0!)", flush=True)
     assert len(brooch_collar_holes) == 0, f"SK_RobinHood_Cloak still has front collar pinhole(s): {brooch_collar_holes[:10]}"
     # V34b SMOOTH WIDE GAUSSIAN BACK-CLOAK LIFT OVER HARDWARE (lifts center-back cloak cleanly into y=0.142..0.152 window: >=14mm behind back X-harness Hardware @ 0.123m AND >=12mm in front of Quiver @ 0.165m -> ZERO strap pokes in Idle/Lunge/DeathSettle!)
     bm_ck_hw = bmesh.new(); bm_ck_hw.from_mesh(lp_cloak.data)
@@ -1801,7 +1909,9 @@ def stage3_retopo_and_bake(hp_map, props):
                 n_ck_hw += 1
     bm_ck_hw.normal_update(); bm_ck_hw.to_mesh(lp_cloak.data); bm_ck_hw.free()
     print(f"  [PostQF CloakOverHardwareV34b] Smoothly lifted {n_ck_hw} back Cloak verts (+24mm Gaussian bell over back X-harness!)", flush=True)
-    lp_jerkin = mcb.quadriflow_single_shell(hp_map["Jerkin"], "SK_RobinHood_Jerkin", 16000, col_gr, use_symmetry=False, polish_iters=0)
+    lp_jerkin = _reuse_cached_lp("Jerkin", "SK_RobinHood_Jerkin")
+    if lp_jerkin is None:
+        lp_jerkin = mcb.quadriflow_single_shell(hp_map["Jerkin"], "SK_RobinHood_Jerkin", 16000, col_gr, use_symmetry=False, polish_iters=0)
 
     lp_tunic_up = mcb.quadriflow_single_shell(hp_map["TunicUpper"], "_lp_tunic_up", 9400, col_gr, use_symmetry=False, polish_iters=0)
     lp_skirt = mcb.quadriflow_single_shell(hp_map["UnderSkirt"], "_lp_skirt", 4200, col_gr, use_symmetry=False, polish_iters=0)
@@ -1833,8 +1943,8 @@ def stage3_retopo_and_bake(hp_map, props):
     n_slv_tucked = 0
     for v in bm_tu_g.verts:
         p = v.co
-        if 1.270 < p.z < 1.445 and 0.145 < abs(p.x) < 0.305:
-            t_g = (1.0 - mcb.smoothstep(0.240, 0.305, abs(p.x))) * mcb.smoothstep(1.270, 1.300, p.z)
+        if 1.215 < p.z < 1.445 and 0.145 < abs(p.x) < 0.315:
+            t_g = (1.0 - mcb.smoothstep(0.275, 0.315, abs(p.x))) * mcb.smoothstep(1.215, 1.255, p.z)
             ctr_s = Vector((0.0, 0.016, p.z))
             dv_s = p - ctr_s
             dist_s = dv_s.length
@@ -1910,29 +2020,35 @@ def stage3_retopo_and_bake(hp_map, props):
     for _ in range(2):
         lp_boots.data.materials.append(None)
 
-    for obj, kind, tile_m in (
-        (lp_body_skin, "body", 0.32),
-        (lp_hair,      "hair", 0.24),
-        (lp_cloak,     "cape", 0.34),
-        (lp_jerkin,    "garment", 0.30),
-        (lp_tunic,     "garment", 0.28),
-        (lp_bracers,   "shoes", 0.22),
-        (lp_trousers,  "trousers", 0.32),
-        (lp_boots,     "shoes", 0.26),
+    for obj, mkey_u, kind, tile_m in (
+        (lp_body_skin, "Body",     "body",     0.32),
+        (lp_hair,      "Hair",     "hair",     0.24),
+        (lp_cloak,     "Cloak",    "cape",     0.34),
+        (lp_jerkin,    "Jerkin",   "garment",  0.30),
+        (lp_tunic,     "Tunic",    "garment",  0.28),
+        (lp_bracers,   "Bracers",  "shoes",    0.22),
+        (lp_trousers,  "Trousers", "trousers", 0.32),
+        (lp_boots,     "Boots",    "shoes",    0.26),
     ):
+        if bake_only is not None and mkey_u not in bake_only and (BAKED_DIR / f"T_{mkey_u}_Normal_DX.png").is_file() and obj.data.uv_layers.get("UVMap") is not None:
+            print(f"  [DualUV]     {obj.name:21s} : reused UV-locked cache (--bake-only)", flush=True)
+            continue
         mcb.mark_tailor_seams_generic_and_unwrap(obj, mod_kind=kind, tile_m=tile_m, face_landmarks=FACE_LANDMARKS)
 
     # V45 Deep realistic orbital/beard/ear AO (ao_floor=0.18 instead of washed-out 0.82 -> Sinbad/Porter sculptural depth!)
     for hp_o, lp_o, mkey, res, ao_fl, c_ext, m_ray in (
         (hp_body_all,        lp_body_skin, "Body",     4096, 0.18, 0.0080, 0.020),
         (hp_hair_all,        lp_hair,      "Hair",     4096, 0.44, 0.0070, 0.018),
-        (hp_map["Cloak"],    lp_cloak,     "Cloak",    4096, 0.68, 0.0065, 0.016),
-        (hp_map["Jerkin"],   lp_jerkin,    "Jerkin",   4096, 0.64, 0.0055, 0.014),
+        (hp_map["Cloak"],    lp_cloak,     "Cloak",    4096, 0.62, 0.0095, 0.024),
+        (hp_map["Jerkin"],   lp_jerkin,    "Jerkin",   4096, 0.56, 0.0055, 0.014),
         (hp_tunic_all,       lp_tunic,     "Tunic",    2048, 0.44, 0.008,  0.020),
         (hp_map["Bracers"],  lp_bracers,   "Bracers",  2048, 0.36, 0.007,  0.018),
         (hp_map["Trousers"], lp_trousers,  "Trousers", 2048, 0.38, 0.007,  0.018),
         (hp_map["Boots"],    lp_boots,     "Boots",    2048, 0.46, 0.007,  0.018),
     ):
+        if bake_only is not None and mkey not in bake_only and (BAKED_DIR / f"T_{mkey}_Normal_DX.png").is_file():
+            print(f"  [IsolatedBake] {mkey:15s} : skipped (--bake-only={sorted(bake_only)}, reusing existing maps)", flush=True)
+            continue
         mcb.bake_hp_to_lp_isolated(scene, hp_o, lp_o, mkey, BAKED_DIR, res=res, cage_ext=c_ext, max_ray=m_ray, ao_floor=ao_fl)
 
     # V35 Merge Cloak-Owned Upright Oak-Leaf Medallion (Slot 1) AND Taut Over-Cloak Quiver Baldric Strap (Slot 2 Leather + Slot 1 Brass Buckle) cleanly into 3-Slot SK_RobinHood_Cloak!
@@ -1958,25 +2074,25 @@ def stage3_retopo_and_bake(hp_map, props):
     print(f"  [CloakSlotsV35] SK_RobinHood_Cloak poly counts by slot: {clk_mat_counts}", flush=True)
     assert 0 in clk_mat_counts and 1 in clk_mat_counts and 2 in clk_mat_counts, f"Cloak missing material slot: {clk_mat_counts}"
 
-    # V46c FULL-STRENGTH 1:1 PHOTOREAL RUGGED SHERWOOD PORTRAIT ON CC0 HEAD (temple_v_clip=False + hair_z_off=0.034 keeps FULL rugged eyebrows 100% intact with ZERO diagonal brow clip!)
+    # V47b 1:1 PHOTOREAL RUGGED SHERWOOD PORTRAIT ON CC0 HEAD (hair_z_off=0.035 kills forehead concept-hair smudge while keeping full furrowed brows; face_x_in=0.040 kills outer temple shadow brackets; softer warm salt-and-pepper beard_cfg!)
     mcb.bake_body_portrait_seamless(
         scene, lp_body_skin, CONCEPT_FRONT, FACE_LANDMARKS, PROJ_CALIB, BAKED_DIR,
         res=4096, default_skin_rgb=(0.50, 0.38, 0.31), warm_mult=(1.02, 0.96, 0.92),
         clawed=False, head_z_split=1.34,
-        hair_z_off=0.028, chin_z_off=0.050, face_x_in=0.042, face_x_out=0.052, dark_floor_mult=0.14,
-        concept_weight=0.86,
+        hair_z_off=0.035, chin_z_off=0.050, face_x_in=0.040, face_x_out=0.053, dark_floor_mult=0.16,
+        concept_weight=0.88,
         hand_joints_path=WORK_DIR / "hand_joints.json",
         apose_arm_fn=apose_arm_chain,
-        lip_rgb=(0.50, 0.31, 0.27),
+        lip_rgb=None,
         brow_rgb=None,
-        beard_cfg={"color_dark": (0.048, 0.032, 0.020), "color_light": (0.165, 0.118, 0.078)},
+        beard_cfg={"color_dark": (0.095, 0.072, 0.052), "color_light": (0.245, 0.195, 0.148)},
         depth_in=-0.046,
         depth_out=-0.004,
         cheek_shadow_clean=False,
         cheek_mottle_smooth=False,
-        skin_desat=0.06,
-        beard_detail_weight=0.18,
-        temple_v_clip=False,
+        skin_desat=0.05,
+        beard_detail_weight=0.06,
+        temple_v_clip="forehead_only",
     )
 
     bm_b = bmesh.new(); bm_b.from_mesh(lp_body_skin.data)
@@ -2024,20 +2140,20 @@ def stage4_rig_skin_and_combat_clips(gr):
     scene = bpy.context.scene
     col_gr = bpy.data.collections["03_GameReady_Modular"]
 
-    # V45 REALISTIC RESOLUTE STEEL-HAZEL EYE TEXTURE (synced 1:1 w/ Stage 3!)
+    # V47 RESOLUTE HUNTER SAGE-HAZEL-GREY EYE TEXTURE (synced 1:1 w/ Stage 3!)
     mcb.generate_eyeball_iris_texture(
         BAKED_DIR / "T_Eye_Iris_BC.png",
-        col_inner=(0.44, 0.42, 0.26),
-        col_outer=(0.16, 0.24, 0.22),
-        sclera_rgb=(0.76, 0.73, 0.70),
-        upper_lid_shadow=0.58,
-        r_pupil=0.042, r_iris=0.118,
-        lid_shadow_start=-0.012,
+        col_inner=(0.35, 0.35, 0.26),
+        col_outer=(0.15, 0.20, 0.19),
+        sclera_rgb=(0.74, 0.71, 0.68),
+        upper_lid_shadow=0.64,
+        r_pupil=0.042, r_iris=0.116,
+        lid_shadow_start=-0.010,
     )
     # V46c REMOVED legacy V43b Tripo cowlick z_cap=1.716 clamp (it was shaving a bald tonsure across our new 1.728m CC0 crown hair!)
     print(f"  [HairCrownIntactV46c] Preserved full CC0-conformed crown hair (max_z={max(v.co.z for v in gr['Hair'].data.vertices):.4f}m)", flush=True)
     # V35c STAGE-4 PROCEDURAL SYNC (works identically for full runs AND 10s --stage4-only!):
-    # (a) Rebuild SM_RobinHood_Prop_Quiver with exact medial-forward (-x,-y,z) X-harness buckle straps!
+    # (a) Rebuild SM_RobinHood_Prop_Quiver AND SK_RobinHood_Longbow in Stage 4 (works identically for full runs AND 10s --stage4-only!)
     bm_q_s4 = _build_quiver_bmesh()
     while len(gr["Quiver"].data.materials) < 4:
         gr["Quiver"].data.materials.append(None)
@@ -2047,6 +2163,15 @@ def stage4_rig_skin_and_combat_clips(gr):
     gr["Quiver"].data.update()
     mcb.triangulate_ngons(gr["Quiver"])
     _smart_dual_uv_prop(gr["Quiver"])
+    _tmp_bow_s4 = _build_skeletal_recurve_longbow("_tmp_bow_s4", col_gr)
+    _old_bow_mesh = gr["Longbow"].data
+    gr["Longbow"].data = _tmp_bow_s4.data
+    bpy.data.objects.remove(_tmp_bow_s4, do_unlink=True)
+    if _old_bow_mesh.users == 0:
+        bpy.data.meshes.remove(_old_bow_mesh)
+    gr["Longbow"].matrix_world = Matrix.Identity(4)
+    while len(gr["Longbow"].data.materials) < 4:
+        gr["Longbow"].data.materials.append(None)
     # (b) Rebuild SK_RobinHood_Cloak Slot 2 (over-cloak leather baldric) conformed strictly +6.8mm OUTSIDE the FINAL post-QuadriFlow Slot 0 wool mesh (ZERO dip under green cowl & ZERO floating stud in 02/04!)
     bm_ck_f = bmesh.new(); bm_ck_f.from_mesh(gr["Cloak"].data); bm_ck_f.normal_update()
     del_old_ov = [f for f in bm_ck_f.faces if (f.material_index == 2) or (f.material_index == 1 and f.calc_center_median().x < -0.045)]
@@ -2523,8 +2648,8 @@ def stage4_rig_skin_and_combat_clips(gr):
         if p.y < -0.08 and 1.32 < p.z < 1.465:
             return {"spine_03": 1.0}
         if p.z >= 1.44:
-            # V44 HOOD-ONLY HEAD TRACKING (strictly faded to 0 outside |x|>0.152 -> shoulders & over-cloak baldric NEVER twist with head rotation in LungeAttack P0-2!)
-            w_hood_x = 1.0 - mcb.smoothstep(0.115, 0.155, abs(p.x))
+            # V47b FULL-DOME LOCKSTEP HEAD TRACKING (above z=1.575 ENTIRE hood dome tracks head=1.0 lockstep with SK_RobinHood_Hair -> ZERO hair-through-hood shear during WalkCycle/LungeAttack head turns, while lower shoulder mantle & baldric z<1.535 stay 100% spine_03!)
+            w_hood_x = max(1.0 - mcb.smoothstep(0.115, 0.155, abs(p.x)), mcb.smoothstep(1.535, 1.575, p.z))
             t_nk = mcb.smoothstep(1.44, 1.50, p.z) * w_hood_x
             t_hd = mcb.smoothstep(1.48, 1.56, p.z)
             if p.y < 0.02 and p.z >= 1.50:
@@ -2609,13 +2734,13 @@ def stage4_rig_skin_and_combat_clips(gr):
     # V34 LOCKSTEP SPINE_03 SKINNING ON UPPER-BACK HARDWARE (matches Cloak upper back & Socket_Back_Quiver 1:1 -> ZERO Hardware back straps poking through green Cloak in DeathSettle/LungeAttack -> KILLS P0-3!)
     mcb.add_weights_dict(gr["Hardware"], arm_obj, lambda p, v: ({"spine_03": 1.0} if (p.z >= 1.03 and p.y > 0.02) else spine_w(p.z)))
 
-    # V34b Smooth front cowl neckline edge above oak-leaf brooch (kills tiny jagged mesh pinches at 43%-61%,51% in 02!)
+    # V47b Smooth front cowl neckline edge above z=1.430 oak-leaf brooch
     bm_ck_n = bmesh.new(); bm_ck_n.from_mesh(gr["Cloak"].data)
     wool_vset = {v.index for f in bm_ck_n.faces if f.material_index == 0 for v in f.verts}
     for _ in range(18):
         upd_n = {}
         for v in bm_ck_n.verts:
-            if v.index in wool_vset and abs(v.co.x) < 0.115 and -0.14 < v.co.y < -0.02 and 1.468 < v.co.z < 1.545:
+            if v.index in wool_vset and abs(v.co.x) < 0.115 and -0.14 < v.co.y < -0.02 and 1.444 < v.co.z < 1.525:
                 if len(v.link_edges) > 0:
                     avg_n = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / len(v.link_edges)
                     upd_n[v.index] = v.co.lerp(avg_n, 0.42)
@@ -2624,8 +2749,27 @@ def stage4_rig_skin_and_combat_clips(gr):
                 v.co = upd_n[v.index]
     bm_ck_n.normal_update(); bm_ck_n.to_mesh(gr["Cloak"].data); bm_ck_n.free()
 
-    # V33b Subtle local smooth ONLY on front cowl-collar dimples (both sides) + upper-right inner hood edge notch (melts 2 tiny pinches in 02 without shifting bake cage >1.5mm!)
-    mcb.laplacian_smooth_region(gr["Cloak"], lambda p: ((0.038 < abs(p.x) < 0.125 and -0.13 < p.y < -0.005 and 1.445 < p.z < 1.545) or (0.032 < p.x < 0.115 and -0.11 < p.y < -0.015 and 1.615 < p.z < 1.720)), iterations=6, factor=0.40)
+    # V47c Symmetric smooth on BOTH left & right front cowl-collar dimples AND inner hood opening rims (kills screen-left brow-height hood snag in 02!)
+    mcb.laplacian_smooth_region(gr["Cloak"], lambda p: ((0.038 < abs(p.x) < 0.125 and -0.13 < p.y < -0.005 and 1.440 < p.z < 1.545) or (0.025 < abs(p.x) < 0.125 and -0.13 < p.y < -0.010 and 1.580 < p.z < 1.750)), iterations=14, factor=0.42)
+    # V47c Idempotent Stage-4 lower-mantle sleeve clearance tuck (kills tiny green wool speckle on right upper linen bicep sleeve in 02!)
+    bm_ck_m4 = bmesh.new(); bm_ck_m4.from_mesh(gr["Cloak"].data)
+    del_m4 = [f for f in bm_ck_m4.faces if f.material_index != 0]
+    if del_m4: bmesh.ops.delete(bm_ck_m4, geom=del_m4, context="FACES")
+    bm_ck_m4.normal_update(); bvh_ck_m4 = BVHTree.FromBMesh(bm_ck_m4)
+    bm_tu_m4 = bmesh.new(); bm_tu_m4.from_mesh(gr["Tunic"].data)
+    for vt_m in bm_tu_m4.verts:
+        pt = vt_m.co
+        if 1.220 < pt.z < 1.320 and 0.175 < abs(pt.x) < 0.310 and pt.y < 0.04:
+            ctr_m = Vector((0.0, 0.014, pt.z))
+            dvm = pt - ctr_m
+            if dvm.length > 0.05:
+                drm = dvm.normalized()
+                hm, _, _, _ = bvh_ck_m4.ray_cast(ctr_m + drm * 0.45, -drm, 0.45)
+                if hm is not None and abs(hm.z - pt.z) < 0.03:
+                    d_mh = (hm - ctr_m).length
+                    if dvm.length > d_mh - 0.012:
+                        vt_m.co = ctr_m + drm * max(0.14, d_mh - 0.012)
+    bm_tu_m4.normal_update(); bm_tu_m4.to_mesh(gr["Tunic"].data); bm_tu_m4.free(); bm_ck_m4.free()
 
     def tunic_wf(p, v):
         if p.z < 0.90:
@@ -3340,6 +3484,33 @@ def stage4_rig_skin_and_combat_clips(gr):
         bm_ckh.free(); ev_ck_h.to_mesh_clear(); ev_hw_h.to_mesh_clear()
         print(f"  [HardwareUnderCloakZeroPokeV34] {q_pname:11s} back Hardware verts poking outside Cloak = {hw_pokes} (MUST BE 0!)", flush=True)
         assert hw_pokes == 0, f"Back Hardware strap pokes outside green Cloak in {q_pname} ({hw_pokes} verts)!"
+        # V47b HARD MULTI-POSE HAIR-INSIDE-HOOD ZERO-POKE ASSERT (tests EVERY covered hair vertex behind front opening in Idle, LungeAttack & DeathSettle -> MATHEMATICALLY GUARANTEES 0 hair pokes through outer green hood!)
+        ev_ck_hr = gr["Cloak"].evaluated_get(deps_q); me_ck_hr = ev_ck_hr.to_mesh()
+        ev_hr_hr = gr["Hair"].evaluated_get(deps_q); me_hr_hr = ev_hr_hr.to_mesh()
+        bm_ck_hr = bmesh.new(); bm_ck_hr.from_mesh(me_ck_hr); bm_ck_hr.transform(ev_ck_hr.matrix_world)
+        del_nhr = [f for f in bm_ck_hr.faces if f.material_index != 0]
+        if del_nhr:
+            bmesh.ops.delete(bm_ck_hr, geom=del_nhr, context="FACES")
+        bm_ck_hr.normal_update(); bvh_ck_hr = BVHTree.FromBMesh(bm_ck_hr)
+        m_hd_q = arm_obj.matrix_world @ arm_obj.pose.bones["head"].matrix
+        m_hd_to_rest = rest_mats["head"] @ m_hd_q.inverted()
+        m_rest_to_hd_rot = (m_hd_q @ rest_mats["head"].inverted()).to_3x3()
+        hair_hood_pokes = 0
+        for v_hr in me_hr_hr.vertices:
+            pw_hr = ev_hr_hr.matrix_world @ v_hr.co
+            pr_hr = m_hd_to_rest @ pw_hr
+            # Check all hair inside hood envelope (crown z>1.702, temples/back y>-0.025, cheeks |x|>0.072)
+            if (pr_hr.z > 1.702 and pr_hr.y > -0.052) or (pr_hr.y > -0.025 and pr_hr.z > 1.565) or (abs(pr_hr.x) > 0.072 and pr_hr.z > 1.585):
+                # Below crown center (z<1.645), cast horizontally outward in head frame (avoid shooting straight down neck hole!)
+                dv_rest = Vector((pr_hr.x, pr_hr.y - 0.008, max(0.0, pr_hr.z - 1.640)))
+                if dv_rest.length > 0.03:
+                    dir_hr = (m_rest_to_hd_rot @ dv_rest).normalized()
+                    # Cast outward from hair vertex -> MUST hit hood wool strictly outside hair!
+                    if bvh_ck_hr.ray_cast(pw_hr + dir_hr * 0.0015, dir_hr, 0.22)[0] is None:
+                        hair_hood_pokes += 1
+        bm_ck_hr.free(); ev_ck_hr.to_mesh_clear(); ev_hr_hr.to_mesh_clear()
+        print(f"  [HoodHairZeroPokeV47b] {q_pname:11s} hair verts poking outside green hood = {hair_hood_pokes} (MUST BE 0!)", flush=True)
+        assert hair_hood_pokes == 0, f"SK_RobinHood_Hair pokes outside SK_RobinHood_Cloak hood in {q_pname} ({hair_hood_pokes} verts)!"
 
     # V28 UPRIGHT PROUD SHERWOOD VICTORY (lifted head pitch -14 deg opens hood face illumination in 04_all6_defense_victory!)
     vic = _robin_idle_pose()
@@ -3403,20 +3574,20 @@ def main():
                 bpy.context.scene, tmp_skin, CONCEPT_FRONT, FACE_LANDMARKS, PROJ_CALIB, BAKED_DIR,
                 res=4096, default_skin_rgb=(0.50, 0.38, 0.31), warm_mult=(1.02, 0.96, 0.92),
                 clawed=False, head_z_split=1.34,
-                hair_z_off=0.028, chin_z_off=0.050, face_x_in=0.042, face_x_out=0.052, dark_floor_mult=0.14,
-                concept_weight=0.86,
+                hair_z_off=0.035, chin_z_off=0.050, face_x_in=0.040, face_x_out=0.053, dark_floor_mult=0.16,
+                concept_weight=0.88,
                 hand_joints_path=WORK_DIR / "hand_joints.json",
                 apose_arm_fn=apose_arm_chain,
-                lip_rgb=(0.50, 0.31, 0.27),
+                lip_rgb=None,
                 brow_rgb=None,
-                beard_cfg={"color_dark": (0.048, 0.032, 0.020), "color_light": (0.165, 0.118, 0.078)},
+                beard_cfg={"color_dark": (0.095, 0.072, 0.052), "color_light": (0.245, 0.195, 0.148)},
                 depth_in=-0.046,
                 depth_out=-0.004,
                 cheek_shadow_clean=False,
                 cheek_mottle_smooth=False,
-                skin_desat=0.06,
-                beard_detail_weight=0.18,
-                temple_v_clip=False,
+                skin_desat=0.05,
+                beard_detail_weight=0.06,
+                temple_v_clip="forehead_only",
             )
             bpy.data.objects.remove(tmp_skin, do_unlink=True)
         stage4_rig_skin_and_combat_clips(gr)

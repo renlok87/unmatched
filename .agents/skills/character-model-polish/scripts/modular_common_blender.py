@@ -1265,14 +1265,21 @@ def load_and_fit_cc0_studio_head(
                 elif archetype == "robin_hood":
                     y -= 0.0036 * wb
                     z -= 0.0026 * inner_w * wb
-            # Gentle upper-eyelid margin drape (~1.1mm lower so upper lid rests cleanly over top 18% of iris!)
+            # Gentle upper-eyelid margin drape (~1.1-1.8mm lower so upper lid rests cleanly over top 20% of iris -> focused hunter squint on Robin Hood!)
             ux = (x - ec.x) / 0.0165
             uz = (z - (ec.z + 0.0045)) / 0.0052
             ur = math.hypot(ux, uz)
             if ur < 1.15 and z > ec.z + 0.0005 and y < -0.006:
                 wu = (1.0 - smoothstep(0.15, 1.15, ur)) * smoothstep(ec.z + 0.0005, ec.z + 0.0038, z)
-                dz_lid = -0.0014 if archetype == "dracula" else -0.0012
+                dz_lid = -0.0014 if archetype == "dracula" else (-0.0019 if archetype == "robin_hood" else -0.0012)
                 z += dz_lid * wu
+            if archetype == "robin_hood" and z < ec.z - 0.001 and z > ec.z - 0.010 and y < -0.006:
+                # Subtle focused lower-eyelid squint lift matching robin_head_grid.png narrow hunter gaze
+                lx = (x - ec.x) / 0.0155
+                lz = (z - (ec.z - 0.0052)) / 0.0042
+                lr = math.hypot(lx, lz)
+                if lr < 1.15:
+                    z += 0.00075 * (1.0 - smoothstep(0.15, 1.15, lr))
 
         # 2. Archetype-specific macro facial bone structure
         if archetype == "dracula":
@@ -1338,7 +1345,8 @@ def load_and_fit_cc0_studio_head(
                     rad = Vector((x * 0.72, min(-0.015, y - 0.020), (z - mz) * 0.25))
                     if rad.length > 1e-5:
                         rad.normalize()
-                        disp = (0.0019 + 0.00095 * strand) * w_bd
+                        # V47 Refined short-trimmed realistic beard texture (subtle natural hair micro-relief instead of heavy carved vertical comb stripes!)
+                        disp = (0.00105 + 0.00046 * strand) * w_bd
                         x += rad.x * disp
                         y += rad.y * disp
                         z += rad.z * disp
@@ -3176,7 +3184,13 @@ def bake_body_portrait_seamless(
         hair_z = eye_z + float(hair_z_off)
         w_n = np_smoothstep(0.16, 0.52, -ny) if concept_weight >= 0.60 else np_smoothstep(0.25, 0.65, -ny)
         w_x = 1.0 - np_smoothstep(float(face_x_in), float(face_x_out), adx)
-        if temple_v_clip:
+        if temple_v_clip == "forehead_only":
+            # V47c Above-Brow Hood-Corner V-Clip: keeps 100% of outer brows intact (starts strictly at eye_z + 17mm!) while masking diagonal green hood edges on upper outer forehead!
+            t_up_v = np_smoothstep(eye_z + 0.017, eye_z + 0.036, pz)
+            x_in_v = float(face_x_in) - 0.024 * t_up_v
+            x_out_v = float(face_x_out) - 0.026 * t_up_v
+            w_x = np.minimum(w_x, 1.0 - np_smoothstep(x_in_v, x_out_v, adx))
+        elif temple_v_clip:
             # V31b Hooded-Concept V-Shaped Forehead/Temple Taper: prevents diagonal olive/brown hood-rim shadow in hooded concept art from projecting onto bare upper temples!
             t_up_v = np_smoothstep(eye_z + 0.004, eye_z + 0.036, pz)
             x_in_v = float(face_x_in) - 0.020 * t_up_v
@@ -3209,7 +3223,7 @@ def bake_body_portrait_seamless(
                 | ((beard_cfg is not None) & (pz <= float(mouth.z) + 0.014))
             )
             lift_w = np.where((~is_feat) & (lum < 0.36), np.minimum(0.42, (0.36 - lum) * 0.55), 0.0)
-            if temple_v_clip:
+            if temple_v_clip and temple_v_clip != "forehead_only":
                 # V31b Gentle outer-cheek & malar-groove shadow lift (keeps 100% crisp nose, eyes, brows & beard, lifts ONLY harsh dark concept cheek-shadow streaks toward warm sunlit skin!)
                 skin_lum_v = float(skin_base[0] * 0.299 + skin_base[1] * 0.587 + skin_base[2] * 0.114)
                 w_chk_zone = (
@@ -3290,8 +3304,8 @@ def bake_body_portrait_seamless(
     dz_m = pz - z_part
     lip_env = np.where(dz_m >= 0.0, dz_m / up_h, -dz_m / lo_h)
     w_lip = (1.0 - np_smoothstep(0.72, 1.02, lip_env)) * (1.0 - np_smoothstep(0.0195, 0.0225, adx)) * np_smoothstep(0.45, 0.80, -ny) * (py < float(mouth.y) + 0.024)
-    rough = np.where(is_head & (w_lip > 0.25), 0.38, rough)
     if lip_rgb is not None:
+        rough = np.where(is_head & (w_lip > 0.25), 0.38, rough)
         l_col = np.array(lip_rgb, dtype=np.float32)
         lip_part = np.exp(-((dz_m / 0.00085) ** 2)) * (1.0 - np_smoothstep(0.0155, 0.0215, adx)) * np_smoothstep(0.48, 0.82, -ny) * (py < float(mouth.y) + 0.024)
         # Subtle lower-lip center highlight + crisp upper-lip plane shade for sculptural realism!
@@ -3309,17 +3323,21 @@ def bake_body_portrait_seamless(
         col_head = col_head * (1.0 - 0.78 * w_lash[..., None]) + lash_col[None, None, :] * (0.78 * w_lash[..., None])
         rough = np.where(is_head & (w_lash > 0.25), 0.38, rough)
 
-    # Crisp sculpted eyebrows (roughness always matte; feathered natural blend -> ZERO stamped dark bars!)
+    # Crisp sculpted eyebrows (apply procedural matte brow roughness ONLY when brow_rgb is explicitly painted; prevents misplaced SSS=0 stickers above photoreal concept brows!)
     w_brow = np.zeros((res, res), dtype=np.float32)
     for sx in (-1.0, 1.0):
         bx_c = sx * 0.027
         arch_z = eye_z + 0.0195 + 0.0042 * np_smoothstep(0.010, 0.036, adx) - 0.0030 * np_smoothstep(0.038, 0.050, adx)
         br = np.hypot((px - bx_c) / 0.020, (pz - arch_z) / 0.0036)
         w_brow = np.maximum(w_brow, (1.0 - np_smoothstep(0.45, 1.05, br)) * np_smoothstep(0.42, 0.78, -ny))
-    rough = np.where(is_head & (w_brow > 0.30), 0.78, rough)
     if brow_rgb is not None:
+        rough = np.where(is_head & (w_brow > 0.30), 0.78, rough)
         b_col = np.array(brow_rgb, dtype=np.float32)
         col_head = col_head * (1.0 - 0.44 * w_brow[..., None]) + b_col * (0.44 * w_brow[..., None])
+
+    # Smooth continuous T-zone skin luster BEFORE beard roughness (ZERO hard vertical step at adx=0.028 AND never makes chin/mustache beard waxy!)
+    w_tzone = (1.0 - np_smoothstep(0.018, 0.036, adx)) * np_smoothstep(eye_z - 0.048, eye_z - 0.028, pz) * (1.0 - np_smoothstep(eye_z + 0.028, eye_z + 0.048, pz)) * np_smoothstep(0.42, 0.72, -ny)
+    rough = np.where(is_head, rough * (1.0 - w_tzone) + np.minimum(rough, 0.52) * w_tzone, rough)
 
     # Optional 3D beard wrap (V34 ORGANIC DOMAIN-WARPED MULTI-STRAND BEARD + CRISP MUSTACHE/LOWER-LIP SEPARATION -> KILLS vertical barcode stripes in 02!)
     if beard_cfg is not None:
@@ -3352,8 +3370,10 @@ def bake_body_portrait_seamless(
         w_soul = np.exp(-(((pz - (mz - 0.0135)) / 0.0060) ** 2 + (adx / 0.010) ** 2)) * np_smoothstep(0.42, 0.78, -ny) * 0.78
         stubble_dots = np_smoothstep(0.54, 0.84, hair_sharp)
         w_stubble = np.exp(-(((pz - (mz + 0.008)) / 0.015) ** 2)) * (1.0 - np_smoothstep(0.034, 0.058, adx)) * np_smoothstep(0.32, 0.72, -ny) * 0.30 * stubble_dots
-        # Crisp lip cutout: protects BOTH natural lower lip cushion AND mouth parting seam so lips read cleanly inside beard!
-        lip_keep = 1.0 - 0.98 * (1.0 - np_smoothstep(0.46, 0.96, np.hypot(px / 0.0205, (pz - (mz - 0.0024)) / 0.0066)))
+        # Crisp lip cutout: when lip_rgb is None (pure photoreal concept lips), keep cutout centered cleanly on mouth slit so no lower-chin bare oval appears!
+        lip_z_c = (mz + 0.0010) if lip_rgb is None else (mz - 0.0024)
+        lip_h_c = 0.0046 if lip_rgb is None else 0.0066
+        lip_keep = 1.0 - 0.98 * (1.0 - np_smoothstep(0.46, 0.96, np.hypot(px / 0.0195, (pz - lip_z_c) / lip_h_c)))
         w_beard_core = np.maximum(np.maximum(w_jaw * 0.86, w_soul), np.maximum(w_stache * 0.96, w_chin * 0.95))
         w_beard_edge = np.where(w_beard_core < 0.65, w_beard_core * (0.48 + 0.90 * hair_sharp), w_beard_core)
         w_beard_full = np.clip(np.maximum(w_stubble, w_beard_edge) * lip_keep, 0.0, 0.96)
@@ -3386,8 +3406,6 @@ def bake_body_portrait_seamless(
         col_head = col_head * (1.0 - 0.34 * w_lash[..., None]) + np.array([0.09, 0.055, 0.055], dtype=np.float32) * (0.34 * w_lash[..., None])
         rough = np.where(is_head & (w_orb > 0.25), 0.40, rough)
 
-    t_zone = is_head & (adx < 0.028) & (pz > eye_z - 0.042) & (pz < eye_z + 0.042) & (-ny > 0.55)
-    rough = np.where(t_zone, np.minimum(rough, 0.52), rough)
     rgb = np.where(is_head[..., None], col_head, rgb)
 
     # 2. SHERLOCK-GRADE PHOTOREAL 4K HANDS (Rosy Knuckles, Dorsal Veins, AO/Cavity Creases, Cuticles & Nails!)
