@@ -35,7 +35,92 @@
       "hc-spark-nw",
       "hc-spark-ne"
     ],
-    "add": []
+    "add": [
+      {
+        "id": "cp-motes-w",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          -585.0,
+          120.0,
+          42.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 1507706356,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.2,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 28.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            1.4,
+            2.8,
+            4.2
+          ]
+        }
+      },
+      {
+        "id": "cp-motes-e",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          585.0,
+          120.0,
+          42.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 1507706429,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.2,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 28.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            1.4,
+            2.8,
+            4.2
+          ]
+        }
+      },
+      {
+        "id": "cp-spray-w",
+        "system": "/Game/EnvKit/FX/NS_Env_FallsSpray",
+        "loc": [
+          -600.0,
+          -110.0,
+          18.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 0.3,
+        "seed": 1507707442,
+        "warmupS": 2.5,
+        "reducedMotion": "off"
+      },
+      {
+        "id": "cp-spray-e",
+        "system": "/Game/EnvKit/FX/NS_Env_FallsSpray",
+        "loc": [
+          600.0,
+          -110.0,
+          18.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 0.3,
+        "seed": 1507707501,
+        "warmupS": 2.5,
+        "reducedMotion": "off"
+      }
+    ]
   },
-  "notes": "Universal ConceptPaste painted 3D-relief diorama surround for helicarrier: removes all conflicting base props (22) and base fx (2), keeping optional subtle atmospheric FX only."
+  "notes": "C0-locked ConceptPaste diorama surround for helicarrier: removes conflicting base props (22) and base fx (2), adding 4 live frame-safe Niagara FX."
 }

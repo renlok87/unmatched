@@ -5077,7 +5077,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=1.22, predSurY=50.69, 2 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.08, predSurY=48.78, 2 synced lights, wind=foliage, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -5138,7 +5138,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 1.22,
+          "gainLinear": 1.08,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -5167,13 +5167,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              -1.7,
-              -358.9,
-              74.4
+              617.0,
+              -167.5,
+              112.4
             ],
-            "colorSrgb": "#FFB547",
-            "intensityCd": 68.0,
-            "radius": 274.1,
+            "colorSrgb": "#FFBF52",
+            "intensityCd": 33.7,
+            "radius": 241.8,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -5182,13 +5182,13 @@
           {
             "id": "lantern-2",
             "loc": [
-              505.7,
-              121.3,
-              69.0
+              -290.9,
+              -421.7,
+              98.6
             ],
-            "colorSrgb": "#FFC763",
-            "intensityCd": 59.4,
-            "radius": 239.4,
+            "colorSrgb": "#FFD16A",
+            "intensityCd": 20.0,
+            "radius": 225.7,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
@@ -5201,37 +5201,37 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                958.1,
-                181.6
+                1651.0,
+                314.2
               ],
-              "radiusPx": 206.6,
+              "radiusPx": 83.2,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                1532.5,
-                610.3
+                648.1,
+                165.0
               ],
-              "radiusPx": 123.6,
+              "radiusPx": 87.3,
               "light": "lantern-2"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
             "opacity": 0.18,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#292016"
+            "colorSrgb": "#222121"
+          },
+          "wind": {
+            "ampPx": 0.34,
+            "hz": 0.24,
+            "gustHz": 0.58,
+            "gustAmp": 0.3,
+            "wavePx": 420
           }
         }
       },
@@ -5316,7 +5316,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=1.456, predSurY=66.0, 3 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.829, predSurY=54.38, 1 synced lights, wind=foliage, water=on).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -5377,7 +5377,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 1.456,
+          "gainLinear": 1.829,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -5406,46 +5406,16 @@
           {
             "id": "lantern-1",
             "loc": [
-              7.7,
-              -361.4,
-              75.1
+              147.3,
+              -421.7,
+              96.0
             ],
-            "colorSrgb": "#FFBE58",
-            "intensityCd": 68.0,
-            "radius": 390.0,
+            "colorSrgb": "#FFAB42",
+            "intensityCd": 20.0,
+            "radius": 231.6,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
-            }
-          },
-          {
-            "id": "lantern-2",
-            "loc": [
-              788.8,
-              -103.0,
-              137.0
-            ],
-            "colorSrgb": "#FFC245",
-            "intensityCd": 68.0,
-            "radius": 370.9,
-            "flicker": {
-              "amp": 0.105,
-              "hz": 4.27
-            }
-          },
-          {
-            "id": "lantern-3",
-            "loc": [
-              -518.0,
-              -398.0,
-              86.6
-            ],
-            "colorSrgb": "#FFC352",
-            "intensityCd": 68.0,
-            "radius": 370.3,
-            "flicker": {
-              "amp": 0.12,
-              "hz": 4.84
             }
           }
         ],
@@ -5455,47 +5425,48 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                968.2,
-                179.1
+                1120.8,
+                242.9
               ],
-              "radiusPx": 240.0,
+              "radiusPx": 81.1,
               "light": "lantern-1"
-            },
-            {
-              "id": "lantern-2",
-              "c0Px": [
-                1862.4,
-                353.6
-              ],
-              "radiusPx": 149.6,
-              "light": "lantern-2"
-            },
-            {
-              "id": "lantern-3",
-              "c0Px": [
-                410.8,
-                141.7
-              ],
-              "radiusPx": 149.3,
-              "light": "lantern-3"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.14,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#142614"
+            "colorSrgb": "#1B250D"
+          },
+          "wind": {
+            "ampPx": 0.36,
+            "hz": 0.24,
+            "gustHz": 0.58,
+            "gustAmp": 0.3,
+            "wavePx": 420
           }
+        },
+        "waterMask": "/Game/EnvMaps/SherwoodForest/ConceptPaste/T_SherwoodForest_ConceptWater",
+        "flow": {
+          "regions": [
+            {
+              "id": "forest-brook",
+              "rectPx": [
+                -80,
+                480,
+                2080,
+                620
+              ],
+              "velocityPx": [
+                5.0,
+                2.5
+              ],
+              "ampPx": 1.0
+            }
+          ]
         }
       },
       "mapImage": {
@@ -5569,7 +5540,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=0.802, predSurY=60.01, 5 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.309, predSurY=56.06, 3 synced lights, wind=none, water=on).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -5630,7 +5601,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 0.802,
+          "gainLinear": 1.309,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -5659,13 +5630,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              631.2,
-              51.6,
-              95.2
+              -41.2,
+              -421.7,
+              96.0
             ],
-            "colorSrgb": "#FFC34E",
-            "intensityCd": 67.0,
-            "radius": 250.9,
+            "colorSrgb": "#FFC162",
+            "intensityCd": 20.0,
+            "radius": 227.7,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -5674,13 +5645,13 @@
           {
             "id": "lantern-2",
             "loc": [
-              -256.2,
-              -348.7,
-              69.0
+              578.7,
+              41.8,
+              96.0
             ],
-            "colorSrgb": "#FFB248",
-            "intensityCd": 63.4,
-            "radius": 245.5,
+            "colorSrgb": "#FFB35F",
+            "intensityCd": 20.0,
+            "radius": 216.9,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
@@ -5689,46 +5660,16 @@
           {
             "id": "lantern-3",
             "loc": [
-              -505.7,
-              -282.8,
-              69.0
+              596.1,
+              225.0,
+              96.0
             ],
-            "colorSrgb": "#FFB13F",
-            "intensityCd": 62.6,
-            "radius": 244.3,
+            "colorSrgb": "#FFCC71",
+            "intensityCd": 24.2,
+            "radius": 214.7,
             "flicker": {
               "amp": 0.12,
               "hz": 4.84
-            }
-          },
-          {
-            "id": "lantern-4",
-            "loc": [
-              388.0,
-              -417.8,
-              95.5
-            ],
-            "colorSrgb": "#FFC455",
-            "intensityCd": 61.7,
-            "radius": 243.0,
-            "flicker": {
-              "amp": 0.09,
-              "hz": 5.41
-            }
-          },
-          {
-            "id": "lantern-5",
-            "loc": [
-              11.6,
-              -348.7,
-              71.2
-            ],
-            "colorSrgb": "#FFAD45",
-            "intensityCd": 55.8,
-            "radius": 234.1,
-            "flicker": {
-              "amp": 0.105,
-              "hz": 5.98
             }
           }
         ],
@@ -5738,65 +5679,59 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                1697.2,
-                525.6
+                914.9,
+                245.9
               ],
-              "radiusPx": 131.5,
+              "radiusPx": 70.3,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                684.6,
-                230.9
+                1516.1,
+                515.8
               ],
-              "radiusPx": 131.5,
+              "radiusPx": 63.1,
               "light": "lantern-2"
             },
             {
               "id": "lantern-3",
               "c0Px": [
-                480.9,
-                247.2
+                1684.0,
+                697.0
               ],
-              "radiusPx": 132.7,
+              "radiusPx": 55.4,
               "light": "lantern-3"
-            },
-            {
-              "id": "lantern-4",
-              "c0Px": [
-                1370.7,
-                119.7
-              ],
-              "radiusPx": 121.1,
-              "light": "lantern-4"
-            },
-            {
-              "id": "lantern-5",
-              "c0Px": [
-                972.4,
-                197.8
-              ],
-              "radiusPx": 115.5,
-              "light": "lantern-5"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.17,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#272C2E"
+            "colorSrgb": "#1C2229"
           }
+        },
+        "waterMask": "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptWater",
+        "flow": {
+          "regions": [
+            {
+              "id": "river-south",
+              "rectPx": [
+                -100,
+                720,
+                2120,
+                400
+              ],
+              "velocityPx": [
+                5.5,
+                0.4
+              ],
+              "ampPx": 1.05
+            }
+          ]
         }
       },
       "mapImage": {
@@ -5967,7 +5902,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (compact, gainLinear=1.196, predSurY=59.82, 2 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (compact, gainLinear=1.053, predSurY=62.5, 5 synced lights, wind=foliage, water=on).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -6028,7 +5963,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 1.196,
+          "gainLinear": 1.053,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -6057,13 +5992,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              665.1,
-              -78.0,
-              108.8
+              1.3,
+              -380.3,
+              105.5
             ],
-            "colorSrgb": "#FFBA3F",
-            "intensityCd": 68.0,
-            "radius": 390.0,
+            "colorSrgb": "#FFB852",
+            "intensityCd": 21.1,
+            "radius": 241.1,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -6072,16 +6007,61 @@
           {
             "id": "lantern-2",
             "loc": [
-              469.7,
-              -307.3,
-              70.8
+              -578.7,
+              280.4,
+              96.0
             ],
-            "colorSrgb": "#FFB754",
-            "intensityCd": 68.0,
-            "radius": 365.2,
+            "colorSrgb": "#FFB966",
+            "intensityCd": 20.0,
+            "radius": 236.5,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
+            }
+          },
+          {
+            "id": "lantern-3",
+            "loc": [
+              578.7,
+              268.0,
+              96.0
+            ],
+            "colorSrgb": "#FFAC64",
+            "intensityCd": 20.0,
+            "radius": 235.5,
+            "flicker": {
+              "amp": 0.12,
+              "hz": 4.84
+            }
+          },
+          {
+            "id": "lantern-4",
+            "loc": [
+              578.7,
+              -286.8,
+              96.0
+            ],
+            "colorSrgb": "#FFAE66",
+            "intensityCd": 20.0,
+            "radius": 232.4,
+            "flicker": {
+              "amp": 0.09,
+              "hz": 5.41
+            }
+          },
+          {
+            "id": "lantern-5",
+            "loc": [
+              -578.7,
+              -206.2,
+              96.0
+            ],
+            "colorSrgb": "#FFCD6F",
+            "intensityCd": 20.0,
+            "radius": 226.8,
+            "flicker": {
+              "amp": 0.105,
+              "hz": 5.98
             }
           }
         ],
@@ -6091,38 +6071,98 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                1751.0,
-                389.8
+                961.5,
+                162.1
               ],
-              "radiusPx": 240.0,
+              "radiusPx": 83.5,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                1486.5,
-                222.2
+                295.7,
+                764.8
               ],
-              "radiusPx": 148.0,
+              "radiusPx": 79.1,
               "light": "lantern-2"
+            },
+            {
+              "id": "lantern-3",
+              "c0Px": [
+                1648.8,
+                751.1
+              ],
+              "radiusPx": 83.4,
+              "light": "lantern-3"
+            },
+            {
+              "id": "lantern-4",
+              "c0Px": [
+                1581.2,
+                211.8
+              ],
+              "radiusPx": 77.6,
+              "light": "lantern-4"
+            },
+            {
+              "id": "lantern-5",
+              "c0Px": [
+                415.6,
+                282.1
+              ],
+              "radiusPx": 68.1,
+              "light": "lantern-5"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.12,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#21221A"
+            "colorSrgb": "#102433"
+          },
+          "wind": {
+            "ampPx": 0.36,
+            "hz": 0.24,
+            "gustHz": 0.58,
+            "gustAmp": 0.3,
+            "wavePx": 420
           }
+        },
+        "waterMask": "/Game/EnvMaps/AzuchiCastle/ConceptPaste/T_AzuchiCastle_ConceptWater",
+        "flow": {
+          "regions": [
+            {
+              "id": "water-south",
+              "rectPx": [
+                -180,
+                700,
+                2280,
+                440
+              ],
+              "velocityPx": [
+                4.0,
+                1.0
+              ],
+              "ampPx": 1.1
+            },
+            {
+              "id": "water-flanks",
+              "rectPx": [
+                -180,
+                120,
+                2280,
+                760
+              ],
+              "velocityPx": [
+                1.8,
+                3.1
+              ],
+              "ampPx": 0.95
+            }
+          ]
         }
       }
     },
@@ -6228,7 +6268,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=0.56, predSurY=66.0, 2 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.126, predSurY=62.49, 5 synced lights, wind=none, water=on).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -6289,7 +6329,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 0.56,
+          "gainLinear": 1.126,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -6318,13 +6358,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              735.6,
-              -135.5,
-              131.0
+              2.7,
+              425.9,
+              96.0
             ],
-            "colorSrgb": "#FFA649",
-            "intensityCd": 68.0,
-            "radius": 390.0,
+            "colorSrgb": "#FFC85B",
+            "intensityCd": 20.5,
+            "radius": 249.6,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -6333,16 +6373,61 @@
           {
             "id": "lantern-2",
             "loc": [
-              -445.7,
-              -393.6,
-              85.0
+              389.7,
+              421.7,
+              96.0
             ],
-            "colorSrgb": "#FFA94E",
-            "intensityCd": 68.0,
-            "radius": 390.0,
+            "colorSrgb": "#FFC960",
+            "intensityCd": 20.0,
+            "radius": 248.6,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
+            }
+          },
+          {
+            "id": "lantern-3",
+            "loc": [
+              -388.0,
+              418.1,
+              96.0
+            ],
+            "colorSrgb": "#FFC662",
+            "intensityCd": 20.0,
+            "radius": 248.6,
+            "flicker": {
+              "amp": 0.12,
+              "hz": 4.84
+            }
+          },
+          {
+            "id": "lantern-4",
+            "loc": [
+              645.3,
+              3.9,
+              123.3
+            ],
+            "colorSrgb": "#FFB143",
+            "intensityCd": 46.6,
+            "radius": 242.7,
+            "flicker": {
+              "amp": 0.09,
+              "hz": 5.41
+            }
+          },
+          {
+            "id": "lantern-5",
+            "loc": [
+              -642.0,
+              75.9,
+              121.7
+            ],
+            "colorSrgb": "#FFA534",
+            "intensityCd": 44.9,
+            "radius": 241.3,
+            "flicker": {
+              "amp": 0.105,
+              "hz": 5.98
             }
           }
         ],
@@ -6352,38 +6437,91 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                1794.1,
-                329.0
+                963.4,
+                914.0
               ],
-              "radiusPx": 240.0,
+              "radiusPx": 96.3,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                487.3,
-                146.3
+                1454.6,
+                899.3
               ],
-              "radiusPx": 240.0,
+              "radiusPx": 96.7,
               "light": "lantern-2"
+            },
+            {
+              "id": "lantern-3",
+              "c0Px": [
+                467.0,
+                905.2
+              ],
+              "radiusPx": 96.6,
+              "light": "lantern-3"
+            },
+            {
+              "id": "lantern-4",
+              "c0Px": [
+                1712.4,
+                461.3
+              ],
+              "radiusPx": 91.7,
+              "light": "lantern-4"
+            },
+            {
+              "id": "lantern-5",
+              "c0Px": [
+                199.8,
+                531.0
+              ],
+              "radiusPx": 100.3,
+              "light": "lantern-5"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.1,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#2B2317"
+            "colorSrgb": "#1B2417"
           }
+        },
+        "waterMask": "/Game/EnvMaps/Venice/ConceptPaste/T_Venice_ConceptWater",
+        "flow": {
+          "regions": [
+            {
+              "id": "water-south",
+              "rectPx": [
+                -180,
+                700,
+                2280,
+                440
+              ],
+              "velocityPx": [
+                4.5,
+                1.2
+              ],
+              "ampPx": 1.1
+            },
+            {
+              "id": "water-flanks",
+              "rectPx": [
+                -180,
+                120,
+                2280,
+                760
+              ],
+              "velocityPx": [
+                2.02,
+                3.42
+              ],
+              "ampPx": 0.95
+            }
+          ]
         }
       }
     },
@@ -6495,7 +6633,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=1.139, predSurY=51.27, 5 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.883, predSurY=62.5, 2 synced lights, wind=none, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -6556,7 +6694,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 1.139,
+          "gainLinear": 1.883,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -6585,13 +6723,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              -384.8,
-              421.7,
-              96.0
+              -104.7,
+              -421.7,
+              112.4
             ],
-            "colorSrgb": "#FFC15A",
-            "intensityCd": 20.0,
-            "radius": 236.6,
+            "colorSrgb": "#FFC965",
+            "intensityCd": 22.4,
+            "radius": 251.8,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -6600,61 +6738,16 @@
           {
             "id": "lantern-2",
             "loc": [
-              379.8,
-              421.7,
-              96.0
+              102.8,
+              -421.7,
+              113.0
             ],
-            "colorSrgb": "#FFC15C",
-            "intensityCd": 20.0,
-            "radius": 235.8,
+            "colorSrgb": "#FFC965",
+            "intensityCd": 22.6,
+            "radius": 250.5,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
-            }
-          },
-          {
-            "id": "lantern-3",
-            "loc": [
-              267.1,
-              -470.6,
-              153.5
-            ],
-            "colorSrgb": "#FFBA60",
-            "intensityCd": 43.4,
-            "radius": 228.2,
-            "flicker": {
-              "amp": 0.12,
-              "hz": 4.84
-            }
-          },
-          {
-            "id": "lantern-4",
-            "loc": [
-              -761.7,
-              -38.7,
-              156.2
-            ],
-            "colorSrgb": "#FFB755",
-            "intensityCd": 43.3,
-            "radius": 228.1,
-            "flicker": {
-              "amp": 0.09,
-              "hz": 5.41
-            }
-          },
-          {
-            "id": "lantern-5",
-            "loc": [
-              -278.1,
-              -469.7,
-              153.5
-            ],
-            "colorSrgb": "#FFBB62",
-            "intensityCd": 42.7,
-            "radius": 227.1,
-            "flicker": {
-              "amp": 0.105,
-              "hz": 5.98
             }
           }
         ],
@@ -6664,64 +6757,30 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                473.2,
-                884.0
+                848.1,
+                126.7
               ],
-              "radiusPx": 127.8,
+              "radiusPx": 117.1,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                1440.4,
-                884.1
+                1069.9,
+                125.9
               ],
-              "radiusPx": 126.2,
+              "radiusPx": 114.5,
               "light": "lantern-2"
-            },
-            {
-              "id": "lantern-3",
-              "c0Px": [
-                1244.4,
-                35.7
-              ],
-              "radiusPx": 113.4,
-              "light": "lantern-3"
-            },
-            {
-              "id": "lantern-4",
-              "c0Px": [
-                71.1,
-                398.4
-              ],
-              "radiusPx": 113.6,
-              "light": "lantern-4"
-            },
-            {
-              "id": "lantern-5",
-              "c0Px": [
-                663.8,
-                36.4
-              ],
-              "radiusPx": 112.2,
-              "light": "lantern-5"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.08,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#331D1C"
+            "colorSrgb": "#282019"
           }
         }
       }
@@ -6825,7 +6884,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (compact, gainLinear=0.856, predSurY=52.69, 2 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (compact, gainLinear=0.694, predSurY=58.64, 5 synced lights, wind=foliage, water=on).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -6886,7 +6945,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 0.856,
+          "gainLinear": 0.583,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -6915,13 +6974,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              -24.7,
-              -307.3,
-              71.6
+              -228.6,
+              -380.3,
+              107.5
             ],
-            "colorSrgb": "#FFC160",
-            "intensityCd": 68.0,
-            "radius": 275.0,
+            "colorSrgb": "#FFC76B",
+            "intensityCd": 21.5,
+            "radius": 250.9,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -6930,16 +6989,61 @@
           {
             "id": "lantern-2",
             "loc": [
-              -657.8,
-              61.5,
-              105.8
+              580.3,
+              128.3,
+              98.4
             ],
-            "colorSrgb": "#FFB54E",
-            "intensityCd": 68.0,
-            "radius": 274.9,
+            "colorSrgb": "#FFCA6C",
+            "intensityCd": 20.3,
+            "radius": 249.0,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
+            }
+          },
+          {
+            "id": "lantern-3",
+            "loc": [
+              209.1,
+              -380.3,
+              96.0
+            ],
+            "colorSrgb": "#FFBA57",
+            "intensityCd": 20.0,
+            "radius": 248.8,
+            "flicker": {
+              "amp": 0.12,
+              "hz": 4.84
+            }
+          },
+          {
+            "id": "lantern-4",
+            "loc": [
+              -578.7,
+              8.1,
+              96.0
+            ],
+            "colorSrgb": "#FFC352",
+            "intensityCd": 20.0,
+            "radius": 230.7,
+            "flicker": {
+              "amp": 0.09,
+              "hz": 5.41
+            }
+          },
+          {
+            "id": "lantern-5",
+            "loc": [
+              578.7,
+              1.8,
+              96.0
+            ],
+            "colorSrgb": "#FFB94D",
+            "intensityCd": 20.0,
+            "radius": 230.6,
+            "flicker": {
+              "amp": 0.105,
+              "hz": 5.98
             }
           }
         ],
@@ -6949,38 +7053,84 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                932.3,
-                216.0
+                703.4,
+                156.2
               ],
-              "radiusPx": 218.3,
+              "radiusPx": 106.7,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                153.3,
-                527.4
+                1681.1,
+                600.5
               ],
-              "radiusPx": 218.1,
+              "radiusPx": 106.4,
               "light": "lantern-2"
+            },
+            {
+              "id": "lantern-3",
+              "c0Px": [
+                1195.8,
+                197.8
+              ],
+              "radiusPx": 108.2,
+              "light": "lantern-3"
+            },
+            {
+              "id": "lantern-4",
+              "c0Px": [
+                345.1,
+                481.5
+              ],
+              "radiusPx": 76.8,
+              "light": "lantern-4"
+            },
+            {
+              "id": "lantern-5",
+              "c0Px": [
+                1540.4,
+                475.4
+              ],
+              "radiusPx": 74.5,
+              "light": "lantern-5"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.16,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#142521"
+            "colorSrgb": "#17232C"
+          },
+          "wind": {
+            "ampPx": 0.32,
+            "hz": 0.24,
+            "gustHz": 0.58,
+            "gustAmp": 0.3,
+            "wavePx": 420
           }
+        },
+        "waterMask": "/Game/EnvMaps/Yukon/ConceptPaste/T_Yukon_ConceptWater",
+        "flow": {
+          "regions": [
+            {
+              "id": "river-south",
+              "rectPx": [
+                -100,
+                720,
+                2120,
+                400
+              ],
+              "velocityPx": [
+                8.0,
+                0.6
+              ],
+              "ampPx": 1.05
+            }
+          ]
         }
       }
     },
@@ -7083,7 +7233,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (compact, gainLinear=0.328, predSurY=54.9, 2 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (compact, gainLinear=0.649, predSurY=62.51, 3 synced lights, wind=foliage, water=on).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -7144,7 +7294,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 0.328,
+          "gainLinear": 0.649,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -7173,13 +7323,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              344.0,
-              402.0,
-              96.0
+              401.2,
+              -380.3,
+              107.5
             ],
-            "colorSrgb": "#FFBC60",
-            "intensityCd": 25.4,
-            "radius": 260.0,
+            "colorSrgb": "#FFCD5D",
+            "intensityCd": 21.5,
+            "radius": 241.1,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -7188,16 +7338,31 @@
           {
             "id": "lantern-2",
             "loc": [
-              -320.7,
+              -334.8,
               -380.3,
-              96.0
+              110.3
             ],
-            "colorSrgb": "#FFAC34",
-            "intensityCd": 20.0,
-            "radius": 252.7,
+            "colorSrgb": "#FFCA59",
+            "intensityCd": 22.0,
+            "radius": 233.1,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
+            }
+          },
+          {
+            "id": "lantern-3",
+            "loc": [
+              578.7,
+              20.8,
+              96.0
+            ],
+            "colorSrgb": "#FFA641",
+            "intensityCd": 20.0,
+            "radius": 232.2,
+            "flicker": {
+              "amp": 0.12,
+              "hz": 4.84
             }
           }
         ],
@@ -7207,38 +7372,66 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                1416.3,
-                903.7
+                1410.4,
+                156.9
               ],
-              "radiusPx": 240.0,
+              "radiusPx": 86.1,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                595.9,
-                224.2
+                584.4,
+                149.4
               ],
-              "radiusPx": 169.9,
+              "radiusPx": 80.7,
               "light": "lantern-2"
+            },
+            {
+              "id": "lantern-3",
+              "c0Px": [
+                1580.5,
+                493.9
+              ],
+              "radiusPx": 77.5,
+              "light": "lantern-3"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.16,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#21272E"
+            "colorSrgb": "#1C222C"
+          },
+          "wind": {
+            "ampPx": 0.3,
+            "hz": 0.24,
+            "gustHz": 0.58,
+            "gustAmp": 0.3,
+            "wavePx": 420
           }
+        },
+        "waterMask": "/Game/EnvMaps/Yukon1900/ConceptPaste/T_Yukon1900_ConceptWater",
+        "flow": {
+          "regions": [
+            {
+              "id": "river-south",
+              "rectPx": [
+                -100,
+                720,
+                2120,
+                400
+              ],
+              "velocityPx": [
+                7.5,
+                0.6
+              ],
+              "ampPx": 1.05
+            }
+          ]
         }
       }
     },
@@ -7341,7 +7534,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (compact, gainLinear=0.662, predSurY=65.99, 4 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (compact, gainLinear=0.75, predSurY=59.96, 4 synced lights, wind=none, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -7402,7 +7595,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 0.662,
+          "gainLinear": 0.75,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -7431,13 +7624,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              330.3,
-              -340.2,
-              80.2
+              -578.7,
+              36.3,
+              96.0
             ],
-            "colorSrgb": "#FFC75C",
-            "intensityCd": 68.0,
-            "radius": 390.0,
+            "colorSrgb": "#FFAD45",
+            "intensityCd": 20.0,
+            "radius": 241.9,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -7446,13 +7639,13 @@
           {
             "id": "lantern-2",
             "loc": [
-              -336.4,
-              -340.4,
-              80.6
+              578.7,
+              165.1,
+              96.0
             ],
-            "colorSrgb": "#FFC35B",
-            "intensityCd": 68.0,
-            "radius": 220.0,
+            "colorSrgb": "#FFB059",
+            "intensityCd": 20.0,
+            "radius": 239.7,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
@@ -7461,13 +7654,13 @@
           {
             "id": "lantern-3",
             "loc": [
-              -533.0,
-              17.0,
-              70.2
+              -6.0,
+              -380.3,
+              122.3
             ],
-            "colorSrgb": "#FFC057",
-            "intensityCd": 68.0,
-            "radius": 384.1,
+            "colorSrgb": "#FFC96D",
+            "intensityCd": 24.6,
+            "radius": 232.3,
             "flicker": {
               "amp": 0.12,
               "hz": 4.84
@@ -7476,13 +7669,13 @@
           {
             "id": "lantern-4",
             "loc": [
-              -505.7,
-              211.6,
-              69.0
+              -234.1,
+              -380.3,
+              96.0
             ],
-            "colorSrgb": "#FFC354",
-            "intensityCd": 68.0,
-            "radius": 374.4,
+            "colorSrgb": "#FFA94D",
+            "intensityCd": 20.0,
+            "radius": 223.5,
             "flicker": {
               "amp": 0.09,
               "hz": 5.41
@@ -7495,55 +7688,48 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                1327.9,
-                178.4
+                285.6,
+                509.3
               ],
-              "radiusPx": 215.7,
+              "radiusPx": 101.4,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                585.4,
-                177.9
+                1600.3,
+                640.4
               ],
-              "radiusPx": 218.4,
+              "radiusPx": 96.9,
               "light": "lantern-2"
             },
             {
               "id": "lantern-3",
               "c0Px": [
-                320.4,
-                508.4
+                953.3,
+                119.8
               ],
-              "radiusPx": 178.9,
+              "radiusPx": 74.2,
               "light": "lantern-3"
             },
             {
               "id": "lantern-4",
               "c0Px": [
-                339.0,
-                707.8
+                692.4,
+                252.7
               ],
-              "radiusPx": 160.5,
+              "radiusPx": 69.3,
               "light": "lantern-4"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.12,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#17232B"
+            "colorSrgb": "#192329"
           }
         }
       }
@@ -7650,7 +7836,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=0.4, predSurY=57.33, 5 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=0.629, predSurY=62.5, 4 synced lights, wind=foliage, water=on).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -7711,7 +7897,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 0.4,
+          "gainLinear": 0.629,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -7740,13 +7926,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              213.5,
-              -428.3,
-              130.8
+              578.7,
+              133.9,
+              96.0
             ],
-            "colorSrgb": "#FFAB36",
-            "intensityCd": 28.3,
-            "radius": 260.0,
+            "colorSrgb": "#FFCA51",
+            "intensityCd": 20.0,
+            "radius": 250.6,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -7755,13 +7941,13 @@
           {
             "id": "lantern-2",
             "loc": [
-              -216.4,
-              -428.6,
-              131.5
+              -579.9,
+              383.1,
+              96.0
             ],
-            "colorSrgb": "#FFA935",
-            "intensityCd": 28.5,
-            "radius": 260.0,
+            "colorSrgb": "#FFCD5B",
+            "intensityCd": 25.5,
+            "radius": 246.3,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
@@ -7770,13 +7956,13 @@
           {
             "id": "lantern-3",
             "loc": [
-              111.8,
-              454.8,
+              585.0,
+              381.9,
               96.0
             ],
-            "colorSrgb": "#FFAE51",
-            "intensityCd": 29.0,
-            "radius": 251.6,
+            "colorSrgb": "#FFCB58",
+            "intensityCd": 26.6,
+            "radius": 246.1,
             "flicker": {
               "amp": 0.12,
               "hz": 4.84
@@ -7785,31 +7971,16 @@
           {
             "id": "lantern-4",
             "loc": [
-              767.8,
-              -255.9,
-              156.9
+              -1.4,
+              -421.7,
+              114.3
             ],
-            "colorSrgb": "#FFA64A",
-            "intensityCd": 52.0,
-            "radius": 249.2,
+            "colorSrgb": "#FFCB57",
+            "intensityCd": 22.8,
+            "radius": 238.4,
             "flicker": {
               "amp": 0.09,
               "hz": 5.41
-            }
-          },
-          {
-            "id": "lantern-5",
-            "loc": [
-              -629.6,
-              207.1,
-              103.3
-            ],
-            "colorSrgb": "#FFB650",
-            "intensityCd": 36.5,
-            "radius": 246.3,
-            "flicker": {
-              "amp": 0.105,
-              "hz": 5.98
             }
           }
         ],
@@ -7819,65 +7990,75 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                1187.8,
-                85.5
+                1610.2,
+                605.0
               ],
-              "radiusPx": 240.0,
+              "radiusPx": 102.8,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                729.0,
-                84.8
+                229.2,
+                866.1
               ],
-              "radiusPx": 240.0,
+              "radiusPx": 91.5,
               "light": "lantern-2"
             },
             {
               "id": "lantern-3",
               "c0Px": [
-                1103.3,
-                947.0
+                1697.0,
+                864.8
               ],
-              "radiusPx": 224.8,
+              "radiusPx": 90.2,
               "light": "lantern-3"
             },
             {
               "id": "lantern-4",
               "c0Px": [
-                1815.4,
-                206.2
+                958.5,
+                122.3
               ],
-              "radiusPx": 213.3,
+              "radiusPx": 80.7,
               "light": "lantern-4"
-            },
-            {
-              "id": "lantern-5",
-              "c0Px": [
-                196.6,
-                673.8
-              ],
-              "radiusPx": 176.1,
-              "light": "lantern-5"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.13,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#37291B"
+            "colorSrgb": "#232712"
+          },
+          "wind": {
+            "ampPx": 0.34,
+            "hz": 0.24,
+            "gustHz": 0.58,
+            "gustAmp": 0.3,
+            "wavePx": 420
           }
+        },
+        "waterMask": "/Game/EnvMaps/HangingGardens/ConceptPaste/T_HangingGardens_ConceptWater",
+        "flow": {
+          "regions": [
+            {
+              "id": "garden-cascade",
+              "rectPx": [
+                -80,
+                40,
+                2080,
+                1040
+              ],
+              "velocityPx": [
+                0.8,
+                11.0
+              ],
+              "ampPx": 1.15
+            }
+          ]
         }
       }
     },
@@ -7980,7 +8161,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (compact, gainLinear=1.716, predSurY=57.31, 5 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (compact, gainLinear=2.5, predSurY=55.11, 5 synced lights, wind=none, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -8041,7 +8222,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 1.716,
+          "gainLinear": 2.5,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -8070,13 +8251,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              -447.5,
-              -407.3,
-              111.4
+              191.0,
+              -380.3,
+              96.0
             ],
-            "colorSrgb": "#FFBA4D",
-            "intensityCd": 68.0,
-            "radius": 381.3,
+            "colorSrgb": "#FFC554",
+            "intensityCd": 20.0,
+            "radius": 245.0,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -8085,13 +8266,13 @@
           {
             "id": "lantern-2",
             "loc": [
-              457.4,
-              -406.3,
-              110.7
+              -183.1,
+              -380.3,
+              96.0
             ],
-            "colorSrgb": "#FFB84B",
-            "intensityCd": 68.0,
-            "radius": 378.4,
+            "colorSrgb": "#FFC151",
+            "intensityCd": 20.0,
+            "radius": 244.5,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
@@ -8100,13 +8281,13 @@
           {
             "id": "lantern-3",
             "loc": [
-              189.2,
-              -400.0,
-              106.8
+              362.2,
+              -380.3,
+              96.0
             ],
-            "colorSrgb": "#FFC55E",
-            "intensityCd": 68.0,
-            "radius": 372.5,
+            "colorSrgb": "#FFB439",
+            "intensityCd": 20.0,
+            "radius": 233.7,
             "flicker": {
               "amp": 0.12,
               "hz": 4.84
@@ -8115,13 +8296,13 @@
           {
             "id": "lantern-4",
             "loc": [
-              -184.9,
-              -399.9,
-              107.5
+              -578.7,
+              62.0,
+              97.8
             ],
-            "colorSrgb": "#FFC75F",
-            "intensityCd": 68.0,
-            "radius": 371.0,
+            "colorSrgb": "#FFBC46",
+            "intensityCd": 20.0,
+            "radius": 232.7,
             "flicker": {
               "amp": 0.09,
               "hz": 5.41
@@ -8130,13 +8311,13 @@
           {
             "id": "lantern-5",
             "loc": [
-              516.9,
-              -44.8,
-              69.1
+              -358.2,
+              -380.3,
+              108.1
             ],
-            "colorSrgb": "#FFBD4B",
-            "intensityCd": 68.0,
-            "radius": 370.8,
+            "colorSrgb": "#FFC353",
+            "intensityCd": 21.6,
+            "radius": 229.8,
             "flicker": {
               "amp": 0.105,
               "hz": 5.98
@@ -8149,64 +8330,57 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                463.9,
-                99.3
+                1178.6,
+                257.1
               ],
-              "radiusPx": 188.3,
+              "radiusPx": 96.0,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                1467.0,
-                100.6
+                750.5,
+                255.9
               ],
-              "radiusPx": 185.2,
+              "radiusPx": 97.6,
               "light": "lantern-2"
             },
             {
               "id": "lantern-3",
               "c0Px": [
-                1169.7,
-                108.9
+                1373.2,
+                244.4
               ],
-              "radiusPx": 159.2,
+              "radiusPx": 75.9,
               "light": "lantern-3"
             },
             {
               "id": "lantern-4",
               "c0Px": [
-                755.0,
-                108.4
+                262.7,
+                533.5
               ],
-              "radiusPx": 153.8,
+              "radiusPx": 74.4,
               "light": "lantern-4"
             },
             {
               "id": "lantern-5",
               "c0Px": [
-                1571.5,
-                449.7
+                557.9,
+                156.1
               ],
-              "radiusPx": 157.8,
+              "radiusPx": 67.3,
               "light": "lantern-5"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.16,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#11160D"
+            "colorSrgb": "#1B2324"
           }
         }
       }
@@ -8307,7 +8481,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (compact, gainLinear=1.259, predSurY=65.99, 2 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (compact, gainLinear=3.4, predSurY=53.46, 3 synced lights, wind=foliage, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -8368,7 +8542,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 1.259,
+          "gainLinear": 3.4,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -8397,13 +8571,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              -420.7,
-              -422.8,
-              119.9
+              -2.5,
+              -380.3,
+              96.0
             ],
-            "colorSrgb": "#FFAD48",
-            "intensityCd": 68.0,
-            "radius": 378.1,
+            "colorSrgb": "#FFCB6C",
+            "intensityCd": 20.0,
+            "radius": 221.2,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -8412,16 +8586,31 @@
           {
             "id": "lantern-2",
             "loc": [
-              676.6,
-              -142.1,
-              113.4
+              -341.6,
+              -380.3,
+              98.9
             ],
-            "colorSrgb": "#FFAE2F",
-            "intensityCd": 68.0,
-            "radius": 376.9,
+            "colorSrgb": "#FFAF62",
+            "intensityCd": 20.0,
+            "radius": 220.6,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
+            }
+          },
+          {
+            "id": "lantern-3",
+            "loc": [
+              342.3,
+              -380.3,
+              98.9
+            ],
+            "colorSrgb": "#FFAF66",
+            "intensityCd": 20.0,
+            "radius": 220.5,
+            "flicker": {
+              "amp": 0.12,
+              "hz": 4.84
             }
           }
         ],
@@ -8431,37 +8620,46 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                494.0,
-                80.2
+                957.2,
+                233.3
               ],
-              "radiusPx": 182.2,
+              "radiusPx": 62.7,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                1754.5,
-                327.0
+                575.5,
+                183.5
               ],
-              "radiusPx": 170.8,
+              "radiusPx": 59.9,
               "light": "lantern-2"
+            },
+            {
+              "id": "lantern-3",
+              "c0Px": [
+                1345.2,
+                183.3
+              ],
+              "radiusPx": 59.9,
+              "light": "lantern-3"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.17,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#0F2816"
+            "colorSrgb": "#152611"
+          },
+          "wind": {
+            "ampPx": 0.36,
+            "hz": 0.24,
+            "gustHz": 0.58,
+            "gustAmp": 0.3,
+            "wavePx": 420
           }
         }
       }
@@ -8562,7 +8760,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (compact, gainLinear=0.903, predSurY=53.87, 2 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (compact, gainLinear=0.907, predSurY=53.99, 2 synced lights, wind=foliage, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -8623,7 +8821,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 0.903,
+          "gainLinear": 0.907,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -8652,13 +8850,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              644.9,
-              -67.9,
-              101.2
+              638.7,
+              -52.4,
+              121.2
             ],
-            "colorSrgb": "#FFBB5D",
-            "intensityCd": 68.0,
-            "radius": 259.7,
+            "colorSrgb": "#FFBD5E",
+            "intensityCd": 43.5,
+            "radius": 249.6,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -8667,13 +8865,13 @@
           {
             "id": "lantern-2",
             "loc": [
-              -549.4,
-              177.0,
-              70.6
+              -578.7,
+              193.1,
+              96.0
             ],
-            "colorSrgb": "#FFBD40",
-            "intensityCd": 65.9,
-            "radius": 249.3,
+            "colorSrgb": "#FFC246",
+            "intensityCd": 20.0,
+            "radius": 241.1,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
@@ -8686,37 +8884,37 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                1726.9,
-                404.8
+                1727.0,
+                405.0
               ],
-              "radiusPx": 156.0,
+              "radiusPx": 100.8,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                275.9,
-                670.1
+                275.6,
+                670.0
               ],
-              "radiusPx": 136.0,
+              "radiusPx": 85.3,
               "light": "lantern-2"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
             "opacity": 0.18,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
             "colorSrgb": "#112624"
+          },
+          "wind": {
+            "ampPx": 0.36,
+            "hz": 0.24,
+            "gustHz": 0.58,
+            "gustAmp": 0.3,
+            "wavePx": 420
           }
         }
       }
@@ -8820,7 +9018,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=1.96, predSurY=60.01, 2 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=2.5, predSurY=48.42, 5 synced lights, wind=none, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -8881,7 +9079,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 1.96,
+          "gainLinear": 2.5,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -8910,13 +9108,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              603.9,
-              215.0,
-              75.7
+              113.7,
+              -421.7,
+              98.2
             ],
-            "colorSrgb": "#FFC771",
-            "intensityCd": 49.2,
-            "radius": 224.5,
+            "colorSrgb": "#FFC268",
+            "intensityCd": 20.0,
+            "radius": 225.0,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -8925,16 +9123,61 @@
           {
             "id": "lantern-2",
             "loc": [
-              592.9,
-              -2.9,
-              82.5
+              -578.7,
+              64.8,
+              96.0
             ],
-            "colorSrgb": "#FFCB78",
-            "intensityCd": 44.9,
-            "radius": 218.7,
+            "colorSrgb": "#FFA254",
+            "intensityCd": 20.0,
+            "radius": 224.9,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
+            }
+          },
+          {
+            "id": "lantern-3",
+            "loc": [
+              578.7,
+              74.4,
+              98.3
+            ],
+            "colorSrgb": "#FFAF61",
+            "intensityCd": 20.0,
+            "radius": 224.4,
+            "flicker": {
+              "amp": 0.12,
+              "hz": 4.84
+            }
+          },
+          {
+            "id": "lantern-4",
+            "loc": [
+              -376.8,
+              -421.7,
+              118.7
+            ],
+            "colorSrgb": "#FFBD61",
+            "intensityCd": 23.8,
+            "radius": 221.0,
+            "flicker": {
+              "amp": 0.09,
+              "hz": 5.41
+            }
+          },
+          {
+            "id": "lantern-5",
+            "loc": [
+              408.2,
+              -421.7,
+              100.9
+            ],
+            "colorSrgb": "#FFAF55",
+            "intensityCd": 20.3,
+            "radius": 218.9,
+            "flicker": {
+              "amp": 0.105,
+              "hz": 5.98
             }
           }
         ],
@@ -8944,37 +9187,57 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                1687.0,
-                699.7
+                1082.0,
+                166.7
               ],
-              "radiusPx": 112.0,
+              "radiusPx": 65.7,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                1641.6,
-                482.9
+                343.7,
+                537.6
               ],
-              "radiusPx": 107.6,
+              "radiusPx": 68.2,
               "light": "lantern-2"
+            },
+            {
+              "id": "lantern-3",
+              "c0Px": [
+                1633.5,
+                545.4
+              ],
+              "radiusPx": 63.6,
+              "light": "lantern-3"
+            },
+            {
+              "id": "lantern-4",
+              "c0Px": [
+                557.5,
+                111.9
+              ],
+              "radiusPx": 62.3,
+              "light": "lantern-4"
+            },
+            {
+              "id": "lantern-5",
+              "c0Px": [
+                1397.5,
+                158.3
+              ],
+              "radiusPx": 62.1,
+              "light": "lantern-5"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.16,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#251F2E"
+            "colorSrgb": "#2F1D1D"
           }
         }
       }
@@ -9078,7 +9341,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=0.546, predSurY=65.99, 2 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.215, predSurY=62.51, 2 synced lights, wind=none, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -9139,7 +9402,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 0.546,
+          "gainLinear": 1.215,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -9168,13 +9431,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              -602.2,
-              415.4,
-              68.6
+              333.3,
+              -421.7,
+              120.0
             ],
-            "colorSrgb": "#FFC879",
-            "intensityCd": 68.0,
-            "radius": 390.0,
+            "colorSrgb": "#FFAF46",
+            "intensityCd": 24.0,
+            "radius": 224.1,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -9183,13 +9446,13 @@
           {
             "id": "lantern-2",
             "loc": [
-              516.3,
-              -192.9,
-              69.1
+              -9.2,
+              -421.7,
+              113.0
             ],
-            "colorSrgb": "#FFBE4E",
-            "intensityCd": 68.0,
-            "radius": 363.5,
+            "colorSrgb": "#FFB440",
+            "intensityCd": 22.6,
+            "radius": 223.6,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
@@ -9202,37 +9465,30 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                202.4,
-                918.6
+                1316.0,
+                109.1
               ],
-              "radiusPx": 240.0,
+              "radiusPx": 66.0,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                1527.8,
-                322.6
+                950.2,
+                126.4
               ],
-              "radiusPx": 138.4,
+              "radiusPx": 66.5,
               "light": "lantern-2"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.16,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#2A2B33"
+            "colorSrgb": "#15223E"
           }
         }
       }
@@ -9333,7 +9589,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=1.145, predSurY=66.01, 4 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=2.229, predSurY=53.68, 2 synced lights, wind=none, water=on).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -9394,7 +9650,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 1.145,
+          "gainLinear": 1.917,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -9423,13 +9679,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              -576.3,
-              -357.0,
-              79.0
+              -0.4,
+              -421.7,
+              121.3
             ],
-            "colorSrgb": "#FFB75B",
-            "intensityCd": 68.0,
-            "radius": 390.0,
+            "colorSrgb": "#FFC868",
+            "intensityCd": 24.3,
+            "radius": 245.2,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -9438,46 +9694,16 @@
           {
             "id": "lantern-2",
             "loc": [
-              -232.7,
-              -411.8,
-              93.0
+              -578.7,
+              116.7,
+              96.0
             ],
-            "colorSrgb": "#FFC772",
-            "intensityCd": 68.0,
-            "radius": 386.3,
+            "colorSrgb": "#FFC765",
+            "intensityCd": 20.0,
+            "radius": 233.6,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
-            }
-          },
-          {
-            "id": "lantern-3",
-            "loc": [
-              637.2,
-              46.1,
-              97.6
-            ],
-            "colorSrgb": "#FFCE6A",
-            "intensityCd": 68.0,
-            "radius": 375.2,
-            "flicker": {
-              "amp": 0.12,
-              "hz": 4.84
-            }
-          },
-          {
-            "id": "lantern-4",
-            "loc": [
-              298.3,
-              -361.9,
-              75.1
-            ],
-            "colorSrgb": "#FFB238",
-            "intensityCd": 68.0,
-            "radius": 366.5,
-            "flicker": {
-              "amp": 0.09,
-              "hz": 5.41
             }
           }
         ],
@@ -9487,56 +9713,64 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                345.3,
-                179.8
+                959.6,
+                107.3
               ],
-              "radiusPx": 213.4,
+              "radiusPx": 87.8,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                713.5,
-                126.2
+                338.3,
+                588.1
               ],
-              "radiusPx": 200.1,
+              "radiusPx": 73.3,
               "light": "lantern-2"
-            },
-            {
-              "id": "lantern-3",
-              "c0Px": [
-                1703.8,
-                518.7
-              ],
-              "radiusPx": 156.7,
-              "light": "lantern-3"
-            },
-            {
-              "id": "lantern-4",
-              "c0Px": [
-                1277.5,
-                178.7
-              ],
-              "radiusPx": 145.8,
-              "light": "lantern-4"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.13,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#272B36"
+            "colorSrgb": "#11233C"
           }
+        },
+        "waterMask": "/Game/EnvMaps/NavyPier/ConceptPaste/T_NavyPier_ConceptWater",
+        "flow": {
+          "regions": [
+            {
+              "id": "water-south",
+              "rectPx": [
+                -180,
+                700,
+                2280,
+                440
+              ],
+              "velocityPx": [
+                5.5,
+                1.4
+              ],
+              "ampPx": 1.1
+            },
+            {
+              "id": "water-flanks",
+              "rectPx": [
+                -180,
+                120,
+                2280,
+                760
+              ],
+              "velocityPx": [
+                2.48,
+                3.74
+              ],
+              "ampPx": 0.95
+            }
+          ]
         }
       }
     },
@@ -9639,7 +9873,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=1.48, predSurY=49.63, 2 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=2.437, predSurY=50.71, 5 synced lights, wind=none, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -9700,7 +9934,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 1.56,
+          "gainLinear": 2.437,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -9729,13 +9963,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              11.5,
-              -430.5,
-              132.2
+              -6.6,
+              -421.7,
+              109.4
             ],
-            "colorSrgb": "#FFBC64",
-            "intensityCd": 29.2,
-            "radius": 260.0,
+            "colorSrgb": "#FFB342",
+            "intensityCd": 21.9,
+            "radius": 252.7,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -9744,16 +9978,61 @@
           {
             "id": "lantern-2",
             "loc": [
-              578.7,
-              73.8,
+              -578.7,
+              354.5,
               96.0
             ],
-            "colorSrgb": "#FFB340",
-            "intensityCd": 20.0,
-            "radius": 257.9,
+            "colorSrgb": "#FFBE30",
+            "intensityCd": 21.5,
+            "radius": 244.4,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
+            }
+          },
+          {
+            "id": "lantern-3",
+            "loc": [
+              -55.7,
+              420.5,
+              96.0
+            ],
+            "colorSrgb": "#FFA45B",
+            "intensityCd": 20.0,
+            "radius": 242.6,
+            "flicker": {
+              "amp": 0.12,
+              "hz": 4.84
+            }
+          },
+          {
+            "id": "lantern-4",
+            "loc": [
+              -578.7,
+              174.9,
+              96.0
+            ],
+            "colorSrgb": "#FFBC2D",
+            "intensityCd": 20.0,
+            "radius": 237.5,
+            "flicker": {
+              "amp": 0.09,
+              "hz": 5.41
+            }
+          },
+          {
+            "id": "lantern-5",
+            "loc": [
+              578.7,
+              109.4,
+              96.0
+            ],
+            "colorSrgb": "#FFB645",
+            "intensityCd": 20.0,
+            "radius": 237.3,
+            "flicker": {
+              "amp": 0.105,
+              "hz": 5.98
             }
           }
         ],
@@ -9763,37 +10042,57 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                972.2,
-                82.8
+                952.9,
+                134.1
               ],
-              "radiusPx": 240.0,
+              "radiusPx": 128.0,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                1617.9,
-                546.4
+                296.2,
+                834.6
               ],
-              "radiusPx": 183.9,
+              "radiusPx": 85.3,
               "light": "lantern-2"
+            },
+            {
+              "id": "lantern-3",
+              "c0Px": [
+                889.2,
+                907.9
+              ],
+              "radiusPx": 98.6,
+              "light": "lantern-3"
+            },
+            {
+              "id": "lantern-4",
+              "c0Px": [
+                372.9,
+                645.9
+              ],
+              "radiusPx": 78.8,
+              "light": "lantern-4"
+            },
+            {
+              "id": "lantern-5",
+              "c0Px": [
+                1568.8,
+                580.9
+              ],
+              "radiusPx": 81.0,
+              "light": "lantern-5"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.1,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#381925"
+            "colorSrgb": "#4D160D"
           }
         }
       }
@@ -9900,7 +10199,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=0.802, predSurY=66.01, 5 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=0.733, predSurY=62.48, 5 synced lights, wind=none, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -9961,7 +10260,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 0.802,
+          "gainLinear": 0.733,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -9990,13 +10289,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              -164.1,
-              423.1,
-              68.3
+              -158.3,
+              440.3,
+              96.0
             ],
-            "colorSrgb": "#FFBE67",
-            "intensityCd": 68.0,
-            "radius": 380.6,
+            "colorSrgb": "#FFC466",
+            "intensityCd": 24.5,
+            "radius": 242.9,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -10005,13 +10304,13 @@
           {
             "id": "lantern-2",
             "loc": [
-              172.1,
-              423.3,
-              68.3
+              164.7,
+              440.4,
+              96.0
             ],
-            "colorSrgb": "#FFBE67",
-            "intensityCd": 68.0,
-            "radius": 378.0,
+            "colorSrgb": "#FFC467",
+            "intensityCd": 24.6,
+            "radius": 238.6,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
@@ -10020,13 +10319,13 @@
           {
             "id": "lantern-3",
             "loc": [
-              -340.8,
-              -357.2,
-              74.0
+              -141.1,
+              -421.7,
+              106.0
             ],
-            "colorSrgb": "#FFB963",
-            "intensityCd": 67.3,
-            "radius": 356.8,
+            "colorSrgb": "#FFAD45",
+            "intensityCd": 21.2,
+            "radius": 236.3,
             "flicker": {
               "amp": 0.12,
               "hz": 4.84
@@ -10035,13 +10334,13 @@
           {
             "id": "lantern-4",
             "loc": [
-              -147.5,
-              -426.9,
-              100.0
+              -330.0,
+              -421.7,
+              96.0
             ],
-            "colorSrgb": "#FFAA43",
-            "intensityCd": 66.8,
-            "radius": 355.8,
+            "colorSrgb": "#FFBD62",
+            "intensityCd": 20.0,
+            "radius": 236.1,
             "flicker": {
               "amp": 0.09,
               "hz": 5.41
@@ -10050,13 +10349,13 @@
           {
             "id": "lantern-5",
             "loc": [
-              809.8,
-              -287.3,
-              137.5
+              781.4,
+              -234.5,
+              157.0
             ],
-            "colorSrgb": "#FFCC54",
-            "intensityCd": 64.6,
-            "radius": 351.6,
+            "colorSrgb": "#FFD055",
+            "intensityCd": 47.9,
+            "radius": 235.9,
             "flicker": {
               "amp": 0.105,
               "hz": 5.98
@@ -10069,60 +10368,53 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                753.2,
-                927.5
+                757.8,
+                930.4
               ],
-              "radiusPx": 174.9,
+              "radiusPx": 89.9,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                1176.9,
-                927.7
+                1170.4,
+                930.5
               ],
-              "radiusPx": 170.1,
+              "radiusPx": 85.2,
               "light": "lantern-2"
             },
             {
               "id": "lantern-3",
               "c0Px": [
-                597.0,
-                183.1
+                808.9,
+                143.8
               ],
-              "radiusPx": 139.4,
+              "radiusPx": 83.6,
               "light": "lantern-3"
             },
             {
               "id": "lantern-4",
               "c0Px": [
-                803.9,
-                109.3
+                602.2,
+                213.1
               ],
-              "radiusPx": 139.1,
+              "radiusPx": 80.2,
               "light": "lantern-4"
             },
             {
               "id": "lantern-5",
               "c0Px": [
-                1851.2,
-                194.2
+                1834.5,
+                224.2
               ],
-              "radiusPx": 120.4,
+              "radiusPx": 72.1,
               "light": "lantern-5"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.16,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
@@ -10233,7 +10525,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=0.558, predSurY=66.0, 4 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=0.359, predSurY=59.27, 3 synced lights, wind=none, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -10294,7 +10586,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 0.558,
+          "gainLinear": 0.359,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -10323,13 +10615,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              -526.2,
-              253.9,
-              69.1
+              184.4,
+              -421.7,
+              96.0
             ],
-            "colorSrgb": "#FFBE5F",
-            "intensityCd": 68.0,
-            "radius": 378.4,
+            "colorSrgb": "#FFD06B",
+            "intensityCd": 20.0,
+            "radius": 238.1,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -10338,13 +10630,13 @@
           {
             "id": "lantern-2",
             "loc": [
-              -540.8,
-              -320.4,
-              71.0
+              585.8,
+              392.3,
+              96.0
             ],
-            "colorSrgb": "#FFAF3D",
-            "intensityCd": 68.0,
-            "radius": 371.5,
+            "colorSrgb": "#FFCC65",
+            "intensityCd": 28.6,
+            "radius": 230.5,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
@@ -10353,31 +10645,16 @@
           {
             "id": "lantern-3",
             "loc": [
-              572.0,
-              -133.3,
-              76.8
+              -183.6,
+              -421.7,
+              109.4
             ],
-            "colorSrgb": "#FFB438",
-            "intensityCd": 67.4,
-            "radius": 357.0,
+            "colorSrgb": "#FFB152",
+            "intensityCd": 21.9,
+            "radius": 228.9,
             "flicker": {
               "amp": 0.12,
               "hz": 4.84
-            }
-          },
-          {
-            "id": "lantern-4",
-            "loc": [
-              505.7,
-              -328.2,
-              69.8
-            ],
-            "colorSrgb": "#FFB44D",
-            "intensityCd": 66.5,
-            "radius": 355.2,
-            "flicker": {
-              "amp": 0.09,
-              "hz": 5.41
             }
           }
         ],
@@ -10387,55 +10664,39 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                322.3,
-                744.0
+                1159.2,
+                198.1
               ],
-              "radiusPx": 164.4,
+              "radiusPx": 87.4,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                380.3,
-                215.0
+                1699.8,
+                876.3
               ],
-              "radiusPx": 161.8,
+              "radiusPx": 73.6,
               "light": "lantern-2"
             },
             {
               "id": "lantern-3",
               "c0Px": [
-                1598.3,
-                369.0
+                763.6,
+                134.7
               ],
-              "radiusPx": 131.7,
+              "radiusPx": 78.8,
               "light": "lantern-3"
-            },
-            {
-              "id": "lantern-4",
-              "c0Px": [
-                1481.6,
-                209.5
-              ],
-              "radiusPx": 135.0,
-              "light": "lantern-4"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.15,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#162331"
+            "colorSrgb": "#1E2C3E"
           }
         }
       }
@@ -10542,7 +10803,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=1.116, predSurY=59.99, 2 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.084, predSurY=57.68, 2 synced lights, wind=foliage, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -10603,7 +10864,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 1.116,
+          "gainLinear": 1.084,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -10632,13 +10893,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              -579.2,
-              -200.4,
-              78.4
+              -578.7,
+              -163.7,
+              96.0
             ],
-            "colorSrgb": "#FFB345",
-            "intensityCd": 68.0,
-            "radius": 257.6,
+            "colorSrgb": "#FFB847",
+            "intensityCd": 20.0,
+            "radius": 245.0,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -10647,13 +10908,13 @@
           {
             "id": "lantern-2",
             "loc": [
-              239.1,
-              -426.2,
-              99.4
+              218.0,
+              -421.7,
+              104.4
             ],
-            "colorSrgb": "#FFA542",
-            "intensityCd": 66.5,
-            "radius": 250.1,
+            "colorSrgb": "#FFAC45",
+            "intensityCd": 20.9,
+            "radius": 237.3,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
@@ -10666,37 +10927,37 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                322.3,
-                309.8
+                377.4,
+                329.1
               ],
-              "radiusPx": 151.2,
+              "radiusPx": 90.6,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                1213.0,
-                110.3
+                1193.4,
+                147.5
               ],
-              "radiusPx": 142.5,
+              "radiusPx": 81.7,
               "light": "lantern-2"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.16,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
             "colorSrgb": "#252211"
+          },
+          "wind": {
+            "ampPx": 0.36,
+            "hz": 0.24,
+            "gustHz": 0.58,
+            "gustAmp": 0.3,
+            "wavePx": 420
           }
         }
       }
@@ -10803,7 +11064,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=2.491, predSurY=66.0, 5 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=2.024, predSurY=58.77, 5 synced lights, wind=none, water=on).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -10864,7 +11125,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 2.491,
+          "gainLinear": 2.024,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -10893,13 +11154,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              12.2,
-              -386.2,
-              82.4
+              -578.7,
+              77.2,
+              96.0
             ],
-            "colorSrgb": "#FFC658",
-            "intensityCd": 68.0,
-            "radius": 220.0,
+            "colorSrgb": "#FFBB3E",
+            "intensityCd": 20.0,
+            "radius": 243.9,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -10908,13 +11169,13 @@
           {
             "id": "lantern-2",
             "loc": [
-              -192.4,
-              -428.7,
-              101.3
+              578.7,
+              77.5,
+              96.0
             ],
-            "colorSrgb": "#FFC55B",
-            "intensityCd": 68.0,
-            "radius": 361.8,
+            "colorSrgb": "#FFB93D",
+            "intensityCd": 20.0,
+            "radius": 243.8,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
@@ -10923,13 +11184,13 @@
           {
             "id": "lantern-3",
             "loc": [
-              -432.2,
-              -418.6,
-              96.1
+              -188.7,
+              -421.7,
+              96.0
             ],
-            "colorSrgb": "#FFBD52",
-            "intensityCd": 68.0,
-            "radius": 360.7,
+            "colorSrgb": "#FFBD3F",
+            "intensityCd": 20.0,
+            "radius": 241.8,
             "flicker": {
               "amp": 0.12,
               "hz": 4.84
@@ -10938,13 +11199,13 @@
           {
             "id": "lantern-4",
             "loc": [
-              -765.3,
-              34.2,
-              135.9
+              252.1,
+              -421.7,
+              111.8
             ],
-            "colorSrgb": "#FFC054",
-            "intensityCd": 68.0,
-            "radius": 360.7,
+            "colorSrgb": "#FFB43E",
+            "intensityCd": 22.3,
+            "radius": 241.3,
             "flicker": {
               "amp": 0.09,
               "hz": 5.41
@@ -10953,13 +11214,13 @@
           {
             "id": "lantern-5",
             "loc": [
-              711.5,
-              65.7,
-              124.3
+              586.1,
+              -341.5,
+              103.6
             ],
-            "colorSrgb": "#FFCF5D",
-            "intensityCd": 66.3,
-            "radius": 354.8,
+            "colorSrgb": "#FFAE35",
+            "intensityCd": 23.7,
+            "radius": 226.8,
             "flicker": {
               "amp": 0.105,
               "hz": 5.98
@@ -10972,65 +11233,77 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                972.9,
-                154.1
+                372.1,
+                549.6
               ],
-              "radiusPx": 174.0,
+              "radiusPx": 85.9,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                756.4,
-                106.9
+                1546.9,
+                549.9
               ],
-              "radiusPx": 134.7,
+              "radiusPx": 86.6,
               "light": "lantern-2"
             },
             {
               "id": "lantern-3",
               "c0Px": [
-                502.4,
-                118.6
+                756.9,
+                184.8
               ],
-              "radiusPx": 133.4,
+              "radiusPx": 82.3,
               "light": "lantern-3"
             },
             {
               "id": "lantern-4",
               "c0Px": [
-                58.2,
-                481.1
+                1229.6,
+                129.2
               ],
-              "radiusPx": 135.7,
+              "radiusPx": 86.7,
               "light": "lantern-4"
             },
             {
               "id": "lantern-5",
               "c0Px": [
-                1801.3,
-                519.3
+                1591.6,
+                174.6
               ],
-              "radiusPx": 124.1,
+              "radiusPx": 69.0,
               "light": "lantern-5"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.14,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#202221"
+            "colorSrgb": "#1A222F"
           }
+        },
+        "waterMask": "/Game/EnvMaps/StreetsOfNovigrad/ConceptPaste/T_StreetsOfNovigrad_ConceptWater",
+        "flow": {
+          "regions": [
+            {
+              "id": "river-south",
+              "rectPx": [
+                -100,
+                720,
+                2120,
+                400
+              ],
+              "velocityPx": [
+                5.0,
+                0.5
+              ],
+              "ampPx": 1.05
+            }
+          ]
         }
       }
     },
@@ -11133,7 +11406,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=0.333, predSurY=60.99, 2 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=0.357, predSurY=62.54, 3 synced lights, wind=none, water=on).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -11194,7 +11467,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 0.333,
+          "gainLinear": 0.357,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -11223,13 +11496,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              327.1,
-              -465.2,
-              120.4
+              -323.7,
+              -421.7,
+              120.0
             ],
-            "colorSrgb": "#FFBC45",
-            "intensityCd": 68.0,
-            "radius": 273.1,
+            "colorSrgb": "#FFD852",
+            "intensityCd": 24.0,
+            "radius": 235.3,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -11238,16 +11511,31 @@
           {
             "id": "lantern-2",
             "loc": [
-              -333.6,
-              -465.2,
-              121.1
+              320.4,
+              -421.7,
+              121.3
             ],
-            "colorSrgb": "#FFBD44",
-            "intensityCd": 68.0,
-            "radius": 273.0,
+            "colorSrgb": "#FFD84D",
+            "intensityCd": 24.3,
+            "radius": 231.6,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
+            }
+          },
+          {
+            "id": "lantern-3",
+            "loc": [
+              -512.7,
+              -427.1,
+              130.9
+            ],
+            "colorSrgb": "#FFC66F",
+            "intensityCd": 30.1,
+            "radius": 219.9,
+            "flicker": {
+              "amp": 0.12,
+              "hz": 4.84
             }
           }
         ],
@@ -11257,38 +11545,73 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                1305.5,
-                64.6
+                614.2,
+                110.2
               ],
-              "radiusPx": 198.3,
+              "radiusPx": 86.1,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                607.6,
-                64.1
+                1302.2,
+                107.1
               ],
-              "radiusPx": 195.8,
+              "radiusPx": 86.6,
               "light": "lantern-2"
+            },
+            {
+              "id": "lantern-3",
+              "c0Px": [
+                412.7,
+                86.4
+              ],
+              "radiusPx": 64.7,
+              "light": "lantern-3"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
             "opacity": 0.18,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
             "colorSrgb": "#0D272D"
           }
+        },
+        "waterMask": "/Game/EnvMaps/Naglfar/ConceptPaste/T_Naglfar_ConceptWater",
+        "flow": {
+          "regions": [
+            {
+              "id": "water-south",
+              "rectPx": [
+                -180,
+                700,
+                2280,
+                440
+              ],
+              "velocityPx": [
+                6.5,
+                1.8
+              ],
+              "ampPx": 1.1
+            },
+            {
+              "id": "water-flanks",
+              "rectPx": [
+                -180,
+                120,
+                2280,
+                760
+              ],
+              "velocityPx": [
+                2.93,
+                4.38
+              ],
+              "ampPx": 0.95
+            }
+          ]
         }
       }
     },
@@ -11388,7 +11711,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=0.292, predSurY=55.75, 4 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.082, predSurY=59.12, 2 synced lights, wind=none, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -11449,7 +11772,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 0.292,
+          "gainLinear": 0.844,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -11478,13 +11801,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              -183.5,
-              435.4,
-              67.3
+              0.0,
+              -421.7,
+              106.6
             ],
-            "colorSrgb": "#FFAA54",
-            "intensityCd": 64.2,
-            "radius": 246.7,
+            "colorSrgb": "#FFC25C",
+            "intensityCd": 21.3,
+            "radius": 251.9,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -11493,46 +11816,16 @@
           {
             "id": "lantern-2",
             "loc": [
-              -268.8,
-              -459.6,
-              118.4
+              354.7,
+              -421.7,
+              99.5
             ],
-            "colorSrgb": "#FF9331",
-            "intensityCd": 61.4,
-            "radius": 242.5,
+            "colorSrgb": "#FFAD37",
+            "intensityCd": 20.0,
+            "radius": 237.7,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
-            }
-          },
-          {
-            "id": "lantern-3",
-            "loc": [
-              -650.7,
-              382.9,
-              69.0
-            ],
-            "colorSrgb": "#FFAE58",
-            "intensityCd": 57.7,
-            "radius": 237.0,
-            "flicker": {
-              "amp": 0.12,
-              "hz": 4.84
-            }
-          },
-          {
-            "id": "lantern-4",
-            "loc": [
-              143.4,
-              402.1,
-              69.0
-            ],
-            "colorSrgb": "#FFA44D",
-            "intensityCd": 53.7,
-            "radius": 231.0,
-            "flicker": {
-              "amp": 0.09,
-              "hz": 5.41
             }
           }
         ],
@@ -11542,55 +11835,30 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                728.2,
-                941.9
+                960.0,
+                142.8
               ],
-              "radiusPx": 168.3,
+              "radiusPx": 108.0,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                675.9,
-                70.4
+                1340.3,
+                162.1
               ],
-              "radiusPx": 172.6,
+              "radiusPx": 83.8,
               "light": "lantern-2"
-            },
-            {
-              "id": "lantern-3",
-              "c0Px": [
-                147.5,
-                882.3
-              ],
-              "radiusPx": 148.1,
-              "light": "lantern-3"
-            },
-            {
-              "id": "lantern-4",
-              "c0Px": [
-                1139.9,
-                903.5
-              ],
-              "radiusPx": 133.7,
-              "light": "lantern-4"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.1,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#4E322F"
+            "colorSrgb": "#272114"
           }
         }
       }
@@ -11691,7 +11959,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=1.801, predSurY=65.99, 4 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=2.5, predSurY=50.42, 2 synced lights, wind=none, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -11752,7 +12020,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 1.24,
+          "gainLinear": 2.5,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -11781,13 +12049,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              11.6,
-              467.9,
-              63.7
+              -286.9,
+              -421.7,
+              103.4
             ],
-            "colorSrgb": "#FFAC5A",
-            "intensityCd": 68.0,
-            "radius": 366.7,
+            "colorSrgb": "#FFB545",
+            "intensityCd": 20.7,
+            "radius": 215.6,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -11796,46 +12064,16 @@
           {
             "id": "lantern-2",
             "loc": [
-              -680.2,
-              31.6,
-              114.2
+              -578.7,
+              -59.5,
+              96.0
             ],
-            "colorSrgb": "#FFA83E",
-            "intensityCd": 68.0,
-            "radius": 365.4,
+            "colorSrgb": "#FFA473",
+            "intensityCd": 20.0,
+            "radius": 213.4,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
-            }
-          },
-          {
-            "id": "lantern-3",
-            "loc": [
-              -698.0,
-              196.1,
-              96.5
-            ],
-            "colorSrgb": "#FFA537",
-            "intensityCd": 68.0,
-            "radius": 362.2,
-            "flicker": {
-              "amp": 0.12,
-              "hz": 4.84
-            }
-          },
-          {
-            "id": "lantern-4",
-            "loc": [
-              22.6,
-              -479.1,
-              127.8
-            ],
-            "colorSrgb": "#FF9951",
-            "intensityCd": 65.1,
-            "radius": 352.5,
-            "flicker": {
-              "amp": 0.09,
-              "hz": 5.41
             }
           }
         ],
@@ -11845,55 +12083,30 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                974.8,
-                981.0
+                652.7,
+                150.2
               ],
-              "radiusPx": 156.7,
+              "radiusPx": 56.7,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                164.3,
-                493.7
+                332.6,
+                421.6
               ],
-              "radiusPx": 149.3,
+              "radiusPx": 58.2,
               "light": "lantern-2"
-            },
-            {
-              "id": "lantern-3",
-              "c0Px": [
-                117.7,
-                667.1
-              ],
-              "radiusPx": 150.9,
-              "light": "lantern-3"
-            },
-            {
-              "id": "lantern-4",
-              "c0Px": [
-                983.8,
-                48.5
-              ],
-              "radiusPx": 155.7,
-              "light": "lantern-4"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.14,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#231F33"
+            "colorSrgb": "#21202A"
           }
         }
       }
@@ -11994,7 +12207,7 @@
         }
       },
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=1.598, predSurY=65.49, 4 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=0.437, predSurY=59.03, 5 synced lights, wind=none, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -12055,7 +12268,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 1.598,
+          "gainLinear": 0.437,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -12084,13 +12297,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              -1.9,
-              -347.3,
-              72.2
+              -233.5,
+              470.2,
+              96.0
             ],
-            "colorSrgb": "#FFB645",
-            "intensityCd": 68.0,
-            "radius": 390.0,
+            "colorSrgb": "#FFCB63",
+            "intensityCd": 34.3,
+            "radius": 259.0,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -12099,13 +12312,13 @@
           {
             "id": "lantern-2",
             "loc": [
-              -519.4,
-              270.7,
-              69.0
+              -645.5,
+              396.1,
+              96.0
             ],
-            "colorSrgb": "#FFB033",
-            "intensityCd": 68.0,
-            "radius": 382.8,
+            "colorSrgb": "#FFC659",
+            "intensityCd": 49.4,
+            "radius": 258.3,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
@@ -12114,13 +12327,13 @@
           {
             "id": "lantern-3",
             "loc": [
-              -703.5,
-              146.2,
-              110.9
+              -265.9,
+              -421.7,
+              123.3
             ],
-            "colorSrgb": "#FFB73C",
-            "intensityCd": 68.0,
-            "radius": 375.1,
+            "colorSrgb": "#FFBE42",
+            "intensityCd": 24.8,
+            "radius": 255.0,
             "flicker": {
               "amp": 0.12,
               "hz": 4.84
@@ -12129,16 +12342,31 @@
           {
             "id": "lantern-4",
             "loc": [
-              -672.5,
-              -277.7,
-              111.1
+              -1.1,
+              -426.0,
+              130.1
             ],
-            "colorSrgb": "#FFBD49",
-            "intensityCd": 68.0,
-            "radius": 373.5,
+            "colorSrgb": "#FFCC4C",
+            "intensityCd": 27.5,
+            "radius": 252.1,
             "flicker": {
               "amp": 0.09,
               "hz": 5.41
+            }
+          },
+          {
+            "id": "lantern-5",
+            "loc": [
+              578.7,
+              154.4,
+              96.0
+            ],
+            "colorSrgb": "#FFB940",
+            "intensityCd": 20.0,
+            "radius": 249.9,
+            "flicker": {
+              "amp": 0.105,
+              "hz": 5.98
             }
           }
         ],
@@ -12148,55 +12376,57 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                958.0,
-                192.4
+                659.5,
+                964.7
               ],
-              "radiusPx": 240.0,
+              "radiusPx": 124.2,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                328.1,
-                761.6
+                144.1,
+                880.5
               ],
-              "radiusPx": 186.3,
+              "radiusPx": 131.3,
               "light": "lantern-2"
             },
             {
               "id": "lantern-3",
               "c0Px": [
-                116.7,
-                607.3
+                676.1,
+                102.0
               ],
-              "radiusPx": 161.5,
+              "radiusPx": 113.9,
               "light": "lantern-3"
             },
             {
               "id": "lantern-4",
               "c0Px": [
-                224.2,
-                221.4
+                958.9,
+                87.8
               ],
-              "radiusPx": 154.1,
+              "radiusPx": 102.5,
               "light": "lantern-4"
+            },
+            {
+              "id": "lantern-5",
+              "c0Px": [
+                1641.8,
+                625.4
+              ],
+              "radiusPx": 100.1,
+              "light": "lantern-5"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.1,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#351D0D"
+            "colorSrgb": "#412510"
           }
         }
       }
@@ -12313,7 +12543,7 @@
       "trayAsset": "/Game/EnvKit/MapKitLibrary/Wave34/Frame/SM_EnvTray_T2_LG",
       "trayPreset": "T2-LG",
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (lg, gainLinear=0.79, predSurY=56.91, 5 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (lg, gainLinear=1.601, predSurY=54.8, 1 synced lights, wind=foliage, water=off).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -12374,7 +12604,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 0.79,
+          "gainLinear": 1.601,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -12403,76 +12633,16 @@
           {
             "id": "lantern-1",
             "loc": [
-              -748.3,
-              -212.0,
-              109.7
+              394.9,
+              -510.0,
+              96.0
             ],
-            "colorSrgb": "#FFB326",
-            "intensityCd": 44.9,
-            "radius": 248.1,
+            "colorSrgb": "#FFC865",
+            "intensityCd": 20.0,
+            "radius": 247.3,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
-            }
-          },
-          {
-            "id": "lantern-2",
-            "loc": [
-              775.4,
-              136.5,
-              114.1
-            ],
-            "colorSrgb": "#FFD351",
-            "intensityCd": 52.0,
-            "radius": 247.8,
-            "flicker": {
-              "amp": 0.105,
-              "hz": 4.27
-            }
-          },
-          {
-            "id": "lantern-3",
-            "loc": [
-              678.7,
-              -28.0,
-              96.0
-            ],
-            "colorSrgb": "#FFB53F",
-            "intensityCd": 20.0,
-            "radius": 233.2,
-            "flicker": {
-              "amp": 0.12,
-              "hz": 4.84
-            }
-          },
-          {
-            "id": "lantern-4",
-            "loc": [
-              -703.7,
-              79.3,
-              98.3
-            ],
-            "colorSrgb": "#FFA331",
-            "intensityCd": 26.8,
-            "radius": 233.1,
-            "flicker": {
-              "amp": 0.09,
-              "hz": 5.41
-            }
-          },
-          {
-            "id": "lantern-5",
-            "loc": [
-              60.0,
-              516.7,
-              96.0
-            ],
-            "colorSrgb": "#FFC94E",
-            "intensityCd": 21.2,
-            "radius": 230.4,
-            "flicker": {
-              "amp": 0.105,
-              "hz": 5.98
             }
           }
         ],
@@ -12482,64 +12652,28 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                291.7,
-                328.7
+                1298.5,
+                182.9
               ],
-              "radiusPx": 152.5,
+              "radiusPx": 97.1,
               "light": "lantern-1"
-            },
-            {
-              "id": "lantern-2",
-              "c0Px": [
-                1696.5,
-                584.1
-              ],
-              "radiusPx": 139.5,
-              "light": "lantern-2"
-            },
-            {
-              "id": "lantern-3",
-              "c0Px": [
-                1524.2,
-                468.3
-              ],
-              "radiusPx": 119.1,
-              "light": "lantern-3"
-            },
-            {
-              "id": "lantern-4",
-              "c0Px": [
-                301.0,
-                548.0
-              ],
-              "radiusPx": 139.4,
-              "light": "lantern-4"
-            },
-            {
-              "id": "lantern-5",
-              "c0Px": [
-                1020.9,
-                913.4
-              ],
-              "radiusPx": 113.4,
-              "light": "lantern-5"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
-            "opacity": 0.18,
+            "opacity": 0.17,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#192324"
+            "colorSrgb": "#0D1D25"
+          },
+          "wind": {
+            "ampPx": 0.32,
+            "hz": 0.24,
+            "gustHz": 0.58,
+            "gustAmp": 0.3,
+            "wavePx": 420
           }
         }
       }
@@ -12647,7 +12781,7 @@
       "trayAsset": "/Game/EnvKit/MapKitLibrary/Wave34/Frame/SM_EnvTray_T2_LG",
       "trayPreset": "T2-LG",
       "conceptPaste": {
-        "note": "Universal ConceptPaste painted 3D-relief diorama surround (lg, gainLinear=1.094, predSurY=54.75, 2 synced lantern lights).",
+        "note": "C0-locked ConceptPaste diorama surround (lg, gainLinear=2.5, predSurY=50.05, 2 synced lights, wind=foliage, water=on).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -12708,7 +12842,7 @@
         },
         "grade": {
           "mode": "aces-inverse",
-          "gainLinear": 1.094,
+          "gainLinear": 2.5,
           "emissiveScale": 1.0,
           "fitScale": [
             3.0302,
@@ -12737,13 +12871,13 @@
           {
             "id": "lantern-1",
             "loc": [
-              792.6,
-              -42.2,
-              100.6
+              261.0,
+              -510.0,
+              96.0
             ],
-            "colorSrgb": "#FFA726",
-            "intensityCd": 68.0,
-            "radius": 258.3,
+            "colorSrgb": "#FFC060",
+            "intensityCd": 20.0,
+            "radius": 241.7,
             "flicker": {
               "amp": 0.09,
               "hz": 3.7
@@ -12752,13 +12886,13 @@
           {
             "id": "lantern-2",
             "loc": [
-              -143.1,
-              -561.2,
-              99.7
+              -204.3,
+              -510.0,
+              96.0
             ],
-            "colorSrgb": "#FFBA68",
-            "intensityCd": 56.8,
-            "radius": 235.6,
+            "colorSrgb": "#FFC264",
+            "intensityCd": 20.0,
+            "radius": 225.6,
             "flicker": {
               "amp": 0.105,
               "hz": 4.27
@@ -12771,38 +12905,57 @@
             {
               "id": "lantern-1",
               "c0Px": [
-                1687.1,
-                455.3
+                1186.3,
+                227.7
               ],
-              "radiusPx": 163.6,
+              "radiusPx": 86.2,
               "light": "lantern-1"
             },
             {
               "id": "lantern-2",
               "c0Px": [
-                839.6,
-                104.9
+                782.5,
+                236.6
               ],
-              "radiusPx": 118.7,
+              "radiusPx": 66.6,
               "light": "lantern-2"
             }
           ],
-          "wind": {
-            "ampPx": 0.38,
-            "hz": 0.24,
-            "gustHz": 0.58,
-            "gustAmp": 0.32,
-            "wavePx": 420
-          },
           "mist": {
             "opacity": 0.18,
             "panPxPerS": [
-              5.5,
+              5.0,
               -0.8
             ],
             "noisePx": 240,
-            "colorSrgb": "#1A2323"
+            "colorSrgb": "#20221D"
+          },
+          "wind": {
+            "ampPx": 0.32,
+            "hz": 0.24,
+            "gustHz": 0.58,
+            "gustAmp": 0.3,
+            "wavePx": 420
           }
+        },
+        "waterMask": "/Game/EnvMaps/PointPleasant/ConceptPaste/T_PointPleasant_ConceptWater",
+        "flow": {
+          "regions": [
+            {
+              "id": "river-south",
+              "rectPx": [
+                -100,
+                720,
+                2120,
+                400
+              ],
+              "velocityPx": [
+                6.0,
+                1.0
+              ],
+              "ampPx": 1.05
+            }
+          ]
         }
       }
     }

@@ -40,7 +40,83 @@
       "gl-fl-w",
       "gl-fl-e"
     ],
-    "add": []
+    "add": [
+      {
+        "id": "cp-motes-w",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          -585.0,
+          120.0,
+          42.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 1582969346,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.4,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 28.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            3.6,
+            2.7,
+            1.3
+          ]
+        }
+      },
+      {
+        "id": "cp-motes-e",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          585.0,
+          120.0,
+          42.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 1582969419,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.4,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 28.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            3.6,
+            2.7,
+            1.3
+          ]
+        }
+      },
+      {
+        "id": "cp-embers-key",
+        "system": "/Game/EnvKit/FX/NS_Env_FireEmbers",
+        "loc": [
+          -104.7,
+          -421.7,
+          100.4
+        ],
+        "yawDeg": 0.0,
+        "scale": 0.36,
+        "seed": 1582969832,
+        "warmupS": 2.0,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 7.5,
+          "Lifetime Min": 0.45,
+          "Lifetime Max": 0.9
+        }
+      }
+    ]
   },
-  "notes": "Universal ConceptPaste painted 3D-relief diorama surround for globe-theatre: removes all conflicting base props (25) and base fx (4), keeping optional subtle atmospheric FX only."
+  "notes": "C0-locked ConceptPaste diorama surround for globe-theatre: removes conflicting base props (25) and base fx (4), adding 3 live frame-safe Niagara FX."
 }

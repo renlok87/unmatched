@@ -43,7 +43,97 @@
       "heorot-hearth-e-embers",
       "heorot-s-fl"
     ],
-    "add": []
+    "add": [
+      {
+        "id": "cp-motes-w",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          -585.0,
+          104.4,
+          42.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 790118326,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.2,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 28.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            3.9,
+            1.9,
+            0.45
+          ]
+        }
+      },
+      {
+        "id": "cp-motes-e",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          585.0,
+          104.4,
+          42.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 790118399,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.2,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 28.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            3.9,
+            1.9,
+            0.45
+          ]
+        }
+      },
+      {
+        "id": "cp-embers-key",
+        "system": "/Game/EnvKit/FX/NS_Env_FireEmbers",
+        "loc": [
+          -578.7,
+          36.3,
+          84.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 0.36,
+        "seed": 790118812,
+        "warmupS": 2.0,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 7.5,
+          "Lifetime Min": 0.45,
+          "Lifetime Max": 0.9
+        }
+      },
+      {
+        "id": "cp-smoke-north",
+        "system": "/Game/EnvKit/FX/NS_Env_FireSmoke",
+        "loc": [
+          240.0,
+          -421.9,
+          165.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 0.85,
+        "seed": 790119018,
+        "warmupS": 3.5,
+        "reducedMotion": "off"
+      }
+    ]
   },
-  "notes": "Universal ConceptPaste painted 3D-relief diorama surround for heorot: removes all conflicting base props (25) and base fx (7), keeping optional subtle atmospheric FX only."
+  "notes": "C0-locked ConceptPaste diorama surround for heorot: removes conflicting base props (25) and base fx (7), adding 4 live frame-safe Niagara FX."
 }

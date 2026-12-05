@@ -39,7 +39,165 @@
       "km-fl-nw",
       "km-fl-ne"
     ],
-    "add": []
+    "add": [
+      {
+        "id": "cp-motes-w",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          -585.0,
+          120.0,
+          42.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 409508965,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 1.8,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 28.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            3.2,
+            2.3,
+            1.1
+          ]
+        }
+      },
+      {
+        "id": "cp-motes-e",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          585.0,
+          120.0,
+          42.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 409509038,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 1.8,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 28.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            3.2,
+            2.3,
+            1.1
+          ]
+        }
+      },
+      {
+        "id": "cp-snow-w",
+        "system": "/Game/EnvKit/FX/NS_Env_CherryPetals",
+        "loc": [
+          -575.0,
+          -45.0,
+          235.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 409509249,
+        "warmupS": 5.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 5.5,
+          "Lifetime Min": 6.0,
+          "Lifetime Max": 9.0,
+          "Drag": 1.0,
+          "Minimum_Noise Strength": 4.0,
+          "Maximum_Noise Strength": 8.0,
+          "Sphere Radius": 55.0,
+          "Sprite Size Min": [
+            3.6,
+            3.6
+          ],
+          "Sprite Size Max": [
+            5.4,
+            5.4
+          ],
+          "Color": [
+            14.0,
+            16.5,
+            22.0
+          ],
+          "Gravity": [
+            -2.0,
+            0.0,
+            -16.0
+          ]
+        }
+      },
+      {
+        "id": "cp-snow-e",
+        "system": "/Game/EnvKit/FX/NS_Env_CherryPetals",
+        "loc": [
+          575.0,
+          -45.0,
+          235.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 409509346,
+        "warmupS": 5.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 5.5,
+          "Lifetime Min": 6.0,
+          "Lifetime Max": 9.0,
+          "Drag": 1.0,
+          "Minimum_Noise Strength": 4.0,
+          "Maximum_Noise Strength": 8.0,
+          "Sphere Radius": 55.0,
+          "Sprite Size Min": [
+            3.6,
+            3.6
+          ],
+          "Sprite Size Max": [
+            5.4,
+            5.4
+          ],
+          "Color": [
+            14.0,
+            16.5,
+            22.0
+          ],
+          "Gravity": [
+            2.0,
+            0.0,
+            -16.0
+          ]
+        }
+      },
+      {
+        "id": "cp-embers-key",
+        "system": "/Game/EnvKit/FX/NS_Env_FireEmbers",
+        "loc": [
+          184.4,
+          -421.7,
+          84.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 0.36,
+        "seed": 409509451,
+        "warmupS": 2.0,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 7.5,
+          "Lifetime Min": 0.45,
+          "Lifetime Max": 0.9
+        }
+      }
+    ]
   },
-  "notes": "Universal ConceptPaste painted 3D-relief diorama surround for kaer-morhen: removes all conflicting base props (23) and base fx (5), keeping optional subtle atmospheric FX only."
+  "notes": "C0-locked ConceptPaste diorama surround for kaer-morhen: removes conflicting base props (23) and base fx (5), adding 5 live frame-safe Niagara FX."
 }

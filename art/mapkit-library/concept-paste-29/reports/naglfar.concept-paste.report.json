@@ -1,5 +1,5 @@
 {
-  "schema": "unmatched.universal-concept-paste-map/1",
+  "schema": "unmatched.universal-concept-paste-map/2",
   "slug": "naglfar",
   "board": {
     "slug": "naglfar",
@@ -50,22 +50,30 @@
     ],
     "outerCornersPx": [
       [
-        443.52,
-        267.68
+        438.39,
+        259.14
       ],
       [
-        934.42,
-        267.73
+        939.53,
+        259.2
       ],
       [
-        965.16,
-        511.7
+        973.1,
+        519.09
       ],
       [
-        413.08,
-        511.95
+        405.13,
+        519.35
       ]
     ],
+    "perspective": {
+      "targetTaper": 1.1415,
+      "outerTaper": 1.1333,
+      "taperDiff": 0.0082,
+      "targetAspect": 1.8338,
+      "outerAspect": 2.0556,
+      "aspectRelDiff": 0.2023
+    },
     "innerMetrics": {
       "seedPx": [
         743,
@@ -92,16 +100,16 @@
     },
     "outerMetrics": {
       "detectedOuterUU": {
-        "north": 28.0,
-        "south": 28.0,
-        "west": 28.0,
-        "east": 28.0
+        "north": 53.0,
+        "south": 45.0,
+        "west": 40.0,
+        "east": 40.0
       },
       "usedOuterUU": {
-        "north": 28.0,
-        "south": 28.0,
-        "west": 28.0,
-        "east": 28.0
+        "north": 53.0,
+        "south": 45.0,
+        "west": 40.0,
+        "east": 40.0
       },
       "residualRimUU": {
         "north": 0.0,
@@ -113,51 +121,96 @@
       "cappedForCoverage": false,
       "sides": {
         "north": {
-          "dFinalUU": 28.0,
-          "mode": "fixed"
+          "woodRgb": [
+            139.1,
+            171.9,
+            152.6
+          ],
+          "woodHp70": 7.64,
+          "dCeilUU": 48,
+          "dHpUU": 48,
+          "dCohUU": 48,
+          "dScrubUU": 48,
+          "dFinalUU": 53.0
         },
         "south": {
-          "dFinalUU": 28.0,
-          "mode": "fixed"
+          "woodRgb": [
+            28.9,
+            30.6,
+            28.5
+          ],
+          "woodHp70": 2.94,
+          "dCeilUU": 110,
+          "dHpUU": 36,
+          "dCohUU": 40,
+          "dScrubUU": 40,
+          "dFinalUU": 45.0
         },
         "west": {
-          "dFinalUU": 28.0,
-          "mode": "fixed"
+          "woodRgb": [
+            74.6,
+            124.1,
+            137.6
+          ],
+          "woodHp70": 10.54,
+          "dCeilUU": 35,
+          "dHpUU": 35,
+          "dCohUU": 32,
+          "dScrubUU": 35,
+          "dFinalUU": 40.0
         },
         "east": {
-          "dFinalUU": 28.0,
-          "mode": "fixed"
+          "woodRgb": [
+            73.4,
+            123.5,
+            136.8
+          ],
+          "woodHp70": 15.71,
+          "dCeilUU": 31,
+          "dHpUU": 30,
+          "dCohUU": 30,
+          "dScrubUU": 30,
+          "dFinalUU": 35.0
         }
       }
     },
     "H_c0_to_src": [
       [
-        0.50197761,
-        0.01822879,
-        207.86106962
+        0.51056754,
+        0.00881987,
+        199.61638865
       ],
       [
-        0.00034873,
-        0.44000749,
-        149.6167104
+        0.0003547,
+        0.45926109,
+        134.80046307
       ],
       [
-        1.12e-06,
-        2.599e-05,
+        1.14e-06,
+        1.231e-05,
         1.0
       ]
     ]
   },
   "calibration": {
-    "gainLinear": 0.333,
-    "rawK1SurroundMeanY": 104.19,
-    "rawK1SurroundMedianY": 113.2,
-    "predictedK1SurroundY": 60.99,
-    "predictedMaxQuadY": 68.04,
-    "targetSurroundY": 61.0,
+    "gainLinear": 0.357,
+    "rawK1SurroundMeanY": 103.25,
+    "rawK1SurroundMedianY": 107.88,
+    "predictedK1SurroundY": 62.54,
+    "predictedMaxQuadY": 67.81,
+    "targetSurroundY": 62.5,
     "expectedMapY": 102.0,
-    "predictedSurOverMap": 0.598,
+    "predictedSurOverMap": 0.613,
     "highlightClipPct": 0.0
+  },
+  "animProfile": {
+    "windMode": "none",
+    "waterMode": "canals",
+    "mistOpacity": 0.18,
+    "waterVel": [
+      6.5,
+      1.8
+    ]
   },
   "mistColorSrgb": "#0D272D",
   "outputs": {
@@ -169,8 +222,8 @@
         2048
       ],
       "linear": false,
-      "sha256": "b03db8cf8f1933e798181eaf3ebdb61129777cec34f6f0c2e31fcd26c5a8bfea",
-      "bytes": 6304522
+      "sha256": "c6fe49810ea8acabbaf3b66aeeb1f554033bd6239f68842d72b1f4cd7870b0cb",
+      "bytes": 6456734
     },
     "PlateB": {
       "file": "art/mapkit-library/concept-paste-29/textures/naglfar/T_Naglfar_ConceptPlateB.png",
@@ -180,8 +233,8 @@
         1024
       ],
       "linear": false,
-      "sha256": "f2481329457c21eaab6bfa06021492f0e8dae9d887625eba05af51566bb9e30a",
-      "bytes": 2891646
+      "sha256": "8a2c47e8fd9d55b024b110afb9d245b1f71b6ef691be8100bb1d36857a61dd57",
+      "bytes": 2908548
     },
     "Anim": {
       "file": "art/mapkit-library/concept-paste-29/textures/naglfar/T_Naglfar_ConceptAnim.png",
@@ -191,19 +244,42 @@
         1024
       ],
       "linear": true,
-      "sha256": "d2d0a767f189600158628b566ea61fc92730d37a45eb6f3c0c343e541840bebd",
-      "bytes": 670738,
+      "sha256": "8876c66b0cce0e46a0653c91e37efa433fe6dd3b73bdaf53e2fb4e5ef19926ca",
+      "bytes": 520819,
       "channelMax": {
         "R": 1.0,
-        "G": 1.0,
-        "B": 0.9,
+        "G": 0.0,
+        "B": 0.85,
         "A": 1.0
       },
       "channelMean": {
-        "R": 0.0058,
-        "G": 0.5343,
-        "B": 0.3804,
-        "A": 0.695
+        "R": 0.0005,
+        "G": 0.0,
+        "B": 0.3562,
+        "A": 0.6992
+      }
+    },
+    "Water": {
+      "file": "art/mapkit-library/concept-paste-29/textures/naglfar/T_Naglfar_ConceptWater.png",
+      "asset": "/Game/EnvMaps/Naglfar/ConceptPaste/T_Naglfar_ConceptWater",
+      "size": [
+        2048,
+        1024
+      ],
+      "linear": true,
+      "sha256": "be60f1604590d761798a604b585d9da01c57deb0f47e6b9653799468ea05291f",
+      "bytes": 387790,
+      "channelMax": {
+        "R": 1.0,
+        "G": 1.0,
+        "B": 0.0,
+        "A": 1.0
+      },
+      "channelMean": {
+        "R": 0.1437,
+        "G": 0.219,
+        "B": 0.0,
+        "A": 1.0
       }
     }
   },
@@ -215,7 +291,7 @@
     "corners": "art/mapkit-library/concept-paste-29/previews/sheet_naglfar_corners.jpg"
   },
   "conceptPasteBlock": {
-    "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=0.333, predSurY=60.99, 2 synced lantern lights).",
+    "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=0.357, predSurY=62.54, 3 synced lights, wind=none, water=on).",
     "default": "on",
     "mode": "paste",
     "variant": "concept",
@@ -276,7 +352,7 @@
     },
     "grade": {
       "mode": "aces-inverse",
-      "gainLinear": 0.333,
+      "gainLinear": 0.357,
       "emissiveScale": 1.0,
       "fitScale": [
         3.0302,
@@ -305,13 +381,13 @@
       {
         "id": "lantern-1",
         "loc": [
-          327.1,
-          -465.2,
-          120.4
+          -323.7,
+          -421.7,
+          120.0
         ],
-        "colorSrgb": "#FFBC45",
-        "intensityCd": 68.0,
-        "radius": 273.1,
+        "colorSrgb": "#FFD852",
+        "intensityCd": 24.0,
+        "radius": 235.3,
         "flicker": {
           "amp": 0.09,
           "hz": 3.7
@@ -320,16 +396,31 @@
       {
         "id": "lantern-2",
         "loc": [
-          -333.6,
-          -465.2,
-          121.1
+          320.4,
+          -421.7,
+          121.3
         ],
-        "colorSrgb": "#FFBD44",
-        "intensityCd": 68.0,
-        "radius": 273.0,
+        "colorSrgb": "#FFD84D",
+        "intensityCd": 24.3,
+        "radius": 231.6,
         "flicker": {
           "amp": 0.105,
           "hz": 4.27
+        }
+      },
+      {
+        "id": "lantern-3",
+        "loc": [
+          -512.7,
+          -427.1,
+          130.9
+        ],
+        "colorSrgb": "#FFC66F",
+        "intensityCd": 30.1,
+        "radius": 219.9,
+        "flicker": {
+          "amp": 0.12,
+          "hz": 4.84
         }
       }
     ],
@@ -339,43 +430,81 @@
         {
           "id": "lantern-1",
           "c0Px": [
-            1305.5,
-            64.6
+            614.2,
+            110.2
           ],
-          "radiusPx": 198.3,
+          "radiusPx": 86.1,
           "light": "lantern-1"
         },
         {
           "id": "lantern-2",
           "c0Px": [
-            607.6,
-            64.1
+            1302.2,
+            107.1
           ],
-          "radiusPx": 195.8,
+          "radiusPx": 86.6,
           "light": "lantern-2"
+        },
+        {
+          "id": "lantern-3",
+          "c0Px": [
+            412.7,
+            86.4
+          ],
+          "radiusPx": 64.7,
+          "light": "lantern-3"
         }
       ],
-      "wind": {
-        "ampPx": 0.38,
-        "hz": 0.24,
-        "gustHz": 0.58,
-        "gustAmp": 0.32,
-        "wavePx": 420
-      },
       "mist": {
         "opacity": 0.18,
         "panPxPerS": [
-          5.5,
+          5.0,
           -0.8
         ],
         "noisePx": 240,
         "colorSrgb": "#0D272D"
       }
+    },
+    "waterMask": "/Game/EnvMaps/Naglfar/ConceptPaste/T_Naglfar_ConceptWater",
+    "flow": {
+      "regions": [
+        {
+          "id": "water-south",
+          "rectPx": [
+            -180,
+            700,
+            2280,
+            440
+          ],
+          "velocityPx": [
+            6.5,
+            1.8
+          ],
+          "ampPx": 1.1
+        },
+        {
+          "id": "water-flanks",
+          "rectPx": [
+            -180,
+            120,
+            2280,
+            760
+          ],
+          "velocityPx": [
+            2.93,
+            4.38
+          ],
+          "ampPx": 0.95
+        }
+      ]
     }
   },
   "checks": {
     "inner_corners_ok": true,
     "edge_residuals_le_2_5px": true,
+    "perspective_taper_ok": true,
+    "perspective_aspect_ok": true,
+    "anim_wall_safe_ok": true,
     "k1_source_coverage_ge_85pct": true,
     "gain_within_parser_range": true,
     "sur_over_map_in_sweet_spot": true,
@@ -384,5 +513,5 @@
     "plateB_alpha_cut_ok": true
   },
   "checksPassed": true,
-  "seconds": 37.12
+  "seconds": 37.06
 }

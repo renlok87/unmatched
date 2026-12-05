@@ -43,12 +43,12 @@
     ],
     "add": [
       {
-        "id": "ambient-fireflies-w",
+        "id": "cp-motes-w",
         "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
         "loc": [
           -585.0,
-          130.0,
-          38.0
+          120.0,
+          42.0
         ],
         "yawDeg": 0.0,
         "scale": 1.0,
@@ -56,10 +56,10 @@
         "warmupS": 3.5,
         "reducedMotion": "off",
         "user": {
-          "SpawnRate": 2.2,
+          "SpawnRate": 2.8,
           "Lifetime Min": 4.0,
           "Lifetime Max": 6.0,
-          "Sphere Radius": 24.0,
+          "Sphere Radius": 28.0,
           "Uniform Sprite Size Min": 3.2,
           "Uniform Sprite Size Max": 4.4,
           "Noise Strength": 5.5,
@@ -71,23 +71,23 @@
         }
       },
       {
-        "id": "ambient-fireflies-e",
+        "id": "cp-motes-e",
         "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
         "loc": [
           585.0,
-          130.0,
-          38.0
+          120.0,
+          42.0
         ],
         "yawDeg": 0.0,
         "scale": 1.0,
-        "seed": 569446130,
+        "seed": 569446129,
         "warmupS": 3.5,
         "reducedMotion": "off",
         "user": {
-          "SpawnRate": 2.2,
+          "SpawnRate": 2.8,
           "Lifetime Min": 4.0,
           "Lifetime Max": 6.0,
-          "Sphere Radius": 24.0,
+          "Sphere Radius": 28.0,
           "Uniform Sprite Size Min": 3.2,
           "Uniform Sprite Size Max": 4.4,
           "Noise Strength": 5.5,
@@ -97,8 +97,36 @@
             0.55
           ]
         }
+      },
+      {
+        "id": "cp-spray-w",
+        "system": "/Game/EnvKit/FX/NS_Env_FallsSpray",
+        "loc": [
+          -600.0,
+          -110.0,
+          18.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 0.3,
+        "seed": 569447142,
+        "warmupS": 2.5,
+        "reducedMotion": "off"
+      },
+      {
+        "id": "cp-spray-e",
+        "system": "/Game/EnvKit/FX/NS_Env_FallsSpray",
+        "loc": [
+          600.0,
+          -110.0,
+          18.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 0.3,
+        "seed": 569447201,
+        "warmupS": 2.5,
+        "reducedMotion": "off"
       }
     ]
   },
-  "notes": "Universal ConceptPaste painted 3D-relief diorama surround for hanging-gardens: removes all conflicting base props (26) and base fx (4), keeping optional subtle atmospheric FX only."
+  "notes": "C0-locked ConceptPaste diorama surround for hanging-gardens: removes conflicting base props (26) and base fx (4), adding 4 live frame-safe Niagara FX."
 }

@@ -44,12 +44,12 @@
     ],
     "add": [
       {
-        "id": "ambient-fireflies-w",
+        "id": "cp-motes-w",
         "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
         "loc": [
           -585.0,
-          130.0,
-          38.0
+          104.4,
+          42.0
         ],
         "yawDeg": 0.0,
         "scale": 1.0,
@@ -57,10 +57,10 @@
         "warmupS": 3.5,
         "reducedMotion": "off",
         "user": {
-          "SpawnRate": 2.0,
+          "SpawnRate": 2.2,
           "Lifetime Min": 4.0,
           "Lifetime Max": 6.0,
-          "Sphere Radius": 24.0,
+          "Sphere Radius": 28.0,
           "Uniform Sprite Size Min": 3.2,
           "Uniform Sprite Size Max": 4.4,
           "Noise Strength": 5.5,
@@ -72,23 +72,23 @@
         }
       },
       {
-        "id": "ambient-fireflies-e",
+        "id": "cp-motes-e",
         "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
         "loc": [
           585.0,
-          130.0,
-          38.0
+          104.4,
+          42.0
         ],
         "yawDeg": 0.0,
         "scale": 1.0,
-        "seed": 947063676,
+        "seed": 947063675,
         "warmupS": 3.5,
         "reducedMotion": "off",
         "user": {
-          "SpawnRate": 2.0,
+          "SpawnRate": 2.2,
           "Lifetime Min": 4.0,
           "Lifetime Max": 6.0,
-          "Sphere Radius": 24.0,
+          "Sphere Radius": 28.0,
           "Uniform Sprite Size Min": 3.2,
           "Uniform Sprite Size Max": 4.4,
           "Noise Strength": 5.5,
@@ -98,8 +98,90 @@
             0.5
           ]
         }
+      },
+      {
+        "id": "cp-sakura-w",
+        "system": "/Game/EnvKit/FX/NS_Env_CherryPetals",
+        "loc": [
+          -575.0,
+          -39.15,
+          235.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 947063886,
+        "warmupS": 5.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 4.0,
+          "Lifetime Min": 6.0,
+          "Lifetime Max": 9.0,
+          "Drag": 1.0,
+          "Minimum_Noise Strength": 4.0,
+          "Maximum_Noise Strength": 8.0,
+          "Sphere Radius": 55.0,
+          "Sprite Size Min": [
+            5.0,
+            5.0
+          ],
+          "Sprite Size Max": [
+            7.0,
+            7.0
+          ],
+          "Color": [
+            24.0,
+            9.0,
+            40.0
+          ],
+          "Gravity": [
+            -2.0,
+            0.0,
+            -16.0
+          ]
+        }
+      },
+      {
+        "id": "cp-sakura-e",
+        "system": "/Game/EnvKit/FX/NS_Env_CherryPetals",
+        "loc": [
+          575.0,
+          -39.15,
+          235.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 947063983,
+        "warmupS": 5.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 4.0,
+          "Lifetime Min": 6.0,
+          "Lifetime Max": 9.0,
+          "Drag": 1.0,
+          "Minimum_Noise Strength": 4.0,
+          "Maximum_Noise Strength": 8.0,
+          "Sphere Radius": 55.0,
+          "Sprite Size Min": [
+            5.0,
+            5.0
+          ],
+          "Sprite Size Max": [
+            7.0,
+            7.0
+          ],
+          "Color": [
+            24.0,
+            9.0,
+            40.0
+          ],
+          "Gravity": [
+            2.0,
+            0.0,
+            -16.0
+          ]
+        }
       }
     ]
   },
-  "notes": "Universal ConceptPaste painted 3D-relief diorama surround for azuchi-castle: removes all conflicting base props (26) and base fx (5), keeping optional subtle atmospheric FX only."
+  "notes": "C0-locked ConceptPaste diorama surround for azuchi-castle: removes conflicting base props (26) and base fx (5), adding 4 live frame-safe Niagara FX."
 }

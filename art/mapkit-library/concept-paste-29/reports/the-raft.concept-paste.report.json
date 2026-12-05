@@ -1,5 +1,5 @@
 {
-  "schema": "unmatched.universal-concept-paste-map/1",
+  "schema": "unmatched.universal-concept-paste-map/2",
   "slug": "the-raft",
   "board": {
     "slug": "the-raft",
@@ -50,22 +50,30 @@
     ],
     "outerCornersPx": [
       [
-        389.07,
-        176.89
+        382.93,
+        155.99
       ],
       [
-        980.4,
-        176.53
+        986.49,
+        155.59
       ],
       [
-        1015.2,
-        598.15
+        1024.05,
+        599.32
       ],
       [
-        356.06,
-        597.63
+        347.25,
+        598.78
       ]
     ],
+    "perspective": {
+      "targetTaper": 1.1415,
+      "outerTaper": 1.1214,
+      "taperDiff": 0.0201,
+      "targetAspect": 1.8338,
+      "outerAspect": 1.4443,
+      "aspectRelDiff": 0.1072
+    },
     "innerMetrics": {
       "seedPx": [
         523,
@@ -92,16 +100,16 @@
     },
     "outerMetrics": {
       "detectedOuterUU": {
-        "north": 117.0,
-        "south": 114.0,
-        "west": 120.0,
-        "east": 120.0
+        "north": 162.0,
+        "south": 116.0,
+        "west": 135.0,
+        "east": 135.0
       },
       "usedOuterUU": {
-        "north": 117.0,
-        "south": 114.0,
-        "west": 120.0,
-        "east": 120.0
+        "north": 162.0,
+        "south": 116.0,
+        "west": 135.0,
+        "east": 135.0
       },
       "residualRimUU": {
         "north": 0.0,
@@ -119,10 +127,11 @@
             48.1
           ],
           "woodHp70": 6.35,
-          "dCeilUU": 122,
-          "dHpUU": 95,
+          "dCeilUU": 162,
+          "dHpUU": 115,
           "dCohUU": 114,
-          "dFinalUU": 117.0
+          "dScrubUU": 161,
+          "dFinalUU": 162.0
         },
         "south": {
           "woodRgb": [
@@ -131,10 +140,11 @@
             36.2
           ],
           "woodHp70": 5.59,
-          "dCeilUU": 115,
+          "dCeilUU": 121,
           "dHpUU": 35,
           "dCohUU": 111,
-          "dFinalUU": 114.0
+          "dScrubUU": 111,
+          "dFinalUU": 116.0
         },
         "west": {
           "woodRgb": [
@@ -143,10 +153,11 @@
             59.4
           ],
           "woodHp70": 9.11,
-          "dCeilUU": 125,
+          "dCeilUU": 126,
           "dHpUU": 113,
-          "dCohUU": 120,
-          "dFinalUU": 120.0
+          "dCohUU": 130,
+          "dScrubUU": 130,
+          "dFinalUU": 135.0
         },
         "east": {
           "woodRgb": [
@@ -155,40 +166,47 @@
             48.6
           ],
           "woodHp70": 6.94,
-          "dCeilUU": 122,
+          "dCeilUU": 162,
           "dHpUU": 51,
           "dCohUU": 118,
-          "dFinalUU": 120.0
+          "dScrubUU": 120,
+          "dFinalUU": 125.0
         }
       }
     },
     "H_c0_to_src": [
       [
-        0.60316224,
-        0.03013027,
-        103.69244148
+        0.61381462,
+        0.02279878,
+        93.38509414
       ],
       [
-        -0.00072026,
-        0.76219449,
-        -28.67895827
+        -0.00073298,
+        0.79212337,
+        -58.40240117
       ],
       [
-        -2.01e-06,
-        4.188e-05,
+        -2.05e-06,
+        3.108e-05,
         1.0
       ]
     ]
   },
   "calibration": {
-    "gainLinear": 0.802,
-    "rawK1SurroundMeanY": 73.69,
-    "rawK1SurroundMedianY": 71.63,
-    "predictedK1SurroundY": 66.01,
-    "targetSurroundY": 66.0,
-    "expectedMapY": 104.0,
-    "predictedSurOverMap": 0.635,
+    "gainLinear": 0.733,
+    "rawK1SurroundMeanY": 73.02,
+    "rawK1SurroundMedianY": 69.92,
+    "predictedK1SurroundY": 62.48,
+    "predictedMaxQuadY": 65.29,
+    "targetSurroundY": 62.5,
+    "expectedMapY": 102.0,
+    "predictedSurOverMap": 0.613,
     "highlightClipPct": 0.0
+  },
+  "animProfile": {
+    "windMode": "none",
+    "waterMode": "none",
+    "mistOpacity": 0.16
   },
   "mistColorSrgb": "#0F2531",
   "outputs": {
@@ -200,8 +218,8 @@
         2048
       ],
       "linear": false,
-      "sha256": "490f753f24935a669dafb40b7e5a09d4c5a65b364dcaf983dc2450a417866231",
-      "bytes": 7552748
+      "sha256": "0a39774e1fe6e35bb2eafa9eabdd7121cbc5724115d9f47ff5fd14edf2aec510",
+      "bytes": 7157777
     },
     "PlateB": {
       "file": "art/mapkit-library/concept-paste-29/textures/the-raft/T_TheRaft_ConceptPlateB.png",
@@ -211,8 +229,8 @@
         1024
       ],
       "linear": false,
-      "sha256": "2344e5bb65e4cab59ba9b8db69ba49acba3c897d40b207e969935c89c3566f12",
-      "bytes": 2574225
+      "sha256": "70a379c7498e90998d285a68af053325ddecbd45581b0530ef920f5098964b30",
+      "bytes": 2056239
     },
     "Anim": {
       "file": "art/mapkit-library/concept-paste-29/textures/the-raft/T_TheRaft_ConceptAnim.png",
@@ -222,19 +240,19 @@
         1024
       ],
       "linear": true,
-      "sha256": "dcd0037f1646d6c2ad8f302de6e47b7602c9644b8957832aa5447fef89e77a4a",
-      "bytes": 496408,
+      "sha256": "f796ff51e2f58cd4863081090c34f9b83752c3586aa2013996005b859084ceac",
+      "bytes": 338429,
       "channelMax": {
         "R": 1.0,
-        "G": 1.0,
-        "B": 0.9,
+        "G": 0.0,
+        "B": 0.85,
         "A": 1.0
       },
       "channelMean": {
-        "R": 0.0027,
-        "G": 0.5367,
-        "B": 0.5119,
-        "A": 0.6986
+        "R": 0.0011,
+        "G": 0.0,
+        "B": 0.509,
+        "A": 0.6994
       }
     }
   },
@@ -246,7 +264,7 @@
     "corners": "art/mapkit-library/concept-paste-29/previews/sheet_the-raft_corners.jpg"
   },
   "conceptPasteBlock": {
-    "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=0.802, predSurY=66.01, 5 synced lantern lights).",
+    "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=0.733, predSurY=62.48, 5 synced lights, wind=none, water=off).",
     "default": "on",
     "mode": "paste",
     "variant": "concept",
@@ -307,7 +325,7 @@
     },
     "grade": {
       "mode": "aces-inverse",
-      "gainLinear": 0.802,
+      "gainLinear": 0.733,
       "emissiveScale": 1.0,
       "fitScale": [
         3.0302,
@@ -336,13 +354,13 @@
       {
         "id": "lantern-1",
         "loc": [
-          -164.1,
-          423.1,
-          68.3
+          -158.3,
+          440.3,
+          96.0
         ],
-        "colorSrgb": "#FFBE67",
-        "intensityCd": 68.0,
-        "radius": 380.6,
+        "colorSrgb": "#FFC466",
+        "intensityCd": 24.5,
+        "radius": 242.9,
         "flicker": {
           "amp": 0.09,
           "hz": 3.7
@@ -351,13 +369,13 @@
       {
         "id": "lantern-2",
         "loc": [
-          172.1,
-          423.3,
-          68.3
+          164.7,
+          440.4,
+          96.0
         ],
-        "colorSrgb": "#FFBE67",
-        "intensityCd": 68.0,
-        "radius": 378.0,
+        "colorSrgb": "#FFC467",
+        "intensityCd": 24.6,
+        "radius": 238.6,
         "flicker": {
           "amp": 0.105,
           "hz": 4.27
@@ -366,13 +384,13 @@
       {
         "id": "lantern-3",
         "loc": [
-          -340.8,
-          -357.2,
-          74.0
+          -141.1,
+          -421.7,
+          106.0
         ],
-        "colorSrgb": "#FFB963",
-        "intensityCd": 67.3,
-        "radius": 356.8,
+        "colorSrgb": "#FFAD45",
+        "intensityCd": 21.2,
+        "radius": 236.3,
         "flicker": {
           "amp": 0.12,
           "hz": 4.84
@@ -381,13 +399,13 @@
       {
         "id": "lantern-4",
         "loc": [
-          -147.5,
-          -426.9,
-          100.0
+          -330.0,
+          -421.7,
+          96.0
         ],
-        "colorSrgb": "#FFAA43",
-        "intensityCd": 66.8,
-        "radius": 355.8,
+        "colorSrgb": "#FFBD62",
+        "intensityCd": 20.0,
+        "radius": 236.1,
         "flicker": {
           "amp": 0.09,
           "hz": 5.41
@@ -396,13 +414,13 @@
       {
         "id": "lantern-5",
         "loc": [
-          809.8,
-          -287.3,
-          137.5
+          781.4,
+          -234.5,
+          157.0
         ],
-        "colorSrgb": "#FFCC54",
-        "intensityCd": 64.6,
-        "radius": 351.6,
+        "colorSrgb": "#FFD055",
+        "intensityCd": 47.9,
+        "radius": 235.9,
         "flicker": {
           "amp": 0.105,
           "hz": 5.98
@@ -415,60 +433,53 @@
         {
           "id": "lantern-1",
           "c0Px": [
-            753.2,
-            927.5
+            757.8,
+            930.4
           ],
-          "radiusPx": 174.9,
+          "radiusPx": 89.9,
           "light": "lantern-1"
         },
         {
           "id": "lantern-2",
           "c0Px": [
-            1176.9,
-            927.7
+            1170.4,
+            930.5
           ],
-          "radiusPx": 170.1,
+          "radiusPx": 85.2,
           "light": "lantern-2"
         },
         {
           "id": "lantern-3",
           "c0Px": [
-            597.0,
-            183.1
+            808.9,
+            143.8
           ],
-          "radiusPx": 139.4,
+          "radiusPx": 83.6,
           "light": "lantern-3"
         },
         {
           "id": "lantern-4",
           "c0Px": [
-            803.9,
-            109.3
+            602.2,
+            213.1
           ],
-          "radiusPx": 139.1,
+          "radiusPx": 80.2,
           "light": "lantern-4"
         },
         {
           "id": "lantern-5",
           "c0Px": [
-            1851.2,
-            194.2
+            1834.5,
+            224.2
           ],
-          "radiusPx": 120.4,
+          "radiusPx": 72.1,
           "light": "lantern-5"
         }
       ],
-      "wind": {
-        "ampPx": 0.38,
-        "hz": 0.24,
-        "gustHz": 0.58,
-        "gustAmp": 0.32,
-        "wavePx": 420
-      },
       "mist": {
-        "opacity": 0.18,
+        "opacity": 0.16,
         "panPxPerS": [
-          5.5,
+          5.0,
           -0.8
         ],
         "noisePx": 240,
@@ -479,7 +490,10 @@
   "checks": {
     "inner_corners_ok": true,
     "edge_residuals_le_2_5px": true,
-    "k1_source_coverage_ge_90pct": true,
+    "perspective_taper_ok": true,
+    "perspective_aspect_ok": true,
+    "anim_wall_safe_ok": true,
+    "k1_source_coverage_ge_85pct": true,
     "gain_within_parser_range": true,
     "sur_over_map_in_sweet_spot": true,
     "point_budget_le_6": true,
@@ -487,5 +501,5 @@
     "plateB_alpha_cut_ok": true
   },
   "checksPassed": true,
-  "seconds": 58.28
+  "seconds": 89.46
 }

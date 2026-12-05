@@ -43,7 +43,55 @@
       "nv-ef-e-flame",
       "nv-ef-e-embers"
     ],
-    "add": []
+    "add": [
+      {
+        "id": "cp-embers-key",
+        "system": "/Game/EnvKit/FX/NS_Env_FireEmbers",
+        "loc": [
+          -578.7,
+          77.2,
+          84.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 0.36,
+        "seed": 1360542442,
+        "warmupS": 2.0,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 7.5,
+          "Lifetime Min": 0.45,
+          "Lifetime Max": 0.9
+        }
+      },
+      {
+        "id": "cp-smoke-north",
+        "system": "/Game/EnvKit/FX/Soho/NS_Env_SohoChimneySmoke",
+        "loc": [
+          240.0,
+          -485.0,
+          165.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 0.85,
+        "seed": 1360542648,
+        "warmupS": 3.5,
+        "reducedMotion": "off"
+      },
+      {
+        "id": "cp-spray-south",
+        "system": "/Game/EnvKit/FX/NS_Env_FallsSpray",
+        "loc": [
+          0.0,
+          415.0,
+          8.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 0.36,
+        "seed": 1360542846,
+        "warmupS": 2.5,
+        "reducedMotion": "off"
+      }
+    ]
   },
-  "notes": "Universal ConceptPaste painted 3D-relief diorama surround for streets-of-novigrad: removes all conflicting base props (20) and base fx (12), keeping optional subtle atmospheric FX only."
+  "notes": "C0-locked ConceptPaste diorama surround for streets-of-novigrad: removes conflicting base props (20) and base fx (12), adding 3 live frame-safe Niagara FX."
 }

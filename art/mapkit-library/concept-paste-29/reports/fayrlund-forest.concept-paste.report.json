@@ -1,5 +1,5 @@
 {
-  "schema": "unmatched.universal-concept-paste-map/1",
+  "schema": "unmatched.universal-concept-paste-map/2",
   "slug": "fayrlund-forest",
   "board": {
     "slug": "fayrlund-forest",
@@ -50,22 +50,30 @@
     ],
     "outerCornersPx": [
       [
-        436.97,
-        281.64
+        413.38,
+        271.27
       ],
       [
-        939.76,
-        281.49
+        963.46,
+        271.08
       ],
       [
-        979.23,
-        529.05
+        1011.83,
+        546.43
       ],
       [
-        397.39,
-        528.64
+        364.93,
+        545.92
       ]
     ],
+    "perspective": {
+      "targetTaper": 1.1415,
+      "outerTaper": 1.176,
+      "taperDiff": 0.0345,
+      "targetAspect": 1.8338,
+      "outerAspect": 2.1763,
+      "aspectRelDiff": 0.2344
+    },
     "innerMetrics": {
       "seedPx": [
         743,
@@ -92,16 +100,16 @@
     },
     "outerMetrics": {
       "detectedOuterUU": {
-        "north": 28.0,
-        "south": 28.0,
-        "west": 28.0,
-        "east": 28.0
+        "north": 59.0,
+        "south": 66.0,
+        "west": 76.0,
+        "east": 76.0
       },
       "usedOuterUU": {
-        "north": 28.0,
-        "south": 28.0,
-        "west": 28.0,
-        "east": 28.0
+        "north": 59.0,
+        "south": 66.0,
+        "west": 76.0,
+        "east": 76.0
       },
       "residualRimUU": {
         "north": 0.0,
@@ -113,51 +121,93 @@
       "cappedForCoverage": false,
       "sides": {
         "north": {
-          "dFinalUU": 28.0,
-          "mode": "fixed"
+          "woodRgb": [
+            97.5,
+            75.8,
+            57.0
+          ],
+          "woodHp70": 6.29,
+          "dCeilUU": 162,
+          "dHpUU": 46,
+          "dCohUU": 35,
+          "dScrubUU": 54,
+          "dFinalUU": 59.0
         },
         "south": {
-          "dFinalUU": 28.0,
-          "mode": "fixed"
+          "woodRgb": [
+            33.5,
+            27.7,
+            20.3
+          ],
+          "woodHp70": 3.59,
+          "dCeilUU": 162,
+          "dHpUU": 51,
+          "dCohUU": 35,
+          "dScrubUU": 61,
+          "dFinalUU": 66.0
         },
         "west": {
-          "dFinalUU": 28.0,
-          "mode": "fixed"
+          "woodRgb": [
+            61.9,
+            45.6,
+            24.4
+          ],
+          "woodHp70": 14.84,
+          "dCeilUU": 162,
+          "dHpUU": 64,
+          "dCohUU": 64,
+          "dScrubUU": 71,
+          "dFinalUU": 76.0
         },
         "east": {
-          "dFinalUU": 28.0,
-          "mode": "fixed"
+          "woodRgb": [
+            37.2,
+            31.6,
+            19.2
+          ],
+          "woodHp70": 10.11,
+          "dCeilUU": 162,
+          "dHpUU": 36,
+          "dCohUU": 36,
+          "dScrubUU": 39,
+          "dFinalUU": 44.0
         }
       }
     },
     "H_c0_to_src": [
       [
-        0.50347409,
-        -0.01648709,
-        203.46831119
+        0.54669238,
+        -0.03488759,
+        161.87304799
       ],
       [
-        -0.000734,
-        0.41263046,
-        167.42525887
+        -0.000797,
+        0.44174101,
+        147.22781731
       ],
       [
-        -2.07e-06,
-        -2.36e-05,
+        -2.25e-06,
+        -5.031e-05,
         1.0
       ]
     ]
   },
   "calibration": {
-    "gainLinear": 1.116,
-    "rawK1SurroundMeanY": 56.7,
-    "rawK1SurroundMedianY": 49.56,
-    "predictedK1SurroundY": 59.99,
-    "predictedMaxQuadY": 70.29,
-    "targetSurroundY": 60.0,
+    "gainLinear": 1.084,
+    "rawK1SurroundMeanY": 55.32,
+    "rawK1SurroundMedianY": 47.79,
+    "predictedK1SurroundY": 57.68,
+    "predictedMaxQuadY": 70.21,
+    "targetSurroundY": 62.5,
     "expectedMapY": 102.0,
-    "predictedSurOverMap": 0.588,
-    "highlightClipPct": 0.342
+    "predictedSurOverMap": 0.565,
+    "highlightClipPct": 0.185
+  },
+  "animProfile": {
+    "windMode": "foliage",
+    "waterMode": "none",
+    "mistOpacity": 0.16,
+    "windAmp": 0.36
   },
   "mistColorSrgb": "#252211",
   "outputs": {
@@ -169,8 +219,8 @@
         2048
       ],
       "linear": false,
-      "sha256": "441a85e4706fd47342312e396504429680b0d68e36c5c893c19bd743504e3596",
-      "bytes": 7065793
+      "sha256": "912dd9ea69c7b2b7efa9f93975bed53b0820cb86e34f7c7f96d552faf9e77fdc",
+      "bytes": 7288585
     },
     "PlateB": {
       "file": "art/mapkit-library/concept-paste-29/textures/fayrlund-forest/T_FayrlundForest_ConceptPlateB.png",
@@ -180,8 +230,8 @@
         1024
       ],
       "linear": false,
-      "sha256": "77570564e37c386c636fb31c3e9e9878b4d1fc9c9c3196dc02c4a5750d96ecd0",
-      "bytes": 3150713
+      "sha256": "f2c8c095d99a8fee85b870edad7fdd916b7b54fabe9ad23d78d0a699d7a3b839",
+      "bytes": 2991115
     },
     "Anim": {
       "file": "art/mapkit-library/concept-paste-29/textures/fayrlund-forest/T_FayrlundForest_ConceptAnim.png",
@@ -191,19 +241,19 @@
         1024
       ],
       "linear": true,
-      "sha256": "196109b66d1e09ea8051f357da93b6595462a27bef70296feae82fcc8aabbdba",
-      "bytes": 554958,
+      "sha256": "a13c431fd7084017b475a8da926c606d13b65cfad619c787d65a9a09757fd0b4",
+      "bytes": 410403,
       "channelMax": {
         "R": 1.0,
-        "G": 1.0,
-        "B": 0.9,
+        "G": 0.366,
+        "B": 0.85,
         "A": 1.0
       },
       "channelMean": {
-        "R": 0.002,
-        "G": 0.5364,
-        "B": 0.4885,
-        "A": 0.6983
+        "R": 0.0009,
+        "G": 0.0001,
+        "B": 0.4552,
+        "A": 0.6997
       }
     }
   },
@@ -215,7 +265,7 @@
     "corners": "art/mapkit-library/concept-paste-29/previews/sheet_fayrlund-forest_corners.jpg"
   },
   "conceptPasteBlock": {
-    "note": "Universal ConceptPaste painted 3D-relief diorama surround (std, gainLinear=1.116, predSurY=59.99, 2 synced lantern lights).",
+    "note": "C0-locked ConceptPaste diorama surround (std, gainLinear=1.084, predSurY=57.68, 2 synced lights, wind=foliage, water=off).",
     "default": "on",
     "mode": "paste",
     "variant": "concept",
@@ -276,7 +326,7 @@
     },
     "grade": {
       "mode": "aces-inverse",
-      "gainLinear": 1.116,
+      "gainLinear": 1.084,
       "emissiveScale": 1.0,
       "fitScale": [
         3.0302,
@@ -305,13 +355,13 @@
       {
         "id": "lantern-1",
         "loc": [
-          -579.2,
-          -200.4,
-          78.4
+          -578.7,
+          -163.7,
+          96.0
         ],
-        "colorSrgb": "#FFB345",
-        "intensityCd": 68.0,
-        "radius": 257.6,
+        "colorSrgb": "#FFB847",
+        "intensityCd": 20.0,
+        "radius": 245.0,
         "flicker": {
           "amp": 0.09,
           "hz": 3.7
@@ -320,13 +370,13 @@
       {
         "id": "lantern-2",
         "loc": [
-          239.1,
-          -426.2,
-          99.4
+          218.0,
+          -421.7,
+          104.4
         ],
-        "colorSrgb": "#FFA542",
-        "intensityCd": 66.5,
-        "radius": 250.1,
+        "colorSrgb": "#FFAC45",
+        "intensityCd": 20.9,
+        "radius": 237.3,
         "flicker": {
           "amp": 0.105,
           "hz": 4.27
@@ -339,43 +389,46 @@
         {
           "id": "lantern-1",
           "c0Px": [
-            322.3,
-            309.8
+            377.4,
+            329.1
           ],
-          "radiusPx": 151.2,
+          "radiusPx": 90.6,
           "light": "lantern-1"
         },
         {
           "id": "lantern-2",
           "c0Px": [
-            1213.0,
-            110.3
+            1193.4,
+            147.5
           ],
-          "radiusPx": 142.5,
+          "radiusPx": 81.7,
           "light": "lantern-2"
         }
       ],
-      "wind": {
-        "ampPx": 0.38,
-        "hz": 0.24,
-        "gustHz": 0.58,
-        "gustAmp": 0.32,
-        "wavePx": 420
-      },
       "mist": {
-        "opacity": 0.18,
+        "opacity": 0.16,
         "panPxPerS": [
-          5.5,
+          5.0,
           -0.8
         ],
         "noisePx": 240,
         "colorSrgb": "#252211"
+      },
+      "wind": {
+        "ampPx": 0.36,
+        "hz": 0.24,
+        "gustHz": 0.58,
+        "gustAmp": 0.3,
+        "wavePx": 420
       }
     }
   },
   "checks": {
     "inner_corners_ok": true,
     "edge_residuals_le_2_5px": true,
+    "perspective_taper_ok": true,
+    "perspective_aspect_ok": true,
+    "anim_wall_safe_ok": true,
     "k1_source_coverage_ge_85pct": true,
     "gain_within_parser_range": true,
     "sur_over_map_in_sweet_spot": true,
@@ -384,5 +437,5 @@
     "plateB_alpha_cut_ok": true
   },
   "checksPassed": true,
-  "seconds": 42.15
+  "seconds": 26.6
 }

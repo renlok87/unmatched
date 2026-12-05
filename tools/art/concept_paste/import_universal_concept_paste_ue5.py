@@ -57,14 +57,44 @@ SHA_TAG = "EnvMapsConceptSha256"
 # Protected anchor profiles (NEVER overwritten by the universal 27-map pipeline)
 ANCHOR_PROFILES = {"marmoreal-original", "sarpedon-original"}
 
-# Subtle atmospheric peripheral firefly presets for outdoor forest/garden maps (zero conflicting 3D props!)
-FIREFLY_FX_SYSTEM = "/Game/EnvKit/FX/NS_Env_FirefliesDot"
-FIREFLY_SLUGS = {
-    "sherwood-forest": {"color": [3.55, 2.25, 0.35], "rate": 2.5},
-    "fayrlund-forest": {"color": [1.80, 3.40, 2.10], "rate": 2.5},
-    "hanging-gardens": {"color": [3.40, 2.40, 0.55], "rate": 2.2},
-    "baskerville-manor": {"color": [2.20, 2.65, 1.35], "rate": 2.0},
-    "azuchi-castle": {"color": [3.60, 2.10, 0.50], "rate": 2.0},
+# Curated live Niagara FX profiles for ALL 27 non-anchor ConceptPaste maps (ZERO maps with empty fx.add!)
+# Every system path is verified cooked under /Game/EnvKit/FX/ and placed strictly outside the 3D frame.
+FX_FLAME = "/Game/EnvKit/FX/NS_Env_LanternFlame"
+FX_SMOKE_SOHO = "/Game/EnvKit/FX/Soho/NS_Env_SohoChimneySmoke"
+FX_SPRAY = "/Game/EnvKit/FX/NS_Env_FallsSpray"
+FX_EMBERS = "/Game/EnvKit/FX/NS_Env_FireEmbers"
+FX_FIRE_SMOKE = "/Game/EnvKit/FX/NS_Env_FireSmoke"
+FX_PETALS = "/Game/EnvKit/FX/NS_Env_CherryPetals"
+FX_MOTES = "/Game/EnvKit/FX/NS_Env_FirefliesDot"
+
+MAP_FX_THEMES: dict[str, dict] = {
+    "soho": {"smoke": True, "spraySouth": True, "motes": [3.4, 2.2, 0.7], "moteRate": 1.8},
+    "venice": {"spraySouth": True, "motes": [3.8, 2.5, 0.75], "moteRate": 2.4},
+    "baskerville-manor": {"smoke": True, "motes": [2.2, 2.65, 1.35], "moteRate": 2.2},
+    "sherwood-forest": {"embers": True, "motes": [3.55, 2.25, 0.35], "moteRate": 3.0},
+    "azuchi-castle": {"sakura": True, "motes": [3.6, 2.1, 0.5], "moteRate": 2.2},
+    "globe-theatre": {"embers": True, "motes": [3.6, 2.7, 1.3], "moteRate": 2.4},
+    "yukon": {"snow": True, "fireSmoke": True, "spraySouth": True},
+    "yukon-1900": {"snow": True, "smoke": True, "spraySouth": True},
+    "heorot": {"embers": True, "fireSmoke": True, "motes": [3.9, 1.9, 0.45], "moteRate": 2.2},
+    "hanging-gardens": {"sprayFlanks": True, "motes": [3.4, 2.4, 0.55], "moteRate": 2.8},
+    "king-solomons-mine": {"embers": True, "motes": [4.2, 2.9, 0.55], "moteRate": 2.6},
+    "raptor-paddock": {"sprayFlanks": True, "motes": [2.4, 3.2, 1.1], "moteRate": 2.4},
+    "t-rex-paddock": {"spraySouth": True, "motes": [2.6, 3.1, 1.0], "moteRate": 2.2},
+    "hells-kitchen": {"smoke": True, "motes": [3.6, 1.6, 0.6], "moteRate": 2.0},
+    "helicarrier": {"sprayFlanks": True, "motes": [1.4, 2.8, 4.2], "moteRate": 2.2},
+    "navy-pier": {"spraySouth": True, "motes": [3.6, 2.6, 1.1], "moteRate": 2.4},
+    "sanctum-sanctorum": {"motes": [4.0, 2.7, 0.65], "moteRate": 3.2, "embers": True},
+    "the-raft": {"spraySouth": True, "sprayFlanks": True, "motes": [1.5, 2.4, 3.8], "moteRate": 2.0},
+    "kaer-morhen": {"snow": True, "embers": True, "motes": [3.2, 2.3, 1.1], "moteRate": 1.8},
+    "fayrlund-forest": {"embers": True, "motes": [1.8, 3.4, 2.1], "moteRate": 3.0},
+    "streets-of-novigrad": {"smoke": True, "spraySouth": True, "embers": True},
+    "naglfar": {"snow": True, "spraySouth": True, "motes": [1.4, 3.0, 3.9], "moteRate": 2.2},
+    "sunnydale-high": {"motes": [2.6, 2.8, 3.4], "moteRate": 2.4, "sprayFlanks": True},
+    "the-bronze": {"motes": [3.6, 1.5, 3.8], "moteRate": 3.0, "smoke": True},
+    "santas-workshop": {"snow": True, "embers": True, "motes": [4.0, 3.0, 1.1], "moteRate": 2.4},
+    "mcminnville-or": {"motes": [1.2, 4.2, 2.8], "moteRate": 3.2, "sprayFlanks": True},
+    "point-pleasant": {"spraySouth": True, "motes": [4.0, 1.2, 0.9], "moteRate": 2.6},
 }
 
 
@@ -172,11 +202,35 @@ def validate_concept_paste_block(block: dict, profile_points: int, board_id: str
                 errs.append(f"{board_id}: anim.mist noisePx out of [32, 1024]")
             if not _is_hex_color(mist.get("colorSrgb", "")):
                 errs.append(f"{board_id}: anim.mist bad colorSrgb")
+    wmask = block.get("waterMask")
+    if wmask is not None and not _is_valid_asset_path(wmask):
+        errs.append(f"{board_id}: bad waterMask {wmask!r}")
+    flow = block.get("flow")
+    if flow is not None:
+        regs = flow.get("regions", [])
+        if len(regs) > 2:
+            errs.append(f"{board_id}: flow.regions count {len(regs)} > 2")
+        for i, rg in enumerate(regs):
+            rect = rg.get("rectPx", [])
+            vel = rg.get("velocityPx", [])
+            if len(rect) != 4 or float(rect[2]) <= 0 or float(rect[3]) <= 0:
+                errs.append(f"{board_id}: flow.regions[{i}] bad rectPx")
+            if len(vel) != 2 or abs(float(vel[0])) > 200.0 or abs(float(vel[1])) > 200.0:
+                errs.append(f"{board_id}: flow.regions[{i}] bad velocityPx")
+            if not (0.0 <= float(rg.get("ampPx", -1)) <= 6.0):
+                errs.append(f"{board_id}: flow.regions[{i}] bad ampPx")
     return errs
 
 
-def build_concept_overlay(slug: str, map_key: str, size_class: str, base_layout_path: Path) -> tuple[dict, list[str]]:
-    """Build clean EnvLayouts/<mapKey>.concept.layout.json removing all base props/fx and adding optional FX."""
+def build_concept_overlay(
+    slug: str,
+    map_key: str,
+    size_class: str,
+    base_layout_path: Path,
+    lights: list[dict] | None = None,
+) -> tuple[dict, list[str]]:
+    """Build clean EnvLayouts/<mapKey>.concept.layout.json removing conflicting base props/fx and adding
+    curated, frame-safe live Niagara FX for every map."""
     errs: list[str] = []
     if not base_layout_path.is_file():
         return {}, [f"base layout missing: {base_layout_path}"]
@@ -187,32 +241,134 @@ def build_concept_overlay(slug: str, map_key: str, size_class: str, base_layout_
     base_prop_ids = [p["id"] for p in base.get("props", []) if isinstance(p, dict) and p.get("id")]
     base_fx_ids = [f["id"] for f in base.get("fx", []) if isinstance(f, dict) and f.get("id")]
 
+    scale_x = 1.22 if size_class == "lg" else 1.0
+    scale_y = 1.24 if size_class == "lg" else (0.87 if size_class == "compact" else 1.0)
+    seed_base = int(hashlib.md5(slug.encode("utf-8")).hexdigest()[:8], 16) % 1900000000
+    theme = MAP_FX_THEMES.get(slug, {"motes": [3.2, 2.4, 1.0], "moteRate": 2.2})
     fx_add: list[dict] = []
-    if slug in FIREFLY_SLUGS:
-        cfg = FIREFLY_SLUGS[slug]
-        scale_x = 1.22 if size_class == "lg" else 1.0
-        seed_base = int(hashlib.md5(slug.encode("utf-8")).hexdigest()[:8], 16) % 2000000000
-        for side, sx in (("w", -585.0 * scale_x), ("e", 585.0 * scale_x)):
+
+    # 1. Atmospheric fireflies / motes / magic / club / alien sparkles on west & east flanks
+    if "motes" in theme:
+        for idx, (side, sx, sy) in enumerate((("w", -585.0 * scale_x, 120.0 * scale_y), ("e", 585.0 * scale_x, 120.0 * scale_y))):
             fx_add.append(
                 {
-                    "id": f"ambient-fireflies-{side}",
-                    "system": FIREFLY_FX_SYSTEM,
-                    "loc": [round(sx, 1), 130.0, 38.0],
+                    "id": f"cp-motes-{side}",
+                    "system": FX_MOTES,
+                    "loc": [round(sx, 1), round(sy, 1), 42.0],
                     "yawDeg": 0.0,
                     "scale": 1.0,
-                    "seed": int(seed_base + (17 if side == "w" else 91)),
+                    "seed": int(seed_base + 17 + idx * 73),
                     "warmupS": 3.5,
                     "reducedMotion": "off",
                     "user": {
-                        "SpawnRate": float(cfg["rate"]),
+                        "SpawnRate": float(theme.get("moteRate", 2.2)),
                         "Lifetime Min": 4.0,
                         "Lifetime Max": 6.0,
-                        "Sphere Radius": 24.0,
+                        "Sphere Radius": 28.0,
                         "Uniform Sprite Size Min": 3.2,
                         "Uniform Sprite Size Max": 4.4,
                         "Noise Strength": 5.5,
-                        "Color": cfg["color"],
+                        "Color": list(theme["motes"]),
                     },
+                }
+            )
+
+    # 2. Falling snow or sakura petals across outer flanks (tinted NS_Env_CherryPetals)
+    if theme.get("snow") or theme.get("sakura"):
+        is_snow = bool(theme.get("snow"))
+        color = [14.0, 16.5, 22.0] if is_snow else [24.0, 9.0, 40.0]
+        size_min = [3.6, 3.6] if is_snow else [5.0, 5.0]
+        size_max = [5.4, 5.4] if is_snow else [7.0, 7.0]
+        rate = 5.5 if is_snow else 4.0
+        for idx, (side, sx, gx) in enumerate((("w", -575.0 * scale_x, -2.0), ("e", 575.0 * scale_x, 2.0))):
+            fx_add.append(
+                {
+                    "id": f"cp-{'snow' if is_snow else 'sakura'}-{side}",
+                    "system": FX_PETALS,
+                    "loc": [round(sx, 1), -45.0 * scale_y, 235.0],
+                    "yawDeg": 0.0,
+                    "scale": 1.0,
+                    "seed": int(seed_base + 301 + idx * 97),
+                    "warmupS": 5.5,
+                    "reducedMotion": "off",
+                    "user": {
+                        "SpawnRate": rate,
+                        "Lifetime Min": 6.0,
+                        "Lifetime Max": 9.0,
+                        "Drag": 1.0,
+                        "Minimum_Noise Strength": 4.0,
+                        "Maximum_Noise Strength": 8.0,
+                        "Sphere Radius": 55.0,
+                        "Sprite Size Min": size_min,
+                        "Sprite Size Max": size_max,
+                        "Color": color,
+                        "Gravity": [gx, 0.0, -16.0],
+                    },
+                }
+            )
+
+    # 3. Warm hearth / torch / campfire embers anchored outside north edge (or first warm light)
+    if theme.get("embers"):
+        em_loc = [0.0, round(-445.0 * scale_y, 1), 58.0]
+        if lights:
+            lt0 = lights[0].get("loc") or em_loc
+            em_loc = [round(float(lt0[0]), 1), round(float(lt0[1]), 1), round(max(42.0, float(lt0[2]) - 12.0), 1)]
+        fx_add.append(
+            {
+                "id": "cp-embers-key",
+                "system": FX_EMBERS,
+                "loc": em_loc,
+                "yawDeg": 0.0,
+                "scale": 0.36,
+                "seed": int(seed_base + 503),
+                "warmupS": 2.0,
+                "reducedMotion": "off",
+                "user": {"SpawnRate": 7.5, "Lifetime Min": 0.45, "Lifetime Max": 0.90},
+            }
+        )
+
+    # 4. Atmospheric chimney / industrial / steam smoke on north flank
+    if theme.get("smoke") or theme.get("fireSmoke"):
+        sys_path = FX_SMOKE_SOHO if theme.get("smoke") else FX_FIRE_SMOKE
+        fx_add.append(
+            {
+                "id": "cp-smoke-north",
+                "system": sys_path,
+                "loc": [round(240.0 * scale_x, 1), round(-485.0 * scale_y, 1), 165.0],
+                "yawDeg": 0.0,
+                "scale": 0.85,
+                "seed": int(seed_base + 709),
+                "warmupS": 3.5,
+                "reducedMotion": "off",
+            }
+        )
+
+    # 5. River / canal / harbor / jungle mist spray outside south or flank margins
+    if theme.get("spraySouth"):
+        fx_add.append(
+            {
+                "id": "cp-spray-south",
+                "system": FX_SPRAY,
+                "loc": [0.0, round(415.0 * scale_y, 1), 8.0],
+                "yawDeg": 0.0,
+                "scale": 0.36,
+                "seed": int(seed_base + 907),
+                "warmupS": 2.5,
+                "reducedMotion": "off",
+            }
+        )
+    if theme.get("sprayFlanks"):
+        for idx, (side, sx) in enumerate((("w", -600.0 * scale_x), ("e", 600.0 * scale_x))):
+            fx_add.append(
+                {
+                    "id": f"cp-spray-{side}",
+                    "system": FX_SPRAY,
+                    "loc": [round(sx, 1), round(-110.0 * scale_y, 1), 18.0],
+                    "yawDeg": 0.0,
+                    "scale": 0.30,
+                    "seed": int(seed_base + 1103 + idx * 59),
+                    "warmupS": 2.5,
+                    "reducedMotion": "off",
                 }
             )
 
@@ -223,8 +379,8 @@ def build_concept_overlay(slug: str, map_key: str, size_class: str, base_layout_
         "boardId": board_id,
         "props": {"remove": base_prop_ids, "add": []},
         "fx": {"remove": base_fx_ids, "add": fx_add},
-        "notes": f"Universal ConceptPaste painted 3D-relief diorama surround for {slug}: removes all conflicting "
-        f"base props ({len(base_prop_ids)}) and base fx ({len(base_fx_ids)}), keeping optional subtle atmospheric FX only.",
+        "notes": f"C0-locked ConceptPaste diorama surround for {slug}: removes conflicting base props ({len(base_prop_ids)}) "
+        f"and base fx ({len(base_fx_ids)}), adding {len(fx_add)} live frame-safe Niagara FX.",
     }
     return overlay, errs
 
@@ -347,7 +503,9 @@ def build_plan(out_root: Path, slugs: list[str] | None, all_ready: bool) -> dict
 
         # Validate overlay build against base EnvLayouts/<mapKey>.layout.json
         base_layout = ENV_LAYOUTS_DIR / f"{map_key}.layout.json"
-        overlay, oerrs = build_concept_overlay(slug, map_key, size_class, base_layout)
+        overlay, oerrs = build_concept_overlay(
+            slug, map_key, size_class, base_layout, lights=rep["conceptPasteBlock"].get("lights")
+        )
         if oerrs:
             entry["ok"] = False
             entry["errors"].extend(oerrs)

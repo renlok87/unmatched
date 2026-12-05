@@ -36,7 +36,78 @@
       "pp-moth-nw",
       "pp-moth-ne"
     ],
-    "add": []
+    "add": [
+      {
+        "id": "cp-motes-w",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          -713.7,
+          148.8,
+          42.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 493690259,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.6,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 28.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            4.0,
+            1.2,
+            0.9
+          ]
+        }
+      },
+      {
+        "id": "cp-motes-e",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          713.7,
+          148.8,
+          42.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 493690332,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.6,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 28.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            4.0,
+            1.2,
+            0.9
+          ]
+        }
+      },
+      {
+        "id": "cp-spray-south",
+        "system": "/Game/EnvKit/FX/NS_Env_FallsSpray",
+        "loc": [
+          0.0,
+          514.6,
+          8.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 0.36,
+        "seed": 493691149,
+        "warmupS": 2.5,
+        "reducedMotion": "off"
+      }
+    ]
   },
-  "notes": "Universal ConceptPaste painted 3D-relief diorama surround for point-pleasant: removes all conflicting base props (23) and base fx (2), keeping optional subtle atmospheric FX only."
+  "notes": "C0-locked ConceptPaste diorama surround for point-pleasant: removes conflicting base props (23) and base fx (2), adding 3 live frame-safe Niagara FX."
 }

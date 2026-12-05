@@ -66,6 +66,62 @@ UE_FIT_POWER = [1.0578, 1.0701, 1.0398]
 UE_DEVIGNETTE = 0.4
 LUMA_W = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
 
+# Per-map semantic animation & water profiles (zero wall wobble on stone/brick/indoor maps!)
+# windMode: "none" (architectural/indoor/stone/metal/ship -> G=0.0 strictly, wind.ampPx=0.0)
+#           "foliage" (forest/garden/trees -> G masked strictly to foliage canopies only, never walls)
+# waterMode: "none" | "south-river" | "canals" | "cascade" | "brook"
+MAP_ANIM_PROFILES: dict[str, dict] = {
+    "soho": {"windMode": "none", "waterMode": "south-river", "mistOpacity": 0.17, "waterVel": [5.5, 0.4]},
+    "venice": {"windMode": "none", "waterMode": "canals", "mistOpacity": 0.10, "waterVel": [4.5, 1.2]},
+    "baskerville-manor": {"windMode": "foliage", "waterMode": "none", "mistOpacity": 0.18, "windAmp": 0.34},
+    "sherwood-forest": {"windMode": "foliage", "waterMode": "brook", "mistOpacity": 0.14, "windAmp": 0.36, "waterVel": [5.0, 2.5]},
+    "azuchi-castle": {"windMode": "foliage", "waterMode": "canals", "mistOpacity": 0.12, "windAmp": 0.36, "waterVel": [4.0, 1.0], "blossom": True},
+    "globe-theatre": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.08},
+    "yukon": {"windMode": "foliage", "waterMode": "south-river", "mistOpacity": 0.16, "windAmp": 0.32, "waterVel": [8.0, 0.6]},
+    "yukon-1900": {"windMode": "foliage", "waterMode": "south-river", "mistOpacity": 0.16, "windAmp": 0.30, "waterVel": [7.5, 0.6]},
+    "heorot": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.12},
+    "hanging-gardens": {"windMode": "foliage", "waterMode": "cascade", "mistOpacity": 0.13, "windAmp": 0.34, "waterVel": [0.8, 11.0]},
+    "king-solomons-mine": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.16},
+    "raptor-paddock": {"windMode": "foliage", "waterMode": "none", "mistOpacity": 0.17, "windAmp": 0.36},
+    "t-rex-paddock": {"windMode": "foliage", "waterMode": "none", "mistOpacity": 0.18, "windAmp": 0.36},
+    "hells-kitchen": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.16},
+    "helicarrier": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.16},
+    "navy-pier": {"windMode": "none", "waterMode": "canals", "mistOpacity": 0.13, "waterVel": [5.5, 1.4]},
+    "sanctum-sanctorum": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.10},
+    "the-raft": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.16},
+    "kaer-morhen": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.15},
+    "fayrlund-forest": {"windMode": "foliage", "waterMode": "none", "mistOpacity": 0.16, "windAmp": 0.36},
+    "streets-of-novigrad": {"windMode": "none", "waterMode": "south-river", "mistOpacity": 0.14, "waterVel": [5.0, 0.5]},
+    "naglfar": {"windMode": "none", "waterMode": "canals", "mistOpacity": 0.18, "waterVel": [6.5, 1.8]},
+    "sunnydale-high": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.10},
+    "the-bronze": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.14},
+    "santas-workshop": {"windMode": "none", "waterMode": "none", "mistOpacity": 0.10},
+    "mcminnville-or": {"windMode": "foliage", "waterMode": "none", "mistOpacity": 0.17, "windAmp": 0.32},
+    "point-pleasant": {"windMode": "foliage", "waterMode": "south-river", "mistOpacity": 0.18, "windAmp": 0.32, "waterVel": [6.0, 1.0]},
+}
+
+
+def get_anim_profile(slug: str) -> dict:
+    return MAP_ANIM_PROFILES.get(slug, {"windMode": "none", "waterMode": "none", "mistOpacity": 0.14})
+
+
+def compute_target_frame_metrics(cls: dict) -> dict:
+    """Exact C0 pinhole frame taper & aspect ratio for perspective distortion checks."""
+    cam = PinholeCam(cls["dConceptUU"])
+    fhx, fhy = cls["frameHX"], cls["frameHY"]
+    pts = np.array([[-fhx, -fhy, 0.0], [fhx, -fhy, 0.0], [fhx, fhy, 0.0], [-fhx, fhy, 0.0]], dtype=np.float64)
+    px, _ = cam.project(pts)
+    top_w = float(px[1, 0] - px[0, 0])
+    bot_w = float(px[2, 0] - px[3, 0])
+    h_px = float(0.5 * (px[2, 1] + px[3, 1]) - 0.5 * (px[0, 1] + px[1, 1]))
+    return {
+        "topW": round(top_w, 2),
+        "botW": round(bot_w, 2),
+        "height": round(h_px, 2),
+        "taper": round(bot_w / max(top_w, 1e-6), 4),
+        "aspect": round(0.5 * (top_w + bot_w) / max(h_px, 1e-6), 4),
+    }
+
 
 def s08_fit_distance(extent_x: float, extent_y: float) -> float:
     """Exact mirror of S08K1FitDistanceUU / k1_mock.s08_fit_distance."""
@@ -1506,9 +1562,15 @@ def build_anim_and_lights(
     dist_c0_b: np.ndarray,
     cls: dict,
     max_lights: int = 5,
-) -> tuple[np.ndarray, list[dict], list[dict], str]:
-    """Extract linear T_<Name>_ConceptAnim (R=lantern, G=wind, B=mist, A=particles) + lights/lanterns + mistColor."""
+    slug: str = "",
+) -> tuple[np.ndarray, list[dict], list[dict], str, np.ndarray | None, dict | None]:
+    """Extract linear T_<Name>_ConceptAnim (R=lantern, G=foliage-only wind, B=mist, A=particles),
+    synced lights/lanterns, mistColor, and optional linear T_<Name>_ConceptWater + flow spec."""
     from scipy import ndimage
+
+    prof = get_anim_profile(slug)
+    wind_mode = prof.get("windMode", "none")
+    water_mode = prof.get("waterMode", "none")
 
     h, w = plate_b_rgba.shape[:2]
     rgb = plate_b_rgba[..., :3]
@@ -1528,17 +1590,31 @@ def build_anim_and_lights(
     dist_frame = np.hypot(np.maximum(0.0, np.abs(Xg) - fhx), np.maximum(0.0, np.abs(Yg) - fhy))
     valid_src = dist_c0_b <= 2.0
 
-    # --- R channel: bright warm lantern/fire/window OR luminous neon/magic emitters ---
-    warm_core = (
-        smoothstep(0.56, 0.86, lum) * smoothstep(0.10, 0.28, r_ch - b_ch) * smoothstep(0.62, 0.88, r_ch)
+    # --- R channel: STRICT localized emissive lanterns/flames/windows (NEVER broad sunlit masonry!) ---
+    local_bg = ndimage.gaussian_filter(lum, sigma=24.0).astype(np.float32)
+    local_diff = lum - local_bg
+    local_ratio = lum / np.maximum(local_bg, 0.08)
+    emissive_contrast = (
+        smoothstep(0.11, 0.24, local_diff) * smoothstep(1.38, 1.85, local_ratio)
     ).astype(np.float32)
-    cool_core = (smoothstep(0.80, 0.96, lum) * smoothstep(0.16, 0.36, sat)).astype(np.float32)
-    core = np.maximum(warm_core, cool_core) * smoothstep(14.0, 34.0, dist_frame).astype(np.float32) * valid_src.astype(np.float32)
 
-    # Detect up to `max_lights` distinct luminous clusters strictly inside C0 frame & outside 3D frame
-    in_c0_safe = (FX >= 35.0) & (FX <= 1885.0) & (FY >= 25.0) & (FY <= 1055.0) & (dist_frame >= 24.0) & valid_src
-    bright_bin = (core > 0.24) & in_c0_safe
-    closed = ndimage.binary_closing(bright_bin, structure=np.ones((9, 9)))
+    warm_core = (
+        smoothstep(0.58, 0.88, lum)
+        * smoothstep(0.12, 0.30, r_ch - b_ch)
+        * smoothstep(0.66, 0.90, r_ch)
+        * emissive_contrast
+    ).astype(np.float32)
+    cool_core = (
+        smoothstep(0.76, 0.95, lum)
+        * smoothstep(0.18, 0.38, sat)
+        * emissive_contrast
+    ).astype(np.float32)
+    core = np.maximum(warm_core, cool_core) * smoothstep(16.0, 36.0, dist_frame).astype(np.float32) * valid_src.astype(np.float32)
+
+    # Detect up to `max_lights` distinct compact luminous emitters strictly inside C0 frame & outside 3D frame
+    in_c0_safe = (FX >= 40.0) & (FX <= 1880.0) & (FY >= 30.0) & (FY <= 1050.0) & (dist_frame >= 26.0) & valid_src
+    bright_bin = (core > 0.28) & in_c0_safe
+    closed = ndimage.binary_closing(bright_bin, structure=np.ones((7, 7)))
     lbl, n_lbl = ndimage.label(closed)
 
     candidates = []
@@ -1547,15 +1623,15 @@ def build_anim_and_lights(
     for k in range(1, n_lbl + 1):
         m = (lbl == k) & bright_bin
         area = int(m.sum())
-        if area < 18:
+        # Reject dust specks (<10 px) AND broad sunlit stone roofs/bridges/walls (>1800 px)!
+        if area < 10 or area > 1800:
             continue
         wgt = (core[m] ** 2).astype(np.float64)
         energy = float(wgt.sum())
-        if energy < 4.5:
+        if energy < 2.2:
             continue
         cx = float((FX[m] * wgt).sum() / energy)
         cy = float((FY[m] * wgt).sum() / energy)
-        # Characteristic radius in C0 px
         r_c0 = math.sqrt(area / (math.pi * tx_per_c0_x * tx_per_c0_y))
         mean_rgb = rgb[m].mean(axis=0)
         candidates.append({"energy": energy, "area": area, "cx": cx, "cy": cy, "r_c0": r_c0, "rgb": mean_rgb})
@@ -1575,24 +1651,22 @@ def build_anim_and_lights(
     # Build conceptPaste.lights and anim.lanterns entries
     lights_out: list[dict] = []
     lanterns_out: list[dict] = []
-    # Also refine R mask around picked lights so random bright rocks/snow don't flicker
     picked_halo_gate = np.zeros((h, w), dtype=np.float32)
     z_relief_grid = relief_height_uu(cls, Xg, Yg)
 
     for idx, p in enumerate(picked):
         lid = f"lantern-{idx + 1}"
-        rad_px = float(np.clip(p["r_c0"] * 3.2 + 88.0, 95.0, 240.0))
+        # Tight realistic lamp halo (never washes across neighboring stone facades!)
+        rad_px = float(np.clip(p["r_c0"] * 2.6 + 48.0, 54.0, 145.0))
         d_px = np.hypot(FX - p["cx"], FY - p["cy"])
-        picked_halo_gate = np.maximum(picked_halo_gate, (1.0 - smoothstep(rad_px * 0.55, rad_px, d_px)).astype(np.float32))
+        picked_halo_gate = np.maximum(picked_halo_gate, (1.0 - smoothstep(rad_px * 0.45, rad_px, d_px)).astype(np.float32))
 
-        # World position along C0 ray at safe Marmoreal height (clamped strictly >= 105 UU outside 3D frame so lights NEVER scorch rails/fighters!)
         ix = int(np.clip(round((p["cx"] - x0) / (x1 - x0) * w - 0.5), 0, w - 1))
         iy = int(np.clip(round((p["cy"] - y0) / (y1 - y0) * h - 0.5), 0, h - 1))
         z_surf = float(z_relief_grid[iy, ix])
         z_light = float(np.clip(z_surf + 92.0, 96.0, 210.0))
         wp = cam.ray_z(np.array(p["cx"]), np.array(p["cy"]), z_light)
         wx, wy, wz = float(wp[0]), float(wp[1]), float(wp[2])
-        # Guarantee generous clearance outside map + 3D frame footprint (matches Marmoreal 98..200 UU rail clearance)
         min_clear = 105.0
         if abs(wx) < fhx + min_clear and abs(wy) < fhy + min_clear:
             if (fhx + min_clear - abs(wx)) < (fhy + min_clear - abs(wy)):
@@ -1602,9 +1676,7 @@ def build_anim_and_lights(
         wx = float(np.clip(wx, -1600.0, 1600.0))
         wy = float(np.clip(wy, -1400.0, 1400.0))
 
-        # Vivid tint color from sampled bright pixels
         col = p["rgb"] / max(float(p["rgb"].max()), 1e-4)
-        # Warm bias if R > B else cool accent
         if col[0] >= col[2] + 0.08:
             col = np.clip(col * np.array([1.0, 0.88, 0.62]), 0.15, 1.0)
         else:
@@ -1612,7 +1684,6 @@ def build_anim_and_lights(
         col = col / max(float(col.max()), 1e-4)
         hex_col = "#{:02X}{:02X}{:02X}".format(*(int(round(float(v) * 255)) for v in col))
 
-        # Distance-capped gentle candela budget: irradiance at nearest 3D frame rail / edge fighter <= 11.5 lux (ZERO blowout!)
         near_fx = float(np.clip(wx, -fhx, fhx))
         near_fy = float(np.clip(wy, -fhy, fhy))
         d_edge_m = math.sqrt((wx - near_fx) ** 2 + (wy - near_fy) ** 2 + max(0.0, wz - 25.0) ** 2) / 100.0
@@ -1643,24 +1714,51 @@ def build_anim_and_lights(
         )
 
     halo = np.clip(
-        core + 0.80 * ndimage.gaussian_filter(core, sigma=12.0) + 0.45 * ndimage.gaussian_filter(core, sigma=28.0),
+        core + 0.65 * ndimage.gaussian_filter(core, sigma=8.0) + 0.30 * ndimage.gaussian_filter(core, sigma=18.0),
         0.0,
         1.0,
     )
-    anim_r = (halo * picked_halo_gate * smoothstep(10.0, 28.0, dist_frame)).astype(np.float32)
+    anim_r = (halo * picked_halo_gate * smoothstep(14.0, 32.0, dist_frame)).astype(np.float32)
 
-    # --- G channel: soft outer-flank sway away from frame & lantern cores ---
-    flank_dist = smoothstep(82.0 * scale, 260.0 * scale, dist_frame)
-    north_flank = (1.0 - smoothstep(740.0, 960.0, FY))
-    anim_g = (flank_dist * (0.35 + 0.65 * north_flank) * (1.0 - 0.85 * np.clip(core * 2.0, 0.0, 1.0))).astype(np.float32)
-    anim_g = ndimage.gaussian_filter(anim_g, sigma=8.0).astype(np.float32)
-    anim_g *= smoothstep(65.0 * scale, 110.0 * scale, dist_frame).astype(np.float32)
+    # --- G channel: STRICT foliage-only wind sway (EXACT ZERO on all buildings/walls/stone/indoor maps!) ---
+    if wind_mode == "foliage":
+        green_dom = (
+            smoothstep(0.025, 0.095, g_ch - r_ch)
+            * smoothstep(0.015, 0.075, g_ch - b_ch)
+            * smoothstep(0.06, 0.16, sat)
+            * smoothstep(0.04, 0.12, lum)
+            * (1.0 - smoothstep(0.55, 0.78, lum))
+        ).astype(np.float32)
+        foliage = green_dom
+        if prof.get("blossom"):
+            # Cherry blossoms / autumn maple crowns on Azuchi Castle (pink/magenta-red crowns away from warm brick)
+            blossom = (
+                smoothstep(0.08, 0.22, r_ch - g_ch)
+                * smoothstep(0.03, 0.16, b_ch - g_ch * 0.75)
+                * smoothstep(0.18, 0.35, sat)
+                * smoothstep(0.28, 0.55, lum)
+                * (1.0 - smoothstep(0.76, 0.90, lum))
+            ).astype(np.float32)
+            foliage = np.maximum(foliage, blossom)
+        # Morphological clean + soft feather, strictly outside frame and away from lantern cores
+        fol_bin = ndimage.binary_opening(foliage > 0.25, structure=np.ones((5, 5)))
+        fol_clean = foliage * ndimage.gaussian_filter(fol_bin.astype(np.float32), sigma=4.0)
+        anim_g = (
+            fol_clean
+            * smoothstep(55.0 * scale, 115.0 * scale, dist_frame).astype(np.float32)
+            * (1.0 - 0.95 * np.clip(halo * 2.0, 0.0, 1.0))
+            * valid_src.astype(np.float32)
+        ).astype(np.float32)
+        anim_g = np.clip(ndimage.gaussian_filter(anim_g, sigma=4.0), 0.0, 1.0).astype(np.float32)
+    else:
+        # Architectural / stone / brick / indoor / metal maps: ZERO UV wind distortion!
+        anim_g = np.zeros((h, w), dtype=np.float32)
 
     # --- B channel: subtle low-luminance peripheral atmospheric mist ---
-    dark_mask = (1.0 - smoothstep(0.14, 0.48, lum)).astype(np.float32)
-    periph = smoothstep(70.0 * scale, 240.0 * scale, dist_frame).astype(np.float32)
+    dark_mask = (1.0 - smoothstep(0.14, 0.44, lum)).astype(np.float32)
+    periph = smoothstep(75.0 * scale, 240.0 * scale, dist_frame).astype(np.float32)
     anim_b = ndimage.gaussian_filter(dark_mask * periph, sigma=14.0).astype(np.float32)
-    anim_b = np.clip(anim_b * 0.90, 0.0, 1.0) * smoothstep(40.0 * scale, 90.0 * scale, dist_frame).astype(np.float32)
+    anim_b = np.clip(anim_b * 0.85, 0.0, 1.0) * smoothstep(45.0 * scale, 95.0 * scale, dist_frame).astype(np.float32)
 
     # --- A channel: soft outer particle field mask (offline reference) ---
     anim_a = ndimage.gaussian_filter(
@@ -1672,7 +1770,6 @@ def build_anim_and_lights(
     outer_sel = (dist_frame > 100.0 * scale) & valid_src & (lum < float(np.percentile(lum[valid_src], 35)))
     if outer_sel.sum() > 200:
         mc = np.median(rgb[outer_sel], axis=0)
-        # Keep mist subtle and atmospheric (luma ~ 0.14..0.28)
         mc_lum = float(mc @ LUMA_W)
         target_mc_lum = float(np.clip(mc_lum * 1.15, 0.13, 0.27))
         mc = np.clip(mc * (target_mc_lum / max(mc_lum, 0.03)), 0.05, 0.40)
@@ -1680,8 +1777,64 @@ def build_anim_and_lights(
         mc = np.array([0.16, 0.22, 0.34], dtype=np.float32)
     mist_hex = "#{:02X}{:02X}{:02X}".format(*(int(round(float(v) * 255)) for v in mc))
 
+    # --- Optional Water Flow Mask (T_<Name>_ConceptWater.png: R=region0, G=region1, B=0) ---
+    water_rgba: np.ndarray | None = None
+    flow_spec: dict | None = None
+    if water_mode != "none":
+        # Water color detector: cool/blue/teal/slate water surfaces (strictly rejects warm brick/stone/gold!)
+        cool_water = (
+            smoothstep(-0.015, 0.065, b_ch - r_ch)
+            * (1.0 - smoothstep(0.08, 0.22, r_ch - g_ch))
+            * smoothstep(0.03, 0.10, lum)
+            * (1.0 - smoothstep(0.46, 0.72, lum))
+            * smoothstep(14.0, 32.0, dist_frame).astype(np.float32)
+            * (1.0 - np.clip(halo * 1.8, 0.0, 1.0))
+            * valid_src.astype(np.float32)
+        ).astype(np.float32)
+        w_bin = ndimage.binary_opening(cool_water > 0.22, structure=np.ones((5, 5)))
+        w_clean = np.clip(ndimage.gaussian_filter(cool_water * w_bin.astype(np.float32), sigma=4.0), 0.0, 1.0)
+
+        vel = prof.get("waterVel", [5.5, 1.0])
+        regions: list[dict] = []
+        wr = np.zeros((h, w), dtype=np.float32)
+        wg = np.zeros((h, w), dtype=np.float32)
+
+        if water_mode == "south-river":
+            zone0 = (FY >= 720.0) & (FY <= 1120.0) & (FX >= -100.0) & (FX <= 2020.0)
+            wr = (w_clean * zone0.astype(np.float32)).astype(np.float32)
+            if float((wr > 0.2).mean()) >= 0.004:
+                regions.append({"id": "river-south", "rectPx": [-100, 720, 2120, 400], "velocityPx": [float(vel[0]), float(vel[1])], "ampPx": 1.05})
+        elif water_mode == "canals":
+            # Region 0: south canal / harbor / sea; Region 1: west+east flank canals / sea
+            zone0 = (FY >= 700.0) & (FY <= 1140.0) & (FX >= -180.0) & (FX <= 2100.0)
+            zone1 = (FY >= 120.0) & (FY <= 880.0) & ((FX <= 560.0) | (FX >= 1360.0))
+            wr = (w_clean * zone0.astype(np.float32)).astype(np.float32)
+            wg = (w_clean * zone1.astype(np.float32)).astype(np.float32)
+            if float((wr > 0.2).mean()) >= 0.003:
+                regions.append({"id": "water-south", "rectPx": [-180, 700, 2280, 440], "velocityPx": [float(vel[0]), float(vel[1])], "ampPx": 1.1})
+            if float((wg > 0.2).mean()) >= 0.003:
+                regions.append({"id": "water-flanks", "rectPx": [-180, 120, 2280, 760], "velocityPx": [round(float(vel[0]) * 0.45, 2), round(float(vel[1]) * 1.6 + 1.5, 2)], "ampPx": 0.95})
+        elif water_mode == "cascade":
+            zone0 = (FY >= 40.0) & (FY <= 1080.0) & (FX >= -80.0) & (FX <= 2000.0)
+            wr = (w_clean * zone0.astype(np.float32)).astype(np.float32)
+            if float((wr > 0.2).mean()) >= 0.003:
+                regions.append({"id": "garden-cascade", "rectPx": [-80, 40, 2080, 1040], "velocityPx": [float(vel[0]), float(vel[1])], "ampPx": 1.15})
+        elif water_mode == "brook":
+            zone0 = (FY >= 480.0) & (FY <= 1100.0) & (FX >= -80.0) & (FX <= 2000.0)
+            wr = (w_clean * zone0.astype(np.float32)).astype(np.float32)
+            if float((wr > 0.2).mean()) >= 0.002:
+                regions.append({"id": "forest-brook", "rectPx": [-80, 480, 2080, 620], "velocityPx": [float(vel[0]), float(vel[1])], "ampPx": 1.0})
+
+        if regions:
+            # Ensure water pixels never also wobble with foliage wind
+            anim_g *= (1.0 - np.clip(np.maximum(wr, wg) * 1.5, 0.0, 1.0))
+            wb = np.zeros((h, w), dtype=np.float32)
+            wa = np.ones((h, w), dtype=np.float32)
+            water_rgba = np.dstack([wr, wg, wb, wa]).astype(np.float32)
+            flow_spec = {"regions": regions}
+
     anim_rgba = np.dstack([anim_r, anim_g, anim_b, anim_a]).astype(np.float32)
-    return anim_rgba, lights_out, lanterns_out, mist_hex
+    return anim_rgba, lights_out, lanterns_out, mist_hex, water_rgba, flow_spec
 
 
 def calibrate_gain_linear(
@@ -1735,7 +1888,7 @@ def calibrate_gain_linear(
                 qmax = qy
         return float(y_vals.mean()), clip_pct, qmax
 
-    lo, hi = 0.105, 2.50
+    lo, hi = 0.105, 3.60
     for _ in range(28):
         mid = 0.5 * (lo + hi)
         ym, _, _ = predict_y(mid)
@@ -1762,7 +1915,7 @@ def calibrate_gain_linear(
                 gain, pred_y, clip_pct, qmax_y = float(g_try), yp, cp, qp
                 break
 
-    gain = round(float(np.clip(gain, 0.105, 2.50)), 3)
+    gain = round(float(np.clip(gain, 0.105, 3.40)), 3)
     pred_y, clip_pct, qmax_y = predict_y(gain)
     return {
         "gainLinear": gain,
@@ -1966,13 +2119,29 @@ def build_concept_paste_block(
     lights: list[dict],
     lanterns: list[dict],
     mist_hex: str,
+    slug: str = "",
+    has_water: bool = False,
+    flow_spec: dict | None = None,
 ) -> dict:
     """Assemble the exact S08ArtBoardProfiles.json conceptPaste block (validated against S08ConceptPaste.cpp)."""
     name = board_info["name"]
     folder = f"/Game/EnvMaps/{name}/ConceptPaste"
+    prof = get_anim_profile(slug)
+    wind_mode = prof.get("windMode", "none")
+    wind_amp = float(prof.get("windAmp", 0.35)) if wind_mode == "foliage" else 0.0
+    mist_op = float(prof.get("mistOpacity", 0.14))
+
+    anim_block: dict = {
+        "mask": f"{folder}/T_{name}_ConceptAnim",
+        "lanterns": lanterns,
+        "mist": {"opacity": round(mist_op, 3), "panPxPerS": [5.0, -0.8], "noisePx": 240, "colorSrgb": mist_hex},
+    }
+    if wind_amp > 0.0:
+        anim_block["wind"] = {"ampPx": round(wind_amp, 3), "hz": 0.24, "gustHz": 0.58, "gustAmp": 0.30, "wavePx": 420}
+
     block = {
-        "note": f"Universal ConceptPaste painted 3D-relief diorama surround ({cls['key']}, gainLinear={gain_info['gainLinear']}, "
-        f"predSurY={gain_info['predictedK1SurroundY']}, {len(lights)} synced lantern lights).",
+        "note": f"C0-locked ConceptPaste diorama surround ({cls['key']}, gainLinear={gain_info['gainLinear']}, "
+        f"predSurY={gain_info['predictedK1SurroundY']}, {len(lights)} synced lights, wind={wind_mode}, water={'on' if has_water else 'off'}).",
         "default": "on",
         "mode": "paste",
         "variant": "concept",
@@ -2005,13 +2174,11 @@ def build_concept_paste_block(
         },
         "hide": ["tray", "ground", "sea", "waterfalls", "backdrop", "fog", "baseProps", "baseFx", "layoutLights"],
         "lights": lights,
-        "anim": {
-            "mask": f"{folder}/T_{name}_ConceptAnim",
-            "lanterns": lanterns,
-            "wind": {"ampPx": 0.38, "hz": 0.24, "gustHz": 0.58, "gustAmp": 0.32, "wavePx": 420},
-            "mist": {"opacity": 0.18, "panPxPerS": [5.5, -0.8], "noisePx": 240, "colorSrgb": mist_hex},
-        },
+        "anim": anim_block,
     }
+    if has_water and flow_spec:
+        block["waterMask"] = f"{folder}/T_{name}_ConceptWater"
+        block["flow"] = flow_spec
     return block
 
 
@@ -2117,9 +2284,11 @@ def bake_single_map(
         return_pre_knee=True,
     )
 
-    # Step C: Auto-extracted linear Anim mask + synced lantern lights (detected pre-knee so compressed lamps still flicker!) + calibrated gainLinear
+    # Step C: Auto-extracted linear Anim mask + synced lantern lights + optional Water flow mask + calibrated gainLinear
     max_lights = max(0, 6 - int(board_info.get("profilePointCount", 1)))
-    anim_rgba, lights, lanterns, mist_hex = build_anim_and_lights(plate_b_pre_knee, dist_b, cls, max_lights=min(5, max_lights))
+    anim_rgba, lights, lanterns, mist_hex, water_rgba, flow_spec = build_anim_and_lights(
+        plate_b_pre_knee, dist_b, cls, max_lights=min(5, max_lights), slug=slug
+    )
     gain_info = calibrate_gain_linear(plate_a, cls, target_surround_y=target_surround_y, max_quad_y=max_quad_y)
     if gain_override is not None:
         gain_info["gainLinear"] = round(float(gain_override), 3)
@@ -2132,6 +2301,10 @@ def bake_single_map(
     pb_sha = _save_png_rgba(pb_path, plate_b)
     an_sha = _save_png_rgba(an_path, anim_rgba)
 
+    has_water = water_rgba is not None and flow_spec is not None
+    wt_path = tex_dir / f"T_{name}_ConceptWater.png"
+    wt_sha = _save_png_rgba(wt_path, water_rgba) if has_water else None
+
     # Save compact tracked preview JPGs
     corners_prev = prev_dir / f"sheet_{slug}_corners.jpg"
     _save_corner_preview(img_u8, inner, outer, slug, corners_prev)
@@ -2140,12 +2313,39 @@ def bake_single_map(
     )
     prev_paths["corners"] = rel_repo(corners_prev)
 
-    cp_block = build_concept_paste_block(board_info, cls, gain_info, lights, lanterns, mist_hex)
+    cp_block = build_concept_paste_block(
+        board_info, cls, gain_info, lights, lanterns, mist_hex, slug=slug, has_water=has_water, flow_spec=flow_spec
+    )
 
-    # Verification checks
+    # Perspective lock metrics against true C0 camera (-55 deg, 35 deg HFOV)
+    tgt_frame = compute_target_frame_metrics(cls)
+    oc = outer["outerCorners"]
+    otop = float(oc[1][0] - oc[0][0])
+    obot = float(oc[2][0] - oc[3][0])
+    oh = float(0.5 * (oc[2][1] + oc[3][1]) - 0.5 * (oc[0][1] + oc[1][1]))
+    outer_taper = obot / max(otop, 1e-6)
+    outer_aspect = 0.5 * (otop + obot) / max(oh, 1e-6)
+    ic = inner["corners"]
+    itop = float(ic[1][0] - ic[0][0])
+    ibot = float(ic[2][0] - ic[3][0])
+    ih = float(0.5 * (ic[2][1] + ic[3][1]) - 0.5 * (ic[0][1] + ic[1][1]))
+    inner_aspect = 0.5 * (itop + ibot) / max(ih, 1e-6)
+    taper_diff = abs(outer_taper - tgt_frame["taper"])
+    aspect_rel_diff = abs(inner_aspect - tgt_frame["aspect"]) / max(tgt_frame["aspect"], 1e-6)
+    anim_prof = get_anim_profile(slug)
+    wind_mode = anim_prof.get("windMode", "none")
+    anim_wall_safe = (
+        (wind_mode == "none" and float(anim_rgba[..., 1].max()) == 0.0)
+        or (wind_mode == "foliage" and float(anim_rgba[..., 1].mean()) <= 0.30)
+    )
+
+    # Verification checks (including strict perspective lock & anti-wobble gate!)
     checks = {
         "inner_corners_ok": bool(inner["ok"]),
         "edge_residuals_le_2_5px": inner["edgeResidualsPx"]["max"] <= 2.5,
+        "perspective_taper_ok": taper_diff <= 0.055,
+        "perspective_aspect_ok": aspect_rel_diff <= 0.25,
+        "anim_wall_safe_ok": anim_wall_safe,
         "k1_source_coverage_ge_85pct": outer["k1SourceCoverage"] >= 0.85,
         "gain_within_parser_range": 0.1 <= gain_info["gainLinear"] <= 4.0,
         "sur_over_map_in_sweet_spot": 0.46 <= gain_info["predictedSurOverMap"] <= 0.82,
@@ -2154,8 +2354,48 @@ def bake_single_map(
         "plateB_alpha_cut_ok": float((plate_b[..., 3] < 0.5).mean()) > 0.03,
     }
 
+    outputs_dict = {
+        "PlateA": {
+            "file": rel_repo(pa_path),
+            "asset": f"/Game/EnvMaps/{name}/ConceptPaste/T_{name}_ConceptPlateA",
+            "size": list(PLATE_A_SIZE),
+            "linear": False,
+            "sha256": pa_sha,
+            "bytes": pa_path.stat().st_size,
+        },
+        "PlateB": {
+            "file": rel_repo(pb_path),
+            "asset": f"/Game/EnvMaps/{name}/ConceptPaste/T_{name}_ConceptPlateB",
+            "size": list(PLATE_B_SIZE),
+            "linear": False,
+            "sha256": pb_sha,
+            "bytes": pb_path.stat().st_size,
+        },
+        "Anim": {
+            "file": rel_repo(an_path),
+            "asset": f"/Game/EnvMaps/{name}/ConceptPaste/T_{name}_ConceptAnim",
+            "size": list(ANIM_SIZE),
+            "linear": True,
+            "sha256": an_sha,
+            "bytes": an_path.stat().st_size,
+            "channelMax": {ch: round(float(anim_rgba[..., i].max()), 3) for i, ch in enumerate("RGBA")},
+            "channelMean": {ch: round(float(anim_rgba[..., i].mean()), 4) for i, ch in enumerate("RGBA")},
+        },
+    }
+    if has_water and wt_sha is not None:
+        outputs_dict["Water"] = {
+            "file": rel_repo(wt_path),
+            "asset": f"/Game/EnvMaps/{name}/ConceptPaste/T_{name}_ConceptWater",
+            "size": list(ANIM_SIZE),
+            "linear": True,
+            "sha256": wt_sha,
+            "bytes": wt_path.stat().st_size,
+            "channelMax": {ch: round(float(water_rgba[..., i].max()), 3) for i, ch in enumerate("RGBA")},
+            "channelMean": {ch: round(float(water_rgba[..., i].mean()), 4) for i, ch in enumerate("RGBA")},
+        }
+
     report = {
-        "schema": "unmatched.universal-concept-paste-map/1",
+        "schema": "unmatched.universal-concept-paste-map/2",
         "slug": slug,
         "board": board_info,
         "sizeClass": cls["key"],
@@ -2165,6 +2405,14 @@ def bake_single_map(
             "mode": reg_mode,
             "innerCornersPx": [[round(float(x), 2), round(float(y), 2)] for x, y in inner["corners"]],
             "outerCornersPx": [[round(float(x), 2), round(float(y), 2)] for x, y in outer["outerCorners"]],
+            "perspective": {
+                "targetTaper": tgt_frame["taper"],
+                "outerTaper": round(outer_taper, 4),
+                "taperDiff": round(taper_diff, 4),
+                "targetAspect": tgt_frame["aspect"],
+                "outerAspect": round(outer_aspect, 4),
+                "aspectRelDiff": round(aspect_rel_diff, 4),
+            },
             "innerMetrics": {k: v for k, v in inner.items() if k != "corners"},
             "outerMetrics": {
                 "detectedOuterUU": outer["detectedOuterUU"],
@@ -2177,35 +2425,9 @@ def bake_single_map(
             "H_c0_to_src": [[round(float(v), 8) for v in row] for row in H_use],
         },
         "calibration": gain_info,
+        "animProfile": anim_prof,
         "mistColorSrgb": mist_hex,
-        "outputs": {
-            "PlateA": {
-                "file": rel_repo(pa_path),
-                "asset": f"/Game/EnvMaps/{name}/ConceptPaste/T_{name}_ConceptPlateA",
-                "size": list(PLATE_A_SIZE),
-                "linear": False,
-                "sha256": pa_sha,
-                "bytes": pa_path.stat().st_size,
-            },
-            "PlateB": {
-                "file": rel_repo(pb_path),
-                "asset": f"/Game/EnvMaps/{name}/ConceptPaste/T_{name}_ConceptPlateB",
-                "size": list(PLATE_B_SIZE),
-                "linear": False,
-                "sha256": pb_sha,
-                "bytes": pb_path.stat().st_size,
-            },
-            "Anim": {
-                "file": rel_repo(an_path),
-                "asset": f"/Game/EnvMaps/{name}/ConceptPaste/T_{name}_ConceptAnim",
-                "size": list(ANIM_SIZE),
-                "linear": True,
-                "sha256": an_sha,
-                "bytes": an_path.stat().st_size,
-                "channelMax": {ch: round(float(anim_rgba[..., i].max()), 3) for i, ch in enumerate("RGBA")},
-                "channelMean": {ch: round(float(anim_rgba[..., i].mean()), 4) for i, ch in enumerate("RGBA")},
-            },
-        },
+        "outputs": outputs_dict,
         "previews": prev_paths,
         "conceptPasteBlock": cp_block,
         "checks": checks,

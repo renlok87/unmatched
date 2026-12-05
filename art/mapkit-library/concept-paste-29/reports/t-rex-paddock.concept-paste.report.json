@@ -1,5 +1,5 @@
 {
-  "schema": "unmatched.universal-concept-paste-map/1",
+  "schema": "unmatched.universal-concept-paste-map/2",
   "slug": "t-rex-paddock",
   "board": {
     "slug": "t-rex-paddock",
@@ -66,6 +66,14 @@
         628.64
       ]
     ],
+    "perspective": {
+      "targetTaper": 1.1271,
+      "outerTaper": 1.1677,
+      "taperDiff": 0.0406,
+      "targetAspect": 2.1131,
+      "outerAspect": 1.817,
+      "aspectRelDiff": 0.0535
+    },
     "innerMetrics": {
       "seedPx": [
         743,
@@ -185,15 +193,21 @@
     ]
   },
   "calibration": {
-    "gainLinear": 0.903,
+    "gainLinear": 0.907,
     "rawK1SurroundMeanY": 56.79,
     "rawK1SurroundMedianY": 46.42,
-    "predictedK1SurroundY": 53.87,
-    "predictedMaxQuadY": 69.57,
+    "predictedK1SurroundY": 53.99,
+    "predictedMaxQuadY": 69.72,
     "targetSurroundY": 62.5,
     "expectedMapY": 102.0,
-    "predictedSurOverMap": 0.528,
+    "predictedSurOverMap": 0.529,
     "highlightClipPct": 0.0
+  },
+  "animProfile": {
+    "windMode": "foliage",
+    "waterMode": "none",
+    "mistOpacity": 0.18,
+    "windAmp": 0.36
   },
   "mistColorSrgb": "#112624",
   "outputs": {
@@ -227,19 +241,19 @@
         1024
       ],
       "linear": true,
-      "sha256": "453685888808a546898ebeb7a0949d0166a684e1161578d3345344a8edea6a64",
-      "bytes": 292884,
+      "sha256": "a616e610eeb16381f7194c0cadce5b9e3ce0ad3ec827aa2c728e2914df132b96",
+      "bytes": 245282,
       "channelMax": {
         "R": 1.0,
-        "G": 1.0,
-        "B": 0.9,
+        "G": 0.823,
+        "B": 0.85,
         "A": 1.0
       },
       "channelMean": {
-        "R": 0.0011,
-        "G": 0.5355,
-        "B": 0.5887,
-        "A": 0.7035
+        "R": 0.0007,
+        "G": 0.0007,
+        "B": 0.5498,
+        "A": 0.7036
       }
     }
   },
@@ -251,7 +265,7 @@
     "corners": "art/mapkit-library/concept-paste-29/previews/sheet_t-rex-paddock_corners.jpg"
   },
   "conceptPasteBlock": {
-    "note": "Universal ConceptPaste painted 3D-relief diorama surround (compact, gainLinear=0.903, predSurY=53.87, 2 synced lantern lights).",
+    "note": "C0-locked ConceptPaste diorama surround (compact, gainLinear=0.907, predSurY=53.99, 2 synced lights, wind=foliage, water=off).",
     "default": "on",
     "mode": "paste",
     "variant": "concept",
@@ -312,7 +326,7 @@
     },
     "grade": {
       "mode": "aces-inverse",
-      "gainLinear": 0.903,
+      "gainLinear": 0.907,
       "emissiveScale": 1.0,
       "fitScale": [
         3.0302,
@@ -341,13 +355,13 @@
       {
         "id": "lantern-1",
         "loc": [
-          644.9,
-          -67.9,
-          101.2
+          638.7,
+          -52.4,
+          121.2
         ],
-        "colorSrgb": "#FFBB5D",
-        "intensityCd": 68.0,
-        "radius": 259.7,
+        "colorSrgb": "#FFBD5E",
+        "intensityCd": 43.5,
+        "radius": 249.6,
         "flicker": {
           "amp": 0.09,
           "hz": 3.7
@@ -356,13 +370,13 @@
       {
         "id": "lantern-2",
         "loc": [
-          -549.4,
-          177.0,
-          70.6
+          -578.7,
+          193.1,
+          96.0
         ],
-        "colorSrgb": "#FFBD40",
-        "intensityCd": 65.9,
-        "radius": 249.3,
+        "colorSrgb": "#FFC246",
+        "intensityCd": 20.0,
+        "radius": 241.1,
         "flicker": {
           "amp": 0.105,
           "hz": 4.27
@@ -375,43 +389,46 @@
         {
           "id": "lantern-1",
           "c0Px": [
-            1726.9,
-            404.8
+            1727.0,
+            405.0
           ],
-          "radiusPx": 156.0,
+          "radiusPx": 100.8,
           "light": "lantern-1"
         },
         {
           "id": "lantern-2",
           "c0Px": [
-            275.9,
-            670.1
+            275.6,
+            670.0
           ],
-          "radiusPx": 136.0,
+          "radiusPx": 85.3,
           "light": "lantern-2"
         }
       ],
-      "wind": {
-        "ampPx": 0.38,
-        "hz": 0.24,
-        "gustHz": 0.58,
-        "gustAmp": 0.32,
-        "wavePx": 420
-      },
       "mist": {
         "opacity": 0.18,
         "panPxPerS": [
-          5.5,
+          5.0,
           -0.8
         ],
         "noisePx": 240,
         "colorSrgb": "#112624"
+      },
+      "wind": {
+        "ampPx": 0.36,
+        "hz": 0.24,
+        "gustHz": 0.58,
+        "gustAmp": 0.3,
+        "wavePx": 420
       }
     }
   },
   "checks": {
     "inner_corners_ok": true,
     "edge_residuals_le_2_5px": true,
+    "perspective_taper_ok": true,
+    "perspective_aspect_ok": true,
+    "anim_wall_safe_ok": true,
     "k1_source_coverage_ge_85pct": true,
     "gain_within_parser_range": true,
     "sur_over_map_in_sweet_spot": true,
@@ -420,5 +437,5 @@
     "plateB_alpha_cut_ok": true
   },
   "checksPassed": true,
-  "seconds": 70.69
+  "seconds": 76.35
 }

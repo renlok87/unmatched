@@ -41,7 +41,78 @@
       "tr-flare-sw-embers",
       "tr-sparks-w"
     ],
-    "add": []
+    "add": [
+      {
+        "id": "cp-motes-w",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          -585.0,
+          104.4,
+          42.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 1881918728,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.2,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 28.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            2.6,
+            3.1,
+            1.0
+          ]
+        }
+      },
+      {
+        "id": "cp-motes-e",
+        "system": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "loc": [
+          585.0,
+          104.4,
+          42.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "seed": 1881918801,
+        "warmupS": 3.5,
+        "reducedMotion": "off",
+        "user": {
+          "SpawnRate": 2.2,
+          "Lifetime Min": 4.0,
+          "Lifetime Max": 6.0,
+          "Sphere Radius": 28.0,
+          "Uniform Sprite Size Min": 3.2,
+          "Uniform Sprite Size Max": 4.4,
+          "Noise Strength": 5.5,
+          "Color": [
+            2.6,
+            3.1,
+            1.0
+          ]
+        }
+      },
+      {
+        "id": "cp-spray-south",
+        "system": "/Game/EnvKit/FX/NS_Env_FallsSpray",
+        "loc": [
+          0.0,
+          361.1,
+          8.0
+        ],
+        "yawDeg": 0.0,
+        "scale": 0.36,
+        "seed": 1881919618,
+        "warmupS": 2.5,
+        "reducedMotion": "off"
+      }
+    ]
   },
-  "notes": "Universal ConceptPaste painted 3D-relief diorama surround for t-rex-paddock: removes all conflicting base props (26) and base fx (4), keeping optional subtle atmospheric FX only."
+  "notes": "C0-locked ConceptPaste diorama surround for t-rex-paddock: removes conflicting base props (26) and base fx (4), adding 3 live frame-safe Niagara FX."
 }
