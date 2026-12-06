@@ -131,6 +131,18 @@
       "model": "Gemini AI Voiceover (Google Vids)",
       "url": "https://workspace.google.com/terms/service-terms/",
       "checked": "2026-11-29"
+    },
+    {
+      "service": "Gemini",
+      "model": "Gemini web image generation (Hydrogen High)",
+      "url": "https://policies.google.com/terms/generative-ai",
+      "checked": "2026-12-06"
+    },
+    {
+      "service": "Tripo",
+      "model": "Tripo Studio H3.5 Preview",
+      "url": "https://www.tripo3d.ai/terms",
+      "checked": "2026-12-06"
     }
   ],
   "entries": [
@@ -15361,13 +15373,85 @@
       "result_path": "docs/game-design/evidence/2026-11-29-annie-jill/voice-production.json",
       "status": "ok",
       "note": "Four dialogue sessions and two wordless reaction sessions. 76 spoken lines and 8 wordless reactions. 84 SoundWave assets."
+    },
+    {
+      "date": "2026-12-06T11:32:11+05:00",
+      "service": "Gemini",
+      "model": "Gemini web image generation (Hydrogen High)",
+      "template": "T-GEMINI-IMG",
+      "task_id": "AN-45",
+      "units": "4 генераций",
+      "quoted": null,
+      "cost": null,
+      "balance_before": null,
+      "balance_after": null,
+      "service_task_id": null,
+      "seed": null,
+      "prompt_file": "",
+      "result_path": "art/experiments/beowulf-swarm/parts/BodyFace/source/neutral_face_front.png",
+      "status": "ok",
+      "note": "Wave 1 modular-character-swarm Beowulf: neutral flat-lit face portrait + 3 isolated ornament refs (helmet, buckle, torc), 0 retries, 0 watermarks"
+    },
+    {
+      "date": "2026-12-06T11:32:12+05:00",
+      "service": "Tripo",
+      "model": "Tripo Studio H3.5 Preview",
+      "template": "T-TRIPO-PART",
+      "task_id": "AN-45",
+      "units": "single-image, HD Model, Ultra 5M, 8K PBR, Remove Lighting, private",
+      "quoted": 80,
+      "cost": 80,
+      "balance_before": 18895,
+      "balance_after": 18815,
+      "service_task_id": "86b51885-0198-42cf-8dcd-f4a1438c6891",
+      "seed": null,
+      "prompt_file": "art/experiments/beowulf-swarm/parts/Helmet/source/tripo_prompt.txt",
+      "result_path": "art/experiments/beowulf-swarm/parts/Helmet/source/helmet_tripo.glb",
+      "status": "ok",
+      "note": "Wave 1 isolated Vendel Spangenhelm helmet for beowulf-swarm"
+    },
+    {
+      "date": "2026-12-06T11:32:12+05:00",
+      "service": "Tripo",
+      "model": "Tripo Studio H3.5 Preview",
+      "template": "T-TRIPO-PART",
+      "task_id": "AN-45",
+      "units": "single-image, HD Model, Ultra 5M, 8K PBR, Remove Lighting, private",
+      "quoted": 80,
+      "cost": 80,
+      "balance_before": 18815,
+      "balance_after": 18735,
+      "service_task_id": "321c77a7-79bf-4f1d-85ed-2b7b9cb2ee1f",
+      "seed": null,
+      "prompt_file": "art/experiments/beowulf-swarm/parts/Armor/source/tripo_prompt.txt",
+      "result_path": "art/experiments/beowulf-swarm/parts/Armor/source/buckle_tripo.glb",
+      "status": "ok",
+      "note": "Wave 1 isolated Norse sun-wheel belt buckle for beowulf-swarm"
+    },
+    {
+      "date": "2026-12-06T11:32:12+05:00",
+      "service": "Tripo",
+      "model": "Tripo Studio H3.5 Preview",
+      "template": "T-TRIPO-PART",
+      "task_id": "AN-45",
+      "units": "single-image, HD Model, Ultra 5M, 8K PBR, Remove Lighting, private",
+      "quoted": 80,
+      "cost": 80,
+      "balance_before": 18735,
+      "balance_after": 18655,
+      "service_task_id": "4098bb83-a363-4d08-8029-7a4c580a9383",
+      "seed": null,
+      "prompt_file": "art/experiments/beowulf-swarm/parts/Cloak/source/tripo_prompt.txt",
+      "result_path": "art/experiments/beowulf-swarm/parts/Cloak/source/torc_tripo.glb",
+      "status": "ok",
+      "note": "Wave 1 isolated Norse golden wolf-head torc clasp for beowulf-swarm"
     }
   ],
   "totals": {
     "syntx_spent": 6.0,
-    "tripo_spent": 25745.0,
+    "tripo_spent": 25985.0,
     "codex_packages": 149,
-    "gemini_generations": 58,
+    "gemini_generations": 62,
     "stiva_generations": 0
   }
 }

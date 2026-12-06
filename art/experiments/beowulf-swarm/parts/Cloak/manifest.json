@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "module_id": "Cloak",
+  "worker": "cloth",
+  "mesh_type": "SK",
+  "blend_path": "art/experiments/beowulf-swarm/parts/Cloak/export/Cloak.blend",
+  "object_name": "SK_Cloak",
+  "material_slots": [
+    {
+      "slot_index": 0,
+      "bible_material_id": "MAT_BearFur_Ext",
+      "cc0_pbr": "Fabric062",
+      "baked_textures": {
+        "base_color": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Fur_BaseColor.png",
+        "normal_gl": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Fur_NormalGL.png",
+        "normal_dx": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Fur_NormalDX.png",
+        "ao": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Fur_AO.png",
+        "roughness": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Fur_Roughness.png"
+      }
+    },
+    {
+      "slot_index": 1,
+      "bible_material_id": "MAT_BearFur_Lining",
+      "cc0_pbr": "Leather030",
+      "baked_textures": {
+        "base_color": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Lining_BaseColor.png",
+        "normal_gl": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Lining_NormalGL.png",
+        "normal_dx": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Lining_NormalDX.png",
+        "ao": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Lining_AO.png",
+        "roughness": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Lining_Roughness.png"
+      }
+    },
+    {
+      "slot_index": 2,
+      "bible_material_id": "MAT_Gold_Norse",
+      "cc0_pbr": "Metal009",
+      "baked_textures": {
+        "base_color": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Torc_BaseColor.png",
+        "normal_gl": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Torc_NormalGL.png",
+        "normal_dx": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Torc_NormalDX.png",
+        "ao": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Torc_AO.png",
+        "roughness": "art/experiments/beowulf-swarm/parts/Cloak/export/textures/T_Cloak_Torc_Roughness.png"
+      }
+    }
+  ],
+  "attachment": {
+    "mode": "chain_sim",
+    "chain_prefix": "cape"
+  },
+  "hide_body_zones": [],
+  "input_hashes": {
+    "mannequin_sha256": "81ed3f2137dec4633e8cbd3896bd2a5ae6c61c63bd50503de9cea3a1a78b1ed6",
+    "bible_sha256": "e0813867f07494fd713dd1fb50b5ac2d4b41fca5b627385dc7c4c59c20de4f94",
+    "breakdown_sha256": "8367d0d84f85a533345e3614102d74c42b3a11eda6ea1853618c8e0592d8ad70",
+    "landmarks_sha256": "4c20e71e41aaa1f6a84525bc8ce18d580d1dda5317e6d168b94d249afc17c171",
+    "qa_rig_sha256": "f84cb51bf0c4f0b3290e39c828fb95d15d9681e28eba176dfe1ed4451ff5019b",
+    "source_sha256": "c48dc7350004208f0f726d57b2370a21345d9cc447c3fe30799fa698e2a1d89f",
+    "script_sha256": "6d1eeb7625b0eae5783b1cc0365f58c4a58f9a82bc1e691a5689879bfeaf594b"
+  },
+  "clearance_audit": {
+    "sk_armor_max_pen_mm": 0.0,
+    "sk_armor_pen_verts_faces": 0,
+    "layer1_undercloth_max_pen_mm": 0.0,
+    "layer1_undercloth_pen_verts_faces": 0,
+    "mannequin_body_max_pen_mm": 0.0,
+    "sk_helmet_max_pen_mm": 0.0,
+    "front_beard_max_pen_mm": 4.24,
+    "front_beard_pen_verts_faces": 20,
+    "back_ponytail_max_pen_mm": 25.12,
+    "back_ponytail_pen_verts_faces": 12,
+    "hip_thigh_billowing_width_m": 0.62,
+    "drape_height_m": 1.2833,
+    "z_range_m": [
+      0.4308,
+      1.7141
+    ],
+    "x_range_m": [
+      -0.3598,
+      0.3521
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "tris": 13034,
+    "quad_ratio": 0.7397,
+    "non_manifold_edges": 0,
+    "ngons": 0,
+    "max_uv_stretch": 2.925,
+    "texel_density_px_per_cm": 15.86,
+    "max_penetration_mm": 0.0,
+    "validator_timestamp": "2026-12-06T09:56:39.024343+00:00"
+  },
+  "qa_review": {
+    "approved": true,
+    "score": 8.6,
+    "p0_count": 0,
+    "reviewer_profile": "Gemini 4 Neon XHigh",
+    "round": 3,
+    "renders": [
+      "art/experiments/beowulf-swarm/parts/Cloak/qa_renders/Cloak_qa_contact_sheet.png",
+      "art/experiments/beowulf-swarm/parts/Cloak/qa_renders/Cloak_with_armor_contact_sheet.png",
+      "art/experiments/beowulf-swarm/parts/Cloak/qa_renders/Cloak_ctx_05_torc_collar_macro.png"
+    ]
+  }
+}

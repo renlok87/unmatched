@@ -1,0 +1,117 @@
+{
+  "reviewer": "blind-critic-b",
+  "profile": "Gemini 4 Hydrogen XHigh",
+  "hero": "Beowulf",
+  "verdict": "FAIL",
+  "score": 5.4,
+  "p0_count": 7,
+  "p1_count": 5,
+  "checklist_assessment": {
+    "face_eyes_lashes_skin": "FAIL — Overexposed pinkish-white skin on face and plastic mannequin-like arms; startled doll-like eye stare with large exposed sclera and almost invisible 3D eyelashes; weak eyebrows vs neutral_face_front.png.",
+    "hair_cards_and_beard": "FAIL — HairBare has jagged sawtooth alpha stair-stepping along the forehead and a flat dark cap silhouette; cheek beard cards show harsh vertical seam and frayed floating spikes; mustache forms a stiff hovering arch; scalp, cheek cards, and braids do not match #7D4B28 uniformly.",
+    "pbr_materials_and_harmony": "PARTIAL — Helmet iron/gold, wool trousers, shield back planks, and leather belt/bracers read well; however tunic trims/torc/sword hilt are overly bright yellow-gold vs helmet gold, sword leather grip is flat clay-smooth, chainmail reads bluish and crushes to black on Marmoreal board, and bear fur reads clumpy/scale-like with crushed-black inner cape.",
+    "weapons_and_hand_grips": "FAIL — Left fist is curled around empty air above/outside the shield handle with a rigid porpax arch floating inches off the forearm bracer; right-hand fingers visibly clip/interpenetrate into the sword leather grip.",
+    "three_skins_and_cpd_12_13_14": "FAIL — 3 curated skins are modular and distinct in silhouette/cloak/palette (though GrendelBane chainmail/trims resemble WarKing too closely), but CPD 12 (HitTint=1.0) floods entire modules and washes the face muddy pink instead of a scarlet Fresnel rim, and CPD 13/14 (Ash Dissolve=0.45) is a Z-only height wipe leaving sword, helmet, upper armor, and cloak untouched with vertical stripe artifacts on the shield."
+  },
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "area": "Weapons & Hand Grips — Left Hand Shield Grip",
+      "evidence": "05_ue5_weapons_grips_macro.png (Right panel), 01_ue5_three_skins_lineup.png, 10_marmoreal_board_55deg_2x_crops.png, assembly_report.json (forearm_mid_in_shield_local_m [-0.043, -0.0179, 0.1903] vs porpax_target_local_m [-0.052, 0.0, 0.17])",
+      "defect": "Beowulf's left fist does not grip the wooden shield handle inside the boss pocket: the hand is curled around empty air above/outside the handle bar with visible daylight between the fingers and wood grip (only the outer pinky edge grazes the handle), which remains visibly empty even at 55-degree board scale.",
+      "owner_worker": "assembler",
+      "fix": "Adjust Socket_HandL_Shield transform and repose hand_l thumb/fingers around the wooden handle cylinder inside the boss cavity across rest pose and all 7 animation clips so fingers close tightly around the grip with zero floating gap."
+    },
+    {
+      "id": "P0-2",
+      "area": "Weapons & Hand Grips — Shield Porpax & Rim Strap",
+      "evidence": "05_ue5_weapons_grips_macro.png (Right panel), 10_marmoreal_board_55deg_2x_crops.png",
+      "defect": "The leather porpax strap on SM_Beowulf_Shield forms an oversized rigid arch hovering inches off the outer side of the left forearm bracer rather than wrapping cleanly around the arm, while a detached strap/grey metal ring floats near the right shield rim and the boss cutout shows a bright white rim seam.",
+      "owner_worker": "weapons",
+      "fix": "Reshape the porpax strap arch on SM_Beowulf_Shield to conform snugly to the posed forearm bracer once Socket_HandL_Shield is locked, anchor or remove the loose rim ring strap, and clean up the boss-cavity inner cutout ring."
+    },
+    {
+      "id": "P0-3",
+      "area": "Weapons & Hand Grips — Right Hand Sword Hilt Clipping",
+      "evidence": "05_ue5_weapons_grips_macro.png (Left panel)",
+      "defect": "Beowulf's right-hand fingers (index, middle, and ring tips/inner phalanges) visibly interpenetrate and slice straight into the brown leather sword grip cylinder, creating jagged flesh-into-leather clipping seams while the upper palm sits slightly detached below the crossguard collar.",
+      "owner_worker": "assembler",
+      "fix": "Adjust Socket_HandR_Sword placement and repose hand_r finger curl radius in Blender (coordinating grip diameter with weapons if needed) so all fingers and thumb sit flush on the exterior of the leather wrap across all 7 clips with zero interpenetration."
+    },
+    {
+      "id": "P0-4",
+      "area": "Face, Eyes, Eyelashes & Portrait Likeness",
+      "evidence": "02_ue5_warking_face_helmet_macro.png, 03_ue5_barechampion_face_hair_macro.png vs neutral_face_front.png",
+      "defect": "The eyes exhibit a startled plastic-doll stare with excessive exposed white sclera around small bright-cyan irises, almost no visible 3D eyelashes (SK_Beowulf_Eyelashes) or upper-lid lash shadow/socket AO, and faint sparse eyebrows instead of the heavy-browed, narrowed, deep-set #5A7485 steel-blue warrior gaze of neutral_face_front.png.",
+      "owner_worker": "face-hair",
+      "fix": "Narrow the upper eyelid rest shape and add upper-lid socket AO/shadow; deepen eye iris shading to #5A7485 steel-blue with a dark limbal ring and proper gaze convergence; increase SK_Beowulf_Eyelashes strand density, thickness, and dark opacity; restore thick furrowed auburn eyebrows matching neutral_face_front.png."
+    },
+    {
+      "id": "P0-5",
+      "area": "Skin Look-Dev & Exposure",
+      "evidence": "02_ue5_warking_face_helmet_macro.png, 03_ue5_barechampion_face_hair_macro.png, 05_ue5_weapons_grips_macro.png, 10_marmoreal_board_55deg_2x_crops.png vs neutral_face_front.png & lookdev_bible.json",
+      "defect": "Face, forearm, and hand skin is overexposed into washed-out pale pinkish-white highlights with flat orange-peach subsurface glow, erasing the weathered pores, forehead scar, freckles, and #C99E80 Nordic tan on the face and making forearms/hands read like smooth poreless plastic mannequin parts.",
+      "owner_worker": "body-anatomy",
+      "fix": "Recalibrate MAT_Body_Skin base albedo, roughness (0.34-0.72), specular (0.42), and SSS intensity/radius in UE 5.9; restore crisp facial pore, scar, and freckle normal/cavity detail and add realistic forearm hair/vein/knuckle micro-relief and roughness breakup."
+    },
+    {
+      "id": "P0-6",
+      "area": "Hair Cards, Hairline & Cheek Beard Integration",
+      "evidence": "02_ue5_warking_face_helmet_macro.png, 03_ue5_barechampion_face_hair_macro.png vs neutral_face_front.png",
+      "defect": "HairBare has severe jagged sawtooth alpha stair-stepping across the forehead and looks like a flat tight dark-brown skullcap with little layered volume; cheek beard cards start at an abrupt clean-shaven edge and terminate in frayed, spiky semi-transparent triangles floating off the jawline/neck; the mustache forms a stiff tube-like arch around the mouth; hair, cheek cards, and braids do not match #7D4B28 uniformly.",
+      "owner_worker": "face-hair",
+      "fix": "Replace hard alpha cutout edges on HairBare with soft feathered/dithered multi-layer hair cards and sculpted swept-back #7D4B28 volume matching neutral_face_front.png; blend cheek stubble smoothly into dense layered jaw/neck beard cards with zero floating triangular spikes; re-lay organic mustache cards around the lips and unify hair/beard albedo and roughness across all cards and braids."
+    },
+    {
+      "id": "P0-7",
+      "area": "Native CPD 12 (HitTint) & CPD 13/14 (Ash Dissolve)",
+      "evidence": "07_ue5_cpd_hittint_dissolve.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "defect": "CPD 12 (HitTint=1.0) floods boots, bracers, helmet, fur, beard, chainmail, and shield in flat opaque orange-red and washes the face and trousers muddy pink-red instead of producing a clean scarlet Fresnel rim. CPD 13/14 (Ash Dissolve=0.45) is a pure vertical Z-height wipe with a wide bright-orange gradient band, leaving SM_Beowulf_Sword, helmet, upper armor, upper body, and cloak shoulders completely un-eroded, lacking dark charred inner walls, and creating vertical stripe artifacts along the shield bottom.",
+      "owner_worker": "assembler",
+      "fix": "Update all 9 M_Mod_* master materials so CPD 12 drives strictly a high-exponent view-dependent Fresnel rim (e.g., Pow(1 - NdotV, 3.5-4.5)) without tinting interior skin/cloth/metal surfaces; replace the Z-only wipe in CPD 13/14 with 3D world/object-space triplanar noise erosion across all modules (explicitly including sword, helmet, cloak, upper armor, body, and shield), add dark charred inner-wall/backface edge shading with a crisp thin ember line, and eliminate shield UV/projection striping."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "area": "PBR Metal Harmony, Chainmail Hue & GrendelBane Differentiation",
+      "evidence": "01_ue5_three_skins_lineup.png, 02_ue5_warking_face_helmet_macro.png, 03_ue5_barechampion_face_hair_macro.png, 05_ue5_weapons_grips_macro.png",
+      "defect": "Gold on tunic trims, torc, and sword hilt reads overly bright yellow-gold compared to the weathered antique Norse gold on the helmet; chainmail reads overly blue-tinted and tight-fitted around waist/biceps; GrendelBane uses nearly identical chainmail and bright gold trims instead of #383D44 blackened iron; BareChampion's baldric strap ends as a blocky floating tab on the right shoulder.",
+      "owner_worker": "armor",
+      "fix": "Harmonize MAT_Gold_Norse roughness/patina across trims, torc, buckle, and sword hilt to #C99A35; neutralize chainmail hue toward #5E6266 dark weathered iron and give GrendelBane distinct #383D44 blackened-iron mail/trims; seat the baldric shoulder end cleanly into back straps."
+    },
+    {
+      "id": "P1-2",
+      "area": "Bear Fur Cloak, Cape Dark Crush, Lunge Deformation & Torc Fit",
+      "evidence": "01_ue5_three_skins_lineup.png, 02_ue5_warking_face_helmet_macro.png, 10_marmoreal_board_55deg_2x_crops.png vs beowulf-front.png",
+      "defect": "Bear fur mantle reads like dark scale/feather clumps with heavy black crevices, the inner cape crushes to near-pure black behind the torso/legs, the cape tents stiffly upward behind the shoulder during LungeAttack, and the fur collar terminates behind the clavicles instead of clasping into the gold torc on the chest as in beowulf-front.png.",
+      "owner_worker": "cloth",
+      "fix": "Soften bear-fur clump relief into natural shaggy fur tufts (#6E5236), lift inner cape lining albedo/roughness detail (#3C2B1E) so folds remain readable, refine LungeAttack shoulder/cape skinning weights to remove stiff tenting, and extend the fur mantle collar edges to meet the torc clasp."
+    },
+    {
+      "id": "P1-3",
+      "area": "Marmoreal 55-deg Board Contrast & Pedestal Look-Dev",
+      "evidence": "01_ue5_three_skins_lineup.png, 10_marmoreal_board_55deg_2x_crops.png vs lookdev_bible.json",
+      "defect": "Under Marmoreal 55-degree board lighting, the chainmail tunic and SM_Beowulf_Pedestal (#3D4044) crush to near-pure black (#030303), exaggerating contrast against pale overexposed skin and bright yellow trims.",
+      "owner_worker": "assembler",
+      "fix": "Raise minimum diffuse/metallic reflectance on chainmail and stone pedestal materials (MAT_Armor_Chainmail, MAT_Pedestal_Stone) so stone grain and chainmail rings remain legible at -55 deg pitch."
+    },
+    {
+      "id": "P1-4",
+      "area": "Sword Grip Material, Crossguard Bevels & Shield Boss Cavity",
+      "evidence": "05_ue5_weapons_grips_macro.png",
+      "defect": "Sword hilt wrap looks like smooth flat clay rather than weathered #5C3B24 saddle leather, crossguard ends look faceted/blocky with stretched side texture, and the inner shield boss cavity displays blurry noisy metal shading and plain sphere rivets.",
+      "owner_worker": "weapons",
+      "fix": "Apply weathered saddle-leather normal/roughness grain and wrap seams to the sword grip, refine crossguard bevels/UVs, and clean up the shield boss interior metal texture and rivet bevels."
+    },
+    {
+      "id": "P1-5",
+      "area": "HairUnderHelm Temple & Neck Fit",
+      "evidence": "02_ue5_warking_face_helmet_macro.png",
+      "defect": "A stray orange-brown hair card edge pokes awkwardly at Beowulf's left temple inside the helmet rim, while pale flat neck skin shows beside the thin sideburn card under the cheekguard.",
+      "owner_worker": "face-hair",
+      "fix": "Tuck HairUnderHelm temple cards cleanly inside the helmet liner margin and fill jaw/neck transition cards cleanly beneath cheekguards."
+    }
+  ],
+  "summary": "FAIL (5.4/10.0, 7 P0, 5 P1). Modular UE 5.9 assembly is structurally wired (8 SK + 3 SM, 3 distinct skins, LOD0 locked, zero torso BodyHideMask poke-through, clean helmet metal/gold relief, solid beard braid geometry and wool trousers), but final UE5 macro and Marmoreal board renders reveal blocking P0 defects: left hand floats in empty air above the shield handle with a wide rigid porpax hoop; right-hand fingers clip straight through the sword leather grip; face/arms suffer severe pinkish-white overexposure and plastic-mannequin shading; eyes have a startled doll stare with missing visible 3D eyelashes; HairBare has a jagged sawtooth hairline and frayed floating cheek beard cards; and both CPD 12 (muddy pink face wash and full-body orange flood instead of Fresnel rim) and CPD 13/14 (Z-only height cut leaving sword, helmet, cloak, and upper torso completely intact with shield stripe artifacts) fail look-dev verification."
+}

@@ -1,0 +1,101 @@
+{
+  "reviewer": "blind-critic-b3",
+  "profile": "Gemini 4 Hydrogen XHigh",
+  "target_hero": "Beowulf",
+  "verdict": "FAIL",
+  "score": 6.8,
+  "p0_count": 3,
+  "p0_issues": [
+    {
+      "id": "P0-B1",
+      "area": "CPD 12/13/14 (HitTint & Ash Dissolve) — Sword",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/07_ue5_cpd_hittint_dissolve.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png",
+        "art/experiments/beowulf-swarm/assembly/ue5_import_audit.json"
+      ],
+      "description": "SM_Beowulf_Sword completely ignores both CPD 12 (HitTint=1.0) and CPD 13/14 (Ash Dissolve=0.42), contradicting ue5_import_audit.json (cpd_12_13_14.verified=true). In 07 left (HitTint=1.0), Body, Helmet, Armor, Cloak, and Shield all exhibit the scarlet Fresnel rim, whereas the sword blade, crossguard, spiral grip, and pommel show zero red Fresnel rim. In 07 right and 10 bottom-right (Ash Dissolve=0.42), the shield, cloak, armor skirt, and even the right forearm holding the sword actively erode with 3D FBM ember waves, while SM_Beowulf_Sword remains 100% intact with zero charring or dissolve (even at pommel/grip Z-heights where adjacent cloak/skirt meshes have already dissolved).",
+      "fix": "Ensure SM_Beowulf_Sword mesh components and material instances receive CPD slots 12/13/14 and share the same HitTint Fresnel and 3D FBM Ash Dissolve shader wiring used by Body, Armor, Cloak, and SM_Beowulf_Shield."
+    },
+    {
+      "id": "P0-B2",
+      "area": "Weapon Hand Grips — Left Hand Shield Handle & Porpax",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "In 05 right panel ('Left Hand - Shield Grip & Porpax'), the left hand exhibits two severe grip defects inside the forged-iron boss cavity: (1) a sharp protruding triangular skin spike/vertex pinch juts out to the right from the hand contour directly over the upper rim of the boss cavity; (2) the curled digits interpenetrate fingertip-to-fingertip in a tight pinched knot in front of/above the carved oak handle rather than wrapping flush around the wooden bar, leaving an unclosed grip/gap behind the fingers. Additionally, the porpax strap slightly clips into the outer raised leather folds of the left forearm bracer while bowing slightly proud along the lower wrist edge.",
+      "fix": "Clean up left-hand skinning/finger pose weights to eliminate the protruding skin spike, un-pinch the colliding fingertips so all fingers wrap cleanly around the oak shield handle cylinder, and tighten porpax strap clearance against the left forearm bracer."
+    },
+    {
+      "id": "P0-B3",
+      "area": "HairBare Closure/Hairline & Facial Beard/Sideburn Card Blending",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/02_ue5_warking_face_helmet_macro.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/03_ue5_barechampion_face_hair_macro.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/04_ue5_barechampion_back_360.png",
+        "art/experiments/beowulf-swarm/parts/BodyFace/source/neutral_face_front.png"
+      ],
+      "description": "Hair and beard card craft falls short of canonical neutral_face_front.png and fails closure checks: (1) HairBare in 03 sits noticeably flatter with reduced crown volume, faceted card steps at the left temple, and a hard abrupt forehead hairline edge without soft feathered root transition; (2) in 04, HairBare back view shows two dark notch/gap splits breaking the crown silhouette and pale grey/white jagged edge/ear-tip poke-through artifacts along both sides of the lower nape; (3) the 3D cheek-beard cards in 03 terminate in harsh spiky sawtooth cutouts over bare cheek stubble, the mustache hangs as stiff flat-cut curtains, and in 02 ('WarKing') a bare pale neck/jaw skin gap is exposed between the right beard braid and a flat, low-detail streaky HairUnderHelm sideburn card.",
+      "fix": "Close the crown hair-card gaps and nape edge artifacts in HairBare, restore fuller swept-back crown volume with soft alpha-feathered forehead hairline matching neutral_face_front.png, refine HairUnderHelm sideburns with stranded alpha detail and cheek coverage, and soften cheek-beard/mustache card root transitions into the facial stubble."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-B1",
+      "area": "PBR Chainmail Value & Distance Readability",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/01_ue5_three_skins_lineup.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/03_ue5_barechampion_face_hair_macro.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png",
+        "art/experiments/beowulf-swarm/contract/lookdev_bible.json"
+      ],
+      "description": "Chainmail reads noticeably brighter silvery-white under key lighting than the darker weathered gunmetal #5E6266 in lookdev_bible.json and beowulf-front.png, with high-contrast black holes on the chest (03) and mip/specular smoothing on the lower tunic skirt at lineup and 55-deg Marmoreal board distances (01, 10) that makes the skirt read like smooth brushed metal/linen rather than chainmail weave."
+    },
+    {
+      "id": "P1-B2",
+      "area": "GrendelBane Cape Lining Contrast & Edge-On Shield Visibility",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/01_ue5_three_skins_lineup.png"
+      ],
+      "description": "In 01, GrendelBane's frost-wolf fur, blackened iron, and crimson leather read distinctly, but the inner wolf-hide cape lining behind his legs crushes to near-pure black rather than reading as cool slate hide, and his ash-wood shield is turned almost purely edge-on in the lineup render."
+    },
+    {
+      "id": "P1-B3",
+      "area": "Face Brows, Eye Gaze & Arm Skin Texture Mismatch",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/02_ue5_warking_face_helmet_macro.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/03_ue5_barechampion_face_hair_macro.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/05_ue5_weapons_grips_macro.png",
+        "art/experiments/beowulf-swarm/parts/BodyFace/source/neutral_face_front.png"
+      ],
+      "description": "Face skin tone (#C99E80), scars, pores, level steel-blue 3D eyes, and 3D lashes match neutral_face_front.png well, but eyebrows are flat painted texture rather than 3D hair cards, eyes look slightly wide-open with a small bright white highlight speck at the outer canthus of the left eye in 03, and arm/hand skin (02, 03, 05) appears markedly smoother and more saturated warm terracotta-peach than the weathered, pore-detailed face."
+    },
+    {
+      "id": "P1-B4",
+      "area": "CPD 12 Shield Fresnel Flood & Dissolve Scale/Interior Wall",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/07_ue5_cpd_hittint_dissolve.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "On 07 left (HitTint=1.0), the face stays cleanly free of pink wash, but at the steep grazing angle the entire outer oak shield plank floods bright orange-red rather than preserving oak grain inside a crisp rim. On 07 right (Ash Dissolve=0.42), the cut-off underside of the hollow chainmail skirt reads as a dark unlit void rather than an articulated charred inner wall, and at 0.526 miniature scale on Marmoreal (10 bottom-right) dissolve erodes much higher onto the shield and right forearm than in 07 right, indicating world-space dissolve sensitivity to actor scale."
+    },
+    {
+      "id": "P1-B5",
+      "area": "Bear Fur Mantle Sculpt Tuft Coarseness & Right Middle Finger Curl",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/02_ue5_warking_face_helmet_macro.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "Bear fur mantle reads cleanly at board scale (09, 10) but shows somewhat thick, coarse sculpted tuft clumps at macro range (02). In 05 left panel, the right hand grips the spiral leather sword hilt cleanly without slicing, though the middle finger tip curls slightly loosely (~1-2 mm off the grip curve)."
+    }
+  ],
+  "checklist_summary": {
+    "face_eyes_lashes_skin": "Strong portrait likeness, weathered face pores/scars, level steel-blue 3D eyes, upper-lid shadow, and visible 3D lashes (03); minor wide-eyed sclera exposure, flat textured brows, left outer-canthus white speck, and smoother/warmer arm skin.",
+    "hair_cards_helmet_beard": "Vendel helmet fit is clean with zero outward clipping and braided beard clears the golden wolf-head torc cleanly (02), but HairBare has crown-splitting notches/pale nape artifacts (04) and a flat hard forehead hairline (03), HairUnderHelm sideburn is a flat streaky card with a bare neck skin gap (02), and cheek-beard cards have spiky sawtooth transitions (03).",
+    "pbr_materials_palette": "Excellent hard-surface craft and antique gold/iron cohesion on helmet, torc, buckle, belt, sword hilt, and oak shield planks/boss; chainmail reads overly bright silver-white and smooths out on the skirt at distance; GrendelBane cape lining crushes near-black.",
+    "weapons_and_grips": "Sword craft and right-hand spiral leather wrap are solid (05 left), but left-hand shield grip shows a sharp protruding skin spike over the boss rim, colliding pinched fingertips, non-flush handle wrap, and minor porpax/bracer clipping (05 right).",
+    "three_skins_and_cpd": "All 3 skins are cleanly distinct on studio and Marmoreal 55-deg board renders. Body, Armor, Cloak, and Shield exhibit clean HitTint (no pink face wash) and 3D FBM Ash Dissolve ember waves, but SM_Beowulf_Sword completely misses both CPD 12 HitTint and CPD 13/14 Ash Dissolve in 07 and 10."
+  },
+  "summary": "FAIL (6.8/10, 3 P0 issues). Strong foundation in facial likeness, hard-surface metal/leather PBR, sword hilt & right-hand grip, 3-skin differentiation, and Marmoreal 55-deg board readability, but blocked from PASS by: (1) SM_Beowulf_Sword completely missing CPD 12 HitTint and CPD 13/14 Ash Dissolve in 07 and 10 despite audit JSON claiming verification; (2) deformed left-hand shield grip in 05 with a sharp protruding skin spike over the boss cavity, colliding fingertips, and non-flush handle wrap (+ minor porpax/bracer clipping); and (3) HairBare crown gaps/nape artifacts (04), flat hard-edged forehead hairline/low crown volume (03), and spiky cheek-beard/flat sideburn cards with neck skin gap (02, 03)."
+}

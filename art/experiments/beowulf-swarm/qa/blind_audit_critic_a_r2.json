@@ -1,0 +1,84 @@
+{
+  "reviewer": "blind-critic-a2",
+  "profile": "Gemini 4 Neon XHigh",
+  "domain": "360 Geometry, Anatomy, Proportions, Silhouette, Grounding, Combat Poses, Hero LOD0 Polycount Budget & Real Marmoreal 55-deg Board Readability",
+  "verdict": "FAIL",
+  "score": 7.7,
+  "p0_count": 1,
+  "pillar_scores": {
+    "silhouette_proportions_360_geometry": 7.3,
+    "grounding_and_combat_poses": 7.0,
+    "lod0_budget_and_technical_compliance": 9.8,
+    "marmoreal_55deg_board_readability": 7.9
+  },
+  "p0_issues": [
+    {
+      "id": "P0-A1",
+      "category": "combat_poses_victory_silhouette",
+      "location": "06_ue5_combat_poses_sheet.png (Panel 5: Victory Salute); assembly_report.json (pose_diagnostics.victory_blade_dir, victory_blade_flat_dir)",
+      "description": "Victory Salute fails the explicit 'broadside skyward sword' requirement both visually and mathematically. Hrunting is held diagonally sideways and tilted toward the camera at only 31.2 deg elevation above horizontal (victory_blade_dir = [0.626, -0.583, 0.518]) and is rotated 80.9 deg off broadside to the front camera (victory_blade_flat_dir = [-0.537, 0.159, 0.829], |flat_y| = 0.159 — just 9.1 deg from knife-edge-on). In 06_ue5_combat_poses_sheet.png the broadsword blade collapses into a jagged 1-2px razor wire/needle, and from the 55 deg board camera it points toward the viewer (|blade·cam| = 0.759, foreshortening projected length by 35%). Compounded by a stiff 90 deg L-bent right arm with a sharp chainmail sleeve fold pinching into the right bear-fur mantle.",
+      "evidence": "06_ue5_combat_poses_sheet.png Panel 5; assembly_report.json lines 127-136",
+      "recommended_fix": "Re-pose Victory Salute right shoulder/elbow/wrist so the sword points genuinely skyward (blade_dir Z >= 0.85, elevation >= 60-75 deg) with wrist rolled so the broad flat face of the blade faces the front/55 deg viewer (|flat_y| >= 0.70), and open the right elbow angle naturally to remove the armpit/mantle pinch."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-A1",
+      "category": "combat_poses_collar_gap",
+      "location": "06_ue5_combat_poses_sheet.png (Panel 4: Death Settle)",
+      "description": "When Beowulf bows his head steeply in DeathSettle, the rigid bear-fur mantle collar separates from the back of the helmet/neck, opening a visible crescent-shaped dark cloak cavity and exposing a bright pale bare-skin back-of-neck patch directly behind the helmet dome from the elevated 45-55 deg gameplay viewing angle.",
+      "evidence": "06_ue5_combat_poses_sheet.png Panel 4",
+      "recommended_fix": "Blend inner rear collar vertices of SK_Beowulf_Cloak partially onto neck_01/spine_03 and/or raise a dark chainmail/leather neck guard inside the collar so deep head flexion never exposes bare neck skin or a hollow cloak gap."
+    },
+    {
+      "id": "P1-A2",
+      "category": "proportions_and_cloak_silhouette_vs_concept",
+      "location": "01_ue5_three_skins_lineup.png; 04_ue5_barechampion_back_360.png; 08_ue5_360_turntable_sheet.png (0/90/180/270 deg) vs beowulf-front/side/back.png",
+      "description": "Overall silhouette and proportions fall short of the massive, hulking Geatish War-King concept: (1) the waist/ribcage is noticeably slim/tapered, chainmail sleeves fit like tight short T-shirt sleeves rather than loose boxy mid-bicep sleeves, and bare arms read as smooth slender cylinders lacking heroic bicep/forearm anatomical mass; (2) the bear-fur cape drops straight down as a narrow, stiff, flat rectangular plank behind the back with a hard horizontal ledge below the shoulder mantle (clearly visible at 90, 180, and 270 deg) instead of the broad, voluminous, flared A-line bear pelt in beowulf-front.png and beowulf-back.png.",
+      "evidence": "01_ue5_three_skins_lineup.png; 08_ue5_360_turntable_sheet.png panels 0/90/180/270 deg vs contract/refs/beowulf-front.png and beowulf-back.png",
+      "recommended_fix": "Widen the lower bear-fur cape silhouette into a natural organic A-line drape softening the horizontal mantle-to-cape step, and broaden upper-body/arm muscular volume and chainmail sleeve cuff fullness."
+    },
+    {
+      "id": "P1-A3",
+      "category": "armor_hem_seam_alignment",
+      "location": "04_ue5_barechampion_back_360.png; 01_ue5_three_skins_lineup.png; 06_ue5_combat_poses_sheet.png (Victory)",
+      "description": "The bottom hem of SK_Beowulf_Armor has a visible vertical step-offset (~1-2 cm height jump) at the center-back seam on 04_ue5_barechampion_back_360.png, breaking the horizontal gold braided border trim with a vertical strip of grey chainmail and a small dark notch at the seam. A minor vertical hem misalignment is also visible across the front skirt split, where the hanging center leather belt strap pinches/overlaps with the gold split-edge border.",
+      "evidence": "04_ue5_barechampion_back_360.png bottom center hem; 01_ue5_three_skins_lineup.png and 06_ue5_combat_poses_sheet.png front split hem",
+      "recommended_fix": "Level and symmetrize the left/right hauberk hem geometry and UV border strip across both back center seam and front split, and add ~5-8 mm forward clearance to the center hanging belt strap."
+    },
+    {
+      "id": "P1-A4",
+      "category": "marmoreal_night_shadow_readability",
+      "location": "10_marmoreal_board_55deg_2x_crops.png (Top-Left: WarKing Idle M17)",
+      "description": "Under marmoreal-night 55 deg overhead lighting, the shadowed front chainmail torso and circular sun-boss belt buckle beneath the bear-fur mantle drop very dark (chest/belt ROI mean luminance 14.7/255, 75.8% of pixels < 20/255, 30.7% < 10/255), nearly crushing the ornate belt medallion and upper chest mail detail into shadow, even though the helmet, beard, golden torc, fur mantle, trousers, sword, pedestal, and Ash Dissolve remain clearly readable.",
+      "evidence": "10_marmoreal_board_55deg_2x_crops.png TL tile; 09_marmoreal_board_55deg_wide.png M17",
+      "recommended_fix": "Lift base albedo / metalness specular floor or ambient fill on front chest chainmail and belt buckle gold/brass accents so they remain crisp under steep 55 deg marmoreal-night lighting."
+    },
+    {
+      "id": "P1-A5",
+      "category": "lunge_pose_blade_and_mantle_clip",
+      "location": "06_ue5_combat_poses_sheet.png (Panel 2: Lunge Attack); 10_marmoreal_board_55deg_2x_crops.png (Top-Right: WarKing LungeAttack M18)",
+      "description": "In 06 Panel 2 (showcase side view), the thrusting sword blade turns edge-on and breaks into a thin 1px stippled/aliased white line (although it reads broadside and crisp on the 55 deg Marmoreal board in 10 TR). In 10 TR, the outer left edge of the bear-fur mantle clips slightly over the top inner rim of the pulled-back round shield. (Note: assembly_report.json also reports idle_shield_vs_armor_bvh_overlaps = 138, which visually corresponds to tight porpax-strap contact on the leather bracer with zero body/trouser/cloak clipping in Idle.)",
+      "evidence": "06_ue5_combat_poses_sheet.png Panel 2; 10_marmoreal_board_55deg_2x_crops.png TR tile; assembly_report.json line 122",
+      "recommended_fix": "Roll right wrist ~20-25 deg in LungeAttack so the blade reads with clean thickness in showcase views without hurting the 55 deg board read, and abduct/lower the left shoulder slightly in Lunge so the shield rim stays cleanly clear of the bear-fur mantle."
+    },
+    {
+      "id": "P1-A6",
+      "category": "back_hair_nape_cards",
+      "location": "04_ue5_barechampion_back_360.png",
+      "description": "On BareChampion's rear head view, hair cards at the lower nape transition into dark, sparse jagged alpha streaks against the neck skin.",
+      "evidence": "04_ue5_barechampion_back_360.png rear nape",
+      "recommended_fix": "Add denser layered nape transition cards and soften the root alpha taper on SK_Beowulf_HairBare."
+    }
+  ],
+  "verified_passes": [
+    "Active WarKing LOD0 polycount = 90,438 tris (91,590 including pedestal) — cleanly inside the 60,000-95,000 hero budget; all 8 modular parts within their individual character_breakdown.json budgets.",
+    "Technical compliance 100% PASS: all_lod0_locked == true across all 11 SK/SM meshes (lod_count == 1), 104/104 textures never_stream == true with VT disabled, 0.0 cm socket readback error, 69 deform bones, 14 ARKit morph targets, Contact anim notify at 0.5s, CPD 12/13/14 verified across all 9 master materials, and S08Arena.umap confirmed completely untouched in git status and audit JSON.",
+    "Grounding PASS: idle_diff = 0.66 mm (<= 3 mm), lunge_diff = 1.04 mm (<= 3 mm), max_foot_r_m = 0.309 m (Idle) and 0.442 m (Lunge) (both <= 0.466 m pedestal radius); both boot soles visibly planted flat on the upper pedestal deck across all 8 turntable angles and all 5 combat poses.",
+    "Zero backward knee hyperextension visually verified across 90/270 deg profiles and all 5 combat poses (Idle, LungeAttack, DefenseBlock, DeathSettle, Victory).",
+    "DeathSettle weapon & shield clearance PASS: shield sits cleanly above the pedestal (death_shield_min_z_mm = 117.87 mm) and well clear of the left knee; sword sits clear of right leg and pedestal.",
+    "Complete 360-deg back geometry verified on cloakless BareChampion (04) and all 8 WarKing turntable angles (08): zero missing back polygons, clean weapon grip + porpax forearm seating, clean open hauberk split skirt during Lunge and Death, zero shield-to-trouser (68.84 mm) or shield-to-cloak (178.56 mm, 0 overlaps) clipping in Idle.",
+    "Real Marmoreal 55-deg board presence (09, 10) reads unmistakably at tabletop scale across all 4 stances/states (WarKing Idle, LungeAttack, BareChampion, and dramatic fiery Ash Dissolve 0.45) with crisp pedestal separation."
+  ],
+  "summary": "FAIL (7.7/10, 1 P0, 6 P1). Technical compliance, LOD0 budget (90,438 tris, all LOD0-locked, 100% never-stream, S08Arena untouched), boot grounding (0.66 mm idle / 1.04 mm lunge inside 0.466 m pedestal), knee flexion, 360-deg back coverage, DeathSettle shield/sword clearance (117.87 mm), and overall Marmoreal 55-deg board presence are solid. However, Victory Salute fails the explicit 'broadside skyward sword' gate (P0-A1: blade sits at only 31.2 deg elevation and 80.9 deg off broadside, collapsing Hrunting into a jagged 1-2px edge-on wire in 06_ue5_combat_poses_sheet.png with a stiff 90 deg arm/armpit pinch). Six P1 polish issues also hold the asset below AAA 8.0+: DeathSettle rear collar gap exposing bare neck/cloak void behind the helmet, slim torso/cylindrical arms and narrow flat rectangular cape vs the massive War-King concept, center-back hauberk hem vertical step seam breaking the gold border trim in 04, very dark shadowed chest mail/belt buckle (mean lum 14.7) in WarKing Idle on marmoreal-night, LungeAttack edge-on showcase blade + minor mantle-to-shield rim clip, and sparse BareChampion nape hair cards."
+}

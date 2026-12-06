@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "module_id": "Sword",
+  "worker": "weapons",
+  "mesh_type": "SM",
+  "blend_path": "art/experiments/beowulf-swarm/parts/Sword/export/Sword.blend",
+  "object_name": "SM_Sword",
+  "material_slots": [
+    {
+      "slot_index": 0,
+      "bible_material_id": "MAT_Sword_Blade",
+      "cc0_pbr_id": "steel_forged",
+      "base_tint_hex": "#8E949A",
+      "baked_textures": {
+        "normal_gl": "art/experiments/beowulf-swarm/parts/Sword/export/textures/T_Sword_Normal_GL.png",
+        "normal_dx": "art/experiments/beowulf-swarm/parts/Sword/export/textures/T_Sword_Normal_DX.png",
+        "ao": "art/experiments/beowulf-swarm/parts/Sword/export/textures/T_Sword_AO.png",
+        "cavity": "art/experiments/beowulf-swarm/parts/Sword/export/textures/T_Sword_Cavity.png",
+        "base_color": "art/material-library/cc0-raw/Metal032/Metal032_2K-JPG_Color.jpg",
+        "roughness": "art/material-library/cc0-raw/Metal032/Metal032_2K-JPG_Roughness.jpg"
+      }
+    },
+    {
+      "slot_index": 1,
+      "bible_material_id": "MAT_Gold_Norse",
+      "cc0_pbr_id": "gold_ornate",
+      "base_tint_hex": "#C99A35",
+      "baked_textures": {
+        "normal_gl": "art/experiments/beowulf-swarm/parts/Sword/export/textures/T_Sword_Normal_GL.png",
+        "normal_dx": "art/experiments/beowulf-swarm/parts/Sword/export/textures/T_Sword_Normal_DX.png",
+        "ao": "art/experiments/beowulf-swarm/parts/Sword/export/textures/T_Sword_AO.png",
+        "cavity": "art/experiments/beowulf-swarm/parts/Sword/export/textures/T_Sword_Cavity.png",
+        "base_color": "art/material-library/cc0-raw/Metal009/Metal009_2K-JPG_Color.jpg",
+        "roughness": "art/material-library/cc0-raw/Metal009/Metal009_2K-JPG_Roughness.jpg"
+      }
+    },
+    {
+      "slot_index": 2,
+      "bible_material_id": "MAT_Leather_Belt",
+      "cc0_pbr_id": "leather_saddle",
+      "base_tint_hex": "#5C3B24",
+      "baked_textures": {
+        "normal_gl": "art/experiments/beowulf-swarm/parts/Sword/export/textures/T_Sword_Normal_GL.png",
+        "normal_dx": "art/experiments/beowulf-swarm/parts/Sword/export/textures/T_Sword_Normal_DX.png",
+        "ao": "art/experiments/beowulf-swarm/parts/Sword/export/textures/T_Sword_AO.png",
+        "cavity": "art/experiments/beowulf-swarm/parts/Sword/export/textures/T_Sword_Cavity.png",
+        "base_color": "art/material-library/cc0-raw/Leather037/Leather037_2K-JPG_Color.jpg",
+        "roughness": "art/material-library/cc0-raw/Leather037/Leather037_2K-JPG_Roughness.jpg"
+      }
+    }
+  ],
+  "attachment": {
+    "mode": "socket",
+    "bone_name": "hand_r",
+    "socket_name": "Socket_HandR_Sword",
+    "local_offset_m": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "hide_body_zones": [],
+  "input_hashes": {
+    "mannequin_sha256": "81ed3f2137dec4633e8cbd3896bd2a5ae6c61c63bd50503de9cea3a1a78b1ed6",
+    "bible_sha256": "e0813867f07494fd713dd1fb50b5ac2d4b41fca5b627385dc7c4c59c20de4f94",
+    "breakdown_sha256": "8367d0d84f85a533345e3614102d74c42b3a11eda6ea1853618c8e0592d8ad70",
+    "landmarks_sha256": "4c20e71e41aaa1f6a84525bc8ce18d580d1dda5317e6d168b94d249afc17c171",
+    "qa_rig_sha256": "f84cb51bf0c4f0b3290e39c828fb95d15d9681e28eba176dfe1ed4451ff5019b",
+    "script_sha256": "b6a4a269ea0a41ba76c1979b19da0d83b42d75fae2eea5fe67874c2975035368"
+  },
+  "validation": {
+    "passed": true,
+    "tris": 6076,
+    "quad_ratio": 0.9095,
+    "non_manifold_edges": 0,
+    "ngons": 0,
+    "max_uv_stretch": 1.105,
+    "texel_density_px_per_cm": 30.94,
+    "max_penetration_mm": 0.0,
+    "validator_timestamp": "2026-12-06T09:17:04.999286+00:00"
+  },
+  "build": {
+    "script": "art/experiments/beowulf-swarm/parts/Sword/scripts/build_sword.py",
+    "source_strategy": "hard_surface_parametric",
+    "dimensions_m": [
+      0.0432,
+      0.2244,
+      1.0624
+    ],
+    "local_frame": "grip centre @ origin, blade +Z (tip 0.900), pommel -Z, edges +-Y, flats +-X",
+    "relief_height_map": "art/experiments/beowulf-swarm/parts/Sword/work/Sword_relief_height.png",
+    "tris_at_build": 6076
+  },
+  "qa_review": {
+    "approved": true,
+    "score": 8.4,
+    "p0_count": 0,
+    "reviewer_profile": "Opus high",
+    "round": 2,
+    "renders": [
+      "art/experiments/beowulf-swarm/parts/Sword/qa_renders/Sword_qa_views_sheet.png",
+      "art/experiments/beowulf-swarm/parts/Sword/qa_renders/Sword_qa_contact_sheet.png",
+      "art/experiments/beowulf-swarm/parts/Sword/qa_renders/Sword_v5_hilt_macro.png",
+      "art/experiments/beowulf-swarm/parts/Sword/qa_renders/Sword_v6_fuller_macro.png",
+      "art/experiments/beowulf-swarm/parts/Sword/qa_renders/Sword_v4_board55.png"
+    ],
+    "p1_notes": [
+      "Gold now reads antique, slightly olive-brass next to the Helmet gold; harmonise in UE material instance if needed.",
+      "Grip spiral wrap seams are subtle at board distance."
+    ]
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0.0",
+  "hero_slug": "beowulf",
+  "board_lighting_target": {
+    "map_profile": "marmoreal-night",
+    "sky_intensity": 3.0,
+    "camera_pitch_deg": 55.0
+  },
+  "texel_density_px_per_cm": {
+    "head": 20.48,
+    "hero_prop": 12.8,
+    "armor": 10.24,
+    "body": 10.24,
+    "cloth": 8.0
+  },
+  "palette": {
+    "iron_grey": "#5E6266",
+    "fur_brown": "#6E5236",
+    "weathered_wood": "#8B6A43",
+    "gold_torc": "#C99A35",
+    "nordic_skin": "#C99E80",
+    "hair_auburn_brown": "#7D4B28",
+    "saddle_leather": "#5C3B24",
+    "trousers_ash_linen": "#6D6257",
+    "eyes_steel_blue": "#5A7485"
+  },
+  "materials": {
+    "MAT_Body_Skin": {
+      "shader_class": "M_Mod_Skin",
+      "cc0_pbr_id": null,
+      "base_tint_hex": "#C99E80",
+      "metallic": 0.0,
+      "specular": 0.42,
+      "roughness_range": [0.34, 0.72],
+      "tile_scale_m": 0.15,
+      "ao_strength": 0.75,
+      "cavity_strength": 0.45,
+      "sss_color_hex": "#B84C35"
+    },
+    "MAT_Eye_Cornea": {
+      "shader_class": "M_Mod_Eye",
+      "cc0_pbr_id": null,
+      "base_tint_hex": "#5A7485",
+      "metallic": 0.0,
+      "specular": 0.82,
+      "roughness_range": [0.04, 0.12],
+      "tile_scale_m": 0.05,
+      "ao_strength": 0.45,
+      "cavity_strength": 0.20
+    },
+    "MAT_Hair_Norse": {
+      "shader_class": "M_Mod_HairCards",
+      "cc0_pbr_id": null,
+      "base_tint_hex": "#7D4B28",
+      "metallic": 0.0,
+      "specular": 0.30,
+      "roughness_range": [0.46, 0.68],
+      "tile_scale_m": 0.18,
+      "ao_strength": 0.82,
+      "cavity_strength": 0.55
+    },
+    "MAT_Helmet_Iron": {
+      "shader_class": "M_Mod_Armor",
+      "cc0_pbr_id": "iron_worn",
+      "base_tint_hex": "#5E6266",
+      "metallic": 0.90,
+      "specular": 0.55,
+      "roughness_range": [0.30, 0.56],
+      "tile_scale_m": 0.22,
+      "ao_strength": 0.90,
+      "cavity_strength": 0.75
+    },
+    "MAT_Gold_Norse": {
+      "shader_class": "M_Mod_Armor",
+      "cc0_pbr_id": "gold_ornate",
+      "base_tint_hex": "#C99A35",
+      "metallic": 0.94,
+      "specular": 0.62,
+      "roughness_range": [0.22, 0.44],
+      "tile_scale_m": 0.16,
+      "ao_strength": 0.88,
+      "cavity_strength": 0.78
+    },
+    "MAT_Armor_Chainmail": {
+      "shader_class": "M_Mod_Armor",
+      "cc0_pbr_id": "steel_dark",
+      "base_tint_hex": "#5E6266",
+      "metallic": 0.86,
+      "specular": 0.50,
+      "roughness_range": [0.36, 0.64],
+      "tile_scale_m": 0.18,
+      "ao_strength": 0.92,
+      "cavity_strength": 0.85
+    },
+    "MAT_Armor_BlackenedIron": {
+      "shader_class": "M_Mod_Armor",
+      "cc0_pbr_id": "steel_dark",
+      "base_tint_hex": "#383D44",
+      "metallic": 0.90,
+      "specular": 0.52,
+      "roughness_range": [0.28, 0.54],
+      "tile_scale_m": 0.20,
+      "ao_strength": 0.92,
+      "cavity_strength": 0.82
+    },
+    "MAT_Leather_Belt": {
+      "shader_class": "M_Mod_Leather",
+      "cc0_pbr_id": "leather_saddle",
+      "base_tint_hex": "#5C3B24",
+      "metallic": 0.0,
+      "specular": 0.34,
+      "roughness_range": [0.48, 0.76],
+      "tile_scale_m": 0.22,
+      "ao_strength": 0.88,
+      "cavity_strength": 0.72
+    },
+    "MAT_Leather_Wraps": {
+      "shader_class": "M_Mod_Leather",
+      "cc0_pbr_id": "leather_worn",
+      "base_tint_hex": "#6A472C",
+      "metallic": 0.0,
+      "specular": 0.28,
+      "roughness_range": [0.56, 0.84],
+      "tile_scale_m": 0.20,
+      "ao_strength": 0.88,
+      "cavity_strength": 0.70
+    },
+    "MAT_Leather_CrimsonDark": {
+      "shader_class": "M_Mod_Leather",
+      "cc0_pbr_id": "leather_dark",
+      "base_tint_hex": "#5B2320",
+      "metallic": 0.0,
+      "specular": 0.32,
+      "roughness_range": [0.50, 0.78],
+      "tile_scale_m": 0.22,
+      "ao_strength": 0.88,
+      "cavity_strength": 0.72
+    },
+    "MAT_Trousers_Wool": {
+      "shader_class": "M_Mod_Cloth",
+      "cc0_pbr_id": "wool_cloak",
+      "base_tint_hex": "#6D6257",
+      "metallic": 0.0,
+      "specular": 0.08,
+      "roughness_range": [0.86, 0.97],
+      "tile_scale_m": 0.26,
+      "ao_strength": 0.90,
+      "cavity_strength": 0.75
+    },
+    "MAT_Sword_Blade": {
+      "shader_class": "M_Mod_Armor",
+      "cc0_pbr_id": "steel_forged",
+      "base_tint_hex": "#8E949A",
+      "metallic": 0.95,
+      "specular": 0.65,
+      "roughness_range": [0.18, 0.38],
+      "tile_scale_m": 0.22,
+      "ao_strength": 0.82,
+      "cavity_strength": 0.78
+    },
+    "MAT_Shield_Oak": {
+      "shader_class": "M_Mod_Wood",
+      "cc0_pbr_id": "wood_dark",
+      "base_tint_hex": "#8B6A43",
+      "metallic": 0.0,
+      "specular": 0.20,
+      "roughness_range": [0.68, 0.88],
+      "tile_scale_m": 0.35,
+      "ao_strength": 0.88,
+      "cavity_strength": 0.74
+    },
+    "MAT_Shield_AshWood": {
+      "shader_class": "M_Mod_Wood",
+      "cc0_pbr_id": "wood_spear",
+      "base_tint_hex": "#6B655D",
+      "metallic": 0.0,
+      "specular": 0.18,
+      "roughness_range": [0.72, 0.90],
+      "tile_scale_m": 0.35,
+      "ao_strength": 0.88,
+      "cavity_strength": 0.74
+    },
+    "MAT_BearFur_Ext": {
+      "shader_class": "M_Mod_Cloth",
+      "cc0_pbr_id": "cloth_heavy",
+      "base_tint_hex": "#6E5236",
+      "metallic": 0.0,
+      "specular": 0.07,
+      "roughness_range": [0.88, 0.98],
+      "tile_scale_m": 0.28,
+      "ao_strength": 0.92,
+      "cavity_strength": 0.82
+    },
+    "MAT_BearFur_Lining": {
+      "shader_class": "M_Mod_Leather",
+      "cc0_pbr_id": "leather_dark",
+      "base_tint_hex": "#3C2B1E",
+      "metallic": 0.0,
+      "specular": 0.14,
+      "roughness_range": [0.82, 0.94],
+      "tile_scale_m": 0.28,
+      "ao_strength": 0.90,
+      "cavity_strength": 0.75
+    },
+    "MAT_FrostWolfFur_Ext": {
+      "shader_class": "M_Mod_Cloth",
+      "cc0_pbr_id": "cloth_heavy",
+      "base_tint_hex": "#6E7379",
+      "metallic": 0.0,
+      "specular": 0.08,
+      "roughness_range": [0.86, 0.97],
+      "tile_scale_m": 0.28,
+      "ao_strength": 0.92,
+      "cavity_strength": 0.82
+    },
+    "MAT_Pedestal_Stone": {
+      "shader_class": "M_Mod_Stone",
+      "cc0_pbr_id": "stone_pedestal",
+      "base_tint_hex": "#3D4044",
+      "metallic": 0.0,
+      "specular": 0.25,
+      "roughness_range": [0.74, 0.90],
+      "tile_scale_m": 0.40,
+      "ao_strength": 0.88,
+      "cavity_strength": 0.70
+    }
+  }
+}

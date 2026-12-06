@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "module_id": "Shield",
+  "worker": "weapons",
+  "mesh_type": "SM",
+  "blend_path": "art/experiments/beowulf-swarm/parts/Shield/export/Shield.blend",
+  "object_name": "SM_Shield",
+  "material_slots": [
+    {
+      "slot_index": 0,
+      "bible_material_id": "MAT_Shield_Oak",
+      "cc0_pbr_id": "wood_dark",
+      "base_tint_hex": "#8B6A43",
+      "baked_textures": {
+        "normal_gl": "art/experiments/beowulf-swarm/parts/Shield/export/textures/T_Shield_Normal_GL.png",
+        "normal_dx": "art/experiments/beowulf-swarm/parts/Shield/export/textures/T_Shield_Normal_DX.png",
+        "ao": "art/experiments/beowulf-swarm/parts/Shield/export/textures/T_Shield_AO.png",
+        "cavity": "art/experiments/beowulf-swarm/parts/Shield/export/textures/T_Shield_Cavity.png",
+        "base_color": "art/material-library/cc0-raw/Wood066/Wood066_2K-JPG_Color.jpg",
+        "roughness": "art/material-library/cc0-raw/Wood066/Wood066_2K-JPG_Roughness.jpg"
+      }
+    },
+    {
+      "slot_index": 1,
+      "bible_material_id": "MAT_Helmet_Iron",
+      "cc0_pbr_id": "iron_worn",
+      "base_tint_hex": "#5E6266",
+      "baked_textures": {
+        "normal_gl": "art/experiments/beowulf-swarm/parts/Shield/export/textures/T_Shield_Normal_GL.png",
+        "normal_dx": "art/experiments/beowulf-swarm/parts/Shield/export/textures/T_Shield_Normal_DX.png",
+        "ao": "art/experiments/beowulf-swarm/parts/Shield/export/textures/T_Shield_AO.png",
+        "cavity": "art/experiments/beowulf-swarm/parts/Shield/export/textures/T_Shield_Cavity.png",
+        "base_color": "art/material-library/cc0-raw/Metal008/Metal008_2K-JPG_Color.jpg",
+        "roughness": "art/material-library/cc0-raw/Metal008/Metal008_2K-JPG_Roughness.jpg"
+      }
+    },
+    {
+      "slot_index": 2,
+      "bible_material_id": "MAT_Leather_Wraps",
+      "cc0_pbr_id": "leather_worn",
+      "base_tint_hex": "#6A472C",
+      "baked_textures": {
+        "normal_gl": "art/experiments/beowulf-swarm/parts/Shield/export/textures/T_Shield_Normal_GL.png",
+        "normal_dx": "art/experiments/beowulf-swarm/parts/Shield/export/textures/T_Shield_Normal_DX.png",
+        "ao": "art/experiments/beowulf-swarm/parts/Shield/export/textures/T_Shield_AO.png",
+        "cavity": "art/experiments/beowulf-swarm/parts/Shield/export/textures/T_Shield_Cavity.png",
+        "base_color": "art/material-library/cc0-raw/Leather026/Leather026_2K-JPG_Color.jpg",
+        "roughness": "art/material-library/cc0-raw/Leather026/Leather026_2K-JPG_Roughness.jpg"
+      }
+    }
+  ],
+  "attachment": {
+    "mode": "socket",
+    "bone_name": "hand_l",
+    "socket_name": "Socket_HandL_Shield",
+    "local_offset_m": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "hide_body_zones": [],
+  "input_hashes": {
+    "mannequin_sha256": "81ed3f2137dec4633e8cbd3896bd2a5ae6c61c63bd50503de9cea3a1a78b1ed6",
+    "bible_sha256": "e0813867f07494fd713dd1fb50b5ac2d4b41fca5b627385dc7c4c59c20de4f94",
+    "breakdown_sha256": "8367d0d84f85a533345e3614102d74c42b3a11eda6ea1853618c8e0592d8ad70",
+    "landmarks_sha256": "4c20e71e41aaa1f6a84525bc8ce18d580d1dda5317e6d168b94d249afc17c171",
+    "qa_rig_sha256": "f84cb51bf0c4f0b3290e39c828fb95d15d9681e28eba176dfe1ed4451ff5019b",
+    "script_sha256": "4c91f8915ed260ec74b0a2780f1e705dcbcd7d29c59ac3f8ec0bd4e7734072bf"
+  },
+  "validation": {
+    "passed": true,
+    "tris": 5572,
+    "quad_ratio": 0.7071,
+    "non_manifold_edges": 0,
+    "ngons": 0,
+    "max_uv_stretch": 1.116,
+    "texel_density_px_per_cm": 13.24,
+    "max_penetration_mm": 0.0,
+    "validator_timestamp": "2026-12-06T11:50:20.451612+00:00"
+  },
+  "build": {
+    "script": "art/experiments/beowulf-swarm/parts/Shield/scripts/build_shield.py",
+    "source_strategy": "hard_surface_parametric",
+    "dimensions_m": [
+      0.239,
+      0.6836,
+      0.6836
+    ],
+    "local_frame": "rear grip bar seated at x=-0.0095 (back rim of boss pocket), disc in Y-Z (d=0.684), deep umbo apex +0.1285, front +X, back -X",
+    "planks": 7,
+    "rim_rivets": 16,
+    "boss_rivets": 6,
+    "umbo_outer_apex_x_m": 0.1285,
+    "umbo_inner_apex_x_m": 0.1252,
+    "grip_bar_center_x_m": -0.0095,
+    "porpax_fit_mode": "conformal_sloped_to_forearm_axis_r6",
+    "porpax_inner_rv_m": 0.0453,
+    "porpax_inner_ru_m": 0.0435,
+    "relief_height_map": "art/experiments/beowulf-swarm/parts/Shield/work/Shield_relief_height.png",
+    "tris_at_build": 5572
+  },
+  "strap_clearance_bvh": {
+    "checked_vertices": 816,
+    "min_clearance_behind_front_face_mm": 29.238,
+    "required_mm": 12.0,
+    "max_strap_x_m": -0.0105,
+    "plank_back_x_m": 0.006,
+    "bleed_through_vertices": 0,
+    "bleed_through_mm": 0.0,
+    "rays_missing_wood": 0,
+    "passed": true
+  },
+  "qa_review": {
+    "approved": true,
+    "score": 8.3,
+    "p0_count": 0,
+    "reviewer_profile": "Opus high",
+    "round": 2,
+    "renders": [
+      "art/experiments/beowulf-swarm/parts/Shield/qa_renders/Shield_qa_views_sheet.png",
+      "art/experiments/beowulf-swarm/parts/Shield/qa_renders/Shield_qa_contact_sheet.png",
+      "art/experiments/beowulf-swarm/parts/Shield/qa_renders/Shield_v1_front_px.png",
+      "art/experiments/beowulf-swarm/parts/Shield/qa_renders/Shield_v3_back_nx.png",
+      "art/experiments/beowulf-swarm/parts/Shield/qa_renders/Shield_v5_board55.png",
+      "art/experiments/beowulf-swarm/parts/Shield/qa_renders/Shield_v6_back_macro.png"
+    ],
+    "p1_notes": [
+      "Oak now warmer and weathered; still a touch lighter than the ref planks, acceptable.",
+      "Degenerate faces fixed (0)."
+    ]
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0.0",
+  "hero_slug": "beowulf",
+  "hero_key": "Beowulf",
+  "asset_id": "ASSET-BEOWULF-001",
+  "display_name": "Beowulf — The Geatish War-King",
+  "style_direction": "heroic-realistic",
+  "combat_archetype": "sword_shield",
+  "concept_sources": {
+    "master_front": "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png",
+    "master_side": "art/experiments/beowulf-swarm/contract/refs/beowulf-side.png",
+    "master_back": "art/experiments/beowulf-swarm/contract/refs/beowulf-back.png",
+    "neutral_face_front": "art/experiments/beowulf-swarm/parts/BodyFace/source/neutral_face_front.png"
+  },
+  "anatomy": {
+    "provider": "mpfb2_cc0",
+    "target_height_m": 1.90,
+    "pedestal_radius_m": 0.466,
+    "gender": "male",
+    "subdiv_levels": 0,
+    "mpfb2_macro": {
+      "gender": 1.0,
+      "age": 0.56,
+      "muscle": 0.88,
+      "weight": 0.54,
+      "proportions": 0.72,
+      "height": 0.75,
+      "race": {
+        "caucasian": 1.0,
+        "asian": 0.0,
+        "african": 0.0
+      }
+    },
+    "mpfb2_targets": {}
+  },
+  "clearance_layers_mm": {
+    "Layer_1_Undercloth": 4.0,
+    "Layer_2_Armor": 13.0,
+    "Layer_3_Straps": 20.0,
+    "Layer_4_OuterCloth": 28.0,
+    "Head_Layer_1_HairHelm": 6.0,
+    "Head_Layer_2_HelmetInner": 11.0
+  },
+  "modules": [
+    {
+      "id": "BodyFace",
+      "worker": "body-anatomy",
+      "wave": 2,
+      "mesh_type": "SK",
+      "source_strategy": "anatomy_provider",
+      "attachment": {
+        "mode": "leader_body"
+      },
+      "clearance": {
+        "min_layer": null,
+        "max_layer": null,
+        "max_penetration_mm": 0.0
+      },
+      "poly_budget_tris": {
+        "min": 18000,
+        "max": 28500
+      },
+      "texel_density_group": "body",
+      "ref_images": [
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png",
+        "art/experiments/beowulf-swarm/parts/BodyFace/source/neutral_face_front.png"
+      ],
+      "depends_on": [],
+      "hide_body_zones": [],
+      "blender_skills": ["character-artist", "sculpting", "materials", "uv-workflow"]
+    },
+    {
+      "id": "HairBare",
+      "worker": "face-hair",
+      "wave": 2,
+      "mesh_type": "SK",
+      "source_strategy": "hair_curves_to_cards",
+      "attachment": {
+        "mode": "rigid_bone",
+        "bone_name": "head"
+      },
+      "clearance": {
+        "min_layer": null,
+        "max_layer": null,
+        "max_penetration_mm": 1.5
+      },
+      "poly_budget_tris": {
+        "min": 6500,
+        "max": 14000
+      },
+      "texel_density_group": "head",
+      "ref_images": [
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-side.png",
+        "art/experiments/beowulf-swarm/parts/BodyFace/source/neutral_face_front.png"
+      ],
+      "depends_on": [],
+      "hide_body_zones": [],
+      "blender_skills": ["character-artist", "hair-groom", "materials", "lookdev"]
+    },
+    {
+      "id": "HairUnderHelm",
+      "worker": "face-hair",
+      "wave": 2,
+      "mesh_type": "SK",
+      "source_strategy": "hair_curves_to_cards",
+      "attachment": {
+        "mode": "rigid_bone",
+        "bone_name": "head"
+      },
+      "clearance": {
+        "min_layer": null,
+        "max_layer": "Head_Layer_1_HairHelm",
+        "max_penetration_mm": 1.5
+      },
+      "poly_budget_tris": {
+        "min": 5500,
+        "max": 13000
+      },
+      "texel_density_group": "head",
+      "ref_images": [
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-side.png"
+      ],
+      "depends_on": [],
+      "hide_body_zones": [],
+      "blender_skills": ["character-artist", "hair-groom", "materials", "lookdev"]
+    },
+    {
+      "id": "Helmet",
+      "worker": "helmet",
+      "wave": 2,
+      "mesh_type": "SK",
+      "source_strategy": "tripo_isolated_part",
+      "attachment": {
+        "mode": "rigid_bone",
+        "bone_name": "head"
+      },
+      "clearance": {
+        "min_layer": "Head_Layer_1_HairHelm",
+        "max_layer": null,
+        "max_penetration_mm": 1.0
+      },
+      "poly_budget_tris": {
+        "min": 4500,
+        "max": 11500
+      },
+      "texel_density_group": "hero_prop",
+      "tripo_prompt_file": "art/experiments/beowulf-swarm/parts/Helmet/source/tripo_prompt.txt",
+      "ref_images": [
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-side.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-back.png",
+        "art/experiments/beowulf-swarm/parts/Helmet/source/helmet_ref.png"
+      ],
+      "depends_on": [],
+      "hide_body_zones": [],
+      "blender_skills": ["hard-surface", "sculpting", "retopology", "uv-workflow", "texture-workflow"]
+    },
+    {
+      "id": "Armor",
+      "worker": "armor",
+      "wave": 2,
+      "mesh_type": "SK",
+      "source_strategy": "tripo_isolated_part",
+      "attachment": {
+        "mode": "skinned_transfer"
+      },
+      "clearance": {
+        "min_layer": "Layer_0_Body",
+        "max_layer": null,
+        "max_penetration_mm": 1.0
+      },
+      "poly_budget_tris": {
+        "min": 14000,
+        "max": 24000
+      },
+      "texel_density_group": "armor",
+      "tripo_prompt_file": "art/experiments/beowulf-swarm/parts/Armor/source/tripo_prompt.txt",
+      "ref_images": [
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-side.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-back.png",
+        "art/experiments/beowulf-swarm/parts/Armor/source/buckle_ref.png"
+      ],
+      "depends_on": [],
+      "hide_body_zones": [
+        "VG_TorsoRegion",
+        "VG_PelvisRegion",
+        "VG_Thighs",
+        "VG_Shins",
+        "VG_Feet"
+      ],
+      "blender_skills": ["hard-surface", "retopology", "uv-workflow", "texture-workflow", "materials"]
+    },
+    {
+      "id": "Sword",
+      "worker": "weapons",
+      "wave": 2,
+      "mesh_type": "SM",
+      "source_strategy": "hard_surface_parametric",
+      "attachment": {
+        "mode": "socket",
+        "bone_name": "hand_r",
+        "socket_name": "Socket_HandR_Sword"
+      },
+      "clearance": {
+        "min_layer": null,
+        "max_layer": null,
+        "max_penetration_mm": 0.0
+      },
+      "poly_budget_tris": {
+        "min": 2500,
+        "max": 6500
+      },
+      "texel_density_group": "hero_prop",
+      "ref_images": [
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-back.png"
+      ],
+      "depends_on": [],
+      "hide_body_zones": [],
+      "blender_skills": ["prop-artist", "hard-surface", "uv-workflow", "texture-workflow", "materials"]
+    },
+    {
+      "id": "Shield",
+      "worker": "weapons",
+      "wave": 2,
+      "mesh_type": "SM",
+      "source_strategy": "hard_surface_parametric",
+      "attachment": {
+        "mode": "socket",
+        "bone_name": "hand_l",
+        "socket_name": "Socket_HandL_Shield"
+      },
+      "clearance": {
+        "min_layer": null,
+        "max_layer": null,
+        "max_penetration_mm": 0.0
+      },
+      "poly_budget_tris": {
+        "min": 4500,
+        "max": 10000
+      },
+      "texel_density_group": "hero_prop",
+      "ref_images": [
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-side.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-back.png"
+      ],
+      "depends_on": [],
+      "hide_body_zones": [],
+      "blender_skills": ["prop-artist", "hard-surface", "uv-workflow", "texture-workflow", "materials"]
+    },
+    {
+      "id": "Cloak",
+      "worker": "cloth",
+      "wave": 3,
+      "mesh_type": "SK",
+      "source_strategy": "cloth_sewing_sim",
+      "attachment": {
+        "mode": "chain_sim",
+        "chain_prefix": "cape"
+      },
+      "clearance": {
+        "min_layer": "Layer_1_Undercloth",
+        "max_layer": null,
+        "max_penetration_mm": 1.2
+      },
+      "poly_budget_tris": {
+        "min": 7500,
+        "max": 15000
+      },
+      "texel_density_group": "cloth",
+      "tripo_prompt_file": "art/experiments/beowulf-swarm/parts/Cloak/source/tripo_prompt.txt",
+      "ref_images": [
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-side.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-back.png",
+        "art/experiments/beowulf-swarm/parts/Cloak/source/torc_ref.png"
+      ],
+      "depends_on": ["BodyFace", "Armor"],
+      "hide_body_zones": [],
+      "blender_skills": ["cloth-sim", "sculpting", "uv-workflow", "materials"]
+    }
+  ],
+  "skins": [
+    {
+      "id": "WarKing",
+      "display_name": "Geatish War-King (Classic)",
+      "hidden_modules": ["HairBare"],
+      "material_overrides": {}
+    },
+    {
+      "id": "GrendelBane",
+      "display_name": "Grendel-Bane (Frost Wolf & Blackened Iron)",
+      "hidden_modules": ["HairBare"],
+      "material_overrides": {
+        "MAT_BearFur_Ext": "MAT_FrostWolfFur_Ext",
+        "MAT_Armor_Chainmail": "MAT_Armor_BlackenedIron",
+        "MAT_Helmet_Iron": "MAT_Armor_BlackenedIron",
+        "MAT_Leather_Belt": "MAT_Leather_CrimsonDark",
+        "MAT_Shield_Oak": "MAT_Shield_AshWood"
+      }
+    },
+    {
+      "id": "BareChampion",
+      "display_name": "Heorot Champion (Bare Head & No Cloak — 360° Check)",
+      "hidden_modules": ["Helmet", "Cloak", "HairUnderHelm"],
+      "material_overrides": {}
+    }
+  ]
+}

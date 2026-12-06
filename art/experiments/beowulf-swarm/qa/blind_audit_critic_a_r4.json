@@ -1,0 +1,68 @@
+{
+  "reviewer": "blind-critic-a4",
+  "profile": "Gemini 4 Neon XHigh",
+  "domain": "360 Geometry, Anatomy, Proportions, Silhouette, Grounding, Combat Poses, Hero LOD0 Polycount Budget & Real Marmoreal 55deg Board Readability",
+  "verdict": "PASS",
+  "score": 8.6,
+  "p0_count": 0,
+  "p0_issues": [],
+  "p1_issues": [
+    {
+      "id": "P1-A4-01",
+      "area": "Victory Salute Arm Posture & Elbow Crease",
+      "evidence": "06_ue5_combat_poses_sheet.png (panel 5: Victory Salute)",
+      "detail": "While the wrist is anatomically straight (11.84 deg) and the broadside sword blade points cleanly skyward (75.92 deg) with clear left shield separation, the right forearm extends strictly horizontally outward from a 45-deg elevated upper arm, creating a slightly stiff horizontal crank silhouette with a mild skin pinch at the inner elbow crease compared to a natural high-diagonal heroic salute."
+    },
+    {
+      "id": "P1-A4-02",
+      "area": "Bare Arm Musculature & Snug Torso Drape vs Concept",
+      "evidence": "01_ue5_three_skins_lineup.png, 04_ue5_barechampion_back_360.png, 08_ue5_360_turntable_sheet.png vs beowulf-front.png, beowulf-back.png",
+      "detail": "Exposed upper arms and forearms look noticeably slimmer and smoother/more tubular than the heavily muscled Geatish war-king proportions in the concept art; on cloakless BareChampion, the chainmail torso also fits quite tightly around the waist and pectorals rather than hanging with heavier iron-mail bulk."
+    },
+    {
+      "id": "P1-A4-03",
+      "area": "Shallow Rear Helmet Skirt & Nape Wedge in Steep Pitch",
+      "evidence": "08_ue5_360_turntable_sheet.png (180 deg, 225 deg), 06_ue5_combat_poses_sheet.png (panel 4: DeathSettle) vs beowulf-back.png",
+      "detail": "The helmet's rear rim sits higher than the concept's deeper engraved neck guard, exposing nape hair/skin between the helmet and fur mantle at 180 deg and leaving a small exposed nape wedge behind the pitched-down helmet crown during DeathSettle (though the collar/mantle itself remains solid with no hollow chest void)."
+    },
+    {
+      "id": "P1-A4-04",
+      "area": "Minor Residual Internal BVH Overlaps in Metrics",
+      "evidence": "assembly_report.json (pose_diagnostics)",
+      "detail": "pose_diagnostics logs death_trouser_vs_skirt_overlaps=36 and idle_shield_vs_armor_bvh_overlaps=106. Visual inspection of zoomed UE5 renders confirms zero visible trouser-through-skirt burst in DeathSettle (trousers exit cleanly beneath the intact gold-hemmed open split) and no shield-into-hauberk clipping in Idle (contact is forearm bracer meeting the shield porpax strap), so both are minor non-blocking underside contacts."
+    },
+    {
+      "id": "P1-A4-05",
+      "area": "Minor Concept Styling Deltas & Idle 55deg Sword Foreshortening",
+      "evidence": "01_ue5_three_skins_lineup.png, 08_ue5_360_turntable_sheet.png (90 deg, 180 deg), 10_marmoreal_board_55deg_2x_crops.png (top-left) vs concept refs",
+      "detail": "The braided beard reads as three narrower vertical columns vs the wider cheek-to-braid Norse volume in beowulf-front.png; the rear fur cape hangs slightly narrower at the lower hem with distinct horizontal mantle scallops vs beowulf-back.png; the shield wood planks angle diagonally (~45 deg) rather than vertically; and in WarKing Idle at 55 deg on Marmoreal (10 top-left), Hrunting is somewhat foreshortened/edge-on near the dark fur mantle (unlike the highly legible horizontal broadside in LungeAttack)."
+    }
+  ],
+  "checklist_scores": {
+    "silhouette_and_proportions_360": 8.2,
+    "grounding_and_combat_poses": 8.5,
+    "lod0_budget_and_technical_compliance": 9.5,
+    "marmoreal_55deg_board_readability": 8.8
+  },
+  "verified_metrics": {
+    "warking_active_lod0_tris": 90034,
+    "lod0_budget_range": "60000-95000",
+    "all_lod0_locked": true,
+    "all_textures_never_stream": true,
+    "texture_count": 104,
+    "s08_arena_untouched": true,
+    "bone_count": 69,
+    "arkit_morph_count": 14,
+    "idle_grounding_diff_mm": 0.66,
+    "lunge_grounding_diff_mm": 1.04,
+    "idle_max_foot_r_m": 0.309,
+    "lunge_max_foot_r_m": 0.442,
+    "pedestal_radius_m": 0.466,
+    "lunge_trouser_vs_skirt_overlaps": 0,
+    "death_trouser_vs_skirt_overlaps": 36,
+    "death_shield_min_z_mm": 109.29,
+    "victory_wrist_bend_deg": 11.84,
+    "victory_blade_elevation_deg": 75.92
+  },
+  "summary": "PASS (8.6/10, 0 P0, 5 P1). Beowulf passes every hard AAA production, geometry, pose, technical, and tabletop readability gate in UE 5.9. WarKing active LOD0 polycount is 90,034 tris (within 60k-95k), all 11 SK/SM meshes are LOD0-locked, all 104 textures have never_stream=true and VT disabled, and S08Arena.umap is verified untouched. Across all 8 turntable views and cloakless BareChampion 360 back, the silhouette captures the Geatish War-King identity cleanly with a laser-level rear gold hem, closed collar, natural knee alignment (zero backward hyperextension), flat pedestal grounding (0.66mm Idle / 1.04mm Lunge, max radius 0.442m <= 0.466m), zero visible trouser-through-skirt puncture in LungeAttack or DeathSettle, clean DefenseBlock, and straight-wrist skyward broadside Victory salute. On the real Marmoreal 55deg board (wide + 2x nearest crops), WarKing Idle, LungeAttack, BareChampion, and Ash Dissolve 0.48 read crisply. Remaining P1 polish opportunities are a slightly stiff horizontal-forearm Victory arm crank, slimmer/smoother bare arms and snug torso mail vs concept bulk, slightly high rear helmet skirt exposing a small nape wedge in DeathSettle, minor non-visible internal BVH counts, and small styling deltas (beard width, cape flare, diagonal shield planks, Idle 55deg sword foreshortening)."
+}

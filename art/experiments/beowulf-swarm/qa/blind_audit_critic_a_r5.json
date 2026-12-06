@@ -1,0 +1,112 @@
+{
+  "reviewer": "blind-critic-a5",
+  "profile": "Gemini 4 Neon XHigh",
+  "audit_domain": "360° Geometry, Anatomy, Proportions, Silhouette, Grounding, Combat Poses, Hero LOD0 Polycount Budget & Real Marmoreal 55° Board Readability",
+  "hero": "Beowulf",
+  "round": 5,
+  "verdict": "FAIL",
+  "score": 7.7,
+  "p0_count": 2,
+  "p0_issues": [
+    {
+      "id": "P0-A5-01",
+      "area": "Weapon Grip / Shield Geometry Penetration",
+      "title": "Left hand knuckles pierce straight through the front solid steel face of the shield boss",
+      "evidence": [
+        "assembly/renders/ue5/08_ue5_360_turntable_sheet.png (45 deg - Front-Left & 90 deg - Shield Side)",
+        "assembly/renders/ue5/06_ue5_combat_poses_sheet.png (DefenseBlock)",
+        "assembly/assembly_report.json (idle_shield_vs_armor_bvh_overlaps: 186)"
+      ],
+      "details": "A bright peach/skin-colored wedge of Beowulf's left fist/knuckles visibly penetrates straight out through the exterior hammered-iron dome/flange of SM_Beowulf_Shield at the 2–3 o'clock position. The flesh-through-steel clip is unmistakably visible at 1x resolution across three primary showcase views (45° Front-Left, 90° Shield Side, and the DefenseBlock hero pose) because Socket_HandL_Shield seats the left fist slightly too deep forward into the recessed boss cavity.",
+      "recommended_fix": "Offset Socket_HandL_Shield (or the shield grip bar / boss dome depth) by ~8–12 mm along the shield normal so the closed left fist clears the interior of the steel boss with positive margin, and clear the remaining bracer/porpax overlap (idle_shield_vs_armor_bvh_overlaps -> 0)."
+    },
+    {
+      "id": "P0-A5-02",
+      "area": "Combat Pose Anatomy & Shoulder Clipping (Victory Salute)",
+      "title": "Victory Salute has a biomechanically impossible downward-kinked right elbow and chainmail sleeve clipping through the bear-fur mantle",
+      "evidence": [
+        "assembly/renders/ue5/06_ue5_combat_poses_sheet.png (Victory Salute)"
+      ],
+      "details": "Although the sword blade is skyward (75.92°) and broadside with a straight wrist (11.84°), the right arm driving it forms a broken inverted-V / goose-neck silhouette: the upper arm rises ~35–40° above horizontal out of the shoulder, and the elbow then bends downward/outward back to a dead-horizontal forearm while the palm faces straight forward (opposite the anatomical elbow hinge axis, reading as a ~35° lateral/backward elbow break). Simultaneously, the high upper-arm abduction drives the rigid right chainmail sleeve cuff straight upward through the outer edge of the bear-fur mantle (SK_Beowulf_Cloak), leaving metallic grey sleeve geometry protruding out of the fur shoulder.",
+      "recommended_fix": "Re-pose Victory Salute so the right upper arm sits closer to shoulder-level or slightly elevated with the elbow bent naturally upward/forward (forearm angled ~35–55° skyward rather than bent down to horizontal), preserving broadside skyward blade and straight wrist while eliminating both the inverted elbow kink and the sleeve-through-fur shoulder clip."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-A5-01",
+      "area": "Proportions & Anatomy vs Canonical Concept",
+      "title": "Arms are too slender/tubular and chainmail hauberk torso is overly form-fitting/pinched compared to the burly War-King concept",
+      "evidence": [
+        "contract/refs/beowulf-front.png",
+        "assembly/renders/ue5/01_ue5_three_skins_lineup.png",
+        "assembly/renders/ue5/04_ue5_barechampion_back_360.png",
+        "assembly/renders/ue5/08_ue5_360_turntable_sheet.png"
+      ],
+      "details": "Compared to the broad-shouldered, thick-forearmed Geatish War-King in beowulf-front.png, the 3D hero's exposed biceps and forearms read noticeably slender and smooth/cylindrical, and the chainmail hauberk hugs the torso with a pinched hourglass waist (BareChampion in 01 even shows twin pectoral dimpling through skin-tight mail) instead of heavy, boxy draped chainmail over a barrel chest with a sturdy flared skirt."
+    },
+    {
+      "id": "P1-A5-02",
+      "area": "360° Silhouette Fidelity (Helmet Back & Cloak Volume)",
+      "title": "Helmet cuts high at the rear exposing bare nape skin/hair, and lower bear-fur cloak reads thin/boxy in side and back views",
+      "evidence": [
+        "contract/refs/beowulf-side.png",
+        "contract/refs/beowulf-back.png",
+        "assembly/renders/ue5/08_ue5_360_turntable_sheet.png (90 deg, 135 deg, 180 deg, 225 deg, 270 deg)"
+      ],
+      "details": "In the side and back concept plates, the spangenhelm features a deep bronze-trimmed occipital/neck guard extending down to the fur collar; on the 3D asset, the rear helmet edge terminates high above the nape between narrow cheekguards, leaving an exposed band of pink neck skin and rear hair. Additionally, the lower cloak reads somewhat thin/slab-like in 90°/270° profile with a fairly rectangular bottom hem at 180° compared to the lush shaggy tapered pelt in beowulf-back.png."
+    },
+    {
+      "id": "P1-A5-03",
+      "area": "Combat Pose Polish (DefenseBlock & DeathSettle)",
+      "title": "DefenseBlock sword is heavily occluded into a stubby peek behind the shield rim; DeathSettle retains minor skirt-vs-thigh overlap",
+      "evidence": [
+        "assembly/renders/ue5/06_ue5_combat_poses_sheet.png (DefenseBlock, DeathSettle)",
+        "assembly/assembly_report.json (death_trouser_vs_skirt_overlaps: 36)"
+      ],
+      "details": "In DefenseBlock, the right sword blade is strongly foreshortened/occluded behind the shield so only a short dagger-like tip peeks beside his nose, weakening weapon read from the front-3/4 showcase angle. In DeathSettle, the pose is compact and board-safe (death_shield_min_z_mm: 102.69) with grounded boots, though 36 trouser-vs-skirt overlap tris remain along the deeply flexed thighs and the extended right sword arm reads slightly stiff."
+    },
+    {
+      "id": "P1-A5-04",
+      "area": "Marmoreal 55° Board Readability (Minor Contrast Note)",
+      "title": "WarKing Idle mid-torso chainmail falls slightly dark under marmoreal-night collar shadow while Idle sword reads edge-on",
+      "evidence": [
+        "assembly/renders/ue5/09_marmoreal_board_55deg_wide.png",
+        "assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png (WarKing Idle M17)"
+      ],
+      "details": "Overall 55° tabletop readability is strong across all four miniatures (WarKing LungeAttack and Ash Dissolve 0.48 are standout reads), though in WarKing Idle (M17) the dark cool chainmail mid-torso sits in fairly deep shadow beneath the fur mantle overhang and the upright sword blade presents nearly edge-on to the 55° camera."
+    }
+  ],
+  "verified_metrics": {
+    "warking_active_lod0_tris": 90346,
+    "lod0_budget_target": "60000-95000",
+    "lod0_budget_pass": true,
+    "all_lod0_locked": true,
+    "texture_count": 104,
+    "all_textures_never_stream": true,
+    "all_textures_vt_disabled": true,
+    "s08_arena_untouched": true,
+    "socket_readback_error_cm": {
+      "Socket_HandR_Sword": 0.0,
+      "Socket_HandL_Shield": 0.0
+    },
+    "grounding": {
+      "idle_diff_mm": 0.66,
+      "idle_max_foot_r_m": 0.309,
+      "lunge_diff_mm": 1.04,
+      "lunge_max_foot_r_m": 0.442,
+      "pedestal_radius_m": 0.466,
+      "grounding_pass": true,
+      "knee_hyperextension_detected": false
+    },
+    "pose_metrics": {
+      "idle_shield_vs_armor_bvh_overlaps": 186,
+      "idle_shield_vs_cloak_bvh_overlaps": 0,
+      "lunge_trouser_vs_skirt_overlaps": 0,
+      "death_trouser_vs_skirt_overlaps": 36,
+      "death_shield_min_z_mm": 102.69,
+      "victory_blade_elevation_deg": 75.92,
+      "victory_wrist_bend_deg": 11.84
+    }
+  },
+  "summary": "FAIL (7.7/10, 2 P0s). Technical compliance, grounding, knee alignment, 360° watertightness (including cloakless BareChampion back), LungeAttack dynamics, and Marmoreal 55° tabletop readability (including Ash Dissolve 0.48) are strong and pass all quantitative gates (WarKing active LOD0 90,346 tris inside 60k–95k, 100% LOD0 locked, 100% never-stream across 104 textures, S08Arena.umap untouched, 0.66mm idle / 1.04mm lunge grounding diff, zero knee hyperextension). However, two clear visual P0 defects block approval: (1) Beowulf's bare left knuckles visibly pierce straight out through the front steel dome/flange of the shield boss in 08 (45° & 90°) and 06 (DefenseBlock), and (2) Victory Salute in 06 exhibits a biomechanically impossible downward-kinked/inverted right elbow (upper arm raised ~35–40° above horizontal while forearm bends down to dead horizontal with palm facing forward) paired with the rigid chainmail sleeve cuff clipping upward through the bear-fur mantle. Fixing these two surgical P0s will unblock PASS; P1 polish remains on heroic arm/torso mass, rear helmet nape coverage, side/back cloak silhouette, and DefenseBlock sword staging."
+}

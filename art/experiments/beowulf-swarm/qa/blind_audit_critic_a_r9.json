@@ -1,0 +1,136 @@
+{
+  "reviewer": "blind-critic-a9",
+  "profile": "Critic A — Independent Blind AAA Character Art Director & Technical QA Reviewer",
+  "domain": "360° Geometry, Anatomy, Silhouette, Grounding, Poses, Budget & Marmoreal 55° Board",
+  "asset_id": "ASSET-BEOWULF-001",
+  "hero_key": "Beowulf",
+  "verdict": "PASS",
+  "score": 8.6,
+  "p0_count": 0,
+  "p0_issues": [],
+  "p1_issues": [
+    {
+      "id": "P1-01",
+      "area": "silhouette_and_sculpt_volume",
+      "severity": "P1",
+      "evidence": [
+        "01_ue5_three_skins_lineup.png",
+        "08_ue5_360_turntable_sheet.png",
+        "contract/refs/beowulf-front.png",
+        "contract/refs/beowulf-back.png"
+      ],
+      "description": "Compared to the concept art, the upper arms/biceps are slightly leaner and smoother in muscular definition, the chainmail torso silhouette is somewhat cylindrical, and the rear fur cloak hangs with a straighter, more rectangular lower silhouette (with a minor angular corner flare at 135 deg Back-Left) rather than the fuller, heavily sculpted multi-tiered bear-pelt taper in the concept back ref."
+    },
+    {
+      "id": "P1-02",
+      "area": "death_settle_crease_overlap",
+      "severity": "P1",
+      "evidence": [
+        "assembly/assembly_report.json",
+        "06_ue5_combat_poses_sheet.png",
+        "_raw_pose_04_death.png"
+      ],
+      "description": "assembly_report.json reports death_trouser_vs_skirt_overlaps = 36 during extreme hip flexion in DeathSettle. Visually these overlaps remain concealed inside the dark upper hip/groin crease under the skirt split without outward poke-through on the thigh faces, but tightening skirt weight blending in deep flexion would bring DeathSettle to 0 overlaps matching LungeAttack."
+    },
+    {
+      "id": "P1-03",
+      "area": "marmoreal_night_value_contrast",
+      "severity": "P1",
+      "evidence": [
+        "09_marmoreal_board_55deg_wide.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "Under real marmoreal-night board lighting at -55 deg pitch, the chainmail hauberk and dark brown boots read somewhat low-value/dark across the mid-torso and shins compared to the brighter skin arms, fur shoulders, and steel shield boss. A slight value/roughness lift on chainmail and dark leather would further sharpen mid-body detail readability at tabletop distance."
+    },
+    {
+      "id": "P1-04",
+      "area": "victory_salute_arm_elevation",
+      "severity": "P1",
+      "evidence": [
+        "06_ue5_combat_poses_sheet.png",
+        "_raw_pose_05_victory.png",
+        "assembly/assembly_report.json"
+      ],
+      "description": "Victory Salute satisfies all technical requirements (monotonically rising arm: shoulder 1.588m -> elbow 1.644m -> wrist 1.764m; straight wrist 11.84 deg; skyward 79.38 deg broadside blade facing Y=0.999), though the outstretched sword arm sits relatively wide (~20 deg above horizontal). Raising the shoulder/arm slightly higher while preserving fur-mantle deformation would give an even more dramatic heroic salute."
+    },
+    {
+      "id": "P1-05",
+      "area": "bodyface_submesh_budget_accounting",
+      "severity": "P1",
+      "evidence": [
+        "contract/character_breakdown.json",
+        "assembly/assembly_report.json",
+        "assembly/ue5_import_audit.json"
+      ],
+      "description": "SK_Beowulf_Body alone is 26,756 tris (comfortably within BodyFace's 18,000-28,500 budget), and active WarKing LOD0 is 90,770 tris (within 60,000-95,000). However, if SK_Beowulf_Eyes (1,904) and SK_Beowulf_Eyelashes (216) are summed into BodyFace's cap, the combined total is 28,876 tris (+376 tris / +1.3%). Documenting explicit sub-budgets for Eyes/Eyelashes or trimming ~400 occluded body tris would eliminate ambiguity."
+    }
+  ],
+  "checklist_results": {
+    "1_360_silhouette_proportions_anatomy": {
+      "status": "PASS",
+      "findings": {
+        "silhouette_8_angles_3_skins": "PASS — Heroic Geatish War-King silhouette reads cleanly across all 8 turntable angles (08) and all 3 skins (BareChampion, WarKing, GrendelBane in 01) with accurate skin module toggles and material overrides (frost wolf fur, blackened iron, crimson leather, ash wood on GrendelBane).",
+        "barechampion_360_cloakless_back": "PASS — 04_ue5_barechampion_back_360.png confirms a completely closed, hole-free 360 deg back: clean hair nape, sealed neck collar, continuous chainmail back, solid baldric & belt wrap, closed skirt hem, clean interior shield planks/braces and hand grip.",
+        "shield_boss_solid_zero_protrusion": "PASS — Clean solid steel shield boss dome with zero hand/knuckle protrusion across all angles, skins, poses, and 2x board crops (hand_l_front_boss_protrusion_mm = 0.0).",
+        "major_clipping_check": "PASS — Zero major clipping across torso, limbs, cloak, helmet, torc, straps, and armor; Idle shield clears trousers by 90.5 mm and cloak by 254.98 mm (0 BVH overlaps)."
+      }
+    },
+    "2_grounding_and_combat_poses": {
+      "status": "PASS",
+      "findings": {
+        "boot_soles_flat_and_inside_pedestal": "PASS — Idle L/R sole Z diff 0.66 mm (<= 3 mm), max foot radius 0.309 m (< 0.466 m pedestal); Lunge L/R sole Z diff 1.04 mm (<= 3 mm), max foot radius 0.442 m (< 0.466 m pedestal). Visually planted flat across Idle, LungeAttack, DefenseBlock, DeathSettle, and Victory Salute.",
+        "zero_backward_knee_hyperextension": "PASS — Verified on 90 deg and 270 deg side turntable views and all 5 pose renders; knees maintain neutral or forward-flexed anatomical alignment (calf X >= 0 deg) with zero backward bowing.",
+        "idle_and_defense_block": "PASS — Balanced heroic Idle Guard; DefenseBlock presents an athletic forward shield guard with sword cleanly positioned behind upper shield rim and zero clipping.",
+        "lunge_attack": "PASS — Dynamic forward thrust silhouette with trailing cloak and zero trouser-through-skirt clipping visually (06, 10) and geometrically (lunge_trouser_vs_skirt_overlaps = 0).",
+        "death_settle_board_safe": "PASS — Compact pedestal-safe collapse with shield cleanly above floor (death_shield_min_z_mm = 125.89 mm) and sword clear of floor/legs; 36 hidden hip-crease BVH overlaps logged as P1.",
+        "victory_salute": "PASS — Monotonically rising right sword arm (shoulder Z 1.588 m -> elbow Z 1.6438 m -> wrist Z 1.7642 m), straight natural wrist (11.84 deg bend), skyward blade (79.38 deg elevation) presenting full broadside flat forward (flat_dir Y = 0.999)."
+      }
+    },
+    "3_hero_lod0_budget_and_technical_compliance": {
+      "status": "PASS",
+      "findings": {
+        "warking_active_lod0_tris": "PASS — 90,770 tris (exact sum of Body 26,756 + Eyes 1,904 + Eyelashes 216 + HairUnderHelm 6,900 + Helmet 7,500 + Armor 22,812 + Cloak 13,034 + Sword 6,076 + Shield 5,572), strictly within 60,000-95,000 target (91,922 even if 1,152-tri pedestal is included).",
+        "per_module_budgets": "PASS — Body 26,756 (18k-28.5k), HairBare 13,040 (6.5k-14k), HairUnderHelm 6,900 (5.5k-13k), Helmet 7,500 (4.5k-11.5k), Armor 22,812 (14k-24k), Sword 6,076 (2.5k-6.5k), Shield 5,572 (4.5k-10k), Cloak 13,034 (7.5k-15k). All within contract limits.",
+        "lod0_and_texture_flags": "PASS — all_lod0_locked = true across all 11 SK/SM meshes (lod_count = 1 each); 104/104 textures have never_stream = true and vt_disabled = true.",
+        "sockets_morphs_clips_cpd": "PASS — Socket_HandR_Sword (hand_r) and Socket_HandL_Shield (hand_l) both readback_error_cm = 0.0; 14 ARKit morphs on SK_Beowulf_Body; 7 combat animation clips + Contact notify at 0.5 s; CPD 12/13/14 verified across all 9 master materials.",
+        "s08_arena_untouched": "PASS — git status --short unreal/Unmatched/Content/S08/ returned empty output."
+      }
+    },
+    "4_marmoreal_55deg_board_readability": {
+      "status": "PASS",
+      "findings": {
+        "tabletop_readability_and_lighting": "PASS — Strong heroic silhouette, helmet/fur/shield/sword focal cues, and cohesive multi-module Ash Dissolve (0.48) under real marmoreal-night lighting at -55 deg pitch and 0.526 miniature scale; minor dark mid-torso/boot contrast noted as P1.",
+        "pedestal_board_fit": "PASS — All four circular stone pedestals sit cleanly centered within Marmoreal colored board spaces with full border visibility and zero overlap onto adjacent spaces or ladders.",
+        "2x_nearest_crops_sharpness": "PASS — All four 2x nearest-neighbor crops (WarKing Idle M17, WarKing LungeAttack M18, BareChampion M22, Ash Dissolve 0.48 M15) exhibit crisp LOD0 geometry and sharp textures (helmet rivets, beard braids, chainmail weave, wood planks, shield boss, sword guard, ember dissolve edge) with zero blur or mipmap collapse."
+      }
+    }
+  },
+  "inspected_files": [
+    "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png",
+    "art/experiments/beowulf-swarm/contract/refs/beowulf-side.png",
+    "art/experiments/beowulf-swarm/contract/refs/beowulf-back.png",
+    "art/experiments/beowulf-swarm/contract/character_breakdown.json",
+    "art/experiments/beowulf-swarm/assembly/assembly_report.json",
+    "art/experiments/beowulf-swarm/assembly/ue5_import_audit.json",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/01_ue5_three_skins_lineup.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/04_ue5_barechampion_back_360.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/06_ue5_combat_poses_sheet.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/08_ue5_360_turntable_sheet.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/09_marmoreal_board_55deg_wide.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_pose_01_idle.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_pose_02_lunge.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_pose_03_block.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_pose_04_death.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_pose_05_victory.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_tt_01_045_front_l.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_tt_02_090_shield.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_tt_03_135_back_l.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_tt_04_180_back.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_tt_05_225_back_r.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_tt_06_270_sword.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_tt_07_315_front_r.png"
+  ],
+  "git_s08_clean": true,
+  "summary": "PASS (8.6/10.0, P0=0, P1=5). Modular UE 5.9 hero Beowulf (ASSET-BEOWULF-001) clears every mandatory geometry, anatomy, grounding, pose, budget, technical, and Marmoreal 55 deg board gate with zero blocking defects. Active WarKing LOD0 is 90,770 tris (within 60k-95k), all per-module budgets pass, all 11 meshes are LOD0-locked, 104/104 textures are never_stream & vt_disabled, both weapon sockets report 0.0 cm readback error, 14 ARKit morphs and 7 combat clips are present, and S08Arena.umap is untouched. BareChampion exhibits a fully closed 360 deg cloakless back, the steel shield boss has 0.0 mm hand protrusion, boot grounding is flat within <= 1.04 mm inside the pedestal with zero knee hyperextension, LungeAttack has 0 trouser-through-skirt overlaps, DeathSettle keeps the shield 125.89 mm above floor, Victory Salute rises monotonically with straight wrist and skyward broadside blade, and all four 2x nearest-neighbor Marmoreal 55 deg crops render razor-sharp with clean board-space fit. Five non-blocking P1 polish notes are recorded (sculpt/cloak volume richness vs concept, 36 hidden hip-crease overlaps in DeathSettle, slight mid-torso/boot darkness under marmoreal-night lighting, modestly wider Victory arm angle, and explicit Body+Eyes+Eyelashes sub-budget accounting)."
+}

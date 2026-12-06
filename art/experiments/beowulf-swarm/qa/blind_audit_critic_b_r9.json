@@ -1,0 +1,169 @@
+{
+  "reviewer": "blind-critic-b9",
+  "profile": "Critic B - Independent Blind AAA Character Look-Dev & Grooming Art Director",
+  "domain": "Face, Eyes, Lashes, Hair Cards, Beard, PBR Materials, Weapon Grips, 3 Skins & CPD 12/13/14",
+  "asset_id": "ASSET-BEOWULF-001",
+  "verdict": "FAIL",
+  "score": 6.6,
+  "p0_count": 5,
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "checklist_item": "2_hair_cards_and_beard",
+      "area": "SK_Beowulf_HairBare — Front Hairline, Temples & Sideburns",
+      "renders": [
+        "03_ue5_barechampion_face_hair_macro.png"
+      ],
+      "description": "Front hairline does not match the organic curved hairline of neutral_face_front.png: the center forehead drops into an abrupt jagged sawtooth shelf with pixelated 1-bit alpha-clip teeth, flanked by angular stepped corners and bare pale temple notches on both sides. Above the character's left ear (viewer-right), a detached hair-card strip flares outward over the upper ear helix, and both sideburns read as flat sharp-edged strips separated from the temples and ears by pale bare skin gaps."
+    },
+    {
+      "id": "P0-2",
+      "checklist_item": "2_hair_cards_and_beard",
+      "area": "SK_Beowulf_HairBare — Back Crown, Occiput & Nape Coverage",
+      "renders": [
+        "04_ue5_barechampion_back_360.png"
+      ],
+      "description": "Back 360 view shows dark/black patchy blotches and apparent card gaps across the crown and upper-left occiput, a solid pitch-black crushed shadow band across the lower back of the head, and a harsh ragged zig-zag sawtooth alpha-clip edge along the nape against the bare neck."
+    },
+    {
+      "id": "P0-3",
+      "checklist_item": "1_face_eyes_lashes_skin",
+      "area": "SK_Beowulf_Eyes & SK_Beowulf_Eyelashes — Sclera Artifacts & Blocky Lashes",
+      "renders": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "02_ue5_warking_face_helmet_macro.png"
+      ],
+      "description": "In 03, the character's left eye (viewer-right) exhibits an uncanny bright white/silver faceted reflection on the lateral sclera bordered by a dark vertical outer-canthus seam, while the right eye (viewer-left) has a bright blocky highlight across the medial iris/sclera and lacks soft upper-lid sclera shadow. SK_Beowulf_Eyelashes (216 tris) renders as dark pixelated stair-step dots and choppy rim lines along the upper lids in 03 and 02 rather than clean translucent 3D upper eyelashes."
+    },
+    {
+      "id": "P0-4",
+      "checklist_item": "4_weapon_and_shield_grips",
+      "area": "SM_Beowulf_Shield — Porpax Forearm Strap Fit & Bracer Cuff",
+      "renders": [
+        "05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "On the left shield forearm in 05, the riveted leather porpax strap arches high above the upper/shield-facing side of the leather bracer, leaving a wide open see-through air gap through which the oak shield planks and cross-batten are clearly visible instead of conforming snugly around the bracer. Beneath the strap, the wrist edge of the leather bracer also displays split/jagged cutout flaps."
+    },
+    {
+      "id": "P0-5",
+      "checklist_item": "2_hair_cards_and_beard",
+      "area": "Beard Cheek Transition & Braid Roots",
+      "renders": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png"
+      ],
+      "description": "While the mustache is solid and pinhole-free and the 3 gold-ringed braids preserve a clear gap above the golden wolf-head torc in 02, the upper cheek beard edges terminate abruptly in spiky, serrated alpha-clip teeth onto smooth cheek skin with pale gaps before the sideburns, and the 3 braids originate abruptly as rigid cylindrical tubes—notably the center braid's blunt round top cap directly beneath the lower lip—over a flat triangular backing instead of blending smoothly from a fuller cheek/jaw beard as in beowulf-front.png."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "checklist_item": "2_hair_cards_and_beard",
+      "area": "SK_Beowulf_HairUnderHelm & Inner Helmet Rim",
+      "renders": [
+        "02_ue5_warking_face_helmet_macro.png"
+      ],
+      "description": "HairUnderHelm inside the cheekguards carries vertical strand texture (not untextured slabs), but a pale grey/tan inner helmet liner/gap is visible at the upper-left corner beneath the brow trim, and the lower wisps end in stiff straight-cut diagonal edges separated from the cheek beard."
+    },
+    {
+      "id": "P1-2",
+      "checklist_item": "1_face_eyes_lashes_skin",
+      "area": "Facial Skin Specular & Eyebrow Definition",
+      "renders": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "02_ue5_warking_face_helmet_macro.png"
+      ],
+      "description": "Strong likeness, brow furrow, scars, and weathered pores match neutral_face_front.png well, but temples and outer cheekbones show pale waxy specular wash under 03 frontal lighting, and eyebrows are softly baked into the skin texture without crisp hair-strand relief."
+    },
+    {
+      "id": "P1-3",
+      "checklist_item": "3_pbr_materials_palette",
+      "area": "Chainmail Draping, UV Skew & Collar Trim",
+      "renders": [
+        "01_ue5_three_skins_lineup.png",
+        "03_ue5_barechampion_face_hair_macro.png",
+        "04_ue5_barechampion_back_360.png"
+      ],
+      "description": "Chainmail rings read well at mid/macro view, though the hauberk conforms tightly across the pectorals like stretch fabric, exhibits diagonal diamond UV skew over the shoulders/underarms (03, 04), and has overly dark/black-crushed borders along the back neck collar and sleeve cuffs (04)."
+    },
+    {
+      "id": "P1-4",
+      "checklist_item": "3_pbr_materials_palette",
+      "area": "Boot Fur Cuffs, Shoulder Fur Roughness & Trouser Normal Noise",
+      "renders": [
+        "01_ue5_three_skins_lineup.png",
+        "02_ue5_warking_face_helmet_macro.png",
+        "04_ue5_barechampion_back_360.png",
+        "07_ue5_cpd_hittint_dissolve.png"
+      ],
+      "description": "Boot fur cuffs read as blurry, mottled painted bands on smooth geometry; the bear-fur mantle clumps in 02 show slightly excessive specular sheen for target roughness [0.88, 0.98]; and wool trousers display repetitive bumpy diagonal wrinkle noise."
+    },
+    {
+      "id": "P1-5",
+      "checklist_item": "3_pbr_materials_palette",
+      "area": "GrendelBane Shadow Readability & Clean Steel/Wood Weathering",
+      "renders": [
+        "01_ue5_three_skins_lineup.png",
+        "02_ue5_warking_face_helmet_macro.png"
+      ],
+      "description": "GrendelBane's crimson-dark boots and dark straps lose detail in the 01 lower-body shadow falloff, and the sword blade flats and shield iron rims read slightly bright and clean compared to the darker forged steel and battle-weathered planks in beowulf-front.png."
+    },
+    {
+      "id": "P1-6",
+      "checklist_item": "4_weapon_and_shield_grips",
+      "area": "Macro Finger Tip Detail & Index Tip Clearance",
+      "renders": [
+        "05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "Both right-hand sword hilt wrap and left-hand oak shield-handle grip wrap cleanly without handle intersection or front boss poke-through, though distal finger ends look slightly flat-capped without nail relief at macro zoom and the right index distal pad hovers slightly off the leather spiral."
+    }
+  ],
+  "checklist_assessment": {
+    "1_face_eyes_lashes_skin": {
+      "status": "FAIL",
+      "score": 6.4,
+      "notes": "Strong likeness to neutral_face_front.png with accurate brow furrow, scars, skin mottling, and weathered pores on face and hands. Blocked by uncanny lateral sclera reflection/outer-canthus seam on the character's left eye in 03, insufficient upper-lid sclera shadow under bright lighting, and pixelated dark dots/blocky lines on SK_Beowulf_Eyelashes instead of clean translucent 3D upper lashes."
+    },
+    "2_hair_cards_and_beard": {
+      "status": "FAIL",
+      "score": 4.8,
+      "notes": "HairUnderHelm has vertical strand textures inside the cheekguards, mustache is solid/pinhole-free, and the 3 gold-ringed braids keep a clean gap above the wolf-head torc in 02. Blocked by HairBare jagged sawtooth forehead shelf, bare temple notches, detached left-ear strip, flat pasted sideburns (03), back crown black blotches/gaps, pitch-black nape band and ragged nape spikes (04), plus spiky cheek beard borders and abrupt cylindrical braid roots (02, 03)."
+    },
+    "3_pbr_materials_palette": {
+      "status": "PASS_WITH_P1",
+      "score": 7.6,
+      "notes": "Strong Vendel spangenhelm hammered iron and gold knotwork, convincing spiral leather sword hilt, rich oak shield plank grain/rivets, and faithful gold wolf-head torc matching lookdev_bible.json palette. Minor P1 polish needed on tight chest chainmail draping/shoulder UV skew, back collar black crush, blurry boot fur cuffs, slightly glossy shoulder fur tips, and dark GrendelBane boot readability."
+    },
+    "4_weapon_and_shield_grips": {
+      "status": "FAIL",
+      "score": 6.5,
+      "notes": "Right hand wraps cleanly around Hrunting's spiral grip and left hand palm, thumb, and all 4 fingers wrap securely around the carved oak shield handle inside the umbo with zero splayed fingers, zero handle intersection, and zero front boss poke-through (0.0 mm). Blocked by the wide see-through air gap under the arched porpax forearm strap on the left bracer (plus split bracer cuff edges) in 05."
+    },
+    "5_skins_and_cpd_shaders": {
+      "status": "PASS",
+      "score": 8.6,
+      "notes": "BareChampion, WarKing, and GrendelBane establish three cohesive, distinct visual identities across 01 and 10. CPD 12 (HitTint = 1.0) applies a crisp scarlet Fresnel rim across SK/SM parts without flooding the flat oak shield planks or washing out face, eyes, or boots (07). CPD 13/14 (Ash Dissolve = 0.48) drives a cohesive 3D FBM ember erosion wave across Body, Armor, Cloak, Sword, and Shield with clean glowing ember borders while keeping the pedestal solid (07, 10)."
+    }
+  },
+  "inspected_sources": {
+    "refs": [
+      "art/experiments/beowulf-swarm/parts/BodyFace/source/neutral_face_front.png",
+      "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png",
+      "art/experiments/beowulf-swarm/contract/lookdev_bible.json"
+    ],
+    "reports": [
+      "art/experiments/beowulf-swarm/assembly/assembly_report.json",
+      "art/experiments/beowulf-swarm/assembly/ue5_import_audit.json"
+    ],
+    "renders": [
+      "art/experiments/beowulf-swarm/assembly/renders/ue5/01_ue5_three_skins_lineup.png",
+      "art/experiments/beowulf-swarm/assembly/renders/ue5/02_ue5_warking_face_helmet_macro.png",
+      "art/experiments/beowulf-swarm/assembly/renders/ue5/03_ue5_barechampion_face_hair_macro.png",
+      "art/experiments/beowulf-swarm/assembly/renders/ue5/04_ue5_barechampion_back_360.png",
+      "art/experiments/beowulf-swarm/assembly/renders/ue5/05_ue5_weapons_grips_macro.png",
+      "art/experiments/beowulf-swarm/assembly/renders/ue5/07_ue5_cpd_hittint_dissolve.png",
+      "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png"
+    ]
+  },
+  "summary": "FAIL (Score 6.6/10, 5 P0 blockers). Beowulf demonstrates strong facial likeness, crisp Vendel helmet and weapon metal/wood/leather look-dev, clean sword/shield hand finger grips, distinct 3-skin identity (BareChampion, WarKing, GrendelBane), and working non-flooding CPD 12 HitTint and cohesive 3D FBM CPD 13/14 Ash Dissolve shaders across SK/SM meshes and Marmoreal 55-deg board views. However, it fails Critic B acceptance due to five blocking P0 defects: (1) HairBare jagged forehead sawtooth hairline shelf, bare pale temple notches, floating left-ear strip, and pasted sideburns in 03; (2) HairBare back crown black blotches/gaps, pitch-black lower-head band, and ragged nape spikes in 04; (3) uncanny lateral sclera reflection/seam on the left eye and pixelated dark upper-lid lash dots in 03/02; (4) wide see-through air gap between the riveted porpax strap and left forearm bracer (with split bracer cuff edges) in 05; and (5) spiky serrated cheek beard borders and abrupt cylindrical braid roots beneath the lip in 02/03."
+}

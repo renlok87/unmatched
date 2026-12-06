@@ -1,0 +1,183 @@
+{
+  "hero_key": "Beowulf",
+  "assembled_blend": "art/experiments/beowulf-swarm/assembly/Beowulf_assembled.blend",
+  "fbx_dir": "art/experiments/beowulf-swarm/assembly/fbx",
+  "bone_count": 69,
+  "deform_bone_count": 69,
+  "arkit_morph_count": 14,
+  "sk_meshes": [
+    "SK_Beowulf_Body",
+    "SK_Beowulf_Eyes",
+    "SK_Beowulf_Eyelashes",
+    "SK_Beowulf_HairBare",
+    "SK_Beowulf_HairUnderHelm",
+    "SK_Beowulf_Helmet",
+    "SK_Beowulf_Armor",
+    "SK_Beowulf_Cloak"
+  ],
+  "sm_meshes": [
+    "SM_Beowulf_Pedestal",
+    "SM_Beowulf_Sword",
+    "SM_Beowulf_Shield"
+  ],
+  "animations": [
+    "Anim_Beowulf_Idle",
+    "Anim_Beowulf_WalkCycle",
+    "Anim_Beowulf_LungeAttack",
+    "Anim_Beowulf_HitReact",
+    "Anim_Beowulf_DefenseBlock",
+    "Anim_Beowulf_DeathSettle",
+    "Anim_Beowulf_Victory"
+  ],
+  "mesh_lod0_tris": {
+    "SK_Beowulf_Body": 26756,
+    "SK_Beowulf_Eyes": 1904,
+    "SK_Beowulf_Eyelashes": 216,
+    "SK_Beowulf_HairBare": 13196,
+    "SK_Beowulf_HairUnderHelm": 6948,
+    "SK_Beowulf_Helmet": 7500,
+    "SK_Beowulf_Armor": 22812,
+    "SK_Beowulf_Cloak": 13034,
+    "SM_Beowulf_Pedestal": 1152,
+    "SM_Beowulf_Sword": 6076,
+    "SM_Beowulf_Shield": 5572
+  },
+  "warking_active_lod0_tris": 90818,
+  "cloak_weight_stats": {
+    "torc_rigid_verts": 975,
+    "mantle_anchor_verts": 3038,
+    "cape_flow_verts": 2512
+  },
+  "sockets": {
+    "Socket_HandR_Sword": {
+      "parent_bone": "hand_r",
+      "world_rest_pos_m": [
+        -0.56858,
+        -0.29087,
+        1.1056
+      ],
+      "world_rest_fwd_b": [
+        0.51916,
+        0.51003,
+        0.68582
+      ],
+      "world_rest_up_b": [
+        0.3361,
+        -0.85961,
+        0.38485
+      ]
+    },
+    "Socket_HandL_Shield": {
+      "parent_bone": "hand_l",
+      "world_rest_pos_m": [
+        0.56851,
+        -0.30755,
+        1.11527
+      ],
+      "world_rest_fwd_b": [
+        -0.49587,
+        -0.69701,
+        0.51797
+      ],
+      "world_rest_up_b": [
+        -0.08606,
+        0.63297,
+        0.76938
+      ]
+    }
+  },
+  "socket_diagnostics": {
+    "sword_pos_m": [
+      -0.5686,
+      -0.2909,
+      1.1056
+    ],
+    "shield_pos_m": [
+      0.5685,
+      -0.3076,
+      1.1153
+    ],
+    "fist_in_shield_local_m": [
+      -0.0095,
+      -0.0,
+      0.0
+    ],
+    "shield_handle_to_palm_grip_mm": 0.0,
+    "wrist_in_shield_local_m": [
+      -0.0305,
+      -0.0001,
+      0.1147
+    ],
+    "forearm_mid_in_shield_local_m": [
+      -0.062,
+      0.0,
+      0.17
+    ],
+    "porpax_target_local_m": [
+      -0.062,
+      0.0,
+      0.17
+    ]
+  },
+  "pose_diagnostics": {
+    "idle_shield_vs_armor_bvh_overlaps": 0,
+    "idle_shield_vs_cloak_bvh_overlaps": 0,
+    "idle_min_shield_to_trouser_mm": 90.5,
+    "idle_min_shield_to_cloak_mm": 254.98,
+    "hand_l_max_x_in_shield_m": 0.0279,
+    "hand_l_front_boss_protrusion_mm": 0.0,
+    "death_shield_min_z_mm": 125.89,
+    "death_trouser_vs_skirt_overlaps": 36,
+    "lunge_trouser_vs_skirt_overlaps": 0,
+    "victory_shoulder_r_z_m": 1.588,
+    "victory_elbow_r_z_m": 1.6438,
+    "victory_wrist_r_z_m": 1.7642,
+    "victory_blade_elevation_deg": 79.38,
+    "victory_wrist_bend_deg": 11.84,
+    "victory_blade_dir": [
+      0.18,
+      -0.04,
+      0.983
+    ],
+    "victory_blade_flat_dir": [
+      0.007,
+      0.999,
+      0.039
+    ],
+    "lunge_blade_flat_dir": [
+      -0.18,
+      -0.828,
+      0.532
+    ]
+  },
+  "body_hide_masks": {
+    "WarKing": {
+      "path": "art/experiments/beowulf-swarm/assembly/masks/T_BodyHideMask_WarKing.png",
+      "masked_polys": 4546
+    },
+    "GrendelBane": {
+      "path": "art/experiments/beowulf-swarm/assembly/masks/T_BodyHideMask_GrendelBane.png",
+      "masked_polys": 4546
+    },
+    "BareChampion": {
+      "path": "art/experiments/beowulf-swarm/assembly/masks/T_BodyHideMask_BareChampion.png",
+      "masked_polys": 4546
+    }
+  },
+  "stress_grounding": {
+    "idle": {
+      "z_l": 0.0027,
+      "z_r": 0.002,
+      "diff_mm": 0.66,
+      "max_foot_r_m": 0.309
+    },
+    "lunge": {
+      "z_l": 0.002,
+      "z_r": 0.003,
+      "diff_mm": 1.04,
+      "max_foot_r_m": 0.442
+    }
+  },
+  "sanity_render": "art/experiments/beowulf-swarm/assembly/renders/blender_grip_and_poses_check.png",
+  "elapsed_s": 47.1
+}

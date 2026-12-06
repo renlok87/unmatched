@@ -1,0 +1,105 @@
+{
+  "reviewer": "blind-critic-b5",
+  "profile": "Gemini 4 Hydrogen XHigh",
+  "verdict": "FAIL",
+  "score": 5.6,
+  "p0_count": 5,
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "area": "HairBare Hairline & Card Alpha Edges",
+      "evidence": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "04_ue5_barechampion_back_360.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "detail": "SK_Beowulf_HairBare retains a pronounced, deeply recessed bald horseshoe/U-notch above the forehead instead of neutral_face_front.png's low full hairline, visible even in the 55-degree Marmoreal crop. Hair cards at the forehead, temples, cheek sideburns, and nape terminate as opaque sawtooth polygonal tabs and flat stacked strips, with a visible air gap beside the character's left cheek, a pale translucent card halo along the right cheek/jaw, and jagged dark blotches down the nape."
+    },
+    {
+      "id": "P0-2",
+      "area": "Braided Beard Root Integration & Mustache Construction",
+      "evidence": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png"
+      ],
+      "detail": "The three auburn beard braids emerge from three blunt, flat-topped rectangular/cylindrical hair-textured plug blocks pasted onto the lower jaw rather than blending organically from cheek and chin hair. On the center braid (03), upper braid coils clip straight out through the front face of the rectangular root block. The mustache reads as two inflated tube wings with pale translucent edge artifacting on the viewer's left wing and exposes bare skin/stubble gaps at the jaw corners."
+    },
+    {
+      "id": "P0-3",
+      "area": "3D Eyelashes Pixelated Dot Clumping",
+      "evidence": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png"
+      ],
+      "detail": "In both WarKing and BareChampion macros, SK_Beowulf_Eyelashes renders along the upper eyelid margin as a harsh, opaque-black, stair-stepped/pixelated stipple clump band rather than soft translucent tapered 3D lashes."
+    },
+    {
+      "id": "P0-4",
+      "area": "Left-Hand Shield Grip Interpenetration & Floating Porpax Strap",
+      "evidence": [
+        "05_ue5_weapons_grips_macro.png",
+        "assembly_report.json"
+      ],
+      "detail": "Although assembly_report.json reports shield_handle_to_palm_grip_mm=0.0, the right-panel macro in 05 shows severe visual hand-grip failure: the thumb/palm web intersects through the upper leather wrap of the oak shield handle while two fingers curl sideways/backwards away from the handle shaft into empty air in cramped overlapping lobes, accompanied by a concave crease across the back of the hand and a small seam pinch on the left bracer. Furthermore, the leather porpax strap does not hug the left forearm bracer—it arches wide as a rigid floating loop with a ~1.5-2 cm air gap beneath the forearm."
+    },
+    {
+      "id": "P0-5",
+      "area": "HairUnderHelm Sideburns & Helmet Brow/Temple Gap",
+      "evidence": [
+        "02_ue5_warking_face_helmet_macro.png"
+      ],
+      "detail": "SK_Beowulf_HairUnderHelm renders as flat, blurry, straight-hanging cheek strips with jagged stepped bottom edges rather than layered curved sideburns tucked cleanly inside the Vendel cheekguards, and leaves a visible empty/pale temple cavity inside the upper-left helmet brow rim."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "area": "Chainmail Hauberk Look-Dev & Collar Void",
+      "evidence": [
+        "01_ue5_three_skins_lineup.png",
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png",
+        "04_ue5_barechampion_back_360.png"
+      ],
+      "detail": "Chainmail reads like a skin-tight bright silver-grey printed honeycomb stretch shirt with specular sheen, moire banding across the back shoulders (04), and UV skewing near sleeves/collar instead of dark weathered interlocking iron rings (#5E6266) with cloth weight and relief as shown in beowulf-front.png. There is also a pitch-black gap/collar void around the neck base beneath the beard."
+    },
+    {
+      "id": "P1-2",
+      "area": "Wolf-Head Torc Detached from Fur Mantle",
+      "evidence": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "07_ue5_cpd_hittint_dissolve.png"
+      ],
+      "detail": "Unlike beowulf-front.png where the golden wolf-head torc pins the two front edges of the bear-fur mantle together, in UE5 the fur mantle splits open on the shoulders and the torc floats isolated in the middle of the bare chest chainmail several centimeters away from the fur."
+    },
+    {
+      "id": "P1-3",
+      "area": "Arm/Hand Skin Look-Dev Mismatch & Right-Hand Grip Polish",
+      "evidence": [
+        "01_ue5_three_skins_lineup.png",
+        "05_ue5_weapons_grips_macro.png"
+      ],
+      "detail": "While the face skin strongly matches neutral_face_front.png (pores, scars, wrinkles, #C99E80 weathering), the bare arms and hands look overly smooth, saturated salmon-orange/waxy without pores or arm hair. On the right hand sword grip (05 left panel), fingers wrap around the spiral leather grip functionally, but fingertips have boxy squared ends, the thumb tip barely grazes/hovers near the index finger, and outer knuckles show angular low-poly faceting."
+    },
+    {
+      "id": "P1-4",
+      "area": "CPD 12 HitTint Shield Flood & CPD 13/14 Dissolve Wave Frequency",
+      "evidence": [
+        "07_ue5_cpd_hittint_dissolve.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "detail": "CPD 12 (HitTint=1.0) produces a clean scarlet Fresnel rim on SM_Beowulf_Sword, helmet, fur, and body without pink face wash, but floods virtually the entire wooden front surface of SM_Beowulf_Shield solid neon red-orange at its resting angle. CPD 13/14 (Ash Dissolve=0.48) erodes Body, Armor, Cloak, Sword (pommel tip), and Shield cohesively, but uses low-frequency blobby noise creating smooth molten loops, a large circular stomach hole, an isolated floating ash droplet, and an untouched upper sword blade."
+    },
+    {
+      "id": "P1-5",
+      "area": "Shield-to-Mantle Lunge Overlap & BareChampion Baldric Termination",
+      "evidence": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "10_marmoreal_board_55deg_2x_crops.png",
+        "assembly_report.json"
+      ],
+      "detail": "assembly_report.json notes 186 idle_shield_vs_armor_bvh_overlaps and 36 death_trouser_vs_skirt_overlaps; in 10 (WarKing LungeAttack), the upper shield rim visually clips into the bear-fur mantle behind the left shoulder. In BareChampion (03), hiding the fur mantle leaves the top of the chest baldric terminating as an abrupt rectangular pad on top of the chainmail shoulder."
+    }
+  ],
+  "summary": "FAIL (5.6/10, 5 P0 issues). Strong upper-face sculpt/skin weathering likeness to neutral_face_front.png, clean steel-blue symmetric eyes, crisp Vendel helmet iron/gold detail, solid oak shield plank craft, clean spiral sword hilt, and verified 3-skin / CPD 12-13-14 material plumbing across SK and SM assets. However, the build fails AAA bar due to 5 P0 visual blockers: (1) HairBare has a pronounced bald forehead U-notch with razor-cut opaque card tips and floating jaw/nape strips; (2) the braided beard uses blunt boxy root plugs with center-braid mesh clipping and inflated/artifacted mustache wings; (3) 3D eyelashes render as jagged black pixelated dot clumps; (4) the left-hand shield grip clips the thumb/palm web into the handle while curling fingers awkwardly into empty air, and the porpax strap floats ~1.5-2 cm off the forearm bracer; and (5) HairUnderHelm shows choppy flat sideburns and a visible temple cavity inside the helmet brow. Secondary P1 look-dev issues include stretched printed-spandex chainmail, detached floating chest torc, waxy orange arm skin, HitTint flooding the shield broadside solid red, and low-frequency dissolve blobs."
+}

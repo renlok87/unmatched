@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0.0",
+  "module_id": "HairBare",
+  "worker": "face-hair",
+  "mesh_type": "SK",
+  "blend_path": "art/experiments/beowulf-swarm/parts/HairBare/export/HairBare.blend",
+  "object_name": "SK_HairBare",
+  "material_slots": [
+    {
+      "slot_index": 0,
+      "bible_material_id": "MAT_Hair_Norse",
+      "baked_textures": {
+        "base_color": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_BaseColor.png",
+        "alpha": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Alpha.png",
+        "strand_id": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_ID.png",
+        "root_tip": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Root.png",
+        "normal_gl": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Normal.png"
+      },
+      "extra_textures": {
+        "depth": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Depth.png"
+      }
+    },
+    {
+      "slot_index": 1,
+      "bible_material_id": "MAT_Gold_Norse",
+      "cc0_pbr_id": "gold_ornate",
+      "baked_textures": {
+        "base_color": "art/material-library/cc0-raw/Metal009/Metal009_2K-JPG_Color.jpg",
+        "roughness": "art/material-library/cc0-raw/Metal009/Metal009_2K-JPG_Roughness.jpg",
+        "normal_gl": "art/material-library/cc0-raw/Metal009/Metal009_2K-JPG_NormalGL.jpg"
+      }
+    }
+  ],
+  "attachment": {
+    "mode": "rigid_bone",
+    "bone_name": "head"
+  },
+  "hide_body_zones": [],
+  "input_hashes": {
+    "mannequin_sha256": "81ed3f2137dec4633e8cbd3896bd2a5ae6c61c63bd50503de9cea3a1a78b1ed6",
+    "bible_sha256": "e0813867f07494fd713dd1fb50b5ac2d4b41fca5b627385dc7c4c59c20de4f94",
+    "breakdown_sha256": "8367d0d84f85a533345e3614102d74c42b3a11eda6ea1853618c8e0592d8ad70",
+    "landmarks_sha256": "4c20e71e41aaa1f6a84525bc8ce18d580d1dda5317e6d168b94d249afc17c171",
+    "script_sha256": "b66111a7f78f3b6e2363cb56c5b007f497147a7a25a1b133c00abf6eff6066a5",
+    "source_sha256": "3790793372b616857c8ed32f3e432dd0c7f15ee0ca140a95239bb93eb1648b53"
+  },
+  "build_report": {
+    "mode": "bare",
+    "object": "SK_HairBare",
+    "tris": 13196,
+    "faces_by_group": {
+      "coiffure": 1664,
+      "hairline": 406,
+      "scalp": 648,
+      "sideburn": 72,
+      "beard": 1598,
+      "beard_shell": 230,
+      "braid": 1422,
+      "gold": 480,
+      "braid_tassel": 78
+    },
+    "counts": {
+      "coiffure_faces": 1664,
+      "scalp_cards": 88,
+      "hairline_cards": 58,
+      "sideburn_cards": 18,
+      "beard_cards": 149,
+      "mustache_cards": 42,
+      "cap_faces": 0,
+      "beard_shell_faces": 210,
+      "braids": 3
+    },
+    "uv_card_median_ratio": 8.752,
+    "uv_stretch_p95": 2.125,
+    "min_body_clearance_mm": 0.699,
+    "min_braid_bottom_z_m": 1.5313,
+    "verts_pushed_out": 1339,
+    "verts_clamped_in_helm": 0
+  },
+  "validation": {
+    "passed": true,
+    "tris": 13196,
+    "quad_ratio": 1.0,
+    "non_manifold_edges": 0,
+    "ngons": 0,
+    "max_uv_stretch": 2.125,
+    "texel_density_px_per_cm": 155.51,
+    "max_penetration_mm": 0.0,
+    "validator_timestamp": "2026-12-06T13:35:12.835513+00:00"
+  },
+  "qa_review": {
+    "approved": true,
+    "score": 8.1,
+    "p0_count": 0,
+    "reviewer_profile": "Gemini 4 Neon XHigh",
+    "round": 2,
+    "renders": [
+      "art/experiments/beowulf-swarm/parts/HairBare/qa_renders/HairBare_qa_contact_sheet.png",
+      "art/experiments/beowulf-swarm/parts/HairBare/qa_renders/HairBare_01_front_000.png",
+      "art/experiments/beowulf-swarm/parts/HairBare/qa_renders/HairBare_02_q34_045.png",
+      "art/experiments/beowulf-swarm/parts/HairBare/qa_renders/HairBare_03_back_180.png",
+      "art/experiments/beowulf-swarm/parts/HairBare/qa_renders/HairBare_04_board_55.png"
+    ],
+    "p1_notes": [
+      "Bottom ends of back nape hair cards and lower cheek-beard cards terminate in slightly squared-off shingle edges rather than feathered wispy hair tips.",
+      "Minor angular notch where temple hairline meets sideburn cards in 3/4 view; tiny dark shadow speck on lower-right nape tip."
+    ]
+  }
+}

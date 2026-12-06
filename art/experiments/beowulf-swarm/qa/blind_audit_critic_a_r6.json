@@ -1,0 +1,85 @@
+{
+  "reviewer": "blind-critic-a6",
+  "profile": "Gemini 4 Neon XHigh",
+  "domain": "360° Geometry, Anatomy, Proportions, Silhouette, Grounding, Combat Poses, Hero LOD0 Polycount Budget & Real Marmoreal 55° Board Readability",
+  "verdict": "PASS",
+  "score": 8.6,
+  "p0_count": 0,
+  "p0_issues": [],
+  "p1_issues": [
+    {
+      "id": "P1-A1",
+      "area": "Proportions & Silhouette Mass vs Concept",
+      "evidence": [
+        "01_ue5_three_skins_lineup.png",
+        "04_ue5_barechampion_back_360.png",
+        "08_ue5_360_turntable_sheet.png",
+        "beowulf-front.png"
+      ],
+      "description": "Bare biceps/forearms are slimmer and less muscularly sculpted than the concept, and the ribcage/waist tapers slightly too narrowly above the belt (most noticeable on BareChampion and 0° WarKing front), reducing the barrel-chested heroic mass of the Geatish War-King concept."
+    },
+    {
+      "id": "P1-A2",
+      "area": "Cloak Side-Profile Thickness & Front Flare",
+      "evidence": [
+        "08_ue5_360_turntable_sheet.png (0°, 90°, 270°)",
+        "beowulf-front.png",
+        "beowulf-side.png"
+      ],
+      "description": "In strict 90° and 270° side profiles the hanging lower fur cape reads thin/sheet-like compared to the chunky bear-pelt volume in beowulf-side.png, and from the front (0°) it lacks the wider lateral fur flare framing the thighs seen in beowulf-front.png."
+    },
+    {
+      "id": "P1-A3",
+      "area": "Minor Residual BVH Overlaps in Idle & DeathSettle",
+      "evidence": [
+        "assembly_report.json",
+        "06_ue5_combat_poses_sheet.png (DeathSettle)",
+        "08_ue5_360_turntable_sheet.png (315°)"
+      ],
+      "description": "assembly_report.json reports idle_shield_vs_armor_bvh_overlaps=126 (tight leather bracer-to-porpax-strap contact on shield back; zero skirt/trouser/cloak clipping with 48.1mm trouser clearance) and death_trouser_vs_skirt_overlaps=36 (minor inner-hip skirt compression during deep forward crouch in DeathSettle). Visually benign, worth tightening in polish."
+    },
+    {
+      "id": "P1-A4",
+      "area": "Idle & Victory Pose Naturalism",
+      "evidence": [
+        "06_ue5_combat_poses_sheet.png (Idle Guard, Victory Salute)",
+        "08_ue5_360_turntable_sheet.png (0°)",
+        "beowulf-front.png"
+      ],
+      "description": "Idle arms are abducted slightly wider (A-pose feel) than the relaxed heroic stance in beowulf-front.png. Victory Salute satisfies all geometric gates (rising arm Z 1.588 -> 1.6438 -> 1.7642m, straight wrist 11.84°, skyward broadside sword 79.38°), but the right arm extends somewhat laterally (~20° above horizontal) with a static idle lower body rather than a higher heroic raise with subtle weight shift."
+    },
+    {
+      "id": "P1-A5",
+      "area": "BareChampion Hair Crown & Beard Volume",
+      "evidence": [
+        "01_ue5_three_skins_lineup.png",
+        "04_ue5_barechampion_back_360.png",
+        "10_marmoreal_board_55deg_2x_crops.png (BareChampion M22)"
+      ],
+      "description": "HairBare reads slightly tight and helmet-cap-smooth on the crown (especially from the 55° top-down Marmoreal view), and the beard reads as three narrow hanging braids without the fuller cheek/jaw volume of beowulf-front.png."
+    }
+  ],
+  "checklist_results": {
+    "silhouette_and_360_anatomy": {
+      "status": "PASS",
+      "score": 8.2,
+      "notes": "Unmistakable Geatish War-King silhouette across all 8 turntable angles (0°–315°) and all 3 skins. Solid steel shield boss with 0.0mm knuckle protrusion verified visually across 0°/45°/90°/135° and DefenseBlock. Clean back-of-shield grip (0.0mm palm offset) and completely closed, hole-free 360° cloakless back on BareChampion."
+    },
+    "grounding_and_combat_poses": {
+      "status": "PASS",
+      "score": 8.8,
+      "notes": "Flat boot grounding verified (idle_diff=0.66mm, lunge_diff=1.04mm, both <=3mm; max_foot_r_m=0.309m Idle / 0.442m Lunge, both <=0.466m pedestal radius). Zero backward knee hyperextension observed in side profiles or combat poses. Dynamic LungeAttack (0 trouser/skirt overlaps), strong braced DefenseBlock, board-safe DeathSettle (shield min Z 100.55mm), and geometrically clean Victory Salute (monotonically rising arm, 11.84° straight wrist, 79.38° skyward broadside sword)."
+    },
+    "lod0_budget_and_technical_compliance": {
+      "status": "PASS",
+      "score": 9.5,
+      "notes": "Active WarKing LOD0 = 90,426 tris (91,578 with pedestal), inside 60,000–95,000 budget, with every individual module inside its character_breakdown.json range. all_lod0_locked=true across all 8 SK and 3 SM meshes, 100% never_stream=true and vt_disabled=true across all 104 textures, 0.0cm socket readback error, 14 ARKit morphs, 7 combat clips with Contact notify, CPD 12/13/14 verified across 9 master materials, and S08Arena.umap confirmed untouched via audit JSON and git status."
+    },
+    "marmoreal_55deg_board_readability": {
+      "status": "PASS",
+      "score": 8.8,
+      "notes": "Crisp tabletop readability on real S08Arena under marmoreal-night lighting at -55° pitch / 38° FOV / 0.526 miniature scale. Pedestals fit board spaces cleanly. 2x nearest-neighbor crops show sharp LOD0 detail with zero texture blur across WarKing Idle (M17), dynamic LungeAttack (M18), cloakless BareChampion (M22), and synchronized multi-material Ash Dissolve 0.48 (M15)."
+    }
+  },
+  "summary": "PASS (8.6/10, 0 P0, 5 P1). Beowulf passes every Critic A technical, geometric, animation, and tabletop readability gate: 90,426 active WarKing LOD0 tris (within 60k–95k), 100% LOD0-lock and never_stream, S08Arena.umap untouched, 0.0mm shield boss protrusion, flat grounding (0.66mm idle / 1.04mm lunge, max radius 0.442m <= 0.466m), zero knee hyperextension, clean 360° cloakless back, clean Victory/Lunge/Block/DeathSettle poses, and sharp 55° Marmoreal board readability with 2x crops. Remaining P1 polish items are slimmer arm/waist bulk and thinner side-profile cape volume vs concept, minor bracer-strap/death-skirt BVH overlaps, slightly wide idle / lateral Victory arm framing, and a tight cap-like crown on HairBare."
+}

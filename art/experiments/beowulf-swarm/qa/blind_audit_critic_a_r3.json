@@ -1,0 +1,133 @@
+{
+  "reviewer": "blind-critic-a3",
+  "profile": "Gemini 4 Neon XHigh",
+  "domain": "360° Geometry, Anatomy, Proportions, Silhouette, Grounding, Combat Poses, Hero LOD0 Polycount Budget & Real Marmoreal 55° Board Readability",
+  "verdict": "FAIL",
+  "score": 7.3,
+  "p0_count": 2,
+  "p0_issues": [
+    {
+      "id": "P0-A1",
+      "severity": "P0",
+      "category": "Combat Pose Skinning & Garment Clipping",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/06_ue5_combat_poses_sheet.png (Panel 4: DeathSettle; Panel 2: LungeAttack)",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png (Top-Right: WarKing LungeAttack M18)"
+      ],
+      "description": "Severe bilateral trouser-through-hauberk-skirt clipping in DeathSettle: when Beowulf crouches/kneels, both baggy Rus trouser thighs burst completely through the front panels of the chainmail hauberk skirt, visibly severing the dark-and-gold bottom hem border on both legs and trapping a narrow chainmail/strap strip between the protruding thigh domes. The same weight-lag issue causes a smaller but visible puncture of the forward left trouser thigh through the front-left hauberk skirt hem in LungeAttack (visible in both 06 Panel 2 and 10 Top-Right).",
+      "remediation": "Re-weight the lower chainmail hauberk skirt panels (especially front-left/front-right thigh aprons below the belt) to follow thigh_l/thigh_r flexion cleanly (or add corrective skirt flare/lift deformation during high hip flexion) so the skirt drapes over the baggy trousers with positive clearance throughout DeathSettle and LungeAttack."
+    },
+    {
+      "id": "P0-A2",
+      "severity": "P0",
+      "category": "Combat Pose Anatomy & Rig Articulation",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/06_ue5_combat_poses_sheet.png (Panel 5: Victory Salute)"
+      ],
+      "description": "Anatomically broken/dislocated right wrist in Victory Salute: upperarm_r extends nearly horizontally with the forearm angled up-outward, and hand_r snaps laterally at ~85 degrees radial/ulnar deviation so the flat back of the hand faces straight upward like a horizontal shelf holding the sword vertically. Additionally, on Beowulf's left side in Victory Salute, the lower-inner rim of SM_Beowulf_Shield slightly grazes/clips the left outer gold hem of the chainmail hauberk skirt.",
+      "remediation": "Raise clavicle_r and upperarm_r higher overhead into a natural triumphant salute so the forearm aligns with the vertical grip without twisting/kinking hand_r beyond physiological wrist limits (<=25-30 deg), keeping the broadside skyward blade silhouette; abduct upperarm_l by ~5-8 degrees so the shield rim cleanly clears the left skirt hem."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-A1",
+      "severity": "P1",
+      "category": "360° Concept Fidelity — Helmet Silhouette",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/08_ue5_360_turntable_sheet.png (90 deg Shield Side, 135 deg Back-Left, 180 deg Cloak Back, 225 deg Back-Right)",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-side.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-back.png"
+      ],
+      "description": "Vendel spangenhelm lacks the lower rear neck-guard band shown in beowulf-side.png and beowulf-back.png and rides high on the cranium, leaving a prominent exposed band of occiput hair and pink skin behind the cheek guards at 90-225 degrees."
+    },
+    {
+      "id": "P1-A2",
+      "severity": "P1",
+      "category": "Cloak Volume & Combat Pose Drape",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/06_ue5_combat_poses_sheet.png (Panel 2: LungeAttack; Panel 3: DefenseBlock)",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/08_ue5_360_turntable_sheet.png (90 deg, 180 deg, 270 deg)",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png (Top-Right)"
+      ],
+      "description": "In LungeAttack and DefenseBlock, the cape chain sweeps backward as a stiff straight plank/ramp rather than curving naturally under gravity and inertia (and bunches into an angular tuft on the right back in the 55-deg LungeAttack crop). In 90/270-deg side profiles, the lower cloak reads thinner and flatter than the plush pelt in beowulf-side.png, with three hard dark-lined scalloped tiers on the 180-deg back mantle."
+    },
+    {
+      "id": "P1-A3",
+      "severity": "P1",
+      "category": "Proportions & Chainmail Drape",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/01_ue5_three_skins_lineup.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/04_ue5_barechampion_back_360.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png"
+      ],
+      "description": "Chainmail hauberk clings skin-tight over the pectoral contour (noticeable paired chest domes on BareChampion in 01) and pinches inward tightly at the waist (04) instead of draping with gambeson-padded weight; bare biceps and forearms appear slightly slender and smooth compared to the heavily muscled war-king arms in the concept refs."
+    },
+    {
+      "id": "P1-A4",
+      "severity": "P1",
+      "category": "BareChampion Rear Hair Silhouette",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/04_ue5_barechampion_back_360.png"
+      ],
+      "description": "SK_Beowulf_HairBare shows boxy, gap-toothed rectangular hair-card notches breaking the top-crown silhouette against the dark studio backdrop and minor bright grey/silver alpha-fringe slivers peeking behind both ears."
+    },
+    {
+      "id": "P1-A5",
+      "severity": "P1",
+      "category": "55° Tabletop Idle Blade Readability & Strap Clearance",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/09_marmoreal_board_55deg_wide.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png (Top-Left: WarKing Idle; Bottom-Left: BareChampion)",
+        "art/experiments/beowulf-swarm/assembly/assembly_report.json (idle_shield_vs_armor_bvh_overlaps: 136)"
+      ],
+      "description": "At the real 55-deg Marmoreal camera angle, the Idle Hrunting blade faces nearly edge-on and reads noticeably thinner against light stone board tiles than the crisp broadside blade in LungeAttack; rotating the Idle sword wrist ~20-30 deg toward broadside would improve tabletop readability. Also assembly_report.json reports 136 idle_shield_vs_armor_bvh_overlaps (porpax strap-to-bracer contact; visually clean in renders, but adding 1-2 mm clearance would zero the metric)."
+    }
+  ],
+  "checklist_verification": {
+    "warking_active_lod0_tris": {
+      "value": 89918,
+      "with_pedestal": 91070,
+      "budget": "60000-95000",
+      "pass": true
+    },
+    "all_lod0_locked": {
+      "value": true,
+      "mesh_count": 11,
+      "pass": true
+    },
+    "textures_never_stream": {
+      "value": true,
+      "texture_count": 104,
+      "vt_disabled": true,
+      "pass": true
+    },
+    "s08_arena_untouched": {
+      "audit_json": true,
+      "git_status_clean": true,
+      "pass": true
+    },
+    "grounding_and_knees": {
+      "idle_diff_mm": 0.66,
+      "lunge_diff_mm": 1.04,
+      "idle_max_foot_r_m": 0.309,
+      "lunge_max_foot_r_m": 0.442,
+      "pedestal_radius_m": 0.466,
+      "backward_knee_hyperextension": false,
+      "pass": true
+    },
+    "combat_poses": {
+      "idle": "PASS",
+      "defense_block": "PASS (minor stiff cloak P1)",
+      "lunge_attack": "FAIL (minor forward-thigh hem clipping P0-A1; broadside blade & clear shield PASS)",
+      "death_settle": "FAIL (severe bilateral thigh-through-skirt clipping P0-A1; closed collar & pedestal/knee weapon clearance PASS)",
+      "victory": "FAIL (broken ~85 deg lateral right wrist & slight left shield-skirt graze P0-A2)"
+    },
+    "marmoreal_55deg_readability": {
+      "silhouette_and_pedestal": "PASS",
+      "ash_dissolve_042": "PASS (crisp molten ember transition, unmistakable silhouette)",
+      "lunge_readability": "PASS (razor-clear broadside blade & shield separation)",
+      "idle_blade_readability": "MINOR P1 (near edge-on from 55 deg)"
+    }
+  },
+  "summary": "FAIL (7.3/10, 2 P0s, 5 P1s). Technical compliance, LOD0 polycount (89,918 active WarKing tris, all 11 meshes LOD0-locked, 104/104 textures never_stream & VT-disabled, S08Arena.umap untouched), flat boot grounding (0.66mm idle / 1.04mm lunge diff, <=0.442m radius, zero knee hyperextension), complete 360-deg cloakless back geometry, and real 55-deg Marmoreal tabletop readability (especially Ash Dissolve 0.42 and LungeAttack broadside blade) are genuinely strong and close to AAA sign-off. However, two unmistakable P0 combat-pose/skinning defects block PASS: (P0-A1) both baggy Rus trouser thighs burst completely through the front chainmail hauberk skirt and sever the bottom hem in DeathSettle (with a smaller forward-thigh hem puncture in LungeAttack), and (P0-A2) Beowulf's right wrist snaps sideways at ~85 degrees in an anatomically broken L-kink in Victory Salute (with minor shield-rim graze on the left skirt hem). Fixing P0-A1 and P0-A2—and ideally addressing the P1 rear helmet neck-guard gap, stiff combat cloak sweep, and BareChampion crown hair-card notches—will bring Beowulf cleanly above PASS."
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "module_id": "HairUnderHelm",
+  "worker": "face-hair",
+  "mesh_type": "SK",
+  "blend_path": "art/experiments/beowulf-swarm/parts/HairUnderHelm/export/HairUnderHelm.blend",
+  "object_name": "SK_HairUnderHelm",
+  "material_slots": [
+    {
+      "slot_index": 0,
+      "bible_material_id": "MAT_Hair_Norse",
+      "baked_textures": {
+        "base_color": "art/experiments/beowulf-swarm/parts/HairUnderHelm/textures/T_Hair_BaseColor.png",
+        "alpha": "art/experiments/beowulf-swarm/parts/HairUnderHelm/textures/T_Hair_Alpha.png",
+        "strand_id": "art/experiments/beowulf-swarm/parts/HairUnderHelm/textures/T_Hair_ID.png",
+        "root_tip": "art/experiments/beowulf-swarm/parts/HairUnderHelm/textures/T_Hair_Root.png",
+        "normal_gl": "art/experiments/beowulf-swarm/parts/HairUnderHelm/textures/T_Hair_Normal.png"
+      },
+      "extra_textures": {
+        "depth": "art/experiments/beowulf-swarm/parts/HairUnderHelm/textures/T_Hair_Depth.png"
+      }
+    },
+    {
+      "slot_index": 1,
+      "bible_material_id": "MAT_Gold_Norse",
+      "cc0_pbr_id": "gold_ornate",
+      "baked_textures": {
+        "base_color": "art/material-library/cc0-raw/Metal009/Metal009_2K-JPG_Color.jpg",
+        "roughness": "art/material-library/cc0-raw/Metal009/Metal009_2K-JPG_Roughness.jpg",
+        "normal_gl": "art/material-library/cc0-raw/Metal009/Metal009_2K-JPG_NormalGL.jpg"
+      }
+    }
+  ],
+  "attachment": {
+    "mode": "rigid_bone",
+    "bone_name": "head"
+  },
+  "hide_body_zones": [],
+  "input_hashes": {
+    "mannequin_sha256": "81ed3f2137dec4633e8cbd3896bd2a5ae6c61c63bd50503de9cea3a1a78b1ed6",
+    "bible_sha256": "e0813867f07494fd713dd1fb50b5ac2d4b41fca5b627385dc7c4c59c20de4f94",
+    "breakdown_sha256": "8367d0d84f85a533345e3614102d74c42b3a11eda6ea1853618c8e0592d8ad70",
+    "landmarks_sha256": "4c20e71e41aaa1f6a84525bc8ce18d580d1dda5317e6d168b94d249afc17c171",
+    "script_sha256": "b66111a7f78f3b6e2363cb56c5b007f497147a7a25a1b133c00abf6eff6066a5",
+    "source_sha256": "36d76ef84b1fcdc51c1e55f0bc8ff3674147693e8b63d2afe2c66c29080bf069"
+  },
+  "build_report": {
+    "mode": "helm",
+    "object": "SK_HairUnderHelm",
+    "tris": 6948,
+    "faces_by_group": {
+      "sideburn": 180,
+      "scalp": 220,
+      "beard": 1256,
+      "beard_shell": 230,
+      "cap": 106,
+      "braid": 1020,
+      "gold": 384,
+      "braid_tassel": 78
+    },
+    "counts": {
+      "coiffure_faces": 0,
+      "scalp_cards": 22,
+      "hairline_cards": 0,
+      "sideburn_cards": 18,
+      "beard_cards": 132,
+      "mustache_cards": 42,
+      "cap_faces": 106,
+      "beard_shell_faces": 210,
+      "braids": 3
+    },
+    "uv_card_median_ratio": 10.159,
+    "uv_stretch_p95": 2.02,
+    "min_body_clearance_mm": 0.728,
+    "min_braid_bottom_z_m": 1.5313,
+    "verts_pushed_out": 658,
+    "verts_clamped_in_helm": 186
+  },
+  "helmet_clearance_bvh": {
+    "checked_against_sk_helmet": true,
+    "helmet_blend": "art/experiments/beowulf-swarm/parts/Helmet/export/Helmet.blend",
+    "head_layer_1_hairhelm": {
+      "max_outside_mm": 0.0,
+      "max_signed_mm": -1.0,
+      "outside_verts": 0
+    },
+    "sk_helmet_dome": {
+      "min_clearance_inside_mm": 7.86,
+      "penetrating_verts": 0
+    },
+    "sk_helmet_cheek_plates": {
+      "min_clearance_inside_mm": 22.443,
+      "penetrating_verts": 0
+    },
+    "min_surface_distance_to_helmet_mm": 7.187,
+    "total_helmet_penetrating_verts": 0,
+    "passed": true
+  },
+  "validation": {
+    "passed": true,
+    "tris": 6948,
+    "quad_ratio": 1.0,
+    "non_manifold_edges": 0,
+    "ngons": 0,
+    "max_uv_stretch": 2.02,
+    "texel_density_px_per_cm": 188.35,
+    "max_penetration_mm": 0.0,
+    "validator_timestamp": "2026-12-06T13:35:14.317070+00:00"
+  },
+  "qa_review": {
+    "approved": true,
+    "score": 8.2,
+    "p0_count": 0,
+    "reviewer_profile": "Gemini 4 Neon XHigh",
+    "round": 2,
+    "renders": [
+      "art/experiments/beowulf-swarm/parts/HairUnderHelm/qa_renders/HairUnderHelm_qa_contact_sheet.png",
+      "art/experiments/beowulf-swarm/parts/HairUnderHelm/qa_renders/HairUnderHelm_with_helmet_contact_sheet.png",
+      "art/experiments/beowulf-swarm/parts/HairUnderHelm/qa_renders/HairUnderHelm_with_helmet_01_front_000.png",
+      "art/experiments/beowulf-swarm/parts/HairUnderHelm/qa_renders/HairUnderHelm_with_helmet_03_back_180.png"
+    ],
+    "p1_notes": [
+      "Minor dark cap/card coplanar overlap mottling just below the back helmet rim (largely covered by Wave 3 bear-fur cloak collar).",
+      "Nape hair card bottoms terminate in slightly squared-off shingle ends rather than tapered wispy tips."
+    ]
+  }
+}

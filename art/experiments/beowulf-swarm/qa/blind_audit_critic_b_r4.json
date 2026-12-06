@@ -1,0 +1,120 @@
+{
+  "reviewer": "blind-critic-b4",
+  "profile": "Gemini 4 Hydrogen XHigh",
+  "verdict": "FAIL",
+  "score": 6.6,
+  "p0_count": 5,
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "area": "SK_Beowulf_HairBare — Forehead Bald Notch & Jagged Hairline",
+      "renders": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "01_ue5_three_skins_lineup.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "BareChampion has a large, smooth skin-colored U-shaped bald cutout at the upper-center forehead bordered by coarse, razor-jagged binary alpha-cutout triangles instead of feathered swept-back hairline wisps matching neutral_face_front.png. This bald notch is blatantly visible both in macro (03) and from the 55-degree Marmoreal board camera (10, BareChampion M22).",
+      "fix": "Extend and layer feathered soft-alpha hairline cards across the upper forehead/crown to match the full swept-back hairline silhouette of neutral_face_front.png, replacing harsh alpha-test stair-stepping with dithered/soft alpha gradients."
+    },
+    {
+      "id": "P0-2",
+      "area": "SK_Beowulf_HairBare — Temple/Ear Card Seams & Nape Alpha Gaps",
+      "renders": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "04_ue5_barechampion_back_360.png"
+      ],
+      "description": "In 03, Beowulf's left temple/cheek (viewer's right) displays a hard vertical hair-card seam, a protruding stray hair-card spike in front of the ear, and an exposed skin gap between the sideburn/cheek cards and ear. In 04, the back hair reads as blocky faceted ribbons with speckled light-grey alpha-clip holes behind both ears and a jagged frayed nape boundary above the collar.",
+      "fix": "Close sideburn-to-ear and nape card layering with overlapping volumetric hair shells/cards, remove stray protruding cards, and fix back-ear alpha masking."
+    },
+    {
+      "id": "P0-3",
+      "area": "Braided Beard & Mustache — Jagged Alpha Edges & Abrupt Braid Roots",
+      "renders": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png"
+      ],
+      "description": "The mustache and cheek beard cards exhibit pixelated sawtooth alpha-clip boundaries against the upper lip and cheeks (including a dark pinhole gap inside the viewer's-left mustache in 02) plus a smeared vertical card transition along the left jaw in 03. All three hanging beard braids start abruptly from flat horizontal top-cap seams beneath the mustache/chin instead of flowing organically out of the cheek and chin beard mass (though the braid tips clear the golden wolf-head torc cleanly).",
+      "fix": "Add multi-layered feathered beard/mustache cards with soft tapered alpha transitions, repair the mustache pinhole, and blend the upper roots of all three braids smoothly into sculpted/layered chin-beard strands."
+    },
+    {
+      "id": "P0-4",
+      "area": "Weapon Grip — Left Hand Does Not Grip Carved Oak Shield Handle",
+      "renders": [
+        "05_ue5_weapons_grips_macro.png",
+        "04_ue5_barechampion_back_360.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "In 05 (left-hand macro), Beowulf's left hand floats in front of/above the carved oak shield handle inside the boss cavity rather than wrapping around it. His index knuckle barely grazes the side of the wooden bar while his middle, ring, and pinky fingers curl into empty air without enclosing the grip, and his thumb/middle fingertips pinch near empty cavity. The unseated floating hand is also visible in 04 and the 55-degree board crops (10).",
+      "fix": "Reposition Socket_HandL_Shield / left hand IK and re-curl left thumb + all four fingers flush around the back and front of the carved oak handle bar inside the boss cavity with zero air gap."
+    },
+    {
+      "id": "P0-5",
+      "area": "SK_Beowulf_Eyes & SK_Beowulf_Eyelashes — Gaze Asymmetry & Pixelated Lashes",
+      "renders": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png"
+      ],
+      "description": "Compared to neutral_face_front.png, Beowulf's eyes exhibit visible gaze/sclera asymmetry: in 03, his left eye (viewer's right) exposes a much wider bright-white temporal sclera wedge than nasal side, creating a mild cross-eyed/convergent appearance; in 02, both irises sit high under the upper eyelid exposing lower sclera. Additionally, upper eyelashes render as coarse pixelated black mascara clumps and lower eyelashes appear as broken horizontal black dash marks floating on the lower lid margin.",
+      "fix": "Center and align both eyeball rotations/iris offsets symmetrically for a level forward gaze with balanced sclera exposure, and replace coarse binary-masked lashes with fine, tapered 3D lash cards using soft dithered opacity."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "area": "Shield Porpax Forearm Strap Fit",
+      "renders": [
+        "05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "The leather porpax strap bows outward with a visible crescent air gap along the upper-left side of the left forearm bracer while its lower rim clips slightly into the wrist edge of the leather bracer."
+    },
+    {
+      "id": "P1-2",
+      "area": "Chainmail PBR Look-Dev, Shoulder UV Stretch & Asymmetric Collar/Hem Trims",
+      "renders": [
+        "01_ue5_three_skins_lineup.png",
+        "03_ue5_barechampion_face_hair_macro.png",
+        "04_ue5_barechampion_back_360.png"
+      ],
+      "description": "Chainmail reads as an overly bright silver-white diamond grid with diagonal UV stretching at the deltoid sleeve seams (03) rather than dark weathered interlocking steel rings. The gold tunic collar trim turns solid pitch-black on the left/back neck (03, 04), and GrendelBane (01) is missing the patterned hem trim on the viewer's-left half of the tunic skirt."
+    },
+    {
+      "id": "P1-3",
+      "area": "Painted-Flat Eyebrows & Uniform Arm Skin Shading",
+      "renders": [
+        "01_ue5_three_skins_lineup.png",
+        "03_ue5_barechampion_face_hair_macro.png",
+        "05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "Eyebrows look painted flat onto the skin texture rather than matching the dense 3D brow hair volume in neutral_face_front.png. Arm and hand skin has a somewhat uniform warm orange tone compared to the richly weathered/freckled face, and right-hand fingertips look slightly boxy/blunt in 05."
+    },
+    {
+      "id": "P1-4",
+      "area": "Bear Fur Specular Ridges & Puffy Blurred Wool Trousers",
+      "renders": [
+        "01_ue5_three_skins_lineup.png",
+        "02_ue5_warking_face_helmet_macro.png",
+        "07_ue5_cpd_hittint_dissolve.png"
+      ],
+      "description": "The bear fur mantle still reads partially as chunky sculpted shell ridges with slight glossy highlights under direct/HitTint lighting rather than dry matte fibrous fur, and the wool trousers look softly smudged and overly ballooned compared to beowulf-front.png."
+    },
+    {
+      "id": "P1-5",
+      "area": "CPD 12 HitTint Shield Flood & CPD 13/14 Dissolve Hollow Scraps / Chest Bleed / Severed Wrist",
+      "renders": [
+        "07_ue5_cpd_hittint_dissolve.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "CPD 12/13/14 work across all modules including SM_Beowulf_Sword and SM_Beowulf_Shield, but tuning defects remain: (1) HitTint=1.0 floods the entire angled oak shield face solid scarlet while barely rimming the iron boss; (2) Ash Dissolve=0.48 reveals single-sided hollow black cloak/tunic scraps, leaves soft orange emissive smears on solid chest chainmail beneath the fur collar (07), and severs the right wrist cleanly on the board view (10) so the sword blade floats detached in mid-air."
+    },
+    {
+      "id": "P1-6",
+      "area": "Sword Crossguard Cavity & Inner Helmet Cheekguard Liner",
+      "renders": [
+        "05_ue5_weapons_grips_macro.png",
+        "02_ue5_warking_face_helmet_macro.png"
+      ],
+      "description": "A pure-black seam/gap appears between the upper gold grip ferrule and crossguard underside in 05, and the viewer's-left inner helmet cheekguard in 02 shows a pale smooth inner shell with a small dark rivet/hinge notch."
+    }
+  ],
+  "summary": "FAIL (6.6/10, 5 P0s, 6 P1s). Modularity (8 SK + 3 SM assets, LOD0 lock, 14 ARKit morphs), 3 distinct skins (WarKing, GrendelBane, BareChampion), face pore/scar skin likeness, Vendel helmet exterior, golden wolf torc clearance, right-hand spiral sword grip, and CPD 12/13/14 wiring across all modules including Sword and Shield are solid foundations. However, 5 P0 defects block approval: (1) HairBare has a conspicuous U-shaped bald forehead notch with jagged binary alpha edges visible even on the 55-deg Marmoreal board; (2) HairBare left temple/ear card seams, protruding spike, and back-ear/nape alpha gaps; (3) jagged alpha-clipped mustache/beard cards with a mustache pinhole and abrupt horizontal braid attachments; (4) left hand floating in front of the shield handle instead of gripping it inside the boss cavity; and (5) asymmetric eye gaze/sclera exposure paired with pixelated clumped eyelashes."
+}

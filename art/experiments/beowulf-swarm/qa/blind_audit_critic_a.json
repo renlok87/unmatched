@@ -1,0 +1,181 @@
+{
+  "reviewer": "blind-critic-a",
+  "profile": "Gemini 4 Neon XHigh",
+  "audit_domain": "360 Geometry, Anatomy, Proportions, Silhouette, Grounding, Combat Poses, Polycount Budget & Real Marmoreal 55deg Board Readability",
+  "verdict": "FAIL",
+  "score": 5.8,
+  "p0_count": 6,
+  "checks": {
+    "silhouette_and_360_vs_concept": {
+      "status": "FAIL",
+      "notes": "Complete closed back geometry on BareChampion (04) with no holes or detached floating parts, and all three skins switch properly (01). However, Idle pose exhibits severe shield interpenetration with both the bear-fur cloak and left baggy trouser across 4/8 turntable views (08: 45, 90, 135, 180 deg), the golden torc floats ~12-15cm too low on mid-sternum with the baldric strap/buckle clipping straight through its center, and the skin-tight dark-navy wasp-waist hauberk lacks the concept's heavy flared mail skirt and open center-front riding split."
+    },
+    "grounding_and_combat_poses": {
+      "status": "FAIL",
+      "metrics": {
+        "idle_diff_mm": 0.66,
+        "lunge_diff_mm": 1.04,
+        "idle_max_foot_r_m": 0.309,
+        "lunge_max_foot_r_m": 0.442,
+        "pedestal_radius_m": 0.466,
+        "backward_knee_hyperextension": false
+      },
+      "notes": "Foot grounding metrics and boot-to-pedestal contact pass cleanly (<= 3mm diff, <= 0.466m radius, zero backward knee hyperextension). However, DeathSettle plunges the shield deeply through the obsidian pedestal and left knee/boot (with a rear neck strap artifact), LungeAttack projects the cape rigidly upward/backward like a folded triangular cardboard wing (06, 10), and Victory pitches Hrunting ~70deg away from camera so the broadsword collapses into a stubby dagger silhouette."
+    },
+    "lod0_budget_and_technical_compliance": {
+      "status": "FAIL",
+      "metrics": {
+        "warking_active_lod0_tris": 98006,
+        "target_lod0_min": 60000,
+        "target_lod0_max": 95000,
+        "over_budget_tris": 3006,
+        "pedestal_lod0_tris": 1152,
+        "all_lod0_locked": true,
+        "texture_count": 104,
+        "all_textures_never_stream": true,
+        "all_textures_vt_disabled": true,
+        "s08_arena_untouched": true
+      },
+      "notes": "all_lod0_locked (11/11), never_stream (104/104, VT disabled), and untouched S08Arena.umap (independently verified via git status) all PASS. Active WarKing LOD0 triangle count is 98,006 (+3,006 over the 95,000 hard cap) — FAIL."
+    },
+    "marmoreal_55deg_board_readability": {
+      "status": "FAIL",
+      "notes": "All 4 miniatures sit properly centered on Marmoreal hex rings at 0.526 scale without floating (09). Spangenhelm gold ridge, braided beard, bear-fur mantle, golden torc, round wooden shield, baggy trousers, and Ash Dissolve 0.45 fiery edge read clearly (09, 10). However, under marmoreal-night lighting the chainmail hauberk torso/skirt crushes into a featureless pitch-black blob (WarKing Idle, LungeAttack, BareChampion), Hrunting's steel blade crushes to pitch-black (virtually invisible against the black pedestal in LungeAttack M18 and reading as a black charcoal stick in Idle/BareChampion), and the LungeAttack cloak projects as a stiff triangular cardboard shard."
+    }
+  },
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "severity": "P0",
+      "owner_worker": "assembler",
+      "category": "lod0_budget",
+      "title": "Active WarKing LOD0 polycount exceeds 95,000 hard cap (98,006 tris, +3,006 over)",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/assembly_report.json (warking_active_lod0_tris: 98006)",
+        "art/experiments/beowulf-swarm/assembly/ue5_import_audit.json (warking_active_lod0_tris: 98006)"
+      ],
+      "fix": "Enforce the <= 95,000 WarKing active LOD0 ceiling in assembly before UE5 export and target ~90,000-93,000 tris by combining targeted reductions: optimize SM_Beowulf_Shield (8,948 -> ~5,500 tris), trim occluded helmet-covered scalp strands in SK_Beowulf_HairUnderHelm (11,284 -> ~8,500 tris), and/or optimize SK_Beowulf_Armor/Body density so total active WarKing LOD0 is strictly <= 95,000 while preserving all_lod0_locked == true."
+    },
+    {
+      "id": "P0-2",
+      "severity": "P0",
+      "owner_worker": "assembler",
+      "category": "clipping_and_pose",
+      "title": "Severe Idle-pose shield interpenetration through left baggy trouser and rear cloak (45/90/135/180 deg)",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/08_ue5_360_turntable_sheet.png (45 deg Front-Left, 90 deg Shield Side, 135 deg Back-Left, 180 deg Cloak Back)"
+      ],
+      "fix": "Abduct upperarm_l ~10-12 deg outward and pitch slightly forward in Anim_Beowulf_Idle (matching beowulf-side.png and beowulf-back.png), and offset Socket_HandL_Shield +5-7 cm outboard (+X) and +4-5 cm forward (-Y) with ~15 deg outward yaw so the circular steel shield rim stays >= 3 cm clear of the left baggy trouser (eliminating the semicircular bite cut out of the shield rim at 45/90 deg) and sits forward of the hanging cloak plane (eliminating the shield rim slicing out through the back of the cloak at 135/180 deg)."
+    },
+    {
+      "id": "P0-3",
+      "severity": "P0",
+      "owner_worker": "cloth",
+      "category": "clipping_and_silhouette",
+      "title": "Bear-fur cloak punches through Viking shield face (90/135 deg), golden torc floats low on mid-sternum pierced by baldric, and inner cloak lining is pitch-black void",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/08_ue5_360_turntable_sheet.png (0, 45, 90, 135, 315 deg)",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/01_ue5_three_skins_lineup.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/06_ue5_combat_poses_sheet.png (Victory Salute)"
+      ],
+      "fix": "Narrow and sweep the left lateral edge of SK_Beowulf_Cloak below shoulder height backward behind the torso coronal plane with shield-clearance collision so zero fur vertices pierce through the front face or steel rim of the shield at 90/135 deg; raise the golden dragon torc clasp ~12-14 cm upward to the throat/collarbone so it fastens the bear-fur mantle directly beneath the beard braids as in beowulf-front.png (completely clearing the diagonal leather baldric and brass clasp that currently clip straight through the torc center); and lift cloak inner-lining base color/roughness to dark warm-brown suede/wool so front views do not show an unlit pitch-black slab behind the torso."
+    },
+    {
+      "id": "P0-4",
+      "severity": "P0",
+      "owner_worker": "assembler",
+      "category": "combat_poses",
+      "title": "Broken combat poses: DeathSettle shield sinks through obsidian pedestal and left knee, LungeAttack cape forms rigid triangular cardboard wing, Victory sword collapses into tiny foreshortened dagger",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/06_ue5_combat_poses_sheet.png (Lunge Attack F12, Death Settle, Victory Salute)",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png (WarKing LungeAttack M18)"
+      ],
+      "fix": "In Anim_Beowulf_DeathSettle, raise/rotate upperarm_l/lowerarm_l/hand_l so the shield clears the left knee/boot and remains >= 1 cm above the top of SM_Beowulf_Pedestal, angle hand_r outward so Hrunting does not point across the right knee, and fix rear collar/baldric skinning weights popping behind the helmet nape. In Anim_Beowulf_LungeAttack, tone down rigid backward pitch on cape_01..cape_04 bones and add smooth progressive gravity droop so the cloak trails organically without triangular cardboard kinks on both profile (06) and 55 deg board crops (10). In Anim_Beowulf_Victory, rotate hand_r/lowerarm_r so Hrunting's blade rises vertically/diagonally upward in broadside silhouette instead of pitching ~70 deg away from camera into extreme foreshortening, and untwist the pinched right elbow."
+    },
+    {
+      "id": "P0-5",
+      "severity": "P0",
+      "owner_worker": "armor",
+      "category": "board_readability_and_silhouette",
+      "title": "Chainmail hauberk crushes to an unreadable pitch-black blob under Marmoreal 55 deg night lighting and uses a skin-tight wasp-waist silhouette missing the front riding split",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/09_marmoreal_board_55deg_wide.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png (WarKing Idle M17, WarKing LungeAttack M18, BareChampion M22)",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/01_ue5_three_skins_lineup.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/04_ue5_barechampion_back_360.png"
+      ],
+      "fix": "Re-author SK_Beowulf_Armor chainmail material from dark navy knit to mid-bright hammered silver-iron (albedo ~0.38-0.52 sRGB, metallic ~0.72-0.80, roughness ~0.38-0.48, crisp normal/AO ring contrast) and lift belt buckle metallic/albedo readability so torso mail, belt, and straps read clearly under marmoreal-night 55 deg lighting instead of collapsing into a pitch-black void. Broaden the hauberk waist/skirt volume by +12-18% with a subtle heavy-mail flare over gambeson and add the canonical open center-front skirt split trimmed in gold (matching beowulf-front.png)."
+    },
+    {
+      "id": "P0-6",
+      "severity": "P0",
+      "owner_worker": "weapons",
+      "category": "board_readability_and_budget",
+      "title": "Hrunting steel sword blade crushes to pitch-black on the real Marmoreal 55 deg board (vanishing in LungeAttack) and Shield polycount (8,948 tris) bloats hero LOD0",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/09_marmoreal_board_55deg_wide.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png (WarKing Idle M17, WarKing LungeAttack M18, BareChampion M22, Ash Dissolve M15)",
+        "art/experiments/beowulf-swarm/assembly/ue5_import_audit.json (SM_Beowulf_Shield: 8948 tris)"
+      ],
+      "fix": "Recalibrate SM_Beowulf_Sword steel blade PBR maps (bright brushed steel BaseColor 0.62-0.75 sRGB, Metallic ~0.80-0.85, Roughness 0.28-0.38 with bright chamfered edge highlights and fuller contrast) so Hrunting catches overhead marmoreal-night light at 55 deg instead of turning into an invisible black silhouette against the dark pedestal/board. Optimize SM_Beowulf_Shield cleanly from 8,948 down to ~5,000-5,500 tris to bring active WarKing LOD0 comfortably under 95,000."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "severity": "P1",
+      "owner_worker": "body-anatomy",
+      "title": "Exposed arms read slender/tubular and blow out to bright flat pale-pink on the Marmoreal night board",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/01_ue5_three_skins_lineup.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/04_ue5_barechampion_back_360.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "fix": "Increase bicep/tricep/forearm muscular mass by +10-15% with stronger anatomical volume matching beowulf-front.png and beowulf-back.png, and deepen skin albedo slightly toward warm weathered Nordic tone with forearm AO shading so exposed arms do not look like overexposed pale plastic tubes next to dark armor."
+    },
+    {
+      "id": "P1-2",
+      "severity": "P1",
+      "owner_worker": "cloth",
+      "title": "Rear bear-fur cloak reads as mottled spotted pattern with a harsh dark horizontal mantle-to-cape step on the upper back",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/08_ue5_360_turntable_sheet.png (135 deg Back-Left, 180 deg Cloak Back, 225 deg Back-Right)"
+      ],
+      "fix": "Blend the shoulder mantle-to-cape junction across the upper back to remove the dark jagged shadow seam, and sharpen vertical directional fur-tuft sculpting/normal detail to match the layered overlapping bear pelt in beowulf-back.png."
+    },
+    {
+      "id": "P1-3",
+      "severity": "P1",
+      "owner_worker": "face-hair",
+      "title": "BareChampion rear hairline sits slightly flat/sparse at nape while HairUnderHelm uses 11,284 tris under a closed helmet",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/04_ue5_barechampion_back_360.png",
+        "art/experiments/beowulf-swarm/assembly/ue5_import_audit.json (SK_Beowulf_HairUnderHelm: 11284 tris)"
+      ],
+      "fix": "Add fuller layered nape/side hair cards on SK_Beowulf_HairBare so the back scalp silhouette reads cleanly, and cull/decimate helmet-occluded scalp cards in SK_Beowulf_HairUnderHelm down to ~7,500-8,500 tris to reclaim budget."
+    },
+    {
+      "id": "P1-4",
+      "severity": "P1",
+      "owner_worker": "assembler",
+      "title": "Obsidian pedestal crushes to a near-solid black disc under marmoreal-night lighting",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/09_marmoreal_board_55deg_wide.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "fix": "Add subtle slate-grey beveled edge wear and slight roughness variation on SM_Beowulf_Pedestal material so the dual-tier carved stone rim remains legible at 55 deg under marmoreal-night lighting without overpowering the hero."
+    },
+    {
+      "id": "P1-5",
+      "severity": "P1",
+      "owner_worker": "armor",
+      "title": "Minor angular outer-edge faceting on rear baggy trousers and loose porpax arm-loop air gap",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/04_ue5_barechampion_back_360.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png (WarKing Idle M17, BareChampion M22)"
+      ],
+      "fix": "Smooth outer silhouette crease loops on the back of the baggy Rus trousers in SK_Beowulf_Armor and snug the shield porpax arm-strap clearance against the forearm bracer during socket realignment."
+    }
+  ],
+  "summary": "FAIL (5.8/10.0, 6 P0s, 5 P1s). Technical UE 5.9 plumbing passes on LOD0 locking (11/11), texture streaming (104/104 never_stream, VT off), untouched S08Arena.umap, clean foot grounding (0.66mm Idle / 1.04mm Lunge, max_foot_r 0.442m <= 0.466m, zero backward knee hyperextension), closed 360 back geometry, and crisp board readability of the spangenhelm, beard, fur mantle, and Ash Dissolve 0.45. However, six blocking P0 defects prevent sign-off: (1) active WarKing LOD0 is 98,006 tris (+3,006 over the 95,000 hard cap); (2) Idle-pose shield suffers massive double interpenetration with both the baggy left trouser cutting a bite out of the steel rim (45/90 deg) and the bear-fur cloak piercing straight through the shield face and rim (90/135/180 deg); (3) golden torc floats ~12-15cm too low on mid-sternum with the baldric/buckle clipping through its center and unlit pitch-black cloak interior from front; (4) DeathSettle sinks the shield deep into the obsidian pedestal and left knee, LungeAttack projects the cape as a rigid triangular cardboard wing, and Victory pitches Hrunting away from camera into a tiny dagger silhouette; (5) chainmail hauberk crushes to an unreadable pitch-black blob on the real Marmoreal 55 deg board and uses a tight dark-navy wasp-waist silhouette missing the front riding split; and (6) Hrunting's steel blade crushes to pitch-black on Marmoreal night (vanishing in LungeAttack M18)."
+}

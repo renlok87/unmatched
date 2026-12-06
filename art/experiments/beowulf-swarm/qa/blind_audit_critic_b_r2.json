@@ -1,0 +1,124 @@
+{
+  "reviewer": "blind-critic-b2",
+  "profile": "Gemini 4 Hydrogen XHigh",
+  "domain": "Face Portrait Likeness, 3D Eyes & Eyelashes, Hair Cards & Braided Beard, PBR Material Quality & Harmony, Weapon Craft & Hand Grips, Modularity, 3 Curated Skins & Native CPD 12/13/14",
+  "verdict": "FAIL",
+  "score": 6.4,
+  "p0_count": 4,
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "area": "HairUnderHelm & Helmet Fit",
+      "evidence": [
+        "assembly/renders/ue5/02_ue5_warking_face_helmet_macro.png"
+      ],
+      "description": "In the WarKing helmet macro (02), HairUnderHelm is virtually invisible from the front/3-4 angle, exposing wide bare pink temple/scalp skin inside both helmet cheekguards (most blatant on viewer's right temple above the ear/eyebrow) and bare forehead skin under the high-riding helmet brow rim, making Beowulf read as bald inside an oversized helmet compared to beowulf-front.png."
+    },
+    {
+      "id": "P0-2",
+      "area": "HairBare, Hairline & Eyebrow Cards",
+      "evidence": [
+        "assembly/renders/ue5/03_ue5_barechampion_face_hair_macro.png",
+        "parts/BodyFace/source/neutral_face_front.png"
+      ],
+      "description": "In BareChampion macro (03), HairBare has a visible bare scalp/skin gap above the ear on the character's left temple (viewer's right) where hair cards separate from the sideburn, a razor-sharp artificial polygon hairline across the forehead without feathered transition, and flat terraced crown strips rather than the swept wavy volume of neutral_face_front.png. Both eyebrows also render as thick, jagged polygonal sawtooth slabs protruding from the brow ridge (especially obvious on viewer's right brow in 03)."
+    },
+    {
+      "id": "P0-3",
+      "area": "Beard-to-Cheek Integration & Torc Collision",
+      "evidence": [
+        "assembly/renders/ue5/02_ue5_warking_face_helmet_macro.png",
+        "assembly/renders/ue5/03_ue5_barechampion_face_hair_macro.png",
+        "contract/refs/beowulf-front.png"
+      ],
+      "description": "Across 02 and 03, the beard splits visually into sparse painted-on cheek stubble, a choppy flat-card mustache around the upper lip, and 3 rigid cylindrical chin braids, leaving bare jaw and neck skin visible behind and between the braids instead of a continuous full Norse beard. In 02, the center beard braid's bottom gold bead and bristle tuft physically collide/clip directly into the upper dragon-clasp ring of the gold torc."
+    },
+    {
+      "id": "P0-4",
+      "area": "GrendelBane Skin Cohesion & Material Variants",
+      "evidence": [
+        "assembly/renders/ue5/01_ue5_three_skins_lineup.png"
+      ],
+      "description": "In the 3-skin lineup (01, right figure), GrendelBane mixes cool grey frost-wolf shoulder fur and grey boot cuffs with un-swapped warm rusty-brown lower cape panels flanking the legs, breaking skin palette cohesion. Additionally, GrendelBane's blackened iron chainmail skirt exhibits a dark, uneven shading blotch across the center-right while the lower edges stay bright silver-grey."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "area": "Chainmail Material Fit & Shoulder UV Stretching",
+      "evidence": [
+        "assembly/renders/ue5/01_ue5_three_skins_lineup.png",
+        "assembly/renders/ue5/02_ue5_warking_face_helmet_macro.png",
+        "assembly/renders/ue5/03_ue5_barechampion_face_hair_macro.png"
+      ],
+      "description": "Chainmail clings tightly to pectoral anatomy like body-painted spandex, reads as a bright high-contrast silver-and-black dot screen rather than darker forged iron rings (#5E6266), and visibly smears/stretches diagonally at the character's left shoulder/armhole seam in 03."
+    },
+    {
+      "id": "P1-2",
+      "area": "Left Hand Shield Grip Finger Self-Clip & Boss Cavity",
+      "evidence": [
+        "assembly/renders/ue5/05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "While the right-hand sword grip wraps flush and the porpax strap hugs the left forearm bracer cleanly without loose dangling straps, the left hand gripping the carved oak shield handle (05 right) shows finger-on-finger tip self-clipping on the lower curled digits and an overly tight claw pinch rather than a full clean wrap, set against a crushed pitch-black boss interior void."
+    },
+    {
+      "id": "P1-3",
+      "area": "Arm/Hand Skin Clay Look & Subtle Eye Gaze Offset",
+      "evidence": [
+        "assembly/renders/ue5/02_ue5_warking_face_helmet_macro.png",
+        "assembly/renders/ue5/03_ue5_barechampion_face_hair_macro.png",
+        "assembly/renders/ue5/05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "Although facial proportions/scar/creases match neutral_face_front.png without neon-pink blowout and 3D steel-blue eyes have upper-lid shadow, arm and hand skin (02, 03, 05) reads as smooth untextured orange-terracotta clay lacking pores, veins, knuckle wrinkles, or crisp fingernails. In 03, the iris sits slightly high showing lower sclera, and 3D eyelashes are barely perceptible."
+    },
+    {
+      "id": "P1-4",
+      "area": "Bear Fur Texture & Metal Palette Harmony",
+      "evidence": [
+        "assembly/renders/ue5/01_ue5_three_skins_lineup.png",
+        "assembly/renders/ue5/02_ue5_warking_face_helmet_macro.png",
+        "assembly/renders/ue5/05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "The bear fur mantle (02) reads as thick grooved dark-chocolate clay ridges rather than dry matte shaggy fur. The sword crossguard and pommel (01, 05) read as overly bright, clean yellow-gold compared to the weathered antique Norse gold on the helmet (02), and the sword blade flats appear overbright matte white-silver rather than forged steel."
+    },
+    {
+      "id": "P1-5",
+      "area": "CPD 13/14 Dissolve Staging & Detached Fragments",
+      "evidence": [
+        "assembly/renders/ue5/07_ue5_cpd_hittint_dissolve.png",
+        "assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "CPD 12 HitTint (07 left) gives a clean scarlet Fresnel rim without pink face/trouser flood (minimal blade rim), and CPD 13/14 Ash Dissolve (07 right, 10 bottom-right) produces organic 3D FBM ember waves with charred inner edges. However, in 07 right the upper helmet, face, beard, and fur appear heavily darkened/underexposed compared to the lit forearms and left figure, and at 0.45 on the board (10 bottom-right) the sword hilt/hand dissolves away leaving a floating detached blade segment and two disconnected shield rim pieces."
+    }
+  ],
+  "technical_audit_verified": {
+    "bone_count": 69,
+    "arkit_morph_count": 14,
+    "warking_active_lod0_tris": 90438,
+    "all_lod0_locked": true,
+    "texture_count": 104,
+    "all_textures_never_stream": true,
+    "all_textures_vt_disabled": true,
+    "socket_readback_error_cm": 0.0,
+    "cpd_12_13_14_verified": true,
+    "skins": [
+      "WarKing",
+      "GrendelBane",
+      "BareChampion"
+    ]
+  },
+  "inspected_files": [
+    "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png",
+    "art/experiments/beowulf-swarm/parts/BodyFace/source/neutral_face_front.png",
+    "art/experiments/beowulf-swarm/contract/lookdev_bible.json",
+    "art/experiments/beowulf-swarm/assembly/ue5_import_audit.json",
+    "art/experiments/beowulf-swarm/assembly/assembly_report.json",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/01_ue5_three_skins_lineup.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/02_ue5_warking_face_helmet_macro.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/03_ue5_barechampion_face_hair_macro.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/05_ue5_weapons_grips_macro.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/07_ue5_cpd_hittint_dissolve.png",
+    "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png"
+  ],
+  "summary": "Beowulf demonstrates solid technical and modular fundamentals in UE 5.9 (69 bones, 14 ARKit morphs, LOD0-locked meshes, 0.0 cm socket readback error, clean right-hand sword grip, tight porpax forearm wrap, crisp carved oak shield back, recognizable facial likeness, clean CPD 12 HitTint rim, and organic 3D FBM Ash Dissolve waves). However, it FAILS AAA Critic B review (6.4/10, 4 P0s) due to: (1) missing/hidden HairUnderHelm exposing bald pink temples and forehead under a high-sitting helmet in 02; (2) HairBare temple bald gap above the ear, razor-hard hairline, flat terraced crown strips, and jagged polygonal eyebrow slabs in 03; (3) disconnected cheek stubble vs choppy mustache and 3 rigid braids with bare neck gaps plus center braid clipping into the gold torc in 02/03; and (4) GrendelBane's un-swapped warm rusty-brown lower cape panels clashing with frost-wolf grey fur plus a dark shading blotch on the blackened chainmail skirt in 01."
+}
