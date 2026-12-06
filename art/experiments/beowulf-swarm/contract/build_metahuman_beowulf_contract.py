@@ -408,8 +408,11 @@ def _sculpt_heroic_beowulf_face_and_muscles(
                 if d_sc2 < 0.0040 and 0.03 < t_sc2 < 0.97:
                     p.y += 0.00085 * math.exp(-(d_sc2 / 0.0011) ** 2) * math.sin(t_sc2 * math.pi) * front_w
 
-        # B) ARMS: Crisp anatomical muscle separation on exposed biceps, triceps, deltoid & brachioradialis
-        if abs(p.x) > 0.21 and 1.05 < p.z < 1.56:
+        # B) ARMS: Chiseled, lean-cut Nordic warrior musculature (matching beowulf-front/back.png!)
+        #    Clear deltoid-bicep groove, bicep peak, brachialis, deep lateral intermuscular septum,
+        #    bold tricep lateral+long head horseshoe with flat tendon plate above elbow, crisp
+        #    forearm brachioradialis/extensor ridges, and subtle raised vascular arm veins on 252K HP!
+        if abs(p.x) > 0.205 and 1.02 < p.z < 1.58:
             sx = 1.0 if p.x > 0 else -1.0
             sh = Vector((sx * 0.225, 0.022, 1.503))
             el = Vector((sx * 0.403, 0.014, 1.270))
@@ -423,32 +426,76 @@ def _sculpt_heroic_beowulf_face_and_muscles(
             if -0.12 < s_u < 1.08:
                 rad_u = rel_u - u_dir * (s_u * u_len)
                 r_dist = rad_u.length
-                if 0.035 < r_dist < 0.125:
+                if 0.032 < r_dist < 0.130:
                     r_hat = rad_u / r_dist
                     front_a = max(0.0, -r_hat.y)
                     back_a = max(0.0, r_hat.y)
-                    out_a = max(0.0, r_hat.x * sx * 0.7 + r_hat.z * 0.7)
-                    delt = math.exp(-((s_u - 0.16) / 0.16) ** 2) * (out_a ** 1.3)
-                    delt_groove = math.exp(-((s_u - 0.37) / 0.045) ** 2) * (out_a ** 1.2)
-                    bicep = math.exp(-((s_u - 0.62) / 0.17) ** 2) * (front_a ** 1.4)
-                    tricep = math.exp(-((s_u - 0.58) / 0.18) ** 2) * (back_a ** 1.3)
-                    septum = math.exp(-((s_u - 0.60) / 0.18) ** 2) * math.exp(-(r_hat.y / 0.25) ** 2) * max(0.0, r_hat.x * sx)
-                    disp = (0.0068 * delt - 0.0036 * delt_groove + 0.0078 * bicep + 0.0068 * tricep - 0.0034 * septum)
+                    out_x = max(0.0, r_hat.x * sx)
+                    out_a = max(0.0, r_hat.x * sx * 0.72 + r_hat.z * 0.69)
+
+                    # 1. Sculpted deltoid cap + sharp V-insertion groove at s_u ~ 0.38
+                    delt = math.exp(-((s_u - 0.15) / 0.15) ** 2) * (out_a ** 1.25)
+                    delt_v = math.exp(-((s_u - 0.39) / 0.042) ** 2) * (out_a ** 1.15)
+
+                    # 2. Bold sculpted bicep peak (front-upper, tapering cleanly into elbow tendon!)
+                    bicep = math.exp(-((s_u - 0.61) / 0.155) ** 2) * (front_a ** 1.35)
+                    # Brachialis bulge tucked on outer-lower upper arm between bicep & tricep
+                    brachialis = math.exp(-((s_u - 0.72) / 0.12) ** 2) * (out_x ** 1.4) * math.exp(-((r_hat.y + 0.25) / 0.38) ** 2)
+
+                    # 3. Chiseled Tricep Horseshoe (lateral head outer-back + long head inner-back + flat tendon above elbow!)
+                    tricep_lat = math.exp(-((s_u - 0.50) / 0.145) ** 2) * (back_a ** 1.25) * (max(0.0, r_hat.x * sx * 0.6 + r_hat.y * 0.8) ** 1.3)
+                    tricep_long = math.exp(-((s_u - 0.56) / 0.16) ** 2) * (back_a ** 1.3) * (max(0.0, -r_hat.x * sx * 0.55 + r_hat.y * 0.83) ** 1.3)
+                    tricep_tendon_flat = math.exp(-((s_u - 0.82) / 0.085) ** 2) * (back_a ** 1.5)
+                    # Horseshoe central cleft between lateral & long head
+                    tricep_cleft = math.exp(-((s_u - 0.62) / 0.13) ** 2) * math.exp(-((r_hat.x * sx - 0.08) / 0.26) ** 2) * (back_a ** 1.5)
+
+                    # 4. Deep lateral intermuscular septum groove separating bicep from tricep (key to warrior arm silhouette!)
+                    septum = math.exp(-((s_u - 0.62) / 0.19) ** 2) * math.exp(-((r_hat.y - 0.05) / 0.22) ** 2) * (out_x ** 1.2)
+                    # Subtle elbow taper (lean joint transition so arm doesn't look like a uniform sausage!)
+                    elbow_taper = math.exp(-((s_u - 0.94) / 0.075) ** 2)
+
+                    disp = (
+                        0.0085 * delt
+                        - 0.0062 * delt_v
+                        + 0.0110 * bicep
+                        + 0.0055 * brachialis
+                        + 0.0098 * tricep_lat
+                        + 0.0082 * tricep_long
+                        - 0.0048 * tricep_tendon_flat
+                        - 0.0042 * tricep_cleft
+                        - 0.0062 * septum
+                        - 0.0038 * elbow_taper
+                    )
+                    # Subtle cephalic bicep vein on HP for crisp 4K Normal bake!
+                    if is_hp and 0.34 < s_u < 0.90:
+                        vein_y = -0.78 + 0.14 * math.sin(s_u * 11.0)
+                        vein_d = abs(r_hat.y - vein_y) + 0.45 * abs(r_hat.x * sx - 0.48)
+                        if vein_d < 0.10:
+                            disp += 0.0013 * math.exp(-(vein_d / 0.032) ** 2) * math.sin((s_u - 0.34) / 0.56 * math.pi)
                     p += r_hat * disp
 
+            # Forearm: crisp brachioradialis crest, flexor carpi mass, ulnar furrow & lean wrist taper
             f_vec = wr - el
             f_len = f_vec.length
             f_dir = f_vec / f_len
             rel_f = p - el
             s_f = rel_f.dot(f_dir) / f_len
-            if 0.02 < s_f < 0.92:
+            if -0.02 < s_f < 0.94:
                 rad_f = rel_f - f_dir * (s_f * f_len)
                 rf_dist = rad_f.length
-                if 0.025 < rf_dist < 0.095:
+                if 0.022 < rf_dist < 0.100:
                     rf_hat = rad_f / rf_dist
-                    brachio = math.exp(-((s_f - 0.28) / 0.20) ** 2) * (max(0.0, -rf_hat.y * 0.6 + rf_hat.z * 0.8) ** 1.3)
-                    flexor = math.exp(-((s_f - 0.32) / 0.22) ** 2) * (max(0.0, rf_hat.y * 0.7 - rf_hat.z * 0.6) ** 1.3)
-                    p += rf_hat * (0.0058 * brachio + 0.0046 * flexor)
+                    brachio = math.exp(-((s_f - 0.25) / 0.19) ** 2) * (max(0.0, -rf_hat.y * 0.55 + rf_hat.z * 0.83) ** 1.35)
+                    extensor = math.exp(-((s_f - 0.30) / 0.20) ** 2) * (max(0.0, rf_hat.x * sx * 0.65 + rf_hat.y * 0.75) ** 1.35)
+                    flexor = math.exp(-((s_f - 0.32) / 0.21) ** 2) * (max(0.0, rf_hat.y * 0.68 - rf_hat.z * 0.72) ** 1.35)
+                    ulnar_furrow = math.exp(-((s_f - 0.42) / 0.26) ** 2) * math.exp(-((rf_hat.z + 0.12) / 0.22) ** 2) * max(0.0, rf_hat.y)
+                    wrist_taper = math.exp(-((s_f - 0.88) / 0.12) ** 2)
+                    f_disp = 0.0082 * brachio + 0.0062 * extensor + 0.0058 * flexor - 0.0038 * ulnar_furrow - 0.0028 * wrist_taper
+                    if is_hp and 0.12 < s_f < 0.85:
+                        fv_d = abs(rf_hat.z - (0.35 + 0.15 * math.sin(s_f * 13.0))) + 0.4 * abs(rf_hat.y + 0.55)
+                        if fv_d < 0.11:
+                            f_disp += 0.0012 * math.exp(-(fv_d / 0.032) ** 2)
+                    p += rf_hat * f_disp
 
     bm.normal_update()
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)

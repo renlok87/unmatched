@@ -217,6 +217,14 @@ def transfer_v2_weights(ob: bpy.types.Object) -> None:
     vg_tr = ob.vertex_groups.get("thigh_r") or ob.vertex_groups.new(name="thigh_r")
 
     me = ob.data
+    tags = list(me.get("part_tags", []))
+    tag_attr = me.attributes["part_tag"].data if "part_tag" in me.attributes else None
+    part_vids: dict[str, set[int]] = {}
+    if tag_attr is not None:
+        for p in me.polygons:
+            tname = tags[tag_attr[p.index].value]
+            part_vids.setdefault(tname, set()).update(p.vertices)
+
     buckle_vids = {vi for p in me.polygons if p.material_index == 6 for vi in p.vertices}
     skirt_vids = {vi for p in me.polygons if p.material_index in (0, 1) for vi in p.vertices if me.vertices[vi].co.z < 1.04}
 
@@ -226,13 +234,29 @@ def transfer_v2_weights(ob: bpy.types.Object) -> None:
         vg_pel.add([vi], 0.65, "REPLACE")
         vg_sp1.add([vi], 0.35, "REPLACE")
 
-    # Smooth cross-centerline skirt & hem weighting across |x| < 0.16m so rear gold hem NEVER shears in posed stances!
+    # V3.2 POSE SKINNING:
+    # - Split FRONT skirt panels (y < -0.055 AND z < 0.945): follow thigh_l (x>0) / thigh_r (x<0) strongly (0.65..0.94)
+    # - Unsplit REAR / UPPER skirt: smoothly blend across |x| < 0.15 with lower pelvis anchor toward hem (0.16 at hem,
+    #   0.52 near waist) so BOTH front AND back thighs clear the skirt cleanly in LungeAttack & DefenseBlock!
     for vi in skirt_vids:
         co = me.vertices[vi].co
-        if abs(co.x) < 0.16:
+        is_front_split = (co.y < -0.055) and (co.z < 0.945)
+        t_z = max(0.0, min(1.0, (0.98 - co.z) / 0.26))
+        if is_front_split:
+            w_th = 0.65 + 0.29 * t_z
+            w_pel = 1.0 - w_th
+            for vg in ob.vertex_groups:
+                vg.remove([vi])
+            vg_pel.add([vi], w_pel, "REPLACE")
+            if co.x >= 0.0:
+                vg_tl.add([vi], w_th, "REPLACE")
+            else:
+                vg_tr.add([vi], w_th, "REPLACE")
+        elif abs(co.x) < 0.16:
             t = (co.x + 0.16) / 0.32
             s = t * t * (3.0 - 2.0 * t)
-            w_pel = 0.50 * (1.0 - abs(co.x) / 0.16) + 0.18
+            # Follow thighs more freely toward lower hem while keeping smooth cross-centerline seam!
+            w_pel = (0.44 - 0.28 * t_z) * (1.0 - 0.65 * abs(co.x) / 0.16) + 0.10 * (1.0 - t_z)
             rem = 1.0 - w_pel
             for vg in ob.vertex_groups:
                 vg.remove([vi])
@@ -241,6 +265,43 @@ def transfer_v2_weights(ob: bpy.types.Object) -> None:
                 vg_tl.add([vi], rem * s, "REPLACE")
             if rem * (1.0 - s) > 0.01:
                 vg_tr.add([vi], rem * (1.0 - s), "REPLACE")
+
+    # V3.2 ROOT-CAUSE POSE FIX:
+    # - Lock side hanging straps (tongue_left, fin_tongue_left, frog_strap, frog_clasp) 1:1 to nearest hauberk_skirt vertex!
+    # - Weight center hanging tongue (tongue_center, fin_tongue_center, straddling open front V-split at x=0) symmetrically
+    #   to pelvis (0.62) + thigh_l (0.19) + thigh_r (0.19) so it NEVER twists across opposing legs in LungeAttack!
+    from mathutils.kdtree import KDTree
+
+    skirt_ref_vids = sorted(part_vids.get("hauberk_skirt", set()) | part_vids.get("trim_hem", set()))
+    side_strap_vids = set()
+    for pt in ("tongue_left", "fin_tongue_left", "frog_strap", "frog_clasp"):
+        side_strap_vids |= part_vids.get(pt, set())
+    center_strap_vids = part_vids.get("tongue_center", set()) | part_vids.get("fin_tongue_center", set())
+
+    if skirt_ref_vids and side_strap_vids:
+        kd = KDTree(len(skirt_ref_vids))
+        for idx_k, svi in enumerate(skirt_ref_vids):
+            kd.insert(me.vertices[svi].co, idx_k)
+        kd.balance()
+        for vi in side_strap_vids:
+            _, idx_k, _ = kd.find(me.vertices[vi].co)
+            src_vi = skirt_ref_vids[idx_k]
+            src_w = [(g.group, g.weight) for g in me.vertices[src_vi].groups if g.weight > 1e-4]
+            if src_w:
+                for vg in ob.vertex_groups:
+                    vg.remove([vi])
+                for gi, w in src_w:
+                    ob.vertex_groups[gi].add([vi], w, "REPLACE")
+    for vi in center_strap_vids:
+        for vg in ob.vertex_groups:
+            vg.remove([vi])
+        t_zc = max(0.0, min(1.0, (1.02 - me.vertices[vi].co.z) / 0.22))
+        w_p = 0.55 - 0.30 * t_zc
+        w_t = 0.5 * (1.0 - w_p)
+        vg_pel.add([vi], w_p, "REPLACE")
+        vg_tl.add([vi], w_t, "REPLACE")
+        vg_tr.add([vi], w_t, "REPLACE")
+    print(f"INFO locked {len(side_strap_vids)} side-strap verts 1:1 to skirt + {len(center_strap_vids)} center-tongue verts symmetric (ZERO pose clip!)")
 
     # Limit to 4 bone influences per vertex and normalize
     for v in me.vertices:

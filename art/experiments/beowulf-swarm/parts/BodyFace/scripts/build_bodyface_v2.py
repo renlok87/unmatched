@@ -452,6 +452,42 @@ def z_to_v(z: np.ndarray, lm: Dict) -> np.ndarray:
 # ---------------------------------------------------------------------------------------------
 # Shared World-Space Weathered Nordic Skin Synthesizer (Guarantees 0.0 Seam Across Head & Body!)
 # ---------------------------------------------------------------------------------------------
+def compute_cavity_map_4k(
+    normal_dx: np.ndarray,
+    ao: np.ndarray,
+    micro_c: np.ndarray,
+    valid: np.ndarray,
+    tag: str,
+) -> np.ndarray:
+    """Compute 4K curvature/cavity map centered at 0.50 (deep grooves < 0.35, ridges > 0.65).
+
+    Combines multi-scale tangent-space normal divergence (HP muscle grooves, worry lines,
+    scars, raised veins) + baked HP->LP AO contrast + official MH_SkinMicroCavity.
+    """
+    nx = normal_dx[..., 0] * 2.0 - 1.0
+    ny = -(normal_dx[..., 1] * 2.0 - 1.0)  # DX -G -> +V up (-axis 0 in PIL image)
+
+    curv_acc = np.zeros_like(nx, dtype=np.float32)
+    for sig, w in ((2.0, 0.42), (6.0, 0.36), (18.0, 0.22)):
+        sx = gaussian_filter(nx, sigma=sig)
+        sy = gaussian_filter(ny, sigma=sig)
+        # Convex peak/vein => div > 0; concave groove/crease => div < 0
+        div = np.gradient(sx, axis=1) - np.gradient(sy, axis=0)
+        std = float(np.std(div[valid])) if valid.any() else 1.0
+        curv_acc += w * np.clip(div / max(1e-5, std), -3.2, 3.2)
+
+    ao_med = float(np.median(ao[valid])) if valid.any() else 0.88
+    ao_dev = np.clip((ao - ao_med) / 0.22, -1.8, 0.9)
+    micro_dev = (micro_c - float(np.median(micro_c))) * 1.4
+
+    cav = 0.50 + 0.145 * curv_acc + 0.125 * ao_dev + 0.14 * micro_dev
+    cav = pad_voronoi(np.clip(cav, 0.04, 0.96), valid)
+    if valid.any():
+        p05, p50, p95 = np.percentile(cav[valid], [5, 50, 95])
+        print(f"  [Cavity:{tag}] p05={p05:.3f} (<0.35) med={p50:.3f} (~0.50) p95={p95:.3f} (>0.65)", flush=True)
+    return cav
+
+
 def synth_world_nordic_skin(
     pos: np.ndarray,
     nrm: np.ndarray,
@@ -461,6 +497,7 @@ def synth_world_nordic_skin(
     base_rgb: np.ndarray,
     brow_hex: str,
     include_body_details: bool = True,
+    cavity_map: np.ndarray | None = None,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Deterministic 3D world-space weathered Nordic skin albedo + base roughness + arm_hair mask.
 
@@ -478,15 +515,24 @@ def synth_world_nordic_skin(
     n_fine = value_noise(pv, 720.0, 7) - 0.5
 
     bc = np.broadcast_to(base_rgb[None, None, :], pos.shape).copy()
-    bc *= (1.0 + 0.075 * n_low + 0.052 * n_mid + 0.042 * n_hi + 0.028 * n_fine)[..., None]
+    bc *= (1.0 + 0.070 * n_low + 0.048 * n_mid + 0.036 * n_hi + 0.024 * n_fine)[..., None]
 
     # Sun-exposed neck/trapezius/outer-arm Nordic tan (continuous across Slot 0 & Slot 1!)
     sun_dir = np.clip(0.55 * nz - 0.35 * ny + 0.35 * np.abs(nx), 0.0, 1.0)
     arm_mask = smoothstep(0.20, 0.28, adx) * smoothstep(0.92, 1.08, pz) * smoothstep(1.62, 1.48, pz)
-    forearm = smoothstep(0.35, 0.44, adx) * smoothstep(1.36, 1.22, pz) * smoothstep(0.92, 1.08, pz)
-    hand_mask = smoothstep(0.50, 0.56, adx) * smoothstep(1.18, 1.08, pz)
+    # Strictly stop forearm mask proximal to the wrist so hands stay 100% clean & free of blotchy freckles!
+    not_hand = smoothstep(0.525, 0.475, adx) * smoothstep(1.095, 1.155, pz)
+    forearm = smoothstep(0.35, 0.43, adx) * smoothstep(1.36, 1.22, pz) * not_hand
+    hand_mask = (1.0 - not_hand) * smoothstep(0.46, 0.51, adx) * smoothstep(1.22, 1.12, pz)
     neck_collar = smoothstep(1.48, 1.56, pz) * smoothstep(1.70, 1.60, pz)
-    tan = np.clip(arm_mask * (0.38 + 0.55 * sun_dir) + 0.30 * forearm + 0.25 * hand_mask * sun_dir + 0.36 * neck_collar * (0.4 + 0.6 * sun_dir), 0.0, 1.0)
+    tan = np.clip(
+        arm_mask * not_hand * (0.38 + 0.55 * sun_dir)
+        + 0.30 * forearm
+        + 0.22 * hand_mask * (0.35 + 0.65 * sun_dir)
+        + 0.36 * neck_collar * (0.4 + 0.6 * sun_dir),
+        0.0,
+        1.0,
+    )
     bc = bc * (1.0 - 0.14 * tan[..., None]) + np.array([0.47, 0.36, 0.29], dtype=np.float32) * (0.14 * tan[..., None])
 
     arm_hair = np.zeros_like(px)
@@ -498,49 +544,45 @@ def synth_world_nordic_skin(
             c_a = np.array(c, dtype=np.float32)
             return np.exp(-np.sum((pos - c_a) ** 2, -1) / (r * r))
 
-        arm_exposed = np.clip(arm_mask + forearm, 0.0, 1.0)
-        # Tactile weathered arm mottling & pores
-        arm_mottle = (value_noise(pv, 24.0, 14) - 0.5) * 0.12 + (value_noise(pv, 110.0, 15) - 0.5) * 0.085
-        arm_pores = (value_noise(pv, 620.0, 16) - 0.5) * 0.070
+        arm_exposed = np.clip((arm_mask + forearm) * not_hand, 0.0, 1.0)
+        # Tactile weathered arm mottling & pores (proximal to wrist — hands get cleaner fine skin grain!)
+        arm_mottle = (value_noise(pv, 24.0, 14) - 0.5) * 0.10 + (value_noise(pv, 110.0, 15) - 0.5) * 0.065
+        arm_pores = (value_noise(pv, 620.0, 16) - 0.5) * 0.055
         bc *= (1.0 + arm_exposed * (arm_mottle + arm_pores))[..., None]
 
-        # Directional fine auburn arm-hair grain on outer biceps & forearms
+        # Fine auburn arm-hair grain strictly on outer biceps & forearms (ZERO dark hair blotches on hands!)
         pv_arm = np.stack([pv[..., 0] * 0.45, pv[..., 1] * 1.6, pv[..., 2] * 1.4], axis=-1)
-        arm_hair = smoothstep(0.50, 0.84, value_noise(pv_arm, 960.0, 11)) * arm_exposed * (0.30 + 0.70 * sun_dir)
-        bc = bc * (1.0 - 0.20 * arm_hair[..., None]) + (hex_srgb(brow_hex) * 0.48) * (0.20 * arm_hair[..., None])
+        arm_hair = smoothstep(0.54, 0.86, value_noise(pv_arm, 960.0, 11)) * arm_exposed * (0.30 + 0.70 * sun_dir)
+        bc = bc * (1.0 - 0.16 * arm_hair[..., None]) + (hex_srgb(brow_hex) * 0.50) * (0.16 * arm_hair[..., None])
 
-        # Weathered sun-freckles on shoulders, upper back, outer biceps & upper forearms
-        frk_zone = np.clip(smoothstep(1.32, 1.50, pz) * smoothstep(0.50, 0.40, adx) + 0.65 * arm_exposed * sun_dir * smoothstep(0.52, 0.44, adx), 0.0, 1.0)
-        frecks = smoothstep(0.78, 0.93, value_noise(pv, 460.0, 17)) * frk_zone
-        bc = bc * (1.0 - 0.15 * frecks[..., None]) + np.array([0.48, 0.31, 0.22], dtype=np.float32) * (0.15 * frecks[..., None])
+        # Subtle weathered sun-freckles ONLY on upper shoulders/outer biceps (strictly zero on hands/wrists!)
+        frk_zone = np.clip(smoothstep(1.34, 1.50, pz) * smoothstep(0.44, 0.36, adx), 0.0, 1.0)
+        frecks = smoothstep(0.82, 0.95, value_noise(pv, 460.0, 17)) * frk_zone
+        bc = bc * (1.0 - 0.11 * frecks[..., None]) + np.array([0.49, 0.33, 0.24], dtype=np.float32) * (0.11 * frecks[..., None])
 
-        # Subtle cool forearm/wrist veins (anatomical realism on muscular 37.5cm forearms!)
-        inner_arm = np.clip(forearm * (0.55 + 0.45 * np.clip(-ny - 0.3 * nz, 0.0, 1.0)), 0.0, 1.0)
-        vein_ridge = 1.0 - np.abs(value_noise(pv * np.array([0.55, 2.2, 1.8], dtype=np.float32), 48.0, 12) * 2.0 - 1.0)
-        veins = (smoothstep(0.76, 0.94, vein_ridge) ** 1.4) * inner_arm
-        bc = bc * (1.0 - 0.11 * veins[..., None]) + np.array([0.31, 0.37, 0.40], dtype=np.float32) * (0.11 * veins[..., None])
+        # Subtle vascular blue-teal tint aligned with baked 3D HP raised veins on biceps & forearms!
+        if cavity_map is not None:
+            vein_ridge_3d = smoothstep(0.62, 0.80, cavity_map) * arm_exposed
+            bc = bc * (1.0 - 0.09 * vein_ridge_3d[..., None]) + np.array([0.36, 0.42, 0.45], dtype=np.float32) * (0.09 * vein_ridge_3d[..., None])
+            # Deepen chiseled muscle grooves (deltoid V-groove, bicep septum, tricep horseshoe) subtly in albedo!
+            muscle_groove = smoothstep(0.42, 0.22, cavity_map) * np.clip(arm_exposed + smoothstep(1.10, 1.50, pz) * 0.5, 0.0, 1.0)
+            bc *= (1.0 - 0.14 * muscle_groove)[..., None]
 
-        # Subtle reddish-brown elbow, knuckle & knee joint warmth
+        # Subtle warm reddish knuckle, elbow & knee blush (clean & even on BOTH left and right hands!)
         for k in ("wrist_l", "wrist_r"):
             w = np.array(lm[k], dtype=np.float32)
-            knuckle_pt = w + np.array([np.sign(w[0]) * 0.068, -0.020, -0.075], dtype=np.float32)
-            warm_joint += 0.65 * sph(knuckle_pt, 0.055)
+            knuckle_pt = w + np.array([np.sign(w[0]) * 0.072, -0.022, -0.068], dtype=np.float32)
+            warm_joint += 0.52 * sph(knuckle_pt, 0.052)
         for k in ("elbow_l", "elbow_r", "knee_l", "knee_r"):
-            warm_joint += 0.58 * sph(lm[k], 0.052)
+            warm_joint += 0.54 * sph(lm[k], 0.052)
         warm_joint = np.clip(warm_joint, 0.0, 1.0)
-        bc = bc * (1.0 - 0.12 * warm_joint[..., None]) + np.array([0.56, 0.30, 0.23], dtype=np.float32) * (0.12 * warm_joint[..., None])
+        bc = bc * (1.0 - 0.10 * warm_joint[..., None]) + np.array([0.58, 0.33, 0.26], dtype=np.float32) * (0.10 * warm_joint[..., None])
 
-        # Two subtle healed forearm battle scars (matching weathered face)
-        s1 = np.exp(-(((px - 0.44) / 0.020) ** 2 + ((pz - 1.21 + 0.35 * (px - 0.44)) / 0.0024) ** 2 + ((py + 0.04) / 0.06) ** 2))
-        s2 = np.exp(-(((px + 0.36) / 0.017) ** 2 + ((pz - 1.31 - 0.40 * (px + 0.36)) / 0.0022) ** 2 + ((py + 0.02) / 0.06) ** 2))
-        arm_scar = np.clip((s1 + s2) * sun_dir, 0.0, 1.0)
-        bc = bc * (1.0 - 0.17 * arm_scar[..., None]) + np.array([0.74, 0.58, 0.50], dtype=np.float32) * (0.17 * arm_scar[..., None])
-
-        # Subtle fingernail / toenail tip tint (distal fingertips & toe tips)
+        # Clean fingernail / toenail keratin tint (distal fingertips & toe tips)
         fingertips = smoothstep(0.57, 0.60, adx) * smoothstep(1.12, 1.03, pz) * smoothstep(0.15, 0.55, nz - 0.35 * ny)
         toetips = smoothstep(0.055, 0.022, pz) * smoothstep(-0.14, -0.18, py) * smoothstep(0.3, 0.7, nz)
         nail_m = np.clip(fingertips + toetips, 0.0, 1.0)
-        bc = bc * (1.0 - 0.25 * nail_m[..., None]) + np.array([0.74, 0.58, 0.52], dtype=np.float32) * (0.25 * nail_m[..., None])
+        bc = bc * (1.0 - 0.28 * nail_m[..., None]) + np.array([0.76, 0.62, 0.56], dtype=np.float32) * (0.28 * nail_m[..., None])
 
         # Subtle pectoral/areolae warmth
         for sx in (-1.0, 1.0):
@@ -548,8 +590,8 @@ def synth_world_nordic_skin(
             bc = bc * (1.0 - 0.30 * nip[..., None]) + np.array([0.52, 0.32, 0.27], dtype=np.float32) * (0.30 * nip[..., None])
 
     # Base roughness before micro-cavity modulation
-    rough = np.full(px.shape, 0.54, dtype=np.float32)
-    rough += 0.05 * n_mid + 0.04 * n_hi + 0.03 * n_fine + 0.09 * (arm_mask * 0.65 + forearm * 0.45 + hand_mask * 0.70)
+    rough = np.full(px.shape, 0.53, dtype=np.float32)
+    rough += 0.05 * n_mid + 0.04 * n_hi + 0.03 * n_fine + 0.08 * (arm_mask * not_hand * 0.65 + forearm * 0.45 + hand_mask * 0.55)
     rough += 0.05 * arm_hair + 0.04 * warm_joint - 0.18 * nail_m + 0.10 * (1.0 - ao)
     return bc, rough, arm_hair
 
@@ -581,14 +623,17 @@ def build_head_and_body_textures(
     head_n_dx = pad_voronoi(rnm_blend_dx(bk_head["normal_dx"], micro_n_head, micro_strength=0.38), bk_head["mask"])
     body_n_dx = pad_voronoi(rnm_blend_dx(bk_body["normal_dx"], micro_n_body, micro_strength=0.34), bk_body["mask"])
 
-    # Blend micro-cavity into 4K AO (subtle pore darkening)
+    # Blend micro-cavity into 4K AO + compute 4K Cavity maps (centered at 0.50, grooves <0.35, ridges >0.65)
     head_ao = pad_voronoi(np.clip(bk_head["ao"] * (0.90 + 0.10 * micro_c_head), 0.0, 1.0), bk_head["mask"])
     body_ao = pad_voronoi(np.clip(bk_body["ao"] * (0.92 + 0.08 * micro_c_body), 0.0, 1.0), bk_body["mask"])
+    head_cav = compute_cavity_map_4k(bk_head["normal_dx"], head_ao, micro_c_head, bk_head["mask"], "head")
+    body_cav = compute_cavity_map_4k(bk_body["normal_dx"], body_ao, micro_c_body, bk_body["mask"], "body")
 
     # Determine unified base Nordic skin color anchored to portrait upper-cheek median
     skin_p = np.array(stats["skin_median"], dtype=np.float32)
     base_init = 0.85 * skin_p + 0.15 * (hex_srgb(skin_hex) * 0.88)
-    stubble_c = 0.72 * np.array(stats["stubble_median"], dtype=np.float32) + 0.28 * (hex_srgb(brow_hex) * 0.80)
+    # Harmonize stubble directly with V3 unified weathered dark auburn #6A4226!
+    stubble_c = 0.45 * np.array(stats["stubble_median"], dtype=np.float32) + 0.55 * hex_srgb("#6A4226")
 
     # --- 1. HEAD (Slot 0) 4K Albedo & Roughness ---
     valid_h = bk_head["mask"]
@@ -689,16 +734,17 @@ def build_head_and_body_textures(
     hl_blend = np.clip(np.maximum(front_scalp * 0.70, temple_zone * 0.80) * (1.0 - ears_m) * root_grain, 0.0, 0.76) * valid_h
     bc_h = bc_h * (1.0 - hl_blend[..., None]) + hair_root_c * hl_blend[..., None]
 
+    # Smoothly feathered upper cheek-stubble gradient (~1.8 cm soft fade in weathered dark auburn #6A4226 — zero abrupt line!)
     cheek_beard = (
-        smoothstep(lm["eye_mid"][2] - 0.025, lm["nose_tip"][2] - 0.006, pz)
-        * smoothstep(1.655, 1.688, pz)
-        * smoothstep(0.038, 0.065, adx)
-        * smoothstep(0.092, 0.074, adx)
-        * (py < lm["head_center"][1] + 0.025)
+        smoothstep(lm["nose_tip"][2] + 0.008, lm["nose_tip"][2] - 0.016, pz)
+        * smoothstep(1.648, 1.682, pz)
+        * smoothstep(0.030, 0.068, adx)
+        * smoothstep(0.094, 0.072, adx)
+        * smoothstep(lm["head_center"][1] + 0.032, lm["head_center"][1] + 0.008, py)
         * (1.0 - ears_m) * valid_h
     )
-    cheek_stub_w = np.clip(cheek_beard * (0.26 + 0.32 * smoothstep(0.36, 0.82, value_noise(pv_h, 1650.0, 19))), 0.0, 0.54)
-    bc_h = bc_h * (1.0 - cheek_stub_w[..., None]) + (stubble_c * 0.88) * cheek_stub_w[..., None]
+    cheek_stub_w = np.clip(cheek_beard * (0.16 + 0.22 * smoothstep(0.38, 0.84, value_noise(pv_h, 1750.0, 19))), 0.0, 0.36)
+    bc_h = bc_h * (1.0 - cheek_stub_w[..., None]) + stubble_c * cheek_stub_w[..., None]
 
     # Subtle diagonal right-brow battle scar tint matching HP sculpt (viewer-left forehead/brow, px < 0)
     scar_d = ((px + 0.024 + 0.36 * (pz - 1.816)) / 0.0022) ** 2 + ((pz - 1.816) / 0.021) ** 2
@@ -745,7 +791,9 @@ def build_head_and_body_textures(
     # --- 2. BODY (Slot 1) 4K Albedo & Roughness ---
     valid_b = bk_body["mask"]
     pos_b, nrm_b = bk_body["pos"], bk_body["nrm"]
-    bc_b, rgh_b, _ = synth_world_nordic_skin(pos_b, nrm_b, valid_b, body_ao, lm, base_calibrated, brow_hex, include_body_details=True)
+    bc_b, rgh_b, _ = synth_world_nordic_skin(
+        pos_b, nrm_b, valid_b, body_ao, lm, base_calibrated, brow_hex, include_body_details=True, cavity_map=body_cav
+    )
 
     # Apply 4K HP->LP muscular AO cleanly (makes deltoid/bicep/tricep/brachioradialis planes pop!)
     bc_b = bc_b * (1.0 - 0.58 * (1.0 - body_ao))[..., None]
@@ -762,26 +810,30 @@ def build_head_and_body_textures(
     seam_de = float(np.linalg.norm(np.median(lab_h[seam_h], 0) - np.median(lab_b[seam_b], 0))) if (seam_h.any() and seam_b.any()) else -1.0
     print(f"  [Seam] Head(Slot0) <-> Body(Slot1) neck collar Delta-E76 = {seam_de:.2f}", flush=True)
 
-    # Save ALL 8 4K skin textures cleanly into parts/BodyFace/textures/
+    # Save ALL 10 4K skin textures (including 4K Head & Body Cavity maps!) cleanly into parts/BodyFace/textures/
     paths = {
         "head_base_color": TEX_DIR / "T_Head_BaseColor.png",
         "head_normal_dx": TEX_DIR / "T_Head_NormalDX.png",
         "head_roughness": TEX_DIR / "T_Head_Roughness.png",
         "head_ao": TEX_DIR / "T_Head_AO.png",
+        "head_cavity": TEX_DIR / "T_Head_Cavity.png",
         "body_base_color": TEX_DIR / "T_Body_BaseColor.png",
         "body_normal_dx": TEX_DIR / "T_Body_NormalDX.png",
         "body_roughness": TEX_DIR / "T_Body_Roughness.png",
         "body_ao": TEX_DIR / "T_Body_AO.png",
+        "body_cavity": TEX_DIR / "T_Body_Cavity.png",
     }
     save_png(bc_h, paths["head_base_color"], "RGB")
     save_png(head_n_dx, paths["head_normal_dx"], "RGB")
     save_png(np.repeat(rgh_h[..., None], 3, -1), paths["head_roughness"], "RGB")
     save_png(np.repeat(head_ao[..., None], 3, -1), paths["head_ao"], "RGB")
+    save_png(np.repeat(head_cav[..., None], 3, -1), paths["head_cavity"], "RGB")
 
     save_png(bc_b, paths["body_base_color"], "RGB")
     save_png(body_n_dx, paths["body_normal_dx"], "RGB")
     save_png(np.repeat(rgh_b[..., None], 3, -1), paths["body_roughness"], "RGB")
     save_png(np.repeat(body_ao[..., None], 3, -1), paths["body_ao"], "RGB")
+    save_png(np.repeat(body_cav[..., None], 3, -1), paths["body_cavity"], "RGB")
 
     # Verify Normal Z health (<2% bad Z required by validate_module.py Gate 4!)
     head_bad_z = float(np.mean(head_n_dx[..., 2] < 0.5)) * 100.0
@@ -1146,14 +1198,14 @@ def render_v2_face_arms_macro(blend_path: Path, lm: Dict, out_path: Path, sample
 
     face_tgt = Vector((0.0, lm["eye_mid"][1], 0.5 * (lm["eye_mid"][2] + lm["chin"][2]) + 0.012))
     eyes_tgt = Vector((0.0, lm["eye_mid"][1], lm["eye_mid"][2] - 0.008))
-    arms_tgt = Vector((0.18, -0.02, 1.38))
-    back_tgt = Vector((0.0, 0.02, 1.44))
+    front_arm_tgt = Vector((0.28, -0.02, 1.32))
+    back_tricep_tgt = Vector((0.24, 0.03, 1.34))
 
     with GpuBakeSlot(worker_name=WORKER, max_slots=2):
         p_face = _shoot("01_face_front", face_tgt, 0.27, 0.0, 2.0, 768)
         p_eyes = _shoot("02_eyes_macro", eyes_tgt, 0.115, 0.0, 1.0, 768)
-        p_arms = _shoot("03_muscular_arms", arms_tgt, 0.62, 26.0, 6.0, 768)
-        p_neck = _shoot("04_neck_back_34", back_tgt, 0.52, -38.0, 8.0, 768)
+        p_arms = _shoot("03_front_bicep_hand", front_arm_tgt, 0.72, 24.0, 6.0, 768)
+        p_back = _shoot("04_back_tricep_horseshoe", back_tricep_tgt, 0.64, 152.0, 8.0, 768)
 
     # Also save standalone front face macro into qa_renders for parity
     qa_macro = PART_DIR / "qa_renders" / "BodyFace_face_macro.png"
@@ -1166,10 +1218,10 @@ def render_v2_face_arms_macro(blend_path: Path, lm: Dict, out_path: Path, sample
     sheet = Image.new("RGB", (res * 2 + pad * 3, (res + hdr) * 2 + pad * 3), (18, 20, 26))
     dr = ImageDraw.Draw(sheet)
     panels = [
-        (p_face, "V2 MetaHuman 4K Head: Face Front (85mm)"),
-        (p_eyes, "V2 MetaHuman Eyes + 6-Row Lashes + Scar Macro"),
-        (p_arms, "V2 MetaHuman 4K Muscular Bicep/Forearm (48/37.5cm)"),
-        (p_neck, "V2 Head<->Body Neck Collar Seam + Deltoid Check"),
+        (p_face, "V3 MetaHuman 4K Face + Feathered #6A4226 Stubble (85mm)"),
+        (p_eyes, "V3 MetaHuman Eyes + 95-Island Lashes + Brow Scar Macro"),
+        (p_arms, "V3 Chiseled Front Bicep/Deltoid/Veins + Clean Hand"),
+        (p_back, "V3 Chiseled Back Tricep Horseshoe + Tendon Plate"),
     ]
     for idx, (sp, lbl) in enumerate(panels):
         c, r = idx % 2, idx // 2
@@ -1208,6 +1260,7 @@ def write_manifest(tex_paths: Dict[str, Path], eye_p: Path, lash_p: Path, hashes
                     "normal_dx": rel_repo(tex_paths["head_normal_dx"]),
                     "roughness": rel_repo(tex_paths["head_roughness"]),
                     "ao": rel_repo(tex_paths["head_ao"]),
+                    "cavity": rel_repo(tex_paths["head_cavity"]),
                 },
             },
             {
@@ -1218,6 +1271,7 @@ def write_manifest(tex_paths: Dict[str, Path], eye_p: Path, lash_p: Path, hashes
                     "normal_dx": rel_repo(tex_paths["body_normal_dx"]),
                     "roughness": rel_repo(tex_paths["body_roughness"]),
                     "ao": rel_repo(tex_paths["body_ao"]),
+                    "cavity": rel_repo(tex_paths["body_cavity"]),
                 },
             },
         ],

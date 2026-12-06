@@ -1,0 +1,140 @@
+{
+  "reviewer": "blind-critic-a12",
+  "profile": "AAA Character Art Director & Technical QA Reviewer (Critic A)",
+  "domain": "360° Geometry, Muscular Anatomy, Silhouette, Poses, UE 5.9 Tech Compliance & Marmoreal 55° Board",
+  "asset_id": "ASSET-BEOWULF-001",
+  "hero": "Beowulf",
+  "verdict": "PASS",
+  "score": 8.7,
+  "p0_count": 0,
+  "p0_issues": [],
+  "p1_issues": [
+    {
+      "id": "P1-01",
+      "severity": "P1",
+      "category": "Combat Poses & Rig Skinning (DeathSettle)",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/06_ue5_combat_poses_sheet.png (panel 4: DeathSettle)",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_pose_04_death.png",
+        "art/experiments/beowulf-swarm/assembly/assembly_report.json (death_trouser_vs_skirt_overlaps=119, death_max_foot_knee_r_m=0.5186)"
+      ],
+      "description": "In DeathSettle, the sharply flexed left Rus trouser thigh penetrates through the front-left panel of the chainmail hauberk skirt (119 BVH overlaps), leaving the bright beige upper thigh exposed through the dark chainmail with a sharp triangular gold-hem corner jutting out at the hip crease. Additionally, the trailing rear foot/knee extends to 0.5186 m radius (52.6 mm beyond the 0.466 m contract pedestal radius, though largely veiled by the cloak), and the horizontal sword blade is cropped at the left frame border in panel 4.",
+      "recommendation": "Blend front-left chainmail skirt weights more strongly toward thigh_l (or add a dedicated skirt corrective/flap bone) and tuck the kneeling rear foot slightly inward so death_max_foot_knee_r_m stays <= 0.466 m; widen the DeathSettle sheet camera framing slightly to retain the full sword blade."
+    },
+    {
+      "id": "P1-02",
+      "severity": "P1",
+      "category": "Combat Poses & Skirt Clearance (LungeAttack / DefenseBlock)",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/assembly_report.json (lunge_trouser_vs_skirt_overlaps=30, block_trouser_vs_skirt_overlaps=15)",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/06_ue5_combat_poses_sheet.png"
+      ],
+      "description": "Minor internal trouser-vs-skirt BVH overlaps remain in LungeAttack (30) and DefenseBlock (15). Visually clean at review and Marmoreal tabletop scales, but worth zeroing out alongside the DeathSettle skirt skinning pass.",
+      "recommendation": "Refine lower hauberk skirt skin weights on thigh_l/thigh_r during the DeathSettle skinning polish pass."
+    },
+    {
+      "id": "P1-03",
+      "severity": "P1",
+      "category": "360° Silhouette & Fur Cloak Profile",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/08_ue5_360_turntable_sheet.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_tt_02_090_shield.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_tt_05_225_back_r.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_tt_06_270_sword.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-side.png"
+      ],
+      "description": "In strict 90° and 270° side profiles, the lower tail of the bearskin cloak flares noticeably backward away from the boots and tapers thinner at the bottom tip than the thick, vertically draped bearskin silhouette in beowulf-side.png. Under grazing rim light on the rear shoulders (225°/270°), overlapping fur cards show slightly terraced edges.",
+      "recommendation": "Relax the lower cape rest pose slightly closer to the calves with fuller edge volume at the tail tip and soften card normal/pitch transitions across the upper back shoulders."
+    },
+    {
+      "id": "P1-04",
+      "severity": "P1",
+      "category": "Armor Silhouette & Marmoreal Overhead Material Readability",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/01_ue5_three_skins_lineup.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/04_ue5_barechampion_back_360.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/09_marmoreal_board_55deg_wide.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/10_marmoreal_board_55deg_2x_crops.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-front.png"
+      ],
+      "description": "Compared to beowulf-front.png, the chainmail hauberk skirt forms a slightly smoother bell profile with less pronounced fold break-up and a subtler front split/embroidered trim. Under overhead 55° Marmoreal lighting, the chainmail albedo drops somewhat dark in mid-torso shadow, partially reducing contrast against the dark leather baldric and belt.",
+      "recommendation": "Slightly lift chainmail base metallic value and micro-cavity roughness contrast in M_Mod_Armor so chainmail links and leather straps separate more clearly under top-down Marmoreal lighting."
+    },
+    {
+      "id": "P1-05",
+      "severity": "P1",
+      "category": "Concept Detail Fidelity (Shield Plank Orientation & Nape Hair Cards)",
+      "evidence": [
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/04_ue5_barechampion_back_360.png",
+        "art/experiments/beowulf-swarm/assembly/renders/ue5/_raw_tt_02_090_shield.png",
+        "art/experiments/beowulf-swarm/contract/refs/beowulf-side.png"
+      ],
+      "description": "The oak shield planks are oriented diagonally/nearly horizontally rather than vertically as depicted in beowulf-front.png and beowulf-side.png. On BareChampion's rear close-up (04), HairBare shows minor parallel card striations along the back of the head/nape.",
+      "recommendation": "Rotate the shield wood plank UV/geometry orientation to vertical to match concept refs and add subtle taper/alpha break-up to the rear HairBare nape cards."
+    },
+    {
+      "id": "P1-06",
+      "severity": "P1",
+      "category": "Poly Budget Accounting (BodyFace + Eye Sub-Meshes)",
+      "evidence": [
+        "art/experiments/beowulf-swarm/contract/character_breakdown.json (BodyFace max=28500)",
+        "art/experiments/beowulf-swarm/assembly/ue5_import_audit.json"
+      ],
+      "description": "SK_Beowulf_Body is 27,146 tris (within the 18,000–28,500 BodyFace budget), and total active WarKing LOD0 is comfortably within budget at 89,036 tris (90,188 with pedestal). However, summing the 5 MetaHuman eye sub-meshes (Eye_L 440, Eye_R 440, EyeShell 344, EyeEdge 238, Eyelashes 474 = 1,936 tris) into BodyFace brings the combined anatomical head/body group to 29,082 tris (+582 tris / +2.0% above 28,500).",
+      "recommendation": "Informational/non-blocking; document eye sub-meshes explicitly as separate budget line items or trim ~600 hidden-under-armor torso tris on SK_Beowulf_Body if strict combined group accounting is desired."
+    }
+  ],
+  "checklist_results": {
+    "rubric_1_360_silhouette_anatomy": {
+      "status": "PASS",
+      "subscore": 8.7,
+      "checks": {
+        "heroic_proportions_and_muscular_arms": "PASS — Well-defined deltoids, biceps, triceps, forearms, and athletic back V-taper across all 3 skins and 8 turntable angles; zero toy/doll look.",
+        "fur_cloak_silhouette": "PASS — Organic, layered shaggy bearskin mantle and jagged hem with prominent gold torc clasp; minor P1 rear tail flare in strict 90°/270° profile.",
+        "barechampion_360_cloakless_back": "PASS — Complete chainmail back, continuous front-to-back diagonal baldric, full belt wrap, groomed HairBare nape, zero neck/armpit gaps or BodyHideMask holes.",
+        "grendelbane_skin_differentiation": "PASS — Clean material overrides verified visually (frost-wolf fur cloak & boot cuffs, blackened iron armor/helmet, dark crimson leather, ash-wood shield).",
+        "solid_shield_and_sword_geometry": "PASS — Solid double-sided oak shield with riveted iron rim, central boss, rear wooden cross-braces, grip handle, and forearm strap; straight engraved broadsword with ornate guard and pommel.",
+        "idle_clipping_and_holes": "PASS — Zero idle overlaps (right_thumb_vs_sword=0, shield_vs_armor=0, shield_vs_cloak=0, hand_l_front_boss_protrusion=0.0 mm, shield_to_trouser=39.42 mm)."
+      }
+    },
+    "rubric_2_grounding_and_combat_poses": {
+      "status": "PASS_WITH_P1",
+      "subscore": 8.0,
+      "checks": {
+        "idle_grounding": "PASS — z_l=0.002 m, z_r=0.0041 m, L/R diff=2.11 mm (<= 3 mm), max_foot_r=0.291 m (<= 0.466 m).",
+        "lunge_grounding": "PASS — z_l=0.002 m, z_r=0.0033 m, L/R diff=1.31 mm (<= 3 mm), max_foot_r=0.388 m (<= 0.466 m).",
+        "idle_pose_readability": "PASS — Iconic War-King guard stance, sword tilt 12.92° from vertical, 0.0 mm palm grip offset.",
+        "lunge_attack_pose": "PASS — Dynamic diagonal thrust, balanced counter-shield pull, clean forearm/wrist alignment, strong 55° tabletop readability.",
+        "defense_block_pose": "PASS — Credible braced shield-wall guard with shield squared to threat and sword ready behind.",
+        "victory_salute_pose": "PASS — Heroic raised-sword salute (blade elevation 81.63°, wrist bend 3.59° — zero gimbal snap), blade flat oriented to camera, clean armpit/shoulder deformation under fur cloak.",
+        "death_settle_pose": "P1 — Dramatic kneeling defeat silhouette with weapons clear of ground (shield min Z=347.41 mm, sword min Z=611.89 mm) and grounded front boot, but front-left thigh clips through chainmail skirt (119 overlaps) and trailing knee/foot reaches 0.5186 m radius (> 0.466 m)."
+      }
+    },
+    "rubric_3_budget_and_ue5_tech": {
+      "status": "PASS",
+      "subscore": 9.8,
+      "checks": {
+        "warking_active_lod0_budget": "PASS — 89,036 tris (90,188 with 1,152-tri pedestal), cleanly within 60,000–95,000 target.",
+        "per_module_budgets": "PASS — Body 27,146 (18k–28.5k; +1,936 eye sub-meshes), HairBare 11,804 (6.5k–14k), HairUnderHelm 7,440 (5.5k–13k), Helmet 7,500 (4.5k–11.5k), Armor 19,424 (14k–24k), Cloak 13,942 (7.5k–18k), Sword 6,076 (2.5k–6.5k), Shield 5,572 (4.5k–10k).",
+        "lod0_lock": "PASS — all_lod0_locked=true across all 14 meshes (11 SK + 3 SM), lod_count=1 each.",
+        "texture_streaming_and_vt": "PASS — 120/120 textures have never_stream=true and vt_disabled=true (100%).",
+        "socket_readback": "PASS — Socket_HandR_Sword (hand_r) and Socket_HandL_Shield (hand_l) both readback_error_cm=0.0; shield porpax and palm grip aligned at 0.0 mm error.",
+        "arkit_morphs_and_rig": "PASS — 14 ARKit morph targets verified on SK_Beowulf_Body; 69 deform bones consistent between Blender assembly and UE 5.9.",
+        "combat_animations": "PASS — All 7 clips present (Idle, WalkCycle, LungeAttack with Contact notify at 0.5s, HitReact, DefenseBlock, DeathSettle, Victory).",
+        "native_cpd_12_13_14": "PASS — CPD_HitTint (12), CPD_Dissolve (13), and CPD_DissolveStyle (14) verified across all 13 master materials and visually confirmed live on Marmoreal (Ash Dissolve 0.48).",
+        "s08_arena_untouched": "PASS — git status --short unreal/Unmatched/Content/S08/ returned empty (S08Arena.umap clean/read-only)."
+      }
+    },
+    "rubric_4_marmoreal_board_55deg": {
+      "status": "PASS",
+      "subscore": 8.9,
+      "checks": {
+        "pedestal_fit_and_contact": "PASS — All 4 pedestals sit concentrically within Marmoreal board circle spaces with grounded shadows and zero overlap onto adjacent spaces.",
+        "tabletop_silhouette_contrast": "PASS — Strong heroic silhouette (fur shoulders, spangenhelm gold trim, silver blade, round shield) reads immediately against Marmoreal's pastel board palette; BareChampion and LungeAttack are instantly distinguishable.",
+        "2x_nearest_sharpness": "PASS — Zero-Blur sharpness at 2x nearest-neighbor zoom across fur clumps, torc, helmet trim, chainmail weave, sword fuller, shield wood/boss, and skin shading.",
+        "lighting_and_vfx_response": "PASS — Believable overhead board lighting and cohesive live Ash Dissolve 0.48 across body, armor, cloak, sword, and shield while pedestal remains solid; minor P1 note to lift mid-torso chainmail albedo slightly."
+      }
+    }
+  },
+  "summary": "Independent blind Critic A audit of Beowulf (ASSET-BEOWULF-001) in UE 5.9: PASS (8.7/10, 0 P0, 6 P1). The miniature achieves strong heroic fidelity to the Geatish War-King concept across all 8 turntable angles and 3 skins (WarKing, GrendelBane, BareChampion), with chiseled upper-arm musculature, an organic sculpted bearskin cloak, a clean 360° cloakless back with solid double-sided shield construction, crisp Zero-Blur readability at 2x nearest-neighbor magnification on the real 55° Marmoreal board, and 100% technical compliance (89,036 active LOD0 tris, all_lod0_locked, 120/120 never_stream & vt_disabled, 0.0 cm socket readback, 14 ARKit morphs, 7 combat clips, native CPD 12/13/14 across all 13 master materials, and untouched S08Arena.umap). Primary non-blocking polish item (P1-01) is the DeathSettle kneeling pose, where the raised left trouser thigh clips visibly through the front-left chainmail skirt (119 overlaps) and the rear foot/knee extends to 0.5186 m (> 0.466 m pedestal radius), alongside minor P1 visual polish on cloak side-profile tail flare, chainmail overhead contrast on Marmoreal, shield plank orientation, and nape hair card break-up."
+}

@@ -133,13 +133,18 @@ def main() -> None:
     bpy.context.collection.objects.link(lo)
 
     views = [
-        ("v2_01_bare_front.png", "HairBare Front (Real 4K Hair & Braid Curves)", True, False, False, (0.0, -0.92, 1.74), (0.0, -0.05, 1.73), 85.0),
-        ("v2_02_bare_34.png",    "HairBare 3/4 Temple, Ear, Cheek Beard & Braids", True, False, False, (0.64, -0.68, 1.77), (0.0, -0.05, 1.73), 85.0),
+        ("v2_01_bare_front.png", "HairBare Front (V3 Unified Weathered Auburn & Tapered Braids)", True, False, False, (0.0, -0.92, 1.74), (0.0, -0.05, 1.73), 85.0),
+        ("v2_02_bare_34.png",    "HairBare 3/4 Temple, Brows, Cheek Beard & Forward Braids", True, False, False, (0.64, -0.68, 1.77), (0.0, -0.05, 1.73), 85.0),
         ("v2_03_bare_back.png",  "HairBare Back Crown & Collar Nape (180 deg)", True, False, False, (0.0, 0.88, 1.78), (0.0, 0.0, 1.75), 85.0),
-        ("v2_04_helm_front.png", "HairUnderHelm + V2 Vendel Helmet (0.0mm Pen)", False, True, True, (0.0, -0.92, 1.74), (0.0, -0.05, 1.73), 85.0),
+        ("v2_04_helm_front.png", "HairUnderHelm + Vendel Helmet Front (0.000mm Pen)", False, True, True, (0.0, -0.92, 1.74), (0.0, -0.05, 1.73), 85.0),
+    ]
+    helm_check_views = [
+        ("v3_helm_90_side.png",  "HairUnderHelm + Helmet Strict 90 deg Side (0.000mm Poke)", False, True, True, (0.95, -0.03, 1.76), (0.0, -0.03, 1.74), 85.0),
+        ("v3_helm_180_back.png", "HairUnderHelm + Helmet Strict 180 deg Back (0.000mm Poke)", False, True, True, (0.0, 0.95, 1.76), (0.0, 0.0, 1.74), 85.0),
     ]
 
     imgs = []
+    helm_imgs = []
     with GpuBakeSlot(worker_name="face-hair", max_slots=2):
         for fname, title, show_bare, show_hh, show_helm, loc, tgt, lens in views:
             bare.hide_render = not show_bare
@@ -152,6 +157,19 @@ def main() -> None:
             bpy.ops.render.render(write_still=True)
             imgs.append((Image.open(out_p).convert("RGB"), title))
 
+        helm_out_dir = HERO / "parts" / "HairUnderHelm" / "renders"
+        helm_out_dir.mkdir(parents=True, exist_ok=True)
+        for fname, title, show_bare, show_hh, show_helm, loc, tgt, lens in helm_check_views:
+            bare.hide_render = not show_bare
+            helm_hair.hide_render = not show_hh
+            if helmet is not None:
+                helmet.hide_render = not show_helm
+            aim_camera(cam, loc, tgt, lens)
+            out_p = helm_out_dir / fname
+            scene.render.filepath = str(out_p)
+            bpy.ops.render.render(write_still=True)
+            helm_imgs.append((Image.open(out_p).convert("RGB"), title))
+
     sz = 896
     sheet = Image.new("RGB", (sz * 2 + 24, sz * 2 + 72), (18, 20, 24))
     draw = ImageDraw.Draw(sheet)
@@ -162,6 +180,15 @@ def main() -> None:
     sheet_path = OUT_DIR / "v2_hair_strand_macro.png"
     sheet.save(sheet_path)
     print(f"=== [V2 MACRO SHEET SAVED] {sheet_path} ({sheet.size[0]}x{sheet.size[1]}) ===")
+
+    hsheet = Image.new("RGB", (sz * 2 + 24, sz + 44), (18, 20, 24))
+    hdraw = ImageDraw.Draw(hsheet)
+    for (im, title), (x0, y0) in zip(helm_imgs, [(8, 36), (sz + 16, 36)]):
+        hsheet.paste(im, (x0, y0))
+        hdraw.text((x0 + 8, y0 - 20), title, fill=(240, 225, 200))
+    hsheet_path = HERO / "parts" / "HairUnderHelm" / "renders" / "v3_helm_tuck_check.png"
+    hsheet.save(hsheet_path)
+    print(f"=== [V3 HELM TUCK SHEET SAVED] {hsheet_path} ({hsheet.size[0]}x{hsheet.size[1]}) ===")
 
 
 if __name__ == "__main__":

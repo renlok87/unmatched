@@ -15,6 +15,7 @@
         "normal_gl": "art/experiments/beowulf-swarm/parts/Cloak/textures/T_BearFur_NormalGL.png",
         "normal_dx": "art/experiments/beowulf-swarm/parts/Cloak/textures/T_BearFur_NormalDX.png",
         "ao": "art/experiments/beowulf-swarm/parts/Cloak/textures/T_BearFur_AO.png",
+        "cavity": "art/experiments/beowulf-swarm/parts/Cloak/textures/T_BearFur_Cavity.png",
         "roughness": "art/experiments/beowulf-swarm/parts/Cloak/textures/T_BearFur_Roughness.png"
       },
       "skin_overrides": {
@@ -74,13 +75,13 @@
   },
   "hide_body_zones": [],
   "input_hashes": {
-    "mannequin_sha256": "517559618f3be0a352319cb9a68b4d2be3e099f982e0d8868990039e9ff8f02c",
+    "mannequin_sha256": "db0bfad097ee427de61a91443007e0dcdacb1ab86216770dbe1c69df9e25826c",
     "bible_sha256": "9744e1953db197ec015dbd16d5d885d987116afc4e12fe214a8e7b933d0b2f5f",
     "breakdown_sha256": "38855ff9637d93bd2c6e67acb53201b4d6bcf2a4da92375f8c1be068d8047ac0",
     "landmarks_sha256": "3665f15f9af72847541f9cf1be8844f56aee2eaf737bd7766ec66a366de10100",
     "qa_rig_sha256": "f84cb51bf0c4f0b3290e39c828fb95d15d9681e28eba176dfe1ed4451ff5019b",
     "source_sha256": "c48dc7350004208f0f726d57b2370a21345d9cc447c3fe30799fa698e2a1d89f",
-    "script_sha256": "0242af9f1adcc1b7f2eaf0f74c44ee9a6f256ad4211f5196942e9c80fc442d70"
+    "script_sha256": "f51e67a76f9ca025487eeac13b6336fed3df30733a3b10b7c416d323806f43be"
   },
   "clearance_audit": {
     "sk_armor_max_pen_mm": 0.0,
@@ -90,33 +91,37 @@
     "sk_bodyface_max_pen_mm": 0.0,
     "sk_helmet_max_pen_mm": 0.0,
     "torc_z_range_m": [
-      1.3921,
-      1.53
+      1.3891,
+      1.529
     ],
-    "beard_min_z_m": 1.5475,
-    "beard_to_torc_gap_cm": 1.74,
+    "torc_y_range_m": [
+      -0.2368,
+      -0.2067
+    ],
+    "beard_min_z_m": 1.5467,
+    "beard_to_torc_gap_cm": 1.76,
     "bounds_x_m": [
-      -0.4994,
-      0.4993
+      -0.4524,
+      0.4489
     ],
     "bounds_y_m": [
-      -0.3074,
-      0.4435
+      -0.2807,
+      0.4442
     ],
     "bounds_z_m": [
-      0.2905,
-      1.6923
+      0.2204,
+      1.6805
     ]
   },
   "validation": {
     "passed": true,
-    "tris": 15778,
-    "quad_ratio": 0.78,
+    "tris": 13942,
+    "quad_ratio": 0.7546,
     "non_manifold_edges": 0,
     "ngons": 0,
-    "max_uv_stretch": 1.749,
-    "texel_density_px_per_cm": 45.93,
+    "max_uv_stretch": 2.575,
+    "texel_density_px_per_cm": 55.99,
     "max_penetration_mm": 0.0,
-    "validator_timestamp": "2026-12-06T15:27:30.656790+00:00"
+    "validator_timestamp": "2026-12-06T16:49:53.805834+00:00"
   }
 }

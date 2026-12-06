@@ -1,0 +1,111 @@
+{
+  "reviewer": "blind-critic-b12",
+  "profile": "Critic B — Independent Blind AAA Character Look-Dev & Grooming Art Director",
+  "asset_id": "ASSET-BEOWULF-001",
+  "hero": "Beowulf",
+  "domain": "Face, Hair/Beard, Fur/Cloth, PBR Materials, Grips, 3 Skins & CPD Shaders",
+  "verdict": "PASS",
+  "score": 8.4,
+  "p0_count": 0,
+  "p0_issues": [],
+  "p1_issues": [
+    {
+      "id": "P1-01",
+      "severity": "P1",
+      "area": "HairUnderHelm & Cheek-Sideburn Transition",
+      "evidence": [
+        "02_ue5_warking_face_helmet_macro.png"
+      ],
+      "description": "In WarKing macro view (02), vertical sideburn/cheek-hair strips climb right alongside the outer eyes up to eyebrow height, reading as flat, pale/greyish-beige card strips on the upper cheeks (especially noticeable on the character's left cheek) with pale grey wisps peeking under the lateral helmet rim.",
+      "recommendation": "Lower and taper the upper sideburn card transition so it terminates naturally at the mid-ear/zygomatic arch rather than extending beside the outer eyebrows, match auburn melanin saturation/roughness to the beard, and recess lateral temple wisps cleanly inside the helmet liner."
+    },
+    {
+      "id": "P1-02",
+      "severity": "P1",
+      "area": "HairBare Hairline, Temple Coverage & Back Card Layering",
+      "evidence": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "04_ue5_barechampion_back_360.png",
+        "neutral_face_front.png"
+      ],
+      "description": "In BareChampion (03), SK_Beowulf_HairBare exhibits a uniform sawtooth alpha-clip forehead hairline and bare temple gaps between the swept crown hair and the flatter grey-brown cheek sideburn strips (whereas neutral_face_front.png has dense swept-back temple hair bridging smoothly toward the ears). On the back view (04), overlapping hair cards show noticeable light/dark card-stack banding and slightly cooler/darker auburn hue than the mustache/beard.",
+      "recommendation": "Add feathered transition cards across the temples and softer varied alpha-dither/opacity tips at the forehead hairline and nape, unify root-to-tip auburn hue between HairBare and the beard, and smooth normal/AO variation across back hair-card layers."
+    },
+    {
+      "id": "P1-03",
+      "severity": "P1",
+      "area": "Eyebrow Density & Mustache Lip-Line Alpha Edge",
+      "evidence": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png",
+        "neutral_face_front.png"
+      ],
+      "description": "In 03, the eyebrows read as a thin, broken row of dark dotted alpha specks sitting along the lower brow rim, leaving the supraorbital ridge mostly bare compared to the dense auburn brows in neutral_face_front.png. Across both 02 and 03, the lower mustache overhang terminates in jagged alpha-clip triangles that expose tiny pink slivers of the upper lip.",
+      "recommendation": "Raise/fill brow card placement or bake fuller brow-hair normal/albedo density onto the brow ridge, and soften mustache tip alpha density with layered fine strand cards over the philtrum/lip line."
+    },
+    {
+      "id": "P1-04",
+      "severity": "P1",
+      "area": "Cloak Fur Card Morphology & Boot Fur Cuff Tips",
+      "evidence": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "04_ue5_barechampion_back_360.png",
+        "01_ue5_three_skins_lineup.png"
+      ],
+      "description": "Up close (02), the bear-fur and frost-wolf cloak strand cards read somewhat like layered leaf/feather fronds with broad triangular tips rather than fine mammalian guard hairs. On the boots (04), the fur cuffs show bright frosted-tan jagged tips that contrast starkly against the dark brown boot leather.",
+      "recommendation": "Increase strand breakup in the fur-card alpha masks for finer tapered hair tips and darken/soften the frosted tip contrast on the WarKing/BareChampion boot fur cuffs."
+    },
+    {
+      "id": "P1-05",
+      "severity": "P1",
+      "area": "Right-Hand Finger Crease Artifacts & Shield Grip Micro-Fit",
+      "evidence": [
+        "05_ue5_weapons_grips_macro.png",
+        "_raw_grip_sword.png",
+        "_raw_grip_shield.png"
+      ],
+      "description": "In the macro grip render (05), curled dorsal finger joints on the right hand show minor dark stepped UV/normal crease lines and slightly glossy/waxy skin specular compared to the weathered forearms. On the left shield hand, the porpax forearm strap leaves a slight outer air gap above the tapered leather bracer (with zero penetration) and the index fingertip sits slightly open off the handle bar.",
+      "recommendation": "Relax/re-smooth dorsal knuckle normal/UV transitions and match forearm micro-roughness on the fingers; tighten the porpax leather strap arc slightly around the bracer and curl the left index fingertip slightly closer to the wood grip."
+    },
+    {
+      "id": "P1-06",
+      "severity": "P1",
+      "area": "Chainmail Specular, Trousers Mottling, GrendelBane Collar Rim & Dissolve Key Fill",
+      "evidence": [
+        "01_ue5_three_skins_lineup.png",
+        "04_ue5_barechampion_back_360.png",
+        "07_ue5_cpd_hittint_dissolve.png"
+      ],
+      "description": "In 01, mid-chest chainmail catches a slightly bright smooth bluish-satin specular band; wool trousers show slightly cloudy grunge mottling in 04; GrendelBane exposes a bright silver inner collar rim behind the beard braids above the gold wolf torc; and the right-hand Ash Dissolve showcase figure in 07 has slightly dim fill lighting on the upper bear-fur cloak.",
+      "recommendation": "Increase micro-roughness breakup on MAT_Armor_Chainmail, tone down large-scale blotchy grunge contrast on MAT_Trousers_Wool, darken GrendelBane's inner neck collar trim to gunmetal/iron, and add subtle fill on the right half of 07."
+    }
+  ],
+  "checklist_assessment": {
+    "1_face_eyes_lashes_muscular_skin": {
+      "score": 8.3,
+      "status": "PASS",
+      "notes": "Strong likeness to neutral_face_front.png with faithful diagonal forehead scar, brow furrow, weathered pores/freckles, and warm M_Mod_Skin subsurface response in 02/03. Eye_L, Eye_R, EyeShell, EyeEdge, and Eyelashes align cleanly with steel-blue irises (#5A7485 range) and crisp wet corneal reflections. Muscular arm/forearm anatomy and collar blending in 01/03/04/05 are clean. Macro polish needed on sparse/dotted eyebrows (03) and minor dorsal finger-joint crease pinching on the sword hand (05)."
+    },
+    "2_hair_grooming_and_braided_beard": {
+      "score": 7.4,
+      "status": "PASS_WITH_P1",
+      "notes": "The 3 tapered, gold-ringed beard braids are cleanly sculpted, well-spaced, and sit clearly above the twin-wolf-head torc with zero intersection across 02, 03, and 10. Silhouette reads well at 55-deg board distance (10) and lineup (01). However, macro renders show noticeable grooming polish gaps: tall pale/greyish vertical sideburn strips extending beside the eyes in WarKing (02), a sawtooth forehead hairline and bare temple gaps in BareChampion (03), card-stack banding on the back of HairBare (04), and jagged mustache alpha tips exposing tiny lip slivers."
+    },
+    "3_fur_fabric_and_pbr_materials": {
+      "score": 8.4,
+      "status": "PASS",
+      "notes": "Strong PBR material contrast matching lookdev_bible.json: etched fuller steel blade with crisp knotwork (MAT_Sword_Blade), cast gold interlace crossguard/pommel/spangenhelm bands/torc (MAT_Gold_Norse), beaten helmet iron (MAT_Helmet_Iron), weathered oak (MAT_Shield_Oak) vs pale ash wood (MAT_Shield_AshWood) shield planks with riveted back bracing, matte folded wool trousers (MAT_Trousers_Wool), stitched leather straps/boots/bracers, and clear warm bear-fur vs cool frost-wolf fur palettes. Macro fur strand cards read slightly frond/feather-like (02/04) and boot fur cuffs have bright frosted tips (04)."
+    },
+    "4_weapon_and_shield_grips": {
+      "score": 9.0,
+      "status": "PASS",
+      "notes": "Excellent mechanical and anatomical grip alignment verified visually in 05 (_raw_grip_sword.png, _raw_grip_shield.png) and matching assembly_report.json (0 right_thumb_vs_sword_overlaps, 0.0 mm shield_handle_to_palm_grip_mm, 0.0 mm hand_l_front_boss_protrusion_mm). Right hand wraps cleanly around Hrunting's ribbed leather grip with natural thumb opposition; left hand grips the carved center bar cleanly inside the hollow umbo with zero front-boss protrusion; riveted porpax strap aligns along [-0.088, 0.0, 0.17] over the leather bracer with zero penetration."
+    },
+    "5_three_skins_and_cpd_12_13_14": {
+      "score": 8.9,
+      "status": "PASS",
+      "notes": "BareChampion, WarKing, and GrendelBane have strong, unmistakable visual identity across 01 and 10 (helmet/cloak modularity, brown bear-fur/oak/gold vs frost-wolf/blackened-iron/crimson-leather/ash-wood). Native CPD 12 (HitTint = 1.0 in 07) applies a clean, legible orange-red Fresnel rim across skin, fur, armor, wood, and leather while preserving internal readability and leaving the stone pedestal unaffected. Native CPD 13/14 (Ash Dissolve = 0.48 in 07 and 10) achieves cohesive multi-material 3D FBM erosion across Body, Armor, Cloak, Sword, and Shield simultaneously across all 13 verified master materials with all 14 meshes LOD0-locked and streaming/VT disabled."
+    }
+  },
+  "summary": "PASS (8.4/10, 0 P0, 6 P1). Beowulf (ASSET-BEOWULF-001) passes UE 5.9 Look-Dev and Grooming review for Unmatched tabletop production. Facial likeness to neutral_face_front.png, eye/cornea wet sheen, weapon and shield grip ergonomics (zero clipping, clean thumb wrap, conformal porpax strap), PBR separation across steel/gold/iron/wood/leather/mail, three-skin visual identity, and native CPD 12/13/14 HitTint and multi-material 3D FBM Ash Dissolve all hold up solidly both in studio macro/lineup and at 55-deg Marmoreal board scale. Non-blocking P1 polish focuses on hair-card grooming transitions at macro range (WarKing cheek-sideburn strips next to the eyes, BareChampion sawtooth hairline/temple gaps/back card banding, sparse eyebrow ridge cards, jagged mustache alpha edge, and frond-like cloak/boot fur tips)."
+}

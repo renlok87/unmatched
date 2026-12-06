@@ -236,14 +236,14 @@ def make_albedo_mat() -> bpy.types.Material:
     nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
 
     hi = nt.nodes.new("ShaderNodeHairInfo")
-    # Root-to-tip gradient ramp (rich dark weathered Nordic bear fur: deep espresso root -> #5A3D24 mid -> warm tawny tips)
+    # Root-to-tip gradient ramp (V3 dark grounded Nordic bear fur: deep espresso root -> #54371F mid -> warm tawny tips)
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.05
-    ramp.color_ramp.elements[0].color = (0.012, 0.006, 0.0025, 1.0)
-    e1 = ramp.color_ramp.elements.new(0.50)
-    e1.color = (0.082, 0.044, 0.019, 1.0)
+    ramp.color_ramp.elements[0].position = 0.14
+    ramp.color_ramp.elements[0].color = (0.008, 0.004, 0.0018, 1.0)
+    e1 = ramp.color_ramp.elements.new(0.54)
+    e1.color = (0.072, 0.038, 0.016, 1.0)
     ramp.color_ramp.elements[1].position = 0.94
-    ramp.color_ramp.elements[1].color = (0.185, 0.108, 0.050, 1.0)
+    ramp.color_ramp.elements[1].color = (0.175, 0.100, 0.045, 1.0)
     nt.links.new(hi.outputs["Intercept"], ramp.inputs["Fac"])
 
     # Per-strand melanin/value breakup from HairInfo.Random

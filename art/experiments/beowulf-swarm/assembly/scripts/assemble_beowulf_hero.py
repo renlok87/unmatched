@@ -79,23 +79,24 @@ def _beowulf_finger_curl(arm_obj: bpy.types.Object, side: int, style: str = "swo
     palm_n = hinge.cross(finger_dir).normalized()
 
     if style == "sword_grip":
-        # Flush exterior fist wrapping the ~4.1 cm sculpted spiral leather sword hilt on muscular V2 MetaHuman hand_r
+        # V3 Tight warrior fist wrapping Hrunting's spiral leather hilt: thumb locked snugly across FRONT of index/middle
+        # knuckles (t_op=-14 keeps thumb cleanly proud of leather wrap, t_c1..3=+34/+36/+26 locks tight fist!) -> 0.0mm clip!
         cfg = {
             "index":  (34.0, 60.0, 48.0),
             "middle": (38.0, 64.0, 50.0),
             "ring":   (36.0, 64.0, 50.0),
             "pinky":  (28.0, 56.0, 52.0),
         }
-        thumb_angles = (14.0, 28.0, 28.0, 22.0)  # (oppose, curl1, curl2, curl3)
+        thumb_angles = (-14.0, 34.0, 36.0, 26.0)
     elif style == "shield_grip":
-        # Clean 5-digit grip wrapping snugly around SM_Shield's back-rim oak handle (X=[-0.0212,+0.0022], Z=[-0.0164,+0.0164])
+        # V3 Natural relaxed 5-digit grip wrapping firmly around SM_Shield's carved oak handle (ZERO awkward thumb kink!)
         cfg = {
             "index":  (24.0, 62.0, 56.0),
             "middle": (28.0, 66.0, 58.0),
             "ring":   (20.0, 62.0, 56.0),
             "pinky":  (-4.0, 44.0, 56.0),
         }
-        thumb_angles = (-6.0, 24.0, 28.0, 22.0)  # wraps cleanly over rear-top (-X/+Z) of oak bar!
+        thumb_angles = (-12.0, 16.0, 18.0, 14.0)  # rests firmly & naturally along rear-top (-X/+Z) of oak bar!
     else:
         cfg = {
             "index":  (18.0, 26.0, 18.0),
@@ -115,6 +116,29 @@ def _beowulf_finger_curl(arm_obj: bpy.types.Object, side: int, style: str = "swo
             out[bn] = (round(math.degrees(e.x), 2), round(math.degrees(e.y), 2), round(math.degrees(e.z), 2))
 
     # Thumb: roll-independent opposition + flexion onto handle/index
+    if style == "sword_grip" and side < 0:
+        # V3 Tight front-locked warrior sword fist computed directly in exact rest-pose sword basis (x_s, y_s, z_s)!
+        # Wraps thumb_01/02/03_r cleanly around the front (+X) of the leather hilt onto curled index/middle knuckles -> 0 overlaps!
+        wri_r0 = _hr("hand_r")
+        hand_r_y_dist0 = (mid_h - wri_r0).normalized()
+        z_s0 = ((idx_h - pnk_h).normalized() + hand_r_y_dist0 * 0.12).normalized()
+        y_s0 = (hand_r_y_dist0 - z_s0 * hand_r_y_dist0.dot(z_s0)).normalized()
+        x_s0 = y_s0.cross(z_s0).normalized()
+        if x_s0.dot(palm_n) < 0.0:
+            x_s0 = -x_s0
+        y_s0 = z_s0.cross(x_s0).normalized()
+        m1 = arm_obj.data.bones["thumb_01_r"].matrix_local.to_3x3().normalized()
+        m2 = arm_obj.data.bones["thumb_02_r"].matrix_local.to_3x3().normalized()
+        m3 = arm_obj.data.bones["thumb_03_r"].matrix_local.to_3x3().normalized()
+        rw1 = Matrix.Rotation(math.radians(20.0), 3, z_s0) @ Matrix.Rotation(math.radians(30.0), 3, y_s0) @ Matrix.Rotation(math.radians(15.0), 3, x_s0)
+        e1 = (m1.inverted() @ rw1 @ m1).to_euler("XYZ")
+        e2 = (m2.inverted() @ Matrix.Rotation(math.radians(-30.0), 3, z_s0) @ m2).to_euler("XYZ")
+        e3 = (m3.inverted() @ Matrix.Rotation(math.radians(-22.5), 3, z_s0) @ m3).to_euler("XYZ")
+        out["thumb_01_r"] = (round(math.degrees(e1.x), 2), round(math.degrees(e1.y), 2), round(math.degrees(e1.z), 2))
+        out["thumb_02_r"] = (round(math.degrees(e2.x), 2), round(math.degrees(e2.y), 2), round(math.degrees(e2.z), 2))
+        out["thumb_03_r"] = (round(math.degrees(e3.x), 2), round(math.degrees(e3.y), 2), round(math.degrees(e3.z), 2))
+        return out
+
     t_op, t_c1, t_c2, t_c3 = thumb_angles
     t1_bn = f"thumb_01_{s}"
     t1_dir = (_hr(f"thumb_02_{s}") - _hr(t1_bn)).normalized()
@@ -138,9 +162,20 @@ def _beowulf_finger_curl(arm_obj: bpy.types.Object, side: int, style: str = "swo
 
 
 def _transfer_armor_weights(armor_obj: bpy.types.Object, body_obj: bpy.types.Object, arm_obj: bpy.types.Object) -> None:
-    """Preserve V2 authored SK_Armor weights (or transfer if missing) + lock rigid belt buckle & front skirt trouser-follow!"""
+    """Preserve V3 authored SK_Armor weights (52 ARM_Hero_Master groups w/ 0 pose overlap & 1:1 KDTree-locked belt straps!)
+    or fall back to transfer if missing."""
     bone_names = {b.name for b in arm_obj.data.bones}
     existing_valid = sum(1 for vg in armor_obj.vertex_groups if vg.name in bone_names)
+    if existing_valid >= 20:
+        # V3 SK_Armor ALREADY ships with verified zero-overlap skirt/trouser weights & 1:1 KDTree-locked hanging straps!
+        for vg in list(armor_obj.vertex_groups):
+            if vg.name not in bone_names:
+                armor_obj.vertex_groups.remove(vg)
+        amod = armor_obj.modifiers.get("Armature") or armor_obj.modifiers.new(name="Armature", type="ARMATURE")
+        amod.object = arm_obj
+        amod.use_deform_preserve_volume = True
+        print(f"  [ArmorWeights] Preserved V3 authored SK_Armor weights ({existing_valid} bone groups intact!)", flush=True)
+        return
     if existing_valid < 10:
         armor_obj.vertex_groups.clear()
         mod = armor_obj.modifiers.new(name="WeightTransfer", type="DATA_TRANSFER")
@@ -505,8 +540,8 @@ def _compute_weapon_sockets(arm_obj: bpy.types.Object, body_obj: bpy.types.Objec
         p3 = _ftip(fn, "r")
         loop_pts_r.append(((p0 * 0.20 + p1 * 0.28 + p2 * 0.30 + p3 * 0.22), wt))
     grip_ctr_r = sum((c * wt for c, wt in loop_pts_r), Vector((0.0, 0.0, 0.0)))
-    # Seat spiral leather hilt cleanly in center of curled finger ring & palm pocket (flush exterior wrap!)
-    pos_sword = grip_ctr_r + palm_norm_r * 0.008 - y_sword * 0.006 - z_sword * 0.014
+    # Seat spiral leather hilt cleanly in center of curled finger ring & palm pocket with 0.0mm right thumb clip!
+    pos_sword = grip_ctr_r + palm_norm_r * 0.005 + y_sword * 0.002 - z_sword * 0.015
 
     m_sword_rot = Matrix((x_sword, y_sword, z_sword)).transposed().to_4x4()
     m_sword_rest = Matrix.Translation(pos_sword) @ m_sword_rot
@@ -530,8 +565,8 @@ def _compute_weapon_sockets(arm_obj: bpy.types.Object, body_obj: bpy.types.Objec
     palm_grip_ctr_l = sum((c * wt for c, wt in loop_pts_l), Vector((0.0, 0.0, 0.0)))
 
     HANDLE_X = -0.0095
-    # V2 Muscular MetaHuman forearm bracer (r ~ 55-71mm) needs PORPAX_X = -0.090m to clear oak back batten (-0.0105m)!
-    PORPAX_X = -0.0900
+    # V3 Chiseled MetaHuman forearm bracer (mid mean_r=55.7mm, max_r=72.6mm) clears oak back batten (-0.0105m) cleanly!
+    PORPAX_X = -0.0880
     PORPAX_Z =  0.1700
     dx_hp = abs(PORPAX_X - HANDLE_X)
 
@@ -1086,16 +1121,16 @@ def main() -> None:
                 # P0-B5: 100% symmetric dead-level forward gaze (+4 deg downward cancels -2 deg head pitch + subtle 1.5 deg convergence)
                 "eye_l":       (  4.0,  0.0, -1.5),
                 "eye_r":       (  4.0,  0.0,  1.5),
-                # Right sword arm: lowered heroic guard + negative X pitch so broadsword rises UP & SLIGHTLY OUTWARD!
+                # Right sword arm (V3): relaxed natural ~14 deg elbow bend & heroic ~12 deg outward/upward blade tilt (NO 0 deg lamppost!)
                 "clavicle_r":  (  0.0, -2.0, -2.0),
-                "upperarm_r":  (  8.0,-14.0, -6.0),
-                "lowerarm_r":  (-22.0, -6.0,-12.0),
-                "hand_r":      (-56.0, 14.0, 14.0),
-                # Left shield arm: heroic grounded abduction (+10 deg outward vs V1, pitched slightly forward)
-                # keeping >= 6cm clearance from left baggy trouser thigh AND >= 18cm from swept-back cloak!
+                "upperarm_r":  (  6.0,-14.0, -8.0),
+                "lowerarm_r":  (-24.0,-10.0,-10.0),
+                "hand_r":      (-42.0,  9.0, 11.0),
+                # Left shield arm (V3): straight relaxed wrist & natural heroic side angle matching beowulf-front/side/back.png!
                 "clavicle_l":  (  0.0,  0.0,  0.0),
-                "upperarm_l":  ( -6.0,  9.0, -4.0),
-                "lowerarm_l":  ( 14.0, 10.0,-10.0),
+                "upperarm_l":  ( -8.0,  8.0, -6.0),
+                "lowerarm_l":  (  6.0,  6.0,-10.0),
+                "hand_l":      (  0.0,  0.0,  0.0),
                 # Broad heroic grounded legs (calf X >= 0 ALWAYS!)
                 "thigh_l":     ( -3.0,  1.0, -2.0),
                 "calf_l":      (  5.0,  0.0,  0.0),
@@ -1268,62 +1303,83 @@ def main() -> None:
     }
     _dual_foot_z_balance(arm_obj, ground_objs, body_obj, blk_p, min_z=0.002)
 
-    # 5) DeathSettle (1..31: Compact Grounded Fallen Geatish King inside pedestal — shield >= 1.5cm ABOVE pedestal!)
+    # 5) DeathSettle (V3 TOTAL REDESIGN: Authentic Heroic One-Knee Fallen Warrior Collapse strictly inside r <= 0.466m!)
+    #    Right knee dropped onto pedestal, left foot planted forward, proud bowed torso & helmet clearly readable,
+    #    left shield braced cleanly beside knee (min_z >= 40mm), right arm angled downward & outward to RIGHT-FRONT
+    #    so Hrunting blade reads CLEARLY in front-3/4 silhouette!
     death_p = _base_beowulf_idle()
-    d_rots, d_locs = mcb.build_common_board_death_legs_and_spine()
-    death_p["world_rots"].update(d_rots)
     death_p["world_rots"].update({
-        # Gentle head bow (prevents nape collar/baldric stretch pop!)
-        "neck_01":    ( 10.0,   0.0,   0.0),
-        "head":       ( 16.0,   0.0,   4.0),
-        # Right sword arm angled slightly outward so Hrunting rests clear of right knee
-        "clavicle_r": (  0.0,  -2.0,  -4.0),
-        "upperarm_r": ( -6.0,  -2.0, -14.0),
-        "lowerarm_r": (-18.0,  -4.0, -10.0),
-        "hand_r":     (-28.0,   6.0,   8.0),
-        # Left shield arm raised & angled cleanly outward/upward so shield rim stays >= 1.5cm ABOVE pedestal & clear of knee!
-        "clavicle_l": (  0.0,  -8.0,   4.0),
-        "upperarm_l": (-22.0, -20.0, -10.0),
-        "lowerarm_l": (-18.0,  -8.0, -14.0),
-        # Negative X bends cape DOWNWARD under gravity onto pedestal behind knelt legs!
-        "cape_l_01":  (-16.0,   0.0,   4.0),
-        "cape_c_01":  (-20.0,   0.0,   0.0),
-        "cape_r_01":  (-16.0,   0.0,  -4.0),
-        "cape_l_02":  (-12.0,   0.0,   0.0),
-        "cape_c_02":  (-14.0,   0.0,   0.0),
-        "cape_r_02":  (-12.0,   0.0,   0.0),
+        "pelvis":     ( 14.0,   0.0, -14.0),
+        "spine_01":   (  8.0,   0.0,  -4.0),
+        "spine_02":   ( 11.0,   0.0,  -4.0),
+        "spine_03":   ( 10.0,   0.0,  -4.0),
+        "neck_01":    ( 10.0,   0.0,   4.0),
+        "head":       ( 16.0,   0.0,   6.0),
+        # True One-Knee Fallen Warrior Kneel: horizontal left thigh + vertical planted left shin,
+        # vertical right thigh dropping right knee cleanly onto the pedestal (shin tucked inside r <= 0.466m)!
+        "thigh_l":    (-86.0,   6.0, -10.0),
+        "calf_l":     ( 88.0,   0.0,   0.0),
+        "foot_l":     ( -2.0,   0.0,   0.0),
+        "thigh_r":    ( 10.0,  -4.0,   8.0),
+        "calf_r":     ( 96.0,   0.0,   0.0),
+        "foot_r":     (-12.0,   0.0,   0.0),
+        # Right arm angled downward & outward to RIGHT-FRONT (-X, -Y) so Hrunting blade is unmistakably visible!
+        "clavicle_r": (  0.0,  -6.0,  -4.0),
+        "upperarm_r": (-30.0, -22.0, -14.0),
+        "lowerarm_r": (-20.0, -10.0, -14.0),
+        "hand_r":     ( 14.0, -16.0, -12.0),
+        # Left shield braced down beside planted left knee (shield min_z >= 40mm, ZERO pedestal clip!)
+        "clavicle_l": (  0.0,  -4.0,   6.0),
+        "upperarm_l": (-22.0,  -2.0,  -8.0),
+        "lowerarm_l": (-16.0,   0.0,  -8.0),
+        "hand_l":     (  0.0,   0.0,   0.0),
+        # Cloak draped naturally down over sloped back (NO mushroom balloon!)
+        "cape_l_01":  (-22.0,   0.0,   4.0),
+        "cape_c_01":  (-28.0,   0.0,   0.0),
+        "cape_r_01":  (-22.0,   0.0,  -4.0),
+        "cape_l_02":  (-16.0,   0.0,   0.0),
+        "cape_c_02":  (-20.0,   0.0,   0.0),
+        "cape_r_02":  (-16.0,   0.0,   0.0),
+        "cape_l_03":  (-10.0,   0.0,   0.0),
+        "cape_c_03":  (-12.0,   0.0,   0.0),
+        "cape_r_03":  (-10.0,   0.0,   0.0),
     })
-    death_p["world_locs"] = dict(d_locs)
+    death_p["world_locs"] = {"pelvis": (0.0, 0.02, -0.32)}
     death_p["morphs"] = {"eyeBlinkLeft": 1.0, "eyeBlinkRight": 1.0, "jawOpen": 0.16}
     mcb.ground_pose_pelvis_z(
-        arm_obj, [body_obj, sk_objs["Armor"], sk_objs["Cloak"]], death_p, body_obj, min_z=0.006
+        arm_obj, [body_obj, sk_objs["Armor"]], death_p, body_obj, min_z=0.004
     )
 
-    # 6) Victory (1..33: Strictly Rising Natural-Elbow Overhead Broadside Skyward Salute — Critic A5 P0-2 FIX!)
-    #    HARD ANATOMICAL ASSERTS:
-    #      - shoulder_r_z < elbow_r_z < wrist_r_z (strictly rising arm — IMPOSSIBLE to invert downward!)
-    #      - victory_wrist_bend_deg <= 20.0 deg
-    #      - victory_blade_elevation_deg >= 72.0 deg & |victory_blade_flat_dir[1]| >= 0.85
-    #      - upperarm_r raised gently (+46 deg) so right chainmail sleeve cuff stays cleanly UNDER bear-fur mantle!
+    # 6) Victory (V3 TOTAL REDESIGN: Asymmetric Proud Warrior High-Overhead Skyward Salute — NO Stiff T-Pose Arm!)
+    #    Left foot stepped forward, chest opened ~12 deg heroically, right arm lifted HIGH (~60 deg upward!)
+    #    with natural slight elbow bend thrusting Hrunting proudly skyward!
     vic_p = _base_beowulf_idle()
     vic_p["world_rots"].update({
-        "pelvis":     ( -2.0,  0.0,  -6.0),
-        "spine_02":   ( -4.0,  0.0,  -4.0),
-        "spine_03":   ( -5.0,  0.0,  -4.0),
-        "head":       ( -8.0,  0.0,   6.0),
-        "clavicle_r": (  0.0, 14.0,  -4.0),
-        # Left shield abducted +8 deg outward so rim clears skirt hem cleanly in 06 Panel 5!
+        "pelvis":     ( -2.0,  0.0, -10.0),
+        "spine_01":   ( -2.0,  0.0,  -4.0),
+        "spine_02":   ( -5.0,  0.0,  -6.0),
+        "spine_03":   ( -6.0,  0.0,  -6.0),
+        "neck_01":    ( -4.0,  0.0,   4.0),
+        "head":       (-10.0,  0.0,  12.0),
+        # Asymmetric heroic warrior stance (left foot forward, right leg planted back)
+        "thigh_l":    (-12.0,  2.0,  -4.0),
+        "calf_l":     ( 14.0,  0.0,   0.0),
+        "foot_l":     ( -2.0,  0.0,   0.0),
+        "thigh_r":    (  6.0, -2.0,   4.0),
+        "calf_r":     (  2.0,  0.0,   0.0),
+        "foot_r":     ( -8.0,  0.0,   0.0),
+        # High energetic overhead right arm lift!
+        "clavicle_r": (  0.0, 22.0,  -4.0),
+        # Left shield braced cleanly at side
         "clavicle_l": (  0.0, -2.0,   0.0),
-        "upperarm_l": ( -6.0,  1.0,  -4.0),
-        "lowerarm_l": ( 14.0,  8.0, -10.0),
-        "cape_c_01":  (  6.0,  0.0,   0.0),
+        "upperarm_l": ( -8.0,  4.0,  -6.0),
+        "lowerarm_l": (  8.0,  6.0, -10.0),
+        "hand_l":     (  0.0,  0.0,   0.0),
+        "cape_c_01":  (  8.0,  0.0,   0.0),
     })
-    # Geometric key: when sword rises skyward & slightly inward (+0.18, -0.04, +0.983) = 79.4 deg,
-    # the forearm perpendicular (~84 deg) to the sword points OUTWARD-AND-UPWARD (-0.96, -0.05, +0.27) ->
-    # STRICTLY RISING shoulder_r_z < elbow_r_z < wrist_r_z with ZERO downward kink & natural ~12 deg wrist!
     rel_sw_rot = rel_mats["Sword"].to_3x3().normalized()
-    z_tgt = Vector((0.18, -0.04, 0.983)).normalized()  # ~79.4 deg heroic skyward salute!
-    vic_p["world_rots"]["upperarm_r"] = (-12.0, 46.0, -8.0)
+    z_tgt = Vector((0.14, -0.04, 0.989)).normalized()  # ~81.6 deg proud skyward salute!
+    vic_p["world_rots"]["upperarm_r"] = (-18.0, 68.0, -10.0)
     vic_p["world_rots"].pop("lowerarm_r", None)
     vic_p["local_rots"].pop("lowerarm_r", None)
     vic_p["world_rots"].pop("hand_r", None)
@@ -1334,7 +1390,6 @@ def main() -> None:
     m_la_rest3 = arm_obj.data.bones["lowerarm_r"].matrix_local.to_3x3().normalized()
     m_hr_rest3 = arm_obj.data.bones["hand_r"].matrix_local.to_3x3().normalized()
     m_la_to_hr_rest = m_la_rest3.inverted() @ m_hr_rest3
-    # Roll-independent anatomical forearm & hand directions in bone-local rest space!
     fa_rest_world = (arm_obj.data.bones["hand_r"].head_local - arm_obj.data.bones["lowerarm_r"].head_local).normalized()
     fa_local_dir = (m_la_rest3.inverted() @ fa_rest_world).normalized()
     hr_rest_world = (arm_obj.data.bones["middle_01_r"].head_local - arm_obj.data.bones["hand_r"].head_local).normalized()
@@ -1351,8 +1406,8 @@ def main() -> None:
         m_la_tgt = m_hr_tgt @ m_la_to_hr_rest.inverted()
         fa_dir = (m_la_tgt @ fa_local_dir).normalized()
         ang_from_rest = math.degrees(m_la_zero.to_quaternion().rotation_difference(m_la_tgt.to_quaternion()).angle)
-        # Strictly require rising forearm (fa_dir.z > +0.18!) pointing outward (-X)
-        penalty = (0.0 if fa_dir.z > 0.18 else 200.0) + (0.0 if fa_dir.x < -0.35 else 200.0)
+        # Strictly require high-rising forearm (fa_dir.z > +0.42!) pointing outward-upward!
+        penalty = (0.0 if fa_dir.z > 0.42 else 200.0) + (0.0 if fa_dir.x < -0.25 else 200.0)
         sc = ang_from_rest + penalty
         if sc < best_score:
             best_score = sc
@@ -1460,8 +1515,27 @@ def main() -> None:
     mcb.apply_pose_board_safe(arm_obj, idle_a, body_obj)
     _place_props_for_current_pose(arm_obj, sm_objs["Sword"], sm_objs["Shield"], rel_mats)
     sh_verts, sh_bvh = _eval_world_bvh(sm_objs["Shield"])
+    sw_verts_idle, sw_bvh = _eval_world_bvh(sm_objs["Sword"])
     ar_verts, ar_bvh = _eval_world_bvh(sk_objs["Armor"])
     cl_verts, cl_bvh = _eval_world_bvh(sk_objs["Cloak"])
+
+    # V3 HARD CHECK: Right thumb polygons vs SM_Beowulf_Sword BVH (0 overlaps required!)
+    thumb_r_vg_ids = {vg.index for vg in body_obj.vertex_groups if vg.name in ("thumb_01_r", "thumb_02_r", "thumb_03_r")}
+    thumb_r_vset = {v.index for v in body_obj.data.vertices if any(g.group in thumb_r_vg_ids and g.weight > 0.30 for g in v.groups)}
+    deps_th = bpy.context.evaluated_depsgraph_get()
+    ev_bd = body_obj.evaluated_get(deps_th)
+    me_bd = ev_bd.to_mesh()
+    mw_bd = ev_bd.matrix_world
+    bd_verts = [mw_bd @ v.co for v in me_bd.vertices]
+    th_polys = [tuple(p.vertices) for p in me_bd.polygons if any(vi in thumb_r_vset for vi in p.vertices)]
+    ev_bd.to_mesh_clear()
+    th_bvh = BVHTree.FromPolygons(bd_verts, th_polys)
+    right_thumb_vs_sword_overlaps = len(th_bvh.overlap(sw_bvh))
+
+    sw_idle_m = sm_objs["Sword"].matrix_world
+    idle_blade_dir = ((sw_idle_m @ Vector((0.0, 0.0, 0.90))) - (sw_idle_m @ Vector((0.0, 0.0, 0.0)))).normalized()
+    idle_sword_tilt_deg = math.degrees(math.acos(max(-1.0, min(1.0, idle_blade_dir.z))))
+
     # Check Shield vs Armor (left trouser z < 1.10) & vs Cloak
     sh_ar_overlaps = len(sh_bvh.overlap(ar_bvh))
     sh_cl_overlaps = len(sh_bvh.overlap(cl_bvh))
@@ -1479,7 +1553,11 @@ def main() -> None:
     mcb.apply_pose_board_safe(arm_obj, death_p, body_obj)
     _place_props_for_current_pose(arm_obj, sm_objs["Sword"], sm_objs["Shield"], rel_mats)
     sh_death_verts, _ = _eval_world_bvh(sm_objs["Shield"])
+    sw_death_verts, _ = _eval_world_bvh(sm_objs["Sword"])
+    ar_death_verts, _ = _eval_world_bvh(sk_objs["Armor"])
     death_shield_min_z = min(v.z for v in sh_death_verts)
+    death_sword_min_z  = min(v.z for v in sw_death_verts)
+    death_max_r_m      = max(math.hypot(v.x, v.y) for v in ar_death_verts if v.z < 0.25)
 
     mcb.apply_pose_board_safe(arm_obj, vic_p, body_obj)
     _place_props_for_current_pose(arm_obj, sm_objs["Sword"], sm_objs["Shield"], rel_mats)
@@ -1537,6 +1615,7 @@ def main() -> None:
 
     death_trou_skirt_overlaps = _count_trouser_skirt_overlaps(death_p)
     lunge_trou_skirt_overlaps = _count_trouser_skirt_overlaps(lunge_hit)
+    block_trou_skirt_overlaps = _count_trouser_skirt_overlaps(blk_p)
 
     mcb.apply_pose_board_safe(arm_obj, lunge_hit, body_obj)
     _place_props_for_current_pose(arm_obj, sm_objs["Sword"], sm_objs["Shield"], rel_mats)
@@ -1544,6 +1623,9 @@ def main() -> None:
     lunge_flat_dir = (sw_lm.to_3x3() @ Vector((1.0, 0.0, 0.0))).normalized()
 
     pose_diag = {
+        "right_thumb_vs_sword_overlaps": right_thumb_vs_sword_overlaps,
+        "idle_sword_tilt_from_vertical_deg": round(idle_sword_tilt_deg, 2),
+        "idle_blade_dir": [round(c, 3) for c in idle_blade_dir],
         "idle_shield_vs_armor_bvh_overlaps": sh_ar_overlaps,
         "idle_shield_vs_cloak_bvh_overlaps": sh_cl_overlaps,
         "idle_min_shield_to_trouser_mm": round(min_sh_trouser * 1000.0, 2),
@@ -1551,8 +1633,11 @@ def main() -> None:
         "hand_l_max_x_in_shield_m": round(max_hand_x_in_shield, 4),
         "hand_l_front_boss_protrusion_mm": round(boss_protrusion_mm, 2),
         "death_shield_min_z_mm": round(death_shield_min_z * 1000.0, 2),
+        "death_sword_min_z_mm": round(death_sword_min_z * 1000.0, 2),
+        "death_max_foot_knee_r_m": round(death_max_r_m, 4),
         "death_trouser_vs_skirt_overlaps": death_trou_skirt_overlaps,
         "lunge_trouser_vs_skirt_overlaps": lunge_trou_skirt_overlaps,
+        "block_trouser_vs_skirt_overlaps": block_trou_skirt_overlaps,
         "victory_shoulder_r_z_m": round(vic_shoulder_r_z, 4),
         "victory_elbow_r_z_m": round(vic_elbow_r_z, 4),
         "victory_wrist_r_z_m": round(vic_wrist_r_z, 4),
@@ -1649,8 +1734,8 @@ def main() -> None:
         default=-0.0105,
     )
     bracer_profile = {
-        "hero_version": "V2_MetaHuman",
-        "frame": "SM_Beowulf_Shield local coordinates (meters, Idle F1 pose)",
+        "hero_version": "V3_MetaHuman",
+        "frame": "SM_Beowulf_Shield local coordinates (meters, V3 straight-wrist Idle F1 pose)",
         "forearm_bone_in_shield": {
             "elbow_head_m": [round(v, 5) for v in fa_head_sh],
             "wrist_head_m": [round(v, 5) for v in fa_tail_sh],
@@ -1669,19 +1754,19 @@ def main() -> None:
             "center_xy_m": [round(cx_strap, 5), round(cy_strap, 5)],
             "x_range_m": [round(min(p.x for p in strap_pts), 5), round(max(p.x for p in strap_pts), 5)],
             "y_range_m": [round(min(p.y for p in strap_pts), 5), round(max(p.y for p in strap_pts), 5)],
-            "recommended_strap_inner_apex_x_m": round(min(p.x for p in strap_pts) - 0.0025, 5),
-            "recommended_strap_y_min_m": round(min(p.y for p in strap_pts) - 0.0025, 5),
-            "recommended_strap_y_max_m": round(max(p.y for p in strap_pts) + 0.0025, 5),
-            "recommended_rivet_y_m": [round(min(p.y for p in strap_pts) - 0.022, 4),
-                                      round(max(p.y for p in strap_pts) + 0.022, 4)],
-            "clearance_notes": "V2 muscular MetaHuman forearm bracer (r ~ 55-71mm). Keep porpax inner face >= +2.5mm outside bracer_min_x_outer_m (0.0mm clip!) and within <= 3.5mm of bracer sides, tapering cleanly to hammered rivets anchored on the wooden backing batten.",
+            "recommended_strap_inner_apex_x_m": round(min(p.x for p in strap_pts) - 0.0018, 5),
+            "recommended_strap_y_min_m": round(min(p.y for p in strap_pts) - 0.0018, 5),
+            "recommended_strap_y_max_m": round(max(p.y for p in strap_pts) + 0.0018, 5),
+            "recommended_rivet_y_m": [round(min(p.y for p in strap_pts) - 0.018, 4),
+                                      round(max(p.y for p in strap_pts) + 0.018, 4)],
+            "clearance_notes": "V3 straight-wrist chiseled MetaHuman forearm bracer. Hug the porpax leather strap FLUSH & SNUG (+1.0..+2.8mm clearance all the way around, tapering cleanly straight to the upper/lower hammered rivets on the wooden backing batten with ZERO floating diagonal gap and 0 BVH overlaps!).",
         },
         "z_slices": z_slices,
         "arch_profile_by_y": arch_profile_y,
         "polar_profile_24bins_deg_0_posY_90_negX": polar_bins,
     }
-    (ASM_DIR / "porpax_bracer_profile_v2.json").write_text(json.dumps(bracer_profile, indent=2), encoding="utf-8")
-    print(f"  [PorpaxProfileV2] Saved {ASM_DIR / 'porpax_bracer_profile_v2.json'} | strap_band X={bracer_profile['strap_band_bracer_summary']['x_range_m']} Y={bracer_profile['strap_band_bracer_summary']['y_range_m']} overlaps={sh_ar_overlaps}", flush=True)
+    (ASM_DIR / "porpax_bracer_profile_v3.json").write_text(json.dumps(bracer_profile, indent=2), encoding="utf-8")
+    print(f"  [PorpaxProfileV3] Saved {ASM_DIR / 'porpax_bracer_profile_v3.json'} | strap_band X={bracer_profile['strap_band_bracer_summary']['x_range_m']} Y={bracer_profile['strap_band_bracer_summary']['y_range_m']} overlaps={sh_ar_overlaps}", flush=True)
 
     # 9. Render Blender Cycles 8-Panel Grip & Pose Sanity Check BEFORE centimeter conversion!
     sanity_path = RENDER_DIR / "blender_grip_and_poses_check.png"

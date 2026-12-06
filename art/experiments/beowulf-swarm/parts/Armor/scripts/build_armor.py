@@ -233,18 +233,30 @@ for v in bm.verts:
     dom = body.dom[v[bidx]]
     if z > 1.56 or dom.startswith("upperarm"):
         continue
-    w = 0.96 * min(1.0, (1.56 - z) / 0.055)
+    w = 0.94 * min(1.0, (1.56 - z) / 0.055)
     yc = yc_at(z)
     x, y = v.co.x, v.co.y - yc
     th = math.atan2(x, -y)
     r = math.hypot(x, y)
-    # Broad muscular barrel chest + filled-out waist so chainmail hangs heroically like heavy byrnie
-    chest_pad = 0.0050 * math.sin(math.pi * max(0.0, min(1.0, (z - 1.24) / 0.28))) if y < -0.02 else 0.0
-    waist_t = max(0.0, min(1.0, (1.38 - z) / 0.30))
-    waist_pad = 0.020 * (waist_t ** 0.85) * (0.88 + 0.12 * abs(math.sin(th)))
-    rh = torso_hull_r(z, th) + 0.0135 + chest_pad + waist_pad
+    # V3 Muscular pectoral contour + athletic V-taper waist CINCH tightly under the wide Norse belt!
+    # Subtle sculpted pectoral relief (z=1.28..1.49) dipping gently along central sternum cleft
+    pec_z = math.sin(math.pi * max(0.0, min(1.0, (z - 1.27) / 0.22))) if y < -0.02 else 0.0
+    pec_x = math.sin(math.pi * max(0.0, min(1.0, (abs(x) - 0.015) / 0.17)))
+    chest_pad = 0.0068 * pec_z * pec_x - 0.0025 * pec_z * max(0.0, 1.0 - abs(x) / 0.045)
+    # Slight cloth blousing just above the belt (z=1.16..1.27) with crisp vertical cinch gathers
+    blouse_env = math.sin(math.pi * max(0.0, min(1.0, (z - 1.150) / 0.125)))
+    blouse_pad = blouse_env * (0.0075 + 0.0062 * (1.0 - 2.0 * (abs(math.sin(3.5 * th + 0.35)) ** 0.72)))
+    # Tight waist cinch right under the wide Norse belt (z=1.06..1.16) — athletic V-taper!
+    cinch_env = math.sin(math.pi * max(0.0, min(1.0, (z - 1.045) / 0.135)))
+    base_off = 0.0124 - 0.0044 * cinch_env
+    rh = torso_hull_r(z, th) + base_off + chest_pad + blouse_pad
     if rh > r:
         nr = r + (rh - r) * w
+        v.co.x = math.sin(th) * nr
+        v.co.y = yc - math.cos(th) * nr
+    elif cinch_env > 0.15:
+        # Gently pull waist vertices inward toward the tight cinched profile (still >= 8.5mm outside Layer_0_Body!)
+        nr = r + (rh - r) * (0.55 * cinch_env)
         v.co.x = math.sin(th) * nr
         v.co.y = yc - math.cos(th) * nr
 
@@ -314,23 +326,27 @@ PB.add(tv, tf, tu, M_MAIL, "hauberk_torso")
 torso_bvh = AL.bvh_from_lists(tv, tf)
 bm.free()
 
-# ============================================================================== 2. SPLIT KNEE-LENGTH MAIL SKIRT (69cm thighs clearance!)
+# ============================================================================== 2. SPLIT KNEE-LENGTH MAIL SKIRT (V3: Cinched Waist + Bold 3D Gravity Pleats + Front-Thigh Pose Clearance!)
 Z_TOP, Z_HEM, Z_SPLIT = 1.115, 0.720, 0.925
-NR, NC = 13, 48
+NR, NC = 16, 52
 zs = [Z_TOP - (Z_TOP - Z_HEM) * i / (NR - 1) for i in range(NR)]
 skirt_R = []
 prev = None
 for i, z in enumerate(zs):
     h = body_hull_at(z)
     k = (Z_TOP - z) / (Z_TOP - Z_HEM)
-    # Generous clearance over the massive 69cm MetaHuman thighs + heroic A-line war-skirt flare!
-    off = 0.032 + 0.048 * (k ** 0.88)
+    # V3: Tightly cinched right under the belt (z=1.115..1.04), then blooming naturally over 69cm thighs!
+    cinch_k = max(0.0, 1.0 - k / 0.22)
+    off = 0.018 + 0.056 * (k ** 1.08) - 0.004 * cinch_k
     row = []
     for j in range(NC):
         th = 2 * math.pi * j / NC
-        r = hull_r(h, th) + off
-        if prev is not None:
-            r = max(r, prev[j] + (0.0028 if k > 0.10 else 0.0))
+        # Extra +10mm front-thigh clearance below z=0.96 so LungeAttack & DefenseBlock have ZERO trouser-vs-skirt clip!
+        front_arc = max(0.0, math.cos(th)) ** 1.35
+        pose_clr = 0.0115 * front_arc * max(0.0, min(1.0, (0.97 - z) / 0.18))
+        r = hull_r(h, th) + off + pose_clr
+        if prev is not None and k > 0.16:
+            r = max(r, prev[j] + 0.0020)
         row.append(r)
     row = smooth_ring_r(row, 2)
     prev = row
@@ -338,9 +354,22 @@ for i, z in enumerate(zs):
 
 
 def skirt_fold(th: float, z: float) -> float:
+    """Bold 3D asymmetric vertical pleated gravity folds cascading down from belt cinch to hem (ZERO rigid cone!)."""
     k = max(0.0, (Z_TOP - z) / (Z_TOP - Z_HEM))
-    A = 0.0062 * (k ** 1.35)
-    return A * (0.65 * math.cos(6 * th) + 0.35 * math.cos(10 * th))
+    # Ramp up boldly right below the belt bottom (z < 1.06), peaking at 22-26mm trough-to-crest at hem!
+    env = (max(0.0, (k - 0.06) / 0.94)) ** 1.05
+    # Outward front-thigh bias so deep troughs never pinch into thighs during LungeAttack/DefenseBlock
+    front_bias = 0.0105 * env * (max(0.0, math.cos(th)) ** 1.35)
+    # Sharp pinched gravity valleys + broad draped columns (reads unmistakably in 0-deg, 3/4, 180-deg & 55-deg views!)
+    col_a = 1.0 - 2.0 * (abs(math.sin(2.5 * th + 0.28)) ** 0.64)
+    col_b = 1.0 - 2.0 * (abs(math.sin(4.0 * th - 0.55)) ** 0.70)
+    col_c = math.cos(9.0 * th + 1.05)
+    return front_bias + 0.0225 * env * (0.52 * col_a + 0.34 * col_b + 0.14 * col_c)
+
+
+def skirt_hem_dz(th: float) -> float:
+    """Organic vertical hem undulation (+/- 7mm) synced to the draped vertical pleats (zero stiff hula-hoop!)."""
+    return 0.0072 * (0.58 * math.cos(5.0 * th + 0.56) + 0.42 * math.cos(8.0 * th - 1.10))
 
 
 def skirt_radius(th: float, z: float) -> float:
@@ -362,6 +391,7 @@ idx = [[None] * (NC + 1) for _ in range(NR)]
 for i, z in enumerate(zs):
     yc = yc_at(z)
     open_row = z < Z_SPLIT - 1e-6
+    hem_w = max(0.0, (Z_TOP - z) / (Z_TOP - Z_HEM)) ** 1.6
     for j in range(NC + 1):
         if j == NC and not open_row:
             idx[i][j] = idx[i][0]
@@ -375,8 +405,9 @@ for i, z in enumerate(zs):
             elif j == NC:
                 th -= g / r
         r += skirt_fold(th, z)
-        p = Vector((0, yc, z)) + dir_xy(th) * r
-        p = body.push_out(p, 0.012)
+        z_pt = z + skirt_hem_dz(th) * hem_w
+        p = Vector((0, yc, z_pt)) + dir_xy(th) * r
+        p = body.push_out(p, 0.015)
         idx[i][j] = len(sk_verts)
         sk_verts.append(p)
 
@@ -464,11 +495,12 @@ for kind, pts, _ in loop_info:
         path = AL.smooth_path(AL.resample_path(pts, 0.020, closed=True), 4, closed=True)
         trim_geo.append(add_trim(path, True, torso_bvh, f"trim_{kind}", T=0.0056, W=0.038))
 
-# Dead-level 360-deg hem trim (horizontal normals + vertical +Z binormals, zero twist/step at x=0!)
+# Draped 360-deg hem trim following the organic pleated Z-undulation of the mail skirt!
 hem = AL.resample_path([sk_verts[idx[NR - 1][j]] for j in range(NC + 1)], 0.022, closed=False)
 yc_hem = yc_at(Z_HEM)
 for p in hem:
-    p.z = Z_HEM
+    th_p = math.atan2(p.x, -(p.y - yc_hem))
+    p.z = Z_HEM + skirt_hem_dz(th_p)
 hem_N = [Vector((p.x, p.y - yc_hem, 0.0)).normalized() for p in hem]
 hem_B = [Vector((0.0, 0.0, 1.0)) for _ in hem]
 W_hem, T_hem, E_hem = 0.044, 0.0058, 0.004
@@ -835,22 +867,23 @@ def front_path(x, z0, z1, step=0.018):
 
 tongue_geo = []
 tongue_specs = [
-    (0.000, 1.068, 0.842, 0.045, "tongue_center"),
-    (0.096, 1.068, 0.865, 0.038, "tongue_left"),
+    (0.000, 1.058, 0.842, 0.045, "tongue_center"),
+    (0.096, 1.058, 0.865, 0.038, "tongue_left"),
 ]
 for (x, z0, zend, w, tag) in tongue_specs:
     pth = AL.smooth_path(AL.resample_path(front_path(x, z0, zend), 0.018, False), 3, False)
+    # V3 POSE CLEARANCE: push both hanging belt tongues +10-12mm proud outside the pleated mail skirt!
     if abs(x) < 0.02:
         m = len(pth)
         verts, faces, uvs = [], [], []
         U = [0.0]
         for i in range(1, m):
             U.append(U[-1] + (pth[i] - pth[i - 1]).length)
-        th = 0.0046
+        th = 0.0052
         Vp = [0.0, w, w + th, 2 * w + th, 2 * w + 2 * th]
         for i, p in enumerate(pth):
-            fwd = 0.0060 * (i / max(1, m - 1))
-            for (sx_o, sy_o) in ((-w / 2, -0.0072 - fwd), (w / 2, -0.0072 - fwd), (w / 2, -0.0026 - fwd), (-w / 2, -0.0026 - fwd)):
+            fwd = 0.0095 + 0.0075 * (i / max(1, m - 1))
+            for (sx_o, sy_o) in ((-w / 2, -0.0052 - fwd), (w / 2, -0.0052 - fwd), (w / 2, -fwd), (-w / 2, -fwd)):
                 verts.append(Vector((p.x + sx_o, p.y + sy_o, p.z)))
         for i in range(m - 1):
             for j in range(4):
@@ -864,7 +897,7 @@ for (x, z0, zend, w, tag) in tongue_specs:
         PB.add(verts, faces, uvs, M_BELT, tag)
         g = (verts, faces)
     else:
-        g = ribbon(pth, ride_belt_area, w, 0.0058, 0.0014, M_BELT, tag, ride_bvh=ride_belt_area)
+        g = ribbon(pth, ride_belt_area, w, 0.0145, 0.0092, M_BELT, tag, ride_bvh=ride_belt_area)
     tongue_geo.append((pth, w, tag, g))
 
 
@@ -905,10 +938,11 @@ ride_with_tongues = union_bvh(extra=[g for (_, _, _, g) in tongue_geo])
 for (pth, w, tag, _) in tongue_geo:
     p_end = pth[-1]
     _, n, _, _ = ride_belt_area.find_nearest(p_end)
-    extra_f = 0.0
     if abs(p_end.x) < 0.02:
         n = Vector((0.0, -1.0, 0.0))
-        extra_f = 0.0065
+        extra_f = 0.0155
+    else:
+        extra_f = 0.0085
     t_down = Vector((0, 0, -1))
     t_down = (t_down - n * t_down.dot(n)).normalized()
     b = n.cross(t_down).normalized()
@@ -924,20 +958,20 @@ for k in range(9):
     if loc is not None:
         frog_pts.append(loc)
 frog_pts = AL.smooth_path(AL.resample_path(frog_pts, 0.018, False), 3, False)
-ribbon(frog_pts, ride_belt_area, 0.034, 0.0056, 0.0014, M_BELT, "frog_strap", ride_bvh=ride_belt_area)
+ribbon(frog_pts, ride_belt_area, 0.034, 0.0125, 0.0075, M_BELT, "frog_strap", ride_bvh=ride_belt_area)
 if len(frog_pts) >= 5:
     fp = frog_pts[4]
     ft = (frog_pts[5] - frog_pts[3]).normalized()
     _, fn, _, _ = ride_belt_area.find_nearest(fp)
-    add_box_on_surface(fp + fn * 0.0048, ft, fn, 0.017, 0.040, 0.0052, M_GOLD, "frog_clasp")
+    add_box_on_surface(fp + fn * 0.0115, ft, fn, 0.017, 0.040, 0.0052, M_GOLD, "frog_clasp")
 
-# ============================================================================== 8. BEEFY LACED FOREARM BRACERS (37.5cm forearms + bracer_fit_meta.json!)
+# ============================================================================== 8. BEEFY LACED FOREARM BRACERS (V3 chiseled 37.5cm forearms + CLEAN wrist rims + bracer_fit_meta.json!)
 def arm_section_accept(side):
     sx = 1.0 if side == "l" else -1.0
     return lambda loc: loc.x * sx > 0.28
 
 
-bracer_meta = {"hero_version": "V2_MetaHuman", "units": "meters"}
+bracer_meta = {"hero_version": "V3_MetaHuman", "units": "meters"}
 for side in ("l", "r"):
     E, W = LM[f"elbow_{side}"], LM[f"wrist_{side}"]
     arm_vec = W - E
@@ -945,28 +979,45 @@ for side in ("l", "r"):
     a = arm_vec.normalized()
     u0 = Vector((0, 0, 1))
     u0 = (u0 - a * u0.dot(a)).normalized()
-    # Tightly sculpted around thick 37.5cm forearms (t = 0.35..0.92), leaving muscular upper forearm/elbow exposed!
-    ts = [0.35, 0.365] + [0.39 + (0.90 - 0.39) * k / 7 for k in range(8)] + [0.915, 0.925]
-    offs = [0.0022, 0.0068] + [0.0074] * 8 + [0.0068, 0.0022]
+    # V3: Clean uniform beveled rims (>= 5.2mm) so body.push_out NEVER pinches a dark triangular wrist sliver!
+    ts = [0.355, 0.375] + [0.405 + (0.875 - 0.405) * k / 7 for k in range(8)] + [0.895, 0.910]
+    offs = [0.0052, 0.0080] + [0.0084] * 8 + [0.0080, 0.0052]
     centers = [E + arm_vec * t for t in ts]
     fr = AL.frames_along(centers, u0)
     NCW = 18
     rows, cens = [], []
     for c, (_, u, v), off in zip(centers, fr, offs):
         c2, hull = AL.section_hull(body.bvh0, c, u, v, n_rays=44, max_ray=0.16, accept=arm_section_accept(side))
+        rs_b = smooth_ring_r([AL.ray_polygon(hull, 2 * math.pi * j / NCW) + off for j in range(NCW)], 1)
         row = []
         for j in range(NCW):
             ang = 2 * math.pi * j / NCW
-            r = AL.ray_polygon(hull, ang) + off
-            row.append(body.push_out(c2 + (u * math.cos(ang) + v * math.sin(ang)) * r, 0.0045))
+            row.append(body.push_out(c2 + (u * math.cos(ang) + v * math.sin(ang)) * rs_b[j], 0.0045))
         rows.append(row)
         cens.append((c2, u, v))
     wv, wf, wu = AL.loft_grid(rows, closed=True)
     PB.add(wv, wf, wu, M_WRAP, f"wrap_base_{side}")
     base_bvh = AL.bvh_from_lists(wv, wf)
 
-    hel_geo = []
-    for hk, (ph, turns, lo, li) in enumerate(((0.0, 2.0, 0.0048, 0.0008), (math.pi, -2.0, 0.0068, 0.0012))):
+    # Crisp proximal & distal closed leather cuff rings strictly inside wrap_base -> razor-clean wrist silhouette!
+    cuff_rings = []
+    for ci_idx, (t_cuff, tag_c) in enumerate(((0.390, "cuff_prox"), (0.875, "cuff_dist"))):
+        c_cf = E + arm_vec * t_cuff
+        k_cf = 1 if ci_idx == 0 else len(cens) - 2
+        _, u_cf, v_cf = cens[k_cf]
+        c_pth = []
+        for j in range(NCW):
+            ang = 2 * math.pi * j / NCW
+            d = u_cf * math.cos(ang) + v_cf * math.sin(ang)
+            loc, _, _, _ = base_bvh.ray_cast(c_cf, d, 0.16)
+            if loc is not None:
+                c_pth.append(loc)
+        if len(c_pth) >= 8:
+            cuff_rings.append(ribbon(c_pth, base_bvh, 0.017, 0.0048, 0.0006, M_BELT, f"wrap_{tag_c}_{side}", closed=True, ride_bvh=base_bvh))
+
+    # Helical straps strictly INSIDE t = 0.43..0.83 so ends NEVER overhang the wrist rim!
+    hel_geo = list(cuff_rings)
+    for hk, (ph, turns, lo, li) in enumerate(((0.0, 1.85, 0.0048, 0.0008), (math.pi, -1.85, 0.0068, 0.0012))):
         ride = base_bvh
         if hk == 1:
             vs, fs = list(wv), list(wf)
@@ -976,18 +1027,18 @@ for side in ("l", "r"):
                 fs.extend(tuple(b0 + i for i in ff) for ff in hf)
             ride = AL.bvh_from_lists(vs, fs)
         path = []
-        NS = 28
+        NS = 24
         for s in range(NS + 1):
-            t = 0.39 + (0.90 - 0.39) * s / NS
+            t = 0.43 + (0.83 - 0.43) * s / NS
             c = E + arm_vec * t
             ang = ph + 2 * math.pi * turns * s / NS
-            k = min(len(cens) - 2, max(0, int((t - 0.39) / ((0.90 - 0.39) / 7)) + 2))
+            k = min(len(cens) - 2, max(1, int((t - 0.405) / ((0.875 - 0.405) / 7)) + 2))
             _, u, v = cens[k]
             d = u * math.cos(ang) + v * math.sin(ang)
             loc, _, _, _ = base_bvh.ray_cast(c, d, 0.16)
             if loc is not None:
                 path.append(loc)
-        g = ribbon(path, base_bvh, 0.021, lo, li, M_BELT if hk == 1 else M_WRAP, f"wrap_strap_{side}{hk}", ride_bvh=ride)
+        g = ribbon(path, base_bvh, 0.020, lo, li, M_BELT if hk == 1 else M_WRAP, f"wrap_strap_{side}{hk}", ride_bvh=ride)
         hel_geo.append(g)
 
     # Record exact bracer outer center & radius (including criss-cross straps!) for Wave 4 porpax fit!
@@ -1043,18 +1094,19 @@ for side, sx in (("l", 1.0), ("r", -1.0)):
         u, v = Vector((sx, 0, 0)), Vector((0, -1, 0))
         c2, hull = AL.section_hull(body.bvh0, c, u, v, n_rays=48, max_ray=0.22, accept=leg_accept(sx))
         if z >= 0.78:
-            off = 0.014
+            off = 0.012
         elif z >= 0.70:
             t = (0.78 - z) / 0.08
-            off = 0.014 + 0.026 * (t * t * (3 - 2 * t))
-        elif z >= 0.49:
-            t = (0.70 - z) / 0.21
-            off = 0.040 + 0.012 * math.sin(math.pi * (t ** 0.78))
-        elif z >= 0.45:
-            t = (0.49 - z) / 0.04
-            off = 0.040 - 0.031 * (t * t * (3 - 2 * t))
+            off = 0.012 + 0.024 * (t * t * (3 - 2 * t))
+        elif z >= 0.50:
+            # Baggy Rus wool blousing above the knee tuck (heavier drape lower near knee!)
+            t = (0.70 - z) / 0.20
+            off = 0.036 + 0.016 * math.sin(math.pi * (t ** 0.72))
+        elif z >= 0.455:
+            t = (0.50 - z) / 0.045
+            off = 0.036 - 0.028 * (t * t * (3 - 2 * t))
         else:
-            off = 0.009
+            off = 0.008
 
         raw_r = []
         for j in range(NC_T):
@@ -1064,34 +1116,39 @@ for side, sx in (("l", 1.0), ("r", -1.0)):
             inner = max(0.0, -d.x * sx)
             # Keep clean inner-thigh clearance so thick 69cm MetaHuman thighs NEVER collide at x=0!
             o = off * (1.0 - 0.65 * inner)
-            rear_atten = 0.45 if d.y > 0.15 else 1.0
-            env = math.sin(math.pi * max(0.0, min(1.0, (0.82 - z) / 0.36)))
-            diag_fold = 0.0105 * env * rear_atten * (
-                0.70 * math.sin(3 * ang + 9.5 * z + (0.0 if sx > 0 else 1.8))
-                + 0.30 * math.sin(2 * ang - 7.0 * z + 0.9)
-            )
+            rear_atten = 0.55 if d.y > 0.15 else 1.0
+            env = math.sin(math.pi * max(0.0, min(1.0, (0.81 - z) / 0.36)))
+            # V3 Deep sculpted diagonal inner-to-outer wool fabric creases with sharp pinched valleys (ZERO smooth balloons!)
+            ph_a = 3.0 * ang + 12.5 * z + (0.0 if sx > 0 else 1.6)
+            ph_b = 2.0 * ang - 9.5 * z + (0.8 if sx > 0 else 2.2)
+            # Sharp pinched crease trough: positive broad ridges, deep crisp V-troughs!
+            ridge_a = 1.0 - 2.0 * (abs(math.sin(ph_a * 0.5)) ** 0.65)
+            ridge_b = 1.0 - 2.0 * (abs(math.sin(ph_b * 0.5)) ** 0.75)
+            diag_fold = 0.0155 * env * rear_atten * (0.68 * ridge_a + 0.32 * ridge_b)
+            # Crisp baggy horizontal knee-tuck gathers overhanging the boot fur cuff (z = 0.475..0.67)
             gather = 0.0
             if 0.475 < z < 0.68:
                 g_env = math.sin(math.pi * (z - 0.475) / 0.205)
-                phase = (z - 0.48) * 2 * math.pi / 0.060 + 0.65 * math.sin(ang + 0.4 * sx)
-                gather = 0.0100 * g_env * (0.65 + 0.35 * rear_atten) * math.sin(phase)
-            r = max(r_h + 0.0055, r_h + o + diag_fold + gather)
+                phase = (z - 0.48) * 2 * math.pi / 0.052 + 0.85 * math.sin(ang + 0.45 * sx)
+                g_sharp = 1.0 - 2.0 * (abs(math.sin(phase * 0.5)) ** 0.68)
+                gather = 0.0150 * g_env * (0.72 + 0.28 * rear_atten) * g_sharp
+            r = max(r_h + 0.0045, r_h + o + diag_fold + gather)
             raw_r.append((d, r, r_h))
-        rs_sm = smooth_ring_r([x[1] for x in raw_r], 2)
+        rs_sm = smooth_ring_r([x[1] for x in raw_r], 1)
         row = []
         yc_z = yc_at(z)
         for (d, _, r_h), r in zip(raw_r, rs_sm):
             # On the inner thigh (where massive 69cm MetaHuman thighs nearly touch), clamp radius cleanly
-            # so neither trouser tube ever crosses into the opposite leg!
             if -d.x * sx > 0.65 and z > 0.66:
                 r = min(r, r_h + 0.0022)
             p = c2 + d * max(r_h + 0.0020, r)
             if p.x * sx < 0.0015:
                 p.x = 0.0015 * sx
-            if z >= Z_HEM - 0.006:
+            if z >= Z_HEM - 0.012:
                 dxy = Vector((p.x, p.y - yc_z, 0))
                 ths = math.atan2(dxy.x, -dxy.y)
-                rs_lim = skirt_radius(ths, z) - 0.0095 - abs(skirt_fold(ths, z))
+                # Keep >= 13mm strictly inside mail skirt above hem so LungeAttack & DefenseBlock have ZERO overlap!
+                rs_lim = skirt_radius(ths, z) - 0.0135 - max(0.0, -skirt_fold(ths, z))
                 if dxy.length > rs_lim:
                     q = Vector((0, yc_z, z)) + dxy.normalized() * rs_lim
                     p = q if (q - c2).length > r_h + 0.0020 else c2 + d * (r_h + 0.0020)
@@ -1099,18 +1156,18 @@ for side, sx in (("l", 1.0), ("r", -1.0)):
                 p = body.push_out(p, 0.0018)
             row.append(p)
         rows.append(row)
-    for _ in range(2):
-        new_rows = [rows[0]]
-        for i in range(1, len(rows) - 1):
-            nr = []
-            for j in range(NC_T):
-                p = rows[i][j] * 0.62 + (rows[i - 1][j] + rows[i + 1][j]) * 0.19
-                for _ in range(3):
-                    p = body.push_out(p, 0.0018)
-                nr.append(p)
-            new_rows.append(nr)
-        new_rows.append(rows[-1])
-        rows = new_rows
+    # Single light vertical pass (0.84/0.08) so sculpted wool creases stay RAZOR CRISP instead of ballooning!
+    new_rows = [rows[0]]
+    for i in range(1, len(rows) - 1):
+        nr = []
+        for j in range(NC_T):
+            p = rows[i][j] * 0.84 + (rows[i - 1][j] + rows[i + 1][j]) * 0.08
+            for _ in range(3):
+                p = body.push_out(p, 0.0018)
+            nr.append(p)
+        new_rows.append(nr)
+    new_rows.append(rows[-1])
+    rows = new_rows
     tv_, tf_, tu_ = AL.loft_grid(rows, closed=True)
     PB.add(tv_, tf_, tu_, M_WOOL, f"trousers_{side}")
 
@@ -1159,12 +1216,18 @@ for side, sx in (("l", 1.0), ("r", -1.0)):
         elif z < 0.075:
             off = 0.0115
         else:
-            off = 0.0115 + 0.0014 * math.sin(z * 2 * math.pi / 0.048) * (1.0 if 0.10 < z < 0.22 else 0.0)
+            # V3: Crisp horizontal leather ankle flex creases (z = 0.085..0.220) matching beowulf-side.png!
+            flex_env = math.sin(math.pi * max(0.0, min(1.0, (z - 0.082) / 0.145)))
+            off = 0.0118 + 0.0046 * flex_env * math.sin((z - 0.082) * 2 * math.pi / 0.036)
 
         rs = []
         for j in range(NCB):
             ang = 2 * math.pi * j / NCB
             r = AL.ray_polygon(hl, ang) + off
+            # Pronounced front/side ankle flex crease ridges (dampened slightly at straight Achilles back)
+            if 0.085 < z < 0.215:
+                front_w = 0.45 + 0.55 * max(0.0, -math.sin(ang))
+                r += 0.0022 * front_w * math.sin((z - 0.085) * 2 * math.pi / 0.032 + 0.4 * math.cos(ang))
             if z <= 0.082 and math.sin(ang) > 0.0:
                 heel_prof = math.sin(ang) ** 1.35
                 heel_add = 0.0068 if k <= 2 else (0.0046 * max(0.0, 1.0 - (z - 0.018) / 0.070))
@@ -1273,7 +1336,7 @@ for side, sx in (("l", 1.0), ("r", -1.0)):
     PB.add(bvv, bff, buu, M_BELT, f"boot_{side}")
     boot_bvh = AL.bvh_from_lists(bvv, bff)
 
-    # Diagonal instep straps
+    # Diagonal instep straps (V3: thicker proud leather lacing matching beowulf-side.png!)
     for iy, tag_k in ((-0.092, "instep_a"), (-0.138, "instep_b")):
         ipth = []
         for s in range(17):
@@ -1286,9 +1349,9 @@ for side, sx in (("l", 1.0), ("r", -1.0)):
                 ipth.append(loc)
         if len(ipth) >= 6:
             ipth = AL.smooth_path(AL.resample_path(ipth, 0.015, False), 2, False)
-            ribbon(ipth, boot_bvh, 0.020, 0.0040, 0.0008, M_WRAP, f"boot_{tag_k}_{side}", ride_bvh=boot_bvh)
+            ribbon(ipth, boot_bvh, 0.024, 0.0068, 0.0012, M_WRAP, f"boot_{tag_k}_{side}", ride_bvh=boot_bvh)
 
-    # Ankle collar + criss-cross shaft straps
+    # Ankle collar + thicker proud criss-cross shaft straps
     ank_pth = []
     for j in range(22):
         ang = 2 * math.pi * j / 22
@@ -1296,10 +1359,10 @@ for side, sx in (("l", 1.0), ("r", -1.0)):
         loc, _, _, _ = boot_bvh.ray_cast(Vector((A.x, A.y, 0.115)) + d * 0.26, -d, 0.24)
         if loc is not None:
             ank_pth.append(loc)
-    ank_geo = ribbon(ank_pth, boot_bvh, 0.021, 0.0042, 0.0008, M_WRAP, f"boot_ank_{side}", closed=True, ride_bvh=boot_bvh)
+    ank_geo = ribbon(ank_pth, boot_bvh, 0.025, 0.0068, 0.0012, M_WRAP, f"boot_ank_{side}", closed=True, ride_bvh=boot_bvh)
 
     hel = [ank_geo]
-    for hk, (ph, turns, lo, li) in enumerate(((0.2, 2.0, 0.0042, 0.0008), (0.2 + math.pi, -2.0, 0.0060, 0.0012))):
+    for hk, (ph, turns, lo, li) in enumerate(((0.2, 2.25, 0.0068, 0.0012), (0.2 + math.pi, -2.25, 0.0092, 0.0020))):
         vs, fs = list(bvv), list(bff)
         for (hv, hf) in hel:
             b0 = len(vs)
@@ -1309,26 +1372,45 @@ for side, sx in (("l", 1.0), ("r", -1.0)):
         path = []
         NS = 30
         for s in range(NS + 1):
-            z = 0.115 + (0.405 - 0.115) * s / NS
+            z = 0.115 + (0.415 - 0.115) * s / NS
             ang = ph + 2 * math.pi * turns * s / NS
             xc, yc = calf_xy(z)
             d = Vector((math.cos(ang), math.sin(ang), 0.0))
             loc, _, _, _ = boot_bvh.ray_cast(Vector((xc, yc, z)) + d * 0.26, -d, 0.24)
             if loc is not None:
                 path.append(loc)
-        g = ribbon(path, boot_bvh, 0.021, lo, li, M_WRAP, f"boot_strap_{side}{hk}", ride_bvh=ride)
+        g = ribbon(path, boot_bvh, 0.024, lo, li, M_WRAP, f"boot_strap_{side}{hk}", ride_bvh=ride)
         hel.append(g)
 
-    # Cinched leather tie strap around upper boot fur-cuff root band (z = 0.464..0.480)
+    # Dark grounded fur-root backing collar tucked strictly behind fur cards (prevents any bright gap between shaft & tufts!)
+    fb_nc = 16
+    fb_spec = [(0.440, 0.0015), (0.462, 0.0078), (0.486, 0.0040)]
+    xfb, yfb = calf_xy(0.464)
+    fb_r = []
+    for j in range(fb_nc):
+        ang = 2 * math.pi * j / fb_nc
+        d = Vector((math.cos(ang), math.sin(ang), 0.0))
+        loc, _, _, _ = boot_bvh.ray_cast(Vector((xfb, yfb, 0.460)) + d * 0.28, -d, 0.26)
+        fb_r.append(math.hypot(loc.x - xfb, loc.y - yfb) if loc is not None else 0.084)
+    fb_r = smooth_ring_r(fb_r, 1)
+    fb_rows = [
+        [Vector((xfb + math.cos(2 * math.pi * j / fb_nc) * (fb_r[j] + add),
+                 yfb + math.sin(2 * math.pi * j / fb_nc) * (fb_r[j] + add), zf)) for j in range(fb_nc)]
+        for zf, add in fb_spec
+    ]
+    fbv, fbf, fbu = AL.loft_grid(fb_rows, closed=True)
+    PB.add(fbv, fbf, fbu, M_BELT, f"cuff_fur_base_{side}")
+
+    # Cinched leather tie strap around upper boot fur-cuff root band (z = 0.466..0.482)
     tie_nc = 24
-    tie_spec = [(0.463, 0.0010), (0.465, 0.0062), (0.479, 0.0062), (0.481, 0.0010)]
-    xt, yt = calf_xy(0.465)
+    tie_spec = [(0.465, 0.0012), (0.467, 0.0072), (0.481, 0.0072), (0.483, 0.0012)]
+    xt, yt = calf_xy(0.468)
     tie_r = []
     for j in range(tie_nc):
         ang = 2 * math.pi * j / tie_nc
         d = Vector((math.cos(ang), math.sin(ang), 0.0))
         loc, _, _, _ = boot_bvh.ray_cast(Vector((xt, yt, 0.462)) + d * 0.28, -d, 0.26)
-        tie_r.append(math.hypot(loc.x - xt, loc.y - yt) + 0.0145 if loc is not None else 0.096)
+        tie_r.append(math.hypot(loc.x - xt, loc.y - yt) + 0.0155 if loc is not None else 0.097)
     tie_r = smooth_ring_r(tie_r, 1)
     tie_rows = [
         [Vector((xt + math.cos(2 * math.pi * j / tie_nc) * (tie_r[j] + add),
@@ -1338,48 +1420,48 @@ for side, sx in (("l", 1.0), ("r", -1.0)):
     tv_t, tf_t, tu_t = AL.loft_grid(tie_rows, closed=True)
     PB.add(tv_t, tf_t, tu_t, M_WRAP, f"cuff_tie_{side}")
 
-    # ========================================================================== NEW V2: REAL 3D SHAGGY FUR-CARD BOOT CUFFS (MAT_BearFur_Strands)!
-    # 3 cascading overlapping tiers of curved 3D shaggy fur cards per boot (44 cards/boot * 4 quads = 176 quads = 352 tris?
-    # Let's use 3-segment curved cards (2 cols x 2 rows = 4 quads = 8 tris OR 1 col x 3 rows = 3 quads = 6 tris) ->
-    # ~46 cards/boot * 2 boots * 4 quads (8 tris) = 368 quads = 736 tris + 16 crown cards * 2 * 3 quads = 96 quads = 192 tris
-    # => 928 tris total across BOTH boots (464 quads = ~4.2% of total mesh faces -> keeps UVMap P95 <= 2.0x natively!)
+    # ========================================================================== V3 ORGANIC IRREGULAR 3D SHAGGY FUR-CARD BOOT CUFFS (MAT_BearFur_Strands)!
+    # Irregular tuft heights (+/-38%), staggered 3-tier root Z jitter (+/-16mm), width variation (+/-28%),
+    # subtle yaw/pitch/roll jitter & asymmetric L/R seeding -> ZERO uniform scalloped ring!
+    fur_rng = random.Random(307 if sx > 0 else 619)
+
     def add_fur_card_ring(n_cards: int, z_root: float, length: float, width: float, rad_root_off: float,
                           splay_mid: float, splay_tip: float, phase_off: float, u_windows, tag_prefix: str, n_rows: int = 2):
-        # Each card is a softly cupped 2-col x n_rows curved 3D hair-card strip (outward convex cup so it reads thick in 3D!)
         for ci in range(n_cards):
-            ang_c = 2 * math.pi * ci / n_cards + phase_off + random.uniform(-0.04, 0.04)
-            zr = z_root + random.uniform(-0.004, 0.004)
-            L = length * random.uniform(0.90, 1.12)
-            W = width * random.uniform(0.92, 1.10)
+            ang_c = 2 * math.pi * ci / n_cards + phase_off + fur_rng.uniform(-0.11, 0.11)
+            # Staggered vertical root jitter + bold +/-38% organic tuft length variation!
+            zr = z_root + fur_rng.uniform(-0.016, 0.014)
+            L = length * fur_rng.uniform(0.64, 1.36)
+            W = width * fur_rng.uniform(0.76, 1.26)
+            # Organic per-tuft yaw (angular drift), pitch (splay variation), and roll (tilt left/right)
+            yaw_drift = fur_rng.uniform(-0.014, 0.014)
+            pitch_k = fur_rng.uniform(0.65, 1.45)
+            roll_ang = fur_rng.uniform(-0.22, 0.22)
             xc, yc = calf_xy(zr)
             rad_dir = Vector((math.cos(ang_c), math.sin(ang_c), 0.0))
             tan_dir = Vector((-math.sin(ang_c), math.cos(ang_c), 0.0))
             loc, _, _, _ = boot_bvh.ray_cast(Vector((xc, yc, min(0.464, zr))) + rad_dir * 0.28, -rad_dir, 0.26)
             rb = (loc - Vector((xc, yc, min(0.464, zr)))).length if loc is not None else 0.082
 
-            # Build (n_rows+1) x 3 grid of vertices (left, center-cupped, right) from root (v=1) to tip (v=0)
             grid = []
             for ri in range(n_rows + 1):
-                t = ri / n_rows  # 0=root -> 1=tip
-                # Smooth outward arch then natural gravity drape toward tips
-                arch = rad_root_off + splay_mid * math.sin(math.pi * (t ** 0.72)) + splay_tip * (t ** 1.25)
+                t = ri / n_rows
+                arch = rad_root_off + (splay_mid * pitch_k) * math.sin(math.pi * (t ** 0.72)) + (splay_tip * pitch_k) * (t ** 1.25)
                 z_here = zr - L * t
-                # Slight organic angular drift at tips
-                twist = (t ** 1.3) * random.uniform(-0.005, 0.005)
-                # Slightly wider at root, gently tapered at tips
-                hw = (W * 0.5) * (1.0 - 0.14 * t)
+                twist = (t ** 1.15) * yaw_drift
+                hw = (W * 0.5) * (1.0 - 0.18 * t)
                 c_row = []
                 for cj, sx_u in enumerate((-1.0, 0.0, 1.0)):
-                    cup = 0.0045 if cj == 1 else -0.0020  # convex 3D fur clump cup!
-                    p = Vector((xc, yc, z_here)) + rad_dir * (rb + arch + cup) + tan_dir * (sx_u * hw + twist)
+                    cup = 0.0052 if cj == 1 else -0.0024
+                    # Apply subtle organic roll across card width so adjacent tufts break the horizontal line!
+                    z_roll = sx_u * hw * math.sin(roll_ang) * (0.4 + 0.6 * t)
+                    p = Vector((xc, yc, z_here + z_roll)) + rad_dir * (rb + arch + cup) + tan_dir * (sx_u * hw + twist)
                     p = body.push_out(p, 0.012)
                     c_row.append(p)
                 grid.append(c_row)
 
-            # Emit faces with native [0..1] fur-strip UV0 (v=1 root -> v=0 wispy tips!)
-            u0, u1 = u_windows[ci % len(u_windows)]
-            # Randomly mirror U horizontally for natural variety
-            if (ci + (1 if sx < 0 else 0)) % 2 == 1:
+            u0, u1 = u_windows[(ci + fur_rng.randint(0, len(u_windows) - 1)) % len(u_windows)]
+            if fur_rng.random() < 0.5:
                 u0, u1 = u1, u0
             um = 0.5 * (u0 + u1)
             f_start = len(PB.faces)
@@ -1394,9 +1476,7 @@ for side, sx in (("l", 1.0), ("r", -1.0)):
                     b0 = ri * 3 + cj + 1
                     c0 = (ri + 1) * 3 + cj + 1
                     d0 = (ri + 1) * 3 + cj
-                    # Outward winding (front faces +rad_dir)
                     c_faces.append((a0, d0, c0, b0))
-                    # UVTile in real meters; UVMap (UV0) gets NATIVE [0..1] fur-tuft strip for Cycles & UE5 M_Mod_FurStrands!
                     c_uv_tile.append([(cj * W * 0.5, v_hi * L), (cj * W * 0.5, v_lo * L),
                                       ((cj + 1) * W * 0.5, v_lo * L), ((cj + 1) * W * 0.5, v_hi * L)])
                     c_uv_0.append([(ua, v_hi), (ua, v_lo), (ub, v_lo), (ub, v_hi)])
@@ -1404,13 +1484,13 @@ for side, sx in (("l", 1.0), ("r", -1.0)):
             for fk, (fc, uv0s) in enumerate(zip(c_faces, c_uv_0)):
                 fur_card_uv0[f_start + fk] = {v_base + vi: uv for vi, uv in zip(fc, uv0s)}
 
-    u_wins = [(0.00, 0.50), (0.25, 0.75), (0.50, 1.00), (0.00, 0.50), (0.50, 1.00)]
-    # Tier 1 (inner dense shaggy base collar right against boot top, z = 0.474 -> 0.372)
-    add_fur_card_ring(18, 0.474, 0.102, 0.068, 0.005, 0.011, 0.013, 0.00, u_wins, "fur_inner", n_rows=2)
-    # Tier 2 (outer cascading shaggy bear-fur mantle tufts, z = 0.484 -> 0.388, plush natural hang!)
-    add_fur_card_ring(20, 0.484, 0.096, 0.066, 0.010, 0.017, 0.019, math.pi / 20, u_wins, "fur_outer", n_rows=2)
-    # Tier 3 (upper rolled crown fur tufts tucked neatly under trouser blouse, z = 0.494 -> 0.424)
-    add_fur_card_ring(16, 0.494, 0.072, 0.070, 0.008, 0.018, 0.015, math.pi / 16, u_wins, "fur_crown", n_rows=2)
+    u_wins = [(0.00, 0.50), (0.25, 0.75), (0.50, 1.00), (0.00, 0.75), (0.25, 1.00)]
+    # Tier 1 (inner shaggy base collar hugging boot top with irregular lower hangs)
+    add_fur_card_ring(18, 0.472, 0.104, 0.068, 0.005, 0.011, 0.014, 0.00, u_wins, "fur_inner", n_rows=2)
+    # Tier 2 (outer cascading irregular bear-pelt tufts breaking the silhouette organically!)
+    add_fur_card_ring(20, 0.484, 0.094, 0.064, 0.010, 0.017, 0.020, math.pi / 19, u_wins, "fur_outer", n_rows=2)
+    # Tier 3 (upper rolled crown fur tufts tucked raggedly under trouser blouse & leather tie)
+    add_fur_card_ring(16, 0.495, 0.070, 0.068, 0.008, 0.018, 0.016, math.pi / 13, u_wins, "fur_crown", n_rows=2)
 
 print("INFO boot_reverse_audit", boot_reverse_audit)
 

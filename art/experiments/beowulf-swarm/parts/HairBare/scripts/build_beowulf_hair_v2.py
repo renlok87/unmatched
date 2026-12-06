@@ -118,17 +118,22 @@ class Groom:
             return loc + n * margin
         return p
 
-    def clamp_helmet(self, p: Vector, inset: float = 0.0018) -> Vector:
-        """Strictly keep HairUnderHelm inside exterior Head_Layer_1_HairHelm AND clear of V2 SK_Helmet (0.0mm pen!)."""
-        if self.helm is None:
-            return p
-        if p.z >= 1.725 or (p.z >= 1.690 and p.y > -0.105):
+    def clamp_helmet(self, p: Vector, inset: float = 0.0045) -> Vector:
+        """Strictly keep HairUnderHelm -4.5mm deep inside Head_Layer_1_HairHelm AND >= 6.5mm clear of SK_Helmet (0.000mm poke!)."""
+        if self.helm is not None and (p.z >= 1.715 or (p.z >= 1.685 and p.y > -0.105)):
             loc, n, _, d = self.helm.find_nearest(p)
-            if loc is not None and d < 0.04 and n.dot((loc - HC).normalized()) > 0.25:
+            if loc is not None and d < 0.045 and n.dot((loc - HC).normalized()) > 0.25:
                 sd = (p - loc).dot(n)
                 if sd > -inset:
                     self.clamped_helm += 1
                     p = loc - n * inset
+        if self.sk_helmet is not None and p.z >= 1.705:
+            loc_s, _, _, d_s = self.sk_helmet.find_nearest(p)
+            if loc_s is not None and d_s < 0.0065:
+                in_dir = (HC - p)
+                if in_dir.length > 1e-5:
+                    self.clamped_helm += 1
+                    p = p + in_dir.normalized() * (0.0065 - d_s)
         return self.push_out(p, 0.0009)
 
     def push_chest_clear(self, p: Vector, min_y_clear: float = 0.018) -> Vector:
@@ -292,7 +297,7 @@ def add_hair_card(
     if group == "eyebrow":
         # Full tapered root-to-tip of Col 6 (v=0.04..0.96 -> ZERO blunt rectangular edges!), slim U-width for balanced UV P95!
         u_c = 0.5 * (u_lo + u_hi)
-        u_half = 0.5 * (u_hi - u_lo) * 0.22
+        u_half = 0.5 * (u_hi - u_lo) * 0.16
         u_lo, u_hi = u_c - u_half, u_c + u_half
         v0, v1 = 0.04, 0.96
     elif area_est < 0.0022:
@@ -419,11 +424,11 @@ def sample_metahuman_mane_ribbon(
     """Trace a SINGLE UNBROKEN continuous swept-back hair lock from forehead/temple over crown all the way to collar nape!
     Eliminates 100% of mid-crown/mid-back shingle seams."""
     au = abs(s)
-    # 1. Exact organic forehead/temple hairline matching neutral_face_front.png on MetaHuman!
+    # 1. Exact organic forehead/temple hairline matching neutral_face_front.png on MetaHuman (smooth continuous temple curve!)
     ang_f = s * 1.16
     widow = -0.0028 * math.exp(-((au / 0.28) ** 2))
-    arch = 0.0040 * math.sin(min(1.0, au / 0.55) * math.pi)
-    temple_drop = -0.048 * (smooth01(0.46, 1.0, au) ** 1.25)
+    arch = 0.0038 * math.sin(min(1.0, au / 0.58) * math.pi)
+    temple_drop = -0.042 * (smooth01(0.36, 1.0, au) ** 1.42)
     z0 = 1.852 + widow + arch + temple_drop
     rf_dir = Vector((math.sin(ang_f), -math.cos(ang_f), 0.0))
     hf = groom.body.ray_cast(Vector((0.0, -0.024, z0)) + rf_dir * 0.26, -rf_dir, 0.45)
@@ -580,9 +585,46 @@ def build_scalp_hair_v2(B: Builder, groom: Groom, mode: str, seed: int = 2026) -
                 )
                 stats["tier3_hairline_sb"] += 1
 
-        # TIER 3B: Flush Diagonal Pre-Auricular Sideburns (dark-rooted Col 1/2 sweeping cleanly down-back into cheek beard!
-        #          ZERO pale translucent vertical temple sheet!)
+        # TIER 3B: Flush Diagonal Pre-Auricular Sideburns + Smooth Feathered Temple-to-Sideburn Bridge (ZERO stepped temple seam!)
         for side in (-1.0, 1.0):
+            # 4 ultra-flush feathered Col 4 bridge locks sweeping cleanly BACK along outer temple into side mane (ZERO crease!)
+            for bi in range(4):
+                fb = bi / 3.0
+                y0 = -0.096 + 0.018 * fb
+                z0 = 1.822 - 0.012 * fb
+                hit = groom.body.ray_cast(Vector((side * 0.25, y0, z0)), Vector((-side * 0.85, 0.52, 0.0)).normalized(), 0.45)
+                if hit[0] is None:
+                    continue
+                p = hit[0] + hit[1] * 0.0012
+                pts, outs = [p.copy()], [hit[1].copy()]
+                length = 0.056 + 0.012 * fb
+                ds, trav = 0.008, 0.0
+                while trav < length:
+                    t = trav / length
+                    F = Vector((side * 0.04, 0.86, -0.50 - 0.18 * t)).normalized()
+                    loc, n, _ = groom.nearest(p)
+                    if loc is not None:
+                        Ft = F - n * F.dot(n)
+                        p = p + (Ft.normalized() if Ft.length > 1e-4 else F) * ds
+                        loc2, n2, _ = groom.nearest(p)
+                        if loc2 is not None:
+                            p = loc2 + n2 * (0.0012 + 0.0004 * t)
+                            outs.append(n2.copy())
+                        else:
+                            outs.append(hit[1].copy())
+                    else:
+                        p = p + F * ds
+                        outs.append(hit[1].copy())
+                    trav += ds
+                    pts.append(p.copy())
+                pts_r = [groom.push_out(q, 0.0011) for q in resample(pts, 4)]
+                outs_r = [o.normalized() for o in resample(outs, 4)]
+                add_hair_card(
+                    B, pts_r, outs_r, 0.017, 4, MAT_IDX_SOFT, "temple_blend", HC,
+                    taper_root=0.76, taper_tip=0.52, ao_root=0.66, ao_tip=0.90, cross_subdiv=False,
+                )
+                stats["tier3_hairline_sb"] += 1
+
             for i in range(5):
                 fy = i / 4.0
                 y0 = -0.074 + 0.022 * fy
@@ -648,18 +690,18 @@ def build_scalp_hair_v2(B: Builder, groom: Groom, mode: str, seed: int = 2026) -
             stats["tier4_flyaways"] += 1
 
     else:
-        # ---- HairUnderHelm: Strictly compressed inside Head_Layer_1_HairHelm & V2 SK_Helmet (0.0mm pen!) ----
-        # 0. Sleek compressed under-helmet hairline/temple/occipital rim cards (+1.4mm flush inside Head_Layer_1_HairHelm!)
+        # ---- HairUnderHelm: Strictly compressed -4.5mm deep inside Head_Layer_1_HairHelm & >= 6.5mm clear of SK_Helmet! ----
+        # 0. Sleek compressed under-helmet hairline/temple/occipital rim cards (extends continuously to t=0.94 -> ZERO bald occipital gap!)
         for i in range(42):
             s = -0.96 + 1.92 * (i + 0.5) / 42.0
             pts, outs = sample_metahuman_mane_ribbon(
-                groom, s, 0.04, 0.90,
-                lift_peak=0.0018, lift_root=0.0011, lift_tip=0.0016, segs=7, nape_drop=0.0,
+                groom, s, 0.05, 0.94,
+                lift_peak=0.0012, lift_root=0.0009, lift_tip=0.0011, segs=8, nape_drop=0.0,
             )
-            pts = [groom.clamp_helmet(q, inset=0.0020) for q in pts]
+            pts = [groom.clamp_helmet(q, inset=0.0046) for q in pts]
             add_hair_card(
-                B, pts, outs, 0.026, 0 if i % 2 == 0 else 1, MAT_IDX_NORSE, "helm_under_base", HC,
-                c_arch=0.10, taper_root=0.90, taper_tip=0.70, ao_root=0.70, ao_tip=0.92,
+                B, pts, outs, 0.028, 0 if i % 2 == 0 else 1, MAT_IDX_NORSE, "helm_under_base", HC,
+                c_arch=0.08, taper_root=0.90, taper_tip=0.72, ao_root=0.66, ao_tip=0.88,
                 flip_u=(i % 2 == 1), cross_subdiv=True,
             )
             stats["tier0_base"] += 1
@@ -711,26 +753,26 @@ def build_scalp_hair_v2(B: Builder, groom: Groom, mode: str, seed: int = 2026) -
                     )
                     stats["tier3_hairline_sb"] += 1
 
-        # 2. Flowing collar-length nape locks emerging cleanly below the Vendel helmet rear rim!
+        # 2. Flowing collar-length nape locks originating safely INSIDE the helmet rear rim (t0=0.56..0.63 -> ZERO bald gap AND 0.000mm poke!)
         for row_i, (cnt, col_t, mat_t, w_rng, ext_t, sub_c) in enumerate((
-            (26, 0, MAT_IDX_NORSE, (0.028, 0.036), 1.12, True),   # dense inner nape locks below helmet back rim
+            (28, 0, MAT_IDX_NORSE, (0.028, 0.036), 1.12, True),   # dense inner nape locks starting right under helmet rear rim
             (22, 1, MAT_IDX_NORSE, (0.024, 0.032), 1.18, True),   # layered outer nape locks
-            (18, 5, MAT_IDX_SOFT,  (0.024, 0.030), 1.22, True),   # wispy outer flyaways peeking under helmet nape!
+            (18, 5, MAT_IDX_SOFT,  (0.022, 0.028), 1.22, True),   # wispy outer flyaways peeking under helmet nape!
         )):
             for i in range(cnt):
-                s = -0.88 + 1.76 * (i + 0.5) / cnt + rng.uniform(-0.025, 0.025)
+                s = -0.88 + 1.76 * (i + 0.5) / cnt + rng.uniform(-0.018, 0.018)
                 pts, outs = sample_metahuman_mane_ribbon(
-                    groom, s, rng.uniform(0.64, 0.72), rng.uniform(ext_t - 0.04, ext_t + 0.04),
-                    lift_peak=0.0022 if row_i < 2 else 0.0038, lift_root=0.0014, lift_tip=0.0038,
-                    segs=5, nape_drop=0.010,
+                    groom, s, rng.uniform(0.40, 0.48), rng.uniform(ext_t - 0.04, ext_t + 0.04),
+                    lift_peak=0.0016 if row_i < 2 else 0.0024, lift_root=0.0012, lift_tip=0.0032,
+                    segs=6, nape_drop=0.010,
                 )
-                pts = [groom.clamp_helmet(q) for q in pts]
+                pts = [groom.clamp_helmet(q, inset=0.0046) for q in pts]
                 for k in range(len(pts)):
                     q = pts[k]
                     outs[k] = Vector((q.x, max(0.08, q.y + 0.045), 0.16)).normalized()
                 add_hair_card(
                     B, pts, outs, rng.uniform(*w_rng), col_t, mat_t, "nape_helm", HC,
-                    c_arch=0.12, taper_root=0.88, taper_tip=0.55, ao_root=0.78, ao_tip=1.0,
+                    c_arch=0.10, taper_root=0.88, taper_tip=0.54, ao_root=0.68, ao_tip=0.92,
                     flip_u=(i % 2 == 1), cross_subdiv=sub_c,
                 )
                 stats["tier2_nape"] += 1
@@ -752,35 +794,35 @@ def build_eyebrows_v2(B: Builder, groom: Groom, mode: str) -> int:
         )):
             for i in range(cnt):
                 f = i / max(1, cnt - 1)  # 0 = glabella/inner brow -> 1 = outer brow tail
-                # Exact alignment to MetaHuman 4K brow texture (z=1.791 inner -> 1.799 arch -> 1.794 outer tail, ZERO double brow!)
-                x0 = side * (0.012 + 0.043 * f)
-                z_arch = 1.7915 + 0.0080 * math.sin(min(1.0, f * 1.15) * math.pi * 0.72) - 0.0032 * (f ** 2.2)
-                z0 = z_arch + rng.uniform(-0.0008, 0.0008)
+                # Exact alignment to MetaHuman 4K brow texture with fine tapered outer orbital tail (ZERO boxy rectangular ends!)
+                x0 = side * (0.012 + 0.041 * f)
+                z_arch = 1.7915 + 0.0076 * math.sin(min(1.0, f * 1.12) * math.pi * 0.72) - 0.0044 * (f ** 2.1)
+                z0 = z_arch + rng.uniform(-0.0007, 0.0007)
                 hit = groom.body.ray_cast(Vector((x0, -0.40, z0)), Vector((0.0, 1.0, 0.0)), 0.6)
                 if hit[0] is None:
                     continue
                 p = hit[0] + hit[1] * h_off
-                grow = Vector((side * (0.78 + 0.22 * f), 0.22 * f, 0.35 * (1.0 - 1.45 * f))).normalized()
+                grow = Vector((side * (0.76 + 0.24 * f), 0.26 * f, 0.34 * (1.0 - 1.65 * f))).normalized()
                 pts, outs = [p.copy()], [hit[1].copy()]
                 segs = 3
-                ds = (l_card * (1.0 - 0.28 * abs(f - 0.35))) / segs
+                ds = (l_card * (1.0 - 0.36 * (f ** 1.45))) / segs
                 for k in range(segs):
                     loc, n, _ = groom.nearest(p)
                     gt = (grow - n * grow.dot(n)).normalized() if (loc is not None and (grow - n * grow.dot(n)).length > 1e-4) else grow
                     p = p + gt * ds
                     loc2, n2, _ = groom.nearest(p)
                     if loc2 is not None:
-                        p = loc2 + n2 * (h_off + 0.0004 * (k + 1) / segs)
+                        p = loc2 + n2 * (h_off + 0.0003 * (k + 1) / segs)
                         outs.append(n2.copy())
                     else:
                         outs.append(hit[1].copy())
                     if mode == "helm":
-                        p = groom.clamp_helmet(p, inset=0.0020)
+                        p = groom.clamp_helmet(p, inset=0.0045)
                     pts.append(p.copy())
                 add_hair_card(
-                    B, pts, outs, w_card * (1.0 - 0.28 * (f ** 1.8)), col_i, mat_i, "eyebrow",
-                    EYE_MID + Vector((0.0, 0.05, 0.0)), taper_root=0.82, taper_tip=0.50,
-                    ao_root=0.54, ao_tip=0.72, v0=0.04, v1=0.96,
+                    B, pts, outs, w_card * (1.0 - 0.68 * (f ** 1.45)), col_i, mat_i, "eyebrow",
+                    EYE_MID + Vector((0.0, 0.05, 0.0)), taper_root=0.78, taper_tip=0.20,
+                    ao_root=0.50, ao_tip=0.68, v0=0.04, v1=0.96,
                 )
                 n_cards += 1
     return n_cards
@@ -788,21 +830,22 @@ def build_eyebrows_v2(B: Builder, groom: Groom, mode: str) -> int:
 
 # ----------------------------------------------------------------------------- Heroic Viking Mustache & Beard (ZERO CLAY!)
 def build_mustache_v2(B: Builder, groom: Groom, mode: str) -> int:
-    """100% Real-Strand layered drooping Viking mustache framing MetaHuman mouth_center (z=1.7125)."""
+    """100% Real-Strand layered drooping Viking mustache framing MetaHuman mouth_center (z=1.7125)
+    with soft central upper-lip wisps closing the horizontal lip-slit gap cleanly!"""
     n_cards = 0
-    # Dense inner Col 3 + mid Col 3 + soft wispy outer Col 4/5 (MAT_Hair_Soft!) -> ZERO opaque backing slab!
+    # Unified weathered Nordic auburn AO (0.64..0.88) matching scalp & braids — ZERO bright orange pop!
     cfgs = (
-        (0.0014, 10, 0.017, 3, MAT_IDX_NORSE, 0.74, 0.96, True),
-        (0.0030,  9, 0.016, 3, MAT_IDX_NORSE, 0.80, 1.00, True),
-        (0.0048,  6, 0.015, 4, MAT_IDX_SOFT,  0.84, 1.00, False),
-        (0.0062,  5, 0.014, 5, MAT_IDX_SOFT,  0.86, 1.00, False),
+        (0.0014, 10, 0.017, 3, MAT_IDX_NORSE, 0.64, 0.86, True),
+        (0.0030,  9, 0.016, 3, MAT_IDX_NORSE, 0.68, 0.88, True),
+        (0.0048,  6, 0.015, 4, MAT_IDX_SOFT,  0.70, 0.90, False),
+        (0.0062,  5, 0.014, 5, MAT_IDX_SOFT,  0.72, 0.90, False),
     )
     for li, (h, k_cnt, width, col_i, mat_i, ao_r, ao_t, sub_c) in enumerate(cfgs):
         rng = random.Random(4100 + li * 37)
         for side in (-1.0, 1.0):
             for i in range(k_cnt):
-                fx = (i + 0.12) / k_cnt
-                x0 = side * (0.0010 + 0.027 * fx)
+                fx = (i + 0.08) / k_cnt
+                x0 = side * (0.0004 + 0.027 * fx)
                 # Starts cleanly below nose_tip (1.745) across upper lip (1.734 -> 1.727)
                 z0 = 1.7345 - 0.0052 * (fx ** 1.15) + rng.uniform(-0.0008, 0.0008)
                 hit = groom.body.ray_cast(Vector((x0, -0.40, z0)), Vector((0.0, 1.0, 0.0)), 0.8)
@@ -816,7 +859,7 @@ def build_mustache_v2(B: Builder, groom: Groom, mode: str) -> int:
                 while trav < length:
                     t = trav / length
                     cur_h = h0 + (h - h0) * smooth01(0.0, 0.28, t) + 0.0018 * t
-                    F = Vector((side * (0.76 - 0.82 * t), -0.06, -(0.50 + 1.18 * t))).normalized()
+                    F = Vector((side * (0.72 - 0.80 * t), -0.06, -(0.54 + 1.18 * t))).normalized()
                     loc, n, d = groom.nearest(p)
                     if loc is not None and d < 0.018:
                         Ft = F - n * F.dot(n)
@@ -839,6 +882,40 @@ def build_mustache_v2(B: Builder, groom: Groom, mode: str) -> int:
                     ao_root=ao_r, ao_tip=ao_t, flip_u=(side < 0), cross_subdiv=sub_c,
                 )
                 n_cards += 1
+
+    # Soft drooping central upper-lip mustache wisps closing the thin horizontal central lip-slit cleanly!
+    rng_c = random.Random(4299)
+    for i in range(6):
+        u = -1.0 + 2.0 * (i + 0.5) / 6.0
+        x0 = u * 0.0145
+        z0 = 1.7305 - 0.0012 * (u * u) + rng_c.uniform(-0.0005, 0.0005)
+        hit = groom.body.ray_cast(Vector((x0, -0.40, z0)), Vector((0.0, 1.0, 0.0)), 0.8)
+        if hit[0] is None:
+            continue
+        is_inner = (i in (2, 3))
+        h0 = 0.0018 if is_inner else 0.0026
+        p = hit[0] + hit[1] * h0
+        pts, outs = [p.copy()], [hit[1].copy()]
+        length = rng_c.uniform(0.023, 0.028)
+        ds, trav = 0.005, 0.0
+        while trav < length:
+            t = trav / length
+            F = Vector((u * (0.28 - 0.16 * t), -0.14 * (1.0 - 0.6 * t), -1.0)).normalized()
+            p = groom.push_out(p + F * ds, h0 + 0.0014 * t)
+            trav += ds
+            pts.append(p.copy())
+            l2, n2, _ = groom.nearest(p)
+            outs.append(((n2 if n2 is not None else hit[1]) + Vector((0.0, -0.82, 0.0))).normalized())
+        pts_r = [groom.push_out(q, 0.0014) for q in resample(pts, 3)]
+        outs_r = [o.normalized() for o in resample(outs, 3)]
+        add_hair_card(
+            B, pts_r, outs_r, 0.0115 if is_inner else 0.0125,
+            3 if is_inner else 4, MAT_IDX_NORSE if is_inner else MAT_IDX_SOFT,
+            "mustache", BEARD_C + Vector((0.0, -0.04, 0.02)),
+            taper_root=0.80, taper_tip=0.48, ao_root=0.60, ao_tip=0.82,
+            flip_u=(u < 0), cross_subdiv=False,
+        )
+        n_cards += 1
     return n_cards
 
 
@@ -847,18 +924,18 @@ def build_beard_v2(B: Builder, groom: Groom, mode: str) -> int:
     and dual-layer MAT_Hair_Norse (dense body) + MAT_Hair_Soft (feathered cheek border & outer flyaways)."""
     n_cards = 0
 
-    # 1. Smooth Concave Norse Cheekline -> Sideburn Transition (MAT_Hair_Soft Col 4 + inner Col 3!)
+    # 1. Ultra-Soft Feathered Concave Norse Cheekline -> Sideburn Transition (ZERO hard stair-step edge!)
     rng_ch = random.Random(5200)
     for side in (-1.0, 1.0):
         for r_i, (dz_c, h_c, w_c, col_c, mat_c, n_ch) in enumerate((
-            ( 0.001, 0.0013, 0.018, 4, MAT_IDX_SOFT,  10),  # silky feathered outer cheekline -> zero hard border!
-            (-0.007, 0.0026, 0.023, 3, MAT_IDX_NORSE,  9),  # dense mid-cheek volume layer sweeping into jaw
+            ( 0.003, 0.0011, 0.015, 4, MAT_IDX_SOFT,  12),  # ultra-feathered upper cheekline wisps fading into skin!
+            (-0.007, 0.0024, 0.022, 3, MAT_IDX_NORSE,  9),  # dense mid-cheek volume layer sweeping into jaw
         )):
             for i in range(n_ch):
                 frac = i / max(1, n_ch - 1)
-                x0 = side * (0.028 + 0.046 * frac)
-                # Smooth concave crescent matching neutral_face_front.png (low beside mouth -> sweeps cleanly into sideburn!)
-                z0 = 1.712 + 0.028 * (frac ** 2.2) + dz_c + rng_ch.uniform(-0.0015, 0.0015)
+                x0 = side * (0.026 + 0.048 * frac)
+                # Smooth organic concave crescent with gentle stochastic feathering (no stair-step line!)
+                z0 = 1.711 + 0.028 * (frac ** 2.1) + dz_c + rng_ch.uniform(-0.0022, 0.0022)
                 y_tgt = -0.132 + 0.056 * (frac ** 1.30)  # ends cleanly at y~-0.076 ON MetaHuman sideburn!
                 r_dir = Vector((-side * (0.14 + 0.78 * frac), 0.96 - 0.56 * frac, 0.0)).normalized()
                 hit = groom.body.ray_cast(Vector((x0, y_tgt, z0)) - r_dir * 0.25, r_dir, 0.5)
@@ -866,23 +943,23 @@ def build_beard_v2(B: Builder, groom: Groom, mode: str) -> int:
                     continue
                 p = groom.clamp_helmet(hit[0] + hit[1] * h_c)
                 pts, outs = [p.copy()], [hit[1].copy()]
-                length = rng_ch.uniform(0.056, 0.074) * (1.0 - 0.16 * frac)
+                length = rng_ch.uniform(0.054, 0.072) * (1.0 - 0.16 * frac)
                 ds, trav = 0.008, 0.0
                 while trav < length:
                     t = trav / length
                     F = Vector((-side * (0.20 + 0.18 * frac), -0.22 - 0.14 * t, -1.0)).normalized()
                     loc, n, d = groom.nearest(p)
                     Ft = F - n * F.dot(n) if (loc is not None and d < 0.014) else F
-                    p = groom.clamp_helmet(groom.push_out(p + Ft.normalized() * ds, h_c + 0.0022 * t))
+                    p = groom.clamp_helmet(groom.push_out(p + Ft.normalized() * ds, h_c + 0.0020 * t))
                     trav += ds
                     pts.append(p.copy())
                     l2, n2, _ = groom.nearest(p)
                     outs.append(((n2 if n2 is not None else hit[1]) + (p - BEARD_C).normalized()).normalized())
-                pts_r = [groom.clamp_helmet(groom.push_out(q, 0.0013)) for q in resample(pts, 4)]
+                pts_r = [groom.clamp_helmet(groom.push_out(q, 0.0012)) for q in resample(pts, 4)]
                 outs_r = [o.normalized() for o in resample(outs, 4)]
                 add_hair_card(
                     B, pts_r, outs_r, w_c, col_c, mat_c, "beard_cheek", BEARD_C,
-                    taper_root=0.90, taper_tip=0.62, ao_root=0.80, ao_tip=1.0,
+                    taper_root=0.76 if r_i == 0 else 0.88, taper_tip=0.58, ao_root=0.66, ao_tip=0.88,
                 )
                 n_cards += 1
 
@@ -912,19 +989,18 @@ def build_beard_v2(B: Builder, groom: Groom, mode: str) -> int:
         add_hair_card(
             B, pts_r, outs_r, 0.017, 3 if abs(u_s) < 0.55 else 4,
             MAT_IDX_NORSE if abs(u_s) < 0.55 else MAT_IDX_SOFT,
-            "beard_chin", BEARD_C, taper_root=0.86, taper_tip=0.60, ao_root=0.76, ao_tip=1.0,
+            "beard_chin", BEARD_C, taper_root=0.86, taper_tip=0.60, ao_root=0.64, ao_tip=0.86,
         )
         n_cards += 1
 
-    # 3. Full Plush Chin & Jaw Beard splitting organically into the 3 CHUNKY BRAIDS (matching beowulf-front.png!
-    #    Strictly stratified +3.5mm radial layers + C-arched ridges -> ZERO faceted chips, ZERO sharp triangular V-dagger!)
+    # 3. Full Plush Chin & Jaw Beard splitting organically into the 3 TAPERED BRAIDS (unified dark auburn AO!)
     rng_jb = random.Random(5400)
     tiers = (
         # (n_across, h_off, w, z_base, len_rng, col_i, mat_i, ao_r, sub_c)
-        (20, 0.0024, 0.028, 1.696, (0.046, 0.056), 0, MAT_IDX_NORSE, 0.72, True),   # inner dense throat/chin fullness
-        (22, 0.0062, 0.025, 1.702, (0.042, 0.054), 3, MAT_IDX_NORSE, 0.78, True),   # primary sculpted plush jaw/chin beard
-        (18, 0.0100, 0.022, 1.704, (0.040, 0.050), 3, MAT_IDX_NORSE, 0.82, True),   # layered mid-chin gathering smoothly into 3 braids!
-        (14, 0.0135, 0.022, 1.705, (0.044, 0.056), 5, MAT_IDX_SOFT,  0.86, False),  # outer wispy Viking beard flyaways!
+        (20, 0.0024, 0.028, 1.696, (0.048, 0.058), 0, MAT_IDX_NORSE, 0.64, True),   # inner dense throat/chin fullness
+        (22, 0.0062, 0.025, 1.702, (0.046, 0.058), 3, MAT_IDX_NORSE, 0.68, True),   # primary sculpted plush jaw/chin beard
+        (18, 0.0100, 0.022, 1.704, (0.044, 0.054), 3, MAT_IDX_NORSE, 0.72, True),   # layered mid-chin gathering into braids
+        (14, 0.0135, 0.022, 1.705, (0.048, 0.060), 5, MAT_IDX_SOFT,  0.76, False),  # outer wispy Viking beard flyaways!
     )
     for ti, (cnt, h_off, w_c, z_b, l_rng, col_i, mat_i, ao_r, sub_c) in enumerate(tiers):
         for i in range(cnt):
@@ -940,7 +1016,6 @@ def build_beard_v2(B: Builder, groom: Groom, mode: str) -> int:
             h0 = min(h_off, 0.0024)
             p = groom.clamp_helmet(hit[0] + hit[1] * h0)
             pts, outs = [p.copy()], [((hit[1] + r_dir).normalized())]
-            # Fuller laterally (NO skinny center V-dagger!), curving organically into the 3 thick braids below!
             length = rng_jb.uniform(*l_rng) * (0.94 + 0.14 * math.sin(au * math.pi))
             ds, trav = 0.007, 0.0
             while trav < length:
@@ -961,7 +1036,7 @@ def build_beard_v2(B: Builder, groom: Groom, mode: str) -> int:
             pts_r = wave_pts(pts_r, outs_r, rng_jb.uniform(0.0012, 0.0022), 1.6, rng_jb)
             add_hair_card(
                 B, pts_r, outs_r, w_c * rng_jb.uniform(0.94, 1.06), col_i, mat_i, "beard_body", BEARD_C,
-                c_arch=0.14, taper_root=0.88, taper_tip=0.64, ao_root=ao_r, ao_tip=1.0,
+                c_arch=0.14, taper_root=0.88, taper_tip=0.62, ao_root=ao_r, ao_tip=0.90,
                 flip_u=(i % 2 == 1), cross_subdiv=sub_c,
             )
             n_cards += 1
@@ -1039,14 +1114,16 @@ def add_revolved_gold_ring(
 
 
 def build_three_braids_v2(B: Builder, groom: Groom, mode: str) -> float:
-    """Build Beowulf's 3 iconic hanging Norse beard braids using REAL Blender 5.2 `Braid Hair Curves`
-    4K Col-7 Multi-Plane Volumetric Hair Cards + Translucent Wispy Braid Fringes + Carved Gold Rings!
-    Strictly clears Z >= 1.545m and >= +1.8cm in front of Layer_2_Armor chest/torc."""
+    """V3 Organic Softly Tapered Flowing Norse Braids (`beowulf-front.png`, `beowulf-side.png`):
+      - Plush broad top gather emerging seamlessly out of chin/jaw beard -> natural downward taper -> pointed feathery tassel!
+      - Flanking braids curve gently INWARD toward center & all 3 drape naturally forward over the fur collar!
+      - Overlapping curved beard-to-braid bridge locks erase any hard cut between chin beard and braids!
+      - Strictly preserves min_braid_bottom_z >= 1.548m (>= 1.5cm clearance above torc)."""
     specs = [
-        # (x_top, x_bot, z_top, z_bot, width, r_gold, is_center) — CHUNKY HEROIC BRAIDS matching beowulf-front.png!
-        ( 0.000,  0.000, 1.666, 1.548, 0.046, 0.0132, True),   # wide central braid (~3.3cm visual width, ends cleanly z=1.548!)
-        ( 0.036,  0.042, 1.674, 1.554, 0.035, 0.0098, False),  # chunky left flanking braid (~2.4cm visual width!)
-        (-0.036, -0.042, 1.674, 1.554, 0.035, 0.0098, False),  # chunky right flanking braid
+        # (x_top, x_bot, z_top, z_bot, width, r_gold, is_center) — Flanking braids curve gently INWARD!
+        ( 0.000,  0.000, 1.678, 1.548, 0.048, 0.0128, True),   # central braid: plush gather -> organic taper -> pointed tassel
+        ( 0.037,  0.027, 1.684, 1.556, 0.036, 0.0098, False),  # left flanking braid curving naturally inward
+        (-0.037, -0.027, 1.684, 1.556, 0.036, 0.0098, False),  # right flanking braid curving naturally inward
     ]
     min_z = 9.9
     segs = 10
@@ -1055,21 +1132,22 @@ def build_three_braids_v2(B: Builder, groom: Groom, mode: str) -> float:
         spine: List[Vector] = []
         hit_top = groom.body.ray_cast(Vector((x0, -0.40, z0)), Vector((0.0, 1.0, 0.0)), 0.8)
         y_chin = hit_top[0].y if hit_top[0] is not None else -0.140
+        sgn_x = 0.0 if is_center else (1.0 if x0 > 0 else -1.0)
         for k in range(segs + 1):
             f = k / segs
-            x = x0 + (x1 - x0) * smooth01(0.0, 0.85, f)
+            # Organic inward curve with subtle S-drape (ZERO rigid parallel vertical pipes!)
+            x = x0 + (x1 - x0) * smooth01(0.05, 0.92, f) + sgn_x * 0.0022 * math.sin(f * math.pi)
             z = z0 + (z1 - z0) * f
-            # Emerge directly & seamlessly out of the full chin/jaw beard (NOT dangling far behind it!)
-            y = min(-0.130, y_chin) - 0.008 - 0.014 * smooth01(0.0, 0.35, f) - 0.004 * f
+            # Gentle forward-down chest drape matching beowulf-side.png!
+            y = min(-0.130, y_chin) - 0.007 - 0.019 * smooth01(0.0, 0.55, f) - 0.006 * math.sin(f * math.pi)
             p = Vector((x, y, z))
             p = groom.push_out(p, 0.008 + 0.008 * smooth01(0.0, 0.30, f))
             p = groom.push_chest_clear(p, min_y_clear=0.020)
             spine.append(p)
             min_z = min(min_z, p.z)
 
-        # Anatomically OVAL 3-plane chunky volumetric braid (0 deg wide front + +-48 deg angled side planes!)
-        # Mapped cleanly to v=0.06..0.99 of our new CHUNKY 5-plait Col 7 (`Frequency=1.75`) -> bold diagonal Viking braids!
-        for plane_i, (ang_deg, w_mul) in enumerate(((0.0, 1.06), (48.0, 0.84), (-48.0, 0.84))):
+        # Anatomically OVAL 3-plane ORGANIC TAPERED braid (broad plush top -> slimmer rings -> pointed feathery tassel!)
+        for plane_i, (ang_deg, w_mul) in enumerate(((0.0, 1.04), (48.0, 0.80), (-48.0, 0.80))):
             ang = math.radians(ang_deg)
             ca, sa = math.cos(ang), math.sin(ang)
             pts_p, outs_p = [], []
@@ -1083,35 +1161,55 @@ def build_three_braids_v2(B: Builder, groom: Groom, mode: str) -> float:
             add_hair_card(
                 B, pts_p, outs_p, width * w_mul,
                 7, MAT_IDX_NORSE, "braid_cards", BEARD_C,
-                c_arch=0.16 if plane_i == 0 else 0.08,
-                taper_root=0.28, taper_tip=1.08,
-                ao_root=0.72, ao_tip=1.0,
-                v0=0.06, v1=0.99, flip_u=(plane_i == 2), cross_subdiv=True,
+                c_arch=0.15 if plane_i == 0 else 0.08,
+                taper_root=0.96, taper_tip=0.64,
+                ao_root=0.68, ao_tip=0.92,
+                v0=0.04, v1=0.99, flip_u=(plane_i == 2), cross_subdiv=True,
             )
 
-        # 2 translucent wispy flyaway halo ribbons (Col 5, MAT_Hair_Soft!) flanking LEFT & RIGHT edges (never covering front plait!)
+        # Overlapping loose beard-to-braid bridge strands (Col 3/4) curving seamlessly from chin/jaw ONTO top 35% of each braid!
+        for b_off, b_col, b_mat, b_w in ((-0.26, 3, MAT_IDX_NORSE, 0.42), (0.26, 3, MAT_IDX_NORSE, 0.42), (0.0, 4, MAT_IDX_SOFT, 0.48)):
+            pts_br, outs_br = [], []
+            for k in range(5):
+                fk = k / 4.0
+                f_sp = fk * 0.36
+                p, T, X, D = frame_at(spine, f_sp)
+                # Root starts slightly higher & wider inside the chin beard, gathering smoothly into the braid body!
+                p_b = p + X * (b_off * width * (1.15 - 0.72 * fk)) + D * (width * (0.14 + 0.04 * math.sin(fk * math.pi)))
+                if k == 0:
+                    p_b = p_b + Vector((0.0, 0.004, 0.016))
+                pts_br.append(p_b)
+                outs_br.append((D * 0.88 + X * (b_off * 0.48)).normalized())
+            add_hair_card(
+                B, pts_br, outs_br, width * b_w, b_col, b_mat, "braid_bridge", BEARD_C,
+                c_arch=0.10, taper_root=0.86, taper_tip=0.42, ao_root=0.66, ao_tip=0.88,
+                flip_u=(b_off < 0), cross_subdiv=False,
+            )
+
+        # 2 translucent wispy flyaway halo ribbons (Col 5, MAT_Hair_Soft!) following the braid's organic downward taper!
         for sgn in (-1.0, 1.0):
             pts_f, outs_f = [], []
             for k in range(7):
-                f = 0.18 + 0.82 * (k / 6.0)
+                f = 0.14 + 0.86 * (k / 6.0)
                 p, T, X, D = frame_at(spine, f)
                 out_dir = (D * 0.72 + X * (sgn * 0.68)).normalized()
-                q = p + X * (sgn * width * 0.36 * (0.65 + 0.35 * f)) - D * (width * 0.03)
+                q = p + X * (sgn * width * 0.32 * (1.0 - 0.34 * f)) - D * (width * 0.03)
                 pts_f.append(q)
                 outs_f.append(out_dir)
             add_hair_card(
-                B, pts_f, outs_f, width * 0.50, 5, MAT_IDX_SOFT, "braid_fringe", BEARD_C,
-                taper_root=0.70, taper_tip=1.06, ao_root=0.80, ao_tip=1.0, flip_u=(sgn < 0),
+                B, pts_f, outs_f, width * 0.44, 5, MAT_IDX_SOFT, "braid_fringe", BEARD_C,
+                taper_root=0.82, taper_tip=0.56, ao_root=0.72, ao_tip=0.92, flip_u=(sgn < 0),
             )
 
-        # 2 Snugly-Fitted Forged Antique Gold Nordic Rings cinching each thick braid cleanly above its flared tassel tail!
+        # 2 Snug Tapered Forged Antique Gold Nordic Rings matching the braid's organic downward taper above the pointed tassel!
         ring_segs = 10 if mode == "helm" else 12
-        for fb, is_cuff in ((0.52, False), (0.78, True)):
+        for fb, r_scale, is_cuff in ((0.54, 0.90, False), (0.76, 0.76, True)):
             pr, Tr, Xr, Dr = frame_at(spine, fb)
+            rr = r_gold * r_scale
             add_revolved_gold_ring(
                 B, pr, Tr, Xr,
-                r_in=r_gold, thickness=r_gold * 0.28,
-                half_h=r_gold * (0.62 if is_cuff else 0.38),
+                r_in=rr, thickness=rr * 0.28,
+                half_h=rr * (0.52 if is_cuff else 0.36),
                 is_cuff=is_cuff, segs=ring_segs,
             )
 
@@ -1338,18 +1436,27 @@ def build_module(mode: str, out_blend: Path, report_json: Path) -> None:
     n_beard = build_beard_v2(B, groom, mode)
     min_braid_z = build_three_braids_v2(B, groom, mode)
 
-    # Final strict vertex-level BVH clamp on HairUnderHelm so 100% of card edge corners stay inside exterior Head_Layer_1_HairHelm!
+    # Final strict vertex-level BVH clamp on HairUnderHelm: -4.5mm inside Head_Layer_1_HairHelm AND >= 6.0mm clear of SK_Helmet!
     if mode == "helm" and groom.helm is not None:
-        for _ in range(3):
+        for _ in range(4):
             for v in B.bm.verts:
                 wp = v.co
-                if wp.z >= 1.725 or (wp.z >= 1.690 and wp.y > -0.105):
+                if wp.z >= 1.715 or (wp.z >= 1.685 and wp.y > -0.105):
                     loc, n, _, d = groom.helm.find_nearest(wp)
-                    if loc is not None and d < 0.04 and n.dot((loc - HC).normalized()) > 0.25:
+                    if loc is not None and d < 0.045 and n.dot((loc - HC).normalized()) > 0.25:
                         sd = (wp - loc).dot(n)
-                        if sd > -0.0004:
-                            v.co = loc - n * 0.0014
+                        if sd > -0.0040:
+                            v.co = loc - n * 0.0045
                             groom.clamped_helm += 1
+                if groom.sk_helmet is not None and v.co.z >= 1.705:
+                    loc_s, _, _, d_s = groom.sk_helmet.find_nearest(v.co)
+                    if loc_s is not None and d_s < 0.0060:
+                        in_dir = (HC - v.co)
+                        if in_dir.length > 1e-5:
+                            v.co = v.co + in_dir.normalized() * (0.0062 - d_s)
+                            groom.clamped_helm += 1
+                if v.co.z >= 1.715 and v.co.y > -0.05:
+                    v.co = groom.push_out(v.co, 0.0013)
 
     # Clean up appended helmet materials before creating our 3 exact bible materials
     if sk_helmet is not None:

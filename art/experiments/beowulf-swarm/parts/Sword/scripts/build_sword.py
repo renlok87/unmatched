@@ -172,15 +172,48 @@ def height_blade(tiles):
     def fn(nb: wc.NB):
         x, y, z, co = nb.obj_xyz()
         ay = nb.math("ABSOLUTE", y)
-        # fuller ~1/3 blade width, tapering with z; interlace etched across its floor
-        kw = nb.math("MULTIPLY", nb.math("SUBTRACT", 0.0115, nb.math("MULTIPLY", nb.math("SUBTRACT", z, 0.14), 0.00442)), 0.80)
+        # Tapering fuller half-width (~1/3 blade width); slightly larger interlace period for full-body & 55-deg legibility
+        fw = nb.math("SUBTRACT", 0.0115, nb.math("MULTIPLY", nb.math("SUBTRACT", z, 0.14), 0.00442))
+        kw = nb.math("MULTIPLY", fw, 0.82)
         u = nb.math("DIVIDE", nb.math("ADD", y, kw), nb.math("MULTIPLY", kw, 2.0))
-        v = nb.math("DIVIDE", nb.math("SUBTRACT", z, 0.16), 0.0175)
+        v = nb.math("DIVIDE", nb.math("SUBTRACT", z, 0.155), 0.0215)
         img = nb.image(tiles["p2"], nb.combine(u, v))
-        mask = nb.math("MULTIPLY", nb.math("LESS_THAN", ay, kw), nb.band(z, 0.168, 0.645))
-        knot = nb.math("MULTIPLY", img.outputs["Color"], mask)
-        forge = nb.math("MULTIPLY", nb.noise(co, 55.0, 5.0, 0.6), 0.10)
-        return nb.math("ADD", knot, forge)
+        z_mask = nb.band(z, 0.158, 0.655)
+        in_knot = nb.math("MULTIPLY", nb.math("LESS_THAN", ay, kw), z_mask)
+        # Carved fuller floor recess + raised knotwork relief + crisp incised border groove at |y| in [kw, fw]
+        in_fuller = nb.math("MULTIPLY", nb.math("LESS_THAN", ay, fw), nb.band(z, 0.145, 0.670))
+        recess = nb.math("MULTIPLY", in_fuller, -0.45)
+        knot = nb.math("MULTIPLY", img.outputs["Color"], nb.math("MULTIPLY", in_knot, 1.15))
+        # Subtle forged steel hammer/polish grain outside fuller
+        forge = nb.math("MULTIPLY", nb.noise(co, 55.0, 5.0, 0.6), 0.08)
+        return nb.math("ADD", nb.math("ADD", 0.45, recess), nb.math("ADD", knot, forge))
+    return fn
+
+
+def ao_mult_blade(tiles):
+    def fn(nb: wc.NB):
+        x, y, z, co = nb.obj_xyz()
+        ay = nb.math("ABSOLUTE", y)
+        fw = nb.math("SUBTRACT", 0.0115, nb.math("MULTIPLY", nb.math("SUBTRACT", z, 0.14), 0.00442))
+        kw = nb.math("MULTIPLY", fw, 0.82)
+        u = nb.math("DIVIDE", nb.math("ADD", y, kw), nb.math("MULTIPLY", kw, 2.0))
+        v = nb.math("DIVIDE", nb.math("SUBTRACT", z, 0.155), 0.0215)
+        img = nb.image(tiles["p2"], nb.combine(u, v))
+        # Smooth axial fade of fuller darkening at root (0.142..0.160) & tip (0.650..0.680)
+        z_in = nb.math("DIVIDE", nb.math("SUBTRACT", z, 0.142), 0.018, clamp=True)
+        z_out = nb.math("DIVIDE", nb.math("SUBTRACT", 0.682, z), 0.032, clamp=True)
+        z_env = nb.math("MULTIPLY", z_in, z_out)
+        # Radial fuller mask (1 inside fuller trough, 0 on gleaming cutting bevels)
+        r_env = nb.math("DIVIDE", nb.math("SUBTRACT", fw, ay), 0.0018, clamp=True)
+        fuller_m = nb.math("MULTIPLY", r_env, z_env)
+        # Inside fuller: dark oxidized forged groove (0.24) with gleaming raised interlace ribs (+0.58 * plait)
+        # Border trough just inside fuller shoulder stays darkest (0.22) framing the groove cleanly!
+        in_knot = nb.math("LESS_THAN", ay, kw)
+        rib = nb.math("MULTIPLY", nb.math("POWER", img.outputs["Color"], 1.15), nb.math("MULTIPLY", in_knot, 0.56))
+        fuller_ao = nb.math("ADD", 0.22, rib, clamp=True)
+        # Blend: 1.0 on bright blade bevels -> fuller_ao inside carved fuller
+        return nb.math("ADD", nb.math("MULTIPLY", nb.math("SUBTRACT", 1.0, fuller_m), 1.0),
+                       nb.math("MULTIPLY", fuller_m, fuller_ao))
     return fn
 
 
@@ -295,8 +328,8 @@ def main():
     tiles = plait_tiles()
     baked = wc.bake_maps(obj, "Sword", TEX, WORK,
                          {0: height_blade(tiles), 1: height_gold(tiles), 2: height_leather()},
-                         bump_dist={0: 0.0008, 1: 0.0016, 2: 0.0016}, ao_distance=0.035,
-                         ao_mult_fns={2: ao_mult_leather()})
+                         bump_dist={0: 0.0022, 1: 0.0016, 2: 0.0016}, ao_distance=0.035,
+                         ao_mult_fns={0: ao_mult_blade(tiles), 2: ao_mult_leather()})
     looks = {"MAT_Sword_Blade": {"albedo_scale": 1.12, "extra_rough": 0.06},
              "MAT_Gold_Norse": {"albedo_scale": 0.62, "desat": 0.25, "occ_boost": 1.7, "extra_rough": 0.04},
              "MAT_Leather_Belt": {"albedo_scale": 0.55, "occ_boost": 1.5, "extra_rough": 0.06}}

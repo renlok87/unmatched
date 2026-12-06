@@ -82,15 +82,28 @@ def build_chainmail():
     cc_n = load_rgb(CC0 / "Metal049A/Metal049A_2K-JPG_NormalGL.jpg", res)
     cc_r = load_gray(CC0 / "Metal049A/Metal049A_2K-JPG_Roughness.jpg", res)
 
-    # Weathered silver-iron chainmail (#707375 rings over crisp dark #0C0D0E link shadows — neutral, zero blue cast!)
+    # V3.1 Authentic Dark Forged Riveted Iron Chainmail (matches beowulf-front.png gunmetal iron, zero pale washout!)
     cc_var = cc_c / (np.mean(cc_c, axis=(0, 1), keepdims=True) + 1e-5)
-    ring_col = np.clip(hex_rgb("#727476") * (0.74 + 0.26 * cc_var) * (0.58 + 0.52 * cm_h[..., None]), 0.0, 1.0)
-    gap_col = np.array([0.035, 0.036, 0.038], dtype=np.float32)
+    h_shaped = np.power(np.clip(cm_h, 0.0, 1.0), 0.85)
+    ring_dark = hex_rgb("#26292D")
+    ring_bright = hex_rgb("#74797E")
+    ring_col = np.clip(
+        (ring_dark * (1.0 - h_shaped[..., None]) + ring_bright * h_shaped[..., None]) * (0.76 + 0.24 * cc_var),
+        0.0,
+        1.0,
+    )
+    gap_col = np.array([0.012, 0.013, 0.015], dtype=np.float32)
     m3 = cm_m[..., None]
     bc = ring_col * m3 + gap_col * (1.0 - m3)
-    ao = np.clip(0.06 + 0.94 * cm_m * (0.42 + 0.58 * cm_h), 0.0, 1.0)
-    rough = np.clip((0.37 + 0.14 * cc_r) * cm_m + 0.92 * (1.0 - cm_m), 0.34, 0.95)
-    n_gl = blend_normals_rnm(cm_n, cc_n, w2=0.22)
+    ao = np.clip(0.02 + 0.98 * cm_m * (0.24 + 0.76 * h_shaped), 0.0, 1.0)
+    rough = np.clip((0.24 + 0.16 * cc_r + 0.12 * (1.0 - h_shaped)) * cm_m + 0.96 * (1.0 - cm_m), 0.22, 0.97)
+    # Boost ring cylindrical normal XY by 1.85x so individual iron links gleam crisply even at 55-deg Board View!
+    cn_v = cm_n * 2.0 - 1.0
+    cn_v[..., 0] *= 1.85
+    cn_v[..., 1] *= 1.85
+    cn_v[..., 2] = np.maximum(0.18, cn_v[..., 2])
+    cn_v /= np.sqrt(np.sum(cn_v * cn_v, axis=-1, keepdims=True)) + 1e-6
+    n_gl = blend_normals_rnm(cn_v * 0.5 + 0.5, cc_n, w2=0.25)
 
     save_rgb(bc, OUT / "T_Armor_Chainmail_BC.png")
     save_rgb(n_gl, OUT / "T_Armor_Chainmail_N_GL.png")
@@ -137,15 +150,17 @@ def build_buckle():
     ao = load_gray(SRC_TEX / "T_Buckle_AO.png", res)
     rough = load_gray(SRC_TEX / "T_Buckle_Roughness.png", res)
 
-    # Renormalize resampled normal map
+    # Renormalize & sharpen resampled normal map (1.25x XY) so Norse sun-wheel carving pops at 55-deg Board View!
     nv = n_gl * 2.0 - 1.0
-    nv[..., 2] = np.maximum(0.15, nv[..., 2])
+    nv[..., 0] *= 1.25
+    nv[..., 1] *= 1.25
+    nv[..., 2] = np.maximum(0.18, nv[..., 2])
     nv /= np.sqrt(np.sum(nv * nv, axis=-1, keepdims=True)) + 1e-6
     n_gl = np.clip(nv * 0.5 + 0.5, 0.0, 1.0)
 
-    # Lift antique bronze-gold slightly so it harmonizes with MAT_Gold_Norse trims under studio HDRI
-    bc_out = np.clip(bc * np.array([1.22, 1.15, 0.96], dtype=np.float32) * (0.45 + 0.55 * ao[..., None]), 0.0, 1.0)
-    rough_out = np.clip(0.28 + 0.32 * rough, 0.26, 0.64)
+    # Lift antique bronze-gold midtones (+12%) so buckle reads brightly under Marmoreal 55-deg board lighting
+    bc_out = np.clip(bc * np.array([1.36, 1.28, 1.06], dtype=np.float32) * (0.42 + 0.58 * ao[..., None]), 0.0, 1.0)
+    rough_out = np.clip(0.24 + 0.30 * rough, 0.22, 0.60)
 
     save_rgb(bc_out, OUT / "T_Armor_Buckle_BC.png")
     save_rgb(n_gl, OUT / "T_Armor_Buckle_N_GL.png")
@@ -284,32 +299,41 @@ def build_trousers_wool():
     cc_r = load_gray(CC0 / "Fabric030/Fabric030_2K-JPG_Roughness.jpg", res)
     cc_ao = load_gray(CC0 / "Fabric030/Fabric030_2K-JPG_AmbientOcclusion.jpg", res)
 
-    # Tile Fabric030 2x2? No, keep 1x at coarser UVTile scale (0.14m) and boost weave contrast 3.2x!
+    # V3 Heavy Rus Wool Twill: crisp diagonal wool weave + multi-scale directional cloth-fold normal & AO!
     luma = 0.299 * cc_c[..., 0] + 0.587 * cc_c[..., 1] + 0.114 * cc_c[..., 2]
-    weave = np.clip(0.5 + (luma - np.mean(luma)) * 3.4, 0.0, 1.0)
+    weave = np.clip(0.5 + (luma - np.mean(luma)) * 4.2, 0.0, 1.0)
+    yy, xx = np.mgrid[0:res[0], 0:res[1]].astype(np.float32)
+    u = xx / res[0] * 2.0 * math.pi
+    v = yy / res[1] * 2.0 * math.pi
+    # Crisp 45-degree coarse wool twill ribs + subtle slub threads
+    twill = 0.5 + 0.35 * np.sin((u + v) * 96.0) + 0.15 * np.sin((u - v) * 48.0)
     patina = _tileable_fbm(res[0], seed=91, freqs=(2, 5, 11, 21))
+    fold_n = _tileable_fbm(res[0], seed=137, freqs=(3, 7, 15))
+    # Pinch cloth crease troughs for tactile heavy-wool fold breakup
+    creases = np.clip(1.0 - np.abs(fold_n - 0.5) * 11.0, 0.0, 1.0) ** 1.8
 
-    # Calibrated weathered ash-linen/wool (#6D6257 bible target — slightly lighter base so fold AO stays ash, NOT dark olive!)
-    c_dk = hex_rgb("#4D463E")
-    c_md = hex_rgb("#7A7064")
-    c_hi = hex_rgb("#998E80")
-    t_val = np.clip(0.55 * weave + 0.45 * patina, 0.0, 1.0)
+    # Calibrated weathered ash-linen/wool (#6D6257 bible target with deep fold crevices & dry matte highlights)
+    c_dk = hex_rgb("#3C352E")
+    c_md = hex_rgb("#73685C")
+    c_hi = hex_rgb("#9B9081")
+    t_val = np.clip(0.42 * weave + 0.22 * twill + 0.36 * patina - 0.28 * creases, 0.0, 1.0)
     lo_t = np.clip(t_val * 2.0, 0.0, 1.0)[..., None]
     hi_t = np.clip((t_val - 0.5) * 2.0, 0.0, 1.0)[..., None]
     bc = np.where(t_val[..., None] < 0.5, c_dk * (1.0 - lo_t) + c_md * lo_t, c_md * (1.0 - hi_t) + c_hi * hi_t)
     bc = np.clip(bc, 0.0, 1.0)
 
-    ao = np.clip(0.45 + 0.55 * cc_ao * (0.65 + 0.35 * weave), 0.25, 1.0)
-    rough = np.clip(0.84 + 0.13 * cc_r, 0.82, 0.98)
+    ao = np.clip(0.32 + 0.68 * cc_ao * (0.58 + 0.42 * weave) * (1.0 - 0.52 * creases), 0.16, 1.0)
+    rough = np.clip(0.84 + 0.13 * cc_r + 0.03 * creases, 0.82, 0.98)
 
-    # Boost Fabric030 weave normal 2.2x + subtle cloth wrinkle normal
+    # Boost Fabric030 weave normal 2.6x + crisp wool twill + cloth crease normal!
     fn_v = cc_n * 2.0 - 1.0
-    fn_v[..., 0] *= 2.2
-    fn_v[..., 1] *= 2.2
-    fn_v[..., 2] = np.maximum(0.25, fn_v[..., 2])
+    fn_v[..., 0] *= 2.6
+    fn_v[..., 1] *= 2.6
+    fn_v[..., 2] = np.maximum(0.22, fn_v[..., 2])
     fn_v /= np.sqrt(np.sum(fn_v * fn_v, axis=-1, keepdims=True)) + 1e-6
-    n_wrinkle = height_to_normal_gl(patina, strength=4.5)
-    n_gl = blend_normals_rnm(fn_v * 0.5 + 0.5, n_wrinkle, w2=0.45)
+    h_cloth = np.clip(0.50 * patina + 0.25 * twill - 0.38 * creases, 0.0, 1.0)
+    n_wrinkle = height_to_normal_gl(h_cloth, strength=7.2)
+    n_gl = blend_normals_rnm(fn_v * 0.5 + 0.5, n_wrinkle, w2=0.58)
 
     save_rgb(bc, OUT / "T_Armor_Trousers_BC.png")
     save_rgb(n_gl, OUT / "T_Armor_Trousers_N_GL.png")

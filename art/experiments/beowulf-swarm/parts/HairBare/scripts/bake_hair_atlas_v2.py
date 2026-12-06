@@ -148,6 +148,48 @@ def build_swatch_gn(
     if spec.get("profile"):
         chain("Set Hair Curve Profile", spec["profile"])
 
+    # Optional pointed tassel pinch toward column center cx for braid tips (ZERO flat broom / puffball!)
+    if spec.get("tip_pinch"):
+        cx_pinch, t_start_p, tip_scale_p = spec["tip_pinch"]
+        n_pos = nt.nodes.new("GeometryNodeInputPosition")
+        n_sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(n_pos.outputs["Position"], n_sep.inputs["Vector"])
+
+        n_sp_p = nt.nodes.new("GeometryNodeSplineParameter")
+        m_p = nt.nodes.new("ShaderNodeMapRange")
+        m_p.interpolation_type = "SMOOTHERSTEP"
+        m_p.clamp = True
+        m_p.inputs["From Min"].default_value = t_start_p
+        m_p.inputs["From Max"].default_value = 1.0
+        m_p.inputs["To Min"].default_value = 1.0
+        m_p.inputs["To Max"].default_value = tip_scale_p
+        nt.links.new(n_sp_p.outputs["Factor"], m_p.inputs["Value"])
+
+        sub_x = nt.nodes.new("ShaderNodeMath")
+        sub_x.operation = "SUBTRACT"
+        sub_x.inputs[1].default_value = cx_pinch
+        nt.links.new(n_sep.outputs["X"], sub_x.inputs[0])
+
+        mul_x = nt.nodes.new("ShaderNodeMath")
+        mul_x.operation = "MULTIPLY"
+        nt.links.new(sub_x.outputs["Value"], mul_x.inputs[0])
+        nt.links.new(m_p.outputs["Result"], mul_x.inputs[1])
+
+        add_x = nt.nodes.new("ShaderNodeMath")
+        add_x.operation = "ADD"
+        add_x.inputs[1].default_value = cx_pinch
+        nt.links.new(mul_x.outputs["Value"], add_x.inputs[0])
+
+        n_comb = nt.nodes.new("ShaderNodeCombineXYZ")
+        nt.links.new(add_x.outputs["Value"], n_comb.inputs["X"])
+        nt.links.new(n_sep.outputs["Y"], n_comb.inputs["Y"])
+        nt.links.new(n_sep.outputs["Z"], n_comb.inputs["Z"])
+
+        n_setp = nt.nodes.new("GeometryNodeSetPosition")
+        nt.links.new(cur_out, n_setp.inputs["Geometry"])
+        nt.links.new(n_comb.outputs["Vector"], n_setp.inputs["Position"])
+        cur_out = n_setp.outputs["Geometry"]
+
     # DOUBLE-ENDED NEEDLE TAPER via SplineParameter -> SetCurveRadius (ZERO blunt/choppy card roots EVER!)
     if spec.get("double_taper"):
         r_base, root_end, tip_start = spec["double_taper"]
@@ -435,8 +477,9 @@ def build_bakery_scene(ngs: Dict[str, bpy.types.NodeTree]) -> Tuple[bpy.types.Ma
     }, mat)
     swatches.append(o6)
 
-    # ---- COL 7: OFFICIAL BLENDER 5.2 `Braid Hair Curves` CHUNKY HEROIC 5-PLAIT VIKING BRAID + FLARED TAIL! ----
-    # Matches beowulf-front.png: bold chunky diagonal 3-strand Viking braid weave (Frequency=1.75, NOT tiny micro-beads!)
+    # ---- COL 7: OFFICIAL BLENDER 5.2 `Braid Hair Curves` PLUSH CHUNKY TAPERED VIKING BRAID + POINTED FEATHERY TASSEL! ----
+    # Matches beowulf-front.png & beowulf-side.png: plush dense 3-strand chevron weave (ZERO hollow chain holes!)
+    # tapering organically downward (Shape=+0.38) into a frayed pointed feathery hair tassel (tip_pinch)!
     cx7 = col_x(7)
     pts_b = np.zeros((36, 3), dtype=np.float32)
     for j in range(36):
@@ -444,26 +487,27 @@ def build_bakery_scene(ngs: Dict[str, bpy.types.NodeTree]) -> Tuple[bpy.types.Ma
         pts_b[j] = (cx7, -0.490 + 0.975 * t, 0.020)
     o7 = make_guides_curves("Swatch_7_BraidPlait", surf, [pts_b])
     build_swatch_gn(o7, ngs, {
-        "duplicate": {"Amount": 1450, "Radius": 0.028, "Distribution Shape": 0.50, "Tip Roundness": 0.32, "Even Thickness": True, "Seed": 808},
+        "duplicate": {"Amount": 1600, "Radius": 0.026, "Distribution Shape": 0.45, "Tip Roundness": 0.85, "Even Thickness": False, "Seed": 808},
         "braid": {
             "Factor": 1.0,
             "Subdivision": 2,
             "Braid Start": 0.04,
-            "Radius": 0.045,
-            "Shape": 0.08,
-            "Frequency": 1.75,
-            "Factor Min": 0.90,
+            "Radius": 0.040,
+            "Shape": 0.38,
+            "Frequency": 1.15,
+            "Factor Min": 0.85,
             "Factor Max": 1.0,
-            "Thickness": 0.44,
-            "Thickness Shape": 0.0,
-            "Shape Asymmetry": 0.06,
-            "Flare Length": 0.14,
-            "Flare Opening": 0.030,
+            "Thickness": 0.72,
+            "Thickness Shape": 0.15,
+            "Shape Asymmetry": 0.05,
+            "Flare Length": 0.22,
+            "Flare Opening": 0.004,
             "Hair Tie": False,
             "Guide Distance": 0.08,
         },
-        "frizz": {"Factor": 0.30, "Distance": 0.0022, "Shape": 0.50, "Preserve Length": True, "Seed": 808},
-        "double_taper": (0.00068, 0.12, 0.80),
+        "frizz": {"Factor": 0.42, "Distance": 0.0032, "Shape": 0.78, "Preserve Length": True, "Seed": 808},
+        "tip_pinch": (cx7, 0.74, 0.22),
+        "double_taper": (0.00066, 0.10, 0.70),
     }, mat)
     swatches.append(o7)
 
@@ -481,8 +525,8 @@ def build_bakery_scene(ngs: Dict[str, bpy.types.NodeTree]) -> Tuple[bpy.types.Ma
 
 
 def configure_material_basecolor(mat: bpy.types.Material) -> None:
-    """Rich multi-tonal Nordic auburn-brown (#422512 roots -> #7D4B28/#965A30 mid -> #B67E4A sunlit tips)
-    with per-strand melanin variation + subtle 3D cylindrical strand shading + Z-depth AO."""
+    """V3 Unified weathered dark Nordic auburn-brown (#361E10 deep root -> #6A4226 mid -> #8A5C38 muted warm tip)
+    with natural per-strand melanin variation + 3D cylindrical strand shading (ZERO neon-orange chroma!)."""
     nt = mat.node_tree
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
@@ -492,29 +536,29 @@ def configure_material_basecolor(mat: bpy.types.Material) -> None:
     hi = nt.nodes.new("ShaderNodeHairInfo")
     geom = nt.nodes.new("ShaderNodeNewGeometry")
 
-    # Root-to-Tip rich deep Nordic auburn-chestnut ramp matching neutral_face_front.png & BodyFace 4K brows/stubble directly in PNG!
+    # Root-to-Tip unified weathered dark Nordic auburn-brown (matches beowulf-front/side & neutral_face_front!)
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     cr = ramp.color_ramp
     cr.interpolation = "B_SPLINE"
     cr.elements[0].position = 0.00
-    cr.elements[0].color = (0.028, 0.009, 0.003, 1.0)  # deep dark chestnut root (#2A1509)
+    cr.elements[0].color = (0.032, 0.014, 0.006, 1.0)  # deep weathered umber-auburn root (#361E10)
     cr.elements[1].position = 1.00
-    cr.elements[1].color = (0.285, 0.112, 0.034, 1.0)  # sunlit copper-auburn tip (#9B6235)
-    e1 = cr.elements.new(0.28)
-    e1.color = (0.118, 0.039, 0.012, 1.0)  # rich Norse auburn-brown (#6A3D1E)
-    e2 = cr.elements.new(0.66)
-    e2.color = (0.195, 0.066, 0.019, 1.0)  # warm copper-auburn mid (#844E26)
+    cr.elements[1].color = (0.192, 0.092, 0.042, 1.0)  # subtle muted tawny-auburn tip (#7A5134 -> #8A5C38 w/ highlights)
+    e1 = cr.elements.new(0.30)
+    e1.color = (0.095, 0.042, 0.017, 1.0)  # rich dark Nordic brown-auburn (#56351F)
+    e2 = cr.elements.new(0.68)
+    e2.color = (0.148, 0.066, 0.028, 1.0)  # weathered Nordic auburn-brown mid (#6A4226)
     nt.links.new(hi.outputs["Intercept"], ramp.inputs["Fac"])
 
-    # Per-strand melanin variation (dark chestnut strands mixed with bright copper-red strands!)
+    # Controlled per-strand melanin variation (dark umber strands + muted weathered bronze highlights, NO neon orange!)
     var_ramp = nt.nodes.new("ShaderNodeValToRGB")
     vr = var_ramp.color_ramp
     vr.elements[0].position = 0.0
-    vr.elements[0].color = (0.58, 0.50, 0.44, 1.0)  # darker deep-chestnut strands
+    vr.elements[0].color = (0.64, 0.58, 0.52, 1.0)  # deeper dark-umber strands
     vr.elements[1].position = 1.0
-    vr.elements[1].color = (1.38, 1.24, 1.06, 1.0)  # brighter golden-copper highlight strands
+    vr.elements[1].color = (1.22, 1.16, 1.08, 1.0)  # subtle weathered bronze-chestnut highlight strands
     ev_mid = vr.elements.new(0.55)
-    ev_mid.color = (1.02, 0.98, 0.94, 1.0)
+    ev_mid.color = (0.98, 0.96, 0.94, 1.0)
     nt.links.new(hi.outputs["Random"], var_ramp.inputs["Fac"])
 
     mix_mel = nt.nodes.new("ShaderNodeMix")
@@ -736,10 +780,10 @@ def main() -> None:
     # Un-premultiply Cycles RGBA (PNG is straight alpha, but safeguard tiny alpha edges)
     alpha = np.clip(rgba_bc[..., 3], 0.0, 1.0)
     bc_dil = edt_dilate_rgb(rgba_bc[..., :3], alpha, thresh=0.14)
-    # Enforce warm auburn floor so ZERO pitch-black pixels ever exist in BaseColor
-    bc_dil[..., 0] = np.maximum(bc_dil[..., 0], 54.0 / 255.0)
-    bc_dil[..., 1] = np.maximum(bc_dil[..., 1], 29.0 / 255.0)
-    bc_dil[..., 2] = np.maximum(bc_dil[..., 2], 14.0 / 255.0)
+    # Enforce weathered dark auburn floor so ZERO pitch-black pixels ever exist in BaseColor
+    bc_dil[..., 0] = np.maximum(bc_dil[..., 0], 48.0 / 255.0)
+    bc_dil[..., 1] = np.maximum(bc_dil[..., 1], 28.0 / 255.0)
+    bc_dil[..., 2] = np.maximum(bc_dil[..., 2], 16.0 / 255.0)
 
     # NormalDX: dilate valid strand normals out to 6px edge margin, blend rest toward flat (0.5, 0.5, 1.0)
     nd_dil = edt_dilate_rgb(rgba_nd[..., :3], alpha, thresh=0.18)
