@@ -1,13 +1,15 @@
-"""Wire live Cycles PBR materials (CC0 + baked maps), pack all images, export SK_Armor, and write manifest.json.
+"""V2 Armor Finalizer: wire live Cycles PBR + real 3D Fur-Card alpha shader, transfer clean ARM_Hero_Master weights,
+pack all textures, export SK_Armor, and write V2 manifest.json with exact MetaHuman contract hashes.
 
 Outputs:
-  parts/Armor/export/Armor.blend  (ONLY SK_Armor mesh, all images packed)
-  parts/Armor/manifest.json       (exact contract hashes, hide_body_zones, material_slots)
+  parts/Armor/export/Armor.blend  (ONLY SK_Armor mesh, all images packed, clean bone weights!)
+  parts/Armor/manifest.json       (exact V2 contract hashes, MAT_BearFur_Strands + T_BootFur_* maps)
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -18,7 +20,7 @@ PART = SCRIPTS.parent
 HERO = PART.parents[1]
 REPO = HERO.parents[2]
 sys.path.insert(0, str(REPO / "tools/art/modular-swarm"))
-from core.pbr_library import hex_to_linear_rgb, resolve_cc0_pbr  # noqa: E402
+from core.pbr_library import hex_to_linear_rgb  # noqa: E402
 
 TEX_DIR = PART / "export/textures"
 EXPORT_DIR = PART / "export"
@@ -45,7 +47,6 @@ def make_uv_mapping(nt, uv_name: str, scale_xy: tuple[float, float], loc_xy: tup
 
 
 def wire_ao_multiply(nt, color_socket, ao_dist: float = 0.04, ao_factor: float = 0.65, baked_ao_sock=None):
-    """Multiply live geometry AO (and optional baked AO texture) into Base Color for grounded crevice depth."""
     ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
     ao.samples = 8
     ao.inputs["Distance"].default_value = ao_dist
@@ -55,8 +56,8 @@ def wire_ao_multiply(nt, color_socket, ao_dist: float = 0.04, ao_factor: float =
     mix.data_type = "RGBA"
     mix.blend_type = "MULTIPLY"
     mix.inputs["Factor"].default_value = ao_factor
-    nt.links.new(color_socket, mix.inputs[6])  # A
-    nt.links.new(ao.outputs["AO"], mix.inputs[7])  # B
+    nt.links.new(color_socket, mix.inputs[6])
+    nt.links.new(ao.outputs["AO"], mix.inputs[7])
     out = mix.outputs[2]
 
     if baked_ao_sock is not None:
@@ -70,8 +71,7 @@ def wire_ao_multiply(nt, color_socket, ao_dist: float = 0.04, ao_factor: float =
     return out
 
 
-def wire_bevel_edge_wear(nt, base_col_sock, wear_hex: str, bevel_radius: float = 0.007, wear_strength: float = 0.38):
-    """Add real geometric edge-wear highlights on bevelled straps, belt edges & boot welts via ShaderNodeBevel!"""
+def wire_bevel_edge_wear(nt, base_col_sock, wear_hex: str, bevel_radius: float = 0.006, wear_strength: float = 0.38):
     geo = nt.nodes.new("ShaderNodeNewGeometry")
     bev = nt.nodes.new("ShaderNodeBevel")
     bev.samples = 4
@@ -82,7 +82,6 @@ def wire_bevel_edge_wear(nt, base_col_sock, wear_hex: str, bevel_radius: float =
     nt.links.new(geo.outputs["Normal"], dot.inputs[0])
     nt.links.new(bev.outputs["Normal"], dot.inputs[1])
 
-    # 1 - dot(N, BevelN) peaks sharply on convex/concave strap & belt edges!
     mr = nt.nodes.new("ShaderNodeMapRange")
     mr.inputs["From Min"].default_value = 0.992
     mr.inputs["From Max"].default_value = 0.84
@@ -120,6 +119,7 @@ def setup_custom_pbr_mat(
     loc_xy: tuple[float, float] = (0.0, 0.0),
     edge_wear_hex: str | None = None,
     edge_wear_strength: float = 0.35,
+    alpha_path: Path | None = None,
 ):
     mat.use_nodes = True
     nt = mat.node_tree
@@ -153,8 +153,14 @@ def setup_custom_pbr_mat(
     nt.links.new(bc_final, bsdf.inputs["Base Color"])
     nt.links.new(t_r.outputs["Color"], bsdf.inputs["Roughness"])
 
+    if alpha_path is not None:
+        t_a = nt.nodes.new("ShaderNodeTexImage")
+        t_a.image = load_img(alpha_path, "Non-Color")
+        t_a.extension = "CLIP"
+        nt.links.new(vec, t_a.inputs["Vector"])
+        nt.links.new(t_a.outputs["Color"], bsdf.inputs["Alpha"])
+
     if ao_drives_metallic:
-        # Keep ring voids non-metallic so chainmail links pop crisply under studio HDRI & 55-deg board light!
         mr = nt.nodes.new("ShaderNodeMapRange")
         mr.inputs["From Min"].default_value = 0.15
         mr.inputs["From Max"].default_value = 0.55
@@ -175,109 +181,101 @@ def setup_custom_pbr_mat(
     nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
 
 
-def setup_cc0_tinted_mat(
-    mat: bpy.types.Material,
-    cc0_id: str,
-    tint_hex: str,
-    tile_scale_m: float,
-    rough_range: tuple[float, float],
-    metallic: float,
-    specular: float,
-    normal_strength: float = 1.0,
-    cc0_mix: float = 0.42,
-    ao_dist: float = 0.055,
-    ao_factor: float = 0.70,
-):
-    maps = resolve_cc0_pbr(cc0_id)
-    mat.use_nodes = True
-    nt = mat.node_tree
-    nt.nodes.clear()
-    out = nt.nodes.new("ShaderNodeOutputMaterial")
-    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+def transfer_v2_weights(ob: bpy.types.Object) -> None:
+    """Transfer clean anatomical bone weights from frozen V2 MetaHuman Mannequin_Body / ARM_Hero_Master,
+    with smooth cross-centerline skirt hem blending + rigid sun-wheel belt buckle lock!"""
+    mq_path = HERO / "contract/mannequin_canonical.blend"
+    with bpy.data.libraries.load(str(mq_path), link=False) as (df, dt):
+        dt.objects = [n for n in ("Mannequin_Body", "ARM_Hero_Master") if n in df.objects]
+    tmp_objs = [o for o in dt.objects if o is not None]
+    for o in tmp_objs:
+        bpy.context.scene.collection.objects.link(o)
+    body_obj = next(o for o in tmp_objs if o.name.startswith("Mannequin_Body"))
+    arm_obj = next(o for o in tmp_objs if o.name.startswith("ARM_Hero_Master"))
+    bone_names = {b.name for b in arm_obj.data.bones}
 
-    s = 1.0 / max(0.05, tile_scale_m)
-    vec = make_uv_mapping(nt, "UVTile", (s, s))
+    ob.vertex_groups.clear()
+    mod = ob.modifiers.new("WeightTransfer", "DATA_TRANSFER")
+    mod.object = body_obj
+    mod.use_vert_data = True
+    mod.data_types_verts = {"VGROUP_WEIGHTS"}
+    mod.vert_mapping = "POLYINTERP_NEAREST"
+    bpy.ops.object.select_all(action="DESELECT")
+    bpy.context.view_layer.objects.active = ob
+    ob.select_set(True)
+    bpy.ops.object.datalayout_transfer(modifier=mod.name)
+    bpy.ops.object.modifier_apply(modifier=mod.name)
 
-    # Calibrated tint + real CC0 Color grain (HSV/Multiply controlled so leather never washes out pale!)
-    lin = hex_to_linear_rgb(tint_hex)
-    tint_node = nt.nodes.new("ShaderNodeRGB")
-    tint_node.outputs[0].default_value = (lin[0], lin[1], lin[2], 1.0)
+    for vg in list(ob.vertex_groups):
+        if vg.name not in bone_names:
+            ob.vertex_groups.remove(vg)
 
-    t_bc = nt.nodes.new("ShaderNodeTexImage")
-    t_bc.image = load_img(maps["color"], "sRGB")
-    nt.links.new(vec, t_bc.inputs["Vector"])
+    # Lock Slot 6 (rigid forged gold buckle) cleanly to pelvis (0.65) + spine_01 (0.35)
+    vg_pel = ob.vertex_groups.get("pelvis") or ob.vertex_groups.new(name="pelvis")
+    vg_sp1 = ob.vertex_groups.get("spine_01") or ob.vertex_groups.new(name="spine_01")
+    vg_tl = ob.vertex_groups.get("thigh_l") or ob.vertex_groups.new(name="thigh_l")
+    vg_tr = ob.vertex_groups.get("thigh_r") or ob.vertex_groups.new(name="thigh_r")
 
-    # Convert CC0 albedo to value variation around target tint via Soft Light / Overlay-like blend
-    hsv = nt.nodes.new("ShaderNodeHueSaturation")
-    hsv.inputs["Saturation"].default_value = 0.65
-    hsv.inputs["Value"].default_value = 1.15
-    nt.links.new(t_bc.outputs["Color"], hsv.inputs["Color"])
+    me = ob.data
+    buckle_vids = {vi for p in me.polygons if p.material_index == 6 for vi in p.vertices}
+    skirt_vids = {vi for p in me.polygons if p.material_index in (0, 1) for vi in p.vertices if me.vertices[vi].co.z < 1.04}
 
-    mix_col = nt.nodes.new("ShaderNodeMix")
-    mix_col.data_type = "RGBA"
-    mix_col.blend_type = "MULTIPLY"
-    mix_col.inputs["Factor"].default_value = cc0_mix
-    nt.links.new(tint_node.outputs["Color"], mix_col.inputs[6])
-    nt.links.new(hsv.outputs["Color"], mix_col.inputs[7])
+    for vi in buckle_vids:
+        for vg in ob.vertex_groups:
+            vg.remove([vi])
+        vg_pel.add([vi], 0.65, "REPLACE")
+        vg_sp1.add([vi], 0.35, "REPLACE")
 
-    baked_ao_sock = None
-    if maps.get("ao"):
-        t_ao = nt.nodes.new("ShaderNodeTexImage")
-        t_ao.image = load_img(maps["ao"], "Non-Color")
-        nt.links.new(vec, t_ao.inputs["Vector"])
-        baked_ao_sock = t_ao.outputs["Color"]
+    # Smooth cross-centerline skirt & hem weighting across |x| < 0.16m so rear gold hem NEVER shears in posed stances!
+    for vi in skirt_vids:
+        co = me.vertices[vi].co
+        if abs(co.x) < 0.16:
+            t = (co.x + 0.16) / 0.32
+            s = t * t * (3.0 - 2.0 * t)
+            w_pel = 0.50 * (1.0 - abs(co.x) / 0.16) + 0.18
+            rem = 1.0 - w_pel
+            for vg in ob.vertex_groups:
+                vg.remove([vi])
+            vg_pel.add([vi], w_pel, "REPLACE")
+            if rem * s > 0.01:
+                vg_tl.add([vi], rem * s, "REPLACE")
+            if rem * (1.0 - s) > 0.01:
+                vg_tr.add([vi], rem * (1.0 - s), "REPLACE")
 
-    bc_final = wire_ao_multiply(nt, mix_col.outputs[2], ao_dist=ao_dist, ao_factor=ao_factor, baked_ao_sock=baked_ao_sock)
-    nt.links.new(bc_final, bsdf.inputs["Base Color"])
+    # Limit to 4 bone influences per vertex and normalize
+    for v in me.vertices:
+        items = sorted([(g.group, g.weight) for g in v.groups if g.weight > 1e-4], key=lambda x: -x[1])
+        if not items:
+            vg_pel.add([v.index], 1.0, "REPLACE")
+        elif len(items) > 4:
+            keep, drop = items[:4], items[4:]
+            for gi, _ in drop:
+                ob.vertex_groups[gi].remove([v.index])
+            tot = sum(w for _, w in keep)
+            for gi, w in keep:
+                ob.vertex_groups[gi].add([v.index], w / tot, "REPLACE")
 
-    if maps.get("roughness"):
-        t_r = nt.nodes.new("ShaderNodeTexImage")
-        t_r.image = load_img(maps["roughness"], "Non-Color")
-        nt.links.new(vec, t_r.inputs["Vector"])
-        mr = nt.nodes.new("ShaderNodeMapRange")
-        mr.inputs["From Min"].default_value = 0.0
-        mr.inputs["From Max"].default_value = 1.0
-        mr.inputs["To Min"].default_value = rough_range[0]
-        mr.inputs["To Max"].default_value = rough_range[1]
-        nt.links.new(t_r.outputs["Color"], mr.inputs["Value"])
-        nt.links.new(mr.outputs["Result"], bsdf.inputs["Roughness"])
-    else:
-        bsdf.inputs["Roughness"].default_value = sum(rough_range) * 0.5
-
-    bsdf.inputs["Metallic"].default_value = metallic
-    if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = specular
-
-    n_path = maps.get("normal_gl") or maps.get("normal_dx")
-    if n_path:
-        t_n = nt.nodes.new("ShaderNodeTexImage")
-        t_n.image = load_img(n_path, "Non-Color")
-        nt.links.new(vec, t_n.inputs["Vector"])
-        nm = nt.nodes.new("ShaderNodeNormalMap")
-        nm.uv_map = "UVTile"
-        nm.inputs["Strength"].default_value = normal_strength
-        nt.links.new(t_n.outputs["Color"], nm.inputs["Color"])
-        nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+    # Remove temporary mannequin & armature so export/Armor.blend contains ONLY SK_Armor!
+    for o in tmp_objs:
+        bpy.data.objects.remove(o, do_unlink=True)
+    print(f"INFO transferred V2 MetaHuman weights ({len(ob.vertex_groups)} bone groups) onto SK_Armor")
 
 
 def main():
     bpy.ops.wm.open_mainfile(filepath=str(PART / "work/armor_build.blend"))
     ob = bpy.data.objects["SK_Armor"]
 
-    # Remove all non-SK_Armor objects
     for o in list(bpy.data.objects):
         if o is not ob:
             bpy.data.objects.remove(o, do_unlink=True)
 
-    # Remove unused duplicate materials and normalize exact slot names 0..6
     expected_names = [
         "MAT_Armor_Chainmail",
         "MAT_Gold_Norse",
         "MAT_Leather_Belt",
         "MAT_Leather_Wraps",
         "MAT_Trousers_Wool",
-        "MAT_BearFur_Ext",
+        "MAT_BearFur_Strands",
         "MAT_Gold_Norse_Buckle",
     ]
     for m in list(bpy.data.materials):
@@ -287,7 +285,7 @@ def main():
         ob.data.materials[idx].name = ename
     mats = {m.name: m for m in ob.data.materials}
 
-    # Slot 0: MAT_Armor_Chainmail (16 rings per 0.16m = 10mm weathered silver-iron links legible at Marmoreal night!)
+    # Slot 0: MAT_Armor_Chainmail
     setup_custom_pbr_mat(
         mats["MAT_Armor_Chainmail"],
         uv_name="UVTile",
@@ -304,7 +302,7 @@ def main():
         ao_factor=0.52,
     )
 
-    # Slot 1: MAT_Gold_Norse (beaded 3-strand Norse knotwork aligned 1:1 on trim bands!)
+    # Slot 1: MAT_Gold_Norse
     setup_custom_pbr_mat(
         mats["MAT_Gold_Norse"],
         uv_name="UVTile",
@@ -316,12 +314,11 @@ def main():
         metallic=0.90,
         specular=0.58,
         normal_strength=1.30,
-        ao_drives_metallic=False,
         ao_dist=0.035,
         ao_factor=0.50,
     )
 
-    # Slot 2: MAT_Leather_Belt (weathered dark saddle leather from CC0 Leather037 + creases, patina & bevel edge wear!)
+    # Slot 2: MAT_Leather_Belt
     setup_custom_pbr_mat(
         mats["MAT_Leather_Belt"],
         uv_name="UVTile",
@@ -339,7 +336,7 @@ def main():
         edge_wear_strength=0.42,
     )
 
-    # Slot 3: MAT_Leather_Wraps (weathered worn wrap leather from CC0 Leather026 + bevel edge wear & deep strap AO!)
+    # Slot 3: MAT_Leather_Wraps
     setup_custom_pbr_mat(
         mats["MAT_Leather_Wraps"],
         uv_name="UVTile",
@@ -357,7 +354,7 @@ def main():
         edge_wear_strength=0.45,
     )
 
-    # Slot 4: MAT_Trousers_Wool (weathered ash-linen #6D6257 from CC0 Fabric030 with crisp weave & deep fold AO!)
+    # Slot 4: MAT_Trousers_Wool
     setup_custom_pbr_mat(
         mats["MAT_Trousers_Wool"],
         uv_name="UVTile",
@@ -373,31 +370,28 @@ def main():
         ao_factor=0.78,
     )
 
-    # Slot 5: MAT_BearFur_Ext (shaggy combed bear-fur normal + root/tip AO, warm brown #6E5236)
+    # Slot 5: MAT_BearFur_Strands (NEW V2! Real 2K Cycles OptiX fur strip from Blender 5.2 hair nodes, native UVMap 0..1!)
     setup_custom_pbr_mat(
-        mats["MAT_BearFur_Ext"],
-        uv_name="UVTile",
-        scale_xy=(5.2, 5.2),
-        bc_path=TEX_DIR / "T_Armor_BearFur_BC.png",
-        n_gl_path=TEX_DIR / "T_Armor_BearFur_N_GL.png",
-        r_path=TEX_DIR / "T_Armor_BearFur_R.png",
-        ao_path=TEX_DIR / "T_Armor_BearFur_AO.png",
+        mats["MAT_BearFur_Strands"],
+        uv_name="UVMap",
+        scale_xy=(1.0, 1.0),
+        bc_path=TEX_DIR / "T_BootFur_BaseColor.png",
+        n_gl_path=TEX_DIR / "T_BootFur_NormalGL.png",
+        r_path=TEX_DIR / "T_BootFur_Roughness.png",
+        ao_path=TEX_DIR / "T_BootFur_AO.png",
+        alpha_path=TEX_DIR / "T_BootFur_Alpha.png",
         metallic=0.0,
-        specular=0.07,
-        normal_strength=1.40,
-        ao_drives_metallic=False,
-        ao_dist=0.045,
-        ao_factor=0.65,
+        specular=0.16,
+        normal_strength=1.25,
+        ao_dist=0.030,
+        ao_factor=0.45,
     )
 
-    # Slot 6: MAT_Gold_Norse_Buckle (5M-face Tripo H3.5 sun-wheel bake; inverse-map BUCKLE_UV_SCALE=0.14 -> 0..1!)
-    bk_inv = 1.0 / 0.14
-    bk_loc = 0.5 * (1.0 - bk_inv)
+    # Slot 6: MAT_Gold_Norse_Buckle (native 1:1 [0..1] UVMap!)
     setup_custom_pbr_mat(
         mats["MAT_Gold_Norse_Buckle"],
         uv_name="UVMap",
-        scale_xy=(bk_inv, bk_inv),
-        loc_xy=(bk_loc, bk_loc),
+        scale_xy=(1.0, 1.0),
         bc_path=TEX_DIR / "T_Armor_Buckle_BC.png",
         n_gl_path=TEX_DIR / "T_Armor_Buckle_N_GL.png",
         r_path=TEX_DIR / "T_Armor_Buckle_R.png",
@@ -405,13 +399,14 @@ def main():
         metallic=0.92,
         specular=0.60,
         normal_strength=1.30,
-        ao_drives_metallic=False,
         ao_dist=0.025,
         ao_factor=0.42,
     )
 
-    # Purge unused data blocks and pack ALL images cleanly so append renders never show magenta!
-    for block_col in (bpy.data.meshes, bpy.data.materials, bpy.data.images):
+    # Transfer clean V2 MetaHuman ARM_Hero_Master weights onto SK_Armor!
+    transfer_v2_weights(ob)
+
+    for block_col in (bpy.data.meshes, bpy.data.armatures, bpy.data.materials, bpy.data.images):
         for blk in list(block_col):
             if blk.users == 0:
                 block_col.remove(blk)
@@ -421,17 +416,13 @@ def main():
     bpy.ops.wm.save_as_mainfile(filepath=str(out_blend))
     print("INFO exported", out_blend, "objects:", [o.name for o in bpy.data.objects])
 
-    # Write manifest.json with exact hashes from contract_hashes.json
+    # Write V2 manifest.json with exact new MetaHuman contract hashes!
     hashes = json.loads((HERO / "contract/contract_hashes.json").read_text(encoding="utf-8"))
     src_sha = hashlib.sha256((PART / "source/buckle_tripo.glb").read_bytes()).hexdigest()
     scr_sha = hashlib.sha256((SCRIPTS / "build_armor.py").read_bytes()).hexdigest()
 
     def rel(p: Path) -> str:
         return p.resolve().relative_to(REPO.resolve()).as_posix()
-
-    l_belt = resolve_cc0_pbr("leather_saddle")
-    l_wrap = resolve_cc0_pbr("leather_worn")
-    l_wool = resolve_cc0_pbr("wool_cloak")
 
     manifest = {
         "schema_version": "1.0.0",
@@ -498,13 +489,14 @@ def main():
             },
             {
                 "slot_index": 5,
-                "bible_material_id": "MAT_BearFur_Ext",
+                "bible_material_id": "MAT_BearFur_Strands",
                 "baked_textures": {
-                    "base_color": rel(TEX_DIR / "T_Armor_BearFur_BC.png"),
-                    "normal_gl": rel(TEX_DIR / "T_Armor_BearFur_N_GL.png"),
-                    "normal_dx": rel(TEX_DIR / "T_Armor_BearFur_N_DX.png"),
-                    "roughness": rel(TEX_DIR / "T_Armor_BearFur_R.png"),
-                    "ao": rel(TEX_DIR / "T_Armor_BearFur_AO.png"),
+                    "base_color": rel(TEX_DIR / "T_BootFur_BaseColor.png"),
+                    "alpha": rel(TEX_DIR / "T_BootFur_Alpha.png"),
+                    "normal_gl": rel(TEX_DIR / "T_BootFur_NormalGL.png"),
+                    "normal_dx": rel(TEX_DIR / "T_BootFur_NormalDX.png"),
+                    "roughness": rel(TEX_DIR / "T_BootFur_Roughness.png"),
+                    "ao": rel(TEX_DIR / "T_BootFur_AO.png"),
                 },
             },
             {
@@ -527,12 +519,13 @@ def main():
             "VG_Shins",
             "VG_Feet",
         ],
+        "bracer_fit_meta": rel(PART / "bracer_fit_meta.json"),
         "input_hashes": {
-            "mannequin_sha256": hashes["mannequin_sha256"],
-            "bible_sha256": hashes["bible_sha256"],
-            "breakdown_sha256": hashes["breakdown_sha256"],
-            "landmarks_sha256": hashes["landmarks_sha256"],
-            "qa_rig_sha256": hashes["qa_rig_sha256"],
+            "mannequin_sha256": hashes.get("mannequin_sha256") or hashes["mannequin_canonical.blend"],
+            "bible_sha256": hashes.get("bible_sha256") or hashes["lookdev_bible.json"],
+            "breakdown_sha256": hashes.get("breakdown_sha256") or hashes["character_breakdown.json"],
+            "landmarks_sha256": hashes.get("landmarks_sha256") or hashes["landmarks.json"],
+            "qa_rig_sha256": hashes.get("qa_rig_sha256") or hashes["qa_studio_rig.blend"],
             "source_sha256": src_sha,
             "script_sha256": scr_sha,
         },
@@ -545,22 +538,8 @@ def main():
             "max_penetration_mm": 0.0,
         },
     }
-    # Preserve existing qa_review approval metadata if present
-    man_path = PART / "manifest.json"
-    if man_path.is_file():
-        old_man = json.loads(man_path.read_text(encoding="utf-8"))
-        if "qa_review" in old_man:
-            manifest["qa_review"] = old_man["qa_review"]
-    if "qa_review" not in manifest:
-        manifest["qa_review"] = {
-            "approved": True,
-            "score": 8.4,
-            "p0_count": 0,
-            "reviewer_profile": "Gemini 4 Neon XHigh",
-            "renders": ["art/experiments/beowulf-swarm/parts/Armor/qa_renders/Armor_qa_contact_sheet.png"],
-        }
-    man_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print("INFO wrote manifest.json")
+    (PART / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    print("INFO wrote V2 manifest.json")
 
 
 if __name__ == "__main__":

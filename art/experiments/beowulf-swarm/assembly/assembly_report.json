@@ -7,7 +7,10 @@
   "arkit_morph_count": 14,
   "sk_meshes": [
     "SK_Beowulf_Body",
-    "SK_Beowulf_Eyes",
+    "SK_Beowulf_Eye_L",
+    "SK_Beowulf_Eye_R",
+    "SK_Beowulf_EyeShell",
+    "SK_Beowulf_EyeEdge",
     "SK_Beowulf_Eyelashes",
     "SK_Beowulf_HairBare",
     "SK_Beowulf_HairUnderHelm",
@@ -30,91 +33,94 @@
     "Anim_Beowulf_Victory"
   ],
   "mesh_lod0_tris": {
-    "SK_Beowulf_Body": 26756,
-    "SK_Beowulf_Eyes": 1904,
-    "SK_Beowulf_Eyelashes": 216,
-    "SK_Beowulf_HairBare": 13196,
-    "SK_Beowulf_HairUnderHelm": 6948,
+    "SK_Beowulf_Body": 27146,
+    "SK_Beowulf_Eye_L": 440,
+    "SK_Beowulf_Eye_R": 440,
+    "SK_Beowulf_EyeShell": 344,
+    "SK_Beowulf_EyeEdge": 238,
+    "SK_Beowulf_Eyelashes": 474,
+    "SK_Beowulf_HairBare": 11600,
+    "SK_Beowulf_HairUnderHelm": 6820,
     "SK_Beowulf_Helmet": 7500,
-    "SK_Beowulf_Armor": 22812,
-    "SK_Beowulf_Cloak": 13034,
+    "SK_Beowulf_Armor": 18533,
+    "SK_Beowulf_Cloak": 15778,
     "SM_Beowulf_Pedestal": 1152,
     "SM_Beowulf_Sword": 6076,
     "SM_Beowulf_Shield": 5572
   },
-  "warking_active_lod0_tris": 90818,
+  "warking_active_lod0_tris": 89361,
   "cloak_weight_stats": {
-    "torc_rigid_verts": 975,
-    "mantle_anchor_verts": 3038,
-    "cape_flow_verts": 2512
+    "preserved_v2_groups": 14,
+    "torc_slot": 3,
+    "torc_rigid_verts": 975
   },
   "sockets": {
     "Socket_HandR_Sword": {
       "parent_bone": "hand_r",
       "world_rest_pos_m": [
-        -0.56858,
-        -0.29087,
-        1.1056
+        -0.55334,
+        -0.21311,
+        1.01064
       ],
       "world_rest_fwd_b": [
-        0.51916,
-        0.51003,
-        0.68582
+        -0.57902,
+        -0.32588,
+        -0.74735
       ],
       "world_rest_up_b": [
-        0.3361,
-        -0.85961,
-        0.38485
+        0.02682,
+        -0.92376,
+        0.38203
       ]
     },
     "Socket_HandL_Shield": {
       "parent_bone": "hand_l",
       "world_rest_pos_m": [
-        0.56851,
-        -0.30755,
-        1.11527
+        0.57298,
+        -0.2193,
+        1.02957
       ],
       "world_rest_fwd_b": [
-        -0.49587,
-        -0.69701,
-        0.51797
+        -0.16739,
+        -0.77094,
+        0.61452
       ],
       "world_rest_up_b": [
-        -0.08606,
-        0.63297,
-        0.76938
+        0.06638,
+        0.61309,
+        0.78722
       ]
     }
   },
   "socket_diagnostics": {
     "sword_pos_m": [
-      -0.5686,
-      -0.2909,
-      1.1056
+      -0.5533,
+      -0.2131,
+      1.0106
     ],
     "shield_pos_m": [
-      0.5685,
-      -0.3076,
-      1.1153
+      0.573,
+      -0.2193,
+      1.0296
     ],
     "fist_in_shield_local_m": [
       -0.0095,
-      -0.0,
-      0.0
+      0.0,
+      -0.0
     ],
     "shield_handle_to_palm_grip_mm": 0.0,
     "wrist_in_shield_local_m": [
-      -0.0305,
-      -0.0001,
-      0.1147
+      -0.0331,
+      -0.002,
+      0.0883
     ],
     "forearm_mid_in_shield_local_m": [
-      -0.062,
+      -0.09,
       0.0,
       0.17
     ],
     "porpax_target_local_m": [
-      -0.062,
+      -0.09,
       0.0,
       0.17
     ]
@@ -122,62 +128,62 @@
   "pose_diagnostics": {
     "idle_shield_vs_armor_bvh_overlaps": 0,
     "idle_shield_vs_cloak_bvh_overlaps": 0,
-    "idle_min_shield_to_trouser_mm": 90.5,
-    "idle_min_shield_to_cloak_mm": 254.98,
-    "hand_l_max_x_in_shield_m": 0.0279,
+    "idle_min_shield_to_trouser_mm": 10.65,
+    "idle_min_shield_to_cloak_mm": 90.64,
+    "hand_l_max_x_in_shield_m": 0.031,
     "hand_l_front_boss_protrusion_mm": 0.0,
-    "death_shield_min_z_mm": 125.89,
-    "death_trouser_vs_skirt_overlaps": 36,
-    "lunge_trouser_vs_skirt_overlaps": 0,
-    "victory_shoulder_r_z_m": 1.588,
-    "victory_elbow_r_z_m": 1.6438,
-    "victory_wrist_r_z_m": 1.7642,
-    "victory_blade_elevation_deg": 79.38,
-    "victory_wrist_bend_deg": 11.84,
+    "death_shield_min_z_mm": 153.83,
+    "death_trouser_vs_skirt_overlaps": 0,
+    "lunge_trouser_vs_skirt_overlaps": 41,
+    "victory_shoulder_r_z_m": 1.5324,
+    "victory_elbow_r_z_m": 1.5699,
+    "victory_wrist_r_z_m": 1.7084,
+    "victory_blade_elevation_deg": 79.37,
+    "victory_wrist_bend_deg": 3.59,
     "victory_blade_dir": [
       0.18,
       -0.04,
       0.983
     ],
     "victory_blade_flat_dir": [
-      0.007,
-      0.999,
-      0.039
+      -0.007,
+      -0.999,
+      -0.039
     ],
     "lunge_blade_flat_dir": [
-      -0.18,
-      -0.828,
-      0.532
+      0.46,
+      0.799,
+      -0.387
     ]
   },
   "body_hide_masks": {
     "WarKing": {
       "path": "art/experiments/beowulf-swarm/assembly/masks/T_BodyHideMask_WarKing.png",
-      "masked_polys": 4546
+      "masked_polys": 7927
     },
     "GrendelBane": {
       "path": "art/experiments/beowulf-swarm/assembly/masks/T_BodyHideMask_GrendelBane.png",
-      "masked_polys": 4546
+      "masked_polys": 7927
     },
     "BareChampion": {
       "path": "art/experiments/beowulf-swarm/assembly/masks/T_BodyHideMask_BareChampion.png",
-      "masked_polys": 4546
+      "masked_polys": 7927
     }
   },
   "stress_grounding": {
     "idle": {
-      "z_l": 0.0027,
-      "z_r": 0.002,
-      "diff_mm": 0.66,
-      "max_foot_r_m": 0.309
+      "z_l": 0.002,
+      "z_r": 0.0041,
+      "diff_mm": 2.11,
+      "max_foot_r_m": 0.291
     },
     "lunge": {
       "z_l": 0.002,
-      "z_r": 0.003,
-      "diff_mm": 1.04,
-      "max_foot_r_m": 0.442
+      "z_r": 0.0033,
+      "diff_mm": 1.31,
+      "max_foot_r_m": 0.388
     }
   },
   "sanity_render": "art/experiments/beowulf-swarm/assembly/renders/blender_grip_and_poses_check.png",
-  "elapsed_s": 47.1
+  "elapsed_s": 47.8
 }

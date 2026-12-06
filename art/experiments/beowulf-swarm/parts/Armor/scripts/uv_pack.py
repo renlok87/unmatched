@@ -66,7 +66,7 @@ def _shelf(sizes: List[Tuple[float, float]], margin: float):
     return pos
 
 
-def pack_uvmap(ob, buckle_mat: int, buckle_uvs, s0: float = 0.62, margin_px: int = 10, res: int = 2048) -> float:
+def pack_uvmap(ob, buckle_mat: int, buckle_uvs, fur_mat: int = -1, fur_uvs=None, s0: float = 0.62, margin_px: int = 10, res: int = 2048) -> float:
     me = ob.data
     buck_start, buck_uv_bake = buckle_uvs
     bm = bmesh.new()
@@ -77,7 +77,7 @@ def pack_uvmap(ob, buckle_mat: int, buckle_uvs, s0: float = 0.62, margin_px: int
     margin = margin_px / res
     by_mat: Dict[int, list] = {}
     for f in bm.faces:
-        if f.material_index == buckle_mat:
+        if f.material_index == buckle_mat or (fur_mat >= 0 and f.material_index == fur_mat):
             continue
         by_mat.setdefault(f.material_index, []).append(f)
     isl_by_mat = {m: _islands(bm, uvt, fs) for m, fs in by_mat.items()}
@@ -117,19 +117,21 @@ def pack_uvmap(ob, buckle_mat: int, buckle_uvs, s0: float = 0.62, margin_px: int
                         h_isl = max(ll[uvt].uv.y for ff in isl for ll in ff.loops) - mn[1]
                         du, dv = h_isl - dv, du
                     l[uvm].uv = (px + du * s, py + dv * s)
-    # buckle: baked layout scaled uniformly around (0.5, 0.5) by BUCKLE_UV_SCALE so its texel density
-    # harmonizes with the rest of SK_Armor on UVMap (keeping P95 UV stretch <= 2.0x), while
-    # MAT_Gold_Norse_Buckle's Mapping node restores 1:1 full-resolution 0..1 baked sampling!
-    BUCKLE_UV_SCALE = 0.14
+    # buckle: native 1:1 [0..1] baked layout directly on UVMap (UV0) for both Cycles and UE5!
     bmap = {}
     for k, uvs in enumerate(buck_uv_bake):
         f = bm.faces[buck_start + k]
         bmap[f] = uvs
     for f, uvs in bmap.items():
-        d = uvs  # {global vertex index: uv}
+        d = uvs
         for l in f.loops:
-            u0, v0 = d.get(l.vert.index, (0.5, 0.5))
-            l[uvm].uv = (0.5 + (u0 - 0.5) * BUCKLE_UV_SCALE, 0.5 + (v0 - 0.5) * BUCKLE_UV_SCALE)
+            l[uvm].uv = d.get(l.vert.index, (0.5, 0.5))
+    # 3D fur cards: native 1:1 [0..1] fur-tuft strip layout directly on UVMap (UV0) for Cycles & UE5 M_Mod_FurStrands!
+    if fur_mat >= 0 and fur_uvs is not None:
+        for f_idx, uvs_dict in fur_uvs.items():
+            f = bm.faces[f_idx]
+            for l in f.loops:
+                l[uvm].uv = uvs_dict.get(l.vert.index, (0.5, 0.5))
     bm.to_mesh(me)
     bm.free()
     # make UVMap the first channel (UE UV0)

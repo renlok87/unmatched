@@ -4,23 +4,26 @@
   "worker": "body-anatomy",
   "mesh_type": "SK",
   "blend_path": "art/experiments/beowulf-swarm/parts/BodyFace/export/BodyFace.blend",
-  "object_name": "Mannequin_Body",
+  "object_name": "SK_BodyFace",
   "material_slots": [
     {
       "slot_index": 0,
-      "bible_material_id": "MAT_Body_Skin",
+      "bible_material_id": "MAT_Head_Skin",
       "baked_textures": {
-        "base_color": "art/experiments/beowulf-swarm/parts/BodyFace/export/textures/T_Body_BaseColor.png",
-        "roughness": "art/experiments/beowulf-swarm/parts/BodyFace/export/textures/T_Body_Roughness.png",
-        "normal_gl": "art/experiments/beowulf-swarm/parts/BodyFace/export/textures/T_Skin_MicroPore_N.png",
-        "ao": "art/experiments/beowulf-swarm/parts/BodyFace/export/textures/T_Body_AO.png"
+        "base_color": "art/experiments/beowulf-swarm/parts/BodyFace/textures/T_Head_BaseColor.png",
+        "normal_dx": "art/experiments/beowulf-swarm/parts/BodyFace/textures/T_Head_NormalDX.png",
+        "roughness": "art/experiments/beowulf-swarm/parts/BodyFace/textures/T_Head_Roughness.png",
+        "ao": "art/experiments/beowulf-swarm/parts/BodyFace/textures/T_Head_AO.png"
       }
     },
     {
       "slot_index": 1,
-      "bible_material_id": "MAT_Eye_Cornea",
+      "bible_material_id": "MAT_Body_Skin",
       "baked_textures": {
-        "base_color": "art/experiments/beowulf-swarm/parts/BodyFace/export/textures/T_Eye_Iris_BC.png"
+        "base_color": "art/experiments/beowulf-swarm/parts/BodyFace/textures/T_Body_BaseColor.png",
+        "normal_dx": "art/experiments/beowulf-swarm/parts/BodyFace/textures/T_Body_NormalDX.png",
+        "roughness": "art/experiments/beowulf-swarm/parts/BodyFace/textures/T_Body_Roughness.png",
+        "ao": "art/experiments/beowulf-swarm/parts/BodyFace/textures/T_Body_AO.png"
       }
     }
   ],
@@ -29,49 +32,40 @@
   },
   "hide_body_zones": [],
   "input_hashes": {
-    "mannequin_sha256": "81ed3f2137dec4633e8cbd3896bd2a5ae6c61c63bd50503de9cea3a1a78b1ed6",
-    "bible_sha256": "e0813867f07494fd713dd1fb50b5ac2d4b41fca5b627385dc7c4c59c20de4f94",
+    "mannequin_sha256": "517559618f3be0a352319cb9a68b4d2be3e099f982e0d8868990039e9ff8f02c",
+    "bible_sha256": "9744e1953db197ec015dbd16d5d885d987116afc4e12fe214a8e7b933d0b2f5f",
     "source_sha256": "2c0a0a96687f1e3778cee6dadbcfb25a59f1187e945ceacfe156972296b37496",
-    "script_sha256": "d2d247ac9123631a58bba70d900c7b73ed7600270eba0c78a3ed6bc379f43c7f"
+    "script_sha256": "7bbba142ff228ce439a2d868e16ec2ed959080a1b199203605e9b05c1d291fc0"
   },
   "validation": {
     "passed": true,
-    "tris": 26756,
-    "quad_ratio": 1.0,
+    "tris": 27146,
+    "quad_ratio": 0.0,
     "non_manifold_edges": 0,
     "ngons": 0,
-    "max_uv_stretch": 2.435,
-    "texel_density_px_per_cm": 11.3,
+    "max_uv_stretch": 2.316,
+    "texel_density_px_per_cm": 16.63,
     "max_penetration_mm": 0.0,
-    "validator_timestamp": "2026-12-06T12:26:35.558320+00:00"
+    "validator_timestamp": "2026-12-06T15:01:42.806928+00:00"
   },
   "extra_objects": {
-    "Mannequin_Eye_L": "MAT_Eye_Cornea",
-    "Mannequin_Eye_R": "MAT_Eye_Cornea",
-    "Prop_EyelashCards": {
-      "material": "MAT_Eyelash_Cards",
-      "alpha": "art/experiments/beowulf-swarm/parts/BodyFace/export/textures/T_Eyelash_RGBA.png"
+    "SK_Eye_L": {
+      "material": "MAT_Eye_Cornea",
+      "base_color": "art/experiments/beowulf-swarm/parts/BodyFace/textures/T_Eye_BaseColor.png"
+    },
+    "SK_Eye_R": {
+      "material": "MAT_Eye_Cornea",
+      "base_color": "art/experiments/beowulf-swarm/parts/BodyFace/textures/T_Eye_BaseColor.png"
+    },
+    "SK_EyeShell": {
+      "material": "MAT_EyeShell"
+    },
+    "SK_EyeEdge": {
+      "material": "MAT_EyeEdge"
+    },
+    "SK_Eyelashes": {
+      "material": "MAT_Eyelashes",
+      "alpha": "art/experiments/beowulf-swarm/parts/BodyFace/textures/T_Eyelashes_Alpha.png"
     }
-  },
-  "qa_review": {
-    "approved": true,
-    "score": 8.2,
-    "p0_count": 0,
-    "reviewer_profile": "Opus high",
-    "round": 1,
-    "renders": [
-      "art/experiments/beowulf-swarm/parts/BodyFace/qa_renders/BodyFace_qa_contact_sheet.png",
-      "art/experiments/beowulf-swarm/parts/BodyFace/qa_renders/BodyFace_face_macro.png",
-      "art/experiments/beowulf-swarm/parts/BodyFace/qa_renders/BodyFace_01_front_000.png",
-      "art/experiments/beowulf-swarm/parts/BodyFace/qa_renders/BodyFace_02_q34_045.png",
-      "art/experiments/beowulf-swarm/parts/BodyFace/qa_renders/BodyFace_03_back_180.png",
-      "art/experiments/beowulf-swarm/parts/BodyFace/qa_renders/BodyFace_04_board_55.png"
-    ],
-    "p1_notes": [
-      "Hands and wrists show white/orange speckle noise (freckle/flush masks) at board distance; hands stay visible holding sword and shield, so smooth the masks to an even #C99E80 tone.",
-      "Ears read paler, with an orange SSS hotspot on the viewer-right ear; tone-match them to the cheeks.",
-      "Scalp has a hard hairline band and a white grazing-angle projection smear on the upper right temple; hidden by HairBare/Helmet, but feather the band for safety.",
-      "Contract-level note for the coordinator: the frozen canonical mannequin is lean (thin upper arms and forearms, narrow shoulders) vs the massive arms of the front ref; arms are visible between the sleeves and bracers."
-    ]
   }
 }

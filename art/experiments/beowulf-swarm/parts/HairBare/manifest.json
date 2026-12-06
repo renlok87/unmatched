@@ -1,5 +1,6 @@
 {
   "schema_version": "1.0.0",
+  "pipeline_version": "v2_metahuman_real_hair_curves_4k",
   "module_id": "HairBare",
   "worker": "face-hair",
   "mesh_type": "SK",
@@ -9,19 +10,39 @@
     {
       "slot_index": 0,
       "bible_material_id": "MAT_Hair_Norse",
+      "ue_blend_mode": "BLEND_Masked",
       "baked_textures": {
         "base_color": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_BaseColor.png",
         "alpha": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Alpha.png",
+        "normal_dx": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_NormalDX.png",
         "strand_id": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_ID.png",
         "root_tip": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Root.png",
-        "normal_gl": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Normal.png"
+        "depth": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Depth.png"
       },
       "extra_textures": {
-        "depth": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Depth.png"
+        "normal_gl": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Normal.png",
+        "atlas_preview": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Atlas_Preview.png"
       }
     },
     {
       "slot_index": 1,
+      "bible_material_id": "MAT_Hair_Soft",
+      "ue_blend_mode": "BLEND_Translucent",
+      "baked_textures": {
+        "base_color": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_BaseColor.png",
+        "alpha": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Alpha.png",
+        "normal_dx": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_NormalDX.png",
+        "strand_id": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_ID.png",
+        "root_tip": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Root.png",
+        "depth": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Depth.png"
+      },
+      "extra_textures": {
+        "normal_gl": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Normal.png",
+        "atlas_preview": "art/experiments/beowulf-swarm/parts/HairBare/textures/T_Hair_Atlas_Preview.png"
+      }
+    },
+    {
+      "slot_index": 2,
       "bible_material_id": "MAT_Gold_Norse",
       "cc0_pbr_id": "gold_ornate",
       "baked_textures": {
@@ -37,73 +58,65 @@
   },
   "hide_body_zones": [],
   "input_hashes": {
-    "mannequin_sha256": "81ed3f2137dec4633e8cbd3896bd2a5ae6c61c63bd50503de9cea3a1a78b1ed6",
-    "bible_sha256": "e0813867f07494fd713dd1fb50b5ac2d4b41fca5b627385dc7c4c59c20de4f94",
-    "breakdown_sha256": "8367d0d84f85a533345e3614102d74c42b3a11eda6ea1853618c8e0592d8ad70",
-    "landmarks_sha256": "4c20e71e41aaa1f6a84525bc8ce18d580d1dda5317e6d168b94d249afc17c171",
-    "script_sha256": "b66111a7f78f3b6e2363cb56c5b007f497147a7a25a1b133c00abf6eff6066a5",
-    "source_sha256": "3790793372b616857c8ed32f3e432dd0c7f15ee0ca140a95239bb93eb1648b53"
+    "mannequin_sha256": "517559618f3be0a352319cb9a68b4d2be3e099f982e0d8868990039e9ff8f02c",
+    "bible_sha256": "9744e1953db197ec015dbd16d5d885d987116afc4e12fe214a8e7b933d0b2f5f",
+    "breakdown_sha256": "38855ff9637d93bd2c6e67acb53201b4d6bcf2a4da92375f8c1be068d8047ac0",
+    "landmarks_sha256": "3665f15f9af72847541f9cf1be8844f56aee2eaf737bd7766ec66a366de10100",
+    "script_sha256": "cb38d114112b2b1b3719c802dfa8656248a3fccf96f07a080b5ceda22a9b89cf",
+    "atlas_script_sha256": "43cc10b06a180b4237ee8ee90a873511336361c771ed86a625b31847dcc793bb",
+    "source_sha256": "c80b66e3c212a9cc2ae2872cdb6ff82216fe17f0d4b30cdf0be62c861849a13b"
   },
   "build_report": {
+    "pipeline_version": "v2_metahuman_real_hair_curves_4k",
     "mode": "bare",
     "object": "SK_HairBare",
-    "tris": 13196,
+    "tris": 11600,
+    "material_slots": [
+      "MAT_Hair_Norse",
+      "MAT_Hair_Soft",
+      "MAT_Gold_Norse"
+    ],
     "faces_by_group": {
-      "coiffure": 1664,
-      "hairline": 406,
-      "scalp": 648,
-      "sideburn": 72,
-      "beard": 1598,
-      "beard_shell": 230,
-      "braid": 1422,
-      "gold": 480,
-      "braid_tassel": 78
+      "mane_base": 1056,
+      "mane_hero": 1824,
+      "mane_nape": 154,
+      "hairline_soft": 368,
+      "sideburn": 90,
+      "flyaway_soft": 308,
+      "eyebrow": 84,
+      "mustache": 490,
+      "beard_cheek": 152,
+      "beard_chin": 28,
+      "beard_body": 670,
+      "braid_cards": 180,
+      "braid_fringe": 36,
+      "gold_ring": 360
     },
     "counts": {
-      "coiffure_faces": 1664,
-      "scalp_cards": 88,
-      "hairline_cards": 58,
-      "sideburn_cards": 18,
-      "beard_cards": 149,
-      "mustache_cards": 42,
-      "cap_faces": 0,
-      "beard_shell_faces": 210,
+      "tier0_base": 44,
+      "tier1_hero": 76,
+      "tier2_nape": 22,
+      "tier3_hairline_sb": 56,
+      "tier4_flyaways": 28,
+      "eyebrow_cards": 28,
+      "mustache_cards": 60,
+      "beard_cards": 119,
       "braids": 3
     },
-    "uv_card_median_ratio": 8.752,
-    "uv_stretch_p95": 2.125,
-    "min_body_clearance_mm": 0.699,
-    "min_braid_bottom_z_m": 1.5313,
-    "verts_pushed_out": 1339,
+    "uv_stretch_p95": 2.623,
+    "min_braid_bottom_z_m": 1.548,
+    "verts_pushed_out": 778,
     "verts_clamped_in_helm": 0
   },
   "validation": {
     "passed": true,
-    "tris": 13196,
+    "tris": 11600,
     "quad_ratio": 1.0,
     "non_manifold_edges": 0,
     "ngons": 0,
-    "max_uv_stretch": 2.125,
-    "texel_density_px_per_cm": 155.51,
+    "max_uv_stretch": 2.623,
+    "texel_density_px_per_cm": 103.71,
     "max_penetration_mm": 0.0,
-    "validator_timestamp": "2026-12-06T13:35:12.835513+00:00"
-  },
-  "qa_review": {
-    "approved": true,
-    "score": 8.1,
-    "p0_count": 0,
-    "reviewer_profile": "Gemini 4 Neon XHigh",
-    "round": 2,
-    "renders": [
-      "art/experiments/beowulf-swarm/parts/HairBare/qa_renders/HairBare_qa_contact_sheet.png",
-      "art/experiments/beowulf-swarm/parts/HairBare/qa_renders/HairBare_01_front_000.png",
-      "art/experiments/beowulf-swarm/parts/HairBare/qa_renders/HairBare_02_q34_045.png",
-      "art/experiments/beowulf-swarm/parts/HairBare/qa_renders/HairBare_03_back_180.png",
-      "art/experiments/beowulf-swarm/parts/HairBare/qa_renders/HairBare_04_board_55.png"
-    ],
-    "p1_notes": [
-      "Bottom ends of back nape hair cards and lower cheek-beard cards terminate in slightly squared-off shingle edges rather than feathered wispy hair tips.",
-      "Minor angular notch where temple hairline meets sideburn cards in 3/4 view; tiny dark shadow speck on lower-right nape tip."
-    ]
+    "validator_timestamp": "2026-12-06T15:19:26.010097+00:00"
   }
 }

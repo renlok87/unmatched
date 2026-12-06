@@ -210,6 +210,82 @@ def attach_cpd_with_mask(mat, bc_node, bc_pin="", base_mask_node=None, base_mask
     return mat
 
 
+def attach_cpd_translucent(mat, bc_node, bc_pin="", op_node=None, op_pin="", em_node=None, em_pin="", hit_rim_scale=0.0):
+    """Wire native Unmatched CPD 12/13/14 (+ shared actor origin CPD 15..18) onto a BLEND_Translucent material (EyeShell/EyeEdge)!"""
+    g = mcu.MatGraph(mat)
+    mp = u.MaterialProperty
+    cmot = u.CustomMaterialOutputType
+    mat.set_editor_property("blend_mode", u.BlendMode.BLEND_TRANSLUCENT)
+    try:
+        mat.set_editor_property("translucency_lighting_mode", u.TranslucencyLightingMode.TLM_SURFACE)
+    except Exception:
+        pass
+    if em_node is None:
+        em_node = g.expr(u.MaterialExpressionConstant3Vector, 180, -180)
+        em_node.set_editor_property("constant", u.LinearColor(0.0, 0.0, 0.0, 1.0))
+        em_pin = ""
+
+    cpd_hit = g.cpd_scalar("CPD_HitTint", 12, 180, 0)
+    cpd_dis = g.cpd_scalar("CPD_Dissolve", 13, 180, 90)
+    cpd_sty = g.cpd_scalar("CPD_DissolveStyle", 14, 180, 180)
+    cpd_rx  = g.cpd_scalar("CPD_RootX", 15, 180, 720)
+    cpd_ry  = g.cpd_scalar("CPD_RootY", 16, 180, 810)
+    cpd_rz  = g.cpd_scalar("CPD_RootZ", 17, 180, 900)
+    cpd_rs  = g.cpd_scalar("CPD_RootScale", 18, 180, 990)
+    p_hmb   = g.scalar("HitMetalBoost", 0.0, 180, 1080)
+    p_hrs   = g.scalar("HitRimScale", float(hit_rim_scale), 180, 1170)
+    p_hre   = g.scalar("HitRimExp", 6.0, 180, 1260)
+    wp = g.expr(u.MaterialExpressionWorldPosition, 180, 290)
+    ap = g.expr(u.MaterialExpressionActorPositionWS, 180, 390)
+    unit_z = g.expr(u.MaterialExpressionConstant3Vector, 40, 490)
+    unit_z.set_editor_property("constant", u.LinearColor(0.0, 0.0, 1.0, 0.0))
+    xf = g.expr(u.MaterialExpressionTransform, 220, 490)
+    xf.set_editor_property("transform_source_type", u.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL)
+    xf.set_editor_property("transform_type", u.MaterialVectorCoordTransform.TRANSFORM_WORLD)
+    g.conn(unit_z, "", xf, "")
+    sp = g.expr(u.MaterialExpressionScreenPosition, 180, 610)
+
+    cust = g.custom(
+        "UM_Modular_CombatCPD",
+        cmot.CMOT_FLOAT3,
+        ("OrigBC", "OrigEm", "HitTint", "Dissolve", "DissolveStyle", "WorldPos", "ActorPos", "UnitZWorld", "ScreenPos", "RootX", "RootY", "RootZ", "RootScale", "HitMetalBoost", "HitRimScale", "HitRimExp"),
+        BEOWULF_CPD_COMBAT_HLSL,
+        520,
+        120,
+        add_outputs=[("OutEmissive", cmot.CMOT_FLOAT3), ("OutMask", cmot.CMOT_FLOAT1)],
+    )
+    g.conn(bc_node, bc_pin, cust, "OrigBC")
+    g.conn(em_node, em_pin, cust, "OrigEm")
+    g.conn(cpd_hit, "", cust, "HitTint")
+    g.conn(cpd_dis, "", cust, "Dissolve")
+    g.conn(cpd_sty, "", cust, "DissolveStyle")
+    g.conn(wp, "", cust, "WorldPos")
+    g.conn(ap, "", cust, "ActorPos")
+    g.conn(xf, "", cust, "UnitZWorld")
+    g.conn(sp, "", cust, "ScreenPos")
+    g.conn(cpd_rx, "", cust, "RootX")
+    g.conn(cpd_ry, "", cust, "RootY")
+    g.conn(cpd_rz, "", cust, "RootZ")
+    g.conn(cpd_rs, "", cust, "RootScale")
+    g.conn(p_hmb, "", cust, "HitMetalBoost")
+    g.conn(p_hrs, "", cust, "HitRimScale")
+    g.conn(p_hre, "", cust, "HitRimExp")
+
+    g.prop(cust, "", mp.MP_BASE_COLOR)
+    g.prop(cust, "OutEmissive", mp.MP_EMISSIVE_COLOR)
+    if op_node is not None:
+        mul_o = g.expr(u.MaterialExpressionMultiply, 820, 280)
+        g.conn(op_node, op_pin, mul_o, "A")
+        g.conn(cust, "OutMask", mul_o, "B")
+        g.prop(mul_o, "", mp.MP_OPACITY)
+    else:
+        g.prop(cust, "OutMask", mp.MP_OPACITY)
+
+    MEL.recompile_material(mat)
+    mcu.save_asset(mat)
+    return mat
+
+
 def import_all_textures():
     WORK_DIR.mkdir(parents=True, exist_ok=True)
     tex = {}
@@ -218,15 +294,19 @@ def import_all_textures():
     tex["FlatNormal"] = mcu.make_flat_texture(WORK_DIR, UE_TEX_CC0, "T_Default_FlatNormal", (128, 128, 255, 255), "NORMAL_DX")
     tex["MidGray"] = mcu.make_flat_texture(WORK_DIR, UE_TEX_CC0, "T_Default_MidGray", (128, 128, 128, 255), "LINEAR")
 
-    # 1. BodyFace + Eyes + Eyelashes + HideMasks
-    bf_tex = PARTS_DIR / "BodyFace" / "export" / "textures"
+    # 1. V2 MetaHuman BodyFace (4K Head + 4K Body + 2K Eye + 1K Eyelashes) + HideMasks
+    bf_tex = PARTS_DIR / "BodyFace" / "textures"
     for k, fname, kind in (
+        ("Head_BC",       "T_Head_BaseColor.png",  "BC"),
+        ("Head_N",        "T_Head_NormalDX.png",   "NORMAL_DX"),
+        ("Head_R",        "T_Head_Roughness.png",  "LINEAR"),
+        ("Head_AO",       "T_Head_AO.png",         "LINEAR"),
         ("Body_BC",       "T_Body_BaseColor.png",  "BC"),
+        ("Body_N",        "T_Body_NormalDX.png",   "NORMAL_DX"),
         ("Body_R",        "T_Body_Roughness.png",  "LINEAR"),
         ("Body_AO",       "T_Body_AO.png",         "LINEAR"),
-        ("SkinPore_N",    "T_Skin_MicroPore_N.png","NORMAL_GL"),
-        ("Eye_Iris_BC",   "T_Eye_Iris_BC.png",     "BC"),
-        ("Eyelash_RGBA",  "T_Eyelash_RGBA.png",    "BC"),
+        ("Eye_BC",        "T_Eye_BaseColor.png",   "BC"),
+        ("Eyelash_Alpha", "T_Eyelashes_Alpha.png", "LINEAR"),
     ):
         tex[k] = mcu.import_texture(bf_tex / fname, UE_TEX_BAKED, Path(fname).stem, kind)
 
@@ -234,14 +314,15 @@ def import_all_textures():
         p = MASK_DIR / f"T_BodyHideMask_{sid}.png"
         tex[f"HideMask_{sid}"] = mcu.import_texture(p, UE_TEX_BAKED, f"T_BodyHideMask_{sid}", "LINEAR")
 
-    # 2. Hair Strand Atlas
+    # 2. V2 4K Hair & Braid Strand Atlas (DirectX NormalDX + Depth + Root + ID!)
     hr_tex = PARTS_DIR / "HairBare" / "textures"
     for k, fname, kind in (
         ("Hair_BC",    "T_Hair_BaseColor.png", "BC"),
         ("Hair_Alpha", "T_Hair_Alpha.png",     "LINEAR"),
         ("Hair_ID",    "T_Hair_ID.png",        "LINEAR"),
         ("Hair_Root",  "T_Hair_Root.png",      "LINEAR"),
-        ("Hair_N",     "T_Hair_Normal.png",    "NORMAL_GL"),
+        ("Hair_Depth", "T_Hair_Depth.png",     "LINEAR"),
+        ("Hair_N",     "T_Hair_NormalDX.png",  "NORMAL_DX"),
     ):
         tex[k] = mcu.import_texture(hr_tex / fname, UE_TEX_BAKED, Path(fname).stem, kind)
 
@@ -255,21 +336,46 @@ def import_all_textures():
     ):
         tex[k] = mcu.import_texture(hm_tex / fname, UE_TEX_BAKED, Path(fname).stem, kind)
 
-    # 4. Armor Baked 2K (7 slots)
+    # 4. V2 Armor Baked 2K (6 metallic/leather/wool slots + 2K 3D Fur-Card Boot Cuffs!)
     ar_tex = PARTS_DIR / "Armor" / "export" / "textures"
-    for slot_tag in ("Chainmail", "GoldTrim", "LeatherBelt", "LeatherWraps", "Trousers", "BearFur", "Buckle"):
+    for slot_tag in ("Chainmail", "GoldTrim", "LeatherBelt", "LeatherWraps", "Trousers", "Buckle"):
         tex[f"Armor_{slot_tag}_BC"] = mcu.import_texture(ar_tex / f"T_Armor_{slot_tag}_BC.png", UE_TEX_BAKED, f"T_Armor_{slot_tag}_BC", "BC")
         tex[f"Armor_{slot_tag}_N"]  = mcu.import_texture(ar_tex / f"T_Armor_{slot_tag}_N_DX.png", UE_TEX_BAKED, f"T_Armor_{slot_tag}_N_DX", "NORMAL_DX")
         tex[f"Armor_{slot_tag}_R"]  = mcu.import_texture(ar_tex / f"T_Armor_{slot_tag}_R.png", UE_TEX_BAKED, f"T_Armor_{slot_tag}_R", "LINEAR")
         tex[f"Armor_{slot_tag}_AO"] = mcu.import_texture(ar_tex / f"T_Armor_{slot_tag}_AO.png", UE_TEX_BAKED, f"T_Armor_{slot_tag}_AO", "LINEAR")
+    for k, fname, kind in (
+        ("BootFur_BC",    "T_BootFur_BaseColor.png", "BC"),
+        ("BootFur_Alpha", "T_BootFur_Alpha.png",     "LINEAR"),
+        ("BootFur_N",     "T_BootFur_NormalDX.png",  "NORMAL_DX"),
+        ("BootFur_AO",    "T_BootFur_AO.png",        "LINEAR"),
+        ("BootFur_R",     "T_BootFur_Roughness.png", "LINEAR"),
+    ):
+        tex[k] = mcu.import_texture(ar_tex / fname, UE_TEX_BAKED, Path(fname).stem, kind)
 
-    # 5. Cloak Baked 2K (3 slots: Fur, Lining, Torc)
-    cl_tex = PARTS_DIR / "Cloak" / "export" / "textures"
-    for slot_tag in ("Fur", "Lining", "Torc"):
-        tex[f"Cloak_{slot_tag}_BC"] = mcu.import_texture(cl_tex / f"T_Cloak_{slot_tag}_BaseColor.png", UE_TEX_BAKED, f"T_Cloak_{slot_tag}_BaseColor", "BC")
-        tex[f"Cloak_{slot_tag}_N"]  = mcu.import_texture(cl_tex / f"T_Cloak_{slot_tag}_NormalDX.png",  UE_TEX_BAKED, f"T_Cloak_{slot_tag}_NormalDX",  "NORMAL_DX")
-        tex[f"Cloak_{slot_tag}_AO"] = mcu.import_texture(cl_tex / f"T_Cloak_{slot_tag}_AO.png",        UE_TEX_BAKED, f"T_Cloak_{slot_tag}_AO",        "LINEAR")
-        tex[f"Cloak_{slot_tag}_R"]  = mcu.import_texture(cl_tex / f"T_Cloak_{slot_tag}_Roughness.png", UE_TEX_BAKED, f"T_Cloak_{slot_tag}_Roughness", "LINEAR")
+    # 5. V2 Cloak 4K Real 3D Bear & Frost-Wolf Fur Atlases + Lining + Torc!
+    cl_tex = PARTS_DIR / "Cloak" / "textures"
+    for k, fname, kind in (
+        ("Cloak_BearFur_BC",         "T_BearFur_BaseColor.png",             "BC"),
+        ("Cloak_FrostWolf_BC",       "T_FrostWolfFur_BaseColor.png",        "BC"),
+        ("Cloak_BearFur_N",          "T_BearFur_NormalDX.png",              "NORMAL_DX"),
+        ("Cloak_BearFur_AO",         "T_BearFur_AO.png",                    "LINEAR"),
+        ("Cloak_BearFur_R",          "T_BearFur_Roughness.png",             "LINEAR"),
+        ("Cloak_FurStrands_BC",      "T_BearFur_Strands_BaseColor.png",     "BC"),
+        ("Cloak_FrostStrands_BC",    "T_FrostWolfFur_Strands_BaseColor.png","BC"),
+        ("Cloak_FurStrands_Alpha",   "T_BearFur_Strands_Alpha.png",         "LINEAR"),
+        ("Cloak_FurStrands_N",       "T_BearFur_Strands_NormalDX.png",      "NORMAL_DX"),
+        ("Cloak_FurStrands_AO",      "T_BearFur_Strands_AO.png",            "LINEAR"),
+        ("Cloak_FurStrands_R",       "T_BearFur_Strands_Roughness.png",     "LINEAR"),
+        ("Cloak_Lining_BC",          "T_Cloak_Lining_BaseColor.png",        "BC"),
+        ("Cloak_Lining_N",           "T_Cloak_Lining_NormalDX.png",         "NORMAL_DX"),
+        ("Cloak_Lining_AO",          "T_Cloak_Lining_AO.png",               "LINEAR"),
+        ("Cloak_Lining_R",           "T_Cloak_Lining_Roughness.png",        "LINEAR"),
+        ("Cloak_Torc_BC",            "T_Cloak_Torc_BaseColor.png",          "BC"),
+        ("Cloak_Torc_N",             "T_Cloak_Torc_NormalDX.png",           "NORMAL_DX"),
+        ("Cloak_Torc_AO",            "T_Cloak_Torc_AO.png",                 "LINEAR"),
+        ("Cloak_Torc_R",             "T_Cloak_Torc_Roughness.png",          "LINEAR"),
+    ):
+        tex[k] = mcu.import_texture(cl_tex / fname, UE_TEX_BAKED, Path(fname).stem, kind)
 
     # 6. Sword & Shield Baked Maps
     for mod in ("Sword", "Shield"):
@@ -303,29 +409,27 @@ def build_beowulf_master_materials(tex):
     masters = {}
 
     # -------------------------------------------------------------------------
-    # 1. M_Mod_Skin (Weathered #C99E80 Nordic Skin + Roughness-Masked SSS + MicroPore + BodyHideMask + Native CPD!)
+    # 1. V2 M_Mod_Skin (4K MetaHuman Head & Muscular Body NormalDX + AO + Roughness + Roughness-Masked SSS + BodyHideMask + Native CPD!)
     # -------------------------------------------------------------------------
     m_skin = mcu.begin_mat(UE_MATS, "M_Mod_Skin", two_sided=False, shading_model=msm.MSM_SUBSURFACE, skel=True, morph=True)
     g = mcu.MatGraph(m_skin)
     uv0 = g.uv(0, -1100, 0)
-    pore_t = g.scalar("PoreTileScale", 22.0, -1100, 620)
-    uv_p = g.expr(u.MaterialExpressionMultiply, -900, 600); g.conn(uv0, "", uv_p, "A"); g.conn(pore_t, "", uv_p, "B")
-    t_bc   = g.tex2d("BaseColor",       st.SAMPLERTYPE_COLOR,  tex["Body_BC"],          -700, -340); g.conn(uv0, "", t_bc, "UVs")
-    t_ao   = g.tex2d("BakedAO",         st.SAMPLERTYPE_MASKS,  tex["Body_AO"],          -700, -120); g.conn(uv0, "", t_ao, "UVs")
-    t_r    = g.tex2d("RoughnessMap",    st.SAMPLERTYPE_MASKS,  tex["Body_R"],           -700,  100); g.conn(uv0, "", t_r, "UVs")
-    t_mask = g.tex2d("BodyHideMask",    st.SAMPLERTYPE_MASKS,  tex["HideMask_WarKing"], -700,  320); g.conn(uv0, "", t_mask, "UVs")
-    t_pn   = g.tex2d("MicroPoreNormal", st.SAMPLERTYPE_NORMAL, tex["SkinPore_N"],       -700,  580); g.conn(uv_p, "", t_pn, "UVs")
+    t_bc   = g.tex2d("BaseColor",    st.SAMPLERTYPE_COLOR,  tex["Head_BC"],  -700, -340); g.conn(uv0, "", t_bc, "UVs")
+    t_ao   = g.tex2d("BakedAO",      st.SAMPLERTYPE_MASKS,  tex["Head_AO"],  -700, -120); g.conn(uv0, "", t_ao, "UVs")
+    t_r    = g.tex2d("RoughnessMap", st.SAMPLERTYPE_MASKS,  tex["Head_R"],   -700,  100); g.conn(uv0, "", t_r, "UVs")
+    t_mask = g.tex2d("BodyHideMask", st.SAMPLERTYPE_MASKS,  tex["White"],    -700,  320); g.conn(uv0, "", t_mask, "UVs")
+    t_nrm  = g.tex2d("BakedNormal",  st.SAMPLERTYPE_NORMAL, tex["Head_N"],   -700,  560); g.conn(uv0, "", t_nrm, "UVs")
 
-    p_alb  = g.scalar("AlbedoScale", 0.86, -460, -340)
-    p_ao_s = g.scalar("AOStrength", 0.74, -460, -240)
-    p_rmin = g.scalar("RoughnessMin", 0.44, -460, 80)
-    p_rmax = g.scalar("RoughnessMax", 0.78, -460, 180)
-    p_pore = g.scalar("PoreStrength", 0.88, -460, 520)
-    p_sss  = g.vector("SubsurfaceColor", (0.14, 0.036, 0.020, 1.0), -460, 320)
+    p_alb  = g.scalar("AlbedoScale", 0.90, -460, -340)
+    p_ao_s = g.scalar("AOStrength", 0.68, -460, -240)
+    p_rmin = g.scalar("RoughnessMin", 0.36, -460, 80)
+    p_rmax = g.scalar("RoughnessMax", 0.72, -460, 180)
+    p_ns   = g.scalar("NormalStrength", 1.05, -460, 520)
+    p_sss  = g.vector("SubsurfaceColor", (0.145, 0.032, 0.018, 1.0), -460, 320)
 
     c_bc = g.custom(
         "BeowulfSkinBC", cmot.CMOT_FLOAT3, ("BC", "AO", "AOStr", "AlbScale"),
-        "float ao_f = lerp(0.36, 1.0, pow(saturate(AO), 1.08)); return saturate(BC.rgb * AlbScale * lerp(1.0, ao_f, saturate(AOStr)));",
+        "float ao_f = lerp(0.42, 1.0, pow(saturate(AO), 1.05)); return saturate(BC.rgb * AlbScale * lerp(1.0, ao_f, saturate(AOStr)));",
         -240, -180,
     )
     g.conn(t_bc, "RGB", c_bc, "BC"); g.conn(t_ao, "R", c_bc, "AO"); g.conn(p_ao_s, "", c_bc, "AOStr"); g.conn(p_alb, "", c_bc, "AlbScale")
@@ -333,12 +437,12 @@ def build_beowulf_master_materials(tex):
     c_rgh = g.custom("SkinRoughClamp", cmot.CMOT_FLOAT1, ("RIn", "RMin", "RMax"), "return clamp(RIn, RMin, RMax);", -240, 80)
     g.conn(t_r, "R", c_rgh, "RIn"); g.conn(p_rmin, "", c_rgh, "RMin"); g.conn(p_rmax, "", c_rgh, "RMax")
     g.prop(c_rgh, "", mp.MP_ROUGHNESS)
-    g.prop(g.scalar("Specular", 0.30, -240, 180), "", mp.MP_SPECULAR)
+    g.prop(g.scalar("Specular", 0.36, -240, 180), "", mp.MP_SPECULAR)
 
-    # Roughness-Masked SSS: R > 0.68 smoothly drops SSS to 0 (brow/stubble safe!)
+    # Roughness-Masked SSS: R > 0.62 smoothly drops SSS so stubble & brows remain crisp!
     c_sss = g.custom(
         "SkinMaskedSSS", cmot.CMOT_FLOAT3, ("SSSCol", "RIn"),
-        "float hm = 1.0 - smoothstep(0.66, 0.78, saturate(RIn)); return SSSCol.rgb * hm;",
+        "float hm = 1.0 - smoothstep(0.60, 0.74, saturate(RIn)); return SSSCol.rgb * hm;",
         -240, 290,
     )
     g.conn(p_sss, "RGBA", c_sss, "SSSCol"); g.conn(t_r, "R", c_sss, "RIn")
@@ -346,124 +450,160 @@ def build_beowulf_master_materials(tex):
     g.prop(g.scalar("SubsurfaceOpacity", 0.992, -240, 400), "", mp.MP_OPACITY)
 
     c_nrm = g.custom(
-        "SkinPoreN", cmot.CMOT_FLOAT3, ("N", "Str", "RIn"),
-        "float pm = (1.0 - smoothstep(0.68, 0.80, saturate(RIn))) * saturate(Str); return normalize(float3(N.xy * pm, max(0.08, N.z)));",
+        "Skin4KNormal", cmot.CMOT_FLOAT3, ("N", "Str"),
+        "return normalize(float3(N.xy * Str, max(0.08, N.z)));",
         -240, 520,
     )
-    g.conn(t_pn, "RGB", c_nrm, "N"); g.conn(p_pore, "", c_nrm, "Str"); g.conn(t_r, "R", c_nrm, "RIn")
+    g.conn(t_nrm, "RGB", c_nrm, "N"); g.conn(p_ns, "", c_nrm, "Str")
     g.prop(c_nrm, "", mp.MP_NORMAL)
     masters["Skin"] = attach_cpd_with_mask(m_skin, c_bc, "", t_mask, "R")
 
     # -------------------------------------------------------------------------
-    # 2. M_Mod_Eye (Deepened #5A7485 Steel-Blue Iris + Upper-Lid Shadow + Wet Cornea, Emissive <= 0.015)
+    # 2. Real MetaHuman Eye Stack: M_Mod_Eye + M_Mod_EyeShell + M_Mod_EyeEdge + M_Mod_Eyelashes (ALL with Native CPD!)
     # -------------------------------------------------------------------------
     m_eye = mcu.begin_mat(UE_MATS, "M_Mod_Eye", two_sided=False, skel=True, morph=False)
     g = mcu.MatGraph(m_eye)
     uv0_e = g.uv(0, -760, -120)
-    t_eye = g.tex2d("EyeIrisBC", st.SAMPLERTYPE_COLOR, tex["Eye_Iris_BC"], -520, -120); g.conn(uv0_e, "", t_eye, "UVs")
-    c_eye = g.custom("EyeIrisLift", cmot.CMOT_FLOAT3, ("EyeC",), "return saturate(EyeC * 0.96);", -280, -120)
+    t_eye = g.tex2d("EyeIrisBC", st.SAMPLERTYPE_COLOR, tex["Eye_BC"], -520, -120); g.conn(uv0_e, "", t_eye, "UVs")
+    c_eye = g.custom("EyeIrisLift", cmot.CMOT_FLOAT3, ("EyeC",), "return saturate(EyeC * 0.98);", -280, -120)
     g.conn(t_eye, "RGB", c_eye, "EyeC")
-    c_eye_em = g.custom("EyeCorneaBounce", cmot.CMOT_FLOAT3, ("EyeC",), "return saturate(EyeC) * 0.014;", -280, 20)
+    c_eye_em = g.custom("EyeCorneaBounce", cmot.CMOT_FLOAT3, ("EyeC",), "return saturate(EyeC) * 0.015;", -280, 20)
     g.conn(t_eye, "RGB", c_eye_em, "EyeC")
-    g.prop(g.scalar("Roughness", 0.14, -280, 140), "", mp.MP_ROUGHNESS)
-    g.prop(g.scalar("Specular", 0.35, -280, 260), "", mp.MP_SPECULAR)
+    g.prop(g.scalar("Roughness", 0.06, -280, 140), "", mp.MP_ROUGHNESS)
+    g.prop(g.scalar("Specular", 0.85, -280, 260), "", mp.MP_SPECULAR)
     masters["Eye"] = attach_cpd_with_mask(m_eye, c_eye, "", None, "", c_eye_em, "", hit_rim_scale=0.0, hit_rim_exp=6.0)
 
-    # -------------------------------------------------------------------------
-    # 3. M_Mod_HairCards (Clean Anti-Aliased Alpha-Masked #7D4B28 Auburn-Chestnut Hair & Beard + Warm Scatter Lift + Native CPD!)
-    #    R7 FIX: Removed single-frame IGN HairDitherAlpha noise (punched 1px holes in SceneCapture2D!) -> clean t_ha.R @ clip=0.36!
-    # -------------------------------------------------------------------------
-    m_hair = mcu.begin_mat(UE_MATS, "M_Mod_HairCards", two_sided=True, skel=True)
-    g = mcu.MatGraph(m_hair)
-    uv0_h = g.uv(0, -1000, 0)
-    t_hbc = g.tex2d("HairBC",    st.SAMPLERTYPE_COLOR,  tex["Hair_BC"],    -720, -300); g.conn(uv0_h, "", t_hbc, "UVs")
-    t_ha  = g.tex2d("HairAlpha", st.SAMPLERTYPE_MASKS,  tex["Hair_Alpha"], -720, -80);  g.conn(uv0_h, "", t_ha, "UVs")
-    t_hid = g.tex2d("HairID",    st.SAMPLERTYPE_MASKS,  tex["Hair_ID"],    -720,  120); g.conn(uv0_h, "", t_hid, "UVs")
-    t_hrt = g.tex2d("HairRoot",  st.SAMPLERTYPE_MASKS,  tex["Hair_Root"],  -720,  320); g.conn(uv0_h, "", t_hrt, "UVs")
-    t_hn  = g.tex2d("HairNorm",  st.SAMPLERTYPE_NORMAL, tex["Hair_N"],     -720,  520); g.conn(uv0_h, "", t_hn, "UVs")
-    p_htint = g.vector("HairTint", (1.04, 0.98, 0.92, 1.0), -460, -280)
-    c_hbc = g.custom(
-        "NorseHairColor", cmot.CMOT_FLOAT3, ("BC", "Tint", "HID", "HRoot"),
-        """
-        float3 c = BC.rgb * Tint.rgb;
-        float var = lerp(0.90, 1.12, saturate(HID));
-        float rt = lerp(0.84, 1.10, saturate(HRoot));
-        return max(saturate(c * var * rt), float3(0.055, 0.026, 0.012));
-        """, -220, -180,
+    # M_Mod_EyeShell (Wet Cornea Fresnel Glint Shell, BLEND_Translucent + Native CPD!)
+    m_eshell = mcu.begin_mat(UE_MATS, "M_Mod_EyeShell", two_sided=False, skel=True, morph=False)
+    g = mcu.MatGraph(m_eshell)
+    p_es_col = g.vector("ShellColor", (0.95, 0.98, 1.0, 1.0), -260, -160)
+    c_es_op = g.custom(
+        "CorneaFresnelOp", cmot.CMOT_FLOAT1, (),
+        "float ndv = saturate(dot(normalize(Parameters.WorldNormal), normalize(Parameters.CameraVector))); return lerp(0.05, 0.44, pow(1.0 - ndv, 3.0));",
+        -260, 40,
     )
-    g.conn(t_hbc, "RGB", c_hbc, "BC"); g.conn(p_htint, "RGBA", c_hbc, "Tint")
-    g.conn(t_hid, "R", c_hbc, "HID"); g.conn(t_hrt, "R", c_hbc, "HRoot")
-    # R8 P0-2 safeguard: warm auburn shadow-scatter floor (c_hbc * 0.095) into Emissive BEFORE CPD 12/13/14
-    # so even deep lower-nape & back-crown cards in 04 NEVER crush to pitch-black!
-    c_hem = g.custom(
-        "NorseHairScatterLift", cmot.CMOT_FLOAT3, ("HairCol",),
-        "return saturate(HairCol) * 0.115 + float3(0.014, 0.006, 0.0025);",
-        -220, -320,
-    )
-    g.conn(c_hbc, "", c_hem, "HairCol")
-    g.prop(g.scalar("Roughness", 0.66, -220, 100), "", mp.MP_ROUGHNESS)
-    g.prop(g.scalar("Specular", 0.15, -220, 200), "", mp.MP_SPECULAR)
-    g.prop(g.scalar("Metallic", 0.0, -220, 300), "", mp.MP_METALLIC)
-    c_hn = g.custom("HairNScale", cmot.CMOT_FLOAT3, ("N",), "return normalize(float3(N.xy * 0.72, max(0.18, N.z)));", -220, 480)
-    g.conn(t_hn, "RGB", c_hn, "N")
-    g.prop(c_hn, "", mp.MP_NORMAL)
-    masters["HairCards"] = attach_cpd_with_mask(m_hair, c_hbc, "", t_ha, "R", c_hem, "", clip_value=0.36)
+    g.prop(g.scalar("Roughness", 0.02, -260, 160), "", mp.MP_ROUGHNESS)
+    g.prop(g.scalar("Specular", 1.0, -260, 260), "", mp.MP_SPECULAR)
+    masters["EyeShell"] = attach_cpd_translucent(m_eshell, p_es_col, "RGB", c_es_op, "", hit_rim_scale=0.0)
 
-    # -------------------------------------------------------------------------
-    # 4. M_Mod_Eyelashes (Soft BLEND_Translucent Dark Espresso Lashes + Native CPD — ZERO pixelated binary clumps!)
-    # -------------------------------------------------------------------------
+    # M_Mod_EyeEdge (Wet Tearline Meniscus, BLEND_Translucent + Native CPD!)
+    m_eedge = mcu.begin_mat(UE_MATS, "M_Mod_EyeEdge", two_sided=False, skel=True, morph=False)
+    g = mcu.MatGraph(m_eedge)
+    p_ee_col = g.vector("TearColor", (0.42, 0.26, 0.22, 1.0), -260, -160)
+    p_ee_op  = g.scalar("TearOpacity", 0.24, -260, 40)
+    g.prop(g.scalar("Roughness", 0.04, -260, 160), "", mp.MP_ROUGHNESS)
+    g.prop(g.scalar("Specular", 0.92, -260, 260), "", mp.MP_SPECULAR)
+    masters["EyeEdge"] = attach_cpd_translucent(m_eedge, p_ee_col, "RGB", p_ee_op, "", hit_rim_scale=0.0)
+
+    # M_Mod_Eyelashes (V2 BLEND_Masked MetaHuman Eyelashes, TwoSided, #2A170D, clip=0.30 + Native CPD!)
     m_lash = mcu.begin_mat(UE_MATS, "M_Mod_Eyelashes", two_sided=True, skel=True)
     g = mcu.MatGraph(m_lash)
     uv0_l = g.uv(0, -760, 0)
-    t_lash = g.tex2d("LashRGBA", st.SAMPLERTYPE_COLOR, tex["Eyelash_RGBA"], -520, -80); g.conn(uv0_l, "", t_lash, "UVs")
-    p_lcol = g.vector("LashTint", (0.075, 0.038, 0.020, 1.0), -260, -180)
-    g.prop(g.scalar("Roughness", 0.68, -260, 40), "", mp.MP_ROUGHNESS)
-    g.prop(g.scalar("Specular", 0.14, -260, 140), "", mp.MP_SPECULAR)
-    # Wire native CPD 12/13/14 and route soft smooth alpha into MP_OPACITY with BLEND_TRANSLUCENT!
-    m_lash.set_editor_property("blend_mode", u.BlendMode.BLEND_TRANSLUCENT)
-    try:
-        m_lash.set_editor_property("translucency_lighting_mode", u.TranslucencyLightingMode.TLM_SURFACE)
-    except Exception:
-        pass
-    em_zero = g.expr(u.MaterialExpressionConstant3Vector, 180, -180)
-    em_zero.set_editor_property("constant", u.LinearColor(0.0, 0.0, 0.0, 1.0))
-    cpd_hit_l = g.cpd_scalar("CPD_HitTint", 12, 180, 0)
-    cpd_dis_l = g.cpd_scalar("CPD_Dissolve", 13, 180, 90)
-    cpd_sty_l = g.cpd_scalar("CPD_DissolveStyle", 14, 180, 180)
-    cpd_rx_l  = g.cpd_scalar("CPD_RootX", 15, 180, 720)
-    cpd_ry_l  = g.cpd_scalar("CPD_RootY", 16, 180, 810)
-    cpd_rz_l  = g.cpd_scalar("CPD_RootZ", 17, 180, 900)
-    cpd_rs_l  = g.cpd_scalar("CPD_RootScale", 18, 180, 990)
-    p_hmb_l   = g.scalar("HitMetalBoost", 0.0, 180, 1080)
-    p_hrs_l   = g.scalar("HitRimScale", 0.50, 180, 1170)
-    p_hre_l   = g.scalar("HitRimExp", 5.5, 180, 1260)
-    wp_l = g.expr(u.MaterialExpressionWorldPosition, 180, 290)
-    ap_l = g.expr(u.MaterialExpressionActorPositionWS, 180, 390)
-    uz_l = g.expr(u.MaterialExpressionConstant3Vector, 40, 490)
-    uz_l.set_editor_property("constant", u.LinearColor(0.0, 0.0, 1.0, 0.0))
-    xf_l = g.expr(u.MaterialExpressionTransform, 220, 490)
-    xf_l.set_editor_property("transform_source_type", u.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL)
-    xf_l.set_editor_property("transform_type", u.MaterialVectorCoordTransform.TRANSFORM_WORLD)
-    g.conn(uz_l, "", xf_l, "")
-    sp_l = g.expr(u.MaterialExpressionScreenPosition, 180, 610)
-    cust_l = g.custom(
-        "UM_Modular_CombatCPD", cmot.CMOT_FLOAT3,
-        ("OrigBC", "OrigEm", "HitTint", "Dissolve", "DissolveStyle", "WorldPos", "ActorPos", "UnitZWorld", "ScreenPos", "RootX", "RootY", "RootZ", "RootScale", "HitMetalBoost", "HitRimScale", "HitRimExp"),
-        BEOWULF_CPD_COMBAT_HLSL, 520, 120,
-        add_outputs=[("OutEmissive", cmot.CMOT_FLOAT3), ("OutMask", cmot.CMOT_FLOAT1)],
+    t_lash = g.tex2d("LashAlpha", st.SAMPLERTYPE_MASKS, tex["Eyelash_Alpha"], -520, -80); g.conn(uv0_l, "", t_lash, "UVs")
+    p_lcol = g.vector("LashTint", (0.026, 0.010, 0.005, 1.0), -260, -180)
+    g.prop(g.scalar("Roughness", 0.56, -260, 40), "", mp.MP_ROUGHNESS)
+    g.prop(g.scalar("Specular", 0.20, -260, 140), "", mp.MP_SPECULAR)
+    masters["Eyelashes"] = attach_cpd_with_mask(m_lash, p_lcol, "RGB", t_lash, "R", clip_value=0.30, hit_rim_scale=0.20)
+
+    # -------------------------------------------------------------------------
+    # 3. V2 Dual-Layer 4K Hair Shaders: M_Mod_HairCards (clip=0.28) & M_Mod_HairSoft (clip=0.20 + PDO) — BOTH with Native CPD!
+    # -------------------------------------------------------------------------
+    def _build_v2_hair_master(mat_name, clip_val, use_pdo=False):
+        mh = mcu.begin_mat(UE_MATS, mat_name, two_sided=True, skel=True)
+        g = mcu.MatGraph(mh)
+        uv0_h = g.uv(0, -1080, 0)
+        t_hbc = g.tex2d("HairBC",    st.SAMPLERTYPE_COLOR,  tex["Hair_BC"],    -760, -340); g.conn(uv0_h, "", t_hbc, "UVs")
+        t_ha  = g.tex2d("HairAlpha", st.SAMPLERTYPE_MASKS,  tex["Hair_Alpha"], -760, -120); g.conn(uv0_h, "", t_ha, "UVs")
+        t_hid = g.tex2d("HairID",    st.SAMPLERTYPE_MASKS,  tex["Hair_ID"],    -760,   80); g.conn(uv0_h, "", t_hid, "UVs")
+        t_hrt = g.tex2d("HairRoot",  st.SAMPLERTYPE_MASKS,  tex["Hair_Root"],  -760,  280); g.conn(uv0_h, "", t_hrt, "UVs")
+        t_hdp = g.tex2d("HairDepth", st.SAMPLERTYPE_MASKS,  tex["Hair_Depth"], -760,  480); g.conn(uv0_h, "", t_hdp, "UVs")
+        t_hn  = g.tex2d("HairNorm",  st.SAMPLERTYPE_NORMAL, tex["Hair_N"],     -760,  680); g.conn(uv0_h, "", t_hn, "UVs")
+        p_htint = g.vector("HairTint", (1.06, 0.98, 0.90, 1.0), -480, -320)
+        c_hbc = g.custom(
+            f"{mat_name}_Color", cmot.CMOT_FLOAT3, ("BC", "Tint", "HID", "HRoot", "HDepth"),
+            """
+            float3 c = BC.rgb * Tint.rgb;
+            float var = lerp(0.88, 1.14, saturate(HID));
+            float rt  = lerp(0.76, 1.08, saturate(HRoot));
+            float dp  = lerp(0.68, 1.04, saturate(HDepth));
+            return max(saturate(c * var * rt * dp), float3(0.036, 0.017, 0.008));
+            """, -220, -200,
+        )
+        g.conn(t_hbc, "RGB", c_hbc, "BC"); g.conn(p_htint, "RGBA", c_hbc, "Tint")
+        g.conn(t_hid, "R", c_hbc, "HID"); g.conn(t_hrt, "R", c_hbc, "HRoot"); g.conn(t_hdp, "R", c_hbc, "HDepth")
+        # Subtle warm chestnut scatter + grazing sheen lift so back-of-head & braids retain rich depth without black crush
+        c_hem = g.custom(
+            f"{mat_name}_Scatter", cmot.CMOT_FLOAT3, ("HairCol",),
+            "float ndv = saturate(dot(normalize(Parameters.WorldNormal), normalize(Parameters.CameraVector))); float rim = pow(1.0 - ndv, 3.5) * 0.05; return saturate(HairCol) * (0.075 + rim) + float3(0.009, 0.004, 0.0018);",
+            -220, -360,
+        )
+        g.conn(c_hbc, "", c_hem, "HairCol")
+        # Per-strand roughness variation (0.46..0.68) driven by HairID!
+        c_hrgh = g.custom(f"{mat_name}_Rough", cmot.CMOT_FLOAT1, ("HID",), "return lerp(0.46, 0.68, saturate(HID));", -220, 80)
+        g.conn(t_hid, "R", c_hrgh, "HID")
+        g.prop(c_hrgh, "", mp.MP_ROUGHNESS)
+        g.prop(g.scalar("Specular", 0.26, -220, 200), "", mp.MP_SPECULAR)
+        g.prop(g.scalar("Metallic", 0.0, -220, 300), "", mp.MP_METALLIC)
+        c_hn = g.custom(f"{mat_name}_Norm", cmot.CMOT_FLOAT3, ("N",), "return normalize(float3(N.xy * 0.88, max(0.14, N.z)));", -220, 560)
+        g.conn(t_hn, "RGB", c_hn, "N")
+        g.prop(c_hn, "", mp.MP_NORMAL)
+        if use_pdo and hasattr(mp, "MP_PIXEL_DEPTH_OFFSET"):
+            c_pdo = g.custom(f"{mat_name}_PDO", cmot.CMOT_FLOAT1, ("HDepth",), "return (1.0 - saturate(HDepth)) * 0.55;", -220, 420)
+            g.conn(t_hdp, "R", c_pdo, "HDepth")
+            g.prop(c_pdo, "", mp.MP_PIXEL_DEPTH_OFFSET)
+        return attach_cpd_with_mask(mh, c_hbc, "", t_ha, "R", c_hem, "", clip_value=clip_val)
+
+    masters["HairCards"] = _build_v2_hair_master("M_Mod_HairCards", clip_val=0.28, use_pdo=False)
+    masters["HairSoft"]  = _build_v2_hair_master("M_Mod_HairSoft",  clip_val=0.20, use_pdo=True)
+
+    # -------------------------------------------------------------------------
+    # 4. NEW V2 M_Mod_FurStrands (4K Bear/Frost-Wolf Cloak Cards & 2K Boot-Cuff Fur Cards + Fuzzy Fur Rim + Native CPD!)
+    # -------------------------------------------------------------------------
+    m_fur = mcu.begin_mat(UE_MATS, "M_Mod_FurStrands", two_sided=True, skel=True)
+    g = mcu.MatGraph(m_fur)
+    uv0_f = g.uv(0, -1080, 0)
+    t_fbc = g.tex2d("FurBC",     st.SAMPLERTYPE_COLOR,  tex["Cloak_FurStrands_BC"],    -760, -340); g.conn(uv0_f, "", t_fbc, "UVs")
+    t_fa  = g.tex2d("FurAlpha",  st.SAMPLERTYPE_MASKS,  tex["Cloak_FurStrands_Alpha"], -760, -120); g.conn(uv0_f, "", t_fa, "UVs")
+    t_fao = g.tex2d("FurAO",     st.SAMPLERTYPE_MASKS,  tex["Cloak_FurStrands_AO"],    -760,   80); g.conn(uv0_f, "", t_fao, "UVs")
+    t_fr  = g.tex2d("FurRough",  st.SAMPLERTYPE_MASKS,  tex["Cloak_FurStrands_R"],     -760,  280); g.conn(uv0_f, "", t_fr, "UVs")
+    t_fn  = g.tex2d("FurNormal", st.SAMPLERTYPE_NORMAL, tex["Cloak_FurStrands_N"],     -760,  500); g.conn(uv0_f, "", t_fn, "UVs")
+    p_ftint = g.vector("BaseColorTint", (1.12, 1.08, 1.04, 1.0), -480, -340)
+    p_fdes  = g.scalar("Desaturate", 0.0, -480, -200)
+    p_faos  = g.scalar("AOStrength", 0.52, -480, -100)
+    p_frim  = g.vector("FurRimTint", (0.48, 0.30, 0.14, 1.0), -480, 40)
+    p_frims = g.scalar("FurRimStrength", 0.22, -480, 160)
+    p_fns   = g.scalar("NormalStrength", 1.10, -480, 480)
+    c_fbc = g.custom(
+        "BearFurStrandsBC", cmot.CMOT_FLOAT3, ("BC", "Tint", "Desat", "AO", "AOStr", "RimTint", "RimStr"),
+        """
+        float3 c = BC.rgb;
+        float lum = dot(c, float3(0.2126, 0.7152, 0.0722));
+        c = lerp(c, float3(lum, lum, lum), saturate(Desat)) * Tint.rgb;
+        float ao_f = lerp(0.45, 1.0, pow(saturate(AO), 1.05));
+        c *= lerp(1.0, ao_f, saturate(AOStr));
+        float ndv = saturate(dot(normalize(Parameters.WorldNormal), normalize(Parameters.CameraVector)));
+        float fuzz = pow(1.0 - ndv, 3.0) * saturate(RimStr);
+        return saturate(c + RimTint.rgb * fuzz);
+        """, -200, -180,
     )
-    g.conn(p_lcol, "RGB", cust_l, "OrigBC"); g.conn(em_zero, "", cust_l, "OrigEm")
-    g.conn(cpd_hit_l, "", cust_l, "HitTint"); g.conn(cpd_dis_l, "", cust_l, "Dissolve"); g.conn(cpd_sty_l, "", cust_l, "DissolveStyle")
-    g.conn(wp_l, "", cust_l, "WorldPos"); g.conn(ap_l, "", cust_l, "ActorPos"); g.conn(xf_l, "", cust_l, "UnitZWorld"); g.conn(sp_l, "", cust_l, "ScreenPos")
-    g.conn(cpd_rx_l, "", cust_l, "RootX"); g.conn(cpd_ry_l, "", cust_l, "RootY"); g.conn(cpd_rz_l, "", cust_l, "RootZ"); g.conn(cpd_rs_l, "", cust_l, "RootScale"); g.conn(p_hmb_l, "", cust_l, "HitMetalBoost"); g.conn(p_hrs_l, "", cust_l, "HitRimScale"); g.conn(p_hre_l, "", cust_l, "HitRimExp")
-    g.prop(cust_l, "", mp.MP_BASE_COLOR)
-    g.prop(cust_l, "OutEmissive", mp.MP_EMISSIVE_COLOR)
-    c_lash_op = g.custom("LashSoftOpacity", cmot.CMOT_FLOAT1, ("AIn", "MIn"), "return saturate(AIn * 0.95) * saturate(MIn);", 820, 280)
-    g.conn(t_lash, "A", c_lash_op, "AIn"); g.conn(cust_l, "OutMask", c_lash_op, "MIn")
-    g.prop(c_lash_op, "", mp.MP_OPACITY)
-    MEL.recompile_material(m_lash)
-    mcu.save_asset(m_lash)
-    masters["Eyelashes"] = m_lash
+    g.conn(t_fbc, "RGB", c_fbc, "BC"); g.conn(p_ftint, "RGBA", c_fbc, "Tint"); g.conn(p_fdes, "", c_fbc, "Desat")
+    g.conn(t_fao, "R", c_fbc, "AO"); g.conn(p_faos, "", c_fbc, "AOStr")
+    g.conn(p_frim, "RGBA", c_fbc, "RimTint"); g.conn(p_frims, "", c_fbc, "RimStr")
+    c_fem = g.custom(
+        "BearFurRimScatter", cmot.CMOT_FLOAT3, ("RimTint", "RimStr"),
+        "float ndv = saturate(dot(normalize(Parameters.WorldNormal), normalize(Parameters.CameraVector))); return RimTint.rgb * (pow(1.0 - ndv, 3.2) * saturate(RimStr) * 0.22);",
+        -200, -340,
+    )
+    g.conn(p_frim, "RGBA", c_fem, "RimTint"); g.conn(p_frims, "", c_fem, "RimStr")
+    c_frgh = g.custom("FurRoughClamp", cmot.CMOT_FLOAT1, ("RIn",), "return clamp(RIn, 0.78, 0.95);", -200, 120)
+    g.conn(t_fr, "R", c_frgh, "RIn")
+    g.prop(c_frgh, "", mp.MP_ROUGHNESS)
+    g.prop(g.scalar("Specular", 0.14, -200, 240), "", mp.MP_SPECULAR)
+    g.prop(g.scalar("Metallic", 0.0, -200, 340), "", mp.MP_METALLIC)
+    c_fn = g.custom("FurNormalScale", cmot.CMOT_FLOAT3, ("N", "Str"), "return normalize(float3(N.xy * Str, max(0.12, N.z)));", -200, 480)
+    g.conn(t_fn, "RGB", c_fn, "N"); g.conn(p_fns, "", c_fn, "Str")
+    g.prop(c_fn, "", mp.MP_NORMAL)
+    masters["FurStrands"] = attach_cpd_with_mask(m_fur, c_fbc, "", t_fa, "R", c_fem, "", clip_value=0.26, hit_rim_scale=0.55, hit_rim_exp=6.0)
 
     # -------------------------------------------------------------------------
     # 5-8. Shared Dual-UV PBR Master Factory for M_Mod_Armor, M_Mod_Leather, M_Mod_Cloth, M_Mod_Wood, M_Mod_Stone
@@ -582,7 +722,7 @@ def import_all_meshes_and_anims():
     shared_skel = body_sk.get_editor_property("skeleton")
 
     sk_meshes = {"Body": body_sk}
-    for key in ("Eyes", "Eyelashes", "HairBare", "HairUnderHelm", "Helmet", "Armor", "Cloak"):
+    for key in ("Eye_L", "Eye_R", "EyeShell", "EyeEdge", "Eyelashes", "HairBare", "HairUnderHelm", "Helmet", "Armor", "Cloak"):
         fname = f"SK_Beowulf_{key}"
         sk = mcu.import_fbx(FBX_DIR / f"{fname}.fbx", UE_MESHES, fname, "skeletal", skeleton=shared_skel, create_phys=False)
         mcu.ensure_lod0_lock(sk)
@@ -637,17 +777,38 @@ def build_skins(masters, tex):
             },
         )
 
-    # Shared Body, Eyes, Eyelashes, Hair, Slate-Bevel Pedestal
-    skin_scals = {"AlbedoScale": 0.86, "AOStrength": 0.74, "RoughnessMin": 0.44, "RoughnessMax": 0.78, "PoreStrength": 0.88}
-    mi_body_wk = mcu.make_mi(UE_MIS, "MI_Beowulf_Body_WarKing",      masters["Skin"], scalars=skin_scals, textures={"BodyHideMask": tex["HideMask_WarKing"]})
-    mi_body_gb = mcu.make_mi(UE_MIS, "MI_Beowulf_Body_GrendelBane",  masters["Skin"], scalars=skin_scals, textures={"BodyHideMask": tex["HideMask_GrendelBane"]})
-    mi_body_bc = mcu.make_mi(UE_MIS, "MI_Beowulf_Body_BareChampion", masters["Skin"], scalars=skin_scals, textures={"BodyHideMask": tex["HideMask_BareChampion"]})
-    mi_eye = mcu.make_mi(UE_MIS, "MI_Beowulf_Eye_Shared", masters["Eye"])
-    mi_lash = mcu.make_mi(UE_MIS, "MI_Beowulf_Eyelashes_Shared", masters["Eyelashes"])
+    # Shared V2 MetaHuman Head (4K) + Muscular Body (4K w/ per-skin HideMasks) + 5-part Eye/Lash Stack + Dual-Layer 4K Hair
+    head_scals = {"AlbedoScale": 0.90, "AOStrength": 0.68, "RoughnessMin": 0.36, "RoughnessMax": 0.72, "NormalStrength": 1.05}
+    body_scals = {"AlbedoScale": 0.90, "AOStrength": 0.70, "RoughnessMin": 0.40, "RoughnessMax": 0.76, "NormalStrength": 1.08}
+    mi_head = mcu.make_mi(
+        UE_MIS, "MI_Beowulf_Head_Skin", masters["Skin"], scalars=head_scals,
+        textures={"BaseColor": tex["Head_BC"], "BakedNormal": tex["Head_N"], "BakedAO": tex["Head_AO"], "RoughnessMap": tex["Head_R"], "BodyHideMask": tex["White"]},
+    )
+    mi_body_wk = mcu.make_mi(
+        UE_MIS, "MI_Beowulf_Body_WarKing", masters["Skin"], scalars=body_scals,
+        textures={"BaseColor": tex["Body_BC"], "BakedNormal": tex["Body_N"], "BakedAO": tex["Body_AO"], "RoughnessMap": tex["Body_R"], "BodyHideMask": tex["HideMask_WarKing"]},
+    )
+    mi_body_gb = mcu.make_mi(
+        UE_MIS, "MI_Beowulf_Body_GrendelBane", masters["Skin"], scalars=body_scals,
+        textures={"BaseColor": tex["Body_BC"], "BakedNormal": tex["Body_N"], "BakedAO": tex["Body_AO"], "RoughnessMap": tex["Body_R"], "BodyHideMask": tex["HideMask_GrendelBane"]},
+    )
+    mi_body_bc = mcu.make_mi(
+        UE_MIS, "MI_Beowulf_Body_BareChampion", masters["Skin"], scalars=body_scals,
+        textures={"BaseColor": tex["Body_BC"], "BakedNormal": tex["Body_N"], "BakedAO": tex["Body_AO"], "RoughnessMap": tex["Body_R"], "BodyHideMask": tex["HideMask_BareChampion"]},
+    )
+    mi_eye      = mcu.make_mi(UE_MIS, "MI_Beowulf_Eye_Shared",      masters["Eye"])
+    mi_eyeshell = mcu.make_mi(UE_MIS, "MI_Beowulf_EyeShell_Shared", masters["EyeShell"])
+    mi_eyeedge  = mcu.make_mi(UE_MIS, "MI_Beowulf_EyeEdge_Shared",  masters["EyeEdge"])
+    mi_lash     = mcu.make_mi(UE_MIS, "MI_Beowulf_Eyelashes_Shared", masters["Eyelashes"])
     mi_hair = mcu.make_mi(
         UE_MIS, "MI_Beowulf_Hair_Norse", masters["HairCards"],
-        vectors={"HairTint": (1.04, 0.98, 0.92, 1.0)},
-        scalars={"Roughness": 0.66, "Specular": 0.15},
+        vectors={"HairTint": (1.06, 0.96, 0.86, 1.0)},
+        scalars={"Specular": 0.15},
+    )
+    mi_hair_soft = mcu.make_mi(
+        UE_MIS, "MI_Beowulf_Hair_Soft", masters["HairSoft"],
+        vectors={"HairTint": (1.06, 0.90, 0.78, 1.0)},
+        scalars={"Specular": 0.12},
     )
 
     # Harmonized Muted Antique Patinated Bronze-Gold (#C99A35 ~0.66, zero canary yellow!) across ALL 6 gold surfaces!
@@ -720,13 +881,15 @@ def build_skins(masters, tex):
         dbc="CC0_wool_cloak_BC", dr="CC0_wool_cloak_R", dn="CC0_wool_cloak_N",
         sheen=(0.24, 0.22, 0.20), sheen_w=0.14,
     )
-    mi_s1_bootfur = mi_pbr(
-        "MI_S1_Armor_BootFur", "Cloth", tint=(1.26, 1.16, 1.06), dbcs=0.14, ao_s=0.64, cav_s=0.28,
-        met=0.0, spec=0.06, rmin=0.88, rmax=0.98, rbmix=0.22, tile=4.0, bns=1.18, dns=0.35,
-        use_uv1_base=1.0, base_tu=5.20, base_tv=5.20,
-        bbc="Armor_BearFur_BC", bao="Armor_BearFur_AO", br="Armor_BearFur_R", bn="Armor_BearFur_N",
-        dbc="CC0_cloth_heavy_BC", dr="CC0_cloth_heavy_R", dn="CC0_cloth_heavy_N",
-        sheen=(0.28, 0.20, 0.14), sheen_w=0.16,
+    # V2 Armor Slot 5: Real 2K 3D Bear-Fur Strand Cards on Boot Cuffs (M_Mod_FurStrands + Native CPD!)
+    mi_s1_bootfur = mcu.make_mi(
+        UE_MIS, "MI_S1_Armor_BootFur", masters["FurStrands"],
+        vectors={"BaseColorTint": (1.16, 1.08, 1.00, 1.0), "FurRimTint": (0.48, 0.30, 0.14, 1.0)},
+        scalars={"Desaturate": 0.0, "AOStrength": 0.50, "FurRimStrength": 0.24, "NormalStrength": 1.15, "Specular": 0.14},
+        textures={
+            "FurBC": tex["BootFur_BC"], "FurAlpha": tex["BootFur_Alpha"],
+            "FurAO": tex["BootFur_AO"], "FurRough": tex["BootFur_R"], "FurNormal": tex["BootFur_N"],
+        },
     )
     mi_s1_buckle = mi_pbr(
         "MI_S1_Armor_Buckle", "Armor", tint=(0.92, 0.78, 0.46), dbcs=0.18, ao_s=0.62, cav_s=0.40,
@@ -736,19 +899,28 @@ def build_skins(masters, tex):
         dbc="CC0_gold_ornate_BC", dr="CC0_gold_ornate_R", dn="CC0_gold_ornate_N",
     )
 
-    # Cloak 3 slots: Directional Vertical Shaggy Bear-Fur (#6E5236), Warm Dark-Brown Suede Lining (#543C28), Harmonized Antique Gold Torc!
+    # V2 Cloak 4 slots: 4K Real 3D Bear-Fur Undercoat, Dark Suede Lining, 4K Layered 3D Bear-Fur Strand Cards (M_Mod_FurStrands), Harmonized Antique Gold Torc!
     mi_s1_cloak_fur = mi_pbr(
-        "MI_S1_Cloak_BearFur", "Cloth", tint=(1.24, 1.14, 1.04), dbcs=0.10, ao_s=0.56, cav_s=0.28,
-        met=0.0, spec=0.06, rmin=0.88, rmax=0.98, rbmix=0.18, tile=3.6, bns=1.22, dns=0.30,
-        bbc="Cloak_Fur_BC", bao="Cloak_Fur_AO", br="Cloak_Fur_R", bn="Cloak_Fur_N",
+        "MI_S1_Cloak_BearFur", "Cloth", tint=(1.14, 1.06, 0.98), dbcs=0.08, ao_s=0.52, cav_s=0.24,
+        met=0.0, spec=0.08, rmin=0.84, rmax=0.96, rbmix=0.16, tile=3.6, bns=1.18, dns=0.24,
+        bbc="Cloak_BearFur_BC", bao="Cloak_BearFur_AO", br="Cloak_BearFur_R", bn="Cloak_BearFur_N",
         dbc="CC0_cloth_heavy_BC", dr="CC0_cloth_heavy_R", dn="CC0_cloth_heavy_N",
-        sheen=(0.28, 0.20, 0.14), sheen_w=0.15,
+        sheen=(0.30, 0.22, 0.14), sheen_w=0.16,
     )
     mi_s1_cloak_lin = mi_pbr(
         "MI_S1_Cloak_Lining", "Leather", tint=(1.28, 1.16, 1.04), dbcs=0.12, ao_s=0.48, cav_s=0.22,
         met=0.0, spec=0.12, rmin=0.84, rmax=0.96, rbmix=0.22, tile=3.6, bns=1.05, dns=0.28,
         bbc="Cloak_Lining_BC", bao="Cloak_Lining_AO", br="Cloak_Lining_R", bn="Cloak_Lining_N",
         dbc="CC0_leather_worn_BC", dr="CC0_leather_worn_R", dn="CC0_leather_worn_N",
+    )
+    mi_s1_cloak_strands = mcu.make_mi(
+        UE_MIS, "MI_S1_Cloak_BearFurStrands", masters["FurStrands"],
+        vectors={"BaseColorTint": (1.14, 1.08, 1.02, 1.0), "FurRimTint": (0.48, 0.30, 0.14, 1.0)},
+        scalars={"Desaturate": 0.0, "AOStrength": 0.50, "FurRimStrength": 0.24, "NormalStrength": 1.12, "Specular": 0.14},
+        textures={
+            "FurBC": tex["Cloak_FurStrands_BC"], "FurAlpha": tex["Cloak_FurStrands_Alpha"],
+            "FurAO": tex["Cloak_FurStrands_AO"], "FurRough": tex["Cloak_FurStrands_R"], "FurNormal": tex["Cloak_FurStrands_N"],
+        },
     )
     mi_s1_cloak_torc = mi_pbr(
         "MI_S1_Cloak_TorcGold", "Armor", tint=(0.78, 0.66, 0.38), dbcs=0.18, ao_s=0.76, cav_s=0.38,
@@ -805,14 +977,17 @@ def build_skins(masters, tex):
             ("Shield", "SM_Beowulf_Shield", "Socket_HandL_Shield"),
         ],
         "materials": {
-            "Body":          [mi_body_wk],
-            "Eyes":          [mi_eye],
+            "Body":          [mi_head, mi_body_wk],
+            "Eye_L":         [mi_eye],
+            "Eye_R":         [mi_eye],
+            "EyeShell":      [mi_eyeshell],
+            "EyeEdge":       [mi_eyeedge],
             "Eyelashes":     [mi_lash],
-            "HairBare":      [mi_hair, mi_gold_beads],
-            "HairUnderHelm": [mi_hair, mi_gold_beads],
+            "HairBare":      [mi_hair, mi_hair_soft, mi_gold_beads],
+            "HairUnderHelm": [mi_hair, mi_hair_soft, mi_gold_beads],
             "Helmet":        [mi_s1_helm_iron, mi_s1_helm_gold],
             "Armor":         [mi_s1_mail, mi_s1_arm_gold, mi_s1_belt, mi_s1_wraps, mi_s1_trousers, mi_s1_bootfur, mi_s1_buckle],
-            "Cloak":         [mi_s1_cloak_fur, mi_s1_cloak_lin, mi_s1_cloak_torc],
+            "Cloak":         [mi_s1_cloak_fur, mi_s1_cloak_lin, mi_s1_cloak_strands, mi_s1_cloak_torc],
             "Sword":         [mi_s1_sw_blade, mi_s1_sw_gold, mi_s1_sw_grip],
             "Shield":        [mi_s1_sh_oak, mi_s1_sh_iron, mi_s1_sh_strap],
         },
@@ -855,20 +1030,30 @@ def build_skins(masters, tex):
         bbc="Armor_LeatherWraps_BC", bao="Armor_LeatherWraps_AO", br="Armor_LeatherWraps_R", bn="Armor_LeatherWraps_N",
         dbc="CC0_leather_dark_BC", dr="CC0_leather_dark_R", dn="CC0_leather_dark_N",
     )
-    mi_s2_bootfur = mi_pbr(
-        "MI_S2_BootFur_FrostWolf", "Cloth", tint=(2.10, 2.25, 2.48), desat=0.92, dbcs=0.14, ao_s=0.58, cav_s=0.30,
-        met=0.0, spec=0.07, rmin=0.86, rmax=0.97, rbmix=0.22, tile=4.0, bns=1.18, dns=0.35,
-        use_uv1_base=1.0, base_tu=5.20, base_tv=5.20,
-        bbc="Armor_BearFur_BC", bao="Armor_BearFur_AO", br="Armor_BearFur_R", bn="Armor_BearFur_N",
-        dbc="CC0_cloth_heavy_BC", dr="CC0_cloth_heavy_R", dn="CC0_cloth_heavy_N",
-        sheen=(0.45, 0.50, 0.58), sheen_w=0.18,
+    mi_s2_bootfur = mcu.make_mi(
+        UE_MIS, "MI_S2_BootFur_FrostWolf", masters["FurStrands"],
+        vectors={"BaseColorTint": (1.55, 1.66, 1.84, 1.0), "FurRimTint": (0.40, 0.48, 0.60, 1.0)},
+        scalars={"Desaturate": 0.92, "AOStrength": 0.62, "FurRimStrength": 0.16, "NormalStrength": 1.15, "Specular": 0.12},
+        textures={
+            "FurBC": tex["BootFur_BC"], "FurAlpha": tex["BootFur_Alpha"],
+            "FurAO": tex["BootFur_AO"], "FurRough": tex["BootFur_R"], "FurNormal": tex["BootFur_N"],
+        },
     )
     mi_s2_cloak_fur = mi_pbr(
-        "MI_S2_Cloak_FrostWolf", "Cloth", tint=(2.60, 2.78, 3.00), desat=0.92, dbcs=0.12, ao_s=0.50, cav_s=0.30,
-        met=0.0, spec=0.07, rmin=0.86, rmax=0.97, rbmix=0.20, tile=3.6, bns=1.28, dns=0.35,
-        bbc="Cloak_Fur_BC", bao="Cloak_Fur_AO", br="Cloak_Fur_R", bn="Cloak_Fur_N",
+        "MI_S2_Cloak_FrostWolf", "Cloth", tint=(0.76, 0.80, 0.86), desat=0.0, dbcs=0.08, ao_s=0.64, cav_s=0.28,
+        met=0.0, spec=0.07, rmin=0.84, rmax=0.96, rbmix=0.16, tile=3.6, bns=1.22, dns=0.24,
+        bbc="Cloak_FrostWolf_BC", bao="Cloak_BearFur_AO", br="Cloak_BearFur_R", bn="Cloak_BearFur_N",
         dbc="CC0_cloth_heavy_BC", dr="CC0_cloth_heavy_R", dn="CC0_cloth_heavy_N",
-        sheen=(0.52, 0.58, 0.66), sheen_w=0.20,
+        sheen=(0.38, 0.44, 0.54), sheen_w=0.16,
+    )
+    mi_s2_cloak_strands = mcu.make_mi(
+        UE_MIS, "MI_S2_Cloak_FrostWolfStrands", masters["FurStrands"],
+        vectors={"BaseColorTint": (0.74, 0.78, 0.84, 1.0), "FurRimTint": (0.40, 0.48, 0.60, 1.0)},
+        scalars={"Desaturate": 0.0, "AOStrength": 0.68, "FurRimStrength": 0.14, "NormalStrength": 1.16, "Specular": 0.12},
+        textures={
+            "FurBC": tex["Cloak_FrostStrands_BC"], "FurAlpha": tex["Cloak_FurStrands_Alpha"],
+            "FurAO": tex["Cloak_FurStrands_AO"], "FurRough": tex["Cloak_FurStrands_R"], "FurNormal": tex["Cloak_FurStrands_N"],
+        },
     )
     # R7 P1-4: Lifted cool slate-charcoal wolf-hide inner lining (~1.45x brighter) so lower cape relief reads crisply behind legs in 01!
     mi_s2_cloak_lin = mi_pbr(
@@ -898,14 +1083,17 @@ def build_skins(masters, tex):
             ("Shield", "SM_Beowulf_Shield", "Socket_HandL_Shield"),
         ],
         "materials": {
-            "Body":          [mi_body_gb],
-            "Eyes":          [mi_eye],
+            "Body":          [mi_head, mi_body_gb],
+            "Eye_L":         [mi_eye],
+            "Eye_R":         [mi_eye],
+            "EyeShell":      [mi_eyeshell],
+            "EyeEdge":       [mi_eyeedge],
             "Eyelashes":     [mi_lash],
-            "HairBare":      [mi_hair, mi_gold_beads],
-            "HairUnderHelm": [mi_hair, mi_gold_beads],
+            "HairBare":      [mi_hair, mi_hair_soft, mi_gold_beads],
+            "HairUnderHelm": [mi_hair, mi_hair_soft, mi_gold_beads],
             "Helmet":        [mi_s2_helm_iron, mi_s1_helm_gold],
             "Armor":         [mi_s2_mail, mi_s2_arm_silver, mi_s2_belt, mi_s2_wraps, mi_s1_trousers, mi_s2_bootfur, mi_s1_buckle],
-            "Cloak":         [mi_s2_cloak_fur, mi_s2_cloak_lin, mi_s1_cloak_torc],
+            "Cloak":         [mi_s2_cloak_fur, mi_s2_cloak_lin, mi_s2_cloak_strands, mi_s1_cloak_torc],
             "Sword":         [mi_s1_sw_blade, mi_s1_sw_gold, mi_s1_sw_grip],
             "Shield":        [mi_s2_sh_ash, mi_s2_sh_iron, mi_s1_sh_strap],
         },
@@ -915,7 +1103,7 @@ def build_skins(masters, tex):
     # SKIN 3: BARE CHAMPION (NO Helmet, NO Cloak, Full HairBare — 360° Head/Hair/Back Armor Inspection!)
     # =========================================================================
     s3_mats = dict(s1["materials"])
-    s3_mats["Body"] = [mi_body_bc]
+    s3_mats["Body"] = [mi_head, mi_body_bc]
     s3 = {
         "id": "BareChampion",
         "hidden_parts": ["Helmet", "Cloak", "HairUnderHelm"],
@@ -1089,7 +1277,7 @@ def main():
                     except Exception:
                         pass
                 sname_h = str(sk_h.get_name()) if sk_h is not None else lbl_h
-                if any(k in sname_h or k in lbl_h for k in ("HairBare", "HairUnderHelm", "Eyelashes")):
+                if any(k in sname_h or k in lbl_h for k in ("HairBare", "HairUnderHelm", "Eyelashes", "EyeShell", "EyeEdge")):
                     comp_h.set_editor_property("cast_shadow", False)
                     try:
                         comp_h.set_editor_property("cast_dynamic_shadow", False)
@@ -1114,31 +1302,31 @@ def main():
     # Build complete shot list (primary plates saved directly into RENDER_DIR, multi-panel raw frames in _raw/)
     shots = [
         # Plate 1: 3 Curated Skins Side-by-Side (telephoto 27° FOV -> zero perspective distortion!)
-        {"name": "01_ue5_three_skins_lineup.png",         "res": (1600, 1000), "loc": (1220,    0, 110), "tgt": (0,    0, 102), "fov": 27, "visible_groups": {"s1", "s2", "s3"}},
-        # Plate 2: WarKing Face + Eyes + Lashes + Helmet + Braids + Golden Torc Macro (centered at eye level -> 100% symmetric gaze!)
-        {"name": "02_ue5_warking_face_helmet_macro.png",  "res": (1200, 1200), "loc": (185,    -6, 174), "tgt": (0,    0, 166), "fov": 30, "visible_groups": {"s1"}},
-        # Plate 3: BareChampion Face + HairBare + Eyes + Braids Macro (centered at eye level -> 100% symmetric gaze!)
-        {"name": "03_ue5_barechampion_face_hair_macro.png","res": (1200, 1200),"loc": (165, 205-6, 176), "tgt": (0,  205, 170), "fov": 28, "visible_groups": {"s3"}},
+        {"name": "01_ue5_three_skins_lineup.png",         "res": (1600, 1000), "loc": (1240,    0, 114), "tgt": (0,    0, 106), "fov": 27, "visible_groups": {"s1", "s2", "s3"}},
+        # Plate 2: WarKing Face + Eyes + Lashes + Helmet + Braids + Golden Torc Macro (V2 MetaHuman eye_mid.z=178.4cm!)
+        {"name": "02_ue5_warking_face_helmet_macro.png",  "res": (1200, 1200), "loc": (185,    -6, 178), "tgt": (0,    0, 170), "fov": 30, "visible_groups": {"s1"}},
+        # Plate 3: BareChampion Face + HairBare + Eyes + Braids Macro (V2 MetaHuman eye_mid.z=178.4cm!)
+        {"name": "03_ue5_barechampion_face_hair_macro.png","res": (1200, 1200),"loc": (165, 205-6, 180), "tgt": (0,  205, 174), "fov": 28, "visible_groups": {"s3"}},
         # Plate 4: BareChampion 360° Back (NO Cloak, NO Helmet — full HairBare back + chainmail back!)
-        {"name": "04_ue5_barechampion_back_360.png",      "res": (1200, 1400), "loc": (385,   420, 108), "tgt": (0,  420, 100), "fov": 37, "visible_groups": {"bk"}},
+        {"name": "04_ue5_barechampion_back_360.png",      "res": (1200, 1400), "loc": (395,   420, 112), "tgt": (0,  420, 104), "fov": 37, "visible_groups": {"bk"}},
         # Plate 7: Native CPD 12 HitTint=1.0 & CPD 13/14 Ash Dissolve=0.45 Side-by-Side Proof
-        {"name": "07_ue5_cpd_hittint_dissolve.png",       "res": (1600, 1000), "loc": (660, -1090, 114), "tgt": (0,-1090, 102), "fov": 34, "visible_groups": {"cpd"}},
+        {"name": "07_ue5_cpd_hittint_dissolve.png",       "res": (1600, 1000), "loc": (670, -1090, 118), "tgt": (0,-1090, 106), "fov": 34, "visible_groups": {"cpd"}},
 
         # Raw frames for Plate 5 (05_ue5_weapons_grips_macro.png)
         {"name": "_raw/grip_sword.png",  "res": (800, 800), "loc": (p_sw.x + 52, p_sw.y + 32, p_sw.z + 8),  "tgt": (p_sw.x, p_sw.y, p_sw.z + 2), "fov": 26, "visible_groups": {"s1"}},
         {"name": "_raw/grip_shield.png", "res": (800, 800), "loc": (p_sh_mid.x + 26, p_sh_mid.y + 56, p_sh_mid.z - 11), "tgt": (p_sh_mid.x + 4, p_sh_mid.y - 4, p_sh_mid.z - 9), "fov": 35, "visible_groups": {"s1"}},
 
         # Raw frames for Plate 6 (06_ue5_combat_poses_sheet.png: Idle, LungeAttack, DefenseBlock, DeathSettle, Victory)
-        {"name": "_raw/pose_01_idle.png",    "res": (640, 800), "loc": (390,    0, 112), "tgt": (0,    0, 104), "fov": 38, "visible_groups": {"s1"}},
-        {"name": "_raw/pose_02_lunge.png",   "res": (640, 800), "loc": (440, -640, 116), "tgt": (0, -640, 102), "fov": 40, "visible_groups": {"p_lunge"}},
-        {"name": "_raw/pose_03_block.png",   "res": (640, 800), "loc": (410, -640, 112), "tgt": (0, -640, 102), "fov": 38, "visible_groups": {"p_block"}},
-        {"name": "_raw/pose_04_death.png",   "res": (640, 800), "loc": (350, -640, 165), "tgt": (0, -640,  64), "fov": 38, "visible_groups": {"p_death"}},
-        {"name": "_raw/pose_05_victory.png", "res": (640, 800), "loc": (475, -640, 134), "tgt": (0, -640, 128), "fov": 42, "visible_groups": {"p_vic"}},
+        {"name": "_raw/pose_01_idle.png",    "res": (640, 800), "loc": (400,    0, 116), "tgt": (0,    0, 108), "fov": 38, "visible_groups": {"s1"}},
+        {"name": "_raw/pose_02_lunge.png",   "res": (640, 800), "loc": (450, -640, 120), "tgt": (0, -640, 106), "fov": 40, "visible_groups": {"p_lunge"}},
+        {"name": "_raw/pose_03_block.png",   "res": (640, 800), "loc": (420, -640, 116), "tgt": (0, -640, 106), "fov": 38, "visible_groups": {"p_block"}},
+        {"name": "_raw/pose_04_death.png",   "res": (640, 800), "loc": (360, -640, 168), "tgt": (0, -640,  66), "fov": 38, "visible_groups": {"p_death"}},
+        {"name": "_raw/pose_05_victory.png", "res": (640, 800), "loc": (485, -640, 138), "tgt": (0, -640, 132), "fov": 42, "visible_groups": {"p_vic"}},
     ]
 
     # Raw 8-angle 360° turntable frames for Plate 8 (08_ue5_360_turntable_sheet.png)
     # Note: Facing +X in UE5 -> -Y (az=-90) is character LEFT (Shield Side), +Y (az=+90) is character RIGHT (Sword Side)!
-    R_TT = 365.0
+    R_TT = 375.0
     for idx_a, (tag_a, az_deg) in enumerate((
         ("000_front",      0.0),
         ("045_front_l",  -45.0),
@@ -1153,8 +1341,8 @@ def main():
         shots.append({
             "name": f"_raw/tt_{idx_a:02d}_{tag_a}.png",
             "res": (640, 800),
-            "loc": (math.cos(rad) * R_TT, math.sin(rad) * R_TT, 112.0),
-            "tgt": (0.0, 0.0, 104.0),
+            "loc": (math.cos(rad) * R_TT, math.sin(rad) * R_TT, 116.0),
+            "tgt": (0.0, 0.0, 108.0),
             "fov": 37.0,
             "visible_groups": {"s1"},
         })

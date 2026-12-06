@@ -3,7 +3,7 @@
   "hero_slug": "beowulf",
   "hero_key": "Beowulf",
   "asset_id": "ASSET-BEOWULF-001",
-  "display_name": "Beowulf — The Geatish War-King",
+  "display_name": "Beowulf \u2014 The Geatish War-King",
   "style_direction": "heroic-realistic",
   "combat_archetype": "sword_shield",
   "concept_sources": {
@@ -13,8 +13,8 @@
     "neutral_face_front": "art/experiments/beowulf-swarm/parts/BodyFace/source/neutral_face_front.png"
   },
   "anatomy": {
-    "provider": "mpfb2_cc0",
-    "target_height_m": 1.90,
+    "provider": "metahuman_ue5",
+    "target_height_m": 1.9,
     "pedestal_radius_m": 0.466,
     "gender": "male",
     "subdiv_levels": 0,
@@ -31,7 +31,8 @@
         "african": 0.0
       }
     },
-    "mpfb2_targets": {}
+    "mpfb2_targets": {},
+    "metahuman_export_dir": "art/experiments/beowulf-swarm/contract/metahuman_export"
   },
   "clearance_layers_mm": {
     "Layer_1_Undercloth": 4.0,
@@ -67,7 +68,12 @@
       ],
       "depends_on": [],
       "hide_body_zones": [],
-      "blender_skills": ["character-artist", "sculpting", "materials", "uv-workflow"]
+      "blender_skills": [
+        "character-artist",
+        "sculpting",
+        "materials",
+        "uv-workflow"
+      ]
     },
     {
       "id": "HairBare",
@@ -96,7 +102,12 @@
       ],
       "depends_on": [],
       "hide_body_zones": [],
-      "blender_skills": ["character-artist", "hair-groom", "materials", "lookdev"]
+      "blender_skills": [
+        "character-artist",
+        "hair-groom",
+        "materials",
+        "lookdev"
+      ]
     },
     {
       "id": "HairUnderHelm",
@@ -124,7 +135,12 @@
       ],
       "depends_on": [],
       "hide_body_zones": [],
-      "blender_skills": ["character-artist", "hair-groom", "materials", "lookdev"]
+      "blender_skills": [
+        "character-artist",
+        "hair-groom",
+        "materials",
+        "lookdev"
+      ]
     },
     {
       "id": "Helmet",
@@ -155,7 +171,13 @@
       ],
       "depends_on": [],
       "hide_body_zones": [],
-      "blender_skills": ["hard-surface", "sculpting", "retopology", "uv-workflow", "texture-workflow"]
+      "blender_skills": [
+        "hard-surface",
+        "sculpting",
+        "retopology",
+        "uv-workflow",
+        "texture-workflow"
+      ]
     },
     {
       "id": "Armor",
@@ -191,7 +213,13 @@
         "VG_Shins",
         "VG_Feet"
       ],
-      "blender_skills": ["hard-surface", "retopology", "uv-workflow", "texture-workflow", "materials"]
+      "blender_skills": [
+        "hard-surface",
+        "retopology",
+        "uv-workflow",
+        "texture-workflow",
+        "materials"
+      ]
     },
     {
       "id": "Sword",
@@ -220,7 +248,13 @@
       ],
       "depends_on": [],
       "hide_body_zones": [],
-      "blender_skills": ["prop-artist", "hard-surface", "uv-workflow", "texture-workflow", "materials"]
+      "blender_skills": [
+        "prop-artist",
+        "hard-surface",
+        "uv-workflow",
+        "texture-workflow",
+        "materials"
+      ]
     },
     {
       "id": "Shield",
@@ -250,7 +284,13 @@
       ],
       "depends_on": [],
       "hide_body_zones": [],
-      "blender_skills": ["prop-artist", "hard-surface", "uv-workflow", "texture-workflow", "materials"]
+      "blender_skills": [
+        "prop-artist",
+        "hard-surface",
+        "uv-workflow",
+        "texture-workflow",
+        "materials"
+      ]
     },
     {
       "id": "Cloak",
@@ -269,7 +309,7 @@
       },
       "poly_budget_tris": {
         "min": 7500,
-        "max": 15000
+        "max": 18000
       },
       "texel_density_group": "cloth",
       "tripo_prompt_file": "art/experiments/beowulf-swarm/parts/Cloak/source/tripo_prompt.txt",
@@ -279,24 +319,37 @@
         "art/experiments/beowulf-swarm/contract/refs/beowulf-back.png",
         "art/experiments/beowulf-swarm/parts/Cloak/source/torc_ref.png"
       ],
-      "depends_on": ["BodyFace", "Armor"],
+      "depends_on": [
+        "BodyFace",
+        "Armor"
+      ],
       "hide_body_zones": [],
-      "blender_skills": ["cloth-sim", "sculpting", "uv-workflow", "materials"]
+      "blender_skills": [
+        "cloth-sim",
+        "sculpting",
+        "uv-workflow",
+        "materials"
+      ]
     }
   ],
   "skins": [
     {
       "id": "WarKing",
       "display_name": "Geatish War-King (Classic)",
-      "hidden_modules": ["HairBare"],
+      "hidden_modules": [
+        "HairBare"
+      ],
       "material_overrides": {}
     },
     {
       "id": "GrendelBane",
       "display_name": "Grendel-Bane (Frost Wolf & Blackened Iron)",
-      "hidden_modules": ["HairBare"],
+      "hidden_modules": [
+        "HairBare"
+      ],
       "material_overrides": {
         "MAT_BearFur_Ext": "MAT_FrostWolfFur_Ext",
+        "MAT_BearFur_Strands": "MAT_FrostWolfFur_Strands",
         "MAT_Armor_Chainmail": "MAT_Armor_BlackenedIron",
         "MAT_Helmet_Iron": "MAT_Armor_BlackenedIron",
         "MAT_Leather_Belt": "MAT_Leather_CrimsonDark",
@@ -305,8 +358,12 @@
     },
     {
       "id": "BareChampion",
-      "display_name": "Heorot Champion (Bare Head & No Cloak — 360° Check)",
-      "hidden_modules": ["Helmet", "Cloak", "HairUnderHelm"],
+      "display_name": "Heorot Champion (Bare Head & No Cloak \u2014 360\u00b0 Check)",
+      "hidden_modules": [
+        "Helmet",
+        "Cloak",
+        "HairUnderHelm"
+      ],
       "material_overrides": {}
     }
   ]

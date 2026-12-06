@@ -1,0 +1,126 @@
+{
+  "reviewer": "blind-critic-b11",
+  "profile": "AAA Character Look-Dev & Grooming Art Director (Critic B)",
+  "domain": "UE 5.9 Modular Character Look-Dev, Face/Skin, Hair/Beard Grooming, 3D Fur, PBR Materials, Grips, 3 Skins & CPD 12/13/14 Shaders (ASSET-BEOWULF-001)",
+  "verdict": "PASS",
+  "score": 8.5,
+  "p0_count": 0,
+  "p0_issues": [],
+  "p1_issues": [
+    {
+      "id": "P1-LOOKDEV-01",
+      "severity": "P1",
+      "category": "Weapon & Shield Grips",
+      "location": "05_ue5_weapons_grips_macro.png (left panel), _raw_grip_sword.png",
+      "description": "In macro close-up of the right hand gripping Hrunting, the right thumb tip slightly intersects the right side of the leather-wrapped hilt between the upper spiral ridges, showing a small flesh-colored interpenetration sliver. Invisible at normal tabletop distance.",
+      "recommended_fix": "Adjust right thumb MCP/IP curl outward by ~3-5 mm in the sword grip base pose so the thumb pad rests flush on the leather wrap without mesh clipping."
+    },
+    {
+      "id": "P1-LOOKDEV-02",
+      "severity": "P1",
+      "category": "Animation Pose & Belt/Skirt Clearance",
+      "location": "10_marmoreal_board_55deg_2x_crops.png (top-right WarKing LungeAttack), _raw_pose_02_lunge.png, assembly_report.json (lunge_trouser_vs_skirt_overlaps: 41)",
+      "description": "During LungeAttack, the raised left thigh causes 41 trouser-vs-skirt overlaps and pushes the shorter front-left hanging belt strap into the chainmail skirt, exposing its dark triangular chape tip as a visible pentagon poke-through patch on the front-left tunic in the 55-degree Marmoreal 2x board crop.",
+      "recommended_fix": "Add corrective bone/skirt flare or belt-strap swing offset during LungeAttack frames so the belt strap rides outside the chainmail tunic and trouser overlaps drop to 0."
+    },
+    {
+      "id": "P1-LOOKDEV-03",
+      "severity": "P1",
+      "category": "Hair Grooming & Braided Beard",
+      "location": "03_ue5_barechampion_face_hair_macro.png, 02_ue5_warking_face_helmet_macro.png",
+      "description": "The mustache and chin-beard hair cards read noticeably brighter fiery-orange than both neutral_face_front.png (#7D4B28), the HairBare scalp hair, and the darker brown 3 woven braids below them. Macro shots also show an abrupt boundary between painted cheek stubble and 3D beard cards, a thin lip slit peeking under the mustache cards, boxy outer eyebrow card corners, and minor stepped card seams at the HairBare temples and HairUnderHelm left cheek sideburn.",
+      "recommended_fix": "Harmonize beard-card albedo/melanin tint toward the darker auburn of HairBare and the 3 braids, soften cheek-stubble alpha transition, close the central mustache lip gap, and feather outer eyebrow and temple card silhouettes."
+    },
+    {
+      "id": "P1-LOOKDEV-04",
+      "severity": "P1",
+      "category": "Bear/Wolf Fur & 3D Grooming",
+      "location": "01_ue5_three_skins_lineup.png, 02_ue5_warking_face_helmet_macro.png, 04_ue5_barechampion_back_360.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "description": "The bear-pelt and frost-wolf shoulder cloaks are arranged in visibly concentric, evenly scalloped tiers of wide triangular fur tufts (most apparent from 55-degree top-down LungeAttack), reading slightly stylized relative to irregular pelt locks in beowulf-front.png. On GrendelBane (01), the frost-wolf shoulder fur lights up bright silver-white against near-black rear cape cards (target #6E7379/#727880). Boot fur cuffs (04) also form a slightly uniform scalloped ring.",
+      "recommended_fix": "Break up fur-card tier symmetry with varied tuft scale, yaw jitter, and clump overlap; balance GrendelBane frost-wolf upper-to-lower value transition toward cool slate grey; vary boot cuff fur tuft lengths."
+    },
+    {
+      "id": "P1-LOOKDEV-05",
+      "severity": "P1",
+      "category": "PBR Materials & Skin Micro-Detail",
+      "location": "01_ue5_three_skins_lineup.png, 04_ue5_barechampion_back_360.png, 05_ue5_weapons_grips_macro.png (right panel), _raw_grip_shield.png",
+      "description": "Macro inspection of the left hand shows high-contrast dark dorsal freckling/spotting compared to the cleaner right hand and smoother upper arms, plus a tiny dark triangular mesh sliver/fold on the inner lower wrist rim of the left leather bracer. In 01, Hrunting's flat blade face catches bright front specular reflection that washes out the central fuller relief, and chainmail ring normals flatten somewhat across the smooth lower tunic cone.",
+      "recommended_fix": "Clean up the stray bracer wrist cuff sliver, soften contrast on left-hand dorsal skin spots while adding subtle forearm micro-hair/pore continuity, deepen cavity/normal contrast in Hrunting's fuller, and increase chainmail normal/roughness micro-variation."
+    },
+    {
+      "id": "P1-LOOKDEV-06",
+      "severity": "P1",
+      "category": "CPD 12 HitTint Rim",
+      "location": "07_ue5_cpd_hittint_dissolve.png (left panel)",
+      "description": "Under CPD 12 (HitTint = 1.0), thin dangling fur cards along the lower-left edge of the cloak saturate into a solid bright neon-orange silhouette at grazing angles while the rest of the modular rig shows balanced rim readability.",
+      "recommended_fix": "Clamp or apply alpha/thickness-weighted Fresnel attenuation on M_Mod_FurStrands so grazing HitTint edges retain internal fur silhouette breakup."
+    }
+  ],
+  "checklist_assessment": {
+    "face_eyes_lashes_skin": {
+      "score": 8.5,
+      "status": "PASS",
+      "strengths": [
+        "Strong likeness to neutral_face_front.png across furrowed glabella, cheekbones, nose bridge, and forehead scar above the right eyebrow (02, 03).",
+        "Steel-blue eyes (#5A7485) are cleanly aligned with natural wet cornea catchlights and eye-shell integration.",
+        "Forearm/bicep musculature and weathered pore/freckle detailing support Nordic warrior identity."
+      ],
+      "findings": [
+        "Outer eyebrow card ends appear slightly boxy in BareChampion macro (03).",
+        "Left-hand dorsal skin freckles are noticeably darker/higher-contrast in macro (05) than the right hand and upper arms (04)."
+      ]
+    },
+    "hair_grooming_braided_beard": {
+      "score": 8.0,
+      "status": "PASS",
+      "strengths": [
+        "HairBare provides a solid swept-back silhouette and clean nape taper across front, crown, and 360 back views (03, 04, 10).",
+        "HairUnderHelm fills temple gaps cleanly inside the Vendel helmet with zero scalp bald spots or dome poke-through (02).",
+        "Three gold-ringed chin braids sit cleanly with crisp metallic bands and proper vertical clearance above the wolf-head torc (02)."
+      ],
+      "findings": [
+        "Mustache and chin beard cards skew brighter fiery-orange than HairBare and the darker woven braids below (02, 03).",
+        "Abrupt transition between cheek stubble texture and 3D chin-beard cards, slight lip gap beneath mustache cards, and minor card seams at HairBare temples and HairUnderHelm cheek strand."
+      ]
+    },
+    "fur_and_pbr_materials": {
+      "score": 8.3,
+      "status": "PASS",
+      "strengths": [
+        "Clear PBR material hierarchy across hammered helmet iron, antique Norse gold knotwork, planked oak/ash shield wood with rivets, spiral-wrapped sword leather, and matte wool trousers (01-05, 10).",
+        "High readability at 55-degree Marmoreal board pitch and 2x crops (10)."
+      ],
+      "findings": [
+        "Bear and frost-wolf shoulder cloaks show regular concentric scalloped fur-card rows rather than organic irregular pelt clumps (02, 10 LungeAttack).",
+        "GrendelBane frost-wolf upper fur renders bright silver-white against very dark rear cloak cards (01).",
+        "Minor bracer wrist cuff mesh sliver (05 right), flat blade fuller contrast under front key (01), and slightly flat chainmail relief on lower tunic cone (04)."
+      ]
+    },
+    "weapon_and_shield_grips": {
+      "score": 8.9,
+      "status": "PASS",
+      "strengths": [
+        "Left-hand anatomical grip on the recessed shield handle inside the umbo cutout is clean with 0.0 mm front-boss protrusion (05 right, assembly_report.json).",
+        "Riveted porpax forearm strap conforms snugly around the leather bracer with 0.0 cm socket readback error (05 right, ue5_import_audit.json).",
+        "Right hand wraps convincingly around Hrunting's leather-wrapped hilt with natural four-finger alignment (05 left)."
+      ],
+      "findings": [
+        "Right thumb tip slightly intersects the right leather wrap edge of Hrunting's hilt in macro view (05 left, _raw_grip_sword.png)."
+      ]
+    },
+    "three_skins_and_cpd_shaders": {
+      "score": 8.6,
+      "status": "PASS",
+      "strengths": [
+        "Unmistakable silhouette and palette separation across BareChampion, WarKing, and GrendelBane (01).",
+        "Native CPD 12 (HitTint = 1.0) rim and CPD 13/14 (Ash Dissolve = 0.48) 3D FBM ember erosion synchronize coherently across all 13 master materials, modular SK/SM parts, and weapons (07, 10).",
+        "All 11 SK and 3 SM assets verified LOD0-locked with 117 non-streaming textures (ue5_import_audit.json)."
+      ],
+      "findings": [
+        "LungeAttack shows a dark belt-strap chape poke-through on the front-left chainmail skirt (10 top-right, _raw_pose_02_lunge.png; 41 trouser-vs-skirt overlaps).",
+        "HitTint = 1.0 over-saturates thin lower-left dangling cloak fur cards at grazing angle (07 left)."
+      ]
+    }
+  },
+  "summary": "PASS (8.5/10, 0 P0, 6 P1). Modular Beowulf (ASSET-BEOWULF-001) achieves production-ready tabletop and hero readability in UE 5.9 across all three skins (BareChampion, WarKing, GrendelBane), strong facial likeness to neutral_face_front.png, clean shield/porpax ergonomics with 0.0 mm boss protrusion, crisp Norse gold and hammered iron PBR contrast, and unified multi-material CPD 12/13/14 HitTint and 3D FBM Ash Dissolve shaders. Remaining P1 polish items are non-blocking macro/pose refinements: easing right-thumb hilt graze, fixing the LungeAttack belt-strap/skirt overlap, unifying auburn-orange beard-to-braid value and temple/brow card transitions, breaking up concentric fur-card tiering (and GrendelBane shoulder brightness), cleaning the tiny left bracer wrist sliver, and clamping grazing HitTint saturation on thin fur hem cards."
+}

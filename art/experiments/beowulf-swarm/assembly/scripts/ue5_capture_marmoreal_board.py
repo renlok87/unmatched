@@ -182,7 +182,10 @@ def main():
 
     # 3. Load Beowulf modular assets & build Skin 1 (WarKing) + Skin 3 (BareChampion)
     body_sk = _load(f"{UE_MESHES}/SK_Beowulf_Body")
-    parts_sk = {k: _load(f"{UE_MESHES}/SK_Beowulf_{k}") for k in ("Eyes", "Eyelashes", "HairBare", "HairUnderHelm", "Helmet", "Armor", "Cloak")}
+    parts_sk = {k: _load(f"{UE_MESHES}/SK_Beowulf_{k}") for k in (
+        "Eye_L", "Eye_R", "EyeShell", "EyeEdge", "Eyelashes",
+        "HairBare", "HairUnderHelm", "Helmet", "Armor", "Cloak",
+    )}
     sm_meshes = {
         "SM_Beowulf_Sword": _load(f"{UE_MESHES}/SM_Beowulf_Sword"),
         "SM_Beowulf_Shield": _load(f"{UE_MESHES}/SM_Beowulf_Shield"),
@@ -216,7 +219,7 @@ def main():
         "materials": s1_mats,
     }
     s3_mats = dict(s1_mats)
-    s3_mats["Body"] = [_load(f"{UE_MIS}/MI_Beowulf_Body_BareChampion")]
+    s3_mats["Body"] = [_load(f"{UE_MIS}/MI_Beowulf_Head_Skin"), _load(f"{UE_MIS}/MI_Beowulf_Body_BareChampion")]
     s3_cfg = {
         "id": "BareChampion",
         "hidden_parts": ["Helmet", "Cloak", "HairUnderHelm"],
@@ -269,7 +272,7 @@ def main():
                     except Exception:
                         pass
                 sname_h = str(sk_h.get_name()) if sk_h is not None else lbl_h
-                if any(k in sname_h or k in lbl_h for k in ("HairBare", "HairUnderHelm", "Eyelashes")):
+                if any(k in sname_h or k in lbl_h for k in ("EyeShell", "EyeEdge", "HairBare", "HairUnderHelm", "Eyelashes")):
                     comp_h.set_editor_property("cast_shadow", False)
                     try:
                         comp_h.set_editor_property("cast_dynamic_shadow", False)

@@ -44,31 +44,36 @@
   },
   "hide_body_zones": [],
   "input_hashes": {
-    "mannequin_sha256": "81ed3f2137dec4633e8cbd3896bd2a5ae6c61c63bd50503de9cea3a1a78b1ed6",
-    "bible_sha256": "e0813867f07494fd713dd1fb50b5ac2d4b41fca5b627385dc7c4c59c20de4f94",
-    "breakdown_sha256": "8367d0d84f85a533345e3614102d74c42b3a11eda6ea1853618c8e0592d8ad70",
-    "landmarks_sha256": "4c20e71e41aaa1f6a84525bc8ce18d580d1dda5317e6d168b94d249afc17c171",
+    "mannequin_sha256": "517559618f3be0a352319cb9a68b4d2be3e099f982e0d8868990039e9ff8f02c",
+    "bible_sha256": "9744e1953db197ec015dbd16d5d885d987116afc4e12fe214a8e7b933d0b2f5f",
+    "breakdown_sha256": "38855ff9637d93bd2c6e67acb53201b4d6bcf2a4da92375f8c1be068d8047ac0",
+    "landmarks_sha256": "3665f15f9af72847541f9cf1be8844f56aee2eaf737bd7766ec66a366de10100",
     "source_sha256": "efe092b48b9c9dfb53eb3bff1c5dbc70d110aa9220424e13bd8a37ddbc96303a",
-    "script_sha256": "2753bcfdd2b9a248aa731a07d605c9f0f98a20e2c7dedaab6bc1ed2e39896a8c"
+    "script_sha256": "ccc472a9f7eadc424d98d437b4e675a472fb5b0c47909b021344db0e2144d2c3"
   },
   "source": {
     "strategy": "tripo_isolated_part",
     "tripo_glb": "art/experiments/beowulf-swarm/parts/Helmet/source/helmet_tripo.glb",
     "hp_faces": 4972202,
-    "fit_world": {
+    "fit_world_v2_metahuman": {
       "scale_xyz": [
-        0.31,
-        0.34,
+        0.335,
+        0.355,
         0.27
       ],
       "translate_xyz": [
         0.0,
-        -0.0665,
-        1.6892
-      ]
+        -0.042,
+        1.6801
+      ],
+      "brow_arch_z_m": 1.803,
+      "nasal_clearance_mm": 7.04,
+      "cheek_min_clearance_mm": 8.7,
+      "head_layer_1_min_clearance_mm": 5.28,
+      "head_layer_2_min_clearance_mm": 0.68
     },
-    "retopo": "voxel remesh 1.5mm (watertight) -> collapse decimate -> clearance push vs Head_Layer_1_HairHelm",
-    "bake": "Cycles OptiX 4K selected-to-active, cage 3mm / ray 9mm, GpuBakeSlot(helmet, 2)"
+    "retopo": "watertight voxel remesh 1.5mm -> collapse decimate (7,500 tris) -> V2 MetaHuman refit",
+    "bake": "Cycles OptiX 4K selected-to-active (preserved 1:1 on UVMap, UVTile rescaled to V2 meters)"
   },
   "validation": {
     "passed": true,
@@ -76,28 +81,9 @@
     "quad_ratio": 0.0143,
     "non_manifold_edges": 0,
     "ngons": 0,
-    "max_uv_stretch": 1.721,
-    "texel_density_px_per_cm": 28.15,
+    "max_uv_stretch": 1.696,
+    "texel_density_px_per_cm": 27.14,
     "max_penetration_mm": 0.0,
-    "validator_timestamp": "2026-12-06T06:47:33.883568+00:00"
-  },
-  "qa_review": {
-    "approved": true,
-    "score": 8.3,
-    "p0_count": 0,
-    "reviewer_profile": "Opus high",
-    "round": 1,
-    "renders": [
-      "art/experiments/beowulf-swarm/parts/Helmet/qa_renders/Helmet_qa_contact_sheet.png",
-      "art/experiments/beowulf-swarm/parts/Helmet/qa_renders/Helmet_01_front_000.png",
-      "art/experiments/beowulf-swarm/parts/Helmet/qa_renders/Helmet_02_q34_045.png",
-      "art/experiments/beowulf-swarm/parts/Helmet/qa_renders/Helmet_03_back_180.png",
-      "art/experiments/beowulf-swarm/parts/Helmet/qa_renders/Helmet_04_board_55.png"
-    ],
-    "p1_notes": [
-      "Iron reads polished chrome under studio HDRI vs dark pitted #5E6266 iron of helmet_ref/front ref: clamp CC0 Metal008 overlay, raise roughness toward 0.50 or darken iron tint in shader (baked BaseColor itself is correct).",
-      "Hammered plate normal reads slightly lumpy/blobby at macro (Tripo HP mush) vs smooth pitted plates in ref; acceptable at 55deg board distance.",
-      "All-tri collapse-decimate topology; fine for rigid_bone head attachment, no shading artifacts seen."
-    ]
+    "validator_timestamp": "2026-12-06T14:42:37.124107+00:00"
   }
 }

@@ -1,0 +1,127 @@
+{
+  "reviewer": "blind-critic-a11",
+  "profile": "Blind AAA Character Art Director & Technical QA Reviewer (Critic A)",
+  "domain": "360° Geometry, Muscular Anatomy, Silhouette, Grounding & Combat Poses, UE 5.9 Technical Compliance, and Marmoreal 55° Board Readability",
+  "asset_id": "ASSET-BEOWULF-001",
+  "hero_key": "Beowulf",
+  "verdict": "PASS",
+  "score": 8.8,
+  "p0_count": 0,
+  "p0_issues": [],
+  "p1_issues": [
+    {
+      "id": "P1-A01",
+      "category": "Combat Poses / Silhouette",
+      "severity": "P1",
+      "evidence": [
+        "06_ue5_combat_poses_sheet.png",
+        "_raw_pose_04_death.png"
+      ],
+      "description": "In DeathSettle, the right arm drops backward so the sword blade foreshortens almost straight away from the front camera into dark shadow, making the blade nearly vanish from the front silhouette; the deep standing-hunch posture (both feet planted flat with torso folded ~90° over crouched thighs) reads slightly closer to an exhausted slump than a combat collapse, though it stays compact on the pedestal with 0 trouser/skirt overlaps and 153.83 mm shield clearance.",
+      "recommendation": "Angle the right wrist/forearm slightly outward so the sword blade reads cleanly in silhouette, and consider a one-knee drop within the 0.466 m pedestal radius for stronger defeat storytelling."
+    },
+    {
+      "id": "P1-A02",
+      "category": "Pose Deformation / Clipping",
+      "severity": "P1",
+      "evidence": [
+        "06_ue5_combat_poses_sheet.png",
+        "_raw_pose_03_block.png",
+        "_raw_pose_02_lunge.png",
+        "assembly_report.json"
+      ],
+      "description": "Minor accessory/garment intersection under extreme combat poses: in DefenseBlock, the front-left gold belt strap-end partially clips through the chainmail hauberk surface; in LungeAttack, assembly_report.json logs 41 trouser-vs-skirt BVH overlaps (not visibly tearing at review or tabletop scale, but present near the forward thigh/hem).",
+      "recommendation": "Offset front belt-strap weights slightly outward on the thigh/pelvis transition and add slight forward skirt flare weighting during high hip flexion in LungeAttack and DefenseBlock."
+    },
+    {
+      "id": "P1-A03",
+      "category": "360° Helmet & Hair Fidelity",
+      "severity": "P1",
+      "evidence": [
+        "08_ue5_360_turntable_sheet.png",
+        "_raw_tt_02_090_shield.png",
+        "_raw_tt_04_180_back.png",
+        "beowulf-back.png"
+      ],
+      "description": "The rear edge of the helmet cuts higher above the nape than in beowulf-back.png (exposing a wide patch of auburn HairUnderHelm beneath the rear gold band), and faint 2–3 mm hair-card tips poke subtly along the upper-rear helmet dome curve in strict 90°/270° profile views. Imperceptible at tabletop board distance.",
+      "recommendation": "Tuck upper-rear HairUnderHelm cards ~3 mm inward inside Head_Layer_1_HairHelm and optionally extend the rear helmet nape flange lower to closer match the concept back reference."
+    },
+    {
+      "id": "P1-A04",
+      "category": "Cloak Fur Layering, Inner Lining & Torc Prominence",
+      "severity": "P1",
+      "evidence": [
+        "01_ue5_three_skins_lineup.png",
+        "07_ue5_cpd_hittint_dissolve.png",
+        "08_ue5_360_turntable_sheet.png",
+        "_raw_tt_00_000_front.png",
+        "_raw_tt_04_180_back.png",
+        "beowulf-front.png",
+        "beowulf-back.png"
+      ],
+      "description": "From 180° back, the cloak fur cards form slightly uniform horizontal shingle-like rows rather than the organic clumped pelt tufts in beowulf-back.png. From 0° front on WarKing, the pale inner cloak lining behind the sword arm catches bright grazing light (and glows brightly as a solid patch under CPD_HitTint in 07), while the chest gold torc sits recessed in shadow under front fur tufts compared to the prominent torc in beowulf-front.png.",
+      "recommendation": "Break up row regularity on rear fur-card tiers, darken/roughen the inner cloak pelt material (and temper grazing backface Fresnel under HitTint), and pull the gold chest torc ~5–8 mm proud of the collar fur."
+    },
+    {
+      "id": "P1-A05",
+      "category": "Marmoreal 55° Torso Value Contrast",
+      "severity": "P1",
+      "evidence": [
+        "09_marmoreal_board_55deg_wide.png",
+        "10_marmoreal_board_55deg_2x_crops.png",
+        "beowulf-front.png"
+      ],
+      "description": "Under real Marmoreal 55° directional board lighting, the dark blue-grey chainmail hauberk, brown belt leather, and bronze sun-wheel buckle compress into low-contrast dark midtones on the torso/skirt compared to the brighter steel mail and brass buckle separation in beowulf-front.png.",
+      "recommendation": "Slightly lift chainmail base-color/cavity brightness and specular contrast on the gold belt buckle and sleeve trim so torso details pop more clearly under top-down board light."
+    },
+    {
+      "id": "P1-A06",
+      "category": "Victory Salute Silhouette Energy",
+      "severity": "P1",
+      "evidence": [
+        "06_ue5_combat_poses_sheet.png",
+        "_raw_pose_05_victory.png"
+      ],
+      "description": "Victory Salute has clean wrist alignment (3.59° bend) and strong blade elevation (79.37°), but the right shoulder/arm extends closer to lateral (~25–30° above horizontal) with a static symmetric lower stance.",
+      "recommendation": "Lift the right shoulder/elbow higher toward an overhead heroic salute and add a subtle asymmetric warrior weight shift in the hips/feet."
+    },
+    {
+      "id": "P1-A07",
+      "category": "Module Budget Accounting Note (BodyFace + MetaHuman Eyes)",
+      "severity": "P1",
+      "evidence": [
+        "character_breakdown.json",
+        "ue5_import_audit.json"
+      ],
+      "description": "SK_Beowulf_Body is 27,146 tris (within the 18,000–28,500 BodyFace module budget), while the 5 separate MetaHuman eye sub-meshes (Eye_L 440, Eye_R 440, EyeShell 344, EyeEdge 238, Eyelashes 474 = 1,936 tris) bring combined body+eyes to 29,082 tris (+2.0% over the single-module cap). Active WarKing LOD0 remains safely within the 60,000–95,000 total budget at 89,361 tris.",
+      "recommendation": "Document auxiliary MetaHuman eye meshes explicitly in character_breakdown.json or trim ~600 hidden torso tris if strict combined BodyFace <= 28,500 is desired."
+    }
+  ],
+  "checklist_results": {
+    "silhouette_and_heroic_fidelity_360": {
+      "status": "PASS",
+      "score": 8.7,
+      "notes": "Strong heroic Geatish War-King silhouette across all 8 turntable angles and 3 skins (WarKing, GrendelBane, BareChampion). Broad muscular shoulders/arms/chest, thick volumetric fur mantle silhouette, solid planked shield with full rear braces/strapping, and clean 360° cloakless/helmetless back on BareChampion with zero missing back geometry or holes. Minor P1 polish on rear fur-row regularity, open-nape helmet/tiny hair poke-through, and recessed chest torc."
+    },
+    "grounding_and_combat_poses": {
+      "status": "PASS",
+      "score": 8.4,
+      "notes": "Foot grounding passes strict tolerances: Idle diff 2.11 mm (<= 3 mm), max_foot_r 0.291 m (<= 0.466 m); Lunge diff 1.31 mm (<= 3 mm), max_foot_r 0.388 m (<= 0.466 m). Natural knee kinematics across Idle, LungeAttack, DefenseBlock, DeathSettle, and Victory Salute; 0 shield/armor/cloak overlaps in Idle and 153.83 mm shield clearance in DeathSettle. Minor P1 polish on DeathSettle sword foreshortening, DefenseBlock belt strap-end clip, and 41 non-tearing Lunge trouser/skirt BVH overlaps."
+    },
+    "budget_and_ue5_technical_compliance": {
+      "status": "PASS",
+      "score": 9.6,
+      "notes": "Active WarKing LOD0 verified at 89,361 tris (within 60,000–95,000; sum verified across all active SK/SM meshes). Every contract module within per-module budget (SK_Beowulf_Body 27,146; HairBare 11,600; HairUnderHelm 6,820; Helmet 7,500; Armor 18,533; Cloak 15,778; Sword 6,076; Shield 5,572). all_lod0_locked = true across 14/14 meshes (lod_count = 1). 117/117 textures have never_stream = true and vt_disabled = true. Both hand sockets report 0.0 cm readback error and 0.0 mm boss protrusion. 14 ARKit morph targets on SK_Beowulf_Body, 7 combat animation clips with Contact notify at 0.5s, and native CPD 12/13/14 (HitTint, Dissolve, DissolveStyle) verified across all 13 master materials and visually confirmed in 07/09/10."
+    },
+    "s08_arena_readonly_verified": {
+      "status": "PASS",
+      "notes": "Verified via `git status --short unreal/Unmatched/Content/S08/` returning empty output; S08Arena.umap is untouched."
+    },
+    "marmoreal_55deg_board_readability": {
+      "status": "PASS",
+      "score": 8.9,
+      "notes": "Excellent tabletop presence on the real Marmoreal 55° board: pedestals sit cleanly centered inside board spaces with crisp margins, WarKing/BareChampion/LungeAttack/AshDissolve silhouettes are immediately distinguishable, Ash Dissolve 0.48 ember edge pops dramatically, and 2x nearest-neighbor crops confirm sharp texture/geometry fidelity with zero LOD collapse or streaming blur. Minor P1 polish to lift dark torso chainmail/buckle contrast under top-down board lighting."
+    }
+  },
+  "summary": "PASS (8.8/10, 0 P0, 7 P1). Modular UE 5.9 Beowulf (ASSET-BEOWULF-001) meets all ship-blocking geometric, anatomical, pose/grounding, technical compliance, and Marmoreal 55° tabletop readability gates. Active WarKing LOD0 is cleanly within budget at 89,361 tris with 14/14 LOD0-locked meshes, 100% never_stream & vt_disabled across 117 textures, 0.0 cm socket readback error, 14 ARKit morphs, 7 combat clips, full native CPD 12/13/14 across 13 master materials, sub-3 mm foot grounding well inside the 0.466 m pedestal radius, clean 360° BareChampion cloakless back geometry, crisp 2x Marmoreal board crops, and untouched S08Arena.umap. Recommended P1 polish focuses on DeathSettle sword readability, minor DefenseBlock/LungeAttack strap/skirt clipping, subtle profile HairUnderHelm poke-through, cloak rear fur-row variation & inner-lining response, and slightly brighter chainmail/buckle value contrast under Marmoreal board lighting."
+}

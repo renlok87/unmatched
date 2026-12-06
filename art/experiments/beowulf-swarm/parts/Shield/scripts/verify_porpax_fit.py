@@ -100,7 +100,7 @@ def main() -> None:
         "porpax_arch_p90_clearance_mm": round(arch_dists[int(len(arch_dists) * 0.90)] * 1000.0, 3) if arch_dists else None,
     }
     WORK.mkdir(parents=True, exist_ok=True)
-    (WORK / "porpax_fit_report_r6.json").write_text(json.dumps(rep, indent=2), encoding="utf-8")
+    (WORK / "porpax_fit_report_v2.json").write_text(json.dumps(rep, indent=2), encoding="utf-8")
     print(f"=== [PORPAX FIT AUDIT] {rep} ===", flush=True)
 
     # Quick 2-view Cycles verification render of the posed bracer + porpax + grip!
@@ -124,10 +124,10 @@ def main() -> None:
     scene.collection.objects.link(cam)
     scene.camera = cam
 
-    tgt = M_sh_pose @ Vector((-0.055, 0.0, 0.140))
+    tgt = M_sh_pose @ Vector((-0.090, 0.010, 0.150))
     views = [
-        ("v1_side_rear", Vector((-0.34, -0.26, 0.04)), "PORPAX FIT (Side-Rear View)"),
-        ("v2_elbow_down", Vector((-0.32, 0.24, 0.22)), "PORPAX FIT (Opposite 3/4 View)"),
+        ("v1_side_rear", Vector((-0.44, -0.32, 0.04)), "V2 PORPAX FIT (Side-Rear View)"),
+        ("v2_elbow_down", Vector((-0.42, 0.30, 0.24)), "V2 PORPAX FIT (Opposite 3/4 View)"),
     ]
     imgs = []
     with wc.GpuBakeSlot(worker_name="weapons", max_slots=2):

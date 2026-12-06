@@ -198,46 +198,51 @@ def strap_band(bm, path, side_dir_fn, width: float, thick: float, mat: int):
 
 def build_straps(bm):
     strap_pts = []
-    # Conformal forearm (porpax) leather loop tailored directly to the measured Idle F1 deformed bracer
-    # profile (porpax_bracer_profile_r6.json): forearm axis A=(-0.49481, 0.00098, 0.86900) passes through
-    # C=(-0.0620, 0.0020, 0.1700) with circular perpendicular radius ~40-43 mm.
-    # The arch wraps in the plane perpendicular to A (width axis aligned to A -> parallel to the sloped
-    # bracer with +2-3 mm uniform clearance, 0.0 mm top-ridge clipping, 0 daylight bow!), then transitions
-    # smoothly onto flat riveted anchor tabs on the horizontal upper oak batten (x=-0.0124, z=0.170).
+    # Conformal V2 MetaHuman forearm (porpax) leather loop tailored directly to the measured Idle F1
+    # deformed V2 bracer profile (porpax_bracer_profile_v2.json): forearm axis
+    # A=(-0.57131, +0.02037, +0.82048) centered at C=(-0.08977, +0.01191, +0.16987) with perpendicular
+    # outer radius ~58-66 mm (max 66.0 mm at 45 deg leather wrap ridge).
+    # Arch wraps in the plane perpendicular to A (width axis aligned to A -> parallel to sloped bracer
+    # with ~2-4 mm clearance, 0.0 mm clip, 0 daylight bow!), then transitions smoothly onto flat
+    # hammered-rivet anchor tabs on the horizontal upper oak batten (x=-0.0124, z=0.170).
     zc, xa, th = 0.170, -0.0124, 0.0038
-    A = Vector((-0.49481, 0.00098, 0.86900)).normalized()
-    C = Vector((-0.0620, 0.0018, 0.1700))
+    A = Vector((-0.57131, 0.02037, 0.82048)).normalized()
+    C = Vector((-0.08977, 0.01191, 0.16987))
     V = (Vector((0, 1, 0)) - A * A.y).normalized()
     U = V.cross(A).normalized()
     if U.x > 0:
         U = -U
-    # Centerline radii = bracer outer max (~43.1 mm V, 40.6 mm U) + ~2.4 mm air gap + 1.9 mm half-thickness
-    rv_c = 0.0472
-    ru_c = 0.0454
-    p_l_tab0 = Vector((xa, -0.074, zc))
-    p_l_tab1 = Vector((xa, -0.056, zc))
-    p_r_tab1 = Vector((xa, 0.056, zc))
-    p_r_tab0 = Vector((xa, 0.074, zc))
+    # Centerline radii = bracer outer max (~66.0 mm at +V/+U, ~62.0 mm at -V) + ~2.5 mm air gap + 1.9 mm half-thickness
+    rv_pos = 0.0706
+    rv_neg = 0.0680
+    ru_c = 0.0702
+    p_l_tab0 = Vector((xa, -0.082, zc))
+    p_l_tab1 = Vector((xa, -0.062, zc))
+    p_r_tab1 = Vector((xa, 0.084, zc))
+    p_r_tab0 = Vector((xa, 0.104, zc))
+
+    def arch_pt(deg: float) -> Vector:
+        rad = math.radians(deg)
+        cv = math.cos(rad)
+        su = math.sin(rad)
+        rv = rv_pos if cv >= 0.0 else rv_neg
+        return C + V * (rv * cv) + U * (ru_c * su)
 
     # Build path points + corresponding blend weight w_arm (0 = horizontal batten, 1 = forearm axis A)
     pts_w = [(p_l_tab0, 0.0), (p_l_tab1, 0.0)]
-    # Smooth side leg from left batten anchor to left bracer flank (ang = 188 deg)
-    p_l_start = C + V * (rv_c * math.cos(math.radians(188.0))) + U * (ru_c * math.sin(math.radians(188.0)))
-    for f in (0.35, 0.70):
+    p_l_start = arch_pt(190.0)
+    for f in (0.33, 0.67):
         p = p_l_tab1.lerp(p_l_start, f)
-        p.y -= 0.0035 * math.sin(math.pi * f)  # subtle outward leather curve clearing inner bracer corner
+        p.y -= 0.0040 * math.sin(math.pi * f)
         pts_w.append((p, f))
-    # Main cuff arch wrapping around outer forearm bracer from 188 deg -> -8 deg
     n_arch = 16
     for k in range(n_arch + 1):
-        ang = math.radians(188.0 - 196.0 * k / n_arch)
-        p = C + V * (rv_c * math.cos(ang)) + U * (ru_c * math.sin(ang))
-        pts_w.append((p, 1.0))
-    # Smooth side leg from right bracer flank (ang = -8 deg) back to right batten anchor
-    p_r_end = C + V * (rv_c * math.cos(math.radians(-8.0))) + U * (ru_c * math.sin(math.radians(-8.0)))
-    for f in (0.30, 0.65):
+        deg = 190.0 - 200.0 * k / n_arch
+        pts_w.append((arch_pt(deg), 1.0))
+    p_r_end = arch_pt(-10.0)
+    for f in (0.33, 0.67):
         p = p_r_end.lerp(p_r_tab1, f)
-        p.y += 0.0035 * math.sin(math.pi * f)
+        p.y += 0.0040 * math.sin(math.pi * f)
         pts_w.append((p, 1.0 - f))
     pts_w += [(p_r_tab1, 0.0), (p_r_tab0, 0.0)]
 
@@ -253,8 +258,8 @@ def build_straps(bm):
         nrm = tng.cross(wa).normalized()
         return wa, nrm
 
-    strap_pts += strap_band(bm, path, fa_dirs, 0.032, th, 2)
-    for ry in (-0.065, 0.065):
+    strap_pts += strap_band(bm, path, fa_dirs, 0.034, th, 2)
+    for ry in (-0.072, 0.094):
         f = wc.hammered_rivet(bm, Vector((xa - th * 0.5, ry, zc)), -X_AXIS, 1, r=0.0056, h=0.0024, seg=8)
         wc.tag_sharp(bm, f, 32)
     return strap_pts
@@ -414,9 +419,10 @@ def main():
             "umbo_outer_apex_x_m": 0.1285,
             "umbo_inner_apex_x_m": 0.1252,
             "grip_bar_center_x_m": -0.0095,
-            "porpax_fit_mode": "conformal_sloped_to_forearm_axis_r6",
-            "porpax_inner_rv_m": 0.0453,
-            "porpax_inner_ru_m": 0.0435,
+            "porpax_fit_mode": "conformal_sloped_to_v2_metahuman_forearm_axis",
+            "porpax_inner_rv_pos_m": 0.0687,
+            "porpax_inner_rv_neg_m": 0.0661,
+            "porpax_inner_ru_m": 0.0683,
             "relief_height_map": wc.rel(baked["height"]),
             "tris_at_build": tris,
         },
