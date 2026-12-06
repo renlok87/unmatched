@@ -24,7 +24,10 @@
 #include "Kismet/GameplayStatics.h"
 #include "S08BoardActor.h"
 #include "S08FlowGameMode.h"
+#include "S08IconMotion.h"
+#include "S08LiveTune.h"
 #include "S08TraceLog.h"
+#include "S08Weather.h"
 #include "Sound/SoundBase.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Text/STextBlock.h"
@@ -314,7 +317,37 @@ void AS08FlowGameMode::TickAudioRuntime() {
       if (D.VoiceOwnerId.IsEmpty()) OfferVoLine(D.BankId, D.Tag, D.bAnswer);
       else OfferTeamVoLine(D.BankId, D.Tag, D.VoiceOwnerId, D.bAnswer);
     } else {
-      PlayBankSfx(D.BankId, *D.SoundClass, *D.Tag);
+      if (D.bMuffled && D.LpfCutoffHz > 50.0f) {
+        A.PlayFilteredBankSfx(D.BankId, *D.SoundClass, *D.Tag, Now, D.GainMul, true, D.LpfCutoffHz);
+      } else {
+        PlayBankSfx(D.BankId, *D.SoundClass, *D.Tag, D.GainMul);
+      }
+      // P1-4: Emit [Thunder rumbles] subtitle WHEN the delayed thunder actually plays, never clobbering active Hero VO!
+      const bool bAllowWeatherSub = A.CueSound.GetAudio().bDescribeSounds
+#if !UE_BUILD_SHIPPING
+                                    || IsWeatherSweepActive()
+#endif
+          ;
+      if (D.bThunderSubtitle && !bBench && !Hud.bGameOver && bAllowWeatherSub &&
+          !A.bVoPlaying && Now >= A.SubtitleUntilMs) {
+        const bool bRu = FInternationalization::Get().GetCurrentCulture()->GetTwoLetterISOLanguageName() == TEXT("ru");
+        const FString Text = S08Weather::SubtitleForThunder(bRu);
+        const int32 DurationMs = 2600;
+        if (!Text.IsEmpty()) {
+          if (!UmHudShowSubtitle(FString(), Text, DurationMs)) {
+            if (A.SubtitleBox.IsValid() && A.SubtitleText.IsValid()) {
+              A.SubtitleText->SetText(FText::FromString(Text));
+              A.SubtitleBox->SetVisibility(EVisibility::HitTestInvisible);
+            }
+          }
+          A.SubtitleUntilMs = Now + DurationMs;
+#if !UE_BUILD_SHIPPING
+          NotifyWeatherThunderSubtitleEmitted();
+#endif
+          FS08Trace::Write(FString::Printf(TEXT("WEATHER subtitle preset=- thunder=1 text=\"%s\" t=%lld"), *Text,
+                                           static_cast<long long>(Now)));
+        }
+      }
     }
   }
   // AU-S5: the gaze request waits for the end of a combat staging (the head opens "after combat")
@@ -353,11 +386,28 @@ void AS08FlowGameMode::TickAudioRuntime() {
                         : A.Music.GetState() == ES08MusicState::HeroFallen ? 0.5f  // -6 dB
                                                                            : 1.0f;
   const float AmbBus = A.CueSound.ClassGain(TEXT("Ambience"));
-  for (const TObjectPtr<UAudioComponent>& Bed : A.AmbBeds) {
-    US08AudioDirectorComponent::ApplyManagedAudioGain(Bed, AmbBus * AmbDuck);
+  const bool bGameOverAudio = Hud.bGameOver || A.Music.GetState() == ES08MusicState::Result;
+  if (!bGameOverAudio) {
+    for (const TObjectPtr<UAudioComponent>& Bed : A.AmbBeds) {
+      US08AudioDirectorComponent::ApplyManagedAudioGain(Bed, AmbBus * AmbDuck * A.BaseAmbWeatherDuck);
+    }
+    if (Now >= A.WeatherFadeInUntilMs || AmbBus <= KINDA_SMALL_NUMBER) {
+      for (const TObjectPtr<UAudioComponent>& Bed : A.WeatherBeds) {
+        US08AudioDirectorComponent::ApplyManagedAudioGain(Bed, AmbBus * AmbDuck * A.WeatherBedGain);
+      }
+    }
   }
-  if (!bBench && A.AmbBeds.Num()) {
+  A.PruneFadingWeatherBeds();
+  if (!bBench && !bGameOverAudio && A.AmbBeds.Num()) {
+    // P1-7: Suppress unsynced base ambience thunder (AMB-BASKERVILLEMANOR-THUNDER) on Weather-managed maps.
+    const bool bWeatherOwnsThunder =
+        BoardActor && BoardActor->IsMapImageActive() &&
+        BoardActor->GetWeatherRuntime().Controller.IsConfigured() &&
+        BoardActor->GetWeatherRuntime().Controller.GetMapSpec().bSuppressBaseThunder;
     for (const FS08AmbDueSpot& Spot : A.Ambience.TakeDueWeighted(Now, Lines)) {
+      if (bWeatherOwnsThunder && Spot.BankId.Contains(TEXT("THUNDER"), ESearchCase::IgnoreCase)) {
+        continue;
+      }
       PlayBankSfx(Spot.BankId, TEXT("Ambience"), TEXT("spot"), AmbDuck * Spot.GainMul);
     }
   }
@@ -818,6 +868,7 @@ void AS08FlowGameMode::AudioOnHit(const FString& FighterId, int32 Seq, int64 Due
     WriteCueLines(Lines);
     if (!A.AudioLowHpDone.Contains(FighterId)) {
       A.AudioLowHpDone.Add(FighterId);
+      if (BoardActor) BoardActor->SetWeatherFinalStand(true);
       OfferVoLine(TEXT("LOW-HP"), Key);
       if (Key == TEXT("ARTHUR")) {
         DelaySoundVo(TEXT("ALLY-LOW"), TEXT("MERLIN"), 2600);  // Merlin answers, if alive (the director drops it if not)
@@ -926,6 +977,9 @@ FString AS08FlowGameMode::AudioOnResult() {
   for (const TObjectPtr<UAudioComponent>& Bed : A.AmbBeds) {
     if (Bed) Bed->FadeOut(2.0f, 0.0f);
   }
+  // P1-3: Smoothly fade out weather beds and drop any queued delayed thunder on GAME_OVER.
+  A.StopWeatherAudio(2.0f);
+  A.DelayedSounds.RemoveAll([](const FS08DelayedSound& D) { return D.Tag == TEXT("weather-thunder"); });
   A.Ambience.Stop();
   if (Outcome == ES08MatchOutcome::Win || Outcome == ES08MatchOutcome::Lose) {
     const FString ActiveKey = HeroKeyOfOwner(ViewerIdNow());
@@ -985,6 +1039,7 @@ void AS08FlowGameMode::StopMatchVoice(const TCHAR* Reason) {
 
 void AS08FlowGameMode::ResetAudioMatch() {
   if (AudioDirector) AudioDirector->ResetAudioMatch();
+  if (BoardActor) BoardActor->SetWeatherFinalStand(false);
 }
 
 void AS08FlowGameMode::AudioOnPendingOpen(const FString& HeadId) {
@@ -1154,4 +1209,64 @@ void AS08FlowGameMode::SetAudioPaused(bool bPaused) {
 
 void AS08FlowGameMode::PlayHeroSelectSting(const FString& HeroName) {
   if (AudioDirector) AudioDirector->PlayHeroSelectSting(HeroName, NowMs());
+}
+
+void AS08FlowGameMode::TickBoardWeather(float DeltaSeconds) {
+  if (!BoardActor) return;
+  FS08WeatherFrameState State;
+  BoardActor->TickWeather(DeltaSeconds, static_cast<double>(Elapsed), S08IconMotion::IsReducedMotion(), State);
+  const bool bAudioQaActive = LiveTune.IsValid() && LiveTune->State == FS08LiveTuneSession::EState::AudioQa;
+  if (AudioDirector && (!bBench || bAudioQaActive)) {
+    const bool bGameOverAudio = Hud.bGameOver || AudioDirector->Music.GetState() == ES08MusicState::Result;
+    if (bGameOverAudio) {
+      // P1-3: Never re-activate weather beds, thunder, spots, or subtitles once the match reached GAME_OVER.
+      if (!AudioDirector->WeatherBeds.IsEmpty()) {
+        AudioDirector->StopWeatherAudio(2.0f);
+      }
+      return;
+    }
+    const int64 Now = NowMs();
+    AudioDirector->ApplyWeatherAudio(State.AudioBeds, State.AudioIntensity, State.bMuffled, State.LpfCutoffHz,
+                                     State.BaseAmbDuckLinear, Now);
+    const float AmbDuck = AudioDirector->Music.GetState() == ES08MusicState::Combat       ? 0.63f
+                          : AudioDirector->Music.GetState() == ES08MusicState::HeroFallen ? 0.5f
+                                                                                          : 1.0f;
+    // P0-1: Play scheduled weather audio spots (WTH-BLIZZARD-GUST, DIO-ICE-CRACK, DIO-ELECTRIC-ZAP, etc.) with LPF!
+    for (const FS08WeatherSpotEvent& Spot : State.SpotEvents) {
+      if (!Spot.BankId.IsEmpty()) {
+        AudioDirector->PlayFilteredBankSfx(Spot.BankId, TEXT("Ambience"), TEXT("weather-spot"), Now,
+                                           Spot.GainMul * AmbDuck, Spot.bMuffled, Spot.LpfCutoffHz);
+      }
+    }
+    for (const FS08WeatherThunderEvent& Ev : State.ThunderEvents) {
+      if (!Ev.BankId.IsEmpty()) {
+        AudioDirector->TriggerWeatherThunder(Ev.BankId, Ev.DelayMs, Ev.bMuffled, Ev.LpfCutoffHz, Now, Ev.bEmitSubtitle);
+      }
+    }
+    // UI-ACC-016 (bDescribeSounds): preset transition caption (throttled >= 20 s; never clobbers active Hero VO!).
+    const bool bAllowPresetSub = AudioDirector->CueSound.GetAudio().bDescribeSounds
+#if !UE_BUILD_SHIPPING
+                                 || IsWeatherSweepActive()
+#endif
+        ;
+    if (!bBench && bAllowPresetSub && !State.SubtitleEventPreset.IsEmpty() &&
+        !AudioDirector->bVoPlaying && Now >= AudioDirector->SubtitleUntilMs) {
+      const bool bRu = FInternationalization::Get().GetCurrentCulture()->GetTwoLetterISOLanguageName() == TEXT("ru");
+      const FS08WeatherPresetSpec& TargetPreset = BoardActor->GetWeatherRuntime().Controller.GetTargetPreset();
+      FString Text = bRu ? TargetPreset.SubtitleRu : TargetPreset.SubtitleEn;
+      if (Text.IsEmpty()) Text = S08Weather::SubtitleForPreset(State.SubtitleEventPreset, bRu);
+      const int32 DurationMs = 3200;
+      if (!Text.IsEmpty()) {
+        if (!UmHudShowSubtitle(FString(), Text, DurationMs)) {
+          if (AudioDirector->SubtitleBox.IsValid() && AudioDirector->SubtitleText.IsValid()) {
+            AudioDirector->SubtitleText->SetText(FText::FromString(Text));
+            AudioDirector->SubtitleBox->SetVisibility(EVisibility::HitTestInvisible);
+          }
+        }
+        AudioDirector->SubtitleUntilMs = Now + DurationMs;
+        FS08Trace::Write(FString::Printf(TEXT("WEATHER subtitle preset=%s thunder=0 text=\"%s\" t=%lld"),
+                                         *State.SubtitleEventPreset, *Text, static_cast<long long>(Now)));
+      }
+    }
+  }
 }

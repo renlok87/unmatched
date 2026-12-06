@@ -149,6 +149,10 @@ inline const TCHAR* const ParamWindParams = TEXT("WindParams");  // vector: (amp
 inline const TCHAR* const ParamWindWavePx = TEXT("WindWavePx");  // scalar: wave length (C0 px)
 inline const TCHAR* const ParamMistColor = TEXT("MistColor");    // vector: linear colour of the mist
 inline const TCHAR* const ParamMistParams = TEXT("MistParams");  // vector: (opacity, panX, panY px / s, noisePx)
+/** Weather system (graph 5): synced surround modulation (identity at defaults: Tint 1, Flash 0, Wetness 0). */
+inline const TCHAR* const ParamWeatherTint = TEXT("WeatherTint");        // vector: weather colour tint (default 1,1,1,1)
+inline const TCHAR* const ParamWeatherFlash = TEXT("WeatherFlash");      // scalar: sheet-lightning pulse 0..0.35 (0 frozen/reduced)
+inline const TCHAR* const ParamWeatherWetness = TEXT("WeatherWetness");  // scalar: rain wet darkening 0..1
 /** Indexed parameters <Prefix><i>, i = 0..MaxAnimLanterns - 1: LanternC0_i (x, y C0 px, radius px, 0), LanternFlicker_i. */
 inline const TCHAR* const LanternC0Prefix = TEXT("LanternC0_");
 inline const TCHAR* const LanternFlickerPrefix = TEXT("LanternFlicker_");

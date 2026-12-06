@@ -3,6 +3,7 @@
 #include "GenericPlatform/GenericPlatformFile.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformFileManager.h"
+#include "HAL/PlatformTime.h"
 #include "Misc/CommandLine.h"
 #include "Misc/DateTime.h"
 #include "Misc/FileHelper.h"
@@ -11,10 +12,16 @@
 namespace {
 #if !UE_BUILD_SHIPPING
 // AUD-P1-24 / AUD-P2-14: persistent shared-read handles instead of open/write/close per trace line.
+// BUG-LIVE-09: buffer OS Flush(false) to 250 ms intervals (flushing immediately on errors/critical markers/Close)
+// so active combat bursts (~190 lines/s) do not stall the Game Thread on synchronous per-line flushes.
+constexpr double GTraceFlushIntervalSeconds = 0.25;
 TUniquePtr<IFileHandle> GTraceHandle;
 TUniquePtr<IFileHandle> GTeeHandle;
+double GLastTraceFlushS = 0.0;
+double GLastTeeFlushS = 0.0;
 
-bool WriteUtf8Line(TUniquePtr<IFileHandle>& Handle, const FString& TargetPath, const FString& Payload) {
+bool WriteUtf8Line(TUniquePtr<IFileHandle>& Handle, const FString& TargetPath, const FString& Payload,
+                   bool bForceFlush, double& InOutLastFlushS) {
   if (TargetPath.IsEmpty() || Payload.IsEmpty()) return true;
   if (!Handle.IsValid()) {
     Handle.Reset(FPlatformFileManager::Get().GetPlatformFile().OpenWrite(*TargetPath, /*bAppend=*/true,
@@ -28,7 +35,11 @@ bool WriteUtf8Line(TUniquePtr<IFileHandle>& Handle, const FString& TargetPath, c
     Handle.Reset();
     return false;
   }
-  Handle->Flush(false);
+  const double NowS = FPlatformTime::Seconds();
+  if (bForceFlush || (NowS - InOutLastFlushS) >= GTraceFlushIntervalSeconds) {
+    Handle->Flush(false);
+    InOutLastFlushS = NowS;
+  }
   return true;
 }
 #endif  // !UE_BUILD_SHIPPING
@@ -65,6 +76,20 @@ void FS08Trace::Open() {
 
 FString FS08Trace::Stamp(const FString& Line) { return FDateTime::UtcNow().ToString() + TEXT(" ") + Line; }
 
+bool FS08Trace::IsCriticalLine(const FString& Line) {
+  return Line.StartsWith(TEXT("--- S08 trace")) ||
+         Line.Contains(TEXT("failed"), ESearchCase::IgnoreCase) ||
+         Line.Contains(TEXT("error"), ESearchCase::IgnoreCase) ||
+         Line.Contains(TEXT("reject"), ESearchCase::IgnoreCase) ||
+         Line.StartsWith(TEXT("SHOT captured")) ||
+         Line.StartsWith(TEXT("SHOT saved")) ||
+         Line.StartsWith(TEXT("WEATHER-SWEEP done")) ||
+         Line.StartsWith(TEXT("WEATHER-SWEEP stopped")) ||
+         Line.StartsWith(TEXT("AUDIO-REC stop")) ||
+         Line.StartsWith(TEXT("RESULT ")) ||
+         Line.Contains(TEXT("GAME_OVER"));
+}
+
 void FS08Trace::Write(const FString& Line) {
 #if UE_BUILD_SHIPPING
   (void)Line;
@@ -78,19 +103,34 @@ void FS08Trace::Write(const FString& Line) {
     if (Line.Contains(Marker)) return;
   }
   const FString Stamped = Stamp(Line);
+  const bool bForceFlush = IsCriticalLine(Line);
   // DE-031 / AUD-P1-24: keep a persistent FILE_SHARE_READ handle open so live watchdogs can read without lock
   // contention and we avoid open/write/close syscall churn on the game thread every line.
   Unwritten += Stamped + LINE_TERMINATOR;
-  if (WriteUtf8Line(GTraceHandle, Path, Unwritten)) {
+  if (WriteUtf8Line(GTraceHandle, Path, Unwritten, bForceFlush, GLastTraceFlushS)) {
     Unwritten.Reset();
   } else if (Unwritten.Len() > 8 * 1024 * 1024) {
     Unwritten.Reset();  // the file stays unwritable: bound the memory, the trace has a gap
   }
   if (bJournal) Journal.Add(Stamped);
   if (!TeePath.IsEmpty()) {
-    WriteUtf8Line(GTeeHandle, TeePath, Stamped + LINE_TERMINATOR);
+    WriteUtf8Line(GTeeHandle, TeePath, Stamped + LINE_TERMINATOR, bForceFlush, GLastTeeFlushS);
   }
 #endif  // UE_BUILD_SHIPPING
+}
+
+void FS08Trace::Flush() {
+#if !UE_BUILD_SHIPPING
+  const double NowS = FPlatformTime::Seconds();
+  if (GTraceHandle.IsValid()) {
+    GTraceHandle->Flush(false);
+    GLastTraceFlushS = NowS;
+  }
+  if (GTeeHandle.IsValid()) {
+    GTeeHandle->Flush(false);
+    GLastTeeFlushS = NowS;
+  }
+#endif
 }
 
 void FS08Trace::Close() {
@@ -163,6 +203,6 @@ void FS08Trace::WriteTeeRaw(const TArray<FString>& Lines) {
   if (TeePath.IsEmpty() || Lines.IsEmpty()) return;
   FString Text;
   for (const FString& Line : Lines) Text += Line + LINE_TERMINATOR;
-  WriteUtf8Line(GTeeHandle, TeePath, Text);
+  WriteUtf8Line(GTeeHandle, TeePath, Text, /*bForceFlush=*/true, GLastTeeFlushS);
 #endif
 }

@@ -14,6 +14,7 @@ const FBankRow GBankRows[] = {
 #include "S08AudioBankData.inl"
 #include "S08StageMagicAudioBankData.inl"
 #include "S08DioramaAudioBankData.inl"
+#include "S08WeatherAudioBankData.inl"
 };
 #undef S08_AUDIO_BANK
 

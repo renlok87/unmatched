@@ -202,4 +202,19 @@ public:
   static FString ResolveLanguage(const FString& Saved, const TCHAR* CommandLine);
   /** "language=<ru|en>" - kept out of Describe, whose exact text other tests pin. */
   FString DescribeLanguage() const;
+
+  /** Board weather mode (docs/art-pipeline/WEATHER-SYSTEM-PLAN.md §5.5): auto (deterministic per GameId+MapSlug) |
+   *  clear (map base clear preset) | off (all weather VFX/audio disabled); auto by default.
+   *  Console: s08.Settings weather=auto|clear|off; CLI: -S08Weather=<preset|auto|clear|off>. */
+  UPROPERTY(config)
+  FString WeatherMode = TEXT("auto");
+
+  /** auto | clear | off of a value (any case; an unknown value reads as auto). */
+  static FString NormalizeWeatherMode(const FString& Mode);
+  /** Saved weather mode with optional -S08Weather=auto|clear|off CLI override applied. */
+  static FString ResolveWeatherMode(const FString& Saved, const TCHAR* CommandLine);
+  /** Effective weather mode of this process (auto | clear | off). */
+  static FString WeatherModeNow();
+  /** "weather=<auto|clear|off>" - kept out of Describe, whose exact text other tests pin. */
+  FString DescribeWeather() const;
 };

@@ -42,6 +42,14 @@ FString Pseudo(const FString& Text);
 FString GlamourName(const FString& Id, bool bRu);
 /** Localizes a hero's resource or stance badge for the hover plate (keeps raw trace tokens unchanged). */
 FString HeroStatusText(const FString& Raw, bool bRu);
+/** Replaces unsupported Slate SMP/emoji glyphs (e.g. Little Red's basket symbols and U+FE0F) with canonical
+ *  localized tokens ([Шкура]/[Аконит]/[Нож]/[Корзинка] in RU, [Pelt]/[Wolfsbane]/[Knife]/[Wild] in EN)
+ *  for display widgets without mutating raw Card.Name or gameplay payloads. */
+FString SanitizeDisplayGlyphs(const FString& Text, bool bRu);
+/** Overload using the active UI language. */
+FString SanitizeDisplayGlyphs(const FString& Text);
+/** FText overload: returns Text unchanged when no unsupported glyphs are present. */
+FText SanitizeDisplayGlyphs(const FText& Text);
 /** Tests: switch the pseudo-locale and drop the text caches. */
 void SetPseudoForTest(bool bOn);
 }  // namespace UmText

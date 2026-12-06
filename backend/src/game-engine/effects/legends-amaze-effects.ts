@@ -33,7 +33,7 @@ export function legendsAmazeEffects(slug: string, name: string, emit: Emit): Car
       case 'fully charged': return emit(Timing.ON_PLAY, coils(2), gain());
       case 'kinetic induction': return emit(Timing.AFTER_COMBAT, { ...coils(1), when: lost }, { ...coils(2), when: won });
       case 'intense experimentation': return emit(Timing.AFTER_COMBAT, {
-        type: Kind.CHOOSE_ONE, text: 'Глубокий эксперимент', options: [
+        type: Kind.CHOOSE_ONE, text: 'Интенсивные исследования', options: [
           { label: 'Взять одну карту', effects: emit(Timing.AFTER_COMBAT, draw(1)) },
           { label: 'Разрядить одну катушку и взять две карты', requiredCoils: 1,
             effects: emit(Timing.AFTER_COMBAT, coils(-1), draw(2)) },

@@ -57,6 +57,7 @@
 #include "UmButton.h"
 #include "UmCardWidget.h"
 #include "UmGameHud.h"
+#include "UmHudCombatCenter.h"
 #include "UmHudCombatEdge.h"
 #include "UmHudHand.h"
 #include "UmHudLayout.h"
@@ -601,8 +602,12 @@ bool FUmPendingFormsTest::RunTest(const FString&) {
   TestTrue(TEXT("L: 720 su, >= 56 su, two rows"), FMath::IsNearlyEqual(Plan.Panel.GetSize().X, 720.0) && Plan.Panel.GetSize().Y >= 56.0 &&
                                                      Plan.Title.bIsValid && Plan.Hint.bIsValid && Plan.Hint.Min.Y > Plan.Title.Min.Y);
   TestTrue(TEXT("L: the queue chip right of the name"), Plan.Queue.bIsValid && Plan.Queue.Min.X >= Plan.Title.Max.X);
-  TestTrue(TEXT("L: the buttons right, inside"), Plan.Find(FName(TEXT("Collapse"))).Max.X <= Plan.Panel.Max.X + 0.01 &&
-                                                    Plan.Find(FName(TEXT("Stay"))).Min.X >= Plan.Hint.Max.X - 0.01);
+  const FBox2D CollapseBtn = Plan.Find(FName(TEXT("Collapse")));
+  const FBox2D StayBtn = Plan.Find(FName(TEXT("Stay")));
+  TestTrue(TEXT("L: the buttons right, inside"),
+           CollapseBtn.bIsValid && StayBtn.bIsValid && CollapseBtn.Max.X <= Plan.Panel.Max.X + 0.01 &&
+               CollapseBtn.Max.Y <= Plan.Panel.Max.Y + 0.01 &&
+               (StayBtn.Min.X >= Plan.Hint.Max.X - 0.01 || StayBtn.Min.Y >= Plan.Hint.Max.Y - 0.01));
   P->SetFrame(Frame(Canvases[2]));
   P->ApplyModel(M);
   Plan = P->GetPlan();
@@ -1101,6 +1106,218 @@ bool FUmHudPendingDynamicOptionsTest::RunTest(const FString&) {
     }
   }
   TestTrue(TEXT("8 options exceed ModalCapSu and enable scroll"), Pending->GetPlan().ScrollSu > 0.0f);
+  return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmHudPendingLayoutAndI18nTest,
+    "Unmatched.S08.Hud.Pending.LayoutAndI18n empty-title Icon+Queue clearance in compact and stacked, deadline header, RU BOOST_CHOICE, MOVE unit, and emoji sanitization",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FUmHudPendingLayoutAndI18nTest::RunTest(const FString&) {
+  using namespace UmPendingTest;
+  FRu Ru;
+  FWorld World(TEXT("UmPendingLayoutAndI18n"));
+  if (!TestNotNull(TEXT("test world"), World.World)) return false;
+
+  const FUmPendingFrame FrameL = Frame(Canvases[0]);
+  TMap<FName, FString> Labels;
+  Labels.Add(FName(TEXT("Decline")), TEXT("Отказаться (X)"));
+  Labels.Add(FName(TEXT("Confirm")), TEXT("Подтвердить"));
+  Labels.Add(FName(TEXT("Collapse")), TEXT("Свернуть (C)"));
+  Labels.Add(FName(TEXT("Queue")), TEXT("ещё 2"));
+
+  // 1. BUG-LIVE-07 (compact): Title.IsEmpty() with Icon clears P.Icon
+  {
+    FUmPendingModel M;
+    M.View = EUmPendingView::Compact;
+    M.Compact = EUmPendingCompact::Board;
+    M.Kind = TEXT("PLACE");
+    M.Icon = FName(TEXT("state-pending-place"));
+    M.Title = TEXT("");
+    M.Text = TEXT("Выбор эффекта: Морской пёс 2 — поставьте на клетку");
+    M.bConfirm = true;
+    M.bCollapse = true;
+    const FUmPendingPlan P = UmHudPending::Plan(M, FrameL, Labels, &Measure);
+    TestEqual(TEXT("compact icon-only: TitleRows == 0"), P.TitleRows, 0);
+    TestTrue(TEXT("compact icon-only: Icon and Hint valid"), P.Icon.bIsValid && P.Hint.bIsValid);
+    TestTrue(TEXT("compact icon-only: P.Hint.Min.X >= P.Icon.Max.X"), P.Hint.Min.X >= P.Icon.Max.X - 0.01);
+    const FBox2D Confirm = P.Find(FName(TEXT("Confirm")));
+    TestTrue(TEXT("compact icon-only: P.Hint clears buttons"), Confirm.bIsValid && P.Hint.Max.X <= Confirm.Min.X + 0.01);
+  }
+
+  // 2. BUG-LIVE-07 (compact): Title.IsEmpty() with BOTH Icon and Queue clears both
+  {
+    FUmPendingModel M;
+    M.View = EUmPendingView::Compact;
+    M.Compact = EUmPendingCompact::Board;
+    M.Kind = TEXT("MOVE");
+    M.Icon = FName(TEXT("state-pending-move"));
+    M.Title = TEXT("");
+    M.Text = TEXT("Выберите клетку");
+    M.QueueMore = 2;
+    M.bConfirm = true;
+    const FUmPendingPlan P = UmHudPending::Plan(M, FrameL, Labels, &Measure);
+    TestEqual(TEXT("compact icon+queue: TitleRows == 0"), P.TitleRows, 0);
+    TestTrue(TEXT("compact icon+queue: Icon, Queue, Hint valid"), P.Icon.bIsValid && P.Queue.bIsValid && P.Hint.bIsValid);
+    TestTrue(TEXT("compact icon+queue: Queue right of Icon"), P.Queue.Min.X >= P.Icon.Max.X - 0.01);
+    TestTrue(TEXT("compact icon+queue: Hint clears both Icon and Queue"),
+             P.Hint.Min.X >= P.Icon.Max.X - 0.01 && P.Hint.Min.X >= P.Queue.Max.X - 0.01);
+  }
+
+  // 3. BUG-LIVE-07 (stacked): Title.IsEmpty() with Icon + Queue + 3 buttons + long hint triggers stacked and clears both
+  {
+    FUmPendingModel M;
+    M.View = EUmPendingView::Compact;
+    M.Compact = EUmPendingCompact::Board;
+    M.Kind = TEXT("MOVE");
+    M.Icon = FName(TEXT("state-pending-move"));
+    M.Title = TEXT("");
+    M.QueueMore = 2;
+    M.Text = TEXT("Выбор эффекта: переместите выбранного бойца на расстояние до двух ячеек по свободным клеткам поля "
+                  "и подтвердите клетку назначения для продолжения разрешения эффекта.");
+    M.bDecline = true;
+    M.bConfirm = true;
+    M.bCollapse = true;
+    const FUmPendingPlan P = UmHudPending::Plan(M, FrameL, Labels, &Measure);
+    const FBox2D Confirm = P.Find(FName(TEXT("Confirm")));
+    TestEqual(TEXT("stacked icon+queue: TitleRows == 0"), P.TitleRows, 0);
+    TestTrue(TEXT("stacked icon+queue: stacked branch taken (buttons below hint)"),
+             Confirm.bIsValid && P.Hint.bIsValid && Confirm.Min.Y >= P.Hint.Max.Y - 0.01);
+    TestTrue(TEXT("stacked icon+queue: Icon and Queue valid"), P.Icon.bIsValid && P.Queue.bIsValid);
+    TestTrue(TEXT("stacked icon+queue: Queue right of Icon"), P.Queue.Min.X >= P.Icon.Max.X - 0.01);
+    TestTrue(TEXT("stacked icon+queue: Hint clears both Icon and Queue"),
+             P.Hint.Min.X >= P.Icon.Max.X - 0.01 && P.Hint.Min.X >= P.Queue.Max.X - 0.01);
+  }
+
+  // 4. BUG-LIVE-07 (helicarrier): empty SourceName + DeadlineSec >= 0 never renders lowercase «осталось 11 с» alone
+  {
+    FS09CommandUi Ui;
+    Ui.Mode = ES09CommandMode::PendingChoice;
+    Ui.bHasPendingChoice = true;
+    Ui.ViewerId = TEXT("p1");
+    Ui.PendingChoice.Id = TEXT("unknown-tesla-choice-0-p0");
+    Ui.PendingChoice.PlayerId = TEXT("p1");
+    Ui.PendingChoice.Type = TEXT("CHOOSE_ONE");
+    Ui.PendingChoice.Text = TEXT("Глубокий эксперимент");
+    Ui.PendingChoice.Options = {{0, TEXT("Вариант 1")}, {1, TEXT("Вариант 2")}};
+    Ui.PendingQueue = {Ui.PendingChoice};
+    UmHudPending::FUmPendingInput In;
+    In.bLive = true;
+    In.ViewerId = TEXT("p1");
+    In.Ui = &Ui;
+    In.bRu = true;
+    In.DeadlineSec = 11;
+    const FUmPendingModel M = UmHudPending::Gather(In);
+    TestFalse(TEXT("deadline header non-empty"), M.Title.IsEmpty());
+    TestFalse(TEXT("deadline header does not start with lowercase осталось"), M.Title.StartsWith(TEXT("осталось")));
+    TestTrue(TEXT("deadline header has capitalized RU fallback + countdown"),
+             M.Title.StartsWith(TEXT("Выбор эффекта")) && M.Title.Contains(TEXT("осталось 11 с")));
+  }
+
+  // 5. BUG-LIVE-05 (navy-pier): RU BOOST_CHOICE never leaks English «You may BOOST this card.»
+  {
+    FS09CommandUi Ui;
+    Ui.Mode = ES09CommandMode::PendingChoice;
+    Ui.bHasPendingChoice = true;
+    Ui.ViewerId = TEXT("p1");
+    Ui.PendingChoice.Id = TEXT("cat-noprey-during-0-p0");
+    Ui.PendingChoice.PlayerId = TEXT("p1");
+    Ui.PendingChoice.Type = TEXT("BOOST_CHOICE");
+    Ui.PendingChoice.Text = TEXT("You may BOOST this card.");
+    Ui.PendingQueue = {Ui.PendingChoice};
+    FS09CardView Card;
+    Card.CardId = TEXT("cat-noprey");
+    Card.Name = TEXT("No Prey, No Pay");
+    Card.NameRu = TEXT("Нет добычи — нет платы");
+    Card.Text = TEXT("You may BOOST this card.");
+    Card.TextRu = TEXT("");
+    UmHudPending::FUmPendingInput In;
+    In.bLive = true;
+    In.ViewerId = TEXT("p1");
+    In.Ui = &Ui;
+    In.bRu = true;
+    In.Known.Add(Card);
+    const FUmPendingModel Unpicked = UmHudPending::Gather(In);
+    TestFalse(TEXT("RU BOOST_CHOICE unpicked has no English You may BOOST"),
+              Unpicked.Text.Contains(TEXT("You may BOOST"), ESearchCase::IgnoreCase));
+    TestTrue(TEXT("RU BOOST_CHOICE unpicked has RU boost prompt and pick hint"),
+             Unpicked.Text.Contains(TEXT("УСИЛИТЬ")) && Unpicked.Text.Contains(TEXT("Выберите в руке карту с УСИЛЕНИЕМ")));
+
+    Ui.PendingCardIds.Add(TEXT("hand-card-1"));
+    const FUmPendingModel Picked = UmHudPending::Gather(In);
+    TestFalse(TEXT("RU BOOST_CHOICE picked has no English You may BOOST"),
+              Picked.Text.Contains(TEXT("You may BOOST"), ESearchCase::IgnoreCase));
+    TestTrue(TEXT("RU BOOST_CHOICE picked stays pure RU"), Picked.Text.Contains(TEXT("УСИЛИТЬ")));
+  }
+
+  // 6. BUG-LIVE-05 (heorot): RU MOVE prompt includes «ячеек»
+  {
+    FS09CommandUi Ui;
+    Ui.Mode = ES09CommandMode::PendingChoice;
+    Ui.bHasPendingChoice = true;
+    Ui.ViewerId = TEXT("p1");
+    Ui.PendingChoice.Id = TEXT("cat-beo-after-0-p0");
+    Ui.PendingChoice.PlayerId = TEXT("p1");
+    Ui.PendingChoice.Type = TEXT("MOVE");
+    Ui.PendingChoice.Value = 2;
+    Ui.PendingChoice.bHasValue = true;
+    Ui.PendingQueue = {Ui.PendingChoice};
+    UmHudPending::FUmPendingInput In;
+    In.bLive = true;
+    In.ViewerId = TEXT("p1");
+    In.Ui = &Ui;
+    In.bRu = true;
+    In.MovePrompt = FS09Reason::Make(TEXT("ms.pending.move"))
+                        .Arg(TEXT("fighterName"), TEXT("Виглаф / Король Артур"))
+                        .Arg(TEXT("n"), 2);
+    const FUmPendingModel M = UmHudPending::Gather(In);
+    TestTrue(TEXT("RU MOVE prompt includes «переместите до 2 ячеек»"), M.Text.Contains(TEXT("переместите до 2 ячеек")));
+  }
+
+  // 7. BUG-LIVE-04: Little Red emojis sanitized in UmHudPending and UmHudCombatCenter without mutating raw Card.Name
+  {
+    const TCHAR Wolf[] = {static_cast<TCHAR>(0xD83Du), static_cast<TCHAR>(0xDC3Au), 0};
+    const TCHAR Rose[] = {static_cast<TCHAR>(0xD83Cu), static_cast<TCHAR>(0xDF39u), 0};
+    const TCHAR SwordsVs[] = {static_cast<TCHAR>(0x2694u), static_cast<TCHAR>(0xFE0Fu), 0};
+    FS09CommandUi Ui;
+    Ui.Mode = ES09CommandMode::PendingChoice;
+    Ui.bHasPendingChoice = true;
+    Ui.ViewerId = TEXT("p1");
+    Ui.PendingChoice.Id = TEXT("cat-lr-fullText-0-p0");
+    Ui.PendingChoice.PlayerId = TEXT("p1");
+    Ui.PendingChoice.Type = TEXT("CHOOSE_ONE");
+    Ui.PendingChoice.Text = FString(Wolf) + TEXT(" Переместите ") + SwordsVs + TEXT(" Урон ") + Rose + TEXT(" Добор");
+    Ui.PendingChoice.Options = {{0, FString(Wolf) + TEXT(" Шкура")}};
+    Ui.PendingQueue = {Ui.PendingChoice};
+    FS09CardView LR;
+    LR.CardId = TEXT("cat-lr");
+    LR.Name = FString(TEXT("Never Leave the Path ")) + Wolf;
+    LR.NameRu = FString(TEXT("Не сходи с тропы ")) + Wolf;
+    LR.Text = Ui.PendingChoice.Text;
+    UmHudPending::FUmPendingInput In;
+    In.bLive = true;
+    In.ViewerId = TEXT("p1");
+    In.Ui = &Ui;
+    In.bRu = true;
+    In.Known.Add(LR);
+    const FUmPendingModel M = UmHudPending::Gather(In);
+    TestEqual(TEXT("raw Card.Name untouched"), In.Known[0].Name, FString(TEXT("Never Leave the Path ")) + Wolf);
+    TestEqual(TEXT("pending title sanitized to [Шкура]"), M.Title, FString(TEXT("Не сходи с тропы [Шкура]")));
+    TestTrue(TEXT("pending body sanitized to canonical RU tokens"),
+             M.Text.Contains(TEXT("[Шкура]")) && M.Text.Contains(TEXT("[Нож]")) && M.Text.Contains(TEXT("[Аконит]")));
+    TestTrue(TEXT("pending option sanitized"), M.Options.Num() == 1 && M.Options[0].Contains(TEXT("[Шкура]")));
+
+    FUmCenterLine CenterLine;
+    CenterLine.Title = LR.NameRu;
+    CenterLine.Text = FString(SwordsVs) + TEXT(" 3 урона ") + Rose;
+    const FString Displayed = CenterLine.Display();
+    TestTrue(TEXT("combat center line sanitized"),
+             Displayed.Contains(TEXT("[Шкура]")) && Displayed.Contains(TEXT("[Нож]")) && Displayed.Contains(TEXT("[Аконит]")));
+    for (const TCHAR Ch : Displayed) {
+      const uint32 C = static_cast<uint32>(Ch);
+      TestFalse(TEXT("combat center line has 0 SMP/surrogate/FE0F"),
+                C == 0x2694u || C == 0xFE0Fu || (C >= 0xD800u && C <= 0xDFFFu));
+    }
+  }
   return true;
 }
 

@@ -652,4 +652,135 @@ bool FS10AbortProofTransitionsTest::RunTest(const FString&) {
   return true;
 }
 
+// ---- 10. BUG-LIVE-02 & BUG-LIVE-03: VS_AI resolveCombat stagger, PendingQueue guard, COMBAT_ALREADY_RESOLVED ----
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS10VsAiResolveCombatRaceTest,
+    "Unmatched.S10.VsAiClient.vs_ai host staggers auto-resolve, blocks on pending choice, and quiets COMBAT_ALREADY_RESOLVED",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS10VsAiResolveCombatRaceTest::RunTest(const FString&) {
+  // 1) VS_AI Host P1 auto-resolve stagger (0.75s watchdog) vs 1v1 Host (immediate).
+  {
+    FS09AutoSendBudget Budget{3};
+    FString StaggerKey;
+    float StaggerUntil = -1.0f;
+    float BackoffUntil = -1.0f;
+    const FString CombatKey(TEXT("10:f-1-hero|f-0-hero"));
+
+    TestFalse("VS_AI host defers first resolve tick for AI to resolve first",
+              FS09AutoDraftTransitions::TryAutoResolveCombat(CombatKey, 10.0f, /*bIsJoiner=*/false, Budget, StaggerKey,
+                                                             StaggerUntil, BackoffUntil, /*bVsAiRoom=*/true,
+                                                             /*bHasPendingChoice=*/false));
+    TestTrue("VS_AI host stagger set to +0.75s",
+             FMath::IsNearlyEqual(StaggerUntil, 10.0f + FS09AutoDraftTransitions::VsAiHostResolveStaggerSec, 1e-3f));
+    TestFalse("VS_AI host still staggered at +0.60s",
+              FS09AutoDraftTransitions::TryAutoResolveCombat(CombatKey, 10.60f, false, Budget, StaggerKey, StaggerUntil,
+                                                             BackoffUntil, true, false));
+    TestTrue("VS_AI host watchdog fires at +0.75s if AI has not resolved",
+             FS09AutoDraftTransitions::TryAutoResolveCombat(CombatKey, 10.75f, false, Budget, StaggerKey, StaggerUntil,
+                                                            BackoffUntil, true, false));
+    TestEqual("stagger did not consume budget before dispatch", Budget.Sends, 0);
+
+    // 1v1 Host keeps immediate resolve (0 stagger).
+    FString PvPStaggerKey;
+    float PvPStaggerUntil = -1.0f;
+    float PvPBackoffUntil = -1.0f;
+    TestTrue("1v1 host resolves immediately",
+             FS09AutoDraftTransitions::TryAutoResolveCombat(TEXT("11:f-0-hero|f-1-hero"), 10.0f, false, Budget,
+                                                            PvPStaggerKey, PvPStaggerUntil, PvPBackoffUntil,
+                                                            /*bVsAiRoom=*/false, false));
+  }
+
+  // 2) BUG-LIVE-03: open PendingQueue unconditionally blocks auto-resolve without burning budget.
+  {
+    FS09AutoSendBudget Budget{3};
+    FString StaggerKey(TEXT("19:f-1-hero|f-0-hero"));
+    float StaggerUntil = 5.0f;
+    float BackoffUntil = -1.0f;
+    TestFalse("open PendingQueue blocks auto-resolve even well past stagger",
+              FS09AutoDraftTransitions::TryAutoResolveCombat(StaggerKey, 100.0f, false, Budget, StaggerKey,
+                                                             StaggerUntil, BackoffUntil, true,
+                                                             /*bHasPendingChoice=*/true));
+    TestEqual("blocked pending check consumes zero budget", Budget.Sends, 0);
+    TestTrue("auto-resolve unlocks once PendingQueue clears",
+             FS09AutoDraftTransitions::TryAutoResolveCombat(StaggerKey, 100.0f, false, Budget, StaggerKey,
+                                                            StaggerUntil, BackoffUntil, true,
+                                                            /*bHasPendingChoice=*/false));
+  }
+
+  // 3) Benign race predicate + FS08FlowController::ResolveCombat quiet handling for COMBAT_ALREADY_RESOLVED & VS_AI PENDING_CHOICE_OPEN.
+  TestTrue("COMBAT_ALREADY_RESOLVED is benign in VS_AI",
+           FS09AutoDraftTransitions::IsBenignVsAiResolveRace(true, TEXT("COMBAT_ALREADY_RESOLVED")));
+  TestTrue("PENDING_CHOICE_OPEN is benign in VS_AI",
+           FS09AutoDraftTransitions::IsBenignVsAiResolveRace(true, TEXT("PENDING_CHOICE_OPEN")));
+  TestFalse("PENDING_CHOICE_OPEN is not suppressed in 1v1",
+            FS09AutoDraftTransitions::IsBenignVsAiResolveRace(false, TEXT("PENDING_CHOICE_OPEN")));
+  TestFalse("unrelated error is never suppressed",
+            FS09AutoDraftTransitions::IsBenignVsAiResolveRace(true, TEXT("INVALID_PHASE")));
+
+  {
+    FS08FlowController Flow(TEXT("http://test.invalid"), TEXT("ws://test.invalid"), HostId);
+    Flow.QueueHttpResultForTest(true, {}, false, CreateGameBody(TEXT("g-vsai-race"), TEXT("VS_AI"), OneHumanSeat));
+    Flow.CreateRoom(TEXT("VS_AI"));
+    Flow.AttachStreamHarnessForTest(TEXT("g-vsai-race"));
+    Flow.SetRoomForTest(TEXT("g-vsai-race"), ES08Stage::Room);
+    Flow.QueueHttpResultForTest(true, {}, /*bDeferDelivery=*/true,
+                                StartGameBody(TEXT("g-vsai-race"), TEXT("VS_AI"), HumanAndBotSeats));
+    Flow.QueueHttpResultForTest(true, {}, false, GameStateBody(10, TEXT("COMBAT_RESOLVE"), BotId));
+    Flow.StartGame();
+    Flow.DeliverQueuedHttpForTest();
+    Flow.InjectWsFrameForTest(WsNextFrame(TEXT("s08-1"), 10, TEXT("COMBAT_RESOLVE"), BotId));
+
+    int32 FlowErrorCount = 0;
+    int32 ResolveFailedCount = 0;
+    int32 QuietResolveCount = 0;
+    Flow.OnFlowError.AddLambda([&](const FS08GraphQLError&) { ++FlowErrorCount; });
+    Flow.OnTrace.AddLambda([&](const FString& Line) {
+      if (Line.Contains(TEXT("RESOLVE failed:"))) ++ResolveFailedCount;
+      if (Line.Contains(TEXT("RESOLVE already resolved")) || Line.Contains(TEXT("RESOLVE deferred"))) {
+        ++QuietResolveCount;
+      }
+    });
+
+    // Verified COMBAT_ALREADY_RESOLVED from backend: 0 errors, 0 RESOLVE failed, in-flight lock released.
+    FS08GraphQLError AlreadyResolved;
+    AlreadyResolved.HttpStatus = 200;
+    AlreadyResolved.Code = TEXT("BAD_USER_INPUT");
+    AlreadyResolved.RuleCode = TEXT("COMBAT_ALREADY_RESOLVED");
+    AlreadyResolved.Message = TEXT("Combat has already been resolved");
+    Flow.QueueHttpResultForTest(false, {AlreadyResolved}, false, FString());
+    TestTrue("ResolveCombat dispatched (COMBAT_ALREADY_RESOLVED)", Flow.ResolveCombat());
+    TestEqual("COMBAT_ALREADY_RESOLVED emits 0 OnFlowError", FlowErrorCount, 0);
+    TestEqual("COMBAT_ALREADY_RESOLVED emits 0 RESOLVE failed trace", ResolveFailedCount, 0);
+    TestEqual("COMBAT_ALREADY_RESOLVED writes quiet trace", QuietResolveCount, 1);
+    TestFalse("in-flight lock released after COMBAT_ALREADY_RESOLVED", Flow.IsManeuverInFlight());
+    TestEqual("reject serial unchanged for COMBAT_ALREADY_RESOLVED", Flow.GetLastCommandRejectSerial(),
+              static_cast<uint64>(0));
+
+    // Verified PENDING_CHOICE_OPEN in VS_AI: 0 errors, 0 RESOLVE failed, in-flight lock released.
+    FS08GraphQLError PendingOpen;
+    PendingOpen.HttpStatus = 200;
+    PendingOpen.Code = TEXT("BAD_USER_INPUT");
+    PendingOpen.RuleCode = TEXT("PENDING_CHOICE_OPEN");
+    PendingOpen.Message = TEXT("Resolve the pending choice first");
+    Flow.QueueHttpResultForTest(false, {PendingOpen}, false, FString());
+    TestTrue("ResolveCombat dispatched (VS_AI PENDING_CHOICE_OPEN)", Flow.ResolveCombat());
+    TestEqual("VS_AI PENDING_CHOICE_OPEN emits 0 OnFlowError", FlowErrorCount, 0);
+    TestEqual("VS_AI PENDING_CHOICE_OPEN emits 0 RESOLVE failed trace", ResolveFailedCount, 0);
+    TestEqual("VS_AI PENDING_CHOICE_OPEN writes quiet trace", QuietResolveCount, 2);
+    TestFalse("in-flight lock released after PENDING_CHOICE_OPEN", Flow.IsManeuverInFlight());
+
+    // Genuine unexpected error still surfaces OnFlowError and increments reject serial.
+    FS08GraphQLError GenuineErr;
+    GenuineErr.HttpStatus = 400;
+    GenuineErr.Code = TEXT("BAD_REQUEST");
+    GenuineErr.Message = TEXT("Invalid phase for combat resolve. Current: ACTION_MANEUVER");
+    Flow.QueueHttpResultForTest(false, {GenuineErr}, false, FString());
+    TestTrue("ResolveCombat dispatched (genuine error)", Flow.ResolveCombat());
+    TestEqual("genuine error still emits OnFlowError", FlowErrorCount, 1);
+    TestEqual("genuine error still traces RESOLVE failed", ResolveFailedCount, 1);
+    TestEqual("genuine error increments reject serial", Flow.GetLastCommandRejectSerial(), static_cast<uint64>(1));
+  }
+
+  return true;
+}
+
 #endif

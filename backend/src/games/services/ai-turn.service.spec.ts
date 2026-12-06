@@ -592,3 +592,143 @@ describe('AiTurnService AI-03: запасной легальный ответ б
       'AI_FALLBACK game=ai-s03 seq=10 reason=rejected:resolveChoose head=CHOOSE_ONE/ch-0: запасного ответа нет'));
   });
 });
+
+describe('BUG-LIVE-02 & BUG-LIVE-03: concurrent VS_AI resolveCombat and pendingEffects pause', () => {
+  const atkCard = (id: string, effects: any[] = []): HandCard => ({
+    id,
+    cardId: 'atk',
+    name: id,
+    nameEn: id,
+    nameRu: id,
+    cardType: CardType.ATTACK,
+    attackValue: 4,
+    effects,
+    isVisible: true,
+  });
+  const defCard = (id: string, effects: any[] = []): HandCard => ({
+    id,
+    cardId: 'def',
+    name: id,
+    nameEn: id,
+    nameRu: id,
+    cardType: CardType.DEFENSE,
+    defenseValue: 2,
+    effects,
+    isVisible: true,
+  });
+
+  const combatResolveFixture = (defEffects: any[] = []): GameState => {
+    const base = fixture();
+    const atk = atkCard('ai-atk::0');
+    const def = defCard('hu-def::0', defEffects);
+    return {
+      ...base,
+      sequenceNumber: 10,
+      phase: GamePhase.COMBAT_RESOLVE,
+      currentTurnPlayerId: 'ai',
+      fighters: [
+        { ...base.fighters[0], position: { x: 4, y: 0 } },
+        { ...base.fighters[1], position: { x: 5, y: 0 } },
+      ],
+      discardPiles: { ai: [atk], human: [def] },
+      metadata: {
+        ...base.metadata,
+        actionsRemaining: 1,
+        combatInfo: {
+          attackerId: 'ai-hero',
+          defenderId: 'human',
+          targetFighterId: 'human-hero',
+          attackerCardId: atk.id,
+          defenderCardId: def.id,
+          attackValue: 4,
+          defenseValue: 2,
+          startedAt: new Date(Date.now() - 500),
+          timeoutAt: new Date(Date.now() + 10_000),
+        },
+      } as any,
+    } as GameState;
+  };
+
+  it('BUG-LIVE-02: AI resolves COMBAT_RESOLVE first -> stale human resolveCombat returns COMBAT_ALREADY_RESOLVED (0 WARN)', async () => {
+    const game = harness(combatResolveFixture());
+    const warnSpy = jest.spyOn((game.service as any).logger, 'warn').mockImplementation(() => {});
+    const errSpy = jest.spyOn((game.service as any).logger, 'error').mockImplementation(() => {});
+
+    // AI drains combat resolve (seq 10 -> 11+)
+    await game.run();
+    const postState = game.state();
+    expect(postState.phase).not.toBe(GamePhase.COMBAT_RESOLVE);
+    expect(postState.metadata.lastCombat?.seq).toBeGreaterThan(10);
+    expect(warnSpy).not.toHaveBeenCalled();
+    expect(errSpy).not.toHaveBeenCalled();
+
+    // Racing human resolveCombat from seq=10 receives structured COMBAT_ALREADY_RESOLVED
+    const staleHuman = await game.executor.executeResolveCombat(
+      { gameId: postState.gameId, expectedSequenceNumber: 10 },
+      { userId: 'human', gameId: postState.gameId, currentState: postState },
+    );
+    expect(staleHuman.success).toBe(false);
+    expect(staleHuman.code).toBe('COMBAT_ALREADY_RESOLVED');
+
+    // Non-stale illegal resolveCombat at current seq still returns legacy Not in combat phase
+    const illegalHuman = await game.executor.executeResolveCombat(
+      { gameId: postState.gameId, expectedSequenceNumber: postState.sequenceNumber },
+      { userId: 'human', gameId: postState.gameId, currentState: postState },
+    );
+    expect(illegalHuman.success).toBe(false);
+    expect(illegalHuman.code).toBeUndefined();
+    expect(illegalHuman.error).toBe('Not in combat phase');
+  });
+
+  it('BUG-LIVE-03: AI resolveCombat pauses on human-owned pendingEffects cleanly (0 WARN) and racing resolve returns PENDING_CHOICE_OPEN', async () => {
+    const pendingMoveEffect = {
+      id: 'hu-def-after-0',
+      timing: 'AFTER_COMBAT',
+      type: 'MOVE',
+      target: 'SELF',
+      value: 2,
+      optional: false,
+      text: 'Move your fighter up to 2 spaces.',
+    };
+    const game = harness(combatResolveFixture([pendingMoveEffect]));
+    const warnSpy = jest.spyOn((game.service as any).logger, 'warn').mockImplementation(() => {});
+    const errSpy = jest.spyOn((game.service as any).logger, 'error').mockImplementation(() => {});
+
+    // AI triggers resolveCombat -> pauses for human's AFTER_COMBAT MOVE pending choice
+    await game.run();
+    const paused = game.state();
+    expect(paused.phase).toBe(GamePhase.COMBAT_RESOLVE);
+    expect(paused.metadata.pendingEffects?.length).toBeGreaterThan(0);
+    expect(paused.metadata.pendingEffects![0].playerId).toBe('human');
+    expect(warnSpy).not.toHaveBeenCalled();
+    expect(errSpy).not.toHaveBeenCalled();
+
+    // Racing human resolveCombat while pending choice is open returns structured PENDING_CHOICE_OPEN
+    const racing = await game.executor.executeResolveCombat(
+      { gameId: paused.gameId, expectedSequenceNumber: 10 },
+      { userId: 'human', gameId: paused.gameId, currentState: paused },
+    );
+    expect(racing.success).toBe(false);
+    expect(racing.code).toBe('PENDING_CHOICE_OPEN');
+    expect(racing.error).toBe('Resolve the pending choice first');
+  });
+
+  it('isVsAiGame returns true for VS_AI, false for ONE_V_ONE, and caches per gameId', async () => {
+    const findUnique = jest.fn()
+      .mockResolvedValueOnce({ mode: 'VS_AI' })
+      .mockResolvedValueOnce({ mode: 'ONE_V_ONE' });
+    const svc = new AiTurnService(
+      { game: { findUnique } } as any,
+      {} as any,
+      {} as any,
+      {} as any,
+      {} as any,
+      {} as any,
+    );
+
+    await expect(svc.isVsAiGame('g-ai')).resolves.toBe(true);
+    await expect(svc.isVsAiGame('g-ai')).resolves.toBe(true);
+    await expect(svc.isVsAiGame('g-pvp')).resolves.toBe(false);
+    expect(findUnique).toHaveBeenCalledTimes(2);
+  });
+});

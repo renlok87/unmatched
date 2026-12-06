@@ -31,6 +31,9 @@ namespace {
 // AU-S5 (07 §9): the make-up gain of the mix bus. A recorded match at the default volumes measured -24.9..-25.7 LUFS-I
 // without it (target -20 +-2); FS08PeakLimiter keeps every sample under -1.5 dBFS.
 constexpr float GS08DirectorMixMakeupDb = 5.0f;
+// P2-1: +3.52 dB weather bed mix lift so -30.5 LUFS-I weather beds sit clearly above base ambience (-23 LUFS music)
+// while remaining ~7-8 dB below the -1.5 dBFS master peak limiter ceiling.
+constexpr float GS08WeatherBedMixBoost = 1.50f;
 }  // namespace
 
 US08AudioDirectorComponent::US08AudioDirectorComponent() {
@@ -67,7 +70,8 @@ bool US08AudioDirectorComponent::IsPerMatchAudioAssetPath(const FString& SoftPat
          SoftPath.Contains(TEXT("/Audio/Music/MUS_MAP_"), ESearchCase::IgnoreCase) ||
          SoftPath.Contains(TEXT("/Audio/Ambience/"), ESearchCase::IgnoreCase) ||
          SoftPath.Contains(TEXT("/Audio/Amb/"), ESearchCase::IgnoreCase) ||
-         SoftPath.Contains(TEXT("/Audio/Diorama/"), ESearchCase::IgnoreCase);
+         SoftPath.Contains(TEXT("/Audio/Diorama/"), ESearchCase::IgnoreCase) ||
+         SoftPath.Contains(TEXT("/Audio/Weather/"), ESearchCase::IgnoreCase);
 }
 
 void US08AudioDirectorComponent::InitCueSound(int64 NowMs, TArray<FString>& PendingTrace) {
@@ -103,6 +107,21 @@ void US08AudioDirectorComponent::ApplyAudioSettings(bool bStart, int64 NowMs, TA
       PendingTrace.Add(Line);
     } else {
       FS08Trace::Write(Line);
+    }
+  }
+  // Live AmbienceVolume / bAmbienceMuted changes take effect immediately on AmbBeds & WeatherBeds without restart.
+  if (!bStart && Music.GetState() != ES08MusicState::Result) {
+    const float AmbBus = CueSound.ClassGain(TEXT("Ambience"));
+    const float AmbDuck = Music.GetState() == ES08MusicState::Combat       ? 0.63f
+                          : Music.GetState() == ES08MusicState::HeroFallen ? 0.5f
+                                                                           : 1.0f;
+    for (const TObjectPtr<UAudioComponent>& Bed : AmbBeds) {
+      ApplyManagedAudioGain(Bed, AmbBus * AmbDuck * BaseAmbWeatherDuck);
+    }
+    if (AmbBus <= KINDA_SMALL_NUMBER || NowMs >= WeatherFadeInUntilMs) {
+      for (const TObjectPtr<UAudioComponent>& Bed : WeatherBeds) {
+        ApplyManagedAudioGain(Bed, AmbBus * AmbDuck * WeatherBedGain);
+      }
     }
   }
 }
@@ -141,6 +160,7 @@ void US08AudioDirectorComponent::Shutdown(int64 NowMs) {
     DestroyAudioComp(Bed);
   }
   AmbBeds.Reset();
+  StopWeatherAudio(0.0f);
   Ambience.Stop();
   CueSoundAssets.Reset();
   DelayedSounds.Reset();
@@ -157,11 +177,12 @@ void US08AudioDirectorComponent::Shutdown(int64 NowMs) {
 }
 
 void US08AudioDirectorComponent::StopAmbienceBedsAndEvictPerMatch() {
-  // AUD-P1-21 / AUD-P1-22: stop & destroy map ambience beds on leaving a match and evict per-match audio assets.
+  // AUD-P1-21 / AUD-P1-22: stop & destroy map ambience & weather beds on leaving a match and evict per-match audio assets.
   for (TObjectPtr<UAudioComponent>& Bed : AmbBeds) {
     DestroyAudioComp(Bed);
   }
   AmbBeds.Reset();
+  StopWeatherAudio(0.0f);
   Ambience.Stop();
   for (auto It = CueSoundAssets.CreateIterator(); It; ++It) {
     if (IsPerMatchAudioAssetPath(It.Key())) It.RemoveCurrent();
@@ -209,6 +230,32 @@ void US08AudioDirectorComponent::PlayBankSfx(const FString& BankId, const TCHAR*
   if (BankId.StartsWith(TEXT("FX-")) && !BankId.EndsWith(TEXT("-VOICE"))) {
     const FString Layer = BankId + TEXT("-VOICE");
     if (S08AudioBank::Find(Layer)) PlayBankSfx(Layer, TEXT("VO"), TEXT("voice"), NowMs);
+  }
+}
+
+void US08AudioDirectorComponent::PlayFilteredBankSfx(const FString& BankId, const TCHAR* SoundClass, const TCHAR* Tag,
+                                                     int64 NowMs, float GainMul, bool bMuffled, float LpfCutoffHz) {
+  const bool bUseLpf = bMuffled && LpfCutoffHz > 50.0f && LpfCutoffHz < 19500.0f;
+  if (!bUseLpf) {
+    PlayBankSfx(BankId, SoundClass, Tag, NowMs, GainMul);
+    return;
+  }
+  LastNowMs = NowMs;
+  const FString Path = CueSound.PickVariant(BankId);
+  USoundBase* Sound = LoadAudio(Path);
+  const float Gain = CueSound.ClassGain(SoundClass) * GainMul;
+  const float Cutoff = FMath::Clamp(LpfCutoffHz, 200.0f, 19500.0f);
+  FS08Trace::Write(FString::Printf(TEXT("SFX bank=%s tag=%s class=%s t=%lld sound=%s gain=%.2f lpf=%.0f"), *BankId, Tag,
+                                   SoundClass, static_cast<long long>(NowMs),
+                                   Sound ? *S08SoundRows::ShortName(Path) : TEXT("missing"),
+                                   CueSound.GetAudio().MasterGain() * Gain, Cutoff));
+  if (Sound && Gain > KINDA_SMALL_NUMBER && GetWorld()) {
+    if (UAudioComponent* Comp =
+            UGameplayStatics::CreateSound2D(this, Sound, Gain, 1.0f, 0.0f, nullptr, false, /*bAutoDestroy=*/true)) {
+      Comp->SetLowPassFilterEnabled(true);
+      Comp->SetLowPassFilterFrequency(Cutoff);
+      Comp->Play();
+    }
   }
 }
 
@@ -291,6 +338,158 @@ void US08AudioDirectorComponent::StartAmbience(const FString& MapKey, int64 NowM
       }
     }
   }
+}
+
+void US08AudioDirectorComponent::PruneFadingWeatherBeds() {
+  for (int32 I = FadingWeatherBeds.Num() - 1; I >= 0; --I) {
+    if (!FadingWeatherBeds[I] || !FadingWeatherBeds[I]->IsPlaying()) {
+      DestroyAudioComp(FadingWeatherBeds[I]);
+      FadingWeatherBeds.RemoveAtSwap(I);
+    }
+  }
+}
+
+void US08AudioDirectorComponent::StopWeatherAudio(float FadeOutSeconds) {
+  if (FadeOutSeconds <= KINDA_SMALL_NUMBER) {
+    for (TObjectPtr<UAudioComponent>& Bed : WeatherBeds) {
+      DestroyAudioComp(Bed);
+    }
+    for (TObjectPtr<UAudioComponent>& Bed : FadingWeatherBeds) {
+      DestroyAudioComp(Bed);
+    }
+    FadingWeatherBeds.Reset();
+  } else {
+    for (TObjectPtr<UAudioComponent>& Bed : WeatherBeds) {
+      if (!Bed) continue;
+      if (Bed->IsPlaying()) {
+        Bed->FadeOut(FadeOutSeconds, 0.0f);
+        FadingWeatherBeds.Add(Bed);
+      } else {
+        DestroyAudioComp(Bed);
+      }
+    }
+  }
+  WeatherBeds.Reset();
+  ActiveWeatherBedIds.Reset();
+  BaseAmbWeatherDuck = 1.0f;
+  WeatherBedGain = 0.0f;
+  bWeatherAudioMuffled = false;
+  WeatherAudioLpfHz = 20000.0f;
+  WeatherFadeInUntilMs = 0;
+}
+
+void US08AudioDirectorComponent::ApplyWeatherAudio(const TArray<FString>& BedBankIds, float Intensity, bool bMuffled,
+                                                   float LpfCutoffHz, float BaseAmbDuckLinear, int64 NowMs) {
+  LastNowMs = NowMs;
+  PruneFadingWeatherBeds();
+  const float ClampedIntensity = FMath::Clamp(Intensity, 0.0f, 1.35f);
+  const float ClampedDuck = FMath::Clamp(BaseAmbDuckLinear, 0.25f, 1.0f);
+  const bool bUseLpf = bMuffled && LpfCutoffHz > 50.0f && LpfCutoffHz < 19500.0f;
+  const float SafeLpfHz = bUseLpf ? FMath::Clamp(LpfCutoffHz, 200.0f, 19500.0f) : 20000.0f;
+
+  TArray<FString> ValidIds;
+  ValidIds.Reserve(BedBankIds.Num());
+  for (const FString& Raw : BedBankIds) {
+    const FString Id = Raw.TrimStartAndEnd();
+    if (!Id.IsEmpty()) ValidIds.AddUnique(Id);
+  }
+
+  if (ValidIds.IsEmpty() || ClampedIntensity <= KINDA_SMALL_NUMBER) {
+    if (WeatherBeds.Num() > 0 || !ActiveWeatherBedIds.IsEmpty()) {
+      StopWeatherAudio(0.0f);
+    }
+    BaseAmbWeatherDuck = 1.0f;
+    WeatherBedGain = 0.0f;
+    bWeatherAudioMuffled = bUseLpf;
+    WeatherAudioLpfHz = SafeLpfHz;
+    return;
+  }
+
+  const float AmbDuck = Music.GetState() == ES08MusicState::Combat       ? 0.63f
+                        : Music.GetState() == ES08MusicState::HeroFallen ? 0.5f
+                                                                         : 1.0f;
+  const float AmbBus = CueSound.ClassGain(TEXT("Ambience"));
+  const bool bIdsChanged = ValidIds != ActiveWeatherBedIds || (GetWorld() && WeatherBeds.IsEmpty());
+  if (bIdsChanged) {
+    for (TObjectPtr<UAudioComponent>& Bed : WeatherBeds) {
+      if (Bed && Bed->IsPlaying() && GetWorld()) {
+        Bed->FadeOut(0.8f, 0.0f);
+        FadingWeatherBeds.Add(Bed);
+      } else {
+        DestroyAudioComp(Bed);
+      }
+    }
+    WeatherBeds.Reset();
+    ActiveWeatherBedIds = ValidIds;
+    const float ScaleN = 1.0f / FMath::Pow(static_cast<float>(FMath::Max(1, ValidIds.Num())), 0.35f);
+    const float InitVol = AmbBus * AmbDuck * FMath::Min(ClampedIntensity * GS08WeatherBedMixBoost * ScaleN, 2.2f);
+    if (GetWorld()) {
+      for (const FString& Id : ValidIds) {
+        if (USoundBase* Bed = LoadAudio(CueSound.PickVariant(Id))) {
+          if (UAudioComponent* C =
+                  UGameplayStatics::CreateSound2D(this, Bed, FMath::Max(InitVol, 0.0f), 1.0f, 0.0f, nullptr, false, false)) {
+            C->SetLowPassFilterEnabled(bUseLpf);
+            if (bUseLpf) C->SetLowPassFilterFrequency(SafeLpfHz);
+            if (InitVol > KINDA_SMALL_NUMBER) {
+              C->FadeIn(1.5f, InitVol);
+              WeatherFadeInUntilMs = NowMs + 1500;
+            } else {
+              C->Play();
+              ApplyManagedAudioGain(C, 0.0f);
+            }
+            WeatherBeds.Add(C);
+          }
+        }
+      }
+    }
+    FS08Trace::Write(FString::Printf(TEXT("WEATHER audio beds=%d loaded=%d muffled=%d lpf=%.0f duck=%.3f t=%lld"),
+                                     ValidIds.Num(), WeatherBeds.Num(), bUseLpf ? 1 : 0, SafeLpfHz, ClampedDuck,
+                                     static_cast<long long>(NowMs)));
+  } else if (bUseLpf != bWeatherAudioMuffled || !FMath::IsNearlyEqual(SafeLpfHz, WeatherAudioLpfHz, 1.0f)) {
+    for (const TObjectPtr<UAudioComponent>& Bed : WeatherBeds) {
+      if (!Bed) continue;
+      Bed->SetLowPassFilterEnabled(bUseLpf);
+      if (bUseLpf) Bed->SetLowPassFilterFrequency(SafeLpfHz);
+    }
+  }
+
+  const int32 ActiveN = FMath::Max(1, WeatherBeds.Num() > 0 ? WeatherBeds.Num() : ValidIds.Num());
+  WeatherBedGain =
+      FMath::Min((ClampedIntensity * GS08WeatherBedMixBoost) / FMath::Pow(static_cast<float>(ActiveN), 0.35f), 2.2f);
+  BaseAmbWeatherDuck = (WeatherBeds.Num() > 0 || !GetWorld())
+                           ? FMath::Lerp(1.0f, ClampedDuck, FMath::Clamp(ClampedIntensity, 0.0f, 1.0f))
+                           : 1.0f;
+  bWeatherAudioMuffled = bUseLpf;
+  WeatherAudioLpfHz = SafeLpfHz;
+
+  // P1-2: Fix fade-in clobber (must use &&, not ||) while still letting Ambience mute pause immediately!
+  if ((!bIdsChanged && NowMs >= WeatherFadeInUntilMs) || AmbBus <= KINDA_SMALL_NUMBER) {
+    for (const TObjectPtr<UAudioComponent>& Bed : WeatherBeds) {
+      ApplyManagedAudioGain(Bed, AmbBus * AmbDuck * WeatherBedGain);
+    }
+  }
+}
+
+void US08AudioDirectorComponent::TriggerWeatherThunder(const FString& BankId, int32 DelayMs, bool bMuffled,
+                                                       float LpfCutoffHz, int64 NowMs, bool bEmitSubtitle) {
+  if (BankId.IsEmpty()) return;
+  LastNowMs = NowMs;
+  const int32 SafeDelayMs = FMath::Clamp(DelayMs, 0, 10000);
+  const bool bUseLpf = bMuffled && LpfCutoffHz > 50.0f && LpfCutoffHz < 19500.0f;
+  const float SafeLpfHz = bUseLpf ? FMath::Clamp(LpfCutoffHz, 200.0f, 19500.0f) : 0.0f;
+  FS08DelayedSound D;
+  D.DueMs = NowMs + SafeDelayMs;
+  D.BankId = BankId;
+  D.SoundClass = TEXT("Ambience");
+  D.Tag = TEXT("weather-thunder");
+  D.bMuffled = bUseLpf;
+  D.LpfCutoffHz = SafeLpfHz;
+  D.GainMul = 1.0f;
+  D.bThunderSubtitle = bEmitSubtitle;
+  DelayedSounds.Add(D);
+  FS08Trace::Write(FString::Printf(TEXT("WEATHER thunder scheduled bank=%s delayMs=%d muffled=%d lpf=%.0f sub=%d t=%lld"),
+                                   *BankId, SafeDelayMs, bUseLpf ? 1 : 0, SafeLpfHz, bEmitSubtitle ? 1 : 0,
+                                   static_cast<long long>(NowMs)));
 }
 
 void US08AudioDirectorComponent::FlushPendingHits(int64 NowMs, TArray<FString>& OutCueLines) {

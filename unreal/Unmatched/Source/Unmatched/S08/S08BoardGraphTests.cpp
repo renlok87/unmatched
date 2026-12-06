@@ -21,6 +21,7 @@
 
 #include "S08BoardModel.h"
 #include "S08Contracts.h"
+#include "S08FlowGameMode.h"
 #include "../S09/S09ManeuverUi.h"
 #include "Dom/JsonObject.h"
 #include "Dom/JsonValue.h"
@@ -1402,6 +1403,124 @@ bool FS08SohoBoardGraphTest::RunTest(const FString&) {
     CheckRange(bSwap ? TEXT("SO24") : TEXT("SO18"), bSwap ? TEXT("SO18") : TEXT("SO24"), false, true);
     CheckRange(bSwap ? TEXT("SO25") : TEXT("SO02"), bSwap ? TEXT("SO02") : TEXT("SO25"), false, false);
   }
+  return true;
+}
+
+// ---- BUG-LIVE-01: Synthetic SW20 -> SW27 directed graph StepOneCell & PickApproachDestination ----
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08OneWayGraphStepAndApproachTest,
+                                 "Unmatched.S08.BoardGraph.OneWayDirectedStepAndApproach",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS08OneWayGraphStepAndApproachTest::RunTest(const FString&) {
+  using namespace S08BoardGraphTest;
+
+  // Directed conveyor loop mirroring Santa's Workshop SW20 -> SW27:
+  //   SW20(0,0) ===> SW27(1,0) <-> SW26(2,0) <-> SW25(3,0)
+  //      ^                                          |
+  //      |                                          v
+  //   SW18(0,1) <-------- SW17(2,1) <---------------+
+  // SW27 declares SW20 FIRST in its link list (undirected Neighbours(SW27)[0] == SW20),
+  // while oneWayEdges restricts movement to SW20 -> SW27 only.
+  auto MakeSpace = [](int32 X, int32 Y, const TCHAR* Id, TArray<FIntPoint> Links) {
+    FBgSpaceSpec Spec;
+    Spec.X = X;
+    Spec.Y = Y;
+    Spec.Id = Id;
+    Spec.Px = 100.0 + X * 160.0;
+    Spec.Py = 100.0 + Y * 160.0;
+    Spec.Zones = {TEXT("red")};
+    Spec.Links = MoveTemp(Links);
+    return Spec;
+  };
+  const TArray<FBgSpaceSpec> Spaces = {
+      MakeSpace(0, 0, TEXT("SW20"), {FIntPoint(1, 0), FIntPoint(0, 1)}),
+      MakeSpace(1, 0, TEXT("SW27"), {FIntPoint(0, 0), FIntPoint(2, 0)}),
+      MakeSpace(2, 0, TEXT("SW26"), {FIntPoint(1, 0), FIntPoint(3, 0)}),
+      MakeSpace(3, 0, TEXT("SW25"), {FIntPoint(2, 0), FIntPoint(2, 1)}),
+      MakeSpace(2, 1, TEXT("SW17"), {FIntPoint(3, 0), FIntPoint(0, 1)}),
+      MakeSpace(0, 1, TEXT("SW18"), {FIntPoint(2, 1), FIntPoint(0, 0)}),
+  };
+
+  FS08BoardModel Board;
+  if (!TestTrue(TEXT("decode synthetic SW20->SW27 board"), Board.Decode(BgTopologyBoardState(4, 2, Spaces)))) {
+    return false;
+  }
+  Board.Mechanics.OneWayEdges.Add({TEXT("SW20"), TEXT("SW27")});
+
+  const FIntPoint P20(0, 0), P27(1, 0), P26(2, 0), P25(3, 0), P18(0, 1);
+  const TArray<FIntPoint> Undirected = Board.Neighbours(P27);
+  TestTrue(TEXT("undirected Neighbours(SW27) lists SW20 first (repro setup)"),
+           Undirected.Num() >= 2 && Undirected[0] == P20);
+
+  FS08BoardFighter Hero = BgFighter(TEXT("f-0-hero"), TEXT("p1"), P27.X, P27.Y, TEXT("melee"), 2);
+  Hero.bIsHero = true;
+  FS08BoardFighter Enemy = BgFighter(TEXT("f-1-hero"), TEXT("p2"), P18.X, P18.Y, TEXT("melee"), 2);
+  Enemy.bIsHero = true;
+  const TArray<FS08BoardFighter> Fighters = {Hero, Enemy};
+
+  const TArray<FIntPoint> Directed = Board.MovementNeighbours(P27, &Hero);
+  TestFalse(TEXT("MovementNeighbours(SW27) excludes SW20"), Directed.Contains(P20));
+  TestTrue(TEXT("MovementNeighbours(SW27) includes SW26"), Directed.Contains(P26));
+
+  // Snapshot with +3 boost card so NeedBoost on SW20 would have been accepted by SetDestination.
+  FS08Snapshot Snap;
+  Snap.SequenceNumber = 2;
+  Snap.Phase = TEXT("ACTION_MANEUVER");
+  Snap.TurnCount = 1;
+  Snap.CurrentTurnPlayerId = TEXT("p1");
+  {
+    TSharedRef<FJsonObject> Meta = MakeShared<FJsonObject>();
+    TSharedRef<FJsonObject> Pending = MakeShared<FJsonObject>();
+    Pending->SetStringField(TEXT("id"), TEXT("m-1"));
+    Pending->SetStringField(TEXT("playerId"), TEXT("p1"));
+    Meta->SetObjectField(TEXT("pendingManeuver"), Pending);
+    Snap.Metadata = MakeShared<FJsonValueObject>(Meta);
+
+    TSharedRef<FJsonObject> Card = MakeShared<FJsonObject>();
+    Card->SetStringField(TEXT("id"), TEXT("c-b3"));
+    Card->SetStringField(TEXT("name"), TEXT("Boost3"));
+    Card->SetNumberField(TEXT("boostValue"), 3);
+    TArray<TSharedPtr<FJsonValue>> Cards;
+    Cards.Add(MakeShared<FJsonValueObject>(Card));
+    TSharedRef<FJsonObject> Hand = MakeShared<FJsonObject>();
+    Hand->SetArrayField(TEXT("cards"), Cards);
+    TSharedRef<FJsonObject> Hands = MakeShared<FJsonObject>();
+    Hands->SetObjectField(TEXT("p1"), Hand);
+    Snap.HandZones = MakeShared<FJsonValueObject>(Hands);
+  }
+
+  FS09CommandUi Ui;
+  Ui.ViewerId = TEXT("p1");
+  Ui.Mode = ES09CommandMode::ManeuverDraft;
+
+  TestTrue(TEXT("StepOneCell succeeds"), S08GmAutoDrive::StepOneCell(Ui, Snap, Board, Fighters, TEXT("f-0-hero")));
+  TestEqual(TEXT("one move drafted"), Ui.Moves.Num(), 1);
+  if (Ui.Moves.Num() == 1) {
+    TestEqual(TEXT("StepOneCell chooses outgoing SW26 (not SW20)"),
+              FIntPoint(Ui.Moves[0].DestX, Ui.Moves[0].DestY), P26);
+    TestEqual(TEXT("RequiredBoost is 0"), Ui.Moves[0].RequiredBoost, 0);
+    TestTrue(TEXT("Status is Ok"), Ui.Moves[0].Status == ES09DraftMoveStatus::Ok);
+  }
+
+  // Directed PickApproachDestination: SW27 -> SW26 -> SW25 -> SW17 -> SW18 (distance 4 -> 2, lands on SW25).
+  FIntPoint Dest(-1, -1);
+  int32 FromDist = 0, ToDist = 0, Steps = 0;
+  TestTrue(TEXT("PickApproachDestination advances around directed loop"),
+           FS08BoardModel::PickApproachDestination(Board, Fighters, TEXT("f-0-hero"), 2, Dest, FromDist, ToDist, Steps));
+  TestEqual(TEXT("directed distance from SW27 to SW18 is 4"), FromDist, 4);
+  TestEqual(TEXT("directed distance from SW25 to SW18 is 2"), ToDist, 2);
+  TestEqual(TEXT("approach picks SW25 (2 steps)"), Dest, P25);
+  TestEqual(TEXT("approach takes 2 steps"), Steps, 2);
+
+  // Moving WITH the one-way edge (Hero@SW20 -> Enemy@SW26) uses SW20 -> SW27 (distance 2 -> 1).
+  FS08BoardFighter ForwardHero = BgFighter(TEXT("f-0-hero"), TEXT("p1"), P20.X, P20.Y, TEXT("melee"), 1);
+  FS08BoardFighter ForwardEnemy = BgFighter(TEXT("f-1-hero"), TEXT("p2"), P26.X, P26.Y, TEXT("melee"), 2);
+  TestTrue(TEXT("PickApproachDestination traverses forward one-way edge SW20 -> SW27"),
+           FS08BoardModel::PickApproachDestination(Board, {ForwardHero, ForwardEnemy}, TEXT("f-0-hero"), 1, Dest,
+                                                   FromDist, ToDist, Steps));
+  TestEqual(TEXT("forward distance from SW20 to SW26 is 2"), FromDist, 2);
+  TestEqual(TEXT("forward approach lands on SW27"), Dest, P27);
+  TestEqual(TEXT("forward distance after step is 1"), ToDist, 1);
+
   return true;
 }
 

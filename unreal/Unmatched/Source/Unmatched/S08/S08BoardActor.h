@@ -11,6 +11,7 @@
 #include "S08BoardArt.h"
 #include "S08ConceptPaste.h"
 #include "S08DioramaHotspots.h"
+#include "S08Weather.h"
 #include "S08EnvLayout.h"
 #include "S08MapBackdrop.h"
 #include "S08ArtHud.h"
@@ -181,6 +182,24 @@ public:
                            TArray<FS08DioramaSfxEvent>& OutSfx);
   int32 GetDioramaHotspotCount() const { return DioramaHotspots.HotspotCount(); }
   const FS08DioramaHotspotsRuntime& GetDioramaHotspotsRuntime() const { return DioramaHotspots; }
+
+  // ---- 29-Map Dynamic Weather System (S08Weather.h) ----
+  void SetWeatherContext(const FString& GameId, bool bInBench);
+  void UpdateWeather();
+  void TickWeather(float DeltaSeconds, double NowS, bool bReducedMotion, FS08WeatherFrameState& OutState);
+  bool SetLiveTuneWeather(const FString& PresetOrMode, float IntensityScale, float ForcedFlash,
+                          int32 ReducedMotionOverride, int32 FinalStandOverride, bool bInstant = true);
+  void SetWeatherFinalStand(bool bEnabled);
+  void RefreshWeatherFromSettings();
+  bool CycleWeatherPreset(int32 Delta, float BlendSeconds = 1.5f);
+  bool SetSwitcherWeather(const FString& PresetOrMode, float BlendSeconds = 1.5f, float IntensityScale = -1.0f,
+                          int32 ReducedMotionOverride = -1, int32 FinalStandOverride = -1, bool bInstant = false,
+                          float FinalStandBlendSeconds = -1.0f);
+  bool ForceWeatherThunder();
+  bool ForceWeatherSpot();
+  FS08WeatherLiveStats GetWeatherTelemetry() const;
+  FString GetWeatherStateSummary() const { return WeatherRuntime.SummaryString(); }
+  const FS08WeatherRuntime& GetWeatherRuntime() const { return WeatherRuntime; }
   /** FX-03 (VS-6 Z-2): the paste spec of the active map-image profile - its measured grade fit (FitScale /
    *  FitPower) feeds the inverse tone curve of M_FX_Print even when the paste itself is off (the fit is a
    *  property of the engine tone curve, not of the painted layer). */
@@ -687,6 +706,10 @@ private:
   FS08ConceptPasteMode ConceptMode;
   FS08ConceptPasteRuntime ConceptRuntime;
   FS08DioramaHotspotsRuntime DioramaHotspots;
+  FS08WeatherRuntime WeatherRuntime;
+  FString WeatherMatchGameId;
+  bool bWeatherBenchMode = false;
+  float LastWeatherLanternFlickerMul = 1.0f;
   /** VS-5 EN-13: dedupe key (profile | backdrop) and value of the 'ARTLOOK board=' line. */
   FString ArtLookBackdropKey;
   FString ArtLookBackdrop;

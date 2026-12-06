@@ -225,4 +225,100 @@ bool FUmTextWhyCoverageTest::RunTest(const FString&) {
   return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmTextSanitizeGlyphsAndMovePromptTest,
+    "Unmatched.S08.Hud.Strings.SanitizeAndMovePrompt Little Red basket emoji sanitizer (RU/EN, 0 SMP/FE0F) and MOVE space units",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FUmTextSanitizeGlyphsAndMovePromptTest::RunTest(const FString&) {
+  TestTrue(TEXT("the four string table assets load"), UmText::Preload());
+  const TCHAR Wolf[] = {static_cast<TCHAR>(0xD83Du), static_cast<TCHAR>(0xDC3Au), 0};       // 🐺 U+1F43A
+  const TCHAR Rose[] = {static_cast<TCHAR>(0xD83Cu), static_cast<TCHAR>(0xDF39u), 0};       // 🌹 U+1F339
+  const TCHAR SwordsVs[] = {static_cast<TCHAR>(0x2694u), static_cast<TCHAR>(0xFE0Fu), 0};   // ⚔️ U+2694 + U+FE0F
+  const TCHAR SwordsPlain[] = {static_cast<TCHAR>(0x2694u), 0};                             // ⚔ U+2694
+  const TCHAR Star[] = {static_cast<TCHAR>(0xD83Cu), static_cast<TCHAR>(0xDF1Fu), 0};       // 🌟 U+1F31F
+  const TCHAR UnknownSmp[] = {static_cast<TCHAR>(0xD83Cu), static_cast<TCHAR>(0xDCCFu), 0}; // 🃏 U+1F0CF
+
+  auto HasNoUnsupportedGlyph = [](const FString& S) {
+    for (const TCHAR Ch : S) {
+      const uint32 C = static_cast<uint32>(Ch);
+      if (C == 0x2694u || C == 0xFE0Fu || C == 0xFE0Eu || C == 0x200Du ||
+          (C >= 0xD800u && C <= 0xDFFFu) || C >= 0x10000u) {
+        return false;
+      }
+    }
+    return true;
+  };
+
+  // Canonical RU basket tokens (compound-matcher.ts:L272-280)
+  const FString RuNameIn = FString(TEXT("Не сходи с тропы ")) + Wolf;
+  const FString RuNameOut = UmText::SanitizeDisplayGlyphs(RuNameIn, true);
+  TestEqual(TEXT("RU wolf -> [Шкура]"), RuNameOut, FString(TEXT("Не сходи с тропы [Шкура]")));
+  TestTrue(TEXT("RU wolf output has 0 SMP/surrogate/FE0F"), HasNoUnsupportedGlyph(RuNameOut));
+
+  const FString AllIcons = FString(Wolf) + TEXT(" ") + Rose + TEXT(" ") + SwordsVs + TEXT(" ") + SwordsPlain + TEXT(" ") + Star;
+  const FString AllRu = UmText::SanitizeDisplayGlyphs(AllIcons, true);
+  TestEqual(TEXT("RU all basket tokens"), AllRu, FString(TEXT("[Шкура] [Аконит] [Нож] [Нож] [Корзинка]")));
+  TestTrue(TEXT("RU all basket output has 0 SMP/surrogate/FE0F"), HasNoUnsupportedGlyph(AllRu));
+
+  const FString AllEn = UmText::SanitizeDisplayGlyphs(AllIcons, false);
+  TestEqual(TEXT("EN all basket tokens"), AllEn, FString(TEXT("[Pelt] [Wolfsbane] [Knife] [Knife] [Wild]")));
+  TestTrue(TEXT("EN all basket output has 0 SMP/surrogate/FE0F"), HasNoUnsupportedGlyph(AllEn));
+
+  // Unknown SMP emoji stripped cleanly without disturbing valid HUD symbols (→, −, «», ·)
+  const FString MixedIn = FString(TEXT("Медуза \x2192 2 клетки ")) + UnknownSmp + TEXT(" · \x2212") + TEXT("3");
+  const FString MixedOut = UmText::SanitizeDisplayGlyphs(MixedIn, true);
+  TestTrue(TEXT("unknown SMP stripped cleanly"), HasNoUnsupportedGlyph(MixedOut));
+  TestTrue(TEXT("valid arrow and minus preserved"),
+           MixedOut.Contains(TEXT("\x2192")) && MixedOut.Contains(TEXT("\x2212")) && !MixedOut.Contains(TEXT("  ")));
+
+  FInternationalization::FCultureStateSnapshot Snapshot;
+  FInternationalization::Get().BackupCultureState(Snapshot);
+
+  // Format sanitizes ms.status.choice and appends Russian space unit for ms.pending.move
+  UseCulture(TEXT("ru"));
+  {
+    FFormatNamedArguments ChoiceArgs;
+    ChoiceArgs.Add(TEXT("choice"), FText::FromString(RuNameIn));
+    const FString StatusRu = UmText::Format(EUmTable::Ms, TEXT("ms.status.choice"), ChoiceArgs).ToString();
+    TestEqual(TEXT("RU ms.status.choice sanitized"), StatusRu, FString(TEXT("Сделайте выбор: Не сходи с тропы [Шкура]")));
+    TestTrue(TEXT("RU ms.status.choice has 0 SMP/surrogate"), HasNoUnsupportedGlyph(StatusRu));
+  }
+  {
+    FFormatNamedArguments Move2;
+    Move2.Add(TEXT("fighterName"), FText::FromString(TEXT("Виглаф / Король Артур")));
+    Move2.Add(TEXT("n"), FText::FromString(TEXT("2")));
+    TestEqual(TEXT("RU ms.pending.move n=2 includes ячеек"),
+              UmText::Format(EUmTable::Ms, TEXT("ms.pending.move"), Move2).ToString(),
+              FString(TEXT("Выбор эффекта: Виглаф / Король Артур — переместите до 2 ячеек")));
+
+    FFormatNamedArguments Move1;
+    Move1.Add(TEXT("fighterName"), FText::FromString(TEXT("Беовульф")));
+    Move1.Add(TEXT("n"), 1);
+    TestEqual(TEXT("RU ms.pending.move n=1 includes ячейки"),
+              UmText::Format(EUmTable::Ms, TEXT("ms.pending.move"), Move1).ToString(),
+              FString(TEXT("Выбор эффекта: Беовульф — переместите до 1 ячейки")));
+  }
+  UseCulture(TEXT("en"));
+  {
+    FFormatNamedArguments Move2En;
+    Move2En.Add(TEXT("fighterName"), FText::FromString(TEXT("Harpies")));
+    Move2En.Add(TEXT("n"), 2);
+    TestEqual(TEXT("EN ms.pending.move n=2 includes spaces"),
+              UmText::Format(EUmTable::Ms, TEXT("ms.pending.move"), Move2En).ToString(),
+              FString(TEXT("Effect choice: move Harpies up to 2 spaces")));
+
+    FFormatNamedArguments Move1En;
+    Move1En.Add(TEXT("fighterName"), FText::FromString(TEXT("Harpies")));
+    Move1En.Add(TEXT("n"), 1);
+    TestEqual(TEXT("EN ms.pending.move n=1 includes space"),
+              UmText::Format(EUmTable::Ms, TEXT("ms.pending.move"), Move1En).ToString(),
+              FString(TEXT("Effect choice: move Harpies up to 1 space")));
+  }
+
+  FTextLocalizationManager::Get().DisableGameLocalizationPreview();
+  FTextLocalizationManager::Get().WaitForAsyncTasks();
+  FInternationalization::Get().RestoreCultureState(Snapshot);
+  FTextLocalizationManager::Get().WaitForAsyncTasks();
+  return true;
+}
+
 #endif  // WITH_AUTOMATION_TESTS && WITH_EDITOR

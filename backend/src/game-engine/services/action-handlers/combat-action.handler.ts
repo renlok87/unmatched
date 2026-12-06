@@ -55,6 +55,35 @@ import {
   sumAddModifiers,
 } from './action-handler.types';
 
+/**
+ * BUG-LIVE-02: returns true only when a caller's resolveCombat request is provably
+ * racing an already-completed combat (stale expectedSequenceNumber strictly before
+ * state.sequenceNumber, metadata.lastCombat finished strictly after expectedSequenceNumber,
+ * and caller was a participant in that combat). Never masks illegal calls at current seq
+ * or without expectedSequenceNumber.
+ */
+export function isAlreadyResolvedCombatRace(
+  state: Pick<GameState, 'sequenceNumber' | 'metadata'>,
+  userId: string,
+  expectedSequenceNumber?: number,
+): boolean {
+  if (
+    typeof expectedSequenceNumber !== 'number' ||
+    !Number.isInteger(expectedSequenceNumber) ||
+    expectedSequenceNumber < 0
+  ) {
+    return false;
+  }
+  if (expectedSequenceNumber >= state.sequenceNumber) {
+    return false;
+  }
+  const lastCombat = state.metadata.lastCombat;
+  if (!lastCombat || lastCombat.seq <= expectedSequenceNumber) {
+    return false;
+  }
+  return lastCombat.attackerPlayerId === userId || lastCombat.defenderPlayerId === userId;
+}
+
 export class CombatActionHandler {
   constructor(
     private readonly deps: ActionExecutorDeps,
@@ -445,19 +474,22 @@ export class CombatActionHandler {
     context: ActionContext,
   ): Promise<ActionResult> {
     if (context.currentState.metadata.pendingManeuver || context.currentState.metadata.pendingHandDiscard) {
-      return { success: false, error: 'Resolve the pending resource choice first' };
+      return { success: false, error: 'Resolve the pending resource choice first', code: 'PENDING_CHOICE_OPEN' };
     }
     if ((context.currentState.metadata.pendingEffects?.length ?? 0) > 0) {
-      return { success: false, error: 'Resolve the pending choice first' };
+      return { success: false, error: 'Resolve the pending choice first', code: 'PENDING_CHOICE_OPEN' };
     }
     if (applyTerminalState(context.currentState).phase === GamePhase.GAME_OVER) {
+      if (isAlreadyResolvedCombatRace(context.currentState, context.userId, dto.expectedSequenceNumber)) {
+        return { success: false, error: 'Combat has already been resolved', code: 'COMBAT_ALREADY_RESOLVED' };
+      }
       return { success: false, error: 'Game is already over' };
     }
     return this.deps.metrics.measureServiceDuration('executeResolveCombat', 'GameActionExecutor', async () => {
       try {
         const { userId, currentState } = context;
         if (currentState.metadata.combatResolutionProgress && currentState.metadata.pendingEffects?.length) {
-          return { success: false, error: 'Resolve the pending combat effect first' };
+          return { success: false, error: 'Resolve the pending combat effect first', code: 'PENDING_CHOICE_OPEN' };
         }
         const progress: CombatResolutionProgress = { ...currentState.metadata.combatResolutionProgress };
         let combatStateForEffects = currentState;
@@ -494,12 +526,18 @@ export class CombatActionHandler {
         };
 
         if (currentState.phase !== GamePhase.COMBAT && currentState.phase !== GamePhase.COMBAT_RESOLVE) {
+          if (isAlreadyResolvedCombatRace(currentState, userId, dto.expectedSequenceNumber)) {
+            return { success: false, error: 'Combat has already been resolved', code: 'COMBAT_ALREADY_RESOLVED' };
+          }
           this.deps.metrics.incrementGameAction('resolveCombat', undefined, 'error');
           return { success: false, error: 'Not in combat phase' };
         }
 
         const combatInfo = currentState.metadata.combatInfo;
         if (!combatInfo) {
+          if (isAlreadyResolvedCombatRace(currentState, userId, dto.expectedSequenceNumber)) {
+            return { success: false, error: 'Combat has already been resolved', code: 'COMBAT_ALREADY_RESOLVED' };
+          }
           this.deps.metrics.incrementGameAction('resolveCombat', undefined, 'error');
           return { success: false, error: 'No combat in progress' };
         }

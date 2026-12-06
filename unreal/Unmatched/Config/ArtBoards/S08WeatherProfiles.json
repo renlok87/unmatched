@@ -1,0 +1,4145 @@
+{
+  "schema": "unmatched.weather-profiles/1",
+  "version": 3,
+  "note": "29-Map Unmatched Weather Configuration (docs/art-pipeline/WEATHER-SYSTEM-PLAN.md §3, §4, §5.5). Staged via Unmatched.Build.cs into <Project>/Config/ArtBoards/S08WeatherProfiles.json. Readability & accessibility guardrails are enforced by tools/art/diorama/validate_weather_profiles.py and S08WeatherTests.cpp.",
+  "guardrails": {
+    "canopyAlphaMax": 0.25,
+    "rainCanopyAlphaMax": 0.22,
+    "canopySpawnShareMax": 0.25,
+    "flashPeakMax": 0.35,
+    "flashDurationMaxS": 0.18,
+    "lightningMinIntervalS": 12.0,
+    "fogStartDistanceMinUU": 2400.0,
+    "conceptWindAmpMaxPx": 4.0,
+    "conceptMistOpacityMax": 0.4,
+    "mapNightEVDeltaMin": -0.08,
+    "mapNightTintBlendMax": 0.12,
+    "baseAmbDuckDbDefault": -2.0,
+    "finalStandIntensityBoost": 0.2,
+    "subtitleThrottleMinS": 20.0,
+    "defaultBlendS": 4.0,
+    "mapNightEVDeltaMax": 0.16
+  },
+  "enclosureRules": {
+    "outdoor": {
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "lpfEnabled": false,
+      "defaultLpfCutoffHz": 0.0,
+      "windowSlotsOnly": false
+    },
+    "semi_open": {
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 0.8,
+      "conceptTintScale": 0.75,
+      "lpfEnabled": true,
+      "defaultLpfCutoffHz": 3800.0,
+      "windowSlotsOnly": false
+    },
+    "indoor_windowed": {
+      "allowBoardCanopy": false,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 0.45,
+      "conceptTintScale": 0.55,
+      "lpfEnabled": true,
+      "defaultLpfCutoffHz": 1350.0,
+      "windowSlotsOnly": true
+    },
+    "underground": {
+      "allowBoardCanopy": false,
+      "allowPrecipitation": false,
+      "allowLightningFlash": false,
+      "lightningFlashScale": 0.0,
+      "conceptTintScale": 0.65,
+      "lpfEnabled": true,
+      "defaultLpfCutoffHz": 1100.0,
+      "windowSlotsOnly": false
+    }
+  },
+  "presets": {
+    "clear": {
+      "id": "clear",
+      "labelRu": "Ясно",
+      "labelEn": "Clear",
+      "subtitleRu": "",
+      "subtitleEn": "",
+      "blendS": 4.0,
+      "isPrecipitation": false,
+      "vfx": [],
+      "conceptPaste": {
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "wetness": 0.0,
+        "windMul": 1.0,
+        "mistAdd": 0.0,
+        "mistPanMul": 1.0,
+        "mistTint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "lighting": {
+        "dirIntensityMul": 1.0,
+        "dirTint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "skyIntensityMul": 1.0,
+        "skyTint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fogDensityMul": 1.0,
+        "fogStartDistanceMinUU": 2400.0,
+        "fogTint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "lanternFlickerMul": 1.0,
+        "mapNightEVDelta": 0.0,
+        "mapNightTintBlend": 0.0,
+        "mapNightTint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "lightning": {
+        "enabled": false,
+        "minIntervalS": 16.0,
+        "maxIntervalS": 32.0,
+        "flashPeak": 0.0,
+        "flashDurationS": 0.0,
+        "skyPulseMul": 1.0,
+        "arcSystem": "",
+        "arcChance": 0.0,
+        "distKmRange": [
+          0.15,
+          0.95
+        ],
+        "closeThresholdKm": 0.45
+      },
+      "audio": {
+        "beds": [],
+        "spots": [],
+        "thunderClose": "",
+        "thunderDist": "",
+        "baseAmbDuckDb": 0.0
+      }
+    },
+    "overcast_breeze": {
+      "id": "overcast_breeze",
+      "labelRu": "Пасмурный ветер",
+      "labelEn": "Overcast Breeze",
+      "subtitleRu": "[Поднимается ветер]",
+      "subtitleEn": "[Wind picks up]",
+      "blendS": 4.0,
+      "isPrecipitation": false,
+      "vfx": [
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_WindDebris",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.35,
+          "perimeterAlpha": 0.82,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.15,
+          "windVec": [
+            -140.0,
+            55.0,
+            -25.0
+          ],
+          "color": [
+            0.92,
+            0.9,
+            0.82
+          ],
+          "reducedMotionSpawnMul": 0.3,
+          "reducedMotionFallbackSystem": ""
+        }
+      ],
+      "conceptPaste": {
+        "tint": [
+          0.88,
+          0.91,
+          0.98
+        ],
+        "wetness": 0.0,
+        "windMul": 1.65,
+        "mistAdd": 0.06,
+        "mistPanMul": 1.15,
+        "mistTint": [
+          0.96,
+          0.98,
+          1.02
+        ]
+      },
+      "lighting": {
+        "dirIntensityMul": 0.93,
+        "dirTint": [
+          0.95,
+          0.97,
+          1.02
+        ],
+        "skyIntensityMul": 0.98,
+        "skyTint": [
+          0.93,
+          0.96,
+          1.03
+        ],
+        "fogDensityMul": 1.15,
+        "fogStartDistanceMinUU": 2400.0,
+        "fogTint": [
+          0.95,
+          0.97,
+          1.02
+        ],
+        "lanternFlickerMul": 1.25,
+        "mapNightEVDelta": 0.03,
+        "mapNightTintBlend": 0.03,
+        "mapNightTint": [
+          0.95,
+          0.97,
+          1.02
+        ]
+      },
+      "lightning": {
+        "enabled": false,
+        "minIntervalS": 16.0,
+        "maxIntervalS": 32.0,
+        "flashPeak": 0.0,
+        "flashDurationS": 0.0,
+        "skyPulseMul": 1.0,
+        "arcSystem": "",
+        "arcChance": 0.0,
+        "distKmRange": [
+          0.15,
+          0.95
+        ],
+        "closeThresholdKm": 0.45
+      },
+      "audio": {
+        "beds": [
+          "WTH-WIND-BREEZE"
+        ],
+        "spots": [],
+        "thunderClose": "",
+        "thunderDist": "",
+        "baseAmbDuckDb": -1.8
+      }
+    },
+    "light_rain": {
+      "id": "light_rain",
+      "labelRu": "Моросящий дождь",
+      "labelEn": "Light Rain",
+      "subtitleRu": "[Начинается дождь]",
+      "subtitleEn": "[Rain begins]",
+      "blendS": 4.5,
+      "isPrecipitation": true,
+      "vfx": [
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_RainLight",
+          "zone": "perimeter_and_canopy",
+          "spawnRateMul": 1.25,
+          "perimeterAlpha": 0.82,
+          "canopyAlphaMax": 0.16,
+          "canopySpawnShare": 0.22,
+          "scale": 1.05,
+          "windVec": [
+            -145.0,
+            45.0,
+            -440.0
+          ],
+          "color": [
+            0.84,
+            0.91,
+            1.0
+          ],
+          "reducedMotionSpawnMul": 0.35,
+          "reducedMotionFallbackSystem": ""
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_RainRipples",
+          "zone": "water_only",
+          "spawnRateMul": 1.0,
+          "perimeterAlpha": 0.72,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 0.95,
+          "windVec": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": [
+            0.82,
+            0.92,
+            1.0
+          ],
+          "reducedMotionSpawnMul": 0.4,
+          "reducedMotionFallbackSystem": ""
+        }
+      ],
+      "conceptPaste": {
+        "tint": [
+          0.8,
+          0.86,
+          0.96
+        ],
+        "wetness": 0.45,
+        "windMul": 1.35,
+        "mistAdd": 0.08,
+        "mistPanMul": 1.1,
+        "mistTint": [
+          0.9,
+          0.95,
+          1.02
+        ]
+      },
+      "lighting": {
+        "dirIntensityMul": 0.92,
+        "dirTint": [
+          0.97,
+          0.99,
+          1.01
+        ],
+        "skyIntensityMul": 0.78,
+        "skyTint": [
+          0.95,
+          0.97,
+          1.02
+        ],
+        "fogDensityMul": 1.3,
+        "fogStartDistanceMinUU": 2400.0,
+        "fogTint": [
+          0.88,
+          0.94,
+          1.03
+        ],
+        "lanternFlickerMul": 1.2,
+        "mapNightEVDelta": 0.04,
+        "mapNightTintBlend": 0.0,
+        "mapNightTint": [
+          0.97,
+          0.99,
+          1.01
+        ]
+      },
+      "lightning": {
+        "enabled": false,
+        "minIntervalS": 16.0,
+        "maxIntervalS": 32.0,
+        "flashPeak": 0.0,
+        "flashDurationS": 0.0,
+        "skyPulseMul": 1.0,
+        "arcSystem": "",
+        "arcChance": 0.0,
+        "distKmRange": [
+          0.15,
+          0.95
+        ],
+        "closeThresholdKm": 0.45
+      },
+      "audio": {
+        "beds": [
+          "WTH-RAIN-LIGHT"
+        ],
+        "spots": [],
+        "thunderClose": "",
+        "thunderDist": "",
+        "baseAmbDuckDb": -1.8
+      }
+    },
+    "thunderstorm": {
+      "id": "thunderstorm",
+      "labelRu": "Гроза",
+      "labelEn": "Thunderstorm",
+      "subtitleRu": "[Надвигается гроза]",
+      "subtitleEn": "[Thunderstorm rolls in]",
+      "blendS": 5.0,
+      "isPrecipitation": true,
+      "vfx": [
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_RainHeavy",
+          "zone": "perimeter_and_canopy",
+          "spawnRateMul": 0.82,
+          "perimeterAlpha": 0.9,
+          "canopyAlphaMax": 0.22,
+          "canopySpawnShare": 0.24,
+          "scale": 1.18,
+          "windVec": [
+            -195.0,
+            90.0,
+            -540.0
+          ],
+          "color": [
+            0.82,
+            0.9,
+            1.02
+          ],
+          "reducedMotionSpawnMul": 0.35,
+          "reducedMotionFallbackSystem": "/Game/EnvKit/FX/Weather/NS_Weather_RainLight"
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_RainRipples",
+          "zone": "water_only",
+          "spawnRateMul": 0.88,
+          "perimeterAlpha": 0.82,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.1,
+          "windVec": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": [
+            0.8,
+            0.91,
+            1.04
+          ],
+          "reducedMotionSpawnMul": 0.4,
+          "reducedMotionFallbackSystem": ""
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_LightningArc",
+          "zone": "lightning_perimeter",
+          "spawnRateMul": 1.0,
+          "perimeterAlpha": 0.92,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.05,
+          "windVec": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": [
+            0.86,
+            0.94,
+            1.25
+          ],
+          "reducedMotionSpawnMul": 0.0,
+          "reducedMotionFallbackSystem": ""
+        }
+      ],
+      "conceptPaste": {
+        "tint": [
+          0.72,
+          0.79,
+          0.93
+        ],
+        "wetness": 0.85,
+        "windMul": 1.95,
+        "mistAdd": 0.18,
+        "mistPanMul": 1.25,
+        "mistTint": [
+          0.76,
+          0.84,
+          0.98
+        ]
+      },
+      "lighting": {
+        "dirIntensityMul": 0.86,
+        "dirTint": [
+          0.86,
+          0.92,
+          1.06
+        ],
+        "skyIntensityMul": 0.94,
+        "skyTint": [
+          0.82,
+          0.9,
+          1.05
+        ],
+        "fogDensityMul": 1.55,
+        "fogStartDistanceMinUU": 2400.0,
+        "fogTint": [
+          0.8,
+          0.88,
+          1.04
+        ],
+        "lanternFlickerMul": 1.55,
+        "mapNightEVDelta": 0.1,
+        "mapNightTintBlend": 0.07,
+        "mapNightTint": [
+          0.85,
+          0.91,
+          1.06
+        ]
+      },
+      "lightning": {
+        "enabled": true,
+        "minIntervalS": 14.0,
+        "maxIntervalS": 32.0,
+        "flashPeak": 0.3,
+        "flashDurationS": 0.16,
+        "skyPulseMul": 1.35,
+        "arcSystem": "/Game/EnvKit/FX/Weather/NS_Weather_LightningArc",
+        "arcChance": 0.45,
+        "distKmRange": [
+          0.15,
+          0.95
+        ],
+        "closeThresholdKm": 0.45,
+        "arcColor": [
+          0.86,
+          0.94,
+          1.25
+        ]
+      },
+      "audio": {
+        "beds": [
+          "WTH-RAIN-HEAVY",
+          "WTH-WIND-STORM"
+        ],
+        "spots": [],
+        "thunderClose": "WTH-THUNDER-CLOSE",
+        "thunderDist": "WTH-THUNDER-DIST",
+        "baseAmbDuckDb": -2.2
+      }
+    },
+    "heavy_fog": {
+      "id": "heavy_fog",
+      "labelRu": "Густой туман",
+      "labelEn": "Heavy Fog",
+      "subtitleRu": "[Сгущается туман]",
+      "subtitleEn": "[Dense fog settles]",
+      "blendS": 5.5,
+      "isPrecipitation": false,
+      "vfx": [
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_FogDrifts",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.45,
+          "perimeterAlpha": 0.66,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.25,
+          "windVec": [
+            48.0,
+            -18.0,
+            4.0
+          ],
+          "color": [
+            0.86,
+            0.91,
+            0.98
+          ],
+          "reducedMotionSpawnMul": 0.45,
+          "reducedMotionFallbackSystem": "",
+          "undergroundSafe": true
+        }
+      ],
+      "conceptPaste": {
+        "tint": [
+          0.78,
+          0.83,
+          0.92
+        ],
+        "wetness": 0.2,
+        "windMul": 0.85,
+        "mistAdd": 0.24,
+        "mistPanMul": 1.35,
+        "mistTint": [
+          0.86,
+          0.91,
+          0.98
+        ]
+      },
+      "lighting": {
+        "dirIntensityMul": 0.92,
+        "dirTint": [
+          0.93,
+          0.95,
+          1.0
+        ],
+        "skyIntensityMul": 0.98,
+        "skyTint": [
+          0.9,
+          0.94,
+          1.0
+        ],
+        "fogDensityMul": 1.8,
+        "fogStartDistanceMinUU": 2400.0,
+        "fogTint": [
+          0.88,
+          0.92,
+          0.98
+        ],
+        "lanternFlickerMul": 1.1,
+        "mapNightEVDelta": 0.06,
+        "mapNightTintBlend": 0.04,
+        "mapNightTint": [
+          0.92,
+          0.95,
+          1.0
+        ]
+      },
+      "lightning": {
+        "enabled": false,
+        "minIntervalS": 16.0,
+        "maxIntervalS": 32.0,
+        "flashPeak": 0.0,
+        "flashDurationS": 0.0,
+        "skyPulseMul": 1.0,
+        "arcSystem": "",
+        "arcChance": 0.0,
+        "distKmRange": [
+          0.15,
+          0.95
+        ],
+        "closeThresholdKm": 0.45
+      },
+      "audio": {
+        "beds": [
+          "WTH-FOG-LOW"
+        ],
+        "spots": [],
+        "thunderClose": "",
+        "thunderDist": "",
+        "baseAmbDuckDb": -1.8
+      }
+    },
+    "snowfall": {
+      "id": "snowfall",
+      "labelRu": "Снегопад",
+      "labelEn": "Snowfall",
+      "subtitleRu": "[Начинается снегопад]",
+      "subtitleEn": "[Snow begins to fall]",
+      "blendS": 5.0,
+      "isPrecipitation": true,
+      "vfx": [
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_SnowGentle",
+          "zone": "perimeter_and_canopy",
+          "spawnRateMul": 0.98,
+          "perimeterAlpha": 0.88,
+          "canopyAlphaMax": 0.24,
+          "canopySpawnShare": 0.24,
+          "scale": 1.2,
+          "windVec": [
+            -45.0,
+            20.0,
+            -85.0
+          ],
+          "color": [
+            0.96,
+            0.99,
+            1.06
+          ],
+          "reducedMotionSpawnMul": 0.4,
+          "reducedMotionFallbackSystem": ""
+        }
+      ],
+      "conceptPaste": {
+        "tint": [
+          0.86,
+          0.91,
+          1.02
+        ],
+        "wetness": 0.1,
+        "windMul": 1.25,
+        "mistAdd": 0.1,
+        "mistPanMul": 1.05,
+        "mistTint": [
+          0.92,
+          0.96,
+          1.04
+        ]
+      },
+      "lighting": {
+        "dirIntensityMul": 0.94,
+        "dirTint": [
+          0.95,
+          0.98,
+          1.05
+        ],
+        "skyIntensityMul": 1.06,
+        "skyTint": [
+          0.92,
+          0.97,
+          1.08
+        ],
+        "fogDensityMul": 1.25,
+        "fogStartDistanceMinUU": 2400.0,
+        "fogTint": [
+          0.88,
+          0.94,
+          1.06
+        ],
+        "lanternFlickerMul": 1.15,
+        "mapNightEVDelta": 0.04,
+        "mapNightTintBlend": 0.04,
+        "mapNightTint": [
+          0.94,
+          0.97,
+          1.05
+        ]
+      },
+      "lightning": {
+        "enabled": false,
+        "minIntervalS": 16.0,
+        "maxIntervalS": 32.0,
+        "flashPeak": 0.0,
+        "flashDurationS": 0.0,
+        "skyPulseMul": 1.0,
+        "arcSystem": "",
+        "arcChance": 0.0,
+        "distKmRange": [
+          0.15,
+          0.95
+        ],
+        "closeThresholdKm": 0.45
+      },
+      "audio": {
+        "beds": [
+          "WTH-SNOW-SOFT"
+        ],
+        "spots": [],
+        "thunderClose": "",
+        "thunderDist": "",
+        "baseAmbDuckDb": -1.8
+      }
+    },
+    "blizzard": {
+      "id": "blizzard",
+      "labelRu": "Метель",
+      "labelEn": "Blizzard",
+      "subtitleRu": "[Поднимается метель]",
+      "subtitleEn": "[Blizzard rises]",
+      "blendS": 5.0,
+      "isPrecipitation": true,
+      "vfx": [
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_Blizzard",
+          "zone": "perimeter_and_canopy",
+          "spawnRateMul": 0.68,
+          "perimeterAlpha": 0.92,
+          "canopyAlphaMax": 0.24,
+          "canopySpawnShare": 0.22,
+          "scale": 1.24,
+          "windVec": [
+            -240.0,
+            110.0,
+            -165.0
+          ],
+          "color": [
+            0.92,
+            0.97,
+            1.08
+          ],
+          "reducedMotionSpawnMul": 0.4,
+          "reducedMotionFallbackSystem": "/Game/EnvKit/FX/Weather/NS_Weather_SnowGentle"
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_FogDrifts",
+          "zone": "perimeter_only",
+          "spawnRateMul": 0.72,
+          "perimeterAlpha": 0.7,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.25,
+          "windVec": [
+            -180.0,
+            80.0,
+            10.0
+          ],
+          "color": [
+            0.86,
+            0.94,
+            1.06
+          ],
+          "reducedMotionSpawnMul": 0.35,
+          "reducedMotionFallbackSystem": ""
+        }
+      ],
+      "conceptPaste": {
+        "tint": [
+          0.76,
+          0.84,
+          1.0
+        ],
+        "wetness": 0.15,
+        "windMul": 2.0,
+        "mistAdd": 0.24,
+        "mistPanMul": 1.6,
+        "mistTint": [
+          0.84,
+          0.92,
+          1.06
+        ]
+      },
+      "lighting": {
+        "dirIntensityMul": 0.88,
+        "dirTint": [
+          0.88,
+          0.94,
+          1.08
+        ],
+        "skyIntensityMul": 1.0,
+        "skyTint": [
+          0.84,
+          0.93,
+          1.08
+        ],
+        "fogDensityMul": 1.65,
+        "fogStartDistanceMinUU": 2400.0,
+        "fogTint": [
+          0.78,
+          0.9,
+          1.08
+        ],
+        "lanternFlickerMul": 1.6,
+        "mapNightEVDelta": 0.08,
+        "mapNightTintBlend": 0.06,
+        "mapNightTint": [
+          0.86,
+          0.93,
+          1.08
+        ]
+      },
+      "lightning": {
+        "enabled": false,
+        "minIntervalS": 16.0,
+        "maxIntervalS": 32.0,
+        "flashPeak": 0.0,
+        "flashDurationS": 0.0,
+        "skyPulseMul": 1.0,
+        "arcSystem": "",
+        "arcChance": 0.0,
+        "distKmRange": [
+          0.15,
+          0.95
+        ],
+        "closeThresholdKm": 0.45
+      },
+      "audio": {
+        "beds": [
+          "WTH-BLIZZARD-HOWL"
+        ],
+        "spots": [
+          {
+            "bankId": "WTH-BLIZZARD-GUST",
+            "minS": 14.0,
+            "maxS": 30.0,
+            "gainMul": 0.75
+          },
+          {
+            "bankId": "DIO-ICE-CRACK",
+            "minS": 24.0,
+            "maxS": 52.0,
+            "gainMul": 0.32
+          }
+        ],
+        "thunderClose": "",
+        "thunderDist": "",
+        "baseAmbDuckDb": -2.2
+      }
+    },
+    "anomaly": {
+      "id": "anomaly",
+      "labelRu": "Аномалия биома",
+      "labelEn": "Biome Anomaly",
+      "subtitleRu": "[Пробуждается аномалия]",
+      "subtitleEn": "[An anomaly awakens]",
+      "blendS": 5.5,
+      "isPrecipitation": false,
+      "vfx": [
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_FogDrifts",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.2,
+          "perimeterAlpha": 0.64,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.15,
+          "windVec": [
+            40.0,
+            -20.0,
+            10.0
+          ],
+          "color": [
+            0.8,
+            0.78,
+            1.02
+          ],
+          "reducedMotionSpawnMul": 0.4,
+          "reducedMotionFallbackSystem": "",
+          "undergroundSafe": true
+        }
+      ],
+      "conceptPaste": {
+        "tint": [
+          0.82,
+          0.82,
+          0.98
+        ],
+        "wetness": 0.15,
+        "windMul": 1.4,
+        "mistAdd": 0.18,
+        "mistPanMul": 1.3,
+        "mistTint": [
+          0.76,
+          0.74,
+          1.02
+        ]
+      },
+      "lighting": {
+        "dirIntensityMul": 0.9,
+        "dirTint": [
+          0.94,
+          0.92,
+          1.04
+        ],
+        "skyIntensityMul": 1.04,
+        "skyTint": [
+          0.9,
+          0.9,
+          1.08
+        ],
+        "fogDensityMul": 1.45,
+        "fogStartDistanceMinUU": 2400.0,
+        "fogTint": [
+          0.74,
+          0.72,
+          1.02
+        ],
+        "lanternFlickerMul": 1.35,
+        "mapNightEVDelta": 0.06,
+        "mapNightTintBlend": 0.06,
+        "mapNightTint": [
+          0.93,
+          0.92,
+          1.04
+        ]
+      },
+      "lightning": {
+        "enabled": false,
+        "minIntervalS": 16.0,
+        "maxIntervalS": 32.0,
+        "flashPeak": 0.0,
+        "flashDurationS": 0.0,
+        "skyPulseMul": 1.0,
+        "arcSystem": "",
+        "arcChance": 0.0,
+        "distKmRange": [
+          0.15,
+          0.95
+        ],
+        "closeThresholdKm": 0.45
+      },
+      "audio": {
+        "beds": [
+          "WTH-ANOMALY-ARCANE"
+        ],
+        "spots": [],
+        "thunderClose": "",
+        "thunderDist": "",
+        "baseAmbDuckDb": -2.2
+      }
+    }
+  },
+  "anomalies": {
+    "hellmouth_crimson": {
+      "id": "hellmouth_crimson",
+      "labelRu": "Багровая Пасть Ада",
+      "labelEn": "Hellmouth Crimson",
+      "subtitleRu": "[Нависает багровая аномалия]",
+      "subtitleEn": "[Crimson anomaly gathers]",
+      "accentHex": "#4A1018",
+      "blendS": 5.5,
+      "vfx": [
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_FogDrifts",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.35,
+          "perimeterAlpha": 0.68,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.2,
+          "windVec": [
+            35.0,
+            -22.0,
+            12.0
+          ],
+          "color": [
+            0.78,
+            0.18,
+            0.24
+          ],
+          "reducedMotionSpawnMul": 0.4,
+          "reducedMotionFallbackSystem": ""
+        },
+        {
+          "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_AlienSpores",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.35,
+          "perimeterAlpha": 0.8,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.15,
+          "windVec": [
+            18.0,
+            -10.0,
+            32.0
+          ],
+          "color": [
+            1.75,
+            0.34,
+            0.4
+          ],
+          "reducedMotionSpawnMul": 0.35,
+          "reducedMotionFallbackSystem": "",
+          "indoorWindowSafe": true
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.1,
+          "perimeterAlpha": 0.72,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.05,
+          "windVec": [
+            -95.0,
+            35.0,
+            28.0
+          ],
+          "color": [
+            0.92,
+            0.28,
+            0.26
+          ],
+          "reducedMotionSpawnMul": 0.3,
+          "reducedMotionFallbackSystem": ""
+        }
+      ],
+      "conceptPaste": {
+        "tint": [
+          0.96,
+          0.74,
+          0.78
+        ],
+        "wetness": 0.15,
+        "windMul": 1.45,
+        "mistAdd": 0.24,
+        "mistPanMul": 1.3,
+        "mistTint": [
+          0.78,
+          0.18,
+          0.24
+        ]
+      },
+      "lighting": {
+        "dirIntensityMul": 0.88,
+        "dirTint": [
+          1.06,
+          0.84,
+          0.86
+        ],
+        "skyIntensityMul": 0.98,
+        "skyTint": [
+          1.08,
+          0.78,
+          0.82
+        ],
+        "fogDensityMul": 1.65,
+        "fogStartDistanceMinUU": 2400.0,
+        "fogTint": [
+          0.62,
+          0.16,
+          0.22
+        ],
+        "lanternFlickerMul": 1.55,
+        "mapNightEVDelta": 0.08,
+        "mapNightTintBlend": 0.06,
+        "mapNightTint": [
+          1.06,
+          0.88,
+          0.9
+        ]
+      },
+      "lightning": {
+        "enabled": false,
+        "minIntervalS": 18.0,
+        "maxIntervalS": 36.0,
+        "flashPeak": 0.0,
+        "flashDurationS": 0.0,
+        "skyPulseMul": 1.0,
+        "arcSystem": "",
+        "arcChance": 0.0,
+        "distKmRange": [
+          0.15,
+          0.95
+        ],
+        "closeThresholdKm": 0.45
+      },
+      "audio": {
+        "beds": [
+          "WTH-ANOMALY-HELLMOUTH"
+        ],
+        "spots": [
+          {
+            "bankId": "DIO-NEON-BUZZ",
+            "minS": 22.0,
+            "maxS": 48.0,
+            "gainMul": 0.3
+          }
+        ],
+        "thunderClose": "",
+        "thunderDist": "",
+        "baseAmbDuckDb": -2.2
+      }
+    },
+    "ufo_ion_storm": {
+      "id": "ufo_ion_storm",
+      "labelRu": "Ионная буря НЛО",
+      "labelEn": "UFO Ion Storm",
+      "subtitleRu": "[Начинается ионная буря]",
+      "subtitleEn": "[Ion storm surges]",
+      "accentHex": "#184A32",
+      "blendS": 5.0,
+      "vfx": [
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.3,
+          "perimeterAlpha": 0.78,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.15,
+          "windVec": [
+            -170.0,
+            85.0,
+            -25.0
+          ],
+          "color": [
+            0.35,
+            1.35,
+            0.82
+          ],
+          "reducedMotionSpawnMul": 0.3,
+          "reducedMotionFallbackSystem": ""
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_IonCrackles",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.2,
+          "perimeterAlpha": 0.9,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.15,
+          "windVec": [
+            0.0,
+            0.0,
+            12.0
+          ],
+          "color": [
+            0.3,
+            1.85,
+            1.08
+          ],
+          "reducedMotionSpawnMul": 0.25,
+          "reducedMotionFallbackSystem": ""
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_FogDrifts",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.15,
+          "perimeterAlpha": 0.64,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.2,
+          "windVec": [
+            -95.0,
+            40.0,
+            8.0
+          ],
+          "color": [
+            0.24,
+            0.86,
+            0.58
+          ],
+          "reducedMotionSpawnMul": 0.35,
+          "reducedMotionFallbackSystem": ""
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_IonArc",
+          "zone": "lightning_perimeter",
+          "spawnRateMul": 1.0,
+          "perimeterAlpha": 0.92,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.1,
+          "windVec": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": [
+            0.35,
+            1.85,
+            1.1
+          ],
+          "reducedMotionSpawnMul": 0.0,
+          "reducedMotionFallbackSystem": ""
+        }
+      ],
+      "conceptPaste": {
+        "tint": [
+          0.76,
+          0.96,
+          0.84
+        ],
+        "wetness": 0.2,
+        "windMul": 1.85,
+        "mistAdd": 0.22,
+        "mistPanMul": 1.45,
+        "mistTint": [
+          0.24,
+          0.82,
+          0.56
+        ]
+      },
+      "lighting": {
+        "dirIntensityMul": 0.88,
+        "dirTint": [
+          0.85,
+          1.04,
+          0.94
+        ],
+        "skyIntensityMul": 1.04,
+        "skyTint": [
+          0.76,
+          1.1,
+          0.92
+        ],
+        "fogDensityMul": 1.5,
+        "fogStartDistanceMinUU": 2400.0,
+        "fogTint": [
+          0.26,
+          0.66,
+          0.48
+        ],
+        "lanternFlickerMul": 1.65,
+        "mapNightEVDelta": 0.08,
+        "mapNightTintBlend": 0.06,
+        "mapNightTint": [
+          0.88,
+          1.04,
+          0.94
+        ]
+      },
+      "lightning": {
+        "enabled": true,
+        "minIntervalS": 15.0,
+        "maxIntervalS": 30.0,
+        "flashPeak": 0.24,
+        "flashDurationS": 0.14,
+        "skyPulseMul": 1.28,
+        "arcSystem": "/Game/EnvKit/FX/Weather/NS_Weather_IonArc",
+        "arcChance": 0.8,
+        "distKmRange": [
+          0.2,
+          0.85
+        ],
+        "closeThresholdKm": 0.45,
+        "arcColor": [
+          0.35,
+          1.85,
+          1.1
+        ]
+      },
+      "audio": {
+        "beds": [
+          "WTH-ANOMALY-UFO",
+          "WTH-WIND-STORM"
+        ],
+        "spots": [
+          {
+            "bankId": "DIO-UFO-HUM",
+            "minS": 20.0,
+            "maxS": 44.0,
+            "gainMul": 0.34
+          },
+          {
+            "bankId": "DIO-ELECTRIC-ZAP",
+            "minS": 18.0,
+            "maxS": 38.0,
+            "gainMul": 0.3
+          }
+        ],
+        "thunderClose": "WTH-THUNDER-CLOSE",
+        "thunderDist": "WTH-THUNDER-DIST",
+        "baseAmbDuckDb": -2.2
+      }
+    },
+    "arcane_maelstrom": {
+      "id": "arcane_maelstrom",
+      "labelRu": "Арканный вихрь",
+      "labelEn": "Arcane Maelstrom",
+      "subtitleRu": "[Сгущается арканный вихрь]",
+      "subtitleEn": "[Arcane maelstrom awakens]",
+      "accentHex": "#4E3A78",
+      "blendS": 5.5,
+      "vfx": [
+        {
+          "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_ArcaneSparks",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.55,
+          "perimeterAlpha": 0.88,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.2,
+          "windVec": [
+            25.0,
+            -18.0,
+            22.0
+          ],
+          "color": [
+            1.65,
+            1.28,
+            1.95
+          ],
+          "reducedMotionSpawnMul": 0.35,
+          "reducedMotionFallbackSystem": "",
+          "undergroundSafe": true,
+          "indoorWindowSafe": true
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_FogDrifts",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.35,
+          "perimeterAlpha": 0.68,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.2,
+          "windVec": [
+            55.0,
+            -25.0,
+            12.0
+          ],
+          "color": [
+            0.74,
+            0.58,
+            1.12
+          ],
+          "reducedMotionSpawnMul": 0.4,
+          "reducedMotionFallbackSystem": "",
+          "undergroundSafe": true
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.15,
+          "perimeterAlpha": 0.72,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.1,
+          "windVec": [
+            -80.0,
+            35.0,
+            18.0
+          ],
+          "color": [
+            0.92,
+            0.76,
+            1.18
+          ],
+          "reducedMotionSpawnMul": 0.3,
+          "reducedMotionFallbackSystem": "",
+          "undergroundSafe": true
+        }
+      ],
+      "conceptPaste": {
+        "tint": [
+          0.86,
+          0.82,
+          1.02
+        ],
+        "wetness": 0.05,
+        "windMul": 1.4,
+        "mistAdd": 0.2,
+        "mistPanMul": 1.35,
+        "mistTint": [
+          0.68,
+          0.54,
+          1.08
+        ]
+      },
+      "lighting": {
+        "dirIntensityMul": 0.91,
+        "dirTint": [
+          0.98,
+          0.94,
+          1.06
+        ],
+        "skyIntensityMul": 1.06,
+        "skyTint": [
+          0.96,
+          0.88,
+          1.12
+        ],
+        "fogDensityMul": 1.45,
+        "fogStartDistanceMinUU": 2400.0,
+        "fogTint": [
+          0.66,
+          0.58,
+          1.04
+        ],
+        "lanternFlickerMul": 1.3,
+        "mapNightEVDelta": 0.06,
+        "mapNightTintBlend": 0.05,
+        "mapNightTint": [
+          0.97,
+          0.94,
+          1.06
+        ]
+      },
+      "lightning": {
+        "enabled": false,
+        "minIntervalS": 18.0,
+        "maxIntervalS": 36.0,
+        "flashPeak": 0.0,
+        "flashDurationS": 0.0,
+        "skyPulseMul": 1.0,
+        "arcSystem": "",
+        "arcChance": 0.0,
+        "distKmRange": [
+          0.15,
+          0.95
+        ],
+        "closeThresholdKm": 0.45
+      },
+      "audio": {
+        "beds": [
+          "WTH-ANOMALY-ARCANE"
+        ],
+        "spots": [
+          {
+            "bankId": "DIO-ARCANE-CHIME",
+            "minS": 24.0,
+            "maxS": 50.0,
+            "gainMul": 0.3
+          }
+        ],
+        "thunderClose": "",
+        "thunderDist": "",
+        "baseAmbDuckDb": -2.2
+      }
+    },
+    "wild_hunt_aurora": {
+      "id": "wild_hunt_aurora",
+      "labelRu": "Сияние Дикой Охоты",
+      "labelEn": "Wild Hunt Aurora",
+      "subtitleRu": "[Холод Дикой Охоты окутывает поле]",
+      "subtitleEn": "[Aurora frost of the Wild Hunt rises]",
+      "accentHex": "#1C485A",
+      "blendS": 5.5,
+      "vfx": [
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_AuroraVeil",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.25,
+          "perimeterAlpha": 0.84,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.2,
+          "windVec": [
+            -65.0,
+            25.0,
+            22.0
+          ],
+          "color": [
+            0.24,
+            1.18,
+            1.05
+          ],
+          "reducedMotionSpawnMul": 0.4,
+          "reducedMotionFallbackSystem": ""
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_Blizzard",
+          "zone": "perimeter_and_canopy",
+          "spawnRateMul": 0.78,
+          "perimeterAlpha": 0.84,
+          "canopyAlphaMax": 0.22,
+          "canopySpawnShare": 0.18,
+          "scale": 1.14,
+          "windVec": [
+            -210.0,
+            95.0,
+            -140.0
+          ],
+          "color": [
+            0.72,
+            1.0,
+            1.15
+          ],
+          "reducedMotionSpawnMul": 0.4,
+          "reducedMotionFallbackSystem": "/Game/EnvKit/FX/Weather/NS_Weather_SnowGentle"
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_FogDrifts",
+          "zone": "perimeter_only",
+          "spawnRateMul": 0.85,
+          "perimeterAlpha": 0.66,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.2,
+          "windVec": [
+            -140.0,
+            60.0,
+            8.0
+          ],
+          "color": [
+            0.3,
+            0.9,
+            1.0
+          ],
+          "reducedMotionSpawnMul": 0.35,
+          "reducedMotionFallbackSystem": ""
+        }
+      ],
+      "conceptPaste": {
+        "tint": [
+          0.74,
+          0.9,
+          1.02
+        ],
+        "wetness": 0.15,
+        "windMul": 1.85,
+        "mistAdd": 0.24,
+        "mistPanMul": 1.5,
+        "mistTint": [
+          0.22,
+          0.84,
+          0.92
+        ]
+      },
+      "lighting": {
+        "dirIntensityMul": 0.89,
+        "dirTint": [
+          0.84,
+          0.98,
+          1.08
+        ],
+        "skyIntensityMul": 1.08,
+        "skyTint": [
+          0.72,
+          1.04,
+          1.12
+        ],
+        "fogDensityMul": 1.6,
+        "fogStartDistanceMinUU": 2400.0,
+        "fogTint": [
+          0.28,
+          0.68,
+          0.82
+        ],
+        "lanternFlickerMul": 1.5,
+        "mapNightEVDelta": 0.08,
+        "mapNightTintBlend": 0.06,
+        "mapNightTint": [
+          0.86,
+          0.97,
+          1.06
+        ]
+      },
+      "lightning": {
+        "enabled": false,
+        "minIntervalS": 18.0,
+        "maxIntervalS": 36.0,
+        "flashPeak": 0.0,
+        "flashDurationS": 0.0,
+        "skyPulseMul": 1.0,
+        "arcSystem": "",
+        "arcChance": 0.0,
+        "distKmRange": [
+          0.15,
+          0.95
+        ],
+        "closeThresholdKm": 0.45
+      },
+      "audio": {
+        "beds": [
+          "WTH-ANOMALY-FROST",
+          "WTH-BLIZZARD-HOWL"
+        ],
+        "spots": [
+          {
+            "bankId": "DIO-ICE-CRACK",
+            "minS": 18.0,
+            "maxS": 40.0,
+            "gainMul": 0.34
+          },
+          {
+            "bankId": "WTH-BLIZZARD-GUST",
+            "minS": 16.0,
+            "maxS": 34.0,
+            "gainMul": 0.72
+          }
+        ],
+        "thunderClose": "",
+        "thunderDist": "",
+        "baseAmbDuckDb": -2.2
+      }
+    },
+    "abyssal_surge": {
+      "id": "abyssal_surge",
+      "labelRu": "Глубинный прибой",
+      "labelEn": "Abyssal Surge",
+      "subtitleRu": "[Нарастает глубинный шторм]",
+      "subtitleEn": "[Abyssal surge intensifies]",
+      "accentHex": "#14384E",
+      "blendS": 5.5,
+      "vfx": [
+        {
+          "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_WaterSpray",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.4,
+          "perimeterAlpha": 0.8,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.15,
+          "windVec": [
+            -130.0,
+            65.0,
+            -20.0
+          ],
+          "color": [
+            0.74,
+            0.94,
+            1.08
+          ],
+          "reducedMotionSpawnMul": 0.35,
+          "reducedMotionFallbackSystem": ""
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.25,
+          "perimeterAlpha": 0.76,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.15,
+          "windVec": [
+            -180.0,
+            80.0,
+            -15.0
+          ],
+          "color": [
+            0.68,
+            0.88,
+            1.02
+          ],
+          "reducedMotionSpawnMul": 0.3,
+          "reducedMotionFallbackSystem": ""
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_FogDrifts",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.3,
+          "perimeterAlpha": 0.68,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.2,
+          "windVec": [
+            -110.0,
+            45.0,
+            6.0
+          ],
+          "color": [
+            0.38,
+            0.68,
+            0.84
+          ],
+          "reducedMotionSpawnMul": 0.35,
+          "reducedMotionFallbackSystem": ""
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_RainRipples",
+          "zone": "water_only",
+          "spawnRateMul": 1.2,
+          "perimeterAlpha": 0.78,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.05,
+          "windVec": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": [
+            0.78,
+            0.92,
+            1.05
+          ],
+          "reducedMotionSpawnMul": 0.4,
+          "reducedMotionFallbackSystem": ""
+        }
+      ],
+      "conceptPaste": {
+        "tint": [
+          0.74,
+          0.84,
+          0.96
+        ],
+        "wetness": 0.8,
+        "windMul": 1.75,
+        "mistAdd": 0.2,
+        "mistPanMul": 1.45,
+        "mistTint": [
+          0.28,
+          0.56,
+          0.76
+        ]
+      },
+      "lighting": {
+        "dirIntensityMul": 0.87,
+        "dirTint": [
+          0.86,
+          0.94,
+          1.04
+        ],
+        "skyIntensityMul": 0.94,
+        "skyTint": [
+          0.76,
+          0.92,
+          1.06
+        ],
+        "fogDensityMul": 1.6,
+        "fogStartDistanceMinUU": 2400.0,
+        "fogTint": [
+          0.28,
+          0.48,
+          0.64
+        ],
+        "lanternFlickerMul": 1.45,
+        "mapNightEVDelta": 0.09,
+        "mapNightTintBlend": 0.06,
+        "mapNightTint": [
+          0.86,
+          0.93,
+          1.02
+        ]
+      },
+      "lightning": {
+        "enabled": false,
+        "minIntervalS": 18.0,
+        "maxIntervalS": 36.0,
+        "flashPeak": 0.0,
+        "flashDurationS": 0.0,
+        "skyPulseMul": 1.0,
+        "arcSystem": "",
+        "arcChance": 0.0,
+        "distKmRange": [
+          0.15,
+          0.95
+        ],
+        "closeThresholdKm": 0.45
+      },
+      "audio": {
+        "beds": [
+          "WTH-ABYSS-PRESSURE",
+          "WTH-WIND-STORM"
+        ],
+        "spots": [
+          {
+            "bankId": "DIO-WOOD-CREAK",
+            "minS": 20.0,
+            "maxS": 44.0,
+            "gainMul": 0.32
+          }
+        ],
+        "thunderClose": "",
+        "thunderDist": "",
+        "baseAmbDuckDb": -2.2
+      }
+    },
+    "mothman_crimson": {
+      "id": "mothman_crimson",
+      "labelRu": "Багровый Мотылёк",
+      "labelEn": "Crimson Mothman",
+      "subtitleRu": "[Багровый туман сгущается над рекой]",
+      "subtitleEn": "[Crimson mist rises over the river]",
+      "accentHex": "#5A1218",
+      "blendS": 5.5,
+      "vfx": [
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_FogDrifts",
+          "zone": "perimeter_only",
+          "spawnRateMul": 1.05,
+          "perimeterAlpha": 0.74,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.25,
+          "windVec": [
+            32.0,
+            -18.0,
+            10.0
+          ],
+          "color": [
+            0.76,
+            0.16,
+            0.2
+          ],
+          "reducedMotionSpawnMul": 0.4,
+          "reducedMotionFallbackSystem": ""
+        },
+        {
+          "system": "/Game/EnvKit/FX/Diorama/NS_Diorama_AlienSpores",
+          "zone": "perimeter_only",
+          "spawnRateMul": 0.95,
+          "perimeterAlpha": 0.82,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.15,
+          "windVec": [
+            16.0,
+            -12.0,
+            28.0
+          ],
+          "color": [
+            1.85,
+            0.22,
+            0.24
+          ],
+          "reducedMotionSpawnMul": 0.35,
+          "reducedMotionFallbackSystem": ""
+        },
+        {
+          "system": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps",
+          "zone": "perimeter_only",
+          "spawnRateMul": 0.85,
+          "perimeterAlpha": 0.72,
+          "canopyAlphaMax": 0.0,
+          "canopySpawnShare": 0.0,
+          "scale": 1.1,
+          "windVec": [
+            -90.0,
+            30.0,
+            18.0
+          ],
+          "color": [
+            0.88,
+            0.22,
+            0.24
+          ],
+          "reducedMotionSpawnMul": 0.3,
+          "reducedMotionFallbackSystem": ""
+        }
+      ],
+      "conceptPaste": {
+        "tint": [
+          0.94,
+          0.76,
+          0.78
+        ],
+        "wetness": 0.2,
+        "windMul": 1.4,
+        "mistAdd": 0.26,
+        "mistPanMul": 1.35,
+        "mistTint": [
+          0.74,
+          0.16,
+          0.2
+        ]
+      },
+      "lighting": {
+        "dirIntensityMul": 0.88,
+        "dirTint": [
+          1.05,
+          0.85,
+          0.86
+        ],
+        "skyIntensityMul": 0.96,
+        "skyTint": [
+          1.06,
+          0.76,
+          0.8
+        ],
+        "fogDensityMul": 1.75,
+        "fogStartDistanceMinUU": 2400.0,
+        "fogTint": [
+          0.64,
+          0.14,
+          0.18
+        ],
+        "lanternFlickerMul": 1.6,
+        "mapNightEVDelta": 0.08,
+        "mapNightTintBlend": 0.06,
+        "mapNightTint": [
+          1.05,
+          0.88,
+          0.9
+        ]
+      },
+      "lightning": {
+        "enabled": false,
+        "minIntervalS": 18.0,
+        "maxIntervalS": 36.0,
+        "flashPeak": 0.0,
+        "flashDurationS": 0.0,
+        "skyPulseMul": 1.0,
+        "arcSystem": "",
+        "arcChance": 0.0,
+        "distKmRange": [
+          0.15,
+          0.95
+        ],
+        "closeThresholdKm": 0.45
+      },
+      "audio": {
+        "beds": [
+          "WTH-ANOMALY-MOTHMAN",
+          "WTH-FOG-LOW"
+        ],
+        "spots": [
+          {
+            "bankId": "DIO-ELECTRIC-ZAP",
+            "minS": 24.0,
+            "maxS": 52.0,
+            "gainMul": 0.32
+          }
+        ],
+        "thunderClose": "",
+        "thunderDist": "",
+        "baseAmbDuckDb": -2.2
+      }
+    }
+  },
+  "maps": {
+    "marmoreal": {
+      "slug": "marmoreal",
+      "profileId": "marmoreal-original",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "overcast_breeze",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "heavy_fog",
+        "anomaly"
+      ],
+      "weights": [
+        0.17,
+        0.3,
+        0.2,
+        0.15,
+        0.18
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "arcane_maelstrom",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": true,
+      "waterBounds": [],
+      "windowSlots": [],
+      "debrisColor": [
+        1.05,
+        0.78,
+        0.88
+      ],
+      "audioOverrides": {
+        "overcast_breeze": {
+          "beds": [
+            "WTH-WIND-BREEZE"
+          ],
+          "spots": [
+            {
+              "bankId": "AMB-MARMOREAL-GUST",
+              "minS": 16.0,
+              "maxS": 36.0,
+              "gainMul": 0.85
+            }
+          ]
+        },
+        "anomaly": {
+          "beds": [
+            "WTH-ANOMALY-ARCANE",
+            "AMB-DIORAMA-ARCANE"
+          ]
+        }
+      }
+    },
+    "sarpedon": {
+      "slug": "sarpedon",
+      "profileId": "sarpedon-original",
+      "mode": "lit3d",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "overcast_breeze",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "anomaly"
+      ],
+      "weights": [
+        0.12,
+        0.25,
+        0.2,
+        0.15,
+        0.1,
+        0.18
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "abyssal_surge",
+      "hasWater": true,
+      "waterMode": "ocean",
+      "windAllowed": true,
+      "waterBounds": [
+        {
+          "id": "sarpedon-sea-s",
+          "center": [
+            -135.0,
+            435.0,
+            8.0
+          ],
+          "extent": [
+            100.0,
+            22.0
+          ]
+        },
+        {
+          "id": "sarpedon-sea-ne",
+          "center": [
+            255.0,
+            -525.0,
+            8.0
+          ],
+          "extent": [
+            70.0,
+            18.0
+          ]
+        }
+      ],
+      "windowSlots": [],
+      "debrisColor": [
+        0.76,
+        0.88,
+        0.94
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-WATER"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-HEAVY",
+            "WTH-WIND-STORM"
+          ],
+          "thunderClose": "WTH-THUNDER-CLOSE",
+          "thunderDist": "WTH-THUNDER-DIST"
+        }
+      },
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps"
+    },
+    "baskerville-manor": {
+      "slug": "baskerville-manor",
+      "profileId": "baskerville-manor-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "semi_open",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 0.8,
+      "conceptTintScale": 0.75,
+      "defaultPreset": "thunderstorm",
+      "allowed": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ],
+      "weights": [
+        0.15,
+        0.25,
+        0.4,
+        0.2
+      ],
+      "lpfEnabled": true,
+      "lpfCutoffHz": 3800.0,
+      "anomalyVariant": "",
+      "hasWater": true,
+      "waterMode": "fountain",
+      "windAllowed": false,
+      "waterBounds": [
+        {
+          "id": "baskerville-fountain-w",
+          "center": [
+            -545.0,
+            -10.0,
+            12.0
+          ],
+          "extent": [
+            32.0,
+            32.0
+          ]
+        }
+      ],
+      "windowSlots": [],
+      "debrisColor": [
+        0.72,
+        0.68,
+        0.58
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-ROOF",
+            "WTH-RAIN-LIGHT"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-HEAVY",
+            "WTH-RAIN-ROOF",
+            "WTH-WIND-STORM"
+          ],
+          "thunderClose": "WTH-THUNDER-CLOSE",
+          "thunderDist": "WTH-THUNDER-DIST"
+        }
+      },
+      "suppressBaseThunder": true,
+      "precipEdges": [
+        "west",
+        "south"
+      ],
+      "canopyMaxX": -10.0,
+      "canopyCenter": [
+        -250.0,
+        0.0
+      ],
+      "canopyHalf": [
+        205.0,
+        290.0
+      ]
+    },
+    "sherwood-forest": {
+      "slug": "sherwood-forest",
+      "profileId": "sherwood-forest-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "overcast_breeze",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ],
+      "weights": [
+        0.2,
+        0.3,
+        0.25,
+        0.15,
+        0.1
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "",
+      "hasWater": true,
+      "waterMode": "river",
+      "windAllowed": true,
+      "waterBounds": [
+        {
+          "id": "sherwood-brook-sw",
+          "center": [
+            -410.0,
+            355.0,
+            8.0
+          ],
+          "extent": [
+            110.0,
+            18.0
+          ]
+        },
+        {
+          "id": "sherwood-brook-se",
+          "center": [
+            220.0,
+            352.0,
+            8.0
+          ],
+          "extent": [
+            155.0,
+            18.0
+          ]
+        },
+        {
+          "id": "sherwood-brook-e",
+          "center": [
+            565.0,
+            325.0,
+            8.0
+          ],
+          "extent": [
+            65.0,
+            22.0
+          ]
+        }
+      ],
+      "windowSlots": [],
+      "debrisColor": [
+        0.62,
+        0.84,
+        0.44
+      ],
+      "audioOverrides": {
+        "overcast_breeze": {
+          "beds": [
+            "WTH-WIND-BREEZE"
+          ],
+          "spots": [
+            {
+              "bankId": "AMB-SHERWOODFOREST-RUSTLE",
+              "minS": 16.0,
+              "maxS": 36.0,
+              "gainMul": 0.85
+            }
+          ]
+        },
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-FOREST"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-FOREST",
+            "WTH-RAIN-HEAVY",
+            "WTH-WIND-STORM"
+          ]
+        }
+      }
+    },
+    "soho": {
+      "slug": "soho",
+      "profileId": "soho-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "heavy_fog",
+      "allowed": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ],
+      "weights": [
+        0.15,
+        0.25,
+        0.2,
+        0.4
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "",
+      "hasWater": true,
+      "waterMode": "river",
+      "windAllowed": false,
+      "waterBounds": [
+        {
+          "id": "soho-thames-sw",
+          "center": [
+            -340.0,
+            392.0,
+            8.0
+          ],
+          "extent": [
+            200.0,
+            32.0
+          ]
+        },
+        {
+          "id": "soho-thames-se",
+          "center": [
+            370.0,
+            392.0,
+            8.0
+          ],
+          "extent": [
+            160.0,
+            32.0
+          ]
+        }
+      ],
+      "windowSlots": [],
+      "debrisColor": [
+        0.76,
+        0.74,
+        0.68
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-LIGHT"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-URBAN",
+            "WTH-WIND-STORM"
+          ]
+        },
+        "heavy_fog": {
+          "beds": [
+            "WTH-FOG-LOW"
+          ],
+          "spots": [
+            {
+              "bankId": "AMB-SOHO-FOGHORN",
+              "minS": 34.0,
+              "maxS": 72.0,
+              "gainMul": 0.8
+            }
+          ]
+        }
+      },
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps"
+    },
+    "azuchi-castle": {
+      "slug": "azuchi-castle",
+      "profileId": "azuchi-castle-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        271.3
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "overcast_breeze",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "snowfall"
+      ],
+      "weights": [
+        0.18,
+        0.32,
+        0.2,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "",
+      "hasWater": true,
+      "waterMode": "canal",
+      "windAllowed": true,
+      "waterBounds": [
+        {
+          "id": "azuchi-moat-s",
+          "center": [
+            0.0,
+            384.0,
+            8.0
+          ],
+          "extent": [
+            480.0,
+            26.0
+          ]
+        }
+      ],
+      "windowSlots": [],
+      "debrisColor": [
+        1.22,
+        0.72,
+        0.88
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-ROOF"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-ROOF",
+            "WTH-RAIN-HEAVY",
+            "WTH-WIND-STORM"
+          ]
+        },
+        "snowfall": {
+          "beds": [
+            "WTH-SNOW-SOFT",
+            "AMB-DIORAMA-WINTER"
+          ]
+        }
+      }
+    },
+    "venice": {
+      "slug": "venice",
+      "profileId": "venice-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "overcast_breeze",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ],
+      "weights": [
+        0.2,
+        0.25,
+        0.22,
+        0.15,
+        0.18
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "",
+      "hasWater": true,
+      "waterMode": "canal",
+      "windAllowed": false,
+      "waterBounds": [
+        {
+          "id": "venice-canal-sw",
+          "center": [
+            -210.0,
+            392.0,
+            8.0
+          ],
+          "extent": [
+            190.0,
+            34.0
+          ]
+        },
+        {
+          "id": "venice-canal-se",
+          "center": [
+            260.0,
+            392.0,
+            8.0
+          ],
+          "extent": [
+            260.0,
+            34.0
+          ]
+        }
+      ],
+      "windowSlots": [],
+      "debrisColor": [
+        0.92,
+        0.86,
+        0.76
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-WATER"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-WATER",
+            "WTH-RAIN-HEAVY",
+            "WTH-WIND-STORM"
+          ]
+        },
+        "heavy_fog": {
+          "beds": [
+            "WTH-FOG-LOW"
+          ]
+        }
+      },
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps"
+    },
+    "globe-theatre": {
+      "slug": "globe-theatre",
+      "profileId": "globe-theatre-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "semi_open",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 0.8,
+      "conceptTintScale": 0.75,
+      "defaultPreset": "light_rain",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ],
+      "weights": [
+        0.18,
+        0.22,
+        0.3,
+        0.18,
+        0.12
+      ],
+      "lpfEnabled": true,
+      "lpfCutoffHz": 2800.0,
+      "anomalyVariant": "",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": false,
+      "waterBounds": [],
+      "windowSlots": [],
+      "debrisColor": [
+        0.85,
+        0.92,
+        1.0
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-ROOF"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-ROOF",
+            "WTH-RAIN-HEAVY",
+            "WTH-WIND-STORM"
+          ]
+        }
+      },
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps",
+      "precipEdges": [],
+      "canopyCenter": [
+        0.0,
+        10.0
+      ],
+      "canopyHalf": [
+        200.0,
+        165.0
+      ]
+    },
+    "yukon": {
+      "slug": "yukon",
+      "profileId": "yukon-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        271.3
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "snowfall",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "snowfall",
+        "blizzard",
+        "heavy_fog"
+      ],
+      "weights": [
+        0.12,
+        0.13,
+        0.1,
+        0.32,
+        0.2,
+        0.13
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "",
+      "hasWater": true,
+      "waterMode": "river",
+      "windAllowed": true,
+      "waterBounds": [
+        {
+          "id": "yukon-rapids-s",
+          "center": [
+            20.0,
+            352.0,
+            8.0
+          ],
+          "extent": [
+            420.0,
+            22.0
+          ]
+        }
+      ],
+      "windowSlots": [],
+      "debrisColor": [
+        0.88,
+        0.72,
+        0.5
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-WATER",
+            "WTH-RAIN-FOREST"
+          ]
+        }
+      }
+    },
+    "yukon-1900": {
+      "slug": "yukon-1900",
+      "profileId": "yukon-1900-klondike",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        271.3
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "blizzard",
+      "allowed": [
+        "overcast_breeze",
+        "snowfall",
+        "blizzard",
+        "heavy_fog"
+      ],
+      "weights": [
+        0.15,
+        0.3,
+        0.4,
+        0.15
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": false,
+      "waterBounds": [],
+      "windowSlots": [],
+      "debrisColor": [
+        0.9,
+        0.94,
+        1.02
+      ],
+      "audioOverrides": {},
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps"
+    },
+    "heorot": {
+      "slug": "heorot",
+      "profileId": "heorot-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        271.3
+      ],
+      "enclosure": "semi_open",
+      "allowBoardCanopy": false,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 0.7,
+      "conceptTintScale": 0.85,
+      "defaultPreset": "snowfall",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "snowfall",
+        "blizzard"
+      ],
+      "weights": [
+        0.15,
+        0.15,
+        0.4,
+        0.3
+      ],
+      "lpfEnabled": true,
+      "lpfCutoffHz": 2600.0,
+      "anomalyVariant": "",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": false,
+      "waterBounds": [],
+      "windowSlots": [],
+      "debrisColor": [
+        0.92,
+        0.96,
+        1.04
+      ],
+      "audioOverrides": {
+        "blizzard": {
+          "beds": [
+            "WTH-BLIZZARD-HOWL"
+          ]
+        }
+      },
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps"
+    },
+    "hanging-gardens": {
+      "slug": "hanging-gardens",
+      "profileId": "hanging-gardens-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "overcast_breeze",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm"
+      ],
+      "weights": [
+        0.22,
+        0.35,
+        0.28,
+        0.15
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "",
+      "hasWater": true,
+      "waterMode": "waterfall",
+      "windAllowed": true,
+      "waterBounds": [
+        {
+          "id": "hg-falls-w",
+          "center": [
+            -585.0,
+            -55.0,
+            12.0
+          ],
+          "extent": [
+            32.0,
+            48.0
+          ]
+        },
+        {
+          "id": "hg-falls-e",
+          "center": [
+            585.0,
+            -55.0,
+            12.0
+          ],
+          "extent": [
+            32.0,
+            48.0
+          ]
+        },
+        {
+          "id": "hg-pool-s",
+          "center": [
+            0.0,
+            392.0,
+            8.0
+          ],
+          "extent": [
+            240.0,
+            26.0
+          ]
+        }
+      ],
+      "windowSlots": [],
+      "debrisColor": [
+        0.68,
+        0.9,
+        0.52
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-WATER",
+            "WTH-RAIN-FOREST"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-WATER",
+            "WTH-RAIN-HEAVY",
+            "WTH-WIND-STORM"
+          ]
+        }
+      }
+    },
+    "king-solomons-mine": {
+      "slug": "king-solomons-mine",
+      "profileId": "king-solomons-mine-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        271.3
+      ],
+      "enclosure": "underground",
+      "allowBoardCanopy": false,
+      "allowPrecipitation": false,
+      "allowLightningFlash": false,
+      "lightningFlashScale": 0.0,
+      "conceptTintScale": 0.88,
+      "defaultPreset": "heavy_fog",
+      "allowed": [
+        "clear",
+        "heavy_fog",
+        "thunderstorm",
+        "anomaly"
+      ],
+      "weights": [
+        0.25,
+        0.3,
+        0.2,
+        0.25
+      ],
+      "lpfEnabled": true,
+      "lpfCutoffHz": 1100.0,
+      "anomalyVariant": "arcane_maelstrom",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": false,
+      "waterBounds": [],
+      "windowSlots": [],
+      "debrisColor": [
+        0.74,
+        0.88,
+        0.96
+      ],
+      "audioOverrides": {
+        "heavy_fog": {
+          "beds": [
+            "WTH-UNDERGROUND-DRIP",
+            "WTH-FOG-LOW"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-UNDERGROUND-DRIP"
+          ],
+          "thunderClose": "WTH-THUNDER-DIST",
+          "thunderDist": "WTH-THUNDER-DIST"
+        },
+        "anomaly": {
+          "beds": [
+            "WTH-ANOMALY-ARCANE",
+            "WTH-UNDERGROUND-DRIP"
+          ]
+        }
+      }
+    },
+    "raptor-paddock": {
+      "slug": "raptor-paddock",
+      "profileId": "raptor-paddock-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        271.3
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": false,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 0.78,
+      "defaultPreset": "light_rain",
+      "allowed": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ],
+      "weights": [
+        0.15,
+        0.4,
+        0.3,
+        0.15
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": true,
+      "waterBounds": [],
+      "windowSlots": [],
+      "debrisColor": [
+        0.54,
+        0.82,
+        0.42
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-FOREST"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-HEAVY",
+            "WTH-WIND-STORM"
+          ],
+          "spots": [
+            {
+              "bankId": "DIO-ELECTRIC-ZAP",
+              "minS": 18.0,
+              "maxS": 42.0,
+              "gainMul": 0.34
+            }
+          ],
+          "thunderClose": "WTH-THUNDER-CLOSE",
+          "thunderDist": "WTH-THUNDER-DIST"
+        }
+      },
+      "suppressBaseThunder": true,
+      "windDirOverride": [
+        1.5,
+        1.0,
+        1.0
+      ]
+    },
+    "t-rex-paddock": {
+      "slug": "t-rex-paddock",
+      "profileId": "t-rex-paddock-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        271.3
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "thunderstorm",
+      "allowed": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ],
+      "weights": [
+        0.1,
+        0.22,
+        0.5,
+        0.18
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": true,
+      "waterBounds": [],
+      "windowSlots": [],
+      "debrisColor": [
+        0.5,
+        0.78,
+        0.4
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-FOREST"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-HEAVY",
+            "WTH-WIND-STORM"
+          ],
+          "spots": [
+            {
+              "bankId": "DIO-ELECTRIC-ZAP",
+              "minS": 16.0,
+              "maxS": 38.0,
+              "gainMul": 0.36
+            }
+          ],
+          "thunderClose": "WTH-THUNDER-CLOSE",
+          "thunderDist": "WTH-THUNDER-DIST"
+        }
+      },
+      "suppressBaseThunder": true
+    },
+    "hells-kitchen": {
+      "slug": "hells-kitchen",
+      "profileId": "hells-kitchen-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "light_rain",
+      "allowed": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ],
+      "weights": [
+        0.15,
+        0.4,
+        0.25,
+        0.2
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": false,
+      "waterBounds": [],
+      "windowSlots": [],
+      "debrisColor": [
+        0.78,
+        0.72,
+        0.76
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-URBAN"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-URBAN",
+            "WTH-RAIN-HEAVY",
+            "WTH-WIND-STORM"
+          ]
+        }
+      },
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps",
+      "suppressBaseThunder": true
+    },
+    "helicarrier": {
+      "slug": "helicarrier",
+      "profileId": "helicarrier-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "overcast_breeze",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ],
+      "weights": [
+        0.15,
+        0.35,
+        0.2,
+        0.15,
+        0.15
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": false,
+      "waterBounds": [],
+      "windowSlots": [],
+      "debrisColor": [
+        0.8,
+        0.88,
+        0.98
+      ],
+      "audioOverrides": {
+        "overcast_breeze": {
+          "beds": [
+            "WTH-WIND-STORM"
+          ]
+        },
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-METAL"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-METAL",
+            "WTH-WIND-STORM"
+          ],
+          "spots": [
+            {
+              "bankId": "DIO-ELECTRIC-ZAP",
+              "minS": 20.0,
+              "maxS": 44.0,
+              "gainMul": 0.32
+            }
+          ]
+        }
+      },
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps"
+    },
+    "navy-pier": {
+      "slug": "navy-pier",
+      "profileId": "navy-pier-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "overcast_breeze",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "snowfall"
+      ],
+      "weights": [
+        0.18,
+        0.3,
+        0.2,
+        0.12,
+        0.1,
+        0.1
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "",
+      "hasWater": true,
+      "waterMode": "ocean",
+      "windAllowed": false,
+      "waterBounds": [
+        {
+          "id": "navypier-lake-s",
+          "center": [
+            0.0,
+            396.0,
+            8.0
+          ],
+          "extent": [
+            440.0,
+            32.0
+          ]
+        },
+        {
+          "id": "navypier-lake-e",
+          "center": [
+            650.0,
+            100.0,
+            8.0
+          ],
+          "extent": [
+            48.0,
+            210.0
+          ]
+        },
+        {
+          "id": "navypier-lake-sw",
+          "center": [
+            -655.0,
+            240.0,
+            8.0
+          ],
+          "extent": [
+            42.0,
+            125.0
+          ]
+        }
+      ],
+      "windowSlots": [],
+      "debrisColor": [
+        0.86,
+        0.9,
+        0.96
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-WATER"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-WATER",
+            "WTH-WIND-STORM"
+          ]
+        },
+        "heavy_fog": {
+          "beds": [
+            "WTH-FOG-LOW"
+          ],
+          "spots": [
+            {
+              "bankId": "AMB-SOHO-FOGHORN",
+              "minS": 38.0,
+              "maxS": 78.0,
+              "gainMul": 0.7
+            }
+          ]
+        },
+        "snowfall": {
+          "beds": [
+            "WTH-SNOW-SOFT",
+            "AMB-DIORAMA-WINTER"
+          ]
+        }
+      },
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps"
+    },
+    "sanctum-sanctorum": {
+      "slug": "sanctum-sanctorum",
+      "profileId": "sanctum-sanctorum-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "indoor_windowed",
+      "allowBoardCanopy": false,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 0.45,
+      "conceptTintScale": 0.55,
+      "defaultPreset": "light_rain",
+      "allowed": [
+        "clear",
+        "light_rain",
+        "thunderstorm",
+        "snowfall",
+        "anomaly"
+      ],
+      "weights": [
+        0.2,
+        0.25,
+        0.15,
+        0.15,
+        0.25
+      ],
+      "lpfEnabled": true,
+      "lpfCutoffHz": 1550.0,
+      "anomalyVariant": "arcane_maelstrom",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": false,
+      "waterBounds": [],
+      "windowSlots": [
+        {
+          "id": "sanctum-seal-of-vishanti",
+          "loc": [
+            0.0,
+            -405.0,
+            68.0
+          ],
+          "extent": [
+            82.0,
+            34.0,
+            65.0
+          ],
+          "facing": "N"
+        }
+      ],
+      "debrisColor": [
+        0.96,
+        0.88,
+        1.05
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-GLASS"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-GLASS",
+            "WTH-WIND-STORM"
+          ],
+          "thunderClose": "WTH-THUNDER-DIST",
+          "thunderDist": "WTH-THUNDER-DIST"
+        },
+        "snowfall": {
+          "beds": [
+            "WTH-SNOW-SOFT"
+          ]
+        },
+        "anomaly": {
+          "beds": [
+            "WTH-ANOMALY-ARCANE"
+          ]
+        }
+      }
+    },
+    "the-raft": {
+      "slug": "the-raft",
+      "profileId": "the-raft-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "semi_open",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 0.8,
+      "conceptTintScale": 0.85,
+      "defaultPreset": "thunderstorm",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "anomaly"
+      ],
+      "weights": [
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.1,
+        0.2
+      ],
+      "lpfEnabled": true,
+      "lpfCutoffHz": 3600.0,
+      "anomalyVariant": "abyssal_surge",
+      "hasWater": true,
+      "waterMode": "ocean",
+      "windAllowed": false,
+      "waterBounds": [
+        {
+          "id": "raft-ocean-s",
+          "center": [
+            -20.0,
+            434.0,
+            8.0
+          ],
+          "extent": [
+            360.0,
+            18.0
+          ]
+        },
+        {
+          "id": "raft-ocean-sw",
+          "center": [
+            -600.0,
+            410.0,
+            8.0
+          ],
+          "extent": [
+            75.0,
+            26.0
+          ]
+        },
+        {
+          "id": "raft-ocean-se",
+          "center": [
+            660.0,
+            412.0,
+            8.0
+          ],
+          "extent": [
+            44.0,
+            26.0
+          ]
+        },
+        {
+          "id": "raft-ocean-nw",
+          "center": [
+            -645.0,
+            -408.0,
+            8.0
+          ],
+          "extent": [
+            42.0,
+            18.0
+          ]
+        }
+      ],
+      "windowSlots": [],
+      "debrisColor": [
+        0.7,
+        0.86,
+        0.96
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-METAL"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-METAL",
+            "WTH-WIND-STORM"
+          ],
+          "thunderClose": "WTH-THUNDER-CLOSE",
+          "thunderDist": "WTH-THUNDER-DIST"
+        },
+        "heavy_fog": {
+          "beds": [
+            "WTH-FOG-LOW",
+            "WTH-ABYSS-PRESSURE"
+          ]
+        },
+        "anomaly": {
+          "beds": [
+            "WTH-ABYSS-PRESSURE",
+            "WTH-WIND-STORM"
+          ],
+          "spots": [
+            {
+              "bankId": "DIO-ELECTRIC-ZAP",
+              "minS": 18.0,
+              "maxS": 42.0,
+              "gainMul": 0.36
+            }
+          ]
+        }
+      },
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps"
+    },
+    "kaer-morhen": {
+      "slug": "kaer-morhen",
+      "profileId": "kaer-morhen-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "snowfall",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "snowfall",
+        "blizzard",
+        "heavy_fog",
+        "anomaly"
+      ],
+      "weights": [
+        0.12,
+        0.12,
+        0.3,
+        0.18,
+        0.1,
+        0.18
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "wild_hunt_aurora",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": false,
+      "waterBounds": [],
+      "windowSlots": [],
+      "debrisColor": [
+        0.84,
+        0.92,
+        1.02
+      ],
+      "audioOverrides": {},
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps"
+    },
+    "fayrlund-forest": {
+      "slug": "fayrlund-forest",
+      "profileId": "fayrlund-forest-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "heavy_fog",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "heavy_fog",
+        "anomaly"
+      ],
+      "weights": [
+        0.1,
+        0.2,
+        0.15,
+        0.35,
+        0.2
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "arcane_maelstrom",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": true,
+      "waterBounds": [],
+      "windowSlots": [],
+      "debrisColor": [
+        0.56,
+        0.94,
+        0.7
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-FOREST"
+          ]
+        }
+      }
+    },
+    "streets-of-novigrad": {
+      "slug": "streets-of-novigrad",
+      "profileId": "streets-of-novigrad-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "light_rain",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ],
+      "weights": [
+        0.18,
+        0.2,
+        0.27,
+        0.18,
+        0.17
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "",
+      "hasWater": true,
+      "waterMode": "canal",
+      "windAllowed": false,
+      "waterBounds": [
+        {
+          "id": "novigrad-harbor-sw",
+          "center": [
+            -340.0,
+            434.0,
+            8.0
+          ],
+          "extent": [
+            230.0,
+            16.0
+          ]
+        },
+        {
+          "id": "novigrad-harbor-se",
+          "center": [
+            495.0,
+            434.0,
+            8.0
+          ],
+          "extent": [
+            115.0,
+            16.0
+          ]
+        }
+      ],
+      "windowSlots": [],
+      "debrisColor": [
+        0.84,
+        0.78,
+        0.68
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-URBAN"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-URBAN",
+            "WTH-WIND-STORM"
+          ]
+        },
+        "heavy_fog": {
+          "beds": [
+            "WTH-FOG-LOW"
+          ]
+        }
+      },
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps"
+    },
+    "naglfar": {
+      "slug": "naglfar",
+      "profileId": "naglfar-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "blizzard",
+      "allowed": [
+        "overcast_breeze",
+        "snowfall",
+        "blizzard",
+        "heavy_fog",
+        "anomaly"
+      ],
+      "weights": [
+        0.1,
+        0.22,
+        0.36,
+        0.12,
+        0.2
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "wild_hunt_aurora",
+      "hasWater": false,
+      "waterMode": "frozen",
+      "windAllowed": false,
+      "waterBounds": [],
+      "windowSlots": [],
+      "debrisColor": [
+        0.76,
+        0.94,
+        1.06
+      ],
+      "audioOverrides": {},
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps"
+    },
+    "sunnydale-high": {
+      "slug": "sunnydale-high",
+      "profileId": "sunnydale-high-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "overcast_breeze",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "anomaly"
+      ],
+      "weights": [
+        0.2,
+        0.22,
+        0.16,
+        0.18,
+        0.24
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "hellmouth_crimson",
+      "hasWater": true,
+      "waterMode": "fountain",
+      "windAllowed": true,
+      "waterBounds": [
+        {
+          "id": "sunnydale-fountain-w",
+          "center": [
+            -560.0,
+            80.0,
+            12.0
+          ],
+          "extent": [
+            32.0,
+            32.0
+          ]
+        },
+        {
+          "id": "sunnydale-fountain-e",
+          "center": [
+            560.0,
+            80.0,
+            12.0
+          ],
+          "extent": [
+            32.0,
+            32.0
+          ]
+        }
+      ],
+      "windowSlots": [],
+      "debrisColor": [
+        0.88,
+        0.72,
+        0.56
+      ],
+      "audioOverrides": {}
+    },
+    "the-bronze": {
+      "slug": "the-bronze",
+      "profileId": "the-bronze-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "indoor_windowed",
+      "allowBoardCanopy": false,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 0.45,
+      "conceptTintScale": 0.55,
+      "defaultPreset": "light_rain",
+      "allowed": [
+        "clear",
+        "light_rain",
+        "thunderstorm",
+        "anomaly"
+      ],
+      "weights": [
+        0.22,
+        0.3,
+        0.28,
+        0.2
+      ],
+      "lpfEnabled": true,
+      "lpfCutoffHz": 1250.0,
+      "anomalyVariant": "hellmouth_crimson",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": false,
+      "waterBounds": [],
+      "windowSlots": [
+        {
+          "id": "bronze-alley-sw",
+          "loc": [
+            -340.0,
+            375.0,
+            56.0
+          ],
+          "extent": [
+            145.0,
+            50.0,
+            55.0
+          ],
+          "facing": "S"
+        },
+        {
+          "id": "bronze-alley-s",
+          "loc": [
+            0.0,
+            375.0,
+            56.0
+          ],
+          "extent": [
+            145.0,
+            50.0,
+            55.0
+          ],
+          "facing": "S"
+        },
+        {
+          "id": "bronze-alley-se",
+          "loc": [
+            340.0,
+            375.0,
+            56.0
+          ],
+          "extent": [
+            145.0,
+            50.0,
+            55.0
+          ],
+          "facing": "S"
+        }
+      ],
+      "debrisColor": [
+        0.82,
+        0.74,
+        0.94
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-ROOF"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-ROOF",
+            "WTH-WIND-STORM"
+          ],
+          "thunderClose": "WTH-THUNDER-DIST",
+          "thunderDist": "WTH-THUNDER-DIST"
+        }
+      },
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps"
+    },
+    "santas-workshop": {
+      "slug": "santas-workshop",
+      "profileId": "santas-workshop-authored",
+      "mode": "paste",
+      "frameHalf": [
+        469.7,
+        312.7
+      ],
+      "enclosure": "indoor_windowed",
+      "allowBoardCanopy": false,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 0.45,
+      "conceptTintScale": 0.55,
+      "defaultPreset": "snowfall",
+      "allowed": [
+        "clear",
+        "snowfall",
+        "blizzard"
+      ],
+      "weights": [
+        0.2,
+        0.48,
+        0.32
+      ],
+      "lpfEnabled": true,
+      "lpfCutoffHz": 1400.0,
+      "anomalyVariant": "",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": false,
+      "waterBounds": [],
+      "windowSlots": [
+        {
+          "id": "santa-window-sw",
+          "loc": [
+            -425.0,
+            418.0,
+            48.0
+          ],
+          "extent": [
+            105.0,
+            28.0,
+            52.0
+          ],
+          "facing": "S"
+        },
+        {
+          "id": "santa-window-s",
+          "loc": [
+            0.0,
+            424.0,
+            48.0
+          ],
+          "extent": [
+            105.0,
+            28.0,
+            52.0
+          ],
+          "facing": "S"
+        },
+        {
+          "id": "santa-window-se",
+          "loc": [
+            425.0,
+            418.0,
+            48.0
+          ],
+          "extent": [
+            105.0,
+            28.0,
+            52.0
+          ],
+          "facing": "S"
+        }
+      ],
+      "debrisColor": [
+        0.96,
+        0.98,
+        1.06
+      ],
+      "audioOverrides": {
+        "blizzard": {
+          "beds": [
+            "WTH-BLIZZARD-HOWL"
+          ]
+        }
+      }
+    },
+    "mcminnville-or": {
+      "slug": "mcminnville-or",
+      "profileId": "mcminnville-or-authored",
+      "mode": "paste",
+      "frameHalf": [
+        569.7,
+        401.0
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "overcast_breeze",
+      "allowed": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "anomaly"
+      ],
+      "weights": [
+        0.1,
+        0.25,
+        0.15,
+        0.15,
+        0.1,
+        0.25
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "ufo_ion_storm",
+      "hasWater": false,
+      "waterMode": "none",
+      "windAllowed": true,
+      "waterBounds": [],
+      "windowSlots": [],
+      "debrisColor": [
+        0.74,
+        0.86,
+        0.58
+      ],
+      "audioOverrides": {
+        "overcast_breeze": {
+          "beds": [
+            "WTH-WIND-BREEZE"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-HEAVY",
+            "WTH-WIND-STORM"
+          ]
+        }
+      },
+      "windDebrisSystem": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps"
+    },
+    "point-pleasant": {
+      "slug": "point-pleasant",
+      "profileId": "point-pleasant-authored",
+      "mode": "paste",
+      "frameHalf": [
+        569.7,
+        401.0
+      ],
+      "enclosure": "outdoor",
+      "allowBoardCanopy": true,
+      "allowPrecipitation": true,
+      "allowLightningFlash": true,
+      "lightningFlashScale": 1.0,
+      "conceptTintScale": 1.0,
+      "defaultPreset": "heavy_fog",
+      "allowed": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "anomaly"
+      ],
+      "weights": [
+        0.13,
+        0.15,
+        0.18,
+        0.32,
+        0.22
+      ],
+      "lpfEnabled": false,
+      "lpfCutoffHz": 0.0,
+      "anomalyVariant": "mothman_crimson",
+      "hasWater": true,
+      "waterMode": "river",
+      "windAllowed": true,
+      "waterBounds": [
+        {
+          "id": "pp-ohio-sw",
+          "center": [
+            -500.0,
+            492.0,
+            10.0
+          ],
+          "extent": [
+            190.0,
+            54.0
+          ]
+        },
+        {
+          "id": "pp-ohio-s",
+          "center": [
+            -5.0,
+            492.0,
+            10.0
+          ],
+          "extent": [
+            215.0,
+            54.0
+          ]
+        },
+        {
+          "id": "pp-ohio-se",
+          "center": [
+            500.0,
+            492.0,
+            10.0
+          ],
+          "extent": [
+            190.0,
+            54.0
+          ]
+        }
+      ],
+      "windowSlots": [],
+      "debrisColor": [
+        0.76,
+        0.72,
+        0.64
+      ],
+      "audioOverrides": {
+        "light_rain": {
+          "beds": [
+            "WTH-RAIN-WATER"
+          ]
+        },
+        "thunderstorm": {
+          "beds": [
+            "WTH-RAIN-HEAVY",
+            "WTH-WIND-STORM"
+          ],
+          "thunderClose": "WTH-THUNDER-CLOSE",
+          "thunderDist": "WTH-THUNDER-DIST"
+        },
+        "heavy_fog": {
+          "beds": [
+            "WTH-FOG-LOW"
+          ]
+        }
+      }
+    }
+  }
+}

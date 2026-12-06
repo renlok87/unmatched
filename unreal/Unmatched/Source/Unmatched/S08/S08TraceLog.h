@@ -9,6 +9,10 @@ class UNMATCHED_API FS08Trace {
 public:
   static void Open();
   static void Write(const FString& Line);
+  /** BUG-LIVE-09: forces an immediate flush of buffered trace handles to the OS. */
+  static void Flush();
+  /** BUG-LIVE-09: true for error/lifecycle/capture/audio-stop markers that bypass the 250 ms flush buffer. */
+  static bool IsCriticalLine(const FString& Line);
   static void Close();
   /** VS-1 HB-09: true between Open and Close - a line computed before the game mode opened the trace waits for it. */
   static bool IsOpen() { return bOpen; }

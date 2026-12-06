@@ -474,3 +474,183 @@ describe('TBUG-017: saveState conditional updateMany eliminates redundant full-J
     expect(gameStateUpsert).not.toHaveBeenCalled();
   });
 });
+
+describe('BUG-LIVE-02 & BUG-LIVE-03: VS_AI concurrent resolveCombat & pendingEffects race', () => {
+  const makePostCombatState = (seq: number, lastCombatSeq: number): GameState =>
+    ({
+      gameId: 'g-race',
+      sequenceNumber: seq,
+      phase: GamePhase.ACTION_MANEUVER,
+      turnCount: 2,
+      currentTurnPlayerId: 'human',
+      players: [
+        { userId: 'human', heroId: 'h1', health: 10, maxHealth: 10, fighterIds: ['f1'], isAlive: true },
+        { userId: 'ai', heroId: 'h2', health: 10, maxHealth: 10, fighterIds: ['f2'], isAlive: true },
+      ],
+      fighters: [
+        {
+          id: 'f1',
+          ownerId: 'human',
+          heroId: 'h1',
+          name: 'H1',
+          type: FighterType.HERO,
+          health: 10,
+          maxHealth: 10,
+          movement: 2,
+          position: { x: 0, y: 0 },
+          effects: [],
+          hasSidekick: false,
+        },
+        {
+          id: 'f2',
+          ownerId: 'ai',
+          heroId: 'h2',
+          name: 'H2',
+          type: FighterType.HERO,
+          health: 10,
+          maxHealth: 10,
+          movement: 2,
+          position: { x: 1, y: 0 },
+          effects: [],
+          hasSidekick: false,
+        },
+      ],
+      decks: { human: { cards: [], drawPile: [] }, ai: { cards: [], drawPile: [] } },
+      handZones: { human: { cards: [], maxSize: 7 }, ai: { cards: [], maxSize: 7 } },
+      discardPiles: { human: [], ai: [] },
+      boardState: createEmptyBoardState(2, 2),
+      metadata: {
+        lastActionAt: new Date(),
+        lastActionBy: 'ai',
+        version: seq,
+        actionsRemaining: 1,
+        lastCombat: {
+          n: 1,
+          seq: lastCombatSeq,
+          attackerFighterId: 'f2',
+          targetFighterId: 'f1',
+          attackerPlayerId: 'ai',
+          defenderPlayerId: 'human',
+          attackerCardId: 'c-atk::0',
+          defenderCardId: 'c-def::0',
+          finalAttack: 3,
+          finalDefense: 2,
+          defenderDamage: 1,
+          attackerWon: true,
+          attackerCardCancelled: false,
+          defenderCardCancelled: false,
+          appliedEffects: [],
+        },
+      },
+    }) as GameState;
+
+  const mockGuardCtx = (userId: string, input: Record<string, unknown>) =>
+    ({
+      getArgByIndex: (idx: number) => (idx === 1 ? { input } : idx === 2 ? { req: { user: { id: userId } } } : undefined),
+      getHandler: () => ({}),
+    }) as any;
+
+  it('CombatResolveGuard allows verified stale-seq resolveCombat race through while rejecting illegal calls', async () => {
+    const state = makePostCombatState(11, 11);
+    const guard = new CombatResolveGuard({ loadState: jest.fn().mockResolvedValue(state) } as any);
+
+    // Verified race: client sent expectedSequenceNumber=10 while combat resolved at seq=11
+    await expect(
+      guard.canActivate(mockGuardCtx('human', { gameId: 'g-race', expectedSequenceNumber: 10 })),
+    ).resolves.toBe(true);
+
+    // Illegal: current seq (client already knows phase is ACTION_MANEUVER)
+    await expect(
+      guard.canActivate(mockGuardCtx('human', { gameId: 'g-race', expectedSequenceNumber: 11 })),
+    ).rejects.toThrow('Invalid phase for combat resolve. Current: ACTION_MANEUVER');
+
+    // Illegal: omitted expectedSequenceNumber outside combat
+    await expect(
+      guard.canActivate(mockGuardCtx('human', { gameId: 'g-race' })),
+    ).rejects.toThrow('Invalid phase for combat resolve. Current: ACTION_MANEUVER');
+
+    // Illegal: non-participant
+    await expect(
+      guard.canActivate(mockGuardCtx('outsider', { gameId: 'g-race', expectedSequenceNumber: 10 })),
+    ).rejects.toThrow('Invalid phase for combat resolve. Current: ACTION_MANEUVER');
+
+    // Illegal: no combat resolved after expectedSequenceNumber (lastCombat.seq === 8 <= 10)
+    const olderCombatGuard = new CombatResolveGuard({
+      loadState: jest.fn().mockResolvedValue(makePostCombatState(12, 8)),
+    } as any);
+    await expect(
+      olderCombatGuard.canActivate(mockGuardCtx('human', { gameId: 'g-race', expectedSequenceNumber: 10 })),
+    ).rejects.toThrow('Invalid phase for combat resolve. Current: ACTION_MANEUVER');
+  });
+
+  it('GameActionsResolver returns COMBAT_ALREADY_RESOLVED & PENDING_CHOICE_OPEN with 0 WARN in VS_AI, preserving WARN in PvP', async () => {
+    const makeResolver = (isVsAi: boolean, execResult: any) =>
+      new GameActionsResolver(
+        { loadState: jest.fn().mockResolvedValue(makePostCombatState(11, 11)) } as any,
+        {} as any,
+        { withLockOptions: jest.fn(async (_k: string, fn: () => Promise<any>) => fn()) } as any,
+        {} as any,
+        { executeResolveCombat: jest.fn().mockResolvedValue(execResult) } as any,
+        { maybeRunAiTurns: jest.fn(), isVsAiGame: jest.fn().mockResolvedValue(isVsAi) } as any,
+      );
+
+    // VS_AI COMBAT_ALREADY_RESOLVED -> 0 WARN, logged at debug
+    const vsAiResolved = makeResolver(true, {
+      success: false,
+      error: 'Combat has already been resolved',
+      code: 'COMBAT_ALREADY_RESOLVED',
+    });
+    const warn1 = jest.spyOn((vsAiResolved as any).logger, 'warn').mockImplementation(() => {});
+    const debug1 = jest.spyOn((vsAiResolved as any).logger, 'debug').mockImplementation(() => {});
+    let err1: unknown;
+    try {
+      await vsAiResolved.resolveCombat(
+        { gameId: 'g-race', expectedSequenceNumber: 10 },
+        { req: { user: { id: 'human' } } },
+      );
+    } catch (e) {
+      err1 = e;
+    }
+    expect(err1).toBeInstanceOf(GraphQLError);
+    expect((err1 as GraphQLError).extensions).toEqual({
+      code: 'BAD_USER_INPUT',
+      ruleCode: 'COMBAT_ALREADY_RESOLVED',
+    });
+    expect(warn1).not.toHaveBeenCalled();
+    expect(debug1).toHaveBeenCalledTimes(1);
+
+    // VS_AI PENDING_CHOICE_OPEN -> 0 WARN, logged at debug
+    const vsAiPending = makeResolver(true, {
+      success: false,
+      error: 'Resolve the pending choice first',
+      code: 'PENDING_CHOICE_OPEN',
+    });
+    const warn2 = jest.spyOn((vsAiPending as any).logger, 'warn').mockImplementation(() => {});
+    const debug2 = jest.spyOn((vsAiPending as any).logger, 'debug').mockImplementation(() => {});
+    let err2: unknown;
+    try {
+      await vsAiPending.resolveCombat({ gameId: 'g-race' }, { req: { user: { id: 'human' } } });
+    } catch (e) {
+      err2 = e;
+    }
+    expect(err2).toBeInstanceOf(GraphQLError);
+    expect((err2 as GraphQLError).extensions).toEqual({
+      code: 'BAD_USER_INPUT',
+      ruleCode: 'PENDING_CHOICE_OPEN',
+    });
+    expect(warn2).not.toHaveBeenCalled();
+    expect(debug2).toHaveBeenCalledTimes(1);
+
+    // Non-VS_AI (1v1 PvP) PENDING_CHOICE_OPEN -> keeps WARN
+    const pvpPending = makeResolver(false, {
+      success: false,
+      error: 'Resolve the pending choice first',
+      code: 'PENDING_CHOICE_OPEN',
+    });
+    const warn3 = jest.spyOn((pvpPending as any).logger, 'warn').mockImplementation(() => {});
+    await expect(
+      pvpPending.resolveCombat({ gameId: 'g-pvp' }, { req: { user: { id: 'human' } } }),
+    ).rejects.toBeInstanceOf(GraphQLError);
+    expect(warn3).toHaveBeenCalledTimes(1);
+  });
+});

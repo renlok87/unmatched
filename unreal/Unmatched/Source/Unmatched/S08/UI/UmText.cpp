@@ -91,7 +91,31 @@ const FSupplementalRow GSupplemental[] = {
     {EUmTable::Hud, TEXT("hud.pending.discard_boost"), TEXT("Choose cards to discard. Attack bonus +{n}"), TEXT("Выберите карты для сброса. Бонус к атаке +{n}")},
     {EUmTable::Hud, TEXT("hud.toast.option_rejected"), TEXT("Option rejected: {reason}"), TEXT("Вариант отклонён: {reason}")},
     {EUmTable::Hud, TEXT("hud.toast.pick_rejected"), TEXT("Choice rejected: {reason}"), TEXT("Выбор отклонён: {reason}")},
+    {EUmTable::Screens, TEXT("settings.graphics.weather"), TEXT("Board weather"), TEXT("Погода на доске")},
+    {EUmTable::Screens, TEXT("settings.graphics.weather.auto"), TEXT("Auto"), TEXT("Авто")},
+    {EUmTable::Screens, TEXT("settings.graphics.weather.clear"), TEXT("Clear"), TEXT("Ясно")},
+    {EUmTable::Screens, TEXT("settings.graphics.weather.off"), TEXT("Off"), TEXT("Выкл")},
+    {EUmTable::Screens, TEXT("settings.graphics.weather.note"), TEXT("Auto: full map weather · Clear: light breeze only · Off: disabled"), TEXT("Авто: вся погода · Ясно: только лёгкий ветер · Выкл: без эффектов")},
+    {EUmTable::Hud, TEXT("hud.pending.default_title"), TEXT("Effect choice"), TEXT("Выбор эффекта")},
+    {EUmTable::Hud, TEXT("hud.pending.boost.prompt"), TEXT("You may BOOST this card."), TEXT("Вы можете УСИЛИТЬ эту карту.")},
+    {EUmTable::Hud, TEXT("hud.pending.boost.attack"), TEXT("You may BOOST this attack."), TEXT("Вы можете УСИЛИТЬ эту атаку.")},
+    {EUmTable::Hud, TEXT("hud.pending.boost.defense"), TEXT("You may BOOST this defense."), TEXT("Вы можете УСИЛИТЬ эту защиту.")},
 };
+
+bool IsUiRussian() {
+  return FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName() != TEXT("en");
+}
+
+bool HasUnsupportedDisplayGlyph(const FString& Text) {
+  for (const TCHAR Ch : Text) {
+    const uint32 C = static_cast<uint32>(Ch);
+    if (C == 0x2694u || C == 0xFE0Fu || C == 0xFE0Eu || C == 0x200Du ||
+        (C >= 0xD800u && C <= 0xDFFFu) || C >= 0x10000u) {
+      return true;
+    }
+  }
+  return false;
+}
 
 const FSupplementalRow* FindSupplemental(EUmTable Table, const FString& Key) {
   for (const FSupplementalRow& Row : GSupplemental) {
@@ -174,6 +198,75 @@ FString HeroStatusText(const FString& Raw, bool bRu) {
   return Raw;
 }
 
+FString SanitizeDisplayGlyphs(const FString& Text, bool bRu) {
+  if (Text.IsEmpty() || !HasUnsupportedDisplayGlyph(Text)) return Text;
+  FString Out;
+  Out.Reserve(Text.Len() + 16);
+  const int32 Len = Text.Len();
+  auto SkipVariationSelectors = [&Text, Len](int32& Index) {
+    while (Index + 1 < Len) {
+      const uint32 Next = static_cast<uint32>(Text[Index + 1]);
+      if (Next == 0xFE0Fu || Next == 0xFE0Eu) {
+        ++Index;
+      } else {
+        break;
+      }
+    }
+  };
+  for (int32 I = 0; I < Len; ++I) {
+    const uint32 C = static_cast<uint32>(Text[I]);
+    uint32 CodePoint = C;
+    if (C >= 0xD800u && C <= 0xDBFFu && I + 1 < Len) {
+      const uint32 Low = static_cast<uint32>(Text[I + 1]);
+      if (Low >= 0xDC00u && Low <= 0xDFFFu) {
+        CodePoint = 0x10000u + (((C - 0xD800u) << 10) | (Low - 0xDC00u));
+        ++I;
+      } else {
+        continue;
+      }
+    } else if (C >= 0xD800u && C <= 0xDFFFu) {
+      continue;
+    }
+    if (CodePoint == 0x1F43Au) {  // 🐺 Wolf / Pelt
+      SkipVariationSelectors(I);
+      Out += bRu ? TEXT("[Шкура]") : TEXT("[Pelt]");
+    } else if (CodePoint == 0x1F339u) {  // 🌹 Rose / Wolfsbane
+      SkipVariationSelectors(I);
+      Out += bRu ? TEXT("[Аконит]") : TEXT("[Wolfsbane]");
+    } else if (CodePoint == 0x2694u) {  // ⚔ / ⚔️ Crossed Swords / Knife
+      SkipVariationSelectors(I);
+      Out += bRu ? TEXT("[Нож]") : TEXT("[Knife]");
+    } else if (CodePoint == 0x1F31Fu) {  // 🌟 Wild Basket
+      SkipVariationSelectors(I);
+      Out += bRu ? TEXT("[Корзинка]") : TEXT("[Wild]");
+    } else if (CodePoint == 0x1FA99u) {  // 🪙 Doubloon
+      SkipVariationSelectors(I);
+      Out += bRu ? TEXT("[Дублон]") : TEXT("[Doubloon]");
+    } else if (CodePoint == 0xFE0Fu || CodePoint == 0xFE0Eu || CodePoint == 0x200Du) {
+      continue;
+    } else if (CodePoint >= 0x10000u) {
+      // Strip any other unsupported SMP glyph so Slate never emits missing-glyph warnings.
+      SkipVariationSelectors(I);
+      if (Out.EndsWith(TEXT(" ")) && I + 1 < Len && Text[I + 1] == TEXT(' ')) {
+        ++I;
+      }
+      continue;
+    } else {
+      Out.AppendChar(static_cast<TCHAR>(CodePoint));
+    }
+  }
+  return Out;
+}
+
+FString SanitizeDisplayGlyphs(const FString& Text) { return SanitizeDisplayGlyphs(Text, IsUiRussian()); }
+
+FText SanitizeDisplayGlyphs(const FText& Text) {
+  if (Text.IsEmpty()) return Text;
+  const FString Raw = Text.ToString();
+  if (!HasUnsupportedDisplayGlyph(Raw)) return Text;
+  return FText::AsCultureInvariant(SanitizeDisplayGlyphs(Raw, IsUiRussian()));
+}
+
 FString Pseudo(const FString& Text) {
   // ВР-VS5-SC26-03 in the engine (ВР-VS7-45): "~" is about as wide as an average letter of Roboto, the brackets add the rest
   const int32 K = FMath::Max(1, FMath::CeilToInt(0.3f * Text.Len()));
@@ -225,7 +318,50 @@ FText Get(EUmTable Table, const FString& Key) {
 }
 
 FText Format(EUmTable Table, const FString& Key, const FFormatNamedArguments& Args) {
-  return FText::Format(FTextFormat(Get(Table, Key)), Args);
+  FText Out = FText::Format(FTextFormat(Get(Table, Key)), Args);
+  const bool bRu = IsUiRussian();
+  FString Str = Out.ToString();
+  bool bModified = false;
+
+  // BUG-LIVE-05: ms.pending.move in the baked string table omits the space unit («переместите до 2» -> «переместите до 2 ячеек»).
+  if (Table == EUmTable::Ms && Key == TEXT("ms.pending.move") && !IsPseudo()) {
+    if (const FFormatArgumentValue* NArg = Args.Find(TEXT("n"))) {
+      int32 N = 0;
+      bool bHasN = false;
+      if (NArg->GetType() == EFormatArgumentType::Int) {
+        N = static_cast<int32>(NArg->GetIntValue());
+        bHasN = true;
+      } else if (NArg->GetType() == EFormatArgumentType::UInt) {
+        N = static_cast<int32>(NArg->GetUIntValue());
+        bHasN = true;
+      } else if (NArg->GetType() == EFormatArgumentType::Text) {
+        const FString NStr = NArg->GetTextValue().ToString().TrimStartAndEnd();
+        if (NStr.IsNumeric()) {
+          N = FCString::Atoi(*NStr);
+          bHasN = true;
+        }
+      }
+      if (bHasN) {
+        const int32 AbsN = FMath::Abs(N);
+        if (bRu) {
+          if (!Str.Contains(TEXT("яче")) && !Str.Contains(TEXT("клет"))) {
+            Str += (AbsN % 10 == 1 && AbsN % 100 != 11) ? TEXT(" ячейки") : TEXT(" ячеек");
+            bModified = true;
+          }
+        } else if (!Str.Contains(TEXT("space"), ESearchCase::IgnoreCase)) {
+          Str += (AbsN == 1) ? TEXT(" space") : TEXT(" spaces");
+          bModified = true;
+        }
+      }
+    }
+  }
+
+  // BUG-LIVE-04: centrally sanitize unsupported SMP/emoji glyphs in formatted HUD text.
+  if (HasUnsupportedDisplayGlyph(Str)) {
+    Str = SanitizeDisplayGlyphs(Str, bRu);
+    bModified = true;
+  }
+  return bModified ? FText::AsCultureInvariant(Str) : Out;
 }
 
 bool SetUiLanguage(const FString& Culture) {

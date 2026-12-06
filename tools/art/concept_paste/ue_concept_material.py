@@ -84,7 +84,7 @@ MATERIAL_PATH = f"{ROOT}/{MATERIAL_NAME}"
 LUT_NAME = "T_ConceptPaste_InvTonemapLUT"
 LUT_PATH = f"{ROOT}/{LUT_NAME}"
 GRAPH_TAG = "EnvMapsGraphVersion"
-GRAPH_VERSION = "4"
+GRAPH_VERSION = "5"
 ANIM_MI_NAME = "MI_ConceptPaste_Anim"
 ANIM_MI_PATH = f"{ROOT}/{ANIM_MI_NAME}"
 NOISE_NAME = "T_ConceptPaste_Noise"
@@ -116,10 +116,13 @@ VECTORS = {
     # graph 4 (VS-5 EN-06): the anim channels
     "WindParams": (0.0, 0.0, 0.0, 0.0), "MistColor": (0.0, 0.0, 0.0, 0.0), "MistParams": (0.0, 0.0, 0.0, 220.0),
     **{f"LanternC0_{i}": (0.0, 0.0, 0.0, 0.0) for i in range(MAX_ANIM_LANTERNS)},
+    # graph 5 (weather): synced surround colour tint (identity 1,1,1,1)
+    "WeatherTint": (1.0, 1.0, 1.0, 1.0),
 }
 SCALARS = {"UseA": 0.0, "FeatherPx": 24.0, "AlphaWeight": 1.0, "OutsideKeep": 0.0, "GradeMode": 2.0, "GainLinear": 1.0,
            "EmissiveScale": 1.0, "Calib": 0.0, "CalibMax": CALIB_MAX, "FlowMaxZ": 1.0e6, "UseWater": 0.0, "FlowSea": 0.0,
            "Devignette": 0.0, "AnimTime": 0.0, "WindWavePx": 400.0,
+           "WeatherFlash": 0.0, "WeatherWetness": 0.0,
            **{f"LanternFlicker_{i}": 1.0 for i in range(MAX_ANIM_LANTERNS)}}
 INDEXED = tuple(f"LanternC0_{i}" for i in range(MAX_ANIM_LANTERNS)) + tuple(
     f"LanternFlicker_{i}" for i in range(MAX_ANIM_LANTERNS))
@@ -133,7 +136,7 @@ _LANTERN_LINES = "\n".join(
     f"    {{ float2 dl = c0 - LanternC0_{i}.xy; float w = saturate((LanternC0_{i}.z - length(dl)) / max(0.2 * LanternC0_{i}.z, 1e-3)); "
     f"fs += w * (LanternFlicker_{i} - 1.0); ws += w; }}" for i in range(MAX_ANIM_LANTERNS))
 
-CONCEPT_HLSL = """// ENV-MAPS P7 M_ConceptPaste graph 4 (tools/art/concept_paste/ue_concept_material.py).
+CONCEPT_HLSL = """// ENV-MAPS P7 M_ConceptPaste graph 5 (tools/art/concept_paste/ue_concept_material.py).
 // C++ mirror: S08ConceptPaste::ShaderSample (S08ConceptPaste.cpp) - keep both in step.
 float3 d = WP - CamPos.xyz;
 float z = dot(d, CamForward.xyz);
@@ -201,8 +204,15 @@ float4 m = Texture2DSample(Mask, MaskSampler, saturate(uvB));
 float wA = UseA * saturate(min(inA.x, inA.y) / max(FeatherPx, 1e-3)) * m.g;
 float3 col = lerp(b.rgb, a.rgb, wA);
 if (UseAnimS > 0.5) {
-  // lanterns, then the ground mist: lerp(colour, MistColor, B x opacity x noise 0.4..1 panned in C0 px)
+  // lanterns
   col *= lg;
+}
+// graph 5 (weather): synced surround modulation before mist & grade (identity at Tint=1, Flash=0, Wetness=0)
+col = lerp(col, pow(max(col, 1e-4), 1.08) * 0.94, saturate(WeatherWetness) * 0.5);
+col *= WeatherTint.rgb;
+col += col * clamp(WeatherFlash, 0.0, 0.35) * float3(0.85, 0.92, 1.15);
+if (UseAnimS > 0.5) {
+  // ground mist: lerp(colour, MistColor, B x opacity x noise 0.4..1 panned in C0 px)
   float nz = 0.4 + 0.6 * Texture2DSample(MistNoise, MistNoiseSampler, (c0 + MistParams.yz * AnimTime) / max(MistParams.w, 1.0)).r;
   col = lerp(col, MistColor.rgb, saturate(am.b * MistParams.x * nz));
 }
@@ -611,6 +621,28 @@ def check() -> tuple[dict, list[str]]:
     report["lutRoundTripMax"] = round(lut_err, 5)
     if lut_err > 0.01:
         errors.append(f"LUT from a synthetic ACES ramp misses by {lut_err:.4f} (display)")
+    # graph 5 (weather): verify identity at default parameter values (WeatherTint=(1,1,1,1), Flash=0, Wetness=0)
+    wt = VECTORS.get("WeatherTint")
+    wf = SCALARS.get("WeatherFlash")
+    ww = SCALARS.get("WeatherWetness")
+    if wt != (1.0, 1.0, 1.0, 1.0) or wf != 0.0 or ww != 0.0:
+        errors.append(f"graph 5 weather defaults must be identity: tint={wt} flash={wf} wetness={ww}")
+    else:
+        w_err = 0.0
+        wet_k = max(0.0, min(1.0, ww)) * 0.5
+        fl_k = max(0.0, min(0.35, wf))
+        fl_rgb = (0.85, 0.92, 1.15)
+        for sample in ((0.0, 0.0, 0.0), (0.18, 0.42, 0.77), (0.95, 0.50, 0.12), (1.0, 1.0, 1.0)):
+            for i in range(3):
+                c0 = sample[i]
+                wet = (max(c0, 1e-4) ** 1.08) * 0.94
+                c1 = c0 + (wet - c0) * wet_k
+                c1 *= wt[i]
+                c1 += c1 * fl_k * fl_rgb[i]
+                w_err = max(w_err, abs(c1 - c0))
+        report["weatherDefaultIdentityMax"] = w_err
+        if w_err > 0.0:
+            errors.append(f"graph 5 weather defaults are not exact identity: max diff {w_err}")
     return report, errors
 
 

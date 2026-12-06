@@ -8,6 +8,7 @@
 import { Injectable, CanActivate, ExecutionContext, BadRequestException } from '@nestjs/common';
 import { GamePhase } from '../dto';
 import { GameStateService } from '../game-state.service';
+import { isAlreadyResolvedCombatRace } from '../../game-engine/services/action-handlers/combat-action.handler';
 
 /**
  * Опции для проверки очереди хода
@@ -258,16 +259,21 @@ export class CombatResolveGuard extends GameTurnGuard {
     // Загружаем состояние игры
     const state = await this.gameStateService.loadState(gameId);
 
-    // Проверяем фазу
+    // Проверяем фазу и наличие боя; для верифицированной гонки уже завершённого боя
+    // (BUG-LIVE-02: stale expectedSequenceNumber + lastCombat.seq > expectedSequenceNumber + участник)
+    // пропускаем запрос в резолвер под Redis-лок для чистого COMBAT_ALREADY_RESOLVED без WARN.
     const allowedPhases = [GamePhase.COMBAT, GamePhase.COMBAT_RESOLVE];
-    if (!allowedPhases.includes(state.phase)) {
-      throw new BadRequestException(
-        `Invalid phase for combat resolve. Current: ${state.phase}`,
-      );
-    }
-
+    const inCombatPhase = allowedPhases.includes(state.phase);
     const combatInfo = state.metadata.combatInfo;
-    if (!combatInfo) {
+    if (!inCombatPhase || !combatInfo) {
+      if (isAlreadyResolvedCombatRace(state, userId, input?.expectedSequenceNumber)) {
+        return true;
+      }
+      if (!inCombatPhase) {
+        throw new BadRequestException(
+          `Invalid phase for combat resolve. Current: ${state.phase}`,
+        );
+      }
       throw new BadRequestException('No combat in progress');
     }
 

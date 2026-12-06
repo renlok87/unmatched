@@ -126,8 +126,8 @@ bool FUmScreensPauseModelTest::RunTest(const FString& Parameters) {
   }
   for (const FUmSettingRowModel& R : Game) TestFalse(TEXT("no shake row"), R.Key == FName(TEXT("shake")));
   const TArray<FUmSettingRowModel> Gfx = UmPause::Rows(M, EUmPauseTab::Graphics);
-  TestEqual(TEXT("graphics: quality, window mode and resolution"), Gfx.Num(), 3);
-  if (Gfx.Num() == 3) {
+  TestEqual(TEXT("graphics: quality, window mode, resolution and weather"), Gfx.Num(), 4);
+  if (Gfx.Num() == 4) {
     TestEqual(TEXT("«Высокое» selected"), Gfx[0].Selected, 0);
     TestEqual(TEXT("the values 2 / 1 / 0"), FString::Join(Gfx[0].ChipValues, TEXT(",")), FString(TEXT("2,1,0")));
     TestEqual(TEXT("the note"), Gfx[0].Note.ToString(), FString(TEXT("Масштаб экрана 100 % и лимит 60 кадров/с не меняются")));
@@ -135,6 +135,9 @@ bool FUmScreensPauseModelTest::RunTest(const FString& Parameters) {
     TestEqual(TEXT("three window modes"), Gfx[1].ChipValues.Num(), 3);
     TestEqual(TEXT("resolution row"), Gfx[2].Key, FName(TEXT("resolution")));
     TestTrue(TEXT("current resolution is selectable"), Gfx[2].Selected >= 0);
+    TestEqual(TEXT("weather row"), Gfx[3].Key, FName(TEXT("weather")));
+    TestEqual(TEXT("weather auto selected"), Gfx[3].Selected, 0);
+    TestEqual(TEXT("weather values auto/clear/off"), FString::Join(Gfx[3].ChipValues, TEXT(",")), FString(TEXT("auto,clear,off")));
   }
   // ---- the modal cap of 04 §1.8
   TestEqual(TEXT("1080p cap 800"), UmPause::MaxModalHSu(FVector2D(1920.0, 1080.0), false), 800.0f);
@@ -168,6 +171,17 @@ bool FUmScreensPauseModelTest::RunTest(const FString& Parameters) {
   TestEqual(TEXT("flag pseudo"), US08UserSettings::ResolveLanguage(TEXT("en"), TEXT("-S08Lang=pseudo")), FString(TEXT("pseudo")));
   TestEqual(TEXT("bad flag keeps the saved"), US08UserSettings::ResolveLanguage(TEXT("en"), TEXT("-S08Lang=xx")), FString(TEXT("en")));
   TestEqual(TEXT("unknown saved -> ru"), US08UserSettings::NormalizeLanguage(TEXT("fr")), FString(TEXT("ru")));
+  // ---- board weather setting (auto | clear | off)
+  TestEqual(TEXT("weather default auto"), Probe->WeatherMode, FString(TEXT("auto")));
+  TestTrue(TEXT("weather=clear"), Probe->ApplySetting(TEXT("weather"), TEXT("CLEAR"), Error) && Probe->WeatherMode == TEXT("clear"));
+  TestTrue(TEXT("weather=off"), Probe->ApplySetting(TEXT("weather"), TEXT("off"), Error) && Probe->WeatherMode == TEXT("off"));
+  TestFalse(TEXT("weather=storm refused"), Probe->ApplySetting(TEXT("weather"), TEXT("storm"), Error));
+  TestEqual(TEXT("describe weather"), Probe->DescribeWeather(), FString(TEXT("weather=off")));
+  TestFalse(TEXT("Describe keeps its text (no weather)"), Probe->Describe().Contains(TEXT("weather")));
+  Probe->SetToDefaults();
+  TestEqual(TEXT("defaults: weather auto"), Probe->WeatherMode, FString(TEXT("auto")));
+  TestEqual(TEXT("ResolveWeatherMode CLI -S08Weather=off"), US08UserSettings::ResolveWeatherMode(TEXT("auto"), TEXT("-S08Weather=off")), FString(TEXT("off")));
+  TestEqual(TEXT("ResolveWeatherMode unknown -> auto"), US08UserSettings::NormalizeWeatherMode(TEXT("rain")), FString(TEXT("auto")));
   // no MarkAsGarbage: in the full S08+S09+S10 run it raced an engine writer thread (MTAccessDetector ensure); the GC
   // takes the transient probe
   return true;
@@ -307,6 +321,11 @@ bool FUmScreensPauseTreeTest::RunTest(const FString& Parameters) {
       if (Index >= 0) R->SimulateChip(Index);
       TestEqual(TEXT("resolution commit"), Commits.Last(), FString(TEXT("resolution=2560x1440")));
     } else AddError(TEXT("resolution row missing"));
+    if (UUmSettingRow* R = P->FindRow(TEXT("weather"))) {
+      TestEqual(TEXT("weather «Авто»"), R->GetValueText(), FString(TEXT("Авто")));
+      R->SimulateChip(2);
+      TestEqual(TEXT("weather commit"), Commits.Last(), FString(TEXT("weather=off")));
+    } else AddError(TEXT("weather row missing"));
     TestTrue(TEXT("Esc = «Продолжить»"), P->HandleEscape() && Continues == 1);
     // ---- the canvases: every row fits, the footer stays visible, the rows scroll where they must
     struct FCanvas {

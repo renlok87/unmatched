@@ -5,7 +5,9 @@
 #include "S08FighterActor.h"
 #include "S08Render.h"
 #include "S08TraceLog.h"
+#include "Async/Async.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Containers/Queue.h"
 #include "Dom/JsonObject.h"
 #include "Dom/JsonValue.h"
 #include "Engine/Engine.h"
@@ -14,18 +16,29 @@
 #include "Engine/World.h"
 #include "Framework/Application/SlateApplication.h"
 #include "GameFramework/PlayerController.h"
+#include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
+#include "HAL/PlatformProcess.h"
+#include "HAL/PlatformTime.h"
 #include "ImageUtils.h"
 #include "InputCoreTypes.h"
 #include "InputKeyEventArgs.h"
 #include "Misc/CommandLine.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Modules/ModuleManager.h"
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
+#include "Templates/Atomic.h"
 #include "UnrealClient.h"
 #include "Widgets/Layout/SConstraintCanvas.h"
 #include "Widgets/SViewport.h"
+
+/** BUG-LIVE-09: thread-safe state shared between Game Thread and ThreadPool PNG/SHA-256 workers. */
+struct FS08AsyncScreenshotState {
+  TAtomic<int32> PendingCount{0};
+  TQueue<FString, EQueueMode::Mpsc> CompletedLines;
+};
 
 // ---- GD-032/033 backend-less packaged probe --------------------------------
 // Proves the Slate HUD actually RENDERS in a packaged client: drives the
@@ -493,6 +506,7 @@ void AS08FlowGameMode::RunS09HudProbe() {
         bCancelled ? 1 : 0, bCancelled ? TEXT("PASS") : TEXT("FAIL")));
     FS08Trace::Write(
         TEXT("S09PROBE mouse-click path: MANUAL-OPEN (no real cursor hit-test in the packaged probe)"));
+    DrainPendingScreenshotWrites();
     FS08Trace::Close();
     FGenericPlatformMisc::RequestExit(false);
   }
@@ -657,33 +671,89 @@ void AS08FlowGameMode::CaptureEvidenceShot(const FString& BasePath) {
   }
 }
 
+void AS08FlowGameMode::FlushCompletedScreenshotLines() {
+  check(IsInGameThread());
+  if (!AsyncScreenshotState.IsValid()) return;
+  FString Line;
+  while (AsyncScreenshotState->CompletedLines.Dequeue(Line)) {
+    TraceLines.Add(Line);
+    FS08Trace::Write(Line);
+  }
+}
+
+void AS08FlowGameMode::DrainPendingScreenshotWrites() {
+  check(IsInGameThread());
+  if (!AsyncScreenshotState.IsValid()) return;
+  const double Deadline = FPlatformTime::Seconds() + 15.0;
+  while (AsyncScreenshotState->PendingCount.Load() > 0 && FPlatformTime::Seconds() < Deadline) {
+    FlushCompletedScreenshotLines();
+    FPlatformProcess::Sleep(0.002f);
+  }
+  FlushCompletedScreenshotLines();
+}
+
 void AS08FlowGameMode::HandleScreenshotCaptured(int32 Width, int32 Height, const TArray<FColor>& Colors) {
   // The engine calls this INSTEAD of writing the PNG (GameViewportClient.cpp ProcessScreenShots: a bound delegate
-  // receives the pixels, alpha forced to 255). Save them to the requested path and write the provenance line:
-  // sha256 over the raw pixel bytes in memory order B,G,R,A (FColor on little-endian Windows).
+  // receives the pixels, alpha forced to 255). BUG-LIVE-09: offload SHA-256 + PNG compression + atomic disk write
+  // to ThreadPool so the Game Thread never suffers 300-400 ms screenshot hitches.
   const FString Path = ArtHud.PendingCapturePath;
   const uint64 RequestFrame = ArtHud.PendingCaptureRequestFrame;
+  const uint64 CapturedFrame = GFrameCounter;
   ArtHud.PendingCapturePath.Reset();
   if (ArtHud.CaptureHitchT0Ms < 0) ArtHud.CaptureHitchT0Ms = NowMs();  // VC C4: the next tick writes SHOT hitch
   ArtHud.CaptureHitchFile = Path.IsEmpty() ? FString(TEXT("-")) : FPaths::GetCleanFilename(Path);
-  const FString Sha = S08Sha256Hex(reinterpret_cast<const uint8*>(Colors.GetData()),
-                                   static_cast<int64>(Colors.Num()) * static_cast<int64>(sizeof(FColor)));
-  bool bSaved = false;
-  if (!Path.IsEmpty() && Colors.Num() == Width * Height) {
-    TArray64<uint8> Png;
-    FImageUtils::PNGCompressImageArray(Width, Height, Colors, Png);
-    bSaved = Png.Num() > 0 && FFileHelper::SaveArrayToFile(Png, *Path);
+
+  // Pre-load ImageWrapper on GameThread if BeginPlay was bypassed (no-op once already loaded).
+  if (!FModuleManager::Get().IsModuleLoaded(TEXT("ImageWrapper"))) {
+    FModuleManager::Get().LoadModule(TEXT("ImageWrapper"));
   }
-  const FString Line = FString::Printf(TEXT("SHOT captured file=%s frame=%llu px=%dx%d sha256=%s order=BGRA saved=%d"),
-                                       Path.IsEmpty() ? TEXT("-") : *FPaths::GetCleanFilename(Path),
-                                       static_cast<unsigned long long>(GFrameCounter), Width, Height, *Sha,
-                                       bSaved ? 1 : 0);
-  TraceLines.Add(Line);
-  FS08Trace::Write(Line);
-  // W5b-R: the late SHOT section of THIS capture. FSlateApplication::TakeScreenshot has just painted the window for
-  // these pixels, so the cached widget geometry and the icon / tag / damage state are exactly what the PNG shows.
-  // A request whose capture slips to the next frame (T5.2 combat-result: the icon was hidden in between) got an
-  // end-of-frame section for the request frame already; this second section supersedes it (parsers take the last).
+
+  if (!AsyncScreenshotState.IsValid()) {
+    AsyncScreenshotState = MakeShared<FS08AsyncScreenshotState>();
+  }
+  TSharedRef<FS08AsyncScreenshotState> State = AsyncScreenshotState.ToSharedRef();
+  ++State->PendingCount;
+
+  TArray<FColor> ColorsCopy = Colors;
+  TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
+
+  Async(EAsyncExecution::ThreadPool,
+        [WeakSelf, State, Path, Width, Height, CapturedFrame, ColorsCopy = MoveTemp(ColorsCopy)]() {
+          const FString Sha = S08Sha256Hex(reinterpret_cast<const uint8*>(ColorsCopy.GetData()),
+                                           static_cast<int64>(ColorsCopy.Num()) * static_cast<int64>(sizeof(FColor)));
+          bool bSaved = false;
+          if (!Path.IsEmpty() && ColorsCopy.Num() == Width * Height) {
+            TArray64<uint8> Png;
+            FImageUtils::PNGCompressImageArray(Width, Height, ColorsCopy, Png);
+            if (Png.Num() > 0) {
+              IFileManager::Get().MakeDirectory(*FPaths::GetPath(Path), true);
+              // Atomic write (.tmp -> rename) so FileExists pollers never observe a partial PNG.
+              const FString TmpPath =
+                  FString::Printf(TEXT("%s.%llu.tmp"), *Path, static_cast<unsigned long long>(CapturedFrame));
+              if (FFileHelper::SaveArrayToFile(Png, *TmpPath)) {
+                bSaved = IFileManager::Get().Move(*Path, *TmpPath, /*bReplace=*/true, /*bEvenIfReadOnly=*/true);
+                if (!bSaved) {
+                  IFileManager::Get().Delete(*TmpPath, false, true, true);
+                }
+              }
+            }
+          }
+          const FString Line = FString::Printf(
+              TEXT("SHOT captured file=%s frame=%llu px=%dx%d sha256=%s order=BGRA saved=%d"),
+              Path.IsEmpty() ? TEXT("-") : *FPaths::GetCleanFilename(Path),
+              static_cast<unsigned long long>(CapturedFrame), Width, Height, *Sha, bSaved ? 1 : 0);
+          // Enqueue BEFORE decrementing PendingCount (atomic release barrier) so DrainPendingScreenshotWrites
+          // always observes every completed line; marshal TraceLines/FS08Trace::Write strictly onto Game Thread.
+          State->CompletedLines.Enqueue(Line);
+          --State->PendingCount;
+          AsyncTask(ENamedThreads::GameThread, [WeakSelf]() {
+            if (AS08FlowGameMode* Self = WeakSelf.Get()) {
+              Self->FlushCompletedScreenshotLines();
+            }
+          });
+        });
+
+  // W5b-R: the late SHOT section of THIS capture stays on Game Thread so cached widget geometry matches the frame.
   if (!Path.IsEmpty()) {
     const FString File = FPaths::GetCleanFilename(Path);
     ArtHud.LateShots.RemoveAll([&File](const FS08ArtHudRuntime::FLateShot& S) { return S.File == File; });

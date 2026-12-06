@@ -2709,9 +2709,10 @@ static const TCHAR* PlaySchemeMutation =
     TEXT(" playScheme(input: { gameId: $gameId, cardId: $cardId }) {")
     TEXT(" state sequenceNumber phase turnCount currentTurnPlayerId } }");
 
+// BUG-LIVE-02: optional expectedSequenceNumber lets backend verify VS_AI resolveCombat races (COMBAT_ALREADY_RESOLVED).
 static const TCHAR* ResolveCombatMutation =
-    TEXT("mutation R($gameId: String!) {")
-    TEXT(" resolveCombat(input: { gameId: $gameId }) {")
+    TEXT("mutation R($gameId: String!, $expectedSequenceNumber: Int) {")
+    TEXT(" resolveCombat(input: { gameId: $gameId, expectedSequenceNumber: $expectedSequenceNumber }) {")
     TEXT(" state sequenceNumber phase turnCount currentTurnPlayerId } }");
 
 // SEL-01: expectedSequenceNumber = the seq the choice was shown at; the
@@ -2791,6 +2792,17 @@ bool FS08FlowController::RunCombatMutation(const FString& Tag, const TCHAR* Fiel
             // P2(8): a pending-head resolve holds until THAT head settles.
             EnterMutationRecovery(Tag + TEXT(" failed: outcome unknown"), PendingChoiceId,
                                   /*bPendingIsDiscard=*/false, GuardSeq);
+            return;
+          }
+          // BUG-LIVE-02 / BUG-LIVE-03: verified VS_AI resolveCombat race where AiTurnService already
+          // resolved combat or opened a combat pending choice before this HTTP request landed.
+          // Wait quietly for the already-arriving WS snapshot (no red toast, no RESOLVE failed).
+          if (Tag == TEXT("RESOLVE") && Errors.Num() > 0 &&
+              (Errors[0].RuleCode == TEXT("COMBAT_ALREADY_RESOLVED") ||
+               (IsVsAiRoom() && Errors[0].RuleCode == TEXT("PENDING_CHOICE_OPEN")))) {
+            Trace(Errors[0].RuleCode == TEXT("COMBAT_ALREADY_RESOLVED")
+                      ? TEXT("RESOLVE already resolved (awaiting WS snapshot)")
+                      : TEXT("RESOLVE deferred (pending choice open in VS_AI; awaiting WS snapshot)"));
             return;
           }
           Trace(Tag + TEXT(" failed: ") +
@@ -2941,6 +2953,7 @@ bool FS08FlowController::ResolveCombat() {
   }
   TSharedRef<FJsonObject> Variables = MakeShared<FJsonObject>();
   Variables->SetStringField(TEXT("gameId"), Room.GameId);
+  SetChoiceGuard(*Variables, SeqGuard);
   return RunCombatMutation(TEXT("RESOLVE"), TEXT("resolveCombat"), ResolveCombatMutation,
                            Variables);
 }

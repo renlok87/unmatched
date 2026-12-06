@@ -24,6 +24,7 @@ const TCHAR* S08LiveActionName(ES08LiveAction Action) {
     case ES08LiveAction::ArtView: return TEXT("artView");
     case ES08LiveAction::Hotspot: return TEXT("hotspot");
     case ES08LiveAction::AudioQa: return TEXT("audioqa");
+    case ES08LiveAction::Weather: return TEXT("weather");
     default: return TEXT("none");
   }
 }
@@ -107,7 +108,7 @@ bool FS08LiveCommand::Parse(const FString& Text, int32 FileSeq, FS08LiveCommand&
   for (ES08LiveAction A : {ES08LiveAction::Reload, ES08LiveAction::Shot, ES08LiveAction::State, ES08LiveAction::Quit,
                            ES08LiveAction::Tune, ES08LiveAction::TunerState, ES08LiveAction::TunerSave,
                            ES08LiveAction::TunerReset, ES08LiveAction::TunerPanel, ES08LiveAction::ArtView,
-                           ES08LiveAction::Hotspot, ES08LiveAction::AudioQa}) {
+                           ES08LiveAction::Hotspot, ES08LiveAction::AudioQa, ES08LiveAction::Weather}) {
     if (Action == S08LiveActionName(A)) Out.Action = A;
   }
   if (Out.Action == ES08LiveAction::None) {
@@ -194,6 +195,28 @@ bool FS08LiveCommand::Parse(const FString& Text, int32 FileSeq, FS08LiveCommand&
       OutErrors.Add(TEXT("audioqa: 'out' must be an absolute .wav path"));
     }
     LiveNumber(Root, TEXT("duration"), 0.5f, 15.0f, Out.AudioQaDurationS, OutErrors);
+  }
+  if (Out.Action == ES08LiveAction::Weather) {
+    LiveString(Root, TEXT("preset"), Out.WeatherPreset, OutErrors);
+    Out.WeatherPreset = Out.WeatherPreset.TrimStartAndEnd().ToLower();
+    LiveNumber(Root, TEXT("intensity"), 0.0f, 1.5f, Out.WeatherIntensity, OutErrors);
+    LiveNumber(Root, TEXT("flash"), 0.0f, 0.35f, Out.WeatherFlash, OutErrors);
+    LiveBool(Root, TEXT("instant"), Out.bWeatherInstant, OutErrors);
+    auto ParseBoolOrInt01 = [&](const TCHAR* Field, int32& Slot) {
+      if (!Root->HasField(Field)) return;
+      const TSharedPtr<FJsonValue> V = Root->TryGetField(Field);
+      if (V.IsValid() && V->Type == EJson::Boolean) {
+        Slot = V->AsBool() ? 1 : 0;
+      } else {
+        LiveInt(Root, Field, 0, 1, Slot, OutErrors);
+      }
+    };
+    ParseBoolOrInt01(TEXT("reducedMotion"), Out.WeatherReducedMotion);
+    ParseBoolOrInt01(TEXT("finalStand"), Out.WeatherFinalStand);
+    if (Out.WeatherPreset.IsEmpty() && Out.WeatherIntensity < 0.0f && Out.WeatherFlash < 0.0f &&
+        Out.WeatherReducedMotion < 0 && Out.WeatherFinalStand < 0) {
+      OutErrors.Add(TEXT("weather: 'preset' (or another weather override field) is required"));
+    }
   }
   if (Out.Action == ES08LiveAction::Reload) {
     LiveString(Root, TEXT("profiles"), Out.ProfilesPath, OutErrors);

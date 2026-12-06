@@ -144,10 +144,40 @@ bool FUmCardMediaRegistryTest::RunTest(const FString&) {
   TestNotNull(TEXT("Bigfoot RU card scan"), UmCardMedia::FindCard(TEXT("bigfoot"), TEXT("larger-than-life"), TEXT("ru")));
   TestNotNull(TEXT("Ancient Leshen RU card scan"), UmCardMedia::FindCard(TEXT("ancient-leshen"), TEXT("command-the-forest"), TEXT("ru")));
   TestNotNull(TEXT("Angel RU card scan"), UmCardMedia::FindCard(TEXT("angel"), TEXT("angelus-scourge-of-europe"), TEXT("ru")));
-  const FUmCardMediaEntry* AliEnglish = UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("ali-shuffle"), TEXT("ru"));
-  const FUmCardMediaEntry* AliRussian = UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("jab"), TEXT("ru"));
-  if (TestNotNull(TEXT("Ali Shuffle uses the EN scan"), AliEnglish)) TestEqual(TEXT("fallback lang"), AliEnglish->Lang, FString(TEXT("en")));
+  const FUmCardMediaEntry* AliShuffleRu = UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("ali-shuffle"), TEXT("ru"), false);
+  const FUmCardMediaEntry* AliRussian = UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("jab"), TEXT("ru"), false);
+  if (TestNotNull(TEXT("Ali Shuffle has a RU scan (BUG-LIVE-05)"), AliShuffleRu)) TestEqual(TEXT("Ali Shuffle lang"), AliShuffleRu->Lang, FString(TEXT("ru")));
   if (TestNotNull(TEXT("Jab has a RU scan"), AliRussian)) TestEqual(TEXT("preferred lang"), AliRussian->Lang, FString(TEXT("ru")));
+
+  // BUG-LIVE-05: 100% RU card face coverage across all 36 playable heroes (every EN card has a strict RU entry).
+  TSet<FString> EnCardKeys, RuCardKeys, EnHeroes, RuHeroes;
+  for (const FUmCardMediaEntry& E : Entries) {
+    if (E.Kind != TEXT("card")) continue;
+    FString HeroSlug, CardSlug;
+    if (!E.Key.Split(TEXT(":"), &HeroSlug, &CardSlug)) continue;
+    if (E.Lang == TEXT("en")) {
+      EnCardKeys.Add(E.Key);
+      EnHeroes.Add(HeroSlug);
+    } else if (E.Lang == TEXT("ru")) {
+      RuCardKeys.Add(E.Key);
+      RuHeroes.Add(HeroSlug);
+    }
+  }
+  TestTrue(TEXT("at least 36 playable heroes in card media registry"), EnHeroes.Num() >= 36);
+  TestEqual(TEXT("every hero has RU card coverage"), RuHeroes.Num(), EnHeroes.Num());
+  TestEqual(TEXT("100% RU card count matches EN card count"), RuCardKeys.Num(), EnCardKeys.Num());
+  int32 MissingRu = 0;
+  for (const FString& Key : EnCardKeys) {
+    FString HeroSlug, CardSlug;
+    if (Key.Split(TEXT(":"), &HeroSlug, &CardSlug)) {
+      const FUmCardMediaEntry* StrictRu = UmCardMedia::FindCard(HeroSlug, CardSlug, TEXT("ru"), false);
+      if (!StrictRu || StrictRu->Lang != TEXT("ru")) {
+        ++MissingRu;
+        AddError(FString::Printf(TEXT("missing strict RU card scan for %s"), *Key));
+      }
+    }
+  }
+  TestEqual(TEXT("0 cards missing strict RU scan"), MissingRu, 0);
 
   // A broken document is refused as a whole (never half-loaded).
   TArray<FUmCardMediaEntry> Bad;
@@ -263,17 +293,23 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmCardMediaStrictLangAndIndexTest,
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 bool FUmCardMediaStrictLangAndIndexTest::RunTest(const FString&) {
   UmCardMedia::ResetForTest();
-  // EN-only card: bAllowFallback=false returns nullptr for "ru", while default bAllowFallback=true falls back to "en".
-  TestNull(TEXT("Ali Shuffle has no RU scan when bAllowFallback=false"),
-           UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("ali-shuffle"), TEXT("ru"), false));
-  const FUmCardMediaEntry* FallbackEntry = UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("ali-shuffle"), TEXT("ru"), true);
-  if (TestNotNull(TEXT("Ali Shuffle falls back to EN when bAllowFallback=true"), FallbackEntry)) {
-    TestEqual(TEXT("fallback lang is en"), FallbackEntry->Lang, FString(TEXT("en")));
+  // BUG-LIVE-05: all 5 previously EN-only heroes (including Ali Shuffle) now resolve exact RU scans with bAllowFallback=false.
+  const FUmCardMediaEntry* StrictAliShuffle = UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("ali-shuffle"), TEXT("ru"), false);
+  if (TestNotNull(TEXT("Ali Shuffle has an exact RU scan"), StrictAliShuffle)) {
+    TestEqual(TEXT("Ali Shuffle strict lang is ru"), StrictAliShuffle->Lang, FString(TEXT("ru")));
+  }
+  const FUmCardMediaEntry* StrictBlackbeard = UmCardMedia::FindCard(TEXT("blackbeard"), TEXT("no-prey-no-pay"), TEXT("ru"), false);
+  if (TestNotNull(TEXT("Blackbeard No Prey, No Pay has an exact RU scan"), StrictBlackbeard)) {
+    TestEqual(TEXT("Blackbeard strict lang is ru"), StrictBlackbeard->Lang, FString(TEXT("ru")));
   }
   const FUmCardMediaEntry* StrictRu = UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("jab"), TEXT("ru"), false);
   if (TestNotNull(TEXT("Jab has an exact RU scan"), StrictRu)) {
     TestEqual(TEXT("strict lang is ru"), StrictRu->Lang, FString(TEXT("ru")));
   }
+  TestNull(TEXT("unknown card stays null when bAllowFallback=false"),
+           UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("nonexistent-card"), TEXT("ru"), false));
+  TestNull(TEXT("unsupported language returns null"),
+           UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("jab"), TEXT("de"), true));
   // Singular/plural sidekick portrait normalization via O(1) portrait index.
   TestNotNull(TEXT("shakespeare:actors resolves to portrait:shakespeare:actor"),
               UmCardMedia::FindPortrait(TEXT("shakespeare"), TEXT("actors")));
@@ -304,10 +340,17 @@ bool FUmCardMediaStrictLangAndIndexTest::RunTest(const FString&) {
                 FString(TEXT("loki:")) + TrickSlug);
     }
   }
-  TestNull(TEXT("strict ru without fallback stays null for EN-only Loki Trick"),
-           UmCardMedia::FindCard(TEXT("sun-wukong"), TEXT("trick-freyja-s-rescue"), TEXT("ru"), false));
-  TestNotNull(TEXT("en lookup resolves Loki Trick under sun-wukong"),
-              UmCardMedia::FindCard(TEXT("sun-wukong"), TEXT("trick-freyja-s-rescue"), TEXT("en"), false));
+  const FUmCardMediaEntry* StrictTrickRu =
+      UmCardMedia::FindCard(TEXT("sun-wukong"), TEXT("trick-freyja-s-rescue"), TEXT("ru"), false);
+  if (TestNotNull(TEXT("strict ru without fallback resolves RU Loki Trick under sun-wukong"), StrictTrickRu)) {
+    TestEqual(TEXT("strict Loki Trick lang is ru"), StrictTrickRu->Lang, FString(TEXT("ru")));
+    TestEqual(TEXT("strict Loki Trick key"), StrictTrickRu->Key, FString(TEXT("loki:trick-freyja-s-rescue")));
+  }
+  const FUmCardMediaEntry* TrickEn =
+      UmCardMedia::FindCard(TEXT("sun-wukong"), TEXT("trick-freyja-s-rescue"), TEXT("en"), false);
+  if (TestNotNull(TEXT("en lookup resolves Loki Trick under sun-wukong"), TrickEn)) {
+    TestEqual(TEXT("Loki Trick en lang"), TrickEn->Lang, FString(TEXT("en")));
+  }
   return true;
 }
 

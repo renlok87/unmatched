@@ -124,7 +124,7 @@ export async function handleCombatModifierEffect(ctx: EffectRunContext): Promise
         playerId,
         ...(effect.rageCost && { rageCost: effect.rageCost }),
         optional: true,
-        text: effect.text ?? 'You may BOOST this attack',
+        text: effect.text ?? 'Можете УСИЛИТЬ эту атаку',
       };
       const next: GameState = {
         ...state,

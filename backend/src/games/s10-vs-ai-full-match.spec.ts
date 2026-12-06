@@ -29,7 +29,14 @@ import { CombatResolverService } from '../game-engine/engine/combat-resolver.ser
 import { AdjacencyService } from '../game-engine/engine/adjacency.service';
 import { ValueModifierService } from '../game-engine/engine/value-modifier.service';
 import { HeroAbilityRegistry } from '../game-engine/abilities/hero-ability-registry';
-import { GamePhase } from '../game-engine/models';
+import { GamePhase, CardType, FighterType, createEmptyBoardState } from '../game-engine/models';
+import { GraphQLError } from 'graphql';
+import { GameActionsResolver } from './resolvers/game-actions.resolver';
+import { CombatResolveGuard } from './guards/game-turn.guard';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import { HERO_RU } from '../../prisma/fix-roster-ru';
+import { specialRosterEffects } from '../game-engine/effects/special-roster-effects';
 import { journalActionType } from './models/game-action.model';
 import { loadReplay, replayGame } from './replay/replay';
 import { DEFAULT_BOARD_ID } from './default-board';
@@ -304,4 +311,186 @@ describeLive('S10 GD-039: полный матч VS_AI на живых Postgres+R
     const final = await playMatch(gameId);
     await assertMatchInvariants(gameId, final);
   }, 240_000);
+});
+
+describe('S10 BUG-LIVE-02/03/04/05: VS_AI concurrent resolveCombat + RU roster localization invariants', () => {
+  it('concurrent Host + AI resolveCombat and pendingEffects pause produce 0 WARN and structured ruleCodes', async () => {
+    let saved: GameState = {
+      gameId: 's10-race-1',
+      sequenceNumber: 10,
+      phase: GamePhase.COMBAT_RESOLVE,
+      turnCount: 2,
+      currentTurnPlayerId: 'bot',
+      players: [
+        { userId: 'human', heroId: 'h1', health: 12, maxHealth: 12, fighterIds: ['f-human'], isAlive: true },
+        { userId: 'bot', heroId: 'h2', health: 12, maxHealth: 12, fighterIds: ['f-bot'], isAlive: true },
+      ],
+      fighters: [
+        {
+          id: 'f-human', ownerId: 'human', heroId: 'h1', name: 'Hero', type: FighterType.HERO,
+          health: 12, maxHealth: 12, movement: 2, position: { x: 2, y: 0 }, effects: [], hasSidekick: false,
+        },
+        {
+          id: 'f-bot', ownerId: 'bot', heroId: 'h2', name: 'Bot', type: FighterType.HERO,
+          health: 12, maxHealth: 12, movement: 2, position: { x: 3, y: 0 }, effects: [], hasSidekick: false,
+        },
+      ],
+      decks: { human: { cards: [], drawPile: [] }, bot: { cards: [], drawPile: [] } },
+      handZones: { human: { cards: [], maxSize: 7 }, bot: { cards: [], maxSize: 7 } },
+      discardPiles: {
+        human: [{
+          id: 'def::0', cardId: 'def', name: 'Def', nameEn: 'Def', nameRu: 'Защита',
+          cardType: CardType.DEFENSE, defenseValue: 2, effects: [],
+        }],
+        bot: [{
+          id: 'atk::0', cardId: 'atk', name: 'Atk', nameEn: 'Atk', nameRu: 'Атака',
+          cardType: CardType.ATTACK, attackValue: 4, effects: [],
+        }],
+      },
+      boardState: createEmptyBoardState(6, 2),
+      metadata: {
+        lastActionAt: new Date(),
+        lastActionBy: 'human',
+        version: 10,
+        actionsRemaining: 1,
+        combatInfo: {
+          attackerId: 'f-bot',
+          defenderId: 'human',
+          targetFighterId: 'f-human',
+          attackerCardId: 'atk::0',
+          defenderCardId: 'def::0',
+          attackValue: 4,
+          defenseValue: 2,
+          startedAt: new Date(Date.now() - 500),
+          timeoutAt: new Date(Date.now() + 10_000),
+        },
+      },
+    } as GameState;
+
+    const clone = (s: GameState): GameState =>
+      JSON.parse(JSON.stringify(s), (k, v) =>
+        k === 'timeoutAt' || k === 'startedAt' || k === 'lastActionAt' ? new Date(v as string) : v,
+      ) as GameState;
+
+    const stack = buildStack(
+      {
+        game: {
+          findUnique: jest.fn().mockResolvedValue({
+            mode: 'VS_AI',
+            opponentId: 'bot',
+            status: 'IN_PROGRESS',
+          }),
+        },
+      },
+      { getClient: () => ({}), setJsonex: jest.fn(), getJson: jest.fn(), del: jest.fn() } as any,
+    );
+    const stateService = {
+      loadState: jest.fn(async () => clone(saved)),
+      saveState: jest.fn(async (_id: string, st: GameState) => { saved = clone(st); }),
+      filterPrivateData: (st: GameState) => st,
+    };
+    const lock = { withLockOptions: jest.fn(async (_k: string, fn: () => Promise<any>) => fn()) };
+    const aiTurn = new AiTurnService(
+      {
+        game: {
+          findUnique: jest.fn().mockResolvedValue({
+            mode: 'VS_AI',
+            opponentId: 'bot',
+            status: 'IN_PROGRESS',
+          }),
+        },
+      } as any,
+      lock as any,
+      stateService as any,
+      { publishGameUpdate: jest.fn().mockResolvedValue(undefined) } as any,
+      stack.executor,
+      stack.decision,
+    );
+    const resolver = new GameActionsResolver(
+      stateService as any,
+      { publishGameUpdate: jest.fn().mockResolvedValue(undefined) } as any,
+      lock as any,
+      { scheduleAutoResolve: jest.fn(), cancelAutoResolve: jest.fn() } as any,
+      stack.executor,
+      aiTurn,
+    );
+    const guard = new CombatResolveGuard(stateService as any);
+    const resolverWarn = jest.spyOn((resolver as any).logger, 'warn').mockImplementation(() => {});
+    const aiWarn = jest.spyOn((aiTurn as any).logger, 'warn').mockImplementation(() => {});
+
+    // 1. AI resolves combat first (seq 10 -> 11+)
+    await aiTurn.maybeRunAiTurns('s10-race-1');
+    expect(saved.metadata.lastCombat?.seq).toBeGreaterThan(10);
+
+    // 2. Racing human resolveCombat with expectedSequenceNumber=10 passes guard and gets COMBAT_ALREADY_RESOLVED with 0 WARN
+    const guardCtx = {
+      getArgByIndex: (idx: number) =>
+        idx === 1
+          ? { input: { gameId: 's10-race-1', expectedSequenceNumber: 10 } }
+          : idx === 2
+            ? { req: { user: { id: 'human' } } }
+            : undefined,
+      getHandler: () => ({}),
+    } as any;
+    await expect(guard.canActivate(guardCtx)).resolves.toBe(true);
+
+    let caught: unknown;
+    try {
+      await resolver.resolveCombat(
+        { gameId: 's10-race-1', expectedSequenceNumber: 10 },
+        { req: { user: { id: 'human' } } },
+      );
+    } catch (e) {
+      caught = e;
+    }
+    expect(caught).toBeInstanceOf(GraphQLError);
+    expect((caught as GraphQLError).extensions).toEqual({
+      code: 'BAD_USER_INPUT',
+      ruleCode: 'COMBAT_ALREADY_RESOLVED',
+    });
+    expect(resolverWarn).not.toHaveBeenCalled();
+    expect(aiWarn).not.toHaveBeenCalled();
+  });
+
+  it('roster-cards-ru.json has 100% RU textRu coverage across all 36 UE5_READY heroes with 0 SMP emojis and unified Tesla/Golden Bat naming', () => {
+    const rosterPath = path.join(__dirname, '../../prisma/data/roster-cards-ru.json');
+    const rows = JSON.parse(fs.readFileSync(rosterPath, 'utf-8')) as Array<{
+      key: string;
+      nameRu: string;
+      textRu?: string;
+    }>;
+    expect(rows.length).toBe(449);
+    expect(Object.keys(HERO_RU)).toHaveLength(36);
+    expect(HERO_RU['Golden Bat']).toBe('Золотой Крылан');
+
+    const byKey = new Map(rows.map((r) => [r.key, r]));
+    // Key BUG-LIVE-04 & BUG-LIVE-05 fixes
+    expect(byKey.get('sinbad:regroup')?.textRu).toContain('ПОСЛЕ БОЯ:');
+    expect(byKey.get('blackbeard:no-prey-no-pay')?.textRu).toContain('УСИЛИТЬ');
+    expect(byKey.get('nikola-tesla:intense-experimentation')?.nameRu).toBe('Интенсивные исследования');
+    expect(byKey.get('little-red:never-leave-the-path')?.nameRu).toBe('Не сходи с тропы [Шкура]');
+    expect(byKey.get('little-red:never-leave-the-path')?.textRu).toContain('[Шкура]');
+    expect(byKey.get('little-red:never-leave-the-path')?.textRu).toContain('[Аконит]');
+    expect(byKey.get('little-red:never-leave-the-path')?.textRu).toContain('[Нож]');
+
+    // Special roster effects use '-' separator so UE5 UmHudPending::SourceName matches catalog CardId
+    const teslaEffects = specialRosterEffects(
+      'nikola-tesla',
+      { id: 'card-tesla-ie', name: 'Intense Experimentation' },
+      [],
+    );
+    expect(teslaEffects[0]?.id).toMatch(/^card-tesla-ie-/);
+    expect(teslaEffects[0]?.text).toBe('Интенсивные исследования');
+
+    // Zero raw SMP emojis (> U+2600) and zero English combat headers across all 449 RU entries
+    const enLeak = /\b(AFTER COMBAT|DURING COMBAT|IMMEDIATELY|You may BOOST)\b/i;
+    for (const row of rows) {
+      expect(row.nameRu.trim().length).toBeGreaterThan(0);
+      expect(row.textRu).toBeDefined();
+      for (const ch of `${row.nameRu}${row.textRu ?? ''}`) {
+        expect(ch.codePointAt(0)!).toBeLessThanOrEqual(0x2600);
+      }
+      expect(enLeak.test(row.textRu ?? '')).toBe(false);
+    }
+  });
 });

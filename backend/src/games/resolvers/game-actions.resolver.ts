@@ -91,6 +91,11 @@ function createMutationResult(state: GameState, sequenceNumber?: number): GameMu
 @Resolver(() => GameMutationResult)
 export class GameActionsResolver {
   private readonly logger = new Logger(GameActionsResolver.name);
+  /** BUG-LIVE-02/03: benign VS_AI combat-resolve race codes logged at DEBUG instead of WARN. */
+  private static readonly VS_AI_QUIET_RESOLVE_CODES = new Set([
+    'COMBAT_ALREADY_RESOLVED',
+    'PENDING_CHOICE_OPEN',
+  ]);
 
   constructor(
     private readonly gameStateService: GameStateService,
@@ -101,6 +106,17 @@ export class GameActionsResolver {
     private readonly aiTurnService: AiTurnService,
   ) {}
 
+  private async isVsAiGame(gameId: string): Promise<boolean> {
+    if (typeof this.aiTurnService?.isVsAiGame !== 'function') {
+      return false;
+    }
+    try {
+      return await this.aiTurnService.isVsAiGame(gameId);
+    } catch {
+      return false;
+    }
+  }
+
   /**
    * Обработка ошибок выполнения действия с логированием.
    * MS-T-06 (move-selection 04 §4.2): a rejection with a rule code becomes a
@@ -109,9 +125,18 @@ export class GameActionsResolver {
    * the message text is unchanged for old clients and the web. A rejection
    * without a code keeps the previous BadRequestException.
    */
-  private handleActionResult(result: { success: boolean; error?: string; code?: string }, actionName: string): void {
+  private handleActionResult(
+    result: { success: boolean; error?: string; code?: string },
+    actionName: string,
+    quietDebug = false,
+  ): void {
     if (!result.success) {
-      this.logger.warn(`${actionName} failed: ${result.error}${result.code ? ` [${result.code}]` : ''}`);
+      const logLine = `${actionName} failed: ${result.error}${result.code ? ` [${result.code}]` : ''}`;
+      if (quietDebug) {
+        this.logger.debug(logLine);
+      } else {
+        this.logger.warn(logLine);
+      }
       const message = result.error || `${actionName} failed`;
       if (result.code) {
         throw new GraphQLError(message, { extensions: { code: 'BAD_USER_INPUT', ruleCode: result.code } });
@@ -145,7 +170,11 @@ export class GameActionsResolver {
             const result = await executeGameCommand(this.actionExecutor, command, state);
 
             if (!result.success) {
-              this.handleActionResult(result, actionName);
+              const quietDebug =
+                actionName === 'resolveCombat' &&
+                Boolean(result.code && GameActionsResolver.VS_AI_QUIET_RESOLVE_CODES.has(result.code)) &&
+                (await this.isVsAiGame(dto.gameId));
+              this.handleActionResult(result, actionName, quietDebug);
             }
 
             // SEL-07: сохранить → дедлайн боя → разослать. Отказ saveState —

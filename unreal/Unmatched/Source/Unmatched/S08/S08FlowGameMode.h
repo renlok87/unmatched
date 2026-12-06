@@ -132,20 +132,33 @@ struct FS09AutoDraftTransitions {
   static constexpr float ResolveRetryIntervalSec = 1.5f;
   static constexpr float RateLimitBackoffSec = 3.0f;
   static constexpr float JoinerResolveStaggerSec = 0.5f;
+  // BUG-LIVE-02: VS_AI host yields primary resolveCombat to in-process server AiTurnService (watchdog only).
+  static constexpr float VsAiHostResolveStaggerSec = 0.75f;
 
   static bool TryAutoResolveCombat(const FString& CombatBudgetKey, float Elapsed, bool bIsJoiner,
                                    FS09AutoSendBudget& ResolveBudget, FString& StaggerKey,
-                                   float& StaggerUntilSec, float& BackoffUntilSec) {
+                                   float& StaggerUntilSec, float& BackoffUntilSec,
+                                   bool bVsAiRoom = false, bool bHasPendingChoice = false) {
+    // BUG-LIVE-03: never fire resolveCombat while a pending choice is open.
+    if (bHasPendingChoice) return false;
     ResolveBudget.Observe(CombatBudgetKey);
     if (ResolveBudget.Exhausted()) return false;
-    if (bIsJoiner && StaggerKey != CombatBudgetKey) {
+    const float StaggerSec = bVsAiRoom ? VsAiHostResolveStaggerSec
+                                       : (bIsJoiner ? JoinerResolveStaggerSec : 0.0f);
+    if (StaggerSec > 0.0f && StaggerKey != CombatBudgetKey) {
       StaggerKey = CombatBudgetKey;
-      StaggerUntilSec = Elapsed + JoinerResolveStaggerSec;
+      StaggerUntilSec = Elapsed + StaggerSec;
       return false;
     }
     if (Elapsed < StaggerUntilSec) return false;
     if (Elapsed < BackoffUntilSec) return false;
     return true;
+  }
+
+  /** BUG-LIVE-02 / BUG-LIVE-03: benign VS_AI race where server AI already resolved combat or paused on a pending choice. */
+  static bool IsBenignVsAiResolveRace(bool bVsAiRoom, const FString& RuleCode) {
+    return RuleCode == TEXT("COMBAT_ALREADY_RESOLVED") ||
+           (bVsAiRoom && RuleCode == TEXT("PENDING_CHOICE_OPEN"));
   }
 
   static void NoteAutoResolveDispatched(float Elapsed, FS09AutoSendBudget& ResolveBudget,
@@ -205,6 +218,12 @@ struct FS10AbortProofTransitions {
 };
 
 
+namespace S08GmAutoDrive {
+/** BUG-LIVE-01: one-cell maneuver step respecting directed MovementNeighbours with 0-boost pre-check / rollback. */
+UNMATCHED_API bool StepOneCell(FS09CommandUi& Ui, const FS08Snapshot& Snap, const FS08BoardModel& Board,
+                               const TArray<FS08BoardFighter>& Fighters, const FString& FighterId);
+}  // namespace S08GmAutoDrive
+
 UCLASS()
 class AS08FlowGameMode : public AGameModeBase {
   GENERATED_BODY()
@@ -238,6 +257,10 @@ public:
   void PlayHeroSelectSting(const FString& HeroName);
   /** Contract 2.3 (AUD-P0-26 / AUD-P1-28 / AUD-ARC-04): unified modal/overlay input gate. */
   bool HasModalInput() const;
+#if !UE_BUILD_SHIPPING
+  /** Live Weather Switcher console/UI dispatcher (`s08.Weather ...`, implemented in S08WeatherSwitcher.cpp). */
+  void ExecuteWeatherConsoleCommand(const TArray<FString>& Args, FString& OutReply);
+#endif
 
 private:
   void BuildUi();
@@ -453,8 +476,13 @@ private:
   void HandleEndFrame();
   void WriteArtHudLateLines(const FString& File, uint64 RequestFrame);
   /** UGameViewportClient::OnScreenshotCaptured: the engine hands the captured pixels to this delegate INSTEAD of
-   *  writing the file - it saves the PNG and writes "SHOT captured file= frame= px= sha256=" (pixel provenance). */
+   *  writing the file - offloads SHA-256 + PNG compression + atomic .tmp->rename to ThreadPool (BUG-LIVE-09). */
   void HandleScreenshotCaptured(int32 Width, int32 Height, const TArray<FColor>& Colors);
+  /** BUG-LIVE-09: drains completed async screenshot trace lines onto TraceLines + FS08Trace on the Game Thread. */
+  void FlushCompletedScreenshotLines();
+  /** BUG-LIVE-09: synchronously waits for all in-flight ThreadPool PNG/SHA-256 workers and flushes their trace lines
+   *  before FS08Trace::Close() / RequestExit / EndPlay so final PNGs (e.g. restore_auto.png) are never truncated. */
+  void DrainPendingScreenshotWrites();
   /** Viewport rect of a figure's on-screen box keyed by fighter id (alive fighters with a projection). */
   TMap<FString, FS08ScreenRect> FigureScreenRects() const;
   void ApplyWheel(int32 Direction, ES08InputSource Source);
@@ -614,8 +642,23 @@ private:
   bool bS09SlowDefenseTraced = false;
   // MS-T-16: the motion settings (US08UserSettings + flags, read at BeginPlay) and move pose parameters.
   FS08MotionSettings MoveMotion;
+  FString LastWeatherModeSetting;
   FDelegateHandle SettingsChangedHandle;
   void RefreshMotionSettings();
+  void TickBoardWeather(float DeltaSeconds);
+#if !UE_BUILD_SHIPPING
+  // In-Game Live Weather Switcher (F8 bar, s08.Weather console, -S08WeatherSweepDir automated sweep; S08WeatherSwitcher.cpp).
+  TSharedPtr<struct FS08WeatherSwitcherSession> WeatherSwitcher;
+  void InitWeatherSwitcher();
+  void TickWeatherSwitcher(float DeltaSeconds);
+  void ShutdownWeatherSwitcher();
+  void SetWeatherSwitcherVisible(bool bVisible);
+  void StartWeatherSweep(const FString& DirOverride);
+  void StopWeatherSweep(const TCHAR* Reason);
+  bool IsWeatherSweepActive() const;
+  bool IsCursorOverWeatherSwitcher(float ViewportX, float ViewportY) const;
+  void NotifyWeatherThunderSubtitleEmitted();
+#endif
   /** DE-025 (UI-ACC-013, SD-49): the combat animation multiplier - 0 none, 0.5 fast, 1 normal, 1.5 slow. */
   float CombatSpeedMul() const { return static_cast<float>(S08Motion::SpeedMul(MoveMotion.Speed)); }
   FS08MoveAnimParams MoveAnimParams;
@@ -685,6 +728,8 @@ private:
   FString LastTeamMappingLine;
   FDelegateHandle EndFrameHandle;
   FDelegateHandle ScreenshotCapturedHandle;
+  // BUG-LIVE-09: thread-safe shared state for background ThreadPool PNG compression & atomic writes.
+  TSharedPtr<struct FS08AsyncScreenshotState> AsyncScreenshotState;
   FString S09ShotDefensePath;
   FString S09ShotResolvePath;
   FString S09ShotResultPath;
@@ -1101,6 +1146,7 @@ private:
   void LiveTuneTuner(const struct FS08LiveCommand& Cmd, struct FS08LiveResult& Result);
   void LiveTuneArtView(const struct FS08LiveCommand& Cmd, struct FS08LiveResult& Result);
   void LiveTuneHotspot(const struct FS08LiveCommand& Cmd, struct FS08LiveResult& Result);
+  void LiveTuneWeather(const struct FS08LiveCommand& Cmd, struct FS08LiveResult& Result);
   void LiveTuneStartAudioQa();
   void LiveTuneAudioQaTick();
   void LiveTuneFinishAudioQa(bool bOk, const FString& Error);

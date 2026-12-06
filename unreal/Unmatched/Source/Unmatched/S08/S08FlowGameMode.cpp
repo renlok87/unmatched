@@ -25,6 +25,7 @@
 #include "Misc/App.h"
 #include "Misc/CommandLine.h"
 #include "Misc/CoreDelegates.h"
+#include "Modules/ModuleManager.h"
 #include "RenderTimer.h"
 #include "Styling/SlateTypes.h"
 #include "UnrealClient.h"
@@ -145,6 +146,12 @@ void AS08FlowGameMode::BeginPlay() {
   FlowOnErrorHandle = Flow->OnFlowError.AddLambda([WeakSelf](const FS08GraphQLError& Error) {
     AS08FlowGameMode* Self = WeakSelf.Get();
     if (!Self) return;
+    // BUG-LIVE-02 / BUG-LIVE-03: benign VS_AI resolveCombat race - wait silently for WS snapshot.
+    if (FS09AutoDraftTransitions::IsBenignVsAiResolveRace(Self->Flow.IsValid() && Self->Flow->IsVsAiRoom(),
+                                                          Error.RuleCode)) {
+      Self->RefreshHud();
+      return;
+    }
     Self->TraceLines.Add(TEXT("[error] ") + Error.Code + TEXT(": ") + Error.Message);
     // GD-038 (ACC-021): an expired session routes the player back to the
     // login screen - visible, no automatic retry anywhere.
@@ -226,6 +233,7 @@ void AS08FlowGameMode::BeginPlay() {
   MatchPresentation->PresentationCatchup.Configure(FS09CatchupConfig::Current());
   ArtHud.PendingTrace.Add(MatchPresentation->PresentationCatchup.GetConfig().TraceLine());
   SettingsChangedHandle = US08UserSettings::OnChanged.AddUObject(this, &AS08FlowGameMode::RefreshMotionSettings);
+  LastWeatherModeSetting = US08UserSettings::WeatherModeNow();
 
   BuildUi();
   // W5b-R: SHOT lines of the HUD layer at the END of the requesting frame (actual visibility + painted geometry) and
@@ -233,6 +241,8 @@ void AS08FlowGameMode::BeginPlay() {
   EndFrameHandle = FCoreDelegates::OnEndFrame.AddUObject(this, &AS08FlowGameMode::HandleEndFrame);
   ScreenshotCapturedHandle =
       UGameViewportClient::OnScreenshotCaptured().AddUObject(this, &AS08FlowGameMode::HandleScreenshotCaptured);
+  // BUG-LIVE-09: preload ImageWrapper DLL once at BeginPlay so the first screenshot capture never stalls ~250-400ms.
+  FModuleManager::Get().LoadModule(TEXT("ImageWrapper"));
 
 #if !UE_BUILD_SHIPPING
   // CLI: -S08Auto [-S08Create] [-S08HeroId=prisma-id]
@@ -340,6 +350,9 @@ void AS08FlowGameMode::BeginPlay() {
   FS08Trace::Open();
   for (const FString& Line : ArtHud.PendingTrace) FS08Trace::Write(Line);
   ArtHud.PendingTrace.Reset();
+#if !UE_BUILD_SHIPPING
+  InitWeatherSwitcher();
+#endif
   // W4-A: -S08RenderPreset=High (bench + evidence scripts) puts every sg.*
   // group on the acceptance reference before the first measured frame.
   {
@@ -400,6 +413,15 @@ void AS08FlowGameMode::RefreshMotionSettings() {
   FS08Trace::Write(FString::Printf(TEXT("SETTINGS changed %s motionChanged=%d"),
                                    Settings ? *Settings->Describe() : TEXT("missing"), Now == MoveMotion ? 0 : 1));
   ApplyAudioSettings(false);  // DE-032: the volumes apply at once (`CUE audio … applied=change`)
+  const FString WeatherNow = US08UserSettings::WeatherModeNow();
+  if (WeatherNow != LastWeatherModeSetting) {
+    LastWeatherModeSetting = WeatherNow;
+    FS08Trace::Write(FString::Printf(TEXT("SETTINGS weather=%s source=runtime"), *WeatherNow));
+    if (BoardActor) {
+      BoardActor->RefreshWeatherFromSettings();
+      if (!bBench) TickBoardWeather(0.0f);
+    }
+  }
   if (Now == MoveMotion) return;
   MoveMotion = Now;
   if (Flow) Flow->SetMoveMotion(MoveMotion);
@@ -412,6 +434,7 @@ void AS08FlowGameMode::RefreshMotionSettings() {
 void AS08FlowGameMode::Tick(float DeltaSeconds) {
   Super::Tick(DeltaSeconds);
   Elapsed += DeltaSeconds;
+  FlushCompletedScreenshotLines();
   if (ArtHud.CaptureHitchT0Ms >= 0) {  // VC C4 (ВР-VC-21): the frame after a capture - its stall, game clock
     FS08Trace::Write(FString::Printf(TEXT("SHOT hitch file=%s t0=%lld t1=%lld ms=%lld"), *ArtHud.CaptureHitchFile,
                                      static_cast<long long>(ArtHud.CaptureHitchT0Ms), static_cast<long long>(NowMs()),
@@ -597,6 +620,10 @@ void AS08FlowGameMode::Tick(float DeltaSeconds) {
       }
     }
   }
+#if !UE_BUILD_SHIPPING
+  TickWeatherSwitcher(DeltaSeconds);
+#endif
+  TickBoardWeather(DeltaSeconds);
   if (!bBenchMovePose) TickStepSounds();  // DE-032: the step sound in the frame its edge starts
   TickAudioRuntime();  // AU-S4: hits of the frame, delayed sounds, music gains, VO end, subtitles, ambience
   TryMoveSkip();
@@ -780,6 +807,10 @@ void AS08FlowGameMode::Tick(float DeltaSeconds) {
         }
       }
     }
+    DrainPendingScreenshotWrites();
+    if (AudioDirector) {
+      AudioDirector->StopAudioRecording(TEXT("auto-exit"), NowMs());
+    }
     FS08Trace::Close();
     FGenericPlatformMisc::RequestExit(false);
   }
@@ -787,6 +818,10 @@ void AS08FlowGameMode::Tick(float DeltaSeconds) {
 
 void AS08FlowGameMode::EndPlay(const EEndPlayReason::Type Reason) {
   // AUD-P0-18: remove viewport Slate widgets and clear BoardActor / tuner / global state before teardown.
+  DrainPendingScreenshotWrites();
+#if !UE_BUILD_SHIPPING
+  ShutdownWeatherSwitcher();
+#endif
   ArtTunerEnd();
   if (BoardActor) {
     BoardActor->SetMoveDraftViewProvider(nullptr);

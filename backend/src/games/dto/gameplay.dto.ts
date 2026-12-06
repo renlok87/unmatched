@@ -369,6 +369,17 @@ export class ResolveCombatDto {
   @Field(() => String)
   @IsNotEmpty()
   gameId: string;
+
+  /**
+   * BUG-LIVE-02: optional client-known sequenceNumber when resolveCombat was requested.
+   * Allows the server to distinguish a concurrent VS_AI already-resolved combat race
+   * (COMBAT_ALREADY_RESOLVED) from an illegal out-of-combat call.
+   */
+  @Field(() => Int, { nullable: true })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  expectedSequenceNumber?: number;
 }
 
 /**

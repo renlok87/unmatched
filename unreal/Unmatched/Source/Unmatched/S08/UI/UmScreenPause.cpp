@@ -168,6 +168,18 @@ TArray<FUmSettingRowModel> Rows(const FUmPauseModel& M, EUmPauseTab Tab) {
       }
       if (M.WindowMode == 1) Resolution.Note = S(TEXT("settings.graphics.resolution.desktop"));
       Out.Add(MoveTemp(Resolution));
+      FUmSettingRowModel Weather = Chips(TEXT("weather"), TEXT("settings.graphics.weather"),
+                                         {{TEXT("settings.graphics.weather.auto"), TEXT("auto")},
+                                          {TEXT("settings.graphics.weather.clear"), TEXT("clear")},
+                                          {TEXT("settings.graphics.weather.off"), TEXT("off")}},
+                                         M.WeatherMode);
+      Weather.Note = UmText::Has(EUmTable::Screens, TEXT("settings.graphics.weather.note"))
+                         ? S(TEXT("settings.graphics.weather.note"))
+                         : FText::AsCultureInvariant(
+                               M.Language == TEXT("en")
+                                   ? TEXT("Auto: full map weather · Clear: light breeze only · Off: disabled")
+                                   : TEXT("Авто: вся погода · Ясно: только лёгкий ветер · Выкл: без эффектов"));
+      Out.Add(MoveTemp(Weather));
       break;
     }
   }

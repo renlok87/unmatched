@@ -1,12 +1,11 @@
 /**
  * Русские названия и тексты карт ростера всех 36 игровых героев UE-клиента — идемпотентно.
  *
- * - Медуза и Король Артур: nameRu + textRu сняты с русских сканов
- *   scraped-data/derived/ue-media-v1/cards/<hero>/<card>.ru.png.
- * - Остальные 34 игровых героя ростера: nameRu (точные русские названия карт для
- *   баннеров боя, журнала и инспектора; textRu сохраняется нетронутым, если не задан).
+ * - Все 36 игровых героев UE-клиента: полные nameRu + textRu (без сырых SMP-эмодзи
+ *   и англицизмов; у Красной Шапочки — канонические [Шкура]/[Аконит]/[Нож]/[Корзинка],
+ *   при этом Card.name/nameEn/text/effect* не изменяются ради парсера корзинки).
  * - Заодно обновляет Hero.nameRu для всех 36 игровых героев в соответствии с
- *   unreal/Unmatched/Config/Cards/S08FighterNames.json.
+ *   unreal/Unmatched/Config/Cards/S08FighterNames.json и печатными RU-картами.
  *
  * Источник данных: prisma/data/roster-cards-ru.json
  * (ключ <hero-slug>:<card-slug>, slug = nameEn в kebab-case).
@@ -41,7 +40,7 @@ export const HERO_RU: Record<string, string> = {
   Chupacabra: 'Чупакабра',
   'Dr. Jill Trent': 'Доктор Джилл Трент',
   Dracula: 'Дракула',
-  'Golden Bat': 'Золотая Летучая Мышь',
+  'Golden Bat': 'Золотой Крылан',
   Hamlet: 'Гамлет',
   'Harry Houdini': 'Гарри Гудини',
   'Invisible Man': 'Человек-невидимка',
@@ -113,9 +112,11 @@ async function main() {
   }
 }
 
-main()
-  .catch((e) => {
-    console.error(e);
-    process.exitCode = 1;
-  })
-  .finally(() => prisma.$disconnect());
+if (require.main === module) {
+  main()
+    .catch((e) => {
+      console.error(e);
+      process.exitCode = 1;
+    })
+    .finally(() => prisma.$disconnect());
+}

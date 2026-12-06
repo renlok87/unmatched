@@ -142,7 +142,19 @@ def test_roster_card_language_coverage_and_local_portraits():
         assert entry["src"] == [128, 128]
     ali_cards = {key for key, scan in cards if key.startswith("muhammad-ali:") and scan == "en"}
     assert len(ali_cards) == 13
-    assert {key for key, scan in cards if key.startswith("muhammad-ali:") and scan == "ru"} == {"muhammad-ali:jab"}
+    assert {key for key, scan in cards if key.startswith("muhammad-ali:") and scan == "ru"} == ali_cards
+    # BUG-LIVE-05: 100% RU card texture coverage across ALL 36 playable heroes (every EN card has a RU counterpart).
+    en_by_hero: dict[str, set[str]] = {}
+    ru_by_hero: dict[str, set[str]] = {}
+    for key, scan in cards:
+        hero = key.split(":", 1)[0]
+        if scan == "en":
+            en_by_hero.setdefault(hero, set()).add(key)
+        elif scan == "ru":
+            ru_by_hero.setdefault(hero, set()).add(key)
+    assert len(en_by_hero) == 36
+    for hero, en_keys in en_by_hero.items():
+        assert ru_by_hero.get(hero, set()) == en_keys, f"{hero}: missing RU card textures {sorted(en_keys - ru_by_hero.get(hero, set()))}"
     for key in ("portrait:sherlock-holmes:dr-watson", "portrait:sinbad:the-porter"):
         entry = next(e for e in ENTRIES if e["key"] == key)
         assert entry["src"][0] == entry["src"][1]

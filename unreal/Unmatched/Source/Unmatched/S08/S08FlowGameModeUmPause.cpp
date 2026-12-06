@@ -399,6 +399,7 @@ void AS08FlowGameMode::TickUmPause(const FString& Route) {
       M.bKeyChips = US08UserSettings::KeyHintsShown(M.KeyHints, Settings->CompletedMatches);
       M.AnimSpeed = S08Motion::SpeedName(Settings->GetSavedMotion().Speed);
       M.bReducedMotion = Settings->bReducedMotion;
+      M.WeatherMode = US08UserSettings::WeatherModeNow();
     }
     M.Language = UmPsCulture();
     M.UiScaleMin = FMath::Min(Scale.Window.X, Scale.Window.Y) > 0 && FMath::Min(Scale.Window.X, Scale.Window.Y) < 1080 ? 100 : 75;  // ВР-62

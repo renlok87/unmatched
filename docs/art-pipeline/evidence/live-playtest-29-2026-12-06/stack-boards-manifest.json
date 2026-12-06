@@ -1,0 +1,2819 @@
+{
+  "schema": "unmatched.live-playtest-stack-manifest/1",
+  "generatedUtc": "2026-12-06T05:05:03Z",
+  "endpoint": "http://127.0.0.1:3000/graphql",
+  "wsEndpoint": "ws://127.0.0.1:3000/graphql",
+  "wsSubprotocol": "graphql-transport-ws",
+  "healthEndpoint": "http://127.0.0.1:3000/health/detail",
+  "services": {
+    "postgres": {
+      "container": "unmatched-postgres",
+      "host": "127.0.0.1",
+      "port": 5433,
+      "database": "unmatched",
+      "status": "healthy"
+    },
+    "redis": {
+      "container": "unmatched-redis",
+      "host": "127.0.0.1",
+      "port": 6379,
+      "status": "healthy"
+    },
+    "backend": {
+      "container": "unmatched-backend",
+      "host": "127.0.0.1",
+      "port": 3000,
+      "status": "healthy",
+      "distRebuiltUtc": "2026-12-06T05:05:03Z"
+    }
+  },
+  "demoUsers": {
+    "envFile": "backend/.env",
+    "syncCommand": "node tools/s09/ensure-demo-users.cjs",
+    "notes": "Passwords are stored only in gitignored backend/.env (never printed or committed). Pass to UE5 via per-process env vars S08_EMAIL, S08_PASSWORD, and optionally S08_ROOM_CODE.",
+    "host": {
+      "userId": "cmuhntivg0000wib0anhqyswc",
+      "email": "s09-gd034-host@test.local",
+      "username": "s09-gd034-host",
+      "emailEnvVar": "S09_DEMO_HOST_EMAIL",
+      "passwordEnvVar": "S09_DEMO_HOST_PASSWORD"
+    },
+    "joiner": {
+      "userId": "cmuhntiwu0001wib0z281rpa8",
+      "email": "s09-gd034-joiner@test.local",
+      "username": "s09-gd034-joiner",
+      "emailEnvVar": "S09_DEMO_JOINER_EMAIL",
+      "passwordEnvVar": "S09_DEMO_JOINER_PASSWORD"
+    },
+    "ueClientEnvVars": [
+      "S08_EMAIL",
+      "S08_PASSWORD",
+      "S08_ROOM_CODE"
+    ]
+  },
+  "graphqlNotes": {
+    "boardsSelection": "Use catalogBoards(limit: 200) (authenticated) for the 29 canonical topology boards with CUID boardIds (hasTopology=true). Public boards() returns the 29 legacy scraped grid rows.",
+    "rateLimitsPerMinute": {
+      "login": 10,
+      "createGame": 10,
+      "joinGame": 15,
+      "selectHero": 10,
+      "toggleReady": 20,
+      "startGame": 5,
+      "abortGame": 5,
+      "leaveGame": 10,
+      "maxActiveGamesPerUser": 5
+    },
+    "tip": "Reuse JWT access tokens (15m TTL) across map runs and call abortGame (or finish cleanly) after each map so active games stay at 0 and throttle limits are not tripped."
+  },
+  "verification": {
+    "seedVerifyCommand": "node node_modules/ts-node/dist/bin.js --transpile-only prisma/seed-env-map-boards.ts --verify --allow-main-dev-db",
+    "seedVerifyOk": true,
+    "totalWeatherProfileMaps": 29,
+    "playableTopologyBoards": 29,
+    "catalogBoardsTotal": 58,
+    "publicBoardsCount": 29,
+    "playableHeroesTotal": 70,
+    "ue5ReadyHeroesCount": 36,
+    "liveProbesVerified": [
+      "marmoreal",
+      "heorot",
+      "point-pleasant"
+    ],
+    "wsBarrierVerified": true,
+    "remainingActiveGamesForDemoUsers": 0
+  },
+  "boardsCount": 29,
+  "boards": [
+    {
+      "slug": "marmoreal",
+      "boardId": "c121b47f8d6eb28daccb76d05",
+      "boardName": "Marmoreal · original map",
+      "nameEn": "Marmoreal",
+      "nameRu": "Мармореаль",
+      "set": "battle-of-legends-volume-one",
+      "wave": "wave-1",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "7x6",
+      "spaceCount": 31,
+      "obstacleCount": 11,
+      "directedLinkCount": 84,
+      "edgeCount": 42,
+      "zoneCount": 8,
+      "zones": [
+        "blue",
+        "brown",
+        "gray",
+        "green",
+        "purple",
+        "red",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "3": "M03",
+        "4": "M11",
+        "1": "M13",
+        "2": "M31"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "heavy_fog",
+        "anomaly"
+      ]
+    },
+    {
+      "slug": "sarpedon",
+      "boardId": "c7fa64a26c29a0835f2383e63",
+      "boardName": "Sarpedon · original map",
+      "nameEn": "Sarpedon",
+      "nameRu": "Сарпедон",
+      "set": "battle-of-legends-volume-one",
+      "wave": "wave-1",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "9x6",
+      "spaceCount": 38,
+      "obstacleCount": 16,
+      "directedLinkCount": 122,
+      "edgeCount": 61,
+      "zoneCount": 6,
+      "zones": [
+        "blue",
+        "brown",
+        "green",
+        "purple",
+        "red",
+        "yellow"
+      ],
+      "startSpaces": {
+        "3": "S03",
+        "4": "S14",
+        "1": "S20",
+        "2": "S32"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "anomaly"
+      ]
+    },
+    {
+      "slug": "baskerville-manor",
+      "boardId": "c925f5c36344a7239262d4c44",
+      "boardName": "Baskerville Manor · authored map",
+      "nameEn": "Baskerville Manor",
+      "nameRu": "Баскервиль-холл",
+      "set": "cobble-and-fog",
+      "wave": "wave-1",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "secret-passages",
+      "lattice": "6x5",
+      "spaceCount": 26,
+      "obstacleCount": 4,
+      "directedLinkCount": 68,
+      "edgeCount": 34,
+      "zoneCount": 5,
+      "zones": [
+        "blue",
+        "brown",
+        "green",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "1": "B07",
+        "2": "B16"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "semi_open",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    {
+      "slug": "sherwood-forest",
+      "boardId": "c21e8cafc978d16d3f55accd4",
+      "boardName": "Sherwood Forest · authored map",
+      "nameEn": "Sherwood Forest",
+      "nameRu": "Шервудский лес",
+      "set": "robin-hood-vs-bigfoot",
+      "wave": "wave-1",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "6x5",
+      "spaceCount": 23,
+      "obstacleCount": 7,
+      "directedLinkCount": 64,
+      "edgeCount": 32,
+      "zoneCount": 4,
+      "zones": [
+        "brown",
+        "green",
+        "orange",
+        "yellow"
+      ],
+      "startSpaces": {
+        "1": "S04",
+        "2": "S23"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    {
+      "slug": "soho",
+      "boardId": "cc92745cc858c94223a24c9be",
+      "boardName": "Soho · authored map",
+      "nameEn": "Soho",
+      "nameRu": "Сохо",
+      "set": "cobble-and-fog",
+      "wave": "wave-1",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "secret-passages",
+      "lattice": "9x5",
+      "spaceCount": 29,
+      "obstacleCount": 16,
+      "directedLinkCount": 72,
+      "edgeCount": 36,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "brown",
+        "gray",
+        "green",
+        "orange",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "1": "SO01",
+        "2": "SO29"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    {
+      "slug": "azuchi-castle",
+      "boardId": "c35694c90dad4a499f4bfa0bd",
+      "boardName": "Azuchi Castle · authored map",
+      "nameEn": "Azuchi Castle",
+      "nameRu": "Замок Адзути",
+      "set": "suns-origin",
+      "wave": "wave-2",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "10x4",
+      "spaceCount": 31,
+      "obstacleCount": 9,
+      "directedLinkCount": 92,
+      "edgeCount": 46,
+      "zoneCount": 8,
+      "zones": [
+        "biege",
+        "brown",
+        "green",
+        "orange",
+        "purple",
+        "red",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "2": "AZ10",
+        "1": "AZ31"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "snowfall"
+      ]
+    },
+    {
+      "slug": "venice",
+      "boardId": "c30f1a914a8bd6df3a8f3d780",
+      "boardName": "Venice · authored map",
+      "nameEn": "Venice",
+      "nameRu": "Венеция",
+      "set": "battle-of-legends-volume-three",
+      "wave": "wave-2",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "8x5",
+      "spaceCount": 33,
+      "obstacleCount": 7,
+      "directedLinkCount": 88,
+      "edgeCount": 44,
+      "zoneCount": 8,
+      "zones": [
+        "blue",
+        "blue-dark",
+        "gray",
+        "green",
+        "orange",
+        "red",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "4": "VN03",
+        "1": "VN12",
+        "2": "VN21",
+        "3": "VN32"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    {
+      "slug": "globe-theatre",
+      "boardId": "c4afddd6965bc7dae56265d0b",
+      "boardName": "Globe Theatre · authored map",
+      "nameEn": "Globe Theatre",
+      "nameRu": "Театр «Глобус»",
+      "set": "slings-and-arrows",
+      "wave": "wave-2",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "9x5",
+      "spaceCount": 32,
+      "obstacleCount": 13,
+      "directedLinkCount": 98,
+      "edgeCount": 49,
+      "zoneCount": 10,
+      "zones": [
+        "blue",
+        "brown",
+        "brown-light",
+        "green",
+        "green-dark",
+        "green-light",
+        "orange",
+        "purple",
+        "red",
+        "violet"
+      ],
+      "startSpaces": {
+        "2": "GT02",
+        "3": "GT17",
+        "4": "GT20",
+        "1": "GT32"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "semi_open",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    {
+      "slug": "yukon",
+      "boardId": "c1cd2a658e5097ee3f0775de4",
+      "boardName": "Yukon · authored map",
+      "nameEn": "Yukon",
+      "nameRu": "Юкон",
+      "set": "robin-hood-vs-bigfoot",
+      "wave": "wave-2",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "9x6",
+      "spaceCount": 31,
+      "obstacleCount": 23,
+      "directedLinkCount": 78,
+      "edgeCount": 39,
+      "zoneCount": 7,
+      "zones": [
+        "brown",
+        "brown-ligt",
+        "gray",
+        "orange",
+        "red",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "2": "YK02",
+        "1": "YK25"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "snowfall",
+        "blizzard",
+        "heavy_fog"
+      ]
+    },
+    {
+      "slug": "yukon-1900",
+      "boardId": "c2ed90f6e580748190b8cc8c9",
+      "boardName": "Yukon 1900 · authored map",
+      "nameEn": "Yukon 1900",
+      "nameRu": "Юкон 1900",
+      "set": "robin-hood-vs-bigfoot",
+      "wave": "wave-2",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "9x6",
+      "spaceCount": 31,
+      "obstacleCount": 23,
+      "directedLinkCount": 82,
+      "edgeCount": 41,
+      "zoneCount": 7,
+      "zones": [
+        "brown",
+        "brown-ligt",
+        "gray",
+        "orange",
+        "red",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "2": "YK02",
+        "1": "YK25"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "snowfall",
+        "blizzard",
+        "heavy_fog"
+      ]
+    },
+    {
+      "slug": "heorot",
+      "boardId": "cc955ce4da46ae88f3039fbf2",
+      "boardName": "Heorot · authored map",
+      "nameEn": "Heorot",
+      "nameRu": "Хеорот",
+      "set": "little-red-riding-hood-vs-beowulf",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "doors",
+      "lattice": "9x5",
+      "spaceCount": 30,
+      "obstacleCount": 15,
+      "directedLinkCount": 102,
+      "edgeCount": 51,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "blue-dark",
+        "gray",
+        "gray-light",
+        "orange",
+        "red",
+        "yellow"
+      ],
+      "startSpaces": {
+        "2": "HE11",
+        "1": "HE15"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "semi_open",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "snowfall",
+        "blizzard"
+      ]
+    },
+    {
+      "slug": "hanging-gardens",
+      "boardId": "c71a64d31063a846ab0b4e4a7",
+      "boardName": "Hanging Gardens · authored map",
+      "nameEn": "Hanging Gardens",
+      "nameRu": "Висячие сады",
+      "set": "battle-of-legends-volume-two",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "high-ground",
+      "lattice": "8x5",
+      "spaceCount": 33,
+      "obstacleCount": 7,
+      "directedLinkCount": 98,
+      "edgeCount": 49,
+      "zoneCount": 8,
+      "zones": [
+        "blue",
+        "brown",
+        "gray",
+        "green",
+        "green-light",
+        "roze",
+        "yellow",
+        "yellow-light"
+      ],
+      "startSpaces": {
+        "1": "HG04",
+        "3": "HG08",
+        "4": "HG28",
+        "2": "HG31"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm"
+      ]
+    },
+    {
+      "slug": "king-solomons-mine",
+      "boardId": "cdbb1c285d98a45bf18b1ae53",
+      "boardName": "King Solomon's Mine · authored map",
+      "nameEn": "King Solomon's Mine",
+      "nameRu": "Копи царя Соломона",
+      "set": "houdini-vs-the-genie",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "secret-passages",
+      "lattice": "7x5",
+      "spaceCount": 29,
+      "obstacleCount": 6,
+      "directedLinkCount": 84,
+      "edgeCount": 42,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "brown",
+        "gold",
+        "gray",
+        "green",
+        "red",
+        "yellow"
+      ],
+      "startSpaces": {
+        "2": "KS07",
+        "1": "KS18"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "underground",
+      "allowedWeatherPresets": [
+        "clear",
+        "heavy_fog",
+        "thunderstorm",
+        "anomaly"
+      ]
+    },
+    {
+      "slug": "raptor-paddock",
+      "boardId": "c9c017740c89004fde863e5a0",
+      "boardName": "Raptor Paddock · authored map",
+      "nameEn": "Raptor Paddock",
+      "nameRu": "Загон велоцирапторов",
+      "set": "jurassic-park-ingen-vs-raptors",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "one-way-paths",
+      "lattice": "8x4",
+      "spaceCount": 28,
+      "obstacleCount": 4,
+      "directedLinkCount": 94,
+      "edgeCount": 47,
+      "zoneCount": 6,
+      "zones": [
+        "biege",
+        "blue",
+        "brown",
+        "gray",
+        "green",
+        "yellow"
+      ],
+      "startSpaces": {
+        "1": "RP07",
+        "2": "RP18"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    {
+      "slug": "t-rex-paddock",
+      "boardId": "c08f2d63bf8cee05f2fa22fed",
+      "boardName": "T. Rex Paddock · authored map",
+      "nameEn": "T. Rex Paddock",
+      "nameRu": "Загон тираннозавра",
+      "set": "jurassic-park-sattler-vs-trex",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "large-fighter",
+      "lattice": "7x5",
+      "spaceCount": 26,
+      "obstacleCount": 9,
+      "directedLinkCount": 76,
+      "edgeCount": 38,
+      "zoneCount": 6,
+      "zones": [
+        "blue",
+        "blue-green",
+        "gray",
+        "green",
+        "purple",
+        "yellow"
+      ],
+      "startSpaces": {
+        "1": "TR07",
+        "2": "TR17"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    {
+      "slug": "hells-kitchen",
+      "boardId": "cf2494bfb947a045ba63da0fb",
+      "boardName": "Hell's Kitchen · authored map",
+      "nameEn": "Hell's Kitchen",
+      "nameRu": "Адская кухня",
+      "set": "hells-kitchen",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "item-tokens",
+      "lattice": "8x5",
+      "spaceCount": 30,
+      "obstacleCount": 10,
+      "directedLinkCount": 90,
+      "edgeCount": 45,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "blue-light",
+        "brown",
+        "gray",
+        "green",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "3": "HK01",
+        "2": "HK05",
+        "1": "HK27",
+        "4": "HK30"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    {
+      "slug": "helicarrier",
+      "boardId": "c6a9f821ebd88d63ba48511b4",
+      "boardName": "Helicarrier · authored map",
+      "nameEn": "Helicarrier",
+      "nameRu": "Геликарриер",
+      "set": "for-king-and-country",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "item-tokens",
+      "lattice": "7x5",
+      "spaceCount": 29,
+      "obstacleCount": 6,
+      "directedLinkCount": 90,
+      "edgeCount": 45,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "brown",
+        "brown-light",
+        "green",
+        "orange",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "4": "HC04",
+        "1": "HC07",
+        "2": "HC13",
+        "3": "HC25"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    {
+      "slug": "navy-pier",
+      "boardId": "cccb4750967948a67d0844af4",
+      "boardName": "Navy Pier · authored map",
+      "nameEn": "Navy Pier",
+      "nameRu": "Военно-морской пирс",
+      "set": "teen-spirit",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "item-tokens",
+      "lattice": "9x4",
+      "spaceCount": 30,
+      "obstacleCount": 6,
+      "directedLinkCount": 90,
+      "edgeCount": 45,
+      "zoneCount": 6,
+      "zones": [
+        "blue",
+        "green",
+        "green-light",
+        "orange",
+        "purple",
+        "yellow"
+      ],
+      "startSpaces": {
+        "4": "NP07",
+        "1": "NP09",
+        "3": "NP25",
+        "2": "NP30"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "snowfall"
+      ]
+    },
+    {
+      "slug": "sanctum-sanctorum",
+      "boardId": "c5f355ec51a65c6c012e8daee",
+      "boardName": "Sanctum Sanctorum · authored map",
+      "nameEn": "Sanctum Sanctorum",
+      "nameRu": "Санктум Санкторум",
+      "set": "brains-and-brawn",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "item-tokens",
+      "lattice": "7x5",
+      "spaceCount": 29,
+      "obstacleCount": 6,
+      "directedLinkCount": 104,
+      "edgeCount": 52,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "brown",
+        "green",
+        "orange",
+        "red",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "4": "SS01",
+        "1": "SS06",
+        "3": "SS18",
+        "2": "SS20"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "indoor_windowed",
+      "allowedWeatherPresets": [
+        "clear",
+        "light_rain",
+        "thunderstorm",
+        "snowfall",
+        "anomaly"
+      ]
+    },
+    {
+      "slug": "the-raft",
+      "boardId": "c4e1586a7f743bbaa9b917586",
+      "boardName": "The Raft · authored map",
+      "nameEn": "The Raft",
+      "nameRu": "Рафт",
+      "set": "redemption-row",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "item-tokens",
+      "lattice": "7x5",
+      "spaceCount": 31,
+      "obstacleCount": 4,
+      "directedLinkCount": 90,
+      "edgeCount": 45,
+      "zoneCount": 8,
+      "zones": [
+        "blue",
+        "blue-dark",
+        "blue-light",
+        "brown",
+        "gray",
+        "green",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "3": "RF01",
+        "2": "RF13",
+        "1": "RF25",
+        "4": "RF31"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "semi_open",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "anomaly"
+      ]
+    },
+    {
+      "slug": "kaer-morhen",
+      "boardId": "c58b0368b09b9e53427c6b709",
+      "boardName": "Kaer Morhen · authored map",
+      "nameEn": "Kaer Morhen",
+      "nameRu": "Каэр Морхен",
+      "set": "the-witcher-steel-silver",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "one-way-paths",
+      "lattice": "7x6",
+      "spaceCount": 32,
+      "obstacleCount": 10,
+      "directedLinkCount": 122,
+      "edgeCount": 61,
+      "zoneCount": 8,
+      "zones": [
+        "blue-dark",
+        "blue-light",
+        "blue-medium",
+        "brown-dark",
+        "brown-light",
+        "gray",
+        "green",
+        "violet"
+      ],
+      "startSpaces": {
+        "1": "KM08",
+        "4": "KM11",
+        "2": "KM26",
+        "3": "KM27"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "snowfall",
+        "blizzard",
+        "heavy_fog",
+        "anomaly"
+      ]
+    },
+    {
+      "slug": "fayrlund-forest",
+      "boardId": "c917ff772c37a085a5235d04a",
+      "boardName": "Fayrlund Forest · authored map",
+      "nameEn": "Fayrlund Forest",
+      "nameRu": "Лес Фэйрлунд",
+      "set": "the-witcher-steel-silver",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "8x5",
+      "spaceCount": 30,
+      "obstacleCount": 10,
+      "directedLinkCount": 96,
+      "edgeCount": 48,
+      "zoneCount": 8,
+      "zones": [
+        "blue",
+        "brown-dark",
+        "brown-light",
+        "brown-medium",
+        "gray",
+        "green-dark",
+        "green-light",
+        "orange"
+      ],
+      "startSpaces": {
+        "4": "FF01",
+        "1": "FF11",
+        "3": "FF21",
+        "2": "FF25"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "heavy_fog",
+        "anomaly"
+      ]
+    },
+    {
+      "slug": "streets-of-novigrad",
+      "boardId": "c8c3eb8fb826f1c042ce76a22",
+      "boardName": "Streets of Novigrad · authored map",
+      "nameEn": "Streets of Novigrad",
+      "nameRu": "Улицы Новиграда",
+      "set": "the-witcher-realms-fall",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "9x5",
+      "spaceCount": 34,
+      "obstacleCount": 11,
+      "directedLinkCount": 116,
+      "edgeCount": 58,
+      "zoneCount": 8,
+      "zones": [
+        "blue",
+        "brown",
+        "gray",
+        "green-dark",
+        "green-light",
+        "orange",
+        "pink",
+        "yellow"
+      ],
+      "startSpaces": {
+        "1": "SN09",
+        "4": "SN21",
+        "3": "SN26",
+        "2": "SN34"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    {
+      "slug": "naglfar",
+      "boardId": "cea338b5e92a4fa19aed7d846",
+      "boardName": "Naglfar · authored map",
+      "nameEn": "Naglfar",
+      "nameRu": "Нагльфар",
+      "set": "the-witcher-realms-fall",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "deck-connectors",
+      "lattice": "9x5",
+      "spaceCount": 28,
+      "obstacleCount": 17,
+      "directedLinkCount": 78,
+      "edgeCount": 39,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "brown",
+        "green",
+        "pink",
+        "violet",
+        "white",
+        "yellow"
+      ],
+      "startSpaces": {
+        "3": "NG09",
+        "1": "NG13",
+        "2": "NG22",
+        "4": "NG26"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "snowfall",
+        "blizzard",
+        "heavy_fog",
+        "anomaly"
+      ]
+    },
+    {
+      "slug": "sunnydale-high",
+      "boardId": "cad1925510ba0beb4756ec753",
+      "boardName": "Sunnydale High · authored map",
+      "nameEn": "Sunnydale High",
+      "nameRu": "Школа Саннидейла",
+      "set": "buffy-the-vampire-slayer",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "9x7",
+      "spaceCount": 31,
+      "obstacleCount": 32,
+      "directedLinkCount": 90,
+      "edgeCount": 45,
+      "zoneCount": 6,
+      "zones": [
+        "gray",
+        "green",
+        "pink",
+        "red",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "3": "SH06",
+        "1": "SH09",
+        "4": "SH18",
+        "2": "SH26"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "anomaly"
+      ]
+    },
+    {
+      "slug": "the-bronze",
+      "boardId": "c1926fd99bb119fadc0db4fe1",
+      "boardName": "The Bronze · authored map",
+      "nameEn": "The Bronze",
+      "nameRu": "Клуб «Бронза»",
+      "set": "buffy-the-vampire-slayer",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "9x6",
+      "spaceCount": 35,
+      "obstacleCount": 19,
+      "directedLinkCount": 98,
+      "edgeCount": 49,
+      "zoneCount": 6,
+      "zones": [
+        "green",
+        "green-dark",
+        "pink",
+        "red",
+        "violet",
+        "violet-dark"
+      ],
+      "startSpaces": {
+        "1": "TB01",
+        "4": "TB10",
+        "2": "TB18",
+        "3": "TB32"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "indoor_windowed",
+      "allowedWeatherPresets": [
+        "clear",
+        "light_rain",
+        "thunderstorm",
+        "anomaly"
+      ]
+    },
+    {
+      "slug": "santas-workshop",
+      "boardId": "cd8d9dcf2c7165fa066ea4cc9",
+      "boardName": "Santa's Workshop · authored map",
+      "nameEn": "Santa's Workshop",
+      "nameRu": "Мастерская Санты",
+      "set": "battle-of-legends-volume-three",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "conveyor-belt+one-way-paths",
+      "lattice": "9x5",
+      "spaceCount": 34,
+      "obstacleCount": 11,
+      "directedLinkCount": 132,
+      "edgeCount": 66,
+      "zoneCount": 6,
+      "zones": [
+        "biege",
+        "blue",
+        "green-dark",
+        "green-light",
+        "red",
+        "yellow"
+      ],
+      "startSpaces": {
+        "2": "SW08",
+        "4": "SW12",
+        "3": "SW22",
+        "1": "SW27"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "indoor_windowed",
+      "allowedWeatherPresets": [
+        "clear",
+        "snowfall",
+        "blizzard"
+      ]
+    },
+    {
+      "slug": "mcminnville-or",
+      "boardId": "cb5918857c5d81b6533a7651a",
+      "boardName": "McMinnville OR · authored map",
+      "nameEn": "McMinnville OR",
+      "nameRu": "Макминнвилл, Орегон",
+      "set": "adventures-tales-to-amaze",
+      "wave": "wave-4",
+      "trayPreset": "T2-LG",
+      "maxPlayers": 4,
+      "isCoop": true,
+      "mechanicsSummary": "coop-alien-fields",
+      "lattice": "10x7",
+      "spaceCount": 42,
+      "obstacleCount": 28,
+      "directedLinkCount": 134,
+      "edgeCount": 67,
+      "zoneCount": 10,
+      "zones": [
+        "blue",
+        "brown",
+        "gray",
+        "gray-dark",
+        "green",
+        "green-light",
+        "orange",
+        "pink",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "1": "MC02",
+        "4": "MC06",
+        "5": "MC24",
+        "3": "MC27",
+        "2": "MC41"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "anomaly"
+      ]
+    },
+    {
+      "slug": "point-pleasant",
+      "boardId": "c5456e3876d2148c836d1fc1a",
+      "boardName": "Point Pleasant · authored map",
+      "nameEn": "Point Pleasant",
+      "nameRu": "Пойнт-Плезант",
+      "set": "adventures-tales-to-amaze",
+      "wave": "wave-4",
+      "trayPreset": "T2-LG",
+      "maxPlayers": 4,
+      "isCoop": true,
+      "mechanicsSummary": "coop-mothman-bridges",
+      "lattice": "10x6",
+      "spaceCount": 42,
+      "obstacleCount": 18,
+      "directedLinkCount": 142,
+      "edgeCount": 71,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "blue-light",
+        "brown",
+        "burgundy",
+        "gray",
+        "green",
+        "pink"
+      ],
+      "startSpaces": {
+        "1": "PP01",
+        "4": "PP08",
+        "5": "PP18",
+        "3": "PP36",
+        "2": "PP41"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "anomaly"
+      ]
+    }
+  ],
+  "boardsBySlug": {
+    "marmoreal": {
+      "slug": "marmoreal",
+      "boardId": "c121b47f8d6eb28daccb76d05",
+      "boardName": "Marmoreal · original map",
+      "nameEn": "Marmoreal",
+      "nameRu": "Мармореаль",
+      "set": "battle-of-legends-volume-one",
+      "wave": "wave-1",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "7x6",
+      "spaceCount": 31,
+      "obstacleCount": 11,
+      "directedLinkCount": 84,
+      "edgeCount": 42,
+      "zoneCount": 8,
+      "zones": [
+        "blue",
+        "brown",
+        "gray",
+        "green",
+        "purple",
+        "red",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "3": "M03",
+        "4": "M11",
+        "1": "M13",
+        "2": "M31"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "heavy_fog",
+        "anomaly"
+      ]
+    },
+    "sarpedon": {
+      "slug": "sarpedon",
+      "boardId": "c7fa64a26c29a0835f2383e63",
+      "boardName": "Sarpedon · original map",
+      "nameEn": "Sarpedon",
+      "nameRu": "Сарпедон",
+      "set": "battle-of-legends-volume-one",
+      "wave": "wave-1",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "9x6",
+      "spaceCount": 38,
+      "obstacleCount": 16,
+      "directedLinkCount": 122,
+      "edgeCount": 61,
+      "zoneCount": 6,
+      "zones": [
+        "blue",
+        "brown",
+        "green",
+        "purple",
+        "red",
+        "yellow"
+      ],
+      "startSpaces": {
+        "3": "S03",
+        "4": "S14",
+        "1": "S20",
+        "2": "S32"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "anomaly"
+      ]
+    },
+    "baskerville-manor": {
+      "slug": "baskerville-manor",
+      "boardId": "c925f5c36344a7239262d4c44",
+      "boardName": "Baskerville Manor · authored map",
+      "nameEn": "Baskerville Manor",
+      "nameRu": "Баскервиль-холл",
+      "set": "cobble-and-fog",
+      "wave": "wave-1",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "secret-passages",
+      "lattice": "6x5",
+      "spaceCount": 26,
+      "obstacleCount": 4,
+      "directedLinkCount": 68,
+      "edgeCount": 34,
+      "zoneCount": 5,
+      "zones": [
+        "blue",
+        "brown",
+        "green",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "1": "B07",
+        "2": "B16"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "semi_open",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    "sherwood-forest": {
+      "slug": "sherwood-forest",
+      "boardId": "c21e8cafc978d16d3f55accd4",
+      "boardName": "Sherwood Forest · authored map",
+      "nameEn": "Sherwood Forest",
+      "nameRu": "Шервудский лес",
+      "set": "robin-hood-vs-bigfoot",
+      "wave": "wave-1",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "6x5",
+      "spaceCount": 23,
+      "obstacleCount": 7,
+      "directedLinkCount": 64,
+      "edgeCount": 32,
+      "zoneCount": 4,
+      "zones": [
+        "brown",
+        "green",
+        "orange",
+        "yellow"
+      ],
+      "startSpaces": {
+        "1": "S04",
+        "2": "S23"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    "soho": {
+      "slug": "soho",
+      "boardId": "cc92745cc858c94223a24c9be",
+      "boardName": "Soho · authored map",
+      "nameEn": "Soho",
+      "nameRu": "Сохо",
+      "set": "cobble-and-fog",
+      "wave": "wave-1",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "secret-passages",
+      "lattice": "9x5",
+      "spaceCount": 29,
+      "obstacleCount": 16,
+      "directedLinkCount": 72,
+      "edgeCount": 36,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "brown",
+        "gray",
+        "green",
+        "orange",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "1": "SO01",
+        "2": "SO29"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    "azuchi-castle": {
+      "slug": "azuchi-castle",
+      "boardId": "c35694c90dad4a499f4bfa0bd",
+      "boardName": "Azuchi Castle · authored map",
+      "nameEn": "Azuchi Castle",
+      "nameRu": "Замок Адзути",
+      "set": "suns-origin",
+      "wave": "wave-2",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "10x4",
+      "spaceCount": 31,
+      "obstacleCount": 9,
+      "directedLinkCount": 92,
+      "edgeCount": 46,
+      "zoneCount": 8,
+      "zones": [
+        "biege",
+        "brown",
+        "green",
+        "orange",
+        "purple",
+        "red",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "2": "AZ10",
+        "1": "AZ31"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "snowfall"
+      ]
+    },
+    "venice": {
+      "slug": "venice",
+      "boardId": "c30f1a914a8bd6df3a8f3d780",
+      "boardName": "Venice · authored map",
+      "nameEn": "Venice",
+      "nameRu": "Венеция",
+      "set": "battle-of-legends-volume-three",
+      "wave": "wave-2",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "8x5",
+      "spaceCount": 33,
+      "obstacleCount": 7,
+      "directedLinkCount": 88,
+      "edgeCount": 44,
+      "zoneCount": 8,
+      "zones": [
+        "blue",
+        "blue-dark",
+        "gray",
+        "green",
+        "orange",
+        "red",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "4": "VN03",
+        "1": "VN12",
+        "2": "VN21",
+        "3": "VN32"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    "globe-theatre": {
+      "slug": "globe-theatre",
+      "boardId": "c4afddd6965bc7dae56265d0b",
+      "boardName": "Globe Theatre · authored map",
+      "nameEn": "Globe Theatre",
+      "nameRu": "Театр «Глобус»",
+      "set": "slings-and-arrows",
+      "wave": "wave-2",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "9x5",
+      "spaceCount": 32,
+      "obstacleCount": 13,
+      "directedLinkCount": 98,
+      "edgeCount": 49,
+      "zoneCount": 10,
+      "zones": [
+        "blue",
+        "brown",
+        "brown-light",
+        "green",
+        "green-dark",
+        "green-light",
+        "orange",
+        "purple",
+        "red",
+        "violet"
+      ],
+      "startSpaces": {
+        "2": "GT02",
+        "3": "GT17",
+        "4": "GT20",
+        "1": "GT32"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "semi_open",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    "yukon": {
+      "slug": "yukon",
+      "boardId": "c1cd2a658e5097ee3f0775de4",
+      "boardName": "Yukon · authored map",
+      "nameEn": "Yukon",
+      "nameRu": "Юкон",
+      "set": "robin-hood-vs-bigfoot",
+      "wave": "wave-2",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "9x6",
+      "spaceCount": 31,
+      "obstacleCount": 23,
+      "directedLinkCount": 78,
+      "edgeCount": 39,
+      "zoneCount": 7,
+      "zones": [
+        "brown",
+        "brown-ligt",
+        "gray",
+        "orange",
+        "red",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "2": "YK02",
+        "1": "YK25"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "snowfall",
+        "blizzard",
+        "heavy_fog"
+      ]
+    },
+    "yukon-1900": {
+      "slug": "yukon-1900",
+      "boardId": "c2ed90f6e580748190b8cc8c9",
+      "boardName": "Yukon 1900 · authored map",
+      "nameEn": "Yukon 1900",
+      "nameRu": "Юкон 1900",
+      "set": "robin-hood-vs-bigfoot",
+      "wave": "wave-2",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "9x6",
+      "spaceCount": 31,
+      "obstacleCount": 23,
+      "directedLinkCount": 82,
+      "edgeCount": 41,
+      "zoneCount": 7,
+      "zones": [
+        "brown",
+        "brown-ligt",
+        "gray",
+        "orange",
+        "red",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "2": "YK02",
+        "1": "YK25"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "snowfall",
+        "blizzard",
+        "heavy_fog"
+      ]
+    },
+    "heorot": {
+      "slug": "heorot",
+      "boardId": "cc955ce4da46ae88f3039fbf2",
+      "boardName": "Heorot · authored map",
+      "nameEn": "Heorot",
+      "nameRu": "Хеорот",
+      "set": "little-red-riding-hood-vs-beowulf",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "doors",
+      "lattice": "9x5",
+      "spaceCount": 30,
+      "obstacleCount": 15,
+      "directedLinkCount": 102,
+      "edgeCount": 51,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "blue-dark",
+        "gray",
+        "gray-light",
+        "orange",
+        "red",
+        "yellow"
+      ],
+      "startSpaces": {
+        "2": "HE11",
+        "1": "HE15"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "semi_open",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "snowfall",
+        "blizzard"
+      ]
+    },
+    "hanging-gardens": {
+      "slug": "hanging-gardens",
+      "boardId": "c71a64d31063a846ab0b4e4a7",
+      "boardName": "Hanging Gardens · authored map",
+      "nameEn": "Hanging Gardens",
+      "nameRu": "Висячие сады",
+      "set": "battle-of-legends-volume-two",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "high-ground",
+      "lattice": "8x5",
+      "spaceCount": 33,
+      "obstacleCount": 7,
+      "directedLinkCount": 98,
+      "edgeCount": 49,
+      "zoneCount": 8,
+      "zones": [
+        "blue",
+        "brown",
+        "gray",
+        "green",
+        "green-light",
+        "roze",
+        "yellow",
+        "yellow-light"
+      ],
+      "startSpaces": {
+        "1": "HG04",
+        "3": "HG08",
+        "4": "HG28",
+        "2": "HG31"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm"
+      ]
+    },
+    "king-solomons-mine": {
+      "slug": "king-solomons-mine",
+      "boardId": "cdbb1c285d98a45bf18b1ae53",
+      "boardName": "King Solomon's Mine · authored map",
+      "nameEn": "King Solomon's Mine",
+      "nameRu": "Копи царя Соломона",
+      "set": "houdini-vs-the-genie",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "secret-passages",
+      "lattice": "7x5",
+      "spaceCount": 29,
+      "obstacleCount": 6,
+      "directedLinkCount": 84,
+      "edgeCount": 42,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "brown",
+        "gold",
+        "gray",
+        "green",
+        "red",
+        "yellow"
+      ],
+      "startSpaces": {
+        "2": "KS07",
+        "1": "KS18"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "underground",
+      "allowedWeatherPresets": [
+        "clear",
+        "heavy_fog",
+        "thunderstorm",
+        "anomaly"
+      ]
+    },
+    "raptor-paddock": {
+      "slug": "raptor-paddock",
+      "boardId": "c9c017740c89004fde863e5a0",
+      "boardName": "Raptor Paddock · authored map",
+      "nameEn": "Raptor Paddock",
+      "nameRu": "Загон велоцирапторов",
+      "set": "jurassic-park-ingen-vs-raptors",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "one-way-paths",
+      "lattice": "8x4",
+      "spaceCount": 28,
+      "obstacleCount": 4,
+      "directedLinkCount": 94,
+      "edgeCount": 47,
+      "zoneCount": 6,
+      "zones": [
+        "biege",
+        "blue",
+        "brown",
+        "gray",
+        "green",
+        "yellow"
+      ],
+      "startSpaces": {
+        "1": "RP07",
+        "2": "RP18"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    "t-rex-paddock": {
+      "slug": "t-rex-paddock",
+      "boardId": "c08f2d63bf8cee05f2fa22fed",
+      "boardName": "T. Rex Paddock · authored map",
+      "nameEn": "T. Rex Paddock",
+      "nameRu": "Загон тираннозавра",
+      "set": "jurassic-park-sattler-vs-trex",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 2,
+      "isCoop": false,
+      "mechanicsSummary": "large-fighter",
+      "lattice": "7x5",
+      "spaceCount": 26,
+      "obstacleCount": 9,
+      "directedLinkCount": 76,
+      "edgeCount": 38,
+      "zoneCount": 6,
+      "zones": [
+        "blue",
+        "blue-green",
+        "gray",
+        "green",
+        "purple",
+        "yellow"
+      ],
+      "startSpaces": {
+        "1": "TR07",
+        "2": "TR17"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    "hells-kitchen": {
+      "slug": "hells-kitchen",
+      "boardId": "cf2494bfb947a045ba63da0fb",
+      "boardName": "Hell's Kitchen · authored map",
+      "nameEn": "Hell's Kitchen",
+      "nameRu": "Адская кухня",
+      "set": "hells-kitchen",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "item-tokens",
+      "lattice": "8x5",
+      "spaceCount": 30,
+      "obstacleCount": 10,
+      "directedLinkCount": 90,
+      "edgeCount": 45,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "blue-light",
+        "brown",
+        "gray",
+        "green",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "3": "HK01",
+        "2": "HK05",
+        "1": "HK27",
+        "4": "HK30"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    "helicarrier": {
+      "slug": "helicarrier",
+      "boardId": "c6a9f821ebd88d63ba48511b4",
+      "boardName": "Helicarrier · authored map",
+      "nameEn": "Helicarrier",
+      "nameRu": "Геликарриер",
+      "set": "for-king-and-country",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "item-tokens",
+      "lattice": "7x5",
+      "spaceCount": 29,
+      "obstacleCount": 6,
+      "directedLinkCount": 90,
+      "edgeCount": 45,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "brown",
+        "brown-light",
+        "green",
+        "orange",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "4": "HC04",
+        "1": "HC07",
+        "2": "HC13",
+        "3": "HC25"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    "navy-pier": {
+      "slug": "navy-pier",
+      "boardId": "cccb4750967948a67d0844af4",
+      "boardName": "Navy Pier · authored map",
+      "nameEn": "Navy Pier",
+      "nameRu": "Военно-морской пирс",
+      "set": "teen-spirit",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "item-tokens",
+      "lattice": "9x4",
+      "spaceCount": 30,
+      "obstacleCount": 6,
+      "directedLinkCount": 90,
+      "edgeCount": 45,
+      "zoneCount": 6,
+      "zones": [
+        "blue",
+        "green",
+        "green-light",
+        "orange",
+        "purple",
+        "yellow"
+      ],
+      "startSpaces": {
+        "4": "NP07",
+        "1": "NP09",
+        "3": "NP25",
+        "2": "NP30"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "snowfall"
+      ]
+    },
+    "sanctum-sanctorum": {
+      "slug": "sanctum-sanctorum",
+      "boardId": "c5f355ec51a65c6c012e8daee",
+      "boardName": "Sanctum Sanctorum · authored map",
+      "nameEn": "Sanctum Sanctorum",
+      "nameRu": "Санктум Санкторум",
+      "set": "brains-and-brawn",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "item-tokens",
+      "lattice": "7x5",
+      "spaceCount": 29,
+      "obstacleCount": 6,
+      "directedLinkCount": 104,
+      "edgeCount": 52,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "brown",
+        "green",
+        "orange",
+        "red",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "4": "SS01",
+        "1": "SS06",
+        "3": "SS18",
+        "2": "SS20"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "indoor_windowed",
+      "allowedWeatherPresets": [
+        "clear",
+        "light_rain",
+        "thunderstorm",
+        "snowfall",
+        "anomaly"
+      ]
+    },
+    "the-raft": {
+      "slug": "the-raft",
+      "boardId": "c4e1586a7f743bbaa9b917586",
+      "boardName": "The Raft · authored map",
+      "nameEn": "The Raft",
+      "nameRu": "Рафт",
+      "set": "redemption-row",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "item-tokens",
+      "lattice": "7x5",
+      "spaceCount": 31,
+      "obstacleCount": 4,
+      "directedLinkCount": 90,
+      "edgeCount": 45,
+      "zoneCount": 8,
+      "zones": [
+        "blue",
+        "blue-dark",
+        "blue-light",
+        "brown",
+        "gray",
+        "green",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "3": "RF01",
+        "2": "RF13",
+        "1": "RF25",
+        "4": "RF31"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "semi_open",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "anomaly"
+      ]
+    },
+    "kaer-morhen": {
+      "slug": "kaer-morhen",
+      "boardId": "c58b0368b09b9e53427c6b709",
+      "boardName": "Kaer Morhen · authored map",
+      "nameEn": "Kaer Morhen",
+      "nameRu": "Каэр Морхен",
+      "set": "the-witcher-steel-silver",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "one-way-paths",
+      "lattice": "7x6",
+      "spaceCount": 32,
+      "obstacleCount": 10,
+      "directedLinkCount": 122,
+      "edgeCount": 61,
+      "zoneCount": 8,
+      "zones": [
+        "blue-dark",
+        "blue-light",
+        "blue-medium",
+        "brown-dark",
+        "brown-light",
+        "gray",
+        "green",
+        "violet"
+      ],
+      "startSpaces": {
+        "1": "KM08",
+        "4": "KM11",
+        "2": "KM26",
+        "3": "KM27"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "snowfall",
+        "blizzard",
+        "heavy_fog",
+        "anomaly"
+      ]
+    },
+    "fayrlund-forest": {
+      "slug": "fayrlund-forest",
+      "boardId": "c917ff772c37a085a5235d04a",
+      "boardName": "Fayrlund Forest · authored map",
+      "nameEn": "Fayrlund Forest",
+      "nameRu": "Лес Фэйрлунд",
+      "set": "the-witcher-steel-silver",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "8x5",
+      "spaceCount": 30,
+      "obstacleCount": 10,
+      "directedLinkCount": 96,
+      "edgeCount": 48,
+      "zoneCount": 8,
+      "zones": [
+        "blue",
+        "brown-dark",
+        "brown-light",
+        "brown-medium",
+        "gray",
+        "green-dark",
+        "green-light",
+        "orange"
+      ],
+      "startSpaces": {
+        "4": "FF01",
+        "1": "FF11",
+        "3": "FF21",
+        "2": "FF25"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "heavy_fog",
+        "anomaly"
+      ]
+    },
+    "streets-of-novigrad": {
+      "slug": "streets-of-novigrad",
+      "boardId": "c8c3eb8fb826f1c042ce76a22",
+      "boardName": "Streets of Novigrad · authored map",
+      "nameEn": "Streets of Novigrad",
+      "nameRu": "Улицы Новиграда",
+      "set": "the-witcher-realms-fall",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "9x5",
+      "spaceCount": 34,
+      "obstacleCount": 11,
+      "directedLinkCount": 116,
+      "edgeCount": 58,
+      "zoneCount": 8,
+      "zones": [
+        "blue",
+        "brown",
+        "gray",
+        "green-dark",
+        "green-light",
+        "orange",
+        "pink",
+        "yellow"
+      ],
+      "startSpaces": {
+        "1": "SN09",
+        "4": "SN21",
+        "3": "SN26",
+        "2": "SN34"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog"
+      ]
+    },
+    "naglfar": {
+      "slug": "naglfar",
+      "boardId": "cea338b5e92a4fa19aed7d846",
+      "boardName": "Naglfar · authored map",
+      "nameEn": "Naglfar",
+      "nameRu": "Нагльфар",
+      "set": "the-witcher-realms-fall",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "deck-connectors",
+      "lattice": "9x5",
+      "spaceCount": 28,
+      "obstacleCount": 17,
+      "directedLinkCount": 78,
+      "edgeCount": 39,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "brown",
+        "green",
+        "pink",
+        "violet",
+        "white",
+        "yellow"
+      ],
+      "startSpaces": {
+        "3": "NG09",
+        "1": "NG13",
+        "2": "NG22",
+        "4": "NG26"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "snowfall",
+        "blizzard",
+        "heavy_fog",
+        "anomaly"
+      ]
+    },
+    "sunnydale-high": {
+      "slug": "sunnydale-high",
+      "boardId": "cad1925510ba0beb4756ec753",
+      "boardName": "Sunnydale High · authored map",
+      "nameEn": "Sunnydale High",
+      "nameRu": "Школа Саннидейла",
+      "set": "buffy-the-vampire-slayer",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "9x7",
+      "spaceCount": 31,
+      "obstacleCount": 32,
+      "directedLinkCount": 90,
+      "edgeCount": 45,
+      "zoneCount": 6,
+      "zones": [
+        "gray",
+        "green",
+        "pink",
+        "red",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "3": "SH06",
+        "1": "SH09",
+        "4": "SH18",
+        "2": "SH26"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "anomaly"
+      ]
+    },
+    "the-bronze": {
+      "slug": "the-bronze",
+      "boardId": "c1926fd99bb119fadc0db4fe1",
+      "boardName": "The Bronze · authored map",
+      "nameEn": "The Bronze",
+      "nameRu": "Клуб «Бронза»",
+      "set": "buffy-the-vampire-slayer",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "standard",
+      "lattice": "9x6",
+      "spaceCount": 35,
+      "obstacleCount": 19,
+      "directedLinkCount": 98,
+      "edgeCount": 49,
+      "zoneCount": 6,
+      "zones": [
+        "green",
+        "green-dark",
+        "pink",
+        "red",
+        "violet",
+        "violet-dark"
+      ],
+      "startSpaces": {
+        "1": "TB01",
+        "4": "TB10",
+        "2": "TB18",
+        "3": "TB32"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "indoor_windowed",
+      "allowedWeatherPresets": [
+        "clear",
+        "light_rain",
+        "thunderstorm",
+        "anomaly"
+      ]
+    },
+    "santas-workshop": {
+      "slug": "santas-workshop",
+      "boardId": "cd8d9dcf2c7165fa066ea4cc9",
+      "boardName": "Santa's Workshop · authored map",
+      "nameEn": "Santa's Workshop",
+      "nameRu": "Мастерская Санты",
+      "set": "battle-of-legends-volume-three",
+      "wave": "wave-3",
+      "trayPreset": "T2",
+      "maxPlayers": 4,
+      "isCoop": false,
+      "mechanicsSummary": "conveyor-belt+one-way-paths",
+      "lattice": "9x5",
+      "spaceCount": 34,
+      "obstacleCount": 11,
+      "directedLinkCount": 132,
+      "edgeCount": 66,
+      "zoneCount": 6,
+      "zones": [
+        "biege",
+        "blue",
+        "green-dark",
+        "green-light",
+        "red",
+        "yellow"
+      ],
+      "startSpaces": {
+        "2": "SW08",
+        "4": "SW12",
+        "3": "SW22",
+        "1": "SW27"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "indoor_windowed",
+      "allowedWeatherPresets": [
+        "clear",
+        "snowfall",
+        "blizzard"
+      ]
+    },
+    "mcminnville-or": {
+      "slug": "mcminnville-or",
+      "boardId": "cb5918857c5d81b6533a7651a",
+      "boardName": "McMinnville OR · authored map",
+      "nameEn": "McMinnville OR",
+      "nameRu": "Макминнвилл, Орегон",
+      "set": "adventures-tales-to-amaze",
+      "wave": "wave-4",
+      "trayPreset": "T2-LG",
+      "maxPlayers": 4,
+      "isCoop": true,
+      "mechanicsSummary": "coop-alien-fields",
+      "lattice": "10x7",
+      "spaceCount": 42,
+      "obstacleCount": 28,
+      "directedLinkCount": 134,
+      "edgeCount": 67,
+      "zoneCount": 10,
+      "zones": [
+        "blue",
+        "brown",
+        "gray",
+        "gray-dark",
+        "green",
+        "green-light",
+        "orange",
+        "pink",
+        "violet",
+        "yellow"
+      ],
+      "startSpaces": {
+        "1": "MC02",
+        "4": "MC06",
+        "5": "MC24",
+        "3": "MC27",
+        "2": "MC41"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "clear",
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "anomaly"
+      ]
+    },
+    "point-pleasant": {
+      "slug": "point-pleasant",
+      "boardId": "c5456e3876d2148c836d1fc1a",
+      "boardName": "Point Pleasant · authored map",
+      "nameEn": "Point Pleasant",
+      "nameRu": "Пойнт-Плезант",
+      "set": "adventures-tales-to-amaze",
+      "wave": "wave-4",
+      "trayPreset": "T2-LG",
+      "maxPlayers": 4,
+      "isCoop": true,
+      "mechanicsSummary": "coop-mothman-bridges",
+      "lattice": "10x6",
+      "spaceCount": 42,
+      "obstacleCount": 18,
+      "directedLinkCount": 142,
+      "edgeCount": 71,
+      "zoneCount": 7,
+      "zones": [
+        "blue",
+        "blue-light",
+        "brown",
+        "burgundy",
+        "gray",
+        "green",
+        "pink"
+      ],
+      "startSpaces": {
+        "1": "PP01",
+        "4": "PP08",
+        "5": "PP18",
+        "3": "PP36",
+        "2": "PP41"
+      },
+      "hasTopology": true,
+      "playable": true,
+      "weatherEnclosure": "outdoor",
+      "allowedWeatherPresets": [
+        "overcast_breeze",
+        "light_rain",
+        "thunderstorm",
+        "heavy_fog",
+        "anomaly"
+      ]
+    }
+  },
+  "ue5ReadyHeroes": [
+    {
+      "id": "cmq7d7aj20000wi74fx0txfiw",
+      "name": "Achilles",
+      "nameRu": "Ахиллес",
+      "cardCount": 12
+    },
+    {
+      "id": "cmq7d7ajn000pwi74sbgzwiqa",
+      "name": "Alice",
+      "nameRu": "Алиса",
+      "cardCount": 15
+    },
+    {
+      "id": "cmq7d7ak8001kwi74bzjm8gxs",
+      "name": "Ancient Leshen",
+      "nameRu": "Древний леший",
+      "cardCount": 11
+    },
+    {
+      "id": "cmq7d7ako0027wi747ce9irgt",
+      "name": "Angel",
+      "nameRu": "Ангел",
+      "cardCount": 12
+    },
+    {
+      "id": "cmq7d7al5002wwi744m15buyh",
+      "name": "Annie Christmas",
+      "nameRu": "Энни Кристмас",
+      "cardCount": 12
+    },
+    {
+      "id": "cmq7d7alm003lwi746s66oed3",
+      "name": "Beowulf",
+      "nameRu": "Беовульф",
+      "cardCount": 12
+    },
+    {
+      "id": "cmq7d7am3004awi74z20f3lgr",
+      "name": "Bigfoot",
+      "nameRu": "Бигфут",
+      "cardCount": 11
+    },
+    {
+      "id": "cmq7d7anq006jwi749fshotgz",
+      "name": "Blackbeard",
+      "nameRu": "Чёрная Борода",
+      "cardCount": 12
+    },
+    {
+      "id": "cmq7d7ao90078wi74dh7jy81e",
+      "name": "Bloody Mary",
+      "nameRu": "Кровавая Мэри",
+      "cardCount": 13
+    },
+    {
+      "id": "cmq7d7aos007zwi74wb5vqhvy",
+      "name": "Bruce Lee",
+      "nameRu": "Брюс Ли",
+      "cardCount": 17
+    },
+    {
+      "id": "cmq7d7aq1009nwi74noekd9v6",
+      "name": "Chupacabra",
+      "nameRu": "Чупакабра",
+      "cardCount": 11
+    },
+    {
+      "id": "cmq7d7atz00erwi74v267033i",
+      "name": "Dr. Jill Trent",
+      "nameRu": "Доктор Джилл Трент",
+      "cardCount": 13
+    },
+    {
+      "id": "cmq7d7av200gbwi74d0euo5a5",
+      "name": "Dracula",
+      "nameRu": "Дракула",
+      "cardCount": 13
+    },
+    {
+      "id": "cmq7d7axw00juwi747premj1s",
+      "name": "Golden Bat",
+      "nameRu": "Золотая Летучая Мышь",
+      "cardCount": 12
+    },
+    {
+      "id": "cmq7d7ayj00kjwi74rw0gpsi7",
+      "name": "Hamlet",
+      "nameRu": "Гамлет",
+      "cardCount": 12
+    },
+    {
+      "id": "cmq7d7az300l8wi74ysbd5lx7",
+      "name": "Harry Houdini",
+      "nameRu": "Гарри Гудини",
+      "cardCount": 13
+    },
+    {
+      "id": "cmq7d7azq00lzwi74aj7n7b4g",
+      "name": "Invisible Man",
+      "nameRu": "Человек-невидимка",
+      "cardCount": 14
+    },
+    {
+      "id": "cmq7d7b0c00mswi74114qjrui",
+      "name": "Jekyll & Hyde",
+      "nameRu": "Джекилл и Хайд",
+      "cardCount": 13
+    },
+    {
+      "id": "cmq7d7b1000njwi74a536w55r",
+      "name": "King Arthur",
+      "nameRu": "Король Артур",
+      "cardCount": 16
+    },
+    {
+      "id": "cmq7d7b2e00p5wi747xstc0b5",
+      "name": "Little Red",
+      "nameRu": "Красная Шапочка",
+      "cardCount": 12
+    },
+    {
+      "id": "cmq7d7b2w00puwi74q167izz8",
+      "name": "Loki",
+      "nameRu": "Локи",
+      "cardCount": 11
+    },
+    {
+      "id": "cmq7d7b4000r8wi74tzd1jmxv",
+      "name": "Medusa",
+      "nameRu": "Медуза",
+      "cardCount": 11
+    },
+    {
+      "id": "cmq7d7b5b00t9wi74bkj506hg",
+      "name": "Muhammad Ali",
+      "nameRu": "Мухаммед Али",
+      "cardCount": 13
+    },
+    {
+      "id": "cmq7d7b5s00u0wi74y4iwoost",
+      "name": "Nikola Tesla",
+      "nameRu": "Никола Тесла",
+      "cardCount": 11
+    },
+    {
+      "id": "cmq7d7b6700unwi748v5k42ec",
+      "name": "Oda Nobunaga",
+      "nameRu": "Ода Нобунага",
+      "cardCount": 11
+    },
+    {
+      "id": "cmq7d7b6n00vawi74yl8d1r9x",
+      "name": "Pandora",
+      "nameRu": "Пандора",
+      "cardCount": 12
+    },
+    {
+      "id": "cmq7d7b9p00ypwi74fbi0c97j",
+      "name": "Robin Hood",
+      "nameRu": "Робин Гуд",
+      "cardCount": 11
+    },
+    {
+      "id": "cmq7d7baa00zcwi74eacur154",
+      "name": "Shakespeare",
+      "nameRu": "Уильям Шекспир",
+      "cardCount": 16
+    },
+    {
+      "id": "cmq7d7bbq010ywi74f3txt9q2",
+      "name": "Sherlock Holmes",
+      "nameRu": "Шерлок Холмс",
+      "cardCount": 13
+    },
+    {
+      "id": "cmq7d7bca011pwi74ntqzr1nu",
+      "name": "Sinbad",
+      "nameRu": "Синдбад",
+      "cardCount": 16
+    },
+    {
+      "id": "cmq7d7beh014rwi74ng2dbm5q",
+      "name": "Sun Wukong",
+      "nameRu": "Сунь Укун",
+      "cardCount": 12
+    },
+    {
+      "id": "cmq7d7bfj0163wi74uws96wee",
+      "name": "The Genie",
+      "nameRu": "Джинн",
+      "cardCount": 12
+    },
+    {
+      "id": "cmq7d7bg3016swi74e0tvhegk",
+      "name": "The Wayward Sisters",
+      "nameRu": "Вещие сёстры",
+      "cardCount": 12
+    },
+    {
+      "id": "cmq7d7bgp017hwi74s31s8abu",
+      "name": "Titania",
+      "nameRu": "Титания",
+      "cardCount": 12
+    },
+    {
+      "id": "cmq7d7bh60186wi746yis9hb0",
+      "name": "Tomoe Gozen",
+      "nameRu": "Томоэ Годзэн",
+      "cardCount": 12
+    },
+    {
+      "id": "cmq7d7bjb01aywi7427ocqi4y",
+      "name": "Yennenga",
+      "nameRu": "Йенненга",
+      "cardCount": 12
+    }
+  ]
+}

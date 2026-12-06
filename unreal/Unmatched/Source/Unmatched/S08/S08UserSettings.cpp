@@ -59,6 +59,7 @@ void US08UserSettings::SetToDefaults() {
   KeyHintsMode = TEXT("auto");
   CompletedMatches = 0;
   Language = TEXT("ru");
+  WeatherMode = TEXT("auto");
 }
 
 FString US08UserSettings::NormalizeKeyHintsMode(const FString& Mode) {
@@ -123,6 +124,34 @@ FString US08UserSettings::ResolveLanguage(const FString& Saved, const TCHAR* Com
 }
 
 FString US08UserSettings::DescribeLanguage() const { return FString::Printf(TEXT("language=%s"), *NormalizeLanguage(Language)); }
+
+FString US08UserSettings::NormalizeWeatherMode(const FString& Mode) {
+  const FString T = Mode.TrimStartAndEnd();
+  if (T.Equals(TEXT("clear"), ESearchCase::IgnoreCase)) return TEXT("clear");
+  if (T.Equals(TEXT("off"), ESearchCase::IgnoreCase)) return TEXT("off");
+  return TEXT("auto");
+}
+
+FString US08UserSettings::ResolveWeatherMode(const FString& Saved, const TCHAR* CommandLine) {
+  FString Value;
+  if (CommandLine && FParse::Value(CommandLine, TEXT("S08Weather="), Value)) {
+    const FString T = Value.TrimStartAndEnd();
+    if (T.Equals(TEXT("auto"), ESearchCase::IgnoreCase) || T.Equals(TEXT("clear"), ESearchCase::IgnoreCase) ||
+        T.Equals(TEXT("off"), ESearchCase::IgnoreCase)) {
+      return NormalizeWeatherMode(T);
+    }
+  }
+  return NormalizeWeatherMode(Saved);
+}
+
+FString US08UserSettings::WeatherModeNow() {
+  const US08UserSettings* Settings = Get();
+  return ResolveWeatherMode(Settings ? Settings->WeatherMode : FString(TEXT("auto")), FCommandLine::Get());
+}
+
+FString US08UserSettings::DescribeWeather() const {
+  return FString::Printf(TEXT("weather=%s"), *NormalizeWeatherMode(WeatherMode));
+}
 
 int32 US08UserSettings::ClampUiScalePercent(int32 Percent) {
   // HB-09 (UI-ACC-001): 75..150 in steps of 5.
@@ -193,6 +222,16 @@ bool US08UserSettings::ApplySetting(const FString& Name, const FString& Value, F
       return false;
     }
     KeyHintsMode = NormalizeKeyHintsMode(T);
+    return true;
+  }
+  if (Name.Equals(TEXT("weather"), ESearchCase::IgnoreCase)) {
+    const FString T = Value.TrimStartAndEnd();
+    if (!T.Equals(TEXT("auto"), ESearchCase::IgnoreCase) && !T.Equals(TEXT("clear"), ESearchCase::IgnoreCase) &&
+        !T.Equals(TEXT("off"), ESearchCase::IgnoreCase)) {
+      OutError = FString::Printf(TEXT("weather=%s: auto|clear|off"), *Value);
+      return false;
+    }
+    WeatherMode = NormalizeWeatherMode(T);
     return true;
   }
   if (Name.Equals(TEXT("language"), ESearchCase::IgnoreCase)) {
@@ -272,9 +311,10 @@ namespace {
 FAutoConsoleCommand GS08SettingsCommand(
     TEXT("s08.Settings"),
     TEXT("DE-025: s08.Settings [speed=none|fast|normal|slow] [reduced=0|1] [shake=0|1] [ruleHints=0|1] "
-         "[master=0-100] [masterMute=0|1] [ambience=0-100] [ambienceMute=0|1] [uiScale=75-150] [keyHints=auto|on|off] [language=ru|en] - saves to "
+         "[master=0-100] [masterMute=0|1] [ambience=0-100] [ambienceMute=0|1] [uiScale=75-150] [keyHints=auto|on|off] "
+         "[language=ru|en] [weather=auto|clear|off] - saves to "
          "GameUserSettings.ini and "
-         "applies without a restart (the -S08AnimSpeed / -S08ReducedMotion / -S08RuleHints flags still win)"),
+         "applies without a restart (the -S08AnimSpeed / -S08ReducedMotion / -S08RuleHints / -S08Weather flags still win)"),
     FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args) {
       US08UserSettings* Settings = US08UserSettings::Get();
       if (!Settings) return;
@@ -297,8 +337,9 @@ FAutoConsoleCommand GS08SettingsCommand(
         }
         Settings->Save();
       }
-      UE_LOG(LogTemp, Display, TEXT("s08.Settings %s %s %s%s"), *Settings->Describe(), *Settings->DescribeUi(),
-             *(Settings->DescribeKeyHints() + TEXT(" ") + Settings->DescribeLanguage()), Args.Num() > 0 ? TEXT(" (saved)") : TEXT(""));
+      UE_LOG(LogTemp, Display, TEXT("s08.Settings %s %s %s %s%s"), *Settings->Describe(), *Settings->DescribeUi(),
+             *(Settings->DescribeKeyHints() + TEXT(" ") + Settings->DescribeLanguage()), *Settings->DescribeWeather(),
+             Args.Num() > 0 ? TEXT(" (saved)") : TEXT(""));
     }));
 }  // namespace
 

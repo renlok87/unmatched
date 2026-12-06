@@ -226,6 +226,7 @@ export class AiTurnService {
   private readonly inFlight = new Set<string>();
   private readonly pendingRerun = new Set<string>();
   private readonly lockContended = new Set<string>();
+  private readonly vsAiCache = new Map<string, boolean>();
 
   constructor(
     private readonly prisma: PrismaService,
@@ -240,6 +241,25 @@ export class AiTurnService {
     @Inject(forwardRef(() => CombatTimeoutService))
     private readonly combatTimeout?: CombatTimeoutService,
   ) {}
+
+  /** Проверяет, является ли игра VS_AI (mode неизменен после создания — кешируем). */
+  async isVsAiGame(gameId: string): Promise<boolean> {
+    const cached = this.vsAiCache.get(gameId);
+    if (cached !== undefined) {
+      return cached;
+    }
+    const game = await this.prisma.game.findUnique({
+      where: { id: gameId },
+      select: { mode: true },
+    });
+    const isVsAi = game?.mode === 'VS_AI';
+    if (this.vsAiCache.size >= 2000) {
+      const oldest = this.vsAiCache.keys().next().value;
+      if (oldest !== undefined) this.vsAiCache.delete(oldest);
+    }
+    this.vsAiCache.set(gameId, isVsAi);
+    return isVsAi;
+  }
 
   /** Прогоняет ходы бота, если это VS_AI и боту есть что делать. Не бросает. */
   async maybeRunAiTurns(gameId: string): Promise<void> {

@@ -100,6 +100,10 @@ UNMATCHED_API void DescribeTrail(const FS09LastMovement& Trail, const FString& C
                                  const FS09EventFeed::FNameOf& PlayerName, const FS09EventFeed::FNameOf& FighterName,
                                  const FS09EventFeed::FCellName& CellName, FText& OutText, FText& OutFull,
                                  TArray<FText>* OutShorter = nullptr, bool bStepOfPrevious = false);
+/** BUG-LIVE-06: builds the full combat log line and tiered shorter fallbacks with no hanging leading arrow and
+ *  protected numeric damage even for long fighter names. */
+UNMATCHED_API void DescribeCombat(const FString& Attacker, const FString& Target, int32 Damage, FText& OutText,
+                                  FText& OutFull, TArray<FText>& OutShorter);
 /** 2026-10-21 recheck: the effect a pending choice belongs to - its id without the trailing «-p<n>» (the server names
  *  the choices of one effect «<effect id>-p<n>», one per fighter); '' when the id has no such suffix. */
 UNMATCHED_API FString EffectGroup(const FString& SourceRef);

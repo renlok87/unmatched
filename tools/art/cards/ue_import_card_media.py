@@ -261,7 +261,7 @@ def write_registry(reg: dict, path: Path = REGISTRY) -> bool:
     return True
 
 
-def select(items: list[dict], mode: str, hero: str | None) -> list[dict]:
+def select(items: list[dict], mode: str, hero: str | None, lang: str | None = None) -> list[dict]:
     if mode in ("all", "media"):
         return items
     if mode == "portraits":
@@ -269,7 +269,13 @@ def select(items: list[dict], mode: str, hero: str | None) -> list[dict]:
     if mode == "backs":
         return [i for i in items if i["kind"] == "back"]
     if mode == "cards":
-        out = [i for i in items if i["kind"] == "card" and (hero is None or i["key"].split(":")[0] == hero)]
+        heroes = None if hero is None else {h.strip() for h in hero.split(",") if h.strip()}
+        out = [
+            i for i in items
+            if i["kind"] == "card"
+            and (heroes is None or i["key"].split(":")[0] in heroes)
+            and (lang is None or i["lang"] == lang)
+        ]
         if not out:
             raise RuntimeError(f"--cards {hero}: no card of that hero in the CP-01 report")
         return out
@@ -558,6 +564,7 @@ def parse_args(argv: list[str]):
     g.add_argument("--backs", action="store_true")
     g.add_argument("--cards", nargs="?", const="*", default=None, metavar="HERO")
     g.add_argument("--frames", action="store_true")
+    ap.add_argument("--lang", choices=("ru", "en"), default=None, help="optional card language filter for --cards")
     ap.add_argument("--derived", default=None)
     ap.add_argument("--report", default=str(REPORT))
     ap.add_argument("--force", action="store_true")
@@ -617,7 +624,7 @@ def main(argv: list[str] | None = None) -> int:
     # ---- inside UE
     if args.mode == "frames":
         return main_frames()
-    selected = select(items, args.mode, args.hero)
+    selected = select(items, args.mode, args.hero, args.lang)
     errors = verify_sources(selected, root)
     if errors:
         for e in errors:

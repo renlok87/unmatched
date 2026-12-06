@@ -64,6 +64,14 @@ FText UmPdText(const FString& Key, const FFormatNamedArguments* Args = nullptr) 
 
 FString UmPdString(const FString& Key, const FFormatNamedArguments* Args = nullptr) { return UmPdText(Key, Args).ToString(); }
 
+bool UmPdHasCyrillic(const FString& S) {
+  for (const TCHAR C : S) {
+    const uint32 U = static_cast<uint32>(C);
+    if ((U >= 0x0410u && U <= 0x044Fu) || U == 0x0401u || U == 0x0451u) return true;
+  }
+  return false;
+}
+
 int32 UmPdRows(const FString& Text, float WrapSu, float SizeSu, FName Token, UmHudPending::FMeasure Measure) {
   if (Text.IsEmpty()) return 0;
   // the rows are counted in a box TextSlackSu narrower than the one the text block wraps in: a row too many makes the
@@ -146,6 +154,8 @@ FString FirstSentence(const FString& Text) {
 FUmPendingPlan Plan(const FUmPendingModel& M, const FUmPendingFrame& F, const TMap<FName, FString>& Labels, FMeasure Measure) {
   FUmPendingPlan P;
   if (M.View == EUmPendingView::Hidden) return P;
+  const FString TitleStr = UmText::SanitizeDisplayGlyphs(M.Title);
+  const FString TextStr = UmText::SanitizeDisplayGlyphs(M.Text);
   const float CW = static_cast<float>(F.CanvasSu.X);
   const FName Heading(TEXT("type.heading")), BodyTok(TEXT("type.body")), TagTok(TEXT("type.tag"));
   auto Label = [&Labels](FName N) {
@@ -172,13 +182,13 @@ FUmPendingPlan Plan(const FUmPendingModel& M, const FUmPendingFrame& F, const TM
     const float X = 0.5f * (CW - W);
     const float Y = F.TopSu;
     const float TitleRoom = W - 2.0f * ModalPadSu - (QueueW > 0.0f ? QueueW + 8.0f : 0.0f);
-    P.TitleRows = M.Title.IsEmpty() ? 0 : UmPdRows(M.Title, TitleRoom, ModalTitleSu, FName(TEXT("type.title")), Measure);
+    P.TitleRows = TitleStr.IsEmpty() ? 0 : UmPdRows(TitleStr, TitleRoom, ModalTitleSu, FName(TEXT("type.title")), Measure);
     const float TitleExtra = FMath::Max(0, P.TitleRows - 1) * 34.0f;
     if (P.TitleRows > 0) P.Title = UmPdBox(X + ModalPadSu, Y + 12.0f, TitleRoom, 32.0f + TitleExtra);
     if (QueueW > 0.0f) P.Queue = UmPdBox(X + W - ModalPadSu - QueueW, Y + 16.0f, QueueW, OrderChipSu);
-    const float BodyTop = (P.TitleRows > 0 ? BodyTopSu : 16.0f) + TitleExtra;
+    const float BodyTop = (P.TitleRows > 0 || QueueW > 0.0f ? BodyTopSu : 16.0f) + TitleExtra;
     const float BodyW = W - 2.0f * ModalPadSu;
-    const int32 TextRows = UmPdRows(M.Text, BodyW - 8.0f, 16.0f, BodyTok, Measure);
+    const int32 TextRows = UmPdRows(TextStr, BodyW - 8.0f, 16.0f, BodyTok, Measure);
     P.BodyTextSu = TextRows * BodyLineSu;
     const float Lead = P.BodyTextSu > 0.0f ? P.BodyTextSu + 12.0f : 0.0f;
     const FVector2D Card = F.bClassS ? FVector2D(120.0, 166.0) : FVector2D(150.0, 208.0);
@@ -241,7 +251,7 @@ FUmPendingPlan Plan(const FUmPendingModel& M, const FUmPendingFrame& F, const TM
   if (M.View == EUmPendingView::Collapsed) {
     const FString Key = Label(FName(TEXT("KeyC")));
     const float ChipW = FMath::Max(24.0f, FMath::CeilToFloat(Measure(Key, 14.0f, TagTok)) + 12.0f);
-    const float TextW = FMath::CeilToFloat(Measure(M.Text, 16.0f, BodyTok)) + TextSlackSu;
+    const float TextW = FMath::CeilToFloat(Measure(TextStr, 16.0f, BodyTok)) + TextSlackSu;
     const float W = FMath::Max(CollapsedWSu, TextW + 8.0f + ChipW + 32.0f);
     const float X = 0.5f * (CW - W);
     const float Y = F.TopSu;
@@ -268,15 +278,15 @@ FUmPendingPlan Plan(const FUmPendingModel& M, const FUmPendingFrame& F, const TM
       KW += KWs.Last() + (KW > 0.0f ? 8.0f : 0.0f);
     }
     const float Room = W - 32.0f - KW - 8.0f;
-    const int32 Rows = FMath::Max(1, UmPdRows(M.Text, Room, 16.0f, BodyTok, Measure));
-    const float H = FMath::Max(ToastHSu, 4.0f + (M.Title.IsEmpty() ? 0.0f : 20.0f) + Rows * 20.0f + 4.0f);  // HB-34: 48
+    const int32 Rows = FMath::Max(1, UmPdRows(TextStr, Room, 16.0f, BodyTok, Measure));
+    const float H = FMath::Max(ToastHSu, 4.0f + (TitleStr.IsEmpty() ? 0.0f : 20.0f) + Rows * 20.0f + 4.0f);  // HB-34: 48
     const float Y = Bottom - H;
     P.Panel = UmPdBox(X, Y, W, H);
-    if (!M.Title.IsEmpty()) {
+    if (!TitleStr.IsEmpty()) {
       P.Title = UmPdBox(X + 16.0f, Y + 4.0f, Room, 20.0f);
       P.TitleRows = 1;
     }
-    P.Hint = UmPdBox(X + 16.0f, Y + (M.Title.IsEmpty() ? 14.0f : 24.0f), Room, Rows * 20.0f);
+    P.Hint = UmPdBox(X + 16.0f, Y + (TitleStr.IsEmpty() ? 14.0f : 24.0f), Room, Rows * 20.0f);
     P.HintRows = Rows;
     float KX = X + W - 16.0f - KW;
     for (int32 I = 0; I < Keys.Num(); ++I) {
@@ -290,8 +300,8 @@ FUmPendingPlan Plan(const FUmPendingModel& M, const FUmPendingFrame& F, const TM
   // ---- grey: the opponent's choice, my choice after the combat ----
   if (M.View == EUmPendingView::Opp || M.View == EUmPendingView::AfterCombat) {
     const float Pad = 16.0f;
-    const float TW = M.Title.IsEmpty() ? 0.0f : FMath::CeilToFloat(Measure(M.Title, 24.0f, Heading)) + TextSlackSu;
-    const float LW = M.Text.IsEmpty() ? 0.0f : FMath::CeilToFloat(Measure(M.Text, 16.0f, BodyTok)) + TextSlackSu;
+    const float TW = TitleStr.IsEmpty() ? 0.0f : FMath::CeilToFloat(Measure(TitleStr, 24.0f, Heading)) + TextSlackSu;
+    const float LW = TextStr.IsEmpty() ? 0.0f : FMath::CeilToFloat(Measure(TextStr, 16.0f, BodyTok)) + TextSlackSu;
     const float Cap = CompactLSu;
     const float X0 = F.TopSu;
     (void)X0;
@@ -319,8 +329,8 @@ FUmPendingPlan Plan(const FUmPendingModel& M, const FUmPendingFrame& F, const TM
     }
     const float W = FMath::Clamp(FMath::Max(TW, LW) + 2.0f * Pad, GreyMinSu, Cap);
     const float X = 0.5f * (CW - W);
-    const int32 TRows = TW > 0.0f ? UmPdRows(M.Title, W - 2.0f * Pad, 24.0f, Heading, Measure) : 0;
-    const int32 LRows = LW > 0.0f ? UmPdRows(M.Text, W - 2.0f * Pad, 16.0f, BodyTok, Measure) : 0;
+    const int32 TRows = TW > 0.0f ? UmPdRows(TitleStr, W - 2.0f * Pad, 24.0f, Heading, Measure) : 0;
+    const int32 LRows = LW > 0.0f ? UmPdRows(TextStr, W - 2.0f * Pad, 16.0f, BodyTok, Measure) : 0;
     const float TH = TRows > 0 ? 24.0f + (TRows - 1) * TitleLineSu : 0.0f;
     const float LH = LRows > 0 ? 16.0f + (LRows - 1) * BodyLineSu : 0.0f;
     const float H = FMath::Max(48.0f, TH + (TH > 0.0f && LH > 0.0f ? 4.0f : 0.0f) + LH + 16.0f + (TH > 0.0f && LH > 0.0f ? 0.0f : 0.0f));
@@ -349,36 +359,50 @@ FUmPendingPlan Plan(const FUmPendingModel& M, const FUmPendingFrame& F, const TM
     const float Y = F.TopSu;
     const float Left = W - 2.0f * Pad - (BW > 0.0f ? BW + 12.0f : 0.0f);
     const float TitleW = Left - IconW - (QueueW > 0.0f ? QueueW + 8.0f : 0.0f);
-    P.TitleRows = M.Title.IsEmpty() ? 0 : UmPdRows(M.Title, TitleW, 24.0f, Heading, Measure);
-    P.HintRows = M.Text.IsEmpty() ? 0 : UmPdRows(M.Text, Left, 16.0f, BodyTok, Measure);
+    P.TitleRows = TitleStr.IsEmpty() ? 0 : UmPdRows(TitleStr, TitleW, 24.0f, Heading, Measure);
+    // BUG-LIVE-07: when Title is empty (TitleRows == 0), Icon and Queue sit on the top row at X + Pad,
+    // so P.Hint must clear BOTH IconW and QueueW in both compact and stacked branches.
+    const float EmptyTitleOffset = IconW + (QueueW > 0.0f ? QueueW + 8.0f : 0.0f);
+    const float HintOffset = P.TitleRows == 0 ? EmptyTitleOffset : 0.0f;
+    const float HintW = FMath::Max(1.0f, Left - HintOffset);
+    P.HintRows = TextStr.IsEmpty() ? 0 : UmPdRows(TextStr, HintW, 16.0f, BodyTok, Measure);
     const float TH = P.TitleRows > 0 ? 24.0f + (P.TitleRows - 1) * TitleLineSu : 0.0f;
     const float HH = P.HintRows > 0 ? 16.0f + (P.HintRows - 1) * BodyLineSu : 0.0f;
-    const float Inner = TH + (TH > 0.0f && HH > 0.0f ? 4.0f : 0.0f) + HH;
+    const float Inner = FMath::Max(TH + (TH > 0.0f && HH > 0.0f ? 4.0f : 0.0f) + HH,
+                                   (IconW > 0.0f || QueueW > 0.0f) ? OrderChipSu : 0.0f);
     const float H = FMath::Max(CompactMinHSu, FMath::Max(BW > 0.0f ? ButtonHSu : 0.0f, Inner) + 16.0f);
     // 2026-10-15 playtest: three buttons («Отказаться», «Подтвердить», «Свернуть») squeezed the hint into a 7-row column
     // beside them - «stacked»: the card name, the hint across the whole plate, the buttons right in a row under it
-    if (BW > 0.0f && P.HintRows >= 4) {
+    const bool bCrampedEmptyTitle = P.TitleRows == 0 && HintOffset > 0.0f && (Left - HintOffset) < 120.0f;
+    if (BW > 0.0f && (P.HintRows >= 4 || bCrampedEmptyTitle)) {
       const float FullW = W - 2.0f * Pad;
       const float TitleWS = FullW - IconW - (QueueW > 0.0f ? QueueW + 8.0f : 0.0f);
-      const int32 TRowsS = M.Title.IsEmpty() ? 0 : UmPdRows(M.Title, TitleWS, 24.0f, Heading, Measure);
-      const int32 HRowsS = UmPdRows(M.Text, FullW, 16.0f, BodyTok, Measure);
+      const int32 TRowsS = TitleStr.IsEmpty() ? 0 : UmPdRows(TitleStr, TitleWS, 24.0f, Heading, Measure);
+      const float HintOffsetS = TRowsS == 0 ? EmptyTitleOffset : 0.0f;
+      const float HintWS = FMath::Max(1.0f, FullW - HintOffsetS);
+      const int32 HRowsS = TextStr.IsEmpty() ? 0 : UmPdRows(TextStr, HintWS, 16.0f, BodyTok, Measure);
       const float THS = TRowsS > 0 ? 24.0f + (TRowsS - 1) * TitleLineSu : 0.0f;
-      const float HHS = 16.0f + (HRowsS - 1) * BodyLineSu;
-      const float TextH = THS + (THS > 0.0f ? 4.0f : 0.0f) + HHS;
+      const float HHS = HRowsS > 0 ? 16.0f + (HRowsS - 1) * BodyLineSu : 0.0f;
+      const float TextH = FMath::Max(THS + (THS > 0.0f && HHS > 0.0f ? 4.0f : 0.0f) + HHS,
+                                     (IconW > 0.0f || QueueW > 0.0f) ? OrderChipSu : 0.0f);
       const float HS = FMath::Max(CompactMinHSu, 8.0f + TextH + 8.0f + ButtonHSu + 8.0f);
-      if (HS < H) {
+      if (HS < H || bCrampedEmptyTitle) {
         P.TitleRows = TRowsS;
         P.HintRows = HRowsS;
         P.Panel = UmPdBox(X, Y, W, HS);
         const float Top = Y + 8.0f;
         if (IconW > 0.0f) P.Icon = UmPdBox(X + Pad, Top, 24.0f, 24.0f);
         if (TRowsS > 0) {
-          const float Drawn = FMath::Min(TitleWS, FMath::CeilToFloat(Measure(M.Title, 24.0f, Heading)) + TextSlackSu);
+          const float Drawn = FMath::Min(TitleWS, FMath::CeilToFloat(Measure(TitleStr, 24.0f, Heading)) + TextSlackSu);
           const float TitleBoxW = TRowsS > 1 ? TitleWS : Drawn;
           P.Title = UmPdBox(X + Pad + IconW, Top, TitleBoxW, THS);
           if (QueueW > 0.0f) P.Queue = UmPdBox(X + Pad + IconW + TitleBoxW + 8.0f, Top, QueueW, OrderChipSu);
+        } else if (QueueW > 0.0f) {
+          P.Queue = UmPdBox(X + Pad + IconW, Top, QueueW, OrderChipSu);
         }
-        P.Hint = UmPdBox(X + Pad, Top + THS + (THS > 0.0f ? 4.0f : 0.0f), FullW, HHS);
+        if (HRowsS > 0) {
+          P.Hint = UmPdBox(X + Pad + HintOffsetS, Top + THS + (THS > 0.0f ? 4.0f : 0.0f), HintWS, HHS);
+        }
         PlaceButtons(X + W - Pad, Top + TextH + 8.0f);
         return P;
       }
@@ -387,8 +411,8 @@ FUmPendingPlan Plan(const FUmPendingModel& M, const FUmPendingFrame& F, const TM
     // it is lower (a long EN name wraps in «text-left», «The Hounds of Mighty Zeus» beside two buttons)
     if (BW > 0.0f && P.TitleRows > 0) {
       const float TitleWB = W - 2.0f * Pad - IconW - (QueueW > 0.0f ? QueueW + 8.0f : 0.0f);
-      const int32 TRowsB = UmPdRows(M.Title, TitleWB, 24.0f, Heading, Measure);
-      const int32 HRowsB = M.Text.IsEmpty() ? 0 : UmPdRows(M.Text, Left, 16.0f, BodyTok, Measure);
+      const int32 TRowsB = UmPdRows(TitleStr, TitleWB, 24.0f, Heading, Measure);
+      const int32 HRowsB = TextStr.IsEmpty() ? 0 : UmPdRows(TextStr, Left, 16.0f, BodyTok, Measure);
       const float THB = 24.0f + (TRowsB - 1) * TitleLineSu;
       const float HHB = HRowsB > 0 ? 16.0f + (HRowsB - 1) * BodyLineSu : 0.0f;
       const float Row2 = FMath::Max(ButtonHSu, HHB);
@@ -399,7 +423,7 @@ FUmPendingPlan Plan(const FUmPendingModel& M, const FUmPendingFrame& F, const TM
         P.Panel = UmPdBox(X, Y, W, HB);
         const float Top = Y + 8.0f;
         if (IconW > 0.0f) P.Icon = UmPdBox(X + Pad, Top, 24.0f, 24.0f);
-        const float Drawn = FMath::Min(TitleWB, FMath::CeilToFloat(Measure(M.Title, 24.0f, Heading)) + TextSlackSu);
+        const float Drawn = FMath::Min(TitleWB, FMath::CeilToFloat(Measure(TitleStr, 24.0f, Heading)) + TextSlackSu);
         const float TitleBoxW = TRowsB > 1 ? TitleWB : Drawn;
         P.Title = UmPdBox(X + Pad + IconW, Top, TitleBoxW, THB);
         if (QueueW > 0.0f) P.Queue = UmPdBox(X + Pad + IconW + TitleBoxW + 8.0f, Top, QueueW, OrderChipSu);
@@ -413,13 +437,13 @@ FUmPendingPlan Plan(const FUmPendingModel& M, const FUmPendingFrame& F, const TM
     const float TextTop = Y + 0.5f * (H - Inner);
     if (IconW > 0.0f) P.Icon = UmPdBox(X + Pad, TextTop, 24.0f, 24.0f);
     if (P.TitleRows > 0) {
-      const float Drawn = FMath::Min(TitleW, FMath::CeilToFloat(Measure(M.Title, 24.0f, Heading)) + TextSlackSu);
+      const float Drawn = FMath::Min(TitleW, FMath::CeilToFloat(Measure(TitleStr, 24.0f, Heading)) + TextSlackSu);
       P.Title = UmPdBox(X + Pad + IconW, TextTop, P.TitleRows > 1 ? TitleW : Drawn, TH);
       if (QueueW > 0.0f) P.Queue = UmPdBox(X + Pad + IconW + (P.TitleRows > 1 ? TitleW : Drawn) + 8.0f, TextTop, QueueW, OrderChipSu);
     } else if (QueueW > 0.0f) {
       P.Queue = UmPdBox(X + Pad + IconW, TextTop, QueueW, OrderChipSu);
     }
-    if (P.HintRows > 0) P.Hint = UmPdBox(X + Pad, TextTop + TH + (TH > 0.0f ? 4.0f : 0.0f), Left, HH);
+    if (P.HintRows > 0) P.Hint = UmPdBox(X + Pad + HintOffset, TextTop + TH + (TH > 0.0f ? 4.0f : 0.0f), HintW, HH);
     // 2026-10-15 playtest: the hint changes after a pick («Крылатое буйство»: fighter -> space) and the plate's height
     // with it - the buttons keep the top row (8 su) instead of the centre, so they do not jump under the cursor
     PlaceButtons(X + W - Pad, Y + FMath::Min(8.0f, 0.5f * (H - ButtonHSu)));
@@ -428,8 +452,8 @@ FUmPendingPlan Plan(const FUmPendingModel& M, const FUmPendingFrame& F, const TM
   // class S (and BOOST anywhere): one row - glyph, card name, queue chip, buttons; the hint stays in STATUS
   // (ВР-VS2-HB34-13), except the hand-limit discard whose only text is its count
   const float Pad = 16.0f;
-  const bool bHintRow = M.Title.IsEmpty() && !M.Text.IsEmpty() && !bBoost;
-  const FString& RowText = bHintRow ? M.Text : M.Title;
+  const bool bHintRow = TitleStr.IsEmpty() && !TextStr.IsEmpty() && !bBoost;
+  const FString& RowText = bHintRow ? TextStr : TitleStr;
   const float RowSize = bHintRow ? 16.0f : 24.0f;
   const FName RowTok = bHintRow ? BodyTok : Heading;
   float TextW = bBoost || RowText.IsEmpty() ? 0.0f : FMath::CeilToFloat(Measure(RowText, RowSize, RowTok)) + TextSlackSu;
@@ -583,7 +607,7 @@ FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Kn
     if (OutText && bRu) *OutText = UmWorldLayer::AbilityTextOf(*Hero);
     return bRu ? UmWorldLayer::DisplayNameOf(*Hero) : *Hero;
   }
-  auto Name = [bRu](const FS09CardView& C) { return bRu && !C.NameRu.IsEmpty() ? C.NameRu : C.Name; };
+  auto Name = [bRu](const FS09CardView& C) { return UmText::SanitizeDisplayGlyphs(bRu && !C.NameRu.IsEmpty() ? C.NameRu : C.Name, bRu); };
   // the effect id is "<catalog card id>-<field>-<i>..." (game-initialization.service: effects of card.id); the deck
   // lists name every catalog card, the instance ids "<catalog id>::<copy>" prefix nothing of it
   const FS09CardView* Best = nullptr;
@@ -598,7 +622,7 @@ FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Kn
     }
   }
   if (Best) {
-    if (OutText) *OutText = bRu && !Best->TextRu.IsEmpty() ? Best->TextRu : Best->Text;
+    if (OutText) *OutText = UmText::SanitizeDisplayGlyphs(bRu && !Best->TextRu.IsEmpty() ? Best->TextRu : Best->Text, bRu);
     return Name(*Best);
   }
   // the text fallback (S09OpponentView::EffectCardName's rule): the owner's newest discard card holding the head's text
@@ -607,7 +631,7 @@ FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Kn
     for (int32 I = OwnerDiscard.Num() - 1; I >= 0; --I) {
       const FS09CardView& C = OwnerDiscard[I];
       if (!C.bHidden && !C.Name.IsEmpty() && C.Text.Contains(Needle, ESearchCase::IgnoreCase)) {
-        if (OutText) *OutText = bRu && !C.TextRu.IsEmpty() ? C.TextRu : C.Text;
+        if (OutText) *OutText = UmText::SanitizeDisplayGlyphs(bRu && !C.TextRu.IsEmpty() ? C.TextRu : C.Text, bRu);
         return Name(C);
       }
     }
@@ -657,7 +681,7 @@ FString ChoiceLabel(const FS08PendingEffect& Effect, const FS08PendingOption& Op
     if (Option.Label.StartsWith(TEXT("Открыть «"))) return TEXT("Open next card");
     if (Option.Label.StartsWith(TEXT("Пандора получает "))) return TEXT("Take misery damage");
   }
-  return Option.Label;
+  return UmText::SanitizeDisplayGlyphs(Option.Label, bRu);
 }
 
 FUmPendingModel Gather(const FUmPendingInput& In) {
@@ -708,7 +732,8 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
     M.HeadId = H.Id;
     M.Kind = H.Type;
     M.Title = SourceName(H, In.Known, In.HeroNames, In.OwnerDiscard, In.bRu, &SourceText);
-    const FString Printed = SourceText.TrimStartAndEnd().IsEmpty() ? H.Text.TrimStartAndEnd() : SourceText.TrimStartAndEnd();
+    const FString Printed = UmText::SanitizeDisplayGlyphs(
+        SourceText.TrimStartAndEnd().IsEmpty() ? H.Text.TrimStartAndEnd() : SourceText.TrimStartAndEnd(), In.bRu);
     for (int32 I = 1; I < Ui.PendingQueue.Num(); ++I) {
       if (Ui.PendingQueue[I].PlayerId == In.ViewerId) ++M.QueueMore;
     }
@@ -747,22 +772,37 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
       SA.Add(TEXT("k"), FText::AsNumber(bSpaceStep2 ? 2 : 1));
       SA.Add(TEXT("n"), FText::AsNumber(2));
       const FString Step = UmPdString(TEXT("hud.pending.step"), &SA);
-      if (!Step.IsEmpty()) M.Title = M.Title.IsEmpty() ? Step : M.Title + TEXT(" · ") + Step;
+      if (!Step.IsEmpty()) {
+        if (M.Title.IsEmpty()) {
+          const FString FallbackTitle = UmPdString(TEXT("hud.pending.default_title"));
+          M.Title = FallbackTitle.IsEmpty() ? Step : FallbackTitle + TEXT(" · ") + Step;
+        } else {
+          M.Title = M.Title + TEXT(" · ") + Step;
+        }
+      }
     }
     // 2026-10-15 PvP playtest: an after-combat choice («Стычка») closed by itself 7 s later - the server's resolve
     // deadline (10 s) applied the default; the panel now counts it down in its title row
+    // BUG-LIVE-07: never render an empty-title lowercase deadline header («осталось 11 с») without a localized title.
     if (In.DeadlineSec >= 0) {
       FFormatNamedArguments DA;
       DA.Add(TEXT("s"), FText::AsNumber(In.DeadlineSec));
       const FString Left = UmPdString(TEXT("hud.pending.deadline"), &DA);
-      if (!Left.IsEmpty()) M.Title = M.Title.IsEmpty() ? Left : M.Title + TEXT(" · ") + Left;
+      if (!Left.IsEmpty()) {
+        if (M.Title.IsEmpty()) {
+          const FString FallbackTitle = UmPdString(TEXT("hud.pending.default_title"));
+          M.Title = FallbackTitle.IsEmpty() ? Left : FallbackTitle + TEXT(" · ") + Left;
+        } else {
+          M.Title = M.Title + TEXT(" · ") + Left;
+        }
+      }
     }
     M.ConfirmKey = TEXT("hud.number.confirm");
     const FString& T = H.Type;
     if (T == TEXT("CHOOSE_ONE") && H.Mode == TEXT("NUMBER")) {
       M.View = EUmPendingView::Modal;
       M.Body = EUmPendingBody::Number;
-      M.Text = H.Text.IsEmpty() ? Printed : H.Text;
+      M.Text = H.Text.IsEmpty() ? Printed : UmText::SanitizeDisplayGlyphs(H.Text, In.bRu);
       M.Number.Min = 0;
       M.Number.Max = FMath::Max(0, H.Options.Num() - 1);
       M.Number.Value = FMath::Clamp(Ui.PendingOptionIndex, M.Number.Min, M.Number.Max);
@@ -837,7 +877,10 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
       const TCHAR* const PickKey = bSpaceStep2 ? TEXT("why.space.pick.adjacent") : TEXT("why.space.pick");
       const FString Hint = UmPdString(PickKey);
       // F5b: step 2 asks for the space next to the chosen one (the card text was the step 1 question)
-      M.Text = H.bHasAllowedCells ? H.Text : bSpaceStep2 && !Hint.IsEmpty() ? Hint : Hint.IsEmpty() ? FirstSentence(Printed) : FirstSentence(Printed) + TEXT(" ") + Hint;
+      M.Text = H.bHasAllowedCells ? UmText::SanitizeDisplayGlyphs(H.Text, In.bRu)
+                                  : bSpaceStep2 && !Hint.IsEmpty() ? Hint
+                                                                   : Hint.IsEmpty() ? FirstSentence(Printed)
+                                                                                    : FirstSentence(Printed) + TEXT(" ") + Hint;
       M.bConfirm = true;
       M.ConfirmWhy = Busy(bPicked ? FS09Reason() : FS09Reason::Make(PickKey));
     } else if (T == TEXT("DISCARD_CARDS")) {
@@ -863,7 +906,18 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
       // 2026-10-15 playtest: until a card is picked the panel says where to pick it (the hand), not only «нужно 1»
       const bool bPicked = Ui.PendingCardIds.Num() == 1;
       const FString Hint = UmPdString(TEXT("why.boost.pick"));
-      M.Text = bPicked || Hint.IsEmpty() ? Printed : (Printed.IsEmpty() ? Hint : Printed + TEXT(" ") + Hint);
+      // BUG-LIVE-05: under RU locale never concatenate unlocalized English H.Text/Card.Text with Russian why.boost.pick.
+      FString BoostPrompt = Printed;
+      if (In.bRu &&
+          (BoostPrompt.IsEmpty() || !UmPdHasCyrillic(BoostPrompt) || BoostPrompt.Contains(TEXT("You may BOOST"), ESearchCase::IgnoreCase))) {
+        const TCHAR* PromptKey = BoostPrompt.Contains(TEXT("attack"), ESearchCase::IgnoreCase)
+                                     ? TEXT("hud.pending.boost.attack")
+                                     : BoostPrompt.Contains(TEXT("defense"), ESearchCase::IgnoreCase)
+                                           ? TEXT("hud.pending.boost.defense")
+                                           : TEXT("hud.pending.boost.prompt");
+        BoostPrompt = UmPdString(PromptKey);
+      }
+      M.Text = bPicked || Hint.IsEmpty() ? BoostPrompt : (BoostPrompt.IsEmpty() ? Hint : BoostPrompt + TEXT(" ") + Hint);
       M.bConfirm = true;
       M.ConfirmWhy = Busy(bPicked ? FS09Reason() : FS09Reason::Make(TEXT("why.boost.pick")));
     } else {
@@ -929,12 +983,14 @@ void UmPdStyle(UTextBlock* T, FName Type, FName Color) {
  *  1.125 px per su) - the plan sizes by the drawn width. */
 float UmPdMeasureAt(const FString& Text, float SizeSu, FName Token, float PxPerSu) {
   if (Text.IsEmpty()) return 0.0f;
-  if (!FSlateApplication::IsInitialized() || !FSlateApplication::Get().GetRenderer()) return UmDeckRow::MeasureSu(Text, SizeSu, Token);
+  const FString Clean = UmText::SanitizeDisplayGlyphs(Text);
+  if (Clean.IsEmpty()) return 0.0f;
+  if (!FSlateApplication::IsInitialized() || !FSlateApplication::Get().GetRenderer()) return UmDeckRow::MeasureSu(Clean, SizeSu, Token);
   FSlateFontInfo Font = UUmHudTheme::Get().Font(Token);
   Font.Size = UmHudTheme::PointsFromSu(SizeSu);
   const float Scale = PxPerSu > 0.0f ? PxPerSu : 1.0f;
   const TSharedRef<FSlateFontMeasure> M = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
-  return static_cast<float>(M->Measure(Text, Font, Scale).X) / Scale;
+  return static_cast<float>(M->Measure(Clean, Font, Scale).X) / Scale;
 }
 }  // namespace
 
@@ -1379,7 +1435,7 @@ void UUmHudPending::Relayout() {
       if (bToast) Font.TypefaceFontName = Theme.Font(TEXT("type.heading")).TypefaceFontName;  // the toast's bold source
       SourceName->SetFont(Font);
       SourceName->SetColorAndOpacity(FSlateColor(Theme.Color(TextColor)));
-      SourceName->SetText(FText::FromString(Model.Title));
+      SourceName->SetText(FText::FromString(UmText::SanitizeDisplayGlyphs(Model.Title)));
       SourceName->SetWrapTextAt(static_cast<float>(P.Title.GetSize().X) + 2.0f);
       UmPdPlace(SourceName, Local(P.Title), 1);
     }
@@ -1393,7 +1449,7 @@ void UUmHudPending::Relayout() {
   UmPdShow(Hint, P.Hint.bIsValid);
   if (P.Hint.bIsValid && Hint) {
     Hint->SetColorAndOpacity(FSlateColor(Theme.Color(TextColor)));
-    Hint->SetText(FText::FromString(Model.Text));
+    Hint->SetText(FText::FromString(UmText::SanitizeDisplayGlyphs(Model.Text)));
     Hint->SetWrapTextAt(static_cast<float>(P.Hint.GetSize().X) + 1.0f);
     // a one-row plate (collapsed) centres its line
     FBox2D B = P.Hint;
@@ -1412,7 +1468,7 @@ void UUmHudPending::Relayout() {
     }
     UmPdShow(BodyText, P.BodyTextSu > 0.0f);
     if (BodyText) {
-      BodyText->SetText(FText::FromString(Model.Text));
+      BodyText->SetText(FText::FromString(UmText::SanitizeDisplayGlyphs(Model.Text)));
       BodyText->SetWrapTextAt(BodyW - 8.0f);
       UmPdPlace(BodyText, FBox2D(FVector2D(0.0, 0.0), FVector2D(BodyW - 8.0f, P.BodyTextSu)), 0);
     }
@@ -1450,7 +1506,7 @@ void UUmHudPending::Relayout() {
           S->SetPadding(FMargin(0.0f, 0.0f, 0.0f, I + 1 < N ? ButtonGapSu : 0.0f));
         }
         FUmButtonModel O;
-        O.Label = FText::FromString(Model.Options[I]);
+        O.Label = FText::FromString(UmText::SanitizeDisplayGlyphs(Model.Options[I]));
         O.bSelected = Model.Selected == I;
         O.HeightSu = ButtonHSu;
         O.MinWidthSu = BodyW - 8.0f;

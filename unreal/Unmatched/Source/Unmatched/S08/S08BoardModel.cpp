@@ -817,9 +817,10 @@ bool FS08BoardModel::PickApproachDestination(const FS08BoardModel& Board,
   }
   if (!Mover || !Mover->IsAlive() || Board.Width <= 0 || Board.Height <= 0) return false;
 
-  // Terrain distance field from every living enemy (multi-source BFS). The
-  // enemy's own cell is the source even though it is occupied; fighters do
-  // not block this field (they move), only terrain does.
+  // Directed terrain distance field from every living enemy (multi-source reverse BFS).
+  // Walks ReverseMovementNeighbours(P, Mover) so one-way edges (santas-workshop conveyor,
+  // raptor-paddock / kaer-morhen drops) and secret passages reflect true legal steps to reach
+  // each enemy; fighters do not block this field (they move), only terrain and directed links do.
   TArray<int32> Dist;
   Dist.Init(MAX_int32, Board.Width * Board.Height);
   TArray<FIntPoint> Queue;
@@ -834,7 +835,7 @@ bool FS08BoardModel::PickApproachDestination(const FS08BoardModel& Board,
   for (int32 Head = 0; Head < Queue.Num(); ++Head) {
     const FIntPoint P = Queue[Head];
     const int32 Next = Dist[P.Y * Board.Width + P.X] + 1;
-    for (const FIntPoint& N : Board.Neighbours(P)) {
+    for (const FIntPoint& N : Board.ReverseMovementNeighbours(P, Mover)) {
       const int32 NX = N.X, NY = N.Y;
       const FS08Cell* Cell = Board.CellAt(NX, NY);
       if (!Cell || !Cell->IsPassable()) continue;

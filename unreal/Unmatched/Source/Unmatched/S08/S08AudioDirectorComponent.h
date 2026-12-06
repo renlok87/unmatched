@@ -29,6 +29,10 @@ struct FS08DelayedSound {
   FString Tag;           // trace tag, or the VO speaker key
   FString VoiceOwnerId;  // set for a team line; resolve its speaker when it plays
   bool bAnswer = false;
+  bool bMuffled = false;
+  float LpfCutoffHz = 0.0f;
+  float GainMul = 1.0f;
+  bool bThunderSubtitle = false;
 };
 
 /** AU-S4: a hit of this frame - hits of one frame are one sound (02-audio-design §4.5). */
@@ -61,6 +65,8 @@ public:
   void PlayCueSound(const FS08SoundRequest& Request, int64 NowMs, TArray<FString>& OutCueLines);
   void PlayBankSfx(const FString& BankId, const TCHAR* SoundClass, const TCHAR* Tag, int64 NowMs,
                    float GainMul = 1.0f);
+  void PlayFilteredBankSfx(const FString& BankId, const TCHAR* SoundClass, const TCHAR* Tag, int64 NowMs,
+                           float GainMul, bool bMuffled, float LpfCutoffHz);
   void PlayCueBank(const TCHAR* CueId, const FString& Subject, int32 Seq, const FString& BankId, int64 NowMs,
                    TArray<FString>& OutCueLines);
   void DelaySound(int64 NowMs, int32 InMs, const FString& BankId, const TCHAR* SoundClass, const TCHAR* Tag);
@@ -68,6 +74,15 @@ public:
                     const FString& OwnerId = FString());
   void StartTheme(const FString& Theme, int64 NowMs);
   void StartAmbience(const FString& MapKey, int64 NowMs, TArray<FString>& OutLines);
+  /** 29-Map Weather System: manages looping weather beds with optional LPF muffling, 1/sqrt(N) scaling, and base
+   *  ambience ducking (-3 dB default). */
+  void ApplyWeatherAudio(const TArray<FString>& BedBankIds, float Intensity, bool bMuffled, float LpfCutoffHz,
+                         float BaseAmbDuckLinear, int64 NowMs);
+  /** Schedules a delayed thunder one-shot through DelayedSounds with optional indoor/underground LPF and synced subtitle. */
+  void TriggerWeatherThunder(const FString& BankId, int32 DelayMs, bool bMuffled, float LpfCutoffHz, int64 NowMs,
+                             bool bEmitSubtitle = false);
+  void StopWeatherAudio(float FadeOutSeconds = 0.0f);
+  void PruneFadingWeatherBeds();
   void FlushPendingHits(int64 NowMs, TArray<FString>& OutCueLines);
   void DropStepSounds(int64 NowMs, const TCHAR* Reason, TArray<FString>& OutLines,
                       const FString& FighterId = FString());
@@ -96,7 +111,7 @@ public:
 
   bool HasLiveAudioComponents() const {
     return MusicL1 != nullptr || MusicL2 != nullptr || VoAudio != nullptr || AmbBeds.Num() > 0 ||
-           MasterLimiter != nullptr;
+           WeatherBeds.Num() > 0 || FadingWeatherBeds.Num() > 0 || MasterLimiter != nullptr;
   }
   bool HasSubtitleWidget() const { return SubtitleBox.IsValid() || SubtitleText.IsValid(); }
   int32 CachedAudioAssetCount() const { return CueSoundAssets.Num(); }
@@ -171,6 +186,19 @@ public:
 
   UPROPERTY()
   TArray<TObjectPtr<UAudioComponent>> AmbBeds;
+
+  UPROPERTY()
+  TArray<TObjectPtr<UAudioComponent>> WeatherBeds;
+
+  UPROPERTY()
+  TArray<TObjectPtr<UAudioComponent>> FadingWeatherBeds;
+
+  TArray<FString> ActiveWeatherBedIds;
+  float BaseAmbWeatherDuck = 1.0f;
+  float WeatherBedGain = 0.0f;
+  bool bWeatherAudioMuffled = false;
+  float WeatherAudioLpfHz = 20000.0f;
+  int64 WeatherFadeInUntilMs = 0;
 
   UPROPERTY()
   TObjectPtr<USoundEffectSubmixPreset> MasterLimiter;

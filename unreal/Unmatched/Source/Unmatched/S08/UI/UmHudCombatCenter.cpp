@@ -25,9 +25,11 @@
 const TCHAR* const UUmHudCombatCenter::WidgetBlueprintPath = TEXT("/Game/S08/UI/Hud/WBP_UI_HUD_COMBAT");
 
 FString FUmCenterLine::Display() const {
-  if (Text.IsEmpty()) return Title;
-  if (Title.IsEmpty()) return Text;
-  return Title + TEXT(": ") + Text;
+  const FString CleanTitle = UmText::SanitizeDisplayGlyphs(Title);
+  const FString CleanText = UmText::SanitizeDisplayGlyphs(Text);
+  if (CleanText.IsEmpty()) return CleanTitle;
+  if (CleanTitle.IsEmpty()) return CleanText;
+  return CleanTitle + TEXT(": ") + CleanText;
 }
 
 namespace UmHudCombatCenter {

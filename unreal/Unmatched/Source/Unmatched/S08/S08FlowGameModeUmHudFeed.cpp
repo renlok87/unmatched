@@ -251,14 +251,8 @@ void AS08FlowGameMode::UmHudLogCombat(const FString& AttackerId, const FString& 
                                BoardActor->GetTeamColorMode()) == ES08TeamSlot::P2 ? 1 : 0;
     }
   }
-  FFormatNamedArguments Args;
-  Args.Add(TEXT("attacker"), FText::FromString(Name(AttackerId)));
-  Args.Add(TEXT("target"), FText::FromString(Name(TargetId)));
-  Args.Add(TEXT("damage"), Damage);
-  E.Text = E.Full = UmText::Format(EUmTable::Ms, TEXT("ms.log.attack"), Args);
-  // the shorter form without the attacker (the stripe names the side, the tooltip keeps all): «→ Медуза: урон 6»
-  Args.Add(TEXT("attacker"), FText::GetEmpty());
-  E.Shorter.Add(FText::FromString(UmText::Format(EUmTable::Ms, TEXT("ms.log.attack"), Args).ToString().TrimStartAndEnd()));
+  // BUG-LIVE-06: non-empty tiered combat lines without hanging leading arrow and with protected damage digits
+  UmHudLog::DescribeCombat(Name(AttackerId), Name(TargetId), Damage, E.Text, E.Full, E.Shorter);
   R.Feed.PushLog(E, static_cast<double>(NowMs()));
   FS08Trace::Write(FString::Printf(TEXT("HUD-LOG add seq=%d turn=%d team=%d kind=combat damage=%d total=%d"), E.Seq, E.Turn,
                                    E.TeamSlot, Damage, R.Feed.GetLog() ? R.Feed.GetLog()->Num() : 0));
@@ -307,7 +301,7 @@ void AS08FlowGameMode::UmHudLogEffect(const FS09LastEffect& Area) {
     E.TeamSlot = Look == ES08TeamSlot::P2 ? 1 : 0;
   }
   FFormatNamedArguments Args;
-  Args.Add(TEXT("card"), FText::FromString(CardName));
+  Args.Add(TEXT("card"), FText::FromString(UmText::SanitizeDisplayGlyphs(CardName, bRu)));
   Args.Add(TEXT("targets"), FText::FromString(FString::Join(Hit, TEXT(", "))));
   Args.Add(TEXT("damage"), Area.Damage);
   E.Text = E.Full = UmText::Format(EUmTable::Hud, Hit.Num() > 0 ? TEXT("hud.log.area") : TEXT("hud.log.area.none"), Args);
@@ -357,8 +351,8 @@ void AS08FlowGameMode::UmHudLogTrail(const FS09LastMovement& Trail, const FStrin
   const bool bEffect = Trail.Source == TEXT("EFFECT");
   const FS09CardView* Card = FindCard(bEffect ? CardName : Trail.BoostName);
   FS09LastMovement Shown = Trail;
-  if (Trail.bBoost) Shown.BoostName = Title(Card, Trail.BoostName);
-  const FString ShownCard = bEffect ? Title(Card, CardName) : CardName;
+  if (Trail.bBoost) Shown.BoostName = UmText::SanitizeDisplayGlyphs(Title(Card, Trail.BoostName), bRu);
+  const FString ShownCard = UmText::SanitizeDisplayGlyphs(bEffect ? Title(Card, CardName) : CardName, bRu);
   if (Card) E.CardId = Card->CardId;
   // 2026-10-21 recheck (v-36: «Крылатое буйство» x3 without the step): a step of a per-fighter effect that left its
   // fighter in place has no move in the trail - the fighter of the resolved choice (seen in pendingEffects) is shown
@@ -419,8 +413,8 @@ FString AS08FlowGameMode::UmHudSlateToast(const FString& Shown) const {
 bool AS08FlowGameMode::UmHudShowSubtitle(const FString& SpeakerName, const FString& Line, int64 DurationMs) {
   if (!UmHud.IsValid() || !UmHud->Feed.SubOnUmg()) return false;
   FUmSubtitleModel M;
-  M.Speaker = UmHudSubtitle::SpeakerText(SpeakerName);
-  M.Line = FText::FromString(Line);
+  M.Speaker = UmHudSubtitle::SpeakerText(UmText::SanitizeDisplayGlyphs(SpeakerName));
+  M.Line = FText::FromString(UmText::SanitizeDisplayGlyphs(Line));
   M.StartMs = static_cast<double>(NowMs());
   M.DurationMs = static_cast<double>(DurationMs);
   UmHud->Feed.ShowSubtitle(M);

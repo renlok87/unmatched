@@ -45,11 +45,11 @@ inline const TCHAR* const TraceFile = TEXT("bench.trace.log");
 /** The -Bench post-measure wait before a shot (ProfileGPU frame), RunRenderBench case 4 -> 5. */
 constexpr float BenchPostSeconds = 3.0f;
 inline const TCHAR* const ActionList =
-    TEXT("reload | shot | state | quit | tune | tunerState | tunerSave | tunerReset | tunerPanel | artView | hotspot | audioqa");
+    TEXT("reload | shot | state | quit | tune | tunerState | tunerSave | tunerReset | tunerPanel | artView | hotspot | audioqa | weather");
 }  // namespace S08LiveTuneSpec
 
 enum class ES08LiveAction : uint8 {
-  None, Reload, Shot, State, Quit, Tune, TunerState, TunerSave, TunerReset, TunerPanel, ArtView, Hotspot, AudioQa
+  None, Reload, Shot, State, Quit, Tune, TunerState, TunerSave, TunerReset, TunerPanel, ArtView, Hotspot, AudioQa, Weather
 };
 
 UNMATCHED_API const TCHAR* S08LiveActionName(ES08LiveAction Action);
@@ -103,6 +103,13 @@ struct UNMATCHED_API FS08LiveCommand {
   int32 ArtViewHeroLight = -1;  // -1 keep, 0 off, 1 on
   int32 ArtViewPause = -1;
   int32 ArtViewHelp = -1;
+  // weather: live weather preset switching for QA/verification
+  FString WeatherPreset;
+  float WeatherIntensity = -1.0f;    // < 0 = unset (default 1.0)
+  float WeatherFlash = -1.0f;        // < 0 = unset (automatic); 0..0.35 = forced test flash (0 under reducedMotion)
+  int32 WeatherReducedMotion = -1;   // -1 keep, 0 off, 1 on
+  int32 WeatherFinalStand = -1;      // -1 keep, 0 off, 1 on
+  bool bWeatherInstant = true;       // snap blend immediately for deterministic captures
 
   /** Parses Text; FileSeq = the seq of the file name (a "seq" field must match it). */
   static bool Parse(const FString& Text, int32 FileSeq, FS08LiveCommand& Out, TArray<FString>& OutErrors);
@@ -252,6 +259,15 @@ struct UNMATCHED_API FS08LiveTuneSession {
   TArray<FString> AudioQaMissedHotspots;
   TArray<FString> AudioQaMissingSfx;
   TArray<FString> AudioQaErrors;
+  // weather audio QA status
+  FString AudioQaWeatherPreset;
+  FString AudioQaWeatherEnclosure;
+  bool bAudioQaWeatherMuffled = false;
+  float AudioQaWeatherLpfHz = 0.0f;
+  int32 AudioQaWeatherBedsExpected = 0;
+  int32 AudioQaWeatherBedsLoaded = 0;
+  int32 AudioQaWeatherBedsPlaying = 0;
+  TArray<FString> AudioQaMissingWeatherBeds;
 };
 
 /** The -Bench 'BENCH measure' stats text (S08FlowGameMode.cpp S08PerfStats). */

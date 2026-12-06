@@ -1,0 +1,3503 @@
+{
+  "schema": "unmatched.weather-vfx-report/1",
+  "tool": "tools/art/diorama/ue_build_weather_vfx.py",
+  "toolVersion": "2",
+  "mode": "build",
+  "weatherRoot": "/Game/EnvKit/FX/Weather",
+  "effectType": "/Game/S08/FX/EffectTypes/NET_UM_Board",
+  "fixedBounds": {
+    "min": [
+      -950.0,
+      -700.0,
+      -120.0
+    ],
+    "max": [
+      950.0,
+      700.0,
+      650.0
+    ]
+  },
+  "counts": {
+    "packTexturesCopied": 6,
+    "proceduralTextures": 7,
+    "masters": 2,
+    "materialInstances": 10,
+    "systems": 12
+  },
+  "errors": [],
+  "warnings": [],
+  "engine": "5.9.0-60738873+++UE5+Release-5.9",
+  "packTextures": {
+    "/Game/EnvKit/FX/Weather/Textures/T_Clouds": {
+      "action": "unchanged",
+      "source": "/Game/Particles_Wind_Control_System/Textures/T_Clouds",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "3b17fc67469a488a53a4f8bfcdefffa5541e960291d5ff26801410dc842ee6c1"
+    },
+    "/Game/EnvKit/FX/Weather/Textures/T_Leaf_Birch_B": {
+      "action": "unchanged",
+      "source": "/Game/Particles_Wind_Control_System/Textures/T_Leaf_Birch_B",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "74bcda1451d8a24eeca05545d8231db1cc8a004a264c05707927088c931ef57c"
+    },
+    "/Game/EnvKit/FX/Weather/Textures/T_Leaf_Cherry_B": {
+      "action": "unchanged",
+      "source": "/Game/Particles_Wind_Control_System/Textures/T_Leaf_Cherry_B",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "f5611649deea8e37d799583291869f19b74fd92b52cfcf16146500c3e23a0da1"
+    },
+    "/Game/EnvKit/FX/Weather/Textures/T_Leaf_Elm_B": {
+      "action": "unchanged",
+      "source": "/Game/Particles_Wind_Control_System/Textures/T_Leaf_Elm_B",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "e57aebcf239dcebcedbd8a5d1ad26d96906aa41e2245e76c43f0fe67faecff76"
+    },
+    "/Game/EnvKit/FX/Weather/Textures/T_Noise_Stormy": {
+      "action": "unchanged",
+      "source": "/Game/WaterMaterials/Textures/T_Noise_Stormy",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "fb0319b51a3a6870f2d78c0dd268b4749428adb93f5002704563f0a6cddaf0ac"
+    },
+    "/Game/EnvKit/FX/Weather/Textures/T_WaterSplash2": {
+      "action": "unchanged",
+      "source": "/Game/WaterMaterials/Textures/T_WaterSplash2",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "185a267e9fef411f0dd769582192775881cc656c14c8164d97b054e56cc7a3b4"
+    }
+  },
+  "proceduralTextures": {
+    "/Game/EnvKit/FX/Weather/Textures/T_Weather_RainStreak": {
+      "action": "unchanged",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "e2b8bb04d0bf6aad1da31a47cd2a3f19f2b54b47cc052e4a855727e39929f325"
+    },
+    "/Game/EnvKit/FX/Weather/Textures/T_Weather_Snowflake": {
+      "action": "imported",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "1714b1d16edfad5df9ae857fc96dd1de12addcd8467e9648a8288072634dabd9"
+    },
+    "/Game/EnvKit/FX/Weather/Textures/T_Weather_BlizzardStreak": {
+      "action": "unchanged",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "3baf33ee8629a71d2f5018d55f5325ba0b5e676bbd6512e1beda63c966bf94db"
+    },
+    "/Game/EnvKit/FX/Weather/Textures/T_Weather_RainRipple": {
+      "action": "unchanged",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "3b486ba7e4c7a33be1355f31a4d1dc0824f159f775244f499d91f6839f9524f6"
+    },
+    "/Game/EnvKit/FX/Weather/Textures/T_Weather_LightningArc": {
+      "action": "unchanged",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "b76c80c0c8a0e4ce2c3c25773af25da35fdc540f3fe965c188488bc74a6a0a18"
+    },
+    "/Game/EnvKit/FX/Weather/Textures/T_Weather_WindWisp": {
+      "action": "imported",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "a31430dc69f463cd32cdb196bdb5719c45fea627779e96be6bfe29b6eb58ba8d"
+    },
+    "/Game/EnvKit/FX/Weather/Textures/T_Weather_AuroraVeil": {
+      "action": "unchanged",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "b9dc45d64eaa921cd18534a21ee03a817447c0662f354f5d4efc3cc66b65eced"
+    }
+  },
+  "materials": {
+    "masters": {
+      "/Game/EnvKit/FX/Weather/M_Weather_Cloud_Translucent": {
+        "action": "unchanged",
+        "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+        "shading_model": "<MaterialShadingModel.MSM_UNLIT: 0>",
+        "used_with_niagara_sprites": true,
+        "expressions": 27,
+        "compile_errors": [],
+        "sha256": "d9805d4195c09275f1e3c5ec84b0e557ed1fedb60a330537e35a3f9227e35303"
+      },
+      "/Game/EnvKit/FX/Weather/M_Weather_RainRipple_Flat": {
+        "action": "unchanged",
+        "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+        "shading_model": "<MaterialShadingModel.MSM_UNLIT: 0>",
+        "used_with_niagara_sprites": true,
+        "expressions": 42,
+        "compile_errors": [],
+        "sha256": "5195767983a9d9577b547624ec3402c55d6fbf5b7d405f36c18fb004e0de94b0"
+      }
+    },
+    "instances": {
+      "/Game/EnvKit/FX/Weather/MI_Weather_RainStreak": {
+        "action": "unchanged",
+        "parent": "/Game/EnvKit/FX/Diorama/M_Diorama_Particle_Translucent",
+        "sha256": "23968ddeb656e4cdc5c52df253028eb3938e0c02ef3c4a6e7ba058745b3e1ebd"
+      },
+      "/Game/EnvKit/FX/Weather/MI_Weather_RainRipple": {
+        "action": "unchanged",
+        "parent": "/Game/EnvKit/FX/Weather/M_Weather_RainRipple_Flat",
+        "sha256": "fd055585c3d7dbb1c5aba1bca30631a3c0bc3b055d05ae53eb31bc48b59abd29"
+      },
+      "/Game/EnvKit/FX/Weather/MI_Weather_Snowflake": {
+        "action": "unchanged",
+        "parent": "/Game/EnvKit/FX/Diorama/M_Diorama_Particle_Translucent",
+        "sha256": "9998a7ef67cad03d2053f3a82ab5a757b203b29e5ff9f9e25ed5fdae15565b64"
+      },
+      "/Game/EnvKit/FX/Weather/MI_Weather_BlizzardStreak": {
+        "action": "unchanged",
+        "parent": "/Game/EnvKit/FX/Diorama/M_Diorama_Particle_Translucent",
+        "sha256": "fddaf50a291b24a6fe196c2e5c90772f28a1ee98399b6ebd16f72bff05f6ef4c"
+      },
+      "/Game/EnvKit/FX/Weather/MI_Weather_FogDrift": {
+        "action": "unchanged",
+        "parent": "/Game/EnvKit/FX/Weather/M_Weather_Cloud_Translucent",
+        "sha256": "e775e1766d0e55f6fdf43d15b3a53e62aee305e431ad8dadd6ba7f973b18286d"
+      },
+      "/Game/EnvKit/FX/Weather/MI_Weather_WindLeaf": {
+        "action": "unchanged",
+        "parent": "/Game/EnvKit/FX/Diorama/M_Diorama_Particle_Translucent",
+        "sha256": "17aa49297706012db5213c484275e59c568110c1a63460608208076703ea9935"
+      },
+      "/Game/EnvKit/FX/Weather/MI_Weather_WindWisp": {
+        "action": "updated",
+        "parent": "/Game/EnvKit/FX/Diorama/M_Diorama_Particle_Translucent",
+        "textures": {
+          "SpriteTex": "/Game/EnvKit/FX/Weather/Textures/T_Weather_WindWisp"
+        },
+        "scalars": {
+          "EmissiveMul": 1.04,
+          "OpacityMul": 0.62,
+          "AlphaPower": 1.0
+        },
+        "role": "Silky translucent wind-current mist wisps for non-forest biomes (NS_Weather_WindWisps)",
+        "sha256": "182f857e6dde6a42eb154c277eb062f87d49797071a4924efdda4bb986b636ca"
+      },
+      "/Game/EnvKit/FX/Weather/MI_Weather_AuroraVeil": {
+        "action": "updated",
+        "parent": "/Game/EnvKit/FX/Diorama/M_Diorama_Particle_Additive",
+        "textures": {
+          "SpriteTex": "/Game/EnvKit/FX/Weather/Textures/T_Weather_AuroraVeil"
+        },
+        "scalars": {
+          "EmissiveMul": 1.24,
+          "OpacityMul": 0.64,
+          "AlphaPower": 1.0
+        },
+        "role": "Shimmering additive cyan-emerald polar aurora curtain veil (NS_Weather_AuroraVeil)",
+        "sha256": "a47d1dbee3c0cb9acc99cd1d1908dcc2c234b54fed112adbc33fc3d7b4d46ece"
+      },
+      "/Game/EnvKit/FX/Weather/MI_Weather_LightningArc": {
+        "action": "unchanged",
+        "parent": "/Game/EnvKit/FX/Diorama/M_Diorama_Particle_Additive",
+        "sha256": "d0b7bdb87e49fbcbd09d48150d07046ed5a5ed755e9c6554eada646a23215722"
+      },
+      "/Game/EnvKit/FX/Weather/MI_Weather_IonArc": {
+        "action": "unchanged",
+        "parent": "/Game/EnvKit/FX/Diorama/M_Diorama_Particle_Additive",
+        "sha256": "a6edd4d512811d14472b940bc1e293c913978b2f7ca3080b70864ae53e476ec6"
+      }
+    }
+  },
+  "systems": {
+    "NS_Weather_RainLight": {
+      "name": "NS_Weather_RainLight",
+      "kind": "continuous",
+      "donor": "/Game/EnvKit/FX/NS_Env_CherryPetals",
+      "target": "/Game/EnvKit/FX/Weather/NS_Weather_RainLight",
+      "specSha256": "2ddb83744f047c690b51bc014bb4b4bc5dec026baa053843d5a83c5201fe52ec",
+      "seed": 396350874,
+      "estParticles": 90,
+      "role": "Crisp TAA-resilient rainfall drizzle with consistent negative-X K1 wind slant (80-110 CPU particles)",
+      "action": "unchanged",
+      "verifyIssues": [],
+      "ok": true,
+      "effectType": "/Game/S08/FX/EffectTypes/NET_UM_Board",
+      "fixedBounds": {
+        "min": [
+          -950.0,
+          -700.0,
+          -120.0
+        ],
+        "max": [
+          950.0,
+          700.0,
+          650.0
+        ]
+      },
+      "spriteMaterial": "/Game/EnvKit/FX/Weather/MI_Weather_RainStreak",
+      "spriteAlignment": "velocity",
+      "spriteFacing": "FACE_CAMERA",
+      "spriteFacingVerified": {
+        "leaf_3": "<NiagaraSpriteFacingMode.FACE_CAMERA: 0>"
+      },
+      "supportedUserParams": {
+        "User.Alpha": {
+          "type": "NiagaraFloat",
+          "default": 0.7200000286102295
+        },
+        "User.Color": {
+          "type": "Vector3f",
+          "default": [
+            0.800000011920929,
+            0.8899999856948853,
+            1.0399999618530273
+          ]
+        },
+        "User.Drag": {
+          "type": "NiagaraFloat",
+          "default": 0.03999999910593033
+        },
+        "User.Gravity": {
+          "type": "Vector3f",
+          "default": [
+            -145,
+            45,
+            -760
+          ]
+        },
+        "User.Lifetime Max": {
+          "type": "NiagaraFloat",
+          "default": 0.8999999761581421
+        },
+        "User.Lifetime Min": {
+          "type": "NiagaraFloat",
+          "default": 0.550000011920929
+        },
+        "User.Maximum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 8
+        },
+        "User.Maximum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Maximum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Minimum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Minimum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Minimum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Noise Frequency": {
+          "type": "NiagaraFloat",
+          "default": 10
+        },
+        "User.SpawnRate": {
+          "type": "NiagaraFloat",
+          "default": 125
+        },
+        "User.Sphere Radius": {
+          "type": "NiagaraFloat",
+          "default": 260
+        },
+        "User.Sprite Size Max": {
+          "type": "Vector2f",
+          "default": [
+            16.5,
+            46
+          ]
+        },
+        "User.Sprite Size Min": {
+          "type": "Vector2f",
+          "default": [
+            11,
+            30
+          ]
+        }
+      },
+      "describe": {
+        "determinism": true,
+        "randomSeed": 396350874,
+        "warmupTime": 0,
+        "emitters": [
+          {
+            "name": "leaf",
+            "enabled": true,
+            "simTarget": "cpu",
+            "determinism": true,
+            "randomSeed": 1080096953,
+            "localSpace": false,
+            "renderers": [
+              {
+                "class": "NiagaraSpriteRendererProperties",
+                "enabled": true,
+                "light": false,
+                "component": false,
+                "alignment": "velocity"
+              }
+            ]
+          }
+        ],
+        "userCount": 17
+      }
+    },
+    "NS_Weather_RainHeavy": {
+      "name": "NS_Weather_RainHeavy",
+      "kind": "continuous",
+      "donor": "/Game/EnvKit/FX/NS_Env_CherryPetals",
+      "target": "/Game/EnvKit/FX/Weather/NS_Weather_RainHeavy",
+      "specSha256": "a3a8cfdb3374234e7f95a3d0217a614484d369b5cd66d091f5498371da8ceacb",
+      "seed": 112522034,
+      "estParticles": 156,
+      "role": "Vivid cinematic wind-slanted thunderstorm rain sheets (140-180 CPU particles, TAA-safe velocity streaks)",
+      "action": "unchanged",
+      "verifyIssues": [],
+      "ok": true,
+      "effectType": "/Game/S08/FX/EffectTypes/NET_UM_Board",
+      "fixedBounds": {
+        "min": [
+          -950.0,
+          -700.0,
+          -120.0
+        ],
+        "max": [
+          950.0,
+          700.0,
+          650.0
+        ]
+      },
+      "spriteMaterial": "/Game/EnvKit/FX/Weather/MI_Weather_RainStreak",
+      "spriteAlignment": "velocity",
+      "spriteFacing": "FACE_CAMERA",
+      "spriteFacingVerified": {
+        "leaf_3": "<NiagaraSpriteFacingMode.FACE_CAMERA: 0>"
+      },
+      "supportedUserParams": {
+        "User.Alpha": {
+          "type": "NiagaraFloat",
+          "default": 0.8600000143051147
+        },
+        "User.Color": {
+          "type": "Vector3f",
+          "default": [
+            0.7799999713897705,
+            0.8899999856948853,
+            1.0800000429153442
+          ]
+        },
+        "User.Drag": {
+          "type": "NiagaraFloat",
+          "default": 0.029999999329447746
+        },
+        "User.Gravity": {
+          "type": "Vector3f",
+          "default": [
+            -210,
+            95,
+            -920
+          ]
+        },
+        "User.Lifetime Max": {
+          "type": "NiagaraFloat",
+          "default": 0.800000011920929
+        },
+        "User.Lifetime Min": {
+          "type": "NiagaraFloat",
+          "default": 0.5
+        },
+        "User.Maximum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 14
+        },
+        "User.Maximum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Maximum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Minimum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Minimum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Minimum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Noise Frequency": {
+          "type": "NiagaraFloat",
+          "default": 12
+        },
+        "User.SpawnRate": {
+          "type": "NiagaraFloat",
+          "default": 240
+        },
+        "User.Sphere Radius": {
+          "type": "NiagaraFloat",
+          "default": 280
+        },
+        "User.Sprite Size Max": {
+          "type": "Vector2f",
+          "default": [
+            21,
+            68
+          ]
+        },
+        "User.Sprite Size Min": {
+          "type": "Vector2f",
+          "default": [
+            14,
+            44
+          ]
+        }
+      },
+      "describe": {
+        "determinism": true,
+        "randomSeed": 112522034,
+        "warmupTime": 0,
+        "emitters": [
+          {
+            "name": "leaf",
+            "enabled": true,
+            "simTarget": "cpu",
+            "determinism": true,
+            "randomSeed": 1655658013,
+            "localSpace": false,
+            "renderers": [
+              {
+                "class": "NiagaraSpriteRendererProperties",
+                "enabled": true,
+                "light": false,
+                "component": false,
+                "alignment": "velocity"
+              }
+            ]
+          }
+        ],
+        "userCount": 17
+      }
+    },
+    "NS_Weather_RainRipples": {
+      "name": "NS_Weather_RainRipples",
+      "kind": "continuous",
+      "donor": "/Game/EnvKit/FX/NS_Env_CherryPetals",
+      "target": "/Game/EnvKit/FX/Weather/NS_Weather_RainRipples",
+      "specSha256": "3dd900417c8b9a83524069958f289ccac969ecd57a39f952e0d4b4b7cb16223b",
+      "seed": 267476854,
+      "estParticles": 28,
+      "role": "Flat horizontal XY water-plane expanding raindrop ripples (2D XY disk spawn + M_Weather_RainRipple_Flat WPO)",
+      "action": "unchanged",
+      "verifyIssues": [],
+      "ok": true,
+      "effectType": "/Game/S08/FX/EffectTypes/NET_UM_Board",
+      "fixedBounds": {
+        "min": [
+          -950.0,
+          -700.0,
+          -120.0
+        ],
+        "max": [
+          950.0,
+          700.0,
+          650.0
+        ]
+      },
+      "spriteMaterial": "/Game/EnvKit/FX/Weather/MI_Weather_RainRipple",
+      "spriteAlignment": "unaligned",
+      "spriteFacing": "CUSTOM_FACING_VECTOR",
+      "spriteFacingVerified": {
+        "leaf_3": "<NiagaraSpriteFacingMode.CUSTOM_FACING_VECTOR: 2>"
+      },
+      "supportedUserParams": {
+        "User.Alpha": {
+          "type": "NiagaraFloat",
+          "default": 0.7200000286102295
+        },
+        "User.Color": {
+          "type": "Vector3f",
+          "default": [
+            0.8399999737739563,
+            0.9300000071525574,
+            1.0800000429153442
+          ]
+        },
+        "User.Drag": {
+          "type": "NiagaraFloat",
+          "default": 10
+        },
+        "User.Gravity": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Lifetime Max": {
+          "type": "NiagaraFloat",
+          "default": 1.100000023841858
+        },
+        "User.Lifetime Min": {
+          "type": "NiagaraFloat",
+          "default": 0.6499999761581421
+        },
+        "User.Maximum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Maximum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Maximum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Minimum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Minimum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Minimum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Noise Frequency": {
+          "type": "NiagaraFloat",
+          "default": 1
+        },
+        "User.SpawnRate": {
+          "type": "NiagaraFloat",
+          "default": 32
+        },
+        "User.Sphere Radius": {
+          "type": "NiagaraFloat",
+          "default": 90
+        },
+        "User.Sprite Size Max": {
+          "type": "Vector2f",
+          "default": [
+            34,
+            34
+          ]
+        },
+        "User.Sprite Size Min": {
+          "type": "Vector2f",
+          "default": [
+            18,
+            18
+          ]
+        }
+      },
+      "describe": {
+        "determinism": true,
+        "randomSeed": 267476854,
+        "warmupTime": 0,
+        "emitters": [
+          {
+            "name": "leaf",
+            "enabled": true,
+            "simTarget": "cpu",
+            "determinism": true,
+            "randomSeed": 1878194763,
+            "localSpace": false,
+            "renderers": [
+              {
+                "class": "NiagaraSpriteRendererProperties",
+                "enabled": true,
+                "light": false,
+                "component": false,
+                "alignment": "unaligned"
+              }
+            ]
+          }
+        ],
+        "userCount": 17
+      }
+    },
+    "NS_Weather_SnowGentle": {
+      "name": "NS_Weather_SnowGentle",
+      "kind": "continuous",
+      "donor": "/Game/EnvKit/FX/NS_Env_CherryPetals",
+      "target": "/Game/EnvKit/FX/Weather/NS_Weather_SnowGentle",
+      "specSha256": "f06c3ca6608a76ff5cfc9cad68c67aebb465ea6501b8e84f7176baf2ee4b443e",
+      "seed": 1054702501,
+      "estParticles": 172,
+      "role": "Rich multi-scale drifting crystalline snowflakes clearly legible at 1080p K1 (150-190 CPU particles)",
+      "spriteFacingApplied": {
+        "leaf_3": "<NiagaraSpriteFacingMode.FACE_CAMERA: 0>"
+      },
+      "tune": {
+        "ok": true,
+        "compiled": true,
+        "errors": [],
+        "unmatchedRules": [],
+        "emitters": [
+          {
+            "emitter": "leaf"
+          }
+        ],
+        "lightRenderersDisabled": 0,
+        "componentRenderersDisabled": 0,
+        "spriteMaterialsSet": 1,
+        "spriteAlignmentsSet": 1,
+        "constants": [
+          {
+            "script": "/Game/EnvKit/FX/Weather/NS_Weather_SnowGentle.NS_Weather_SnowGentle:SystemUpdateScript",
+            "name": "leaf.EmitterState.MaxDistance",
+            "rule": "*EmitterState.MaxDistance",
+            "old": 50000,
+            "new": 50000
+          },
+          {
+            "script": "/Game/EnvKit/FX/Weather/NS_Weather_SnowGentle.NS_Weather_SnowGentle:leaf_3.EmitterUpdateScript",
+            "name": "leaf.EmitterState.MaxDistance",
+            "rule": "*EmitterState.MaxDistance",
+            "old": 50000,
+            "new": 50000
+          },
+          {
+            "script": "/Game/EnvKit/FX/Weather/NS_Weather_SnowGentle.NS_Weather_SnowGentle:leaf_3.SpawnScript",
+            "name": "leaf.ShapeLocation.Non Uniform Scale",
+            "rule": "*ShapeLocation.Non Uniform Scale",
+            "old": [
+              1,
+              1,
+              0.25
+            ],
+            "new": [
+              1,
+              1,
+              0.25
+            ]
+          }
+        ],
+        "user": [
+          {
+            "name": "User.SpawnRate",
+            "old": 42,
+            "new": 42
+          },
+          {
+            "name": "User.Sphere Radius",
+            "old": 270,
+            "new": 270
+          },
+          {
+            "name": "User.Sprite Size Min",
+            "old": [
+              11,
+              11
+            ],
+            "new": [
+              9.5,
+              9.5
+            ]
+          },
+          {
+            "name": "User.Sprite Size Max",
+            "old": [
+              25,
+              25
+            ],
+            "new": [
+              21,
+              21
+            ]
+          },
+          {
+            "name": "User.Lifetime Min",
+            "old": 3.200000047683716,
+            "new": 3.200000047683716
+          },
+          {
+            "name": "User.Lifetime Max",
+            "old": 5,
+            "new": 5
+          },
+          {
+            "name": "User.Gravity",
+            "old": [
+              -28,
+              12,
+              -48
+            ],
+            "new": [
+              -28,
+              12,
+              -48
+            ]
+          },
+          {
+            "name": "User.Drag",
+            "old": 1.399999976158142,
+            "new": 1.399999976158142
+          },
+          {
+            "name": "User.Minimum_Noise Strength",
+            "old": 24,
+            "new": 24
+          },
+          {
+            "name": "User.Maximum_Noise Strength",
+            "old": 58,
+            "new": 58
+          },
+          {
+            "name": "User.Noise Frequency",
+            "old": 14,
+            "new": 14
+          },
+          {
+            "name": "User.Minimum_Rotation",
+            "old": [
+              0,
+              0,
+              0
+            ],
+            "new": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "User.Maximum_Rotation",
+            "old": [
+              0,
+              0,
+              0
+            ],
+            "new": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "User.Minimum_Rotation_Value",
+            "old": -12,
+            "new": -12
+          },
+          {
+            "name": "User.Maximum_Rotation_Value",
+            "old": 12,
+            "new": 12
+          },
+          {
+            "name": "User.Alpha",
+            "old": 0.8799999952316284,
+            "new": 0.8799999952316284
+          },
+          {
+            "name": "User.Color",
+            "old": [
+              0.9700000286102295,
+              1,
+              1.1200000047683716
+            ],
+            "new": [
+              0.9700000286102295,
+              1,
+              1.1200000047683716
+            ]
+          }
+        ]
+      },
+      "action": "updated",
+      "verifyIssues": [],
+      "ok": true,
+      "effectType": "/Game/S08/FX/EffectTypes/NET_UM_Board",
+      "fixedBounds": {
+        "min": [
+          -950.0,
+          -700.0,
+          -120.0
+        ],
+        "max": [
+          950.0,
+          700.0,
+          650.0
+        ]
+      },
+      "spriteMaterial": "/Game/EnvKit/FX/Weather/MI_Weather_Snowflake",
+      "spriteAlignment": "unaligned",
+      "spriteFacing": "FACE_CAMERA",
+      "spriteFacingVerified": {
+        "leaf_3": "<NiagaraSpriteFacingMode.FACE_CAMERA: 0>"
+      },
+      "supportedUserParams": {
+        "User.Alpha": {
+          "type": "NiagaraFloat",
+          "default": 0.8799999952316284
+        },
+        "User.Color": {
+          "type": "Vector3f",
+          "default": [
+            0.9700000286102295,
+            1,
+            1.1200000047683716
+          ]
+        },
+        "User.Drag": {
+          "type": "NiagaraFloat",
+          "default": 1.399999976158142
+        },
+        "User.Gravity": {
+          "type": "Vector3f",
+          "default": [
+            -28,
+            12,
+            -48
+          ]
+        },
+        "User.Lifetime Max": {
+          "type": "NiagaraFloat",
+          "default": 5
+        },
+        "User.Lifetime Min": {
+          "type": "NiagaraFloat",
+          "default": 3.200000047683716
+        },
+        "User.Maximum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 58
+        },
+        "User.Maximum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Maximum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 12
+        },
+        "User.Minimum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 24
+        },
+        "User.Minimum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Minimum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": -12
+        },
+        "User.Noise Frequency": {
+          "type": "NiagaraFloat",
+          "default": 14
+        },
+        "User.SpawnRate": {
+          "type": "NiagaraFloat",
+          "default": 42
+        },
+        "User.Sphere Radius": {
+          "type": "NiagaraFloat",
+          "default": 270
+        },
+        "User.Sprite Size Max": {
+          "type": "Vector2f",
+          "default": [
+            21,
+            21
+          ]
+        },
+        "User.Sprite Size Min": {
+          "type": "Vector2f",
+          "default": [
+            9.5,
+            9.5
+          ]
+        }
+      },
+      "describe": {
+        "determinism": true,
+        "randomSeed": 1054702501,
+        "warmupTime": 0,
+        "emitters": [
+          {
+            "name": "leaf",
+            "enabled": true,
+            "simTarget": "cpu",
+            "determinism": true,
+            "randomSeed": 2046656413,
+            "localSpace": false,
+            "renderers": [
+              {
+                "class": "NiagaraSpriteRendererProperties",
+                "enabled": true,
+                "light": false,
+                "component": false,
+                "alignment": "unaligned"
+              }
+            ]
+          }
+        ],
+        "userCount": 17
+      }
+    },
+    "NS_Weather_Blizzard": {
+      "name": "NS_Weather_Blizzard",
+      "kind": "continuous",
+      "donor": "/Game/EnvKit/FX/NS_Env_CherryPetals",
+      "target": "/Game/EnvKit/FX/Weather/NS_Weather_Blizzard",
+      "specSha256": "36857180e76678401c43fc3d0382afe5f7749995ad78fcab487031d2e37cd37b",
+      "seed": 792354570,
+      "estParticles": 203,
+      "role": "Howling polar snow flurries & blowing spindrift gusts (180-220 CPU particles, unmistakable white snow)",
+      "action": "unchanged",
+      "verifyIssues": [],
+      "ok": true,
+      "effectType": "/Game/S08/FX/EffectTypes/NET_UM_Board",
+      "fixedBounds": {
+        "min": [
+          -950.0,
+          -700.0,
+          -120.0
+        ],
+        "max": [
+          950.0,
+          700.0,
+          650.0
+        ]
+      },
+      "spriteMaterial": "/Game/EnvKit/FX/Weather/MI_Weather_BlizzardStreak",
+      "spriteAlignment": "velocity",
+      "spriteFacing": "FACE_CAMERA",
+      "spriteFacingVerified": {
+        "leaf_3": "<NiagaraSpriteFacingMode.FACE_CAMERA: 0>"
+      },
+      "supportedUserParams": {
+        "User.Alpha": {
+          "type": "NiagaraFloat",
+          "default": 0.8799999952316284
+        },
+        "User.Color": {
+          "type": "Vector3f",
+          "default": [
+            0.9800000190734863,
+            1.0299999713897705,
+            1.1399999856948853
+          ]
+        },
+        "User.Drag": {
+          "type": "NiagaraFloat",
+          "default": 0.3499999940395355
+        },
+        "User.Gravity": {
+          "type": "Vector3f",
+          "default": [
+            -310,
+            105,
+            -185
+          ]
+        },
+        "User.Lifetime Max": {
+          "type": "NiagaraFloat",
+          "default": 1.7000000476837158
+        },
+        "User.Lifetime Min": {
+          "type": "NiagaraFloat",
+          "default": 1.100000023841858
+        },
+        "User.Maximum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 105
+        },
+        "User.Maximum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Maximum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Minimum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 45
+        },
+        "User.Minimum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Minimum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Noise Frequency": {
+          "type": "NiagaraFloat",
+          "default": 18
+        },
+        "User.SpawnRate": {
+          "type": "NiagaraFloat",
+          "default": 145
+        },
+        "User.Sphere Radius": {
+          "type": "NiagaraFloat",
+          "default": 290
+        },
+        "User.Sprite Size Max": {
+          "type": "Vector2f",
+          "default": [
+            40,
+            68
+          ]
+        },
+        "User.Sprite Size Min": {
+          "type": "Vector2f",
+          "default": [
+            22,
+            36
+          ]
+        }
+      },
+      "describe": {
+        "determinism": true,
+        "randomSeed": 792354570,
+        "warmupTime": 0,
+        "emitters": [
+          {
+            "name": "leaf",
+            "enabled": true,
+            "simTarget": "cpu",
+            "determinism": true,
+            "randomSeed": 1613574861,
+            "localSpace": false,
+            "renderers": [
+              {
+                "class": "NiagaraSpriteRendererProperties",
+                "enabled": true,
+                "light": false,
+                "component": false,
+                "alignment": "velocity"
+              }
+            ]
+          }
+        ],
+        "userCount": 17
+      }
+    },
+    "NS_Weather_FogDrifts": {
+      "name": "NS_Weather_FogDrifts",
+      "kind": "continuous",
+      "donor": "/Game/EnvKit/FX/NS_Env_CherryPetals",
+      "target": "/Game/EnvKit/FX/Weather/NS_Weather_FogDrifts",
+      "specSha256": "60900abdbf3efb913ced917b8cf978273f07c061774fb4e1f1bfdfa1dfe706e2",
+      "seed": 1659973110,
+      "estParticles": 62,
+      "role": "Atmospheric rolling perimeter fog banks using radial-masked T_Clouds (50-72 CPU particles, 220-380 uu)",
+      "action": "unchanged",
+      "verifyIssues": [],
+      "ok": true,
+      "effectType": "/Game/S08/FX/EffectTypes/NET_UM_Board",
+      "fixedBounds": {
+        "min": [
+          -950.0,
+          -700.0,
+          -120.0
+        ],
+        "max": [
+          950.0,
+          700.0,
+          650.0
+        ]
+      },
+      "spriteMaterial": "/Game/EnvKit/FX/Weather/MI_Weather_FogDrift",
+      "spriteAlignment": "unaligned",
+      "spriteFacing": "FACE_CAMERA",
+      "spriteFacingVerified": {
+        "leaf_3": "<NiagaraSpriteFacingMode.FACE_CAMERA: 0>"
+      },
+      "supportedUserParams": {
+        "User.Alpha": {
+          "type": "NiagaraFloat",
+          "default": 0.5600000023841858
+        },
+        "User.Color": {
+          "type": "Vector3f",
+          "default": [
+            0.8799999952316284,
+            0.9200000166893005,
+            0.9800000190734863
+          ]
+        },
+        "User.Drag": {
+          "type": "NiagaraFloat",
+          "default": 1.600000023841858
+        },
+        "User.Gravity": {
+          "type": "Vector3f",
+          "default": [
+            -32,
+            12,
+            4
+          ]
+        },
+        "User.Lifetime Max": {
+          "type": "NiagaraFloat",
+          "default": 6.199999809265137
+        },
+        "User.Lifetime Min": {
+          "type": "NiagaraFloat",
+          "default": 4.199999809265137
+        },
+        "User.Maximum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 30
+        },
+        "User.Maximum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Maximum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 4
+        },
+        "User.Minimum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 12
+        },
+        "User.Minimum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Minimum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": -4
+        },
+        "User.Noise Frequency": {
+          "type": "NiagaraFloat",
+          "default": 6
+        },
+        "User.SpawnRate": {
+          "type": "NiagaraFloat",
+          "default": 12
+        },
+        "User.Sphere Radius": {
+          "type": "NiagaraFloat",
+          "default": 280
+        },
+        "User.Sprite Size Max": {
+          "type": "Vector2f",
+          "default": [
+            380,
+            380
+          ]
+        },
+        "User.Sprite Size Min": {
+          "type": "Vector2f",
+          "default": [
+            220,
+            220
+          ]
+        }
+      },
+      "describe": {
+        "determinism": true,
+        "randomSeed": 1659973110,
+        "warmupTime": 0,
+        "emitters": [
+          {
+            "name": "leaf",
+            "enabled": true,
+            "simTarget": "cpu",
+            "determinism": true,
+            "randomSeed": 1332819748,
+            "localSpace": false,
+            "renderers": [
+              {
+                "class": "NiagaraSpriteRendererProperties",
+                "enabled": true,
+                "light": false,
+                "component": false,
+                "alignment": "unaligned"
+              }
+            ]
+          }
+        ],
+        "userCount": 17
+      }
+    },
+    "NS_Weather_WindDebris": {
+      "name": "NS_Weather_WindDebris",
+      "kind": "continuous",
+      "donor": "/Game/EnvKit/FX/NS_Env_CherryPetals",
+      "target": "/Game/EnvKit/FX/Weather/NS_Weather_WindDebris",
+      "specSha256": "164ca445679fd97dbd2246b4fa32c845ea5357faf6c19a49eb30601e1395bf79",
+      "seed": 145211499,
+      "estParticles": 79,
+      "role": "3D tumbling perimeter botanical leaves using PWCS T_Leaf_Birch_B (forest/outdoor biomes only)",
+      "action": "unchanged",
+      "verifyIssues": [],
+      "ok": true,
+      "effectType": "/Game/S08/FX/EffectTypes/NET_UM_Board",
+      "fixedBounds": {
+        "min": [
+          -950.0,
+          -700.0,
+          -120.0
+        ],
+        "max": [
+          950.0,
+          700.0,
+          650.0
+        ]
+      },
+      "spriteMaterial": "/Game/EnvKit/FX/Weather/MI_Weather_WindLeaf",
+      "spriteAlignment": "unaligned",
+      "spriteFacing": "CUSTOM_FACING_VECTOR",
+      "spriteFacingVerified": {
+        "leaf_3": "<NiagaraSpriteFacingMode.CUSTOM_FACING_VECTOR: 2>"
+      },
+      "supportedUserParams": {
+        "User.Alpha": {
+          "type": "NiagaraFloat",
+          "default": 0.9399999976158142
+        },
+        "User.Color": {
+          "type": "Vector3f",
+          "default": [
+            1.0499999523162842,
+            0.949999988079071,
+            0.7200000286102295
+          ]
+        },
+        "User.Drag": {
+          "type": "NiagaraFloat",
+          "default": 0.8500000238418579
+        },
+        "User.Gravity": {
+          "type": "Vector3f",
+          "default": [
+            -125,
+            38,
+            -28
+          ]
+        },
+        "User.Lifetime Max": {
+          "type": "NiagaraFloat",
+          "default": 4.400000095367432
+        },
+        "User.Lifetime Min": {
+          "type": "NiagaraFloat",
+          "default": 2.799999952316284
+        },
+        "User.Maximum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 135
+        },
+        "User.Maximum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            12,
+            12,
+            12
+          ]
+        },
+        "User.Maximum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 22
+        },
+        "User.Minimum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 65
+        },
+        "User.Minimum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            -8,
+            -8,
+            -8
+          ]
+        },
+        "User.Minimum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": -18
+        },
+        "User.Noise Frequency": {
+          "type": "NiagaraFloat",
+          "default": 20
+        },
+        "User.SpawnRate": {
+          "type": "NiagaraFloat",
+          "default": 22
+        },
+        "User.Sphere Radius": {
+          "type": "NiagaraFloat",
+          "default": 260
+        },
+        "User.Sprite Size Max": {
+          "type": "Vector2f",
+          "default": [
+            24,
+            24
+          ]
+        },
+        "User.Sprite Size Min": {
+          "type": "Vector2f",
+          "default": [
+            13,
+            13
+          ]
+        }
+      },
+      "describe": {
+        "determinism": true,
+        "randomSeed": 145211499,
+        "warmupTime": 0,
+        "emitters": [
+          {
+            "name": "leaf",
+            "enabled": true,
+            "simTarget": "cpu",
+            "determinism": true,
+            "randomSeed": 240256004,
+            "localSpace": false,
+            "renderers": [
+              {
+                "class": "NiagaraSpriteRendererProperties",
+                "enabled": true,
+                "light": false,
+                "component": false,
+                "alignment": "unaligned"
+              }
+            ]
+          }
+        ],
+        "userCount": 17
+      }
+    },
+    "NS_Weather_WindWisps": {
+      "name": "NS_Weather_WindWisps",
+      "kind": "continuous",
+      "donor": "/Game/EnvKit/FX/NS_Env_CherryPetals",
+      "target": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps",
+      "specSha256": "e784f18281dd868ce9c452c234f12da42262c5cf64df9a3b12d496ffeb54ea5e",
+      "seed": 2058434125,
+      "estParticles": 53,
+      "role": "Translucent wind-gust cloud wisps & fine sea-spray/dust streaks for non-forest biomes (helicarrier/navy-pier/sarpedon/mcminnville-or)",
+      "spriteFacingApplied": {
+        "leaf_3": "<NiagaraSpriteFacingMode.FACE_CAMERA: 0>"
+      },
+      "tune": {
+        "ok": true,
+        "compiled": true,
+        "errors": [],
+        "unmatchedRules": [],
+        "emitters": [
+          {
+            "emitter": "leaf"
+          }
+        ],
+        "lightRenderersDisabled": 0,
+        "componentRenderersDisabled": 0,
+        "spriteMaterialsSet": 1,
+        "spriteAlignmentsSet": 1,
+        "constants": [
+          {
+            "script": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps.NS_Weather_WindWisps:SystemUpdateScript",
+            "name": "leaf.EmitterState.MaxDistance",
+            "rule": "*EmitterState.MaxDistance",
+            "old": 50000,
+            "new": 50000
+          },
+          {
+            "script": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps.NS_Weather_WindWisps:leaf_3.EmitterUpdateScript",
+            "name": "leaf.EmitterState.MaxDistance",
+            "rule": "*EmitterState.MaxDistance",
+            "old": 50000,
+            "new": 50000
+          },
+          {
+            "script": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps.NS_Weather_WindWisps:leaf_3.SpawnScript",
+            "name": "leaf.InitializeParticle.Sprite Rotation Angle Max",
+            "rule": "*.InitializeParticle.Sprite Rotation Angle*",
+            "old": 0,
+            "new": 0
+          },
+          {
+            "script": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps.NS_Weather_WindWisps:leaf_3.SpawnScript",
+            "name": "leaf.InitializeParticle.Sprite Rotation Angle Min",
+            "rule": "*.InitializeParticle.Sprite Rotation Angle*",
+            "old": 0,
+            "new": 0
+          },
+          {
+            "script": "/Game/EnvKit/FX/Weather/NS_Weather_WindWisps.NS_Weather_WindWisps:leaf_3.SpawnScript",
+            "name": "leaf.ShapeLocation.Non Uniform Scale",
+            "rule": "*ShapeLocation.Non Uniform Scale",
+            "old": [
+              1,
+              1,
+              0.2199999988079071
+            ],
+            "new": [
+              1,
+              1,
+              0.2199999988079071
+            ]
+          }
+        ],
+        "user": [
+          {
+            "name": "User.SpawnRate",
+            "old": 26,
+            "new": 26
+          },
+          {
+            "name": "User.Sphere Radius",
+            "old": 280,
+            "new": 280
+          },
+          {
+            "name": "User.Sprite Size Min",
+            "old": [
+              24,
+              72
+            ],
+            "new": [
+              28,
+              76
+            ]
+          },
+          {
+            "name": "User.Sprite Size Max",
+            "old": [
+              44,
+              135
+            ],
+            "new": [
+              50,
+              140
+            ]
+          },
+          {
+            "name": "User.Lifetime Min",
+            "old": 1.5,
+            "new": 1.5
+          },
+          {
+            "name": "User.Lifetime Max",
+            "old": 2.5999999046325684,
+            "new": 2.5999999046325684
+          },
+          {
+            "name": "User.Gravity",
+            "old": [
+              -220,
+              75,
+              -10
+            ],
+            "new": [
+              -220,
+              75,
+              -10
+            ]
+          },
+          {
+            "name": "User.Drag",
+            "old": 0.3499999940395355,
+            "new": 0.3499999940395355
+          },
+          {
+            "name": "User.Minimum_Noise Strength",
+            "old": 25,
+            "new": 40
+          },
+          {
+            "name": "User.Maximum_Noise Strength",
+            "old": 65,
+            "new": 95
+          },
+          {
+            "name": "User.Noise Frequency",
+            "old": 12,
+            "new": 10
+          },
+          {
+            "name": "User.Minimum_Rotation",
+            "old": [
+              0,
+              0,
+              0
+            ],
+            "new": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "User.Maximum_Rotation",
+            "old": [
+              0,
+              0,
+              0
+            ],
+            "new": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "User.Minimum_Rotation_Value",
+            "old": 0,
+            "new": 0
+          },
+          {
+            "name": "User.Maximum_Rotation_Value",
+            "old": 0,
+            "new": 0
+          },
+          {
+            "name": "User.Alpha",
+            "old": 0.6200000047683716,
+            "new": 0.41999998688697815
+          },
+          {
+            "name": "User.Color",
+            "old": [
+              0.8999999761581421,
+              0.9399999976158142,
+              1
+            ],
+            "new": [
+              0.8999999761581421,
+              0.9399999976158142,
+              1
+            ]
+          }
+        ]
+      },
+      "action": "updated",
+      "verifyIssues": [],
+      "ok": true,
+      "effectType": "/Game/S08/FX/EffectTypes/NET_UM_Board",
+      "fixedBounds": {
+        "min": [
+          -950.0,
+          -700.0,
+          -120.0
+        ],
+        "max": [
+          950.0,
+          700.0,
+          650.0
+        ]
+      },
+      "spriteMaterial": "/Game/EnvKit/FX/Weather/MI_Weather_WindWisp",
+      "spriteAlignment": "velocity",
+      "spriteFacing": "FACE_CAMERA",
+      "spriteFacingVerified": {
+        "leaf_3": "<NiagaraSpriteFacingMode.FACE_CAMERA: 0>"
+      },
+      "supportedUserParams": {
+        "User.Alpha": {
+          "type": "NiagaraFloat",
+          "default": 0.41999998688697815
+        },
+        "User.Color": {
+          "type": "Vector3f",
+          "default": [
+            0.8999999761581421,
+            0.9399999976158142,
+            1
+          ]
+        },
+        "User.Drag": {
+          "type": "NiagaraFloat",
+          "default": 0.3499999940395355
+        },
+        "User.Gravity": {
+          "type": "Vector3f",
+          "default": [
+            -220,
+            75,
+            -10
+          ]
+        },
+        "User.Lifetime Max": {
+          "type": "NiagaraFloat",
+          "default": 2.5999999046325684
+        },
+        "User.Lifetime Min": {
+          "type": "NiagaraFloat",
+          "default": 1.5
+        },
+        "User.Maximum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 95
+        },
+        "User.Maximum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Maximum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Minimum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 40
+        },
+        "User.Minimum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Minimum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Noise Frequency": {
+          "type": "NiagaraFloat",
+          "default": 10
+        },
+        "User.SpawnRate": {
+          "type": "NiagaraFloat",
+          "default": 26
+        },
+        "User.Sphere Radius": {
+          "type": "NiagaraFloat",
+          "default": 280
+        },
+        "User.Sprite Size Max": {
+          "type": "Vector2f",
+          "default": [
+            50,
+            140
+          ]
+        },
+        "User.Sprite Size Min": {
+          "type": "Vector2f",
+          "default": [
+            28,
+            76
+          ]
+        }
+      },
+      "describe": {
+        "determinism": true,
+        "randomSeed": 2058434125,
+        "warmupTime": 0,
+        "emitters": [
+          {
+            "name": "leaf",
+            "enabled": true,
+            "simTarget": "cpu",
+            "determinism": true,
+            "randomSeed": 1719423853,
+            "localSpace": false,
+            "renderers": [
+              {
+                "class": "NiagaraSpriteRendererProperties",
+                "enabled": true,
+                "light": false,
+                "component": false,
+                "alignment": "velocity"
+              }
+            ]
+          }
+        ],
+        "userCount": 17
+      }
+    },
+    "NS_Weather_AuroraVeil": {
+      "name": "NS_Weather_AuroraVeil",
+      "kind": "continuous",
+      "donor": "/Game/EnvKit/FX/NS_Env_CherryPetals",
+      "target": "/Game/EnvKit/FX/Weather/NS_Weather_AuroraVeil",
+      "specSha256": "090a0edf93b9e4d589eea98466378c75adcd2172c45876da4ee103be04e74851",
+      "seed": 226190777,
+      "estParticles": 40,
+      "role": "Shimmering translucent cyan-emerald polar aurora curtain ribbons for wild_hunt_aurora (naglfar/kaer-morhen)",
+      "spriteFacingApplied": {
+        "leaf_3": "<NiagaraSpriteFacingMode.FACE_CAMERA: 0>"
+      },
+      "tune": {
+        "ok": true,
+        "compiled": true,
+        "errors": [],
+        "unmatchedRules": [],
+        "emitters": [
+          {
+            "emitter": "leaf"
+          }
+        ],
+        "lightRenderersDisabled": 0,
+        "componentRenderersDisabled": 0,
+        "spriteMaterialsSet": 1,
+        "spriteAlignmentsSet": 1,
+        "constants": [
+          {
+            "script": "/Game/EnvKit/FX/Weather/NS_Weather_AuroraVeil.NS_Weather_AuroraVeil:SystemUpdateScript",
+            "name": "leaf.EmitterState.MaxDistance",
+            "rule": "*EmitterState.MaxDistance",
+            "old": 50000,
+            "new": 50000
+          },
+          {
+            "script": "/Game/EnvKit/FX/Weather/NS_Weather_AuroraVeil.NS_Weather_AuroraVeil:leaf_3.EmitterUpdateScript",
+            "name": "leaf.EmitterState.MaxDistance",
+            "rule": "*EmitterState.MaxDistance",
+            "old": 50000,
+            "new": 50000
+          },
+          {
+            "script": "/Game/EnvKit/FX/Weather/NS_Weather_AuroraVeil.NS_Weather_AuroraVeil:leaf_3.SpawnScript",
+            "name": "leaf.InitializeParticle.Sprite Rotation Angle Max",
+            "rule": "*.InitializeParticle.Sprite Rotation Angle*",
+            "old": 0,
+            "new": 0
+          },
+          {
+            "script": "/Game/EnvKit/FX/Weather/NS_Weather_AuroraVeil.NS_Weather_AuroraVeil:leaf_3.SpawnScript",
+            "name": "leaf.InitializeParticle.Sprite Rotation Angle Min",
+            "rule": "*.InitializeParticle.Sprite Rotation Angle*",
+            "old": 0,
+            "new": 0
+          },
+          {
+            "script": "/Game/EnvKit/FX/Weather/NS_Weather_AuroraVeil.NS_Weather_AuroraVeil:leaf_3.SpawnScript",
+            "name": "leaf.ShapeLocation.Non Uniform Scale",
+            "rule": "*ShapeLocation.Non Uniform Scale",
+            "old": [
+              1,
+              1,
+              0.18000000715255737
+            ],
+            "new": [
+              1,
+              1,
+              0.18000000715255737
+            ]
+          }
+        ],
+        "user": [
+          {
+            "name": "User.SpawnRate",
+            "old": 9.5,
+            "new": 9.5
+          },
+          {
+            "name": "User.Sphere Radius",
+            "old": 290,
+            "new": 290
+          },
+          {
+            "name": "User.Sprite Size Min",
+            "old": [
+              145,
+              220
+            ],
+            "new": [
+              145,
+              220
+            ]
+          },
+          {
+            "name": "User.Sprite Size Max",
+            "old": [
+              260,
+              360
+            ],
+            "new": [
+              260,
+              360
+            ]
+          },
+          {
+            "name": "User.Lifetime Min",
+            "old": 3.200000047683716,
+            "new": 3.200000047683716
+          },
+          {
+            "name": "User.Lifetime Max",
+            "old": 5.199999809265137,
+            "new": 5.199999809265137
+          },
+          {
+            "name": "User.Gravity",
+            "old": [
+              -48,
+              16,
+              18
+            ],
+            "new": [
+              -48,
+              16,
+              18
+            ]
+          },
+          {
+            "name": "User.Drag",
+            "old": 1.399999976158142,
+            "new": 1.399999976158142
+          },
+          {
+            "name": "User.Minimum_Noise Strength",
+            "old": 12,
+            "new": 12
+          },
+          {
+            "name": "User.Maximum_Noise Strength",
+            "old": 30,
+            "new": 30
+          },
+          {
+            "name": "User.Noise Frequency",
+            "old": 5,
+            "new": 5
+          },
+          {
+            "name": "User.Minimum_Rotation",
+            "old": [
+              0,
+              0,
+              0
+            ],
+            "new": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "User.Maximum_Rotation",
+            "old": [
+              0,
+              0,
+              0
+            ],
+            "new": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "User.Minimum_Rotation_Value",
+            "old": -3,
+            "new": -3
+          },
+          {
+            "name": "User.Maximum_Rotation_Value",
+            "old": 3,
+            "new": 3
+          },
+          {
+            "name": "User.Alpha",
+            "old": 0.5199999809265137,
+            "new": 0.4000000059604645
+          },
+          {
+            "name": "User.Color",
+            "old": [
+              0.3499999940395355,
+              1.1799999475479126,
+              1.0499999523162842
+            ],
+            "new": [
+              0.3499999940395355,
+              1.1799999475479126,
+              1.0499999523162842
+            ]
+          }
+        ]
+      },
+      "action": "updated",
+      "verifyIssues": [],
+      "ok": true,
+      "effectType": "/Game/S08/FX/EffectTypes/NET_UM_Board",
+      "fixedBounds": {
+        "min": [
+          -950.0,
+          -700.0,
+          -120.0
+        ],
+        "max": [
+          950.0,
+          700.0,
+          650.0
+        ]
+      },
+      "spriteMaterial": "/Game/EnvKit/FX/Weather/MI_Weather_AuroraVeil",
+      "spriteAlignment": "unaligned",
+      "spriteFacing": "FACE_CAMERA",
+      "spriteFacingVerified": {
+        "leaf_3": "<NiagaraSpriteFacingMode.FACE_CAMERA: 0>"
+      },
+      "supportedUserParams": {
+        "User.Alpha": {
+          "type": "NiagaraFloat",
+          "default": 0.4000000059604645
+        },
+        "User.Color": {
+          "type": "Vector3f",
+          "default": [
+            0.3499999940395355,
+            1.1799999475479126,
+            1.0499999523162842
+          ]
+        },
+        "User.Drag": {
+          "type": "NiagaraFloat",
+          "default": 1.399999976158142
+        },
+        "User.Gravity": {
+          "type": "Vector3f",
+          "default": [
+            -48,
+            16,
+            18
+          ]
+        },
+        "User.Lifetime Max": {
+          "type": "NiagaraFloat",
+          "default": 5.199999809265137
+        },
+        "User.Lifetime Min": {
+          "type": "NiagaraFloat",
+          "default": 3.200000047683716
+        },
+        "User.Maximum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 30
+        },
+        "User.Maximum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Maximum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 3
+        },
+        "User.Minimum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 12
+        },
+        "User.Minimum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Minimum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": -3
+        },
+        "User.Noise Frequency": {
+          "type": "NiagaraFloat",
+          "default": 5
+        },
+        "User.SpawnRate": {
+          "type": "NiagaraFloat",
+          "default": 9.5
+        },
+        "User.Sphere Radius": {
+          "type": "NiagaraFloat",
+          "default": 290
+        },
+        "User.Sprite Size Max": {
+          "type": "Vector2f",
+          "default": [
+            260,
+            360
+          ]
+        },
+        "User.Sprite Size Min": {
+          "type": "Vector2f",
+          "default": [
+            145,
+            220
+          ]
+        }
+      },
+      "describe": {
+        "determinism": true,
+        "randomSeed": 226190777,
+        "warmupTime": 0,
+        "emitters": [
+          {
+            "name": "leaf",
+            "enabled": true,
+            "simTarget": "cpu",
+            "determinism": true,
+            "randomSeed": 1169514832,
+            "localSpace": false,
+            "renderers": [
+              {
+                "class": "NiagaraSpriteRendererProperties",
+                "enabled": true,
+                "light": false,
+                "component": false,
+                "alignment": "unaligned"
+              }
+            ]
+          }
+        ],
+        "userCount": 17
+      }
+    },
+    "NS_Weather_IonCrackles": {
+      "name": "NS_Weather_IonCrackles",
+      "kind": "continuous",
+      "donor": "/Game/EnvKit/FX/NS_Env_CherryPetals",
+      "target": "/Game/EnvKit/FX/Weather/NS_Weather_IonCrackles",
+      "specSha256": "8f1decd39399ca43dcb51dd1fc7bdf7c43486c8540c01fd7b1567a5d41bb7c66",
+      "seed": 424390713,
+      "estParticles": 15,
+      "role": "Continuous crackling emerald HDR ion-arc filaments for steady-state ufo_ion_storm visibility (mcminnville-or)",
+      "action": "unchanged",
+      "verifyIssues": [],
+      "ok": true,
+      "effectType": "/Game/S08/FX/EffectTypes/NET_UM_Board",
+      "fixedBounds": {
+        "min": [
+          -950.0,
+          -700.0,
+          -120.0
+        ],
+        "max": [
+          950.0,
+          700.0,
+          650.0
+        ]
+      },
+      "spriteMaterial": "/Game/EnvKit/FX/Weather/MI_Weather_IonArc",
+      "spriteAlignment": "velocity",
+      "spriteFacing": "FACE_CAMERA",
+      "spriteFacingVerified": {
+        "leaf_3": "<NiagaraSpriteFacingMode.FACE_CAMERA: 0>"
+      },
+      "supportedUserParams": {
+        "User.Alpha": {
+          "type": "NiagaraFloat",
+          "default": 0.8799999952316284
+        },
+        "User.Color": {
+          "type": "Vector3f",
+          "default": [
+            0.3799999952316284,
+            2.200000047683716,
+            1.149999976158142
+          ]
+        },
+        "User.Drag": {
+          "type": "NiagaraFloat",
+          "default": 0.15000000596046448
+        },
+        "User.Gravity": {
+          "type": "Vector3f",
+          "default": [
+            -140,
+            55,
+            -180
+          ]
+        },
+        "User.Lifetime Max": {
+          "type": "NiagaraFloat",
+          "default": 0.7200000286102295
+        },
+        "User.Lifetime Min": {
+          "type": "NiagaraFloat",
+          "default": 0.3499999940395355
+        },
+        "User.Maximum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 260
+        },
+        "User.Maximum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Maximum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Minimum_Noise Strength": {
+          "type": "NiagaraFloat",
+          "default": 120
+        },
+        "User.Minimum_Rotation": {
+          "type": "Vector3f",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "User.Minimum_Rotation_Value": {
+          "type": "NiagaraFloat",
+          "default": 0
+        },
+        "User.Noise Frequency": {
+          "type": "NiagaraFloat",
+          "default": 28
+        },
+        "User.SpawnRate": {
+          "type": "NiagaraFloat",
+          "default": 28
+        },
+        "User.Sphere Radius": {
+          "type": "NiagaraFloat",
+          "default": 240
+        },
+        "User.Sprite Size Max": {
+          "type": "Vector2f",
+          "default": [
+            42,
+            118
+          ]
+        },
+        "User.Sprite Size Min": {
+          "type": "Vector2f",
+          "default": [
+            22,
+            62
+          ]
+        }
+      },
+      "describe": {
+        "determinism": true,
+        "randomSeed": 424390713,
+        "warmupTime": 0,
+        "emitters": [
+          {
+            "name": "leaf",
+            "enabled": true,
+            "simTarget": "cpu",
+            "determinism": true,
+            "randomSeed": 1864149676,
+            "localSpace": false,
+            "renderers": [
+              {
+                "class": "NiagaraSpriteRendererProperties",
+                "enabled": true,
+                "light": false,
+                "component": false,
+                "alignment": "velocity"
+              }
+            ]
+          }
+        ],
+        "userCount": 17
+      }
+    },
+    "NS_Weather_LightningArc": {
+      "name": "NS_Weather_LightningArc",
+      "kind": "burst",
+      "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
+      "target": "/Game/EnvKit/FX/Weather/NS_Weather_LightningArc",
+      "specSha256": "01dd5b1fbfc7f2c397d3ddd2742c62343fd6c11d2ade5046c74903f63933d0cf",
+      "seed": 2105547572,
+      "estParticles": 26,
+      "role": "One-shot peripheral high-voltage lightning arc flash (26 CPU particles, 0.35s, OFF on ReducedMotion)",
+      "action": "unchanged",
+      "verifyIssues": [],
+      "ok": true,
+      "effectType": "/Game/S08/FX/EffectTypes/NET_UM_Board",
+      "fixedBounds": {
+        "min": [
+          -950.0,
+          -700.0,
+          -120.0
+        ],
+        "max": [
+          950.0,
+          700.0,
+          650.0
+        ]
+      },
+      "spriteMaterial": "/Game/EnvKit/FX/Weather/MI_Weather_LightningArc",
+      "spriteAlignment": "velocity",
+      "spriteFacing": "AUTOMATIC",
+      "spriteFacingVerified": {
+        "DirectionalBurst": "<NiagaraSpriteFacingMode.AUTOMATIC: 5>"
+      },
+      "supportedUserParams": {},
+      "describe": {
+        "determinism": true,
+        "randomSeed": 2105547572,
+        "warmupTime": 0,
+        "emitters": [
+          {
+            "name": "LocationBasedRibbon",
+            "enabled": false,
+            "simTarget": "cpu",
+            "determinism": true,
+            "randomSeed": 705609552,
+            "localSpace": false,
+            "renderers": [
+              {
+                "class": "NiagaraRibbonRendererProperties",
+                "enabled": true,
+                "light": false,
+                "component": false
+              }
+            ]
+          },
+          {
+            "name": "DirectionalBurst",
+            "enabled": true,
+            "simTarget": "cpu",
+            "determinism": true,
+            "randomSeed": 705609553,
+            "localSpace": false,
+            "renderers": [
+              {
+                "class": "NiagaraSpriteRendererProperties",
+                "enabled": true,
+                "light": false,
+                "component": false,
+                "alignment": "velocity"
+              }
+            ]
+          }
+        ],
+        "userCount": 0
+      },
+      "burstConstants": {
+        "DirectionalBurst.EmitterState.Loop Duration": 0.5,
+        "DirectionalBurst.EmitterState.MaxDistance": 50000,
+        "DirectionalBurst.SpawnBurst_Instantaneous.Loop Count Limit": 1,
+        "DirectionalBurst.SpawnBurst_Instantaneous.Spawn Count": 26,
+        "DirectionalBurst.SpawnBurst_Instantaneous.Spawn Time": 0,
+        "LocationBasedRibbon.InitializeParticle.Color": [
+          1.5499999523162842,
+          2.450000047683716,
+          4.5,
+          1
+        ],
+        "LocationBasedRibbon.InitializeParticle.Lifetime": 0.6000000238418579,
+        "LocationBasedRibbon.EmitterState.Loop Duration": 0.5,
+        "LocationBasedRibbon.EmitterState.MaxDistance": 50000,
+        "DirectionalBurst.AddVelocityInCone.Cone Angle": 48,
+        "DirectionalBurst.AddVelocityInCone.Cone Axis": [
+          0,
+          0,
+          -1
+        ],
+        "DirectionalBurst.GravityForce.Gravity": [
+          0,
+          0,
+          -180
+        ],
+        "DirectionalBurst.InitializeParticle.Color": [
+          1.5499999523162842,
+          2.450000047683716,
+          4.5,
+          1
+        ],
+        "DirectionalBurst.InitializeParticle.Lifetime Max": 0.36000001430511475,
+        "DirectionalBurst.InitializeParticle.Lifetime Min": 0.14000000059604645,
+        "DirectionalBurst.InitializeParticle.Sprite Size Max": [
+          38,
+          165
+        ],
+        "DirectionalBurst.InitializeParticle.Sprite Size Min": [
+          22,
+          82
+        ],
+        "DirectionalBurst.RandomRangeFloat002.Maximum": 820,
+        "DirectionalBurst.RandomRangeFloat002.Minimum": 440,
+        "DirectionalBurst.ScaleSpriteSizeBySpeed.Max Scale Factor": [
+          1.2000000476837158,
+          2.5
+        ],
+        "DirectionalBurst.ScaleSpriteSizeBySpeed.Min Scale Factor": [
+          1,
+          1.2000000476837158
+        ],
+        "DirectionalBurst.ScaleSpriteSizeBySpeed.Velocity Threshold": 320
+      }
+    },
+    "NS_Weather_IonArc": {
+      "name": "NS_Weather_IonArc",
+      "kind": "burst",
+      "donor": "/Niagara/DefaultAssets/Templates/Systems/DirectionalBurst",
+      "target": "/Game/EnvKit/FX/Weather/NS_Weather_IonArc",
+      "specSha256": "f4c4485b75137a859d40c5154eae56112761da8bc9a958cf7f32a93ae093e33a",
+      "seed": 2098284117,
+      "estParticles": 28,
+      "role": "One-shot emerald-green HDR electric/ion burst for ufo_ion_storm (28 CPU particles, 0.38s, OFF on ReducedMotion)",
+      "action": "unchanged",
+      "verifyIssues": [],
+      "ok": true,
+      "effectType": "/Game/S08/FX/EffectTypes/NET_UM_Board",
+      "fixedBounds": {
+        "min": [
+          -950.0,
+          -700.0,
+          -120.0
+        ],
+        "max": [
+          950.0,
+          700.0,
+          650.0
+        ]
+      },
+      "spriteMaterial": "/Game/EnvKit/FX/Weather/MI_Weather_IonArc",
+      "spriteAlignment": "velocity",
+      "spriteFacing": "AUTOMATIC",
+      "spriteFacingVerified": {
+        "DirectionalBurst": "<NiagaraSpriteFacingMode.AUTOMATIC: 5>"
+      },
+      "supportedUserParams": {},
+      "describe": {
+        "determinism": true,
+        "randomSeed": 2098284117,
+        "warmupTime": 0,
+        "emitters": [
+          {
+            "name": "LocationBasedRibbon",
+            "enabled": false,
+            "simTarget": "cpu",
+            "determinism": true,
+            "randomSeed": 1885961310,
+            "localSpace": false,
+            "renderers": [
+              {
+                "class": "NiagaraRibbonRendererProperties",
+                "enabled": true,
+                "light": false,
+                "component": false
+              }
+            ]
+          },
+          {
+            "name": "DirectionalBurst",
+            "enabled": true,
+            "simTarget": "cpu",
+            "determinism": true,
+            "randomSeed": 1885961311,
+            "localSpace": false,
+            "renderers": [
+              {
+                "class": "NiagaraSpriteRendererProperties",
+                "enabled": true,
+                "light": false,
+                "component": false,
+                "alignment": "velocity"
+              }
+            ]
+          }
+        ],
+        "userCount": 0
+      },
+      "burstConstants": {
+        "DirectionalBurst.EmitterState.Loop Duration": 0.5,
+        "DirectionalBurst.EmitterState.MaxDistance": 50000,
+        "DirectionalBurst.SpawnBurst_Instantaneous.Loop Count Limit": 1,
+        "DirectionalBurst.SpawnBurst_Instantaneous.Spawn Count": 28,
+        "DirectionalBurst.SpawnBurst_Instantaneous.Spawn Time": 0,
+        "LocationBasedRibbon.InitializeParticle.Color": [
+          0.41999998688697815,
+          3.8499999046325684,
+          1.850000023841858,
+          1
+        ],
+        "LocationBasedRibbon.InitializeParticle.Lifetime": 0.6000000238418579,
+        "LocationBasedRibbon.EmitterState.Loop Duration": 0.5,
+        "LocationBasedRibbon.EmitterState.MaxDistance": 50000,
+        "DirectionalBurst.AddVelocityInCone.Cone Angle": 52,
+        "DirectionalBurst.AddVelocityInCone.Cone Axis": [
+          0,
+          0,
+          -1
+        ],
+        "DirectionalBurst.GravityForce.Gravity": [
+          0,
+          0,
+          -140
+        ],
+        "DirectionalBurst.InitializeParticle.Color": [
+          0.41999998688697815,
+          3.8499999046325684,
+          1.850000023841858,
+          1
+        ],
+        "DirectionalBurst.InitializeParticle.Lifetime Max": 0.3799999952316284,
+        "DirectionalBurst.InitializeParticle.Lifetime Min": 0.15000000596046448,
+        "DirectionalBurst.InitializeParticle.Sprite Size Max": [
+          42,
+          175
+        ],
+        "DirectionalBurst.InitializeParticle.Sprite Size Min": [
+          24,
+          86
+        ],
+        "DirectionalBurst.RandomRangeFloat002.Maximum": 800,
+        "DirectionalBurst.RandomRangeFloat002.Minimum": 420,
+        "DirectionalBurst.ScaleSpriteSizeBySpeed.Max Scale Factor": [
+          1.2000000476837158,
+          2.5
+        ],
+        "DirectionalBurst.ScaleSpriteSizeBySpeed.Min Scale Factor": [
+          1,
+          1.2000000476837158
+        ],
+        "DirectionalBurst.ScaleSpriteSizeBySpeed.Velocity Threshold": 320
+      }
+    }
+  },
+  "supportedUserParamsBySystem": {
+    "NS_Weather_RainLight": {
+      "User.Alpha": {
+        "type": "NiagaraFloat",
+        "default": 0.7200000286102295
+      },
+      "User.Color": {
+        "type": "Vector3f",
+        "default": [
+          0.800000011920929,
+          0.8899999856948853,
+          1.0399999618530273
+        ]
+      },
+      "User.Drag": {
+        "type": "NiagaraFloat",
+        "default": 0.03999999910593033
+      },
+      "User.Gravity": {
+        "type": "Vector3f",
+        "default": [
+          -145,
+          45,
+          -760
+        ]
+      },
+      "User.Lifetime Max": {
+        "type": "NiagaraFloat",
+        "default": 0.8999999761581421
+      },
+      "User.Lifetime Min": {
+        "type": "NiagaraFloat",
+        "default": 0.550000011920929
+      },
+      "User.Maximum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 8
+      },
+      "User.Maximum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Maximum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Minimum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Minimum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Minimum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Noise Frequency": {
+        "type": "NiagaraFloat",
+        "default": 10
+      },
+      "User.SpawnRate": {
+        "type": "NiagaraFloat",
+        "default": 125
+      },
+      "User.Sphere Radius": {
+        "type": "NiagaraFloat",
+        "default": 260
+      },
+      "User.Sprite Size Max": {
+        "type": "Vector2f",
+        "default": [
+          16.5,
+          46
+        ]
+      },
+      "User.Sprite Size Min": {
+        "type": "Vector2f",
+        "default": [
+          11,
+          30
+        ]
+      }
+    },
+    "NS_Weather_RainHeavy": {
+      "User.Alpha": {
+        "type": "NiagaraFloat",
+        "default": 0.8600000143051147
+      },
+      "User.Color": {
+        "type": "Vector3f",
+        "default": [
+          0.7799999713897705,
+          0.8899999856948853,
+          1.0800000429153442
+        ]
+      },
+      "User.Drag": {
+        "type": "NiagaraFloat",
+        "default": 0.029999999329447746
+      },
+      "User.Gravity": {
+        "type": "Vector3f",
+        "default": [
+          -210,
+          95,
+          -920
+        ]
+      },
+      "User.Lifetime Max": {
+        "type": "NiagaraFloat",
+        "default": 0.800000011920929
+      },
+      "User.Lifetime Min": {
+        "type": "NiagaraFloat",
+        "default": 0.5
+      },
+      "User.Maximum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 14
+      },
+      "User.Maximum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Maximum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Minimum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Minimum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Minimum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Noise Frequency": {
+        "type": "NiagaraFloat",
+        "default": 12
+      },
+      "User.SpawnRate": {
+        "type": "NiagaraFloat",
+        "default": 240
+      },
+      "User.Sphere Radius": {
+        "type": "NiagaraFloat",
+        "default": 280
+      },
+      "User.Sprite Size Max": {
+        "type": "Vector2f",
+        "default": [
+          21,
+          68
+        ]
+      },
+      "User.Sprite Size Min": {
+        "type": "Vector2f",
+        "default": [
+          14,
+          44
+        ]
+      }
+    },
+    "NS_Weather_RainRipples": {
+      "User.Alpha": {
+        "type": "NiagaraFloat",
+        "default": 0.7200000286102295
+      },
+      "User.Color": {
+        "type": "Vector3f",
+        "default": [
+          0.8399999737739563,
+          0.9300000071525574,
+          1.0800000429153442
+        ]
+      },
+      "User.Drag": {
+        "type": "NiagaraFloat",
+        "default": 10
+      },
+      "User.Gravity": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Lifetime Max": {
+        "type": "NiagaraFloat",
+        "default": 1.100000023841858
+      },
+      "User.Lifetime Min": {
+        "type": "NiagaraFloat",
+        "default": 0.6499999761581421
+      },
+      "User.Maximum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Maximum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Maximum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Minimum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Minimum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Minimum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Noise Frequency": {
+        "type": "NiagaraFloat",
+        "default": 1
+      },
+      "User.SpawnRate": {
+        "type": "NiagaraFloat",
+        "default": 32
+      },
+      "User.Sphere Radius": {
+        "type": "NiagaraFloat",
+        "default": 90
+      },
+      "User.Sprite Size Max": {
+        "type": "Vector2f",
+        "default": [
+          34,
+          34
+        ]
+      },
+      "User.Sprite Size Min": {
+        "type": "Vector2f",
+        "default": [
+          18,
+          18
+        ]
+      }
+    },
+    "NS_Weather_SnowGentle": {
+      "User.Alpha": {
+        "type": "NiagaraFloat",
+        "default": 0.8799999952316284
+      },
+      "User.Color": {
+        "type": "Vector3f",
+        "default": [
+          0.9700000286102295,
+          1,
+          1.1200000047683716
+        ]
+      },
+      "User.Drag": {
+        "type": "NiagaraFloat",
+        "default": 1.399999976158142
+      },
+      "User.Gravity": {
+        "type": "Vector3f",
+        "default": [
+          -28,
+          12,
+          -48
+        ]
+      },
+      "User.Lifetime Max": {
+        "type": "NiagaraFloat",
+        "default": 5
+      },
+      "User.Lifetime Min": {
+        "type": "NiagaraFloat",
+        "default": 3.200000047683716
+      },
+      "User.Maximum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 58
+      },
+      "User.Maximum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Maximum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 12
+      },
+      "User.Minimum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 24
+      },
+      "User.Minimum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Minimum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": -12
+      },
+      "User.Noise Frequency": {
+        "type": "NiagaraFloat",
+        "default": 14
+      },
+      "User.SpawnRate": {
+        "type": "NiagaraFloat",
+        "default": 42
+      },
+      "User.Sphere Radius": {
+        "type": "NiagaraFloat",
+        "default": 270
+      },
+      "User.Sprite Size Max": {
+        "type": "Vector2f",
+        "default": [
+          21,
+          21
+        ]
+      },
+      "User.Sprite Size Min": {
+        "type": "Vector2f",
+        "default": [
+          9.5,
+          9.5
+        ]
+      }
+    },
+    "NS_Weather_Blizzard": {
+      "User.Alpha": {
+        "type": "NiagaraFloat",
+        "default": 0.8799999952316284
+      },
+      "User.Color": {
+        "type": "Vector3f",
+        "default": [
+          0.9800000190734863,
+          1.0299999713897705,
+          1.1399999856948853
+        ]
+      },
+      "User.Drag": {
+        "type": "NiagaraFloat",
+        "default": 0.3499999940395355
+      },
+      "User.Gravity": {
+        "type": "Vector3f",
+        "default": [
+          -310,
+          105,
+          -185
+        ]
+      },
+      "User.Lifetime Max": {
+        "type": "NiagaraFloat",
+        "default": 1.7000000476837158
+      },
+      "User.Lifetime Min": {
+        "type": "NiagaraFloat",
+        "default": 1.100000023841858
+      },
+      "User.Maximum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 105
+      },
+      "User.Maximum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Maximum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Minimum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 45
+      },
+      "User.Minimum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Minimum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Noise Frequency": {
+        "type": "NiagaraFloat",
+        "default": 18
+      },
+      "User.SpawnRate": {
+        "type": "NiagaraFloat",
+        "default": 145
+      },
+      "User.Sphere Radius": {
+        "type": "NiagaraFloat",
+        "default": 290
+      },
+      "User.Sprite Size Max": {
+        "type": "Vector2f",
+        "default": [
+          40,
+          68
+        ]
+      },
+      "User.Sprite Size Min": {
+        "type": "Vector2f",
+        "default": [
+          22,
+          36
+        ]
+      }
+    },
+    "NS_Weather_FogDrifts": {
+      "User.Alpha": {
+        "type": "NiagaraFloat",
+        "default": 0.5600000023841858
+      },
+      "User.Color": {
+        "type": "Vector3f",
+        "default": [
+          0.8799999952316284,
+          0.9200000166893005,
+          0.9800000190734863
+        ]
+      },
+      "User.Drag": {
+        "type": "NiagaraFloat",
+        "default": 1.600000023841858
+      },
+      "User.Gravity": {
+        "type": "Vector3f",
+        "default": [
+          -32,
+          12,
+          4
+        ]
+      },
+      "User.Lifetime Max": {
+        "type": "NiagaraFloat",
+        "default": 6.199999809265137
+      },
+      "User.Lifetime Min": {
+        "type": "NiagaraFloat",
+        "default": 4.199999809265137
+      },
+      "User.Maximum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 30
+      },
+      "User.Maximum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Maximum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 4
+      },
+      "User.Minimum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 12
+      },
+      "User.Minimum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Minimum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": -4
+      },
+      "User.Noise Frequency": {
+        "type": "NiagaraFloat",
+        "default": 6
+      },
+      "User.SpawnRate": {
+        "type": "NiagaraFloat",
+        "default": 12
+      },
+      "User.Sphere Radius": {
+        "type": "NiagaraFloat",
+        "default": 280
+      },
+      "User.Sprite Size Max": {
+        "type": "Vector2f",
+        "default": [
+          380,
+          380
+        ]
+      },
+      "User.Sprite Size Min": {
+        "type": "Vector2f",
+        "default": [
+          220,
+          220
+        ]
+      }
+    },
+    "NS_Weather_WindDebris": {
+      "User.Alpha": {
+        "type": "NiagaraFloat",
+        "default": 0.9399999976158142
+      },
+      "User.Color": {
+        "type": "Vector3f",
+        "default": [
+          1.0499999523162842,
+          0.949999988079071,
+          0.7200000286102295
+        ]
+      },
+      "User.Drag": {
+        "type": "NiagaraFloat",
+        "default": 0.8500000238418579
+      },
+      "User.Gravity": {
+        "type": "Vector3f",
+        "default": [
+          -125,
+          38,
+          -28
+        ]
+      },
+      "User.Lifetime Max": {
+        "type": "NiagaraFloat",
+        "default": 4.400000095367432
+      },
+      "User.Lifetime Min": {
+        "type": "NiagaraFloat",
+        "default": 2.799999952316284
+      },
+      "User.Maximum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 135
+      },
+      "User.Maximum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          12,
+          12,
+          12
+        ]
+      },
+      "User.Maximum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 22
+      },
+      "User.Minimum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 65
+      },
+      "User.Minimum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          -8,
+          -8,
+          -8
+        ]
+      },
+      "User.Minimum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": -18
+      },
+      "User.Noise Frequency": {
+        "type": "NiagaraFloat",
+        "default": 20
+      },
+      "User.SpawnRate": {
+        "type": "NiagaraFloat",
+        "default": 22
+      },
+      "User.Sphere Radius": {
+        "type": "NiagaraFloat",
+        "default": 260
+      },
+      "User.Sprite Size Max": {
+        "type": "Vector2f",
+        "default": [
+          24,
+          24
+        ]
+      },
+      "User.Sprite Size Min": {
+        "type": "Vector2f",
+        "default": [
+          13,
+          13
+        ]
+      }
+    },
+    "NS_Weather_WindWisps": {
+      "User.Alpha": {
+        "type": "NiagaraFloat",
+        "default": 0.41999998688697815
+      },
+      "User.Color": {
+        "type": "Vector3f",
+        "default": [
+          0.8999999761581421,
+          0.9399999976158142,
+          1
+        ]
+      },
+      "User.Drag": {
+        "type": "NiagaraFloat",
+        "default": 0.3499999940395355
+      },
+      "User.Gravity": {
+        "type": "Vector3f",
+        "default": [
+          -220,
+          75,
+          -10
+        ]
+      },
+      "User.Lifetime Max": {
+        "type": "NiagaraFloat",
+        "default": 2.5999999046325684
+      },
+      "User.Lifetime Min": {
+        "type": "NiagaraFloat",
+        "default": 1.5
+      },
+      "User.Maximum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 95
+      },
+      "User.Maximum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Maximum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Minimum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 40
+      },
+      "User.Minimum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Minimum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Noise Frequency": {
+        "type": "NiagaraFloat",
+        "default": 10
+      },
+      "User.SpawnRate": {
+        "type": "NiagaraFloat",
+        "default": 26
+      },
+      "User.Sphere Radius": {
+        "type": "NiagaraFloat",
+        "default": 280
+      },
+      "User.Sprite Size Max": {
+        "type": "Vector2f",
+        "default": [
+          50,
+          140
+        ]
+      },
+      "User.Sprite Size Min": {
+        "type": "Vector2f",
+        "default": [
+          28,
+          76
+        ]
+      }
+    },
+    "NS_Weather_AuroraVeil": {
+      "User.Alpha": {
+        "type": "NiagaraFloat",
+        "default": 0.4000000059604645
+      },
+      "User.Color": {
+        "type": "Vector3f",
+        "default": [
+          0.3499999940395355,
+          1.1799999475479126,
+          1.0499999523162842
+        ]
+      },
+      "User.Drag": {
+        "type": "NiagaraFloat",
+        "default": 1.399999976158142
+      },
+      "User.Gravity": {
+        "type": "Vector3f",
+        "default": [
+          -48,
+          16,
+          18
+        ]
+      },
+      "User.Lifetime Max": {
+        "type": "NiagaraFloat",
+        "default": 5.199999809265137
+      },
+      "User.Lifetime Min": {
+        "type": "NiagaraFloat",
+        "default": 3.200000047683716
+      },
+      "User.Maximum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 30
+      },
+      "User.Maximum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Maximum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 3
+      },
+      "User.Minimum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 12
+      },
+      "User.Minimum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Minimum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": -3
+      },
+      "User.Noise Frequency": {
+        "type": "NiagaraFloat",
+        "default": 5
+      },
+      "User.SpawnRate": {
+        "type": "NiagaraFloat",
+        "default": 9.5
+      },
+      "User.Sphere Radius": {
+        "type": "NiagaraFloat",
+        "default": 290
+      },
+      "User.Sprite Size Max": {
+        "type": "Vector2f",
+        "default": [
+          260,
+          360
+        ]
+      },
+      "User.Sprite Size Min": {
+        "type": "Vector2f",
+        "default": [
+          145,
+          220
+        ]
+      }
+    },
+    "NS_Weather_IonCrackles": {
+      "User.Alpha": {
+        "type": "NiagaraFloat",
+        "default": 0.8799999952316284
+      },
+      "User.Color": {
+        "type": "Vector3f",
+        "default": [
+          0.3799999952316284,
+          2.200000047683716,
+          1.149999976158142
+        ]
+      },
+      "User.Drag": {
+        "type": "NiagaraFloat",
+        "default": 0.15000000596046448
+      },
+      "User.Gravity": {
+        "type": "Vector3f",
+        "default": [
+          -140,
+          55,
+          -180
+        ]
+      },
+      "User.Lifetime Max": {
+        "type": "NiagaraFloat",
+        "default": 0.7200000286102295
+      },
+      "User.Lifetime Min": {
+        "type": "NiagaraFloat",
+        "default": 0.3499999940395355
+      },
+      "User.Maximum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 260
+      },
+      "User.Maximum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Maximum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Minimum_Noise Strength": {
+        "type": "NiagaraFloat",
+        "default": 120
+      },
+      "User.Minimum_Rotation": {
+        "type": "Vector3f",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      },
+      "User.Minimum_Rotation_Value": {
+        "type": "NiagaraFloat",
+        "default": 0
+      },
+      "User.Noise Frequency": {
+        "type": "NiagaraFloat",
+        "default": 28
+      },
+      "User.SpawnRate": {
+        "type": "NiagaraFloat",
+        "default": 28
+      },
+      "User.Sphere Radius": {
+        "type": "NiagaraFloat",
+        "default": 240
+      },
+      "User.Sprite Size Max": {
+        "type": "Vector2f",
+        "default": [
+          42,
+          118
+        ]
+      },
+      "User.Sprite Size Min": {
+        "type": "Vector2f",
+        "default": [
+          22,
+          62
+        ]
+      }
+    },
+    "NS_Weather_LightningArc": {},
+    "NS_Weather_IonArc": {}
+  },
+  "conceptPasteGraph5": {
+    "ok": true,
+    "issues": [],
+    "material": "/Game/EnvMaps/ConceptPaste/M_ConceptPaste",
+    "animInstance": "/Game/EnvMaps/ConceptPaste/MI_ConceptPaste_Anim",
+    "graphVersion": "5",
+    "animInstanceGraphVersion": "5",
+    "useAnimOnInstance": true,
+    "weatherDefaults": {
+      "WeatherTint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "WeatherFlash": 0.0,
+      "WeatherWetness": 0.0
+    }
+  },
+  "diskVerification": {
+    "expected": 37,
+    "present": 37,
+    "missing": [],
+    "ok": true
+  },
+  "ok": true,
+  "seconds": 2.44
+}

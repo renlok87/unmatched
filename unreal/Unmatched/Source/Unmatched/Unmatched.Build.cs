@@ -46,6 +46,8 @@ public class Unmatched : ModuleRules {
     // 29-Map Interactive Diorama Hotspots (S08DioramaHotspots.h): per-map interactive hotspot definitions read at
     // runtime from <Project>/Config/ArtBoards/DioramaHotspots/<slug>.hotspots.json.
     RuntimeDependencies.Add("$(ProjectDir)/Config/ArtBoards/DioramaHotspots/*.json", StagedFileType.UFS);
+    // 29-Map Weather System (S08Weather.h): presets, anomaly variants, and per-map enclosure/weather rules.
+    RuntimeDependencies.Add("$(ProjectDir)/Config/ArtBoards/S08WeatherProfiles.json", StagedFileType.UFS);
     // AUD-P1-17: exclude dev/test bench fixtures and Art Tuner params from Shipping builds.
     if (Target.Configuration != UnrealTargetConfiguration.Shipping) {
       // W4-A -Bench: the game states the backend-less render bench replays (S08FlowGameMode.cpp RunRenderBench),

@@ -126,10 +126,11 @@ void UmSlIcon(US08AnimatedIconWidget* W, FName Id, float Su) {
 
 FText UmSlLabel(const FUmSlotModel& M) {
   const FText Slot = UmText::Get(EUmTable::Hud, UmHudSourceSlot::RibbonKey(M.Ribbon));
-  if (M.OwnerName.IsEmpty()) return Slot;
+  const FString CleanOwner = UmText::SanitizeDisplayGlyphs(M.OwnerName);
+  if (CleanOwner.IsEmpty()) return Slot;
   FFormatNamedArguments A;
   A.Add(TEXT("slot"), Slot);
-  A.Add(TEXT("hero"), FText::FromString(M.OwnerName));
+  A.Add(TEXT("hero"), FText::FromString(CleanOwner));
   return UmText::Format(EUmTable::Hud, TEXT("hud.slot.owner"), A);
 }
 }  // namespace
@@ -378,7 +379,7 @@ void UUmHudSourceSlot::Layout() {
   const float W = RibbonWidthSu(Frame.bClassS, static_cast<float>(CardWH.X), Drawn.Ribbon);
   const float TextLeft = 2.0f + GlyphNow + 6.0f;
   const float TextRoom = W - TextLeft - (bChip ? GlyphNow + 8.0f : 4.0f);
-  const FText Label = UmSlLabel(Drawn);
+  const FText Label = UmText::SanitizeDisplayGlyphs(UmSlLabel(Drawn));
   RibbonRows = FMath::Max(1, UmHudStatus::WrapLines(Label.ToString(), FMath::Max(1.0f, TextRoom), 14.0f, [Px](const FString& T, float S) {
                                 return UmHudPending::MeasureAtSu(T, S, FName(TEXT("type.tag")), Px) + 2.0f;
                               }));

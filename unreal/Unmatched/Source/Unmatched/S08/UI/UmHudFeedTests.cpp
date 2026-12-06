@@ -1019,4 +1019,87 @@ bool FUmHudLogEffectStepsTest::RunTest(const FString&) {
   return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmHudLogCombatFeedTest,
+    "Unmatched.S08.Hud.Log.Combat no empty attacker arrow, numeric damage preserved for long RU names, and emoji sanitized",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FUmHudLogCombatFeedTest::RunTest(const FString&) {
+  const S08ArtLook::FHudTableTestScope HudV2(false);
+  using namespace UmFeedTest;
+  FWorld W(TEXT("UmHudLogCombat"));
+  if (!TestNotNull(TEXT("world"), W.World)) return false;
+  FRu Ru;
+
+  auto CheckCombat = [this](const FString& Tag, const FString& Attacker, const FString& Target, int32 Damage) {
+    FUmLogEntry E;
+    E.Seq = 10;
+    E.Turn = 2;
+    UmHudLog::DescribeCombat(Attacker, Target, Damage, E.Text, E.Full, E.Shorter);
+    const FString DmgStr = FString::FromInt(Damage);
+    TestFalse(Tag + TEXT(": Full never starts with arrow"), E.Full.ToString().TrimStart().StartsWith(TEXT("\x2192")));
+    TestTrue(Tag + TEXT(": Full contains damage digit"), E.Full.ToString().Contains(DmgStr));
+    TestTrue(Tag + TEXT(": has shorter tiers"), E.Shorter.Num() >= 1);
+    for (int32 I = 0; I < E.Shorter.Num(); ++I) {
+      const FString S = E.Shorter[I].ToString().TrimStartAndEnd();
+      TestFalse(FString::Printf(TEXT("%s: Shorter[%d] ('%s') non-empty"), *Tag, I, *S), S.IsEmpty());
+      TestFalse(FString::Printf(TEXT("%s: Shorter[%d] ('%s') never starts with hanging arrow"), *Tag, I, *S),
+                S.StartsWith(TEXT("\x2192")));
+      TestTrue(FString::Printf(TEXT("%s: Shorter[%d] ('%s') keeps damage digit %s"), *Tag, I, *S, *DmgStr),
+               S.Contains(DmgStr));
+    }
+    for (const float Width : {224.0f, 180.0f, 120.0f}) {
+      const FString Picked =
+          UmHudLog::PickRowText(E, Width, [](const FText& T) { return Est(T.ToString(), 16.0f); }).ToString();
+      TestFalse(FString::Printf(TEXT("%s (w=%.0f): picked '%s' has no hanging arrow"), *Tag, Width, *Picked),
+                Picked.TrimStart().StartsWith(TEXT("\x2192")));
+      TestTrue(FString::Printf(TEXT("%s (w=%.0f): picked '%s' preserves damage %s"), *Tag, Width, *Picked, *DmgStr),
+               Picked.Contains(DmgStr));
+    }
+    return E;
+  };
+
+  // mcminnville-or: long target name must not clip the damage digit or drop into a hanging arrow
+  const FUmLogEntry Jill = CheckCombat(TEXT("Jill"), TEXT("Король Артур"), TEXT("Доктор Джилл Трент"), 3);
+  TestTrue(TEXT("Jill full keeps both names"),
+           Jill.Full.ToString().Contains(TEXT("Король Артур")) && Jill.Full.ToString().Contains(TEXT("Доктор Джилл Трент")));
+
+  // navy-pier: Sea Dog 2 with 0 damage must never show «→ Морской пёс 2: урон 0»
+  CheckCombat(TEXT("SeaDog"), TEXT("Король Артур"), TEXT("Морской пёс 2"), 0);
+
+  // Empty attacker fallback must never emit a leading arrow
+  CheckCombat(TEXT("EmptyAttacker"), TEXT(""), TEXT("Доктор Джилл Трент"), 2);
+
+  // Widget push + narrow row selection (1080p 300 su column)
+  UUmHudLog* Log = CreateWidget<UUmHudLog>(W.World, UUmHudLog::StaticClass());
+  if (!TestNotNull(TEXT("log"), Log)) return false;
+  FUmLogFrame F;
+  F.SizeSu = FVector2D(300.0, 200.0);
+  Log->SetFrame(F);
+  Log->Push(Jill, 1000.0);
+  const FString Shown = Log->GetRowShownText(0).ToString();
+  TestFalse(TEXT("widget shown row has no hanging arrow"), Shown.TrimStart().StartsWith(TEXT("\x2192")));
+  TestTrue(TEXT("widget shown row keeps damage digit 3"), Shown.Contains(TEXT("3")));
+  TestEqual(TEXT("widget tooltip keeps full combat text"), Log->GetRowTooltip(0).ToString(), Jill.Full.ToString());
+
+  // BUG-LIVE-04: emoji in card name through DescribeTrail is sanitized to canonical RU basket token
+  const TCHAR Wolf[] = {static_cast<TCHAR>(0xD83Du), static_cast<TCHAR>(0xDC3Au), 0};
+  FS09LastMovement Trail;
+  Trail.bValid = true;
+  Trail.Seq = 11;
+  Trail.PlayerId = TEXT("p1");
+  Trail.Source = TEXT("EFFECT");
+  FText TText, TFull;
+  TArray<FText> TShorter;
+  UmHudLog::DescribeTrail(
+      Trail, FString(TEXT("Не сходи с тропы ")) + Wolf, {},
+      [](const FString&) { return FString(TEXT("Красная Шапочка")); },
+      [](const FString& Id) { return Id; },
+      [](const FIntPoint&) { return FString(TEXT("A1")); }, TText, TFull, &TShorter);
+  TestTrue(TEXT("trail sanitizes wolf emoji to [Шкура]"), TText.ToString().Contains(TEXT("[Шкура]")));
+  for (const TCHAR Ch : TText.ToString()) {
+    const uint32 C = static_cast<uint32>(Ch);
+    TestFalse(TEXT("trail has 0 UTF-16 surrogates"), C >= 0xD800u && C <= 0xDFFFu);
+  }
+  return true;
+}
+
 #endif  // WITH_AUTOMATION_TESTS

@@ -22,9 +22,38 @@ bool StepOneCell(FS09CommandUi& Ui, const FS08Snapshot& Snap, const FS08BoardMod
     if (Entry.Id == FighterId) Fighter = &Entry;
   }
   if (!Fighter) return false;
-  FString Reason;
-  for (const FIntPoint& Next : Board.Neighbours(FIntPoint(Fighter->X, Fighter->Y))) {
-    if (Ui.SetDestination(FighterId, Next.X, Next.Y, Snap, Board, Fighters, Reason)) {
+  const int32 Movement = FS08BoardModel::FighterMovement(*Fighter);
+  auto HasOkZeroBoostMove = [&Ui, &FighterId]() -> bool {
+    for (const FS09DraftMove& Move : Ui.Moves) {
+      if (Move.FighterId == FighterId) {
+        return Move.Status == ES09DraftMoveStatus::Ok && Move.RequiredBoost == 0;
+      }
+    }
+    return false;
+  };
+  auto TryZeroBoostDest = [&](int32 DestX, int32 DestY) -> bool {
+    if (DestX == Fighter->X && DestY == Fighter->Y) return false;
+    // BUG-LIVE-01: pre-validate 0-boost reachability on directed MovementNeighbours before mutating Ui.Moves / Undo.
+    TArray<FIntPoint> Path;
+    if (!FS08BoardModel::BuildManeuverPath(Board, Fighters, FighterId, Movement, DestX, DestY, Path)) {
+      return false;
+    }
+    FString Reason;
+    if (!Ui.SetDestination(FighterId, DestX, DestY, Snap, Board, Fighters, Reason)) {
+      return false;
+    }
+    if (!HasOkZeroBoostMove()) {
+      // SetDestination can return true with Status == NeedBoost (e.g. multi-fighter draft detour);
+      // rollback cleanly so ConfirmDraft never stalls on an unboostable NeedBoost move.
+      Ui.ClearMove(FighterId, Board, Fighters);
+      return false;
+    }
+    return true;
+  };
+
+  // BUG-LIVE-01: traverse directed outgoing MovementNeighbours (never undirected incoming one-way links like SW27->SW20).
+  for (const FIntPoint& Next : Board.MovementNeighbours(FIntPoint(Fighter->X, Fighter->Y), Fighter)) {
+    if (TryZeroBoostDest(Next.X, Next.Y)) {
       return true;
     }
   }
@@ -33,7 +62,6 @@ bool StepOneCell(FS09CommandUi& Ui, const FS08Snapshot& Snap, const FS08BoardMod
     int32 X;
     int32 Y;
   };
-  const int32 Movement = FS08BoardModel::FighterMovement(*Fighter);
   TArray<FStepCandidate> Candidates;
   for (const uint64 Key : FS08BoardModel::ComputeReachableCells(Board, Fighters, FighterId, Movement)) {
     const int32 X = static_cast<int32>(static_cast<uint32>(Key >> 32));
@@ -48,7 +76,7 @@ bool StepOneCell(FS09CommandUi& Ui, const FS08Snapshot& Snap, const FS08BoardMod
     return A.Y != B.Y ? A.Y < B.Y : A.X < B.X;
   });
   for (const FStepCandidate& Candidate : Candidates) {
-    if (Ui.SetDestination(FighterId, Candidate.X, Candidate.Y, Snap, Board, Fighters, Reason)) {
+    if (TryZeroBoostDest(Candidate.X, Candidate.Y)) {
       FS08Trace::Write(FString::Printf(
           TEXT("S09AUTO step fallback fighter=%s from=%s to=%s steps=%d allowance=%d (no free neighbour)"), *FighterId,
           *Board.CellLabel(Fighter->X, Fighter->Y), *Board.CellLabel(Candidate.X, Candidate.Y), Candidate.Steps,
@@ -276,6 +304,8 @@ void AS08FlowGameMode::RunS09Auto() {
         FS08Trace::Write(TEXT("S09AUTO resolve-blocked shot file never appeared - proceeding WITHOUT the shot"));
         S09ShotBlockedPath.Reset();
       }
+      // BUG-LIVE-03: never fall through to auto-resolveCombat while any combat pending choice is open.
+      return;
     }
     if (CommandUi.Combat.bRevealed) {
       // The reveal already ran server-side (this seat's earlier resolve, or
@@ -303,9 +333,11 @@ void AS08FlowGameMode::RunS09Auto() {
                                                       *CommandUi.Combat.TargetFighterId);
       const bool bIsJoiner =
           bAutoS09Boost || (!Flow->GetRoom().HostId.IsEmpty() && !Flow->GetRoom().IsHost(ViewerIdNow()));
+      const bool bIsVsAi = Flow->IsVsAiRoom();
+      const bool bHasPending = CommandUi.PendingQueue.Num() > 0;
       if (!FS09AutoDraftTransitions::TryAutoResolveCombat(
               CombatBudgetKey, Elapsed, bIsJoiner, S09ResolveAutoBudget, S09ResolveStaggerKey,
-              S09ResolveStaggerUntilSec, S09AutoBackoffUntilSec)) {
+              S09ResolveStaggerUntilSec, S09AutoBackoffUntilSec, bIsVsAi, bHasPending)) {
         if (S09ResolveAutoBudget.Exhausted() && S09ResolveExhaustedTraceKey != CombatBudgetKey) {
           S09ResolveExhaustedTraceKey = CombatBudgetKey;
           FS08Trace::Write(FString::Printf(

@@ -10,6 +10,8 @@
 #include "S08Contracts.h"
 #include "S08Diorama.h"
 #include "S08EnvLayout.h"
+#include "S08FlowGameMode.h"
+#include "../S09/S09ManeuverUi.h"
 #include "UI/UmBoardChip.h"
 #include "UI/UmScreenLobby.h"
 #include "Dom/JsonObject.h"
@@ -863,6 +865,121 @@ bool FS08BoardMechanicsLobbyCatalog29Test::RunTest(const FString&) {
     TestTrue(TEXT("Point Pleasant chip marked selected"), Chip28->IsSelected());
     TestTrue(TEXT("Point Pleasant chip displays CO-OP badge"), Chip28->GetBadgeText().Contains(TEXT("CO-OP")));
   }
+  return true;
+}
+
+// ---- 9. BUG-LIVE-01: One-way conveyor StepOneCell & PickApproachDestination --
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08BoardMechanicsOneWayConveyorAutoDriveTest,
+                                 "Unmatched.S08.BoardMechanics.OneWayConveyorStepAndApproach",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FS08BoardMechanicsOneWayConveyorAutoDriveTest::RunTest(const FString&) {
+  using namespace S08BoardMechTest;
+
+  FS08BoardModel Board;
+  FString Err;
+  if (!TestTrue(FString::Printf(TEXT("santas-workshop decoded (%s)"), *Err),
+                LoadTopologyFixtureIntoBoard(TEXT("santas-workshop"), Board, Err))) {
+    return false;
+  }
+
+  const FS08Cell* Sw27 = Board.FindSpace(TEXT("SW27"));
+  const FS08Cell* Sw20 = Board.FindSpace(TEXT("SW20"));
+  const FS08Cell* Sw18 = Board.FindSpace(TEXT("SW18"));
+  if (!TestNotNull(TEXT("SW27 present"), Sw27) || !TestNotNull(TEXT("SW20 present"), Sw20) ||
+      !TestNotNull(TEXT("SW18 present"), Sw18)) {
+    return false;
+  }
+
+  // Confirm directed edge SW20 -> SW27 (reverse SW27 -> SW20 is forbidden for standard fighters).
+  TestTrue(TEXT("SW20 -> SW27 allowed"), Board.Mechanics.CanTraverseDirectedEdge(TEXT("SW20"), TEXT("SW27"), false));
+  TestFalse(TEXT("SW27 -> SW20 blocked"), Board.Mechanics.CanTraverseDirectedEdge(TEXT("SW27"), TEXT("SW20"), false));
+
+  FS08BoardFighter Hero;
+  Hero.Id = TEXT("f-0-hero");
+  Hero.OwnerId = TEXT("p1");
+  Hero.Name = TEXT("Tomoe Gozen");
+  Hero.bIsHero = true;
+  Hero.Health = 14;
+  Hero.MaxHealth = 14;
+  Hero.Movement = 2;
+  Hero.MovementRaw = 2.0;
+  Hero.bMovementPresent = true;
+  Hero.X = Sw27->X;
+  Hero.Y = Sw27->Y;
+
+  FS08BoardFighter Enemy;
+  Enemy.Id = TEXT("f-1-hero");
+  Enemy.OwnerId = TEXT("p2");
+  Enemy.Name = TEXT("King Arthur");
+  Enemy.bIsHero = true;
+  Enemy.Health = 18;
+  Enemy.MaxHealth = 18;
+  Enemy.Movement = 2;
+  Enemy.MovementRaw = 2.0;
+  Enemy.bMovementPresent = true;
+  Enemy.X = Sw18->X;
+  Enemy.Y = Sw18->Y;
+
+  const TArray<FS08BoardFighter> Fighters = {Hero, Enemy};
+
+  // Build snapshot with an open maneuver draft AND a +3 boost card in hand (which previously made
+  // Ui.SetDestination(SW20) return true with Status=NeedBoost and stall the match forever at seq=2).
+  FS08Snapshot Snap;
+  Snap.SequenceNumber = 2;
+  Snap.Phase = TEXT("ACTION_MANEUVER");
+  Snap.TurnCount = 1;
+  Snap.CurrentTurnPlayerId = TEXT("p1");
+  {
+    TSharedRef<FJsonObject> Meta = MakeShared<FJsonObject>();
+    TSharedRef<FJsonObject> Pending = MakeShared<FJsonObject>();
+    Pending->SetStringField(TEXT("id"), TEXT("m-sw-1"));
+    Pending->SetStringField(TEXT("playerId"), TEXT("p1"));
+    Meta->SetObjectField(TEXT("pendingManeuver"), Pending);
+    Snap.Metadata = MakeShared<FJsonValueObject>(Meta);
+
+    TSharedRef<FJsonObject> Card = MakeShared<FJsonObject>();
+    Card->SetStringField(TEXT("id"), TEXT("c-boost-3"));
+    Card->SetStringField(TEXT("name"), TEXT("Boost Card"));
+    Card->SetNumberField(TEXT("boostValue"), 3);
+    TArray<TSharedPtr<FJsonValue>> Cards;
+    Cards.Add(MakeShared<FJsonValueObject>(Card));
+    TSharedRef<FJsonObject> Hand = MakeShared<FJsonObject>();
+    Hand->SetArrayField(TEXT("cards"), Cards);
+    TSharedRef<FJsonObject> Hands = MakeShared<FJsonObject>();
+    Hands->SetObjectField(TEXT("p1"), Hand);
+    Snap.HandZones = MakeShared<FJsonValueObject>(Hands);
+  }
+
+  FS09CommandUi Ui;
+  Ui.ViewerId = TEXT("p1");
+  Ui.Mode = ES09CommandMode::ManeuverDraft;
+
+  TestTrue(TEXT("StepOneCell succeeds from SW27 without stalling on SW20"),
+           S08GmAutoDrive::StepOneCell(Ui, Snap, Board, Fighters, TEXT("f-0-hero")));
+  TestEqual(TEXT("exactly one drafted move"), Ui.Moves.Num(), 1);
+  if (Ui.Moves.Num() == 1) {
+    const FS09DraftMove& M = Ui.Moves[0];
+    const FString DestLabel = Board.CellLabel(M.DestX, M.DestY);
+    TestNotEqual(TEXT("StepOneCell never picks incoming one-way neighbour SW20"), DestLabel, FString(TEXT("SW20")));
+    TestTrue(TEXT("StepOneCell move is Ok"), M.Status == ES09DraftMoveStatus::Ok);
+    TestEqual(TEXT("StepOneCell requires 0 boost"), M.RequiredBoost, 0);
+    TestEqual(TEXT("StepOneCell is a single outgoing step"), M.Path.Num(), 1);
+  }
+
+  // PickApproachDestination from SW27 toward SW18 must follow directed outgoing links (never stall at SW27).
+  FIntPoint ApproachCell(-1, -1);
+  int32 FromDist = 0, ToDist = 0, Steps = 0;
+  TestTrue(TEXT("PickApproachDestination finds improving directed step from SW27 toward SW18"),
+           FS08BoardModel::PickApproachDestination(Board, Fighters, TEXT("f-0-hero"), 2, ApproachCell, FromDist, ToDist,
+                                                   Steps));
+  TestTrue(TEXT("approach strictly reduces directed distance"), ToDist < FromDist);
+  TestNotEqual(TEXT("approach does not pick illegal reverse neighbour SW20"),
+               Board.CellLabel(ApproachCell.X, ApproachCell.Y), FString(TEXT("SW20")));
+  TArray<FIntPoint> VerifyPath;
+  TestTrue(TEXT("approach destination has valid 0-boost directed path"),
+           FS08BoardModel::BuildManeuverPath(Board, Fighters, TEXT("f-0-hero"), 2, ApproachCell.X, ApproachCell.Y,
+                                             VerifyPath));
   return true;
 }
 

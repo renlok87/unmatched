@@ -14,6 +14,8 @@
 #include "S08MapBackdrop.h"
 #include "S08Render.h"
 #include "S08TraceLog.h"
+#include "S08IconMotion.h"
+#include "S08UserSettings.h"
 #include "UI/UmCardMedia.h"
 #include "S08Contracts.h"
 #include "Camera/CameraActor.h"
@@ -332,6 +334,7 @@ void AS08BoardActor::BeginPlay() {
 }
 
 void AS08BoardActor::EndPlay(const EEndPlayReason::Type Reason) {
+  WeatherRuntime.Clear();
   DioramaHotspots.Clear();
   ClearArtLights();
   ClearArtSurface();
@@ -969,6 +972,7 @@ void AS08BoardActor::ApplyArtLights(const FS08LightProfile& Light) {
       TEXT("ARTPREVIEW render profile=%s units=%s sky=%d exposure=%d keyShadow=%s shadowCasters=%d legacyRender=%d"),
       *Light.Id, *AppliedRender.PointUnits, AppliedRender.bSky ? 1 : 0, AppliedRender.bExposure ? 1 : 0,
       *KeyShadow, ShadowCasters, bLegacy ? 1 : 0));
+  WeatherRuntime.CaptureLightBase(ArtLights);
 }
 
 void AS08BoardActor::ApplyMapGrade(const FS08LightProfile& Light) {
@@ -1017,6 +1021,7 @@ void AS08BoardActor::ApplyMapGrade(const FS08LightProfile& Light) {
   if (G.bSet && G.HasMaskTerms() && !bGraphV2) {
     FS08Trace::Write(TEXT("ARTPREVIEW map grade mask terms ignored: M_MapBoard graph v1 (re-run tools/art/map_surface/ue_import_map_surface.py)"));
   }
+  WeatherRuntime.CaptureMapGradeBase(MapPlaneMaterial, &Light);
 }
 
 void AS08BoardActor::ApplySurfaceMaterials() {
@@ -1200,6 +1205,8 @@ void AS08BoardActor::UpdateDioramaTray(const FS08BoardModel& Board) {
   UpdateConceptPaste();
   // 29-Map Interactive Diorama Hotspots (S08DioramaHotspots.h): active map-image boards load their hotspot set.
   UpdateDioramaHotspots();
+  // 29-Map Dynamic Weather System (S08Weather.h): configure weather after concept paste & lights are live.
+  UpdateWeather();
   // VS-6 F4: the shown paste picks the hero-light variant (heroLightNoPaste) - re-rig the figures already on the board
   if (FighterActors.Num() > 0) UpdateHeroLights();
   // VS-5 EN-13 (ВР-VS5-17): the backdrop of this map board in its ARTLOOK board line (once per change; grids: none)
@@ -1689,6 +1696,116 @@ void AS08BoardActor::TickDioramaHotspots(float DeltaSeconds, double NowS, bool b
   };
   DioramaHotspots.Tick(*this, RootComponent, DeltaSeconds, NowS, bReducedMotion, LightFn, OutSfx);
 }
+
+void AS08BoardActor::SetWeatherContext(const FString& GameId, bool bInBench) {
+  const bool bChanged = (WeatherMatchGameId != GameId) || (bWeatherBenchMode != bInBench);
+  WeatherMatchGameId = GameId;
+  bWeatherBenchMode = bInBench;
+  if (bChanged && bArtActive && bMapImageActive) {
+    UpdateWeather();
+  }
+}
+
+void AS08BoardActor::UpdateWeather() {
+  if (!bArtActive || !bMapImageActive) {
+    WeatherRuntime.Clear();
+    LastWeatherLanternFlickerMul = 1.0f;
+    return;
+  }
+  // P1-9: Capture BaseSnapshot ONLY if not already captured by ApplyArtLights / ApplyMapGrade — never re-capture
+  // weather-darkened lights/NightEV on a subsequent SetWeatherContext / UpdateWeather call!
+  if (!WeatherRuntime.BaseSnapshot.bLightsCaptured) {
+    WeatherRuntime.CaptureLightBase(ArtLights);
+  }
+  if (!WeatherRuntime.BaseSnapshot.bMapGradeCaptured) {
+    WeatherRuntime.CaptureMapGradeBase(MapPlaneMaterial, ArtData.LightFor(ActiveProfile));
+  }
+  LastWeatherLanternFlickerMul = 1.0f;
+  const FString Key = !ActiveProfile.Id.IsEmpty() ? ActiveProfile.Id : ActiveProfile.Map.Name;
+  const US08UserSettings* Settings = US08UserSettings::Get();
+  const FString UserMode = Settings ? US08UserSettings::NormalizeWeatherMode(Settings->WeatherMode) : FString(TEXT("auto"));
+  const FString CliOverride = S08Weather::CliOverrideFromCommandLine();
+  const FS08EnvFxOptions Fx = GetFxOptions();
+  WeatherRuntime.ConfigureForBoard(Key, ActiveProfile.Map.FrameHalfUU(), WeatherMatchGameId, UserMode, CliOverride,
+                                   bWeatherBenchMode, S08IconMotion::IsReducedMotion(), Fx.bFreeze);
+}
+
+void AS08BoardActor::TickWeather(float DeltaSeconds, double NowS, bool bReducedMotion,
+                                 FS08WeatherFrameState& OutState) {
+  if (!bArtActive || !bMapImageActive) {
+    OutState = FS08WeatherFrameState();
+    return;
+  }
+  const bool bFrozen = GetFxOptions().bFreeze;
+  WeatherRuntime.Tick(*this, RootComponent, ArtLights, MapPlaneMaterial, ConceptRuntime, ActiveProfile.ConceptPaste,
+                      ConceptInputs.bLightsOff, DeltaSeconds, NowS, bReducedMotion, bFrozen, OutState);
+  // P1-1 / P1-12 / P2-2: Wire LanternFlickerMul visibly into surround ConceptLights & painted ConceptAnim lantern halos,
+  // while strictly restoring base non-boosted lights whenever Reduced Motion is ON (WCAG 2.3.1: zero synthesized flicker!).
+  if (!bFrozen && !ConceptInputs.bLightsOff && IsConceptPasteOn() && ConceptAnim) {
+    const bool bNoWeatherFlicker = bReducedMotion || OutState.bReducedMotion || !OutState.bActive;
+    const float TargetFlickerMul =
+        bNoWeatherFlicker ? 1.0f : FMath::Clamp(OutState.LanternFlickerMul, 0.5f, 2.5f);
+    if (!FMath::IsNearlyEqual(TargetFlickerMul, LastWeatherLanternFlickerMul, 0.02f)) {
+      LastWeatherLanternFlickerMul = TargetFlickerMul;
+      const TArray<FS08ConceptLight>& Specs = ActiveProfile.ConceptPaste.LightsFor(ConceptMode.Kind);
+      for (int32 I = 0; I < Specs.Num() && I < ConceptLights.Num(); ++I) {
+        if (UPointLightComponent* Light = ConceptLights[I].Get()) {
+          FS08ConceptLight ModSpec = Specs[I];
+          if (TargetFlickerMul > 1.01f) {
+            const float BaseAmp = Specs[I].FlickerAmp > 0.01f ? Specs[I].FlickerAmp : 0.14f;
+            const float BaseHz = Specs[I].FlickerHz > 0.1f ? Specs[I].FlickerHz : 3.5f;
+            ModSpec.FlickerAmp = FMath::Clamp(BaseAmp * TargetFlickerMul, 0.0f, 0.50f);
+            ModSpec.FlickerHz =
+                FMath::Clamp(BaseHz * FMath::Lerp(1.0f, 1.35f, FMath::Clamp(TargetFlickerMul - 1.0f, 0.0f, 1.0f)),
+                             0.0f, 20.0f);
+          }
+          ConceptAnim->UpdateFlicker(Light, ModSpec);
+        }
+      }
+    }
+  }
+}
+
+bool AS08BoardActor::SetLiveTuneWeather(const FString& PresetOrMode, float IntensityScale, float ForcedFlash,
+                                        int32 ReducedMotionOverride, int32 FinalStandOverride, bool bInstant) {
+  if (!bArtActive || !bMapImageActive) return false;
+  return WeatherRuntime.SetLiveTuneWeather(PresetOrMode, IntensityScale, ForcedFlash, ReducedMotionOverride,
+                                           FinalStandOverride, bInstant);
+}
+
+void AS08BoardActor::SetWeatherFinalStand(bool bEnabled) { WeatherRuntime.SetFinalStand(bEnabled); }
+
+void AS08BoardActor::RefreshWeatherFromSettings() {
+  if (!bArtActive || !bMapImageActive) return;
+  const US08UserSettings* Settings = US08UserSettings::Get();
+  const FString UserMode = Settings ? US08UserSettings::NormalizeWeatherMode(Settings->WeatherMode) : FString(TEXT("auto"));
+  WeatherRuntime.ApplyUserMode(WeatherMatchGameId, UserMode, S08Weather::CliOverrideFromCommandLine(), bWeatherBenchMode);
+}
+
+bool AS08BoardActor::CycleWeatherPreset(int32 Delta, float BlendSeconds) {
+  if (!bArtActive || !bMapImageActive) return false;
+  return WeatherRuntime.CyclePreset(Delta, BlendSeconds);
+}
+
+bool AS08BoardActor::SetSwitcherWeather(const FString& PresetOrMode, float BlendSeconds, float IntensityScale,
+                                        int32 ReducedMotionOverride, int32 FinalStandOverride, bool bInstant,
+                                        float FinalStandBlendSeconds) {
+  if (!bArtActive || !bMapImageActive) return false;
+  return WeatherRuntime.SetSwitcherWeather(PresetOrMode, BlendSeconds, IntensityScale, ReducedMotionOverride,
+                                           FinalStandOverride, bInstant, FinalStandBlendSeconds);
+}
+
+bool AS08BoardActor::ForceWeatherThunder() {
+  if (!bArtActive || !bMapImageActive || GetFxOptions().bFreeze) return false;
+  return WeatherRuntime.QueueForcedThunder();
+}
+
+bool AS08BoardActor::ForceWeatherSpot() {
+  if (!bArtActive || !bMapImageActive || GetFxOptions().bFreeze) return false;
+  return WeatherRuntime.QueueForcedSpot();
+}
+
+FS08WeatherLiveStats AS08BoardActor::GetWeatherTelemetry() const { return WeatherRuntime.GetLiveStats(); }
 
 bool AS08BoardActor::Rebuild(const FS08BoardModel& Board) {
   if (Board.Width <= 0 || Board.Height <= 0) return false;
@@ -3076,6 +3193,10 @@ FS08EnvFxOptions AS08BoardActor::GetFxOptions() const {
 void AS08BoardActor::ResetArtRuntimeForReload() {
   // Back to the state right after BeginPlay, so the next (forced) Rebuild walks the first build's path: no runtime key of
   // the previous build may keep a component (env layout key, concept-paste key, backdrop profile, light profile id).
+  // Keep LiveTune weather override intact across live:true shot rebuilds; clear live emitters & base snapshot cleanly.
+  WeatherRuntime.ClearEmitters();
+  WeatherRuntime.BaseSnapshot = FS08WeatherRuntime::FBaseRenderSnapshot();
+  LastWeatherLanternFlickerMul = 1.0f;
   DioramaHotspots.Clear();
   if (ConceptAnim) {
     ConceptAnim->RestoreBase();

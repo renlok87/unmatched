@@ -10,9 +10,11 @@
 #include "S08AudioDirectorComponent.h"
 #include "S08FighterActor.h"
 #include "S08HeroLight.h"
+#include "S08IconMotion.h"
 #include "S08LiveTune.h"
 #include "S08Render.h"
 #include "S08TraceLog.h"
+#include "S08Weather.h"
 #include "Components/AudioComponent.h"
 #include "Dom/JsonObject.h"
 #include "Dom/JsonValue.h"
@@ -188,6 +190,32 @@ TSharedPtr<FJsonObject> AS08FlowGameMode::LiveTuneState() const {
   Concept->SetStringField(TEXT("status"), B.GetConceptPasteRuntime().Status);
   Concept->SetNumberField(TEXT("parts"), B.GetConceptPasteParts().Num());
   Root->SetObjectField(TEXT("conceptPaste"), Concept);
+  {
+    const FS08WeatherRuntime& W = B.GetWeatherRuntime();
+    const FS08WeatherFrameState& WS = W.LastState;
+    TSharedRef<FJsonObject> WObj = MakeShared<FJsonObject>();
+    WObj->SetStringField(TEXT("map"), WS.MapSlug);
+    WObj->SetStringField(TEXT("preset"), WS.PresetId);
+    WObj->SetStringField(TEXT("enclosure"), S08WeatherEnclosureName(WS.Enclosure));
+    WObj->SetBoolField(TEXT("active"), WS.bActive);
+    WObj->SetNumberField(TEXT("intensity"), WS.EffectiveIntensity);
+    WObj->SetNumberField(TEXT("flash"), WS.WeatherFlash);
+    WObj->SetNumberField(TEXT("wetness"), WS.WeatherWetness);
+    WObj->SetBoolField(TEXT("reducedMotion"), WS.bReducedMotion);
+    WObj->SetBoolField(TEXT("frozen"), WS.bFrozen);
+    WObj->SetBoolField(TEXT("muffled"), WS.bMuffled);
+    WObj->SetNumberField(TEXT("lpfCutoffHz"), WS.LpfCutoffHz);
+    WObj->SetBoolField(TEXT("allowCanopy"), WS.bAllowCanopyPrecipitation);
+    WObj->SetNumberField(TEXT("emitters"), W.ActiveEmitterCount());
+    WObj->SetNumberField(TEXT("canopyEmitters"), W.ActiveCanopyEmitterCount());
+    WObj->SetNumberField(TEXT("liveParticles"), W.ActiveLiveParticleCount());
+    WObj->SetStringField(TEXT("source"), W.ActiveSource);
+    WObj->SetStringField(TEXT("summary"), W.SummaryString());
+    TArray<TSharedPtr<FJsonValue>> BedsJson;
+    for (const FString& Bed : WS.AudioBeds) BedsJson.Add(MakeShared<FJsonValueString>(Bed));
+    WObj->SetArrayField(TEXT("audioBeds"), BedsJson);
+    Root->SetObjectField(TEXT("weather"), WObj);
+  }
   FString WhyNot;
   Root->SetBoolField(TEXT("renderReference"), S08RenderIsReference(R, WhyNot));
   Root->SetStringField(TEXT("renderWhyNot"), WhyNot);
@@ -328,6 +356,11 @@ void AS08FlowGameMode::LiveTuneHandleCommand(const FString& Path, int32 Seq) {
     case ES08LiveAction::AudioQa:
       LiveTuneStartAudioQa();
       return;
+    case ES08LiveAction::Weather:
+      LiveTuneWeather(Cmd, Result);
+      Result.bOk = Result.Errors.IsEmpty();
+      LiveTuneWriteDone(Result);
+      return;
     default:
       Result.Errors.Add(TEXT("unknown action"));
       LiveTuneWriteDone(Result);
@@ -412,6 +445,30 @@ void AS08FlowGameMode::LiveTuneHotspot(const FS08LiveCommand& Cmd, FS08LiveResul
   Result.Extra->SetObjectField(TEXT("state"), LiveTuneState());
 }
 
+void AS08FlowGameMode::LiveTuneWeather(const FS08LiveCommand& Cmd, FS08LiveResult& Result) {
+  if (!BoardActor) {
+    Result.Errors.Add(TEXT("no board actor"));
+    return;
+  }
+  const bool bApplied = BoardActor->SetLiveTuneWeather(Cmd.WeatherPreset, Cmd.WeatherIntensity, Cmd.WeatherFlash,
+                                                       Cmd.WeatherReducedMotion, Cmd.WeatherFinalStand,
+                                                       Cmd.bWeatherInstant);
+  if (!bApplied) {
+    Result.Errors.Add(FString::Printf(TEXT("weather preset '%s' invalid or board weather unavailable"),
+                                      *Cmd.WeatherPreset));
+    return;
+  }
+  FS08WeatherFrameState Frame;
+  BoardActor->TickWeather(0.016f, static_cast<double>(Elapsed), S08IconMotion::IsReducedMotion(), Frame);
+  const TSharedPtr<FJsonObject> StateObj = LiveTuneState();
+  Result.Extra = MakeShared<FJsonObject>();
+  if (StateObj.IsValid() && StateObj->HasField(TEXT("weather"))) {
+    Result.Extra->SetObjectField(TEXT("weather"), StateObj->GetObjectField(TEXT("weather")));
+  }
+  Result.Extra->SetStringField(TEXT("summary"), BoardActor->GetWeatherStateSummary());
+  Result.Extra->SetObjectField(TEXT("state"), StateObj);
+}
+
 void AS08FlowGameMode::LiveTuneStartAudioQa() {
   FS08LiveTuneSession& S = *LiveTune;
   const FS08LiveCommand& Cmd = S.Cmd;
@@ -421,6 +478,14 @@ void AS08FlowGameMode::LiveTuneStartAudioQa() {
   S.AudioQaMissingSpots.Reset();
   S.AudioQaMissedHotspots.Reset();
   S.AudioQaMissingSfx.Reset();
+  S.AudioQaMissingWeatherBeds.Reset();
+  S.AudioQaWeatherPreset.Reset();
+  S.AudioQaWeatherEnclosure.Reset();
+  S.bAudioQaWeatherMuffled = false;
+  S.AudioQaWeatherLpfHz = 0.0f;
+  S.AudioQaWeatherBedsExpected = 0;
+  S.AudioQaWeatherBedsLoaded = 0;
+  S.AudioQaWeatherBedsPlaying = 0;
   S.AudioQaStage = 0;
   S.AudioQaStartElapsed = Elapsed;
   S.AudioQaEndElapsed = Elapsed + FMath::Clamp(Cmd.AudioQaDurationS, 0.5f, 15.0f);
@@ -485,6 +550,35 @@ void AS08FlowGameMode::LiveTuneStartAudioQa() {
     if (Path.IsEmpty() || !AudioDirector->LoadAudio(Path)) {
       S.AudioQaMissingSpots.AddUnique(Spot.BankId);
     }
+  }
+  // Start active weather audio beds (if any) and verify every expected weather bed loads cleanly in UE5.
+  {
+    FS08WeatherFrameState WeatherState;
+    BoardActor->TickWeather(0.016f, static_cast<double>(Elapsed), S08IconMotion::IsReducedMotion(), WeatherState);
+    S.AudioQaWeatherPreset = WeatherState.PresetId;
+    S.AudioQaWeatherEnclosure = S08WeatherEnclosureName(WeatherState.Enclosure);
+    S.bAudioQaWeatherMuffled = WeatherState.bMuffled;
+    S.AudioQaWeatherLpfHz = WeatherState.LpfCutoffHz;
+    S.AudioQaWeatherBedsExpected = WeatherState.AudioBeds.Num();
+    for (const FString& BedId : WeatherState.AudioBeds) {
+      const FString Path = AudioDirector->CueSound.PickVariant(BedId);
+      if (Path.IsEmpty() || !AudioDirector->LoadAudio(Path)) {
+        S.AudioQaMissingWeatherBeds.AddUnique(BedId);
+      }
+    }
+    const FS08WeatherPresetSpec& ActiveWeatherPreset =
+        BoardActor->GetWeatherRuntime().Controller.GetTargetPreset();
+    for (const FS08WeatherAudioSpot& Spot : ActiveWeatherPreset.Audio.Spots) {
+      if (!Spot.BankId.IsEmpty()) {
+        const FString Path = AudioDirector->CueSound.PickVariant(Spot.BankId);
+        if (Path.IsEmpty() || !AudioDirector->LoadAudio(Path)) {
+          S.AudioQaMissingSpots.AddUnique(Spot.BankId);
+        }
+      }
+    }
+    AudioDirector->ApplyWeatherAudio(WeatherState.AudioBeds, WeatherState.AudioIntensity, WeatherState.bMuffled,
+                                     WeatherState.LpfCutoffHz, WeatherState.BaseAmbDuckLinear, NowMs());
+    S.AudioQaWeatherBedsLoaded = AudioDirector->WeatherBeds.Num();
   }
   WriteCueLines(Lines);
 
@@ -552,6 +646,11 @@ void AS08FlowGameMode::LiveTuneAudioQaTick() {
       if (Bed && Bed->IsPlaying()) ++PlayingBeds;
     }
     S.AudioQaBedsPlaying = PlayingBeds;
+    int32 PlayingWeatherBeds = 0;
+    for (const TObjectPtr<UAudioComponent>& Bed : AudioDirector->WeatherBeds) {
+      if (Bed && Bed->IsPlaying()) ++PlayingWeatherBeds;
+    }
+    S.AudioQaWeatherBedsPlaying = PlayingWeatherBeds;
     RunRaycastRound(/*bExpectCombo=*/false, /*bRecordMisses=*/true);  // Tap 1 on all 4 hotspots
     S.AudioQaStage = 1;
   } else if (S.AudioQaStage == 1 && RelS >= 1.05f) {
@@ -627,6 +726,13 @@ void AS08FlowGameMode::LiveTuneFinishAudioQa(bool bOk, const FString& Error) {
   if (!S.AudioQaMissingSfx.IsEmpty()) {
     Errors.Add(TEXT("missing SFX banks: ") + FString::Join(S.AudioQaMissingSfx, TEXT(",")));
   }
+  if (!S.AudioQaMissingWeatherBeds.IsEmpty()) {
+    Errors.Add(TEXT("missing weather beds: ") + FString::Join(S.AudioQaMissingWeatherBeds, TEXT(",")));
+  }
+  if (S.AudioQaWeatherBedsLoaded != S.AudioQaWeatherBedsExpected) {
+    Errors.Add(FString::Printf(TEXT("weather beds loaded %d != expected %d"), S.AudioQaWeatherBedsLoaded,
+                               S.AudioQaWeatherBedsExpected));
+  }
   if (!Cmd.AudioQaOutFile.IsEmpty() && !bWavWritten) {
     Errors.Add(TEXT("audio WAV recording was not written: ") + Cmd.AudioQaOutFile);
   }
@@ -657,6 +763,14 @@ void AS08FlowGameMode::LiveTuneFinishAudioQa(bool bOk, const FString& Error) {
   Result.Extra->SetNumberField(TEXT("combatReactions"), S.AudioQaCombatReactions);
   Result.Extra->SetNumberField(TEXT("sfxPlayed"), S.AudioQaSfxPlayed);
   Result.Extra->SetNumberField(TEXT("sfxMissing"), S.AudioQaMissingSfx.Num());
+  Result.Extra->SetStringField(TEXT("weatherPreset"), S.AudioQaWeatherPreset);
+  Result.Extra->SetStringField(TEXT("weatherEnclosure"), S.AudioQaWeatherEnclosure);
+  Result.Extra->SetBoolField(TEXT("weatherMuffled"), S.bAudioQaWeatherMuffled);
+  Result.Extra->SetNumberField(TEXT("weatherLpfHz"), S.AudioQaWeatherLpfHz);
+  Result.Extra->SetNumberField(TEXT("weatherBedsExpected"), S.AudioQaWeatherBedsExpected);
+  Result.Extra->SetNumberField(TEXT("weatherBedsLoaded"), S.AudioQaWeatherBedsLoaded);
+  Result.Extra->SetNumberField(TEXT("weatherBedsPlaying"), S.AudioQaWeatherBedsPlaying);
+  Result.Extra->SetNumberField(TEXT("weatherBedsMissing"), S.AudioQaMissingWeatherBeds.Num());
   Result.Extra->SetBoolField(TEXT("wavWritten"), bWavWritten);
   Result.Extra->SetStringField(TEXT("wavFile"), Cmd.AudioQaOutFile);
   S.State = FS08LiveTuneSession::EState::Idle;

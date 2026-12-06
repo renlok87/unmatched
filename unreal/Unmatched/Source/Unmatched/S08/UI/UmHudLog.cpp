@@ -18,6 +18,8 @@
 #include "Components/VerticalBox.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
+#include "Internationalization/Culture.h"
+#include "Internationalization/Internationalization.h"
 #include "Rendering/SlateRenderer.h"
 #include "Styling/SlateTypes.h"
 
@@ -110,9 +112,9 @@ void DescribeTrail(const FS09LastMovement& Trail, const FString& CardName, const
                    const FS09EventFeed::FCellName& CellName, FText& OutText, FText& OutFull, TArray<FText>* OutShorter,
                    bool bStepOfPrevious) {
   if (OutShorter) OutShorter->Reset();
-  const FString Player = PlayerName(Trail.PlayerId);
+  const FString Player = UmText::SanitizeDisplayGlyphs(PlayerName(Trail.PlayerId));
   const bool bEffect = Trail.Source == TEXT("EFFECT");
-  const FString Card = CardName.IsEmpty() ? FString(TEXT("?")) : CardName;
+  const FString Card = CardName.IsEmpty() ? FString(TEXT("?")) : UmText::SanitizeDisplayGlyphs(CardName);
   if (bEffect && YourFighters.Num() > 0) {
     // 03 §7 п. 3: the opponent's effect moved MY fighter - one part per fighter
     TArray<FString> Parts;
@@ -155,12 +157,108 @@ void DescribeTrail(const FS09LastMovement& Trail, const FString& CardName, const
     NoPlayer.RemoveFromStart(TEXT(": "));
     OutShorter->Add(FText::FromString(NoPlayer.TrimStartAndEnd()));
   }
+  const FString CleanBoostName = Trail.BoostName.IsEmpty() ? FString(TEXT("?")) : UmText::SanitizeDisplayGlyphs(Trail.BoostName);
   const FString Boost = Trail.bBoost ? Ms(TEXT("ms.log.boost.part"), {{TEXT("n"), FString::FromInt(Trail.BoostValue)},
-                                                                     {TEXT("cardName"), Trail.BoostName.IsEmpty() ? FString(TEXT("?")) : Trail.BoostName}})
+                                                                     {TEXT("cardName"), CleanBoostName}})
                                            .ToString()
                                      : FString();
   OutText = Ms(TEXT("ms.log.maneuver"), {{TEXT("player"), Player}, {TEXT("boostPart"), Boost}, {TEXT("moves"), Inline}});
   OutFull = Ms(TEXT("ms.log.maneuver"), {{TEXT("player"), Player}, {TEXT("boostPart"), Boost}, {TEXT("moves"), Full}});
+}
+
+namespace {
+bool UmLogIsDigitsOnly(const FString& S) {
+  if (S.IsEmpty()) return false;
+  for (const TCHAR C : S) {
+    if (!FChar::IsDigit(C)) return false;
+  }
+  return true;
+}
+
+FString UmLogAbbreviateName(const FString& Raw) {
+  const FString Trimmed = Raw.TrimStartAndEnd();
+  if (Trimmed.IsEmpty()) return Trimmed;
+  TArray<FString> Words;
+  Trimmed.ParseIntoArrayWS(Words);
+  if (Words.Num() <= 1) return Trimmed;
+  FString NumSuffix;
+  if (Words.Num() >= 2 && UmLogIsDigitsOnly(Words.Last())) {
+    NumSuffix = TEXT(" ") + Words.Last();
+    Words.Pop();
+  }
+  if (Words.Num() <= 1) return Words[0] + NumSuffix;
+  if (Words.Num() == 2 && Trimmed.Len() <= 10) return Trimmed;
+  FString Out;
+  for (int32 I = 0; I < Words.Num() - 1; ++I) {
+    if (Words[I].IsEmpty()) continue;
+    Out += Words[I].Left(1) + TEXT(". ");
+  }
+  Out += Words.Last() + NumSuffix;
+  return Out;
+}
+
+FString UmLogUltraShortName(const FString& Raw, int32 MaxLen) {
+  const FString Abbr = UmLogAbbreviateName(Raw);
+  if (Abbr.Len() <= MaxLen) return Abbr;
+  TArray<FString> Words;
+  Raw.TrimStartAndEnd().ParseIntoArrayWS(Words);
+  if (Words.Num() >= 2) {
+    FString NumSuffix;
+    if (UmLogIsDigitsOnly(Words.Last())) {
+      NumSuffix = TEXT(" ") + Words.Last();
+      Words.Pop();
+    }
+    const FString LastWord = Words.Last() + NumSuffix;
+    if (LastWord.Len() <= MaxLen) return LastWord;
+  }
+  return Abbr.Left(FMath::Max(1, MaxLen - 1)).TrimEnd() + TEXT("\x2026");
+}
+
+FString UmLogTargetDamage(const FString& Target, int32 Damage, bool bRu) {
+  return bRu ? FString::Printf(TEXT("%s: урон %d"), *Target, Damage)
+             : FString::Printf(TEXT("%s: %d damage"), *Target, Damage);
+}
+
+FString UmLogCompactDamage(const FString& Prefix, int32 Damage, bool bRu) {
+  if (Damage > 0) return FString::Printf(TEXT("%s: -%d"), *Prefix, Damage);
+  return bRu ? FString::Printf(TEXT("%s: урон 0"), *Prefix)
+             : FString::Printf(TEXT("%s: 0 dmg"), *Prefix);
+}
+}  // namespace
+
+void DescribeCombat(const FString& Attacker, const FString& Target, int32 Damage, FText& OutText, FText& OutFull,
+                    TArray<FText>& OutShorter) {
+  OutShorter.Reset();
+  const bool bRu = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName() != TEXT("en");
+  const FString CleanAttacker = UmText::SanitizeDisplayGlyphs(Attacker, bRu).TrimStartAndEnd();
+  const FString CleanTarget = UmText::SanitizeDisplayGlyphs(Target, bRu).TrimStartAndEnd();
+  const FString SafeTarget = CleanTarget.IsEmpty() ? FString(TEXT("?")) : CleanTarget;
+  const FString ShortAttacker = UmLogAbbreviateName(CleanAttacker);
+  const FString ShortTarget = UmLogAbbreviateName(SafeTarget);
+  const FString TinyTarget = UmLogUltraShortName(SafeTarget, 10);
+
+  auto AddUniqueShorter = [&OutShorter, &OutText](const FString& Candidate) {
+    const FString Clean = Candidate.TrimStartAndEnd();
+    if (Clean.IsEmpty() || Clean == OutText.ToString()) return;
+    for (const FText& Existing : OutShorter) {
+      if (Existing.ToString() == Clean) return;
+    }
+    OutShorter.Add(FText::FromString(Clean));
+  };
+
+  if (CleanAttacker.IsEmpty()) {
+    OutText = OutFull = FText::FromString(UmLogTargetDamage(SafeTarget, Damage, bRu));
+  } else {
+    FFormatNamedArguments Args;
+    Args.Add(TEXT("attacker"), FText::FromString(CleanAttacker));
+    Args.Add(TEXT("target"), FText::FromString(SafeTarget));
+    Args.Add(TEXT("damage"), Damage);
+    OutText = OutFull = UmText::Format(EUmTable::Ms, TEXT("ms.log.attack"), Args);
+    AddUniqueShorter(UmLogCompactDamage(ShortAttacker + TEXT(" \x2192 ") + ShortTarget, Damage, bRu));
+  }
+  AddUniqueShorter(UmLogTargetDamage(SafeTarget, Damage, bRu));
+  AddUniqueShorter(UmLogTargetDamage(ShortTarget, Damage, bRu));
+  AddUniqueShorter(UmLogCompactDamage(TinyTarget, Damage, bRu));
 }
 
 FText PickRowText(const FUmLogEntry& Entry, float WidthSu, TFunctionRef<float(const FText&)> Measure) {
@@ -390,8 +488,8 @@ void UUmHudLog::RestyleRows() {
       RowTurns[I]->SetText(E.Turn > 0 && !S08ArtLook::HudTable() ? UmHudLog::TurnText(E.Turn) : FText::GetEmpty());
     }
     if (RowTexts[I]) {
-      RowTexts[I]->SetText(GetRowShownText(I));  // VS-5 E4: a shorter form when the line does not fit (HB-39)
-      RowTexts[I]->SetToolTipText(E.Full.IsEmpty() ? E.Text : E.Full);
+      RowTexts[I]->SetText(UmText::SanitizeDisplayGlyphs(GetRowShownText(I)));  // VS-5 E4: a shorter form when the line does not fit (HB-39)
+      RowTexts[I]->SetToolTipText(UmText::SanitizeDisplayGlyphs(E.Full.IsEmpty() ? E.Text : E.Full));
       RowTexts[I]->SetColorAndOpacity(FSlateColor(Theme.Color(GetRowColorToken(I))));
     }
   }
@@ -419,13 +517,15 @@ float UUmHudLog::RowTextWidthSu() const {
 FText UUmHudLog::GetRowShownText(int32 I) const {
   if (!Rows.IsValidIndex(I)) return FText::GetEmpty();
   const FUmLogEntry& E = Rows[I].Entry;
-  if (E.Shorter.Num() == 0 || !FSlateApplication::IsInitialized() || !FSlateApplication::Get().GetRenderer()) return E.Text;
+  if (E.Shorter.Num() == 0 || !FSlateApplication::IsInitialized() || !FSlateApplication::Get().GetRenderer()) {
+    return UmText::SanitizeDisplayGlyphs(E.Text);
+  }
   // the width with the font the row draws (the theme's composite font with the «→» fallback, 04 §2.10)
   const FSlateFontInfo Font = UmHudLog::RowFont();
   const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
-  return UmHudLog::PickRowText(E, RowTextWidthSu(), [&Measure, &Font](const FText& T) {
-    return static_cast<float>(Measure->Measure(T, Font, 1.0f).X);
-  });
+  return UmText::SanitizeDisplayGlyphs(UmHudLog::PickRowText(E, RowTextWidthSu(), [&Measure, &Font](const FText& T) {
+    return static_cast<float>(Measure->Measure(UmText::SanitizeDisplayGlyphs(T), Font, 1.0f).X);
+  }));
 }
 
 FText UUmHudLog::GetRowTooltip(int32 I) const {

@@ -173,6 +173,8 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
     if (BoardActor) {
       // T3.2: the room's Board row id selects the -ArtPreview board profile.
       BoardActor->SetRoomBoardId(RoomBoardId);
+      const FString MatchGameId = (!bBench && Flow.IsValid()) ? Flow->GetRoom().GameId : FString();
+      BoardActor->SetWeatherContext(MatchGameId, bBench);
       // MS-T-08 / AUD-P0-18: weak-guard GameMode capture so BoardActor never UAFs after EndPlay.
       TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
       BoardActor->SetMoveDraftViewProvider(
@@ -226,6 +228,8 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
     }
   } else {
     BoardActor->SetRoomBoardId(RoomBoardId);
+    const FString MatchGameId = (!bBench && Flow.IsValid()) ? Flow->GetRoom().GameId : FString();
+    BoardActor->SetWeatherContext(MatchGameId, bBench);
     ApplyProfileLayoutFrameIfUnset();
     BoardActor->Rebuild(MatchState.BoardModel);
   }

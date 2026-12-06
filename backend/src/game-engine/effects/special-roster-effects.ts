@@ -11,7 +11,7 @@ export function specialRosterEffects(slug: string, card: PrintedCard, base: Card
   if (base.some(effect => effect.source === 'manual')) return base;
   const name = (card.nameEn || card.name).toLowerCase();
   const effects = (timing: Timing, ...items: Omit<CardEffect, 'id' | 'timing'>[]): CardEffect[] =>
-    items.map((item, index) => ({ ...item, id: `${card.id}:${timing}:${index}`, timing }));
+    items.map((item, index) => ({ ...item, id: `${card.id}-${timing}-${index}`, timing }));
   if (slug === 'hamlet') {
     if (name === 'method in the madness') return effects(Timing.ON_PLAY, { type: Kind.HAMLET_CYCLE });
     if (name === "the play's the thing") return effects(Timing.AFTER_COMBAT, { type: Kind.HAMLET_RANDOM_DISCARD });
