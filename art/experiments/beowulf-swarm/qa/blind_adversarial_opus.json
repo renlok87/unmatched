@@ -1,0 +1,134 @@
+{
+  "reviewer": "blind-opus-artdir (Principal Character Art Director, blind pixels-only audit)",
+  "model": "Opus (swarm worker blind-opus-artdir)",
+  "audit_scope": "Pixels only: 4 concept refs + 10 UE5 renders. No JSON/scripts/manifests/prior audits read.",
+  "overall_score_aaa_scale": 3.8,
+  "verdict": "REJECT",
+  "verdict_note": "Not a hero asset. It reads as a generic parametric mannequin dressed in procedural shells and alpha cards, under a dark void light. Only the helmet, sword hilt, torc and the dissolve VFX can be kept. The concept is a chunky, sculpted, painted-miniature statue. The render is a thin, semi-photoreal, procedurally textured game NPC. No sculpt pass ever turned the concept into 3D.",
+  "category_scores": {
+    "1_body_proportions_muscles": {
+      "score": 4.5,
+      "evidence": "01, 04, 08, 10 vs beowulf-front/side/back. Generic parametric base: tube arms and forearms with only soft blobs of mass, no sculpted deltoid/tricep/forearm separation, no veins, no tendons. The torso is a smooth cylinder under a skin-tight tunic. In the concept the mass is pyramidal (huge mantle, loose hauberk, wide stance). In the render the hero reads narrower, lighter and less heroic, especially at 0 and 315 deg in 08 and in the BareChampion in 01 and 03, where he looks like a man in a mesh T-shirt. The stance is stiff and symmetrical, with weight on neither leg."
+    },
+    "2_face_eyes_skin_hair_beard_braids": {
+      "score": 2.8,
+      "evidence": "02, 03, 04 vs neutral_face_front and beowulf-front. FACE: an over-saturated orange, sunburnt, plastic skin. No pore or roughness breakup at macro distance. The eyes are small, flat, blue dots with no wet layer and no caruncle/meniscus. The forehead scar is the only detail carried over from the neutral face. The likeness to the ref is weak: the ref's fleshy, weathered middle-aged face became a generic CG head. BEARD: a hard-alpha shell that drips like melted chocolate, with sawtooth edges. The moustache looks glued on (03). BRAIDS: three rigid cones with gold rings, ending in sharp gold spikes like drill bits or fangs. They hang in front of the throat and do not connect to the beard. The concept has two soft braids flowing out of the beard mass down to the torc. HAIR: spiky, stretched strip cards (03). From behind (04) it is a stiff striped 'Lego bowl'. The ref's slicked-back copper hair is lost. With the helmet on (02), grey-white stretched hair streaks poke out at both temples."
+    },
+    "3_fur_cloak_and_boot_fur": {
+      "score": 3.0,
+      "evidence": "01, 02, 06, 08, 10 vs beowulf-front/side/back. The concept's fur is sculpted, tufted clumps in a warm mid-brown that catch light like a painted miniature. The render uses procedurally scattered alpha cards. Up close (02) they read as rooster or raven FEATHERS and shredded paper, with a jagged sawtooth silhouette on the shoulders and black self-shadowed card interiors. From behind (08 at 135/180/225 deg) the cape is a near-black, noisy shag carpet that merges with the background. In front at 0 deg the front drape almost vanishes, reduced to thin black strips beside the legs; in the concept the fur sweeps down past both thighs. The navy skin variant (01, right) looks like a crow-feather boa. The boot cuffs (04) are white or cream jagged 'icicle frills'. They look like paper party trim, not fur."
+    },
+    "4_armor_chainmail_belt_trousers_boots": {
+      "score": 4.3,
+      "evidence": "01, 02, 03, 04, 08, 10 vs refs. HELMET (02): the best asset, at about 6.5. The gold knotwork brow band and nasal are decent. But the cheek guards are thin floating ribbons that read like headphones, and the dome is flat black with little forged-iron variation. CHAINMAIL: a skin-tight shell with a uniform tiled ring texture, tinted steel-blue by the environment (03 reads as a sports mesh tee). There is no hauberk weight, no drape, no front slit, no hem breakup. The concept's wide Celtic woven borders at sleeves and hem are reduced to thin, blurry yellow strips. BELT: the round gold buckle and hanging tabs exist, but the leather is flat noise with no tooled stitching, edge wear or thickness. TROUSERS: camouflage-like olive noise (01) or beige mottle (04). They are short, like shorts, instead of baggy grey wool trousers with folds. BOOTS: plain leather tubes with two or three straps. The concept's cross-wrapped winingas leg bindings are missing. The shield rim is pale plaster or bone (01, 04) instead of dark iron. The third skin's shield (01, right) is flat grey with no visible wood texture."
+    },
+    "5_hands_grips_porpax_rig_poses": {
+      "score": 4.0,
+      "evidence": "05, 06, 08, 10. RIGHT HAND (05): rubbery sausage fingers with waxy skin and visible horizontal crease or seam bands across the finger segments. There are no knuckle bones, nail beds or tendons. The fist is not tight around the grip. The sword itself (blade bright and flat, chunky gold guard) is acceptable at about 6. LEFT HAND (05): the hand does NOT grip. The fingers drape loosely around a thin batten and leave daylight inside the curl. In the back view (04) the hand-hold sits high and off-centre on the shield back instead of behind the boss; a Viking round shield is held at a centre grip. POSES (06): mannequin-stiff with no line of action and no hip/shoulder counter-rotation. In LungeAttack the feet barely commit and the cloak flips out as one rigid sheet. In DefenseBlock the cloak flails sideways as if wind-blown. DeathSettle is an unreadable frog crouch with the head buried in the fur. Victory Salute is the only pose that reads. On the board (10, top-right) the lunge puts the shield above the head and the head inside the mantle."
+    },
+    "6_ue5_lighting_shading_material_cohesion": {
+      "score": 4.0,
+      "evidence": "All renders. The look-dev is a navy void with a single warm key and almost no fill or rim. Blacks are crushed. The fur, the mail and the dark base sit at the same low value, so the silhouette collapses (08 back views, 10). Skin is pushed orange and the chainmail pushed blue, so the palette clashes: orange skin, blue steel, near-black fur, olive camo trousers. The concept's unified warm umber/gold/iron palette is lost. The materials have no baked AO or curvature-driven wear, so every surface is flat tiled noise: the 'procedural' look. ON THE BOARD (09, 10): at 55 deg the figures read as dark, hairy blobs against a saturated, cartoon-flat board, so the styles and lighting do not match. Only the gold and the sword read. The HitTint (07) shows only as a red-orange rim on the fur card edges, so it looks like the fur is burning. The Ash Dissolve (07, 09, 10) is a competent, standard fire-edge dissolve, the strongest technical feature here."
+    }
+  },
+  "critical_visual_failures": [
+    {
+      "rank": 1,
+      "issue": "Beard and braids are amateur: a dripping hard-alpha beard shell plus three gold-tipped cone 'drill bits' floating over the throat, with no braid flowing out of the beard",
+      "images": ["02_ue5_warking_face_helmet_macro.png", "03_ue5_barechampion_face_hair_macro.png"],
+      "vs_concept": "beowulf-front.png: two soft braids grow out of a full beard and rest on the torc"
+    },
+    {
+      "rank": 2,
+      "issue": "Fur mantle and cloak: procedural alpha cards that read as feathers or shredded black paper, with a sawtooth silhouette and crushed self-shadow. The front drape is missing at 0 deg, the back is a near-black shag that dissolves into the background, and the colour is far darker than the concept's warm brown",
+      "images": ["02_ue5_warking_face_helmet_macro.png", "08_ue5_360_turntable_sheet.png (135/180/225 deg)", "10_marmoreal_board_55deg_2x_crops.png", "01_ue5_three_skins_lineup.png (navy skin = crow feathers)"],
+      "vs_concept": "beowulf-front/side/back.png: sculpted, light-catching clumps that reach to the knees on both sides"
+    },
+    {
+      "rank": 3,
+      "issue": "Head hair: spiky stretched strip cards, a striped 'Lego bowl' from behind, and grey-white streaks poking out of the helmet at the temples",
+      "images": ["03_ue5_barechampion_face_hair_macro.png", "04_ue5_barechampion_back_360.png", "02_ue5_warking_face_helmet_macro.png"],
+      "vs_concept": "neutral_face_front.png: dense slicked-back copper hair"
+    },
+    {
+      "rank": 4,
+      "issue": "Unreadable on the game board: at 55 deg the dark mail, fur and base merge into one blob, and the semi-real figure clashes with the flat cartoon board",
+      "images": ["09_marmoreal_board_55deg_wide.png", "10_marmoreal_board_55deg_2x_crops.png"],
+      "vs_concept": "The concept's warm mid-values and bright gold would read at board distance"
+    },
+    {
+      "rank": 5,
+      "issue": "The chainmail is a skin-tight mesh T-shirt with a uniform tiled ring pattern, tinted blue. It has no hauberk weight, slits or folds, and the Celtic borders are thin blurry yellow strips",
+      "images": ["03_ue5_barechampion_face_hair_macro.png", "01_ue5_three_skins_lineup.png", "04_ue5_barechampion_back_360.png"],
+      "vs_concept": "beowulf-front.png: a loose, knee-length hauberk with wide woven-gold borders at sleeves and hem"
+    },
+    {
+      "rank": 6,
+      "issue": "Hands: rubbery sausage fingers with seam bands and no knuckles or nails. The left hand does not close on the shield grip, and the grip sits off-centre instead of behind the boss",
+      "images": ["05_ue5_weapons_grips_macro.png", "04_ue5_barechampion_back_360.png"],
+      "vs_concept": "beowulf-front/back.png: a tight fist on the hilt and a firm shield hold"
+    },
+    {
+      "rank": 7,
+      "issue": "Lower body: camo or beige noise 'shorts', white icicle-frill boot fur, and plain tube boots without the cross-wrapped bindings",
+      "images": ["01_ue5_three_skins_lineup.png", "04_ue5_barechampion_back_360.png", "08_ue5_360_turntable_sheet.png"],
+      "vs_concept": "Baggy grey wool trousers, fur cuffs and criss-cross leather wraps up to the knee"
+    },
+    {
+      "rank": 8,
+      "issue": "Face: orange plastic skin, low micro-detail, small dead eyes and weak likeness to the neutral face",
+      "images": ["02_ue5_warking_face_helmet_macro.png", "03_ue5_barechampion_face_hair_macro.png"],
+      "vs_concept": "neutral_face_front.png: weathered, pored, freckled skin with deep-set, lively eyes"
+    },
+    {
+      "rank": 9,
+      "issue": "Combat poses are stiff and unreadable: the cloak moves as a rigid flapping sheet, DeathSettle is a frog crouch, and LungeAttack has no weight commitment",
+      "images": ["06_ue5_combat_poses_sheet.png", "10_marmoreal_board_55deg_2x_crops.png (lunge)"],
+      "vs_concept": "n/a: AAA expectation of a clear line of action and silhouette per pose"
+    },
+    {
+      "rank": 10,
+      "issue": "Helmet cheek guards are thin floating ribbons ('headphones'), and the dome is flat black with no forged variation",
+      "images": ["02_ue5_warking_face_helmet_macro.png"],
+      "vs_concept": "beowulf-front/side.png: solid guards, an engraved dome and bronze-gold banding"
+    },
+    {
+      "rank": 11,
+      "issue": "Material cohesion: the palette fights itself (orange skin, blue mail, black fur, olive camo, plaster-white shield rim), and the third skin's shield is untextured flat grey",
+      "images": ["01_ue5_three_skins_lineup.png", "04_ue5_barechampion_back_360.png"],
+      "vs_concept": "A unified warm umber, iron and gold palette"
+    },
+    {
+      "rank": 12,
+      "issue": "Look-dev lighting: a navy void with one key, no rim, crushed blacks and a blue environment cast. The setup hides form and kills the silhouette",
+      "images": ["08_ue5_360_turntable_sheet.png", "01_ue5_three_skins_lineup.png"],
+      "vs_concept": "The concept is evenly lit, with readable mid-tones everywhere"
+    }
+  ],
+  "root_cause_why_it_looks_bad": [
+    "NO SCULPT AUTHORITY: the concept is a painted-miniature statue. Its forms are SCULPTED: chunky fur clumps, deep cloth folds, leg wraps, braided beard. The output was ASSEMBLED from a parametric base body plus procedurally generated shells, cards and primitives. No high-poly sculpt was ever made, so nothing was baked down and every surface has no secondary or tertiary form.",
+    "PARAMETRIC BASE BODY: a MakeHuman/MPFB-style mannequin gives tube limbs and a generic head. Muscle, hand anatomy and face likeness were never sculpted or baked.",
+    "SHRINKWRAP CLOTHING: the hauberk, trousers and boots are offset shells of the body. There is no cloth sim and no thickness, so the garments cling like spandex and have no weight, slits or folds.",
+    "WRONG FUR/HAIR TECHNIQUE: procedural alpha cards with uniform orientation, hard masked alpha, no clumping, no root-to-tip value gradient, no anisotropic hair shading and black self-occlusion produce feathers and shredded paper. This is also the wrong stylistic choice for a miniature, whose concept fur is solid sculpted tufts.",
+    "PRIMITIVE BRAIDS/BEARD: the braids are cone primitives with rings, and the beard is a single alpha shell. Neither is modelled as hair masses that flow into each other.",
+    "TILED/PROCEDURAL TEXTURING: chainmail, leather, trousers and stone use tiled noise. There is no baked AO, curvature, cavity or edge wear, no dirt masks and no roughness breakup, so everything reads flat and 'math-generated'. The albedos are miscalibrated: orange skin, plaster-white iron rim, camo trousers.",
+    "SKIN/EYE SHADING: the skin has no proper SSS profile, roughness map or micro-normal detail, and the eyes have no eye shader layers. Hence wax/plastic skin and dead eyes.",
+    "PROCEDURAL HAND POSES/RIG: the finger curl is generic, with no contact authoring per prop, so hands float or drape. Seam bands at the finger joints suggest poor deformation topology. The shield grip socket is in the wrong place.",
+    "STIFF ANIMATION + NON-SIMULATED CLOAK: the poses are keyed as joint rotations with no line of action. The cloak behaves as a rigid sheet or a bone flap instead of cloth sim.",
+    "LOOK-DEV LIGHTING: a dark void, one key, no rim and crushed blacks. Low-value materials (fur, mail, base) merge with the background and with each other. The board lighting is not matched to the figure, which hurts 55 deg readability.",
+    "STYLE MISMATCH: the concept is stylized-heroic miniature realism and the output is mid-poly semi-photoreal NPC. It matches neither the concept nor the flat cartoon board."
+  ],
+  "what_would_actually_fix_it": [
+    "Make the concept the SHAPE AUTHORITY. Sculpt (or generate a full Tripo statue, then hand-sculpt over it) one high-poly hero figure at miniature-statue fidelity: anatomy, fur clumps, cloth folds, leg wraps, braided beard. Then retopo, UV and bake normal/AO/curvature/cavity to the game mesh. Stop assembling from parametric parts and procedural cards.",
+    "FUR: author the mantle, cloak and boot cuffs as sculpted clump geometry with baked normals, in the concept's warm mid-brown with lighter tips. Only if a groom is wanted, use a UE Groom or properly clumped cards with dithered opacity, root-to-tip gradient and the hair shader. Never use hard-alpha scattered cards.",
+    "BEARD/BRAIDS/HAIR: sculpt the beard and the two braids as one connected mass (spline braids rising out of the beard, bronze bead caps) and bake it. Restyle the head hair into the copper slick-back of the neutral face, as a sculpt or a groom with a proper hair shader. Remove the drill-bit cones. Fix the hair poking through the helmet with a helmet hide mask.",
+    "CLOTH: rebuild the hauberk as a loose, knee-length garment through cloth sim (Marvelous or Blender) with thickness, front and back slits, real weight and sag. Use a chainmail normal/opacity at the correct ring scale in warm grey iron, not blue. Model or bake the wide Celtic woven-gold borders at sleeves and hem.",
+    "LOWER BODY: baggy grey wool trousers with sim folds; sculpted criss-cross winingas; cross-wrapped leather boots; sculpted fur cuffs.",
+    "TEXTURING: do a Substance Painter-style pass driven by the baked maps: edge wear on iron and gold, cavity dirt, leather roughness variation and stitching, wood grain with dents. Recalibrate the albedos: desaturate the skin, make the shield rim dark iron, texture the third skin's shield.",
+    "FACE: sculpt likeness to neutral_face_front (or use a MetaHuman-grade head) with pores and wrinkles, an SSS profile, a roughness map and a proper eye shader. Desaturate the orange.",
+    "HANDS/GRIPS: sculpt hands with knuckles, nails and tendons, and fix the deformation topology at the finger joints. Hand-author a closed fist per prop with real contact. Move the shield grip to a centre grip behind the boss.",
+    "ANIMATION: re-key the poses with a line of action, weight shift and counter-rotation, plus a readable DeathSettle silhouette. Drive the cloak with cloth sim (Chaos Cloth) or a physics bone chain so it follows the pose.",
+    "LOOK-DEV + BOARD: use 3-point lighting with a strong rim and a neutral HDRI. Push values for 55 deg readability: lighter fur tips, brighter gold, a warmer mail value. Match the figure's lighting to the Marmoreal board, and check the silhouette at board scale before polishing detail.",
+    "SALVAGE: keep the helmet (rebuild the cheek guards solidly), the sword hilt, the torc and the Ash Dissolve VFX. Rebuild HitTint so it tints the whole figure instead of only the fur card edges."
+  ]
+}

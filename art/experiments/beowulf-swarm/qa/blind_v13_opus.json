@@ -1,0 +1,108 @@
+{
+  "critic": "blind-opus-v13",
+  "model": "claude-opus-5-5-high",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 6.6,
+  "category_scores": {
+    "silhouette_proportions_vs_concept": 7.4,
+    "face_eyes_expression_hair_beard": 6.0,
+    "helmet_and_ornament_craft": 6.2,
+    "armor_hauberk_straps_boots": 7.0,
+    "fur_cloak_material_and_drape": 6.5,
+    "weapons_and_hand_grips": 5.8,
+    "materials_pbr_lighting_and_skins": 6.6,
+    "combat_poses_and_marmoreal_board_55deg": 7.5
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "plates": ["05", "04", "10"],
+      "area": "Shield back grip hardware",
+      "description": "The shield's central grip bar renders as a flat, almost unlit white metal plate with rivet holes that sticks out of the planks at an angle, so it reads as a cleaver or knife blade instead of a handle strap. On the 04 back view and the 10 Idle and Ash 2x crops, the left hand looks like it is holding a white dagger behind the shield. The shield rim is also blown out to flat white on 04 and 05. That is a wrong-prop read at play scale.",
+      "exact_visual_fix": "Replace the grip with a wooden handle bar running across the boss hole, wrapped in leather, and bolted flush to the planks with a narrow dark-iron strap that sits under 2 mm proud. Use dark wrought-iron PBR on the strap and rim (base color about 0.25-0.3 grey, roughness 0.45-0.6, metallic 1), not white. Re-render 05, 04 and the 10 crops."
+    },
+    {
+      "id": "P0-2",
+      "plates": ["03", "01", "04", "10"],
+      "area": "Skin 3 BareChampion hair and scalp",
+      "description": "The bare-head hair is a hard sculpted shell that looks like a toupee. Its hairline is a hard horizontal cut with a dark-brown band across the forehead, and dark black voids sit at both temples and ears on 03. The ears are hidden or missing. The hair hue swings from dark red-brown (01, 03) to bright orange (04, 10) and never matches the saturated orange beard. The look does not match the neutral face ref (natural slicked-back auburn hair with a soft hairline and visible ears).",
+      "exact_visual_fix": "Rebuild the hairline as a soft gradient: thin fringe cards or an alpha-blended scalp texture over shaded skin, following the ref's swept-back shape. Close the temple and ear voids with skin plus short side hair, and expose the ears. Put hair, beard and brows on one shared auburn albedo (same hue, beard 5-10% lighter at most) with an anisotropic hair shader. Re-render the 03 macro and the 04 nape."
+    },
+    {
+      "id": "P0-3",
+      "plates": ["02", "08", "01"],
+      "area": "Helmet sculpt and material",
+      "description": "The helmet dome is a blown-out mirror chrome that reflects the studio as white blotches. It has none of the concept's engraved Celtic panels, only a gold diamond band and a crest strip. The spectacle or eye guard is barely there: the nasal reads as a tall decorative crest, not a Viking spectacle visor. On the 135°, 180° and 225° turntable views, the neck or back rim area renders as a flat bright white cylinder band behind the head. It reads as an unlit or broken material, not a mail aventail or neck guard.",
+      "exact_visual_fix": "Change the dome to aged steel (roughness 0.35-0.5, darker base, subtle hammer-dent normals) and add the engraved knotwork panels from the refs, with gold-bronze ridge bands at the cross and brow. Model readable spectacle rings around the eyes joined to the nasal. Rebuild the back neck guard as dark riveted plate or mail with proper normals, roughness and AO, so that no white flat band shows from any angle. Re-render 02 and the 08 back angles."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plates": ["02", "07"],
+      "area": "Fur mantle macro",
+      "description": "At macro distance the fur mantle reads as smeared clay: low-frequency blobs with stretched or blurry texture and no crisp layered tufts. The concept's tufts are distinct and leaf-shaped. The fur only holds up at turntable and board distance.",
+      "exact_visual_fix": "Re-bake higher-resolution normal and AO from the tufted sculpt, add a tuft-direction albedo variation (darker roots, lighter tips) and an alpha fringe shell on the outer edge. Keep the silhouette."
+    },
+    {
+      "id": "P1-2",
+      "plates": ["05", "10"],
+      "area": "Sword",
+      "description": "The crossguard is an oversized flat rectangular box with square ends, and the blade visibly pierces it with a sliver artifact at the base. The fuller has a noisy black streak. In the 2x board crops the dark fuller splits the blade, so the sword reads like a two-pronged fork.",
+      "exact_visual_fix": "Taper the crossguard and curve it slightly toward the blade with rounded or lobed ends, as in the concept, and seat the blade into the guard. Make the fuller a shallow, lighter groove (raise its albedo and lower its normal depth) so the blade reads as one solid shape at board scale."
+    },
+    {
+      "id": "P1-3",
+      "plates": ["05", "04", "01"],
+      "area": "Hands and bare arms",
+      "description": "The hands look like smooth mannequin hands with soft finger definition, no knuckle or tendon detail, and waxy, uniform arm skin with no pores, veins or tonal variation.",
+      "exact_visual_fix": "Add knuckle, nail and tendon detail to the normal map, plus subsurface tint variation (redder knuckles and fingertips) and micro-roughness on hands and forearms."
+    },
+    {
+      "id": "P1-4",
+      "plates": ["02", "03"],
+      "area": "Beard and braids",
+      "description": "The beard is a hard, plastic, saturated orange sculpt that sits in front of the face. The braid ends are stubby with abrupt tips. Too much orange clings to the neck under the beard.",
+      "exact_visual_fix": "Desaturate the beard toward auburn, add strand-direction normal and a slight alpha fringe at the edges, taper the braid tips into hair wisps, and blend the beard root into the jaw with stubble."
+    },
+    {
+      "id": "P1-5",
+      "plates": ["04"],
+      "area": "Baldric on the back",
+      "description": "The baldric strap snakes in an S-curve across the back like a loose ribbon instead of lying taut from shoulder to hip.",
+      "exact_visual_fix": "Re-route the strap as a straight, taut diagonal conforming to the mail surface, with a little thickness and edge stitching."
+    },
+    {
+      "id": "P1-6",
+      "plates": ["01", "07", "08"],
+      "area": "Cloak front and length",
+      "description": "In front views the cloak behind the legs reads as a dark-brown cloth sheet, not the fur cloak that wraps the sides in the concept. The back cloak stops at mid-calf, while the concept's reaches near the ankle.",
+      "exact_visual_fix": "Show the fur outer face at the cloak's front edges (turn the hem slightly outward) and lengthen the back cloak to about ankle height while keeping it clear of the base."
+    },
+    {
+      "id": "P1-7",
+      "plates": ["01", "04"],
+      "area": "Boots",
+      "description": "The concept's fur boot cuffs are missing. The pants just bunch over the boots in a muddy texture.",
+      "exact_visual_fix": "Add a fur cuff ring at the top of each boot (reuse the mantle fur material) above the cross-wrapped leather."
+    },
+    {
+      "id": "P1-8",
+      "plates": ["01", "09"],
+      "area": "Overall look-dev",
+      "description": "Saturation is high and skin and leather look plastic, so the figure reads as an action toy rather than a painted premium miniature. The GrendelBane mail tint is a saturated blue.",
+      "exact_visual_fix": "Lower overall saturation by about 10-15%, add cavity AO and edge wear to metals and leather, and push GrendelBane mail toward cold steel grey-blue."
+    }
+  ],
+  "strengths": [
+    "The heroic silhouette reads clearly: broad fur-mantled shoulders, the tunic-length hauberk, a wide stance and the round shield all follow the front concept.",
+    "The three skins are clearly told apart by palette (warm WarKing, cold blue-grey GrendelBane, unhelmed BareChampion) and keep the same sculpt.",
+    "The gold torc with beast-head terminals, the round belt buckle and the Celtic trim bands at the sleeves and hem are well crafted and read even on the board.",
+    "Mail texture, leather bracers with stitching, and the oak shield planks with boss and rivets separate well by material.",
+    "The five combat poses (Idle, Lunge, Block, DeathSettle, Victory) each have a distinct, readable silhouette.",
+    "The AshDissolve VFX works: a glowing ember edge, falling particles and a clean bottom-up dissolve. HitTint gives a clear warm rim on fur and blade.",
+    "On the Marmoreal board the figure sits at good scale on its base and the WarKing fur and helmet read from the gameplay camera.",
+    "The face under the helmet keeps the ref's brow, blue eyes and stern expression."
+  ],
+  "executive_summary": "Beowulf has a strong, readable heroic silhouette, distinct skins, good ornament pieces (torc, buckle, trims), working HitTint and AshDissolve VFX, and solid board readability. It falls short of AA+/AAA on three blockers: the shield grip renders as a white cleaver-like blade (it reads as a dagger in board crops), the BareChampion hair is a toupee-like shell with a hard hairline and dark voids at the temples, and the helmet is blown-out chrome with no engraving, a weak spectacle guard and a flat white band at the back. Mushy fur at macro distance, a boxy crossguard with a fork-like fuller, mannequin hands and a plastic orange beard put it further from premium miniature quality. Verdict: FAIL at 6.6. Fixing the three P0s and the fur and sword P1s should get it to about 8."
+}

@@ -1,0 +1,110 @@
+{
+  "reviewer": "blind-gemini-v6",
+  "model": "Gemini (blind-gemini-v6)",
+  "overall_score_aaa_scale": 5.6,
+  "verdict": "REWORK",
+  "category_scores": {
+    "body_proportions_and_muscles": {
+      "score": 6.8,
+      "notes": "Plates 01, 04, 08, 10 vs beowulf-front/side/back.png: Heroic broad-shouldered stout silhouette, leg stance, and overall height/mass match the concept well at board scale. However, bare forearms and biceps look smooth and waxy without crisp anatomy or surface breakup (01, 04, 10), fingers are puffy and clay-like with dark inter-finger creases (05), and WarKing LungeAttack shows an awkwardly bent/broken-looking right wrist angle from the 55-deg board camera (10 top-right)."
+    },
+    "face_eyes_skin_hair_beard": {
+      "score": 5.2,
+      "notes": "Plates 02, 03, 04 vs neutral_face_front.png & beowulf-front.png: Severe drop from neutral_face_front.png. Eyes appear wide, glassy, and uncanny with excessive white sclera and weak upper-lid shadow occlusion (02, 03), worsened in 02 by the helmet brow sitting too high instead of shadowing the eyes. Skin has waxy blotches and bright chalky specular hotspots on forehead and cheekbones (03). BareChampion scalp hair is a stiff clay-cap block with parallel combed grooves, temple flare, and a crown notch on the back right (03, 04), creating a jarring two-tone clash between dark mahogany scalp hair and bright ginger-blonde beard (03). Dark hole/gap seams appear under both jaw corners/earlobes (03), and beard braids press into the oversized chest clasp (02)."
+    },
+    "fur_cloak_and_boot_fur": {
+      "score": 5.5,
+      "notes": "Plates 01, 02, 08, 10 vs beowulf-front/side/back.png: Overall front mantle width reads well from distance, but close-ups show rigid, faceted pinecone/leaf-scale polygons instead of soft layered wolf/bear fur tufts (02, 08). The concept's distinct two-tier shoulder mantle over long vertical cape strands (beowulf-back.png) is lost in a uniform shingled mat (08 180-deg). In profile (08 90/270-deg) and combat poses (06 Lunge/Block), the cloak floats behind the back like a rigid board and clips straight through the stone plinth and right leg in Death Settle (06). White/pale seam-clipping triangles poke out under the fur edge on the viewer's left shoulder (02, 10 top-left/bottom-right), and boot fur cuffs resemble rope coils (04, 08)."
+    },
+    "armor_chainmail_belt_trousers_boots": {
+      "score": 5.0,
+      "notes": "Plates 01, 04, 08, 10 vs refs: Critical P0 defects on BareChampion and helmet. BareChampion replaces the concept's single diagonal strap with crossed X-straps bordered by torn, jagged dark-brown fur/AO remnants across the shoulders and chest (03, 10 bottom-left), a crumpled dark mesh/texture clump at the upper-back X-intersection (04), and a horizontal cut/seam tear on the lower-right chainmail skirt (04). WarKing's helmet has a floating/clipping gray geometric tab at the nasal tip (02), chalky pale steel, smeared low-res gold knotwork trim, and flaring cheek guards (02, 08). Chest torc ring is oversized, rope-textured, intersects the diagonal strap, and traps messy brown debris inside its top arc (02). Chainmail is too bright/flat light-gray instead of dark gunmetal iron (01, 04, 10), and forearm bracers are smooth featureless brown tubes instead of diagonal wrapped leather straps (01, 05). Trousers and boot strapping read reasonably well at mid-distance (01, 08), and Skin 3 (01 right) has much stronger dark-iron value cohesion."
+    },
+    "weapons_hands_grips_and_poses": {
+      "score": 4.8,
+      "notes": "Plates 01, 04, 05, 06, 08, 10: Severe P0 defect in Plate 05 right panel (shield macro): an unfinished, untextured raw gray rectangular box bar and a second detached gray stub stick straight across the shield boss interior, while deformed pinched fingers clip directly through the wooden handle and surrounding geometry; stretched pixelated brown texture tearing also appears at the far-right crop edge (05). On the sword hand (05 left), all five fingers wrap the hilt cleanly, though the digits look clay-like, the pinky clips the pommel collar, and the blade blows out to pure white. Combat poses (06) are distinct and keep the sword clear of the plinth in Death Settle, but rigid cloak plank clipping in Death Settle (06) and the bent Lunge wrist (10 top-right) break commercial polish."
+    },
+    "lighting_marmoreal_55deg_vfx_cohesion": {
+      "score": 6.6,
+      "notes": "Plates 01, 07, 09, 10: On the Marmoreal wide shot (09), figure silhouettes and warm brown/gold/iron palettes separate cleanly from the pastel board tiles, and HitTint (07 left) gives an effective red-orange Fresnel combat read. However, cast shadows onto the board floor are far too faint (making miniatures look slightly pasted onto the board in 09), bare skin under board overhead lighting blows out to shiny flat-peach toy plastic (09, 10 bottom-left/right), the plinth is chalky light gray instead of dark charcoal slate (01, 09), and Ash Dissolve (07 right, 10 bottom-right) exposes hollow single-sided trouser interiors floating above flat-looking 2D orange embers while turning the sword blade near-black (07 right)."
+    }
+  },
+  "p0_defects": [
+    {
+      "id": "P0-01",
+      "plates": ["05 (right panel)", "04"],
+      "bucket": "weapons_hands_grips_and_poses",
+      "description": "Unfinished raw gray rectangular box bar and detached secondary gray stub protruding across the interior of the Viking shield boss; left-hand fingers are pinched/deformed and clip directly into the wood grip bar, with stretched pixelated texture tearing visible at the far-right border of the shield macro."
+    },
+    {
+      "id": "P0-02",
+      "plates": ["03", "04", "10 (bottom-left)"],
+      "bucket": "armor_chainmail_belt_trousers_boots",
+      "description": "BareChampion chest/back X-straps (which deviate from the single diagonal strap in beowulf-front.png) have jagged, torn dark-brown sawtooth remnants along the shoulder/chest edges (03, 10), a crumpled dark mesh/texture clump mashed into the upper-back strap intersection (04), and a horizontal mesh/normal tear across the lower-right back chainmail skirt (04)."
+    },
+    {
+      "id": "P0-03",
+      "plates": ["02", "03", "04"],
+      "bucket": "face_eyes_skin_hair_beard",
+      "description": "Severe face/hair fidelity and asset defects vs neutral_face_front.png: BareChampion scalp hair is a stiff sculpted clay cap with a visible crown notch on the back-right (04) and clashes starkly in color (dark mahogany-red hair vs bright ginger-blonde beard in 03); dark gap/hole artifacts sit under both jaw/ear corners (03); both skins have uncanny wide-staring eyes with excessive sclera exposure and waxy/hotspot skin shading."
+    },
+    {
+      "id": "P0-04",
+      "plates": ["02", "10 (top-left, bottom-right)"],
+      "bucket": "armor_chainmail_belt_trousers_boots",
+      "description": "Small detached gray square geometric artifact floating/clipping at the bottom tip of the helmet nasal bar over the nose bridge (02). Helmet steel is chalky pale with smeared low-res gold trim and flaring cheek guards; oversized rope-like torc clasp hangs too low, collides with the diagonal strap, and traps messy brown debris inside its upper ring (02); pale white/gold clipping triangle pokes out from the viewer's left shoulder seam under the fur cloak (02, 10)."
+    },
+    {
+      "id": "P0-05",
+      "plates": ["06 (Lunge, Block, Death Settle)", "08 (90, 180, 270 deg)"],
+      "bucket": "fur_cloak_and_boot_fur",
+      "description": "Fur cloak deforms as a rigid flat board sticking far behind the torso in profile/action poses and clips straight through the stone plinth and right knee/leg in Death Settle (06). Cloak surface reads as chunky pinecone/leaf scales rather than two-tier wolf/bear fur tufts and long cape strands (beowulf-back.png)."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-01",
+      "plates": ["01", "03", "04", "05", "08", "10"],
+      "bucket": "armor_chainmail_belt_trousers_boots",
+      "description": "Chainmail hauberk is bright pale gray instead of dark oiled gunmetal iron (beowulf-front.png) and shows smudged flatness on the back (04). Forearm bracers are smooth featureless brown tubes with tiny dome studs instead of multi-layered diagonal wrapped leather straps (01, 05, 10)."
+    },
+    {
+      "id": "P1-02",
+      "plates": ["07 (right)", "10 (bottom-right)"],
+      "bucket": "lighting_marmoreal_55deg_vfx_cohesion",
+      "description": "Ash Dissolve exposes hollow single-sided paper-thin trouser leg interiors floating in mid-air without inner caps/ash fill, renders the sword blade nearly pitch black in 07 right, and leaves flat-looking 2D orange spark polygons on the plinth (10 bottom-right)."
+    },
+    {
+      "id": "P1-03",
+      "plates": ["05 (left)", "10 (top-right)"],
+      "bucket": "weapons_hands_grips_and_poses",
+      "description": "WarKing LungeAttack right wrist bends sharply at an awkward angle with a hollow bracer cuff gap under the 55-deg board camera (10 top-right). Right-hand fingers on sword hilt (05 left) are puffy/clay-like with dark inner crease artifacts and pinky clipping against the pommel collar; sword crossguard knotwork is soft and blade specular blows out white."
+    },
+    {
+      "id": "P1-04",
+      "plates": ["01", "05", "08"],
+      "bucket": "armor_chainmail_belt_trousers_boots",
+      "description": "Shield outer rim reads as flat light-gray aluminum instead of dark riveted iron, wood planks are overly orange-saturated (01, 05), and belt buckle / strap tips look thick and plastic-gold compared to the finely engraved bronze in beowulf-front.png."
+    },
+    {
+      "id": "P1-05",
+      "plates": ["01", "04", "08", "09", "10"],
+      "bucket": "lighting_marmoreal_55deg_vfx_cohesion",
+      "description": "Two-tier stone plinth is chalky light gray instead of dark carved charcoal slate (beowulf-front.png). Board ground cast shadows in 09 are overly weak/missing, giving a slight floating appearance, and bare arm/face skin blows out to flat-peach toy plastic under board overhead light (09, 10). Boot fur cuffs look like twisted rope coils rather than soft fur (04, 08)."
+    }
+  ],
+  "strengths": [
+    "Broad-shouldered Norse hero silhouette, stance, and plinth framing read clearly at tabletop board distance (09) and separate well against the pastel Marmoreal tiles.",
+    "Skin 3 (01 right, dark/frost variant) achieves cohesive cool iron-and-charcoal color harmony that avoids the washed-out pale chainmail look of Skins 1 and 2.",
+    "Five-finger right-hand wrap around the sword hilt (05 left) avoids extra/missing digit tangles, and combat poses (06) offer clear gameplay silhouettes with good sword-to-ground clearance in Death Settle.",
+    "HitTint VFX (07 left) delivers crisp, immediately readable red-orange Fresnel feedback."
+  ],
+  "exact_actionable_fixes": [
+    "Shield Interior & Grip Rebuild (P0-01): Delete the raw gray rectangular box bars inside the shield boss, model a proper forged iron/wood recessed handle bracket matching beowulf-back.png, re-pose and sculpt left-hand fingers/knuckles so they wrap cleanly with zero interpenetration, and fix the stretched UV edge on the adjacent cloak/tunic border.",
+    "BareChampion Chest/Back & Harness Cleanup (P0-02): Replace the improvised X-straps with the concept's single clean diagonal leather baldrick (plus hip dagger strap), remove all jagged fur/AO remnant fringes along strap edges (03, 10) and the mangled black clump at the back (04), and weld/clean the horizontal tear on the lower-right back chainmail skirt (04).",
+    "Face, Eyes & Hair Rework (P0-03): Replace the clay hair-cap with layered hair cards/strands matching neutral_face_front.png, unify scalp hair and beard color to consistent rich copper-auburn, seal the black gaps under the jaw/ears (03), refine upper-lid shadow occlusion and iris/sclera contrast to remove the staring look, lower the helmet brow slightly over the eyes (02) to restore the fierce expression from beowulf-front.png, and add soft SSS while toning down forehead/cheek specular hotspots.",
+    "Helmet, Clasp & Shoulder Seam Fixes (P0-04): Delete the floating gray chip at the helmet nasal tip (02), darken helmet steel to brushed gunmetal with crisp high-res engraved bronze trim and snugger cheek guards, shrink and re-sculpt the torc clasp as clean cast bronze sitting higher over the fur collar without intersecting the diagonal strap or trapping dark debris, and eliminate the pale clipping artifact under the viewer's left fur shoulder (02, 10).",
+    "Fur Cloak Sculpt, Rigging & Weighting (P0-05): Resculpt the fur mantle with soft layered fur tufts and a distinct two-tier shoulder-mantle over vertical flowing cape strands (beowulf-back.png); add proper cloth/cape bone chains and pose-specific corrective animation in Death Settle, Block, and Lunge so the cloak drapes naturally and never clips through the plinth or legs (06, 08).",
+    "Material Calibration, Bracers & VFX Polish (P1-01..05): Darken chainmail albedo/roughness to oiled gunmetal iron, sculpt diagonal wrapped leather straps on both forearm bracers, darken the shield iron rim and stone plinth to dark charcoal slate, fix the awkward Lunge right-wrist twist (10 top-right), cap/occlude hollow trouser interiors in Ash Dissolve and keep metallic sword lighting active during dissolve (07 right), and strengthen directional contact shadows beneath plinths on the Marmoreal board (09)."
+  ]
+}

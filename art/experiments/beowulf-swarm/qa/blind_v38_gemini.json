@@ -1,0 +1,60 @@
+{
+  "auditor": "blind-gemini-v38",
+  "verdict": "PASS",
+  "overall_score_aaa_scale": 8.4,
+  "category_scores": {
+    "silhouette_concept_fidelity": 8.7,
+    "face_hair_beard_quality": 8.2,
+    "materials_pbr_craft": 8.0,
+    "weapons_grips_contacts": 8.9,
+    "poses_animations_cpd": 8.4,
+    "board_55deg_readability": 8.3
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plate": "02_ue5_warking_face_helmet_macro.png",
+      "description": "Fur cloak chest and shoulder edge (especially viewer's right shoulder) exhibits jagged, notched cutout borders and flatter tuft relief compared to the sculpted layered fur in the concept references; also causes a small dark collar-edge notch visible behind the helmet in 10_marmoreal_board_55deg_2x_crops.png (WarKing Idle)."
+    },
+    {
+      "id": "P1-2",
+      "plate": "06_ue5_combat_poses_sheet.png",
+      "description": "In Victory Salute (far right pose), raising the right arm pulls the fur shoulder mantle upward like a stiff wing above the armpit rather than letting the heavy cloak settle naturally over the shoulder joint."
+    },
+    {
+      "id": "P1-3",
+      "plate": "03_ue5_barechampion_face_hair_macro.png",
+      "description": "BareChampion shows slight separation/dark crease around the vertical sideburn hair locks near the ears, slightly angular jawline corners on the outer beard silhouette, a dark shadow recess inside the wide chainmail collar opening next to the neck, and somewhat clumped back-of-head hair texture in 04_ue5_barechampion_back_360.png."
+    },
+    {
+      "id": "P1-4",
+      "plate": "01_ue5_three_skins_lineup.png",
+      "description": "Biceps/forearm skin across all three skins reads noticeably smoother, brighter, and more uniform/peachy than the weathered, freckled, scarred face skin in 02_ue5_warking_face_helmet_macro.png and 03_ue5_barechampion_face_hair_macro.png; additionally, the Frost/Silver variant (right) retains a warm-brown wood shield rather than a cool-toned or frosted timber finish."
+    },
+    {
+      "id": "P1-5",
+      "plate": "04_ue5_barechampion_back_360.png",
+      "description": "Chainmail hauberk shows subtle crescent seam/UV pinching across the upper back deltoid caps, and the fur cloak hem in 08_ue5_360_turntable_sheet.png (180 deg) flares slightly wider at the calves than the concept's narrower V-tail taper."
+    },
+    {
+      "id": "P1-6",
+      "plate": "09_marmoreal_board_55deg_wide.png",
+      "description": "Under Marmoreal 55-deg board lighting (09 and 10_marmoreal_board_55deg_2x_crops.png), WarKing's lower chainmail skirt, dark leather belt straps, and trousers crush near-black in shadow, reducing midsection ornamental contrast compared to the studio lineup."
+    },
+    {
+      "id": "P1-7",
+      "plate": "05_ue5_weapons_grips_macro.png",
+      "description": "Minor micro-craft polish: a tiny tan texture/mesh sliver appears on the sword grip between the index and middle fingers (left panel), and the lower section of the wooden shield grip bar shows slight UV grain stretching (right panel)."
+    }
+  ],
+  "strengths": [
+    "High concept fidelity across 360 degrees (08_ue5_360_turntable_sheet.png) and three distinct skins (01_ue5_three_skins_lineup.png), accurately capturing the Spangenhelm, penannular beast-head brooch, braided beard with bronze beads, diagonal baldric, medallion belt, knotwork sword, and fur-cuffed wrapped boots.",
+    "Outstanding weapon and shield grip engineering (05_ue5_weapons_grips_macro.png): natural four-finger/thumb wrapping on the sword hilt and a genuinely hollowed, riveted metal shield boss with clean finger clearance around the internal wooden grip bar.",
+    "Strong facial likeness to neutral_face_front.png in both helmeted (02) and bare-headed (03) macros, with convincing scars, weathered skin pores, blue eyes, and full 55-deg/360-deg hair crown and nape coverage without bald patches.",
+    "Clean, readable combat poses grounded on the 2-tier plinth (06_ue5_combat_poses_sheet.png) with zero beard/weapon/shield interpenetration in Defense Block, Lunge Attack, and Death Settle.",
+    "Production-ready HitTint and Ash Dissolve shaders (07_ue5_cpd_hittint_dissolve.png, 10_marmoreal_board_55deg_2x_crops.png) with clean plinth exclusion, crisp Fresnel rim flash, fiery dissolve borders, and rising ash/ember sparks.",
+    "Effective 55-deg gameplay readability on the Marmoreal board (09, 10), with clean hex-space plinth framing, contact shadows, and clear silhouette separation against light pastel board tiles."
+  ],
+  "summary": "Blind pixels-only QA audit of Beowulf in UE 5.9 passes AAA/AA+ tabletop miniature standards at 8.4/10 with zero P0 ship-blockers. The asset achieves faithful 360-degree concept translation across three skins, strong facial likeness and full crown/nape hair coverage, standout sword and hollow-boss shield grip craft, well-grounded combat poses, and clean HitTint/Ash Dissolve shaders. Remaining P1 polish opportunities center on fur mantle alpha-edge cleanup and shoulder rigging in Victory Salute, unifying arm-to-face skin weathering, lifting crushed dark shadow values on the lower tunic under 55-deg board lighting, and tightening BareChampion ear/collar transitions."
+}

@@ -1,0 +1,84 @@
+{
+  "critic_model": "blind-opus-v17 (Claude Opus, pixels-only blind audit)",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.2,
+  "scores": {
+    "silhouette_proportions": 7.8,
+    "face_hair_beard": 6.2,
+    "helmet_fidelity": 7.6,
+    "armor_chainmail_harness": 7.8,
+    "fur_cloak_torc": 7.0,
+    "weapons_grips_hands": 6.7,
+    "materials_skins_cpd": 7.6,
+    "poses_board_readability": 7.0
+  },
+  "p0_defects": [
+    {
+      "id": "P0-FACE-ALBEDO-FALLOFF",
+      "plate": "02, 03, 10",
+      "issue": "Face skin goes pale/near-white wherever the surface turns away from the front: both temples beside the hair cap (03), the cheek sides next to the cheek guards (02), and the forehead and cheeks seen from above. On the real 55° Marmoreal board (10, Idle, Lunge and AshDissolve crops) the face under the helmet brow reads as a flat white-pink blob between helmet and beard. It looks like a front-projected albedo with untextured or default-white side coverage (a scalp/skin seam). The face looks uncanny at macro and is the weakest read on the board.",
+      "fix": "Re-bake or project the skin albedo with full 360° coverage (side and top projections blended, or a proper UV bake from the 4K source). Match scalp/temple tone and roughness to the face. Add a slight AO/cavity darkening under the helmet brow so the face doesn't blow out at 55°. Re-check the board 2× crops."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-HAIRLINE-CAP",
+      "plate": "03, 04",
+      "issue": "The BareChampion hair is a hard-edged clay ribbon cap with a sharp, wig-like hairline and no transitional baby hairs or density falloff. The likeness drifts from neutral_face_front.png's soft swept-back hairline. The beard and braids are a solid sculpted shell (good at board scale, rubbery at macro).",
+      "fix": "Feather the hairline with an alpha-card or a tapered strand fringe and a scalp-darkening mask. Break up the ribbon clumps with secondary strands and add flyaway cards to the beard edge."
+    },
+    {
+      "id": "P1-FUR-MACRO-SMEAR",
+      "plate": "02",
+      "issue": "At macro the bear-pelt mantle reads as a displaced shell with smeared, stretched texture (bark or clay look). The concept's crisp leaf-tuft layering is lost; it reads fine at mid distance (08) and on the board.",
+      "fix": "Increase the tuft displacement and normal resolution on the mantle, fix the UV stretching on the shoulder, add a shell or alpha-card fringe at the silhouette edges, and darken the tuft roots for layering."
+    },
+    {
+      "id": "P1-SHIELD-GRIP",
+      "plate": "05",
+      "issue": "The shield's rear grip bar runs diagonally across the boss hole at an arbitrary angle instead of spanning it straight across. Its lower end is a floating block on the planks. The batten texture shows visible UV stretch/zig-zag (top-left batten). The hand looks partly pushed through the hole.",
+      "fix": "Realign the grip to span the boss hole perpendicular to the planks and anchor both ends into the battens with rivets. Re-UV the battens. Re-seat the left-hand socket so the fist closes around the bar inside the hole without interpenetration."
+    },
+    {
+      "id": "P1-HAND-ANATOMY",
+      "plate": "05",
+      "issue": "The right sword hand is soft and clay-like: there is a gap between the index finger and the grip, knuckle and nail definition is weak, and the skin has little SSS variation. The grip wrap is a plain smooth cylinder against the concept's wrapped leather grip.",
+      "fix": "Tighten the finger curl onto the grip, sculpt knuckles and nails, add skin detail maps, and model or texture the leather spiral wrap on the grip."
+    },
+    {
+      "id": "P1-HELMET-CHEEKGUARD-MATERIAL",
+      "plate": "02",
+      "issue": "The cheek guards render as pale glossy chrome/white with a bright gradient that doesn't match the darker blued-steel dome. They read as a different, almost translucent material, and the spectacle-brow form is reduced to a straight band.",
+      "fix": "Assign the dome's steel material instance (or a darker variant of it) to the cheek guards and add edge wear. Optionally shape eye arches on the brow band to match the concept's spectacle guard."
+    },
+    {
+      "id": "P1-GRENDELBANE-READ",
+      "plate": "01",
+      "issue": "In the GrendelBane skin the pelt reads as icy blue-white feathered plumage rather than wolf fur. The beard turning grey-white plus the blue chainmail tint makes him read as a different, older character instead of a Beowulf variant.",
+      "fix": "Shift the pelt to warm grey/brindle wolf tones with longer guard hairs, keep the red beard (or desaturate it only slightly), and keep the steel neutral."
+    },
+    {
+      "id": "P1-POSE-FOOTPRINT",
+      "plate": "06",
+      "issue": "In DeathSettle the trailing leg and the sword extend past the pedestal footprint. In DefenseBlock the sword is tucked horizontally behind the head and reads as poking out of the helmet. In LungeAttack the cloak hem flares well beyond the base.",
+      "fix": "Pull the DeathSettle trailing foot inside the base radius. Angle the DefenseBlock sword down/forward so its silhouette is clear of the head. Add cloak collision or a pose-specific drape so the cloak stays near the base."
+    }
+  ],
+  "p2_nits": [
+    "Plate 04: pale frayed liner strip peeks below the back chainmail hem trim.",
+    "Plate 08 (135°/180°): the helmet neck guard's vertical gold zig-zag band reads slightly like a cage. The concept shows a horizontal filigree band.",
+    "Plate 10: on the board, the shields show their inner battens to the camera in Idle and Lunge, so the painted face and boss are hidden at 55°. Consider a slight outward shield rotation for board readability.",
+    "Plate 02: the torc reads as a penannular brooch with a long diagonal pin. The pin is overlong and crosses the baldric.",
+    "Plate 01: cloak hem ends at mid-calf vs the concept's near-ankle drape.",
+    "Plate 03: chainmail at macro is slightly over-bright/noisy (specular aliasing) compared with the concept's darker 4-in-1 read."
+  ],
+  "strengths": [
+    "Strong overall concept match: helmet with bronze bands and nasal, bear mantle, chainmail hauberk with Celtic trim, baldric, round belt plate with hanging strap-ends, fur-cuffed wrapped boots.",
+    "Three skins are clearly distinct at lineup scale, and BareChampion correctly drops helmet and cloak.",
+    "Sword reads well: fuller with knotwork etch, gilded filigree crossguard, disc pommel. Shield has vertical planks, a riveted iron rim, a domed boss and an iron collar around the boss hole.",
+    "HitTint (red rim and wash) and AshDissolve (ember edge, sparks, scorch on the base) are convincing and read on the board.",
+    "Turntable shows a coherent 360° build: back capelet tuft layering matches the concept back view, and the helmet neck guard is present.",
+    "All five combat poses are dynamic and grounded on the pedestal, with no obvious body-armor interpenetration."
+  ],
+  "summary": "A competent, concept-faithful mid-to-high-tier miniature whose silhouette, kit and CPD effects work well. It stays short of AA+/AAA because of face quality. The skin albedo falls off to near-white at the temples, the cheek sides and when seen from above (P0), so on the real 55° Marmoreal board the face reads as a white blob under the helmet. The hairline is a hard wig cap, the fur mantle smears at macro, the shield grip is mis-aligned and the hands are soft. The cheek-guard material mismatches the dome, the GrendelBane wolf pelt reads as icy plumage, and some poses leave the pedestal footprint. Overall 7.2/10 with 1 P0, so the verdict is FAIL."
+}

@@ -1,0 +1,91 @@
+{
+  "critic": "blind-gemini-v30 (Independent Principal 3D Character Art Director)",
+  "model": "gemini-3.1-pro",
+  "verdict": "PASS",
+  "overall_score_aaa_scale": 8.5,
+  "subscores": {
+    "silhouette_and_concept_fidelity": 8.6,
+    "face_eyes_beard_hair": 8.0,
+    "materials_and_pbr": 8.3,
+    "weapons_and_hand_grips": 8.9,
+    "combat_poses_and_cpd": 8.9,
+    "board_readability_55deg": 8.8
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    {
+      "id": "P1-01",
+      "category": "face_eyes_beard_hair",
+      "plates": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "04_ue5_barechampion_back_360.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "BareChampion bare hair lacks the natural swept-back volume of neutral_face_front.png; the crown and back read somewhat like a tight sculpted/grooved cap, temple hair presses flatly around the ears, and the front hairline shows a slightly rigid/stepped transition onto the forehead without fine translucent hair-card flyaways."
+    },
+    {
+      "id": "P1-02",
+      "category": "materials_and_pbr",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png",
+        "04_ue5_barechampion_back_360.png"
+      ],
+      "description": "Chest baldric strap, waist belt leather, and the gold penannular brooch read noticeably cleaner and smoother than the heavily distressed leather boots and richly carved relief details in beowulf-front.png; the brooch lacks carved patina depth and the leather straps lack weathered grain/stitching wear."
+    },
+    {
+      "id": "P1-03",
+      "category": "materials_and_pbr",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "08_ue5_360_turntable_sheet.png"
+      ],
+      "description": "At macro distance, the bear-fur cloak tufts soften into slightly matte clay-like clumps (especially around the front collar behind the brooch), and in the rear 180-deg view the lower cloak silhouette tapers slightly narrower with less pronounced two-tier shoulder-mantle separation than beowulf-back.png."
+    },
+    {
+      "id": "P1-04",
+      "category": "face_eyes_beard_hair",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png"
+      ],
+      "description": "The braided beard sculpt holds strong shape and bead placement without clipping, but at macro zoom its surface reads somewhat coarse/fibrous like sculpted wool rather than having fine layered hair-strand card breakup along outer curls."
+    }
+  ],
+  "p2_defects": [
+    {
+      "id": "P2-01",
+      "category": "weapons_and_hand_grips",
+      "plates": [
+        "05_ue5_weapons_grips_macro.png",
+        "04_ue5_barechampion_back_360.png"
+      ],
+      "description": "Forearm and hand skin shading at extreme macro zoom looks slightly smoother/waxier than the highly detailed weathered face, and the engraved fuller knotwork on the steel sword blade is slightly soft up close."
+    },
+    {
+      "id": "P2-02",
+      "category": "board_readability_55deg",
+      "plates": [
+        "09_marmoreal_board_55deg_wide.png"
+      ],
+      "description": "Under the 55-deg Marmoreal board lighting, shadowed regions on the lower chainmail skirt and dark wool trousers drop fairly dark at wide distance, reducing separation between trousers and lower hauberk hem."
+    },
+    {
+      "id": "P2-03",
+      "category": "combat_poses_and_cpd",
+      "plates": [
+        "06_ue5_combat_poses_sheet.png"
+      ],
+      "description": "In Death Settle, the trailing rear boot toe extends slightly past the top plinth tier edge while hovering clear of the lower step, and the angled hip strap on the belt is subtly tucked compared to beowulf-front.png."
+    }
+  ],
+  "strengths": [
+    "High concept fidelity across all three skins (BareChampion, WarKing, Frost/Silver variant) with cohesive palette swaps and strong heroic miniature proportions on the carved basalt plinth.",
+    "Realistic, expressive face sculpt and blue eyes with crisp eyelid framing, catchlights, scars, and pores matching neutral_face_front.png, paired with a snug, zero-clipping Spangenhelm fit.",
+    "Exceptional interlocking chainmail metal clarity, oak-plank and riveted iron shield construction, and richly weathered cross-strapped leather boots.",
+    "True 5-finger articulated grips on both weapons: firm sword hilt wrap and authentic center-grip shield hand reaching into the hollow hammered-iron boss with clear air/shadow clearance behind the knuckles.",
+    "Clean, clipping-free combat animation library (Idle, LungeAttack, DefenseBlock, DeathSettle with clean plinth/sword clearance, Victory Salute with intact shoulder/fur deformation) plus crisp miniature-isolated HitTint and upward Ash Dissolve with ember/ash particles.",
+    "Strong visual readability, figure separation, and plinth grounding on the Marmoreal 55-deg board wide and 2x crop views."
+  ],
+  "summary": "PASS (8.5 / 10.0, 0 P0 defects). Beowulf meets AAA/AA+ commercial miniature standards in UE 5.9 with exceptional silhouette fidelity, clean weapon/shield center-grip anatomy, sharp chainmail and boot leather PBR, clipping-free combat poses, working HitTint and Ash Dissolve shaders, and crisp Marmoreal 55-deg board readability. Remaining polish is limited to P1 items—most notably BareChampion hair volume/hairline/back cards, slightly soft macro fur/beard strand definition, and cleaner leather/brooch patina on the upper torso straps."
+}

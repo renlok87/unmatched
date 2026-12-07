@@ -1,0 +1,60 @@
+{
+  "auditor": "blind-gemini-v40",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.7,
+  "category_scores": {
+    "silhouette_concept_fidelity": 8.6,
+    "face_hair_beard_quality": 5.8,
+    "materials_pbr_craft": 7.8,
+    "weapons_grips_contacts": 8.7,
+    "poses_animations_cpd": 8.3,
+    "board_55deg_readability": 7.4
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "plate": "10_marmoreal_board_55deg_2x_crops.png, 09_marmoreal_board_55deg_wide.png",
+      "description": "Visible flesh-colored bald patch / scalp mesh poke-through on BareChampion's upper-left crown/parietal region (viewer's right side of the hair mass) from the primary 55-degree gameplay angle, clearly exposed in 'BareChampion (M22) - 2x Nearest' and visible in the top miniature of the wide board render."
+    },
+    {
+      "id": "P0-2",
+      "plate": "02_ue5_warking_face_helmet_macro.png, 03_ue5_barechampion_face_hair_macro.png",
+      "description": "Broken beard braid geometry and alpha-card breakup: both outer beard braids collapse into razor-thin dark 1-pixel filaments between the main beard and the two lateral gold cuffs/rings, leaving the gold rings and frayed hair tips appearing to hang disconnectedly over the neck and chainmail; additionally, a detached vertical hair-card sliver hangs floating beside the viewer's left ear in plate 03."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plate": "02_ue5_warking_face_helmet_macro.png, 03_ue5_barechampion_face_hair_macro.png",
+      "description": "Helmet/face contact and facial hair-card polish: pinkish ear/cheek flesh clips against the inner rim of the viewer's left helmet cheek-plate, ragged dark beard cards overlap the lower cheek guards, stray dark speckles dot the upper cheeks, and a pale horizontal sliver inside the mustache opening reads awkwardly as a floating lip/mouth artifact."
+    },
+    {
+      "id": "P1-2",
+      "plate": "01_ue5_three_skins_lineup.png, 02_ue5_warking_face_helmet_macro.png, 08_ue5_360_turntable_sheet.png",
+      "description": "The penannular chest brooch rests on the chainmail chest below the continuous fur collar instead of clasping the cloak's front split at the collarbone as in beowulf-front.png; in macro view, the fur tufts appear soft and painterly/clumpy with a concentric UV swirl on the far-left shoulder tuft rather than crisp shaggy bear hair, and the lower cloak flares slightly outward on side profiles."
+    },
+    {
+      "id": "P1-3",
+      "plate": "09_marmoreal_board_55deg_wide.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "description": "Value crushing on the Marmoreal 55-degree board: WarKing's dark chainmail skirt, waist leather, and trousers fall nearly black in shadow, reducing armor ring and strap detail readability compared to the studio lighting."
+    },
+    {
+      "id": "P1-4",
+      "plate": "05_ue5_weapons_grips_macro.png, 02_ue5_warking_face_helmet_macro.png",
+      "description": "Material and hand-crease polish: vertical streaky lines and softly blurred fuller engraving on the steel sword blade (vs crisp engraved steel in the concept), a bright flesh/orange seam artifact along the crease between the sword hand's index and middle fingers, and wavy/noisy normal streaks on the helmet's iron cap panels."
+    },
+    {
+      "id": "P1-5",
+      "plate": "06_ue5_combat_poses_sheet.png, 07_ue5_cpd_hittint_dissolve.png, 04_ue5_barechampion_back_360.png",
+      "description": "Pose, dissolve, and seam polish: Death Settle sword blade drops past the front plinth rim with a slightly hovering kneeling knee; Victory Salute lifts the right shoulder fur somewhat stiffly; Ash Dissolve exposes a slightly blocky dark interior calf edge on the viewer's left at the dissolve line; and plate 04 shows mild shoulder-cap chainmail seams and slightly paler upper-back arm shading."
+    }
+  ],
+  "strengths": [
+    "Strong 360-degree heroic silhouette, proportions, and dual-stepped knotwork plinth fidelity across all three skins (BareChampion, WarKing, FrostReaver) with cohesive FrostReaver ice-wolf palette separation.",
+    "High likeness to neutral_face_front.png in facial structure, brow furrow, weathered scars, skin pores, and steel-blue eyes.",
+    "Exceptional craftsmanship and hand-grip contact on the weapons: crisp 3D bronze crossguard knotwork, oak shield woodgrain, genuine hollow hammered iron boss, and natural 5-finger wrapping with clean hollow-boss clearance.",
+    "Crisp 3D chainmail ring relief with clean bronze knotwork hem trim, layered leather bracers, and well-grounded boots.",
+    "Clear, readable 5-pose combat animation sheet (especially Defense Block and Lunge Attack) and punchy HitTint / Ash Dissolve CPD shaders with clean ember/ash particles."
+  ],
+  "summary": "Overall score 7.7/10 — FAIL. The miniature's silhouette, 3-skin differentiation, chainmail/oak/leather/bronze PBR craft, weapon grip anatomy inside the hollow shield boss, combat pose readability, and CPD HitTint/Dissolve shaders are close to AAA tabletop quality. However, two ship-blocking P0 defects prevent approval: (P0-1) a visible flesh-colored bald patch / scalp mesh poke-through on BareChampion's upper-left crown from the primary 55-degree gameplay angle, and (P0-2) broken lateral beard braid geometry collapsing into 1-pixel filaments with seemingly floating gold cuffs plus a detached hair-card sliver near the ear in hero face macros."
+}

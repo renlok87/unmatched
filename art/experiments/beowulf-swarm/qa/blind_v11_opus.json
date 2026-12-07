@@ -1,0 +1,58 @@
+{
+  "reviewer": "blind-opus-v11",
+  "model": "Claude Opus (blind pixels-only, 14 PNG plates)",
+  "overall_score_aaa_scale": 5.9,
+  "verdict": "REWORK",
+  "category_scores": {
+    "body_proportions_and_muscles": 6.6,
+    "face_eyes_skin_hair_beard": 5.0,
+    "fur_cloak_and_boot_fur": 6.6,
+    "armor_chainmail_belt_trousers_boots": 5.9,
+    "weapons_hands_grips_and_poses": 5.1,
+    "lighting_marmoreal_55deg_vfx_cohesion": 6.4
+  },
+  "p0_defects": [
+    "03: BareChampion hair is broken card geometry: jagged stair-stepped strand clumps, visible gaps and shredded edges around the temples/crown. Nothing like the clean swept-back red hair in neutral_face_front.png.",
+    "04: Back of the BareChampion head shows a low-res, pixelated hair texture with a hard rectangular patch at the nape. This is what the player sees from behind on the board.",
+    "03/02: The beard is a single orange clay block with painted braids. It has no strand breakup and its shading does not match the realistic pore-level face skin, so it reads as a toy beard glued onto a realistic face. In 03 bare orange neck skin shows between the beard bottom and the collar (neck gap).",
+    "03/04: Torn, shredded mesh edges along the tunic neckline, the shoulder strap, the sleeve openings at the armpits and the tunic hem. Dark jagged shards look like alpha or decimation tearing, not a sculpted cloth edge.",
+    "05: Sword hand grip: the fingers do not wrap a solid handle. The grip passes through the curled fingers and palm and the guard sits against the knuckles. The blade shows black stair-step striation shading artifacts. The crossguard is a plain octagonal bar, not the ornate gold Celtic guard and disc pommel from beowulf-front.png.",
+    "05: Shield inner grip is an untextured grey rectangular metal block with two rivets. The hand floats over it, it looks like placeholder geometry, and the grip is off-centre from the boss.",
+    "06: DefenseBlock: the shield floats far left of the body with no believable forearm/hand connection, and the arm reads as tucked behind the cloak. DeathSettle reads as a crouch, not a death or settle pose.",
+    "09/10: From the 55deg board camera the shield inner face renders as a near-black featureless disc (M17, M22, M15 crops), and sword blades go black. On the game board, the asset players actually see, both primary props read as black slabs."
+  ],
+  "p1_defects": [
+    "01/08: The sword is shorter, thinner and plainer than the concept longsword. The concept's fullered blade with Celtic etching and gold hilt is missing, so the silhouette loses the hero weapon.",
+    "02: Fur mantle around the neck/torc has fragmented floating fur shards and harsh texture smearing. Fur clumps look like a painted diffuse texture with weak depth compared with the concept's crisp layered tufts.",
+    "02/03: Face is small and recessed under the helmet. Eyes are acceptable, but the brow and scar detail of neutral_face_front.png is lost and the skin tint is too orange and uniform in 03.",
+    "04: The back of the tunic shows a dark gap between the legs under the hem. Belt bits look floating, and the back chainmail is flat grey with weak ring readout compared with the concept.",
+    "01/08: Proportions are close to the concept but the legs read slightly short and the torso boxy. Bare forearms are smooth and low-detail, with weak muscle definition compared with the concept's sculpted forearms.",
+    "01/08: Boot fur cuffs from beowulf-front.png are barely present (thin pale band). The trousers lack the concept's soft cloth folds.",
+    "08 (135/180/225deg): A flat orange plate (beard back/neck) shows under the helmet rim from behind and reads as a hole/patch.",
+    "01: Third skin (black/silver) has a desaturated, grey, plastic look. The beard turns into a grey clay mass and the shield is almost black.",
+    "05: Hand skin texture is low-res, orange-peel bumpy and uniform, with no nail or knuckle definition.",
+    "09: The figure's dark, contrasty PBR look sits uneasily on the bright, flat, stylized Marmoreal board. No board-matched rim or fill light separates the figure from the tile.",
+    "07: HitTint is a heavy red wash with clipped highlights across the whole body (acceptable for gameplay but crude). Dissolve looks good, but the shield in the dissolve frame is edge-on black."
+  ],
+  "strengths": [
+    "08/01: Overall WarKing silhouette and costume layout match the concept well from all 8 angles: helmet with gold nasal cross, fur mantle and long back cloak, chain tunic with gold trim, cross straps, round belt buckle, wrapped boots.",
+    "08 (180deg): The back cloak shape, length and layered-tuft breakup are the strongest match to beowulf-back.png.",
+    "02: Helmet reads well: dark dome, gold Celtic band and nasal, decent metal/gold material split. The gold torc ring is a nice piece.",
+    "07: Ash dissolve with an ember edge and particle sparks is readable and game-ready in feel. HitTint is clearly legible.",
+    "06: LungeAttack and Victory Salute poses are dynamic and readable as Unmatched miniature poses.",
+    "09: At board scale the figure stays identifiable as a fur-cloaked Viking hero, and the bases sit correctly on the spaces.",
+    "05: Leather bracers with stitched bands are well textured."
+  ],
+  "exact_actionable_fixes": [
+    "Hair (03/04): replace the broken hair cards with a properly authored card set (or sculpted mesh with alpha-tested strands) using a 2K+ hair texture. Fix the nape patch, close the gaps at the temples/crown, and match the swept-back red style of neutral_face_front.png.",
+    "Beard (02/03): rebuild the beard with strand-card breakup over the sculpted braids, plus a root-to-tip colour gradient, anisotropic spec and an AO contact shadow on the face. Extend the beard root/neck shell so no bare neck skin shows between beard and collar.",
+    "Cloth edges (03/04): retopo or clean the tunic neckline, sleeve openings, shoulder strap and hem so the edges are clean and thickened (solidify plus a bevel loop). Remove the shard islands and dark torn alpha. Close the gap under the back hem.",
+    "Sword (05/01/08): model a proper longsword to the concept: blade length about 1.3x current, fuller with etched Celtic pattern in normal/albedo, gold crossguard with knotwork, leather-wrapped grip, gold disc pommel. Fix blade normals/smoothing to kill the black striations. Use a cylindrical grip at hand-socket radius and re-pose the fingers to wrap it with no interpenetration.",
+    "Shield (05/09/10): replace the grey block handle with a wooden or leather-wrapped bar grip centred behind the boss. Texture the inner face (planks, leather straps, rivets) and give it a non-black albedo/roughness so it reads from the 55deg camera. Check the forearm/hand contact.",
+    "Poses (06): DefenseBlock should bring the shield in front of the torso, attached to the forearm and hand. Redo DeathSettle as a real collapse/kneel-with-weight pose, not a crouch.",
+    "Fur (02): remove the floating fur fragments around the neck/torc, add depth in normal/AO to the tufts, and sharpen the fur albedo to the crisp layered tufts of beowulf-front.png. Add visible fur cuffs on the boots.",
+    "Metal on board (09/10): add a sky/board-matched reflection capture or a roughness floor on blade and boss so the metal does not reflect black. Add a subtle rim light in the board lighting rig for figure separation.",
+    "Face (02/03): bring back the brow furrow, scar and skin variation from neutral_face_front.png, reduce the orange tint, and add hand detail (nails, knuckles) with a higher-res skin texture.",
+    "Third skin (01): give the black/silver skin a real value hierarchy (warm leather, cold steel, off-white fur tips) instead of a uniform grey-black wash."
+  ]
+}

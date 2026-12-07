@@ -1,0 +1,37 @@
+{
+  "critic_model": "blind-gemini-v21",
+  "version": "V21.1",
+  "overall_score_aaa_scale": 7.4,
+  "verdict": "FAIL",
+  "subscores": {
+    "silhouette_concept_fidelity": 7.8,
+    "face_eyes_hair_beard_likeness": 6.4,
+    "armor_fur_cloak_pbr_materials": 7.4,
+    "weapons_shield_grips_hands": 8.3,
+    "combat_poses_rig_grounding_vfx": 8.0,
+    "marmoreal_55deg_board_readability": 6.5
+  },
+  "p0_defects": [
+    "[09_marmoreal_board_55deg_hero_context.png] Missing required UE 5.9 render plate (file does not exist on disk), leaving full-arena 55-degree Marmoreal board hero scale, tile footprint, shadow grounding, and environmental light integration unverified.",
+    "[03_ue5_barechampion_face_hair_macro.png, 04_ue5_barechampion_back_360.png, 10_marmoreal_board_55deg_2x_crops.png] BareChampion hair severely misses neutral_face_front.png likeness and AAA quality: reads as a thick sculpted clay-shell wig cap with sharp saw-tooth triangles across the forehead hairline, wide detached bare-skin step-gaps above both temples, pinched dark sideburn-to-ear transitions, and blunt sausage-like ridges at the back of the head.",
+    "[02_ue5_warking_face_helmet_macro.png] Beard-to-torc clipping and clasp fidelity breakdown: all three braided beard tips and their cylindrical gold cuffs interpenetrate/bury directly into the top of the gold penannular torc clasp, while the torc terminals themselves are smooth featureless rounded knobs rather than the sculpted beast/dragon-head terminals in beowulf-front.png."
+  ],
+  "p1_defects": [
+    "[01_ue5_three_skins_lineup.png, 07_ue5_cpd_hittint_dissolve.png, 08_ue5_360_turntable_sheet.png, 10_marmoreal_board_55deg_2x_crops.png] Chainmail hauberk lacks the center-front split with vertical gold knotwork edging seen in beowulf-front.png (modeled as a closed cylinder with a single horizontal hem bar), and the two hanging belt straps are shorter/simpler with muted tips instead of staggered straps with ornate shield-shaped gold chapes.",
+    "[10_marmoreal_board_55deg_2x_crops.png, 03_ue5_barechampion_face_hair_macro.png] Under 55-degree Marmoreal board lighting, chainmail albedo crushes into near-black flat charcoal, losing metallic ring contrast against the dark leather baldric and belt straps; in macro view, the chainmail rings read slightly flat/2D-patterned over a smooth torso volume.",
+    "[02_ue5_warking_face_helmet_macro.png, 08_ue5_360_turntable_sheet.png] Fur mantle clumps read somewhat flat and leaf/scale-like in macro with soft/muddy spots on the lower cloak back (180/225 deg); in side views (90/270 deg), the lower fur cloak hangs like a rigid vertical flat board behind the calves rather than flowing naturally as in beowulf-side.png, and at 180 deg the mantle hides the left chainmail cuff while exposing the right cuff.",
+    "[05_ue5_weapons_grips_macro.png] Right-hand sword grip macro shows pale grey/white jagged UV-seam or normal/paint streaks along the sides of the ring and pinky fingers and slightly doughy desaturated finger skin; left-hand shield interior shows an abrupt angular kink in the diagonal rear wooden reinforcement strut right at the inner silver boss flange.",
+    "[06_ue5_combat_poses_sheet.png] In Victory Salute (panel 5), the raised sword blade falls into a lighting dead-zone and turns nearly pitch-black against the dark backdrop, and the left boot toe sits slightly past the upper plinth bevel edge; in Death Settle (panel 4), the fur cloak stays fairly rigid behind the kneeling leg.",
+    "[02_ue5_warking_face_helmet_macro.png, 03_ue5_barechampion_face_hair_macro.png] WarKing's eyes gaze slightly toward screen-left rather than locked squarely forward, with slight nasal-tip prominence under the nasal guard; BareChampion exhibits harsh lower-eyelid creases, chunky chevron-cut beard grooves, a flat baldric buckle, and a small awkward gold protrusion under the back-left belt in 04.",
+    "[01_ue5_three_skins_lineup.png, 08_ue5_360_turntable_sheet.png] Two-tiered dark stone plinth lacks the etched Norse knotwork rim texture seen in beowulf-front.png, and the right-hip dagger sheath detail under the belt is minimal."
+  ],
+  "strengths": [
+    "Strong overall hero silhouette and proportions on WarKing matching beowulf-front/side/back.png across helmet shape, broad shoulder fur mantle, chainmail tunic length, leather bracers, baggy trousers, fur-topped strapped boots, and stepped circular plinth.",
+    "True center-grip Viking shield engineering (05): concave steel boss interior with rivets, rear wooden battens, and genuine finger-wrapped handle grip inside the boss recess without wooden-plank hand clipping, paired with a crisp fuller-etched sword and detailed brass lattice crossguard.",
+    "Faithful facial structure, weathered freckled skin, forehead scar above the right brow, and icy blue eye color matching neutral_face_front.png, reading convincingly beneath the hammered-iron and riveted-brass spangenhelm in 02.",
+    "Cohesive three-skin lineup (BareChampion, WarKing, Silver/Frost variant) with clean modular helmet/cloak toggling and intact shoulder armor transitions.",
+    "Clean foot-to-plinth grounding across all five combat poses (Idle Guard, Lunge Attack, Defense Block, Death Settle, Victory Salute) and all eight 360-degree turntable angles, with solid kneeling leg/shield clearance in Death Settle.",
+    "Production-ready UE 5.9 CPD shaders (07, 10): HitTint preserves underlying surface detail with crisp warm rim feedback, and Ash Dissolve (0.38) produces clean glowing ember cut edges, rising ash particles, and plinth scorch glow without blown-out bloom."
+  ],
+  "summary": "VERDICT: FAIL (7.4/10 AAA scale, 3 P0 blockers). Beowulf already exhibits AA+/near-AAA miniature craft in its WarKing silhouette, spangenhelm metalwork, genuine center-grip Viking shield engineering, fuller-etched sword, grounded combat poses, and clean HitTint/Ash Dissolve shaders. However, it cannot pass AAA sign-off due to three P0 blockers: (1) required render plate 09_marmoreal_board_55deg_hero_context.png is missing on disk, (2) BareChampion's hair (03/04/10) reads as a jagged saw-tooth clay cap with bare temple gaps that fails neutral_face_front.png likeness, and (3) WarKing's three beard braid cuffs clip directly into smooth, untextured gold torc terminals in the hero macro (02). Fixing the missing board-context render, replacing the BareChampion hair cap with proper hair cards/blended hairline, separating the beard braids from sculpted dragon-head torc terminals, adding the front chainmail split, and brightening chainmail values for the 55-degree Marmoreal board will push this asset comfortably past 8.0+."
+}

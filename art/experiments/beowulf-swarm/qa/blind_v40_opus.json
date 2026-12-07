@@ -1,0 +1,80 @@
+{
+  "auditor": "blind-opus-v40",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.2,
+  "category_scores": {
+    "silhouette_concept_fidelity": 8.1,
+    "face_hair_beard_quality": 5.6,
+    "materials_pbr_craft": 7.4,
+    "weapons_grips_contacts": 8.1,
+    "poses_animations_cpd": 6.8,
+    "board_55deg_readability": 7.4
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "plate": "10_marmoreal_board_55deg_2x_crops.png (also visible in 09_marmoreal_board_55deg_wide.png)",
+      "description": "BareChampion hair crown has a clearly visible flesh-toned scalp/bald patch poking straight through the hair mesh on the upper-right crown at the 55-degree gameplay camera angle."
+    },
+    {
+      "id": "P0-2",
+      "plate": "03_ue5_barechampion_face_hair_macro.png, 02_ue5_warking_face_helmet_macro.png",
+      "description": "Broken hair-card and beard geometry in hero close-ups: (1) detached, floating alpha-clipped hair-card fringes hang in mid-air outside both ears with empty background visible between the card and ear (03); (2) a sharp-cornered, dark rectangular backing mesh visibly protrudes beneath/behind the tapered chin beard on the neck (03); (3) the two flanking beard braids from the concept are reduced to fragile 1-2px near-invisible hair threads, leaving the two outer gold beard beads appearing detached/floating over the fur mantle and chainmail collar (02, 03)."
+    },
+    {
+      "id": "P0-3",
+      "plate": "06_ue5_combat_poses_sheet.png (Lunge Attack)",
+      "description": "Severe armor-through-cloak interpenetration during Lunge Attack: a large triangular section of the grey chainmail right sleeve and its gold knotwork cuff clips completely through the exterior of the bear-fur shoulder mantle (accompanied by a fur-mantle parting gap behind the helmet exposing grey underlying chainmail in 10_marmoreal_board_55deg_2x_crops.png WarKing LungeAttack)."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plate": "02_ue5_warking_face_helmet_macro.png, 08_ue5_360_turntable_sheet.png (90/135/180/225 deg)",
+      "description": "Bear-fur shoulder mantle reads as large flat overlapping diamond/leaf shingle plates with heavy dark outlines rather than shaggy animal fur, creating an abrupt visual and textural discontinuity where it meets the finer vertical sculpted fur locks of the lower cloak."
+    },
+    {
+      "id": "P1-2",
+      "plate": "08_ue5_360_turntable_sheet.png (90 & 270 deg), 02_ue5_warking_face_helmet_macro.png, 01_ue5_three_skins_lineup.png (Skin 3)",
+      "description": "Helmet side fit deviates from beowulf-side.png: wide U-shaped cutouts around the ears create a dark void with bare pink ears protruding between cheekguard and neckguard (especially jarring on the Frost/Wolf King variant where warm orange skin/ear tone sticks out against silver steel and grey beard), and small pale edge tabs peek beneath the cheekguard tips in front macro."
+    },
+    {
+      "id": "P1-3",
+      "plate": "03_ue5_barechampion_face_hair_macro.png, 02_ue5_warking_face_helmet_macro.png",
+      "description": "Forehead hairline exhibits harsh sawtooth alpha-clipping teeth, pixelated dark stipple artifacts appear along the cheek-to-mustache border, jaw corners of the beard terminate in boxy stepped edges, and the mouth reads as a tiny isolated pink slit."
+    },
+    {
+      "id": "P1-4",
+      "plate": "05_ue5_weapons_grips_macro.png, 04_ue5_barechampion_back_360.png",
+      "description": "Left hand gripping the Viking shield splays the thumb stiffly straight out into empty air instead of wrapping or bracing the wooden grip; the upper end of the wooden shield handle ends abruptly inside the boss opening without extending riveted onto the wood plank like the lower end; minor micro-clipping occurs along the underside of the right index finger against the sword hilt wrap."
+    },
+    {
+      "id": "P1-5",
+      "plate": "06_ue5_combat_poses_sheet.png (Victory Salute, Lunge Attack, Death Settle)",
+      "description": "Victory Salute exhibits a noticeable horizontal pinching/UV-stretch band across the chainmail abdomen directly above the belt buckle; Lunge Attack sword blade reflects nearly pitch-black while the crossguard crowds the waist belt and the front heel lifts; Death Settle sword tip overhangs past the bottom plane of the stone plinth and exposes bare neck skin beside the helmet."
+    },
+    {
+      "id": "P1-6",
+      "plate": "04_ue5_barechampion_back_360.png, 08_ue5_360_turntable_sheet.png (90 & 270 deg)",
+      "description": "Skin shading inconsistency between the richly weathered, freckled face and the noticeably smoother, paler, slightly waxy upper arms/triceps; pinched horizontal mesh dents appear across both chainmail sleeve deltoid caps in the back view alongside a small dark notch at the center-back bottom edge of the waist belt."
+    },
+    {
+      "id": "P1-7",
+      "plate": "07_ue5_cpd_hittint_dissolve.png, 10_marmoreal_board_55deg_2x_crops.png (Ash Dissolve)",
+      "description": "Ash Dissolve shader introduces premature jagged black blotches/cutouts in the middle of the gold waist belt buckle well above the active burn front while surrounding chainmail remains intact."
+    },
+    {
+      "id": "P1-8",
+      "plate": "09_marmoreal_board_55deg_wide.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "description": "Under Marmoreal 55-degree board lighting, the WarKing chainmail torso crushes nearly black beneath the fur mantle shadow (merging with the diagonal leather baldric and losing metallic ring separation), while forehead/brow skin highlights run slightly hot."
+    }
+  ],
+  "strengths": [
+    "Strong overall Viking hero proportions, silhouette fidelity, and clean two-tier carved stone plinth matching the concept turnaround across all three skins (BareChampion, WarKing, Frost/Wolf King).",
+    "High facial likeness and weathered skin texture detail (piercing blue eyes, furrowed brow, forehead scars, pores/freckles) faithfully translated from neutral_face_front.png.",
+    "Crisp hard-surface craftsmanship on the spangenhelm panels/knotwork, etched-fuller sword, ornate bronze crossguard/buckle/brooch, chainmail ring relief, and historically accurate center-grip Viking round shield with a genuine recessed hollow iron boss and clean four-finger wraps.",
+    "Effective, detail-preserving HitTint shader (cleanly isolating miniature from plinth) and visually striking Ash Dissolve with organic fiery burn edge, grey ash transition, and rising embers/ash flakes that read clearly on the board.",
+    "Strong tabletop presence, scale, grounding, contact shadows, and immediately distinguishable combat pose silhouettes on the Marmoreal 55-degree game board."
+  ],
+  "summary": "Beowulf is an impressive, near-production tabletop miniature with strong concept silhouette fidelity across three skins, faithful facial texture likeness, crisp hard-surface weapons/armor/hollow-boss shield engineering, and compelling HitTint/Ash Dissolve shaders. However, it FAILS strict AAA QA (7.2/10) due to three ship-blocking P0 defects: (1) a visible flesh-toned scalp/bald patch poking through BareChampion's upper-right hair crown at the 55-degree gameplay camera, (2) broken hair/beard geometry in hero close-ups (floating hair-card shreds outside both ears, a sharp rectangular dark backing block protruding behind the chin beard, and near-broken side-braid threads leaving the outer gold beads floating), and (3) severe Lunge Attack interpenetration where the chainmail right sleeve and gold cuff clip straight through the bear-fur shoulder mantle. Fixing those three P0s—plus polishing the shingle-like fur mantle transition, side helmet ear gap, left shield thumb pose, Victory abdomen crease, belt buckle dissolve blotch, and board chainmail value lift—will bring this asset cleanly above the 8.0+ AAA ship bar."
+}

@@ -1,0 +1,127 @@
+{
+  "critic": "blind-gemini-v13",
+  "model": "gemini-4-hydrogen-xhigh",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.0,
+  "category_scores": {
+    "silhouette_proportions_vs_concept": 8.0,
+    "face_eyes_expression_hair_beard": 6.5,
+    "helmet_and_ornament_craft": 6.4,
+    "armor_hauberk_straps_boots": 6.6,
+    "fur_cloak_material_and_drape": 7.6,
+    "weapons_and_hand_grips": 6.3,
+    "materials_pbr_lighting_and_skins": 7.1,
+    "combat_poses_and_marmoreal_board_55deg": 7.4
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "plates": [
+        "04_ue5_barechampion_back_360.png",
+        "03_ue5_barechampion_face_hair_macro.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "area": "BareChampion Back Baldric, Collarbone Strap Stump & Under-Hauberk Thigh Geometry",
+      "description": "Removing the cloak on Skin 3 (BareChampion) exposes three critical tailoring/geometry defects: (1) the diagonal leather baldric across mid-back in plate 04 has a sharp jagged Z-kink/fold distortion; (2) on the front right collarbone in plate 03 and plate 10 (bottom-left), the upper end of the baldric juts out as a boxy truncated stump instead of wrapping cleanly over the trapezius; (3) directly beneath the rear chainmail skirt hem in plate 04, there is a dark void and crumpled/blocky faceted polygon ledge across both upper thighs/backs of the knees.",
+      "exact_visual_fix": "Resculpt and cleanly re-skin the baldric strap as a continuous flat leather band wrapping smoothly over the right trapezius from front chest to rear belt with zero Z-kink or floating stump; close and cleanly model the upper trouser thighs/seat under the rear chainmail hauberk hem so BareChampion reads cleanly 360 degrees without dark gaps or collapsed polygons."
+    },
+    {
+      "id": "P0-2",
+      "plates": [
+        "05_ue5_weapons_grips_macro.png",
+        "04_ue5_barechampion_back_360.png"
+      ],
+      "area": "Left Hand Shield-Back Grip Clipping, Shield Back Craft & Sword Blade/Guard Artifacts",
+      "description": "In plate 05 (right panel), the left palm base, thumb, and inner wrist clip/merge directly into the rear wooden shield planks and the cut-out boss recess, the wooden planks show sawtooth bevel notches along a vertical seam, and the iron handle brace appears bright faceted silver with cratered dimple artifacts instead of clean riveted back hardware matching beowulf-back.png. In plate 05 (left panel), the sword blade fuller contains a garbled/melted metallic blob near the top-left of the frame, wobbly gold geometry clips into the base of the blade at the crossguard slot, and the crossguard displays flat painted yellow figure-8 lines rather than crisp sculpted relief.",
+      "exact_visual_fix": "Offset and re-pose the left hand and thumb cleanly around a cylindrical leather-wrapped shield handle seated inside a recessed dark iron boss cavity without palm/wrist penetration into the planks; rebuild the shield rear plank grooves cleanly and replace the cratered silver handle bar with a crisp dark iron/leather grip strap with clean rivet heads. Resculpt/re-bake the sword fuller with crisp continuous Celtic/runic engraving, make the blade-to-crossguard slot clean and flush with zero gold bleed, and sculpt real 3D interlace relief on the crossguard."
+    },
+    {
+      "id": "P0-3",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "08_ue5_360_turntable_sheet.png"
+      ],
+      "area": "WarKing Helmet Sculpt Artifacts, Metalwork Craft & Exposed Pale Temple Gaps",
+      "description": "Compared to beowulf-front.png, plate 02 shows black jagged silhouette artifacts protruding behind the top of the overly tall blunt yellow-gold helmet crest, muddy/blobby normal/mesh lumps where the nasal guard meets the brow band, smooth gradient-banded steel plates with dark smudge blotches, a generic repeating circle/X yellow brow band instead of recessed Celtic knotwork, and thin wide cheek guards exposing pale grey-white flat temple gaps on both sides of the face.",
+      "exact_visual_fix": "Lower and refine the central helmet crest removing all protruding rear silhouette artifacts; clean up the nasal guard junction and resculpt crisp Celtic knotwork relief on darkened bronze-gold brow, crest, and neck-guard trim over matte hammered dark-iron plates; snug the cheek guards inward and add dark/auburn tucked temple hair and inner helmet shadow lining so no bare pale temple gaps are visible."
+    },
+    {
+      "id": "P0-4",
+      "plates": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "02_ue5_warking_face_helmet_macro.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "area": "BareChampion Hairline Cap Shelf, Beard-to-Cheek Seams & Center Braid Fin",
+      "description": "In plate 03 and plate 10 (bottom-left), the BareChampion forehead hairline forms a hard, flat, solid dark-brown plastic shelf/cap across the skin rather than the natural feathered auburn hair roots of neutral_face_front.png. Additionally, sculpted eyebrows lack hair volume (appearing faint/smudged in plates 02 and 03), black jagged seam gaps separate the sideburns/mustache from the cheeks in plate 03, and the central beard braid ends below its gold ring in a flat clipped triangular fin sticking sideways.",
+      "exact_visual_fix": "Replace the solid dark-brown forehead band with soft alpha-feathered or finely stranded hairline cards blending cleanly into the forehead skin per neutral_face_front.png; add sculpted/carded eyebrow volume with stern furrow contrast; close and blend the beard-to-cheek/sideburn seam with hair transition shading (no black gaps); and replace the flat center braid tip fin with a natural tapered fiber tuft."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plates": [
+        "09_marmoreal_board_55deg_wide.png",
+        "10_marmoreal_board_55deg_2x_crops.png",
+        "08_ue5_360_turntable_sheet.png",
+        "01_ue5_three_skins_lineup.png"
+      ],
+      "area": "Idle Guard Sword Pitch on 55deg Board & Specular Darkening",
+      "description": "In Idle Guard, the sword tilts ~40-45 degrees forward (visible in plate 08 at 90deg/270deg) rather than near-vertical as in beowulf-side.png, causing the blade to foreshorten downward toward the circular base in plates 09 and 10 (looking stubby/upside-down near his right foot). In plate 01 (left BareChampion), the blade angle reflects the dark backdrop and appears nearly black.",
+      "exact_visual_fix": "Pitch the right wrist/forearm back so the sword stands nearly upright (~5-12 degrees outward/forward per beowulf-front.png and beowulf-side.png) so the blade reads cleanly upward/outward in the 55deg Marmoreal camera, and tune blade steel roughness/anisotropy so it catches rim light across all angles."
+    },
+    {
+      "id": "P1-2",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "06_ue5_combat_poses_sheet.png"
+      ],
+      "area": "Golden Torc Scale, Placement & Death Settle Pose Collision",
+      "description": "In plate 02, the golden torc is oversized with overly noisy bumpy rope displacement, hangs too low onto the bare chainmail chest rather than clasping the two front lapels of the fur collar (beowulf-front.png), and intersects the central beard braid tip. In plate 06 (Death Settle), the rigid torc juts forward horizontally off the chest into empty air while the beard/chin penetrates the fur mantle collar.",
+      "exact_visual_fix": "Reduce torc diameter by ~20%, clean up the animal-head terminals and smooth/braided bronze-gold relief, anchor it higher across the split front edges of the fur collar so it visibly clasps the mantle, and add pose-space deformation/constraints so it tracks the torso without jutting out or colliding with the beard in Death Settle."
+    },
+    {
+      "id": "P1-3",
+      "plates": [
+        "01_ue5_three_skins_lineup.png",
+        "04_ue5_barechampion_back_360.png",
+        "07_ue5_cpd_hittint_dissolve.png",
+        "08_ue5_360_turntable_sheet.png"
+      ],
+      "area": "Fur Cloak Side Profile, Belt Straps, Boot Fur Cuffs & Trouser Material Separation",
+      "description": "In plate 08 (90deg/270deg), the lower fur cape reads thin/board-like from the side and appears warmer tan-ochre than the deep umber fur in beowulf-back.png, with less shaggy thigh-level flare visible from the front (plate 01). Trousers are warm glossy tan-brown instead of muted cool grey-taupe wool (beowulf-front.png), boot fur cuffs look like lumpy clay rolls rather than shaggy fur tufts, and the two hanging belt straps are plain smooth ribbons lacking rivets and crisp ornate gold shield chapes.",
+      "exact_visual_fix": "Thicken the fur cloak side edge with overlapping edge fur clumps and deepen albedo toward rich umber brown; shift trouser albedo to muted matte grey-taupe wool to separate cleanly from brown leather boots; resculpt shaggy fur texture on the boot top cuffs; and add crisp stitching/rivets, a recessed Celtic belt buckle, and ornate gold shield-shaped chapes to the hanging belt straps."
+    },
+    {
+      "id": "P1-4",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png",
+        "05_ue5_weapons_grips_macro.png",
+        "09_marmoreal_board_55deg_wide.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "area": "Hand/Forearm Skin Realism & Chainmail Board Readability",
+      "description": "Both hands and lower arms in plates 03, 04, and 05 look overly smooth, pale-peach, and clay-like with minimal knuckle creases, veins, pores, or nails compared to the weathered face skin. The chainmail reads as harsh stark black-and-white halftone in macros (plates 02, 03, 05) and crushes near-black under the 55deg Marmoreal board lighting (plates 09, 10).",
+      "exact_visual_fix": "Add realistic skin micro-detail, knuckle wrinkles, forearm hair/veins, and subtle nail definition to the arms and hands; soften chainmail specular/albedo contrast toward gunmetal steel with subtle ambient ring definition so individual links don't crush to black on the 55deg board."
+    },
+    {
+      "id": "P1-5",
+      "plates": [
+        "07_ue5_cpd_hittint_dissolve.png"
+      ],
+      "area": "Ash Dissolve Planar Cut & HitTint Core Coverage",
+      "description": "In plate 07 (right), the Ash Dissolve edge cleanly synchronizes across legs and shield with bright embers, but cuts across both legs along a nearly flat horizontal plane leaving dark hollow trouser undersides floating above an intact base. HitTint (left) reads nicely on edges, fur, and boots, though the chest mail and shield face stay relatively dim.",
+      "exact_visual_fix": "Add stronger vertical noise breakup and solid/charred interior fill or faster particle scatter to the dissolve cut edge so limbs don't read as horizontally sliced hollow tubes, and subtly boost core emissive blend in HitTint for mid-torso and shield clarity."
+    }
+  ],
+  "strengths": [
+    "Strong overall miniature heroic proportions, double-tiered circular stone base, and broad-shouldered silhouette closely matching beowulf-front.png, beowulf-side.png, and beowulf-back.png across plates 01, 06, and 08.",
+    "High facial likeness to neutral_face_front.png with believable nose/cheek structure, stern brow expression, and sharp, alive blue eyes with clean gaze alignment and specular catchlights (plates 02 and 03).",
+    "Richly sculpted back fur cloak and layered upper shoulder mantle in plate 08 (135deg, 180deg, 225deg) with a clear V-tapered hem and clean silhouette.",
+    "Clear visual differentiation and strong palette cohesion across all three skins (WarKing, GrendelBane's icy slate-silver palette, and BareChampion) in plate 01 and plate 09.",
+    "Distinct, grounded, readable silhouettes across all 5 combat poses in plate 06—with Lunge Attack (plates 06, 09, 10) projecting especially dynamically from the 55deg Marmoreal board camera.",
+    "Right-hand 5-finger wrap around the sword hilt (plate 05 left) seats solidly without floating fingers, and CPD HitTint / Ash Dissolve shaders (plates 07, 09, 10) synchronize cleanly across modular armor, body, and weapon slots."
+  ],
+  "executive_summary": "This UE5.9 Beowulf candidate delivers strong miniature proportions, expressive face likeness with alive eyes, three clearly differentiated skins (especially the cohesive GrendelBane variant), solid 55deg Marmoreal board presence in Lunge Attack, and synchronized CPD HitTint/Ash Dissolve shaders. However, it cannot ship at commercial AA+/AAA quality (verdict: FAIL, 7.0/10) due to four concrete P0 blockers visible in the macro and 360 plates: BareChampion's exposed back strap Z-kink, collarbone strap stump, and collapsed rear thigh gap; left-hand clipping into an under-crafted shield back alongside melted fuller/guard geometry on the sword; WarKing helmet crest/nasal artifacts and exposed pale temple gaps; and BareChampion's solid dark-brown forehead hairline shelf with cheek/beard seam blobs. Fixing these P0 geometry/craft defects along with pitching the Idle Guard sword upright for the 55deg board camera and refining trouser/hand/chainmail PBR separation will raise the asset squarely into shippable AAA territory."
+}

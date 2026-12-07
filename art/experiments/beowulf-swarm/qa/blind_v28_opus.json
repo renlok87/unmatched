@@ -1,0 +1,41 @@
+{
+  "critic": "blind-opus-v28",
+  "model": "Opus (blind, pixels-only, 14 PNGs: 4 concept refs + 10 UE5.9 plates)",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.6,
+  "subscores": {
+    "silhouette_and_concept_fidelity": 8.2,
+    "face_eyes_beard_hair": 6.8,
+    "materials_and_pbr": 7.0,
+    "weapons_and_hand_grips": 7.6,
+    "combat_poses_and_cpd": 8.2,
+    "board_readability_55deg": 8.3
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    "Bear-fur mantle at macro (02): stretched, faceted, smeared albedo that reads as crumpled foil or paper, not fur. No tuft or strand definition, and dark streaky texture stretching across the shoulder planes. The concept's sculpted layered tufts only survive at turntable distance (08); at hero-macro distance the fur falls well below AAA.",
+    "BareChampion hair (03, 04): a solid helmet-like shell with painted strands. It has no hair cards, a hard cut-out hairline against the forehead and a clumpy lumpy back (04). A dark jagged sliver or broken edge shows at the right temple (03, about x740 y380-470). It does not match the soft swept-back hair of neutral_face_front.png.",
+    "Hand anatomy at macro (05): both hands are lumpy and 'melted', with sausage-like fingers, mushy knuckles and an ill-defined thumb on the shield hand. The grip pose is right, but the sculpt and normals are not at AAA hero quality.",
+    "Shield rim (04 back view): the iron rim's outer silhouette is serrated or sawtoothed along the left edge. It looks like a low-segment or displaced rim edge, not a clean forged band.",
+    "WarKing beard (02): the lower beard mass and braid ends read as flat clumped planes with weak strand breakup. The beads are fine, but the beard volume looks pasted onto the fur collar rather than resting on it."
+  ],
+  "p2_defects": [
+    "DeathSettle (06) reads as a one-knee kneel with the sword planted, not a collapse or settle. The sword tip sits very close to the plinth front edge, so a close-up check for clearance is advised.",
+    "Chainmail tiling (03, 04) is uniform and slightly oversized for the scale. It reads well but looks procedurally flat at macro, with no wear or rust variation.",
+    "Helmet dome (02) albedo is fairly flat grey, with less hammered-metal breakup than the concept. The bronze Celtic trim is good.",
+    "Eyes and face under the helmet go quite dark at board distance (10). The beard carries recognition, but the eyes are lost.",
+    "The fur boot cuffs (04) show noisy, low-definition texture.",
+    "The cloak hem is slightly shorter at the back than in the concept (calf rather than ankle length)."
+  ],
+  "strengths": [
+    "Overall silhouette and kit closely match the concept: nasal helmet with bronze trim, braided red beard with beads, penannular bronze brooch, cross-baldric and belt with round plaque, short-sleeved hauberk with Celtic hem and sleeve bands, fur mantle and cloak, wrapped boots, round plank shield with boss, and a long fullered sword.",
+    "Three skins (BareChampion, WarKing, frost/white variant) are clearly differentiated in palette and read as distinct at a glance (01).",
+    "The sword is strong: a clean metal blade with an etched fuller pattern, a gold Celtic-braided crossguard and a round pommel (05).",
+    "The shield center grip is correct: the hand sits inside the hollow boss around a grip bar, with visible clearance in the recess. Plank wood, rivets and back braces read well (04, 05).",
+    "The combat pose set is distinct and readable: Idle, Lunge with forward sword thrust, DefenseBlock with the shield raised to the face, kneel, and Victory with the sword raised (06).",
+    "CPD reads well. HitTint gives a clear full-body red flash, and Ash Dissolve has a convincing burning edge with embers, ash particles and a scorch decal on the plinth (07).",
+    "The 360 turntable shows no visible clipping or floating parts. The cloak drape from the back and 135/225 views is convincing and in the spirit of the concept (08).",
+    "Board readability is good. Four figures read clearly against a busy Marmoreal board, plinths are seated, silhouettes are distinct, the Lunge sword and the shield read in the 2x crops, and no clipping into the board is visible (09, 10)."
+  ],
+  "summary": "Blind pixels-only audit. Beowulf is a solid, concept-faithful AA-grade miniature. Its silhouette, kit, weapons, shield center grip, pose set, HitTint and Ash Dissolve CPD and board readability are all in good shape, and I found no P0 (no visible clipping, floating parts, missing textures or broken shaders). The hero-macro plates expose sub-AAA surface work: the bear-fur mantle is faceted and smeared like crumpled foil, the BareChampion hair is a painted shell with a jagged temple artifact and no cards, the hands are lumpy, and the shield rim silhouette is serrated. These P1 items pull the face, hair and materials scores down and keep the overall at 7.6, below the 8.0 bar. Verdict: FAIL. To pass, re-do the fur (tufted cards or groom, or a proper sculpt bake), replace the hair shell with cards or a groom and blend the hairline, refine the hand sculpt and normals, and clean the shield rim geometry."
+}

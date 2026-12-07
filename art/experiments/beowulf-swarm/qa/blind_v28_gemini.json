@@ -1,0 +1,38 @@
+{
+  "critic": "blind-gemini-v28",
+  "model": "Gemini (blind-gemini-v28)",
+  "verdict": "PASS",
+  "overall_score_aaa_scale": 8.2,
+  "subscores": {
+    "silhouette_and_concept_fidelity": 8.5,
+    "face_eyes_beard_hair": 7.6,
+    "materials_and_pbr": 7.7,
+    "weapons_and_hand_grips": 8.6,
+    "combat_poses_and_cpd": 8.6,
+    "board_readability_55deg": 8.1
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    "Fur capelet shoulder faceting and stretched UVs (02_ue5_warking_face_helmet_macro.png, 10_marmoreal_board_55deg_2x_crops.png): In macro view (02), the upper bear-fur mantle over both shoulders—especially above the chest strap on the viewer's left—exhibits sharp angular low-poly facets, stretched UV triangles, and blotchy shadow clumps that carry through as dark shoulder patches in the 2x board crops (10).",
+    "BareChampion hair reads as a sculpted clay cap (03_ue5_barechampion_face_hair_macro.png, 04_ue5_barechampion_back_360.png, 10_marmoreal_board_55deg_2x_crops.png): Compared to neutral_face_front.png, the helmetless hair lacks layered wispy hair cards and hairline tapering, presenting an abrupt curved forehead edge, stiff rectangular temple/sideburn blocks, and a smooth cap-like crown from behind (04) with a bright specular band at board distance (10).",
+    "BareChampion neck collar fit and slight beard-curl interpenetration (03_ue5_barechampion_face_hair_macro.png): Instead of the slim stitched leather piping in neutral_face_front.png, BareChampion wears a thick ring-like brown collar that hovers slightly off the chainmail at the sides and intersects the outer jaw curls of the beard on both sides.",
+    "Extended helmet nasal guard and slight nose-tip contact (02_ue5_warking_face_helmet_macro.png): The nasal guard drops considerably farther down the nose than in beowulf-front.png (where it ends above the bridge), nearly reaching the nostrils and slightly touching/grazing the upper tip of the nose skin.",
+    "Dark chainmail and leather shadow crushing on the Marmoreal board (09_marmoreal_board_55deg_wide.png, 10_marmoreal_board_55deg_2x_crops.png, 01_ue5_three_skins_lineup.png): On the bright Marmoreal board, the dark chainmail hauberk, leather bracers, inner shield, and boots drop into overly dark, low-contrast shadows, reducing torso and forearm material separation; in 01, the BareChampion figure on the left is also noticeably under-lit relative to WarKing and FrostJarl."
+  ],
+  "p2_defects": [
+    "Chainmail shoulder alpha/silhouette edge fraying in macro (03_ue5_barechampion_face_hair_macro.png): Small jagged grey fringe fragments appear along the extreme upper-left shoulder silhouette edge.",
+    "Penannular brooch and bronze trim softness (02_ue5_warking_face_helmet_macro.png, 05_ue5_weapons_grips_macro.png): The chest brooch ring looks smoother and more matte yellow-gold than the sculpted dragon-terminal bronze brooch in beowulf-front.png, with its pin ending against the left terminal; sword fuller knotwork and helmet dome metal also look slightly soft/noisy compared to the concept refs.",
+    "Shield inner boss texture and tucked thumb compression (05_ue5_weapons_grips_macro.png): While the hollow boss and center grip bar work cleanly, the inner hammered metal cavity shows mild normal/specular stretching and the tucked thumb/thenar area appears slightly compressed behind the bar.",
+    "Ash Dissolve hollow shin interior (07_ue5_cpd_hittint_dissolve.png): On the right-hand dissolve figure, pale-grey interior backfaces of the lower trouser/boot cylinder are briefly exposed just above the glowing ember rim on the viewer's left leg.",
+    "Minor Death Settle back-foot overhang and stiff cloak drape (06_ue5_combat_poses_sheet.png, 08_ue5_360_turntable_sheet.png): In Death Settle (06), the rear right toes overhang slightly past the upper plinth rim (knee stays planted, sword tip clears the stone), and in side turntable views (08) the lower fur cloak hangs somewhat straight/stiff."
+  ],
+  "strengths": [
+    "High concept-to-3D fidelity across silhouette, proportions, spangenhelm, layered belt with central medallion, two hanging chape straps, diagonal sheath loop, baldric, strapped fur boots, and two-tier carved basalt plinth (01, 06, 08 vs beowulf-front/side/back.png).",
+    "Expressive, faithful portrait and eye quality (02, 03 vs neutral_face_front.png): crisp blue irises with natural catchlights, realistic weathered skin pores and scars, and sculpted braided beard with three bronze beads.",
+    "Strong three-skin differentiation (01): BareChampion, WarKing, and FrostJarl (silver-grey fur, slate armor, black leather, frost-grey beard, steel hardware) form a cohesive, distinct lineup.",
+    "Anatomically solid weapon grips (05): 5-fingered sword grip wraps cleanly around the hilt without crossguard clipping, and the round shield features an authentic hollow iron boss with a vertical wooden center-grip bar cleared cleanly by the wrist.",
+    "Clean combat poses and CPD states (06, 07): All 5 combat poses (Idle Guard, Lunge Attack, Defense Block, Death Settle, Victory Salute) hold strong readable silhouettes on the plinth; HitTint and bottom-up Ash Dissolve (with ember rim and ash particles) affect only the character while keeping the basalt plinth completely intact.",
+    "Reliable 55-degree Marmoreal board presence (09, 10): Plinth footprint matches board nodes cleanly with grounded shadows, zero board clipping, and clear gameplay legibility across states."
+  ],
+  "summary": "Independent pixels-only audit PASSES at 8.2/10.0 on an AAA/AA+ miniature scale with 0 P0 ship-blocking defects. Beowulf translates the four concept references faithfully into UE 5.9 across all three skins, five combat poses, HitTint/Ash Dissolve CPD states, authentic hollow-boss shield and sword grips, and 55-degree Marmoreal board readability. Key P1 polish gaps holding the asset below 8.5-9.0 are faceted/stretched geometry on the bear-fur capelet shoulders (02, 10), a clay-cap sculpted look on BareChampion's hair and oversized neck collar grazing outer beard curls (03, 04), an over-long helmet nasal guard touching the nose tip (02), and dark shadow crushing on chainmail/leather under Marmoreal board lighting (09, 10)."
+}

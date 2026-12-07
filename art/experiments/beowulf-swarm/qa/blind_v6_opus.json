@@ -1,0 +1,68 @@
+{
+  "reviewer": "blind-opus-v6",
+  "model": "Opus (blind pixels-only audit, 14 PNGs)",
+  "overall_score_aaa_scale": 5.9,
+  "verdict": "REWORK",
+  "category_scores": {
+    "body_proportions_and_muscles": 6.7,
+    "face_eyes_skin_hair_beard": 5.3,
+    "fur_cloak_and_boot_fur": 5.0,
+    "armor_chainmail_belt_trousers_boots": 6.0,
+    "weapons_hands_grips_and_poses": 4.9,
+    "lighting_marmoreal_55deg_vfx_cohesion": 6.8
+  },
+  "p0_defects": [
+    "05 right panel: the shield grip fails. A flat dark-grey metal strap goes straight through the fingers and palm of the left hand. The boss interior is an untextured pale-grey disc, and the forearm sleeve is a pure-black, unshaded, untextured void.",
+    "05 left panel: the sword grip fails. The leather grip does not sit inside a closed fist. It passes diagonally between thumb and index with visible air gaps. The ring and pinky fingers clip into the grip and pommel collar. The crossguard and blade root intersect the knuckle line.",
+    "02, 03: the beard is a rigid, plastic-looking clay shell pasted onto a photoreal face. A hard visible seam runs across both cheeks where the beard shell meets the skin. In 03, bare pink neck skin shows through the gap between the braids, so the beard floats off the chin.",
+    "03, 04: the hair is a painted helmet-shaped cap. The hairline is cut hard at the temples, there is a dark gap around the ears, and stray black geometry sits beside both ears (03). The crown has a jagged, torn notch in the silhouette (04 back view).",
+    "04: the chainmail tunic has holes or tears on the upper back where the cross-straps meet: black see-through gaps between the shoulder blades and a dark slit on the lower back.",
+    "02, 08, 10: the signature fur mantle does not read as fur. In the 02 macro the texture is smeared and stretched in diagonal streaks over jagged polygonal flakes, so it reads as dry leaves or bark. On the board (10) it reads as lumpy brown popcorn or cauliflower. It does not match the sculpted layered tufts in beowulf-front, side and back.",
+    "01, 05, 08: the shield face is a low-res wood texture, stretched diagonally into yellow streaks. There are no vertical planks, grain direction, plank seams or rim rivets, and the rim is a plain smooth band. The concept shows clear vertical planks and a riveted iron rim."
+  ],
+  "p1_defects": [
+    "01, 03, 04, 10: the chainmail reads as pale grey-green knitted fabric. The concept has dark blackened iron mail with bright ring highlights. The value and hue are clearly off and wash out the WarKing palette.",
+    "02, 03: the gold Celtic trim bands on the sleeves and collar have a noisy, blotchy, low-res texture. The knotwork is not legible, unlike the crisp interlace in beowulf-front.",
+    "03, 04: the tunic collar, sleeve hems and lower hem have chewed, frayed, torn-looking geometry with dark shredded leather bits at the neckline. They read as mesh damage, not as a deliberate worn edge.",
+    "02: the nasal guard is too short and stops between the eyes. It appears to sink into the brow and nose bridge, and the cheek guards float away from the face.",
+    "02, 03: the styles clash. The face uses photoreal skin, the beard is a smooth vinyl sculpt and the hair is a flat painted cap. Each piece comes from a different art style.",
+    "01 vs beowulf-front: the strapping does not match the concept. The model has an X of crossed straps, while the concept has a single diagonal baldric.",
+    "08: the pose is not locked across the turntable. The blade is vertical at 0°, tilts about 45° outward at 45°, and lies diagonally across the body at 270°/315°, so the angles are inconsistent with each other.",
+    "08 (90°, 270°): in profile the cloak is a thin flat sheet. It lacks the thick, layered drape and volume seen in beowulf-side.",
+    "01, 08 (0°): from the front the cloak is barely visible behind the legs. The concept shows the fur cloak framing the figure down to the boots.",
+    "06: DeathSettle reads as a squat or crouch, not a fall, and the sword overshoots the base footprint. LungeAttack and DefenseBlock are stiff, with little weight shift. In DefenseBlock the sword is hidden.",
+    "10 top-left (WarKing Idle): the shield is held edge-on, so from 55° it reads as a thin pole. Its lower edge sits on or into the base next to the boot.",
+    "05: the hands are rubbery and plastic, with no knuckle definition, nail detail or tendon breakup.",
+    "09: the figures are lit noticeably darker and flatter than the bright, saturated board, and their shadow sides go murky. Rim or key light from the board's light rig is missing.",
+    "01 (skin 3 dark): the dark variant has very low internal contrast. The fur, mail and trousers merge into one dark blue-black mass, and the face nearly vanishes under the helmet.",
+    "02, 03, 05: the textures are soft overall. The face skin, leather and fur look low texel density at macro range compared with the neutral_face_front reference."
+  ],
+  "strengths": [
+    "The costume kit matches the concept: a helmet with gilt cross-bands and nasal, a torc ring, fur mantle and long cloak, a mail tunic with gold trim, a leather belt with a round gold buckle and hanging strap-ends, baggy trousers, wrapped boots with fur cuffs, a round boss shield and a gilt-hilt sword.",
+    "The helmet is the best asset. The gold cross-band, brow band and polished dome read well at macro (02) and from 55° (10).",
+    "The belt, buckle, strap-ends and wrapped boots are solid and close to the concept's leather values (01, 04, 08).",
+    "The three skins (BareChampion / WarKing / dark variant) are distinct and readable at a glance (01, 09).",
+    "The CPD VFX are good. The HitTint orange rim glow reads instantly, and the ash dissolve has a convincing ember edge and ground scorch decal (07, 10).",
+    "On the Marmoreal board at 55° the silhouettes, scale and hero identity read clearly, and red hair, helmet and fur separate the skins (09, 10).",
+    "The face's general likeness to neutral_face_front (blue eyes, red slicked hair, heavy brow) carries through (03)."
+  ],
+  "exact_actionable_fixes": [
+    "Re-pose the left hand onto a real horizontal shield grip bar behind the boss: fingers wrapped around the bar, no strap passing through the palm. Model and texture the boss interior and grip bar, and assign a proper leather or cloth material to the black sleeve (05).",
+    "Re-solve the right-hand sword grip so the fist closes around the leather grip with no air gaps or clipping: grip axis through the palm center, crossguard resting above the index finger, pommel clear of the pinky. Add a socket-space offset and a corrective finger curl (05).",
+    "Rebuild the beard so it grows from the face. Blend it into the cheeks with a tapering strand or alpha-card transition and a mustache root, close the neck gap behind the braids, and match the beard shading to the face (stranded or groom-baked look, not vinyl) (02, 03).",
+    "Replace the cap hair with card or groom hair, or at least a sculpt with a soft alpha hairline and temple fade. Fix the crown notch and delete the stray black geometry by the ears (03, 04).",
+    "Close the holes in the mail tunic's back under the strap crossing, either with a fill or by lifting the straps off the surface, and remove the dark back slit (04).",
+    "Redo the fur mantle and cloak: re-UV to remove the diagonal stretching, re-bake from the sculpted tuft detail at a higher texel density, and add a fur-card shell along the silhouette edges and collar so it reads as fur, not leaves or popcorn. Add thickness and layered drape to the cloak in profile (02, 08, 10).",
+    "Re-UV the shield front with vertical plank seams and grain running along each plank. Add riveted iron rim geometry or normal detail, and texture at a higher resolution (01, 05, 08).",
+    "Darken and cool the chainmail albedo toward blackened iron, with bright ring speculars to match the concept. Remove the green cast (01, 03, 10).",
+    "Re-bake the gold trim knotwork with crisp, legible interlace and no blotchy noise (02, 03).",
+    "Clean the frayed, chewed hem and collar geometry into a deliberate, clean worn edge (03, 04).",
+    "Lengthen the helmet nasal to the nose tip so it sits in front of the face with no intersection, and seat the cheek guards closer to the face (02).",
+    "Unify the style across face, beard and hair, either all photoreal-groom or all hand-sculpted, consistent with the statue-like concept (02, 03).",
+    "Lock a single idle pose for the turntable sheet, or freeze the animation (08).",
+    "Rework DeathSettle into a readable collapse that stays inside the base footprint, and add weight shift to the Lunge and Block poses (06).",
+    "Rotate the idle shield 20–30° toward the camera so it reads as a disc from 55° and clears the base (10).",
+    "Add a board-matched key and rim light to the figures (or raise their exposure) so their values sit with the saturated Marmoreal board (09).",
+    "Raise the internal value contrast of the dark skin variant: lighter mail ring highlights, a fur rim tone and more face exposure (01)."
+  ]
+}

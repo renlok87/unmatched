@@ -30,7 +30,7 @@ def main():
         "05_ue5_weapons_grips_macro.png",
         [
             ("Right Hand - Sword Hilt Grip", "_raw_grip_sword.png"),
-            ("Left Hand - Shield Grip & Porpax", "_raw_grip_shield.png"),
+            ("Left Hand - Viking Center-Grip Shield", "_raw_grip_shield.png"),
         ],
         cols=2, rows=1, cell_w=800, cell_h=800,
     )
@@ -38,7 +38,7 @@ def main():
         "06_ue5_combat_poses_sheet.png",
         [
             ("Idle Guard", "_raw_pose_01_idle.png"),
-            ("LungeAttack (F12)", "_raw_pose_02_lunge.png"),
+            ("Lunge Attack", "_raw_pose_02_lunge.png"),
             ("DefenseBlock", "_raw_pose_03_block.png"),
             ("DeathSettle", "_raw_pose_04_death.png"),
             ("Victory Salute", "_raw_pose_05_victory.png"),

@@ -1,0 +1,97 @@
+{
+  "critic_model": "Claude Opus (blind-opus-v21, pixels-only)",
+  "version": "V21.1",
+  "overall_score_aaa_scale": 7.4,
+  "verdict": "FAIL",
+  "subscores": {
+    "silhouette_concept_fidelity": 7.9,
+    "face_eyes_hair_beard_likeness": 7.4,
+    "armor_fur_cloak_pbr_materials": 7.6,
+    "weapons_shield_grips_hands": 6.8,
+    "combat_poses_rig_grounding_vfx": 7.5,
+    "marmoreal_55deg_board_readability": 7.1
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "plate": "09_marmoreal_board_55deg_hero_context.png",
+      "issue": "Required plate does not exist at the given path (read failed: file does not exist). Full-board 55deg hero-context readability cannot be verified; only the 2x crops (plate 10) could be judged.",
+      "fix": "Render and save plate 09 (whole Marmoreal board at 55deg with the hero at real board scale next to other figures/spaces)."
+    },
+    {
+      "id": "P0-2",
+      "plate": "05_ue5_weapons_grips_macro.png (right panel, left hand / shield)",
+      "issue": "Center-grip shield hand is anatomically broken: the hand reads as a fused, foot-like lump (palm bulb plus toe-like stubs) with no articulated finger segments wrapping the grip. The grip itself is a bent diagonal wooden stick that runs from the lower-left planks into the boss opening instead of a straight bar spanning the opening, so the hand does not read as holding a Viking center grip.",
+      "fix": "Model a straight grip bar across the boss hole (riveted to the planks on both sides); re-pose the left hand into a proper 5-finger power grip around that bar with the thumb closing over the index finger; re-check from the shield back and at 90deg."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plate": "03 (BareChampion face macro)",
+      "issue": "Pale, unshaded wedges of skin at both temples where the hair cap meets the forehead: a hard hairline seam with no transition or flyaway strands."
+    },
+    {
+      "id": "P1-2",
+      "plate": "04 (BareChampion back)",
+      "issue": "From the back the hair reads as a spiky rooster-crest clump, with no braids or tied-back detail. It does not match the swept-back hair of the neutral-face reference."
+    },
+    {
+      "id": "P1-3",
+      "plate": "02, 08, 10 (helmet)",
+      "issue": "Helmet dome renders near-black or navy blue instead of the polished steel and grey dome with bronze/gold bands in the concept. On the board it reads as a dark blue cap."
+    },
+    {
+      "id": "P1-4",
+      "plate": "02 (WarKing macro)",
+      "issue": "The fur mantle reads as a smooth shell with a painterly, slightly blurry fur texture. Its silhouette edges at the shoulders are clean and unbroken, missing the chunky, overlapping sculpted tufts of the concept. The tufted relief on the cloak back (plate 08) is better than on the front mantle."
+    },
+    {
+      "id": "P1-5",
+      "plate": "02 (WarKing macro)",
+      "issue": "Beard braid tips meet or slightly interpenetrate the torc's dragon-head terminals. The torc is plain and over-smooth compared with the detailed dragon-head ring in the concept."
+    },
+    {
+      "id": "P1-6",
+      "plate": "02 (WarKing macro)",
+      "issue": "Small pale, unlit edges at the outer ends of the helmet brow band (both temples) look like untextured or backface geometry."
+    },
+    {
+      "id": "P1-7",
+      "plate": "05 (left panel, right hand / sword)",
+      "issue": "The sword grip is plausible, but the hand sculpt is soft and blobby: rubbery knuckles, a vague index finger and dark smudge spots on the finger backs. Skin detail is much lower than on the face."
+    },
+    {
+      "id": "P1-8",
+      "plate": "06 (combat poses)",
+      "issue": "DeathSettle reads as a heroic kneel with the sword raised, not as death or collapse. LungeAttack is upright with little weight shift or forward commitment. Victory Salute's blade goes almost black against the background."
+    },
+    {
+      "id": "P1-9",
+      "plate": "10 (BareChampion 2x crop)",
+      "issue": "At 55deg board light the chainmail tunic crushes to near-flat black and loses ring detail. The fur collar on the WarKing crops dominates as a round 'life-ring' donut, shrinking the head and face read."
+    },
+    {
+      "id": "P1-10",
+      "plate": "01, 08 (shield)",
+      "issue": "The shield wood is clean and uniform, CG-bright with little wear, and the rim is very bright white-silver compared with the concept's darker weathered iron rim with heavy rivets."
+    },
+    {
+      "id": "P1-11",
+      "plate": "07 (Ash Dissolve)",
+      "issue": "The dissolve front is a near-horizontal cut plane. Sword and shield stay fully intact while the body below is gone, which reads slightly as floating props mid-dissolve. Acceptable, but a noisier, more organic front would sell it better."
+    }
+  ],
+  "strengths": [
+    "Overall silhouette closely tracks the concept: nasal helmet, oversized fur mantle, long fur cloak to the calves, chainmail tunic with gold Celtic sleeve and hem bands, belt with gold disc buckle and hanging strap ends, wrapped boots with fur cuffs, round plank shield and long sword.",
+    "The 360 turntable (plate 08) has no visible holes, floating parts or obvious cloth clipping. The cloak back closely matches the concept back view in length, width and tufted relief.",
+    "The chainmail material is convincing at macro distance (plates 02, 03, 04), with readable ring structure and good metal response.",
+    "The sword is strong: pattern-welded fuller, gold Celtic-knot crossguard and disc pommel, matching the concept closely.",
+    "The face (plate 03) is a credible likeness of the neutral-face reference: furrowed brow, blue eyes, freckled weathered skin, broad jaw. The braided red beard with gold beads matches the concept's statue sculpt.",
+    "Three distinct, readable skins (bare, WarKing brown fur, silver/white fur) share one consistent rig and props.",
+    "CPD VFX work: the HitTint red rim is clear and the Ash Dissolve has convincing ember edges and particles.",
+    "Feet are grounded on the base in every pose shown. DefenseBlock and Idle are clean, readable gameplay poses.",
+    "On the 2x board crops the hero keeps a clear color identity (brown fur, red beard, round shield, steel sword), and the weapons read even from 55deg."
+  ],
+  "summary": "The WarKing Beowulf is a solid AA miniature that follows the concept closely in silhouette, outfit layering, sword and cloak, with good chainmail, gold trim and working CPD VFX. It falls short of AAA on three points. First, the left-hand shield center grip is anatomically broken and mechanically wrong: fused, foot-like fingers on a bent diagonal stick instead of a grip bar across the boss hole. Second, the required plate 09 (full-board 55deg context) is missing. Third, there is a cluster of polish issues: pale temple hairline seams, a crest-like hair back, a near-black helmet dome where the concept is steel, a front fur mantle that is texture-driven rather than sculpted, soft hands, a DeathSettle pose that reads as a kneel, and chainmail crushing to black on the board. Overall 7.4 with 2 P0 defects, so the verdict is FAIL."
+}

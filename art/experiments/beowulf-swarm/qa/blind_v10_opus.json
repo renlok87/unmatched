@@ -1,0 +1,57 @@
+{
+  "reviewer": "blind-opus-v10",
+  "model": "Opus (blind pixels-only audit, 14 PNGs; no json/scripts/prior audits read)",
+  "overall_score_aaa_scale": 5.1,
+  "verdict": "REWORK",
+  "category_scores": {
+    "body_proportions_and_muscles": 6.2,
+    "face_eyes_skin_hair_beard": 4.6,
+    "fur_cloak_and_boot_fur": 5.0,
+    "armor_chainmail_belt_trousers_boots": 5.0,
+    "weapons_hands_grips_and_poses": 3.6,
+    "lighting_marmoreal_55deg_vfx_cohesion": 6.4
+  },
+  "p0_defects": [
+    "05 (left half): sword crossguard/grip is melted, torn geometry: gold guard shows holes, warped slabs, white stretched-UV patches and ragged edges; blade texture is streaky/smeared. Fingers do not wrap the grip and intersect the guard. Unshippable at any macro view.",
+    "05 (right half), 04, 08 (315 deg): shield center grip is a long bare grey riveted rod/axe-like blade jutting out below and past the shield rim instead of a short handle behind the boss; the hand holds a pole that pierces the board. Reads as a modelling error from behind and from 3/4.",
+    "02, 03, 01: beard is a saturated orange clay shell floating in front of the face, with a visible gap and skin/neck showing behind it (03: bare neck visible between braids); the braids are rigid sculpt tubes with no strand breakup and no gold beads as in the concept. It reads as a toy, not an AAA hero.",
+    "03, 04, 01 (left), 10 (BareChampion crop): hair is a striped helmet shell with a hard, straight-cut hairline at the forehead and a jagged, stepped edge at the nape (04). No strands, no transition to the scalp. Does not match neutral_face_front.png at all.",
+    "02, 03, 04: chainmail and leather textures are visibly broken: brown burnt-looking smudge blotches on the mail (02 chest, 04 back neckline and belly), stretched streak bands on the shoulders (03 left shoulder), ragged and torn sleeve hems with skin/white slivers poking out (04 both sleeves), and frayed dark edges on the baldric straps (03).",
+    "02: fur mantle is a low-frequency smeared texture on stair-stepped card geometry. The left shoulder edge shows flat, sheared polygon slabs and the silhouette is blobby. There are no readable layered tufts like the concept's scale-like fur.",
+    "06 (Victory Salute): the raised sword hand holds a tiny white blob. The sword has collapsed or disappeared, so the salute pose is broken."
+  ],
+  "p1_defects": [
+    "01, 03, 04, 08, 10: mail is light blue-grey and reads as knitted denim, not the concept's dark gunmetal riveted mail. The ring scale is too large at macro and too flat at board scale.",
+    "02, 03, 01: beard and hair hue is saturated traffic-cone orange instead of the concept's auburn-brown. Skin on the arms (04) is porcelain-pink versus the concept's tanned, weathered skin.",
+    "02: helmet browband has dark, jagged polygon gaps where the band meets the cap and cheek area. The cap is flat matte grey with no hammered steel or bronze panels like the refs.",
+    "08 (90 deg, 270 deg), 06 (Lunge, Defense): cloak reads as a thin flat plank hanging off one shoulder in profile. It lacks the concept's thick, voluminous, ground-length mass (beowulf-side.png).",
+    "10, 08, 09: fur at board scale reads as curly lamb/popcorn wool, not the layered feathery pelt of the concept. Its value is too light and tan compared with the concept's darker umber.",
+    "09, 10, 01 (right skin): the shield face goes almost pure black at the 55 deg board camera. The wood planks and rim are unreadable, so it is a black disc on the board.",
+    "05: bracer and forearm leather are low-res and smeared, with stretched texels and a jagged lower edge. The left hand is low-detail with weak knuckles and a missing or hidden thumb wrap.",
+    "04, 08 (225 deg): the sword pommel and grip are cream/bone-coloured mush instead of the concept's gold knotwork disc pommel.",
+    "06 (Death Settle): the cloak and legs interpenetrate and the shield floats stiffly. All poses are stiff and limited; Lunge has little weight transfer.",
+    "01 (third skin): the dark/frost skin's beard is a desaturated grey-violet paper texture with no form. The silver trim is noisy.",
+    "03: the gold trim on the tunic is muddy and smeared, and the knotwork pattern is illegible.",
+    "07: the hit tint reads, but it floods the shield interior uniformly. The dissolve leaves the figure floating above the base with no ash ground contact; the embers are acceptable."
+  ],
+  "strengths": [
+    "01, 08, 09: overall costume layout matches the concept: Spangenhelm-style helmet with gold cross bands, mantle plus long cloak, cross baldric, round belt buckle with hanging tabs, torc, cross-gartered boots, round shield with steel boss.",
+    "08: the back cloak from 135-225 deg has a decent silhouette and clump pattern, closest to beowulf-back.png.",
+    "02, 03: face sculpt and eyes are reasonable: blue irises, brow furrow and some skin pore detail. It is the strongest element when not covered by the beard shell.",
+    "09, 10: at the real 55 deg board view the figures are readable, the skins are distinguishable and the scale relative to hexes is good. Board-scale cohesion is passable.",
+    "07: CPD hit tint and ember dissolve both read clearly as gameplay feedback.",
+    "08: boots with cross-gartering and fur cuffs are close to the concept and hold up in turntable."
+  ],
+  "exact_actionable_fixes": [
+    "Rebuild the sword crossguard, grip and pommel as clean hard-surface geometry (gold knotwork guard, leather-wrapped grip, disc pommel per beowulf-front.png). Rebake normals and AO, and re-pose the right-hand fingers to wrap the grip with no interpenetration (fixes 05, 04, 08).",
+    "Replace the shield grip rod with a short horizontal wooden/iron handle behind the boss, fully hidden within the shield's rim, and seat the left fist on it (fixes 05, 04, 08 315 deg).",
+    "Redo the beard as layered hair cards or groom with strand breakup, attach it to the face with no gap, and add gold braid beads. Desaturate the hue to auburn-brown sampled from neutral_face_front.png (fixes 02, 03, 01).",
+    "Replace the hair shell with hair cards: a soft hairline blend into the scalp texture, a swept-back shape matching the neutral face ref, and a clean nape (fixes 03, 04, 10).",
+    "Re-texture the mail as dark gunmetal with smaller rings and proper roughness. Remove the baked brown smudges and stretched bands, re-UV the shoulders, and close the sleeve hems so no skin slivers show (fixes 02, 03, 04).",
+    "Rebuild the fur mantle and cloak with a thicker cloak volume (shell + cards). Use tuft-shaped layered clumps in the concept's darker umber, kill the stair-stepped slab edges on the shoulders, and give the cloak real thickness in profile (fixes 02, 08, 10).",
+    "Lift the shield-face albedo and add a rim and spec response so the wood reads at the 55 deg board camera. Check it under the Marmoreal light rig (fixes 09, 10).",
+    "Fix the Victory Salute clip so the sword remains attached at full scale. Resolve cloak and leg clipping in Death Settle (fixes 06).",
+    "Warm the skin albedo toward tanned and weathered and add arm hair and vein detail. Rework the helmet with hammered steel and bronze panel variation and close the browband gaps (fixes 02, 04).",
+    "Re-run the 2x board crops and a macro pass after the fixes, then a fresh blind audit."
+  ]
+}

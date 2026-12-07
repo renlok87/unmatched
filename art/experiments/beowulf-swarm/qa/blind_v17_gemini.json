@@ -1,0 +1,98 @@
+{
+  "critic_model": "Gemini (Antigravity blind-gemini-v17)",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.1,
+  "scores": {
+    "silhouette_proportions": 8.0,
+    "face_hair_beard": 5.5,
+    "helmet_fidelity": 7.2,
+    "armor_chainmail_harness": 6.2,
+    "fur_cloak_torc": 7.0,
+    "weapons_grips_hands": 7.4,
+    "materials_skins_cpd": 8.1,
+    "poses_board_readability": 7.3
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "plate": "04_ue5_barechampion_back_360.png, 08_ue5_360_turntable_sheet.png (225 deg)",
+      "issue": "Severe geometry clipping on the back of the right calf/boot: large flat grey patches of trouser fabric protrude cleanly through the brown leather boot shaft below the fur cuff across multiple straps.",
+      "fix": "Shrink/retract or mask-hide the underlying calf and trouser geometry inside the boot shaft below the fur cuff so no inner leg or trouser mesh can ever penetrate the leather boot exterior across idle or animated poses."
+    },
+    {
+      "id": "P0-2",
+      "plate": "03_ue5_barechampion_face_hair_macro.png, 04_ue5_barechampion_back_360.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "issue": "BareChampion hair reads like a chunky Play-Doh wig cap rather than swept-back hair matching neutral_face_front.png: in front macro (03) the forehead hairline forms a hard, serrated clay ledge with blunt horizontal noodle-like strands sticking out at the sides/crown and hollow shadow gaps at the temples; in back view (04) the hair cap ends abruptly mid-occiput in a wavy shelf, leaving an unnatural horizontal bare/buzzcut strip with a sharp rectangular cutoff at the nape.",
+      "fix": "Resculpt/rebuild the BareChampion hair to match the natural swept-back flow, fine strand breakup, and soft temple/nape transition of neutral_face_front.png, extending hair coverage cleanly down to the natural nape hairline without a mid-head cutoff or protruding tubular strips, and add hair specular/anisotropy."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plate": "02_ue5_warking_face_helmet_macro.png, 08_ue5_360_turntable_sheet.png (270 deg)",
+      "issue": "Spangenhelm sits too wide at the temples and jaw: wide black empty voids appear between the sides of the face and the inner helmet walls in macro (02), the brow band is a rigid straight horizontal cylinder instead of a subtly arched spectacle brow, and the cheek guards flare straight vertically rather than cradling the jaw/beard (leaving a skin/ear gap visible at 270 deg).",
+      "fix": "Narrow the helmet lateral width and curve the cheek guards inward to hug the temples, cheekbones, and beard sides; add a subtle spectacle arch to the brow band and close the inner lining/temple clearance gap."
+    },
+    {
+      "id": "P1-2",
+      "plate": "05_ue5_weapons_grips_macro.png (left)",
+      "issue": "Right hand thumb does not close around or clamp the sword hilt: the thumb curls inward like a hook floating in empty space clear of both the leather grip and the index/middle fingers.",
+      "fix": "Repose the right thumb phalanges so the thumb wraps cleanly across the front/side of the leather grip and presses firmly against the index/middle finger knuckles, matching beowulf-front.png."
+    },
+    {
+      "id": "P1-3",
+      "plate": "05_ue5_weapons_grips_macro.png (right)",
+      "issue": "On the back of the shield, the lower-right diagonal wooden reinforcement strip terminates awkwardly mid-plank without rivets and intersects unevenly into the plank bevel, while the back of the left hand shows slight low-poly faceting across the knuckles.",
+      "fix": "Either remove the stray unanchored diagonal wooden battens to match the clean vertical-plank shield back in beowulf-back.png, or extend and rivet them cleanly across the full plank span; smooth the left hand dorsal knuckle topology."
+    },
+    {
+      "id": "P1-4",
+      "plate": "02_ue5_warking_face_helmet_macro.png, 03_ue5_barechampion_face_hair_macro.png",
+      "issue": "Beard sculpting and material feel overly stylized/clay-like: the central beard mass uses repetitive stacked V-chevron ridges terminating in a third metal cuff not present in beowulf-front.png, and the beard meets BareChampion's cheeks at an abrupt clay seam with no stubble blend.",
+      "fix": "Soften the central beard into organic wavy strands without the extra center metal cuff (keeping cuffs only on the two side braids per beowulf-front.png), add subtle anisotropic hair sheen, and blend cheek stubble smoothly into the beard edge."
+    },
+    {
+      "id": "P1-5",
+      "plate": "02_ue5_warking_face_helmet_macro.png",
+      "issue": "The torc brooch includes a long diagonal pin skewering empty air across the front of the ring without passing through any cloak fabric, deviating from the clean dragon-head torc ring tucked into the fur collar in beowulf-front.png.",
+      "fix": "Remove the floating diagonal pin or recess/seat a realistic cloak pin directly through overlapping fur collar folds so it does not float over open chest air."
+    },
+    {
+      "id": "P1-6",
+      "plate": "03_ue5_barechampion_face_hair_macro.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "issue": "Without the fur cloak on BareChampion, the upper end of the diagonal leather baldric terminates abruptly as a thick boxy square tab jutting off the right shoulder instead of wrapping smoothly over the trapezius into the back strap.",
+      "fix": "Weld and conform the front and back baldric strap meshes seamlessly over the right shoulder contour so BareChampion reads cleanly without a cloak."
+    },
+    {
+      "id": "P1-7",
+      "plate": "06_ue5_combat_poses_sheet.png (Death Settle, Defense Block)",
+      "issue": "In Death Settle, the kneeling right shin and boot extend completely outside the circular stone pedestal rim, hovering over empty air; in Defense Block, the lower fur cloak sticks straight backward like a stiff angled plank and the horizontal sword behind the head creates an awkward silhouette tangency.",
+      "fix": "Shift/tuck the Death Settle kneeling stance forward so both boots stay grounded inside the top pedestal disc; add natural gravity sag/drape to the lower fur cloak in Defense Block and adjust sword angle clear of the head silhouette."
+    },
+    {
+      "id": "P1-8",
+      "plate": "08_ue5_360_turntable_sheet.png (90 deg, 180 deg, 270 deg)",
+      "issue": "In profile views (90 deg, 270 deg), the back fur cloak hangs like a stiff flat-bottomed curtain well clear of the legs rather than tapering naturally toward the calves as in beowulf-side.png; from behind (180 deg), the fur clumps read soft and somewhat repetitive/scale-like.",
+      "fix": "Taper and curve the lower rear cloak silhouette inward toward the calves in profile and sharpen the directional fur tuft normal/roughness breakup on the rear pelt."
+    },
+    {
+      "id": "P1-9",
+      "plate": "09_marmoreal_board_55deg_wide.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "issue": "Under the 55-degree Marmoreal board lighting, the chainmail hauberk darkens into a near-black navy tone with oily specular highlights, reducing the crisp steel 4-in-1 ring contrast seen in beowulf-front.png and studio plates.",
+      "fix": "Raise chainmail base steel albedo/roughness balance slightly or tune metallic cavity contrast so 4-in-1 silver rings stay crisp and gunmetal-grey rather than dark navy under board lighting."
+    }
+  ],
+  "p2_nits": [
+    "In 10_marmoreal_board_55deg_2x_crops.png (WarKing Idle), top-down board lighting produces a slightly hot specular highlight on the nose tip and upper cheeks below the nasal guard.",
+    "In 03_ue5_barechampion_face_hair_macro.png, facial skin contrast in the nasolabial folds and under-eye creases runs slightly harsh/saturated compared to neutral_face_front.png.",
+    "The left hand gripping the shield handle in 05_ue5_weapons_grips_macro.png has slightly pinched spacing between the ring and pinky fingers."
+  ],
+  "strengths": [
+    "Facial structure, weathered skin pores, freckles, forehead scar, and blue eyes in 03_ue5_barechampion_face_hair_macro.png and 02_ue5_warking_face_helmet_macro.png closely match neutral_face_front.png.",
+    "All three skins in 01_ue5_three_skins_lineup.png (BareChampion, WarKing, GrendelBane) are richly differentiated and artistically cohesive, especially GrendelBane's frost wolf-pelt, silver trim, dark steel helmet, and charcoal leather palette.",
+    "CPD HitTint and AshDissolve in 07_ue5_cpd_hittint_dissolve.png, 09_marmoreal_board_55deg_wide.png, and 10_marmoreal_board_55deg_2x_crops.png are genuinely AAA quality: HitTint preserves full micro-detail under fiery red fresnel, and AshDissolve progresses seamlessly across all modular parts with glowing ember edges and ash particles.",
+    "Sword fuller Celtic engraving, bronze crossguard/pommel, outer wooden shield planks, rivets, hammered iron boss, and belt/hauberk Celtic knotwork trims show crisp surface craftsmanship.",
+    "Pedestal footprint and 55-degree gameplay readability on the real Marmoreal board (09, 10) fit board circles cleanly and pop strongly against the colored tiles."
+  ],
+  "summary": "Strong commercial foundation with standout skin variants, facial texture likeness, weapon/shield outer detailing, and AAA-grade HitTint/AshDissolve CPD effects, plus clean Marmoreal board readability. However, it fails the strict >=8.0 / 0-P0 bar due to two P0 blockers: (1) obvious grey trouser clipping straight out through the back of the right leather boot (04, 08 225 deg), and (2) BareChampion's clay-wig forehead hairline and broken horizontal nape hair cutoff (03, 04), alongside P1 polish gaps in spangenhelm temple clearance (02), unclosed sword thumb grip and unriveted shield-back batten (05), floating torc pin (02), exposed BareChampion baldric shoulder tab (03), and off-pedestal kneeling boot in Death Settle (06)."
+}

@@ -1,0 +1,60 @@
+{
+  "reviewer": "blind-opus-v19",
+  "model": "Claude Opus (blind, pixels-only: 4 concept refs + 10 UE5.9 plates; 2x Lanczos crops of plates 04 and 06 for verification)",
+  "overall_score_aaa_scale": 6.2,
+  "verdict": "FAIL",
+  "category_scores": {
+    "silhouette_concept_match": 7.0,
+    "face_eyes_hair_beard": 6.2,
+    "helmet_fidelity": 7.2,
+    "armor_leather_boots": 6.3,
+    "cloak_fur_torc": 5.5,
+    "weapons_and_grips": 5.4,
+    "materials_and_skins": 6.6,
+    "poses_and_board_55deg": 5.3
+  },
+  "p0_defects": [
+    "06 DeathSettle: head/helmet is sunk into the bear-pelt collar - the face is completely swallowed by the fur mesh and only the helmet dome pokes out of it; reads as severe body/cloak interpenetration, not a bowed head.",
+    "06 DeathSettle: left arm is thrown straight out holding the shield well beyond the pedestal rim; the shield's lower edge hangs in the air past the base footprint (clear pedestal overhang in the one pose that is supposed to 'settle' onto the base).",
+    "04 BareChampion back 360 (verified at 2x crop): trousers below the hauberk hem show torn/holed surface - dark interior patches on both thighs, ragged shreds at the waist and a pale blob in the crotch gap under the hem; the fur boot cuffs carry grey texture-bleed patches. Reads as broken geometry/backfaces plus texture failure on a hero-visible surface."
+  ],
+  "p1_defects": [
+    "02 macro: bear-pelt mantle texture is smeared/stretched brush-noise with jagged cardboard-like clump edges; no tuft depth, no fur cards, no strand breakup. Far below the concept's carved layered pelt and below AAA at any close camera.",
+    "WarKing mantle volume is noticeably smaller than the concept: concept pelt sweeps over the shoulders and hangs past the knees with a heavy front drape; render cape is a narrower slab, and at 90/135 deg (plate 08) it reads as a thin flat panel hanging off the shoulder with visible gap to the back.",
+    "02 macro: a brown fur scrap hangs inside/through the open torc ring; torc is bright polished gold rather than the concept's aged bronze, and floats in front of the mail instead of sitting at the throat under the beard.",
+    "05 sword grip: grip is bare orange wood with no leather wrap or cord (concept shows a wrapped grip); fingers are sausage-like and loosely placed, thumb does not lock over the index, hand reads as resting on the grip rather than clenching it.",
+    "05 shield grip: the 'center grip' is a crooked diagonal twig that runs from the boss hole across the planks and out past the hole edge instead of a straight horizontal handle spanning the boss opening; also visible from the back in plate 04. Non-authentic and reads as a stray stick.",
+    "Chainmail (all plates, esp. 03 and 04) is a uniformly tiled bright-silver normal pattern - no grime, no rust, no ring-scale variation, no darkening in folds; concept mail is dark oiled iron with bronze-trimmed sleeves.",
+    "03 BareChampion hair is a solid sculpted cap with no hair cards/strand breakup; hard pale skin bands are visible at both temples where the cap edge meets the forehead; reads plastic, not like the neutral face reference's soft swept-back hair.",
+    "Beard albedo is a flat saturated orange, noticeably brighter than head hair and brows; braids read well in shape but the material has no strand specular/root-tip variation.",
+    "Face likeness to neutral_face_front.png is only moderate: brow scowl and blue eyes match, but skin reads waxy/flat at macro (02, 03), eyes slightly dead with uneven gaze, and the nose/cheek planes are softer than the reference's craggy, deeply lined face.",
+    "Helmet dome is clean glossy blue-grey steel; concept wants dark hammered/riveted steel with segmented spangen plates and aged bronze trim - current gold trim is too bright and the dome lacks hammer marks and segment seams.",
+    "09/10 board 55 deg: WarKing fur collar collapses into a lumpy grey-brown 'popcorn' mass that dominates the silhouette; the head/helmet sinks into it from the top-down camera and the face is barely readable.",
+    "Shield rim is a clean white/silver band with no rivet rust or dents; planks have thin painted seams rather than the concept's carved board grooves."
+  ],
+  "p2_defects": [
+    "03: single stray dark spike/strand on top of the hair cap.",
+    "05: crossguard knotwork is busy but crisp-edged cylinder; no wear on gilding; pommel only partially visible.",
+    "07 HitTint reads mostly as an orange rim/overall warm tint; stronger red emissive fresnel would read better at board scale.",
+    "01: GrendelBane boots/trousers dark navy look slightly plastic; silver buckle has no inlay detail.",
+    "Lunge (06/10): sword blade extends far outside the pedestal - acceptable for a weapon but tightens board spacing.",
+    "Bracers lack the concept's criss-cross lacing; they read as stacked leather bands."
+  ],
+  "strengths": [
+    "Overall costume read matches the concept: spangenhelm with nasal and brow arches, mail hauberk with Celtic-knot sleeve and hem bands, single diagonal baldric, sun-wheel belt buckle with two hanging tongues, grey trousers, fur-cuffed cross-strapped boots.",
+    "Three skins are clearly distinct and coherent (BareChampion bare-headed/no cloak, WarKing brown pelt, GrendelBane white pelt + grey beard + steel palette) - good modular swap proof.",
+    "Braided beard with three braids and gold beads is a strong, readable focal element at both macro and board scale.",
+    "AshDissolve VFX (07) is convincing: burning edge front, embers and ash particles, scorch decal on the base.",
+    "Sword blade with patterned fuller and gold knotwork crossguard and round pommel reads well; shield has proper boss, rim rivets and plank layout.",
+    "Idle, Lunge, DefenseBlock and Victory poses are grounded with feet on the base and read clearly; turntable silhouette from 180 deg matches the concept back view."
+  ],
+  "top_fixes_if_not_pass": [
+    "Rework DeathSettle: lift/tilt the head out of the collar (or deform collar around the head) so the face is visible without interpenetration, and bring the shield arm in so the shield rests on or within the pedestal top.",
+    "Repair the trouser mesh at the back/crotch (close holes, fix flipped normals, remove the pale blob under the hem) and re-bake the boot fur cuffs without grey bleed.",
+    "Replace the fur mantle surface with a carved layered-tuft sculpt + proper bake (or groomed fur cards), increase pelt volume to concept proportions (shoulder bulk, length past knees, front drape), and give it real thickness at the edges.",
+    "Rebuild the shield center grip as a straight horizontal wooden handle across the boss opening; re-pose the left hand to wrap it; add a leather-wrapped sword grip and tighten the right-hand finger curl with thumb locked.",
+    "Material pass: darken and grime the mail (oiled iron, cavity dirt, ring variation), hammered dark steel helmet with segment seams, aged bronze for torc/trim instead of bright gold, beard hue matched to hair with strand spec.",
+    "Replace the cap hair with layered hair cards or a strand-groom-baked mesh with a soft hairline; refine skin shader (SSS, pore/wrinkle normal) to match the neutral reference's craggy face.",
+    "Re-check board 55 deg readability after the pelt rework so the helmet/face are not buried in the collar from the top-down camera."
+  ]
+}

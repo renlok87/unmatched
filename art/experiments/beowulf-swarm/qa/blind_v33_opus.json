@@ -1,0 +1,44 @@
+{
+  "critic": "blind-opus-v33",
+  "model": "Opus (blind pixels-only audit, 4 concept refs + 10 UE 5.9 plates)",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.4,
+  "subscores": {
+    "silhouette_and_concept_fidelity": 7.8,
+    "face_eyes_beard_hair": 6.8,
+    "materials_and_pbr": 7.0,
+    "weapons_and_hand_grips": 7.6,
+    "combat_poses_and_cpd": 8.0,
+    "board_readability_55deg": 7.8
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    "Bear-fur mantle (02 macro, also 06/07/08): the fur texture is visibly stretched and smeared. There are vertical drip-like streaks along the lower half of the mantle, faceted flat shard polygons, and a paper-thin ragged outer edge. It reads as UV stretching on a shell, not as layered fur. The concept shows clean sculpted fur tufts.",
+    "Braided beard (02, 03): it is a solid shell mass with a hard horizontal cut across the cheeks and moustache line. The mouth is completely buried, and the blend into the sideburns and temple hair breaks: a dark gap and straight-hanging card strips at the temples. The braids and gold beads are present, but the beard reads as a pasted-on block rather than grown hair.",
+    "BareChampion hair (03, 04): the hair cards show hard comb-tooth edges at the hairline and temples. The back of the head is a streaky, smeared texture shell, and pale scalp/skin patches poke through at the nape where the hair cap meets the hauberk collar (04).",
+    "Chainmail hauberk (all plates): a uniform tiled normal/albedo pattern on smooth geometry, with no ring parallax and no sag or variation at the folds. The mail shows no ring parallax at macro (02/03) and looks flat on the back plate (04).",
+    "Shield front face (06 DefenseBlock, 08): the planks are flat texture lines with no rivet ring on the iron rim, no board-edge depth and a plain boss. This is clearly below the concept's riveted rim and plank relief. In the 04 back view the rim edge also looks noisy and serrated.",
+    "Shield-hand anatomy (05 right panel): the hand inside the hollow boss reads as a blocky, mitten-like palm with no clear thumb. The grip bar wrap is plausible but not convincing at macro.",
+    "Board 55-deg read (09, 10): from above, the mantle becomes an oversized round 'donut' that swallows the head and upper torso. The faces under the helmet read as a pale blank wedge (eyes not distinguishable), and the plinths barely cast contact shadows on the very bright board, so the figures feel slightly pasted on."
+  ],
+  "p2_defects": [
+    "Eyes (03 macro): the iris looks flat with a hard white specular glint at the upper lid and little corneal depth or wetness line.",
+    "Hauberk shoulders (04): small dark seam notches at the sleeve tops on both shoulders.",
+    "HitTint (07): a soft red glow halo bleeds outside the silhouette. Acceptable stylistically, but slightly muddy.",
+    "DeathSettle (06): the sword tip ends right at the plinth top edge. No visible penetration, but there is no clearance margin to spare.",
+    "Concept plinth carved relief texture is only faintly present on the render plinth rim. The basalt reads as smooth grey stone.",
+    "Lineup (01): the frost/wolf skin's white fur cloak is lit flatter than the other two skins, and the steel-blue trousers/boots lose detail."
+  ],
+  "strengths": [
+    "Overall concept fidelity is strong. The Spangenhelm with gilded knotwork bands and nasal, the bronze penannular brooch, the baldric, the wide belt with a round boss buckle and hanging strap-ends, the Celtic-trim hem and sleeve cuffs, the leather bracers, the fur-cuffed wrapped boots and the two-tier round plinth all match the refs.",
+    "Three skins (01) are clearly differentiated and coherent: BareChampion, the WarKing bear cloak and the frost/wolf variant.",
+    "Face sculpt and skin (03) carry the neutral-face reference well: furrowed brow, wrinkles, freckles, blue eyes, believable SSS tone.",
+    "The sword grip (05 left) is convincing: four fingers wrap the leather grip, the thumb lies over the index finger, and the gilded knotwork crossguard and disc pommel read well. The blade has a fuller with a damascus-like etched pattern.",
+    "Viking centre-grip shield is correctly built: a hollow boss with hand clearance, a visible grip bar and back battens (04, 05).",
+    "Combat poses (06) are readable and distinct: Idle, Lunge, Block, a DeathSettle kneel that stays on the plinth, and the raised-sword Victory salute. No visible clipping at plate resolution.",
+    "CPD works. The HitTint gives a full-body red flash, and the Ash Dissolve has a molten ember edge, ash particles and a scorch decal on the plinth (07). It also reads on the board crop (10).",
+    "360 turntable (08) shows a continuous cloak drape with no holes, floating parts or detached props from any angle.",
+    "On the Marmoreal board (09/10) the silhouettes, sword/shield sides and skins are readable at 55 deg with no plinth or board clipping."
+  ],
+  "summary": "Solid AA-level hero that captures the concept's design language and kit almost item for item. Grips, the centre-grip shield, poses and CPD effects are functional and readable, and the plates show no ship-blocking geometry clipping, floating parts or broken shaders, so there are 0 P0s. It falls short of the AAA 8.0 bar on surface quality, especially the hero-defining hair and fur: the bear-fur mantle shows obvious texture stretching and shard faceting at macro, the beard is a hard-edged shell that buries the mouth and breaks at the sideburns, and the bare hair cards are streaky with scalp showing at the nape. Chainmail and the shield face are flat tiled textures. At board distance the mantle becomes a dominant fur disc and the faces wash out. Verdict: FAIL at 7.4 overall. The fixes are concentrated in the fur/hair/beard grooming and texel quality plus the shield/mail surface detail."
+}

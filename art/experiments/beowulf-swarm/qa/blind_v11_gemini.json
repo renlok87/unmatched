@@ -1,0 +1,66 @@
+{
+  "reviewer": "blind-gemini-v11",
+  "model": "gemini",
+  "overall_score_aaa_scale": 5.0,
+  "verdict": "REWORK",
+  "category_scores": {
+    "body_proportions_and_muscles": {
+      "score": 6.4,
+      "critique": "Overall hero silhouette, shoulder width, and double-plinth stance match beowulf-front.png reasonably well at gameplay scale (01, 08, 09). However, BareChampion shows hunched/boxy shoulder silhouette (03), rear deltoids pinch abruptly against jagged short-sleeve hems with dark armpit artifacts (04), arm/hand skin exhibits a noisy orange-peach blotchy camo texture (02, 04, 05), and the back of the head/neck transition looks disconnected under both the hair nape patch (04) and high-riding helmet rim (08)."
+    },
+    "face_eyes_skin_hair_beard": {
+      "score": 4.2,
+      "critique": "Severe failure compared against neutral_face_front.png and beowulf-front.png. In BareChampion (03), the hair is a chunky, faceted clay/cardboard helmet-wig with visible black polygonal gaps/tears at the viewer's right temple, an abrupt bright-edged forehead hairline, rigid card-like side locks, and a dark rectangular patch on the back nape (04). Eyes (02, 03) lack upper-eyelid cast shadow, tear-duct occlusion, and wet meniscus integration, creating a staring doll-like/slightly cross-eyed look in WarKing (02). The mustache and braided beard read as extruded opaque play-doh clay abruptly bolted over short-stubble cheek skin (03), leaving pale skin gaps visible under the chin between braids."
+    },
+    "fur_cloak_and_boot_fur": {
+      "score": 4.6,
+      "critique": "Boot fur cuffs read acceptably at medium/board distance (01, 04, 08). The fur cloak, however, has razor-sharp jagged polygon edges around the neck collar and right shoulder sleeve opening (02), puffs into stiff rock-like shoulder pads (01, 02), and terminates far short of the chest clasp. Consequently, the twisted gold ring clasp floats disconnected over bare chainmail and X-straps while its upper dragon heads clip straight into the beard braid tips (02). In side/back turntable views (08: 90, 180, 270 deg) and combat poses (06), the cloak lacks the two-tier mantle volume and draped tail of beowulf-side/back.png, deforming like a rigid cardboard slab or humped turtle shell (06 Death Settle) with noisy straw/pine-cone back fur texture and sawtooth bottom edges (08: 180 deg)."
+    },
+    "armor_chainmail_belt_trousers_boots": {
+      "score": 4.6,
+      "critique": "Boots and weathered cloth trousers are the strongest elements, closely matching beowulf-front/side/back.png silhouette and strapping (01, 04, 08). Everything above the waist is heavily flawed: WarKing's helmet exhibits jagged black horizontal strips protruding beneath the gold brow band over both eyes (02), lumpy clay-like iron panels (02), and rides too high in back exposing a bare strip of orange hair and skin above the cloak (08: 180, 225 deg). Chainmail crushes into glossy black tar/vinyl with harsh white specular streaks on chest and skirt (01, 09, 10) and collapses into a flat grey sheet with a horizontal crease artifact and torn hem corners in back (04). BareChampion (03, 04, 05 right edge) suffers severe baked-in fur/shadow corruption, black rot holes, smeared pinkish-grey scab artifacts across the chest/back X-straps (which also deviate from the single diagonal baldric in beowulf-front.png), and melted unreadable gold trim."
+    },
+    "weapons_hands_grips_and_poses": {
+      "score": 5.1,
+      "critique": "Finger wrapping around handles and the five combat pose silhouettes provide a usable baseline (05, 06). Up close (05), the sword crossguard is a blocky chamfered bar missing front-face Celtic knotwork with a black V-step seam at the blade root, wavy aliasing ripples along the fuller, a hollow faceted wrist bracer cuff with crude painted stitch dashes, and blotchy camo skin on the hand. Under UE5 lighting (01 left, 07 right, 08: 270/315 deg, 09, 10), low-roughness steel reflects the dark backdrop and turns the blade solid black. The shield back (05 right) mounts the grip on a crude untextured low-poly grey wedge bracket with sphere rivets over flat planks rather than the crafted grip/cavity construction in beowulf-back.png. In Death Settle (06), rigid cloak arching and tunic knee crunching create noticeable clipping."
+    },
+    "lighting_marmoreal_55deg_vfx_cohesion": {
+      "score": 5.4,
+      "critique": "Plinth footprint fits Marmoreal board circular spaces well (09), and HitTint plus Ash Dissolve (07) communicate damage and elimination states clearly with ember edge and ash particles. However, HitTint illuminates neon-red backface polygons inside the hollow tunic skirt and leaves eyes starkly un-tinted (07 left), while Ash Dissolve shows noisy black patchy charring across the abdomen/buckle (07 right) and thin hollow skirt edges at 55 deg (10). Most critically, in 55 deg Marmoreal gameplay lighting (09, 10), overly dark albedo/roughness and harsh lighting crush the chainmail tunic, inner shield face, and sword blade to nearly solid black against the bright illustrative board, clashing visually with board lighting and BareChampion's corrupted textures."
+    }
+  },
+  "p0_defects": [
+    "P0 [03, 04]: BareChampion hair is a faceted clay/cardboard wig with literal black polygonal holes/gaps at the viewer's right temple, a razor-sharp pale forehead hairline seam, rigid flat card side-locks, and a dark rectangular artifact patch on the back nape — nowhere near neutral_face_front.png.",
+    "P0 [02, 03]: Uncanny doll-like eyes lacking upper-eyelid shadow, tear-duct occlusion, and wet ocular depth (WarKing looks slightly cross-eyed in 02), paired with an opaque play-doh sculpted beard/mustache slapped abruptly over short-stubble cheek skin with pale chin gaps between braids (03).",
+    "P0 [03, 04, 05]: Severe texture corruption/bake bleed across BareChampion upper chest, collar, shoulders, and back X-straps — visible jagged fur-fringe ghosts, blackened rot blotches, melted gold collar/sleeve trim, holes in chest chainmail (03), and a huge smeared pinkish-grey scab artifact across the rear shoulder-blade X-harness (04).",
+    "P0 [02, 08]: Helmet fit and geometry failure — jagged black horizontal strips/ribbons protrude beneath the gold brow band over both eyes (02), helmet panels look like lumpy crumpled foil (02), and the helmet sits too high in back exposing a bare orange hair and peach skin band above the cloak (08: 180 deg, 225 deg).",
+    "P0 [01, 02, 06, 08]: Fur cloak collar has razor-sharp jagged low-poly edges around the neck and crumpled right chainmail shoulder (02); the gold ring clasp floats disconnected on bare chest straps while clipping into beard braid tips (02); and the cloak back drapes like a stiff vertical board / humped turtle shell in Death Settle (06) with muddy straw-like fur texture and sawtooth hem (08: 180 deg).",
+    "P0 [01, 04, 08, 09, 10]: Gameplay material/lighting failure — chainmail crushes into glossy black tar/vinyl with harsh vertical specular streaks in lineup and 55 deg Marmoreal board renders (01, 09, 10) and turns into a flat grey sheet with a horizontal crease artifact and torn hem corners in back (04); the mirror-black sword blade disappears into solid black across multiple angles (01 left, 08: 270/315 deg, 09, 10)."
+  ],
+  "p1_defects": [
+    "P1 [05]: Sword crossguard is a blocky low-poly chamfered bar lacking engraved face knotwork, with a black V-step at the blade root, wavy blade aliasing lines, and a hollow faceted wrist bracer cuff with crude painted dashed lines.",
+    "P1 [05]: Shield back grip uses a crude untextured grey wedge bracket with sphere rivets attached straight onto flat wood planks, with the left thumb flattened awkwardly against the wood.",
+    "P1 [02, 04, 05]: Arm and hand skin displays noisy, blotchy orange-peach camo mottling instead of natural skin variation; rear deltoid-to-sleeve transition is pinched and ragged (04).",
+    "P1 [01, 03, 04]: Armor deviates from beowulf-front.png strap layout (adds an X-harness front and back instead of a single diagonal baldric with brass chest buckle, and drops the hip dagger sheath into a tiny nub in 04); back belt is a flat smooth orange strip with plain studs (04).",
+    "P1 [07]: HitTint leaks glowing neon-red backface geometry inside the hollow tunic skirt between the legs and leaves eyes un-tinted; Ash Dissolve leaves noisy black rectangle patches on the torso chainmail and buckle.",
+    "P1 [08]: In 90 deg Shield Side view, the sword silhouette barely peeks awkwardly behind the shield rather than holding the clean upward forward angle seen in beowulf-side.png.",
+    "P1 [09, 10]: Miniature contrast and lighting clash against the bright illustrative Marmoreal board tiles, with dark crushed shadows and sharp plinth edges lacking soft ambient contact grounding."
+  ],
+  "strengths": [
+    "Lower-body boots, leather cross-strappings, fur boot cuffs, and baggy cloth trousers match beowulf-front/side/back.png well at medium and board scale (01, 04, 08).",
+    "Circular double-tiered plinth diameter and hero scale integrate cleanly inside the Marmoreal board space circles (09).",
+    "Finger wrapping on both sword hilt and shield center handle avoids obvious hovering air-gaps (05), and the 5-pose combat sheet provides clear readable gameplay silhouettes (06).",
+    "HitTint and Ash Dissolve VFX fundamentals (07) communicate state changes clearly with crisp ember cut line, rising particles, and plinth scorch shadow.",
+    "Three-skin lineup structure (BareChampion, WarKing, Frost) creates strong visual differentiation in palette and silhouette once underlying asset quality is fixed (01)."
+  ],
+  "exact_actionable_fixes": [
+    "Rebuild BareChampion hair from scratch using layered alpha hair cards matching neutral_face_front.png swept-back silhouette and soft temple hairline; eliminate all scalp holes, card gaps, and the dark back-nape patch.",
+    "Re-author facial eyes and beard: add realistic upper-eyelid shadow cards/AO, tear-duct caruncle and sclera shading, align gaze convergence, and replace the bolted-on solid clay mustache/beard with layered hair-card transitions blending cleanly into the facial stubble.",
+    "Re-bake and clean all BareChampion armor/strap/chainmail textures in isolation (without the cloak or helmet occluding the bake) to permanently remove the burned fur-fringe artifacts, rot holes, and smeared back-strap scab; conform chest strap to the single diagonal baldric from beowulf-front.png and restore crisp sculpted gold Celtic trim.",
+    "Fix helmet seating and sculpt: delete the protruding black brow-liner geometry above both eyes, refine iron panel surfacing and gold knotwork crispness, and lower/extend the rear helmet skirt so it meets the fur cloak collar seamlessly with zero exposed hair/skin gap at 180/225 deg.",
+    "Re-sculpt/re-card the fur cloak collar and two-tier capelet-over-mantle drape to match beowulf-front/side/back.png: remove jagged neck/shoulder polygon shards, bring the front fur lapels down cleanly to meet the dragon-head ring clasp so the clasp actually fastens the cloak without clipping beard braids, improve back fur lock definition, and add soft cloth/cloak weighting so Death Settle does not arch like a rigid turtle shell.",
+    "Calibrate chainmail, sword steel, and shield PBR for 55 deg Marmoreal board lighting: raise steel/chainmail base albedo and adjust roughness/anisotropy/specular response + IBL fill so chainmail reads as bright hammered iron rings (not glossy black tar) and the sword blade holds readable metallic steel values across all 360 and 55 deg angles.",
+    "Upgrade weapon/shield macro craft (05): sculpt beveled knotwork onto the sword crossguard faces with clean blade collar fit, replace wavy fuller texture, add inner thickness/hem closure to wrist bracers, replace the boxy grey shield bracket with an authentic curved leather-and-forged-iron Viking grip and recessed boss detail, and smooth out blotchy arm/hand skin mottling.",
+    "Polish HitTint/Ash Dissolve and board grounding: cap or mask inner tunic skirt backfaces so HitTint does not glow neon-red between the legs, fix noisy abdomen charring artifacts in Ash Dissolve, and soften miniature shadow-fill and board contact occlusion under 55 deg Marmoreal lighting."
+  ]
+}

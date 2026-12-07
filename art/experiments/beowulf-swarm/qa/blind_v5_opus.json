@@ -1,0 +1,73 @@
+{
+  "reviewer": "blind-opus-v5",
+  "model": "Claude Opus (blind pixels-only, 14 PNGs, no reports/code read)",
+  "overall_score_aaa_scale": 5.9,
+  "verdict": "REWORK",
+  "category_scores": {
+    "body_proportions_and_muscles": {
+      "score": 6.8,
+      "notes": "Silhouette and mass read close to the concept statue (broad shoulders, heroic torso, stocky legs, wrapped boots) in 01/08/10. Arms are simple tubes with little forearm/deltoid definition (04); legs slightly short versus the concept; neck under the beard reads hollow/flat (03)."
+    },
+    "face_eyes_skin_hair_beard": {
+      "score": 4.6,
+      "notes": "Face is waxy, flat-albedo and generic next to neutral_face_front.png: no freckles, scar, crow's feet or brow mass. BareChampion hair is a solid orange shell with a sawtooth hairline and flaps sticking out at the ears like elf ears (03, 04). Black blade-like spikes stick out sideways from the jaw/neck (03 at both cheeks, 04 across the nape). The beard is a hard plastic sculpt with a stepped, jagged cut where it meets the cheeks (02, 03). The WarKing helmet nasal bar stops short with a visible gap/crack at the nose bridge (02). Beard design (twin braids into the ring) does match the concept."
+    },
+    "fur_cloak_and_boot_fur": {
+      "score": 6.3,
+      "notes": "The back cloak (08 at 135/180/225) is the best asset: layered leaf-tuft fur close to beowulf-back.png. It is shorter than the concept and hangs as a stiff slab. The shoulder mantle in the 02 macro has a smeared, low-res texture with jagged polygon tuft edges, like crumpled paper, and loses the concept's crisp carved tufts. On the board (10) the fur reads as clumpy curly 'popcorn'. Boot fur cuffs read as tan felt, not fur."
+    },
+    "armor_chainmail_belt_trousers_boots": {
+      "score": 5.4,
+      "notes": "The mail is a uniform blue-grey tiled texture, not the concept's dark iron rings. It is riddled with ragged black holes and torn alpha/bake-bleed blotches along the strap borders, the collar and the sleeves (02, 03, 04 back: holes near the shoulder blade, at the hem slit and on the left sleeve showing skin). Strap edges look melted/waxy (03). Gold knotwork trims are blobby and over-saturated yellow. The belt and round buckle, the strap layout, the trousers and the wrapped boots match the concept well."
+    },
+    "weapons_hands_grips_and_poses": {
+      "score": 5.5,
+      "notes": "Sword grip macro (05 left): fingers jam into the lower quillon and the hand sits on the guard, not on the leather grip. Shield grip (05 right): handle bar ends clip into the fingers; the inner wood is stretched with hard diagonal UV seams. In the front views (01, 06 Idle, 07, 09, 10) the blade reads black and much shorter than the concept's oversized sword; it only reads as a long silver blade in profile (06 Lunge, 08). The shield face is a radial smeared swirl instead of planks (08 at 45/90). Poses are readable (06). DeathSettle has the sword floating horizontally at the hip, and Victory Salute is stiff."
+    },
+    "lighting_marmoreal_55deg_vfx_cohesion": {
+      "score": 6.4,
+      "notes": "Board readability at 55 degrees is acceptable: the helmet, fur collar and gold accents carry the silhouette (09, 10). But the figures are under-exposed against the bright, saturated board; the mail goes navy-black, the shields read as solid black discs with no wood, and the helmet chrome has a blue cast. HitTint (07 left) works but the red rim outline is garish. Ash Dissolve (07 right, 10 bottom-right) is the strongest VFX: molten edge and embers are convincing."
+    }
+  },
+  "p0_defects": [
+    "Plates 03, 04: black blade-like stray geometry sticks out sideways from the jaw/neck on both sides (03) and across the nape (04). Clearly broken mesh on the hero bust.",
+    "Plates 03, 04: BareChampion hair is a solid shell with a sawtooth hairline and spiky ear flaps. No strand or card definition, nothing like the neutral_face_front.png reference. Reads as a toy wig.",
+    "Plates 02, 03, 04: chainmail has torn black holes and ragged bake-bleed blotches along strap and collar borders, plus a hole showing skin on the sleeve in 04. Visible texture corruption at hero camera distance.",
+    "Plate 05 (left): sword hand interpenetrates the lower quillon and grips the guard, not the handle. Fails the dedicated grip macro.",
+    "Plates 02, 03: hard, stepped, jagged seam where the beard mesh meets the cheeks. The helmet nasal bar has a visible gap/crack at the nose bridge (02)."
+  ],
+  "p1_defects": [
+    "Plates 02, 03 vs neutral_face_front.png: face skin is waxy and flat, with no pores, freckles, scar or wrinkle detail; the likeness to the reference face is weak.",
+    "Plate 02: fur mantle texture is low-res and smeared; tuft cards have jagged polygon edges.",
+    "Plates 01, 06 (Idle), 07, 09, 10: sword blade reads black and stubby in the front views. Metal reflects only the dark environment; it needs a roughness/env-light fix and a check of the blade length against the concept.",
+    "Plates 08 (45/90), 05: shield face is a radial smeared wood swirl with stretched UVs instead of vertical planks with nails. It reads as a black disc on the board (09, 10).",
+    "Plates 01, 02, 03, 04: gold trims are blobby and too saturated yellow; the knotwork is unreadable.",
+    "Plates 01, 04: mail colour is blue-grey, not the concept's dark iron. The tiled pattern is visibly uniform.",
+    "Plate 08 (180): cloak ends too high and hangs as a rigid slab, without the concept's taper to the calves.",
+    "Plates 09, 10: figures are under-exposed relative to the board, so the chainmail torso collapses to navy-black at board scale.",
+    "Plate 07 (left): HitTint rim is a hard red outline that reads as a selection highlight, not a hit flash.",
+    "Plate 06 (DeathSettle): sword floats horizontally beside the hip with no hand tension. Victory Salute arm and torso are stiff.",
+    "Plates 01, 08, 10: boot fur cuffs read as felt bands with no fur breakup."
+  ],
+  "strengths": [
+    "The overall design language matches the concept closely: Gjermundbu-style helmet with gold cross bands, twin-braid beard into the gold dragon-head ring, crossed baldric, round-buckle belt with tabs, gold knot hems, wrapped boots (01, 08).",
+    "The back cloak's layered leaf-tuft fur is faithful to beowulf-back.png (08 at 135/180/225).",
+    "The three skins (Bare, WarKing, Dark) are distinct and hold together as a set (01).",
+    "Ash Dissolve VFX is convincing: molten edge plus embers (07, 10).",
+    "The silhouette stays readable at the Marmoreal 55-degree board camera (09, 10); the helmet and fur collar give instant hero recognition."
+  ],
+  "exact_actionable_fixes": [
+    "Delete the stray black spike geometry at the jaw and nape (likely a leftover hair-card or mustache plane with a broken normal or alpha); re-check 03/04 at 2x.",
+    "Rebuild the BareChampion hair as layered hair cards (or a groom bake) with a soft hairline alpha matching neutral_face_front.png's slicked-back cut; remove the ear flaps.",
+    "Re-bake the chainmail: fix cage/ray distance so the strap and collar borders stop bleeding, close the alpha holes, use a darker iron albedo (around 0.18-0.22 linear) with ring normal detail, and break up the tiling with a grime/AO mask.",
+    "Re-seat the sword socket so the fist closes on the leather grip one finger-width below the guard; zero the quillon penetration. Re-seat the shield-grip fingers around the bar with no clipping.",
+    "Blend the beard into the face with a stubble/beard-root alpha band and soften the cheek cut; extend the helmet nasal bar to touch the nose bridge.",
+    "Re-texture the face from the neutral reference: pores, freckles, forehead scar, crow's feet; add subsurface and a roughness map.",
+    "Fur mantle: raise texture resolution, add strand alpha and normals to the tufts and break up the jagged card edges; add real fur breakup to the boot cuffs.",
+    "Shield: re-UV the face as vertical planks with nails (planar projection, not radial); raise the wood albedo value so it reads brown on the board.",
+    "Sword: lower blade roughness contrast and add a sky/env reflection capture so the blade reads silver from the front; confirm blade length against the concept proportions.",
+    "Board look-dev: raise character exposure/fill by about +0.5 to 0.7 EV, or add a figure rim light, so the mail and shields don't collapse to black; desaturate the gold trims slightly.",
+    "HitTint: replace the hard rim outline with a fresnel-weighted emissive flash that decays over time.",
+    "Cloak: lengthen it to the calf and add a taper with cloth-sim drape; re-pose DeathSettle so the sword is in the hand or dropped to the ground."
+  ]
+}

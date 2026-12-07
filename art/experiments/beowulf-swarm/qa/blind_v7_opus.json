@@ -1,0 +1,56 @@
+{
+  "reviewer": "blind-opus-v7",
+  "model": "Opus (blind pixels-only, 14 PNGs)",
+  "overall_score_aaa_scale": 6.2,
+  "verdict": "REWORK",
+  "category_scores": {
+    "body_proportions_and_muscles": 6.8,
+    "face_eyes_skin_hair_beard": 5.0,
+    "fur_cloak_and_boot_fur": 6.0,
+    "armor_chainmail_belt_trousers_boots": 6.0,
+    "weapons_hands_grips_and_poses": 6.2,
+    "lighting_marmoreal_55deg_vfx_cohesion": 7.2
+  },
+  "p0_defects": [
+    "Beard and hair (plates 02, 03, 01, 10): the beard is an oversaturated orange plastic/clay shell with a hard mask edge across the upper lip and cheeks. It reads as a glued-on prop, not facial hair. The scalp hair is a slick helmet cap with no strand breakup. The concept and neutral face show auburn/red-brown hair with fine strand detail. This is the main thing that makes the figure read as a toy.",
+    "Missing or broken geometry in the chainmail (plate 04): there are black holes in the upper-back hauberk where the harness straps cross. Plate 02 has an orange smear patch on the right shoulder chainmail next to the gold trim, and plate 03 has wet-looking orange blotches bleeding off the left harness strap onto the mail.",
+    "Shield grip (plate 05, right panel): the left-hand fingers pass through the wooden handle (interpenetration). The shield planks show stretched streak textures with zig-zag stair-step UV seams, and a flat grey plane shows through the boss cut-out.",
+    "Fur mantle texture at close range (plate 02): the fur is smeared and stretched, with melted streaks and blobby low-resolution tufts, far below the crisp feathered-tuft sculpt of the concept fronts and backs. Plate 10 (WarKing Idle crop) shows a pale pin-hole gap in the mantle left of the beard.",
+    "Leather harness and belt straps (plates 02, 03, 04): the textures are smeared and stretched, with glossy wet patches and frayed alpha edges where they meet the chainmail. They do not hold up in any macro shot."
+  ],
+  "p1_defects": [
+    "Chainmail colour (plates 01, 03, 04, 07): it reads as a bluish slate tone instead of the concept's dark blackened iron with silver highlights. The large-scale ring texture also reads as knit fabric.",
+    "Belt front (plates 01, 07, 10): the concept's big round gold Celtic buckle, hanging belt tongue with gold strap-ends and side pouch strap are reduced or simplified, and the front loses its focal point.",
+    "Forearms (plates 01, 05): plain smooth leather cuffs instead of the concept's cross-laced wrapped bracers.",
+    "Hands (plate 05): rubbery and smooth, with weak knuckle, tendon and nail definition. The sword-hand index finger sits awkwardly against the crossguard.",
+    "Sword (plates 05, 08 at 315 deg): the blade's specular blows out to pure white and hides the fuller and etched pattern. The crossguard is blocky and asymmetric compared with the concept's clean gold cross-hilt with its disc pommel.",
+    "Idle shield placement (plates 01, 07, 09): the shield sits in front and covers the torso, belt and chainmail. The concept holds it out to the side and shows the whole chest. On the board this hides the costume read.",
+    "Hauberk back (plate 04, BareChampion): the hem splits into a shape that reads as chainmail shorts rather than a split riding skirt.",
+    "Cloak in the front view (plates 01 centre, 08 at 0 deg): the cape is barely visible behind the legs and is narrower and shorter than the full cape in the concept. The front fur collar is smaller than the concept's massive shoulder mantle.",
+    "Face (plates 02, 03): the eyes are small and dead, the skin is pale and lacks the age lines, pores and freckles of the neutral reference, and the face reads as a generic head under the beard. The neutral face likeness is lost.",
+    "Poses (plate 06): DeathSettle reads as a kneeling lunge, not a death. DefenseBlock is stiff and the sword is hidden. In LungeAttack the cloak is flared stiffly with no secondary motion.",
+    "Board (plates 09, 10): the realistic PBR shading clashes with the flat illustrated board, contact shadows are weak, the BareChampion skin is slightly hot, and the fur mantle turns into curly popcorn noise in the 2x crops.",
+    "Lineup lighting (plate 01): flat, with weak rim separation on the dark cloaks, so the third (grey) skin merges with the background. There is a bright floor hot spot."
+  ],
+  "strengths": [
+    "The overall silhouette matches the concept from the side and back. In the 180 and 225 deg views of plate 08 the fur cloak reads very close to beowulf-back.png.",
+    "The spangenhelm with gold banding and nasal guard (plates 02, 08) is the best-matched asset: it is clean and readable at board distance.",
+    "Three skins (plate 01) with distinct palettes. The grey-fur variant is a good cold alternative.",
+    "VFX (plate 07): HitTint gives a clean red rim read, and Ash Dissolve has convincing lava edges, embers and a scorch pit on the base. This is commercial quality.",
+    "Board readability (plate 09): figures are correctly scaled, readable at 55 deg, and the helmet, beard and shield silhouettes read instantly.",
+    "Boots and trousers: wrapped leather boots with fur turnbacks and baggy trousers follow the concept well (plates 01, 08)."
+  ],
+  "exact_actionable_fixes": [
+    "Rebuild the beard and hair as hair cards or groom with strand alpha, auburn albedo (desaturate orange by about 30%, shift toward red-brown) and soft root blending into a stubble decal on the face. Remove the hard mask edge on the upper lip and cheeks. Add strand breakup to the scalp hair (plates 02, 03, 04).",
+    "Fix the chainmail mesh under the harness: fill the back holes, then re-bake or re-project the orange smear patches on the shoulder and strap edges. Set the base colour to dark iron (value about 0.08-0.12) with silver edge wear, and reduce the ring tile scale so it reads as metal, not knit (plates 02, 03, 04).",
+    "Re-pose the shield hand so the fingers wrap around the handle with zero interpenetration (snap to the socket, then adjust finger curls). Re-UV the shield planks along the board length to remove the stair-step seams, and cap or hide the boss cut-out plane (plate 05).",
+    "Re-texture the fur mantle and cloak from the high-poly sculpt at a resolution of at least 4K without stretch, use clean tuft normals, then check at 2x on the board for holes and popcorn noise. Close the pin-hole gap (plates 02, 10).",
+    "Re-bake the harness and belt leather (stitching, rivets, edge wear) with no stretched texels. Restore the large gold round buckle, hanging belt tongue and strap-end chapes from the concept (plates 01, 03, 04).",
+    "Model cross-laced bracers and add knuckle, tendon and nail detail to the hands (plates 01, 05).",
+    "Clamp the blade roughness so the specular never clips to white, expose the fuller and etching, and rebuild the crossguard and disc pommel to the concept's proportions (plates 05, 08).",
+    "Idle pose: move the shield out to the left side as in the concept so the chest, belt and chainmail read on the board (plates 01, 09).",
+    "Close the hauberk back hem into a proper split skirt (plate 04). Widen and lengthen the front cape and enlarge the front fur collar to the concept's mass (plates 01, 08).",
+    "Rework the DeathSettle clip into a readable collapse, and loosen DefenseBlock and the LungeAttack cloak secondary motion (plate 06).",
+    "Lighting: add a rim light to the lineup and turntables. On the board, add a contact shadow or AO decal under the bases, tone down the BareChampion skin exposure, and slightly flatten the specular toward the board's painted style (plates 01, 09, 10)."
+  ]
+}

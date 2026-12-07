@@ -1,0 +1,35 @@
+{
+  "critic": "blind-opus-v24",
+  "model": "claude-opus-5-5-high",
+  "version": "V24.2",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.4,
+  "scores": {
+    "silhouette_proportions_vs_concept": 7.8,
+    "face_eyes_hair_beard": 7.0,
+    "materials_pbr_metal_fur_chainmail_leather": 6.7,
+    "weapons_shield_grips_hands": 7.9,
+    "poses_360_vfx_cpd": 7.3,
+    "marmoreal_board_55deg_readability": 8.1
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    {"id": "P1-1", "plate": "02_ue5_warking_face_helmet_macro", "description": "Fur mantle at macro range reads as a lumpy blob with stretched, streaky 'brushed/wood-grain' albedo+normal instead of the concept's sculpted, layered leaf-shaped fur locks; texel density visibly too low and hue too orange/saturated vs the concept's mid umber brown."},
+    {"id": "P1-2", "plate": "03_ue5_barechampion_face_hair_macro", "description": "Scalp hair is a painted shell with a hard, ruler-straight hairline at the forehead and a few stray card strands; beard/moustache cards have chunky opaque edges and a hard cut-off against the cheeks. Hair/beard fidelity is clearly a tier below the face skin, producing a mixed-fidelity look."},
+    {"id": "P1-3", "plate": "01_ue5_three_skins_lineup", "description": "Chainmail is a light bluish-silver tiled texture with no ring volume or silhouette breakup; concept calls for dark gunmetal hauberk with readable rings. On the board (09/10) it reads as flat blue-grey cloth, losing the material contrast with the fur and leather."},
+    {"id": "P1-4", "plate": "06_ue5_combat_poses_sheet", "description": "LungeAttack: the fur cloak is skinned rigidly and flares out horizontally like a stiff plank/wing; in the 55° board crop (10) the mantle hump rises above and around the helmet so the head looks sunk into the fur, with a small nub protruding on top. Reads as deformation, not cloth motion."},
+    {"id": "P1-5", "plate": "06_ue5_combat_poses_sheet", "description": "DeathSettle reads as a kneel-and-guard (sword upright, shield raised, head up) rather than a defeated/settled death pose; low storytelling contrast versus DefenseBlock."},
+    {"id": "P1-6", "plate": "08_ue5_360_turntable_sheet", "description": "Back/back-left views (135°/180°/225°): helmet lower band reads as a tall flat gold cylinder with no nape/hair transition; at 90° the fur mantle over the shoulder is much thinner than the concept side view, and from behind the cloak is narrower than the concept (both shoulders/arms exposed)."},
+    {"id": "P1-7", "plate": "05_ue5_weapons_grips_macro", "description": "Sword hand grip is correct in topology but the hand surface is smooth/rubbery with bulbous knuckles and little skin detail; shield hand grips a diagonal batten-strap through the boss hole rather than a horizontal center handle, and the forearm/vambrace above it renders as an unlit black block."},
+    {"id": "P1-8", "plate": "10_marmoreal_board_55deg_2x_crops", "description": "BareChampion idle on board: shield lower rim reaches down to/into the base top surface; worth a clearance check. Bases are large flat dark-grey cylinders that dominate the top-down read relative to the figure."}
+  ],
+  "strengths": [
+    "Overall costume breakdown matches the concept closely: spectacle helmet with gold knotwork nasal/brow, braided red beard with gold rings, penannular gold brooch, crossed baldric, round gold belt plaque with hanging strap tips, gold-trimmed tunic hem, wrapped boots, planked shield with steel rim and boss.",
+    "Sword is a strong match: gold knotwork crossguard, fullered blade with etched pattern, round medallion pommel; right-hand fingers fully wrap the grip with no visible gap or float.",
+    "Face is believable and on-model with the neutral face reference (blue eyes, heavy brow, forehead scar, weathered skin) with no uncanny eyes.",
+    "Three skins are clearly differentiated (BareChampion, WarKing, frost/white variant) while sharing a consistent silhouette.",
+    "CPD HitTint is a clean, full-body readable red, and Ash Dissolve has convincing burning edges with ember/ash particles and a scorch decal on the base.",
+    "On the 55° Marmoreal board the figures are readable and distinct: fur mantle, helmet, beard and shield all read clearly, and idle vs lunge vs dissolve states are distinguishable at gameplay scale."
+  ],
+  "summary": "V24.2 is a solid, concept-faithful AA tabletop hero with no ship-blocking defects: silhouette, costume elements, weapons and board readability all land, and the face and CPD VFX are good. It falls short of the AAA 8.0 bar mainly on material fidelity and secondary deformation: the fur mantle is smeared and over-saturated at macro range, the hair and beard cards are noticeably lower fidelity than the face, the chainmail is a flat, too-bright tiled texture, and the lunge cloak deforms like a rigid plank that swallows the head on the board. The DeathSettle pose and back-view helmet/cloak coverage also need polish. Verdict: FAIL at 7.4 with 0 P0 and 8 P1."
+}

@@ -1,0 +1,108 @@
+{
+  "critic": "blind-opus-v12",
+  "model": "claude-opus-5-5-high",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 5.8,
+  "category_scores": {
+    "silhouette_proportions_vs_concept": 6.8,
+    "face_eyes_expression_hair_beard": 5.0,
+    "helmet_and_ornament_craft": 5.8,
+    "armor_hauberk_straps_boots": 6.0,
+    "fur_cloak_material_and_drape": 6.0,
+    "weapons_and_hand_grips": 5.2,
+    "materials_pbr_lighting_and_skins": 5.5,
+    "combat_poses_and_marmoreal_board_55deg": 6.5
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "plates": ["02", "03"],
+      "area": "Neck / under-beard fill",
+      "description": "Directly under the beard and between the braids there is a flat orange rectangular block with streaky, stretched texture (looks like a hair/beard cap or neck plug with collapsed UVs). In 02 it sits between braids above the torc; in 03 it reads as a striped orange box in front of the throat. Obvious geometry/UV artifact in both hero macros.",
+      "exact_visual_fix": "Delete or hide the under-beard plug faces (or the neck part of the beard cap) and replace with a proper tapered beard underside / skin neck under BodyHideMask; if it must remain, re-unwrap with non-stretched UVs and assign the beard strand material so it reads as shadowed hair, not a flat orange slab."
+    },
+    {
+      "id": "P0-2",
+      "plates": ["02", "10"],
+      "area": "Fur mantle punch-through",
+      "description": "Grey chainmail pokes through the fur mantle as irregular holes on the figure's left chest next to the torc (02), and dark holes/notches appear in the mantle around the helmet in the 2x board crops (10 top-right lunge, 10 top-left). Body/hauberk layer intersects the mantle surface in rest pose and in the lunge.",
+      "exact_visual_fix": "Push the mantle out (shrinkwrap offset / cloth collision against hauberk with 3-5 mm clearance) or mask the hauberk faces fully under the mantle; re-check the lunge clip frames and fix weight transfer on the mantle collar so it no longer drops into the torso."
+    },
+    {
+      "id": "P0-3",
+      "plates": ["01", "02", "03", "04", "06", "07", "10"],
+      "area": "Beard & hair material",
+      "description": "Beard, braids and bare-head hair render as saturated flat neon-orange plastic with no strand-level shading, no root darkening, no specular anisotropy and no hue variation; braids are rubbery tubes. Bare-head hair in 03 shows hard, jagged card edges along the hairline and temples. Compared to the auburn ref (neutral_face_front) and the concept's brown-copper sculpted beard, it looks like a toy/clay attachment and is the first thing the eye sees on every plate.",
+      "exact_visual_fix": "Re-author hair/beard shading: desaturate to auburn-copper (approx. sRGB 120-140,55-65,30-40), add root-to-tip gradient and AO darkening between braid lobes, anisotropic spec, normal/height from strand clumps; fix the hairline with soft alpha-tested fringe cards or sculpted blend into scalp, and add cuffs' metallic separation on braid rings."
+    },
+    {
+      "id": "P0-4",
+      "plates": ["05"],
+      "area": "Sword crossguard and blade edge",
+      "description": "Crossguard texture is low-res, smeared and stretched (blurry interlace blobs, faceted low-poly bar); the blade edge shows a jagged, aliased, noisy alpha/texture edge along the bevel. At macro this is clearly below AA.",
+      "exact_visual_fix": "Re-unwrap the crossguard with proportional texel density, bake engraving from high-poly at 2K+ and add a bevel; replace the noisy blade-edge texture with a clean fuller + bevel normal and a sharp metallic edge highlight (no alpha)."
+    },
+    {
+      "id": "P0-5",
+      "plates": ["05", "04"],
+      "area": "Shield back grip construction",
+      "description": "Shield inner face shows a single metal strap with a crude riveted plate angled off the planks and the hand grabbing a bar that juts diagonally off the board instead of a horizontal center grip behind the boss; in 04 the left hand holds a grey hook-like piece floating off the shield rear and the bracer edge is torn/jagged. Reads as an incorrectly placed or unfinished prop/socket.",
+      "exact_visual_fix": "Model a proper Viking center grip: horizontal wooden handle spanning the boss cut-out, iron grip-strap flush to planks with rivets, boss hollow visible; re-socket the left hand so fingers wrap the handle behind the boss with palm facing inward; clean the bracer cuff geometry."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plates": ["02", "07", "10"],
+      "area": "Helmet dome",
+      "description": "Helmet dome reads as crumpled black tar/plastic with blotchy cracked texture rather than polished iron panels with Celtic etching and bronze band rivets as in the concept; from top view (10) it shows a dark cross pattern resembling holes.",
+      "exact_visual_fix": "Replace dome material with forged iron (metallic 1.0, roughness 0.35-0.5, subtle hammer normals) and add engraved panel ornament between the bronze ribs; keep the gilded brow band which already reads well."
+    },
+    {
+      "id": "P1-2",
+      "plates": ["01", "04", "07", "09"],
+      "area": "Hauberk mail",
+      "description": "Mail is a very fine tiled knit pattern that reads as grey wool/cloth at board distance and as a quilted dress shape on the back (04); lacks the dark iron, heavy ring relief of the concept.",
+      "exact_visual_fix": "Increase ring scale ~2x, darken albedo, raise metallic and add ring-gap AO/normal; add slight drape weight and a hem split at the front like the concept."
+    },
+    {
+      "id": "P1-3",
+      "plates": ["05", "04", "01"],
+      "area": "Hand skin",
+      "description": "Hand skin has blotchy low-frequency mottling and pinkish-white albedo; knuckle/nail definition weak; forearms in 04 are very pale vs face.",
+      "exact_visual_fix": "Unify skin albedo with face, add knuckle creases, nail beds and vein normal detail, add SSS profile matching face."
+    },
+    {
+      "id": "P1-4",
+      "plates": ["01", "06", "08"],
+      "area": "Shield wood",
+      "description": "Shield planks are bright uniform yellow pine with weak plank separation and pale plastic rim; concept shows darker weathered oak, iron rim with rivets.",
+      "exact_visual_fix": "Darken and vary per-plank albedo, deepen plank grooves, make rim darker iron with roughness variation."
+    },
+    {
+      "id": "P1-5",
+      "plates": ["06"],
+      "area": "DeathSettle pose",
+      "description": "DeathSettle collapses head into the mantle; helmet and face unreadable, silhouette becomes a fur lump with sword sticking out.",
+      "exact_visual_fix": "Rotate head/torso so the helmet profile clears the mantle on the kneel, keep sword resting on ground plane."
+    },
+    {
+      "id": "P1-6",
+      "plates": ["02", "08"],
+      "area": "Fur saturation",
+      "description": "Fur mantle is over-saturated golden-orange and shiny; competes with beard and lacks the darker brown root layering of the concept.",
+      "exact_visual_fix": "Desaturate fur toward the concept brown, add root darkening/AO between tufts and lower specular."
+    }
+  ],
+  "strengths": [
+    "Overall costume read matches the concept: nasal helmet, braided beard, fur mantle, mail tunic with Celtic trim, crossbody baldric, round belt buckle, wrapped boots.",
+    "Gilded dragon-head torc and helmet brow band have crisp, attractive Celtic engraving.",
+    "Long fur cape back hang (08 at 135/180/225) matches concept silhouette and volume well.",
+    "Three skins are clearly distinct and cohesive: BareChampion, WarKing, GrendelBane (blue/silver variant).",
+    "Face skin in 03 has pore detail, brow furrow and alive blue eyes; expression matches the stern ref.",
+    "HitTint (red rim) and AshDissolve (glowing ember edge + ash particles) are both clearly readable.",
+    "At the Marmoreal 55deg board the figure reads well: torc, buckle, shield and sword silhouettes are legible and bases sit cleanly on spaces.",
+    "Combat poses (lunge, block, victory) have strong, readable silhouettes."
+  ],
+  "executive_summary": "The figure hits the concept's costume vocabulary and reads well on the Marmoreal board, with strong torc/brow-band ornament, a convincing cape back and clearly distinct skins with working HitTint/AshDissolve. However, the hero macros expose shipping blockers: a stretched orange slab under the beard, chainmail punching through the fur mantle, a neon plastic hair/beard material with jagged hairline cards, a smeared low-res crossguard with aliased blade edge, and an unconvincing shield back-grip. Secondary materials (tar-like helmet dome, cloth-looking mail, pale blotchy hands, bright pine shield) keep it closer to a stylized mid-tier asset than AA+/AAA. Verdict FAIL at 5.8."
+}

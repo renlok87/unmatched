@@ -1,0 +1,58 @@
+{
+  "critic": "blind-gemini-v33",
+  "model": "Gemini",
+  "verdict": "PASS",
+  "overall_score_aaa_scale": 8.7,
+  "subscores": {
+    "silhouette_and_concept_fidelity": 8.9,
+    "face_eyes_beard_hair": 8.0,
+    "materials_and_pbr": 8.7,
+    "weapons_and_hand_grips": 9.2,
+    "combat_poses_and_cpd": 8.8,
+    "board_readability_55deg": 8.8
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "area": "Beard & Hair Macro Fidelity (02, 03, 04, 10)",
+      "description": "In macro close-ups, the beard reads somewhat coarse and clay-clumped with an abrupt edge transition against the smooth cheek skin and a tiny stray whisker tip protruding over the strap on the viewer's left (03). On BareChampion, the temple/sideburn border in front of the ears shows dark vertical step/seam gaps (03), the nape hairline has slightly sawtooth/stepped tips above the collar (04), and the sculpted wave ridges on the crown catch slightly glossy highlights under steep overhead board lighting (10 bottom-left)."
+    },
+    {
+      "id": "P1-2",
+      "area": "Bear Fur Cloak Macro Chunkiness & Neck Fit (02)",
+      "description": "While the fur cape silhouette and drape match the concept well at game distance, macro inspection (02) reveals sculpted, slightly matte overlapping pelt plates with crisp polygon outer fringes and a slightly open gap at the throat below the beard compared to the dense, soft fur collar wrap in beowulf-front.png."
+    },
+    {
+      "id": "P1-3",
+      "area": "BareChampion Baldric Shoulder Apex (03)",
+      "description": "Without the fur mantle, the top end of the diagonal leather chest strap on the viewer's left shoulder (03) exhibits a slightly boxy, stepped silhouette ledge rising slightly off the chainmail shoulder line."
+    }
+  ],
+  "p2_defects": [
+    {
+      "id": "P2-1",
+      "area": "Sword Hand Macro Finger Crevice (05 left)",
+      "description": "In the extreme macro of the sword grip, a thin bright ridge of the ribbed hilt peeks between the tightly pressed index and middle fingers beneath the thumb pad; anatomically intact and invisible at gameplay scale."
+    },
+    {
+      "id": "P2-2",
+      "area": "Frost Variant Forearm Tone (01 right)",
+      "description": "The third frost/silver skin variant retains the exact same warm tanned forearm skin tone as WarKing and BareChampion; slightly cooler skin undertones could harmonize further with the white fur and slate leather."
+    },
+    {
+      "id": "P2-3",
+      "area": "Pose Sheet Label Artifact (06)",
+      "description": "Minor HUD caption in the render sheet reads 'Lunge Attack (F12)' (debug hotkey suffix in overlay text only; does not affect the asset)."
+    }
+  ],
+  "strengths": [
+    "Faithful 1:1 translation of the concept silhouette, armor layers, spangenhelm, penannular brooch, belt medallion with twin chapes, angled sheath, fur-cuffed wrapped boots, and knotwork-bordered basalt plinth across all 360-degree angles (01, 08).",
+    "Exceptional weapons and hand-grip engineering (05): clean 5-finger anatomy with fingernails, zero crossguard clipping on the sword fist, and authentic Viking center-grip wooden bar grasped cleanly inside a hollow hammered-iron shield boss with genuine spatial clearance.",
+    "Strong facial likeness to neutral_face_front.png (02, 03), accurately capturing the forehead scar, weathered skin pores/freckles, furrowed brow, and well-centered blue eyes without socket gaps or helmet clipping.",
+    "High-craft PBR differentiation (01, 05): sharp interlocking chainmail rings, brushed steel fuller engraving, hammered iron boss, grained oak shield planks, rich embossed bronze knotwork, and three distinct, cohesive skins.",
+    "Clean 5-pose combat sheet (06) with balanced plinth grounding—including a non-clipping kneeling DeathSettle—plus responsive HitTint and bottom-up Ash Dissolve shaders (07, 10) that cleanly preserve the basalt plinth.",
+    "Strong figure-ground separation and instant variant/pose legibility on the Marmoreal board at 55 degrees and 2x nearest zoom (09, 10)."
+  ],
+  "summary": "PASS (8.7/10, 0 P0 defects). This UE 5.9 Beowulf hero miniature hits a high commercial AA+/AAA tabletop standard: silhouette, proportions, and concept fidelity are spot-on; PBR metals, chainmail, oak wood, and leather read crisply; both weapon grips—especially the hand inside the hollow Viking shield boss—are cleanly engineered; combat poses including kneeling DeathSettle and CPD HitTint/Ash Dissolve work cleanly without plinth artifacts; and 55-degree Marmoreal board readability is strong. Remaining polish items are P1 macro-level details on hair/beard clumpiness and sideburn/nape edges (BareChampion), chunky macro fur plates on the mantle, and the top-of-shoulder baldric ledge on BareChampion."
+}

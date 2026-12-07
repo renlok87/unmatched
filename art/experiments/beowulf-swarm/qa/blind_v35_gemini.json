@@ -1,0 +1,60 @@
+{
+  "auditor": "blind-gemini-v35",
+  "verdict": "PASS",
+  "overall_score_aaa_scale": 8.4,
+  "category_scores": {
+    "silhouette_concept_fidelity": 8.6,
+    "face_hair_beard_quality": 7.8,
+    "materials_pbr_craft": 8.0,
+    "weapons_grips_contacts": 9.2,
+    "poses_animations_cpd": 8.7,
+    "board_55deg_readability": 8.3
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plate": "02_ue5_warking_face_helmet_macro.png",
+      "description": "Pale grey-white temple/cheek-plate slivers appear immediately beside both outer eyebrows under the helmet brow band, and the sclera/eyes appear slightly over-bright with sharp lower-lid creases lacking natural brow shadow occlusion compared to neutral_face_front.png."
+    },
+    {
+      "id": "P1-2",
+      "plate": "02_ue5_warking_face_helmet_macro.png, 08_ue5_360_turntable_sheet.png",
+      "description": "Helmet dome and cheek plates render in bright light silver-grey rather than the dark weathered gunmetal iron in beowulf-front/side/back.png; side cheek guards are narrower (exposing ears behind bright vertical rim strips instead of full embossed iron cheek plates), and the nasal guard terminates higher on the nose bridge."
+    },
+    {
+      "id": "P1-3",
+      "plate": "02_ue5_warking_face_helmet_macro.png, 08_ue5_360_turntable_sheet.png",
+      "description": "Shaggy bear fur mantle reads well at tabletop scale, but up close individual fur clumps look chunky, card-like, and blotchy two-tone brown with a slightly wider/boxier rear hem at 180 deg compared to the fine sculpted fur locks and tapered V-hem in beowulf-back.png."
+    },
+    {
+      "id": "P1-4",
+      "plate": "03_ue5_barechampion_face_hair_macro.png",
+      "description": "Outer cheek edges of the beard flare into slightly boxy horizontal shelves above the two side braids with coarse/noisy strand texturing; transition between swept-back temple hair and sideburns/beard above the ears has a slight stepped cutoff and rigid forehead hairline."
+    },
+    {
+      "id": "P1-5",
+      "plate": "04_ue5_barechampion_back_360.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "description": "Skin on the bare upper arms/biceps appears noticeably smoother, paler, and slightly waxy under specular highlights compared to the richly weathered/freckled facial skin, with a faint sleeve-cap seam crease across BareChampion's deltoids."
+    },
+    {
+      "id": "P1-6",
+      "plate": "06_ue5_combat_poses_sheet.png",
+      "description": "In Death Settle, the hanging front belt straps press slightly into the raised left thigh/chainmail fold and the shield rim passes very close to the outer left calf."
+    },
+    {
+      "id": "P1-7",
+      "plate": "07_ue5_cpd_hittint_dissolve.png, 09_marmoreal_board_55deg_wide.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "description": "Directional cast shadows from the plinths onto the bright Marmoreal board are faint; strong overhead board light slightly washes out skin highlights on the nose and biceps in 2x crops; the residual dark radial shadow/scorch spot on the plinth in Ash Dissolve 0.38 looks slightly flat."
+    }
+  ],
+  "strengths": [
+    "High silhouette and costume fidelity across all 360-degree views and all three cohesive skins (BareChampion, WarKing, Frost variant), including the two-tier carved Norse plinth, penannular dragon brooch, sun-wheel belt buckle, twin tipped hanging straps, diagonal baldric, chainmail trim, and fur-cuffed criss-cross leather boots.",
+    "Outstanding weapon craftsmanship and hand-grip contacts in 05_ue5_weapons_grips_macro.png: ornate knotwork sword blade and crossguard with natural right-hand finger/thumb wrap, plus authentic Viking round shield featuring oak planks, riveted iron rim, concave hollow boss clearance, and clean left-hand grip on the central handle bar.",
+    "Strong face likeness to neutral_face_front.png (brow furrow, forehead scar, freckles, pores, blue eyes, auburn beard braids with bronze rings) and complete hair coverage on crown (55-deg board views) and nape (360 back view) with zero bald patches.",
+    "Distinct, well-grounded combat poses across all 5 clips (Idle Guard, Lunge Attack, Defense Block, Death Settle, Victory Salute) with zero severe weapon or limb clipping.",
+    "Clean CPD shaders: HitTint preserves PBR surface detail without leaking onto the plinth, and Ash Dissolve renders a crisp charred-ash and glowing orange ember burn front with drifting sparks and ash particles.",
+    "Strong figure-ground contrast and unmistakable gameplay readability on the Marmoreal 55-deg board across both wide and 2x crop plates."
+  ],
+  "summary": "Beowulf passes the blind AAA/AA+ tabletop miniature visual QA audit with an overall score of 8.4/10.0 and zero P0 ship-blocking defects. Proportions, 3-skin cohesion, weapon and shield craftsmanship, hand grips with hollow boss clearance, 55-degree crown hair coverage, combat pose readability, and HitTint/Ash Dissolve CPD shaders are all strong. Remaining P1 polish opportunities center on darkening the helmet iron to match the concept's gunmetal tone and cleaning up the pale temple slivers beside the brows, softening the boxy beard side shelves and chunky macro fur cards, matching arm skin weathering to the face, and strengthening cast grounding shadows on the bright Marmoreal board."
+}

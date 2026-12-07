@@ -1,0 +1,79 @@
+{
+  "critic": "blind-opus-v23",
+  "model": "claude-opus-5-5-high",
+  "version": "V23.1",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.1,
+  "scores": {
+    "silhouette_proportions_vs_concept": 7.6,
+    "face_eyes_hair_beard": 7.0,
+    "materials_pbr_metal_fur_chainmail_leather": 6.8,
+    "weapons_shield_grips_hands": 7.5,
+    "poses_360_vfx_cpd": 6.0,
+    "marmoreal_board_55deg_readability": 7.8
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "plate": "06_ue5_combat_poses_sheet",
+      "description": "DeathSettle pose is broken. A 3x crop of the panel shows: (a) the sword blade crosses diagonally in front of the face and its tip runs into the helmet and face (blade-through-head clipping); (b) torn whitish-grey geometry shards stick out at the groin and right knee where the trousers collapse; (c) the head is cranked about 70 degrees sideways on a hyper-bent neck. This is a final-hold pose that players see on the board, so it ships the clip and the collapsed mesh."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plate": "01_ue5_three_skins_lineup / 04_ue5_barechampion_back_360 / 09_marmoreal_board_55deg_wide",
+      "description": "The chainmail does not read as riveted iron rings the way the concept's dark ring texture does. At hero distance it shows as a horizontally striped, corrugated tiled normal (knit-fabric look). On plate 04 it looks like a flat light-grey cloth. On the 55-degree board it turns into a dark navy or black cloth tunic. Its value and metalness change with the lighting setup."
+    },
+    {
+      "id": "P1-2",
+      "plate": "02_ue5_warking_face_helmet_macro / 03_ue5_barechampion_face_hair_macro",
+      "description": "The beard is one sculpted block with a hard upper edge that starts right under the nose. The mouth and moustache never separate, so the beard looks pasted on like a mask. The braids are good, but the beard mass lacks breakup and strand-level alpha."
+    },
+    {
+      "id": "P1-3",
+      "plate": "03_ue5_barechampion_face_hair_macro / 04_ue5_barechampion_back_360",
+      "description": "The BareChampion scalp hair is a stiff slicked-back shell with painted stripes. It has a hard hairline, an odd shaved patch at the temples, and chunky plastic-looking strands at the back. It falls well short of the soft, swept-back red hair in the face reference."
+    },
+    {
+      "id": "P1-4",
+      "plate": "04_ue5_barechampion_back_360",
+      "description": "The shield's iron rim renders near-white and almost unlit from behind. Its value does not match the dark worn iron of the concept or the rim's look on the other plates."
+    },
+    {
+      "id": "P1-5",
+      "plate": "01_ue5_three_skins_lineup / 08_ue5_360_turntable_sheet",
+      "description": "The fur mantle is narrower and flatter than the concept's huge layered fur collar, which projects well past the shoulders with sculpted leaf-tuft clumps. In the renders it reads as a painted texture on a thin shell, with little tuft parallax in macro."
+    },
+    {
+      "id": "P1-6",
+      "plate": "05_ue5_weapons_grips_macro",
+      "description": "Both hands look smooth and rubbery, with soft knuckles and no visible nail or tendon definition. On the shield grip the thumb barely reads and the fist looks melted into the boss cavity. Contact with the sword grip is credible, but the hands are not AAA close-up quality."
+    },
+    {
+      "id": "P1-7",
+      "plate": "06_ue5_combat_poses_sheet",
+      "description": "LungeAttack reads as a stiff stride with the sword held horizontally at chest height. There is no committed thrust line, weight shift or torso twist, and the sword fist sits tight against the beard."
+    },
+    {
+      "id": "P1-8",
+      "plate": "07_ue5_cpd_hittint_dissolve",
+      "description": "HitTint is only a weak red rim and fill that is hard to tell apart from the warm key light. Ash Dissolve reads more as a molten-lava burn than grey ash. It works, but the wording and the visual do not quite match."
+    },
+    {
+      "id": "P1-9",
+      "plate": "02_ue5_warking_face_helmet_macro / 03_ue5_barechampion_face_hair_macro",
+      "description": "The skin is somewhat over-saturated orange. The eyes are slightly small and set back under the brow; they are acceptable, but the eyes in the neutral face reference read colder and clearer."
+    }
+  ],
+  "strengths": [
+    "The WarKing skin matches the concept's identity closely: nasal helmet with gold Celtic bands, red braided beard with gold beads, dragon-head penannular brooch, cross strap, round boss buckle and full-length fur cloak.",
+    "The 360 turntable silhouette is clean and matches the back concept: a long fur cloak from shoulders to calves, the shield on the left and the sword on the right, with no floating props.",
+    "The three skins are clearly distinct (BareChampion, WarKing, a frost or silver variant with grey fur and blue trousers) while keeping a consistent body and gear layout.",
+    "The sword is well detailed: gold crossguard with Celtic knot engraving, knotwork fuller and a disc pommel. The right hand wraps the grip convincingly.",
+    "The shield uses a correct Viking center grip through the boss hole, with plank grain, rivets and back battens.",
+    "On the 55-degree Marmoreal board, the helmet dome, fur mantle, red beard and round shield read instantly at gameplay distance. The figures separate well from the busy board art, and the bases sit correctly on the spaces.",
+    "The Ash Dissolve VFX has a nice glowing edge front, embers and a scorch decal on the base, and it reads on the board."
+  ],
+  "summary": "V23.1 Beowulf is a solid, recognisable miniature that tracks the concept well in silhouette, gear identity and board readability. It is mid-tier AA game quality, not AAA. It fails because the DeathSettle combat pose is broken: the sword tip clips into the helmet and face, the collapsed trouser mesh tears into shards at the groin and knee, and the neck is hyper-bent. Without that defect it would score about 7.5. It still misses 8.0 on materials: the chainmail reads as striped knit or navy cloth instead of iron rings and changes value between lighting rigs. The beard is mask-like, the BareChampion hair is a stiff shell, the fur mantle is flatter than the concept, and the hands are rubbery. Fix the DeathSettle pose and meshes first, then rebuild the chainmail material for a stable, dark iron ring read, and break up the beard and hair."
+}

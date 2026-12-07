@@ -1,0 +1,43 @@
+{
+  "critic": "blind-opus-v30",
+  "model": "Claude Opus (blind pixels-only audit, 4 concept refs + 10 UE 5.9 plates)",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.4,
+  "subscores": {
+    "silhouette_and_concept_fidelity": 7.8,
+    "face_eyes_beard_hair": 6.7,
+    "materials_and_pbr": 7.1,
+    "weapons_and_hand_grips": 7.3,
+    "combat_poses_and_cpd": 7.8,
+    "board_readability_55deg": 8.0
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    "Plate 02 (WarKing macro): bear-fur mantle reads as crumpled foil/paper rather than fur. Alpha-less opaque shards and jagged spikes stick out of the mantle silhouette (right shoulder edge, lower front edge), and the clumps have no strand breakup or soft edge. The concept's layered leaf-tuft fur is only matched at mid-distance (plates 01/08), not in macro.",
+    "Plate 03/04 + board crop M22 (BareChampion): hair crown is a hard, clay-like shell with a combed streak texture. Card ends show as a spiky fringe at the temples, and the back of the head (plate 04) is a fuzzy lump. It does not read as hair against the neutral-face reference, and there is a pale patch at the temple in the 55-deg crop.",
+    "Plates 02/03: the braided beard is one dense sculpted mass with a hard cutoff line against the cheeks. The mustache covers the mouth completely, so the lower face loses expression. The braids and beads read well, but the beard volume looks pasted on rather than grown.",
+    "Plates 01/05/07: skin tone mismatch. The forearms and biceps are a saturated orange-bronze, while the face is a paler pink. Arm skin also has low SSS and pore detail compared with the face.",
+    "Plate 05: both hands are smooth, slightly bloated 'mitten' forms with weak knuckle, tendon and nail definition. The sword fist wraps correctly, and the shield hand does sit inside the hollow boss around the center bar. But the finger wrap around the bar is ambiguous from this angle, and the anatomy is below AAA hero-macro quality.",
+    "Plates 02/03/05: leather straps, belt and bracers have a uniform plastic sheen and saturated orange albedo, with little wear, edge darkening or grain variation compared with the concept's worn leather.",
+    "Board plate 09 / crop M17 (WarKing Idle at 55 deg): the shield is held low and nearly horizontal across the shins, unlike the upright side-carry in the Idle plate (06) and the concept. At 55 deg the rim crosses the right leg and reads as a possible interpenetration. Even if it is only occlusion, it muddies the lower silhouette."
+  ],
+  "p2_defects": [
+    "Plates 04/08: the shield's iron rim has a noisy granite-like grey texture rather than forged iron with rivets.",
+    "Plate 08 180-deg: the area under the helmet's rear edge is very dark and featureless. There is no visible hair or neck transition behind the helmet.",
+    "Plate 01: the frost/white skin is legible, but its chainmail and cloak share very similar values, so the skin reads slightly flatter than the bronze War King skin.",
+    "Plate 06 DeathSettle: the sword tip rests right at the plinth top surface. Contact is plausible at this resolution, but a closer frame would confirm there is no penetration.",
+    "Plate 07 Ash Dissolve: the dissolve works and has ember particles and a charred rim. The surviving upper body hovers fully above the plinth, so a slight crumple or slump would sell it better.",
+    "Board plate 09: the figures are a touch dark against the very bright board art. A small rim/fill boost would help separation at 55 deg."
+  ],
+  "strengths": [
+    "Strong overall concept fidelity: nasal helmet with gilded bands, penannular bronze brooch, Celtic-trimmed hauberk sleeves and hem, disc-buckle belt with hanging gold-chaped straps, cross-strap baldric, fur-cuffed wrapped boots, wool trousers, round planked shield with boss, Celtic-pommel sword.",
+    "Chainmail is excellent: a crisp ring pattern with correct metallic response that holds up in macro and at board scale.",
+    "The sword is high quality: brushed blade with patterned fuller, interlace-engraved gilded crossguard, wrapped grip and disc pommel.",
+    "Shield wood planks, iron boss and the hollow-boss center-grip construction are physically plausible. The hand passes through the boss opening around the bar.",
+    "Eyes are believable (blue irises, specular catch-lights, readable brow furrow), and the face matches the neutral-face reference structure.",
+    "All three skins (BareChampion, WarKing, Frost) are distinct and coherent. Silhouettes stay clean across the full 360 turntable with no floating parts.",
+    "Combat pose set reads clearly (Idle, Lunge, Block, Death kneel, Victory). HitTint is a clean full-body red tint, and the Ash Dissolve shader shows a working burn edge with particles.",
+    "On the Marmoreal board at 55 deg every figure is identifiable at a glance: helmet, fur mantle, sword and shield stay legible, and no plinth sinks into or floats above the board."
+  ],
+  "summary": "Blind pixels-only verdict: FAIL at 7.4/10 with 0 P0 defects. I saw no definite mesh clipping, floating parts, missing textures or broken shaders. The figure matches the concept closely in silhouette, kit and hard-surface detail. Chainmail, sword, shield and helmet are near-AAA, and board readability at 55 deg is solid (8.0). The score is held below the 8.0 bar by the organic and soft materials. The fur mantle reads as crumpled foil with opaque shards in macro. The bare hair crown is a clay-like shell with a spiky card fringe. The beard is a solid pasted-on mass with a hard cheek boundary. Arm skin is orange and mismatched with the face. Hands are low-definition mittens, and leather is uniformly plastic. The board Idle pose carries the shield horizontally across the shins and reads as possible leg interpenetration. Fixing fur alpha/strand breakup, hair cards, the beard blend, skin tone unification and hand detail would plausibly lift this to 8.0-8.5."
+}

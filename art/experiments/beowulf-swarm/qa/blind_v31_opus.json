@@ -1,0 +1,45 @@
+{
+  "critic": "blind-opus-v31",
+  "model": "Claude Opus (swarm worker, blind pixels-only protocol)",
+  "protocol": "100% blind: only the 4 concept PNGs and 10 UE 5.9 render PNGs were inspected (plus local enlargements cropped from plates 04 and 06). No scripts, logs, JSON, blends or prior audits were read.",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.6,
+  "subscores": {
+    "silhouette_and_concept_fidelity": 7.8,
+    "face_eyes_beard_hair": 7.0,
+    "materials_and_pbr": 7.6,
+    "weapons_and_hand_grips": 7.7,
+    "combat_poses_and_cpd": 7.6,
+    "board_readability_55deg": 7.8
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    "Bare-champion hair (plates 03, 04): the crown reads as a solid fuzzy shell or fur cap. It has a hard, slightly aliased outer silhouette, no separated strand clumps or card layering, and a blunt cut-off at the nape. From behind (04) it looks like a fur hat, not the swept-back hair in neutral_face_front.png.",
+    "Beard (plates 02, 03): the volume and braids/beads match the concept, but the beard reads as one dense block with a flat, low-frequency painted texture. Edge breakup is weak and there is a dark wedge where it meets the jaw near the ears, so it looks pasted onto the face.",
+    "Bear-fur mantle and cloak (02, 08, 10): the concept shows a big, sculpted collar of layered tufts. The render has a thinner, flatter mantle made of orange alpha-card fur with visible card stacking. Around the back (08, 135-225 deg) the cloak is a dark, low-contrast mass. Collar volume and highlight breakup are clearly below the concept.",
+    "LungeAttack (06, enlarged): the sword hand is pulled up to the face. The gold crossguard sits in or right against the beard and mouth, which reads as possible hilt-beard interpenetration from this camera. The pose also reads more as a high guard than a lunge or thrust.",
+    "DeathSettle (06, enlarged): the trailing kneeling shin and boot plus the cloak hem stick out past the plinth's left edge and seem to hang in air off the base. Plinth clearance is not clean. The sword tip rests right on the plinth top.",
+    "Skin and eyes (02, 03): skin shading is fairly flat and painted, with little subsurface warmth or pore-level breakup compared with the neutral face reference. The irises are a saturated, uniform blue and lack wet-eye specular and limbal depth, so the face reads AA game, not AAA.",
+    "Board 55-deg (09, 10): from the top-down camera the sword blades reflect the dark environment and read as dark blue-black slabs. On the bright Marmoreal board the chainmail and figure overall read dark and low-key, so the weapons lose their silhouette pop."
+  ],
+  "p2_defects": [
+    "Small dark notches or pinch artifacts on top of both chainmail shoulders at the sleeve seam (04, back view).",
+    "Shield iron rim has a noisy, serrated, crunchy edge in the back view (04).",
+    "Sword crossguard end caps look slightly faceted or low-poly in the macro (05 left). The sword-hand fingers do not fully close, so slivers of the grip show between them.",
+    "The shield center-grip bar runs a long way diagonally across the planks past the boss hollow (05 right). Readable, but heavier than a historical Viking grip. The fingers look slightly sausage-like.",
+    "The basalt plinth is a light, uniform grey with fine noise. The concept plinth is darker and more stony with a defined bevel.",
+    "Wool trousers are hardly visible or readable in any plate (concept shows grey-green wool with folds).",
+    "Board scale: the figures and bases fill almost the whole space circle, leaving little board visible around each figure."
+  ],
+  "strengths": [
+    "Costume matches the concept front/side/back well: Celtic-trim hauberk, crossbody baldric, belt with large gold roundel buckle, belt-end strap tips, penannular brooch, leather bracers, cross-wrapped boots, nasal helmet with gilded bands, round planked shield with iron boss and rim.",
+    "Chainmail is the best material: a crisp, consistently scaled ring normal and tiling that reads at macro, full-body and board distance.",
+    "Three skins (01) are clearly different and readable at a glance: Bare Champion, War-King with brown bear fur, and the frost/white-fur variant with silver hardware.",
+    "Helmet fit (02) is believable. The nasal bar sits on the nose, the brow band follows the head and the beard comes out naturally under the cheek line.",
+    "Shield center grip (05 right) is built correctly: a hollow boss with interior depth, the hand inside the cavity, fingers wrapped around a real grip bar, no visible clipping into the boss.",
+    "CPD effects work: HitTint (07 left) is an even, full-body red tint, and the Ash Dissolve (07 right, 10) has a clean burning ember edge, ash particles and a scorch decal, with no broken shader pixels.",
+    "Pose set (06) has five distinct, readable silhouettes. DefenseBlock and Victory read especially well.",
+    "Board readability (09, 10): the helmet, beard, fur collar, buckle and shield read clearly at 55 deg. In the 2x crops nothing clips through the base and the skins tell apart."
+  ],
+  "summary": "Blind pixels-only audit of Beowulf in UE 5.9: FAIL at 7.6/10 on the AAA scale, with 0 P0, 7 P1 and 7 P2 defects. The figure matches the concept closely on costume and props. Chainmail, the shield center grip, helmet fit, the three skin variants and the CPD HitTint/Ash Dissolve are all solid and shippable. I found no ship-blocking geometry breakage, floating parts or broken shaders. What keeps it below the 8.0 bar is the organic and hero-detail work. The bare hair reads as a fur cap without card structure. The beard is a flat-textured block. The bear-fur mantle is thinner and flatter than the sculpted concept collar. Skin and eyes are AA-level. The lunge has a possible hilt-beard overlap, the DeathSettle boot and cloak hang off the plinth edge, and the sword blades read dark on the 55-deg board. Fixing hair cards, beard and fur volume, plus the two pose clearances, would likely push it to about 8.2-8.5."
+}

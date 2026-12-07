@@ -1,0 +1,42 @@
+{
+  "critic": "blind-opus-v32",
+  "model": "Claude Opus (Antigravity swarm worker), blind pixels-only protocol",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.4,
+  "subscores": {
+    "silhouette_and_concept_fidelity": 7.8,
+    "face_eyes_beard_hair": 6.8,
+    "materials_and_pbr": 7.4,
+    "weapons_and_hand_grips": 7.3,
+    "combat_poses_and_cpd": 7.4,
+    "board_readability_55deg": 7.6
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    "Face (02, 03): the skin is pale, waxy and smooth, with almost no pores, freckles or ageing wrinkles. It does not match the ruddy, weathered neutral_face_front reference, so the face reads younger and plastic. The eyes are small, very saturated blue dots with little sclera or wet-line definition and look slightly 'glowing'.",
+    "BareChampion hair (03): the hairline is a hard edge of spiky card tips. Dark, near-black strands sit at the temples and behind the ears and do not match the copper albedo. From the back (04) the crown reads as a blocky hair 'cap' rather than layered cards.",
+    "Beard (02, 03): it reads as one dense, solid-volume blob with a painted strand texture and lacks breakup or flyaway cards at the silhouette. The braids and bronze beads are good.",
+    "Bear-fur mantle (02, 10, DeathSettle in 06): the macro shows stretched or smeared strand streaks and hard planar card edges instead of the layered tufts in the concept. Small black holes or specks are visible in the mantle in 10 (Idle, Lunge and Ash crops) and in the DeathSettle panel.",
+    "Hands (05): the hand albedo is a pale pink and does not match the tanned, freckled forearm, so a skin-tone seam shows at the bracer. Knuckle, tendon and nail definition is soft, and the sword-hand fingers look sausage-like with visible gaps. Both grips read correctly.",
+    "DeathSettle (06): the trailing leg's boot sticks out past the plinth edge and hangs in mid-air above floor level instead of resting on the base. Nothing clips, but the settle on the base is not clean.",
+    "LungeAttack (06): the pose reads as a mild step with the sword raised rather than a committed lunge. The weight shift and torso twist are weak, and the end of the cloak curls into a lump at knee height.",
+    "Board at 55 deg (09, 10): from above, the WarKing mantle reads as a large round 'life-buoy' ring that swallows the neck and partly the helmet. In the BareChampion pose the shield is held edge-on to the camera and reads as a stick-and-ball (mace-like) shape rather than a round shield."
+  ],
+  "p2_defects": [
+    "Shield rim (04, 05): the iron rim has a noisy, serrated silhouette and grainy albedo up close.",
+    "Chainmail (04, 08): the tiling is uniform with little variation across the back panel, which looks slightly flat at 360 deg.",
+    "Victory Salute (06): the raised sword is modest. A higher, more triumphant arm and chest line would sell the moment better.",
+    "Studio lineup and turntable lighting (01, 08): the lighting is quite dark, so the lower legs and inner cloak lose readability against the backdrop.",
+    "The shield plank orientation changes between plates (vertical in 08, diagonal in 06 and 09). This is acceptable as rotation but is worth checking for consistency with the concept, which shows vertical planks."
+  ],
+  "strengths": [
+    "The overall costume breakdown matches the concept: the nasal helmet with gilded crest bands, the fur mantle over a long cloak, the short-sleeve hauberk with knotwork hems, the cross-strap and round bronze belt buckle, the strap tongues and the cross-wrapped boots with fur cuffs.",
+    "Three distinct skins (BareChampion, WarKing, Frost/silver) read clearly with coherent palettes. The Frost variant (white fur, silver helmet, grey beard) is especially convincing.",
+    "The shield is a believable Viking center-grip design: a hollow boss with the hand inside, a wooden grip bar across the back and riveted battens. Its construction is visible in 04 and 05.",
+    "The sword is well detailed: a fullered blade with knotwork etching, a gilded engraved crossguard, a wrapped grip and a disc pommel. The hand wraps the grip with no visible interpenetration.",
+    "The CPD effects work. HitTint applies a clean full-body red tint with rim emphasis. Ash Dissolve shows a convincing ember edge, debris particles and a scorch decal on the plinth with no shader breakage.",
+    "There is no visible mesh clipping, detached parts or missing textures across the 360 deg turntable, the lineup or the macros. The figure sits correctly on its basalt two-step plinth.",
+    "On the Marmoreal board, the figures are well scaled to the spaces and read as distinct heroes, with clear color separation from the pastel board."
+  ],
+  "summary": "Beowulf is a solid AA mid-tier build that follows the concept closely in costume layout, weapons and skins, and it shows no ship-blocking geometry or shader faults (0 P0). It falls short of the AAA/AA+ bar (overall 7.4 < 8.0) for four reasons. The face is waxy and under-detailed against the reference, with small saturated eyes. The bare-head hair and the beard read as solid card blobs. The bear-fur mantle shows streaky card texturing with small black holes. The hands carry a skin-tone seam and soft anatomy. The poses also need work: LungeAttack is weak, and in DeathSettle the trailing boot overhangs the plinth in mid-air. At board view the mantle reads as an oversized ring, and the edge-on shield in the BareChampion pose reads as a stick. Verdict: FAIL on score. Fix the face/skin shader, hair and beard cards, the mantle alpha holes, the hand albedo match, the DeathSettle foot and the Lunge pose to reach PASS."
+}

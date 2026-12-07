@@ -1,0 +1,91 @@
+{
+  "critic_model": "blind-opus-v16 (Claude Opus, blind pixels-only AD audit)",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.1,
+  "scores": {
+    "silhouette_proportions": 7.6,
+    "face_hair_beard": 6.4,
+    "helmet_fidelity": 6.6,
+    "armor_chainmail_harness": 7.3,
+    "fur_cloak_torc": 7.0,
+    "weapons_grips_hands": 7.2,
+    "materials_skins_cpd": 7.3,
+    "poses_board_readability": 7.8
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "plate": "03_ue5_barechampion_face_hair_macro.png (also 01, 10 BareChampion crop)",
+      "issue": "BareChampion hairline is broken: pale/white scalp-cap bands show at both temples and along the forehead between the hair clumps and skin, so the hair reads as a detached helmet-like wig shell. Stray dark clump tips poke out of the crown. Hair is a darker crimson than the bright orange beard, so they read as two different assets. Far from the soft, natural hairline of neutral_face_front.png.",
+      "fix": "Shrink-wrap the hair cap to the scalp and seat it 1-2 mm below the skin at the temples. Paint the hairline transition (scalp albedo darkened to hair colour plus alpha-card fringe or groom wisps). Delete the stray crown fragments. Unify hair and beard hue and value to the concept's auburn."
+    },
+    {
+      "id": "P0-2",
+      "plate": "02_ue5_warking_face_helmet_macro.png (also 08 at 135/180/225 deg, 01 GrendelBane)",
+      "issue": "The spangenhelm's cheek guards and neck guard render as blown-out flat white/pale grey planes with no steel breakup, no rivets and no bronze filigree trim. In the hero macro they read as missing or unlit material slabs framing the face. The concept has dark steel guards edged with Celtic bronze.",
+      "fix": "Assign the helmet steel material (roughness 0.35-0.5, darker albedo, wear and edge masks) to the cheek and neck-guard meshes. Check normals and the inner-face material slot. Add a bronze Celtic edge band and rivets to match the brow band. Re-verify under the board key light so they don't clip to white."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plate": "02, 06, 07",
+      "issue": "In the macro, the bear-pelt cloak reads as faceted low-poly sheets with a stretched procedural noise albedo ('crumpled copper foil'). It has jagged polygonal hem edges and none of the concept's layered tuft/lock sculpt. It reads well on the 08 turntable and on the board, but not up close.",
+      "fix": "Bake the layered tuft sculpt into normal and AO maps, or add tuft cards. Replace the noise albedo with a fur-lock texture that has root-to-tip value variation, and soften the hem silhouette."
+    },
+    {
+      "id": "P1-2",
+      "plate": "01, 02, 03, 04, 08",
+      "issue": "The chainmail reads as bright, clean silver/light grey with a uniform tiled pattern. The concept has dark blackened iron 4-in-1 rings with strong cavity darkness. The tiling is visible on the large flat hauberk areas.",
+      "fix": "Darken the ring albedo, raise cavity AO contrast, add grime and oil variation, and break the tiling with a macro variation mask."
+    },
+    {
+      "id": "P1-3",
+      "plate": "01, 09, 10",
+      "issue": "Sword blades read nearly black or dark blue in the lineup and on the board. The concept has a bright pattern-welded steel blade with a fuller. The fuller engraving shows only in the 05 macro.",
+      "fix": "Lower blade roughness slightly and raise its albedo and spec. Check the reflection capture so the blade picks up the environment, and strengthen the contrast of the fuller."
+    },
+    {
+      "id": "P1-4",
+      "plate": "05_ue5_weapons_grips_macro.png",
+      "issue": "Hands look rubbery and smooth, with sausage-like fingers, no knuckle or nail definition and weak tendon read. The right index finger pushes into the crossguard underside. The grip-bar wood texture on the shield is stretched and low-res.",
+      "fix": "Add knuckle, nail and crease normal detail and a skin micro-normal. Offset the index finger off the guard. Re-UV the grip bar and use a straight-grain texture."
+    },
+    {
+      "id": "P1-5",
+      "plate": "01, 02, 03, 06",
+      "issue": "Overall saturation is pushed: the beard and fur cloak are a hot traffic-cone orange compared with the concept's muted auburn and brown, so the miniature reads toy-like. The skin is a little waxy and lacks the pores and freckles of the reference face.",
+      "fix": "Pull the beard and fur hue toward the concept's auburn and brown (lower saturation by about 20-25%). Add skin pore detail and subsurface tuning from the neutral-face reference."
+    },
+    {
+      "id": "P1-6",
+      "plate": "06_ue5_combat_poses_sheet.png (DefenseBlock, DeathSettle)",
+      "issue": "In DefenseBlock, the sword blade appears to pass behind or through the shield rim and reads like a spike sticking out of the shield. In DeathSettle, the horizontal blade extends well beyond the pedestal footprint, and the trailing leg and boot nearly leave the base.",
+      "fix": "Re-key the sword-hand rotation in DefenseBlock so the blade clears the shield. Shorten the DeathSettle sword's reach or angle it down onto the base."
+    },
+    {
+      "id": "P1-7",
+      "plate": "10_ue5 crops (WarKing LungeAttack), 09",
+      "issue": "From the 55 deg board camera, the fur collar in LungeAttack swallows the head: the face and beard are almost hidden and only the helmet top reads, which weakens hero identity on the board.",
+      "fix": "Tilt the head up and forward in the lunge, or flatten the collar volume in that pose so the beard and face read from above."
+    }
+  ],
+  "p2_nits": [
+    "The GrendelBane white pelt reads more like a snow-bear than a wolf: it lacks the wolf-head/muzzle cue on the shoulder and the grey-banded agouti fur.",
+    "The torc is styled as a penannular brooch with a pin. It reads fine, but the concept's twisted torc with animal-head terminals sits higher on the chest.",
+    "Grey trousers have an odd glossy sheen in the 04 back view; wool should be fully rough.",
+    "The fur boot cuffs look crusty and flat in the 04 back view.",
+    "The stone pedestal is smooth and lacks the concept's subtle carved surface pattern.",
+    "Belt-strap tips and Celtic trim bands are slightly soft at board distance; consider a little more value contrast."
+  ],
+  "strengths": [
+    "The overall silhouette and kit match the concept closely: spangenhelm with cross bands, braided beard with gold rings, torc and brooch, baldric, studded belt with a round boss, hauberk with a Celtic hem, cross-gartered boots, and a round planked shield with an iron boss and rim.",
+    "The 360 back view of the cloak (08) is strong: the layered bear-pelt capelet and long hem read like the concept's back plate.",
+    "The three skins are clearly distinct and read instantly: BareChampion with no helmet or cloak, WarKing in brown bear pelt, GrendelBane in white pelt with steel tones.",
+    "The CPD HitTint and AshDissolve read well: a warm hit tint, and a dissolve with an ember edge and particles.",
+    "The shield's back side has a real center grip, an iron boss collar with rivets, and plank seams, and the hand sits in the boss cavity correctly.",
+    "The five combat poses are dynamic and mostly grounded on the pedestal; Idle and Victory read heroically.",
+    "Board readability at 55 deg is good: the bases sit cleanly in their spaces, and the helmet cross, beard, fur collar and shield read at 2x crops."
+  ],
+  "summary": "Beowulf is a solid, concept-faithful AA miniature. The kit, silhouette, 360 cloak, three distinct skins, CPD effects and board readability all land. It is not AAA-ship-ready. Two blockers remain: (1) the BareChampion hairline shows a pale scalp-cap band at the temples and forehead, and the hair reads as a detached wig; (2) the helmet cheek and neck guards render as flat blown-out white slabs with no steel or bronze filigree. On top of that, the cloak macro reads as faceted noise-textured sheets, the chainmail is too bright and clean against the blackened-iron concept, the blades go near-black on the board, the hands are rubbery, and saturation is pushed toward toy orange. Overall 7.1/10 with 2 P0 = FAIL."
+}

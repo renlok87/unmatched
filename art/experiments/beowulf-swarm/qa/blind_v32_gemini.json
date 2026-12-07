@@ -1,0 +1,77 @@
+{
+  "critic": "blind-gemini-v32",
+  "model": "Gemini",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.8,
+  "subscores": {
+    "silhouette_and_concept_fidelity": 8.4,
+    "face_eyes_beard_hair": 6.8,
+    "materials_and_pbr": 8.2,
+    "weapons_and_hand_grips": 8.9,
+    "combat_poses_and_cpd": 7.0,
+    "board_readability_55deg": 7.9
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "category": "combat_poses_and_cpd",
+      "plate": "06_ue5_combat_poses_sheet.png (Panel 4: Death Settle)",
+      "description": "Severe sword-to-body interpenetration in Death Settle pose: the broadsword held in the right hand angles inward across the front of the body and clips straight into the lower chainmail hauberk and inner left thigh, burying roughly two-thirds of the blade inside the mesh with no blade tip visible."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "category": "face_eyes_beard_hair",
+      "plate": "10_marmoreal_board_55deg_2x_crops.png (BareChampion M22), 09_marmoreal_board_55deg_wide.png, 03_ue5_barechampion_face_hair_macro.png",
+      "description": "BareChampion hair coverage and hairline defects: a visible peach scalp poke-through / bald patch appears on the upper-right crown of the hair directly facing the 55-degree gameplay camera, accompanied by a dark separation gap near the left ear/temple and coarse, sawtooth-jagged card/mesh cutouts along the entire forehead hairline in macro."
+    },
+    {
+      "id": "P1-2",
+      "category": "silhouette_and_concept_fidelity",
+      "plate": "03_ue5_barechampion_face_hair_macro.png, 04_ue5_barechampion_back_360.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "description": "Truncated diagonal baldric strap exposed on BareChampion: when the bear-fur cloak is removed, the top ends of the diagonal chest leather strap terminate abruptly and fold/clip into the chainmail on the front right collarbone and back upper shoulder blade instead of wrapping continuously across the shoulder. Also note the diagonal strap orientation is mirrored left-to-right compared to beowulf-front.png."
+    },
+    {
+      "id": "P1-3",
+      "category": "face_eyes_beard_hair",
+      "plate": "02_ue5_warking_face_helmet_macro.png, 03_ue5_barechampion_face_hair_macro.png",
+      "description": "Synthetic eye and cheek-beard transition in macro: irises are overly bright/saturated royal blue against stark white sclera with thin upper-eyelid AO compared to neutral_face_front.png; skin highlights look slightly waxy/hot; and on BareChampion the upper beard edge forms an abrupt, jagged stepped ledge against smooth cheek skin with no stubble blend."
+    },
+    {
+      "id": "P1-4",
+      "category": "materials_and_pbr",
+      "plate": "02_ue5_warking_face_helmet_macro.png, 08_ue5_360_turntable_sheet.png",
+      "description": "Bear-fur cloak macro texture/geometry reads somewhat stiff and clay-clumped with dark shadowed creases in close-up compared to the softer layered fibrous fur in the concept plates, though it holds up better at 55-degree board distance."
+    }
+  ],
+  "p2_defects": [
+    {
+      "id": "P2-1",
+      "category": "materials_and_pbr",
+      "plate": "01_ue5_three_skins_lineup.png",
+      "description": "Bare arm skin tone across all three variants (especially WhiteBear) reads slightly saturated/warm-orange with minor smoothness on the biceps under studio lighting."
+    },
+    {
+      "id": "P2-2",
+      "category": "silhouette_and_concept_fidelity",
+      "plate": "02_ue5_warking_face_helmet_macro.png",
+      "description": "Penannular chest brooch includes a prominent straight diagonal pin bar across the front of the ring, whereas beowulf-front.png depicts a thicker open torc-like beast-head ring without a projecting pin."
+    },
+    {
+      "id": "P2-3",
+      "category": "combat_poses_and_cpd",
+      "plate": "07_ue5_cpd_hittint_dissolve.png",
+      "description": "During mid-Ash Dissolve (0.38), the exposed inner wall geometry beneath the eroding chainmail hem and lower trousers creates slightly busy internal fragments, though the overall shader and ember edge remain clean."
+    }
+  ],
+  "strengths": [
+    "Excellent overall WarKing silhouette, proportions, carved double-tier basalt plinth, helmet geometry, chainmail knotwork trim, belt medallion/chapes, and boot wrap fidelity against the front/side/back concept plates (01, 08).",
+    "Outstanding weapon and hand grip execution (05): 5 anatomically proportioned fingers with sculpted nails on both hands, crisp sword hilt wrap, and a true Viking center-grip shield with a hollow recessed iron boss and riveted wooden bar with zero outer-boss punch-through.",
+    "Clean 360-degree turnaround coverage on WarKing (08) with no back-of-cloak holes, balanced weight, and clean hem clearance above the plinth.",
+    "Strong combat pose set for Idle Guard, Lunge Attack, Defense Block (shield clears chest/beard cleanly), and Victory Salute, with well-grounded plinth contact across poses (06).",
+    "Clean, legible UE5 CPD HitTint (isolated from the stone plinth) and Ash Dissolve effects with glowing ember margins, floating ash particles, and plinth scorch shadow (07, 09, 10).",
+    "Strong 55-degree Marmoreal board readability (09, 10): silhouette contrast against pastel marble tiles, circular node fit, and immediate distinction among skins and combat/dissolve states."
+  ],
+  "summary": "FAIL (7.8/10, 1 P0). The WarKing silhouette, PBR material separation, weapon/center-grip shield anatomy, 360-degree cloak drape, CPD HitTint/Ash Dissolve shaders, and 55-degree Marmoreal board contrast are very strong and close to commercial AA+/AAA quality. However, the asset is blocked from passing by a clear P0 mesh interpenetration in Death Settle (06 panel 4), where two-thirds of the broadsword blade plunges directly into the lower chainmail hauberk and inner left thigh. In addition, BareChampion requires P1 cleanup for a visible crown scalp poke-through / ear gap in the 55-degree board view (10), sawtooth forehead hairline and hard beard-cheek ledge (03), truncated baldric strap ends over bare shoulders (03, 04), and overly saturated royal-blue macro eyes."
+}

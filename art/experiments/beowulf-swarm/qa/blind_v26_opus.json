@@ -1,0 +1,66 @@
+{
+  "auditor": "blind-opus-v26",
+  "model": "claude-opus-5-5-high",
+  "version": "V26",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.4,
+  "subscores": {
+    "silhouette_and_concept_fidelity": 7.8,
+    "face_eyes_hair_beard": 6.6,
+    "materials_pbr_and_skins": 7.2,
+    "weapons_and_hand_grips": 7.6,
+    "poses_grounding_and_cpd_vfx": 7.8,
+    "marmoreal_55deg_board_readability": 7.9
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    {
+      "id": "P1-01",
+      "plate": "04_ue5_barechampion_back_360.png",
+      "description": "Back of the head hair is a smooth skull-cap shell carrying a stretched, stair-stepped streak texture: no strand clumps, cards or nape breakup. It reads as a painted helmet, not as hair. It is the weakest surface on the figure and fails the 360-degree check for the BareChampion skin."
+    },
+    {
+      "id": "P1-02",
+      "plate": "02_ue5_warking_face_helmet_macro.png",
+      "description": "Dark, hard-edged flat shards (mantle collar or inner geometry) stick up on both sides of the beard between the cheek guards and the fur. They read as backfaces or a thin-shell artifact in the hero macro."
+    },
+    {
+      "id": "P1-03",
+      "plate": "02_ue5_warking_face_helmet_macro.png",
+      "description": "In close-up the fur mantle is a smeared, crumpled low-frequency texture with blurry albedo. It lacks the sculpted leaf-tuft clumps of the concept: the turntable distance holds up, the macro does not."
+    },
+    {
+      "id": "P1-04",
+      "plate": "03_ue5_barechampion_face_hair_macro.png",
+      "description": "Beard and scalp hair are solid sculpted masses with painted strand texture and a hard hairline edge. The beard sits on the collar like a separate bib with no soft contact or flyaways. The concept face shows naturally slicked-back strand hair."
+    },
+    {
+      "id": "P1-05",
+      "plate": "01_ue5_three_skins_lineup.png",
+      "description": "The shield boss and rim are flat, untextured chrome or grey (no hammered metal, rivets barely read, no edge wear) next to well-textured wood and chainmail. The concept shows a worn, pitted iron boss and rim."
+    },
+    {
+      "id": "P1-06",
+      "plate": "05_ue5_weapons_grips_macro.png",
+      "description": "The hands are soft, sausage-like forms with no nails, knuckle definition or tendons. The grips are positionally correct but lack the anatomical fidelity expected at macro scale."
+    }
+  ],
+  "p2_notes": [
+    "Head looks slightly small relative to the very broad shoulders and torso, most visibly on the uncloaked BareChampion (plates 01 and 03).",
+    "On the board the BareChampion reads as a dark, low-value chainmail mass; it needs more rim or value separation at 55 degrees (plates 09 and 10).",
+    "The DeathSettle pose reads as a combat kneel rather than a defeat or settle beat. In the 3/4 view the rear boot toe sits close to the plinth rim (plate 06).",
+    "The HitTint is a uniform red wash over the whole figure, weapons included; a fresnel or edge-weighted tint would read as more premium (plate 07).",
+    "From behind (plate 08, 180 degrees) the helmet's rear is a straight cylinder; the concept's knotwork nape band is only faintly present.",
+    "Presentation plates are heavily vignetted and dark, which hides material detail on the lower body and boots."
+  ],
+  "strengths": [
+    "Overall silhouette and costume breakdown closely follow the concept: spangenhelm with gold nasal cross, fur mantle and long cape, mail tunic with knotwork hems, baldric, disc buckle, strap ends with chapes, wrapped boots with fur cuffs.",
+    "The face shows a clear likeness to the neutral face reference: blue eyes, heavy furrowed brow, freckled weathered skin.",
+    "The sword is a high-quality asset: knotwork-etched fuller, gold knotwork crossguard, disc pommel. The sword grip is closed and convincing.",
+    "The center-grip shield construction is correct: boss cut-out, grip bar, back battens, riveted rim.",
+    "The three skins (Bare, WarKing, Winter) are clearly differentiated by palette and fur while keeping one silhouette family.",
+    "The Ash Dissolve VFX reads well: glowing ember edge, ash particles, scorch decal on the plinth. The HitTint state is unambiguous.",
+    "All poses are grounded on the plinth with no visible sinking. The poses read well on the board at 55 degrees and in the 2x crops."
+  ],
+  "summary": "A faithful, well-composed Beowulf: silhouette, costume, sword, shield construction and the three skins are strong, and board readability and CPD VFX are commercially solid. It falls short of the AAA miniature bar on hair and fur: a stretched skull-cap hair shell, solid-mass beard, smeared fur mantle in macro and dark collar shards. Plain shield metals and soft hands add to the gap. With 0 P0 but an overall 7.4/10, the verdict is FAIL; fixing the hair and fur surfaces and the collar artifact would likely push it past 8.0."
+}

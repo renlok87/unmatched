@@ -1,0 +1,38 @@
+{
+  "critic": "blind-gemini-v31",
+  "model": "Gemini",
+  "verdict": "PASS",
+  "overall_score_aaa_scale": 8.6,
+  "subscores": {
+    "silhouette_and_concept_fidelity": 8.7,
+    "face_eyes_beard_hair": 8.0,
+    "materials_and_pbr": 8.3,
+    "weapons_and_hand_grips": 8.8,
+    "combat_poses_and_cpd": 8.9,
+    "board_readability_55deg": 8.8
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    "Macro lip sliver under mustache (02_ue5_warking_face_helmet_macro.png, 03_ue5_barechampion_face_hair_macro.png): A small pink sliver of lip skin peeks asymmetrically out from beneath the mustache on the viewer's left side of the mouth.",
+    "BareChampion beard-to-cheek transition and hair crown fidelity (03_ue5_barechampion_face_hair_macro.png, 04_ue5_barechampion_back_360.png vs neutral_face_front.png): The side beard meets the cheek/jaw skin along a sharp, abrupt ledge below the ears, and the swept-back auburn hair shows coarser clumping, a softly blurred forehead hairline, and a somewhat uniform matte back cap compared to the fine strand separation in neutral_face_front.png.",
+    "Exposed upper baldric fold on BareChampion (03_ue5_barechampion_face_hair_macro.png): Without the fur cloak covering the shoulders, the top end of the diagonal leather chest strap folds over the right collarbone/trapezius with a slightly pinched, abrupt corner against the chainmail.",
+    "Macro hand skin material finish (05_ue5_weapons_grips_macro.png): Compared to the richly weathered facial skin in 02/03, the skin on both hands looks noticeably smoother and slightly waxy with minimal pore/vein breakup and a faint shading crease across the back of the left hand.",
+    "Shadow crush in dark fur and lower boots on studio plates (01_ue5_three_skins_lineup.png, 08_ue5_360_turntable_sheet.png): In rear and 3/4 views (135/180/225 deg) and on the center WarKing's inner legs, dark brown fur cloak folds and shadowed boot leather crush close to black, flattening some fur tuft definition relative to beowulf-back.png."
+  ],
+  "p2_defects": [
+    "Mirrored diagonal chest strap orientation (01_ue5_three_skins_lineup.png, 03_ue5_barechampion_face_hair_macro.png, 04_ue5_barechampion_back_360.png vs beowulf-front.png): The chest baldric runs from character's right shoulder to left hip rather than left shoulder to right hip as drawn in beowulf-front.png.",
+    "Fur cloak shoulder mantle silhouette at 90/180 deg (08_ue5_360_turntable_sheet.png vs beowulf-side.png, beowulf-back.png): The upper fur capelet sits slightly lower/narrower on the shoulders than in the side/back concept plates, and the macro fur tufts (02) appear slightly stiff/matte.",
+    "Beard lower card edge shelf (03_ue5_barechampion_face_hair_macro.png): A faint dark horizontal step/shadow is visible under the central beard locks just above the three bronze braid beads.",
+    "Left bracer clearance and fingernail detail (05_ue5_weapons_grips_macro.png): In the shield center-grip macro, the left leather bracer rim sits very close to the upper iron boss flange, and fingernails are softly defined at extreme macro.",
+    "Tight plinth clearance margins in combat poses (06_ue5_combat_poses_sheet.png): In Death Settle the downward sword tip stops right at/above the front beveled step of the upper plinth tier, and in Lunge Attack the trailing foot sits near the rear plinth edge (both clear the plinth without clipping).",
+    "Board overhead contrast and bright-tile halo (09_marmoreal_board_55deg_wide.png, 10_marmoreal_board_55deg_2x_crops.png): Overhead Marmoreal lighting makes the lower hauberk and trousers quite dark in shadow, and the bright marble circle behind BareChampion creates a faint soft rim halo around the hair."
+  ],
+  "strengths": [
+    "Outstanding silhouette and concept fidelity across WarKing, BareChampion, and FrostReaver (01, 08): stocky warrior stature, Spangenhelm with bronze knotwork, layered bear fur cloak with dragon-head penannular brooch, chainmail hauberk with bronze trim, sun-wheel belt medallion with twin chapes, cross-strapped fur-cuffed boots, and stepped knotwork basalt plinth.",
+    "Strong facial likeness to neutral_face_front.png (02, 03): expressive brow furrow, weathered scars/pores, crisp blue eyes with clean catchlights, clean nasal-guard clearance, and well-proportioned triple-braided beard with engraved bronze rings.",
+    "Exceptional weapons and hand grips (05, 04, 10): 5-fingered right hand wraps cleanly around the leather sword grip below a crisp knotwork bronze crossguard and etched steel blade; left hand reaches cleanly into a genuinely hollow riveted iron boss to wrap 4 fingers + thumb around the wooden center-grip bar with zero pass-through.",
+    "Reliable 5-pose animation set and CPD shaders (06, 07, 10): Idle Guard, Lunge Attack, Defense Block, Death Settle (kneeling knee, cloak, shield, and sword clear the plinth cleanly), and Victory Salute all deform cleanly; HitTint tints only the hero/gear cleanly, and Ash Dissolve burns upward with glowing ember edges and ash sparks over an intact plinth.",
+    "Strong 55-degree Marmoreal tabletop readability (09, 10): crisp miniature scale inside board nodes, clean ground contact shadows, clear pose/skin differentiation, and zero clipping at 2x inspection."
+  ],
+  "summary": "PASS (8.6/10, 0 P0 defects). Beowulf renders in Unreal Engine 5.9 at solid AA+/commercial miniature quality with high fidelity to the four concept sheets. Standout strengths include the mechanical center-grip hollow-boss shield, clean 5-finger sword grip, 5 well-grounded combat poses (including clean Death Settle plinth clearance), reliable HitTint and Ash Dissolve CPD shaders, cohesive 3-skin variants, and crisp 55-degree Marmoreal board readability. Five P1 polish items hold the score from 9.0+: a small asymmetric pink lip sliver under the mustache in macro views, a sharp cheek-beard seam and softer/clumped hair crown on BareChampion, a pinched top shoulder fold on the BareChampion baldric, slightly waxy macro hand skin, and dark shadow crush in the rear fur cloak folds."
+}

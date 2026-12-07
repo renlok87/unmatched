@@ -1,0 +1,86 @@
+{
+  "critic": "blind-opus-v15",
+  "model": "claude-opus-5-5-high",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 6.5,
+  "category_scores": {
+    "silhouette_proportions_vs_concept": 7.4,
+    "face_eyes_expression_hair_beard": 5.6,
+    "helmet_and_ornament_craft": 6.5,
+    "armor_hauberk_straps_boots": 7.3,
+    "fur_cloak_material_and_drape": 5.5,
+    "weapons_and_hand_grips": 6.6,
+    "materials_pbr_lighting_and_skins": 6.2,
+    "combat_poses_and_marmoreal_board_55deg": 7.0
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "plates": ["02_ue5_warking_face_helmet_macro.png", "08_ue5_360_turntable_sheet.png", "01_ue5_three_skins_lineup.png"],
+      "area": "Fur cloak / mantle collar (signature element of the concept)",
+      "description": "In the hero macro the fur mantle reads as flat alpha-card shards with a printed camouflage/bark texture and hard black voids between cards. It has no sculpted, overlapping, leaf-shaped tufts with rounded volume and soft occlusion like front/side/back concept. On the turntable the back cloak is one uniform high-frequency tan noise from neck to calves. It has no separate shoulder-mantle tier over the long cloak (the concept back shows a clear capelet layer with a scalloped hem around the shoulder blades), and the hem is a flat cut, not a lobed fur edge. The Frost skin repeats the problem in white/grey and reads as TV static. At AAA macro distance this is the weakest surface on the figure and does not match the concept's material language.",
+      "exact_visual_fix": "Replace the card fur with sculpted tuft geometry (or a high-res displaced/baked tuft layer). Use leaf-shaped locks 3-6 cm at miniature scale in staggered overlapping rows, with tips pointing down/outward. Bake AO and cavity so the gaps are deep warm brown, not pure black. Split it into two tiers: a mantle collar/capelet down to mid-back with a scalloped lobed hem, and a long cloak under it down to the calves with a lobed hem. Grade the base albedo to the concept's mid chestnut with lighter tips (value ~0.35-0.5, never crushed to 0). Set roughness to ~0.75 with a slight sheen. For Frost, use the same tuft geometry with a blue-grey to white tip gradient instead of noise."
+    },
+    {
+      "id": "P0-2",
+      "plates": ["03_ue5_barechampion_face_hair_macro.png", "04_ue5_barechampion_back_360.png"],
+      "area": "BareChampion hairline, brows, scalp hair and beard cohesion",
+      "description": "The bare-head macro shows a hard stepped hairline: a pale rectangular forehead patch with jagged, decal-like edges where the hair cap ends, and no transition into the skin. The brows are blocky fuzzy painted patches, not hair-strand brows. The scalp hair is a dark maroon solid shell, while the beard is a saturated orange solid mesh with painted grooves, so the two read as different materials and colours. The braids end in plain cylinders. Neutral-face ref and concept both show a natural, slightly receding auburn hairline with fine strand breakup and one consistent hair colour. From the back, the hair is a flat orange block with a hard parting. This plate is a hero-skin face macro, so it fails AAA presentation.",
+      "exact_visual_fix": "Rebuild the hairline as a feathered hair-card fringe (or groom-to-cards) with a soft alpha falloff over 3-5 mm of forehead skin plus a matching scalp-tint mask, and remove the pale rectangle. Replace the brow patches with 2-3 layers of short strand cards that follow the neutral-face brow shape. Unify the scalp, brow and beard albedo to one auburn ramp (base ~#7A3A1C, tips ~#B86A3A) and drop the saturated orange. Add strand-level normal and anisotropic specular to the beard and add flyaway cards at its edges. Taper the braid ends into tufts below the gold rings."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plates": ["02_ue5_warking_face_helmet_macro.png", "08_ue5_360_turntable_sheet.png", "10_marmoreal_board_55deg_2x_crops.png", "09_marmoreal_board_55deg_wide.png"],
+      "area": "Helmet material and cheek/side plates",
+      "description": "The dome is glossy near-black lacquer, not the concept's weathered grey steel with etched panels. At 55 degrees it reflects the sky blue in the two quadrants split by the gold cross, so on the board it reads like insect eyes or goggles. In the macro, the side and cheek plates look flat pale-white and close to unlit. The rear view is a featureless black band below the brow rim, which makes the helmet read as a tall bucket.",
+      "exact_visual_fix": "Set the dome to steel albedo ~0.55 grey, metallic 1, roughness 0.35-0.45, with worn-edge and etched-panel normal/roughness detail like the concept. Clamp the reflection with a local reflection capture or a roughness floor so the dome cannot mirror the sky. Make the cheek/side plates steel with proper shading. Add hair or fur detail and a lower rim under the rear band."
+    },
+    {
+      "id": "P1-2",
+      "plates": ["05_ue5_weapons_grips_macro.png"],
+      "area": "Shield centre grip and hands",
+      "description": "The shield grip is a wavy, branch-like stick that runs diagonally across the boss hole and is riveted at one end only. A Viking centre grip is a straight bar riveted across the boss opening. The hands are wax-smooth with sausage fingers and have almost no knuckle, tendon or nail definition. On the sword hand the index finger sits slightly loose on the grip.",
+      "exact_visual_fix": "Replace the grip with a straight rectangular bar riveted on both sides of the boss opening and centred on it. Re-pose the left hand so all four fingers wrap the bar and the thumb opposes. Add knuckle creases, nail plates and dorsal tendons to the hand sculpt or normal map, and tighten the sword index finger onto the grip."
+    },
+    {
+      "id": "P1-3",
+      "plates": ["09_marmoreal_board_55deg_wide.png", "10_marmoreal_board_55deg_2x_crops.png", "01_ue5_three_skins_lineup.png"],
+      "area": "Chainmail value on board",
+      "description": "Under the board lighting the hauberk falls to near-black, so the grey ring-mail read of the concept is lost and the torso reads as a black blob between the fur and the belt. The Frost skin's tunic and boots are black as well.",
+      "exact_visual_fix": "Raise the mail albedo or specular so it holds a mid-grey value (~0.35-0.45) at 55 degrees. Increase the ring cavity contrast with a larger-scale mail normal that survives the board distance, and give the Frost skin dark-grey rather than black cloth."
+    },
+    {
+      "id": "P1-4",
+      "plates": ["06_ue5_combat_poses_sheet.png"],
+      "area": "Victory Salute and DefenseBlock poses",
+      "description": "In Victory Salute the blade crosses horizontally at mouth/helmet level and appears to cut through the head or beard, and the figure is framed noticeably smaller than the others. In DefenseBlock the sword points backward horizontally past the shield, which reads awkwardly as a guard.",
+      "exact_visual_fix": "Raise the salute so the blade sits clearly above or in front of the helmet with at least 2 cm of clearance, or use a classic hilt-to-face vertical salute. Angle the DefenseBlock sword up and over the shield rim. Match the camera framing across the clips."
+    },
+    {
+      "id": "P1-5",
+      "plates": ["02_ue5_warking_face_helmet_macro.png", "03_ue5_barechampion_face_hair_macro.png", "01_ue5_three_skins_lineup.png"],
+      "area": "Skin shading and face likeness",
+      "description": "The skin is over-saturated orange with low subsurface variation and painted-looking pores. The eyes are small and read narrow under the brow. The face is broader and flatter than the neutral-face ref and has lost its strong brow ridge and weathered forehead lines.",
+      "exact_visual_fix": "Desaturate the skin albedo toward the neutral-face ref (warm beige with red zones on the nose, cheeks and ears) and use a Subsurface Profile with a proper scatter radius. Add forehead creases and crow's feet from the ref, and open the eye aperture slightly."
+    },
+    {
+      "id": "P1-6",
+      "plates": ["01_ue5_three_skins_lineup.png", "04_ue5_barechampion_back_360.png"],
+      "area": "Belt and strap detail fidelity",
+      "description": "The belt lacks the concept's rivet rows, the wrapped double-belt and the triangular gold strap-end tags. The baldric is a plain strip. The bracer wraps are simplified compared with the criss-cross binding on the concept.",
+      "exact_visual_fix": "Add rivet rows and a stitched edge to the belt, add a second wrap belt and the hanging gold strap-ends, and add buckles and rivets to the baldric. Sculpt criss-cross leather binding on the bracers to match the boots."
+    }
+  ],
+  "strengths": [
+    "The overall silhouette and costume layering (helmet, braided beard, fur mantle, short-sleeve hauberk with gold Celtic hems, belt and baldric, baggy trousers, fur-cuffed wrapped boots, round wooden shield, long sword) match the concept front and side.",
+    "Gold ornament craft is strong: the braided cross-guard, the pommel, the twisted serpent torc, the circular belt plaque and the knotwork tunic hems.",
+    "The sword blade has a convincing etched fuller and a clean steel response, and the shield planks, rim rivets and boss read well.",
+    "The boots and fur cuffs from the back are well textured and close to the concept.",
+    "The HitTint red rim and the Ash Dissolve with emissive burning edge and ember particles are clearly readable and game-ready.",
+    "The three skins are clearly distinct at a glance, and the poses (especially the lunge and the kneel) have readable gesture.",
+    "On the Marmoreal board the figure reads as a fur-cloaked Viking at 55 degrees, and the beard and fur give it a strong colour identity against the green and blue board."
+  ],
+  "executive_summary": "FAIL at 6.5/10. The candidate gets the concept's silhouette, costume layering and gold ornament right, and its weapons and VFX are solid. It fails on the two surfaces that carry the hero's identity at macro distance. First, the fur cloak is flat card shards with crushed black gaps and a noisy texture, instead of the concept's sculpted layered tufts, and the separate mantle tier is missing. Second, the BareChampion head has a hard decal-edged hairline, blocky painted brows and scalp hair that does not match the orange solid beard. Other P1 issues: the glossy black helmet reads like goggles on the board, the shield grip is a crooked stick and the hands are wax-smooth, the mail turns black under board light, and the Victory Salute sword appears to clip the head. Fix both P0s and raise the helmet and mail materials to steel grey to reach about 8."
+}

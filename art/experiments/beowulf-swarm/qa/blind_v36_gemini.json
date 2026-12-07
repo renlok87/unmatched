@@ -1,0 +1,65 @@
+{
+  "auditor": "blind-gemini-v36",
+  "verdict": "PASS",
+  "overall_score_aaa_scale": 8.1,
+  "category_scores": {
+    "silhouette_concept_fidelity": 8.5,
+    "face_hair_beard_quality": 7.7,
+    "materials_pbr_craft": 7.8,
+    "weapons_grips_contacts": 8.7,
+    "poses_animations_cpd": 7.8,
+    "board_55deg_readability": 8.3
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plate": "02_ue5_warking_face_helmet_macro.png, 08_ue5_360_turntable_sheet.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "description": "Bear fur cloak reads somewhat flat and painterly with mottled tan/dark-brown blotches and chunky tufts instead of deep layered fur locks with crisp inter-tuft AO (compare beowulf-front.png / beowulf-back.png). Shoulder collar also sits slightly open/low, exposing symmetrical neck-skin wedges beside the beard braids and leaving the penannular dragon brooch sitting slightly below the fur edge."
+    },
+    {
+      "id": "P1-2",
+      "plate": "03_ue5_barechampion_face_hair_macro.png",
+      "description": "BareChampion portrait macro shows dark patchy stubble speckles along the upper cheek beard transition, a slightly stepped/blocky outer jaw beard silhouette, a straight sculpted hairline root band, and a small dark triangular collar/beard seam artifact on the viewer's left side of the neck rim."
+    },
+    {
+      "id": "P1-3",
+      "plate": "06_ue5_combat_poses_sheet.png",
+      "description": "In Death Settle (panel 4), the right-hand sword blade drops substantially below the plinth top deck (extending down across the front stepped rim nearly to floor level), the upper-rear rim of the round shield intersects into the hanging fur cloak behind the left shoulder, the left fist presses tightly into the left thigh, and a front belt strap bends awkwardly into the raised thigh."
+    },
+    {
+      "id": "P1-4",
+      "plate": "06_ue5_combat_poses_sheet.png",
+      "description": "In Victory Salute (panel 5), raising the right sword arm pulls the right side of the fur shoulder mantle stiffly outward like a rigid wing/flap rather than letting the arm articulate beneath a relaxed cape."
+    },
+    {
+      "id": "P1-5",
+      "plate": "01_ue5_three_skins_lineup.png, 02_ue5_warking_face_helmet_macro.png, 03_ue5_barechampion_face_hair_macro.png, 04_ue5_barechampion_back_360.png",
+      "description": "Diagonal leather chest baldric runs from Beowulf's right shoulder to his left hip, reversing the left-shoulder-to-right-hip orientation in beowulf-front.png and leaving the angled scabbard frog on his right hip unconnected."
+    },
+    {
+      "id": "P1-6",
+      "plate": "10_marmoreal_board_55deg_2x_crops.png",
+      "description": "At 55-deg board 2x zoom, WarKing's eyes (top-left Idle and bottom-right Ash Dissolve) read overly bright white/luminous inside the darkened helmet shadow, and BareChampion (bottom-left) exhibits a small bright specular/pale spot near the left temple above the ear."
+    },
+    {
+      "id": "P1-7",
+      "plate": "09_marmoreal_board_55deg_wide.png",
+      "description": "Miniatures have tight contact AO rims directly beneath their plinths, but directional cast shadows onto the bright Marmoreal board tiles are nearly absent, slightly weakening physical lighting integration on the board."
+    },
+    {
+      "id": "P1-8",
+      "plate": "01_ue5_three_skins_lineup.png, 05_ue5_weapons_grips_macro.png",
+      "description": "Minor craft polish notes: Frost/Silver variant forearms (01 right) look slightly overly warm/orange-tan against the cool silver/navy palette; sword fuller knotwork inlay texture appears slightly soft at macro distance (05 left); left thumb on the shield handle sits slightly stiffly extended and the inner steel boss has coarse radial brush streaks (05 right)."
+    }
+  ],
+  "strengths": [
+    "Excellent overall 360-deg silhouette, heroic proportions, and multi-skin parity (BareChampion, WarKing, Frost/Silver) faithful to the concept references (01, 08).",
+    "Strong facial likeness to neutral_face_front.png (02, 03): furrowed brow, forehead scars, blue eyes, auburn hair/beard braids with gold beads, clean spangenhelm fit with zero nasal/ear clipping, and full 360-deg nape and 55-deg crown coverage (04, 09, 10).",
+    "Outstanding weapon and grip engineering (05): 5-fingered right-hand wrap on the ribbed leather sword hilt without crossguard clipping, plus a genuinely recessed hollow steel shield boss with wooden battens and clean 5-finger left-hand grip clearance.",
+    "Clean material separation across chainmail relief, knotwork gold/bronze borders, weathered leather wraps/boots, oak planks, and matte-natural arm/hand skin without plastic toy glare (02, 04, 05).",
+    "Crisp, ship-ready UE5 Custom Primitive Data shaders (07, 10): uniform crimson HitTint preserving surface normals and fiery Ash Dissolve with glowing orange burn edges, embers, and untouched solid stone plinths.",
+    "High gameplay readability on the 55-deg Marmoreal board (09, 10): distinct silhouettes, clean circular space framing, and dynamic Lunge Attack readability."
+  ],
+  "summary": "PASS (8.1/10.0 AAA Tabletop Standard, 0 P0 / 8 P1). Beowulf faithfully translates the 4 concept references into UE 5.9 across all 3 skins and 360 degrees, anchored by strong facial likeness, clean spangenhelm fit, full hair crown/nape coverage, genuinely recessed hollow-boss shield and sword grips, clean HitTint/Ash Dissolve shaders, and clear 55-deg Marmoreal board readability. Remaining issues are P1 polish items—most notably painterly/blotchy fur cape shading, Death Settle sword drop below plinth deck and shield-into-cloak overlap, BareChampion cheek-beard speckle transitions, reversed chest baldric direction, bright WarKing eyes at 55-deg zoom, and faint board cast shadows."
+}

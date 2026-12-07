@@ -1,0 +1,45 @@
+{
+  "critic": "blind-opus-v29",
+  "model": "Claude Opus (blind pixels-only audit)",
+  "protocol": "100% blind: judged only from 4 concept refs + 10 UE 5.9 render plates via read_file; no scripts/logs/JSON/blend/prior reports read",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 7.7,
+  "subscores": {
+    "silhouette_and_concept_fidelity": 8.0,
+    "face_eyes_beard_hair": 7.3,
+    "materials_and_pbr": 7.6,
+    "weapons_and_hand_grips": 7.8,
+    "combat_poses_and_cpd": 8.0,
+    "board_readability_55deg": 7.7
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    "Plate 03/04/10 (BareChampion): scalp hair reads as a painted shell/cap - slicked-back stripe texture on a single surface, razor-sharp hairline, no strand cards, flyaways or breakup at the silhouette; back of head (04) is a flat fur-like block. Far below the concept face ref (neutral_face_front) hair quality.",
+    "Plate 02/10 (WarKing/Ice skins): bear-fur mantle shader reads as shredded bark/paper flakes with hard alpha-cutout edges and noisy specular; lacks soft fur volume, root occlusion and tip translucency. On the board 2x crops it becomes high-frequency noise around the head.",
+    "Plate 02/03: beard is a dense solid mass with a hard outer silhouette; braids and beads are good but the main beard volume lacks strand breakup at edges and a believable transition into cheeks/moustache.",
+    "Plate 03 / 01: head-to-torso proportion feels small - barrel/boxy hauberk torso and wide shoulders make the head (esp. bare-headed skin) read slightly pinheaded versus the concept front ref.",
+    "Plate 09/10 (board 55 deg): in Idle/Lunge/BareChampion the shield presents its inner batten side (grid of battens, hand visible in front) toward the board camera, so the iconic planked face with iron boss is not readable from the player's viewpoint, unlike studio plates 01/06/08.",
+    "Plate 05 right: center-grip hand inside the hollow boss is under-defined - palm reads as a smooth lump with only ~3 legible fingers and no clear thumb; the grip strap appears to loop over the knuckles and back into the hole, making the grip read ambiguous.",
+    "Plate 09/10: chainmail collapses to a flat dark grey at board distance (tiling normal detail lost) and the overall figure lighting is slightly low-contrast against the bright board; no rim separation on cloak/hauberk."
+  ],
+  "p2_defects": [
+    "Plate 05 left: sword-hand fingers slightly sausage-like with soft knuckle definition; thumb not legible from this angle.",
+    "Plate 01/02: skin tone slightly over-saturated orange under studio light; studio plates crush blacks in cloak and boots.",
+    "Plate 01 (Ice skin): white fur mantle and grey beard are distinct, but blued leather/boots read close to the chainmail value, reducing material separation.",
+    "Plate 04: hollow boss interior uses a noisy grey gravel-like texture rather than reading as dished iron.",
+    "Plate 06: pose sheet thumbnails are small; DeathSettle reads more as a kneel than a death settle, sword tip rests at/near the plinth top (no visible penetration at this resolution).",
+    "Plate 01/09: belt hanging-strap chapes/strap-ends are smaller and less ornate than concept front ref."
+  ],
+  "strengths": [
+    "Strong overall concept fidelity: spangenhelm with gilded cross bands and nasal, braided beard with gold beads, penannular brooch, cross-baldric, round bronze buckle with hanging straps, Celtic-knot hem and sleeve trims, wrapped bracers and cross-wrapped fur-topped boots all match refs.",
+    "Long bear-fur mantle silhouette in the 360 turntable (08) closely tracks the side/back concept refs; cloak drape reads well at 90/180/270.",
+    "Face (02/03) has credible skin with freckles/pores, well-seated blue eyes with highlights, and good helmet fit over brow and cheeks with no visible interpenetration.",
+    "Sword is excellent: pattern-welded fuller, Celtic-knot gilded crossguard, wrapped grip and disc pommel; right-hand fist wraps the grip convincingly beneath the guard.",
+    "Shield center-grip construction with hollow boss and bar is physically present and readable from the back (04/05); planked wood, iron rim and boss read well in studio.",
+    "Three skins (BareChampion / WarKing / Ice) are clearly differentiated in palette and kit while sharing a consistent base.",
+    "CPD effects work: HitTint gives a clean full-body red fresnel flash; Ash Dissolve shows a bottom-up burn with glowing ember edge, particles and scorch decal, no shader breakage.",
+    "Combat poses (Idle, Lunge, Block, DeathSettle, Victory) are distinct and readable with feet on the plinth; Block fully covers torso with the shield face.",
+    "On the Marmoreal board the figures read at correct scale on dark basalt bases with clear helmet/beard/sword identity; no clipping into the board."
+  ],
+  "summary": "Blind pixels-only audit. The Beowulf figure is a faithful, well-kitted translation of the concept: helmet, braided beard, brooch, belt, trims, boots, sword and center-grip shield all match the refs, the long fur mantle silhouette tracks the 360 refs, three skins are well differentiated, and HitTint/Ash Dissolve both function cleanly. No ship-blocking (P0) clipping, floating parts or broken shaders were seen. However, the result sits in the solid AA range rather than AAA: the bare-head hair is a painted shell with a hard hairline, the fur mantle shader reads as noisy cut-out flakes (worse at board distance), the beard volume is a solid mass, the head reads slightly small on a boxy torso, the shield shows its inner batten side to the 55-degree board camera, the in-boss hand is under-defined, and chainmail flattens to dark grey on the board. Overall 7.7 < 8.0 -> FAIL with 0 P0 / 7 P1."
+}

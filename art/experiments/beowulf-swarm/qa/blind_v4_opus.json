@@ -1,0 +1,62 @@
+{
+  "reviewer": "blind-opus-v4",
+  "model": "Claude Opus (blind pixels-only audit, 14 PNGs, no JSON/scripts/prior QA read)",
+  "overall_score_aaa_scale": 5.6,
+  "verdict": "REWORK",
+  "category_scores": {
+    "body_proportions_and_muscles": 6.3,
+    "face_eyes_skin_hair_beard": 4.6,
+    "fur_cloak_and_boot_fur": 6.1,
+    "armor_chainmail_belt_trousers_boots": 5.4,
+    "weapons_hands_grips_and_poses": 5.0,
+    "lighting_marmoreal_55deg_vfx_cohesion": 6.7
+  },
+  "p0_defects": [
+    "[02] Helmet nasal guard clips straight into the nose bridge; a dark crack/seam runs down the right cheek under the cheek guard; the face plane is visibly torn where helmet meets skin.",
+    "[02][03] Beard is a rigid, glossy orange sculpted block glued in front of the face: pink neck skin shows through the gap between beard and throat, braid tips end in jagged broken shards/fragments that hang over the torc and chest. Reads as a plastic toy prop, not hair.",
+    "[03][04][01] Bare-champion hair is a hard helmet-like shell with a cut-out hairline and a spiky broken tuft on the crown (04, 10 bottom-left); no strand/card breakup at all versus the soft swept hair in neutral_face_front.png.",
+    "[02] Fur mantle has jagged cut-out edges and holes: chainmail pokes through the fur over the left shoulder and right shoulder edge; mantle border looks like a decimated mesh with tearing, not a pelt edge.",
+    "[03] Left baldric strap has torn floating geometry fragments near the collar; right strap carries a black noisy texture blotch (bake/projection error).",
+    "[04] Skin/peach-coloured wedge visible inside the back split of the hauberk between the legs (untextured or body-coloured surface showing through); sleeve trims at both shoulders show skin poking through the cuff edge.",
+    "[05] Left hand on the shield grip is a splayed claw: fingers do not wrap the grip bar, fingertips float/penetrate, the dark metal bar is misaligned with the hand.",
+    "[06] DeathSettle pose: figure hovers in a crouch above the base with feet off the plinth and the sword sticking out horizontally out of frame — does not read as death, reads as a broken rig/root offset.",
+    "[01][02][03][08][10] Chainmail is a high-contrast white 'worm/noise' procedural pattern on a blue-grey base, not interlocking rings; at 2x board crops it reads as stucco. Concept is dark gunmetal riveted rings.",
+    "[05][08][01] Shield wood is a glossy, saturated orange veneer with diagonal, UV-stretched grain; concept shows vertical weathered planks with plank seams and rivets. Major concept deviation on a hero prop that fills a quarter of the silhouette."
+  ],
+  "p1_defects": [
+    "[02][03] Face is a smooth, younger, generic male; neutral_face_front.png is a weathered 50s face with freckles, forehead scar, deep crow's feet — almost none of that age/skin detail survives in UE.",
+    "[02][08] Torc is a plain twisted rope ring; concept has a heavy gold dragon-head torc as the chest focal point.",
+    "[01][02][08] Two crossed X straps across the chest; concept has a single diagonal baldric. Belt pendants/hanging strap tips are present but small and muddy compared to the concept's crisp gold strap-ends.",
+    "[01][08] Fur colour is saturated orange-ochre with strong specular; concept fur is a deeper russet-brown with matte tufts. Leaf-tuft clumps read as 'popcorn' at 2x board crops (10).",
+    "[01] Third skin (grey fur) keeps the identical bright orange beard and orange-wood shield — clashes with the dark palette; skins are recolours, not designed variants.",
+    "[05] Right hand: fingers are sausage-like with no knuckle/tendon definition; bracer is a crumpled near-black blob; crossguard is a chunky soft gold mass lacking the concept's knotwork.",
+    "[08][04] Arms/forearms lack the muscular definition of the concept (concept forearms are corded and veined); hands slightly oversized.",
+    "[07] Ash-dissolve front is a flat horizontal band with uniform fire rim; sword blade on the dissolving figure turns flat black (material/CPD override leaking to weapon).",
+    "[10] At 55 deg the face disappears entirely under the helmet + beard block; WarKing silhouette identity relies only on the fur collar. Eyes unreadable.",
+    "[01][04][08] Base plinth texture is a stretched grey smear on the rim; concept plinth is crisp engraved stone.",
+    "[06] DefenseBlock: shield held in front of the face hides the sword arm entirely; Victory Salute sword is a tiny thin sliver — weak read at board scale."
+  ],
+  "strengths": [
+    "Overall silhouette and costume layering (helmet, fur mantle, hauberk with trims, belt, baggy trousers, wrapped fur-cuff boots, sword + round shield) clearly track the concept front/side/back.",
+    "Back cloak at 135/180/225 deg (08) is the best part: tufted pelt silhouette, length and drape read close to beowulf-back.png.",
+    "Wrapped boots with fur cuffs are solid and match the concept well.",
+    "Board read at 55 deg (09) is genuinely good: warm fur collar pops against the Marmoreal palette, figures are distinct, scale on bases is correct, contact shadows present.",
+    "HitTint (07) reads instantly as damage; ash dissolve with ember rim reads as death VFX.",
+    "Sword proportions and blade fuller detail are close to concept; Idle and Lunge poses read cleanly (06)."
+  ],
+  "exact_actionable_fixes": [
+    "Helmet/face: refit helmet shell so the nasal sits 2-3 mm in front of the nose bridge; add a hidden-face mask or shrinkwrap offset under cheek guards; fix the cheek seam (weld/normal-transfer across the split) [02].",
+    "Beard/hair: replace the sculpted beard block with hair cards or groom-to-cards (strand clumps, alpha-tested tips), root it to the jaw with skin-weighted coverage so no neck skin shows; rebuild braid ends as clean bound tips with metal rings; replace bare-champion hair shell with cards matching neutral_face_front.png swept-back style [02][03][04].",
+    "Face texture: re-project the neutral_face_front.png detail (freckles, forehead scar, crow's feet, age) into albedo/normal at 4K; current face is a generic young base [02][03].",
+    "Fur mantle: close the mesh edge (no decimation tears), add a thickness/underlayer so chainmail never shows through; tone the albedo down to russet-brown and drop specular to near-matte [02][08][10].",
+    "Chainmail: replace noise texture with a tiling ring-pattern normal + AO + metallic mask (dark gunmetal, 6-8 mm rings at figure scale), keep contrast low so it doesn't strobe at board distance [01][02][08][10].",
+    "Straps/torc: remove torn fragments and the black blotch on the baldric; switch to a single diagonal baldric per concept; model a gold dragon-head torc [02][03].",
+    "Hauberk back split: fill the inner surface with trouser/gambeson material or close it; fix skin poke-through at sleeve cuffs with BodyHideMask under the sleeves [04].",
+    "Shield: re-UV with vertical planks, desaturate to weathered oak, add plank seams + rim rivets as in concept; rebuild the left-hand grip pose so fingers wrap the grip bar with no penetration [05][08].",
+    "Hands: add knuckle/tendon detail and nail beds in normal map; tighten right-hand wrap on the hilt below the crossguard; re-texture bracers as wrapped leather like the concept [05].",
+    "DeathSettle: fix root motion/offset so the body collapses onto the base (knees/hips on plinth), sword lands on the ground plane; re-render [06].",
+    "Dissolve: use noise-driven dissolve mask (not a flat horizontal plane) and exclude weapon materials from the black override [07].",
+    "Skins: give each skin its own beard tint and shield finish (e.g. ash-grey beard streaks + blackened shield for the dark skin) [01].",
+    "Base: re-UV plinth rim to remove stretch; add engraved stone pattern per concept [01][04][08]."
+  ]
+}

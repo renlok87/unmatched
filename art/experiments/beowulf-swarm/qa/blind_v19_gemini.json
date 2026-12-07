@@ -1,0 +1,135 @@
+{
+  "reviewer": "blind-gemini-v19",
+  "model": "gemini-3.1-pro",
+  "overall_score_aaa_scale": 6.9,
+  "verdict": "FAIL",
+  "category_scores": {
+    "silhouette_concept_match": 7.8,
+    "face_eyes_hair_beard": 6.5,
+    "helmet_fidelity": 8.0,
+    "armor_leather_boots": 7.6,
+    "cloak_fur_torc": 6.6,
+    "weapons_and_grips": 5.2,
+    "materials_and_skins": 7.9,
+    "poses_and_board_55deg": 6.8
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "area": "weapons_and_grips",
+      "plates": [
+        "05_ue5_weapons_grips_macro.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "Severe hand-to-prop interpenetration on the left-hand Viking shield center-grip: in the right panel of plate 05 ('Left Hand - Viking Center-Grip Shield'), all four fingers visibly slice straight through the leather-wrapped wooden handle bar, showing alternating bands of skin and grip cylinder intersecting in the same volume while fingertips vanish inside the bar and the wrist twists sharply out of the bracer into the boss cavity. The strained/clipped grip also reads in the 2x board crop (plate 10, 'WarKing LungeAttack (M18)')."
+    },
+    {
+      "id": "P0-2",
+      "area": "poses_and_board_55deg",
+      "plates": [
+        "06_ue5_combat_poses_sheet.png"
+      ],
+      "description": "Severe self-clipping in the 'Death Settle' combat pose (plate 06, panel 4): the broadsword held in the right hand angles diagonally upward and its upper blade and tip penetrate directly into and terminate inside the front of the bear-pelt chest/shoulder mantle."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "area": "weapons_and_grips",
+      "plates": [
+        "05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "Right-hand sword hilt grip defects in plate 05 (left panel): the thumb curls into an unnatural pinched hook floating off both the hilt and index finger rather than clamping naturally around the grip, and there is a visible clipping/texture artifact in the gap beneath the index knuckle; the leather grip cylinder itself appears flat and untextured relative to the detailed crossguard and bracers."
+    },
+    {
+      "id": "P1-2",
+      "area": "face_eyes_hair_beard",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png"
+      ],
+      "description": "Uncanny/misaligned eye gaze and flat sclera shading compared to neutral_face_front.png: in plates 02 and 03 the irises sit asymmetrically within overly bright sclera lacking natural upper-eyelid ambient occlusion, giving a slightly wall-eyed/staring expression."
+    },
+    {
+      "id": "P1-3",
+      "area": "face_eyes_hair_beard",
+      "plates": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "04_ue5_barechampion_back_360.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "BareChampion hair and beard lack AAA strand fidelity: in plates 03 and 04 the swept-back hair reads as chunky sculpted clay strips with a harsh flat hairline/temple seam, dark junction cracks near the sideburns, and spiky overlapping clumps at the crown (rather than the fine hair strands in neutral_face_front.png); the braided beard shows coarse carved-groove texturing and slightly pinched ends below the bronze beads."
+    },
+    {
+      "id": "P1-4",
+      "area": "cloak_fur_torc",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "08_ue5_360_turntable_sheet.png"
+      ],
+      "description": "Bear-pelt cloak and torc divergence/craft flaws vs concept art: in plate 02 the inner collar opening shows sharp, jagged polygonal cut-edges flanking the neck/cheeks and low-frequency card/shell shading; in plate 08 (180 deg) the back lacks the distinct sculpted two-tier shoulder-mantle step seen in beowulf-back.png; the open torc is a simpler twisted torus with plain knob terminals (missing concept beast-head terminals), hangs low on bare chainmail rather than clasping the fur collar, and slightly overlaps/clips the beard braid tips in plate 02."
+    },
+    {
+      "id": "P1-5",
+      "area": "armor_leather_boots",
+      "plates": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "04_ue5_barechampion_back_360.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "BareChampion armor/strap issues exposed without the cloak: the upper diagonal baldric flares into a stiff, angular shelf over the right trapezius (plates 03 and 10 bottom-left), and in plate 04 ('BareChampion Back 360') a small jagged grey/white cloth/mesh artifact protrudes downward right beneath the center-back Celtic hem trim of the chainmail tunic."
+    },
+    {
+      "id": "P1-6",
+      "area": "helmet_fidelity",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png"
+      ],
+      "description": "Noticeable helmet-to-head clearance gaps at the temples and upper cheeks in plate 02, leaving dark hollow voids inside both side plates compared to the snug fit in beowulf-front.png."
+    }
+  ],
+  "p2_defects": [
+    {
+      "id": "P2-1",
+      "area": "materials_and_skins",
+      "plates": [
+        "01_ue5_three_skins_lineup.png",
+        "05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "Skin shader/tone consistency mismatch: hands in plate 05 look noticeably paler, flatter, and pinker than the tanned forearms above the bracers, and bare biceps in plate 01 appear slightly airbrushed compared to the freckled, pore-detailed face in plates 02-03."
+    },
+    {
+      "id": "P2-2",
+      "area": "armor_leather_boots",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png"
+      ],
+      "description": "Chainmail tunic ring pattern reads somewhat flat in normal depth at macro scale (plates 02-03), with a flatter painted-looking leather neck collar trim on BareChampion than in neutral_face_front.png; chest baldric uses a double-bar keeper instead of the single rectangular bronze buckle in beowulf-front.png."
+    },
+    {
+      "id": "P2-3",
+      "area": "poses_and_board_55deg",
+      "plates": [
+        "06_ue5_combat_poses_sheet.png"
+      ],
+      "description": "In 'Victory Salute' (plate 06, panel 5), the head/beard sits tucked slightly deep into the front fur collar/torc; in 'Death Settle' (panel 4), the left arm hangs slightly rigidly outward beside the pedestal."
+    }
+  ],
+  "strengths": [
+    "Strong heroic proportions and macro silhouette fidelity to front, side, and back concept sheets (plates 01, 08), including accurate double-tiered carved stone pedestal, hauberk length, sun-wheel belt medallion with dual hanging bronze chapes, and fur-cuffed wrapped boots.",
+    "Excellent 55-degree Marmoreal tabletop readability (plates 09, 10): miniatures sit inside board spaces with clean contact shadows, bold silhouette separation, and crisp metallic/leather value contrast.",
+    "High facial bone-structure and weathering likeness to neutral_face_front.png (forehead creases, scar placement, freckles, rugged brow) and accurate braided beard layout with three Celtic bronze beads.",
+    "Crisp Viking spangenhelm, broadsword fuller/crossguard knotwork, and round oak shield plank/boss/rim craftsmanship.",
+    "Three well-differentiated skins (BareChampion, WarKing, GrendelBane) and strong CPD VFX (clean HitTint Fresnel flash and AshDissolve upward ember burn with scorched pedestal decal and zero back-face cutouts in plates 07, 10).",
+    "Solid pedestal grounding with zero boot overhang across Idle, LungeAttack, DefenseBlock, Victory, and all 8 turntable angles."
+  ],
+  "top_fixes_if_not_pass": [
+    "1. Fix P0 left-hand shield center-grip interpenetration (plates 05, 10): repose the left fingers and thumb cleanly around the exterior of the shield handle bar with proper wrist alignment and zero mesh clipping.",
+    "2. Fix P0 DeathSettle sword-through-cloak clipping (plate 06): adjust right shoulder/elbow/wrist angle in DeathSettle so the broadsword blade stays cleanly clear of the bear-pelt mantle.",
+    "3. Fix right-hand sword grip thumb pose, inner-index seam artifact, and sword grip leather texture (plate 05).",
+    "4. Recalibrate eye iris alignment and add natural upper-eyelid shadow/AO so the gaze matches neutral_face_front.png without doll-like staring (plates 02, 03).",
+    "5. Upgrade BareChampion hair (card/strand layering, clean hairline/temple transition, remove crown clumps) and fix the BareChampion right-shoulder baldric flare and under-hem back artifact (plates 03, 04, 10).",
+    "6. Refine bear-pelt collar edges, separate the back two-tier shoulder mantle, sculpt torc beast-head terminals clasping the collar clear of the beard braids, and tighten helmet cheek/temple clearance (plates 02, 08)."
+  ]
+}

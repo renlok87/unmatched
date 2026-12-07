@@ -1,0 +1,36 @@
+{
+  "auditor": "blind-opus-v39",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 6.9,
+  "category_scores": {
+    "silhouette_concept_fidelity": 7.0,
+    "face_hair_beard_quality": 6.4,
+    "materials_pbr_craft": 6.5,
+    "weapons_grips_contacts": 7.3,
+    "poses_animations_cpd": 7.0,
+    "board_55deg_readability": 7.3
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    {"id": "P1-1", "plate": "02, 03, 06, 10", "description": "The beard reads as a separate bib/mask. It has a hard, straight top edge across the cheeks just under the eyes and nose. No moustache, upper lip or mouth shows, and the cheek-to-beard transition has no density falloff. The concept has a groomed moustache flowing into braided beard volume."},
+    {"id": "P1-2", "plate": "03, 04", "description": "BareChampion scalp hair is built from visibly flat, jagged strips with a serrated outline. Dark stray cards hang at the temples and sideburns. From the back the crown reads as a textured cap rather than swept-back hair. The hairline is acceptable."},
+    {"id": "P1-3", "plate": "01, 02, 08, 10", "description": "The bear-fur mantle and cloak are a smooth shell with a noise or streak texture. They lack the concept's sculpted, layered, shaggy tuft silhouette. Plate 02 shows radial smeared streaks (UV stretch) on the shoulders and thin flat card edges at the fringe. At board scale (plate 10) the mantle reads as a lumpy brown sponge with dark blotches."},
+    {"id": "P1-4", "plate": "10 (WarKing LungeAttack, Idle, Ash crops)", "description": "A small pale grey triangular shard pokes through the fur mantle beside the helmet (right of the head). A matching notch or hole shows in the Idle and Ash crops. It looks like minor interpenetration or a missing fur shell segment."},
+    {"id": "P1-5", "plate": "01, 04, 07", "description": "Chainmail is washed out to a near-white, knit-like grey on the lineup and back plates. It reads closer to wool than to dark iron rings, and it is inconsistent with the darker mail on the board plates and the concept's blackened mail. Plates 02 and 03 show good ring relief, so this is a shading/exposure problem."},
+    {"id": "P1-6", "plate": "05", "description": "Hands are doughy, with sausage-like fingers and soft, undefined knuckles, and the skin looks plasticky. On the sword grip the thumb placement cannot be read. The shield hand's fingers look stiff and thick around the center grip."},
+    {"id": "P1-7", "plate": "06", "description": "The combat poses lack readability. Lunge is a mild crouch with the sword raised high instead of thrust. The cloak swings forward into a slab in front of the sword-side thigh. DeathSettle reads as a kneel rather than a death, and the blade overhangs well past the plinth edge into empty air. Victory works but is static."},
+    {"id": "P1-8", "plate": "01, 08", "description": "The shield is thinner and slightly smaller than in the concept, with a modest boss. Seen edge-on (skin 3, 0/315 deg) it becomes a thin dark sliver. The cloak at 90 and 135 deg narrows into a single-shoulder strip with less volume than the full ankle-length concept cloak."},
+    {"id": "P1-9", "plate": "09, 10", "description": "Contact shadows between figure and plinth and between plinth and board are weak, and the plinths read flat grey. The shield face reads as a dark disc from 55 deg. WarKing faces are mostly hidden by helmet and mantle, so the three skins need stronger value contrast to separate on the board."}
+  ],
+  "strengths": [
+    "The core silhouette is clearly right: nasal Viking helmet with gilded Celtic bands, mantle, braided red beard with gold beads, crossbelt, round boss belt buckle, chainmail tunic with gold trim, cross-gartered boots, round wooden shield and longsword.",
+    "Helmet and penannular brooch craft is strong. The gold knotwork and riveting read well at macro scale.",
+    "The sword is well made: patterned fuller, knotwork crossguard and disc pommel. The shield back shows battens, a hollow boss cut-out and a center grip that the hand actually wraps, with no floating.",
+    "The face carries the neutral reference's furrowed brow, blue eyes and freckled skin, and skin tone is consistent across face, arms and hands.",
+    "The three skins (BareChampion, WarKing, white-fur variant) are distinct and coherent.",
+    "HitTint is a clean, readable full-body red overlay. Ash Dissolve has convincing burning edges, ember particles and a scorch decal on the plinth.",
+    "Grounding on the plinth is solid in all poses and turntable views, with no clipping through the base.",
+    "At gameplay scale on the Marmoreal board the figures are readable and correctly scaled to the spaces."
+  ],
+  "summary": "Solid mid-tier, AA-minus asset that matches the concept's design language. It falls short of the AAA tabletop bar because of how the hair, beard, fur and hands are built, not because of anything ship-blocking. Biggest gaps: (1) the beard is a hard-edged mask with no moustache or mouth; (2) the fur is a smooth textured shell with UV streaks instead of sculpted shaggy tufts; (3) chainmail washes out to near-white on the studio plates; (4) the hands are doughy; (5) the combat poses are stiff (weak lunge, kneel-like death). There is also a small shard or notch poking through the fur next to the helmet on the board crops. I found no P0 defects: no severe clipping, floating parts, bald patches or broken shaders. Overall 6.9 is below the 8.0 threshold, so the verdict is FAIL."
+}

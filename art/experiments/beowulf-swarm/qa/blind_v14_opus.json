@@ -1,0 +1,121 @@
+{
+  "critic": "blind-opus-v14",
+  "model": "claude-opus-5-5-high",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 6.0,
+  "category_scores": {
+    "silhouette_proportions_vs_concept": 6.5,
+    "face_eyes_expression_hair_beard": 5.0,
+    "helmet_and_ornament_craft": 7.0,
+    "armor_hauberk_straps_boots": 6.0,
+    "fur_cloak_material_and_drape": 5.5,
+    "weapons_and_hand_grips": 6.0,
+    "materials_pbr_lighting_and_skins": 5.5,
+    "combat_poses_and_marmoreal_board_55deg": 6.8
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "plates": ["03", "04", "10"],
+      "area": "BareChampion hairline / hair cap / temples",
+      "description": "The hair is a shell with a hard, sawtooth cut edge across the forehead. A pale scalp band shows at both temples, and there are dark holes or voids at the sideburns where hair should meet beard. Hair and beard read as two separate pasted-on pieces rather than one grown mass. The concept face (neutral_face_front) has a soft, natural, swept-back hairline with fine strands. On the bare skin, which has no helmet to hide it, this is the first thing the eye lands on in the macro and in the 2x board crop.",
+      "exact_visual_fix": "Rebuild the hairline as a feathered transition: add 2-3 rows of thin alpha-tested hair cards or strand tips that shrink to zero at the hairline. Add a scalp albedo/AO layer under the cap that matches the hair colour so no skin-coloured band shows through. Bridge temples to beard with sideburn cards that overlap the beard root by 3-5 mm. Remove the dark cavities at the ears."
+    },
+    {
+      "id": "P0-2",
+      "plates": ["02", "08"],
+      "area": "WarKing helmet interior / head under helmet",
+      "description": "Between the face and the helmet rim on both cheeks (plate 02), we see a flat light-grey surface that looks like a blank helmet liner or an exposed body shell. There is no hair, coif or aventail under the helmet. The concept clearly shows auburn hair and side braids coming out from under the rim. From the back (plate 08, 135-225 deg), a dark empty band sits between the helmet and the fur collar. This reads as a hole in the model, not as a material.",
+      "exact_visual_fix": "Add a hair-under-helmet module: compressed side hair plus 2 temple braids falling over the ears into the beard, following the front and side concepts. Behind and below the rim, add either nape hair or a leather/mail aventail that tucks into the fur collar. Give the inner helmet rim a dark leather lining material so no grey shell can show."
+    },
+    {
+      "id": "P0-3",
+      "plates": ["02", "06", "08", "10"],
+      "area": "Fur mantle and cloak surface",
+      "description": "In the macro (02), the fur mantle looks like a stretched, smeared, low-resolution painterly texture with wet, plastic specular streaks. Clumps are flat and distorted, and there is no depth, no root occlusion and no tip translucency. At board distance it reads as popcorn or cauliflower clumps. The colour is a saturated peach-orange instead of the concept's warm brown, and from the back the cloak is a stiff sheet with a cut, wavy hem. This is the hero's signature silhouette element and it is below AA quality in close-up.",
+      "exact_visual_fix": "Re-bake the fur from the high-poly sculpt at 4K with no UV stretching (re-unwrap the stretched shoulder islands). Use roughness 0.75-0.9, near-zero specular and a strong cavity/AO darkening between tufts. Shift the albedo toward the concept's mid-brown with darker roots and lighter tips. Add a short shell or card layer on the collar for edge breakup. Give the cloak hem a ragged, layered, tapered edge, and add drape weight with folds at the back of the knees."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plates": ["02", "03", "06", "10"],
+      "area": "Beard and braids material",
+      "description": "The beard structure matches the concept (central braid plus two side braids with gold cuffs), but it renders as one-colour vinyl or clay. It has a uniform peach-orange albedo, toon-like stroke grooves and no strand breakup at the edges. The colour also mismatches the darker red head hair.",
+      "exact_visual_fix": "Unify hair and beard into one auburn palette (root #5a2a14 to tip #b0582a). Add value variation per braid strand, cavity darkening in the braid crossings and a few edge flyaway cards. Raise roughness and add an anisotropic highlight."
+    },
+    {
+      "id": "P1-2",
+      "plates": ["01", "03", "04", "09", "10"],
+      "area": "Chainmail hauberk value and material",
+      "description": "The hauberk is a pale blue-grey, evenly tiled pattern that reads as knitted fabric, and as smooth blue plastic on the board. The concept hauberk is dark gunmetal iron with high-contrast ring highlights. The tunic hem flares into a stiff bell or skirt, which makes the figure barrel-shaped from the 55-deg view.",
+      "exact_visual_fix": "Darken the mail albedo to about 0.08-0.12 linear, with metallic 1 and roughness 0.35-0.5. Add ring-scale cavity AO and break up the tiling with a grime/rust mask. Reduce the hem flare so the mail hangs straight with heavy vertical folds, and widen the gold celtic trims at the sleeves and hem to match the concept's bands."
+    },
+    {
+      "id": "P1-3",
+      "plates": ["05"],
+      "area": "Sword hand",
+      "description": "The hand gripping the sword reads as a mannequin: sausage fingers, no knuckle or tendon definition, smeared fingernails, and an unconvincing thumb wrap. It does not match the muscular, weathered forearms.",
+      "exact_visual_fix": "Sculpt knuckles, tendons and nail beds, and bake a detail normal and cavity map for the hands. Re-pose the thumb to close over the index finger around the grip, and add a skin albedo with redness at the knuckles."
+    },
+    {
+      "id": "P1-4",
+      "plates": ["01", "05"],
+      "area": "Sword blade",
+      "description": "The blade is flat, near-white and nearly emissive, with no visible fuller or the celtic etching shown in the concept. It blows out against every background.",
+      "exact_visual_fix": "Lower the blade albedo to steel grey (~0.55) with roughness 0.25-0.35. Add a fuller groove normal plus a pattern-weld or knotwork etch mask in the fuller, and add edge-bevel highlights."
+    },
+    {
+      "id": "P1-5",
+      "plates": ["05", "08"],
+      "area": "Shield construction and grip",
+      "description": "The planks run diagonally at about 45 deg, while all three concept views show vertical planks. The center-grip has a separate grey metal plate that looks pasted onto the handle. Rim rivets are faint compared with the concept's prominent riveted iron rim.",
+      "exact_visual_fix": "Rotate the plank layout to vertical and make the rivets on the iron rim larger and higher in contrast. Integrate the metal strap into the wooden handle with nail heads and a leather wrap, so the hand clearly closes on the handle behind the boss."
+    },
+    {
+      "id": "P1-6",
+      "plates": ["04"],
+      "area": "Shoulder / sleeve junction",
+      "description": "From the back (BareChampion), pale notches or gaps show where the upper arms leave the mail sleeves on both sides, so body skin pokes through or the sleeve is cut.",
+      "exact_visual_fix": "Close the sleeve-arm junction by extending the sleeve inner wall or adding a BodyHideMask under the sleeve edge. Re-check skin weights on the deltoids so they do not pinch."
+    },
+    {
+      "id": "P1-7",
+      "plates": ["02", "09", "10"],
+      "area": "Face skin under helmet",
+      "description": "The face under the helmet is pale, waxy and flatly lit, and the nose tip is blown to white. On the board the face reads as a white blob under the nasal guard, while the concept shows a ruddy, tanned face with deep eye sockets.",
+      "exact_visual_fix": "Warm and darken the skin albedo (ruddy tan) and strengthen subsurface red. Add cavity and AO under the brow guard and helmet rim so the eye sockets read in shadow. Reduce specular on the nose."
+    },
+    {
+      "id": "P1-8",
+      "plates": ["01"],
+      "area": "Third skin (frost/silver)",
+      "description": "The third skin is a global desaturation: the shield wood, boots and fur all turn the same blue-grey, so the wood loses its material identity and the skin looks like a tint filter rather than an authored variant.",
+      "exact_visual_fix": "Keep material identity per element: weathered grey-brown wood, black/white wolf fur with its own value structure, blackened boots and silver trims. Author the variant per material slot instead of shifting hue and saturation globally."
+    },
+    {
+      "id": "P1-9",
+      "plates": ["01", "04"],
+      "area": "Fur boot cuffs and trousers",
+      "description": "The fur cuffs over the boots read as a smudged orange-brown texture blob with no tuft silhouette. The trousers are a flat grey-white band. The concept has distinct shaggy cuffs and baggy grey trousers with folds.",
+      "exact_visual_fix": "Sculpt tufted cuff geometry with a broken silhouette using the same fur shader as the corrected mantle. Add volume and fold geometry to the trousers above the cuffs, in a darker grey-brown wool material."
+    },
+    {
+      "id": "P1-10",
+      "plates": ["06"],
+      "area": "Combat poses / cloak secondary motion",
+      "description": "Lunge, DefenseBlock and Death all read well, but the cloak stays a rigid shell that does not react to the pose. Victory Salute is a small, low-energy silhouette with the sword arm barely above the head.",
+      "exact_visual_fix": "Add cloak bones or a cloth-sim bake so the cloak trails behind the lunge and drapes over the knee in the death pose. Push Victory to a full overhead raise with the chest open and the shield arm out."
+    }
+  ],
+  "strengths": [
+    "Overall costume breakdown faithfully follows the concept: Spangenhelm with nasal, fur mantle plus long cloak, short-sleeved hauberk, baldric, belt with gold disc boss, hanging strap ends with gold chapes, torc, wrapped boots, round shield with boss.",
+    "Helmet craft is the strongest element: embossed knotwork dome, gold braided bands, brow guards, rivets; it reads clearly from top-down board angle.",
+    "Beard structure (central braid plus two side braids with gold cuffs) and the gold beast-head torc match the concept design language.",
+    "HitTint red rim and AshDissolve with glowing edges and embers are clear and readable (plate 07).",
+    "Five combat poses are distinct, with grounded weight in Lunge and Death; the sword and shield stay attached to the hands.",
+    "Board readability at 55 deg is decent: helmet, fur collar, beard and shield silhouette separate well from the busy Marmoreal board, and the bases sit correctly in the spaces.",
+    "Three distinct skins are present (BareChampion, WarKing, frost/silver) with consistent topology."
+  ],
+  "executive_summary": "This is a solid mid-tier game figure that copies the concept's costume layout faithfully. Its helmet craft, VFX and board readability are good. It falls clearly short of AAA on surface quality and integrity. Three blockers: (1) the BareChampion hairline is a hard-cut shell with exposed scalp and holes at the temples; (2) the WarKing helmet shows a blank grey shell instead of hair or a coif around the face, and a dark void at the back of the neck; (3) the signature fur mantle is a stretched, smeared, wet-specular texture that reads as popcorn up close. Secondary problems: the chainmail is too pale and fabric-like and the bell-flared hem makes the body chubby; the beard is vinyl-looking; the hands look like a mannequin's; the blade is blown out with no etching; the shield planks run the wrong way; the third skin is a desaturation filter. Overall score 6.0/10 with 3 P0s. FAIL."
+}

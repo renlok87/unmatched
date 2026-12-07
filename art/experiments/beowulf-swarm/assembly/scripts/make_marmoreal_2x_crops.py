@@ -23,7 +23,7 @@ def main():
         ("WarKing Idle (M17) - 2x Nearest",     "WarKing_Idle"),
         ("WarKing LungeAttack (M18) - 2x Nearest", "WarKing_Lunge"),
         ("BareChampion (M22) - 2x Nearest",     "BareChampion"),
-        ("Ash Dissolve 0.48 (M15) - 2x Nearest","WarKing_Dissolve"),
+        ("Ash Dissolve 0.38 (M15) - 2x Nearest","WarKing_Dissolve"),
     ]
 
     sheet = Image.new("RGB", (OUT_W * 2, OUT_H * 2), (14, 16, 20))
@@ -31,6 +31,8 @@ def main():
 
     for idx, (label, key) in enumerate(panels):
         cx, cy = meta["hero_pixels"][key]
+        if key == "WarKing_Lunge":
+            cx -= 34
         x0 = max(0, min(W - CROP_W, cx - CROP_W // 2))
         y0 = max(0, min(H - CROP_H, cy - CROP_H // 2))
         crop = im.crop((x0, y0, x0 + CROP_W, y0 + CROP_H))

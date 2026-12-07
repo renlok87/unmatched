@@ -1,0 +1,197 @@
+{
+  "reviewer": "blind-gemini-v20",
+  "model": "Gemini",
+  "overall_score_aaa_scale": 6.4,
+  "verdict": "FAIL",
+  "category_scores": {
+    "silhouette_concept_match": 7.0,
+    "face_eyes_hair_beard": 5.5,
+    "helmet_fidelity": 6.8,
+    "armor_leather_boots": 6.2,
+    "cloak_fur_torc": 5.5,
+    "weapons_and_grips": 6.3,
+    "materials_and_skins": 7.2,
+    "poses_and_board_55deg": 6.7
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "area": "armor_leather_boots / silhouette_concept_match",
+      "plates": [
+        "01_ue5_three_skins_lineup.png",
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png",
+        "04_ue5_barechampion_back_360.png",
+        "07_ue5_cpd_hittint_dissolve.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "Mirrored diagonal chest baldric across all 3 skins and disconnected hip frog: In beowulf-front.png, the single diagonal baldric runs from Beowulf's left shoulder (viewer's top-right) down to his right hip (viewer's bottom-left), matching the diagonal hip strap below the belt. In every UE5 render, the chest baldric runs the opposite diagonal (his right shoulder / viewer's top-left down to his left hip / viewer's bottom-right), leaving the angled hip strap stranded on his right hip (viewer's bottom-left) and terminating bluntly on BareChampion's front right chainmail shoulder (03)."
+    },
+    {
+      "id": "P0-2",
+      "area": "cloak_fur_torc",
+      "plates": [
+        "01_ue5_three_skins_lineup.png",
+        "02_ue5_warking_face_helmet_macro.png",
+        "07_ue5_cpd_hittint_dissolve.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "Detached, low-floating bronze dragon-head torc: In beowulf-front.png, the open horseshoe torc sits high at the collarbone fastening the bear-pelt mantle closed. In UE5 (WarKing and GrendelBane), the fur mantle leaves an open gap at the throat and the torc hangs much too low across the middle of the bare chainmail chest below the beard braids—physically detached from the cloak it is meant to clasp, with smooth blobby dragon-head terminals lacking sculpted detail."
+    },
+    {
+      "id": "P0-3",
+      "area": "face_eyes_hair_beard",
+      "plates": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "04_ue5_barechampion_back_360.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "BareChampion temple/hairline mesh gaps and floating hair-card artifacts: Close inspection of 03_ue5_barechampion_face_hair_macro.png reveals bright pale/white gap slivers along both temples between the hair cap and forehead/cheek skin, jagged sawtooth hairline cutouts, flat brown hair patches plastered onto the upper cheeks in front of the ears, and a coarse sculpted clay-like back hair cap (04)."
+    },
+    {
+      "id": "P0-4",
+      "area": "poses_and_board_55deg",
+      "plates": [
+        "06_ue5_combat_poses_sheet.png"
+      ],
+      "description": "DeathSettle pose shield-to-mantle clipping and head sink: In 06_ue5_combat_poses_sheet.png (panel 4, Death Settle), the top iron rim of the round oak shield visibly cuts/clips directly into the left bear-pelt shoulder mantle, the bowed helmet and beard sink into the oversized fur collar, and the unyielding lower cloak presses/clips against the kneeling right leg."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "area": "weapons_and_grips",
+      "plates": [
+        "05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "Sword-hand finger texture seams and awkward shield-hand grip: On the sword hand (05 left), bright white/silver jagged UV-seam or texture-bleed streaks appear across the ring and pinky finger knuckles/creases, and the grip sits slightly loose near the crossguard. On the shield hand (05 right), the wrist bends sharply inside the boss cavity, the thumb disappears awkwardly behind/against the crossbar, and the four fingers curl stiffly near the outer edge of the handle instead of seating deep in the palm."
+    },
+    {
+      "id": "P1-2",
+      "area": "face_eyes_hair_beard",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png"
+      ],
+      "description": "Eye gaze misalignment and bright unshaded sclera: Both WarKing and BareChampion exhibit slight inward cross-eye drift (notably the viewer's left iris shifted toward the nasal bridge) with overly bright flat sclera lacking upper-eyelid cast shadow and natural wet specular falloff compared to neutral_face_front.png."
+    },
+    {
+      "id": "P1-3",
+      "area": "face_eyes_hair_beard",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png"
+      ],
+      "description": "Clay-like sculpted beard and low-poly faceted beads: The beard reads like a rigid carved bib with dark painted chevron cracks rather than layered hair strands, ends in low-poly faceted octagonal gold cylinder beads, and separates stiffly near the cheeks/jaw."
+    },
+    {
+      "id": "P1-4",
+      "area": "cloak_fur_torc / silhouette_concept_match",
+      "plates": [
+        "01_ue5_three_skins_lineup.png",
+        "02_ue5_warking_face_helmet_macro.png",
+        "08_ue5_360_turntable_sheet.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "Feather-scale fur texture, inflated horizontal shoulder pads, and stiff slab back profile: The bear-pelt fur reads like overlapping flat brown feather/scale plates with painted dark crevices rather than shaggy coarse bear fur; the shoulders puff high and horizontally near ear height (obscuring the lower face at 55 deg in 10); and the cloak hangs as a stiff vertical slab in 90/270 deg side views (08) with an uneven upper/lower tier boundary in 180 deg back view."
+    },
+    {
+      "id": "P1-5",
+      "area": "armor_leather_boots",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png",
+        "04_ue5_barechampion_back_360.png"
+      ],
+      "description": "Stretched chainmail rings and missing leather neckline trim: Chainmail texture distorts and stretches across the shoulders, armpit creases, and upper back sleeves (03, 04), and BareChampion's neckline cuts off bluntly against the neck without the stitched brown leather collar rim shown in neutral_face_front.png."
+    },
+    {
+      "id": "P1-6",
+      "area": "helmet_fidelity",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "08_ue5_360_turntable_sheet.png"
+      ],
+      "description": "Flattened cheek plates and compressed rear neck guard: The cheek plates lie flat/tucked vertically behind the cheeks rather than framing forward like beowulf-front.png/side.png, the brow arch edges look slightly faceted, and the rear neck guard in 180 deg (08) is vertically compressed and partially buried in the top fur ridge compared to beowulf-back.png."
+    },
+    {
+      "id": "P1-7",
+      "area": "weapons_and_grips / silhouette_concept_match",
+      "plates": [
+        "01_ue5_three_skins_lineup.png",
+        "05_ue5_weapons_grips_macro.png",
+        "08_ue5_360_turntable_sheet.png"
+      ],
+      "description": "Overly long/chrome sword blade and flat fuller treatment: The broadsword blade extends noticeably higher above the helmet apex than in beowulf-front.png with a slightly slender profile, overly smooth chrome-like metal shading, and a flat black fuller strip with a thin painted white squiggle instead of carved battle-worn steel."
+    },
+    {
+      "id": "P1-8",
+      "area": "materials_and_skins / armor_leather_boots",
+      "plates": [
+        "01_ue5_three_skins_lineup.png",
+        "04_ue5_barechampion_back_360.png",
+        "05_ue5_weapons_grips_macro.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "Trouser knee AO blotches and skin/leather PBR disparity: Baggy trousers above the boot cuffs exhibit crumpled clay-like folds with dark AO smudges (04, 10), while the arms/hands appear overly smooth and warm-tan compared to the weathered freckled face (03), and leather straps/bracers look overly matte/uniform."
+    }
+  ],
+  "p2_defects": [
+    {
+      "id": "P2-1",
+      "area": "poses_and_board_55deg",
+      "plates": [
+        "06_ue5_combat_poses_sheet.png"
+      ],
+      "description": "VictorySalute raised right-arm shoulder pinching where the bicep/chainmail sleeve emerges from beneath the stiff high-puffed fur mantle."
+    },
+    {
+      "id": "P2-2",
+      "area": "poses_and_board_55deg",
+      "plates": [
+        "06_ue5_combat_poses_sheet.png"
+      ],
+      "description": "DefenseBlock front camera angle frames the shield nearly edge-on while obscuring the sword hand behind the shield, weakening pose readability."
+    },
+    {
+      "id": "P2-3",
+      "area": "poses_and_board_55deg",
+      "plates": [
+        "06_ue5_combat_poses_sheet.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "LungeAttack lower fur cloak hangs relatively stiffly backward without subtle dynamic follow-through matching the forward lunge."
+    },
+    {
+      "id": "P2-4",
+      "area": "materials_and_skins",
+      "plates": [
+        "01_ue5_three_skins_lineup.png"
+      ],
+      "description": "GrendelBane pale grey-white fur pelt accentuates the dark painted crevices between fur plates, creating a slightly zebra-striped/scaly appearance."
+    },
+    {
+      "id": "P2-5",
+      "area": "weapons_and_grips",
+      "plates": [
+        "05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "Shield wooden back crossbar shows an abrupt angular bend near the center grip transition."
+    }
+  ],
+  "strengths": [
+    "Strong heroic tabletop silhouette, base proportioning, and clean fit inside Marmoreal board nodes at 55 degrees (01, 08, 09).",
+    "Clean, immediately distinguishable 3-skin modular lineup (BareChampion, WarKing, GrendelBane) with cohesive silver/charcoal/pale-beard palette shift on GrendelBane (01).",
+    "Zero pedestal overhang across all 5 combat poses (Idle, LungeAttack, DefenseBlock, DeathSettle, Victory), with solid boot grounding on the double-stepped stone pedestal (06).",
+    "Standout HitTint and AshDissolve CPD VFX (07, 10): HitTint isolates cleanly to the hero without bleeding onto the pedestal, and AshDissolve produces clean upward ember burn edges and particles without hollow backface errors.",
+    "Strong base facial sculpt likeness to neutral_face_front.png (forehead/nose scars, brow furrow, stern weathered features) and crisp sun-wheel belt buckle, shield-chape straps, bracer wraps, laced boots, and shield front oak/iron boss."
+  ],
+  "top_fixes_if_not_pass": [
+    "Flip the diagonal chest baldric across all 3 skins to run from Beowulf's left shoulder (viewer's top-right) to his right hip (viewer's bottom-left) connecting to the hip frog, and fix its shoulder wrap on BareChampion.",
+    "Raise and seat the open bronze dragon-head torc at the throat/collarbone so it clasps the two sides of the bear-pelt mantle closed, and re-sculpt the dragon-head terminals to match beowulf-front.png.",
+    "Fix BareChampion's hairline/temple geometry to eliminate all pale gap slivers and floating cheek patches, and replace the clay-like hair cap with cleaner layered hair cards.",
+    "Resolve DeathSettle clipping so the shield rim clears the left fur shoulder mantle, the head/helmet does not sink into the fur collar, and the lower cloak clears the kneeling right leg.",
+    "Clean up the white/silver UV-seam streaks on the sword-hand fingers and adjust the left-hand shield grip so the thumb and fingers wrap naturally around the crossbar inside the boss.",
+    "Correct eye-gaze alignment and add upper-eyelid shadow/wetness, break up the clay-like beard chevrons and faceted gold beads, add the leather neckline rim to chainmail with reduced shoulder UV stretching, lower the inflated fur shoulder slope, and break up the feather-scale fur plates into shaggy bear-pelt tufts."
+  ]
+}

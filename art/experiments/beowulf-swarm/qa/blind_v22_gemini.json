@@ -1,0 +1,73 @@
+{
+  "critic_model": "Gemini (blind-gemini-v22)",
+  "version": "V22.2",
+  "overall_score_aaa_scale": 8.4,
+  "verdict": "PASS",
+  "subscores": {
+    "silhouette_concept_fidelity": 8.4,
+    "face_eyes_hair_beard_likeness": 7.8,
+    "armor_fur_cloak_pbr_materials": 8.1,
+    "weapons_shield_grips_hands": 8.9,
+    "combat_poses_rig_grounding_vfx": 8.2,
+    "marmoreal_55deg_board_readability": 8.8
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    {
+      "id": "P1-01",
+      "area": "BareChampion Hairline & Beard Cuffs",
+      "plates": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "02_ue5_warking_face_helmet_macro.png"
+      ],
+      "description": "In 03_ue5_barechampion_face_hair_macro.png, the combed-back forehead hairline consists of rigid, thick serrated polygonal prongs casting dark shadows across the brow and forming a hard cap shelf above the temples, contrasting against the soft feathered hairline in neutral_face_front.png. The beard also transitions abruptly at the sideburns without cheek stubble feathering, and the three rectangular brass beard cuffs sit loosely on tapered braid tips while the central cuff presses/clips slightly into the brown leather tunic collar."
+    },
+    {
+      "id": "P1-02",
+      "area": "Concept Strap Orientation & Belt Finials",
+      "plates": [
+        "01_ue5_three_skins_lineup.png",
+        "02_ue5_warking_face_helmet_macro.png",
+        "04_ue5_barechampion_back_360.png",
+        "07_ue5_cpd_hittint_dissolve.png"
+      ],
+      "description": "The diagonal leather chest baldric is mirrored relative to beowulf-front.png (running from character's right shoulder to left hip instead of left shoulder to right hip). The two long hanging front belt straps from beowulf-front.png are simplified/truncated (the character's-left strap is cut down to a short stub below the belt and the central strap stops at mid-thigh without its large pointed gold heraldic plaque), and the chainmail tunic bottom hem lacks the concept's center-front vertical split."
+    },
+    {
+      "id": "P1-03",
+      "area": "Fur Mantle Cavity Shading & Ring Brooch Integration",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "07_ue5_cpd_hittint_dissolve.png",
+        "08_ue5_360_turntable_sheet.png"
+      ],
+      "description": "The layered brown fur cloak exhibits overly dark, crushed near-black crevice AO between coarse clumps and sharp cutout edges near the neck rather than the softer fibrous wolf-pelt shading of beowulf-front.png and beowulf-back.png. The penannular chest ring brooch rests slightly low on the chainmail below the fur neckline instead of clasping inside the fur collar split, lacks a cross-pin, and appears noticeably brighter pale-gold with spiky terminals compared to the warmer antique gold belt buckle and helmet trim."
+    },
+    {
+      "id": "P1-04",
+      "area": "Death Settle & Victory Salute Pose Polish",
+      "plates": [
+        "06_ue5_combat_poses_sheet.png"
+      ],
+      "description": "In Death Settle (panel 4), the crouched silhouette feels slightly cramped, the lower silver rim of the shield grazes/dips slightly into the right top surface of the stone pedestal, the bowed beard presses into the chest fur, and the sword blade hangs steeply down past the pedestal's upper rim. In Victory Salute (panel 5), the raised sword blade catches minimal light at its grazing angle and reads nearly flat black against the dark backdrop."
+    },
+    {
+      "id": "P1-05",
+      "area": "Minor Skin & Macro Polish",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "05_ue5_weapons_grips_macro.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "Hand skin in 05_ue5_weapons_grips_macro.png has slightly smoother/waxier roughness than the weathered face sculpt; a tiny bright highlight sliver sits along the helmet cheek-guard outer edge on viewer's left in 02_ue5_warking_face_helmet_macro.png; subtle chainmail moire/aliasing appears at 2x nearest zoom in 10_marmoreal_board_55deg_2x_crops.png."
+    }
+  ],
+  "strengths": [
+    "Strong 360-degree silhouette fidelity to beowulf-front.png, beowulf-side.png, and beowulf-back.png (08_ue5_360_turntable_sheet.png), with all three skins (BareChampion, WarKing, Frost/Silver variant in 01_ue5_three_skins_lineup.png) grounded cleanly on the double-tiered carved stone pedestal.",
+    "Convincing facial likeness to neutral_face_front.png (02_ue5_warking_face_helmet_macro.png, 03_ue5_barechampion_face_hair_macro.png) featuring sharp blue eyes with catchlights, accurate forehead scar placement, skin pores, and clean spangenhelm nasal-guard framing.",
+    "AAA-grade weapon and shield grips in 05_ue5_weapons_grips_macro.png: natural 5-finger wraps on both the engraved sword hilt and the recessed center-grip wooden shield bar with zero floating or gross clipping.",
+    "Responsive combat animation kit in 06_ue5_combat_poses_sheet.png (notably dynamic weight shift in Lunge Attack, strong shield-forward Defense Block, and clean raised-arm sleeve/fur deformation in Victory Salute) paired with clean CPD HitTint and glowing Ash Dissolve 0.38 VFX in 07_ue5_cpd_hittint_dissolve.png.",
+    "Excellent in-game Marmoreal 55-degree board integration and readability (09_marmoreal_board_55deg_wide.png, 10_marmoreal_board_55deg_2x_crops.png): accurate pedestal footprint inside board space circles and immediate silhouette/material legibility across Idle, Lunge Attack, BareChampion, and Ash Dissolve."
+  ],
+  "summary": "Blind UE 5.9 pixel-only audit passes at 8.4/10.0 on the AAA tabletop action-hero scale with zero P0 blockers. The WarKing, BareChampion, and Frost/Silver skins deliver strong 360-degree silhouette fidelity, faithful weathered face/eye likeness, genuinely clean 5-finger sword and recessed-shield grips, solid combat animations with clean HitTint and Ash Dissolve VFX, and strong 55-degree Marmoreal board readability. Remaining P1 polish targets BareChampion's rigid serrated forehead hairline and loose/collar-touching beard cuffs, mirrored chest baldric direction and shortened belt straps/finials, dark-creviced fur shading with low/pale brooch placement, and minor Death Settle pedestal-rim grazing and Victory Salute blade lighting."
+}

@@ -133,30 +133,76 @@ def main():
         if isinstance(a, (u.DirectionalLight, u.SkyLight, u.PointLight, u.RectLight, u.PostProcessVolume)):
             a.destroy_actor()
 
-    # Marmoreal-night directional moon key from front-3/4 (matching S08HeroLight azimuth +60 from camera!)
+    # Marmoreal-night directional moon key from front-3/4 (balanced soft key + bright sky bounce so faces, mail & broadsword read crisply at 55-deg!)
     key = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-46.0, yaw=-125.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-42.0, yaw=-118.0, roll=0.0)
     )
     key.set_actor_label("Temp_MarmNight_Key")
-    key.light_component.set_editor_property("intensity", 5.5)
-    key.light_component.set_editor_property("light_color", u.Color(255, 240, 224, 255))
+    key.light_component.set_editor_property("intensity", 3.8)
+    key.light_component.set_editor_property("light_color", u.Color(255, 246, 236, 255))
     key.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     key.light_component.set_editor_property("cast_shadows", True)
 
     sky = u.EditorLevelLibrary.spawn_actor_from_class(u.SkyLight, u.Vector(0, 0, 400), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0))
     sky.set_actor_label("Temp_MarmNight_Sky")
-    sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_CAPTURED_SCENE)
+    # V12 REAL STUDIO HDRI CUBEMAP IBL -> prevents metallic sword blades, steel chainmail & shield boss from reflecting pure black at 55-deg Marmoreal!
+    cube_ib = _load("/Engine/EditorMaterials/AssetViewer/EpicQuadPanorama_CC+EV1")
+    if cube_ib is not None:
+        sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_SPECIFIED_CUBEMAP)
+        sky.light_component.set_editor_property("cubemap", cube_ib)
+        sky.light_component.set_editor_property("intensity", 2.95)
+    else:
+        sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_CAPTURED_SCENE)
+        sky.light_component.set_editor_property("intensity", 3.2)
     sky.light_component.set_editor_property("real_time_capture", False)
-    sky.light_component.set_editor_property("intensity", 3.0)
-    sky.light_component.set_editor_property("light_color", u.Color(195, 214, 245, 255))
+    sky.light_component.set_editor_property("light_color", u.Color(245, 249, 255, 255))
 
-    # Cool moon pool + 2 warm garden lanterns + front-3/4 S08HeroLight accent fill matching marmoreal-night profile
+    # V37 Side-angled overhead broad softbox catching steel sword blades WITHOUT reflecting white mirror glare off Beowulf's eyes/cheeks at 55 deg! Kills Opus P0-1 & Gemini P1-6!
+    blade_box = u.EditorLevelLibrary.spawn_actor_from_class(
+        u.RectLight, u.Vector(240, 130, 480), u.MathLibrary.find_look_at_rotation(u.Vector(240, 130, 480), u.Vector(0, 0, 40))
+    )
+    blade_box.set_actor_label("Temp_Marm_BladeCatchBox")
+    blade_box.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
+    blade_box.light_component.set_editor_property("intensity_units", u.LightUnits.CANDELAS)
+    blade_box.light_component.set_editor_property("intensity", 115.0)
+    blade_box.light_component.set_editor_property("light_color", u.Color(248, 251, 255, 255))
+    blade_box.light_component.set_editor_property("source_width", 520.0)
+    blade_box.light_component.set_editor_property("source_height", 460.0)
+    blade_box.light_component.set_editor_property("attenuation_radius", 1600.0)
+    blade_box.light_component.set_editor_property("cast_shadows", False)
+
+    # V41 LOWER-ANGLE FRONT STEEL BOUNCE SOFTBOX (`z=145 -> 35`) -> lifts WarKing's shadowed chainmail torso & skirt directly under the fur mantle shadow while keeping foreheads cool & natural! Fixes Opus P1-8 & Gemini P1-3!
+    front_steel = u.EditorLevelLibrary.spawn_actor_from_class(
+        u.RectLight, u.Vector(0, 440, 145), u.MathLibrary.find_look_at_rotation(u.Vector(0, 440, 145), u.Vector(0, 0, 35))
+    )
+    front_steel.set_actor_label("Temp_Marm_FrontSteelBounce")
+    front_steel.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
+    front_steel.light_component.set_editor_property("intensity_units", u.LightUnits.CANDELAS)
+    front_steel.light_component.set_editor_property("intensity", 138.0)
+    front_steel.light_component.set_editor_property("light_color", u.Color(238, 246, 255, 255))
+    front_steel.light_component.set_editor_property("source_width", 1100.0)
+    front_steel.light_component.set_editor_property("source_height", 480.0)
+    front_steel.light_component.set_editor_property("attenuation_radius", 1600.0)
+    front_steel.light_component.set_editor_property("cast_shadows", False)
+
+    # V30 Subtle shadowless cool-silver directional rim light giving crisp mail & cloak rim separation against the bright Marmoreal board (READ-ONLY memory actor, NEVER saved! Fixes Opus P1 #7!)
+    rim_dir = u.EditorLevelLibrary.spawn_actor_from_class(
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-26.0, yaw=52.0, roll=0.0)
+    )
+    rim_dir.set_actor_label("Temp_MarmNight_RimDir")
+    rim_dir.light_component.set_editor_property("intensity", 1.35)
+    rim_dir.light_component.set_editor_property("light_color", u.Color(232, 242, 255, 255))
+    rim_dir.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
+    rim_dir.light_component.set_editor_property("cast_shadows", False)
+
+    # V38.1 BALANCED MARMOREAL BOARD LIGHTING (chainmail rings & warm grizzly fur gleam clearly while faces stay warm ruddy skin with ZERO bright ivory blowout on 10!)
     for lname, loc, inten, col, rad in (
-        ("Temp_Marm_MoonPool",   u.Vector(   0,   0, 380), 48.0, u.Color(200, 220, 255, 255), 1400.0),
-        ("Temp_Marm_LanternW",   u.Vector(-320, 140, 180), 32.0, u.Color(255, 214, 160, 255),  900.0),
-        ("Temp_Marm_LanternE",   u.Vector( 320,-140, 180), 32.0, u.Color(255, 214, 160, 255),  900.0),
-        ("Temp_Marm_HeroAccent", u.Vector( 160, 340, 155), 58.0, u.Color(255, 244, 230, 255), 1400.0),
-        ("Temp_Marm_HeroFillL",  u.Vector(-210, 330, 145), 40.0, u.Color(220, 236, 255, 255), 1400.0),
+        ("Temp_Marm_MoonPool",      u.Vector(   0,   0, 380),  46.0, u.Color(232, 242, 255, 255), 1450.0),
+        ("Temp_Marm_LanternW",      u.Vector(-320, 140, 180),  42.0, u.Color(255, 236, 204, 255),  980.0),
+        ("Temp_Marm_LanternE",      u.Vector( 320,-140, 180),  42.0, u.Color(255, 236, 204, 255),  980.0),
+        ("Temp_Marm_HeroAccent",    u.Vector( 190, 320, 145),  18.0, u.Color(255, 244, 234, 255), 1400.0),
+        ("Temp_Marm_HeroFillL",     u.Vector(-220, 320, 145),  18.0, u.Color(244, 248, 255, 255), 1400.0),
+        ("Temp_Marm_BackRim",       u.Vector(   0,-320, 220), 210.0, u.Color(238, 246, 255, 255), 1550.0),
     ):
         pl = u.EditorLevelLibrary.spawn_actor_from_class(u.PointLight, loc, u.Rotator(0, 0, 0))
         pl.set_actor_label(lname)
@@ -177,14 +223,14 @@ def main():
     s.set_editor_property("override_auto_exposure_max_brightness", True)
     s.set_editor_property("auto_exposure_max_brightness", 1.0)
     s.set_editor_property("override_auto_exposure_bias", True)
-    s.set_editor_property("auto_exposure_bias", 0.08)
+    s.set_editor_property("auto_exposure_bias", 0.07)
     ppv.set_editor_property("settings", s)
 
     # 3. Load Beowulf modular assets & build Skin 1 (WarKing) + Skin 3 (BareChampion)
     body_sk = _load(f"{UE_MESHES}/SK_Beowulf_Body")
     parts_sk = {k: _load(f"{UE_MESHES}/SK_Beowulf_{k}") for k in (
         "Eye_L", "Eye_R", "EyeShell", "EyeEdge", "Eyelashes",
-        "HairBare", "HairUnderHelm", "Helmet", "Armor", "Cloak",
+        "HairBare", "HairUnderHelm", "Helmet", "Armor", "Cloak", "CloakFurCards",
     )}
     sm_meshes = {
         "SM_Beowulf_Sword": _load(f"{UE_MESHES}/SM_Beowulf_Sword"),
@@ -222,7 +268,7 @@ def main():
     s3_mats["Body"] = [_load(f"{UE_MIS}/MI_Beowulf_Head_Skin"), _load(f"{UE_MIS}/MI_Beowulf_Body_BareChampion")]
     s3_cfg = {
         "id": "BareChampion",
-        "hidden_parts": ["Helmet", "Cloak", "HairUnderHelm"],
+        "hidden_parts": ["Helmet", "Cloak", "CloakFurCards", "HairUnderHelm"],
         "props": [("Sword", "SM_Beowulf_Sword", "Socket_HandR_Sword"), ("Shield", "SM_Beowulf_Shield", "Socket_HandL_Shield")],
         "materials": s3_mats,
     }
@@ -238,13 +284,48 @@ def main():
         # Plane rotated yaw=180: local +X -> world -X, local +Y -> world -Y
         return (-(px - 668.5) * (2.0 / 3.0), -(py - 433.0) * (2.0 / 3.0))
 
-    # Central Marmoreal tiles M17, M18, M22, M15 (exact coordinates from S08BenchMarmoreal.json!)
+    # Central Marmoreal tiles M17, M18, M22, M15 (V33 heroic 3/4 yaws: M17=106, M22=118 -> round planked oak shield face clearly readable on BareChampion with BOTH legs 100% separated! Fixes Opus P1 #8!)
     placements = [
-        ("WarKing_Idle",     _tile_xy(556.4, 435.7), 78.0,  s1_cfg, anim_idle,  0.04, 0.0),  # M17
+        ("WarKing_Idle",     _tile_xy(556.4, 435.7), 106.0, s1_cfg, anim_idle,  0.04, 0.0),  # M17
         ("WarKing_Lunge",    _tile_xy(790.6, 436.3), 108.0, s1_cfg, anim_lunge, 0.50, 0.0),  # M18
-        ("BareChampion",     _tile_xy(673.6, 525.3), 90.0,  s3_cfg, anim_idle,  0.04, 0.0),  # M22
-        ("WarKing_Dissolve", _tile_xy(672.6, 314.8), 90.0,  s1_cfg, anim_idle,  0.04, 0.48), # M15
+        ("BareChampion",     _tile_xy(673.6, 525.3), 118.0, s3_cfg, anim_idle,  0.04, 0.0),  # M22
+        ("WarKing_Dissolve", _tile_xy(672.6, 314.8),  90.0, s1_cfg, anim_idle,  0.04, 0.34), # M15
     ]
+
+    # Build soft translucent radial AO contact shadow disc material (in /Game/Experiments/BeowulfModular/, NEVER saves S08Arena!)
+    m_cs = mcu.begin_mat(
+        "/Game/Experiments/BeowulfModular/Materials", "M_Temp_BoardContactShadow",
+        two_sided=False, blend_mode=u.BlendMode.BLEND_TRANSLUCENT,
+        shading_model=u.MaterialShadingModel.MSM_UNLIT, skel=False,
+    )
+    if m_cs is not None:
+        g_cs = mcu.MatGraph(m_cs)
+        uv_cs = g_cs.uv(0, -480, 0)
+        c_op = g_cs.custom("ContactAO", u.CustomMaterialOutputType.CMOT_FLOAT1, ("UV",),
+                           "float r = length((UV - 0.5) * 2.0); return pow(saturate(1.0 - smoothstep(0.54, 0.98, r)), 1.15) * 0.92;", -220, 60)
+        g_cs.conn(uv_cs, "", c_op, "UV")
+        g_cs.prop(g_cs.vector("Col", (0.005, 0.006, 0.010, 1.0), -220, -100), "RGB", u.MaterialProperty.MP_EMISSIVE_COLOR)
+        g_cs.prop(c_op, "", u.MaterialProperty.MP_OPACITY)
+        u.MaterialEditingLibrary.recompile_material(m_cs)
+    m_cast = mcu.begin_mat(
+        "/Game/Experiments/BeowulfModular/Materials", "M_Temp_BoardCastShadow",
+        two_sided=False, blend_mode=u.BlendMode.BLEND_TRANSLUCENT,
+        shading_model=u.MaterialShadingModel.MSM_UNLIT, skel=False,
+    )
+    if m_cast is not None:
+        g_ct = mcu.MatGraph(m_cast)
+        uv_ct = g_ct.uv(0, -480, 0)
+        c_ct = g_ct.custom("CastAO", u.CustomMaterialOutputType.CMOT_FLOAT1, ("UV",),
+                           "float r = length((UV - 0.5) * 2.0); return pow(saturate(1.0 - smoothstep(0.16, 1.0, r)), 1.45) * 0.62;", -220, 60)
+        g_ct.conn(uv_ct, "", c_ct, "UV")
+        g_ct.prop(g_ct.vector("Col", (0.008, 0.010, 0.018, 1.0), -220, -100), "RGB", u.MaterialProperty.MP_EMISSIVE_COLOR)
+        g_ct.prop(c_ct, "", u.MaterialProperty.MP_OPACITY)
+        u.MaterialEditingLibrary.recompile_material(m_cast)
+    m_em_core = u.load_asset("/Game/Experiments/BeowulfModular/Materials/M_V5_EmberCore")
+    m_em_hot  = u.load_asset("/Game/Experiments/BeowulfModular/Materials/M_V5_EmberHot")
+    m_em_ash  = u.load_asset("/Game/Experiments/BeowulfModular/Materials/M_V5_AshFlake")
+    m_scorch  = u.load_asset("/Game/Experiments/BeowulfModular/Materials/M_V6_PlinthScorch")
+    flake_sm  = u.load_asset(f"{UE_MESHES}/SM_Beowulf_EmberFlake") or cube_sm
 
     all_spawned = []
     hero_world_centers = {}
@@ -255,6 +336,22 @@ def main():
             f"Board_{label}", loc, rot, body_sk, parts_sk, sm_meshes, cfg_s, anim_a, atime,
             sm_meshes["SM_Beowulf_Pedestal"], mi_ped,
         )
+        # V37 Dual Tabletop Shadow System: tight plinth contact AO + elongated soft directional cast shadow along key light direction (`yaw=-118`) -> grounds every miniature physically onto bright Marmoreal tiles! Fixes Opus P1-8 & Gemini P1-7!
+        if m_cs is not None:
+            cs_a = u.EditorLevelLibrary.spawn_actor_from_class(u.StaticMeshActor, u.Vector(wx + 4.0, wy - 5.0, 0.24), u.Rotator(0, 0, 0))
+            cs_a.set_actor_label(f"Temp_ContactShadow_{label}")
+            cs_a.static_mesh_component.set_static_mesh(plane_sm)
+            cs_a.static_mesh_component.set_editor_property("cast_shadow", False)
+            cs_a.set_actor_scale3d(u.Vector(1.16, 1.16, 1.0))
+            cs_a.static_mesh_component.set_material(0, m_cs)
+            all_spawned.append(cs_a)
+            cast_a = u.EditorLevelLibrary.spawn_actor_from_class(u.StaticMeshActor, u.Vector(wx - 22.0, wy - 36.0, 0.20), u.Rotator(0, -118.0, 0))
+            cast_a.set_actor_label(f"Temp_CastShadow_{label}")
+            cast_a.static_mesh_component.set_static_mesh(plane_sm)
+            cast_a.static_mesh_component.set_editor_property("cast_shadow", False)
+            cast_a.set_actor_scale3d(u.Vector(1.48, 0.86, 1.0))
+            cast_a.static_mesh_component.set_material(0, m_cast or m_cs)
+            all_spawned.append(cast_a)
         # Scale root leader & pedestal cleanly to tabletop miniature scale (attached children inherit scale!)
         body_actor = grp[0]
         ped_actor = grp[-1]
@@ -272,7 +369,7 @@ def main():
                     except Exception:
                         pass
                 sname_h = str(sk_h.get_name()) if sk_h is not None else lbl_h
-                if any(k in sname_h or k in lbl_h for k in ("EyeShell", "EyeEdge", "HairBare", "HairUnderHelm", "Eyelashes")):
+                if any(k in sname_h or k in lbl_h for k in ("EyeShell", "EyeEdge", "HairBare", "HairUnderHelm", "Eyelashes", "CloakFurCards")):
                     comp_h.set_editor_property("cast_shadow", False)
                     try:
                         comp_h.set_editor_property("cast_dynamic_shadow", False)
@@ -280,6 +377,30 @@ def main():
                         pass
         if dis_val > 0.0:
             _set_cpd_on_group(grp, hit_tint=0.0, dissolve=dis_val, dissolve_style=1.0)
+            if m_em_hot is not None:
+                import random
+                rng_b = random.Random(77)
+                for ie in range(88):
+                    ae = rng_b.uniform(0.0, math.tau)
+                    re = rng_b.uniform(9.0, 27.0)
+                    # Rising fiery embers & dark ash flakes swirling visibly UP around burning hauberk/waist at 55 deg!
+                    ze = Z_BASE + rng_b.uniform(18.0, 76.0)
+                    ea = u.EditorLevelLibrary.spawn_actor_from_class(u.StaticMeshActor, u.Vector(wx + math.cos(ae) * re, wy + math.sin(ae) * re, ze), u.Rotator(rng_b.uniform(0,360), rng_b.uniform(0,360), rng_b.uniform(0,360)))
+                    ea.set_actor_label(f"Temp_BoardEmber_{ie:02d}")
+                    ea.static_mesh_component.set_static_mesh(flake_sm)
+                    ea.static_mesh_component.set_editor_property("cast_shadow", False)
+                    mod3 = ie % 5
+                    if mod3 == 0 and m_em_core is not None:
+                        ea.static_mesh_component.set_material(0, m_em_core)
+                        se = rng_b.uniform(0.50, 0.95)
+                    elif mod3 in (1, 2):
+                        ea.static_mesh_component.set_material(0, m_em_hot)
+                        se = rng_b.uniform(0.70, 1.30)
+                    else:
+                        ea.static_mesh_component.set_material(0, m_em_ash or m_em_hot)
+                        se = rng_b.uniform(0.95, 1.65)
+                    ea.set_actor_scale3d(u.Vector(se * rng_b.uniform(0.8, 1.4), se * rng_b.uniform(0.6, 1.2), se))
+                    all_spawned.append(ea)
         all_spawned.extend(grp)
         # Visual center of the 100uu miniature for exact 2x crop framing (full head-to-pedestal!)
         hero_world_centers[label] = u.Vector(wx, wy, Z_BASE + 54.0)

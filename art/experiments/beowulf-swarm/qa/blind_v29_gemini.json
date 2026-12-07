@@ -1,0 +1,114 @@
+{
+  "critic": "blind-gemini-v29",
+  "model": "gemini-3.1-pro",
+  "verdict": "PASS",
+  "overall_score_aaa_scale": 8.8,
+  "subscores": {
+    "silhouette_and_concept_fidelity": 8.8,
+    "face_eyes_beard_hair": 8.5,
+    "materials_and_pbr": 8.6,
+    "weapons_and_hand_grips": 9.2,
+    "combat_poses_and_cpd": 8.9,
+    "board_readability_55deg": 8.8
+  },
+  "p0_defects": [],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "category": "silhouette_and_concept_fidelity",
+      "plates": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "On BareChampion (exposed shoulders without fur cloak), the diagonal leather baldric strap exhibits a noticeable wavy bend and slight edge tuck/recession into the chainmail crease over the right clavicle/shoulder crest, which reads clearly in the 55-degree 2x board crop."
+    },
+    {
+      "id": "P1-2",
+      "category": "face_eyes_beard_hair",
+      "plates": [
+        "03_ue5_barechampion_face_hair_macro.png"
+      ],
+      "description": "At the left and right outer corners of BareChampion's lower beard, the outer curled beard locks press directly against and slightly intersect the brown leather neck collar piping of the chainmail hauberk, creating a pinched collar junction."
+    },
+    {
+      "id": "P1-3",
+      "category": "face_eyes_beard_hair",
+      "plates": [
+        "03_ue5_barechampion_face_hair_macro.png",
+        "04_ue5_barechampion_back_360.png"
+      ],
+      "description": "BareChampion hair has a slightly hard hairline transition at the forehead, covers the ears more heavily than neutral_face_front.png, and shows a slightly tall, dense clay-like streak silhouette across the back crown."
+    },
+    {
+      "id": "P1-4",
+      "category": "materials_and_pbr",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "08_ue5_360_turntable_sheet.png"
+      ],
+      "description": "Close inspection of the bear fur cloak reveals planar layered fur-card edges and crisp cutout rims along the shoulder tufts, looking slightly more card-stacked than the softer sculpted fur locks in the concept references."
+    }
+  ],
+  "p2_defects": [
+    {
+      "id": "P2-1",
+      "category": "silhouette_and_concept_fidelity",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "01_ue5_three_skins_lineup.png"
+      ],
+      "description": "The gold penannular cloak brooch sits slightly lower on the chest with a thinner, cleaner satin-gold finish than the chunky tarnished beast-head bronze ring higher on the collar in beowulf-front.png."
+    },
+    {
+      "id": "P2-2",
+      "category": "face_eyes_beard_hair",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "03_ue5_barechampion_face_hair_macro.png"
+      ],
+      "description": "The three braided beard tips terminate somewhat bluntly right above the neck collar/brooch compared to the softer tapered ends in beowulf-front.png."
+    },
+    {
+      "id": "P2-3",
+      "category": "materials_and_pbr",
+      "plates": [
+        "02_ue5_warking_face_helmet_macro.png",
+        "05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "Forearm skin appears noticeably smoother than the finely weathered, scarred facial skin, and the dark steel helmet plates show slightly pronounced vertical noise along plate edges."
+    },
+    {
+      "id": "P2-4",
+      "category": "weapons_and_hand_grips",
+      "plates": [
+        "05_ue5_weapons_grips_macro.png"
+      ],
+      "description": "In the macro sword-grip shot, the lower curled ring and pinky fingers show slightly sharp dark crease lines on the skin texture."
+    },
+    {
+      "id": "P2-5",
+      "category": "combat_poses_and_cpd",
+      "plates": [
+        "06_ue5_combat_poses_sheet.png"
+      ],
+      "description": "Defense Block shield top rim sits with tight clearance beneath the beard tips, and Death Settle shows mild stiffness across the flexed chainmail hauberk hem and belt straps over the kneeling thigh."
+    },
+    {
+      "id": "P2-6",
+      "category": "board_readability_55deg",
+      "plates": [
+        "09_marmoreal_board_55deg_wide.png",
+        "10_marmoreal_board_55deg_2x_crops.png"
+      ],
+      "description": "Under Marmoreal board overhead lighting, dark chainmail and boot shadows drop slightly dark on the unlit side, though metallic rims, sword fuller, gold accents, and skin keep poses readable."
+    }
+  ],
+  "strengths": [
+    "Strong concept fidelity across WarKing, BareChampion, and the silver/frost 3rd skin variant in proportions, cloak drape, chainmail hauberk, knotwork trim, belt assembly, and two-tier carved basalt plinth.",
+    "Lifelike facial rendering with focused blue eyes, corneal catchlights, weathered skin pores, crow's feet, forehead/nose scars matching neutral_face_front.png, snug non-clipping spangenhelm fit, and 360-degree bare hair coverage.",
+    "Standout weapon and hand execution in macro inspection: 5-finger articulated sword grip on an etched Celtic-fuller blade and authentic recessed hollow-boss center-grip Viking shield with clean finger wrap.",
+    "Five expressive, readable combat poses with reliable plinth contact (Death Settle knee, cloak, and lowered sword tip clear the plinth cleanly) plus uniform full-character CPD HitTint and synchronous ember/ash Dissolve.",
+    "Excellent 55-degree Marmoreal board readability with strong figure-ground contrast, crisp silhouette separation across variants, and legible details in 2x nearest-neighbor crops."
+  ],
+  "summary": "Independent blind UE 5.9 pixels-only audit of Beowulf passes at 8.8/10 AAA scale with 0 P0 defects. Concept fidelity, lifelike face/eyes, 360-degree construction, weapon/shield grips, combat poses, HitTint/Ash Dissolve, and Marmoreal 55-degree board readability all meet commercial ship quality. Remaining P1 polish items are minor: BareChampion's exposed baldric strap waves/tucks slightly at the right shoulder crest, outer beard curls pinch slightly into the chainmail neck collar, BareChampion hair reads slightly heavy over the ears/back crown, and close-up bear fur shows layered card edges."
+}
