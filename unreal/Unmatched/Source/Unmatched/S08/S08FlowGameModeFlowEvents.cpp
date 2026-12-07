@@ -7,6 +7,9 @@
 #include "UnrealClient.h"
 
 void AS08FlowGameMode::RunAutoDrive() {
+#if !UE_BUILD_SHIPPING
+  if (Tourney.IsValid()) return;
+#endif
   // The room code itself is intentionally absent from this line: traces are
   // published evidence and must not carry joinable codes.
   TraceLines.Add(FString::Printf(TEXT("AUTO mode create=%d joinByCode=%s maneuver=%d"),
@@ -20,6 +23,9 @@ void AS08FlowGameMode::RunAutoDrive() {
 }
 
 void AS08FlowGameMode::AutoAdvance() {
+#if !UE_BUILD_SHIPPING
+  if (Tourney.IsValid()) return;
+#endif
   if (!bAuto || !Flow.IsValid()) return;
   const ES08Stage Stage = Flow->GetStage();
   const FS08RoomState& Room = Flow->GetRoom();

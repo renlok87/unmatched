@@ -115,7 +115,16 @@ void AS08FlowGameMode::RefreshUmCombat() {
   In.Attacker = Fighter(AttackerId, bStaged ? MatchPresentation->CombatStage.GetInput().AttackerLabel : FString());
   In.Target = Fighter(TargetId, bStaged ? MatchPresentation->CombatStage.GetInput().TargetLabel : FString());
   if (In.bOpen) {
-    In.AttackCard = S08UmHudCombat::CombatCard(Hud, Combat.bHasAttackerCard ? Combat.AttackerCardId : FString());
+    if (!Combat.BonusAttackName.IsEmpty()) {
+      const FS09PlayerPanel* AttackerPanel = nullptr;
+      for (const FS09PlayerPanel* Panel : {Hud.ViewerPanel(), Hud.OpponentPanel()}) {
+        if (Panel && Panel->PlayerId == In.Attacker.OwnerId) AttackerPanel = Panel;
+      }
+      In.AttackCard = FS09CombatReveal::BonusAttackCardView(
+          Combat, AttackerPanel ? AttackerPanel->Discard : TArray<FS09CardView>());
+    } else {
+      In.AttackCard = S08UmHudCombat::CombatCard(Hud, Combat.bHasAttackerCard ? Combat.AttackerCardId : FString());
+    }
     In.DefenseCard = S08UmHudCombat::CombatCard(Hud, Combat.bHasDefenderCard ? Combat.DefenderCardId : FString());
   }
   // the own defender in the defense window: the draft, the reasons and the server-anchored deadline (HB-31)

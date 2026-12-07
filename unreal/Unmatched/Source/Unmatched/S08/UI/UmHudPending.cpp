@@ -31,6 +31,7 @@
 #include "Styling/SlateTypes.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
+#include "Internationalization/Culture.h"
 #include "Rendering/SlateRenderer.h"
 
 const TCHAR* const UUmHudPending::WidgetBlueprintPath = TEXT("/Game/S08/UI/Hud/WBP_UI_HUD_PENDING");
@@ -38,7 +39,8 @@ const TCHAR* const UUmHudPending::WidgetBlueprintPath = TEXT("/Game/S08/UI/Hud/W
 bool FUmPendingModel::operator==(const FUmPendingModel& O) const {
   return View == O.View && Body == O.Body && Compact == O.Compact && Kind == O.Kind && HeadId == O.HeadId && Title == O.Title &&
          Text == O.Text && Icon == O.Icon && QueueMore == O.QueueMore && Options == O.Options && Selected == O.Selected &&
-         Cards == O.Cards && HeroSlug == O.HeroSlug && PickNeed == O.PickNeed && PickHave == O.PickHave && Number == O.Number &&
+         Cards == O.Cards && HeroSlug == O.HeroSlug && PickNeed == O.PickNeed && PickHave == O.PickHave &&
+         bFlexible == O.bFlexible && Number == O.Number &&
          bConfirm == O.bConfirm && ConfirmKey == O.ConfirmKey && ConfirmWhy.Key == O.ConfirmWhy.Key &&
          ConfirmWhy.Args.OrderIndependentCompareEqual(O.ConfirmWhy.Args) && bSecondary == O.bSecondary &&
          SecondaryKey == O.SecondaryKey && bStay == O.bStay && bDecline == O.bDecline && bBack == O.bBack &&
@@ -543,7 +545,8 @@ FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Kn
     }
     return bRu ? TEXT("Ящик Пандоры") : TEXT("Pandora's Box");
   }
-  if (Head.Id.StartsWith(TEXT("sisters-spell:")) || Head.Id.StartsWith(TEXT("sisters-spell-target:"))) {
+  if (Head.Id.StartsWith(TEXT("sisters-spell:")) || Head.Id.StartsWith(TEXT("sisters-spell-target:")) ||
+      Head.Id.StartsWith(TEXT("sisters-spell-effect:"))) {
     if (OutText && !bRu) {
       if (Head.Id.StartsWith(TEXT("sisters-spell:"))) {
         *OutText = TEXT("Choose a Wayward Sisters spell.");
@@ -596,6 +599,16 @@ FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Kn
   if (Head.Id.StartsWith(TEXT("ability-chupacabra-draw-"))) {
     if (OutText) *OutText = bRu ? TEXT("Взять карту после атаки?") : TEXT("Draw a card after attacking?");
     return bRu ? TEXT("Голод") : TEXT("The Hunger");
+  }
+  if (Head.Id.StartsWith(TEXT("fog-setup:"))) {
+    if (OutText) *OutText = bRu ? TEXT("Разместите жетон тумана на свободной клетке.") : TEXT("Place a fog token in an empty space.");
+    return bRu ? TEXT("Туман") : TEXT("Fog");
+  }
+  if (Head.Id.StartsWith(TEXT("fog-return:"))) {
+    if (const FString* Hero = HeroNames.Find(Head.PlayerId)) {
+      return bRu ? UmWorldLayer::DisplayNameOf(*Hero) : *Hero;
+    }
+    return bRu ? TEXT("Возврат бойца") : TEXT("Return Fighter");
   }
   FString Id = Head.Id;
   Id.RemoveFromStart(TEXT("discard-choice-"));
@@ -681,6 +694,16 @@ FString ChoiceLabel(const FS08PendingEffect& Effect, const FS08PendingOption& Op
     if (Option.Label.StartsWith(TEXT("Открыть «"))) return TEXT("Open next card");
     if (Option.Label.StartsWith(TEXT("Пандора получает "))) return TEXT("Take misery damage");
   }
+  if (bRu) {
+    if (Option.Label.Equals(TEXT("Draw 1 card"), ESearchCase::IgnoreCase)) return TEXT("Взять 1 карту");
+    if (Option.Label.Equals(TEXT("Do not draw"), ESearchCase::IgnoreCase) ||
+        Option.Label.Equals(TEXT("Don't draw"), ESearchCase::IgnoreCase)) {
+      return TEXT("Не брать");
+    }
+    if (Option.Label.Equals(TEXT("Yes"), ESearchCase::IgnoreCase)) return TEXT("Да");
+    if (Option.Label.Equals(TEXT("No"), ESearchCase::IgnoreCase)) return TEXT("Нет");
+    if (Option.Label.Equals(TEXT("Pass"), ESearchCase::IgnoreCase)) return TEXT("Пропустить");
+  }
   return UmText::SanitizeDisplayGlyphs(Option.Label, bRu);
 }
 
@@ -732,6 +755,14 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
     M.HeadId = H.Id;
     M.Kind = H.Type;
     M.Title = SourceName(H, In.Known, In.HeroNames, In.OwnerDiscard, In.bRu, &SourceText);
+    // UIBUG-017: never display a header-less pending panel when an effect id prefix wasn't matched.
+    if (M.Title.IsEmpty()) {
+      if (const FString* Hero = In.HeroNames.Find(H.PlayerId); Hero && !Hero->IsEmpty()) {
+        M.Title = In.bRu ? UmWorldLayer::DisplayNameOf(*Hero) : *Hero;
+      } else {
+        M.Title = UmPdString(TEXT("hud.pending.default_title"));
+      }
+    }
     const FString Printed = UmText::SanitizeDisplayGlyphs(
         SourceText.TrimStartAndEnd().IsEmpty() ? H.Text.TrimStartAndEnd() : SourceText.TrimStartAndEnd(), In.bRu);
     for (int32 I = 1; I < Ui.PendingQueue.Num(); ++I) {
@@ -807,6 +838,7 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
       M.Number.Max = FMath::Max(0, H.Options.Num() - 1);
       M.Number.Value = FMath::Clamp(Ui.PendingOptionIndex, M.Number.Min, M.Number.Max);
       M.Number.ConfirmWhy = In.BusyWhy;
+      M.Number.bCanCancel = H.bOptional;
     } else if (T == TEXT("CHOOSE_ONE")) {
       M.View = EUmPendingView::Modal;
       M.Body = EUmPendingBody::Options;
@@ -819,26 +851,48 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
       M.ConfirmWhy = Busy(M.Selected >= 0 ? FS09Reason() : Count(1, 0));
       M.bBack = M.Selected >= 0 && !In.BusyWhy.IsSet();
     } else if (H.IsRevealedCardChoice()) {
-      const bool bOrder = H.Mode == TEXT("ORDER") || H.CardChoice == TEXT("STACK_FROM_HAND");
-      M.View = EUmPendingView::Modal;
-      M.Body = bOrder ? EUmPendingBody::Order : EUmPendingBody::Pick;
-      // 2026-10-15 playtest: the ORDER step showed the same card text as the pick and nothing on what to click
-      const FString OrderHint = bOrder ? UmPdString(TEXT("why.order.pick")) : FString();
-      M.Text = OrderHint.IsEmpty() ? Printed : Printed + TEXT(" ") + OrderHint;
-      M.HeroSlug = In.OwnHeroSlug;
-      for (const FS09CardView& C : In.Revealed) {
-        FUmPendingCard Card;
-        Card.Card = C;
-        const int32 At = Ui.PendingCardIds.IndexOfByKey(C.InstanceId);
-        Card.bMarked = !bOrder && At != INDEX_NONE;
-        Card.Order = bOrder && At != INDEX_NONE ? At + 1 : 0;
-        M.Cards.Add(Card);
+      if (H.CardChoice == TEXT("INSPECT_OPPONENT_HAND")) {
+        // UIBUG-003: view-only opponent hand inspection (e.g. Dracula, Sherlock, Titania) - 0 cards required to confirm.
+        M.View = EUmPendingView::Modal;
+        M.Body = EUmPendingBody::Pick;
+        M.Text = Printed;
+        M.HeroSlug = In.OwnHeroSlug;
+        for (const FS09CardView& C : In.Revealed) {
+          FUmPendingCard Card;
+          Card.Card = C;
+          Card.bMarked = false;
+          Card.bSelectable = false;
+          M.Cards.Add(Card);
+        }
+        M.PickNeed = 0;
+        M.PickHave = 0;
+        M.bConfirm = true;
+        M.ConfirmWhy = In.BusyWhy;
+      } else {
+        const bool bOrder = H.Mode == TEXT("ORDER") ||
+                            (H.CardChoice == TEXT("STACK_FROM_HAND") && (In.PickNeed > 1 || (H.bHasValue && H.Value > 1)));
+        M.View = EUmPendingView::Modal;
+        M.Body = bOrder ? EUmPendingBody::Order : EUmPendingBody::Pick;
+        // 2026-10-15 playtest: the ORDER step showed the same card text as the pick and nothing on what to click
+        const FString OrderHint = bOrder ? UmPdString(TEXT("why.order.pick")) : FString();
+        M.Text = OrderHint.IsEmpty() ? Printed : Printed + TEXT(" ") + OrderHint;
+        M.HeroSlug = In.OwnHeroSlug;
+        for (const FS09CardView& C : In.Revealed) {
+          FUmPendingCard Card;
+          Card.Card = C;
+          const int32 At = Ui.PendingCardIds.IndexOfByKey(C.InstanceId);
+          Card.bMarked = !bOrder && At != INDEX_NONE;
+          Card.Order = bOrder && At != INDEX_NONE ? At + 1 : 0;
+          Card.bSelectable = H.SelectableCardIds.IsEmpty() || H.SelectableCardIds.Contains(C.InstanceId);
+          M.Cards.Add(Card);
+        }
+        M.PickNeed = In.PickNeed > 0 ? In.PickNeed : (bOrder ? M.Cards.Num() : (H.bHasValue ? H.Value : 2));
+        M.PickHave = Ui.PendingCardIds.Num();
+        M.bFlexible = H.bFlexibleCardCount;
+        M.bConfirm = true;
+        const bool bValidCount = H.bFlexibleCardCount ? M.PickHave > 0 && M.PickHave <= M.PickNeed : M.PickHave == M.PickNeed;
+        M.ConfirmWhy = Busy(bValidCount ? FS09Reason() : Count(M.PickNeed, M.PickHave));
       }
-      M.PickNeed = In.PickNeed > 0 ? In.PickNeed : (bOrder ? M.Cards.Num() : (H.bHasValue ? H.Value : 2));
-      M.PickHave = Ui.PendingCardIds.Num();
-      M.bConfirm = true;
-      const bool bValidCount = H.bFlexibleCardCount ? M.PickHave > 0 && M.PickHave <= M.PickNeed : M.PickHave == M.PickNeed;
-      M.ConfirmWhy = Busy(bValidCount ? FS09Reason() : Count(M.PickNeed, M.PickHave));
     } else if (T == TEXT("PLACE") && H.bRestoreFullHealth && In.ReviveLabels.Num() > 1 && Ui.PendingFighterId.IsEmpty()) {
       // Defeated fighters have no clickable figure on the board, and can share the same last cell.
       M.View = EUmPendingView::Modal;
@@ -939,6 +993,32 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
     M.Text = In.bStatusSaysOpp ? FString() : UmPdString(TEXT("why.wait.opponent.choice"));
     if (M.Title.IsEmpty() && M.Text.IsEmpty()) return FUmPendingModel();
     M.BusyWhy.Reset();
+    return M;
+  }
+  // ---- UIBUG-010: Alice start-of-game stance choice (big / small via setStance) ----
+  if (In.bAliceStanceChoice) {
+    M.HeadId = TEXT("alice-start-stance");
+    M.Kind = TEXT("STANCE_CHOICE");
+    M.Title = In.bRu ? TEXT("Алиса · Начальная стойка") : TEXT("Alice · Starting Stance");
+    if (In.bAliceStanceCollapsed) {
+      M.View = EUmPendingView::Collapsed;
+      FFormatNamedArguments A;
+      A.Add(TEXT("card"), FText::FromString(M.Title));
+      M.Text = UmPdString(TEXT("hud.pending.collapsed"), &A);
+      return M;
+    }
+    M.View = EUmPendingView::Modal;
+    M.Body = EUmPendingBody::Options;
+    M.Text = In.bRu ? TEXT("Выберите начальную стойку перед первым действием.")
+                    : TEXT("Choose your starting stance before your first action.");
+    M.Options.Add(In.bRu ? TEXT("Большая (+2 к атаке)") : TEXT("Big (+2 to attacks)"));
+    M.Options.Add(In.bRu ? TEXT("Маленькая (+1 к защите)") : TEXT("Small (+1 to defense)"));
+    M.Selected = In.AliceStanceSelected;
+    M.bConfirm = true;
+    M.ConfirmKey = TEXT("hud.number.confirm");
+    M.ConfirmWhy = Busy(M.Selected >= 0 ? FS09Reason() : Count(1, 0));
+    M.bBack = M.Selected >= 0 && !In.BusyWhy.IsSet();
+    M.bCollapse = true;
     return M;
   }
   return M;
@@ -1376,7 +1456,14 @@ void UUmHudPending::Relayout() {
     FFormatNamedArguments A;
     A.Add(TEXT("k"), FText::AsNumber(Model.PickHave));
     A.Add(TEXT("n"), FText::AsNumber(Model.PickNeed));
-    LabelsNow.Add(FName(TEXT("Counter")), UmPdString(TEXT("hud.pending.pick.count"), &A));
+    if (Model.bFlexible) {
+      const bool bRu = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName() != TEXT("en");
+      LabelsNow.Add(FName(TEXT("Counter")),
+                    bRu ? FString::Printf(TEXT("Выбрано %d (до %d)"), Model.PickHave, Model.PickNeed)
+                        : FString::Printf(TEXT("Picked %d (up to %d)"), Model.PickHave, Model.PickNeed));
+    } else {
+      LabelsNow.Add(FName(TEXT("Counter")), UmPdString(TEXT("hud.pending.pick.count"), &A));
+    }
     FFormatNamedArguments Q;
     Q.Add(TEXT("k"), FText::AsNumber(Model.QueueMore));
     LabelsNow.Add(FName(TEXT("Queue")), UmPdString(TEXT("hud.pending.queue"), &Q));
@@ -1596,9 +1683,9 @@ void UUmHudPending::ApplyCards() {
     S.HeroSlug = Model.HeroSlug;
     S.PxPerSu = Px;
     C->ApplyModel(Card.Card, S);
-    // CP-17: the marked card - card.frame.selected 3 su (and raised 16 su, the plan); ORDER - a numbered one too
+    // CP-17 / UIBUG-012: marked cards raised & framed; unselectable cards visibly dimmed.
     C->SetSelected(Card.bMarked || Card.Order > 0);
-    C->SetPlayable(true);
+    C->SetPlayable(Card.bSelectable);
     const FString Id = Card.Card.InstanceId;
     if (BoundCardIds.Num() <= I) BoundCardIds.SetNum(I + 1);
     if (BoundCardIds[I] != Id) {

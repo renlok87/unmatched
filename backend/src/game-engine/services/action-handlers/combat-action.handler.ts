@@ -235,6 +235,28 @@ export class CombatActionHandler {
 
         const playedCard = findHandCard(currentState, userId, dto.cardId);
 
+        // UIBUG-008: Cards whose printed rule restricts targeting to an adjacent fighter (e.g. Tomoe Gozen — Witness My Last Battle).
+        const playedCardRuleText = [
+          playedCard?.text ?? '',
+          ...(playedCard?.effects?.map((e) => e.text ?? '') ?? []),
+        ].join(' ');
+        const requiresAdjacentOnly =
+          Boolean(playedCard) &&
+          (/only target a fighter adjacent/i.test(playedCardRuleText) ||
+            /^witness my last battle$/i.test(playedCard?.name ?? ''));
+        if (requiresAdjacentOnly && !adjacent) {
+          this.deps.metrics.incrementGameAction('attack', undefined, 'error');
+          return {
+            success: false,
+            error: 'Эта атака может быть нацелена только на смежного бойца',
+            code: 'TARGET_NOT_ADJACENT',
+          };
+        }
+        const attackFaceUp =
+          Boolean(playedCard) &&
+          (/play (?:it|this card) face up/i.test(playedCardRuleText) ||
+            /^witness my last battle$/i.test(playedCard?.name ?? ''));
+
         let abilityBoostCard: HandCard | undefined;
         if (dto.abilityBoostCardId) {
           abilityBoostCard = findHandCard(currentState, userId, dto.abilityBoostCardId);
@@ -292,6 +314,7 @@ export class CombatActionHandler {
           boostValue: abilityBoostCard?.boostValue ?? 0,
           abilityBoostCardId: abilityBoostCard?.id,
           defenseValue: 0,
+          ...(attackFaceUp && { attackFaceUp: true }),
           startedAt: actionNow(context),
           timeoutAt: new Date(actionNow(context).getTime() + DEFENSE_TIMEOUT_SECONDS * 1000),
         };

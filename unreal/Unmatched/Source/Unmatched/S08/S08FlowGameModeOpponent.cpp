@@ -12,7 +12,9 @@
 #include "S08Team.h"
 #include "S08TraceLog.h"
 #include "S08WhyText.h"
+#include "UI/UmCardMedia.h"
 #include "UI/UmHudStatusLine.h"
+#include "UI/UmText.h"
 #include "UI/UmWorldLayer.h"
 #include "Dom/JsonObject.h"
 #include "Engine/Engine.h"
@@ -115,11 +117,27 @@ void AS08FlowGameMode::FeedOpponentView(const FS08Snapshot& Snapshot) {
         const FS08BoardFighter* F = Decoded.FindByPredicate([&Id](const FS08BoardFighter& E) { return E.Id == Id; });
         return F ? UmWorldLayer::DisplayName(*F).ToString() : Id;
       };
-      const FS09FeedEntry Entry = FS09EventFeed::DescribeEffect(
-          Trail, EffectTrailCard, EffectTrailYours, [this](const FString& Id) { return UmWorldLayer::DisplayNameOf(PlayerHeroName(Id)); }, FighterName,
-          [this](const FIntPoint& Cell) { return MatchState.BoardModel.CellLabel(Cell.X, Cell.Y); });
+      const bool bRu = UmCardMedia::PreferredLang() != TEXT("en");
+      FString LocalizedCard = EffectTrailCard;
+      if (bRu && !EffectTrailCard.IsEmpty()) {
+        for (int32 I = MoverDiscard.Num() - 1; I >= 0; --I) {
+          if (!MoverDiscard[I].bHidden && MoverDiscard[I].Name.Equals(EffectTrailCard, ESearchCase::IgnoreCase) &&
+              !MoverDiscard[I].NameRu.IsEmpty()) {
+            LocalizedCard = MoverDiscard[I].NameRu;
+            break;
+          }
+        }
+      }
+      const FString CardDisplay = LocalizedCard.IsEmpty() ? FString(TEXT("?")) : UmText::SanitizeDisplayGlyphs(LocalizedCard, bRu);
+      TArray<FString> Parts;
+      for (const FString& Id : EffectTrailYours) {
+        FFormatNamedArguments Args;
+        Args.Add(TEXT("fighterName"), FText::FromString(FighterName(Id)));
+        Args.Add(TEXT("cardName"), FText::FromString(CardDisplay));
+        Parts.Add(UmText::SanitizeDisplayGlyphs(UmText::Format(EUmTable::Ms, TEXT("ms.opp.moves.yours"), Args).ToString(), bRu));
+      }
       bYoursCallout = true;
-      YoursCalloutText = Entry.Text;
+      YoursCalloutText = FString::Join(Parts, TEXT("; "));
       YoursCalloutSinceMs = Now;
       FS08Trace::Write(FString::Printf(TEXT("MS-OPP yours seq=%d fighters=%s card=\"%s\" text=\"%s\""), Trail.Seq,
                                        *FString::Join(EffectTrailYours, TEXT(",")),

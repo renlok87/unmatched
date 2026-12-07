@@ -23,6 +23,7 @@ struct UNMATCHED_API FS09CardView {
   FString InstanceId; // hand/discard instance id ("hidden-N" for placeholders)
   FString CardId;     // catalog key ("hidden" for placeholders)
   FString SourceHeroSlug;  // optional deck hero slug when held by another hero (e.g. Loki Trick cards)
+  FString ArtCardName;     // optional card name used to resolve card-scan art (e.g. parent card of a bonus attack)
   FString Name;
   FString NameRu;
   FString CardType;
@@ -153,6 +154,11 @@ struct UNMATCHED_API FS09CombatReveal {
   int32 DefenseValue = -1;        // printed defense, 0 without a card (-1 unknown)
   /** A revealed attack or defense card carries effect text (Text or effects[]) - the read hold applies. */
   bool HasEffectText() const;
+  /** Synthesizes the public FS09CardView for a bonus follow-up attack (Volley, Bloody Reprise, etc.),
+   *  resolving ArtCardName to the triggering parent card in the attacker's discard pile so card-art lookup never falls back. */
+  static FS09CardView BonusAttackCardView(const FS08CombatInfo& Combat,
+                                          const TArray<FS09CardView>& PrimaryDiscard,
+                                          const TArray<FS09CardView>& FallbackDiscard = {});
   /** Baseline = the last applied open-combat snapshot (combatInfo present), Closing = the snapshot that closed the
    *  combat. AttackerOwnerId = owner of Combat.AttackerId. Hidden placeholders of the attacker's pile in the baseline:
    *  the first is the attack card (executeAttack discards it before the ability boost card), the rest are boosts. */

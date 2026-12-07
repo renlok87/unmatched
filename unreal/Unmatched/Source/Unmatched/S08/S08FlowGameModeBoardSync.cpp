@@ -38,6 +38,22 @@ void AS08FlowGameMode::HandleApplied(const FS08Snapshot& Snapshot, ES08SeqDecisi
   if (!ViewerId.IsEmpty()) {
     CommandUi.ViewerId = ViewerId;
     CommandUi.bCommandInFlight = Flow->IsManeuverInFlight();
+    // UIBUG-005: if a lost HTTP response triggered mutation recovery while in AttackDraft and the
+    // recovered snapshot did NOT open combat, reset the stranded AttackDraft so play resumes cleanly.
+    if (Flow->IsAwaitingStateRecovery() && CommandUi.Mode == ES09CommandMode::AttackDraft) {
+      bWasRecoveringInAttackDraft = true;
+    } else if (!Flow->IsAwaitingStateRecovery() && bWasRecoveringInAttackDraft) {
+      bWasRecoveringInAttackDraft = false;
+      if (CommandUi.Mode == ES09CommandMode::AttackDraft && Snapshot.Phase != TEXT("COMBAT") &&
+          Snapshot.Phase != TEXT("COMBAT_RESOLVE")) {
+        CommandUi.Mode = ES09CommandMode::None;
+        CommandUi.AttackAttackerId.Reset();
+        CommandUi.AttackTargetId.Reset();
+        CommandUi.AttackCardId.Reset();
+        CommandUi.CloseAttackAbilityPrompt();
+        FS08Trace::Write(TEXT("RECOVERY attack-draft reset (attack not applied on recovered snapshot)"));
+      }
+    }
     const ES09CommandMode OldMode = CommandUi.Mode;
     if (bFightersDecoded &&
         CommandUi.OnSnapshot(Snapshot, MatchState.BoardModel, MatchState.Fighters)) {
@@ -125,6 +141,9 @@ void AS08FlowGameMode::HandleApplied(const FS08Snapshot& Snapshot, ES08SeqDecisi
       }
     }
     RefreshHud();
+#if !UE_BUILD_SHIPPING
+    NoteTourneyApplied(Snapshot);
+#endif
   }
   if (!bFightersDecoded) {
     FS08Trace::Write(TEXT("BOARD: fighters projection missing - board not rendered"));

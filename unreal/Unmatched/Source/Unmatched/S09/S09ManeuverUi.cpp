@@ -147,26 +147,78 @@ bool FS09CommandUi::IsRangedAttacker(const FS08BoardFighter& Attacker) {
   return Type == TEXT("ranged") || Type == TEXT("range");
 }
 
+bool FS09CommandUi::IsLokiTrickCard(const FS09CardView& Card) {
+  return Card.Name.TrimStart().StartsWith(TEXT("Trick:"), ESearchCase::IgnoreCase);
+}
+
+bool FS09CommandUi::CanUseCardAsBoost(const FS09CardView& Card) {
+  return !Card.bHidden && Card.bHasBoostValue && Card.BoostValue >= 0 && !IsLokiTrickCard(Card);
+}
+
+bool FS09CommandUi::CardRequiresAdjacentTarget(const FS09CardView& Card) {
+  return Card.Name.Equals(TEXT("Witness My Last Battle"), ESearchCase::IgnoreCase) ||
+         Card.Text.Contains(TEXT("only target a fighter adjacent"), ESearchCase::IgnoreCase) ||
+         Card.EffectText.Contains(TEXT("only target a fighter adjacent"), ESearchCase::IgnoreCase);
+}
+
+namespace {
+void CollectOccupiedCells(const FS08BoardFighter& F, TArray<FIntPoint, TInlineAllocator<2>>& Out) {
+  if (F.X >= 0 && F.Y >= 0) Out.Add(FIntPoint(F.X, F.Y));
+  if (F.bIsLarge && F.SecondaryX >= 0 && F.SecondaryY >= 0) {
+    Out.AddUnique(FIntPoint(F.SecondaryX, F.SecondaryY));
+  }
+}
+}  // namespace
+
+bool FS09CommandUi::AreFightersAdjacent(const FS08BoardModel& Board, const FS08BoardFighter& A,
+                                        const FS08BoardFighter& B) {
+  TArray<FIntPoint, TInlineAllocator<2>> CellsA, CellsB;
+  CollectOccupiedCells(A, CellsA);
+  CollectOccupiedCells(B, CellsB);
+  for (const FIntPoint& PA : CellsA) {
+    for (const FIntPoint& PB : CellsB) {
+      if (PA != PB && Board.IsAdjacent(PA, PB)) return true;
+    }
+  }
+  return false;
+}
+
 bool FS09CommandUi::IsTargetInAttackRange(const FS08BoardModel& Board,
                                           const FS08BoardFighter& Attacker,
                                           const FS08BoardFighter& Target) {
-  if (Attacker.X < 0 || Attacker.Y < 0 || Target.X < 0 || Target.Y < 0) return false;
-  const FIntPoint From(Attacker.X, Attacker.Y);
-  const FIntPoint To(Target.X, Target.Y);
-  if (From == To) return false;
-  if (Board.IsAdjacent(From, To)) return true;
-  if (IsRangedAttacker(Attacker) && Board.SharesZone(From, To)) return true;
-  if (Attacker.AttackRange <= 1) return false;
-  const int32 Distance = Board.GraphDistance(From, To);
-  return Distance > 1 && Distance <= Attacker.AttackRange;
+  TArray<FIntPoint, TInlineAllocator<2>> FromCells, ToCells;
+  CollectOccupiedCells(Attacker, FromCells);
+  CollectOccupiedCells(Target, ToCells);
+  if (FromCells.IsEmpty() || ToCells.IsEmpty()) return false;
+  const bool bRanged = IsRangedAttacker(Attacker);
+  for (const FIntPoint& From : FromCells) {
+    for (const FIntPoint& To : ToCells) {
+      if (From == To) continue;
+      if (Board.IsAdjacent(From, To)) return true;
+      if (bRanged && Board.SharesZone(From, To)) return true;
+      if (Attacker.AttackRange > 1) {
+        const int32 Distance = Board.GraphDistance(From, To);
+        if (Distance > 1 && Distance <= Attacker.AttackRange) return true;
+      }
+    }
+  }
+  return false;
 }
 
 bool FS09CommandUi::IsZoneOnlyTarget(const FS08BoardModel& Board,
                                      const FS08BoardFighter& Attacker,
                                      const FS08BoardFighter& Target) {
-  return IsRangedAttacker(Attacker) && IsTargetInAttackRange(Board, Attacker, Target) &&
-         Board.SharesZone(FIntPoint(Attacker.X, Attacker.Y), FIntPoint(Target.X, Target.Y)) &&
-         !Board.IsAdjacent(FIntPoint(Attacker.X, Attacker.Y), FIntPoint(Target.X, Target.Y));
+  if (!IsRangedAttacker(Attacker) || !IsTargetInAttackRange(Board, Attacker, Target)) return false;
+  if (AreFightersAdjacent(Board, Attacker, Target)) return false;
+  TArray<FIntPoint, TInlineAllocator<2>> FromCells, ToCells;
+  CollectOccupiedCells(Attacker, FromCells);
+  CollectOccupiedCells(Target, ToCells);
+  for (const FIntPoint& From : FromCells) {
+    for (const FIntPoint& To : ToCells) {
+      if (Board.SharesZone(From, To)) return true;
+    }
+  }
+  return false;
 }
 
 TArray<FString> FS09CommandUi::LegalAttackTargets(const FS08BoardModel& Board,
@@ -200,7 +252,7 @@ TArray<FS09CommandUi::FAutoAttackPick> FS09CommandUi::AutoAttackPicks(
     bool bZone = false;
     for (const FS08BoardFighter& Enemy : Fighters) {
       if (Enemy.OwnerId == ViewerId || !Enemy.IsAlive()) continue;
-      if (Board.IsAdjacent(FIntPoint(Attacker.X, Attacker.Y), FIntPoint(Enemy.X, Enemy.Y))) {
+      if (AreFightersAdjacent(Board, Attacker, Enemy)) {
         Target = &Enemy;
         break;
       }
@@ -211,6 +263,15 @@ TArray<FS09CommandUi::FAutoAttackPick> FS09CommandUi::AutoAttackPicks(
         if (IsZoneOnlyTarget(Board, Attacker, Enemy)) {
           Target = &Enemy;
           bZone = true;
+          break;
+        }
+      }
+    }
+    if (!Target && Attacker.AttackRange > 1) {
+      for (const FS08BoardFighter& Enemy : Fighters) {
+        if (Enemy.OwnerId == ViewerId || !Enemy.IsAlive()) continue;
+        if (IsTargetInAttackRange(Board, Attacker, Enemy)) {
+          Target = &Enemy;
           break;
         }
       }
@@ -401,8 +462,8 @@ TArray<FS09BoostCard> FS09DraftEval::BoostHand(const FS08Snapshot& Snapshot, con
     if (Card.bHidden) continue;
     FS09BoostCard Boost;
     Boost.InstanceId = Card.InstanceId;
-    Boost.bHasBoost = Card.bHasBoostValue;
-    Boost.Boost = Card.bHasBoostValue ? Card.BoostValue : 0;
+    Boost.bHasBoost = FS09CommandUi::CanUseCardAsBoost(Card);
+    Boost.Boost = Boost.bHasBoost ? Card.BoostValue : 0;
     Out.Add(MoveTemp(Boost));
   }
   return Out;
@@ -1792,8 +1853,13 @@ bool FS09CommandUi::ToggleAttackCard(const FString& InstanceId, const FS08Snapsh
   }
   const TArray<const TCHAR*> Types = {TEXT("ATTACK"), TEXT("VERSATILE"), TEXT("UNIVERSAL")};
   const TArray<FS09CardView> Legal = LegalCardsFor(Snapshot, ViewerId, Types, Attacker->Name);
+  const FS08BoardFighter* Target = FindFighter(Fighters, AttackTargetId);
   for (const FS09CardView& Card : Legal) {
     if (Card.InstanceId == InstanceId) {
+      if (Target && CardRequiresAdjacentTarget(Card) && !AreFightersAdjacent(SnapshotBoard, *Attacker, *Target)) {
+        OutReason = TEXT("this attack can only target an adjacent fighter");
+        return false;
+      }
       AttackCardId = InstanceId;
       return true;
     }
@@ -1834,13 +1900,17 @@ bool FS09CommandUi::ConfirmAttack(const FS08Snapshot& Snapshot, const FS08BoardM
     return false;
   }
   const TArray<const TCHAR*> Types = {TEXT("ATTACK"), TEXT("VERSATILE"), TEXT("UNIVERSAL")};
-  bool bCardLegal = false;
+  const FS09CardView* PickedCard = nullptr;
   const TArray<FS09CardView> Legal = LegalCardsFor(Snapshot, ViewerId, Types, Attacker->Name);
   for (const FS09CardView& Card : Legal) {
-    if (Card.InstanceId == AttackCardId) { bCardLegal = true; break; }
+    if (Card.InstanceId == AttackCardId) { PickedCard = &Card; break; }
   }
-  if (!bCardLegal) {
+  if (!PickedCard) {
     OutReason = TEXT("drafted card is no longer legal for this attacker");
+    return false;
+  }
+  if (CardRequiresAdjacentTarget(*PickedCard) && !AreFightersAdjacent(Board, *Attacker, *Target)) {
+    OutReason = TEXT("this attack can only target an adjacent fighter");
     return false;
   }
   // DE-020 (SD-56): the ability boost rides along only with the prompt of THIS draft open, re-derived from the
@@ -1886,8 +1956,8 @@ TArray<FS09CardView> FS09CommandUi::AttackAbilityBoostCards(const FS08Snapshot& 
   TArray<FS09CardView> Cards;
   if (!OwnHandCards(Snapshot, ViewerId, Cards)) return Out;
   for (const FS09CardView& Card : Cards) {
-    // MS-T-05: a card without a printed BOOST is never offered as a boost.
-    if (Card.bHidden || !Card.bHasBoostValue || Card.InstanceId == AttackCardId) continue;
+    // MS-T-05 / UIBUG-011: cards without printed BOOST or Loki Trick cards are never offered as a boost.
+    if (!CanUseCardAsBoost(Card) || Card.InstanceId == AttackCardId) continue;
     Out.Add(Card);
   }
   return Out;
@@ -2507,10 +2577,10 @@ bool FS09CommandUi::PendingRevealedCards(TArray<FS09CardView>& OutCards) const {
 
 namespace {
 int32 S09RevealedPickNeed(const FS08PendingEffect& Choice, int32 RevealedCount) {
+  if (Choice.CardChoice == TEXT("INSPECT_OPPONENT_HAND")) return 0;
   if (Choice.Mode == TEXT("ORDER")) return RevealedCount;
   if (Choice.bHasValue) return Choice.Value;
   if (Choice.Type == TEXT("DECK_TOP_PICK") || Choice.CardChoice == TEXT("REVEAL_MATCHING_PAIR")) return 2;
-  if (Choice.CardChoice == TEXT("INSPECT_OPPONENT_HAND")) return 0;
   return 1;
 }
 
@@ -2550,7 +2620,12 @@ bool FS09CommandUi::PendingCardPickPlan(const FS08Snapshot& Snapshot,
     }
     OutCount = S09RevealedPickNeed(PendingChoice, Revealed.Num());
   } else if (Type == TEXT("BOOST_CHOICE")) {
-    OutPool = OwnHandIds(Snapshot);
+    TArray<FS09CardView> HandCards;
+    if (OwnHandCards(Snapshot, ViewerId, HandCards)) {
+      for (const FS09CardView& Card : HandCards) {
+        if (CanUseCardAsBoost(Card)) OutPool.Add(Card.InstanceId);
+      }
+    }
     OutCount = 1;
   } else {
     // AUD-P0-24: filter by SelectableCardIds and clamp mandatory DISCARD_CARDS to available pool.
@@ -2587,8 +2662,11 @@ bool FS09CommandUi::TogglePendingCard(const FString& InstanceId,
       OutReason = TEXT("pick must be one of the revealed card instances");
       return false;
     }
+    if (PendingChoice.CardChoice == TEXT("INSPECT_OPPONENT_HAND")) {
+      return true;
+    }
     if (!PendingChoice.SelectableCardIds.IsEmpty() && !PendingChoice.SelectableCardIds.Contains(InstanceId)) {
-      OutReason = TEXT("this card cannot replace the attack");
+      OutReason = TEXT("выбранная карта недоступна для этого эффекта");
       return false;
     }
     const int32 Limit = S09RevealedPickNeed(PendingChoice, Revealed.Num());
@@ -2629,6 +2707,15 @@ bool FS09CommandUi::TogglePendingCard(const FString& InstanceId,
       return false;
     }
   } else {
+    TArray<FS09CardView> HandCards;
+    const FS09CardView* Picked = nullptr;
+    if (OwnHandCards(Snapshot, ViewerId, HandCards)) {
+      Picked = HandCards.FindByPredicate([&InstanceId](const FS09CardView& C) { return C.InstanceId == InstanceId; });
+    }
+    if (!Picked || !CanUseCardAsBoost(*Picked)) {
+      OutReason = TEXT("this card cannot be used as BOOST");
+      return false;
+    }
     if (PendingCardIds.Num() >= 1) {
       OutReason = TEXT("already picked the limit (1)");
       return false;
@@ -2704,8 +2791,13 @@ bool FS09CommandUi::ConfirmPendingChoice(const FS08Snapshot& Snapshot, bool bDec
       OutReason = TEXT("pick exactly one boost card or decline");
       return false;
     }
-    if (!OwnHandIds(Snapshot).Contains(PendingCardIds[0])) {
-      OutReason = TEXT("selected boost card is no longer in your hand");
+    TArray<FS09CardView> HandCards;
+    const FS09CardView* Picked = nullptr;
+    if (OwnHandCards(Snapshot, ViewerId, HandCards)) {
+      Picked = HandCards.FindByPredicate([this](const FS09CardView& C) { return C.InstanceId == PendingCardIds[0]; });
+    }
+    if (!Picked || !CanUseCardAsBoost(*Picked)) {
+      OutReason = TEXT("selected card cannot be used as BOOST");
       return false;
     }
     OutCommand.CardIds = PendingCardIds;

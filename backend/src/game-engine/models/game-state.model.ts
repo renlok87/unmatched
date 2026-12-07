@@ -109,6 +109,7 @@ export interface CombatState {
   readonly abilityBoostCardId?: string;
   readonly defenseValue: number;
   readonly predictedAttackValue?: number;
+  readonly attackFaceUp?: boolean;
   readonly defenseFaceUp?: boolean;
   readonly bonusAttackName?: string;
   readonly bonusAttackBoost?: number;

@@ -234,15 +234,21 @@ FUmHandModel Gather(const FGatherIn& In) {
   } else if (Ui.Mode == ES09CommandMode::AttackDraft || Ui.Mode == ES09CommandMode::CombatDefense || bCombat) {
     M.PlayTo = EUmHandPlayTo::Combat;
   }
-  auto FighterName = [&In](const FString& Id) -> FString {
-    if (Id.IsEmpty() || !In.Fighters) return FString();
+  auto FindFighterPtr = [&In](const FString& Id) -> const FS08BoardFighter* {
+    if (Id.IsEmpty() || !In.Fighters) return nullptr;
     for (const FS08BoardFighter& F : *In.Fighters) {
-      if (F.Id == Id) return F.Name;
+      if (F.Id == Id) return &F;
     }
-    return FString();
+    return nullptr;
   };
-  const FString Attacker = Ui.Mode == ES09CommandMode::AttackDraft && !bAbility ? FighterName(Ui.AttackAttackerId) : FString();
-  const FString Defender = Ui.Mode == ES09CommandMode::CombatDefense ? FighterName(Ui.Combat.TargetFighterId) : FString();
+  const FS08BoardFighter* AttackerF = Ui.Mode == ES09CommandMode::AttackDraft && !bAbility ? FindFighterPtr(Ui.AttackAttackerId) : nullptr;
+  const FS08BoardFighter* TargetF = Ui.Mode == ES09CommandMode::AttackDraft && !bAbility ? FindFighterPtr(Ui.AttackTargetId) : nullptr;
+  const FS08BoardFighter* DefenderF = Ui.Mode == ES09CommandMode::CombatDefense ? FindFighterPtr(Ui.Combat.TargetFighterId) : nullptr;
+  const FString Attacker = AttackerF ? AttackerF->Name : FString();
+  const FString Defender = DefenderF ? DefenderF->Name : FString();
+  const bool bDiscardFilter = Ui.Mode == ES09CommandMode::PendingChoice &&
+                              Ui.PendingChoice.Type == TEXT("DISCARD_CARDS") &&
+                              !Ui.PendingChoice.SelectableCardIds.IsEmpty();
   auto TypeIn = [](const FString& Type, std::initializer_list<const TCHAR*> Set) {
     for (const TCHAR* T : Set) {
       if (Type == T) return true;
@@ -260,14 +266,20 @@ FUmHandModel Gather(const FGatherIn& In) {
     C.Card = Card;
     const FString Type = Card.CardType.ToUpper();
     if (M.Mode == EUmHandMode::Discard) {
-      // HB-25 (SD-43): every card a candidate, the picked ones marked
-      const ES09HandMark Mark = Pick.Mark(Card.InstanceId, Card.bHidden);
-      C.bCandidate = Mark != ES09HandMark::None;
-      C.bMarked = Mark == ES09HandMark::Picked;
+      // HB-25 (SD-43) / UIBUG-012: honor SelectableCardIds filter (e.g. Jekyll Forever Hyde).
+      if (bDiscardFilter && !Ui.PendingChoice.SelectableCardIds.Contains(Card.InstanceId)) {
+        C.bCandidate = false;
+        C.bPlayable = false;
+        C.bMarked = false;
+      } else {
+        const ES09HandMark Mark = Pick.Mark(Card.InstanceId, Card.bHidden);
+        C.bCandidate = Mark != ES09HandMark::None;
+        C.bMarked = Mark == ES09HandMark::Picked;
+      }
     } else if (M.Mode == EUmHandMode::Boost) {
-      // HB-25: candidates carry a printed BOOST > 0; the attack card of King Arthur's prompt stays selected
+      // HB-25 / UIBUG-011: candidates carry a printed BOOST > 0 and exclude Loki Trick cards.
       const bool bAttackCard = bAbility && Card.InstanceId == Ui.AttackCardId;
-      const bool bHasBoost = Card.bHasBoostValue && Card.BoostValue > 0;
+      const bool bHasBoost = FS09CommandUi::CanUseCardAsBoost(Card) && Card.BoostValue > 0;
       if (bAttackCard) {
         C.bSelected = true;
       } else if (!bHasBoost) {
@@ -295,6 +307,9 @@ FUmHandModel Gather(const FGatherIn& In) {
         } else if (!BannerAllows(Card.BannerName, Attacker)) {
           C.bPlayable = false;
           C.Reason = Banner(Card);
+        } else if (AttackerF && TargetF && FS09CommandUi::CardRequiresAdjacentTarget(Card) &&
+                   !FS09CommandUi::AreFightersAdjacent(Ui.SnapshotBoard, *AttackerF, *TargetF)) {
+          C.bPlayable = false;
         }
       } else if (!Defender.IsEmpty()) {
         if (!TypeIn(Type, {TEXT("DEFENSE"), TEXT("VERSATILE"), TEXT("UNIVERSAL")})) {

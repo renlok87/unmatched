@@ -165,7 +165,7 @@ export async function resolveRevealedCardChoice(
       const original = pile.find(item => item.id === info.attackerCardId);
       if (!original || card.id === original.id || info.replacedOwnAttackIds?.includes(card.id) ||
           ![CardType.ATTACK, CardType.VERSATILE, CardType.UNIVERSAL].includes(card.cardType) ||
-          (card.bannerName && !bannerAllows(card.bannerName, fighter))) {
+          !deps.rulesValidator.validateBanner(state, card, fighter).valid) {
         return { success: false, error: 'Выберите другую допустимую карту атаки', code: 'STATE_CHANGED' };
       }
       next = {

@@ -818,9 +818,19 @@ export class PendingChoiceHandler {
       const packet = pending.yennengaDamage;
       const archerId = pending.damageArcherId;
       if (!archerId) return { success: false, error: 'Damage target is missing', code: 'STATE_CHANGED' };
-      const allocation = index ? { ...packet.assigned, [archerId]: index } : (packet.assigned ?? {});
+      // UIBUG-007: if an intervening effect reduced the archer's HP or moved it out of zone after queuing,
+      // clamp the requested allocation to the maximum still legal for this archer instead of rejecting with STATE_CHANGED.
+      let allocation = index ? { ...packet.assigned, [archerId]: index } : (packet.assigned ?? {});
       if (!validArcherDamage(state, packet, allocation)) {
-        return { success: false, error: 'Damage allocation is no longer available', code: 'STATE_CHANGED' };
+        let clamped = packet.assigned ?? {};
+        for (let tryAmt = index - 1; tryAmt >= 1; --tryAmt) {
+          const cand = { ...packet.assigned, [archerId]: tryAmt };
+          if (validArcherDamage(state, packet, cand)) {
+            clamped = cand;
+            break;
+          }
+        }
+        allocation = validArcherDamage(state, packet, clamped) ? clamped : {};
       }
       const next = yennengaDamagePending(changed, { ...packet, assigned: allocation, visited: [...(packet.visited ?? []), archerId] });
       if (next) {

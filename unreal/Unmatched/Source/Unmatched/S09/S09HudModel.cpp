@@ -368,7 +368,51 @@ TArray<int32> HiddenIndices(const TArray<FS09CardView>& Pile) {
 const FS09CardView* FaceAt(const TArray<FS09CardView>& Pile, int32 Index) {
   return Pile.IsValidIndex(Index) && !Pile[Index].bHidden ? &Pile[Index] : nullptr;
 }
+/** Finds the triggering parent card for a bonus follow-up attack (Volley, Bloody Reprise, Tricked You, Relentless Assault)
+ *  in the attacker's public discard pile so UUmCardWidget resolves the real parent scan art instead of falling back. */
+const FS09CardView* FindBonusAttackParentCard(const FString& BonusName, const TArray<FS09CardView>& Primary,
+                                              const TArray<FS09CardView>& Fallback) {
+  auto Search = [&BonusName](const TArray<FS09CardView>& Pile) -> const FS09CardView* {
+    for (int32 I = Pile.Num() - 1; I >= 0; --I) {
+      const FS09CardView& C = Pile[I];
+      if (C.bHidden || C.Name.IsEmpty()) continue;
+      if (C.Name.Equals(BonusName, ESearchCase::IgnoreCase) ||
+          C.Text.Contains(BonusName, ESearchCase::IgnoreCase) ||
+          C.EffectText.Contains(BonusName, ESearchCase::IgnoreCase)) {
+        return &C;
+      }
+    }
+    return nullptr;
+  };
+  if (const FS09CardView* Match = Search(Primary)) return Match;
+  if (const FS09CardView* Match = Search(Fallback)) return Match;
+  // Last-resort fallback: the newest public attack/versatile card in the attacker's discard pile (just played).
+  for (const TArray<FS09CardView>* Pile : {&Primary, &Fallback}) {
+    for (int32 I = Pile->Num() - 1; I >= 0; --I) {
+      const FS09CardView& C = (*Pile)[I];
+      if (!C.bHidden && !C.Name.IsEmpty() && (C.CardType == TEXT("ATTACK") || C.CardType == TEXT("VERSATILE"))) {
+        return &C;
+      }
+    }
+  }
+  return nullptr;
+}
 }  // namespace
+
+FS09CardView FS09CombatReveal::BonusAttackCardView(const FS08CombatInfo& Combat,
+                                                   const TArray<FS09CardView>& PrimaryDiscard,
+                                                   const TArray<FS09CardView>& FallbackDiscard) {
+  FS09CardView Out;
+  Out.InstanceId = Combat.AttackerCardId;
+  Out.Name = Combat.BonusAttackName;
+  Out.CardType = TEXT("ATTACK");
+  Out.AttackValue = Combat.AttackValue;
+  if (const FS09CardView* Parent = FindBonusAttackParentCard(Combat.BonusAttackName, PrimaryDiscard, FallbackDiscard)) {
+    Out.ArtCardName = Parent->Name;
+    if (!Parent->SourceHeroSlug.IsEmpty()) Out.SourceHeroSlug = Parent->SourceHeroSlug;
+  }
+  return Out;
+}
 
 FS09CombatReveal FS09CombatReveal::Derive(const FS08CombatInfo& Combat, const FString& AttackerOwnerId,
                                           const TSharedPtr<FJsonValue>& BaselinePiles,
@@ -385,10 +429,7 @@ FS09CombatReveal FS09CombatReveal::Derive(const FS08CombatInfo& Combat, const FS
   const bool bResolvedBoosts = Resolved && Resolved->bHasAttackerBoostCardIds;
   TArray<int32> AttackHidden = HiddenIndices(AttackBase);
   if (!Combat.BonusAttackName.IsEmpty()) {
-    Out.Attack.InstanceId = Combat.AttackerCardId;
-    Out.Attack.Name = Combat.BonusAttackName;
-    Out.Attack.CardType = TEXT("ATTACK");
-    Out.Attack.AttackValue = Combat.AttackValue;
+    Out.Attack = BonusAttackCardView(Combat, AttackNow, AttackBase);
     Out.bAttackKnown = true;
   } else if (const FS09CardView* Card = PublicFaceById(
                  bResolvedCards ? Resolved->AttackerCardId : Combat.AttackerCardId, AttackNow, AttackBase)) {

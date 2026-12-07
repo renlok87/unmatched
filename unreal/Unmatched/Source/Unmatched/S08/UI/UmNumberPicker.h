@@ -31,8 +31,11 @@ struct UNMATCHED_API FUmNumberModel {
   FString Result;
   /** Why «Подтвердить» refuses (unset = enabled); a command in flight. */
   FS09Reason ConfirmWhy;
+  /** False for mandatory number choices (hides the Cancel button). */
+  bool bCanCancel = true;
   bool operator==(const FUmNumberModel& O) const {
-    return Min == O.Min && Max == O.Max && Value == O.Value && Result == O.Result && ConfirmWhy.Key == O.ConfirmWhy.Key;
+    return Min == O.Min && Max == O.Max && Value == O.Value && Result == O.Result &&
+           ConfirmWhy.Key == O.ConfirmWhy.Key && bCanCancel == O.bCanCancel;
   }
   bool operator!=(const FUmNumberModel& O) const { return !(*this == O); }
 };

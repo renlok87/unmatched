@@ -572,8 +572,10 @@ public:
   bool DeclinePendingEffect(const FString& EffectId);
   /** AUD-P1-18: setStance(gameId, stanceId) - free hero stance switch (e.g. Alice big/small, Ali float/sting). */
   bool SetStance(const FString& StanceId);
-  /** AUD-P1-18: toggleDoor(gameId, x, y) - toggle a map door (e.g. Baskerville Manor). */
-  bool ToggleDoor(int32 X, int32 Y);
+  /** AUD-P1-18 / UIBUG-010: toggleDoor(gameId, x, y[, doorwayId, relocateFromDoorwayId]) - toggle a map door
+   *  (Baskerville Manor grid doors or Heorot portable door tokens). */
+  bool ToggleDoor(int32 X, int32 Y, const FString& DoorwayId = FString(),
+                  const FString& RelocateFromDoorwayId = FString());
 
   /** GD-032 freshness: seq of the last body that actually carried the
    *  projection (0 = never seen). WS events omit decks, so counts go

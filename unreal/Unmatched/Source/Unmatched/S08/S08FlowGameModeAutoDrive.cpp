@@ -89,6 +89,9 @@ bool StepOneCell(FS09CommandUi& Ui, const FS08Snapshot& Snap, const FS08BoardMod
 }  // namespace S08GmAutoDrive
 
 void AS08FlowGameMode::RunS09Auto() {
+#if !UE_BUILD_SHIPPING
+  if (Tourney.IsValid()) return;
+#endif
   if (!bAutoS09 || !Flow.IsValid()) return;
   // S10/GD-040 opt-in: the -S10AbortProof drive owns the WHOLE post-abort
   // tail. Without this carve-out the S09 result tail would fire from the
@@ -476,36 +479,42 @@ void AS08FlowGameMode::RunS09Auto() {
       // only orders the ids.
       TArray<FString> Pool;
       int32 Need = 0;
-      if (CommandUi.PendingCardPickPlan(Snap, Pool, Need) &&
-          Pool.Num() >= Need) {
-        // TBUG-009: clear stale picks before toggling so a retry after STATE_CHANGED never untoggles back to 0 chosen.
-        FS09AutoDraftTransitions::ResetStalePendingCardPicks(CommandUi.PendingCardIds);
-        TArray<FString> PickedIds;
-        for (const FString& Id : Pool) {
-          if (PickedIds.Num() >= Need) break;
-          if (CommandUi.TogglePendingCard(Id, Snap, Reason)) PickedIds.Add(Id);
-        }
-        if (PickedIds.Num() == Need) {
-          FS09PendingChoiceCommand Probe;
-          if (CommandUi.ConfirmPendingChoice(Snap, false, Probe, Reason)) {
-            bPicked = true;
+      const bool bFlexible = CommandUi.PendingChoice.bFlexibleCardCount || CommandUi.PendingChoice.bDiscardForValue;
+      if (CommandUi.PendingCardPickPlan(Snap, Pool, Need)) {
+        const int32 TargetMin = bFlexible ? FMath::Min(1, Need) : Need;
+        if (Pool.Num() >= TargetMin) {
+          // TBUG-009: clear stale picks before toggling so a retry after STATE_CHANGED never untoggles back to 0 chosen.
+          FS09AutoDraftTransitions::ResetStalePendingCardPicks(CommandUi.PendingCardIds);
+          TArray<FString> PickedIds;
+          const int32 Want = FMath::Min(Need, Pool.Num());
+          for (const FString& Id : Pool) {
+            if (PickedIds.Num() >= Want) break;
+            if (CommandUi.TogglePendingCard(Id, Snap, Reason)) PickedIds.Add(Id);
+          }
+          const bool bCountOk = bFlexible ? (PickedIds.Num() >= TargetMin && PickedIds.Num() <= Need)
+                                          : (PickedIds.Num() == Need);
+          if (bCountOk) {
+            FS09PendingChoiceCommand Probe;
+            if (CommandUi.ConfirmPendingChoice(Snap, false, Probe, Reason)) {
+              bPicked = true;
+            } else {
+              const FString PickFail = Reason;
+              for (const FString& Id : PickedIds) {
+                CommandUi.TogglePendingCard(Id, Snap, Reason); // un-pick
+              }
+              // Once per head: a stable confirm rejection would re-log on every
+              // tick otherwise (the same rate limit the stuck branch uses).
+              if (S09PendingWaitTraceKey != CommandUi.PendingChoice.Id) {
+                S09PendingWaitTraceKey = CommandUi.PendingChoice.Id;
+                FS08Trace::Write(FString::Printf(
+                    TEXT("S09AUTO pending pick plan rejected by confirm (type=%s): %s"),
+                    *Type, *PickFail));
+              }
+            }
           } else {
-            const FString PickFail = Reason;
             for (const FString& Id : PickedIds) {
               CommandUi.TogglePendingCard(Id, Snap, Reason); // un-pick
             }
-            // Once per head: a stable confirm rejection would re-log on every
-            // tick otherwise (the same rate limit the stuck branch uses).
-            if (S09PendingWaitTraceKey != CommandUi.PendingChoice.Id) {
-              S09PendingWaitTraceKey = CommandUi.PendingChoice.Id;
-              FS08Trace::Write(FString::Printf(
-                  TEXT("S09AUTO pending pick plan rejected by confirm (type=%s): %s"),
-                  *Type, *PickFail));
-            }
-          }
-        } else {
-          for (const FString& Id : PickedIds) {
-            CommandUi.TogglePendingCard(Id, Snap, Reason); // un-pick
           }
         }
       }

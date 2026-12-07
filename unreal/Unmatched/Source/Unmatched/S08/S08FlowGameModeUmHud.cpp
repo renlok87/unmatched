@@ -407,11 +407,16 @@ void AS08FlowGameMode::TickUmHud() {
                        : 0.0f;
     float ShiftY = Shift;
     if (R.Layout.bTable && R.Layout.HasRect(EUmHudBlock::Status) && CommandBox.IsValid() && CommandBox->NumSlots() > 0) {
-      // HUD "Стол" (03 §3.5): the draft's confirm / reset buttons stand in the decision column, right over the prompt -
-      // the answer next to the question, never in the top-left corner
-      const FVector2D Want = Cmd->GetDesiredSize();
+      // HUD "Стол" (03 §3.5) / UIBUG-018: measure fresh desired size after rebuild so «Сбросить черновик» never clips off the right edge.
+      const float Scale = R.Layout.PxPerSu > 0.0f ? R.Layout.PxPerSu : 1.0f;
+      if (Cmd->GetDesiredSize().X <= 24.0f) Cmd->SlatePrepass(Scale);
+      const FVector2D Desired = Cmd->GetDesiredSize();
+      const FVector2D Cached = Cmd->GetCachedGeometry().GetLocalSize();
+      const FVector2D Want(FMath::Max(Desired.X, Cached.X), FMath::Max(Desired.Y, Cached.Y));
       const FBox2D St = R.Layout.Rect(EUmHudBlock::Status);
-      ShiftX = FMath::Max(0.0f, static_cast<float>(St.Max.X) - static_cast<float>(Want.X));
+      const float MaxRight = static_cast<float>(R.Layout.CanvasSu.X) - R.Layout.MarginSu;
+      const float RightEdge = FMath::Min(static_cast<float>(St.Max.X), MaxRight);
+      ShiftX = FMath::Max(0.0f, RightEdge - static_cast<float>(Want.X));
       // slice 7: in L the piles stand over the prompt - the buttons go over the top of the column (never over the piles)
       float ColumnTop = static_cast<float>(St.Min.Y);
       if (R.Layout.HasRect(EUmHudBlock::Decks)) ColumnTop = FMath::Min(ColumnTop, static_cast<float>(R.Layout.Rect(EUmHudBlock::Decks).Min.Y));

@@ -135,7 +135,10 @@ async function bootstrap() {
   });
 
   const port = process.env.PORT || 3000;
-  await app.listen(port);
+  const server = await app.listen(port);
+  // UIBUG-005: prevent Node's 5s default keepAliveTimeout from racing with UE5 libcurl HTTP/1.1 POST socket reuse (CURLE_SEND_FAIL_REWIND 65).
+  server.keepAliveTimeout = 65_000;
+  server.headersTimeout = 66_000;
 
   const logger = new Logger('Bootstrap');
   logger.log(`✅ Application is running on: http://localhost:${port}`);

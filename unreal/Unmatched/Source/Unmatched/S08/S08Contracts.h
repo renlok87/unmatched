@@ -134,6 +134,8 @@ struct UNMATCHED_API FS08CombatInfo {
    *  last observed server HTTP Date offset. Falls back to a conservative closed
    *  window when the timestamp never parsed. */
   double SecondsUntilDeadline() const;
+  /** True when the attacker's card was revealed face-up before COMBAT_RESOLVE (e.g. Witness My Last Battle). */
+  bool bAttackFaceUp = false;
   /** True when the defender's card was revealed face-up before COMBAT_RESOLVE. */
   bool bDefenseFaceUp = false;
   /** Reveal = combatResolutionProgress active (or both cards visible post-reveal). */

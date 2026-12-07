@@ -515,10 +515,39 @@ bool FS08BoardModel::SharesZone(const FIntPoint& A, const FIntPoint& B) const {
   const FS08Cell* CellA = CellAt(A.X, A.Y);
   const FS08Cell* CellB = CellAt(B.X, B.Y);
   if (!CellA || !CellB) return false;
+  TArray<FString> SharedZones;
   for (const FString& Zone : CellA->Zones) {
-    if (CellB->Zones.Contains(Zone)) return true;
+    if (CellB->Zones.Contains(Zone)) SharedZones.Add(Zone);
   }
-  return false;
+  if (SharedZones.IsEmpty()) return false;
+  // UIBUG-019: Mirror backend hasZoneLineOfSight on Heorot - closed doors block ranged zone LoS unless
+  // an open-link path exists inside one of the shared zones.
+  if (bHasTopology && A != B && !Mechanics.DoorState.ClosedDoorwayIds.IsEmpty()) {
+    if (!CellA->SpaceId.IsEmpty() && !CellB->SpaceId.IsEmpty() &&
+        Mechanics.DoorState.IsEdgeBlockedByDoor(CellA->SpaceId, CellB->SpaceId)) {
+      return false;
+    }
+    for (const FString& Zone : SharedZones) {
+      TSet<uint64> Visited;
+      TArray<FIntPoint> Queue;
+      Visited.Add(CellKey(A.X, A.Y));
+      Queue.Add(A);
+      for (int32 Head = 0; Head < Queue.Num(); ++Head) {
+        const FIntPoint Cur = Queue[Head];
+        for (const FIntPoint& Next : Neighbours(Cur)) {  // Neighbours already excludes closed doorways
+          const uint64 Key = CellKey(Next.X, Next.Y);
+          if (Visited.Contains(Key)) continue;
+          const FS08Cell* NextCell = CellAt(Next.X, Next.Y);
+          if (!NextCell || !NextCell->Zones.Contains(Zone)) continue;
+          if (Next == B) return true;
+          Visited.Add(Key);
+          Queue.Add(Next);
+        }
+      }
+    }
+    return false;
+  }
+  return true;
 }
 
 const FS08Cell* FS08BoardModel::FindSpace(const FString& SpaceId) const {

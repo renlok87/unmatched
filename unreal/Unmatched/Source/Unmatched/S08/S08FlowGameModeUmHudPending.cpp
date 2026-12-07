@@ -47,7 +47,9 @@ void AS08FlowGameMode::BuildUmPending() {
       // «Подтвердить» / «Атаковать с BOOST»: the same command as Enter (the hand-limit discard: its draft)
       C.OnConfirm = [Answer](const FS09HudPressOutcome& O) {
         Answer(O, [](AS08FlowGameMode& S) {
-          if (S.CommandUi.Mode == ES09CommandMode::DiscardDraft) {
+          if (S.CanChooseAliceStartStance() && !S.bAliceStanceCollapsed) {
+            S.ConfirmAliceStartStance();
+          } else if (S.CommandUi.Mode == ES09CommandMode::DiscardDraft) {
             S.ConfirmDraft();
           } else {
             S.ConfirmCombat();
@@ -58,9 +60,26 @@ void AS08FlowGameMode::BuildUmPending() {
       C.OnStay = [Answer](const FS09HudPressOutcome& O) { Answer(O, [](AS08FlowGameMode& S) { S.StayPendingInPlaceCommand(); }); };
       C.OnDecline = [Answer](const FS09HudPressOutcome& O) { Answer(O, [](AS08FlowGameMode& S) { S.DeclinePendingChoiceCommand(); }); };
       C.OnBack = [Answer](const FS09HudPressOutcome& O) { Answer(O, [](AS08FlowGameMode& S) { S.UmPendingEscape(); }); };
-      C.OnToggle = [Answer](const FS09HudPressOutcome& O) { Answer(O, [](AS08FlowGameMode& S) { S.TogglePendingCollapseCommand(); }); };
+      C.OnToggle = [Answer](const FS09HudPressOutcome& O) {
+        Answer(O, [](AS08FlowGameMode& S) {
+          if (S.CanChooseAliceStartStance()) {
+            S.bAliceStanceCollapsed = !S.bAliceStanceCollapsed;
+            S.RefreshHud();
+            return;
+          }
+          S.TogglePendingCollapseCommand();
+        });
+      };
       C.OnOption = [Answer](const FS09HudPressOutcome& O, int32 Index) {
         Answer(O, [Index](AS08FlowGameMode& S) {
+          if (S.CanChooseAliceStartStance() && !S.bAliceStanceCollapsed) {
+            if (Index == 0 || Index == 1) {
+              S.AliceStanceOptionIndex = Index;
+              FS08Trace::Write(FString::Printf(TEXT("HUD-PENDING alice-stance option=%d"), Index));
+              S.RefreshHud();
+            }
+            return;
+          }
           FString Reason;
           if (S.CommandUi.IsPendingMovePlace() && S.CommandUi.PendingChoice.bRestoreFullHealth) {
             TArray<FString> Legal;
@@ -87,6 +106,11 @@ void AS08FlowGameMode::BuildUmPending() {
       };
       C.OnCard = [Answer](const FS09HudPressOutcome& O, const FString& InstanceId) {
         Answer(O, [InstanceId](AS08FlowGameMode& S) {
+          // UIBUG-003: view-only opponent hand inspection never triggers a pick error toast on click.
+          if (S.CommandUi.Mode == ES09CommandMode::PendingChoice &&
+              S.CommandUi.PendingChoice.CardChoice == TEXT("INSPECT_OPPONENT_HAND")) {
+            return;
+          }
           FString Reason;
           const bool bOk = S.CommandUi.TogglePendingCard(InstanceId, S.EffectiveSnapshot(), Reason);
           FS08Trace::Write(FString::Printf(TEXT("HUD-PENDING card toggle ok=%d picked=%d"), bOk ? 1 : 0, S.CommandUi.PendingCardIds.Num()));
@@ -156,6 +180,18 @@ FString AS08FlowGameMode::UmPendingSourceName() const {
 }
 
 bool AS08FlowGameMode::UmPendingEscape() {
+  // UIBUG-010: Esc clears selected option or collapses Alice start-of-game stance modal.
+  if (CanChooseAliceStartStance() && !bAliceStanceCollapsed) {
+    if (AliceStanceOptionIndex >= 0) {
+      AliceStanceOptionIndex = -1;
+      PlayScreenSound(FName(TEXT("UI-BTN-BACK")));
+      RefreshHud();
+      return true;
+    }
+    bAliceStanceCollapsed = true;
+    RefreshHud();
+    return true;
+  }
   // 04 §2.8 / HB-35 p. 4: Esc - «Назад» when the open own choice has one, why.choice.required (CUE-004) when it is
   // mandatory; an optional choice without a step back keeps the old Esc (the selection clears)
   if (!UmHud.IsValid() || !UmHud->Pending.IsValid() || CommandUi.Mode != ES09CommandMode::PendingChoice ||
@@ -293,6 +329,9 @@ void AS08FlowGameMode::RefreshUmPending() {
       }
     }
   }
+  In.bAliceStanceChoice = CanChooseAliceStartStance();
+  In.bAliceStanceCollapsed = bAliceStanceCollapsed;
+  In.AliceStanceSelected = AliceStanceOptionIndex;
   const FUmPendingModel M = UmHudPending::Gather(In);
   R.PendingHeadId = M.HeadId;
   R.PendingTitle = M.Title;
@@ -405,4 +444,105 @@ void AS08FlowGameMode::TickUmSourceSlot() {
   UmNoteCardFlashes(W->TakePlayedFlashes(), C.Seq);
   const FString Line = W->TakeChangeLine();
   if (!Line.IsEmpty()) FS08Trace::Write(Line);
+}
+
+// ---- UIBUG-010: Alice start-of-game stance choice & Heorot portable doors ----
+
+bool AS08FlowGameMode::CanChooseAliceStartStance() const {
+  if (!Flow.IsValid() || Flow->GetStage() != ES08Stage::Started || !Hud.bValid || Hud.bGameOver ||
+      Flow->IsRoomAborted() || IsResultScreenShown()) {
+    return false;
+  }
+  if (!Hud.bViewerTurn || Hud.TurnCount > 2 || Hud.ActionsRemaining < 2) return false;
+  if (CommandUi.Mode != ES09CommandMode::None || CommandUi.bHasPendingChoice || CommandUi.Combat.bPresent) {
+    return false;
+  }
+  if (!FS08Contracts::PendingManeuverId(EffectiveSnapshot()).IsEmpty()) return false;
+  const FString ViewerId = ViewerIdNow();
+  if (ViewerId.IsEmpty()) return false;
+  bool bIsAlice = false;
+  for (const FS08BoardFighter& F : MatchState.Fighters) {
+    if (F.OwnerId == ViewerId && F.bIsHero && F.IsAlive() &&
+        (F.HeroSlug.Equals(TEXT("alice"), ESearchCase::IgnoreCase) ||
+         F.Name.Equals(TEXT("Alice"), ESearchCase::IgnoreCase))) {
+      bIsAlice = true;
+      break;
+    }
+  }
+  if (!bIsAlice) return false;
+  return FS08Contracts::HeroStanceForPlayer(EffectiveSnapshot(), ViewerId).IsEmpty();
+}
+
+bool AS08FlowGameMode::ConfirmAliceStartStance() {
+  if (!CanChooseAliceStartStance() || !Flow.IsValid()) return false;
+  if (AliceStanceOptionIndex != 0 && AliceStanceOptionIndex != 1) return false;
+  const FString StanceId = AliceStanceOptionIndex == 1 ? TEXT("small") : TEXT("big");
+  if (!Flow->SetStance(StanceId)) return false;
+  FS08Trace::Write(FString::Printf(TEXT("HUD-STANCE set=%s"), *StanceId));
+  AliceStanceOptionIndex = -1;
+  bAliceStanceCollapsed = false;
+  RefreshHud();
+  return true;
+}
+
+TArray<AS08FlowGameMode::FHeorotDoorOption> AS08FlowGameMode::AvailableHeorotDoorActions() const {
+  TArray<FHeorotDoorOption> Out;
+  if (!Flow.IsValid() || Flow->GetStage() != ES08Stage::Started || !Hud.bValid || Hud.bGameOver ||
+      Flow->IsRoomAborted() || IsResultScreenShown()) {
+    return Out;
+  }
+  if (!Hud.bViewerTurn || CommandUi.bHasPendingChoice || CommandUi.Combat.bPresent) return Out;
+  if (CommandUi.Mode != ES09CommandMode::None && CommandUi.Mode != ES09CommandMode::ManeuverDraft) return Out;
+  const FS08DoorState& Doors = MatchState.BoardModel.Mechanics.DoorState;
+  if (!Doors.IsConfigured() || Doors.Doorways.IsEmpty()) return Out;
+  const FString ViewerId = ViewerIdNow();
+  if (ViewerId.IsEmpty()) return Out;
+  const bool bRu = UmCardMedia::PreferredLang() != TEXT("en");
+
+  for (const FS08DoorwayDef& Dw : Doors.Doorways) {
+    const FS08BoardFighter* AdjFighter = nullptr;
+    for (const FS08BoardFighter& F : MatchState.Fighters) {
+      if (F.OwnerId != ViewerId || !F.IsAlive()) continue;
+      const FS08Cell* Cell = MatchState.BoardModel.CellAt(F.X, F.Y);
+      if (!Cell || Cell->SpaceId.IsEmpty()) continue;
+      for (const FS08SpacePair& Edge : Dw.Edges) {
+        if (Edge.Contains(Cell->SpaceId)) {
+          AdjFighter = &F;
+          break;
+        }
+      }
+      if (AdjFighter) break;
+    }
+    if (!AdjFighter) continue;
+    FHeorotDoorOption Opt;
+    Opt.DoorwayId = Dw.Id;
+    Opt.bClosed = Doors.IsDoorClosed(Dw.Id);
+    Opt.ActorX = AdjFighter->X;
+    Opt.ActorY = AdjFighter->Y;
+    const FString BaseLabel = bRu && !Dw.LabelRu.IsEmpty() ? Dw.LabelRu
+                              : !Dw.Label.IsEmpty()         ? Dw.Label
+                                                            : Dw.Id;
+    if (Opt.bClosed) {
+      Opt.Label = bRu ? FString::Printf(TEXT("Открыть дверь: %s"), *BaseLabel)
+                      : FString::Printf(TEXT("Open door: %s"), *BaseLabel);
+    } else {
+      if (Doors.AvailableTokens() <= 0 && Doors.ClosedOrder.Num() > 0) {
+        Opt.RelocateFromId = Doors.ClosedOrder[0];
+      }
+      Opt.Label = bRu ? FString::Printf(TEXT("Закрыть дверь: %s (%d)"), *BaseLabel, Doors.AvailableTokens())
+                      : FString::Printf(TEXT("Close door: %s (%d)"), *BaseLabel, Doors.AvailableTokens());
+    }
+    Out.Add(MoveTemp(Opt));
+  }
+  return Out;
+}
+
+bool AS08FlowGameMode::ToggleHeorotDoorCommand(const FHeorotDoorOption& Option) {
+  if (!Flow.IsValid() || Option.DoorwayId.IsEmpty() || Option.ActorX < 0 || Option.ActorY < 0) return false;
+  if (!Flow->ToggleDoor(Option.ActorX, Option.ActorY, Option.DoorwayId, Option.RelocateFromId)) return false;
+  FS08Trace::Write(FString::Printf(TEXT("HUD-DOOR toggle id=%s closed=%d pos=(%d,%d) relocate=%s"),
+                                   *Option.DoorwayId, Option.bClosed ? 1 : 0, Option.ActorX, Option.ActorY,
+                                   Option.RelocateFromId.IsEmpty() ? TEXT("-") : *Option.RelocateFromId));
+  RefreshHud();
+  return true;
 }

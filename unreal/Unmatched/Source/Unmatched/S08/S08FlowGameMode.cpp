@@ -153,6 +153,9 @@ void AS08FlowGameMode::BeginPlay() {
       return;
     }
     Self->TraceLines.Add(TEXT("[error] ") + Error.Code + TEXT(": ") + Error.Message);
+#if !UE_BUILD_SHIPPING
+    Self->NoteTourneyRejection(Error.Code, Error.Message);
+#endif
     // GD-038 (ACC-021): an expired session routes the player back to the
     // login screen - visible, no automatic retry anywhere.
     if (Error.Code == TEXT("SESSION_EXPIRED")) {
@@ -176,9 +179,12 @@ void AS08FlowGameMode::BeginPlay() {
     FS08Trace::Write(TEXT("RESULT lobby-return failed: ") + Error.Code);
     Self->RefreshHud();
   });
-  FlowOnCommandRejectedHandle = Flow->OnCommandRejected.AddLambda([WeakSelf](const FString& Tag, const FString& /*Reason*/) {
+  FlowOnCommandRejectedHandle = Flow->OnCommandRejected.AddLambda([WeakSelf](const FString& Tag, const FString& Reason) {
     AS08FlowGameMode* Self = WeakSelf.Get();
     if (!Self) return;
+#if !UE_BUILD_SHIPPING
+    Self->NoteTourneyRejection(Tag, Reason);
+#endif
     // S10 review P1(5): a definitively rejected attack (the server ANSWERED -
     // e.g. the 401-then-refresh path - so the command is provably not
     // applied) must not leave the AttackDraft parked: S09AUTO returned on
@@ -233,6 +239,7 @@ void AS08FlowGameMode::BeginPlay() {
   MatchPresentation->PresentationCatchup.Configure(FS09CatchupConfig::Current());
   ArtHud.PendingTrace.Add(MatchPresentation->PresentationCatchup.GetConfig().TraceLine());
   SettingsChangedHandle = US08UserSettings::OnChanged.AddUObject(this, &AS08FlowGameMode::RefreshMotionSettings);
+  bLastNextLevelModels = S08HeroesV2::ModularEnabled();
   LastWeatherModeSetting = US08UserSettings::WeatherModeNow();
 
   BuildUi();
@@ -343,6 +350,7 @@ void AS08FlowGameMode::BeginPlay() {
   FParse::Value(FCommandLine::Get(), TEXT("S09HudProbe="), S09ProbeDir);
   bS09Probe = !S09ProbeDir.IsEmpty();
   FParse::Value(FCommandLine::Get(), TEXT("S09ShotMode="), S09ShotMode);
+  InitTourney();
 #endif  // !UE_BUILD_SHIPPING
 
   // ENV-MAPS live tune: the journal keeps the boot lines for the shots' bench.trace.log (off without the flag)
@@ -413,6 +421,14 @@ void AS08FlowGameMode::RefreshMotionSettings() {
   FS08Trace::Write(FString::Printf(TEXT("SETTINGS changed %s motionChanged=%d"),
                                    Settings ? *Settings->Describe() : TEXT("missing"), Now == MoveMotion ? 0 : 1));
   ApplyAudioSettings(false);  // DE-032: the volumes apply at once (`CUE audio … applied=change`)
+  const bool bNextLevelNow = S08HeroesV2::ModularEnabled();
+  if (bNextLevelNow != bLastNextLevelModels) {
+    bLastNextLevelModels = bNextLevelNow;
+    FS08Trace::Write(FString::Printf(TEXT("SETTINGS nextLevelModels=%d source=runtime"), bNextLevelNow ? 1 : 0));
+    if (BoardActor && MatchState.Fighters.Num() > 0) {
+      SyncBoardFromApplied();
+    }
+  }
   const FString WeatherNow = US08UserSettings::WeatherModeNow();
   if (WeatherNow != LastWeatherModeSetting) {
     LastWeatherModeSetting = WeatherNow;
@@ -655,6 +671,7 @@ void AS08FlowGameMode::Tick(float DeltaSeconds) {
 #if !UE_BUILD_SHIPPING
   TakeS09Shots();
   RunS09Auto();
+  TickTourney();
   RunS10AbortProof();
   if (bS09Probe) RunS09HudProbe();
   if (bBench) RunRenderBench();

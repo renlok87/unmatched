@@ -171,15 +171,22 @@ void FUmCombatBlocks::Gather(const FUmCombatInput& In, const FString& InKey, FUm
   } else {
     // the open combat: the resolve window may already carry both cards (the server reveals in COMBAT_RESOLVE)
     const bool bRevealed = In.bResolvePhase && In.Combat.bRevealed;
-    AttackM.State = bRevealed ? EUmEdgeState::Reveal : EUmEdgeState::Back;
-    // privacy: the attack face on the attacker's own HUD, on the other HUD only once revealed
-    if ((bViewerAttacker || bRevealed) && In.Combat.bHasAttackerCard && UmCombatPublic(In.AttackCard)) {
+    const bool bAttackVisible = bRevealed || In.Combat.bAttackFaceUp || !In.Combat.BonusAttackName.IsEmpty();
+    AttackM.State = bAttackVisible ? EUmEdgeState::Reveal : EUmEdgeState::Back;
+    // privacy: the attack face on the attacker's own HUD, on the other HUD only once revealed or played face-up
+    if ((bViewerAttacker || bAttackVisible) && (In.Combat.bHasAttackerCard || !In.Combat.BonusAttackName.IsEmpty()) &&
+        UmCombatPublic(In.AttackCard)) {
       UmCombatFace(AttackM, In.AttackCard);
       if (In.Combat.bHasBoostValue && In.Combat.BoostValue > 0) AttackM.Boost = In.Combat.BoostValue;
     }
     if (!In.bResolvePhase) {
       // the defense window: the defender's own pick shows the back; the attacker sees the shield (S09DefenseSlotState)
-      DefenseM.State = bViewerDefender && !In.DraftDefenseId.IsEmpty() ? EUmEdgeState::Chosen : EUmEdgeState::Shield;
+      if (In.Combat.bDefenseFaceUp && In.Combat.bHasDefenderCard && UmCombatPublic(In.DefenseCard)) {
+        DefenseM.State = EUmEdgeState::Reveal;
+        UmCombatFace(DefenseM, In.DefenseCard);
+      } else {
+        DefenseM.State = bViewerDefender && !In.DraftDefenseId.IsEmpty() ? EUmEdgeState::Chosen : EUmEdgeState::Shield;
+      }
       if (bViewerDefender) {
         DefenseM.bButtons = true;
         DefenseM.DefendWhy = In.BusyWhy.IsSet()       ? In.BusyWhy
@@ -193,10 +200,10 @@ void FUmCombatBlocks::Gather(const FUmCombatInput& In, const FString& InKey, FUm
           DefenseM.WindowSec = FMath::Max(1.0f, In.WindowSec);
         }
       }
-    } else if (bRevealed && In.Combat.bHasDefenderCard && UmCombatPublic(In.DefenseCard)) {
+    } else if ((bRevealed || In.Combat.bDefenseFaceUp) && In.Combat.bHasDefenderCard && UmCombatPublic(In.DefenseCard)) {
       DefenseM.State = EUmEdgeState::Reveal;
       UmCombatFace(DefenseM, In.DefenseCard);
-      DefenseM.FlipDelayMs = DefenseDelay;
+      if (bRevealed) DefenseM.FlipDelayMs = DefenseDelay;
     } else {
       DefenseM.State = EUmEdgeState::Chosen;  // CUE-009: committed face down
     }

@@ -871,4 +871,23 @@ void AS08FlowGameMode::RefreshHudCommandPanel() {
       AddLine(FString::Printf(TEXT("seq=%d - waiting for the authoritative stream"), Hud.SequenceNumber));
     }
   }
+
+  // UIBUG-010 / UIBUG-018: Heorot portable door controls stacked vertically & right-aligned so multiple
+  // adjacent doorways never overflow past the right screen edge.
+  const TArray<FHeorotDoorOption> DoorOpts = AvailableHeorotDoorActions();
+  if (DoorOpts.Num() > 0) {
+    TSharedRef<SVerticalBox> DoorCol = SNew(SVerticalBox);
+    for (int32 I = 0; I < DoorOpts.Num(); ++I) {
+      const FHeorotDoorOption Opt = DoorOpts[I];
+      DoorCol->AddSlot().AutoHeight().HAlign(HAlign_Right).Padding(0, I > 0 ? 4 : 0, 0, 0)
+          [MakeHudPress(
+               FName(*FString::Printf(TEXT("hud.door.%s"), *Opt.DoorwayId)),
+               [this]() { return HudBusyReason(); },
+               [this, Opt]() { ToggleHeorotDoorCommand(Opt); },
+               FMargin(12, 6), FLinearColor::White,
+               SNew(STextBlock).Text(FText::FromString(Opt.Label))
+                    .Font(UUmHudTheme::Get().Font(TEXT("type.button"))))];
+    }
+    CommandBox->AddSlot().AutoHeight().HAlign(HAlign_Right).Padding(0, 6, 0, 0)[DoorCol];
+  }
 }

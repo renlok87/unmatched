@@ -185,9 +185,14 @@ export function fogPending(state: GameState, id: string, playerId: string, choic
   const allowedCells = fogChoiceCells(state, choice);
   if (!allowedCells.length) return undefined;
   const fighter = state.fighters.find(candidate => candidate.id === choice.fighterId);
-  const returnText = fighter && !isInvisibleMan(fighter)
-    ? `Верните ${fighter.name} на свободную клетку`
-    : 'Верните Человека-невидимку на свободную клетку';
+  const ruReturnName = (f: typeof fighter): string | null => {
+    if (!f || isInvisibleMan(f)) return 'Человека-невидимку';
+    const slug = (f.heroSlug ?? f.heroId ?? '').toLowerCase();
+    if (slug === 'ancient-leshen' || /ancient\s+leshen/i.test(f.name)) return 'Древнего лешего';
+    if (slug === 'harry-houdini' || /houdini/i.test(f.name)) return 'Гарри Гудини';
+    return /[А-Яа-яЁё]/.test(f.name) ? f.name : 'бойца';
+  };
+  const returnText = `Верните ${ruReturnName(fighter)} на свободную клетку`;
   const text = {
     setup: `Поставьте жетон тумана (${choice.left ?? 1} ост.)`,
     source: 'Выберите жетон тумана',

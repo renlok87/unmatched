@@ -57,6 +57,7 @@
 #include "UmButton.h"
 #include "UmCardWidget.h"
 #include "UmGameHud.h"
+#include "UmHudCombatBlocks.h"
 #include "UmHudCombatCenter.h"
 #include "UmHudCombatEdge.h"
 #include "UmHudHand.h"
@@ -1318,6 +1319,314 @@ bool FUmHudPendingLayoutAndI18nTest::RunTest(const FString&) {
                 C == 0x2694u || C == 0xFE0Fu || (C >= 0xD800u && C <= 0xDFFFu));
     }
   }
+  return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmPendingUiTournamentFixesTest,
+    "Unmatched.S08.Hud.Pending.UiTournamentFixes UIBUG-003/008/009/010/011/012/013/015/016/017 regression suite",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FUmPendingUiTournamentFixesTest::RunTest(const FString&) {
+  using namespace UmPendingTest;
+  FRu Ru;
+  FWorld W(TEXT("UmUiTourneyFixes"));
+  if (!TestNotNull(TEXT("world"), W.World)) return false;
+
+  // 1) UIBUG-003: INSPECT_OPPONENT_HAND has PickNeed=0, confirm enabled, and cards non-selectable.
+  {
+    FS09CommandUi Ui;
+    Ui.Mode = ES09CommandMode::PendingChoice;
+    Ui.bHasPendingChoice = true;
+    Ui.ViewerId = TEXT("p1");
+    Ui.PendingChoice.Id = TEXT("dracula-inspect-0");
+    Ui.PendingChoice.PlayerId = TEXT("p1");
+    Ui.PendingChoice.Type = TEXT("REVEALED_CARD_CHOICE");
+    Ui.PendingChoice.CardChoice = TEXT("INSPECT_OPPONENT_HAND");
+    Ui.PendingChoice.bHasValue = true;
+    Ui.PendingChoice.Value = 1;  // even with value=1, INSPECT_OPPONENT_HAND needs 0 picks
+    Ui.PendingQueue = {Ui.PendingChoice};
+    FS09CardView C1;
+    C1.InstanceId = TEXT("opp-card::0");
+    C1.Name = TEXT("Feint");
+    UmHudPending::FUmPendingInput In;
+    In.bLive = true;
+    In.ViewerId = TEXT("p1");
+    In.Ui = &Ui;
+    In.HeroNames.Add(TEXT("p1"), TEXT("Dracula"));
+    In.Revealed = {C1};
+    const FUmPendingModel M = UmHudPending::Gather(In);
+    TestEqual(TEXT("UIBUG-003: PickNeed=0"), M.PickNeed, 0);
+    TestFalse(TEXT("UIBUG-003: Confirm enabled"), M.ConfirmWhy.IsSet());
+    TestTrue(TEXT("UIBUG-003: revealed card marked non-selectable"), M.Cards.Num() == 1 && !M.Cards[0].bSelectable);
+  }
+
+  // 2) UIBUG-012: STACK_FROM_HAND value=1 -> Body=Pick, SelectableCardIds dims unselectable, mandatory NUMBER hides Cancel.
+  {
+    FS09CommandUi Ui;
+    Ui.Mode = ES09CommandMode::PendingChoice;
+    Ui.bHasPendingChoice = true;
+    Ui.ViewerId = TEXT("p1");
+    Ui.PendingChoice.Id = TEXT("houdini-stage-0");
+    Ui.PendingChoice.PlayerId = TEXT("p1");
+    Ui.PendingChoice.Type = TEXT("REVEALED_CARD_CHOICE");
+    Ui.PendingChoice.CardChoice = TEXT("STACK_FROM_HAND");
+    Ui.PendingChoice.bHasValue = true;
+    Ui.PendingChoice.Value = 1;
+    Ui.PendingChoice.SelectableCardIds = {TEXT("c1::0")};
+    Ui.PendingQueue = {Ui.PendingChoice};
+    FS09CardView C1, C2;
+    C1.InstanceId = TEXT("c1::0");
+    C1.Name = TEXT("Sleight of Hand");
+    C2.InstanceId = TEXT("c2::0");
+    C2.Name = TEXT("Big Reveal");
+    UmHudPending::FUmPendingInput In;
+    In.bLive = true;
+    In.ViewerId = TEXT("p1");
+    In.Ui = &Ui;
+    In.PickNeed = 1;
+    In.HeroNames.Add(TEXT("p1"), TEXT("Harry Houdini"));
+    In.Revealed = {C1, C2};
+    const FUmPendingModel M = UmHudPending::Gather(In);
+    TestEqual(TEXT("UIBUG-012: STACK_FROM_HAND value=1 uses Pick body"), M.Body, EUmPendingBody::Pick);
+    TestTrue(TEXT("UIBUG-012: c1 selectable, c2 dimmed"),
+             M.Cards.Num() == 2 && M.Cards[0].bSelectable && !M.Cards[1].bSelectable);
+
+    // Mandatory NUMBER picker collapses CancelButton
+    Ui.PendingChoice = FS08PendingEffect();
+    Ui.PendingChoice.Id = TEXT("sherlock-num-0");
+    Ui.PendingChoice.PlayerId = TEXT("p1");
+    Ui.PendingChoice.Type = TEXT("CHOOSE_ONE");
+    Ui.PendingChoice.Mode = TEXT("NUMBER");
+    Ui.PendingChoice.bOptional = false;
+    Ui.PendingChoice.Options = {{0, TEXT("0")}, {1, TEXT("1")}, {2, TEXT("2")}};
+    Ui.PendingQueue = {Ui.PendingChoice};
+    const FUmPendingModel NumM = UmHudPending::Gather(In);
+    TestFalse(TEXT("UIBUG-012: mandatory NUMBER sets bCanCancel=false"), NumM.Number.bCanCancel);
+    UUmNumberPicker* Picker = CreateWidget<UUmNumberPicker>(W.World, UUmNumberPicker::StaticClass());
+    if (TestNotNull(TEXT("picker"), Picker)) {
+      Picker->ApplyModel(NumM.Number, 400.0f);
+      TestTrue(TEXT("UIBUG-012: mandatory NUMBER collapses CancelButton"),
+               Picker->CancelButton && Picker->CancelButton->GetVisibility() == ESlateVisibility::Collapsed);
+    }
+  }
+
+  // 3) UIBUG-016: bFlexibleCardCount renders flexible counter.
+  {
+    FS09CommandUi Ui;
+    Ui.Mode = ES09CommandMode::PendingChoice;
+    Ui.bHasPendingChoice = true;
+    Ui.ViewerId = TEXT("p1");
+    Ui.PendingChoice.Id = TEXT("flex-pick-0");
+    Ui.PendingChoice.PlayerId = TEXT("p1");
+    Ui.PendingChoice.Type = TEXT("REVEALED_CARD_CHOICE");
+    Ui.PendingChoice.bFlexibleCardCount = true;
+    Ui.PendingChoice.bHasValue = true;
+    Ui.PendingChoice.Value = 3;
+    Ui.PendingCardIds = {TEXT("c1::0")};
+    Ui.PendingQueue = {Ui.PendingChoice};
+    FS09CardView C1;
+    C1.InstanceId = TEXT("c1::0");
+    C1.Name = TEXT("Skirmish");
+    UmHudPending::FUmPendingInput In;
+    In.bLive = true;
+    In.ViewerId = TEXT("p1");
+    In.Ui = &Ui;
+    In.PickNeed = 3;
+    In.HeroNames.Add(TEXT("p1"), TEXT("Medusa"));
+    In.Revealed = {C1};
+    const FUmPendingModel M = UmHudPending::Gather(In);
+    TestTrue(TEXT("UIBUG-016: bFlexible=true & Confirm enabled with 1 of up to 3"), M.bFlexible && !M.ConfirmWhy.IsSet());
+  }
+
+  // 4) UIBUG-017: fog-setup, fog-return, sisters-spell-effect, RU Draw/Don't draw, non-empty fallback title.
+  {
+    TMap<FString, FString> Heroes;
+    Heroes.Add(TEXT("p1"), TEXT("Ancient Leshen"));
+    FS08PendingEffect H;
+    H.PlayerId = TEXT("p1");
+    H.Id = TEXT("fog-setup:1");
+    TestEqual(TEXT("UIBUG-017: fog-setup title RU"), UmHudPending::SourceName(H, {}, Heroes, {}, true), FString(TEXT("Туман")));
+    H.Id = TEXT("fog-return:leshen:2");
+    TestFalse(TEXT("UIBUG-017: fog-return title non-empty"), UmHudPending::SourceName(H, {}, Heroes, {}, true).IsEmpty());
+    H.Id = TEXT("sisters-spell-effect:1");
+    TestEqual(TEXT("UIBUG-017: sisters-spell-effect title RU"),
+              UmHudPending::SourceName(H, {}, Heroes, {}, true), FString(TEXT("Вещие сёстры")));
+    FS08PendingOption DrawOpt{1, TEXT("Draw 1 card")};
+    FS08PendingOption NoDrawOpt{0, TEXT("Do not draw")};
+    TestEqual(TEXT("UIBUG-017: Draw 1 card RU"), UmHudPending::ChoiceLabel(H, DrawOpt, true), FString(TEXT("Взять 1 карту")));
+    TestEqual(TEXT("UIBUG-017: Do not draw RU"), UmHudPending::ChoiceLabel(H, NoDrawOpt, true), FString(TEXT("Не брать")));
+  }
+
+  // 5) UIBUG-010: Alice start-of-game stance modal.
+  {
+    FS09CommandUi Ui;
+    Ui.ViewerId = TEXT("p1");
+    UmHudPending::FUmPendingInput In;
+    In.bLive = true;
+    In.ViewerId = TEXT("p1");
+    In.Ui = &Ui;
+    In.bRu = true;
+    In.bAliceStanceChoice = true;
+    In.AliceStanceSelected = 1;
+    const FUmPendingModel M = UmHudPending::Gather(In);
+    TestEqual(TEXT("UIBUG-010: Alice stance modal view"), M.View, EUmPendingView::Modal);
+    TestEqual(TEXT("UIBUG-010: Alice stance head id"), M.HeadId, FString(TEXT("alice-start-stance")));
+    TestEqual(TEXT("UIBUG-010: 2 stance options"), M.Options.Num(), 2);
+    TestFalse(TEXT("UIBUG-010: Confirm enabled when option selected"), M.ConfirmWhy.IsSet());
+  }
+
+  // 6) UIBUG-008 & UIBUG-009: defenseFaceUp & attackFaceUp reveal cards on combat edges.
+  {
+    FUmCombatInput CIn;
+    CIn.bLive = true;
+    CIn.bOpen = true;
+    CIn.bResolvePhase = true;
+    CIn.ViewerId = TEXT("p1");
+    CIn.Attacker.Id = TEXT("f-atk");
+    CIn.Attacker.OwnerId = TEXT("p2");
+    CIn.Target.Id = TEXT("f-def");
+    CIn.Target.OwnerId = TEXT("p1");
+    CIn.Combat.bPresent = true;
+    CIn.Combat.bHasAttackerCard = true;
+    CIn.Combat.bHasDefenderCard = true;
+    CIn.Combat.bDefenseFaceUp = true;
+    CIn.Combat.bRevealed = false;
+    CIn.DefenseCard.InstanceId = TEXT("elem::0");
+    CIn.DefenseCard.Name = TEXT("Elementary");
+    CIn.DefenseCard.CardType = TEXT("DEFENSE");
+    CIn.DefenseCard.DefenseValue = 3;
+    FUmCombatEdgeModel OwnE, OppE;
+    FUmCombatCenterModel CenterM;
+    FUmCombatBlocks::Gather(CIn, TEXT("k-def"), OwnE, OppE, CenterM);
+    TestTrue(TEXT("UIBUG-009: bDefenseFaceUp shows face-up Reveal even before bRevealed"),
+             OwnE.State == EUmEdgeState::Reveal && OwnE.bFace);
+
+    // attackFaceUp visible to defender during COMBAT defense window
+    CIn.bResolvePhase = false;
+    CIn.Combat.bDefenseFaceUp = false;
+    CIn.Combat.bHasDefenderCard = false;
+    CIn.Combat.bAttackFaceUp = true;
+    CIn.AttackCard.InstanceId = TEXT("witness::0");
+    CIn.AttackCard.Name = TEXT("Witness My Last Battle");
+    CIn.AttackCard.CardType = TEXT("ATTACK");
+    CIn.AttackCard.AttackValue = 7;
+    FUmCombatBlocks::Gather(CIn, TEXT("k-atk"), OwnE, OppE, CenterM);
+    TestTrue(TEXT("UIBUG-008: bAttackFaceUp shows attacker face-up to defender in COMBAT"),
+             OppE.State == EUmEdgeState::Reveal && OppE.bFace);
+  }
+
+  // 7) UIBUG-011 & UIBUG-012 (hand): Loki Trick blocked as BOOST; DISCARD_CARDS SelectableCardIds dims hand.
+  {
+    FS09CardView Trick, Voyage, ValidBoost;
+    Trick.InstanceId = TEXT("trick::0");
+    Trick.Name = TEXT("Trick: The Trickster");
+    Trick.bHasBoostValue = true;
+    Trick.BoostValue = 2;
+    Voyage.InstanceId = TEXT("voyage::0");
+    Voyage.Name = TEXT("Voyage Home");
+    Voyage.bHasBoostValue = false;
+    ValidBoost.InstanceId = TEXT("feint::0");
+    ValidBoost.Name = TEXT("Feint");
+    ValidBoost.bHasBoostValue = true;
+    ValidBoost.BoostValue = 2;
+    TestFalse(TEXT("UIBUG-011: Loki Trick cannot boost"), FS09CommandUi::CanUseCardAsBoost(Trick));
+    TestFalse(TEXT("UIBUG-011: null-boost Voyage cannot boost"), FS09CommandUi::CanUseCardAsBoost(Voyage));
+    TestTrue(TEXT("UIBUG-011: normal printed boost card can boost"), FS09CommandUi::CanUseCardAsBoost(ValidBoost));
+
+    FS09PlayerPanel Own;
+    Own.PlayerId = TEXT("p1");
+    Own.bIsViewer = true;
+    Own.Cards = {Trick, ValidBoost};
+    FS09CommandUi Ui;
+    Ui.ViewerId = TEXT("p1");
+    Ui.Mode = ES09CommandMode::PendingChoice;
+    Ui.bHasPendingChoice = true;
+    Ui.PendingChoice.Id = TEXT("jekyll-discard-0");
+    Ui.PendingChoice.PlayerId = TEXT("p1");
+    Ui.PendingChoice.Type = TEXT("DISCARD_CARDS");
+    Ui.PendingChoice.SelectableCardIds = {TEXT("feint::0")};
+    UmHudHand::FGatherIn HIn;
+    HIn.Own = &Own;
+    HIn.Ui = &Ui;
+    const FUmHandModel HM = UmHudHand::Gather(HIn);
+    TestTrue(TEXT("UIBUG-012: hand discard dims unselectable card"),
+             HM.Cards.Num() == 2 && !HM.Cards[0].bCandidate && !HM.Cards[0].bPlayable && HM.Cards[1].bCandidate);
+  }
+
+  // 8) UIBUG-013 & UIBUG-015: Large secondary cell range & Bonus attack parent card art resolution.
+  {
+    FS08BoardModel Board;
+    Board.Width = 5;
+    Board.Height = 5;
+    Board.Cells.SetNum(25);
+    for (int32 Y = 0; Y < 5; ++Y) {
+      for (int32 X = 0; X < 5; ++X) {
+        Board.Cells[Y * 5 + X].Type = ES08CellType::Normal;
+        Board.Cells[Y * 5 + X].X = X;
+        Board.Cells[Y * 5 + X].Y = Y;
+      }
+    }
+    FS08BoardFighter Trex, Target;
+    Trex.Id = TEXT("f-trex");
+    Trex.OwnerId = TEXT("p1");
+    Trex.Health = 27;
+    Trex.X = 0;
+    Trex.Y = 0;
+    Trex.bIsLarge = true;
+    Trex.SecondaryX = 1;
+    Trex.SecondaryY = 0;
+    Target.Id = TEXT("f-opp");
+    Target.OwnerId = TEXT("p2");
+    Target.Health = 10;
+    Target.X = 2;
+    Target.Y = 0;
+    TestTrue(TEXT("UIBUG-013: Large secondary cell is adjacent to (2,0)"),
+             FS09CommandUi::AreFightersAdjacent(Board, Trex, Target) &&
+                 FS09CommandUi::IsTargetInAttackRange(Board, Trex, Target));
+
+    FS08CombatInfo Bonus;
+    Bonus.bPresent = true;
+    Bonus.AttackerCardId = TEXT("bonus-attack::42");
+    Bonus.BonusAttackName = TEXT("Volley");
+    Bonus.AttackValue = 3;
+    FS09CardView RainOfArrows;
+    RainOfArrows.InstanceId = TEXT("roa::0");
+    RainOfArrows.Name = TEXT("Rain of Arrows");
+    RainOfArrows.CardType = TEXT("ATTACK");
+    RainOfArrows.Text = TEXT("VOLLEY: 3 ATK.");
+    const FS09CardView BonusView = FS09CombatReveal::BonusAttackCardView(Bonus, {RainOfArrows});
+    TestEqual(TEXT("UIBUG-015: bonus attack inherits parent ArtCardName"),
+              BonusView.ArtCardName, FString(TEXT("Rain of Arrows")));
+
+    // 9) UIBUG-019: Heorot closed door severs ranged zone line-of-sight across the doorway.
+    FS08BoardModel Heorot;
+    Heorot.Width = 2;
+    Heorot.Height = 1;
+    Heorot.Cells.SetNum(2);
+    Heorot.Cells[0].Type = ES08CellType::Normal;
+    Heorot.Cells[0].X = 0;
+    Heorot.Cells[0].Y = 0;
+    Heorot.Cells[0].SpaceId = TEXT("HE11");
+    Heorot.Cells[0].Zones = {TEXT("yellow")};
+    Heorot.Cells[0].bHasLinks = true;
+    Heorot.Cells[0].Links = {FIntPoint(1, 0)};
+    Heorot.Cells[1].Type = ES08CellType::Normal;
+    Heorot.Cells[1].X = 1;
+    Heorot.Cells[1].Y = 0;
+    Heorot.Cells[1].SpaceId = TEXT("HE12");
+    Heorot.Cells[1].Zones = {TEXT("yellow")};
+    Heorot.Cells[1].bHasLinks = true;
+    Heorot.Cells[1].Links = {FIntPoint(0, 0)};
+    Heorot.RebuildTopology();
+    FS08DoorwayDef Dw;
+    Dw.Id = TEXT("door-west");
+    Dw.Edges = {FS08SpacePair(TEXT("HE11"), TEXT("HE12"))};
+    Heorot.Mechanics.DoorState.MaxTokens = 3;
+    Heorot.Mechanics.DoorState.Doorways = {Dw};
+    TestTrue(TEXT("UIBUG-019: open Heorot door allows SharesZone"), Heorot.SharesZone(FIntPoint(0, 0), FIntPoint(1, 0)));
+    Heorot.Mechanics.DoorState.CloseDoor(TEXT("door-west"));
+    TestFalse(TEXT("UIBUG-019: closed Heorot door severs SharesZone LoS"), Heorot.SharesZone(FIntPoint(0, 0), FIntPoint(1, 0)));
+  }
+
   return true;
 }
 

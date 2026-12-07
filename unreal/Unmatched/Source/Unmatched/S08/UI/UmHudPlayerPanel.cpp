@@ -614,7 +614,8 @@ void UUmHudPlayerPanel::RebuildSidekicks() {
         const bool bNamed = S.Number <= 0;
         if (bNamed) Hp->SetFont(Theme.Font(TEXT("type.button")));  // slice 17: the sidekick line at the HP size
         const FText Life = S.bInReserve ? FText::AsCultureInvariant(TEXT("—")) : UmHudPanel::HpText(S.Hp, S.MaxHp);
-        float LastWidth = Su + (bSide ? (bNamed ? 120.0f : 30.0f) : 3.0f);
+        const float FallenHeartW = (bSide && bNamed && S.bFallen) ? 28.0f : 0.0f;
+        float LastWidth = Su + (bSide ? (bNamed ? 120.0f + FallenHeartW : 30.0f) : 3.0f);
         Hp->SetText(Life);
         if (bNamed) {
           const FText Name = FText::FromString(UmWorldLayer::DisplayNameOf(S.Name));
@@ -625,7 +626,7 @@ void UUmHudPlayerPanel::RebuildSidekicks() {
             const float MaxCellWidth = (bOpp ? G.TextX : G.Size.X - G.TextX) - 12.0f;
             const float PortraitWidth = Su + 3.0f;
             constexpr float Gap = 8.0f;
-            const float FullWidth = PortraitWidth + Gap + UmTextFit::WidthSu(NameAndLife, TEXT("type.button"));
+            const float FullWidth = PortraitWidth + Gap + UmTextFit::WidthSu(NameAndLife, TEXT("type.button")) + FallenHeartW;
             LastWidth = FMath::Clamp(FullWidth, LastWidth, MaxCellWidth);
             if (FullWidth > MaxCellWidth) {
               // Keep the health in its own slot so wrapping a long name cannot push it outside the panel.
@@ -634,7 +635,7 @@ void UUmHudPlayerPanel::RebuildSidekicks() {
               Label->SetFont(Theme.Font(TEXT("type.tag")));
               Label->SetColorAndOpacity(FSlateColor(Theme.Color(TEXT("text.primary"))));
               Label->SetText(Name);
-              Label->SetWrapTextAt(MaxCellWidth - PortraitWidth - 2.0f * Gap - LifeWidth);
+              Label->SetWrapTextAt(FMath::Max(40.0f, MaxCellWidth - PortraitWidth - 2.0f * Gap - LifeWidth - FallenHeartW));
               if (UHorizontalBoxSlot* H = Cast<UHorizontalBoxSlot>(Column->AddChild(Label))) {
                 H->SetVerticalAlignment(VAlign_Center);
                 H->SetPadding(FMargin(Gap, 0.0f, 0.0f, 0.0f));
@@ -649,14 +650,24 @@ void UUmHudPlayerPanel::RebuildSidekicks() {
           H->SetVerticalAlignment(bNamed ? VAlign_Center : VAlign_Bottom);
           H->SetPadding(FMargin(bNamed ? 8.0f : 1.0f, 0.0f, 0.0f, 0.0f));
         }
+        // UIBUG-018: in table mode for a named sidekick, place the fallen heart inline after the name/HP text
+        // instead of overlaying it on X = Su + 2 (which stamped the heart directly on top of the first letter).
+        if (S.bFallen && bSide && bNamed && !bCompactGroup) {
+          if (UWidget* Heart = MakeFallenHeart()) {
+            if (UHorizontalBoxSlot* H = Cast<UHorizontalBoxSlot>(Column->AddChild(Heart))) {
+              H->SetVerticalAlignment(VAlign_Center);
+              H->SetPadding(FMargin(6.0f, 0.0f, 0.0f, 0.0f));
+            }
+          }
+        }
         Item->AddChildToOverlay(Column);
-        if (S.bFallen) {
+        if (S.bFallen && !(bSide && bNamed && !bCompactGroup)) {
           // 04 §2.2: the fallen heart 24 su beside the grey mini portrait (CX-09: x +34, y +4)
           if (UWidget* Heart = MakeFallenHeart()) {
             if (UOverlaySlot* H = Item->AddChildToOverlay(Heart)) {
               H->SetHorizontalAlignment(HAlign_Left);
               H->SetVerticalAlignment(VAlign_Top);
-            H->SetPadding(FMargin(bCompactGroup ? 24.0f : Su + 2.0f, 4.0f, 0.0f, 0.0f));
+              H->SetPadding(FMargin(bCompactGroup ? 24.0f : Su + 2.0f, 4.0f, 0.0f, 0.0f));
             }
           }
         }

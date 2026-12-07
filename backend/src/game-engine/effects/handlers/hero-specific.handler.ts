@@ -409,7 +409,7 @@ export async function handleHeroSpecificEffect(ctx: EffectRunContext): Promise<A
     case EffectType.RAGE_FROM_OPPONENT_DISCARD: {
       const opponentId = opponentPlayerId(state, context);
       const beowulf = playerBeowulf(state, context.playerId);
-      if (!beowulf || !opponentId) return noTargets();
+      if (!beowulf || !opponentId || !state.handZones[opponentId]?.cards.length) return noTargets();
       const discard = await deps.deckManagement.discardRandomCard(state, opponentId, context.playerId);
       const boost = discard.discardedCard?.boostValue ?? 0;
       return {

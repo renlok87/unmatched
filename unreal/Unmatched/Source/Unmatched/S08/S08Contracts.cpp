@@ -764,6 +764,9 @@ bool FS08Contracts::CombatInfo(const FS08Snapshot& Snapshot, FS08CombatInfo& Out
   if (C->TryGetStringField(TEXT("timeoutAt"), Timeout) && !Timeout.IsEmpty() && ParseIso(Timeout, Out.TimeoutAt)) {
     Out.bHasTimeoutAt = true;
   }
+  bool bAttackFaceUp = false;
+  C->TryGetBoolField(TEXT("attackFaceUp"), bAttackFaceUp);
+  Out.bAttackFaceUp = bAttackFaceUp;
   bool bDefenseFaceUp = false;
   C->TryGetBoolField(TEXT("defenseFaceUp"), bDefenseFaceUp);
   Out.bDefenseFaceUp = bDefenseFaceUp;

@@ -76,10 +76,12 @@ enum class EUmPendingCompact : uint8 { Board, HandPick, Discard, Boost };
 /** One revealed card of DECK_TOP_PICK. */
 struct UNMATCHED_API FUmPendingCard {
   FS09CardView Card;
-  bool bMarked = false;  // PICK: taken into the hand
-  int32 Order = 0;       // ORDER: 1.. in the pick sequence, 0 = not ordered yet
+  bool bMarked = false;      // PICK: taken into the hand
+  int32 Order = 0;           // ORDER: 1.. in the pick sequence, 0 = not ordered yet
+  bool bSelectable = true;   // UIBUG-012: false dims unselectable cards (e.g. SelectableCardIds / INSPECT_OPPONENT_HAND)
   bool operator==(const FUmPendingCard& O) const {
-    return Card.InstanceId == O.Card.InstanceId && Card.Name == O.Card.Name && bMarked == O.bMarked && Order == O.Order;
+    return Card.InstanceId == O.Card.InstanceId && Card.Name == O.Card.Name && bMarked == O.bMarked &&
+           Order == O.Order && bSelectable == O.bSelectable;
   }
 };
 
@@ -105,6 +107,7 @@ struct UNMATCHED_API FUmPendingModel {
   FString HeroSlug;
   int32 PickNeed = 0;
   int32 PickHave = 0;
+  bool bFlexible = false;  // UIBUG-016: "up to N" flexible pick counter
   FUmNumberModel Number;
   // ---- buttons (an unset reason = enabled; BusyWhy refuses every one while a command is in flight) ----
   bool bConfirm = false;
@@ -252,6 +255,10 @@ struct UNMATCHED_API FUmPendingInput {
   /** Seconds left of the server's combat-stage deadline while my choice holds the combat open (COMBAT_RESOLVE: 10 s,
    *  then the server applies the default); -1 = no deadline (2026-10-15 PvP playtest). */
   int32 DeadlineSec = -1;
+  /** UIBUG-010: Alice start-of-game stance choice prompt (big / small via setStance). */
+  bool bAliceStanceChoice = false;
+  bool bAliceStanceCollapsed = false;
+  int32 AliceStanceSelected = -1;
 };
 UNMATCHED_API FUmPendingModel Gather(const FUmPendingInput& In);
 }  // namespace UmHudPending

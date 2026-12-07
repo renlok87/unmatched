@@ -260,6 +260,12 @@ public:
 #if !UE_BUILD_SHIPPING
   /** Live Weather Switcher console/UI dispatcher (`s08.Weather ...`, implemented in S08WeatherSwitcher.cpp). */
   void ExecuteWeatherConsoleCommand(const TArray<FString>& Args, FString& OutReply);
+  // Real-UI 36x36 tournament & 453-card coverage harness (S08FlowGameModeTourney.cpp, -S09Tourney=<dir>).
+  void InitTourney();
+  void TickTourney();
+  void NoteTourneyRejection(const FString& Tag, const FString& Reason);
+  void NoteTourneyApplied(const FS08Snapshot& Snapshot);
+  TSharedPtr<struct FS09TourneyRuntime> Tourney;
 #endif
 
 private:
@@ -342,6 +348,19 @@ private:
   void ResolveCombatCommand();    // R: resolve (COMBAT_RESOLVE / no-defense)
   void DeclinePendingChoiceCommand(); // X: decline an optional boost choice
   void StayPendingInPlaceCommand();   // MS-T-12: "Stay in place" of a pending MOVE (zero-step resolve)
+  // ---- UIBUG-010: Alice start-of-game stance choice & Heorot portable doors ----
+  struct FHeorotDoorOption {
+    FString DoorwayId;
+    FString Label;
+    bool bClosed = false;
+    int32 ActorX = -1;
+    int32 ActorY = -1;
+    FString RelocateFromId;
+  };
+  bool CanChooseAliceStartStance() const;
+  bool ConfirmAliceStartStance();
+  TArray<FHeorotDoorOption> AvailableHeorotDoorActions() const;
+  bool ToggleHeorotDoorCommand(const FHeorotDoorOption& Option);
   // ---- DE-020 (W-11; SD-10, SD-19, SD-28, SD-56) ----
   /** After a player's attack pick (click / key): a complete draft goes at once (no confirm), or opens the hero
    *  ability prompt (King Arthur) - the deferred choice without a timer. */
@@ -561,6 +580,10 @@ private:
   FS09HudModel Hud;
   FS09CommandUi CommandUi;
   TSet<FString> PreviousOwnHandIds;
+  // ---- UIBUG-010 / UIBUG-005 local UI state ----
+  int32 AliceStanceOptionIndex = -1;
+  bool bAliceStanceCollapsed = false;
+  bool bWasRecoveringInAttackDraft = false;
 
   // ---- ROAD-01 Stage 2/3 extracted owners ----
   // MatchState consolidates BoardModel, Fighters, ShownFighters, SlotHeldFighters, and AppliedCount.
@@ -642,6 +665,7 @@ private:
   bool bS09SlowDefenseTraced = false;
   // MS-T-16: the motion settings (US08UserSettings + flags, read at BeginPlay) and move pose parameters.
   FS08MotionSettings MoveMotion;
+  bool bLastNextLevelModels = false;
   FString LastWeatherModeSetting;
   FDelegateHandle SettingsChangedHandle;
   void RefreshMotionSettings();

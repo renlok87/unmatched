@@ -226,6 +226,9 @@ void AS08FlowGameMode::UpdateLegacyRootVisibility() {
 void AS08FlowGameMode::ClearGameplayHud() {
   Hud = FS09HudModel();
   CommandUi = FS09CommandUi();
+  AliceStanceOptionIndex = -1;
+  bAliceStanceCollapsed = false;
+  bWasRecoveringInAttackDraft = false;
   BindManeuverDraftCache();
   if (Flow.IsValid()) CommandUi.ViewerId = Flow->GetUserId();
   ResetMatchPresentation();

@@ -624,6 +624,10 @@ void AS08FlowGameMode::NoteTurnBoardInput(const FIntPoint& Cell, const FString& 
 }
 
 void AS08FlowGameMode::HandleRejection(const FS08Rejection& Rejection) {
+#if !UE_BUILD_SHIPPING
+  NoteTourneyRejection(FString::Printf(TEXT("MS_REJECT(%s)"), FS08Rejection::OpName(Rejection.Op)),
+                       Rejection.RuleCode + TEXT(": ") + Rejection.Message);
+#endif
   // Every argument filled from the draft model (no "?" placeholder).
   const FS09Reason Reason = CommandUi.RejectionReason(Rejection, MatchState.BoardModel, MatchState.Fighters);
   const bool bCell = Rejection.Cell.X >= 0 && Rejection.Cell.Y >= 0;

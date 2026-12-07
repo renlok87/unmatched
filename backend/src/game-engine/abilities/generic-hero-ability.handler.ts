@@ -834,7 +834,7 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
     if (count <= 0) return state;
     const len = state.metadata.pendingEffects?.length ?? 0;
     const pending = optionalDrawPending({
-      id: `ability-${this.heroId}-draw-p${len}`,
+      id: `ability-${this.heroId}-draw-${state.sequenceNumber}-p${len}`,
       playerId,
       count,
       text:
@@ -1018,7 +1018,7 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
 
     const len = state.metadata.pendingEffects?.length ?? 0;
     const pending = {
-      id: `ability-${this.heroId}-target-p${len}`,
+      id: `ability-${this.heroId}-target-${state.sequenceNumber}-p${len}`,
       type: 'TARGET_FIGHTER' as const,
       playerId,
       targetFighterIds: targets,

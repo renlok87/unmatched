@@ -179,16 +179,19 @@ void UUmNumberPicker::ApplyModel(const FUmNumberModel& InModel, float WidthSu) {
   }
   // IC-56: ▼ is the same glyph turned 180° (no second texture)
   if (DownButton && DownButton->Icon) DownButton->Icon->SetRenderTransformAngle(180.0f);
+  // Visual boundary cue while keeping buttons responsive (04 §3.1).
+  if (UpButton) UpButton->SetRenderOpacity(Model.Value >= Model.Max ? 0.45f : 1.0f);
+  if (DownButton) DownButton->SetRenderOpacity(Model.Value <= Model.Min ? 0.45f : 1.0f);
   UmNpPlace(UpButton, FVector2D(X0, 0.0f), FVector2D(StepSu));
   UmNpPlace(ValueText, FVector2D(X0 + StepSu + RowGapSu, 0.0f), FVector2D(ValueWSu, StepSu));
   UmNpPlace(DownButton, FVector2D(X0 + StepSu + ValueWSu + 2.0f * RowGapSu, 0.0f), FVector2D(StepSu));
   if (ValueText) ValueText->SetText(FText::AsNumber(Model.Value));
-  // row 2: «Подтвердить» (the window's one primary), «Отмена»
+  // row 2: «Подтвердить» (the window's one primary), and «Отмена» only when optional (UIBUG-012)
   const FText ConfirmLabel = UmText::Get(EUmTable::Hud, TEXT("hud.number.confirm"));
   const FText CancelLabel = UmText::Get(EUmTable::Ms, TEXT("ms.btn.cancel"));
   const float CW = UmNpButtonSu(ConfirmLabel);
   const float NW = UmNpButtonSu(CancelLabel);
-  const float Row2 = CW + RowGapSu + NW;
+  const float Row2 = Model.bCanCancel ? (CW + RowGapSu + NW) : CW;
   const float X2 = FMath::Max(0.0f, 0.5f * (WidthSu - Row2));
   if (ConfirmButton) {
     FUmButtonModel M;
@@ -201,14 +204,19 @@ void UUmNumberPicker::ApplyModel(const FUmNumberModel& InModel, float WidthSu) {
     ConfirmButton->ApplyModel(M);
   }
   if (CancelButton) {
-    FUmButtonModel M;
-    M.Label = CancelLabel;
-    M.HeightSu = StepSu;
-    M.MinWidthSu = NW;
-    CancelButton->ApplyModel(M);
+    CancelButton->SetVisibility(Model.bCanCancel ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
+    if (Model.bCanCancel) {
+      FUmButtonModel M;
+      M.Label = CancelLabel;
+      M.HeightSu = StepSu;
+      M.MinWidthSu = NW;
+      CancelButton->ApplyModel(M);
+    }
   }
   UmNpPlace(ConfirmButton, FVector2D(X2, StepSu + RowGapSu), FVector2D(CW, StepSu));
-  UmNpPlace(CancelButton, FVector2D(X2 + CW + RowGapSu, StepSu + RowGapSu), FVector2D(NW, StepSu));
+  if (Model.bCanCancel) {
+    UmNpPlace(CancelButton, FVector2D(X2 + CW + RowGapSu, StepSu + RowGapSu), FVector2D(NW, StepSu));
+  }
   // row 3: the result plate
   const bool bResult = !Model.Result.IsEmpty();
   if (ResultPlate) ResultPlate->SetVisibility(bResult ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);

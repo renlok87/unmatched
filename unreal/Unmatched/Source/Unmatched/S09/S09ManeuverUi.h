@@ -300,6 +300,15 @@ public:
    *  (absent, 'melee', unknown) is melee. The fighter projection carries
    *  attackType for heroes and sidekicks (Hero.properties / sidekick data). */
   static bool IsRangedAttacker(const FS08BoardFighter& Attacker);
+  /** True when the card is a Loki Trick card ('Trick: ...'), which cannot be used as BOOST. */
+  static bool IsLokiTrickCard(const FS09CardView& Card);
+  /** Mirror of server boost eligibility (maneuver/combat/pending BOOST): printed boostValue >= 0 and not a Loki Trick. */
+  static bool CanUseCardAsBoost(const FS09CardView& Card);
+  /** True when an attack card restricts targets to adjacent fighters only (e.g. Tomoe Gozen 'Witness My Last Battle'). */
+  static bool CardRequiresAdjacentTarget(const FS09CardView& Card);
+  /** True when any occupied cell of A (primary or Large secondary) is adjacent to any occupied cell of B. */
+  static bool AreFightersAdjacent(const FS08BoardModel& Board, const FS08BoardFighter& A,
+                                  const FS08BoardFighter& B);
   /** Mirror of game-action-executor executeAttack range: the target is
    *  ADJACENT (board neighbour - a link on original-map boards, manhattan 1
    *  on grids), or the attacker is ranged and the two cells share at least

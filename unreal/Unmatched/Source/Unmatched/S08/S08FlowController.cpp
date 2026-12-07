@@ -2739,8 +2739,9 @@ static const TCHAR* SetStanceMutation =
     TEXT(" state sequenceNumber phase turnCount currentTurnPlayerId } }");
 
 static const TCHAR* ToggleDoorMutation =
-    TEXT("mutation TD($gameId: String!, $x: Int!, $y: Int!) {")
-    TEXT(" toggleDoor(input: { gameId: $gameId, x: $x, y: $y }) {")
+    TEXT("mutation TD($gameId: String!, $x: Int!, $y: Int!, $doorwayId: String, $relocateFromDoorwayId: String) {")
+    TEXT(" toggleDoor(input: { gameId: $gameId, x: $x, y: $y, doorwayId: $doorwayId,")
+    TEXT("                     relocateFromDoorwayId: $relocateFromDoorwayId }) {")
     TEXT(" state sequenceNumber phase turnCount currentTurnPlayerId } }");
 
 /** SEL-01: the answer carries the applied seq the choice was shown at
@@ -3031,7 +3032,8 @@ bool FS08FlowController::SetStance(const FString& StanceId) {
   return RunCombatMutation(TEXT("STANCE"), TEXT("setStance"), SetStanceMutation, Variables);
 }
 
-bool FS08FlowController::ToggleDoor(int32 X, int32 Y) {
+bool FS08FlowController::ToggleDoor(int32 X, int32 Y, const FString& DoorwayId,
+                                    const FString& RelocateFromDoorwayId) {
   FString Reason;
   if (!CanIssueGameplayCommand(Reason)) {
     Trace(TEXT("DOOR blocked: ") + Reason);
@@ -3045,5 +3047,11 @@ bool FS08FlowController::ToggleDoor(int32 X, int32 Y) {
   Variables->SetStringField(TEXT("gameId"), Room.GameId);
   Variables->SetNumberField(TEXT("x"), X);
   Variables->SetNumberField(TEXT("y"), Y);
+  if (!DoorwayId.IsEmpty()) {
+    Variables->SetStringField(TEXT("doorwayId"), DoorwayId);
+  }
+  if (!RelocateFromDoorwayId.IsEmpty()) {
+    Variables->SetStringField(TEXT("relocateFromDoorwayId"), RelocateFromDoorwayId);
+  }
   return RunCombatMutation(TEXT("DOOR"), TEXT("toggleDoor"), ToggleDoorMutation, Variables);
 }

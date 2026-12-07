@@ -565,8 +565,9 @@ void UUmCardWidget::ResolveFace() {
   const FString Lang = StateModel.Lang.IsEmpty() ? UmCardMedia::PreferredLang() : StateModel.Lang.ToLower();
   FaceKind = Lang == TEXT("en") ? EUmCardFace::En : EUmCardFace::Ru;
   const FString FaceHero = !CardModel.SourceHeroSlug.IsEmpty() ? CardModel.SourceHeroSlug : Hero;
-  const FString CardSlug = UmCardWidget::Slug(CardModel.Name);
-  FaceKey = UmCardWidget::CardKey(FaceHero, CardModel.Name);
+  const FString& ArtName = !CardModel.ArtCardName.IsEmpty() ? CardModel.ArtCardName : CardModel.Name;
+  const FString CardSlug = UmCardWidget::Slug(ArtName);
+  FaceKey = UmCardWidget::CardKey(FaceHero, ArtName);
   if (IsLegacy()) {
     FaceKind = EUmCardFace::Fallback;
     return FallBack(TEXT("legacy"));

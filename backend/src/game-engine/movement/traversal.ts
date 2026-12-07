@@ -11,6 +11,7 @@
 
 import type { BoardState, Cell, Fighter, Position } from '../models';
 import { isFighterOccupyingPosition } from '../../games/board-mechanics';
+import { hasGlamour } from '../engine/titania';
 
 /** Минимальный срез GameState, нужный правилам пути */
 export interface TraversalState {
@@ -54,7 +55,10 @@ export function isTraversable(state: TraversalState, moverId: string, pos: Posit
   );
   if (!blocker) return true;
   const mover = state.fighters.find((f) => f.id === moverId);
-  return mover != null && blocker.ownerId === mover.ownerId;
+  if (!mover) return false;
+  if (blocker.ownerId === mover.ownerId) return true;
+  // UIBUG-002: Titania's Invisibility Glamour lets her fighters move through opposing fighters (matches canonical-path.ts & UE5 S08BoardModel).
+  return hasGlamour(mover, 'invisibility');
 }
 
 /** Конечная клетка пути свободна: на ней нет НИ одного другого живого бойца */

@@ -8,6 +8,7 @@ import { abilityConfigFor, getManeuverMovement } from '../../game-engine/abiliti
 import { effectiveAbilityAttackRange } from '../../game-engine/abilities/ability-config';
 import { projectLastCombat } from '../../game-engine/effects/combat-effect-log';
 import { basketSymbol, canDefendWithBasket, isLittleRed } from '../../game-engine/engine/little-red-basket';
+import { getItemTokenMoveBonus } from '../board-mechanics';
 
 /**
  * Отфильтровать приватные данные для конкретного игрока:
@@ -117,9 +118,11 @@ export function filterPrivateGameState(state: GameState, playerId: string): Game
       committedByOwner.set(
         attackerOwner,
         new Set(
-          [combatInfo.attackerCardId, combatInfo.cardBoostCardId, combatInfo.abilityBoostCardId].filter(
-            (id): id is string => !!id,
-          ),
+          [
+            ...(combatInfo.attackFaceUp ? [] : [combatInfo.attackerCardId]),
+            combatInfo.cardBoostCardId,
+            combatInfo.abilityBoostCardId,
+          ].filter((id): id is string => !!id),
         ),
       );
     }
@@ -157,7 +160,7 @@ export function filterPrivateGameState(state: GameState, playerId: string): Game
     const isDefender = combatInfo.defenderId === playerId;
     const hiddenCombat: Record<string, unknown> = { ...projectedCombat };
     delete hiddenCombat.followUpAttack;
-    if (!isAttackOwner && !combatInfo.bonusAttackName) {
+    if (!isAttackOwner && !combatInfo.bonusAttackName && !combatInfo.attackFaceUp) {
       hiddenCombat.attackValue = undefined;
       hiddenCombat.attackerCardId = undefined;
     }
@@ -172,8 +175,13 @@ export function filterPrivateGameState(state: GameState, playerId: string): Game
   const fighters = state.fighters.map(fighter => {
     const config = abilityConfigFor(fighter.heroSlug ?? fighter.heroId);
     const attackRange = effectiveAbilityAttackRange(config, state.metadata.heroStances?.[fighter.ownerId]);
+    const bridgeMoveBonus = fighter.effects.reduce(
+      (sum, e) => (e.type === 'bridgeMoveBonus' ? sum + (e.value ?? 0) : sum),
+      0,
+    );
     const movement = maneuver?.playerId === playerId && fighter.ownerId === playerId
-      ? getManeuverMovement(state, fighter) : getFighterMovement(fighter);
+      ? getManeuverMovement(state, fighter) + getItemTokenMoveBonus(fighter) + bridgeMoveBonus
+      : getFighterMovement(fighter);
     const basket = isLittleRed(fighter) ? basketSymbol(state, fighter.ownerId) : undefined;
     const slug = fighter.heroSlug ?? fighter.heroId;
     const isShakespeare = slug === 'shakespeare' && fighter.type === FighterType.HERO;

@@ -595,7 +595,10 @@ void UUmHudLog::SetOpen(bool bInOpen) {
 void UUmHudLog::ApplyVisibility() {
   const bool bEmptyTable = S08ArtLook::HudTable() && Rows.Num() == 0 && !(Frame.bClassS && bOpen);
   const bool bWanted = (!Frame.bClassS || bOpen) && (!bHiddenWanted || BlockAlpha > 0.0f) && !bEmptyTable;
-  const ESlateVisibility V = bWanted ? ESlateVisibility::Visible : ESlateVisibility::Collapsed;
+  // UIBUG-018: while fading out for combat, immediately stop hit-testing so combat buttons underneath stay clickable.
+  const ESlateVisibility V = bWanted
+                                 ? (bHiddenWanted ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Visible)
+                                 : ESlateVisibility::Collapsed;
   if (GetVisibility() != V) SetVisibility(V);
   if (Frame.bClassS && bOpen && !bHiddenWanted) {
     BlockAlpha = 1.0f;
