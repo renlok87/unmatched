@@ -410,6 +410,58 @@ The user's words: «Я не хочу полностью пересобирать
   Package once at the end of the task, only when the user's normal launch must get the fix (Iteration speed rules
   above). Frames from this client are for iteration; acceptance frames still come from a fresh packaged `-Bench`.
 
+## Real-UI bot tournament & card verification (user decision 2026-12-08, binding)
+
+The user's words on 2026-12-07: «Мне нужно проверить, что все карты всех персонажей работают должным образом в
+реальной партии. Не просто через API проверить, а прямо в UI. Поэтому мне нужно, чтобы ты сыграл турнирную сетку все на
+всех и изучил существующие проблемы, составил план фиксов и пофиксил это, пока всё полностью не доделаешь.» Then on
+2026-12-08: «Получается, ты написал оркестратор, благодаря которому я могу гонять рекурсивно или итерационно ботами
+наборы матчей?» → «Закрепи это в основных правилах проекта при будущих подобных задачах.»
+
+- **Verify cards, abilities, combat/pending UI and board mechanics in real UE5 UI, not API-only.** Whenever a task asks
+  to verify hero cards, hero/sidekick abilities, combat or pending modals, board mechanics (doors, secret passages, high
+  ground, item tokens), or end-to-end gameplay regressions across heroes/matchups, drive **two real Unreal Engine 5.9
+  clients with full UMG HUD active** against the real NestJS + Postgres + Redis backend through the in-repo orchestrator
+  instead of API-only/GraphQL-only scripts.
+- **In-repo toolchain (ready out of the box):**
+  - **Orchestrator:** `tools/s09/run_ui_tournament_36x36.py` — launches two persistent `UnrealEditor.exe -game` clients
+    (`-S09Tourney=<dir> -S09TourneyRole=host|joiner`, 30 FPS cap each), schedules Berger all-vs-all round-robin or custom
+    matchups, tracks live per-card coverage across all `UE5_READY` heroes via live GraphQL (`catalogHeroes` +
+    `catalogCards`), tallies UI invariant violations / server rejections / engine & backend log errors, writes resumable
+    checkpoints (`checkpoint.json`, `summary.json`), and captures PNG evidence (`shots/*.png`).
+  - **Local QA backend launcher:** `tools/s09/qa_backend_3001.cjs` — runs compiled `backend/dist/src/main.js` on port
+    `3001` against real Postgres (`:5433`) and Redis (`:6379`) with only `ThrottlerGuard` / `GqlThrottlerGuard` relaxed
+    in-memory (zero edits to production backend code).
+  - **UE5 client bot driver (`#if !UE_BUILD_SHIPPING`):** `unreal/Unmatched/Source/Unmatched/S08/S08FlowGameModeTourney.cpp`
+    — drives real room/lobby/select/combat/pending HUD widgets, prioritizes uncovered cards, asserts UI/HUD invariants
+    every tick, and saves first-seen bug & hero-showcase screenshots.
+  - **Semantic verification prompt & checklist:** `docs/architecture/2026-12-07-semantic-ui-card-verification-prompt.md`.
+- **Standard run patterns (iterative, targeted, or full round-robin):**
+  - After backend TS edits, rebuild `backend/dist` (`cd backend; npm run build`) before launching `--start-qa-backend`;
+    after UE5 C++ edits, stop running clients and rebuild `UnmatchedEditor` (`node tools/s08/build-editor.cjs ...`).
+  - **Multi-match series (use `--start-qa-backend` on `:3001`):**
+    - Full resumable all-vs-all round-robin (all `UE5_READY` heroes, 36×36 = 630 matches across 8 real authored boards):
+      `python tools/s09/run_ui_tournament_36x36.py --out-dir <dir> --start-qa-backend --resume`
+    - Iterative/chunked batch: add `--start-index N --limit K`
+    - Targeted matchup set (repro or regression suite): add `--matchups-json <path>` (JSON array of
+      `{matchIndex, round, boardId, boardName, host: {id, name, slug}, joiner: {id, name, slug}}`)
+    - Interactive visible windows: add `--visible` (default is `-RenderOffScreen`, 30 FPS per client)
+  - **Production smoke on unmodified Docker `:3000`:** reserve `--api http://127.0.0.1:3000/graphql` (without
+    `--start-qa-backend`) for 1-match production verification (`--limit 1`) so live `GqlThrottlerGuard` (`429 Too Many
+    Requests`) is exercised without blocking multi-match bot blitzes.
+- **Binding guardrails:**
+  - **Real authored boards only** (default pool: Marmoreal, Sarpedon, Baskerville Manor, Sherwood Forest, Soho, Heorot,
+    Hanging Gardens, Sanctum Sanctorum) — never synthetic grids or legacy fallback boards.
+  - **Demo accounts only:** credentials come from `backend/.env` (`S09_DEMO_HOST_*`, `S09_DEMO_JOINER_*`); never use the
+    user's account (`test1`).
+  - **Process & lock hygiene:** keep at most 2 persistent UE5 clients running (30 FPS cap each); stop them before
+    `build-editor.cjs`, `run-ue-tests.cjs`, packaging, or `safe-integrate.sh`. Always confirm no orphaned UE5/QA
+    processes or active demo DB games remain after a run.
+  - **Iterative fix & visual evidence loop:** run → triage `summary.json`, `checkpoint.json`, `ue5-host.log`,
+    `ue5-joiner.log`, `backend-qa.log`, and **inspect captured PNGs (`shots/*.png`) yourself** before claiming green →
+    fix root causes + add Jest / UE5 Automation regression tests → re-run targeted & batch real-UI bot matches until `0`
+    bugs, `0` rejections, and `0` stalls/crashes.
+
 ## Board scenes and heroes (user decisions, binding)
 
 The user's words on 2026-10-04: «закрепи это в главных правилах проекта, как собираются сцены с героями». They gave

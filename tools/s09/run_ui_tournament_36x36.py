@@ -29,8 +29,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 UNREAL_PROJECT = REPO_ROOT / "unreal" / "Unmatched" / "Unmatched.uproject"
 BACKEND_ENV_PATH = REPO_ROOT / "backend" / ".env"
 DEFAULT_UE_EDITOR = Path(os.environ.get("UE_ROOT", r"C:\Program Files\Epic Games\UE_5.9")) / "Engine" / "Binaries" / "Win64" / "UnrealEditor.exe"
-DEFAULT_QA_LAUNCHER = Path(r"C:\Users\ren\.gemini\antigravity\brain\2589004f-6410-4846-80ae-cfc9c0277eeb\scratch\qa_backend_3001.cjs")
-DEFAULT_RUNTIME_CARDS = Path(r"C:\Users\ren\.gemini\antigravity\brain\2589004f-6410-4846-80ae-cfc9c0277eeb\scratch\runtime_cards_full.json")
+DEFAULT_QA_LAUNCHER = REPO_ROOT / "tools" / "s09" / "qa_backend_3001.cjs"
+DEFAULT_RUNTIME_CARDS: Path | None = None
 
 # 8 real authored/original boards covering all core board mechanics (standard, secret passages,
 # portable doors, high ground, item tokens, 2P & 4P layouts).
@@ -126,7 +126,7 @@ def gql_login(api_url: str, email: str, password: str) -> str:
 
 
 def fetch_catalog_heroes_and_cards(
-    api_url: str, runtime_cards_path: Path, token: str
+    api_url: str, runtime_cards_path: Path | None, token: str
 ) -> tuple[list[dict[str, Any]], dict[str, list[dict[str, Any]]]]:
     """Returns (ue5_ready_heroes_sorted, cards_by_hero_slug)."""
     # Query catalogHeroes from live GraphQL so hero IDs match Postgres exactly.
@@ -148,21 +148,49 @@ def fetch_catalog_heroes_and_cards(
         raise RuntimeError(f"catalogHeroes error: {resp['errors']}")
     catalog = resp["data"]["catalogHeroes"]["items"]
 
-    runtime_cards = json.loads(runtime_cards_path.read_text(encoding="utf-8"))
+    ue5_rows = [h for h in catalog if h.get("playableTier") == "UE5_READY"]
     cards_by_slug: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
     name_to_slug: dict[str, str] = {}
-    for c in runtime_cards:
-        slug = c["heroSlug"]
-        cards_by_slug[slug].append(c)
-        name_to_slug[c["hero"].strip().lower()] = slug
+
+    if runtime_cards_path is not None and runtime_cards_path.exists():
+        runtime_cards = json.loads(runtime_cards_path.read_text(encoding="utf-8"))
+        for c in runtime_cards:
+            slug = c["heroSlug"]
+            cards_by_slug[slug].append(c)
+            name_to_slug[c["hero"].strip().lower()] = slug
+    elif ue5_rows:
+        # Self-contained live fetch: batch all UE5_READY heroes' cards in ONE GraphQL query
+        # using aliases so it never relies on external files and does not trip rate limits.
+        alias_to_hero: dict[str, tuple[str, str]] = {}
+        selections: list[str] = []
+        for idx, h in enumerate(ue5_rows):
+            alias = f"h{idx}"
+            slug = re.sub(r"[^a-z0-9]+", "-", h["name"].strip().lower()).strip("-")
+            alias_to_hero[alias] = (h["name"], slug)
+            name_to_slug[h["name"].strip().lower()] = slug
+            hid_escaped = json.dumps(h["id"])
+            selections.append(
+                f"{alias}: catalogCards(heroId: {hid_escaped}, limit: 100) {{ items {{ id name }} }}"
+            )
+        batch_q = "query {\n" + "\n".join(selections) + "\n}"
+        cresp = gql_request(api_url, batch_q, token=token)
+        if "errors" in cresp:
+            raise RuntimeError(f"catalogCards batch error: {cresp['errors']}")
+        cdata = cresp["data"]
+        for alias, (hname, slug) in alias_to_hero.items():
+            items = (cdata.get(alias) or {}).get("items") or []
+            for item in items:
+                cards_by_slug[slug].append({
+                    "hero": hname,
+                    "heroSlug": slug,
+                    "cardId": item["id"],
+                    "name": item["name"],
+                })
 
     heroes: list[dict[str, Any]] = []
-    for h in catalog:
-        if h.get("playableTier") != "UE5_READY":
-            continue
+    for h in ue5_rows:
         slug = name_to_slug.get(h["name"].strip().lower())
         if not slug:
-            # Fallback slugification
             slug = re.sub(r"[^a-z0-9]+", "-", h["name"].strip().lower()).strip("-")
         heroes.append({
             "id": h["id"],
@@ -171,8 +199,8 @@ def fetch_catalog_heroes_and_cards(
             "cardCount": len(cards_by_slug.get(slug, [])),
         })
     heroes.sort(key=lambda x: x["slug"])
-    if len(heroes) != 36:
-        print(f"[WARN] Expected 36 UE5_READY heroes, got {len(heroes)}", flush=True)
+    if not heroes:
+        print("[WARN] No UE5_READY heroes returned by catalogHeroes", flush=True)
     return heroes, dict(cards_by_slug)
 
 
@@ -356,7 +384,7 @@ def main() -> int:
     ap.add_argument("--api", default="http://127.0.0.1:3001/graphql")
     ap.add_argument("--start-qa-backend", action="store_true")
     ap.add_argument("--qa-launcher", type=Path, default=DEFAULT_QA_LAUNCHER)
-    ap.add_argument("--runtime-cards", type=Path, default=DEFAULT_RUNTIME_CARDS)
+    ap.add_argument("--runtime-cards", type=Path, default=DEFAULT_RUNTIME_CARDS, help="Optional local cards JSON; defaults to live GraphQL catalogCards")
     ap.add_argument("--ue-exe", type=Path, default=DEFAULT_UE_EDITOR)
     ap.add_argument("--limit", type=int, default=0, help="0 = run all scheduled matchups")
     ap.add_argument("--start-index", type=int, default=0)
