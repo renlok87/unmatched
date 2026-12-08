@@ -30,6 +30,7 @@ UNREAL_PROJECT = REPO_ROOT / "unreal" / "Unmatched" / "Unmatched.uproject"
 BACKEND_ENV_PATH = REPO_ROOT / "backend" / ".env"
 DEFAULT_UE_EDITOR = Path(os.environ.get("UE_ROOT", r"C:\Program Files\Epic Games\UE_5.9")) / "Engine" / "Binaries" / "Win64" / "UnrealEditor.exe"
 DEFAULT_QA_LAUNCHER = REPO_ROOT / "tools" / "s09" / "qa_backend_3001.cjs"
+DEFAULT_QA_SCENARIOS = REPO_ROOT / "tools" / "s09" / "qa_hand_scenarios.json"
 DEFAULT_RUNTIME_CARDS: Path | None = None
 
 # 8 real authored/original boards covering all core board mechanics (standard, secret passages,
@@ -87,13 +88,19 @@ def read_json_safe(path: Path) -> Any | None:
         return None
 
 
-def gql_request(api_url: str, query: str, variables: dict[str, Any] | None = None, token: str | None = None) -> dict[str, Any]:
+def gql_request(
+    api_url: str,
+    query: str,
+    variables: dict[str, Any] | None = None,
+    token: str | None = None,
+    timeout: float = 15.0,
+) -> dict[str, Any]:
     payload = json.dumps({"query": query, "variables": variables or {}}).encode("utf-8")
     headers = {"Content-Type": "application/json"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(api_url, data=payload, headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=15) as resp:
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
@@ -241,6 +248,62 @@ def build_berger_round_robin(heroes: list[dict[str, Any]]) -> list[dict[str, Any
     return matchups
 
 
+def build_one_vs_all(heroes: list[dict[str, Any]], focal_slug: str) -> list[dict[str, Any]]:
+    """Schedules 1-vs-All gauntlet: focal hero (host) against all other UE5_READY heroes across 8 real boards."""
+    focal = next((h for h in heroes if h["slug"] == focal_slug), None)
+    if focal is None:
+        raise RuntimeError(f"Focal hero '{focal_slug}' not found among {[h['slug'] for h in heroes]}")
+    matchups: list[dict[str, Any]] = []
+    idx = 0
+    for opp in heroes:
+        if opp["id"] == focal["id"]:
+            continue
+        board_id, board_name = TOURNEY_BOARDS[idx % len(TOURNEY_BOARDS)]
+        matchups.append({
+            "matchIndex": idx,
+            "round": 1,
+            "boardId": board_id,
+            "boardName": board_name,
+            "host": focal,
+            "joiner": opp,
+            "scenarioId": f"1VA-{idx+1:02d}-{focal['slug']}-vs-{opp['slug']}",
+        })
+        idx += 1
+    return matchups
+
+
+def gql_qa_inspect(
+    api_url: str,
+    game_id: str,
+    token: str,
+    refresh_token_fn: Any = None,
+) -> dict[str, Any] | None:
+    if not game_id:
+        return None
+    q = "query QaInspect($gameId: String!) { qaInspectMatch(gameId: $gameId) }"
+    cur_token = token
+    for attempt in range(2):
+        try:
+            resp = gql_request(api_url, q, {"gameId": game_id}, token=cur_token, timeout=15.0)
+            if "errors" in resp:
+                errs = resp["errors"]
+                err_txt = json.dumps(errs, ensure_ascii=False)
+                if attempt == 0 and refresh_token_fn and ("Unauthorized" in err_txt or "UNAUTHENTICATED" in err_txt or "401" in err_txt):
+                    cur_token = refresh_token_fn()
+                    continue
+                print(f"[QA-INSPECT WARN] gameId={game_id} errors={err_txt[:200]}", flush=True)
+                return None
+            raw = (resp.get("data") or {}).get("qaInspectMatch")
+            return json.loads(raw) if isinstance(raw, str) else None
+        except Exception as exc:
+            if attempt == 0 and refresh_token_fn and ("401" in str(exc) or "Unauthorized" in str(exc)):
+                cur_token = refresh_token_fn()
+                continue
+            print(f"[QA-INSPECT WARN] gameId={game_id} exc={exc}", flush=True)
+            return None
+    return None
+
+
 def abort_stale_demo_games(host_email: str, joiner_email: str) -> None:
     """Clean up any leftover LOBBY/IN_PROGRESS rows belonging strictly to demo accounts in Postgres."""
     sql = (
@@ -386,6 +449,15 @@ def main() -> int:
     ap.add_argument("--qa-launcher", type=Path, default=DEFAULT_QA_LAUNCHER)
     ap.add_argument("--runtime-cards", type=Path, default=DEFAULT_RUNTIME_CARDS, help="Optional local cards JSON; defaults to live GraphQL catalogCards")
     ap.add_argument("--ue-exe", type=Path, default=DEFAULT_UE_EDITOR)
+    ap.add_argument("--mode", choices=["all-vs-all", "one-vs-all", "scripted-mechanics"], default="all-vs-all")
+    ap.add_argument("--focal-hero", default="achilles", help="Focal hero slug for --mode one-vs-all")
+    ap.add_argument(
+        "--qa-policy",
+        choices=["AUTO", "NORMAL", "CYCLE_ALL_UNIQUE", "ORDERED_DECK", "SCRIPTED_REFILL_QUEUE"],
+        default="AUTO",
+        help="Deterministic hand refill policy for QA matches (AUTO = CYCLE_ALL_UNIQUE on :3001, NORMAL on :3000)",
+    )
+    ap.add_argument("--qa-scenarios-json", type=Path, default=DEFAULT_QA_SCENARIOS)
     ap.add_argument("--limit", type=int, default=0, help="0 = run all scheduled matchups")
     ap.add_argument("--start-index", type=int, default=0)
     ap.add_argument("--resume", action="store_true")
@@ -394,6 +466,15 @@ def main() -> int:
     ap.add_argument("--lang", default="ru")
     ap.add_argument("--visible", action="store_true", help="Disable -RenderOffScreen")
     args = ap.parse_args()
+
+    effective_qa_policy = args.qa_policy
+    if effective_qa_policy == "AUTO":
+        if args.mode == "scripted-mechanics":
+            effective_qa_policy = "SCRIPTED_REFILL_QUEUE"
+        elif args.start_qa_backend or ":3001" in args.api:
+            effective_qa_policy = "CYCLE_ALL_UNIQUE"
+        else:
+            effective_qa_policy = "NORMAL"
 
     out_dir: Path = args.out_dir.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -443,8 +524,16 @@ def main() -> int:
                 print(f"[ERR] Backend at {args.api} is not reachable", file=sys.stderr)
                 return 3
 
-        # 2) Fetch live 36 UE5_READY heroes & 453 cards
-        host_token = gql_login(args.api, host_email, host_pass)
+        # 2) Fetch live 36 UE5_READY heroes & 453 cards (with periodic token refresh for long 630-match runs)
+        token_state = {"token": gql_login(args.api, host_email, host_pass), "at": time.time()}
+
+        def get_host_token(force_refresh: bool = False) -> str:
+            if force_refresh or (time.time() - token_state["at"]) > 600.0:
+                token_state["token"] = gql_login(args.api, host_email, host_pass)
+                token_state["at"] = time.time()
+            return token_state["token"]
+
+        host_token = get_host_token()
         heroes, cards_by_slug = fetch_catalog_heroes_and_cards(args.api, args.runtime_cards, host_token)
         total_unique_cards = sum(len(v) for v in cards_by_slug.values())
         print(f"[ROSTER] {len(heroes)} UE5_READY heroes, {total_unique_cards} unique cards loaded.", flush=True)
@@ -452,6 +541,10 @@ def main() -> int:
         # 3) Build or load matchup schedule
         if args.matchups_json:
             matchups = json.loads(args.matchups_json.read_text(encoding="utf-8"))
+        elif args.mode == "scripted-mechanics":
+            matchups = json.loads(args.qa_scenarios_json.read_text(encoding="utf-8"))
+        elif args.mode == "one-vs-all":
+            matchups = build_one_vs_all(heroes, args.focal_hero)
         else:
             matchups = build_berger_round_robin(heroes)
         atomic_write_json(out_dir / "schedule.json", matchups)
@@ -465,6 +558,13 @@ def main() -> int:
         bug_examples: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
         rejection_tally: dict[str, int] = collections.defaultdict(int)
         pending_tally: dict[str, int] = collections.defaultdict(int)
+        # Authoritative server mechanic-verification accumulators (from qaInspectMatch)
+        effect_types_verified: dict[str, int] = collections.defaultdict(int)
+        when_kinds_verified: dict[str, int] = collections.defaultdict(int)
+        cards_effect_verified: set[str] = set()
+        cards_played_server: set[str] = set()
+        failed_mechanic_events: list[dict[str, Any]] = []
+        special_mechanics: dict[str, int] = collections.defaultdict(int)
 
         if args.resume and ckpt_path.exists():
             ck = json.loads(ckpt_path.read_text(encoding="utf-8"))
@@ -481,6 +581,16 @@ def main() -> int:
                 rejection_tally[k] = v
             for k, v in ck.get("pendingTally", {}).items():
                 pending_tally[k] = v
+            ma = ck.get("mechanicAudit") or {}
+            for k, v in (ma.get("effectTypesVerified") or {}).items():
+                effect_types_verified[k] = v
+            for k, v in (ma.get("whenKindsVerified") or {}).items():
+                when_kinds_verified[k] = v
+            cards_effect_verified.update(ma.get("cardsEffectVerified") or [])
+            cards_played_server.update(ma.get("cardsPlayedServer") or [])
+            failed_mechanic_events.extend(ma.get("failedMechanicEvents") or [])
+            for k, v in (ma.get("specialMechanics") or {}).items():
+                special_mechanics[k] = v
             print(
                 f"[RESUME] Loaded {len(completed_results)} completed matches, "
                 f"{sum(len(s) for s in cards_covered_by_slug.values())}/{total_unique_cards} cards covered.",
@@ -560,12 +670,28 @@ def main() -> int:
                     "backend": dict(backend_scanner.samples),
                 },
                 "cardsCoveredBySlug": {k: sorted(v) for k, v in sorted(cards_covered_by_slug.items())},
+                "mechanicAudit": {
+                    "mode": args.mode,
+                    "qaPolicy": effective_qa_policy,
+                    "effectTypesVerifiedCount": len(effect_types_verified),
+                    "effectTypesVerified": dict(sorted(effect_types_verified.items(), key=lambda kv: -kv[1])),
+                    "whenKindsVerifiedCount": len(when_kinds_verified),
+                    "whenKindsVerified": dict(sorted(when_kinds_verified.items(), key=lambda kv: -kv[1])),
+                    "cardsPlayedServerCount": len(cards_played_server),
+                    "cardsPlayedServer": sorted(cards_played_server),
+                    "cardsEffectVerifiedCount": len(cards_effect_verified),
+                    "cardsEffectVerified": sorted(cards_effect_verified),
+                    "failedMechanicEventsCount": len(failed_mechanic_events),
+                    "failedMechanicEvents": failed_mechanic_events[:40],
+                    "specialMechanics": dict(sorted(special_mechanics.items())),
+                },
                 "results": [completed_results[k] for k in sorted(completed_results)],
             }
             atomic_write_json(ckpt_path, summary)
             # Also save compact summary without full results list for quick inspection
             compact = {k: v for k, v in summary.items() if k != "results"}
             atomic_write_json(out_dir / "summary.json", compact)
+            atomic_write_json(out_dir / "mechanic-audit.json", summary["mechanicAudit"])
 
         for m in selected:
             mi = m["matchIndex"]
@@ -603,17 +729,59 @@ def main() -> int:
             h_showcase = h_slug not in heroes_showcased
             j_showcase = j_slug not in heroes_showcased
 
+            # Build QA hand-refill config JSON for host when QA mode is active
+            qa_cfg_obj = m.get("qaConfig")
+            if qa_cfg_obj is None and effective_qa_policy != "NORMAL":
+                qa_cfg_obj = {
+                    "enabled": True,
+                    "recordTrace": True,
+                    "scenarioId": m.get("scenarioId", f"{args.mode}-m{mi:04d}"),
+                    "host": {
+                        "policy": effective_qa_policy,
+                        "loopQueue": True,
+                        "refillQueue": [c["cardId"] for c in h_uncovered] if effective_qa_policy in ("ORDERED_DECK", "SCRIPTED_REFILL_QUEUE") else [],
+                    },
+                    "joiner": {
+                        "policy": effective_qa_policy,
+                        "loopQueue": True,
+                        "refillQueue": [c["cardId"] for c in j_uncovered] if effective_qa_policy in ("ORDERED_DECK", "SCRIPTED_REFILL_QUEUE") else [],
+                    },
+                }
+            qa_cfg_json = json.dumps(qa_cfg_obj, ensure_ascii=False) if qa_cfg_obj else ""
+            sc_targets = set(m.get("targets") or [])
+            force_boost = bool((qa_cfg_obj or {}).get("forceBoost")) or h_slug == "harry-houdini" or "ON_BOOST" in sc_targets
+            target_sidekick = bool(((qa_cfg_obj or {}).get("preset") or {}).get("targetSidekickAdjacent")) or "WON_ATTACK_AGAINST_SIDEKICK" in sc_targets
+            prefer_not_to_be = h_slug == "hamlet" or "HAMLET_DAMAGED" in sc_targets
+            pref_num = int((qa_cfg_obj or {}).get("preferredNumberChoice", 3 if (h_slug == "sherlock-holmes" or "PREDICTED_ATTACK_VALUE" in sc_targets) else -1))
+            joiner_pref_num = int((qa_cfg_obj or {}).get("joinerPreferredNumberChoice", 3 if (j_slug == "sherlock-holmes" or "PREDICTED_ATTACK_VALUE" in sc_targets) else -1))
+
+            # For EDGE_MECHANIC scenarios, prioritize the scripted opening queue cards even if already covered in full-deck pairs
+            h_cid_to_name = {c["cardId"]: c["name"] for c in cards_by_slug.get(h_slug, [])}
+            j_cid_to_name = {c["cardId"]: c["name"] for c in cards_by_slug.get(j_slug, [])}
+            h_prio_ids = [c["cardId"] for c in h_uncovered]
+            j_prio_ids = [c["cardId"] for c in j_uncovered]
+            if m.get("scenarioKind") == "EDGE_MECHANIC" and qa_cfg_obj:
+                h_front = list(((qa_cfg_obj.get("host") or {}).get("refillQueue") or [])[:5])
+                j_front = list(((qa_cfg_obj.get("joiner") or {}).get("refillQueue") or [])[:5])
+                h_prio_ids = h_front + [x for x in h_prio_ids if x not in h_front]
+                j_prio_ids = j_front + [x for x in j_prio_ids if x not in j_front]
+
             host_job = {
                 "matchIndex": mi,
                 "boardId": m["boardId"],
                 "heroId": host_h["id"],
                 "heroSlug": h_slug,
                 "oppHeroSlug": j_slug,
-                "priorityCardIds": [c["cardId"] for c in h_uncovered],
-                "priorityCardNames": [c["name"] for c in h_uncovered],
+                "priorityCardIds": h_prio_ids,
+                "priorityCardNames": [h_cid_to_name.get(cid, "") for cid in h_prio_ids if h_cid_to_name.get(cid)],
                 "maxDurationSec": args.max_match_sec,
                 "captureShowcase": h_showcase,
                 "showcaseShotPath": str(shots_dir / f"hero-{h_slug}.png") if h_showcase else "",
+                "qaConfigJson": qa_cfg_json,
+                "forceBoost": force_boost,
+                "targetSidekickFirst": target_sidekick,
+                "preferNotToBeOption": prefer_not_to_be,
+                "preferredNumberChoice": pref_num,
             }
             joiner_job = {
                 "matchIndex": mi,
@@ -621,11 +789,14 @@ def main() -> int:
                 "heroId": joiner_h["id"],
                 "heroSlug": j_slug,
                 "oppHeroSlug": h_slug,
-                "priorityCardIds": [c["cardId"] for c in j_uncovered],
-                "priorityCardNames": [c["name"] for c in j_uncovered],
+                "priorityCardIds": j_prio_ids,
+                "priorityCardNames": [j_cid_to_name.get(cid, "") for cid in j_prio_ids if j_cid_to_name.get(cid)],
                 "maxDurationSec": args.max_match_sec,
                 "captureShowcase": j_showcase,
                 "showcaseShotPath": str(shots_dir / f"hero-{j_slug}.png") if j_showcase else "",
+                "forceBoost": j_slug == "harry-houdini" and m.get("scenarioKind") != "EDGE_MECHANIC",
+                "preferNotToBeOption": j_slug == "hamlet",
+                "preferredNumberChoice": joiner_pref_num,
             }
 
             t0 = time.time()
@@ -733,14 +904,83 @@ def main() -> int:
             if j_showcase and (shots_dir / f"hero-{j_slug}.png").exists():
                 heroes_showcased.add(j_slug)
 
+            # Authoritative server mechanic audit via qaInspectMatch (when QA trace is active)
+            match_game_id = (done_h or done_j or {}).get("gameId", "")
+            qa_inspect = (
+                gql_qa_inspect(args.api, match_game_id, get_host_token(), lambda: get_host_token(True))
+                if (qa_cfg_json and match_game_id)
+                else None
+            )
+            if qa_inspect:
+                for tr in qa_inspect.get("qaTrace") or []:
+                    for pc in tr.get("cardsPlayed") or []:
+                        cid = pc.get("catalogId") or ""
+                        if cid:
+                            cards_played_server.add(cid)
+                            # Also credit card coverage if server confirmed play
+                            for slug_cand in (h_slug, j_slug):
+                                valid_cids = {c["cardId"] for c in cards_by_slug.get(slug_cand, [])}
+                                if cid in valid_cids and cid not in cards_covered_by_slug[slug_cand]:
+                                    cards_covered_by_slug[slug_cand].add(cid)
+                                    new_cards_this_match += 1
+                    if tr.get("hpDeltas"):
+                        special_mechanics["hpDeltaEvents"] += 1
+                    if tr.get("movedFighters"):
+                        special_mechanics["moveDeltaEvents"] += 1
+                    if tr.get("stanceChanged"):
+                        special_mechanics["stanceChanges"] += len(tr["stanceChanged"])
+                    if tr.get("cancelledSide"):
+                        special_mechanics["cancelledCombats"] += 1
+                    for ef in tr.get("effects") or []:
+                        et = ef.get("type") or ""
+                        oc = ef.get("outcome") or ""
+                        cid = ef.get("catalogId") or ""
+                        wk = ef.get("whenKind") or ""
+                        if oc in ("APPLIED", "CHOICE"):
+                            if et:
+                                effect_types_verified[et] += 1
+                            if wk:
+                                when_kinds_verified[wk] += 1
+                            if cid:
+                                cards_effect_verified.add(cid)
+                        elif oc in ("FAILED", "MANUAL"):
+                            bug_tally["MECHANIC_EFFECT_FAILED"] += 1
+                            rec_fail = {
+                                "match": mi,
+                                "scenario": m.get("scenarioId", ""),
+                                "host": h_slug,
+                                "joiner": j_slug,
+                                "card": ef.get("cardName") or cid,
+                                "type": et,
+                                "outcome": oc,
+                                "note": (ef.get("note") or "")[:160],
+                            }
+                            failed_mechanic_events.append(rec_fail)
+                            if len(bug_examples["MECHANIC_EFFECT_FAILED"]) < 15:
+                                bug_examples["MECHANIC_EFFECT_FAILED"].append(rec_fail)
+                for _uid, cnt in (qa_inspect.get("shakespeareCompletions") or {}).items():
+                    if cnt and cnt > 0:
+                        special_mechanics["shakespeareLineCompletions"] += int(cnt)
+                for _uid, items in (qa_inspect.get("cauldrons") or {}).items():
+                    if items:
+                        special_mechanics["cauldronMatches"] += 1
+                if qa_inspect.get("glamours"):
+                    special_mechanics["glamourMatches"] += 1
+                if qa_inspect.get("fogCells"):
+                    special_mechanics["fogMatches"] += 1
+                for _uid, ogs in (qa_inspect.get("ongoingSchemes") or {}).items():
+                    if ogs:
+                        special_mechanics["ongoingSchemeMatches"] += 1
+
             rec = {
                 "matchIndex": mi,
+                "scenarioId": m.get("scenarioId", ""),
                 "round": m.get("round", 0),
                 "boardId": m["boardId"],
                 "boardName": m["boardName"],
                 "host": h_slug,
                 "joiner": j_slug,
-                "gameId": (done_h or done_j or {}).get("gameId", ""),
+                "gameId": match_game_id,
                 "status": status,
                 "winnerHero": (done_h or done_j or {}).get("winnerHero", ""),
                 "turns": max((done_h or {}).get("turns", 0), (done_j or {}).get("turns", 0)),

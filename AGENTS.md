@@ -435,17 +435,39 @@ The user's words on 2026-12-07: «Мне нужно проверить, что �
   - **UE5 client bot driver (`#if !UE_BUILD_SHIPPING`):** `unreal/Unmatched/Source/Unmatched/S08/S08FlowGameModeTourney.cpp`
     — drives real room/lobby/select/combat/pending HUD widgets, prioritizes uncovered cards, asserts UI/HUD invariants
     every tick, and saves first-seen bug & hero-showcase screenshots.
-  - **Semantic verification prompt & checklist:** `docs/architecture/2026-12-07-semantic-ui-card-verification-prompt.md`.
+  - **Developer / QA Match Lab (`F9`, `#if !UE_BUILD_SHIPPING` + `UNMATCHED_QA_MENU_ENABLED=1`):**
+    - **UE5 UI:** `unreal/Unmatched/Source/Unmatched/S08/UI/UmScreenQaMenu.{h,cpp}` + `S08FlowGameModeUmQa.cpp` — open
+      via `F9` (or `-S09QaMenuOpen`) to configure deterministic hand replenishment (`NORMAL`, `CYCLE_ALL_UNIQUE`,
+      `ORDERED_DECK`, `SCRIPTED_REFILL_QUEUE`), state presets (`adjacentStart`, `boostHeroHpTo`, `hostDrawPileSize`,
+      `flankJoiner`, `targetSidekickAdjacent`, `hostSidekickAdjacent`, `adjacentDifferentZones`,
+      `distance2DifferentZone`, `rangedSameZoneNonAdjacent`, `fogOnHostStart`, `hostStartAsHyde`, `hostRage`, HP/hand
+      overrides), live in-match hand editing (`qaSetHand`), or export `Single` / `1-vs-All` / `All-vs-All` schedules.
+    - **Backend gating:** `backend/src/games/qa/` (`QaEnabledGuard`, `QaMatchService`, `QaMatchResolver`) and
+      `backend/src/game-engine/services/qa-hand-refill.helper.ts` are strictly gated by `UNMATCHED_QA_MENU_ENABLED=1`
+      (enabled only by `tools/s09/qa_backend_3001.cjs`, off by default in production Docker `:3000`; `qaConfig`,
+      `qaTrace`, and `qaStepEffects` are stripped from normal client projections).
+    - **Scripted hands & mechanic audit:** `tools/s09/build_qa_hand_matrix.py` → `tools/s09/qa_hand_scenarios.json` (50
+      deterministic scenarios covering all 36 `UE5_READY` heroes, 453 unique cards, 62 `EffectType`s, 36 `WhenKind`s) and
+      `tools/s09/audit_mechanic_coverage.py` (cross-references runs against live Prisma/runtime resolvers).
+  - **Semantic verification prompt & checklist:** `docs/architecture/2026-12-07-semantic-ui-card-verification-prompt.md`,
+    `docs/architecture/2026-12-08-qa-menu-and-all-modes-verification-plan.md`, and
+    `docs/architecture/2026-12-08-qa-hand-refill-mechanism-and-hands.md`.
 - **Standard run patterns (iterative, targeted, or full round-robin):**
   - After backend TS edits, rebuild `backend/dist` (`cd backend; npm run build`) before launching `--start-qa-backend`;
     after UE5 C++ edits, stop running clients and rebuild `UnmatchedEditor` (`node tools/s08/build-editor.cjs ...`).
   - **Multi-match series (use `--start-qa-backend` on `:3001`):**
-    - Full resumable all-vs-all round-robin (all `UE5_READY` heroes, 36×36 = 630 matches across 8 real authored boards):
-      `python tools/s09/run_ui_tournament_36x36.py --out-dir <dir> --start-qa-backend --resume`
+    - Scripted mechanics verification (50 deterministic scenarios: 18 deck pairs + 32 edge cases):
+      `python tools/s09/run_ui_tournament_36x36.py --out-dir <dir> --mode scripted-mechanics --start-qa-backend --resume`
+    - 1-vs-All gauntlet (`1 × 35 = 35` matches across 8 boards with `CYCLE_ALL_UNIQUE`):
+      `python tools/s09/run_ui_tournament_36x36.py --out-dir <dir> --mode one-vs-all --focal-hero achilles --qa-policy CYCLE_ALL_UNIQUE --start-qa-backend --resume`
+    - Full resumable all-vs-all round-robin (`36 × 36 = 630` matches across 8 real authored boards):
+      `python tools/s09/run_ui_tournament_36x36.py --out-dir <dir> --mode all-vs-all --qa-policy CYCLE_ALL_UNIQUE --start-qa-backend --resume`
     - Iterative/chunked batch: add `--start-index N --limit K`
     - Targeted matchup set (repro or regression suite): add `--matchups-json <path>` (JSON array of
       `{matchIndex, round, boardId, boardName, host: {id, name, slug}, joiner: {id, name, slug}}`)
     - Interactive visible windows: add `--visible` (default is `-RenderOffScreen`, 30 FPS per client)
+    - Mechanic coverage audit across runs:
+      `python tools/s09/audit_mechanic_coverage.py <run_dir_1> [<run_dir_2> ...] --out-md <report.md>`
   - **Production smoke on unmodified Docker `:3000`:** reserve `--api http://127.0.0.1:3000/graphql` (without
     `--start-qa-backend`) for 1-match production verification (`--limit 1`) so live `GqlThrottlerGuard` (`429 Too Many
     Requests`) is exercised without blocking multi-match bot blitzes.

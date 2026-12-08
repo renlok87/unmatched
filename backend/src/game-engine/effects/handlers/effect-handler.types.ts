@@ -251,12 +251,17 @@ export function applyReturnToHand(
   const hand = state.handZones[playerId];
   if (returned.length === 0 || !hand) {
     return {
-      state,
+      state: withSkippedEffect(state, {
+        playerId: context.playerId,
+        effectId: effect.id,
+        kind: effect.type,
+        text: effect.text,
+      }),
       result: {
         success: false,
         effectId: effect.id,
         targetIds: [],
-        message: prefix ? 'Подходящих карт в сбросе нет' : 'Карта не в сбросе',
+        message: NO_VALID_TARGETS_MESSAGE,
       },
     };
   }

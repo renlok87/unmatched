@@ -3055,3 +3055,118 @@ bool FS08FlowController::ToggleDoor(int32 X, int32 Y, const FString& DoorwayId,
   }
   return RunCombatMutation(TEXT("DOOR"), TEXT("toggleDoor"), ToggleDoorMutation, Variables);
 }
+
+// ---- Developer / QA Match Lab RPCs (strictly server-gated by UNMATCHED_QA_MENU_ENABLED=1) ----
+
+static const TCHAR* QaCapabilitiesQuery =
+    TEXT("query QC { qaCapabilities { enabled policies modes } }");
+
+static const TCHAR* CatalogCardsQuery =
+    TEXT("query CC($heroId: String!, $limit: Int) { catalogCards(heroId: $heroId, limit: $limit) {")
+    TEXT(" total items { id name nameRu cardType attackValue defenseValue boostValue count } } }");
+
+static const TCHAR* QaConfigureMatchMutation =
+    TEXT("mutation QaCfg($gameId: String!, $configJson: String!) {")
+    TEXT(" qaConfigureMatch(gameId: $gameId, configJson: $configJson) }");
+
+static const TCHAR* QaSetHandMutation =
+    TEXT("mutation QaHand($gameId: String!, $cardIds: [String!]!, $targetUserId: String) {")
+    TEXT(" qaSetHand(gameId: $gameId, cardIds: $cardIds, targetUserId: $targetUserId) }");
+
+void FS08FlowController::FetchQaCapabilities(TFunction<void(bool bEnabled)> Callback) {
+  TSharedRef<FJsonObject> Variables = MakeShared<FJsonObject>();
+  SendHttp(QaCapabilitiesQuery, Variables,
+           [Callback = MoveTemp(Callback)](bool bOk, const TArray<FS08GraphQLError>&,
+                                           TSharedPtr<FJsonObject> Data, const FString&) {
+             bool bEnabled = false;
+             const TSharedPtr<FJsonObject>* Caps = nullptr;
+             if (bOk && Data.IsValid() && Data->TryGetObjectField(TEXT("qaCapabilities"), Caps) && Caps &&
+                 Caps->IsValid()) {
+               (*Caps)->TryGetBoolField(TEXT("enabled"), bEnabled);
+             }
+             if (Callback) Callback(bEnabled);
+           });
+}
+
+void FS08FlowController::FetchCatalogCardsForHero(
+    const FString& HeroId,
+    TFunction<void(bool bOk, const TArray<FS08CatalogCardEntry>& Cards)> Callback) {
+  TSharedRef<FJsonObject> Variables = MakeShared<FJsonObject>();
+  Variables->SetStringField(TEXT("heroId"), HeroId);
+  Variables->SetNumberField(TEXT("limit"), 100);
+  SendHttp(CatalogCardsQuery, Variables,
+           [Callback = MoveTemp(Callback)](bool bOk, const TArray<FS08GraphQLError>&,
+                                           TSharedPtr<FJsonObject> Data, const FString&) {
+             TArray<FS08CatalogCardEntry> Out;
+             const TSharedPtr<FJsonObject>* Page = nullptr;
+             const TArray<TSharedPtr<FJsonValue>>* Items = nullptr;
+             if (bOk && Data.IsValid() && Data->TryGetObjectField(TEXT("catalogCards"), Page) && Page &&
+                 Page->IsValid() && (*Page)->TryGetArrayField(TEXT("items"), Items) && Items) {
+               for (const TSharedPtr<FJsonValue>& Val : *Items) {
+                 const TSharedPtr<FJsonObject>* Obj = nullptr;
+                 if (!Val.IsValid() || !Val->TryGetObject(Obj) || !Obj || !Obj->IsValid()) continue;
+                 FS08CatalogCardEntry Entry;
+                 (*Obj)->TryGetStringField(TEXT("id"), Entry.Id);
+                 (*Obj)->TryGetStringField(TEXT("name"), Entry.Name);
+                 (*Obj)->TryGetStringField(TEXT("nameRu"), Entry.NameRu);
+                 (*Obj)->TryGetStringField(TEXT("cardType"), Entry.CardType);
+                 double Num = 0.0;
+                 if ((*Obj)->TryGetNumberField(TEXT("attackValue"), Num)) Entry.AttackValue = static_cast<int32>(Num);
+                 if ((*Obj)->TryGetNumberField(TEXT("defenseValue"), Num)) Entry.DefenseValue = static_cast<int32>(Num);
+                 if ((*Obj)->TryGetNumberField(TEXT("boostValue"), Num)) Entry.BoostValue = static_cast<int32>(Num);
+                 if ((*Obj)->TryGetNumberField(TEXT("count"), Num)) Entry.Count = static_cast<int32>(Num);
+                 if (!Entry.Id.IsEmpty()) Out.Add(MoveTemp(Entry));
+               }
+             }
+             if (Callback) Callback(bOk && Out.Num() > 0, Out);
+           });
+}
+
+void FS08FlowController::QaConfigureMatch(
+    const FString& GameId, const FString& ConfigJson,
+    TFunction<void(bool bOk, const FString& ResultOrError)> Callback) {
+  TSharedRef<FJsonObject> Variables = MakeShared<FJsonObject>();
+  Variables->SetStringField(TEXT("gameId"), GameId);
+  Variables->SetStringField(TEXT("configJson"), ConfigJson);
+  SendHttp(QaConfigureMatchMutation, Variables,
+           [this, Callback = MoveTemp(Callback)](bool bOk, const TArray<FS08GraphQLError>& Errors,
+                                                 TSharedPtr<FJsonObject> Data, const FString&) {
+             FString Result;
+             if (bOk && Data.IsValid() && Data->TryGetStringField(TEXT("qaConfigureMatch"), Result)) {
+               Trace(TEXT("QA configure ok: ") + Result.Left(120));
+               if (Callback) Callback(true, Result);
+               return;
+             }
+             const FString Err = Errors.Num() > 0 ? Errors[0].Message : TEXT("qaConfigureMatch failed");
+             Trace(TEXT("QA configure failed: ") + Err);
+             if (Callback) Callback(false, Err);
+           });
+}
+
+void FS08FlowController::QaSetHand(
+    const FString& GameId, const FString& TargetUserId, const TArray<FString>& CardIds,
+    TFunction<void(bool bOk, const FString& ResultOrError)> Callback) {
+  TSharedRef<FJsonObject> Variables = MakeShared<FJsonObject>();
+  Variables->SetStringField(TEXT("gameId"), GameId);
+  if (!TargetUserId.IsEmpty()) {
+    Variables->SetStringField(TEXT("targetUserId"), TargetUserId);
+  }
+  TArray<TSharedPtr<FJsonValue>> Arr;
+  for (const FString& Id : CardIds) {
+    Arr.Add(MakeShared<FJsonValueString>(Id));
+  }
+  Variables->SetArrayField(TEXT("cardIds"), Arr);
+  SendHttp(QaSetHandMutation, Variables,
+           [this, Callback = MoveTemp(Callback)](bool bOk, const TArray<FS08GraphQLError>& Errors,
+                                                 TSharedPtr<FJsonObject> Data, const FString&) {
+             FString Result;
+             if (bOk && Data.IsValid() && Data->TryGetStringField(TEXT("qaSetHand"), Result)) {
+               Trace(TEXT("QA setHand ok: ") + Result.Left(120));
+               if (Callback) Callback(true, Result);
+               return;
+             }
+             const FString Err = Errors.Num() > 0 ? Errors[0].Message : TEXT("qaSetHand failed");
+             Trace(TEXT("QA setHand failed: ") + Err);
+             if (Callback) Callback(false, Err);
+           });
+}

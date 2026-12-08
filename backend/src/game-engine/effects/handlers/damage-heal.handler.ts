@@ -155,7 +155,7 @@ export async function handleDamageHealEffect(ctx: EffectRunContext): Promise<App
         fighterNameMatches(f.name, effect.fighterName ?? ''),
       );
       if (!target) {
-        return { state, result: { success: false, effectId: effect.id, targetIds: [], message: `Боец «${effect.fighterName}» не найден` } };
+        return noTargets();
       }
       const threshold = effect.threshold ?? 0;
       if (target.isDefeated || target.health <= 0) {
@@ -178,7 +178,7 @@ export async function handleDamageHealEffect(ctx: EffectRunContext): Promise<App
         fighterNameMatches(f.name, effect.zoneFighterName ?? ''),
       );
       if (!anchor) {
-        return { state, result: { success: false, effectId: effect.id, targetIds: [], message: `Боец «${effect.zoneFighterName}» не на доске — зона не определена` } };
+        return noTargets();
       }
       const pending: PendingEffect = {
         id: `${effect.id}-p${state.metadata.pendingEffects?.length ?? 0}`,

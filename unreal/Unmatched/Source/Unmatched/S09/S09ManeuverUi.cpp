@@ -70,44 +70,78 @@ TArray<FS09CardView> LegalCardsFor(const FS08Snapshot& Snapshot, const FString& 
 }
 } // namespace
 
-// Server bannerAllows singular normalization: harpies→harpy, wolves→wolf,
-// dogs→dog (mirrors game-rules.validator.ts).
+// Server bannerAllows word normalization (mirrors backend game-rules.validator.ts):
+// strips punctuation/symbols to spaces, splits words, singularizes each word (harpies→harpy, wolves→wolf, dogs→dog).
 static FString SingularLower(FString Word) {
   Word = Word.TrimStartAndEnd().ToLower();
   if (Word.EndsWith(TEXT("ies"))) {
     Word = Word.LeftChop(3) + TEXT("y");
   } else if (Word.EndsWith(TEXT("ves"))) {
     Word = Word.LeftChop(3) + TEXT("f");
-  } else if (Word.EndsWith(TEXT("s")) && Word.Len() > 1) {
+  } else if (Word.EndsWith(TEXT("s")) && Word.Len() > 1 && !Word.EndsWith(TEXT("ss"))) {
     Word = Word.LeftChop(1);
   }
   return Word;
 }
 
+static TArray<FString> NormalizeBannerWords(const FString& Raw) {
+  FString Clean;
+  Clean.Reserve(Raw.Len());
+  for (const TCHAR C : Raw) {
+    if (FChar::IsAlnum(C)) {
+      Clean.AppendChar(FChar::ToLower(C));
+    } else {
+      Clean.AppendChar(TEXT(' '));
+    }
+  }
+  TArray<FString> Parts;
+  Clean.ParseIntoArrayWS(Parts);
+  for (FString& W : Parts) {
+    W = SingularLower(W);
+  }
+  return Parts;
+}
+
 bool FS09CommandUi::BannerAllowsFighter(const FString& Banner, const FString& FighterName) {
-  const FString B = SingularLower(Banner);
-  FString Full = FighterName.TrimStartAndEnd().ToLower();
-  if (Full == TEXT("jekyll & hyde")) return B == TEXT("dr. jekyll");
-  // numeric suffix: 'harpy 2' -> 'harpy'
-  int32 SpaceIdx = INDEX_NONE;
-  if (Full.FindLastChar(' ', SpaceIdx)) {
-    const FString Tail = Full.RightChop(SpaceIdx + 1);
+  const FString TrimmedBanner = Banner.TrimStartAndEnd();
+  if (TrimmedBanner.IsEmpty() || TrimmedBanner.Equals(TEXT("any"), ESearchCase::IgnoreCase)) {
+    return true;
+  }
+  const TArray<FString> BannerWords = NormalizeBannerWords(TrimmedBanner);
+  if (BannerWords.IsEmpty()) return true;
+
+  TArray<FString> FullWords = NormalizeBannerWords(FighterName);
+  if (FullWords.IsEmpty()) return false;
+
+  // Strip trailing numeric instance suffix ('harpy 2' -> 'harpy') while preserving full copy.
+  TArray<FString> BaseWords = FullWords;
+  if (BaseWords.Num() > 1) {
+    const FString& Tail = BaseWords.Last();
     bool bNumeric = !Tail.IsEmpty();
     for (const TCHAR C : Tail) {
-      if (C < '0' || C > '9') { bNumeric = false; break; }
+      if (!FChar::IsDigit(C)) { bNumeric = false; break; }
     }
-    if (bNumeric) Full = Full.Left(SpaceIdx);
+    if (bNumeric) BaseWords.Pop();
   }
-  if (B == SingularLower(Full)) return true;
-  // banner as a whole word of the full name: 'arthur' in 'king arthur'
-  FString Rest = Full;
-  while (!Rest.IsEmpty()) {
-    int32 Idx = INDEX_NONE;
-    if (!Rest.FindChar(' ', Idx)) {
-      return SingularLower(Rest) == B;
+
+  const FString BannerCompact = FString::Join(BannerWords, TEXT(""));
+  if (BannerCompact == FString::Join(BaseWords, TEXT("")) ||
+      BannerCompact == FString::Join(FullWords, TEXT(""))) {
+    return true;
+  }
+  // Contiguous whole-word slice match ('arthur' in 'king arthur', 'jill trent' in 'dr jill trent').
+  if (BannerWords.Num() <= BaseWords.Num()) {
+    for (int32 I = 0; I + BannerWords.Num() <= BaseWords.Num(); ++I) {
+      bool bAllMatch = true;
+      for (int32 J = 0; J < BannerWords.Num(); ++J) {
+        if (BaseWords[I + J] != BannerWords[J]) { bAllMatch = false; break; }
+      }
+      if (bAllMatch) return true;
     }
-    if (SingularLower(Rest.Left(Idx)) == B) return true;
-    Rest = Rest.RightChop(Idx + 1);
+  }
+  if (FString::Join(BaseWords, TEXT(" ")) == TEXT("jekyll hyde") &&
+      FString::Join(BannerWords, TEXT(" ")) == TEXT("dr jekyll")) {
+    return true;
   }
   return false;
 }
@@ -2207,13 +2241,8 @@ bool FS09CommandUi::CellSharesZoneWith(const FS08BoardModel& Board,
     }
   }
   if (!Anchor) return false;
-  const FS08Cell* AnchorCell = Board.CellAt(Anchor->X, Anchor->Y);
-  const FS08Cell* TargetCell = Board.CellAt(X, Y);
-  if (!AnchorCell || !TargetCell) return false;
-  for (const FString& Zone : AnchorCell->Zones) {
-    if (TargetCell->Zones.Contains(Zone)) return true;
-  }
-  return false;
+  // MBUG-001: delegate to FS08BoardModel::SharesZone so closed doors (e.g. Heorot) properly split a shared zone.
+  return Board.SharesZone(FIntPoint(Anchor->X, Anchor->Y), FIntPoint(X, Y));
 }
 
 TSet<uint64> FS09CommandUi::PendingMoveCells(const FS08BoardModel& Board,

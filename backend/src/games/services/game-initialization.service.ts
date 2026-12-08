@@ -58,6 +58,15 @@ import { JEKYLL, openJekyllTurnChoice } from '../../game-engine/engine/jekyll-hy
 import { openWukongTurnChoice, WUKONG_SLUG } from '../../game-engine/engine/wukong';
 import { openGenieTurnChoice } from '../../game-engine/engine/genie';
 import { openHamletTurnChoice } from '../../game-engine/engine/hamlet';
+import {
+  isQaMenuEnabled,
+  type QaMatchConfig,
+  type QaPlayerHandConfig,
+} from '../../game-engine/models/qa-config.model';
+import {
+  applyQaStatePreset,
+  arrangeInitialDeckForQa,
+} from '../../game-engine/services/qa-hand-refill.helper';
 import type { Board, Prisma } from '@prisma/client';
 
 const STARTING_HAND_SIZE = 5;
@@ -116,8 +125,14 @@ export class GameInitializationService {
     // --- Доска: реальная геометрия из БД (Board.cells); без годной доски игра не стартует (НД-2) ---
     const game = await db.game.findUnique({
       where: { id: gameId },
-      select: { boardId: true },
+      select: { boardId: true, boardState: true },
     });
+    const rawBoardState = game?.boardState as Record<string, unknown> | null | undefined;
+    const stagedQaConfig: QaMatchConfig | undefined =
+      isQaMenuEnabled() && rawBoardState && typeof rawBoardState.__qaConfig === 'object' && rawBoardState.__qaConfig !== null
+        ? (rawBoardState.__qaConfig as QaMatchConfig)
+        : undefined;
+    const runtimeQaPlayers: Record<string, QaPlayerHandConfig> = {};
     const board = game?.boardId
       ? await db.board.findUnique({ where: { id: game.boardId } })
       : null;
@@ -441,12 +456,26 @@ export class GameInitializationService {
       });
 
       let drawPile: Card[];
-      [drawPile, rng] = rngShuffle(rng, deckCards);
       // Michelangelo: стартовая и максимальная рука 3 (ABILITY_CONFIGS)
       const handLimits = handSizeLimitsFor(heroSlug, { starting: STARTING_HAND_SIZE, max: MAX_HAND_SIZE });
-      const hand: HandCard[] = drawPile
-        .splice(0, handLimits.starting)
-        .map((c) => ({ ...c, isVisible: false }));
+      const seatQaCfg: QaPlayerHandConfig | undefined = stagedQaConfig?.enabled
+        ? stagedQaConfig.players?.[player.userId] ??
+          (seat === 0 ? stagedQaConfig.host : seat === 1 ? stagedQaConfig.joiner : undefined)
+        : undefined;
+      const qaArranged = arrangeInitialDeckForQa(deckCards, seatQaCfg, handLimits.starting);
+      let hand: HandCard[];
+      if (qaArranged) {
+        hand = qaArranged.hand;
+        drawPile = qaArranged.drawPile;
+        if (qaArranged.updatedConfig) {
+          runtimeQaPlayers[player.userId] = qaArranged.updatedConfig;
+        }
+      } else {
+        [drawPile, rng] = rngShuffle(rng, deckCards);
+        hand = drawPile
+          .splice(0, handLimits.starting)
+          .map((c) => ({ ...c, isVisible: false }));
+      }
 
       decks[player.userId] = {
         cards: deckCards,
@@ -491,8 +520,28 @@ export class GameInitializationService {
         // GD-016: явный первый игрок матча — seatOrder 0, виден клиентам
         firstPlayerId: players[0].userId,
         rng,
+        ...(stagedQaConfig?.enabled
+          ? {
+              qaConfig: {
+                ...stagedQaConfig,
+                enabled: true,
+                players: runtimeQaPlayers,
+                recycleSeq: stagedQaConfig.recycleSeq ?? 0,
+              },
+              ...(stagedQaConfig.recordTrace !== false ? { qaTrace: [] } : {}),
+            }
+          : {}),
       },
     };
+
+    if (stagedQaConfig?.enabled && stagedQaConfig.preset) {
+      state = applyQaStatePreset(
+        state,
+        stagedQaConfig.preset,
+        players[0].userId,
+        players[1]?.userId ?? '',
+      );
+    }
 
     const fogSetup = fighters.filter(isInvisibleMan).flatMap(fighter => {
       const pending = fogPending(state, `fog-setup:${fighter.id}`, fighter.ownerId,

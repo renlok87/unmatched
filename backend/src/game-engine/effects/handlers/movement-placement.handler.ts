@@ -171,7 +171,7 @@ export async function handleMovementPlacementEffect(ctx: EffectRunContext): Prom
           state.fighters.some((f) => f.id === id && !f.isDefeated && f.health > 0),
         );
         if (living.length === 0) {
-          return { state, result: { success: false, effectId: effect.id, targetIds: [], message: 'Нет живых участников боя' } };
+          return noTargets();
         }
         const pending = {
           id: `${effect.id}-p${(state.metadata.pendingEffects?.length ?? 0)}`,

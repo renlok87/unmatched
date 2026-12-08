@@ -17,6 +17,7 @@ import { Card, DeckState, HandZone } from '../models/card.model';
 import { stateRandomInt, stateShuffle } from '../engine/rng';
 import { addToCauldron, playerUsesCauldron } from '../engine/sisters';
 import { offerTrickRecovery } from '../engine/loki';
+import { selectQaDrawCards } from './qa-hand-refill.helper';
 
 /**
  * Результат операции с колодой
@@ -63,8 +64,9 @@ export class DeckManagementService {
       throw new NotFoundException(`Deck or hand zone not found for user ${userId}`);
     }
 
-    const drawn = deck.drawPile.slice(0, Math.max(0, count));
-    const currentDrawPile = deck.drawPile.slice(drawn.length);
+    const qaSel = selectQaDrawCards(state, userId, count);
+    const drawn = qaSel ? qaSel.drawn : deck.drawPile.slice(0, Math.max(0, count));
+    const currentDrawPile = qaSel ? qaSel.nextDrawPile : deck.drawPile.slice(drawn.length);
     const currentHand = [...handZone.cards, ...drawn.map(card => ({ ...card, isVisible: true }))];
 
     // Обновляем состояние колоды
@@ -86,6 +88,18 @@ export class DeckManagementService {
         ...state.decks,
         [userId]: deckState,
       },
+      ...(qaSel
+        ? {
+            discardPiles: {
+              ...state.discardPiles,
+              [userId]: qaSel.nextDiscardPile,
+            },
+            metadata: {
+              ...state.metadata,
+              qaConfig: qaSel.nextQaConfig,
+            },
+          }
+        : {}),
       handZones: {
         ...state.handZones,
         [userId]: newHandZone,

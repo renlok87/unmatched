@@ -79,6 +79,8 @@ export interface SerializedGameState {
     lcr?: GameStateMetadata['lastCombat'];
     le?: GameStateMetadata['lastEffect'];
     rs?: GameStateMetadata['rng'];
+    qa?: GameStateMetadata['qaConfig'];
+    qt?: GameStateMetadata['qaTrace'];
   };
 }
 
@@ -307,6 +309,8 @@ export function serializeGameState(state: GameState): SerializedGameState {
       lcr: state.metadata.lastCombat,
       le: state.metadata.lastEffect,
       rs: state.metadata.rng,
+      ...(state.metadata.qaConfig ? { qa: state.metadata.qaConfig } : {}),
+      ...(state.metadata.qaTrace?.length ? { qt: state.metadata.qaTrace } : {}),
     },
   };
 }
@@ -456,6 +460,8 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
       lastCombat: data.m.lcr,
       lastEffect: data.m.le,
       rng: isRngState(data.m.rs) ? data.m.rs : undefined,
+      ...(data.m.qa ? { qaConfig: data.m.qa } : {}),
+      ...(data.m.qt ? { qaTrace: data.m.qt } : {}),
     },
   };
 }

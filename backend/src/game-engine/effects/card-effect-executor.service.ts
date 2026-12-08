@@ -310,9 +310,48 @@ export class CardEffectExecutorService {
     fromPendingId?: string,
   ): Promise<ApplyOutcome> {
     const outcome = await this.applyOneEffectPruned(state, effect, context);
+    const source = describeEffectSource(state, outcome.state, effect, context, fromPendingId);
+    const enrichedResult: EffectResult = { ...outcome.result, source };
+    let nextState = outcome.state;
+    if (nextState.metadata.qaConfig?.enabled && nextState.metadata.qaConfig?.recordTrace) {
+      const msg = (enrichedResult.message ?? '').toLowerCase();
+      const recOutcome = enrichedResult.manual
+        ? 'MANUAL'
+        : !enrichedResult.success
+          ? msg.includes('no valid target') ||
+            msg.includes('подходящих') ||
+            msg.includes('нет целей') ||
+            msg.includes('не найдено') ||
+            msg.includes('нет карт')
+            ? 'NO_TARGETS'
+            : 'FAILED'
+          : source.opened?.length
+            ? 'CHOICE'
+            : 'APPLIED';
+      const stepRec = {
+        effectId: effect.id,
+        catalogId: context.card.cardId,
+        cardName: context.card.nameEn ?? context.card.name,
+        type: effect.type,
+        timing: effect.timing,
+        ...(effect.when?.kind ? { whenKind: effect.when.kind } : {}),
+        outcome: recOutcome as 'APPLIED' | 'CHOICE' | 'NO_TARGETS' | 'MANUAL' | 'FAILED',
+        ...(enrichedResult.valueApplied !== undefined ? { value: enrichedResult.valueApplied } : {}),
+        targets: enrichedResult.targetIds ?? [],
+        ...(enrichedResult.message ? { note: enrichedResult.message } : {}),
+      };
+      nextState = {
+        ...nextState,
+        metadata: {
+          ...nextState.metadata,
+          qaStepEffects: [...(nextState.metadata.qaStepEffects ?? []), stepRec],
+        },
+      };
+    }
     return {
       ...outcome,
-      result: { ...outcome.result, source: describeEffectSource(state, outcome.state, effect, context, fromPendingId) },
+      state: nextState,
+      result: enrichedResult,
     };
   }
 

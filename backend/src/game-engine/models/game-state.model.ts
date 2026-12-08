@@ -471,6 +471,12 @@ export interface GameStateMetadata {
    *  future shuffle, filterPrivateData removes it. Saves without it get a fresh
    *  crypto state on their first random step. */
   readonly rng?: RngState;
+  /** Developer / QA Match Lab deterministic hand-refill config (server-only, gated by UNMATCHED_QA_MENU_ENABLED). */
+  readonly qaConfig?: import('./qa-config.model').QaMatchConfig;
+  /** Developer / QA Match Lab authoritative mechanic-verification telemetry ring buffer (server-only). */
+  readonly qaTrace?: readonly import('./qa-config.model').QaMechanicTraceEntry[];
+  /** Transient per-action QA trace collector populated only when qaConfig.recordTrace is true, drained by recordQaMechanicTrace. */
+  readonly qaStepEffects?: readonly import('./qa-config.model').QaMechanicEffectRecord[];
 }
 
 /**

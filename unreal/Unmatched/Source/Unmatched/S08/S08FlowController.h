@@ -49,6 +49,18 @@ struct FS08HeroEntry {
   int32 CardCount = -1;  // TBUG-010: optional catalogHeroes cardCount (-1 when omitted by older servers)
 };
 
+/** Catalog card entry returned by catalogCards(heroId) for the Developer / QA Match Lab queue builder. */
+struct FS08CatalogCardEntry {
+  FString Id;
+  FString Name;
+  FString NameRu;
+  FString CardType;
+  int32 AttackValue = -1;
+  int32 DefenseValue = -1;
+  int32 BoostValue = -1;
+  int32 Count = 1;
+};
+
 /** GD-031: presentation-layer cue derived from ONE authoritative state
  *  transition (a seq the store actually applied, not a same-seq merge).
  *  HTTP echo + WS event of the same seq produce exactly one cue set. */
@@ -576,6 +588,17 @@ public:
    *  (Baskerville Manor grid doors or Heorot portable door tokens). */
   bool ToggleDoor(int32 X, int32 Y, const FString& DoorwayId = FString(),
                   const FString& RelocateFromDoorwayId = FString());
+
+  // ---- Developer / QA Match Lab RPCs (server-gated by UNMATCHED_QA_MENU_ENABLED=1) ----
+  void FetchQaCapabilities(TFunction<void(bool bEnabled)> Callback);
+  void FetchCatalogCardsForHero(
+      const FString& HeroId,
+      TFunction<void(bool bOk, const TArray<FS08CatalogCardEntry>& Cards)> Callback);
+  void QaConfigureMatch(const FString& GameId, const FString& ConfigJson,
+                        TFunction<void(bool bOk, const FString& ResultOrError)> Callback);
+  void QaSetHand(const FString& GameId, const FString& TargetUserId,
+                 const TArray<FString>& CardIds,
+                 TFunction<void(bool bOk, const FString& ResultOrError)> Callback);
 
   /** GD-032 freshness: seq of the last body that actually carried the
    *  projection (0 = never seen). WS events omit decks, so counts go

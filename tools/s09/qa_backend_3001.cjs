@@ -28,6 +28,7 @@ if (fs.existsSync(envPath)) {
 }
 
 process.env.PORT = process.env.QA_PORT || '3001';
+process.env.UNMATCHED_QA_MENU_ENABLED = process.env.UNMATCHED_QA_MENU_ENABLED || '1';
 
 // Patch throttler guards in-memory BEFORE loading main.js
 const { ThrottlerGuard } = require(path.join(backendDir, 'node_modules/@nestjs/throttler'));

@@ -34,6 +34,9 @@ export * from './board.model';
 // Player
 export * from './player.model';
 
+// QA Match Lab config & trace
+export * from './qa-config.model';
+
 // Re-export commonly used types for convenience
 export type { GameState, GameStatePlayer, GameStateMetadata, CombatState } from './game-state.model';
 export type { Fighter, FighterEffect, Position } from './fighter.model';

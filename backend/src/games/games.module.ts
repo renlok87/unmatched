@@ -5,6 +5,9 @@ import { BullModule } from '@nestjs/bullmq';
 import { GameResolver } from './game.resolver';
 import { GameActionsResolver } from './resolvers/game-actions.resolver';
 import { GameSubscriptionResolver } from './resolvers/game-subscription.resolver';
+import { QaMatchResolver } from './qa/qa-match.resolver';
+import { QaMatchService } from './qa/qa-match.service';
+import { QaEnabledGuard } from './qa/qa-enabled.guard';
 
 // Services
 import { GameService } from './game.service';
@@ -103,6 +106,7 @@ import { GameEngineModule } from '../game-engine/game-engine.module';
     GameResolver,
     GameActionsResolver,
     GameSubscriptionResolver,
+    QaMatchResolver,
 
     // Services
     GameService,
@@ -116,6 +120,8 @@ import { GameEngineModule } from '../game-engine/game-engine.module';
     LeaderboardService,
     StatsAggregatorService,
     AiTurnService,
+    QaMatchService,
+    QaEnabledGuard,
 
     // Processors
     CombatTimeoutProcessor,

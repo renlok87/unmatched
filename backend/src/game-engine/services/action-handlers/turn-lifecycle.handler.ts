@@ -23,6 +23,7 @@ import { finishCauldronSpell } from '../../engine/sisters';
 import { flushShakespeareLine, shakespeareCompletionEffects } from '../../engine/shakespeare';
 import { pruneHeadPendingsWithoutTargets } from '../../effects/pending-targets';
 import { applyConveyorBeltShift } from '../../../games/board-mechanics';
+import { applyQaAutoRefill } from '../qa-hand-refill.helper';
 import type { EndTurnDto, PassDto } from '../../../games/dto/gameplay.dto';
 import {
   type ActionContext,
@@ -273,6 +274,9 @@ export class TurnLifecycleHandler implements TurnLifecyclePort {
       },
     };
 
+    if (started.phase !== GamePhase.GAME_OVER && started.metadata.qaConfig?.enabled) {
+      started = applyQaAutoRefill(started, nextPlayerId);
+    }
     started = await this.triggerHeroTurnStart(started, nextPlayerId);
     started = this.startOngoingSchemes(started, nextPlayerId);
     started = openWukongTurnChoice(openJekyllTurnChoice(started));

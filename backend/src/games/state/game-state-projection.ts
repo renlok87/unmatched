@@ -72,6 +72,9 @@ export function filterPrivateGameState(state: GameState, playerId: string): Game
   delete publicMetadata.pandoraBoxes;
   delete publicMetadata.combatResolutionProgress;
   delete publicMetadata.rng;
+  delete publicMetadata.qaConfig;
+  delete publicMetadata.qaTrace;
+  delete publicMetadata.qaStepEffects;
 
   if (publicMetadata.lastCombat) {
     publicMetadata.lastCombat = projectLastCombat(publicMetadata.lastCombat, playerId);

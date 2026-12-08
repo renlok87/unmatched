@@ -47,6 +47,7 @@ import { ManeuverActionHandler } from './action-handlers/maneuver-action.handler
 import { CombatActionHandler } from './action-handlers/combat-action.handler';
 import { SchemeActionHandler } from './action-handlers/scheme-action.handler';
 import { BoardActionsHandler } from './action-handlers/board-actions.handler';
+import { recordQaMechanicTrace } from './qa-hand-refill.helper';
 
 export { nextChoiceStepId };
 export type { ActionResult, ActionContext, InitialGameStateParams };
@@ -112,6 +113,22 @@ export class GameActionExecutorService {
     return new BoardActionsHandler(deps, new TurnLifecycleHandler(deps));
   }
 
+  private withQaTrace(action: string, context: ActionContext, res: ActionResult): ActionResult {
+    if (!res.success || !res.gameState || !context.currentState.metadata.qaConfig?.recordTrace) {
+      return res;
+    }
+    return {
+      ...res,
+      gameState: recordQaMechanicTrace(
+        context.currentState,
+        res.gameState,
+        action,
+        context.userId,
+        res.metadata,
+      ),
+    };
+  }
+
   async executeResolvePendingEffect(
     dto: {
       gameId: string;
@@ -125,14 +142,22 @@ export class GameActionExecutorService {
     },
     context: ActionContext,
   ): Promise<ActionResult> {
-    return this.pendingChoices.executeResolvePendingEffect(dto, context);
+    return this.withQaTrace(
+      'resolvePendingEffect',
+      context,
+      await this.pendingChoices.executeResolvePendingEffect(dto, context),
+    );
   }
 
   async executeDeclinePendingEffect(
     dto: { gameId: string; effectId: string; expectedSequenceNumber?: number },
     context: ActionContext,
   ): Promise<ActionResult> {
-    return this.pendingChoices.executeDeclinePendingEffect(dto, context);
+    return this.withQaTrace(
+      'declinePendingEffect',
+      context,
+      await this.pendingChoices.executeDeclinePendingEffect(dto, context),
+    );
   }
 
   async buildSystemPendingFallback(
@@ -170,70 +195,70 @@ export class GameActionExecutorService {
     dto: ManeuverDto,
     context: ActionContext,
   ): Promise<ActionResult> {
-    return this.maneuvers.executeManeuver(dto, context);
+    return this.withQaTrace('maneuver', context, await this.maneuvers.executeManeuver(dto, context));
   }
 
   async executeMoveFighter(
     dto: MoveFighterDto,
     context: ActionContext,
   ): Promise<ActionResult> {
-    return this.maneuvers.executeMoveFighter(dto, context);
+    return this.withQaTrace('moveFighter', context, await this.maneuvers.executeMoveFighter(dto, context));
   }
 
   async executeAttack(
     dto: AttackDto,
     context: ActionContext,
   ): Promise<ActionResult> {
-    return this.combat.executeAttack(dto, context);
+    return this.withQaTrace('attack', context, await this.combat.executeAttack(dto, context));
   }
 
   async executePlayDefense(
     dto: PlayDefenseDto,
     context: ActionContext,
   ): Promise<ActionResult> {
-    return this.combat.executePlayDefense(dto, context);
+    return this.withQaTrace('playDefense', context, await this.combat.executePlayDefense(dto, context));
   }
 
   async executePlayScheme(
     dto: PlaySchemeDto,
     context: ActionContext,
   ): Promise<ActionResult> {
-    return this.schemes.executePlayScheme(dto, context);
+    return this.withQaTrace('playScheme', context, await this.schemes.executePlayScheme(dto, context));
   }
 
   async executeResolveCombat(
     dto: ResolveCombatDto,
     context: ActionContext,
   ): Promise<ActionResult> {
-    return this.combat.executeResolveCombat(dto, context);
+    return this.withQaTrace('resolveCombat', context, await this.combat.executeResolveCombat(dto, context));
   }
 
   async executeEndTurn(
     dto: EndTurnDto,
     context: ActionContext,
   ): Promise<ActionResult> {
-    return this.turnLifecycle.executeEndTurn(dto, context);
+    return this.withQaTrace('endTurn', context, await this.turnLifecycle.executeEndTurn(dto, context));
   }
 
   async executePass(
     dto: PassDto,
     context: ActionContext,
   ): Promise<ActionResult> {
-    return this.turnLifecycle.executePass(dto, context);
+    return this.withQaTrace('pass', context, await this.turnLifecycle.executePass(dto, context));
   }
 
   async executeToggleDoor(
     dto: ToggleDoorDto,
     context: ActionContext,
   ): Promise<ActionResult> {
-    return this.boardActions.executeToggleDoor(dto, context);
+    return this.withQaTrace('toggleDoor', context, await this.boardActions.executeToggleDoor(dto, context));
   }
 
   async executeSetStance(
     dto: { gameId: string; stanceId: string },
     context: ActionContext,
   ): Promise<ActionResult> {
-    return this.boardActions.executeSetStance(dto, context);
+    return this.withQaTrace('setStance', context, await this.boardActions.executeSetStance(dto, context));
   }
 
   /** Shared hero-based terminal boundary; does not advance sequence. */

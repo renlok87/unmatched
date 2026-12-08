@@ -299,7 +299,7 @@ function applyDeckTopBoost(
   if (!top) {
     return {
       state,
-      result: { success: false, effectId: effect.id, targetIds: [], message: 'Колода пуста — BOOST невозможен' },
+      result: { success: true, effectId: effect.id, targetIds: [context.playerId], valueApplied: 0, message: 'Колода пуста — BOOST +0' },
     };
   }
   const boost = top.boostValue ?? 0;
@@ -358,7 +358,7 @@ async function applyOpponentRandomBoost(
   if (!opponentId || !hand || hand.cards.length === 0) {
     return {
       state,
-      result: { success: false, effectId: effect.id, targetIds: [], message: 'У оппонента нет карт' },
+      result: { success: true, effectId: effect.id, targetIds: opponentId ? [opponentId] : [], valueApplied: 0, message: 'У оппонента нет карт — BOOST +0' },
     };
   }
   const { gameState, discardedCard: card } = await deps.deckManagement.discardRandomCard(

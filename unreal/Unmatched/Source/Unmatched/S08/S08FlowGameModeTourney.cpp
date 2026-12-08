@@ -40,6 +40,16 @@ struct FS09TourneyJob {
   float MaxDurationSec = 75.0f;
   bool bCaptureShowcase = false;
   FString ShowcaseShotPath;
+  /** Optional QA Match Lab config JSON staged via qaConfigureMatch(gameId) before StartGame. */
+  FString QaConfigJson;
+  /** When true, actively exercise maneuver & combat BOOST with priority cards (e.g. Houdini ON_BOOST). */
+  bool bForceBoost = false;
+  /** When true, prefer attacking adjacent enemy sidekicks (e.g. Beowulf WON_ATTACK_AGAINST_SIDEKICK). */
+  bool bTargetSidekickFirst = false;
+  /** When true, choose damaging/Not-To-Be option on Hamlet turn-start prompt (HAMLET_DAMAGED). */
+  bool bPreferNotToBeOption = false;
+  /** Optional preferred numeric choice (e.g. Sherlock Elementary / Confirm Suspicion). */
+  int32 PreferredNumberChoice = -1;
 };
 
 struct FS09TourneyRuntime {
@@ -75,6 +85,8 @@ struct FS09TourneyRuntime {
   float LeaveSentAt = -1.0f;
 
   bool bRoomWritten = false;
+  bool bQaConfigSent = false;
+  bool bQaConfigDone = false;
   bool bHeroSent = false;
   bool bReadySent = false;
   bool bStartSent = false;
@@ -124,6 +136,8 @@ struct FS09TourneyRuntime {
     RoomPollAt = Now;
     LeaveSentAt = -1.0f;
     bRoomWritten = false;
+    bQaConfigSent = false;
+    bQaConfigDone = false;
     bHeroSent = false;
     bReadySent = false;
     bStartSent = false;
@@ -560,6 +574,14 @@ void AS08FlowGameMode::TickTourney() {
     }
     JobObj->TryGetBoolField(TEXT("captureShowcase"), NewJob.bCaptureShowcase);
     JobObj->TryGetStringField(TEXT("showcaseShotPath"), NewJob.ShowcaseShotPath);
+    JobObj->TryGetStringField(TEXT("qaConfigJson"), NewJob.QaConfigJson);
+    JobObj->TryGetBoolField(TEXT("forceBoost"), NewJob.bForceBoost);
+    JobObj->TryGetBoolField(TEXT("targetSidekickFirst"), NewJob.bTargetSidekickFirst);
+    JobObj->TryGetBoolField(TEXT("preferNotToBeOption"), NewJob.bPreferNotToBeOption);
+    double PrefNum = -1.0;
+    if (JobObj->TryGetNumberField(TEXT("preferredNumberChoice"), PrefNum)) {
+      NewJob.PreferredNumberChoice = static_cast<int32>(PrefNum);
+    }
     const TArray<TSharedPtr<FJsonValue>>* PrioArr = nullptr;
     if (JobObj->TryGetArrayField(TEXT("priorityCardIds"), PrioArr) && PrioArr) {
       for (const TSharedPtr<FJsonValue>& Val : *PrioArr) {
@@ -693,6 +715,24 @@ void AS08FlowGameMode::TickTourney() {
       Flow->ToggleReady();
       return;
     }
+    // Stage QA hand-refill & preset config on host BEFORE StartGame!
+    if (T.bHost && !T.Job.QaConfigJson.IsEmpty() && !T.bQaConfigDone) {
+      if (!T.bQaConfigSent) {
+        T.bQaConfigSent = true;
+        TWeakObjectPtr<AS08FlowGameMode> WeakSelf(this);
+        const int32 ExpectedMatch = T.Job.MatchIndex;
+        Flow->QaConfigureMatch(Room.GameId, T.Job.QaConfigJson, [WeakSelf, ExpectedMatch](bool bOk, const FString& Res) {
+          AS08FlowGameMode* Self = WeakSelf.Get();
+          if (!Self || !Self->Tourney.IsValid() || Self->Tourney->Job.MatchIndex != ExpectedMatch) return;
+          Self->Tourney->bQaConfigDone = true;
+          if (!bOk) {
+            Self->Tourney->MatchBugs.Add(TEXT("QA_CONFIG_FAILED: ") + Res);
+          }
+        });
+      }
+      return;
+    }
+
     if (T.bHost && !T.bStartSent && Room.Players.Num() == 2 &&
         Room.Players[0].bIsReady && Room.Players[1].bIsReady &&
         !Room.Players[0].HeroId.IsEmpty() && !Room.Players[1].HeroId.IsEmpty()) {
@@ -931,7 +971,9 @@ void AS08FlowGameMode::TickTourney() {
     }
 
     // 2C. Audit Combat Edges (defenseFaceUp, attackFaceUp, Witness My Last Battle ranged violation).
-    if (CommandUi.Combat.bPresent && UmHud.IsValid()) {
+    // Only audit during an active COMBAT / COMBAT_RESOLVE window (not terminal GAME_OVER where HUD hides combat edges).
+    if (CommandUi.Combat.bPresent && !Hud.bGameOver &&
+        (Hud.Phase == TEXT("COMBAT") || Hud.Phase == TEXT("COMBAT_RESOLVE")) && UmHud.IsValid()) {
       const FString CKey = FString::Printf(TEXT("%d:%s:%s:%d:%d"), Snap.SequenceNumber, *CommandUi.Combat.AttackerId,
                                            *CommandUi.Combat.TargetFighterId, CommandUi.Combat.bDefenseFaceUp ? 1 : 0,
                                            CommandUi.Combat.bAttackFaceUp ? 1 : 0);
@@ -941,9 +983,9 @@ void AS08FlowGameMode::TickTourney() {
         const UUmHudCombatEdge* OppE = UmHud->Combat.GetEdge(EUmEdgeSide::Opp);
         if (CommandUi.Combat.bDefenseFaceUp && !CommandUi.Combat.bRevealed) {
           const UUmHudCombatEdge* DefE =
-              (OwnE && OwnE->GetModel().Role == EUmEdgeRole::Defense)
+              (OwnE && OwnE->GetModel().bShow && OwnE->GetModel().Role == EUmEdgeRole::Defense)
                   ? OwnE
-                  : ((OppE && OppE->GetModel().Role == EUmEdgeRole::Defense) ? OppE : nullptr);
+                  : ((OppE && OppE->GetModel().bShow && OppE->GetModel().Role == EUmEdgeRole::Defense) ? OppE : nullptr);
           if (DefE && (!DefE->GetModel().bFace || DefE->GetModel().State != EUmEdgeState::Reveal)) {
             RecordBug(TEXT("COMBAT_DEFENSE_FACEUP_SHOWN_FACEDOWN"),
                       FString::Printf(TEXT("bDefenseFaceUp=1 but UUmHudCombatEdge State=%s bFace=%d"),
@@ -956,9 +998,9 @@ void AS08FlowGameMode::TickTourney() {
         }
         if (CommandUi.Combat.bAttackFaceUp && !CommandUi.Combat.bRevealed) {
           const UUmHudCombatEdge* AtkE =
-              (OwnE && OwnE->GetModel().Role == EUmEdgeRole::Attack)
+              (OwnE && OwnE->GetModel().bShow && OwnE->GetModel().Role == EUmEdgeRole::Attack)
                   ? OwnE
-                  : ((OppE && OppE->GetModel().Role == EUmEdgeRole::Attack) ? OppE : nullptr);
+                  : ((OppE && OppE->GetModel().bShow && OppE->GetModel().Role == EUmEdgeRole::Attack) ? OppE : nullptr);
           if (AtkE && (!AtkE->GetModel().bFace || AtkE->GetModel().State != EUmEdgeState::Reveal)) {
             RecordBug(TEXT("COMBAT_ATTACK_FACEUP_SHOWN_FACEDOWN"),
                       FString::Printf(TEXT("bAttackFaceUp=1 but UUmHudCombatEdge State=%s bFace=%d"),
@@ -1146,8 +1188,8 @@ void AS08FlowGameMode::TickTourney() {
     if (T.ResolveKey != RKey) {
       T.ResolveKey = RKey;
       T.ResolveAttempts = 0;
-      // Host resolves right away, joiner staggers 0.35s to avoid duplicate resolve races.
-      T.ResolveNextAt = Elapsed + (T.bHost ? 0.04f : 0.35f);
+      // Host resolves right away, joiner staggers 1.50s to avoid concurrent resolveCombat races when ON_REVEAL/AFTER pending opens.
+      T.ResolveNextAt = Elapsed + (T.bHost ? 0.04f : 1.50f);
     }
     if (Elapsed < T.ResolveNextAt || T.ResolveAttempts >= 4) return;
     FString GateReason;
@@ -1242,8 +1284,20 @@ void AS08FlowGameMode::TickTourney() {
       }
     } else if (Type == TEXT("CHOOSE_ONE")) {
       if (H.Options.Num() > 0) {
-        // Rotate across options (including non-zero numbers for NUMBER pickers) to cover all branches!
-        const int32 OptIdx = (T.Job.MatchIndex + T.PendingCounter + T.SameHeadAttempts) % H.Options.Num();
+        int32 OptIdx = (T.Job.MatchIndex + T.PendingCounter + T.SameHeadAttempts) % H.Options.Num();
+        if (T.Job.bPreferNotToBeOption && H.Options.Num() >= 2 &&
+            (H.Id.Contains(TEXT("hamlet"), ESearchCase::IgnoreCase) ||
+             H.Text.Contains(TEXT("Not To Be"), ESearchCase::IgnoreCase) ||
+             H.Text.Contains(TEXT("не быть"), ESearchCase::IgnoreCase))) {
+          OptIdx = 1;  // Take 2 damage -> activates HAMLET_DAMAGED ("Not To Be")
+        } else if (T.Job.PreferredNumberChoice >= 0 && H.Mode == TEXT("NUMBER")) {
+          for (int32 Oi = 0; Oi < H.Options.Num(); ++Oi) {
+            if (FCString::Atoi(*H.Options[Oi].Label) == T.Job.PreferredNumberChoice) {
+              OptIdx = Oi;
+              break;
+            }
+          }
+        }
         if (CommandUi.SelectPendingOption(OptIdx, Reason)) {
           bPicked = true;
         }
@@ -1271,6 +1325,13 @@ void AS08FlowGameMode::TickTourney() {
                 if (Found && TourneyIsValidBoostCard(*Found)) {
                   ValidBoostPool.Add(Id);
                 }
+              }
+              if (T.Job.bForceBoost) {
+                ValidBoostPool.Sort([&](const FString& A, const FString& B) {
+                  const FS09CardView* CA = Own->Cards.FindByPredicate([&A](const FS09CardView& C) { return C.InstanceId == A; });
+                  const FS09CardView* CB = Own->Cards.FindByPredicate([&B](const FS09CardView& C) { return C.InstanceId == B; });
+                  return (CA ? CardCoverageScore(*CA) : 0) > (CB ? CardCoverageScore(*CB) : 0);
+                });
               }
               Pool = MoveTemp(ValidBoostPool);
             }
@@ -1323,16 +1384,19 @@ void AS08FlowGameMode::TickTourney() {
     }
 
     if (bPicked) {
-      ++T.SameHeadAttempts;
-      ++T.PendingCounter;
-      // Record boost card if BOOST_CHOICE
-      if (Type == TEXT("BOOST_CHOICE") && CommandUi.PendingCardIds.Num() > 0) {
-        if (const FS09CardView* Found = T.KnownHandCards.Find(CommandUi.PendingCardIds[0])) {
-          RecordCardPlay(*Found, TEXT("combat_boost"));
-        }
-      }
       if (ConfirmCombat()) {
+        ++T.SameHeadAttempts;
+        ++T.PendingCounter;
+        // Record boost card if BOOST_CHOICE
+        if (Type == TEXT("BOOST_CHOICE") && CommandUi.PendingCardIds.Num() > 0) {
+          if (const FS09CardView* Found = T.KnownHandCards.Find(CommandUi.PendingCardIds[0])) {
+            RecordCardPlay(*Found, TEXT("combat_boost"));
+          }
+        }
         T.NextActionAt = Elapsed + 0.08f;
+      } else {
+        // Command gate temporarily busy (e.g. WS connecting on turn 1 seq=1): wait without burning SameHeadAttempts!
+        T.NextActionAt = Elapsed + 0.15f;
       }
     } else if (H.bOptional) {
       ++T.SameHeadAttempts;
@@ -1415,16 +1479,25 @@ void AS08FlowGameMode::TickTourney() {
       }
     }
 
-    // Exercise maneuver boost once per match when hand >= 5 (prefers valid printed boost > 0, never Trick/Voyage).
-    if (T.ManeuversThisMatch == 1) {
+    // Exercise maneuver boost: once per normal match when hand >= 5 (burning an already-covered card first
+    // so scripted/uncovered combat cards aren't wasted), OR every maneuver when Job.bForceBoost is explicitly set!
+    if ((T.ManeuversThisMatch == 1 && !T.Job.QaConfigJson.Contains(TEXT("SCRIPTED_REFILL_QUEUE"))) || T.Job.bForceBoost) {
       if (const FS09PlayerPanel* Own = Hud.ViewerPanel()) {
-        if (Own->Cards.Num() >= 5) {
+        if (Own->Cards.Num() >= (T.Job.bForceBoost ? 2 : 5)) {
+          const FS09CardView* PickedBoost = nullptr;
+          int32 BestBoostScore = -1;
           for (const FS09CardView& Card : Own->Cards) {
             if (!TourneyIsValidBoostCard(Card)) continue;
+            const int32 Sc = T.Job.bForceBoost ? CardCoverageScore(Card) : (1000 - CardCoverageScore(Card));
+            if (Sc > BestBoostScore) {
+              BestBoostScore = Sc;
+              PickedBoost = &Card;
+            }
+          }
+          if (PickedBoost) {
             FString BoostWhy;
-            if (CommandUi.ToggleBoostCard(Card.InstanceId, Snap, MatchState.BoardModel, MatchState.Fighters, BoostWhy)) {
-              RecordCardPlay(Card, TEXT("maneuver_boost"));
-              break;
+            if (CommandUi.ToggleBoostCard(PickedBoost->InstanceId, Snap, MatchState.BoardModel, MatchState.Fighters, BoostWhy)) {
+              RecordCardPlay(*PickedBoost, TEXT("maneuver_boost"));
             }
           }
         }
@@ -1547,6 +1620,7 @@ void AS08FlowGameMode::TickTourney() {
 
           int32 Score = CardCoverageScore(Card);
           if (bAdj) Score += 5;
+          if (T.Job.bTargetSidekickFirst && !Enemy.bIsHero) Score += 35;
           if (Score > BestAttackScore) {
             BestAttackScore = Score;
             BestAttackerId = Attacker.Id;

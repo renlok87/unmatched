@@ -1518,6 +1518,14 @@ private:
   void TickUmPause(const FString& Route);
   void ApplyUmPauseSetting(FName Key, const FString& Value);
   TSharedPtr<struct FUmPauseRuntime> UmPauseRt;
+  // Developer / QA Match Lab (S08FlowGameModeUmQa.cpp): non-Shipping deterministic hand-refill overlay (F9)
+  void BuildUmQaMenu();
+  void OpenUmQaMenu(const TCHAR* Why);
+  void CloseUmQaMenu(const TCHAR* Why);
+  void ToggleUmQaMenu(const TCHAR* Why);
+  bool UmQaMenuShown() const;
+  void TickUmQaMenu(const FString& Route);
+  TSharedPtr<struct FUmQaRuntime> UmQaRt;
   // VS-7 S5 (S08FlowGameModeUmEnd.cpp): RECONNECT SC-31...SC-33 (the root's Reconnect slot), GAMEOVER SC-34...SC-37 and
   // ABORTED SC-38 (Modals); rollback -S08SlateHud=reconnect | gameover | aborted
   void TickUmEndScreens();
