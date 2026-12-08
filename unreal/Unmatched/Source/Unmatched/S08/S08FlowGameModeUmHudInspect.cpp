@@ -12,6 +12,7 @@
 #include "UI/UmHudSourceSlot.h"
 #include "UI/UmScreenInspect.h"
 #include "UI/UmScreenRouter.h"
+#include "UI/UmWorldLayer.h"
 #include "Components/Overlay.h"
 #include "Components/OverlaySlot.h"
 #include "Engine/World.h"
@@ -103,11 +104,11 @@ FUmInspectContext AS08FlowGameMode::UmInspectContextNow() const {
   C.Own = Hud.ViewerPanel();
   C.Opp = Hud.OpponentPanel();
   if (C.Own) {
-    C.OwnHero = PlayerHeroName(C.Own->PlayerId);
+    C.OwnHero = UmWorldLayer::DisplayNameOf(PlayerHeroName(C.Own->PlayerId));
     C.OwnSlug = S08UmHudInternal::DeckHeroSlug(MatchState.Fighters, C.Own->PlayerId);
   }
   if (C.Opp) {
-    C.OppHero = PlayerHeroName(C.Opp->PlayerId);
+    C.OppHero = UmWorldLayer::DisplayNameOf(PlayerHeroName(C.Opp->PlayerId));
     C.OppSlug = S08UmHudInternal::DeckHeroSlug(MatchState.Fighters, C.Opp->PlayerId);
   }
   C.Lists = &DeckLists;

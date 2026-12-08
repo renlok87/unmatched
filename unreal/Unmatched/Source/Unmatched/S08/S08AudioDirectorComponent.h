@@ -197,6 +197,7 @@ public:
   float BaseAmbWeatherDuck = 1.0f;
   float WeatherBedGain = 0.0f;
   bool bWeatherAudioMuffled = false;
+  bool bWeatherBedsAttempted = false;
   float WeatherAudioLpfHz = 20000.0f;
   int64 WeatherFadeInUntilMs = 0;
 

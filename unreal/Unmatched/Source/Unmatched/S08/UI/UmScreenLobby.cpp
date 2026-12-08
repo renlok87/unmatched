@@ -242,15 +242,46 @@ const FBoardCatalogEntry* FindCatalogEntry(const FString& BoardId) {
 int32 CatalogCount() { return GetBoardCatalog().Num(); }
 
 FString BoardBadgeText(const FBoardCatalogEntry& Entry) {
+  const bool bRu = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName() == TEXT("ru");
+  if (bRu) {
+    if (Entry.bIsCoop) return FString::Printf(TEXT("2–%d · Кооп"), Entry.MaxPlayers);
+    return Entry.MaxPlayers <= 2 ? TEXT("2") : FString::Printf(TEXT("2–%d"), Entry.MaxPlayers);
+  }
   if (Entry.bIsCoop) return FString::Printf(TEXT("%dP · CO-OP"), Entry.MaxPlayers);
   return FString::Printf(TEXT("%dP"), Entry.MaxPlayers);
 }
 
 FString BoardMetaText(const FBoardCatalogEntry& Entry) {
+  const bool bRu = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName() == TEXT("ru");
   TArray<FString> Parts;
-  if (!Entry.Wave.IsEmpty()) Parts.Add(Entry.Wave);
   if (!Entry.Category.IsEmpty()) Parts.Add(Entry.Category);
-  Parts.Add(BoardBadgeText(Entry));
+  if (bRu) {
+    Parts.Add(Entry.bIsCoop ? FString::Printf(TEXT("до %d · Кооп"), Entry.MaxPlayers)
+                            : FString::Printf(TEXT("до %d игр."), Entry.MaxPlayers));
+  } else {
+    Parts.Add(BoardBadgeText(Entry));
+  }
+  // Highlight signature special board mechanics so players know what makes each of the 29 arenas unique.
+  const FString& K = Entry.Key;
+  if (K == TEXT("baskerville_manor") || K == TEXT("king_solomons_mine") || K == TEXT("kaer_morhen") ||
+      K == TEXT("soho") || K == TEXT("streets_of_novigrad")) {
+    Parts.Add(bRu ? TEXT("Тайные ходы") : TEXT("Secret Passages"));
+  } else if (K == TEXT("heorot")) {
+    Parts.Add(bRu ? TEXT("Двери") : TEXT("Doors"));
+  } else if (K == TEXT("hanging_gardens")) {
+    Parts.Add(bRu ? TEXT("Возвышенности +1") : TEXT("High Ground +1"));
+  } else if (K == TEXT("santas_workshop")) {
+    Parts.Add(bRu ? TEXT("Конвейер") : TEXT("Conveyor"));
+  } else if (K == TEXT("t_rex_paddock")) {
+    Parts.Add(bRu ? TEXT("Большой боец") : TEXT("Large Fighter"));
+  } else if (K == TEXT("raptor_paddock")) {
+    Parts.Add(bRu ? TEXT("Односторонние переходы") : TEXT("One-Way Drops"));
+  } else if (K == TEXT("hells_kitchen") || K == TEXT("helicarrier") || K == TEXT("navy_pier") ||
+             K == TEXT("sanctum_sanctorum") || K == TEXT("the_raft")) {
+    Parts.Add(bRu ? TEXT("Жетоны предметов") : TEXT("Item Tokens"));
+  } else if (Entry.bIsCoop) {
+    Parts.Add(bRu ? TEXT("Кооп-арена") : TEXT("Co-op Arena"));
+  }
   return FString::Join(Parts, TEXT(" · "));
 }
 
@@ -792,6 +823,13 @@ void UUmScreenLobby::Layout() {
   constexpr float Gap = 8.0f;
   int32 Available = 0;
   for (const bool bAvailable : BoardAvailable) Available += bAvailable ? 1 : 0;
+  if (BoardLabel && Available > 5) {
+    const bool bRu = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName() != TEXT("en");
+    const FString Base = UmLbS(TEXT("screens.lobby.create.board")).ToString();
+    BoardLabel->SetText(FText::FromString(
+        bRu ? FString::Printf(TEXT("%s · %d арен (прокрутите список)"), *Base, Available)
+            : FString::Printf(TEXT("%s · %d arenas (scroll)"), *Base, Available)));
+  }
   P(BoardChips, Cr.X + 16.0f, TilesY, Iw, TilesH);
   const bool bScrollGrid = Available > 5;
   const int32 ColCount = bScrollGrid ? (bClassS ? 2 : 3) : (Available >= 4 && TilesH >= 180.0f ? (Available + 1) / 2 : FMath::Max(1, Available));

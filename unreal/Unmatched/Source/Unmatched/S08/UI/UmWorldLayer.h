@@ -51,6 +51,7 @@ struct UNMATCHED_API FUmWorldPlateModel {
   FText Role;
   FText Side;
   FText Hp;
+  FText Ability;
   uint8 TeamSlot = 0;
   bool bTarget = false;
 };
@@ -71,6 +72,13 @@ inline constexpr float PlateHSu = 144.0f;
  *  8 + row 24 + 10 = 108 su, 2 su spare) - no empty lower part; the chip row (8 + 26) makes the 144 of HB-44. */
 inline constexpr float PlateHNoTargetSu = 110.0f;
 inline float PlateHeightSu(bool bTarget) { return bTarget ? PlateHSu : PlateHNoTargetSu; }
+inline float PlateHeightSu(bool bTarget, const FText& Ability) {
+  const float Base = PlateHeightSu(bTarget);
+  if (Ability.IsEmpty()) return Base;
+  const int32 Len = Ability.ToString().Len();
+  const int32 Lines = FMath::Clamp(FMath::CeilToInt(static_cast<float>(Len) / 24.0f), 1, 10);
+  return Base + 16.0f + Lines * 18.5f;
+}
 inline constexpr float PlatePadSu = 16.0f;
 /** -S08SlateHud=tag / =plate are the rollbacks; anything else draws the H12 look. */
 UNMATCHED_API bool TagV2();
@@ -170,6 +178,7 @@ class UNMATCHED_API UUmWorldPlate : public UUserWidget {
   UPROPERTY() TObjectPtr<UTextBlock> SideLabel;
   UPROPERTY() TObjectPtr<UBorder> TargetChip;
   UPROPERTY() TObjectPtr<UTextBlock> TargetLabel;
+  UPROPERTY() TObjectPtr<UTextBlock> AbilityLabel;
 
  protected:
   virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;

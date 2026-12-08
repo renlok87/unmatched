@@ -112,6 +112,36 @@ FS08MoveDraftView Finish(const FS08BoardModel& Board, const TArray<FS08BoardFigh
   View.Revision = ViewHash(View);
   return View;
 }
+
+TArray<FIntPoint> ComputeThreatSpaces(const FS08BoardModel& Board, const FS08BoardFighter& Fighter) {
+  TArray<FIntPoint> Out;
+  if (!Fighter.IsAlive() || !Board.IsBoardSpace(Fighter.X, Fighter.Y)) return Out;
+  const FIntPoint Origin(Fighter.X, Fighter.Y);
+  TSet<uint64> Seen;
+  for (const FIntPoint& N : Board.Neighbours(Origin)) {
+    if (!Board.IsBoardSpace(N.X, N.Y)) continue;
+    const uint64 K = FS08BoardModel::CellKey(N.X, N.Y);
+    if (!Seen.Contains(K)) {
+      Seen.Add(K);
+      Out.Add(N);
+    }
+  }
+  if (Fighter.AttackType.Equals(TEXT("ranged"), ESearchCase::IgnoreCase)) {
+    for (int32 Y = 0; Y < Board.Height; ++Y) {
+      for (int32 X = 0; X < Board.Width; ++X) {
+        if ((X == Origin.X && Y == Origin.Y) || !Board.IsBoardSpace(X, Y)) continue;
+        const FIntPoint Cell(X, Y);
+        if (!Board.SharesZone(Origin, Cell)) continue;
+        const uint64 K = FS08BoardModel::CellKey(X, Y);
+        if (!Seen.Contains(K)) {
+          Seen.Add(K);
+          Out.Add(Cell);
+        }
+      }
+    }
+  }
+  return Out;
+}
 }  // namespace
 
 FS08MoveDraftView BuildDraftView(const FS08BoardModel& Board, const TArray<FS08BoardFighter>& Fighters,
@@ -223,6 +253,13 @@ FS08MoveDraftView BuildDraftView(const FS08BoardModel& Board, const TArray<FS08B
       }
     }
   }
+  // Enemy hover threat range (highest outline priority: Threat > LastTo > LastFrom)
+  for (const FIntPoint& C : Input.ThreatSpaces) {
+    if (FS08PlateView* P = At(C)) {
+      Raise(P->Outline, ES08OutlineState::Threat);
+      P->OutlineColor = ES08PlateColor::Error;
+    }
+  }
   if (FS08PlateView* P = At(Input.Hover)) P->Flags |= S08PlateFlags::Hover;
   FS08MoveDraftView View = Finish(Board, Fighters, Input.bLeaderPips, Spaces, Input.Source);
   View.Hover = Input.Hover;
@@ -249,6 +286,36 @@ FS08MoveDraftView BuildDraftView(const FS08BoardModel& Board, const TArray<FS08B
   }
   View.Revision = ViewHash(View);
   return View;
+}
+
+TArray<FIntPoint> ComputeThreatSpaces(const FS08BoardModel& Board, const FS08BoardFighter& Fighter) {
+  TArray<FIntPoint> Out;
+  if (!Fighter.IsAlive() || !Board.IsBoardSpace(Fighter.X, Fighter.Y)) return Out;
+  const FIntPoint Origin(Fighter.X, Fighter.Y);
+  TSet<uint64> Seen;
+  for (const FIntPoint& N : Board.Neighbours(Origin)) {
+    if (!Board.IsBoardSpace(N.X, N.Y)) continue;
+    const uint64 K = FS08BoardModel::CellKey(N.X, N.Y);
+    if (!Seen.Contains(K)) {
+      Seen.Add(K);
+      Out.Add(N);
+    }
+  }
+  if (Fighter.AttackType.Equals(TEXT("ranged"), ESearchCase::IgnoreCase)) {
+    for (int32 Y = 0; Y < Board.Height; ++Y) {
+      for (int32 X = 0; X < Board.Width; ++X) {
+        if ((X == Origin.X && Y == Origin.Y) || !Board.IsBoardSpace(X, Y)) continue;
+        const FIntPoint Cell(X, Y);
+        if (!Board.SharesZone(Origin, Cell)) continue;
+        const uint64 K = FS08BoardModel::CellKey(X, Y);
+        if (!Seen.Contains(K)) {
+          Seen.Add(K);
+          Out.Add(Cell);
+        }
+      }
+    }
+  }
+  return Out;
 }
 
 FS08MoveDraftView ViewFromReachable(const FS08BoardModel& Board, const TArray<FS08BoardFighter>& Fighters,
@@ -535,9 +602,12 @@ int32 US08MoveHighlightComponent::ApplyView(const FS08MoveDraftView& InView) {
       // 2026-10-21 playtest F5b: CHOOSE_SPACE step 2 keeps its step 1 space (the anchor, a V-04 destination ring) next
       // to the V-12 rings of its neighbours - the area is the two spaces together (no order glyph: stripped below)
       const bool bSpaceRing = P.Ring == ES08RingState::PendingPlace || P.Ring == ES08RingState::Destination;
-      if (P.Ring != ES08RingState::Candidate && !(bSpaceChoice && bSpaceRing)) continue;
+      const bool bThreat = P.Outline == ES08OutlineState::Threat;
+      const bool bKeepRing = P.Ring == ES08RingState::Candidate || (bSpaceChoice && bSpaceRing);
+      if (!bKeepRing && !bThreat) continue;
       FS08PlateView C = P;
-      C.Outline = ES08OutlineState::None;
+      if (!bKeepRing) C.Ring = ES08RingState::None;
+      if (!bThreat) C.Outline = ES08OutlineState::None;
       C.bPathDot = false;
       C.Glyph = ES08GlyphState::None;
       C.Steps = C.Chip = C.Order = 0;
@@ -639,6 +709,14 @@ int32 US08MoveHighlightComponent::ApplyView(const FS08MoveDraftView& InView) {
         switch (Channel) {
           case EChannel::Fill:
           case EChannel::Ring:
+            if (Channel == EChannel::Ring && P->Ring == ES08RingState::None && P->Outline == ES08OutlineState::Threat) {
+              // Render enemy hover threat range using M_UM_MovePlate's keylined crimson dashed danger ring.
+              State = static_cast<uint8>(ES08RingState::Conflict);
+              Color = ES08PlateColor::Error;
+              bShow = true;
+              Z = Style.ZRing;
+              break;
+            }
             State = static_cast<uint8>(P->Ring);
             if (P->Ring == ES08RingState::Conflict) Color = ES08PlateColor::Error;
             // VS-6 FX-08 (ВР-27): «choose this» on the field is board.choice (-S08ChoiceLegacy: the plate colour)

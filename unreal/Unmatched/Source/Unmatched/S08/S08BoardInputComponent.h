@@ -29,6 +29,8 @@ struct FS08BoardCameraTickContext {
   bool bGameplayCameraOpen = false;
   bool bViewportHasFocus = false;
   bool bCursorOverHud = false;
+  bool bBench = false;
+  bool bReducedMotion = false;
   uint64 CombatSkipFrame = MAX_uint64;
 };
 
@@ -64,6 +66,15 @@ public:
   /** Applies Space return-to-overview and emits INPUT/CAMERA trace lines. */
   void ApplySpace(ES08InputSource Source);
 
+  /** Triggers a brief damped camera impact shake (suppressed in -Bench / ReducedMotion). */
+  void TriggerImpactShake(float AmplitudeUU, float DurationSeconds, const FVector2D& ImpulseDir2D = FVector2D(1.0f, 0.0f));
+
+  /** Pure damped harmonic shake evaluator (exposed for automation tests). */
+  static FVector EvalCameraShake(float ElapsedS, float DurationS, float AmplitudeUU, const FVector2D& Dir2D);
+
+  /** Current smooth board pan offset in world XY (uu); zero at rest / after Space. */
+  FVector GetPanOffsetUU() const { return CurrentPanUU; }
+
   /** Checks S08Motion::MoveSkipKeys() and jumps moving figures to final pose; returns true when skipped. */
   bool TryMoveSkip(UWorld* World, AS08BoardActor* BoardActor, bool bCanSkip, FKey& OutPressedKey,
                    int32& OutSkippedCount) const;
@@ -73,4 +84,14 @@ public:
   FS09MoveInput MoveInput;
   FIntPoint MoveHoverCell = FIntPoint(-1, -1);
   uint32 MovePlatesKey = 0;
+
+ private:
+  FVector TargetPanUU = FVector::ZeroVector;
+  FVector CurrentPanUU = FVector::ZeroVector;
+  bool bMiddleDragging = false;
+  FVector2D LastDragMouse = FVector2D::ZeroVector;
+  float ShakeElapsedS = 0.0f;
+  float ShakeDurationS = 0.0f;
+  float ShakeAmplitudeUU = 0.0f;
+  FVector2D ShakeDir2D = FVector2D(1.0f, 0.0f);
 };

@@ -10,6 +10,7 @@
 #include "UI/UmHudHand.h"
 #include "UI/UmHudRoot.h"
 #include "UI/UmScreenInspect.h"
+#include "UI/UmWorldLayer.h"
 #include "Widgets/Layout/SBorder.h"
 
 void AS08FlowGameMode::BuildUmDecks() {
@@ -77,11 +78,11 @@ void AS08FlowGameMode::RefreshUmDecks() {
   In.Own = Hud.ViewerPanel();
   In.Opp = Hud.OpponentPanel();
   if (In.Own) {
-    In.OwnHero = PlayerHeroName(In.Own->PlayerId);
+    In.OwnHero = UmWorldLayer::DisplayNameOf(PlayerHeroName(In.Own->PlayerId));
     In.OwnSlug = S08UmHudInternal::DeckHeroSlug(MatchState.Fighters, In.Own->PlayerId);
   }
   if (In.Opp) {
-    In.OppHero = PlayerHeroName(In.Opp->PlayerId);
+    In.OppHero = UmWorldLayer::DisplayNameOf(PlayerHeroName(In.Opp->PlayerId));
     In.OppSlug = S08UmHudInternal::DeckHeroSlug(MatchState.Fighters, In.Opp->PlayerId);
   }
   In.Lists = &DeckLists;

@@ -1,11 +1,14 @@
 // Combat result tracking, DE-018 combat staging, combat edge/outcome HUD, and combat/scheme commands.
 #include "S08FlowGameMode.h"
 #include "S08BoardActor.h"
+#include "S08FighterActor.h"
 #include "S08HeroesV2.h"
 #include "S08IconMotion.h"
 #include "S08AnimatedIconWidget.h"
 #include "S08TraceLog.h"
+#include "S08BoardInputComponent.h"
 #include "UI/UmCardMedia.h"
+#include "UI/UmWorldDamage.h"
 #include "../S09/S09CombatEffectLog.h"
 #include "Blueprint/UserWidget.h"
 #include "Dom/JsonValue.h"
@@ -150,8 +153,42 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
   {
     const FS08BoardFighter* Attacker = NewFighters.FindByPredicate(
         [&PrevCombat](const FS08BoardFighter& F) { return F.Id == PrevCombat.AttackerId; });
+    FS09LastCombat CombatLog;
+    const bool bOwnCombatLog =
+        FS09LastCombat::Read(Snapshot, CombatLog) &&
+        CombatLog.Matches(Baseline.SequenceNumber, Snapshot.SequenceNumber, PrevCombat.AttackerId,
+                          PrevCombat.TargetFighterId);
+    const FS09CombatReveal LogReveal =
+        FS09CombatReveal::Derive(PrevCombat, Attacker ? Attacker->OwnerId : FString(), Baseline.DiscardPiles,
+                                 Snapshot.DiscardPiles, bOwnCombatLog ? &CombatLog : nullptr);
+    const bool bRu = UmCardMedia::PreferredLang() != TEXT("en");
+    const FString CardTitle = LogReveal.bAttackKnown
+                                  ? (bRu && !LogReveal.Attack.NameRu.IsEmpty() ? LogReveal.Attack.NameRu : LogReveal.Attack.Name)
+                                  : FString();
+    const FString CardId = LogReveal.bAttackKnown ? LogReveal.Attack.CardId : FString();
+    const int32 FinalAtk = bOwnCombatLog && CombatLog.FinalAttack >= 0 ? CombatLog.FinalAttack : LogReveal.AttackValue;
+    const int32 FinalDef = bOwnCombatLog && CombatLog.FinalDefense >= 0 ? CombatLog.FinalDefense : LogReveal.DefenseValue;
     UmHudLogCombat(PrevCombat.AttackerId, Attacker ? Attacker->OwnerId : FString(), PrevCombat.TargetFighterId, Damage,
-                   Snapshot.SequenceNumber);
+                   Snapshot.SequenceNumber, CardTitle, CardId, FinalAtk, FinalDef);
+    // Record live match telemetry for the Game Over statistics strip.
+    const FString CurrentGameId = Flow.IsValid() ? Flow->GetRoom().GameId : FString();
+    MatchStats.ResetFor(CurrentGameId);
+    if (!ViewerId.IsEmpty() && Damage >= 0) {
+      const bool bViewerAtk = Attacker && Attacker->OwnerId == ViewerId;
+      const bool bViewerDef = Target && Target->OwnerId == ViewerId;
+      if (bViewerAtk || bViewerDef) {
+        ++MatchStats.CombatsTotal;
+        if (bViewerAtk) {
+          MatchStats.DamageDealt += Damage;
+          if (Damage > MatchStats.MaxHit) MatchStats.MaxHit = Damage;
+          if (Damage > 0) ++MatchStats.CombatsWon;
+        }
+        if (bViewerDef) {
+          MatchStats.DamageTaken += Damage;
+          if (Damage == 0) ++MatchStats.CombatsWon;
+        }
+      }
+    }
   }
   // DE-018: the result is applied; its presentation is the combat staging (a reconnect without the opening HP has
   // no known damage and no staging: the snapshot shows the final state, CUE on_reconnect = skip).
@@ -399,6 +436,17 @@ void AS08FlowGameMode::RunCombatEvents(const TArray<FS09CombatStageEvent>& Event
     AudioOnCombatEvent(Event);  // AU-S4: flips, effect bells, slam, lunge whoosh, block, combat end
     FiguresOnCombatEvent(Event);  // AN-24 / AN-25 (ВР-06): face, the deferred snap, the no-clip return
     S08FxAbilityOnCombatEvent(Event);  // VS-6 FX-28 / FX-32: Arthur's boost - CUE-014 + the arc at the flip
+    const bool bAllowKinetic = !bBench && !S08IconMotion::IsReducedMotion() && CombatSpeedMul() > 0.0f;
+    auto AttackWorldDir = [this, &In]() -> FVector {
+      if (!BoardActor) return FVector(1.0f, 0.0f, 0.0f);
+      const AS08FighterActor* A = BoardActor->FindFighterActor(In.AttackerId);
+      const AS08FighterActor* T = BoardActor->FindFighterActor(In.TargetId);
+      if (A && T) {
+        const FVector D = (T->GetActorLocation() - A->GetActorLocation()).GetSafeNormal2D();
+        if (!D.IsNearlyZero()) return D;
+      }
+      return FVector(1.0f, 0.0f, 0.0f);
+    };
     switch (Event.Type) {
       case ES09CombatEvent::Lunge:
         // CUE-011 intro: the attacker's LungeAttack after the slam + the pause "score" (01 F-03). DE-025 (SD-49): at
@@ -406,10 +454,25 @@ void AS08FlowGameMode::RunCombatEvents(const TArray<FS09CombatStageEvent>& Event
         if (BoardActor && MatchPresentation->CombatStage.LungePlayRate() > 0.0f) {
           BoardActor->NotifyFighterAnimEvent(In.AttackerId, S08HeroesV2::EEvent::Attack, In.Seq,
                                              MatchPresentation->CombatStage.LungePlayRate());
+          if (bAllowKinetic) {
+            BoardActor->PlayFighterKineticImpulse(In.AttackerId, AttackWorldDir(), 10.0f, 0.18f);
+          }
         }
         break;
       case ES09CombatEvent::HitReact:
         PresentHit(In.TargetId, In.Seq, MatchPresentation->CombatStage.GetHitTintMs(), Event.AtMs);
+        if (bAllowKinetic) {
+          const FVector Dir = AttackWorldDir();
+          if (BoardActor) {
+            const float RecoilUU = (In.bLethal || In.Damage >= 5) ? 26.0f : (In.Damage >= 3 ? 20.0f : 13.0f);
+            BoardActor->PlayFighterKineticImpulse(In.TargetId, Dir, RecoilUU, 0.26f);
+          }
+          if (BoardInput) {
+            const float ShakeAmp = (In.bLethal || In.Damage >= 5) ? 18.0f : (In.Damage >= 3 ? 11.0f : 5.0f);
+            const float ShakeDur = (In.bLethal || In.Damage >= 5) ? 0.40f : (In.Damage >= 3 ? 0.28f : 0.18f);
+            BoardInput->TriggerImpactShake(ShakeAmp, ShakeDur, FVector2D(Dir.X, Dir.Y));
+          }
+        }
         break;
       case ES09CombatEvent::Minus:
         PresentDamageNumber(In.TargetId, In.Damage, In.Seq, MatchPresentation->CombatStage.MinusLifeMs() / 1000.0f);
@@ -426,6 +489,18 @@ void AS08FlowGameMode::RunCombatEvents(const TArray<FS09CombatStageEvent>& Event
         break;
       case ES09CombatEvent::Block:
         S08FxBlock(In.TargetId, In.Seq);  // VS-6 F2 FX-23 (ВР-FX05): damage 0 - the cream rim of the target only
+        if (BoardActor) {
+          BoardActor->NotifyFighterAnimEvent(In.TargetId, S08HeroesV2::EEvent::Blocked, In.Seq, 1.0f);
+          if (!bBench) {
+            BoardActor->ShowDamageNumber(In.TargetId, UmWorldDamage::BlockSentinel, In.Seq,
+                                         MatchPresentation->CombatStage.MinusLifeMs() / 1000.0f);
+          }
+          if (bAllowKinetic) {
+            const FVector Dir = AttackWorldDir();
+            BoardActor->PlayFighterKineticImpulse(In.TargetId, Dir, 5.0f, 0.13f);
+            if (BoardInput) BoardInput->TriggerImpactShake(3.5f, 0.14f, FVector2D(Dir.X, Dir.Y));
+          }
+        }
         break;
       case ES09CombatEvent::End:
         S08FxCombatEnd(In.Seq);  // VS-6 F2 FX-25 (ВР-FX13): the heal of this combat shows at its end

@@ -51,6 +51,12 @@ static const TCHAR* SelectHeroMutation =
     TEXT(" id code status mode hostId boardId")
     TEXT(" players { userId username heroId isReady seatOrder } } }");
 
+static const TCHAR* SelectAiHeroMutation =
+    TEXT("mutation SA($gameId: String!, $heroId: String!) {")
+    TEXT(" selectAiHero(gameId: $gameId, heroId: $heroId) {")
+    TEXT(" id code status mode hostId boardId")
+    TEXT(" players { userId username heroId isReady seatOrder } } }");
+
 static const TCHAR* SelectBoardMutation =
     TEXT("mutation B($gameId: String!, $boardId: String!) {")
     TEXT(" selectBoard(gameId: $gameId, boardId: $boardId) {")
@@ -548,6 +554,30 @@ void FS08FlowController::SelectHero(const FString& HeroId) {
         HandleRoomResponse(Data, TEXT("selectHero"));
       };
 SendHttp(SelectHeroMutation, Variables, MoveTemp(OnDone));
+}
+
+void FS08FlowController::SelectAiHero(const FString& HeroId) {
+  TSharedRef<FJsonObject> Variables = MakeShared<FJsonObject>();
+  Variables->SetStringField(TEXT("gameId"), Room.GameId);
+  Variables->SetStringField(TEXT("heroId"), HeroId);
+  const FString GameId = Room.GameId;
+  const int32 Gen = MatchGeneration;
+  FS08GraphqlClient::FResult OnDone =
+      [this, GameId, Gen](bool bOk, const TArray<FS08GraphQLError>& Errors,
+                          TSharedPtr<FJsonObject> Data, const FString&) {
+        if (!IsSameMatchRequest(GameId, Gen)) {
+          Trace(FString::Printf(TEXT("SELECT-AI stale answer room=%s ignored"), *GameId));
+          return;
+        }
+        if (!bOk) {
+          Trace(TEXT("SELECT-AI failed: ") + (Errors.Num() ? Errors[0].Message : TEXT("?")));
+          OnFlowError.Broadcast(Errors.Num() ? Errors[0]
+                                             : FS08GraphQLError{TEXT("TRANSPORT"), TEXT("selectAiHero failed"), FString()});
+          return;
+        }
+        HandleRoomResponse(Data, TEXT("selectAiHero"));
+      };
+  SendHttp(SelectAiHeroMutation, Variables, MoveTemp(OnDone));
 }
 
 void FS08FlowController::SelectBoard(const FString& BoardId) {

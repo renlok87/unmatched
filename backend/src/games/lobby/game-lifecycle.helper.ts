@@ -18,6 +18,7 @@ import {
   hasApprovedBoardTopology,
   isSohoTestBoardDisabled,
 } from '../default-board';
+import { UE5_READY_HERO_NAME_SET } from '../../content/hero-tier';
 
 /* eslint-disable @typescript-eslint/no-unsafe-enum-comparison */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
@@ -86,13 +87,18 @@ export class GameLifecycleHelper {
       }
     }
 
-    if (game.mode === GameMode.VS_AI && !game.opponentId) {
-      await this.setupAiOpponent(gameId);
-      game = await this.host.prisma.game.findUnique({
-        where: { id: gameId },
-        include: { players: true },
-      });
-      if (!game) throw new NotFoundException('Игра не найдена');
+    if (game.mode === GameMode.VS_AI) {
+      const aiNeedsSetup =
+        !game.opponentId ||
+        game.players.some((p) => p.userId === game.opponentId && !p.heroId);
+      if (aiNeedsSetup) {
+        await this.setupAiOpponent(gameId);
+        game = await this.host.prisma.game.findUnique({
+          where: { id: gameId },
+          include: { players: true },
+        });
+        if (!game) throw new NotFoundException('Игра не найдена');
+      }
     }
 
     if (game.mode !== GameMode.VS_AI && !game.opponentId) {
@@ -209,14 +215,90 @@ export class GameLifecycleHelper {
     return ai.id;
   }
 
+  /** Позволяет хосту в VS_AI комнате выбрать героя ИИ заранее (heroId или 'random' из 36 UE5_READY). */
+  async selectAiHero(gameId: string, userId: string, heroId: string): Promise<GameResponse> {
+    const game = await this.host.prisma.game.findUnique({
+      where: { id: gameId },
+      include: { players: true },
+    });
+    if (!game) throw new NotFoundException('Игра не найдена');
+    if (game.mode !== GameMode.VS_AI) {
+      throw new BadRequestException('Выбор героя ИИ доступен только в режиме Против ИИ');
+    }
+    if (game.status !== GameStatus.LOBBY) {
+      throw new BadRequestException('Героя ИИ можно выбрать только в лобби');
+    }
+    if (game.hostId !== userId) {
+      throw new ForbiddenException('Героя ИИ выбирает хост');
+    }
+
+    const aiUserId = await this.getAiUserId();
+    const hostPlayer = game.players.find((p) => p.userId === userId);
+    let chosenHeroId = heroId;
+
+    if (heroId === 'random') {
+      const allHeroes = await this.host.prisma.hero.findMany({
+        where: { cards: { some: {} } },
+        select: { id: true, name: true },
+      });
+      const currentAiHero = game.players.find((p) => p.userId === aiUserId)?.heroId;
+      const ue5Pool = allHeroes.filter(
+        (h) => UE5_READY_HERO_NAME_SET.has(h.name) && h.id !== hostPlayer?.heroId,
+      );
+      const freshPool = ue5Pool.filter((h) => h.id !== currentAiHero);
+      const pool = freshPool.length > 0 ? freshPool : ue5Pool.length > 0 ? ue5Pool : allHeroes.filter((h) => h.id !== hostPlayer?.heroId);
+      if (pool.length === 0) {
+        throw new BadRequestException('Нет доступных героев для ИИ-оппонента');
+      }
+      chosenHeroId = pool[Math.floor(Math.random() * pool.length)].id;
+    } else {
+      const hero = await this.host.prisma.hero.findUnique({
+        where: { id: heroId },
+        select: { id: true },
+      });
+      if (!hero) {
+        throw new BadRequestException(`Герой ${heroId} не найден`);
+      }
+      if (hostPlayer?.heroId && hostPlayer.heroId === heroId) {
+        throw new BadRequestException('ИИ не может играть тем же героем, что и вы');
+      }
+    }
+
+    await this.host.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "Game" WHERE id = ${gameId} FOR UPDATE`;
+      const locked = await tx.game.findUnique({
+        where: { id: gameId },
+        select: { status: true, mode: true },
+      });
+      if (!locked || locked.status !== GameStatus.LOBBY || locked.mode !== GameMode.VS_AI) {
+        throw new BadRequestException('Героя ИИ можно выбрать только в лобби Против ИИ');
+      }
+      await tx.game.update({ where: { id: gameId }, data: { opponentId: aiUserId } });
+      const existingAi = await tx.gamePlayer.findFirst({ where: { gameId, userId: aiUserId } });
+      if (existingAi) {
+        await tx.gamePlayer.update({
+          where: { id: existingAi.id },
+          data: { heroId: chosenHeroId, isReady: true },
+        });
+      } else {
+        await tx.gamePlayer.create({
+          data: { gameId, userId: aiUserId, heroId: chosenHeroId, seatOrder: 1, isReady: true },
+        });
+      }
+    });
+
+    await this.host.invalidateGameCache(gameId);
+    return await this.host.getGame(gameId, true);
+  }
+
   private async setupAiOpponent(gameId: string): Promise<void> {
     const aiUserId = await this.getAiUserId();
 
     const existing = await this.host.prisma.gamePlayer.findFirst({
       where: { gameId, userId: aiUserId },
-      select: { id: true },
+      select: { id: true, heroId: true },
     });
-    if (existing) return;
+    if (existing?.heroId) return;
 
     const [allHeroes, seated] = await Promise.all([
       this.host.prisma.hero.findMany({
@@ -244,9 +326,16 @@ export class GameLifecycleHelper {
 
     await this.host.prisma.$transaction(async (tx) => {
       await tx.game.update({ where: { id: gameId }, data: { opponentId: aiUserId } });
-      await tx.gamePlayer.create({
-        data: { gameId, userId: aiUserId, heroId, seatOrder: 1, isReady: true },
-      });
+      if (existing) {
+        await tx.gamePlayer.update({
+          where: { id: existing.id },
+          data: { heroId, isReady: true },
+        });
+      } else {
+        await tx.gamePlayer.create({
+          data: { gameId, userId: aiUserId, heroId, seatOrder: 1, isReady: true },
+        });
+      }
     });
 
     this.host.logger.log(`VS_AI: бот добавлен в игру ${gameId} (hero ${heroId})`);

@@ -382,6 +382,8 @@ public:
   void JoinRoomByCode(const FString& Code);
   // ---- ROOM ----
   void SelectHero(const FString& HeroId);
+  /** VS_AI: host picks an explicit hero or "random" (from the 36 UE5_READY pool) for the AI opponent. */
+  void SelectAiHero(const FString& HeroId);
   /** SEL step 2 (docs/game-design/select-screens/02-DESIGN.md §2): the host changes the room board (selectBoard). */
   void SelectBoard(const FString& BoardId);
   void ToggleReady();

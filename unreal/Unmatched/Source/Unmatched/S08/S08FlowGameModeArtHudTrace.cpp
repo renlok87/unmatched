@@ -183,6 +183,24 @@ void AS08FlowGameMode::UpdateHover() {
                                      Id.IsEmpty() ? TEXT("none") : *Id));
     S08FxHoverChanged(Id, Prev);  // Z-2 FX-06: the CUE-001 rim follows the hovered figure
   }
+  // Track the board space under the cursor for live maneuver path preview & hover plate accents.
+  if (BoardInput && !bBenchMoveDraft) {
+    FIntPoint NextHoverCell(-1, -1);
+    if (!CursorOverHud() && !HasModalInput() && !ArtView.IsValid() && !Hud.bGameOver) {
+      FVector RayOrigin = FVector::ZeroVector;
+      FVector RayDir = FVector::ZeroVector;
+      if (PC->DeprojectScreenPositionToWorld(X, Y, RayOrigin, RayDir) && !FMath::IsNearlyZero(RayDir.Z)) {
+        const double T = -RayOrigin.Z / RayDir.Z;
+        if (T > 0.0) {
+          int32 CX = -1, CY = -1;
+          if (BoardActor->WorldToCell(RayOrigin + RayDir * T, CX, CY)) {
+            NextHoverCell = FIntPoint(CX, CY);
+          }
+        }
+      }
+    }
+    BoardInput->MoveHoverCell = NextHoverCell;
+  }
   // 29-Map Interactive Diorama Hotspots: lightweight off-board hover cue (+8% light pulse on entry, throttled).
   if (Id.IsEmpty() && !CursorOverHud() && !HasModalInput() && !ArtView.IsValid() && !Hud.bGameOver &&
       BoardActor->GetDioramaHotspotCount() > 0) {

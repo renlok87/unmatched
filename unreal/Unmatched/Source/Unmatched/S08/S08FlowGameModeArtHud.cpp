@@ -502,8 +502,9 @@ void AS08FlowGameMode::UpdatePlate(bool bActive) {
   const ES08TeamSlot PlateLook =
       S08TeamLook(PlateTeam, bOwn, static_cast<ES08TeamColorMode>(ArtHud.TeamColorMode));
   const bool bPlateTarget = Fighter->Id == TargetId || Fighter->Id == CommandUi.AttackTargetId;  // VS-4 HB-46 «ЦЕЛЬ»
-  const FString ContentKey = FString::Printf(TEXT("%s|%s|%d|%d|%d|%s|%d|%d"), *Fighter->Id, *Fighter->Label,
-                                             Fighter->Health, Fighter->MaxHealth, bOwn ? 1 : 0, *PlateStatusLine,
+  const int32 MovePts = FS08BoardModel::FighterMovement(*Fighter);
+  const FString ContentKey = FString::Printf(TEXT("%s|%s|%d|%d|%d|%d|%s|%d|%d"), *Fighter->Id, *Fighter->Label,
+                                             Fighter->Health, Fighter->MaxHealth, MovePts, bOwn ? 1 : 0, *PlateStatusLine,
                                              static_cast<int32>(PlateLook), bPlateTarget ? 1 : 0);
   if (ContentKey != ArtHud.PlateContentKey) {
     ArtHud.PlateContentKey = ContentKey;
@@ -522,7 +523,16 @@ void AS08FlowGameMode::UpdatePlate(bool bActive) {
     });
     const bool bRussianUi = UmCardMedia::PreferredLang() != TEXT("en");
     const FString Status = UmText::HeroStatusText(Resource ? *Resource : Stance, bRussianUi);
+    if (!bBench && MovePts > 0) {
+      const FString MoveStr =
+          bRussianUi ? FString::Printf(TEXT(" · Ход %d"), MovePts) : FString::Printf(TEXT(" · Move %d"), MovePts);
+      Texts.Role = FText::FromString(Texts.Role.ToString() + MoveStr);
+    }
     if (!Status.IsEmpty()) Texts.Role = FText::FromString(Texts.Role.ToString() + TEXT(" · ") + Status);
+    if (!bBench && Fighter->bIsHero) {
+      const FString Ability = UmWorldLayer::AbilityTextOf(Fighter->Name);
+      if (!Ability.IsEmpty()) Texts.Ability = FText::FromString(UmText::SanitizeDisplayGlyphs(Ability, bRussianUi));
+    }
     for (const TSharedPtr<IS08ArtPlateView>& View : ArtHud.PlateViews) View->ApplyTexts(Texts);
     FS08Trace::Write(FString::Printf(
         TEXT("HUD plate content fighter=%s name=%s hp=%d/%d team=%s statuses=%s teamSlot=%s look=%s shape=%s chip=%s"),

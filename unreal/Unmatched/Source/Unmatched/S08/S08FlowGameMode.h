@@ -772,6 +772,35 @@ private:
   // push + HTTP refetch of one state) must not absorb the freshly drawn
   // card into the baseline or the *new* marker dies before the boost pick.
   int32 PreviousHandSeq = 0;
+  /** Lightweight per-match viewer combat telemetry shown on the Game Over summary strip. */
+  struct FS08MatchStats {
+    FString GameId;
+    int32 DamageDealt = 0;
+    int32 DamageTaken = 0;
+    int32 MaxHit = 0;
+    int32 CombatsTotal = 0;
+    int32 CombatsWon = 0;
+    int32 HealingDone = 0;
+    void ResetFor(const FString& InGameId) {
+      if (InGameId == GameId) return;
+      GameId = InGameId;
+      DamageDealt = DamageTaken = MaxHit = CombatsTotal = CombatsWon = HealingDone = 0;
+    }
+    FString FormatSummary(bool bRu) const {
+      if (CombatsTotal <= 0 && DamageDealt <= 0 && DamageTaken <= 0 && HealingDone <= 0) return FString();
+      TArray<FString> Parts;
+      Parts.Add(bRu ? FString::Printf(TEXT("Урон: %d"), DamageDealt) : FString::Printf(TEXT("Damage: %d"), DamageDealt));
+      if (MaxHit > 0) Parts.Add(bRu ? FString::Printf(TEXT("Макс. удар: %d"), MaxHit) : FString::Printf(TEXT("Max hit: %d"), MaxHit));
+      if (CombatsTotal > 0) {
+        Parts.Add(bRu ? FString::Printf(TEXT("Бои: %d/%d"), CombatsWon, CombatsTotal)
+                      : FString::Printf(TEXT("Combats: %d/%d"), CombatsWon, CombatsTotal));
+      }
+      if (DamageTaken > 0) Parts.Add(bRu ? FString::Printf(TEXT("Получено: %d"), DamageTaken) : FString::Printf(TEXT("Taken: %d"), DamageTaken));
+      if (HealingDone > 0) Parts.Add(bRu ? FString::Printf(TEXT("Лечение: +%d"), HealingDone) : FString::Printf(TEXT("Healed: +%d"), HealingDone));
+      return FString::Join(Parts, TEXT("  ·  "));
+    }
+  };
+  FS08MatchStats MatchStats;
   FS09CardView InspectedCard;
   bool bInspecting = false;
   int32 InspectedHandIndex = -1;
@@ -1384,7 +1413,9 @@ private:
   /** A revealed trail's line (TickOpponentView, after FS09EventFeed took it). */
   void UmHudLogTrail(const struct FS09LastMovement& Trail, const FString& CardName, const TArray<FString>& YourFighters);
   /** 2026-10-15 playtest: one journal row per closed combat («Король Артур → Медуза: урон 6», ms.log.attack). */
-  void UmHudLogCombat(const FString& AttackerId, const FString& AttackerOwnerId, const FString& TargetId, int32 Damage, int32 Seq);
+  void UmHudLogCombat(const FString& AttackerId, const FString& AttackerOwnerId, const FString& TargetId, int32 Damage,
+                      int32 Seq, const FString& AttackCardName = FString(), const FString& AttackCardId = FString(),
+                      int32 AttackVal = -1, int32 DefenseVal = -1);
   /** 2026-10-21 playtest F5c: the journal line of an area effect (lastEffect) - «Беспокойные духи: Гарпия 1 — урон 2». */
   void UmHudLogEffect(const struct FS09LastEffect& Area);
   /** ShowReason: the UMG toast of a keyed message (CUE-004 refusals, the skipped effect, ...). */

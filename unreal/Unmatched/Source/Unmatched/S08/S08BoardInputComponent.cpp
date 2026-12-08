@@ -31,6 +31,12 @@ void US08BoardInputComponent::ResetForMatchExit() {
   MoveInput = FS09MoveInput();
   MoveHoverCell = FIntPoint(-1, -1);
   MovePlatesKey = 0;
+  TargetPanUU = FVector::ZeroVector;
+  CurrentPanUU = FVector::ZeroVector;
+  bMiddleDragging = false;
+  ShakeElapsedS = 0.0f;
+  ShakeDurationS = 0.0f;
+  ShakeAmplitudeUU = 0.0f;
 }
 
 void US08BoardInputComponent::SetupCameraForBoard(AActor* OwnerActor, UWorld* World, AS08BoardActor* BoardActor,
@@ -60,6 +66,12 @@ void US08BoardInputComponent::SetupCameraForBoard(AActor* OwnerActor, UWorld* Wo
   CameraZoom.Config.ApplyCommandLine(FCommandLine::Get());
   CameraZoom.Config.Sanitize();
   CameraZoom.Reset(Distance, Fit);
+  TargetPanUU = FVector::ZeroVector;
+  CurrentPanUU = FVector::ZeroVector;
+  bMiddleDragging = false;
+  ShakeElapsedS = 0.0f;
+  ShakeDurationS = 0.0f;
+  ShakeAmplitudeUU = 0.0f;
 
   if (!BoardCamera) {
     FActorSpawnParameters Params;
@@ -102,6 +114,63 @@ void US08BoardInputComponent::UpdateBoardCamera(float DeltaSeconds, const FS08Bo
     }
   }
 
+  const FVector2D BoardHalf =
+      (Ctx.BoardModel && Ctx.BoardModel->bHasTopology)
+          ? (Ctx.BoardActor ? Ctx.BoardActor->GetBoardHalfExtentUU() : S08BoardHalfExtentUU(*Ctx.BoardModel))
+          : FVector2D(480.0f, 340.0f);
+  const FVector2D PanLimit(FMath::Max(120.0f, BoardHalf.X * 0.55f), FMath::Max(90.0f, BoardHalf.Y * 0.55f));
+  if (PC && Ctx.bViewportHasFocus && Ctx.bGameplayCameraOpen && Ctx.ArtView == nullptr && !Ctx.bBench) {
+    // Arrow-key board panning (never collides with Unmatched action hotkeys M/A/S/D/E/R/H).
+    const float SafeDt = FMath::Clamp(DeltaSeconds, 0.0f, 0.05f);
+    const float ZoomScale = FMath::Clamp(CameraZoom.Current / FMath::Max(CameraZoom.Overview, 1.0f), 0.35f, 1.0f);
+    const float PanSpeed = 620.0f * ZoomScale;
+    FVector2D ArrowDir = FVector2D::ZeroVector;
+    if (PC->IsInputKeyDown(EKeys::Right)) ArrowDir.X += 1.0f;
+    if (PC->IsInputKeyDown(EKeys::Left)) ArrowDir.X -= 1.0f;
+    if (PC->IsInputKeyDown(EKeys::Down)) ArrowDir.Y += 1.0f;
+    if (PC->IsInputKeyDown(EKeys::Up)) ArrowDir.Y -= 1.0f;
+    if (!ArrowDir.IsNearlyZero()) {
+      ArrowDir.Normalize();
+      TargetPanUU.X = FMath::Clamp(TargetPanUU.X + ArrowDir.X * PanSpeed * SafeDt, -PanLimit.X, PanLimit.X);
+      TargetPanUU.Y = FMath::Clamp(TargetPanUU.Y + ArrowDir.Y * PanSpeed * SafeDt, -PanLimit.Y, PanLimit.Y);
+    }
+    // Middle-mouse drag panning (natural board exploration over all 29 4K diorama maps).
+    if (PC->IsInputKeyDown(EKeys::MiddleMouseButton) && (!Ctx.bCursorOverHud || bMiddleDragging)) {
+      float MX = 0.0f, MY = 0.0f;
+      if (PC->GetMousePosition(MX, MY)) {
+        const FVector2D MouseNow(MX, MY);
+        if (bMiddleDragging) {
+          const FVector2D DeltaPx = MouseNow - LastDragMouse;
+          const float DragScale = 1.15f * ZoomScale;
+          TargetPanUU.X = FMath::Clamp(TargetPanUU.X - DeltaPx.X * DragScale, -PanLimit.X, PanLimit.X);
+          TargetPanUU.Y = FMath::Clamp(TargetPanUU.Y - DeltaPx.Y * DragScale, -PanLimit.Y, PanLimit.Y);
+        }
+        LastDragMouse = MouseNow;
+        bMiddleDragging = true;
+      }
+    } else {
+      bMiddleDragging = false;
+    }
+  } else {
+    bMiddleDragging = false;
+  }
+  const float PanAlpha = 1.0f - FMath::Exp(-12.0f * FMath::Clamp(DeltaSeconds, 0.0f, 0.1f));
+  CurrentPanUU = FMath::Lerp(CurrentPanUU, TargetPanUU, PanAlpha);
+  if ((CurrentPanUU - TargetPanUU).SizeSquared() < 0.01f) CurrentPanUU = TargetPanUU;
+
+  // Procedural damped camera impact shake (strictly zero in -Bench / ReducedMotion).
+  FVector ShakeOffset = FVector::ZeroVector;
+  if (ShakeDurationS > 0.0f && ShakeAmplitudeUU > 0.0f) {
+    ShakeElapsedS += FMath::Clamp(DeltaSeconds, 0.0f, 0.05f);
+    if (ShakeElapsedS >= ShakeDurationS || Ctx.bBench || Ctx.bReducedMotion) {
+      ShakeDurationS = 0.0f;
+      ShakeAmplitudeUU = 0.0f;
+      ShakeElapsedS = 0.0f;
+    } else {
+      ShakeOffset = EvalCameraShake(ShakeElapsedS, ShakeDurationS, ShakeAmplitudeUU, ShakeDir2D);
+    }
+  }
+
   FVector FocusTarget = FVector::ZeroVector;
   if (CameraZoom.WantsFollow() && Ctx.BoardModel && Ctx.Fighters) {
     const FString& FocusId =
@@ -113,10 +182,8 @@ void US08BoardInputComponent::UpdateBoardCamera(float DeltaSeconds, const FS08Bo
       }
     }
     if (Ctx.BoardModel->bHasTopology) {
-      const FVector2D Half =
-          Ctx.BoardActor ? Ctx.BoardActor->GetBoardHalfExtentUU() : S08BoardHalfExtentUU(*Ctx.BoardModel);
-      FocusTarget.X = FMath::Clamp(FocusTarget.X, -Half.X, Half.X);
-      FocusTarget.Y = FMath::Clamp(FocusTarget.Y, -Half.Y, Half.Y);
+      FocusTarget.X = FMath::Clamp(FocusTarget.X, -BoardHalf.X, BoardHalf.X);
+      FocusTarget.Y = FMath::Clamp(FocusTarget.Y, -BoardHalf.Y, BoardHalf.Y);
     }
   }
   CameraZoom.SetFocusTarget(FocusTarget);
@@ -129,7 +196,7 @@ void US08BoardInputComponent::UpdateBoardCamera(float DeltaSeconds, const FS08Bo
   } else {
     const float Pitch = FMath::DegreesToRadians(55.0f);
     Ctx.BoardCamera->SetActorLocationAndRotation(
-        CameraZoom.CurrentFocus +
+        CameraZoom.CurrentFocus + CurrentPanUU + ShakeOffset +
             FVector(0.0f, CameraZoom.Current * FMath::Cos(Pitch), CameraZoom.Current * FMath::Sin(Pitch)),
         FRotator(-55.0f, -90.0f, 0.0f));
   }
@@ -192,12 +259,43 @@ void US08BoardInputComponent::ApplyWheel(int32 Direction, ES08InputSource Source
 
 void US08BoardInputComponent::ApplySpace(ES08InputSource Source) {
   if (!CameraZoom.IsReady()) return;
+  TargetPanUU = FVector::ZeroVector;
   const FS08ZoomStep Step = CameraZoom.ReturnToOverview();
   FS08Trace::Write(FString::Printf(TEXT("INPUT space src=%s"), S08InputSourceName(Source)));
   FS08Trace::Write(FString::Printf(
       TEXT("CAMERA space src=%s from=%.1f to=%.1f zoom=%.2f animMs=%.0f follow=%d"),
       S08InputSourceName(Source), Step.From, Step.To, CameraZoom.ZoomOf(Step.To), Step.Seconds * 1000.0f,
       CameraZoom.WantsFollow() ? 1 : 0));
+}
+
+void US08BoardInputComponent::TriggerImpactShake(float AmplitudeUU, float DurationSeconds,
+                                                 const FVector2D& ImpulseDir2D) {
+  if (AmplitudeUU <= 0.0f || DurationSeconds <= 0.0f) return;
+  const float RemainingAmp =
+      (ShakeDurationS > 0.0f && ShakeElapsedS < ShakeDurationS)
+          ? ShakeAmplitudeUU * FMath::Exp(-4.5f * (ShakeElapsedS / ShakeDurationS))
+          : 0.0f;
+  if (AmplitudeUU < RemainingAmp) return;
+  ShakeAmplitudeUU = FMath::Clamp(AmplitudeUU, 0.0f, 28.0f);
+  ShakeDurationS = FMath::Clamp(DurationSeconds, 0.05f, 0.6f);
+  ShakeElapsedS = 0.0f;
+  ShakeDir2D = ImpulseDir2D.IsNearlyZero() ? FVector2D(1.0f, 0.0f) : ImpulseDir2D.GetSafeNormal();
+}
+
+FVector US08BoardInputComponent::EvalCameraShake(float ElapsedS, float DurationS, float AmplitudeUU,
+                                                 const FVector2D& Dir2D) {
+  if (ElapsedS < 0.0f || DurationS <= 0.0f || ElapsedS >= DurationS || AmplitudeUU <= 0.0f) {
+    return FVector::ZeroVector;
+  }
+  const float U = ElapsedS / DurationS;
+  const float Decay = FMath::Exp(-4.8f * U) * (1.0f - U);
+  const float Primary = FMath::Sin(ElapsedS * 44.0f) * AmplitudeUU * Decay;
+  const float Cross = FMath::Cos(ElapsedS * 61.0f) * AmplitudeUU * 0.45f * Decay;
+  const FVector2D SafeDir = Dir2D.IsNearlyZero() ? FVector2D(1.0f, 0.0f) : Dir2D.GetSafeNormal();
+  const FVector2D Perp(-SafeDir.Y, SafeDir.X);
+  const FVector2D XY = SafeDir * Primary + Perp * Cross;
+  const float Z = FMath::Sin(ElapsedS * 53.0f) * AmplitudeUU * 0.35f * Decay;
+  return FVector(XY.X, XY.Y, Z);
 }
 
 bool US08BoardInputComponent::TryMoveSkip(UWorld* World, AS08BoardActor* BoardActor, bool bCanSkip,

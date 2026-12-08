@@ -256,6 +256,30 @@ bool UUmScreenLogin::Initialize() {
   }
   if (RevealButton) RevealButton->SetVisibility(ESlateVisibility::Collapsed);  // ВР-VS4-SC06-03: no v3 glyph yet
   if (SubmitSpinner) SubmitSpinner->SetSizeSu(UmLoader::SpinnerSmallSu);
+  if (Root && WidgetTree) {
+    BrandTitle = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), FName(TEXT("BrandTitle")));
+    BrandSubtitle = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), FName(TEXT("BrandSubtitle")));
+    if (BrandTitle) {
+      BrandTitle->SetVisibility(ESlateVisibility::HitTestInvisible);
+      FSlateFontInfo TitleFont = UUmHudTheme::Get().Font(TEXT("type.display"));
+      TitleFont.Size = UmHudTheme::PointsFromSu(54.0f);
+      BrandTitle->SetFont(TitleFont);
+      BrandTitle->SetColorAndOpacity(FSlateColor(FLinearColor::FromSRGBColor(FColor(0xF0, 0xD2, 0x90, 0xFF))));
+      BrandTitle->SetJustification(ETextJustify::Center);
+      BrandTitle->SetText(FText::FromString(TEXT("U N M A T C H E D")));
+      BrandTitle->SetShadowOffset(FVector2D(0.0f, 3.0f));
+      BrandTitle->SetShadowColorAndOpacity(FLinearColor(0.0f, 0.0f, 0.0f, 0.65f));
+      Root->AddChild(BrandTitle);
+    }
+    if (BrandSubtitle) {
+      BrandSubtitle->SetVisibility(ESlateVisibility::HitTestInvisible);
+      UmLgText(BrandSubtitle, TEXT("type.body"), TEXT("text.secondary"));
+      BrandSubtitle->SetJustification(ETextJustify::Center);
+      BrandSubtitle->SetShadowOffset(FVector2D(0.0f, 1.5f));
+      BrandSubtitle->SetShadowColorAndOpacity(FLinearColor(0.0f, 0.0f, 0.0f, 0.55f));
+      Root->AddChild(BrandSubtitle);
+    }
+  }
   SetFrameSize(FVector2D(UmLogin::CardWSu, UmLogin::CardHSu));
   Refresh();
   return bFirst;
@@ -316,6 +340,21 @@ void UUmScreenLogin::Layout() {
   const FVector2D EnPos(CanvasSu.X - M - EnW, CanvasSu.Y - M - UmLogin::ChipHSu);
   UmLgPlace(LangEn, EnPos, FVector2D(EnW, UmLogin::ChipHSu));
   UmLgPlace(LangRu, EnPos - FVector2D(RuW + UmLogin::ChipGapSu, 0.0f), FVector2D(RuW, UmLogin::ChipHSu));
+  // Gilded game crest centred cleanly above the login modal whenever viewport headroom allows (>= 110 su).
+  const float CardTopY = static_cast<float>(FrameRectSu().Min.Y);
+  const bool bShowCrest = CardTopY >= 112.0f;
+  if (BrandTitle) {
+    BrandTitle->SetVisibility(bShowCrest ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
+    if (bShowCrest) UmLgPlace(BrandTitle, FVector2D(0.0f, FMath::Max(24.0f, CardTopY - 118.0f)), FVector2D(CanvasSu.X, 66.0f));
+  }
+  if (BrandSubtitle) {
+    BrandSubtitle->SetVisibility(bShowCrest ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
+    if (bShowCrest) {
+      BrandSubtitle->SetText(FText::FromString(IsEnglish() ? TEXT("Battle of Legends  ·  Tactical Arena")
+                                                           : TEXT("Битва легенд  ·  Тактическая арена")));
+      UmLgPlace(BrandSubtitle, FVector2D(0.0f, FMath::Max(88.0f, CardTopY - 50.0f)), FVector2D(CanvasSu.X, 28.0f));
+    }
+  }
 }
 
 bool UUmScreenLogin::HasEmail() const { return EmailBox && !EmailBox->GetText().ToString().TrimStartAndEnd().IsEmpty(); }

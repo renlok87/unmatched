@@ -23,8 +23,18 @@ bool AS08FlowGameMode::BuildMoveDraftViewFor(const FString& FighterId, const TSe
                          CommandUi.PendingChoice.Type == TEXT("CHOOSE_SPACE"));  // 2026-10-15: target / space rings
   // MS-T-17: the last move V-14 / V-15 joins every view while MS-P-03 holds it
   const FS08MoveDraftInput::FLastMove Last = LastMovePlateInput();
+  // Tactical hover: when hovering a living enemy outside active maneuver/pending draft, show their attack threat range.
+  TArray<FIntPoint> EnemyThreat;
+  if (!bBench && !bDraft && !bPending && !ArtHud.HoveredFighterId.IsEmpty()) {
+    const FString ViewerId = ViewerIdNow();
+    if (const FS08BoardFighter* Hovered = FindFighter(ArtHud.HoveredFighterId)) {
+      if (Hovered->IsAlive() && !ViewerId.IsEmpty() && Hovered->OwnerId != ViewerId) {
+        EnemyThreat = S08MoveHighlight::ComputeThreatSpaces(MatchState.BoardModel, *Hovered);
+      }
+    }
+  }
   if (!bDraft && !bInspect && !bPending) {
-    if (!Last.IsSet()) return false;
+    if (!Last.IsSet() && EnemyThreat.Num() == 0) return false;
     // MS-S-00 (observation) or a plain selection: the last move plus the reachable set as ViewFromReachable draws it
     FS08MoveDraftInput Input;
     Input.ViewerId = CommandUi.ViewerId;
@@ -37,10 +47,11 @@ bool AS08FlowGameMode::BuildMoveDraftViewFor(const FString& FighterId, const TSe
         Input.BaseTier.Add(FIntPoint(static_cast<int32>(Key >> 32), static_cast<int32>(Key & 0xFFFFFFFF)));
       }
     }
+    Input.ThreatSpaces = MoveTemp(EnemyThreat);
     Input.LastMove = Last;
     Input.Hover = BoardInput->MoveHoverCell;
     Input.bLeaderPips = BoardActor && BoardActor->DrawsLeaderPips();
-    Input.Source = bBenchMoveDraft ? TEXT("bench") : TEXT("last");
+    Input.Source = bBenchMoveDraft ? TEXT("bench") : (Input.ThreatSpaces.Num() > 0 && !Last.IsSet() ? TEXT("threat") : TEXT("last"));
     OutView = S08MoveHighlight::BuildDraftView(MatchState.BoardModel, MatchState.Fighters, Input);
     return true;
   }
@@ -49,11 +60,58 @@ bool AS08FlowGameMode::BuildMoveDraftViewFor(const FString& FighterId, const TSe
     FS08Trace::Write(FString::Printf(TEXT("MS-HL target view candidates=%d cells=%d picked=%s"), Input.CandidateFighterIds.Num(),
                                      Input.PendingCells.Num(), CommandUi.PendingFighterId.IsEmpty() ? TEXT("-") : *CommandUi.PendingFighterId));
   }
+  if (EnemyThreat.Num() > 0) Input.ThreatSpaces = MoveTemp(EnemyThreat);
   Input.LastMove = Last;
   Input.Hover = BoardInput->MoveHoverCell;
   Input.bLeaderPips = BoardActor && BoardActor->DrawsLeaderPips();
   if (bBenchMoveDraft) Input.Source = TEXT("bench");
   OutView = S08MoveHighlight::BuildDraftView(MatchState.BoardModel, MatchState.Fighters, Input);
+  // Live hover path preview: before clicking a reachable destination, trace the exact shortest path arrow.
+  const FIntPoint HoverCell = BoardInput->MoveHoverCell;
+  if (!bBench && !bBenchMoveDraft && HoverCell.X >= 0 && HoverCell.Y >= 0) {
+    FString PreviewMoverId;
+    FIntPoint PreviewStart(-1, -1);
+    int32 PreviewMaxSteps = 0;
+    FS08ReachOptions PreviewOpts;
+    bool bHoverReachable = false;
+    if (bDraft && !CommandUi.SelectedFighterId.IsEmpty() && CommandUi.SelectedTiers.bValid &&
+        CommandUi.SelectedTiers.FighterId == CommandUi.SelectedFighterId) {
+      PreviewMoverId = CommandUi.SelectedFighterId;
+      PreviewStart = CommandUi.SelectedTiers.Start;
+      PreviewMaxSteps = FMath::Max(CommandUi.SelectedTiers.BaseSteps, CommandUi.SelectedTiers.BoostSteps);
+      bHoverReachable = HoverCell != PreviewStart &&
+                        (CommandUi.SelectedTiers.BaseTier.Contains(HoverCell) ||
+                         CommandUi.SelectedTiers.BoostTier.Contains(HoverCell));
+    } else if (bPending && CommandUi.PendingChoice.Type == TEXT("MOVE") && !CommandUi.PendingFighterId.IsEmpty()) {
+      PreviewMoverId = CommandUi.PendingFighterId;
+      if (const FS08BoardFighter* Mover = FindFighter(PreviewMoverId)) PreviewStart = FIntPoint(Mover->X, Mover->Y);
+      PreviewMaxSteps = CommandUi.PendingChoice.bHasValue ? CommandUi.PendingChoice.Value : 1;
+      PreviewOpts.bPassThroughEnemies = CommandUi.PendingChoice.bCanPassThroughEnemies;
+      PreviewOpts.bPassThroughEnemySidekicks = CommandUi.PendingChoice.bCanPassThroughEnemySidekicks;
+      bHoverReachable = HoverCell != PreviewStart &&
+                        CommandUi.PendingCells.Contains(FS08BoardModel::CellKey(HoverCell.X, HoverCell.Y));
+    }
+    if (bHoverReachable && PreviewStart.X >= 0 && PreviewMaxSteps > 0) {
+      const bool bAlreadyDrafted = Input.Moves.ContainsByPredicate([&](const FS08MoveDraftInput::FMove& M) {
+        return M.FighterId == PreviewMoverId && M.Dest == HoverCell;
+      });
+      if (!bAlreadyDrafted) {
+        const FS08ReachMap Reach = FS08BoardModel::ComputeReachMap(MatchState.BoardModel, MatchState.Fighters,
+                                                                   PreviewMoverId, PreviewMaxSteps, PreviewOpts);
+        TArray<FIntPoint> StepPath;
+        if (FS08BoardModel::BuildCanonicalPath(MatchState.BoardModel, MatchState.Fighters, Reach, HoverCell, StepPath) &&
+            StepPath.Num() > 0) {
+          FS08LastPathView Preview;
+          Preview.Cells.Add(PreviewStart);
+          Preview.Cells.Append(StepPath);
+          Preview.bPlace = false;
+          Preview.Color = ES08PlateColor::TeamP1;
+          OutView.LastPaths.Add(MoveTemp(Preview));
+          OutView.Revision = S08MoveHighlight::ViewHash(OutView);
+        }
+      }
+    }
+  }
   return true;
 }
 
@@ -88,6 +146,7 @@ void AS08FlowGameMode::SyncMovePlates() {
   Key = HashCombineFast(Key, GetTypeHash(CommandUi.bPendingCellSet ? FIntPoint(CommandUi.PendingCellX, CommandUi.PendingCellY)
                                                                    : FIntPoint(-1, -1)));
   Key = HashCombineFast(Key, GetTypeHash(BoardInput->MoveHoverCell));
+  Key = HashCombineFast(Key, GetTypeHash(ArtHud.HoveredFighterId));
   // MS-T-17: the last move enters, shows and goes out without a draft operation
   Key = HashCombineFast(Key, LastMoveTracker.GetRevision());
   Key = HashCombineFast(Key, MatchPresentation->OldPathFade.GetRevision());  // VC C3 FX-14: the replaced path's fade starts / ends

@@ -281,10 +281,12 @@ export class GameLobbyHelper {
           throw new ForbiddenException('Поле выбирает хост');
         }
         await tx.game.update({ where: { id: gameId }, data: { boardId } });
-        await tx.gamePlayer.updateMany({
-          where: { gameId, userId: { not: userId } },
-          data: { isReady: false },
-        });
+        if (game.mode !== GameMode.VS_AI) {
+          await tx.gamePlayer.updateMany({
+            where: { gameId, userId: { not: userId } },
+            data: { isReady: false },
+          });
+        }
       });
       await this.host.invalidateGameCache(gameId);
     }
@@ -313,7 +315,7 @@ export class GameLobbyHelper {
       await tx.$queryRaw`SELECT id FROM "Game" WHERE id = ${gameId} FOR UPDATE`;
       const locked = await tx.game.findUnique({
         where: { id: gameId },
-        select: { status: true },
+        select: { status: true, mode: true },
       });
       if (!locked || locked.status !== GameStatus.LOBBY) {
         throw new BadRequestException('Героя можно выбрать только в лобби');
@@ -321,7 +323,15 @@ export class GameLobbyHelper {
       const roster = await tx.gamePlayer.findMany({ where: { gameId } });
       const rival = roster.find((p) => p.userId !== userId && p.heroId === heroId);
       if (rival) {
-        throw new BadRequestException('Герой уже выбран другим игроком этой игры');
+        if (locked.mode === GameMode.VS_AI) {
+          // В VS_AI хост всегда может забрать любого героя; боту подбирается другой свободный.
+          await tx.gamePlayer.update({
+            where: { id: rival.id },
+            data: { heroId: null },
+          });
+        } else {
+          throw new BadRequestException('Герой уже выбран другим игроком этой игры');
+        }
       }
       await tx.gamePlayer.update({
         where: { id: player.id },

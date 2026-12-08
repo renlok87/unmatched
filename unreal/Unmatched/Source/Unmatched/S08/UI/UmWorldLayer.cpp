@@ -168,19 +168,20 @@ FString DisplayNameOf(const FString& ServerName) {
 FString AbilityTextOf(const FString& HeroServerName) {
   const TSharedPtr<FJsonObject>& Root = UmWlNames();
   const TSharedPtr<FJsonObject>* Heroes = nullptr;
-  if (UmCardMedia::PreferredLang() == TEXT("en") || HeroServerName.IsEmpty() || !Root.IsValid() ||
-      !Root->TryGetObjectField(TEXT("heroes"), Heroes)) {
+  if (HeroServerName.IsEmpty() || !Root.IsValid() || !Root->TryGetObjectField(TEXT("heroes"), Heroes)) {
     return FString();
   }
+  const bool bRu = UmCardMedia::PreferredLang() != TEXT("en");
   for (const auto& Pair : (*Heroes)->Values) {
     const TSharedPtr<FJsonObject>* Hero = nullptr;
     const TSharedPtr<FJsonObject>* Entry = nullptr;
     const TSharedPtr<FJsonObject>* Ability = nullptr;
-    FString En, Ru;
+    FString En, Out;
     if (Pair.Value.IsValid() && Pair.Value->TryGetObject(Hero) && (*Hero)->TryGetObjectField(TEXT("hero"), Entry) &&
         (*Entry)->TryGetStringField(TEXT("en"), En) && En.Equals(HeroServerName, ESearchCase::IgnoreCase) &&
-        (*Hero)->TryGetObjectField(TEXT("ability"), Ability) && (*Ability)->TryGetStringField(TEXT("ru"), Ru)) {
-      return Ru;
+        (*Hero)->TryGetObjectField(TEXT("ability"), Ability)) {
+      if ((*Ability)->TryGetStringField(bRu ? TEXT("ru") : TEXT("en"), Out) && !Out.IsEmpty()) return Out;
+      if (bRu && (*Ability)->TryGetStringField(TEXT("en"), Out) && !Out.IsEmpty()) return Out;
     }
   }
   return FString();
@@ -485,6 +486,13 @@ bool UUmWorldPlate::Initialize() {
   TargetLabel = UmWlText(Tree, TEXT("TargetLabel"), TEXT("type.tag"), TEXT("card.glyph"));
   TargetChip->SetContent(TargetLabel);
   TargetChip->SetVisibility(ESlateVisibility::Collapsed);
+  AbilityLabel = UmWlText(Tree, TEXT("AbilityLabel"), TEXT("type.caption"), TEXT("text.secondary"));
+  AbilityLabel->SetAutoWrapText(true);
+  AbilityLabel->SetWrapTextAt(PlateWSu - 2.0f * PlatePadSu);
+  AbilityLabel->SetColorAndOpacity(FSlateColor(FLinearColor::FromSRGBColor(FColor(0xDD, 0xD2, 0xB8, 0xFF))));
+  AbilityLabel->SetVisibility(ESlateVisibility::Collapsed);
+  Col->AddChild(AbilityLabel);
+  UmWlV(AbilityLabel, 8.0f);
   SetVisibility(ESlateVisibility::HitTestInvisible);
   SetRenderOpacity(0.0f);
   return bFirst;
@@ -508,7 +516,11 @@ void UUmWorldPlate::ApplyModel(const FUmWorldPlateModel& InModel) {
   if (SideLabel) SideLabel->SetText(Model.Side);
   if (TargetLabel) TargetLabel->SetText(UmWorldLayer::TargetText());
   if (TargetChip) TargetChip->SetVisibility(Model.bTarget ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
-  if (Box) Box->SetHeightOverride(UmWorldLayer::PlateHeightSu(Model.bTarget));  // VS-5 E4: no empty lower part
+  if (AbilityLabel) {
+    AbilityLabel->SetText(Model.Ability);
+    AbilityLabel->SetVisibility(Model.Ability.IsEmpty() ? ESlateVisibility::Collapsed : ESlateVisibility::HitTestInvisible);
+  }
+  if (Box) Box->SetHeightOverride(UmWorldLayer::PlateHeightSu(Model.bTarget, Model.Ability));  // VS-5 E4: no empty lower part
   if (ChipBox) ChipBox->SetVisibility(S08ArtLook::HudTable() ? ESlateVisibility::Collapsed : ESlateVisibility::HitTestInvisible);
   if (Chip) {
     if (bChips) Chip->SetBrush(ChipBrushes[Model.TeamSlot ? 1 : 0]);

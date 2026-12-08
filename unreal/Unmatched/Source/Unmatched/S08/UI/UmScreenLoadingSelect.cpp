@@ -4,6 +4,7 @@
 #include "UmHeroCard.h"
 #include "UmHudTheme.h"
 #include "UmScreenLoading.h"
+#include "UmScreenLobby.h"
 #include "UmSpinner.h"
 #include "../S08AnimatedIconWidget.h"
 #include "Blueprint/WidgetTree.h"
@@ -13,6 +14,8 @@
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
 #include "Engine/TextureRenderTarget2D.h"
+#include "Internationalization/Culture.h"
+#include "Internationalization/Internationalization.h"
 
 using namespace UmRoomUi;
 
@@ -21,6 +24,33 @@ FLinearColor VsTeam(bool bHost, float Alpha = 1.0f) {
   FLinearColor C = FLinearColor(S08TeamPalette::ChipColor(bHost ? ES08TeamSlot::P1 : ES08TeamSlot::P2));
   C.A = Alpha;
   return C;
+}
+
+FString VsArenaTip(const FString& BoardId, bool bRu) {
+  const FString Key = UmLobby::BoardKey(BoardId);
+  if (Key == TEXT("baskerville_manor") || Key == TEXT("soho") || Key == TEXT("king_solomons_mine") ||
+      Key == TEXT("kaer_morhen") || Key == TEXT("streets_of_novigrad")) {
+    return bRu ? TEXT("Совет: используйте тайные ходы, чтобы обходить врага с фланга и уходить из окружения.")
+               : TEXT("Tip: use secret passages to flank your rival or escape encirclement.");
+  }
+  if (Key == TEXT("heorot")) {
+    return bRu ? TEXT("Совет: закрывайте двери Хеорота после манёвра — это замедляет преследование.")
+               : TEXT("Tip: close Heorot's doors after maneuvering to slow down pursuit.");
+  }
+  if (Key == TEXT("hanging_gardens")) {
+    return bRu ? TEXT("Совет: атаки с возвышенности дают +1 к силе — контролируйте верхние террасы.")
+               : TEXT("Tip: high ground grants +1 attack value — fight for the upper terraces.");
+  }
+  if (Key == TEXT("marmoreal")) {
+    return bRu ? TEXT("Совет: многоцветные клетки Мармореаля открывают дальникам обстрел сразу нескольких зон.")
+               : TEXT("Tip: Marmoreal's multi-zone spaces let ranged fighters threaten several zones at once.");
+  }
+  if (Key == TEXT("sarpedon")) {
+    return bRu ? TEXT("Совет: на палубах Сарпедона легко запереть врага в тупике — следите за флангами.")
+               : TEXT("Tip: Sarpedon's tight decks reward trapping rivals — watch your escape routes.");
+  }
+  return bRu ? TEXT("Совет: наведите курсор на врага на доске, чтобы увидеть его зону угрозы и способность.")
+             : TEXT("Tip: hover any enemy fighter on the board to see their attack threat range and ability.");
 }
 }  // namespace
 
@@ -39,13 +69,18 @@ void UUmScreenLoading::VsBuild() {
     Content->InsertChildAt(At, B);
     return B;
   };
-  // under the texts (index 0..): niches, views, plates, the medallion, the bottom strip
+  // under the texts (index 0..): atmospheric split team backdrops, niches, views, plates, medallion, bottom strip
   int32 At = 0;
+  for (int32 S = 0; S < 2; ++S) {
+    VsBackdrop[S] = Border(FString::Printf(TEXT("VsBackdrop%d"), S), At++);
+  }
+  VsCenterBeam = Border(TEXT("VsCenterBeam"), At++);
+  VsCenterBeam->SetBrush(FSlateRoundedBoxBrush(FLinearColor(0.95f, 0.80f, 0.48f, 0.24f), 2.0f));
   VsStrip = Border(TEXT("VsStrip"), At++);
   {
     FLinearColor Ink = Theme.Color(TEXT("card.navy"));
-    Ink.A = 0.92f;
-    VsStrip->SetBrush(FSlateRoundedBoxBrush(Ink, 8.0f, Theme.Color(TEXT("panel.edge")), 1.5f));
+    Ink.A = 0.94f;
+    VsStrip->SetBrush(FSlateRoundedBoxBrush(Ink, 10.0f, Theme.Color(TEXT("panel.edge")), 1.5f));
   }
   for (int32 S = 0; S < 2; ++S) {
     VsNiche[S] = Border(FString::Printf(TEXT("VsNiche%d"), S), At++);
@@ -62,16 +97,26 @@ void UUmScreenLoading::VsBuild() {
     Content->AddChild(VsSideText[S]);
   }
   VsMedal = Border(TEXT("VsMedal"), At++);
+  VsMedalInner = Border(TEXT("VsMedalInner"), At++);
   VsMark = Tree.ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), FName(TEXT("VsMark")));
   Style(VsMark, TEXT("type.display"), TEXT("card.cream"));
   VsMark->SetJustification(ETextJustify::Center);
   VsMark->SetText(FText::FromString(TEXT("VS")));
-  VsMedal->SetContent(VsMark);
+  VsMark->SetShadowOffset(FVector2D(0.0f, 3.0f));
+  VsMark->SetShadowColorAndOpacity(FLinearColor(0.0f, 0.0f, 0.0f, 0.65f));
+  VsMedalInner->SetContent(VsMark);
   {
-    FLinearColor Bronze = Theme.Color(TEXT("team.p1.screen")) * 0.55f;
-    Bronze.A = 1.0f;
-    VsMedal->SetBrush(FSlateRoundedBoxBrush(Bronze, 100.0f, Theme.Color(TEXT("team.p1")), 4.0f));
+    FLinearColor OuterDark = FLinearColor::FromSRGBColor(FColor(0x14, 0x1A, 0x28, 0xF5));
+    VsMedal->SetBrush(FSlateRoundedBoxBrush(OuterDark, 100.0f, FLinearColor::FromSRGBColor(FColor(0xE8, 0xC2, 0x72, 0xFF)), 4.0f));
+    FLinearColor InnerGold = FLinearColor::FromSRGBColor(FColor(0x4E, 0x3A, 0x1A, 0xF0));
+    VsMedalInner->SetBrush(FSlateRoundedBoxBrush(InnerGold, 90.0f, FLinearColor::FromSRGBColor(FColor(0xF6, 0xDF, 0xA6, 0x80)), 2.0f));
   }
+  VsTipText = Tree.ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), FName(TEXT("VsTipText")));
+  VsTipText->SetVisibility(ESlateVisibility::HitTestInvisible);
+  Style(VsTipText, TEXT("type.caption"), TEXT("text.secondary"));
+  VsTipText->SetJustification(ETextJustify::Center);
+  VsTipText->SetColorAndOpacity(FSlateColor(FLinearColor::FromSRGBColor(FColor(0xD8, 0xCC, 0xAE, 0xFF))));
+  Content->AddChild(VsTipText);
   if (const FSlateBrush* Marble = Theme.SkinFor(TEXT("hud.table.card"), PxPerSu)) {
     for (int32 S = 0; S < 2; ++S) VsPlate[S]->SetBrush(*Marble);
   }
@@ -113,6 +158,11 @@ void UUmScreenLoading::VsLayout() {
   const UUmHudTheme& Theme = UUmHudTheme::Get();
   for (int32 S = 0; S < 2; ++S) {
     const bool bHost = Sides[S].bHost;
+    if (VsBackdrop[S]) {
+      FLinearColor Glow = VsTeam(bHost, 0.14f);
+      VsBackdrop[S]->SetBrush(FSlateRoundedBoxBrush(Glow, 0.0f, VsTeam(bHost, 0.25f), 1.0f));
+      P(VsBackdrop[S], S == 0 ? 0.0f : 0.5f * W, 0.0f, 0.5f * W, H);
+    }
     VsNiche[S]->SetBrush(FSlateRoundedBoxBrush(Theme.Color(TEXT("card.navy")), 10.0f, VsTeam(bHost), 3.0f));
     P(VsNiche[S], NX[S] - 3.0f, Top - 3.0f, VW + 6.0f, VH + 6.0f);
     P(VsView[S], NX[S], Top, VW, VH);
@@ -158,20 +208,32 @@ void UUmScreenLoading::VsLayout() {
     Vis(VsSideText[S], bSide);
     VsView[S]->SetVisibility(Sides[S].HeroName.IsEmpty() ? ESlateVisibility::Collapsed : ESlateVisibility::HitTestInvisible);
   }
-  const float Medal = 200.0f * K;
+  if (VsCenterBeam) P(VsCenterBeam, 0.5f * W - 1.5f, 0.0f, 3.0f, H);
+  const float Medal = 196.0f * K;
   P(VsMedal, 0.5f * W - 0.5f * Medal, Top + 0.42f * VH - 0.5f * Medal, Medal, Medal);
-  // the bottom strip: the board name, the stage row, the error buttons
-  const float StripW = FMath::Min(Wr - 2.0f * Edge, 1100.0f * K);
-  const float StripY = H - 124.0f * K;
-  P(VsStrip, 0.5f * W - 0.5f * StripW, StripY, StripW, 100.0f * K);
-  P(BoardText, 0.5f * W - 0.5f * StripW, StripY + 12.0f * K, StripW, 40.0f);
+  if (VsMedalInner) {
+    const float Inner = Medal - 18.0f * K;
+    P(VsMedalInner, 0.5f * W - 0.5f * Inner, Top + 0.42f * VH - 0.5f * Inner, Inner, Inner);
+  }
+  // the bottom strip: the board name, tactical arena tip, and stage row
+  const float StripW = FMath::Min(Wr - 2.0f * Edge, 1120.0f * K);
+  const float StripH = 114.0f * K;
+  const float StripY = H - StripH - 18.0f * K;
+  P(VsStrip, 0.5f * W - 0.5f * StripW, StripY, StripW, StripH);
+  P(BoardText, 0.5f * W - 0.5f * StripW, StripY + 8.0f * K, StripW, 38.0f);
+  if (VsTipText) {
+    const bool bRu = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName() != TEXT("en");
+    VsTipText->SetText(FText::FromString(VsArenaTip(BoardId, bRu)));
+    P(VsTipText, 0.5f * W - 0.5f * StripW + 24.0f, StripY + 46.0f * K, StripW - 48.0f, 22.0f);
+    Vis(VsTipText, Stage != EUmLoadingStage::Error);
+  }
   float Longest = 0.0f;
   for (EUmLoadingStage S : {EUmLoadingStage::Connect, EUmLoadingStage::State, EUmLoadingStage::Board, EUmLoadingStage::Error}) {
     Longest = FMath::Max(Longest, MeasureW(UmRoomUi::S(UmLoading::StageKey(S)), TEXT("type.body")));
   }
   const float GroupW = 28.0f + 10.0f + Longest + 4.0f;
   const float Gx = 0.5f * W - 0.5f * GroupW;
-  const float RowY = StripY + 56.0f * K;
+  const float RowY = StripY + 72.0f * K;
   P(Spinner.Get(), Gx, RowY, 28.0f, 28.0f);
   P(ErrorIcon.Get(), Gx, RowY, 28.0f, 28.0f);
   if (Spinner) Spinner->SetSizeSu(28.0f);

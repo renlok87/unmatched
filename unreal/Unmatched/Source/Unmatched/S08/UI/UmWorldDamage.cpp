@@ -4,6 +4,7 @@
 #include "../Fx/S08CombatFx.h"
 #include "../S08ArtLook.h"
 #include "../S08IconMotion.h"
+#include "UmCardMedia.h"
 #include "UmHudScale.h"
 #include "UmHudTheme.h"
 #include "UmText.h"
@@ -23,6 +24,10 @@ namespace UmWorldDamage {
 bool DamageV2() { return !S08ArtLook::SlateHudBlocks().IsSlate(FName(TEXT("damage"))); }
 
 FText NumberText(int32 Amount) {
+  if (Amount == BlockSentinel) {
+    const bool bRu = UmCardMedia::PreferredLang() != TEXT("en");
+    return FText::FromString(bRu ? TEXT("БЛОК!") : TEXT("BLOCKED!"));
+  }
   FFormatNamedArguments Args;
   Args.Add(TEXT("n"), FText::AsNumber(FMath::Abs(Amount)));
   return UmText::Format(EUmTable::Hud, Amount < 0 ? TEXT("hud.damage.plus") : TEXT("hud.damage.minus"), Args);
@@ -130,8 +135,14 @@ void UUmWorldDamage::Push(const FString& InFighterId, int32 Amount, int32 Seq, i
     Clear();
     FighterId = InFighterId;
   }
+  const bool bBlock = Amount == UmWorldDamage::BlockSentinel;
+  const bool bHeal = Amount < 0 && !bBlock;
   for (const FEntry& E : Entries) {
-    if (E.bShown && E.Seq == Seq && (E.Amount < 0) == (Amount < 0)) return;  // the same number again (a relayout)
+    const bool bEntryBlock = E.Amount == UmWorldDamage::BlockSentinel;
+    const bool bEntryHeal = E.Amount < 0 && !bEntryBlock;
+    if (E.bShown && E.Seq == Seq && bEntryBlock == bBlock && bEntryHeal == bHeal) {
+      return;  // the same number again (a relayout)
+    }
   }
   Step();  // drop the finished ones first
   int32 Free = INDEX_NONE;
@@ -163,9 +174,22 @@ void UUmWorldDamage::Push(const FString& InFighterId, int32 Amount, int32 Seq, i
   E.bShown = true;
   Newest = Use;
   const UUmHudTheme& Theme = UUmHudTheme::Get();
+  const bool bHeavyHit = !bBlock && !bHeal && Amount >= 4;
+  const FLinearColor BorderColor =
+      bBlock ? FLinearColor::FromSRGBColor(FColor(0x88, 0xC6, 0xFF, 0xFF))
+             : bHeavyHit ? FLinearColor::FromSRGBColor(FColor(0xF0, 0x6A, 0x48, 0xFF))
+                         : Theme.Color(TEXT("panel.edge"));
+  const FLinearColor FillColor =
+      bHeavyHit ? FLinearColor::FromSRGBColor(FColor(0x32, 0x12, 0x16, 0xF2))
+                : Theme.Color(TEXT("card.navy"));
+  Capsules[Use]->SetBrush(FSlateRoundedBoxBrush(FillColor, Theme.RadiusSu(TEXT("radius.s")), BorderColor,
+                                                bHeavyHit ? 1.5f : 1.0f));
   Texts[Use]->SetText(UmWorldDamage::NumberText(Amount));
-  Texts[Use]->SetColorAndOpacity(FSlateColor(Theme.Color(Amount < 0 ? TEXT("fx.heal") : TEXT("damage.text"))));
-  const bool bIcon = Amount < 0 && bReduced;  // IC-49: only when the heal motes are off (reduced motion)
+  const FLinearColor TextColor =
+      bBlock ? FLinearColor::FromSRGBColor(FColor(0xD8, 0xEC, 0xFF, 0xFF))
+             : Theme.Color(bHeal ? TEXT("fx.heal") : TEXT("damage.text"));
+  Texts[Use]->SetColorAndOpacity(FSlateColor(TextColor));
+  const bool bIcon = bHeal && bReduced;  // IC-49: only when the heal motes are off (reduced motion)
   if (bIcon) EnsureHealBrush();
   if (bIcon && HealTexture) {
     Icons[Use]->SetBrush(HealBrush);
@@ -180,9 +204,15 @@ void UUmWorldDamage::Push(const FString& InFighterId, int32 Amount, int32 Seq, i
 void UUmWorldDamage::ApplyEntry(int32 Index, const FEntry& E) {
   const double Ms = (Now() - E.StartS) * 1000.0;
   const S08CombatFx::FNumberPose P = S08CombatFx::NumberPose(Ms, E.LifeMs, E.bReduced);
+  float ImpactScale = P.Scale;
+  if (!E.bReduced && E.Amount >= 4) {
+    // Heavy hit emphasis (4+ dmg): crisp punchy overshoot settling into a slightly bolder silhouette.
+    const float Punch = Ms < 140.0 ? FMath::Sin(static_cast<float>(Ms / 140.0) * PI) * 0.14f : 0.0f;
+    ImpactScale *= (1.10f + Punch);
+  }
   FWidgetTransform T;
   T.Translation = FVector2D(0.0, -(P.RiseSu + E.BaseSu));
-  T.Scale = FVector2D(P.Scale, P.Scale);
+  T.Scale = FVector2D(ImpactScale, ImpactScale);
   Capsules[Index]->SetRenderTransform(T);
   Capsules[Index]->SetRenderOpacity(P.Opacity);
 }

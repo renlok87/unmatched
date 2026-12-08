@@ -374,6 +374,7 @@ void US08AudioDirectorComponent::StopWeatherAudio(float FadeOutSeconds) {
   BaseAmbWeatherDuck = 1.0f;
   WeatherBedGain = 0.0f;
   bWeatherAudioMuffled = false;
+  bWeatherBedsAttempted = false;
   WeatherAudioLpfHz = 20000.0f;
   WeatherFadeInUntilMs = 0;
 }
@@ -409,8 +410,10 @@ void US08AudioDirectorComponent::ApplyWeatherAudio(const TArray<FString>& BedBan
                         : Music.GetState() == ES08MusicState::HeroFallen ? 0.5f
                                                                          : 1.0f;
   const float AmbBus = CueSound.ClassGain(TEXT("Ambience"));
-  const bool bIdsChanged = ValidIds != ActiveWeatherBedIds || (GetWorld() && WeatherBeds.IsEmpty());
+  const bool bIdsChanged =
+      ValidIds != ActiveWeatherBedIds || (GetWorld() && WeatherBeds.IsEmpty() && !bWeatherBedsAttempted);
   if (bIdsChanged) {
+    bWeatherBedsAttempted = true;
     for (TObjectPtr<UAudioComponent>& Bed : WeatherBeds) {
       if (Bed && Bed->IsPlaying() && GetWorld()) {
         Bed->FadeOut(0.8f, 0.0f);

@@ -44,9 +44,17 @@ export function aiActionCommand(
     case 'attack':
       return {
         kind: 'attack',
-        input: { gameId, attackerId: action.attackerId, targetId: action.targetId, cardId: action.cardId },
+        input: {
+          gameId,
+          attackerId: action.attackerId,
+          targetId: action.targetId,
+          cardId: action.cardId,
+          ...(action.abilityBoostCardId ? { abilityBoostCardId: action.abilityBoostCardId } : {}),
+        },
         eventType: 'ATTACK_INITIATED',
       };
+    case 'scheme':
+      return { kind: 'playScheme', input: { gameId, cardId: action.cardId }, eventType: 'CARD_PLAYED' };
     case 'defense':
       return { kind: 'playDefense', input: { gameId, cardId: action.cardId }, eventType: 'DEFENSE_PLAYED' };
     case 'resolveCombat':

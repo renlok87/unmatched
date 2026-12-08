@@ -228,16 +228,19 @@ void AS08FlowGameMode::TickUmFeed() {
 }
 
 void AS08FlowGameMode::UmHudLogCombat(const FString& AttackerId, const FString& AttackerOwnerId, const FString& TargetId,
-                                      int32 Damage, int32 Seq) {
+                                      int32 Damage, int32 Seq, const FString& AttackCardName, const FString& AttackCardId,
+                                      int32 AttackVal, int32 DefenseVal) {
   // 2026-10-15 playtest: the journal listed only moves - the bot's two attacks left no line at all
   if (!UmHud.IsValid() || !UmHud->Feed.LogOnUmg() || Damage < 0) return;
   FUmHudRuntime& R = *UmHud;
+  const bool bRu = UmCardMedia::PreferredLang() != TEXT("en");
   auto Name = [this](const FString& Id) -> FString {
     const FS08BoardFighter* F = FindFighter(Id);
     return F ? UmWorldLayer::DisplayName(*F).ToString() : Id;
   };
   FUmLogEntry E;
   E.Seq = Seq;
+  E.CardId = AttackCardId;
   for (int32 I = R.SeqTurns.Num() - 1; I >= 0 && E.Turn == 0; --I) {
     if (R.SeqTurns[I].Seq <= Seq && R.SeqTurns[I].Player == AttackerOwnerId) E.Turn = R.SeqTurns[I].Turn;
   }
@@ -251,11 +254,38 @@ void AS08FlowGameMode::UmHudLogCombat(const FString& AttackerId, const FString& 
                                BoardActor->GetTeamColorMode()) == ES08TeamSlot::P2 ? 1 : 0;
     }
   }
+  const FString AttackerShown = Name(AttackerId);
+  const FString TargetShown = Name(TargetId);
   // BUG-LIVE-06: non-empty tiered combat lines without hanging leading arrow and with protected damage digits
-  UmHudLog::DescribeCombat(Name(AttackerId), Name(TargetId), Damage, E.Text, E.Full, E.Shorter);
+  UmHudLog::DescribeCombat(AttackerShown, TargetShown, Damage, E.Text, E.Full, E.Shorter);
+  // Enrich tooltip (E.Full) & primary text with localized card title + combat score when revealed.
+  const FString CleanCard = UmText::SanitizeDisplayGlyphs(AttackCardName, bRu).TrimStartAndEnd();
+  const bool bHasScore = AttackVal >= 0 && DefenseVal >= 0;
+  if (!CleanCard.IsEmpty() || bHasScore) {
+    const FString ScoreStr = bHasScore ? FString::Printf(TEXT("%d:%d"), AttackVal, DefenseVal) : FString();
+    const FString OutcomeStr =
+        Damage > 0 ? (bRu ? FString::Printf(TEXT("урон %d"), Damage) : FString::Printf(TEXT("%d dmg"), Damage))
+                   : FString(bRu ? TEXT("БЛОК") : TEXT("BLOCKED"));
+    FString Detail;
+    if (!CleanCard.IsEmpty() && !ScoreStr.IsEmpty()) {
+      Detail = FString::Printf(TEXT("«%s» (%s)"), *CleanCard, *ScoreStr);
+    } else if (!CleanCard.IsEmpty()) {
+      Detail = FString::Printf(TEXT("«%s»"), *CleanCard);
+    } else {
+      Detail = FString::Printf(TEXT("(%s)"), *ScoreStr);
+    }
+    const FString RichFull = FString::Printf(TEXT("%s \x2192 %s · %s · %s"), *AttackerShown, *TargetShown, *Detail, *OutcomeStr);
+    E.Full = FText::FromString(RichFull);
+    if (!ScoreStr.IsEmpty()) {
+      const FString RichLine = FString::Printf(TEXT("%s \x2192 %s (%s): %s"), *AttackerShown, *TargetShown, *ScoreStr, *OutcomeStr);
+      // Prepend the base text as first shorter fallback so narrow rows gracefully step down.
+      E.Shorter.Insert(E.Text, 0);
+      E.Text = FText::FromString(RichLine);
+    }
+  }
   R.Feed.PushLog(E, static_cast<double>(NowMs()));
-  FS08Trace::Write(FString::Printf(TEXT("HUD-LOG add seq=%d turn=%d team=%d kind=combat damage=%d total=%d"), E.Seq, E.Turn,
-                                   E.TeamSlot, Damage, R.Feed.GetLog() ? R.Feed.GetLog()->Num() : 0));
+  FS08Trace::Write(FString::Printf(TEXT("HUD-LOG add seq=%d turn=%d team=%d kind=combat damage=%d card=%d total=%d"), E.Seq, E.Turn,
+                                   E.TeamSlot, Damage, E.CardId.IsEmpty() ? 0 : 1, R.Feed.GetLog() ? R.Feed.GetLog()->Num() : 0));
 }
 
 void AS08FlowGameMode::UmHudLogEffect(const FS09LastEffect& Area) {
@@ -317,19 +347,39 @@ void AS08FlowGameMode::UmHudLogTrail(const FS09LastMovement& Trail, const FStrin
   if (!UmHud.IsValid() || !UmHud->Feed.LogOnUmg()) return;
   FUmHudRuntime& R = *UmHud;
   const bool bRu = UmCardMedia::PreferredLang() != TEXT("en");
-  // a card of the public piles by its name: the UI language's title and its id (the click opens the inspector)
-  auto FindCard = [this](const FString& Name) -> const FS09CardView* {
-    if (Name.IsEmpty()) return nullptr;
+  // a card of the public piles (or deck catalog) by its name: the UI language's title and its id (the click opens the inspector)
+  auto FindCard = [this](const FString& Name, FString& OutRu, FString& OutEn, FString& OutId) -> bool {
+    if (Name.IsEmpty()) return false;
     for (const FS09PlayerPanel* Panel : {Hud.ViewerPanel(), Hud.OpponentPanel()}) {
       if (!Panel) continue;
       for (const FS09CardView& C : Panel->Discard) {
-        if (!C.bHidden && (C.Name == Name || C.NameRu == Name)) return &C;
+        if (!C.bHidden && (C.Name.Equals(Name, ESearchCase::IgnoreCase) || C.NameRu.Equals(Name, ESearchCase::IgnoreCase))) {
+          OutRu = C.NameRu;
+          OutEn = C.Name;
+          OutId = C.CardId;
+          return true;
+        }
       }
     }
-    return nullptr;
+    for (const FS09DeckList& List : DeckLists) {
+      for (const FS09DeckListCard& C : List.Cards) {
+        if (C.Name.Equals(Name, ESearchCase::IgnoreCase) || C.NameRu.Equals(Name, ESearchCase::IgnoreCase)) {
+          OutRu = C.NameRu;
+          OutEn = C.Name;
+          OutId = C.CardId;
+          return true;
+        }
+      }
+    }
+    return false;
   };
-  auto Title = [bRu](const FS09CardView* C, const FString& Fallback) {
-    return C && bRu && !C->NameRu.IsEmpty() ? C->NameRu : (C ? C->Name : Fallback);
+  auto ResolveTitle = [bRu, &FindCard](const FString& Fallback, FString& OutCardId) -> FString {
+    FString Ru, En, Id;
+    if (FindCard(Fallback, Ru, En, Id)) {
+      OutCardId = Id;
+      return bRu && !Ru.IsEmpty() ? Ru : (!En.IsEmpty() ? En : Fallback);
+    }
+    return Fallback;
   };
   FUmLogEntry E;
   E.Seq = Trail.Seq;
@@ -349,11 +399,16 @@ void AS08FlowGameMode::UmHudLogTrail(const FS09LastMovement& Trail, const FStrin
         S08TeamLook(BoardActor->TeamOfFighter(*Mover), Mover->OwnerId == ViewerId, BoardActor->GetTeamColorMode()) == ES08TeamSlot::P2 ? 1 : 0;
   }
   const bool bEffect = Trail.Source == TEXT("EFFECT");
-  const FS09CardView* Card = FindCard(bEffect ? CardName : Trail.BoostName);
+  FString FoundCardId;
   FS09LastMovement Shown = Trail;
-  if (Trail.bBoost) Shown.BoostName = UmText::SanitizeDisplayGlyphs(Title(Card, Trail.BoostName), bRu);
-  const FString ShownCard = UmText::SanitizeDisplayGlyphs(bEffect ? Title(Card, CardName) : CardName, bRu);
-  if (Card) E.CardId = Card->CardId;
+  if (Trail.bBoost) {
+    FString BoostCardId;
+    Shown.BoostName = UmText::SanitizeDisplayGlyphs(ResolveTitle(Trail.BoostName, BoostCardId), bRu);
+    if (!bEffect && FoundCardId.IsEmpty()) FoundCardId = BoostCardId;
+  }
+  const FString ShownCard =
+      UmText::SanitizeDisplayGlyphs(bEffect ? ResolveTitle(CardName, FoundCardId) : CardName, bRu);
+  if (!FoundCardId.IsEmpty()) E.CardId = FoundCardId;
   // 2026-10-21 recheck (v-36: «Крылатое буйство» x3 without the step): a step of a per-fighter effect that left its
   // fighter in place has no move in the trail - the fighter of the resolved choice (seen in pendingEffects) is shown
   // as a move with an empty path («Гарпия 1 — на месте»); the next step of the same play (the previous row, seq - 1)

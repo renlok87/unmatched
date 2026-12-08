@@ -311,11 +311,12 @@ void US08ArtPlateWidget::ApplyTexts(const FS08PlateTexts& Texts) {
     M.Role = Texts.Role;
     M.Side = Texts.Side;
     M.Hp = Texts.Hp;
+    M.Ability = Texts.Ability;
     M.TeamSlot = Texts.TeamSlot;
     M.bTarget = Texts.bTarget;
     V2Plate->ApplyModel(M);
-    // VS-5 E4: the placement takes the plate as drawn - 110 su, 144 with «ЦЕЛЬ»
-    Style.SizeSu = FVector2D(UmWorldLayer::PlateWSu, UmWorldLayer::PlateHeightSu(M.bTarget));
+    // VS-5 E4: the placement takes the plate as drawn - 110 su, 144 with «ЦЕЛЬ», plus compact hero ability block when present
+    Style.SizeSu = FVector2D(UmWorldLayer::PlateWSu, UmWorldLayer::PlateHeightSu(M.bTarget, M.Ability));
   }
   bOwn = Texts.bOwn;
   TeamSlot = Texts.TeamSlot;
@@ -737,6 +738,11 @@ void US08ArtDamageWidget::SetV2(bool bOn) {
 void US08ArtDamageWidget::ShowNumber(const FString& FighterId, int32 Amount, int32 Seq, int32 LifeMs, bool bReduced) {
   if (bV2 && V2Damage) {
     V2Damage->Push(FighterId, Amount, Seq, LifeMs, bReduced);
+    return;
+  }
+  if (Amount == UmWorldDamage::BlockSentinel) {
+    ApplyAmount(UmWorldDamage::NumberText(Amount));
+    if (DamageText) DamageText->SetColorAndOpacity(FSlateColor(FLinearColor::FromSRGBColor(FColor(0xD8, 0xEC, 0xFF))));
     return;
   }
   if (Amount >= 0) {

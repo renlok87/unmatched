@@ -364,6 +364,8 @@ void AS08FlowGameMode::UpdateBoardCamera(float DeltaSeconds) {
                             !HasModalInput() && !UmPauseOwnsInput();
   Ctx.bViewportHasFocus = ViewportHasFocus();
   Ctx.bCursorOverHud = CursorOverHud();
+  Ctx.bBench = bBench;
+  Ctx.bReducedMotion = S08IconMotion::IsReducedMotion();
   Ctx.CombatSkipFrame = MatchPresentation ? MatchPresentation->CombatSkipFrame : MAX_uint64;
   BoardInput->UpdateBoardCamera(DeltaSeconds, Ctx);
 }

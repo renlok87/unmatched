@@ -323,6 +323,11 @@ public:
   /** FX-19 (ВР-20, Z-2): the hit look of the fighter - the white flash then the cream rim (PlayHitFx); the red
    *  fill only with -S08HitTintLegacy. bDamage = false: the rim only (урон 0, FX-23). */
   void PlayFighterHitFx(const FString& FighterId, float WindowSeconds, bool bDamage);
+  /** Short additive kinetic recoil / lunge offset along WorldDir (uu), snapped cleanly back to the cell center. */
+  void PlayFighterKineticImpulse(const FString& FighterId, const FVector& WorldDir, float DistanceUU,
+                                 float DurationSeconds);
+  /** Pure curve evaluator for kinetic recoil/lunge (0..1 weight, exposed for automation tests). */
+  static float EvalKineticImpulseWeight(double ElapsedMs, double DurationMs);
   /** MS-T-16 (CUE-007): starts the moves of one seq at NowMs (the snapshot frame) - one plan per fighter
    *  (FS08MoveAnim::BuildPlans); returns the number of figures that animate (a snapped plan lands at once). */
   int32 PlayFighterMoves(const TArray<FS08MovePlan>& Plans, const FS08MoveAnimParams& Params, int64 NowMs);
@@ -568,6 +573,13 @@ private:
   TArray<TObjectPtr<AS08FighterActor>> FighterActors;
   TMap<FString, TWeakObjectPtr<AActor>> DamageNumbers;
   TMap<FString, FIntPoint> DamageNumberInfo;  // fighter id -> (amount, seq) of the live number
+  struct FKineticImpulse {
+    FVector BaseWorld = FVector::ZeroVector;
+    FVector PeakOffset = FVector::ZeroVector;
+    int64 StartMs = 0;
+    double DurationMs = 240.0;
+  };
+  TMap<FString, FKineticImpulse> KineticImpulses;
   FString TeamP1OwnerId;
   ES08TeamColorMode TeamColorMode = ES08TeamColorMode::Absolute;
   bool bScreenLabelMode = false;

@@ -11,6 +11,7 @@
 #include "UmPortrait.h"
 #include "UmText.h"
 #include "Blueprint/WidgetTree.h"
+#include "Brushes/SlateRoundedBoxBrush.h"
 #include "Components/Border.h"
 #include "Components/CanvasPanel.h"
 #include "Components/Image.h"
@@ -284,6 +285,25 @@ bool UUmScreenGameOver::Initialize() {
   }
   Icon(LeftHeart, TEXT("resource-hp-fallen"), UmGoHeartSu);
   Icon(RightHeart, TEXT("resource-hp-fallen"), UmGoHeartSu);
+  if (Content && WidgetTree) {
+    StatsStrip = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), FName(TEXT("StatsStrip")));
+    StatsText = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), FName(TEXT("StatsText")));
+    if (StatsStrip && StatsText) {
+      StatsStrip->SetVisibility(ESlateVisibility::Collapsed);
+      FLinearColor StripBg = Theme.Color(TEXT("card.navy"));
+      StripBg.A = 0.72f;
+      StatsStrip->SetBrush(FSlateRoundedBoxBrush(StripBg, 8.0f, Theme.Color(TEXT("panel.edge")), 1.0f));
+      StatsStrip->SetPadding(FMargin(12.0f, 4.0f));
+      StatsStrip->SetHorizontalAlignment(HAlign_Center);
+      StatsStrip->SetVerticalAlignment(VAlign_Center);
+      Style(StatsText, TEXT("type.caption"), TEXT("text.primary"));
+      StatsText->SetColorAndOpacity(FSlateColor(FLinearColor::FromSRGBColor(FColor(0xE8, 0xDC, 0xC0, 0xFF))));
+      StatsText->SetJustification(ETextJustify::Center);
+      StatsText->SetVisibility(ESlateVisibility::HitTestInvisible);
+      StatsStrip->SetContent(StatsText);
+      Content->AddChild(StatsStrip);
+    }
+  }
   // the frame is the whole canvas, clear: the modal and the strip are its parts
   if (Frame) Frame->SetBrush(FSlateNoResource());
   Refresh();
@@ -462,6 +482,13 @@ void UUmScreenGameOver::Refresh() {
     Vis(Hearts[I], bHeart);
   }
   Place(VersusText, FVector2D(Ax - 0.5f * (2.0f * Off - DiscSu), DiscY + 0.5f * DiscSu - 15.0f), FVector2D(2.0f * Off - DiscSu, 30.0f));
+  if (StatsStrip && StatsText) {
+    const bool bHasStats = !Model.StatsSummary.IsEmpty();
+    StatsText->SetText(FText::FromString(Model.StatsSummary));
+    const float StatY = Y0 + (bClassS ? 426.0f : 434.0f);
+    Place(StatsStrip, FVector2D(MR.Min.X + 36.0f, StatY), FVector2D(MS.X - 72.0f, 34.0f));
+    Vis(StatsStrip, bHasStats && !Model.bBoard);
+  }
   // ---- the button row (ВР-VS5-SC34-05, ВР-VS5-SC37-03): chips V / Enter, gaps 16 -> 8 -> no chips when it does not fit
   const FText KeyV = FText::FromString(TEXT("V"));
   const FText KeyEnter = FText::FromString(TEXT("Enter"));
@@ -575,8 +602,12 @@ void UUmScreenGameOver::SetViewAlphas(float ResultsAlpha, float StripAlpha) {
                      static_cast<UWidget*>(VersusText.Get()), static_cast<UWidget*>(LeftName.Get()), static_cast<UWidget*>(RightName.Get()),
                      static_cast<UWidget*>(LeftCaption.Get()), static_cast<UWidget*>(RightCaption.Get()),
                      static_cast<UWidget*>(LeftVerdict.Get()), static_cast<UWidget*>(RightVerdict.Get()), static_cast<UWidget*>(LeftHeart.Get()),
-                     static_cast<UWidget*>(RightHeart.Get())}) {
+                     static_cast<UWidget*>(RightHeart.Get()), static_cast<UWidget*>(StatsStrip.Get())}) {
     if (W) W->SetRenderOpacity(ResultsA);
+  }
+  if (StatsStrip) {
+    const bool bShowStats = bResults && !Model.bBoard && !Model.StatsSummary.IsEmpty();
+    StatsStrip->SetVisibility(bShowStats ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
   }
   for (UUmButton* B : {ViewBoardButton.Get(), AgainButton.Get(), LobbyButton.Get()}) {
     if (!B) continue;

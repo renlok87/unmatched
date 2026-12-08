@@ -26,6 +26,7 @@ struct FS08PlateTexts {
   // VS-4 HB-46 (the H12 plate, UI/UmWorldLayer.h): the role line, the side chip text, «ЦЕЛЬ» in the attack mode
   FText Role;
   FText Side;
+  FText Ability;
   bool bTarget = false;
 };
 

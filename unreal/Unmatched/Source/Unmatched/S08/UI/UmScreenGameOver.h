@@ -67,10 +67,11 @@ struct UNMATCHED_API FUmGameOverModel {
   bool bBoard = false;       // SC-36: the board view
   bool bAgainBusy = false;   // SC-37: «Создаём партию…»
   bool bLobbyBusy = false;   // the lobby return was sent
+  FString StatsSummary;      // optional post-match telemetry strip (empty = hidden)
   bool operator==(const FUmGameOverModel& O) const {
     return Outcome == O.Outcome && WinnerHero == O.WinnerHero && LoserHero == O.LoserHero && Turn == O.Turn &&
            DurationSec == O.DurationSec && Left == O.Left && Right == O.Right && bVsAi == O.bVsAi && bKeyChips == O.bKeyChips &&
-           bBoard == O.bBoard && bAgainBusy == O.bAgainBusy && bLobbyBusy == O.bLobbyBusy;
+           bBoard == O.bBoard && bAgainBusy == O.bAgainBusy && bLobbyBusy == O.bLobbyBusy && StatsSummary == O.StatsSummary;
   }
   bool operator!=(const FUmGameOverModel& O) const { return !(*this == O); }
 };
@@ -198,6 +199,8 @@ class UNMATCHED_API UUmScreenGameOver : public UUmModalBase {
   UPROPERTY(BlueprintReadOnly, Category = "Um Screen", meta = (BindWidget)) TObjectPtr<UUmButton> ResultsButton;
   UPROPERTY(BlueprintReadOnly, Category = "Um Screen", meta = (BindWidget)) TObjectPtr<UUmButton> StripLobbyButton;
   UPROPERTY(BlueprintReadOnly, Category = "Um Screen", meta = (BindWidgetOptional)) TObjectPtr<UCanvasPanel> Content;
+  UPROPERTY() TObjectPtr<UBorder> StatsStrip;
+  UPROPERTY() TObjectPtr<UTextBlock> StatsText;
   UPROPERTY() TArray<TObjectPtr<UObject>> KeepAlive;
 
  protected:

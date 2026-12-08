@@ -33,6 +33,8 @@ inline constexpr float PadXSu = 8.0f;
 inline constexpr float PadYSu = 4.0f;
 inline constexpr float HealIconSu = 24.0f;
 inline constexpr float GapPx = 4.0f;
+/** Sentinel Amount meaning a 0-damage blocked attack («БЛОК!» / «BLOCKED!»); distinct from 0 (ignored) and <0 (heal). */
+inline constexpr int32 BlockSentinel = MIN_int32;
 /** -S08SlateHud=damage is the rollback; anything else draws the FX-22 look. */
 UNMATCHED_API bool DamageV2();
 /** «−{n}» (hud.damage.minus) for a damage (Amount > 0), «+{n}» (hud.damage.plus) for a heal (Amount < 0). */

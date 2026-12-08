@@ -100,6 +100,13 @@ void AS08FlowGameMode::S08FxBlock(const FString& TargetId, int32 Seq) {
 void AS08FlowGameMode::S08FxHealCue(const FString& FighterId, int32 Amount, int32 Seq) {
   // FX-25 (ВР-FX13): the snapshot frame + 200 ms; a staging of the same seq holds it to its end (S08FxCombatEnd)
   if (FighterId.IsEmpty() || Amount <= 0 || S08FxStale(Seq, TEXT("heal"))) return;
+  if (const FS08BoardFighter* Healed = MatchState.FindFighter(FighterId)) {
+    const FString ViewerId = ViewerIdNow();
+    if (!ViewerId.IsEmpty() && Healed->OwnerId == ViewerId) {
+      MatchStats.ResetFor(Flow.IsValid() ? Flow->GetRoom().GameId : FString());
+      MatchStats.HealingDone += Amount;
+    }
+  }
   MatchPresentation->CombatFx.Heals.Add({FighterId, Amount, Seq, static_cast<double>(NowMs()) + S08CombatFx::HealDelayMs});
   FS08Trace::Write(FString::Printf(TEXT("FX heal plan fighter=%s amount=%d seq=%d staged=%d"), *FighterId, Amount, Seq,
                                    MatchPresentation->CombatStage.IsActive() && MatchPresentation->CombatStage.GetSeq() == Seq ? 1 : 0));

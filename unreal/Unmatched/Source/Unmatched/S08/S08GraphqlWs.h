@@ -57,6 +57,8 @@ public:
   void Connect();
   void Close();
   bool IsAcked() const { return bAcked; }
+  /** True when InUrl targets localhost / 127.x.x.x / [::1] (where HTTP_PROXY must never intercept the WS handshake). */
+  static bool IsLoopbackUrl(const FString& InUrl);
 
   /** Subscribes to gameStateUpdated(gameId, since). Returns the operation id
    *  (empty on immediate failure). The snapshot handler runs for every

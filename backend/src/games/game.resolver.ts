@@ -238,6 +238,21 @@ export class GameResolver {
   }
 
   /**
+   * Выбрать героя для ИИ-оппонента в VS_AI комнате (только хост, LOBBY).
+   * Поддерживает конкретный heroId или 'random' (случайный из 36 UE5_READY героев).
+   */
+  @Mutation(() => GameResponse, { name: 'selectAiHero' })
+  @UseGuards(GqlAuthGuard, GqlThrottlerGuard)
+  @Throttle({ default: { limit: 15, ttl: 60000 } })
+  async selectAiHero(
+    @Args('gameId', { type: () => String }) gameId: string,
+    @Args('heroId', { type: () => String }) heroId: string,
+    @CurrentUser() user: any,
+  ): Promise<GameResponse> {
+    return await this.gameService.selectAiHero(gameId, user.id, heroId);
+  }
+
+  /**
    * SEL (docs/game-design/select-screens/02-DESIGN.md §2): хост меняет поле в лобби комнаты
    * Rate limited: 10 запросов в минуту
    */

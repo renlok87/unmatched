@@ -142,6 +142,8 @@ class UNMATCHED_API UUmScreenLogin : public UUmScreenBase {
   UPROPERTY(BlueprintReadOnly, Category = "Um Screen", meta = (BindWidgetOptional)) TObjectPtr<US08AnimatedIconWidget> ErrorIcon;
   UPROPERTY(BlueprintReadOnly, Category = "Um Screen", meta = (BindWidgetOptional)) TObjectPtr<UTextBlock> WhyText;
   UPROPERTY(BlueprintReadOnly, Category = "Um Screen", meta = (BindWidgetOptional)) TObjectPtr<UCanvasPanel> Content;
+  UPROPERTY() TObjectPtr<UTextBlock> BrandTitle;
+  UPROPERTY() TObjectPtr<UTextBlock> BrandSubtitle;
 
  protected:
   virtual void BuildContent() override;

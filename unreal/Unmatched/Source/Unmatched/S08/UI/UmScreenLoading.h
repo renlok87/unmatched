@@ -125,12 +125,16 @@ class UNMATCHED_API UUmScreenLoading : public UUmScreenBase {
   UPROPERTY(BlueprintReadOnly, Category = "Um Screen", meta = (BindWidgetOptional)) TObjectPtr<UCanvasPanel> Content;
   UPROPERTY() TArray<TObjectPtr<UObject>> KeepAlive;
   // ---- SEL VS look (created in code)
+  UPROPERTY() TObjectPtr<UBorder> VsBackdrop[2];
+  UPROPERTY() TObjectPtr<UBorder> VsCenterBeam;
   UPROPERTY() TObjectPtr<UBorder> VsNiche[2];
   UPROPERTY() TObjectPtr<UImage> VsView[2];
   UPROPERTY() TObjectPtr<UBorder> VsPlate[2];
   UPROPERTY() TObjectPtr<UBorder> VsMedal;
+  UPROPERTY() TObjectPtr<UBorder> VsMedalInner;
   UPROPERTY() TObjectPtr<UTextBlock> VsMark;
   UPROPERTY() TObjectPtr<UBorder> VsStrip;
+  UPROPERTY() TObjectPtr<UTextBlock> VsTipText;
   UPROPERTY() TObjectPtr<UBorder> VsSideDisc[2];
   UPROPERTY() TObjectPtr<UTextBlock> VsSideText[2];
   UPROPERTY() TArray<TObjectPtr<UObject>> VsKeepAlive;

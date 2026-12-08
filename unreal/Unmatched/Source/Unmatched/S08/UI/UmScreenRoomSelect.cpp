@@ -259,6 +259,17 @@ void UUmScreenRoom::SelBuild() {
     M.MinWidthSu = 140.0f;
     BackButton->ApplyModel(M);
   }
+  AiPickButton = Tree.ConstructWidget<UUmButton>(ButtonClass, FName(TEXT("AiPickButton")));
+  AiRandomButton = Tree.ConstructWidget<UUmButton>(ButtonClass, FName(TEXT("AiRandomButton")));
+  for (UUmButton* B : {AiPickButton.Get(), AiRandomButton.Get()}) {
+    if (!B) continue;
+    if (VeilAt != INDEX_NONE) {
+      Content->InsertChildAt(VeilAt, B);
+    } else {
+      Content->AddChild(B);
+    }
+    B->SetVisibility(ESlateVisibility::Collapsed);
+  }
   Showcase = AUmHeroShowcase::Get(GetWorld());
   for (int32 S = 0; S < 2; ++S) {
     if (UTexture* Tex = Showcase.IsValid() ? Showcase->GetDisplayTexture(S) : nullptr) {
@@ -319,6 +330,27 @@ void UUmScreenRoom::SelSyncTiles() {
 
 void UUmScreenRoom::SelTileClick(int32 Index) {
   if (Phase != EUmRoomPhase::Room) return;
+  if (bPickingAiHero && Model.bVsAi && Model.bHost && Input.OnPickAi) {
+    if (Index == Model.Heroes.Num()) {
+      Sound(TEXT("UI-SELECT"));
+      bPickingAiHero = false;
+      Input.OnPickAi(TEXT("random"));
+      Refresh();
+      Layout();
+      return;
+    }
+    if (Model.Heroes.IsValidIndex(Index)) {
+      const FUmHeroCardModel& H = Model.Heroes[Index];
+      if (H.HeroId != Model.OwnHeroId && H.bEnabled && H.bDetails) {
+        Sound(TEXT("UI-SELECT"));
+        bPickingAiHero = false;
+        Input.OnPickAi(H.HeroId);
+        Refresh();
+        Layout();
+      }
+    }
+    return;
+  }
   if (Index == Model.Heroes.Num()) {  // «Случайный»: one of the free heroes (never the other side's pick, GD-016)
     TArray<int32> Free;
     for (int32 I = 0; I < Model.Heroes.Num(); ++I) {
@@ -351,6 +383,7 @@ void UUmScreenRoom::ResetRoomState() {
   HoverChangedAt = 0.0;
   HoverBoard = INDEX_NONE;
   bForceHeroStep = false;
+  bPickingAiHero = false;
   PrevOwnHero.Reset();
   PrevOppHero.Reset();
   BothPickedSince = 0.0;
@@ -401,18 +434,22 @@ void UUmScreenRoom::SelBoardHover(int32 Index, bool bOn) {
 // ------------------------------------------------------------------------------------------------ state
 
 bool UUmScreenRoom::IsBoardStep() const {
-  if (!bSel || bForceHeroStep || Model.OwnHeroId.IsEmpty()) return false;
+  if (!bSel || bForceHeroStep || bPickingAiHero || Model.OwnHeroId.IsEmpty()) return false;
   if (!(Model.bVsAi || Model.bOppHero)) return false;
   return BothPickedSince > 0.0 && SelNow() - BothPickedSince >= SelLockBeatS;
 }
 
 int32 UUmScreenRoom::SelHeroIndexForSide(int32 Side) const {
   if (Side == 0) {
-    if (!IsBoardStep() && Tiles.IsValidIndex(HoverTile) && HoverTile < Model.Heroes.Num() &&
+    if (!bPickingAiHero && !IsBoardStep() && Tiles.IsValidIndex(HoverTile) && HoverTile < Model.Heroes.Num() &&
         Model.Heroes[HoverTile].State != EUmHeroCardState::Taken) {
       return HoverTile;
     }
     return Model.Heroes.IndexOfByPredicate([this](const FUmHeroCardModel& H) { return H.HeroId == Model.OwnHeroId; });
+  }
+  if (bPickingAiHero && !IsBoardStep() && Tiles.IsValidIndex(HoverTile) && HoverTile < Model.Heroes.Num() &&
+      Model.Heroes[HoverTile].HeroId != Model.OwnHeroId) {
+    return HoverTile;
   }
   const FUmRoomSlotModel& Opp = Model.Slots[1 - FMath::Clamp(Model.OwnSeat, 0, 1)];
   if (Opp.HeroName.IsEmpty()) return INDEX_NONE;
@@ -421,11 +458,15 @@ int32 UUmScreenRoom::SelHeroIndexForSide(int32 Side) const {
 
 int32 UUmScreenRoom::SelShowcaseHeroIndexForSide(int32 Side) const {
   if (Side == 0) {
-    if (!IsBoardStep() && Tiles.IsValidIndex(DebouncedHoverTile) && DebouncedHoverTile < Model.Heroes.Num() &&
+    if (!bPickingAiHero && !IsBoardStep() && Tiles.IsValidIndex(DebouncedHoverTile) && DebouncedHoverTile < Model.Heroes.Num() &&
         Model.Heroes[DebouncedHoverTile].State != EUmHeroCardState::Taken) {
       return DebouncedHoverTile;
     }
     return Model.Heroes.IndexOfByPredicate([this](const FUmHeroCardModel& H) { return H.HeroId == Model.OwnHeroId; });
+  }
+  if (bPickingAiHero && !IsBoardStep() && Tiles.IsValidIndex(DebouncedHoverTile) && DebouncedHoverTile < Model.Heroes.Num() &&
+      Model.Heroes[DebouncedHoverTile].HeroId != Model.OwnHeroId) {
+    return DebouncedHoverTile;
   }
   return SelHeroIndexForSide(Side);
 }
@@ -466,10 +507,16 @@ void UUmScreenRoom::SelRefresh() {
   const bool bBoard = IsBoardStep();
   const int32 Own = FMath::Clamp(Model.OwnSeat, 0, 1);
   // ---- title
-  StepTitle->SetText(bBoard ? SelT(TEXT("screens.sel.board.title"), TEXT("ВЫБОР ПОЛЯ"), TEXT("CHOOSE THE BOARD"))
-                            : SelT(TEXT("screens.sel.hero.title"), TEXT("ВЫБОР ГЕРОЯ"), TEXT("CHOOSE YOUR HERO")));
-  StepSub->SetText(bBoard ? SelT(TEXT("screens.sel.step2"), TEXT("шаг 2 из 2"), TEXT("step 2 of 2"))
-                          : SelT(TEXT("screens.sel.step1"), TEXT("шаг 1 из 2"), TEXT("step 1 of 2")));
+  const bool bRu = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName() != TEXT("en");
+  if (bPickingAiHero) {
+    StepTitle->SetText(FText::FromString(bRu ? TEXT("ГЕРОЙ СОПЕРНИКА (ИИ)") : TEXT("CHOOSE AI OPPONENT")));
+    StepSub->SetText(FText::FromString(bRu ? TEXT("выберите любого из 36 бойцов для бота") : TEXT("pick any hero for the bot")));
+  } else {
+    StepTitle->SetText(bBoard ? SelT(TEXT("screens.sel.board.title"), TEXT("ВЫБОР ПОЛЯ"), TEXT("CHOOSE THE BOARD"))
+                              : SelT(TEXT("screens.sel.hero.title"), TEXT("ВЫБОР ГЕРОЯ"), TEXT("CHOOSE YOUR HERO")));
+    StepSub->SetText(bBoard ? SelT(TEXT("screens.sel.step2"), TEXT("шаг 2 из 2"), TEXT("step 2 of 2"))
+                            : SelT(TEXT("screens.sel.step1"), TEXT("шаг 1 из 2"), TEXT("step 1 of 2")));
+  }
   // ---- niches and plates
   for (int32 S = 0; S < 2; ++S) {
     const FUmRoomSlotModel& Seat = Model.Slots[S == 0 ? Own : 1 - Own];
@@ -531,9 +578,9 @@ void UUmScreenRoom::SelRefresh() {
     }
     PlateSideDisc[S]->SetVisibility(DiscKey.IsNone() ? ESlateVisibility::Collapsed : ESlateVisibility::HitTestInvisible);
   }
-  // ---- the hero card: the hovered hero, else the own pick
+  // ---- the hero card: the hovered hero, else the active side's pick
   {
-    const int32 HI = SelHeroIndexForSide(0);
+    const int32 HI = SelHeroIndexForSide(bPickingAiHero ? 1 : 0);
     const FUmHeroCardModel* H = Model.Heroes.IsValidIndex(HI) ? &Model.Heroes[HI] : nullptr;
     InfoName->SetText(H ? FText::FromString(H->Name) : SelT(TEXT("screens.sel.info.none"), TEXT("Наведите на героя"), TEXT("Hover a hero")));
     if (H && H->bDetails) {
@@ -564,13 +611,19 @@ void UUmScreenRoom::SelRefresh() {
       if (TileRegions.IsValidIndex(I) && M.Image) M.Region = TileRegions[I];
       const bool bOwnPick = H.HeroId == Model.OwnHeroId;
       const bool bOppPick = !OppSeat.HeroName.IsEmpty() && (H.Key == OppSeat.HeroKey || H.Name == OppSeat.HeroName);
-      M.State = bOppPick || H.State == EUmHeroCardState::Taken ? EUmTileState::Taken
-                : (!H.bEnabled || Model.bBusy || !H.bDetails) ? EUmTileState::Disabled
-                : bOwnPick ? EUmTileState::Picked : EUmTileState::Normal;
+      if (bPickingAiHero) {
+        M.State = bOwnPick ? EUmTileState::Taken
+                  : (!H.bEnabled || Model.bBusy || !H.bDetails) ? EUmTileState::Disabled
+                  : bOppPick ? EUmTileState::Picked : EUmTileState::Normal;
+      } else {
+        M.State = bOppPick || H.State == EUmHeroCardState::Taken ? EUmTileState::Taken
+                  : (!H.bEnabled || Model.bBusy || !H.bDetails) ? EUmTileState::Disabled
+                  : bOwnPick ? EUmTileState::Picked : EUmTileState::Normal;
+      }
       M.bBadge = bOwnPick || bOppPick;
       M.BadgeLook = bOwnPick ? ViewerLook : SelLookOfSide(Own, 1);
       M.BadgeDigit = M.BadgeLook == ES08TeamSlot::P1 ? 1 : 2;
-      M.bSelected = bOwnPick;
+      M.bSelected = bPickingAiHero ? bOppPick : bOwnPick;
     } else {
       M.Id = SelRandomId;
       M.Label = SelT(TEXT("screens.sel.random.hero"), TEXT("Случайный"), TEXT("Random")).ToString();
@@ -639,6 +692,30 @@ void UUmScreenRoom::SelRefresh() {
     FUmButtonModel M = BackButton->GetModel();
     M.bEnabled = !Model.bOwnReady && !Model.bBusy;
     BackButton->ApplyModel(M);
+  }
+  // VS_AI opponent controls: let the host pick any of the 36 heroes (or roll a random opponent) live!
+  const bool bShowAiControls = Model.bVsAi && Model.bHost && Phase == EUmRoomPhase::Room && !Model.bOwnReady;
+  if (AiPickButton) {
+    FUmButtonModel M;
+    M.Variant = EUmButtonVariant::Normal;
+    M.Label = FText::FromString(bPickingAiHero ? (bRu ? TEXT("Готово (ИИ)") : TEXT("Done (AI)"))
+                                               : (bRu ? TEXT("Выбрать ИИ") : TEXT("Pick AI")));
+    M.HeightSu = 36.0f;
+    M.MinWidthSu = 120.0f;
+    M.bEnabled = !Model.bBusy;
+    M.bSelected = bPickingAiHero;
+    AiPickButton->ApplyModel(M);
+    Vis(AiPickButton, bShowAiControls, true);
+  }
+  if (AiRandomButton) {
+    FUmButtonModel M;
+    M.Variant = EUmButtonVariant::Normal;
+    M.Label = FText::FromString(bRu ? TEXT("Случайный ИИ") : TEXT("Random AI"));
+    M.HeightSu = 36.0f;
+    M.MinWidthSu = 128.0f;
+    M.bEnabled = !Model.bBusy;
+    AiRandomButton->ApplyModel(M);
+    Vis(AiRandomButton, bShowAiControls, true);
   }
 }
 
@@ -764,14 +841,14 @@ void UUmScreenRoom::SelLayout() {
     }
   } else {
     if (DeckButton) Vis(DeckButton, false);
-    const float PW = FMath::Min(CW, 800.0f * K);
+    const float PW = FMath::Min(CW, 672.0f * K);
     const float PHh = PW * 9.0f / 16.0f;
     const float PX = Mid - 0.5f * PW;
-    const float PY = SelTop + 104.0f * K;
+    const float PY = SelTop + 90.0f * K;
     P(PreviewFrame, PX - 4.0f, PY - 4.0f, PW + 8.0f, PHh + 8.0f);
     P(Preview, PX, PY, PW, PHh);
-    P(PreviewName, CX0, PY + PHh + 16.0f * K, CW, 40.0f);
-    P(PreviewHint, CX0, PY + PHh + 58.0f * K, CW, 24.0f);
+    P(PreviewName, CX0, PY + PHh + 12.0f * K, CW, 36.0f);
+    P(PreviewHint, CX0, PY + PHh + 48.0f * K, CW, 24.0f);
     const TArray<UmLobby::FBoardCatalogEntry>& Catalog = UmLobby::GetBoardCatalog();
     const int32 BoardN = Catalog.Num();
     const float BH = SelBoardTileH * K, G = SelGap * K;
@@ -783,7 +860,7 @@ void UUmScreenRoom::SelLayout() {
       N += bAvailable ? 1 : 0;
     }
     if (N == 0) return;
-    const float RowY = PY + PHh + 96.0f * K;
+    const float RowY = PY + PHh + 80.0f * K;
     const ES08TeamSlot ViewerLook = SelLookOfSide(FMath::Clamp(Model.OwnSeat, 0, 1), 0);
     if (N <= 6) {
       const float BW = FMath::Min(SelBoardTileW * K, (CW - (N - 1) * G) / N);
@@ -832,6 +909,22 @@ void UUmScreenRoom::SelLayout() {
         Tile->Apply(Tile->GetModel(), FVector2D(BW, TileH), ViewerLook);
       }
     }
+  }
+  // VS_AI opponent hero buttons: top of right niche on Step 1 (never colliding with Plate[1] sidekicks),
+  // and directly beneath Plate[1] on Step 2 where the smaller niche leaves clean space above the footer.
+  if (AiPickButton && AiRandomButton && Model.bVsAi && Model.bHost && Phase == EUmRoomPhase::Room && !Model.bOwnReady) {
+    const float Rim = 14.0f * K;
+    const float PlateH = FMath::Max(92.0f, PH);
+    const float FooterY = UmRoom::Layout(CanvasSu, bClassS).Bottom.Y;
+    const float BtnH = 36.0f;
+    const float PadX = bBoard ? 0.0f : 10.0f;
+    const float Gap = 10.0f;
+    const float HalfW = FMath::Max(110.0f, 0.5f * (VW - 2.0f * PadX - Gap));
+    const float BtnY = bBoard
+        ? FMath::Min(Top + VH + Rim + 6.0f * K + PlateH + 8.0f, FooterY - BtnH - 6.0f)
+        : (Top + 10.0f);
+    PC(AiPickButton, NX[1] + PadX, BtnY, HalfW, BtnH);
+    PC(AiRandomButton, NX[1] + PadX + HalfW + Gap, BtnY, HalfW, BtnH);
   }
   // the back button next to «Выйти» in the bottom strip
   if (BackButton && bBoard) {

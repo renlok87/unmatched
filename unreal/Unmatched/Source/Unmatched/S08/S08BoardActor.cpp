@@ -1,4 +1,5 @@
 #include "S08BoardActor.h"
+#include "UI/UmWorldDamage.h"
 #include "Algo/AllOf.h"
 #include "Fx/S08CueFx.h"
 #include "Fx/S08FieldFx.h"
@@ -464,7 +465,10 @@ void AS08BoardActor::ShowDamageNumber(const FString& FighterId, int32 Damage,
   const FS08BoardFighter* Target = Fighters.FindByPredicate(
       [&](const FS08BoardFighter& Fighter) { return Fighter.Id == FighterId; });
   if (!Target) return;
-  if (!DamageDedupe.Accept(Damage < 0 ? FighterId + TEXT("#heal") : FighterId, SequenceNumber)) {
+  const bool bBlock = Damage == UmWorldDamage::BlockSentinel;
+  const FString DedupeKey = bBlock ? FighterId + TEXT("#block")
+                                   : (Damage < 0 ? FighterId + TEXT("#heal") : FighterId);
+  if (!DamageDedupe.Accept(DedupeKey, SequenceNumber)) {
     FS08Trace::Write(FString::Printf(
         TEXT("ARTPREVIEW damage-number duplicate ignored fighter=%s amount=%d seq=%d"),
         *FighterId, Damage, SequenceNumber));
@@ -482,10 +486,13 @@ void AS08BoardActor::ShowDamageNumber(const FString& FighterId, int32 Damage,
   if (!Number) return;
   UTextRenderComponent* Text = NewObject<UTextRenderComponent>(Number, TEXT("DamageNumber"));
   Number->SetRootComponent(Text);
-  Text->SetText(Damage > 0 ? S08ArtHudText::DamageNumber(Damage) : FText::FromString(FString::Printf(TEXT("+%d"), -Damage)));
+  Text->SetText(bBlock ? UmWorldDamage::NumberText(Damage)
+                       : (Damage > 0 ? S08ArtHudText::DamageNumber(Damage)
+                                     : FText::FromString(FString::Printf(TEXT("+%d"), -Damage))));
   Text->SetHorizontalAlignment(EHTA_Center);
   Text->SetWorldSize(25.0f);
-  Text->SetTextRenderColor(Damage > 0 ? FColor(255, 224, 175) : FColor(0x8C, 0xE6, 0x9A));  // damage.text / fx.heal
+  Text->SetTextRenderColor(bBlock ? FColor(0xD8, 0xEC, 0xFF)
+                                  : (Damage > 0 ? FColor(255, 224, 175) : FColor(0x8C, 0xE6, 0x9A)));
   Text->SetCollisionEnabled(ECollisionEnabled::NoCollision);
   S08ApplyGameLayerPrimitive(Text);
   Text->RegisterComponent();
@@ -517,6 +524,35 @@ void AS08BoardActor::PlayFighterHitFx(const FString& FighterId, float WindowSeco
   if (AS08FighterActor* Actor = FindFighterActor(FighterId)) Actor->PlayHitFx(WindowSeconds, bDamage);
 }
 
+float AS08BoardActor::EvalKineticImpulseWeight(double ElapsedMs, double DurationMs) {
+  if (ElapsedMs <= 0.0 || DurationMs <= 0.0 || ElapsedMs >= DurationMs) return 0.0f;
+  const double U = ElapsedMs / DurationMs;
+  constexpr double PeakU = 0.22;
+  if (U <= PeakU) {
+    return static_cast<float>(FMath::Sin((U / PeakU) * (PI * 0.5)));
+  }
+  const double ReturnU = (U - PeakU) / (1.0 - PeakU);
+  const double Inv = 1.0 - ReturnU;
+  return static_cast<float>(Inv * Inv);
+}
+
+void AS08BoardActor::PlayFighterKineticImpulse(const FString& FighterId, const FVector& WorldDir, float DistanceUU,
+                                               float DurationSeconds) {
+  if (FighterId.IsEmpty() || DistanceUU <= 0.5f || DurationSeconds <= 0.02f) return;
+  AS08FighterActor* Actor = FindFighterActor(FighterId);
+  if (!Actor || Actor->IsMoving() || Actor->IsInDeathHold()) return;
+  const FVector Dir2D = FVector(WorldDir.X, WorldDir.Y, 0.0f).GetSafeNormal();
+  if (Dir2D.IsNearlyZero()) return;
+  const FVector BasePos = KineticImpulses.Contains(FighterId)
+                              ? KineticImpulses[FighterId].BaseWorld
+                              : Actor->GetActorLocation();
+  FKineticImpulse& Imp = KineticImpulses.FindOrAdd(FighterId);
+  Imp.BaseWorld = BasePos;
+  Imp.PeakOffset = Dir2D * FMath::Clamp(DistanceUU, 0.0f, 36.0f);
+  Imp.StartMs = GameNowMs();
+  Imp.DurationMs = FMath::Clamp(static_cast<double>(DurationSeconds) * 1000.0, 60.0, 600.0);
+}
+
 int32 AS08BoardActor::PlayFighterMoves(const TArray<FS08MovePlan>& Plans, const FS08MoveAnimParams& Params,
                                        int64 NowMs) {
   const bool bLegacyFacing = S08Facing::LegacyRequested();
@@ -524,6 +560,10 @@ int32 AS08BoardActor::PlayFighterMoves(const TArray<FS08MovePlan>& Plans, const 
   for (const FS08MovePlan& InPlan : Plans) {
     AS08FighterActor* Actor = FindFighterActor(InPlan.FighterId);
     if (!Actor) continue;
+    if (const FKineticImpulse* OldImp = KineticImpulses.Find(InPlan.FighterId)) {
+      Actor->SetActorLocation(OldImp->BaseWorld);
+      KineticImpulses.Remove(InPlan.FighterId);
+    }
     FS08MovePlan Plan = InPlan;
     if (!bLegacyFacing) {
       // AN-23 (ВР-06; review F7): the plan turns from the angle the figure shows and settles to its v1 rest angle on
@@ -545,6 +585,25 @@ void AS08BoardActor::TickFighterMoves(int64 NowMs) {
     // AN-23 (ВР-06): the move ended - restate the rest angle on the post-move enemies (the plan settled to the
     // pre-move ones; the dead band keeps it when nothing changed).
     if (!Actor->IsMoving()) ApplyFighterRestFacing(Actor, TEXT("move"));
+  }
+  if (KineticImpulses.Num() > 0) {
+    TArray<FString> Finished;
+    for (const TPair<FString, FKineticImpulse>& Entry : KineticImpulses) {
+      AS08FighterActor* Actor = FindFighterActor(Entry.Key);
+      if (!Actor || Actor->IsMoving()) {
+        Finished.Add(Entry.Key);
+        continue;
+      }
+      const double ElapsedMs = static_cast<double>(NowMs - Entry.Value.StartMs);
+      if (ElapsedMs >= Entry.Value.DurationMs) {
+        Actor->SetActorLocation(Entry.Value.BaseWorld);
+        Finished.Add(Entry.Key);
+      } else {
+        const float W = EvalKineticImpulseWeight(ElapsedMs, Entry.Value.DurationMs);
+        Actor->SetActorLocation(Entry.Value.BaseWorld + Entry.Value.PeakOffset * W);
+      }
+    }
+    for (const FString& Key : Finished) KineticImpulses.Remove(Key);
   }
 }
 
@@ -676,6 +735,7 @@ void AS08BoardActor::ClearChildren() {
   }
   DamageNumbers.Reset();
   DamageNumberInfo.Reset();
+  KineticImpulses.Reset();
   for (AActor* Child : HighlightTiles) {
     if (Child) Child->Destroy();
   }

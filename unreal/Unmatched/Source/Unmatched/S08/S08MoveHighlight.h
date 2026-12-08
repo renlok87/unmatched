@@ -157,6 +157,8 @@ struct UNMATCHED_API FS08MoveDraftInput {
   TSet<uint64> PendingCells;
   /** V-17 (DE-017): own fighters that may move in this maneuver. */
   TArray<FString> CandidateFighterIds;
+  /** Hovered enemy's immediate attack threat spaces (adjacent for melee; same zone + adjacent for ranged). */
+  TArray<FIntPoint> ThreatSpaces;
   FIntPoint Hover = FIntPoint(-1, -1);
   /** The board draws leader pips (readability "leaderPip"): a hero's space gets S08PlateFlags::LeaderPip. */
   bool bLeaderPips = false;
@@ -185,6 +187,8 @@ UNMATCHED_API void SetEnabledOverrideForTest(TOptional<bool> bEnabled);
 /** Resolves the channels of every space by 03 §4.2a; deterministic (plates sorted by Y, X). */
 UNMATCHED_API FS08MoveDraftView BuildDraftView(const FS08BoardModel& Board, const TArray<FS08BoardFighter>& Fighters,
                                                const FS08MoveDraftInput& Input);
+/** Pure attack-threat range of a living fighter: adjacent spaces (plus same-zone spaces for ranged fighters). */
+UNMATCHED_API TArray<FIntPoint> ComputeThreatSpaces(const FS08BoardModel& Board, const FS08BoardFighter& Fighter);
 /** The compatibility view of the old SetSelectedFighter(Id, Reachable): every reachable space except the fighter's own
  *  is ReachBase (pending choices and the legacy quick move). */
 UNMATCHED_API FS08MoveDraftView ViewFromReachable(const FS08BoardModel& Board, const TArray<FS08BoardFighter>& Fighters,

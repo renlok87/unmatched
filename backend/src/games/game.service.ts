@@ -413,6 +413,13 @@ export class GameService {
     return this.lobby.selectHero(gameId, userId, heroId);
   }
 
+  async selectAiHero(gameId: string, userId: string, heroId: string): Promise<GameResponse> {
+    if (heroId !== 'random') {
+      await this.validateHeroId(heroId);
+    }
+    return this.lifecycle.selectAiHero(gameId, userId, heroId);
+  }
+
   private generateGameCode(): Promise<string> {
     return generateUniqueGameCode(this.prisma);
   }

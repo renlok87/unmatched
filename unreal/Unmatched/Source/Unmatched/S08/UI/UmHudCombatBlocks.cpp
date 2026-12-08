@@ -69,7 +69,7 @@ TArray<FUmCenterLine> FUmCombatBlocks::CenterLines(const FS09CombatStage& Stage,
     TArray<const FS09CardView*> Cards = {&R.Attack, &R.Defense};
     for (const FS09CardView& B : R.Boosts) Cards.Add(&B);
     for (const FS09CardView* C : Cards) {
-      if (bRu && C->Name == Name && !C->NameRu.IsEmpty()) return C->NameRu;
+      if (bRu && C->Name.Equals(Name, ESearchCase::IgnoreCase) && !C->NameRu.IsEmpty()) return C->NameRu;
     }
     return Name;
   };
@@ -79,7 +79,7 @@ TArray<FUmCenterLine> FUmCombatBlocks::CenterLines(const FS09CombatStage& Stage,
     TArray<const FS09CardView*> Cards = {&R.Attack, &R.Defense};
     for (const FS09CardView& B : R.Boosts) Cards.Add(&B);
     for (const FS09CardView* C : Cards) {
-      if (C->Name == Name && !C->TextRu.IsEmpty()) return C->TextRu;
+      if (C->Name.Equals(Name, ESearchCase::IgnoreCase) && !C->TextRu.IsEmpty()) return C->TextRu;
     }
     return FString();
   };

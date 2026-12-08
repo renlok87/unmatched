@@ -21,6 +21,8 @@
 #include "Components/TextBlock.h"
 #include "Components/UniformGridPanel.h"
 #include "Components/UniformGridSlot.h"
+#include "Internationalization/Culture.h"
+#include "Internationalization/Internationalization.h"
 
 using namespace UmRoomUi;
 
@@ -542,14 +544,20 @@ void UUmScreenRoom::Refresh() {
   };
   const FName Syncing(TEXT("why.syncing"));
   // header
+  const bool bRu = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName() != TEXT("en");
   if (TitleText) {
-    FFormatNamedArguments Args;
-    Args.Add(TEXT("code"), FText::FromString(Model.Code));
-    TitleText->SetText(FText::Format(S(TEXT("screens.room.title")), Args));
+    if (Model.bVsAi && bSel) {
+      TitleText->SetText(FText::FromString(bRu ? TEXT("Одиночная партия · Против ИИ") : TEXT("Solo Match · vs AI")));
+    } else {
+      FFormatNamedArguments Args;
+      Args.Add(TEXT("code"), FText::FromString(Model.Code));
+      TitleText->SetText(FText::Format(S(TEXT("screens.room.title")), Args));
+    }
   }
   if (ModeLabel) ModeLabel->SetText(S(TEXT("screens.lobby.create.mode")));
   if (ModeText) ModeText->SetText(S(Model.bVsAi ? TEXT("screens.lobby.create.mode.ai") : TEXT("screens.lobby.create.mode.1v1")));
   Btn(CopyButton, S(TEXT("screens.room.code.copy")), EUmButtonVariant::Normal, 40.0f, 120.0f, !Model.Code.IsEmpty(), Syncing);
+  if (CopyButton && bSel) Vis(CopyButton, !Model.bVsAi, true);
   Btn(MenuButton, FText::GetEmpty(), EUmButtonVariant::Normal, 40.0f, 40.0f, true, NAME_None, false, FName(TEXT("ui-menu")));
   // board block
   if (BoardTitle) BoardTitle->SetText(S(TEXT("screens.room.board.title")));
@@ -570,7 +578,17 @@ void UUmScreenRoom::Refresh() {
   // bottom strip (ВР-VS4-SC14-07: the host's Start is the one primary; the guest's Ready; a toggle that is on - none)
   Btn(LeaveButton, S(TEXT("screens.room.leave")), EUmButtonVariant::Normal, 40.0f, 160.0f, true, NAME_None);
   const bool bAllReady = FCString::Strcmp(UmRoom::StateName(EUmRoomPhase::Room, Model), TEXT("ready")) == 0;
-  if (StatusText) StatusText->SetText(S(bAllReady ? TEXT("screens.room.status.all.ready") : TEXT("screens.room.status.waiting")));
+  const bool bVsAiWaitHero = Model.bVsAi && !Model.bOwnReady && Model.OwnHeroId.IsEmpty();
+  const bool bVsAiWaitSelf = Model.bVsAi && !Model.bOwnReady && !Model.OwnHeroId.IsEmpty();
+  if (StatusText) {
+    if (bVsAiWaitHero) {
+      StatusText->SetText(FText::FromString(bRu ? TEXT("Выберите героя для начала партии") : TEXT("Pick a hero to begin")));
+    } else if (bVsAiWaitSelf) {
+      StatusText->SetText(FText::FromString(bRu ? TEXT("Нажмите «Готов» для начала партии") : TEXT("Click Ready to start the match")));
+    } else {
+      StatusText->SetText(S(bAllReady ? TEXT("screens.room.status.all.ready") : TEXT("screens.room.status.waiting")));
+    }
+  }
   const FName ReadyNo = UmRoom::ReadyWhy(Model);
   const bool bReadyEnabled = ReadyNo.IsNone() && !Model.bBusy;
   const EUmButtonVariant ReadyVariant = (!Model.bHost && !Model.bOwnReady) ? EUmButtonVariant::Primary : EUmButtonVariant::Normal;
@@ -587,7 +605,13 @@ void UUmScreenRoom::Refresh() {
   } else if (!ReadyNo.IsNone()) {
     Why = ReadyNo;
   }
-  if (WhyText) WhyText->SetText(Why.IsNone() ? FText::GetEmpty() : UmText::Get(EUmTable::Why, Why.ToString()));
+  if (WhyText) {
+    if (bVsAiWaitSelf && Why == FName(TEXT("why.room.not.ready"))) {
+      WhyText->SetText(FText::FromString(bRu ? TEXT("Подтвердите готовность") : TEXT("Confirm ready")));
+    } else {
+      WhyText->SetText(Why.IsNone() ? FText::GetEmpty() : UmText::Get(EUmTable::Why, Why.ToString()));
+    }
+  }
   Vis(WhyText, !Why.IsNone() && Phase == EUmRoomPhase::Room);
   // countdown
   const bool bCount = Phase != EUmRoomPhase::Room;
@@ -705,6 +729,8 @@ void UUmScreenRoom::SetInput(const TSharedPtr<FS09HudPressArbiter>& InArbiter, F
   Bind(ReadyButton, TEXT("screens.room.ready"));
   Bind(StartButton, TEXT("screens.room.start"));
   Bind(BackButton, TEXT("screens.sel.back.hero"));
+  Bind(AiPickButton, TEXT("screens.sel.ai.pick"));
+  Bind(AiRandomButton, TEXT("screens.sel.ai.random"));
   for (int32 I = 0; I < CardPool.Num(); ++I) BindCardPress(CardPool[I], I);
 }
 
@@ -738,7 +764,21 @@ void UUmScreenRoom::OnPressOutcome(FName Id, const FS09HudPressOutcome& Outcome)
   } else if (S == TEXT("screens.sel.back.hero")) {
     Sound(TEXT("UI-BTN-BACK"));
     bForceHeroStep = true;
+    bPickingAiHero = false;
     Layout();
+  } else if (S == TEXT("screens.sel.ai.pick")) {
+    if (Model.bVsAi && Model.bHost && !Model.bOwnReady && !Model.bBusy) {
+      Sound(TEXT("UI-BTN-CLICK"));
+      bPickingAiHero = !bPickingAiHero;
+      if (bPickingAiHero) bForceHeroStep = true;
+      Layout();
+    }
+  } else if (S == TEXT("screens.sel.ai.random")) {
+    if (Model.bVsAi && Model.bHost && !Model.bOwnReady && !Model.bBusy && Input.OnPickAi) {
+      Sound(TEXT("UI-SELECT"));
+      bPickingAiHero = false;
+      Input.OnPickAi(TEXT("random"));
+    }
   } else if (S.StartsWith(TEXT("screens.room.hero.pick."))) {
     const int32 I = FCString::Atoi(*S.RightChop(23));
     if (Model.Heroes.IsValidIndex(I)) {

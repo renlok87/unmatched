@@ -5,6 +5,7 @@
 #include "../S08TurnPortraitWidget.h"
 #include "UmGameHud.h"
 #include "UmPortrait.h"
+#include "UmWorldLayer.h"
 #include "Blueprint/UserWidget.h"
 #include "Components/Border.h"
 
@@ -195,6 +196,13 @@ void FUmPanels::Tick(const FUmPanelsTick& T) {
     GameId = T.GameId;
   }
   auto Fallen = [&T](const FString& Id) { return T.IsCrossed ? T.IsCrossed(Id) : false; };
+  auto ApplyPanelTip = [](UUmHudPlayerPanel* Panel, const FString& HeroServerName) {
+    if (!Panel || HeroServerName.IsEmpty()) return;
+    const FString Ability = UmWorldLayer::AbilityTextOf(HeroServerName);
+    if (Ability.IsEmpty()) return;
+    const FString Display = UmWorldLayer::DisplayNameOf(HeroServerName);
+    Panel->SetToolTipText(FText::FromString(Display + TEXT("\n") + Ability));
+  };
   if (UUmHudPlayerPanel* L = Loc.Get()) {
     if (T.Own) {
       FUmPlayerPanelModel M = UmHudPanel::Gather(EUmPanelSide::Own, T.Own->PlayerId, T.OwnHeroName, *T.Fighters,
@@ -202,6 +210,7 @@ void FUmPanels::Tick(const FUmPanelsTick& T) {
       M.bClassS = bClassS;
       M.PxPerSu = PxPerSu;
       L->ApplyModel(M);
+      ApplyPanelTip(L, T.OwnHeroName);
     }
   }
   if (UUmHudPlayerPanel* O = Opp.Get()) {
@@ -211,6 +220,7 @@ void FUmPanels::Tick(const FUmPanelsTick& T) {
       M.bClassS = bClassS;
       M.PxPerSu = PxPerSu;
       O->ApplyModel(M);
+      ApplyPanelTip(O, T.OppHeroName);
     }
   }
   if (UUmHudOppHand* H = OppHand.Get()) {

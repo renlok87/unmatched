@@ -1,12 +1,19 @@
 #include "S08GraphqlWs.h"
 #include "CoreMinimal.h"
 #include "S08Contracts.h"
+#include "S08TraceLog.h"
 #include "WebSocketsModule.h"
 #include "Async/Async.h"
 #include "Dom/JsonObject.h"
+#include "HAL/PlatformMisc.h"
+#include "Misc/ConfigCacheIni.h"
+#include "Modules/ModuleManager.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
+#if PLATFORM_WINDOWS
+#include <stdlib.h>
+#endif
 
 static const TCHAR* GQLWsQuery =
     TEXT("subscription G($gameId: String!, $since: Float) { gameStateUpdated(gameId: $gameId, since: $since) {")
@@ -29,7 +36,65 @@ void S08WsOnGameThread(const FS08WsAlive& Alive, TFunction<void()> Body) {
     if (Pin.IsValid() && *Pin) Body();
   });
 }
+void S08BypassLoopbackProxyEnv(const FString& Url) {
+  static bool bReinitDone = false;
+  static const TCHAR* ProxyVars[] = {TEXT("HTTP_PROXY"), TEXT("HTTPS_PROXY"), TEXT("http_proxy"), TEXT("https_proxy")};
+  bool bClearedAny = false;
+  for (const TCHAR* Var : ProxyVars) {
+    const FString Current = FPlatformMisc::GetEnvironmentVariable(Var);
+    if (!Current.IsEmpty()) {
+      bClearedAny = true;
+      FPlatformMisc::SetEnvironmentVar(Var, TEXT(""));
+    }
+#if PLATFORM_WINDOWS
+    _wputenv_s(Var, L"");
+#endif
+  }
+#if PLATFORM_WINDOWS
+  // Clear narrow UCRT env table as well because libwebsockets reads C getenv("http_proxy") directly.
+  _putenv_s("HTTP_PROXY", "");
+  _putenv_s("HTTPS_PROXY", "");
+  _putenv_s("http_proxy", "");
+  _putenv_s("https_proxy", "");
+#endif
+  if (bClearedAny) {
+    if (GConfig) {
+      GConfig->SetString(TEXT("HTTP"), TEXT("HttpProxyAddress"), TEXT(""), GEngineIni);
+    }
+    // Engine startup (e.g. XMPP) loads WebSockets before our first Connect(), caching HTTP_PROXY inside
+    // libwebsockets' singleton lws_context. Recycle the module once now that proxy env vars are cleared.
+    if (!bReinitDone && FModuleManager::Get().IsModuleLoaded(TEXT("WebSockets"))) {
+      bReinitDone = true;
+      IModuleInterface& WsMod = FWebSocketsModule::Get();
+      WsMod.ShutdownModule();
+      WsMod.StartupModule();
+      FS08Trace::Write(FString::Printf(TEXT("WS-PROXY recycled WebSockets module without proxy url=%s"), *Url));
+    } else {
+      FS08Trace::Write(FString::Printf(TEXT("WS-PROXY bypassed loopback proxy env url=%s"), *Url));
+    }
+  }
+}
 }  // namespace
+
+bool FS08GraphqlWs::IsLoopbackUrl(const FString& InUrl) {
+  FString Work = InUrl.TrimStartAndEnd();
+  const int32 SchemeEnd = Work.Find(TEXT("://"));
+  if (SchemeEnd != INDEX_NONE) Work = Work.Mid(SchemeEnd + 3);
+  const int32 PathIdx = Work.Find(TEXT("/"));
+  if (PathIdx != INDEX_NONE) Work = Work.Left(PathIdx);
+  const int32 QueryIdx = Work.Find(TEXT("?"));
+  if (QueryIdx != INDEX_NONE) Work = Work.Left(QueryIdx);
+  const int32 AtIdx = Work.Find(TEXT("@"), ESearchCase::CaseSensitive, ESearchDir::FromEnd);
+  if (AtIdx != INDEX_NONE) Work = Work.Mid(AtIdx + 1);
+  if (Work.StartsWith(TEXT("["))) {
+    const int32 Close = Work.Find(TEXT("]"));
+    const FString Host6 = Close != INDEX_NONE ? Work.Mid(1, Close - 1) : FString();
+    return Host6 == TEXT("::1") || Host6 == TEXT("0:0:0:0:0:0:0:1");
+  }
+  const int32 ColonIdx = Work.Find(TEXT(":"));
+  const FString Host = (ColonIdx != INDEX_NONE ? Work.Left(ColonIdx) : Work).ToLower();
+  return Host == TEXT("localhost") || Host == TEXT("127.0.0.1") || Host.StartsWith(TEXT("127."));
+}
 
 FS08GraphqlWs::FS08GraphqlWs(FString InUrl, FString InAccessToken)
     : Url(MoveTemp(InUrl)), AccessToken(MoveTemp(InAccessToken)) {}
@@ -68,6 +133,10 @@ void FS08GraphqlWs::Connect() {
     Socket->Close();
   }
   const uint64 Serial = ++ActiveSocketSerial;
+  if (IsLoopbackUrl(Url)) {
+    // UE5 libwebsockets ignores NO_PROXY and routes loopback WS through HTTP_PROXY (HTTP 400 freeze on "Синхронизация...").
+    S08BypassLoopbackProxyEnv(Url);
+  }
   Socket = FWebSocketsModule::Get().CreateWebSocket(Url, TEXT("graphql-transport-ws"));
   if (!Socket.IsValid()) return;
   bSocketEnded = false;

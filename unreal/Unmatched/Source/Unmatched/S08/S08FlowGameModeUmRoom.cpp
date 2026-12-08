@@ -188,6 +188,12 @@ void AS08FlowGameMode::BuildUmRoom() {
       FS08Trace::Write(FString::Printf(TEXT("ROOM pick hero=%s"), *HeroId));
       Self->Flow->SelectHero(HeroId);
     };
+    In.OnPickAi = [WeakThis, Busy](const FString& HeroId) {
+      AS08FlowGameMode* Self = WeakThis.Get();
+      if (!Self || !Busy()) return;
+      FS08Trace::Write(FString::Printf(TEXT("ROOM pick-ai hero=%s"), *HeroId));
+      Self->Flow->SelectAiHero(HeroId);
+    };
     In.OnReady = [WeakThis, Busy]() {
       AS08FlowGameMode* Self = WeakThis.Get();
       if (!Self || !Busy()) return;
@@ -585,10 +591,10 @@ void AS08FlowGameMode::TickUmRoom(bool bShowing) {
       S.bReady = S.Seat == EUmRoomSeat::Ai;  // the server seats the bot ready on startGame (ВР-VS4-SC17-01)
       return S;
     }
-    S.Seat = EUmRoomSeat::Player;
-    S.Username = P->Username;
+    S.Seat = (!bHostSeat && bVsAi) ? EUmRoomSeat::Ai : EUmRoomSeat::Player;
+    S.Username = (!bHostSeat && bVsAi) ? UmLobby::AiBotName() : P->Username;
     S.bHost = bHostSeat;
-    S.bReady = P->bIsReady;
+    S.bReady = P->bIsReady || (!bHostSeat && bVsAi);
     if (const FS08HeroEntry* H = UmRmHero(Heroes, P->HeroId)) {
       S.HeroName = UmWorldLayer::DisplayNameOf(H->Name);
       S.HeroKey = FName(*UmPortrait::SlugOf(H->Name));

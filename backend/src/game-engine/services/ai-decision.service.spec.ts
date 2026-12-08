@@ -1,6 +1,6 @@
 import { AiDecisionService } from './ai-decision.service';
 import { AdjacencyService } from '../engine/adjacency.service';
-import { CardType, FighterType, GamePhase, createEmptyBoardState } from '../models';
+import { CardType, EffectType, FighterType, GamePhase, createEmptyBoardState } from '../models';
 import type { GameState, Card } from '../models';
 
 const AI = 'ai';
@@ -845,5 +845,198 @@ describe('AiDecisionService', () => {
       } as any,
     });
     expect(svc.decide(st, AI)).toBeNull();
+  });
+
+  describe('Tactical AI upgrade (schemes, ranged kiting, boosts, smart hand & combat valuation)', () => {
+    it('plays a direct-damage SCHEME card when out of melee attack range', () => {
+      const cells = Array.from({ length: 4 }, (_, y) =>
+        Array.from({ length: 6 }, (_, x) => ({ x, y, type: 'normal', zones: ['arena'] })));
+      const gaze = card('gaze', CardType.SCHEME, {
+        bannerName: 'Medusa',
+        effects: [{ id: 'e1', type: EffectType.DAMAGE, value: 2, text: 'Deal 2 damage to any fighter in your zone' } as any],
+      });
+      const st = makeState({
+        boardState: { width: 6, height: 4, cells, doors: {}, fog: {}, tokens: {} } as any,
+        fighters: [
+          fighter('h1', HUMAN, 5, 0, { health: 6 }),
+          fighter('medusa', AI, 0, 0, { name: 'Medusa', attackType: 'ranged' }),
+        ],
+        handZones: { [AI]: { cards: [gaze], maxSize: 7 }, [HUMAN]: { cards: [], maxSize: 7 } },
+      });
+      expect(svc.decide(st, AI)).toEqual({ kind: 'scheme', cardId: 'gaze' });
+    });
+
+    it('plays a HEAL scheme when hero is injured, and skips it at full HP', () => {
+      const healScheme = card('elixir', CardType.SCHEME, {
+        effects: [{ id: 'e1', type: EffectType.HEAL, value: 3 } as any],
+      });
+      const injured = makeState({
+        fighters: [fighter('h1', HUMAN, 0, 0), fighter('a1', AI, 5, 5, { health: 6, maxHealth: 14 })],
+        handZones: { [AI]: { cards: [healScheme], maxSize: 7 }, [HUMAN]: { cards: [], maxSize: 7 } },
+      });
+      expect(svc.decide(injured, AI)).toEqual({ kind: 'scheme', cardId: 'elixir' });
+
+      const healthy = makeState({
+        fighters: [fighter('h1', HUMAN, 0, 0), fighter('a1', AI, 5, 5, { health: 14, maxHealth: 14 })],
+        handZones: { [AI]: { cards: [healScheme], maxSize: 7 }, [HUMAN]: { cards: [], maxSize: 7 } },
+      });
+      expect(svc.decide(healthy, AI)).toEqual({ kind: 'beginManeuver', expectedSequenceNumber: 1 });
+    });
+
+    it('refuses a DRAW scheme that would cause deck exhaustion fatigue', () => {
+      const drawScheme = card('prophecy', CardType.SCHEME, {
+        effects: [{ id: 'e1', type: EffectType.DRAW_CARD, value: 2 } as any],
+      });
+      const st = makeState({
+        decks: { [AI]: { cards: [], drawPile: [card('last', CardType.ATTACK)] } } as any,
+        handZones: { [AI]: { cards: [drawScheme], maxSize: 7 }, [HUMAN]: { cards: [], maxSize: 7 } },
+      });
+      expect(svc.decide(st, AI)).toEqual({ kind: 'beginManeuver', expectedSequenceNumber: 1 });
+    });
+
+    it('kites with a ranged hero away from an adjacent melee enemy while staying in the same zone', () => {
+      const cells = Array.from({ length: 1 }, (_, y) =>
+        Array.from({ length: 6 }, (_, x) => ({ x, y, type: 'normal', zones: ['hall'] })));
+      const st = makeState({
+        boardState: { width: 6, height: 1, cells, doors: {}, fog: {}, tokens: {} } as any,
+        fighters: [
+          fighter('arthur', HUMAN, 0, 0, { attackType: 'melee' }),
+          fighter('medusa', AI, 1, 0, { name: 'Medusa', attackType: 'ranged', movement: 2 }),
+        ],
+        metadata: { actionsRemaining: 1, pendingManeuver: { id: 'm-kite', playerId: AI } } as any,
+      });
+      const d = svc.decide(st, AI);
+      expect(d?.kind).toBe('maneuver');
+      if (d?.kind === 'maneuver') {
+        expect(d.moves.length).toBe(1);
+        const end = d.moves[0].path[d.moves[0].path.length - 1];
+        expect(end.x).toBeGreaterThanOrEqual(2); // stepped out of melee adjacency while staying in zone 'hall'
+      }
+    });
+
+    it('boosts a maneuver when a boost card bridges the exact gap into melee attack range', () => {
+      const st = makeState({
+        fighters: [
+          fighter('h1', HUMAN, 0, 0, { health: 6 }),
+          fighter('a1', AI, 4, 0, { attackType: 'melee', movement: 2 }),
+        ],
+        handZones: {
+          [AI]: {
+            cards: [
+              card('heavy', CardType.ATTACK, { attackValue: 5, boostValue: 2 }),
+              card('fodder', CardType.SCHEME, { boostValue: 2 }),
+              card('def', CardType.DEFENSE, { defenseValue: 3, boostValue: 1 }),
+            ],
+            maxSize: 7,
+          },
+          [HUMAN]: { cards: [], maxSize: 7 },
+        },
+        metadata: { actionsRemaining: 1, pendingManeuver: { id: 'm-boost', playerId: AI } } as any,
+      });
+      const d = svc.decide(st, AI);
+      expect(d?.kind).toBe('maneuver');
+      if (d?.kind === 'maneuver') {
+        expect(d.boostCardId).toBe('fodder');
+        const end = d.moves[0].path[d.moves[0].path.length - 1];
+        expect(manhattan(end, { x: 0, y: 0 })).toBe(1);
+      }
+    });
+
+    it('attaches a face-down abilityBoostCardId when King Arthur attacks the enemy hero with a full hand', () => {
+      const st = makeState({
+        fighters: [
+          fighter('h1', HUMAN, 0, 0, { health: 10 }),
+          fighter('arthur', AI, 1, 0, { name: 'King Arthur', heroSlug: 'king-arthur', attackType: 'melee' }),
+        ],
+        handZones: {
+          [AI]: {
+            cards: [
+              card('excal', CardType.ATTACK, { attackValue: 6, boostValue: 3 }),
+              card('boost1', CardType.SCHEME, { boostValue: 3 }),
+              card('def1', CardType.DEFENSE, { defenseValue: 3, boostValue: 1 }),
+              card('atk2', CardType.ATTACK, { attackValue: 3, boostValue: 2 }),
+            ],
+            maxSize: 7,
+          },
+          [HUMAN]: { cards: [], maxSize: 7 },
+        },
+      });
+      const d = svc.decide(st, AI);
+      expect(d).toEqual({
+        kind: 'attack',
+        attackerId: 'arthur',
+        targetId: 'h1',
+        cardId: 'excal',
+        abilityBoostCardId: 'boost1',
+      });
+    });
+
+    it('preserves Feint for defense instead of wasting it on attack when another solid attack exists', () => {
+      const st = makeState({
+        fighters: [fighter('h1', HUMAN, 0, 0, { health: 10 }), fighter('a1', AI, 1, 0, { attackType: 'melee' })],
+        handZones: {
+          [AI]: {
+            cards: [
+              card('feint', CardType.VERSATILE, {
+                attackValue: 2, defenseValue: 2,
+                effects: [{ id: 'e1', type: EffectType.CANCEL_EFFECTS } as any],
+              }),
+              card('strike', CardType.ATTACK, { attackValue: 2 }),
+            ],
+            maxSize: 7,
+          },
+          [HUMAN]: { cards: [], maxSize: 7 },
+        },
+      });
+      expect(svc.decide(st, AI)).toMatchObject({ kind: 'attack', cardId: 'strike' });
+    });
+
+    it('discards lowest-value / dead-banner cards first on discardToLimit instead of slicing index 0', () => {
+      const st = makeState({
+        phase: GamePhase.TURN_END,
+        fighters: [
+          fighter('h1', HUMAN, 0, 0),
+          fighter('arthur', AI, 1, 0, { name: 'King Arthur' }),
+          fighter('merlin', AI, -1, -1, { name: 'Merlin', health: 0, isDefeated: true, type: FighterType.MINION }),
+        ],
+        handZones: {
+          [AI]: {
+            cards: [
+              card('excalibur', CardType.ATTACK, { attackValue: 6, boostValue: 3, bannerName: 'King Arthur' }),
+              card('feint', CardType.VERSATILE, { attackValue: 2, defenseValue: 2, effects: [{ id: 'c', type: EffectType.CANCEL_EFFECTS } as any] }),
+              card('dead-merlin', CardType.ATTACK, { attackValue: 3, boostValue: 1, bannerName: 'Merlin' }),
+              card('weak-scheme', CardType.SCHEME, { boostValue: 1 }),
+            ],
+            maxSize: 2,
+          },
+          [HUMAN]: { cards: [], maxSize: 7 },
+        },
+        metadata: { actionsRemaining: 0, pendingHandDiscard: { id: 'd-smart', playerId: AI, count: 2 } } as any,
+      });
+      expect(svc.decide(st, AI)).toEqual({
+        kind: 'discardToLimit',
+        pendingId: 'd-smart',
+        cardIds: ['dead-merlin', 'weak-scheme'],
+      });
+    });
+
+    it('pushes an adjacent melee enemy away from a ranged AI hero on targetsOpponent MOVE', () => {
+      const st = makeState({
+        fighters: [
+          fighter('h1', HUMAN, 1, 0, { attackType: 'melee' }),
+          fighter('medusa', AI, 0, 0, { name: 'Medusa', attackType: 'ranged' }),
+        ],
+        metadata: {
+          actionsRemaining: 2,
+          pendingEffects: [{ id: 'push-away', type: 'MOVE', playerId: AI, targetsOpponent: true, fighterIds: ['h1'], value: 2 }],
+        } as any,
+      });
+      const d = svc.decide(st, AI);
+      expect(d?.kind).toBe('resolveMove');
+      if (d?.kind === 'resolveMove') {
+        expect(d.fighterId).toBe('h1');
+        expect(manhattan({ x: d.x, y: d.y }, { x: 0, y: 0 })).toBeGreaterThan(1);
+      }
+    });
   });
 });

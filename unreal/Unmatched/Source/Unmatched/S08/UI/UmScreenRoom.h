@@ -137,6 +137,8 @@ class UNMATCHED_API UUmScreenRoom : public UUmScreenBase {
     TFunction<void(FName BankId)> OnSound;
     /** SEL step 2: the host picks a board (selectBoard). */
     TFunction<void(const FString& BoardId)> OnBoard;
+    /** VS_AI: the host picks an AI hero (heroId or "random"). */
+    TFunction<void(const FString& HeroId)> OnPickAi;
   };
   void SetInput(const TSharedPtr<FS09HudPressArbiter>& InArbiter, FInput InInput);
 
@@ -248,6 +250,8 @@ class UNMATCHED_API UUmScreenRoom : public UUmScreenBase {
   UPROPERTY() TObjectPtr<UCanvasPanel> BoardRowGrid;
   UPROPERTY() TArray<TObjectPtr<UUmSelectTile>> BoardTiles;
   UPROPERTY() TObjectPtr<UUmButton> BackButton;
+  UPROPERTY() TObjectPtr<UUmButton> AiPickButton;
+  UPROPERTY() TObjectPtr<UUmButton> AiRandomButton;
   UPROPERTY() TArray<TObjectPtr<UTexture2D>> BoardThumbs;
   UPROPERTY() TArray<TObjectPtr<UTexture2D>> BoardPreviews;
   UPROPERTY() TArray<TObjectPtr<UTexture2D>> TilePortraits;
@@ -257,6 +261,7 @@ class UNMATCHED_API UUmScreenRoom : public UUmScreenBase {
   // ---- SEL state (what the screen shows; tests and the gate)
   bool IsSelLook() const { return bSel; }
   bool IsBoardStep() const;
+  bool IsPickingAiHero() const { return bPickingAiHero; }
   /** The niche state of a side (0 = viewer): empty, hover, locked, ready. */
   const TCHAR* NicheState(int32 Side) const;
   int32 GetTileCount() const;
@@ -303,6 +308,7 @@ class UNMATCHED_API UUmScreenRoom : public UUmScreenBase {
 
   bool bSel = false;
   bool bForceHeroStep = false;
+  bool bPickingAiHero = false;
   int32 HoverTile = INDEX_NONE;
   int32 DebouncedHoverTile = INDEX_NONE;
   double HoverChangedAt = 0.0;

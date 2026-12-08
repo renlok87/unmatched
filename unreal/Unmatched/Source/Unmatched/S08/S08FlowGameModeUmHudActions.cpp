@@ -172,10 +172,10 @@ void AS08FlowGameMode::TickUmZoneBadges() {
   if (!R.Zones.IsValid()) {
     UUmZoneBadges* W = CreateWidget<UUmZoneBadges>(GetWorld(), UUmZoneBadges::StaticClass());
     if (!W) return;
-    W->AddToViewport(0);  // the board layer: under the UMG HUD root (layer 1)
+    W->AddToViewport(-1);  // board surface layer: strictly under HudCanvas (fighter plates / damage) and UMG HUD root
     R.Zones = W;
 #if !UE_BUILD_SHIPPING
-    FS08Trace::Write(TEXT("HUD-ZONES created=1 layer=0 rollback=-S08SlateHud=zone"));
+    FS08Trace::Write(TEXT("HUD-ZONES created=1 layer=-1 rollback=-S08SlateHud=zone"));
 #endif
   }
   UUmZoneBadges* W = R.Zones.Get();
@@ -191,7 +191,7 @@ void AS08FlowGameMode::TickUmZoneBadges() {
              : (IsResultScreenShown() || Hud.bGameOver || (Flow.IsValid() && Flow->IsRoomAborted()) || UmEndOwnsInput() ||
                 UmPauseShown() || UmInspectShown() || UmFlowScreensCoverLegacy());
   const bool bBlocked = !Hud.bValid || bModalBlocks || CommandUi.Combat.bPresent || MatchPresentation->CombatStage.IsActive() ||
-                        bInspecting || DeckPanel.IsOpen() || !bMouse || CursorOverHud();
+                        bInspecting || DeckPanel.IsOpen() || !ArtHud.HoveredFighterId.IsEmpty() || !bMouse || CursorOverHud();
   if (!bBlocked) {
     // the pick only when the pointer moved or every few frames (a still pointer over a moving camera)
     const FVector2D Mouse(MX, MY);

@@ -28,6 +28,7 @@
 #include "S08IconMotion.h"
 #include "S08TraceLog.h"
 #include "S08UserSettings.h"
+#include "UI/UmCardMedia.h"
 #include "UI/UmConfirmDialog.h"
 #include "UI/UmHudLayout.h"
 #include "UI/UmHudRoot.h"
@@ -504,6 +505,11 @@ void AS08FlowGameMode::TickUmEndScreens() {
       M.bBoard = ResultView.IsBoardView();
       M.bLobbyBusy = bS09LobbyReturnSent && R.Again == EUmAgainStep::Idle;
       M.bAgainBusy = bAgainRuns;
+      const FString CurrentGameId = Flow.IsValid() ? Flow->GetRoom().GameId : FString();
+      if (!bBench && !CurrentGameId.IsEmpty() && MatchStats.GameId == CurrentGameId) {
+        const bool bRuStats = UmCardMedia::PreferredLang() != TEXT("en");
+        M.StatsSummary = MatchStats.FormatSummary(bRuStats);
+      }
       if (const FUmHudLayout* L = UmHudLayoutNow(); L && L->bHasField) {
         Go->SetFieldSu(&L->FieldSu);
       } else {
