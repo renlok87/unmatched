@@ -1,0 +1,65 @@
+{
+  "critic": "blind-critic-a-v10",
+  "model": "gemini-4-neon-xhigh",
+  "verdict": "FAIL",
+  "overall_score": 7.9,
+  "category_scores": {
+    "concept_fidelity_silhouette": 8.4,
+    "face_skin_likeness": 6.9,
+    "hair_quality_360": 5.4,
+    "garments_modularity_360": 7.9,
+    "weapons_props_grips": 9.3,
+    "materials_pbr_lookdev": 8.5,
+    "combat_poses_rigging": 8.1,
+    "vfx_and_marmoreal_55deg": 9.0
+  },
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "sheet": "02, 03",
+      "description": "Hero hair close-up ship-blocker: both front hair locks exhibit symmetrical broken/protruding flat-cut rectangular geometry kinks jutting across the lower outer strands right above sharp sawtooth/comb-teeth triangular tips; the crown completely lacks the natural center parting of neutral_face_front.png and instead forms a smooth domed wig-helmet cap with an exposed pale flat inner-shell crescent rim visible along the forehead and both temples (still peeking out under the headband in 02); front locks hang as rigid straight vertically-grooved curtains rather than the soft golden waves of alice-front.png."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "02, 03",
+      "description": "Face sculpt likeness and femininity drift vs neutral_face_front.png: despite good skin shading, freckles, eye catchlights, and head-to-hand skin parity, the jawline and chin are noticeably heavier/squarer, the nose bridge and nostrils are slightly broader, the eyebrows are darker, flatter, and thicker, and the eyes are slightly smaller with minimal upper eyelashes—making Alice read older and somewhat more masculine-jawed in close-up than the delicate youthful face in neutral_face_front.png."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "04, 08",
+      "description": "Back and profile hair polish: thin vertical dark/grey seam-gap streaks appear along the upper-left and upper-right back crown in 04, back hair ends form slightly uniform sharp points, and the side profiles (08, 90 deg and 270 deg) show a stiff, bulbous hair mass jutting out behind the nape rather than draping smoothly along the capelet as in alice-side.png."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "02",
+      "description": "Capelet outer silhouette artifacts: dark navy folded wing-like corners protrude laterally behind the scalloped gold hem on both left and right edges of the capelet, disrupting the smooth downward bell drape seen in alice-front.png."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "03, 10",
+      "description": "CapeOff collar, apron bib, and cuff refinement: beneath the pleated standing white collar sits a flat, unshaded cutout-looking white scalloped chest flap with faint dark seam aliasing along the top neck edge; the apron bib lacks the concept's top-edge ruffle trim and has slightly thick/sculpted side ruffles; sleeve cuffs read as stiff smooth white bands with faint relief rather than delicate scalloped lace."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "06, 10",
+      "description": "Combat pose polish: in 3. LungeAttack, the Vorpal Blade reads steeply vertical/foreshortened from the front camera (06), the right wrist bends slightly awkwardly, and the back boot sits right against the outer lip of the upper plinth tier (10); in 2. WalkCycle the inward sword carry feels slightly stiff; in 7. DeathSettle the white petticoat hem slightly embeds into the plinth top and the blade overhangs far outside the plinth footprint; front hair locks remain somewhat rigid during dynamic poses."
+    },
+    {
+      "id": "P1-6",
+      "sheet": "01, 04",
+      "description": "Minor texture/material polish: a subtle lighter glossy horizontal shading band runs around the blue skirt just above the navy embroidered hem border (04, 05); JabberwockDark platinum-white hair (01) looks slightly flat/bright at the crown with reduced strand shadow depth."
+    }
+  ],
+  "strengths": [
+    "Vorpal Blade, hip props, and 5-finger grips (05) are genuinely AAA: deeply etched blade fuller, richly sculpted antique brass S-guard and pommel, tight natural 5-finger wrap grip and graceful left hand with zero clipping, blown translucent cobalt glass vial with cork and leather holster, unobstructed antique brass skeleton key, and stitched leather scabbard cleanly clearing the skirt pleats.",
+    "CPD HitTint and Ash Dissolve VFX (07, 09, 10) are outstanding: uniform crimson hit-flash across all submeshes including weapon, and a dramatic organic Ash Dissolve with charred black edge, glowing orange-gold ember rim, synchronized scabbard dissolve, rising spark particles, and warm glow cast onto the stone plinth.",
+    "Live Marmoreal 55-degree tabletop readability and lighting harmony (09, 10) are very strong: crisp figure-ground pop against the board zones, grounded plinths and shadows, and instant visual distinction across Idle, Lunge, CapeOff, and Ash Dissolve.",
+    "Strong overall concept silhouette, proportion fidelity, and 3-skin modularity (01, 04, 08): WonderlandClassic closely matches alice-front/side/back, CapeOff cleanly exposes the back corset lacing and puffed sleeves, and JabberwockDark is a cohesive commercial-grade gothic variant.",
+    "Pocket-watch clasp with readable dial, floral pins, and hanging chains (02) plus crisp gold spade/scrollwork embroidery on apron and skirt hem show high craftsmanship.",
+    "Excellent skin color and roughness parity across face, neck, forearms, and hands with natural freckles and subtle blush—no waxy plastic sheen or orange-hand mismatch.",
+    "All 7 combat poses (06) are distinct, grounded, expressive (including facial morphs), and free of major leg-through-skirt skinning breakage."
+  ],
+  "summary": "Alice is already very close to commercial AA+/AAA sign-off—weapons/grips (9.3), CPD VFX & Marmoreal 55-degree board integration (9.0), PBR material separation (8.5), silhouette/skins (8.4), and combat poses (8.1) are strong and table-ready. However, the asset FAILS strictly on one glaring hero close-up P0 ship-blocker in hair_quality_360 (5.4): protruding blunt-cut rectangular geometry kinks on both lower front hair locks, a partless clay-helmet crown exposing a pale flat inner-cap rim at the forehead/temples, and stiff straight sawtooth-tipped curtains instead of the concept's golden waves (02, 03). Secondary P1 polish—especially softening the facial sculpt toward neutral_face_front.png's delicate youthful likeness (6.9), cleaning the CapeOff collar tab and capelet lateral corner flaps, and smoothing back-crown hair seams—will cleanly elevate this hero into a solid AAA PASS."
+}

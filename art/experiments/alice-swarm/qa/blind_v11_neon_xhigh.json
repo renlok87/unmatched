@@ -1,0 +1,68 @@
+{
+  "critic": "blind-critic-a-v11",
+  "model": "gemini-4-neon-xhigh",
+  "verdict": "FAIL",
+  "overall_score": 7.6,
+  "category_scores": {
+    "concept_fidelity_silhouette": 8.1,
+    "face_skin_likeness": 5.8,
+    "hair_quality_360": 4.8,
+    "garments_modularity_360": 8.0,
+    "weapons_props_grips": 9.1,
+    "materials_pbr_lookdev": 7.9,
+    "combat_poses_rigging": 8.3,
+    "vfx_and_marmoreal_55deg": 8.4
+  },
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "sheet": "03",
+      "description": "Severe hair geometry and crown construction defects across 360 degrees: in sheet 03 (and visibly in the 2x Marmoreal gameplay crop 10 bottom-left CapeOff Idle), a stark diagonal/stepped mesh and texture seam cuts across both temples where flat hanging blonde lock ribbons abruptly meet a darker smooth scalp cap; both front hair lock tips terminate in crumpled, dark-shaded folded triangular polygon glitches (also visible on the right lock tip in sheet 02); front hair hangs as two rigid straight-streaked vertical tubes instead of the soft wavy curls in alice-front.png; and in sheet 04 (bare back), the crown cap shows dark separation gaps/crevices and vertical seams while the back cascade reads as rigid sculpted-clay waves ending in thick pointed comb-teeth spikes."
+    },
+    {
+      "id": "P0-2",
+      "sheet": "02",
+      "description": "Glaring facial likeness, proportion, and hairline miss against neutral_face_front.png (sheets 02, 03, and readable on lineup 01): instead of the youthful, delicate, oval-chinned feminine face in the concept, the rendered face reads noticeably older and heavier/more masculine with a wide square jaw, prominent submental double-chin shadow, lower straighter heavy eyebrows, pinched dark nostrils, flattened upper lip, small somewhat lifeless eyes lacking upper-lashline definition, blotchy reddish-brown cheek contouring against a flat chalky forehead, and a harsh jagged polygonal cutout hairline edge across the forehead and temples."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "02",
+      "description": "Outer left and right edges of the navy capelet show two stiff dark-navy polygonal corner flaps/tabs poking horizontally outward behind the trimmed rim, and the capelet border uses painted wavy gold lines rather than the delicate scalloped filigree embroidery in alice-front.png."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "02",
+      "description": "White sleeve cuffs (sheets 02, 03, 05) are thick, rigid cylindrical bands with a faintly embossed lozenge motif instead of the delicate flared openwork scalloped lace ruffles shown in alice-front.png."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "03",
+      "description": "CapeOff white neck ruff has slightly stiff, low-poly corrugated vertical folds, and the vertical side ruffles along the pinafore apron bib appear somewhat soft/blobby compared to the crisp gathered ruffles in the concept."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "06",
+      "description": "Minor combat pose polish: in 3. LungeAttack, the Vorpal Blade foreshortens darkly against the studio backdrop, the extended right arm/elbow reads slightly thin/stiff (also visible in sheet 10 top-right), and the wide open-mouth battle cry morph looks slightly harsh; 2. WalkCycle has a conservative stride/torso twist; 6. Victory shows slight stiff stretching on the raised right capelet shoulder; and 7. DeathSettle presses the lower skirt hem slightly flat into the plinth surface."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "05",
+      "description": "Back-of-hand skin micro-detail in the top-right grip macro is slightly smooth compared to the crisp sculpted sword hilt, and in the bottom-left hip macro the relaxed left forearm sits very close in front of the brass skeleton key shaft from side-front camera angles."
+    },
+    {
+      "id": "P1-6",
+      "sheet": "07",
+      "description": "In the Ash Dissolve state, the dark charcoal scorch transition band directly above the glowing ember edge on the cream apron looks slightly soft/airbrushed in close inspection, though it reads cleanly at 55-degree tabletop distance."
+    }
+  ],
+  "strengths": [
+    "Exceptional weapons, props, and 5-finger grip execution (sheet 05): the Vorpal Blade etched fuller, antique brass scrolled guard/plaque, wire-ribbed leather grip, accurate 5-finger wrapping with zero clipping, blown cobalt glass vial with cork stopper, ornate brass skeleton key, and stitched leather scabbard with brass locket/chape are commercial AA+/AAA quality.",
+    "Clean, cohesive 3-skin lineup and modular CapeOff architecture (sheets 01, 03, 04): WonderlandClassic, JabberwockDark, and CapeOff preserve faithful dress silhouette, crisp spade/floral apron embroidery, hem scrollwork, cream petticoat separation, back corset lacing, waist bow, striped stockings, and leather boots with zero leftover artifacts.",
+    "Strong head-to-arm/hand skin color and roughness parity (sheets 01, 05) with natural hand anatomy and zero orange-hand mismatch.",
+    "Highly readable, well-grounded combat poses across all 7 clips (sheet 06) with distinct silhouettes and smooth skirt deformation free of leg poke-through.",
+    "Crisp, unified CPD VFX and tabletop integration (sheets 07, 09, 10): HitTint respects character vs. plinth boundaries cleanly, Ash Dissolve tracks uniformly across both skirt and scabbard tip with glowing embers and plinth bounce light, and the miniatures pop cleanly with harmonious lighting on the 55-degree Marmoreal board."
+  ],
+  "summary": "From the neck down, Alice is close to commercial AA+/AAA tabletop ship quality: the Vorpal Blade and 5-finger grip, hip props, pocket watch clasp, 3-skin palette/modularity, skirt/apron embroidery, 7 grounded combat poses, CPD HitTint/Ash Dissolve VFX, and 55-degree Marmoreal board readability are all strong (8.0-9.1). However, the head assembly blocks release with two clear P0 defects: (1) broken/seamed hair construction featuring a stark temple/crown cap seam visible even on 2x Marmoreal CapeOff crops, crumpled triangular mesh glitches at both front hair tips, rigid tubular front locks, and crown gaps with clay comb-teeth spikes on the back; and (2) a substantial facial likeness/hairline miss against neutral_face_front.png with an overly heavy square jaw, submental shadow, low stern brows, lashless eyes, uneven cheek shading, and jagged polygonal hairline. Reworking the hair groom/geometry and refining the face sculpt, hairline blend, and eye/lash look-dev to match neutral_face_front.png will elevate this asset squarely into commercial PASS territory."
+}

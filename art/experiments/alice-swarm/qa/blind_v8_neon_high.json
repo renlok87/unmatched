@@ -1,0 +1,63 @@
+{
+  "critic": "blind-critic-b-v8",
+  "model": "gemini-4-neon-high",
+  "verdict": "PASS",
+  "overall_score": 8.3,
+  "category_scores": {
+    "concept_fidelity_silhouette": 8.6,
+    "face_skin_likeness": 7.3,
+    "hair_quality_360": 7.0,
+    "garments_modularity_360": 8.2,
+    "weapons_props_grips": 9.2,
+    "materials_pbr_lookdev": 8.3,
+    "combat_poses_rigging": 8.6,
+    "vfx_and_marmoreal_55deg": 9.0
+  },
+  "p0_issues": [],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "02, 03",
+      "description": "Front hair locks hang as narrow, overly straight, flat ribbon strips with blunt/stepped tips rather than the soft voluminous S-waves in alice-front.png; in 02 the viewer-left front lock also shows a small local dark notch/clip against the capelet above the gold trim, and 03 shows an off-center side part instead of the concept's clean center part."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "02, 03",
+      "description": "Noticeable dark serrated clipping/z-fighting artifacts run along the upper rim of the white ruffled neck collar where it meets the neck in both Main and CapeOff macro views."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "02, 03",
+      "description": "Macro face likeness drifts slightly from neutral_face_front.png: lower cheeks and chin read slightly fuller/heavier with muddy dark shadow under the lower lip and jawline, while the eyes look slightly unfocused/asymmetric with sparse upper eyelashes."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "05",
+      "description": "The bottom hem of the white sleeve cuffs shows minor jagged/sawtooth fringe artifacts where it meets the bare arm skin in close-up weapon/prop macros, and cuffs read as thick stamped bands rather than delicate scalloped lace."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "04, 08",
+      "description": "Back hair cascade is gap-free and cleanly seated over the back/capelet, but reads somewhat like a solid sculpted sheet with uniform golden-yellow striping rather than layered wavy locks."
+    },
+    {
+      "id": "P1-6",
+      "sheet": "02, 08",
+      "description": "Navy velvet capelet shadows crush slightly dark/flat in close-up and turntable views (would benefit from subtle velvet fresnel/fuzz sheen), and the cream apron chest bib reads slightly smooth/flat with chunky side ruffles."
+    },
+    {
+      "id": "P1-7",
+      "sheet": "06, 10",
+      "description": "In LungeAttack, the trailing back boot extends onto the outer stepped rim of the stone plinth; in the 2x Marmoreal Lunge crop, the thin steel blade partially blends into the bright white marble tile."
+    }
+  ],
+  "strengths": [
+    "Outstanding weapons, props, and 5-finger grip quality (05): crisp etched filigree fuller on the Vorpal Blade, ornate antique brass crossguard/pommel, natural 5-finger wrap with solid contact, translucent cobalt glass vial with cork/harness, intricate brass skeleton key, and stitched leather scabbard cleanly clearing the skirt.",
+    "Strong commercial readability and lighting harmony on the live 55-degree Marmoreal board and 2x crops (09, 10), with grounded shadows and crisp silhouette separation across Idle, Lunge, CapeOff, and Dissolve states.",
+    "High-craft CPD VFX (07, 10): clear crimson-orange HitTint flash preserving silhouette details, and convincing Ash Dissolve with glowing molten burn edge, charred transition, floating embers, and warm bounce glow on the stone plinth.",
+    "Clean 3-skin modularity (01, 03, 04, 08): WonderlandClassic, JabberwockDark, and CapeOff are cohesive and faithful to concept proportions and palette, with clean bare-shoulder bodice, back corset lacing, waist bow, and intricate pocket-watch clasp.",
+    "Clean rigging and posing across all 7 combat stances (06): distinct, weighted silhouettes with solid plinth grounding and zero severe leg-through-skirt or capelet clipping.",
+    "Consistent natural skin color and roughness parity between head, neck, arms, and hands (01, 05)."
+  ],
+  "summary": "Commercial AA+/AAA ship-ready tabletop miniature of Alice in UE 5.9 with 0 P0 blockers and an overall score of 8.3/10 (PASS). Weapons/props/5-finger grips (9.2), CPD HitTint/Ash Dissolve VFX and live 55-degree Marmoreal board look-dev (9.0), concept silhouette/3-skin fidelity (8.6), and 7-pose combat rigging (8.6) are all strong commercial highlights. Remaining polish opportunities are concentrated in macro close-ups (02, 03, 05): softening the straight/flat front hair locks and fixing a small viewer-left strand clip notch, tightening macro facial likeness/chin shading and eye lashes against neutral_face_front.png, and cleaning tiny serrated rim artifacts on the neck collar top edge and sleeve cuff underside."
+}

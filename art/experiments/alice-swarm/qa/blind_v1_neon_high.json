@@ -1,0 +1,84 @@
+{
+  "auditor": "blind-critic-b-v1-neon-high",
+  "verdict": "FAIL",
+  "overall_score_aaa_scale": 5.4,
+  "category_scores": {
+    "silhouette_concept_fidelity": 5.2,
+    "face_hair_beard_quality": 4.2,
+    "materials_pbr_craft": 4.4,
+    "weapons_grips_contacts": 6.8,
+    "poses_animations_cpd": 5.8,
+    "board_55deg_readability": 6.0
+  },
+  "p0_defects": [
+    {
+      "id": "P0-1",
+      "plate": "01_ue5_three_skins_lineup.png, 02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "description": "Broken upper apron bib and collar clipping: a large jagged blue polygonal blotch/cutout cuts directly across the white apron chest bib on both Main and Cape-Off skins (blatantly visible even in the 55-degree board 2x crops), with a dark vertical tear and floating white shard on the viewer-left bib edge, blue dress triangles piercing the white collar, and sharp protruding geometric corners on the bare apron shoulder straps."
+    },
+    {
+      "id": "P0-2",
+      "plate": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 04_ue5_bare_back_360.png, 05_ue5_weapons_grips_macro.png",
+      "description": "Severe polygonal camo blotches and smeared textures across the blue dress: puffed sleeves, bodice, back, and pleated skirt are covered in harsh, hard-edged light/dark blue projection-bake patches. The crisp scalloped cream lace sleeve cuffs from alice-front.png are degraded into blurry smeared grey-blue blotches, and the bare back bodice shows chaotic smeared white-and-blue shoulder streaks with muddy painted corset lacing absent from alice-back.png."
+    },
+    {
+      "id": "P0-3",
+      "plate": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 08_ue5_360_turntable_sheet.png",
+      "description": "Severe facial likeness failure and forehead hairline seam: compared to neutral_face_front.png and alice-front.png, the 3D face reads noticeably older and more masculine with a wide square/jowly jawline, bulbous nose tip with harsh dark nostrils, heavy-lidded deeply shadowed eyes, and mismatched brows. A speckled brownish artifact band runs across the forehead hairline beneath a waxy crown cap."
+    },
+    {
+      "id": "P0-4",
+      "plate": "01_ue5_three_skins_lineup.png, 02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 04_ue5_bare_back_360.png, 08_ue5_360_turntable_sheet.png",
+      "description": "Stiff straight hair slab missing concept shoulder waves: instead of lush cascading golden-blonde waves draping forward over the capelet/shoulders and curling softly down the back as in alice-front/side/back.png, the hair forms a flat, straight, broom-like yellow slab tucked entirely behind the shoulders with blocky flat tips and jagged inner cheek borders."
+    },
+    {
+      "id": "P0-5",
+      "plate": "06_ue5_combat_poses_sheet.png",
+      "description": "Broken DeathSettle pose with leg/skirt clipping and gravity-defying hair: in panel 7 (DeathSettle), the figure freezes in an awkward half-squat where the right boot/shin disappears/clips into the crumpled skirt hem, the sword hilt collides next to the scabbard, and the hair juts rigidly backward as a stiff yellow block instead of draping with gravity."
+    },
+    {
+      "id": "P0-6",
+      "plate": "06_ue5_combat_poses_sheet.png, 09_marmoreal_board_55deg_wide.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "description": "Unreadable Lunge pose on 55-degree board and stiff capelet wing lift: in Lunge/Attack (Plate 06 panel 3 and Plate 10 M18 2x crop), Alice hunches downward obscuring her face into her collar while holding the Vorpal sword nearly edge-on so the blade vanishes into a thin aliasing sliver against the bright board tiles. Across Block, HitReact, Victory, and Lunge, the navy capelet flares rigidly like stiff cardboard wings when arms move."
+    }
+  ],
+  "p1_defects": [
+    {
+      "id": "P1-1",
+      "plate": "05_ue5_weapons_grips_macro.png",
+      "description": "Prop mounting polish: the studded brown leather scabbard collar clips directly through the waist belt and white apron edge without a suspension frog/ring, and the cobalt potion vial tilts outward without a visibly connected belt attachment loop."
+    },
+    {
+      "id": "P1-2",
+      "plate": "05_ue5_weapons_grips_macro.png",
+      "description": "Plastic mannequin hand skin and claw-like left fingers: forearms and hands look overly smooth and waxy with zero knuckles, nails, or skin-detail parity with the face; the left hand fingers curl awkwardly with pinched joints, and the right pinky bends stiffly while the index knuckle slightly presses into the lower crossguard edge."
+    },
+    {
+      "id": "P1-3",
+      "plate": "01_ue5_three_skins_lineup.png, 04_ue5_bare_back_360.png, 05_ue5_weapons_grips_macro.png, 08_ue5_360_turntable_sheet.png",
+      "description": "PBR material and palette drift vs concept refs: dress blue is overly saturated bright cyan instead of refined slate-blue; capelet is flat bright royal blue with painted-looking gold trim rather than textured dark navy wool and raised embroidery; sword crossguard is bright yellow-orange gold rather than aged antique brass; scabbard and boots are crushed dark/black losing leather detail; cobalt vial reads as opaque glossy blue plastic rather than translucent glass with glowing liquid."
+    },
+    {
+      "id": "P1-4",
+      "plate": "06_ue5_combat_poses_sheet.png",
+      "description": "Weak combat pose differentiation and uneven framing: Block (no across-body defensive sword guard) and Victory are overly stiff and barely differentiated from Idle, and panels 4 and 6 are framed noticeably smaller than the other pose panels."
+    },
+    {
+      "id": "P1-5",
+      "plate": "07_ue5_cpd_hittint_dissolve.png",
+      "description": "Uneven HitTint Fresnel response: the red/orange Fresnel rim turns the dark leather boots almost solid glowing neon-red while barely tinting the white apron."
+    },
+    {
+      "id": "P1-6",
+      "plate": "04_ue5_bare_back_360.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "description": "Scuffed back waist bow and bright board forehead highlight: the white back bow exhibits muddy grey blotches on its left ribbon tail (Plate 04), and overhead Marmoreal board lighting slightly blows out forehead/cheek highlights in the 2x crops (Plate 10)."
+    }
+  ],
+  "strengths": [
+    "Clean Vorpal sword hard-surface geometry with crisp engraved central fuller, detailed crossguard/hilt, and solid 5-finger opposing grip wrap without palm or blade penetration (05_ue5_weapons_grips_macro.png).",
+    "Impressive Ash Dissolve CPD shader craft with a ragged glowing ember burn rim, drifting ash flakes/sparks, and warm plinth surface glow that reads clearly both in studio (07_ue5_cpd_hittint_dissolve.png) and on the 55-degree Marmoreal board (09, 10).",
+    "Well-differentiated three-skin lineup including a cohesive dark crimson/black/silver alternate skin with matching hair, striped stockings, sword fittings, and vial recolors (01_ue5_three_skins_lineup.png).",
+    "Crisp lower skirt dark embroidered hem band, clean cream apron bottom spade-and-rose embroidery, unstretched striped stockings, and well-proportioned plinth framing with grounded contact shadows inside the Marmoreal board spaces (01, 08, 09)."
+  ],
+  "summary": "FAIL (5.4/10 AA+/AAA scale; 6 P0 ship-blockers, 6 P1 polish items). While the Vorpal sword hard-surface mesh, 5-finger sword grip, lower hem/apron embroidery, three-skin variety, plinth framing, and Ash Dissolve VFX show strong craft, the asset fails commercial AA+/AAA release standards due to severe visual ship-blockers: a glaring jagged blue polygonal cutout/clipping defect across the upper apron chest and collar (visible even at 55-degree board 2x crops), rampant polygonal camo projection blotches across the blue dress sleeves/skirt/back with smeared lace cuffs, a clear facial likeness failure against neutral_face_front.png paired with a speckled forehead hairline seam, a stiff straight broom-like hair slab missing the concept's shoulder-framing waves, severe leg/skirt clipping and rigid gravity-defying hair in DeathSettle, and an unreadable hunched Lunge pose with an edge-on vanishing sword and rigid cardboard capelet wing lift."
+}

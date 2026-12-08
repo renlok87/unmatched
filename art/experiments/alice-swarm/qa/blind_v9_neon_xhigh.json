@@ -1,0 +1,68 @@
+{
+  "critic": "blind-critic-a-v9",
+  "model": "gemini-4-neon-xhigh",
+  "verdict": "FAIL",
+  "overall_score": 7.5,
+  "category_scores": {
+    "concept_fidelity_silhouette": 7.8,
+    "face_skin_likeness": 5.6,
+    "hair_quality_360": 5.4,
+    "garments_modularity_360": 7.7,
+    "weapons_props_grips": 9.0,
+    "materials_pbr_lookdev": 8.1,
+    "combat_poses_rigging": 7.8,
+    "vfx_and_marmoreal_55deg": 8.8
+  },
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "sheet": "02",
+      "description": "Severe facial likeness and eye-gaze defect vs neutral_face_front.png (also visible in 03 and full-body 01): eyes appear asymmetrical and slightly cross-eyed/startled with uneven exposed lower sclera and heavy jagged black upper-lash clumps; the mouth is unnaturally narrow and pinched/puckered with deep downward corner creases, paired with a lumpy, narrowed chin-pad and muddy dark cheek/jaw shading that reads uncanny rather than youthful, serene Alice."
+    },
+    {
+      "id": "P0-2",
+      "sheet": "02",
+      "description": "Front hair locks suffer from broken/intersecting geometry, plastic-ribbon sculpt quality, and headband clipping (also visible in 03 and 01): visible flat polygonal slab breakthroughs and jagged stepped cutouts mar the lower third of both front locks, hard seam ridges show at the temples, small pale fragments peek behind both sides of the neck in 03, the black headband clips intermittently into the hair along the viewer's right temple in 02, and the front strands read as stiff parallel-grooved bright-yellow clay/plastic strips with a harsh hairline cutoff instead of soft honey-blonde waves."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "02",
+      "description": "Navy capelet exhibits pinched, wing-like upturned geometry folds jutting out at both outer shoulder corners (02 outer rims and 08 180-deg back), a shorter/boxier rear drape than alice-back.png, and coarse painted zigzag yellow lines along the front opening instead of delicate scalloped gold filigree."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "03",
+      "description": "Apron bib and bodice modularity polish in CapeOff: the front apron bib ends in a flat horizontal straight line across the chest with no front shoulder straps connecting to the back straps visible in 04, the bib side ruffles look like thick bumpy clay scallops, and the white ruffled collar in 03 has an awkward flat scalloped flap hanging beneath the pleated neckband."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "05",
+      "description": "Puffed-sleeve lace cuffs read as thick, stiff cylindrical bands with subtle embossed ovals rather than delicate, airy scalloped eyelet lace matching alice-front.png (02, 03, 05); additionally, in 05 (bottom-left) and 08 (90-deg Vial Side), the relaxed left forearm partially occludes the lower teeth of the hanging brass skeleton key."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "06",
+      "description": "In LungeAttack (06 panel 3 and 10 top-right 2x board crop), the rear left boot overhangs past the outer rim of the circular stone plinth into mid-air over the board, and the Vorpal blade is angled out to the side pointing upward-left rather than aligned with the forward lunge vector."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "06",
+      "description": "In DeathSettle (06 panel 7), the striped lower legs and boots disappear completely beneath the flattened skirt hem on the plinth, stiff front hair locks clip into the upper chest/capelet when bowed, and the Vorpal blade extends far past the plinth edge; in HitReact and Victory, upward head tilts accentuate facial distortion."
+    },
+    {
+      "id": "P1-6",
+      "sheet": "02",
+      "description": "Upper-body look-dev polish (01, 02, 04): shift hair color from flat bright lemon-yellow toward warm honey-blonde with root-to-tip tonal depth and anisotropic sheen, and soften the navy capelet specular highlight toward plush matte velvet for stronger separation from the cotton twill dress."
+    }
+  ],
+  "strengths": [
+    "Outstanding Vorpal Blade craftsmanship and 5-finger grip contact (05): razor-clean steel blade with crisp etched fuller scrollwork, ornate antique brass crossguard, worn leather grip, and genuinely anatomical 5-finger wrap from both front and back views.",
+    "High-craft hip props and lower-body garments (04, 05, 08): translucent cobalt glass vial with cork/leather harness, ornate brass skeleton key, riveted leather scabbard hanging cleanly without skirt clipping, crisp cotton-twill skirt weave, gold-spade embroidered apron/hem, clean back corset lacing & waist bow, striped stockings, and worn Victorian boots.",
+    "Strong three-skin lineup (01): WonderlandClassic, JabberwockDark (cohesive crimson/midnight/silver/platinum-hair/red-vial palette), and CapeOff read cleanly and distinctly.",
+    "AAA-grade CPD VFX and Marmoreal 55-deg board integration (07, 09, 10): crisp crimson HitTint, dramatic Ash Dissolve with glowing ember rim, soot darkening, rising sparks, plinth bounce glow, and synchronized propagation across modular parts (including the scabbard), plus strong lighting harmony and tabletop readability on Marmoreal.",
+    "Clean, readable 360-deg back hair cascade (04, 08) and distinct, explosion-free silhouettes across all 7 combat poses (06), especially Idle, WalkCycle, and two-handed Block."
+  ],
+  "summary": "Alice already reaches commercial AA+/AAA quality from the neck down—the Vorpal Blade, 5-finger grips, cobalt vial, brass key, scabbard, pleated dress/apron/bow/boots, three-skin lineup, CPD HitTint/Ash Dissolve VFX, and Marmoreal 55-deg tabletop readability are genuinely impressive. However, the build fails commercial sign-off due to two glaring P0 focal-point blockers above the collar: (1) an uncanny, off-model face sculpt in 02/03/01 with asymmetrical/startled eyes, heavy jagged lash clumps, a tightly pinched mouth, and lumpy chin/muddy cheek shading vs neutral_face_front.png; and (2) front hair locks with intersecting polygonal slab glitches near the tips, temple seam ridges, black headband clipping, and a stiff parallel-grooved lemon-yellow plastic-ribbon look. Fixing the face sculpt/eye gaze and rebuilding the front hair locks (plus cleaning the pinched capelet corners, CapeOff apron straps, and LungeAttack plinth overhang) will cleanly carry this asset over the 8.0+ AAA ship bar."
+}

@@ -1,0 +1,446 @@
+{
+  "applied_constraints": {
+    "height": 168.0,
+    "chest": 86.0,
+    "waist": 64.0,
+    "hip": 91.0,
+    "neck_base": 35.0,
+    "neck": 31.5,
+    "thigh": 52.0,
+    "calf": 34.0,
+    "bicep": 26.0,
+    "across_shoulder": 38.0,
+    "forearm": 22.0,
+    "hand_circumference": 17.5,
+    "fat": -0.35,
+    "masculine/feminine": 2.0,
+    "muscularity": -0.4
+  },
+  "exported_fbx": {
+    "MetaHuman_Head.fbx": {
+      "ok": true,
+      "src": "/Game/AliceMH/MHC_Alice_Head",
+      "exists": true,
+      "size_kb": 4396.2
+    },
+    "MetaHuman_Head_LODs.fbx": {
+      "ok": true,
+      "src": "/Game/AliceMH/MHC_Alice_Head",
+      "exists": true,
+      "size_kb": 8907.5
+    },
+    "MetaHuman_Body.fbx": {
+      "ok": true,
+      "src": "/Game/AliceMH/MHC_Alice_Body",
+      "exists": true,
+      "size_kb": 3097.9
+    },
+    "MetaHuman_Body_LODs.fbx": {
+      "ok": true,
+      "src": "/Game/AliceMH/MHC_Alice_Body",
+      "exists": true,
+      "size_kb": 4417.6
+    },
+    "MetaHuman_FullBody.fbx": {
+      "ok": true,
+      "src": "/Game/AliceMH/MHC_Alice_FullBody",
+      "exists": true,
+      "size_kb": 4154.7
+    },
+    "MetaHuman_FullBody_LODs.fbx": {
+      "ok": true,
+      "src": "/Game/AliceMH/MHC_Alice_FullBody",
+      "exists": true,
+      "size_kb": 5763.7
+    }
+  },
+  "exported_textures": {
+    "MH_SkinMicroNormal": {
+      "ok": true,
+      "src": "/MetaHumanCharacter/Lookdev_UHM/Skin/Textures/T_SkinMicroNormal",
+      "exists": true,
+      "size_kb": 3072.0
+    },
+    "MH_SkinMicroCavity": {
+      "ok": true,
+      "src": "/MetaHumanCharacter/Lookdev_UHM/Skin/Textures/T_SkinMicroNormal_cavity",
+      "exists": true,
+      "size_kb": 3072.0
+    },
+    "MH_EyeSclera_D": {
+      "ok": true,
+      "src": "/MetaHumanCharacter/Lookdev_UHM/Eye/Textures/T_EyeSclera_D",
+      "exists": true,
+      "size_kb": 12288.0
+    },
+    "MH_Iris_A_M": {
+      "ok": true,
+      "src": "/MetaHumanCharacter/Lookdev_UHM/Eye/Textures/Iris/T_Iris_A_M",
+      "exists": true,
+      "size_kb": 4096.0
+    },
+    "MH_Shared_Eye_AO": {
+      "ok": true,
+      "src": "/MetaHumanCharacter/Lookdev_UHM/Eye/Textures/T_Shared_Eye_AO",
+      "exists": true,
+      "size_kb": 768.0
+    }
+  },
+  "optional_grooms": [],
+  "subsys_methods": [
+    "acquire_editor_element_handle",
+    "align_to_target_meshes",
+    "assemble_for_preview",
+    "build_meta_human",
+    "call_method",
+    "can_build_meta_human",
+    "cast",
+    "commit_body_state",
+    "commit_eyes_settings",
+    "commit_face_state",
+    "commit_head_model_settings",
+    "commit_makeup_settings",
+    "commit_posed_state_as_a_pose",
+    "commit_skin_settings",
+    "commit_target_mesh_keypoints",
+    "compare_body_state",
+    "compare_face_state",
+    "compare_face_textures",
+    "conform_body",
+    "conform_body_to_target",
+    "conform_to_target_meshes",
+    "edit_property",
+    "fit_face_state_from_body_with_eyes_teeth_dna",
+    "fit_face_state_from_body_with_eyes_teeth_template",
+    "fit_state_to_target_vertices",
+    "get_body_constraints",
+    "get_class",
+    "get_default_object",
+    "get_editor_property",
+    "get_face_landmarks",
+    "get_face_model_coefficients",
+    "get_fname",
+    "get_full_name",
+    "get_joints_for_body_conforming",
+    "get_joints_for_body_conforming_from_dna",
+    "get_joints_for_body_conforming_from_template",
+    "get_mesh_data_for_conforming",
+    "get_mesh_for_body_conforming",
+    "get_mesh_for_body_conforming_from_dna",
+    "get_mesh_for_body_conforming_from_template",
+    "get_name",
+    "get_outer",
+    "get_outermost",
+    "get_package",
+    "get_path_name",
+    "get_preset_body_key_points",
+    "get_preview_collection",
+    "get_typed_outer",
+    "get_world",
+    "import_body_whole_rig",
+    "import_from_face_dna",
+    "import_from_identity",
+    "import_from_template",
+    "is_editor_property_overridden",
+    "is_object_added_for_editing",
+    "is_package_external",
+    "modify",
+    "modify_property",
+    "on_edit_preview_collection",
+    "remove_face_rig",
+    "remove_object_to_edit",
+    "rename",
+    "request_auto_rigging",
+    "request_texture_sources",
+    "reset_editor_property",
+    "set_body_constraints",
+    "set_body_joints",
+    "set_body_mesh",
+    "set_editor_properties",
+    "set_editor_property",
+    "set_face_model_coefficients",
+    "spawn_meta_human_actor",
+    "static_class",
+    "track_face_landmarks_from_image",
+    "translate_face_landmarks",
+    "try_add_object_to_edit"
+  ],
+  "geo_params_attrs": [
+    "assign",
+    "body_skeletal_mesh",
+    "cast",
+    "copy",
+    "edit_property",
+    "export_text",
+    "full_body_skeletal_mesh",
+    "get_editor_property",
+    "head_skeletal_mesh",
+    "import_text",
+    "modify_property",
+    "overwrite_existing_assets",
+    "project_path",
+    "set_editor_properties",
+    "set_editor_property",
+    "static_struct",
+    "to_dict",
+    "to_tuple"
+  ],
+  "export_lib_methods": [
+    "acquire_editor_element_handle",
+    "call_method",
+    "cast",
+    "edit_property",
+    "export_dcc",
+    "export_dna",
+    "export_geometry",
+    "export_materials",
+    "export_posed_dna",
+    "get_class",
+    "get_default_object",
+    "get_editor_property",
+    "get_fname",
+    "get_full_name",
+    "get_name",
+    "get_outer",
+    "get_outermost",
+    "get_package",
+    "get_path_name",
+    "get_typed_outer",
+    "get_world",
+    "is_editor_property_overridden",
+    "is_package_external",
+    "modify",
+    "modify_property",
+    "rename",
+    "reset_editor_property",
+    "set_editor_properties",
+    "set_editor_property",
+    "static_class"
+  ],
+  "mh_character_presets": [],
+  "mh_template_sample": [
+    "/MetaHumanCharacter/Lookdev_UHM/Eye/Materials/MI_eye_eyeball_unified_MH_preset_left",
+    "/MetaHumanCharacter/Lookdev_UHM/Eye/Materials/MI_eye_eyeball_unified_MH_preset_left_right",
+    "/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel",
+    "/MetaHumanCharacter/Lookdev_UHM/Eye/Materials/MI_eye_eyeball_unified_MH_preset",
+    "/MetaHumanCharacter/Lookdev_UHM/Skin/Materials/MI_skin_unified_MH_body_preset",
+    "/MetaHumanCharacter/Lookdev_UHM/Skin/Materials/MI_skin_unified_MH_preset",
+    "/MetaHumanCharacter/Lookdev_UHM/Skin/Materials/MI_skin_unified_MH_preset_Baked",
+    "/MetaHumanCharacter/Lookdev_UHM/Teeth/Materials/MI_teeth_unified_MH_preset",
+    "/MetaHumanCharacter/Tools/EyePresets/EyePresets",
+    "/MetaHumanCharacter/Tools/EyePresets/T_EyePreset_001",
+    "/MetaHumanCharacter/Tools/EyePresets/T_EyePreset_002",
+    "/MetaHumanCharacter/Tools/EyePresets/T_EyePreset_003",
+    "/MetaHumanCharacter/Tools/EyePresets/T_EyePreset_004",
+    "/MetaHumanCharacter/Tools/EyePresets/T_EyePreset_005",
+    "/MetaHumanCharacter/Tools/EyePresets/T_EyePreset_006",
+    "/MetaHumanCharacter/Tools/EyePresets/T_EyePreset_007",
+    "/MetaHumanCharacter/Tools/EyePresets/T_EyePreset_008",
+    "/MetaHumanCharacter/Tools/EyePresets/T_EyePreset_009",
+    "/MetaHumanCharacter/Tools/EyePresets/T_EyePreset_010",
+    "/MetaHumanCharacter/Tools/EyePresets/T_EyePreset_011",
+    "/MetaHumanCharacter/Tools/EyePresets/T_EyePreset_012"
+  ],
+  "available_constraints": [
+    [
+      "height",
+      135.0,
+      220.0,
+      171.75
+    ],
+    [
+      "chest",
+      75.0,
+      160.0,
+      104.84
+    ],
+    [
+      "bust_span",
+      14.0,
+      36.0,
+      22.48
+    ],
+    [
+      "underbust",
+      62.0,
+      165.0,
+      92.19
+    ],
+    [
+      "waist",
+      55.0,
+      160.0,
+      87.48
+    ],
+    [
+      "rise",
+      58.0,
+      140.0,
+      80.25
+    ],
+    [
+      "inseam",
+      48.0,
+      110.0,
+      70.87
+    ],
+    [
+      "hip",
+      76.0,
+      165.0,
+      103.09
+    ],
+    [
+      "high_hip",
+      66.0,
+      165.0,
+      94.96
+    ],
+    [
+      "neck_base",
+      33.0,
+      65.0,
+      40.76
+    ],
+    [
+      "neck",
+      31.0,
+      56.0,
+      37.07
+    ],
+    [
+      "thigh",
+      39.0,
+      105.0,
+      57.35
+    ],
+    [
+      "knee",
+      26.0,
+      57.0,
+      35.7
+    ],
+    [
+      "calf",
+      26.0,
+      60.0,
+      37.4
+    ],
+    [
+      "front_interscye_length",
+      27.0,
+      55.0,
+      37.1
+    ],
+    [
+      "upper_arm_length",
+      25.0,
+      54.0,
+      34.06
+    ],
+    [
+      "lower_arm_length",
+      18.0,
+      35.0,
+      25.43
+    ],
+    [
+      "bicep",
+      20.0,
+      63.0,
+      32.67
+    ],
+    [
+      "elbow",
+      16.0,
+      48.0,
+      26.44
+    ],
+    [
+      "wrist",
+      11.0,
+      32.0,
+      16.56
+    ],
+    [
+      "neck_to_waist",
+      27.0,
+      53.0,
+      35.82
+    ],
+    [
+      "across_shoulder",
+      22.0,
+      54.0,
+      34.64
+    ],
+    [
+      "shoulder_height",
+      112.0,
+      192.0,
+      147.06
+    ],
+    [
+      "shoulder_to_apex",
+      19.0,
+      44.0,
+      28.5
+    ],
+    [
+      "neck_length",
+      4.0,
+      18.0,
+      7.49
+    ],
+    [
+      "forearm",
+      14.0,
+      50.0,
+      26.35
+    ],
+    [
+      "hand_circumference",
+      12.0,
+      32.0,
+      20.26
+    ],
+    [
+      "fat",
+      -2.75,
+      2.75,
+      0.0
+    ],
+    [
+      "masculine/feminine",
+      -2.0,
+      2.0,
+      0.0
+    ],
+    [
+      "muscularity",
+      -2.32,
+      2.32,
+      0.0
+    ]
+  ],
+  "export_geometry_return": "None",
+  "created_assets": [
+    [
+      "/Game/AliceMH/MHC_Alice",
+      "MetaHumanCharacter"
+    ],
+    [
+      "/Game/AliceMH/MHC_Alice_Head",
+      "SkeletalMesh"
+    ],
+    [
+      "/Game/AliceMH/MHC_Alice_Body",
+      "SkeletalMesh"
+    ],
+    [
+      "/Game/AliceMH/MHC_Alice_FullBody",
+      "SkeletalMesh"
+    ]
+  ],
+  "plugin_tex_count": 221
+}

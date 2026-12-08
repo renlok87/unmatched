@@ -1,0 +1,90 @@
+{
+  "auditor": "blind-critic-b-v6",
+  "model": "gemini-4-neon-high",
+  "overall_score": 6.7,
+  "verdict": "FAIL",
+  "pass_criteria": "overall_score >= 8.0 and len(p0_issues) == 0",
+  "category_scores": {
+    "concept_fidelity_silhouette": 6.5,
+    "face_skin_eyes_hair": 4.2,
+    "garments_modularity_360": 6.2,
+    "materials_pbr_lookdev": 7.6,
+    "weapons_props_grips": 7.8,
+    "rig_poses_expressions": 5.4,
+    "cpd_hittint_dissolve_vfx": 8.8,
+    "marmoreal_board_55deg_readability": 7.5
+  },
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "sheet": "02_ue5_main_face_helmet_macro.png",
+      "area": "Hair crown, inner neck strands, front locks, and back crown (also visible in 03_ue5_bare_face_hair_macro.png, 04_ue5_bare_back_360.png, 08_ue5_360_turntable_sheet.png)",
+      "description": "Severe hair production defects across multiple angles: the top crown/hairline displays prominent concentric horizontal ribbed UV banding with no natural center part; the inner hair layer behind the ears and neck breaks into harsh vertical comb-teeth/shredded alpha-card slits; the two front locks hang as flat, rigid noodle strips with saw-tooth tips instead of voluminous soft waves; and the upper-back crown in 04_ue5_bare_back_360.png and 08_ue5_360_turntable_sheet.png (180/225 deg) shows glaring vertical dark bald/transparent streaks cutting through the blonde mass."
+    },
+    {
+      "id": "P0-2",
+      "sheet": "02_ue5_main_face_helmet_macro.png",
+      "area": "Facial anatomy and likeness (also visible in 03_ue5_bare_face_hair_macro.png)",
+      "description": "Uncanny mannequin-like face that departs substantially from neutral_face_front.png and alice-front.png: the nose is pinched and upturned with overly prominent nostrils, the eyes have a wide-staring slightly asymmetric gaze with weak upper-lash framing, the brows are thin/patchy and sharply peaked, the philtrum is elongated with blurred pursed lips, and a lumpy horizontal submental/double-chin crease sits beneath the chin."
+    },
+    {
+      "id": "P0-3",
+      "sheet": "08_ue5_360_turntable_sheet.png",
+      "area": "Midnight-navy capelet back split, bulky shoulder flare, and front chest yoke (also visible in 02_ue5_main_face_helmet_macro.png and 10_marmoreal_board_55deg_2x_crops.png)",
+      "description": "Major structural departure from the concept references: in 180 deg Back and 225 deg Back-Right of 08_ue5_360_turntable_sheet.png, the capelet is split wide open down the spine into two separate shoulder flaps exposing the blue bodice and corset lacing, contradicting alice-back.png's continuous draped cloak. From front, side (90/270 deg), and 55 deg board crops (10_marmoreal_board_55deg_2x_crops.png), the capelet is closed across the upper chest instead of parted below the pocket watch and flares outward into stiff, bulky, hunchbacked shoulder domes. A stray vertical white line/seam artifact also cuts across the navy collar directly above the pocket watch in 02_ue5_main_face_helmet_macro.png."
+    },
+    {
+      "id": "P0-4",
+      "sheet": "06_ue5_combat_poses_sheet.png",
+      "area": "Pose 4 (Block) weapon clipping, Pose 7 (DeathSettle) skirt collapse, and Pose 6 (Victory) shoulder crush",
+      "description": "Severe rigging and deformation blockers in combat poses: in Pose 4 (Block), the Vorpal sword blade slices straight through/into the collar, hair, and capelet shoulder and emerges edge-on as a thin sliver behind her head; in Pose 7 (DeathSettle), the front skirt hem buckles rigidly inward leaving a dark hollow triangular gap in front of the knees while she remains in an awkward hunched standing posture with stiffly winged capelet shoulders; in Pose 6 (Victory), the raised right puff sleeve noticeably crushes and clips upward into the capelet shoulder."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "03_ue5_bare_face_hair_macro.png",
+      "area": "CapeOff neck collar seam",
+      "description": "A dark jagged ring of serrated shadow/clipping specks is visible along the top inner rim of the white ruffled neck collar where it meets the neck skin."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "05_ue5_weapons_grips_macro.png",
+      "area": "Hand anatomy, Vorpal grip fingers, lace cuffs, apron seam, and belt rim",
+      "description": "Back-of-hand and left-hand geometry appears overly smooth and clay-like with minimal knuckle, tendon, or fingernail definition; the right thumb tip pinches awkwardly against the index finger and the pinky curls slightly detached from the hilt. In the bottom-left macro, the white lace cuffs look thick and blocky with dark faceted shading underneath, a sharp vertical crease/seam line runs down the left edge of the apron, and the leather belt top rim shows slight low-poly faceting."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "02_ue5_main_face_helmet_macro.png",
+      "area": "Headband bow roughness",
+      "description": "The dark headband bow exhibits a glossy plastic specular highlight rather than matte satin fabric."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "06_ue5_combat_poses_sheet.png",
+      "area": "Facial expressions across combat clips",
+      "description": "Facial expression remains nearly identical and blankly neutral across Idle, WalkCycle, LungeAttack, Block, and Victory instead of conveying active combat focus, exertion, or triumph."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "07_ue5_cpd_hittint_dissolve.png",
+      "area": "HitTint saturation on boots",
+      "description": "In the center HitTint preview, the crimson tint saturates the brown leather boots significantly more heavily than the upper outfit, partially washing out boot material craft compared to the clean rim treatment on the dress and capelet."
+    },
+    {
+      "id": "P1-6",
+      "sheet": "10_marmoreal_board_55deg_2x_crops.png",
+      "area": "Lunge pose 55 deg tabletop readability",
+      "description": "In the top-right Lunge crop (M18), the steep forward torso pitch hides the face almost entirely behind the crown/bangs while the left arm flares awkwardly outward, weakening heroic combat readability from the 55 deg board camera."
+    }
+  ],
+  "strengths": [
+    "Outstanding CPD VFX in 07_ue5_cpd_hittint_dissolve.png: the Ash Dissolve charred transition, molten orange burn edge consistently slicing across skirt, apron, and scabbard tip, floating ember sparks, and plinth glow look production-ready, and HitTint reads cohesively across all layers.",
+    "High-craft hard-surface weapons and hip props in 05_ue5_weapons_grips_macro.png: the Vorpal blade's etched scrollwork fuller, oxidized ornate brass guard, crisp steel bevels, stitched leather scabbard with brass chape, translucent cobalt glass potion vial, and ornate brass skeleton key are AA+/AAA quality.",
+    "Strong three-skin lineup in 01_ue5_three_skins_lineup.png: JabberwockDark (crimson dress, dark navy/black apron with silver embroidery, black capelet, red-black stockings, cool gunmetal sword, pink vial) delivers distinct, cohesive visual identity alongside WonderlandClassic and CapeOff.",
+    "Honest CapeOff back modularity in 04_ue5_bare_back_360.png with clean blue bodice, pinafore straps, black corset lacing, crisp cream waist bow with tails, and zero skirt/petticoat poke-through across the 360 deg turntable.",
+    "Consistent skin tone parity across face, neck, forearms, and hands, plus clean ACES exposure without crushed blacks or blown highlights.",
+    "Strong Marmoreal board grounding and silhouette pop in 09_marmoreal_board_55deg_wide.png: firmly seated stone plinths, crisp dress/embroidery/boot readability, and zero aliasing collapse at tabletop distance."
+  ],
+  "summary": "This UE 5.9 Alice miniature shows strong production foundations in hard-surface weapons/props, ACES PBR material craft, JabberwockDark skin art direction, Marmoreal board grounding, and standout CPD Ash Dissolve / HitTint VFX. However, it fails commercial AA+/AAA ship-readiness (FAIL, 6.7/10) due to four clear P0 blockers: (1) broken hair quality with horizontal crown UV banding, comb-teeth alpha slits behind the neck, stiff noodle front locks, and bald vertical crown streaks in back views; (2) uncanny mannequin-like facial anatomy and weak likeness to neutral_face_front.png; (3) a major capelet structural departure that splits open down the spine in back views and bulges into stiff hunched shoulder domes with a closed front yoke and stray collar line above the watch; and (4) severe combat-pose clipping/deformation in Block (blade passing through collar/capelet/hair), DeathSettle (rigid collapsed skirt gap and awkward standing hunch), and Victory (sleeve crushing into capelet). Resolving the hair, face sculpt, capelet silhouette/back closure, and combat pose clipping will push this asset cleanly over the 8.0+ commercial ship bar."
+}

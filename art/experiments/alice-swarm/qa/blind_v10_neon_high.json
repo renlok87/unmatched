@@ -1,0 +1,57 @@
+{
+  "critic": "blind-critic-b-v10",
+  "model": "gemini-4-neon-high",
+  "verdict": "PASS",
+  "overall_score": 8.6,
+  "category_scores": {
+    "concept_fidelity_silhouette": 8.8,
+    "face_skin_likeness": 8.1,
+    "hair_quality_360": 7.5,
+    "garments_modularity_360": 8.9,
+    "weapons_props_grips": 9.4,
+    "materials_pbr_lookdev": 8.8,
+    "combat_poses_rigging": 8.5,
+    "vfx_and_marmoreal_55deg": 9.1
+  },
+  "p0_issues": [],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "02",
+      "description": "Front hair locks hang noticeably stiffer and straighter than the lush wavy locks in alice-front.png, with a visible symmetrical polygonal crease/folded ribbon overlap near the lower third of both front locks ending in sharp pointed tips."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "03",
+      "description": "In the bare-head macro, the hair crown reads as a smooth domed ridge lacking the crisp natural scalp center-part of neutral_face_front.png, and shows a slightly stepped outer hair-strip edge near the upper temples."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "02",
+      "description": "Minor facial likeness drift compared to neutral_face_front.png: the lower cheeks and jawline read slightly fuller, the eyebrows are slightly darker and straighter, and the blue irises are slightly more saturated, giving a subtly older and sterner expression than the softer youthful concept."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "02",
+      "description": "Sleeve cuffs are modeled as thicker embossed cotton bands rather than the delicate flared cream lace in alice-front.png, the top edge of the apron bib omits the concept's gathered white ruffle, and small rear capelet scallop corners peek slightly beyond the outer shoulder silhouette."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "06",
+      "description": "In pose 3 (LungeAttack), the Vorpal Blade is held nearly vertical to the side rather than angling forward along the lunge vector; in pose 7 (DeathSettle), the hair drapes somewhat rigidly around the bowed head and the hip scabbard projects horizontally behind her right hip."
+    },
+    {
+      "id": "P1-6",
+      "sheet": "04",
+      "description": "Faint narrow dark vertical seam gaps/aliasing appear between sculpted hair strips near the upper back crown in the bare-back view."
+    }
+  ],
+  "strengths": [
+    "Standout Vorpal Blade and prop execution (05): razor-sharp etched scrollwork fuller, ornate antique brass guard, wire-wrapped leather grip, anatomically natural 5-finger grip contact, and crisp unobstructed mounting of the cobalt glass potion vial, brass skeleton key, and stitched leather hip scabbard.",
+    "Faithful 1:1 silhouette, proportions, and palette across all three skins (WonderlandClassic, CapeOff, JabberwockDark) on sheet 01, with clean 360-degree CapeOff modularity revealing back corset lacing, front dress buttons, and clean ruffled collar without clipping or tearing (03, 04).",
+    "Clean, cohesive PBR material separation across matte navy velvet capelet, cotton twill dress, metallic gold spade/hem embroidery, detailed legible pocket watch clasp, worn stitched leather, antique brass, steel blade, translucent blown glass, and natural freckled skin with accurate face-to-arm/hand tone parity.",
+    "All 7 combat poses (06) maintain distinct readable silhouettes, solid plinth grounding, and clean skirt/capelet deformation with zero severe clipping or skinning breakage.",
+    "High-polish CPD VFX (07) and live Marmoreal 55-degree board integration (09, 10): crisp detail-preserving crimson HitTint, synchronized multi-module Ash Dissolve with glowing ember edge and rising sparks, and strong miniature pop and lighting harmony on the tabletop board."
+  ],
+  "summary": "Alice clears commercial AA+/AAA tabletop miniature quality for Unmatched in UE 5.9 with zero P0 ship-blockers and an overall score of 8.6/10 (PASS). Silhouette fidelity across all three skins, weapon/prop craftsmanship and 5-finger grip contact, garment modularity, PBR material separation, combat pose readability, CPD HitTint/Ash Dissolve VFX, and live 55-degree Marmoreal board presentation are all strong. Remaining polish opportunities (P1) are concentrated primarily in macro front-hair lock geometry/crown parting (02, 03) and minor facial likeness refinement toward the softer youthfulness of neutral_face_front.png."
+}

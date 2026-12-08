@@ -1,0 +1,77 @@
+{
+  "auditor": "blind-critic-b-v7",
+  "model": "gemini-4-neon-high",
+  "overall_score": 7.2,
+  "verdict": "FAIL",
+  "pass_criteria": "overall_score >= 8.0 and len(p0_issues) == 0",
+  "category_scores": {
+    "concept_fidelity_silhouette": 7.4,
+    "face_skin_eyes_hair": 4.8,
+    "garments_modularity_360": 7.8,
+    "materials_pbr_lookdev": 7.5,
+    "weapons_props_grips": 8.6,
+    "rig_poses_expressions": 5.4,
+    "cpd_hittint_dissolve_vfx": 8.8,
+    "marmoreal_board_55deg_readability": 7.7
+  },
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "sheet": "02_ue5_main_face_helmet_macro.png",
+      "area": "Hair cards, crown silhouette, and back hair volume (also visible in 03_ue5_bare_face_hair_macro.png, 04_ue5_bare_back_360.png, 08_ue5_360_turntable_sheet.png, and 10_marmoreal_board_55deg_2x_crops.png)",
+      "description": "Hair cards are visibly broken in close-up and 360 views: on Alice's left side (viewer's right) in 02 and 03, hair cards twist and separate into floating strips with glaring black-background holes straight through the lock; both front chest locks read as flat paper-thin ribbons ending in jagged comb-teeth/broom-bristle tips; the crown in 03 exposes faceted polygonal slabs with striped low-res texture banding; from behind (04, 08), the hair collapses into a narrow, flat, overly yellow sheet with almost none of the lush, broad wavy volume shown in alice-back.png and alice-side.png."
+    },
+    {
+      "id": "P0-2",
+      "sheet": "06_ue5_combat_poses_sheet.png",
+      "area": "Combat poses (DeathSettle, Block, LungeAttack; Lunge also visible in 10_marmoreal_board_55deg_2x_crops.png)",
+      "description": "7. DeathSettle is broken: Alice balances upright on her left foot while her right leg is hiked up floating in midair behind/under the dress, hunching forward with splayed arms and causing the skirt and petticoat hem to buckle awkwardly around the bent thigh instead of a grounded, settled defeat pose. In addition, 4. Block is almost identical to 1. Idle (sword held far out to her right side instead of raised across the torso in a defensive guard), and 3. LungeAttack uses a stiff upright narrow stance with an awkward sideways/downward sword extension rather than a committed forward lunge."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "03_ue5_bare_face_hair_macro.png",
+      "area": "Neck-to-collar seam (also visible in 02_ue5_main_face_helmet_macro.png)",
+      "description": "Small dark jagged sawtooth/notched clipping artifacts are visible right along the upper rim of the white ruffled collar where it meets the skin of the throat, and the flat white semicircular collar flap below the ruffle reads somewhat crude up close."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "02_ue5_main_face_helmet_macro.png",
+      "area": "Face likeness, eye gaze, and skin specular (also visible in 03_ue5_bare_face_hair_macro.png)",
+      "description": "Compared to neutral_face_front.png, the lower jaw and chin read slightly heavier/puffier, the eyes show slight gaze asymmetry with heavy dark upper borders and minimal fine eyelash breakup, and the forehead/nose/chin carry a slightly waxy broad specular sheen. Face-to-neck-to-hand skin tone parity is otherwise well matched."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "02_ue5_main_face_helmet_macro.png",
+      "area": "Capelet drape and apron bib junction (also visible in 01_ue5_three_skins_lineup.png and 08_ue5_360_turntable_sheet.png)",
+      "description": "The midnight-navy capelet is shorter and tighter over the shoulders than in alice-front.png, leaving an exposed flat light-blue rectangular panel between the straight top edge of the apron bib and the capelet neckline beneath the pocket-watch chain instead of the seamless ruffled bib-under-capelet framing of the reference."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "02_ue5_main_face_helmet_macro.png",
+      "area": "Sleeve lace cuffs and apron bib ruffles (also visible in 03_ue5_bare_face_hair_macro.png and 05_ue5_weapons_grips_macro.png)",
+      "description": "The white lace sleeve cuffs read as thick, rigid, opaque off-white bands with subtle debossing and jagged sawtooth lower edges rather than airy scalloped eyelet lace; the side ruffles of the apron bib look slightly thick and lumpy at macro distance."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "05_ue5_weapons_grips_macro.png",
+      "area": "Belt leather transition, prop framing, and fabric micro-weave (also visible in 01_ue5_three_skins_lineup.png and 02_ue5_main_face_helmet_macro.png)",
+      "description": "In the left-hip macro, the brown leather belt exhibits slight geometric pinching near the front buckle and Alice's left forearm partially obscures the cobalt vial and brass key shaft. Across 01-03, the blue dress hue is noticeably brighter/more saturated sky-blue than the muted slate-blue reference and lacks crisp woven cloth micro-grain at close range."
+    },
+    {
+      "id": "P1-6",
+      "sheet": "06_ue5_combat_poses_sheet.png",
+      "area": "Facial expressions across combat poses",
+      "description": "Facial expressions show little to no readable emotional differentiation across Idle, LungeAttack, Block, HitReact, Victory, and DeathSettle."
+    }
+  ],
+  "strengths": [
+    "Vorpal blade hard-surface craftsmanship and 5-finger grip in 05_ue5_weapons_grips_macro.png are high quality: crisp engraved fuller, ornate scrolled antique brass crossguard, wrapped leather hilt, faceted pommel, and realistic finger wrap with zero fingertip penetration.",
+    "Scabbard, cobalt glass vial, brass skeleton key, and throat pocket-watch clasp are accurately proportioned, cleanly mounted, and visually legible without skirt clipping.",
+    "Strong three-skin identity in 01_ue5_three_skins_lineup.png (especially JabberwockDark with crimson/black/silver palette and platinum hair) and honest 360-degree CapeOff construction in 03/04 with complete bodice, back corset lacing, waist bow, and clean skirt/petticoat layering.",
+    "CPD HitTint and Ash Dissolve VFX in 07_ue5_cpd_hittint_dissolve.png, 09, and 10 are cohesive and dramatic: HitTint preserves material detail across all layers while Ash Dissolve aligns cleanly across skirt and scabbard with charred ash, molten orange edge, floating embers, and warm plinth glow.",
+    "Marmoreal 55-degree board grounding and silhouette pop (09 and 10) are solid, with flush stone plinth seating, clean contact shadows, and good face-to-arm skin tone parity."
+  ],
+  "summary": "Blind pixel-only UE 5.9 audit results in FAIL (overall_score 7.2, 2 P0 blockers, 6 P1 polish items). The asset demonstrates genuinely strong hard-surface weapon/prop craft, clean 5-finger sword grip, cohesive 3-skin modularity, impressive HitTint and Ash Dissolve VFX, and solid Marmoreal tabletop grounding. However, two unmistakable P0 defects block commercial AA+/AAA release: (1) broken hair card construction with gaping black-background holes, floating/comb-teeth front strips, faceted crown polygons, and a flat narrow yellow back sheet (02, 03, 04, 08), and (2) a broken one-legged hovering DeathSettle pose with skirt buckling alongside an Idle-duplicate Block pose and stiff LungeAttack (06). Fixing the hair groom/cards and re-authoring the DeathSettle/Block/Lunge poses, followed by macro polish on the collar seam, lace cuffs, capelet/bib drape, and facial refinement, would bring this hero comfortably above commercial ship bar."
+}

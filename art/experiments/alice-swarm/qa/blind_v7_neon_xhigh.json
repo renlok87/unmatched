@@ -1,0 +1,107 @@
+{
+  "auditor": "blind-critic-a-v7",
+  "model": "gemini-4-neon-xhigh",
+  "overall_score": 6.8,
+  "verdict": "FAIL",
+  "pass_criteria": "overall_score >= 8.0 and len(p0_issues) == 0",
+  "category_scores": {
+    "concept_fidelity_silhouette": 6.8,
+    "face_skin_eyes_hair": 4.5,
+    "garments_modularity_360": 7.0,
+    "materials_pbr_lookdev": 7.2,
+    "weapons_props_grips": 8.4,
+    "rig_poses_expressions": 4.8,
+    "cpd_hittint_dissolve_vfx": 8.8,
+    "marmoreal_board_55deg_readability": 7.1
+  },
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "sheet": "02_ue5_main_face_helmet_macro.png",
+      "area": "Hair cards, silhouette, alpha breakup, and crown geometry (also visible in 03, 04, 08, 10)",
+      "description": "Front-falling hair locks split apart into torn, floating yellow ribbon strips with empty dark gaps cutting straight through the viewer-right lock. Lower hair tips end in jagged comb-teeth/straw-broom alpha spikes instead of soft natural waves. The crown shows blocky, faceted strip layering and harsh flat card edges along the hairline. From the back (04, 08) the hair collapses into a narrow, flat, straight straw-yellow panel lacking the lush shoulder-width S-waves and warm honey-blonde tonal depth of alice-front/side/back.png."
+    },
+    {
+      "id": "P0-2",
+      "sheet": "03_ue5_bare_face_hair_macro.png",
+      "area": "Ruffled white collar to neck junction (also visible in 02_ue5_main_face_helmet_macro.png)",
+      "description": "Jagged grey/dark sawtooth geometry/alpha clipping shards visibly poke across the neck skin along the top inner edge of the white ruffled collar in both bare and caped macro renders. In CapeOff (03), the collar's lower scalloped flange also sits stiffly over the blue bodice like a rigid floating paper/plastic wrapper with an unnatural dark gap beneath it."
+    },
+    {
+      "id": "P0-3",
+      "sheet": "06_ue5_combat_poses_sheet.png",
+      "area": "Combat pose silhouettes, DeathSettle grounding, and weapon-scabbard collision (also visible in 10_marmoreal_board_55deg_2x_crops.png)",
+      "description": "Multiple combat poses are broken or unreadable: (1) 7. DeathSettle has Alice balancing upright/hunched on one straight left leg with her right leg dangling mid-air behind a severely crumpled, jagged skirt hem instead of a grounded defeated/collapsed pose; (2) 4. Block is virtually indistinguishable from 1. Idle, failing to bring the Vorpal blade across the body into a defensive guard; (3) 3. LungeAttack is stiff and straight-legged with feet together and zero lunge weight transfer, and on the 55-degree Marmoreal board crop (10) she appears to poke the sword straight down into the ground beside her feet; (4) 2. WalkCycle shows the Vorpal guard/hilt and right hand colliding/overlapping directly across the hip scabbard."
+    },
+    {
+      "id": "P0-4",
+      "sheet": "02_ue5_main_face_helmet_macro.png",
+      "area": "Iconic midnight-navy capelet silhouette, front opening, and apron bib transition (also visible in 01, 08, 10)",
+      "description": "Major departure from alice-front/side/back.png on Alice's signature garment: the deep, wide, sloped matte midnight-navy capelet is cropped into a short, tight, overly bright royal-blue shoulder bolero that cuts high across the chest in a shallow arch. This exposes an off-model flat light-blue bodice rectangle with a stray blue button between the pocket-watch clasp and an abruptly truncated straight-top apron bib, while pinching into stiff triangular shoulder folds in the 360 turntable (08) and 55-degree board views (10)."
+    },
+    {
+      "id": "P0-5",
+      "sheet": "02_ue5_main_face_helmet_macro.png",
+      "area": "Macro face likeness, eyes/lashes, forehead shading, and chin/jaw contour (also visible in 03_ue5_bare_face_hair_macro.png)",
+      "description": "Macro facial execution falls into uncanny doll territory relative to neutral_face_front.png: eyes look slightly smaller, rounder, and vacantly/unevenly focused beneath thick, muddy dark-brown clumped upper lash/liner smudges; the center forehead washes out into a flat, chalky bright zone with overly airbrushed cheek blush; and the lower jaw/chin appears noticeably heavier with a harsh shadowed double-chin crease above the neck."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "05_ue5_weapons_grips_macro.png",
+      "area": "Left hip leather belt near brass buckle (bottom-left panel)",
+      "description": "Between the ornate belt buckle and the cobalt vial harness, the brown leather belt exhibits pinched/crumpled mesh shading, harsh dark crease artifacts, and overly glossy stretched specular highlights where it passes over the thick apron edge."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "05_ue5_weapons_grips_macro.png",
+      "area": "Elbow sleeve cuffs and pinafore bib ruffles (also visible in 02, 03)",
+      "description": "The white sleeve cuffs read as thick, rigid, faceted opaque plastic/paper cylinders with sawtooth bottom edges rather than delicate, airy scalloped lace as in alice-front.png. The apron bib and side ruffles also appear slightly smooth and rubbery at macro range, lacking fine woven cotton texture."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "02_ue5_main_face_helmet_macro.png",
+      "area": "Black satin headband and bow (also visible in 01_ue5_three_skins_lineup.png)",
+      "description": "The black headband and bow crush to near-pure black against the dark backdrop, losing satin roughness variation, ribbon fold highlights, and silhouette readability."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "06_ue5_combat_poses_sheet.png",
+      "area": "6. Victory silhouette and facial expressions across combat poses",
+      "description": "6. Victory keeps default straight Idle legs and holds the Vorpal blade timidly at chest height rather than raising it triumphantly; across all 7 combat poses, facial expressions remain largely static/neutral without readable combat grit, recoil emotion, or victory pride."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "05_ue5_weapons_grips_macro.png",
+      "area": "Hand and forearm skin micro-detail and subtle tonal parity",
+      "description": "While 5-finger proportions and sword wrap fit cleanly, macro hand/forearm skin reads slightly matte-waxy with minimal knuckle/tendon micro-texture, and there is a minor tonal shift between the paler/brighter face forehead and warmer pinker forearms/hands in studio light (01, 02)."
+    },
+    {
+      "id": "P1-6",
+      "sheet": "04_ue5_bare_back_360.png",
+      "area": "Back waist apron bow and tails (also visible in 08_ue5_360_turntable_sheet.png)",
+      "description": "The rear bow sits cleanly without clipping but reads slightly thick and foam-like with stiff polygonal lower ribbon edges compared to the crisp, softly draped fabric bow in alice-back.png."
+    },
+    {
+      "id": "P1-7",
+      "sheet": "10_marmoreal_board_55deg_2x_crops.png",
+      "area": "Overhead Marmoreal board exposure and Vorpal steel contrast (also visible in 09)",
+      "description": "Overhead board lighting slightly overexposes skin highlights on the forehead and arms, and the bright brushed-steel Vorpal blade partially loses edge contrast against pale marble board tiles."
+    },
+    {
+      "id": "P1-8",
+      "sheet": "02_ue5_main_face_helmet_macro.png",
+      "area": "Capelet gold trim edge craft",
+      "description": "The gold border on the capelet is painted along a smooth curved hem rather than matching the delicate scalloped filigree silhouette from alice-front.png, and the gold pattern looks slightly soft/smeared at macro magnification."
+    }
+  ],
+  "strengths": [
+    "CPD HitTint and Ash Dissolve VFX (07, 09, 10) are ship-grade: HitTint reads cleanly across every material layer without flattening PBR craft, while Ash Dissolve features a dramatic charred edge, glowing molten-ember cut across dress, apron, and scabbard tip, floating sparks, and warm emissive bounce onto the plinth.",
+    "Vorpal blade hard-surface craft and 5-finger grip (05) are standout: crisp engraved steel fuller, ornate scrolled oxidized-brass crossguard and pommel, ribbed leather handle, and natural 5-finger wrap with zero fingertip clipping.",
+    "Hip props and lower garment 360 craftsmanship (04, 05, 08) are solid: translucent cobalt glass vial with cork and harness, ornate brass skeleton key, stitched leather scabbard with gleaming brass chape hanging cleanly off the pleated skirt, crisp gold-spade hem border, striped stockings, and well-grounded laced ankle boots.",
+    "Strong three-skin identity and CapeOff 360 honesty (01, 04): JabberwockDark delivers an immediately distinct dark-fantasy crimson/indigo/silver/platinum palette with matching ruby vial, and CapeOff includes a thoughtfully modeled laced corset back and clean rear apron straps without holes or skirt poke-through.",
+    "Marmoreal 55-degree board grounding and macro-scale color pop (09) work well: plinths sit solidly centered in board spaces with convincing contact AO and clear hero silhouette separation."
+  ],
+  "summary": "FAIL (6.8/10, 5 P0 blockers). This Alice miniature already has genuinely strong commercial-grade foundations in its Vorpal blade and hip-prop craft (8.4), CPD HitTint and Ash Dissolve VFX (8.8), three-skin palette identity, CapeOff rear corset honesty, and Marmoreal plinth grounding. However, five clear visual ship-blockers prevent approval: (1) severely broken hair cards with floating torn ribbon strips, comb-teeth straw ends, faceted crown geometry, and collapsed flat back volume; (2) jagged grey clipping shards biting into the neck skin along the top of the ruffled collar; (3) broken and unreadable combat poses (one-legged stork-balancing DeathSettle with crumpled skirt, Block indistinguishable from Idle, straight-legged non-lunge LungeAttack stabbing downward on the board, and WalkCycle hilt/scabbard overlap); (4) an overly cropped, bright royal-blue capelet that departs sharply from the concept's sloped midnight-navy mantle and exposes an off-model blue patch above the apron bib; and (5) an uncanny macro face with clumped dark lashes, chalky forehead, and heavy under-chin crease. Resolving these five P0 defects alongside minor polish on belt pinching, lace cuffs, and headband satin shading would easily push this asset past the 8.0+ AA+/AAA commercial bar."
+}

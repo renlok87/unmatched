@@ -1,0 +1,64 @@
+{
+  "critic": "blind-critic-b-v9",
+  "model": "gemini-4-neon-high",
+  "verdict": "FAIL",
+  "overall_score": 7.7,
+  "category_scores": {
+    "concept_fidelity_silhouette": 8.2,
+    "face_skin_likeness": 5.4,
+    "hair_quality_360": 5.6,
+    "garments_modularity_360": 8.4,
+    "weapons_props_grips": 9.1,
+    "materials_pbr_lookdev": 7.8,
+    "combat_poses_rigging": 8.3,
+    "vfx_and_marmoreal_55deg": 8.8
+  },
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "sheet": "02,03,01,07",
+      "description": "Severe facial likeness, lower-face anatomy, and eye-gaze defect versus neutral_face_front.png: in macro (02, 03) the mouth is pinched into an unnatural narrow pout with vertical corner creases above a bulbous, darkly shadowed chin lump, cheeks are gaunt/heavily contoured against a flat featureless forehead, and wide staring eyes with clumped black lashes exhibit slight gaze/openness asymmetry that reads uncanny even at full-body lineup distance (01, 07)."
+    },
+    {
+      "id": "P0-2",
+      "sheet": "02,03",
+      "description": "Broken front-hair geometry/seam artifacts and clay-slab front locks: both long front chest locks have glaring jagged overlapping/stepped seam and smeared UV/normal discontinuities across their lower third (02, 03), visible geometric shell seams at the crown/temples, and two symmetrical protruding yellow hair-shell shards sticking out behind the neck just above the white ruffled collar in CapeOff macro (03); front locks read as rigid, bright-yellow parallel-grooved planks rather than the concept's soft golden waves."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "02",
+      "description": "Small pinched/folded dark triangles jut out slightly at the outer lateral corners of the navy capelet near the puff sleeves, and the capelet shows satin-like fold sheen with thick wavy double-line gold trim rather than plush matte velvet and delicate scalloped filigree."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "02,03",
+      "description": "Pinafore apron bib side ruffles look soft/lumpy, the upper bib cloth looks slightly flat in macro, and the top horizontal bib edge omits the concept's dainty white ruffle; a thin dark rim is visible along the inside top edge of the white ruffled neck collar in 03."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "02,05",
+      "description": "Sleeve cuffs are modeled as thick solid bands with embossed oval detail rather than the concept's delicate openwork lace ruffles."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "04",
+      "description": "Back hair cascade has clean 360° wave coverage without holes, but reads slightly clay-carved with sharp claw-like pointed bottom tips and a minor vertical seam notch near the upper-center crown."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "06,10",
+      "description": "Minor wrist/arm rigidity in WalkCycle and LungeAttack, static facial expression across dramatic combat poses (HitReact, Victory, LungeAttack), and slightly stiff lower-skirt contact against the plinth in DeathSettle."
+    }
+  ],
+  "strengths": [
+    "Vorpal Blade, 5-finger grip contact, etched fuller, ornate brass crossguard, hip scabbard mount/chape, and translucent cobalt glass vial with brass skeleton key (05) are genuinely AA+/AAA quality.",
+    "Full-body silhouette, proportions, costume inventory, and 3-skin execution (WonderlandClassic, JabberwockDark, CapeOff) closely match the concept art across 360° (01, 04, 08).",
+    "Clean CapeOff modularity revealing finished ruffled collar, chest buttons, shoulder straps, and back corset lacing with a crisp waist bow and zero garment clipping (03, 04).",
+    "Pocket-watch capelet clasp with floral rosette pins and delicate hanging chains (02) is a standout hero detail.",
+    "All 7 combat poses (06) have distinct, readable silhouettes, solid plinth grounding, and clean skinning with zero severe leg-through-skirt clipping.",
+    "CPD HitTint and multi-material Ash Dissolve VFX (07) and 55-degree Marmoreal tabletop board lighting, readability, and 2x crops (09, 10) are crisp and production-ready."
+  ],
+  "summary": "From the neck down, Alice is near-ship AA+/AAA quality: weapons, 5-finger grip, glass vial, brass key, pocket-watch clasp, 360-degree garment modularity, 3 skins, all 7 combat poses, CPD VFX, and 55-degree Marmoreal board readability all score 8.2-9.1. However, macro inspection (02, 03) and lineup views (01, 07) expose two clear P0 ship-blockers concentrated entirely on the head: (1) an uncanny, non-likeness face with a pinched pouty mouth, lumpy darkly shadowed chin, gaunt cheeks, and slightly asymmetric staring eyes; and (2) stiff bright-yellow slab front hair featuring glaring smeared/stepped lower-lock seam artifacts and symmetrical protruding yellow shards behind the neck in CapeOff. Fixing the facial sculpt/gaze and rebuilding clean wavy front hair geometry/shading will readily push this asset past commercial AA+/AAA approval."
+}

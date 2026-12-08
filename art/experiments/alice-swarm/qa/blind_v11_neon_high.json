@@ -1,0 +1,57 @@
+{
+  "critic": "blind-critic-b-v11",
+  "model": "gemini-4-neon-high",
+  "verdict": "FAIL",
+  "overall_score": 7.8,
+  "category_scores": {
+    "concept_fidelity_silhouette": 8.3,
+    "face_skin_likeness": 6.0,
+    "hair_quality_360": 5.4,
+    "garments_modularity_360": 8.3,
+    "weapons_props_grips": 8.9,
+    "materials_pbr_lookdev": 8.2,
+    "combat_poses_rigging": 8.5,
+    "vfx_and_marmoreal_55deg": 8.6
+  },
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "sheet": "03",
+      "description": "Broken hair cap-to-strand seam, mangled lock tips, and crown gaps: in CapeOff (03, and visible even at tabletop zoom in 10 bottom-left), an abrupt horizontal geometry/shading step cuts across both temples where the smooth scalp dome meets the hanging hair strips. Both front hair locks hang as stiff sculpted clay ribbons and terminate in dark, crushed, spiky polygon artifacts (02, 03) that clip into the capelet edge (02). In back view (04), the upper crown shows a visible cap seam with narrow vertical dark split gaps on the upper-right side."
+    },
+    {
+      "id": "P0-2",
+      "sheet": "02",
+      "description": "Glaring facial likeness miss and uncanny staring eyes vs neutral_face_front.png: across 02, 03, and 01, Alice reads noticeably older and heavier-jawed/more masculine than the youthful, delicate oval-faced concept due to a heavy/puffy lower jaw and chin, dark vertical cheek-hollow shading, and a flat pale forehead ending in a stark geometric hairline cutout. Eyes lack visible upper eyelashes, lid shadow, and corneal depth, creating a stark, wide-eyed mannequin stare."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "02",
+      "description": "Capelet outer shoulders have two small protruding dark-navy wing-like corner folds behind the silhouette, and the gold hem trim appears slightly stretched/simplified compared to the fine scalloped lace trim in alice-front.png."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "02",
+      "description": "Sleeve cuffs are chunky embossed cream bands rather than delicate scalloped eyelet lace (also visible in 03 and 05), apron bib vertical ruffles look slightly stepped/blocky, and the CapeOff collar (03) has a slightly blocky front flap with a thin dark neck-rim gap."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "06",
+      "description": "In 3. LungeAttack, the foreshortened blade angle blends into the dark studio backdrop (though it reads clearly on the bright Marmoreal board in 09/10), and in 5. HitReact the skirt tilts slightly rigidly as a bell cone."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "04",
+      "description": "Hair material reads slightly plastic/carved clay rather than fine anisotropic strands (02, 03, 04), and facial skin shading lacks soft subsurface smoothness around the cheek hollows and jaw."
+    }
+  ],
+  "strengths": [
+    "Weapons, props, and 5-finger grips (05) reach commercial AA+/AAA polish: deeply etched Vorpal Blade fuller, ornate scrolled brass guard, tight penetration-free finger wrap, translucent cobalt glass vial, ornate brass skeleton key, and stitched leather scabbard with zero skirt clipping.",
+    "Strong body silhouette, 3-skin cohesion (WonderlandClassic, JabberwockDark, CapeOff), and clean 360-degree modularity including back corset lacing, apron straps, crisp waist bow, and consistent face-to-hand skin tone parity (01, 04, 08).",
+    "All 7 combat poses (06) present distinct tabletop silhouettes, reliable plinth grounding, expressive facial shifts, and clean skirt/arm skinning without severe clipping breakage.",
+    "CPD HitTint flash, Ash Dissolve VFX with charred burn edge and rising embers (07), and live 55-degree Marmoreal board readability and lighting integration (09, 10) are crisp and production-ready."
+  ],
+  "summary": "From the neck down, Alice is near ship-ready AA+/AAA quality—her weapons, props, 5-finger grips, garments, 3-skin modularity, 7 combat poses, VFX, and 55-degree Marmoreal board presence all score in the 8.2–8.9 range. However, the asset fails commercial sign-off due to two glaring P0 defects on the head: (1) broken hair construction with an exposed horizontal temple cap-to-strand seam (visible even in the 2x Marmoreal CapeOff crop), crushed spiky polygon tips on the front locks, stiff clay-ribbon strands, and upper-back crown split gaps; and (2) an aged, heavy-jawed facial sculpt with dark cheek hollows and flat, lashless staring eyes that miss the youthful feminine likeness of neutral_face_front.png."
+}

@@ -1,0 +1,74 @@
+{
+  "critic": "blind-critic-a-v8",
+  "model": "gemini-4-neon-xhigh",
+  "verdict": "FAIL",
+  "overall_score": 7.4,
+  "category_scores": {
+    "concept_fidelity_silhouette": 7.6,
+    "face_skin_likeness": 5.8,
+    "hair_quality_360": 4.8,
+    "garments_modularity_360": 6.8,
+    "weapons_props_grips": 9.0,
+    "materials_pbr_lookdev": 7.7,
+    "combat_poses_rigging": 8.4,
+    "vfx_and_marmoreal_55deg": 8.9
+  },
+  "p0_issues": [
+    {
+      "id": "P0-1",
+      "sheet": "02",
+      "description": "Front hair locks exhibit severe clipping and broken card geometry: on the viewer's-left front strand in macro (02), the dark navy capelet punches a visible black notch/hole through the hair, and both front locks terminate in jagged, stepped, boxy rectangular card ends (02, 03). The front locks hang as flat straight vertical ribbons with an off-center plastered crown (03) instead of the center-parted, lush wavy locks in alice-front.png and neutral_face_front.png."
+    },
+    {
+      "id": "P0-2",
+      "sheet": "04",
+      "description": "The 360-degree back hair cascade (04, 08) collapses into a narrow, solid, smooth-edged clay-like tapered shield/paddle mass with painted streaks rather than the broad, voluminous, separated 3D wavy curls shown in alice-back.png."
+    },
+    {
+      "id": "P0-3",
+      "sheet": "03",
+      "description": "A glaring row of dark grey/black jagged sawtooth clipping/z-fighting artifacts runs across the entire top inner rim of the white ruffled collar where it meets the throat (clearly visible in macro 03 and also protruding above the collar rim in 02)."
+    },
+    {
+      "id": "P0-4",
+      "sheet": "02",
+      "description": "Macro facial sculpture and likeness (02, 03) miss neutral_face_front.png to an uncanny degree: the chin and submental area look visibly swollen/lumpy with a heavy double-chin crease and broader lower jaw, the eyes read slightly asymmetric/unfocused with heavy downturned outer hood shading, the lips appear pursed/protruding with a harsh lower-lip shadow, and waxy specular highlights on the chin and nose bridge create a doll-like look."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "02",
+      "description": "Gold scalloped embroidery along the capelet hem exhibits harsh angular polygonal kinks/zigzags over low-poly fold corners (02), and the navy velvet capelet crushes almost to pure black in mid/back views (02, 08) instead of reading as rich deep-navy velvet."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "03",
+      "description": "The pinafore apron's vertical chest ruffles look thick, smooth, and clay/dough-like, and the cotton twill bodice and apron surfaces lack fine fabric micro-weave detail in close-up (02, 03)."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "05",
+      "description": "Sleeve cuffs read as chunky solid bands with tiny jagged sawtooth edge artifacts along the underside hem (05 top-left and bottom-left) rather than delicate scalloped cream lace cuffs matching alice-front.png."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "06",
+      "description": "Front hair locks stay fairly stiff and the facial expression remains static/neutral across dynamic combat poses (LungeAttack, HitReact, Victory, DeathSettle), and the hip scabbard protrudes somewhat rigidly behind the back during DeathSettle (06)."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "05",
+      "description": "Slight low-poly faceting appears along the left-hand finger contours in extreme close-up (05 bottom-left), and the steel Vorpal Blade darkens noticeably against the dark studio backdrop in LungeAttack (06)."
+    }
+  ],
+  "strengths": [
+    "Outstanding Vorpal Blade craftsmanship (etched central fuller, sculpted brass S-guard, wrapped leather grip, faceted pommel) and anatomically convincing 5-finger right-hand grip contact and relaxed left hand (05).",
+    "Clean, unobstructed hip prop mounting and material separation for the translucent cobalt glass vial in its leather harness, antique brass skeleton key, and brass-tipped leather scabbard (05, 08).",
+    "Excellent CPD HitTint flash and synchronized Ash Dissolve VFX (07, 09, 10) that cleanly burns across the skirt, apron, stockings, boots, and scabbard tip with glowing ember edges and warm plinth glow.",
+    "Strong live Marmoreal 55-degree board integration, tabletop silhouette readability, lighting harmony, and 2x crop crispness across skins and combat poses (09, 10).",
+    "All 7 combat poses (06) offer clear, distinct, well-grounded miniature silhouettes on the plinth without catastrophic leg-through-skirt or limb skinning blowouts.",
+    "Cohesive 3-skin lineup (CapeOff, WonderlandClassic, JabberwockDark) with faithful full-body proportions, crisp pocket-watch clasp, sharp skirt/apron spade embroidery, clean 360-degree CapeOff separation with back corset lacing, and natural head-to-hand skin tone parity (01, 02, 04, 05)."
+  ],
+  "summary": "Alice already achieves strong AA+/AAA execution in weapons/props/grips (9.0), CPD HitTint/Ash Dissolve VFX and Marmoreal 55-degree board readability (8.9), combat pose silhouettes/rigging (8.4), and 3-skin silhouette modularity. However, close-up and 360-degree macro inspection reveals four true commercial P0 ship-blockers concentrated on the head, hair, and throat collar: front hair clipping through the capelet with jagged blocky card ends (02, 03), a narrow solid clay-shield back hair mass missing the concept's voluminous wavy cascade (04, 08), jagged dark sawtooth collar-to-neck clipping artifacts (02, 03), and an uncanny off-model macro face with a lumpy/swollen chin and unfocused doll-like eyes (02, 03). Resolving these four head/hair/collar P0s will elevate the asset cleanly past commercial ship quality."
+}

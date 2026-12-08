@@ -1,0 +1,65 @@
+{
+  "critic": "blind-critic-b-v12",
+  "model": "gemini-4-neon-high",
+  "verdict": "PASS",
+  "overall_score": 8.4,
+  "category_scores": {
+    "concept_fidelity_silhouette": 8.8,
+    "face_skin_likeness": 7.3,
+    "hair_quality_360": 7.5,
+    "garments_modularity_360": 8.6,
+    "weapons_props_grips": 9.3,
+    "materials_pbr_lookdev": 8.4,
+    "combat_poses_rigging": 8.5,
+    "vfx_and_marmoreal_55deg": 9.1
+  },
+  "p0_issues": [],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "02",
+      "description": "Face macro likeness diverges from neutral_face_front.png: eyes look slightly wide-eyed/startled with heavy black outer eyeliner/lash bands and mild gaze asymmetry, eyebrows are thinner and arched higher than the softer natural reference brows, and lips lack full sculpted definition."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "03",
+      "description": "Upper forehead hairline transition shows a slightly mottled reddish-brown painted shadow band beneath the central hair parting instead of a soft natural hairline fade."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "02",
+      "description": "Blonde hair texture exhibits patchy dark-brown/olive smudges in the wave crevices and along the mid-length locks (also visible at lower outer back edges on sheet 04), reading closer to painted sculpted locks than luminous anisotropic hair at macro distance."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "02",
+      "description": "Navy capelet outer shoulder corners flare slightly rigidly outward compared to the softer drape of alice-front.png, and sleeve cuffs read as thicker embossed cream fabric bands rather than the delicate scalloped openwork lace in the concept."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "03",
+      "description": "Cream apron chest bib appears visually flat with minimal fabric weave/fold relief and a crisp straight top edge instead of the softly ruffled bib border in alice-front.png; back bodice corset lacing on sheet 04 reads slightly flat/painted."
+    },
+    {
+      "id": "P1-6",
+      "sheet": "06",
+      "description": "LungeAttack right arm/shoulder extension reads slightly stiff (and in the 55-degree crop on sheet 10 the trailing boot crowds the upper plinth rim), while the capelet shoulders lift somewhat rigidly in raised-arm poses (Block, Victory)."
+    },
+    {
+      "id": "P1-7",
+      "sheet": "01",
+      "description": "At full-body studio distance, the slightly wide-eyed gaze from sheets 02/03 remains subtly noticeable on the WonderlandClassic and CapeOff figures."
+    }
+  ],
+  "strengths": [
+    "Outstanding Vorpal Blade, brass guard scrollwork, etched steel fuller, leather scabbard, cobalt glass vial with cork/strap, brass skeleton key, and anatomical 5-finger grip with zero clipping (sheet 05).",
+    "High 1:1 concept silhouette, proportion, embroidery, stocking, boot, and plinth fidelity across all three skins (WonderlandClassic, JabberwockDark, CapeOff) with cohesive JabberwockDark palette adaptation (sheets 01, 08).",
+    "Clean 360-degree CapeOff modularity revealing buttoned yoke, ruffled collar, apron straps, and back corset lacing without holes, clipping, or residual artifacts (sheets 03, 04, 10).",
+    "Consistent, natural fair skin tone and roughness parity across face, neck, arms, and hands with zero orange-hand mismatch (sheets 01, 02, 05).",
+    "Sharp antique brass pocket-watch clasp with twin floral rosettes and hanging chain closely matching concept art (sheet 02).",
+    "All seven combat poses (Idle, WalkCycle, LungeAttack, Block, HitReact, Victory, DeathSettle) are distinct, readable, grounded on the plinth, and free of severe skinning breakage or skirt clipping (sheet 06).",
+    "AAA-grade CPD HitTint and Ash Dissolve VFX with fiery ember edge, char gradient, drifting sparks, plinth glow, and synchronized scabbard dissolve (sheet 07).",
+    "Crisp 55-degree Marmoreal board readability, harmonious tabletop lighting/contact shadows, and strong 2x crop legibility across skins, combat poses, and dissolve VFX (sheets 09, 10)."
+  ],
+  "summary": "Commercial AA+/AAA PASS (8.4/10, 0 P0 issues). Alice translates her 2D concept references into Unreal Engine 5.9 with exceptional weapons/props/5-finger grip craftsmanship (9.3), standout CPD HitTint/Ash Dissolve VFX and 55-degree Marmoreal board readability (9.1), faithful 3-skin silhouette and clean 360-degree CapeOff modularity (8.6-8.8), and 7 distinct, grounded combat poses (8.5). No ship-blocking defects exist; remaining polish opportunities are concentrated at macro headshot range (eye gaze/brow likeness, hairline blending, and patchy dark smudges in the blonde hair albedo)."
+}
