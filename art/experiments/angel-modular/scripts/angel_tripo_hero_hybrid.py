@@ -1076,6 +1076,41 @@ def build_classic_shirt_front_only(
     loose9 = [v for v in bm9.verts if not v.link_faces]
     if loose9:
         bmesh.ops.delete(bm9, geom=loose9, context="VERTS")
+    # Clean Classic V-neck rim over chest skin (KILLS stair-stepped jagged dark collar clipping specks in 03 macro!):
+    # Smooth the open front-neck boundary edge & pull it +3.5mm proud forward (-Y), then extrude a solid 3.5mm dark rolled inner collar lip!
+    bm9.edges.ensure_lookup_table()
+    bm9.verts.ensure_lookup_table()
+    vneck_b_es = [
+        e for e in bm9.edges
+        if e.is_boundary and all(v.co.z > 1.24 and abs(v.co.x) < 0.105 and v.co.y < -0.010 for v in e.verts)
+    ]
+    if vneck_b_es:
+        vn_vs = set()
+        vn_nb: Dict[Any, List[Any]] = {}
+        for e in vneck_b_es:
+            a, b = e.verts[0], e.verts[1]
+            vn_vs.add(a); vn_vs.add(b)
+            vn_nb.setdefault(a, []).append(b)
+            vn_nb.setdefault(b, []).append(a)
+        for v in vn_vs:
+            v.co.y -= 0.0036
+        for _ in range(4):
+            upd9 = []
+            for v, nbs in vn_nb.items():
+                if len(nbs) == 2:
+                    avg = (nbs[0].co + nbs[1].co) * 0.5
+                    upd9.append((v, v.co.lerp(avg, 0.45)))
+            for v, np9 in upd9:
+                v.co = np9
+        ex9 = bmesh.ops.extrude_edge_only(bm9, edges=vneck_b_es)
+        for g in ex9["geom"]:
+            if isinstance(g, bmesh.types.BMVert):
+                g.co.y += 0.0042
+                g.co.x *= 1.02
+            elif isinstance(g, bmesh.types.BMFace):
+                g.material_index = 0
+                g.smooth = True
+    bm9.normal_update()
     bm9.to_mesh(p9.data)
     bm9.free()
     p9.data.update()
@@ -1239,6 +1274,41 @@ def build_hybrid_shirt(
     loose9 = [v for v in bm9.verts if not v.link_faces]
     if loose9:
         bmesh.ops.delete(bm9, geom=loose9, context="VERTS")
+    # Clean Classic V-neck rim over chest skin (KILLS stair-stepped jagged dark collar clipping specks in 03 macro!):
+    # Smooth the open front-neck boundary edge & pull it +3.5mm proud forward (-Y), then extrude a solid 3.5mm dark rolled inner collar lip!
+    bm9.edges.ensure_lookup_table()
+    bm9.verts.ensure_lookup_table()
+    vneck_b_es = [
+        e for e in bm9.edges
+        if e.is_boundary and all(v.co.z > 1.24 and abs(v.co.x) < 0.105 and v.co.y < -0.010 for v in e.verts)
+    ]
+    if vneck_b_es:
+        vn_vs = set()
+        vn_nb: Dict[Any, List[Any]] = {}
+        for e in vneck_b_es:
+            a, b = e.verts[0], e.verts[1]
+            vn_vs.add(a); vn_vs.add(b)
+            vn_nb.setdefault(a, []).append(b)
+            vn_nb.setdefault(b, []).append(a)
+        for v in vn_vs:
+            v.co.y -= 0.0036
+        for _ in range(4):
+            upd9 = []
+            for v, nbs in vn_nb.items():
+                if len(nbs) == 2:
+                    avg = (nbs[0].co + nbs[1].co) * 0.5
+                    upd9.append((v, v.co.lerp(avg, 0.45)))
+            for v, np9 in upd9:
+                v.co = np9
+        ex9 = bmesh.ops.extrude_edge_only(bm9, edges=vneck_b_es)
+        for g in ex9["geom"]:
+            if isinstance(g, bmesh.types.BMVert):
+                g.co.y += 0.0042
+                g.co.x *= 1.02
+            elif isinstance(g, bmesh.types.BMFace):
+                g.material_index = 0
+                g.smooth = True
+    bm9.normal_update()
     bm9.to_mesh(p9.data)
     bm9.free()
     p9.data.update()

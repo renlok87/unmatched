@@ -125,16 +125,16 @@ def main():
     if cube_ib is not None:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_SPECIFIED_CUBEMAP)
         sky.light_component.set_editor_property("cubemap", cube_ib)
-        sky.light_component.set_editor_property("intensity", 2.85)
+        sky.light_component.set_editor_property("intensity", 3.15)
     else:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_CAPTURED_SCENE)
-        sky.light_component.set_editor_property("intensity", 2.85)
+        sky.light_component.set_editor_property("intensity", 3.15)
     sky.light_component.set_editor_property("real_time_capture", False)
 
     rim = u.EditorLevelLibrary.spawn_actor_from_class(
         u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-22.0, yaw=58.0, roll=0.0)
     )
-    rim.light_component.set_editor_property("intensity", 3.80)
+    rim.light_component.set_editor_property("intensity", 4.45)
     rim.light_component.set_editor_property("light_color", u.Color(226, 240, 255, 255))
     rim.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     rim.light_component.set_editor_property("cast_shadows", False)
@@ -168,6 +168,7 @@ def main():
     anim_idle = _load(f"{UE_ANIMS}/Anim_Angel_Idle")
     anim_lunge = _load(f"{UE_ANIMS}/Anim_Angel_LungeAttack")
     anim_hit = _load(f"{UE_ANIMS}/Anim_Angel_HitReact")
+    anim_death = _load(f"{UE_ANIMS}/Anim_Angel_DeathSettle")
 
     s1_mats = {
         "Body": _mats_of(body_sk),
@@ -224,13 +225,13 @@ def main():
                 a.set_actor_scale3d(u.Vector(board_scale, board_scale, board_scale))
         if hit_t > 0.0 or diss > 0.0:
             _set_cpd(grp, hit_tint=hit_t, dissolve=diss, dissolve_style=dstyle)
-        # True soft Gaussian radial AO contact shadow directly under plinth + directional cast shadow onto Marmoreal board matching key light!
+        # True multiplicative dark AO contact shadow directly under plinth + directional cast shadow onto Marmoreal board!
         sh_a = u.EditorLevelLibrary.spawn_actor_from_class(
-            u.StaticMeshActor, u.Vector(xy[0] + 1.2, xy[1] - 1.2, 0.06), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
+            u.StaticMeshActor, u.Vector(xy[0] + 1.0, xy[1] - 1.0, 0.06), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
         )
         sh_a.set_actor_label(f"{label}_SoftAOShadow")
         sh_a.static_mesh_component.set_static_mesh(plane_sm)
-        sh_a.set_actor_scale3d(u.Vector(0.64, 0.64, 1.0))
+        sh_a.set_actor_scale3d(u.Vector(0.68, 0.68, 1.0))
         sh_a.static_mesh_component.set_material(0, mat_soft_shadow)
         sh_a.static_mesh_component.set_cast_shadow(False)
         grp.append(sh_a)
@@ -240,7 +241,7 @@ def main():
         )
         dir_a.set_actor_label(f"{label}_DirCastShadow")
         dir_a.static_mesh_component.set_static_mesh(plane_sm)
-        dir_a.set_actor_scale3d(u.Vector(0.46, 0.92, 1.0))
+        dir_a.set_actor_scale3d(u.Vector(0.48, 0.96, 1.0))
         dir_a.static_mesh_component.set_material(0, mat_dir_shadow)
         dir_a.static_mesh_component.set_cast_shadow(False)
         grp.append(dir_a)
@@ -248,9 +249,9 @@ def main():
 
     # Compact 5-miniature board formation keeping ALL 5 full minis, full stone plinths, heads & sword tips comfortably inside frame (ZERO bottom ladder, ZERO edge clipping!)
     g1 = _spawn_board_unit("Board_Angel_Classic",  ( -90.0,  -10.0),  76.0, s1_cfg, anim_idle,  0.50)
-    g2 = _spawn_board_unit("Board_Angel_Lunge",    (   0.0,  -34.0),  72.0, s1_cfg, anim_lunge, 0.333)
+    g2 = _spawn_board_unit("Board_Angel_Lunge",    (   0.0,  -34.0),  68.0, s1_cfg, anim_lunge, 0.333)
     g3 = _spawn_board_unit("Board_Angel_Coatless", (  90.0,   -8.0), 104.0, s3_cfg, anim_idle,  0.50)
-    g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -48.0,   50.0),  86.0, s1_cfg, anim_hit,   0.42, diss=0.44, dstyle=1.0)
+    g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -48.0,   50.0),  84.0, s1_cfg, anim_death, 0.44, diss=0.42, dstyle=1.0)
     g5 = _spawn_board_unit("Board_Angel_Angelus",  (  50.0,   50.0), 106.0, s2_cfg, anim_idle,  0.50)
 
     # Clean -55 deg gameplay framing centered squarely on all 5 full miniatures (ZERO bottom-row cropping, ZERO clipped swords, ZERO stray edge ladders!)

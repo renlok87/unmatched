@@ -232,6 +232,89 @@ def prepare_fresh_body_textures() -> Dict[str, str]:
         sw_bc_out = TEX_DIR / "T_Angel_Sword_WeatheredSteel_BC.png"
         _save_np_rgba_png(steel_rgb, sw_bc_out, is_noncolor=False)
         out["sword_steel_bc"] = str(sw_bc_out)
+
+    # 4. Crisp 512x512 Diagonal Criss-Cross Leather-Wrapped Broadsword Grip BC + OpenGL Normal (matches angel-front.png 1:1!)
+    g_sz = 512
+    gy_g, gx_g = np.mgrid[0:g_sz, 0:g_sz].astype(np.float32) / float(g_sz)
+    # Tight crisp diagonal overlapping X-wrap leather straps (4 wraps per circumference x 7 vertical diamonds)
+    s1 = np.abs(np.sin((gx_g * 2.0 + gy_g * 5.0) * math.pi))
+    s2 = np.abs(np.sin((gx_g * 2.0 - gy_g * 5.0) * math.pi))
+    strap_h = np.maximum(np.power(s1, 0.45), np.power(s2, 0.45))
+    groove = np.clip((strap_h - 0.14) / 0.16, 0.0, 1.0)
+    # Fine leather pebble micro-grain
+    rng_gr = np.random.default_rng(9104)
+    peb = rng_gr.normal(0.0, 0.035, size=(g_sz, g_sz)).astype(np.float32)
+    h_grip = np.clip(strap_h * groove + peb, 0.0, 1.0)
+    # Rich saddle-brown X-wrapped leather straps with crisp dark recessed stitch valleys (calibrated for sRGB->linear UE5!)
+    base_l = np.array([0.46, 0.25, 0.145], dtype=np.float32)
+    dark_c = np.array([0.11, 0.048, 0.028], dtype=np.float32)
+    w_lit = np.clip(0.22 + 0.88 * h_grip, 0.0, 1.0)[..., None]
+    grip_rgb = np.clip(dark_c[None, None, :] * (1.0 - w_lit) + base_l[None, None, :] * w_lit, 0.0, 0.94)
+    grip_bc_out = TEX_DIR / "T_Angel_Sword_GripWrap_BC.png"
+    _save_np_rgba_png(grip_rgb, grip_bc_out, is_noncolor=False)
+    out["sword_grip_bc"] = str(grip_bc_out)
+    dgx = (np.roll(h_grip, -1, axis=1) - np.roll(h_grip, 1, axis=1)) * 2.4
+    dgy = (np.roll(h_grip, -1, axis=0) - np.roll(h_grip, 1, axis=0)) * 2.4
+    dgz = np.ones_like(h_grip)
+    dgn = np.sqrt(dgx * dgx + dgy * dgy + dgz * dgz)
+    grip_n_rgb = np.stack([(-dgx / dgn) * 0.5 + 0.5, (dgy / dgn) * 0.5 + 0.5, (dgz / dgn) * 0.5 + 0.5], axis=-1)
+    grip_n_out = TEX_DIR / "T_Angel_Sword_GripWrap_N.png"
+    _save_np_rgba_png(grip_n_rgb, grip_n_out, is_noncolor=True)
+    out["sword_grip_n"] = str(grip_n_out)
+
+    # 5. Dedicated 1024x1024 Savile Row Tailored Plum-Charcoal Coatless Dress-Shirt BC + Normal + Roughness
+    # Harmonizes 1:1 with Classic's inner shirt (tripo_part_9) with real woven twill, stitched front placket, diagonal drapery folds, back yoke & box pleat!
+    cs_sz = 1024
+    yy_s, xx_s = np.mgrid[0:cs_sz, 0:cs_sz].astype(np.float32)
+    u_s = (xx_s + 0.5) / float(cs_sz)
+    v_s = 1.0 - (yy_s + 0.5) / float(cs_sz)  # v=0 bottom hem -> v=1 collar top!
+    # High-frequency subtle twill weave + macro organic cotton slub
+    twill = 0.5 + 0.5 * np.sin((u_s * 540.0 + v_s * 540.0) * math.pi)
+    cross_t = 0.5 + 0.5 * np.sin((u_s * 540.0 - v_s * 540.0) * math.pi)
+    weave_f = (0.65 * twill + 0.35 * cross_t - 0.5) * 0.14
+    rng_cs = np.random.default_rng(7331)
+    slub = rng_cs.normal(0.0, 0.018, size=(cs_sz, cs_sz)).astype(np.float32)
+    # Front torso (u in 0..0.5, centered at u=0.25) & Back torso (u in 0.5..1.0, centered at u=0.75)
+    is_front = (u_s < 0.50).astype(np.float32)
+    is_back = 1.0 - is_front
+    du_f = np.abs(u_s - 0.25)
+    du_b = np.abs(u_s - 0.75)
+    # Sculpted cloth drapery folds & Savile Row seam relief height field
+    # Front: raised center placket strip + double topstitch + button tension radial pulls + diagonal chest-to-armpit & waist creases
+    placket_h = np.exp(-((du_f / 0.016) ** 6)) * np.clip((0.76 - v_s) / 0.05, 0.0, 1.0) * 0.42
+    placket_st = (np.exp(-(((du_f - 0.013) / 0.0018) ** 2)) + np.exp(-(((du_f - 0.017) / 0.0018) ** 2))) * np.clip((0.76 - v_s) / 0.05, 0.0, 1.0) * (-0.30)
+    f_folds = (
+        0.24 * np.sin(v_s * 24.0 + du_f * 26.0) * np.exp(-((du_f - 0.075) / 0.085) ** 2)
+        + 0.18 * np.sin(v_s * 38.0 - du_f * 34.0) * np.exp(-((v_s - 0.38) / 0.24) ** 2)
+        + 0.14 * np.cos(du_f * 46.0 + v_s * 14.0) * np.clip((0.35 - v_s) / 0.25, 0.0, 1.0)
+    )
+    # Back: subtle tailored horizontal shoulder yoke stitch (v=0.79) + natural center box pleat + waist darts + soft drape!
+    yoke_seam = np.exp(-(((v_s - 0.79) / 0.0065) ** 2)) * 0.20 - np.exp(-(((v_s - 0.782) / 0.0045) ** 2)) * 0.14
+    pleat_env = np.clip((0.785 - v_s) / 0.04, 0.0, 1.0)
+    box_pleat = (0.26 * np.exp(-(((du_b - 0.022) / 0.009) ** 2)) - 0.24 * np.exp(-((du_b / 0.008) ** 2))) * pleat_env
+    b_darts = -0.14 * np.exp(-(((du_b - 0.085) / 0.010) ** 2)) * np.exp(-(((v_s - 0.42) / 0.22) ** 2))
+    b_folds = 0.16 * np.sin(v_s * 26.0 - du_b * 22.0) * pleat_env + 0.12 * np.cos(du_b * 40.0 + v_s * 18.0) * np.clip((0.40 - v_s) / 0.30, 0.0, 1.0)
+    hem_st = -0.15 * np.exp(-(((v_s - 0.045) / 0.004) ** 2))
+    h_shirt = is_front * (placket_h + placket_st + f_folds) + is_back * (yoke_seam + box_pleat + b_darts + b_folds) + hem_st + weave_f * 0.55
+    # Desaturated dark charcoal-slate tailored cotton matching Classic's inner shirt (ZERO bright purple!)
+    sh_base = np.array([0.255, 0.248, 0.272], dtype=np.float32)
+    ao_sh = np.clip(0.92 + 0.28 * h_shirt + weave_f * 0.68 + slub, 0.42, 1.28)
+    cs_rgb = np.clip(sh_base[None, None, :] * ao_sh[..., None], 0.08, 0.48)
+    cs_bc_out = TEX_DIR / "T_Angel_Coatless_Shirt_BC.png"
+    _save_np_rgba_png(cs_rgb, cs_bc_out, is_noncolor=False)
+    out["coatless_shirt_bc"] = str(cs_bc_out)
+    sgx = (np.roll(h_shirt, -1, axis=1) - np.roll(h_shirt, 1, axis=1)) * 3.8
+    sgy = (np.roll(h_shirt, -1, axis=0) - np.roll(h_shirt, 1, axis=0)) * 3.8
+    sgz = np.ones_like(h_shirt)
+    sgn_n = np.sqrt(sgx * sgx + sgy * sgy + sgz * sgz)
+    cs_n_rgb = np.stack([(-sgx / sgn_n) * 0.5 + 0.5, (sgy / sgn_n) * 0.5 + 0.5, (sgz / sgn_n) * 0.5 + 0.5], axis=-1)
+    cs_n_out = TEX_DIR / "T_Angel_Coatless_Shirt_N.png"
+    _save_np_rgba_png(cs_n_rgb, cs_n_out, is_noncolor=True)
+    out["coatless_shirt_n"] = str(cs_n_out)
+    cs_r_val = np.clip(0.82 - 0.08 * h_shirt + weave_f * 0.25, 0.68, 0.94)
+    cs_r_out = TEX_DIR / "T_Angel_Coatless_Shirt_R.png"
+    _save_np_rgba_png(np.stack([cs_r_val, cs_r_val, cs_r_val], axis=-1), cs_r_out, is_noncolor=True)
+    out["coatless_shirt_r"] = str(cs_r_out)
     return out
 
 
@@ -2923,55 +3006,89 @@ def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_le
             f1.material_index = mat_idx
             f1.smooth = smooth
 
-    # 1. Smooth-beveled forged European double-edged blade with crisp central fuller valley & sharp spear point (Z = 0.088 .. 0.935)
-    # Smooth shading + selective edge-split ONLY on sharp cutting edges & fuller ridges -> ZERO flat-shaded polygon stripes!
-    def _blade_ring(z: float, hw: float, th_r: float, th_f: float) -> List[Tuple[float, float, float]]:
+    # 1. Mathematically Planar Zero-Twist Beveled European Broadsword Blade (ZERO wavy ripple, ZERO diagonal facet crease, ZERO step!)
+    # Outer cutting bevels maintain constant exact proportional ridge ratio (fw = 0.36 * hw, th_r = 0.215 * hw) from z=0.092 -> z=0.785
+    # so EVERY outer bevel quad is strictly coplanar (0.000 deg twist!) all the way to the spear-point shoulder!
+    def _blade_ring_planar(z: float, hw: float, fw: float, th_r: float, th_f: float) -> List[Tuple[float, float, float]]:
         return [
             (hw, 0.0, z),
-            (hw * 0.62, th_r * 0.78, z),
-            (hw * 0.42, th_r, z),
-            (hw * 0.22, th_f * 1.15, z),
+            (fw, th_r, z),
+            (fw * 0.50, th_f * 1.06, z),
             (0.0, th_f, z),
-            (-hw * 0.22, th_f * 1.15, z),
-            (-hw * 0.42, th_r, z),
-            (-hw * 0.62, th_r * 0.78, z),
+            (-fw * 0.50, th_f * 1.06, z),
+            (-fw, th_r, z),
             (-hw, 0.0, z),
-            (-hw * 0.62, -th_r * 0.78, z),
-            (-hw * 0.42, -th_r, z),
-            (-hw * 0.22, -th_f * 1.15, z),
+            (-fw, -th_r, z),
+            (-fw * 0.50, -th_f * 1.06, z),
             (0.0, -th_f, z),
-            (hw * 0.22, -th_f * 1.15, z),
-            (hw * 0.42, -th_r, z),
-            (hw * 0.62, -th_r * 0.78, z),
+            (fw * 0.50, -th_f * 1.06, z),
+            (fw, -th_r, z),
         ]
 
-    blade_rings = []
-    blade_z_steps = [0.092 + (0.78 - 0.092) * (i / 21.0) for i in range(22)] + [0.812, 0.848, 0.884, 0.916]
-    for z in blade_z_steps:
-        u = (z - 0.092) / (0.945 - 0.092)
-        if z <= 0.78:
-            # Heavy broad-bladed European longsword (8.8cm base -> 6.8cm shoulder -> 1.4x wider than needle blade, matching angel-front.png 1:1!)
-            hw = 0.044 - 0.010 * (u / 0.82)
-            th_r = 0.0092 - 0.0020 * u
-            # Deep forged fuller groove fading crisply over z=0.58..0.76 -> sharp beveled steel edges + dark fuller valley!
-            f_fade = mcb.smoothstep(0.58, 0.76, z)
-            th_f = (0.0034 - 0.0006 * u) * (1.0 - f_fade) + (th_r * 0.96) * f_fade
-        else:
-            t_tip = (z - 0.78) / (0.945 - 0.78)
-            hw = 0.034 * (1.0 - t_tip * 0.88)
-            th_r = 0.0072 * (1.0 - t_tip * 0.80)
-            th_f = th_r * 0.96
-        blade_rings.append(_blade_ring(z, hw, th_r, th_f))
-    _add_loft(blade_rings, mat_idx=0, smooth=True, cap_ends=False)
-    v_tip = bm.verts.new((0.0, 0.0, 0.952))
-    top_ring = [bm.verts.new(pt) for pt in blade_rings[-1]]
-    for i in range(len(top_ring)):
-        j = (i + 1) % len(top_ring)
-        f = bm.faces.new((top_ring[i], top_ring[j], v_tip))
-        f.material_index = 0
-        f.smooth = True
+    # Single unbroken planar shaft (z = 0.092 .. 0.785): constant bevel slope, central concave fuller runs cleanly to z=0.785!
+    shaft_zs = [0.092 + (0.785 - 0.092) * (i / 18.0) for i in range(19)]
+    low_vrings = []
+    for z in shaft_zs:
+        u = (z - 0.092) / (0.785 - 0.092)
+        hw = 0.044 - 0.010 * u
+        fw = hw * 0.36
+        th_r = hw * 0.215
+        # Smooth shallow rise ONLY at the very top of the concave fuller (z=0.70..0.785) inside smooth-shaded channel (0% outer bevel twist!)
+        f_rise = mcb.smoothstep(0.700, 0.785, z)
+        th_f = (th_r * 0.40) * (1.0 - f_rise) + (th_r * 0.96) * f_rise
+        low_vrings.append([bm.verts.new(pt) for pt in _blade_ring_planar(z, hw, fw, th_r, th_f)])
+    n_fr = 12
+    fuller_quad_idxs = {1, 2, 3, 4, 7, 8, 9, 10}
+    for ri in range(len(low_vrings) - 1):
+        r0, r1 = low_vrings[ri], low_vrings[ri + 1]
+        for i in range(n_fr):
+            j = (i + 1) % n_fr
+            f = bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
+            f.material_index = 0
+            f.smooth = (i in fuller_quad_idxs)
+    f_b0 = bm.faces.new(list(reversed(low_vrings[0])))
+    f_b0.material_index = 0
+    f_b0.smooth = False
 
-    # 2. Razor-Crisp 28cm Forged Diamond-Tipped Crossguard & Central Gothic Diamond Boss matching angel-front.png 1:1!
+    # Crisp 4-facet beveled spear-point tip (z = 0.785 .. 0.954) sharing exact shoulder thickness th_tip!
+    v_tip = bm.verts.new((0.0, 0.0, 0.954))
+    top_lr = low_vrings[-1]
+    hw_s = 0.034
+    th_s = hw_s * 0.215
+    # Mid-tip diamond ring at z=0.875 for crisp gothic ogive taper
+    v_m_eR = bm.verts.new((hw_s * 0.52, 0.0, 0.875))
+    v_m_cF = bm.verts.new((0.0, th_s * 0.62, 0.875))
+    v_m_eL = bm.verts.new((-hw_s * 0.52, 0.0, 0.875))
+    v_m_cB = bm.verts.new((0.0, -th_s * 0.62, 0.875))
+    for tri in (
+        (top_lr[0], top_lr[1], v_m_eR),
+        (top_lr[1], v_m_cF, v_m_eR),
+        (top_lr[1], top_lr[2], v_m_cF),
+        (top_lr[2], top_lr[3], v_m_cF),
+        (top_lr[3], top_lr[4], v_m_cF),
+        (top_lr[4], top_lr[5], v_m_cF),
+        (top_lr[5], v_m_eL, v_m_cF),
+        (top_lr[5], top_lr[6], v_m_eL),
+        (top_lr[6], top_lr[7], v_m_eL),
+        (top_lr[7], v_m_cB, v_m_eL),
+        (top_lr[7], top_lr[8], v_m_cB),
+        (top_lr[8], top_lr[9], v_m_cB),
+        (top_lr[9], top_lr[10], v_m_cB),
+        (top_lr[10], top_lr[11], v_m_cB),
+        (top_lr[11], v_m_eR, v_m_cB),
+        (top_lr[11], top_lr[0], v_m_eR),
+    ):
+        ft = bm.faces.new(tri)
+        ft.material_index = 0
+        ft.smooth = False
+    mid_tip_ring = [v_m_eR, v_m_cF, v_m_eL, v_m_cB]
+    for i in range(4):
+        j = (i + 1) % 4
+        ftip = bm.faces.new((mid_tip_ring[i], mid_tip_ring[j], v_tip))
+        ftip.material_index = 0
+        ftip.smooth = False
+
+    # 2. Razor-Crisp 28cm Chamfered Gothic Diamond-Tipped Crossguard matching blade & pommel brushed steel!
     guard_stations = [
         (-0.142, 0.002, 0.002, 0.099),
         (-0.124, 0.017, 0.013, 0.098),
@@ -2980,7 +3097,7 @@ def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_le
         (-0.076, 0.011, 0.0095, 0.090),
         (-0.036, 0.015, 0.013, 0.088),
         (-0.016, 0.024, 0.019, 0.088),
-        (0.000,  0.030, 0.023, 0.088),  # sharp prominent faceted Gothic diamond central boss!
+        (0.000,  0.030, 0.023, 0.088),  # prominent faceted Gothic diamond central boss!
         (0.016,  0.024, 0.019, 0.088),
         (0.036,  0.015, 0.013, 0.088),
         (0.076,  0.011, 0.0095, 0.090),
@@ -2990,20 +3107,24 @@ def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_le
         (0.142,  0.002, 0.002, 0.099),
     ]
     guard_rings = []
-    # Crisp 4-point diamond cross-section (razor forged chamfers -> ZERO clay softness!)
+    # Micro-beveled 12-point Gothic octagonal-diamond cross-section -> catches crisp bright specular edges matching blade & pommel!
     for x, hz, hy, zc in guard_stations:
         g_ring = [
-            (x,  0.0,       zc + hz),
-            (x,  hy * 0.55, zc + hz * 0.55),
-            (x,  hy,        zc),
-            (x,  hy * 0.55, zc - hz * 0.55),
-            (x,  0.0,       zc - hz),
-            (x, -hy * 0.55, zc - hz * 0.55),
-            (x, -hy,        zc),
-            (x, -hy * 0.55, zc + hz * 0.55),
+            (x,  hy * 0.16, zc + hz),
+            (x,  hy * 0.62, zc + hz * 0.62),
+            (x,  hy,        zc + hz * 0.16),
+            (x,  hy,        zc - hz * 0.16),
+            (x,  hy * 0.62, zc - hz * 0.62),
+            (x,  hy * 0.16, zc - hz),
+            (x, -hy * 0.16, zc - hz),
+            (x, -hy * 0.62, zc - hz * 0.62),
+            (x, -hy,        zc - hz * 0.16),
+            (x, -hy,        zc + hz * 0.16),
+            (x, -hy * 0.62, zc + hz * 0.62),
+            (x, -hy * 0.16, zc + hz),
         ]
         guard_rings.append(g_ring)
-    _add_loft(guard_rings, mat_idx=0, smooth=True, cap_ends=True)
+    _add_loft(guard_rings, mat_idx=0, smooth=False, cap_ends=True)
 
     # 3. Sculpted Criss-Cross Diamond Leather-Cord Wrapped 1H Grip (12.8cm matching angel-front.png! Deep diagonal X-wrap relief!)
     grip_rings = []
@@ -3056,13 +3177,17 @@ def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_le
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.normal_update()
-    # Crisp machined Gothic diamond crossguard facets & razor blade cutting bevels + fuller valley ridges (split >22 deg on metal!)
+    # Split ALL metal crease edges (>18 deg OR flat-to-smooth fuller borders) -> razor-sharp bevels with ZERO specular ripple!
     sharp_es = [
         e for e in bm.edges
         if len(e.link_faces) == 2
         and e.link_faces[0].material_index == 0
         and e.link_faces[1].material_index == 0
-        and e.calc_face_angle(0.0) > math.radians(22.0)
+        and (
+            (not e.link_faces[0].smooth)
+            or (not e.link_faces[1].smooth)
+            or e.calc_face_angle(0.0) > math.radians(20.0)
+        )
     ]
     if sharp_es:
         bmesh.ops.split_edges(bm, edges=sharp_es)
@@ -3076,16 +3201,27 @@ def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_le
     sword = bpy.data.objects.new("SM_Angel_Prop_Sword", me)
     col_props.objects.link(sword)
 
-    # Normalize length cleanly to target_len (1.04m) with grip Z=0 dead-center in Angel's clenched fist (+0.008m guard clearance -> crisp ~1.8cm gap below guard, ZERO dangling 75% empty grip!)
+    # Normalize length cleanly to target_len (1.06m) with grip Z=0 dead-center in Angel's clenched fist
     bmin, bmax = mesh_bounds(sword)
     sc = target_len / max(0.1, bmax.z - bmin.z)
     transform_mesh_verts(sword, lambda p: Vector((p.x * sc, p.y * sc, (p.z + 0.008) * sc)))
     ensure_dual_uv(sword, tile_m=0.22)
-    # Copy clean real-world UVTile -> UVMap (UV0) so CC0 Metal049A brushed steel maps cleanly across blade & pommel!
+    # Assign uniform real-world cubic UV0 on ALL steel (blade, diamond guard, ferrules, pommel)
+    # AND clean cylindrical UV0 on the leather grip (mat_idx == 1) for crisp diagonal X-wrap leather texture!
     uv0 = sword.data.uv_layers["UVMap"].data
     uv1 = sword.data.uv_layers["UVTile"].data
     for i in range(len(uv0)):
         uv0[i].uv = uv1[i].uv
+    z_g0 = (-0.064 + 0.008) * sc
+    z_g1 = ( 0.064 + 0.008) * sc
+    for poly in sword.data.polygons:
+        if poly.material_index == 1:
+            for li in poly.loop_indices:
+                co = sword.data.vertices[sword.data.loops[li].vertex_index].co
+                ang = math.atan2(co.y, co.x)
+                u_g = ((ang + math.pi) / (2.0 * math.pi)) * 2.0
+                v_g = ((co.z - z_g0) / max(0.05, z_g1 - z_g0)) * 1.4
+                uv0[li].uv = (u_g, v_g)
     sword.data.update()
     bmin, bmax = mesh_bounds(sword)
     print(f"  [Sword][ProceduralHardSurface] SM_Angel_Prop_Sword polys={len(me.polygons)} bounds min={tuple(round(x,3) for x in bmin)} max={tuple(round(x,3) for x in bmax)}", flush=True)
@@ -3420,20 +3556,81 @@ def build_tripo_angel_hero_parts(
                 hn_clean = hn_arr * (1.0 - alpha * 0.97) + flat_n * (alpha * 0.97)
                 hn_arr = np.where(fix_px[..., None], hn_clean, hn_arr)
                 _save_np_rgba_png(hn_arr, head_n_path, is_noncolor=True)
-    # Lift overly dark sunken eye-socket AO & harsh dark ear-outline artifacts + soften black mouth slit into natural sculpted masculine lips!
+    # Lift overly dark sunken eye-socket AO, soften harsh chin-to-neck cutoff & forehead hairline shadow, AND paint crisp photorealistic sclera/iris/pupil/catchlight onto slot[1] eyes!
     skin_ref_col = (tgt_cool if int(skin_mask.sum()) > 500 else np.array([0.69, 0.61, 0.57], dtype=np.float32)).astype(np.float32)
-    lash_blob = lash_uv_mask & (lum_h < 0.20)
+    lash_blob = lash_uv_mask & (lum_h < 0.30)
     if int(lash_blob.sum()) > 0:
-        lash_soft = np.clip(skin_ref_col * 0.54, 0.0, 0.60)
-        h_arr = np.where(lash_blob[..., None], h_arr * 0.45 + lash_soft[None, None, :] * 0.55, h_arr)
-    ear_dark = ear_rim_uv_mask & (lum_h < 0.32)
+        lash_soft = np.clip(skin_ref_col * 0.64, 0.0, 0.66)
+        h_arr = np.where(lash_blob[..., None], h_arr * 0.38 + lash_soft[None, None, :] * 0.62, h_arr)
+    ear_dark = ear_rim_uv_mask & (lum_h < 0.34)
     if int(ear_dark.sum()) > 0:
-        ear_soft = np.clip(skin_ref_col * 0.78, 0.0, 0.72)
-        h_arr = np.where(ear_dark[..., None], h_arr * 0.35 + ear_soft[None, None, :] * 0.65, h_arr)
+        ear_soft = np.clip(skin_ref_col * 0.80, 0.0, 0.74)
+        h_arr = np.where(ear_dark[..., None], h_arr * 0.32 + ear_soft[None, None, :] * 0.68, h_arr)
     lip_slit = lip_uv_mask & (lum_h < 0.24)
     if int(lip_slit.sum()) > 0:
         lip_tone = np.array([0.46, 0.32, 0.30], dtype=np.float32)
         h_arr = np.where(lip_slit[..., None], h_arr * 0.42 + lip_tone[None, None, :] * 0.58, h_arr)
+    # Paint crisp, vivid sclera + warm dark-hazel iris + black pupil + white corneal catchlight directly onto slot[1] eye UVs (KILLS sunken dark beady eyes in 03!)
+    eye_painted = 0
+    if q_head.data.uv_layers:
+        uv_qe = q_head.data.uv_layers[0].data
+        eye_ps_l = [p for p in q_head.data.polygons if p.material_index == 1 and p.center.x > 0.0]
+        eye_ps_r = [p for p in q_head.data.polygons if p.material_index == 1 and p.center.x <= 0.0]
+        for eps in (eye_ps_l, eye_ps_r):
+            if not eps:
+                continue
+            ec = sum((p.center for p in eps), Vector()) / float(len(eps))
+            for p in eps:
+                lps = list(p.loop_indices)
+                if len(lps) < 3:
+                    continue
+                vcos = [q_head.data.vertices[q_head.data.loops[li].vertex_index].co for li in lps]
+                uvs = [(uv_qe[li].uv.x, uv_qe[li].uv.y) for li in lps]
+                for ti in range(1, len(lps) - 1):
+                    for a_i in range(7):
+                        for b_i in range(7 - a_i):
+                            wa = a_i / 6.0; wb = b_i / 6.0; wc = 1.0 - wa - wb
+                            pos_p = vcos[0] * wc + vcos[ti] * wa + vcos[ti + 1] * wb
+                            uu = uvs[0][0] * wc + uvs[ti][0] * wa + uvs[ti + 1][0] * wb
+                            vv = uvs[0][1] * wc + uvs[ti][1] * wa + uvs[ti + 1][1] * wb
+                            dx_e = pos_p.x - ec.x
+                            dz_e = pos_p.z - ec.z
+                            r_e = math.hypot(dx_e, dz_e)
+                            # Realistic brooding dark-hazel vampire eyes (upper-lid shadow gradient + larger 6.8mm iris + natural shaded off-white sclera — NEVER wide-eyed bug-white!)
+                            lid_sh = max(0.46, 1.0 - max(0.0, dz_e - 0.0018) * 115.0)
+                            if math.hypot(dx_e + 0.0016, dz_e - 0.0014) < 0.0011:
+                                col_e = np.array([0.94, 0.96, 1.00], dtype=np.float32)
+                            elif r_e < 0.0031:
+                                col_e = np.array([0.022, 0.018, 0.020], dtype=np.float32)
+                            elif r_e < 0.0064:
+                                ang_e = math.atan2(dz_e, dx_e)
+                                fib = 0.84 + 0.24 * math.sin(ang_e * 20.0)
+                                col_e = np.clip(np.array([0.25, 0.165, 0.120], dtype=np.float32) * fib * lid_sh, 0.04, 0.55)
+                            elif r_e < 0.0074:
+                                col_e = np.array([0.095, 0.070, 0.062], dtype=np.float32) * lid_sh
+                            elif r_e < 0.0108:
+                                scl_fade = max(0.58, 1.0 - max(0.0, r_e - 0.0076) * 110.0) * lid_sh
+                                col_e = np.array([0.62, 0.59, 0.57], dtype=np.float32) * scl_fade
+                            else:
+                                # Blend outer eye-socket rim softly into warm-cool eyelid crease skin so ZERO white paint spills onto eyelids!
+                                col_e = np.clip(skin_ref_col * 0.58, 0.0, 0.52)
+                            ix = min(w_img - 1, max(0, int(uu * w_img)))
+                            iy = min(h_img - 1, max(0, int((1.0 - vv) * h_img)))
+                            h_arr[max(0, iy - 1):min(h_img, iy + 2), max(0, ix - 1):min(w_img, ix + 2)] = col_e
+                            eye_painted += 1
+        # Soften harsh painted horizontal shadow bar right below front forehead hairline!
+        fh_uv_mask = np.zeros((h_img, w_img), dtype=bool)
+        for p in q_head.data.polygons:
+            if p.material_index == 0 and (eye_z_ref + 0.024) <= p.center.z <= (eye_z_ref + 0.068) and abs(p.center.x) < 0.064 and p.center.y < eye_y_ref + 0.025:
+                for li in p.loop_indices:
+                    ix = min(w_img - 1, max(0, int(uv_qe[li].uv.x * w_img)))
+                    iy = min(h_img - 1, max(0, int((1.0 - uv_qe[li].uv.y) * h_img)))
+                    fh_uv_mask[max(0, iy - 4):min(h_img, iy + 5), max(0, ix - 4):min(w_img, ix + 5)] = True
+        fh_uv_mask &= ~hair_uv_mask
+        fh_dark = fh_uv_mask & (lum_h < 0.56)
+        if int(fh_dark.sum()) > 0:
+            fh_soft = np.clip(skin_ref_col * 0.96, 0.0, 0.88)
+            h_arr = np.where(fh_dark[..., None], h_arr * 0.35 + fh_soft[None, None, :] * 0.65, h_arr)
     # Harmonize dirty brown blotches on cheekbones & temples toward clean cool-pale stoic skin (angel-front.png!)
     cheek_dirty = cheek_uv_mask & (((h_arr[..., 0] - h_arr[..., 2]) > 0.13) | (lum_h < 0.52))
     n_ck = int(cheek_dirty.sum())
@@ -3446,9 +3643,9 @@ def build_tripo_angel_hero_parts(
         h_arr = np.where(cheek_dirty[..., None], h_arr * (1.0 - ck_a) + ck_clean * ck_a, h_arr)
     if int(ear_back_uv_mask.sum()) > 0:
         h_arr = np.where(ear_back_uv_mask[..., None], h_arr * 0.65, h_arr)
-    if n_fix > 0 or n_ck > 0 or int(ear_back_uv_mask.sum()) > 0 or int(lash_blob.sum()) > 0 or int(ear_dark.sum()) > 0 or int(lip_slit.sum()) > 0:
+    if n_fix > 0 or n_ck > 0 or eye_painted > 0 or int(ear_back_uv_mask.sum()) > 0 or int(lash_blob.sum()) > 0 or int(ear_dark.sum()) > 0 or int(lip_slit.sum()) > 0:
         _save_np_rgba_png(h_arr, head_bc_path, is_noncolor=False)
-    print(f"  [NeckInpaint] Cleaned {n_fix} neck/jaw + {n_ck} cheek + {int(lash_blob.sum())} eye-rim + {int(ear_dark.sum())} ear-rim + {int(lip_slit.sum())} lip-slit pixels", flush=True)
+    print(f"  [NeckInpaint] Cleaned {n_fix} neck/jaw + {n_ck} cheek + {eye_painted} eye-iris + {int(lash_blob.sum())} eye-rim + {int(ear_dark.sum())} ear-rim + {int(lip_slit.sum())} lip-slit pixels", flush=True)
 
     eye_vidxs = set()
     for p in q_head.data.polygons:
@@ -3682,13 +3879,17 @@ def build_tripo_angel_hero_parts(
     bpy.ops.object.modifier_apply(modifier=mod_sub_hd.name)
     for p in sk_body.data.polygons:
         p.use_smooth = True
-    # Gently add +1.4mm masculine sculptural volume to subdivided fingers & knuckles (eliminates thin wire-claw fingers in 02/03/04!)
+    # Add realistic masculine sculptural fullness to subdivided palms, knuckles & fingers (eliminates spindly claw-like left hand in 04!)
     bm_hf = bmesh.new()
     bm_hf.from_mesh(sk_body.data)
     bm_hf.normal_update()
     for v in bm_hf.verts:
-        if abs(v.co.x) > wr_x + 0.025 and v.normal.length > 1e-4:
-            v.co += v.normal.normalized() * 0.0014
+        ax = abs(v.co.x)
+        if ax > wr_x + 0.010 and v.normal.length > 1e-4:
+            # Stronger +2.3mm volume on palm/metacarpals (wr_x+0.01..wr_x+0.09), clean +1.8mm on fingers!
+            w_palm = 1.0 - mcb.smoothstep(wr_x + 0.075, wr_x + 0.115, ax)
+            inf_m = 0.0018 + 0.0005 * w_palm
+            v.co += v.normal.normalized() * inf_m
     bm_hf.normal_update()
     bm_hf.to_mesh(sk_body.data)
     bm_hf.free()
@@ -3812,30 +4013,50 @@ def build_tripo_angel_hero_parts(
         shirt_name="SK_Angel_Shirt_Coatless",
         neck_override=coatless_neck_override,
     )
-    # Guarantee untucked shirttail drapes smoothly OUTSIDE SK_Angel_Trousers waistband (+8mm clearance), then iron lower hem cleanly!
-    pushed_cl = bvh_push_outside(sk_shirt_coatless, [sk_pants], margin_m=0.008, z_min=0.82, z_max=1.08, max_push=0.026)
+    # Smooth continuous radial-envelope waist clearance outside SK_Angel_Trousers waistband + 6-pass volume-preserving Taubin skirt fairing!
+    # Eliminates spiky vertex dimples & lower-left waist smudge in 01 left 100%!
     pel_z_cl = float(lm["pelvis"][2])
+    pants_r_bins: Dict[int, float] = {}
+    for v_p in sk_pants.data.vertices:
+        if 0.80 <= v_p.co.z <= pel_z_cl + 0.08:
+            z_k = int(round(v_p.co.z * 50.0))
+            ang_k = int(round(((math.atan2(v_p.co.y, v_p.co.x) + math.pi) / (2.0 * math.pi)) * 48.0)) % 48
+            key_b = z_k * 64 + ang_k
+            r_p = math.hypot(v_p.co.x, v_p.co.y)
+            if r_p > pants_r_bins.get(key_b, 0.0):
+                pants_r_bins[key_b] = r_p
+    pushed_cl = 0
+    for v in sk_shirt_coatless.data.vertices:
+        if 0.80 <= v.co.z <= pel_z_cl + 0.075 and abs(v.co.x) < 0.25:
+            z_k = int(round(v.co.z * 50.0))
+            ang_k = int(round(((math.atan2(v.co.y, v.co.x) + math.pi) / (2.0 * math.pi)) * 48.0)) % 48
+            r_env = max(
+                pants_r_bins.get((z_k + dz_b) * 64 + ((ang_k + da_b) % 48), 0.0)
+                for dz_b in (-1, 0, 1)
+                for da_b in (-1, 0, 1)
+            )
+            r_cur = math.hypot(v.co.x, v.co.y)
+            if r_env > 0.04 and r_cur > 1e-4 and r_cur < r_env + 0.011:
+                sc_r = (r_env + 0.011) / r_cur
+                v.co.x *= sc_r
+                v.co.y *= sc_r
+                pushed_cl += 1
+    sk_shirt_coatless.data.update()
     cl_adj: List[List[int]] = [[] for _ in range(len(sk_shirt_coatless.data.vertices))]
     for e in sk_shirt_coatless.data.edges:
         a, b = e.vertices[0], e.vertices[1]
         cl_adj[a].append(b)
         cl_adj[b].append(a)
-    for _ in range(4):
-        pts_cl = [v.co.copy() for v in sk_shirt_coatless.data.vertices]
-        for vi, pt in enumerate(pts_cl):
-            if pt.z < pel_z_cl + 0.065 and abs(pt.x) < 0.24 and len(cl_adj[vi]) >= 3:
-                avg = sum((pts_cl[ni] for ni in cl_adj[vi]), Vector()) / float(len(cl_adj[vi]))
-                cand = pt.lerp(avg, 0.48)
-                # Preserve outward XY clearance outside trousers waistband
-                r_old = math.hypot(pt.x, pt.y)
-                r_new = math.hypot(cand.x, cand.y)
-                if r_new < r_old and r_new > 1e-4:
-                    sc_r = r_old / r_new
-                    cand.x *= sc_r
-                    cand.y *= sc_r
-                sk_shirt_coatless.data.vertices[vi].co = cand
-        sk_shirt_coatless.data.update()
-    print(f"  [CoatlessShirt] SK_Angel_Shirt_Coatless polys={len(sk_shirt_coatless.data.polygons)} waist_cleared={pushed_cl} (hem smoothed 4x)", flush=True)
+    # 6-pass volume-preserving Taubin fairing on lower shirttail (irons every waist/hem dimple silky smooth!)
+    for _ in range(6):
+        for lam in (0.42, -0.43):
+            pts_cl = [v.co.copy() for v in sk_shirt_coatless.data.vertices]
+            for vi, pt in enumerate(pts_cl):
+                if pt.z < pel_z_cl + 0.070 and abs(pt.x) < 0.24 and len(cl_adj[vi]) >= 3:
+                    avg = sum((pts_cl[ni] for ni in cl_adj[vi]), Vector()) / float(len(cl_adj[vi]))
+                    sk_shirt_coatless.data.vertices[vi].co = pt + (avg - pt) * lam
+            sk_shirt_coatless.data.update()
+    print(f"  [CoatlessShirt] SK_Angel_Shirt_Coatless polys={len(sk_shirt_coatless.data.polygons)} waist_cleared={pushed_cl} (Taubin-faired 6x)", flush=True)
     if body_full_ref.name in bpy.data.objects:
         bpy.data.objects.remove(body_full_ref, do_unlink=True)
 
@@ -4083,10 +4304,11 @@ def _apply_sword_fist_pose(arm_obj: bpy.types.Object) -> None:
         if palm_in_l.x > 0.0:
             palm_in_l = -palm_in_l  # Left palm faces inward toward body (-X)!
         curl_l = {
-            "index_01_l": 12.0, "index_02_l": 14.0, "index_03_l": 8.0,
-            "middle_01_l": 16.0, "middle_02_l": 18.0, "middle_03_l": 10.0,
-            "ring_01_l": 20.0, "ring_02_l": 22.0, "ring_03_l": 12.0,
-            "pinky_01_l": 24.0, "pinky_02_l": 26.0, "pinky_03_l": 14.0,
+            "index_01_l": 24.0, "index_02_l": 28.0, "index_03_l": 16.0,
+            "middle_01_l": 30.0, "middle_02_l": 34.0, "middle_03_l": 20.0,
+            "ring_01_l": 36.0, "ring_02_l": 40.0, "ring_03_l": 24.0,
+            "pinky_01_l": 42.0, "pinky_02_l": 46.0, "pinky_03_l": 28.0,
+            "thumb_01_l": 18.0, "thumb_02_l": 22.0, "thumb_03_l": 12.0,
         }
         for bname, deg in curl_l.items():
             pb = arm_obj.pose.bones.get(bname)
@@ -4483,29 +4705,30 @@ def build_lunge_attack(arm_tgt: bpy.types.Object, anim_name: str = "Anim_Angel_L
         "lowerarm_l": (-38.0,  12.0,  -6.0),
         "hand_l":     (-40.0,  10.0,  -6.0),
     }
-    # Impact Apex (frame 8 = 0.3333s): Clean upright-forward fencing lunge (ZERO jaw-to-collar clip, ZERO sleeve-into-coat clip, straight fencing wrist!)
+    # Impact Apex (frame 8 = 0.3333s): Dynamic heroic fencing lunge — fierce gaze locked onto strike direction,
+    # elevated gleaming silver broadsword projecting cleanly OUTWARD above Marmoreal board tiles (ZERO downward plinth overlap!)
     pose_apex = {
-        "pelvis":     ( 9.0,   0.0,  -14.0),
-        "spine_01":   (10.0,   0.0,  -16.0),
-        "spine_02":   (11.0,   0.0,  -18.0),
-        "spine_03":   (11.0,   0.0,  -20.0),
-        "neck_01":    ( 0.0,   0.0,    8.0),
-        "head":       (-5.0,   0.0,   16.0),
+        "pelvis":     (11.0,   0.0,  -20.0),
+        "spine_01":   (12.0,   0.0,  -22.0),
+        "spine_02":   (13.0,   0.0,  -24.0),
+        "spine_03":   (13.0,   0.0,  -26.0),
+        "neck_01":    ( 0.0,   0.0,  -14.0),
+        "head":       (-3.0,   0.0,  -18.0),
         # Compact athletic grounded fencing lunge: BOTH boots solidly INSIDE 0.35m on 0.485m stone plinth (ZERO boot overhang!)
-        "thigh_r":    (-23.0, -6.0,  -12.0),
-        "calf_r":     ( 12.0, -2.0,  -12.0),
-        "foot_r":     (  0.0,  0.0,  -12.0),
-        "thigh_l":    ( 23.0,  8.0,   12.0),
+        "thigh_r":    (-24.0, -6.0,  -14.0),
+        "calf_r":     ( 12.0, -2.0,  -14.0),
+        "foot_r":     (  0.0,  0.0,  -14.0),
+        "thigh_l":    ( 22.0,  8.0,   12.0),
         "calf_l":     ( 22.0,  2.0,   12.0),
         "foot_l":     (  0.0,  0.0,   12.0),
-        # Straight heroic fencing lunge arm & wrist aligned cleanly along the diagonal forward-right strike vector!
-        "upperarm_r": (-46.0, -24.0,  10.0),
-        "lowerarm_r": (-22.0, -26.0,   2.0),
-        "hand_r":     ( 14.0, -26.0, -34.0),
+        # Heroic elevated forward-diagonal broadsword slash projecting boldly OUTSIDE coat & plinth silhouette in BOTH 05 & 06 Marmoreal!
+        "upperarm_r": (-34.0, -10.0, -24.0),
+        "lowerarm_r": (-16.0, -14.0, -16.0),
+        "hand_r":     (  2.0, -18.0, -32.0),
         # Swept-back wide-clear counterbalance left arm (+rx = sweep BACK +Y, -ry = lift OUTWARD +X -> 100% CLEAR of coat front!)
-        "upperarm_l": ( 22.0, -14.0,  16.0),
-        "lowerarm_l": ( 14.0, -10.0,  14.0),
-        "hand_l":     ( 12.0,  -8.0,  12.0),
+        "upperarm_l": ( 24.0, -16.0,  18.0),
+        "lowerarm_l": ( 14.0, -12.0,  14.0),
+        "hand_l":     ( 10.0,  -8.0,  12.0),
     }
     pose_follow = {
         "pelvis":     ( 5.0,   0.0,   -6.0),
@@ -4736,28 +4959,29 @@ def build_dramatic_hit_react(arm_tgt: bpy.types.Object, anim_name: str = "Anim_A
         "lowerarm_l": (-6.0,  26.0,   0.0),
         "hand_l":     (-8.0,  24.0,   0.0),
     }
-    # Peak stagger recoil (frames 8..10): deep bent-knee gut-impact stagger + twisted torso + wide low sword + tight defensive left guard (NO waiter arm!)
+    # Peak stagger recoil (frames 7..11): BOTH knees bent forward-outward 100% VISIBLE IN FRONT of swept-back open coat tails (KILLS severed-shin clipping in 05 center!)
     pose_stagger = {
-        "pelvis":     (-12.0,  4.0,  14.0),
-        "spine_01":   (-16.0,  5.0,  18.0),
-        "spine_02":   (-20.0,  6.0,  22.0),
-        "spine_03":   (-22.0,  7.0,  26.0),
+        "pelvis":     (-10.0,  3.0,  14.0),
+        "spine_01":   (-14.0,  4.0,  18.0),
+        "spine_02":   (-18.0,  5.0,  22.0),
+        "spine_03":   (-20.0,  6.0,  26.0),
         "neck_01":    (-10.0,  3.0,  -8.0),
         "head":       (-14.0,  5.0, -16.0),
-        "thigh_r":    (-18.0, -6.0,  -8.0),
-        "calf_r":     ( 24.0,  0.0,  -8.0),
+        "thigh_r":    (-16.0, -6.0,  -8.0),
+        "calf_r":     ( 16.0,  0.0,  -8.0),
         "foot_r":     (  0.0,  0.0,  -8.0),
-        "thigh_l":    ( 18.0,  8.0,  10.0),
-        "calf_l":     ( 28.0,  0.0,  10.0),
+        # CRITICAL FIX (P0-1): thigh_l negative rx (-10) keeps left thigh & shin cleanly FORWARD in front of coat skirt (NEVER buried behind coat!)
+        "thigh_l":    (-10.0,  8.0,  10.0),
+        "calf_l":     ( 14.0,  0.0,  10.0),
         "foot_l":     (  0.0,  0.0,  10.0),
-        # Right sword arm swung wide outward-right (verified Pass 25 clear: tip x ~ -0.47, 48cm clear of torso & head!)
-        "upperarm_r": (-10.0, -36.0, -26.0),
-        "lowerarm_r": (-18.0, -32.0, -24.0),
-        "hand_r":     (-20.0, -26.0, -20.0),
-        # Left forearm raised forward-inward across ribs in authentic defensive brace (-rx = forward -Y, +ry = inward!)
-        "upperarm_l": (-28.0,  22.0, -24.0),
-        "lowerarm_l": (-74.0,  26.0, -44.0),
-        "hand_l":     (-70.0,  24.0, -40.0),
+        # Right sword arm swung wide outward-right (clear of torso & head!)
+        "upperarm_r": (-10.0, -34.0, -24.0),
+        "lowerarm_r": (-18.0, -30.0, -22.0),
+        "hand_r":     (-20.0, -24.0, -18.0),
+        # Left forearm raised forward-inward in natural braced recoil guard
+        "upperarm_l": (-22.0,  18.0, -16.0),
+        "lowerarm_l": (-56.0,  20.0, -28.0),
+        "hand_l":     (-48.0,  16.0, -24.0),
     }
 
     keyframes = [(0, pose_idle), (7, pose_stagger), (11, pose_stagger), (out_frames, pose_idle)]
@@ -4831,15 +5055,180 @@ def build_dramatic_hit_react(arm_tgt: bpy.types.Object, anim_name: str = "Anim_A
             cp1 = arm_tgt.pose.bones.get(f"cape_{side}_01")
             if cp1:
                 cp1.rotation_mode = "QUATERNION"
-                cp1.rotation_quaternion = Euler((math.radians(-8.0 * w_rec), math.radians(4.0 * sgn_s * w_rec), 0.0), "XYZ").to_quaternion()
+                # Sweep coat tails BACKWARD (+14 deg) & WIDE OUTWARD (10 deg) so BOTH bent legs & boots stay 100% unobstructed in 05 center!
+                cp1.rotation_quaternion = Euler((math.radians(14.0 * w_rec), math.radians(10.0 * sgn_s * w_rec), math.radians(-10.0 * sgn_s * w_rec)), "XYZ").to_quaternion()
 
         for pb in arm_tgt.pose.bones:
             pb.keyframe_insert(data_path="rotation_quaternion", frame=fi)
             if pb.name in ("root", "pelvis"):
                 pb.keyframe_insert(data_path="location", frame=fi)
 
-    print(f"  [Anim] {anim_name} (dramatic vampire recoil stagger, {out_frames}f @ 24fps, apex=f8..f10)", flush=True)
+    print(f"  [Anim] {anim_name} (dramatic vampire recoil stagger, {out_frames}f @ 24fps, apex=f7..f11, 100% clear shins)", flush=True)
     return anim_name, {"source_fbx": "procedural_dramatic_hit_react", "frames": out_frames, "fps": 24}
+
+
+def build_vampire_death_settle(arm_tgt: bpy.types.Object, anim_name: str = "Anim_Angel_DeathSettle", out_frames: int = 32) -> Tuple[str, Dict[str, Any]]:
+    """Build dramatic, grounded vampire ash-dusting recoil & collapse animation (32f @ 24fps):
+    - Frames 8..14 (t=0.44 showcase frame): Agonized arching vampire dusting stagger — chest arched back, head thrown back/upward,
+      left arm flailing outward-upward as it crumbles into embers, sword arm dropping wide-low, BOTH legs visibly bent & planted on plinth!
+    - Frames 15..32: Smoothly collapses to one knee settling cleanly inside the stone plinth!"""
+    scene = bpy.context.scene
+    act = bpy.data.actions.new(name=anim_name)
+    act.use_fake_user = True
+    arm_tgt.animation_data_create()
+    arm_tgt.animation_data.action = act
+    if hasattr(arm_tgt.animation_data, "action_slot") and hasattr(act, "slots"):
+        slot = act.slots.new(id_type="OBJECT", name=arm_tgt.name)
+        arm_tgt.animation_data.action_slot = slot
+
+    mw_tgt = arm_tgt.matrix_world.to_3x3().normalized()
+    R_tgt0 = {b.name: mw_tgt @ b.matrix_local.to_3x3() for b in arm_tgt.data.bones}
+    topo = _topo_order(arm_tgt)
+
+    p_start = {
+        "pelvis":     ( 0.0,   0.0,   0.0),
+        "spine_01":   ( 0.0,   0.0,   0.0),
+        "spine_02":   ( 0.0,   0.0,   0.0),
+        "spine_03":   ( 0.0,   0.0,   0.0),
+        "neck_01":    ( 0.0,   0.0,   0.0),
+        "head":       ( 0.0,   0.0,   0.0),
+        "thigh_r":    (-4.0,  -2.0,  -2.0),
+        "calf_r":     ( 2.0,   0.0,  -2.0),
+        "foot_r":     ( 0.0,   0.0,  -2.0),
+        "thigh_l":    ( 4.0,   2.0,   2.0),
+        "calf_l":     ( 4.0,   0.0,   2.0),
+        "foot_l":     ( 0.0,   0.0,   2.0),
+        "upperarm_r": (-4.0, -30.0,   0.0),
+        "lowerarm_r": (-16.0,-26.0,   2.0),
+        "hand_r":     (-14.0,-26.0,   2.0),
+        "upperarm_l": (-2.0,  30.0,   0.0),
+        "lowerarm_l": (-6.0,  26.0,   0.0),
+        "hand_l":     (-8.0,  24.0,   0.0),
+    }
+    # Peak agonized dusting arch (f10..f14 = 0.44s showcase frame for 05 right & 06 bottom-left!)
+    p_arch = {
+        "pelvis":     (-14.0, -4.0,  20.0),
+        "spine_01":   (-18.0, -5.0,  24.0),
+        "spine_02":   (-22.0, -6.0,  28.0),
+        "spine_03":   (-26.0, -7.0,  32.0),
+        "neck_01":    (-14.0, -3.0,  16.0),
+        "head":       (-20.0, -4.0,  10.0),
+        "thigh_r":    (-18.0, -6.0, -10.0),
+        "calf_r":     ( 18.0,  0.0, -10.0),
+        "foot_r":     (  0.0,  0.0, -10.0),
+        "thigh_l":    (-12.0,  9.0,  14.0),
+        "calf_l":     ( 20.0,  0.0,  14.0),
+        "foot_l":     (  0.0,  0.0,  14.0),
+        # Right sword arm dropping wide-low & clear
+        "upperarm_r": ( -6.0, -38.0, -26.0),
+        "lowerarm_r": (-14.0, -34.0, -24.0),
+        "hand_r":     (-12.0, -28.0, -22.0),
+        # Left arm flung dramatically outward-upward as it crumbles into glowing vampire ash!
+        "upperarm_l": ( 14.0, -32.0,  22.0),
+        "lowerarm_l": (-14.0, -24.0,  16.0),
+        "hand_l":     (-18.0, -20.0,  14.0),
+    }
+    # Final settled collapse onto one knee inside plinth (f32)
+    p_end = {
+        "pelvis":     ( 14.0, -4.0,  16.0),
+        "spine_01":   ( 22.0, -4.0,  18.0),
+        "spine_02":   ( 28.0, -5.0,  20.0),
+        "spine_03":   ( 32.0, -5.0,  22.0),
+        "neck_01":    ( 16.0,  0.0,  12.0),
+        "head":       ( 22.0,  0.0,   8.0),
+        "thigh_r":    (-56.0, -8.0, -10.0),
+        "calf_r":     ( 64.0,  0.0, -10.0),
+        "foot_r":     (  0.0,  0.0, -10.0),
+        "thigh_l":    (-22.0, 10.0,  12.0),
+        "calf_l":     ( 78.0,  0.0,  12.0),
+        "foot_l":     ( 32.0,  0.0,  12.0),
+        "upperarm_r": (  8.0, -36.0, -22.0),
+        "lowerarm_r": (-12.0, -32.0, -18.0),
+        "hand_r":     (-10.0, -26.0, -16.0),
+        "upperarm_l": (-22.0,  12.0,  10.0),
+        "lowerarm_l": (-34.0,  10.0,   8.0),
+        "hand_l":     (-28.0,   8.0,   6.0),
+    }
+    keyframes = [(0, p_start), (10, p_arch), (15, p_arch), (out_frames, p_end)]
+
+    def _interp_d(fi: int) -> Dict[str, Tuple[float, float, float]]:
+        for k in range(len(keyframes) - 1):
+            f0, p0 = keyframes[k]
+            f1, p1 = keyframes[k + 1]
+            if f0 <= fi <= f1:
+                t = (fi - f0) / max(1.0, float(f1 - f0))
+                t_sm = t * t * (3.0 - 2.0 * t)
+                return {
+                    bn: (
+                        p0[bn][0] + (p1[bn][0] - p0[bn][0]) * t_sm,
+                        p0[bn][1] + (p1[bn][1] - p0[bn][1]) * t_sm,
+                        p0[bn][2] + (p1[bn][2] - p0[bn][2]) * t_sm,
+                    )
+                    for bn in p0
+                }
+        return p_end
+
+    for fi in range(out_frames + 1):
+        scene.frame_set(fi)
+        p_deg = _interp_d(fi)
+        for pb in arm_tgt.pose.bones:
+            pb.rotation_mode = "QUATERNION"
+            pb.location = Vector((0.0, 0.0, 0.0))
+            pb.rotation_quaternion = Quaternion((1.0, 0.0, 0.0, 0.0))
+
+        R_tgt_cur: Dict[str, Matrix] = {}
+        for tname in topo:
+            tb = arm_tgt.data.bones[tname]
+            par_name = tb.parent.name if tb.parent else None
+            R_par_cur = R_tgt_cur[par_name] if par_name else Matrix.Identity(3)
+            R_par_0 = R_tgt0[par_name] if par_name else Matrix.Identity(3)
+            R_t0 = R_tgt0[tname]
+            if tname in p_deg:
+                rx, ry, rz = p_deg[tname]
+                R_extra = Euler((math.radians(rx), math.radians(ry), math.radians(rz)), "XYZ").to_matrix()
+                R_des = R_extra @ R_t0
+                R_local_expected = R_par_cur @ R_par_0.inverted() @ R_t0
+                q_b = (R_local_expected.inverted() @ R_des).to_quaternion().normalized()
+                pb = arm_tgt.pose.bones.get(tname)
+                if pb:
+                    pb.rotation_quaternion = q_b
+                R_tgt_cur[tname] = R_local_expected @ q_b.to_matrix()
+            else:
+                R_tgt_cur[tname] = R_par_cur @ R_par_0.inverted() @ R_t0
+
+        _apply_sword_fist_pose(arm_tgt)
+        bpy.context.view_layer.update()
+        pel_pb = arm_tgt.pose.bones.get("pelvis")
+        if pel_pb is not None:
+            bl = arm_tgt.pose.bones.get("ball_l")
+            br = arm_tgt.pose.bones.get("ball_r")
+            fl = arm_tgt.pose.bones.get("foot_l")
+            fr = arm_tgt.pose.bones.get("foot_r")
+            pts_z = [float((arm_tgt.matrix_world @ fb.head).z) for fb in (fl, fr, bl, br) if fb is not None]
+            dz_fix = (0.018 - min(pts_z)) if pts_z else 0.0
+            dx_fix, dy_fix = 0.0, 0.0
+            if bl is not None and br is not None:
+                p_bl = arm_tgt.matrix_world @ bl.head
+                p_br = arm_tgt.matrix_world @ br.head
+                dx_fix = -0.5 * (float(p_bl.x) + float(p_br.x))
+                dy_fix = -0.5 * (float(p_bl.y) + float(p_br.y))
+            pel_rot_inv = arm_tgt.data.bones["pelvis"].matrix_local.to_3x3().inverted()
+            pel_pb.location = pel_rot_inv @ Vector((dx_fix, dy_fix, dz_fix))
+
+        w_arch = math.sin(min(1.0, fi / max(1.0, float(out_frames))) * math.pi)
+        for side, sgn_s in (("l", 1.0), ("c", 0.0), ("r", -1.0)):
+            cp1 = arm_tgt.pose.bones.get(f"cape_{side}_01")
+            if cp1:
+                cp1.rotation_mode = "QUATERNION"
+                cp1.rotation_quaternion = Euler((math.radians(18.0 * w_arch), math.radians(12.0 * sgn_s * w_arch), math.radians(-12.0 * sgn_s * w_arch)), "XYZ").to_quaternion()
+
+        for pb in arm_tgt.pose.bones:
+            pb.keyframe_insert(data_path="rotation_quaternion", frame=fi)
+            if pb.name in ("root", "pelvis"):
+                pb.keyframe_insert(data_path="location", frame=fi)
+
+    print(f"  [Anim] {anim_name} (procedural vampire dusting arch & knee-settle, {out_frames}f @ 24fps, arch=f10..f15)", flush=True)
+    return anim_name, {"source_fbx": "procedural_vampire_death_settle", "frames": out_frames, "fps": 24}
 
 
 def build_all_animations(arm_tgt: bpy.types.Object, pose_info: Dict[str, Any]) -> Tuple[List[str], Dict[str, Any]]:
@@ -4856,14 +5245,17 @@ def build_all_animations(arm_tgt: bpy.types.Object, pose_info: Dict[str, Any]) -
         anim_names.append(nm)
         anim_meta[nm] = meta
 
-    # Dramatic procedural vampire combat stagger for HitReact & AshDissolve showcase!
+    # Dramatic procedural vampire combat stagger & dusting collapse animations!
     hn, hm = build_dramatic_hit_react(arm_tgt, "Anim_Angel_HitReact", 20)
     anim_names.append(hn)
     anim_meta[hn] = hm
 
+    dn, dm = build_vampire_death_settle(arm_tgt, "Anim_Angel_DeathSettle", 32)
+    anim_names.append(dn)
+    anim_meta[dn] = dm
+
     specs = [
         ("Anim_Angel_DefenseBlock", cbt_dir / "block_high.fbx",         MOTIFECT_TO_MPFB_MAP, 24, 0.10, 0.75, True,  False, True,  0.85, None, False),
-        ("Anim_Angel_DeathSettle",  cbt_dir / "knockdown_fall.fbx",     MOTIFECT_TO_MPFB_MAP, 32, 0.08, 0.85, True,  False, False, 0.90, None, False),
     ]
 
     for aname, fpath, bmap, nframes, s0, s1, is_tp, do_loop, do_floor, p_scale, post_off, c_feet in specs:
@@ -5236,6 +5628,11 @@ def main() -> None:
     print(f"  [HitReactSwordClearance f9] head={tuple(round(x,3) for x in hd_h)} hand_r={tuple(round(x,3) for x in hr_h)} tip={tuple(round(x,3) for x in tip_h)}", flush=True)
     if tip_h.x >= hd_h.x - 0.30:
         raise RuntimeError(f"HitReactSwordClearance FAILED: sword tip x={tip_h.x:.3f} crosses chest/head x={hd_h.x:.3f}!")
+    cl_h = arm_obj.pose.bones["calf_l"].head
+    cr_h = arm_obj.pose.bones["calf_r"].head
+    print(f"  [HitReactLegVisibilityCheck f9] calf_l={tuple(round(x,3) for x in cl_h)} calf_r={tuple(round(x,3) for x in cr_h)}", flush=True)
+    if cl_h.y > 0.06 or cr_h.y > 0.06:
+        raise RuntimeError(f"HitReactLegVisibilityCheck FAILED: knee/shin tucked behind coat! calf_l.y={cl_h.y:.3f} calf_r.y={cr_h.y:.3f}")
 
     # Reset scene FPS strictly to 24 fps after importing 30 fps Fab FBXs (UE5 rejects 30->24 sub-frame mismatch!)
     scene.render.fps = 24
