@@ -348,98 +348,77 @@ def build_tailored_dress_shirt(
     bpy.context.view_layer.objects.active = shirt
     bpy.ops.object.modifier_apply(modifier=sub.name)
 
-    # Tailor garment ease + broad masculine athletic deltoids + rich Savile Row back yoke/pleat/darts + muscular sleeved arms!
+    # UNIFIED C2 ANATOMICAL TAILORING DIRECTLY FROM MPFB2 BODY + MUSCULAR ARMS:
+    # - Single continuous vertical neck alignment across BOTH torso & upper-arm (KILLS 3.3cm horizontal stepped shoulder shelf 100%!)
+    # - Natural tailored cotton sleeve drape directly over MPFB2's real muscular biceps/forearms (KILLS spindly tube sleeves & deltoid lumps!)
+    # - Crisp subtle front chest creases, understated back yoke & box pleat, and trim athletic waist (ZERO bell-skirt flare!)
     bm = bmesh.new()
     bm.from_mesh(shirt.data)
     bm.normal_update()
+    neck_dz = max(0.0, mpfb_neck_z - neck_z)
     for v in bm.verts:
         p = v.co
         ax = abs(p.x)
         n = v.normal.normalized() if v.normal.length > 1e-4 else Vector((0.0, -1.0, 0.0))
-        # Smooth continuous torso-to-sleeve blend across deltoid shoulder (eliminates ANY shoulder step/horn 100%!)
-        w_arm_b = _smoothstep(sh_x - 0.018, sh_x + 0.032, ax)
-        # 1. Torso tailoring contribution (TRUE anatomical sloping Savile Row shoulders + crisp organic shirt drape folds!)
-        t_waist = _smoothstep(neck_z - 0.14, pelvis_z + 0.02, p.z)
-        ease_t = 0.0095 + 0.0165 * t_waist
-        if p.y < tgt_cy:
-            # Natural diagonal chest-to-armpit & button-placket cloth folds (eliminates smooth plastic blockout look!)
-            btn_pull = 0.0036 * math.sin((p.z - pelvis_z) * 58.0 + ax * 18.0) * math.exp(-((ax - 0.055) / 0.085) ** 2) * _smoothstep(neck_z - 0.12, neck_z - 0.20, p.z)
-            armpit_fold = 0.0032 * math.sin((p.z - (neck_z - 0.22)) * 68.0 - ax * 36.0) * math.exp(-((ax - 0.125) / 0.055) ** 2) * _smoothstep(pelvis_z + 0.04, neck_z - 0.15, p.z)
-            waist_drape = 0.0030 * math.sin(ax * 52.0 + (p.z - pelvis_z) * 28.0) * _smoothstep(pelvis_z + 0.16, pelvis_z - 0.02, p.z)
-            ease_t += btn_pull + armpit_fold + waist_drape
-        else:
-            # Crisp Savile Row back tailoring: raised shoulder yoke seam + deep center box pleat + side waist darts + diagonal lower-back drape!
-            yoke_z = neck_z - 0.105
-            yoke_ridge = 0.0040 * math.exp(-((p.z - yoke_z) / 0.0070) ** 2) - 0.0018 * math.exp(-((p.z - (yoke_z - 0.010)) / 0.006) ** 2)
-            pleat_w = _smoothstep(yoke_z + 0.005, yoke_z - 0.022, p.z)
-            back_pleat = (0.0072 * math.exp(-((ax - 0.018) / 0.0095) ** 2) - 0.0046 * math.exp(-(ax / 0.0075) ** 2)) * pleat_w
-            dart = -0.0034 * math.exp(-((ax - 0.088) / 0.011) ** 2) * _smoothstep(yoke_z - 0.04, pelvis_z + 0.12, p.z) * _smoothstep(pelvis_z - 0.06, pelvis_z + 0.06, p.z)
-            drape_b = 0.0034 * math.sin((p.z - pelvis_z) * 42.0 - ax * 22.0) * _smoothstep(yoke_z - 0.03, pelvis_z + 0.02, p.z)
-            ease_t += yoke_ridge + back_pleat + dart + drape_b
-        p_t = p + n * ease_t
-        w_wa = math.exp(-((p.z - (pelvis_z + 0.08)) / 0.12) ** 2)
-        p_t.x *= (1.0 + 0.095 * w_wa)
-        # Smoothly lower ONLY the inner neck opening down from mpfb_neck_z to restored neck_z while letting outer shoulders slope NATURALLY DOWNWARD!
-        neck_dz = max(0.0, mpfb_neck_z - neck_z)
-        if neck_dz > 0.002 and p_t.z > neck_z - 0.14:
-            # Uniform gentle drop across top shoulder cap so outer deltoid NEVER rises above inner trapezius (0% football shoulder pads!)
-            w_trap = _smoothstep(neck_z - 0.14, mpfb_neck_z, p_t.z)
-            p_t.z -= neck_dz * (0.85 * w_trap + 0.15 * w_trap * (1.0 - _smoothstep(0.075, 0.22, ax)))
-        # Keep upper-back yoke cleanly proud behind neck opening
-        if p.y > tgt_cy + 0.020 and p_t.z > neck_z - 0.105 and ax < 0.095:
-            p_t.y += 0.012 * _smoothstep(neck_z - 0.105, neck_z - 0.015, p_t.z) * (1.0 - _smoothstep(0.050, 0.095, ax))
+        is_arm_f = _smoothstep(sh_x - 0.025, sh_x + 0.045, ax)
 
-        # 2. Tailored muscular dress-shirt sleeve contribution (NEVER inflates upper deltoid upward — smooth monotonic anatomical slope!)
-        if w_arm_b > 1e-4:
+        # 1. Unified anatomical fabric ease (muscular chest/shoulders -> trim waist -> full tailored sleeves with soft elbow creases!)
+        t_waist = _smoothstep(neck_z - 0.14, pelvis_z + 0.02, p.z)
+        ease_torso = 0.0095 + 0.0110 * t_waist
+        if p.y < tgt_cy:
+            btn_pull = 0.0026 * math.sin((p.z - pelvis_z) * 52.0 + ax * 16.0) * math.exp(-((ax - 0.055) / 0.085) ** 2) * _smoothstep(neck_z - 0.12, neck_z - 0.22, p.z)
+            armpit_fold = 0.0024 * math.sin((p.z - (neck_z - 0.22)) * 62.0 - ax * 32.0) * math.exp(-((ax - 0.125) / 0.055) ** 2) * _smoothstep(pelvis_z + 0.04, neck_z - 0.15, p.z)
+            waist_drape = 0.0020 * math.sin(ax * 46.0 + (p.z - pelvis_z) * 24.0) * _smoothstep(pelvis_z + 0.16, pelvis_z - 0.02, p.z)
+            ease_torso += btn_pull + armpit_fold + waist_drape
+        else:
+            # Subtle realistic Savile Row back tailoring (NO chunky horizontal shelf ridge!)
+            yoke_z = neck_z - 0.105
+            yoke_stitch = 0.0014 * math.exp(-((p.z - yoke_z) / 0.0075) ** 2)
+            pleat_w = _smoothstep(yoke_z + 0.005, yoke_z - 0.028, p.z)
+            back_pleat = (0.0044 * math.exp(-((ax - 0.018) / 0.010) ** 2) - 0.0028 * math.exp(-(ax / 0.008) ** 2)) * pleat_w
+            dart = -0.0022 * math.exp(-((ax - 0.088) / 0.012) ** 2) * _smoothstep(yoke_z - 0.04, pelvis_z + 0.12, p.z) * _smoothstep(pelvis_z - 0.06, pelvis_z + 0.06, p.z)
+            drape_b = 0.0024 * math.sin((p.z - pelvis_z) * 38.0 - ax * 18.0) * _smoothstep(yoke_z - 0.03, pelvis_z + 0.02, p.z)
+            ease_torso += yoke_stitch + back_pleat + dart + drape_b
+
+        # Tailored dress-shirt sleeve ease: fuller relaxed cotton bicep & forearm drape (+1.2..1.6cm over natural MPFB2 arm, ZERO skinny tubes!)
+        ease_sleeve = 0.0125
+        if is_arm_f > 1e-4:
             sh_p = sh_l if p.x >= 0 else sh_r
             el_p = el_l if p.x >= 0 else el_r
             wr_p = wr_l if p.x >= 0 else wr_r
             c_arm, s_arm, seg_d = _proj_arm_2seg(p, sh_p, el_p, wr_p)
-            rel = p - c_arm
-            r_perp = rel - seg_d * rel.dot(seg_d)
-            r_len = r_perp.length
-            el_w = math.exp(-((s_arm - 0.48) / 0.18) ** 2)
-            wr_w = math.exp(-((s_arm - 0.82) / 0.10) ** 2)
-            wrinkle = 0.0042 * math.sin(s_arm * 56.0 + (1.0 if p.x >= 0 else -1.0) * 0.6) * el_w + 0.0026 * math.sin(s_arm * 84.0) * wr_w
-            # Apply athletic forearm/bicep volume ONLY below the deltoid cap (s_arm > 0.22) so shoulder top stays 100% natural & sloped!
-            w_below_delt = _smoothstep(0.18, 0.34, s_arm)
-            min_r = (0.048 * (1.0 - _smoothstep(0.25, 0.88, s_arm)) + 0.039 * _smoothstep(0.25, 0.88, s_arm)) * w_below_delt
-            ease_s = 0.0095 + 0.0035 * _smoothstep(0.25, 0.88, s_arm) + wrinkle
-            if r_len > 1e-4:
-                r_tgt = max(min_r, r_len + ease_s)
-                p_s = c_arm + seg_d * rel.dot(seg_d) + r_perp.normalized() * r_tgt
-                # Gently slope top-of-deltoid cap down (-1.8cm at outer shoulder apex) to guarantee ZERO boxy football pads!
-                if s_arm < 0.28 and p_s.z > sh_p.z + 0.005:
-                    top_f = _smoothstep(sh_p.z + 0.005, sh_p.z + 0.055, p_s.z) * (1.0 - _smoothstep(0.08, 0.28, s_arm))
-                    p_s.z -= 0.022 * top_f
-            else:
-                p_s = p_t
-            v.co = p_t.lerp(p_s, w_arm_b)
-        else:
-            v.co = p_t
+            el_w = math.exp(-((s_arm - 0.48) / 0.20) ** 2)
+            wr_w = math.exp(-((s_arm - 0.80) / 0.12) ** 2)
+            sl_fold = 0.0036 * math.sin(s_arm * 48.0 + (1.0 if p.x >= 0 else -1.0) * 0.7) * el_w + 0.0024 * math.sin(s_arm * 72.0) * wr_w
+            # Fuller tailored bicep/forearm sleeve volume (+1.5cm mid-arm tapering cleanly to wrist cuff!)
+            ease_sleeve = 0.0120 + 0.0045 * math.sin(min(1.0, max(0.0, s_arm)) * math.pi) + sl_fold
 
-    # Smooth continuous C2 anatomical trapezius-to-deltoid slope (ZERO hard z_roof plateau/boxy shoulder corners in 04 left!)
-    # + 8-pass volume-preserving Taubin shoulder/deltoid fairing!
+        ease_final = ease_torso * (1.0 - is_arm_f) + ease_sleeve * is_arm_f
+        p_out = p + n * ease_final
+
+        # Trim athletic waist ease (no exaggerated bell bulge!)
+        w_wa = math.exp(-((p.z - (pelvis_z + 0.08)) / 0.12) ** 2)
+        p_out.x *= (1.0 + 0.045 * w_wa * (1.0 - is_arm_f))
+
+        # SINGLE UNIFIED smooth neck-to-shoulder vertical alignment across BOTH torso AND upper-arm (0% shoulder cliff!)
+        if neck_dz > 0.002 and p_out.z > neck_z - 0.22:
+            w_z_drop = _smoothstep(neck_z - 0.22, mpfb_neck_z, p_out.z)
+            w_x_drop = 1.0 - 0.65 * _smoothstep(0.14, 0.42, ax)
+            p_out.z -= neck_dz * 0.88 * w_z_drop * w_x_drop
+
+        # Keep upper-back yoke cleanly proud behind neck opening (0% back-collar skin poke!)
+        if p.y > tgt_cy + 0.020 and p_out.z > neck_z - 0.105 and ax < 0.095:
+            p_out.y += 0.011 * _smoothstep(neck_z - 0.105, neck_z - 0.015, p_out.z) * (1.0 - _smoothstep(0.050, 0.095, ax))
+
+        v.co = p_out
+
+    # 10-pass volume-preserving Taubin fairing strictly across shoulder/trapezius/upper-deltoid arc (silky anatomical male shoulders, ZERO lumps or shelves!)
     bm.verts.ensure_lookup_table()
-    for v in bm.verts:
-        ax = abs(v.co.x)
-        if ax > 0.072 and v.co.z > neck_z - 0.16:
-            # Soft progressive parabolic arch from trapezius base (x=0.072) smoothly curving around deltoid cap (x=0.30)!
-            t_sh = _smoothstep(0.072, 0.285, ax)
-            z_arch = (neck_z + 0.012) - 0.082 * (t_sh ** 1.35)
-            if v.co.z > z_arch:
-                # Blend softly rather than hard-clamping flat so outer deltoid stays round & organic!
-                v.co.z = z_arch + (v.co.z - z_arch) * 0.14
-            # Gently tuck outer deltoid corner inward horizontally so shoulders curve organically into upper arm (ZERO boxy look in 04 left!)
-            if 0.155 < ax < 0.265 and v.co.z > neck_z - 0.115:
-                w_crn = math.exp(-((ax - 0.212) / 0.042) ** 2) * _smoothstep(neck_z - 0.115, neck_z - 0.025, v.co.z)
-                v.co.x *= (1.0 - 0.092 * w_crn)
-                v.co.z -= 0.018 * w_crn
-    for _ in range(8):
+    for _ in range(10):
         for lam in (0.42, -0.43):
             sh_updates = []
             for v in bm.verts:
-                if (not v.is_boundary) and v.co.z > neck_z - 0.17 and 0.064 < abs(v.co.x) < 0.305 and len(v.link_edges) >= 3:
+                if (not v.is_boundary) and v.co.z > neck_z - 0.20 and 0.055 < abs(v.co.x) < 0.340 and len(v.link_edges) >= 3:
                     avg = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / float(len(v.link_edges))
                     sh_updates.append((v, v.co + (avg - v.co) * lam))
             for v, np_v in sh_updates:
@@ -489,9 +468,10 @@ def build_tailored_dress_shirt(
                 v.co.z = z_cut + (zh - z_cut) * rf
                 out_xy = Vector((v.co.x, v.co.y - tgt_cy, 0.0))
                 if out_xy.length > 1e-4:
-                    v.co += out_xy.normalized() * 0.0055
+                    # Trim modern straight-drape dress-shirt hem (ZERO stiff bell-skirt flare!)
+                    v.co += out_xy.normalized() * 0.0014
                 if v.co.y > tgt_cy:
-                    v.co.y += 0.0030
+                    v.co.y += 0.0012
             for f in n_fs:
                 f.material_index = 0
                 f.smooth = True
@@ -1535,9 +1515,11 @@ def build_seamless_spiky_nape_hair(
         yaw_s = 0.22 * h1 - 0.10 * (ang_deg / 75.0)
         sp_dir = (nrm * 0.70 + t_up * pitch_z + t_right * yaw_s).normalized()
 
-        l_len = (0.017 + 0.009 * t_h) * (0.85 + 0.30 * abs(h2))
-        l_w = (0.0078 + 0.0032 * t_h) * (0.86 + 0.28 * abs(h1))
-        thick = (0.0085 + 0.0040 * t_h) * (0.88 + 0.22 * abs(h3))
+        # Sleek tapered nape transition: lower nape tufts hug flush into back of neck (ZERO abrupt nape shelf in 04 left!)
+        t_nape_fade = _smoothstep(z_nape_lo, z_nape_lo + 0.036, rz)
+        l_len = (0.010 + 0.007 * t_nape_fade + 0.009 * t_h) * (0.85 + 0.30 * abs(h2))
+        l_w = (0.0062 + 0.0046 * t_h) * (0.86 + 0.28 * abs(h1))
+        thick = (0.0052 + 0.0033 * t_nape_fade + 0.0040 * t_h) * (0.88 + 0.22 * abs(h3))
 
         base_c = pos - nrm * 0.0045
         mid1_c = pos + sp_dir * (l_len * 0.38)
@@ -1581,47 +1563,6 @@ def build_seamless_spiky_nape_hair(
                 uu = u0 + du * max(0.05, min(0.95, 0.20 + 0.60 * (s / 4.0) + uv_shift_u))
                 vv = v0 + dv * max(0.05, min(0.95, 0.82 + uv_shift_v))
                 lp[uv_lay].uv = (uu, vv)
-
-    # 3. 34 Organic Feathered Front-Hairline Micro-Locks (breaks up Tripo's rigid straight horizontal hairline bar in 03 macro!)
-    # Subtly dips into Angel's masculine widow's-peak center and feathers unevenly across forehead temples!
-    front_pts = [v.co for v in sk_hair.data.vertices if v.co.y < eye_y_ref + 0.028 and (eye_z_ref + 0.020) <= v.co.z <= (eye_z_ref + 0.075) and abs(v.co.x) < 0.064]
-    if front_pts:
-        z_hl_base = min(p.z for p in front_pts) + 0.008
-        for fi in range(34):
-            tf = fi / 33.0
-            xf = -0.056 + 0.112 * tf
-            h1 = math.sin(fi * 17.3 + 0.4)
-            h2 = math.cos(fi * 29.1 - 1.2)
-            # Natural masculine widow's peak center dip (-6mm at x=0) + slight temple sweep up (+7mm at |x|=0.055) + organic strand height variation!
-            ax_n = abs(xf) / 0.056
-            widow_dip = -0.0065 * math.exp(-((xf / 0.018) ** 2)) + 0.0065 * (ax_n ** 1.8)
-            zf_root = z_hl_base + widow_dip + 0.0045 * h1
-            # Sample local front skull Y from front_pts near (xf, zf_root)
-            near_fp = [p for p in front_pts if abs(p.x - xf) < 0.016]
-            yf_surf = min((p.y for p in near_fp), default=eye_y_ref - 0.004) + 0.002
-            p_root = Vector((xf, yf_surf, zf_root))
-            # Outward-upward swept front hairline spike matching Angel's spiked dark hair silhouette!
-            s_dir = Vector((xf * 2.2 + 0.18 * h2, -0.45, 0.85 + 0.15 * h1)).normalized()
-            s_len = 0.015 + 0.008 * abs(h2)
-            s_w = 0.0042 + 0.0018 * abs(h1)
-            s_t = 0.0034
-            t_r = Vector((1.0, 0.0, 0.0))
-            t_f = Vector((0.0, -1.0, 0.0))
-            r0 = [p_root + t_r * s_w, p_root + t_f * s_t, p_root - t_r * s_w, p_root - t_f * s_t]
-            m1 = p_root + s_dir * (s_len * 0.55)
-            r1 = [m1 + t_r * (s_w * 0.65), m1 + t_f * (s_t * 0.70), m1 - t_r * (s_w * 0.65), m1 - t_f * (s_t * 0.70)]
-            vr0 = [bm.verts.new(pt) for pt in r0]
-            vr1 = [bm.verts.new(pt) for pt in r1]
-            vtp = bm.verts.new(p_root + s_dir * s_len)
-            for s in range(4):
-                s2 = (s + 1) % 4
-                f1 = bm.faces.new((vr0[s], vr0[s2], vr1[s2], vr1[s]))
-                f2 = bm.faces.new((vr1[s], vr1[s2], vtp))
-                for f in (f1, f2):
-                    f.material_index = 0
-                    f.smooth = True
-                    for lp in f.loops:
-                        lp[uv_lay].uv = (u0 + du * (0.25 + 0.50 * (s / 4.0)), v0 + dv * (0.30 + 0.45 * abs(h1)))
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.normal_update()

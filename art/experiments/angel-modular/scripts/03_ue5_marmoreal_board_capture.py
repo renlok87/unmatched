@@ -115,7 +115,7 @@ def main():
     fill_front = u.EditorLevelLibrary.spawn_actor_from_class(
         u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-24.0, yaw=-45.0, roll=0.0)
     )
-    fill_front.light_component.set_editor_property("intensity", 2.65)
+    fill_front.light_component.set_editor_property("intensity", 3.05)
     fill_front.light_component.set_editor_property("light_color", u.Color(246, 250, 255, 255))
     fill_front.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     fill_front.light_component.set_editor_property("cast_shadows", False)
@@ -134,7 +134,7 @@ def main():
     rim = u.EditorLevelLibrary.spawn_actor_from_class(
         u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-22.0, yaw=58.0, roll=0.0)
     )
-    rim.light_component.set_editor_property("intensity", 4.45)
+    rim.light_component.set_editor_property("intensity", 5.25)
     rim.light_component.set_editor_property("light_color", u.Color(226, 240, 255, 255))
     rim.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     rim.light_component.set_editor_property("cast_shadows", False)
@@ -165,6 +165,8 @@ def main():
         "SM_Angel_Prop_Sword": _load(f"{UE_MESHES}/SM_Angel_Prop_Sword"),
         "SM_Angel_Pedestal":   _load(f"{UE_MESHES}/SM_Angel_Pedestal"),
     }
+    sm_embers = u.load_asset(f"{UE_MESHES}/SM_Angel_AshEmbers")
+    mi_embers = u.load_asset(f"{UE_MIS}/MI_Angel_AshEmbers")
     anim_idle = _load(f"{UE_ANIMS}/Anim_Angel_Idle")
     anim_lunge = _load(f"{UE_ANIMS}/Anim_Angel_LungeAttack")
     anim_hit = _load(f"{UE_ANIMS}/Anim_Angel_HitReact")
@@ -225,6 +227,15 @@ def main():
                 a.set_actor_scale3d(u.Vector(board_scale, board_scale, board_scale))
         if hit_t > 0.0 or diss > 0.0:
             _set_cpd(grp, hit_tint=hit_t, dissolve=diss, dissolve_style=dstyle)
+        if diss > 0.10 and sm_embers is not None:
+            em_a = u.EditorLevelLibrary.spawn_actor_from_class(u.StaticMeshActor, loc, rot)
+            em_a.set_actor_label(f"{label}_AshEmbers")
+            em_a.static_mesh_component.set_static_mesh(sm_embers)
+            em_a.set_actor_scale3d(u.Vector(board_scale, board_scale, board_scale))
+            if mi_embers is not None:
+                em_a.static_mesh_component.set_material(0, mi_embers)
+            em_a.static_mesh_component.set_cast_shadow(False)
+            grp.append(em_a)
         # True multiplicative dark AO contact shadow directly under plinth + directional cast shadow onto Marmoreal board!
         sh_a = u.EditorLevelLibrary.spawn_actor_from_class(
             u.StaticMeshActor, u.Vector(xy[0] + 1.0, xy[1] - 1.0, 0.06), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
@@ -247,12 +258,12 @@ def main():
         grp.append(dir_a)
         return grp
 
-    # Compact 5-miniature board formation keeping ALL 5 full minis, full stone plinths, heads & sword tips comfortably inside frame (ZERO bottom ladder, ZERO edge clipping!)
-    g1 = _spawn_board_unit("Board_Angel_Classic",  ( -90.0,  -10.0),  76.0, s1_cfg, anim_idle,  0.50)
-    g2 = _spawn_board_unit("Board_Angel_Lunge",    (   0.0,  -34.0),  68.0, s1_cfg, anim_lunge, 0.333)
-    g3 = _spawn_board_unit("Board_Angel_Coatless", (  90.0,   -8.0), 104.0, s3_cfg, anim_idle,  0.50)
-    g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -48.0,   50.0),  84.0, s1_cfg, anim_death, 0.44, diss=0.42, dstyle=1.0)
-    g5 = _spawn_board_unit("Board_Angel_Angelus",  (  50.0,   50.0), 106.0, s2_cfg, anim_idle,  0.50)
+    # Compact 5-miniature board formation keeping ALL 5 full minis, full stone plinths, heads & full un-foreshortened silver swords inside frame!
+    g1 = _spawn_board_unit("Board_Angel_Classic",  ( -96.0,  -10.0),  76.0, s1_cfg, anim_idle,  0.50)
+    g2 = _spawn_board_unit("Board_Angel_Lunge",    (   8.0,  -40.0),  98.0, s1_cfg, anim_lunge, 0.333)
+    g3 = _spawn_board_unit("Board_Angel_Coatless", (  96.0,   -8.0), 104.0, s3_cfg, anim_idle,  0.50)
+    g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -52.0,   54.0),  78.0, s1_cfg, anim_death, 0.44, diss=0.40, dstyle=1.0)
+    g5 = _spawn_board_unit("Board_Angel_Angelus",  (  52.0,   52.0), 106.0, s2_cfg, anim_idle,  0.50)
 
     # Clean -55 deg gameplay framing centered squarely on all 5 full miniatures (ZERO bottom-row cropping, ZERO clipped swords, ZERO stray edge ladders!)
     shots = [

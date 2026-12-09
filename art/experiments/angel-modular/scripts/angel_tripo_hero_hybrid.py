@@ -826,10 +826,60 @@ def build_tripo_coat(
                     "cape_c_01": w_cp * (1.0 - w_side),
                 }
 
+    # Seamless armhole weight unification + 6mm inner shoulder-socket tuck (KILLS 100% of coat armhole pink gaps in Lunge & DeathSettle on 06!)
+    from mathutils.kdtree import KDTree as _KDTree
+    n_cv = len(coat.data.vertices)
+    kd_c = _KDTree(n_cv)
+    for vi, v in enumerate(coat.data.vertices):
+        kd_c.insert(v.co, vi)
+    kd_c.balance()
+
+    # Identify open armhole boundary edges on sleeve slots (1, 2) near shoulder sockets and tuck them 6mm inward inside coat shoulder!
+    bm_arm = bmesh.new()
+    bm_arm.from_mesh(coat.data)
+    bm_arm.verts.ensure_lookup_table()
+    tucked_arm = 0
+    for v in bm_arm.verts:
+        vi = v.index
+        sl = v_slot.get(vi, 0)
+        if sl in (1, 2) and v.is_boundary and v.co.z > 1.24 and abs(v.co.x) < 0.27:
+            sh_ref = sh_l if sl == 1 else sh_r
+            in_dir = (Vector((0.0, pel_y, v.co.z)) - v.co)
+            if in_dir.length > 1e-4:
+                v.co += in_dir.normalized() * 0.0075
+                tucked_arm += 1
+    if tucked_arm > 0:
+        bm_arm.to_mesh(coat.data)
+    bm_arm.free()
+    coat.data.update()
+
+    # Spatial Gaussian weight unification across the 4.5cm armhole seam band so coat_body & coat_sleeve deform as ONE watertight garment!
+    orig_vw = {vi: dict(wd) for vi, wd in v_weights.items()}
+    unified_arm_vs = 0
+    for vi, v in enumerate(coat.data.vertices):
+        p = v.co
+        if p.z < 1.20 or abs(p.x) < 0.11 or abs(p.x) > 0.30:
+            continue
+        sl = v_slot.get(vi, 0)
+        nbrs = kd_c.find_range(p, 0.045)
+        has_cross_slot = any(v_slot.get(ni, 0) != sl for _, ni, _ in nbrs)
+        if not has_cross_slot:
+            continue
+        acc: Dict[str, float] = {}
+        w_tot = 0.0
+        for _, ni, dist in nbrs:
+            g = math.exp(-((dist / 0.020) ** 2))
+            w_tot += g
+            for bn, bw in orig_vw[ni].items():
+                acc[bn] = acc.get(bn, 0.0) + bw * g
+        if w_tot > 1e-6:
+            v_weights[vi] = {bn: val / w_tot for bn, val in acc.items()}
+            unified_arm_vs += 1
+
     _assign_weights_dict(coat, arm, v_weights)
     unpose_mesh_inverse_lbs(coat, pose_info["bone_skin_mats"])
     recalc_outward_normals(coat)
-    print(f"  [TripoHybrid][Coat] SK_Angel_Coat polys={len(coat.data.polygons)} slots={[m.name for m in coat.data.materials]}", flush=True)
+    print(f"  [TripoHybrid][Coat] SK_Angel_Coat polys={len(coat.data.polygons)} armhole_unified={unified_arm_vs} tucked={tucked_arm} slots={[m.name for m in coat.data.materials]}", flush=True)
     return coat
 
 
@@ -1076,13 +1126,13 @@ def build_classic_shirt_front_only(
     loose9 = [v for v in bm9.verts if not v.link_faces]
     if loose9:
         bmesh.ops.delete(bm9, geom=loose9, context="VERTS")
-    # Clean Classic V-neck rim over chest skin (KILLS stair-stepped jagged dark collar clipping specks in 03 macro!):
-    # Smooth the open front-neck boundary edge & pull it +3.5mm proud forward (-Y), then extrude a solid 3.5mm dark rolled inner collar lip!
+    # Clean Classic V-neck & side-neck collar rim over chest/neck skin (KILLS BOTH front AND side jagged dark collar notches in 03 macro!):
+    # Push ALL open collar/V-neck boundary verts RADIALLY OUTWARD +4.5mm from neck center (0, 0.005), smooth 6x, then extrude crisp 4.5mm rolled inner lip!
     bm9.edges.ensure_lookup_table()
     bm9.verts.ensure_lookup_table()
     vneck_b_es = [
         e for e in bm9.edges
-        if e.is_boundary and all(v.co.z > 1.24 and abs(v.co.x) < 0.105 and v.co.y < -0.010 for v in e.verts)
+        if e.is_boundary and all(v.co.z > 1.24 and abs(v.co.x) < 0.110 and v.co.y < 0.025 for v in e.verts)
     ]
     if vneck_b_es:
         vn_vs = set()
@@ -1092,21 +1142,26 @@ def build_classic_shirt_front_only(
             vn_vs.add(a); vn_vs.add(b)
             vn_nb.setdefault(a, []).append(b)
             vn_nb.setdefault(b, []).append(a)
+        nk_ctr_xy = Vector((0.0, 0.005, 0.0))
         for v in vn_vs:
-            v.co.y -= 0.0036
-        for _ in range(4):
+            rad = Vector((v.co.x - nk_ctr_xy.x, v.co.y - nk_ctr_xy.y, 0.0))
+            if rad.length > 1e-4:
+                v.co += rad.normalized() * 0.0046
+            v.co.y -= 0.0018
+        for _ in range(6):
             upd9 = []
             for v, nbs in vn_nb.items():
                 if len(nbs) == 2:
                     avg = (nbs[0].co + nbs[1].co) * 0.5
-                    upd9.append((v, v.co.lerp(avg, 0.45)))
+                    upd9.append((v, v.co.lerp(avg, 0.48)))
             for v, np9 in upd9:
                 v.co = np9
         ex9 = bmesh.ops.extrude_edge_only(bm9, edges=vneck_b_es)
         for g in ex9["geom"]:
             if isinstance(g, bmesh.types.BMVert):
-                g.co.y += 0.0042
-                g.co.x *= 1.02
+                rad_in = Vector((nk_ctr_xy.x - g.co.x, nk_ctr_xy.y - g.co.y, 0.0))
+                if rad_in.length > 1e-4:
+                    g.co += rad_in.normalized() * 0.0038 + Vector((0.0, 0.0022, -0.0035))
             elif isinstance(g, bmesh.types.BMFace):
                 g.material_index = 0
                 g.smooth = True
