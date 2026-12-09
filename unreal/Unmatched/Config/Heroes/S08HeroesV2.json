@@ -101,7 +101,173 @@
       "artHubAssetId": "ASSET-ANGEL-001",
       "ownerHeroSlug": "angel",
       "animationSourceStage": "H2LD",
-      "showcaseVideoPath": "Movies/Showcases/Angel.mp4"
+      "showcaseVideoPath": "Movies/Showcases/Angel.mp4",
+      "modular": {
+        "enabled": true,
+        "bodyMeshPath": "/Game/Experiments/AngelModular/Meshes/SK_Angel_Body",
+        "pedestalMeshPath": "/Game/Experiments/AngelModular/Meshes/SM_Angel_Pedestal",
+        "defaultSkin": "classic",
+        "figureTopUU": 180.0,
+        "boundsTopUU": 186.0,
+        "lungeContactFrame": 8,
+        "parts": [
+          {
+            "id": "Hair",
+            "meshPath": "/Game/Experiments/AngelModular/Meshes/SK_Angel_Hair"
+          },
+          {
+            "id": "Coat",
+            "meshPath": "/Game/Experiments/AngelModular/Meshes/SK_Angel_Coat"
+          },
+          {
+            "id": "Shirt",
+            "meshPath": "/Game/Experiments/AngelModular/Meshes/SK_Angel_Shirt"
+          },
+          {
+            "id": "Trousers",
+            "meshPath": "/Game/Experiments/AngelModular/Meshes/SK_Angel_Trousers"
+          },
+          {
+            "id": "Boots",
+            "meshPath": "/Game/Experiments/AngelModular/Meshes/SK_Angel_Boots"
+          }
+        ],
+        "props": [
+          {
+            "id": "Sword",
+            "meshPath": "/Game/Experiments/AngelModular/Meshes/SM_Angel_Prop_Sword",
+            "socketName": "Socket_HandR_Sword"
+          }
+        ],
+        "clips": {
+          "Idle": "/Game/Experiments/AngelModular/Animations/Anim_Angel_Idle",
+          "Walk": "/Game/Experiments/AngelModular/Animations/Anim_Angel_WalkCycle",
+          "LungeAttack": "/Game/Experiments/AngelModular/Animations/Anim_Angel_LungeAttack",
+          "HitReact": "/Game/Experiments/AngelModular/Animations/Anim_Angel_HitReact",
+          "DeathSettle": "/Game/Experiments/AngelModular/Animations/Anim_Angel_DeathSettle",
+          "DefenseBlock": "/Game/Experiments/AngelModular/Animations/Anim_Angel_DefenseBlock",
+          "Victory": "/Game/Experiments/AngelModular/Animations/Anim_Angel_Victory"
+        },
+        "skins": [
+          {
+            "id": "classic",
+            "displayName": "Sunnydale Trench",
+            "hiddenParts": [],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Head_Shared",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Eye_Shared",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Hands_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Hair_Shared"
+              ],
+              "Coat": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_CoatBody",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_CoatSleeveL",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_CoatSleeveR"
+              ],
+              "Shirt": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_ShirtFront",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_ShirtTailored"
+              ],
+              "Trousers": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_TrousersR",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_TrousersL"
+              ],
+              "Boots": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Boot_L",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Boot_R"
+              ],
+              "Sword": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Sword_BladeGuard",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Sword_Grip"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Pedestal_Shared"
+              ]
+            }
+          },
+          {
+            "id": "angelus_noir",
+            "displayName": "Angelus Blood Noir",
+            "hiddenParts": [],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Head_Shared",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Eye_Shared",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Hands_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Hair_Shared"
+              ],
+              "Coat": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin2_CoatBody",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin2_CoatSleeveL",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin2_CoatSleeveR"
+              ],
+              "Shirt": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin2_ShirtFront",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin2_ShirtTailored"
+              ],
+              "Trousers": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin2_TrousersR",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin2_TrousersL"
+              ],
+              "Boots": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Boot_L",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Boot_R"
+              ],
+              "Sword": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Sword_BladeGuardDark",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Sword_GripCrimson"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Pedestal_Shared"
+              ]
+            }
+          },
+          {
+            "id": "street_coatless",
+            "displayName": "L.A. Investigations",
+            "hiddenParts": [
+              "Coat"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Head_Shared",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Eye_Shared",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Hands_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Hair_Shared"
+              ],
+              "Shirt": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin3_ShirtFront",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin3_ShirtTailored"
+              ],
+              "Trousers": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_TrousersR",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_TrousersL"
+              ],
+              "Boots": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Boot_L",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Boot_R"
+              ],
+              "Sword": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Sword_BladeGuard",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Sword_Grip"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Pedestal_Shared"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "fighterName": "Ancient Leshen",
@@ -121,7 +287,237 @@
       "artHubAssetId": "ASSET-ANCIENT-LESHEN-001",
       "ownerHeroSlug": "ancient-leshen",
       "animationSourceStage": "H2LD",
-      "showcaseVideoPath": "Movies/Showcases/AncientLeshen.mp4"
+      "showcaseVideoPath": "Movies/Showcases/AncientLeshen.mp4",
+      "modular": {
+        "enabled": true,
+        "bodyMeshPath": "/Game/Experiments/AncientLeshenModular/Meshes/SK_AncientLeshen_Body",
+        "pedestalMeshPath": "/Game/Experiments/AncientLeshenModular/Meshes/SM_AncientLeshen_Pedestal",
+        "defaultSkin": "classic",
+        "figureTopUU": 180.0,
+        "boundsTopUU": 240.7,
+        "lungeContactFrame": 8,
+        "parts": [
+          {
+            "id": "SkullAntlers",
+            "meshPath": "/Game/Experiments/AncientLeshenModular/Meshes/SK_AncientLeshen_SkullAntlers"
+          },
+          {
+            "id": "Claws",
+            "meshPath": "/Game/Experiments/AncientLeshenModular/Meshes/SK_AncientLeshen_Claws"
+          },
+          {
+            "id": "MossWraps",
+            "meshPath": "/Game/Experiments/AncientLeshenModular/Meshes/SK_AncientLeshen_MossWraps"
+          },
+          {
+            "id": "ShoulderBranches",
+            "meshPath": "/Game/Experiments/AncientLeshenModular/Meshes/SK_AncientLeshen_ShoulderBranches"
+          },
+          {
+            "id": "RitualFetishes",
+            "meshPath": "/Game/Experiments/AncientLeshenModular/Meshes/SK_AncientLeshen_RitualFetishes"
+          },
+          {
+            "id": "BlightMantle",
+            "meshPath": "/Game/Experiments/AncientLeshenModular/Meshes/SK_AncientLeshen_BlightMantle"
+          },
+          {
+            "id": "FrostCrystals",
+            "meshPath": "/Game/Experiments/AncientLeshenModular/Meshes/SK_AncientLeshen_FrostCrystals"
+          }
+        ],
+        "props": [
+          {
+            "id": "CrowShoulder",
+            "meshPath": "/Game/Experiments/AncientLeshenModular/Meshes/SM_AncientLeshen_Prop_CrowShoulder",
+            "socketName": "Socket_ShoulderL_Crow"
+          },
+          {
+            "id": "CrowForearmR",
+            "meshPath": "/Game/Experiments/AncientLeshenModular/Meshes/SM_AncientLeshen_Prop_CrowForearmR",
+            "socketName": "Socket_ForearmR_Crow"
+          },
+          {
+            "id": "CrowForearmL",
+            "meshPath": "/Game/Experiments/AncientLeshenModular/Meshes/SM_AncientLeshen_Prop_CrowForearmL",
+            "socketName": "Socket_ForearmL_Crow"
+          }
+        ],
+        "clips": {
+          "Idle": "/Game/Experiments/AncientLeshenModular/Animations/Anim_AncientLeshen_Idle",
+          "Walk": "/Game/Experiments/AncientLeshenModular/Animations/Anim_AncientLeshen_WalkCycle",
+          "LungeAttack": "/Game/Experiments/AncientLeshenModular/Animations/Anim_AncientLeshen_LungeAttack",
+          "HitReact": "/Game/Experiments/AncientLeshenModular/Animations/Anim_AncientLeshen_HitReact",
+          "DeathSettle": "/Game/Experiments/AncientLeshenModular/Animations/Anim_AncientLeshen_DeathSettle",
+          "DefenseBlock": "/Game/Experiments/AncientLeshenModular/Animations/Anim_AncientLeshen_DefenseBlock",
+          "Victory": "/Game/Experiments/AncientLeshenModular/Animations/Anim_AncientLeshen_Victory"
+        },
+        "skins": [
+          {
+            "id": "classic",
+            "displayName": "Ancient Forest",
+            "hiddenParts": [
+              "RitualFetishes",
+              "BlightMantle",
+              "FrostCrystals"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_Trunk",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_ArmL",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_ArmR"
+              ],
+              "SkullAntlers": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_Skull",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_AntlerL",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_AntlerR"
+              ],
+              "Claws": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_ClawL",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_ClawR"
+              ],
+              "MossWraps": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_MossWraps"
+              ],
+              "ShoulderBranches": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_Branches"
+              ],
+              "RitualFetishes": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_FetishCord",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_Fetishes"
+              ],
+              "BlightMantle": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_BlightMantle"
+              ],
+              "FrostCrystals": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_FrostCrystals"
+              ],
+              "CrowShoulder": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_Crow"
+              ],
+              "CrowForearmR": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_CrowArmR"
+              ],
+              "CrowForearmL": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_CrowArmL"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Leshen_Pedestal_Shared",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin1_PedestalSoil"
+              ]
+            }
+          },
+          {
+            "id": "frostwood",
+            "displayName": "Winter Frostwood",
+            "hiddenParts": [
+              "BlightMantle"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_Trunk",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_ArmL",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_ArmR"
+              ],
+              "SkullAntlers": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_Skull",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_AntlerL",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_AntlerR"
+              ],
+              "Claws": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_ClawL",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_ClawR"
+              ],
+              "MossWraps": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_MossWraps"
+              ],
+              "ShoulderBranches": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_Branches"
+              ],
+              "RitualFetishes": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_FetishCord",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_Fetishes"
+              ],
+              "BlightMantle": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_BlightMantle"
+              ],
+              "FrostCrystals": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_FrostCrystals"
+              ],
+              "CrowShoulder": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_Crow"
+              ],
+              "CrowForearmR": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_CrowArmR"
+              ],
+              "CrowForearmL": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_CrowArmL"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_Pedestal",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin2_PedestalSoil"
+              ]
+            }
+          },
+          {
+            "id": "ashen_blight",
+            "displayName": "Ashen Blight",
+            "hiddenParts": [
+              "MossWraps",
+              "ShoulderBranches",
+              "FrostCrystals"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_Trunk",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_ArmL",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_ArmR"
+              ],
+              "SkullAntlers": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_Skull",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_AntlerL",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_AntlerR"
+              ],
+              "Claws": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_ClawL",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_ClawR"
+              ],
+              "MossWraps": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_MossWraps"
+              ],
+              "ShoulderBranches": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_Branches"
+              ],
+              "RitualFetishes": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_FetishCord",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_Fetishes"
+              ],
+              "BlightMantle": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_BlightMantle"
+              ],
+              "FrostCrystals": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_FrostCrystals"
+              ],
+              "CrowShoulder": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_Crow"
+              ],
+              "CrowForearmR": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_CrowArmR"
+              ],
+              "CrowForearmL": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_CrowArmL"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_Pedestal",
+                "/Game/Experiments/AncientLeshenModular/Materials/Skins/MI_Skin3_PedestalSoil"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "fighterName": "Achilles",

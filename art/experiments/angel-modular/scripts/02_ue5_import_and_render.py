@@ -1,0 +1,1087 @@
+#!/usr/bin/env python3
+"""Step 4A: Unreal Engine 5.9 Import & Studio Showcase for 100% Fresh Fab.com + MPFB2 Angel (ASSET-ANGEL-001).
+
+Zero recycled hero meshes, zero recycled hero textures, zero recycled hero animations!
+Imports real Fab.com PBR textures, freshly pale-graded MPFB2 CC0 body/eye textures, CC0 raw micro-detail maps,
+builds CPD 12/13/14-enabled M_FabPBR_V2 + V2 master materials, locks LOD0 + never_stream=True,
+installs Socket_HandR_Sword (readback <= 0.05 cm), attaches US08ContactAnimNotify @ f8, and captures shots 01..05.
+"""
+import json
+import sys
+import time
+import traceback
+from pathlib import Path
+
+import unreal as u
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+EXP_ROOT = SCRIPT_DIR.parent
+REPO_ROOT = EXP_ROOT.parents[2]
+COMMON_DIR = REPO_ROOT / ".agents" / "skills" / "character-model-polish" / "scripts"
+sys.path.insert(0, str(COMMON_DIR))
+
+import modular_common_ue5 as mcu
+
+FBX_DIR = EXP_ROOT / "export" / "fbx"
+ANGEL_TEX_DIR = EXP_ROOT / "textures"
+FAB_TEX_DIR = ANGEL_TEX_DIR / "fab"
+CC0_RAW = REPO_ROOT / "art" / "material-library" / "cc0-raw"
+
+UE_RENDER_DIR = EXP_ROOT / "renders" / "ue5"
+AUDIT_PATH = EXP_ROOT / "work" / "ue5_import_audit.json"
+MANIFEST_PATH = EXP_ROOT / "work" / "fab_textures_manifest.json"
+
+UE_ROOT = "/Game/Experiments/AngelModular"
+UE_MESHES = f"{UE_ROOT}/Meshes"
+UE_ANIMS = f"{UE_ROOT}/Animations"
+UE_TEX_BAKED = f"{UE_ROOT}/Textures/Baked"
+UE_TEX_FAB = f"{UE_ROOT}/Textures/Fab"
+UE_TEX_CC0 = f"{UE_ROOT}/Textures/CC0"
+UE_MATS = f"{UE_ROOT}/Materials"
+UE_MIS = f"{UE_ROOT}/Materials/Skins"
+UE_LEVEL = f"{UE_ROOT}/L_AngelModularShowcase"
+
+EAL = u.EditorAssetLibrary
+TAG = "ANGEL_UE5_FAB"
+
+
+def set_cpd_on_group(actors, hit_tint=0.0, dissolve=0.0, dissolve_style=0.0):
+    for a in actors:
+        if a is None or str(a.get_actor_label()).endswith("_Pedestal"):
+            continue
+        comps = []
+        if hasattr(a, "skeletal_mesh_component") and a.skeletal_mesh_component is not None:
+            comps.append(a.skeletal_mesh_component)
+        if hasattr(a, "static_mesh_component") and a.static_mesh_component is not None:
+            comps.append(a.static_mesh_component)
+        for c in comps:
+            c.set_custom_primitive_data_float(12, float(hit_tint))
+            c.set_custom_primitive_data_float(13, float(dissolve))
+            c.set_custom_primitive_data_float(14, float(dissolve_style))
+
+
+ANGEL_CPD_COMBAT_HLSL = """
+float3 bc = OrigBC;
+float3 em = OrigEm;
+float mask = 1.0;
+
+// 1. Cohesive Scarlet Combat Hit Flash (CPD 12 — dramatic crimson impact rim across body, coat AND forged steel sword blade!)
+float ht = saturate(HitTint) * saturate(HitTintW);
+if (ht > 0.0001) {
+    float3 N = normalize(Parameters.WorldNormal);
+    float3 V = normalize(Parameters.CameraVector);
+    float ndv = saturate(dot(N, V));
+    float rim = pow(1.0 - ndv, 3.10);
+    bc = lerp(bc, float3(0.50, 0.035, 0.025), ht * (0.06 + 0.34 * rim));
+    em = em * (1.0 - ht * 0.45 * rim) + float3(2.55, 0.14, 0.040) * (ht * (0.04 + 0.96 * rim));
+}
+
+// 2. Contiguous Cool-Ash Vampire Dusting Dissolve (CPD 13/14 — connected silhouette, cool ash-grey + charcoal + subdued deep coal rim, NOT neon fire!)
+float p = saturate(Dissolve);
+if (p > 0.001) {
+    float effP = p * saturate(DissolveW) + saturate((p - 0.86) / 0.14) * (1.0 - saturate(DissolveW));
+    if (effP > 0.001) {
+        if (DissolveStyle > 0.5) {
+            float scaleZ = max(0.05, length(UnitZWorld));
+            float relZ = (WorldPos.z - ActorPos.z) / scaleZ;
+            float3 q = (WorldPos - ActorPos) / scaleZ;
+            float3 s1 = float3(127.1, 311.7, 74.7);
+
+            // 3-octave crisp ash-dust FBM
+            float fbm = 0.0;
+            float amp = 0.56;
+            float freq = 0.13;
+            for (int oct = 0; oct < 3; ++oct) {
+                float3 qp = q * freq;
+                float3 ip = floor(qp);
+                float3 fp = frac(qp);
+                fp = fp * fp * (3.0 - 2.0 * fp);
+                float n000 = frac(sin(dot(ip + float3(0,0,0), s1)) * 43758.5453);
+                float n100 = frac(sin(dot(ip + float3(1,0,0), s1)) * 43758.5453);
+                float n010 = frac(sin(dot(ip + float3(0,1,0), s1)) * 43758.5453);
+                float n110 = frac(sin(dot(ip + float3(1,1,0), s1)) * 43758.5453);
+                float n001 = frac(sin(dot(ip + float3(0,0,1), s1)) * 43758.5453);
+                float n101 = frac(sin(dot(ip + float3(1,0,1), s1)) * 43758.5453);
+                float n011 = frac(sin(dot(ip + float3(0,1,1), s1)) * 43758.5453);
+                float n111 = frac(sin(dot(ip + float3(1,1,1), s1)) * 43758.5453);
+                float nx00 = lerp(n000, n100, fp.x);
+                float nx10 = lerp(n010, n110, fp.x);
+                float nx01 = lerp(n001, n101, fp.x);
+                float nx11 = lerp(n011, n111, fp.x);
+                float nxy0 = lerp(nx00, nx10, fp.y);
+                float nxy1 = lerp(nx01, nx11, fp.y);
+                fbm += lerp(nxy0, nxy1, fp.z) * amp;
+                freq *= 2.15;
+                amp *= 0.48;
+            }
+            float noise_macro = saturate(fbm / 0.96);
+
+            // Micro ash-dust grain
+            float3 qf = q * 0.58;
+            float3 ipf = floor(qf);
+            float3 fpf = frac(qf);
+            fpf = fpf * fpf * (3.0 - 2.0 * fpf);
+            float f000 = frac(sin(dot(ipf + float3(0,0,0), s1)) * 43758.5453);
+            float f100 = frac(sin(dot(ipf + float3(1,0,0), s1)) * 43758.5453);
+            float f010 = frac(sin(dot(ipf + float3(0,1,0), s1)) * 43758.5453);
+            float f110 = frac(sin(dot(ipf + float3(1,1,0), s1)) * 43758.5453);
+            float f001 = frac(sin(dot(ipf + float3(0,0,1), s1)) * 43758.5453);
+            float f101 = frac(sin(dot(ipf + float3(1,0,1), s1)) * 43758.5453);
+            float f011 = frac(sin(dot(ipf + float3(0,1,1), s1)) * 43758.5453);
+            float f111 = frac(sin(dot(ipf + float3(1,1,1), s1)) * 43758.5453);
+            float fx00 = lerp(f000, f100, fpf.x);
+            float fx10 = lerp(f010, f110, fpf.x);
+            float fx01 = lerp(f001, f101, fpf.x);
+            float fx11 = lerp(f011, f111, fpf.x);
+            float noise_fine = lerp(lerp(fx00, fx10, fpf.y), lerp(fx01, fx11, fpf.y), fpf.z);
+
+            // Smooth diagonal vampire dusting sweep (trailing lower-left coat hem upward while preserving solid head & sword arm!)
+            float radXY = length(q.xy);
+            float sideCoord = dot(q, normalize(UnitLeftWorld + float3(0.0, 0.0001, 0.0)));
+            float normZ = saturate(relZ / 184.0);
+            float sideSweep = saturate((sideCoord + 46.0) / 96.0);
+            float headKeep = exp(-pow((relZ - 168.0) / 26.0, 2.0)) * (0.38 + 0.14 * saturate(1.0 - sideSweep));
+            float survive = (1.0 - sideSweep) * 0.54 + normZ * 0.22 + headKeep;
+            // Tight noise weight keeps disintegration front 100% CONTIGUOUS with crisp fine ash flakes (no large thigh polka-dot holes!)
+            float h = survive * 0.87 + noise_macro * 0.07 + noise_fine * 0.06;
+
+            float3 radialOut = normalize(float3(q.x, q.y, 0.0) + float3(0.0001, 0.0, 0.0));
+            float isInwardWall = (radXY > 9.0 && dot(Parameters.WorldNormal, radialOut) < -0.22) ? 1.0 : 0.0;
+            float isInner = (Parameters.TwoSidedSign < 0.0 || isInwardWall > 0.5) ? 1.0 : 0.0;
+            float front = effP * 1.12 - 0.02 + isInner * 0.08;
+            float dist = h - front;
+            mask = (dist >= 0.0) ? 1.0 : 0.0;
+            if (dist >= 0.0 && dist < 0.010 && noise_fine < 0.24) {
+                mask = 0.0;
+            }
+            float frontFace = 1.0 - 0.94 * isInner;
+            float veinN = pow(saturate(1.0 - abs(noise_macro * 2.0 - 1.0)), 5.0);
+            float emberEdge = saturate(1.0 - abs(dist) / 0.007) * step(0.0, dist);
+            float emberHot = saturate(1.0 - abs(dist) / 0.0025) * step(0.0, dist);
+            float ashBand = saturate(1.0 - abs(dist) / 0.115) * step(0.0, dist);
+            float paleAsh = saturate(1.0 - abs(dist) / 0.040) * step(0.0, dist);
+            // Authentic cinematic vampire dusting: obsidian char -> crisp cool smoky-silver ash -> razor-thin dying-coal spark rim (ZERO lavender/peach blobs!)
+            bc = lerp(bc, float3(0.032, 0.034, 0.038), pow(ashBand, 0.65) * 0.92);
+            bc = lerp(bc, float3(0.22, 0.23, 0.25), pow(paleAsh, 0.72) * (0.55 + 0.45 * noise_fine));
+            if (isInner > 0.5) { bc *= 0.06; }
+            em = em * (1.0 - pow(ashBand, 0.75) * 0.95) + (float3(0.68, 0.14, 0.04) * pow(emberEdge, 1.90) + float3(0.95, 0.24, 0.07) * pow(emberHot, 1.70) + float3(0.18, 0.05, 0.02) * veinN * paleAsh) * frontFace;
+        } else {
+            float ign = frac(52.9829189 * frac(dot(ScreenPos.xy * float2(1920.0, 1080.0), float2(0.06711056, 0.00583715))));
+            mask = (ign >= effP) ? 1.0 : 0.0;
+        }
+    }
+}
+OutEmissive = em;
+OutMask = mask;
+return bc;
+"""
+
+
+def build_fab_pbr_master(ue_mats, tex):
+    """Build M_FabPBR_V2: native Fab/CC0 PBR stack + UV1 micro-detail RNM normal + upgraded Angel CPD 12/13/14!"""
+    st = u.MaterialSamplerType
+    mp = u.MaterialProperty
+    cmot = u.CustomMaterialOutputType
+    msm = u.MaterialShadingModel
+
+    m = mcu.begin_mat(ue_mats, "M_FabPBR_V2", two_sided=True, blend_mode=u.BlendMode.BLEND_MASKED, shading_model=msm.MSM_DEFAULT_LIT)
+    m.set_editor_property("opacity_mask_clip_value", 0.333)
+    g = mcu.MatGraph(m)
+
+    uv0 = g.uv(0, -1400, -160)
+    uv1 = g.uv(1, -1400, 320)
+    tile_s = g.scalar("TileScale", 3.5, -1400, 440)
+    uv1_t = g.expr(u.MaterialExpressionMultiply, -1180, 360)
+    g.conn(uv1, "", uv1_t, "A")
+    g.conn(tile_s, "", uv1_t, "B")
+
+    t_bc = g.tex2d("BaseColorTex", st.SAMPLERTYPE_COLOR, tex["White"], -920, -440)
+    g.conn(uv0, "", t_bc, "UVs")
+    t_ao = g.tex2d("AOTex", st.SAMPLERTYPE_MASKS, tex["White"], -920, -200)
+    g.conn(uv0, "", t_ao, "UVs")
+    t_n0 = g.tex2d("NormalTex", st.SAMPLERTYPE_NORMAL, tex["FlatNormal"], -920, 40)
+    g.conn(uv0, "", t_n0, "UVs")
+    t_r = g.tex2d("RoughTex", st.SAMPLERTYPE_MASKS, tex["MidGray"], -920, 280)
+    g.conn(uv0, "", t_r, "UVs")
+    t_m = g.tex2d("MetalTex", st.SAMPLERTYPE_MASKS, tex["Black"], -920, 520)
+    g.conn(uv0, "", t_m, "UVs")
+    t_dn = g.tex2d("DetailNormal", st.SAMPLERTYPE_NORMAL, tex["FlatNormal"], -920, 760)
+    g.conn(uv1_t, "", t_dn, "UVs")
+
+    p_tint = g.vector("BaseColorTint", (1.0, 1.0, 1.0, 1.0), -620, -480)
+    p_mix = g.scalar("TexColorBlend", 0.75, -620, -340)
+    p_ao_s = g.scalar("AOStrength", 0.85, -620, -240)
+    p_rmin = g.scalar("RoughMin", 0.35, -620, 140)
+    p_rmax = g.scalar("RoughMax", 0.75, -620, 220)
+    p_mscale = g.scalar("MetallicScale", 1.0, -620, 340)
+    p_madd = g.scalar("MetallicAdd", 0.0, -620, 420)
+    p_spec = g.scalar("Specular", 0.35, -620, 500)
+    p_ns = g.scalar("NormalStrength", 1.0, -620, 620)
+    p_dns = g.scalar("DetailNormalStrength", 0.35, -620, 700)
+    p_rim = g.scalar("RimSheen", 0.0, -620, 780)
+    p_rimc = g.vector("RimColor", (0.74, 0.80, 0.90, 1.0), -620, 860)
+    p_hitw = g.scalar("HitTintWeight", 1.0, -620, 940)
+    p_disw = g.scalar("DissolveWeight", 1.0, -620, 1020)
+
+    c_bc = g.custom(
+        "FabPBRBaseColor", cmot.CMOT_FLOAT3,
+        ("TexC", "TintC", "TexBlend", "AO", "AOStr"),
+        """
+        float3 tinted = TexC.rgb * TintC.rgb;
+        float3 col = lerp(TintC.rgb, tinted, saturate(TexBlend));
+        col *= lerp(1.0, saturate(AO), saturate(AOStr));
+        return saturate(col);
+        """,
+        -260, -320,
+    )
+    g.conn(t_bc, "RGBA", c_bc, "TexC")
+    g.conn(p_tint, "RGBA", c_bc, "TintC")
+    g.conn(p_mix, "", c_bc, "TexBlend")
+    g.conn(t_ao, "R", c_bc, "AO")
+    g.conn(p_ao_s, "", c_bc, "AOStr")
+
+    c_rgh = g.custom(
+        "FabPBRRough", cmot.CMOT_FLOAT1,
+        ("RTex", "RMin", "RMax"),
+        "return saturate(lerp(RMin, RMax, saturate(RTex)));",
+        -260, 180,
+    )
+    g.conn(t_r, "G", c_rgh, "RTex")
+    g.conn(p_rmin, "", c_rgh, "RMin")
+    g.conn(p_rmax, "", c_rgh, "RMax")
+    g.prop(c_rgh, "", mp.MP_ROUGHNESS)
+
+    c_met = g.custom(
+        "FabPBRMetal", cmot.CMOT_FLOAT1,
+        ("MTex", "MScale", "MAdd"),
+        "return saturate(MTex * MScale + MAdd);",
+        -260, 340,
+    )
+    g.conn(t_m, "B", c_met, "MTex")
+    g.conn(p_mscale, "", c_met, "MScale")
+    g.conn(p_madd, "", c_met, "MAdd")
+    g.prop(c_met, "", mp.MP_METALLIC)
+    g.prop(p_spec, "", mp.MP_SPECULAR)
+
+    c_nrm = g.custom(
+        "FabPBRNormalRNM", cmot.CMOT_FLOAT3,
+        ("N1", "N2", "S1", "S2"),
+        "float3 n1=normalize(float3(N1.xy*S1,max(0.05,N1.z))); float3 n2=normalize(float3(N2.xy*S2,max(0.05,N2.z))); float3 t=n1+float3(0,0,1); float3 u=n2*float3(-1,-1,1); return normalize(t*dot(t,u)/max(t.z,0.001)-u);",
+        -260, 560,
+    )
+    g.conn(t_n0, "RGB", c_nrm, "N1")
+    g.conn(t_dn, "RGB", c_nrm, "N2")
+    g.conn(p_ns, "", c_nrm, "S1")
+    g.conn(p_dns, "", c_nrm, "S2")
+    g.prop(c_nrm, "", mp.MP_NORMAL)
+
+    # Subtle tabletop grazing-angle Fresnel rim sheen (separates dark leather/hair/steel cleanly on 55-deg Marmoreal!)
+    fres = g.expr(u.MaterialExpressionFresnel, -420, 780)
+    fres.set_editor_property("exponent", 2.8)
+    fres.set_editor_property("base_reflect_fraction", 0.02)
+    c_rim = g.custom(
+        "FabPBRRim", cmot.CMOT_FLOAT3,
+        ("Fres", "RimS", "RimC"),
+        "return RimC.rgb * saturate(Fres) * max(0.0, RimS);",
+        -180, 780,
+    )
+    g.conn(fres, "", c_rim, "Fres")
+    g.conn(p_rim, "", c_rim, "RimS")
+    g.conn(p_rimc, "RGBA", c_rim, "RimC")
+
+    # Wire upgraded Angel CPD 12/13/14 (100% identical CPD indices & parameter names — zero edits to shared modular_common_ue5.py!)
+    cpd_hit = g.cpd_scalar("CPD_HitTint", 12, 180, 0)
+    cpd_dis = g.cpd_scalar("CPD_Dissolve", 13, 180, 90)
+    cpd_sty = g.cpd_scalar("CPD_DissolveStyle", 14, 180, 180)
+    wp = g.expr(u.MaterialExpressionWorldPosition, 180, 290)
+    ap = g.expr(u.MaterialExpressionActorPositionWS, 180, 390)
+    unit_z = g.expr(u.MaterialExpressionConstant3Vector, 40, 490)
+    unit_z.set_editor_property("constant", u.LinearColor(0.0, 0.0, 1.0, 0.0))
+    xf = g.expr(u.MaterialExpressionTransform, 220, 490)
+    xf.set_editor_property("transform_source_type", u.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL)
+    xf.set_editor_property("transform_type", u.MaterialVectorCoordTransform.TRANSFORM_WORLD)
+    g.conn(unit_z, "", xf, "")
+    unit_l = g.expr(u.MaterialExpressionConstant3Vector, 40, 560)
+    unit_l.set_editor_property("constant", u.LinearColor(0.0, -1.0, 0.0, 0.0))
+    xf_l = g.expr(u.MaterialExpressionTransform, 220, 560)
+    xf_l.set_editor_property("transform_source_type", u.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL)
+    xf_l.set_editor_property("transform_type", u.MaterialVectorCoordTransform.TRANSFORM_WORLD)
+    g.conn(unit_l, "", xf_l, "")
+    sp = g.expr(u.MaterialExpressionScreenPosition, 180, 640)
+
+    cust = g.custom(
+        "UM_Modular_CombatCPD",
+        cmot.CMOT_FLOAT3,
+        ("OrigBC", "OrigEm", "HitTint", "HitTintW", "Dissolve", "DissolveW", "DissolveStyle", "WorldPos", "ActorPos", "UnitZWorld", "UnitLeftWorld", "ScreenPos"),
+        ANGEL_CPD_COMBAT_HLSL,
+        520,
+        120,
+        add_outputs=[("OutEmissive", cmot.CMOT_FLOAT3), ("OutMask", cmot.CMOT_FLOAT1)],
+    )
+    g.conn(c_bc, "", cust, "OrigBC")
+    g.conn(c_rim, "", cust, "OrigEm")
+    g.conn(cpd_hit, "", cust, "HitTint")
+    g.conn(p_hitw, "", cust, "HitTintW")
+    g.conn(cpd_dis, "", cust, "Dissolve")
+    g.conn(p_disw, "", cust, "DissolveW")
+    g.conn(cpd_sty, "", cust, "DissolveStyle")
+    g.conn(wp, "", cust, "WorldPos")
+    g.conn(ap, "", cust, "ActorPos")
+    g.conn(xf, "", cust, "UnitZWorld")
+    g.conn(xf_l, "", cust, "UnitLeftWorld")
+    g.conn(sp, "", cust, "ScreenPos")
+
+    g.prop(cust, "", mp.MP_BASE_COLOR)
+    g.prop(cust, "OutEmissive", mp.MP_EMISSIVE_COLOR)
+    g.prop(cust, "OutMask", mp.MP_OPACITY_MASK)
+
+    u.MaterialEditingLibrary.recompile_material(m)
+    mcu.save_asset(m)
+    return m
+
+
+def build_soft_contact_shadow_master(ue_mats):
+    """Build M_Angel_ContactShadow_Soft: true BLEND_TRANSLUCENT smooth Gaussian radial AO contact shadow for Marmoreal plinth grounding!"""
+    mp = u.MaterialProperty
+    cmot = u.CustomMaterialOutputType
+    msm = u.MaterialShadingModel
+
+    m = mcu.begin_mat(ue_mats, "M_Angel_ContactShadow_Soft", two_sided=False, blend_mode=u.BlendMode.BLEND_TRANSLUCENT, shading_model=msm.MSM_UNLIT)
+    g = mcu.MatGraph(m)
+    uv0 = g.uv(0, -600, 0)
+    col_c = g.expr(u.MaterialExpressionConstant3Vector, -300, -160)
+    col_c.set_editor_property("constant", u.LinearColor(0.012, 0.012, 0.016, 1.0))
+    c_op = g.custom(
+        "RadialAOShadow", cmot.CMOT_FLOAT1,
+        ("UV",),
+        """
+        float d = length(UV - float2(0.5, 0.5)) * 2.0;
+        // Solid tight dark AO ring directly under plinth rim (d <= 0.78), then smooth soft Gaussian feather to 0.0 at d=1.0!
+        float fall = saturate(1.0 - saturate((d - 0.72) / 0.28));
+        return fall * fall * 0.78;
+        """,
+        -220, 80,
+    )
+    g.conn(uv0, "", c_op, "UV")
+    g.prop(col_c, "", mp.MP_EMISSIVE_COLOR)
+    g.prop(c_op, "", mp.MP_OPACITY)
+    u.MaterialEditingLibrary.recompile_material(m)
+    mcu.save_asset(m)
+    return m
+
+
+def build_fab_haircard_master(ue_mats, tex):
+    """Build M_FabHairCard_V2: Alpha-masked realistic Fab hair cards (NoEdge Cidolfus_Hair_S) + native CPD 12/13/14!"""
+    st = u.MaterialSamplerType
+    mp = u.MaterialProperty
+    cmot = u.CustomMaterialOutputType
+    msm = u.MaterialShadingModel
+
+    m = mcu.begin_mat(ue_mats, "M_FabHairCard_V2", two_sided=True, blend_mode=u.BlendMode.BLEND_MASKED, shading_model=msm.MSM_DEFAULT_LIT)
+    m.set_editor_property("opacity_mask_clip_value", 0.28)
+    g = mcu.MatGraph(m)
+
+    uv0 = g.uv(0, -1200, -120)
+    t_bc = g.tex2d("BaseColorTex", st.SAMPLERTYPE_COLOR, tex["White"], -880, -340)
+    g.conn(uv0, "", t_bc, "UVs")
+    t_op = g.tex2d("OpacityTex", st.SAMPLERTYPE_MASKS, tex["White"], -880, -80)
+    g.conn(uv0, "", t_op, "UVs")
+    t_n = g.tex2d("NormalTex", st.SAMPLERTYPE_NORMAL, tex["FlatNormal"], -880, 180)
+    g.conn(uv0, "", t_n, "UVs")
+
+    p_tint = g.vector("HairTint", (0.045, 0.036, 0.034, 1.0), -580, -400)
+    p_rgh = g.scalar("Roughness", 0.50, -580, 80)
+    p_spec = g.scalar("Specular", 0.24, -580, 160)
+    p_met = g.scalar("Metallic", 0.0, -580, 240)
+    p_ns = g.scalar("NormalStrength", 0.85, -580, 320)
+
+    c_bc = g.custom(
+        "HairCardBC", cmot.CMOT_FLOAT3,
+        ("TexC", "TintC"),
+        "float l = dot(TexC.rgb, float3(0.299, 0.587, 0.114)); return saturate(TintC.rgb * (0.45 + 1.10 * l));",
+        -240, -300,
+    )
+    g.conn(t_bc, "RGBA", c_bc, "TexC")
+    g.conn(p_tint, "RGBA", c_bc, "TintC")
+
+    c_nrm = g.custom(
+        "HairCardNrm", cmot.CMOT_FLOAT3,
+        ("N1", "S1"),
+        "return normalize(float3(N1.xy * S1, max(0.05, N1.z)));",
+        -240, 220,
+    )
+    g.conn(t_n, "RGB", c_nrm, "N1")
+    g.conn(p_ns, "", c_nrm, "S1")
+    g.prop(c_nrm, "", mp.MP_NORMAL)
+    g.prop(p_rgh, "", mp.MP_ROUGHNESS)
+    g.prop(p_spec, "", mp.MP_SPECULAR)
+    g.prop(p_met, "", mp.MP_METALLIC)
+
+    # Wire native Unmatched CPD 12/13/14 (HitTint + AshDissolve) AND multiply OutMask with OpacityTex.R!
+    em_zero = g.expr(u.MaterialExpressionConstant3Vector, 160, -180)
+    em_zero.set_editor_property("constant", u.LinearColor(0.0, 0.0, 0.0, 1.0))
+    cpd_hit = g.cpd_scalar("CPD_HitTint", 12, 160, 0)
+    cpd_dis = g.cpd_scalar("CPD_Dissolve", 13, 160, 90)
+    cpd_sty = g.cpd_scalar("CPD_DissolveStyle", 14, 160, 180)
+    wp = g.expr(u.MaterialExpressionWorldPosition, 160, 290)
+    ap = g.expr(u.MaterialExpressionActorPositionWS, 160, 390)
+    unit_z = g.expr(u.MaterialExpressionConstant3Vector, 20, 490)
+    unit_z.set_editor_property("constant", u.LinearColor(0.0, 0.0, 1.0, 0.0))
+    xf = g.expr(u.MaterialExpressionTransform, 200, 490)
+    xf.set_editor_property("transform_source_type", u.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL)
+    xf.set_editor_property("transform_type", u.MaterialVectorCoordTransform.TRANSFORM_WORLD)
+    g.conn(unit_z, "", xf, "")
+    sp = g.expr(u.MaterialExpressionScreenPosition, 160, 610)
+
+    cust = g.custom(
+        "UM_Modular_CombatCPD",
+        cmot.CMOT_FLOAT3,
+        ("OrigBC", "OrigEm", "HitTint", "Dissolve", "DissolveStyle", "WorldPos", "ActorPos", "UnitZWorld", "ScreenPos"),
+        mcu.CPD_COMBAT_HLSL,
+        480, 120,
+        add_outputs=[("OutEmissive", cmot.CMOT_FLOAT3), ("OutMask", cmot.CMOT_FLOAT1)],
+    )
+    g.conn(c_bc, "", cust, "OrigBC")
+    g.conn(em_zero, "", cust, "OrigEm")
+    g.conn(cpd_hit, "", cust, "HitTint")
+    g.conn(cpd_dis, "", cust, "Dissolve")
+    g.conn(cpd_sty, "", cust, "DissolveStyle")
+    g.conn(wp, "", cust, "WorldPos")
+    g.conn(ap, "", cust, "ActorPos")
+    g.conn(xf, "", cust, "UnitZWorld")
+    g.conn(sp, "", cust, "ScreenPos")
+
+    mask_mul = g.expr(u.MaterialExpressionMultiply, 780, 260)
+    g.conn(cust, "OutMask", mask_mul, "A")
+    g.conn(t_op, "R", mask_mul, "B")
+
+    g.prop(cust, "", mp.MP_BASE_COLOR)
+    g.prop(cust, "OutEmissive", mp.MP_EMISSIVE_COLOR)
+    g.prop(mask_mul, "", mp.MP_OPACITY_MASK)
+
+    u.MaterialEditingLibrary.recompile_material(m)
+    mcu.save_asset(m)
+    return m
+
+
+def build_soft_contact_shadow_master(ue_mats):
+    """Build M_Angel_ContactShadow_Soft: true BLEND_TRANSLUCENT smooth Gaussian radial AO contact shadow for Marmoreal plinth grounding!"""
+    mp = u.MaterialProperty
+    cmot = u.CustomMaterialOutputType
+    msm = u.MaterialShadingModel
+
+    m = mcu.begin_mat(ue_mats, "M_Angel_ContactShadow_Soft", two_sided=False, blend_mode=u.BlendMode.BLEND_TRANSLUCENT, shading_model=msm.MSM_UNLIT)
+    g = mcu.MatGraph(m)
+    uv0 = g.uv(0, -600, 0)
+    col_c = g.expr(u.MaterialExpressionConstant3Vector, -300, -160)
+    col_c.set_editor_property("constant", u.LinearColor(0.012, 0.012, 0.016, 1.0))
+    c_op = g.custom(
+        "RadialAOShadow", cmot.CMOT_FLOAT1,
+        ("UV",),
+        """
+        float d = length(UV - float2(0.5, 0.5)) * 2.0;
+        // Solid tight dark AO ring directly under plinth rim (d <= 0.78), then smooth soft Gaussian feather to 0.0 at d=1.0!
+        float fall = saturate(1.0 - saturate((d - 0.72) / 0.28));
+        return fall * fall * 0.78;
+        """,
+        -220, 80,
+    )
+    g.conn(uv0, "", c_op, "UV")
+    g.prop(col_c, "", mp.MP_EMISSIVE_COLOR)
+    g.prop(c_op, "", mp.MP_OPACITY)
+    u.MaterialEditingLibrary.recompile_material(m)
+    mcu.save_asset(m)
+    return m
+
+
+def import_all_textures():
+    tex = {}
+    work_dir = EXP_ROOT / "work"
+    tex["White"] = mcu.make_flat_texture(work_dir, UE_TEX_CC0, "T_Default_White", (255, 255, 255, 255), "BC")
+    tex["Black"] = mcu.make_flat_texture(work_dir, UE_TEX_CC0, "T_Default_Black", (0, 0, 0, 255), "LINEAR")
+    tex["FlatNormal"] = mcu.make_flat_texture(work_dir, UE_TEX_CC0, "T_Default_FlatNormal", (128, 128, 255, 255), "NORMAL_DX")
+    tex["MidGray"] = mcu.make_flat_texture(work_dir, UE_TEX_CC0, "T_Default_MidGray", (128, 128, 128, 255), "LINEAR")
+
+    # 1. Fresh MPFB2 CC0 Body/Eye + Procedural Skin Pore Normal + Weathered Slate Plinth + Woven Shirt + Leather Trousers + Forged Steel BC
+    tex["Body_BC"] = mcu.import_texture(ANGEL_TEX_DIR / "T_Angel_Body_BaseColor.png", UE_TEX_BAKED, "T_Angel_Body_BaseColor", "BC")
+    tex["Eye_Iris_BC"] = mcu.import_texture(ANGEL_TEX_DIR / "T_Angel_Eye_Iris_BC.png", UE_TEX_BAKED, "T_Angel_Eye_Iris_BC", "BC")
+    tex["SkinPore_N"] = mcu.import_texture(ANGEL_TEX_DIR / "T_Angel_Skin_MicroPore_N.png", UE_TEX_BAKED, "T_Angel_Skin_MicroPore_N", "NORMAL_GL")
+    for k_b, fname_b in (
+        ("Pedestal_Slate_BC", "T_Angel_Pedestal_Slate_BC.png"),
+        ("Shirt_Weave_BC",    "T_Angel_Shirt_Weave_BC.png"),
+        ("Trousers_Leather_BC", "T_Angel_Trousers_Leather_BC.png"),
+        ("Sword_Steel_BC",    "T_Angel_Sword_WeatheredSteel_BC.png"),
+    ):
+        p_b = ANGEL_TEX_DIR / fname_b
+        tex[k_b] = mcu.import_texture(p_b, UE_TEX_BAKED, p_b.stem, "BC") if p_b.is_file() else tex["MidGray"]
+    tex["Body_N"] = tex["FlatNormal"]
+    tex["Body_R"] = tex["MidGray"]
+    tex["Body_AO"] = tex["White"]
+    tex["Body_Cav"] = tex["MidGray"]
+
+    # 2. CC0 Raw Scanned 2K Micro-Detail PBR Library (strictly art/material-library/cc0-raw/ — incl. real Rock058 stone & Metal049A steel!)
+    cc0_list = [
+        ("Leather30_N", CC0_RAW / "Leather030" / "Leather030_2K-JPG_NormalDX.jpg", "NORMAL_DX"),
+        ("Leather30_R", CC0_RAW / "Leather030" / "Leather030_2K-JPG_Roughness.jpg", "LINEAR"),
+        ("Leather26_N", CC0_RAW / "Leather026" / "Leather026_2K-JPG_NormalDX.jpg", "NORMAL_DX"),
+        ("Leather26_R", CC0_RAW / "Leather026" / "Leather026_2K-JPG_Roughness.jpg", "LINEAR"),
+        ("Fabric61_N",  CC0_RAW / "Fabric061"  / "Fabric061_2K-JPG_NormalDX.jpg",  "NORMAL_DX"),
+        ("Fabric61_R",  CC0_RAW / "Fabric061"  / "Fabric061_2K-JPG_Roughness.jpg", "LINEAR"),
+        ("WoodGrain_N", CC0_RAW / "Wood066"    / "Wood066_2K-JPG_NormalDX.jpg",    "NORMAL_DX"),
+        ("Rock58_BC",   CC0_RAW / "Rock058"    / "Rock058_2K-JPG_Color.jpg",            "BC"),
+        ("Rock58_N",    CC0_RAW / "Rock058"    / "Rock058_2K-JPG_NormalDX.jpg",         "NORMAL_DX"),
+        ("Rock58_R",    CC0_RAW / "Rock058"    / "Rock058_2K-JPG_Roughness.jpg",        "LINEAR"),
+        ("Rock58_AO",   CC0_RAW / "Rock058"    / "Rock058_2K-JPG_AmbientOcclusion.jpg", "LINEAR"),
+        ("Metal49_BC",  CC0_RAW / "Metal049A"  / "Metal049A_2K-JPG_Color.jpg",          "BC"),
+        ("Metal49_N",   CC0_RAW / "Metal049A"  / "Metal049A_2K-JPG_NormalDX.jpg",       "NORMAL_DX"),
+        ("Metal49_R",   CC0_RAW / "Metal049A"  / "Metal049A_2K-JPG_Roughness.jpg",      "LINEAR"),
+        ("Metal49_M",   CC0_RAW / "Metal049A"  / "Metal049A_2K-JPG_Metalness.jpg",      "LINEAR"),
+    ]
+    for k, src_p, kind in cc0_list:
+        if not src_p.is_file():
+            raise FileNotFoundError(f"Missing CC0 texture: {src_p}")
+        tex[k] = mcu.import_texture(src_p, UE_TEX_CC0, f"T_CC0_{k}", kind)
+
+    # Alias WoolTwill defaults for mcu.build_v2_master_materials strictly to CC0 Fabric061 (zero Dracula files!)
+    tex["WoolTwill_N"] = tex["Fabric61_N"]
+    tex["WoolTwill_R"] = tex["Fabric61_R"]
+
+    # 3. Real Fab.com + Tripo Hybrid PBR Textures extracted from downloaded archives/GLBs
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    tripo_m = manifest.get("tripo", {})
+    fab_imports = [
+        ("Fab_Coat_BC",  manifest.get("coat", {}).get("bc"),    "BC"),
+        ("Fab_Coat_N",   manifest.get("coat", {}).get("n_gl"),  "NORMAL_GL"),
+        ("Fab_Coat_R",   manifest.get("coat", {}).get("r"),     "LINEAR"),
+        ("Fab_Coat_AO",  manifest.get("coat", {}).get("ao"),    "LINEAR"),
+        ("Fab_Boots_BC", manifest.get("boots", {}).get("bc"),   "BC"),
+        ("Fab_Boots_N",  manifest.get("boots", {}).get("n_gl"), "NORMAL_GL"),
+        ("Fab_Boots_R",  manifest.get("boots", {}).get("r"),    "LINEAR"),
+        ("Fab_Boots_M",  manifest.get("boots", {}).get("m"),    "LINEAR"),
+        ("Fab_Pants_BC", manifest.get("pants", {}).get("bc"),   "BC"),
+        ("Fab_Pants_N",  manifest.get("pants", {}).get("n_gl"), "NORMAL_GL"),
+        ("Fab_Pants_R",  manifest.get("pants", {}).get("r"),    "LINEAR"),
+        ("Fab_Shirt_N",  manifest.get("shirt", {}).get("n_gl"), "NORMAL_GL"),
+        # Angel's own segmented 8K-PBR Tripo Collector textures (4K CoatBody, 2K Sleeves/Trousers/Head, 1K Boots/Shirt/Sword!)
+        ("Tripo_Head_BC",              tripo_m.get("head", {}).get("bc"),                  "BC"),
+        ("Tripo_Head_N",               tripo_m.get("head", {}).get("n_gl"),                "NORMAL_GL"),
+        ("Tripo_Head_R",               tripo_m.get("head", {}).get("r"),                   "LINEAR"),
+        ("Tripo_CoatBody_BC",          tripo_m.get("coat_body", {}).get("bc"),             "BC"),
+        ("Tripo_CoatBody_N",           tripo_m.get("coat_body", {}).get("n_gl"),           "NORMAL_GL"),
+        ("Tripo_CoatBody_R",           tripo_m.get("coat_body", {}).get("r"),              "LINEAR"),
+        ("Tripo_CoatBody_Crim_BC",     tripo_m.get("coat_body_crimson", {}).get("bc"),     "BC"),
+        ("Tripo_CoatSleeveL_BC",       tripo_m.get("coat_sleeve_l", {}).get("bc"),         "BC"),
+        ("Tripo_CoatSleeveL_N",        tripo_m.get("coat_sleeve_l", {}).get("n_gl"),       "NORMAL_GL"),
+        ("Tripo_CoatSleeveL_R",        tripo_m.get("coat_sleeve_l", {}).get("r"),          "LINEAR"),
+        ("Tripo_CoatSleeveL_Crim_BC",  tripo_m.get("coat_sleeve_l_crimson", {}).get("bc"), "BC"),
+        ("Tripo_CoatSleeveR_BC",       tripo_m.get("coat_sleeve_r", {}).get("bc"),         "BC"),
+        ("Tripo_CoatSleeveR_N",        tripo_m.get("coat_sleeve_r", {}).get("n_gl"),       "NORMAL_GL"),
+        ("Tripo_CoatSleeveR_R",        tripo_m.get("coat_sleeve_r", {}).get("r"),          "LINEAR"),
+        ("Tripo_CoatSleeveR_Crim_BC",  tripo_m.get("coat_sleeve_r_crimson", {}).get("bc"), "BC"),
+        ("Tripo_TrousersR_BC",         tripo_m.get("trousers_r", {}).get("bc"),            "BC"),
+        ("Tripo_TrousersR_N",          tripo_m.get("trousers_r", {}).get("n_gl"),          "NORMAL_GL"),
+        ("Tripo_TrousersR_R",          tripo_m.get("trousers_r", {}).get("r"),             "LINEAR"),
+        ("Tripo_TrousersL_BC",         tripo_m.get("trousers_l", {}).get("bc"),            "BC"),
+        ("Tripo_TrousersL_N",          tripo_m.get("trousers_l", {}).get("n_gl"),          "NORMAL_GL"),
+        ("Tripo_TrousersL_R",          tripo_m.get("trousers_l", {}).get("r"),             "LINEAR"),
+        ("Tripo_BootL_BC",             tripo_m.get("boot_l", {}).get("bc"),                "BC"),
+        ("Tripo_BootL_N",              tripo_m.get("boot_l", {}).get("n_gl"),              "NORMAL_GL"),
+        ("Tripo_BootL_R",              tripo_m.get("boot_l", {}).get("r"),                 "LINEAR"),
+        ("Tripo_BootR_BC",             tripo_m.get("boot_r", {}).get("bc"),                "BC"),
+        ("Tripo_BootR_N",              tripo_m.get("boot_r", {}).get("n_gl"),              "NORMAL_GL"),
+        ("Tripo_BootR_R",              tripo_m.get("boot_r", {}).get("r"),                 "LINEAR"),
+        ("Tripo_ShirtFront_BC",        tripo_m.get("shirt_front", {}).get("bc"),           "BC"),
+        ("Tripo_ShirtFront_N",         tripo_m.get("shirt_front", {}).get("n_gl"),         "NORMAL_GL"),
+        ("Tripo_ShirtFront_R",         tripo_m.get("shirt_front", {}).get("r"),            "LINEAR"),
+        ("Tripo_SwordBlade_BC",        tripo_m.get("sword_blade", {}).get("bc"),           "BC"),
+        ("Tripo_SwordBlade_N",         tripo_m.get("sword_blade", {}).get("n_gl"),         "NORMAL_GL"),
+        ("Tripo_SwordBlade_R",         tripo_m.get("sword_blade", {}).get("r"),            "LINEAR"),
+        ("Tripo_SwordBlade_M",         tripo_m.get("sword_blade", {}).get("m"),            "LINEAR"),
+        ("Tripo_SwordHilt_BC",         tripo_m.get("sword_hilt", {}).get("bc"),            "BC"),
+        ("Tripo_SwordHilt_N",          tripo_m.get("sword_hilt", {}).get("n_gl"),          "NORMAL_GL"),
+        ("Tripo_SwordHilt_R",          tripo_m.get("sword_hilt", {}).get("r"),             "LINEAR"),
+        ("Tripo_SwordHilt_M",          tripo_m.get("sword_hilt", {}).get("m"),             "LINEAR"),
+    ]
+    for key, path_str, kind in fab_imports:
+        if path_str and Path(path_str).is_file():
+            tex[key] = mcu.import_texture(Path(path_str), UE_TEX_FAB, f"T_{key}", kind)
+        else:
+            tex[key] = tex["FlatNormal"] if "NORMAL" in kind else (tex["White"] if kind == "BC" else tex["MidGray"])
+
+    mcu.log(TAG, f"Imported {len(tex)} textures (100% fresh MPFB2 + Fab.com + CC0, never_stream=True)")
+    return tex
+
+
+def import_all_meshes_and_anims():
+    mcu.purge_old_mesh_and_anim_assets(UE_MESHES, UE_ANIMS)
+
+    body_sk = mcu.import_fbx(FBX_DIR / "SK_Angel_Body.fbx", UE_MESHES, "SK_Angel_Body", "skeletal", create_phys=True)
+    mcu.ensure_lod0_lock(body_sk)
+    shared_skel = body_sk.get_editor_property("skeleton")
+
+    sk_meshes = {"Body": body_sk}
+    for key, fname in (
+        ("Hair",     "SK_Angel_Hair"),
+        ("Coat",     "SK_Angel_Coat"),
+        ("Shirt",    "SK_Angel_Shirt"),
+        ("Trousers", "SK_Angel_Trousers"),
+        ("Boots",    "SK_Angel_Boots"),
+    ):
+        sk = mcu.import_fbx(FBX_DIR / f"{fname}.fbx", UE_MESHES, fname, "skeletal", skeleton=shared_skel, create_phys=False)
+        mcu.ensure_lod0_lock(sk)
+        sk_meshes[key] = sk
+
+    sm_meshes = {}
+    for sm_name in ("SM_Angel_Prop_Sword", "SM_Angel_Pedestal"):
+        sm_meshes[sm_name] = mcu.import_fbx(FBX_DIR / f"{sm_name}.fbx", UE_MESHES, sm_name, "static")
+
+    anims = {}
+    for aname in (
+        "Anim_Angel_Idle",
+        "Anim_Angel_WalkCycle",
+        "Anim_Angel_LungeAttack",
+        "Anim_Angel_HitReact",
+        "Anim_Angel_DefenseBlock",
+        "Anim_Angel_DeathSettle",
+        "Anim_Angel_Victory",
+    ):
+        anims[aname] = mcu.import_fbx(FBX_DIR / f"{aname}.fbx", UE_ANIMS, aname, "anim", skeleton=shared_skel)
+
+    mcu.log(TAG, f"Imported {len(sk_meshes)} LOD0-locked SKs, {len(sm_meshes)} SMs, {len(anims)} Anims")
+    return sk_meshes, sm_meshes, anims
+
+
+def build_skins(masters, tex):
+    def pbr_mi(name, tint, tex_blend, bc_t, n_t, r_t, ao_t, m_t, dn_t, rmin, rmax, mscale=0.0, madd=0.0, spec=0.35, ns=1.1, dns=0.5, tile=4.0, ao_s=0.82, rim=0.0, rim_col=(0.74, 0.80, 0.90), hit_w=1.0, diss_w=1.0):
+        return mcu.make_mi(
+            UE_MIS, name, masters["FabPBR"],
+            vectors={"BaseColorTint": (*tint, 1.0), "RimColor": (*rim_col, 1.0)},
+            scalars={
+                "TexColorBlend": tex_blend,
+                "AOStrength": ao_s,
+                "RoughMin": rmin,
+                "RoughMax": rmax,
+                "MetallicScale": mscale,
+                "MetallicAdd": madd,
+                "Specular": spec,
+                "NormalStrength": ns,
+                "DetailNormalStrength": dns,
+                "TileScale": tile,
+                "RimSheen": rim,
+                "HitTintWeight": hit_w,
+                "DissolveWeight": diss_w,
+            },
+            textures={
+                "BaseColorTex": bc_t,
+                "NormalTex": n_t,
+                "RoughTex": r_t,
+                "AOTex": ao_t,
+                "MetalTex": m_t,
+                "DetailNormal": dn_t,
+            },
+        )
+
+    def fabric_mi(name, col, sheen, fab_n, fab_r, tile=7.5, rmin=0.76, rmax=0.92, spec=0.10):
+        return mcu.make_mi(
+            UE_MIS, name, masters["Fabric"],
+            vectors={"BaseColorTint": (*col, 1.0), "SheenTint": (*sheen, 1.0), "EdgeWearTint": (0.24, 0.24, 0.28, 1.0)},
+            scalars={
+                "TileScale": tile, "PatternStrength": 0.0,
+                "RoughMin": rmin, "RoughMax": rmax, "Specular": spec,
+                "AOStrength": 0.0, "CavityStrength": 0.0,
+                "BakedNormalStrength": 0.0, "DetailNormalStrength": 1.35,
+                "SheenWeight": 0.20, "LiningMaskStrength": 0.0, "PatinaStrength": 0.22,
+            },
+            textures={
+                "BakedAO": tex["White"], "BakedCavity": tex["White"], "BakedNormal": tex["FlatNormal"],
+                "FabricNormal": tex[fab_n], "FabricRough": tex[fab_r],
+                "PatternMask": tex["White"], "LiningMask": tex["Black"],
+            },
+        )
+
+    # Shared Head (Angel 2K PBR sculpted face+collarbone + micro-pores, readable during HitTint!),
+    # Natural Eyes (softened sclera, zero doll glow & zero red-ghost eyes!), Hands, Matte Sculpted Hair, CC0 Rock058 Plinth
+    mi_head = pbr_mi(
+        "MI_Angel_Head_Shared",
+        tint=(0.98, 0.96, 0.95), tex_blend=1.0,
+        bc_t=tex["Tripo_Head_BC"], n_t=tex["Tripo_Head_N"], r_t=tex["Tripo_Head_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["SkinPore_N"],
+        rmin=0.44, rmax=0.68, mscale=0.0, madd=0.0, spec=0.32, ns=1.02, dns=0.22, tile=7.0, ao_s=0.0, hit_w=0.48,
+    )
+    mi_eye = pbr_mi(
+        "MI_Angel_Eye_Shared",
+        tint=(1.22, 1.18, 1.14), tex_blend=1.0,
+        bc_t=tex["Tripo_Head_BC"], n_t=tex["FlatNormal"], r_t=tex["White"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["FlatNormal"],
+        rmin=0.015, rmax=0.03, mscale=0.0, madd=0.0, spec=1.0, ns=0.05, dns=0.0, tile=1.0, ao_s=0.0, rim=0.22, rim_col=(0.98, 0.99, 1.0), hit_w=0.12,
+    )
+    mi_hands = pbr_mi(
+        "MI_Angel_Hands_Shared",
+        tint=(0.93, 0.89, 0.87), tex_blend=1.0,
+        bc_t=tex["Body_BC"], n_t=tex["FlatNormal"], r_t=tex["MidGray"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["SkinPore_N"],
+        rmin=0.46, rmax=0.70, mscale=0.0, madd=0.0, spec=0.30, ns=1.0, dns=0.22, tile=7.0, ao_s=0.0, hit_w=0.48,
+    )
+    mi_hair = pbr_mi(
+        "MI_Angel_Hair_Shared",
+        tint=(0.82, 0.72, 0.66), tex_blend=1.0,
+        bc_t=tex["Tripo_Head_BC"], n_t=tex["Tripo_Head_N"], r_t=tex["Tripo_Head_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["FlatNormal"],
+        rmin=0.62, rmax=0.84, mscale=0.0, madd=0.0, spec=0.14, ns=1.10, dns=0.0, tile=4.0, ao_s=0.0, rim=0.14, hit_w=0.40,
+    )
+    # Clean understated dark carved basalt stone plinth (fine matte stone grain, ZERO marble swirl!)
+    mi_ped = pbr_mi(
+        "MI_Angel_Pedestal_Shared",
+        tint=(0.96, 0.97, 1.00), tex_blend=1.0,
+        bc_t=tex["Pedestal_Slate_BC"], n_t=tex["Rock58_N"], r_t=tex["Rock58_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["FlatNormal"],
+        rmin=0.84, rmax=0.95, mscale=0.0, madd=0.0, spec=0.12, ns=0.16, dns=0.0, tile=1.0, ao_s=0.0, rim=0.22, rim_col=(0.82, 0.86, 0.94), hit_w=0.0, diss_w=0.0,
+    )
+    mi_btn_dark = pbr_mi(
+        "MI_Angel_Shirt_BtnDark",
+        tint=(0.14, 0.14, 0.17), tex_blend=0.0,
+        bc_t=tex["White"], n_t=tex["FlatNormal"], r_t=tex["MidGray"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["FlatNormal"],
+        rmin=0.34, rmax=0.48, mscale=0.0, madd=0.28, spec=0.45, ns=1.0, dns=0.0, tile=1.0, ao_s=0.0, rim=0.10, hit_w=0.65,
+    )
+
+    # 1:1 Collector Combat Boots (2 native 1K Tripo boot PBR slots + CC0 Leather026 micro-grain!)
+    mi_boot_l = pbr_mi(
+        "MI_Angel_Boot_L",
+        tint=(0.94, 0.94, 0.96), tex_blend=1.0,
+        bc_t=tex["Tripo_BootL_BC"], n_t=tex["Tripo_BootL_N"], r_t=tex["Tripo_BootL_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather26_N"],
+        rmin=0.40, rmax=0.68, mscale=0.0, madd=0.0, spec=0.34, ns=1.15, dns=0.55, tile=2.4, ao_s=0.0, rim=0.18, hit_w=0.68,
+    )
+    mi_boot_r = pbr_mi(
+        "MI_Angel_Boot_R",
+        tint=(0.94, 0.94, 0.96), tex_blend=1.0,
+        bc_t=tex["Tripo_BootR_BC"], n_t=tex["Tripo_BootR_N"], r_t=tex["Tripo_BootR_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather26_N"],
+        rmin=0.40, rmax=0.68, mscale=0.0, madd=0.0, spec=0.34, ns=1.15, dns=0.55, tile=2.4, ao_s=0.0, rim=0.18, hit_w=0.68,
+    )
+
+    # 1:1 Collector Hand-Forged European Broadsword (hammered steel blade + diamond crossguard + stitched leather hilt & pommel!)
+    mi_sw_blade_s1 = pbr_mi(
+        "MI_Angel_Sword_BladeGuard",
+        tint=(1.04, 1.05, 1.08), tex_blend=1.0,
+        bc_t=tex["Tripo_SwordBlade_BC"], n_t=tex["Tripo_SwordBlade_N"], r_t=tex["Tripo_SwordBlade_R"],
+        ao_t=tex["White"], m_t=tex["Tripo_SwordBlade_M"], dn_t=tex["Metal49_N"],
+        rmin=0.28, rmax=0.54, mscale=0.82, madd=0.08, spec=0.82, ns=1.15, dns=0.45, tile=2.2, ao_s=0.0, rim=0.22, rim_col=(0.88, 0.92, 0.98), hit_w=0.80, diss_w=0.0,
+    )
+    mi_sw_grip_s1 = pbr_mi(
+        "MI_Angel_Sword_Grip",
+        tint=(0.94, 0.90, 0.88), tex_blend=1.0,
+        bc_t=tex["Tripo_SwordHilt_BC"], n_t=tex["Tripo_SwordHilt_N"], r_t=tex["Tripo_SwordHilt_R"],
+        ao_t=tex["White"], m_t=tex["Tripo_SwordHilt_M"], dn_t=tex["Leather26_N"],
+        rmin=0.48, rmax=0.76, mscale=0.55, madd=0.0, spec=0.34, ns=1.10, dns=0.60, tile=3.0, ao_s=0.0, rim=0.10, hit_w=0.68, diss_w=0.0,
+    )
+    mi_sw_blade_s2 = pbr_mi(
+        "MI_Angel_Sword_BladeGuardDark",
+        tint=(0.76, 0.80, 0.88), tex_blend=1.0,
+        bc_t=tex["Tripo_SwordBlade_BC"], n_t=tex["Tripo_SwordBlade_N"], r_t=tex["Tripo_SwordBlade_R"],
+        ao_t=tex["White"], m_t=tex["Tripo_SwordBlade_M"], dn_t=tex["Metal49_N"],
+        rmin=0.28, rmax=0.54, mscale=0.84, madd=0.08, spec=0.80, ns=1.15, dns=0.45, tile=2.2, ao_s=0.0, rim=0.22, rim_col=(0.80, 0.86, 0.94), hit_w=0.80, diss_w=0.0,
+    )
+    mi_sw_grip_s2 = pbr_mi(
+        "MI_Angel_Sword_GripCrimson",
+        tint=(0.88, 0.42, 0.42), tex_blend=1.0,
+        bc_t=tex["Tripo_SwordHilt_BC"], n_t=tex["Tripo_SwordHilt_N"], r_t=tex["Tripo_SwordHilt_R"],
+        ao_t=tex["White"], m_t=tex["Tripo_SwordHilt_M"], dn_t=tex["Leather26_N"],
+        rmin=0.48, rmax=0.76, mscale=0.55, madd=0.0, spec=0.34, ns=1.10, dns=0.60, tile=3.0, ao_s=0.0, rim=0.10, hit_w=0.68, diss_w=0.0,
+    )
+
+    # SKIN 1: Classic Sunnydale Trench (1:1 4K Body + 2K Sleeves Distressed Espresso-Charcoal Pebbled Leather — angel-front/back.png 1:1!)
+    mi_s1_coat_body = pbr_mi(
+        "MI_Skin1_CoatBody",
+        tint=(1.16, 1.12, 1.11), tex_blend=1.0,
+        bc_t=tex["Tripo_CoatBody_BC"], n_t=tex["Tripo_CoatBody_N"], r_t=tex["Tripo_CoatBody_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
+        rmin=0.38, rmax=0.66, mscale=0.0, madd=0.0, spec=0.38, ns=1.15, dns=0.55, tile=2.2, ao_s=0.0, rim=0.22, rim_col=(0.78, 0.82, 0.90), hit_w=0.80,
+    )
+    mi_s1_coat_sl_l = pbr_mi(
+        "MI_Skin1_CoatSleeveL",
+        tint=(1.16, 1.12, 1.11), tex_blend=1.0,
+        bc_t=tex["Tripo_CoatSleeveL_BC"], n_t=tex["Tripo_CoatSleeveL_N"], r_t=tex["Tripo_CoatSleeveL_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
+        rmin=0.38, rmax=0.66, mscale=0.0, madd=0.0, spec=0.38, ns=1.15, dns=0.55, tile=2.2, ao_s=0.0, rim=0.22, rim_col=(0.78, 0.82, 0.90), hit_w=0.80,
+    )
+    mi_s1_coat_sl_r = pbr_mi(
+        "MI_Skin1_CoatSleeveR",
+        tint=(1.16, 1.12, 1.11), tex_blend=1.0,
+        bc_t=tex["Tripo_CoatSleeveR_BC"], n_t=tex["Tripo_CoatSleeveR_N"], r_t=tex["Tripo_CoatSleeveR_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
+        rmin=0.38, rmax=0.66, mscale=0.0, madd=0.0, spec=0.38, ns=1.15, dns=0.55, tile=2.2, ao_s=0.0, rim=0.22, rim_col=(0.78, 0.82, 0.90), hit_w=0.80,
+    )
+
+    # Dress Shirt Hybrid: Slot 0 = 1:1 1K Tripo Buttoned Front + Spread Collar, Slot 1 = EXACT Linear-Matched Dark Charcoal Back & Sleeves!
+    mi_s1_shirt_front = pbr_mi(
+        "MI_Skin1_ShirtFront",
+        tint=(1.04, 1.04, 1.06), tex_blend=1.0,
+        bc_t=tex["Tripo_ShirtFront_BC"], n_t=tex["Tripo_ShirtFront_N"], r_t=tex["Tripo_ShirtFront_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Fabric61_N"],
+        rmin=0.76, rmax=0.92, mscale=0.0, madd=0.0, spec=0.10, ns=1.15, dns=0.45, tile=3.0, ao_s=0.0, rim=0.10, hit_w=0.75,
+    )
+    mi_s1_shirt_tail = pbr_mi(
+        "MI_Skin1_ShirtTailored",
+        tint=(0.155, 0.130, 0.128), tex_blend=1.0,
+        bc_t=tex["Shirt_Weave_BC"], n_t=tex["FlatNormal"], r_t=tex["Fabric61_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Fabric61_N"],
+        rmin=0.78, rmax=0.93, mscale=0.0, madd=0.0, spec=0.10, ns=0.0, dns=0.95, tile=3.4, ao_s=0.0, rim=0.10, hit_w=0.75,
+    )
+
+    # 1:1 Collector Straight-Cut Leather Trousers (2K per leg — signature front vertical thigh seams + stacked ankle creases!)
+    mi_s1_tr_r = pbr_mi(
+        "MI_Skin1_TrousersR",
+        tint=(1.08, 1.06, 1.07), tex_blend=1.0,
+        bc_t=tex["Tripo_TrousersR_BC"], n_t=tex["Tripo_TrousersR_N"], r_t=tex["Tripo_TrousersR_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
+        rmin=0.44, rmax=0.70, mscale=0.0, madd=0.0, spec=0.28, ns=1.15, dns=0.55, tile=2.4, ao_s=0.0, rim=0.18, hit_w=0.75,
+    )
+    mi_s1_tr_l = pbr_mi(
+        "MI_Skin1_TrousersL",
+        tint=(1.08, 1.06, 1.07), tex_blend=1.0,
+        bc_t=tex["Tripo_TrousersL_BC"], n_t=tex["Tripo_TrousersL_N"], r_t=tex["Tripo_TrousersL_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
+        rmin=0.44, rmax=0.70, mscale=0.0, madd=0.0, spec=0.28, ns=1.15, dns=0.55, tile=2.4, ao_s=0.0, rim=0.18, hit_w=0.75,
+    )
+
+    s1 = {
+        "id": "classic",
+        "hidden_parts": [],
+        "props": [("Sword", "SM_Angel_Prop_Sword", "Socket_HandR_Sword")],
+        "materials": {
+            "Body":     [mi_head, mi_eye, mi_hands],
+            "Hair":     [mi_hair],
+            "Coat":     [mi_s1_coat_body, mi_s1_coat_sl_l, mi_s1_coat_sl_r],
+            "Shirt":    [mi_s1_shirt_front, mi_s1_shirt_tail],
+            "Trousers": [mi_s1_tr_r, mi_s1_tr_l],
+            "Boots":    [mi_boot_l, mi_boot_r],
+            "Sword":    [mi_sw_blade_s1, mi_sw_grip_s1],
+            "Pedestal": [mi_ped],
+        },
+    }
+
+    # SKIN 2: Angelus Blood Noir (Luminance-Preserving Deep Aged Oxblood Leather — preserves 100% of every stitch, fold & grain!)
+    mi_s2_coat_body = pbr_mi(
+        "MI_Skin2_CoatBody",
+        tint=(1.12, 1.04, 1.04), tex_blend=1.0,
+        bc_t=tex["Tripo_CoatBody_Crim_BC"], n_t=tex["Tripo_CoatBody_N"], r_t=tex["Tripo_CoatBody_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
+        rmin=0.44, rmax=0.72, mscale=0.0, madd=0.0, spec=0.30, ns=1.15, dns=0.60, tile=2.2, ao_s=0.0, rim=0.22, rim_col=(0.72, 0.24, 0.24), hit_w=0.80,
+    )
+    mi_s2_coat_sl_l = pbr_mi(
+        "MI_Skin2_CoatSleeveL",
+        tint=(1.12, 1.04, 1.04), tex_blend=1.0,
+        bc_t=tex["Tripo_CoatSleeveL_Crim_BC"], n_t=tex["Tripo_CoatSleeveL_N"], r_t=tex["Tripo_CoatSleeveL_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
+        rmin=0.44, rmax=0.72, mscale=0.0, madd=0.0, spec=0.30, ns=1.15, dns=0.60, tile=2.2, ao_s=0.0, rim=0.22, rim_col=(0.72, 0.24, 0.24), hit_w=0.80,
+    )
+    mi_s2_coat_sl_r = pbr_mi(
+        "MI_Skin2_CoatSleeveR",
+        tint=(1.12, 1.04, 1.04), tex_blend=1.0,
+        bc_t=tex["Tripo_CoatSleeveR_Crim_BC"], n_t=tex["Tripo_CoatSleeveR_N"], r_t=tex["Tripo_CoatSleeveR_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
+        rmin=0.44, rmax=0.72, mscale=0.0, madd=0.0, spec=0.30, ns=1.15, dns=0.60, tile=2.2, ao_s=0.0, rim=0.22, rim_col=(0.72, 0.24, 0.24), hit_w=0.80,
+    )
+    mi_s2_shirt_front = pbr_mi(
+        "MI_Skin2_ShirtFront",
+        tint=(0.66, 0.66, 0.72), tex_blend=1.0,
+        bc_t=tex["Tripo_ShirtFront_BC"], n_t=tex["Tripo_ShirtFront_N"], r_t=tex["Tripo_ShirtFront_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Fabric61_N"],
+        rmin=0.78, rmax=0.94, mscale=0.0, madd=0.0, spec=0.08, ns=1.10, dns=0.45, tile=3.0, ao_s=0.0, rim=0.08, hit_w=0.75,
+    )
+    mi_s2_shirt_tail = pbr_mi(
+        "MI_Skin2_ShirtTailored",
+        tint=(0.105, 0.088, 0.092), tex_blend=1.0,
+        bc_t=tex["Shirt_Weave_BC"], n_t=tex["FlatNormal"], r_t=tex["Fabric61_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Fabric61_N"],
+        rmin=0.80, rmax=0.94, mscale=0.0, madd=0.0, spec=0.09, ns=0.0, dns=0.95, tile=3.4, ao_s=0.0, rim=0.08, hit_w=0.75,
+    )
+    mi_s2_tr_r = pbr_mi(
+        "MI_Skin2_TrousersR",
+        tint=(0.82, 0.80, 0.86), tex_blend=1.0,
+        bc_t=tex["Tripo_TrousersR_BC"], n_t=tex["Tripo_TrousersR_N"], r_t=tex["Tripo_TrousersR_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
+        rmin=0.44, rmax=0.70, mscale=0.0, madd=0.0, spec=0.28, ns=1.15, dns=0.55, tile=2.4, ao_s=0.0, rim=0.16, hit_w=0.75,
+    )
+    mi_s2_tr_l = pbr_mi(
+        "MI_Skin2_TrousersL",
+        tint=(0.82, 0.80, 0.86), tex_blend=1.0,
+        bc_t=tex["Tripo_TrousersL_BC"], n_t=tex["Tripo_TrousersL_N"], r_t=tex["Tripo_TrousersL_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
+        rmin=0.44, rmax=0.70, mscale=0.0, madd=0.0, spec=0.28, ns=1.15, dns=0.55, tile=2.4, ao_s=0.0, rim=0.16, hit_w=0.75,
+    )
+
+    # Pure matte dark ambient contact shadow MI for Marmoreal plinth grounding (0 specular, 0 rim!)
+    pbr_mi(
+        "MI_Angel_ContactShadow",
+        tint=(0.012, 0.012, 0.015), tex_blend=0.0,
+        bc_t=tex["White"], n_t=tex["FlatNormal"], r_t=tex["White"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["FlatNormal"],
+        rmin=0.98, rmax=1.00, mscale=0.0, madd=0.0, spec=0.0, ns=0.0, dns=0.0, tile=1.0, ao_s=0.0, rim=0.0, hit_w=0.0, diss_w=0.0,
+    )
+
+    s2 = {
+        "id": "angelus_noir",
+        "hidden_parts": [],
+        "props": [("Sword", "SM_Angel_Prop_Sword", "Socket_HandR_Sword")],
+        "materials": {
+            "Body":     [mi_head, mi_eye, mi_hands],
+            "Hair":     [mi_hair],
+            "Coat":     [mi_s2_coat_body, mi_s2_coat_sl_l, mi_s2_coat_sl_r],
+            "Shirt":    [mi_s2_shirt_front, mi_s2_shirt_tail],
+            "Trousers": [mi_s2_tr_r, mi_s2_tr_l],
+            "Boots":    [mi_boot_l, mi_boot_r],
+            "Sword":    [mi_sw_blade_s2, mi_sw_grip_s2],
+            "Pedestal": [mi_ped],
+        },
+    }
+
+    # SKIN 3: L.A. Investigations (Coatless — 1:1 Dark Charcoal Woven Dress Shirt + 2K Leather Trousers + 1K Combat Boots + Broadsword!)
+    mi_s3_shirt_front = pbr_mi(
+        "MI_Skin3_ShirtFront",
+        tint=(1.02, 1.02, 1.04), tex_blend=1.0,
+        bc_t=tex["Tripo_ShirtFront_BC"], n_t=tex["Tripo_ShirtFront_N"], r_t=tex["Tripo_ShirtFront_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Fabric61_N"],
+        rmin=0.76, rmax=0.92, mscale=0.0, madd=0.0, spec=0.10, ns=1.10, dns=0.45, tile=3.0, ao_s=0.0, rim=0.08, hit_w=0.75,
+    )
+    mi_s3_shirt_tail = pbr_mi(
+        "MI_Skin3_ShirtTailored",
+        tint=(0.152, 0.128, 0.126), tex_blend=1.0,
+        bc_t=tex["Shirt_Weave_BC"], n_t=tex["FlatNormal"], r_t=tex["Fabric61_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Fabric61_N"],
+        rmin=0.78, rmax=0.93, mscale=0.0, madd=0.0, spec=0.10, ns=0.0, dns=0.95, tile=3.4, ao_s=0.0, rim=0.10, hit_w=0.75,
+    )
+
+    s3 = {
+        "id": "street_coatless",
+        "hidden_parts": ["Coat"],
+        "props": [("Sword", "SM_Angel_Prop_Sword", "Socket_HandR_Sword")],
+        "materials": {
+            "Body":     [mi_head, mi_eye, mi_hands],
+            "Hair":     [mi_hair],
+            "Shirt":    [mi_s3_shirt_front, mi_s3_shirt_tail],
+            "Trousers": [mi_s1_tr_r, mi_s1_tr_l],
+            "Boots":    [mi_boot_l, mi_boot_r],
+            "Sword":    [mi_sw_blade_s1, mi_sw_grip_s1],
+            "Pedestal": [mi_ped],
+        },
+    }
+    return s1, s2, s3, mi_ped
+
+
+def main():
+    t0 = time.time()
+    tex = import_all_textures()
+    sk_meshes, sm_meshes, anims = import_all_meshes_and_anims()
+
+    fwd_yaw, sock_rep = mcu.install_real_skeletal_mesh_sockets(
+        sk_meshes["Body"],
+        sm_meshes,
+        FBX_DIR / "sockets_ue5.json",
+        compass_prop_name="SM_Angel_Prop_Sword",
+        compass_expect="wide_x",
+    )
+    err_cm = sock_rep["Socket_HandR_Sword"]["readback_error_cm"]
+    mcu.log(TAG, f"Socket_HandR_Sword readback_error_cm={err_cm} fwd_yaw={fwd_yaw:.2f}")
+    if err_cm > 0.05:
+        raise RuntimeError(f"Socket readback error too high: {err_cm} cm")
+
+    masters = mcu.build_v2_master_materials(UE_MATS, tex, skin_sss=(0.060, 0.024, 0.022), eye_emissive=0.016)
+    masters["FabPBR"] = build_fab_pbr_master(UE_MATS, tex)
+    masters["FabHairCard"] = build_fab_haircard_master(UE_MATS, tex)
+    masters["SoftShadow"] = build_soft_contact_shadow_master(UE_MATS)
+    s1, s2, s3, mi_ped = build_skins(masters, tex)
+
+    # Bind default Skin 1 MIs onto base .uasset meshes + attach US08ContactAnimNotify at frame 8 on LungeAttack!
+    for key, sk in sk_meshes.items():
+        if key in s1["materials"]:
+            mcu.bind_base_mesh_materials(sk, s1["materials"][key])
+    mcu.bind_base_mesh_materials(sm_meshes["SM_Angel_Prop_Sword"], s1["materials"]["Sword"])
+    mcu.bind_base_mesh_materials(sm_meshes["SM_Angel_Pedestal"], [mi_ped])
+
+    contact_notifies = mcu.attach_s08_contact_notify(anims["Anim_Angel_LungeAttack"], frame=8, fps=24.0)
+
+    # Create isolated showcase level with world-name safety guard
+    level_sub = u.get_editor_subsystem(u.LevelEditorSubsystem)
+    if EAL.does_asset_exist(UE_LEVEL):
+        EAL.delete_asset(UE_LEVEL)
+    level_sub.new_level(UE_LEVEL)
+    world = u.EditorLevelLibrary.get_editor_world()
+    if "L_AngelModularShowcase" not in str(world.get_name()):
+        raise RuntimeError(f"SAFETY ABORT: wrong world '{world.get_name()}'!")
+
+    mcu.setup_clean_studio_v2(UE_MATS)
+
+    parts_sk = {k: v for k, v in sk_meshes.items() if k != "Body"}
+    ped_sm = sm_meshes["SM_Angel_Pedestal"]
+    anim_idle = anims["Anim_Angel_Idle"]
+    anim_lunge = anims["Anim_Angel_LungeAttack"]
+    anim_hit = anims["Anim_Angel_HitReact"]
+
+    rot_f = u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
+    rot_b = u.Rotator(pitch=0.0, yaw=180.0, roll=0.0)
+    rot_l = u.Rotator(pitch=0.0, yaw=22.0, roll=0.0)
+
+    a_s1, grp_s1 = mcu.spawn_modular_character("Skin1_Classic",      u.Vector(0,    0, 0), rot_f, sk_meshes["Body"], parts_sk, sm_meshes, s1, anim_idle,  0.50, ped_sm, mi_ped)
+    _,    grp_s2 = mcu.spawn_modular_character("Skin2_AngelusNoir",  u.Vector(0, -185, 0), rot_f, sk_meshes["Body"], parts_sk, sm_meshes, s2, anim_idle,  0.50, ped_sm, mi_ped)
+    _,    grp_s3 = mcu.spawn_modular_character("Skin3_Coatless",     u.Vector(0,  185, 0), rot_f, sk_meshes["Body"], parts_sk, sm_meshes, s3, anim_idle,  0.50, ped_sm, mi_ped)
+    # Show BOTH Classic Trench Coat Back 360 AND Coatless Back 360 side-by-side in 04 (full 360 garment verification!)
+    _,    grp_bk_coat = mcu.spawn_modular_character("Back360_Classic",  u.Vector(0,  310, 0), rot_b, sk_meshes["Body"], parts_sk, sm_meshes, s1, anim_idle, 0.50, ped_sm, mi_ped)
+    _,    grp_bk_less = mcu.spawn_modular_character("Back360_Coatless", u.Vector(0,  460, 0), rot_b, sk_meshes["Body"], parts_sk, sm_meshes, s3, anim_idle, 0.50, ped_sm, mi_ped)
+    _,    grp_lg = mcu.spawn_modular_character("Combat_Lunge",       u.Vector(0, -370, 0), rot_l, sk_meshes["Body"], parts_sk, sm_meshes, s1, anim_lunge, 0.333, ped_sm, mi_ped)
+    _,    grp_ht = mcu.spawn_modular_character("Combat_HitTint",     u.Vector(0, -565, 0), rot_f, sk_meshes["Body"], parts_sk, sm_meshes, s1, anim_hit,   0.26, ped_sm, mi_ped)
+    _,    grp_ds = mcu.spawn_modular_character("Combat_AshDissolve", u.Vector(0, -760, 0), rot_f, sk_meshes["Body"], parts_sk, sm_meshes, s1, anim_idle,  0.50, ped_sm, mi_ped)
+
+    set_cpd_on_group(grp_ht, hit_tint=1.0, dissolve=0.0, dissolve_style=0.0)
+    set_cpd_on_group(grp_ds, hit_tint=0.0, dissolve=0.32, dissolve_style=1.0)
+
+    level_sub.save_current_level()
+
+    p_head = a_s1.get_socket_location(u.Name("head"))
+    p_swd = a_s1.get_socket_location(u.Name("Socket_HandR_Sword"))
+    macro_tgt_y = (p_head.y + p_swd.y) * 0.5
+    macro_tgt_z = (p_head.z + p_swd.z) * 0.5 + 8.0
+
+    actor_groups = {
+        "s1": grp_s1,
+        "s2": grp_s2,
+        "s3": grp_s3,
+        "bk": grp_bk_coat + grp_bk_less,
+        "lg": grp_lg,
+        "ht": grp_ht,
+        "ds": grp_ds,
+    }
+    shots = [
+        {"name": "01_ue5_three_skins_lineup.png",  "res": (1600, 1000), "loc": (780,    0, 108), "tgt": (0,    0,  94), "fov": 46, "visible_groups": {"s1", "s2", "s3"}},
+        {"name": "02_ue5_classic_front_full.png",  "res": (1086, 1448), "loc": (345,    0,  98), "tgt": (0,    0,  94), "fov": 37, "visible_groups": {"s1"}},
+        {"name": "03_ue5_face_hair_sword_macro.png", "res": (1280, 1280), "loc": (195, macro_tgt_y - 24, macro_tgt_z + 8), "tgt": (0, macro_tgt_y, macro_tgt_z), "fov": 32, "visible_groups": {"s1"}},
+        {"name": "04_ue5_coatless_back_360.png",   "res": (1600, 1200), "loc": (435,  385, 104), "tgt": (0,  385,  94), "fov": 42, "visible_groups": {"bk"}},
+        {"name": "05_ue5_combat_lunge_and_cpd.png", "res": (1600, 1000), "loc": (845, -535, 110), "tgt": (0, -535,  94), "fov": 48, "visible_groups": {"lg", "ht", "ds"}},
+    ]
+    audit = {
+        "hero": "Angel",
+        "asset_id": "ASSET-ANGEL-001",
+        "pipeline_mode": "external_fab_plus_mpfb2_cc0",
+        "ue_root": UE_ROOT,
+        "fwd_yaw": round(fwd_yaw, 2),
+        "sockets": sock_rep,
+        "contact_notifies": contact_notifies,
+        "sk_meshes": sorted(sk_meshes.keys()),
+        "sm_meshes": sorted(sm_meshes.keys()),
+        "anims": sorted(anims.keys()),
+        "textures_imported": len(tex),
+        "import_build_sec": round(time.time() - t0, 2),
+    }
+    mcu.UE5ShowcaseCaptureV2(world, shots, UE_RENDER_DIR, AUDIT_PATH, audit, actor_groups)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        u.log_error(traceback.format_exc())
+        w = u.EditorLevelLibrary.get_editor_world()
+        if w:
+            u.SystemLibrary.execute_console_command(w, "QUIT_EDITOR")

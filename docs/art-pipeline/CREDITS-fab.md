@@ -41,6 +41,25 @@ Smuggler's Cove. Скачал оркестратор 2026-10-02 в `C:/tmp/envma
 - «Free Niagara Particles» © SoftTofuVFX, CC BY 4.0, https://www.fab.com/listings/183732bc-c2fb-465c-9453-f70a1ce7ba2c — используется с изменениями (цвет/масштаб под ночную сцену): листья-лепестки `NS_leaf` и огоньки `NS_Sparkling_Animate_2` (P5c); `NS_Sparkling_Noise` (ENV-MAPS P9: угольки слоистого огня жаровни и форта `NS_Env_FireEmbers`, брызги каскада `NS_Env_FallsSpray`; цвет, размер, число частиц, CPU).
 - «Water Materials» © tharlevfx, CC BY 4.0, https://www.fab.com/listings/063155ea-d9d2-4f29-b09f-33270b0bc861 — используются текстуры пака (T_Ocean_Foam, T_Water_Normal, T_Water_Normal_Large) в собственных материалах моря и водопада Sarpedon (`M_EnvSea`, `M_EnvWaterfall`, P5c).
 
+## Персонажи: Angel (`ASSET-ANGEL-001`, 2026-12-09)
+
+Гибридный быстрый прототип модульного героя Angel (`/Game/Experiments/AngelModular/`, 0% переиспользования геометрии/текстур/анимаций других героев проекта) собран через переиспользуемый модуль `tools/art/rapid_modular/tripo_modular_kit.py`: точное лицо, высокий шипастый ёжик волос, кожаное пальто со стоячим воротником и оригинальный меч извлечены из собственного сегментированного `h2-tripo` скульпта Angel (`ASSET-ANGEL-001`), а 360°-база одежды (рубашка/брюки/берцы для Coatless-скина), 69-костный скелет, 5-палые кисти и 7 боевых анимаций — из бесплатных ассетов **Fab.com (`NoAI: No`)** + **MPFB2 CC0** + `art/material-library/cc0-raw/`:
+
+| Ассет | Издатель | Лицензия | ИИ | Исходник / URL | Назначение |
+|---|---|---|---|---|---|
+| [Realistic Dress Shirt](https://www.fab.com/listings/95e30826-a782-4aa2-b4ec-b36282f79c7b) | MotionstudioArts | **CC BY 4.0** (Free) | разрешён (`NoAI: No`) | `realistic_dress_shirt.glb` (Converted GLB) | `SK_Angel_Shirt` (полная 360° тёмно-графитовая рубашка с V-вырезом для Classic и Coatless) |
+| [Black Pants](https://www.fab.com/listings/29f624ea-0165-4f64-99f0-9bb21a437cc2) | Shedmon | **CC BY 4.0** (Free) | разрешён (`NoAI: No`) | `black_pants.glb` (Converted GLB + 4K PBR) | `SK_Angel_Trousers` + `T_Fab_Pants_*` (кожаный PBR-финиш с `Leather030`) |
+| [combat boots](https://www.fab.com/listings/b7d00d62-f2b0-4c1c-8a7e-9cfc3afefaeb) | marko1937 | **CC BY 4.0** (Free) | разрешён (`NoAI: No`) | `combat-boots.zip` (FBX + 4K PBR) | `SK_Angel_Boots` + `T_Fab_Boots_*` |
+| [Motifect Combat Motion Pack](https://www.fab.com/listings/af87dd66-962e-4079-8e2e-6ec665818c90) | Motifect | Fab Standard (Personal & Pro Free) | разрешён (`NoAI: No`) | `motifect_combat_complete_v1_0_fbx.zip` (40 FBX) | ретаргет `LungeAttack` (`cross_right`), `HitReact` (`hit_react_chest`), `DefenseBlock` (`block_high`), `DeathSettle` (`knockdown_fall`) |
+| [Free Animation Pack](https://www.fab.com/listings/542135c0-074c-4710-aab8-2accf3cacd03) | Fab Community | **CC BY 4.0** (Free) | разрешён (`NoAI: No`) | `free_animation_pack_fbx.zip` (15 UE5 FBX) | ретаргет `Idle` (`A_Sword_idle`), `Victory` (`A_Guard_idle`) |
+
+### Атрибуция CC BY 4.0 (Angel)
+
+- «Realistic Dress Shirt» © MotionstudioArts, CC BY 4.0, https://www.fab.com/listings/95e30826-a782-4aa2-b4ec-b36282f79c7b — децимирован до ~21.3k треуг., открыт сглаженный V-вырез, подогнан под A-Pose и кожаное пальто.
+- «Black Pants» © Shedmon, CC BY 4.0, https://www.fab.com/listings/29f624ea-0165-4f64-99f0-9bb21a437cc2 — сглажен Subsurf L1, подогнан под ноги и берцы, наложен кожаный микрорельеф CC0 `Leather030`.
+- «combat boots» © marko1937, CC BY 4.0, https://www.fab.com/listings/b7d00d62-f2b0-4c1c-8a7e-9cfc3afefaeb — разделены веса левый/правый ботинок, подключены оригинальные 4K PBR-карты.
+- «Free Animation Pack» © Fab Community, CC BY 4.0, https://www.fab.com/listings/542135c0-074c-4710-aab8-2accf3cacd03 — клипы `A_Sword_idle.fbx` и `A_Guard_idle.fbx` ретаргетированы на 24 fps с боевым хватом меча.
+
 ## Состояние загрузок
 
 Все паки из таблицы скачаны и лежат в `unreal/Unmatched/Content/<Папка>/` worktree и основной копии (2026-10-01 ~14:00).

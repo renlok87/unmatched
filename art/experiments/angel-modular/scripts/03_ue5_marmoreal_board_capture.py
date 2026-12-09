@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Phase 3B: Strictly Read-Only Real Marmoreal 55-deg Gameplay Board Capture for Modular Angel (ASSET-ANGEL-001).
+
+NEVER saves /Game/S08/Maps/S08Arena or any asset inside /Game/S08/!
+Spawns 4 modular Angel miniatures (Classic Idle, Classic LungeAttack, Coatless, Ash Dissolve)
+at Unmatched tabletop scale (scale=0.489) on real Marmoreal and captures 06_marmoreal_board_55deg.png.
+"""
+import json
+import sys
+import traceback
+from pathlib import Path
+
+import unreal as u
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+EXP_ROOT = SCRIPT_DIR.parent
+REPO_ROOT = EXP_ROOT.parents[2]
+COMMON_DIR = REPO_ROOT / ".agents" / "skills" / "character-model-polish" / "scripts"
+sys.path.insert(0, str(COMMON_DIR))
+
+import modular_common_ue5 as mcu
+
+RENDER_DIR = EXP_ROOT / "renders" / "ue5"
+META_PATH = EXP_ROOT / "work" / "marmoreal_board_audit.json"
+
+UE_ROOT = "/Game/Experiments/AngelModular"
+UE_MESHES = f"{UE_ROOT}/Meshes"
+UE_ANIMS = f"{UE_ROOT}/Animations"
+UE_MIS = f"{UE_ROOT}/Materials/Skins"
+TAG = "ANGEL_MARMOREAL_RO"
+
+
+def _load(path: str):
+    a = u.load_asset(path)
+    if a is None:
+        raise RuntimeError(f"Failed loading UE5 asset: {path}")
+    return a
+
+
+def _set_cpd(actors, hit_tint=0.0, dissolve=0.0, dissolve_style=0.0):
+    for a in actors:
+        if a is None or str(a.get_actor_label()).endswith("_Pedestal"):
+            continue
+        comps = []
+        if hasattr(a, "skeletal_mesh_component") and a.skeletal_mesh_component is not None:
+            comps.append(a.skeletal_mesh_component)
+        if hasattr(a, "static_mesh_component") and a.static_mesh_component is not None:
+            comps.append(a.static_mesh_component)
+        for c in comps:
+            c.set_custom_primitive_data_float(12, float(hit_tint))
+            c.set_custom_primitive_data_float(13, float(dissolve))
+            c.set_custom_primitive_data_float(14, float(dissolve_style))
+
+
+def _mats_of(asset):
+    if isinstance(asset, u.SkeletalMesh):
+        return [m.get_editor_property("material_interface") for m in asset.get_editor_property("materials")]
+    out = []
+    for i in range(8):
+        m = asset.get_material(i)
+        if m is None:
+            break
+        out.append(m)
+    return out
+
+
+def main():
+    level_sub = u.get_editor_subsystem(u.LevelEditorSubsystem)
+    if not level_sub.load_level("/Game/S08/Maps/S08Arena"):
+        raise RuntimeError("Failed loading /Game/S08/Maps/S08Arena (read-only)!")
+    world = u.EditorLevelLibrary.get_editor_world()
+    mcu.log(TAG, f"Loaded S08Arena (READ-ONLY) world={world.get_name()}")
+
+    plane_sm = _load("/Engine/BasicShapes/Plane.Plane")
+    cube_sm = _load("/Engine/BasicShapes/Cube.Cube")
+    mi_marm = _load("/Game/EnvMaps/Marmoreal/MI_Marmoreal_MapBoard")
+    mi_ped = _load(f"{UE_MIS}/MI_Angel_Pedestal_Shared")
+    mat_soft_shadow = _load(f"{UE_ROOT}/Materials/M_Angel_ContactShadow_Soft")
+
+    board_a = u.EditorLevelLibrary.spawn_actor_from_class(
+        u.StaticMeshActor, u.Vector(0.0, 0.0, 0.0), u.Rotator(pitch=0.0, yaw=180.0, roll=0.0)
+    )
+    board_a.set_actor_label("Temp_Marmoreal_BoardPlane")
+    board_a.static_mesh_component.set_static_mesh(plane_sm)
+    board_a.set_actor_scale3d(u.Vector(8.91333, 5.77333, 1.0))
+    board_a.static_mesh_component.set_material(0, mi_marm)
+
+    tray_a = u.EditorLevelLibrary.spawn_actor_from_class(
+        u.StaticMeshActor, u.Vector(0.0, 0.0, -50.4), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
+    )
+    tray_a.set_actor_label("Temp_Marmoreal_Tray")
+    tray_a.static_mesh_component.set_static_mesh(cube_sm)
+    tray_a.set_actor_scale3d(u.Vector(9.6, 6.4, 1.0))
+    tray_a.static_mesh_component.set_material(0, mi_ped)
+
+    for a in list(u.EditorLevelLibrary.get_all_level_actors()):
+        if isinstance(a, (u.DirectionalLight, u.SkyLight, u.PointLight, u.RectLight, u.PostProcessVolume)):
+            a.destroy_actor()
+
+    key = u.EditorLevelLibrary.spawn_actor_from_class(
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-42.0, yaw=-112.0, roll=0.0)
+    )
+    key.light_component.set_editor_property("intensity", 5.20)
+    key.light_component.set_editor_property("light_color", u.Color(255, 248, 240, 255))
+    key.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
+    key.light_component.set_editor_property("cast_shadows", True)
+    try:
+        key.light_component.set_editor_property("contact_shadow_length", 0.08)
+    except Exception:
+        pass
+
+    # Soft cool-white front tabletop fill angled cleanly off the board mirror reflection vector (eliminates pale specular light streak!)
+    fill_front = u.EditorLevelLibrary.spawn_actor_from_class(
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-26.0, yaw=-45.0, roll=0.0)
+    )
+    fill_front.light_component.set_editor_property("intensity", 2.25)
+    fill_front.light_component.set_editor_property("light_color", u.Color(246, 250, 255, 255))
+    fill_front.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
+    fill_front.light_component.set_editor_property("cast_shadows", False)
+
+    sky = u.EditorLevelLibrary.spawn_actor_from_class(u.SkyLight, u.Vector(0, 0, 400), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0))
+    cube_ib = u.load_asset("/Engine/EditorMaterials/AssetViewer/EpicQuadPanorama_CC+EV1")
+    if cube_ib is not None:
+        sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_SPECIFIED_CUBEMAP)
+        sky.light_component.set_editor_property("cubemap", cube_ib)
+        sky.light_component.set_editor_property("intensity", 2.85)
+    else:
+        sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_CAPTURED_SCENE)
+        sky.light_component.set_editor_property("intensity", 2.85)
+    sky.light_component.set_editor_property("real_time_capture", False)
+
+    rim = u.EditorLevelLibrary.spawn_actor_from_class(
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-22.0, yaw=58.0, roll=0.0)
+    )
+    rim.light_component.set_editor_property("intensity", 3.80)
+    rim.light_component.set_editor_property("light_color", u.Color(226, 240, 255, 255))
+    rim.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
+    rim.light_component.set_editor_property("cast_shadows", False)
+
+    ppv = u.EditorLevelLibrary.spawn_actor_from_class(u.PostProcessVolume, u.Vector(0, 0, 100), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0))
+    ppv.set_editor_property("unbound", True)
+    s = ppv.get_editor_property("settings")
+    s.set_editor_property("override_auto_exposure_method", True)
+    s.set_editor_property("auto_exposure_method", u.AutoExposureMethod.AEM_HISTOGRAM)
+    s.set_editor_property("override_auto_exposure_min_brightness", True)
+    s.set_editor_property("auto_exposure_min_brightness", 1.0)
+    s.set_editor_property("override_auto_exposure_max_brightness", True)
+    s.set_editor_property("auto_exposure_max_brightness", 1.0)
+    s.set_editor_property("override_auto_exposure_bias", True)
+    s.set_editor_property("auto_exposure_bias", 0.05)
+    ppv.set_editor_property("settings", s)
+
+    body_sk = _load(f"{UE_MESHES}/SK_Angel_Body")
+    parts_sk = {k: _load(f"{UE_MESHES}/SK_Angel_{k}") for k in ("Hair", "Coat", "Shirt", "Trousers", "Boots")}
+    sm_meshes = {
+        "SM_Angel_Prop_Sword": _load(f"{UE_MESHES}/SM_Angel_Prop_Sword"),
+        "SM_Angel_Pedestal":   _load(f"{UE_MESHES}/SM_Angel_Pedestal"),
+    }
+    anim_idle = _load(f"{UE_ANIMS}/Anim_Angel_Idle")
+    anim_lunge = _load(f"{UE_ANIMS}/Anim_Angel_LungeAttack")
+
+    s1_mats = {
+        "Body": _mats_of(body_sk),
+        **{k: _mats_of(sk) for k, sk in parts_sk.items()},
+        "Sword": _mats_of(sm_meshes["SM_Angel_Prop_Sword"]),
+    }
+    s1_cfg = {"id": "classic", "hidden_parts": [], "props": [("Sword", "SM_Angel_Prop_Sword", "Socket_HandR_Sword")], "materials": s1_mats}
+    s2_cfg = {
+        "id": "angelus_noir",
+        "hidden_parts": [],
+        "props": [("Sword", "SM_Angel_Prop_Sword", "Socket_HandR_Sword")],
+        "materials": {
+            **s1_mats,
+            "Coat": [
+                _load(f"{UE_MIS}/MI_Skin2_CoatBody"),
+                _load(f"{UE_MIS}/MI_Skin2_CoatSleeveL"),
+                _load(f"{UE_MIS}/MI_Skin2_CoatSleeveR"),
+            ],
+            "Shirt": [
+                _load(f"{UE_MIS}/MI_Skin2_ShirtFront"),
+                _load(f"{UE_MIS}/MI_Skin2_ShirtTailored"),
+            ],
+            "Trousers": [
+                _load(f"{UE_MIS}/MI_Skin2_TrousersR"),
+                _load(f"{UE_MIS}/MI_Skin2_TrousersL"),
+            ],
+            "Sword": [_load(f"{UE_MIS}/MI_Angel_Sword_BladeGuardDark"), _load(f"{UE_MIS}/MI_Angel_Sword_GripCrimson")],
+        },
+    }
+    s3_cfg = {
+        "id": "street_coatless",
+        "hidden_parts": ["Coat"],
+        "props": [("Sword", "SM_Angel_Prop_Sword", "Socket_HandR_Sword")],
+        "materials": {
+            **s1_mats,
+            "Shirt": [
+                _load(f"{UE_MIS}/MI_Skin3_ShirtFront"),
+                _load(f"{UE_MIS}/MI_Skin3_ShirtTailored"),
+            ],
+        },
+    }
+
+    board_scale = 0.489  # 87.999 / 180.0
+    z_base = 9.5 * board_scale + 0.15  # Matches slim 9.5cm architectural basalt stone plinth!
+
+    def _spawn_board_unit(label, xy, yaw, cfg, anim, t_anim, hit_t=0.0, diss=0.0, dstyle=0.0):
+        loc = u.Vector(xy[0], xy[1], z_base)
+        rot = u.Rotator(pitch=0.0, yaw=yaw, roll=0.0)
+        _, grp = mcu.spawn_modular_character(label, loc, rot, body_sk, parts_sk, sm_meshes, cfg, anim, t_anim, sm_meshes["SM_Angel_Pedestal"], mi_ped)
+        # Scale body_actor, pedestal, and socket-attached prop uniformly (KEEP_WORLD prop attachment!)
+        grp[0].set_actor_scale3d(u.Vector(board_scale, board_scale, board_scale))
+        grp[-1].set_actor_scale3d(u.Vector(board_scale, board_scale, board_scale))
+        for a in grp:
+            if a is not None and str(a.get_actor_label()).endswith("_Sword"):
+                a.set_actor_scale3d(u.Vector(board_scale, board_scale, board_scale))
+        if hit_t > 0.0 or diss > 0.0:
+            _set_cpd(grp, hit_tint=hit_t, dissolve=diss, dissolve_style=dstyle)
+        # True soft Gaussian radial BLEND_TRANSLUCENT ambient occlusion contact shadow plane directly beneath stone plinth!
+        sh_a = u.EditorLevelLibrary.spawn_actor_from_class(
+            u.StaticMeshActor, u.Vector(xy[0] + 1.2, xy[1] - 1.2, 0.06), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
+        )
+        sh_a.set_actor_label(f"{label}_SoftAOShadow")
+        sh_a.static_mesh_component.set_static_mesh(plane_sm)
+        sh_a.set_actor_scale3d(u.Vector(0.64, 0.64, 1.0))
+        sh_a.static_mesh_component.set_material(0, mat_soft_shadow)
+        sh_a.static_mesh_component.set_cast_shadow(False)
+        grp.append(sh_a)
+        return grp
+
+    g1 = _spawn_board_unit("Board_Angel_Classic",  (-110.0,   12.0),  76.0, s1_cfg, anim_idle,  0.50)
+    g2 = _spawn_board_unit("Board_Angel_Lunge",    (   4.0,  -12.0),  72.0, s1_cfg, anim_lunge, 0.333)
+    g3 = _spawn_board_unit("Board_Angel_Coatless", ( 118.0,   18.0), 104.0, s3_cfg, anim_idle,  0.50)
+    g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -48.0,   98.0),  86.0, s1_cfg, anim_idle,  0.50, diss=0.32, dstyle=1.0)
+    g5 = _spawn_board_unit("Board_Angel_Angelus",  (  64.0,   98.0), 106.0, s2_cfg, anim_idle,  0.50)
+
+    # Clean -55 deg gameplay framing centered squarely on the 5 miniatures (ZERO stray edge ladders/stairs!)
+    shots = [
+        {
+            "name": "06_marmoreal_board_55deg.png",
+            "res": (1920, 1080),
+            "loc": (0.0, 272.0, 392.0),
+            "tgt": (0.0, 22.0, 30.0),
+            "fov": 37.0,
+            "visible_groups": None,
+        }
+    ]
+    audit = {"hero": "Angel", "board": "Marmoreal", "board_scale": board_scale, "saved_s08_arena": False, "board_units": 5}
+    mcu.UE5ShowcaseCaptureV2(world, shots, RENDER_DIR, META_PATH, audit, {"all": g1 + g2 + g3 + g4 + g5})
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        u.log_error(traceback.format_exc())
+        w = u.EditorLevelLibrary.get_editor_world()
+        if w:
+            u.SystemLibrary.execute_console_command(w, "QUIT_EDITOR")
