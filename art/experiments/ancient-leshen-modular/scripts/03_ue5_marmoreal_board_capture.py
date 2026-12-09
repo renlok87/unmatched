@@ -272,8 +272,9 @@ def main():
     g4 = _spawn_board_unit("Board_Leshen_Dissolve",    ( -76.0,   24.0),  84.0, s1_cfg, anim_idle,  0.50, diss=0.108, dstyle=1.0)
     g5 = _spawn_board_unit("Board_Leshen_AshenBlight", (  74.0,   24.0), 104.0, s3_cfg, anim_idle,  0.50, ped_mats=[mi_ped_s3, mi_ped_soil_s3])
 
-    # Crisp board-scale rising jagged embers & dark ash splinters around Board_Leshen_Dissolve at (-76, +24)
+    # Crisp board-scale rounded glowing ember droplets & dark ash splinters around Board_Leshen_Dissolve at (-76, +24)
     cone_sm = _load("/Engine/BasicShapes/Cone.Cone")
+    sphere_sm = _load("/Engine/BasicShapes/Sphere.Sphere")
     m_spark = _load(f"{UE_ROOT}/Materials/M_Leshen_EmberSpark")
     m_ash = _load(f"{UE_ROOT}/Materials/M_Leshen_AshFlake")
     bx, by = -76.0, 24.0
@@ -301,10 +302,10 @@ def main():
             u.StaticMeshActor, u.Vector(bx + dx, by + dy, z_base + dz), u.Rotator(pitch=22 * ((i % 3) - 1), yaw=37 * i, roll=18 * ((i % 2) * 2 - 1))
         )
         a.set_actor_label(f"Board_DissolveSpark_{i:02d}")
-        a.static_mesh_component.set_static_mesh(cone_sm)
+        a.static_mesh_component.set_static_mesh(sphere_sm)
         a.static_mesh_component.set_material(0, m_spark)
         a.static_mesh_component.set_cast_shadow(False)
-        a.set_actor_scale3d(u.Vector(sx, sy, sz))
+        a.set_actor_scale3d(u.Vector(sx * 0.72, sy * 0.90, sz * 0.65))
         board_vfx.append(a)
     for i, (dx, dy, dz, sx, sy, sz) in enumerate(b_ash):
         a = u.EditorLevelLibrary.spawn_actor_from_class(

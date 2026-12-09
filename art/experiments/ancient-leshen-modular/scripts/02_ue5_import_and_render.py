@@ -259,7 +259,9 @@ if (p > 0.001) {
             float emberCrack = saturate(1.0 - max(0.0, dist) / 0.078) * step(0.0, dist) * cellCrack * soleCapGuard * toeCrackCalm;
             float deepCrack  = saturate(1.0 - max(0.0, dist) / 0.155) * step(0.0, dist) * pow(cellCrack, 1.55) * soleCapGuard * toeCrackCalm;
             float charBand   = smoothstep(0.220, 0.008, max(0.0, dist) + (noise_macro - 0.5) * 0.065);
-            float ashDesat   = smoothstep(0.480, 0.045, max(0.0, dist) + (noise_macro - 0.5) * 0.130);
+            // R22 P1-4 FIX: Compute gentle cremated-ash desaturation height WITHOUT armLag so low-hanging claws at Z=25-45cm pick up subtle cohesive ash weathering matching the charred lower trunk (still ZERO orange cutout on claws!)
+            float ashRawDist = saturate(normZ * 0.62 + sideDiag * 0.34) - front;
+            float ashDesat   = smoothstep(0.460, 0.045, max(0.0, ashRawDist) + (noise_macro - 0.5) * 0.130);
 
             float isCrowProp = (PropHeightOffsetCm > 0.5) ? 1.0 : 0.0;
             float crowAshPatina = isCrowProp * smoothstep(0.24, 0.65, effP) * 0.14;
@@ -852,7 +854,7 @@ def build_skins(master_pbr, tex):
             bc_t=tex["Bark12_BC"], n_t=tex["Bark12_N"], r_t=tex["Bark12_R"],
             ao_t=tex["Bark12_AO"], m_t=tex["Black"], dn_t=tex["Wood66_N"],
             rmin=0.90, rmax=0.98, spec=0.025, ns=1.05, dns=0.45, tile=4.6, ao_s=0.48,
-            rim=max(0.16, bark_rim), rim_col=rim_col, blight_e=blight_e * 1.15, shadow_lift=bark_lift * 0.85,
+            rim=max(0.24, bark_rim), rim_col=rim_col, blight_e=blight_e * 1.35, shadow_lift=bark_lift * 0.95,
         )
         # R14 P1-5 FIX: Authentic velvety matte-satin raven plumage (rmin=0.58..0.84, spec=0.20 -> zero wet-plastic breast highlight in 02 closeup!)
         mi_crow_sh = pbr_mi(
@@ -1116,26 +1118,27 @@ def main():
     mcu.save_asset(m_ash)
 
     cone_sp = u.load_asset("/Engine/BasicShapes/Cone.Cone")
-    # R20 P1-1 FIX: Coherent ember sparks & pale-grey cremated ash flakes rising diagonally from the active root burn seam up past the smoldering ash-desaturated waist/mid-torso!
+    sphere_sp = u.load_asset("/Engine/BasicShapes/Sphere.Sphere")
+    # R22 P2-6 FIX: Soft rounded glowing ember droplets (Sphere stretched smoothly instead of sharp triangular cones!) + drifting papery pale-grey ash flakes!
     ember_specs_low = [
-        ( 34,  -6,   6, 0.018, 0.013, 0.044,  18, 35, 22),
-        ( 36,   2,   9, 0.019, 0.014, 0.048, -14, 12, 34),
-        ( 34,   8,  14, 0.020, 0.014, 0.050,  26, 60, -16),
-        ( 36,  14,  18, 0.019, 0.014, 0.048, -12, 48, 25),
-        ( 34,  20,  12, 0.020, 0.014, 0.050,  32, 20, -28),
-        ( 36,  26,  22, 0.018, 0.013, 0.046,  16, 75, 18),
-        ( 34,  32,  16, 0.019, 0.014, 0.048, -24, 15, 36),
-        ( 36,  12,  28, 0.017, 0.012, 0.042, -30, 40, 12),
-        ( 34,  18,  34, 0.016, 0.012, 0.040,  14, 82, 42),
-        ( 36,  24,  40, 0.016, 0.011, 0.038,  20, 28, -15),
-        ( 34,   6,  44, 0.015, 0.011, 0.036, -16, 65, 22),
-        ( 36,  16,  52, 0.015, 0.011, 0.036,  28, 12, -32),
-        ( 34,  26,  58, 0.014, 0.010, 0.034, -22, 45, 18),
-        ( 36,  10,  66, 0.014, 0.010, 0.034,  18, 70, -14),
-        ( 34,  20,  74, 0.013, 0.009, 0.032, -14, 30, 26),
-        ( 36,  28,  82, 0.013, 0.009, 0.030,  24, 42, -18),
-        ( 34,  14,  88, 0.012, 0.009, 0.028, -20, 58, 20),
-        ( 36,   4,  76, 0.012, 0.009, 0.028,  16, 22, -24),
+        ( 34,  -6,   6, 0.011, 0.011, 0.026,  18, 35, 22),
+        ( 36,   2,   9, 0.012, 0.012, 0.028, -14, 12, 34),
+        ( 34,   8,  14, 0.013, 0.012, 0.030,  26, 60, -16),
+        ( 36,  14,  18, 0.012, 0.012, 0.028, -12, 48, 25),
+        ( 34,  20,  12, 0.013, 0.012, 0.030,  32, 20, -28),
+        ( 36,  26,  22, 0.011, 0.011, 0.026,  16, 75, 18),
+        ( 34,  32,  16, 0.012, 0.011, 0.028, -24, 15, 36),
+        ( 36,  12,  28, 0.011, 0.010, 0.025, -30, 40, 12),
+        ( 34,  18,  34, 0.010, 0.010, 0.024,  14, 82, 42),
+        ( 36,  24,  40, 0.010, 0.009, 0.022,  20, 28, -15),
+        ( 34,   6,  44, 0.009, 0.009, 0.021, -16, 65, 22),
+        ( 36,  16,  52, 0.009, 0.009, 0.021,  28, 12, -32),
+        ( 34,  26,  58, 0.009, 0.008, 0.020, -22, 45, 18),
+        ( 36,  10,  66, 0.009, 0.008, 0.020,  18, 70, -14),
+        ( 34,  20,  74, 0.008, 0.008, 0.018, -14, 30, 26),
+        ( 36,  28,  82, 0.008, 0.008, 0.018,  24, 42, -18),
+        ( 34,  14,  88, 0.008, 0.007, 0.017, -20, 58, 20),
+        ( 36,   4,  76, 0.008, 0.007, 0.017,  16, 22, -24),
     ]
     ash_specs_low = [
         ( 32,  -2,  16, 0.025, 0.009, 0.030,  42, 24, 18),
@@ -1155,7 +1158,7 @@ def main():
                 u.StaticMeshActor, u.Vector(dx, y_center + dy_rel, zs), u.Rotator(pitch=sp_p, yaw=sp_y, roll=sp_r)
             )
             sa.set_actor_label(f"{tag_pfx}_Spark_{si:02d}")
-            sa.static_mesh_component.set_static_mesh(cone_sp)
+            sa.static_mesh_component.set_static_mesh(sphere_sp)
             sa.static_mesh_component.set_material(0, m_spark)
             sa.static_mesh_component.set_cast_shadow(False)
             sa.set_actor_scale3d(u.Vector(sx, sy, sz))

@@ -987,7 +987,7 @@ def build_frost_crystals(
     _add_organic_ice_cluster(Vector((sh_r.x - 0.01, sh_r.y - 0.02, sh_r.z - 0.06)), Vector((-0.84, -0.22, 0.49)), 0.20, 0.021, sub_count=3, seed=1.4)
     _add_organic_ice_cluster(Vector((sh_r.x + 0.03, sh_r.y + 0.05, sh_r.z + 0.00)), Vector((-0.64,  0.30, 0.71)), 0.22, 0.023, sub_count=3, seed=0.9)
     # --- LEFT SHOULDER / OUTER DELTOID (+X, R20 P1-2 + P1-3 FIX: rooted strictly on OUTER lateral bark x=sh_l.x+0.035 so ZERO inner-arm skewer piercing, angled 38-44 deg UPWARD-OUTWARD matching right shoulder & cleanly separated laterally from shoulder crow!) ---
-    _add_organic_ice_cluster(Vector((sh_l.x + 0.035, sh_l.y - 0.02, sh_l.z - 0.09)), Vector(( 0.78, -0.16, 0.60)), 0.21, 0.022, sub_count=3, seed=3.1)
+    _add_organic_ice_cluster(Vector((sh_l.x + 0.035, sh_l.y - 0.02, sh_l.z - 0.115)), Vector(( 0.80, -0.16, 0.58)), 0.21, 0.022, sub_count=3, seed=3.1)
     _add_organic_ice_cluster(Vector((sh_l.x + 0.030, sh_l.y + 0.05, sh_l.z - 0.14)), Vector(( 0.76,  0.28, 0.59)), 0.20, 0.020, sub_count=3, seed=4.7)
     _add_organic_ice_cluster(Vector((sh_l.x + 0.020, sh_l.y - 0.04, sh_l.z - 0.18)), Vector(( 0.78, -0.26, 0.56)), 0.15, 0.017, sub_count=2, seed=5.9)
     # --- BALANCED OUTER UPPER-ARM / HIGH-ELBOW FROST SPURS (R20 P1-2 FIX: seated strictly on OUTER arm face & swept 42 deg UPWARD-OUTWARD along bark grain, zero horizontal piercing!) ---
@@ -1894,7 +1894,7 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
             "pelvis": (-6, 2, -8), "spine_01": (-8, 3, -9), "spine_02": (-9, 3, -10), "spine_03": (-7, 2, -7),
             "neck_01": (-2, 0, -4), "head": (-6, 2, -10), "cape_l_01": (4, -14, 16),
             "upperarm_l": (-6, -20, 6), "lowerarm_l": (-20, -4, 0), "hand_l": (18, 0, 0),
-            "upperarm_r": (-6,  25, -8), "lowerarm_r": (-10, -4, 6), "hand_r": (20, 0, 6),
+            "upperarm_r": (-6,  25, -8), "lowerarm_r": (-10, -4, 6), "hand_r": (18, 12, 18),
             "index_01_r": (26, 0, 0), "middle_01_r": (28, 0, 0), "ring_01_r": (26, 0, 0),
             "index_01_l": (20, 0, 0), "middle_01_l": (22, 0, 0), "ring_01_l": (20, 0, 0),
         }),
@@ -1943,23 +1943,23 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
             "upperarm_l": (-10, -14, 2), "upperarm_r": (-10, 14, -2),
         }),
         (22.0, {
-            "_pelvis_loc": (0.004, -0.022, -0.088),
+            "_pelvis_loc": (0.004, -0.022, -0.084),
             "_cape_l_loc": (0.072, -0.026, 0.010),
-            "pelvis": (10, 2, -4), "spine_01": (13, 2, -4), "spine_02": (12, 1, -3), "spine_03": (8, 0, -2),
-            "neck_01": (-5, -2, -8), "head": (-9, -3, -15),
-            "cape_l_01": (-22, -18, 22),
-            # Counter-angled drooping arms hang heavy & natural while keeping BOTH forearm crows perched cleanly upright & out of chest shadow (R20 P1-4!)
-            "upperarm_l": ( 14, -18, -4), "lowerarm_l": (-34, 0,  4), "hand_l": (-10, 0,  6),
+            "pelvis": (9, 2, -4), "spine_01": (12, 2, -4), "spine_02": (11, 1, -3), "spine_03": (7, 0, -2),
+            "neck_01": (-10, -2, -6), "head": (-14, -3, -12),
+            "cape_l_01": (-20, -16, 20),
+            # R22 P1-1 FIX: Natural drooping left arm curve (no stiff horizontal 90-deg jut!) & lifted skull pitch clearing chest vines cleanly while keeping BOTH forearm crows upright!
+            "upperarm_l": (  6, -11, -8), "lowerarm_l": (-22, 0,  6), "hand_l": (-16, 0,  6),
             "upperarm_r": ( 14,  24,  6), "lowerarm_r": (-38, 0, -4), "hand_r": (-10, 0, -6),
             "index_01_l": (-28, 0, 0), "middle_01_l": (-32, 0, 0), "ring_01_l": (-28, 0, 0),
             "index_01_r": (-28, 0, 0), "middle_01_r": (-32, 0, 0), "ring_01_r": (-28, 0, 0),
         }),
         (32.0, {
-            "_pelvis_loc": (0.005, -0.026, -0.102),
+            "_pelvis_loc": (0.005, -0.026, -0.096),
             "_cape_l_loc": (0.078, -0.028, 0.012),
-            "pelvis": (11, 2, -4), "spine_01": (14, 2, -4), "spine_02": (13, 1, -3), "spine_03": (9, 0, -2),
-            "neck_01": (-5, -2, -8), "head": (-9, -3, -16), "cape_l_01": (-24, -18, 24),
-            "upperarm_l": ( 16, -18, -4), "lowerarm_l": (-36, 0,  4), "hand_l": (-12, 0,  6),
+            "pelvis": (10, 2, -4), "spine_01": (13, 2, -4), "spine_02": (12, 1, -3), "spine_03": (8, 0, -2),
+            "neck_01": (-11, -2, -6), "head": (-15, -3, -13), "cape_l_01": (-22, -16, 22),
+            "upperarm_l": (  8, -11, -8), "lowerarm_l": (-24, 0,  6), "hand_l": (-18, 0,  6),
             "upperarm_r": ( 16,  24,  6), "lowerarm_r": (-42, 0, -4), "hand_r": (-12, 0, -6),
             "index_01_l": (-32, 0, 0), "middle_01_l": (-34, 0, 0), "ring_01_l": (-32, 0, 0),
             "index_01_r": (-32, 0, 0), "middle_01_r": (-34, 0, 0), "ring_01_r": (-32, 0, 0),
@@ -2663,8 +2663,8 @@ def main() -> None:
         u = r.cross(f).normalized()
         return [round(float(f.x), 5), round(float(f.y), 5), round(float(f.z), 5)], [round(float(u.x), 5), round(float(u.y), 5), round(float(u.z), 5)]
 
-    # P2-1 FIX: Left-wrist crow angled slightly further outward (-0.94, -0.32, -0.20) so tail sweeps cleanly past outer wrist contour!
-    fwd_sh, up_sh = _crow_basis(Vector((-0.86, -0.48, -0.04)), Vector(( 0.08, 0.0, 0.996)))
+    # R22 P1-3 FIX: Turn shoulder crow ~14 deg closer to crisp 3/4 profile facing the deer skull (-0.960, -0.27, -0.04) so beak juts cleanly into open negative space in 01 & 02 while keeping >= 11cm Gate 12 Frost crystal tail clearance!
+    fwd_sh, up_sh = _crow_basis(Vector((-0.960, -0.27, -0.04)), Vector(( 0.06, 0.0, 0.998)))
     fwd_fr, up_fr = _crow_basis(Vector(( 0.80, -0.54, -0.24)), Vector((-0.06, 0.0, 0.998)))
     fwd_fl, up_fl = _crow_basis(Vector((-0.94, -0.32, -0.20)), Vector(( 0.06, 0.0, 0.998)))
     fwd_hr, up_hr = _crow_basis(Vector(( 0.00, -1.00,  0.00)))
