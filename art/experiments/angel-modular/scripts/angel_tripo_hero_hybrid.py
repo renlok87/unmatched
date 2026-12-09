@@ -174,20 +174,37 @@ def _save_np_rgba_png(rgb_float: np.ndarray, out_path: Path, is_noncolor: bool =
 
 
 def synthesize_oxblood_crimson_leather(src_bc: Path, dst_bc: Path) -> str:
-    """Create a luminance-preserving deep aged oxblood-crimson leather BC map from a native Tripo leather BC map.
-    Preserves 100% of every fold shadow, topstitch highlight, pebble grain, and worn edge with ZERO black collar blotches!"""
+    """Create a tailored collector-grade aged oxblood-crimson leather BC map with rich secondary material separation:
+    - Deep dark charcoal-black leather piping, recessed seam crevices, button/strap borders & shadow creases!
+    - Rich distressed oxblood burgundy panels with subtle worn-leather edge patina (NEVER flat uniform hue tint!)."""
     arr = _load_png_rgb_topdown(src_bc)
     lum = 0.299 * arr[..., 0] + 0.587 * arr[..., 1] + 0.114 * arr[..., 2]
-    # Lift crushed pitch-black AO/collar-shadow patches gently before mapping to oxblood so collar & shoulders read uniform aged leather!
-    lum_lifted = np.where(lum < 0.095, 0.062 + (lum / 0.095) * 0.033, lum)
-    p5 = float(np.percentile(lum_lifted[lum_lifted > 0.04], 5)) if int((lum_lifted > 0.04).sum()) > 100 else 0.065
-    p96 = float(np.percentile(lum_lifted[lum_lifted > 0.04], 96)) if int((lum_lifted > 0.04).sum()) > 100 else 0.34
+    # Detect high-frequency seam/stitch/piping/button edges via Sobel gradient magnitude for dark charcoal leather trim contrast!
+    gx = np.roll(lum, -1, axis=1) - np.roll(lum, 1, axis=1)
+    gy = np.roll(lum, -1, axis=0) - np.roll(lum, 1, axis=0)
+    grad = np.sqrt(gx * gx + gy * gy)
+    p5 = float(np.percentile(lum[lum > 0.03], 5)) if int((lum > 0.03).sum()) > 100 else 0.055
+    p22 = float(np.percentile(lum[lum > 0.03], 22)) if int((lum > 0.03).sum()) > 100 else 0.105
+    p96 = float(np.percentile(lum[lum > 0.03], 96)) if int((lum > 0.03).sum()) > 100 else 0.34
     span = max(0.12, p96 - p5)
-    d = np.clip((lum_lifted - p5) / span, 0.08, 1.25)
-    # Deep matte-aged oxblood burgundy (uniform crevices, rich oxblood flats, muted worn ridges — ZERO dark collar patch!)
-    r = np.clip(0.115 + 0.370 * np.power(d, 0.85), 0.0, 0.58)
-    g = np.clip(0.022 + 0.062 * np.power(d, 1.10), 0.0, 0.14)
-    b = np.clip(0.025 + 0.066 * np.power(d, 1.10), 0.0, 0.15)
+    d = np.clip((lum - p5) / span, 0.04, 1.25)
+
+    # Dark charcoal-black trim mask on deep recessed seams/crevices/buttons/piping edges!
+    w_crevice = np.clip((p22 - lum) / max(0.03, p22 - p5 * 0.6), 0.0, 1.0)
+    w_edge_trim = np.clip((grad - 0.018) / 0.045, 0.0, 1.0) * 0.65
+    w_dark_trim = np.clip(np.maximum(w_crevice * 0.85, w_edge_trim), 0.0, 0.92)
+    # Subtle warm distressed leather edge wear on raised ridges
+    w_ridge = np.clip((d - 0.72) / 0.45, 0.0, 1.0)
+
+    # Rich aged oxblood burgundy leather panels + subtle worn mahogany ridge patina
+    r_ox = np.clip(0.135 + 0.365 * np.power(d, 0.88) + 0.045 * w_ridge, 0.0, 0.56)
+    g_ox = np.clip(0.022 + 0.058 * np.power(d, 1.12) + 0.028 * w_ridge, 0.0, 0.14)
+    b_ox = np.clip(0.024 + 0.056 * np.power(d, 1.15) + 0.022 * w_ridge, 0.0, 0.14)
+    # Deep charcoal-black seam piping / inner lining / button contrast
+    c_blk = np.clip(0.038 + 0.070 * d, 0.028, 0.12)
+    r = r_ox * (1.0 - w_dark_trim) + (c_blk * 1.10) * w_dark_trim
+    g = g_ox * (1.0 - w_dark_trim) + (c_blk * 0.96) * w_dark_trim
+    b = b_ox * (1.0 - w_dark_trim) + (c_blk * 1.00) * w_dark_trim
     out = np.stack([r, g, b], axis=-1).astype(np.float32)
     _save_np_rgba_png(out, dst_bc, is_noncolor=False)
     return str(dst_bc)
@@ -698,6 +715,32 @@ def build_tripo_coat(
     decimate_preserve_uv(p5, target_tris=13000)
     decimate_preserve_uv(p6, target_tris=13000)
 
+    # Smooth raw decimated coat collar & lapel inner rim edges on p0 (KILLS jagged dark edge tearing specks along inner coat collar in 03 macro!)
+    bm_c0 = bmesh.new()
+    bm_c0.from_mesh(p0.data)
+    bm_c0.edges.ensure_lookup_table()
+    col_b_es = [
+        e for e in bm_c0.edges
+        if e.is_boundary and all(v.co.z > 1.24 and abs(v.co.x) < 0.155 and v.co.y < 0.060 for v in e.verts)
+    ]
+    if col_b_es:
+        c_nb: Dict[Any, List[Any]] = {}
+        for e in col_b_es:
+            a, b = e.verts[0], e.verts[1]
+            c_nb.setdefault(a, []).append(b)
+            c_nb.setdefault(b, []).append(a)
+        for _ in range(8):
+            upd_c = []
+            for v, nbs in c_nb.items():
+                if len(nbs) == 2:
+                    upd_c.append((v, v.co.lerp((nbs[0].co + nbs[1].co) * 0.5, 0.50)))
+            for v, np_c in upd_c:
+                v.co = np_c
+        bm_c0.normal_update()
+        bm_c0.to_mesh(p0.data)
+    bm_c0.free()
+    p0.data.update()
+
     ensure_dual_uv_preserve_uv0(p0, tile_m=0.34)
     ensure_dual_uv_preserve_uv0(p5, tile_m=0.28)
     ensure_dual_uv_preserve_uv0(p6, tile_m=0.28)
@@ -1148,20 +1191,21 @@ def build_classic_shirt_front_only(
             if rad.length > 1e-4:
                 v.co += rad.normalized() * 0.0046
             v.co.y -= 0.0018
-        for _ in range(6):
+        for _ in range(12):
             upd9 = []
             for v, nbs in vn_nb.items():
                 if len(nbs) == 2:
                     avg = (nbs[0].co + nbs[1].co) * 0.5
-                    upd9.append((v, v.co.lerp(avg, 0.48)))
+                    upd9.append((v, v.co.lerp(avg, 0.52)))
             for v, np9 in upd9:
                 v.co = np9
+        # Subtle outward-rolled clean inner collar facing (NO dark jagged back-face overhang peeking past front V-neck edge in 03!)
         ex9 = bmesh.ops.extrude_edge_only(bm9, edges=vneck_b_es)
         for g in ex9["geom"]:
             if isinstance(g, bmesh.types.BMVert):
                 rad_in = Vector((nk_ctr_xy.x - g.co.x, nk_ctr_xy.y - g.co.y, 0.0))
                 if rad_in.length > 1e-4:
-                    g.co += rad_in.normalized() * 0.0038 + Vector((0.0, 0.0022, -0.0035))
+                    g.co += rad_in.normalized() * 0.0022 + Vector((0.0, 0.0038, -0.0025))
             elif isinstance(g, bmesh.types.BMFace):
                 g.material_index = 0
                 g.smooth = True
@@ -1278,9 +1322,9 @@ def build_hardsurface_sword_and_socket(
     fwd_b = (R_hr_inv @ fwd_neg_y).normalized()
     fwd_b = (fwd_b - up_b * fwd_b.dot(up_b)).normalized()
 
-    # In build_procedural_angel_broadsword, crossguard bottom is at z ~ +0.065m above origin (z=0), pommel collar at -0.060m!
-    # Placing origin at palm_ctr_rest + palm_in * 0.022 + finger_dir * 0.011 - up_b * 0.015 leaves crisp leather neck below guard so thumb wraps BELOW guard cleanly!
-    pos_m = palm_ctr_rest + palm_in_dir * 0.022 + finger_dir_rest * 0.011 - up_b * 0.015
+    # In build_procedural_angel_broadsword, crossguard bottom is at z ~ +0.066m above origin (z=0), pommel collar at -0.062m!
+    # Shifting origin -0.022m along up_b leaves a crisp 10mm cord-wrapped leather clearance below the machined crossguard so index finger NEVER squashes against guard!
+    pos_m = palm_ctr_rest + palm_in_dir * 0.022 + finger_dir_rest * 0.011 - up_b * 0.022
 
     sockets = {
         "Socket_HandR_Sword": {

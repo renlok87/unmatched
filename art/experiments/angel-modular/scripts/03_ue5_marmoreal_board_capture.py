@@ -236,23 +236,23 @@ def main():
                 em_a.static_mesh_component.set_material(0, mi_embers)
             em_a.static_mesh_component.set_cast_shadow(False)
             grp.append(em_a)
-        # True multiplicative dark AO contact shadow directly under plinth + directional cast shadow onto Marmoreal board!
+        # Strong multiplicative ambient contact occlusion ring tightly hugging plinth rim + directional tabletop cast shadow onto Marmoreal board!
         sh_a = u.EditorLevelLibrary.spawn_actor_from_class(
-            u.StaticMeshActor, u.Vector(xy[0] + 1.0, xy[1] - 1.0, 0.06), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
+            u.StaticMeshActor, u.Vector(xy[0] + 1.5, xy[1] - 1.5, 0.08), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
         )
         sh_a.set_actor_label(f"{label}_SoftAOShadow")
         sh_a.static_mesh_component.set_static_mesh(plane_sm)
-        sh_a.set_actor_scale3d(u.Vector(0.68, 0.68, 1.0))
+        sh_a.set_actor_scale3d(u.Vector(0.80, 0.80, 1.0))
         sh_a.static_mesh_component.set_material(0, mat_soft_shadow)
         sh_a.static_mesh_component.set_cast_shadow(False)
         grp.append(sh_a)
 
         dir_a = u.EditorLevelLibrary.spawn_actor_from_class(
-            u.StaticMeshActor, u.Vector(xy[0] - 14.0, xy[1] - 34.0, 0.05), u.Rotator(pitch=0.0, yaw=-22.0, roll=0.0)
+            u.StaticMeshActor, u.Vector(xy[0] - 18.0, xy[1] - 42.0, 0.06), u.Rotator(pitch=0.0, yaw=-24.0, roll=0.0)
         )
         dir_a.set_actor_label(f"{label}_DirCastShadow")
         dir_a.static_mesh_component.set_static_mesh(plane_sm)
-        dir_a.set_actor_scale3d(u.Vector(0.48, 0.96, 1.0))
+        dir_a.set_actor_scale3d(u.Vector(0.58, 1.18, 1.0))
         dir_a.static_mesh_component.set_material(0, mat_dir_shadow)
         dir_a.static_mesh_component.set_cast_shadow(False)
         grp.append(dir_a)
