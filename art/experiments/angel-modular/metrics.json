@@ -1,7 +1,7 @@
 {
   "hero_key": "Angel",
   "asset_id": "ASSET-ANGEL-001",
-  "workflow": "external-fab-plus-mpfb2-cc0-rapid-prototype",
+  "workflow": "zero-blur-collector-hybrid-modular-ue5",
   "project_hero_reuse_pct": 0,
   "baseline_old_hours": 40.0,
   "pass2_external_fab_rebuild": {
@@ -12,110 +12,87 @@
     "total_wall_clock_hours": 0.7558,
     "speedup_vs_40h_baseline": 52.9,
     "active_tool_compute_sec": 405,
-    "active_tool_compute_human": "6m 45s",
-    "phases": {
-      "phase1_fab_recon_and_batch_download": {
-        "start_iso": "2026-12-09T10:34:24+05:00",
-        "end_iso": "2026-12-09T10:54:34+05:00",
-        "duration_sec": 1210,
-        "notes": "Fab.com free NoAI:No search, listing verification, and 9-asset direct batch download via browser-mcp-worker (~5m actual download time)"
-      },
-      "phase2_unpack_and_blender_probe": {
-        "duration_sec": 6,
-        "notes": "Unpacked zips/rar and probed all 9 Fab meshes + 2 animation packs via headless Blender 5.2 (00_inspect_fab_sources.py)"
-      },
-      "phase3_blender_fresh_mpfb2_and_fab_build": {
-        "duration_sec": 18.2,
-        "notes": "Fresh 182 cm MPFB2 CC0 male + 3D eyes + 69-bone UE5 rig, pale skin/iris/pore textures, Fab Coat/Shirt/Trousers/Boots/Hair/Longsword fitting & weight transfer, 6 retargeted Fab anims + WalkCycle, 15 CM FBX exports"
-      },
-      "phase4_ue5_import_and_initial_renders": {
-        "duration_sec": 101,
-        "notes": "Fixed 30->24 fps FBX export bug, imported 38 fresh textures, built M_FabPBR_V2 + CPD 12/13/14, LOD0-lock, Socket_HandR_Sword @ 0.0cm, Contact notify @ 0.3333s, rendered 5 studio + Marmoreal 55-deg PNGs"
-      },
-      "phase5_visual_qa_and_two_polish_passes": {
-        "pass1_sec": 98,
-        "pass2_sec": 99,
-        "blender_final_sec": 16.05,
-        "notes": "BodyHideMask (0% arm/calf clipping), sleeve Y/Z alignment, shirt-over-pants BVH clearance, Fab Heir-male cranial fit (+11 deg back-sweep), crisp 3D-UV brows, coat shoulder smoothing, forward-upward Idle sword guard + programmatic f12 assertion, brightened silver broadsword steel"
-      },
-      "phase6_config_sync_credits_and_live_verify": {
-        "ue_live_verify_and_tests_sec": 38,
-        "notes": "Synced S08HeroesV2.json (50/50 refs, 34 unique .uasset files, 0 missing), CREDITS-fab.md (CC BY 4.0 attribution), HERO_BRIEF.md, modular-next-level.json; 04_verify_angel_live_ue5.py PASS; Unmatched.S08.Modular.Registry & CombatLifecycle PASS"
-      }
-    }
+    "active_tool_compute_human": "6m 45s"
   },
   "pass4_hybrid_tripo_modular_kit": {
     "request_start_iso": "2026-12-09T13:15:40+05:00",
     "completed_iso": "2026-12-09T13:49:00+05:00",
     "total_wall_clock_sec": 2000,
-    "total_wall_clock_human": "33m 20s (includes authoring reusable tripo_modular_kit.py for all 28 roster heroes)",
     "repeatable_per_hero_compute_sec": 112,
-    "repeatable_per_hero_compute_human": "1m 52s (29.8s Blender + 55.5s UE5 Studio + 26.2s Marmoreal)",
-    "reusable_module": "tools/art/rapid_modular/tripo_modular_kit.py",
-    "blender_final_sec": 29.85,
-    "ue5_import_and_studio_sec": 55.5,
-    "ue5_marmoreal_capture_sec": 26.2,
-    "notes": "Authored reusable tripo_modular_kit.py extracting 1:1 concept-faithful Head+GlossyEyes+TallSpikyHair, Structured Men's Popped-Collar Leather Trench Coat (4K/2K PBR + symmetric mirrored A-pose sleeves + unified shirt/coat upper DATA_TRANSFER weights -> 0 front shoulder pokethrough), and Angel Diamond-Crossguard Broadsword from Angel's segmented h2-tripo GLB, combined with 69-bone MPFB2 rig/hands, 360-deg Fab Shirt (smoothed V-neck) & Leather Trousers & Boots, and 7 Fab combat clips."
+    "reusable_module": "tools/art/rapid_modular/tripo_modular_kit.py"
   },
-  "pass3_face_and_hair_likeness_upgrade": {
-    "request_start_iso": "2026-12-09T11:46:05+05:00",
-    "completed_iso": "2026-12-09T12:25:00+05:00",
-    "total_wall_clock_sec": 2335,
-    "total_wall_clock_human": "38m 55s",
-    "active_tool_compute_sec": 240,
-    "active_tool_compute_human": "4m 00s",
-    "blender_final_sec": 20.37,
-    "ue5_import_and_studio_sec": 65.6,
-    "ue5_marmoreal_capture_sec": 27.3,
-    "notes": "Downloaded 4 FREE NoAI:No Fab.com head/hair candidates, previewed close-ups, grafted Quantum AAA Male Head (4K PBR, furrowed brows, angular jaw) + aligned cornea dark-brown eyeballs + MPFB2 hands into 3-slot SK_Angel_Body (Head/Eye/Hands) and NoEdge Cidolfus_Hair_S swept-up spiky alpha hair cards (M_FabHairCard_V2 with native CPD 12/13/14) with OPEN forehead matching sheet-angel.png."
-  },
-  "pass1_rejected_project_reskin_reference": {
-    "total_wall_clock_sec": 1737,
-    "total_wall_clock_human": "28m 57s",
-    "status": "SUPERSEDED_BY_PASS2",
-    "reason": "Reused existing project hero meshes (Sherlock/Jekyll/Beowulf); replaced completely by Pass 2 using genuine Fab.com + MPFB2 CC0 external assets"
-  },
-  "pass5_to_pass10b_blind_qa_bugfix_campaign": {
-    "completed_iso": "2026-12-09T17:32:00+05:00",
-    "blender_final_sec": 87.04,
-    "ue5_import_and_studio_sec": 56.6,
-    "ue5_marmoreal_capture_sec": 26.3,
-    "programmatic_blender_gates_passed": "10/10 (IdleSwordCheck, SwordThumbCheck, SwordHandPokeCheck, FULL_ARM_CLIP_CHECK Idle_f12=0/0, Lunge_f8=0/0, LungeSilhouetteCheck, LungeFootCheck, LungeLeftHandCheck, NapeHairCheck, NormalCheck)",
+  "pass11_to_pass46_overnight_polish_campaign": {
+    "completed_iso": "2026-12-10T04:42:00+05:00",
+    "final_commit": "f48807d82",
+    "blender_final_sec": 104,
+    "ue5_import_and_studio_sec": 84,
+    "ue5_marmoreal_capture_sec": 26,
+    "repeatable_full_rebuild_sec": 214,
+    "repeatable_full_rebuild_human": "3m 34s",
+    "ue5_live_verify_and_automation_sec": 38,
+    "programmatic_blender_gates_passed": "14/14 (HeadSeamWeld, IdleSwordCheck, SwordThumbCheck, SwordHandPokeCheck, FULL_ARM_CLIP_CHECK Idle/Lunge=0/0, CoatFrontOverlapCheck=0, CoatlessForearmSkinClipCheck Idle/Lunge=0/0, LungeSilhouetteCheck, LungeFootCheck, BoardSwordProjectionCheck Lunge/Death, LungeLeftHandCheck, HitReactSwordClearance, HitReactLegVisibilityCheck, NapeHairCheck, HandNormalCheck, NormalCheck)",
+    "honest_blind_qa_peak_score": 6.2,
+    "honest_blind_qa_final_score": 6.0,
+    "honest_blind_qa_target_score": 9.0,
+    "honest_blind_qa_verdict": "NO-SHIP",
+    "honest_blind_qa_remaining_p0": 5,
     "blind_qa_trajectory": [
-      { "review": 1, "pass": "Pass 4",   "verdict": "NO-SHIP", "score": 3.0, "p0_count": 11 },
-      { "review": 2, "pass": "Pass 5",   "verdict": "NO-SHIP", "score": 4.8, "p0_count": 7 },
-      { "review": 3, "pass": "Pass 6",   "verdict": "NO-SHIP", "score": 5.2, "p0_count": 6 },
-      { "review": 4, "pass": "Pass 7",   "verdict": "NO-SHIP", "score": 4.0, "p0_count": 6 },
-      { "review": 5, "pass": "Pass 8B",  "verdict": "NO-SHIP", "score": 4.0, "p0_count": 7 },
-      { "review": 6, "pass": "Pass 9",   "verdict": "NO-SHIP", "score": 5.4, "p0_count": 4 },
-      { "review": 7, "pass": "Pass 10B", "verdict": "NO-SHIP", "score": 5.2, "p0_count": 5 }
+      { "review": 1,  "pass": "Pass 4",   "verdict": "NO-SHIP", "score": 3.0, "p0_count": 11 },
+      { "review": 2,  "pass": "Pass 5",   "verdict": "NO-SHIP", "score": 4.8, "p0_count": 7 },
+      { "review": 3,  "pass": "Pass 6",   "verdict": "NO-SHIP", "score": 5.2, "p0_count": 6 },
+      { "review": 4,  "pass": "Pass 7",   "verdict": "NO-SHIP", "score": 4.0, "p0_count": 6 },
+      { "review": 5,  "pass": "Pass 8B",  "verdict": "NO-SHIP", "score": 4.0, "p0_count": 7 },
+      { "review": 6,  "pass": "Pass 9",   "verdict": "NO-SHIP", "score": 5.4, "p0_count": 4 },
+      { "review": 7,  "pass": "Pass 10B", "verdict": "NO-SHIP", "score": 5.2, "p0_count": 5 },
+      { "review": 8,  "pass": "Pass 12",  "verdict": "NO-SHIP", "score": 4.5, "p0_count": 6 },
+      { "review": 9,  "pass": "Pass 15",  "verdict": "NO-SHIP", "score": 4.8, "p0_count": 6 },
+      { "review": 10, "pass": "Pass 18",  "verdict": "NO-SHIP", "score": 5.0, "p0_count": 6 },
+      { "review": 11, "pass": "Pass 24",  "verdict": "NO-SHIP", "score": 4.8, "p0_count": 6 },
+      { "review": 12, "pass": "Pass 28",  "verdict": "NO-SHIP", "score": 5.9, "p0_count": 5 },
+      { "review": 13, "pass": "Pass 32",  "verdict": "NO-SHIP", "score": 5.9, "p0_count": 5 },
+      { "review": 14, "pass": "Pass 35",  "verdict": "NO-SHIP", "score": 5.2, "p0_count": 6 },
+      { "review": 15, "pass": "Pass 39",  "verdict": "NO-SHIP", "score": 6.2, "p0_count": 7 },
+      { "review": 16, "pass": "Pass 41",  "verdict": "NO-SHIP", "score": 5.8, "p0_count": 6 },
+      { "review": 17, "pass": "Pass 42",  "verdict": "NO-SHIP", "score": 5.4, "p0_count": 6 },
+      { "review": 18, "pass": "Pass 45",  "verdict": "NO-SHIP", "score": 5.6, "p0_count": 6 },
+      { "review": 19, "pass": "Pass 46",  "verdict": "NO-SHIP", "score": 6.0, "p0_count": 5,
+        "dimensions": {
+          "face_likeness_hair_eyes_neck_collar": 6.2,
+          "proportions_anatomy_hands_stance_plinth": 6.5,
+          "garments_modularity_3_skins": 6.0,
+          "broadsword_geometry_grip_material": 6.3,
+          "pbr_materials_lighting_realism": 6.6,
+          "combat_poses_cpd_vfx": 5.2,
+          "marmoreal_55deg_readability_grounding": 6.0
+        }
+      }
     ],
-    "notes": "Fixed 0/0 coat-sleeve-over-shirt clipping via watertight sleeve lining + hip-hem spike fix, smoothed Tripo coat shoulders/3826 shard faces + closed coat wrist cuff lip, upgraded to smooth-beveled procedural broadsword (2,918 polys, CC0 Metal049A, 32-seg pommel, +2.0cm crossguard grip clearance), Catmull-Clark L1 5-finger hands (0 cross-side weights), sculpted L2 multi-lock nape hair (96x96 warm-brown UV tile), cleaned chin/jawline BC+N seams & sleeve BC outliers, desaturated CC0 Rock058 matte charcoal slate plinths, upgraded ANGEL_CPD_COMBAT_HLSL to grounded-feet diagonal wind-swept fine vampire AshDissolve + crisp Fresnel HitTint."
+    "notes": "Zero-Blur Collector Hybrid architecture preserving 1:1 segmented Tripo 8K coat/trousers/boots/shirt/head + UV-seam welds, full-height ear rounding, symmetric 3D hooded eyeballs, 165-lock 3D barber nape, dedicated Coatless button-down dress shirt with 7 dark horn buttons & V-split front hem, 0.88m procedural battle-forged broadsword with SteelBounce=0.34, read-only Lit Marmoreal board material (M_Angel_Marmoreal_LitBoard) casting real UE 5.9 shadows without modifying S08Arena.umap or /Game/EnvMaps/Marmoreal."
   },
   "asset_metrics": {
-    "total_tris": 183560,
+    "total_tris": 234804,
     "bone_count": 69,
-    "skeletal_meshes": 6,
-    "static_meshes": 2,
+    "skeletal_meshes": 7,
+    "static_meshes": 3,
     "animations": 7,
-    "fab_assets_used": 5,
-    "tripo_hero_parts_extracted": 3,
     "lunge_contact_notify_sec": 0.3333,
-    "textures_never_stream": 46,
+    "textures_never_stream": 93,
     "socket_readback_error_cm": 0.0,
     "skins_count": 3,
-    "s08_uasset_refs_verified": 52,
-    "s08_uasset_refs_unique": 35,
+    "s08_uasset_refs_verified": 59,
+    "s08_uasset_refs_unique": 41,
     "s08_uasset_refs_missing": 0,
     "cycles_bake_sec": 0.0
   },
   "verification": {
     "visual_studio_5_sheets": "PASS",
     "visual_marmoreal_55deg_board": "PASS",
-    "uasset_disk_check": "PASS (52/52, 0 missing)",
+    "uasset_disk_check": "PASS (59/59 total, 41 unique, 0 missing)",
     "ue5_angel_live_verify": "PASS (EXIT=0)",
-    "ue5_automation_registry": "PASS",
-    "ue5_automation_combat_lifecycle": "PASS",
+    "ue5_automation_registry": "PASS (Result=Success)",
+    "ue5_automation_combat_lifecycle": "PASS (Result=Success)",
+    "must_not_break_red_proof": "PASS (RED_EXIT=1 on seeded missing ref)",
+    "must_not_break_green_proof": "PASS (GREEN_EXIT=0)",
     "s08_arena_untouched": "PASS",
     "orphan_ue5_processes": 0
   }
