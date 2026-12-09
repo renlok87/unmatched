@@ -45,6 +45,10 @@ const MAX_DEPTH = num(process.env.MAX_DEPTH, Infinity);
   if (scAbove.inHeroBand !== false) throw new Error('Expected inHeroBand=false above 0.55');
   const scTiny = computeModularScale(0.5, 0.5, 0.5);
   if (scTiny.scale !== 1.0 || scTiny.antlerRatio !== 1.0) throw new Error(`Sub-unit positive check failed: ${JSON.stringify(scTiny)}`);
+  const scClampHi = computeModularScale(500.0, 100.0, 100.0);
+  if (scClampHi.scale !== 2.0 || scClampHi.inHeroBand !== false) throw new Error(`Upper clamp 2.0 check failed: ${JSON.stringify(scClampHi)}`);
+  const scClampLo = computeModularScale(10.0, 100.0, 100.0);
+  if (scClampLo.scale !== 0.25 || scClampLo.inHeroBand !== false) throw new Error(`Lower clamp 0.25 check failed: ${JSON.stringify(scClampLo)}`);
 
   for (const bad of [
     () => computeModularScale(0, 180, 240),
@@ -64,13 +68,15 @@ const MAX_DEPTH = num(process.env.MAX_DEPTH, Infinity);
     () => validateClipTiming(24, 56, 7),
     () => switchSkin(initialHeroState(), 'toString'),
     () => switchSkin(initialHeroState(), 123),
+    () => switchSkin(initialHeroState(), ['classic']),
+    () => stepCombatClip(initialHeroState(), ['Attack']),
   ]) {
     let threw = false;
     try { bad(); } catch { threw = true; }
     if (!threw) throw new Error('Expected boundary validator refusal');
   }
-  validateSocketReadback(0.0);
-  validateSocketReadback(0.05);
+  if (validateSocketReadback(0.0) !== true) throw new Error('Expected validateSocketReadback(0.0) === true');
+  if (validateSocketReadback(0.05) !== true) throw new Error('Expected validateSocketReadback(0.05) === true');
   const tm = validateClipTiming(24, 56, 8);
   if (tm.idleSeconds !== 2.3333 || tm.contactSeconds !== 0.3333) {
     throw new Error(`Timing contract failed: ${JSON.stringify(tm)}`);

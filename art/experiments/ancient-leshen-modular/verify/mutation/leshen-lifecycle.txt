@@ -1,23 +1,15 @@
 $ node verify/leshen-contract-check.mjs
 mutate leshen-lifecycle
 files scripts/leshen_contract.mjs
-planted 300 of 571 possible edits (sampled, seed 1, at most 300).
-killed    288. The check failed on a planted defect.
-survived  12. The check passed with the defect in place.
+planted 300 of 577 possible edits (sampled, seed 1, at most 300).
+killed    296. The check failed on a planted defect.
+survived  4. The check passed with the defect in place.
 invalid   0. The edit left code that does not parse, so it was not run.
-score     288 of 300 caught of the defects that ran, 96%.
+score     296 of 300 caught of the defects that ran, 98.7%.
 
 survivors. Each is a defect the check did not notice.
-  scripts/leshen_contract.mjs:32  number: 2.0 becomes 3
-  scripts/leshen_contract.mjs:45  boolean: true becomes false
   scripts/leshen_contract.mjs:49  operand: delete !Number.isInteger(fps) ||
   scripts/leshen_contract.mjs:51  operand: delete !Number.isInteger(lungeContactFrame) ||
-  scripts/leshen_contract.mjs:62  arithmetic: - becomes +
-  scripts/leshen_contract.mjs:70  condition: typeof skinId !== 'string' || !Object.prototype.hasOwnProperty.call(LESHEN_SKINS, skinId) becomes false
-  scripts/leshen_contract.mjs:70  logic: || becomes &&
-  scripts/leshen_contract.mjs:71  throw: delete throw new Error(`unknown skinId: ${String(skinId)}`);
-  scripts/leshen_contract.mjs:73  operand: delete state.clip === 'DeathSettle' &&
-  scripts/leshen_contract.mjs:81  arithmetic: - becomes +
   scripts/leshen_contract.mjs:86  operand: delete typeof event !== 'string' ||
   scripts/leshen_contract.mjs:110  condition: event === 'ClipFinished' becomes true
 
@@ -32,38 +24,34 @@ every defect
   killed    scripts/leshen_contract.mjs:4  word: 'SkullAntlers' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:4  word: 'SkullAntlers' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:4  word: 'SkullAntlers' becomes 'RitualFetishes'. exit 1
-  killed    scripts/leshen_contract.mjs:4  word: 'Claws' becomes 'RitualFetishes'. exit 1
-  killed    scripts/leshen_contract.mjs:4  word: 'Claws' becomes 'FrostCrystals'. exit 1
-  killed    scripts/leshen_contract.mjs:4  word: 'MossWraps' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:4  word: 'Claws' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:4  word: 'MossWraps' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:4  word: 'ShoulderBranches' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:4  word: 'ShoulderBranches' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:4  word: 'ShoulderBranches' becomes 'BlightMantle'. exit 1
-  killed    scripts/leshen_contract.mjs:4  word: 'RitualFetishes' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:4  word: 'RitualFetishes' becomes 'MossWraps'. exit 1
-  killed    scripts/leshen_contract.mjs:4  word: 'RitualFetishes' becomes 'BlightMantle'. exit 1
+  killed    scripts/leshen_contract.mjs:4  word: 'RitualFetishes' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:4  word: 'RitualFetishes' becomes 'FrostCrystals'. exit 1
-  killed    scripts/leshen_contract.mjs:4  word: 'BlightMantle' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:4  word: 'BlightMantle' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:4  word: 'BlightMantle' becomes 'RitualFetishes'. exit 1
-  killed    scripts/leshen_contract.mjs:4  word: 'FrostCrystals' becomes 'SkullAntlers'. exit 1
+  killed    scripts/leshen_contract.mjs:4  word: 'BlightMantle' becomes 'FrostCrystals'. exit 1
   killed    scripts/leshen_contract.mjs:4  word: 'FrostCrystals' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:4  word: 'FrostCrystals' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:4  word: 'FrostCrystals' becomes 'RitualFetishes'. exit 1
-  killed    scripts/leshen_contract.mjs:5  word: 'CrowShoulder' becomes 'MossWraps'. exit 1
+  killed    scripts/leshen_contract.mjs:4  word: 'FrostCrystals' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:5  word: 'CrowShoulder' becomes 'ShoulderBranches'. exit 1
-  killed    scripts/leshen_contract.mjs:5  word: 'CrowShoulder' becomes 'RitualFetishes'. exit 1
-  killed    scripts/leshen_contract.mjs:5  word: 'CrowShoulder' becomes 'BlightMantle'. exit 1
+  killed    scripts/leshen_contract.mjs:5  word: 'CrowForearmR' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:5  word: 'CrowForearmR' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:5  word: 'CrowForearmR' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:5  word: 'CrowForearmR' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:5  word: 'CrowForearmR' becomes 'BlightMantle'. exit 1
-  killed    scripts/leshen_contract.mjs:5  word: 'CrowForearmL' becomes 'MossWraps'. exit 1
-  killed    scripts/leshen_contract.mjs:5  word: 'CrowForearmL' becomes 'BlightMantle'. exit 1
+  killed    scripts/leshen_contract.mjs:5  word: 'CrowForearmL' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:9  word: 'classic' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:9  word: 'classic' becomes 'Claws'. exit 1
-  killed    scripts/leshen_contract.mjs:9  word: 'classic' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:9  word: 'classic' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:9  word: 'classic' becomes 'RitualFetishes'. exit 1
-  killed    scripts/leshen_contract.mjs:10  word: 'RitualFetishes' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:9  word: 'classic' becomes 'BlightMantle'. exit 1
+  killed    scripts/leshen_contract.mjs:10  word: 'RitualFetishes' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:10  word: 'RitualFetishes' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:10  word: 'RitualFetishes' becomes 'FrostCrystals'. exit 1
   killed    scripts/leshen_contract.mjs:10  word: 'BlightMantle' becomes 'SkullAntlers'. exit 1
@@ -71,253 +59,255 @@ every defect
   killed    scripts/leshen_contract.mjs:10  word: 'BlightMantle' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:10  word: 'BlightMantle' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:10  word: 'BlightMantle' becomes 'RitualFetishes'. exit 1
-  killed    scripts/leshen_contract.mjs:10  word: 'FrostCrystals' becomes 'SkullAntlers'. exit 1
-  killed    scripts/leshen_contract.mjs:10  word: 'FrostCrystals' becomes 'RitualFetishes'. exit 1
-  killed    scripts/leshen_contract.mjs:14  word: 'frostwood' becomes 'MossWraps'. exit 1
+  killed    scripts/leshen_contract.mjs:10  word: 'BlightMantle' becomes 'FrostCrystals'. exit 1
+  killed    scripts/leshen_contract.mjs:10  word: 'FrostCrystals' becomes 'Claws'. exit 1
+  killed    scripts/leshen_contract.mjs:10  word: 'FrostCrystals' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:14  word: 'frostwood' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:14  word: 'frostwood' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:14  word: 'frostwood' becomes 'BlightMantle'. exit 1
+  killed    scripts/leshen_contract.mjs:15  word: 'RitualFetishes' becomes 'Claws'. exit 1
+  killed    scripts/leshen_contract.mjs:15  word: 'RitualFetishes' becomes 'MossWraps'. exit 1
+  killed    scripts/leshen_contract.mjs:15  word: 'RitualFetishes' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:15  word: 'RitualFetishes' becomes 'BlightMantle'. exit 1
+  killed    scripts/leshen_contract.mjs:15  word: 'RitualFetishes' becomes 'FrostCrystals'. exit 1
   killed    scripts/leshen_contract.mjs:15  word: 'BlightMantle' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:15  word: 'BlightMantle' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:15  word: 'BlightMantle' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:15  word: 'BlightMantle' becomes 'ShoulderBranches'. exit 1
-  killed    scripts/leshen_contract.mjs:15  word: 'BlightMantle' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:15  word: 'BlightMantle' becomes 'FrostCrystals'. exit 1
   killed    scripts/leshen_contract.mjs:19  word: 'ashen_blight' becomes 'SkullAntlers'. exit 1
-  killed    scripts/leshen_contract.mjs:19  word: 'ashen_blight' becomes 'Claws'. exit 1
-  killed    scripts/leshen_contract.mjs:19  word: 'ashen_blight' becomes 'RitualFetishes'. exit 1
+  killed    scripts/leshen_contract.mjs:19  word: 'ashen_blight' becomes 'BlightMantle'. exit 1
+  killed    scripts/leshen_contract.mjs:20  word: 'MossWraps' becomes 'SkullAntlers'. exit 1
+  killed    scripts/leshen_contract.mjs:20  word: 'MossWraps' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:20  word: 'MossWraps' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:20  word: 'MossWraps' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:20  word: 'ShoulderBranches' becomes 'SkullAntlers'. exit 1
-  killed    scripts/leshen_contract.mjs:20  word: 'ShoulderBranches' becomes 'Claws'. exit 1
-  killed    scripts/leshen_contract.mjs:20  word: 'ShoulderBranches' becomes 'MossWraps'. exit 1
-  killed    scripts/leshen_contract.mjs:20  word: 'ShoulderBranches' becomes 'BlightMantle'. exit 1
+  killed    scripts/leshen_contract.mjs:20  word: 'ShoulderBranches' becomes 'RitualFetishes'. exit 1
+  killed    scripts/leshen_contract.mjs:20  word: 'ShoulderBranches' becomes 'FrostCrystals'. exit 1
+  killed    scripts/leshen_contract.mjs:20  word: 'FrostCrystals' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:20  word: 'FrostCrystals' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:20  word: 'FrostCrystals' becomes 'MossWraps'. exit 1
+  killed    scripts/leshen_contract.mjs:20  word: 'FrostCrystals' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:20  word: 'FrostCrystals' becomes 'RitualFetishes'. exit 1
-  killed    scripts/leshen_contract.mjs:20  word: 'FrostCrystals' becomes 'BlightMantle'. exit 1
-  killed    scripts/leshen_contract.mjs:25  word: 'Idle' becomes 'SkullAntlers'. exit 1
-  killed    scripts/leshen_contract.mjs:25  word: 'Idle' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:25  word: 'Idle' becomes 'MossWraps'. exit 1
-  killed    scripts/leshen_contract.mjs:25  word: 'Idle' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:25  word: 'Walk' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:25  word: 'Walk' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:25  word: 'Walk' becomes 'BlightMantle'. exit 1
-  killed    scripts/leshen_contract.mjs:25  word: 'LungeAttack' becomes 'MossWraps'. exit 1
-  killed    scripts/leshen_contract.mjs:25  word: 'LungeAttack' becomes 'ShoulderBranches'. exit 1
-  killed    scripts/leshen_contract.mjs:25  word: 'LungeAttack' becomes 'RitualFetishes'. exit 1
+  killed    scripts/leshen_contract.mjs:25  word: 'LungeAttack' becomes 'SkullAntlers'. exit 1
+  killed    scripts/leshen_contract.mjs:25  word: 'HitReact' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:25  word: 'HitReact' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:25  word: 'DefenseBlock' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:25  word: 'DefenseBlock' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:25  word: 'DefenseBlock' becomes 'RitualFetishes'. exit 1
+  killed    scripts/leshen_contract.mjs:25  word: 'DefenseBlock' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:25  word: 'Victory' becomes 'Claws'. exit 1
-  killed    scripts/leshen_contract.mjs:25  word: 'Victory' becomes 'MossWraps'. exit 1
-  killed    scripts/leshen_contract.mjs:25  word: 'Victory' becomes 'ShoulderBranches'. exit 1
-  killed    scripts/leshen_contract.mjs:25  word: 'Victory' becomes 'BlightMantle'. exit 1
-  killed    scripts/leshen_contract.mjs:25  word: 'DeathSettle' becomes 'MossWraps'. exit 1
+  killed    scripts/leshen_contract.mjs:25  word: 'DeathSettle' becomes 'Claws'. exit 1
+  killed    scripts/leshen_contract.mjs:25  word: 'DeathSettle' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:25  word: 'DeathSettle' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'MoveStart' becomes 'SkullAntlers'. exit 1
-  killed    scripts/leshen_contract.mjs:26  word: 'MoveStart' becomes 'Claws'. exit 1
+  killed    scripts/leshen_contract.mjs:26  word: 'MoveStart' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'MoveStart' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:26  word: 'MoveStart' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'MoveEnd' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'MoveEnd' becomes 'Claws'. exit 1
-  killed    scripts/leshen_contract.mjs:26  word: 'MoveEnd' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'MoveEnd' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:26  word: 'MoveEnd' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'Attack' becomes 'SkullAntlers'. exit 1
-  killed    scripts/leshen_contract.mjs:26  word: 'Attack' becomes 'Claws'. exit 1
-  killed    scripts/leshen_contract.mjs:26  word: 'Attack' becomes 'MossWraps'. exit 1
-  killed    scripts/leshen_contract.mjs:26  word: 'Attack' becomes 'ShoulderBranches'. exit 1
-  killed    scripts/leshen_contract.mjs:26  word: 'Attack' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'Blocked' becomes 'Claws'. exit 1
+  killed    scripts/leshen_contract.mjs:26  word: 'Blocked' becomes 'MossWraps'. exit 1
+  killed    scripts/leshen_contract.mjs:26  word: 'Blocked' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'Blocked' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'Blocked' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'Damaged' becomes 'SkullAntlers'. exit 1
-  killed    scripts/leshen_contract.mjs:26  word: 'Damaged' becomes 'Claws'. exit 1
-  killed    scripts/leshen_contract.mjs:26  word: 'Damaged' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'Damaged' becomes 'RitualFetishes'. exit 1
-  killed    scripts/leshen_contract.mjs:26  word: 'Damaged' becomes 'BlightMantle'. exit 1
+  killed    scripts/leshen_contract.mjs:26  word: 'Victory' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'Victory' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'Victory' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'ClipFinished' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'ClipFinished' becomes 'Claws'. exit 1
+  killed    scripts/leshen_contract.mjs:26  word: 'ClipFinished' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'ClipFinished' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'ClipFinished' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'ClipFinished' becomes 'BlightMantle'. exit 1
-  killed    scripts/leshen_contract.mjs:26  word: 'Defeated' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'Defeated' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'Defeated' becomes 'MossWraps'. exit 1
-  killed    scripts/leshen_contract.mjs:26  word: 'Defeated' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:26  word: 'Defeated' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:26  word: 'Defeated' becomes 'BlightMantle'. exit 1
-  killed    scripts/leshen_contract.mjs:29  condition: !Number.isFinite(budgetUU) || budgetUU <= 0 becomes false. exit 1
+  killed    scripts/leshen_contract.mjs:29  condition: !Number.isFinite(budgetUU) || budgetUU <= 0 becomes true. exit 1
   killed    scripts/leshen_contract.mjs:29  operand: delete !Number.isFinite(budgetUU) ||. exit 1
-  killed    scripts/leshen_contract.mjs:29  operand: delete || budgetUU <= 0. exit 1
   killed    scripts/leshen_contract.mjs:29  number: 0 becomes 1. exit 1
-  killed    scripts/leshen_contract.mjs:29  throw: delete throw new Error('budgetUU must be positive');. exit 1
+  killed    scripts/leshen_contract.mjs:29  throw: throw new Error('budgetUU must be positive'); becomes return budgetUU;. exit 1
+  killed    scripts/leshen_contract.mjs:30  logic: || becomes &&. exit 1
+  killed    scripts/leshen_contract.mjs:30  throw: delete throw new Error('figureTopUU must be positive');. exit 1
+  killed    scripts/leshen_contract.mjs:30  throw: throw new Error('figureTopUU must be positive'); becomes return budgetUU;. exit 1
   killed    scripts/leshen_contract.mjs:31  condition: !Number.isFinite(boundsTopUU) || boundsTopUU < figureTopUU becomes true. exit 1
-  killed    scripts/leshen_contract.mjs:31  condition: !Number.isFinite(boundsTopUU) || boundsTopUU < figureTopUU becomes false. exit 1
-  killed    scripts/leshen_contract.mjs:31  operand: delete !Number.isFinite(boundsTopUU) ||. exit 1
+  killed    scripts/leshen_contract.mjs:31  operand: delete || boundsTopUU < figureTopUU. exit 1
   killed    scripts/leshen_contract.mjs:31  logic: || becomes &&. exit 1
-  killed    scripts/leshen_contract.mjs:31  compare: < becomes <=. exit 1
-  survived  scripts/leshen_contract.mjs:32  number: 2.0 becomes 3
-  killed    scripts/leshen_contract.mjs:35  arithmetic: / becomes *. exit 1
+  killed    scripts/leshen_contract.mjs:32  number: 2.0 becomes 3. exit 1
+  killed    scripts/leshen_contract.mjs:33  arithmetic: / becomes *. exit 1
+  killed    scripts/leshen_contract.mjs:35  arithmetic: * becomes /. exit 1
   killed    scripts/leshen_contract.mjs:35  number: 10000 becomes 10001. exit 1
+  killed    scripts/leshen_contract.mjs:36  arithmetic: * becomes /. exit 1
   killed    scripts/leshen_contract.mjs:36  number: 10000 becomes 10001. exit 1
-  killed    scripts/leshen_contract.mjs:36  arithmetic: / becomes *. exit 1
-  killed    scripts/leshen_contract.mjs:36  number: 10000 becomes 10001. exit 1
+  killed    scripts/leshen_contract.mjs:37  compare: >= becomes >. exit 1
   killed    scripts/leshen_contract.mjs:37  logic: && becomes ||. exit 1
-  killed    scripts/leshen_contract.mjs:37  number: 0.55 becomes 1.55. exit 1
-  killed    scripts/leshen_contract.mjs:42  condition: !Number.isFinite(errCm) || errCm < 0 || errCm > 0.05 becomes false. exit 1
-  killed    scripts/leshen_contract.mjs:42  operand: delete || errCm < 0. exit 1
+  killed    scripts/leshen_contract.mjs:42  condition: !Number.isFinite(errCm) || errCm < 0 || errCm > 0.05 becomes true. exit 1
+  killed    scripts/leshen_contract.mjs:42  operand: delete !Number.isFinite(errCm) ||. exit 1
+  killed    scripts/leshen_contract.mjs:42  number: 0 becomes 1. exit 1
+  killed    scripts/leshen_contract.mjs:42  compare: > becomes >=. exit 1
+  killed    scripts/leshen_contract.mjs:42  number: 0.05 becomes 1.05. exit 1
   killed    scripts/leshen_contract.mjs:43  throw: delete throw new Error('socket readback error out of [0, 0.05] cm');. exit 1
   killed    scripts/leshen_contract.mjs:43  throw: throw new Error('socket readback error out of [0, 0.05] cm'); becomes return errCm;. exit 1
-  survived  scripts/leshen_contract.mjs:45  boolean: true becomes false
+  killed    scripts/leshen_contract.mjs:45  boolean: true becomes false. exit 1
   killed    scripts/leshen_contract.mjs:49  condition: !Number.isInteger(fps) || fps !== 24 becomes true. exit 1
-  killed    scripts/leshen_contract.mjs:49  condition: !Number.isInteger(fps) || fps !== 24 becomes false. exit 1
   survived  scripts/leshen_contract.mjs:49  operand: delete !Number.isInteger(fps) ||
-  killed    scripts/leshen_contract.mjs:49  operand: delete || fps !== 24. exit 1
+  killed    scripts/leshen_contract.mjs:49  logic: || becomes &&. exit 1
   killed    scripts/leshen_contract.mjs:49  compare: !== becomes ===. exit 1
+  killed    scripts/leshen_contract.mjs:49  number: 24 becomes 25. exit 1
   killed    scripts/leshen_contract.mjs:49  throw: delete throw new Error('fps must be 24');. exit 1
-  killed    scripts/leshen_contract.mjs:49  throw: throw new Error('fps must be 24'); becomes return fps;. exit 1
-  killed    scripts/leshen_contract.mjs:50  compare: !== becomes ===. exit 1
-  killed    scripts/leshen_contract.mjs:50  throw: throw new Error('idleFrames must be 56'); becomes return fps;. exit 1
+  killed    scripts/leshen_contract.mjs:50  condition: !Number.isInteger(idleFrames) || idleFrames !== 56 becomes true. exit 1
+  killed    scripts/leshen_contract.mjs:50  logic: || becomes &&. exit 1
+  killed    scripts/leshen_contract.mjs:50  number: 56 becomes 57. exit 1
   killed    scripts/leshen_contract.mjs:51  condition: !Number.isInteger(lungeContactFrame) || lungeContactFrame !== 8 becomes true. exit 1
+  killed    scripts/leshen_contract.mjs:51  condition: !Number.isInteger(lungeContactFrame) || lungeContactFrame !== 8 becomes false. exit 1
   survived  scripts/leshen_contract.mjs:51  operand: delete !Number.isInteger(lungeContactFrame) ||
   killed    scripts/leshen_contract.mjs:51  operand: delete || lungeContactFrame !== 8. exit 1
   killed    scripts/leshen_contract.mjs:51  logic: || becomes &&. exit 1
   killed    scripts/leshen_contract.mjs:51  compare: !== becomes ===. exit 1
-  killed    scripts/leshen_contract.mjs:51  number: 8 becomes 9. exit 1
   killed    scripts/leshen_contract.mjs:51  throw: delete throw new Error('lungeContactFrame must be 8');. exit 1
   killed    scripts/leshen_contract.mjs:53  arithmetic: / becomes *. exit 1
   killed    scripts/leshen_contract.mjs:53  number: 10000 becomes 10001. exit 1
-  killed    scripts/leshen_contract.mjs:53  arithmetic: / becomes *. exit 1
+  killed    scripts/leshen_contract.mjs:54  arithmetic: / becomes *. exit 1
+  killed    scripts/leshen_contract.mjs:54  arithmetic: * becomes /. exit 1
   killed    scripts/leshen_contract.mjs:54  arithmetic: / becomes *. exit 1
   killed    scripts/leshen_contract.mjs:54  number: 10000 becomes 10001. exit 1
-  killed    scripts/leshen_contract.mjs:54  arithmetic: / becomes *. exit 1
-  killed    scripts/leshen_contract.mjs:60  word: 'classic' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:60  word: 'classic' becomes 'Claws'. exit 1
+  killed    scripts/leshen_contract.mjs:60  word: 'classic' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:60  word: 'classic' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:60  word: 'classic' becomes 'RitualFetishes'. exit 1
-  killed    scripts/leshen_contract.mjs:60  word: 'classic' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:61  arithmetic: - becomes +. exit 1
-  survived  scripts/leshen_contract.mjs:62  arithmetic: - becomes +
+  killed    scripts/leshen_contract.mjs:63  word: 'Idle' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:63  word: 'Idle' becomes 'ShoulderBranches'. exit 1
-  killed    scripts/leshen_contract.mjs:63  word: 'Idle' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:63  word: 'Idle' becomes 'BlightMantle'. exit 1
-  killed    scripts/leshen_contract.mjs:70  condition: typeof skinId !== 'string' || !Object.prototype.hasOwnProperty.call(LESHEN_SKINS, skinId) becomes true. exit 1
-  survived  scripts/leshen_contract.mjs:70  condition: typeof skinId !== 'string' || !Object.prototype.hasOwnProperty.call(LESHEN_SKINS, skinId) becomes false
+  killed    scripts/leshen_contract.mjs:65  number: 0 becomes 1. exit 1
+  killed    scripts/leshen_contract.mjs:70  condition: typeof skinId !== 'string' || !Object.prototype.hasOwnProperty.call(LESHEN_SKINS, skinId) becomes false. exit 1
+  killed    scripts/leshen_contract.mjs:70  operand: delete typeof skinId !== 'string' ||. exit 1
   killed    scripts/leshen_contract.mjs:70  compare: !== becomes ===. exit 1
-  killed    scripts/leshen_contract.mjs:70  word: 'string' becomes 'Claws'. exit 1
+  killed    scripts/leshen_contract.mjs:70  word: 'string' becomes 'SkullAntlers'. exit 1
+  killed    scripts/leshen_contract.mjs:70  word: 'string' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:70  word: 'string' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:70  word: 'string' becomes 'BlightMantle'. exit 1
-  survived  scripts/leshen_contract.mjs:70  logic: || becomes &&
-  survived  scripts/leshen_contract.mjs:71  throw: delete throw new Error(`unknown skinId: ${String(skinId)}`);
+  killed    scripts/leshen_contract.mjs:70  logic: || becomes &&. exit 1
+  killed    scripts/leshen_contract.mjs:71  throw: throw new Error(`unknown skinId: ${String(skinId)}`); becomes return state;. exit 1
   killed    scripts/leshen_contract.mjs:73  condition: state.clip === 'DeathSettle' && state.dissolveProgress >= 1 becomes true. exit 1
   killed    scripts/leshen_contract.mjs:73  condition: state.clip === 'DeathSettle' && state.dissolveProgress >= 1 becomes false. exit 1
-  survived  scripts/leshen_contract.mjs:73  operand: delete state.clip === 'DeathSettle' &&
   killed    scripts/leshen_contract.mjs:73  operand: delete && state.dissolveProgress >= 1. exit 1
+  killed    scripts/leshen_contract.mjs:73  compare: === becomes !==. exit 1
   killed    scripts/leshen_contract.mjs:73  word: 'DeathSettle' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:73  word: 'DeathSettle' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:73  word: 'DeathSettle' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:73  word: 'DeathSettle' becomes 'ShoulderBranches'. exit 1
-  killed    scripts/leshen_contract.mjs:73  word: 'DeathSettle' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:73  word: 'DeathSettle' becomes 'BlightMantle'. exit 1
-  killed    scripts/leshen_contract.mjs:73  logic: && becomes ||. exit 1
-  killed    scripts/leshen_contract.mjs:73  number: 1 becomes 0. exit 1
+  killed    scripts/leshen_contract.mjs:73  compare: >= becomes >. exit 1
   killed    scripts/leshen_contract.mjs:74  throw: delete throw new Error('cannot switch skin once dissolved');. exit 1
   killed    scripts/leshen_contract.mjs:80  arithmetic: - becomes +. exit 1
-  survived  scripts/leshen_contract.mjs:81  arithmetic: - becomes +
+  killed    scripts/leshen_contract.mjs:86  condition: typeof event !== 'string' || !VALID_EVENTS.includes(event) becomes true. exit 1
   survived  scripts/leshen_contract.mjs:86  operand: delete typeof event !== 'string' ||
+  killed    scripts/leshen_contract.mjs:86  word: 'string' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:86  word: 'string' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:86  word: 'string' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:86  word: 'string' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:86  logic: || becomes &&. exit 1
+  killed    scripts/leshen_contract.mjs:87  throw: throw new Error(`invalid combat event: ${String(event)}`); becomes return state;. exit 1
   killed    scripts/leshen_contract.mjs:89  condition: state.clip === 'DeathSettle' becomes true. exit 1
-  killed    scripts/leshen_contract.mjs:89  compare: === becomes !==. exit 1
+  killed    scripts/leshen_contract.mjs:89  word: 'DeathSettle' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:89  word: 'DeathSettle' becomes 'Claws'. exit 1
-  killed    scripts/leshen_contract.mjs:89  word: 'DeathSettle' becomes 'MossWraps'. exit 1
+  killed    scripts/leshen_contract.mjs:89  word: 'DeathSettle' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:90  throw: delete throw new Error('DeathSettle is terminal');. exit 1
   killed    scripts/leshen_contract.mjs:90  throw: throw new Error('DeathSettle is terminal'); becomes return state;. exit 1
-  killed    scripts/leshen_contract.mjs:94  condition: event === 'Defeated' becomes true. exit 1
+  killed    scripts/leshen_contract.mjs:93  boolean: false becomes true. exit 1
+  killed    scripts/leshen_contract.mjs:94  condition: event === 'Defeated' becomes false. exit 1
   killed    scripts/leshen_contract.mjs:94  compare: === becomes !==. exit 1
-  killed    scripts/leshen_contract.mjs:94  word: 'Defeated' becomes 'SkullAntlers'. exit 1
-  killed    scripts/leshen_contract.mjs:94  word: 'Defeated' becomes 'Claws'. exit 1
+  killed    scripts/leshen_contract.mjs:94  word: 'Defeated' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:94  word: 'Defeated' becomes 'RitualFetishes'. exit 1
-  killed    scripts/leshen_contract.mjs:94  word: 'Defeated' becomes 'BlightMantle'. exit 1
-  killed    scripts/leshen_contract.mjs:95  word: 'DeathSettle' becomes 'MossWraps'. exit 1
+  killed    scripts/leshen_contract.mjs:95  word: 'DeathSettle' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:96  condition: event === 'Damaged' becomes false. exit 1
   killed    scripts/leshen_contract.mjs:96  word: 'Damaged' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:96  word: 'Damaged' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:97  word: 'HitReact' becomes 'Claws'. exit 1
-  killed    scripts/leshen_contract.mjs:97  word: 'HitReact' becomes 'BlightMantle'. exit 1
-  killed    scripts/leshen_contract.mjs:98  boolean: true becomes false. exit 1
+  killed    scripts/leshen_contract.mjs:97  word: 'HitReact' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:97  word: 'HitReact' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:99  condition: event === 'Attack' becomes true. exit 1
   killed    scripts/leshen_contract.mjs:99  compare: === becomes !==. exit 1
-  killed    scripts/leshen_contract.mjs:99  word: 'Attack' becomes 'SkullAntlers'. exit 1
-  killed    scripts/leshen_contract.mjs:99  word: 'Attack' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:99  word: 'Attack' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:100  word: 'LungeAttack' becomes 'SkullAntlers'. exit 1
-  killed    scripts/leshen_contract.mjs:100  word: 'LungeAttack' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:100  word: 'LungeAttack' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:100  word: 'LungeAttack' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:101  condition: event === 'Blocked' becomes true. exit 1
-  killed    scripts/leshen_contract.mjs:101  condition: event === 'Blocked' becomes false. exit 1
   killed    scripts/leshen_contract.mjs:101  word: 'Blocked' becomes 'SkullAntlers'. exit 1
-  killed    scripts/leshen_contract.mjs:101  word: 'Blocked' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:101  word: 'Blocked' becomes 'MossWraps'. exit 1
-  killed    scripts/leshen_contract.mjs:101  word: 'Blocked' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:101  word: 'Blocked' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:102  word: 'DefenseBlock' becomes 'SkullAntlers'. exit 1
-  killed    scripts/leshen_contract.mjs:102  word: 'DefenseBlock' becomes 'Claws'. exit 1
-  killed    scripts/leshen_contract.mjs:102  word: 'DefenseBlock' becomes 'MossWraps'. exit 1
-  killed    scripts/leshen_contract.mjs:103  condition: event === 'Victory' becomes true. exit 1
+  killed    scripts/leshen_contract.mjs:103  condition: event === 'Victory' becomes false. exit 1
   killed    scripts/leshen_contract.mjs:103  word: 'Victory' becomes 'Claws'. exit 1
-  killed    scripts/leshen_contract.mjs:103  word: 'Victory' becomes 'MossWraps'. exit 1
-  killed    scripts/leshen_contract.mjs:104  word: 'Victory' becomes 'SkullAntlers'. exit 1
+  killed    scripts/leshen_contract.mjs:103  word: 'Victory' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:103  word: 'Victory' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:105  compare: === becomes !==. exit 1
-  killed    scripts/leshen_contract.mjs:105  word: 'MoveStart' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:105  word: 'MoveStart' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:105  word: 'MoveStart' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:106  word: 'Walk' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:106  word: 'Walk' becomes 'Claws'. exit 1
-  killed    scripts/leshen_contract.mjs:106  word: 'Walk' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:106  word: 'Walk' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:106  word: 'Walk' becomes 'BlightMantle'. exit 1
-  killed    scripts/leshen_contract.mjs:107  condition: event === 'MoveEnd' becomes true. exit 1
   killed    scripts/leshen_contract.mjs:107  compare: === becomes !==. exit 1
-  killed    scripts/leshen_contract.mjs:107  word: 'MoveEnd' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:107  word: 'MoveEnd' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:108  condition: state.clip !== 'Walk' becomes true. exit 1
   killed    scripts/leshen_contract.mjs:108  compare: !== becomes ===. exit 1
   killed    scripts/leshen_contract.mjs:108  word: 'Walk' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:108  word: 'Walk' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:108  word: 'Walk' becomes 'MossWraps'. exit 1
+  killed    scripts/leshen_contract.mjs:108  word: 'Walk' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:108  throw: delete throw new Error('MoveEnd only valid during Walk');. exit 1
-  killed    scripts/leshen_contract.mjs:109  word: 'Idle' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:109  word: 'Idle' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:109  word: 'Idle' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:109  word: 'Idle' becomes 'RitualFetishes'. exit 1
+  killed    scripts/leshen_contract.mjs:109  word: 'Idle' becomes 'BlightMantle'. exit 1
   survived  scripts/leshen_contract.mjs:110  condition: event === 'ClipFinished' becomes true
+  killed    scripts/leshen_contract.mjs:110  condition: event === 'ClipFinished' becomes false. exit 1
+  killed    scripts/leshen_contract.mjs:110  word: 'ClipFinished' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:110  word: 'ClipFinished' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:110  word: 'ClipFinished' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:110  word: 'ClipFinished' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:110  word: 'ClipFinished' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:111  condition: !['LungeAttack', 'HitReact', 'DefenseBlock', 'Victory'].includes(state.clip) becomes false. exit 1
   killed    scripts/leshen_contract.mjs:111  word: 'LungeAttack' becomes 'SkullAntlers'. exit 1
+  killed    scripts/leshen_contract.mjs:111  word: 'LungeAttack' becomes 'Claws'. exit 1
   killed    scripts/leshen_contract.mjs:111  word: 'LungeAttack' becomes 'ShoulderBranches'. exit 1
-  killed    scripts/leshen_contract.mjs:111  word: 'HitReact' becomes 'SkullAntlers'. exit 1
-  killed    scripts/leshen_contract.mjs:111  word: 'HitReact' becomes 'Claws'. exit 1
+  killed    scripts/leshen_contract.mjs:111  word: 'LungeAttack' becomes 'RitualFetishes'. exit 1
+  killed    scripts/leshen_contract.mjs:111  word: 'LungeAttack' becomes 'BlightMantle'. exit 1
+  killed    scripts/leshen_contract.mjs:111  word: 'HitReact' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:111  word: 'HitReact' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:111  word: 'HitReact' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:111  word: 'DefenseBlock' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:111  word: 'DefenseBlock' becomes 'Claws'. exit 1
-  killed    scripts/leshen_contract.mjs:111  word: 'DefenseBlock' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:111  word: 'DefenseBlock' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:111  word: 'DefenseBlock' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:111  word: 'DefenseBlock' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:111  word: 'Victory' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:111  word: 'Victory' becomes 'MossWraps'. exit 1
+  killed    scripts/leshen_contract.mjs:111  word: 'Victory' becomes 'ShoulderBranches'. exit 1
   killed    scripts/leshen_contract.mjs:112  throw: delete throw new Error('ClipFinished only valid for one-shot clips');. exit 1
   killed    scripts/leshen_contract.mjs:112  throw: throw new Error('ClipFinished only valid for one-shot clips'); becomes return state;. exit 1
   killed    scripts/leshen_contract.mjs:114  word: 'Idle' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:114  word: 'Idle' becomes 'ShoulderBranches'. exit 1
+  killed    scripts/leshen_contract.mjs:114  word: 'Idle' becomes 'RitualFetishes'. exit 1
+  killed    scripts/leshen_contract.mjs:114  word: 'Idle' becomes 'BlightMantle'. exit 1
   killed    scripts/leshen_contract.mjs:120  condition: state.clip !== 'DeathSettle' becomes true. exit 1
+  killed    scripts/leshen_contract.mjs:120  condition: state.clip !== 'DeathSettle' becomes false. exit 1
   killed    scripts/leshen_contract.mjs:120  compare: !== becomes ===. exit 1
+  killed    scripts/leshen_contract.mjs:120  word: 'DeathSettle' becomes 'SkullAntlers'. exit 1
   killed    scripts/leshen_contract.mjs:120  word: 'DeathSettle' becomes 'MossWraps'. exit 1
   killed    scripts/leshen_contract.mjs:120  word: 'DeathSettle' becomes 'ShoulderBranches'. exit 1
-  killed    scripts/leshen_contract.mjs:120  word: 'DeathSettle' becomes 'RitualFetishes'. exit 1
   killed    scripts/leshen_contract.mjs:120  throw: delete throw new Error('dissolve requires DeathSettle');. exit 1
   killed    scripts/leshen_contract.mjs:121  condition: !Number.isInteger(step) || step < 1 || step > 2 becomes false. exit 1
   killed    scripts/leshen_contract.mjs:121  operand: delete || step < 1. exit 1
@@ -327,5 +317,7 @@ every defect
   killed    scripts/leshen_contract.mjs:121  throw: throw new Error('dissolve step must be 1 or 2'); becomes return state;. exit 1
   killed    scripts/leshen_contract.mjs:122  condition: state.dissolveProgress >= 2 becomes true. exit 1
   killed    scripts/leshen_contract.mjs:122  condition: state.dissolveProgress >= 2 becomes false. exit 1
-  killed    scripts/leshen_contract.mjs:122  throw: throw new Error('already fully dissolved'); becomes return state;. exit 1
+  killed    scripts/leshen_contract.mjs:122  compare: >= becomes >. exit 1
+  killed    scripts/leshen_contract.mjs:122  number: 2 becomes 3. exit 1
+  killed    scripts/leshen_contract.mjs:122  throw: delete throw new Error('already fully dissolved');. exit 1
   killed    scripts/leshen_contract.mjs:123  number: 2 becomes 3. exit 1

@@ -988,7 +988,7 @@ def build_frost_crystals(
     _add_organic_ice_cluster(Vector((sh_r.x + 0.03, sh_r.y + 0.05, sh_r.z + 0.00)), Vector((-0.64,  0.30, 0.71)), 0.22, 0.023, sub_count=3, seed=0.9)
     # --- LEFT SHOULDER / OUTER DELTOID (+X, R20 P1-2 + P1-3 FIX: rooted strictly on OUTER lateral bark x=sh_l.x+0.035 so ZERO inner-arm skewer piercing, angled 38-44 deg UPWARD-OUTWARD matching right shoulder & cleanly separated laterally from shoulder crow!) ---
     _add_organic_ice_cluster(Vector((sh_l.x + 0.035, sh_l.y - 0.02, sh_l.z - 0.115)), Vector(( 0.80, -0.16, 0.58)), 0.21, 0.022, sub_count=3, seed=3.1)
-    _add_organic_ice_cluster(Vector((sh_l.x + 0.030, sh_l.y + 0.05, sh_l.z - 0.14)), Vector(( 0.76,  0.28, 0.59)), 0.20, 0.020, sub_count=3, seed=4.7)
+    _add_organic_ice_cluster(Vector((sh_l.x + 0.050, sh_l.y + 0.05, sh_l.z - 0.170)), Vector(( 0.84,  0.26, 0.48)), 0.19, 0.020, sub_count=3, seed=4.7)
     _add_organic_ice_cluster(Vector((sh_l.x + 0.020, sh_l.y - 0.04, sh_l.z - 0.18)), Vector(( 0.78, -0.26, 0.56)), 0.15, 0.017, sub_count=2, seed=5.9)
     # --- BALANCED OUTER UPPER-ARM / HIGH-ELBOW FROST SPURS (R20 P1-2 FIX: seated strictly on OUTER arm face & swept 42 deg UPWARD-OUTWARD along bark grain, zero horizontal piercing!) ---
     _add_organic_ice_cluster(Vector((el_r.x - 0.025, el_r.y + 0.01, el_r.z + 0.12)), Vector((-0.74,  0.08, 0.66)), 0.12, 0.014, sub_count=2, seed=6.3)
@@ -2699,7 +2699,7 @@ def main() -> None:
 
     sm_ped = build_pedestal(col_props)
 
-    print("=== [5/6] Building 7 Ancient Leshen combat animations @ 24 FPS & running 10 Blender QA gates ===", flush=True)
+    print("=== [5/6] Building 7 Ancient Leshen combat animations @ 24 FPS & running 12 Blender QA gates ===", flush=True)
     anim_names, anim_meta = build_all_leshen_animations(arm_obj)
 
     sk_map = {

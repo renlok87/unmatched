@@ -252,23 +252,23 @@ if (p > 0.001) {
             float isInnerRim = (isBackface > 0.5 && dist < 0.028 && relZ > 2.5) ? 1.0 : 0.0;
             mask = (dist >= 0.0) ? 1.0 : 0.0;
 
-            // Crisp narrow diagonal molten burn front + tight localized fissures -> wide ghostly cremated ash desaturation climbing diagonally up the mid-torso!
-            float cellCrack = pow(saturate(1.0 - abs(noise_fine * 2.0 - 1.0)), 3.4) * (0.45 + 0.55 * noise_macro);
-            float emberEdge  = saturate(1.0 - abs(dist) / 0.020) * step(0.0, dist) * soleCapGuard * toeEdgeCalm;
-            float emberHot   = saturate(1.0 - abs(dist) / 0.0080) * step(0.0, dist) * soleCapGuard * toeEdgeCalm;
-            float emberCrack = saturate(1.0 - max(0.0, dist) / 0.078) * step(0.0, dist) * cellCrack * soleCapGuard * toeCrackCalm;
-            float deepCrack  = saturate(1.0 - max(0.0, dist) / 0.155) * step(0.0, dist) * pow(cellCrack, 1.55) * soleCapGuard * toeCrackCalm;
-            float charBand   = smoothstep(0.220, 0.008, max(0.0, dist) + (noise_macro - 0.5) * 0.065);
-            // R22 P1-4 FIX: Compute gentle cremated-ash desaturation height WITHOUT armLag so low-hanging claws at Z=25-45cm pick up subtle cohesive ash weathering matching the charred lower trunk (still ZERO orange cutout on claws!)
-            float ashRawDist = saturate(normZ * 0.62 + sideDiag * 0.34) - front;
-            float ashDesat   = smoothstep(0.460, 0.045, max(0.0, ashRawDist) + (noise_macro - 0.5) * 0.130);
+            // Crisp narrow diagonal molten burn front + organic climbing fissures above Z>10cm (zero Z~0 lava puddle, crisp 55-deg tabletop ash readability!)
+            float cellCrack = pow(saturate(1.0 - abs(noise_fine * 2.0 - 1.0)), 3.3) * (0.45 + 0.55 * noise_macro);
+            float emberEdge  = saturate(1.0 - abs(dist) / 0.021) * step(0.0, dist) * soleCapGuard * toeEdgeCalm;
+            float emberHot   = saturate(1.0 - abs(dist) / 0.0085) * step(0.0, dist) * soleCapGuard * toeEdgeCalm;
+            float emberCrack = saturate(1.0 - max(0.0, dist) / 0.115) * step(0.0, dist) * cellCrack * soleCapGuard * toeCrackCalm;
+            float deepCrack  = saturate(1.0 - max(0.0, dist) / 0.215) * step(0.0, dist) * pow(cellCrack, 1.50) * soleCapGuard * toeCrackCalm;
+            float charBand   = smoothstep(0.200, 0.008, max(0.0, dist) + (noise_macro - 0.5) * 0.060);
+            // R24 P1-1 FIX: Keep ash-desaturation organically tight around the smoldering front (partial 0.55*armLag & max 0.56 blend so hanging lower claws never turn flat monochrome grey clay!)
+            float ashRawDist = saturate(normZ * 0.62 + sideDiag * 0.34 + armLag * 0.12) - front;
+            float ashDesat   = smoothstep(0.320, 0.035, max(0.0, ashRawDist) + (noise_macro - 0.5) * 0.100);
 
             float isCrowProp = (PropHeightOffsetCm > 0.5) ? 1.0 : 0.0;
             float crowAshPatina = isCrowProp * smoothstep(0.24, 0.65, effP) * 0.14;
 
             float lumOrig = dot(bc, float3(0.299, 0.587, 0.114));
-            float3 paleAshCol = float3(lumOrig * 0.66 + 0.035, lumOrig * 0.64 + 0.033, lumOrig * 0.63 + 0.032);
-            bc = lerp(bc, paleAshCol, saturate(ashDesat * 0.88));
+            float3 paleAshCol = float3(lumOrig * 0.64 + 0.028, lumOrig * 0.61 + 0.026, lumOrig * 0.59 + 0.024);
+            bc = lerp(bc, paleAshCol, saturate(ashDesat * 0.58));
             float3 charCol = float3(0.018, 0.015, 0.014);
             bc = lerp(bc, charCol, saturate(pow(charBand, 0.72) * 0.92 + crowAshPatina));
             if (isInnerRim > 0.5) {
@@ -907,10 +907,10 @@ def build_skins(master_pbr, tex):
         antler_tint=(0.94, 0.84, 0.72),
         claw_tint=(0.98, 0.93, 0.86),
         moss_tint=(0.56, 0.60, 0.37), moss_desat=0.52,
-        crow_tint=(0.17, 0.18, 0.21), crow_rim=0.62,
+        crow_tint=(0.17, 0.18, 0.21), crow_rim=0.56,
         rim_col=(0.76, 0.73, 0.66), bark_rim=0.015,
         crow_rim_col=(0.60, 0.66, 0.74), ped_mats=[mi_ped, mi_ped_soil_s1],
-        bark_lift=0.040, antler_lift=0.055, moss_lift=0.020, claw_lift=0.025, crow_lift=0.014, crow_rim_exp=3.3, crow_top_sheen=0.22,
+        bark_lift=0.040, antler_lift=0.055, moss_lift=0.020, claw_lift=0.025, crow_lift=0.014, crow_rim_exp=4.0, crow_top_sheen=0.17,
     )
     all_props = [
         ("CrowShoulder", "SM_AncientLeshen_Prop_CrowShoulder", "Socket_ShoulderL_Crow"),
@@ -927,16 +927,16 @@ def build_skins(master_pbr, tex):
         antler_tint=(1.18, 1.26, 1.36),
         claw_tint=(1.02, 1.12, 1.24),
         moss_tint=(0.82, 0.96, 1.16), moss_desat=0.98,
-        crow_tint=(0.24, 0.30, 0.42), crow_rim=0.74,
+        crow_tint=(0.20, 0.24, 0.32), crow_rim=0.66,
         rim_col=(0.88, 0.96, 1.00), bark_rim=0.16,
-        claw_desat=0.86, crow_rim_col=(0.82, 0.96, 1.00), ped_mats=[mi_ped_s2, mi_ped_soil_s2],
+        claw_desat=0.86, crow_rim_col=(0.76, 0.90, 1.00), ped_mats=[mi_ped_s2, mi_ped_soil_s2],
         bark_lift=0.068, antler_lift=0.080, moss_lift=0.044, claw_lift=0.042,
-        fetish_tint=(0.44, 0.86, 1.00), crow_lift=0.022, moss_tex_blend=0.86,
-        frost_rime=0.62, moss_frost_rime=0.76, crow_rim_exp=2.8, crow_frost_rime=0.38, crow_top_sheen=0.38, ice_crystal_mode=True,
+        fetish_tint=(0.44, 0.86, 1.00), crow_lift=0.018, moss_tex_blend=0.86,
+        frost_rime=0.62, moss_frost_rime=0.76, crow_rim_exp=3.4, crow_frost_rime=0.20, crow_top_sheen=0.20, ice_crystal_mode=True,
     )
     s2 = {"id": "frostwood", "hidden_parts": ["RitualFetishes", "BlightMantle"], "hidden_props": [], "props": all_props, "materials": m2}
 
-    # SKIN 3: Ashen Blight (R21 P1-2 + P2-3 FIX: bespoke ribbed forged-iron ember censers on RitualFetishes + smoky ash-rimmed obsidian crows!)
+    # SKIN 3: Ashen Blight (R25 P1-2 FIX: clean pure obsidian-raven crows with neutral silver-graphite rim — ZERO warm tan/ochre wing-top bleed!)
     m3 = _make_skin_suite(
         "Skin3",
         bark_tint=(0.82, 0.79, 0.78), bark_desat=0.98,
@@ -944,12 +944,12 @@ def build_skins(master_pbr, tex):
         antler_tint=(0.82, 0.76, 0.70),
         claw_tint=(0.74, 0.70, 0.65),
         moss_tint=(0.38, 0.34, 0.30), moss_desat=0.98,
-        crow_tint=(0.22, 0.21, 0.21), crow_rim=0.56,
+        crow_tint=(0.18, 0.18, 0.20), crow_rim=0.60,
         rim_col=(1.00, 0.64, 0.30), bark_rim=0.08, blight_e=0.62,
-        claw_desat=0.86, crow_rim_col=(0.88, 0.64, 0.44), ped_mats=[mi_ped_s3, mi_ped_soil_s3],
+        claw_desat=0.86, crow_rim_col=(0.70, 0.68, 0.68), ped_mats=[mi_ped_s3, mi_ped_soil_s3],
         bark_lift=0.072, antler_lift=0.068, moss_lift=0.024, claw_lift=0.048,
         claw_rim=0.18, fetish_tint=(1.42, 0.56, 0.12), fetish_blight=0.36,
-        crow_lift=0.028, crow_rim_exp=3.2, skull_lift=0.020, crow_blight_e=0.0, crow_top_sheen=0.22,
+        crow_lift=0.020, crow_rim_exp=3.4, skull_lift=0.020, crow_blight_e=0.0, crow_top_sheen=0.14,
     )
     s3 = {
         "id": "ashen_blight",
@@ -1190,7 +1190,7 @@ def main():
     shots = [
         {"name": "01_turnaround_4views.png",          "res": (1920, 1080), "loc": (1040,   0, 134), "tgt": (0,    0, 118), "fov": 38, "visible_groups": {"turn"}},
         {"name": "02_closeup_head_antlers.png",       "res": (1440, 1440), "loc": (250, p_head.y + 18, p_head.z + 24), "tgt": (0, p_head.y, p_head.z + 18), "fov": 38, "visible_groups": {"solo"}},
-        {"name": "03_animations_strip.png",           "res": (2800,  620), "loc": (1460,   0, 120), "tgt": (0,    0, 118), "fov": 56.5, "visible_groups": {"anims"}},
+        {"name": "03_animations_strip.png",           "res": (2048,  620), "loc": (1460,   0, 120), "tgt": (0,    0, 118), "fov": 56.5, "visible_groups": {"anims"}},
         {"name": "04_skins_strip.png",                "res": (1920, 1080), "loc": (1040,   0, 134), "tgt": (0,    0, 118), "fov": 46, "visible_groups": {"skins"}},
         {"name": "05_combat_vfx_hittint_dissolve.png","res": (1920, 1080), "loc": (920,    0, 134), "tgt": (0,    0, 118), "fov": 42, "visible_groups": {"vfx"}},
     ]

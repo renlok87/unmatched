@@ -14,4 +14,4 @@ All external assets below were freshly searched, verified (`Price: Free`, `Gener
 - **AmbientCG CC0 Raw 2K PBR Library (`art/material-library/cc0-raw/`):** **CC0** (`Bark012`, `Moss002`, `Wood051`, `Wood066`, `Fabric061`, `Rock058` desaturated into neutral dark charcoal slate for `SM_AncientLeshen_Pedestal`).
 
 ## Required CC BY 4.0 Attribution
-- **"Magic Animations Pack Vol. 1"** by **Kolopow Studios**, licensed under **CC BY 4.0** (`https://www.fab.com/listings/75f0d9dd-50e9-4d7a-8cf1-45b785f1a095`) — modified by retargeting upper-body spell-casting motion onto Ancient Leshen's 69-bone UE5 skeleton at 24 fps with planted root trunk and frame-8 (`0.3333s`) magic contact timing.
+- **"Magic Animations Pack Vol. 1"** by **Kolopow Studios**, licensed under **CC BY 4.0** (`https://www.fab.com/listings/75f0d9dd-50e9-4d7a-8cf1-45b8a8d962c7`) — modified by retargeting upper-body spell-casting motion onto Ancient Leshen's 69-bone UE5 skeleton at 24 fps with planted root trunk and frame-8 (`0.3333s`) magic contact timing.
