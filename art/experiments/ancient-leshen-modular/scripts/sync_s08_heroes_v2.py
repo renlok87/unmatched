@@ -47,6 +47,7 @@ def _skin_mats(prefix: str, ped_mi: str = "MI_Leshen_Pedestal_Shared", ped_soil_
         ],
         "FrostCrystals": [
             f"{UE_MIS}/MI_{prefix}_FrostCrystals",
+            f"{UE_MIS}/MI_{prefix}_FetishCord",
         ],
         "CrowShoulder": [
             f"{UE_MIS}/MI_{prefix}_Crow",
@@ -109,7 +110,7 @@ def build_modular_block():
             {
                 "id": "frostwood",
                 "displayName": "Winter Frostwood",
-                "hiddenParts": ["BlightMantle"],
+                "hiddenParts": ["RitualFetishes", "BlightMantle"],
                 "hiddenProps": [],
                 "materials": _skin_mats("Skin2", ped_mi="MI_Skin2_Pedestal", ped_soil_mi="MI_Skin2_PedestalSoil"),
             },

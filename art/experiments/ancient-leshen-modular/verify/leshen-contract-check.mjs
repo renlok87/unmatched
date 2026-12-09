@@ -26,7 +26,7 @@ const MAX_DEPTH = num(process.env.MAX_DEPTH, Infinity);
   if (!eqArr(LESHEN_PROPS, ['CrowShoulder', 'CrowForearmR', 'CrowForearmL'])) {
     throw new Error(`LESHEN_PROPS mismatch: ${JSON.stringify(LESHEN_PROPS)}`);
   }
-  if (!eqArr(LESHEN_SKINS.classic.hiddenParts, ['RitualFetishes', 'BlightMantle', 'FrostCrystals']) || !eqArr(LESHEN_SKINS.frostwood.hiddenParts, ['BlightMantle']) || !eqArr(LESHEN_SKINS.ashen_blight.hiddenParts, ['MossWraps', 'ShoulderBranches', 'FrostCrystals']) || !eqArr(LESHEN_SKINS.ashen_blight.hiddenProps, [])) {
+  if (!eqArr(LESHEN_SKINS.classic.hiddenParts, ['RitualFetishes', 'BlightMantle', 'FrostCrystals']) || !eqArr(LESHEN_SKINS.frostwood.hiddenParts, ['RitualFetishes', 'BlightMantle']) || !eqArr(LESHEN_SKINS.ashen_blight.hiddenParts, ['MossWraps', 'ShoulderBranches', 'FrostCrystals']) || !eqArr(LESHEN_SKINS.ashen_blight.hiddenProps, [])) {
     throw new Error(`skin hidden parts/props mismatch: ${JSON.stringify(LESHEN_SKINS)}`);
   }
 

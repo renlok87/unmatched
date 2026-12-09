@@ -759,73 +759,100 @@ def build_shoulder_branches(
     return obj
 
 
+def _outer_bow_cross_section(o: bpy.types.Object, x_lo: float, x_hi: float) -> Tuple[Vector, float]:
+    """Measure exact local cross-section center (cx, cy, cz) and radius of an outer antler bow for flush 1:1 collar wrapping."""
+    cands = [v.co for v in o.data.vertices if x_lo <= v.co.x <= x_hi and 1.82 <= v.co.z <= 2.12]
+    if not cands:
+        cands = [v.co for v in o.data.vertices if v.co.z >= 1.82]
+    best = min(cands, key=lambda p: p.z)
+    slice_pts = [v.co for v in o.data.vertices if abs(v.co.x - best.x) <= 0.022 and (v.co - best).length <= 0.075]
+    if len(slice_pts) >= 6:
+        cx = sum(p.x for p in slice_pts) / len(slice_pts)
+        cy = sum(p.y for p in slice_pts) / len(slice_pts)
+        cz = sum(p.z for p in slice_pts) / len(slice_pts)
+        ctr = Vector((cx, cy, cz))
+        rad = max(0.012, min(0.020, sum(math.hypot(p.y - cy, p.z - cz) for p in slice_pts) / len(slice_pts)))
+        return ctr, rad
+    return Vector((best.x, best.y, best.z + 0.014)), 0.015
+
+
 def build_ritual_fetishes(
     antler_l_obj: bpy.types.Object,
     antler_r_obj: bpy.types.Object,
     col_parts: bpy.types.Collection,
 ) -> bpy.types.Object:
-    """Build SK_AncientLeshen_RitualFetishes: swappable hanging woodland bone-talisman antler charms & twisted vine cords
-    snapped directly onto the outer stag antler beams (hidden in Skin 1 for 100% pure concept fidelity; visible in Skin 2
-    Frostwood as rime-frosted bone charms & Skin 3 Ashen Blight as charred ritual fetishes — proves real geometric modularity!)."""
+    """Build SK_AncientLeshen_RitualFetishes (EXCLUSIVE to Skin 3 Ashen Blight — hidden on Classic & Frostwood!):
+    R21 P1-1 + P1-2 FIX: Thick 55-deg-readable forged charred-iron antler wrap & braided chain straps suspending
+    BESPOKE ribbed volcanic iron-cage ember censers with glowing molten cores & hanging charred bone finials!"""
     bm = bmesh.new()
 
-    def _antler_bvh(o: bpy.types.Object) -> BVHTree:
-        bm_a = bmesh.new()
-        bm_a.from_mesh(o.data)
-        bmesh.ops.triangulate(bm_a, faces=bm_a.faces)
-        bm_a.normal_update()
-        bvh = BVHTree.FromBMesh(bm_a)
-        bm_a.free()
-        return bvh
-
-    def _add_carved_talisman(top_pt: Vector, beam_r: float, cord_len: float, charm_h: float, charm_w: float, charm_d: float, yaw_deg: float) -> None:
-        # R15 P1-1 FIX: Snug double-coiled leather/vine binding collar fitted 1:1 to exact measured antler beam radius (zero loose air loop above beam!)
-        collar_r = max(0.012, min(0.022, beam_r + 0.002))
+    def _add_cinder_censer(top_pt: Vector, beam_r: float, cord_len: float, cage_h: float, cage_r: float, yaw_deg: float) -> None:
+        # 1. Thick forged-iron triple collar cinched tightly around the outer antler bow (2.2x thicker for 55-deg readability!)
+        collar_r = max(0.015, min(0.026, beam_r + 0.005))
         c_segs = 12
-        for dx_coil in (-0.009, 0.009):
+        for dx_coil in (-0.018, 0.0, 0.018):
             c_pts = [
                 top_pt + Vector((dx_coil, math.cos(2.0 * math.pi * i / c_segs) * collar_r, math.sin(2.0 * math.pi * i / c_segs) * collar_r))
                 for i in range(c_segs + 1)
             ]
-            _add_gnarled_twig(bm, c_pts, 0.0072, 0.0072, segs=6)
+            _add_gnarled_twig(bm, c_pts, 0.0135, 0.0135, segs=8)
 
-        # R16 P2-2 FIX: Organic gently-curved twisted sinew cord with 2 wrapped ritual knot beads (replaces stiff straight rod!)
-        start_cord = top_pt - Vector((0.0, 0.0, collar_r * 0.85))
+        # 2. Thick braided forged-iron chain strap + 2 bold link collars (clearly readable even at 55-deg Marmoreal tabletop zoom!)
+        start_cord = top_pt - Vector((0.0, 0.0, collar_r * 0.72))
         bot_cord = start_cord - Vector((0.0, 0.0, cord_len))
-        p_c1 = start_cord.lerp(bot_cord, 0.33) + Vector((0.008, -0.006, 0.0))
-        p_c2 = start_cord.lerp(bot_cord, 0.67) + Vector((-0.006, 0.006, 0.0))
-        _add_gnarled_twig(bm, [start_cord, p_c1, p_c2, bot_cord], 0.0074, 0.0066, segs=8)
+        p_c1 = start_cord.lerp(bot_cord, 0.34) + Vector((0.010, -0.007, 0.0))
+        p_c2 = start_cord.lerp(bot_cord, 0.68) + Vector((-0.008, 0.007, 0.0))
+        _add_gnarled_twig(bm, [start_cord, p_c1, p_c2, bot_cord], 0.0155, 0.0145, segs=8)
         for bead_pt in (p_c1, p_c2):
             b_pts = [
-                bead_pt + Vector((math.cos(2.0 * math.pi * i / 8) * 0.0105, math.sin(2.0 * math.pi * i / 8) * 0.0105, 0.0))
-                for i in range(9)
+                bead_pt + Vector((math.cos(2.0 * math.pi * i / 10) * 0.022, math.sin(2.0 * math.pi * i / 10) * 0.022, 0.0))
+                for i in range(11)
             ]
-            _add_gnarled_twig(bm, b_pts, 0.0056, 0.0056, segs=6)
-        knot_pts = [
-            bot_cord + Vector((math.cos(2.0 * math.pi * i / 8) * 0.012, math.sin(2.0 * math.pi * i / 8) * 0.012, 0.002))
-            for i in range(9)
-        ]
-        _add_gnarled_twig(bm, knot_pts, 0.0072, 0.0072, segs=6)
+            _add_gnarled_twig(bm, b_pts, 0.0105, 0.0105, segs=6)
 
-        # Carved hexagonal woodland bone-rune talisman spindle with notched waist & finial tip
+        # 3. Bespoke Ribbed Forged-Iron Brazier Lantern Cage (Slot 0: dark charred iron) framing an open oval chamber!
         rot_z = Matrix.Rotation(math.radians(yaw_deg), 3, "Z")
-        prof = [
-            (0.00, 0.28, 0.40),
-            (0.14, 0.72, 0.78),
-            (0.32, 1.00, 1.00),
-            (0.50, 0.76, 0.82),  # carved ritual waist notch
-            (0.68, 0.94, 0.92),
-            (0.86, 0.54, 0.58),
-            (1.00, 0.12, 0.16),
-        ]
+        top_ring_z = bot_cord.z - 0.012
+        bot_ring_z = bot_cord.z - cage_h
+        for rz, rr, tr in ((top_ring_z, cage_r * 0.68, 0.011), (bot_ring_z, cage_r * 0.56, 0.010)):
+            r_pts = [
+                Vector((bot_cord.x, bot_cord.y, rz)) + rot_z @ Vector((math.cos(2.0 * math.pi * i / 12) * rr, math.sin(2.0 * math.pi * i / 12) * rr, 0.0))
+                for i in range(13)
+            ]
+            _add_gnarled_twig(bm, r_pts, tr, tr, segs=6)
+        # 4 bowed vertical forged-iron ribs arching outward around the glowing magma heart
+        for ri in range(4):
+            ang = math.radians(ri * 90.0 + 45.0)
+            rdir = rot_z @ Vector((math.cos(ang), math.sin(ang), 0.0))
+            rib_pts = [
+                Vector((bot_cord.x, bot_cord.y, top_ring_z)) + rdir * (cage_r * 0.65),
+                Vector((bot_cord.x, bot_cord.y, top_ring_z - cage_h * 0.30)) + rdir * (cage_r * 1.06),
+                Vector((bot_cord.x, bot_cord.y, top_ring_z - cage_h * 0.68)) + rdir * (cage_r * 0.96),
+                Vector((bot_cord.x, bot_cord.y, bot_ring_z)) + rdir * (cage_r * 0.54),
+            ]
+            _add_gnarled_twig(bm, rib_pts, 0.0105, 0.0095, segs=6)
+        # Central bottom charred-bone finial spike + 2 flanking iron talon barbs below the cage!
+        fin_top = Vector((bot_cord.x, bot_cord.y, bot_ring_z))
+        _add_gnarled_twig(bm, [fin_top, fin_top - Vector((0.0, 0.0, 0.032)), fin_top - Vector((0.0, 0.0, 0.068))], 0.013, 0.003, segs=6)
+        for sgn in (-1.0, 1.0):
+            sdir = rot_z @ Vector((sgn, 0.0, 0.0))
+            sp0 = fin_top + sdir * (cage_r * 0.48)
+            _add_gnarled_twig(bm, [sp0, sp0 + sdir * 0.014 - Vector((0.0, 0.0, 0.024)), sp0 + sdir * 0.022 - Vector((0.0, 0.0, 0.048))], 0.009, 0.0025, segs=6)
+
+        # 4. Glowing Faceted Molten Volcanic Ember Heart suspended inside the open iron rib-cage (Slot 1: blazing ember!)
+        core_top = top_ring_z - 0.022
+        core_h = cage_h - 0.048
+        core_r = cage_r * 0.66
+        prof = [(0.00, 0.35), (0.28, 0.92), (0.55, 1.00), (0.82, 0.72), (1.00, 0.25)]
         segs = 8
         rings = []
-        for t, sx, sy in prof:
-            zc = bot_cord.z - t * charm_h
+        for t, sc in prof:
+            zc = core_top - t * core_h
             ring = []
             for s in range(segs):
                 a = 2.0 * math.pi * s / segs
-                local = Vector((math.cos(a) * charm_w * 0.5 * sx, math.sin(a) * charm_d * 0.5 * sy, 0.0))
+                jag = 1.0 + 0.12 * math.sin(3.0 * a + t * 5.0)
+                local = Vector((math.cos(a) * core_r * sc * jag, math.sin(a) * core_r * sc * jag, 0.0))
                 ring.append(bm.verts.new(Vector((bot_cord.x, bot_cord.y, zc)) + rot_z @ local))
             rings.append(ring)
         for ri in range(len(rings) - 1):
@@ -835,8 +862,8 @@ def build_ritual_fetishes(
                 fc = bm.faces.new((r0[s2], r0[s], r1[s], r1[s2]))
                 fc.smooth = False
                 fc.material_index = 1
-        v_top = bm.verts.new(bot_cord + Vector((0.0, 0.0, 0.008)))
-        v_bot = bm.verts.new(bot_cord - Vector((0.0, 0.0, charm_h + 0.016)))
+        v_top = bm.verts.new(Vector((bot_cord.x, bot_cord.y, core_top + 0.010)))
+        v_bot = bm.verts.new(Vector((bot_cord.x, bot_cord.y, core_top - core_h - 0.012)))
         for s in range(segs):
             s2 = (s + 1) % segs
             ft = bm.faces.new((rings[0][s], rings[0][s2], v_top))
@@ -846,29 +873,11 @@ def build_ritual_fetishes(
             fb.smooth = False
             fb.material_index = 1
 
-    # R15 P1-1 FIX: Measure EXACT local cross-section center (cx, cy, cz) and radius of each outer antler bow so BOTH collars cinch 1:1 flush around the beam!
-    def _outer_bow_cross_section(o: bpy.types.Object, x_lo: float, x_hi: float) -> Tuple[Vector, float]:
-        cands = [v.co for v in o.data.vertices if x_lo <= v.co.x <= x_hi and 1.82 <= v.co.z <= 2.12]
-        if not cands:
-            cands = [v.co for v in o.data.vertices if v.co.z >= 1.82]
-        best = min(cands, key=lambda p: p.z)
-        slice_pts = [v.co for v in o.data.vertices if abs(v.co.x - best.x) <= 0.022 and (v.co - best).length <= 0.075]
-        if len(slice_pts) >= 6:
-            cx = sum(p.x for p in slice_pts) / len(slice_pts)
-            cy = sum(p.y for p in slice_pts) / len(slice_pts)
-            cz = sum(p.z for p in slice_pts) / len(slice_pts)
-            ctr = Vector((cx, cy, cz))
-            rad = max(0.012, min(0.020, sum(math.hypot(p.y - cy, p.z - cz) for p in slice_pts) / len(slice_pts)))
-            return ctr, rad
-        return Vector((best.x, best.y, best.z + 0.014)), 0.015
-
-    # R17 P0-1 + P1-5 FIX: Anchor BOTH charms symmetrically on the OUTERMOST antler sweeps (|x| ~ 0.44..0.52m)
-    # so BOTH hang cleanly into 100% open negative space from 0-deg Front, 180-deg Back & 55-deg Board, far clear of shoulder crow's beak!
     anc_l, rad_l = _outer_bow_cross_section(antler_l_obj,  0.43,  0.54)
     anc_r, rad_r = _outer_bow_cross_section(antler_r_obj, -0.54, -0.43)
-    print(f"  [Fetishes] Outer-symmetric tight bow anchors: L={tuple(round(v,3) for v in anc_l)} r={rad_l:.3f} | R={tuple(round(v,3) for v in anc_r)} r={rad_r:.3f}", flush=True)
-    _add_carved_talisman(anc_l, rad_l, 0.130, 0.160, 0.052, 0.028,  10.0)
-    _add_carved_talisman(anc_r, rad_r, 0.130, 0.160, 0.052, 0.028, -10.0)
+    print(f"  [Fetishes] Bespoke Cinder Bone-Cage Censers: L={tuple(round(v,3) for v in anc_l)} r={rad_l:.3f} | R={tuple(round(v,3) for v in anc_r)} r={rad_r:.3f}", flush=True)
+    _add_cinder_censer(anc_l, rad_l, 0.110, 0.145, 0.052,  14.0)
+    _add_cinder_censer(anc_r, rad_r, 0.110, 0.145, 0.052, -14.0)
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     obj = mcb.new_mesh_obj("SK_AncientLeshen_RitualFetishes", bm, col_parts, smooth=False)
@@ -880,14 +889,19 @@ def build_ritual_fetishes(
     for i in range(len(uv0)):
         uv0[i].uv = uv1[i].uv
     obj.data.update()
-    print(f"  [Fetishes] Built 2-slot symmetrical SK_AncientLeshen_RitualFetishes: {len(obj.data.polygons)} polys", flush=True)
+    print(f"  [Fetishes] Built bespoke Cinder Iron-Cage Censers SK_AncientLeshen_RitualFetishes: {len(obj.data.polygons)} polys", flush=True)
     return obj
 
 
-def build_frost_crystals(lm: Dict[str, Vector], col_parts: bpy.types.Collection) -> bpy.types.Object:
-    """Build SK_AncientLeshen_FrostCrystals: R15 P0-2 FIXED — BALANCED bilateral glacier-ice crystal pauldron clusters
-    crowning BOTH Right shoulder (-X) AND Left outer-lower shoulder/scapula (+X, sweeping cleanly outward/behind below
-    the left-shoulder crow perch with >= 10 cm air gap!) plus balanced outer-elbow frost spurs & dorsal spine glacier ridge!"""
+def build_frost_crystals(
+    lm: Dict[str, Vector],
+    antler_l_obj: bpy.types.Object,
+    antler_r_obj: bpy.types.Object,
+    col_parts: bpy.types.Collection,
+) -> bpy.types.Object:
+    """Build SK_AncientLeshen_FrostCrystals (EXCLUSIVE to Skin 2 Winter Frostwood):
+    Balanced bilateral glacier-ice shoulder/elbow/spine clusters PLUS bespoke hanging jagged TRIPLE-SHARD
+    glacier icicle antler pendants on thick 55-deg-readable frosted braided straps (Slot 0: ice, Slot 1: frost cord)!"""
     bm = bmesh.new()
     sh_r = lm["shoulder_r"]
     sh_l = lm["shoulder_l"]
@@ -972,28 +986,64 @@ def build_frost_crystals(lm: Dict[str, Vector], col_parts: bpy.types.Collection)
     _add_organic_ice_cluster(Vector((sh_r.x + 0.02, sh_r.y - 0.02, sh_r.z + 0.02)), Vector((-0.60, -0.20, 0.77)), 0.25, 0.026, sub_count=3, seed=0.3)
     _add_organic_ice_cluster(Vector((sh_r.x - 0.01, sh_r.y - 0.02, sh_r.z - 0.06)), Vector((-0.84, -0.22, 0.49)), 0.20, 0.021, sub_count=3, seed=1.4)
     _add_organic_ice_cluster(Vector((sh_r.x + 0.03, sh_r.y + 0.05, sh_r.z + 0.00)), Vector((-0.64,  0.30, 0.71)), 0.22, 0.023, sub_count=3, seed=0.9)
-    # --- LEFT SHOULDER / OUTER-LOWER SCAPULA (+X, R19 P1-1 + P1-2 FIX: lowered 4-5cm & swept outward-horizontal below shoulder crow's tail & clear of 55-deg hanging antler pendant!) ---
-    _add_organic_ice_cluster(Vector((sh_l.x - 0.01, sh_l.y - 0.01, sh_l.z - 0.13)), Vector(( 0.92, -0.18, 0.26)), 0.22, 0.023, sub_count=3, seed=3.1)
-    _add_organic_ice_cluster(Vector((sh_l.x - 0.02, sh_l.y + 0.05, sh_l.z - 0.17)), Vector(( 0.91,  0.26, 0.18)), 0.21, 0.021, sub_count=3, seed=4.7)
-    _add_organic_ice_cluster(Vector((sh_l.x - 0.04, sh_l.y - 0.04, sh_l.z - 0.20)), Vector(( 0.84, -0.32, 0.30)), 0.17, 0.018, sub_count=2, seed=5.9)
-    # --- BALANCED OUTER UPPER-ARM / HIGH-ELBOW FROST ACCENTS (R17 P1-5: raised +8cm higher -> wide >= 16cm clearance above both wrist crows!) ---
-    _add_organic_ice_cluster(Vector((el_r.x + 0.01, el_r.y + 0.01, el_r.z + 0.13)), Vector((-0.88,  0.08, 0.46)), 0.13, 0.016, sub_count=2, seed=6.3)
-    _add_organic_ice_cluster(Vector((el_l.x - 0.01, el_l.y + 0.01, el_l.z + 0.13)), Vector(( 0.88,  0.08, 0.46)), 0.13, 0.016, sub_count=2, seed=7.2)
+    # --- LEFT SHOULDER / OUTER DELTOID (+X, R20 P1-2 + P1-3 FIX: rooted strictly on OUTER lateral bark x=sh_l.x+0.035 so ZERO inner-arm skewer piercing, angled 38-44 deg UPWARD-OUTWARD matching right shoulder & cleanly separated laterally from shoulder crow!) ---
+    _add_organic_ice_cluster(Vector((sh_l.x + 0.035, sh_l.y - 0.02, sh_l.z - 0.09)), Vector(( 0.78, -0.16, 0.60)), 0.21, 0.022, sub_count=3, seed=3.1)
+    _add_organic_ice_cluster(Vector((sh_l.x + 0.030, sh_l.y + 0.05, sh_l.z - 0.14)), Vector(( 0.76,  0.28, 0.59)), 0.20, 0.020, sub_count=3, seed=4.7)
+    _add_organic_ice_cluster(Vector((sh_l.x + 0.020, sh_l.y - 0.04, sh_l.z - 0.18)), Vector(( 0.78, -0.26, 0.56)), 0.15, 0.017, sub_count=2, seed=5.9)
+    # --- BALANCED OUTER UPPER-ARM / HIGH-ELBOW FROST SPURS (R20 P1-2 FIX: seated strictly on OUTER arm face & swept 42 deg UPWARD-OUTWARD along bark grain, zero horizontal piercing!) ---
+    _add_organic_ice_cluster(Vector((el_r.x - 0.025, el_r.y + 0.01, el_r.z + 0.12)), Vector((-0.74,  0.08, 0.66)), 0.12, 0.014, sub_count=2, seed=6.3)
+    _add_organic_ice_cluster(Vector((el_l.x + 0.025, el_l.y + 0.01, el_l.z + 0.12)), Vector(( 0.74,  0.08, 0.66)), 0.12, 0.014, sub_count=2, seed=7.2)
     # --- UPPER-BACK & MID-SPINE ENCRUSTED DORSAL FROST RIDGE (360-deg cohesion, top cluster lowered 4cm away from crow tail!) ---
     _add_organic_ice_cluster(Vector((-0.02, sp3.y + 0.08, sp3.z - 0.08)), Vector((-0.34, 0.60, 0.72)), 0.19, 0.021, sub_count=3, seed=2.8)
     _add_organic_ice_cluster(Vector(( 0.02, sp2.y + 0.08, sp2.z + 0.02)), Vector(( 0.22, 0.62, 0.75)), 0.17, 0.019, sub_count=2, seed=4.2)
     _add_organic_ice_cluster(Vector((-0.01, sp2.y + 0.08, sp2.z - 0.10)), Vector((-0.14, 0.68, 0.72)), 0.15, 0.017, sub_count=2, seed=5.5)
 
+    # --- R21 P1-1 + P1-2 FIX: BESPOKE FROSTWOOD JAGGED TRIPLE-SHARD GLACIER ICICLE ANTLER PENDANTS ---
+    # Suspended from THICK 55-deg-readable frosted braided straps (Slot 1: Mat_Leshen_FrostCord) & weighted 1.0 to `head`!
+    def _add_frost_icicle_pendant(top_pt: Vector, beam_r: float, cord_len: float, sgn_x: float) -> None:
+        n_before = len(bm.faces)
+        collar_r = max(0.015, min(0.026, beam_r + 0.005))
+        c_segs = 12
+        for dx_coil in (-0.016, 0.0, 0.016):
+            c_pts = [
+                top_pt + Vector((dx_coil, math.cos(2.0 * math.pi * i / c_segs) * collar_r, math.sin(2.0 * math.pi * i / c_segs) * collar_r))
+                for i in range(c_segs + 1)
+            ]
+            _add_gnarled_twig(bm, c_pts, 0.0135, 0.0135, segs=8)
+        start_cord = top_pt - Vector((0.0, 0.0, collar_r * 0.72))
+        bot_cord = start_cord - Vector((0.0, 0.0, cord_len))
+        p_c1 = start_cord.lerp(bot_cord, 0.35) + Vector((sgn_x * 0.008, -0.006, 0.0))
+        p_c2 = start_cord.lerp(bot_cord, 0.70) + Vector((-sgn_x * 0.006, 0.006, 0.0))
+        _add_gnarled_twig(bm, [start_cord, p_c1, p_c2, bot_cord], 0.0155, 0.0145, segs=8)
+        for bead_pt in (p_c1, bot_cord):
+            b_pts = [
+                bead_pt + Vector((math.cos(2.0 * math.pi * i / 10) * 0.021, math.sin(2.0 * math.pi * i / 10) * 0.021, 0.0))
+                for i in range(11)
+            ]
+            _add_gnarled_twig(bm, b_pts, 0.010, 0.010, segs=6)
+        bm.faces.ensure_lookup_table()
+        for f in list(bm.faces)[n_before:]:
+            f.material_index = 1  # Slot 1: Mat_Leshen_FrostCord (thick frosted braided leather strap!)
+        # Jagged hanging triple-shard glacier icicle cluster (Slot 0: Mat_Leshen_FrostCrystals!)
+        _add_organic_ice_cluster(bot_cord - Vector((0.0, 0.0, 0.008)), Vector((sgn_x * 0.06, -0.04, -0.99)), 0.195, 0.024, sub_count=3, seed=8.4 + sgn_x)
+        _add_organic_ice_cluster(bot_cord + Vector((sgn_x * 0.020, 0.006, -0.014)), Vector((sgn_x * 0.32, 0.08, -0.94)), 0.125, 0.015, sub_count=2, seed=9.1 + sgn_x)
+
+    anc_fl, rad_fl = _outer_bow_cross_section(antler_l_obj,  0.43,  0.54)
+    anc_fr, rad_fr = _outer_bow_cross_section(antler_r_obj, -0.54, -0.43)
+    _add_frost_icicle_pendant(anc_fl, rad_fl, 0.105,  1.0)
+    _add_frost_icicle_pendant(anc_fr, rad_fr, 0.105, -1.0)
+
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     obj = mcb.new_mesh_obj("SK_AncientLeshen_FrostCrystals", bm, col_parts, smooth=False)
     obj.data.materials.append(tmk.get_or_new_material("Mat_Leshen_FrostCrystals"))
+    obj.data.materials.append(tmk.get_or_new_material("Mat_Leshen_FrostCord"))
     tmk.ensure_dual_uv(obj, tile_m=0.20)
     uv0 = obj.data.uv_layers["UVMap"].data
     uv1 = obj.data.uv_layers["UVTile"].data
     for i in range(len(uv0)):
         uv0[i].uv = uv1[i].uv
     obj.data.update()
-    print(f"  [FrostCrystals] Built organic clustered SK_AncientLeshen_FrostCrystals: {len(obj.data.polygons)} polys", flush=True)
+    print(f"  [FrostCrystals] Built 2-slot SK_AncientLeshen_FrostCrystals (incl. bespoke icicle antler pendants): {len(obj.data.polygons)} polys", flush=True)
     return obj
 
 
@@ -1844,7 +1894,7 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
             "pelvis": (-6, 2, -8), "spine_01": (-8, 3, -9), "spine_02": (-9, 3, -10), "spine_03": (-7, 2, -7),
             "neck_01": (-2, 0, -4), "head": (-6, 2, -10), "cape_l_01": (4, -14, 16),
             "upperarm_l": (-6, -20, 6), "lowerarm_l": (-20, -4, 0), "hand_l": (18, 0, 0),
-            "upperarm_r": (-6,  18, -6), "lowerarm_r": (-10, -4, 6), "hand_r": (20, 0, 6),
+            "upperarm_r": (-6,  25, -8), "lowerarm_r": (-10, -4, 6), "hand_r": (20, 0, 6),
             "index_01_r": (26, 0, 0), "middle_01_r": (28, 0, 0), "ring_01_r": (26, 0, 0),
             "index_01_l": (20, 0, 0), "middle_01_l": (22, 0, 0), "ring_01_l": (20, 0, 0),
         }),
@@ -1898,9 +1948,9 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
             "pelvis": (10, 2, -4), "spine_01": (13, 2, -4), "spine_02": (12, 1, -3), "spine_03": (8, 0, -2),
             "neck_01": (-5, -2, -8), "head": (-9, -3, -15),
             "cape_l_01": (-22, -18, 22),
-            # Counter-angled drooping arms hang heavy & natural while keeping BOTH forearm crows perched cleanly upright & clear of torso shadow (R18 P1-2!)
-            "upperarm_l": ( 14, -16, -4), "lowerarm_l": (-34, 0,  4), "hand_l": (-10, 0,  6),
-            "upperarm_r": ( 16,  18,  4), "lowerarm_r": (-40, 0, -4), "hand_r": (-10, 0, -6),
+            # Counter-angled drooping arms hang heavy & natural while keeping BOTH forearm crows perched cleanly upright & out of chest shadow (R20 P1-4!)
+            "upperarm_l": ( 14, -18, -4), "lowerarm_l": (-34, 0,  4), "hand_l": (-10, 0,  6),
+            "upperarm_r": ( 14,  24,  6), "lowerarm_r": (-38, 0, -4), "hand_r": (-10, 0, -6),
             "index_01_l": (-28, 0, 0), "middle_01_l": (-32, 0, 0), "ring_01_l": (-28, 0, 0),
             "index_01_r": (-28, 0, 0), "middle_01_r": (-32, 0, 0), "ring_01_r": (-28, 0, 0),
         }),
@@ -1909,8 +1959,8 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
             "_cape_l_loc": (0.078, -0.028, 0.012),
             "pelvis": (11, 2, -4), "spine_01": (14, 2, -4), "spine_02": (13, 1, -3), "spine_03": (9, 0, -2),
             "neck_01": (-5, -2, -8), "head": (-9, -3, -16), "cape_l_01": (-24, -18, 24),
-            "upperarm_l": ( 16, -16, -4), "lowerarm_l": (-36, 0,  4), "hand_l": (-12, 0,  6),
-            "upperarm_r": ( 18,  18,  4), "lowerarm_r": (-44, 0, -4), "hand_r": (-12, 0, -6),
+            "upperarm_l": ( 16, -18, -4), "lowerarm_l": (-36, 0,  4), "hand_l": (-12, 0,  6),
+            "upperarm_r": ( 16,  24,  6), "lowerarm_r": (-42, 0, -4), "hand_r": (-12, 0, -6),
             "index_01_l": (-32, 0, 0), "middle_01_l": (-34, 0, 0), "ring_01_l": (-32, 0, 0),
             "index_01_r": (-32, 0, 0), "middle_01_r": (-34, 0, 0), "ring_01_r": (-32, 0, 0),
         }),
@@ -1957,9 +2007,9 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
             "_cape_l_loc": (0.106, -0.044, 0.008),
             "pelvis": (-2, 2, -6), "spine_01": (-3, 2, -5), "spine_02": (-4, 1, -3), "spine_03": (-3, 0, -2),
             "neck_01": (2, -1, -3), "head": (-5, -2, -4), "cape_l_01": (4, -14, 16),
-            # Asymmetric bent-elbow victory summon with proud tall neck & open shoulder-crow separation (all 3 crows upright!)
-            "upperarm_r": (-28,  26, -12), "lowerarm_r": (-16, -8, -14), "hand_r": (26, 0, 10),
-            "upperarm_l": ( 14, -24,   8), "lowerarm_l": (-36,  4,  12), "hand_l": (16, 0, -10),
+            # Asymmetric bent-elbow victory summon with proud tall neck & naturally banked upright wrist crows (R20 P2-4!)
+            "upperarm_r": (-28,  26, -12), "lowerarm_r": (-18, -4, -10), "hand_r": (26, 0, 10),
+            "upperarm_l": ( 14, -24,   8), "lowerarm_l": (-32,  2,   8), "hand_l": (16, 0, -10),
             "thumb_01_l": (18, 0, 0), "index_01_l": (20, 0, 0), "middle_01_l": (22, 0, 0), "ring_01_l": (20, 0, 0),
             "thumb_01_r": (24, 0, 0), "index_01_r": (26, 0, 0), "middle_01_r": (28, 0, 0), "ring_01_r": (26, 0, 0),
         }),
@@ -2175,6 +2225,8 @@ def run_all_blender_qa_gates(
         ]
         if "RitualFetishes" in sk_objs:
             ant_verts.extend(hd_xf @ v.co for v in sk_objs["RitualFetishes"].data.vertices)
+        if "FrostCrystals" in sk_objs:
+            ant_verts.extend(hd_xf @ v.co for v in sk_objs["FrostCrystals"].data.vertices if v.co.z > 1.62 and abs(v.co.x) > 0.36)
         min_d = min(min((v - pr).length for pr in crow_probes) for v in ant_verts) if ant_verts else 1.0
         return float(min_d), float((hd_p.translation - crow_talons).length)
 
@@ -2495,7 +2547,7 @@ def main() -> None:
     sk_branches = build_shoulder_branches(raw_parts["tripo_part_12"], lm, col_parts)
     sk_fetishes = build_ritual_fetishes(raw_parts["tripo_part_2"], raw_parts["tripo_part_3"], col_parts)
     sk_mantle = build_blight_mantle(lm, col_parts)
-    sk_frost = build_frost_crystals(lm, col_parts)
+    sk_frost = build_frost_crystals(lm, raw_parts["tripo_part_2"], raw_parts["tripo_part_3"], col_parts)
 
     # P0-2 FIX: NO artificial horizontal diving-board ledges! Keep native twisted Tripo forearms 100% pure!
     sk_body, body_slots = tmk.join_with_ordered_slots(
@@ -2538,6 +2590,9 @@ def main() -> None:
         lambda _vi, p: {"spine_02": 1.0 - tmk.smoothstep(1.00, 1.32, p.z), "spine_03": tmk.smoothstep(1.00, 1.32, p.z)},
     )
     def _frost_w(_vi: int, p: Vector) -> Dict[str, float]:
+        # Bespoke hanging antler glacier icicles & braided frost straps follow head rigidly 1:1 with antlers!
+        if p.z > 1.62 and abs(p.x) > 0.36:
+            return {"head": 1.0}
         # Outer upper-arm frost accents track respective upperarm cleanly (0 cross-side weights!); shoulder & dorsal spires track spine_02/03!
         if p.z < 1.28 and abs(p.x) > 0.24:
             side = "l" if p.x > 0.0 else "r"

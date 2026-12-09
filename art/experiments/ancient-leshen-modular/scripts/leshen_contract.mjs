@@ -12,7 +12,7 @@ export const LESHEN_SKINS = {
   },
   frostwood: {
     id: 'frostwood',
-    hiddenParts: ['BlightMantle'],
+    hiddenParts: ['RitualFetishes', 'BlightMantle'],
     hiddenProps: [],
   },
   ashen_blight: {
