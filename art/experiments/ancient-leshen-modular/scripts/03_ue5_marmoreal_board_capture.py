@@ -212,7 +212,7 @@ def main():
     }
 
     board_scale = 85.8 / 180.0  # 0.47667 (exact S08HeroesV2 ModularScale)
-    z_base = 9.8 * board_scale - 0.05  # 0.0mm flush tabletop seat (eliminates hairline light gap — P1-3!)
+    z_base = 11.8 * board_scale - 0.05  # 0.0mm flush tabletop seat for chunkier 11.8cm chiseled pedestal!
 
     # P1-6 FIX: Deeper dense contact-AO grounding skirt right beneath sunlit pedestal chamfer on bright cyan/lime Marmoreal circles!
     m_ao = mcu.begin_mat(f"{UE_ROOT}/Materials", "M_Board_ContactAO", two_sided=False, blend_mode=u.BlendMode.BLEND_TRANSLUCENT, shading_model=u.MaterialShadingModel.MSM_UNLIT)
@@ -268,8 +268,8 @@ def main():
     # R13 P2-1 + P2-2 FIX: Symmetric 5-circle unobstructed Marmoreal formation (moved Dissolve to open mid-left circle (-76, +24) completely away from 3D ladder; Frost yaw=94 frames BOTH crystal pendants cleanly!)
     g1 = _spawn_board_unit("Board_Leshen_Classic",     (-148.0,   84.0),  68.0, s1_cfg, anim_idle,  0.50)
     g2 = _spawn_board_unit("Board_Leshen_Lunge",       (  -4.0,  -36.0),  52.0, s1_cfg, anim_lunge, 0.3333)
-    g3 = _spawn_board_unit("Board_Leshen_Frost",       ( 148.0,   84.0),  94.0, s2_cfg, anim_idle,  0.50, ped_mats=[mi_ped_s2, mi_ped_soil_s2])
-    g4 = _spawn_board_unit("Board_Leshen_Dissolve",    ( -76.0,   24.0),  84.0, s1_cfg, anim_idle,  0.50, diss=0.098, dstyle=1.0)
+    g3 = _spawn_board_unit("Board_Leshen_Frost",       ( 148.0,   84.0), 108.0, s2_cfg, anim_idle,  0.50, ped_mats=[mi_ped_s2, mi_ped_soil_s2])
+    g4 = _spawn_board_unit("Board_Leshen_Dissolve",    ( -76.0,   24.0),  84.0, s1_cfg, anim_idle,  0.50, diss=0.118, dstyle=1.0)
     g5 = _spawn_board_unit("Board_Leshen_AshenBlight", (  74.0,   24.0), 104.0, s3_cfg, anim_idle,  0.50, ped_mats=[mi_ped_s3, mi_ped_soil_s3])
 
     # Crisp board-scale rising jagged embers & dark ash splinters around Board_Leshen_Dissolve at (-76, +24)

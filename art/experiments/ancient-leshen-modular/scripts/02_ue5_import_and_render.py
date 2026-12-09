@@ -105,25 +105,49 @@ if (CrowTopSheen > 0.001) {
     em += RimColIn.rgb * (upC * saturate(CrowTopSheen) * 0.035);
 }
 
+// R18 P1-1 FIX: Optical refractive crystalline glacier-ice shading (ONLY when IceCrystalMode > 0.5 on FrostCrystals & Frost Fetishes!):
+// Deep translucent dark-sapphire interior with internal refracted frost-plane caustics + razor-sharp Schlick Fresnel rim + diamond facet glints!
+if (IceCrystalMode > 0.5) {
+    float3 N_i = normalize(Parameters.WorldNormal);
+    float3 V_i = normalize(Parameters.CameraVector);
+    float ndv_i = saturate(dot(N_i, V_i));
+    float schlick = pow(1.0 - ndv_i, 3.2);
+    // Internal 3D crystalline refraction caustics inside translucent glacier core
+    float3 qi = qBase * 0.34;
+    float caustic = pow(saturate(abs(sin(qi.x * 1.7 + qi.z * 2.3 + cos(qi.y * 2.1))) * abs(cos(qi.z * 1.9 - qi.x * 1.4))), 2.6);
+    // Crisp mirror-like directional facet glints off two studio highlight vectors
+    float3 R_i = reflect(-V_i, N_i);
+    float glint1 = pow(saturate(dot(R_i, normalize(float3( 0.52, -0.34, 0.78)))), 36.0);
+    float glint2 = pow(saturate(dot(R_i, normalize(float3(-0.42,  0.46, 0.78)))), 28.0);
+    float3 deepCore = float3(0.035, 0.17, 0.38);
+    float3 innerCyan = float3(0.18, 0.66, 0.96);
+    float3 iceEdge = float3(0.84, 0.96, 1.00);
+    // Darker sapphire core when looking straight into crystal, blazing crystalline white-cyan along angled bevel edges & internal caustic planes!
+    bc = lerp(deepCore, innerCyan, saturate(caustic * 0.72 + schlick * 0.55));
+    bc = lerp(bc, iceEdge, saturate(pow(1.0 - ndv_i, 2.2) * 0.68));
+    em = innerCyan * (0.28 + caustic * 0.58) * (0.45 + 0.55 * (1.0 - ndv_i))
+       + iceEdge * (schlick * 1.35 + glint1 * 3.80 + glint2 * 2.20);
+}
+
 // Suppress emissive (BlightEmber / Rim) on lowest 3.5cm root soil edge so ground cap never glows
 em *= lerp(0.18, 1.0, smoothstep(3.0, 10.0, qBase.z));
 
-// 1. Unified Crisp Deep-Crimson Fresnel Hit Flash (CPD 12 — R14 P1-7: preserves deep bark crevice shadows while illuminating raised ridges & silhouette in deep blood-crimson!)
+// 1. Unified Crisp Deep-Crimson Fresnel Hit Flash (CPD 12 — R18 P2-1: unifies flat front skull forehead with crimson antlers/chest while preserving hollow dark sockets & bark crevices!)
 float ht = saturate(HitTint) * saturate(HitTintW);
 if (ht > 0.0001) {
     float3 N = normalize(Parameters.WorldNormal);
     float3 V = normalize(Parameters.CameraVector);
     float ndv = saturate(dot(N, V));
-    float rim = pow(1.0 - ndv, 2.45);
+    float rim = pow(1.0 - ndv, 2.40);
     float soleSuppress = smoothstep(5.0, 14.0, qBase.z);
     float lowerGiDamp = lerp(0.58, 1.0, smoothstep(10.0, 42.0, qBase.z));
     float htEff = ht * soleSuppress;
     float lumBC = dot(bc, float3(0.299, 0.587, 0.114));
-    float creviceKeep = lerp(0.26, 1.0, smoothstep(0.03, 0.24, lumBC));
-    float bcShift = saturate(0.22 + lumBC * 0.42 + 0.34 * rim);
-    bc = lerp(bc, float3(0.38, 0.018, 0.014), htEff * bcShift);
-    // R16 P2-3 FIX: Subtle +14% inner crimson pulse across center skull & chest faces while keeping deep bark crevices sculpted!
-    em = em * (1.0 - htEff * 0.50 * rim) + (float3(2.80, 0.078, 0.020) * rim + float3(0.70, 0.085, 0.030) * pow(rim, 2.8) + float3(0.16, 0.014, 0.008)) * (htEff * lowerGiDamp * creviceKeep);
+    float creviceKeep = lerp(0.24, 1.0, smoothstep(0.03, 0.22, lumBC));
+    // R19 P1-4 FIX: Pure deep ruby-crimson HitTint — keeps pale bone claws/jaw crisp without salmon-orange oversaturation while unifying skull forehead!
+    float bcShift = saturate(0.26 + lumBC * 0.22 + 0.22 * rim);
+    bc = lerp(bc, float3(0.30, 0.012, 0.010), htEff * bcShift);
+    em = em * (1.0 - htEff * 0.50 * rim) + (float3(2.55, 0.048, 0.012) * rim + float3(0.55, 0.055, 0.018) * pow(rim, 2.8) + float3(0.20, 0.015, 0.008)) * (htEff * lowerGiDamp * creviceKeep);
 }
 if (PedestalScorchW > 0.001 && HitTint > 0.001) {
     // Keep pedestal clean cool slate (zero orange/red glow bleed!)
@@ -162,19 +186,18 @@ if (p > 0.001) {
     }
     float noise_macro = saturate(fbm / 0.96);
 
-    // Clean dark matte mineral slate pedestal with subtle charred ash dust under dissolved left roots + tight warm ember light-bounce right along the active burn seam!
+    // R19 P0-1 FIX: Clean dark matte mineral slate pedestal — subtle charred soot dust ONLY under eroding left outer root tips (ZERO glowing orange lines stamped onto pedestal top!).
     if (PedestalScorchW > 0.001 && DissolveStyle > 0.5) {
         float rPed = length(qBase.xy);
         float upPed = smoothstep(0.45, 0.88, Parameters.WorldNormal.z);
         float sidePed = dot(qBase, normalize(UnitLeftWorld + float3(0.0, 0.0001, 0.0)));
-        float pedSideDiag = saturate((sidePed + 50.0) / 100.0);
-        float pedSurvive = pedSideDiag * 0.20 + (noise_macro - 0.5) * 0.045;
-        float pedDist = pedSurvive - p;
-        float scorchRad = 1.0 - smoothstep(18.0, 41.0, rPed + (noise_macro - 0.5) * 7.0);
-        float ashDust = (1.0 - smoothstep(-0.015, 0.04, pedDist)) * scorchRad * upPed * smoothstep(0.03, 0.09, p) * saturate(PedestalScorchW);
-        float tightBounce = saturate(1.0 - abs(pedDist) / 0.042) * scorchRad * upPed * smoothstep(0.03, 0.09, p) * saturate(PedestalScorchW);
-        bc = lerp(bc, bc * 0.38, ashDust * 0.80);
-        em += float3(0.55, 0.14, 0.022) * tightBounce;
+        float pedSideDiag = saturate((sidePed + 44.0) / 88.0);
+        float pedCoreAnchor = 1.0 - smoothstep(10.0, 32.0, rPed);
+        float pedSurvive = pedSideDiag * 0.24 + pedCoreAnchor * 0.11 + (noise_macro - 0.5) * 0.040;
+        float pedDist = pedSurvive - p * 1.04;
+        float scorchRad = 1.0 - smoothstep(22.0, 42.0, rPed + (noise_macro - 0.5) * 6.0);
+        float ashDust = (1.0 - smoothstep(-0.01, 0.05, pedDist)) * scorchRad * upPed * smoothstep(0.03, 0.09, p) * saturate(PedestalScorchW);
+        bc = lerp(bc, bc * 0.42, ashDust * 0.72);
     }
 
     float effP = p * saturate(DissolveW) + saturate((p - 0.88) / 0.12) * (1.0 - saturate(DissolveW));
@@ -201,30 +224,36 @@ if (p > 0.001) {
             float fx11 = lerp(f011, f111, fpf.x);
             float noise_fine = lerp(lerp(fx00, fx10, fpf.y), lerp(fx01, fx11, fpf.y), fpf.z);
 
-            // R17 P0-2 FIX: Grounded 52%-anchored organic diagonal AshDissolve (0.80*normZ + 0.20*sideDiag) with jagged root-tendril erosion (noiseAmp=0.056)
-            // AND soleEmMask = 1.0 (eliminates dark charred wedge below orange rim on grounded right roots!) — zero planar cut, zero hover, zero claw chunks!
+            // R19 P0-1 + P0-2 FIX: Core-anchored organic diagonal bottom-up AshDissolve!
+            // 1) Outer lower-left root tendrils crumble FIRST into jagged diagonal embers while inner trunk core & right roots stay 100% solidly anchored to the pedestal (ZERO hollow floating skirt in 05/06!).
+            // 2) Radial hanging-arm lag keeps low-hanging curved claw tips (|xy| > 32cm, Z > 18cm) 100% clear of the root burn band (ZERO height-band bleed onto claws!).
+            // 3) Flat bottom-cap sole guard suppresses polygonal Z~0 glow lines on pedestal top!
             float normZ = saturate(relZ / 215.0);
             float rawSide = (PropHeightOffsetCm > 0.5)
                 ? PropSideOffsetCm
                 : dot(q, normalize(UnitLeftWorld + float3(0.0, 0.0001, 0.0)));
-            float sideDiag = saturate((rawSide + 50.0) / 100.0);
-            float survive = saturate(normZ * 0.80 + sideDiag * 0.20);
+            float sideDiag = saturate((rawSide + 44.0) / 88.0);
+            float radXY = (PropHeightOffsetCm > 0.5) ? PropRadOffsetCm : length(q.xy);
+            float coreAnchor = (PropHeightOffsetCm > 0.5) ? 0.0 : ((1.0 - smoothstep(10.0, 32.0, radXY)) * (1.0 - smoothstep(10.0, 34.0, relZ)));
+            float armLag = (PropHeightOffsetCm > 0.5) ? 0.0 : (smoothstep(32.0, 44.0, radXY) * smoothstep(18.0, 30.0, relZ));
+            float survive = saturate(normZ * 0.68 + sideDiag * 0.24 + coreAnchor * 0.11 + armLag * 0.22);
 
-            float trunkW = (PropHeightOffsetCm > 0.5) ? 0.0 : (1.0 - smoothstep(24.0, 34.0, abs(rawSide)));
-            float noiseAmp = lerp(0.006, 0.056, trunkW);
+            float trunkW = (PropHeightOffsetCm > 0.5) ? 0.0 : (1.0 - smoothstep(26.0, 38.0, abs(rawSide)));
+            float noiseAmp = lerp(0.006, 0.054, trunkW);
             float h = survive * (1.0 - noiseAmp) + noise_macro * noiseAmp;
 
-            float front = effP;
+            float front = effP * 1.04;
             float dist = h - front;
             float isBackface = (Parameters.TwoSidedSign < 0.0) ? 1.0 : 0.0;
-            float isInnerRim = (isBackface > 0.5 && dist < 0.030) ? 1.0 : 0.0;
+            float soleCapGuard = smoothstep(-0.35, 0.10, Parameters.WorldNormal.z) * smoothstep(0.4, 2.2, relZ + 1.5 * saturate(Parameters.WorldNormal.z));
+            float isInnerRim = (isBackface > 0.5 && dist < 0.028 && relZ > 2.0) ? 1.0 : 0.0;
             mask = (dist >= 0.0) ? 1.0 : 0.0;
 
-            // Continuous blazing cut edge all the way to Z=0 (NO dark wedge below burn front!) -> wide dark charred soot collar -> mossy bark!
+            // Organic jagged diagonal ember burn -> charred soot collar -> mossy bark (ZERO bottom-cap polygonal seams on pedestal!)
             float cellCrack = pow(saturate(1.0 - abs(noise_fine * 2.0 - 1.0)), 3.6) * (0.45 + 0.55 * noise_macro);
-            float emberEdge  = saturate(1.0 - abs(dist) / 0.020) * step(0.0, dist);
-            float emberHot   = saturate(1.0 - abs(dist) / 0.0075) * step(0.0, dist);
-            float emberCrack = saturate(1.0 - abs(dist) / 0.062) * step(0.0, dist) * cellCrack;
+            float emberEdge  = saturate(1.0 - abs(dist) / 0.022) * step(0.0, dist) * soleCapGuard;
+            float emberHot   = saturate(1.0 - abs(dist) / 0.0085) * step(0.0, dist) * soleCapGuard;
+            float emberCrack = saturate(1.0 - abs(dist) / 0.068) * step(0.0, dist) * cellCrack * soleCapGuard;
             float charBand   = smoothstep(0.145, 0.008, max(0.0, dist));
 
             float isCrowProp = (PropHeightOffsetCm > 0.5) ? 1.0 : 0.0;
@@ -306,6 +335,7 @@ def build_leshen_pbr_master(ue_mats, tex):
     p_blight = g.scalar("BlightEmber", 0.0, -620, 900)
     p_frime = g.scalar("FrostRime", 0.0, -620, 920)
     p_csheen = g.scalar("CrowTopSheen", 0.0, -620, 930)
+    p_icemode = g.scalar("IceCrystalMode", 0.0, -620, 935)
     p_hitw = g.scalar("HitTintWeight", 1.0, -620, 940)
     p_disw = g.scalar("DissolveWeight", 1.0, -620, 1020)
     p_pscorch = g.scalar("PedestalScorchWeight", 0.0, -620, 1060)
@@ -418,7 +448,7 @@ def build_leshen_pbr_master(ue_mats, tex):
         "UM_Modular_CombatCPD",
         cmot.CMOT_FLOAT3,
         (
-            "OrigBC", "OrigEm", "FrostRime", "CrowTopSheen", "RimColIn", "HitTint", "HitTintW",
+            "OrigBC", "OrigEm", "FrostRime", "CrowTopSheen", "IceCrystalMode", "RimColIn", "HitTint", "HitTintW",
             "Dissolve", "DissolveW", "PedestalScorchW", "DissolveStyle",
             "WorldPos", "ActorPos", "ObjectPos", "PropHeightOffsetCm", "PropSideOffsetCm", "PropRadOffsetCm",
             "UnitZWorld", "UnitLeftWorld", "ScreenPos",
@@ -432,6 +462,7 @@ def build_leshen_pbr_master(ue_mats, tex):
     g.conn(c_rim, "", cust, "OrigEm")
     g.conn(p_frime, "", cust, "FrostRime")
     g.conn(p_csheen, "", cust, "CrowTopSheen")
+    g.conn(p_icemode, "", cust, "IceCrystalMode")
     g.conn(p_rimc, "RGBA", cust, "RimColIn")
     g.conn(cpd_hit, "", cust, "HitTint")
     g.conn(p_hitw, "", cust, "HitTintW")
@@ -588,7 +619,7 @@ def build_skins(master_pbr, tex):
         name, tint, tex_blend, bc_t, n_t, r_t, ao_t, m_t, dn_t,
         rmin, rmax, desat=0.0, mscale=0.0, madd=0.0, spec=0.14,
         ns=0.90, dns=0.35, tile=4.0, ao_s=0.40, rim=0.08, rim_exp=3.0, rim_col=(0.76, 0.80, 0.84),
-        blight_e=0.0, frost_rime=0.0, crow_top_sheen=0.0, hit_w=1.0, diss_w=1.0, ped_scorch_w=0.0,
+        blight_e=0.0, frost_rime=0.0, crow_top_sheen=0.0, ice_crystal_shader=0.0, hit_w=1.0, diss_w=1.0, ped_scorch_w=0.0,
         prop_h_cm=0.0, prop_side_cm=0.0, prop_rad_cm=0.0,
         shadow_lift=0.0,
     ):
@@ -613,6 +644,7 @@ def build_skins(master_pbr, tex):
                 "BlightEmber": blight_e,
                 "FrostRime": frost_rime,
                 "CrowTopSheen": crow_top_sheen,
+                "IceCrystalMode": ice_crystal_shader,
                 "HitTintWeight": hit_w,
                 "DissolveWeight": diss_w,
                 "PedestalScorchWeight": ped_scorch_w,
@@ -649,8 +681,8 @@ def build_skins(master_pbr, tex):
             rim=0.02, rim_col=(0.65, 0.60, 0.54), blight_e=blight_s, hit_w=0.0, diss_w=0.0, ped_scorch_w=1.0, shadow_lift=lift_s,
         )
 
-    # R14 P2-10 FIX: Cool weathered dark mineral slate Default pedestal contrasting crisply against warm woodland roots!
-    mi_ped         = _ped_mi("MI_Leshen_Pedestal_Shared", (0.72, 0.72, 0.75), desat_p=0.52, rim_p=0.08, lift_p=0.020)
+    # R18 P2-4 FIX: Rich weathered mineral-mottled dark warm-slate Default pedestal rim separating cleanly from roots & Marmoreal tiles!
+    mi_ped         = _ped_mi("MI_Leshen_Pedestal_Shared", (0.78, 0.74, 0.70), desat_p=0.34, rim_p=0.08, lift_p=0.022)
     mi_ped_s2      = _ped_mi("MI_Skin2_Pedestal",         (0.42, 0.52, 0.66), desat_p=0.72, rim_p=0.16, lift_p=0.012, rim_col_p=(0.88, 0.96, 1.00))
     mi_ped_s3      = _ped_mi("MI_Skin3_Pedestal",         (0.68, 0.68, 0.70), desat_p=0.92, rim_p=0.12, lift_p=0.020, rim_col_p=(0.95, 0.54, 0.22))
     mi_ped_soil_s1 = _ped_soil_mi("MI_Skin1_PedestalSoil", (0.70, 0.68, 0.66), desat_s=0.45, lift_s=0.024)
@@ -681,14 +713,14 @@ def build_skins(master_pbr, tex):
             bc_t=tex["Tripo_ArmL_BC"], n_t=tex["Tripo_ArmL_N"], r_t=tex["Tripo_ArmL_R"],
             ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Bark12_N"],
             rmin=0.93, rmax=0.99, spec=0.015, ns=0.82, dns=0.34, tile=4.2, ao_s=0.0,
-            rim=bark_rim, rim_col=rim_col, blight_e=blight_e * 0.34, frost_rime=frost_rime, prop_side_cm=34.0, shadow_lift=bark_lift,
+            rim=bark_rim, rim_col=rim_col, blight_e=blight_e * 0.42, frost_rime=frost_rime, prop_side_cm=34.0, shadow_lift=bark_lift,
         )
         mi_armr = pbr_mi(
             f"MI_{prefix}_ArmR", tint=bark_tint, tex_blend=1.0, desat=bark_desat,
             bc_t=tex["Tripo_ArmR_BC"], n_t=tex["Tripo_ArmR_N"], r_t=tex["Tripo_ArmR_R"],
             ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Bark12_N"],
             rmin=0.93, rmax=0.99, spec=0.015, ns=0.82, dns=0.34, tile=4.2, ao_s=0.0,
-            rim=bark_rim, rim_col=rim_col, blight_e=blight_e * 0.34, frost_rime=frost_rime, prop_side_cm=-34.0, shadow_lift=bark_lift,
+            rim=bark_rim, rim_col=rim_col, blight_e=blight_e * 0.42, frost_rime=frost_rime, prop_side_cm=-34.0, shadow_lift=bark_lift,
         )
         # R11 P1-2 FIX: Chalkier porous matte deer skull bone (Rough 0.84..0.96, Spec 0.06) contrasting clearly against smoother worn-ivory antlers!
         mi_skull = pbr_mi(
@@ -754,20 +786,20 @@ def build_skins(master_pbr, tex):
         )
         f_tint = fetish_tint or bone_tint
         if ice_crystal_mode:
-            # R17 P1-2 FIX: Luminous enchanted glacier-crystal antler charms (clearly readable at 55-deg on 06 & 360-deg on 04!) + mirror-faceted sapphire shoulder spires!
+            # R18 P1-1 FIX: Optical refractive crystalline glacier-ice (IceCrystalMode=1.0 -> deep sapphire caustic core + sharp white-ice Fresnel edges + diamond mirror glints!)
             mi_fetish = pbr_mi(
-                f"MI_{prefix}_Fetishes", tint=(0.44, 0.86, 1.00), tex_blend=0.25, desat=0.10,
+                f"MI_{prefix}_Fetishes", tint=(0.30, 0.72, 1.00), tex_blend=0.25, desat=0.10,
                 bc_t=tex["White"], n_t=tex["FlatNormal"], r_t=tex["Rock58_R"],
-                ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Wood51_N"],
-                rmin=0.02, rmax=0.10, mscale=0.0, madd=0.12, spec=1.00, ns=0.0, dns=0.06, tile=4.0, ao_s=0.18,
-                rim=2.40, rim_exp=1.6, rim_col=(0.66, 0.98, 1.00), frost_rime=0.24, hit_w=0.86, shadow_lift=0.14,
+                ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["FlatNormal"],
+                rmin=0.02, rmax=0.08, mscale=0.0, madd=0.08, spec=1.00, ns=0.0, dns=0.0, tile=4.0, ao_s=0.15,
+                rim=0.0, rim_exp=2.4, rim_col=(0.82, 0.96, 1.00), frost_rime=0.0, ice_crystal_shader=1.0, hit_w=0.86, shadow_lift=0.04,
             )
             mi_frost = pbr_mi(
-                f"MI_{prefix}_FrostCrystals", tint=(0.18, 0.54, 0.94), tex_blend=0.34, desat=0.10,
+                f"MI_{prefix}_FrostCrystals", tint=(0.20, 0.58, 0.96), tex_blend=0.30, desat=0.10,
                 bc_t=tex["Rock58_AO"], n_t=tex["FlatNormal"], r_t=tex["Rock58_R"],
-                ao_t=tex["Rock58_AO"], m_t=tex["Black"], dn_t=tex["Rock58_N"],
-                rmin=0.02, rmax=0.10, mscale=0.0, madd=0.16, spec=1.00, ns=0.0, dns=0.08, tile=4.5, ao_s=0.52,
-                rim=2.10, rim_exp=2.4, rim_col=(0.66, 0.98, 1.00), frost_rime=0.16, hit_w=0.86, shadow_lift=0.035,
+                ao_t=tex["Rock58_AO"], m_t=tex["Black"], dn_t=tex["FlatNormal"],
+                rmin=0.02, rmax=0.08, mscale=0.0, madd=0.10, spec=1.00, ns=0.0, dns=0.0, tile=4.5, ao_s=0.35,
+                rim=0.0, rim_exp=2.4, rim_col=(0.82, 0.96, 1.00), frost_rime=0.0, ice_crystal_shader=1.0, hit_w=0.86, shadow_lift=0.02,
             )
         else:
             mi_fetish = pbr_mi(
@@ -838,18 +870,18 @@ def build_skins(master_pbr, tex):
             "Pedestal": ped_mats or [mi_ped, mi_ped_soil_s1],
         }
 
-    # SKIN 1: Ancient Forest (R16 P1-4 FIX: boosted cool blue-steel grazing rim on wrist/shoulder crows for crisp 55-deg board separation without plastic breast sheen!)
+    # SKIN 1: Ancient Forest (R18 P1-3 + P1-5 FIX: exact concept #5A4030 weathered bark umber, #4E5A36 muted olive moss & deep #141414 raven-black crows with neutral silver-graphite rim!)
     m1 = _make_skin_suite(
         "Skin1",
-        bark_tint=(0.94, 0.84, 0.72), bark_desat=0.10,
+        bark_tint=(0.88, 0.80, 0.70), bark_desat=0.22,
         bone_tint=(1.02, 0.98, 0.92), bone_desat=0.06,
         antler_tint=(0.94, 0.84, 0.72),
         claw_tint=(0.98, 0.93, 0.86),
-        moss_tint=(0.60, 0.66, 0.40), moss_desat=0.46,
-        crow_tint=(0.24, 0.27, 0.33), crow_rim=0.62,
+        moss_tint=(0.56, 0.60, 0.37), moss_desat=0.52,
+        crow_tint=(0.17, 0.18, 0.21), crow_rim=0.52,
         rim_col=(0.76, 0.73, 0.66), bark_rim=0.015,
-        crow_rim_col=(0.62, 0.82, 1.00), ped_mats=[mi_ped, mi_ped_soil_s1],
-        bark_lift=0.044, antler_lift=0.055, moss_lift=0.022, claw_lift=0.025, crow_lift=0.015, crow_rim_exp=3.0, crow_top_sheen=0.28,
+        crow_rim_col=(0.58, 0.64, 0.72), ped_mats=[mi_ped, mi_ped_soil_s1],
+        bark_lift=0.040, antler_lift=0.055, moss_lift=0.020, claw_lift=0.025, crow_lift=0.013, crow_rim_exp=3.5, crow_top_sheen=0.16,
     )
     all_props = [
         ("CrowShoulder", "SM_AncientLeshen_Prop_CrowShoulder", "Socket_ShoulderL_Crow"),
@@ -966,6 +998,7 @@ def main():
             a.set_actor_scale3d(u.Vector(0.5, 160.0, 36.0))
             a.static_mesh_component.set_material(0, mi_bg_charcoal)
         elif a.get_actor_label() == "Studio_Floor":
+            a.set_actor_location(u.Vector(0, 0, -61.8), False, False)
             a.static_mesh_component.set_material(0, mi_bg_charcoal)
 
     parts_sk = {k: v for k, v in sk_meshes.items() if k != "Body"}
@@ -984,16 +1017,38 @@ def main():
     anim_strip_specs = [
         ("Anim_Idle",     615,   0.0, "Anim_AncientLeshen_Idle",         0.50),
         ("Anim_Walk",     410,  52.0, "Anim_AncientLeshen_WalkCycle",    0.15),
-        ("Anim_Lunge",    210, -56.0, "Anim_AncientLeshen_LungeAttack",  0.3333),
+        ("Anim_Lunge",    210, -48.0, "Anim_AncientLeshen_LungeAttack",  0.3333),
         ("Anim_Hit",       -5,  18.0, "Anim_AncientLeshen_HitReact",     0.21),
         ("Anim_Block",   -210,  14.0, "Anim_AncientLeshen_DefenseBlock", 0.42),
         ("Anim_Death",   -415,  58.0, "Anim_AncientLeshen_DeathSettle",  1.25),
-        ("Anim_Victory", -615, -20.0, "Anim_AncientLeshen_Victory",      0.92),
+        ("Anim_Victory", -615,  -8.0, "Anim_AncientLeshen_Victory",      0.92),
     ]
     grp_anims = []
     for lbl, y_pos, yaw_d, anm_k, t_s in anim_strip_specs:
         _, g_a = mcu.spawn_modular_character(lbl, u.Vector(0, y_pos, 0), u.Rotator(pitch=0.0, yaw=yaw_d, roll=0.0), sk_meshes["Body"], parts_sk, sm_meshes, s1, anims[anm_k], t_s, ped_sm, mi_ped)
         grp_anims.extend(g_a)
+    # R18 P1-2 FIX: Exact CANDELAS mirror of setup_clean_studio_v2's Studio_ActionKey (at y=-610) plus symmetric far-edge rims
+    # so Pose 1 (y=+615) & Pose 7 (y=-615, incl. left-shoulder crow) match center strip lighting evenly with zero floor glare cutoff!
+    for elbl, eloc, etgt, einten, ecol in (
+        ("Studio_LeftEdgeKey", u.Vector(280,  610, 220), u.Vector(0,  570, 105), 26.0, u.Color(255, 246, 236, 255)),
+        ("Studio_RimFarL",     u.Vector(-240, 640, 250), u.Vector(0,  615, 135), 44.0, u.Color(225, 238, 255, 255)),
+        ("Studio_RimFarR",     u.Vector(-240,-640, 250), u.Vector(0, -615, 135), 44.0, u.Color(225, 238, 255, 255)),
+    ):
+        rl = u.EditorLevelLibrary.spawn_actor_from_class(
+            u.RectLight, eloc, u.MathLibrary.find_look_at_rotation(eloc, etgt)
+        )
+        rl.set_actor_label(elbl)
+        rl.light_component.set_editor_property("intensity_units", u.LightUnits.CANDELAS)
+        rl.light_component.set_editor_property("intensity", einten)
+        rl.light_component.set_editor_property("light_color", ecol)
+        rl.light_component.set_editor_property("source_width", 240.0)
+        rl.light_component.set_editor_property("source_height", 240.0)
+        rl.light_component.set_editor_property("attenuation_radius", 2400.0)
+        try:
+            rl.light_component.set_editor_property("barn_door_angle", 88.0)
+        except Exception:
+            pass
+        rl.light_component.set_editor_property("cast_shadows", False)
 
     # Group C: 5-figure showcase (Classic, Frostwood Front, Frostwood Back 360, Ashen Blight Front, Ashen Blight Back 360)!
     _, grp_s1  = mcu.spawn_modular_character("Skin1_Classic",    u.Vector(0,  310, 0), u.Rotator(pitch=0.0, yaw=  0.0, roll=0.0), sk_meshes["Body"], parts_sk, sm_meshes, s1, anims["Anim_AncientLeshen_Idle"], 0.50, ped_sm, s1["materials"]["Pedestal"][0])
@@ -1017,7 +1072,7 @@ def main():
         _apply_ped_mats(g_classic, s1["materials"]["Pedestal"])
 
     set_cpd_on_group(grp_v_ht,  hit_tint=1.0, dissolve=0.0,   dissolve_style=0.0)
-    set_cpd_on_group(grp_v_ds1, hit_tint=0.0, dissolve=0.098, dissolve_style=1.0)
+    set_cpd_on_group(grp_v_ds1, hit_tint=0.0, dissolve=0.118, dissolve_style=1.0)
 
     # R16 P1-1 FIX: Clearly readable glowing golden ember sparks & drifting charred ash flakes lifting cleanly upward off the burning root seam!
     m_spark = mcu.begin_mat(UE_MATS, "M_Leshen_EmberSpark", two_sided=True, blend_mode=u.BlendMode.BLEND_OPAQUE, shading_model=u.MaterialShadingModel.MSM_UNLIT)

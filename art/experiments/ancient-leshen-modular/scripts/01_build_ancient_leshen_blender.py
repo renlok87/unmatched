@@ -972,15 +972,15 @@ def build_frost_crystals(lm: Dict[str, Vector], col_parts: bpy.types.Collection)
     _add_organic_ice_cluster(Vector((sh_r.x + 0.02, sh_r.y - 0.02, sh_r.z + 0.02)), Vector((-0.60, -0.20, 0.77)), 0.25, 0.026, sub_count=3, seed=0.3)
     _add_organic_ice_cluster(Vector((sh_r.x - 0.01, sh_r.y - 0.02, sh_r.z - 0.06)), Vector((-0.84, -0.22, 0.49)), 0.20, 0.021, sub_count=3, seed=1.4)
     _add_organic_ice_cluster(Vector((sh_r.x + 0.03, sh_r.y + 0.05, sh_r.z + 0.00)), Vector((-0.64,  0.30, 0.71)), 0.22, 0.023, sub_count=3, seed=0.9)
-    # --- LEFT SHOULDER / OUTER-LOWER SCAPULA (+X, crow-safe symmetric counterweight sweeping outward below/outside left-shoulder crow!) ---
-    _add_organic_ice_cluster(Vector((sh_l.x - 0.01, sh_l.y - 0.01, sh_l.z - 0.09)), Vector(( 0.88, -0.18, 0.44)), 0.23, 0.024, sub_count=3, seed=3.1)
-    _add_organic_ice_cluster(Vector((sh_l.x - 0.02, sh_l.y + 0.06, sh_l.z - 0.13)), Vector(( 0.84,  0.34, 0.42)), 0.22, 0.022, sub_count=3, seed=4.7)
-    _add_organic_ice_cluster(Vector((sh_l.x - 0.04, sh_l.y - 0.04, sh_l.z - 0.16)), Vector(( 0.78, -0.34, 0.52)), 0.17, 0.019, sub_count=2, seed=5.9)
+    # --- LEFT SHOULDER / OUTER-LOWER SCAPULA (+X, R19 P1-1 + P1-2 FIX: lowered 4-5cm & swept outward-horizontal below shoulder crow's tail & clear of 55-deg hanging antler pendant!) ---
+    _add_organic_ice_cluster(Vector((sh_l.x - 0.01, sh_l.y - 0.01, sh_l.z - 0.13)), Vector(( 0.92, -0.18, 0.26)), 0.22, 0.023, sub_count=3, seed=3.1)
+    _add_organic_ice_cluster(Vector((sh_l.x - 0.02, sh_l.y + 0.05, sh_l.z - 0.17)), Vector(( 0.91,  0.26, 0.18)), 0.21, 0.021, sub_count=3, seed=4.7)
+    _add_organic_ice_cluster(Vector((sh_l.x - 0.04, sh_l.y - 0.04, sh_l.z - 0.20)), Vector(( 0.84, -0.32, 0.30)), 0.17, 0.018, sub_count=2, seed=5.9)
     # --- BALANCED OUTER UPPER-ARM / HIGH-ELBOW FROST ACCENTS (R17 P1-5: raised +8cm higher -> wide >= 16cm clearance above both wrist crows!) ---
     _add_organic_ice_cluster(Vector((el_r.x + 0.01, el_r.y + 0.01, el_r.z + 0.13)), Vector((-0.88,  0.08, 0.46)), 0.13, 0.016, sub_count=2, seed=6.3)
     _add_organic_ice_cluster(Vector((el_l.x - 0.01, el_l.y + 0.01, el_l.z + 0.13)), Vector(( 0.88,  0.08, 0.46)), 0.13, 0.016, sub_count=2, seed=7.2)
-    # --- UPPER-BACK & MID-SPINE ENCRUSTED DORSAL FROST RIDGE (360-deg cohesion!) ---
-    _add_organic_ice_cluster(Vector((-0.02, sp3.y + 0.08, sp3.z - 0.04)), Vector((-0.30, 0.56, 0.77)), 0.20, 0.022, sub_count=3, seed=2.8)
+    # --- UPPER-BACK & MID-SPINE ENCRUSTED DORSAL FROST RIDGE (360-deg cohesion, top cluster lowered 4cm away from crow tail!) ---
+    _add_organic_ice_cluster(Vector((-0.02, sp3.y + 0.08, sp3.z - 0.08)), Vector((-0.34, 0.60, 0.72)), 0.19, 0.021, sub_count=3, seed=2.8)
     _add_organic_ice_cluster(Vector(( 0.02, sp2.y + 0.08, sp2.z + 0.02)), Vector(( 0.22, 0.62, 0.75)), 0.17, 0.019, sub_count=2, seed=4.2)
     _add_organic_ice_cluster(Vector((-0.01, sp2.y + 0.08, sp2.z - 0.10)), Vector((-0.14, 0.68, 0.72)), 0.15, 0.017, sub_count=2, seed=5.5)
 
@@ -1379,14 +1379,15 @@ def build_pedestal(col: bpy.types.Collection) -> bpy.types.Object:
     bm = bmesh.new()
     uv_lay = bm.loops.layers.uv.new("UVMap")
     segs = 64
-    r_top = 0.445
-    r_mid = 0.464
-    r_bot = 0.470
+    r_top = 0.448
+    r_mid = 0.470
+    r_bot = 0.478
+    # R19 P2-2: Chunkier chiseled concept-faithful stone pedestal rim (11.8 cm = ~4.9% of 241 cm total height, top flush at Z=0)
     rings = [
-        (-0.098, r_bot),
-        (-0.088, r_mid),
-        (-0.018, r_mid),
-        (-0.009, r_top + 0.012),
+        (-0.118, r_bot),
+        (-0.104, r_mid),
+        (-0.022, r_mid),
+        (-0.010, r_top + 0.014),
         ( 0.000, r_top),
     ]
     s_arc = [0.0]
@@ -1394,11 +1395,15 @@ def build_pedestal(col: bpy.types.Collection) -> bpy.types.Object:
         s_arc.append(s_arc[-1] + math.hypot(rings[idx][0] - rings[idx - 1][0], rings[idx][1] - rings[idx - 1][1]))
 
     ring_verts = []
-    for z, r in rings:
+    for ri, (z, r) in enumerate(rings):
         rv = []
+        # Subtle hand-chiseled stone facet relief around outer rim (top edge stays clean & flush!)
+        chisel_amp = 0.0036 if ri in (0, 1, 2) else (0.0018 if ri == 3 else 0.0)
         for i in range(segs):
             a = 2.0 * math.pi * i / segs
-            rv.append(bm.verts.new((math.cos(a) * r, math.sin(a) * r, z)))
+            chisel = chisel_amp * (0.55 * math.cos(5.0 * a + 0.4) + 0.30 * math.sin(11.0 * a - 0.8) + 0.15 * math.cos(17.0 * a))
+            rr = r + chisel
+            rv.append(bm.verts.new((math.cos(a) * rr, math.sin(a) * rr, z)))
         ring_verts.append(rv)
 
     # Outer rim & bevel (Slot 0: weathered chipped stone, crisp non-stretched UVs — P2-1 fixed!)
@@ -1453,7 +1458,7 @@ def build_pedestal(col: bpy.types.Collection) -> bpy.types.Object:
                 lp[uv_lay].uv = (0.5 + p.x / 0.28, 0.5 + p.y / 0.28)
 
     # Bottom cap (Slot 0: stone)
-    v_bot_c = bm.verts.new((0.0, 0.0, -0.098))
+    v_bot_c = bm.verts.new((0.0, 0.0, -0.118))
     for i in range(segs):
         j = (i + 1) % segs
         f = bm.faces.new((v_bot_c, ring_verts[0][j], ring_verts[0][i]))
@@ -1893,9 +1898,9 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
             "pelvis": (10, 2, -4), "spine_01": (13, 2, -4), "spine_02": (12, 1, -3), "spine_03": (8, 0, -2),
             "neck_01": (-5, -2, -8), "head": (-9, -3, -15),
             "cape_l_01": (-22, -18, 22),
-            # Counter-angled drooping arms hang heavy & natural while keeping BOTH forearm crows perched cleanly upright (Gate 11 up_z >= 0.72!)
-            "upperarm_l": ( 14, -14, -4), "lowerarm_l": (-34, 0,  4), "hand_l": (-10, 0,  6),
-            "upperarm_r": ( 18,  12,  4), "lowerarm_r": (-40, 0, -4), "hand_r": (-10, 0, -6),
+            # Counter-angled drooping arms hang heavy & natural while keeping BOTH forearm crows perched cleanly upright & clear of torso shadow (R18 P1-2!)
+            "upperarm_l": ( 14, -16, -4), "lowerarm_l": (-34, 0,  4), "hand_l": (-10, 0,  6),
+            "upperarm_r": ( 16,  18,  4), "lowerarm_r": (-40, 0, -4), "hand_r": (-10, 0, -6),
             "index_01_l": (-28, 0, 0), "middle_01_l": (-32, 0, 0), "ring_01_l": (-28, 0, 0),
             "index_01_r": (-28, 0, 0), "middle_01_r": (-32, 0, 0), "ring_01_r": (-28, 0, 0),
         }),
@@ -1904,8 +1909,8 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
             "_cape_l_loc": (0.078, -0.028, 0.012),
             "pelvis": (11, 2, -4), "spine_01": (14, 2, -4), "spine_02": (13, 1, -3), "spine_03": (9, 0, -2),
             "neck_01": (-5, -2, -8), "head": (-9, -3, -16), "cape_l_01": (-24, -18, 24),
-            "upperarm_l": ( 16, -14, -4), "lowerarm_l": (-36, 0,  4), "hand_l": (-12, 0,  6),
-            "upperarm_r": ( 20,  12,  4), "lowerarm_r": (-44, 0, -4), "hand_r": (-12, 0, -6),
+            "upperarm_l": ( 16, -16, -4), "lowerarm_l": (-36, 0,  4), "hand_l": (-12, 0,  6),
+            "upperarm_r": ( 18,  18,  4), "lowerarm_r": (-44, 0, -4), "hand_r": (-12, 0, -6),
             "index_01_l": (-32, 0, 0), "middle_01_l": (-34, 0, 0), "ring_01_l": (-32, 0, 0),
             "index_01_r": (-32, 0, 0), "middle_01_r": (-34, 0, 0), "ring_01_r": (-32, 0, 0),
         }),
@@ -1939,9 +1944,9 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
         (0.0,  {}),
         (10.0, {
             "_pelvis_loc": (0.0, 0.008, 0.014),
-            "_cape_l_loc": (0.058, -0.018, 0.006),
+            "_cape_l_loc": (0.072, -0.028, 0.006),
             "pelvis": (-2, 1, -4), "spine_01": (-2, 1, -3), "spine_02": (-3, 1, -2), "spine_03": (-2, 0, -1),
-            "neck_01": (1, -1, -4), "head": (-4, -2, -7), "cape_l_01": (4, -14, 18),
+            "neck_01": (1, -1, -2), "head": (-4, -2, -3), "cape_l_01": (3, -11, 14),
             "upperarm_r": (-20,  18, -10), "lowerarm_r": (-14, -4, -10), "hand_r": (18, 0,  6),
             "upperarm_l": (  8, -18,   6), "lowerarm_l": (-26,  2,   8), "hand_l": (12, 0, -6),
             "index_01_l": (16, 0, 0), "middle_01_l": (18, 0, 0), "ring_01_l": (16, 0, 0),
@@ -1949,9 +1954,9 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
         }),
         (22.0, {
             "_pelvis_loc": (0.002, 0.010, 0.022),
-            "_cape_l_loc": (0.088, -0.024, 0.014),
+            "_cape_l_loc": (0.106, -0.044, 0.008),
             "pelvis": (-2, 2, -6), "spine_01": (-3, 2, -5), "spine_02": (-4, 1, -3), "spine_03": (-3, 0, -2),
-            "neck_01": (2, -1, -6), "head": (-5, -3, -10), "cape_l_01": (6, -18, 22),
+            "neck_01": (2, -1, -3), "head": (-5, -2, -4), "cape_l_01": (4, -14, 16),
             # Asymmetric bent-elbow victory summon with proud tall neck & open shoulder-crow separation (all 3 crows upright!)
             "upperarm_r": (-28,  26, -12), "lowerarm_r": (-16, -8, -14), "hand_r": (26, 0, 10),
             "upperarm_l": ( 14, -24,   8), "lowerarm_l": (-36,  4,  12), "hand_l": (16, 0, -10),
@@ -2306,8 +2311,8 @@ def run_all_blender_qa_gates(
     for sk_nm in ("BlightMantle", "FrostCrystals"):
         min_cd = min((bvh_crows.find_nearest(v.co)[3] for v in sk_objs[sk_nm].data.vertices), default=1.0)
         skin_crow_clear[f"{sk_nm}_min_crow_dist_m"] = round(float(min_cd), 4)
-        if float(min_cd) < 0.075:
-            raise RuntimeError(f"QA Gate 12 SkinAttachmentCrowClearance FAILED on {sk_nm}: min_dist={min_cd:.4f}m < 0.075m")
+        if float(min_cd) < 0.10:
+            raise RuntimeError(f"QA Gate 12 SkinAttachmentCrowClearance FAILED on {sk_nm}: min_dist={min_cd:.4f}m < 0.10m")
     qa["Gate12_SkinAttachmentCrowClearance"] = skin_crow_clear
     print(f"  [QA Gate 12 SkinAttachmentCrowClearance] PASS {skin_crow_clear}", flush=True)
 
@@ -2378,6 +2383,21 @@ def main() -> None:
             v.co.x *= (1.0 - 0.16 * w_sn)
             v.co.z -= 0.008 * w_sn * math.exp(-((v.co.x / 0.022) ** 2))
     raw_parts["tripo_part_9"].data.update()
+
+    # R18 P1-4 FIX: Subtly sharpen distal skeletal bone claw tips (per-vertex inward normal taper 3.2mm on lowest 9cm -> sleeker concept scythe talons with zero self-intersection!)
+    for cl_nm in ("tripo_part_4", "tripo_part_5"):
+        cl_o = raw_parts[cl_nm]
+        cl_o.data.update()
+        cbmin, _ = tmk.mesh_bounds(cl_o)
+        for v in cl_o.data.vertices:
+            dz = v.co.z - cbmin.z
+            if dz < 0.095:
+                t_tip = 1.0 - tmk.smoothstep(0.0, 0.095, dz)
+                n_v = v.normal
+                if n_v.length > 1e-4:
+                    v.co -= n_v.normalized() * (0.0032 * (t_tip ** 1.25))
+                v.co.z -= 0.009 * (t_tip ** 2.0)
+        cl_o.data.update()
 
     # Gently pull outer lower root flare (z < 0.14m) inside pedestal top radius r <= 0.425m (zero overhang!)
     for v in raw_parts["tripo_part_0"].data.vertices:
