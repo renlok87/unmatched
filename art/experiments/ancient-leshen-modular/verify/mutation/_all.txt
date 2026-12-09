@@ -1,0 +1,38 @@
+mutate --all
+1 of 6 properties measured in 1 run. Properties with the same command, the same covered code and the same level are one run.
+5 waived properties have no code to measure.
+
+From the weakest check to the strongest.
+score  killed  survived  planted  properties
+  96%     288        12      300  leshen-lifecycle
+
+run 1 of 1. 1 property: leshen-lifecycle
+$ node verify/leshen-contract-check.mjs
+mutate leshen-lifecycle
+files scripts/leshen_contract.mjs
+planted 300 of 571 possible edits (sampled, seed 1, at most 300).
+killed    288. The check failed on a planted defect.
+survived  12. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     288 of 300 caught of the defects that ran, 96%.
+
+survivors. Each is a defect the check did not notice.
+  scripts/leshen_contract.mjs:32  number: 2.0 becomes 3
+  scripts/leshen_contract.mjs:45  boolean: true becomes false
+  scripts/leshen_contract.mjs:49  operand: delete !Number.isInteger(fps) ||
+  scripts/leshen_contract.mjs:51  operand: delete !Number.isInteger(lungeContactFrame) ||
+  scripts/leshen_contract.mjs:62  arithmetic: - becomes +
+  scripts/leshen_contract.mjs:70  condition: typeof skinId !== 'string' || !Object.prototype.hasOwnProperty.call(LESHEN_SKINS, skinId) becomes false
+  scripts/leshen_contract.mjs:70  logic: || becomes &&
+  scripts/leshen_contract.mjs:71  throw: delete throw new Error(`unknown skinId: ${String(skinId)}`);
+  scripts/leshen_contract.mjs:73  operand: delete state.clip === 'DeathSettle' &&
+  scripts/leshen_contract.mjs:81  arithmetic: - becomes +
+  scripts/leshen_contract.mjs:86  operand: delete typeof event !== 'string' ||
+  scripts/leshen_contract.mjs:110  condition: event === 'ClipFinished' becomes true
+
+next. Read the survivors, the weakest check first. For each one that is a gap in the check, add a case that fails with that defect in, then run this again. --min <percent> makes a score under it exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.

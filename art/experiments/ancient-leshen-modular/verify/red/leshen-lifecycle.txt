@@ -1,0 +1,17 @@
+# made by 100x verify mutate
+# command: node verify/leshen-contract-check.mjs
+# defect: scripts/leshen_contract.mjs:4 word: 'SkullAntlers' becomes 'Claws'
+# exit: 1
+# digest: 122287310e71c96e
+FAIL  leshen-lifecycle. a planted defect made the check fail at scripts/leshen_contract.mjs:4: word: 'SkullAntlers' becomes 'Claws' (exit 1)
+file://<project>/verify/leshen-contract-check.mjs:24
+    throw new Error(`LESHEN_PARTS mismatch: ${JSON.stringify(LESHEN_PARTS)}`);
+          ^
+
+Error: LESHEN_PARTS mismatch: ["Claws","Claws","MossWraps","ShoulderBranches","RitualFetishes","BlightMantle","FrostCrystals"]
+    at file://<project>/verify/leshen-contract-check.mjs:24:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.18.0
