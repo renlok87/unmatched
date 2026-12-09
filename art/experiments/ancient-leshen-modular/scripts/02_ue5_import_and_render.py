@@ -146,10 +146,10 @@ if (ht > 0.0001) {
     float htEff = ht * soleSuppress;
     float lumBC = dot(bc, float3(0.299, 0.587, 0.114));
     float creviceKeep = lerp(0.24, 1.0, smoothstep(0.03, 0.22, lumBC));
-    // R19 P1-4 FIX: Pure deep ruby-crimson HitTint — keeps pale bone claws/jaw crisp without salmon-orange oversaturation while unifying skull forehead!
-    float bcShift = saturate(0.26 + lumBC * 0.22 + 0.22 * rim);
-    bc = lerp(bc, float3(0.30, 0.012, 0.010), htEff * bcShift);
-    em = em * (1.0 - htEff * 0.50 * rim) + (float3(2.55, 0.048, 0.012) * rim + float3(0.55, 0.055, 0.018) * pow(rim, 2.8) + float3(0.20, 0.015, 0.008)) * (htEff * lowerGiDamp * creviceKeep);
+    // R27 P1-3 FIX: Razor-sharp ruby-crimson Fresnel HitTint preserving sculpted bone-vs-bark value contrast without flat pink-coral wash!
+    float bcShift = saturate(0.24 + lumBC * 0.16 + 0.24 * rim);
+    bc = lerp(bc, float3(0.30, 0.011, 0.009), htEff * bcShift);
+    em = em * (1.0 - htEff * 0.50 * rim) + (float3(2.75, 0.046, 0.011) * rim + float3(0.58, 0.052, 0.016) * pow(rim, 2.8) + float3(0.15, 0.012, 0.006)) * (htEff * lowerGiDamp * creviceKeep);
 }
 if (PedestalScorchW > 0.001 && HitTint > 0.001) {
     // Keep pedestal clean cool slate (zero orange/red glow bleed!)
@@ -940,16 +940,16 @@ def build_skins(master_pbr, tex):
     m3 = _make_skin_suite(
         "Skin3",
         bark_tint=(0.82, 0.79, 0.78), bark_desat=0.98,
-        bone_tint=(0.76, 0.72, 0.68), bone_desat=0.76,
-        antler_tint=(0.82, 0.76, 0.70),
-        claw_tint=(0.74, 0.70, 0.65),
+        bone_tint=(0.88, 0.84, 0.80), bone_desat=0.72,
+        antler_tint=(0.86, 0.80, 0.74),
+        claw_tint=(0.76, 0.72, 0.67),
         moss_tint=(0.38, 0.34, 0.30), moss_desat=0.98,
         crow_tint=(0.18, 0.18, 0.20), crow_rim=0.60,
         rim_col=(1.00, 0.64, 0.30), bark_rim=0.08, blight_e=0.62,
         claw_desat=0.86, crow_rim_col=(0.70, 0.68, 0.68), ped_mats=[mi_ped_s3, mi_ped_soil_s3],
         bark_lift=0.072, antler_lift=0.068, moss_lift=0.024, claw_lift=0.048,
         claw_rim=0.18, fetish_tint=(1.42, 0.56, 0.12), fetish_blight=0.36,
-        crow_lift=0.020, crow_rim_exp=3.4, skull_lift=0.020, crow_blight_e=0.0, crow_top_sheen=0.14,
+        crow_lift=0.020, crow_rim_exp=3.4, skull_lift=0.044, crow_blight_e=0.0, crow_top_sheen=0.14,
     )
     s3 = {
         "id": "ashen_blight",
@@ -1045,7 +1045,7 @@ def main():
     # Group B: R11 P1-6 FIX — Tighter 2400x760 cinematic framing (figures fill ~78% vertical height!) with zero claw overlap (205cm spacing)!
     anim_strip_specs = [
         ("Anim_Idle",     615,   0.0, "Anim_AncientLeshen_Idle",         0.50),
-        ("Anim_Walk",     410,  52.0, "Anim_AncientLeshen_WalkCycle",    0.15),
+        ("Anim_Walk",     410,  22.0, "Anim_AncientLeshen_WalkCycle",    0.15),
         ("Anim_Lunge",    210, -48.0, "Anim_AncientLeshen_LungeAttack",  0.3333),
         ("Anim_Hit",       -5,  18.0, "Anim_AncientLeshen_HitReact",     0.21),
         ("Anim_Block",   -210,  14.0, "Anim_AncientLeshen_DefenseBlock", 0.42),
@@ -1094,7 +1094,7 @@ def main():
     # Group D: R14 P0-1 + P0-2 FIX — Clean museum-grade 3-figure Combat VFX showcase:
     # 1) LungeAttack f8 (0.3333s), 2) Crevice-preserving Crimson HitTint (CPD 12=1.0),
     # 3) Grounded Shallow 22-deg Bottom-Up Diagonal AshDissolve (CPD 13=0.17, CPD 14=1.0) on 100% clean un-melted slate pedestal!
-    _, grp_v_lg  = mcu.spawn_modular_character("VFX_Lunge",          u.Vector(0,  235, 0), u.Rotator(pitch=0.0, yaw=-54.0, roll=0.0), sk_meshes["Body"], parts_sk, sm_meshes, s1, anims["Anim_AncientLeshen_LungeAttack"], 0.3333, ped_sm, mi_ped)
+    a_v_lg, grp_v_lg = mcu.spawn_modular_character("VFX_Lunge",          u.Vector(0,  235, 0), u.Rotator(pitch=0.0, yaw=-54.0, roll=0.0), sk_meshes["Body"], parts_sk, sm_meshes, s1, anims["Anim_AncientLeshen_LungeAttack"], 0.3333, ped_sm, mi_ped)
     _, grp_v_ht  = mcu.spawn_modular_character("VFX_HitTint",        u.Vector(0,    0, 0), u.Rotator(pitch=0.0, yaw=  0.0, roll=0.0), sk_meshes["Body"], parts_sk, sm_meshes, s1, anims["Anim_AncientLeshen_Idle"], 0.50, ped_sm, mi_ped)
     _, grp_v_ds1 = mcu.spawn_modular_character("VFX_AshDissolveLow", u.Vector(0, -235, 0), u.Rotator(pitch=0.0, yaw=  0.0, roll=0.0), sk_meshes["Body"], parts_sk, sm_meshes, s1, anims["Anim_AncientLeshen_Idle"], 0.50, ped_sm, mi_ped)
     for g_classic in (grp_t0, grp_t1, grp_t2, grp_t3, grp_solo, grp_anims, grp_v_lg, grp_v_ht, grp_v_ds1):

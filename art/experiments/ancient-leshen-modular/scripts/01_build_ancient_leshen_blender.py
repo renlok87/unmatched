@@ -1868,10 +1868,12 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
         # IMPACT APEX @ FRAME 8 (0.3333s): organic living-oak lower-column torque + rooted bottom skirt centered on pedestal!
         (8.0,  {
             "_pelvis_loc": (0.005, -0.010, -0.012),
+            "_cape_l_loc": (0.042, 0.012, 0.014),
             "pelvis": (3.2, 1.5, 8.0), "spine_01": (13, 2, 14), "spine_02": (16, 3, 15), "spine_03": (12, 1, 11),
             "neck_01": (-7, 0, -5), "head": (-12, -3, -12), "cape_l_01": (6, -8, -14),
             "upperarm_r": (-90, 18, 10), "lowerarm_r": (-12, 0, 2), "hand_r": (32, -4, 6),
-            "upperarm_l": (16, -38, -14), "lowerarm_l": (-38, -8, 10), "hand_l": (-16, 4, -8),
+            # Balanced counter-balance trailing left arm (natural outward sweep visible in 03/05 & clean from 55-deg board in 06!)
+            "upperarm_l": (20, -34, -12), "lowerarm_l": (-32, -6, 8), "hand_l": (-16, 4, -8),
             "thumb_01_r": (28, 0, 0), "index_01_r": (30, 0, 0), "middle_01_r": (30, 0, 0), "ring_01_r": (28, 0, 0),
             "index_01_l": (-22, 0, 0), "middle_01_l": (-24, 0, 0), "ring_01_l": (-22, 0, 0),
         }),
