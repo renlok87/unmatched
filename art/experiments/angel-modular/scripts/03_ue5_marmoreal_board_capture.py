@@ -151,23 +151,31 @@ def main():
     ppv.set_editor_property("settings", s)
 
     body_sk = _load(f"{UE_MESHES}/SK_Angel_Body")
-    parts_sk = {k: _load(f"{UE_MESHES}/SK_Angel_{k}") for k in ("Hair", "Coat", "Shirt", "Trousers", "Boots")}
+    parts_sk = {
+        "Hair":          _load(f"{UE_MESHES}/SK_Angel_Hair"),
+        "Coat":          _load(f"{UE_MESHES}/SK_Angel_Coat"),
+        "Shirt":         _load(f"{UE_MESHES}/SK_Angel_Shirt"),
+        "ShirtCoatless": _load(f"{UE_MESHES}/SK_Angel_Shirt_Coatless"),
+        "Trousers":      _load(f"{UE_MESHES}/SK_Angel_Trousers"),
+        "Boots":         _load(f"{UE_MESHES}/SK_Angel_Boots"),
+    }
     sm_meshes = {
         "SM_Angel_Prop_Sword": _load(f"{UE_MESHES}/SM_Angel_Prop_Sword"),
         "SM_Angel_Pedestal":   _load(f"{UE_MESHES}/SM_Angel_Pedestal"),
     }
     anim_idle = _load(f"{UE_ANIMS}/Anim_Angel_Idle")
     anim_lunge = _load(f"{UE_ANIMS}/Anim_Angel_LungeAttack")
+    anim_hit = _load(f"{UE_ANIMS}/Anim_Angel_HitReact")
 
     s1_mats = {
         "Body": _mats_of(body_sk),
         **{k: _mats_of(sk) for k, sk in parts_sk.items()},
         "Sword": _mats_of(sm_meshes["SM_Angel_Prop_Sword"]),
     }
-    s1_cfg = {"id": "classic", "hidden_parts": [], "props": [("Sword", "SM_Angel_Prop_Sword", "Socket_HandR_Sword")], "materials": s1_mats}
+    s1_cfg = {"id": "classic", "hidden_parts": ["ShirtCoatless"], "props": [("Sword", "SM_Angel_Prop_Sword", "Socket_HandR_Sword")], "materials": s1_mats}
     s2_cfg = {
         "id": "angelus_noir",
-        "hidden_parts": [],
+        "hidden_parts": ["ShirtCoatless"],
         "props": [("Sword", "SM_Angel_Prop_Sword", "Socket_HandR_Sword")],
         "materials": {
             **s1_mats,
@@ -178,7 +186,6 @@ def main():
             ],
             "Shirt": [
                 _load(f"{UE_MIS}/MI_Skin2_ShirtFront"),
-                _load(f"{UE_MIS}/MI_Skin2_ShirtTailored"),
             ],
             "Trousers": [
                 _load(f"{UE_MIS}/MI_Skin2_TrousersR"),
@@ -189,13 +196,13 @@ def main():
     }
     s3_cfg = {
         "id": "street_coatless",
-        "hidden_parts": ["Coat"],
+        "hidden_parts": ["Coat", "Shirt"],
         "props": [("Sword", "SM_Angel_Prop_Sword", "Socket_HandR_Sword")],
         "materials": {
             **s1_mats,
-            "Shirt": [
-                _load(f"{UE_MIS}/MI_Skin3_ShirtFront"),
-                _load(f"{UE_MIS}/MI_Skin3_ShirtTailored"),
+            "ShirtCoatless": [
+                _load(f"{UE_MIS}/MI_Skin3_ShirtCoatless"),
+                _load(f"{UE_MIS}/MI_Angel_Shirt_BtnDark"),
             ],
         },
     }
@@ -227,20 +234,21 @@ def main():
         grp.append(sh_a)
         return grp
 
-    g1 = _spawn_board_unit("Board_Angel_Classic",  (-110.0,   12.0),  76.0, s1_cfg, anim_idle,  0.50)
-    g2 = _spawn_board_unit("Board_Angel_Lunge",    (   4.0,  -12.0),  72.0, s1_cfg, anim_lunge, 0.333)
-    g3 = _spawn_board_unit("Board_Angel_Coatless", ( 118.0,   18.0), 104.0, s3_cfg, anim_idle,  0.50)
-    g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -48.0,   98.0),  86.0, s1_cfg, anim_idle,  0.50, diss=0.32, dstyle=1.0)
-    g5 = _spawn_board_unit("Board_Angel_Angelus",  (  64.0,   98.0), 106.0, s2_cfg, anim_idle,  0.50)
+    # Compact 5-miniature board formation keeping ALL 5 full minis, full stone plinths, heads & sword tips comfortably inside frame (ZERO bottom ladder, ZERO edge clipping!)
+    g1 = _spawn_board_unit("Board_Angel_Classic",  ( -90.0,  -10.0),  76.0, s1_cfg, anim_idle,  0.50)
+    g2 = _spawn_board_unit("Board_Angel_Lunge",    (   0.0,  -34.0),  72.0, s1_cfg, anim_lunge, 0.333)
+    g3 = _spawn_board_unit("Board_Angel_Coatless", (  90.0,   -8.0), 104.0, s3_cfg, anim_idle,  0.50)
+    g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -48.0,   50.0),  86.0, s1_cfg, anim_hit,   0.42, diss=0.33, dstyle=1.0)
+    g5 = _spawn_board_unit("Board_Angel_Angelus",  (  50.0,   50.0), 106.0, s2_cfg, anim_idle,  0.50)
 
-    # Clean -55 deg gameplay framing centered squarely on the 5 miniatures (ZERO stray edge ladders/stairs!)
+    # Clean -55 deg gameplay framing centered squarely on all 5 full miniatures (ZERO bottom-row cropping, ZERO clipped swords, ZERO stray edge ladders!)
     shots = [
         {
             "name": "06_marmoreal_board_55deg.png",
             "res": (1920, 1080),
-            "loc": (0.0, 272.0, 392.0),
-            "tgt": (0.0, 22.0, 30.0),
-            "fov": 37.0,
+            "loc": (0.0, 326.0, 474.0),
+            "tgt": (0.0, 12.0, 24.0),
+            "fov": 38.0,
             "visible_groups": None,
         }
     ]

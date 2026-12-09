@@ -124,6 +124,10 @@
             "meshPath": "/Game/Experiments/AngelModular/Meshes/SK_Angel_Shirt"
           },
           {
+            "id": "ShirtCoatless",
+            "meshPath": "/Game/Experiments/AngelModular/Meshes/SK_Angel_Shirt_Coatless"
+          },
+          {
             "id": "Trousers",
             "meshPath": "/Game/Experiments/AngelModular/Meshes/SK_Angel_Trousers"
           },
@@ -152,7 +156,9 @@
           {
             "id": "classic",
             "displayName": "Sunnydale Trench",
-            "hiddenParts": [],
+            "hiddenParts": [
+              "ShirtCoatless"
+            ],
             "hiddenProps": [],
             "materials": {
               "Body": [
@@ -169,8 +175,7 @@
                 "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_CoatSleeveR"
               ],
               "Shirt": [
-                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_ShirtFront",
-                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_ShirtTailored"
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_ShirtFront"
               ],
               "Trousers": [
                 "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_TrousersR",
@@ -192,7 +197,9 @@
           {
             "id": "angelus_noir",
             "displayName": "Angelus Blood Noir",
-            "hiddenParts": [],
+            "hiddenParts": [
+              "ShirtCoatless"
+            ],
             "hiddenProps": [],
             "materials": {
               "Body": [
@@ -209,8 +216,7 @@
                 "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin2_CoatSleeveR"
               ],
               "Shirt": [
-                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin2_ShirtFront",
-                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin2_ShirtTailored"
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin2_ShirtFront"
               ],
               "Trousers": [
                 "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin2_TrousersR",
@@ -233,7 +239,8 @@
             "id": "street_coatless",
             "displayName": "L.A. Investigations",
             "hiddenParts": [
-              "Coat"
+              "Coat",
+              "Shirt"
             ],
             "hiddenProps": [],
             "materials": {
@@ -245,9 +252,9 @@
               "Hair": [
                 "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Hair_Shared"
               ],
-              "Shirt": [
-                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin3_ShirtFront",
-                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin3_ShirtTailored"
+              "ShirtCoatless": [
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin3_ShirtCoatless",
+                "/Game/Experiments/AngelModular/Materials/Skins/MI_Angel_Shirt_BtnDark"
               ],
               "Trousers": [
                 "/Game/Experiments/AngelModular/Materials/Skins/MI_Skin1_TrousersR",

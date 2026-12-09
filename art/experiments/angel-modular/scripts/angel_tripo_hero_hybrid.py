@@ -175,38 +175,65 @@ def _save_np_rgba_png(rgb_float: np.ndarray, out_path: Path, is_noncolor: bool =
 
 def synthesize_oxblood_crimson_leather(src_bc: Path, dst_bc: Path) -> str:
     """Create a luminance-preserving deep aged oxblood-crimson leather BC map from a native Tripo leather BC map.
-    Preserves 100% of every fold shadow, topstitch highlight, pebble grain, and worn edge with ZERO black bleed!"""
+    Preserves 100% of every fold shadow, topstitch highlight, pebble grain, and worn edge with ZERO black collar blotches!"""
     arr = _load_png_rgb_topdown(src_bc)
     lum = 0.299 * arr[..., 0] + 0.587 * arr[..., 1] + 0.114 * arr[..., 2]
-    # Normalize leather detail band robustly across dark crevices (0.04) -> specular/worn ridges (0.34)
-    p5 = float(np.percentile(lum[lum > 0.02], 5)) if int((lum > 0.02).sum()) > 100 else 0.05
-    p96 = float(np.percentile(lum[lum > 0.02], 96)) if int((lum > 0.02).sum()) > 100 else 0.34
+    # Lift crushed pitch-black AO/collar-shadow patches gently before mapping to oxblood so collar & shoulders read uniform aged leather!
+    lum_lifted = np.where(lum < 0.095, 0.062 + (lum / 0.095) * 0.033, lum)
+    p5 = float(np.percentile(lum_lifted[lum_lifted > 0.04], 5)) if int((lum_lifted > 0.04).sum()) > 100 else 0.065
+    p96 = float(np.percentile(lum_lifted[lum_lifted > 0.04], 96)) if int((lum_lifted > 0.04).sum()) > 100 else 0.34
     span = max(0.12, p96 - p5)
-    d = np.clip((lum - p5) / span, 0.0, 1.30)
-    # Deep matte-satin aged oxblood burgundy (crevices = dark wine-brown, flats = rich oxblood, worn edges = muted crimson-taupe)
-    r = np.clip(0.072 + 0.425 * np.power(d, 0.85), 0.0, 0.62)
-    g = np.clip(0.014 + 0.072 * np.power(d, 1.12), 0.0, 0.16)
-    b = np.clip(0.017 + 0.076 * np.power(d, 1.12), 0.0, 0.17)
+    d = np.clip((lum_lifted - p5) / span, 0.08, 1.25)
+    # Deep matte-aged oxblood burgundy (uniform crevices, rich oxblood flats, muted worn ridges — ZERO dark collar patch!)
+    r = np.clip(0.115 + 0.370 * np.power(d, 0.85), 0.0, 0.58)
+    g = np.clip(0.022 + 0.062 * np.power(d, 1.10), 0.0, 0.14)
+    b = np.clip(0.025 + 0.066 * np.power(d, 1.10), 0.0, 0.15)
     out = np.stack([r, g, b], axis=-1).astype(np.float32)
     _save_np_rgba_png(out, dst_bc, is_noncolor=False)
     return str(dst_bc)
 
 
 def clean_coat_bc_neutralize_warm_hem(bc_path: Path) -> None:
-    """Remove any pinkish/flesh bleed on inner coat hems or bright UV-seam outliers while preserving leather grain."""
+    """Remove pinkish/flesh bleed, bright UV-seam outliers, and overly dark shoulder/collar smudge spots while preserving leather grain."""
     if not bc_path.is_file():
         return
     arr = _load_png_rgb_topdown(bc_path)
     lum = 0.299 * arr[..., 0] + 0.587 * arr[..., 1] + 0.114 * arr[..., 2]
-    pink = (arr[..., 0] > arr[..., 1] + 0.032) & (arr[..., 0] > arr[..., 2] + 0.032)
-    bright = lum > 0.34
-    if int((pink | bright).sum()) > 0:
+    pink = (arr[..., 0] > arr[..., 1] + 0.030) & (arr[..., 0] > arr[..., 2] + 0.030)
+    bright = lum > 0.33
+    dark_smudge = (lum > 0.005) & (lum < 0.068)
+    if int((pink | bright | dark_smudge).sum()) > 0:
         gray = lum[..., None]
         arr = np.where(pink[..., None], gray * np.array([0.88, 0.86, 0.88], dtype=np.float32), arr)
-        clamped = np.clip(0.26 + (lum - 0.34) * 0.20, 0.26, 0.34)
-        scale = (clamped / np.maximum(lum, 1e-4))[..., None]
-        arr = np.where(bright[..., None], np.clip(arr * scale, 0.0, 0.36), arr)
+        clamped = np.clip(0.25 + (lum - 0.33) * 0.18, 0.25, 0.33)
+        scale_hi = (clamped / np.maximum(lum, 1e-4))[..., None]
+        arr = np.where(bright[..., None], np.clip(arr * scale_hi, 0.0, 0.34), arr)
+        # Smoothly lift crushed pitch-black smudges (left shoulder / collar seam) up to natural dark charcoal leather
+        lifted = 0.062 + (lum / 0.068) * 0.024
+        scale_lo = (lifted / np.maximum(lum, 1e-4))[..., None]
+        arr = np.where(dark_smudge[..., None], np.clip(arr * scale_lo, 0.048, 0.12), arr)
         _save_np_rgba_png(arr, bc_path, is_noncolor=False)
+
+
+def lift_trousers_back_coat_shadow_ao(bc_path: Path) -> None:
+    """Smoothly lift Tripo's baked pitch-black coat-shadow AO on upper back thighs of leather trousers
+    so Coatless Back 360 (04) shows crisp pebbled charcoal leather trousers matching calves 1:1!"""
+    if not bc_path.is_file():
+        return
+    arr = _load_png_rgb_topdown(bc_path)
+    lum = 0.299 * arr[..., 0] + 0.587 * arr[..., 1] + 0.114 * arr[..., 2]
+    # Lift pixels crushed below 0.20 smoothly into realistic dark-pebbled charcoal leather [0.155..0.215] matching calves!
+    valid = lum > 0.002
+    dark = valid & (lum < 0.205)
+    if int(dark.sum()) > 0:
+        target_lum = 0.152 + 0.062 * np.power(np.clip(lum / 0.205, 0.0, 1.0), 0.72)
+        charcoal = target_lum[..., None] * np.array([0.96, 0.96, 1.01], dtype=np.float32)
+        scaled = np.clip(arr * (target_lum / np.maximum(lum, 1e-4))[..., None], 0.0, 0.34)
+        w_orig = np.clip((lum - 0.030) / 0.085, 0.0, 1.0)[..., None]
+        lifted = charcoal * (1.0 - w_orig) + scaled * w_orig
+        arr = np.where(dark[..., None], lifted, arr)
+        _save_np_rgba_png(arr, bc_path, is_noncolor=False)
+        print(f"  [TrousersAOLift] Lifted {int(dark.sum())} dark coat-shadow pixels on {bc_path.name}", flush=True)
 
 
 # =============================================================================
@@ -965,6 +992,165 @@ def build_tripo_boots(
     recalc_outward_normals(boots)
     print(f"  [TripoHybrid][Boots] SK_Angel_Boots polys={len(boots.data.polygons)} slots={[m.name for m in boots.data.materials]}", flush=True)
     return boots
+
+
+def build_classic_shirt_front_only(
+    col_parts: bpy.types.Collection,
+    parts: Dict[str, bpy.types.Object],
+    arm: bpy.types.Object,
+    pose_info: Dict[str, Any],
+    lm: Dict[str, Any],
+) -> bpy.types.Object:
+    """Build 100% pure 1:1 Collector Buttoned Dress-Shirt Front (`SK_Angel_Shirt`, single slot `Mat_Angel_Shirt_Front`)
+    from `tripo_part_9` ONLY — used by Classic & Angelus Crimson skins (ZERO sleeves, ZERO coat overlap!).
+    Coatless uses its own uncrushed full-360 muscular tailored shirt `SK_Angel_Shirt_Coatless`."""
+    p9 = parts["tripo_part_9"]
+    decimate_preserve_uv(p9, target_tris=12000)
+    ensure_dual_uv_preserve_uv0(p9, tile_m=0.26)
+
+    ph = pose_info["pose_bone_heads"]
+    pel_z = float(ph["pelvis"].z)
+    sp2_z = float(ph["spine_02"].z)
+    sp3_z = float(ph["spine_03"].z)
+    nk_z = float(ph["neck_01"].z)
+
+    bm9 = bmesh.new()
+    bm9.from_mesh(p9.data)
+    del9 = [f for f in bm9.faces if f.calc_center_median().y > 0.042]
+    if del9:
+        bmesh.ops.delete(bm9, geom=del9, context="FACES")
+    loose9 = [v for v in bm9.verts if not v.link_faces]
+    if loose9:
+        bmesh.ops.delete(bm9, geom=loose9, context="VERTS")
+    bm9.to_mesh(p9.data)
+    bm9.free()
+    p9.data.update()
+
+    v_w9: Dict[int, Dict[str, float]] = {}
+    for vi, v in enumerate(p9.data.vertices):
+        p = v.co
+        if p.z >= nk_z - 0.01:
+            w_nk = 0.25 * _smoothstep(nk_z - 0.01, nk_z + 0.05, p.z)
+            v_w9[vi] = {"spine_03": 1.0 - w_nk, "neck_01": w_nk}
+        elif p.z >= pel_z + 0.02:
+            w_sp3 = _smoothstep(sp2_z, sp3_z + 0.04, p.z)
+            w_sp1 = 1.0 - _smoothstep(pel_z + 0.02, sp2_z + 0.04, p.z)
+            w_sp2 = max(0.0, 1.0 - w_sp3 - w_sp1)
+            v_w9[vi] = {"spine_03": w_sp3, "spine_02": w_sp2, "spine_01": w_sp1}
+        else:
+            w_pl = _smoothstep(pel_z + 0.02, pel_z - 0.08, p.z)
+            v_w9[vi] = {"pelvis": w_pl, "spine_01": 1.0 - w_pl}
+    _assign_weights_dict(p9, arm, v_w9)
+    unpose_mesh_inverse_lbs(p9, pose_info["bone_skin_mats"])
+    recalc_outward_normals(p9)
+
+    p9.name = "SK_Angel_Shirt"
+    p9.data.name = "SK_Angel_Shirt"
+    p9.data.materials.clear()
+    p9.data.materials.append(_get_or_new_mat("Mat_Angel_Shirt_Front"))
+    for poly in p9.data.polygons:
+        poly.material_index = 0
+        poly.use_smooth = True
+    clear_custom_normals(p9)
+    for c in list(p9.users_collection):
+        c.objects.unlink(p9)
+    col_parts.objects.link(p9)
+    print(f"  [TripoHybrid][ClassicShirt] SK_Angel_Shirt (pure tripo_part_9 front) polys={len(p9.data.polygons)} slots={[m.name for m in p9.data.materials]}", flush=True)
+    return p9
+
+
+def build_hardsurface_sword_and_socket(
+    col_props: bpy.types.Collection,
+    parts: Dict[str, bpy.types.Object],
+    arm: bpy.types.Object,
+    pose_info: Dict[str, Any],
+    proc_sword_fn: Any,
+    target_len: float = 1.06,
+) -> Tuple[bpy.types.Object, Dict[str, Any]]:
+    """Build razor-sharp machined hard-surface European Broadsword (`proc_sword_fn`) mounted onto the EXACT
+    statue blade axis `(up_w, fwd_neg_y)` measured from `tripo_part_7`/`tripo_part_13` via `Socket_HandR_Sword`!
+    Eliminates blobby/dented Tripo sword geometry while preserving 100% of Angel's heroic stance & clean finger clearance!"""
+    p7 = parts["tripo_part_7"]
+    p13 = parts["tripo_part_13"]
+
+    pts7 = [v.co.copy() for v in p7.data.vertices]
+    pts13 = [v.co.copy() for v in p13.data.vertices]
+    z7_max = max(p.z for p in pts7)
+    z13_min = min(p.z for p in pts13)
+    top_pts = [p for p in pts7 if p.z > z7_max - 0.04]
+    bot_pts = [p for p in pts13 if p.z < z13_min + 0.025]
+    tip_w = sum(top_pts, Vector()) / len(top_pts)
+    pom_w = sum(bot_pts, Vector()) / len(bot_pts)
+    up_w = (tip_w - pom_w).normalized()
+
+    guard_pts = [p for p in pts7 if 0.23 <= (p - pom_w).dot(up_w) <= 0.33]
+    best_x = Vector((1.0, 0.0, 0.0))
+    best_r = 0.0
+    for p in guard_pts:
+        rel = p - pom_w
+        perp = rel - up_w * rel.dot(up_w)
+        if perp.length > best_r:
+            best_r = perp.length
+            best_x = perp.normalized()
+    if best_x.x < 0.0:
+        best_x = -best_x
+    fwd_neg_y = up_w.cross(best_x).normalized()
+    if fwd_neg_y.y > 0.0:
+        best_x = -best_x
+        fwd_neg_y = -fwd_neg_y
+
+    # Remove blobby Tripo sword parts now that exact statue axis is extracted
+    for drop_s in (p7, p13):
+        if drop_s is not None and drop_s.name in bpy.data.objects:
+            bpy.data.objects.remove(drop_s, do_unlink=True)
+
+    # Build razor-sharp machined steel broadsword (concave fuller, split sharp edges, 28cm gothic diamond crossguard, X-wrapped leather grip, beveled pommel!)
+    sword = proc_sword_fn(col_props, target_len=target_len)
+
+    # Compute exact Socket_HandR_Sword: align hard-surface blade onto Statue-Pose (up_w, fwd_neg_y) and seat leather grip
+    # cleanly inside the curled 4-finger hollow with a crisp ~6mm leather collar clearance below the diamond crossguard!
+    bones = arm.data.bones
+    hand_r = bones["hand_r"]
+    lower_r = bones["lowerarm_r"]
+    mid_r = bones.get("middle_01_r")
+    idx_r = bones.get("index_01_r")
+    pnk_r = bones.get("pinky_01_r")
+
+    forearm_dir = (hand_r.head_local - lower_r.head_local).normalized()
+    if mid_r is not None:
+        palm_ctr_rest = hand_r.head_local.lerp(mid_r.head_local, 0.72)
+        finger_dir_rest = (mid_r.head_local - hand_r.head_local).normalized()
+    else:
+        palm_ctr_rest = hand_r.head_local + forearm_dir * 0.055
+        finger_dir_rest = forearm_dir
+    knuckle_across = (idx_r.head_local - pnk_r.head_local).normalized() if (idx_r and pnk_r) else Vector((0.0, -1.0, 0.0))
+    palm_in_dir = finger_dir_rest.cross(knuckle_across).normalized()
+    if palm_in_dir.x < 0.0:
+        palm_in_dir = -palm_in_dir
+
+    M_hr_skin = pose_info["bone_skin_mats"]["hand_r"]
+    R_hr_inv = M_hr_skin.to_3x3().inverted()
+    up_b = (R_hr_inv @ up_w).normalized()
+    fwd_b = (R_hr_inv @ fwd_neg_y).normalized()
+    fwd_b = (fwd_b - up_b * fwd_b.dot(up_b)).normalized()
+
+    # In build_procedural_angel_broadsword, crossguard bottom is at z ~ +0.065m above origin (z=0), pommel collar at -0.060m!
+    # Placing origin at palm_ctr_rest + palm_in * 0.022 + finger_dir * 0.012 - up_b * 0.004 seats thumb/index cleanly below guard!
+    pos_m = palm_ctr_rest + palm_in_dir * 0.022 + finger_dir_rest * 0.012 - up_b * 0.004
+
+    sockets = {
+        "Socket_HandR_Sword": {
+            "parent_bone": "hand_r",
+            "prop_mesh": "SM_Angel_Prop_Sword",
+            "world_rest_pos_m": [round(float(pos_m.x), 5), round(float(pos_m.y), 5), round(float(pos_m.z), 5)],
+            "world_rest_fwd_b": [round(float(fwd_b.x), 6), round(float(fwd_b.y), 6), round(float(fwd_b.z), 6)],
+            "world_rest_up_b": [round(float(up_b.x), 6), round(float(up_b.y), 6), round(float(up_b.z), 6)],
+        }
+    }
+    bmin = Vector((min(v.co.x for v in sword.data.vertices), min(v.co.y for v in sword.data.vertices), min(v.co.z for v in sword.data.vertices)))
+    bmax = Vector((max(v.co.x for v in sword.data.vertices), max(v.co.y for v in sword.data.vertices), max(v.co.z for v in sword.data.vertices)))
+    print(f"  [HardSurfaceSword] SM_Angel_Prop_Sword polys={len(sword.data.polygons)} bounds min={tuple(round(x,3) for x in bmin)} max={tuple(round(x,3) for x in bmax)}", flush=True)
+    return sword, sockets
 
 
 def build_hybrid_shirt(

@@ -3003,7 +3003,7 @@ def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_le
             (x, -hy * 0.55, zc + hz * 0.55),
         ]
         guard_rings.append(g_ring)
-    _add_loft(guard_rings, mat_idx=0, smooth=False, cap_ends=True)
+    _add_loft(guard_rings, mat_idx=0, smooth=True, cap_ends=True)
 
     # 3. Sculpted Criss-Cross Diamond Leather-Cord Wrapped 1H Grip (12.8cm matching angel-front.png! Deep diagonal X-wrap relief!)
     grip_rings = []
@@ -3048,13 +3048,13 @@ def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_le
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.normal_update()
-    # Selectively split crisp forged edges (>38 deg dihedral) -> razor blade cutting bevels, fuller ridges & diamond crossguard!
+    # Selectively split crisp forged edges (>48 deg dihedral) -> razor blade cutting bevels & fuller ridges with smooth forged crossguard chamfers!
     sharp_es = [
         e for e in bm.edges
         if len(e.link_faces) == 2
         and e.link_faces[0].material_index == 0
         and e.link_faces[1].material_index == 0
-        and e.calc_face_angle(0.0) > math.radians(38.0)
+        and e.calc_face_angle(0.0) > math.radians(48.0)
     ]
     if sharp_es:
         bmesh.ops.split_edges(bm, edges=sharp_es)
@@ -3089,13 +3089,18 @@ def build_tripo_angel_hero_parts(
     col_parts: bpy.types.Collection,
     col_props: bpy.types.Collection,
     sk_body: bpy.types.Object,
-    sk_tailored_shirt: bpy.types.Object,
     arm: bpy.types.Object,
     lm: Dict[str, Any],
     fab_manifest: Dict[str, Any],
-) -> Tuple[bpy.types.Object, bpy.types.Object, bpy.types.Object, bpy.types.Object, bpy.types.Object, bpy.types.Object, bpy.types.Object, Dict[str, Any], Dict[str, Any]]:
+) -> Tuple[bpy.types.Object, bpy.types.Object, bpy.types.Object, bpy.types.Object, bpy.types.Object, bpy.types.Object, bpy.types.Object, bpy.types.Object, Dict[str, Any], Dict[str, Any], float]:
     """Build 100% Zero-Blur Collector-Edition Modular Angel from Angel's own segmented 8K-PBR Tripo sculpt
-    + MPFB2 69-bone UE5 rig & 5-finger hands + pure-quad Coatless dress-shirt back/sleeves!"""
+    + MPFB2 69-bone UE5 rig & 5-finger hands + dedicated uncrushed Savile Row Coatless dress shirt + machined hard-surface broadsword!"""
+    # Clone full unmodified MPFB2 body BEFORE trimming torso so we can build SK_Angel_Shirt_Coatless calibrated to restored q_head's exact neck!
+    body_full_ref = sk_body.copy()
+    body_full_ref.data = sk_body.data.copy()
+    body_full_ref.name = "_Tmp_MPFB2_FullRef"
+    col_body.objects.link(body_full_ref)
+
     keep = [
         "tripo_part_0", "tripo_part_2", "tripo_part_3", "tripo_part_4",
         "tripo_part_5", "tripo_part_6", "tripo_part_7", "tripo_part_8",
@@ -3121,12 +3126,15 @@ def build_tripo_angel_hero_parts(
         },
         TRIPO_TEX_DIR,
     )
-    # Clean pinkish/bright seam outliers on coat textures & synthesize 3 luminance-preserving aged oxblood-crimson maps for Skin 2!
+    # Clean pinkish/bright/dark-smudge outliers on coat textures & synthesize 3 luminance-preserving aged oxblood-crimson maps for Skin 2!
     for ck in ("coat_body", "coat_sleeve_l", "coat_sleeve_r"):
         bc_p = Path(tripo_tex[ck]["bc"])
         ath.clean_coat_bc_neutralize_warm_hem(bc_p)
         crim_p = TRIPO_TEX_DIR / f"T_Tripo_{ck}_Crimson_BC.png"
         tripo_tex[f"{ck}_crimson"] = {"bc": ath.synthesize_oxblood_crimson_leather(bc_p, crim_p)}
+    # Lift Tripo's baked pitch-black upper-thigh coat-shadow AO on trousers so Coatless Back 360 (04) shows clean pebbled charcoal leather!
+    for tk in ("trousers_l", "trousers_r"):
+        ath.lift_trousers_back_coat_shadow_ao(Path(tripo_tex[tk]["bc"]))
     # Keep legacy alias for any manifest reader
     tripo_tex["coat_sleeve"] = tripo_tex["coat_sleeve_l"]
     fab_manifest["tripo"] = tripo_tex
@@ -3159,7 +3167,13 @@ def build_tripo_angel_hero_parts(
     ath.reset_armature_rest(arm)
 
     # 4. Split Head + Glossy Eyes + Spiky Hair from ALREADY-ALIGNED tripo_part_4 (fig_scale=1.0 -> zero double-scale!)
-    p4_pre_zmax = max(v.co.z for v in parts["tripo_part_4"].data.vertices)
+    # Measure exact pre-split statue world anchor of tripo_part_4 BEFORE split_tripo_head_hair_eyes (which shifts head UP +7.9cm to MPFB2 eye_mid!)
+    p4_pre_vs = [v.co.copy() for v in parts["tripo_part_4"].data.vertices]
+    p4_pre_zmin = min(p.z for p in p4_pre_vs)
+    p4_pre_zmax = max(p.z for p in p4_pre_vs)
+    p4_pre_nk_pts = [p for p in p4_pre_vs if p.z < p4_pre_zmin + 0.12]
+    p4_pre_nk_ctr = sum(p4_pre_nk_pts, Vector()) / max(1, len(p4_pre_nk_pts))
+
     q_head, sk_hair, hmeta = tmk.split_tripo_head_hair_eyes(
         parts["tripo_part_4"],
         Path(tripo_tex["head"]["bc"]),
@@ -3168,23 +3182,79 @@ def build_tripo_angel_hero_parts(
         lm=lm,
         fig_scale=1.0,
         hair_name="SK_Angel_Hair",
-        target_tris=36000,
+        target_tris=52000,
         hair_lum_thresh=0.36,
     )
     # Strip any GLB custom split normals on q_head & sk_hair IMMEDIATELY so joining hands NEVER creates black normals!
     ath.clear_custom_normals(q_head)
     ath.clear_custom_normals(sk_hair)
 
-    # Weight q_head smoothly across head / neck_01 / spine_03 (eye polys locked 100% rigid on head!)
-    neck_z = float(lm["neck_base"][2])
-    jaw_z = float(lm["jaw"][2])
+    # CRITICAL FIX (P0-1 + P0-3): Restore BOTH q_head & sk_hair straight back down to tripo_part_4's EXACT statue world coordinates!
+    # Locks Angel's neck & collarbone 0.000mm flush inside tripo_part_0 (coat collar) and tripo_part_9 (shirt V-neck) — kills giraffe neck & V-neck cavity!
+    post_zmax = max(
+        max((v.co.z for v in q_head.data.vertices), default=0.0),
+        max((v.co.z for v in sk_hair.data.vertices), default=0.0),
+    )
+    post_zmin = min((v.co.z for v in q_head.data.vertices), default=0.0)
+    post_nk_pts = [v.co for v in q_head.data.vertices if v.co.z < post_zmin + 0.12]
+    post_nk_ctr = sum(post_nk_pts, Vector()) / max(1, len(post_nk_pts))
+    restore_delta = Vector((
+        p4_pre_nk_ctr.x - post_nk_ctr.x,
+        p4_pre_nk_ctr.y - post_nk_ctr.y,
+        p4_pre_zmax - post_zmax,
+    ))
+    for _o_res in (q_head, sk_hair):
+        for v in _o_res.data.vertices:
+            v.co += restore_delta
+        _o_res.data.update()
+
+    # Weight q_head smoothly across head / neck_01 / spine_03 using ACTUAL restored statue heights!
+    eye_z_ref = float(hmeta["eye_z"]) + restore_delta.z
+    eye_y_ref = float(hmeta["eye_y"]) + restore_delta.y
+    jaw_actual = eye_z_ref - 0.104
+    neck_actual = eye_z_ref - 0.150
     pelvis_z = float(lm["pelvis"][2])
     wr_x = abs(float(lm["wrist_l"][0]))
+    print(
+        f"  [HeadStatueLock] Restored q_head+sk_hair by delta={tuple(round(x,4) for x in restore_delta)} -> "
+        f"zmax={p4_pre_zmax:.4f}, eye_z={eye_z_ref:.4f}, jaw_z={jaw_actual:.4f}, neck_z={neck_actual:.4f}",
+        flush=True,
+    )
 
-    # Clean baked black Tripo collar-shadow streaks inside lower-neck, side-neck & behind-ear UVs (excluding ALL hair UVs!),
-    # AND paint dark espresso hair albedo onto the extended U-tapered back-nape hair band!
-    eye_z_ref = float(hmeta["eye_z"])
-    eye_y_ref = float(hmeta["eye_y"])
+    # Gentle 2-pass Taubin smoothing strictly on jawline rim & ear helix (wipes polygon spikes & right ear faceting while keeping eyes/lips/brow 100% crisp!)
+    eye_vidxs_pre = set()
+    for p in q_head.data.polygons:
+        if p.material_index == 1:
+            eye_vidxs_pre.update(p.vertices)
+    qh_nbrs: List[List[int]] = [[] for _ in range(len(q_head.data.vertices))]
+    for e in q_head.data.edges:
+        a, b = e.vertices[0], e.vertices[1]
+        qh_nbrs[a].append(b)
+        qh_nbrs[b].append(a)
+    smooth_targets = set()
+    for vi, v in enumerate(q_head.data.vertices):
+        if vi in eye_vidxs_pre or len(qh_nbrs[vi]) < 3:
+            continue
+        p = v.co
+        is_ear = (abs(p.x) > 0.064 and (eye_z_ref - 0.085) <= p.z <= (eye_z_ref + 0.025))
+        is_jaw_rim = ((jaw_actual - 0.028) <= p.z <= (jaw_actual + 0.022) and (abs(p.x) > 0.032 or p.z < jaw_actual - 0.002))
+        if is_ear or is_jaw_rim:
+            smooth_targets.add(vi)
+    if smooth_targets:
+        pts_qh = [v.co.copy() for v in q_head.data.vertices]
+        for _ in range(2):
+            for lam in (0.36, -0.37):
+                nxt_qh = [pt.copy() for pt in pts_qh]
+                for vi in smooth_targets:
+                    avg = sum((pts_qh[ni] for ni in qh_nbrs[vi]), Vector()) / float(len(qh_nbrs[vi]))
+                    nxt_qh[vi] = pts_qh[vi] + (avg - pts_qh[vi]) * lam
+                pts_qh = nxt_qh
+        for vi in smooth_targets:
+            q_head.data.vertices[vi].co = pts_qh[vi]
+        q_head.data.update()
+        print(f"  [HeadPolish] Taubin-smoothed {len(smooth_targets)} jaw-rim & ear-helix verts (0 eye/lip/brow blur)", flush=True)
+
+    # Clean baked black Tripo collar-shadow streaks inside lower-neck, side-neck, upper lashline clumps & behind-ear UVs!
     head_bc_path = Path(tripo_tex["head"]["bc"])
     h_arr = _load_png_rgb_topdown(head_bc_path)
     h_img, w_img, _ = h_arr.shape
@@ -3206,32 +3276,36 @@ def build_tripo_angel_hero_parts(
                     back_hair_uv_mask[max(0, iy - 3):min(h_img, iy + 4), max(0, ix - 3):min(w_img, ix + 4)] = True
 
     # Full triangle-interior barycentric UV rasterization (5x5 subgrid per triangle -> ZERO missed pixels inside any skin triangle!)
-    # Wipes 100% of dirty brown Tripo baking noise from jawline, V-neck chest, cheekbones & temples while keeping brows/eyes/lips razor-sharp!
     neck_uv_mask = np.zeros((h_img, w_img), dtype=bool)
     collarbone_uv_mask = np.zeros((h_img, w_img), dtype=bool)
     cheek_uv_mask = np.zeros((h_img, w_img), dtype=bool)
+    lash_uv_mask = np.zeros((h_img, w_img), dtype=bool)
     ear_back_uv_mask = np.zeros((h_img, w_img), dtype=bool)
     skin_all_uv_mask = np.zeros((h_img, w_img), dtype=bool)
+    # Locate actual slot-1 eye polygon bounds so upper-lashline cleanup targets the EXACT lash rim above the eyes!
+    _eye_cs = [p.center for p in q_head.data.polygons if p.material_index == 1]
+    _eye_z_top = max((c.z for c in _eye_cs), default=eye_z_ref + 0.006)
+    _eye_y_front = min((c.y for c in _eye_cs), default=eye_y_ref)
     if q_head.data.uv_layers:
         uv_qh = q_head.data.uv_layers[0].data
         for p in q_head.data.polygons:
             if p.material_index == 0:
-                is_lips = (p.center.z > eye_z_ref - 0.068 and p.center.z < eye_z_ref - 0.040 and abs(p.center.x) < 0.036 and p.center.y < eye_y_ref + 0.008)
-                is_eyes_brows = (p.center.z > eye_z_ref - 0.018 and p.center.z < eye_z_ref + 0.036 and abs(p.center.x) < 0.054 and p.center.y < eye_y_ref + 0.016)
+                is_lips = (p.center.z > eye_z_ref - 0.068 and p.center.z < eye_z_ref - 0.040 and abs(p.center.x) < 0.036 and p.center.y < eye_y_ref + 0.014)
+                is_eyes_brows = (p.center.z > eye_z_ref - 0.018 and p.center.z < eye_z_ref + 0.036 and abs(p.center.x) < 0.054 and p.center.y < eye_y_ref + 0.022)
+                is_upper_lid = (p.center.z > _eye_z_top - 0.003 and p.center.z < _eye_z_top + 0.010 and 0.012 < abs(p.center.x) < 0.048 and p.center.y < _eye_y_front + 0.022)
                 is_nose_bridge = (p.center.z > eye_z_ref - 0.042 and p.center.z < eye_z_ref + 0.010 and abs(p.center.x) < 0.020 and p.center.y < eye_y_ref + 0.005)
                 is_lower_neck_chest = (p.center.z < eye_z_ref - 0.095)
-                # Clean-shaven lower chin & jawline strictly below lower lip (eye_z_ref - 0.062) -> wipes 100% of chin-rim dark baked contour in 03!
                 is_under_jaw_rim = (p.center.z < eye_z_ref - 0.062)
                 is_neck_or_earback = (not is_lips) and (not is_eyes_brows) and (
                     is_under_jaw_rim
                     or is_lower_neck_chest
+                    or (p.center.z < eye_z_ref - 0.052 and abs(p.center.x) > 0.020)
                     or (p.center.y > eye_y_ref + 0.006 and p.center.z < eye_z_ref + 0.022 and abs(p.center.x) > 0.036)
                 )
-                is_cheek_temple = (not is_lips) and (not is_eyes_brows) and (not is_nose_bridge) and (not is_neck_or_earback) and (p.center.z >= jaw_z + 0.014)
+                is_cheek_temple = (not is_lips) and (not is_eyes_brows) and (not is_nose_bridge) and (not is_neck_or_earback) and (p.center.z >= jaw_actual + 0.014)
                 is_ear_back = (abs(p.center.x) > 0.068 and p.center.y > eye_y_ref + 0.008 and p.normal.y > 0.15)
                 lps = list(p.loop_indices)
                 uvs_p = [(uv_qh[li].uv.x, uv_qh[li].uv.y) for li in lps]
-                # Sample full triangle interior via barycentric steps so every pixel inside large neck/chest triangles gets rasterized!
                 pts_uv = list(uvs_p)
                 if len(uvs_p) >= 3:
                     u0, v0 = uvs_p[0]
@@ -3254,11 +3328,14 @@ def build_tripo_angel_hero_parts(
                         collarbone_uv_mask[max(0, iy - 6):min(h_img, iy + 7), max(0, ix - 6):min(w_img, ix + 7)] = True
                     if is_cheek_temple:
                         cheek_uv_mask[max(0, iy - 3):min(h_img, iy + 4), max(0, ix - 3):min(w_img, ix + 4)] = True
+                    if is_upper_lid:
+                        lash_uv_mask[max(0, iy - 1):min(h_img, iy + 2), max(0, ix - 1):min(w_img, ix + 2)] = True
                     if is_ear_back:
                         ear_back_uv_mask[max(0, iy - 4):min(h_img, iy + 5), max(0, ix - 4):min(w_img, ix + 5)] = True
     neck_uv_mask &= ~hair_uv_mask
     collarbone_uv_mask &= ~hair_uv_mask
     cheek_uv_mask &= ~hair_uv_mask
+    lash_uv_mask &= ~hair_uv_mask
     ear_back_uv_mask &= ~hair_uv_mask
     back_hair_uv_mask &= ~skin_all_uv_mask
     lum_h = 0.299 * h_arr[..., 0] + 0.587 * h_arr[..., 1] + 0.114 * h_arr[..., 2]
@@ -3282,6 +3359,11 @@ def build_tripo_angel_hero_parts(
                 hn_clean = hn_arr * (1.0 - alpha * 0.96) + flat_n * (alpha * 0.96)
                 hn_arr = np.where(fix_px[..., None], hn_clean, hn_arr)
                 _save_np_rgba_png(hn_arr, head_n_path, is_noncolor=True)
+    # Soften pitch-black clumped upper-lashline pixels (lum < 0.075) into natural soft charcoal-brown lashline shadow (fixes 03 eyelid blobs!)
+    lash_blob = lash_uv_mask & (lum_h < 0.085)
+    if int(lash_blob.sum()) > 0:
+        lash_soft = np.clip((tgt_cool if int(skin_mask.sum()) > 500 else np.array([0.69, 0.61, 0.57], dtype=np.float32)) * 0.36, 0.0, 0.50).astype(np.float32)
+        h_arr = np.where(lash_blob[..., None], h_arr * 0.35 + lash_soft[None, None, :] * 0.65, h_arr)
     # Harmonize dirty brown blotches on cheekbones & temples toward clean cool-pale stoic skin (angel-front.png!)
     cheek_dirty = cheek_uv_mask & (((h_arr[..., 0] - h_arr[..., 2]) > 0.13) | (lum_h < 0.52))
     n_ck = int(cheek_dirty.sum())
@@ -3292,42 +3374,11 @@ def build_tripo_angel_hero_parts(
         ck_clean = np.clip(ck_fill[None, None, :] * ck_sh, 0.0, 0.94)
         ck_a = np.clip(np.maximum(((h_arr[..., 0] - h_arr[..., 2]) - 0.11) / 0.10, (0.54 - lum_h) / 0.22), 0.0, 0.68)[..., None]
         h_arr = np.where(cheek_dirty[..., None], h_arr * (1.0 - ck_a) + ck_clean * ck_a, h_arr)
-    # Soften bright rim glare on back of ears in 04 with subtle warm shadow AO (-42%)
     if int(ear_back_uv_mask.sum()) > 0:
         h_arr = np.where(ear_back_uv_mask[..., None], h_arr * 0.58, h_arr)
-    # Preserve natural warm espresso-brown highlights across entire back hair (DO NOT overpaint back_hair_uv_mask near-black!)
-    n_hp = 0
-    if n_fix > 0 or n_ck > 0 or int(ear_back_uv_mask.sum()) > 0:
+    if n_fix > 0 or n_ck > 0 or int(ear_back_uv_mask.sum()) > 0 or int(lash_blob.sum()) > 0:
         _save_np_rgba_png(h_arr, head_bc_path, is_noncolor=False)
-    print(f"  [NeckInpaint] Cleaned {n_fix} neck/jaw/chin + {n_ck} cheek/temple BC+N pixels + shaded {int(ear_back_uv_mask.sum())} ear-back (preserved warm back hair)", flush=True)
-
-    # Desaturate any warm pinkish/beige edge pixels on T_Tripo_CoatBody_BC.png so Classic Trench inner hem has ZERO pink bleed!
-    cb_path = Path(tripo_tex["coat_body"]["bc"])
-    if cb_path.is_file():
-        cb_arr = _load_png_rgb_topdown(cb_path)
-        pink_m = (cb_arr[..., 0] > cb_arr[..., 1] + 0.035) & (cb_arr[..., 0] > cb_arr[..., 2] + 0.035)
-        if int(pink_m.sum()) > 0:
-            gray_c = (0.299 * cb_arr[..., 0] + 0.587 * cb_arr[..., 1] + 0.114 * cb_arr[..., 2])[..., None]
-            cb_arr = np.where(pink_m[..., None], gray_c * np.array([0.82, 0.82, 0.86], dtype=np.float32), cb_arr)
-            _save_np_rgba_png(cb_arr, cb_path, is_noncolor=False)
-            print(f"  [CoatHemFix] Neutralized {int(pink_m.sum())} warm pinkish inner-hem pixels on T_Tripo_CoatBody_BC.png", flush=True)
-
-    # Clamp bright UV-seam/skin speckle outliers on T_Tripo_CoatSleeve_BC.png -> eliminates bright red/pink/white noise dots on Skin 2 Crimson!
-    cs_path = Path(tripo_tex["coat_sleeve"]["bc"])
-    if cs_path.is_file():
-        cs_arr = _load_png_rgb_topdown(cs_path)
-        cs_lum = 0.299 * cs_arr[..., 0] + 0.587 * cs_arr[..., 1] + 0.114 * cs_arr[..., 2]
-        bright_m = cs_lum > 0.28
-        pink_s = (cs_arr[..., 0] > cs_arr[..., 1] + 0.035) & (cs_arr[..., 0] > cs_arr[..., 2] + 0.035)
-        n_cs_fix = int((bright_m | pink_s).sum())
-        if n_cs_fix > 0:
-            cs_gray = cs_lum[..., None]
-            cs_arr = np.where(pink_s[..., None], cs_gray * np.array([0.84, 0.84, 0.88], dtype=np.float32), cs_arr)
-            clamped_lum = np.clip(0.18 + (cs_lum - 0.28) * 0.18, 0.18, 0.24)
-            scale_b = (clamped_lum / np.maximum(cs_lum, 1e-4))[..., None]
-            cs_arr = np.where(bright_m[..., None], np.clip(cs_arr * scale_b, 0.0, 0.26), cs_arr)
-            _save_np_rgba_png(cs_arr, cs_path, is_noncolor=False)
-            print(f"  [CoatSleeveFix] Cleaned {n_cs_fix} bright/pink outlier pixels on T_Tripo_CoatSleeve_BC.png", flush=True)
+    print(f"  [NeckInpaint] Cleaned {n_fix} neck/jaw + {n_ck} cheek + {int(lash_blob.sum())} lashline + {int(ear_back_uv_mask.sum())} ear-back pixels", flush=True)
 
     eye_vidxs = set()
     for p in q_head.data.polygons:
@@ -3339,29 +3390,29 @@ def build_tripo_angel_hero_parts(
     vg_nk = q_head.vertex_groups.new(name="neck_01")
     vg_sp = q_head.vertex_groups.new(name="spine_03")
     for v in q_head.data.vertices:
-        if v.index in eye_vidxs or v.co.z >= jaw_z - 0.015:
+        if v.index in eye_vidxs or v.co.z >= jaw_actual - 0.015:
             vg_hd.add([v.index], 1.0, "REPLACE")
-        elif v.co.z >= neck_z:
-            t = mcb.smoothstep(neck_z, jaw_z - 0.015, v.co.z)
+        elif v.co.z >= neck_actual:
+            t = mcb.smoothstep(neck_actual, jaw_actual - 0.015, v.co.z)
             if t > 0.01:
                 vg_hd.add([v.index], t, "REPLACE")
             if 1.0 - t > 0.01:
                 vg_nk.add([v.index], 1.0 - t, "REPLACE")
         else:
-            t = mcb.smoothstep(neck_z - 0.065, neck_z, v.co.z)
+            t = mcb.smoothstep(neck_actual - 0.065, neck_actual, v.co.z)
             if t > 0.01:
                 vg_nk.add([v.index], t, "REPLACE")
             if 1.0 - t > 0.01:
                 vg_sp.add([v.index], 1.0 - t, "REPLACE")
 
-    # Build verified high-res warm-brown back-hair UV tile from tripo_part_4 crown locks, then build 100+ seamless 3D spiky back-nape hair tufts!
+    # Build verified high-res warm-brown back-hair UV tile from tripo_part_4 crown locks, then build 165 golden-angle 3D spiky back-nape hair tufts!
     real_hair_uv = np.zeros((h_img, w_img), dtype=bool)
     back_hair_u_list: List[float] = []
     back_hair_v_list: List[float] = []
     if sk_hair.data.uv_layers:
         uv_hr2 = sk_hair.data.uv_layers[0].data
         for p in sk_hair.data.polygons:
-            if p.center.y > eye_y_ref + 0.06 and 1.69 <= p.center.z <= 1.82:
+            if p.center.y > eye_y_ref + 0.055 and (eye_z_ref - 0.04) <= p.center.z <= (eye_z_ref + 0.11):
                 us_p = [uv_hr2[li].uv.x for li in p.loop_indices]
                 vs_p = [uv_hr2[li].uv.y for li in p.loop_indices]
                 u_c = sum(us_p) / len(us_p)
@@ -3409,7 +3460,7 @@ def build_tripo_angel_hero_parts(
         if best_score > 0.0:
             break
 
-    nape_hair_obj = atg.build_seamless_spiky_nape_hair(col_parts, sk_hair, eye_y_ref, best_tile)
+    nape_hair_obj = atg.build_seamless_spiky_nape_hair(col_parts, sk_hair, eye_y_ref, best_tile, eye_z_ref=eye_z_ref)
     ensure_dual_uv(nape_hair_obj, tile_m=0.16)
     nape_hair_obj.data.materials.clear()
     nape_hair_obj.data.materials.append(tmk.get_or_new_material("Mat_Angel_Hair"))
@@ -3423,14 +3474,48 @@ def build_tripo_angel_hero_parts(
     sk_hair = bpy.context.view_layer.objects.active
     sk_hair.name = "SK_Angel_Hair"
     sk_hair.data.name = "SK_Angel_Hair"
-    print(f"  [NapeHair] Joined 100+ seamless 3D spiky back hair locks into SK_Angel_Hair (tile={tuple(round(x,3) for x in best_tile)}, mean_rgb={best_rgb}, total_polys={len(sk_hair.data.polygons)})", flush=True)
+    print(f"  [NapeHair] Joined 165 golden-angle 3D spiky back hair locks into SK_Angel_Hair (eye_z={eye_z_ref:.3f}, tile={tuple(round(x,3) for x in best_tile)}, mean_rgb={best_rgb}, total_polys={len(sk_hair.data.polygons)})", flush=True)
 
-    # Keep ONLY MPFB2 articulated 5-finger hands/wrists AND smooth narrow back-of-neck bridge (ZERO serrated pale scalp triangles behind ears!)
-    qh_nk_vs = [v.co for v in q_head.data.vertices if abs(v.co.z - (neck_z + 0.04)) < 0.025 and abs(v.co.x) < 0.09]
-    qh_nk_halfw = 0.5 * (max(p.x for p in qh_nk_vs) - min(p.x for p in qh_nk_vs)) if qh_nk_vs else 0.058
-    mp_nk_vs = [v.co for v in sk_body.data.vertices if abs(v.co.z - (neck_z + 0.04)) < 0.025 and abs(v.co.x) < 0.09]
+    # Weight SK_Angel_Hair dynamically relative to restored eye_z_ref, THEN exact inverse-LBS unpose BOTH q_head & sk_hair
+    # BEFORE joining q_head with Rest-Pose MPFB2 hands (guarantees 0.000mm exact statue collar/neck lock at Idle f12!)
+    sk_hair.vertex_groups.clear()
+    vg_hr = sk_hair.vertex_groups.new(name="head")
+    vg_hr_nk = sk_hair.vertex_groups.new(name="neck_01")
+    for v in sk_hair.data.vertices:
+        if v.co.z >= eye_z_ref - 0.088:
+            vg_hr.add([v.index], 1.0, "REPLACE")
+        else:
+            t_nk = 0.15 * mcb.smoothstep(eye_z_ref - 0.088, eye_z_ref - 0.118, v.co.z)
+            vg_hr.add([v.index], 1.0 - t_nk, "REPLACE")
+            if t_nk > 1e-4:
+                vg_hr_nk.add([v.index], t_nk, "REPLACE")
+
+    ath.unpose_mesh_inverse_lbs(q_head, pose_info["bone_skin_mats"])
+    ath.unpose_mesh_inverse_lbs(sk_hair, pose_info["bone_skin_mats"])
+
+    # Measure restored & unposed q_head neck cross-section in Rest Pose so SK_Angel_Shirt_Coatless collar fits to the millimeter!
+    qh_nk_ring = [v.co for v in q_head.data.vertices if abs(v.co.z - (neck_actual + 0.015)) < 0.025 and abs(v.co.x) < 0.085]
+    if qh_nk_ring:
+        nk_ov_cx = 0.5 * (min(p.x for p in qh_nk_ring) + max(p.x for p in qh_nk_ring))
+        nk_ov_cy = 0.5 * (min(p.y for p in qh_nk_ring) + max(p.y for p in qh_nk_ring))
+        nk_ov_rx = 0.5 * (max(p.x for p in qh_nk_ring) - min(p.x for p in qh_nk_ring)) + 0.010
+        nk_ov_ry = 0.5 * (max(p.y for p in qh_nk_ring) - min(p.y for p in qh_nk_ring)) + 0.012
+    else:
+        nk_ov_cx, nk_ov_cy, nk_ov_rx, nk_ov_ry = 0.0, eye_y_ref + 0.065, 0.066, 0.070
+    coatless_neck_override = {
+        "neck_z": neck_actual + 0.018,
+        "nk_cx": nk_ov_cx,
+        "nk_cy": nk_ov_cy,
+        "nk_rx": max(0.056, min(0.076, nk_ov_rx)),
+        "nk_ry": max(0.060, min(0.082, nk_ov_ry)),
+    }
+    print(f"  [CoatlessNeckFit] Calibrated Coatless collar to restored q_head neck: { {k: round(v,4) for k,v in coatless_neck_override.items()} }", flush=True)
+
+    # Keep ONLY MPFB2 articulated 5-finger hands/wrists AND smooth narrow back-of-neck bridge (DELETED ugly is_front_vneck patch 100%!)
+    qh_nk_halfw = 0.5 * (max(p.x for p in qh_nk_ring) - min(p.x for p in qh_nk_ring)) if qh_nk_ring else 0.056
+    mp_nk_vs = [v.co for v in sk_body.data.vertices if abs(v.co.z - (neck_actual + 0.02)) < 0.025 and abs(v.co.x) < 0.09]
     mp_nk_halfw = 0.5 * (max(p.x for p in mp_nk_vs) - min(p.x for p in mp_nk_vs)) if mp_nk_vs else 0.058
-    neck_x_match = max(0.86, min(1.02, qh_nk_halfw / max(0.03, mp_nk_halfw)))
+    neck_x_match = max(0.84, min(1.00, qh_nk_halfw / max(0.03, mp_nk_halfw)))
 
     bm_b = bmesh.new()
     bm_b.from_mesh(sk_body.data)
@@ -3445,63 +3530,42 @@ def build_tripo_angel_hero_parts(
             del_b.append(f)
             continue
         c = f.calc_center_median()
-        # Extend wrist skin cleanly 2.0cm inside coat/shirt cuff (tapered cleanly to r<=14mm inside cuff -> 100% solid wrist in 03 & ZERO coatless forearm clip!)
-        is_hand = (c.z > pelvis_z - 0.05 and abs(c.x) >= wr_x - 0.020)
-        # Keep back-of-neck skin STRICTLY smooth & narrow (|x|<=0.042 -> 3cm medial of ears, ZERO pale scalp triangles behind ears in 04!)
-        is_back_nape = ((neck_z - 0.045) <= c.z <= 1.745 and c.y > eye_y_ref + 0.095 and abs(c.x) <= 0.042)
-        # Keep ONLY the narrow inner V-neck hollow (z in [neck_z-0.192 .. neck_z+0.005], |x| <= 0.050) to seal the black hole
-        # behind tripo_part_4's diagonal neck cut & tripo_part_9's open shirt V-neck with ZERO collar-edge overhang!
-        is_front_vneck = ((neck_z - 0.192) <= c.z <= (neck_z + 0.005) and c.y < 0.018 and abs(c.x) <= 0.050)
+        # Extend wrist skin cleanly 2.8cm inside coat/shirt cuff (tapered cleanly to r<=13mm inside cuff -> kills 02 left wrist seam!)
+        is_hand = (c.z > pelvis_z - 0.05 and abs(c.x) >= wr_x - 0.028)
+        # Keep narrow smooth back-of-neck skin bridge strictly behind neck (ZERO MPFB2 cheek/head overlap!)
+        is_back_nape = ((neck_actual - 0.045) <= c.z <= (eye_z_ref - 0.065) and c.y > eye_y_ref + 0.090 and abs(c.x) <= 0.040)
         if is_back_nape:
             for v in f.verts:
                 nape_verts.add(v)
-        if not (is_hand or is_back_nape or is_front_vneck):
+        if not (is_hand or is_back_nape):
             del_b.append(f)
-    # Tuck front V-neck sternum/throat STRICTLY behind tripo_part_9 (buttoned shirt collar!), tripo_part_0 (coat collar), & q_head (neck rim)
-    # in Statue Pose (using spine_03 skin matrix), then inverse-map back to Rest Pose -> 0% collar poke, 0% chin poke, 0% black V-neck hole!
-    from mathutils.bvhtree import BVHTree as _BVH_VN
-    qh_bvh = _BVH_VN.FromPolygons([v.co.copy() for v in q_head.data.vertices], [list(p.vertices) for p in q_head.data.polygons if p.material_index == 0])
-    p9_obj_vn = parts["tripo_part_9"]
-    p9_vn_bvh = _BVH_VN.FromPolygons([v.co.copy() for v in p9_obj_vn.data.vertices], [list(p.vertices) for p in p9_obj_vn.data.polygons])
-    p0_obj_vn = parts["tripo_part_0"]
-    p0_vn_bvh = _BVH_VN.FromPolygons([v.co.copy() for v in p0_obj_vn.data.vertices], [list(p.vertices) for p in p0_obj_vn.data.polygons])
-    M_sp3_vn = pose_info["bone_skin_mats"].get("spine_03", Matrix.Identity(4))
-    M_sp3_vn_inv = M_sp3_vn.inverted()
-    for v in bm_b.verts:
-        if (neck_z - 0.200) <= v.co.z <= (neck_z + 0.015) and v.co.y < 0.025 and abs(v.co.x) <= 0.060:
-            p_st = M_sp3_vn @ v.co
-            y_tgt = max(p_st.y, -0.064)
-            # Stay cleanly behind tripo_part_9's spread shirt collar & placket (+12mm clearance -> shirt collar ALWAYS wins!)
-            l9, _, _, _ = p9_vn_bvh.ray_cast(Vector((p_st.x, -1.5, p_st.z)), Vector((0.0, 1.0, 0.0)))
-            if l9 is not None and l9.y < 0.025:
-                y_tgt = max(y_tgt, l9.y + 0.012)
-            # Stay cleanly behind tripo_part_0's coat collar (+14mm clearance -> coat collar ALWAYS wins!)
-            l0, _, _, _ = p0_vn_bvh.ray_cast(Vector((p_st.x, -1.5, p_st.z)), Vector((0.0, 1.0, 0.0)))
-            if l0 is not None and l0.y < 0.025:
-                y_tgt = max(y_tgt, l0.y + 0.014)
-            # Stay cleanly behind q_head's lower neck skin (+4mm clearance -> zero double-layer seam!)
-            lq, _, _, _ = qh_bvh.ray_cast(Vector((p_st.x, -1.5, p_st.z)), Vector((0.0, 1.0, 0.0)))
-            if lq is not None and lq.y < 0.025:
-                y_tgt = max(y_tgt, lq.y + 0.004)
-            # Smoothly feather outer X/bottom edges deeper (+12mm) so border tucks invisibly behind shirt collar!
-            edge_w = mcb.smoothstep(0.024, 0.048, abs(p_st.x))
-            bot_w = mcb.smoothstep(neck_z - 0.130, neck_z - 0.190, p_st.z)
-            y_tgt += 0.012 * edge_w + 0.010 * bot_w
-            p_st.y = min(0.018, y_tgt)
-            v.co = M_sp3_vn_inv @ p_st
     for v in nape_verts:
-        side_tuck = 0.94 + 0.06 * mcb.smoothstep(eye_y_ref + 0.085, eye_y_ref + 0.115, v.co.y)
+        side_tuck = 0.92 + 0.08 * mcb.smoothstep(eye_y_ref + 0.085, eye_y_ref + 0.115, v.co.y)
         v.co.x *= (neck_x_match * side_tuck)
-        if v.co.z > 1.620:
-            # Tuck upper interior occiput cap smoothly forward inside dense spiky back hair (100% invisible behind hair, backs open eye sockets!)
-            w_cap = mcb.smoothstep(1.620, 1.655, v.co.z)
-            v.co.y -= 0.044 * w_cap
     if del_b:
         bmesh.ops.delete(bm_b, geom=del_b, context="FACES")
-    # Gently taper proximal wrist cutoff band (wr_x - 0.022 .. wr_x - 0.004) inward to r <= 0.014m strictly inside sealed shirt/coat cuff!
+    # Add a tiny flat interior skull baffle strictly at y = eye_y_ref + 0.092 (9.2cm BEHIND eyes & cheeks, deep inside opaque hair!)
+    # Guarantees 0% light-leak through open eye sockets AND 0% cheek/temple poke!
+    _b_y = eye_y_ref + 0.092
+    _b_x = 0.056
+    _b_z0 = eye_z_ref - 0.032
+    _b_z1 = eye_z_ref + 0.044
+    _bv0 = bm_b.verts.new((-_b_x, _b_y, _b_z0))
+    _bv1 = bm_b.verts.new(( _b_x, _b_y, _b_z0))
+    _bv2 = bm_b.verts.new(( _b_x, _b_y, _b_z1))
+    _bv3 = bm_b.verts.new((-_b_x, _b_y, _b_z1))
+    _bf = bm_b.faces.new((_bv0, _bv3, _bv2, _bv1))  # normal strictly +Y
+    _bf.material_index = 0
+    _bf.smooth = False
+    # Weight new baffle verts 100% to 'head' so they move rigidly with q_head!
+    _deform_lay = bm_b.verts.layers.deform.verify()
+    _hd_vg = sk_body.vertex_groups.get("head") or sk_body.vertex_groups.new(name="head")
+    for _bv in (_bv0, _bv1, _bv2, _bv3):
+        _bv[_deform_lay][_hd_vg.index] = 1.0
+    # Gently taper proximal wrist cutoff band (wr_x - 0.030 .. wr_x - 0.002) inward to r <= 0.013m strictly inside sealed shirt/coat cuff!
     for v in bm_b.verts:
         ax = abs(v.co.x)
-        if ax > 0.25 and ax < wr_x - 0.004:
+        if ax > 0.25 and ax < wr_x - 0.002:
             is_l = v.co.x >= 0.0
             el_p = el_l_v if is_l else el_r_v
             wr_p = wr_l_v if is_l else wr_r_v
@@ -3511,9 +3575,9 @@ def build_tripo_angel_hero_parts(
             rel = v.co - c_pt
             r_perp = rel - seg_d * rel.dot(seg_d)
             r_len = r_perp.length
-            w_tk = 1.0 - mcb.smoothstep(wr_x - 0.022, wr_x - 0.004, ax)
-            if w_tk > 0.0 and r_len > 0.014:
-                r_new = r_len * (1.0 - w_tk) + 0.014 * w_tk
+            w_tk = 1.0 - mcb.smoothstep(wr_x - 0.030, wr_x - 0.002, ax)
+            if w_tk > 0.0 and r_len > 0.013:
+                r_new = r_len * (1.0 - w_tk) + 0.013 * w_tk
                 v.co = c_pt + seg_d * rel.dot(seg_d) + r_perp.normalized() * r_new
     for f in bm_b.faces:
         f.material_index = 0
@@ -3594,7 +3658,7 @@ def build_tripo_angel_hero_parts(
     amod_b = new_body.modifiers.new(name="Armature", type="ARMATURE")
     amod_b.object = arm
     amod_b.use_vertex_groups = True
-    amod_b.use_deform_preserve_volume = True
+    amod_b.use_deform_preserve_volume = False
 
     # Strip any stray cross-side (_l on right hand, _r on left hand) vertex weights on slot 2 hands & renormalize!
     hand_vids_r = set()
@@ -3635,44 +3699,73 @@ def build_tripo_angel_hero_parts(
 
     print(f"  [TripoAngel][Body] SK_Angel_Body slot_counts={body_slot_counts} slots={desired_body}", flush=True)
 
-    # Finalize SK_Angel_Hair (single slot Mat_Angel_Hair, smooth head/neck_01 weighting at lower nape!)
+    # Finalize SK_Angel_Hair (single slot Mat_Angel_Hair; weights already assigned & inverse-LBS'd above!)
     sk_hair.data.materials.clear()
     sk_hair.data.materials.append(tmk.get_or_new_material("Mat_Angel_Hair"))
     for p in sk_hair.data.polygons:
         p.material_index = 0
         p.use_smooth = True
-    sk_hair.vertex_groups.clear()
-    vg_hr = sk_hair.vertex_groups.new(name="head")
-    vg_hr_nk = sk_hair.vertex_groups.new(name="neck_01")
-    for v in sk_hair.data.vertices:
-        if v.co.z >= 1.635:
-            vg_hr.add([v.index], 1.0, "REPLACE")
-        else:
-            t_nk = 0.15 * mcb.smoothstep(1.635, 1.605, v.co.z)
-            vg_hr.add([v.index], 1.0 - t_nk, "REPLACE")
-            if t_nk > 1e-4:
-                vg_hr_nk.add([v.index], t_nk, "REPLACE")
     sk_hair.parent = arm
     sk_hair.parent_type = "OBJECT"
     amod_h = sk_hair.modifiers.new(name="Armature", type="ARMATURE")
     amod_h.object = arm
     amod_h.use_vertex_groups = True
-    amod_h.use_deform_preserve_volume = True
+    amod_h.use_deform_preserve_volume = False
 
     # 5. Build Zero-Blur 1:1 Collector Trench Coat (4K body + 2K sleeves + buckled cuffs), Leather Trousers (2K),
-    # Combat Boots (1K), Hybrid Dress Shirt (1K Tripo front + tailored dark-charcoal back/sleeves), and Broadsword!
+    # Combat Boots (1K), Classic Shirt Front (`SK_Angel_Shirt`), UNCRUSHED muscular Coatless Dress Shirt (`SK_Angel_Shirt_Coatless`),
+    # and razor-sharp machined hard-surface Broadsword (`SM_Angel_Prop_Sword`)!
     sk_coat = ath.build_tripo_coat(col_parts, parts, arm, pose_info, lm)
     sk_pants = ath.build_tripo_trousers(col_parts, parts, arm, pose_info)
     sk_boots = ath.build_tripo_boots(col_parts, parts, arm, pose_info)
-    sk_shirt = ath.build_hybrid_shirt(col_parts, parts, sk_tailored_shirt, sk_coat, arm, pose_info, lm)
-    sm_sword, sockets = ath.build_tripo_sword_and_socket(col_props, parts, arm, pose_info)
+    sk_shirt = ath.build_classic_shirt_front_only(col_parts, parts, arm, pose_info, lm)
+
+    sk_shirt_coatless = atg.build_tailored_dress_shirt(
+        col_parts,
+        body_full_ref,
+        arm,
+        lm,
+        hybrid_back_mode=False,
+        shirt_name="SK_Angel_Shirt_Coatless",
+        neck_override=coatless_neck_override,
+    )
+    # Guarantee untucked shirttail drapes smoothly OUTSIDE SK_Angel_Trousers waistband (+8mm clearance), then iron lower hem cleanly!
+    pushed_cl = bvh_push_outside(sk_shirt_coatless, [sk_pants], margin_m=0.008, z_min=0.82, z_max=1.08, max_push=0.026)
+    pel_z_cl = float(lm["pelvis"][2])
+    cl_adj: List[List[int]] = [[] for _ in range(len(sk_shirt_coatless.data.vertices))]
+    for e in sk_shirt_coatless.data.edges:
+        a, b = e.vertices[0], e.vertices[1]
+        cl_adj[a].append(b)
+        cl_adj[b].append(a)
+    for _ in range(4):
+        pts_cl = [v.co.copy() for v in sk_shirt_coatless.data.vertices]
+        for vi, pt in enumerate(pts_cl):
+            if pt.z < pel_z_cl + 0.065 and abs(pt.x) < 0.24 and len(cl_adj[vi]) >= 3:
+                avg = sum((pts_cl[ni] for ni in cl_adj[vi]), Vector()) / float(len(cl_adj[vi]))
+                cand = pt.lerp(avg, 0.48)
+                # Preserve outward XY clearance outside trousers waistband
+                r_old = math.hypot(pt.x, pt.y)
+                r_new = math.hypot(cand.x, cand.y)
+                if r_new < r_old and r_new > 1e-4:
+                    sc_r = r_old / r_new
+                    cand.x *= sc_r
+                    cand.y *= sc_r
+                sk_shirt_coatless.data.vertices[vi].co = cand
+        sk_shirt_coatless.data.update()
+    print(f"  [CoatlessShirt] SK_Angel_Shirt_Coatless polys={len(sk_shirt_coatless.data.polygons)} waist_cleared={pushed_cl} (hem smoothed 4x)", flush=True)
+    if body_full_ref.name in bpy.data.objects:
+        bpy.data.objects.remove(body_full_ref, do_unlink=True)
+
+    sm_sword, sockets = ath.build_hardsurface_sword_and_socket(
+        col_props, parts, arm, pose_info, build_procedural_angel_broadsword, target_len=1.06
+    )
 
     # Clean up temporary Tripo statue hand meshes (tripo_part_11, tripo_part_12 — we use articulated MPFB2 5-finger hands!)
     for drop_nm in ("tripo_part_11", "tripo_part_12"):
         if drop_nm in parts and parts[drop_nm].name in bpy.data.objects:
             bpy.data.objects.remove(parts[drop_nm], do_unlink=True)
 
-    return new_body, sk_hair, sk_coat, sk_shirt, sk_pants, sk_boots, sm_sword, sockets, pose_info
+    return new_body, sk_hair, sk_coat, sk_shirt, sk_shirt_coatless, sk_pants, sk_boots, sm_sword, sockets, pose_info, eye_z_ref
 
 
 def build_pedestal(col: bpy.types.Collection) -> bpy.types.Object:
@@ -3850,12 +3943,18 @@ def _apply_sword_fist_pose(arm_obj: bpy.types.Object) -> None:
         palm_in = -palm_in  # Right palm faces inward toward body (+X)!
 
     curl_deg = {
-        # Firm natural mid-grip sword fist wrapping snugly around 1.4cm oval leather handle (ZERO hollow thumb/palm gap!)
-        "index_01_r": 72.0, "index_02_r": 90.0, "index_03_r": 66.0,
-        "middle_01_r": 80.0, "middle_02_r": 94.0, "middle_03_r": 68.0,
-        "ring_01_r": 84.0, "ring_02_r": 94.0, "ring_03_r": 68.0,
-        "pinky_01_r": 86.0, "pinky_02_r": 92.0, "pinky_03_r": 66.0,
-        "thumb_01_r": 28.0, "thumb_02_r": 34.0, "thumb_03_r": 24.0,
+        # Crisp natural graduated sword grip around 1.5cm oval X-wrapped leather hilt (clear individual finger separation, ZERO fused block!)
+        "index_01_r": 68.0, "index_02_r": 84.0, "index_03_r": 62.0,
+        "middle_01_r": 76.0, "middle_02_r": 90.0, "middle_03_r": 66.0,
+        "ring_01_r": 82.0, "ring_02_r": 93.0, "ring_03_r": 68.0,
+        "pinky_01_r": 87.0, "pinky_02_r": 94.0, "pinky_03_r": 70.0,
+        "thumb_01_r": 22.0, "thumb_02_r": 24.0, "thumb_03_r": 18.0,
+    }
+    splay_deg = {
+        "index_01_r": 3.5,
+        "middle_01_r": 0.5,
+        "ring_01_r": -1.8,
+        "pinky_01_r": -4.0,
     }
     th1_db = bones.get("thumb_01_r")
     axis_thumb_w = None
@@ -3881,8 +3980,13 @@ def _apply_sword_fist_pose(arm_obj: bpy.types.Object) -> None:
         if axis_w.length < 1e-4:
             continue
         axis_local = (R0.inverted() @ axis_w.normalized()).normalized()
+        q_curl = Quaternion(axis_local, math.radians(deg))
+        if bname in splay_deg:
+            splay_ax_local = (R0.inverted() @ palm_in).normalized()
+            q_splay = Quaternion(splay_ax_local, math.radians(splay_deg[bname]))
+            q_curl = (q_splay @ q_curl).normalized()
         pb.rotation_mode = "QUATERNION"
-        pb.rotation_quaternion = Quaternion(axis_local, math.radians(deg))
+        pb.rotation_quaternion = q_curl
 
     # Also apply natural relaxed dramatic finger curl to LEFT hand (soft organic tension, NOT stiff claw!)
     idx_l = bones.get("index_01_l")
@@ -4303,21 +4407,21 @@ def build_lunge_attack(arm_tgt: bpy.types.Object, anim_name: str = "Anim_Angel_L
         "spine_03":   (22.0,   0.0,  -38.0),
         "neck_01":    ( 2.0,   0.0,    4.0),
         "head":       (-8.0,   0.0,   28.0),
-        # Deep grounded oblique fencing lunge: BOTH boots flat within 4mm on slim plinth!
-        "thigh_r":    (-34.0, -8.0,  -14.0),
-        "calf_r":     ( 16.0, -2.0,  -14.0),
-        "foot_r":     (  0.0,  0.0,  -14.0),
-        "thigh_l":    ( 33.0, 10.0,   14.0),
-        "calf_l":     ( 32.0,  2.0,   14.0),
-        "foot_l":     (  0.0,  0.0,   14.0),
-        # Bold forward-outward heroic broadsword lunge thrust (0 armpit pinch, gleaming blade thrust diagonally forward-right-up!)
-        "upperarm_r": (-52.0, -20.0,  14.0),
+        # Compact athletic grounded fencing lunge: BOTH boots solidly INSIDE 0.35m on 0.485m stone plinth (ZERO boot overhang!)
+        "thigh_r":    (-23.0, -6.0,  -12.0),
+        "calf_r":     ( 12.0, -2.0,  -12.0),
+        "foot_r":     (  0.0,  0.0,  -12.0),
+        "thigh_l":    ( 23.0,  8.0,   12.0),
+        "calf_l":     ( 22.0,  2.0,   12.0),
+        "foot_l":     (  0.0,  0.0,   12.0),
+        # Bold forward-outward heroic broadsword lunge thrust (blade flat angled to catch studio key light cleanly!)
+        "upperarm_r": (-50.0, -22.0,  14.0),
         "lowerarm_r": (-14.0, -22.0,  -6.0),
-        "hand_r":     ( 21.1, -28.2, -42.4),
-        # Dynamic swept-back counterbalance left arm (athletic fencing balance, ZERO elbow crush!)
-        "upperarm_l": ( 28.0,  24.0,  22.0),
-        "lowerarm_l": ( -8.0,  16.0,  14.0),
-        "hand_l":     (-10.0,  12.0,  10.0),
+        "hand_r":     ( 22.0, -24.0, -40.0),
+        # Clean athletic swept-back counterbalance left arm (ZERO coat shoulder pinch!)
+        "upperarm_l": ( 16.0,  32.0,  16.0),
+        "lowerarm_l": (-12.0,  22.0,  12.0),
+        "hand_l":     (-14.0,  18.0,  10.0),
     }
     pose_follow = {
         "pelvis":     ( 5.0,   0.0,   -6.0),
@@ -4410,13 +4514,17 @@ def build_lunge_attack(arm_tgt: bpy.types.Object, anim_name: str = "Anim_Angel_L
             pel_rot_inv = arm_tgt.data.bones["pelvis"].matrix_local.to_3x3().inverted()
             pel_pb.location = pel_rot_inv @ Vector((dx_fix, dy_fix, dz_fix))
 
-        # Dynamic billowing coat skirt follow-through peaking cleanly around impact frame 8!
+        # Natural progressive billowing coat skirt drape (soft realistic leather curve, ZERO stiff cardboard stick-out!)
         w_billow = math.sin(min(1.0, fi / max(1.0, float(out_frames))) * math.pi)
         for side, sgn_s in (("l", 1.0), ("c", 0.0), ("r", -1.0)):
             cp1 = arm_tgt.pose.bones.get(f"cape_{side}_01")
             if cp1:
                 cp1.rotation_mode = "QUATERNION"
-                cp1.rotation_quaternion = Euler((math.radians(20.0 * w_billow), math.radians(9.0 * sgn_s * w_billow), math.radians(-12.0 * sgn_s * w_billow)), "XYZ").to_quaternion()
+                cp1.rotation_quaternion = Euler((math.radians(9.5 * w_billow), math.radians(5.0 * sgn_s * w_billow), math.radians(-6.5 * sgn_s * w_billow)), "XYZ").to_quaternion()
+            cp2 = arm_tgt.pose.bones.get(f"cape_{side}_02")
+            if cp2:
+                cp2.rotation_mode = "QUATERNION"
+                cp2.rotation_quaternion = Euler((math.radians(6.5 * w_billow), math.radians(3.0 * sgn_s * w_billow), 0.0), "XYZ").to_quaternion()
 
         for pb in arm_tgt.pose.bones:
             pb.keyframe_insert(data_path="rotation_quaternion", frame=fi)
@@ -4507,6 +4615,149 @@ def build_statue_idle_anim(
     return anim_name, {"source_fbx": "exact_concept_statue_idle", "frames": out_frames, "fps": 24}
 
 
+def build_dramatic_hit_react(arm_tgt: bpy.types.Object, anim_name: str = "Anim_Angel_HitReact", out_frames: int = 20) -> Tuple[str, Dict[str, Any]]:
+    """Build dramatic, unmistakable vampire combat stagger / recoil (20f @ 24fps, apex f8-f10):
+    torso snapped back -19 deg & twisted +24 deg, head snapped back-right, sword arm flung wide-low,
+    left forearm guarding chest, knees bent with BOTH boots planted cleanly inside plinth!"""
+    scene = bpy.context.scene
+    act = bpy.data.actions.new(name=anim_name)
+    act.use_fake_user = True
+    arm_tgt.animation_data_create()
+    arm_tgt.animation_data.action = act
+    if hasattr(arm_tgt.animation_data, "action_slot") and hasattr(act, "slots"):
+        slot = act.slots.new(id_type="OBJECT", name=arm_tgt.name)
+        arm_tgt.animation_data.action_slot = slot
+
+    mw_tgt = arm_tgt.matrix_world.to_3x3().normalized()
+    R_tgt0 = {b.name: mw_tgt @ b.matrix_local.to_3x3() for b in arm_tgt.data.bones}
+    topo = _topo_order(arm_tgt)
+
+    pose_idle = {
+        "pelvis":     ( 0.0,   0.0,   0.0),
+        "spine_01":   ( 0.0,   0.0,   0.0),
+        "spine_02":   ( 0.0,   0.0,   0.0),
+        "spine_03":   ( 0.0,   0.0,   0.0),
+        "neck_01":    ( 0.0,   0.0,   0.0),
+        "head":       ( 0.0,   0.0,   0.0),
+        "thigh_r":    (-4.0,  -2.0,  -2.0),
+        "calf_r":     ( 2.0,   0.0,  -2.0),
+        "foot_r":     ( 0.0,   0.0,  -2.0),
+        "thigh_l":    ( 4.0,   2.0,   2.0),
+        "calf_l":     ( 4.0,   0.0,   2.0),
+        "foot_l":     ( 0.0,   0.0,   2.0),
+        "upperarm_r": (-4.0, -30.0,   0.0),
+        "lowerarm_r": (-16.0,-26.0,   2.0),
+        "hand_r":     (-14.0,-26.0,   2.0),
+        "upperarm_l": (-2.0,  30.0,   0.0),
+        "lowerarm_l": (-6.0,  26.0,   0.0),
+        "hand_l":     (-8.0,  24.0,   0.0),
+    }
+    # Peak stagger recoil (frames 8..10): sharp backward-left torso snap + WIDE OUTWARD-RIGHT sword sweep (ZERO chest/face blade overlap!) + raised left defensive brace!
+    pose_stagger = {
+        "pelvis":     (-8.0,  -3.0, -10.0),
+        "spine_01":   (-12.0, -4.0, -14.0),
+        "spine_02":   (-15.0, -5.0, -18.0),
+        "spine_03":   (-18.0, -6.0, -22.0),
+        "neck_01":    (-10.0, -3.0,   8.0),
+        "head":       (-12.0, -4.0,  18.0),
+        "thigh_r":    (-12.0, -6.0,  -6.0),
+        "calf_r":     ( 16.0,  0.0,  -6.0),
+        "foot_r":     (  0.0,  0.0,  -6.0),
+        "thigh_l":    ( 15.0,  8.0,   8.0),
+        "calf_l":     ( 20.0,  0.0,   8.0),
+        "foot_l":     (  0.0,  0.0,   8.0),
+        # Right sword arm flung WIDE OUTWARD-RIGHT-LOW (gleaming blade strictly outside right hip, ZERO chest/neck overlap!)
+        "upperarm_r": (-10.0, -38.0, -28.0),
+        "lowerarm_r": (-20.0, -34.0, -26.0),
+        "hand_r":     (-22.0, -26.0, -20.0),
+        # Left arm flung upward-outward defensively to brace impact
+        "upperarm_l": (-22.0,  36.0,  18.0),
+        "lowerarm_l": (-56.0,  22.0,  24.0),
+        "hand_l":     (-52.0,  18.0,  22.0),
+    }
+
+    keyframes = [(0, pose_idle), (7, pose_stagger), (11, pose_stagger), (out_frames, pose_idle)]
+
+    def _interp_h(fi: int) -> Dict[str, Tuple[float, float, float]]:
+        for k in range(len(keyframes) - 1):
+            f0, p0 = keyframes[k]
+            f1, p1 = keyframes[k + 1]
+            if f0 <= fi <= f1:
+                t = (fi - f0) / max(1.0, float(f1 - f0))
+                t_sm = t * t * (3.0 - 2.0 * t)
+                return {
+                    bn: (
+                        p0[bn][0] + (p1[bn][0] - p0[bn][0]) * t_sm,
+                        p0[bn][1] + (p1[bn][1] - p0[bn][1]) * t_sm,
+                        p0[bn][2] + (p1[bn][2] - p0[bn][2]) * t_sm,
+                    )
+                    for bn in p0
+                }
+        return pose_idle
+
+    for fi in range(out_frames + 1):
+        scene.frame_set(fi)
+        p_deg = _interp_h(fi)
+        for pb in arm_tgt.pose.bones:
+            pb.rotation_mode = "QUATERNION"
+            pb.location = Vector((0.0, 0.0, 0.0))
+            pb.rotation_quaternion = Quaternion((1.0, 0.0, 0.0, 0.0))
+
+        R_tgt_cur: Dict[str, Matrix] = {}
+        for tname in topo:
+            tb = arm_tgt.data.bones[tname]
+            par_name = tb.parent.name if tb.parent else None
+            R_par_cur = R_tgt_cur[par_name] if par_name else Matrix.Identity(3)
+            R_par_0 = R_tgt0[par_name] if par_name else Matrix.Identity(3)
+            R_t0 = R_tgt0[tname]
+            if tname in p_deg:
+                rx, ry, rz = p_deg[tname]
+                R_extra = Euler((math.radians(rx), math.radians(ry), math.radians(rz)), "XYZ").to_matrix()
+                R_des = R_extra @ R_t0
+                R_local_expected = R_par_cur @ R_par_0.inverted() @ R_t0
+                q_b = (R_local_expected.inverted() @ R_des).to_quaternion().normalized()
+                pb = arm_tgt.pose.bones.get(tname)
+                if pb:
+                    pb.rotation_quaternion = q_b
+                R_tgt_cur[tname] = R_local_expected @ q_b.to_matrix()
+            else:
+                R_tgt_cur[tname] = R_par_cur @ R_par_0.inverted() @ R_t0
+
+        _apply_sword_fist_pose(arm_tgt)
+        bpy.context.view_layer.update()
+        pel_pb = arm_tgt.pose.bones.get("pelvis")
+        if pel_pb is not None:
+            bl = arm_tgt.pose.bones.get("ball_l")
+            br = arm_tgt.pose.bones.get("ball_r")
+            fl = arm_tgt.pose.bones.get("foot_l")
+            fr = arm_tgt.pose.bones.get("foot_r")
+            pts_z = [float((arm_tgt.matrix_world @ fb.head).z) for fb in (fl, fr, bl, br) if fb is not None]
+            dz_fix = (0.018 - min(pts_z)) if pts_z else 0.0
+            dx_fix, dy_fix = 0.0, 0.0
+            if bl is not None and br is not None:
+                p_bl = arm_tgt.matrix_world @ bl.head
+                p_br = arm_tgt.matrix_world @ br.head
+                dx_fix = -0.5 * (float(p_bl.x) + float(p_br.x))
+                dy_fix = -0.5 * (float(p_bl.y) + float(p_br.y))
+            pel_rot_inv = arm_tgt.data.bones["pelvis"].matrix_local.to_3x3().inverted()
+            pel_pb.location = pel_rot_inv @ Vector((dx_fix, dy_fix, dz_fix))
+
+        w_rec = math.sin(min(1.0, fi / max(1.0, float(out_frames))) * math.pi)
+        for side, sgn_s in (("l", 1.0), ("c", 0.0), ("r", -1.0)):
+            cp1 = arm_tgt.pose.bones.get(f"cape_{side}_01")
+            if cp1:
+                cp1.rotation_mode = "QUATERNION"
+                cp1.rotation_quaternion = Euler((math.radians(-8.0 * w_rec), math.radians(4.0 * sgn_s * w_rec), 0.0), "XYZ").to_quaternion()
+
+        for pb in arm_tgt.pose.bones:
+            pb.keyframe_insert(data_path="rotation_quaternion", frame=fi)
+            if pb.name in ("root", "pelvis"):
+                pb.keyframe_insert(data_path="location", frame=fi)
+
+    print(f"  [Anim] {anim_name} (dramatic vampire recoil stagger, {out_frames}f @ 24fps, apex=f8..f10)", flush=True)
+    return anim_name, {"source_fbx": "procedural_dramatic_hit_react", "frames": out_frames, "fps": 24}
+
+
 def build_all_animations(arm_tgt: bpy.types.Object, pose_info: Dict[str, Any]) -> Tuple[List[str], Dict[str, Any]]:
     scene = bpy.context.scene
     scene.render.fps = 24
@@ -4521,8 +4772,12 @@ def build_all_animations(arm_tgt: bpy.types.Object, pose_info: Dict[str, Any]) -
         anim_names.append(nm)
         anim_meta[nm] = meta
 
+    # Dramatic procedural vampire combat stagger for HitReact & AshDissolve showcase!
+    hn, hm = build_dramatic_hit_react(arm_tgt, "Anim_Angel_HitReact", 20)
+    anim_names.append(hn)
+    anim_meta[hn] = hm
+
     specs = [
-        ("Anim_Angel_HitReact",     cbt_dir / "hit_react_chest.fbx",    MOTIFECT_TO_MPFB_MAP, 20, 0.08, 0.78, True,  False, True,  0.85, None, False),
         ("Anim_Angel_DefenseBlock", cbt_dir / "block_high.fbx",         MOTIFECT_TO_MPFB_MAP, 24, 0.10, 0.75, True,  False, True,  0.85, None, False),
         ("Anim_Angel_DeathSettle",  cbt_dir / "knockdown_fall.fbx",     MOTIFECT_TO_MPFB_MAP, 32, 0.08, 0.85, True,  False, False, 0.90, None, False),
     ]
@@ -4592,14 +4847,12 @@ def main() -> None:
     scalp = mres["scalp"]
     lm = mres["landmarks"]
 
-    print("=== [3/6] Building Zero-Blur Collector Hybrid Angel (1:1 Tripo 8K Coat/Trousers/Boots/Shirt/Head/Sword + MPFB2 5-Finger Hands & Tailored Coatless Back/Sleeves) ===", flush=True)
-    sk_tailored_shirt = atg.build_tailored_dress_shirt(col_parts, sk_body, arm_obj, lm, hybrid_back_mode=True)
-    sk_body, sk_hair, sk_coat, sk_shirt, sk_pants, sk_boots, sm_sword, sockets, pose_info = build_tripo_angel_hero_parts(
+    print("=== [3/6] Building Zero-Blur Collector Hybrid Angel (1:1 Tripo 8K Coat/Trousers/Boots/Shirt/Head + Dedicated Uncrushed Coatless Shirt + Machined Steel Broadsword) ===", flush=True)
+    sk_body, sk_hair, sk_coat, sk_shirt, sk_shirt_coatless, sk_pants, sk_boots, sm_sword, sockets, pose_info, eye_z_ref = build_tripo_angel_hero_parts(
         col_body=col_body,
         col_parts=col_parts,
         col_props=col_props,
         sk_body=sk_body,
-        sk_tailored_shirt=sk_tailored_shirt,
         arm=arm_obj,
         lm=lm,
         fab_manifest=fab_manifest,
@@ -4769,11 +5022,11 @@ def main() -> None:
         if check_cuff and not (ct_min_x <= sh_min_x - 0.004 and ct_max_x >= sh_max_x + 0.004):
             raise RuntimeError(f"FULL_ARM_CLIP_CHECK {label} CUFF FAILED: sh=[{sh_min_x:.3f},{sh_max_x:.3f}] ct=[{ct_min_x:.3f},{ct_max_x:.3f}]")
 
-    # Mandatory Gate #11: CoatlessForearmSkinClipCheck — 360-deg raycast verifying ZERO body skin pokes outside Shirt sleeves above wrist cuffs!
+    # Mandatory Gate #11: CoatlessForearmSkinClipCheck — 360-deg raycast verifying ZERO body skin pokes outside SK_Angel_Shirt_Coatless sleeves above wrist cuffs!
     def _check_coatless_forearm_skin_clip(label: str) -> None:
         deps_s = bpy.context.evaluated_depsgraph_get()
         bd_ev = sk_body.evaluated_get(deps_s)
-        sh_ev = sk_shirt.evaluated_get(deps_s)
+        sh_ev = sk_shirt_coatless.evaluated_get(deps_s)
         skin_pokes = 0
         samples_sk = []
         for side_lbl, b_el, b_hd in (("L", "lowerarm_l", "hand_l"), ("R", "lowerarm_r", "hand_r")):
@@ -4872,9 +5125,9 @@ def main() -> None:
     fl8 = arm_obj.pose.bones["foot_l"].head
     fr8 = arm_obj.pose.bones["foot_r"].head
     max_foot_r = max(math.hypot(p.x, p.y) for p in (bl8, br8, fl8, fr8))
-    print(f"  [LungeFootCheck f8] max_foot_r={max_foot_r:.3f}m (limit=0.41m on 0.485m plinth) ball_l.z={bl8.z:.3f}m ball_r.z={br8.z:.3f}m", flush=True)
-    if max_foot_r > 0.41:
-        raise RuntimeError(f"LungeFootCheck FAILED: max_foot_r={max_foot_r:.3f}m > 0.41m (boot overhanging pedestal!)")
+    print(f"  [LungeFootCheck f8] max_foot_r={max_foot_r:.3f}m (limit=0.37m on 0.485m plinth) ball_l.z={bl8.z:.3f}m ball_r.z={br8.z:.3f}m", flush=True)
+    if max_foot_r > 0.37:
+        raise RuntimeError(f"LungeFootCheck FAILED: max_foot_r={max_foot_r:.3f}m > 0.37m (boot overhanging pedestal!)")
     if bl8.z > 0.055 or br8.z > 0.055 or abs(bl8.z - br8.z) > 0.035:
         raise RuntimeError(f"LungeBothFeetPlantedCheck FAILED: ball_l.z={bl8.z:.3f}m ball_r.z={br8.z:.3f}m (floating rear foot!)")
     hl8 = arm_obj.pose.bones["hand_l"].head
@@ -4882,6 +5135,23 @@ def main() -> None:
     print(f"  [LungeLeftHandCheck f8] sh_l={tuple(round(x,3) for x in shl8)} hand_l={tuple(round(x,3) for x in hl8)}", flush=True)
     if hl8.x <= shl8.x + 0.12:
         raise RuntimeError(f"LungeLeftHandCheck FAILED: hand_l.x={hl8.x:.3f} not clearly outside sh_l.x={shl8.x:.3f} + 0.12!")
+
+    # Programmatic HitReactSwordClearance check at f9: guarantee sword sweeps WIDE clear of Angel's chest & face!
+    act_hit = bpy.data.actions["Anim_Angel_HitReact"]
+    arm_obj.animation_data.action = act_hit
+    if hasattr(arm_obj.animation_data, "action_slot") and hasattr(act_hit, "slots") and len(act_hit.slots) > 0:
+        arm_obj.animation_data.action_slot = act_hit.slots[0]
+    scene.frame_set(9)
+    bpy.context.view_layer.update()
+    hd_h = arm_obj.pose.bones["head"].matrix.translation
+    hr_h = arm_obj.pose.bones["hand_r"].matrix.translation
+    m_delta_h = arm_obj.pose.bones["hand_r"].matrix @ m_hand0.inverted()
+    grip_h = m_delta_h @ Vector(sk_spec["world_rest_pos_m"])
+    dir_h = (m_delta_h.to_3x3() @ Vector(sk_spec["world_rest_up_b"])).normalized()
+    tip_h = grip_h + dir_h * 0.92
+    print(f"  [HitReactSwordClearance f9] head={tuple(round(x,3) for x in hd_h)} hand_r={tuple(round(x,3) for x in hr_h)} tip={tuple(round(x,3) for x in tip_h)}", flush=True)
+    if tip_h.x >= hd_h.x - 0.30:
+        raise RuntimeError(f"HitReactSwordClearance FAILED: sword tip x={tip_h.x:.3f} crosses chest/head x={hd_h.x:.3f}!")
 
     # Reset scene FPS strictly to 24 fps after importing 30 fps Fab FBXs (UE5 rejects 30->24 sub-frame mismatch!)
     scene.render.fps = 24
@@ -4895,21 +5165,23 @@ def main() -> None:
         pb.scale = Vector((1.0, 1.0, 1.0))
     bpy.context.view_layer.update()
 
-    # Mandatory NapeHairCheck in rest pose: raycast from +Y verifies SK_Angel_Hair covers z=1.63..1.76 and skin hits at z=1.58!
+    # Mandatory NapeHairCheck in rest pose anchored dynamically to restored eye_z_ref!
     nape_res = []
-    for z_chk in (1.63, 1.65, 1.67, 1.69, 1.72, 1.76):
+    nape_rows = [round(eye_z_ref + dz, 3) for dz in (-0.085, -0.065, -0.045, -0.025, 0.005, 0.035)]
+    for z_chk in nape_rows:
         hh, lh, _, _ = sk_hair.ray_cast(Vector((0.0, 1.5, z_chk)), Vector((0.0, -1.0, 0.0)))
         hb, lb, _, _ = sk_body.ray_cast(Vector((0.0, 1.5, z_chk)), Vector((0.0, -1.0, 0.0)))
         ok_n = hh and ((not hb) or lh.y > lb.y - 0.001)
         nape_res.append((z_chk, ok_n, round(lh.y, 4) if hh else None, round(lb.y, 4) if hb else None))
         if not ok_n:
             raise RuntimeError(f"NapeHairCheck FAILED at z={z_chk}: hair_hit={hh}({lh.y if hh else None}) body_hit={hb}({lb.y if hb else None})")
-    hb58, lb58, _, _ = sk_body.ray_cast(Vector((0.0, 1.5, 1.58)), Vector((0.0, -1.0, 0.0)))
-    print(f"  [NapeHairCheck] PASS hair_rows={nape_res} nape_skin_1.58={hb58}({round(lb58.y,4) if hb58 else None})", flush=True)
+    z_nape_skin = round(eye_z_ref - 0.135, 3)
+    hb58, lb58, _, _ = sk_body.ray_cast(Vector((0.0, 1.5, z_nape_skin)), Vector((0.0, -1.0, 0.0)))
+    print(f"  [NapeHairCheck] PASS hair_rows={nape_res} nape_skin_{z_nape_skin}={hb58}({round(lb58.y,4) if hb58 else None})", flush=True)
     if not hb58:
-        raise RuntimeError("NapeHairCheck FAILED: missing back-neck skin at z=1.58!")
+        raise RuntimeError(f"NapeHairCheck FAILED: missing back-neck skin at z={z_nape_skin}!")
 
-    sk_names = ["SK_Angel_Body", "SK_Angel_Hair", "SK_Angel_Coat", "SK_Angel_Shirt", "SK_Angel_Trousers", "SK_Angel_Boots"]
+    sk_names = ["SK_Angel_Body", "SK_Angel_Hair", "SK_Angel_Coat", "SK_Angel_Shirt", "SK_Angel_Shirt_Coatless", "SK_Angel_Trousers", "SK_Angel_Boots"]
     sm_names = ["SM_Angel_Prop_Sword", "SM_Angel_Pedestal"]
 
     # Validate 0 unweighted vertices, 0 broken custom split normals on hands, & outward face normals across all 6 SKs!
