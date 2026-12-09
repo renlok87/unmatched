@@ -384,19 +384,19 @@ def build_tailored_dress_shirt(
             )
             ease_torso += yoke_panel + back_pleat + dart + drape_b
 
-        # Tailored woven-cotton dress-shirt sleeves (athletic sculpted bicep & elbow creases, ZERO bloated rounded wetsuit shoulders!)
-        ease_sleeve = 0.0124
+        # Tailored athletic woven-cotton dress-shirt sleeves (masculine structured deltoid & muscular bicep/forearm fullness matching Angel's physique under the coat!)
+        ease_sleeve = 0.0155
         if is_arm_f > 1e-4:
             sh_p = sh_l if p.x >= 0 else sh_r
             el_p = el_l if p.x >= 0 else el_r
             wr_p = wr_l if p.x >= 0 else wr_r
             c_arm, s_arm, seg_d = _proj_arm_2seg(p, sh_p, el_p, wr_p)
-            delt_w = math.exp(-((s_arm - 0.12) / 0.15) ** 2)
+            delt_w = math.exp(-((s_arm - 0.12) / 0.16) ** 2)
             bic_w = math.exp(-((s_arm - 0.30) / 0.18) ** 2)
             el_w = math.exp(-((s_arm - 0.50) / 0.16) ** 2)
             wr_w = math.exp(-((s_arm - 0.78) / 0.11) ** 2)
-            sl_fold = 0.0046 * math.sin(s_arm * 56.0 + (1.0 if p.x >= 0 else -1.0) * 0.7) * el_w + 0.0028 * math.sin(s_arm * 82.0) * wr_w
-            ease_sleeve = 0.0118 + 0.0028 * delt_w + 0.0036 * bic_w + 0.0020 * math.sin(min(1.0, max(0.0, s_arm)) * math.pi) + sl_fold
+            sl_fold = 0.0052 * math.sin(s_arm * 56.0 + (1.0 if p.x >= 0 else -1.0) * 0.7) * el_w + 0.0032 * math.sin(s_arm * 82.0) * wr_w
+            ease_sleeve = 0.0150 + 0.0046 * delt_w + 0.0052 * bic_w + 0.0028 * math.sin(min(1.0, max(0.0, s_arm)) * math.pi) + sl_fold
 
         ease_final = ease_torso * (1.0 - is_arm_f) + ease_sleeve * is_arm_f
         p_out = p + n * ease_final
@@ -416,6 +416,16 @@ def build_tailored_dress_shirt(
             p_out.y += 0.011 * _smoothstep(neck_z - 0.105, neck_z - 0.015, p_out.z) * (1.0 - _smoothstep(0.050, 0.095, ax))
 
         v.co = p_out
+
+    # Bridge/flatten MPFB2 gluteal cleft across lower back shirttail (z < pelvis_z + 0.08, y > tgt_cy) -> ZERO vertical butt-seam crease in 04 left!
+    seat_y_ref = max((v.co.y for v in bm.verts if v.co.y > tgt_cy + 0.04 and 0.04 < abs(v.co.x) < 0.11 and abs(v.co.z - (pelvis_z - 0.02)) < 0.05), default=tgt_cy + 0.125)
+    for v in bm.verts:
+        if v.co.y > tgt_cy + 0.02 and abs(v.co.x) < 0.095 and v.co.z < pelvis_z + 0.075:
+            w_cleft = (1.0 - _smoothstep(0.025, 0.095, abs(v.co.x))) * _smoothstep(pelvis_z + 0.075, pelvis_z - 0.015, v.co.z)
+            # Smooth convex outer shirt drape spanning smoothly across seat instead of diving into gluteal cleft
+            tgt_y = seat_y_ref - 0.014 * ((abs(v.co.x) / 0.095) ** 2)
+            if v.co.y < tgt_y:
+                v.co.y = v.co.y * (1.0 - 0.92 * w_cleft) + tgt_y * (0.92 * w_cleft)
 
     # 10-pass volume-preserving Taubin fairing strictly across shoulder/trapezius/upper-deltoid arc (silky anatomical male shoulders, ZERO lumps or shelves!)
     bm.verts.ensure_lookup_table()
@@ -545,79 +555,79 @@ def build_tailored_dress_shirt(
                 g.smooth = True
 
     if not hybrid_back_mode:
-        # REAL 3D RAISED FRONT BUTTON PLACKET STRIP (3.0cm wide, 3.8mm proud!) + 7 SCULPTED RECESSED HORN BUTTONS!
+        # REAL 3D RAISED FRONT BUTTON PLACKET STRIP (3.3cm wide, 5.2mm proud!) + 7 HIGH-CONTRAST SCULPTED CHARCOAL HORN BUTTONS!
         # Sample exact front chest centerline surface from bm vertices!
-        pl_z0 = vneck_bot_z - 0.006
-        pl_z1 = pelvis_z - 0.072
+        pl_z0 = vneck_bot_z - 0.004
+        pl_z1 = pelvis_z - 0.074
         n_pl = 22
         pl_ctrs: List[Vector] = []
         pl_nrms: List[Vector] = []
         pl_tws: List[Vector] = []
         pl_hws: List[float] = []
-        front_vs = [v.co.copy() for v in bm.verts if v.co.y < tgt_cy - 0.02 and abs(v.co.x) < 0.045]
+        front_vs = [v.co.copy() for v in bm.verts if v.co.y < tgt_cy - 0.02 and abs(v.co.x) < 0.038]
         for ki in range(n_pl):
             tz = ki / float(n_pl - 1)
             zv = pl_z0 + (pl_z1 - pl_z0) * tz
-            near_y = [p.y for p in front_vs if abs(p.z - zv) < 0.022]
-            yv = min(near_y) if near_y else (tgt_cy - 0.115)
-            pl_ctrs.append(Vector((0.0, yv - 0.0005, zv)))
+            near_y = [p.y for p in front_vs if abs(p.z - zv) < 0.024]
+            yv = min(near_y) if near_y else (tgt_cy - 0.125)
+            pl_ctrs.append(Vector((0.0, yv - 0.0012, zv)))
             pl_nrms.append(Vector((0.0, -1.0, 0.0)))
             pl_tws.append(Vector((1.0, 0.0, 0.0)))
-            pl_hws.append(0.0155)
-        _add_solid_strip_ribbon(bm, pl_ctrs, pl_nrms, pl_tws, pl_hws, thick=0.0038, mat_idx=0, smooth=True)
+            pl_hws.append(0.0168)
+        _add_solid_strip_ribbon(bm, pl_ctrs, pl_nrms, pl_tws, pl_hws, thick=0.0052, mat_idx=0, smooth=True)
 
-        # 7 crisp sculpted pewter buttons seated squarely on the raised placket strip (readable at full-body & Marmoreal scale!)
+        # 7 crisp sculpted charcoal-horn buttons seated boldly on the raised placket strip (100% readable in 01 left & 06 top-right!)
         n_btns = 7
         for bi in range(n_btns):
             tb = (bi + 0.35) / float(n_btns)
             idx_f = tb * (n_pl - 1)
             i0 = min(n_pl - 2, int(idx_f))
             frac = idx_f - i0
-            bp = pl_ctrs[i0].lerp(pl_ctrs[i0 + 1], frac) + Vector((0.0, -0.0042, 0.0))
-            _add_sculpted_button(bm, bp, Vector((0.0, -1.0, 0.0)), radius=0.0068, thick=0.0028, mat_idx=1)
+            bp = pl_ctrs[i0].lerp(pl_ctrs[i0 + 1], frac) + Vector((0.0, -0.0054, 0.0))
+            _add_sculpted_button(bm, bp, Vector((0.0, -1.0, 0.0)), radius=0.0078, thick=0.0038, mat_idx=1)
 
-    # REAL 3D DOUBLE-THICK SCULPTED SPREAD DRESS-SHIRT COLLAR (sleek low tailored back fold — ZERO doughy turtleneck!)
-    # In hybrid_back_mode, sweep collar cleanly around BACK & SIDES ONLY (+12..+168 deg) so tripo_part_9 owns front spread collar with ZERO V-neck poke!
+    # REAL 3D DOUBLE-THICK SCULPTED SPREAD DRESS-SHIRT COLLAR (crisp turned lapels matching Classic's inner shirt in 01 left & sleek folded back in 04 left!)
     neck_vs = [v.co for v in body.data.vertices if abs(v.co.z - (neck_z + 0.012)) < 0.020 and abs(v.co.x) < 0.10]
     nk_cx = float(neck_override["nk_cx"]) if (neck_override and "nk_cx" in neck_override) else 0.0
     nk_cy = float(neck_override["nk_cy"]) if (neck_override and "nk_cy" in neck_override) else (0.5 * (min(p.y for p in neck_vs) + max(p.y for p in neck_vs)) if neck_vs else (tgt_cy - 0.012))
     nk_rx = float(neck_override["nk_rx"]) if (neck_override and "nk_rx" in neck_override) else (0.5 * (max(p.x for p in neck_vs) - min(p.x for p in neck_vs)) + (0.014 if hybrid_back_mode else 0.010) if neck_vs else 0.068)
     nk_ry = float(neck_override["nk_ry"]) if (neck_override and "nk_ry" in neck_override) else (0.5 * (max(p.y for p in neck_vs) - min(p.y for p in neck_vs)) + (0.015 if hybrid_back_mode else 0.010) if neck_vs else 0.072)
 
-    n_col_u = 28 if hybrid_back_mode else 44
-    # Sleek, crisp thin 2.4mm Savile Row 3D FOLDED TURN-DOWN SPREAD DRESS-SHIRT COLLAR (ZERO thick turtleneck ring in 04 left!)
+    n_col_u = 28 if hybrid_back_mode else 48
     col_rings: List[List[Vector]] = []
     prof_col = [
-        (0.000, -0.018),  # inner collar root sealed into shirt neck opening
-        (0.002,  0.015),  # sleek inner collar stand
-        (0.005,  0.034),  # crisp low-profile folded top crest
-        (0.011,  0.032),  # sharp folded turn
-        (0.025,  0.008),  # sleek outer folded dress-shirt leaf draping cleanly over back yoke!
-        (0.036, -0.014),  # sharp thin folded bottom collar edge
-        (0.033, -0.016),  # thin 2.4mm tailored cotton edge thickness (NO doughy turtleneck!)
-        (0.014,  0.006),  # clean underside shadow crease
+        (0.000, -0.020),  # inner collar root sealed into shirt neck opening
+        (0.003,  0.022),  # crisp tailored inner collar stand
+        (0.007,  0.044),  # sharp folded top crest (gives real open dress-shirt collar framing in 01 left!)
+        (0.015,  0.041),  # crisp folded turn
+        (0.032,  0.012),  # sculpted outer folded dress-shirt leaf draping over shoulder/chest
+        (0.044, -0.016),  # sharp folded collar point edge
+        (0.040, -0.018),  # thin 3.0mm tailored cotton thickness
+        (0.017,  0.008),  # deep shadow crease under collar leaf
     ]
     for ci in range(n_col_u):
-        u_t = ci / float(n_col_u - 1)  # 0 = right front point, 0.5 = center back (+90 deg), 1 = left front point
+        u_t = ci / float(n_col_u - 1)
         if hybrid_back_mode:
             ang = math.radians(12.0 + u_t * 156.0)
             end_w = 0.0
             taper_end = min(1.0, min(u_t, 1.0 - u_t) / 0.16)
         else:
-            ang = math.radians(-42.0 + u_t * 264.0)
-            # Front 32% on each side flares gracefully into crisp pointed Classic-matching spread collar points!
-            end_w = max(0.0, 1.0 - min(u_t, 1.0 - u_t) / 0.32)
+            ang = math.radians(-58.0 + u_t * 296.0)
+            # Front 36% on each side flares gracefully into crisp pointed Classic-matching spread dress-shirt collar lapels!
+            end_w = max(0.0, 1.0 - min(u_t, 1.0 - u_t) / 0.36)
             taper_end = 1.0
         cx_n = nk_cx + math.cos(ang) * nk_rx
         cy_n = nk_cy + math.sin(ang) * nk_ry
         out_dir = Vector((math.cos(ang), math.sin(ang), 0.0)).normalized()
+        # Keep back collar sleeker (0.82x height) while front collar points stand & flare crisply!
+        back_w = max(0.0, math.sin(ang))
         ring_c = []
         for idx_p, (dr, dz) in enumerate(prof_col):
             is_outer_leaf = idx_p in (4, 5, 6)
-            tip_drop = -0.048 * (end_w ** 1.08) if is_outer_leaf else (-0.014 * end_w if idx_p == 3 else 0.0)
-            tip_out = 0.026 * (end_w ** 1.00) if is_outer_leaf else (0.005 * end_w if idx_p == 3 else 0.0)
-            dr_s = dr * (0.55 + 0.45 * taper_end)
-            dz_s = dz * (0.65 + 0.35 * taper_end)
+            tip_drop = -0.062 * (end_w ** 1.05) if is_outer_leaf else (-0.018 * end_w if idx_p == 3 else 0.0)
+            tip_out = 0.042 * (end_w ** 0.96) if is_outer_leaf else (0.010 * end_w if idx_p == 3 else 0.0)
+            dr_s = dr * (0.55 + 0.45 * taper_end) * (1.0 - 0.14 * back_w)
+            dz_s = dz * (0.65 + 0.35 * taper_end) * (1.0 - 0.18 * back_w)
             pt = Vector((cx_n, cy_n, neck_z + 0.006 + dz_s + tip_drop)) + out_dir * (dr_s + tip_out)
             ring_c.append(pt)
         col_rings.append(ring_c)

@@ -253,12 +253,12 @@ def main():
         grp.append(sh_a)
         return grp
 
-    # Compact 5-miniature board formation keeping ALL 5 full minis, full stone plinths, heads & full un-foreshortened silver swords inside frame!
-    g1 = _spawn_board_unit("Board_Angel_Classic",  ( -96.0,  -10.0),  76.0, s1_cfg, anim_idle,  0.50)
+    # Compact 5-miniature board formation keeping ALL 5 full minis, full stone plinths, heads & broadswords angled crisply to catch 55-deg key light!
+    g1 = _spawn_board_unit("Board_Angel_Classic",  ( -96.0,  -10.0),  62.0, s1_cfg, anim_idle,  0.50)
     g2 = _spawn_board_unit("Board_Angel_Lunge",    (   8.0,  -40.0),  98.0, s1_cfg, anim_lunge, 0.333)
-    g3 = _spawn_board_unit("Board_Angel_Coatless", (  96.0,   -8.0), 104.0, s3_cfg, anim_idle,  0.50)
-    g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -52.0,   54.0),  78.0, s1_cfg, anim_death, 0.44, diss=0.52, dstyle=1.0)
-    g5 = _spawn_board_unit("Board_Angel_Angelus",  (  52.0,   52.0), 106.0, s2_cfg, anim_idle,  0.50)
+    g3 = _spawn_board_unit("Board_Angel_Coatless", (  96.0,   -8.0), 118.0, s3_cfg, anim_idle,  0.50)
+    g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -52.0,   54.0),  72.0, s1_cfg, anim_death, 0.44, diss=0.60, dstyle=1.0)
+    g5 = _spawn_board_unit("Board_Angel_Angelus",  (  52.0,   52.0), 120.0, s2_cfg, anim_idle,  0.50)
 
     # Clean -55 deg gameplay framing centered squarely on all 5 full miniatures (ZERO bottom-row cropping, ZERO clipped swords, ZERO stray edge ladders!)
     shots = [
