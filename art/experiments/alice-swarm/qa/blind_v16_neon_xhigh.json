@@ -1,0 +1,113 @@
+{
+  "auditor": "blind-critic-a-v16",
+  "model": "neon-xhigh",
+  "verdict": "FAIL",
+  "overall_score": 7.3,
+  "p0_count": 3,
+  "p1_count": 6,
+  "p2_count": 4,
+  "scores": {
+    "concept_silhouette_proportions": 7.8,
+    "face_skin_likeness": 5.6,
+    "hair_quality_360": 4.8,
+    "costume_pbr_materials": 7.4,
+    "weapons_grips_props": 8.6,
+    "poses_rig_expressions_vfx": 6.3,
+    "modularity_three_skins": 7.9,
+    "marmoreal_55deg_readability": 7.8,
+    "technical_hygiene": 9.2
+  },
+  "p0_blockers": [
+    {
+      "id": "P0-01",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 04_ue5_bare_back_360.png, 06_ue5_combat_poses_sheet.png, 08_ue5_360_turntable_sheet.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "issue": "Severe hair groom and card-topology failure across all close-up and 360 views: (1) a glaring dark vertical tear/hole artifact sits directly at the top-center crown parting with a hard bisected seam visible even from 55 deg on CapeOff (02, 03, 10 bottom-left); (2) on the bare head (03), an exposed dark crescent gap/inner-shell edge peeks out along the viewer-left upper temple and the forehead hairline cuts in stiff polygonal straight planes; (3) the front face-framing locks collapse into chunky knotted/twisted sausage clumps terminating in jagged, spiky, triangular paper-sawtooth alpha tips (02, 03); (4) the 360 back cascade (04, 08) is significantly too short compared to alice-back.png (stopping around the shoulder blades instead of cascading luxuriously over the mid-back capelet), shows stretched flat specular bands across the upper dome, and terminates in ragged splayed straw-like fringes.",
+      "fix": "Rebuild the hair card groom from a clean scalp base with feathered baby-hair hairline and parting transition cards to completely eliminate the crown hole, hard center seam, and bare-head temple gap. Replace the chunky twisted front clumps with multi-layered flowing S-wave strand cards featuring soft tapered alpha tips, extend the back cascade length and volume to match alice-back.png 1:1, and tune UE5 Hair/anisotropic sheen so crown highlights read as fine individual strands rather than a painted plastic dome."
+    },
+    {
+      "id": "P0-02",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png",
+      "issue": "Face skin shading, eyelashes, and 1:1 likeness fall well below commercial AA+/AAA standards (neutral_face_front.png): cheeks, nose, chin, and jawline exhibit muddy, ashy/greyish-brown mottling that reads like dirt, bruising, or clay rather than warm luminous translucent SSS human skin, contrasting harshly against a flat pale matte forehead; upper eyelashes render as sparse, jagged, pixelated dark dot clumps (03) while eyebrows read as faint blurry painted patches; lips have a harsh dark outline with an overly glossy wet blob on the lower lip; facial structure misses 1:1 likeness with a wider/heavier jaw and blunter nose tip than neutral_face_front.png.",
+      "fix": "Re-author 4K face albedo, cavity, roughness, and SSS thickness maps directly against neutral_face_front.png to establish warm peach-ivory translucent skin with subtle micro-pores, clean blush transitions, and a properly calibrated UE5 SubsurfaceProfile without grey AO darkening. Refine the head sculpt to match neutral_face_front.png's delicate jawline, nose bridge/tip, and eye scale, and replace the pixelated lash alpha and blurry brows with crisp layered strand cards."
+    },
+    {
+      "id": "P0-03",
+      "sheet": "06_ue5_combat_poses_sheet.png",
+      "issue": "ARKit facial expressions fail macro inspection on the bottom expression strip: in ARKit 5 (Hit - Pain Wince), half-closed eyelids (eyeBlink 0.62) look uncanny and zombie-like as the upper eyelashes vanish/clip into pale waxy lids while stiff front hair locks crunch/clip into the capelet collar; in ARKit 3 (Lunge - Battle Cry), jawOpen (0.5) exposes a dark, empty, toothless mouth void with soft mushy brow/nose deformation and the left third of the face is sliced off by the render frame; ARKit 7 (DeathSettle) is omitted from the macro expression strip.",
+      "fix": "Synchronize SK_Alice_Eyelashes and SK_Alice_EyeEdge blink morph targets vertex-for-vertex with SK_Alice_Body upper eyelid closure so lashes sweep cleanly downward without clipping or vanishing. Add modeled/shaded upper and lower teeth, gums, and oral cavity interior behind the lips so jawOpen expressions read naturally, sharpen battle-cry/wince/smile morph sculpts, fix ARKit 3 macro framing, and include ARKit 7 (DeathSettle) in the expression strip."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-01",
+      "sheet": "06_ue5_combat_poses_sheet.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "issue": "Combat pose choreography is stiff/unconvincing on multiple key clips: 7. DeathSettle leaves Alice standing upright on both feet with the heavy steel Vorpal Blade floating rigidly straight out sideways horizontally (90 deg) defying gravity and her left arm stuck out like an A-pose; 3. LungeAttack aims the blade almost vertically skyward instead of executing a forward lunge thrust and perches her front boot precariously on the beveled inner lip of the top plinth tier (visible in 06 and 10 top-right); 2. WalkCycle tucks the sword awkwardly across her abdomen/right hip right over the scabbard throat; 4. Block and 6. Victory have stiff, cramped left-arm posing.",
+      "fix": "Re-pose DeathSettle into a grounded defeated kneel/collapse (or believable slumped stance with the sword hanging downward/resting on the plinth rather than floating horizontally); re-pose LungeAttack into an assertive forward thrust with the front boot planted cleanly inside the flat upper plinth plane; open up WalkCycle, Block, and Victory silhouettes for clear combat readability and clean blade-to-scabbard separation."
+    },
+    {
+      "id": "P1-02",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 04_ue5_bare_back_360.png, 05_ue5_weapons_grips_macro.png",
+      "issue": "Puff sleeve cuffs are thick, chunky, solid cylindrical bands with faint low-contrast embossed ovals instead of the delicate, flared, scalloped eyelet lace trim shown in alice-front/side/back.png.",
+      "fix": "Rebuild the sleeve lace cuffs with flared scalloped silhouette geometry and crisp alpha-cutout or high-resolution normal/opacity eyelet lace detail."
+    },
+    {
+      "id": "P1-03",
+      "sheet": "01_ue5_three_skins_lineup.png, 02_ue5_main_face_helmet_macro.png, 08_ue5_360_turntable_sheet.png",
+      "issue": "Navy capelet gold hem embroidery reads as loose, sketchy, tangled gold squiggle lines (02) rather than the crisp scalloped filigree lace embroidery of alice-front.png, and the navy velvet shader crushes to near-solid black in rear/shadow views (01, 08 180 deg) losing fold readability and velvet sheen.",
+      "fix": "Author crisp 4K scalloped gold filigree embroidery maps with metallic/roughness contrast along a cleanly shaped scalloped hem, and add UE5 Cloth/velvet grazing fuzz sheen so the navy capelet retains deep rich velvet separation across all 360 deg lighting angles."
+    },
+    {
+      "id": "P1-04",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 04_ue5_bare_back_360.png, 05_ue5_weapons_grips_macro.png",
+      "issue": "Cream apron bib, ruffles, back bow, and bare-back lacing read flat and synthetic up close: apron cloth lacks cotton weave micro-texture (02, 03, 05); the bib omits the gathered top neckline ruffle shown in alice-front.png (03) while side ruffles look like coarse wavy clay strips; the back apron bow (04, 08) looks like stiff matte cardboard lacking plush folds and edge topstitching; bare-back corset lacing (04) looks like flat painted dark X-lines with no 3D cords or eyelets.",
+      "fix": "Add fine woven cotton normal/roughness micro-detail to the apron and bow, restore the gathered top bib ruffle and fine side pleats, sculpt fuller fabric folds with stitched edges on the back bow, and replace flat back lacing with 3D crossed laces and brass eyelets."
+    },
+    {
+      "id": "P1-05",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 06_ue5_combat_poses_sheet.png",
+      "issue": "Minor fit/seam defects on modular head/neck junctions: on CapeOff (03), tiny dark void triangles show inside the left and right corners of the white neck collar and a boxy scalloped white bib flange protrudes oddly under the neckband; on 02 and 06 (ARKit 3/4), the black headband flares slightly past the temple silhouette and shows a thin bright gap along the side crown.",
+      "fix": "Close the inner collar lining tightly around the neck, refine the collar silhouette to match alice-front.png's clean pleated high collar, and conform the headband cleanly to the rebuilt hair volume with subtle satin roughness variation so bow folds read clearly."
+    },
+    {
+      "id": "P1-06",
+      "sheet": "01_ue5_three_skins_lineup.png, 04_ue5_bare_back_360.png, 05_ue5_weapons_grips_macro.png, 08_ue5_360_turntable_sheet.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "issue": "Secondary PBR material mismatches vs concept: boots read overly bright warm reddish/orange-brown and uniformly satin-plastic (01, 10) with blocky stacked heels (04) instead of sleek dark espresso worn leather; arm and hand skin (04, 05, 10) appears slightly chalky/grey-clay under both studio and Marmoreal lighting with minimal knuckle/fingernail nuance; apron skirt spade embroidery (01, 08) reads dark olive-brown rather than luminous gold thread and lacks the crisp thin framed border rule.",
+      "fix": "Shift boot albedo to deep dark espresso brown with toe/crease wear roughness breakup and cleaner heel taper; warm up shared body/hand SSS and roughness maps with subtle knuckle redness and fingernail detail; increase metallic gold luster on apron embroidery and restore its fine framed border."
+    }
+  ],
+  "p2_notes": [
+    {
+      "id": "P2-01",
+      "sheet": "05_ue5_weapons_grips_macro.png, 01_ue5_three_skins_lineup.png",
+      "issue": "Vorpal Blade crossguard quillons and central escutcheon are slightly chunkier and brighter yellow-gold than alice-front.png's sleeker antique muted bronze-gold, and the cobalt glass vial reads slightly milky/opaque rather than jewel-clear refractive glass with a crisp internal liquid meniscus.",
+      "fix": "Slightly temper crossguard gold saturation toward antique brass and refine glass refraction/fresnel contrast on the cobalt vial."
+    },
+    {
+      "id": "P2-02",
+      "sheet": "04_ue5_bare_back_360.png, 05_ue5_weapons_grips_macro.png",
+      "issue": "A thin bright cyan-blue horizontal stripe directly above the navy-and-gold skirt hem border looks slightly synthetic compared to the seamless cornflower-blue skirt pleats of alice-front/back.png.",
+      "fix": "Blend the transition band cleanly into the main cornflower-blue dress albedo so the navy embroidered trim meets the dress naturally."
+    },
+    {
+      "id": "P2-03",
+      "sheet": "07_ue5_cpd_hittint_dissolve.png",
+      "issue": "On the Ash Dissolve figure (right), Alice's viewer-right front hair lock near the shoulder appears anomalously darkened/charred compared to the baseline left figure.",
+      "fix": "Verify world/object-space dissolve height mask and char-band falloff so upper hair cards are unaffected at 0.38 dissolve progress."
+    },
+    {
+      "id": "P2-04",
+      "sheet": "ue5_import_audit.json",
+      "issue": "99 textures all set to never_stream=true and vt_disabled=true meets the strict lock checklist but carries a high per-hero VRAM footprint; the 69-bone rig lacks secondary hair/capelet helper bones to prevent stiff collisions in recoil/death poses; composite sheets 05, 06, 08, 09, 10 are not explicitly enumerated in the JSON renders manifest.",
+      "fix": "Consolidate ORM channel packing/atlasing across modular garment materials where feasible, consider minimal helper bones for front hair tendrils in extreme poses, and log all 10 final composite sheets in ue5_import_audit.json."
+    }
+  ],
+  "strengths": [
+    "Vorpal Blade, 5-finger grip contact, riveted leather scabbard, and hip-mounted cobalt vial + brass skeleton key (05) hit genuine commercial AA+/AAA hard-surface and attachment quality with zero floating gaps or ugly clipping.",
+    "Antique brass pocket watch clasp with Roman-numeral dial, hands, chains, and floral pins (02) is exceptionally crisp and faithful to the concept.",
+    "CPD HitTint and Ash Dissolve VFX (07, 09, 10) are outstanding — cleanly synchronized across skeletal modules and attached props (including scabbard) with glowing ember cut-off, soot transition, floating ash particles, and plinth bounce light.",
+    "Three-skin modularity (WonderlandClassic, JabberwockDark, CapeOff) is genuinely distinct and well-architected; JabberwockDark's coordinated silver/crimson/obsidian/ruby palette is a standout alternate skin, and CapeOff has a complete 360 modeled bare back with zero missing geometry.",
+    "Wide 55 deg Marmoreal board readability (09) is strong — silhouette, palette contrast, plinth centering, and grounding read immediately at gameplay distance.",
+    "Technical hygiene in ue5_import_audit.json passes every hard gate cleanly: LOD0 locked on all 11 modular meshes, 92,586 / 78,010 tris (<= 95K), 0.0 cm readback error on all 3 sockets, 14 ARKit morph curves across all 7 clips, never_stream=true, and vt_disabled=true."
+  ],
+  "summary": "Alice (ASSET-ALICE-001) already achieves commercial AA+/AAA quality in technical UE 5.9 hygiene (9.2), weapons/grips/props (8.6), pocket watch hero detail, CPD HitTint/Ash Dissolve VFX, three-skin modularity (especially JabberwockDark), and wide-angle Marmoreal tabletop silhouette readability. However, the asset FAILS blind commercial AA+/AAA acceptance (overall 7.3, 3 P0 blockers) due to severe close-up character-art defects that immediately break inspection quality: (1) a visibly broken hair groom with a dark crown parting hole/seam, bare-head temple gap, chunky twisted front locks with jagged paper-sawtooth tips, and truncated choppy back hair (4.8); (2) mottled greyish/ashy clay-like face skin shading, jagged pixelated eyelashes, and missed facial likeness to neutral_face_front.png (5.6); and (3) broken ARKit facial deformations on sheet 06 (zombie-like lash-less blink in HitReact and dark empty toothless mouth void in Lunge Battle Cry), alongside P1 combat-pose polish gaps (standing upright DeathSettle with a gravity-defying horizontal sword, vertical LungeAttack with rim-perched front boot) and chunky sleeve cuffs / sketchy capelet trim / flat apron details. Fixing the 3 P0 head/hair/ARKit blockers and top P1 pose/garment items will push this figure solidly past 8.5."
+}

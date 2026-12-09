@@ -1,0 +1,106 @@
+{
+  "auditor": "blind-critic-b-v14",
+  "model": "blind-independent-art-director",
+  "verdict": "FAIL",
+  "overall_score": 8.1,
+  "p0_count": 2,
+  "p1_count": 6,
+  "p2_count": 4,
+  "scores": {
+    "concept_silhouette_proportions": 8.2,
+    "face_skin_likeness": 7.1,
+    "hair_quality_360": 6.0,
+    "costume_pbr_materials": 8.5,
+    "weapons_grips_props": 9.1,
+    "poses_rig_expressions_vfx": 7.7,
+    "modularity_three_skins": 8.8,
+    "marmoreal_55deg_readability": 8.1,
+    "technical_hygiene": 9.4
+  },
+  "p0_blockers": [
+    {
+      "id": "P0-01",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 04_ue5_bare_back_360.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "issue": "Hair fails AA+/AAA strand-card and 360 silhouette standards at both macro and 55-deg tabletop 2x crop scales. In 02 and 03, the crown reads as a solid, smooth pale-yellow helmet cap with a razor-sharp unfeathered hairline arc across the forehead and only a tiny blurry smudge instead of a realistic center parting; the two front chest locks hang as flat, straight, sawtooth-tipped ribbon strips with uneven blotchy specular spots rather than the soft, voluminous golden waves framing the cheeks and shoulders in alice-front.png and neutral_face_front.png. In 04 and 08, the upper back of the head is a smooth dome transitioning abruptly into overly glossy lower curls. Crucially, in all four 2x Marmoreal board crops (10), a stray golden hair lump protrudes horizontally from the right side of the head (viewer's right, near her left temple/ear), and in Lunge (10 top-right) the back hair block splits rigidly away from the front locks.",
+      "fix": "Re-author the upper crown, hairline, and front framing locks on SK_Alice_HairBare with multi-layered alpha-feathered strand cards, a recessed center-part seam, and delicate baby-hair transition strips along the forehead; add fuller soft S-wave curls framing the temples/cheeks matching alice-front.png; remove or tuck the stray protruding lock on the character's left temple/neck visible at 55 deg; calibrate albedo toward warm honey-blonde with consistent anisotropic strand roughness; and smooth neck/chest hair skinning weights (or add secondary hair bones) so Lunge twists do not split the hair silhouette."
+    },
+    {
+      "id": "P0-02",
+      "sheet": "07_ue5_cpd_hittint_dissolve.png",
+      "issue": "Premature hair-strand blackening/char corruption under Ash Dissolve CPD (07 rightmost figure). While the active fiery ember dissolve plane is correctly at mid-skirt height (0.38) and the rest of the upper body, face, and viewer's-left hair lock remain intact, Alice's left front hair strand (viewer's right, beside her cheek and over the navy capelet) turns almost completely pitch-black with fragmented dark streaks. In the adjacent HitTint figure (07 middle), the same strand also responds unevenly with an overly saturated orange-red streak.",
+      "fix": "Audit SK_Alice_HairBare UV/normal orientation, material slot assignments, and CPD 12/13/14 (HitTint and Ash Dissolve) shader graph in UE 5.9 so both front hair locks evaluate world-space Z dissolve thresholds and HitTint fresnel/emissive uniformly without premature charring, normal-flip darkening, or alpha corruption above the dissolve plane."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-01",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png",
+      "issue": "Facial skin midtone shadows along the jawline, cheeks, chin, and nostrils appear greyed/mottled with heavy reddish-brown darkening in the upper eye sockets, aging the face and losing the luminous porcelain-peach SSS warmth of neutral_face_front.png.",
+      "fix": "Warm up the skin subsurface profile, clean/lift muddy grey AO/cavity darkening around jaw, nasolabial area, and nostrils, and soften the upper-lid reddish-brown shadow albedo."
+    },
+    {
+      "id": "P1-02",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png",
+      "issue": "Lower eyelashes render as sparse dark dots/stipples beneath the eyes (alpha-mask aliasing / smudged-mascara look) in macro close-ups.",
+      "fix": "Refine SK_Alice_Eyelashes lower lash opacity mask with finer tapered strand alpha and smoother mip/TAA transitions."
+    },
+    {
+      "id": "P1-03",
+      "sheet": "01_ue5_three_skins_lineup.png, 02_ue5_main_face_helmet_macro.png, 05_ue5_weapons_grips_macro.png, 08_ue5_360_turntable_sheet.png",
+      "issue": "Navy capelet shoulders flare out stiffly/horizontally instead of draping softly over the puffed sleeves (alice-front.png), capelet hem embroidery is simplified to wavy parallel gold lines rather than ornate scalloped filigree, and sleeve cuffs read as thick solid banded cloth rather than delicate ruffled cream lace.",
+      "fix": "Relax capelet shoulder silhouette to hug the sleeve curve, upgrade capelet gold border texture/normal to match the concept's scalloped lace filigree, and add finer ruffled lace edge detail to sleeve cuffs."
+    },
+    {
+      "id": "P1-04",
+      "sheet": "01_ue5_three_skins_lineup.png, 02_ue5_main_face_helmet_macro.png",
+      "issue": "Black headband sits slightly too far back on the crown in front macro view (02), reading mainly as a thin dark rim outline behind the hair silhouette rather than crossing clearly over the top hair behind the bangs as in alice-front.png.",
+      "fix": "Shift SK_Alice_HeadbandBow slightly forward along the crown arc so the band reads cleanly across the top hair in front view while preserving bow placement."
+    },
+    {
+      "id": "P1-05",
+      "sheet": "06_ue5_combat_poses_sheet.png",
+      "issue": "In 7. DeathSettle, the Vorpal sword hilt/blade crosses tightly into/overlaps the scabbard area on the right hip; in 3. LungeAttack, the left off-hand arm hangs stiffly straight down instead of dynamically counter-balancing the forward thrust.",
+      "fix": "Add slight outward wrist/arm clearance from the scabbard in Anim_Alice_DeathSettle and pose the left arm back/outward for stronger dynamic counter-balance in Anim_Alice_LungeAttack."
+    },
+    {
+      "id": "P1-06",
+      "sheet": "06_ue5_combat_poses_sheet.png, ue5_import_audit.json",
+      "issue": "No dedicated head-macro expression contact sheet is included to visually verify the 14 ARKit morph curves (eye closure, lip seal, sneer, smile) up close across all 7 combat animations.",
+      "fix": "Add a 7-pose facial expression macro strip to the UE5 render pack to verify morph deformation quality at close range."
+    }
+  ],
+  "p2_notes": [
+    {
+      "id": "P2-01",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 05_ue5_weapons_grips_macro.png",
+      "issue": "Upper cream apron bib reads smoother/flatter than the finely woven blue cotton skirt (05), and in CapeOff (03) the flat white scalloped collar tab below the pleated neck ruffle looks slightly pasted-on.",
+      "fix": "Increase subtle cotton weave normal/roughness variation on the apron bib and add slight bevel/edge-shadow thickness to the lower collar tab."
+    },
+    {
+      "id": "P2-02",
+      "sheet": "05_ue5_weapons_grips_macro.png",
+      "issue": "Thin bright-blue highlight/UV seam strip appears along the crease immediately above the dark navy embroidered border band on the blue skirt (05 bottom-right).",
+      "fix": "Clean the normal/roughness transition along the skirt hem seam above the navy trim."
+    },
+    {
+      "id": "P2-03",
+      "sheet": "09_marmoreal_board_55deg_wide.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "issue": "Vorpal blade steel edge partially loses contrast against bright pale-grey/white Marmoreal stone tiles when angled edge-on in Lunge (09 left miniature).",
+      "fix": "Slightly boost bevel specular/edge highlight contrast on the blade steel for stronger gameplay readability over bright board tiles."
+    },
+    {
+      "id": "P2-04",
+      "sheet": "ue5_import_audit.json",
+      "issue": "99 non-streaming textures is relatively heavy for a single hero miniature, and 69 bones omits dedicated secondary hair/capelet deformation bones.",
+      "fix": "Audit for redundant or unpackable texture maps (ORM packing) and consider adding 4-6 secondary hair/capelet bones to improve motion quality during combat twists."
+    }
+  ],
+  "strengths": [
+    "Vorpal Blade (05) is commercial AAA weapon quality: sharp beveled steel, deeply engraved ornate fuller, antique brass scrolled crossguard with central medallion, leather-wrapped hilt, and clean 5-finger articulated grip with solid contact and zero clipping.",
+    "Hero costume props and PBR differentiation (02, 05) are standout: readable Roman-numeral antique brass pocket watch clasp with floral rosettes and chain, translucent cobalt glass vial with cork stopper and brass skeleton key, crisp woven blue cotton skirt, velvety navy capelet, and stitched brown leather belt/scabbard/boots.",
+    "Modularity and 3-skin system (01, 03, 04) are well executed: WonderlandClassic, JabberwockDark (cohesive crimson/indigo/black/silver/ruby-vial alt skin), and CapeOff with clean 360-deg bare shoulders/back featuring bodice buttons and corset lacing.",
+    "Tabletop readability and plinth grounding on the real Marmoreal board (09, 10) are strong: iconic Alice silhouette and palette pop cleanly at 55 deg, all 7 combat poses stay centered on the plinth without boot overhang (06), and the fiery Ash Dissolve ember edge + plinth glow reads clearly at gameplay scale.",
+    "UE 5.9 technical hygiene (ue5_import_audit.json) is exemplary: all 11 skeletal meshes LOD0-locked, 90,424 hero / 75,848 CapeOff tris within 95K budget, 0.0 cm socket readback error across all 3 sockets, 14 ARKit morphs wired to all 7 animations, head/body skin parity locked, and all 99 textures non-streaming and non-VT."
+  ],
+  "summary": "Overall score 8.1/10, but VERDICT: FAIL due to 2 P0 blockers concentrated in hair authoring and hair VFX shader behavior. The asset already hits commercial AA+/AAA quality in weapons/grips (9.1), technical hygiene (9.4), 3-skin modularity (8.8), costume PBR materials (8.5), silhouette fidelity (8.2), and Marmoreal 55-deg tabletop readability (8.1). However, macro close-ups (02, 03), 2x Marmoreal board crops (10), and the Ash Dissolve sheet (07) expose two ship-blocking hair defects: (P0-01) a solid helmet-like crown shell with an unfeathered hairline cutoff, flat jagged front ribbon strips, a stray protruding golden lump on the right side of the head visible in all four 2x tabletop crops, and rigid hair splitting in Lunge; and (P0-02) premature blackening/char corruption of Alice's left front hair strand (viewer's right) during Ash Dissolve 0.38 while the dissolve plane is still at mid-skirt. Fixing these two P0 hair issues—alongside warming facial SSS shadow tones and cleaning lower-eyelash aliasing (P1-01/P1-02)—will bring ASSET-ALICE-001 squarely into commercial AA+/AAA PASS territory."
+}

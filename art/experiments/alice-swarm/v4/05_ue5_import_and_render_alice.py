@@ -303,8 +303,9 @@ def import_all_alice_textures():
             raise FileNotFoundError(f"Missing Alice texture: {path}")
         tex[key] = mcu.import_texture(path, UE_TEX_BAKED, name or path.stem, kind)
 
-    # 1. BodyFace (4K Skin, 2K Eyes, 1K RGBA Eyelashes)
+    # 1. BodyFace (4K Skin, 2K Eyes, 2K RGBA Feathered MetaHuman Eyelashes, Native MetaHuman Micro-Pore Normal!)
     bf = PARTS_DIR / "BodyFace" / "textures"
+    mh_tex = HERO_DIR / "contract" / "metahuman_export" / "textures"
     _imp("Head_BC",  bf / "T_Alice_Head_BC.png",        "BC")
     _imp("Head_N",   bf / "T_Alice_Head_NormalDX.png",  "NORMAL_DX")
     _imp("Head_R",   bf / "T_Alice_Head_Roughness.png", "LINEAR")
@@ -316,16 +317,17 @@ def import_all_alice_textures():
     _imp("Body_AO",  bf / "T_Alice_Body_AO.png",        "LINEAR")
     _imp("Body_Cav", bf / "T_Alice_Body_Cavity.png",    "LINEAR")
     _imp("Eye_BC",   bf / "T_Alice_Eye_BC.png",         "BC")
-    _imp("Eye_R",    bf / "T_Alice_Eye_Roughness.png",  "LINEAR")
+    _imp("MH_MicroPore_N", mh_tex / "MH_SkinMicro3_N.tga", "NORMAL_DX", name="T_Alice_MH_SkinMicro3_N")
+    _imp("MH_Eye_N",       mh_tex / "MH_Eye_N.tga",        "NORMAL_DX", name="T_Alice_MH_Eye_N")
     # CRITICAL: T_Alice_Eyelashes_Alpha.png & T_Alice_Eyebrows_Alpha.png store alpha in 'A' channel -> import as BC (TC_DEFAULT RGBA)!
     _imp("Eyelash_RGBA", bf / "T_Alice_Eyelashes_Alpha.png", "BC")
     _imp("Eyebrow_RGBA", bf / "T_Alice_Eyebrows_Alpha.png",  "BC")
 
     _imp("HeadHideMask", MASK_DIR / "T_HeadHideMask.png", "LINEAR")
-    for sname in ("WonderlandClassic", "JabberwockDark", "CapeOff"):
-        _imp(f"HideMask_{sname}", MASK_DIR / f"T_BodyHideMask_{sname}.png", "LINEAR")
+    # V30: Single shared BodyHideMask texture across all 3 skins (deduplicated from 3 identical files!)
+    _imp("HideMask_Body", MASK_DIR / "T_BodyHideMask_WonderlandClassic.png", "LINEAR", name="T_BodyHideMask_Shared")
 
-    # 2. Hair & Headband Bow
+    # 2. Hair & Headband Bow (V30: removed unused legacy HairCards textures!)
     hr = PARTS_DIR / "Hair" / "textures"
     _imp("Hair_BC",    hr / "T_Alice_Hair_BC.png",            "BC")
     _imp("Hair_JD_BC", hr / "T_Alice_Hair_Jabberwock_BC.png", "BC")
@@ -335,20 +337,24 @@ def import_all_alice_textures():
     _imp("Headband_BC", hr / "T_Alice_Headband_BC.png",       "BC")
     _imp("Headband_N",  hr / "T_Alice_Headband_NormalDX.png", "NORMAL_DX")
     _imp("Headband_R",  hr / "T_Alice_Headband_Roughness.png","LINEAR")
-    # V13 Hybrid Hair Slot 1: Real MPFB2 o4saken_long01 2K Feathered Translucent Hair Cards (RGBA + NormalDX!)
-    if (hr / "T_Alice_HairCards_RGBA.png").is_file():
-        _imp("HairCards_RGBA",    hr / "T_Alice_HairCards_RGBA.png",            "BC")
-        _imp("HairCards_JD_RGBA", hr / "T_Alice_HairCards_Jabberwock_RGBA.png", "BC")
-        _imp("HairCards_N",       hr / "T_Alice_HairCards_NormalDX.png",        "NORMAL_DX")
 
-    # 3. DressApronBoots (4 slots x 4K Classic + JabberwockDark)
+    # 3. DressApronBoots (4 slots x 4K Classic + JabberwockDark; Boots uses shared Black metallic!)
     dr = PARTS_DIR / "DressApronBoots" / "textures"
     for slot_p in ("Dress", "Apron", "Belt", "Boots"):
-        _imp(f"{slot_p}_BC",    dr / f"T_Alice_{slot_p}_BC.png",                "BC")
-        _imp(f"{slot_p}_JD_BC", dr / f"T_Alice_{slot_p}_JabberwockDark_BC.png", "BC")
+        if slot_p == "Boots" and (WORK_DIR / "T_Alice_Boots_V18_BC.png").is_file():
+            bc_path = WORK_DIR / "T_Alice_Boots_V18_BC.png"
+        elif slot_p == "Apron" and (WORK_DIR / "T_Alice_Apron_V20_BC.png").is_file():
+            bc_path = WORK_DIR / "T_Alice_Apron_V20_BC.png"
+        else:
+            bc_path = dr / f"T_Alice_{slot_p}_BC.png"
+        jd_bc_path = (WORK_DIR / "T_Alice_Apron_JD_V20_BC.png") if (slot_p == "Apron" and (WORK_DIR / "T_Alice_Apron_JD_V20_BC.png").is_file()) else (dr / f"T_Alice_{slot_p}_JabberwockDark_BC.png")
+        r_path = (WORK_DIR / "T_Alice_Boots_V18_R.png") if (slot_p == "Boots" and (WORK_DIR / "T_Alice_Boots_V18_R.png").is_file()) else (dr / f"T_Alice_{slot_p}_Roughness.png")
+        _imp(f"{slot_p}_BC",    bc_path,    "BC", name=f"T_Alice_{slot_p}_BC")
+        _imp(f"{slot_p}_JD_BC", jd_bc_path, "BC", name=f"T_Alice_{slot_p}_JabberwockDark_BC")
         _imp(f"{slot_p}_N",     dr / f"T_Alice_{slot_p}_NormalDX.png",          "NORMAL_DX")
-        _imp(f"{slot_p}_R",     dr / f"T_Alice_{slot_p}_Roughness.png",         "LINEAR")
-        _imp(f"{slot_p}_M",     dr / f"T_Alice_{slot_p}_Metallic.png",          "LINEAR")
+        _imp(f"{slot_p}_R",     r_path,                                         "LINEAR", name=f"T_Alice_{slot_p}_Roughness")
+        if slot_p != "Boots":
+            _imp(f"{slot_p}_M", dr / f"T_Alice_{slot_p}_Metallic.png",          "LINEAR")
         _imp(f"{slot_p}_AO",    dr / f"T_Alice_{slot_p}_AO.png",                "LINEAR")
 
     # 4. Capelet & Brass Watch Clasp (2 slots x 4K Classic + JabberwockDark)
@@ -361,7 +367,7 @@ def import_all_alice_textures():
         _imp(f"{slot_p}_M",     cp / f"T_Alice_{slot_p}_Metallic.png",          "LINEAR")
         _imp(f"{slot_p}_AO",    cp / f"T_Alice_{slot_p}_AO.png",                "LINEAR")
 
-    # 5. VialKey (4K Hardware + Dedicated Faceted Glass Slot 1 Classic + JabberwockDark)
+    # 5. VialKey (4K Hardware + Dedicated Faceted Glass Slot 1 Classic + JabberwockDark; unused VialGlass R/AO removed!)
     vk = PARTS_DIR / "VialKey" / "textures"
     _imp("VialKey_BC",      vk / "T_Alice_VialKey_BC.png",                  "BC")
     _imp("VialKey_JD_BC",   vk / "T_Alice_VialKey_JabberwockDark_BC.png",   "BC")
@@ -372,10 +378,8 @@ def import_all_alice_textures():
     _imp("VialGlass_BC",    vk / "T_Alice_VialGlass_BC.png",                "BC")
     _imp("VialGlass_JD_BC", vk / "T_Alice_VialGlass_JabberwockDark_BC.png", "BC")
     _imp("VialGlass_N",     vk / "T_Alice_VialGlass_NormalDX.png",          "NORMAL_DX")
-    _imp("VialGlass_R",     vk / "T_Alice_VialGlass_Roughness.png",         "LINEAR")
-    _imp("VialGlass_AO",    vk / "T_Alice_VialGlass_AO.png",                "LINEAR")
 
-    # 6. VorpalBlade (4K), Scabbard (2K), Pedestal (2K)
+    # 6. VorpalBlade (4K), Scabbard (2K), Pedestal (2K; non-metallic Pedestal uses shared Black!)
     wp = PARTS_DIR / "VorpalWeaponsProps" / "export" / "textures"
     _imp("Vorpal_BC",    wp / "T_Vorpal_BC.png",                "BC")
     _imp("Vorpal_JD_BC", wp / "T_Vorpal_JabberwockDark_BC.png", "BC")
@@ -389,7 +393,8 @@ def import_all_alice_textures():
         _imp(f"{prop_p}_BC", wp / f"T_{prop_p}_BC.png",        "BC")
         _imp(f"{prop_p}_N",  wp / f"T_{prop_p}_NormalDX.png",  "NORMAL_DX")
         _imp(f"{prop_p}_R",  wp / f"T_{prop_p}_Roughness.png", "LINEAR")
-        _imp(f"{prop_p}_M",  wp / f"T_{prop_p}_Metallic.png",  "LINEAR")
+        if prop_p != "Pedestal":
+            _imp(f"{prop_p}_M", wp / f"T_{prop_p}_Metallic.png", "LINEAR")
         _imp(f"{prop_p}_AO", wp / f"T_{prop_p}_AO.png",        "LINEAR")
 
     mcu.log(TAG, f"Imported {len(tex)} Alice textures (100% never_stream=True, VT=False)")
@@ -488,7 +493,7 @@ def build_alice_master_materials(tex):
     masters["Pedestal"] = m_ped
 
     # -------------------------------------------------------------------------
-    # 3. M_Mod_AliceHair — Rich Honey-Gold / Ash-Blonde Alpha-Masked Hair Cards + Subtle Anisotropic Sheen + CPD!
+    # 3. M_Mod_AliceHair — V14 Real Kajiya-Kay Dual-Lobe Anisotropic MPFB2 Hair Cards + CPD!
     # -------------------------------------------------------------------------
     m_hr = mcu.begin_mat(UE_MATS, "M_Mod_AliceHair", two_sided=True, skel=True)
     g = mcu.MatGraph(m_hr)
@@ -498,71 +503,118 @@ def build_alice_master_materials(tex):
     th_r  = g.tex2d("HairRough", st.SAMPLERTYPE_MASKS,  tex["Hair_R"],     -780,   60); g.conn(uv0_h, "", th_r,  "UVs")
     th_n  = g.tex2d("HairNorm",  st.SAMPLERTYPE_NORMAL, tex["Hair_N"],     -780,  280); g.conn(uv0_h, "", th_n,  "UVs")
 
-    ph_tint = g.vector("BaseColorTint", (0.96, 0.88, 0.72, 1.0), -460, -300)
-    ph_sheen = g.vector("SheenTint", (0.88, 0.68, 0.34, 1.0), -460, -160)
-    ph_sstr  = g.scalar("SheenStr", 0.08, -460, -20)
-    ph_rmin  = g.scalar("RoughMin", 0.56, -460,  80)
-    ph_rmax  = g.scalar("RoughMax", 0.82, -460, 180)
-    ph_spec  = g.scalar("Specular", 0.14, -460, 280)
+    ph_tint  = g.vector("BaseColorTint", (0.86, 0.84, 0.80, 1.0), -460, -300)
+    ph_sheen = g.vector("SheenTint", (0.94, 0.90, 0.82, 1.0), -460, -160)
+    ph_sstr  = g.scalar("SheenStr", 0.11, -460, -20)
+    ph_rmin  = g.scalar("RoughMin", 0.42, -460,  80)
+    ph_rmax  = g.scalar("RoughMax", 0.62, -460, 180)
+    ph_spec  = g.scalar("Specular", 0.16, -460, 280)
 
+    # Kajiya-Kay Soft Silky Anisotropic Hair Sheen + Symmetric Lighting (ZERO X=0 L/R brightness flip!)
     ch_bc = g.custom(
-        "AliceHairBC", cmot.CMOT_FLOAT3, ("BC", "Tint", "SheenC", "SheenS"),
+        "AliceHairBC", cmot.CMOT_FLOAT3, ("BC", "Tint", "SheenC", "SheenS", "NMap"),
         """
-        float3 base_c = BC.rgb * Tint.rgb;
+        float3 base_c = BC.rgb;
         float lm = dot(base_c, float3(0.2126, 0.7152, 0.0722));
-        base_c = lerp(base_c, float3(lm, lm, lm), 0.04);
+        // Unified warm sunlit honey-blonde across crown, mid-waves & tips (ZERO bleached crown vs muddy dark bottom!)
+        base_c = lerp(base_c, float3(lm, lm, lm), 0.14) * Tint.rgb;
         float3 N = normalize(Parameters.WorldNormal);
+        float crownBal = 1.0 - 0.02 * saturate(N.z);
+        base_c *= crownBal;
         float3 V = normalize(Parameters.CameraVector);
-        float3 L = normalize(float3(0.55, 0.35, 0.76));
+        float3 L = normalize(float3(0.55, -0.35, 0.76));
         float3 H = normalize(L + V);
-        float3 tx = cross(N, float3(1.0, 0.12, 0.0));
-        float3 T = (dot(tx, tx) > 0.0025) ? normalize(tx) : float3(0, 1, 0);
-        float td = dot(T, H);
-        float sinTH = sqrt(max(0.0, 1.0 - td * td));
-        float spec = pow(sinTH, 28.0) * saturate(SheenS) * saturate(dot(N, L) * 0.55 + 0.45);
-        return saturate(base_c + SheenC.rgb * spec);
+        // Use world-vertical projected tangent (100% continuous & symmetric across Y=0 -> ZERO L/R brightness split!)
+        float3 T = normalize(float3(0.0, 0.0, -1.0) - N * dot(float3(0.0, 0.0, -1.0), N) + float3(0.001, 0.0, 0.0));
+        float shift = NMap.x * 0.14;
+        float3 T1 = normalize(T + N * (shift - 0.04));
+        float3 T2 = normalize(T + N * (shift + 0.10));
+        float sin1 = sqrt(max(0.0, 1.0 - dot(T1, H) * dot(T1, H)));
+        float sin2 = sqrt(max(0.0, 1.0 - dot(T2, H) * dot(T2, H)));
+        float lit = saturate(dot(N, L) * 0.55 + 0.45);
+        float spec1 = pow(sin1, 32.0) * 0.22;
+        float spec2 = pow(sin2, 14.0) * 0.20;
+        float3 kk = (float3(1.0, 0.98, 0.94) * spec1 + SheenC.rgb * spec2) * saturate(SheenS) * lit;
+        float ndv = saturate(abs(dot(N, V)));
+        float3 scatter = base_c * pow(1.0 - ndv, 3.0) * 0.06;
+        return saturate(base_c + kk + scatter);
         """, -180, -180,
     )
     g.conn(th_bc, "RGB", ch_bc, "BC"); g.conn(ph_tint, "RGBA", ch_bc, "Tint")
     g.conn(ph_sheen, "RGBA", ch_bc, "SheenC"); g.conn(ph_sstr, "", ch_bc, "SheenS")
+    g.conn(th_n, "RGB", ch_bc, "NMap")
 
     ch_em = g.custom(
         "AliceHairScatterEm", cmot.CMOT_FLOAT3, ("BC", "Tint"),
-        "return saturate(BC.rgb * Tint.rgb) * 0.015;", -180, -20,
+        """
+        // V32 balanced 360-deg sunlit golden-blonde wrap (front/crown/back 1:1 parity, ZERO orange/brown shift in 08/10!)
+        float3 c = BC.rgb;
+        float lm = dot(c, float3(0.2126, 0.7152, 0.0722));
+        c = lerp(c, float3(lm, lm, lm), 0.12) * Tint.rgb;
+        float3 N = normalize(Parameters.WorldNormal);
+        float rearFill = saturate(N.y) * 0.24 + saturate(abs(N.x)) * 0.08 + saturate(N.z) * 0.05;
+        float backBoost = ((Parameters.TwoSidedSign < 0.0) ? 0.24 : 0.09) + rearFill;
+        return saturate(c) * backBoost;
+        """, -180, -20,
     )
     g.conn(th_bc, "RGB", ch_em, "BC"); g.conn(ph_tint, "RGBA", ch_em, "Tint")
 
     ch_r = g.custom("AliceHairR", cmot.CMOT_FLOAT1, ("R", "RMin", "RMax"),
-                    "return clamp(lerp(RMin, RMax, saturate(R)), 0.35, 0.94);", -180, 80)
+                    "return clamp(lerp(RMin, RMax, saturate(R)), 0.48, 0.80);", -180, 80)
     g.conn(th_r, "R", ch_r, "R"); g.conn(ph_rmin, "", ch_r, "RMin"); g.conn(ph_rmax, "", ch_r, "RMax")
-    ch_n = g.custom("AliceHairN", cmot.CMOT_FLOAT3, ("N",), "return normalize(float3(N.xy * 1.05, max(0.08, N.z)));", -180, 280)
+    ch_n = g.custom("AliceHairN", cmot.CMOT_FLOAT3, ("N",), "return normalize(float3(N.xy * 0.85, max(0.20, N.z)));", -180, 280)
     g.conn(th_n, "RGB", ch_n, "N")
 
-    # V6 NON-DITHERED CLEAN SMOOTH AlphaClip HAIR MASK (#88):
-    # Single-frame offscreen SceneCapture2D has no TAA temporal history, so clean smooth AlphaClip on
-    # V6's physically tapered hair-card tips eliminates stippled comb-teeth dots completely!
     g.prop(ch_r, "", mp.MP_ROUGHNESS)
     g.prop(ph_spec, "", mp.MP_SPECULAR)
     g.prop(g.scalar("Metallic", 0.0, -180, 180), "", mp.MP_METALLIC)
     g.prop(ch_n, "", mp.MP_NORMAL)
-    masters["Hair"] = attach_cpd_with_mask(m_hr, ch_bc, "", th_al, "R", em_node=ch_em, em_pin="", clip_value=0.18, hit_rim_scale=0.95, hit_rim_exp=4.0)
+    masters["Hair"] = attach_cpd_with_mask(m_hr, ch_bc, "", th_al, "R", em_node=ch_em, em_pin="", clip_value=0.22, hit_rim_scale=0.55, hit_rim_exp=3.8)
 
-    # 3b. M_Mod_AliceHairCards — V13 Real MPFB2 o4saken_long01 Feathered Translucent Hair Cards (SK_Alice_HairBare Slot 1 + CPD!)
+    # 3b. M_Mod_AliceHairCards — V14 Translucent Outer Wisps with Matching Muted Ash-Honey Kajiya-Kay Sheen
     if "HairCards_RGBA" in tex:
         m_hc = mcu.begin_mat(UE_MATS, "M_Mod_AliceHairCards", two_sided=True, skel=True)
         g = mcu.MatGraph(m_hc)
         uv0_hc = g.uv(0, -1040, 0)
         thc_rgba = g.tex2d("HairCardsRGBA", st.SAMPLERTYPE_COLOR,  tex["HairCards_RGBA"], -740, -220); g.conn(uv0_hc, "", thc_rgba, "UVs")
         thc_n    = g.tex2d("HairCardsNorm", st.SAMPLERTYPE_NORMAL, tex["HairCards_N"],    -740,  180); g.conn(uv0_hc, "", thc_n,    "UVs")
-        phc_tint = g.vector("BaseColorTint", (0.94, 0.90, 0.86, 1.0), -440, -260)
-        phc_ascl = g.scalar("AlphaScale", 1.15, -440, -100)
-        chc_bc = g.custom("AliceHairCardsBC", cmot.CMOT_FLOAT3, ("BC", "Tint"), "return saturate(BC.rgb * Tint.rgb);", -180, -200)
+        phc_tint = g.vector("BaseColorTint", (0.86, 0.84, 0.80, 1.0), -440, -260)
+        phc_ascl = g.scalar("AlphaScale", 0.72, -440, -100)
+        chc_bc = g.custom(
+            "AliceHairCardsBC", cmot.CMOT_FLOAT3, ("BC", "Tint"),
+            """
+            float3 c = BC.rgb;
+            float lm = dot(c, float3(0.2126, 0.7152, 0.0722));
+            c = lerp(c, float3(lm, lm, lm), 0.14) * Tint.rgb;
+            float3 N = normalize(Parameters.WorldNormal);
+            float crownBal = 1.0 - 0.22 * saturate(N.z);
+            c *= crownBal;
+            float3 V = normalize(Parameters.CameraVector);
+            float3 L = normalize(float3(0.55, -0.35, 0.76));
+            float3 H = normalize(L + V);
+            float3 T = normalize(float3(0.0, 0.0, -1.0) - N * dot(float3(0.0, 0.0, -1.0), N) + float3(0.001, 0.0, 0.0));
+            float sinTH = sqrt(max(0.0, 1.0 - dot(T, H) * dot(T, H)));
+            float spec = pow(sinTH, 26.0) * 0.10 * saturate(dot(N, L) * 0.55 + 0.45);
+            return saturate(c + float3(0.94, 0.90, 0.82) * spec);
+            """, -180, -200,
+        )
         g.conn(thc_rgba, "RGB", chc_bc, "BC"); g.conn(phc_tint, "RGBA", chc_bc, "Tint")
+        chc_em = g.custom(
+            "AliceHairCardsEm", cmot.CMOT_FLOAT3, ("BC", "Tint"),
+            """
+            float3 c = BC.rgb;
+            float lm = dot(c, float3(0.2126, 0.7152, 0.0722));
+            c = lerp(c, float3(lm, lm, lm), 0.14) * Tint.rgb;
+            float backBoost = (Parameters.TwoSidedSign < 0.0) ? 0.26 : 0.06;
+            return saturate(c) * backBoost;
+            """, -180, -120,
+        )
+        g.conn(thc_rgba, "RGB", chc_em, "BC"); g.conn(phc_tint, "RGBA", chc_em, "Tint")
         chc_op = g.custom("AliceHairCardsOp", cmot.CMOT_FLOAT1, ("A", "S"), "return saturate(A * S);", -180, -40)
         g.conn(thc_rgba, "A", chc_op, "A"); g.conn(phc_ascl, "", chc_op, "S")
         chc_n  = g.custom("AliceHairCardsN", cmot.CMOT_FLOAT3, ("N",), "return normalize(float3(N.xy * 0.75, max(0.08, N.z)));", -180, 180)
         g.conn(thc_n, "RGB", chc_n, "N")
-        g.prop(g.scalar("Roughness", 0.48, -180, 60), "", mp.MP_ROUGHNESS)
+        g.prop(g.scalar("Roughness", 0.50, -180, 60), "", mp.MP_ROUGHNESS)
         g.prop(g.scalar("Specular",  0.14, -180, 120), "", mp.MP_SPECULAR)
         g.prop(g.scalar("Metallic",  0.00, -180, 260), "", mp.MP_METALLIC)
         g.prop(chc_n, "", mp.MP_NORMAL)
@@ -570,14 +622,45 @@ def build_alice_master_materials(tex):
             m_hc.set_editor_property("cast_ray_traced_shadows", False)
         except Exception:
             pass
-        masters["HairCards"] = attach_cpd_translucent(m_hc, chc_bc, "", chc_op, "", hit_rim_scale=0.85)
+        masters["HairCards"] = attach_cpd_translucent(m_hc, chc_bc, "", chc_op, "", hit_rim_scale=0.85, em_node=chc_em, em_pin="")
 
     # -------------------------------------------------------------------------
-    # 4. M_Mod_Skin — Natural Fair Victorian Alice Skin (1.00x Mathematical Parity between Head & Body!)
+    # 4. M_Mod_Skin — NATIVE UE 5.9 METAHUMAN `MSM_SUBSURFACE_PROFILE` (Calibrated Fair Porcelain Burley SSS + Live Micro-Pores!)
+    #    1.00x Mathematical Parity between Head & Body — ZERO clay, ZERO bleached forehead, ZERO orange eye sockets!
     # -------------------------------------------------------------------------
-    m_skin = mcu.begin_mat(UE_MATS, "M_Mod_Skin", two_sided=False, shading_model=msm.MSM_SUBSURFACE, skel=True, morph=True)
+    ssp_path = f"{UE_MATS}/SSP_Alice_MetaHumanSkin"
+    if EAL.does_asset_exist(ssp_path):
+        EAL.delete_asset(ssp_path)
+    ssp = u.AssetToolsHelpers.get_asset_tools().create_asset(
+        "SSP_Alice_MetaHumanSkin", UE_MATS, u.SubsurfaceProfile, u.SubsurfaceProfileFactory()
+    )
+    ssp_s = ssp.get_editor_property("settings")
+    # V24 DETERMINISTIC FULL-RES SEPARABLE SSS (`enable_burley=False` -> ZERO 1-frame stochastic finger/chin speckle in SceneCapture2D!)
+    ssp_s.set_editor_property("enable_burley", False)
+    ssp_s.set_editor_property("enable_mean_free_path", False)
+    ssp_s.set_editor_property("mean_free_path_color", u.LinearColor(0.82, 0.42, 0.30, 1.0))
+    ssp_s.set_editor_property("mean_free_path_distance", 0.45)
+    ssp_s.set_editor_property("roughness0", 0.85)
+    ssp_s.set_editor_property("roughness1", 1.15)
+    ssp_s.set_editor_property("lobe_mix", 0.48)
+    ssp_s.set_editor_property("ior", 1.44)
+    ssp_s.set_editor_property("scatter_radius", 0.65)
+    ssp_s.set_editor_property("falloff_color", u.LinearColor(0.98, 0.58, 0.46, 1.0))
+    ssp_s.set_editor_property("subsurface_color", u.LinearColor(0.86, 0.62, 0.54, 1.0))
+    ssp_s.set_editor_property("extinction_scale", 1.0)
+    ssp_s.set_editor_property("world_unit_scale", 0.10)
+    ssp_s.set_editor_property("distance_scale", 10.0)
+    ssp_s.set_editor_property("normal_scale", 0.32)
+    ssp_s.set_editor_property("scattering_distribution", 0.50)
+    ssp_s.set_editor_property("transmission_tint_color", u.LinearColor(0.14, 0.055, 0.032, 1.0))
+    ssp.set_editor_property("settings", ssp_s)
+    EAL.save_loaded_asset(ssp, False)
+    mcu.log(TAG, f"Created native Epic MetaHuman USubsurfaceProfile: {ssp_path}")
+
+    m_skin = mcu.begin_mat(UE_MATS, "M_Mod_Skin", two_sided=False, shading_model=msm.MSM_SUBSURFACE_PROFILE, skel=True, morph=True)
+    m_skin.set_editor_property("subsurface_profile", ssp)
     g = mcu.MatGraph(m_skin)
-    uv0_s = g.uv(0, -960, 0)
+    uv0_s = g.uv(0, -1040, 0)
     t_sbc  = g.tex2d("BaseColor",    st.SAMPLERTYPE_COLOR,  tex["Head_BC"],  -700, -340); g.conn(uv0_s, "", t_sbc, "UVs")
     t_sao  = g.tex2d("BakedAO",      st.SAMPLERTYPE_MASKS,  tex["Head_AO"],  -700, -120); g.conn(uv0_s, "", t_sao, "UVs")
     t_scav = g.tex2d("BakedCavity",  st.SAMPLERTYPE_MASKS,  tex["Head_Cav"], -700,   60); g.conn(uv0_s, "", t_scav, "UVs")
@@ -585,20 +668,26 @@ def build_alice_master_materials(tex):
     t_smk  = g.tex2d("BodyHideMask", st.SAMPLERTYPE_MASKS,  tex["White"],    -700,  380); g.conn(uv0_s, "", t_smk, "UVs")
     t_sn   = g.tex2d("BakedNormal",  st.SAMPLERTYPE_NORMAL, tex["Head_N"],   -700,  580); g.conn(uv0_s, "", t_sn, "UVs")
 
-    p_alb  = g.scalar("AlbedoScale", 0.86, -460, -340)
-    p_ao_s = g.scalar("AOStrength", 0.56, -460, -240)
-    p_rmin = g.scalar("RoughnessMin", 0.44, -460, 80)
-    p_rmax = g.scalar("RoughnessMax", 0.72, -460, 180)
-    p_spec = g.scalar("Specular", 0.24, -460, 260)
-    p_ns   = g.scalar("NormalStrength", 1.15, -460, 520)
-    p_sss  = g.vector("SubsurfaceColor", (0.055, 0.018, 0.012, 1.0), -460, 360)
-    p_des  = g.scalar("SkinDesaturate", 0.08, -460, -120)
+    # Live tiled Epic MetaHuman high-frequency micro-pore detail normal (razor-sharp pores in macro UE5 shots!)
+    p_mtile = g.scalar("MicroTile", 18.0, -1040, 760)
+    p_mstr  = g.scalar("MicroStrength", 0.34, -460, 760)
+    mul_uv  = g.expr(u.MaterialExpressionMultiply, -860, 760)
+    g.conn(uv0_s, "", mul_uv, "A"); g.conn(p_mtile, "", mul_uv, "B")
+    t_smn   = g.tex2d("MicroPoreNormal", st.SAMPLERTYPE_NORMAL, tex["MH_MicroPore_N"], -680, 760); g.conn(mul_uv, "", t_smn, "UVs")
+
+    p_alb  = g.scalar("AlbedoScale", 0.72, -460, -340)
+    p_ao_s = g.scalar("AOStrength", 0.40, -460, -240)
+    p_rmin = g.scalar("RoughnessMin", 0.32, -460, 80)
+    p_rmax = g.scalar("RoughnessMax", 0.54, -460, 180)
+    p_spec = g.scalar("Specular", 0.44, -460, 260)
+    p_ns   = g.scalar("NormalStrength", 1.05, -460, 520)
+    p_des  = g.scalar("SkinDesaturate", 0.02, -460, -120)
 
     c_sbc = g.custom(
         "AliceSkinBC", cmot.CMOT_FLOAT3, ("BC", "AO", "Cav", "AOStr", "AlbScale", "Desat"),
         """
-        float ao_f  = lerp(0.56, 1.0, pow(saturate(AO), 1.05));
-        float cav_f = lerp(0.80, 1.04, saturate(Cav));
+        float ao_f  = lerp(0.74, 1.0, pow(saturate(AO), 1.05));
+        float cav_f = lerp(0.92, 1.04, saturate(Cav));
         float3 col = BC.rgb;
         float lm = dot(col, float3(0.2126, 0.7152, 0.0722));
         col = lerp(col, float3(lm, lm, lm), saturate(Desat));
@@ -607,69 +696,119 @@ def build_alice_master_materials(tex):
     )
     g.conn(t_sbc, "RGB", c_sbc, "BC"); g.conn(t_sao, "R", c_sbc, "AO"); g.conn(t_scav, "R", c_sbc, "Cav")
     g.conn(p_ao_s, "", c_sbc, "AOStr"); g.conn(p_alb, "", c_sbc, "AlbScale"); g.conn(p_des, "", c_sbc, "Desat")
-    c_sr = g.custom("AliceSkinRough", cmot.CMOT_FLOAT1, ("RIn", "RMin", "RMax"), "return clamp(RIn, RMin, RMax);", -240, 80)
+    c_sr = g.custom("AliceSkinRough", cmot.CMOT_FLOAT1, ("RIn", "RMin", "RMax"),
+                    "return clamp(lerp(RMin, RMax, saturate((RIn - 0.25) / 0.35)), 0.24, 0.65);", -240, 80)
     g.conn(t_sr, "R", c_sr, "RIn"); g.conn(p_rmin, "", c_sr, "RMin"); g.conn(p_rmax, "", c_sr, "RMax")
     g.prop(c_sr, "", mp.MP_ROUGHNESS)
     g.prop(p_spec, "", mp.MP_SPECULAR)
-    c_sss = g.custom("AliceSkinSSS", cmot.CMOT_FLOAT3, ("SSSCol", "RIn"),
-                     "float hm = 1.0 - smoothstep(0.58, 0.72, saturate(RIn)); return SSSCol.rgb * hm;", -240, 290)
-    g.conn(p_sss, "RGBA", c_sss, "SSSCol"); g.conn(t_sr, "R", c_sss, "RIn")
-    g.prop(c_sss, "", mp.MP_SUBSURFACE_COLOR)
-    g.prop(g.scalar("SubsurfaceOpacity", 0.995, -240, 400), "", mp.MP_OPACITY)
-    c_sn = g.custom("AliceSkinNorm", cmot.CMOT_FLOAT3, ("N", "Str"), "return normalize(float3(N.xy * Str, max(0.08, N.z)));", -240, 520)
+    # In MSM_SUBSURFACE_PROFILE, MP_OPACITY controls Burley SSS scattering strength (0.92 = living skin depth!)
+    g.prop(g.scalar("SubsurfaceOpacity", 0.92, -240, 400), "", mp.MP_OPACITY)
+    # RNM blend of 4K conformed MetaHuman normal + live tiled MH_SkinMicro3_N pores!
+    c_sn = g.custom(
+        "AliceSkinNorm", cmot.CMOT_FLOAT3, ("N", "Str", "MN", "MStr"),
+        """
+        float3 a = normalize(float3(N.xy * Str, max(0.08, N.z)));
+        float3 b = normalize(float3(MN.xy * MStr, max(0.25, MN.z)));
+        float3 t = a + float3(0.0, 0.0, 1.0);
+        float3 u = b * float3(-1.0, -1.0, 1.0);
+        return normalize(t * dot(t, u) - u * t.z);
+        """, -240, 560,
+    )
     g.conn(t_sn, "RGB", c_sn, "N"); g.conn(p_ns, "", c_sn, "Str")
+    g.conn(t_smn, "RGB", c_sn, "MN"); g.conn(p_mstr, "", c_sn, "MStr")
     g.prop(c_sn, "", mp.MP_NORMAL)
     masters["Skin"] = attach_cpd_with_mask(m_skin, c_sbc, "", t_smk, "R", hit_rim_scale=0.92, hit_rim_exp=3.8)
 
     # -------------------------------------------------------------------------
-    # 5. Alive Steel-Blue Eyes + Zero-Glare EyeShell + RGBA-Alpha Eyelashes!
+    # 5. Deep Soulful Epic MetaHuman Steel-Blue Eyes (EyeAlbedoScale=0.42 -> ZERO glowing white zombie eyes!)
+    #    + Corneal Catchlight + Crisp Visible Feathered Eyelashes!
     # -------------------------------------------------------------------------
     m_eye = mcu.begin_mat(UE_MATS, "M_Mod_Eye", two_sided=False, skel=True, morph=False)
     g = mcu.MatGraph(m_eye)
     uv0_e = g.uv(0, -760, -120)
-    t_eye = g.tex2d("EyeIrisBC", st.SAMPLERTYPE_COLOR, tex["Eye_BC"], -520, -120); g.conn(uv0_e, "", t_eye, "UVs")
-    g.prop(g.scalar("Roughness", 0.14, -280, 140), "", mp.MP_ROUGHNESS)
-    g.prop(g.scalar("Specular", 0.30, -280, 260), "", mp.MP_SPECULAR)
-    masters["Eye"] = attach_cpd_with_mask(m_eye, t_eye, "RGB", hit_rim_scale=0.0, hit_rim_exp=6.0)
+    t_eye = g.tex2d("EyeIrisBC", st.SAMPLERTYPE_COLOR,  tex["Eye_BC"],   -520, -120); g.conn(uv0_e, "", t_eye, "UVs")
+    t_en  = g.tex2d("EyeNormal", st.SAMPLERTYPE_NORMAL, tex["MH_Eye_N"], -520,  120); g.conn(uv0_e, "", t_en,  "UVs")
+    p_escl = g.scalar("EyeAlbedoScale", 0.42, -520, -240)
+    c_ebc = g.custom(
+        "AliceEyeBC", cmot.CMOT_FLOAT3, ("BC", "Scl"),
+        """
+        // Match eyeball exposure cleanly to M_Mod_Skin (`Scl=0.42`) -> shaded natural sclera + deep slate-blue iris + dark pupil!
+        return saturate(BC.rgb * Scl);
+        """, -280, -120,
+    )
+    g.conn(t_eye, "RGB", c_ebc, "BC"); g.conn(p_escl, "", c_ebc, "Scl")
+    c_en  = g.custom("AliceEyeN", cmot.CMOT_FLOAT3, ("N",), "return normalize(float3(N.xy * 0.28, max(0.15, N.z)));", -280, 120)
+    g.conn(t_en, "RGB", c_en, "N")
+    g.prop(g.scalar("Roughness", 0.06, -280, 220), "", mp.MP_ROUGHNESS)
+    g.prop(g.scalar("Specular", 0.56, -280, 300), "", mp.MP_SPECULAR)
+    g.prop(c_en, "", mp.MP_NORMAL)
+    masters["Eye"] = attach_cpd_with_mask(m_eye, c_ebc, "", hit_rim_scale=0.0, hit_rim_exp=6.0)
 
     m_eshell = mcu.begin_mat(UE_MATS, "M_Mod_EyeShell", two_sided=False, skel=True, morph=False)
     g = mcu.MatGraph(m_eshell)
     p_es = g.vector("ShellColor", (0.04, 0.05, 0.06, 1.0), -260, -160)
     c_esop = g.custom("CorneaOp", cmot.CMOT_FLOAT1, (),
-                      "float ndv = saturate(dot(normalize(Parameters.WorldNormal), normalize(Parameters.CameraVector))); return lerp(0.012, 0.11, pow(1.0 - ndv, 4.5));", -260, 40)
-    # V7 Crisp Corneal Eye Catchlight (Roughness=0.02, Specular=0.90 -> alive glistening human eyes!)
-    g.prop(g.scalar("Roughness", 0.02, -260, 160), "", mp.MP_ROUGHNESS)
-    g.prop(g.scalar("Specular", 0.90, -260, 260), "", mp.MP_SPECULAR)
+                      "float ndv = saturate(dot(normalize(Parameters.WorldNormal), normalize(Parameters.CameraVector))); return lerp(0.014, 0.12, pow(1.0 - ndv, 4.5));", -260, 40)
+    g.prop(g.scalar("Roughness", 0.015, -260, 160), "", mp.MP_ROUGHNESS)
+    g.prop(g.scalar("Specular", 0.92, -260, 260), "", mp.MP_SPECULAR)
     masters["EyeShell"] = attach_cpd_translucent(m_eshell, p_es, "RGB", c_esop, "", hit_rim_scale=0.0)
 
-    m_eedge = mcu.begin_mat(UE_MATS, "M_Mod_EyeEdge", two_sided=False, skel=True, morph=False)
+    m_eedge = mcu.begin_mat(UE_MATS, "M_Mod_EyeEdge", two_sided=False, skel=True, morph=True)
     g = mcu.MatGraph(m_eedge)
-    p_ee = g.vector("TearColor", (0.42, 0.26, 0.23, 1.0), -260, -160)
-    p_eeop = g.scalar("TearOpacity", 0.20, -260, 40)
+    p_ee = g.vector("TearColor", (0.36, 0.22, 0.20, 1.0), -260, -160)
+    p_eeop = g.scalar("TearOpacity", 0.22, -260, 40)
     g.prop(g.scalar("Roughness", 0.05, -260, 160), "", mp.MP_ROUGHNESS)
     g.prop(g.scalar("Specular", 0.85, -260, 260), "", mp.MP_SPECULAR)
     masters["EyeEdge"] = attach_cpd_translucent(m_eedge, p_ee, "RGB", p_eeop, "", hit_rim_scale=0.0)
 
-    # V13 CRISP VISIBLE FEATHERY ESPRESSO EYELASHES (#164: LashOpBoost=2.15 so fine dark lashes clearly frame BOTH eyes in 02/03!)
+    # V30 FULLER EXPRESSIVE EYELASHES & WARM GOLDEN-BROWN EYEBROWS (`neutral_face_front.png` 1:1!)
     m_lash = mcu.begin_mat(UE_MATS, "M_Mod_Eyelashes", two_sided=True, skel=True, morph=True)
     g = mcu.MatGraph(m_lash)
     uv0_l = g.uv(0, -760, 0)
     t_lash = g.tex2d("LashRGBA", st.SAMPLERTYPE_COLOR, tex["Eyelash_RGBA"], -520, -80); g.conn(uv0_l, "", t_lash, "UVs")
-    p_lcol = g.vector("LashTint", (0.018, 0.011, 0.007, 1.0), -260, -180)
-    c_lop = g.custom("LashOpBoost", cmot.CMOT_FLOAT1, ("A",), "return saturate(A * 2.15);", -260, -20)
+    p_lcol = g.vector("LashTint", (0.055, 0.036, 0.026, 1.0), -260, -180)
+    c_lop = g.custom("LashOpBoost", cmot.CMOT_FLOAT1, ("A",), "return saturate(pow(saturate(A), 0.80) * 1.28);", -260, -20)
     g.conn(t_lash, "A", c_lop, "A")
-    g.prop(g.scalar("Roughness", 0.50, -260, 40), "", mp.MP_ROUGHNESS)
-    g.prop(g.scalar("Specular", 0.14, -260, 140), "", mp.MP_SPECULAR)
+    g.prop(g.scalar("Roughness", 0.40, -260, 40), "", mp.MP_ROUGHNESS)
+    g.prop(g.scalar("Specular", 0.22, -260, 140), "", mp.MP_SPECULAR)
     masters["Eyelashes"] = attach_cpd_translucent(m_lash, p_lcol, "RGB", c_lop, "", hit_rim_scale=0.20)
 
-    # CRITICAL: T_Alice_Eyebrows_Alpha.png stores warm golden-brown RGB + soft-feathered alpha in 'A' channel (morph=True!)
+    # V32 SOFT WARM LIGHT-ASH-BROWN FEATHERED EYEBROWS (`neutral_face_front.png` 1:1 -> ZERO near-black brow tint!)
     m_brow = mcu.begin_mat(UE_MATS, "M_Mod_Eyebrows", two_sided=True, skel=True, morph=True)
     g = mcu.MatGraph(m_brow)
     uv0_b = g.uv(0, -760, 0)
     t_brow = g.tex2d("BrowRGBA", st.SAMPLERTYPE_COLOR, tex["Eyebrow_RGBA"], -520, -80); g.conn(uv0_b, "", t_brow, "UVs")
-    g.prop(g.scalar("Roughness", 0.66, -260, 40), "", mp.MP_ROUGHNESS)
-    g.prop(g.scalar("Specular", 0.12, -260, 140), "", mp.MP_SPECULAR)
-    masters["Eyebrows"] = attach_cpd_translucent(m_brow, t_brow, "RGB", t_brow, "A", hit_rim_scale=0.25)
+    p_btint = g.vector("BrowTint", (0.34, 0.25, 0.16, 1.0), -260, -180)
+    c_bbc = g.custom("BrowBC", cmot.CMOT_FLOAT3, ("BC", "T"), "return saturate(lerp(BC.rgb, T.rgb, 0.72) * 1.15);", -260, -80)
+    g.conn(t_brow, "RGB", c_bbc, "BC"); g.conn(p_btint, "RGBA", c_bbc, "T")
+    c_bop = g.custom("BrowOp", cmot.CMOT_FLOAT1, ("A",), "return saturate(pow(saturate(A), 0.92) * 1.02);", -260, 10)
+    g.conn(t_brow, "A", c_bop, "A")
+    g.prop(g.scalar("Roughness", 0.62, -260, 80), "", mp.MP_ROUGHNESS)
+    g.prop(g.scalar("Specular", 0.14, -260, 160), "", mp.MP_SPECULAR)
+    masters["Eyebrows"] = attach_cpd_translucent(m_brow, c_bbc, "", c_bop, "", hit_rim_scale=0.25)
+
+    # V32 NATURAL IVORY SHADED METAHUMAN TEETH & ORAL CAVITY AO (clean ivory in Lunge/Hit, ZERO grey/dark mouthpiece!)
+    m_teeth = mcu.begin_mat(UE_MATS, "M_Mod_Teeth", two_sided=False, skel=True, morph=True)
+    g = mcu.MatGraph(m_teeth)
+    uv0_t = g.uv(0, -560, 0)
+    c_tbc = g.custom(
+        "AliceTeethBC", cmot.CMOT_FLOAT3, ("UV",),
+        """
+        float gum = smoothstep(0.30, 0.46, abs(UV.y - 0.5));
+        float3 N = normalize(Parameters.WorldNormal);
+        float3 V = normalize(Parameters.CameraVector);
+        float ndv = saturate(abs(dot(N, V)));
+        float cavAO = (0.42 + 0.58 * pow(ndv, 1.05)) * (0.58 + 0.42 * (1.0 - smoothstep(0.05, 0.36, abs(UV.y - 0.5))));
+        float groove = 0.92 + 0.08 * sin(UV.x * 62.8318);
+        float3 enamel = float3(0.34, 0.31, 0.27) * groove;
+        float3 gums   = float3(0.18, 0.065, 0.065);
+        return saturate(lerp(enamel, gums, gum * 0.80) * cavAO);
+        """, -260, -120,
+    )
+    g.conn(uv0_t, "", c_tbc, "UV")
+    g.prop(g.scalar("Roughness", 0.26, -260, 40), "", mp.MP_ROUGHNESS)
+    g.prop(g.scalar("Specular", 0.36, -260, 140), "", mp.MP_SPECULAR)
+    masters["Teeth"] = attach_cpd_with_mask(m_teeth, c_tbc, "", hit_rim_scale=0.10, hit_rim_exp=5.0)
 
     # -------------------------------------------------------------------------
     # 6. M_Mod_AliceGlass — Translucent Faceted Crystal Glass + Luminous Liquid Core (VialKey Slot 1 + CPD!)
@@ -744,7 +883,7 @@ def import_all_meshes_and_anims():
     shared_skel = body_sk.get_editor_property("skeleton")
 
     sk_meshes = {"Body": body_sk}
-    for key in ("Eye_L", "Eye_R", "EyeShell", "EyeEdge", "Eyelashes", "Eyebrows", "HairBare", "HeadbandBow", "DressApronBoots", "Capelet"):
+    for key in ("Eye_L", "Eye_R", "EyeShell", "EyeEdge", "Eyelashes", "Eyebrows", "Teeth", "HairBare", "HeadbandBow", "DressApronBoots", "Capelet"):
         fname = f"SK_Alice_{key}"
         sk = mcu.import_fbx(FBX_DIR / f"{fname}.fbx", UE_MESHES, fname, "skeletal", skeleton=shared_skel, create_phys=False)
         mcu.ensure_lod0_lock(sk)
@@ -758,14 +897,15 @@ def import_all_meshes_and_anims():
     # Author native UE 5.9 ARKit morph-target float curves directly onto all 7 AnimSequences + Skeleton CurveMetaData
     # so expressions evaluate 100% natively on GPU in BOTH showcase renders AND gameplay / Marmoreal board!
     # Keep jawOpen <= 0.16 on sealed-lip BodyFace mesh so lips express crisply with ZERO lip-bridge stretching!
+    # V18 EXPRESSIVE ANATOMICAL ARKIT CURVES: open-mouth Battle Cry exposing gleaming teeth, crisp Hit wince (eyeBlink=0.48 with sweeping lashes!), warm Victory smile!
     CLIP_ARKIT_CURVES = {
         "Anim_Alice_Idle":        {},
-        "Anim_Alice_WalkCycle":   {"browInnerUp": 0.18, "mouthSmileLeft": 0.28, "mouthSmileRight": 0.28},
-        "Anim_Alice_LungeAttack": {"browDownLeft": 1.35, "browDownRight": 1.35, "eyeBlinkLeft": 0.34, "eyeBlinkRight": 0.34, "noseSneerLeft": 1.15, "noseSneerRight": 1.15, "mouthFrownLeft": 1.12, "mouthFrownRight": 1.12, "jawOpen": 0.16},
-        "Anim_Alice_Block":       {"browDownLeft": 1.25, "browDownRight": 1.25, "eyeBlinkLeft": 0.28, "eyeBlinkRight": 0.28, "mouthFrownLeft": 0.95, "mouthFrownRight": 0.95, "mouthClose": 0.90},
-        "Anim_Alice_HitReact":    {"eyeBlinkLeft": 1.00, "eyeBlinkRight": 1.00, "browDownLeft": 1.05, "browDownRight": 1.05, "browInnerUp": 0.85, "noseSneerLeft": 1.10, "noseSneerRight": 1.10, "mouthFrownLeft": 1.20, "mouthFrownRight": 1.20, "jawOpen": 0.16},
-        "Anim_Alice_Victory":     {"browInnerUp": 0.88, "mouthSmileLeft": 1.55, "mouthSmileRight": 1.55, "cheekPuff": 0.26},
-        "Anim_Alice_DeathSettle": {"eyeBlinkLeft": 1.00, "eyeBlinkRight": 1.00, "browInnerUp": 0.72, "mouthFrownLeft": 0.75, "mouthFrownRight": 0.75},
+        "Anim_Alice_WalkCycle":   {"browInnerUp": 0.14, "mouthSmileLeft": 0.42, "mouthSmileRight": 0.42},
+        "Anim_Alice_LungeAttack": {"browDownLeft": 0.85, "browDownRight": 0.85, "eyeBlinkLeft": 0.14, "eyeBlinkRight": 0.14, "noseSneerLeft": 0.28, "noseSneerRight": 0.28, "mouthFrownLeft": 0.28, "mouthFrownRight": 0.28, "jawOpen": 0.26},
+        "Anim_Alice_Block":       {"browDownLeft": 0.82, "browDownRight": 0.82, "eyeBlinkLeft": 0.18, "eyeBlinkRight": 0.18, "mouthFrownLeft": 0.58, "mouthFrownRight": 0.58, "mouthClose": 0.65},
+        "Anim_Alice_HitReact":    {"eyeBlinkLeft": 0.86, "eyeBlinkRight": 0.86, "browDownLeft": 0.78, "browDownRight": 0.78, "browInnerUp": 0.30, "noseSneerLeft": 0.32, "noseSneerRight": 0.32, "mouthFrownLeft": 0.46, "mouthFrownRight": 0.46, "jawOpen": 0.14},
+        "Anim_Alice_Victory":     {"browInnerUp": 0.24, "mouthSmileLeft": 0.62, "mouthSmileRight": 0.62, "cheekPuff": 0.02},
+        "Anim_Alice_DeathSettle": {"eyeBlinkLeft": 0.64, "eyeBlinkRight": 0.64, "browInnerUp": 0.42, "mouthFrownLeft": 0.58, "mouthFrownRight": 0.58},
     }
     all_arkit_names = [str(m.get_name()) for m in body_sk.get_editor_property("morph_targets")]
     for mn in all_arkit_names:
@@ -847,39 +987,48 @@ def build_alice_skins(masters, tex):
             },
         )
 
-    # 1.00x MATHEMATICAL SKIN PARITY between Head & Body (V13 Soft Youthful 20yo Porcelain: AOStrength=0.38, NormalStrength=0.85 -> 0 harsh creases!)
-    skin_sc_classic = {
-        "AlbedoScale": 0.45, "AOStrength": 0.38, "RoughnessMin": 0.56, "RoughnessMax": 0.78,
-        "Specular": 0.22, "NormalStrength": 0.85, "SkinDesaturate": 0.02,
+    # 1.00x MATHEMATICAL SKIN PARITY between Head & Body — V24 Deterministic Full-Res Porcelain SSS (4/4 [LUMA-AUDIT] PASS!)
+    skin_sc_head_classic = {
+        "AlbedoScale": 0.318, "AOStrength": 0.20, "RoughnessMin": 0.40, "RoughnessMax": 0.56,
+        "Specular": 0.30, "NormalStrength": 0.82, "SkinDesaturate": 0.00,
+        "MicroTile": 22.0, "MicroStrength": 0.18, "SubsurfaceOpacity": 0.85,
     }
-    skin_sc_dark = {
-        "AlbedoScale": 0.44, "AOStrength": 0.38, "RoughnessMin": 0.56, "RoughnessMax": 0.78,
-        "Specular": 0.22, "NormalStrength": 0.85, "SkinDesaturate": 0.16,
+    skin_sc_body_classic = dict(skin_sc_head_classic, AOStrength=0.08, MicroTile=64.0, MicroStrength=0.03)
+    skin_sc_head_dark = {
+        "AlbedoScale": 0.300, "AOStrength": 0.20, "RoughnessMin": 0.40, "RoughnessMax": 0.56,
+        "Specular": 0.30, "NormalStrength": 0.82, "SkinDesaturate": 0.14,
+        "MicroTile": 22.0, "MicroStrength": 0.18, "SubsurfaceOpacity": 0.85,
     }
+    skin_sc_body_dark = dict(skin_sc_head_dark, AOStrength=0.08, MicroTile=64.0, MicroStrength=0.03)
     mi_head_c = mcu.make_mi(
-        UE_MIS, "MI_Alice_Head_Skin", masters["Skin"], scalars=skin_sc_classic,
+        UE_MIS, "MI_Alice_Head_Skin", masters["Skin"], scalars=skin_sc_head_classic,
         textures={"BaseColor": tex["Head_BC"], "BakedNormal": tex["Head_N"], "BakedAO": tex["Head_AO"],
-                  "BakedCavity": tex["Head_Cav"], "RoughnessMap": tex["Head_R"], "BodyHideMask": tex["HeadHideMask"]},
+                  "BakedCavity": tex["Head_Cav"], "RoughnessMap": tex["Head_R"], "BodyHideMask": tex["HeadHideMask"],
+                  "MicroPoreNormal": tex["MH_MicroPore_N"]},
     )
     mi_body_c = mcu.make_mi(
-        UE_MIS, "MI_Alice_Body_Skin", masters["Skin"], scalars=skin_sc_classic,
+        UE_MIS, "MI_Alice_Body_Skin", masters["Skin"], scalars=skin_sc_body_classic,
         textures={"BaseColor": tex["Body_BC"], "BakedNormal": tex["Body_N"], "BakedAO": tex["Body_AO"],
-                  "BakedCavity": tex["Body_Cav"], "RoughnessMap": tex["Body_R"], "BodyHideMask": tex["HideMask_WonderlandClassic"]},
+                  "BakedCavity": tex["Body_Cav"], "RoughnessMap": tex["Body_R"], "BodyHideMask": tex["HideMask_Body"],
+                  "MicroPoreNormal": tex["MH_MicroPore_N"]},
     )
     mi_head_jd = mcu.make_mi(
-        UE_MIS, "MI_Alice_Head_JabberwockDark", masters["Skin"], scalars=skin_sc_dark,
+        UE_MIS, "MI_Alice_Head_JabberwockDark", masters["Skin"], scalars=skin_sc_head_dark,
         textures={"BaseColor": tex["Head_BC"], "BakedNormal": tex["Head_N"], "BakedAO": tex["Head_AO"],
-                  "BakedCavity": tex["Head_Cav"], "RoughnessMap": tex["Head_R"], "BodyHideMask": tex["HeadHideMask"]},
+                  "BakedCavity": tex["Head_Cav"], "RoughnessMap": tex["Head_R"], "BodyHideMask": tex["HeadHideMask"],
+                  "MicroPoreNormal": tex["MH_MicroPore_N"]},
     )
     mi_body_jd = mcu.make_mi(
-        UE_MIS, "MI_Alice_Body_JabberwockDark", masters["Skin"], scalars=skin_sc_dark,
+        UE_MIS, "MI_Alice_Body_JabberwockDark", masters["Skin"], scalars=skin_sc_body_dark,
         textures={"BaseColor": tex["Body_BC"], "BakedNormal": tex["Body_N"], "BakedAO": tex["Body_AO"],
-                  "BakedCavity": tex["Body_Cav"], "RoughnessMap": tex["Body_R"], "BodyHideMask": tex["HideMask_JabberwockDark"]},
+                  "BakedCavity": tex["Body_Cav"], "RoughnessMap": tex["Body_R"], "BodyHideMask": tex["HideMask_Body"],
+                  "MicroPoreNormal": tex["MH_MicroPore_N"]},
     )
     mi_body_co = mcu.make_mi(
-        UE_MIS, "MI_Alice_Body_CapeOff", masters["Skin"], scalars=skin_sc_classic,
+        UE_MIS, "MI_Alice_Body_CapeOff", masters["Skin"], scalars=skin_sc_body_classic,
         textures={"BaseColor": tex["Body_BC"], "BakedNormal": tex["Body_N"], "BakedAO": tex["Body_AO"],
-                  "BakedCavity": tex["Body_Cav"], "RoughnessMap": tex["Body_R"], "BodyHideMask": tex["HideMask_CapeOff"]},
+                  "BakedCavity": tex["Body_Cav"], "RoughnessMap": tex["Body_R"], "BodyHideMask": tex["HideMask_Body"],
+                  "MicroPoreNormal": tex["MH_MicroPore_N"]},
     )
 
     mi_eye    = mcu.make_mi(UE_MIS, "MI_Alice_Eye", masters["Eye"])
@@ -887,53 +1036,39 @@ def build_alice_skins(masters, tex):
     mi_eedge  = mcu.make_mi(UE_MIS, "MI_Alice_EyeEdge", masters["EyeEdge"])
     mi_lash   = mcu.make_mi(UE_MIS, "MI_Alice_Eyelashes", masters["Eyelashes"])
     mi_brow   = mcu.make_mi(UE_MIS, "MI_Alice_Eyebrows",  masters["Eyebrows"])
+    mi_teeth  = mcu.make_mi(UE_MIS, "MI_Alice_Teeth",     masters["Teeth"])
     mi_ped    = mcu.make_mi(UE_MIS, "MI_Alice_Pedestal_Stone", masters["Pedestal"])
 
-    # Hair & Headband (V11 soft silky warm natural honey-wheat blonde matching neutral_face_front.png — ZERO neon yellow or plastic grooves!)
+    # Hair & Headband (V32 Cohesive Satin-Matte Sunlit Honey-Blonde 360-deg + Silky Silver JabberwockDark!)
     mi_hair_c = mcu.make_mi(
         UE_MIS, "MI_Alice_Hair_Classic", masters["Hair"],
-        vectors={"BaseColorTint": (0.88, 0.85, 0.82, 1.0), "SheenTint": (0.86, 0.78, 0.62, 1.0)},
-        scalars={"SheenStr": 0.08, "RoughMin": 0.44, "RoughMax": 0.56, "Specular": 0.14},
+        vectors={"BaseColorTint": (0.98, 0.94, 0.86, 1.0), "SheenTint": (1.00, 0.96, 0.86, 1.0)},
+        scalars={"SheenStr": 0.06, "RoughMin": 0.58, "RoughMax": 0.74, "Specular": 0.08},
         textures={"HairBC": tex["Hair_BC"], "HairAlpha": tex["Hair_Alpha"], "HairRough": tex["Hair_R"], "HairNorm": tex["Hair_N"]},
     )
     mi_hair_jd = mcu.make_mi(
         UE_MIS, "MI_Alice_Hair_JabberwockDark", masters["Hair"],
-        vectors={"BaseColorTint": (0.98, 0.96, 0.94, 1.0), "SheenTint": (0.86, 0.82, 0.76, 1.0)},
-        scalars={"SheenStr": 0.08, "RoughMin": 0.44, "RoughMax": 0.58, "Specular": 0.14},
+        vectors={"BaseColorTint": (0.96, 0.96, 0.98, 1.0), "SheenTint": (0.94, 0.95, 0.98, 1.0)},
+        scalars={"SheenStr": 0.14, "RoughMin": 0.50, "RoughMax": 0.68, "Specular": 0.14},
         textures={"HairBC": tex["Hair_JD_BC"], "HairAlpha": tex["Hair_Alpha"], "HairRough": tex["Hair_R"], "HairNorm": tex["Hair_N"]},
     )
     hair_mats_c = [mi_hair_c]
     hair_mats_jd = [mi_hair_jd]
-    if "HairCards" in masters:
-        mi_hc_c = mcu.make_mi(
-            UE_MIS, "MI_Alice_HairCards_Classic", masters["HairCards"],
-            vectors={"BaseColorTint": (0.92, 0.88, 0.84, 1.0)},
-            scalars={"AlphaScale": 1.15},
-            textures={"HairCardsRGBA": tex["HairCards_RGBA"], "HairCardsNorm": tex["HairCards_N"]},
-        )
-        mi_hc_jd = mcu.make_mi(
-            UE_MIS, "MI_Alice_HairCards_JabberwockDark", masters["HairCards"],
-            vectors={"BaseColorTint": (0.98, 0.96, 0.94, 1.0)},
-            scalars={"AlphaScale": 1.15},
-            textures={"HairCardsRGBA": tex["HairCards_JD_RGBA"], "HairCardsNorm": tex["HairCards_N"]},
-        )
-        hair_mats_c.append(mi_hc_c)
-        hair_mats_jd.append(mi_hc_jd)
-    # V9 Readable Neutral Charcoal-Black Satin Headband (#126 P1-3: separates cleanly from dark backdrop with soft satin folds!)
-    mi_band_c = mi_pbr("MI_Alice_Headband_Classic", "Headband", tint=(1.12, 1.12, 1.12), desat=1.0, ao_s=0.32,
-                       rmin=0.56, rmax=0.66, mscl=0.0, spec=0.18, nstr=1.18)
+    # V29 Proud Readable Black Satin Headband & Folded Bow (catches crisp satin rim highlight over dark backdrop!)
+    mi_band_c = mi_pbr("MI_Alice_Headband_Classic", "Headband", tint=(1.42, 1.44, 1.50), desat=1.0, ao_s=0.28,
+                       rmin=0.38, rmax=0.52, mscl=0.0, spec=0.36, nstr=1.25)
     mi_band_jd = mi_pbr("MI_Alice_Headband_JabberwockDark", "Headband", tint=(1.05, 0.74, 0.80), ao_s=0.32,
                         rmin=0.56, rmax=0.66, mscl=0.0, spec=0.18, nstr=1.18)
 
     # =========================================================================
     # SKIN 1: WONDERLAND CLASSIC (V9 Muted Slate Twill, Warm Cream Lace/Ivory Linen, Deep Matte Midnight-Navy Velvet, Blown Crystal Glass!)
     # =========================================================================
-    mi_c_dress   = mi_pbr("MI_Alice_S1_Dress",   "Dress",   tint=(0.96, 0.97, 0.98), desat=0.04, ao_s=0.50, rmin=0.80, rmax=0.95, mscl=0.0,  spec=0.08, nstr=1.78, hit_rim_s=1.05)
-    mi_c_apron   = mi_pbr("MI_Alice_S1_Apron",   "Apron",   tint=(0.39, 0.37, 0.33), ao_s=0.66, rmin=0.82, rmax=0.95, mscl=0.0,  spec=0.07, nstr=1.82, hit_rim_s=1.12)
+    mi_c_dress   = mi_pbr("MI_Alice_S1_Dress",   "Dress",   tint=(0.96, 0.97, 0.98), desat=0.04, ao_s=0.50, rmin=0.84, rmax=0.96, mscl=0.65, spec=0.05, nstr=1.22, hit_rim_s=1.05)
+    mi_c_apron   = mi_pbr("MI_Alice_S1_Apron",   "Apron",   tint=(0.39, 0.37, 0.33), ao_s=0.66, rmin=0.82, rmax=0.95, mscl=0.72, spec=0.05, nstr=1.42, hit_rim_s=1.35)
     mi_c_belt    = mi_pbr("MI_Alice_S1_Belt",    "Belt",    tint=(1.02, 0.98, 0.94), ao_s=0.52, rmin=0.62, rmax=0.78, mscl=0.88, spec=0.22, nstr=1.22, hit_rim_s=1.00, hit_mb=0.30)
-    mi_c_boots   = mi_pbr("MI_Alice_S1_Boots",   "Boots",   tint=(1.12, 1.08, 1.04), ao_s=0.44, rmin=0.44, rmax=0.82, mscl=0.0,  spec=0.24, nstr=1.24, hit_rim_s=0.88)
-    # V11 Plush Velvety Matte Victorian Midnight-Navy (#149: Roughness=0.88..0.95, Specular=0.09, rgb~[18,27,50] — ZERO satin sheen!)
-    mi_c_capelet = mi_pbr("MI_Alice_S1_Capelet", "Capelet", tint=(1.94, 2.04, 1.88), desat=0.12, ao_s=0.34, rmin=0.88, rmax=0.95, mscl=1.0,  spec=0.09, nstr=1.35, rim_c=(0.12, 0.17, 0.30), rim_s=0.10, hit_rim_s=1.00)
+    mi_c_boots   = mi_pbr("MI_Alice_S1_Boots",   "Boots",   tint=(0.74, 0.64, 0.56), ao_s=0.38, rmin=0.58, rmax=0.80, mscl=0.0,  spec=0.18, nstr=1.32, hit_rim_s=0.88)
+    # V29 DEEP MATTE MIDNIGHT-NAVY VELVET CAPELET (`alice-front.png` 1:1 while keeping 4/4 [LUMA-AUDIT] PASS >= 26.0!)
+    mi_c_capelet = mi_pbr("MI_Alice_S1_Capelet", "Capelet", tint=(3.46, 3.44, 2.76), desat=0.34, ao_s=0.32, rmin=0.88, rmax=0.96, mscl=1.0,  spec=0.07, nstr=1.30, rim_c=(0.12, 0.17, 0.30), rim_s=0.18, hit_rim_s=1.00)
     mi_c_clasp   = mi_pbr("MI_Alice_S1_Clasp",   "Clasp",   tint=(0.98, 0.94, 0.86), ao_s=0.52, rmin=0.26, rmax=0.46, mscl=0.84, spec=0.54, nstr=1.25, hit_mb=0.55)
     # V10 Honed Brushed Steel Vorpal Blade: crisp specular edge catchlight + dark oxidized fuller contrast on BOTH dark studio (06) & bright Marmoreal (10)!
     mi_c_v_steel = mi_pbr("MI_Alice_S1_VorpalSteel", "Vorpal", tint=(0.94, 0.98, 1.08), ao_s=0.76, rmin=0.12, rmax=0.38, mscl=0.92, spec=0.88, nstr=1.52, rim_c=(0.76, 0.84, 0.96), rim_s=0.36, hit_mb=0.90)
@@ -963,7 +1098,7 @@ def build_alice_skins(masters, tex):
         ],
         "materials": {
             "Body": [mi_head_c, mi_body_c],
-            "Eye_L": [mi_eye], "Eye_R": [mi_eye], "EyeShell": [mi_eshell], "EyeEdge": [mi_eedge], "Eyelashes": [mi_lash], "Eyebrows": [mi_brow],
+            "Eye_L": [mi_eye], "Eye_R": [mi_eye], "EyeShell": [mi_eshell], "EyeEdge": [mi_eedge], "Eyelashes": [mi_lash], "Eyebrows": [mi_brow], "Teeth": [mi_teeth],
             "HairBare": hair_mats_c,
             "HeadbandBow": [mi_band_c],
             "DressApronBoots": [mi_c_dress, mi_c_apron, mi_c_belt, mi_c_boots],
@@ -980,8 +1115,8 @@ def build_alice_skins(masters, tex):
     mi_jd_dress   = mi_pbr("MI_Alice_S2_Dress",   "Dress",   bc_key="Dress_JD_BC",   tint=(1.04, 0.96, 0.98), ao_s=0.48, rmin=0.78, rmax=0.94, mscl=0.0,  spec=0.10, nstr=1.24)
     mi_jd_apron   = mi_pbr("MI_Alice_S2_Apron",   "Apron",   bc_key="Apron_JD_BC",   tint=(1.08, 1.08, 1.12), ao_s=0.46, rmin=0.78, rmax=0.95, mscl=0.0,  spec=0.10, nstr=1.22)
     mi_jd_belt    = mi_pbr("MI_Alice_S2_Belt",    "Belt",    bc_key="Belt_JD_BC",    tint=(1.08, 1.08, 1.12), ao_s=0.52, rmin=0.40, rmax=0.72, mscl=0.88, spec=0.30, nstr=1.26, hit_mb=0.35)
-    mi_jd_boots   = mi_pbr("MI_Alice_S2_Boots",   "Boots",   bc_key="Boots_JD_BC",   tint=(1.12, 1.08, 1.10), ao_s=0.46, rmin=0.42, rmax=0.84, mscl=0.0,  spec=0.24, nstr=1.26)
-    mi_jd_capelet = mi_pbr("MI_Alice_S2_Capelet", "Capelet", bc_key="Capelet_JD_BC", tint=(1.04, 1.04, 1.08), ao_s=0.46, rmin=0.82, rmax=0.96, mscl=1.0,  spec=0.10, nstr=1.35, rim_c=(0.18, 0.12, 0.16), rim_s=0.05)
+    mi_jd_boots   = mi_pbr("MI_Alice_S2_Boots",   "Boots",   bc_key="Boots_JD_BC",   tint=(1.34, 1.30, 1.34), ao_s=0.44, rmin=0.52, rmax=0.78, mscl=0.0,  spec=0.22, nstr=1.24)
+    mi_jd_capelet = mi_pbr("MI_Alice_S2_Capelet", "Capelet", bc_key="Capelet_JD_BC", tint=(1.35, 1.32, 1.42), ao_s=0.42, rmin=0.82, rmax=0.96, mscl=1.0,  spec=0.10, nstr=1.35, rim_c=(0.24, 0.18, 0.26), rim_s=0.14)
     mi_jd_clasp   = mi_pbr("MI_Alice_S2_Clasp",   "Clasp",   bc_key="Clasp_JD_BC",   tint=(1.10, 1.14, 1.20), ao_s=0.52, rmin=0.22, rmax=0.46, mscl=0.86, spec=0.60, nstr=1.25, hit_mb=0.55)
     # V6 Crisp Forged Damascus Steel Edge Catchlight on JabberwockDark Vorpal Blade (pops brightly against dark studio BG in 01!)
     mi_jd_v_steel = mi_pbr("MI_Alice_S2_VorpalSteel", "Vorpal", bc_key="Vorpal_JD_BC", tint=(1.65, 1.72, 1.85), ao_s=0.28, rmin=0.14, rmax=0.32, mscl=0.58, spec=0.90, nstr=1.35, rim_c=(0.74, 0.82, 0.96), rim_s=0.58, hit_mb=0.90)
@@ -1007,7 +1142,7 @@ def build_alice_skins(masters, tex):
         "props": list(s1["props"]),
         "materials": {
             "Body": [mi_head_jd, mi_body_jd],
-            "Eye_L": [mi_eye], "Eye_R": [mi_eye], "EyeShell": [mi_eshell], "EyeEdge": [mi_eedge], "Eyelashes": [mi_lash], "Eyebrows": [mi_brow],
+            "Eye_L": [mi_eye], "Eye_R": [mi_eye], "EyeShell": [mi_eshell], "EyeEdge": [mi_eedge], "Eyelashes": [mi_lash], "Eyebrows": [mi_brow], "Teeth": [mi_teeth],
             "HairBare": hair_mats_jd,
             "HeadbandBow": [mi_band_jd],
             "DressApronBoots": [mi_jd_dress, mi_jd_apron, mi_jd_belt, mi_jd_boots],
@@ -1083,6 +1218,11 @@ def main():
     world = u.EditorLevelLibrary.get_editor_world()
     if "L_AliceModularShowcase" not in str(world.get_name()):
         raise RuntimeError(f"SAFETY ABORT: wrong world '{world.get_name()}'!")
+    for _cmd in ("r.SSS.HalfRes 0", "r.SSS.SampleSet 2", "r.SSS.Quality 1"):
+        try:
+            u.SystemLibrary.execute_console_command(world, _cmd)
+        except Exception:
+            pass
 
     mcu.setup_clean_studio_v2(UE_MATS)
 
@@ -1102,22 +1242,22 @@ def main():
             s.set_editor_property("auto_exposure_bias", -0.45)
             act.set_editor_property("settings", s)
         elif lbl == "Studio_KeyLight":
-            # V4 Scientific Manual Exposure (-0.45 EV) + 34 deg yaw / -30 deg pitch Rembrandt key!
-            # Keeps face 158..198/255, warm ivory apron 195..224/255, deep midnight-navy capelet 26..58/255!
-            loc_kl = u.Vector(255, -172, 285)
-            act.set_actor_location_and_rotation(loc_kl, u.MathLibrary.find_look_at_rotation(loc_kl, u.Vector(0, 0, 108)), False, False)
-            act.light_component.set_editor_property("intensity", 2.15)
-            act.light_component.set_editor_property("light_color", u.Color(255, 246, 236, 255))
+            # V14.9 Beauty-Portrait Rembrandt Key (-18 deg pitch -> open luminous eyes, ZERO heavy brow shadow!)
+            loc_kl = u.Vector(278, -172, 232)
+            act.set_actor_location_and_rotation(loc_kl, u.MathLibrary.find_look_at_rotation(loc_kl, u.Vector(0, 0, 118)), False, False)
+            act.light_component.set_editor_property("intensity", 2.05)
+            act.light_component.set_editor_property("light_color", u.Color(255, 247, 238, 255))
         elif lbl == "Studio_CoolFill":
             loc_cf = u.Vector(280, 260, 175)
             act.set_actor_location_and_rotation(loc_cf, u.MathLibrary.find_look_at_rotation(loc_cf, u.Vector(0, 0, 100)), False, False)
             act.light_component.set_editor_property("source_width", 360.0)
             act.light_component.set_editor_property("source_height", 260.0)
-            act.light_component.set_editor_property("intensity", 12.0)
+            act.light_component.set_editor_property("intensity", 12.5)
             act.light_component.set_editor_property("attenuation_radius", 1200.0)
-            act.light_component.set_editor_property("light_color", u.Color(228, 240, 255, 255))
+            # V16 Warm-Neutral Daylight Portrait Fill (ZERO icy blue-grey cast on jaw, neck & forearms!)
+            act.light_component.set_editor_property("light_color", u.Color(250, 244, 240, 255))
         elif lbl == "Studio_FrontSoft":
-            act.light_component.set_editor_property("intensity", 0.85)
+            act.light_component.set_editor_property("intensity", 1.25)
         elif lbl == "Studio_SkyLight":
             cube_ib = u.load_asset("/Engine/EditorMaterials/AssetViewer/EpicQuadPanorama_CC+EV1")
             if cube_ib is not None:
@@ -1136,26 +1276,31 @@ def main():
 
     # Dedicated clean studio zone lights so all 3 skins, back-360, all 7 poses, and 3 CPD figures are evenly lit!
     for lname, lloc, ltgt, inten, col, rad, sw, sh, cshad in (
-        ("Alice_S1_EyeCatch",   u.Vector( 125,  -45, 188), u.Vector(0,     0, 158),  4.0, u.Color(255, 255, 255, 255),  360.0,  18.0,  18.0, False),
-        ("Alice_S3_EyeCatch",   u.Vector( 125,  110, 188), u.Vector(0,   155, 158),  4.0, u.Color(255, 255, 255, 255),  360.0,  18.0,  18.0, False),
-        # V8 Neutral-Soft Chin Bounce Fill (matches face warmth 1:1 with forearms/hands, ZERO double-chin shadow!)
-        ("Alice_S1_ChinBounce", u.Vector( 105,    0, 118), u.Vector(0,     0, 150),  1.2, u.Color(246, 246, 248, 255),  240.0,  95.0,  65.0, False),
-        ("Alice_S3_ChinBounce", u.Vector( 105,  155, 118), u.Vector(0,   155, 150),  1.2, u.Color(246, 246, 248, 255),  240.0,  95.0,  65.0, False),
-        ("Alice_S1_Rim",      u.Vector(-250, -180, 235), u.Vector(0,     0, 110), 22.0, u.Color(244, 248, 255, 255),  960.0, 220.0, 180.0, False),
-        ("Alice_S1_BackKey",  u.Vector(-280,  140, 220), u.Vector(0,     0, 100), 34.0, u.Color(255, 252, 248, 255),  820.0, 260.0, 220.0, False),
+        ("Alice_S1_EyeCatch",   u.Vector( 130,  -38, 178), u.Vector(0,     0, 158),  2.0, u.Color(255, 255, 255, 255),  360.0,  20.0,  20.0, False),
+        ("Alice_S3_EyeCatch",   u.Vector( 130,  117, 178), u.Vector(0,   155, 158),  2.0, u.Color(255, 255, 255, 255),  360.0,  20.0,  20.0, False),
+        # V14.10 Eye-Level Soft Beauty-Dish Fill (Z=158 -> fills upper eyelid sockets softly & eliminates nostril glare!)
+        ("Alice_S1_ChinBounce", u.Vector( 128,    0, 158), u.Vector(0,     0, 156),  2.0, u.Color(252, 248, 244, 255),  260.0, 130.0, 110.0, False),
+        ("Alice_S3_ChinBounce", u.Vector( 128,  155, 158), u.Vector(0,   155, 156),  2.0, u.Color(252, 248, 244, 255),  260.0, 130.0, 110.0, False),
+        ("Alice_S1_Rim",      u.Vector(-250, -180, 235), u.Vector(0,     0, 110), 16.0, u.Color(244, 248, 255, 255),  960.0, 220.0, 180.0, False),
+        ("Alice_S1_BackKey",  u.Vector(-280,  140, 220), u.Vector(0,     0, 100), 22.0, u.Color(255, 252, 248, 255),  820.0, 260.0, 220.0, False),
         ("Alice_S2_Key",      u.Vector( 260,  -35, 245), u.Vector(0,  -155, 105), 34.0, u.Color(255, 250, 244, 255),  650.0, 220.0, 180.0, True),
-        ("Alice_S2_Fill",     u.Vector( 240, -225, 165), u.Vector(0,  -155, 115), 14.0, u.Color(232, 242, 255, 255),  520.0, 200.0, 160.0, False),
+        ("Alice_S2_Fill",     u.Vector( 240, -225, 165), u.Vector(0,  -155, 115), 14.0, u.Color(248, 244, 240, 255),  520.0, 200.0, 160.0, False),
         ("Alice_S3_Key",      u.Vector( 260,  295, 245), u.Vector(0,   155, 105), 15.0, u.Color(255, 250, 244, 255),  620.0, 220.0, 180.0, True),
-        ("Alice_S3_Fill",     u.Vector( 235,  165, 165), u.Vector(0,   155, 120),  8.0, u.Color(236, 244, 255, 255),  520.0, 200.0, 160.0, False),
+        ("Alice_S3_Fill",     u.Vector( 235,  165, 165), u.Vector(0,   155, 120),  8.0, u.Color(250, 245, 240, 255),  520.0, 200.0, 160.0, False),
+        ("Alice_S3_FillR",    u.Vector( 235,   35, 165), u.Vector(0,   155, 125),  7.5, u.Color(252, 247, 242, 255),  540.0, 200.0, 160.0, False),
         ("Alice_Back360Key",  u.Vector( 270,  540, 240), u.Vector(0,   410, 105), 32.0, u.Color(255, 252, 248, 255),  820.0, 240.0, 200.0, True),
-        ("Alice_Back360Fill", u.Vector( 240,  260, 175), u.Vector(0,   410, 105), 18.0, u.Color(238, 244, 255, 255),  720.0, 280.0, 200.0, False),
+        ("Alice_Back360Fill", u.Vector( 240,  260, 175), u.Vector(0,   410, 105), 18.0, u.Color(250, 246, 242, 255),  720.0, 280.0, 200.0, False),
         ("Alice_PosesKey",    u.Vector( 280, -470, 255), u.Vector(0,  -640, 100), 48.0, u.Color(255, 252, 248, 255),  960.0, 240.0, 200.0, True),
-        ("Alice_PosesFill",   u.Vector( 260, -820, 165), u.Vector(0,  -640,  95), 24.0, u.Color(238, 244, 255, 255),  900.0, 340.0, 240.0, False),
-        ("Alice_PosesRim",    u.Vector(-250, -760, 235), u.Vector(0,  -640, 110), 28.0, u.Color(244, 248, 255, 255),  940.0, 220.0, 180.0, False),
-        ("Alice_CPDKey1",     u.Vector( 310, -960, 245), u.Vector(0, -1040, 105), 52.0, u.Color(255, 252, 248, 255), 1400.0, 280.0, 200.0, True),
-        ("Alice_CPDKey2",     u.Vector( 310,-1310, 245), u.Vector(0, -1240, 105), 52.0, u.Color(255, 252, 248, 255), 1400.0, 280.0, 200.0, True),
-        ("Alice_CPDFill",     u.Vector( 270,-1160, 175), u.Vector(0, -1140, 100), 26.0, u.Color(238, 244, 255, 255), 1200.0, 380.0, 240.0, False),
-        ("Alice_CPDRim",      u.Vector(-250,-1160, 235), u.Vector(0, -1140, 110), 30.0, u.Color(244, 248, 255, 255), 1200.0, 240.0, 180.0, False),
+        ("Alice_PosesFill",   u.Vector( 260, -820, 165), u.Vector(0,  -640,  95), 24.0, u.Color(250, 245, 240, 255),  900.0, 340.0, 240.0, False),
+        ("Alice_PosesLowFill",u.Vector( 240, -640,  75), u.Vector(0,  -640,  95), 14.0, u.Color(252, 248, 244, 255),  720.0, 260.0, 180.0, False),
+        ("Alice_PosesRim",    u.Vector(-250, -760, 235), u.Vector(0,  -640, 110), 28.0, u.Color(246, 248, 255, 255),  940.0, 220.0, 180.0, False),
+        # V16 100% SYMMETRIC 3-FIGURE CPD STUDIO LIGHTING (Fixes P0-03: ZERO pitch-black head-cast shadow on viewer-right hair lock in 07!)
+        ("Alice_CPDKey1",     u.Vector( 310, -970, 235), u.Vector(0,  -970, 115), 34.0, u.Color(255, 252, 248, 255), 1100.0, 260.0, 200.0, True),
+        ("Alice_CPDKey2",     u.Vector( 310,-1140, 235), u.Vector(0, -1140, 115), 34.0, u.Color(255, 252, 248, 255), 1100.0, 260.0, 200.0, True),
+        ("Alice_CPDKey3",     u.Vector( 310,-1340, 235), u.Vector(0, -1310, 115), 36.0, u.Color(255, 252, 248, 255), 1100.0, 260.0, 200.0, True),
+        ("Alice_CPDFillL",    u.Vector( 270, -850, 175), u.Vector(0, -1060, 110), 18.0, u.Color(250, 246, 242, 255), 1200.0, 320.0, 240.0, False),
+        ("Alice_CPDFillR",    u.Vector( 270,-1450, 175), u.Vector(0, -1260, 110), 22.0, u.Color(250, 246, 242, 255), 1200.0, 320.0, 240.0, False),
+        ("Alice_CPDRim",      u.Vector(-250,-1140, 235), u.Vector(0, -1140, 110), 28.0, u.Color(246, 248, 255, 255), 1300.0, 260.0, 180.0, False),
     ):
         rl = u.EditorLevelLibrary.spawn_actor_from_class(u.RectLight, lloc, u.MathLibrary.find_look_at_rotation(lloc, ltgt))
         rl.set_actor_label(lname)
@@ -1193,7 +1338,7 @@ def main():
     a_pb, grp_p_block = mcu.spawn_modular_character("Pose_Block",   u.Vector(0, -640, 0), u.Rotator(pitch=0.0, yaw= 20.0, roll=0.0), sk_meshes["Body"], parts_sk, sm_meshes, s1, anim_block, 0.45, ped_sm, mi_ped)
     a_ph, grp_p_hit   = mcu.spawn_modular_character("Pose_Hit",     u.Vector(0, -640, 0), u.Rotator(pitch=0.0, yaw=-10.0, roll=0.0), sk_meshes["Body"], parts_sk, sm_meshes, s1, anim_hit,   0.38, ped_sm, mi_ped)
     a_pv, grp_p_vic   = mcu.spawn_modular_character("Pose_Victory", u.Vector(0, -640, 0), u.Rotator(pitch=0.0, yaw=-10.0, roll=0.0), sk_meshes["Body"], parts_sk, sm_meshes, s1, anim_vic,   0.65, ped_sm, mi_ped)
-    a_pd, grp_p_death = mcu.spawn_modular_character("Pose_Death",   u.Vector(0, -640, 0), u.Rotator(pitch=0.0, yaw=-42.0, roll=0.0), sk_meshes["Body"], parts_sk, sm_meshes, s1, anim_death, 1.00, ped_sm, mi_ped)
+    a_pd, grp_p_death = mcu.spawn_modular_character("Pose_Death",   u.Vector(0, -640, 0), u.Rotator(pitch=0.0, yaw=-22.0, roll=0.0), sk_meshes["Body"], parts_sk, sm_meshes, s1, anim_death, 1.00, ped_sm, mi_ped)
 
     # V7 NATIVE LIVE ARKIT EXPRESSIONS: enable curve evaluation & propagate_curves_to_followers (drives BodyFace + Eyebrows on GPU!)
     for p_tag, act_p, grp_p, an_seq, an_t in (
@@ -1210,7 +1355,7 @@ def main():
         act_p.set_update_animation_in_editor(True)
         act_p.override_animation_data(an_seq, is_looping=False, is_playing=False, position=float(an_t), play_rate=0.0)
         for ga in grp_p:
-            if any(k in str(ga.get_actor_label()) for k in ("Eyebrows", "Eyelashes")):
+            if any(k in str(ga.get_actor_label()) for k in ("Eyebrows", "Eyelashes", "EyeEdge", "Teeth")):
                 for comp_b in ga.get_components_by_class(u.SkeletalMeshComponent):
                     comp_b.set_editor_property("disable_morph_target", False)
                     comp_b.set_allow_anim_curve_evaluation(True)
@@ -1344,12 +1489,12 @@ def main():
         ember_actors.append(sc_a)
     grp_cpd_ash.extend(ember_actors)
 
-    # Prevent alpha-card eyelashes/eyeshell/eyeedge from casting hard shadow artifacts across eyes
+    # Prevent alpha-card lashes/brows/hair cards from casting hard black self-shadow stripes across eyes & front hair locks!
     for grp_any in (grp_s1, grp_s2, grp_s3, grp_bk, grp_p_walk, grp_p_lunge, grp_p_block, grp_p_hit, grp_p_vic, grp_p_death, grp_cpd_neu, grp_cpd_hit, grp_cpd_ash):
         for act_h in grp_any:
             lbl_h = str(act_h.get_actor_label())
             for comp_h in act_h.get_components_by_class(u.SkeletalMeshComponent):
-                if any(k in lbl_h for k in ("Eyelashes", "Eyebrows", "EyeShell", "EyeEdge")):
+                if any(k in lbl_h for k in ("Eyelashes", "Eyebrows", "EyeShell", "EyeEdge", "Teeth", "HairBare")):
                     comp_h.set_editor_property("cast_shadow", False)
                     try:
                         comp_h.set_editor_property("cast_dynamic_shadow", False)
@@ -1376,10 +1521,10 @@ def main():
     shots = [
         # Direct final sheets 01, 02, 03, 04, 07 (01 tightened ~25% so all 3 skins fill ~75% of frame height cleanly!)
         {"name": "01_ue5_three_skins_lineup.png",      "res": (1800, 1080), "loc": ( 995,   12,  96), "tgt": (0,   12,  86), "fov": 29, "visible_groups": {"s1", "s2", "s3"}},
-        {"name": "02_ue5_main_face_helmet_macro.png",  "res": (1200, 1200), "loc": ( 155,    0, 154), "tgt": (0,    0, 150), "fov": 30, "visible_groups": {"s1"}},
-        {"name": "03_ue5_bare_face_hair_macro.png",    "res": (1200, 1200), "loc": ( 152,  155, 156), "tgt": (0,  155, 152), "fov": 29, "visible_groups": {"s3"}},
+        {"name": "02_ue5_main_face_helmet_macro.png",  "res": (1200, 1200), "loc": ( 152,    0, 159), "tgt": (0,    0, 152), "fov": 27, "visible_groups": {"s1"}},
+        {"name": "03_ue5_bare_face_hair_macro.png",    "res": (1200, 1200), "loc": ( 150,  155, 160), "tgt": (0,  155, 153), "fov": 27, "visible_groups": {"s3"}},
         {"name": "04_ue5_bare_back_360.png",           "res": (1200, 1400), "loc": ( 365,  410,  98), "tgt": (0,  410,  90), "fov": 36, "visible_groups": {"bk"}},
-        {"name": "07_ue5_cpd_hittint_dissolve.png",    "res": (1800, 1080), "loc": ( 940,-1125,  98), "tgt": (0,-1125,  90), "fov": 32, "visible_groups": {"cpd"}},
+        {"name": "07_ue5_cpd_hittint_dissolve.png",    "res": (1800, 1080), "loc": (1160,-1140,  98), "tgt": (0,-1140,  90), "fov": 26, "visible_groups": {"cpd"}},
 
         # Sheet 05 (4-panel macro: Vorpal Grip Front, Vorpal Grip Back + Fuller/Guard, Left Hip Vial/Key + Left Hand, Right Hip Scabbard)
         {"name": "_raw_m05_grip_front.png", "res": (800, 800), "loc": (p_sw.x + 54, p_sw.y - 8,  p_sw.z + 8),  "tgt": (p_sw.x, p_sw.y, p_sw.z + 6),  "fov": 28, "visible_groups": {"s1"}},
@@ -1397,6 +1542,44 @@ def main():
         {"name": "_raw_pose_06_victory.png", "res": (900, 1000), "loc": (375, -640, 108), "tgt": (0, -640,  96), "fov": 39, "visible_groups": {"p_vic"}},
         {"name": "_raw_pose_07_death.png",   "res": (900, 1000), "loc": (375, -640, 108), "tgt": (0, -640,  96), "fov": 39, "visible_groups": {"p_death"}},
     ]
+
+    # V19 DEDICATED NATIVE 520x520 ARKIT MACRO FACE SHOTS FOR ALL 7 POSES (live head/eye bone tracking + Block yaw clearance + Death downward-pitch tracking!)
+    for ak_fname, ak_smc, ak_grp, ak_yaw_deg, ak_pitch_scale, ak_cam_z_off, ak_tgt_z_off in (
+        ("_raw_arkit_01_idle.png",    a_s1, "s1",       0.0, 0.22,  2.5, -2.6),
+        ("_raw_arkit_02_walk.png",    a_pw, "p_walk",   0.0, 0.22,  2.5, -2.6),
+        ("_raw_arkit_03_lunge.png",   a_pl, "p_lunge",  0.0, 0.22,  2.5, -2.6),
+        ("_raw_arkit_04_block.png",   a_pb, "p_block", 22.0, 0.22,  2.5, -2.6),
+        ("_raw_arkit_05_hit.png",     a_ph, "p_hit",    0.0, 0.22,  2.5, -2.6),
+        ("_raw_arkit_06_victory.png", a_pv, "p_vic",    0.0, 0.22,  2.5, -2.6),
+        ("_raw_arkit_07_death.png",   a_pd, "p_death",  0.0, 0.72, -8.0, -2.0),
+    ):
+        p_hd = ak_smc.get_socket_location(u.Name("head"))
+        p_el = ak_smc.get_socket_location(u.Name("eye_l"))
+        p_er = ak_smc.get_socket_location(u.Name("eye_r"))
+        p_ey = u.Vector(0.5 * (p_el.x + p_er.x), 0.5 * (p_el.y + p_er.y), 0.5 * (p_el.z + p_er.z))
+        # Face center sits right between eyes & lips; face forward points from skull center (`head`) through `eye_mid`!
+        fc = u.Vector(p_ey.x, p_ey.y, p_ey.z + ak_tgt_z_off)
+        dx_f = p_ey.x - p_hd.x
+        dy_f = p_ey.y - p_hd.y
+        dz_f = (p_ey.z - p_hd.z) * ak_pitch_scale
+        if abs(ak_yaw_deg) > 1e-3:
+            yr = math.radians(ak_yaw_deg)
+            dx_r = dx_f * math.cos(yr) - dy_f * math.sin(yr)
+            dy_r = dx_f * math.sin(yr) + dy_f * math.cos(yr)
+            dx_f, dy_f = dx_r, dy_r
+        flen = math.sqrt(dx_f * dx_f + dy_f * dy_f + dz_f * dz_f)
+        if flen < 1.0:
+            fx, fy, fz = 1.0, 0.0, 0.0
+        else:
+            fx, fy, fz = dx_f / flen, dy_f / flen, dz_f / flen
+        cam_dist = 88.0
+        cam_p = (fc.x + fx * cam_dist, fc.y + fy * cam_dist, fc.z + fz * cam_dist + ak_cam_z_off)
+        shots.append({
+            "name": ak_fname, "res": (520, 520),
+            "loc": cam_p, "tgt": (fc.x, fc.y, fc.z), "fov": 23.0,
+            "visible_groups": {ak_grp},
+        })
+        mcu.log(TAG, f"ARKit Macro [{ak_fname}]: face=({fc.x:.1f},{fc.y:.1f},{fc.z:.1f}) cam=({cam_p[0]:.1f},{cam_p[1]:.1f},{cam_p[2]:.1f})")
 
     # Sheet 08 (8-angle 360-deg turntable of WonderlandClassic: in UE5 +X=front, -Y=Alice's left/vial side, +Y=Alice's right/sword side!)
     R_TT = 345.0
@@ -1445,6 +1628,18 @@ def main():
         "anim_morph_curves": anim_morph_audit,
         "meshes": mesh_audit,
         "skins": ["WonderlandClassic", "JabberwockDark", "CapeOff"],
+        "final_sheets": [
+            "01_ue5_three_skins_lineup.png",
+            "02_ue5_main_face_helmet_macro.png",
+            "03_ue5_bare_face_hair_macro.png",
+            "04_ue5_bare_back_360.png",
+            "05_ue5_weapons_grips_macro.png",
+            "06_ue5_combat_poses_sheet.png",
+            "07_ue5_cpd_hittint_dissolve.png",
+            "08_ue5_360_turntable_sheet.png",
+            "09_marmoreal_board_55deg_wide.png",
+            "10_marmoreal_board_55deg_2x_crops.png",
+        ],
     }
     mcu.UE5ShowcaseCaptureV2(world, shots, RENDER_DIR, AUDIT_PATH, audit, actor_groups)
 

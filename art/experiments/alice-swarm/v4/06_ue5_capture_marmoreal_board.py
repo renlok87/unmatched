@@ -223,7 +223,7 @@ def main():
     # 3. Load Alice modular assets
     body_sk = _load(f"{UE_MESHES}/SK_Alice_Body")
     parts_sk = {k: _load(f"{UE_MESHES}/SK_Alice_{k}") for k in (
-        "Eye_L", "Eye_R", "EyeShell", "EyeEdge", "Eyelashes", "Eyebrows",
+        "Eye_L", "Eye_R", "EyeShell", "EyeEdge", "Eyelashes", "Eyebrows", "Teeth",
         "HairBare", "HeadbandBow", "DressApronBoots", "Capelet",
     )}
     sm_meshes = {
@@ -361,7 +361,7 @@ def main():
         for act_h in grp:
             lbl_h = str(act_h.get_actor_label())
             for comp_h in act_h.get_components_by_class(u.SkeletalMeshComponent):
-                if any(k in lbl_h for k in ("EyeShell", "EyeEdge", "Eyelashes", "Eyebrows")):
+                if any(k in lbl_h for k in ("EyeShell", "EyeEdge", "Eyelashes", "Eyebrows", "Teeth")):
                     comp_h.set_editor_property("cast_shadow", False)
                     try:
                         comp_h.set_editor_property("cast_dynamic_shadow", False)

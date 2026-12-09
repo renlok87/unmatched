@@ -1,0 +1,32 @@
+{
+  "critic": "blind-critic-b-v22",
+  "model": "neon-high",
+  "asset_id": "ASSET-ALICE-001",
+  "verdict": "PASS",
+  "overall_score": 8.73,
+  "p0_count": 0,
+  "scores": {
+    "silhouette_concept_match": 8.7,
+    "face_anatomy_likeness": 8.4,
+    "hair_quality_360": 8.0,
+    "costume_materials_detail": 8.6,
+    "weapons_props_grips": 9.1,
+    "poses_grounding_arkit": 8.8,
+    "modularity_skins_cpd": 9.2,
+    "marmoreal_board_55deg": 8.9,
+    "technical_gates_ue5": 8.9
+  },
+  "p0_defects": [],
+  "p1_notes": [
+    "02_ue5_main_face_helmet_macro.png & 03_ue5_bare_face_hair_macro.png (upper forehead temples, left/right of center part): solid sculpted hair cap meets forehead skin along a crisp stepped/notched hairline border rather than feathered hair transition; macro hair reads slightly clay-like and uniformly straw-yellow compared to multi-tonal golden-honey strands in neutral_face_front.png.",
+    "02_ue5_main_face_helmet_macro.png & 03_ue5_bare_face_hair_macro.png (mid-cheek / ear edges): small angular lock protrusions jut slightly outward behind the front hair waves; facial likeness is slightly rounder in the jaw/nose tip with lighter, straighter eyebrows than neutral_face_front.png.",
+    "02_ue5_main_face_helmet_macro.png (capelet inner front edges flanking pocket watch chain & outer shoulder drape): gold border trim appears slightly stretched/wavy compared to the crisp scalloped lace filigree in alice-front.png, and capelet shoulder corners flare slightly stiffly/horizontally.",
+    "05_ue5_weapons_grips_macro.png (top-left & bottom-left sleeve cuffs, plus right-hand fingers): sleeve lace cuffs are opaque cream bands with embossed pattern rather than perforated scalloped lace; fingers have smooth porcelain-like skin shading with minimal knuckle/fingernail definition, though the 5-finger grip wrap is clipping-free.",
+    "01_ue5_three_skins_lineup.png, 04_ue5_bare_back_360.png & 08_ue5_360_turntable_sheet.png (boots & lower skirt back): boot leather shading is slightly glossy/reddish-brown with minor geometric chunkiness/faceting around the rear heel counters in 04_ue5_bare_back_360.png; a faint lighter-blue horizontal band sits just above the navy-and-gold skirt hem trim on the back.",
+    "01_ue5_three_skins_lineup.png (right figure, JabberwockDark): white/silver hair reads slightly chalky/flat in shadow compared to the rich contrast of the dark crimson/navy outfit.",
+    "10_marmoreal_board_55deg_2x_crops.png (top-right panel, WonderlandClassic Lunge M18, character left shoulder crease): minor pose-dependent poke-through of the light-blue puffed sleeve along the rear-left edge of the navy capelet during the deep lunge twist.",
+    "06_ue5_combat_poses_sheet.png (middle-right panel, 7. DeathSettle): Vorpal Blade crossguard/hilt sits in very tight grazing proximity to the folded apron/skirt edge during the kneeling collapse pose (no obvious hard piercing, but tight clearance).",
+    "ue5_import_audit.json (technical optimization & metadata): 89 textures all marked never_stream=true is VRAM-heavy for a single hero (worth considering ORM/mask packing across skins); 69 bones omits extra forearm/upperarm twist bones (no visual candy-wrapper defect observed); renders[].bytes reports identical 2244875 bytes for 4 visually distinct sheets (02, 03, 04, 07), indicating a minor audit-script metadata quirk."
+  ],
+  "summary": "PASS (8.73/10.0, 0 P0 defects). UE 5.9 Alice (ASSET-ALICE-001) meets commercial AA+/AAA tabletop miniature standards with strong concept fidelity, crisp Vorpal Blade/vial/key/scabbard prop craftsmanship and clipping-free 5-finger grip, complete 360-degree under-capelet modular modeling (ruffled collar, front buttons, back corset lacing), cohesive 3-skin lineup, textbook-synchronized CPD HitTint and Ash Dissolve across all body and prop meshes, expressive clipping-free 14-morph ARKit combat poses grounded cleanly on the plinth, sharp 2x Marmoreal 55-degree board readability with LOD0 lock, and passing UE5 import gates. Remaining items are strictly minor P1 polish (macro hairline stepping/clay hair feel, slight capelet-sleeve poke-through in Lunge, opaque cuff lace, rear boot heel polish, JabberwockDark hair value nuance, and texture count/audit metadata cleanup)."
+}

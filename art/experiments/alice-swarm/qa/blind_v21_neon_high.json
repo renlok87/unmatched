@@ -1,0 +1,35 @@
+{
+  "critic": "blind-critic-b-v21",
+  "model": "neon-high",
+  "asset_id": "ASSET-ALICE-001",
+  "verdict": "FAIL",
+  "overall_score": 7.9,
+  "p0_count": 3,
+  "scores": {
+    "silhouette_concept_match": 8.3,
+    "face_anatomy_likeness": 7.2,
+    "hair_quality_360": 4.8,
+    "costume_materials_detail": 8.2,
+    "weapons_props_grips": 9.1,
+    "poses_grounding_arkit": 7.6,
+    "modularity_skins_cpd": 9.0,
+    "marmoreal_board_55deg": 8.2,
+    "technical_gates_ue5": 8.7
+  },
+  "p0_defects": [
+    "Hair crown seam and plastic ribbon front locks (03_ue5_bare_face_hair_macro.png upper forehead/crown; 02_ue5_main_face_helmet_macro.png forehead and front locks; 04_ue5_bare_back_360.png upper occiput): Removing the headband in CapeOff exposes a harsh, unbroken horizontal geometry/UV step across the top of the head where a smooth dome cap meets flat, opaque clay-ribbon front locks; the forehead hairline forms a hard geometric inverted-V cutout with zero feathered alpha transition and visible flat card overlap edges on the viewer-right lock.",
+    "Severe 360-degree hair albedo and roughness mismatch (08_ue5_360_turntable_sheet.png 135/180/225 deg panels; 02_ue5_main_face_helmet_macro.png and 03_ue5_bare_face_hair_macro.png crown vs. front locks; 10_marmoreal_board_55deg_2x_crops.png all 4 quadrants): The crown and back hair shift to a dark, glossy coppery-orange/ginger sheen that clashes sharply with the pale matte straw-beige front slabs and diverges from the cohesive golden-blonde hair in alice-front.png and alice-back.png, remaining conspicuous even in 55-degree Marmoreal board crops.",
+    "ARKit browDown eyebrow mesh clipping into forehead skin (06_ue5_combat_poses_sheet.png bottom row: ARKit 3 Lunge, ARKit 4 Block, ARKit 5 Hit): Under browDownLeft/Right weights (0.78-0.85), the separate SK_Alice_Eyebrows mesh sinks beneath the SK_Alice_Body forehead surface, fracturing both eyebrows into discontinuous dark specks/smudges with skin clipping directly through the mid-brow."
+  ],
+  "p1_notes": [
+    "Eyebrow tint and feathering (02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png): Eyebrows are noticeably darker (near-black) and harder-edged than the soft light-brown feathered brows in neutral_face_front.png.",
+    "Facial likeness and smile polish (02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 06_ue5_combat_poses_sheet.png ARKit 6 Victory): Jawline is slightly heavier/squarer and nose tip slightly broader than neutral_face_front.png; Victory smile corners look mildly stiff.",
+    "Capelet border fidelity and shoulder folds (02_ue5_main_face_helmet_macro.png, 01_ue5_three_skins_lineup.png): Gold hem trim reads as thick wavy multi-line stripes rather than fine scalloped scrollwork filigree from alice-front.png, with slight angular pinching at the outer shoulder corners.",
+    "Apron bib ruffles and sleeve cuffs (02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 05_ue5_weapons_grips_macro.png top-left and bottom-left): Vertical apron bib edges look slightly chunky/low-poly stepped, and sleeve cuffs are smooth embossed cylinders lacking the delicate scalloped lace cutouts from alice-front.png.",
+    "Minor skirt hem UV highlight and flat back corset lacing (04_ue5_bare_back_360.png, 05_ue5_weapons_grips_macro.png bottom-right): A thin bright-blue horizontal line sits directly above the navy skirt hem band, and CapeOff back corset lacing reads flat/painted rather than sculpted 3D laces.",
+    "Top-down hair ear-tufts and pose hair rigidity (10_marmoreal_board_55deg_2x_crops.png all 4 quadrants; 06_ue5_combat_poses_sheet.png ARKit 7 Death): Small hair clumps poke sideways behind the ears from 55 degrees above, and front hair ribbons stay rigid over the shoulder/cheek during Lunge and DeathSettle.",
+    "Macro hand micro-detail (05_ue5_weapons_grips_macro.png top-left and bottom-left): 5-finger articulation and Vorpal blade grip are clean, but knuckle and fingernail detail is slightly smooth at macro magnification.",
+    "UE5 packaging and rig notes (ue5_import_audit.json): 89 non-streaming textures (all_textures_never_stream: true) are heavy for runtime VRAM and could be packed/consolidated; bone_count of 69 passes deformation checks cleanly but lacks secondary hair/cloth bones for dynamic drape."
+  ],
+  "summary": "FAIL (7.90 / 10.0, 3 P0 defects). Alice (ASSET-ALICE-001) demonstrates strong AA+/AAA craft in weapons/props/5-finger grips (9.1), modular skins and CPD HitTint/Ash Dissolve (9.0), UE5 technical gates (8.7), costume weaving/pocket-watch detail (8.2), silhouette (8.3), and Marmoreal 55-degree board integration (8.2). However, the asset is blocked from shipping by two major visual areas: (1) hair construction and shading (4.8), where CapeOff exposes a hard horizontal cap-to-ribbon seam across the crown, flat clay-strip front locks with a harsh inverted-V forehead cutout, and a jarring glossy coppery-orange back/crown vs. pale beige front mismatch; and (2) ARKit browDown eyebrow mesh clipping into the forehead skin during Lunge, Block, and HitReact facial expressions (06_ue5_combat_poses_sheet.png)."
+}

@@ -1,0 +1,37 @@
+{
+  "critic": "blind-critic-a-v23",
+  "model": "gemini-4-neon-xhigh",
+  "verdict": "PASS",
+  "overall_score": 8.87,
+  "p0_count": 0,
+  "category_scores": {
+    "silhouette": 8.8,
+    "face": 8.5,
+    "hair_360": 8.2,
+    "costume": 8.6,
+    "weapons_grips": 9.3,
+    "poses_arkit": 8.9,
+    "modularity_cpd": 9.2,
+    "marmoreal_55deg": 8.9,
+    "tech_gates": 9.4
+  },
+  "p0_issues": [],
+  "p1_issues": [
+    "Boots roughness is too low (overly glossy/varnished leather), producing stark dark/amber specular reflection bands on the boot backs in 04_ue5_bare_back_360.png compared to the softer matte weathered brown leather in alice-front.png and alice-back.png.",
+    "Hair hairline in macro close-ups (02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png) has a hard wig-edge transition without feathered baby hairs, sculpted hair strands read slightly matte/monotone golden-yellow compared to neutral_face_front.png, back hair volume is slightly narrower than alice-back.png, and outward mid-wave bends behind the temples read as subtle side tufts at 55 deg top-down (10_marmoreal_board_55deg_2x_crops.png).",
+    "Minor facial likeness delta vs neutral_face_front.png: lower cheeks/jaw are slightly fuller, nose tip slightly wider, and eyes marginally smaller, though likeness remains recognizable and appealing.",
+    "Navy capelet median luminance (26.9 in luminance_audit.json) sits just 0.9 units above the [26, 58] floor, leaving shadowed folds fairly dark; outer capelet shoulder edges flare slightly stiffer than the concept drape, and front V-opening trim uses simpler parallel wavy lines rather than fine scalloped filigree.",
+    "Sleeve lace cuffs (01, 05) read thicker/more solid with surface-textured lace rather than delicate open scalloped lace edges; apron bib side ruffles are softer and lack the dainty top horizontal ruffle seen in alice-front.png; CapeOff collar bottom flap (03) is slightly flat.",
+    "LungeAttack sword arm posture (06_ue5_combat_poses_sheet.png, 10_marmoreal_board_55deg_2x_crops.png) is somewhat upright/conservative rather than a full forward blade thrust or slash, and long front hair locks exhibit mild rigidity during extreme head pitch/recoil."
+  ],
+  "strengths": [
+    "Zero ship-blocking visual or technical defects across all 10 UE 5.9 sheets: zero severe clipping across capelet, arms, hair, headband, skirt, legs, or boots in all 7 combat poses (including crouched DeathSettle and raised-arm Victory), zero plinth overhang, and zero floating parts.",
+    "Standout AAA weapon and prop execution (05_ue5_weapons_grips_macro.png): crisp 5-finger wrap around the Vorpal sword ribbed grip with 0.0 cm socket readback error, sharp engraved steel fuller and ornate brass S-quillon guard, translucent cobalt glass Drink Me vial with cork and ornate brass key on the left hip, and clean stitched leather scabbard with brass studs and gold chape clearing the pleated skirt cleanly at all 360 deg angles.",
+    "Exceptional chest pocket-watch clasp (02_ue5_main_face_helmet_macro.png) with readable Roman-numeral dial, floral gold rosettes, and continuous 3D draped chain, paired with crisp gold spade/filigree embroidery on both the apron and skirt hem.",
+    "Strong modular skin engineering (01, 03, 04): WonderlandClassic, JabberwockDark, and CapeOff are visually cohesive and cleanly authored, including full back corset lacing and shoulder detail underneath the removable capelet.",
+    "Uniform, artifact-free native CPD HitTint and bottom-up Ash Dissolve (07, 09, 10) across all modular meshes and attached props, complete with glowing ember edges, drifting particles, and plinth glow.",
+    "Expressive, clean ARKit facial blendshapes across all 7 combat clips (06_ue5_combat_poses_sheet.png) with spotless closed eyelids in HitReact/DeathSettle (no eyeball poke-through), well-seated brows, and clean visible teeth in LungeAttack.",
+    "Excellent 55 deg tabletop readability and scale on the Marmoreal board (09, 10) alongside 100% passing technical gates (LOD0 lock across 12 skeletal meshes, 87,714 tris, 69 bones, 14 ARKit morphs, 89 never-stream/non-VT textures, seamless head/body skin parity, and 4/4 luminance audit passes)."
+  ],
+  "summary": "ASSET-ALICE-001 passes blind commercial AA+/AAA tabletop miniature QA with an overall score of 8.87/10 and 0 P0 blockers. Silhouette, proportions, 5-finger weapon/prop macros, 3-skin modularity (including fully finished CapeOff back lacing), CPD HitTint/Ash Dissolve, 7 grounded combat poses with clean 14-curve ARKit expressions, Marmoreal 55 deg gameplay readability, and all UE 5.9 technical/luminance gates meet shipping standards. Only non-blocking P1 polish items remain: toning down boot leather glossiness, softening the macro hairline/hair strand tonal variation and 55 deg temple tufts, lifting navy capelet shadow value slightly off the luminance floor, refining sleeve lace/apron ruffle crispness, and pushing LungeAttack blade extension slightly further."
+}

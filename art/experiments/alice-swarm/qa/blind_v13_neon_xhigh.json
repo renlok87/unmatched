@@ -1,0 +1,91 @@
+{
+  "auditor": "blind-critic-a-v13",
+  "model": "gemini-4-neon-xhigh",
+  "version": "v13",
+  "verdict": "FAIL",
+  "overall_score": 5.8,
+  "category_scores": {
+    "concept_silhouette_1to1": 7.2,
+    "face_skin_likeness": 3.2,
+    "hair_quality_360": 3.0,
+    "cloth_ornament_pbr": 6.4,
+    "weapons_grips_props": 8.4,
+    "rigging_poses_grounding": 5.4,
+    "three_skins_cpd": 8.0,
+    "marmoreal_55deg_board": 6.2
+  },
+  "p0_blockers": [
+    {
+      "id": "P0-1",
+      "sheet": "01_ue5_three_skins_lineup.png, 02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 07_ue5_cpd_hittint_dissolve.png, 08_ue5_360_turntable_sheet.png",
+      "issue": "Uncanny glowing/blank white zombie eyes and virtually invisible eyelashes",
+      "evidence": "At full-body distance (01, 07, 08 front/45/315), all three skins show washed-out glowing white orbs with no readable pupils or irises, creating an immediate horror-doll stare. In macros (02, 03), the irises are over-bright electric ice-blue lacking the concept's dark navy limbal ring, deep black pupil contrast, and upper-eyelid occlusion shadow (EyeShell AO), while eyelashes fail to read as a crisp lash line framing the eyelids."
+    },
+    {
+      "id": "P0-2",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png",
+      "issue": "Severe nose/nostril texture artifacts, mismatched flat forehead vs mottled cheeks, painted smudge eyebrows, and broken facial likeness",
+      "evidence": "Close-ups (02, 03) exhibit heavy dark reddish-brown smudging, bruising, and specular pixel noise directly around both nostrils and the nose septum. The forehead is a sterile, untextured flat pale-peach patch that abruptly transitions into muddy, mottled red-brown cheek and chin shading, while the ears read as flat washed-out grey. Eyebrows appear as solid dark brown painted strips with zero individual hair-strand texture (versus soft natural golden-brown brows in neutral_face_front.png). Jawline is noticeably squarer/heavier, cheeks more hollowed, and lips narrower/pinched compared to the youthful delicate oval likeness in neutral_face_front.png."
+    },
+    {
+      "id": "P0-3",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 10_marmoreal_board_55deg_2x_crops.png, 08_ue5_360_turntable_sheet.png",
+      "issue": "Split crown mirror seam, flat helmet-like scalp cap, cardboard alpha-card layers, spiky front strands, and detached overhead hair tufts",
+      "evidence": "In 02 and 03, a razor-sharp vertical center-part seam splits the crown into two visibly mismatched brightness halves (darker golden-ochre viewer-left vs pale blonde viewer-right) with a dark notched silhouette crack at the top. The forehead hairline is a hard-edged painted plastic cap with zero wispy baby hairs. Behind both ears/cheeks, translucent stair-stepped scalloped cardboard hair sheets are blatantly exposed. Front locks falling over the capelet (02) and bare shoulders (03) break into stiff, shredded straw-like spikes with charred dark-brown tips that splay outward in mid-air on CapeOff. From 55-degree board crops (10, all four panels), the crown reads as a solid striped plastic helmet dome with two awkward detached pointy hair clumps sticking horizontally behind both shoulders, and in 08 (180/270 deg) back hair stops far shorter than the lush mid-back cascade in alice-back.png."
+    },
+    {
+      "id": "P0-4",
+      "sheet": "06_ue5_combat_poses_sheet.png, 10_marmoreal_board_55deg_2x_crops.png, 09_marmoreal_board_55deg_wide.png",
+      "issue": "Severe plinth clipping in DeathSettle and back-boot plinth overhang in LungeAttack",
+      "evidence": "In 06 panel 7 (DeathSettle), Alice's lower legs, boots, and entire bottom skirt/petticoat hem sink straight into and are clipped off by the stone plinth while the Vorpal sword blade stabs downward below the plinth rim. In 10 top-right (WonderlandClassic Lunge M18) and 09 (left figure), her back left boot overhangs past the raised upper plinth tier edge while her right shoulder/capelet collapses and pinches into the chest."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "06_ue5_combat_poses_sheet.png, ue5_import_audit.json",
+      "issue": "Overdriven facial ARKit morph curves (>1.0) cause uncanny grimaces (Victory mouthSmileLeft/Right at 1.55, LungeAttack browDown 1.35 / noseSneer 1.15 / mouthFrown 1.12, HitReact mouthFrown 1.20) and SK_Alice_Eyelashes has morph_targets: 0 so eyelashes cannot track closed eyelids during eyeBlink = 1.0.",
+      "recommendation": "Clamp all ARKit morph curves within natural anatomical ranges (<= 0.75-1.0 max), rebalance Victory/Lunge/HitReact expressions, and transfer eyeBlinkLeft/eyeBlinkRight morph targets onto SK_Alice_Eyelashes and SK_Alice_EyeEdge."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 01_ue5_three_skins_lineup.png, 08_ue5_360_turntable_sheet.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "issue": "Capelet PBR material renders as glossy overly-saturated royal blue with rigid flared bell-like shoulders and thick wavy double/triple yellow scribbly trim instead of the concept's deep matte midnight-navy velvet with delicate scalloped golden floral filigree.",
+      "recommendation": "Darken and desaturate capelet albedo toward deep midnight navy, raise roughness with subtle velvet fuzz shading, soften shoulder drape closer to the puff sleeves, and replace the streaky yellow border with crisp scalloped gold floral filigree matching alice-front.png."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 05_ue5_weapons_grips_macro.png",
+      "issue": "Puff-sleeve cuffs read as chunky opaque extruded clay/plastic bands (05) instead of delicate perforated Victorian lace; apron bib is a flat featureless cream slab with crude sawtooth ruffles (02, 03); CapeOff neck ruffle reads as a rigid low-poly corrugated cylinder (03).",
+      "recommendation": "Rebuild sleeve cuffs with delicate scalloped alpha-masked lace filigree, add realistic cotton micro-normal/weave and fine pleated vertical ruffles to the apron bib, and sculpt softer cloth-folded gathers for the CapeOff neck collar."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "06_ue5_combat_poses_sheet.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "issue": "Lower skirt stretches stiffly across striding thighs (WalkCycle, LungeAttack), capelet crunches awkwardly over raised shoulders (LungeAttack, Block), and Lunge hair clumps into a solid golden mass over the left shoulder (10 top-right).",
+      "recommendation": "Refine skirt pleat and shoulder/capelet weight painting (or add corrective helper deformation joints) to preserve silhouette volume during arm elevation and leg strides, and author CapeOff-specific hair resting drapes."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "05_ue5_weapons_grips_macro.png, 04_ue5_bare_back_360.png",
+      "issue": "Scabbard top brass mouth tucks loosely beneath the waist/apron border without clearly modeled leather belt-suspension straps or frogs.",
+      "recommendation": "Add twin leather suspension straps with brass rings/buckles anchoring the scabbard locket cleanly to the waist belt."
+    }
+  ],
+  "p2_polish": [
+    "Add subtle top-stitching, soft cloth crease variation, and realistic ribbon weight to the white back bow (04, 08) so it reads as sewn cotton rather than matte plastic.",
+    "Increase micro-skin realism on forearms and hands (05): add faint knuckle creases, wrist tendons, and subtle subsurface tonal variation to eliminate slight doll-like smoothness.",
+    "Match the slightly darker chocolate-brown boot leather tone and snugger ankle shaft fit seen in alice-front.png and alice-back.png (01, 04).",
+    "Sharpen the apron lower spade-and-rose gold embroidery normal/metallic pop slightly so the scrolling flourishes don't go muddy near the side edges (01, 10).",
+    "Ensure the black satin headband and side bow stand out slightly better against the crown silhouette from front-on macro views (02)."
+  ],
+  "technical_checks": {
+    "lod0_lock_all": true,
+    "tris_under_95k": true,
+    "never_stream_all": true,
+    "arkit_14_morphs": true,
+    "sockets_0mm": true,
+    "head_body_skin_parity": true
+  },
+  "summary": "HARD FAIL (5.8/10) with 4 P0 blockers. Technical hygiene, modular 3-skin architecture, Vorpal sword/prop craftsmanship, 5-finger weapon grip, and CPD HitTint/Ash Dissolve shaders are genuinely strong (8.0-8.4) and ready for production. However, the character fails AAA visual acceptance at its most critical focal points: (1) blown-out glowing white zombie eyes with invisible eyelashes, (2) severe nostril/nose smudge artifacts, flat untextured forehead vs mottled cheeks, painted block brows, and older/squarer facial likeness drift, (3) broken hair featuring a glaring vertical brightness-split crown seam, painted helmet scalp cap, exposed cardboard card layers behind the ears, spiky shredded front strands, and detached overhead shoulder tufts clearly visible on 2x Marmoreal 55-degree board crops, and (4) DeathSettle clipping legs/skirt straight into the stone plinth plus Lunge back-boot overhang and overdriven facial morphs (up to 1.55)."
+}

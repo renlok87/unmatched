@@ -1,0 +1,107 @@
+{
+  "reviewer": "blind-critic-a-v20",
+  "model": "gemini-4-neon-xhigh",
+  "hero": "Alice (ASSET-ALICE-001)",
+  "verdict": "FAIL",
+  "overall_score": 7.39,
+  "p0_count": 2,
+  "scores": {
+    "concept_silhouette_proportions": 8.2,
+    "face_skin_likeness": 7.6,
+    "hair_quality_360": 4.2,
+    "costume_pbr_materials": 6.8,
+    "weapons_grips_props": 8.4,
+    "poses_rig_expressions_vfx": 8.5,
+    "modularity_three_skins": 7.6,
+    "marmoreal_55deg_readability": 8.0,
+    "technical_hygiene": 7.2
+  },
+  "p0_blockers": [
+    {
+      "id": "P0-1",
+      "sheet": "02, 03, 04",
+      "category": "hair_quality_360",
+      "issue": "Mangled, crumpled, self-intersecting polygonal hair geometry on both front/side shoulder locks: jagged origami-like fins jut laterally off both shoulders (also visible poking out behind the shoulders in back view 04) and both hanging chest lock tips terminate in pinched, faceted clay wedges with dark smeared UV/AO blotches. This creates a jarring quality cliff next to the realistic face and Vorpal Sword."
+    },
+    {
+      "id": "P0-2",
+      "sheet": "02, 03, 06, 10",
+      "category": "hair_quality_360",
+      "issue": "Solid plastic-wig hair construction with a razor-sharp opaque forehead edge (zero alpha hair cards or feathered baby-hair transition), an unnatural pointed/conical crown silhouette when bare (01 CapeOff, 03), and a deep dark split parting trench with coarse horizontal UV streaking across the scalp that remains prominently distracting right at the hero's top focal point in 55-degree Marmoreal 2x crops (10 M17, 10 M22)."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "02, 06",
+      "category": "hair_quality_360",
+      "issue": "The modular black headband floats noticeably detached off both sides of the hair with a dark gap and exhibits low-poly faceted stepping along its outer silhouette (02, 06 ARKit 7)."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "05",
+      "category": "costume_pbr_materials",
+      "issue": "Puff-sleeve cuffs are thick, solid opaque clay rings with faint stamped ovals and a wide hollow air gap around the upper arm (05 top-left and bottom-left) rather than the concept's delicate scalloped translucent crochet lace."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "02",
+      "category": "costume_pbr_materials",
+      "issue": "Capelet gold filigree trim is rendered as blurry, streaky flat-painted yellow double/triple stripes along a faceted scalloped cloth edge rather than crisp embossed gold embroidery matching alice-front.png."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "02, 03",
+      "category": "costume_pbr_materials",
+      "issue": "Stand-up white collar in CapeOff (03) ends in a harshly faceted polygonal scalloped flap above faint flat-painted bodice buttons; apron bib vertical ruffles (02, 03) have lumpy, stair-stepped borders against the blue dress and the cream apron fabric lacks woven cloth micro-detail and stitched edges."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "04, 05",
+      "category": "costume_pbr_materials",
+      "issue": "A bright, glossy cyan-blue UV/specular artifact band runs horizontally directly above the dark navy skirt hem border (04, 05 bottom-right), and CapeOff back corset lacing (04) is flat-painted onto the smooth blue bodice with zero 3D cord or grommet relief."
+    },
+    {
+      "id": "P1-6",
+      "sheet": "02, 03, 05, 10",
+      "category": "face_skin_likeness",
+      "issue": "Eyebrows appear noticeably thinner and flatter than neutral_face_front.png, subtle cool/grey specular and slightly muddy nostril AO dampen warm facial SSS, and arm/hand skin (05, 10) reads markedly smoother, paler/cooler, and clay-like without fingernails or knuckle micro-detail."
+    },
+    {
+      "id": "P1-7",
+      "sheet": "06",
+      "category": "poses_rig_expressions_vfx",
+      "issue": "In 4. Block, the left hand hovers awkwardly open in front of the abdomen instead of bracing the pommel or forming an intentional guard; front hair locks and capelet deform somewhat rigidly during LungeAttack, Victory, and DeathSettle."
+    },
+    {
+      "id": "P1-8",
+      "sheet": "01, 04, audit",
+      "category": "modularity_three_skins",
+      "issue": "SK_Alice_DressApronBoots fuses dress, apron, stockings, and boots into a single monolithic 4-slot SkeletalMesh rather than truly independent swappable garment modules, and JabberwockDark is strictly a material recolor without silhouette changes."
+    },
+    {
+      "id": "P1-9",
+      "sheet": "audit",
+      "category": "technical_hygiene",
+      "issue": "ue5_import_audit.json reports 99 textures with all_textures_never_stream=true for a single character asset, creating excessive non-streaming VRAM bloat; skin variants should share packed Normal/ORM textures via Material Instances and tighten atlas packing."
+    }
+  ],
+  "p2_notes": [
+    "Scabbard lacks a visible leather suspension strap/frog connecting its locket collar cleanly to the waist belt (05 bottom-right, 08).",
+    "Boot shafts flare slightly wide and stiff around the striped ankles from behind (04) compared to the snug Victorian boots in alice-back.png, and back-view studio lighting leaves arms overly dark (04, 08 180 deg).",
+    "Right-hand thumb tip compresses slightly into the top leather grip wrap (05 top-left), and waist belt segments look slightly thick/blocky in macro (05 bottom-left).",
+    "Back apron bow reads slightly thick/foam-like and omits the delicate stitched hem border seen on the ribbon tails in alice-back.png (04).",
+    "bone_count=69 leaves limited secondary bone chains for fluid hair/skirt motion; Anim_Alice_Idle has no active morph curves (a subtle idle blink would add life); contact_notifies only records one unattributed Contact notify at 0.5s with no footstep/block/death SFX notifies.",
+    "In 10 top-right (M18 Lunge), the head pitches steeply downward so the face is largely hidden from the 55-degree tactical camera.",
+    "ue5_import_audit.json renders array lists identical byte sizes across multiple renders (2244875, 1173227, 609202, 439995), indicating the audit logged fixed raw capture buffer sizes rather than final composited PNG file sizes."
+  ],
+  "strengths": [
+    "Outstanding AA+/AAA hard-surface and prop craftsmanship (05, 02): the Vorpal Sword (beveled metallic blade, finely engraved fuller, sculpted antique-brass filigree crossguard, wrapped hilt), translucent cobalt glass vial, ornate brass skeleton key, stitched scabbard with brass chape, and chest pocket-watch brooch with Roman numerals and 3D chain are major highlights.",
+    "Clean 5-fingered right-hand sword grip with natural wrist deformation and 0.0 cm socket readback error across Socket_Weapon_R, Socket_Hip_R, and Socket_Hip_L.",
+    "Expressive, technically clean 7-clip combat poses and 14-morph ARKit facial rigging (06): zero mesh explosions or skirt poke-through even in deep kneeling DeathSettle, clean 3D teeth visibility in Lunge (Battle Cry), and clean eyelid closure with synchronized eyelashes/eyebrows and zero eyeball clipping in Hit (Pain Wince).",
+    "Commercial-grade CPD HitTint and Ash Dissolve VFX (07, 09, 10) with seamless world-Z propagation across modular meshes and socketed props (scabbard dissolves cleanly alongside the skirt), organic charred ember rim, floating sparks, and subtle bounce glow on the base.",
+    "Faithful 360-degree silhouette matching concept proportions (01, 08), strong Marmoreal 55-degree board readability and base footing (09, 10), and a cohesive, well-directed JabberwockDark variant alongside CapeOff.",
+    "Solid core UE5 import hygiene: LOD0 locked across all 12 modular SkeletalMeshes, verified head-to-body skin parity, clean modular eye/eyelash/eyebrow/teeth separation, and near-zero forward yaw (0.08 deg)."
+  ],
+  "summary": "Alice (ASSET-ALICE-001) already achieves AA+/AAA quality in several demanding areas — notably her Vorpal Sword, cobalt vial, key, scabbard, pocket-watch brooch, 5-finger grip, 7 combat poses with synchronized 14-morph ARKit expressions, CPD HitTint/Ash Dissolve VFX, and overall Marmoreal 55-degree silhouette readability. However, the asset FAILS blind commercial QA (7.39/10, 2 P0 blockers) primarily due to severe hair quality failures: the front/side hair locks suffer from mangled, crumpled polygonal chunks and smeared blotchy tips (02, 03, 04), while the solid clay-wig construction exhibits a razor-sharp opaque forehead edge, pointed bare crown, floating faceted headband, and a deep dark split scalp parting trench prominent even from 55-degree gameplay crops (10). Secondary P1 polish is also needed on costume macros (solid non-lace sleeve cuffs, blurry painted capelet gold trim, faceted CapeOff collar flap, stair-stepped apron ruffles, glossy blue hem seam strip, flat-painted back lacing), clay-like hand skin shading, Block left-hand posing, outfit mesh modularity, and reducing the bloated 99 NeverStream texture count. Rebuilding the hair to clean sculpted/card AAA standards and polishing the macro costume trim/cuffs will push this miniature squarely into ship-ready AA+/AAA territory."
+}

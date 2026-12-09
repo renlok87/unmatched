@@ -1,0 +1,98 @@
+{
+  "reviewer": "blind-critic-b-v18",
+  "model": "gemini-4-neon-high",
+  "hero": "Alice (ASSET-ALICE-001)",
+  "verdict": "FAIL",
+  "overall_score": 6.87,
+  "p0_count": 2,
+  "scores": {
+    "concept_silhouette_proportions": 7.8,
+    "face_skin_likeness": 6.2,
+    "hair_quality_360": 3.4,
+    "costume_pbr_materials": 7.4,
+    "weapons_grips_props": 7.8,
+    "poses_rig_expressions_vfx": 6.6,
+    "modularity_three_skins": 7.1,
+    "marmoreal_55deg_readability": 7.4,
+    "technical_hygiene": 8.1
+  },
+  "p0_blockers": [
+    {
+      "id": "P0-1",
+      "sheet": "02, 03, 04, 08, 10",
+      "category": "hair_quality_360",
+      "issue": "Severely corrupted, crumpled, and melted hair geometry across multiple views: Alice's right front lock (viewer's left in 02/03) disintegrates into jagged, folded clay-like blobs with dark cavities and flipped/creased shading, while the opposite front lock ends abruptly in a flat, sheared-off wedge with smeared UV streaks. Across the entire upper back in 04_ue5_bare_back_360.png (and visible above the capelet in 08 at 135/180/225 deg), there is a jagged, crusty horizontal ridge/scar of crumpled polygons spanning shoulder to shoulder (an apparent remnant of trimming against the capelet). From above (06 Death, 10 55-deg crops), the crown reads as a smooth plastic clay cap with blurry painted streaks rather than layered hair cards or clean sculpted locks."
+    },
+    {
+      "id": "P0-2",
+      "sheet": "02, 03, 06",
+      "category": "face_skin_likeness",
+      "issue": "Glaring floating-wig hairline gap and rigid hood detachment: a hard dark shadow line and physical clearance gap run across the entire forehead and down both temples between the smooth bald skull and the hovering hair shell, with thin stray vertical hair strips framing the cheeks and ears clipped/occluded behind temple walls (02, 03). During head pitch/yaw in 06 (ARKit 4: Block and ARKit 7: Death), the hair mesh detaches rigidly like a floating helmet/hood with a wide dark crescent gap above the forehead."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "02, 03",
+      "category": "face_skin_likeness",
+      "issue": "Facial skin tonal and shading artifacts: a noisy reddish-orange speckled band runs along the underside of the chin/jawline, the nose tip shows an overly blotchy red shadow/tint, and the upper forehead reads noticeably paler and flatter than the cheeks, creating a mask-like tonal jump."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "05",
+      "category": "weapons_grips_props",
+      "issue": "Right and left hand fingers show heavy grainy/chalky white-speckled shader noise (especially visible on Hand R gripping the Vorpal Blade in 05 top-left) that mismatches the smooth forearm skin; Hand R fingers also appear slightly lumpy/pinched at the knuckles with a smooth, featureless palm/thumb web in the rear grip view."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "06",
+      "category": "poses_rig_expressions_vfx",
+      "issue": "DeathSettle pose (06 #7) reads as an awkward straight-legged 70-degree waist bow looking at her boots rather than a convincing defeated/collapsed miniature pose, and exposes the bulbous painted top of the hair dome directly to camera."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "06",
+      "category": "poses_rig_expressions_vfx",
+      "issue": "ARKit facial expressions in Lunge (Battle Cry) and Hit (Pain Wince) look uncanny/rubbery: exposed teeth appear dark and slightly misaligned in Lunge, while Hit combines half-closed unfocused eyelids with an awkward asymmetric snarl."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "03, 04",
+      "category": "costume_pbr_materials",
+      "issue": "CapeOff under-bodice details fall below AA+ close-up standards: back corset lacing is painted flat onto the blue bodice without 3D cords/eyelets, apron shoulder straps appear painted-on with crisp flat edges, apron bib side ruffles look like stiff scalloped cardboard cutouts, and the collar/sleeve cuffs lack the delicate scalloped lace seen in the concept."
+    },
+    {
+      "id": "P1-6",
+      "sheet": "05, 08",
+      "category": "costume_pbr_materials",
+      "issue": "A noticeable glossy bright-blue horizontal UV seam/band runs around the skirt immediately above the navy-and-gold hem border (clearly visible in 05 bottom-right), and the navy capelet and brown leather boots exhibit slightly uniform, plasticky specular roughness."
+    },
+    {
+      "id": "P1-7",
+      "sheet": "09, 10",
+      "category": "marmoreal_55deg_readability",
+      "issue": "Under Marmoreal 55-degree board lighting, Alice's exposed forearms and hands desaturate into a cool, chalky greyish-ashy tone compared to the warm skin in the concept, while the 55-degree camera pitch prominently highlights the blurry painted hair crown and asymmetric front hair clumps."
+    },
+    {
+      "id": "P1-8",
+      "sheet": "ue5_import_audit.json",
+      "category": "technical_hygiene",
+      "issue": "Single hero asset ships with 99 non-streaming textures (all_textures_never_stream=true, all_textures_vt_disabled=true), representing an unusually heavy VRAM footprint for one tabletop miniature; channel packing (ORM), shared neutral normal/roughness maps across skins, and small-module atlasing are needed."
+    }
+  ],
+  "p2_notes": [
+    "In 06 #2 (WalkCycle), the Vorpal Blade swings close to the right hip/skirt/scabbard silhouette; adding a slight outward wrist clearance would prevent visual tangency.",
+    "In 01 right (JabberwockDark), switching the hair to silver-white emphasizes the blobby underlying hair mesh and dark root seam; once hair is rebuilt with clean cards/locks, rebalance root-to-tip value gradient for silver hair.",
+    "SK_Alice_DressApronBoots bundles dress, apron, and boots into one skeletal mesh (4 material slots); separating boots/apron into independent skeletal modules would expand future skin/mix-and-match modularity.",
+    "Adding a lightweight secondary bone chain (or controlled physics) for hair locks and capelet tails would eliminate the rigid shell look during combat poses and head turns.",
+    "Consider adding JabberwockDark to the Marmoreal 55-degree board validation shot to verify dark-crimson/black silhouette readability against the board lighting."
+  ],
+  "strengths": [
+    "Strong overall full-body silhouette, proportions, and costume fidelity to the Alice concept from front, side, and back at tabletop scale (01, 08, 09).",
+    "Standout hard-surface craft and PBR material contrast on the Vorpal Blade (intricate etched fuller, scrolled brass crossguard, ribbed leather grip), brass pocket-watch clasp with readable dial and chain (02), cobalt glass vial with cork/leather strap, ornate brass key, and stitched leather scabbard (05).",
+    "Excellent CPD HitTint crimson fresnel flash and Ash Dissolve glowing ember/burn-edge VFX (07, 10) with seamless parity across modular clothing meshes and socketed hip props.",
+    "Cohesive and stylish JabberwockDark variant harmonization (01) extending cleanly to crimson vial liquid, blackened silver metals, crimson-black stockings, dark apron embroidery, and black leather boots.",
+    "Clean technical import hygiene in UE 5.9: 0.0 cm readback error on all three sockets (Socket_Weapon_R, Socket_Hip_R, Socket_Hip_L), healthy ~88k LOD0 tri budget, 14 ARKit morph curves wired across 7 clips and synced eye/brow/lash/teeth meshes, Contact notify at 0.5s, and crisp skirt micro-weave and striped stocking rendering."
+  ],
+  "summary": "Alice (ASSET-ALICE-001) demonstrates strong foundational miniature silhouette, excellent hard-surface weapons/props, impressive CPD HitTint and Ash Dissolve VFX, cohesive 3-skin palette work, and clean UE5 socket/morph wiring. However, the asset FAILS blind AA+/AAA acceptance (overall 6.87/10, 2 P0 blockers) primarily due to catastrophic hair quality: severely crumpled/melted geometry on the front lock, a jagged horizontal scar across the entire back hair exposed in CapeOff, a blurry painted clay-cap crown dominating the 55-degree gameplay view, and a glaring floating-wig gap across the forehead and temples that detaches rigidly during head rotations. Fixing the hair with clean layered cards/strands and a blended hairline, resolving the finger/chin skin shader artifacts, upgrading CapeOff under-bodice lacing/ruffles, and reworking the DeathSettle pose and Lunge/Hit facial expressions will bring this asset squarely into AA+/AAA territory."
+}

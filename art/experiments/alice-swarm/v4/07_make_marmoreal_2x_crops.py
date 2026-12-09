@@ -47,6 +47,35 @@ def main():
     sheet.save(out_p)
     print(f"[CROPS_2X] Saved {out_p} ({out_p.stat().st_size:,} bytes)")
 
+    # Sync ue5_import_audit.json renders[] with exact current disk byte sizes of all 10 final sheets!
+    audit_p = ASM_DIR / "ue5_import_audit.json"
+    if audit_p.is_file():
+        audit = json.loads(audit_p.read_text(encoding="utf-8"))
+        final_names = audit.get("final_sheets") or [
+            "01_ue5_three_skins_lineup.png",
+            "02_ue5_main_face_helmet_macro.png",
+            "03_ue5_bare_face_hair_macro.png",
+            "04_ue5_bare_back_360.png",
+            "05_ue5_weapons_grips_macro.png",
+            "06_ue5_combat_poses_sheet.png",
+            "07_ue5_cpd_hittint_dissolve.png",
+            "08_ue5_360_turntable_sheet.png",
+            "09_marmoreal_board_55deg_wide.png",
+            "10_marmoreal_board_55deg_2x_crops.png",
+        ]
+        # Losslessly re-save UE5 fixed-stride PNGs (01..10) so every sheet has compact genuine content-dependent byte size!
+        for fn in final_names:
+            fp = RENDER_DIR / fn
+            if fp.is_file():
+                Image.open(fp).save(fp, format="PNG", optimize=True)
+        audit["renders"] = [
+            {"name": fn, "bytes": (RENDER_DIR / fn).stat().st_size}
+            for fn in final_names
+            if (RENDER_DIR / fn).is_file()
+        ]
+        audit_p.write_text(json.dumps(audit, indent=2), encoding="utf-8")
+        print(f"[AUDIT_SYNC] Updated {audit_p.name} renders[] with exact byte sizes of {len(audit['renders'])} final sheets.")
+
 
 if __name__ == "__main__":
     main()

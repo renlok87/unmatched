@@ -1,0 +1,93 @@
+{
+  "reviewer": "blind-critic-b-v17",
+  "model": "gemini-4-neon-high",
+  "hero": "Alice (ASSET-ALICE-001)",
+  "verdict": "FAIL",
+  "overall_score": 7.11,
+  "p0_count": 3,
+  "scores": {
+    "concept_silhouette_proportions": 7.8,
+    "face_skin_likeness": 5.8,
+    "hair_quality_360": 4.2,
+    "costume_pbr_materials": 7.7,
+    "weapons_grips_props": 8.6,
+    "poses_rig_expressions_vfx": 6.2,
+    "modularity_three_skins": 8.2,
+    "marmoreal_55deg_readability": 7.4,
+    "technical_hygiene": 8.1
+  },
+  "p0_blockers": [
+    {
+      "id": "P0-1",
+      "sheet": "02, 03, 04, 06, 10",
+      "category": "hair_quality_360",
+      "issue": "Hair cards (SK_Alice_HairBare) fail AA+/AAA visual standards across macro, turntable, expression, and 55-degree board views: visibly faceted polygonal ribbon strips with sharp angular silhouette notches and jagged spiky ends; harsh chevron/scale-like shading seams and an abrupt tonal split between a blown-out pale crown and muddy dark-gold lengths; dark spiky polygon shards poking above the top crown outline (most obvious without headband in 03); and black alpha-clipping/sorting holes plus headband-through-hair clipping in the 2x Marmoreal Lunge crop (10, top-right) and dark streaking in ARKit Death (06)."
+    },
+    {
+      "id": "P0-2",
+      "sheet": "06",
+      "category": "poses_rig_expressions_vfx",
+      "issue": "Broken open-mouth interior in combat ARKit expressions: in ARKit 3 (Lunge / Battle Cry, jawOpen 0.65) and ARKit 5 (Hit / Pain Wince, jawOpen 0.36), the mouth opens onto a bright flat-white, unshaded rectangular teeth/mouth block with no dark oral cavity depth or occlusion, reading like a glowing white mouthpiece alongside pinched lip corners and distorted squinting eyelids in Hit."
+    },
+    {
+      "id": "P0-3",
+      "sheet": "02, 03, 05",
+      "category": "face_skin_likeness",
+      "issue": "Material face likeness drift and skin shading defects relative to neutral_face_front.png: the lower face sculpt reads older and heavier with recessed dimple shadows below the mouth corners and a blotchy reddish nose tip; a distinct rough reddish-brown stubble-like shading/texture artifact runs along the underside rim of the chin (02, 03); the forehead hairline shows an abrupt sawtooth transition; and the right-hand fingers gripping the sword (05, top-left) exhibit severe grainy stucco-like normal/roughness noise."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "02, 03, 04",
+      "category": "costume_pbr_materials",
+      "issue": "Visible brownish-grey texture bake/bleed smudges along the vertical edges of the cream apron bib (02, 03) and across the blue upper-back bodice beside the apron straps (04), plus a small dark neck-to-collar gap on viewer's right in CapeOff (03). Sleeve cuffs and apron bib edges are simplified solid forms/painted scallops rather than the concept's crisp scalloped lace ruffles."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "01, 04, 08",
+      "category": "costume_pbr_materials",
+      "issue": "Victorian ankle boots crush to near-solid black silhouettes under studio and turntable lighting in WonderlandClassic and CapeOff, losing the warm dark-brown leather shading, eyelet hardware, and lace definition seen in alice-front.png and alice-side.png."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "06, 09, 10",
+      "category": "poses_rig_expressions_vfx",
+      "issue": "LungeAttack pose (06 panel 3, 10 top-right) reads as a hunched, timid crouch with the sword held upright/tucked near the right hip rather than an assertive forward lunge/thrust, weakening combat silhouette readability on the Marmoreal board. WalkCycle (06 panel 2) also shows a restrained stride with an awkward horizontal sword angle."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "02, 08",
+      "category": "concept_silhouette_proportions",
+      "issue": "Capelet corners flare out slightly too stiffly compared to the softly draped concept capelet, with simplified wavy triple-line gold trim replacing the delicate scalloped lace hem; heavy curtain-like front hair locks also obscure the ruffled apron bib straps."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "05",
+      "category": "weapons_grips_props",
+      "issue": "In the back-of-grip macro (05, top-right), thumb placement peeking behind the handle and the flat wrist/palm silhouette feel slightly stiff, compounded by the grainy hand skin texture visible in 05 top-left."
+    },
+    {
+      "id": "P1-6",
+      "sheet": "ue5_import_audit.json, 01",
+      "category": "technical_hygiene",
+      "issue": "Skeleton has 69 bones (lean for an AA+/AAA modular hero, lacking twist bones and secondary hair/skirt physics chains that would relieve rigid front hair curtains and stiff pose transitions), and SK_Alice_DressApronBoots combines dress, apron, belt, stockings, and boots into one monolithic mesh rather than independently swappable garment modules."
+    }
+  ],
+  "p2_notes": [
+    "All 99 imported textures have NeverStream enabled (ue5_import_audit.json); while this prevents mip blur, consolidating/channel-packing shared masks across the 3 skins would significantly reduce VRAM footprint.",
+    "ARKit 6 (Victory Smile) in 06 reads slightly tight/smirking with pronounced cheek creases; softening mouthSmile/cheekPuff balance would produce a warmer expression.",
+    "ARKit 7 (Death) in 06 drops the downward-tilted face into muddy dark shadows with harsh specular glare across the crown.",
+    "JabberwockDark silver-white hair (01, right) lacks subtle root-to-tip tonal variation, making the faceted card planes read slightly chalky against the black capelet.",
+    "CapeOff front bodice collar flap and painted/low-relief buttons (03) feel noticeably simpler than the detailed pocket watch clasp they replace."
+  ],
+  "strengths": [
+    "Vorpal Blade, cobalt glass potion vial with cork and leather holster, ornate brass skeleton key, and stitched leather scabbard with brass throat/chape (05) hit commercial AA+/AAA prop quality with crisp steel/brass PBR contrast, sharp fuller engraving, and 0.0 cm socket readback error.",
+    "Pocket watch clasp with legible roman numerals, clock hands, floral rosettes, and delicate gold chain loops (02) is exceptionally sharp.",
+    "CPD 12/13/14 HitTint and Ash Dissolve VFX (07, 10) are production-ready: clean red hit flash across body and blade, and a striking fiery ember dissolve edge with charred gradient, rising sparks, plinth glow, and synchronized dissolving on attached props (scabbard).",
+    "Strong concept silhouette fidelity at miniature scale and clean Marmoreal 55-degree board readability (09): accurate plinth sizing, crisp royal-blue/cream/gold palette separation, sharp skirt and apron spade embroidery, and zero LOD collapse (all 12 meshes LOD0-locked at 88,030 / 73,454 tris).",
+    "Thoughtful three-skin modularity (01, 03, 04): JabberwockDark delivers a cohesive, distinct dark-fantasy palette (including crimson/indigo dress, silver blade, and magenta vial), and CapeOff reveals a complete 360-degree under-bodice with back corset lacing.",
+    "Blue dress linen/cotton micro-weave normal (05) and head-to-body skin hue parity (ue5_import_audit.json) are well executed."
+  ],
+  "summary": "Alice (ASSET-ALICE-001) has an excellent foundation in prop craftsmanship (Vorpal Blade, potion vial, key, scabbard, pocket watch), strong CPD HitTint/Ash Dissolve VFX, clean UE5 LOD0/socket hygiene, and compelling three-skin presentation with strong wide-shot Marmoreal board readability. However, the asset FAILS blind AA+/AAA acceptance (overall 7.11/10, 3 P0 blockers) due to: (1) severely faceted, jagged hair cards with crown spikes and alpha/headband clipping visible even in 2x 55-degree board crops; (2) a broken unshaded glowing-white teeth/mouth block during jawOpen in Lunge and Hit combat expressions; and (3) face likeness drift paired with a reddish stubble-like chin rim artifact, sawtooth hairline, and grainy stucco-like hand skin shading. Re-authoring the hair cards/normals, fixing the oral cavity/teeth shading and LungeAttack pose, refining the face/skin textures, and cleaning up apron bake smudges and crushed boot values will elevate this asset well above the 8.0+ AA+/AAA bar."
+}

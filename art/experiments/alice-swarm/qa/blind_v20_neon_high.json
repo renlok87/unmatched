@@ -1,0 +1,87 @@
+{
+  "reviewer": "blind-critic-b-v20",
+  "model": "gemini-4-neon-high",
+  "hero": "Alice (ASSET-ALICE-001)",
+  "verdict": "FAIL",
+  "overall_score": 8.14,
+  "p0_count": 2,
+  "scores": {
+    "concept_silhouette_proportions": 8.4,
+    "face_skin_likeness": 8.1,
+    "hair_quality_360": 5.4,
+    "costume_pbr_materials": 8.2,
+    "weapons_grips_props": 8.9,
+    "poses_rig_expressions_vfx": 8.6,
+    "modularity_three_skins": 8.8,
+    "marmoreal_55deg_readability": 8.7,
+    "technical_hygiene": 8.2
+  },
+  "p0_blockers": [
+    {
+      "id": "P0-1",
+      "sheet": "02, 03, 04",
+      "category": "hair_quality_360",
+      "issue": "Front hair locks suffer severe mesh collapse and crumpling at shoulder height and lower tips, forming jagged lateral polygonal spikes, pinched sawtooth silhouettes, and dark self-intersecting creases on both sides (acutely exposed on bare shoulders in sheet 03 and visible peeking past the shoulders even from behind in sheet 04). The forehead hairline also terminates as a hard, unfeathered solid cap with a dark stretched vertical UV/normal seam running down the center crown part."
+    },
+    {
+      "id": "P0-2",
+      "sheet": "02, 06",
+      "category": "hair_quality_360",
+      "issue": "The black headband (SK_Alice_HeadbandBow) visibly floats off the hair mesh along both left and right upper-temple curves, leaving an unmistakable air gap showing the dark background between the band and hair surface in the primary hero face macro (sheet 02) and across all seven ARKit portrait crops (sheet 06)."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-1",
+      "sheet": "01, 02, 08",
+      "category": "concept_silhouette_proportions",
+      "issue": "The navy capelet flares outward stiffly over the puffed sleeves like rigid flaps with sharp polygonal shadow creases at the outer corners (sheet 02), rather than draping softly close to the upper shoulders as depicted in alice-front.png and alice-side.png."
+    },
+    {
+      "id": "P1-2",
+      "sheet": "02, 03, 05",
+      "category": "costume_pbr_materials",
+      "issue": "Macro trim craftsmanship falls behind the dress weave and pocket watch: the capelet gold border reads as coarse wavy painted stripes up close (sheet 02), the apron bib loses the delicate pleated lace edges and top ruffle from the concept (sheets 02, 03), and the sleeve lace cuffs are simplified into thick embossed cylindrical bands (sheet 05)."
+    },
+    {
+      "id": "P1-3",
+      "sheet": "02, 03, 05",
+      "category": "face_skin_likeness",
+      "issue": "Compared to neutral_face_front.png, eyebrows are noticeably thinner/flatter and eyelashes are sparse (sheets 02, 03), while forearm and hand skin in macro (sheet 05) reads slightly waxy/clay-like with minimal knuckle crease, fingernail, and subsurface warmth detail."
+    },
+    {
+      "id": "P1-4",
+      "sheet": "ue5_import_audit.json",
+      "category": "technical_hygiene",
+      "issue": "The asset binds 99 textures with all_textures_never_stream=true and all_textures_vt_disabled=true. While this preserves sharpness on board renders, 99 non-streaming textures for a single miniature imposes an excessive VRAM footprint for multi-hero matches and should be consolidated/atlased."
+    },
+    {
+      "id": "P1-5",
+      "sheet": "06, 10, ue5_import_audit.json",
+      "category": "poses_rig_expressions_vfx",
+      "issue": "The 69-bone rig lacks dedicated secondary capelet/skirt/hair bone chains, resulting in angular capelet shoulder stiffness during LungeAttack (sheet 10) and rigid skirt bunching over the knees in DeathSettle (sheet 06); additionally, LungeAttack holds the Vorpal Blade somewhat upright rather than driving forward into a decisive strike apex."
+    },
+    {
+      "id": "P1-6",
+      "sheet": "09, 10",
+      "category": "marmoreal_55deg_readability",
+      "issue": "Under the 55-degree Marmoreal board lighting, Alice's face sits slightly shadowed under the brow/hairline, exposed arm skin trends slightly cool/desaturated grey-pink, and the Vorpal Blade reflects dark grey-blue rather than bright silver steel."
+    }
+  ],
+  "p2_notes": [
+    "Back bodice corset lacing in CapeOff mode (sheet 04) is flat/painted rather than 3D cord geometry, though it reads cleanly at gameplay and turntable distances.",
+    "A narrow bright-blue specular/UV transition strip appears directly above the navy-and-gold skirt hem band in rear and scabbard macro views (sheets 04, 05).",
+    "JabberwockDark is well-presented in the studio lineup (sheet 01) but is not among the four miniature placements on the Marmoreal board test (sheets 09, 10).",
+    "The white petticoat ruffle hem shows minor geometric faceting up close (sheet 05 lower-right), and slight dark AO pooling appears in the palm webbing of Hand L (sheet 05 lower-left)."
+  ],
+  "strengths": [
+    "Vorpal Blade hero prop (sheet 05) reaches AAA craft: crisp botanical fuller etching, ornate filigree brass crossguard, leather-and-wire wrapped hilt, and a natural 5-finger right-hand wrap with 0.0 cm socket readback error.",
+    "Hip accessories (sheet 05) are standout miniature details: translucent cobalt glass vial with cork stopper and leather belt harness, ornate brass key, and stitched leather scabbard with brass frog and chape.",
+    "Pocket watch capelet clasp (sheet 02) exhibits exceptional macro detail with a legible Roman-numeral dial, twin floral rosette pins, and fine hanging gold chain.",
+    "True modularity and three-skin support (sheets 01, 03, 04): removing the capelet and headband exposes a fully finished bodice with front buttons and back corset lacing without holes or baked AO stains, while JabberwockDark cohesively re-themes fabrics, hair, metals, and potion liquid.",
+    "All 7 combat poses and 14 ARKit facial expressions (sheet 06) deform cleanly with synchronized brow, eyelash, eyelid, and teeth morphs and zero eyeball pokethrough.",
+    "Native CPD HitTint and Ash Dissolve VFX (sheets 07, 09, 10) apply uniformly across all modular skeletal meshes and attached weapon/hip props, complete with fiery burn rim, rising ember sparks, and warm plinth glow.",
+    "55-degree Marmoreal board readability (sheets 09, 10) is immediately recognizable with accurate space sizing, solid grounding, and crisp LOD0-locked 2x nearest texture clarity."
+  ],
+  "summary": "Alice (ASSET-ALICE-001) is very close to commercial AA+/AAA production quality across 8 of 9 categories—her silhouette, Vorpal Blade and 5-finger grip, hip props, pocket-watch clasp, modular CapeOff/JabberwockDark variants, synchronized 14-morph ARKit expressions, CPD HitTint/Ash Dissolve VFX, and 55-degree Marmoreal board readability are all strong (mean score 8.14). However, the asset FAILS blind QA due to two clear P0 blockers concentrated in the hair and headband assembly: (1) severely crumpled, jagged, self-intersecting front hair lock geometry with spiky shoulder artifacts, a hard plastic hairline, and a stretched vertical crown seam in sheets 02/03/04; and (2) a visibly floating black headband with background air gaps on both sides of the head in sheets 02 and 06. Fixing the front hair locks/hairline and seating the headband flush onto the hair—alongside tightening the stiff capelet drape and consolidating the 99 non-streaming textures—will bring this hero comfortably to a clean PASS."
+}

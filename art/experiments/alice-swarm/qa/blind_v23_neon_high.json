@@ -1,0 +1,37 @@
+{
+  "critic": "blind-critic-b-v23",
+  "model": "gemini-4-neon-high",
+  "verdict": "PASS",
+  "overall_score": 8.79,
+  "p0_count": 0,
+  "category_scores": {
+    "silhouette": 8.9,
+    "face": 8.4,
+    "hair_360": 8.2,
+    "costume": 8.6,
+    "weapons_grips": 9.0,
+    "poses_arkit": 8.7,
+    "modularity_cpd": 9.1,
+    "marmoreal_55deg": 8.8,
+    "tech_gates": 9.4
+  },
+  "p0_issues": [],
+  "p1_issues": [
+    "Hair sculpt & overhead side-tufts (02, 03, 10): hair uses solid sculpted strands with a crisp forehead hairline rather than feathered flyaways, and two small stepped hair clumps protrude slightly behind the temples in the 55-degree Marmoreal crops.",
+    "Face likeness & brows (02, 03 vs neutral_face_front): lower cheeks and jawline are slightly fuller than the concept face reference, and eyebrows read slightly pale/soft compared to the crisper brow hairs in neutral_face_front.",
+    "Capelet gold trim & navy luminance (02, luminance_audit.json): at macro distance the capelet gold edging reads as painted wavy lines with slight corner pinching rather than fine scalloped embroidery, and 02_capelet_navy median luminance (26.9) sits right near the lower bound (26-58), leaving deep velvet folds fairly dark.",
+    "Boot roughness & cuff lace relief (01, 04, 05): boots have noticeably glossy reddish-brown specular reflections compared to the softer matte leather in alice-front/back, and sleeve cuff lace reads as a solid cream band with painted pattern rather than airy scalloped eyelet lace.",
+    "Hand skin micro-detail at macro zoom (05): fingers and back of hand appear slightly smooth/waxy with understated knuckle and nail definition next to the crisp metallic engraving on the Vorpal Sword crossguard.",
+    "Headband edge aliasing (02): slight specular aliasing appears along the thin tapering ends of the black headband near the temples.",
+    "LungeAttack reach (06, 10): forward lunge stays cleanly plinth-safe, though slightly deeper torso/arm extension would heighten combat silhouette energy at tabletop distance."
+  ],
+  "strengths": [
+    "Faithful 360-degree silhouette and proportions matching alice-front/side/back across all 8 turntable views and all 3 skins, with zero clipping or floating attachments.",
+    "Standout Vorpal Sword and belt props (05): crisp engraved steel fuller, ornate curled brass crossguard, clean 5-finger grip with 0.0 cm socket readback error, translucent cobalt potion vial with cork and harness, ornate brass key, and stitched scabbard cleanly mounted to the belt.",
+    "Strong UE5 facial look-dev and synchronized ARKit expressions (02, 03, 06): natural freckled skin, seamless head-body parity, crisp blue irises, and all 7 expressions (including full blink HitReact and open-mouth LungeAttack) deform eyelids, lashes, brows, and teeth cleanly without poke-through or detachment.",
+    "Clean 3-skin modularity and native CPD shaders (01, 07): CapeOff exposes a fully modeled corset-laced back and ruffled collar, JabberwockDark delivers a cohesive gothic alt colorway, HitTint flashes uniformly across all modular parts and weapons, and Ash Dissolve burns cleanly across skirt, stockings, boots, and scabbard with glowing embers.",
+    "Plinth-safe animations and strong Marmoreal 55-degree gameplay readability (06, 09, 10): all 7 combat poses keep boots inside the plinth with zero leg-through-skirt clipping (even in DeathSettle crouch), and silhouettes/materials read crisply on the board.",
+    "All technical and luminance audit gates pass cleanly (all 12 skeletal meshes LOD0-locked, 89 textures NeverStream with VT disabled, 0.0 cm socket readback error, 14 ARKit morphs active across clips, 4/4 luminance ranges passing)."
+  ],
+  "summary": "Alice (ASSET-ALICE-001) passes blind commercial AAA tabletop miniature QA with an overall score of 8.79 and 0 P0 ship-blockers. Across all 10 UE 5.9 render sheets and both technical audit JSONs, the model demonstrates faithful concept silhouette, clean 360-degree geometry without clipping or plinth overhang, crisp Vorpal Sword and belt prop craftsmanship with solid 5-finger grip, expressive synchronized ARKit facial morphs across 7 combat poses, polished 3-skin modularity (WonderlandClassic, JabberwockDark, CapeOff) with working CPD HitTint and Ash Dissolve, strong 55-degree Marmoreal board readability, and full compliance with every technical and luminance gate. Remaining notes are strictly minor P1 polish items (sculpted hair side-tufts from above, brow softness, glossy boot roughness, and macro lace/trim fidelity)."
+}

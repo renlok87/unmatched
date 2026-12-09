@@ -1,0 +1,108 @@
+{
+  "auditor": "blind-critic-b-v16",
+  "model": "neon-high",
+  "verdict": "FAIL",
+  "overall_score": 7.97,
+  "p0_count": 2,
+  "p1_count": 5,
+  "p2_count": 5,
+  "scores": {
+    "concept_silhouette_proportions": 8.2,
+    "face_skin_likeness": 7.1,
+    "hair_quality_360": 5.0,
+    "costume_pbr_materials": 8.4,
+    "weapons_grips_props": 9.2,
+    "poses_rig_expressions_vfx": 7.9,
+    "modularity_three_skins": 8.1,
+    "marmoreal_55deg_readability": 8.5,
+    "technical_hygiene": 9.3
+  },
+  "p0_blockers": [
+    {
+      "id": "P0-01",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 10_marmoreal_board_55deg_2x_crops.png",
+      "issue": "Broken hair crown parting and exposed bare-head gap: a conspicuous dark brown vertical blotch/seam hole sits directly on the mirrored center crown parting in both Classic (02) and CapeOff (03), with a visible V-notch split at the top silhouette in 03 and a stark straight parting seam visible even from the 55-degree Marmoreal tabletop view (10 bottom-left). Removing the headband in CapeOff (03) also exposes a dark brown crescent gap/recess along the viewer-left crown contour (Alice's right parietal edge) where the headband previously masked the discontinuity between front and back hair shells.",
+      "fix": "Rebuild the scalp under-cap and crown parting cards with overlapping asymmetric cross-parting root strips (eliminating the mirrored center seam), add soft alpha-feathered hairline and baby-hair transition cards along the forehead, and seal the parietal/temple hair volume cleanly so the bare hair is seamless without the headband."
+    },
+    {
+      "id": "P0-02",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 04_ue5_bare_back_360.png, 08_ue5_360_turntable_sheet.png",
+      "issue": "Sub-AA+ hair card geometry, silhouette, and 360-degree cascade quality: the upper scalp reads as a smooth painted helmet cap with a hard polygonal forehead cutout, then abruptly breaks at jaw level into two chunky, lumpy, rope-twisted front clumps with muddy two-tone dark-ochre lower shading and jagged spiky triangular alpha tips (02, 03). From the back (04, 08), the hair cascade is noticeably shorter and flatter than alice-back.png, with pale card-edge tabs poking out behind both cheeks/jawline (04) and crunchy high-contrast alpha-card specular fringes against the dark navy capelet (08).",
+      "fix": "Re-author the hair as continuous multi-layered wavy strand cards flowing smoothly from crown to mid-back matching alice-front/side/back.png volume and S-wave rhythm; replace the twisted rope-like front clumps with layered tapered wave locks, unify honey-blonde root-to-tip albedo and sheen (removing the muddy ochre lower band), remove the jawline side tabs, and soften alpha-tip anti-aliasing and specular response over dark velvet."
+    }
+  ],
+  "p1_issues": [
+    {
+      "id": "P1-01",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png",
+      "issue": "Grayish/muddy lower-face skin shading and weak warm SSS: compared to the fresh, luminous warm peach-fair complexion in neutral_face_front.png, the lower cheeks, jawline, chin shadow, and upper neck show grayish-brown mottled AO/complexion darkening, while the forehead appears flat pale ivory.",
+      "fix": "Rebalance facial skin albedo and UE5 Subsurface Profile scatter tint/radius for warmer peach-pink translucency, clean up baked cavity/AO darkening along the jawline and lower cheeks, and smooth the chin-to-neck shadow transition."
+    },
+    {
+      "id": "P1-02",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png",
+      "issue": "Facial likeness drift vs neutral_face_front.png: the lower lip appears overly puffy/bright pink against a thin darkly shadowed upper lip, the eyebrows sit slightly flatter/paler, and the eye aperture is slightly narrower than the open, refined proportions of neutral_face_front.png.",
+      "fix": "Refine neutral lip volume and cupid's-bow balance, slightly open the upper eyelid crease while cleaning up the lower waterline highlight, and match eyebrow arch and darker warm-blonde tint to neutral_face_front.png."
+    },
+    {
+      "id": "P1-03",
+      "sheet": "06_ue5_combat_poses_sheet.png",
+      "issue": "ARKit 3 (Lunge / Battle Cry) macro tile is mis-framed (Alice's right eye is cut off by the left edge of the panel) and reads as a slack, barely-open mouth with no visible teeth/mouth interior despite jawOpen=0.50 in ue5_import_audit.json. Additionally, the entire bottom ARKit macro strip appears softly upscaled compared to the crisp dedicated macros in 02 and 03.",
+      "fix": "Re-center the ARKit 3 Lunge macro camera, capture all 6 ARKit expression close-ups at native resolution, and include a visible upper/lower dental arch + mouth interior with stronger upper-lip raise/sneer so jawOpen battle cries read convincingly."
+    },
+    {
+      "id": "P1-04",
+      "sheet": "01_ue5_three_skins_lineup.png, 02_ue5_main_face_helmet_macro.png, 03_ue5_bare_face_hair_macro.png, 05_ue5_weapons_grips_macro.png",
+      "issue": "Simplified lace/ruffle detailing on sleeve cuffs and apron bib compared to alice-front.png: the puff-sleeve cuffs read as thick cream fabric bands with subtle embossed diamonds rather than delicate ruffled lace, and the apron bib side ruffles are chunky low-frequency scallops missing the top neckline ruffle.",
+      "fix": "Add delicate scalloped lace trim geometry or alpha-card ruffles to the sleeve cuffs and refine the apron bib side and top neckline ruffles to match alice-front.png."
+    },
+    {
+      "id": "P1-05",
+      "sheet": "06_ue5_combat_poses_sheet.png",
+      "issue": "Minor hair-to-capelet clipping during HitReact (pose 5 and ARKit 5 tile): as the head pitches backward, the rigid front hair locks intersect the navy capelet shoulder/collar.",
+      "fix": "Add hair-bone corrective offsets or pose keys in Anim_Alice_HitReact so the front hair locks drape cleanly over the capelet without clipping."
+    }
+  ],
+  "p2_notes": [
+    {
+      "id": "P2-01",
+      "sheet": "06_ue5_combat_poses_sheet.png",
+      "issue": "Pose 7 (DeathSettle) keeps Alice standing upright in a mild forward slump with sword extended rather than a more dramatic defeated posture.",
+      "fix": "Consider deepening the DeathSettle silhouette (e.g., dropping to one knee or a heavier stagger) if miniature plinth rules permit."
+    },
+    {
+      "id": "P2-02",
+      "sheet": "02_ue5_main_face_helmet_macro.png, 05_ue5_weapons_grips_macro.png",
+      "issue": "The capelet gold edge trim reads as thin wavy wire lines at macro zoom (02), and the dress hem gold filigree texture looks slightly soft on close-up inspection (05 bottom-right) compared to the crisp scabbard and sword.",
+      "fix": "Refine the capelet trim normal/height pattern to tighter stitched scrollwork and boost texel crispness on the dress hem border."
+    },
+    {
+      "id": "P2-03",
+      "sheet": "01_ue5_three_skins_lineup.png, 02_ue5_main_face_helmet_macro.png",
+      "issue": "The outer sides of the navy capelet flare out slightly stiffly over the puff sleeves compared to the softer gravity-draped velvet curve in alice-front.png.",
+      "fix": "Relax the outer shoulder flare of the capelet slightly downward so it drapes more naturally over the upper arms."
+    },
+    {
+      "id": "P2-04",
+      "sheet": "01_ue5_three_skins_lineup.png, 08_ue5_360_turntable_sheet.png",
+      "issue": "Boot toe boxes read slightly bulkier and stocking stripes have slightly higher pure-black contrast than the softer dark-charcoal/cream tones in alice-front.png.",
+      "fix": "Subtly taper the boot toe profile and lift the stocking black albedo to dark charcoal (~#1A1A1E)."
+    },
+    {
+      "id": "P2-05",
+      "sheet": "ue5_import_audit.json",
+      "issue": "99 non-streaming textures (all_textures_never_stream=true) is a somewhat heavy VRAM footprint for a single board miniature despite complying with non-VT/never-stream rules.",
+      "fix": "Audit ORM/channel-packing and consolidate minor prop/accessory maps into shared atlases where texel density allows."
+    }
+  ],
+  "strengths": [
+    "AAA-grade Vorpal Blade, scabbard, and cobalt glass potion vial + brass key props (05): razor-clean engraved steel fuller, antique brass filigree crossguard/pommel, realistic leather stitching, and translucent glowing glass bottle.",
+    "Exemplary 5-finger anatomical grip and prop mounting (05): all five fingers curl cleanly around the ribbed sword handle with realistic knuckle/nail form and zero clipping, backed by 0.0 cm socket readback error across all 3 sockets.",
+    "Strong costume PBR material differentiation (01, 02, 05): rich navy velvet capelet, finely detailed pocket watch clasp with readable dial and chains, woven cotton blue dress, matte cream apron with spade embroidery, and believable leather boots/belt.",
+    "Cohesive, distinct three-skin modularity (01, 03, 04): JabberwockDark is a standout gothic recolor (silver hair, crimson vial, black/red stockings, silver hardware), and CapeOff exposes a fully modeled 360-degree bare bodice with ruffled collar, front buttons, and back corset lacing.",
+    "Excellent CPD HitTint and Ash Dissolve VFX (07, 09, 10): crisp crimson damage feedback and incandescent molten-ember dissolve synchronized seamlessly across skeletal body and attached scabbard.",
+    "Strong real-board Marmoreal 55-degree readability (09, 10): crisp plinth grounding, vibrant palette/silhouette pop, clear pose differentiation, and clean 2x crops.",
+    "Spotless UE 5.9 technical hygiene: all 11 skeletal meshes LOD0-locked, 92,586 tris (within 95K budget), 14 active ARKit morphs across 7 clips, Contact notify present, and 100% never_stream / non-VT textures."
+  ],
+  "summary": "VERDICT: FAIL (7.97/10, 2 P0 blockers). ASSET-ALICE-001 is already at or above commercial AA+/AAA quality across weapons/grips/props (9.2), technical hygiene (9.3), Marmoreal 55-degree tabletop readability (8.5), costume PBR materials (8.4), silhouette/proportions (8.2), three-skin modularity (8.1), and poses/VFX (7.9). However, the asset is blocked from commercial sign-off by two P0 hair defects (5.0): (1) a visible dark center-crown mirror-seam hole/parting split in 02/03/10 plus an exposed dark crescent gap on the left crown contour when the headband is removed in CapeOff (03), and (2) unnatural hair card construction where a flat painted helmet cap with a hard forehead hairline breaks abruptly into two chunky rope-twisted front clumps with muddy lower shading and jagged spiky alpha tips, paired with a shorter/flatter 360-degree back cascade (04, 08). Secondary P1 polish items include cleaning up grayish lower-face skin mottling and lip/brow/eye likeness drift vs neutral_face_front.png (7.1), fixing the cropped/weak-mouth ARKit 3 Lunge Battle Cry macro, and upgrading sleeve cuff lace and apron bib ruffles. Rebuilding the hair to match the craft level of the Vorpal blade, costume PBR, and VFX—plus tightening facial SSS/likeness—will comfortably elevate Alice into an 8.5+ commercial PASS."
+}
