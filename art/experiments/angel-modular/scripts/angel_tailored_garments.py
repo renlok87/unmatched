@@ -367,36 +367,37 @@ def build_tailored_dress_shirt(
         chest_broad = 0.0045 * _smoothstep(pelvis_z + 0.12, neck_z - 0.10, p.z)
         ease_torso = 0.0095 + 0.0095 * t_waist + chest_broad
         if p.y < tgt_cy:
-            btn_pull = 0.0024 * math.sin((p.z - pelvis_z) * 52.0 + ax * 16.0) * math.exp(-((ax - 0.055) / 0.085) ** 2) * _smoothstep(neck_z - 0.12, neck_z - 0.22, p.z)
-            armpit_fold = 0.0022 * math.sin((p.z - (neck_z - 0.22)) * 62.0 - ax * 32.0) * math.exp(-((ax - 0.125) / 0.055) ** 2) * _smoothstep(pelvis_z + 0.04, neck_z - 0.15, p.z)
-            waist_drape = 0.0018 * math.sin(ax * 46.0 + (p.z - pelvis_z) * 24.0) * _smoothstep(pelvis_z + 0.16, pelvis_z - 0.02, p.z)
+            # Pronounced real 3D tailored cotton shirt folds radiating from front placket, chest, armpits & waist (matching Classic shirt fidelity in 01 left & 06!)
+            btn_pull = 0.0052 * math.sin((p.z - pelvis_z) * 52.0 + ax * 18.0) * math.exp(-((ax - 0.055) / 0.088) ** 2) * _smoothstep(neck_z - 0.12, neck_z - 0.22, p.z)
+            armpit_fold = 0.0048 * math.sin((p.z - (neck_z - 0.22)) * 58.0 - ax * 34.0) * math.exp(-((ax - 0.122) / 0.058) ** 2) * _smoothstep(pelvis_z + 0.04, neck_z - 0.14, p.z)
+            waist_drape = 0.0040 * math.sin(ax * 42.0 + (p.z - pelvis_z) * 24.0) * _smoothstep(pelvis_z + 0.18, pelvis_z - 0.02, p.z)
             ease_torso += btn_pull + armpit_fold + waist_drape
         else:
-            # Refined Savile Row 3D back tailoring: clean yoke step + SUBTLE 1.6mm upper box pleat fading smoothly below shoulder blades (ZERO vertical pipes in 04 left!)
+            # Crisp Savile Row 3D back tailoring: clean yoke step + subtle upper box pleat + realistic tailored waist/shoulder-blade drape folds!
             yoke_z = neck_z - 0.112
-            yoke_panel = 0.0026 * _smoothstep(yoke_z - 0.006, yoke_z + 0.006, p.z) - 0.0016 * math.exp(-((p.z - (yoke_z - 0.004)) / 0.0045) ** 2)
+            yoke_panel = 0.0032 * _smoothstep(yoke_z - 0.006, yoke_z + 0.006, p.z) - 0.0022 * math.exp(-((p.z - (yoke_z - 0.004)) / 0.0045) ** 2)
             pleat_w = _smoothstep(yoke_z + 0.004, yoke_z - 0.022, p.z) * _smoothstep(pelvis_z + 0.08, pelvis_z + 0.24, p.z)
-            back_pleat = (0.0018 * math.exp(-((ax - 0.018) / 0.010) ** 2) - 0.0014 * math.exp(-(ax / 0.0085) ** 2)) * pleat_w
-            dart = -0.0018 * math.exp(-((ax - 0.086) / 0.015) ** 2) * _smoothstep(yoke_z - 0.03, pelvis_z + 0.12, p.z) * _smoothstep(pelvis_z - 0.06, pelvis_z + 0.05, p.z)
+            back_pleat = (0.0022 * math.exp(-((ax - 0.018) / 0.010) ** 2) - 0.0018 * math.exp(-(ax / 0.0085) ** 2)) * pleat_w
+            dart = -0.0024 * math.exp(-((ax - 0.086) / 0.015) ** 2) * _smoothstep(yoke_z - 0.03, pelvis_z + 0.12, p.z) * _smoothstep(pelvis_z - 0.06, pelvis_z + 0.05, p.z)
             drape_b = (
-                0.0026 * math.sin((p.z - pelvis_z) * 38.0 - ax * 20.0) * _smoothstep(yoke_z - 0.02, pelvis_z + 0.02, p.z)
-                + 0.0020 * math.cos(ax * 48.0 + (p.z - pelvis_z) * 22.0) * _smoothstep(pelvis_z + 0.22, pelvis_z - 0.02, p.z)
+                0.0042 * math.sin((p.z - pelvis_z) * 34.0 - ax * 22.0) * _smoothstep(yoke_z - 0.02, pelvis_z + 0.02, p.z)
+                + 0.0034 * math.cos(ax * 44.0 + (p.z - pelvis_z) * 22.0) * _smoothstep(pelvis_z + 0.22, pelvis_z - 0.02, p.z)
             )
             ease_torso += yoke_panel + back_pleat + dart + drape_b
 
-        # Tailored athletic woven-cotton dress-shirt sleeves (masculine structured deltoid & muscular bicep/forearm fullness matching Angel's physique under the coat!)
-        ease_sleeve = 0.0155
+        # Sleek tailored woven-cotton dress-shirt sleeves (slim athletic taper — kills inflated tubular sleeves in 01 left & 04 left!)
+        ease_sleeve = 0.0126
         if is_arm_f > 1e-4:
             sh_p = sh_l if p.x >= 0 else sh_r
             el_p = el_l if p.x >= 0 else el_r
             wr_p = wr_l if p.x >= 0 else wr_r
             c_arm, s_arm, seg_d = _proj_arm_2seg(p, sh_p, el_p, wr_p)
-            delt_w = math.exp(-((s_arm - 0.12) / 0.16) ** 2)
-            bic_w = math.exp(-((s_arm - 0.30) / 0.18) ** 2)
-            el_w = math.exp(-((s_arm - 0.50) / 0.16) ** 2)
-            wr_w = math.exp(-((s_arm - 0.78) / 0.11) ** 2)
-            sl_fold = 0.0052 * math.sin(s_arm * 56.0 + (1.0 if p.x >= 0 else -1.0) * 0.7) * el_w + 0.0032 * math.sin(s_arm * 82.0) * wr_w
-            ease_sleeve = 0.0150 + 0.0046 * delt_w + 0.0052 * bic_w + 0.0028 * math.sin(min(1.0, max(0.0, s_arm)) * math.pi) + sl_fold
+            delt_w = math.exp(-((s_arm - 0.12) / 0.15) ** 2)
+            bic_w = math.exp(-((s_arm - 0.30) / 0.17) ** 2)
+            el_w = math.exp(-((s_arm - 0.50) / 0.14) ** 2)
+            wr_w = math.exp(-((s_arm - 0.78) / 0.10) ** 2)
+            sl_fold = 0.0048 * math.sin((s_arm - 0.50) * 60.0) * el_w + 0.0030 * math.sin((s_arm - 0.78) * 78.0) * wr_w
+            ease_sleeve = 0.0118 + 0.0034 * delt_w + 0.0038 * bic_w + 0.0018 * math.sin(min(1.0, max(0.0, s_arm)) * math.pi) + sl_fold
 
         ease_final = ease_torso * (1.0 - is_arm_f) + ease_sleeve * is_arm_f
         p_out = p + n * ease_final
@@ -452,10 +453,10 @@ def build_tailored_dress_shirt(
             z_back = pelvis_z - 0.106 + side_rise
             return z_front * (1.0 - w_back) + z_back * w_back
         if yv < tgt_cy:
-            # Crisp deep parted angled V-notch front shirt tails matching Classic's inner shirt (01 center & angel-front.png 1:1!)
-            return pelvis_z - 0.124 + side_rise + 0.072 * max(0.0, 1.0 - ax / 0.070)
+            # Bold crisp parted angled V-split front shirt tails matching Classic's inner shirt & angel-front.png 1:1 (ZERO straight rounded tunic hem!)
+            return pelvis_z - 0.132 + side_rise + 0.098 * max(0.0, 1.0 - ax / 0.088)
         # Graceful curved Savile Row back shirttail arc (rounded side-gusset rise -> ZERO rigid boxy flat hem in 04 left!)
-        return pelvis_z - 0.122 + 0.046 * min(1.0, (ax / 0.175) ** 1.50)
+        return pelvis_z - 0.122 + 0.048 * min(1.0, (ax / 0.175) ** 1.50)
 
     torso_g = set()
     for f in bm.faces:

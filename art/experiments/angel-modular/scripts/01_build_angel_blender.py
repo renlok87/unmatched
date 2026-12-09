@@ -3161,29 +3161,30 @@ def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_le
         ftip.material_index = 0
         ftip.smooth = True
 
-    # 2. Crisp Pyramidal-Diamond Forged-Steel Gothic Crossguard & Faceted Ecusson matching angel-front.png 1:1!
+    # 2. Sturdy Clean Faceted Forged-Steel Gothic Crossguard & Flush Diamond Ecusson matching angel-front.png 1:1!
+    #    (Thicker sturdy quillon bars + crisp pyramidal diamond finials + compact flush diamond center block — ZERO jagged upward cone spike!)
     guard_stations = [
-        (-0.132, 0.0012, 0.0012, 0.0920),
-        (-0.115, 0.0130, 0.0105, 0.0918),
-        (-0.102, 0.0198, 0.0154, 0.0915),
-        (-0.094, 0.0192, 0.0150, 0.0912),
-        (-0.082, 0.0094, 0.0086, 0.0902),
-        (-0.056, 0.0090, 0.0084, 0.0892),
-        (-0.030, 0.0128, 0.0112, 0.0886),
-        (-0.016, 0.0192, 0.0154, 0.0884),
-        ( 0.000, 0.0252, 0.0186, 0.0884),
-        ( 0.016, 0.0192, 0.0154, 0.0884),
-        ( 0.030, 0.0128, 0.0112, 0.0886),
-        ( 0.056, 0.0090, 0.0084, 0.0892),
-        ( 0.082, 0.0094, 0.0086, 0.0902),
-        ( 0.094, 0.0192, 0.0150, 0.0912),
-        ( 0.102, 0.0198, 0.0154, 0.0915),
-        ( 0.115, 0.0130, 0.0105, 0.0918),
-        ( 0.132, 0.0012, 0.0012, 0.0920),
+        (-0.130, 0.0014, 0.0014, 0.0915),
+        (-0.114, 0.0128, 0.0102, 0.0912),
+        (-0.102, 0.0184, 0.0144, 0.0910),
+        (-0.094, 0.0178, 0.0140, 0.0908),
+        (-0.082, 0.0122, 0.0106, 0.0902),
+        (-0.056, 0.0120, 0.0104, 0.0894),
+        (-0.030, 0.0144, 0.0124, 0.0888),
+        (-0.016, 0.0188, 0.0152, 0.0885),
+        ( 0.000, 0.0230, 0.0178, 0.0884),
+        ( 0.016, 0.0188, 0.0152, 0.0885),
+        ( 0.030, 0.0144, 0.0124, 0.0888),
+        ( 0.056, 0.0120, 0.0104, 0.0894),
+        ( 0.082, 0.0122, 0.0106, 0.0902),
+        ( 0.094, 0.0178, 0.0140, 0.0908),
+        ( 0.102, 0.0184, 0.0144, 0.0910),
+        ( 0.114, 0.0128, 0.0102, 0.0912),
+        ( 0.130, 0.0014, 0.0014, 0.0915),
     ]
     guard_rings = []
-    # Razor-crisp micro-chamfered 8-vertex pyramidal diamond section (bold forged steel facets, ZERO soft blob!)
-    b_ch = 0.08
+    # Clean beveled 8-vertex forged diamond cross-section (sturdy metallic facets, ZERO paper-thin pinching!)
+    b_ch = 0.10
     for x, hz, hy, zc in guard_stations:
         guard_rings.append([
             (x,  hy,             zc - hz * b_ch),
@@ -3197,19 +3198,19 @@ def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_le
         ])
     _add_loft(guard_rings, mat_idx=0, smooth=False, cap_ends=True)
 
-    # Crisp Faceted Chamfered Gothic Diamond Ecusson Shield matching angel-front.png (sharp flat forged facets!)
+    # Compact Flush Beveled Diamond Center Ecusson matching angel-front.png (z=0.072..0.105 — ZERO upward cone spike clipping into blade!)
     lang_rings = [
         [
-            ( 0.023,  0.009, 0.0884), ( 0.000,  0.0145, 0.117),
-            (-0.023,  0.009, 0.0884), ( 0.000,  0.0145, 0.060),
+            ( 0.020,  0.009, 0.0884), ( 0.000,  0.0135, 0.105),
+            (-0.020,  0.009, 0.0884), ( 0.000,  0.0135, 0.072),
         ],
         [
-            ( 0.017,  0.0172, 0.0884), ( 0.000,  0.0188, 0.109),
-            (-0.017,  0.0172, 0.0884), ( 0.000,  0.0188, 0.068),
+            ( 0.014,  0.0160, 0.0884), ( 0.000,  0.0172, 0.100),
+            (-0.014,  0.0160, 0.0884), ( 0.000,  0.0172, 0.077),
         ],
         [
-            ( 0.0024, 0.0238, 0.0884), ( 0.000,  0.0242, 0.0912),
-            (-0.0024, 0.0238, 0.0884), ( 0.000,  0.0242, 0.0856),
+            ( 0.0022, 0.0210, 0.0884), ( 0.000,  0.0214, 0.0906),
+            (-0.0022, 0.0210, 0.0884), ( 0.000,  0.0214, 0.0862),
         ],
     ]
     for sgn_y in (1.0, -1.0):
@@ -4486,14 +4487,15 @@ def build_tripo_angel_hero_parts(
         a, b = e.vertices[0], e.vertices[1]
         cl_adj[a].append(b)
         cl_adj[b].append(a)
-    # 6-pass volume-preserving Taubin fairing on lower shirttail (EXCLUDES front button placket & buttons so buttons stay 100% razor-crisp!)
+    # 6-pass volume-preserving Taubin fairing on lower shirttail (EXCLUDES front button placket, buttons AND sharp front V-split hem notch!)
     btn_vids_cl = {vi for p in sk_shirt_coatless.data.polygons if p.material_index == 1 for vi in p.vertices}
     for _ in range(6):
         for lam in (0.42, -0.43):
             pts_cl = [v.co.copy() for v in sk_shirt_coatless.data.vertices]
             for vi, pt in enumerate(pts_cl):
                 is_front_placket = (abs(pt.x) < 0.032 and pt.y < -0.05)
-                if (vi not in btn_vids_cl) and (not is_front_placket) and pt.z < pel_z_cl + 0.070 and abs(pt.x) < 0.24 and len(cl_adj[vi]) >= 3:
+                is_front_v_hem = (pt.y < -0.02 and abs(pt.x) < 0.105 and pt.z < pel_z_cl - 0.01)
+                if (vi not in btn_vids_cl) and (not is_front_placket) and (not is_front_v_hem) and pt.z < pel_z_cl + 0.070 and abs(pt.x) < 0.24 and len(cl_adj[vi]) >= 3:
                     avg = sum((pts_cl[ni] for ni in cl_adj[vi]), Vector()) / float(len(cl_adj[vi]))
                     sk_shirt_coatless.data.vertices[vi].co = pt + (avg - pt) * lam
             sk_shirt_coatless.data.update()
@@ -4605,21 +4607,21 @@ def build_ash_ember_cloud(col: bpy.types.Collection) -> bpy.types.Object:
     bm = bmesh.new()
     uv_lay = bm.loops.layers.uv.new("UVMap")
     rng = random.Random(4409)
-    n_flakes = 285
+    n_flakes = 420
     for i in range(n_flakes):
-        # Rising vampire immolation embers concentrated cleanly around the bottom-up disintegrating coat skirt hem & trailing upward wisps!
-        if i < 200:
+        # Dense organic swirling vampire ash & glowing ember plume hugging the unified bottom-up dissolve front & trailing upward!
+        if i < 260:
             ang = rng.uniform(-math.pi, math.pi)
-            z = rng.uniform(0.10, 0.92)
-            rad = rng.uniform(0.24, 0.48) + 0.08 * (1.0 - z)
+            z = rng.uniform(0.08, 1.05)
+            rad = rng.uniform(0.18, 0.44) + 0.07 * (1.0 - z)
             cx = math.cos(ang) * rad
-            cy = math.sin(ang) * rad * 0.78
+            cy = math.sin(ang) * rad * 0.76
         else:
             ang = rng.uniform(-math.pi, math.pi)
-            z = rng.uniform(0.92, 1.72)
-            rad = rng.uniform(0.30, 0.50)
+            z = rng.uniform(0.95, 1.82)
+            rad = rng.uniform(0.22, 0.48)
             cx = math.cos(ang) * rad
-            cy = math.sin(ang) * rad * 0.72
+            cy = math.sin(ang) * rad * 0.70
         # Varied organic drifting ember sparks & smoky charcoal ash flakes (5mm..22mm for bold readability at 05 & 06 55-deg!)
         is_ember = (rng.random() < 0.60)
         sz = rng.uniform(0.0055, 0.0145) if is_ember else rng.uniform(0.0095, 0.0215)
@@ -5489,10 +5491,10 @@ def build_dramatic_hit_react(arm_tgt: bpy.types.Object, anim_name: str = "Anim_A
         "upperarm_r": (  8.0, -36.0, -28.0),
         "lowerarm_r": ( -6.0, -30.0, -22.0),
         "hand_r":     (-14.0, -30.0, -20.0),
-        # Natural athletic impact stagger recoil: left elbow bent low-outward bracing balance with clenched fist 100% clearly visible (ZERO hidden behind-back arm or awkward raised shrug!)
-        "upperarm_l": (  6.0,  34.0,  10.0),
-        "lowerarm_l": (-18.0,  26.0, -14.0),
-        "hand_l":     (-12.0,  18.0, -10.0),
+        # Clean open athletic recoil stagger: left arm swung outward-low-back cleanly CLEAR of coat front (ZERO coat tangling or clipping in 05 center!)
+        "upperarm_l": ( 14.0,  34.0,  28.0),
+        "lowerarm_l": (-10.0,  26.0,  20.0),
+        "hand_l":     (-12.0,  18.0,  14.0),
     }
 
     keyframes = [(0, pose_idle), (7, pose_stagger), (11, pose_stagger), (out_frames, pose_idle)]
