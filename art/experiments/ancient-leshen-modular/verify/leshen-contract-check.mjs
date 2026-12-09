@@ -30,8 +30,8 @@ const MAX_DEPTH = num(process.env.MAX_DEPTH, Infinity);
     throw new Error(`skin hidden parts/props mismatch: ${JSON.stringify(LESHEN_SKINS)}`);
   }
 
-  const sc = computeModularScale(85.8, 180.0, 240.7);
-  if (sc.scale !== 0.4767 || !sc.inHeroBand || sc.antlerRatio !== 1.3372) {
+  const sc = computeModularScale(85.8, 191.8, 253.38);
+  if (sc.scale !== 0.4473 || !sc.inHeroBand || sc.antlerRatio !== 1.3211) {
     throw new Error(`Scale contract failed: ${JSON.stringify(sc)}`);
   }
   // Exact boundary & rounding precision checks

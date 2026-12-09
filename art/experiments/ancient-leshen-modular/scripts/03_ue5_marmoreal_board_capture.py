@@ -211,8 +211,11 @@ def main():
         },
     }
 
-    board_scale = 85.8 / 180.0  # 0.47667 (exact S08HeroesV2 ModularScale)
-    z_base = 11.8 * board_scale - 0.05  # 0.0mm flush tabletop seat for chunkier 11.8cm chiseled pedestal!
+    # F1 FIX: Exact S08HeroesV2::ModularScale (85.8 / 191.8 = 0.44734) and ZERO manual Z lift!
+    # SM_AncientLeshen_Pedestal sits at Z=[0.0, +11.8cm] natively, so spawning at Z=0.0 matches real AS08FighterActor 1:1!
+    board_scale = 85.8 / 191.8
+    z_base = 0.0
+    ped_top_uu = 11.8 * board_scale
 
     # P1-6 FIX: Deeper dense contact-AO grounding skirt right beneath sunlit pedestal chamfer on bright cyan/lime Marmoreal circles!
     m_ao = mcu.begin_mat(f"{UE_ROOT}/Materials", "M_Board_ContactAO", two_sided=False, blend_mode=u.BlendMode.BLEND_TRANSLUCENT, shading_model=u.MaterialShadingModel.MSM_UNLIT)
@@ -299,7 +302,7 @@ def main():
     ]
     for i, (dx, dy, dz, sx, sy, sz) in enumerate(b_embers):
         a = u.EditorLevelLibrary.spawn_actor_from_class(
-            u.StaticMeshActor, u.Vector(bx + dx, by + dy, z_base + dz), u.Rotator(pitch=22 * ((i % 3) - 1), yaw=37 * i, roll=18 * ((i % 2) * 2 - 1))
+            u.StaticMeshActor, u.Vector(bx + dx, by + dy, ped_top_uu + dz), u.Rotator(pitch=22 * ((i % 3) - 1), yaw=37 * i, roll=18 * ((i % 2) * 2 - 1))
         )
         a.set_actor_label(f"Board_DissolveSpark_{i:02d}")
         a.static_mesh_component.set_static_mesh(sphere_sm)
@@ -309,7 +312,7 @@ def main():
         board_vfx.append(a)
     for i, (dx, dy, dz, sx, sy, sz) in enumerate(b_ash):
         a = u.EditorLevelLibrary.spawn_actor_from_class(
-            u.StaticMeshActor, u.Vector(bx + dx, by + dy, z_base + dz), u.Rotator(pitch=34 * ((i % 3) - 1), yaw=43 * i, roll=28 * ((i % 2) * 2 - 1))
+            u.StaticMeshActor, u.Vector(bx + dx, by + dy, ped_top_uu + dz), u.Rotator(pitch=34 * ((i % 3) - 1), yaw=43 * i, roll=28 * ((i % 2) * 2 - 1))
         )
         a.set_actor_label(f"Board_DissolveAsh_{i:02d}")
         a.static_mesh_component.set_static_mesh(cone_sm)

@@ -87,7 +87,9 @@ float mask = 1.0;
 float scaleZ = max(0.05, length(UnitZWorld));
 float3 basePos = (PropHeightOffsetCm > 0.5) ? ObjectPos : ActorPos;
 float3 qBase = (WorldPos - basePos) / scaleZ;
-qBase.z += PropHeightOffsetCm;
+// F1 FIX: Pedestal sits at Z=[0, +11.8cm] and figure feet sit at Z=+11.8cm above ActorPos (matching AS08FighterActor Z=0).
+// Subtract 11.8cm on body/pedestal meshes so qBase.z=0 stays at the root/pedestal-top seam across both Studio (1.0) & Marmoreal (0.4473)!
+qBase.z = (PropHeightOffsetCm > 0.5) ? (qBase.z + PropHeightOffsetCm) : (qBase.z - 11.8);
 
 // Directional upward-facing hoarfrost accumulation fading cleanly above lowest root skirt (R15 P1-7 + R17 P1-2: dark bottom rim + bright crisp icy upper bark!)
 if (FrostRime > 0.001) {
@@ -575,7 +577,8 @@ def import_all_textures():
         else:
             tex[f"Crow_{suf}"] = tex["FlatNormal"] if "NORMAL" in kind else (tex["White"] if kind == "BC" else (tex["Black"] if suf == "M" else tex["MidGray"]))
 
-    mcu.log(TAG, f"Imported {len(tex)} textures (never_stream=True)")
+    unique_tex_count = len(set(tex.values()))
+    mcu.log(TAG, f"Imported {unique_tex_count} unique textures ({len(tex)} dict bindings, never_stream=True)")
     return tex
 
 
@@ -1027,7 +1030,8 @@ def main():
             a.set_actor_scale3d(u.Vector(0.5, 160.0, 36.0))
             a.static_mesh_component.set_material(0, mi_bg_charcoal)
         elif a.get_actor_label() == "Studio_Floor":
-            a.set_actor_location(u.Vector(0, 0, -61.8), False, False)
+            # F1 FIX: Pedestal bottom now sits cleanly at Z=0.0 (100cm cube centered at Z=-50.0 -> top face flush at Z=0.0!)
+            a.set_actor_location(u.Vector(0, 0, -50.0), False, False)
             a.static_mesh_component.set_material(0, mi_bg_charcoal)
 
     parts_sk = {k: v for k, v in sk_meshes.items() if k != "Body"}
@@ -1059,9 +1063,9 @@ def main():
     # R18 P1-2 FIX: Exact CANDELAS mirror of setup_clean_studio_v2's Studio_ActionKey (at y=-610) plus symmetric far-edge rims
     # so Pose 1 (y=+615) & Pose 7 (y=-615, incl. left-shoulder crow) match center strip lighting evenly with zero floor glare cutoff!
     for elbl, eloc, etgt, einten, ecol in (
-        ("Studio_LeftEdgeKey", u.Vector(280,  610, 220), u.Vector(0,  570, 105), 26.0, u.Color(255, 246, 236, 255)),
-        ("Studio_RimFarL",     u.Vector(-240, 640, 250), u.Vector(0,  615, 135), 44.0, u.Color(225, 238, 255, 255)),
-        ("Studio_RimFarR",     u.Vector(-240,-640, 250), u.Vector(0, -615, 135), 44.0, u.Color(225, 238, 255, 255)),
+        ("Studio_LeftEdgeKey", u.Vector(280,  610, 232), u.Vector(0,  570, 117), 26.0, u.Color(255, 246, 236, 255)),
+        ("Studio_RimFarL",     u.Vector(-240, 640, 262), u.Vector(0,  615, 147), 44.0, u.Color(225, 238, 255, 255)),
+        ("Studio_RimFarR",     u.Vector(-240,-640, 262), u.Vector(0, -615, 147), 44.0, u.Color(225, 238, 255, 255)),
     ):
         rl = u.EditorLevelLibrary.spawn_actor_from_class(
             u.RectLight, eloc, u.MathLibrary.find_look_at_rotation(eloc, etgt)
@@ -1153,9 +1157,10 @@ def main():
         ( 34,   2,  94, 0.018, 0.007, 0.022, -22, 74, 24),
     ]
     def _spawn_vfx_shards(y_center, e_specs, a_specs, grp_out, tag_pfx):
+        ped_z_off = 11.8
         for si, (dx, dy_rel, zs, sx, sy, sz, sp_p, sp_y, sp_r) in enumerate(e_specs):
             sa = u.EditorLevelLibrary.spawn_actor_from_class(
-                u.StaticMeshActor, u.Vector(dx, y_center + dy_rel, zs), u.Rotator(pitch=sp_p, yaw=sp_y, roll=sp_r)
+                u.StaticMeshActor, u.Vector(dx, y_center + dy_rel, zs + ped_z_off), u.Rotator(pitch=sp_p, yaw=sp_y, roll=sp_r)
             )
             sa.set_actor_label(f"{tag_pfx}_Spark_{si:02d}")
             sa.static_mesh_component.set_static_mesh(sphere_sp)
@@ -1165,7 +1170,7 @@ def main():
             grp_out.append(sa)
         for ai, (dx, dy_rel, zs, sx, sy, sz, sp_p, sp_y, sp_r) in enumerate(a_specs):
             fa = u.EditorLevelLibrary.spawn_actor_from_class(
-                u.StaticMeshActor, u.Vector(dx, y_center + dy_rel, zs), u.Rotator(pitch=sp_p, yaw=sp_y, roll=sp_r)
+                u.StaticMeshActor, u.Vector(dx, y_center + dy_rel, zs + ped_z_off), u.Rotator(pitch=sp_p, yaw=sp_y, roll=sp_r)
             )
             fa.set_actor_label(f"{tag_pfx}_Ash_{ai:02d}")
             fa.static_mesh_component.set_static_mesh(cone_sp)
@@ -1188,11 +1193,11 @@ def main():
         "vfx":   grp_v_lg + grp_v_ht + grp_v_ds1,
     }
     shots = [
-        {"name": "01_turnaround_4views.png",          "res": (1920, 1080), "loc": (1040,   0, 134), "tgt": (0,    0, 118), "fov": 38, "visible_groups": {"turn"}},
+        {"name": "01_turnaround_4views.png",          "res": (1920, 1080), "loc": (1040,   0, 146), "tgt": (0,    0, 130), "fov": 38, "visible_groups": {"turn"}},
         {"name": "02_closeup_head_antlers.png",       "res": (1440, 1440), "loc": (250, p_head.y + 18, p_head.z + 24), "tgt": (0, p_head.y, p_head.z + 18), "fov": 38, "visible_groups": {"solo"}},
-        {"name": "03_animations_strip.png",           "res": (2048,  620), "loc": (1460,   0, 120), "tgt": (0,    0, 118), "fov": 56.5, "visible_groups": {"anims"}},
-        {"name": "04_skins_strip.png",                "res": (1920, 1080), "loc": (1040,   0, 134), "tgt": (0,    0, 118), "fov": 46, "visible_groups": {"skins"}},
-        {"name": "05_combat_vfx_hittint_dissolve.png","res": (1920, 1080), "loc": (920,    0, 134), "tgt": (0,    0, 118), "fov": 42, "visible_groups": {"vfx"}},
+        {"name": "03_animations_strip.png",           "res": (2048,  620), "loc": (1460,   0, 132), "tgt": (0,    0, 130), "fov": 56.5, "visible_groups": {"anims"}},
+        {"name": "04_skins_strip.png",                "res": (1920, 1080), "loc": (1040,   0, 146), "tgt": (0,    0, 130), "fov": 46, "visible_groups": {"skins"}},
+        {"name": "05_combat_vfx_hittint_dissolve.png","res": (1920, 1080), "loc": (920,    0, 146), "tgt": (0,    0, 130), "fov": 42, "visible_groups": {"vfx"}},
     ]
     audit = {
         "hero": "AncientLeshen",
@@ -1206,7 +1211,7 @@ def main():
         "sk_meshes": sorted(sk_meshes.keys()),
         "sm_meshes": sorted(sm_meshes.keys()),
         "anims": sorted(anims.keys()),
-        "textures_imported": len(tex),
+        "textures_imported": len(set(tex.values())),
         "import_build_sec": round(time.time() - t0, 2),
     }
     mcu.UE5ShowcaseCaptureV2(world, shots, UE_RENDER_DIR, AUDIT_PATH, audit, actor_groups)

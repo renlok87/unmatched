@@ -133,6 +133,28 @@ def prepare_pedestal_soil_texture() -> str:
     return str(out_p)
 
 
+def preflight_check_sources() -> None:
+    """F6 preflight: verify all required local source GLBs & CC0 PBR libraries exist before running."""
+    missing = []
+    if not LESHEN_TRIPO_GLB.is_file():
+        missing.append(f"Leshen Tripo H2 GLB: {LESHEN_TRIPO_GLB}")
+    crow_glb = EXT_ROOT / "crow" / "game_ready_crow.glb"
+    if not crow_glb.is_file():
+        missing.append(f"Fab.com Free Crow GLB (see CREDITS-fab.md): {crow_glb}")
+    branch_glbs = list((EXT_ROOT / "mossy_branch").rglob("*.glb")) if (EXT_ROOT / "mossy_branch").is_dir() else []
+    if not branch_glbs:
+        missing.append(f"Fab.com Free Quixel Mossy Branch GLB (see CREDITS-fab.md): {EXT_ROOT / 'mossy_branch'}")
+    for cc0_sub in ("Bark012", "Moss002", "Wood051", "Wood066", "Rock058", "Fabric061"):
+        if not (CC0_RAW / cc0_sub).is_dir():
+            missing.append(f"CC0 2K PBR folder: {CC0_RAW / cc0_sub}")
+    if missing:
+        raise FileNotFoundError(
+            "Ancient Leshen build preflight FAILED — missing external/source inputs:\n  - "
+            + "\n  - ".join(missing)
+            + "\nSee art/experiments/ancient-leshen-modular/CREDITS-fab.md for Fab.com Free asset provenance."
+        )
+
+
 def extract_leshen_tripo_textures(objs: Dict[str, bpy.types.Object]) -> Dict[str, Dict[str, str]]:
     """Extract BC (UV-dilated), OpenGL Normal (UV-dilated + flat-normal bg!), Roughness (G, neutral-padded), and Metallic (B)."""
     TRIPO_TEX_DIR.mkdir(parents=True, exist_ok=True)
@@ -145,8 +167,9 @@ def extract_leshen_tripo_textures(objs: Dict[str, bpy.types.Object]) -> Dict[str
         "arm_r":    "tripo_part_6",
         "arm_l":    "tripo_part_7",
         "skull":    "tripo_part_9",
-        "crow_sh":  "tripo_part_10",
     }
+    glb_mtime = LESHEN_TRIPO_GLB.stat().st_mtime if LESHEN_TRIPO_GLB.is_file() else 0.0
+    force_tex = os.environ.get("LESHEN_FORCE_TEX", "0") == "1"
     manifest: Dict[str, Dict[str, str]] = {}
     for key, obj_name in part_map.items():
         bc_p = TRIPO_TEX_DIR / f"T_Tripo_{key}_BC.png"
@@ -155,7 +178,12 @@ def extract_leshen_tripo_textures(objs: Dict[str, bpy.types.Object]) -> Dict[str
         m_p = TRIPO_TEX_DIR / f"T_Tripo_{key}_M.png"
         # Always write cleaned bark BC maps (suppresses baked white vine specular highlights P2-2 & neon emerald chest spots P1-4a!)
         clean_bc_p = TRIPO_TEX_DIR / f"T_Tripo_{key}_BC_clean.png"
-        if bc_p.is_file() and n_p.is_file() and r_p.is_file():
+        cache_fresh = (
+            not force_tex
+            and bc_p.is_file() and n_p.is_file() and r_p.is_file()
+            and min(bc_p.stat().st_mtime, n_p.stat().st_mtime, r_p.stat().st_mtime) >= glb_mtime
+        )
+        if cache_fresh:
             bc_use = str(bc_p)
             if key in ("trunk", "arm_l", "arm_r"):
                 arr_c = _load_img_np_topdown(bc_p)
@@ -260,6 +288,37 @@ def extract_fab_crow_textures(crow_objs: List[bpy.types.Object]) -> Dict[str, st
             elif "r" not in info and "rough" in nl:
                 arr = _load_img_np_topdown(f)
                 info["r"] = _save_np_png(arr[..., 1], FAB_TEX_DIR / "T_Fab_Crow_R.png", is_noncolor=True)
+    # F6 FIX: Fab.com game_ready_crow.glb ships BaseColor only (roughnessFactor=0.804, metallic=0).
+    # Derive real feather-barb OpenGL Normal and satin-plumage Roughness maps from T_Fab_Crow_BC.png
+    # so crows never fall back to flat normal / flat MidGray in UE 5.9!
+    if "bc" in info and ("n_gl" not in info or "r" not in info):
+        arr_bc = _load_img_np_topdown(Path(info["bc"]))
+        lum = 0.299 * arr_bc[..., 0] + 0.587 * arr_bc[..., 1] + 0.114 * arr_bc[..., 2]
+        if "n_gl" not in info:
+            # Sobel feather-barb micro-relief OpenGL normal map (Y+ up in top-down image -> negate dy)
+            lp = np.pad(lum, 1, mode="edge")
+            gx = (
+                -lp[:-2, :-2] + lp[:-2, 2:]
+                - 2.0 * lp[1:-1, :-2] + 2.0 * lp[1:-1, 2:]
+                - lp[2:, :-2] + lp[2:, 2:]
+            ) * 1.55
+            gy = (
+                -lp[:-2, :-2] - 2.0 * lp[:-2, 1:-1] - lp[:-2, 2:]
+                + lp[2:, :-2] + 2.0 * lp[2:, 1:-1] + lp[2:, 2:]
+            ) * 1.55
+            nx = -gx
+            ny = gy
+            nz = np.ones_like(lum)
+            inv_len = 1.0 / np.sqrt(nx * nx + ny * ny + nz * nz + 1e-8)
+            n_rgb = np.stack(
+                [nx * inv_len * 0.5 + 0.5, ny * inv_len * 0.5 + 0.5, nz * inv_len * 0.5 + 0.5],
+                axis=-1,
+            ).astype(np.float32)
+            info["n_gl"] = _save_np_png(np.clip(n_rgb, 0.0, 1.0), FAB_TEX_DIR / "T_Fab_Crow_N_GL.png", is_noncolor=True)
+        if "r" not in info:
+            # Calibrated satin raven plumage: glossier covert barbs (~0.42) vs matte crevices/beak (~0.76)
+            r_map = np.clip(0.76 - lum * 0.62, 0.40, 0.78).astype(np.float32)
+            info["r"] = _save_np_png(r_map, FAB_TEX_DIR / "T_Fab_Crow_R.png", is_noncolor=True)
     return info
 
 
@@ -1405,6 +1464,12 @@ def load_or_build_canonical_crow(col_props: bpy.types.Collection, tex_manifest: 
                     return Vector((p.x, p.y, p.z * 0.58))
                 return Vector((p.x, p.y, p.z - 0.068 * 0.42))
             tmk.transform_mesh_verts(crow_obj, _crouch_crow)
+            # F8 FIX: Clamp the 11 slightly overflowing UV loops on Fab crow UVMap strictly inside [0.0005, 0.9995]
+            uv_c = crow_obj.data.uv_layers.get("UVMap") or (crow_obj.data.uv_layers[0] if crow_obj.data.uv_layers else None)
+            if uv_c is not None:
+                for lp in uv_c.data:
+                    lp.uv.x = min(0.9995, max(0.0005, float(lp.uv.x)))
+                    lp.uv.y = min(0.9995, max(0.0005, float(lp.uv.y)))
             tmk.ensure_dual_uv(crow_obj, tile_m=0.18)
             bmin2, bmax2 = tmk.mesh_bounds(crow_obj)
             print(
@@ -2395,6 +2460,7 @@ def main() -> None:
     col_tmp = mcb.ensure_collection("_TMP_TRIPO")
 
     print("=== [1/6] Importing Ancient Leshen 13-part Tripo sculpt & extracting UV-dilated PBR maps ===", flush=True)
+    preflight_check_sources()
     slate_bc = prepare_pedestal_slate_texture()
     soil_bc = prepare_pedestal_soil_texture()
     parts_wanted = [f"tripo_part_{i}" for i in range(13) if i != 1]
@@ -2718,6 +2784,43 @@ def main() -> None:
 
     qa_report = run_all_blender_qa_gates(arm_obj, sk_map, sm_map, sockets, anim_names)
 
+    # F1 FIX (Stage 6 Round 1): Shift pedestal + all 8 SK meshes + non-root bones + sockets upward by +PEDESTAL_LIFT_M (+11.8 cm)
+    # so SM_AncientLeshen_Pedestal sits cleanly at Z = [0.0, +11.8 cm] ABOVE the Marmoreal board play plane (Z = 0)
+    # in real AS08FighterActor gameplay spawning (ArtBase/ArtBody RelativeLocation = (0,0,0), S08HeroesV2.h:163)!
+    PEDESTAL_LIFT_M = 0.118
+    for o_shift in list(sk_map.values()) + [sm_ped]:
+        for v in o_shift.data.vertices:
+            v.co.z += PEDESTAL_LIFT_M
+        o_shift.data.update()
+    bpy.ops.object.select_all(action="DESELECT")
+    arm_obj.select_set(True)
+    bpy.context.view_layer.objects.active = arm_obj
+    bpy.ops.object.mode_set(mode="EDIT")
+    for eb in arm_obj.data.edit_bones:
+        if eb.name == "root":
+            eb.head = Vector((0.0, 0.0, 0.0))
+            eb.tail = Vector((0.0, 0.0, 0.15))
+            continue
+        eb.head.z += PEDESTAL_LIFT_M
+        eb.tail.z += PEDESTAL_LIFT_M
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for s_cfg in sockets.values():
+        s_cfg["world_rest_pos_m"][2] = round(float(s_cfg["world_rest_pos_m"][2]) + PEDESTAL_LIFT_M, 5)
+    (FBX_DIR / "sockets_ue5.json").write_text(json.dumps(sockets, indent=2), encoding="utf-8")
+
+    ped_min_post, ped_max_post = tmk.mesh_bounds(sm_ped)
+    body_min_post, _ = tmk.mesh_bounds(sk_body)
+    _, skull_max_post = tmk.mesh_bounds(sk_skull)
+    if abs(ped_min_post.z) > 0.002 or abs(ped_max_post.z - PEDESTAL_LIFT_M) > 0.002:
+        raise RuntimeError(f"Post-lift pedestal bounds invalid: min_z={ped_min_post.z:.4f} max_z={ped_max_post.z:.4f}")
+    figure_top_cm_post = round((float(qa_report["Gate1_BoundsHeight"]["skull_top_m"]) + PEDESTAL_LIFT_M) * 100.0, 2)
+    bounds_top_cm_post = round(float(skull_max_post.z) * 100.0, 2)
+    print(
+        f"  [PedestalLift +{PEDESTAL_LIFT_M*100:.1f}cm] ped_z=[{ped_min_post.z*100:.2f}, {ped_max_post.z*100:.2f}]cm "
+        f"body_min_z={body_min_post.z*100:.2f}cm figureTopUU={figure_top_cm_post} boundsTopUU={bounds_top_cm_post}",
+        flush=True,
+    )
+
     sk_names = [
         "SK_AncientLeshen_Body",
         "SK_AncientLeshen_SkullAntlers",
@@ -2769,6 +2872,11 @@ def main() -> None:
         "animations": anim_meta,
         "sockets": sockets,
         "blender_qa_gates": qa_report,
+        "pedestal_lift_cm": round(PEDESTAL_LIFT_M * 100.0, 2),
+        "pedestal_min_z_cm": round(float(ped_min_post.z) * 100.0, 2),
+        "pedestal_max_z_cm": round(float(ped_max_post.z) * 100.0, 2),
+        "figure_top_cm": figure_top_cm_post,
+        "bounds_top_cm": bounds_top_cm_post,
         "blender_elapsed_sec": elapsed,
     }
     (EXPORT_DIR / "export_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")

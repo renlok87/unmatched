@@ -67,14 +67,14 @@ def _skin_mats(prefix: str, ped_mi: str = "MI_Leshen_Pedestal_Shared", ped_soil_
 
 def build_modular_block():
     s3_mats = _skin_mats("Skin3", ped_mi="MI_Skin3_Pedestal", ped_soil_mi="MI_Skin3_PedestalSoil")
-    # Skin 3 hides MossWraps, CrowForearmR, CrowForearmL cleanly via hiddenParts / hiddenProps
+    # F4 FIX: Skin 3 swaps modular silhouette via hiddenParts (hiding MossWraps, ShoulderBranches, FrostCrystals and revealing BlightMantle + RitualFetishes) while keeping all 3 feathered crows with charred-ember iridescence (hiddenProps: []).
     return {
         "enabled": True,
         "bodyMeshPath": f"{UE_MESHES}/SK_AncientLeshen_Body",
         "pedestalMeshPath": f"{UE_MESHES}/SM_AncientLeshen_Pedestal",
         "defaultSkin": "classic",
-        "figureTopUU": 180.0,
-        "boundsTopUU": 240.7,
+        "figureTopUU": 191.8,
+        "boundsTopUU": 253.38,
         "lungeContactFrame": 8,
         "parts": [
             {"id": "SkullAntlers",     "meshPath": f"{UE_MESHES}/SK_AncientLeshen_SkullAntlers"},

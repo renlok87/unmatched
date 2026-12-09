@@ -1,17 +1,22 @@
 param(
     [switch]$SkipBlender,
-    [switch]$SkipAutomation
+    [switch]$SkipAutomation,
+    [switch]$SkipBench
 )
 
 $ErrorActionPreference = "Stop"
 $ExpRoot = Split-Path -Parent $PSScriptRoot
 $RepoRoot = (Resolve-Path (Join-Path $ExpRoot "..\..\..")).Path
 $UProject = Join-Path $RepoRoot "unreal\Unmatched\Unmatched.uproject"
-$BlenderExe = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
-$UEEditorExe = "C:\Program Files\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe"
-$UECmdExe = "C:\Program Files\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+$BlenderExe = if ($env:BLENDER_EXE) { $env:BLENDER_EXE } else { "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" }
+$UERoot = if ($env:UE_ROOT) { $env:UE_ROOT } else { "C:\Program Files\Epic Games\UE_5.9" }
+$UEEditorExe = Join-Path $UERoot "Engine\Binaries\Win64\UnrealEditor.exe"
+$UECmdExe = Join-Path $UERoot "Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+$BenchFixture = Join-Path $RepoRoot "unreal\Unmatched\Config\Bench\S08BenchMarmoreal-AncientLeshen.json"
 $WorkDir = Join-Path $ExpRoot "work"
+$BenchOutDir = Join-Path $WorkDir "live_bench_verify"
 New-Item -ItemType Directory -Force -Path $WorkDir | Out-Null
+New-Item -ItemType Directory -Force -Path $BenchOutDir | Out-Null
 
 function Invoke-Checked {
     param([string]$FilePath, [string[]]$ArgumentList, [string]$Label)
@@ -29,7 +34,7 @@ if (-not $SkipBlender) {
     $bLog = Join-Path $WorkDir "blender_run_all.log"
     $bErr = Join-Path $WorkDir "blender_run_all.err.log"
     $bScript = Join-Path $PSScriptRoot "01_build_ancient_leshen_blender.py"
-    Write-Host "=== [1/5 Blender] Starting ==="
+    Write-Host "=== [1/6 Blender] Starting ==="
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
     $p = Start-Process -FilePath $BlenderExe `
         -ArgumentList @("--background", "--python-exit-code", "1", "--python", "`"$bScript`"") `
@@ -37,7 +42,7 @@ if (-not $SkipBlender) {
         -Wait -PassThru -NoNewWindow
     $rc = $p.ExitCode
     $sw.Stop()
-    Write-Host "=== [1/5 Blender] EXIT=$rc in $([math]::Round($sw.Elapsed.TotalSeconds, 2))s ==="
+    Write-Host "=== [1/6 Blender] EXIT=$rc in $([math]::Round($sw.Elapsed.TotalSeconds, 2))s ==="
     if ($rc -ne 0) { throw "Blender build failed ($rc). See $bLog and $bErr" }
 }
 
@@ -46,24 +51,42 @@ $ue2Script = Join-Path $PSScriptRoot "02_ue5_import_and_render.py"
 Invoke-Checked -FilePath $UEEditorExe -ArgumentList @(
     "`"$UProject`"", "-unattended", "-nopause", "-nosplash", "-NullRHI=0",
     "-ExecutePythonScript=`"$ue2Script`"", "-abslog=`"$ue2Log`""
-) -Label "2/5 UE5 Import & 5 Studio Sheets"
+) -Label "2/6 UE5 Import & 5 Studio Sheets"
 
 $ue3Log = Join-Path $WorkDir "ue3_marmoreal.log"
 $ue3Script = Join-Path $PSScriptRoot "03_ue5_marmoreal_board_capture.py"
 Invoke-Checked -FilePath $UEEditorExe -ArgumentList @(
     "`"$UProject`"", "-unattended", "-nopause", "-nosplash", "-NullRHI=0",
     "-ExecutePythonScript=`"$ue3Script`"", "-abslog=`"$ue3Log`""
-) -Label "3/5 UE5 Marmoreal 55-deg Capture (READ-ONLY)"
+) -Label "3/6 UE5 Marmoreal 55-deg Capture (READ-ONLY)"
 
 python (Join-Path $PSScriptRoot "sync_s08_heroes_v2.py")
 if ($LASTEXITCODE -ne 0) { throw "sync_s08_heroes_v2.py failed" }
+
+if (-not $SkipBench) {
+    $benchLog = Join-Path $BenchOutDir "client.log"
+    $benchTrace = Join-Path $BenchOutDir "bench.trace.log"
+    Invoke-Checked -FilePath $UEEditorExe -ArgumentList @(
+        "`"$UProject`"", "/Game/S08/S08Arena?game=/Script/Unmatched.S08FlowGameMode",
+        "-game", "-windowed", "-resx=1920", "-resy=1080", "-ForceRes", "-RenderOffScreen",
+        "-nosplash", "-unattended", "-NoSound",
+        "-ArtPreview", "-ArtPreviewDiorama", "-ArtPreviewHeroesV2",
+        "-Bench", "-BenchFixture=`"$BenchFixture`"",
+        "-BenchWarmup=3", "-BenchSettle=1", "-BenchMeasure=0.5",
+        "-BenchOut=`"$BenchOutDir`"", "-BenchViews=K2x3.5+Fitx1.45",
+        "-S08Trace=`"$benchTrace`"", "-BenchNoProfileGPU", "-BenchFps=60",
+        "-S08RenderPreset=High", "-abslog=`"$benchLog`"",
+        "-ExecCmds=DisableAllScreenMessages", "-S08ModularNextLevel",
+        "-BenchClipPose=Idle@0;LungeAttack@8", "-BenchClipPoseFighter=AncientLeshen"
+    ) -Label "4/6 Live AS08FighterActor Marmoreal Bench (-S08ModularNextLevel)"
+}
 
 $ue4Log = Join-Path $WorkDir "ue4_live_verify.log"
 $ue4Script = Join-Path $PSScriptRoot "04_verify_ancient_leshen_live_ue5.py"
 Invoke-Checked -FilePath $UECmdExe -ArgumentList @(
     "`"$UProject`"", "-unattended", "-nopause", "-nosplash", "-nullrhi",
     "-ExecutePythonScript=`"$ue4Script`"", "-abslog=`"$ue4Log`""
-) -Label "4/5 UE5 Live Asset Verify"
+) -Label "5/6 UE5 Zero-Fallback Live Asset Verify"
 
 if (-not $SkipAutomation) {
     $autoLog = Join-Path $WorkDir "ue5_auto_tests.log"
@@ -72,6 +95,11 @@ if (-not $SkipAutomation) {
         "-ExecCmds=`"Automation RunTests Unmatched.S08.Modular.Registry+Unmatched.S08.Modular.CombatLifecycle;Quit`"",
         "-TestExit=`"Automation Test Queue Empty`"",
         "-abslog=`"$autoLog`""
-    ) -Label "5/5 UE5 Automation Tests"
+    ) -Label "6/6 UE5 Automation Tests"
 }
+
+# F8 hygiene: automatically prune timestamped UE backup logs in work/
+Get-ChildItem -Path $WorkDir -Recurse -Filter "*-backup-*.log" -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+Get-ChildItem -Path $WorkDir -Filter "_ue_default_*.png" -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+
 Write-Host "=== ALL ANCIENT LESHEN MODULAR PIPELINE STEPS PASSED ==="
