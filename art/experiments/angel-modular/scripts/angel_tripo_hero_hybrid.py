@@ -217,23 +217,37 @@ def clean_coat_bc_neutralize_warm_hem(bc_path: Path) -> None:
 
 def lift_trousers_back_coat_shadow_ao(bc_path: Path) -> None:
     """Smoothly lift Tripo's baked pitch-black coat-shadow AO on upper back thighs of leather trousers
-    so Coatless Back 360 (04) shows crisp pebbled charcoal leather trousers matching calves 1:1!"""
+    AND synthesize organic pebbled charcoal-leather tonal grain on previously flat-black upper thigh pixels
+    so Coatless Back 360 (04) shows seamless pebbled leather from seat to boots (ZERO flat mid-thigh cutoff)!"""
     if not bc_path.is_file():
         return
     arr = _load_png_rgb_topdown(bc_path)
+    h, w, _ = arr.shape
     lum = 0.299 * arr[..., 0] + 0.587 * arr[..., 1] + 0.114 * arr[..., 2]
-    # Lift pixels crushed below 0.20 smoothly into realistic dark-pebbled charcoal leather [0.155..0.215] matching calves!
     valid = lum > 0.002
-    dark = valid & (lum < 0.205)
+    dark = valid & (lum < 0.215)
     if int(dark.sum()) > 0:
-        target_lum = 0.152 + 0.062 * np.power(np.clip(lum / 0.205, 0.0, 1.0), 0.72)
-        charcoal = target_lum[..., None] * np.array([0.96, 0.96, 1.01], dtype=np.float32)
-        scaled = np.clip(arr * (target_lum / np.maximum(lum, 1e-4))[..., None], 0.0, 0.34)
-        w_orig = np.clip((lum - 0.030) / 0.085, 0.0, 1.0)[..., None]
-        lifted = charcoal * (1.0 - w_orig) + scaled * w_orig
+        # Synthesize crisp multi-frequency distressed leather pebble & fold tonal breakup for flat-black upper thigh UVs
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        u = xx / float(w)
+        v = yy / float(h)
+        grain = (
+            0.50 * np.sin(u * 210.0 + np.cos(v * 185.0) * 1.4) * np.cos(v * 230.0)
+            + 0.32 * np.sin((u + v) * 95.0) * np.sin((u - v) * 110.0)
+            + 0.18 * np.sin(v * 42.0 + u * 24.0)
+        )
+        # Strength highest where Tripo had flat crushed coat shadow (lum < 0.11)
+        flat_w = np.clip((0.15 - lum) / 0.11, 0.0, 1.0)
+        target_lum = np.clip(0.138 + 0.058 * np.power(np.clip(lum / 0.215, 0.0, 1.0), 0.72) + 0.024 * grain * flat_w, 0.075, 0.25)
+        # Cool dark-slate leather charcoal (eliminates warm olive/brown upper-thigh tint mismatch vs lower calves in 04 left!)
+        charcoal = target_lum[..., None] * np.array([0.94, 0.94, 1.04], dtype=np.float32)
+        scaled_raw = np.clip(arr * (target_lum / np.maximum(lum, 1e-4))[..., None], 0.0, 0.30)
+        scaled_cool = charcoal * 0.78 + scaled_raw * 0.22
+        w_orig = np.clip((lum - 0.035) / 0.095, 0.0, 1.0)[..., None]
+        lifted = charcoal * (1.0 - w_orig) + scaled_cool * w_orig
         arr = np.where(dark[..., None], lifted, arr)
         _save_np_rgba_png(arr, bc_path, is_noncolor=False)
-        print(f"  [TrousersAOLift] Lifted {int(dark.sum())} dark coat-shadow pixels on {bc_path.name}", flush=True)
+        print(f"  [TrousersAOLift] Lifted & cool-grained {int(dark.sum())} dark coat-shadow pixels on {bc_path.name}", flush=True)
 
 
 # =============================================================================
@@ -853,8 +867,48 @@ def build_tripo_trousers(
         bm.free()
         o.data.update()
 
-    decimate_preserve_uv(p2, target_tris=13500)
-    decimate_preserve_uv(p3, target_tris=13500)
+    decimate_preserve_uv(p2, target_tris=14500)
+    decimate_preserve_uv(p3, target_tris=14500)
+
+    # Seamless Coatless Back-Thigh Tailoring (KILLS abrupt mid-thigh horizontal ridge & bald smooth tubes in 04 left!):
+    # 1) Taubin-smooth the abrupt horizontal coat-hem shadow ridge at z~0.52..0.63 on the back of both legs!
+    # 2) Sculpt continuous tailored back-pocket welts, vertical leg outseam & natural diagonal hamstring/seat leather folds across z=0.55..0.95!
+    for o_leg, leg_sgn in ((p2, -1.0), (p3, 1.0)):
+        bm_l = bmesh.new()
+        bm_l.from_mesh(o_leg.data)
+        bm_l.normal_update()
+        # 5 Taubin passes strictly on back knee-top transition band (0.50 < z < 0.65, y > pel_y + 0.01)
+        ridge_vs = [v for v in bm_l.verts if 0.50 <= v.co.z <= 0.65 and v.co.y > pel_y + 0.008 and len(v.link_edges) >= 3]
+        for _ in range(5):
+            for lam in (0.42, -0.43):
+                upd = []
+                for v in ridge_vs:
+                    avg = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / float(len(v.link_edges))
+                    upd.append((v, v.co + (avg - v.co) * lam))
+                for v, np_v in upd:
+                    v.co = np_v
+        bm_l.normal_update()
+        # Sculpt continuous realistic leather creases + back-pocket welt + outseam ridge across upper back thigh (z = 0.54..0.96)
+        for v in bm_l.verts:
+            p = v.co
+            if 0.53 <= p.z <= 0.96 and p.y > pel_y - 0.015:
+                n = v.normal.normalized() if v.normal.length > 1e-4 else Vector((0.0, 1.0, 0.0))
+                w_z = _smoothstep(0.53, 0.60, p.z) * (1.0 - _smoothstep(0.92, 0.97, p.z))
+                w_bk = _smoothstep(pel_y - 0.015, pel_y + 0.035, p.y)
+                # Natural diagonal leather compression folds radiating from inner thigh & seat down into the knee!
+                diag1 = 0.0044 * math.sin((p.z - 0.55) * 44.0 + leg_sgn * p.x * 26.0) * math.exp(-((p.z - 0.70) / 0.14) ** 2)
+                diag2 = 0.0032 * math.sin((p.z - 0.52) * 72.0 - leg_sgn * p.x * 18.0) * math.exp(-((p.z - 0.61) / 0.08) ** 2)
+                # Subtle tailored horizontal back-pocket welt ridge & pocket seam at z ~ 0.845, |x| ~ 0.045..0.135
+                pkt_x = math.exp(-((abs(p.x) - 0.090) / 0.042) ** 2)
+                pkt_welt = 0.0042 * math.exp(-((p.z - 0.855) / 0.008) ** 2) * pkt_x - 0.0022 * math.exp(-((p.z - 0.842) / 0.006) ** 2) * pkt_x
+                # Outer leg vertical topstitch welt seam
+                out_seam = 0.0026 * math.exp(-((abs(p.y - pel_y) - 0.010) / 0.012) ** 2) * _smoothstep(0.11, 0.16, abs(p.x))
+                v.co += n * (w_z * (w_bk * (diag1 + diag2 + pkt_welt) + out_seam))
+        bm_l.normal_update()
+        bm_l.to_mesh(o_leg.data)
+        bm_l.free()
+        o_leg.data.update()
+
     ensure_dual_uv_preserve_uv0(p2, tile_m=0.28)
     ensure_dual_uv_preserve_uv0(p3, tile_m=0.28)
 
@@ -1135,8 +1189,8 @@ def build_hardsurface_sword_and_socket(
     fwd_b = (fwd_b - up_b * fwd_b.dot(up_b)).normalized()
 
     # In build_procedural_angel_broadsword, crossguard bottom is at z ~ +0.065m above origin (z=0), pommel collar at -0.060m!
-    # Placing origin at palm_ctr_rest + palm_in * 0.022 + finger_dir * 0.012 - up_b * 0.004 seats thumb/index cleanly below guard!
-    pos_m = palm_ctr_rest + palm_in_dir * 0.022 + finger_dir_rest * 0.012 - up_b * 0.004
+    # Placing origin at palm_ctr_rest + palm_in * 0.022 + finger_dir * 0.011 - up_b * 0.015 leaves crisp leather neck below guard so thumb wraps BELOW guard cleanly!
+    pos_m = palm_ctr_rest + palm_in_dir * 0.022 + finger_dir_rest * 0.011 - up_b * 0.015
 
     sockets = {
         "Socket_HandR_Sword": {
