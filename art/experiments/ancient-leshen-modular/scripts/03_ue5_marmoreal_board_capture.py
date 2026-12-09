@@ -269,7 +269,7 @@ def main():
     g1 = _spawn_board_unit("Board_Leshen_Classic",     (-148.0,   84.0),  68.0, s1_cfg, anim_idle,  0.50)
     g2 = _spawn_board_unit("Board_Leshen_Lunge",       (  -4.0,  -36.0),  52.0, s1_cfg, anim_lunge, 0.3333)
     g3 = _spawn_board_unit("Board_Leshen_Frost",       ( 148.0,   84.0),  94.0, s2_cfg, anim_idle,  0.50, ped_mats=[mi_ped_s2, mi_ped_soil_s2])
-    g4 = _spawn_board_unit("Board_Leshen_Dissolve",    ( -76.0,   24.0),  84.0, s1_cfg, anim_idle,  0.50, diss=0.114, dstyle=1.0)
+    g4 = _spawn_board_unit("Board_Leshen_Dissolve",    ( -76.0,   24.0),  84.0, s1_cfg, anim_idle,  0.50, diss=0.098, dstyle=1.0)
     g5 = _spawn_board_unit("Board_Leshen_AshenBlight", (  74.0,   24.0), 104.0, s3_cfg, anim_idle,  0.50, ped_mats=[mi_ped_s3, mi_ped_soil_s3])
 
     # Crisp board-scale rising jagged embers & dark ash splinters around Board_Leshen_Dissolve at (-76, +24)

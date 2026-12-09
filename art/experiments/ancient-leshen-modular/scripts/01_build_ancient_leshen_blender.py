@@ -789,11 +789,18 @@ def build_ritual_fetishes(
             ]
             _add_gnarled_twig(bm, c_pts, 0.0072, 0.0072, segs=6)
 
-        # Thick braided hanging strap straight down (-Z) starting right from underside of tight collar + carved knot ferrule!
+        # R16 P2-2 FIX: Organic gently-curved twisted sinew cord with 2 wrapped ritual knot beads (replaces stiff straight rod!)
         start_cord = top_pt - Vector((0.0, 0.0, collar_r * 0.85))
         bot_cord = start_cord - Vector((0.0, 0.0, cord_len))
-        mid_cord = start_cord.lerp(bot_cord, 0.5) + Vector((0.004, -0.004, 0.0))
-        _add_gnarled_twig(bm, [start_cord, mid_cord, bot_cord], 0.0076, 0.0068, segs=8)
+        p_c1 = start_cord.lerp(bot_cord, 0.33) + Vector((0.008, -0.006, 0.0))
+        p_c2 = start_cord.lerp(bot_cord, 0.67) + Vector((-0.006, 0.006, 0.0))
+        _add_gnarled_twig(bm, [start_cord, p_c1, p_c2, bot_cord], 0.0074, 0.0066, segs=8)
+        for bead_pt in (p_c1, p_c2):
+            b_pts = [
+                bead_pt + Vector((math.cos(2.0 * math.pi * i / 8) * 0.0105, math.sin(2.0 * math.pi * i / 8) * 0.0105, 0.0))
+                for i in range(9)
+            ]
+            _add_gnarled_twig(bm, b_pts, 0.0056, 0.0056, segs=6)
         knot_pts = [
             bot_cord + Vector((math.cos(2.0 * math.pi * i / 8) * 0.012, math.sin(2.0 * math.pi * i / 8) * 0.012, 0.002))
             for i in range(9)
@@ -855,11 +862,13 @@ def build_ritual_fetishes(
             return ctr, rad
         return Vector((best.x, best.y, best.z + 0.014)), 0.015
 
-    anc_l, rad_l = _outer_bow_cross_section(antler_l_obj,  0.37,  0.52)
-    anc_r, rad_r = _outer_bow_cross_section(antler_r_obj, -0.52, -0.37)
-    print(f"  [Fetishes] Tight cross-section bow anchors: L={tuple(round(v,3) for v in anc_l)} r={rad_l:.3f} | R={tuple(round(v,3) for v in anc_r)} r={rad_r:.3f}", flush=True)
-    _add_carved_talisman(anc_l, rad_l, 0.125, 0.155, 0.048, 0.024,  14.0)
-    _add_carved_talisman(anc_r, rad_r, 0.125, 0.155, 0.048, 0.024, -14.0)
+    # R17 P0-1 + P1-5 FIX: Anchor BOTH charms symmetrically on the OUTERMOST antler sweeps (|x| ~ 0.44..0.52m)
+    # so BOTH hang cleanly into 100% open negative space from 0-deg Front, 180-deg Back & 55-deg Board, far clear of shoulder crow's beak!
+    anc_l, rad_l = _outer_bow_cross_section(antler_l_obj,  0.43,  0.54)
+    anc_r, rad_r = _outer_bow_cross_section(antler_r_obj, -0.54, -0.43)
+    print(f"  [Fetishes] Outer-symmetric tight bow anchors: L={tuple(round(v,3) for v in anc_l)} r={rad_l:.3f} | R={tuple(round(v,3) for v in anc_r)} r={rad_r:.3f}", flush=True)
+    _add_carved_talisman(anc_l, rad_l, 0.130, 0.160, 0.052, 0.028,  10.0)
+    _add_carved_talisman(anc_r, rad_r, 0.130, 0.160, 0.052, 0.028, -10.0)
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     obj = mcb.new_mesh_obj("SK_AncientLeshen_RitualFetishes", bm, col_parts, smooth=False)
@@ -894,15 +903,15 @@ def build_frost_crystals(lm: Dict[str, Vector], col_parts: bpy.types.Collection)
         u0 = ax0.cross(up_ref).normalized()
         v0 = ax0.cross(u0).normalized()
 
-        # 1. Irregular encrusted ice-collar hugging the bark socket seamlessly (zero abrupt wedge-in-bark seam!)
-        collar_segs = 10
+        # 1. Sleek faceted crystalline rime-collar hugging the bark socket seamlessly (zero waxy lump!)
+        collar_segs = 8
         c_r0, c_r1 = [], []
         for k in range(collar_segs):
             a = 2.0 * math.pi * k / collar_segs
-            jag = 1.0 + 0.24 * math.sin(3.0 * a + seed) + 0.14 * math.cos(5.0 * a - seed)
-            rad = r_base * 1.48 * jag
-            p_b = origin - ax0 * (r_base * 0.55) + (u0 * math.cos(a) + v0 * math.sin(a)) * rad
-            p_t = origin + ax0 * (r_base * 0.65) + (u0 * math.cos(a) + v0 * math.sin(a)) * (rad * 0.72)
+            jag = 1.0 + 0.18 * math.sin(3.0 * a + seed) + 0.10 * math.cos(5.0 * a - seed)
+            rad = r_base * 1.24 * jag
+            p_b = origin - ax0 * (r_base * 0.52) + (u0 * math.cos(a) + v0 * math.sin(a)) * rad
+            p_t = origin + ax0 * (r_base * 0.55) + (u0 * math.cos(a) + v0 * math.sin(a)) * (rad * 0.68)
             c_r0.append(bm.verts.new(p_b))
             c_r1.append(bm.verts.new(p_t))
         v_cb = bm.verts.new(origin - ax0 * (r_base * 0.8))
@@ -928,13 +937,13 @@ def build_frost_crystals(lm: Dict[str, Vector], col_parts: bpy.types.Collection)
             p_start = origin + s_off - s_dir * (s_rad * 0.35)
             u_v = s_dir.cross(Vector((0.0, 0.0, 1.0)) if abs(s_dir.z) < 0.88 else Vector((1.0, 0.0, 0.0))).normalized()
             v_v = s_dir.cross(u_v).normalized()
-            # Multi-stepped faceted crystal profile with slight organic crook & crystalline bevel shoulders
+            # Sharp faceted hexagonal glacier-crystal profile catching crisp directional specular glints!
             prof = [
-                (0.00, 1.15, 0.00),
-                (0.22, 0.96, 0.004),
-                (0.55, 0.82, -0.005),
-                (0.76, 0.64, 0.003),
-                (0.90, 0.32, 0.000),
+                (0.00, 1.08, 0.00),
+                (0.24, 0.90, 0.002),
+                (0.58, 0.72, -0.002),
+                (0.80, 0.50, 0.001),
+                (0.92, 0.22, 0.000),
             ]
             rings = []
             for t, sr, crook in prof:
@@ -967,9 +976,9 @@ def build_frost_crystals(lm: Dict[str, Vector], col_parts: bpy.types.Collection)
     _add_organic_ice_cluster(Vector((sh_l.x - 0.01, sh_l.y - 0.01, sh_l.z - 0.09)), Vector(( 0.88, -0.18, 0.44)), 0.23, 0.024, sub_count=3, seed=3.1)
     _add_organic_ice_cluster(Vector((sh_l.x - 0.02, sh_l.y + 0.06, sh_l.z - 0.13)), Vector(( 0.84,  0.34, 0.42)), 0.22, 0.022, sub_count=3, seed=4.7)
     _add_organic_ice_cluster(Vector((sh_l.x - 0.04, sh_l.y - 0.04, sh_l.z - 0.16)), Vector(( 0.78, -0.34, 0.52)), 0.17, 0.019, sub_count=2, seed=5.9)
-    # --- BALANCED OUTER ELBOW / UPPER-FOREARM FROST ACCENTS (well above both wrist crows!) ---
-    _add_organic_ice_cluster(Vector((el_r.x - 0.02, el_r.y + 0.01, el_r.z + 0.05)), Vector((-0.86,  0.10, 0.50)), 0.13, 0.016, sub_count=2, seed=6.3)
-    _add_organic_ice_cluster(Vector((el_l.x + 0.02, el_l.y + 0.01, el_l.z + 0.05)), Vector(( 0.86,  0.10, 0.50)), 0.13, 0.016, sub_count=2, seed=7.2)
+    # --- BALANCED OUTER UPPER-ARM / HIGH-ELBOW FROST ACCENTS (R17 P1-5: raised +8cm higher -> wide >= 16cm clearance above both wrist crows!) ---
+    _add_organic_ice_cluster(Vector((el_r.x + 0.01, el_r.y + 0.01, el_r.z + 0.13)), Vector((-0.88,  0.08, 0.46)), 0.13, 0.016, sub_count=2, seed=6.3)
+    _add_organic_ice_cluster(Vector((el_l.x - 0.01, el_l.y + 0.01, el_l.z + 0.13)), Vector(( 0.88,  0.08, 0.46)), 0.13, 0.016, sub_count=2, seed=7.2)
     # --- UPPER-BACK & MID-SPINE ENCRUSTED DORSAL FROST RIDGE (360-deg cohesion!) ---
     _add_organic_ice_cluster(Vector((-0.02, sp3.y + 0.08, sp3.z - 0.04)), Vector((-0.30, 0.56, 0.77)), 0.20, 0.022, sub_count=3, seed=2.8)
     _add_organic_ice_cluster(Vector(( 0.02, sp2.y + 0.08, sp2.z + 0.02)), Vector(( 0.22, 0.62, 0.75)), 0.17, 0.019, sub_count=2, seed=4.2)
@@ -1564,18 +1573,18 @@ def weight_leshen_all_parts(
             return _arm_chain_weights(p, "l", sh_l, el_l, wr_l)
         if sl == 2:
             return _arm_chain_weights(p, "r", sh_r, el_r, wr_r)
-        # Trunk (slot 0): R13 P1-1c FIX — pin flared lower root skirt (z <= 0.18m) solidly to root so roots stay 100% centered on pedestal during LungeAttack & WalkCycle!
+        # Trunk (slot 0): R16 P1-5 FIX — pin bottom root skirt (z <= 0.14m) solidly to root for zero pedestal drift while allowing organic lower-column sway from z=0.14..0.60m!
         z = p.z
-        if z <= 0.18:
+        if z <= 0.14:
             return {"root": 1.0}
         if z <= pel_z:
-            t = tmk.smoothstep(0.18, pel_z, z)
-            w_p = t * 0.72
+            t = tmk.smoothstep(0.14, pel_z, z)
+            w_p = t * 0.78
             return {"root": 1.0 - w_p, "pelvis": w_p}
         if z <= sp1_z:
             t = tmk.smoothstep(pel_z, sp1_z, z)
-            w_r = (1.0 - t) * 0.28
-            w_p = (1.0 - t) * 0.72
+            w_r = (1.0 - t) * 0.22
+            w_p = (1.0 - t) * 0.78
             return {"root": w_r, "pelvis": w_p, "spine_01": t}
         if z <= sp2_z:
             t = tmk.smoothstep(sp1_z, sp2_z, z)
@@ -1801,10 +1810,10 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
             "upperarm_r": (24, 14, -4), "lowerarm_r": (-18, 4, -2), "hand_r": (10, 0, -2),
             "upperarm_l": (-12, -10, 4), "lowerarm_l": (-14, 0, 2),
         }),
-        # IMPACT APEX @ FRAME 8 (0.3333s): R13 P1-1c FIX — roots stay 100% centered on pedestal (minimal pelvis pitch), dramatic forward lunge driven cleanly by spine_01..03!
+        # IMPACT APEX @ FRAME 8 (0.3333s): organic living-oak lower-column torque + rooted bottom skirt centered on pedestal!
         (8.0,  {
-            "_pelvis_loc": (0.004, -0.008, -0.010),
-            "pelvis": (1.5, 1.0, 6.0), "spine_01": (13, 2, 14), "spine_02": (16, 3, 15), "spine_03": (12, 1, 11),
+            "_pelvis_loc": (0.005, -0.010, -0.012),
+            "pelvis": (3.2, 1.5, 8.0), "spine_01": (13, 2, 14), "spine_02": (16, 3, 15), "spine_03": (12, 1, 11),
             "neck_01": (-7, 0, -5), "head": (-12, -3, -12), "cape_l_01": (6, -8, -14),
             "upperarm_r": (-90, 18, 10), "lowerarm_r": (-12, 0, 2), "hand_r": (32, -4, 6),
             "upperarm_l": (16, -38, -14), "lowerarm_l": (-38, -8, 10), "hand_l": (-16, 4, -8),
@@ -1826,10 +1835,11 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
         (0.0,  {}),
         (5.0,  {
             "_pelvis_loc": (0.012, 0.024, -0.012),
-            "pelvis": (-6, 2, -8), "spine_01": (-9, 3, -10), "spine_02": (-10, 3, -11), "spine_03": (-8, 2, -8),
-            "neck_01": (-4, 1, -4), "head": (-10, 4, -12), "cape_l_01": (4, -14, 16),
-            "upperarm_l": (-6, -20, 6), "lowerarm_l": (-22, -4, 0), "hand_l": (18, 0, 0),
-            "upperarm_r": (-18, 22, -6), "lowerarm_r": (-24, 4, 4), "hand_r": (20, 0, 6),
+            "_cape_l_loc": (0.048, -0.018, 0.006),
+            "pelvis": (-6, 2, -8), "spine_01": (-8, 3, -9), "spine_02": (-9, 3, -10), "spine_03": (-7, 2, -7),
+            "neck_01": (-2, 0, -4), "head": (-6, 2, -10), "cape_l_01": (4, -14, 16),
+            "upperarm_l": (-6, -20, 6), "lowerarm_l": (-20, -4, 0), "hand_l": (18, 0, 0),
+            "upperarm_r": (-6,  18, -6), "lowerarm_r": (-10, -4, 6), "hand_r": (20, 0, 6),
             "index_01_r": (26, 0, 0), "middle_01_r": (28, 0, 0), "ring_01_r": (26, 0, 0),
             "index_01_l": (20, 0, 0), "middle_01_l": (22, 0, 0), "ring_01_l": (20, 0, 0),
         }),
@@ -1843,32 +1853,32 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
         (20.0, {}),
     ]
 
-    # 4. DefenseBlock (24 frames: P1-1 + P1-2 FIXED — deep crouched braced defensive shield keeping BOTH forearm crows upright & visible!)
+    # 4. DefenseBlock (24 frames: R16 P1-5 FIXED — open splayed braced guardian claws with zero cramped left wrist & both forearm crows upright!)
     block_keys = [
         (0.0,  {}),
         (6.0,  {
             "_pelvis_loc": (-0.012, 0.016, -0.056),
-            "pelvis": (5, -3, -6), "spine_01": (6, -3, -6), "spine_02": (6, -3, -5), "spine_03": (5, -2, -4),
+            "pelvis": (6, -3, -6), "spine_01": (7, -3, -6), "spine_02": (6, -3, -5), "spine_03": (5, -2, -4),
             "neck_01": (4, 0, 6), "head": (6, 0, 10), "cape_l_01": (-12, -12, -8),
-            # Deep crouched braced barrier; outward-upward right wrist keeps right forearm crow 100% upright & forward-visible!
-            "upperarm_l": (-66,  18,  14), "lowerarm_l": (-30,  10,   8), "hand_l": (14, -6, -8),
-            "upperarm_r": (-46, -14,   8), "lowerarm_r": (-26,  18,  16), "hand_r": (12, -4, -6),
-            "thumb_01_r": (-24, 0, 0), "index_01_r": (-28, 0, 0), "middle_01_r": (-30, 0, 0), "ring_01_r": (-28, 0, 0),
-            "thumb_01_l": (-24, 0, 0), "index_01_l": (-28, 0, 0), "middle_01_l": (-30, 0, 0), "ring_01_l": (-28, 0, 0),
+            # Open braced forward barrier: left arm sweeps outward-forward cleanly instead of cramping across chest; both forearm crows stay upright!
+            "upperarm_l": (-46, -14,  10), "lowerarm_l": (-22,  -6,   6), "hand_l": (18,  4, -4),
+            "upperarm_r": (-46, -10,   8), "lowerarm_r": (-24,  16,  14), "hand_r": (14, -4, -6),
+            "thumb_01_r": (16, 0, 0), "index_01_r": (18, 0, 0), "middle_01_r": (20, 0, 0), "ring_01_r": (18, 0, 0),
+            "thumb_01_l": (16, 0, 0), "index_01_l": (18, 0, 0), "middle_01_l": (20, 0, 0), "ring_01_l": (18, 0, 0),
         }),
         (15.0, {
             "_pelvis_loc": (-0.010, 0.014, -0.052),
-            "pelvis": (5, -3, -6), "spine_01": (5, -3, -6), "spine_02": (6, -3, -4), "spine_03": (5, -2, -4),
+            "pelvis": (6, -3, -6), "spine_01": (6, -3, -6), "spine_02": (6, -3, -4), "spine_03": (5, -2, -4),
             "neck_01": (4, 0, 6), "head": (5, 0, 9), "cape_l_01": (-12, -12, -8),
-            "upperarm_l": (-64,  18,  14), "lowerarm_l": (-28,  10,   8), "hand_l": (14, -6, -8),
-            "upperarm_r": (-44, -14,   8), "lowerarm_r": (-24,  18,  16), "hand_r": (12, -4, -6),
-            "thumb_01_r": (-24, 0, 0), "index_01_r": (-28, 0, 0), "middle_01_r": (-30, 0, 0), "ring_01_r": (-28, 0, 0),
-            "thumb_01_l": (-24, 0, 0), "index_01_l": (-28, 0, 0), "middle_01_l": (-30, 0, 0), "ring_01_l": (-28, 0, 0),
+            "upperarm_l": (-44, -14,  10), "lowerarm_l": (-20,  -6,   6), "hand_l": (18,  4, -4),
+            "upperarm_r": (-44, -10,   8), "lowerarm_r": (-22,  16,  14), "hand_r": (14, -4, -6),
+            "thumb_01_r": (16, 0, 0), "index_01_r": (18, 0, 0), "middle_01_r": (20, 0, 0), "ring_01_r": (18, 0, 0),
+            "thumb_01_l": (16, 0, 0), "index_01_l": (18, 0, 0), "middle_01_l": (20, 0, 0), "ring_01_l": (18, 0, 0),
         }),
         (24.0, {}),
     ]
 
-    # 5. DeathSettle (32 frames: R14 P1-4 FIXED — unmistakable deep hunched 44-deg collapse, drooping arms & bowed antler silhouette distinct from Pose 1 Idle!)
+    # 5. DeathSettle (32 frames: R16 P1-3 FIXED — unmistakable deep hunched 44-deg collapse keeping BOTH forearm crows perched upright instead of nose-diving 45 deg!)
     death_keys = [
         (0.0,  {}),
         (8.0,  {
@@ -1883,8 +1893,9 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
             "pelvis": (10, 2, -4), "spine_01": (13, 2, -4), "spine_02": (12, 1, -3), "spine_03": (8, 0, -2),
             "neck_01": (-5, -2, -8), "head": (-9, -3, -15),
             "cape_l_01": (-22, -18, 22),
-            "upperarm_l": (-28, -14, -4), "lowerarm_l": (-18, 0, 4), "hand_l": (-10, 0, 6),
-            "upperarm_r": (-32,  16,  4), "lowerarm_r": (-20, 0, -4), "hand_r": (-10, 0, -6),
+            # Counter-angled drooping arms hang heavy & natural while keeping BOTH forearm crows perched cleanly upright (Gate 11 up_z >= 0.72!)
+            "upperarm_l": ( 14, -14, -4), "lowerarm_l": (-34, 0,  4), "hand_l": (-10, 0,  6),
+            "upperarm_r": ( 18,  12,  4), "lowerarm_r": (-40, 0, -4), "hand_r": (-10, 0, -6),
             "index_01_l": (-28, 0, 0), "middle_01_l": (-32, 0, 0), "ring_01_l": (-28, 0, 0),
             "index_01_r": (-28, 0, 0), "middle_01_r": (-32, 0, 0), "ring_01_r": (-28, 0, 0),
         }),
@@ -1893,8 +1904,8 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
             "_cape_l_loc": (0.078, -0.028, 0.012),
             "pelvis": (11, 2, -4), "spine_01": (14, 2, -4), "spine_02": (13, 1, -3), "spine_03": (9, 0, -2),
             "neck_01": (-5, -2, -8), "head": (-9, -3, -16), "cape_l_01": (-24, -18, 24),
-            "upperarm_l": (-30, -14, -4), "lowerarm_l": (-20, 0, 4), "hand_l": (-12, 0, 6),
-            "upperarm_r": (-34,  16,  4), "lowerarm_r": (-22, 0, -4), "hand_r": (-12, 0, -6),
+            "upperarm_l": ( 16, -14, -4), "lowerarm_l": (-36, 0,  4), "hand_l": (-12, 0,  6),
+            "upperarm_r": ( 20,  12,  4), "lowerarm_r": (-44, 0, -4), "hand_r": (-12, 0, -6),
             "index_01_l": (-32, 0, 0), "middle_01_l": (-34, 0, 0), "ring_01_l": (-32, 0, 0),
             "index_01_r": (-32, 0, 0), "middle_01_r": (-34, 0, 0), "ring_01_r": (-32, 0, 0),
         }),
@@ -2181,8 +2192,11 @@ def run_all_blender_qa_gates(
     hl5 = arm.pose.bones["hand_l"].matrix.translation
     hr5 = arm.pose.bones["hand_r"].matrix.translation
     hit_hand_sep = (hl5 - hr5).length
+    hit_crow_r_up_z = _crow_up_z("Socket_ForearmR_Crow")
 
     dth_ant_crow_min, dth_skull_crow_d = _eval_antler_to_crow_min("Anim_AncientLeshen_DeathSettle", 30)
+    dth_crow_r_up_z = _crow_up_z("Socket_ForearmR_Crow")
+    dth_crow_l_up_z = _crow_up_z("Socket_ForearmL_Crow")
     # Real evaluated claw mesh vertices at DeathSettle f30 (1.25s) -> GUARANTEES ZERO pedestal floor clipping (P0-1)!
     deps_dth = bpy.context.evaluated_depsgraph_get()
     ev_claws = sk_objs["Claws"].evaluated_get(deps_dth)
@@ -2218,9 +2232,12 @@ def run_all_blender_qa_gates(
         "block_f10_below_skull_m": round(blk_below_skull, 3),
         "block_f10_crow_r_up_z": round(blk_crow_r_up_z, 3),
         "hit_f5_hand_sep_m": round(hit_hand_sep, 3),
+        "hit_f5_crow_r_up_z": round(hit_crow_r_up_z, 3),
         "death_f30_min_claw_z_m": round(dth_min_claw_z, 3),
         "death_f30_antler_to_crow_body_m": round(dth_ant_crow_min, 3),
         "death_f30_skull_to_crow_m": round(dth_skull_crow_d, 3),
+        "death_f30_crow_r_up_z": round(dth_crow_r_up_z, 3),
+        "death_f30_crow_l_up_z": round(dth_crow_l_up_z, 3),
         "victory_f18_antler_to_crow_body_m": round(vic18_ant_crow_min, 3),
         "victory_f22_antler_to_crow_body_m": round(vic22_ant_crow_min, 3),
         "victory_f22_skull_to_crow_m": round(vic22_skull_crow_d, 3),
@@ -2234,11 +2251,14 @@ def run_all_blender_qa_gates(
         blk_hand_sep < 0.28
         or blk_fwd_min < 0.14
         or blk_below_skull < 0.20
-        or blk_crow_r_up_z < 0.35
+        or blk_crow_r_up_z < 0.45
         or hit_hand_sep < 0.72
+        or hit_crow_r_up_z < 0.55
         or dth_min_claw_z < 0.08
         or dth_ant_crow_min < 0.13
         or dth_skull_crow_d < 0.22
+        or dth_crow_r_up_z < 0.65
+        or dth_crow_l_up_z < 0.65
         or min(vic18_ant_crow_min, vic22_ant_crow_min) < 0.13
         or vic22_skull_crow_d < 0.22
         or vic22_crow_r_up_z < 0.45
@@ -2498,10 +2518,10 @@ def main() -> None:
         lambda _vi, p: {"spine_02": 1.0 - tmk.smoothstep(1.00, 1.32, p.z), "spine_03": tmk.smoothstep(1.00, 1.32, p.z)},
     )
     def _frost_w(_vi: int, p: Vector) -> Dict[str, float]:
-        # Outer elbow frost accents track respective upperarm/lowerarm cleanly (0 cross-side weights!); shoulder & dorsal spires track spine_02/03!
-        if p.z < 1.20 and abs(p.x) > 0.24:
+        # Outer upper-arm frost accents track respective upperarm cleanly (0 cross-side weights!); shoulder & dorsal spires track spine_02/03!
+        if p.z < 1.28 and abs(p.x) > 0.24:
             side = "l" if p.x > 0.0 else "r"
-            return {f"upperarm_{side}": 0.55, f"lowerarm_{side}": 0.45}
+            return {f"upperarm_{side}": 0.72, f"lowerarm_{side}": 0.28}
         w3 = tmk.smoothstep(1.00, 1.32, p.z)
         return {"spine_02": 1.0 - w3, "spine_03": w3}
 

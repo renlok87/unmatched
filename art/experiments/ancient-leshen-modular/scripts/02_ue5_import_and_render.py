@@ -89,13 +89,13 @@ float3 basePos = (PropHeightOffsetCm > 0.5) ? ObjectPos : ActorPos;
 float3 qBase = (WorldPos - basePos) / scaleZ;
 qBase.z += PropHeightOffsetCm;
 
-// Directional upward-facing hoarfrost accumulation fading cleanly above lowest root skirt (R15 P1-7: dark indigo lower roots separate crisply off pale blue/mint Marmoreal circles!)
+// Directional upward-facing hoarfrost accumulation fading cleanly above lowest root skirt (R15 P1-7 + R17 P1-2: dark bottom rim + bright crisp icy upper bark!)
 if (FrostRime > 0.001) {
-    float upN = smoothstep(0.42, 0.84, Parameters.WorldNormal.z);
+    float upN = smoothstep(0.38, 0.82, Parameters.WorldNormal.z);
     float ridgeL = saturate(dot(bc, float3(0.299, 0.587, 0.114)) * 2.2);
-    float rimeZ = (PropHeightOffsetCm > 0.5) ? 1.0 : smoothstep(14.0, 54.0, qBase.z);
+    float rimeZ = (PropHeightOffsetCm > 0.5) ? 1.0 : smoothstep(10.0, 42.0, qBase.z);
     float rime = upN * (0.48 + 0.52 * ridgeL) * saturate(FrostRime) * rimeZ;
-    bc = lerp(bc, float3(0.80, 0.90, 0.98), rime);
+    bc = lerp(bc, float3(0.82, 0.92, 1.00), rime);
 }
 
 // R11 P1-5 FIX: Subtle upward-facing dorsal raven iridescence keeps crow backs rich dark #1E2430 in studio back/side views while gleaming crisply from 55 deg above on Marmoreal!
@@ -122,23 +122,24 @@ if (ht > 0.0001) {
     float creviceKeep = lerp(0.26, 1.0, smoothstep(0.03, 0.24, lumBC));
     float bcShift = saturate(0.22 + lumBC * 0.42 + 0.34 * rim);
     bc = lerp(bc, float3(0.38, 0.018, 0.014), htEff * bcShift);
-    em = em * (1.0 - htEff * 0.50 * rim) + (float3(2.75, 0.075, 0.020) * rim + float3(0.68, 0.08, 0.03) * pow(rim, 2.8) + float3(0.025, 0.003, 0.002)) * (htEff * lowerGiDamp * creviceKeep);
+    // R16 P2-3 FIX: Subtle +14% inner crimson pulse across center skull & chest faces while keeping deep bark crevices sculpted!
+    em = em * (1.0 - htEff * 0.50 * rim) + (float3(2.80, 0.078, 0.020) * rim + float3(0.70, 0.085, 0.030) * pow(rim, 2.8) + float3(0.16, 0.014, 0.008)) * (htEff * lowerGiDamp * creviceKeep);
 }
 if (PedestalScorchW > 0.001 && HitTint > 0.001) {
     // Keep pedestal clean cool slate (zero orange/red glow bleed!)
     bc = bc;
 }
 
-// 2. Cohesive Grounded Shallow Bottom-Up Diagonal 3D Cellular Ash Dissolve (CPD 13/14 — R14 P0-1 + P0-2 FIXED!)
+// 2. Cohesive Grounded Organic Bottom-Up Diagonal 3D Cellular Ash Dissolve (CPD 13/14 — R17 P0-2 FIXED!)
 float p = saturate(Dissolve);
 if (p > 0.001) {
     float3 q = qBase;
     float3 s1 = float3(127.1, 311.7, 74.7);
-    // Isotropic 3-octave 3D cellular/ash FBM (ZERO vertical-curtain stretch!)
+    // Medium 2-octave organic root-tendril erosion FBM (freq=0.105, 0.215) -> rich jagged fire tongues into roots WITHOUT straight planar slice AND WITHOUT high-freq 3rd-octave pinhead specks!
     float fbm = 0.0;
-    float amp = 0.56;
-    float freq = 0.095;
-    for (int oct = 0; oct < 3; ++oct) {
+    float amp = 0.66;
+    float freq = 0.105;
+    for (int oct = 0; oct < 2; ++oct) {
         float3 qp = q * freq;
         float3 ip = floor(qp);
         float3 fp = frac(qp);
@@ -156,24 +157,24 @@ if (p > 0.001) {
         float nx01 = lerp(n001, n101, fp.x);
         float nx11 = lerp(n011, n111, fp.x);
         fbm += lerp(lerp(nx00, nx10, fp.y), lerp(nx01, nx11, fp.y), fp.z) * amp;
-        freq *= 2.15;
-        amp *= 0.48;
+        freq *= 2.05;
+        amp *= 0.46;
     }
     float noise_macro = saturate(fbm / 0.96);
 
-    // R14 P0-2 + R15 P1-3 FIX: Clean dark matte mineral slate pedestal (ZERO molten lava pool!) with subtle charred ash dust under dissolved roots + tight warm ember light-bounce strictly along the 5cm root burn contact seam!
+    // Clean dark matte mineral slate pedestal with subtle charred ash dust under dissolved left roots + tight warm ember light-bounce right along the active burn seam!
     if (PedestalScorchW > 0.001 && DissolveStyle > 0.5) {
         float rPed = length(qBase.xy);
         float upPed = smoothstep(0.45, 0.88, Parameters.WorldNormal.z);
         float sidePed = dot(qBase, normalize(UnitLeftWorld + float3(0.0, 0.0001, 0.0)));
         float pedSideDiag = saturate((sidePed + 50.0) / 100.0);
-        float pedSurvive = pedSideDiag * 0.16 + (noise_macro - 0.5) * 0.025;
+        float pedSurvive = pedSideDiag * 0.20 + (noise_macro - 0.5) * 0.045;
         float pedDist = pedSurvive - p;
         float scorchRad = 1.0 - smoothstep(18.0, 41.0, rPed + (noise_macro - 0.5) * 7.0);
         float ashDust = (1.0 - smoothstep(-0.015, 0.04, pedDist)) * scorchRad * upPed * smoothstep(0.03, 0.09, p) * saturate(PedestalScorchW);
-        float tightBounce = saturate(1.0 - abs(pedDist) / 0.036) * scorchRad * upPed * smoothstep(0.03, 0.09, p) * saturate(PedestalScorchW);
-        bc = lerp(bc, bc * 0.40, ashDust * 0.80);
-        em += float3(0.46, 0.115, 0.018) * tightBounce;
+        float tightBounce = saturate(1.0 - abs(pedDist) / 0.042) * scorchRad * upPed * smoothstep(0.03, 0.09, p) * saturate(PedestalScorchW);
+        bc = lerp(bc, bc * 0.38, ashDust * 0.80);
+        em += float3(0.55, 0.14, 0.022) * tightBounce;
     }
 
     float effP = p * saturate(DissolveW) + saturate((p - 0.88) / 0.12) * (1.0 - saturate(DissolveW));
@@ -181,7 +182,7 @@ if (p > 0.001) {
         if (DissolveStyle > 0.5) {
             float relZ = q.z;
 
-            // Fine isotropic 3D ash-flake crumble grain (freq=0.38)
+            // Fine isotropic 3D ash-flake crumble grain (freq=0.38) for glowing surface coal cracks ONLY
             float3 qf = q * 0.38;
             float3 ipf = floor(qf);
             float3 fpf = frac(qf);
@@ -200,54 +201,49 @@ if (p > 0.001) {
             float fx11 = lerp(f011, f111, fpf.x);
             float noise_fine = lerp(lerp(fx00, fx10, fpf.y), lerp(fx01, fx11, fpf.y), fpf.z);
 
-            // R15 P0-1 FIX: Topologically clean shallow bottom-up diagonal AshDissolve (0.84*normZ + 0.16*sideDiag) with ultra-tight noise (0.016)!
-            // At showcase p=0.118: left ~65% of root flare & lower trunk burn cleanly upward into glowing charcoal embers while right root skirt stays
-            // firmly grounded on the slate pedestal, AND the J-shaped hanging right claws (Z >= 31cm, survive >= 0.134) stay 100% CONNECTED (ZERO detached floating claw chunks or mid-air noise islands!).
+            // R17 P0-2 FIX: Grounded 52%-anchored organic diagonal AshDissolve (0.80*normZ + 0.20*sideDiag) with jagged root-tendril erosion (noiseAmp=0.056)
+            // AND soleEmMask = 1.0 (eliminates dark charred wedge below orange rim on grounded right roots!) — zero planar cut, zero hover, zero claw chunks!
             float normZ = saturate(relZ / 215.0);
             float rawSide = (PropHeightOffsetCm > 0.5)
                 ? PropSideOffsetCm
                 : dot(q, normalize(UnitLeftWorld + float3(0.0, 0.0001, 0.0)));
             float sideDiag = saturate((rawSide + 50.0) / 100.0);
-            float survive = saturate(normZ * 0.84 + sideDiag * 0.16);
+            float survive = saturate(normZ * 0.80 + sideDiag * 0.20);
 
             float trunkW = (PropHeightOffsetCm > 0.5) ? 0.0 : (1.0 - smoothstep(24.0, 34.0, abs(rawSide)));
-            // Organic jagged root fracture on trunk (0.048) while keeping limbs tight (0.006) -> zero straight laser cut AND zero floating claw chunks!
-            float noiseAmp = lerp(0.006, 0.048, trunkW);
-            float h = survive * (1.0 - noiseAmp - 0.008) + noise_macro * noiseAmp + noise_fine * 0.008;
+            float noiseAmp = lerp(0.006, 0.056, trunkW);
+            float h = survive * (1.0 - noiseAmp) + noise_macro * noiseAmp;
 
             float front = effP;
             float dist = h - front;
             float isBackface = (Parameters.TwoSidedSign < 0.0) ? 1.0 : 0.0;
-            float isInnerRim = (isBackface > 0.5 && dist < 0.028) ? 1.0 : 0.0;
+            float isInnerRim = (isBackface > 0.5 && dist < 0.030) ? 1.0 : 0.0;
             mask = (dist >= 0.0) ? 1.0 : 0.0;
 
-            // Razor-crisp dark charred charcoal collar + organic glowing root cracks + incandescent gold-orange cut lip!
+            // Continuous blazing cut edge all the way to Z=0 (NO dark wedge below burn front!) -> wide dark charred soot collar -> mossy bark!
             float cellCrack = pow(saturate(1.0 - abs(noise_fine * 2.0 - 1.0)), 3.6) * (0.45 + 0.55 * noise_macro);
-            float soleEmMask = smoothstep(0.4, 3.0, qBase.z);
-            float soilCharMix = 1.0 - smoothstep(0.6, 3.2, qBase.z);
             float emberEdge  = saturate(1.0 - abs(dist) / 0.020) * step(0.0, dist);
-            float emberHot   = saturate(1.0 - abs(dist) / 0.007) * step(0.0, dist);
-            float emberCrack = saturate(1.0 - abs(dist) / 0.068) * step(0.0, dist) * cellCrack;
-            float charBand   = smoothstep(0.095, 0.006, max(0.0, dist));
+            float emberHot   = saturate(1.0 - abs(dist) / 0.0075) * step(0.0, dist);
+            float emberCrack = saturate(1.0 - abs(dist) / 0.062) * step(0.0, dist) * cellCrack;
+            float charBand   = smoothstep(0.145, 0.008, max(0.0, dist));
 
             float isCrowProp = (PropHeightOffsetCm > 0.5) ? 1.0 : 0.0;
             float crowAshPatina = isCrowProp * smoothstep(0.24, 0.65, effP) * 0.14;
 
-            float3 charCol = lerp(float3(0.015, 0.013, 0.012), float3(0.052, 0.042, 0.036), soilCharMix);
-            float charStr = lerp(0.95, 0.56, soilCharMix);
-            bc = lerp(bc, charCol, saturate(pow(charBand, 0.58) * charStr + crowAshPatina));
+            float3 charCol = float3(0.015, 0.013, 0.012);
+            bc = lerp(bc, charCol, saturate(pow(charBand, 0.62) * 0.94 + crowAshPatina));
             if (isInnerRim > 0.5) {
-                float coreGlow = saturate(1.0 - dist / 0.026) * smoothstep(0.3, 2.8, qBase.z);
+                float coreGlow = saturate(1.0 - dist / 0.030);
                 bc = float3(0.032, 0.020, 0.014);
                 em = float3(3.6, 0.92, 0.14) * pow(coreGlow, 1.15);
             } else if (isBackface > 0.5) {
                 bc = lerp(bc, float3(0.06, 0.045, 0.035), 0.58);
-                em = em * 0.30 + float3(0.38, 0.09, 0.016) * smoothstep(0.10, 0.015, dist) * soleEmMask;
+                em = em * 0.30 + float3(0.38, 0.09, 0.016) * smoothstep(0.10, 0.015, dist);
             } else {
                 em = em * (1.0 - pow(charBand, 0.78) * 0.94)
-                   + (float3(3.25, 0.72, 0.07) * pow(emberEdge, 1.40)
+                   + (float3(3.25, 0.72, 0.07) * pow(emberEdge, 1.38)
                     + float3(6.40, 2.65, 0.62) * pow(emberHot, 1.15)
-                    + float3(2.45, 0.60, 0.06) * emberCrack) * soleEmMask;
+                    + float3(2.45, 0.60, 0.06) * emberCrack);
             }
         } else {
             float ign = frac(52.9829189 * frac(dot(ScreenPos.xy * float2(1920.0, 1080.0), float2(0.06711056, 0.00583715))));
@@ -676,7 +672,7 @@ def build_skins(master_pbr, tex):
             f"MI_{prefix}_Trunk", tint=bark_tint, tex_blend=1.0, desat=bark_desat,
             bc_t=tex["Tripo_Trunk_BC"], n_t=tex["Tripo_Trunk_N"], r_t=tex["Tripo_Trunk_R"],
             ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Bark12_N"],
-            rmin=0.93, rmax=0.99, spec=0.015, ns=0.82, dns=0.34, tile=4.2, ao_s=0.0,
+            rmin=0.95, rmax=1.00, spec=0.008, ns=0.82, dns=0.34, tile=4.2, ao_s=0.0,
             rim=bark_rim, rim_col=rim_col, blight_e=blight_e, frost_rime=frost_rime, shadow_lift=bark_lift,
         )
         # R12 P1-3 + Pass 15c FIX: Fixed prop_side_cm (+/-34cm) on arms & claws guarantees 100% pure bottom-up Z burn inside limbs (mathematically zero floating claw tips!)
@@ -731,14 +727,14 @@ def build_skins(master_pbr, tex):
             rmin=0.80, rmax=0.94, spec=0.08, ns=0.88, dns=0.22, tile=5.0, ao_s=0.0,
             rim=claw_rim, rim_col=rim_col, frost_rime=frost_rime * 0.45, hit_w=0.84, prop_side_cm=-34.0, shadow_lift=claw_lift,
         )
-        # R14 P1-3 FIX: Rich velvety ultra-matte #4E5A36 forest moss (zero waxy gloss, authentic mossy cushion micro-relief!)
+        # R17 P1-3 FIX: 100% pure dead-matte velvet diffuse moss (rmin=0.99, spec=0.0, rim=0.0 -> zero satin specular highlight matching bark in 02 closeup!)
         mi_moss = pbr_mi(
             f"MI_{prefix}_MossWraps", tint=moss_tint, tex_blend=0.84 if moss_tex_blend <= 0.84 else moss_tex_blend, desat=moss_desat,
             bc_t=tex["Moss02_BC"], n_t=tex["Moss02_N"], r_t=tex["Moss02_R"],
             ao_t=tex["Moss02_AO"], m_t=tex["Black"], dn_t=tex["Moss02_N"],
-            rmin=0.96, rmax=1.00, spec=0.00, ns=0.78, dns=0.48, tile=10.5, ao_s=0.36,
-            rim=0.045 if moss_frost_rime <= 0.01 else 0.08, rim_exp=2.4,
-            rim_col=(0.48, 0.56, 0.34) if moss_frost_rime <= 0.01 else rim_col,
+            rmin=0.99, rmax=1.00, spec=0.00, ns=0.65, dns=0.40, tile=10.5, ao_s=0.38,
+            rim=0.00 if moss_frost_rime <= 0.01 else 0.08, rim_exp=2.4,
+            rim_col=rim_col,
             frost_rime=moss_frost_rime, shadow_lift=moss_lift,
         )
         mi_branch = pbr_mi(
@@ -758,20 +754,20 @@ def build_skins(master_pbr, tex):
         )
         f_tint = fetish_tint or bone_tint
         if ice_crystal_mode:
-            # R15 P1-2 FIX: Deep translucent-reading sapphire-glacial crystal interior + glassy specular + sharp icy-cyan backlit Fresnel edges (zero flat white plastic!)
+            # R17 P1-2 FIX: Luminous enchanted glacier-crystal antler charms (clearly readable at 55-deg on 06 & 360-deg on 04!) + mirror-faceted sapphire shoulder spires!
             mi_fetish = pbr_mi(
-                f"MI_{prefix}_Fetishes", tint=(0.30, 0.68, 1.00), tex_blend=0.42, desat=0.25,
-                bc_t=tex["Rock58_AO"], n_t=tex["Rock58_N"], r_t=tex["Rock58_R"],
-                ao_t=tex["Rock58_AO"], m_t=tex["Black"], dn_t=tex["Wood51_N"],
-                rmin=0.04, rmax=0.16, spec=0.98, ns=0.38, dns=0.18, tile=3.5, ao_s=0.36,
-                rim=1.35, rim_exp=2.3, rim_col=(0.66, 0.98, 1.00), frost_rime=0.18, hit_w=0.86, shadow_lift=0.025,
+                f"MI_{prefix}_Fetishes", tint=(0.44, 0.86, 1.00), tex_blend=0.25, desat=0.10,
+                bc_t=tex["White"], n_t=tex["FlatNormal"], r_t=tex["Rock58_R"],
+                ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Wood51_N"],
+                rmin=0.02, rmax=0.10, mscale=0.0, madd=0.12, spec=1.00, ns=0.0, dns=0.06, tile=4.0, ao_s=0.18,
+                rim=2.40, rim_exp=1.6, rim_col=(0.66, 0.98, 1.00), frost_rime=0.24, hit_w=0.86, shadow_lift=0.14,
             )
             mi_frost = pbr_mi(
-                f"MI_{prefix}_FrostCrystals", tint=(0.24, 0.58, 0.92), tex_blend=0.48, desat=0.20,
-                bc_t=tex["Rock58_AO"], n_t=tex["Rock58_N"], r_t=tex["Rock58_R"],
+                f"MI_{prefix}_FrostCrystals", tint=(0.18, 0.54, 0.94), tex_blend=0.34, desat=0.10,
+                bc_t=tex["Rock58_AO"], n_t=tex["FlatNormal"], r_t=tex["Rock58_R"],
                 ao_t=tex["Rock58_AO"], m_t=tex["Black"], dn_t=tex["Rock58_N"],
-                rmin=0.04, rmax=0.16, spec=0.98, ns=0.48, dns=0.22, tile=3.2, ao_s=0.44,
-                rim=1.38, rim_exp=2.4, rim_col=(0.68, 0.98, 1.00), frost_rime=0.16, hit_w=0.86, shadow_lift=0.015,
+                rmin=0.02, rmax=0.10, mscale=0.0, madd=0.16, spec=1.00, ns=0.0, dns=0.08, tile=4.5, ao_s=0.52,
+                rim=2.10, rim_exp=2.4, rim_col=(0.66, 0.98, 1.00), frost_rime=0.16, hit_w=0.86, shadow_lift=0.035,
             )
         else:
             mi_fetish = pbr_mi(
@@ -842,7 +838,7 @@ def build_skins(master_pbr, tex):
             "Pedestal": ped_mats or [mi_ped, mi_ped_soil_s1],
         }
 
-    # SKIN 1: Ancient Forest (R15 P1-6 FIX: exact concept #4E5A36 muted dusty woodland olive moss + matte-satin crows + cool slate pedestal!)
+    # SKIN 1: Ancient Forest (R16 P1-4 FIX: boosted cool blue-steel grazing rim on wrist/shoulder crows for crisp 55-deg board separation without plastic breast sheen!)
     m1 = _make_skin_suite(
         "Skin1",
         bark_tint=(0.94, 0.84, 0.72), bark_desat=0.10,
@@ -850,10 +846,10 @@ def build_skins(master_pbr, tex):
         antler_tint=(0.94, 0.84, 0.72),
         claw_tint=(0.98, 0.93, 0.86),
         moss_tint=(0.60, 0.66, 0.40), moss_desat=0.46,
-        crow_tint=(0.24, 0.27, 0.33), crow_rim=0.48,
+        crow_tint=(0.24, 0.27, 0.33), crow_rim=0.62,
         rim_col=(0.76, 0.73, 0.66), bark_rim=0.015,
-        crow_rim_col=(0.64, 0.80, 0.98), ped_mats=[mi_ped, mi_ped_soil_s1],
-        bark_lift=0.044, antler_lift=0.055, moss_lift=0.022, claw_lift=0.025, crow_lift=0.014, crow_rim_exp=3.6, crow_top_sheen=0.22,
+        crow_rim_col=(0.62, 0.82, 1.00), ped_mats=[mi_ped, mi_ped_soil_s1],
+        bark_lift=0.044, antler_lift=0.055, moss_lift=0.022, claw_lift=0.025, crow_lift=0.015, crow_rim_exp=3.0, crow_top_sheen=0.28,
     )
     all_props = [
         ("CrowShoulder", "SM_AncientLeshen_Prop_CrowShoulder", "Socket_ShoulderL_Crow"),
@@ -862,24 +858,24 @@ def build_skins(master_pbr, tex):
     ]
     s1 = {"id": "classic", "hidden_parts": ["RitualFetishes", "BlightMantle", "FrostCrystals"], "hidden_props": [], "props": all_props, "materials": m1}
 
-    # SKIN 2: Winter Frostwood (R14 P2-10 FIX: richer icy-bone groove depth on skull/claws + dark midnight-indigo crows + front/back glacier crystal armor!)
+    # SKIN 2: Winter Frostwood (R17 P1-2 FIX: higher upper-bark icy lift & luminous glacier charms + crisp frost-dusted crows separating cleanly off dark hedges at 55-deg!)
     m2 = _make_skin_suite(
         "Skin2",
-        bark_tint=(0.50, 0.68, 0.94), bark_desat=0.98,
-        bone_tint=(1.08, 1.14, 1.24), bone_desat=0.68,
-        antler_tint=(1.14, 1.22, 1.32),
-        claw_tint=(0.98, 1.08, 1.20),
-        moss_tint=(0.78, 0.94, 1.14), moss_desat=0.98,
-        crow_tint=(0.17, 0.22, 0.34), crow_rim=0.58,
-        rim_col=(0.88, 0.96, 1.00), bark_rim=0.14,
-        claw_desat=0.86, crow_rim_col=(0.76, 0.94, 1.00), ped_mats=[mi_ped_s2, mi_ped_soil_s2],
-        bark_lift=0.054, antler_lift=0.072, moss_lift=0.040, claw_lift=0.036,
-        fetish_tint=(0.66, 0.94, 1.22), crow_lift=0.012, moss_tex_blend=0.86,
-        frost_rime=0.54, moss_frost_rime=0.72, crow_rim_exp=3.4, crow_frost_rime=0.14, crow_top_sheen=0.24, ice_crystal_mode=True,
+        bark_tint=(0.56, 0.74, 0.98), bark_desat=0.98,
+        bone_tint=(1.12, 1.18, 1.28), bone_desat=0.68,
+        antler_tint=(1.18, 1.26, 1.36),
+        claw_tint=(1.02, 1.12, 1.24),
+        moss_tint=(0.82, 0.96, 1.16), moss_desat=0.98,
+        crow_tint=(0.24, 0.30, 0.42), crow_rim=0.68,
+        rim_col=(0.88, 0.96, 1.00), bark_rim=0.16,
+        claw_desat=0.86, crow_rim_col=(0.78, 0.96, 1.00), ped_mats=[mi_ped_s2, mi_ped_soil_s2],
+        bark_lift=0.068, antler_lift=0.080, moss_lift=0.044, claw_lift=0.042,
+        fetish_tint=(0.44, 0.86, 1.00), crow_lift=0.018, moss_tex_blend=0.86,
+        frost_rime=0.62, moss_frost_rime=0.76, crow_rim_exp=3.0, crow_frost_rime=0.22, crow_top_sheen=0.30, ice_crystal_mode=True,
     )
     s2 = {"id": "frostwood", "hidden_parts": ["BlightMantle"], "hidden_props": [], "props": all_props, "materials": m2}
 
-    # SKIN 3: Ashen Blight (R14 P1-6 FIX: pale smoked-ash bone antlers popping crisply on 55-deg Marmoreal + charred-obsidian crows with subtle ember rim!)
+    # SKIN 3: Ashen Blight (R17 P1-1 FIX: clean smoky-charcoal obsidian crows with ZERO orange magma-bleed streaks on wingtips/back!)
     m3 = _make_skin_suite(
         "Skin3",
         bark_tint=(0.82, 0.79, 0.78), bark_desat=0.98,
@@ -887,12 +883,12 @@ def build_skins(master_pbr, tex):
         antler_tint=(0.82, 0.76, 0.70),
         claw_tint=(0.74, 0.70, 0.65),
         moss_tint=(0.38, 0.34, 0.30), moss_desat=0.98,
-        crow_tint=(0.18, 0.19, 0.21), crow_rim=0.66,
+        crow_tint=(0.20, 0.20, 0.22), crow_rim=0.42,
         rim_col=(1.00, 0.64, 0.30), bark_rim=0.08, blight_e=0.62,
-        claw_desat=0.86, crow_rim_col=(1.00, 0.56, 0.20), ped_mats=[mi_ped_s3, mi_ped_soil_s3],
+        claw_desat=0.86, crow_rim_col=(0.76, 0.64, 0.54), ped_mats=[mi_ped_s3, mi_ped_soil_s3],
         bark_lift=0.072, antler_lift=0.068, moss_lift=0.024, claw_lift=0.048,
         claw_rim=0.18, fetish_tint=(1.32, 0.58, 0.16), fetish_blight=0.22,
-        crow_lift=0.014, crow_rim_exp=3.4, skull_lift=0.020, crow_blight_e=0.0, crow_top_sheen=0.10,
+        crow_lift=0.016, crow_rim_exp=3.6, skull_lift=0.020, crow_blight_e=0.0, crow_top_sheen=0.14,
     )
     s3 = {
         "id": "ashen_blight",
@@ -1021,49 +1017,53 @@ def main():
         _apply_ped_mats(g_classic, s1["materials"]["Pedestal"])
 
     set_cpd_on_group(grp_v_ht,  hit_tint=1.0, dissolve=0.0,   dissolve_style=0.0)
-    set_cpd_on_group(grp_v_ds1, hit_tint=0.0, dissolve=0.114, dissolve_style=1.0)
+    set_cpd_on_group(grp_v_ds1, hit_tint=0.0, dissolve=0.098, dissolve_style=1.0)
 
-    # P1-3 FIX: Clean, razor-sharp 3D tapered incandescent ember shards & dark charred ash splinters ONLY (removed muddy dark smoke planes!)
+    # R16 P1-1 FIX: Clearly readable glowing golden ember sparks & drifting charred ash flakes lifting cleanly upward off the burning root seam!
     m_spark = mcu.begin_mat(UE_MATS, "M_Leshen_EmberSpark", two_sided=True, blend_mode=u.BlendMode.BLEND_OPAQUE, shading_model=u.MaterialShadingModel.MSM_UNLIT)
     gs = mcu.MatGraph(m_spark)
-    gs.prop(gs.vector("EmberColor", (6.5, 1.95, 0.30, 1.0), -200, 0), "RGB", u.MaterialProperty.MP_EMISSIVE_COLOR)
+    gs.prop(gs.vector("EmberColor", (9.2, 2.85, 0.42, 1.0), -200, 0), "RGB", u.MaterialProperty.MP_EMISSIVE_COLOR)
     u.MaterialEditingLibrary.recompile_material(m_spark)
     mcu.save_asset(m_spark)
 
     m_ash = mcu.begin_mat(UE_MATS, "M_Leshen_AshFlake", two_sided=True, blend_mode=u.BlendMode.BLEND_OPAQUE, shading_model=u.MaterialShadingModel.MSM_DEFAULT_LIT)
     ga = mcu.MatGraph(m_ash)
-    ga.prop(ga.vector("AshColor", (0.06, 0.055, 0.052, 1.0), -200, -40), "RGB", u.MaterialProperty.MP_BASE_COLOR)
+    ga.prop(ga.vector("AshColor", (0.045, 0.042, 0.040, 1.0), -200, -40), "RGB", u.MaterialProperty.MP_BASE_COLOR)
     ga.prop(ga.scalar("Rough", 0.96, -200, 40), "", u.MaterialProperty.MP_ROUGHNESS)
     u.MaterialEditingLibrary.recompile_material(m_ash)
     mcu.save_asset(m_ash)
 
     cone_sp = u.load_asset("/Engine/BasicShapes/Cone.Cone")
-    # Tapered ember sparks & charred ash flakes rising strictly along the active root-base & lower-trunk diagonal burn seam of Fig. 3!
+    # R17 P0-2 FIX: Coherent ember sparks & dark ash debris rising DIRECTLY along the active root burn seam (dy = -10..+36, z = 4..44 — ZERO stray sparks floating up by the claw!)
     ember_specs_low = [
-        ( 30, -14,   6, 0.011, 0.007, 0.030,  18, 35, 22),
-        ( 32,  -6,   8, 0.012, 0.007, 0.034, -14, 12, 34),
-        ( 28,   2,  10, 0.012, 0.007, 0.034,  26, 60, -16),
-        ( 32,  10,  14, 0.011, 0.007, 0.032, -12, 48, 25),
-        ( 28,  18,  16, 0.012, 0.007, 0.034,  32, 20, -28),
-        ( 32,  26,  20, 0.011, 0.007, 0.030,  16, 75, 18),
-        ( 30,  -2,  18, 0.011, 0.007, 0.030, -24, 15, 36),
-        ( 32,   8,  22, 0.010, 0.006, 0.028,  28, 52, -20),
-        ( 28,  16,  26, 0.010, 0.006, 0.028, -30, 40, 12),
-        ( 32, -10,  14, 0.010, 0.006, 0.028,  14, 82, 42),
-        ( 30,  22,  30, 0.010, 0.006, 0.028,  20, 28, -15),
-        ( 32,  30,  28, 0.010, 0.006, 0.028, -16, 65, 22),
-        ( 28,   4,  32, 0.009, 0.006, 0.026,  28, 12, -32),
-        ( 32,  14,  36, 0.009, 0.006, 0.026, -22, 45, 18),
-        ( 28,  24,  40, 0.009, 0.005, 0.024,  18, 70, -14),
-        ( 30,  34,  38, 0.009, 0.005, 0.024, -14, 30, 26),
+        ( 34,  -8,   5, 0.018, 0.013, 0.044,  18, 35, 22),
+        ( 36,  -2,   8, 0.019, 0.014, 0.048, -14, 12, 34),
+        ( 34,   4,   6, 0.020, 0.014, 0.050,  26, 60, -16),
+        ( 36,  10,  11, 0.019, 0.014, 0.048, -12, 48, 25),
+        ( 34,  16,   9, 0.020, 0.014, 0.050,  32, 20, -28),
+        ( 36,  22,  14, 0.018, 0.013, 0.046,  16, 75, 18),
+        ( 34,  28,  12, 0.019, 0.014, 0.048, -24, 15, 36),
+        ( 36,  34,  18, 0.017, 0.013, 0.044,  28, 52, -20),
+        ( 34,   2,  18, 0.017, 0.012, 0.042, -30, 40, 12),
+        ( 36,   8,  22, 0.017, 0.012, 0.042,  14, 82, 42),
+        ( 34,  14,  20, 0.016, 0.012, 0.040,  20, 28, -15),
+        ( 36,  20,  26, 0.016, 0.012, 0.040, -16, 65, 22),
+        ( 34,  26,  24, 0.016, 0.011, 0.038,  28, 12, -32),
+        ( 36,  32,  30, 0.015, 0.011, 0.038, -22, 45, 18),
+        ( 34,  12,  32, 0.015, 0.011, 0.036,  18, 70, -14),
+        ( 36,  22,  36, 0.014, 0.010, 0.034, -14, 30, 26),
+        ( 34,  30,  38, 0.014, 0.010, 0.034,  24, 42, -18),
+        ( 36,  38,  34, 0.013, 0.010, 0.032, -20, 58, 20),
     ]
     ash_specs_low = [
-        ( 28,  -6,  20, 0.015, 0.005, 0.020,  42, 24, 18),
-        ( 32,   6,  28, 0.014, 0.005, 0.019, -34, 52, -22),
-        ( 26,  18,  34, 0.015, 0.005, 0.019,  26, 78, 32),
-        ( 32,  28,  42, 0.015, 0.005, 0.020, -18, 14, 46),
-        ( 28,  12,  46, 0.014, 0.005, 0.018,  54, 40, -16),
-        ( 26,  24,  52, 0.013, 0.004, 0.017, -44, 66, 20),
+        ( 32,  -4,  14, 0.025, 0.009, 0.030,  42, 24, 18),
+        ( 34,   6,  18, 0.024, 0.009, 0.028, -34, 52, -22),
+        ( 32,  16,  22, 0.025, 0.009, 0.030,  26, 78, 32),
+        ( 34,  26,  26, 0.024, 0.009, 0.028, -18, 14, 46),
+        ( 32,  34,  28, 0.022, 0.008, 0.026,  54, 40, -16),
+        ( 34,  10,  34, 0.022, 0.008, 0.026, -44, 66, 20),
+        ( 32,  22,  38, 0.021, 0.008, 0.025,  30, 88, -28),
+        ( 34,  32,  44, 0.020, 0.007, 0.024, -28, 32, 14),
     ]
     def _spawn_vfx_shards(y_center, e_specs, a_specs, grp_out, tag_pfx):
         for si, (dx, dy_rel, zs, sx, sy, sz, sp_p, sp_y, sp_r) in enumerate(e_specs):
@@ -1103,7 +1103,7 @@ def main():
     shots = [
         {"name": "01_turnaround_4views.png",          "res": (1920, 1080), "loc": (1040,   0, 134), "tgt": (0,    0, 118), "fov": 38, "visible_groups": {"turn"}},
         {"name": "02_closeup_head_antlers.png",       "res": (1440, 1440), "loc": (250, p_head.y + 18, p_head.z + 24), "tgt": (0, p_head.y, p_head.z + 18), "fov": 38, "visible_groups": {"solo"}},
-        {"name": "03_animations_strip.png",           "res": (2800,  620), "loc": (1420,   0, 120), "tgt": (0,    0, 116), "fov": 58, "visible_groups": {"anims"}},
+        {"name": "03_animations_strip.png",           "res": (2800,  620), "loc": (1460,   0, 120), "tgt": (0,    0, 118), "fov": 56.5, "visible_groups": {"anims"}},
         {"name": "04_skins_strip.png",                "res": (1920, 1080), "loc": (1040,   0, 134), "tgt": (0,    0, 118), "fov": 46, "visible_groups": {"skins"}},
         {"name": "05_combat_vfx_hittint_dissolve.png","res": (1920, 1080), "loc": (920,    0, 134), "tgt": (0,    0, 118), "fov": 42, "visible_groups": {"vfx"}},
     ]
