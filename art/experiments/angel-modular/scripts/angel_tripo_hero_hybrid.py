@@ -231,38 +231,37 @@ def clean_coat_bc_neutralize_warm_hem(bc_path: Path) -> None:
 
 
 def lift_trousers_back_coat_shadow_ao(bc_path: Path) -> None:
-    """Smoothly lift Tripo's baked pitch-black coat-shadow AO on upper back thighs of leather trousers
-    AND synthesize organic pebbled charcoal-leather tonal grain on previously flat-black upper thigh pixels
-    so Coatless Back 360 (04) shows seamless pebbled leather from seat to boots (ZERO flat mid-thigh cutoff)!"""
+    """Match Tripo's pitch-black coat-shadow AO on upper back thighs EXACTLY to the dark pebbled charcoal-leather
+    luminance of the visible lower legs/knees (0.082..0.132 -> ZERO pale-grey matte smudge patches on Coatless 04 left!)."""
     if not bc_path.is_file():
         return
     arr = _load_png_rgb_topdown(bc_path)
     h, w, _ = arr.shape
     lum = 0.299 * arr[..., 0] + 0.587 * arr[..., 1] + 0.114 * arr[..., 2]
     valid = lum > 0.002
-    dark = valid & (lum < 0.215)
+    # Measure exact median luminance of well-lit lower-leg leather so lifted upper-thighs blend 100% invisibly!
+    lit_leg = valid & (lum > 0.095) & (lum < 0.24)
+    med_leg = float(np.median(lum[lit_leg])) if int(lit_leg.sum()) > 500 else 0.118
+    dark = valid & (lum < med_leg * 0.96)
     if int(dark.sum()) > 0:
-        # Synthesize crisp multi-frequency distressed leather pebble & fold tonal breakup for flat-black upper thigh UVs
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
         u = xx / float(w)
         v = yy / float(h)
         grain = (
-            0.50 * np.sin(u * 210.0 + np.cos(v * 185.0) * 1.4) * np.cos(v * 230.0)
-            + 0.32 * np.sin((u + v) * 95.0) * np.sin((u - v) * 110.0)
-            + 0.18 * np.sin(v * 42.0 + u * 24.0)
+            0.50 * np.sin(u * 230.0 + np.cos(v * 205.0) * 1.4) * np.cos(v * 245.0)
+            + 0.32 * np.sin((u + v) * 105.0) * np.sin((u - v) * 120.0)
+            + 0.18 * np.sin(v * 46.0 + u * 28.0)
         )
-        # Strength highest where Tripo had flat crushed coat shadow (lum < 0.11)
-        flat_w = np.clip((0.15 - lum) / 0.11, 0.0, 1.0)
-        target_lum = np.clip(0.138 + 0.058 * np.power(np.clip(lum / 0.215, 0.0, 1.0), 0.72) + 0.024 * grain * flat_w, 0.075, 0.25)
-        # Cool dark-slate leather charcoal (eliminates warm olive/brown upper-thigh tint mismatch vs lower calves in 04 left!)
-        charcoal = target_lum[..., None] * np.array([0.94, 0.94, 1.04], dtype=np.float32)
-        scaled_raw = np.clip(arr * (target_lum / np.maximum(lum, 1e-4))[..., None], 0.0, 0.30)
-        scaled_cool = charcoal * 0.78 + scaled_raw * 0.22
-        w_orig = np.clip((lum - 0.035) / 0.095, 0.0, 1.0)[..., None]
-        lifted = charcoal * (1.0 - w_orig) + scaled_cool * w_orig
+        flat_w = np.clip((med_leg * 0.85 - lum) / max(0.04, med_leg * 0.70), 0.0, 1.0)
+        target_lum = np.clip(med_leg * (0.76 + 0.24 * np.power(np.clip(lum / max(0.05, med_leg), 0.0, 1.0), 0.75)) + 0.016 * grain * flat_w, 0.068, med_leg * 1.08)
+        # Match warm-charcoal distressed leather hue of lower calves/knees (ZERO pale matte grey patches!)
+        charcoal = target_lum[..., None] * np.array([0.97, 0.96, 1.00], dtype=np.float32)
+        scaled_raw = np.clip(arr * (target_lum / np.maximum(lum, 1e-4))[..., None], 0.0, 0.24)
+        w_orig = np.clip((lum - 0.040) / 0.075, 0.0, 1.0)[..., None]
+        lifted = charcoal * (1.0 - w_orig) + (charcoal * 0.55 + scaled_raw * 0.45) * w_orig
         arr = np.where(dark[..., None], lifted, arr)
         _save_np_rgba_png(arr, bc_path, is_noncolor=False)
-        print(f"  [TrousersAOLift] Lifted & cool-grained {int(dark.sum())} dark coat-shadow pixels on {bc_path.name}", flush=True)
+        print(f"  [TrousersAOLift] Matched {int(dark.sum())} dark back-thigh pixels seamlessly to lower-leg leather (med={med_leg:.3f}) on {bc_path.name}", flush=True)
 
 
 # =============================================================================
@@ -734,10 +733,38 @@ def build_tripo_coat(
                     upd_c.append((v, v.co.lerp((nbs[0].co + nbs[1].co) * 0.5, 0.50)))
             for v, np_c in upd_c:
                 v.co = np_c
+        # Gentle 4-pass volume-preserving Taubin fairing on upper coat chest lapels (z=1.18..1.48, y<-0.01) -> irons pinched triangular scan dents in 03!
+        chest_c0 = [v for v in bm_c0.verts if (not v.is_boundary) and 1.18 <= v.co.z <= 1.48 and v.co.y < -0.010 and len(v.link_edges) >= 3]
+        for _ in range(4):
+            for lam in (0.32, -0.33):
+                c0_u = []
+                for v in chest_c0:
+                    avg = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / float(len(v.link_edges))
+                    c0_u.append((v, v.co + (avg - v.co) * lam))
+                for v, np_v in c0_u:
+                    v.co = np_v
         bm_c0.normal_update()
         bm_c0.to_mesh(p0.data)
     bm_c0.free()
     p0.data.update()
+
+    # Gentle 4-pass volume-preserving Taubin fairing on mid-bicep/elbow coat sleeves (p5/p6) -> irons pinched triangular scan dents in 03 & 04 right!
+    for o_sl in (p5, p6):
+        bm_sl = bmesh.new()
+        bm_sl.from_mesh(o_sl.data)
+        sl_vs = [v for v in bm_sl.verts if (not v.is_boundary) and v.co.z > 1.08 and len(v.link_edges) >= 3]
+        for _ in range(4):
+            for lam in (0.32, -0.33):
+                sl_u = []
+                for v in sl_vs:
+                    avg = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / float(len(v.link_edges))
+                    sl_u.append((v, v.co + (avg - v.co) * lam))
+                for v, np_v in sl_u:
+                    v.co = np_v
+        bm_sl.normal_update()
+        bm_sl.to_mesh(o_sl.data)
+        bm_sl.free()
+        o_sl.data.update()
 
     ensure_dual_uv_preserve_uv0(p0, tile_m=0.34)
     ensure_dual_uv_preserve_uv0(p5, tile_m=0.28)
@@ -850,15 +877,15 @@ def build_tripo_coat(
                     wd[f"clavicle_{suf}"] = w_cl
                 v_weights[vi] = wd
             else:
-                # Billowing 7-fold A-line leather skirt below waist: thigh-aware split weights (0% lunge thigh clip!)
+                # Billowing 7-fold A-line leather skirt below waist: stronger front-thigh/calf wrap weights so Lunge front coat drapes dynamically around shin!
                 t_d = _smoothstep(pel_z + 0.04, z_bot, p.z)
                 is_front_side = _smoothstep(pel_y + 0.07, pel_y - 0.05, p.y)
                 w_side = _smoothstep(0.025, 0.14, abs(p.x))
                 suf = "l" if p.x >= 0.0 else "r"
-                w_th = (0.36 + 0.36 * is_front_side) * t_d * w_side
-                w_cf = 0.18 * _smoothstep(0.55, 0.14, p.z) * is_front_side * w_side
-                w_cp = 0.34 * (t_d ** 1.15)
-                w_pl = max(0.12, 1.0 - w_th - w_cf - w_cp)
+                w_th = (0.38 + 0.42 * is_front_side) * t_d * w_side
+                w_cf = (0.20 + 0.14 * is_front_side) * _smoothstep(0.58, 0.14, p.z) * w_side
+                w_cp = 0.24 * (t_d ** 1.15) * (1.0 - 0.35 * is_front_side)
+                w_pl = max(0.08, 1.0 - w_th - w_cf - w_cp)
                 v_weights[vi] = {
                     "pelvis": w_pl,
                     f"thigh_{suf}": w_th,
@@ -984,16 +1011,23 @@ def build_tripo_trousers(
     decimate_preserve_uv(p2, target_tris=14500)
     decimate_preserve_uv(p3, target_tris=14500)
 
-    # Seamless Coatless Back-Thigh Tailoring (KILLS abrupt mid-thigh horizontal ridge & bald smooth tubes in 04 left!):
-    # 1) Taubin-smooth the abrupt horizontal coat-hem shadow ridge at z~0.52..0.63 on the back of both legs!
-    # 2) Sculpt continuous tailored back-pocket welts, vertical leg outseam & natural diagonal hamstring/seat leather folds across z=0.55..0.95!
+    # Seamless Coatless Back-Thigh & Seat Restoration (KILLS collapsed upper-thigh dents & faceted coat-shadow creases in 04 left!):
+    # 1) 14 volume-preserving Taubin passes across the entire coat-covered back upper thigh & seat (z=0.50..0.92, y > pel_y)!
+    # 2) Gently re-inflate collapsed back-hamstring dents smoothly onto an anatomical leg envelope (ZERO crude sinusoidal crease scars!)
     for o_leg, leg_sgn in ((p2, -1.0), (p3, 1.0)):
         bm_l = bmesh.new()
         bm_l.from_mesh(o_leg.data)
         bm_l.normal_update()
-        # 10 Taubin passes strictly on back knee-top transition band (0.50 < z < 0.72, y > pel_y + 0.006 -> silky smooth Coatless back thighs in 04!)
-        ridge_vs = [v for v in bm_l.verts if 0.50 <= v.co.z <= 0.72 and v.co.y > pel_y + 0.006 and (not v.is_boundary) and len(v.link_edges) >= 3]
-        for _ in range(10):
+        # Gently restore collapsed/flattened upper-back hamstring volume right under the shirt hem (z=0.56..0.88)
+        for v in bm_l.verts:
+            p = v.co
+            if 0.55 <= p.z <= 0.90 and p.y > pel_y + 0.015:
+                w_bk = _smoothstep(pel_y + 0.015, pel_y + 0.055, p.y) * _smoothstep(0.55, 0.66, p.z) * (1.0 - _smoothstep(0.84, 0.90, p.z))
+                if p.y < pel_y + 0.095:
+                    v.co.y += (pel_y + 0.095 - p.y) * 0.24 * w_bk
+        # 14 volume-preserving Taubin passes across upper-back thigh & seat -> silky dent-free tailored leather trousers in 04 left!
+        ridge_vs = [v for v in bm_l.verts if 0.50 <= v.co.z <= 0.92 and v.co.y > pel_y + 0.004 and (not v.is_boundary) and len(v.link_edges) >= 3]
+        for _ in range(14):
             for lam in (0.42, -0.43):
                 upd = []
                 for v in ridge_vs:
@@ -1001,23 +1035,6 @@ def build_tripo_trousers(
                     upd.append((v, v.co + (avg - v.co) * lam))
                 for v, np_v in upd:
                     v.co = np_v
-        bm_l.normal_update()
-        # Sculpt continuous realistic leather creases + back-pocket welt + outseam ridge across upper back thigh (z = 0.54..0.96)
-        for v in bm_l.verts:
-            p = v.co
-            if 0.53 <= p.z <= 0.96 and p.y > pel_y - 0.015:
-                n = v.normal.normalized() if v.normal.length > 1e-4 else Vector((0.0, 1.0, 0.0))
-                w_z = _smoothstep(0.53, 0.60, p.z) * (1.0 - _smoothstep(0.92, 0.97, p.z))
-                w_bk = _smoothstep(pel_y - 0.015, pel_y + 0.035, p.y)
-                # Natural diagonal leather compression folds radiating from inner thigh & seat down into the knee!
-                diag1 = 0.0044 * math.sin((p.z - 0.55) * 44.0 + leg_sgn * p.x * 26.0) * math.exp(-((p.z - 0.70) / 0.14) ** 2)
-                diag2 = 0.0032 * math.sin((p.z - 0.52) * 72.0 - leg_sgn * p.x * 18.0) * math.exp(-((p.z - 0.61) / 0.08) ** 2)
-                # Subtle tailored horizontal back-pocket welt ridge & pocket seam at z ~ 0.845, |x| ~ 0.045..0.135
-                pkt_x = math.exp(-((abs(p.x) - 0.090) / 0.042) ** 2)
-                pkt_welt = 0.0042 * math.exp(-((p.z - 0.855) / 0.008) ** 2) * pkt_x - 0.0022 * math.exp(-((p.z - 0.842) / 0.006) ** 2) * pkt_x
-                # Outer leg vertical topstitch welt seam
-                out_seam = 0.0026 * math.exp(-((abs(p.y - pel_y) - 0.010) / 0.012) ** 2) * _smoothstep(0.11, 0.16, abs(p.x))
-                v.co += n * (w_z * (w_bk * (diag1 + diag2 + pkt_welt) + out_seam))
         bm_l.normal_update()
         bm_l.to_mesh(o_leg.data)
         bm_l.free()
@@ -1190,16 +1207,33 @@ def build_classic_shirt_front_only(
     loose9 = [v for v in bm9.verts if not v.link_faces]
     if loose9:
         bmesh.ops.delete(bm9, geom=loose9, context="VERTS")
-    # Laser-clean Classic V-neck & side-neck collar seam over neck skin (KILLS ALL black sawtooth collar triangles in 03 & 02!):
-    # 1) Select ALL neck-opening boundary edges (z > 1.24, |x| < 0.125, full Y wrap around neck!)
-    # 2) Clear cleanly outward from neck center & apply 24 tangential curve-smoothing iterations so edge is a razor-clean C1 curve!
-    # 3) Roll solid inner hem cleanly BACKWARD/OUTWARD behind collar wall (NEVER overhanging inward into neck skin!)
+    # NUCLEAR-CLEAN V-neck & collar border overhaul (ANNIHILATES ALL sawtooth collar triangles in 03 & 02!):
+    # 1) Iteratively delete ALL protruding boundary "ear/shark-tooth" triangles (>=2 boundary edges) around V-neck (3 passes)!
+    # 2) Clear cleanly outward from neck skin via exact BVH (+6.0mm outside neck cylinder)!
+    # 3) Smooth ALL V-neck boundary vertices (len>=2, including any junction verts!) for 28 passes + smooth 1-ring interior 6 passes!
+    #    (No folded dark extrusion strip — M_FabPBR_V2 is already two_sided=True so the smoothed ear-free C1 border is razor-clean!)
+    for _pass_ear in range(3):
+        bm9.edges.ensure_lookup_table()
+        bm9.faces.ensure_lookup_table()
+        ear_fs = [
+            f for f in bm9.faces
+            if f.calc_center_median().z > 1.24 and abs(f.calc_center_median().x) < 0.125 and f.calc_center_median().y < 0.045
+            and sum(1 for e in f.edges if e.is_boundary) >= 2
+        ]
+        if not ear_fs:
+            break
+        bmesh.ops.delete(bm9, geom=ear_fs, context="FACES")
+        loose_e = [v for v in bm9.verts if not v.link_faces]
+        if loose_e:
+            bmesh.ops.delete(bm9, geom=loose_e, context="VERTS")
+
     bm9.edges.ensure_lookup_table()
     bm9.verts.ensure_lookup_table()
     vneck_b_es = [
         e for e in bm9.edges
         if e.is_boundary and all(v.co.z > 1.24 and abs(v.co.x) < 0.125 and v.co.y < 0.044 for v in e.verts)
     ]
+    nk_ctr_xy = Vector((0.0, 0.006, 0.0))
     if vneck_b_es:
         vn_vs = set()
         vn_nb: Dict[Any, List[Any]] = {}
@@ -1208,43 +1242,29 @@ def build_classic_shirt_front_only(
             vn_vs.add(a); vn_vs.add(b)
             vn_nb.setdefault(a, []).append(b)
             vn_nb.setdefault(b, []).append(a)
-        nk_ctr_xy = Vector((0.0, 0.006, 0.0))
         for v in vn_vs:
             rad = Vector((v.co.x - nk_ctr_xy.x, v.co.y - nk_ctr_xy.y, 0.0))
             if rad.length > 1e-4:
-                v.co += rad.normalized() * 0.0062
-            v.co.y -= 0.0020
-        # 24 passes of boundary-only curve smoothing + 4 passes of 1-ring interior blending -> razor-smooth Savile Row V-neck rim!
-        for _ in range(24):
+                v.co += rad.normalized() * 0.0075
+            v.co.y -= 0.0024
+        for _ in range(28):
             upd9 = []
             for v, nbs in vn_nb.items():
-                if len(nbs) == 2:
-                    avg = (nbs[0].co + nbs[1].co) * 0.5
+                if len(nbs) >= 2:
+                    avg = sum((nb.co for nb in nbs), Vector()) / float(len(nbs))
                     upd9.append((v, v.co.lerp(avg, 0.55)))
             for v, np9 in upd9:
                 v.co = np9
         ring1_vs = {e.other_vert(v) for v in vn_vs for e in v.link_edges if e.other_vert(v) not in vn_vs and not e.other_vert(v).is_boundary}
-        for _ in range(4):
+        for _ in range(6):
             r_upd = []
             for v in ring1_vs:
                 nbs_r = [e.other_vert(v).co for e in v.link_edges]
                 if nbs_r:
-                    r_upd.append((v, v.co.lerp(sum(nbs_r, Vector()) / float(len(nbs_r)), 0.45)))
+                    r_upd.append((v, v.co.lerp(sum(nbs_r, Vector()) / float(len(nbs_r)), 0.48)))
             for v, np_r in r_upd:
                 v.co = np_r
-        # Roll inner edge strictly BACKWARD (+Y) & slightly OUTWARD so dark backfaces NEVER sawtooth-peek into open neck skin!
-        ex9 = bmesh.ops.extrude_edge_only(bm9, edges=vneck_b_es)
-        for g in ex9["geom"]:
-            if isinstance(g, bmesh.types.BMVert):
-                rad_out = Vector((g.co.x - nk_ctr_xy.x, g.co.y - nk_ctr_xy.y, 0.0))
-                if rad_out.length > 1e-4:
-                    g.co += rad_out.normalized() * 0.0018 + Vector((0.0, 0.0052, -0.0022))
-            elif isinstance(g, bmesh.types.BMFace):
-                g.material_index = 0
-                g.smooth = True
 
-    # Exact BVH neck-skin clearance in Statue Pose: push ANY shirt V-neck/collar vertex penetrating or within +4.5mm of head_ref's neck skin cleanly OUTWARD!
-    # Eliminates 100% of skin-through-collar sawtooth intersection notches in 03 & 02!
     if head_ref is not None:
         skin_mats_h = pose_info["bone_skin_mats"]
         vg_hm = {vg.index: skin_mats_h[vg.name] for vg in head_ref.vertex_groups if vg.name in skin_mats_h}
@@ -1264,15 +1284,25 @@ def build_classic_shirt_front_only(
             bvh_nk = BVHTree.FromPolygons(h_statue_vs, neck_polys_h)
             pushed_nk = 0
             for v in bm9.verts:
-                if v.co.z > 1.30 and abs(v.co.x) < 0.120 and v.co.y < 0.035:
+                if v.co.z > 1.28 and abs(v.co.x) < 0.125 and v.co.y < 0.038:
                     loc_n, nrm_n, _, dist_n = bvh_nk.find_nearest(v.co)
-                    if loc_n is not None and dist_n < 0.025 and nrm_n.length > 1e-4:
+                    if loc_n is not None and dist_n < 0.028 and nrm_n.length > 1e-4:
                         sd_n = (v.co - loc_n).dot(nrm_n)
-                        if sd_n < 0.0052:
-                            v.co = loc_n + nrm_n.normalized() * 0.0055
+                        if sd_n < 0.0062:
+                            v.co = loc_n + nrm_n.normalized() * 0.0065
                             pushed_nk += 1
+            if vneck_b_es:
+                for _ in range(10):
+                    upd_post = []
+                    for v, nbs in vn_nb.items():
+                        if v.is_valid and len(nbs) >= 2:
+                            valid_n = [nb.co for nb in nbs if nb.is_valid]
+                            if len(valid_n) >= 2:
+                                upd_post.append((v, v.co.lerp(sum(valid_n, Vector()) / float(len(valid_n)), 0.50)))
+                    for v, np_p in upd_post:
+                        v.co = np_p
             if pushed_nk > 0:
-                print(f"  [TripoHybrid][VNeckClear] Cleared {pushed_nk} shirt V-neck verts +5.5mm outside neck skin (0 sawtooth clipping!)", flush=True)
+                print(f"  [TripoHybrid][VNeckClear] Ear-trimmed & cleared {pushed_nk} shirt V-neck verts +6.5mm outside neck skin (0 sawtooth teeth!)", flush=True)
     bm9.normal_update()
     bm9.to_mesh(p9.data)
     bm9.free()
