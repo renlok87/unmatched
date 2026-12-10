@@ -66,6 +66,10 @@ python (Join-Path $PSScriptRoot "sync_s08_heroes_v2.py")
 if ($LASTEXITCODE -ne 0) { throw "sync_s08_heroes_v2.py failed" }
 
 if (-not $SkipBench) {
+    # F2 FIX: Clear prior trace logs and PNGs so 04_verify ALWAYS inspects the newest single session!
+    Remove-Item -Force "$BenchOutDir\bench.trace.log","$BenchOutDir\bench-*.png" -ErrorAction SilentlyContinue
+    Remove-Item -Force "$BenchFxDir\bench.trace.log","$BenchFxDir\bench-*.png" -ErrorAction SilentlyContinue
+
     $benchLog = Join-Path $BenchOutDir "client.log"
     $benchTrace = Join-Path $BenchOutDir "bench.trace.log"
     Invoke-Checked -FilePath $UEEditorExe -ArgumentList @(
@@ -75,12 +79,13 @@ if (-not $SkipBench) {
         "-ArtPreview", "-ArtPreviewDiorama", "-ArtPreviewHeroesV2",
         "-Bench", "-BenchFixture=`"$BenchFixture`"",
         "-BenchWarmup=3", "-BenchSettle=1", "-BenchMeasure=0.5",
-        "-BenchOut=`"$BenchOutDir`"", "-BenchViews=K2x3.5+Fitx1.45",
+        "-BenchOut=`"$BenchOutDir`"", "-BenchViews=K2x3.5",
         "-S08Trace=`"$benchTrace`"", "-BenchNoProfileGPU", "-BenchFps=60",
         "-S08RenderPreset=High", "-abslog=`"$benchLog`"",
         "-ExecCmds=DisableAllScreenMessages", "-S08ModularNextLevel",
-        "-BenchClipPose=Idle@0;LungeAttack@8", "-BenchClipPoseFighter=AncientLeshen"
-    ) -Label "4a/6 Live AS08FighterActor Marmoreal Bench (Idle + LungeAttack)"
+        "-BenchClipPose=Idle@0;Walk@6;LungeAttack@8;DefenseBlock@10;HitReact@5;Victory@18;DeathSettle@30",
+        "-BenchClipPoseFighter=AncientLeshen"
+    ) -Label "4a/6 Live AS08FighterActor Marmoreal Bench (All 7 Combat Clips)"
 
     $fxLog = Join-Path $BenchFxDir "client.log"
     $fxTrace = Join-Path $BenchFxDir "bench.trace.log"

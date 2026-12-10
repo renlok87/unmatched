@@ -14,7 +14,7 @@ Hybrid Rapid-Modular Pipeline:
     Socket_ForearmR_Crow, Socket_ForearmL_Crow) + weaponless magic combat socket hand.R.
   - Procedural Beveled Slate Pedestal: Desaturated CC0 Rock058 with distortion-free cylindrical side & planar cap UVs.
   - 7 Combat Animations @ 24 FPS (Idle 56f/2.3333s, LungeAttack apex f8/0.3333s, HitReact, DefenseBlock, DeathSettle, WalkCycle, Victory).
-  - 10 Mandatory Programmatic Blender QA Gates verified BEFORE CM-scale UE5 FBX export!
+  - 12 Mandatory Programmatic Blender QA Gates verified BEFORE CM-scale UE5 FBX export!
 """
 from __future__ import annotations
 
@@ -56,14 +56,13 @@ LESHEN_TRIPO_GLB = (
 CC0_RAW = REPO_ROOT / "art" / "material-library" / "cc0-raw"
 
 COMMON_DIR = REPO_ROOT / ".agents" / "skills" / "character-model-polish" / "scripts"
-MPFB_PROVIDER_DIR = REPO_ROOT / "tools" / "art" / "modular-swarm" / "providers"
 RAPID_MODULAR_DIR = REPO_ROOT / "tools" / "art" / "rapid_modular"
-for _p in (COMMON_DIR, MPFB_PROVIDER_DIR, RAPID_MODULAR_DIR):
+for _p in (SCRIPT_DIR, COMMON_DIR, RAPID_MODULAR_DIR):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
 import modular_common_blender as mcb
-import anatomy_mpfb2_cc0 as mpfb_prov
+import leshen_mpfb2_rig_provider as mpfb_prov
 import tripo_modular_kit as tmk
 
 
@@ -2106,7 +2105,7 @@ def build_all_leshen_animations(arm: bpy.types.Object) -> Tuple[List[str], Dict[
 
 
 # =============================================================================
-# 6. 10 MANDATORY PROGRAMMATIC BLENDER QA GATES (FAIL FAST BEFORE EXPORT!)
+# 6. 12 MANDATORY PROGRAMMATIC BLENDER QA GATES (FAIL FAST BEFORE EXPORT!)
 # =============================================================================
 def run_all_blender_qa_gates(
     arm: bpy.types.Object,

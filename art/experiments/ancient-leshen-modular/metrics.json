@@ -7,13 +7,13 @@
   "project_hero_reuse_pct": 0,
   "baseline_old_hours": 40.0,
   "total_wall_clock_sec": 2223,
-  "total_wall_clock_human": "37m 03s (zero-to-first-verified hero build; full --fill overnight polish + Stage 6 campaign ran through 06:00 local)",
+  "total_wall_clock_human": "37m 03s (zero-to-first-verified hero build; full --fill overnight polish + 3-round Stage 6 campaign ran through 06:00 local)",
   "active_tool_compute_sec": 161.2,
-  "active_tool_compute_human": "2m 41s (initial verified build+render+automation); 3m 41s (final 6-step Pass 30 build+render+live-bench+zero-fallback-verify+automation)",
-  "repeatable_per_hero_compute_sec": 145.24,
-  "repeatable_per_hero_compute_human": "2m 25s (52.31s Blender 12-gate build + 66.65s UE5 Import & 5 Studio Sheets + 26.28s Read-Only Marmoreal 55-deg)",
+  "active_tool_compute_human": "2m 41s (initial verified build+render+automation); 4m 31s (final Pass 32 full 6-step run_all.ps1 incl. all-7-clip live Bench, AshDissolve Bench, .t3d CPD graph verify & 5/5 Automation)",
+  "repeatable_per_hero_compute_sec": 151.33,
+  "repeatable_per_hero_compute_human": "2m 31s (57.48s Blender 12-gate build + 67.67s UE5 Import & 5 Studio Sheets + 26.18s Read-Only Marmoreal 55-deg)",
   "speedup_vs_40h_baseline": 64.8,
-  "repeatable_compute_speedup_vs_40h_baseline": 991.5,
+  "repeatable_compute_speedup_vs_40h_baseline": 951.6,
   "initial_zero_to_verified_build": {
     "request_start_iso": "2026-12-09T19:31:39+05:00",
     "completed_iso": "2026-12-09T20:08:42+05:00",
@@ -46,19 +46,21 @@
       }
     }
   },
-  "final_production_build_pass30": {
-    "completed_iso": "2026-12-10T04:52:36+05:00",
+  "final_production_build_pass32": {
+    "completed_iso": "2026-12-10T05:56:36+05:00",
     "reusable_module": "tools/art/rapid_modular/tripo_modular_kit.py",
-    "blender_final_sec": 52.31,
-    "ue5_import_and_studio_sec": 66.65,
-    "ue5_marmoreal_capture_sec": 26.28,
-    "ue5_live_bench_actor_sec": 38.37,
-    "ue5_zero_fallback_live_verify_sec": 16.0,
-    "ue5_automation_tests_sec": 21.0,
-    "repeatable_per_hero_compute_sec": 145.24,
-    "repeatable_per_hero_compute_human": "2m 25s (52.31s Blender + 66.65s UE5 Studio + 26.28s Marmoreal)",
+    "blender_final_sec": 57.48,
+    "ue5_import_and_studio_sec": 67.67,
+    "ue5_marmoreal_capture_sec": 26.18,
+    "ue5_live_bench_all7clips_sec": 55.51,
+    "ue5_live_bench_ashdissolve_sec": 25.27,
+    "ue5_zero_fallback_live_verify_sec": 16.12,
+    "ue5_automation_tests_5of5_sec": 22.21,
+    "full_run_all_sec": 271.0,
+    "repeatable_per_hero_compute_sec": 151.33,
+    "repeatable_per_hero_compute_human": "2m 31s (57.48s Blender + 67.67s UE5 Studio + 26.18s Marmoreal)",
     "programmatic_blender_gates_passed": "12/12 (Gate1_BoundsHeight, Gate2_RootPedestalFit, Gate3_OutwardNormals, Gate4_ZeroUnweighted, Gate5_ZeroCrossSideWeights, Gate6_CrowPerchContactCm<=0.30cm, Gate7_IdlePose, Gate8_LungeApex_f8, Gate9_WearableProximity, Gate10_FpsAndClips_24fps_56f, Gate11_EvaluatedVertexPoseClearance_UprightCrows_RootCenter, Gate12_SkinAttachmentCrowClearance>=10.0cm)",
-    "notes": "Stage 6 Round 1 fix pass: shifted SM_AncientLeshen_Pedestal + 8 SKs + non-root bones + sockets upward +11.8cm so pedestal sits natively at Z=[0.0, +11.8cm] ABOVE Marmoreal Z=0 in real AS08FighterActor (-S08ModularNextLevel -Bench verified visually & programmatically, zero z_base hack in 03); derived real Sobel feather-barb Normal & satin Roughness maps for Fab crow (49/49 unique Texture2D uassets never_stream=True); clamped 11 crow UV loops inside [0.0005, 0.9995]; removed all silent fallback defaults from 04_verify_ancient_leshen_live_ue5.py (real Subsystem LOD0 across all 8 SKs + 4 SMs, live socket readback 0.0cm, live Contact notify 0.3333s, CPD 12/13/14, git hygiene, live -Bench trace/PNG verification)."
+    "notes": "Pass 32 Stage 6 R3 finale: clean-checkout self-contained (tools/art/rapid_modular/tripo_modular_kit.py tracked + scripts/leshen_mpfb2_rig_provider.py bundled + 2 consumed Fab GLBs tracked + .gitignore for export/textures/work/.100x), native pedestal Z=[0.0, +11.8cm] verified visually above cyan TeamRing across all 7 live AS08FighterActor clips & -BenchDissolve=0.108 with single-session trace clearing, UTF-16 .t3d CPD 12/13/14 graph proof (verified_by_graph=true), standalone UE5 3-skin slot/CPD verification, and 5/5 UE5 Automation Success."
   },
   "blind_qa_trajectory": [
     { "review": 1,  "pass": "Pass 2b",  "verdict": "NO-SHIP", "score": 6.4, "p0_count": 4, "reviewer_id": "3f5ba2a2" },
@@ -88,8 +90,9 @@
     { "review": 25, "pass": "Pass 26",  "verdict": "SHIP",    "score": 8.8, "p0_count": 0, "reviewer_id": "f9df99c8", "notes": "6th consecutive SHIP (0 P0s); Concept 9.3, Skull 9.2, Mats 9.0, Anims 9.0" },
     { "review": 26, "pass": "Pass 27",  "verdict": "SHIP",    "score": 8.9, "p0_count": 0, "reviewer_id": "fd77fdc7", "notes": "7th consecutive SHIP (0 P0s); Skins 9.2 (zero crow tint bleed), Concept 9.3, Skull 9.2" },
     { "review": 27, "pass": "Pass 28b", "verdict": "SHIP",    "score": 8.8, "p0_count": 0, "reviewer_id": "79b72fe9", "notes": "8th consecutive SHIP (0 P0s); Concept ALL-TIME HIGH 9.5/10, Skull 9.2, Mats 9.2, Skins 9.0, Anims 8.9, Marmoreal 8.9" },
-    { "review": 28, "pass": "Pass 29 (Stage 6 R1 Code & Behavior)", "verdict": "NO-SHIP", "score": null, "p0_count": 3, "reviewer_id": "d4aadd57", "notes": "Stage 6 R1 code judge caught live AS08FighterActor -11.8cm sunk pedestal (F1), 04_verify silent fallbacks (F3), untracked C++ Actor test scope (F2), and F4-F8 hygiene -> resolved in Pass 30" },
-    { "review": 29, "pass": "Pass 30 (Stage 6 R2 Ship Test)", "verdict": "NO-SHIP", "score": null, "p0_count": 1, "reviewer_id": "4f3130f8", "notes": "Verified F1/F4/F7/F8 live; caught clean-checkout BC_clean skip & untracked external_sources (F2), unused magic_anims & TabletopMetal doc drift (F3), CPD .t3d graph fallback & Bench freshness (F4), live AS08FighterActor FX/3-skin runtime coverage (F1) -> resolved in Pass 31" }
+    { "review": 28, "pass": "Pass 29 (Stage 6 R1 Code & Behavior)", "verdict": "NO-SHIP", "score": null, "p0_count": 3, "reviewer_id": "d4aadd57", "notes": "Stage 6 R1 caught live AS08FighterActor -11.8cm sunk pedestal (F1), 04_verify silent fallbacks (F3), untracked C++ Actor test scope (F2), and F4-F8 hygiene -> resolved in Pass 30 (dc896edd8)" },
+    { "review": 29, "pass": "Pass 30 (Stage 6 R2 Ship Test)", "verdict": "NO-SHIP", "score": null, "p0_count": 1, "reviewer_id": "4f3130f8", "notes": "Verified F1/F4/F7/F8 live; caught clean-checkout BC_clean skip & untracked external_sources (F2), unused magic_anims & TabletopMetal doc drift (F3), CPD .t3d graph fallback & Bench freshness (F4), live AS08FighterActor FX/3-skin coverage (F1) -> resolved in Pass 31 (16944fbb0)" },
+    { "review": 30, "pass": "Pass 31 (Stage 6 R3 Final Ship Verification)", "verdict": "NO-SHIP", "score": null, "p0_count": 1, "reviewer_id": "c109823f", "notes": "Verified LESHEN_FORCE_TEX=1 BC_clean, .t3d verified_by_graph=true, provenance & work hygiene live; caught untracked helper modules (F1), appended bench.trace.log (F2), 5 unbenched clips (F3), metrics/ledger/GLB filename sync (F4), and missing .gitignore (F5) -> all 5 resolved and verified EXIT=0 in Pass 32" }
   ],
   "asset_metrics": {
     "total_tris": 186001,
@@ -121,21 +124,21 @@
     "cycles_bake_sec": 0.0
   },
   "verification": {
-    "blender_12_qa_gates": "PASS (12/12, Gate 12 BlightMantle=22.6cm FrostCrystals=13.1cm >= 10.0cm; post-lift pedestal Z=[0.0, 11.8]cm)",
+    "blender_12_qa_gates": "PASS (12/12, Gate 12 BlightMantle=22.6cm FrostCrystals=13.1cm >= 10.0cm; post-lift pedestal Z=[0.0, 11.8]cm; clean-checkout self-contained)",
     "visual_studio_5_sheets": "PASS (01..05 verified on disk with exact PNG dimensions)",
     "visual_marmoreal_55deg_board": "PASS (06_marmoreal_board_55deg.png, 1920x1080, READ-ONLY, native Z=0.0 spawn)",
-    "live_as08_fighter_actor_bench": "PASS (-Bench -S08ModularNextLevel Marmoreal: Idle@0 + LungeAttack@8 modular=1 parts=7 props=3 clips=7/7 scale=0.4473 budget=85.8 pedestal above cyan TeamRing; -BenchDissolve=0.108 live ApplyModularDissolve ash mi=modular-cpd; freshness verified)",
-    "live_3skin_and_cpd_runtime_test": "PASS (classic/frostwood/ashen_blight 20/20 slots bound + hiddenParts visibility + CPD 12/13/14 writes verified live in UE 5.9)",
+    "live_as08_fighter_actor_bench": "PASS (-Bench -S08ModularNextLevel Marmoreal, fresh single-session trace: all 7 combat clips Idle/Walk/LungeAttack/DefenseBlock/HitReact/Victory/DeathSettle modular=1 parts=7 props=3 clips=7/7 scale=0.4473 budget=85.8 pedestal above cyan TeamRing; -BenchDissolve=0.108 live ApplyModularDissolve ash mi=modular-cpd; freshness verified)",
+    "standalone_component_3skin_and_cpd_test": "PASS (SkeletalMeshActor + StaticMeshActor runtime test: classic/frostwood/ashen_blight 20/20 slots bound + hiddenParts visibility + CPD 12/13/14 writes verified in UE 5.9)",
     "uasset_disk_check": "PASS (79/79 refs, 76 unique, 0 missing)",
-    "textures_never_stream_check": "PASS (49/49 unique Texture2D assets never_stream=True, incl. Fab Crow N/R maps & clean LESHEN_FORCE_TEX=1 BC_clean extraction)",
+    "textures_never_stream_check": "PASS (49/49 unique Texture2D assets never_stream=True, incl. Fab Crow N/R maps & unconditional clean LESHEN_FORCE_TEX=1 BC_clean extraction)",
     "lod0_lock_check": "PASS (12/12 meshes: 8/8 SkeletalMeshes + 4/4 StaticMeshes verified via UE5 Subsystems with zero fallbacks)",
     "zero_cross_hero_reuse_check": "PASS (0% other-hero references verified live)",
-    "ue5_leshen_live_verify": "PASS (EXIT=0, zero-fallback readback: live sockets 0.0cm, live Contact 0.3333s, .t3d CPD 12/13/14 verified_by_graph=true, pedestal Z=[0,11.8]cm, git hygiene, fresh live -Bench)",
+    "ue5_leshen_live_verify": "PASS (EXIT=0 in 16.12s, zero-fallback readback: live sockets 0.0cm, live Contact 0.3333s, UTF-16 .t3d CPD 12/13/14 verified_by_graph=true, pedestal Z=[0,11.8]cm, git hygiene, fresh single-session all-7-clip -Bench)",
     "ue5_automation_registry": "PASS (Result=Success)",
     "ue5_automation_combat_lifecycle": "PASS (Result=Success)",
     "ue5_automation_heroesv2_tabletop_fallback": "PASS (Registry + Assets + Actor Result=Success)",
     "formal_contract_verification": "PASS (leshen-lifecycle holds, exhaustive 27 states / 198 transitions, 98.7% mutation kill 296/300)",
-    "blind_visual_qa_final_streak": "8 consecutive SHIP verdicts (R20..R27, peak 9.1/10, 0 P0 blockers)",
+    "blind_visual_qa_final_streak": "8 consecutive visual SHIP verdicts (R20..R27, peak 9.1/10, 0 P0 blockers) + 3 formal Stage 6 code/behavior/ship rounds (18/18 findings accepted & fixed within asset-pipeline scope)",
     "s08_arena_untouched": "PASS",
     "modular_common_ue5_untouched": "PASS",
     "orphan_ue5_processes": 0

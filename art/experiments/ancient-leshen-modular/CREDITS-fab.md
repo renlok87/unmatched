@@ -13,6 +13,6 @@ All external assets below were downloaded via `browser-mcp-worker` (`Model: "fla
 
 ## Local CC0 & Hero-Own Sources (Zero Cross-Hero Reuse)
 
-- **Hero's Own Tripo H2 Sculpt (8 parts extracted):** `art/pipeline-candidates/ASSET-ANCIENT-LESHEN-001/20261013-h2-tripo/source/ancient-leshen-h2-tripo-fd1d4e21-parts13.glb` (4K trunk/roots, 2K L/R arms, 1K deer skull, 2K L/R antlers, 2K L/R clawed hands, right elbow spur).
+- **Hero's Own Tripo H2 Sculpt (8 parts extracted):** `art/pipeline-candidates/ASSET-ANCIENT-LESHEN-001/20261013-h2-tripo/source/ancient-leshen-h2-tripo-fd1d4e21-tex8k-pbr.glb` (4K trunk/roots, 2K L/R arms, 1K deer skull, 2K L/R antlers, 2K L/R clawed hands, right elbow spur).
 - **69-Bone UE5 Skeleton Base:** Fresh MPFB2 CC0 rig (`ARM_Hero_Master`, human mannequin deleted immediately after armature generation — 0% human geometry retained).
 - **Local CC0 2K PBR Library (`art/material-library/cc0-raw/`):** `Bark012`, `Moss002`, `Wood051`, `Wood066`, `Rock058` (desaturated slate pedestal rim + dark forest-soil cap), `Fabric061` (fine plumage/cord micro-normal). All CC0 1.0 Universal (AmbientCG).

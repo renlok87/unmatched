@@ -6,7 +6,7 @@ Production-verified modular 3D hero miniature built for **Unmatched** (`UE 5.9` 
 
 ## Summary & Speedup vs 40h Manual Baseline
 - **Initial zero-to-verified hero build:** **37m 03s** (`64.8×` faster than 40h baseline; `2m 41s` active compute)
-- **Repeatable per-hero build + render compute:** **2m 25s** (`52.31s` Blender 12-gate build + `66.65s` UE5 Import & 5 Studio Sheets + `26.28s` Read-Only Marmoreal 55° Capture — **`991.5×` repeatable compute speedup**)
+- **Repeatable per-hero build + render compute:** **2m 31s** (`57.48s` Blender 12-gate build + `67.67s` UE5 Import & 5 Studio Sheets + `26.18s` Read-Only Marmoreal 55° Capture — **`951.6×` repeatable compute speedup**)
 - **Blind Visual QA Streak:** **8 consecutive independent zero-hint `SHIP` verdicts** (`R20–R27`, peak **`9.1 / 10.0 SHIP`**, **0 P0 blockers**, Concept Fidelity up to **`9.5 / 10.0`**)
 - **Live Gameplay & UE 5.9 Verification:** `12/12` Blender QA gates, pedestal seated natively at `Z = [0.0, +11.8 cm]` (`figureTopUU = 191.8`, `boundsTopUU = 253.38`, `ModularScale = 0.4473`) verified visually in real `AS08FighterActor` Marmoreal `-Bench -S08ModularNextLevel` (`modular=1`, `parts=7`, `props=3`, `clips=7/7`), `79/79` `S08HeroesV2.json` `.uasset` refs (`76` unique, `0` missing), `49/49` unique textures `never_stream=True` (including derived feather-barb Normal & satin Roughness maps for Fab crows), `12/12` meshes (`8 SK + 4 SM`) `LOD0`-locked via UE5 Subsystems with zero fallbacks, `0.0 cm` live socket readback across `hand.R` + 3 crow sockets, live `US08ContactAnimNotify` @ `0.3333s` (frame 8 @ 24fps), `Unmatched.S08.Modular.Registry` & `CombatLifecycle` **`Success`**, formal state-machine proof `leshen-lifecycle` (`holds`, exhaustive, **98.7% mutation kill rate 296/300**).
 
@@ -24,3 +24,4 @@ Production-verified modular 3D hero miniature built for **Unmatched** (`UE 5.9` 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File "art\experiments\ancient-leshen-modular\scripts\run_all.ps1"
 ```
+> Generated intermediates (`export/`, `textures/`, `work/`) are gitignored via `.gitignore`; re-running `run_all.ps1` regenerates tracked reference sheets under `renders/01..06_*.png` with minor GPU raster variance.

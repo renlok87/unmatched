@@ -298,36 +298,46 @@ def _verify_git_protected_files() -> dict:
 
 
 def _verify_live_bench_actor() -> dict:
-    """Verify fresh real AS08FighterActor -Bench -S08ModularNextLevel Marmoreal trace, poses & live AshDissolve FX."""
+    """Verify fresh single-session real AS08FighterActor -Bench -S08ModularNextLevel trace, all 7 clips & live AshDissolve FX."""
     trace_p = BENCH_DIR / "bench.trace.log"
-    idle_png = BENCH_DIR / "bench-K2x3.5-Idle-f00-1920x1080.png"
-    lunge_png = BENCH_DIR / "bench-K2x3.5-LungeAttack-f08-1920x1080.png"
+    clip_pngs = {
+        "Idle":         BENCH_DIR / "bench-K2x3.5-Idle-f00-1920x1080.png",
+        "Walk":         BENCH_DIR / "bench-K2x3.5-Walk-f06-1920x1080.png",
+        "LungeAttack":  BENCH_DIR / "bench-K2x3.5-LungeAttack-f08-1920x1080.png",
+        "DefenseBlock": BENCH_DIR / "bench-K2x3.5-DefenseBlock-f10-1920x1080.png",
+        "HitReact":     BENCH_DIR / "bench-K2x3.5-HitReact-f05-1920x1080.png",
+        "Victory":      BENCH_DIR / "bench-K2x3.5-Victory-f18-1920x1080.png",
+        "DeathSettle":  BENCH_DIR / "bench-K2x3.5-DeathSettle-f30-1920x1080.png",
+    }
     assert trace_p.is_file(), f"Missing live AS08FighterActor bench trace: {trace_p} (run Step 4a Bench in run_all.ps1)"
     assert BODY_FBX_PATH.is_file(), f"Missing exported body FBX: {BODY_FBX_PATH}"
     min_fresh_mtime = max(BODY_FBX_PATH.stat().st_mtime, JSON_PATH.stat().st_mtime) - 2.0
-    for f_check in (trace_p, idle_png, lunge_png):
+    for f_check in [trace_p, *clip_pngs.values()]:
         assert f_check.is_file(), f"Missing live -Bench artifact: {f_check}"
         assert f_check.stat().st_mtime >= min_fresh_mtime, (
             f"Stale live -Bench artifact {f_check.name} (older than SK_AncientLeshen_Body.fbx or S08HeroesV2.json)"
         )
-    txt = trace_p.read_text(encoding="utf-8", errors="replace")
+    # F2 FIX: Parse ONLY the newest trace session so stale appended sessions can never mask a regression!
+    raw_txt = trace_p.read_text(encoding="utf-8", errors="replace")
+    txt = raw_txt.rsplit("--- S08 trace open", 1)[-1]
     m = re.search(
         r"ARTPREVIEW heroesV2 fighter=\S+ modular=1 skin=classic parts=(\d+) props=(\d+) yaw=[\d\.-]+ scale=([\d\.]+) clips=(\d+)/7 budget=([\d\.]+)",
         txt,
     )
-    assert m is not None, f"Live AS08FighterActor modular trace line missing in {trace_p}"
+    assert m is not None, f"Live AS08FighterActor modular trace line missing in latest session of {trace_p}"
     parts_n, props_n, scale_v, clips_n, budget_v = int(m.group(1)), int(m.group(2)), float(m.group(3)), int(m.group(4)), float(m.group(5))
     assert parts_n == 7, f"AS08FighterActor expected 7 modular parts, got {parts_n}"
     assert props_n == 3, f"AS08FighterActor expected 3 socketed props, got {props_n}"
     assert clips_n == 7, f"AS08FighterActor expected 7/7 clips, got {clips_n}/7"
     assert abs(budget_v - 85.8) <= 0.1, f"AS08FighterActor budget mismatch: {budget_v}"
     assert 0.35 <= scale_v <= 0.55, f"AS08FighterActor ModularScale out of [0.35, 0.55]: {scale_v}"
-    iw, ih, ib = _png_dimensions(idle_png)
-    lw, lh, lb = _png_dimensions(lunge_png)
-    assert (iw, ih) == (1920, 1080) and ib >= 500_000, f"Invalid live bench Idle PNG: {(iw, ih, ib)}"
-    assert (lw, lh) == (1920, 1080) and lb >= 500_000, f"Invalid live bench Lunge PNG: {(lw, lh, lb)}"
+    clip_png_bytes = {}
+    for cname, cp in clip_pngs.items():
+        w, h, nb = _png_dimensions(cp)
+        assert (w, h) == (1920, 1080) and nb >= 500_000, f"Invalid live bench {cname} PNG: {(w, h, nb)}"
+        clip_png_bytes[cname] = nb
 
-    # Step 4b live AshDissolve FX bench (-BenchDissolve=0.108 -> AS08FighterActor::ApplyModularDissolve)
+    # Step 4b live AshDissolve FX bench (-BenchFocusFighter=f-1-hero -BenchDissolve=0.108 -> AS08FighterActor::ApplyModularDissolve)
     fx_trace_p = BENCH_FX_DIR / "bench.trace.log"
     fx_png = BENCH_FX_DIR / "bench-K2x3p5-1920x1080.png"
     assert fx_trace_p.is_file() and fx_png.is_file(), f"Missing live -BenchDissolve FX artifacts in {BENCH_FX_DIR}"
@@ -335,9 +345,10 @@ def _verify_live_bench_actor() -> dict:
         assert f_check.stat().st_mtime >= min_fresh_mtime, (
             f"Stale live -Bench FX artifact {f_check.name} (older than FBX/S08HeroesV2.json)"
         )
-    fx_txt = fx_trace_p.read_text(encoding="utf-8", errors="replace")
+    fx_raw = fx_trace_p.read_text(encoding="utf-8", errors="replace")
+    fx_txt = fx_raw.rsplit("--- S08 trace open", 1)[-1]
     assert re.search(r"ARTPREVIEW dissolve bench fighter=\S+ progress=0\.11 style=ash mi=modular-cpd", fx_txt), (
-        f"Live AS08FighterActor ApplyModularDissolve trace missing in {fx_trace_p}"
+        f"Live AS08FighterActor ApplyModularDissolve trace missing in latest session of {fx_trace_p}"
     )
     fw, fh, fb = _png_dimensions(fx_png)
     assert (fw, fh) == (1920, 1080) and fb >= 500_000, f"Invalid live bench AshDissolve PNG: {(fw, fh, fb)}"
@@ -349,10 +360,10 @@ def _verify_live_bench_actor() -> dict:
         "clips": f"{clips_n}/7",
         "scale": scale_v,
         "budget_uu": budget_v,
-        "idle_png_bytes": ib,
-        "lunge_png_bytes": lb,
+        "all_7_clips_bench_png_bytes": clip_png_bytes,
         "ash_dissolve_bench_verified": True,
         "ash_dissolve_png_bytes": fb,
+        "latest_session_only": True,
         "freshness_verified": True,
     }
 
