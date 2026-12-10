@@ -1132,10 +1132,10 @@ def _restore_trousers_upper_back_pbr(
         peb_c = 0.04 * np.sin(xx * 0.28) * np.cos(yy * 0.28)
 
     w_b = np.clip(back_mask, 0.0, 1.0)
-    # Match lower-leg pebbled dark espresso-charcoal leather luminance, crease highlights/valleys & stitched pocket seam AO!
-    tgt_lum = np.clip(med_leg * (1.02 + 0.22 * crease_ao_map - 0.38 * seam_ao_map) + peb_c * 0.34, 0.065, 0.265)
-    charcoal_rgb = tgt_lum[..., None] * np.array([1.01, 0.96, 0.97], dtype=np.float32)
-    arr_out = arr * (1.0 - w_b[..., None] * 0.92) + charcoal_rgb * (w_b[..., None] * 0.92)
+    # Smooth seamless worn-leather upper-back trousers matching lower calves 1:1 (ZERO speckled coat-hidden thigh patch in 04 left!)
+    tgt_lum = np.clip(med_leg * (1.14 + 0.24 * crease_ao_map - 0.32 * seam_ao_map) + peb_c * 0.14, 0.085, 0.285)
+    charcoal_rgb = tgt_lum[..., None] * np.array([1.01, 0.97, 0.98], dtype=np.float32)
+    arr_out = arr * (1.0 - w_b[..., None] * 0.96) + charcoal_rgb * (w_b[..., None] * 0.96)
     _save_np_rgba_png(np.clip(arr_out, 0.0, 1.0), bc_path, is_noncolor=False)
 
     # Restore matte-satin pebbled Roughness (resample masks cleanly to match r_arr resolution even when R is 512x512 vs 2K BC!)
@@ -1152,13 +1152,13 @@ def _restore_trousers_upper_back_pbr(
             lr = _load_png_rgb_topdown(l30_r_path)
             lrh, lrw, _ = lr.shape
             lrg = lr[(yy_r * 4) % lrh, (xx_r * 4) % lrw, 0]
-            r_tgt = np.clip(0.74 + lrg * 0.22 + 0.06 * seam_r - 0.06 * crease_r, 0.68, 0.95)
+            r_tgt = np.clip(0.64 + lrg * 0.22 + 0.06 * seam_r - 0.08 * crease_r, 0.56, 0.86)
         else:
-            r_tgt = np.clip(0.80 - 0.06 * crease_r + 0.08 * seam_r, 0.68, 0.95)
-        r_ch = r_arr[..., 1] * (1.0 - wb_r * 0.94) + r_tgt * (wb_r * 0.94)
+            r_tgt = np.clip(0.72 - 0.08 * crease_r + 0.08 * seam_r, 0.56, 0.86)
+        r_ch = r_arr[..., 1] * (1.0 - wb_r * 0.96) + r_tgt * (wb_r * 0.96)
         _save_np_rgba_png(np.stack([r_ch, r_ch, r_ch], axis=-1).astype(np.float32), r_path, is_noncolor=True)
 
-    # Restore subtle matte-satin CC0 Leather030 grain + smooth upper-thigh crease Normal map (seamlessly matching lower legs in 04 left!)
+    # Restore crisp matte-satin CC0 Leather030 grain + smooth upper-thigh crease Normal map (seamlessly matching lower legs in 04 left!)
     if n_path.is_file():
         n_arr = _load_png_rgb_topdown(n_path)
         nh_n, nw_n = n_arr.shape[:2]
@@ -1175,11 +1175,11 @@ def _restore_trousers_upper_back_pbr(
             ln_t[..., 1] = 1.0 - ln_t[..., 1]  # DX -> GL
         else:
             ln_t = np.full((nh_n, nw_n, 3), [0.5, 0.5, 1.0], dtype=np.float32)
-        h_f = 0.5 + 0.24 * crease_n - 0.30 * seam_n
-        fgx = (np.roll(h_f, -1, axis=1) - np.roll(h_f, 1, axis=1)) * 2.8
-        fgy = (np.roll(h_f, -1, axis=0) - np.roll(h_f, 1, axis=0)) * 2.8
-        nx = (ln_t[..., 0] * 2.0 - 1.0) * 0.44 - fgx
-        ny = (ln_t[..., 1] * 2.0 - 1.0) * 0.44 + fgy
+        h_f = 0.5 + 0.28 * crease_n - 0.34 * seam_n
+        fgx = (np.roll(h_f, -1, axis=1) - np.roll(h_f, 1, axis=1)) * 3.0
+        fgy = (np.roll(h_f, -1, axis=0) - np.roll(h_f, 1, axis=0)) * 3.0
+        nx = (ln_t[..., 0] * 2.0 - 1.0) * 0.78 - fgx
+        ny = (ln_t[..., 1] * 2.0 - 1.0) * 0.78 + fgy
         nz = np.maximum(0.35, ln_t[..., 2] * 2.0 - 1.0)
         nl = np.sqrt(nx * nx + ny * ny + nz * nz)
         synth_n = np.stack([(nx / nl) * 0.5 + 0.5, (ny / nl) * 0.5 + 0.5, (nz / nl) * 0.5 + 0.5], axis=-1).astype(np.float32)
@@ -1746,16 +1746,16 @@ def build_classic_shirt_front_only(
                     v.co.y = v.co.y * (1.0 - 0.85 * w_fl) + base_y * (0.85 * w_fl)
             btn_ctrs.append(Vector((pk.x, base_y - 0.0010, pk.z)))
 
-        # Seat 4 sleek realistic 10.4mm (r_out=5.2mm) satin dark-slate dress-shirt buttons matching angel-front.png 1:1 (ZERO poker-chip black blobs!)
+        # Seat 4 crisp physical 11.2mm (r_out=5.6mm, proud 2.7mm bevel!) satin dark-horn buttons matching angel-front.png 1:1 (ZERO soft painted circles!)
         for ctr_b in btn_ctrs:
             n_bs = 20
-            r_out = 0.0052
-            r_in = 0.0038
-            th_b = 0.0020
-            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0010, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
-            rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.72, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            r_out = 0.0056
+            r_in = 0.0040
+            th_b = 0.0027
+            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0008, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.78, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
-            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.84, 0.0)))
+            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.80, 0.0)))
             new_bfs = []
             for k in range(n_bs):
                 kn = (k + 1) % n_bs
@@ -1892,9 +1892,8 @@ def build_hardsurface_sword_and_socket(
     fwd_b = (R_hr_inv @ fwd_neg_y).normalized()
     fwd_b = (fwd_b - up_b * fwd_b.dot(up_b)).normalized()
 
-    # Seat grip cleanly in the TOP half of the elongated brown leather X-wrap grip right below the diamond crossguard
-    # so 6-7cm of crisp diagonal chestnut leather cord-wrap shines visibly BELOW Angel's pinky matching angel-front.png 1:1!
-    pos_m = palm_ctr_rest + palm_in_dir * 0.0185 + finger_dir_rest * 0.009 + up_b * 0.002
+    # Seat sword snugger right beneath the faceted crossguard collar (up_b * -0.009) so curled index finger locks tightly to guard matching angel-front.png 1:1!
+    pos_m = palm_ctr_rest + palm_in_dir * 0.0185 + finger_dir_rest * 0.009 - up_b * 0.009
 
     sockets = {
         "Socket_HandR_Sword": {
@@ -2034,16 +2033,16 @@ def build_hybrid_shirt(
                     v.co.y = v.co.y * (1.0 - 0.85 * w_fl) + base_y * (0.85 * w_fl)
             btn_ctrs.append(Vector((pk.x, base_y - 0.0010, pk.z)))
 
-        # Seat 4 sleek realistic 10.4mm (r_out=5.2mm) satin dark-slate dress-shirt buttons matching angel-front.png 1:1 (ZERO poker-chip black blobs!)
+        # Seat 4 crisp physical 11.2mm (r_out=5.6mm, proud 2.7mm bevel!) satin dark-horn buttons matching angel-front.png 1:1 (ZERO soft painted circles!)
         for ctr_b in btn_ctrs:
             n_bs = 20
-            r_out = 0.0052
-            r_in = 0.0038
-            th_b = 0.0020
-            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0010, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
-            rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.72, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            r_out = 0.0056
+            r_in = 0.0040
+            th_b = 0.0027
+            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0008, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.78, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
-            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.84, 0.0)))
+            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.80, 0.0)))
             new_bfs = []
             for k in range(n_bs):
                 kn = (k + 1) % n_bs
