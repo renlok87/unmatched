@@ -1684,18 +1684,17 @@ def build_classic_shirt_front_only(
                 h_statue_vs.append(acc)
         neck_polys_h = [list(p.vertices) for p in head_ref.data.polygons if p.material_index == 0 and 1.34 <= h_statue_vs[p.vertices[0]].z <= 1.56]
         if neck_polys_h:
-            # 100% MATHEMATICALLY WATERTIGHT V-NECK CARVE (ZERO HOLES, ZERO SAWTOOTH, ZERO BLACK SLITS IN 03 MACRO!):
-            # Only delete tripo_part_9 inner-wall faces that are LITERALLY OCCLUDED behind q_head's actual skin surface
-            # from the front camera (+Y raycast hits q_head in front of face center + 2.5mm) -> IMPOSSIBLE to punch a chest hole!
+            # 100% MATHEMATICALLY WATERTIGHT V-NECK CARVE (strictly inside the true narrow open V-neck triangle -> NEVER eats upper buttoned chest of tripo_part_9!):
             bvh_nk = BVHTree.FromPolygons(h_statue_vs, neck_polys_h)
             del_vcap = []
             for f in bm9.faces:
                 c = f.calc_center_median()
-                if c.z > 1.355 and abs(c.x) < 0.088 and c.y < 0.032:
-                    hit_q, nrm_q, _, d_q = bvh_nk.ray_cast(Vector((c.x, c.y - 0.045, c.z)), Vector((0.0, 1.0, 0.0)), 0.090)
-                    if hit_q is not None and hit_q.y < c.y + 0.0025:
-                        # Confirmed: q_head's bare neck/chest skin is SOLID directly in front of this tripo_part_9 face!
-                        del_vcap.append(f)
+                if c.z > 1.415 and c.y < 0.032:
+                    vneck_hw = 0.016 + 0.42 * (c.z - 1.415)
+                    if abs(c.x) < vneck_hw:
+                        hit_q, nrm_q, _, d_q = bvh_nk.ray_cast(Vector((c.x, c.y - 0.045, c.z)), Vector((0.0, 1.0, 0.0)), 0.090)
+                        if hit_q is not None and hit_q.y < c.y + 0.0025:
+                            del_vcap.append(f)
             if del_vcap:
                 bmesh.ops.delete(bm9, geom=del_vcap, context="FACES")
                 loose_vc = [v for v in bm9.verts if not v.link_faces]
@@ -1733,16 +1732,25 @@ def build_classic_shirt_front_only(
                     c_vs.add(a); c_vs.add(b)
                     c_nb.setdefault(a, []).append(b)
                     c_nb.setdefault(b, []).append(a)
-                # Pull V-neck collar edge & ring-1 cleanly +6.5mm proud IN FRONT (-Y) & outward of q_head skin (kills lower-left neck collar clipping notch in 03!)
+                # Pull V-neck collar edge & ring-1 cleanly +11mm proud radially outward from neck centerline (kills ALL dark collar zig-zag shadows on lower neck in 03_face_neck.png!)
                 c_r1 = {e.other_vert(v) for v in c_vs for e in v.link_edges}
                 for v in (c_vs | c_r1):
                     loc_n, nrm_n, _, d_n = bvh_nk.find_nearest(v.co)
-                    if loc_n is not None and d_n < 0.022 and nrm_n.length > 1e-4:
+                    if loc_n is not None and d_n < 0.028 and nrm_n.length > 1e-4:
                         sd_n = (v.co - loc_n).dot(nrm_n)
-                        if sd_n < 0.0065:
+                        if sd_n < 0.0110:
                             sgn_vx = 1.0 if v.co.x >= 0.0 else -1.0
-                            v.co = loc_n + nrm_n.normalized() * 0.0068 + Vector((sgn_vx * 0.0024, -0.0024, 0.0))
+                            v.co = loc_n + nrm_n.normalized() * 0.0115 + Vector((sgn_vx * 0.0045, -0.0035, 0.0))
                             pushed_nk += 1
+                # Also widen upper side-neck collar wings (z > 1.44, |x| < 0.075) cleanly outside sternocleidomastoid!
+                for v in bm9.verts:
+                    if v.co.z > 1.440 and 0.025 < abs(v.co.x) < 0.082:
+                        loc_n, nrm_n, _, d_n = bvh_nk.find_nearest(v.co)
+                        if loc_n is not None and d_n < 0.018 and nrm_n.length > 1e-4:
+                            sd_n = (v.co - loc_n).dot(nrm_n)
+                            if sd_n < 0.0085:
+                                v.co = loc_n + nrm_n.normalized() * 0.0095 + Vector((math.copysign(0.0035, v.co.x), 0.0, 0.0))
+                                pushed_nk += 1
                 for _ in range(24):
                     upd_c = []
                     for v, nbs in c_nb.items():

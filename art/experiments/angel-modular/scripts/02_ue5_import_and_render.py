@@ -78,17 +78,17 @@ if (ht > 0.0001) {
     float hitFace = (Parameters.TwoSidedSign > 0.0) ? 1.0 : 0.12;
     float lumBC = dot(bc, float3(0.299, 0.587, 0.114));
     float skinCap = lerp(1.0, 0.34, saturate((lumBC - 0.24) / 0.30));
-    // Localized Directional Tactical Impact Shockwave Flash: preserves 85% of dark leather/cloth texture underneath while firing a sharp scarlet-vermilion + white-gold impact rim & upper-chest shockwave (ZERO brassy full-body wash, ZERO pale face hotspot!)
-    float rim = pow(1.0 - ndv, 3.10) * hitFace * hitH;
-    float hotRim = pow(1.0 - ndv, 5.20) * hitFace * skinCap * hitH;
+    // Localized Directional Tactical Ruby-Crimson Impact Shockwave Flash: preserves 85% of dark leather/cloth underneath while firing a razor-sharp ruby-crimson impact rim & upper-chest shockwave (ZERO brassy orange wash!)
+    float rim = pow(1.0 - ndv, 3.00) * hitFace * hitH;
+    float hotRim = pow(1.0 - ndv, 5.10) * hitFace * skinCap * hitH;
     float hitSpot = pow(saturate(dot(Nv, normalize(float3(-0.35, -0.82, 0.36)))), 2.15) * saturate(1.0 - abs(relZ_h - 118.0) / 56.0) * hitFace;
     float fullFlash = (0.08 + 0.92 * pow(1.0 - ndv, 2.20)) * hitFace * lerp(0.25, 1.0, skinCap) * hitH;
-    bc = lerp(bc, saturate(bc * float3(1.26, 0.86, 0.72) + float3(0.05, 0.014, 0.004)), 0.24 * ht * max(fullFlash, hitSpot));
+    bc = lerp(bc, saturate(bc * float3(1.28, 0.64, 0.62) + float3(0.06, 0.006, 0.006)), 0.24 * ht * max(fullFlash, hitSpot));
     em = em + (
-        float3(0.18, 0.04, 0.008) * fullFlash
-        + float3(4.20, 0.82, 0.16) * rim * skinCap
-        + float3(8.20, 4.60, 1.90) * hotRim
-        + float3(2.80, 0.72, 0.16) * hitSpot * lerp(0.20, 1.0, skinCap)
+        float3(0.22, 0.015, 0.015) * fullFlash
+        + float3(4.60, 0.22, 0.14) * rim * skinCap
+        + float3(7.40, 1.15, 0.42) * hotRim
+        + float3(2.90, 0.16, 0.10) * hitSpot * lerp(0.20, 1.0, skinCap)
     ) * ht;
 }
 
@@ -191,7 +191,9 @@ if (p > 0.001) {
             // - Grounded kneeling knees/shins/boots stay 100% SOLID dark charred volcanic ash firmly planted on visible charcoal stone plinth!
             // - Glowing crimson-gold ember crust concentrates tightly along the lower disintegrating burn front (52cm band), fading smoothly upward into dark charred ash-grey leather!
             float isGroundedBase = step(DissolveW, 0.91) * step(p, 0.70);
-            float edgeScore = relZ * 0.68 + (116.0 - radXY * 2.15) - sideL * 0.12 + (noise_macro - 0.5) * 24.0 + (noise_fine - 0.5) * 7.0;
+            // Restrict outer radial hem cutout strictly to the lower coat skirt tails (relZ < 68cm) so coat sleeves NEVER sever above intact hands!
+            float skirtW = saturate(1.0 - (relZ - 46.0) / 22.0);
+            float edgeScore = relZ * 0.84 + (110.0 - radXY * 2.15 * skirtW) - sideL * 0.10 * skirtW + (noise_macro - 0.5) * 24.0 + (noise_fine - 0.5) * 7.0;
             float cutTh = (p <= 0.68) ? (p * 94.0) : lerp(64.0, 215.0, saturate((p - 0.68) / 0.32));
             float isInner = (Parameters.TwoSidedSign < 0.0) ? 1.0 : 0.0;
             float distE = (edgeScore - cutTh) - isInner * 0.4;
@@ -244,8 +246,47 @@ return bc;
 """
 
 
-def build_fab_pbr_master(ue_mats, tex, mat_name="M_FabPBR_V2", use_sss=False):
-    """Build M_FabPBR_V2 (DefaultLit) or M_Angel_Skin_SSS (TRUE UE5 MSM_SUBSURFACE skin scattering!) + UV1 RNM pore/detail normal + native CPD 12/13/14!"""
+def build_angel_skin_subsurface_profile(ue_mats):
+    """Create REAL UE 5.9 Burley USubsurfaceProfile calibrated for pale-ivory Caucasian skin (dual-lobe specular + SSS)."""
+    pkg = f"{ue_mats}/SSP_Angel_Skin"
+    if EAL.does_asset_exist(pkg):
+        EAL.delete_asset(pkg)
+    at = u.AssetToolsHelpers.get_asset_tools()
+    factory = u.SubsurfaceProfileFactory() if hasattr(u, "SubsurfaceProfileFactory") else u.new_object(type=u.Factory)
+    ssp = at.create_asset("SSP_Angel_Skin", ue_mats, u.SubsurfaceProfile, factory)
+    if ssp is None:
+        raise RuntimeError("Failed to create SSP_Angel_Skin USubsurfaceProfile!")
+    s = ssp.get_editor_property("settings")
+    ssp_props = {
+        "enable_burley": True,
+        "enable_mean_free_path": True,
+        "mean_free_path_color": u.LinearColor(0.58, 0.24, 0.18, 1.0),
+        "mean_free_path_distance": 0.32,
+        "scatter_radius": 0.82,
+        "scattering_distribution": 0.42,
+        "roughness0": 0.68,
+        "roughness1": 1.12,
+        "lobe_mix": 0.50,
+        "ior": 1.44,
+        "normal_scale": 0.22,
+        "world_unit_scale": 0.10,
+        "extinction_scale": 16.0,
+        "subsurface_color": u.LinearColor(0.76, 0.52, 0.44, 1.0),
+        "falloff_color": u.LinearColor(0.88, 0.32, 0.25, 1.0),
+        "surface_albedo": u.LinearColor(1.0, 1.0, 1.0, 1.0),
+        "tint": u.LinearColor(1.0, 1.0, 1.0, 1.0),
+        "transmission_tint_color": u.LinearColor(0.22, 0.07, 0.04, 1.0),
+    }
+    for k, v in ssp_props.items():
+        s.set_editor_property(k, v)
+    ssp.set_editor_property("settings", s)
+    mcu.save_asset(ssp)
+    mcu.log(TAG, "Created real UE 5.9 MetaHuman Burley SubsurfaceProfile SSP_Angel_Skin (dual-lobe specular + SSS)")
+    return ssp
+
+
+def build_fab_pbr_master(ue_mats, tex, mat_name="M_FabPBR_V2", use_sss=False, ssp=None):
+    """Build M_FabPBR_V2 (DefaultLit) or M_Angel_Skin_SSS (REAL UE 5.9 Burley MSM_SUBSURFACE_PROFILE skin!) + UV1 RNM detail normal + native CPD 12/13/14!"""
     st = u.MaterialSamplerType
     mp = u.MaterialProperty
     cmot = u.CustomMaterialOutputType
@@ -256,9 +297,11 @@ def build_fab_pbr_master(ue_mats, tex, mat_name="M_FabPBR_V2", use_sss=False):
         mat_name,
         two_sided=True,
         blend_mode=u.BlendMode.BLEND_MASKED,
-        shading_model=(msm.MSM_SUBSURFACE if use_sss else msm.MSM_DEFAULT_LIT),
+        shading_model=(msm.MSM_SUBSURFACE_PROFILE if (use_sss and ssp is not None) else (msm.MSM_SUBSURFACE if use_sss else msm.MSM_DEFAULT_LIT)),
     )
     m.set_editor_property("opacity_mask_clip_value", 0.333)
+    if use_sss and ssp is not None:
+        m.set_editor_property("subsurface_profile", ssp)
     g = mcu.MatGraph(m)
 
     uv0 = g.uv(0, -1400, -160)
@@ -323,26 +366,36 @@ def build_fab_pbr_master(ue_mats, tex, mat_name="M_FabPBR_V2", use_sss=False):
     g.conn(p_ao_s, "", c_bc, "AOStr")
     g.conn(p_lining, "", c_bc, "LiningDark")
 
+    cpd_hit = g.cpd_scalar("CPD_HitTint", 12, 180, 0)
+    cpd_dis = g.cpd_scalar("CPD_Dissolve", 13, 180, 90)
+    cpd_sty = g.cpd_scalar("CPD_DissolveStyle", 14, 180, 180)
+
     c_rgh = g.custom(
         "FabPBRRough", cmot.CMOT_FLOAT1,
-        ("RTex", "RMin", "RMax"),
-        "return saturate(lerp(RMin, RMax, saturate(RTex)));",
+        ("RTex", "RMin", "RMax", "Diss", "DissW", "DissSty"),
+        "float r = saturate(lerp(RMin, RMax, saturate(RTex))); float ashChar = saturate(Diss * 1.55) * saturate(DissW * 1.45) * step(0.5, DissSty); return lerp(r, 0.92, ashChar);",
         -260, 180,
     )
     g.conn(t_r, "G", c_rgh, "RTex")
     g.conn(p_rmin, "", c_rgh, "RMin")
     g.conn(p_rmax, "", c_rgh, "RMax")
+    g.conn(cpd_dis, "", c_rgh, "Diss")
+    g.conn(p_disw, "", c_rgh, "DissW")
+    g.conn(cpd_sty, "", c_rgh, "DissSty")
     g.prop(c_rgh, "", mp.MP_ROUGHNESS)
 
     c_met = g.custom(
         "FabPBRMetal", cmot.CMOT_FLOAT1,
-        ("MTex", "MScale", "MAdd"),
-        "return saturate(MTex * MScale + MAdd);",
+        ("MTex", "MScale", "MAdd", "Diss", "DissW", "DissSty"),
+        "float m = saturate(MTex * MScale + MAdd); float ashChar = saturate(Diss * 1.55) * saturate(DissW * 1.45) * step(0.5, DissSty); return lerp(m, 0.08, ashChar);",
         -260, 340,
     )
     g.conn(t_m, "B", c_met, "MTex")
     g.conn(p_mscale, "", c_met, "MScale")
     g.conn(p_madd, "", c_met, "MAdd")
+    g.conn(cpd_dis, "", c_met, "Diss")
+    g.conn(p_disw, "", c_met, "DissW")
+    g.conn(cpd_sty, "", c_met, "DissSty")
     g.prop(c_met, "", mp.MP_METALLIC)
     g.prop(p_spec, "", mp.MP_SPECULAR)
 
@@ -375,9 +428,6 @@ def build_fab_pbr_master(ue_mats, tex, mat_name="M_FabPBR_V2", use_sss=False):
     g.conn(p_steel, "", c_rim, "SteelB")
 
     # Wire upgraded Angel CPD 12/13/14 (100% identical CPD indices & parameter names — zero edits to shared modular_common_ue5.py!)
-    cpd_hit = g.cpd_scalar("CPD_HitTint", 12, 180, 0)
-    cpd_dis = g.cpd_scalar("CPD_Dissolve", 13, 180, 90)
-    cpd_sty = g.cpd_scalar("CPD_DissolveStyle", 14, 180, 180)
     wp = g.expr(u.MaterialExpressionWorldPosition, 180, 290)
     ap = g.expr(u.MaterialExpressionActorPositionWS, 180, 390)
     unit_z = g.expr(u.MaterialExpressionConstant3Vector, 40, 490)
@@ -421,19 +471,22 @@ def build_fab_pbr_master(ue_mats, tex, mat_name="M_FabPBR_V2", use_sss=False):
     g.prop(cust, "OutEmissive", mp.MP_EMISSIVE_COLOR)
     g.prop(cust, "OutMask", mp.MP_OPACITY_MASK)
     if use_sss:
-        # Calibrated muted warm-olive vampire dermal Subsurface Scattering (kills chalky pastel highlights while keeping natural organic depth!)
-        p_sssc = g.vector("SSSColor", (0.23, 0.092, 0.070, 1.0), 420, 620)
-        p_ssso = g.scalar("SSSOpacity", 0.52, 420, 720)
-        c_sss_masked = g.custom(
-            "SkinSSSBrowMask", cmot.CMOT_FLOAT3,
-            ("BC", "SSSC"),
-            "float lum = dot(BC, float3(0.299, 0.587, 0.114)); float w_skin = saturate((lum - 0.14) / 0.24); return SSSC.rgb * w_skin;",
-            620, 620,
-        )
-        g.conn(c_bc, "", c_sss_masked, "BC")
-        g.conn(p_sssc, "RGBA", c_sss_masked, "SSSC")
-        g.prop(c_sss_masked, "", mp.MP_SUBSURFACE_COLOR)
-        g.prop(p_ssso, "", mp.MP_OPACITY)
+        if ssp is not None:
+            p_ssso = g.scalar("SSSOpacity", 0.88, 420, 720)
+            g.prop(p_ssso, "", mp.MP_OPACITY)
+        else:
+            p_sssc = g.vector("SSSColor", (0.23, 0.092, 0.070, 1.0), 420, 620)
+            p_ssso = g.scalar("SSSOpacity", 0.52, 420, 720)
+            c_sss_masked = g.custom(
+                "SkinSSSBrowMask", cmot.CMOT_FLOAT3,
+                ("BC", "SSSC"),
+                "float lum = dot(BC, float3(0.299, 0.587, 0.114)); float w_skin = saturate((lum - 0.14) / 0.24); return SSSC.rgb * w_skin;",
+                620, 620,
+            )
+            g.conn(c_bc, "", c_sss_masked, "BC")
+            g.conn(p_sssc, "RGBA", c_sss_masked, "SSSC")
+            g.prop(c_sss_masked, "", mp.MP_SUBSURFACE_COLOR)
+            g.prop(p_ssso, "", mp.MP_OPACITY)
 
     u.MaterialEditingLibrary.recompile_material(m)
     mcu.save_asset(m)
@@ -741,10 +794,23 @@ def import_all_textures():
         ("Hands_BC",              "T_Angel_Hands_BC.png",              "BC"),
         ("Hands_N",               "T_Angel_Hands_N.png",               "NORMAL_GL"),
         ("Hands_R",               "T_Angel_Hands_R.png",               "LINEAR"),
+        ("MH_Head_BC",            "T_Angel_MH_Head_BC.png",            "BC"),
+        ("MH_Head_N",             "T_Angel_MH_Head_Normal_DX.png",     "NORMAL_DX"),
+        ("MH_Head_R",             "T_Angel_MH_Head_Roughness.png",     "LINEAR"),
+        ("MH_Head_AO",            "T_Angel_MH_Head_AO.png",            "LINEAR"),
+        ("MH_Pore_N",             "T_Angel_MH_SkinMicro_N.png",        "NORMAL_DX"),
+        ("MH_Hair_BC",            "T_Angel_Hair_BC.png",               "BC"),
+        ("MH_Hair_N",             "T_Angel_Hair_Normal_DX.png",        "NORMAL_DX"),
+        ("MH_Hair_R",             "T_Angel_Hair_Roughness.png",        "LINEAR"),
     ):
         p_b = ANGEL_TEX_DIR / fname_b
         fallback_b = tex["FlatNormal"] if "NORMAL" in kind_b else tex["MidGray"]
-        tex[k_b] = mcu.import_texture(p_b, UE_TEX_BAKED, p_b.stem, kind_b) if p_b.is_file() else fallback_b
+        t_imp = mcu.import_texture(p_b, UE_TEX_BAKED, p_b.stem, kind_b) if p_b.is_file() else fallback_b
+        if k_b.startswith("MH_Head_") and t_imp is not fallback_b:
+            t_imp.set_editor_property("address_x", u.TextureAddress.TA_CLAMP)
+            t_imp.set_editor_property("address_y", u.TextureAddress.TA_CLAMP)
+            mcu.save_asset(t_imp)
+        tex[k_b] = t_imp
     tex["Body_N"] = tex["FlatNormal"]
     tex["Body_R"] = tex["MidGray"]
     tex["Body_AO"] = tex["White"]
@@ -937,35 +1003,37 @@ def build_skins(masters, tex):
             },
         )
 
-    # Calibrated cool pale-vampire alabaster skin matching angel-front.png #D9BFA8 (tactile pores dns=1.35, hit_w=0.02 -> ZERO pale hotspot or orange wash in HitTint!)
+    # REAL UE 5.9 MetaHuman Burley SubsurfaceProfile Head + Epic Lookdev_UHM 4K regional pores (pale cool-ivory vampire skin matching angel-front.png 1:1!)
     mi_head = pbr_mi(
         "MI_Angel_Head_Shared",
-        tint=(0.73, 0.73, 0.72), tex_blend=1.0,
-        bc_t=tex["Tripo_Head_BC"], n_t=tex["Tripo_Head_N"], r_t=tex["Tripo_Head_R"],
-        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["SkinPore_N"],
-        rmin=0.56, rmax=0.78, mscale=0.0, madd=0.0, spec=0.15, ns=0.96, dns=1.35, tile=32.0, ao_s=0.0, hit_w=0.02, diss_w=0.58, sss=0.0, parent_key="SkinSSS",
+        tint=(0.94, 0.94, 0.96), tex_blend=1.0,
+        bc_t=tex["MH_Head_BC"], n_t=tex["MH_Head_N"], r_t=tex["MH_Head_R"],
+        ao_t=tex["MH_Head_AO"], m_t=tex["Black"], dn_t=tex["MH_Pore_N"],
+        rmin=0.38, rmax=0.68, mscale=0.0, madd=0.0, spec=0.38, ns=1.24, dns=0.44, tile=2.0, ao_s=0.38, rim=0.010, rim_col=(0.86, 0.86, 0.88), hit_w=0.34, diss_w=0.58, sss=0.0, parent_key="SkinSSS",
     )
+    # REAL MetaHuman 3D Eyeballs with wet cornea catchlights, natural hazel-brown iris & crisp living sclera!
     mi_eye = pbr_mi(
         "MI_Angel_Eye_Shared",
-        tint=(1.02, 1.00, 1.00), tex_blend=1.0,
-        bc_t=tex["Eye_Photoreal_BC"], n_t=tex["FlatNormal"], r_t=tex["White"],
+        tint=(0.98, 0.97, 0.96), tex_blend=1.0,
+        bc_t=tex["Eye_Photoreal_BC"], n_t=tex["FlatNormal"], r_t=tex["Black"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["FlatNormal"],
-        rmin=0.08, rmax=0.12, mscale=0.0, madd=0.0, spec=0.72, ns=0.0, dns=0.0, tile=1.0, ao_s=0.0, rim=0.0, hit_w=0.0, diss_w=0.14, amb_b=0.28,
+        rmin=0.055, rmax=0.085, mscale=0.0, madd=0.0, spec=0.72, ns=0.0, dns=0.0, tile=1.0, ao_s=0.0, rim=0.0, hit_w=0.10, diss_w=0.14, amb_b=0.12,
     )
+    # Matching UE 5.9 Burley SubsurfaceProfile Hands with MetaHuman dermal micro-pores!
     mi_hands = pbr_mi(
         "MI_Angel_Hands_Shared",
-        tint=(0.73, 0.73, 0.72), tex_blend=1.0,
+        tint=(0.94, 0.94, 0.96), tex_blend=1.0,
         bc_t=tex["Hands_BC"], n_t=tex["Hands_N"], r_t=tex["Hands_R"],
-        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["SkinPore_N"],
-        rmin=0.54, rmax=0.76, mscale=0.0, madd=0.0, spec=0.16, ns=1.52, dns=1.18, tile=28.0, ao_s=0.0, hit_w=0.08, diss_w=0.58, sss=0.0, parent_key="SkinSSS",
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["MH_Pore_N"],
+        rmin=0.42, rmax=0.70, mscale=0.0, madd=0.0, spec=0.36, ns=1.24, dns=0.40, tile=2.6, ao_s=0.0, rim=0.010, rim_col=(0.86, 0.86, 0.88), hit_w=0.30, diss_w=0.58, sss=0.0, parent_key="SkinSSS",
     )
-    # Rich dark espresso-brown sculpted spiky hair matching angel-front.png & angel-back.png 1:1 (clearly warm dark brown locks, NEVER flat black!)
+    # Rich dark espresso-brunette layered spiky hair + 3D opaque geometric eyebrows & upper eyelashes!
     mi_hair = pbr_mi(
         "MI_Angel_Hair_Shared",
-        tint=(1.04, 0.94, 0.88), tex_blend=1.0,
-        bc_t=tex["Tripo_Head_BC"], n_t=tex["Tripo_Head_N"], r_t=tex["Tripo_Head_R"],
-        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Fabric61_N"],
-        rmin=0.58, rmax=0.80, mscale=0.0, madd=0.0, spec=0.18, ns=0.96, dns=0.22, tile=16.0, ao_s=0.0, rim=0.40, rim_col=(0.68, 0.56, 0.48), hit_w=0.06, diss_w=0.42, amb_b=0.095,
+        tint=(1.00, 0.97, 0.94), tex_blend=1.0,
+        bc_t=tex["MH_Hair_BC"], n_t=tex["MH_Hair_N"], r_t=tex["MH_Hair_R"],
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["FlatNormal"],
+        rmin=0.44, rmax=0.78, mscale=0.0, madd=0.0, spec=0.28, ns=1.28, dns=0.0, tile=1.0, ao_s=0.0, rim=0.18, rim_col=(0.68, 0.56, 0.46), hit_w=0.14, diss_w=0.42, amb_b=0.040,
     )
     # Physics-accurate carved dark-charcoal basalt stone plinth across BOTH Studio (01-05) & Marmoreal (06): sRGB 0.295 BC * tint 0.52 + amb_b 0.56 -> unmistakable mottled charcoal stone on BOTH 01-05 AND 06!
     mi_ped = pbr_mi(
@@ -1087,13 +1155,13 @@ def build_skins(masters, tex):
         rmin=0.48, rmax=0.78, mscale=0.0, madd=0.0, spec=0.26, ns=1.24, dns=0.58, tile=3.4, ao_s=0.0, rim=0.36, hit_w=0.68, diss_w=0.82, amb_b=0.052,
     )
 
-    # Bespoke Savile Row Weathered Charcoal #505258 Woven Cotton-Linen Coatless Dress Shirt MI (tile=14 so woven fabric texture reads crisply even at 01 lineup distance!)
+    # Real Blender Cloth-Simulated Savile Row Charcoal Woven Cotton-Linen Dress Shirt MI (matches Classic #4A4A50 1:1!)
     mi_s3_shirt_coatless = pbr_mi(
         "MI_Skin3_ShirtCoatless",
-        tint=(1.06, 1.06, 1.07), tex_blend=1.0,
+        tint=(1.04, 1.03, 1.05), tex_blend=1.0,
         bc_t=tex["Coatless_Shirt_BC"], n_t=tex["Coatless_Shirt_N"], r_t=tex["Coatless_Shirt_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Fabric61_N"],
-        rmin=0.80, rmax=0.95, mscale=0.0, madd=0.0, spec=0.09, ns=1.75, dns=0.72, tile=14.0, ao_s=0.0, rim=0.24, hit_w=0.82, diss_w=1.0,
+        rmin=0.78, rmax=0.94, mscale=0.0, madd=0.0, spec=0.11, ns=1.35, dns=0.62, tile=5.5, ao_s=0.0, rim=0.18, hit_w=0.82, diss_w=1.0, amb_b=0.025,
     )
 
     s1 = {
@@ -1219,8 +1287,9 @@ def main():
         raise RuntimeError(f"Socket readback error too high: {err_cm} cm")
 
     masters = mcu.build_v2_master_materials(UE_MATS, tex, skin_sss=(0.115, 0.044, 0.036), eye_emissive=0.024)
-    masters["FabPBR"] = build_fab_pbr_master(UE_MATS, tex, mat_name="M_FabPBR_V2", use_sss=False)
-    masters["SkinSSS"] = build_fab_pbr_master(UE_MATS, tex, mat_name="M_Angel_Skin_SSS", use_sss=True)
+    ssp_angel = build_angel_skin_subsurface_profile(UE_MATS)
+    masters["FabPBR"] = build_fab_pbr_master(UE_MATS, tex, mat_name="M_FabPBR_V2", use_sss=False, ssp=None)
+    masters["SkinSSS"] = build_fab_pbr_master(UE_MATS, tex, mat_name="M_Angel_Skin_SSS", use_sss=True, ssp=ssp_angel)
     masters["FabHairCard"] = build_fab_haircard_master(UE_MATS, tex)
     masters["SoftShadow"] = build_soft_contact_shadow_master(UE_MATS)
     s1, s2, s3, mi_ped = build_skins(masters, tex)
@@ -1252,20 +1321,20 @@ def main():
         if isinstance(a_lt, u.DirectionalLight) and "Key" in str(a_lt.get_actor_label()):
             cur_i = float(a_lt.light_component.get_editor_property("intensity"))
             a_lt.light_component.set_editor_property("intensity", cur_i * 0.52)
-    # Controlled studio softbox fills (0.58 / 0.54 -> preserves rich angel-front.png facial shadow depth & ZERO blown-out chalky forehead/nose/chest hotspots!)
+    # Sculptural museum fill ratios (0.30 / 0.24 -> balanced pale cool-ivory vampire complexion + dramatic cheekbone/socket/jaw shadows!)
     eye_fill = u.EditorLevelLibrary.spawn_actor_from_class(
         u.DirectionalLight, u.Vector(0, 0, 220), u.Rotator(pitch=-3.0, yaw=178.0, roll=0.0)
     )
     eye_fill.set_actor_label("Studio_EyeLevelFill")
-    eye_fill.light_component.set_editor_property("intensity", 0.58)
-    eye_fill.light_component.set_editor_property("light_color", u.Color(246, 244, 242, 255))
+    eye_fill.light_component.set_editor_property("intensity", 0.30)
+    eye_fill.light_component.set_editor_property("light_color", u.Color(244, 246, 250, 255))
     eye_fill.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     eye_fill.light_component.set_editor_property("cast_shadows", False)
     low_fill = u.EditorLevelLibrary.spawn_actor_from_class(
         u.DirectionalLight, u.Vector(0, 0, 200), u.Rotator(pitch=12.0, yaw=162.0, roll=0.0)
     )
     low_fill.set_actor_label("Studio_LowBounceFill")
-    low_fill.light_component.set_editor_property("intensity", 0.54)
+    low_fill.light_component.set_editor_property("intensity", 0.24)
     low_fill.light_component.set_editor_property("light_color", u.Color(236, 240, 248, 255))
     low_fill.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     low_fill.light_component.set_editor_property("cast_shadows", False)
