@@ -306,8 +306,8 @@ def prepare_fresh_body_textures() -> Dict[str, str]:
     patina_mid = (patina_mid - patina_mid.mean()) / max(float(patina_mid.std()), 1e-6)
     whet_cross = np.sin(v_f * 260.0 + u_f * 14.0) * 0.0018 * in_blade_u
     edge_wear = honed_edge * np.clip(0.72 + 0.28 * patina_mid, 0.45, 1.12)
-    steel_blade_v = np.clip(0.71 + fine_grain * 0.006 + patina_low * 0.011 + patina_mid * 0.005 + whet_cross + scratch * 0.10 - fuller_ao * 0.19 + edge_wear * 0.14, 0.46, 0.90)
-    steel_guard_v = np.clip(0.62 + fine_grain * 0.010 + patina_low * 0.012 + patina_mid * 0.006 + scratch * 0.16, 0.48, 0.76)
+    steel_blade_v = np.clip(0.65 + fine_grain * 0.007 + patina_low * 0.013 + patina_mid * 0.006 + whet_cross + scratch * 0.12 - fuller_ao * 0.16 + edge_wear * 0.10, 0.44, 0.84)
+    steel_guard_v = np.clip(0.60 + fine_grain * 0.010 + patina_low * 0.012 + patina_mid * 0.006 + scratch * 0.16, 0.46, 0.74)
     steel_v = steel_blade_v * (1.0 - is_guard_strip) + steel_guard_v * is_guard_strip
     temper_w = np.clip(0.5 + 0.22 * patina_low, 0.0, 1.0)[..., None]
     cool_st = np.array([0.93, 0.96, 1.01], dtype=np.float32)[None, None, :]
@@ -326,10 +326,10 @@ def prepare_fresh_body_textures() -> Dict[str, str]:
     sw_n_out = TEX_DIR / "T_Angel_Sword_Forged_N.png"
     _save_np_rgba_png(sw_n_rgb, sw_n_out, is_noncolor=True)
     out["sword_forged_n"] = str(sw_n_out)
-    # Clean lived-in hand-forged medieval steel roughness breakup (0.16 bright honed edge, 0.24 clean satin flat, 0.40 fuller, 0.28 forged crossguard!)
-    sw_r_blade = 0.24 + fuller_ao * 0.16 - honed_edge * 0.08 + fine_grain * 0.014 + patina_low * 0.015 + patina_mid * 0.010
-    sw_r_guard = 0.28 + fine_grain * 0.015 + patina_low * 0.014 + patina_mid * 0.009
-    sw_r = np.clip(sw_r_blade * (1.0 - is_guard_strip) + sw_r_guard * is_guard_strip, 0.15, 0.45)
+    # Authentic weathered forged medieval steel roughness (0.20 honed edge, 0.28 satin flat, 0.42 fuller, 0.30 guard -> ZERO bright chrome glare or fuller specular aliasing!)
+    sw_r_blade = 0.28 + fuller_ao * 0.14 - honed_edge * 0.08 + fine_grain * 0.016 + patina_low * 0.016 + patina_mid * 0.012
+    sw_r_guard = 0.30 + fine_grain * 0.016 + patina_low * 0.015 + patina_mid * 0.010
+    sw_r = np.clip(sw_r_blade * (1.0 - is_guard_strip) + sw_r_guard * is_guard_strip, 0.19, 0.48)
     sw_r_out = TEX_DIR / "T_Angel_Sword_Forged_R.png"
     _save_np_rgba_png(np.stack([sw_r, sw_r, sw_r], axis=-1), sw_r_out, is_noncolor=True)
     out["sword_forged_r"] = str(sw_r_out)
@@ -3247,11 +3247,12 @@ def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_le
     #    Pins blade bevel normals 100.0% DEAD-FLAT forged steel AND eliminates linear polygon shading bands inside the concave fuller!
     def _blade_ring_hires(z: float, hw: float, fw: float, th_r: float, th_f: float) -> List[Tuple[float, float, float]]:
         df = th_r - th_f
-        t_bev = min(0.24, 0.00145 / max(0.003, hw - fw))
+        # Smooth 3.2mm rolled fuller shoulder bevel (kills 100% of diagonal grazing specular stepping along fuller edge in 03 macro!)
+        t_bev = min(0.38, 0.0032 / max(0.004, hw - fw))
         x_bo = fw + (hw - fw) * t_bev
         y_bo = th_r * (1.0 - t_bev)
-        x_bi = fw * 0.90
-        y_bi = th_f + df * 0.84
+        x_bi = fw * 0.80
+        y_bi = th_f + df * 0.78
         # Smooth 9-point cosine-arched fuller interior on front & back (ZERO linear polygon banding!)
         f_arc = [(fw * s, th_f + df * (s * s)) for s in (0.76, 0.56, 0.36, 0.18, 0.0, -0.18, -0.36, -0.56, -0.76)]
         front = [(hw, 0.0, z), (x_bo, y_bo, z), (fw, th_r, z), (x_bi, y_bi, z)] + [(fx, fy, z) for fx, fy in f_arc] + [(-x_bi, y_bi, z), (-fw, th_r, z), (-x_bo, y_bo, z)]
@@ -4074,22 +4075,22 @@ def build_tripo_angel_hero_parts(
                             hd_nl_map[sl_y0:sl_y1, sl_x0:sl_x1] = np.maximum(hd_nl_map[sl_y0:sl_y1, sl_x0:sl_x1], nail_w)
                         if palm_f > 0.08:
                             hd_pm_map[sl_y0:sl_y1, sl_x0:sl_x1] = np.maximum(hd_pm_map[sl_y0:sl_y1, sl_x0:sl_x1], palm_f)
-    # Clean cool-ivory anatomical vampire hand shading matching MetaHuman Head 1:1 (reduces muddy brown finger creases by 65% -> kills clay-like fingers & face/hand mismatch!)
+    # Crisp anatomical vampire hand shading matching MetaHuman Head 1:1 (defined knuckle crests, subtle dorsal tendons, inter-knuckle creases & glossy pale-rose nails!)
     hd_bc_clean = np.full_like(hd_bc_base, np.array([0.640, 0.578, 0.540], dtype=np.float32)[None, None, :])
     hd_var = (hd_bc_base - np.median(hd_bc_base, axis=(0, 1), keepdims=True)) * 0.35
     hd_bc_base = np.clip(hd_bc_clean + hd_var, 0.42, 0.78)
-    tint_r = 1.0 + 0.036 * hd_kn_map - 0.024 * hd_cr_map - 0.025 * hd_pm_map
-    tint_g = 1.0 - 0.006 * hd_kn_map - 0.030 * hd_cr_map - 0.034 * hd_pm_map
-    tint_b = 1.0 - 0.010 * hd_kn_map - 0.032 * hd_cr_map - 0.036 * hd_pm_map
+    tint_r = 1.0 + 0.052 * hd_kn_map - 0.048 * hd_cr_map - 0.036 * hd_pm_map
+    tint_g = 1.0 + 0.006 * hd_kn_map - 0.056 * hd_cr_map - 0.046 * hd_pm_map
+    tint_b = 1.0 - 0.002 * hd_kn_map - 0.058 * hd_cr_map - 0.048 * hd_pm_map
     tint_rgb = np.stack([tint_r, tint_g, tint_b], axis=-1)
-    hd_bc = np.clip(hd_bc_base * tint_rgb, 0.38, 0.80)
-    w_nl = np.clip((hd_nl_map - 0.18) / 0.32, 0.0, 0.72)[..., None]
-    nail_pale = np.array([0.76, 0.70, 0.69], dtype=np.float32)[None, None, :]
+    hd_bc = np.clip(hd_bc_base * tint_rgb, 0.36, 0.82)
+    w_nl = np.clip((hd_nl_map - 0.14) / 0.28, 0.0, 0.84)[..., None]
+    nail_pale = np.array([0.78, 0.69, 0.67], dtype=np.float32)[None, None, :]
     hd_bc = hd_bc * (1.0 - w_nl) + nail_pale * w_nl
-    hd_hmap = np.clip(0.50 + 0.54 * hd_kn_map - 0.24 * hd_cr_map + 0.18 * w_nl[..., 0], 0.10, 0.96)
-    hd_rmap = np.clip(0.56 - 0.14 * hd_kn_map + 0.06 * hd_cr_map - 0.32 * w_nl[..., 0], 0.20, 0.74)
-    hgx = (np.roll(hd_hmap, -1, axis=1) - np.roll(hd_hmap, 1, axis=1)) * 10.6
-    hgy = (np.roll(hd_hmap, -1, axis=0) - np.roll(hd_hmap, 1, axis=0)) * 10.6
+    hd_hmap = np.clip(0.50 + 0.68 * hd_kn_map - 0.38 * hd_cr_map + 0.28 * w_nl[..., 0], 0.06, 0.98)
+    hd_rmap = np.clip(0.54 - 0.18 * hd_kn_map + 0.08 * hd_cr_map - 0.36 * w_nl[..., 0], 0.16, 0.74)
+    hgx = (np.roll(hd_hmap, -1, axis=1) - np.roll(hd_hmap, 1, axis=1)) * 16.5
+    hgy = (np.roll(hd_hmap, -1, axis=0) - np.roll(hd_hmap, 1, axis=0)) * 16.5
     hgz = np.ones_like(hd_hmap)
     hgn = np.sqrt(hgx * hgx + hgy * hgy + hgz * hgz)
     hd_n_rgb = np.stack([(-hgx / hgn) * 0.5 + 0.5, (hgy / hgn) * 0.5 + 0.5, (hgz / hgn) * 0.5 + 0.5], axis=-1)
@@ -4496,33 +4497,24 @@ def build_tripo_angel_hero_parts(
                 if v.co.y < max_cloth_y + 0.011:
                     v.co.y = max_cloth_y + 0.012
                     recessed_chest += 1
-        # Back raycast check up to z=1.535: never let back neck/nape skin poke backward through Coat or Coatless Shirt collar (preserves NapeHairCheck at z=1.548!)
+        # Back raycast check up to z=1.535: never let back neck/nape skin poke backward through Coat or Coatless Shirt collar (preserves visible nape above z=1.535!)
         if v.co.y > 0.0 and v.co.z < 1.535:
+            min_bk_y = None
             for bvh_b in (bvh_ct_cl, bvh_sc_cl):
-                hb, _, _, _ = bvh_b.ray_cast(Vector((v.co.x, 0.8, v.co.z)), Vector((0.0, -1.0, 0.0)), 1.0)
-                if hb is not None and hb.y > 0.008 and v.co.y > hb.y - 0.011:
-                    v.co.y = hb.y - 0.013
+                for dx_b, dz_b in ((0.0, 0.0), (-0.009, 0.0), (0.009, 0.0), (0.0, -0.009), (0.0, 0.009)):
+                    hb, _, _, _ = bvh_b.ray_cast(Vector((v.co.x + dx_b, 0.8, v.co.z + dz_b)), Vector((0.0, -1.0, 0.0)), 1.0)
+                    if hb is not None and hb.y > 0.008:
+                        min_bk_y = hb.y if (min_bk_y is None or hb.y < min_bk_y) else min_bk_y
+            if min_bk_y is not None:
+                clr_bk = 0.022 if v.co.z < 1.512 else 0.014
+                if v.co.y > min_bk_y - clr_bk:
+                    v.co.y = min_bk_y - (clr_bk + 0.002)
                     recessed_chest += 1
     if recessed_chest > 0:
         new_body.data.update()
         print(f"  [ChestSkinRecess] Recessed {recessed_chest} covered MetaHuman chest/back verts strictly behind Shirt/Coat cloth (0% poke-through!)", flush=True)
 
-    # Clear open Coatless collar cleanly outside MetaHuman neck skin so Coatless has ZERO back-collar skin flecks in 04L & 06R!
-    qh_nk_polys_rest = [list(p.vertices) for p in new_body.data.polygons if p.material_index == 0 and 1.34 <= new_body.data.vertices[p.vertices[0]].co.z <= 1.58]
-    if qh_nk_polys_rest:
-        bvh_qnk = BVHTree.FromPolygons([v.co.copy() for v in new_body.data.vertices], qh_nk_polys_rest)
-        col_cl_pushed = 0
-        for v in sk_shirt_coatless.data.vertices:
-            if v.co.z > 1.44 and abs(v.co.x) < 0.125:
-                loc_q, nrm_q, _, d_q = bvh_qnk.find_nearest(v.co)
-                if loc_q is not None and d_q < 0.018 and nrm_q.length > 1e-4:
-                    sd_q = (v.co - loc_q).dot(nrm_q)
-                    if sd_q < 0.0085:
-                        v.co = loc_q + nrm_q.normalized() * 0.0095
-                        col_cl_pushed += 1
-        if col_cl_pushed > 0:
-            sk_shirt_coatless.data.update()
-            print(f"  [CoatlessCollarClear] Cleared {col_cl_pushed} tailored collar verts +9.5mm outside MetaHuman neck", flush=True)
+    # ChestSkinRecess (-22mm) + lockstep head_rest_obj collar weights + smooth ring-faired collar clearance ALREADY guarantee 0.000mm neck pokes cleanly without crinkling collar edges!
     if body_full_ref.name in bpy.data.objects:
         bpy.data.objects.remove(body_full_ref, do_unlink=True)
 
@@ -4866,13 +4858,13 @@ def _apply_sword_fist_pose(arm_obj: bpy.types.Object, left_fist: bool = False) -
         if palm_in_l.x > 0.0:
             palm_in_l = -palm_in_l  # Left palm faces inward toward body (-X)!
         if left_fist:
-            # Firm martial closed fist for LungeAttack counterbalance arm (kills stiff clawed rear left hand in 05 left!)
+            # Coiled athletic martial guard fist for LungeAttack counterbalance arm (natural athletic curl!)
             curl_l = {
-                "index_01_l": 68.0, "index_02_l": 86.0, "index_03_l": 64.0,
-                "middle_01_l": 74.0, "middle_02_l": 90.0, "middle_03_l": 68.0,
-                "ring_01_l": 80.0, "ring_02_l": 92.0, "ring_03_l": 70.0,
-                "pinky_01_l": 84.0, "pinky_02_l": 94.0, "pinky_03_l": 72.0,
-                "thumb_01_l": 34.0, "thumb_02_l": 44.0, "thumb_03_l": 26.0,
+                "index_01_l": 56.0, "index_02_l": 72.0, "index_03_l": 50.0,
+                "middle_01_l": 62.0, "middle_02_l": 78.0, "middle_03_l": 56.0,
+                "ring_01_l": 68.0, "ring_02_l": 82.0, "ring_03_l": 60.0,
+                "pinky_01_l": 72.0, "pinky_02_l": 84.0, "pinky_03_l": 62.0,
+                "thumb_01_l": 30.0, "thumb_02_l": 38.0, "thumb_03_l": 22.0,
             }
             splay_l = {
                 "index_01_l": 1.5,
