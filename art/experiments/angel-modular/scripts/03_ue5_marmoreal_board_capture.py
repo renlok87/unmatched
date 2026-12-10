@@ -88,6 +88,14 @@ def main():
     board_a.set_actor_scale3d(u.Vector(8.91333, 5.77333, 1.0))
     board_a.static_mesh_component.set_material(0, mi_marm)
     board_a.static_mesh_component.set_cast_shadow(False)
+    # CRITICAL ROOT-CAUSE FIX (P0 #4 Marmoreal Directional Cast Shadows):
+    # Isolate board_a to Lighting Channel 1 ONLY so the 5 non-shadow-casting character sculpting lights (Channel 0)
+    # NEVER wash out `key`'s REAL true-silhouette directional cast shadows across the Marmoreal board tiles!
+    try:
+        lc_board = u.LightingChannels(b_channel0=False, b_channel1=True, b_channel2=False)
+        board_a.static_mesh_component.set_editor_property("lighting_channels", lc_board)
+    except Exception as _e_lc:
+        mcu.log(TAG, f"WARN board lighting_channels fallback: {_e_lc}")
 
     tray_a = u.EditorLevelLibrary.spawn_actor_from_class(
         u.StaticMeshActor, u.Vector(0.0, 0.0, -50.4), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
@@ -101,80 +109,92 @@ def main():
         if isinstance(a, (u.DirectionalLight, u.SkyLight, u.PointLight, u.RectLight, u.PostProcessVolume)):
             a.destroy_actor()
 
-    # Balanced sculpted tabletop directional key (4.60 -> crisp shadow maps + sculpted pale faces with ZERO ghostly blow-out!)
+    def _set_light_channels(lt_comp, c0: bool, c1: bool):
+        try:
+            lt_comp.set_editor_property("lighting_channels", u.LightingChannels(b_channel0=c0, b_channel1=c1, b_channel2=False))
+        except Exception as _e_l:
+            mcu.log(TAG, f"WARN light channel set: {_e_l}")
+
+    # Crisp tabletop directional key casting REAL true-silhouette figure + sword + plinth shadows onto Channel-1 Marmoreal board (pitch=-34 -> strong legible cast shadow length!)
     key = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-38.0, yaw=-138.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-34.0, yaw=-134.0, roll=0.0)
     )
-    key.light_component.set_editor_property("intensity", 4.60)
+    key.light_component.set_editor_property("intensity", 5.20)
     key.light_component.set_editor_property("light_color", u.Color(255, 248, 240, 255))
     key.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     key.light_component.set_editor_property("cast_shadows", True)
+    _set_light_channels(key.light_component, True, True)
     try:
         key.light_component.set_editor_property("dynamic_shadow_distance_movable_light", 2200.0)
         key.light_component.set_editor_property("dynamic_shadow_cascades", 4)
-        key.light_component.set_editor_property("contact_shadow_length", 0.16)
-        key.light_component.set_editor_property("shadow_bias", 0.14)
+        key.light_component.set_editor_property("contact_shadow_length", 0.22)
+        key.light_component.set_editor_property("shadow_bias", 0.06)
+        key.light_component.set_editor_property("shadow_slope_bias", 0.10)
     except Exception:
         pass
 
-    # Balanced cool tabletop front fill (1.35 -> clean facial & Angelus Crimson readability!)
+    # Hero-only (Channel 0) front fill & upward face bounce cleanly illuminating ALL 5 faces at 55-deg WITHOUT washing out board shadows!
     fill_front = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-18.0, yaw=-116.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-12.0, yaw=-104.0, roll=0.0)
     )
-    fill_front.light_component.set_editor_property("intensity", 1.35)
-    fill_front.light_component.set_editor_property("light_color", u.Color(238, 244, 255, 255))
+    fill_front.light_component.set_editor_property("intensity", 1.72)
+    fill_front.light_component.set_editor_property("light_color", u.Color(240, 245, 255, 255))
     fill_front.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     fill_front.light_component.set_editor_property("cast_shadows", False)
+    _set_light_channels(fill_front.light_component, True, False)
 
-    # Balanced tabletop upward bounce fill (0.88) cleanly lifting eyes out of 55-deg brow shadow without blowing out foreheads!
+    # Strong hero-only (Channel 0) upward bounce fill (1.42) lifting Classic, Coatless & Crimson eyes/faces cleanly out of 55-deg brow shadow!
     up_fill = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 200), u.Rotator(pitch=22.0, yaw=-110.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 200), u.Rotator(pitch=20.0, yaw=-102.0, roll=0.0)
     )
     up_fill.set_actor_label("Board_UpwardFaceFill")
-    up_fill.light_component.set_editor_property("intensity", 0.88)
-    up_fill.light_component.set_editor_property("light_color", u.Color(246, 243, 240, 255))
+    up_fill.light_component.set_editor_property("intensity", 1.42)
+    up_fill.light_component.set_editor_property("light_color", u.Color(248, 244, 240, 255))
     up_fill.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     up_fill.light_component.set_editor_property("cast_shadows", False)
+    _set_light_channels(up_fill.light_component, True, False)
 
     sky = u.EditorLevelLibrary.spawn_actor_from_class(u.SkyLight, u.Vector(0, 0, 400), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0))
     cube_ib = u.load_asset("/Engine/EditorMaterials/AssetViewer/EpicQuadPanorama_CC+EV1")
     if cube_ib is not None:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_SPECIFIED_CUBEMAP)
         sky.light_component.set_editor_property("cubemap", cube_ib)
-        sky.light_component.set_editor_property("intensity", 1.68)
+        sky.light_component.set_editor_property("intensity", 0.88)
     else:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_CAPTURED_SCENE)
-        sky.light_component.set_editor_property("intensity", 1.68)
+        sky.light_component.set_editor_property("intensity", 0.88)
     sky.light_component.set_editor_property("real_time_capture", False)
 
-    # Dedicated forged-steel specular catchlight so ALL 5 upright & lunging broadswords gleam brushed silver at 55-deg!
+    # Hero-only (Channel 0) forged-steel catchlight + dual rims sculpting miniatures cleanly without washing out board cast shadows!
     glint = u.EditorLevelLibrary.spawn_actor_from_class(
         u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-20.0, yaw=-155.0, roll=0.0)
     )
     glint.set_actor_label("Board_SwordSteelGlint")
-    glint.light_component.set_editor_property("intensity", 1.85)
+    glint.light_component.set_editor_property("intensity", 1.95)
     glint.light_component.set_editor_property("light_color", u.Color(238, 244, 255, 255))
     glint.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     glint.light_component.set_editor_property("cast_shadows", False)
+    _set_light_channels(glint.light_component, True, False)
 
-    # Dual strong cool-blue + warm-silver grazing tabletop rims separating dark coats, dark trousers & basalt plinths crisply off dark Marmoreal borders!
     rim = u.EditorLevelLibrary.spawn_actor_from_class(
         u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-22.0, yaw=52.0, roll=0.0)
     )
     rim.set_actor_label("Board_CoolRim")
-    rim.light_component.set_editor_property("intensity", 5.40)
+    rim.light_component.set_editor_property("intensity", 5.20)
     rim.light_component.set_editor_property("light_color", u.Color(216, 234, 255, 255))
     rim.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     rim.light_component.set_editor_property("cast_shadows", False)
+    _set_light_channels(rim.light_component, True, False)
 
     rim_w = u.EditorLevelLibrary.spawn_actor_from_class(
         u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-24.0, yaw=-44.0, roll=0.0)
     )
     rim_w.set_actor_label("Board_WarmRim")
-    rim_w.light_component.set_editor_property("intensity", 2.65)
+    rim_w.light_component.set_editor_property("intensity", 2.60)
     rim_w.light_component.set_editor_property("light_color", u.Color(255, 238, 224, 255))
     rim_w.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     rim_w.light_component.set_editor_property("cast_shadows", False)
+    _set_light_channels(rim_w.light_component, True, False)
 
     ppv = u.EditorLevelLibrary.spawn_actor_from_class(u.PostProcessVolume, u.Vector(0, 0, 100), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0))
     ppv.set_editor_property("unbound", True)
@@ -273,24 +293,25 @@ def main():
                 em_a.static_mesh_component.set_material(0, mi_embers)
             em_a.static_mesh_component.set_cast_shadow(False)
             grp.append(em_a)
-        # Guaranteed-visible BLEND_TRANSLUCENT contact AO ring (0.96 scale) + unmistakable directional cast shadow grounding EVERY miniature onto Marmoreal!
+        # Guaranteed-visible BLEND_TRANSLUCENT tight contact AO ring (0.98 scale) grounding EVERY plinth edge onto Marmoreal!
+        # Real true-silhouette directional cast shadows from `key` (Channel 0+1) project cleanly across the Channel-1 Marmoreal board tiles!
         sh_a = u.EditorLevelLibrary.spawn_actor_from_class(
             u.StaticMeshActor, u.Vector(xy[0], xy[1], 0.24), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
         )
         sh_a.set_actor_label(f"{label}_SoftAOShadow")
         sh_a.static_mesh_component.set_static_mesh(plane_sm)
-        sh_a.set_actor_scale3d(u.Vector(0.96, 0.96, 1.0))
+        sh_a.set_actor_scale3d(u.Vector(0.98, 0.98, 1.0))
         sh_a.static_mesh_component.set_material(0, mat_soft_shadow)
         sh_a.static_mesh_component.set_cast_shadow(False)
         grp.append(sh_a)
         if mat_dir_shadow is not None:
-            # Directional shadow stretching clearly along key light vector (yaw=-138 deg -> cast toward (-X, -Y) cleanly visible beside every plinth!)
+            # Subtle soft directional penumbra reinforcement aligned 1:1 with `key` light cast vector (-X, -Y) right next to plinth base!
             ds_a = u.EditorLevelLibrary.spawn_actor_from_class(
-                u.StaticMeshActor, u.Vector(xy[0] - 26.0, xy[1] - 22.0, 0.20), u.Rotator(pitch=0.0, yaw=-48.0, roll=0.0)
+                u.StaticMeshActor, u.Vector(xy[0] - 24.0, xy[1] - 24.0, 0.18), u.Rotator(pitch=0.0, yaw=-45.0, roll=0.0)
             )
             ds_a.set_actor_label(f"{label}_DirCastShadow")
             ds_a.static_mesh_component.set_static_mesh(plane_sm)
-            ds_a.set_actor_scale3d(u.Vector(0.68, 1.42, 1.0))
+            ds_a.set_actor_scale3d(u.Vector(0.62, 1.18, 1.0))
             ds_a.static_mesh_component.set_material(0, mat_dir_shadow)
             ds_a.static_mesh_component.set_cast_shadow(False)
             grp.append(ds_a)

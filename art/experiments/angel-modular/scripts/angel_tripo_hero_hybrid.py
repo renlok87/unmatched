@@ -186,24 +186,25 @@ def synthesize_oxblood_crimson_leather(src_bc: Path, dst_bc: Path) -> str:
     p25 = float(np.percentile(lum[lum > 0.03], 25)) if int((lum > 0.03).sum()) > 100 else 0.110
     p96 = float(np.percentile(lum[lum > 0.03], 96)) if int((lum > 0.03).sum()) > 100 else 0.34
     span = max(0.12, p96 - p5)
-    d = np.clip((lum - p5) / span, 0.08, 1.25)
+    # Balanced dynamic range compression (0.24..1.05 -> rich uniform dyed oxblood leather without blotchy cherry upper patches or crushed black lower folds!)
+    d = np.power(np.clip((lum - p5) / span, 0.22, 1.05), 0.72)
 
-    # Strong dark gunmetal-pewter hardware contrast on buttons/snaps, seam piping, stitch borders, strap ridges & deep recesses!
+    # Restrained dark gunmetal-pewter contrast strictly on seam piping & deep crevices (capped at 0.56 -> rich oxblood folds NEVER crush to black!)
     w_crevice = np.clip((p25 - lum) / max(0.03, p25 - p5 * 0.55), 0.0, 1.0)
-    w_edge_trim = np.clip((grad - 0.011) / 0.032, 0.0, 1.0) * 0.88
-    w_hw_dark = np.clip((0.125 - lum) / 0.055, 0.0, 1.0)
-    w_dark_trim = np.clip(np.maximum(np.maximum(w_crevice * 0.90, w_edge_trim), w_hw_dark * 0.96), 0.0, 0.97)
-    w_ridge = np.clip((d - 0.65) / 0.45, 0.0, 1.0)
+    w_edge_trim = np.clip((grad - 0.012) / 0.035, 0.0, 1.0) * 0.62
+    w_hw_dark = np.clip((0.105 - lum) / 0.048, 0.0, 1.0)
+    w_dark_trim = np.clip(np.maximum(np.maximum(w_crevice * 0.54, w_edge_trim), w_hw_dark * 0.65), 0.0, 0.64)
+    w_ridge = np.clip((d - 0.72) / 0.32, 0.0, 1.0)
 
-    # Rich weathered dried-blood / aged oxblood-garnet distressed leather panels (deep vampire collector tone, NEVER flat bright red!)
-    r_ox = np.clip(0.118 + 0.335 * np.power(d, 0.90) + 0.055 * w_ridge, 0.0, 0.50)
-    g_ox = np.clip(0.018 + 0.056 * np.power(d, 1.08) + 0.024 * w_ridge, 0.0, 0.11)
-    b_ox = np.clip(0.022 + 0.058 * np.power(d, 1.12) + 0.020 * w_ridge, 0.0, 0.11)
-    # Neutral dark horn / gunmetal-pewter hardware & seam piping (ZERO red-dyed coat buttons!)
-    c_blk = np.clip(0.052 + 0.088 * d, 0.040, 0.16)
-    r = r_ox * (1.0 - w_dark_trim * 0.90) + (c_blk * 0.98) * (w_dark_trim * 0.90)
-    g = g_ox * (1.0 - w_dark_trim * 0.90) + (c_blk * 0.96) * (w_dark_trim * 0.90)
-    b = b_ox * (1.0 - w_dark_trim * 0.90) + (c_blk * 1.04) * (w_dark_trim * 0.90)
+    # Rich uniform dyed aged oxblood-burgundy leather panels (restrained saturation, consistent luminance from chest to lower skirts!)
+    r_ox = np.clip(0.145 + 0.195 * d + 0.032 * w_ridge, 0.10, 0.36)
+    g_ox = np.clip(0.034 + 0.044 * d + 0.014 * w_ridge, 0.022, 0.092)
+    b_ox = np.clip(0.036 + 0.046 * d + 0.014 * w_ridge, 0.024, 0.096)
+    # Deep burgundy-charcoal crevice & seam piping (harmonious with oxblood leather, ZERO pitch-black lower-skirt crushing!)
+    c_blk = np.clip(0.068 + 0.072 * d, 0.058, 0.155)
+    r = r_ox * (1.0 - w_dark_trim * 0.62) + (c_blk * 1.18) * (w_dark_trim * 0.62)
+    g = g_ox * (1.0 - w_dark_trim * 0.62) + (c_blk * 0.68) * (w_dark_trim * 0.62)
+    b = b_ox * (1.0 - w_dark_trim * 0.62) + (c_blk * 0.72) * (w_dark_trim * 0.62)
     out = np.stack([r, g, b], axis=-1).astype(np.float32)
     _save_np_rgba_png(out, dst_bc, is_noncolor=False)
     return str(dst_bc)
@@ -809,10 +810,15 @@ def build_tripo_coat(
         if p.y > 0.042 and abs(p.x) < 0.095 and p.z > 1.525:
             w_bc = _smoothstep(0.042, 0.075, p.y) * (1.0 - _smoothstep(0.045, 0.095, abs(p.x))) * _smoothstep(1.525, 1.575, p.z)
             v.co.z -= 0.0155 * w_bc
-        # Hug upper flaring stand-up coat collar wings sleekly inward (-12% X) around jawline matching angel-front.png (kills overly wide flared collar & hides side-neck gap in 03!)
-        if p.z > 1.465 and 0.078 < abs(p.x) < 0.170 and p.y < 0.068:
-            w_cw = _smoothstep(1.465, 1.545, p.z) * _smoothstep(0.078, 0.112, abs(p.x)) * (1.0 - _smoothstep(0.145, 0.170, abs(p.x)))
-            v.co.x *= (1.0 - 0.125 * w_cw)
+        # Hug upper flaring stand-up coat collar wings sleekly inward (-14% X) around jawline matching angel-front.png (kills overly wide flared collar & seals side-neck cavity in 03!)
+        if p.z > 1.465 and 0.074 < abs(p.x) < 0.170 and p.y < 0.068:
+            w_cw = _smoothstep(1.465, 1.545, p.z) * _smoothstep(0.074, 0.108, abs(p.x)) * (1.0 - _smoothstep(0.145, 0.170, abs(p.x)))
+            v.co.x *= (1.0 - 0.140 * w_cw)
+        # Gently relax coat collar left-rear jaw pinch (04R ~69.5% X, 22.5% Y) slightly outward so collar flows cleanly off rear left jaw!
+        if p.x > 0.052 and p.y > 0.020 and p.z > 1.500:
+            w_rp = _smoothstep(0.052, 0.082, p.x) * _smoothstep(0.020, 0.055, p.y) * _smoothstep(1.500, 1.548, p.z)
+            v.co.x += 0.0045 * w_rp
+            v.co.y += 0.0030 * w_rp
     chest_c0 = [
         v for v in bm_c0.verts
         if (not v.is_boundary)
@@ -849,6 +855,36 @@ def build_tripo_coat(
                 for v, np_v in sl_u:
                     v.co = np_v
         bm_sl.normal_update()
+        # Add a snug recessed dark-leather inner sleeve lining baffle inside right coat cuff (p6) hugging around wrist -> KILLS hollow black tunnel gap in 03 (~28-31% X, 80-83% Y)!
+        if o_sl is p6:
+            uv_sl = bm_sl.loops.layers.uv.active
+            wr_r_s = pose_info["pose_bone_heads"]["hand_r"]
+            el_r_s = pose_info["pose_bone_heads"]["lowerarm_r"]
+            seg_r = (wr_r_s - el_r_s).normalized()
+            u_r = seg_r.cross(Vector((0.0, 0.0, 1.0)))
+            if u_r.length < 1e-4:
+                u_r = Vector((0.0, 1.0, 0.0))
+            u_r.normalize()
+            v_r = seg_r.cross(u_r).normalized()
+            n_br = 24
+            # Recessed 18mm inside cuff mouth, tapering from 4.6cm outer cuff wall cleanly down to 2.7cm snug around wrist bone!
+            r_rings_b = []
+            for d_in, rad_b in ((-0.018, 0.047), (-0.028, 0.036), (-0.044, 0.025)):
+                ctr_b = wr_r_s + seg_r * d_in
+                r_rings_b.append([bm_sl.verts.new(ctr_b + (u_r * math.cos(2.0 * math.pi * k / n_br) + v_r * math.sin(2.0 * math.pi * k / n_br)) * rad_b) for k in range(n_br)])
+            for ri_b in range(len(r_rings_b) - 1):
+                ra_b, rb_b = r_rings_b[ri_b], r_rings_b[ri_b + 1]
+                for k in range(n_br):
+                    kn = (k + 1) % n_br
+                    try:
+                        fb = bm_sl.faces.new((ra_b[k], ra_b[kn], rb_b[kn], rb_b[k]))
+                        fb.smooth = True
+                        if uv_sl is not None:
+                            for lp_b in fb.loops:
+                                lp_b[uv_sl].uv = (0.04, 0.04)
+                    except ValueError:
+                        pass
+            bm_sl.normal_update()
         bm_sl.to_mesh(o_sl.data)
         bm_sl.free()
         o_sl.data.update()
@@ -1516,12 +1552,13 @@ def build_classic_shirt_front_only(
     loose9 = [v for v in bm9.verts if not v.link_faces]
     if loose9:
         bmesh.ops.delete(bm9, geom=loose9, context="VERTS")
-    # Gently widen upper outer collar wings (+9mm outward on -X/+X behind popped coat lapels) so ZERO black vertical slit ever opens between neck, shirt collar & coat collar!
+    # Widen & raise upper outer shirt collar stands (+14mm outward in +-X & +12mm higher up to z=1.555 behind upturned coat collar!)
     for v in bm9.verts:
-        if v.co.z > 1.430 and 0.042 < abs(v.co.x) < 0.130 and v.co.y > -0.028:
-            w_cw = _smoothstep(1.430, 1.490, v.co.z) * _smoothstep(0.042, 0.068, abs(v.co.x))
-            v.co.x += math.copysign(0.0085, v.co.x) * w_cw
-            v.co.y += 0.0045 * w_cw
+        if v.co.z > 1.430 and 0.040 < abs(v.co.x) < 0.135 and v.co.y > -0.030:
+            w_cw = _smoothstep(1.430, 1.490, v.co.z) * _smoothstep(0.040, 0.066, abs(v.co.x))
+            v.co.x += math.copysign(0.0135, v.co.x) * w_cw
+            v.co.y += 0.0065 * w_cw
+            v.co.z += 0.0120 * w_cw * _smoothstep(1.485, 1.525, v.co.z)
     # NUCLEAR-CLEAN V-neck & collar border overhaul (strictly z > 1.35 true V-neck opening ONLY — NEVER touches buttoned chest!):
     for _pass_ear in range(3):
         bm9.edges.ensure_lookup_table()
@@ -1767,6 +1804,40 @@ def build_classic_shirt_front_only(
                             if uv_fb is not None:
                                 lp_e[uv9_b].uv = uv_fb
 
+        # Watertight 3.5mm SOLID 2-sided dark-charcoal inner collar backing gussets (strictly tucked inside upturned coat collar |x|<=0.090, sloped top z<=1.546 -> ZERO outer collar tab!)
+        for sgn_g in (-1.0, 1.0):
+            for y_off_g, want_ny_neg in ((0.0, True), (0.0045, False)):
+                g_cols = 4
+                g_rows = 4
+                g_grid = []
+                for ri in range(g_rows):
+                    tz = ri / float(g_rows - 1)
+                    row_g = []
+                    for ci in range(g_cols):
+                        tx = ci / float(g_cols - 1)
+                        xv = sgn_g * (0.042 + tx * 0.048)
+                        z_top_g = 1.548 - 0.022 * tx
+                        zv = 1.432 + tz * (z_top_g - 1.432)
+                        yv = 0.016 + y_off_g + 0.014 * tx + 0.008 * tz
+                        row_g.append(bm9_btn.verts.new((xv, yv, zv)))
+                    g_grid.append(row_g)
+                for ri in range(g_rows - 1):
+                    for ci in range(g_cols - 1):
+                        vs_g = (g_grid[ri][ci], g_grid[ri][ci + 1], g_grid[ri + 1][ci + 1], g_grid[ri + 1][ci])
+                        try:
+                            fg = bm9_btn.faces.new(vs_g)
+                            fg.material_index = 0
+                            fg.smooth = True
+                            fg.normal_update()
+                            if want_ny_neg and fg.normal.y > 0.0:
+                                fg.normal_flip()
+                            elif (not want_ny_neg) and fg.normal.y < 0.0:
+                                fg.normal_flip()
+                            for lpg in fg.loops:
+                                lpg[uv9_b].uv = (0.50, 0.45)
+                        except ValueError:
+                            pass
+
         p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.024 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.36]
         # Flatten Tripo's oversized 18mm baked button bosses smoothly back to placket plane BEFORE seating sleek 10.4mm tailored dress-shirt buttons!
         btn_ctrs: List[Vector] = []
@@ -1832,12 +1903,12 @@ def build_classic_shirt_front_only(
             v_w9[vi] = {"pelvis": w_pl, "spine_01": 1.0 - w_pl}
     _assign_weights_dict(p9, arm, v_w9)
     unpose_mesh_inverse_lbs(p9, pose_info["bone_skin_mats"])
-    # Guarantee EVERY front shirt face has normal.y <= 0.08 (ZERO back-facing pitch-black shadow triangles along V-neck!)
+    # Guarantee EVERY front chest/V-neck shirt face has normal.y <= 0.08 while preserving outward +Y back collar backing faces!
     bm9_n = bmesh.new()
     bm9_n.from_mesh(p9.data)
     bm9_n.normal_update()
     for f9 in bm9_n.faces:
-        if f9.normal.y > 0.08:
+        if f9.calc_center_median().y < 0.018 and f9.normal.y > 0.08:
             f9.normal_flip()
     bm9_n.normal_update()
     bm9_n.to_mesh(p9.data)
@@ -1985,12 +2056,13 @@ def build_hybrid_shirt(
     loose9 = [v for v in bm9.verts if not v.link_faces]
     if loose9:
         bmesh.ops.delete(bm9, geom=loose9, context="VERTS")
-    # Gently widen upper outer collar wings (+9mm outward on -X/+X behind popped coat lapels) so ZERO black vertical slit ever opens between neck, shirt collar & coat collar!
+    # Widen & raise upper outer shirt collar stands (+14mm outward in +-X & +12mm higher up to z=1.555 behind upturned coat collar!)
     for v in bm9.verts:
-        if v.co.z > 1.430 and 0.042 < abs(v.co.x) < 0.130 and v.co.y > -0.028:
-            w_cw = _smoothstep(1.430, 1.490, v.co.z) * _smoothstep(0.042, 0.068, abs(v.co.x))
-            v.co.x += math.copysign(0.0085, v.co.x) * w_cw
-            v.co.y += 0.0045 * w_cw
+        if v.co.z > 1.430 and 0.040 < abs(v.co.x) < 0.135 and v.co.y > -0.030:
+            w_cw = _smoothstep(1.430, 1.490, v.co.z) * _smoothstep(0.040, 0.066, abs(v.co.x))
+            v.co.x += math.copysign(0.0135, v.co.x) * w_cw
+            v.co.y += 0.0065 * w_cw
+            v.co.z += 0.0120 * w_cw * _smoothstep(1.485, 1.525, v.co.z)
     # Clean Classic V-neck rim over chest skin (KILLS stair-stepped jagged dark collar clipping specks in 03 macro!):
     # Smooth the open front-neck boundary edge & pull it +3.5mm proud forward (-Y), then extrude a solid 3.5mm dark rolled inner collar lip!
     bm9.edges.ensure_lookup_table()
@@ -2093,6 +2165,40 @@ def build_hybrid_shirt(
                             if uv_fb is not None:
                                 lp_e[uv9_b].uv = uv_fb
 
+        # Watertight 3.5mm SOLID 2-sided dark-charcoal inner collar backing gussets (strictly tucked inside upturned coat collar |x|<=0.090, sloped top z<=1.546 -> ZERO outer collar tab!)
+        for sgn_g in (-1.0, 1.0):
+            for y_off_g, want_ny_neg in ((0.0, True), (0.0045, False)):
+                g_cols = 4
+                g_rows = 4
+                g_grid = []
+                for ri in range(g_rows):
+                    tz = ri / float(g_rows - 1)
+                    row_g = []
+                    for ci in range(g_cols):
+                        tx = ci / float(g_cols - 1)
+                        xv = sgn_g * (0.042 + tx * 0.048)
+                        z_top_g = 1.548 - 0.022 * tx
+                        zv = 1.432 + tz * (z_top_g - 1.432)
+                        yv = 0.016 + y_off_g + 0.014 * tx + 0.008 * tz
+                        row_g.append(bm9_btn.verts.new((xv, yv, zv)))
+                    g_grid.append(row_g)
+                for ri in range(g_rows - 1):
+                    for ci in range(g_cols - 1):
+                        vs_g = (g_grid[ri][ci], g_grid[ri][ci + 1], g_grid[ri + 1][ci + 1], g_grid[ri + 1][ci])
+                        try:
+                            fg = bm9_btn.faces.new(vs_g)
+                            fg.material_index = 0
+                            fg.smooth = True
+                            fg.normal_update()
+                            if want_ny_neg and fg.normal.y > 0.0:
+                                fg.normal_flip()
+                            elif (not want_ny_neg) and fg.normal.y < 0.0:
+                                fg.normal_flip()
+                            for lpg in fg.loops:
+                                lpg[uv9_b].uv = (0.50, 0.45)
+                        except ValueError:
+                            pass
+
         p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.024 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.36]
         # Flatten Tripo's oversized 18mm baked button bosses smoothly back to placket plane BEFORE seating sleek 10.4mm tailored dress-shirt buttons!
         btn_ctrs: List[Vector] = []
@@ -2158,12 +2264,12 @@ def build_hybrid_shirt(
             v_w9[vi] = {"pelvis": w_pl, "spine_01": 1.0 - w_pl}
     _assign_weights_dict(p9, arm, v_w9)
     unpose_mesh_inverse_lbs(p9, pose_info["bone_skin_mats"])
-    # Guarantee EVERY front shirt face has normal.y <= 0.08 (ZERO back-facing pitch-black shadow triangles along V-neck!)
+    # Guarantee EVERY front chest/V-neck shirt face has normal.y <= 0.08 while preserving outward +Y back collar backing faces!
     bm9_n = bmesh.new()
     bm9_n.from_mesh(p9.data)
     bm9_n.normal_update()
     for f9 in bm9_n.faces:
-        if f9.normal.y > 0.08:
+        if f9.calc_center_median().y < 0.018 and f9.normal.y > 0.08:
             f9.normal_flip()
     bm9_n.normal_update()
     bm9_n.to_mesh(p9.data)
