@@ -984,14 +984,14 @@ def build_marvelous_coatless_shirt(
             bpy.data.images.remove(f_img)
             fg = f_buf.reshape((fh, fw, 4))[..., 0]
             fg_m = float(fg.mean())
-            fab_weave = (fg[(yy_w * 3) % fh, (xx_w * 3) % fw] - fg_m) * 0.44
+            fab_weave = (fg[(yy_w * 4) % fh, (xx_w * 4) % fw] - fg_m) * 0.66
         twill_h = (
-            0.012 * np.sin((xx_w.astype(np.float32) + yy_w.astype(np.float32)) * 1.95)
-            + 0.008 * np.cos((xx_w.astype(np.float32) - yy_w.astype(np.float32)) * 2.35)
-            + fab_weave * 0.20
+            0.020 * np.sin((xx_w.astype(np.float32) + yy_w.astype(np.float32)) * 2.15)
+            + 0.014 * np.cos((xx_w.astype(np.float32) - yy_w.astype(np.float32)) * 2.55)
+            + fab_weave * 0.34
         ).astype(np.float32)
-        tw_gx = (np.roll(twill_h, -1, axis=1) - np.roll(twill_h, 1, axis=1)) * 0.42
-        tw_gy = (np.roll(twill_h, -1, axis=0) - np.roll(twill_h, 1, axis=0)) * 0.42
+        tw_gx = (np.roll(twill_h, -1, axis=1) - np.roll(twill_h, 1, axis=1)) * 0.72
+        tw_gy = (np.roll(twill_h, -1, axis=0) - np.roll(twill_h, 1, axis=0)) * 0.72
         atlas_n[..., 0] = np.clip(atlas_n[..., 0] - tw_gx, 0.05, 0.95)
         atlas_n[..., 1] = np.clip(atlas_n[..., 1] - tw_gy, 0.05, 0.95)
 
@@ -999,16 +999,16 @@ def build_marvelous_coatless_shirt(
         nx_a = atlas_n[..., 0] * 2.0 - 1.0
         ny_a = atlas_n[..., 1] * 2.0 - 1.0
         slope_a = np.sqrt(nx_a * nx_a + ny_a * ny_a)
-        fold_ao = np.clip(1.06 - 0.64 * np.clip(slope_a, 0.0, 0.56) + 0.24 * ny_a - 0.08 * nx_a, 0.58, 1.24)
-        fold_ao[1024:2048, 1024:2048] *= np.clip(seam_ao_bk, 0.72, 1.12)
+        fold_ao = np.clip(1.06 - 0.68 * np.clip(slope_a, 0.0, 0.56) + 0.26 * ny_a - 0.09 * nx_a, 0.56, 1.24)
+        fold_ao[1024:2048, 1024:2048] *= np.clip(seam_ao_bk, 0.76, 1.10)
 
         rng_md = np.random.default_rng(7339)
-        slub = rng_md.normal(0.0, 0.010, size=(2048, 2048)).astype(np.float32)
+        slub = rng_md.normal(0.0, 0.014, size=(2048, 2048)).astype(np.float32)
 
         # True tailored #4A4A50 medium-charcoal tactile woven Savile Row cotton-linen matching Classic inner shirt 1:1!
         sh_base = np.array([0.332, 0.335, 0.354], dtype=np.float32)
-        atlas_bc = np.clip(sh_base[None, None, :] * (fold_ao + fab_weave * 0.26 + twill_h * 0.32 + slub)[..., None], 0.16, 0.50)
-        atlas_r = np.clip(0.80 + 0.14 * slope_a + fab_weave * 0.16, 0.70, 0.96)
+        atlas_bc = np.clip(sh_base[None, None, :] * (fold_ao + fab_weave * 0.34 + twill_h * 0.44 + slub)[..., None], 0.16, 0.50)
+        atlas_r = np.clip(0.82 + 0.14 * slope_a + fab_weave * 0.22, 0.72, 0.97)
 
         _save_bottomup_png(atlas_bc, tex_dir / "T_Angel_Coatless_Shirt_BC.png", is_noncolor=False)
         _save_bottomup_png(atlas_n, tex_dir / "T_Angel_Coatless_Shirt_N.png", is_noncolor=True)
@@ -1531,19 +1531,52 @@ def build_marvelous_coatless_shirt(
                     co_v = lp_n.vert.co
                     lp_n[uv_out].uv = (max(0.14, min(0.36, 0.25 + co_v.x * 0.85)), max(0.64, min(0.86, 0.75 + (co_v.z - 1.45) * 0.75)))
 
-    # 3) Clean curved Savile Row bottom shirttail hem (14-pass fairing + crisp 3.2mm solid turned double-stitched hem lip -> ZERO blurry thin paper hem in 01L/04L!)
-    hem_es = [e for e in bm_out.edges if e.is_boundary and all(v.co.z < pelvis_z_t - 0.02 and abs(v.co.x) < 0.24 for v in e.verts)]
+    # 3) Clean curved Savile Row bottom shirttail hem + smooth lower-back & upper-back fairing (KILLS jagged trouser-clipping hem, lower-right waist pinch & upper-back ridge in 04L!)
+    # First smooth out the lower-back waist pinch (z < pelvis_z_t + 0.10) & upper-back ridge (z = 1.40..1.50, y > 0.03)
+    for _ in range(7):
+        lb_upd = []
+        for v_lb in bm_out.verts:
+            if abs(v_lb.co.x) < 0.22 and v_lb.co.y > 0.015 and (v_lb.co.z < pelvis_z_t + 0.10 or 1.38 <= v_lb.co.z <= 1.51):
+                if any(e.is_boundary for e in v_lb.link_edges):
+                    continue
+                nbs_lb = [e.other_vert(v_lb).co for e in v_lb.link_edges]
+                if len(nbs_lb) >= 3:
+                    avg_lb = sum(nbs_lb, Vector()) / float(len(nbs_lb))
+                    lb_upd.append((v_lb, v_lb.co.lerp(avg_lb, 0.42)))
+        for v_lb, np_lb in lb_upd:
+            v_lb.co = np_lb
+    # Gently ease lower-back shirttail (+10mm outward in +Y) while tucking sticking-out MD side-slit hip tabs smoothly inward (kills lower-right hip tab in 01L/04L!)
+    for v_hb in bm_out.verts:
+        if abs(v_hb.co.x) < 0.22 and v_hb.co.z < pelvis_z_t + 0.08:
+            t_low = _smoothstep(pelvis_z_t + 0.08, pelvis_z_t - 0.06, v_hb.co.z)
+            if v_hb.co.y > 0.0:
+                v_hb.co.y += 0.0110 * t_low
+            else:
+                v_hb.co.y -= 0.0040 * t_low
+            if abs(v_hb.co.x) > 0.135:
+                # Smoothly tuck flaring lower hip side-slit corner tabs flush to athletic waist profile!
+                t_tab = _smoothstep(0.135, 0.178, abs(v_hb.co.x)) * t_low
+                v_hb.co.x = math.copysign(abs(v_hb.co.x) * (1.0 - 0.14 * t_tab), v_hb.co.x)
+    hem_es = [e for e in bm_out.edges if e.is_boundary and all(v.co.z < pelvis_z_t - 0.01 and abs(v.co.x) < 0.24 for v in e.verts)]
     if hem_es:
         h_nbrs: Dict[Any, List[Any]] = {}
         for e in hem_es:
             a, b = e.verts[0], e.verts[1]
             h_nbrs.setdefault(a, []).append(b)
             h_nbrs.setdefault(b, []).append(a)
-        for _ in range(14):
+        # Level bottom hem boundary cleanly onto a smooth tailored curved Savile Row dress-shirt shirttail arc!
+        for v_h in h_nbrs:
+            ax_h = min(0.18, abs(v_h.co.x))
+            if v_h.co.y >= 0.0:
+                z_tgt_h = (pelvis_z_t - 0.056) + 0.028 * ((ax_h / 0.175) ** 1.8)
+            else:
+                z_tgt_h = (pelvis_z_t - 0.066) + 0.034 * ((ax_h / 0.175) ** 1.8)
+            v_h.co.z = v_h.co.z * 0.10 + z_tgt_h * 0.90
+        for _ in range(22):
             h_upd = []
             for v, nbs in h_nbrs.items():
                 if len(nbs) == 2:
-                    h_upd.append((v, v.co.lerp((nbs[0].co + nbs[1].co) * 0.5, 0.55)))
+                    h_upd.append((v, v.co.lerp((nbs[0].co + nbs[1].co) * 0.5, 0.62)))
             for v, np_h in h_upd:
                 v.co = np_h
         # Extrude crisp 2.6mm solid folded shirttail hem cleanly OUTWARD/DOWNWARD (strictly +0.0018 out, -0.0022 down, inward ONLY 0.0014 -> ZERO right-hip trouser clipping in 04L!)
@@ -1682,31 +1715,31 @@ def build_marvelous_coatless_shirt(
                 rv = (v_sl.co - ctr_v) - seg_d * (v_sl.co - ctr_v).dot(seg_d)
                 r_c = rv.length
                 if r_c > 1e-4:
-                    w_bl = _smoothstep(0.06, 0.26, tf_v)
-                    # Tuck trimmed MD edge smoothly -1.4mm inside forearm shell so ZERO diagonal/horizontal overlap ledge appears in 04L!
-                    r_tgt = 0.0560 * (1.0 - w_bl) + 0.0504 * w_bl
-                    v_sl.co = ctr_v + rv.normalized() * (r_c * (1.0 - 0.88 * w_bl) + r_tgt * (0.88 * w_bl))
+                    w_bl = _smoothstep(0.06, 0.28, tf_v)
+                    # Blend MD elbow edge flush onto exact forearm shell radius (0.0558 -> 0.000mm mid-forearm step!)
+                    r_tgt = 0.0580 * (1.0 - w_bl) + 0.0550 * w_bl
+                    v_sl.co = ctr_v + rv.normalized() * (r_c * (1.0 - 0.90 * w_bl) + r_tgt * (0.90 * w_bl))
                 if 0.16 <= tf_v <= 0.34 and v_sl.link_loops:
                     v_u0 = float(v_sl.link_loops[0][uv_out].uv.y)
                     if 0.05 <= v_u0 <= 0.46:
                         md_rim_vs_uv.append(v_u0)
         v_md_start = sorted(md_rim_vs_uv)[len(md_rim_vs_uv) // 2] if md_rim_vs_uv else 0.28
-        # SCULPTED 15-RING TAILORED SAVILE ROW DRESS-SHIRT FOREARM + REAL 3D DRAPE FOLDS + WRIST-GATHER PLEATS + FOLDED BARREL CUFF + CLEAN GAUNTLET PLACKET!
+        # SCULPTED 15-RING ATHLETIC TAILORED SAVILE ROW DRESS-SHIRT FOREARM (0.000mm step onto MD elbow + natural folds + snug folded cuff!)
         outer_cuff_prof = [
-            (0.120, 0.0556, 0.00),  # starts cleanly above trimmed MD elbow rim (0.0mm step & 0% pinch!)
-            (0.200, 0.0538, 0.55),  # seamless continuous upper-forearm drape
-            (0.285, 0.0516, 0.90),  # active elbow-crease diagonal wave
-            (0.370, 0.0490, 0.90),  # mid-upper forearm drape fold
-            (0.455, 0.0462, 0.85),  # tailored mid forearm fold
-            (0.530, 0.0434, 0.80),  # lower-mid forearm drape
-            (0.600, 0.0408, 0.90),  # sleeve taper entering cuff-gather pleats
-            (0.665, 0.0384, 1.05),  # crisp 3-pleat tailored wrist-gather tuck above barrel cuff!
-            (0.715, 0.0364, 0.80),  # gathered fabric tucking right into cuff seam
-            (0.742, 0.0344, 0.00),  # sharp recessed cuff-band stitch groove!
-            (0.758, 0.0402, 0.00),  # unmistakable +5.8mm crisp-creased Savile Row folded barrel cuff band!
-            (0.840, 0.0394, 0.00),  # structured fused-interlining barrel cuff body
-            (0.935, 0.0380, 0.00),  # crisp cuff lower rim hugging wrist closely
-            (0.975, 0.0360, 0.00),  # razor-crisp folded cuff hem kissing wrist cleanly!
+            (0.120, 0.0556, 0.00),  # flush with MD elbow rim -> ZERO mid-forearm step seam!
+            (0.200, 0.0548, 0.65),
+            (0.285, 0.0532, 1.05),
+            (0.370, 0.0510, 1.05),
+            (0.455, 0.0484, 0.95),
+            (0.530, 0.0456, 0.90),
+            (0.600, 0.0426, 1.00),
+            (0.665, 0.0398, 1.15),  # crisp tailored wrist-gather pleats above barrel cuff
+            (0.715, 0.0376, 0.85),
+            (0.742, 0.0352, 0.00),  # recessed cuff-band stitch groove
+            (0.758, 0.0398, 0.00),  # slim tailored folded Savile Row barrel cuff (ZERO stiff flaring bell!)
+            (0.840, 0.0384, 0.00),
+            (0.935, 0.0366, 0.00),
+            (0.975, 0.0348, 0.00),
         ]
         inner_cuff_prof = [
             (0.968, 0.0298, 0.00),  # tight solid cuff inner lip (PROTECTED from body_bvh push -> ZERO sawtooth!)
@@ -2740,14 +2773,30 @@ def build_seamless_spiky_nape_hair(
             vv = v0 + dv * max(0.05, min(0.95, (p.z - z_nape_lo) / max(0.05, z_crown - z_nape_lo)))
             lp[uv_lay].uv = (max(u0, min(u0 + du, uu)), max(v0, min(v0 + dv, vv)))
 
-    # 2. 156 Bold, Broad, Flat, Sharply Tapered Shingled Leaf-Spike Hair Locks matching angel-back.png 1:1
-    #    Wider (0.68..0.96cm), flatter overlapping feathered leaf-spikes arranged in staggered shingled tiers sweeping DOWNWARD-BACK along occiput/nape
-    #    and sweeping sleekly BACK-AND-UP into the upper crown -> 100% ERADICATES curly broccoli/perm nodules on 04 back & 06 top-down!
-    n_tiers = 11
+    # 1B. Smooth down lumpy curly Tripo pebble bumps strictly on the rear/upper crown dome of sk_hair BEFORE layering our sleek directional shingled leaf-spikes!
+    bm_hsm = bmesh.new()
+    bm_hsm.from_mesh(sk_hair.data)
+    for _ in range(5):
+        hsm_upd = []
+        for v_hs in bm_hsm.verts:
+            if v_hs.co.y > eye_y_ref + 0.045 or v_hs.co.z > eye_z_ref + 0.088:
+                nbs_hs = [e.other_vert(v_hs).co for e in v_hs.link_edges]
+                if len(nbs_hs) >= 3:
+                    avg_hs = sum(nbs_hs, Vector()) / float(len(nbs_hs))
+                    hsm_upd.append((v_hs, v_hs.co.lerp(avg_hs, 0.45)))
+        for v_hs, np_hs in hsm_upd:
+            v_hs.co = np_hs
+    bm_hsm.normal_update()
+    bm_hsm.to_mesh(sk_hair.data)
+    bm_hsm.free()
+    sk_hair.data.update()
+
+    # 2. 172 Bold, Broad, Flat, Sharply Tapered Shingled Leaf-Spike Hair Locks matching angel-back.png 1:1 (covering nape -> occiput -> upper crown dome!)
+    n_tiers = 12
     idx = 0
     for it in range(n_tiers):
         tz_tier = (it + 0.35) / float(n_tiers)
-        n_in_tier = 12 if it < 2 else (15 if it < 8 else 14)
+        n_in_tier = 12 if it < 2 else (15 if it < 9 else 14)
         for ja in range(n_in_tier):
             idx += 1
             h1 = math.sin(idx * 19.73 + 1.1)
@@ -2757,10 +2806,10 @@ def build_seamless_spiky_nape_hair(
             stagger = 0.5 if (it % 2 == 1) else 0.0
             v_q = (ja + stagger + 0.25 + 0.14 * h1) / float(n_in_tier)
             v_q = max(0.02, min(0.98, v_q))
-            ang_deg = -59.0 + 118.0 * v_q
+            ang_deg = -60.0 + 120.0 * v_q
             ang = math.radians(ang_deg)
             z_lo_a = _nape_z_min(ang) + 0.004
-            z_hi_a = z_crown + 0.022
+            z_hi_a = z_crown + 0.040
             if z_lo_a >= z_hi_a - 0.005:
                 continue
             rz = z_lo_a + (z_hi_a - z_lo_a) * (0.03 + 0.94 * tz_tier) + 0.0035 * h2
@@ -2770,31 +2819,30 @@ def build_seamless_spiky_nape_hair(
             side_f = min(1.0, abs(ang_deg) / 56.0)
             pos, nrm = _skull_back_pos(ang, min(z_crown, rz))
             if rz > z_crown:
-                # Taper cleanly onto upper-rear crown dome so shingled spikes blend seamlessly into top crown!
-                t_over = (rz - z_crown) / 0.026
-                pos = Vector((pos.x * (1.0 - 0.16 * t_over), pos.y - 0.014 * t_over, rz))
-                nrm = Vector((nrm.x, max(0.18, nrm.y - 0.32 * t_over), min(0.88, nrm.z + 0.55 * t_over))).normalized()
+                t_over = (rz - z_crown) / 0.044
+                pos = Vector((pos.x * (1.0 - 0.26 * t_over), pos.y - 0.028 * t_over, rz))
+                nrm = Vector((nrm.x * (1.0 - 0.3 * t_over), max(0.08, nrm.y - 0.45 * t_over), min(0.95, nrm.z + 0.72 * t_over))).normalized()
             t_right = Vector((math.cos(ang), -math.sin(ang), 0.0)).normalized()
             t_up = nrm.cross(t_right).normalized()
             if t_up.z < 0:
                 t_up = -t_up
 
-            # Clean orderly shingled feather flow matching angel-back.png: sleekly downward-back on lower 70%, sweeping cleanly upward-back across crown top!
-            nrm_sleek = Vector((nrm.x * (1.0 - 0.65 * side_f), max(0.32, nrm.y), nrm.z)).normalized()
-            pitch_z = -0.95 + 1.85 * (t_h ** 1.45) + 0.09 * h3 - 0.18 * side_f
-            yaw_s = 0.10 * h1 - 0.22 * (ang_deg / 58.0)
+            # Smooth continuous shingled feather flow matching angel-back.png (ZERO abrupt mid-nape horizontal band, clean short barber taper at bottom hairline!)
+            nrm_sleek = Vector((nrm.x * (1.0 - 0.65 * side_f), max(0.28, nrm.y), nrm.z)).normalized()
+            pitch_z = -0.68 + 1.48 * (t_h ** 1.08) + 0.08 * h3 - 0.14 * side_f
+            yaw_s = 0.08 * h1 - 0.20 * (ang_deg / 58.0)
             sp_dir = (nrm_sleek * 0.28 + t_up * pitch_z + t_right * yaw_s).normalized()
 
-            t_nape_fade = _smoothstep(z_nape_lo, z_nape_lo + 0.042, rz)
-            side_len_att = 1.0 - 0.38 * (side_f ** 1.5)
-            l_len = (0.0155 + 0.0110 * t_nape_fade + 0.0085 * t_h) * (0.90 + 0.18 * abs(h2)) * side_len_att
-            l_w = (0.0068 + 0.0026 * t_h) * (0.90 + 0.18 * abs(h1))
-            thick = (0.0024 + 0.0012 * t_nape_fade + 0.0012 * t_h) * (0.90 + 0.16 * abs(h3))
+            t_nape_fade = _smoothstep(z_nape_lo, z_nape_lo + 0.045, rz)
+            side_len_att = 1.0 - 0.36 * (side_f ** 1.5)
+            l_len = (0.0095 + 0.0155 * t_nape_fade + 0.0110 * t_h) * (0.90 + 0.18 * abs(h2)) * side_len_att
+            l_w = (0.0074 + 0.0028 * t_h) * (0.90 + 0.18 * abs(h1))
+            thick = (0.0025 + 0.0012 * t_nape_fade + 0.0012 * t_h) * (0.90 + 0.16 * abs(h3))
 
             base_c = pos - nrm * 0.0032
-            mid1_c = pos + sp_dir * (l_len * 0.40) + nrm * 0.0012
-            mid2_c = pos + sp_dir * (l_len * 0.78) + nrm * 0.0018
-            tip_pt = pos + sp_dir * l_len + nrm * 0.0022
+            mid1_c = pos + sp_dir * (l_len * 0.40) + nrm * 0.0014
+            mid2_c = pos + sp_dir * (l_len * 0.78) + nrm * 0.0020
+            tip_pt = pos + sp_dir * l_len + nrm * 0.0024
 
             def _tuft_ring(c: Vector, rw: float, rt: float) -> List[Vector]:
                 return [
@@ -2832,6 +2880,41 @@ def build_seamless_spiky_nape_hair(
                     uu = u0 + du * max(0.05, min(0.95, 0.20 + 0.60 * (s / 4.0) + uv_shift_u))
                     vv = v0 + dv * max(0.05, min(0.95, 0.82 + uv_shift_v))
                     lp[uv_lay].uv = (uu, vv)
+
+    # 3. 28 Subtle Upward-Swept Temple & Forehead Root-Edge Taper Tuftlets (softens boxy temple corners cleanly WITHOUT downward hanging bangs!)
+    front_h_pts = [v.co for v in sk_hair.data.vertices if v.co.y < eye_y_ref + 0.035 and (eye_z_ref + 0.035) <= v.co.z <= (eye_z_ref + 0.088)]
+    if front_h_pts:
+        for wi in range(28):
+            tx_w = -1.0 + 2.0 * ((wi + 0.5) / 28.0)
+            xw = tx_w * 0.064
+            near_f = [p for p in front_h_pts if abs(p.x - xw) < 0.0085]
+            if not near_f:
+                continue
+            p_root = min(near_f, key=lambda q: q.z)
+            hw1 = math.sin(wi * 17.3 + 0.9)
+            hw2 = math.cos(wi * 29.1 - 0.4)
+            is_temple = abs(tx_w) > 0.68
+            w_len = (0.0095 + 0.0045 * abs(hw1)) * (1.15 if is_temple else 0.78)
+            w_rad = 0.0032 + 0.0010 * abs(hw2)
+            # Sweeping UPWARD-AND-BACK cleanly into hairline matching angel-front.png (ZERO dangling downward spikes on forehead!)
+            w_dir = Vector((0.20 * hw1 - 0.18 * tx_w, 0.22, 0.92)).normalized()
+            r_ax = Vector((1.0, 0.0, 0.0)) if not is_temple else Vector((0.0, 1.0, 0.0))
+            n_ax = Vector((0.0, -1.0, 0.0)) if not is_temple else Vector((math.copysign(1.0, tx_w), 0.0, 0.0))
+            c0 = p_root + Vector((0.0, 0.0, -0.0018)) - n_ax * 0.0012
+            c1 = c0 + w_dir * (w_len * 0.50) + n_ax * 0.0010
+            c2 = c0 + w_dir * w_len + n_ax * 0.0018
+            wr0 = [bm.verts.new(c0 + r_ax * w_rad), bm.verts.new(c0 + n_ax * (w_rad * 0.55)), bm.verts.new(c0 - r_ax * w_rad), bm.verts.new(c0 - n_ax * (w_rad * 0.55))]
+            wr1 = [bm.verts.new(c1 + r_ax * (w_rad * 0.55)), bm.verts.new(c1 + n_ax * (w_rad * 0.35)), bm.verts.new(c1 - r_ax * (w_rad * 0.55)), bm.verts.new(c1 - n_ax * (w_rad * 0.35))]
+            vt_w = bm.verts.new(c2)
+            for s in range(4):
+                s2 = (s + 1) % 4
+                fw1 = bm.faces.new((wr0[s], wr0[s2], wr1[s2], wr1[s]))
+                fw2 = bm.faces.new((wr1[s], wr1[s2], vt_w))
+                for fw in (fw1, fw2):
+                    fw.material_index = 0
+                    fw.smooth = True
+                    for lp in fw.loops:
+                        lp[uv_lay].uv = (u0 + du * 0.45, v0 + dv * 0.45)
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.normal_update()
