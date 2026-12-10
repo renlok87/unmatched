@@ -936,8 +936,8 @@ def build_tripo_coat(
             }
         else:
             # Coat body (tripo_part_0)
-            if p.z >= nk_z - 0.01:
-                # Standing winged vampire collar tracks spine_03 + 20% neck_01
+            if p.z >= nk_z - 0.01 and abs(p.x) < 0.138:
+                # Standing winged vampire collar tracks spine_03 + 20% neck_01 (STRICTLY inside |x|<0.138 so outer shoulder caps NEVER get pulled up by neck_01 in Lunge!)
                 w_nk = 0.20 * _smoothstep(nk_z - 0.01, nk_z + 0.09, p.z)
                 v_weights[vi] = {"spine_03": 1.0 - w_nk, "neck_01": w_nk}
             elif p.z >= pel_z + 0.04:
@@ -945,16 +945,15 @@ def build_tripo_coat(
                 w_sp3 = _smoothstep(sp2_z, sp3_z + 0.04, p.z)
                 w_sp1 = 1.0 - _smoothstep(pel_z + 0.04, sp2_z + 0.04, p.z)
                 w_sp2 = max(0.0, 1.0 - w_sp3 - w_sp1)
-                # Gently blend coat outer shoulder-cap edges (near armhole) with clavicle/upperarm so coat & sleeve move as one!
+                # Smoothly weld coat outer shoulder-cap edges (near armhole) with clavicle/upperarm so coat & sleeve curve seamlessly in Lunge!
                 wd = {"spine_03": w_sp3, "spine_02": w_sp2, "spine_01": w_sp1}
-                if abs(p.x) > 0.155 and p.z > 1.24:
+                if abs(p.x) > 0.105 and p.z > 1.24:
                     is_l = p.x >= 0.0
                     suf = "l" if is_l else "r"
-                    sh = sh_l if is_l else sh_r
-                    d_arm = _smoothstep(0.155, 0.245, abs(p.x)) * _smoothstep(1.24, 1.38, p.z)
-                    w_u = 0.36 * d_arm
-                    w_cl = 0.22 * d_arm
-                    scale_s = max(0.25, 1.0 - w_u - w_cl)
+                    d_arm = _smoothstep(0.105, 0.225, abs(p.x)) * _smoothstep(1.24, 1.38, p.z)
+                    w_u = 0.48 * d_arm
+                    w_cl = 0.26 * d_arm
+                    scale_s = max(0.16, 1.0 - w_u - w_cl)
                     wd = {k: val * scale_s for k, val in wd.items()}
                     wd[f"upperarm_{suf}"] = w_u
                     wd[f"clavicle_{suf}"] = w_cl
@@ -1139,45 +1138,55 @@ def _restore_trousers_upper_back_pbr(
     arr_out = arr * (1.0 - w_b[..., None] * 0.92) + charcoal_rgb * (w_b[..., None] * 0.92)
     _save_np_rgba_png(np.clip(arr_out, 0.0, 1.0), bc_path, is_noncolor=False)
 
-    # Restore matte-satin pebbled Roughness (0.70..0.90 — matches lower calves 1:1, ZERO shiny vinyl glare!)
+    # Restore matte-satin pebbled Roughness (resample masks cleanly to match r_arr resolution even when R is 512x512 vs 2K BC!)
     if r_path.is_file():
         r_arr = _load_png_rgb_topdown(r_path)
-        if r_arr.shape[:2] == (h, w):
-            if l30_r_path is not None and l30_r_path.is_file():
-                lr = _load_png_rgb_topdown(l30_r_path)
-                lrh, lrw, _ = lr.shape
-                lrg = lr[(yy * 4) % lrh, (xx * 4) % lrw, 0]
-                r_tgt = np.clip(0.68 + lrg * 0.26 + 0.08 * seam_ao_map - 0.06 * crease_ao_map, 0.58, 0.95)
-            else:
-                r_tgt = np.clip(0.80 - 0.07 * crease_ao_map + 0.10 * seam_ao_map, 0.62, 0.95)
-            r_ch = r_arr[..., 1] * (1.0 - w_b * 0.94) + r_tgt * (w_b * 0.94)
-            _save_np_rgba_png(np.stack([r_ch, r_ch, r_ch], axis=-1).astype(np.float32), r_path, is_noncolor=True)
+        rh_r, rw_r = r_arr.shape[:2]
+        ry_idx = np.clip((np.linspace(0, h - 1, rh_r)).astype(np.int32), 0, h - 1)
+        rx_idx = np.clip((np.linspace(0, w - 1, rw_r)).astype(np.int32), 0, w - 1)
+        wb_r = w_b[np.ix_(ry_idx, rx_idx)]
+        seam_r = seam_ao_map[np.ix_(ry_idx, rx_idx)]
+        crease_r = crease_ao_map[np.ix_(ry_idx, rx_idx)]
+        yy_r, xx_r = np.mgrid[0:rh_r, 0:rw_r]
+        if l30_r_path is not None and l30_r_path.is_file():
+            lr = _load_png_rgb_topdown(l30_r_path)
+            lrh, lrw, _ = lr.shape
+            lrg = lr[(yy_r * 4) % lrh, (xx_r * 4) % lrw, 0]
+            r_tgt = np.clip(0.74 + lrg * 0.22 + 0.06 * seam_r - 0.06 * crease_r, 0.68, 0.95)
+        else:
+            r_tgt = np.clip(0.80 - 0.06 * crease_r + 0.08 * seam_r, 0.68, 0.95)
+        r_ch = r_arr[..., 1] * (1.0 - wb_r * 0.94) + r_tgt * (wb_r * 0.94)
+        _save_np_rgba_png(np.stack([r_ch, r_ch, r_ch], axis=-1).astype(np.float32), r_path, is_noncolor=True)
 
-    # Restore real CC0 Leather030 pebbled grain + crisp upper-thigh crease & pocket-welt Normal map!
+    # Restore subtle matte-satin CC0 Leather030 grain + smooth upper-thigh crease Normal map (seamlessly matching lower legs in 04 left!)
     if n_path.is_file():
         n_arr = _load_png_rgb_topdown(n_path)
-        if n_arr.shape[:2] == (h, w):
-            # Convert DX normal (Y-down) to GL normal (Y-up) for Leather030 detail
-            if l30_n_path is not None and l30_n_path.is_file():
-                ln = _load_png_rgb_topdown(l30_n_path)
-                lnh, lnw, _ = ln.shape
-                ln_t = ln[(yy * 4) % lnh, (xx * 4) % lnw].copy()
-                ln_t[..., 1] = 1.0 - ln_t[..., 1]  # DX -> GL
-            else:
-                ln_t = np.full((h, w, 3), [0.5, 0.5, 1.0], dtype=np.float32)
-            # Combine Leather030 grain normal with strong sculpted fold/seam height gradients
-            h_f = 0.5 + 0.28 * crease_ao_map - 0.34 * seam_ao_map
-            fgx = (np.roll(h_f, -1, axis=1) - np.roll(h_f, 1, axis=1)) * 3.2
-            fgy = (np.roll(h_f, -1, axis=0) - np.roll(h_f, 1, axis=0)) * 3.2
-            nx = (ln_t[..., 0] * 2.0 - 1.0) * 0.72 - fgx
-            ny = (ln_t[..., 1] * 2.0 - 1.0) * 0.72 + fgy
-            nz = np.maximum(0.25, ln_t[..., 2] * 2.0 - 1.0)
-            nl = np.sqrt(nx * nx + ny * ny + nz * nz)
-            synth_n = np.stack([(nx / nl) * 0.5 + 0.5, (ny / nl) * 0.5 + 0.5, (nz / nl) * 0.5 + 0.5], axis=-1).astype(np.float32)
-            n_out = np.clip(n_arr * (1.0 - w_b[..., None] * 0.94) + synth_n * (w_b[..., None] * 0.94), 0.0, 1.0)
-            _save_np_rgba_png(n_out, n_path, is_noncolor=True)
+        nh_n, nw_n = n_arr.shape[:2]
+        ny_idx = np.clip((np.linspace(0, h - 1, nh_n)).astype(np.int32), 0, h - 1)
+        nx_idx = np.clip((np.linspace(0, w - 1, nw_n)).astype(np.int32), 0, w - 1)
+        wb_n = w_b[np.ix_(ny_idx, nx_idx)]
+        seam_n = seam_ao_map[np.ix_(ny_idx, nx_idx)]
+        crease_n = crease_ao_map[np.ix_(ny_idx, nx_idx)]
+        yy_n, xx_n = np.mgrid[0:nh_n, 0:nw_n]
+        if l30_n_path is not None and l30_n_path.is_file():
+            ln = _load_png_rgb_topdown(l30_n_path)
+            lnh, lnw, _ = ln.shape
+            ln_t = ln[(yy_n * 4) % lnh, (xx_n * 4) % lnw].copy()
+            ln_t[..., 1] = 1.0 - ln_t[..., 1]  # DX -> GL
+        else:
+            ln_t = np.full((nh_n, nw_n, 3), [0.5, 0.5, 1.0], dtype=np.float32)
+        h_f = 0.5 + 0.24 * crease_n - 0.30 * seam_n
+        fgx = (np.roll(h_f, -1, axis=1) - np.roll(h_f, 1, axis=1)) * 2.8
+        fgy = (np.roll(h_f, -1, axis=0) - np.roll(h_f, 1, axis=0)) * 2.8
+        nx = (ln_t[..., 0] * 2.0 - 1.0) * 0.44 - fgx
+        ny = (ln_t[..., 1] * 2.0 - 1.0) * 0.44 + fgy
+        nz = np.maximum(0.35, ln_t[..., 2] * 2.0 - 1.0)
+        nl = np.sqrt(nx * nx + ny * ny + nz * nz)
+        synth_n = np.stack([(nx / nl) * 0.5 + 0.5, (ny / nl) * 0.5 + 0.5, (nz / nl) * 0.5 + 0.5], axis=-1).astype(np.float32)
+        n_out = np.clip(n_arr * (1.0 - wb_n[..., None] * 0.94) + synth_n * (wb_n[..., None] * 0.94), 0.0, 1.0)
+        _save_np_rgba_png(n_out, n_path, is_noncolor=True)
 
-    print(f"  [TrousersBackPBR] Restored real Leather030 BC+N+R + pocket/fold shading across {int((w_b > 0.1).sum())} upper-back px (med_leg={med_leg:.3f}) on {bc_path.name}", flush=True)
+    print(f"  [TrousersBackPBR] Restored real Leather030 BC+N({nw_n}x{nh_n})+R({rw_r}x{rh_r}) + pocket/fold shading across {int((w_b > 0.1).sum())} upper-back px (med_leg={med_leg:.3f}) on {bc_path.name}", flush=True)
 
 
 def build_tripo_trousers(
@@ -1850,9 +1859,9 @@ def build_hardsurface_sword_and_socket(
     fwd_b = (R_hr_inv @ fwd_neg_y).normalized()
     fwd_b = (fwd_b - up_b * fwd_b.dot(up_b)).normalized()
 
-    # In build_procedural_angel_broadsword, crossguard bottom is at z ~ +0.066m above origin (z=0), pommel collar at -0.062m!
-    # Seat grip 3.5mm deeper into the curled palm hollow so thumb wraps cleanly over index middle phalanx with ZERO bulbous palm gap!
-    pos_m = palm_ctr_rest + palm_in_dir * 0.0185 + finger_dir_rest * 0.009 - up_b * 0.011
+    # Seat grip cleanly in the TOP half of the elongated brown leather X-wrap grip right below the diamond crossguard
+    # so 6-7cm of crisp diagonal chestnut leather cord-wrap shines visibly BELOW Angel's pinky matching angel-front.png 1:1!
+    pos_m = palm_ctr_rest + palm_in_dir * 0.0185 + finger_dir_rest * 0.009 + up_b * 0.002
 
     sockets = {
         "Socket_HandR_Sword": {
