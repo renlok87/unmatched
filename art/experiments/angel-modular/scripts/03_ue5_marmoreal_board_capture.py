@@ -257,7 +257,7 @@ def main():
         )
         sh_a.set_actor_label(f"{label}_SoftAOShadow")
         sh_a.static_mesh_component.set_static_mesh(plane_sm)
-        sh_a.set_actor_scale3d(u.Vector(0.56, 0.56, 1.0))
+        sh_a.set_actor_scale3d(u.Vector(0.60, 0.60, 1.0))
         sh_a.static_mesh_component.set_material(0, mat_soft_shadow)
         sh_a.static_mesh_component.set_cast_shadow(False)
         grp.append(sh_a)

@@ -814,30 +814,31 @@ def build_marvelous_coatless_shirt(
 
         flat_1k = np.full((1024, 1024, 3), [0.5, 0.5, 1.0], dtype=np.float32)
         n_front = mat_norm_imgs.get("Front", flat_1k).copy()
-        # Erase old breast-pocket pentagon stitch outline cleanly from Front normal map
-        n_front[220:505, 580:765, :] = [0.5, 0.5, 1.0]
+        # Erase breast-pocket stitch imprint from Front normal map (bottom-up coords: upper chest pocket rows 440..840 + side pocket island cols 780..980!)
+        n_front[440:840, 460:780, :] = flat_1k[440:840, 460:780, :] * 0.65 + n_front[440:840, 460:780, :] * 0.35
+        n_front[:, 790:990, :] = [0.5, 0.5, 1.0]
         n_back = mat_norm_imgs.get("Back", flat_1k).copy()
         n_sll = mat_norm_imgs.get("Sleeve_Left", flat_1k).copy()
         n_slr = mat_norm_imgs.get("Sleeve_Right", flat_1k).copy()
-        # Clean bottom 22% cuff area of sleeve normals for crisp neat Savile Row barrel cuffs
-        n_sll[:220, :, :] = [0.5, 0.5, 1.0]
-        n_slr[:220, :, :] = [0.5, 0.5, 1.0]
+        # Clean bottom 28% cuff area of sleeve normals for crisp smooth Savile Row barrel cuffs
+        n_sll[:285, :, :] = [0.5, 0.5, 1.0]
+        n_slr[:285, :, :] = [0.5, 0.5, 1.0]
 
-        # Preserve authentic Marvelous Designer cloth fold normals at strong tactile fidelity (0.76x front/sleeves, 0.68x back)
-        n_front = flat_1k + (n_front - flat_1k) * 0.78
-        n_back = flat_1k + (n_back - flat_1k) * 0.68
-        n_sll = flat_1k + (n_sll - flat_1k) * 0.76
-        n_slr = flat_1k + (n_slr - flat_1k) * 0.76
+        # Preserve authentic Marvelous Designer cloth fold normals at crisp tactile fidelity
+        n_front = flat_1k + (n_front - flat_1k) * 0.88
+        n_back = flat_1k + (n_back - flat_1k) * 0.78
+        n_sll = flat_1k + (n_sll - flat_1k) * 0.82
+        n_slr = flat_1k + (n_slr - flat_1k) * 0.82
 
         # Layer crisp Savile Row back horizontal shoulder yoke double-stitch seam + twin vertical box-pleats!
         yy_b, xx_b = np.mgrid[0:1024, 0:1024].astype(np.float32)
         in_bk_x = (xx_b > 240) & (xx_b < 885)
         yoke_d = (yy_b - 268.0) / 5.0
-        yoke_ny = np.where(in_bk_x, -0.28 * yoke_d * np.exp(-0.5 * yoke_d * yoke_d), 0.0)
+        yoke_ny = np.where(in_bk_x, -0.32 * yoke_d * np.exp(-0.5 * yoke_d * yoke_d), 0.0)
         in_pl_y = np.clip((yy_b - 272.0) / 40.0, 0.0, 1.0) * np.clip((900.0 - yy_b) / 85.0, 0.0, 1.0)
         pl_l = (xx_b - 425.0) / 15.0
         pl_r = (xx_b - 705.0) / 15.0
-        pl_nx = (-0.26 * pl_l * np.exp(-0.5 * pl_l * pl_l) + 0.26 * pl_r * np.exp(-0.5 * pl_r * pl_r)) * in_pl_y
+        pl_nx = (-0.30 * pl_l * np.exp(-0.5 * pl_l * pl_l) + 0.30 * pl_r * np.exp(-0.5 * pl_r * pl_r)) * in_pl_y
         n_back[..., 0] = np.clip(n_back[..., 0] + pl_nx, 0.05, 0.95)
         n_back[..., 1] = np.clip(n_back[..., 1] + yoke_ny, 0.05, 0.95)
 
@@ -851,7 +852,7 @@ def build_marvelous_coatless_shirt(
         nx_a = atlas_n[..., 0] * 2.0 - 1.0
         ny_a = atlas_n[..., 1] * 2.0 - 1.0
         slope_a = np.sqrt(nx_a * nx_a + ny_a * ny_a)
-        fold_ao = np.clip(1.03 - 0.34 * np.clip(slope_a, 0.0, 0.45) + 0.14 * ny_a - 0.06 * nx_a, 0.74, 1.14)
+        fold_ao = np.clip(1.04 - 0.54 * np.clip(slope_a, 0.0, 0.52) + 0.20 * ny_a - 0.08 * nx_a, 0.58, 1.18)
 
         fab_weave = np.zeros((2048, 2048), dtype=np.float32)
         if fab61_r_src is not None and fab61_r_src.is_file():
@@ -863,14 +864,14 @@ def build_marvelous_coatless_shirt(
             fg = f_buf.reshape((fh, fw, 4))[..., 0]
             fg_m = float(fg.mean())
             yy_w, xx_w = np.mgrid[0:2048, 0:2048]
-            fab_weave = (fg[(yy_w * 5) % fh, (xx_w * 5) % fw] - fg_m) * 0.42
+            fab_weave = (fg[(yy_w * 5) % fh, (xx_w * 5) % fw] - fg_m) * 0.58
         rng_md = np.random.default_rng(7339)
-        slub = rng_md.normal(0.0, 0.006, size=(2048, 2048)).astype(np.float32)
+        slub = rng_md.normal(0.0, 0.008, size=(2048, 2048)).astype(np.float32)
 
-        # True tailored #4A4A50 woven charcoal cotton matching Classic Angel shirt richness & contrast 1:1!
-        sh_base = np.array([0.332, 0.332, 0.350], dtype=np.float32)
-        atlas_bc = np.clip(sh_base[None, None, :] * (fold_ao + fab_weave * 0.45 + slub)[..., None], 0.19, 0.45)
-        atlas_r = np.clip(0.84 + 0.10 * slope_a + fab_weave * 0.16, 0.74, 0.96)
+        # True tailored #4A4A50 woven charcoal poplin matching Classic Angel shirt luminance & contrast 1:1!
+        sh_base = np.array([0.292, 0.294, 0.310], dtype=np.float32)
+        atlas_bc = np.clip(sh_base[None, None, :] * (fold_ao + fab_weave * 0.58 + slub)[..., None], 0.16, 0.43)
+        atlas_r = np.clip(0.83 + 0.12 * slope_a + fab_weave * 0.18, 0.72, 0.96)
 
         _save_bottomup_png(atlas_bc, tex_dir / "T_Angel_Coatless_Shirt_BC.png", is_noncolor=False)
         _save_bottomup_png(atlas_n, tex_dir / "T_Angel_Coatless_Shirt_N.png", is_noncolor=True)
@@ -899,13 +900,13 @@ def build_marvelous_coatless_shirt(
 
     sh_l_s, wr_l_s = _sleeve_endpoints(src_sl)
     sh_r_s, wr_r_s = _sleeve_endpoints(src_sr)
-    # Exact shoulder-matched alignment: dz_torso = -0.032 keeps source shoulder seam (1.568 -> 1.536m) flush with sleeve caps
-    # & seats the NATIVE Marvelous Designer folded collar cleanly at the nape (1.518..1.565m, ZERO boxy procedural collar artifact!)
+    # Exact anatomical shoulder-matched alignment: dz_torso = -0.070 seats Coatless shoulders flush on Angel's true 1.515m shoulder line
+    # (kills hunched 1.58m football-pad shoulders so our 3D Savile Row folded collar rises cleanly to Classic's exact 1.565m height!)
     sh_y_s = 0.5 * (sh_l_s.y + sh_r_s.y)
     sh_y_t = 0.5 * (sh_l_t.y + sh_r_t.y)
-    dz_torso = -0.032
-    dy_torso = (sh_y_t - sh_y_s) + 0.010
-    sx_torso = abs(sh_l_t.x) / max(0.10, abs(sh_l_s.x)) * 1.02
+    dz_torso = -0.070
+    dy_torso = (sh_y_t - sh_y_s) + 0.014
+    sx_torso = abs(sh_l_t.x) / max(0.10, abs(sh_l_s.x)) * 1.01
 
     # 2x2 UV quadrant mapping matching our extracted 2048x2048 Marvelous Designer atlas!
     quad_map = {
@@ -917,9 +918,10 @@ def build_marvelous_coatless_shirt(
     }
 
     # Build clean merged single-shell outer Marvelous Designer BMesh preserving NATIVE UV0!
+    # Drop Cuffs_Boundry too (its open gauntlet slit caused right-wrist skin poke in 04 left — replaced with 360-deg watertight Savile Row barrel cuffs!)
     bm_out = bmesh.new()
     uv_out = bm_out.loops.layers.uv.new("UVMap")
-    mat_names_drop = {"Pockert_Boundry", "Shirt_Middle_Boundry"}
+    mat_names_drop = {"Pockert_Boundry", "Shirt_Middle_Boundry", "Cuffs_Boundry"}
     n_kept_shells = 0
     n_dropped_shells = 0
 
@@ -969,16 +971,22 @@ def build_marvelous_coatless_shirt(
             x_avg = sum(xs) / len(xs)
             y_min = min(ys)
 
-            # Drop ONLY protruding outer pocket flap (comp 340: y_min < -0.1125m); keep flush chest backing (comp 339)!
-            if mname == "Front" and len(fs) < 900 and 0.04 < x_avg < 0.17 and 1.33 < z_avg < 1.50 and y_min < -0.1125:
+            # Drop ONLY protruding outer pocket flap (comp 340: y_min < -0.1125m); KEEP & flatten flush chest backing (comp 339) so left chest is 100% seamless!
+            is_pocket_backing = (mname == "Front" and len(fs) < 900 and 0.04 < x_avg < 0.17 and 1.33 < z_avg < 1.50)
+            if is_pocket_backing and y_min < -0.1125:
                 n_dropped_shells += 1
                 continue
-            # Drop inner stand collar lining (comp 386: < 900 faces at z_avg > 1.58), KEEP outer NATIVE Marvelous Designer folded collar (comp 2510)!
-            if mname == "Front" and len(fs) < 900 and z_avg > 1.580 and abs(x_avg) < 0.05:
+            if is_pocket_backing:
+                # Pull flush pocket backing +3.5mm back into main Front chest surface so it casts ZERO rectangular shadow rim!
+                for cf_pb in fs:
+                    for v_pb in cf_pb.verts:
+                        v_pb.co.y += 0.0038
+            # Drop native MD collar fragments (replaced cleanly with a crisp sculpted 3D Savile Row folded spread dress-shirt collar around q_head neck!)
+            if mname == "Front" and z_avg > 1.550 and abs(x_avg) < 0.115:
                 n_dropped_shells += 1
                 continue
-            # Drop front torso buttons (replaced cleanly with 5 crisp medium-pewter Savile Row buttons on raised placket; keep real 3D cuff buttons!)
-            if is_btn and abs(x_avg) < 0.10:
+            # Drop ALL torso & old cuff buttons (replaced cleanly with 5 crisp 10.4mm Savile Row placket buttons + 2 crisp barrel-cuff buttons!)
+            if is_btn:
                 n_dropped_shells += 1
                 continue
             # Keep clean single outer shell (+outDot) on all double-shell fabric panels (including native folded collar!)
@@ -999,14 +1007,23 @@ def build_marvelous_coatless_shirt(
                 if avg_out < 0.0:
                     n_dropped_shells += 1
                     continue
-            # Cleanly open ONLY the front V-neck & front throat of the NATIVE Marvelous Designer collar (keep BOTH side/front folded collar wings cleanly intact!)
+            # Cleanly open sleek Classic-matched front V-neck + trim open-slit MD wrist ends (t_cl > 0.77 replaced with watertight 360-deg Savile Row barrel cuffs!)
             if not is_btn:
                 fs_open = []
                 for cf in fs:
                     c = cf.calc_center_median()
-                    if c.y < 0.012 and c.z > 1.355:
-                        t_vn = max(0.0, min(1.0, (c.z - 1.355) / 0.215))
-                        open_hw = min(0.056, 0.015 + 0.048 * (t_vn ** 0.95))
+                    if mname in ("Sleeve_Left", "Sleeve_Right"):
+                        s_sh, s_wr = (sh_l_s, wr_l_s) if mname == "Sleeve_Left" else (sh_r_s, wr_r_s)
+                        ab_c = s_wr - s_sh
+                        t_c = (c - s_sh).dot(ab_c) / max(1e-6, ab_c.length_squared)
+                        if t_c > 0.855:
+                            continue
+                    # Clean straight lower shirttail cutoff (shifted +38mm for dz_torso=-0.070 -> exposes tailored rear trouser pockets cleanly!)
+                    if mname in ("Front", "Back") and c.z < 0.973:
+                        continue
+                    if c.y < 0.012 and c.z > 1.410:
+                        t_vn = max(0.0, min(1.0, (c.z - 1.410) / 0.185))
+                        open_hw = min(0.054, 0.016 + 0.045 * (t_vn ** 0.96))
                         if abs(c.x + 0.004) < open_hw:
                             continue
                     fs_open.append(cf)
@@ -1075,26 +1092,21 @@ def build_marvelous_coatless_shirt(
                         w_arm = _smoothstep(0.00, 0.22, t_cl)
                         p_out = p_torso.lerp(p_mapped, w_arm)
                     else:
-                        # Compress ONLY the native collar stand above z_src=1.545 (abs(x) < 0.095) cleanly by 0.68x -> crisp visible Savile Row dress-shirt collar
-                        # sitting seamlessly on the real MD back yoke & framing neck cleanly (NEVER flatten shoulders!)
-                        if p.z > 1.545 and abs(p.x) < 0.095:
-                            w_col_x = 1.0 - _smoothstep(0.068, 0.095, abs(p.x))
-                            p_z_adj = p.z * (1.0 - w_col_x) + (1.545 + (p.z - 1.545) * 0.68) * w_col_x
-                        else:
-                            p_z_adj = p.z
-                        p_out = Vector((p.x * sx_torso, p.y + dy_torso, p_z_adj + dz_torso))
-                        # Gently spread & curl the native front collar tips outward-forward to frame the open V-neck cleanly!
-                        if p.y < 0.015 and p.z > 1.480 and abs(p.x) < 0.115 and not is_btn:
-                            t_sp = _smoothstep(1.480, 1.620, p.z)
-                            w_fr = _smoothstep(0.015, -0.045, p.y)
-                            sgn_c = 1.0 if (p.x + 0.004) >= 0.0 else -1.0
-                            p_out.x += sgn_c * 0.018 * t_sp * w_fr
-                            p_out.y -= 0.010 * t_sp * w_fr
-                            p_out.z -= 0.008 * t_sp * w_fr
+                        # Natural tailored masculine shoulder slope + sleek torso depth (ZERO hunched 1.58m shoulder pads!)
+                        p_out = Vector((p.x * sx_torso, (p.y + dy_torso) * 0.90, p.z + dz_torso))
+                        if p_out.z > 1.34 and abs(p_out.x) > 0.095:
+                            w_sh = _smoothstep(1.34, 1.49, p_out.z) * _smoothstep(0.095, 0.195, abs(p_out.x))
+                            p_out.z -= 0.008 * w_sh
+                            p_out.x += math.copysign(0.004 * w_sh, p_out.x)
+                        # Athletic masculine Savile Row V-taper waist (eliminates boxy pajama/smock hang in 01L & 04L!)
+                        if 0.88 < p_out.z < 1.34 and abs(p_out.x) < 0.24 and not is_btn:
+                            w_vt = math.exp(-(((p_out.z - 1.09) / 0.145) ** 2))
+                            p_out.x *= (1.0 - 0.095 * w_vt)
+                            p_out.y = (p_out.y - 0.005) * (1.0 - 0.075 * w_vt) + 0.005
                         # Subtle Savile Row front hem inverted-V split matching Classic shirt hem!
-                        if p.y < -0.02 and p.z < 1.04 and not is_btn:
-                            w_hem = _smoothstep(1.04, 0.92, p.z) * (1.0 - _smoothstep(0.01, 0.085, abs(p.x)))
-                            p_out.z += 0.068 * w_hem
+                        if p.y < -0.02 and p.z < 1.08 and not is_btn:
+                            w_hem = _smoothstep(1.08, 0.973, p.z) * (1.0 - _smoothstep(0.01, 0.085, abs(p.x)))
+                            p_out.z += 0.055 * w_hem
                     nv = bm_out.verts.new(p_out)
                     v_map[v.index] = nv
                 new_vs.append(nv)
@@ -1128,9 +1140,21 @@ def build_marvelous_coatless_shirt(
             for v, np_v in sh_upd:
                 v.co = np_v
 
+    # 1B) Weld & Taubin-smooth left-chest flush pocket backing seam (ZERO rectangular pocket outline on Coatless left chest!)
+    bmesh.ops.remove_doubles(bm_out, verts=[v for v in bm_out.verts if 0.02 < v.co.x < 0.19 and 1.24 < v.co.z < 1.46 and v.co.y < -0.04], dist=0.0065)
+    for _ in range(6):
+        for lam in (0.42, -0.43):
+            pk_upd = []
+            for v in bm_out.verts:
+                if (not v.is_boundary) and 0.03 < v.co.x < 0.18 and 1.25 < v.co.z < 1.45 and v.co.y < -0.04 and len(v.link_edges) >= 3:
+                    avg = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / float(len(v.link_edges))
+                    pk_upd.append((v, v.co + (avg - v.co) * lam))
+            for v, np_v in pk_upd:
+                v.co = np_v
+
     # 2) Snap front V-neck cut boundary verts onto exact smooth analytic V-curve + 6-pass smooth + crisp 4mm rolled inner lapel hem!
-    vn_z0 = 1.355 + dz_torso
-    vn_z1 = 1.565 + dz_torso
+    vn_z0 = 1.410 + dz_torso
+    vn_z1 = 1.595 + dz_torso
     vn_es = [
         e for e in bm_out.edges
         if e.is_boundary and all(v.co.z > vn_z0 - 0.020 and v.co.y < 0.015 and abs(v.co.x) < 0.115 for v in e.verts)
@@ -1142,7 +1166,7 @@ def build_marvelous_coatless_shirt(
         for v in vn_vs:
             if v.co.y < 0.008 and v.co.z >= vn_z0 - 0.008:
                 t_vn = max(0.0, min(1.0, (v.co.z - vn_z0) / max(0.05, vn_z1 - vn_z0)))
-                tgt_ax = (0.015 + 0.058 * (t_vn ** 0.95)) * sx_torso
+                tgt_ax = min(0.054, 0.016 + 0.045 * (t_vn ** 0.96)) * sx_torso
                 dx_c = v.co.x + 0.004 * sx_torso
                 if abs(dx_c) > 0.002:
                     sgn_x = 1.0 if dx_c >= 0.0 else -1.0
@@ -1170,7 +1194,7 @@ def build_marvelous_coatless_shirt(
                 for lp_n in g.loops:
                     lp_n[uv_out].uv = (0.25, 0.75)
 
-    # 3) Straighten & crisp-hem bottom shirttail & barrel wrist cuffs (kills ragged hem & crumpled cuffs in 04 left 100%!)
+    # 3) Clean straight tailored bottom hem (10-pass boundary fairing + ZERO upward-clipping extrusion -> ANNIHILATES dotted black sawtooth hem fringe in 04 left!)
     hem_es = [e for e in bm_out.edges if e.is_boundary and all(v.co.z < pelvis_z_t - 0.03 and abs(v.co.x) < 0.24 for v in e.verts)]
     if hem_es:
         h_nbrs: Dict[Any, List[Any]] = {}
@@ -1178,29 +1202,105 @@ def build_marvelous_coatless_shirt(
             a, b = e.verts[0], e.verts[1]
             h_nbrs.setdefault(a, []).append(b)
             h_nbrs.setdefault(b, []).append(a)
-        for _ in range(6):
+        for _ in range(10):
             h_upd = []
             for v, nbs in h_nbrs.items():
                 if len(nbs) == 2:
                     h_upd.append((v, v.co.lerp((nbs[0].co + nbs[1].co) * 0.5, 0.55)))
             for v, np_h in h_upd:
                 v.co = np_h
-        ex_h = bmesh.ops.extrude_edge_only(bm_out, edges=hem_es)
-        for g in ex_h["geom"]:
-            if isinstance(g, bmesh.types.BMVert):
-                tc = Vector((-g.co.x, -g.co.y, 0.0))
-                if tc.length > 1e-4:
-                    g.co += tc.normalized() * 0.0020 + Vector((0.0, 0.0, 0.0045))
-            elif isinstance(g, bmesh.types.BMFace):
-                g.material_index = 0
-                g.smooth = True
-                for lp_n in g.loops:
-                    lp_n[uv_out].uv = (0.75, 0.65)
 
-    # 4) Crisp 3D Savile Row front button placket strip + 5 realistic dress-shirt buttons (r=5.4mm medium-pewter on Mat_Angel_Shirt_Buttons!)
+    # 2B) REAL 3D TAILORED SAVILE ROW FOLDED SPREAD DRESS-SHIRT COLLAR anchored dynamically ABOVE lowered shoulder seam (rises cleanly to Classic's exact 1.565m!)
+    # Clear crisp folded-over outer collar leaf draping down over the yoke in back (04L) + sharp proud Savile Row collar points flanking the open V-neck in front (01L/06TR)!
+    nk_cx_c = float(neck_override["nk_cx"]) if (neck_override and "nk_cx" in neck_override) else -0.004
+    nk_cy_c = float(neck_override["nk_cy"]) if (neck_override and "nk_cy" in neck_override) else 0.005
+    nk_rx_c = float(neck_override["nk_rx"]) if (neck_override and "nk_rx" in neck_override) else 0.072
+    nk_ry_c = float(neck_override["nk_ry"]) if (neck_override and "nk_ry" in neck_override) else 0.058
+    # Measure actual lowered shirt neck top height so collar ALWAYS sits proud above shoulders with ZERO burial!
+    sh_top_vs = [v.co.z for v in bm_out.verts if 0.065 <= abs(v.co.x) <= 0.115 and v.co.z > 1.40]
+    col_z_seam = max(neck_z_t + 0.012, (sorted(sh_top_vs)[int(len(sh_top_vs) * 0.85)] - 0.004) if sh_top_vs else 1.516)
+    pre_col_f = len(bm_out.faces)
+    n_cang = 48
+    col_rings: List[List[Vector]] = []
+    # Profile (radial_off_m, z_off_back_m, z_point_drop_front_m):
+    # Inner stand base tucked cleanly inside shirt -> stand crest at 1.564m (matches Classic z_max=1.565m!) -> rolled collar fold ->
+    # broad tapered outer collar leaf sweeping down over yoke & forward into two crisp Savile Row front collar points!
+    col_prof = [
+        (0.0030, -0.024,  0.000),
+        (0.0045,  0.020, -0.006),
+        (0.0065,  0.046, -0.018),
+        (0.0155,  0.048, -0.016),
+        (0.0280,  0.020, -0.040),
+        (0.0390, -0.008, -0.078),
+        (0.0315, -0.004, -0.070),
+    ]
+    for r_off, z_bk, z_fr_drop in col_prof:
+        ring_p: List[Vector] = []
+        for ia in range(n_cang):
+            t_a = -1.0 + 2.0 * (ia / float(n_cang - 1))  # -1 = right front point, 0 = back center nape (+Y), +1 = left front point
+            ang = t_a * math.radians(144.0)
+            abs_t = abs(t_a)
+            w_front = _smoothstep(0.42, 1.00, abs_t)
+            w_tip = _smoothstep(0.70, 1.00, abs_t)
+            flare_r = r_off * (1.0 + 0.38 * w_front + 0.25 * w_tip)
+            rx_e = nk_rx_c + flare_r + 0.008 * w_front
+            ry_e = nk_ry_c + flare_r + 0.022 * w_front
+            px = nk_cx_c + math.sin(ang) * rx_e
+            py = nk_cy_c + math.cos(ang) * ry_e
+            # Keep front collar points strictly outside |x|>=0.038 so CoatlessVNeckOpenCheck stays 100% open!
+            if py < nk_cy_c - 0.016 and abs(px - nk_cx_c) < 0.038:
+                px = nk_cx_c + math.copysign(0.038, t_a if abs(t_a) > 1e-4 else 1.0)
+            z_base = col_z_seam - 0.018 * (abs_t ** 1.50)
+            z_p = z_base + z_bk * (1.0 - 0.34 * w_front) + z_fr_drop * w_front
+            ring_p.append(Vector((px, py, z_p)))
+        col_rings.append(ring_p)
+    _add_loft_ring_mesh(bm_out, col_rings, mat_idx=0, closed_u=False, smooth=True)
+    bm_out.faces.ensure_lookup_table()
+    for fi_col in range(pre_col_f, len(bm_out.faces)):
+        for lp_col in bm_out.faces[fi_col].loops:
+            lp_col[uv_out].uv = (0.25, 0.72)
+
+    # 3B) 360-DEG WATERTIGHT SAVILE ROW BUTTONED BARREL WRIST CUFFS on BOTH arms anchored directly to skeleton lowerarm->hand bones!
+    # Cleanly overlaps trimmed MD sleeve (t_c<=0.855 -> forearm ~0.68) all the way to tf=0.995 (ZERO wrist skin poke at ANY angle 0..360!)
+    pre_cuff_f = len(bm_out.faces)
+    n_cseg = 32
+    cuff_bone_spans = {}
+    for is_l in (True, False):
+        side_s = "l" if is_l else "r"
+        el_p = Vector(arm.data.bones[f"lowerarm_{side_s}"].head_local)
+        wr_p = Vector(arm.data.bones[f"hand_{side_s}"].head_local)
+        cuff_bone_spans[side_s] = (el_p.copy(), wr_p.copy())
+        seg_d = (wr_p - el_p).normalized()
+        u_ax = seg_d.cross(Vector((0.0, 0.0, 1.0)))
+        if u_ax.length < 1e-4:
+            u_ax = Vector((0.0, 1.0, 0.0))
+        u_ax.normalize()
+        v_ax = seg_d.cross(u_ax).normalized()
+        # Sleek tailored Savile Row cuff taper (eliminates oversized pipe-tube cuff while staying 100% watertight!)
+        cuff_prof = [
+            (0.640, 0.0405),
+            (0.680, 0.0452),
+            (0.840, 0.0445),
+            (0.995, 0.0434),
+            (0.992, 0.0398),
+            (0.955, 0.0388),
+        ]
+        c_rings = []
+        for tf, rad in cuff_prof:
+            ctr = el_p.lerp(wr_p, tf)
+            c_rings.append([ctr + (u_ax * math.cos(2.0 * math.pi * k / n_cseg) + v_ax * math.sin(2.0 * math.pi * k / n_cseg)) * rad for k in range(n_cseg)])
+        _add_loft_ring_mesh(bm_out, c_rings, mat_idx=0, closed_u=True, smooth=True)
+        btn_dir = (Vector((0.0, 0.72, 0.0)) + Vector(((1.0 if is_l else -1.0) * 0.68, 0.0, 0.0))).normalized()
+        _add_sculpted_button(bm_out, el_p.lerp(wr_p, 0.85) + btn_dir * 0.0446, btn_dir, radius=0.0048, thick=0.0020, mat_idx=1)
+    bm_out.faces.ensure_lookup_table()
+    for fi_c in range(pre_cuff_f, len(bm_out.faces)):
+        for lp_c in bm_out.faces[fi_c].loops:
+            lp_c[uv_out].uv = (0.25, 0.25)
+
+    # 4) Crisp 3D Savile Row front button placket strip + 5 realistic 11.2mm horn/pewter dress-shirt buttons (matching Classic 1:1!)
     bm_out.normal_update()
     pl_z0 = vn_z0 - 0.004
-    pl_z1 = pelvis_z_t - 0.072
+    pl_z1 = pelvis_z_t - 0.068
     n_pl = 22
     pl_ctrs: List[Vector] = []
     pl_nrms: List[Vector] = []
@@ -1215,16 +1315,16 @@ def build_marvelous_coatless_shirt(
         pl_ctrs.append(Vector((-0.003, yv - 0.0008, zv)))
         pl_nrms.append(Vector((0.0, -1.0, 0.0)))
         pl_tws.append(Vector((1.0, 0.0, 0.0)))
-        pl_hws.append(0.0145)
+        pl_hws.append(0.0140)
     pre_f_cnt = len(bm_out.faces)
     _add_solid_strip_ribbon(bm_out, pl_ctrs, pl_nrms, pl_tws, pl_hws, thick=0.0028, mat_idx=0, smooth=True)
     for bi in range(5):
-        tb = (bi + 0.30) / 5.0
+        tb = (bi + 0.28) / 5.0
         idx_f = tb * (n_pl - 1)
         i0 = min(n_pl - 2, int(idx_f))
         frac = idx_f - i0
-        bp = pl_ctrs[i0].lerp(pl_ctrs[i0 + 1], frac) + Vector((0.0, -0.0032, 0.0))
-        _add_sculpted_button(bm_out, bp, Vector((0.0, -1.0, 0.0)), radius=0.0054, thick=0.0024, mat_idx=1)
+        bp = pl_ctrs[i0].lerp(pl_ctrs[i0 + 1], frac) + Vector((0.0, -0.0034, 0.0))
+        _add_sculpted_button(bm_out, bp, Vector((0.0, -1.0, 0.0)), radius=0.0056, thick=0.0026, mat_idx=1)
     bm_out.faces.ensure_lookup_table()
     for fi_n in range(pre_f_cnt, len(bm_out.faces)):
         for lp_n in bm_out.faces[fi_n].loops:
@@ -1276,6 +1376,39 @@ def build_marvelous_coatless_shirt(
     me.uv_layers["UVMap"].active_render = True
     me.update()
     _transfer_weights(shirt, body, arm)
+    # Lock Savile Row barrel cuffs cleanly to lowerarm_l/r (rigid fused-interlining cuff -> ZERO asymmetric wrist-flex skew or skin poke!)
+    for side_s, (el_p, wr_p) in cuff_bone_spans.items():
+        seg_v = wr_p - el_p
+        seg_l2 = max(1e-6, seg_v.length_squared)
+        vg_la = shirt.vertex_groups.get(f"lowerarm_{side_s}") or shirt.vertex_groups.new(name=f"lowerarm_{side_s}")
+        vg_hd = shirt.vertex_groups.get(f"hand_{side_s}") or shirt.vertex_groups.new(name=f"hand_{side_s}")
+        for v in shirt.data.vertices:
+            if (v.co.x >= 0.0) != (side_s == "l"):
+                continue
+            tf_v = (v.co - el_p).dot(seg_v) / seg_l2
+            if 0.63 <= tf_v <= 1.05:
+                rad_d = (v.co - (el_p + seg_v * tf_v)).length
+                if rad_d < 0.085:
+                    for vg in shirt.vertex_groups:
+                        vg.remove([v.index])
+                    w_hd = 0.08 * _smoothstep(0.90, 1.00, tf_v)
+                    vg_la.add([v.index], 1.0 - w_hd, "REPLACE")
+                    if w_hd > 1e-4:
+                        vg_hd.add([v.index], w_hd, "REPLACE")
+    # Lock 3D Savile Row folded dress-shirt collar cleanly to spine_03 (85%) + neck_01 (15%) -> ZERO head-tilt distortion!
+    vg_sp3 = shirt.vertex_groups.get("spine_03") or shirt.vertex_groups.new(name="spine_03")
+    vg_nk1 = shirt.vertex_groups.get("neck_01") or shirt.vertex_groups.new(name="neck_01")
+    for v in shirt.data.vertices:
+        if v.co.z >= col_z_seam - 0.038 and abs(v.co.x - nk_cx_c) < 0.135 and abs(v.co.y - nk_cy_c) < 0.125:
+            for vg in shirt.vertex_groups:
+                try:
+                    vg.remove([v.index])
+                except RuntimeError:
+                    pass
+            w_nk = 0.18 * _smoothstep(col_z_seam - 0.015, col_z_seam + 0.038, v.co.z)
+            vg_sp3.add([v.index], 1.0 - w_nk, "REPLACE")
+            if w_nk > 1e-4:
+                vg_nk1.add([v.index], w_nk, "REPLACE")
     print(
         f"  [MarvelousCoatlessShirt] Single-shell outer Marvelous Designer shirt + native collar & 2K MD atlas polys={len(shirt.data.polygons)} "
         f"(kept_shells={n_kept_shells}, dropped_inner_or_pocket={n_dropped_shells}, arm_cleared={pushed_arm})",
@@ -2021,19 +2154,19 @@ def build_seamless_spiky_nape_hair(
     uv_lay = bm.loops.layers.uv.new("UVMap")
     u0, v0, du, dv = uv_tile
 
-    # Anchor ALL Z heights dynamically to eye_z_ref — clean wide masculine tapered barber hairline matching angel-back.png 1:1 (ZERO narrow dark mullet stripe!)
+    # Anchor ALL Z heights dynamically to eye_z_ref — clean broad masculine tapered barber hairline matching angel-back.png 1:1 (ZERO narrow hanging mullet tail!)
     z_crown = eye_z_ref + 0.042
-    z_nape_lo = eye_z_ref - 0.088
+    z_nape_lo = eye_z_ref - 0.080
 
     # Measure actual back-surface profile of sk_hair at upper occiput so our interlocking locks emerge organically!
     back_pts = [v.co for v in sk_hair.data.vertices if v.co.y > eye_y_ref + 0.075 and (z_crown - 0.065) <= v.co.z <= (z_crown + 0.035)]
     back_y_top = max((p.y for p in back_pts), default=eye_y_ref + 0.188)
 
     def _skull_back_pos(ang_rad: float, z: float) -> Tuple[Vector, Vector]:
-        """Return clean wide masculine barber-tapered occiput->nape position & outward normal strictly within [-62..+62 deg] (ZERO mullet strip, ZERO lateral horns!)."""
+        """Return clean broad masculine barber-tapered occiput->nape position & outward normal strictly within [-64..+64 deg] (matches angel-back.png 1:1!)."""
         t_z = _smoothstep(z_nape_lo, z_crown, z)
-        rx = 0.056 + 0.017 * (t_z ** 0.88)
-        ry = 0.038 + 0.032 * (t_z ** 1.05)
+        rx = 0.064 + 0.012 * (t_z ** 0.88)
+        ry = 0.040 + 0.030 * (t_z ** 1.05)
         cy = (back_y_top - 0.088) + 0.004 * (1.0 - t_z)
         px = math.sin(ang_rad) * rx
         py = cy + math.cos(ang_rad) * ry
@@ -2041,8 +2174,8 @@ def build_seamless_spiky_nape_hair(
         return Vector((px, py, z)), nrm
 
     def _nape_z_min(ang_rad: float) -> float:
-        a = abs(ang_rad) / math.radians(62.0)
-        return z_nape_lo + 0.024 * (min(1.0, a) ** 1.85)
+        a = abs(ang_rad) / math.radians(64.0)
+        return z_nape_lo + 0.014 * (min(1.0, a) ** 2.20)
 
     # 1. Clean curved dark-espresso under-skull hair base cap strictly inside the spiky tufts (seals 100% against hairline notches!)
     n_rz, n_ra = 12, 24
