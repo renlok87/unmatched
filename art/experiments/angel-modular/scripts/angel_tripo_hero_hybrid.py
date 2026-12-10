@@ -1699,30 +1699,27 @@ def build_classic_shirt_front_only(
     bm9_btn = bmesh.new()
     bm9_btn.from_mesh(p9.data)
     uv9_b = bm9_btn.loops.layers.uv.active
-    # Sample darkest clean button-center UV pixel from front placket (z~1.22..1.35, |x|<0.015) so 3D buttons read crisp dark horn in single slot!
-    btn_uv = (0.5, 0.5)
+    # Map all 5 sculpted 3D buttons onto dedicated glossy dark charcoal-horn corner (0.025, 0.025) painted in T_Tripo_shirt_front_BC/N/R!
+    # Preserves 1-slot compatibility with S08HeroesV2.json while delivering razor-crisp dark 3D horn buttons in 03 macro!
+    btn_uv = (0.025, 0.025)
     if uv9_b is not None:
-        p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.020 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.38]
-        # Find dark placket center UV from lowest button area
-        for f9b in bm9_btn.faces:
-            c9b = f9b.calc_center_median()
-            if abs(c9b.x) < 0.008 and 1.25 <= c9b.z <= 1.29 and c9b.y < -0.05:
-                btn_uv = (float(f9b.loops[0][uv9_b].uv.x), float(f9b.loops[0][uv9_b].uv.y))
-                break
-        for bz in (1.318, 1.250, 1.182, 1.116, 1.052):
-            near_y = [p.y for p in p9_front_c if abs(p.z - bz) < 0.016]
-            if not near_y:
+        p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.024 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.36]
+        # Snap 4 crisp 8.4mm beveled charcoal-horn buttons DEAD-CENTER onto Tripo's exact 4 sculpted button bosses
+        # (measured at z=1.320, 1.234, 1.156, 1.075 -> completely caps Tripo rings with ZERO double-dots!)
+        for bz_t in (1.320, 1.234, 1.156, 1.075):
+            near_pts = [p for p in p9_front_c if abs(p.z - bz_t) < 0.015]
+            if not near_pts:
                 continue
-            by = min(near_y) - 0.0005
-            ctr_b = Vector((0.001, by, bz))
+            pk = min(near_pts, key=lambda p: p.y)
+            ctr_b = Vector((pk.x, pk.y - 0.0006, pk.z))
             n_bs = 16
-            r_out = 0.0046
-            r_in = 0.0036
-            th_b = 0.0018
-            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            r_out = 0.0084
+            r_in = 0.0060
+            th_b = 0.0030
+            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0012, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.72, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
-            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.80, 0.0)))
+            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.82, 0.0)))
             new_bfs = []
             for k in range(n_bs):
                 kn = (k + 1) % n_bs
@@ -1954,30 +1951,27 @@ def build_hybrid_shirt(
     bm9_btn = bmesh.new()
     bm9_btn.from_mesh(p9.data)
     uv9_b = bm9_btn.loops.layers.uv.active
-    # Sample darkest clean button-center UV pixel from front placket (z~1.22..1.35, |x|<0.015) so 3D buttons read crisp dark horn in single slot!
-    btn_uv = (0.5, 0.5)
+    # Map all 5 sculpted 3D buttons onto dedicated glossy dark charcoal-horn corner (0.025, 0.025) painted in T_Tripo_shirt_front_BC/N/R!
+    # Preserves 1-slot compatibility with S08HeroesV2.json while delivering razor-crisp dark 3D horn buttons in 03 macro!
+    btn_uv = (0.025, 0.025)
     if uv9_b is not None:
-        p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.020 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.38]
-        # Find dark placket center UV from lowest button area
-        for f9b in bm9_btn.faces:
-            c9b = f9b.calc_center_median()
-            if abs(c9b.x) < 0.008 and 1.25 <= c9b.z <= 1.29 and c9b.y < -0.05:
-                btn_uv = (float(f9b.loops[0][uv9_b].uv.x), float(f9b.loops[0][uv9_b].uv.y))
-                break
-        for bz in (1.318, 1.250, 1.182, 1.116, 1.052):
-            near_y = [p.y for p in p9_front_c if abs(p.z - bz) < 0.016]
-            if not near_y:
+        p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.024 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.36]
+        # Snap 4 crisp 8.4mm beveled charcoal-horn buttons DEAD-CENTER onto Tripo's exact 4 sculpted button bosses
+        # (measured at z=1.320, 1.234, 1.156, 1.075 -> completely caps Tripo rings with ZERO double-dots!)
+        for bz_t in (1.320, 1.234, 1.156, 1.075):
+            near_pts = [p for p in p9_front_c if abs(p.z - bz_t) < 0.015]
+            if not near_pts:
                 continue
-            by = min(near_y) - 0.0005
-            ctr_b = Vector((0.001, by, bz))
+            pk = min(near_pts, key=lambda p: p.y)
+            ctr_b = Vector((pk.x, pk.y - 0.0006, pk.z))
             n_bs = 16
-            r_out = 0.0046
-            r_in = 0.0036
-            th_b = 0.0018
-            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            r_out = 0.0084
+            r_in = 0.0060
+            th_b = 0.0030
+            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0012, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.72, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
-            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.80, 0.0)))
+            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.82, 0.0)))
             new_bfs = []
             for k in range(n_bs):
                 kn = (k + 1) % n_bs
