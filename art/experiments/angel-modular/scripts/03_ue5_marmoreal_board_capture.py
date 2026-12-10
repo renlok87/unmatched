@@ -117,9 +117,9 @@ def main():
 
     # High-contrast tabletop directional key casting RAZOR-CRISP true-silhouette figure + sword + plinth shadows onto Channel-1 Marmoreal board!
     key = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-32.0, yaw=-136.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-31.0, yaw=-136.0, roll=0.0)
     )
-    key.light_component.set_editor_property("intensity", 6.60)
+    key.light_component.set_editor_property("intensity", 7.60)
     key.light_component.set_editor_property("light_color", u.Color(255, 248, 240, 255))
     key.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     key.light_component.set_editor_property("cast_shadows", True)
@@ -159,10 +159,10 @@ def main():
     if cube_ib is not None:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_SPECIFIED_CUBEMAP)
         sky.light_component.set_editor_property("cubemap", cube_ib)
-        sky.light_component.set_editor_property("intensity", 0.36)
+        sky.light_component.set_editor_property("intensity", 0.24)
     else:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_CAPTURED_SCENE)
-        sky.light_component.set_editor_property("intensity", 0.36)
+        sky.light_component.set_editor_property("intensity", 0.24)
     sky.light_component.set_editor_property("real_time_capture", False)
 
     # Hero-only (Channel 0) forged-steel catchlight + dual rims sculpting miniatures cleanly without washing out board cast shadows!
@@ -196,12 +196,12 @@ def main():
     rim_w.light_component.set_editor_property("cast_shadows", False)
     _set_light_channels(rim_w.light_component, True, False)
 
-    # Dedicated hero/plinth-only (Channel 0) 42-deg slate bevel catchlight so ALL 5 textured slate plinths separate crisply off black Marmoreal rings!
+    # Dedicated hero/plinth-only (Channel 0) 38-deg slate bevel catchlight so ALL 5 dark-charcoal beveled plinth rims gleam crisply off black Marmoreal rings!
     plinth_rim = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 420), u.Rotator(pitch=-42.0, yaw=142.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 420), u.Rotator(pitch=-38.0, yaw=142.0, roll=0.0)
     )
     plinth_rim.set_actor_label("Board_PlinthBevelCatchlight")
-    plinth_rim.light_component.set_editor_property("intensity", 2.25)
+    plinth_rim.light_component.set_editor_property("intensity", 2.65)
     plinth_rim.light_component.set_editor_property("light_color", u.Color(228, 238, 255, 255))
     plinth_rim.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     plinth_rim.light_component.set_editor_property("cast_shadows", False)
@@ -217,7 +217,7 @@ def main():
     s.set_editor_property("override_auto_exposure_max_brightness", True)
     s.set_editor_property("auto_exposure_max_brightness", 1.0)
     s.set_editor_property("override_auto_exposure_bias", True)
-    s.set_editor_property("auto_exposure_bias", 0.16)
+    s.set_editor_property("auto_exposure_bias", 0.22)
     ppv.set_editor_property("settings", s)
 
     body_sk = _load(f"{UE_MESHES}/SK_Angel_Body")

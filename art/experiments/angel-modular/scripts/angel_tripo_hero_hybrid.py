@@ -1398,6 +1398,55 @@ def build_tripo_trousers(
     pants.data.name = "SK_Angel_Trousers"
     clear_custom_normals(pants)
 
+    # Subtle flush twin rear welt pocket seams on upper back trousers (strictly flush +1.5mm -> NEVER pokes through untucked Classic/Coatless shirt, matching angel-front.png 1:1!)
+    bm_blt = bmesh.new()
+    bm_blt.from_mesh(pants.data)
+    uv_blt0 = bm_blt.loops.layers.uv.active
+    uv_blt1 = bm_blt.loops.layers.uv.get("UVTile")
+    n_ba = 64
+    z_blt_lo = pel_z + 0.020
+    z_blt_hi = pel_z + 0.060
+    wb_r = [0.142] * n_ba
+    for v_w in bm_blt.verts:
+        if z_blt_lo - 0.045 <= v_w.co.z <= z_blt_hi:
+            ang_w = math.atan2(v_w.co.y - pel_y, v_w.co.x)
+            bi_w = int(((ang_w + math.pi) / (2.0 * math.pi)) * n_ba) % n_ba
+            rw = math.hypot(v_w.co.x, v_w.co.y - pel_y)
+            if rw > wb_r[bi_w]:
+                wb_r[bi_w] = rw
+    for _ in range(4):
+        wb_r = [(wb_r[(i - 1) % n_ba] + 2.0 * wb_r[i] + wb_r[(i + 1) % n_ba]) * 0.25 for i in range(n_ba)]
+    blt_fs = []
+    for sgn_pk in (-1.0, 1.0):
+        pk_rs = []
+        for pz_off, py_off in ((-0.003, -0.0005), (0.0, 0.0018), (0.006, 0.0018), (0.009, -0.0005)):
+            row_pk = []
+            for ki in range(7):
+                tx_pk = ki / 6.0
+                ang_pk = math.radians(90.0 - sgn_pk * (14.0 + tx_pk * 30.0))
+                bi_pk = int(((ang_pk + math.pi) / (2.0 * math.pi)) * n_ba) % n_ba
+                r_pk = wb_r[bi_pk] + py_off
+                row_pk.append(bm_blt.verts.new((math.cos(ang_pk) * r_pk, pel_y + math.sin(ang_pk) * r_pk, pel_z - 0.036 + pz_off)))
+            pk_rs.append(row_pk)
+        for ri in range(len(pk_rs) - 1):
+            for ki in range(6):
+                fpk = bm_blt.faces.new((pk_rs[ri][ki], pk_rs[ri][ki + 1], pk_rs[ri + 1][ki + 1], pk_rs[ri + 1][ki]))
+                fpk.material_index = 0
+                fpk.smooth = True
+                blt_fs.append(fpk)
+    for f_n in blt_fs:
+        for lp in f_n.loops:
+            co = lp.vert.co
+            if uv_blt0 is not None:
+                lp[uv_blt0].uv = (0.35 + (co.x * 0.45), 0.55 + ((co.z - pel_z) * 0.45))
+            if uv_blt1 is not None:
+                lp[uv_blt1].uv = (co.x * 3.5, co.z * 3.5)
+    bmesh.ops.recalc_face_normals(bm_blt, faces=blt_fs)
+    bm_blt.normal_update()
+    bm_blt.to_mesh(pants.data)
+    bm_blt.free()
+    pants.data.update()
+
     desired = ["Mat_Angel_Trousers_R", "Mat_Angel_Trousers_L"]
     cur = [m.name if m else "" for m in pants.data.materials]
     if cur != desired:
@@ -2005,8 +2054,8 @@ def build_hardsurface_sword_and_socket(
     fwd_b = (R_hr_inv @ fwd_neg_y).normalized()
     fwd_b = (fwd_b - up_b * fwd_b.dot(up_b)).normalized()
 
-    # Seat sword snugger right beneath the faceted crossguard collar (up_b * -0.009) so curled index finger locks tightly to guard matching angel-front.png 1:1!
-    pos_m = palm_ctr_rest + palm_in_dir * 0.0185 + finger_dir_rest * 0.009 - up_b * 0.009
+    # Seat sword cleanly inside the 4-finger fist hollow (+2.0mm palm_in clears pinky-through-grip dark triangle; -4mm down gives clean 4mm gap below crossguard collar!)
+    pos_m = palm_ctr_rest + palm_in_dir * 0.0205 + finger_dir_rest * 0.0085 - up_b * 0.0130
 
     sockets = {
         "Socket_HandR_Sword": {
