@@ -115,11 +115,11 @@ def main():
     except Exception:
         pass
 
-    # Warm front-low tabletop fill angled gently from front (-16 deg pitch) to lift overhead brow shadow off all 5 faces while keeping crisp directional cast shadows!
+    # Warm front-low tabletop fill angled gently from front (-8 deg pitch) to lift overhead brow/eye-socket shadow off all 5 faces at 55-deg while keeping crisp directional cast shadows!
     fill_front = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-16.0, yaw=-78.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-8.0, yaw=-78.0, roll=0.0)
     )
-    fill_front.light_component.set_editor_property("intensity", 1.75)
+    fill_front.light_component.set_editor_property("intensity", 2.15)
     fill_front.light_component.set_editor_property("light_color", u.Color(250, 248, 255, 255))
     fill_front.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     fill_front.light_component.set_editor_property("cast_shadows", False)
@@ -253,11 +253,11 @@ def main():
         grp.append(sh_a)
         return grp
 
-    # Compact 5-miniature board formation keeping ALL 5 full minis, full stone plinths, heads & broadswords angled crisply to catch 55-deg key light!
-    g1 = _spawn_board_unit("Board_Angel_Classic",  ( -96.0,  -10.0),  62.0, s1_cfg, anim_idle,  0.50)
+    # Compact 5-miniature board formation keeping ALL 5 full minis, full basalt plinths, heads & gleaming broadswords angled crisply to catch 55-deg key light!
+    g1 = _spawn_board_unit("Board_Angel_Classic",  ( -96.0,  -10.0),  84.0, s1_cfg, anim_idle,  0.50)
     g2 = _spawn_board_unit("Board_Angel_Lunge",    (   8.0,  -40.0),  98.0, s1_cfg, anim_lunge, 0.333)
     g3 = _spawn_board_unit("Board_Angel_Coatless", (  96.0,   -8.0), 118.0, s3_cfg, anim_idle,  0.50)
-    g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -52.0,   54.0),  72.0, s1_cfg, anim_death, 0.44, diss=0.48, dstyle=1.0)
+    g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -52.0,   54.0),  76.0, s1_cfg, anim_death, 0.44, diss=0.52, dstyle=1.0)
     g5 = _spawn_board_unit("Board_Angel_Angelus",  (  52.0,   52.0), 120.0, s2_cfg, anim_idle,  0.50)
 
     # Clean -55 deg gameplay framing centered squarely on all 5 full miniatures (ZERO bottom-row cropping, ZERO clipped swords, ZERO stray edge ladders!)
