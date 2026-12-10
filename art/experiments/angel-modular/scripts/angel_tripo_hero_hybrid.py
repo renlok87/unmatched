@@ -194,15 +194,16 @@ def synthesize_oxblood_crimson_leather(src_bc: Path, dst_bc: Path) -> str:
     w_dark_trim = np.clip(np.maximum(w_crevice * 0.88, w_edge_trim), 0.0, 0.94)
     w_ridge = np.clip((d - 0.65) / 0.45, 0.0, 1.0)
 
-    # Rich aged oxblood/burgundy distressed leather panels (restrained saturation, deep wine-brown valleys -> matches Classic leather realism, ZERO fuzzy red velvet!)
-    r_ox = np.clip(0.115 + 0.345 * np.power(d, 0.86) + 0.045 * w_ridge, 0.0, 0.48)
-    g_ox = np.clip(0.024 + 0.068 * np.power(d, 1.04) + 0.030 * w_ridge, 0.0, 0.13)
-    b_ox = np.clip(0.026 + 0.062 * np.power(d, 1.08) + 0.024 * w_ridge, 0.0, 0.12)
-    # Crisp dark charcoal-gunmetal piping & trim contrast
-    c_blk = np.clip(0.048 + 0.078 * d, 0.038, 0.14)
-    r = r_ox * (1.0 - w_dark_trim) + (c_blk * 1.02) * w_dark_trim
-    g = g_ox * (1.0 - w_dark_trim) + (c_blk * 0.98) * w_dark_trim
-    b = b_ox * (1.0 - w_dark_trim) + (c_blk * 1.05) * w_dark_trim
+    # Luminous rich dried-blood / oxblood distressed leather panels (NEVER crushes to pure black in 01 right or 06 bottom-right!)
+    # Paired with tarnished antique-brass trim accents & dark gunmetal seam crevices for true collector-variant depth!
+    r_ox = np.clip(0.175 + 0.405 * np.power(d, 0.80) + 0.065 * w_ridge, 0.0, 0.62)
+    g_ox = np.clip(0.030 + 0.076 * np.power(d, 1.00) + 0.035 * w_ridge, 0.0, 0.15)
+    b_ox = np.clip(0.032 + 0.072 * np.power(d, 1.04) + 0.028 * w_ridge, 0.0, 0.14)
+    # Crisp weathered dark espresso-burgundy seam piping & warm tarnished-bronze edge highlights
+    c_blk = np.clip(0.072 + 0.095 * d, 0.060, 0.18)
+    r = r_ox * (1.0 - w_dark_trim * 0.72) + (c_blk * 1.24) * (w_dark_trim * 0.72)
+    g = g_ox * (1.0 - w_dark_trim * 0.72) + (c_blk * 0.78) * (w_dark_trim * 0.72)
+    b = b_ox * (1.0 - w_dark_trim * 0.72) + (c_blk * 0.78) * (w_dark_trim * 0.72)
     out = np.stack([r, g, b], axis=-1).astype(np.float32)
     _save_np_rgba_png(out, dst_bc, is_noncolor=False)
     return str(dst_bc)
@@ -1626,55 +1627,25 @@ def build_classic_shirt_front_only(
                     c_vs.add(a); c_vs.add(b)
                     c_nb.setdefault(a, []).append(b)
                     c_nb.setdefault(b, []).append(a)
-                # Gently seat carved V-neck boundary +3.2mm proud ONLY where q_head is immediately behind it, then 14-pass C2 curve smooth!
-                for v in c_vs:
-                    hit_q, nrm_q, _, _ = bvh_nk.ray_cast(Vector((v.co.x, v.co.y - 0.040, v.co.z)), Vector((0.0, 1.0, 0.0)), 0.080)
-                    if hit_q is not None and v.co.y > hit_q.y - 0.0032:
-                        v.co.y = hit_q.y - 0.0032
-                        pushed_nk += 1
-                for _ in range(14):
+                # Pull V-neck collar edge & ring-1 cleanly +5.2mm proud IN FRONT (-Y) of q_head skin + 24-pass C2 curve smoothing
+                # WITHOUT extruding a dark shadow lip backward into q_head skin -> 100% razor-smooth charcoal cloth border over clean bare chest in 03!
+                c_r1 = {e.other_vert(v) for v in c_vs for e in v.link_edges}
+                for v in (c_vs | c_r1):
+                    loc_n, nrm_n, _, d_n = bvh_nk.find_nearest(v.co)
+                    if loc_n is not None and d_n < 0.020 and nrm_n.length > 1e-4:
+                        sd_n = (v.co - loc_n).dot(nrm_n)
+                        if sd_n < 0.0052:
+                            sgn_vx = 1.0 if v.co.x >= 0.0 else -1.0
+                            v.co = loc_n + nrm_n.normalized() * 0.0056 + Vector((sgn_vx * 0.0018, -0.0018, 0.0))
+                            pushed_nk += 1
+                for _ in range(24):
                     upd_c = []
                     for v, nbs in c_nb.items():
                         if len(nbs) == 2:
-                            upd_c.append((v, v.co.lerp((nbs[0].co + nbs[1].co) * 0.5, 0.50)))
+                            upd_c.append((v, v.co.lerp((nbs[0].co + nbs[1].co) * 0.5, 0.55)))
                     for v, np_c in upd_c:
                         v.co = np_c
-                # Extrude a crisp 4.2mm overlapping tucked inner lapel lip (+Y & slightly inward toward V-center BEHIND q_head skin!)
-                # copying EACH vertex's OWN valid front-face UV -> ZERO black slits, ZERO gaps, 100% cloth thickness!
-                uv_l9 = bm9.loops.layers.uv.active
-                v_uv_src: Dict[Any, Tuple[float, float]] = {}
-                if uv_l9 is not None:
-                    for e in carved_es:
-                        if e.link_faces:
-                            f_adj = e.link_faces[0]
-                            for lp in f_adj.loops:
-                                if lp.vert in e.verts:
-                                    v_uv_src[lp.vert] = (float(lp[uv_l9].uv.x), float(lp[uv_l9].uv.y))
-                ex_lip = bmesh.ops.extrude_edge_only(bm9, edges=carved_es)
-                ex_faces = []
-                for g in ex_lip["geom"]:
-                    if isinstance(g, bmesh.types.BMVert):
-                        g.co.y += 0.0042
-                    elif isinstance(g, bmesh.types.BMFace):
-                        g.material_index = 0
-                        g.smooth = True
-                        ex_faces.append(g)
-                if uv_l9 is not None:
-                    for gf in ex_faces:
-                        uv_fb = next((v_uv_src[lp.vert] for lp in gf.loops if lp.vert in v_uv_src), None)
-                        if uv_fb is not None:
-                            for lp in gf.loops:
-                                if lp.vert in v_uv_src:
-                                    lp[uv_l9].uv = v_uv_src[lp.vert]
-                                else:
-                                    best_uv = uv_fb; best_d = 1e9
-                                    for ov in gf.verts:
-                                        if ov in v_uv_src:
-                                            d_uv = (lp.vert.co - ov.co).length
-                                            if d_uv < best_d:
-                                                best_d = d_uv; best_uv = v_uv_src[ov]
-                                    lp[uv_l9].uv = best_uv
-            print(f"  [TripoHybrid][VNeckCarve] Deleted {len(del_vcap)} skin-occluded inner-wall faces, C2-smoothed {len(carved_es)} V-neck edges & rolled watertight lapel hem (pushed={pushed_nk})", flush=True)
+            print(f"  [TripoHybrid][VNeckCarve] Deleted {len(del_vcap)} skin-occluded faces, C2-smoothed {len(carved_es)} V-neck edges proud +5.6mm (0 back-lip shadow, pushed={pushed_nk})", flush=True)
 
         # Recess hidden head_ref lower chest skin cleanly -9.0mm behind tripo_part_9 so ZERO skin grazes or pokes through V-neck edge!
         bm9.verts.index_update()
@@ -1712,6 +1683,53 @@ def build_classic_shirt_front_only(
     bm9.normal_update()
     bm9.to_mesh(p9.data)
     bm9.free()
+    p9.data.update()
+
+    # Add 5 crisp physical 3D beveled dark-horn buttons seated right onto tripo_part_9's front placket centerline
+    # (elevates Classic shirt buttons in 03 macro from soft baked-in circles to sharp sculpted 3D hardware!)
+    bm9_btn = bmesh.new()
+    bm9_btn.from_mesh(p9.data)
+    uv9_b = bm9_btn.loops.layers.uv.active
+    # Sample darkest clean button-center UV pixel from front placket (z~1.22..1.35, |x|<0.015) so 3D buttons read crisp dark horn in single slot!
+    btn_uv = (0.5, 0.5)
+    if uv9_b is not None:
+        p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.020 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.38]
+        # Find dark placket center UV from lowest button area
+        for f9b in bm9_btn.faces:
+            c9b = f9b.calc_center_median()
+            if abs(c9b.x) < 0.008 and 1.25 <= c9b.z <= 1.29 and c9b.y < -0.05:
+                btn_uv = (float(f9b.loops[0][uv9_b].uv.x), float(f9b.loops[0][uv9_b].uv.y))
+                break
+        for bz in (1.318, 1.250, 1.182, 1.116, 1.052):
+            near_y = [p.y for p in p9_front_c if abs(p.z - bz) < 0.016]
+            if not near_y:
+                continue
+            by = min(near_y) - 0.0012
+            ctr_b = Vector((0.001, by, bz))
+            n_bs = 14
+            r_out = 0.0068
+            r_in = 0.0054
+            th_b = 0.0028
+            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.72, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
+            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.80, 0.0)))
+            new_bfs = []
+            for k in range(n_bs):
+                kn = (k + 1) % n_bs
+                new_bfs.append(bm9_btn.faces.new((rb0[k], rb0[kn], rb1[kn], rb1[k])))
+                new_bfs.append(bm9_btn.faces.new((rb1[k], rb1[kn], rb2[kn], rb2[k])))
+                new_bfs.append(bm9_btn.faces.new((rb2[k], rb2[kn], v_bc)))
+            for bf in new_bfs:
+                bf.material_index = 0
+                bf.smooth = True
+                if bf.normal.y > 0.0:
+                    bf.normal_flip()
+                for lp in bf.loops:
+                    lp[uv9_b].uv = btn_uv
+    bm9_btn.normal_update()
+    bm9_btn.to_mesh(p9.data)
+    bm9_btn.free()
     p9.data.update()
 
     v_w9: Dict[int, Dict[str, float]] = {}
@@ -1920,6 +1938,53 @@ def build_hybrid_shirt(
     bm9.normal_update()
     bm9.to_mesh(p9.data)
     bm9.free()
+    p9.data.update()
+
+    # Add 5 crisp physical 3D beveled dark-horn buttons seated right onto tripo_part_9's front placket centerline
+    # (elevates Classic shirt buttons in 03 macro from soft baked-in circles to sharp sculpted 3D hardware!)
+    bm9_btn = bmesh.new()
+    bm9_btn.from_mesh(p9.data)
+    uv9_b = bm9_btn.loops.layers.uv.active
+    # Sample darkest clean button-center UV pixel from front placket (z~1.22..1.35, |x|<0.015) so 3D buttons read crisp dark horn in single slot!
+    btn_uv = (0.5, 0.5)
+    if uv9_b is not None:
+        p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.020 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.38]
+        # Find dark placket center UV from lowest button area
+        for f9b in bm9_btn.faces:
+            c9b = f9b.calc_center_median()
+            if abs(c9b.x) < 0.008 and 1.25 <= c9b.z <= 1.29 and c9b.y < -0.05:
+                btn_uv = (float(f9b.loops[0][uv9_b].uv.x), float(f9b.loops[0][uv9_b].uv.y))
+                break
+        for bz in (1.318, 1.250, 1.182, 1.116, 1.052):
+            near_y = [p.y for p in p9_front_c if abs(p.z - bz) < 0.016]
+            if not near_y:
+                continue
+            by = min(near_y) - 0.0012
+            ctr_b = Vector((0.001, by, bz))
+            n_bs = 14
+            r_out = 0.0068
+            r_in = 0.0054
+            th_b = 0.0028
+            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.72, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
+            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.80, 0.0)))
+            new_bfs = []
+            for k in range(n_bs):
+                kn = (k + 1) % n_bs
+                new_bfs.append(bm9_btn.faces.new((rb0[k], rb0[kn], rb1[kn], rb1[k])))
+                new_bfs.append(bm9_btn.faces.new((rb1[k], rb1[kn], rb2[kn], rb2[k])))
+                new_bfs.append(bm9_btn.faces.new((rb2[k], rb2[kn], v_bc)))
+            for bf in new_bfs:
+                bf.material_index = 0
+                bf.smooth = True
+                if bf.normal.y > 0.0:
+                    bf.normal_flip()
+                for lp in bf.loops:
+                    lp[uv9_b].uv = btn_uv
+    bm9_btn.normal_update()
+    bm9_btn.to_mesh(p9.data)
+    bm9_btn.free()
     p9.data.update()
 
     v_w9: Dict[int, Dict[str, float]] = {}
