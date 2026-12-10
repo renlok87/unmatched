@@ -1509,12 +1509,19 @@ def build_classic_shirt_front_only(
     n9_pre = len(bm9.verts)
     bmesh.ops.remove_doubles(bm9, verts=bm9.verts, dist=0.0010)
     print(f"  [TripoHybrid][ShirtSeamWeld] Welded {n9_pre - len(bm9.verts)} unwelded glTF UV-seam verts on tripo_part_9 (0 mid-chest shell splits!)", flush=True)
-    del9 = [f for f in bm9.faces if f.calc_center_median().y > 0.042]
+    # Keep full upper side/back shirt collar (z > 1.43 up to y = 0.080) cleanly tucked behind the popped trench collar -> 0% vertical collar gap on viewer's left of neck in 03!
+    del9 = [f for f in bm9.faces if (f.calc_center_median().y > (0.080 if f.calc_center_median().z > 1.43 else 0.042))]
     if del9:
         bmesh.ops.delete(bm9, geom=del9, context="FACES")
     loose9 = [v for v in bm9.verts if not v.link_faces]
     if loose9:
         bmesh.ops.delete(bm9, geom=loose9, context="VERTS")
+    # Gently widen upper outer collar wings (+9mm outward on -X/+X behind popped coat lapels) so ZERO black vertical slit ever opens between neck, shirt collar & coat collar!
+    for v in bm9.verts:
+        if v.co.z > 1.430 and 0.042 < abs(v.co.x) < 0.130 and v.co.y > -0.028:
+            w_cw = _smoothstep(1.430, 1.490, v.co.z) * _smoothstep(0.042, 0.068, abs(v.co.x))
+            v.co.x += math.copysign(0.0085, v.co.x) * w_cw
+            v.co.y += 0.0045 * w_cw
     # NUCLEAR-CLEAN V-neck & collar border overhaul (strictly z > 1.35 true V-neck opening ONLY — NEVER touches buttoned chest!):
     for _pass_ear in range(3):
         bm9.edges.ensure_lookup_table()
@@ -1972,12 +1979,19 @@ def build_hybrid_shirt(
     # Trim any tiny stray back-side faces on tripo_part_9 (y > 0.04) and weight cleanly along spine!
     bm9 = bmesh.new()
     bm9.from_mesh(p9.data)
-    del9 = [f for f in bm9.faces if f.calc_center_median().y > 0.042]
+    # Keep full upper side/back shirt collar (z > 1.43 up to y = 0.080) cleanly tucked behind the popped trench collar -> 0% vertical collar gap on viewer's left of neck in 03!
+    del9 = [f for f in bm9.faces if (f.calc_center_median().y > (0.080 if f.calc_center_median().z > 1.43 else 0.042))]
     if del9:
         bmesh.ops.delete(bm9, geom=del9, context="FACES")
     loose9 = [v for v in bm9.verts if not v.link_faces]
     if loose9:
         bmesh.ops.delete(bm9, geom=loose9, context="VERTS")
+    # Gently widen upper outer collar wings (+9mm outward on -X/+X behind popped coat lapels) so ZERO black vertical slit ever opens between neck, shirt collar & coat collar!
+    for v in bm9.verts:
+        if v.co.z > 1.430 and 0.042 < abs(v.co.x) < 0.130 and v.co.y > -0.028:
+            w_cw = _smoothstep(1.430, 1.490, v.co.z) * _smoothstep(0.042, 0.068, abs(v.co.x))
+            v.co.x += math.copysign(0.0085, v.co.x) * w_cw
+            v.co.y += 0.0045 * w_cw
     # Clean Classic V-neck rim over chest skin (KILLS stair-stepped jagged dark collar clipping specks in 03 macro!):
     # Smooth the open front-neck boundary edge & pull it +3.5mm proud forward (-Y), then extrude a solid 3.5mm dark rolled inner collar lip!
     bm9.edges.ensure_lookup_table()
