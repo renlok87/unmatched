@@ -196,6 +196,17 @@ def main():
     rim_w.light_component.set_editor_property("cast_shadows", False)
     _set_light_channels(rim_w.light_component, True, False)
 
+    # Dedicated hero/plinth-only (Channel 0) 44-deg slate bevel catchlight so ALL 5 dark charcoal-slate plinths read crisply off the black Marmoreal rings!
+    plinth_rim = u.EditorLevelLibrary.spawn_actor_from_class(
+        u.DirectionalLight, u.Vector(0, 0, 420), u.Rotator(pitch=-44.0, yaw=142.0, roll=0.0)
+    )
+    plinth_rim.set_actor_label("Board_PlinthBevelCatchlight")
+    plinth_rim.light_component.set_editor_property("intensity", 2.45)
+    plinth_rim.light_component.set_editor_property("light_color", u.Color(228, 238, 255, 255))
+    plinth_rim.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
+    plinth_rim.light_component.set_editor_property("cast_shadows", False)
+    _set_light_channels(plinth_rim.light_component, True, False)
+
     ppv = u.EditorLevelLibrary.spawn_actor_from_class(u.PostProcessVolume, u.Vector(0, 0, 100), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0))
     ppv.set_editor_property("unbound", True)
     s = ppv.get_editor_property("settings")
