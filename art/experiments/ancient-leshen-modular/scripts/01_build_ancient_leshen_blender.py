@@ -184,60 +184,62 @@ def extract_leshen_tripo_textures(objs: Dict[str, bpy.types.Object]) -> Dict[str
             and min(bc_p.stat().st_mtime, n_p.stat().st_mtime, r_p.stat().st_mtime) >= glb_mtime
         )
         if cache_fresh:
-            bc_use = str(bc_p)
-            if key in ("trunk", "arm_l", "arm_r"):
-                arr_c = _load_img_np_topdown(bc_p)
-                # 1. Softly compress baked white specular vine highlights (lum > 0.46) into warm matte umber bark (P2-2 fixed!)
-                lum = 0.299 * arr_c[..., 0] + 0.587 * arr_c[..., 1] + 0.114 * arr_c[..., 2]
-                over = np.maximum(0.0, lum - 0.46)
-                scale_hi = np.where(lum > 0.46, (0.46 + over * 0.24) / np.maximum(lum, 1e-4), 1.0)[..., None]
-                arr_c = np.clip(arr_c * scale_hi, 0.0, 1.0)
-                # 2. R15 P1-6 FIX: Calibrate Tripo moss pixels cleanly onto concept dusty olive (#4E5A36) — keeps full organic coverage while removing leaf-green oversaturation!
-                max_rb = np.maximum(arr_c[..., 0], arr_c[..., 2])
-                ex_g = np.maximum(0.0, arr_c[..., 1] - max_rb * 1.05)
-                arr_c[..., 1] = np.clip(arr_c[..., 1] - ex_g * 0.56, 0.0, 1.0)
-                arr_c[..., 0] = np.clip(arr_c[..., 0] + ex_g * 0.18, 0.0, 1.0)
-                bc_use = _save_np_png(arr_c, clean_bc_p, is_noncolor=False)
-            info = {"bc": bc_use, "n_gl": str(n_p), "r": str(r_p)}
+            info = {"bc": str(bc_p), "n_gl": str(n_p), "r": str(r_p)}
             if m_p.is_file():
                 info["m"] = str(m_p)
-            manifest[key] = info
-            continue
-        obj = objs[obj_name]
-        info: Dict[str, str] = {}
-        mat = obj.data.materials[0] if len(obj.data.materials) > 0 else None
-        if mat is None or not mat.use_nodes:
-            manifest[key] = info
-            continue
-        bsdf = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
-        if bsdf is None:
-            manifest[key] = info
-            continue
+        else:
+            obj = objs[obj_name]
+            info = {}
+            mat = obj.data.materials[0] if len(obj.data.materials) > 0 else None
+            if mat is None or not mat.use_nodes:
+                manifest[key] = info
+                continue
+            bsdf = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if bsdf is None:
+                manifest[key] = info
+                continue
 
-        img_bc = tmk._trace_shader_image(bsdf.inputs.get("Base Color"))
-        if img_bc is not None:
-            arr = tmk._img_to_np_topdown(img_bc)[..., :3]
-            arr = tmk.dilate_uv_padding(arr, iters=24)
-            info["bc"] = _save_np_png(arr, TRIPO_TEX_DIR / f"T_Tripo_{key}_BC.png", is_noncolor=False)
+            img_bc = tmk._trace_shader_image(bsdf.inputs.get("Base Color"))
+            if img_bc is not None:
+                arr = tmk._img_to_np_topdown(img_bc)[..., :3]
+                arr = tmk.dilate_uv_padding(arr, iters=24)
+                info["bc"] = _save_np_png(arr, bc_p, is_noncolor=False)
 
-        img_n = tmk._trace_shader_image(bsdf.inputs.get("Normal"))
-        if img_n is not None:
-            arr_n = tmk._img_to_np_topdown(img_n)[..., :3]
-            # CRITICAL: dilate valid OpenGL normals into black UV gutters & fill remaining bg with flat (0.5, 0.5, 1.0)!
-            arr_n = tmk.dilate_normal_padding(arr_n, iters=20)
-            info["n_gl"] = _save_np_png(arr_n, TRIPO_TEX_DIR / f"T_Tripo_{key}_N_GL.png", is_noncolor=True)
+            img_n = tmk._trace_shader_image(bsdf.inputs.get("Normal"))
+            if img_n is not None:
+                arr_n = tmk._img_to_np_topdown(img_n)[..., :3]
+                # CRITICAL: dilate valid OpenGL normals into black UV gutters & fill remaining bg with flat (0.5, 0.5, 1.0)!
+                arr_n = tmk.dilate_normal_padding(arr_n, iters=20)
+                info["n_gl"] = _save_np_png(arr_n, n_p, is_noncolor=True)
 
-        img_rm = tmk._trace_shader_image(bsdf.inputs.get("Roughness")) or tmk._trace_shader_image(bsdf.inputs.get("Metallic"))
-        if img_rm is not None:
-            arr_rm = tmk._img_to_np_topdown(img_rm)
-            r_ch = arr_rm[..., 1].copy()
-            # Neutralize pitch-black UV gutter in roughness to 0.78 (dry organic bark/bone)
-            r_ch[r_ch < 0.03] = 0.78
-            info["r"] = _save_np_png(r_ch, TRIPO_TEX_DIR / f"T_Tripo_{key}_R.png", is_noncolor=True)
-            info["m"] = _save_np_png(arr_rm[..., 2], TRIPO_TEX_DIR / f"T_Tripo_{key}_M.png", is_noncolor=True)
+            img_rm = tmk._trace_shader_image(bsdf.inputs.get("Roughness")) or tmk._trace_shader_image(bsdf.inputs.get("Metallic"))
+            if img_rm is not None:
+                arr_rm = tmk._img_to_np_topdown(img_rm)
+                r_ch = arr_rm[..., 1].copy()
+                # Neutralize pitch-black UV gutter in roughness to 0.78 (dry organic bark/bone)
+                r_ch[r_ch < 0.03] = 0.78
+                info["r"] = _save_np_png(r_ch, r_p, is_noncolor=True)
+                info["m"] = _save_np_png(arr_rm[..., 2], m_p, is_noncolor=True)
+
+            print(f"  [LeshenTex] {key:10s} ({obj_name}): {sorted(info.keys())}", flush=True)
+
+        # F2 FIX (Stage 6 R2): ALWAYS run bark specular compression & #4E5A36 olive-moss calibration unconditionally
+        # (both on fresh/clean-checkout extraction AND cached runs!) so clean runs are 100% visually identical!
+        if key in ("trunk", "arm_l", "arm_r") and "bc" in info and Path(info["bc"]).is_file():
+            arr_c = _load_img_np_topdown(Path(info["bc"]))
+            # 1. Softly compress baked white specular vine highlights (lum > 0.46) into warm matte umber bark (P2-2 fixed!)
+            lum = 0.299 * arr_c[..., 0] + 0.587 * arr_c[..., 1] + 0.114 * arr_c[..., 2]
+            over = np.maximum(0.0, lum - 0.46)
+            scale_hi = np.where(lum > 0.46, (0.46 + over * 0.24) / np.maximum(lum, 1e-4), 1.0)[..., None]
+            arr_c = np.clip(arr_c * scale_hi, 0.0, 1.0)
+            # 2. R15 P1-6 FIX: Calibrate Tripo moss pixels cleanly onto concept dusty olive (#4E5A36)
+            max_rb = np.maximum(arr_c[..., 0], arr_c[..., 2])
+            ex_g = np.maximum(0.0, arr_c[..., 1] - max_rb * 1.05)
+            arr_c[..., 1] = np.clip(arr_c[..., 1] - ex_g * 0.56, 0.0, 1.0)
+            arr_c[..., 0] = np.clip(arr_c[..., 0] + ex_g * 0.18, 0.0, 1.0)
+            info["bc"] = _save_np_png(arr_c, clean_bc_p, is_noncolor=False)
 
         manifest[key] = info
-        print(f"  [LeshenTex] {key:10s} ({obj_name}): {sorted(info.keys())}", flush=True)
     return manifest
 
 
@@ -2815,6 +2817,10 @@ def main() -> None:
         raise RuntimeError(f"Post-lift pedestal bounds invalid: min_z={ped_min_post.z:.4f} max_z={ped_max_post.z:.4f}")
     figure_top_cm_post = round((float(qa_report["Gate1_BoundsHeight"]["skull_top_m"]) + PEDESTAL_LIFT_M) * 100.0, 2)
     bounds_top_cm_post = round(float(skull_max_post.z) * 100.0, 2)
+    qa_report["Gate1_BoundsHeight"]["pedestal_min_z_cm_post_lift"] = round(float(ped_min_post.z) * 100.0, 2)
+    qa_report["Gate1_BoundsHeight"]["pedestal_max_z_cm_post_lift"] = round(float(ped_max_post.z) * 100.0, 2)
+    qa_report["Gate1_BoundsHeight"]["figure_top_cm_post_lift"] = figure_top_cm_post
+    qa_report["Gate1_BoundsHeight"]["bounds_top_cm_post_lift"] = bounds_top_cm_post
     print(
         f"  [PedestalLift +{PEDESTAL_LIFT_M*100:.1f}cm] ped_z=[{ped_min_post.z*100:.2f}, {ped_max_post.z*100:.2f}]cm "
         f"body_min_z={body_min_post.z*100:.2f}cm figureTopUU={figure_top_cm_post} boundsTopUU={bounds_top_cm_post}",
@@ -2840,9 +2846,12 @@ def main() -> None:
     slot_counts = {n: [m.name if m else "None" for m in bpy.data.objects[n].data.materials] for n in sk_names + sm_names}
     poly_counts = {n: int(sum(max(1, len(p.vertices) - 2) for p in bpy.data.objects[n].data.polygons)) for n in sk_names + sm_names}
 
-    # Save meter-space master .blend before CM conversion
+    # Save meter-space master .blend before CM conversion (and remove Blender's automatic .blend1 backup to keep work/ clean!)
     master_blend = WORK_DIR / "ancient_leshen_master.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(master_blend))
+    blend1 = Path(str(master_blend) + "1")
+    if blend1.is_file():
+        blend1.unlink()
     print(f"  [Save] {master_blend}", flush=True)
 
     print("=== [6/6] Exporting native UE5 CM-scale FBXs (5 SKs, 4 SMs, 7 Anims) ===", flush=True)

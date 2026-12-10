@@ -15,8 +15,10 @@ $UECmdExe = Join-Path $UERoot "Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
 $BenchFixture = Join-Path $RepoRoot "unreal\Unmatched\Config\Bench\S08BenchMarmoreal-AncientLeshen.json"
 $WorkDir = Join-Path $ExpRoot "work"
 $BenchOutDir = Join-Path $WorkDir "live_bench_verify"
+$BenchFxDir = Join-Path $WorkDir "live_bench_fx_verify"
 New-Item -ItemType Directory -Force -Path $WorkDir | Out-Null
 New-Item -ItemType Directory -Force -Path $BenchOutDir | Out-Null
+New-Item -ItemType Directory -Force -Path $BenchFxDir | Out-Null
 
 function Invoke-Checked {
     param([string]$FilePath, [string[]]$ArgumentList, [string]$Label)
@@ -78,7 +80,23 @@ if (-not $SkipBench) {
         "-S08RenderPreset=High", "-abslog=`"$benchLog`"",
         "-ExecCmds=DisableAllScreenMessages", "-S08ModularNextLevel",
         "-BenchClipPose=Idle@0;LungeAttack@8", "-BenchClipPoseFighter=AncientLeshen"
-    ) -Label "4/6 Live AS08FighterActor Marmoreal Bench (-S08ModularNextLevel)"
+    ) -Label "4a/6 Live AS08FighterActor Marmoreal Bench (Idle + LungeAttack)"
+
+    $fxLog = Join-Path $BenchFxDir "client.log"
+    $fxTrace = Join-Path $BenchFxDir "bench.trace.log"
+    Invoke-Checked -FilePath $UEEditorExe -ArgumentList @(
+        "`"$UProject`"", "/Game/S08/S08Arena?game=/Script/Unmatched.S08FlowGameMode",
+        "-game", "-windowed", "-resx=1920", "-resy=1080", "-ForceRes", "-RenderOffScreen",
+        "-nosplash", "-unattended", "-NoSound",
+        "-ArtPreview", "-ArtPreviewDiorama", "-ArtPreviewHeroesV2",
+        "-Bench", "-BenchFixture=`"$BenchFixture`"",
+        "-BenchWarmup=3", "-BenchSettle=1", "-BenchMeasure=0.5",
+        "-BenchOut=`"$BenchFxDir`"", "-BenchViews=K2x3.5",
+        "-S08Trace=`"$fxTrace`"", "-BenchNoProfileGPU", "-BenchFps=60",
+        "-S08RenderPreset=High", "-abslog=`"$fxLog`"",
+        "-ExecCmds=DisableAllScreenMessages", "-S08ModularNextLevel",
+        "-BenchFocusFighter=f-1-hero", "-BenchDissolve=0.108"
+    ) -Label "4b/6 Live AS08FighterActor AshDissolve Bench (-BenchDissolve=0.108)"
 }
 
 $ue4Log = Join-Path $WorkDir "ue4_live_verify.log"
@@ -86,20 +104,21 @@ $ue4Script = Join-Path $PSScriptRoot "04_verify_ancient_leshen_live_ue5.py"
 Invoke-Checked -FilePath $UECmdExe -ArgumentList @(
     "`"$UProject`"", "-unattended", "-nopause", "-nosplash", "-nullrhi",
     "-ExecutePythonScript=`"$ue4Script`"", "-abslog=`"$ue4Log`""
-) -Label "5/6 UE5 Zero-Fallback Live Asset Verify"
+) -Label "5/6 UE5 Zero-Fallback Live Asset, Graph CPD & Runtime Verify"
 
 if (-not $SkipAutomation) {
     $autoLog = Join-Path $WorkDir "ue5_auto_tests.log"
     Invoke-Checked -FilePath $UECmdExe -ArgumentList @(
         "`"$UProject`"", "-unattended", "-nopause", "-nosplash", "-nullrhi",
-        "-ExecCmds=`"Automation RunTests Unmatched.S08.Modular.Registry+Unmatched.S08.Modular.CombatLifecycle;Quit`"",
+        "-ExecCmds=`"Automation RunTests Unmatched.S08.Modular.Registry+Unmatched.S08.Modular.CombatLifecycle+Unmatched.S08.HeroesV2.Registry+Unmatched.S08.HeroesV2.Assets+Unmatched.S08.HeroesV2.Actor;Quit`"",
         "-TestExit=`"Automation Test Queue Empty`"",
         "-abslog=`"$autoLog`""
-    ) -Label "6/6 UE5 Automation Tests"
+    ) -Label "6/6 UE5 Automation Tests (Modular + TabletopMetal Fallback)"
 }
 
-# F8 hygiene: automatically prune timestamped UE backup logs in work/
+# Hygiene: prune timestamped UE backup logs, default PNGs, and Blender .blend1 backups in work/
 Get-ChildItem -Path $WorkDir -Recurse -Filter "*-backup-*.log" -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
 Get-ChildItem -Path $WorkDir -Filter "_ue_default_*.png" -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+Get-ChildItem -Path $WorkDir -Filter "*.blend1" -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
 
 Write-Host "=== ALL ANCIENT LESHEN MODULAR PIPELINE STEPS PASSED ==="

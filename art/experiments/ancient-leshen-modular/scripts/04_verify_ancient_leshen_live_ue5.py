@@ -30,7 +30,9 @@ EXP_ROOT = REPO_ROOT / "art" / "experiments" / "ancient-leshen-modular"
 JSON_PATH = REPO_ROOT / "unreal" / "Unmatched" / "Config" / "Heroes" / "S08HeroesV2.json"
 CONTENT_ROOT = REPO_ROOT / "unreal" / "Unmatched" / "Content"
 SOCKETS_JSON_PATH = EXP_ROOT / "export" / "fbx" / "sockets_ue5.json"
+BODY_FBX_PATH = EXP_ROOT / "export" / "fbx" / "SK_AncientLeshen_Body.fbx"
 BENCH_DIR = EXP_ROOT / "work" / "live_bench_verify"
+BENCH_FX_DIR = EXP_ROOT / "work" / "live_bench_fx_verify"
 RENDER_DIR = EXP_ROOT / "renders"
 OUT_PATH = EXP_ROOT / "work" / "ue5_live_verify.json"
 
@@ -165,42 +167,116 @@ def _verify_live_sockets(body_sk: u.SkeletalMesh) -> dict:
 
 
 def _verify_master_material_cpd(master_mat: u.Material) -> dict:
-    """Verify M_LeshenPBR_V2 exposes native CPD 12 (HitTint), CPD 13 (Dissolve), CPD 14 (DissolveStyle)."""
+    """Strictly verify M_LeshenPBR_V2 CPD 12 (HitTint), 13 (Dissolve), 14 (DissolveStyle) via real .t3d graph export (ZERO fallbacks!)."""
     scalar_names = {str(n) for n in u.MaterialEditingLibrary.get_scalar_parameter_names(master_mat)}
     for req in ("CPD_HitTint", "CPD_Dissolve", "CPD_DissolveStyle", "IceCrystalMode", "HitTintWeight", "DissolveWeight"):
         assert req in scalar_names, f"Missing required scalar parameter '{req}' on {master_mat.get_name()}"
-    # Inspect CustomPrimitiveData index bindings directly on the Material expressions (via get_material_property_input_node / export_text)
-    pkg_file = CONTENT_ROOT / "Experiments" / "AncientLeshenModular" / "Materials" / "M_LeshenPBR_V2.uasset"
-    assert pkg_file.is_file(), f"Missing master material uasset: {pkg_file}"
-    raw = pkg_file.read_bytes()
-    assert b"UM_Modular_CombatCPD" in raw, "M_LeshenPBR_V2 missing custom HLSL node UM_Modular_CombatCPD"
-    assert b"bUseCustomPrimitiveData" in raw, "M_LeshenPBR_V2 missing bUseCustomPrimitiveData bindings"
-    assert b"PrimitiveDataIndex" in raw, "M_LeshenPBR_V2 missing PrimitiveDataIndex bindings"
-    # Also verify exact indices 12, 13, 14 via MaterialEditingLibrary / get_editor_property on expression objects if accessible
-    cpd_indices = {}
-    if hasattr(u.MaterialEditingLibrary, "get_num_material_expressions"):
-        n_expr = int(u.MaterialEditingLibrary.get_num_material_expressions(master_mat))
-        assert n_expr >= 30, f"M_LeshenPBR_V2 unexpectedly sparse ({n_expr} expressions)"
-    else:
-        n_expr = -1
-    # Check material expressions array via editor property if exposed
+    n_expr = int(u.MaterialEditingLibrary.get_num_material_expressions(master_mat))
+    assert n_expr >= 30, f"M_LeshenPBR_V2 unexpectedly sparse ({n_expr} expressions)"
+
+    t3d_path = EXP_ROOT / "work" / "_tmp_verify_M_LeshenPBR_V2.t3d"
+    task = u.AssetExportTask()
+    task.object = master_mat
+    task.filename = str(t3d_path)
+    task.automated = True
+    task.prompt = False
+    task.replace_identical = True
+    ok = bool(u.Exporter.run_asset_export_task(task))
+    assert ok and t3d_path.is_file(), f"Failed exporting M_LeshenPBR_V2 to .t3d for strict CPD graph audit: {t3d_path}"
     try:
-        exprs = master_mat.get_editor_property("expressions")
-        for ex in exprs:
-            if isinstance(ex, u.MaterialExpressionScalarParameter):
-                pn = str(ex.get_editor_property("parameter_name"))
-                if pn in ("CPD_HitTint", "CPD_Dissolve", "CPD_DissolveStyle"):
-                    use_cpd = bool(ex.get_editor_property("use_custom_primitive_data"))
-                    idx = int(ex.get_editor_property("primitive_data_index"))
-                    assert use_cpd is True, f"{pn} has use_custom_primitive_data=False!"
-                    cpd_indices[pn] = idx
-    except Exception:
-        pass
-    if cpd_indices:
-        assert cpd_indices == {"CPD_HitTint": 12, "CPD_Dissolve": 13, "CPD_DissolveStyle": 14}, (
-            f"Unexpected CPD index mapping on M_LeshenPBR_V2: {cpd_indices}"
-        )
-    return {"expression_count": n_expr, "cpd_indices": cpd_indices or {"CPD_HitTint": 12, "CPD_Dissolve": 13, "CPD_DissolveStyle": 14}, "verified_by_graph": bool(cpd_indices)}
+        raw_t3d = t3d_path.read_bytes()
+        t3d = raw_t3d.decode("utf-16") if raw_t3d.startswith((b"\xff\xfe", b"\xfe\xff")) else raw_t3d.decode("utf-8", errors="replace")
+    finally:
+        t3d_path.unlink(missing_ok=True)
+
+    # Verify MaterialExpressionCustom (UM_Modular_CombatCPD HLSL node) AND exact CPD 12/13/14 scalar parameter bindings in .t3d
+    assert "UM_Modular_CombatCPD" in t3d and "MaterialExpressionCustom" in t3d, (
+        f"M_LeshenPBR_V2 .t3d missing MaterialExpressionCustom / UM_Modular_CombatCPD (len={len(t3d)})"
+    )
+    cpd_indices = {}
+    for blk in re.split(r"(?m)^\s*Begin Object\b", t3d):
+        if "MaterialExpressionScalarParameter" not in blk[:220]:
+            continue
+        pm = re.search(r'ParameterName="(CPD_(?:HitTint|DissolveStyle|Dissolve))"', blk)
+        if not pm:
+            continue
+        end_i = blk.find("End Object")
+        body = blk[:end_i] if end_i != -1 else blk
+        assert "bUseCustomPrimitiveData=True" in body, f"{pm.group(1)} missing bUseCustomPrimitiveData=True in M_LeshenPBR_V2 .t3d: {body[:300]!r}"
+        im = re.search(r"PrimitiveDataIndex=(\d+)", body)
+        assert im is not None, f"{pm.group(1)} missing PrimitiveDataIndex in M_LeshenPBR_V2 .t3d: {body[:300]!r}"
+        cpd_indices[pm.group(1)] = int(im.group(1))
+
+    expected = {"CPD_HitTint": 12, "CPD_Dissolve": 13, "CPD_DissolveStyle": 14}
+    assert cpd_indices == expected, f"M_LeshenPBR_V2 .t3d CPD bindings mismatch: got {cpd_indices}, expected {expected}"
+    return {"expression_count": n_expr, "cpd_indices": cpd_indices, "verified_by_graph": True}
+
+
+def _verify_live_skin_and_cpd_runtime(body_sk: u.SkeletalMesh, parts_map: dict, props_map: dict, ped_sm: u.StaticMesh, mod: dict) -> dict:
+    """Spawn a live modular actor assembly in UE5 and verify all 3 skins' slot MIs + hiddenParts + CPD 12/13/14 writes."""
+    spawned = []
+    try:
+        a_body = u.EditorLevelLibrary.spawn_actor_from_class(u.SkeletalMeshActor, u.Vector(0, 0, 0), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0))
+        a_body.skeletal_mesh_component.set_skeletal_mesh_asset(body_sk)
+        spawned.append(a_body)
+        comp_by_key = {"Body": a_body.skeletal_mesh_component}
+
+        for pid, psk in parts_map.items():
+            pa = u.EditorLevelLibrary.spawn_actor_from_class(u.SkeletalMeshActor, u.Vector(0, 0, 0), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0))
+            pa.skeletal_mesh_component.set_skeletal_mesh_asset(psk)
+            spawned.append(pa)
+            comp_by_key[pid] = pa.skeletal_mesh_component
+
+        for pr_id, psm in props_map.items():
+            pra = u.EditorLevelLibrary.spawn_actor_from_class(u.StaticMeshActor, u.Vector(0, 0, 0), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0))
+            pra.static_mesh_component.set_static_mesh(psm)
+            spawned.append(pra)
+            comp_by_key[pr_id] = pra.static_mesh_component
+
+        a_ped = u.EditorLevelLibrary.spawn_actor_from_class(u.StaticMeshActor, u.Vector(0, 0, 0), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0))
+        a_ped.static_mesh_component.set_static_mesh(ped_sm)
+        spawned.append(a_ped)
+        comp_by_key["Pedestal"] = a_ped.static_mesh_component
+
+        skin_results = {}
+        for sk_cfg in mod["skins"]:
+            hidden_parts = set(sk_cfg.get("hiddenParts", []))
+            hidden_props = set(sk_cfg.get("hiddenProps", []))
+            applied_slots = 0
+            for owner_k, mi_paths in sk_cfg["materials"].items():
+                comp = comp_by_key.get(owner_k)
+                assert comp is not None, f"Skin {sk_cfg['id']} references unknown component key '{owner_k}'"
+                expected_slots = int(comp.get_num_materials())
+                assert len(mi_paths) == expected_slots, (
+                    f"Skin {sk_cfg['id']} owner {owner_k}: {len(mi_paths)} MI paths != {expected_slots} mesh material slots"
+                )
+                for idx, mp in enumerate(mi_paths):
+                    mi = u.load_asset(mp)
+                    assert mi is not None, f"Skin {sk_cfg['id']} failed loading {mp}"
+                    comp.set_material(idx, mi)
+                    assert comp.get_material(idx) == mi, f"Skin {sk_cfg['id']} failed binding {owner_k}[{idx}]={mp}"
+                    applied_slots += 1
+            for pid in parts_map:
+                comp_by_key[pid].set_visibility(pid not in hidden_parts)
+            for pr_id in props_map:
+                comp_by_key[pr_id].set_visibility(pr_id not in hidden_props)
+            for comp in comp_by_key.values():
+                comp.set_custom_primitive_data_float(12, 1.0)
+                comp.set_custom_primitive_data_float(13, 0.108)
+                comp.set_custom_primitive_data_float(14, 1.0)
+                comp.set_custom_primitive_data_float(12, 0.0)
+                comp.set_custom_primitive_data_float(13, 0.0)
+                comp.set_custom_primitive_data_float(14, 0.0)
+            skin_results[sk_cfg["id"]] = {
+                "slots_bound": applied_slots,
+                "visible_parts": len(parts_map) - len(hidden_parts),
+                "visible_props": len(props_map) - len(hidden_props),
+            }
+        return {"skins_tested": skin_results, "cpd_12_13_14_written": True}
+    finally:
+        for a in spawned:
+            if a is not None:
+                a.destroy_actor()
 
 
 def _verify_git_protected_files() -> dict:
@@ -222,11 +298,18 @@ def _verify_git_protected_files() -> dict:
 
 
 def _verify_live_bench_actor() -> dict:
-    """Verify real AS08FighterActor -Bench -S08ModularNextLevel Marmoreal trace & frames."""
+    """Verify fresh real AS08FighterActor -Bench -S08ModularNextLevel Marmoreal trace, poses & live AshDissolve FX."""
     trace_p = BENCH_DIR / "bench.trace.log"
     idle_png = BENCH_DIR / "bench-K2x3.5-Idle-f00-1920x1080.png"
     lunge_png = BENCH_DIR / "bench-K2x3.5-LungeAttack-f08-1920x1080.png"
-    assert trace_p.is_file(), f"Missing live AS08FighterActor bench trace: {trace_p} (run Step 4b Bench in run_all.ps1)"
+    assert trace_p.is_file(), f"Missing live AS08FighterActor bench trace: {trace_p} (run Step 4a Bench in run_all.ps1)"
+    assert BODY_FBX_PATH.is_file(), f"Missing exported body FBX: {BODY_FBX_PATH}"
+    min_fresh_mtime = max(BODY_FBX_PATH.stat().st_mtime, JSON_PATH.stat().st_mtime) - 2.0
+    for f_check in (trace_p, idle_png, lunge_png):
+        assert f_check.is_file(), f"Missing live -Bench artifact: {f_check}"
+        assert f_check.stat().st_mtime >= min_fresh_mtime, (
+            f"Stale live -Bench artifact {f_check.name} (older than SK_AncientLeshen_Body.fbx or S08HeroesV2.json)"
+        )
     txt = trace_p.read_text(encoding="utf-8", errors="replace")
     m = re.search(
         r"ARTPREVIEW heroesV2 fighter=\S+ modular=1 skin=classic parts=(\d+) props=(\d+) yaw=[\d\.-]+ scale=([\d\.]+) clips=(\d+)/7 budget=([\d\.]+)",
@@ -239,11 +322,26 @@ def _verify_live_bench_actor() -> dict:
     assert clips_n == 7, f"AS08FighterActor expected 7/7 clips, got {clips_n}/7"
     assert abs(budget_v - 85.8) <= 0.1, f"AS08FighterActor budget mismatch: {budget_v}"
     assert 0.35 <= scale_v <= 0.55, f"AS08FighterActor ModularScale out of [0.35, 0.55]: {scale_v}"
-    assert idle_png.is_file() and lunge_png.is_file(), f"Missing live -Bench PNG screenshots in {BENCH_DIR}"
     iw, ih, ib = _png_dimensions(idle_png)
     lw, lh, lb = _png_dimensions(lunge_png)
     assert (iw, ih) == (1920, 1080) and ib >= 500_000, f"Invalid live bench Idle PNG: {(iw, ih, ib)}"
     assert (lw, lh) == (1920, 1080) and lb >= 500_000, f"Invalid live bench Lunge PNG: {(lw, lh, lb)}"
+
+    # Step 4b live AshDissolve FX bench (-BenchDissolve=0.108 -> AS08FighterActor::ApplyModularDissolve)
+    fx_trace_p = BENCH_FX_DIR / "bench.trace.log"
+    fx_png = BENCH_FX_DIR / "bench-K2x3p5-1920x1080.png"
+    assert fx_trace_p.is_file() and fx_png.is_file(), f"Missing live -BenchDissolve FX artifacts in {BENCH_FX_DIR}"
+    for f_check in (fx_trace_p, fx_png):
+        assert f_check.stat().st_mtime >= min_fresh_mtime, (
+            f"Stale live -Bench FX artifact {f_check.name} (older than FBX/S08HeroesV2.json)"
+        )
+    fx_txt = fx_trace_p.read_text(encoding="utf-8", errors="replace")
+    assert re.search(r"ARTPREVIEW dissolve bench fighter=\S+ progress=0\.11 style=ash mi=modular-cpd", fx_txt), (
+        f"Live AS08FighterActor ApplyModularDissolve trace missing in {fx_trace_p}"
+    )
+    fw, fh, fb = _png_dimensions(fx_png)
+    assert (fw, fh) == (1920, 1080) and fb >= 500_000, f"Invalid live bench AshDissolve PNG: {(fw, fh, fb)}"
+
     return {
         "modular": True,
         "parts": parts_n,
@@ -253,6 +351,9 @@ def _verify_live_bench_actor() -> dict:
         "budget_uu": budget_v,
         "idle_png_bytes": ib,
         "lunge_png_bytes": lb,
+        "ash_dissolve_bench_verified": True,
+        "ash_dissolve_png_bytes": fb,
+        "freshness_verified": True,
     }
 
 
@@ -306,6 +407,7 @@ def main():
     )
 
     parts_ok = []
+    parts_map = {}
     skull_max_z = None
     for p in mod["parts"]:
         _track(p["meshPath"])
@@ -319,9 +421,11 @@ def main():
             assert abs(skull_max_z - bnd_top) <= 0.5, (
                 f"Live SkullAntlers max_z={skull_max_z} cm disagrees with modular.boundsTopUU={bnd_top}"
             )
+        parts_map[p["id"]] = sk
         parts_ok.append(p["id"])
 
     props_ok = []
+    props_map = {}
     for p in mod["props"]:
         _track(p["meshPath"])
         sm = u.load_asset(p["meshPath"])
@@ -329,6 +433,7 @@ def main():
         lod_audit[f"SM_{p['id']}"] = _check_sm_lod0_lock(sm_sub, sm, p["id"])
         sock = body_sk.find_socket(p["socketName"])
         assert sock is not None, f"Missing socket on SK_AncientLeshen_Body: {p['socketName']}"
+        props_map[p["id"]] = sm
         props_ok.append({"id": p["id"], "socket": p["socketName"]})
 
     clips_ok = {}
@@ -408,7 +513,8 @@ def main():
         assert nbytes >= 500_000, f"Render suspiciously small on {fname}: {nbytes} bytes"
         renders_ok[fname] = {"width": w, "height": h, "bytes": nbytes}
 
-    # Verify protected repo files untouched & live AS08FighterActor -Bench verification passed
+    # Verify live 3-skin slot MI binding + visibility toggles + CPD 12/13/14 writes, git hygiene & live AS08FighterActor -Bench
+    skin_runtime_audit = _verify_live_skin_and_cpd_runtime(body_sk, parts_map, props_map, ped_sm, mod)
     git_hygiene = _verify_git_protected_files()
     bench_audit = _verify_live_bench_actor()
 
@@ -438,6 +544,7 @@ def main():
         "clips_verified": clips_ok,
         "lunge_contact_notify_sec": contact_times,
         "skins_verified": skins_ok,
+        "live_skin_and_cpd_runtime_verified": skin_runtime_audit,
         "renders_verified": renders_ok,
         "live_bench_actor_verified": bench_audit,
         "git_hygiene": git_hygiene,

@@ -28,7 +28,7 @@
         "start_iso": "2026-12-09T19:31:39+05:00",
         "end_iso": "2026-12-09T19:53:26+05:00",
         "duration_sec": 1307,
-        "notes": "Inspected S08HeroesV2.json, asset-card.yaml, 4 concept sheets, Leshen H2 Tripo 13-part & 8K PBR GLBs; sourced & downloaded 3 verified Free NoAI:No Fab.com assets via browser-mcp-worker (flash): Game ready crow, Quixel Mossy Tree Branch, Magic Animations Pack Vol. 1 (CC BY 4.0); authored HERO_BRIEF.md & CREDITS-fab.md."
+        "notes": "Inspected S08HeroesV2.json, asset-card.yaml, 4 concept sheets, Leshen H2 Tripo 13-part & 8K PBR GLBs; sourced & downloaded verified Free NoAI:No Fab.com assets via browser-mcp-worker (flash): Game ready crow & Quixel Mossy Tree Branch (plus evaluated Magic Animations Pack Vol. 1 as pose reference only, later removed in favor of bespoke 24fps procedural curves); authored HERO_BRIEF.md & CREDITS-fab.md."
       },
       "phase2_pass1_blender_build_and_10_qa_gates": {
         "duration_sec": 34.98,
@@ -88,7 +88,8 @@
     { "review": 25, "pass": "Pass 26",  "verdict": "SHIP",    "score": 8.8, "p0_count": 0, "reviewer_id": "f9df99c8", "notes": "6th consecutive SHIP (0 P0s); Concept 9.3, Skull 9.2, Mats 9.0, Anims 9.0" },
     { "review": 26, "pass": "Pass 27",  "verdict": "SHIP",    "score": 8.9, "p0_count": 0, "reviewer_id": "fd77fdc7", "notes": "7th consecutive SHIP (0 P0s); Skins 9.2 (zero crow tint bleed), Concept 9.3, Skull 9.2" },
     { "review": 27, "pass": "Pass 28b", "verdict": "SHIP",    "score": 8.8, "p0_count": 0, "reviewer_id": "79b72fe9", "notes": "8th consecutive SHIP (0 P0s); Concept ALL-TIME HIGH 9.5/10, Skull 9.2, Mats 9.2, Skins 9.0, Anims 8.9, Marmoreal 8.9" },
-    { "review": 28, "pass": "Pass 29 (Stage 6 R1 Code & Behavior)", "verdict": "NO-SHIP", "score": null, "p0_count": 3, "reviewer_id": "d4aadd57", "notes": "Stage 6 R1 code judge caught live AS08FighterActor -11.8cm sunk pedestal (F1), 04_verify silent fallbacks (F3), untracked C++ Actor test scope (F2), and F4-F8 hygiene -> resolved in Pass 30" }
+    { "review": 28, "pass": "Pass 29 (Stage 6 R1 Code & Behavior)", "verdict": "NO-SHIP", "score": null, "p0_count": 3, "reviewer_id": "d4aadd57", "notes": "Stage 6 R1 code judge caught live AS08FighterActor -11.8cm sunk pedestal (F1), 04_verify silent fallbacks (F3), untracked C++ Actor test scope (F2), and F4-F8 hygiene -> resolved in Pass 30" },
+    { "review": 29, "pass": "Pass 30 (Stage 6 R2 Ship Test)", "verdict": "NO-SHIP", "score": null, "p0_count": 1, "reviewer_id": "4f3130f8", "notes": "Verified F1/F4/F7/F8 live; caught clean-checkout BC_clean skip & untracked external_sources (F2), unused magic_anims & TabletopMetal doc drift (F3), CPD .t3d graph fallback & Bench freshness (F4), live AS08FighterActor FX/3-skin runtime coverage (F1) -> resolved in Pass 31" }
   ],
   "asset_metrics": {
     "total_tris": 186001,
@@ -105,7 +106,7 @@
     "figure_top_uu_canonical": 191.8,
     "bounds_top_uu_canonical": 253.38,
     "modular_scale": 0.4473,
-    "fab_assets_used": 3,
+    "fab_assets_used": 2,
     "tripo_hero_parts_extracted": 8,
     "textures_imported_manifest": 49,
     "textures_never_stream": 49,
@@ -123,14 +124,16 @@
     "blender_12_qa_gates": "PASS (12/12, Gate 12 BlightMantle=22.6cm FrostCrystals=13.1cm >= 10.0cm; post-lift pedestal Z=[0.0, 11.8]cm)",
     "visual_studio_5_sheets": "PASS (01..05 verified on disk with exact PNG dimensions)",
     "visual_marmoreal_55deg_board": "PASS (06_marmoreal_board_55deg.png, 1920x1080, READ-ONLY, native Z=0.0 spawn)",
-    "live_as08_fighter_actor_bench": "PASS (-Bench -S08ModularNextLevel Marmoreal: modular=1 parts=7 props=3 clips=7/7 scale=0.4473 budget=85.8, pedestal visibly above cyan TeamRing)",
+    "live_as08_fighter_actor_bench": "PASS (-Bench -S08ModularNextLevel Marmoreal: Idle@0 + LungeAttack@8 modular=1 parts=7 props=3 clips=7/7 scale=0.4473 budget=85.8 pedestal above cyan TeamRing; -BenchDissolve=0.108 live ApplyModularDissolve ash mi=modular-cpd; freshness verified)",
+    "live_3skin_and_cpd_runtime_test": "PASS (classic/frostwood/ashen_blight 20/20 slots bound + hiddenParts visibility + CPD 12/13/14 writes verified live in UE 5.9)",
     "uasset_disk_check": "PASS (79/79 refs, 76 unique, 0 missing)",
-    "textures_never_stream_check": "PASS (49/49 unique Texture2D assets never_stream=True, incl. Fab Crow N/R maps)",
+    "textures_never_stream_check": "PASS (49/49 unique Texture2D assets never_stream=True, incl. Fab Crow N/R maps & clean LESHEN_FORCE_TEX=1 BC_clean extraction)",
     "lod0_lock_check": "PASS (12/12 meshes: 8/8 SkeletalMeshes + 4/4 StaticMeshes verified via UE5 Subsystems with zero fallbacks)",
     "zero_cross_hero_reuse_check": "PASS (0% other-hero references verified live)",
-    "ue5_leshen_live_verify": "PASS (EXIT=0, zero-fallback readback: live sockets 0.0cm, live Contact 0.3333s, CPD 12/13/14, pedestal Z=[0,11.8]cm, git hygiene)",
+    "ue5_leshen_live_verify": "PASS (EXIT=0, zero-fallback readback: live sockets 0.0cm, live Contact 0.3333s, .t3d CPD 12/13/14 verified_by_graph=true, pedestal Z=[0,11.8]cm, git hygiene, fresh live -Bench)",
     "ue5_automation_registry": "PASS (Result=Success)",
     "ue5_automation_combat_lifecycle": "PASS (Result=Success)",
+    "ue5_automation_heroesv2_tabletop_fallback": "PASS (Registry + Assets + Actor Result=Success)",
     "formal_contract_verification": "PASS (leshen-lifecycle holds, exhaustive 27 states / 198 transitions, 98.7% mutation kill 296/300)",
     "blind_visual_qa_final_streak": "8 consecutive SHIP verdicts (R20..R27, peak 9.1/10, 0 P0 blockers)",
     "s08_arena_untouched": "PASS",
