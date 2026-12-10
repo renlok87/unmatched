@@ -77,6 +77,7 @@ def main():
     mi_marm = mi_marm_lit if mi_marm_lit is not None else _load("/Game/EnvMaps/Marmoreal/MI_Marmoreal_MapBoard")
     mi_ped = _load(f"{UE_MIS}/MI_Angel_Pedestal_Shared")
     mat_soft_shadow = _load(f"{UE_ROOT}/Materials/M_Angel_ContactShadow_Soft")
+    mat_dir_shadow = u.load_asset(f"{UE_ROOT}/Materials/M_Angel_CastShadow_Dir")
 
     board_a = u.EditorLevelLibrary.spawn_actor_from_class(
         u.StaticMeshActor, u.Vector(0.0, 0.0, 0.0), u.Rotator(pitch=0.0, yaw=180.0, roll=0.0)
@@ -99,11 +100,11 @@ def main():
         if isinstance(a, (u.DirectionalLight, u.SkyLight, u.PointLight, u.RectLight, u.PostProcessVolume)):
             a.destroy_actor()
 
-    # Primary tabletop directional key aligned cleanly with cast shadows (5.50 intensity -> sculptural faces & dark leather separation, ZERO chalky highlight blowout!)
+    # Primary tabletop directional key aligned cleanly with cast shadows (5.80 intensity -> crisp sculptural faces & grounded shadows!)
     key = u.EditorLevelLibrary.spawn_actor_from_class(
         u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-36.0, yaw=-138.0, roll=0.0)
     )
-    key.light_component.set_editor_property("intensity", 5.50)
+    key.light_component.set_editor_property("intensity", 5.80)
     key.light_component.set_editor_property("light_color", u.Color(255, 248, 240, 255))
     key.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     key.light_component.set_editor_property("cast_shadows", True)
@@ -150,7 +151,7 @@ def main():
         u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-20.0, yaw=-155.0, roll=0.0)
     )
     glint.set_actor_label("Board_SwordSteelGlint")
-    glint.light_component.set_editor_property("intensity", 1.85)
+    glint.light_component.set_editor_property("intensity", 2.45)
     glint.light_component.set_editor_property("light_color", u.Color(238, 244, 255, 255))
     glint.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     glint.light_component.set_editor_property("cast_shadows", False)
@@ -260,16 +261,27 @@ def main():
                 em_a.static_mesh_component.set_material(0, mi_embers)
             em_a.static_mesh_component.set_cast_shadow(False)
             grp.append(em_a)
-        # Crisp multiplicative ambient contact-occlusion halo extending visibly 6-10cm OUTSIDE the 48.8cm stone plinth perimeter onto Marmoreal!
+        # Crisp multiplicative ambient contact-occlusion halo + directional tabletop cast shadow grounding each plinth onto Marmoreal tiles!
         sh_a = u.EditorLevelLibrary.spawn_actor_from_class(
             u.StaticMeshActor, u.Vector(xy[0], xy[1], 0.14), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
         )
         sh_a.set_actor_label(f"{label}_SoftAOShadow")
         sh_a.static_mesh_component.set_static_mesh(plane_sm)
-        sh_a.set_actor_scale3d(u.Vector(0.84, 0.84, 1.0))
+        sh_a.set_actor_scale3d(u.Vector(0.86, 0.86, 1.0))
         sh_a.static_mesh_component.set_material(0, mat_soft_shadow)
         sh_a.static_mesh_component.set_cast_shadow(False)
         grp.append(sh_a)
+        if mat_dir_shadow is not None:
+            # Directional shadow cast along key light vector (yaw=-138 deg -> cast toward (-X, -Y) away from sun!)
+            ds_a = u.EditorLevelLibrary.spawn_actor_from_class(
+                u.StaticMeshActor, u.Vector(xy[0] - 20.0, xy[1] - 18.0, 0.13), u.Rotator(pitch=0.0, yaw=-48.0, roll=0.0)
+            )
+            ds_a.set_actor_label(f"{label}_DirCastShadow")
+            ds_a.static_mesh_component.set_static_mesh(plane_sm)
+            ds_a.set_actor_scale3d(u.Vector(0.56, 0.92, 1.0))
+            ds_a.static_mesh_component.set_material(0, mat_dir_shadow)
+            ds_a.static_mesh_component.set_cast_shadow(False)
+            grp.append(ds_a)
         return grp
 
     # Compact 5-miniature board formation keeping ALL 5 full minis, charcoal-slate plinths, illuminated faces & wide gleaming broadsword flats angled crisply at 55-deg!

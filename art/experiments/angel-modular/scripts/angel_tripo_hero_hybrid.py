@@ -1718,20 +1718,48 @@ def build_classic_shirt_front_only(
                 a, b = e.verts[0], e.verts[1]
                 vn9_nb.setdefault(a, []).append(b)
                 vn9_nb.setdefault(b, []).append(a)
-            for _ in range(6):
+            for _ in range(8):
                 upd9 = []
                 for v, nbs in vn9_nb.items():
                     if len(nbs) == 2 and v.co.y < 0.015:
                         upd9.append((v, v.co.lerp((nbs[0].co + nbs[1].co) * 0.5, 0.50)))
                 for v, np9 in upd9:
                     v.co = np9
-            ex9 = bmesh.ops.extrude_edge_only(bm9_btn, edges=vn9_es)
-            for g in ex9["geom"]:
-                if isinstance(g, bmesh.types.BMVert):
-                    g.co += Vector((0.0, 0.0032, -0.0008))
-                elif isinstance(g, bmesh.types.BMFace):
-                    g.material_index = 0
-                    g.smooth = True
+            # Seat outer hovering Classic shirt collar wings smoothly closer onto trapezius/clavicles (+3.0mm toward neck!)
+            for v_sc in bm9_btn.verts:
+                if 1.435 <= v_sc.co.z <= 1.545 and 0.042 < abs(v_sc.co.x) < 0.105 and v_sc.co.y < 0.025:
+                    w_sw = _smoothstep(1.435, 1.495, v_sc.co.z) * (1.0 - _smoothstep(0.080, 0.105, abs(v_sc.co.x)))
+                    v_sc.co.y += 0.0032 * w_sw
+            # Extrude clean inward lapel fold ONLY along the upper V-neck collar sides (z > 1.385, skipping the sharp V-base tip!)
+            # and copy valid shirt cloth UVs onto every extruded face -> KILLS the harsh black triangular V-neck base pinch in 03!
+            vn9_upper_es = [e for e in vn9_es if all(v.co.z > 1.385 for v in e.verts)]
+            if vn9_upper_es:
+                v_uv_sh: Dict[Any, Tuple[float, float]] = {}
+                for e in vn9_upper_es:
+                    for v in e.verts:
+                        if v not in v_uv_sh and v.link_loops:
+                            l0 = v.link_loops[0][uv9_b].uv
+                            v_uv_sh[v] = (float(l0.x), float(l0.y))
+                ex9 = bmesh.ops.extrude_edge_only(bm9_btn, edges=vn9_upper_es)
+                for g in ex9["geom"]:
+                    if isinstance(g, bmesh.types.BMVert):
+                        g.co += Vector((0.0, 0.0026, -0.0005))
+                    elif isinstance(g, bmesh.types.BMFace):
+                        g.material_index = 0
+                        g.smooth = True
+                        g.normal_update()
+                        if g.normal.y > 0.0:
+                            g.normal_flip()
+                        for lp_e in g.loops:
+                            uv_fb = v_uv_sh.get(lp_e.vert)
+                            if uv_fb is None:
+                                for e_nb in lp_e.vert.link_edges:
+                                    ov = e_nb.other_vert(lp_e.vert)
+                                    if ov in v_uv_sh:
+                                        uv_fb = v_uv_sh[ov]
+                                        break
+                            if uv_fb is not None:
+                                lp_e[uv9_b].uv = uv_fb
 
         p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.024 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.36]
         # Flatten Tripo's oversized 18mm baked button bosses smoothly back to placket plane BEFORE seating sleek 10.4mm tailored dress-shirt buttons!
@@ -2009,20 +2037,48 @@ def build_hybrid_shirt(
                 a, b = e.verts[0], e.verts[1]
                 vn9_nb.setdefault(a, []).append(b)
                 vn9_nb.setdefault(b, []).append(a)
-            for _ in range(6):
+            for _ in range(8):
                 upd9 = []
                 for v, nbs in vn9_nb.items():
                     if len(nbs) == 2 and v.co.y < 0.015:
                         upd9.append((v, v.co.lerp((nbs[0].co + nbs[1].co) * 0.5, 0.50)))
                 for v, np9 in upd9:
                     v.co = np9
-            ex9 = bmesh.ops.extrude_edge_only(bm9_btn, edges=vn9_es)
-            for g in ex9["geom"]:
-                if isinstance(g, bmesh.types.BMVert):
-                    g.co += Vector((0.0, 0.0032, -0.0008))
-                elif isinstance(g, bmesh.types.BMFace):
-                    g.material_index = 0
-                    g.smooth = True
+            # Seat outer hovering Classic shirt collar wings smoothly closer onto trapezius/clavicles (+3.0mm toward neck!)
+            for v_sc in bm9_btn.verts:
+                if 1.435 <= v_sc.co.z <= 1.545 and 0.042 < abs(v_sc.co.x) < 0.105 and v_sc.co.y < 0.025:
+                    w_sw = _smoothstep(1.435, 1.495, v_sc.co.z) * (1.0 - _smoothstep(0.080, 0.105, abs(v_sc.co.x)))
+                    v_sc.co.y += 0.0032 * w_sw
+            # Extrude clean inward lapel fold ONLY along the upper V-neck collar sides (z > 1.385, skipping the sharp V-base tip!)
+            # and copy valid shirt cloth UVs onto every extruded face -> KILLS the harsh black triangular V-neck base pinch in 03!
+            vn9_upper_es = [e for e in vn9_es if all(v.co.z > 1.385 for v in e.verts)]
+            if vn9_upper_es:
+                v_uv_sh: Dict[Any, Tuple[float, float]] = {}
+                for e in vn9_upper_es:
+                    for v in e.verts:
+                        if v not in v_uv_sh and v.link_loops:
+                            l0 = v.link_loops[0][uv9_b].uv
+                            v_uv_sh[v] = (float(l0.x), float(l0.y))
+                ex9 = bmesh.ops.extrude_edge_only(bm9_btn, edges=vn9_upper_es)
+                for g in ex9["geom"]:
+                    if isinstance(g, bmesh.types.BMVert):
+                        g.co += Vector((0.0, 0.0026, -0.0005))
+                    elif isinstance(g, bmesh.types.BMFace):
+                        g.material_index = 0
+                        g.smooth = True
+                        g.normal_update()
+                        if g.normal.y > 0.0:
+                            g.normal_flip()
+                        for lp_e in g.loops:
+                            uv_fb = v_uv_sh.get(lp_e.vert)
+                            if uv_fb is None:
+                                for e_nb in lp_e.vert.link_edges:
+                                    ov = e_nb.other_vert(lp_e.vert)
+                                    if ov in v_uv_sh:
+                                        uv_fb = v_uv_sh[ov]
+                                        break
+                            if uv_fb is not None:
+                                lp_e[uv9_b].uv = uv_fb
 
         p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.024 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.36]
         # Flatten Tripo's oversized 18mm baked button bosses smoothly back to placket plane BEFORE seating sleek 10.4mm tailored dress-shirt buttons!
