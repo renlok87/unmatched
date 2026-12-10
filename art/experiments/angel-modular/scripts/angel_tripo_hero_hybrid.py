@@ -1297,8 +1297,8 @@ def build_tripo_trousers(
             # 1. Structured 3D leather waistband ridge (+4mm) & belt loops around waist
             if pel_z - 0.010 <= p.z <= pel_z + 0.036:
                 wb_w = _smoothstep(pel_z - 0.010, pel_z + 0.002, p.z)
-                loop_ridge = 0.0032 * math.exp(-(((abs(p.x) - 0.095) / 0.008) ** 2)) + 0.0032 * math.exp(-((p.x / 0.008) ** 2)) * (1.0 if p.y > pel_y else 0.0)
-                v.co += Vector((n.x, n.y, 0.0)) * ((0.0038 + loop_ridge) * wb_w)
+                loop_ridge = 0.0052 * math.exp(-(((abs(p.x) - 0.095) / 0.008) ** 2)) + 0.0052 * math.exp(-((p.x / 0.008) ** 2)) * (1.0 if p.y > pel_y else 0.0)
+                v.co += Vector((n.x, n.y, 0.0)) * ((0.0058 + loop_ridge) * wb_w)
             # 2. Back yoke seam, sculpted rear patch pockets & deep horizontal/diagonal upper-thigh leather creases (04 left!)
             if 0.52 <= p.z <= pel_z + 0.01 and p.y > pel_y + 0.008:
                 w_bk2 = _smoothstep(pel_y + 0.008, pel_y + 0.042, p.y) * _smoothstep(0.52, 0.59, p.z)
@@ -1314,9 +1314,9 @@ def build_tripo_trousers(
                 ax = abs(p.x)
                 in_pkt_x = _smoothstep(0.032, 0.044, ax) * (1.0 - _smoothstep(0.122, 0.136, ax))
                 in_pkt_z = _smoothstep(0.775, 0.790, p.z) * (1.0 - _smoothstep(pel_z - 0.072, pel_z - 0.058, p.z))
-                pkt_pad = 0.0036 * in_pkt_x * in_pkt_z * w_bk2
-                pkt_slit = -0.0034 * in_pkt_x * math.exp(-(((p.z - (pel_z - 0.064)) / 0.006) ** 2)) * w_bk2
-                pkt_welt = 0.0038 * in_pkt_x * math.exp(-(((p.z - (pel_z - 0.056)) / 0.006) ** 2)) * w_bk2
+                pkt_pad = 0.0052 * in_pkt_x * in_pkt_z * w_bk2
+                pkt_slit = -0.0046 * in_pkt_x * math.exp(-(((p.z - (pel_z - 0.064)) / 0.006) ** 2)) * w_bk2
+                pkt_welt = 0.0052 * in_pkt_x * math.exp(-(((p.z - (pel_z - 0.056)) / 0.006) ** 2)) * w_bk2
                 # Curved back yoke step seam
                 yoke_step = -0.0022 * math.exp(-(((p.z - (pel_z - 0.020)) / 0.0065) ** 2)) * w_bk2
                 v.co.y += crease_y + pkt_pad + pkt_slit + pkt_welt + yoke_step
@@ -1647,16 +1647,15 @@ def build_classic_shirt_front_only(
                     c_vs.add(a); c_vs.add(b)
                     c_nb.setdefault(a, []).append(b)
                     c_nb.setdefault(b, []).append(a)
-                # Pull V-neck collar edge & ring-1 cleanly +5.2mm proud IN FRONT (-Y) of q_head skin + 24-pass C2 curve smoothing
-                # WITHOUT extruding a dark shadow lip backward into q_head skin -> 100% razor-smooth charcoal cloth border over clean bare chest in 03!
+                # Pull V-neck collar edge & ring-1 cleanly +6.5mm proud IN FRONT (-Y) & outward of q_head skin (kills lower-left neck collar clipping notch in 03!)
                 c_r1 = {e.other_vert(v) for v in c_vs for e in v.link_edges}
                 for v in (c_vs | c_r1):
                     loc_n, nrm_n, _, d_n = bvh_nk.find_nearest(v.co)
-                    if loc_n is not None and d_n < 0.020 and nrm_n.length > 1e-4:
+                    if loc_n is not None and d_n < 0.022 and nrm_n.length > 1e-4:
                         sd_n = (v.co - loc_n).dot(nrm_n)
-                        if sd_n < 0.0052:
+                        if sd_n < 0.0065:
                             sgn_vx = 1.0 if v.co.x >= 0.0 else -1.0
-                            v.co = loc_n + nrm_n.normalized() * 0.0056 + Vector((sgn_vx * 0.0018, -0.0018, 0.0))
+                            v.co = loc_n + nrm_n.normalized() * 0.0068 + Vector((sgn_vx * 0.0024, -0.0024, 0.0))
                             pushed_nk += 1
                 for _ in range(24):
                     upd_c = []
