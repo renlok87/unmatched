@@ -115,22 +115,22 @@ def main():
     except Exception:
         pass
 
-    # Restrained cool tabletop fill (1.65 instead of 3.60 -> eliminates frontal lighting contradiction & chalky blown-out faces/chests at 55-deg!)
+    # Balanced cool tabletop front fill (2.25 at pitch=-16 deg -> illuminates all 5 faces & Angelus Crimson leather cleanly at 55-deg!)
     fill_front = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-24.0, yaw=-108.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-16.0, yaw=-116.0, roll=0.0)
     )
-    fill_front.light_component.set_editor_property("intensity", 1.65)
-    fill_front.light_component.set_editor_property("light_color", u.Color(238, 244, 255, 255))
+    fill_front.light_component.set_editor_property("intensity", 2.25)
+    fill_front.light_component.set_editor_property("light_color", u.Color(242, 245, 255, 255))
     fill_front.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     fill_front.light_component.set_editor_property("cast_shadows", False)
 
-    # Subtle board-bounce fill (0.42) so eye sockets stay readable without flattening downward shading!
+    # Tabletop bounce fill (1.28) cleanly illuminating downward-tilted faces & eyes at 55-deg (kills deep brow pits in 06!)
     up_fill = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 200), u.Rotator(pitch=24.0, yaw=-110.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 200), u.Rotator(pitch=22.0, yaw=-110.0, roll=0.0)
     )
     up_fill.set_actor_label("Board_UpwardFaceFill")
-    up_fill.light_component.set_editor_property("intensity", 0.42)
-    up_fill.light_component.set_editor_property("light_color", u.Color(242, 240, 238, 255))
+    up_fill.light_component.set_editor_property("intensity", 1.28)
+    up_fill.light_component.set_editor_property("light_color", u.Color(246, 243, 240, 255))
     up_fill.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     up_fill.light_component.set_editor_property("cast_shadows", False)
 
@@ -139,11 +139,21 @@ def main():
     if cube_ib is not None:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_SPECIFIED_CUBEMAP)
         sky.light_component.set_editor_property("cubemap", cube_ib)
-        sky.light_component.set_editor_property("intensity", 1.68)
+        sky.light_component.set_editor_property("intensity", 1.98)
     else:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_CAPTURED_SCENE)
-        sky.light_component.set_editor_property("intensity", 1.68)
+        sky.light_component.set_editor_property("intensity", 1.98)
     sky.light_component.set_editor_property("real_time_capture", False)
+
+    # Dedicated forged-steel specular catchlight (yaw=-155 deg, pitch=-20 deg) so ALL 5 upright & lunging broadswords gleam bright forged silver at 55-deg!
+    glint = u.EditorLevelLibrary.spawn_actor_from_class(
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-20.0, yaw=-155.0, roll=0.0)
+    )
+    glint.set_actor_label("Board_SwordSteelGlint")
+    glint.light_component.set_editor_property("intensity", 1.85)
+    glint.light_component.set_editor_property("light_color", u.Color(238, 244, 255, 255))
+    glint.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
+    glint.light_component.set_editor_property("cast_shadows", False)
 
     rim = u.EditorLevelLibrary.spawn_actor_from_class(
         u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-28.0, yaw=48.0, roll=0.0)

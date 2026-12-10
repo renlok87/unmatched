@@ -809,6 +809,10 @@ def build_tripo_coat(
         if p.y > 0.042 and abs(p.x) < 0.095 and p.z > 1.525:
             w_bc = _smoothstep(0.042, 0.075, p.y) * (1.0 - _smoothstep(0.045, 0.095, abs(p.x))) * _smoothstep(1.525, 1.575, p.z)
             v.co.z -= 0.0155 * w_bc
+        # Hug upper flaring stand-up coat collar wings sleekly inward (-12% X) around jawline matching angel-front.png (kills overly wide flared collar & hides side-neck gap in 03!)
+        if p.z > 1.465 and 0.078 < abs(p.x) < 0.170 and p.y < 0.068:
+            w_cw = _smoothstep(1.465, 1.545, p.z) * _smoothstep(0.078, 0.112, abs(p.x)) * (1.0 - _smoothstep(0.145, 0.170, abs(p.x)))
+            v.co.x *= (1.0 - 0.125 * w_cw)
     chest_c0 = [
         v for v in bm_c0.verts
         if (not v.is_boundary)
@@ -1744,18 +1748,19 @@ def build_classic_shirt_front_only(
                 if d_b < 0.0145 and v.co.y < base_y:
                     w_fl = 1.0 - _smoothstep(0.004, 0.0145, d_b)
                     v.co.y = v.co.y * (1.0 - 0.85 * w_fl) + base_y * (0.85 * w_fl)
-            btn_ctrs.append(Vector((pk.x, base_y - 0.0010, pk.z)))
+            btn_ctrs.append(Vector((pk.x, base_y - 0.0018, pk.z)))
 
-        # Seat 4 crisp physical 11.2mm (r_out=5.6mm, proud 2.7mm bevel!) satin dark-horn buttons matching angel-front.png 1:1 (ZERO soft painted circles!)
+        # Seat 4 crisp physical 12.4mm (r_out=6.2mm, proud 3.6mm bevel!) glossy obsidian-horn 3D buttons with NON-DEGENERATE circular UV disks!
+        # Maps onto dedicated glossy dark-horn corner [0.006..0.044, 0.006..0.044] of T_Tripo_shirt_front_BC/R (0 slot changes, razor-crisp 3D buttons in 03!)
         for ctr_b in btn_ctrs:
-            n_bs = 20
-            r_out = 0.0056
-            r_in = 0.0040
-            th_b = 0.0027
-            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0008, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
-            rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.78, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            n_bs = 24
+            r_out = 0.0062
+            r_in = 0.0044
+            th_b = 0.0036
+            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0010, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.76, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
-            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.80, 0.0)))
+            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.82, 0.0)))
             new_bfs = []
             for k in range(n_bs):
                 kn = (k + 1) % n_bs
@@ -1768,7 +1773,10 @@ def build_classic_shirt_front_only(
                 if bf.normal.y > 0.0:
                     bf.normal_flip()
                 for lp in bf.loops:
-                    lp[uv9_b].uv = btn_uv
+                    rel_b = lp.vert.co - ctr_b
+                    u_b = 0.025 + max(-0.016, min(0.016, (rel_b.x / max(1e-4, r_out)) * 0.015))
+                    v_b = 0.025 + max(-0.016, min(0.016, (rel_b.z / max(1e-4, r_out)) * 0.015))
+                    lp[uv9_b].uv = (u_b, v_b)
     bm9_btn.normal_update()
     bm9_btn.to_mesh(p9.data)
     bm9_btn.free()
@@ -2031,18 +2039,19 @@ def build_hybrid_shirt(
                 if d_b < 0.0145 and v.co.y < base_y:
                     w_fl = 1.0 - _smoothstep(0.004, 0.0145, d_b)
                     v.co.y = v.co.y * (1.0 - 0.85 * w_fl) + base_y * (0.85 * w_fl)
-            btn_ctrs.append(Vector((pk.x, base_y - 0.0010, pk.z)))
+            btn_ctrs.append(Vector((pk.x, base_y - 0.0018, pk.z)))
 
-        # Seat 4 crisp physical 11.2mm (r_out=5.6mm, proud 2.7mm bevel!) satin dark-horn buttons matching angel-front.png 1:1 (ZERO soft painted circles!)
+        # Seat 4 crisp physical 12.4mm (r_out=6.2mm, proud 3.6mm bevel!) glossy obsidian-horn 3D buttons with NON-DEGENERATE circular UV disks!
+        # Maps onto dedicated glossy dark-horn corner [0.006..0.044, 0.006..0.044] of T_Tripo_shirt_front_BC/R (0 slot changes, razor-crisp 3D buttons in 03!)
         for ctr_b in btn_ctrs:
-            n_bs = 20
-            r_out = 0.0056
-            r_in = 0.0040
-            th_b = 0.0027
-            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0008, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
-            rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.78, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            n_bs = 24
+            r_out = 0.0062
+            r_in = 0.0044
+            th_b = 0.0036
+            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0010, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.76, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
-            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.80, 0.0)))
+            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.82, 0.0)))
             new_bfs = []
             for k in range(n_bs):
                 kn = (k + 1) % n_bs
@@ -2055,7 +2064,10 @@ def build_hybrid_shirt(
                 if bf.normal.y > 0.0:
                     bf.normal_flip()
                 for lp in bf.loops:
-                    lp[uv9_b].uv = btn_uv
+                    rel_b = lp.vert.co - ctr_b
+                    u_b = 0.025 + max(-0.016, min(0.016, (rel_b.x / max(1e-4, r_out)) * 0.015))
+                    v_b = 0.025 + max(-0.016, min(0.016, (rel_b.z / max(1e-4, r_out)) * 0.015))
+                    lp[uv9_b].uv = (u_b, v_b)
     bm9_btn.normal_update()
     bm9_btn.to_mesh(p9.data)
     bm9_btn.free()
