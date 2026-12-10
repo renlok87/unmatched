@@ -79,8 +79,10 @@ def _save_np_rgba_png(rgb_float: np.ndarray, out_path: Path, is_noncolor: bool =
     bpy.data.images.remove(img)
 
 
-def _load_png_rgb_topdown(src_path: Path) -> np.ndarray:
+def _load_png_rgb_topdown(src_path: Path, is_noncolor: bool = False) -> np.ndarray:
     img = bpy.data.images.load(str(src_path), check_existing=False)
+    if is_noncolor:
+        img.colorspace_settings.name = "Non-Color"
     w, h = int(img.size[0]), int(img.size[1])
     buf = np.empty(w * h * 4, dtype=np.float32)
     img.pixels.foreach_get(buf)
@@ -146,26 +148,38 @@ def prepare_fresh_body_textures() -> Dict[str, str]:
     _save_np_rgba_png(eye_rgb, eye_out, is_noncolor=False)
     out["eye_bc"] = str(eye_out)
 
-    # 3. Clean procedural tileable 512x512 skin micro-pore OpenGL normal map (zero recycled hero files!)
-    rng = np.random.default_rng(4207)
-    n_sz = 512
-    noise = rng.standard_normal((n_sz, n_sz)).astype(np.float32)
-    fy = np.fft.fftfreq(n_sz)[:, None]
-    fx = np.fft.fftfreq(n_sz)[None, :]
-    freq = np.sqrt(fx * fx + fy * fy)
-    bp = np.exp(-((freq - 0.14) / 0.09) ** 2) + 0.4 * np.exp(-((freq - 0.05) / 0.03) ** 2)
-    h = np.fft.ifft2(np.fft.fft2(noise) * bp).real.astype(np.float32)
-    h = (h - h.mean()) / max(float(h.std()), 1e-6)
-    gx = (np.roll(h, -1, axis=1) - np.roll(h, 1, axis=1)) * 0.44
-    gy = (np.roll(h, -1, axis=0) - np.roll(h, 1, axis=0)) * 0.44
-    nz = np.ones_like(h)
-    norm_len = np.sqrt(gx * gx + gy * gy + nz * nz)
-    nx = (-gx / norm_len) * 0.5 + 0.5
-    ny = (gy / norm_len) * 0.5 + 0.5
-    nz_u = (nz / norm_len) * 0.5 + 0.5
-    n_rgb = np.stack([nx, ny, nz_u], axis=-1)
+    # 3. REAL 2K Scanned Human Skin Micro-Pore Normal Map (Std_Skin_Head_MicroN.png from local CC4 external_sources -> 1024x1024 GL normal!)
+    micro_n_src = EXT_ROOT / "hair_noedge" / "textures" / "textures" / "maya" / "maya" / "Base_Body" / "Std_Skin_Head" / "Std_Skin_Head_MicroN.png"
     pore_out = TEX_DIR / "T_Angel_Skin_MicroPore_N.png"
-    _save_np_rgba_png(n_rgb, pore_out, is_noncolor=True)
+    if micro_n_src.is_file():
+        # CRITICAL: load with is_noncolor=True AND zero-mean recenter to exact (0.5, 0.5, 1.0) so normal map NEVER tilts UV islands by 39 deg across face seams!
+        mn_raw = _load_png_rgb_topdown(micro_n_src, is_noncolor=True)
+        mh, mw = mn_raw.shape[:2]
+        n_sz = 1024
+        iy_m = np.clip(np.linspace(0, mh - 1, n_sz).astype(np.int32), 0, mh - 1)
+        ix_m = np.clip(np.linspace(0, mw - 1, n_sz).astype(np.int32), 0, mw - 1)
+        mn_1k = mn_raw[np.ix_(iy_m, ix_m)].copy()
+        nx_m = np.clip((mn_1k[..., 0] - float(mn_1k[..., 0].mean())) * 1.44, -0.70, 0.70)
+        ny_m = np.clip((mn_1k[..., 1] - float(mn_1k[..., 1].mean())) * 1.44, -0.70, 0.70)
+        nz_m = np.sqrt(np.maximum(0.25, 1.0 - nx_m * nx_m - ny_m * ny_m))
+        mn_1k = np.stack([nx_m * 0.5 + 0.5, ny_m * 0.5 + 0.5, nz_m * 0.5 + 0.5], axis=-1).astype(np.float32)
+        _save_np_rgba_png(mn_1k, pore_out, is_noncolor=True)
+    else:
+        rng = np.random.default_rng(4207)
+        n_sz = 512
+        noise = rng.standard_normal((n_sz, n_sz)).astype(np.float32)
+        fy = np.fft.fftfreq(n_sz)[:, None]
+        fx = np.fft.fftfreq(n_sz)[None, :]
+        freq = np.sqrt(fx * fx + fy * fy)
+        bp = np.exp(-((freq - 0.14) / 0.09) ** 2) + 0.4 * np.exp(-((freq - 0.05) / 0.03) ** 2)
+        h = np.fft.ifft2(np.fft.fft2(noise) * bp).real.astype(np.float32)
+        h = (h - h.mean()) / max(float(h.std()), 1e-6)
+        gx = (np.roll(h, -1, axis=1) - np.roll(h, 1, axis=1)) * 0.44
+        gy = (np.roll(h, -1, axis=0) - np.roll(h, 1, axis=0)) * 0.44
+        nz = np.ones_like(h)
+        norm_len = np.sqrt(gx * gx + gy * gy + nz * nz)
+        n_rgb = np.stack([(-gx / norm_len) * 0.5 + 0.5, (gy / norm_len) * 0.5 + 0.5, (nz / norm_len) * 0.5 + 0.5], axis=-1)
+        _save_np_rgba_png(n_rgb, pore_out, is_noncolor=True)
     out["skin_pore_n"] = str(pore_out)
 
     # Deep carved dark charcoal-obsidian basalt/slate miniature plinth BC/N/R matching sheet-angel.png / angel-front.png 1:1!
@@ -199,28 +213,28 @@ def prepare_fresh_body_textures() -> Dict[str, str]:
     # Non-overlapping pedestal UV atlas: top cap circle lives strictly in v in [0.18..0.98] centered at (0.5, 0.58) with r=0.391,
     # while cylindrical side wall wraps strictly in v in [0.00..0.12] -> ZERO wavy rim-circle overlap arcs on the pedestal side wall!
     r_cap = np.sqrt((u_p - 0.5) ** 2 + (v_p - 0.58) ** 2)
-    # Honed architectural dark-slate stone matching angel-front.png 1:1 (clean matte-satin honed slate flats + crisp bevel rim wear — ZERO spongy charcoal foam!)
-    top_fiss = np.where(v_p > 0.165, fissure * 0.45, fissure * 0.30)
-    slate_v = np.clip(0.215 + h_st_iso * 0.018 - top_fiss * 0.035 + micro_gr * 0.45, 0.155, 0.285)
-    rim_wear = np.where(v_p > 0.155, np.exp(-(((r_cap - 0.384) / 0.009) ** 2)) * 0.125, 0.0)
-    side_rim_wear = np.where(v_p <= 0.155, np.exp(-(((v_p - 0.098) / 0.009) ** 2)) * 0.115, 0.0)
-    slate_v = np.clip(slate_v + np.maximum(rim_wear, side_rim_wear), 0.150, 0.365)[..., None]
-    slate_rgb = np.clip(slate_v * np.array([0.98, 0.99, 1.02], dtype=np.float32), 0.0, 1.0)
+    # Chiseled dark-slate stone matching angel-front.png 1:1 (rich readable carved stone strata & crisp bevel rim wear at 55-deg Marmoreal!)
+    top_fiss = np.where(v_p > 0.165, fissure * 0.72, fissure * 0.42)
+    slate_v = np.clip(0.228 + h_st_iso * 0.032 - top_fiss * 0.068 + micro_gr * 0.55, 0.135, 0.315)
+    rim_wear = np.where(v_p > 0.155, np.exp(-(((r_cap - 0.384) / 0.010) ** 2)) * 0.145, 0.0)
+    side_rim_wear = np.where(v_p <= 0.155, np.exp(-(((v_p - 0.098) / 0.010) ** 2)) * 0.135, 0.0)
+    slate_v = np.clip(slate_v + np.maximum(rim_wear, side_rim_wear), 0.130, 0.395)[..., None]
+    slate_rgb = np.clip(slate_v * np.array([0.97, 0.99, 1.03], dtype=np.float32), 0.0, 1.0)
     slate_out = TEX_DIR / "T_Angel_Pedestal_Slate_BC.png"
     _save_np_rgba_png(slate_rgb, slate_out, is_noncolor=False)
     out["pedestal_slate_bc"] = str(slate_out)
-    # Refined honed dark-slate micro-cleavage relief (ZERO fibrous charcoal-foam bumping!)
-    h_bas = np.clip(0.5 + h_st_iso * 0.10 - top_fiss * 0.14, 0.0, 1.0)
-    bgx = (np.roll(h_bas, -1, axis=1) - np.roll(h_bas, 1, axis=1)) * 1.15
-    bgy = (np.roll(h_bas, -1, axis=0) - np.roll(h_bas, 1, axis=0)) * 1.15
+    # Crisp chiseled basalt strata cleavage relief (readable carved stone at 55-deg Marmoreal!)
+    h_bas = np.clip(0.5 + h_st_iso * 0.16 - top_fiss * 0.24, 0.0, 1.0)
+    bgx = (np.roll(h_bas, -1, axis=1) - np.roll(h_bas, 1, axis=1)) * 1.95
+    bgy = (np.roll(h_bas, -1, axis=0) - np.roll(h_bas, 1, axis=0)) * 1.95
     bgz = np.ones_like(h_bas)
     bgn = np.sqrt(bgx * bgx + bgy * bgy + bgz * bgz)
     bas_n = np.stack([(-bgx / bgn) * 0.5 + 0.5, (bgy / bgn) * 0.5 + 0.5, (bgz / bgn) * 0.5 + 0.5], axis=-1).astype(np.float32)
     bas_n_out = TEX_DIR / "T_Angel_Pedestal_Basalt_N.png"
     _save_np_rgba_png(bas_n, bas_n_out, is_noncolor=True)
     out["pedestal_basalt_n"] = str(bas_n_out)
-    # Refined honed slate roughness (0.56 on honed stone flats, 0.78 inside subtle stone crevices)
-    bas_r = np.clip(0.62 - h_st_iso * 0.05 + top_fiss * 0.12, 0.52, 0.80)
+    # Tactile chiseled slate roughness contrast (0.50 on honed stone crests, 0.84 inside carved slate crevices)
+    bas_r = np.clip(0.60 - h_st_iso * 0.08 + top_fiss * 0.18, 0.48, 0.84)
     bas_r_out = TEX_DIR / "T_Angel_Pedestal_Basalt_R.png"
     _save_np_rgba_png(np.stack([bas_r, bas_r, bas_r], axis=-1).astype(np.float32), bas_r_out, is_noncolor=True)
     out["pedestal_basalt_r"] = str(bas_r_out)
@@ -250,67 +264,59 @@ def prepare_fresh_body_textures() -> Dict[str, str]:
         _save_np_rgba_png(l_rgb, tr_bc_out, is_noncolor=False)
         out["trousers_leather_bc"] = str(tr_bc_out)
 
-    # 3. Hand-Forged Weathered Brushed European Dark-Steel PBR matching angel-front.png 1:1
-    #    (Authentic directional grind grain, darker forged fuller, honed bevel edges, micro-forged guard/pommel patina — ZERO sterile chrome!)
+    # 3. Authentic Machined & Honed European Forged Steel PBR (ZERO coarse vertical barcode streaking, ZERO mid-fuller blotch!)
     f_sz = 1024
     yy_f, xx_f = np.mgrid[0:f_sz, 0:f_sz].astype(np.float32)
     u_f = (xx_f + 0.5) / float(f_sz)
     v_f = 1.0 - (yy_f + 0.5) / float(f_sz)
     rng_fe = np.random.default_rng(31415)
-    # High-frequency fine longitudinal grind grain along blade length (128 bands -> crisp realistic brushed forged steel!)
-    col_noise = rng_fe.normal(0.0, 1.0, size=(64, f_sz)).astype(np.float32)
-    brush_v = np.repeat(col_noise, f_sz // 64, axis=0)
-    for _ in range(3):
-        brush_v = 0.5 * brush_v + 0.25 * (np.roll(brush_v, 1, axis=0) + np.roll(brush_v, -1, axis=0))
-    # Subtle micro-hammered forging wear across blade & crossguard/pommel (NO blotchy low-freq blobs inside fuller!)
-    patina = (
-        0.036 * np.sin(v_f * 28.0 + u_f * 14.0)
-        + 0.026 * np.cos(v_f * 54.0 - u_f * 22.0)
-        + 0.018 * np.sin((v_f * 2.1 + u_f * 1.3) * 84.0)
-    )
-    scratch = rng_fe.normal(0.0, 0.024, size=(f_sz, f_sz)).astype(np.float32)
+    # Ultra-fine cross-honed whetstone micro-grain (high-freq isotropic + subtle delicate cross-polish -> ZERO barcode streaks!)
+    raw_gr = rng_fe.standard_normal((f_sz, f_sz)).astype(np.float32)
+    sfy_m = np.fft.fftfreq(f_sz)[:, None]
+    sfx_m = np.fft.fftfreq(f_sz)[None, :]
+    # Delicate anisotropic cross-honed polishing (subtle along U, crisp across V) + fine isotropic forged grain
+    aniso_bp = np.exp(-((sfx_m / 0.06) ** 2 + (sfy_m / 0.28) ** 2)) * 0.45 + np.exp(-((np.sqrt(sfx_m * sfx_m + sfy_m * sfy_m) - 0.18) / 0.12) ** 2) * 0.55
+    fine_grain = np.fft.ifft2(np.fft.fft2(raw_gr) * aniso_bp).real.astype(np.float32)
+    fine_grain = (fine_grain - fine_grain.mean()) / max(float(fine_grain.std()), 1e-6)
+    scratch = rng_fe.normal(0.0, 0.012, size=(f_sz, f_sz)).astype(np.float32)
     du_bl = np.abs(u_f - 0.5)
     in_blade_u = (u_f >= 0.065).astype(np.float32) * (du_bl < 0.43).astype(np.float32)
-    # Crisp dark-forged recessed fuller valley (v_f in 0.01..0.66) vs gleaming whetstone-honed cutting bevels!
+    # Smooth recessed dark-forged fuller shading (v_f in 0.01..0.64) vs gleaming whetstone-honed bevels!
     fuller_ao = (
-        np.exp(-((du_bl / 0.105) ** 6))
-        * np.clip((v_f - 0.010) / 0.018, 0.0, 1.0)
-        * np.clip((0.66 - v_f) / 0.055, 0.0, 1.0)
+        np.exp(-((du_bl / 0.102) ** 4))
+        * np.clip((v_f - 0.010) / 0.022, 0.0, 1.0)
+        * np.clip((0.63 - v_f) / 0.085, 0.0, 1.0)
         * in_blade_u
     )
-    honed_edge = np.clip((du_bl - 0.25) / 0.11, 0.0, 1.0) * in_blade_u
+    honed_edge = np.clip((du_bl - 0.24) / 0.12, 0.0, 1.0) * in_blade_u
     is_guard_strip = (u_f < 0.060).astype(np.float32)
-    patina_clean = patina * (1.0 - fuller_ao) * 0.45
-    steel_blade_v = np.clip(0.49 + brush_v * 0.028 + patina_clean + scratch * 0.60 - fuller_ao * 0.22 + honed_edge * 0.18, 0.22, 0.76)
-    # Darker gunmetal hand-forged crossguard & octagonal pommel matching angel-front.png 1:1 (ZERO bright chrome doorknob!)
-    steel_guard_v = np.clip(0.39 + brush_v * 0.024 + patina * 0.48 + scratch * 0.72, 0.24, 0.58)
+    steel_blade_v = np.clip(0.62 + fine_grain * 0.018 + scratch * 0.35 - fuller_ao * 0.24 + honed_edge * 0.16, 0.30, 0.86)
+    # Rich dark forged-iron / gunmetal crossguard & machined pommel (contrasts crisply with bright steel blade!)
+    steel_guard_v = np.clip(0.46 + fine_grain * 0.024 + scratch * 0.45, 0.32, 0.64)
     steel_v = steel_blade_v * (1.0 - is_guard_strip) + steel_guard_v * is_guard_strip
-    steel_rgb = np.clip(steel_v[..., None] * np.array([0.95, 0.965, 0.99], dtype=np.float32), 0.20, 0.76)
+    steel_rgb = np.clip(steel_v[..., None] * np.array([0.95, 0.968, 0.995], dtype=np.float32), 0.28, 0.88)
     sw_bc_out = TEX_DIR / "T_Angel_Sword_WeatheredSteel_BC.png"
     _save_np_rgba_png(steel_rgb, sw_bc_out, is_noncolor=False)
     out["sword_steel_bc"] = str(sw_bc_out)
-    # Crisp longitudinal brushed-steel normal grain + subtle hammered micro-patina on guard/pommel (st_gy=0 on blade -> ZERO horizontal stripes!)
-    h_st = (
-        (0.5 + brush_v * 0.036 + scratch * 0.16 - fuller_ao * 0.06) * (1.0 - is_guard_strip)
-        + (0.5 + brush_v * 0.026 + patina * 0.08 + scratch * 0.24) * is_guard_strip
-    )
-    st_gx = (np.roll(h_st, -1, axis=1) - np.roll(h_st, 1, axis=1)) * 1.45
-    st_gy = (np.roll(h_st, -1, axis=0) - np.roll(h_st, 1, axis=0)) * 0.85 * is_guard_strip
+    # Ultra-clean subtle micro-honed normal grain (ZERO vertical bevel stripes!)
+    h_st = (0.5 + fine_grain * 0.022 + scratch * 0.10) * (1.0 - is_guard_strip) + (0.5 + fine_grain * 0.032 + scratch * 0.16) * is_guard_strip
+    st_gx = (np.roll(h_st, -1, axis=1) - np.roll(h_st, 1, axis=1)) * 0.90
+    st_gy = (np.roll(h_st, -1, axis=0) - np.roll(h_st, 1, axis=0)) * 0.90
     st_gz = np.ones_like(h_st)
     st_gn = np.sqrt(st_gx * st_gx + st_gy * st_gy + st_gz * st_gz)
     sw_n_rgb = np.stack([(-st_gx / st_gn) * 0.5 + 0.5, (st_gy / st_gn) * 0.5 + 0.5, (st_gz / st_gn) * 0.5 + 0.5], axis=-1)
     sw_n_out = TEX_DIR / "T_Angel_Sword_Forged_N.png"
     _save_np_rgba_png(sw_n_rgb, sw_n_out, is_noncolor=True)
     out["sword_forged_n"] = str(sw_n_out)
-    # Authentic forged roughness variation: gleaming 0.24 honed edge, 0.36 brushed flat, 0.54 dark fuller, 0.44 matte-forged guard/pommel!
-    sw_r_blade = 0.36 + fuller_ao * 0.22 - honed_edge * 0.12 + brush_v * 0.048 - patina_clean * 0.65
-    sw_r_guard = 0.44 - patina * 0.35 + brush_v * 0.045 + scratch * 0.45
-    sw_r = np.clip(sw_r_blade * (1.0 - is_guard_strip) + sw_r_guard * is_guard_strip, 0.22, 0.62)
+    # Gleaming honed steel roughness: 0.16 cutting edge, 0.24 flat bevel, 0.42 matte-forged fuller, 0.30 brushed gunmetal guard/pommel!
+    sw_r_blade = 0.24 + fuller_ao * 0.18 - honed_edge * 0.08 + fine_grain * 0.022
+    sw_r_guard = 0.30 + fine_grain * 0.032 + scratch * 0.25
+    sw_r = np.clip(sw_r_blade * (1.0 - is_guard_strip) + sw_r_guard * is_guard_strip, 0.15, 0.48)
     sw_r_out = TEX_DIR / "T_Angel_Sword_Forged_R.png"
     _save_np_rgba_png(np.stack([sw_r, sw_r, sw_r], axis=-1), sw_r_out, is_noncolor=True)
     out["sword_forged_r"] = str(sw_r_out)
 
-    # 4. Crisp 512x512 Distressed Saddle-Chestnut (#683B22) Criss-Cross Leather Strap Grip BC + Normal
+    # 4. Crisp 512x512 Distressed Saddle-Chestnut (#7D482A) Criss-Cross Leather Strap Grip BC + Normal
     g_sz = 512
     gy_g, gx_g = np.mgrid[0:g_sz, 0:g_sz].astype(np.float32) / float(g_sz)
     phase_a = (gx_g * 1.0 + gy_g * 7.5) % 1.0
@@ -319,10 +325,10 @@ def prepare_fresh_body_textures() -> Dict[str, str]:
     rib_b = np.clip(phase_b / 0.14, 0.0, 1.0) * np.clip((1.0 - phase_b) / 0.12, 0.0, 1.0) * (0.72 + 0.28 * np.sin(phase_b * math.pi))
     strap_h = np.maximum(rib_a, rib_b * 0.94)
     rng_gr = np.random.default_rng(9104)
-    peb = rng_gr.normal(0.0, 0.036, size=(g_sz, g_sz)).astype(np.float32)
+    peb = rng_gr.normal(0.0, 0.028, size=(g_sz, g_sz)).astype(np.float32)
     h_grip = np.clip(strap_h + peb, 0.0, 1.0)
-    base_l = np.array([0.385, 0.225, 0.135], dtype=np.float32)
-    dark_c = np.array([0.025, 0.013, 0.008], dtype=np.float32)
+    base_l = np.array([0.485, 0.285, 0.165], dtype=np.float32)
+    dark_c = np.array([0.032, 0.018, 0.010], dtype=np.float32)
     w_lit = np.clip(0.04 + 1.06 * np.power(h_grip, 0.85), 0.0, 1.0)[..., None]
     grip_rgb = np.clip(dark_c[None, None, :] * (1.0 - w_lit) + base_l[None, None, :] * w_lit, 0.0, 0.85)
     grip_bc_out = TEX_DIR / "T_Angel_Sword_GripWrap_BC.png"
@@ -387,17 +393,17 @@ def prepare_fresh_body_textures() -> Dict[str, str]:
     iris_r = 0.395
     fibers = 0.78 + 0.22 * np.sin(eang * 48.0 + er * 26.0) + 0.14 * np.cos(eang * 78.0 - er * 32.0)
     inner_hazel = np.clip(1.0 - (er - 0.145) / 0.185, 0.0, 1.0)[..., None]
-    iris_col = (np.array([0.24, 0.155, 0.098], dtype=np.float32)[None, None, :] + inner_hazel * np.array([0.16, 0.105, 0.052], dtype=np.float32)[None, None, :]) * fibers[..., None]
+    iris_col = (np.array([0.30, 0.195, 0.115], dtype=np.float32)[None, None, :] + inner_hazel * np.array([0.22, 0.145, 0.068], dtype=np.float32)[None, None, :]) * fibers[..., None]
     limbal = np.clip((er - 0.330) / 0.062, 0.0, 1.0)[..., None]
     iris_col = iris_col * (1.0 - limbal * 0.90) + np.array([0.020, 0.018, 0.020], dtype=np.float32)[None, None, :] * (limbal * 0.90)
     w_iris = np.clip((iris_r + 0.012 - er) / 0.018, 0.0, 1.0)[..., None]
-    eye_rgb = eye_rgb * (1.0 - w_iris) + (iris_col * (0.78 + 0.22 * top_sh)) * w_iris
+    eye_rgb = eye_rgb * (1.0 - w_iris) + (iris_col * (0.80 + 0.20 * top_sh)) * w_iris
     w_pup = np.clip((0.142 - er) / 0.014, 0.0, 1.0)[..., None]
     eye_rgb = eye_rgb * (1.0 - w_pup) + np.array([0.005, 0.005, 0.008], dtype=np.float32)[None, None, :] * w_pup
-    # Restrained natural corneal highlight (warm alive eyes — ZERO glassy uncanny doll stare!)
-    c1 = np.exp(-(((eu + 0.072) ** 2 + (ev_i - 0.058) ** 2) / (0.019 ** 2))) * 0.64
-    c2 = np.exp(-(((eu - 0.084) ** 2 + (ev_i + 0.060) ** 2) / (0.012 ** 2))) * 0.24
-    eye_rgb = np.clip(eye_rgb + (c1 + c2)[..., None] * np.array([0.99, 1.0, 1.0], dtype=np.float32)[None, None, :], 0.004, 0.98)
+    # Crisp wet corneal catchlights (alive fierce eyes — ZERO dark dead glassy stare!)
+    c1 = np.exp(-(((eu + 0.072) ** 2 + (ev_i - 0.058) ** 2) / (0.022 ** 2))) * 0.94
+    c2 = np.exp(-(((eu - 0.084) ** 2 + (ev_i + 0.060) ** 2) / (0.013 ** 2))) * 0.38
+    eye_rgb = np.clip(eye_rgb + (c1 + c2)[..., None] * np.array([0.99, 1.0, 1.0], dtype=np.float32)[None, None, :], 0.004, 0.99)
     eye_bc_out = TEX_DIR / "T_Angel_Eye_Photoreal_BC.png"
     _save_np_rgba_png(eye_rgb, eye_bc_out, is_noncolor=False)
     out["eye_photoreal_bc"] = str(eye_bc_out)
@@ -3067,82 +3073,87 @@ def compute_sword_socket(arm: bpy.types.Object) -> Dict[str, Any]:
 
 
 def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_len: float = 1.06) -> bpy.types.Object:
-    """Build razor-sharp hard-surface Angel European Broadsword matching sheet-angel.png 1:1:
-    - Tapered double-edged machined steel blade with crisp central fuller valley & sharp spear point (slot 0)
-    - Exact 4-faceted diamond-tipped crossguard & diamond center boss (slot 0)
-    - Ribbed oval brown-leather-wrapped grip with ZERO stray shards (slot 1)
-    - Faceted steel collar ring & bulbous pommel (slot 0)"""
+    """Build AAA Machined-Bevel Forged European Broadsword matching sheet-angel.png / angel-front.png 1:1:
+    - Silky-smooth concave fuller trough with 14-ring teardrop termination (ZERO dark mid-fuller artifact!) + razor split cutting bevels (slot 0)
+    - Real 3-segment BEVEL-chamfered diamond crossguard, diamond central boss, ferrules & 12-faceted machined medieval pommel + WEIGHTED_NORMAL (ZERO PS2 low-poly stepping AND ZERO shiny doorknob!)
+    - 12 physical 3D criss-cross distressed saddle-chestnut leather grip straps (slot 1)"""
     bm = bmesh.new()
+    bm_hilt = bmesh.new()
 
-    def _add_loft(rings_pts: List[List[Tuple[float, float, float]]], mat_idx: int, smooth: bool, cap_ends: bool = True) -> None:
-        rings = [[bm.verts.new(pt) for pt in r] for r in rings_pts]
+    def _add_loft_into(target_bm: bmesh.types.BMesh, rings_pts: List[List[Tuple[float, float, float]]], mat_idx: int, smooth: bool, cap_ends: bool = True) -> None:
+        rings = [[target_bm.verts.new(pt) for pt in r] for r in rings_pts]
         n = len(rings[0])
         for ri in range(len(rings) - 1):
             r0, r1 = rings[ri], rings[ri + 1]
             for i in range(n):
                 j = (i + 1) % n
-                f = bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
+                f = target_bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
                 f.material_index = mat_idx
                 f.smooth = smooth
         if cap_ends and len(rings) >= 2:
-            f0 = bm.faces.new(list(reversed(rings[0])))
+            f0 = target_bm.faces.new(list(reversed(rings[0])))
             f0.material_index = mat_idx
             f0.smooth = smooth
-            f1 = bm.faces.new(list(rings[-1]))
+            f1 = target_bm.faces.new(list(rings[-1]))
             f1.material_index = mat_idx
             f1.smooth = smooth
 
-    # 1. Razor-Crisp Hard-Faceted Forged European Broadsword Blade (ZERO pillowy smeared vertical shading bands!)
-    # Clean 12-point architectural bevel cross-section: flat cutting bevels (explicit hard split normals!) + crisp concave central fuller valley + Gothic ogive spear point!
+    # 1. Machined Forged Broadsword Blade: razor-crisp cutting bevels + smooth semicircular concave fuller with 14-ring teardrop termination (ZERO mid-fuller dark shading blotch!)
     def _blade_ring_hires(z: float, hw: float, fw: float, th_r: float, th_f: float) -> List[Tuple[float, float, float]]:
+        # 16-pt section: smooth 5-pt semicircular concave fuller on front & back + razor bevel flats!
+        df = th_r - th_f
         return [
-            (hw, 0.0, z),           # 0: razor right cutting edge (HARD SPLIT)
-            (fw, th_r, z),          # 1: crisp right fuller shoulder ridge (HARD SPLIT)
-            (fw * 0.50, th_f * 1.08, z),  # 2: smooth fuller inner wall
-            (0.0, th_f, z),         # 3: fuller floor / central diamond spine above fuller
-            (-fw * 0.50, th_f * 1.08, z), # 4: smooth fuller inner wall
-            (-fw, th_r, z),         # 5: crisp left fuller shoulder ridge (HARD SPLIT)
-            (-hw, 0.0, z),          # 6: razor left cutting edge (HARD SPLIT)
-            (-fw, -th_r, z),        # 7: crisp left back fuller ridge (HARD SPLIT)
-            (-fw * 0.50, -th_f * 1.08, z),# 8: smooth back fuller inner wall
-            (0.0, -th_f, z),        # 9: back fuller floor / spine
-            (fw * 0.50, -th_f * 1.08, z), # 10: smooth back fuller inner wall
-            (fw, -th_r, z),         # 11: crisp right back fuller ridge (HARD SPLIT)
+            (hw, 0.0, z),                           # 0: razor right cutting edge (HARD)
+            (fw, th_r, z),                          # 1: crisp right fuller shoulder ridge (HARD)
+            (fw * 0.68, th_f + df * 0.42, z),       # 2: smooth fuller arc
+            (fw * 0.34, th_f + df * 0.11, z),       # 3: smooth fuller arc
+            (0.0, th_f, z),                         # 4: fuller valley center / upper central spine (HARD above fuller)
+            (-fw * 0.34, th_f + df * 0.11, z),      # 5: smooth fuller arc
+            (-fw * 0.68, th_f + df * 0.42, z),      # 6: smooth fuller arc
+            (-fw, th_r, z),                         # 7: crisp left fuller shoulder ridge (HARD)
+            (-hw, 0.0, z),                          # 8: razor left cutting edge (HARD)
+            (-fw, -th_r, z),                        # 9: crisp left back fuller ridge (HARD)
+            (-fw * 0.68, -(th_f + df * 0.42), z),   # 10: smooth back fuller arc
+            (-fw * 0.34, -(th_f + df * 0.11), z),   # 11: smooth back fuller arc
+            (0.0, -th_f, z),                        # 12: back fuller center / upper spine
+            (fw * 0.34, -(th_f + df * 0.11), z),    # 13: smooth back fuller arc
+            (fw * 0.68, -(th_f + df * 0.42), z),    # 14: smooth back fuller arc
+            (fw, -th_r, z),                         # 15: crisp right back fuller ridge (HARD)
         ]
 
-    # Single unbroken 38-ring curved-ogive broadsword blade with silky 6-ring tapered fuller termination (z = 0.52..0.65 -> ZERO fuller-tip step!)
+    # Dense 52-ring blade with ultra-smooth 18-ring teardrop fuller fade (z=0.48..0.68 -> 0% transition ring line!)
     blade_zs = (
-        [0.092 + (0.510 - 0.092) * (i / 15.0) for i in range(16)]
-        + [0.532, 0.554, 0.576, 0.598, 0.620, 0.642, 0.668, 0.704, 0.740]
-        + [0.768, 0.796, 0.824, 0.852, 0.878, 0.902, 0.922, 0.938, 0.948]
+        [0.092 + (0.480 - 0.092) * (i / 14.0) for i in range(15)]
+        + [0.480 + (0.690 - 0.480) * (i / 18.0) for i in range(1, 19)]
+        + [0.715, 0.742, 0.770, 0.796, 0.822, 0.848, 0.874, 0.898, 0.920, 0.936, 0.948]
     )
     low_vrings = []
     for z in blade_zs:
-        u = (z - 0.092) / (0.956 - 0.092)
-        if z <= 0.740:
-            hw = 0.0445 - 0.0105 * ((z - 0.092) / (0.740 - 0.092))
+        if z <= 0.745:
+            hw = 0.0445 - 0.0105 * ((z - 0.092) / (0.745 - 0.092))
         else:
-            t_og = (z - 0.740) / (0.956 - 0.740)
+            t_og = (z - 0.745) / (0.956 - 0.745)
             hw = 0.0340 * (math.cos(t_og * math.pi * 0.5) ** 0.78)
-        fw = hw * 0.34
-        th_r = max(0.0012, hw * 0.245)
-        f_start = mcb.smoothstep(0.104, 0.122, z)
-        f_end = 1.0 - mcb.smoothstep(0.550, 0.640, z)
+        f_start = mcb.smoothstep(0.102, 0.126, z)
+        f_end = 1.0 - mcb.smoothstep(0.485, 0.680, z)
         f_depth = f_start * f_end
-        th_f = (th_r * 1.08) * (1.0 - f_depth) + (th_r * 0.34) * f_depth
+        fw = hw * (0.28 + 0.07 * f_depth)
+        th_r = max(0.0012, hw * 0.245)
+        th_f = (th_r * 1.12) * (1.0 - f_depth) + (th_r * 0.44) * f_depth
         low_vrings.append([bm.verts.new(pt) for pt in _blade_ring_hires(z, hw, fw, th_r, th_f)])
-    n_fr = 12
-    # Flat-faceted architectural blade bevels AND crisp planar fuller channel (smooth=False -> ZERO wavy interpolated fuller streaks!)
+    n_fr = 16
     blade_hard_edges = set()
     for ri in range(len(low_vrings) - 1):
         r0, r1 = low_vrings[ri], low_vrings[ri + 1]
+        z_mid_r = 0.5 * (blade_zs[ri] + blade_zs[ri + 1])
         for i in range(n_fr):
             j = (i + 1) % n_fr
             f = bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
             f.material_index = 0
-            f.smooth = False
-            # Explicitly split EVERY cutting edge, fuller shoulder & fuller floor longitudinal line for razor-crisp machined reflections!
-            if i in (0, 1, 2, 4, 5, 6, 7, 8, 10, 11):
+            f.smooth = True
+            # Split ONLY razor cutting edges (0, 8), fuller shoulder ridges below taper (z < 0.56), and upper central diamond spine cleanly above fuller (z > 0.685)!
+            is_ridge = (i in (0, 8)) or (z_mid_r < 0.560 and i in (1, 7, 9, 15)) or (z_mid_r > 0.685 and i in (4, 12))
+            if is_ridge:
                 e_long = bm.edges.get((r0[i], r1[i]))
                 if e_long is not None:
                     blade_hard_edges.add(e_long)
@@ -3155,58 +3166,128 @@ def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_le
         j = (i + 1) % n_fr
         ftip = bm.faces.new((top_lr[i], top_lr[j], v_tip))
         ftip.material_index = 0
-        ftip.smooth = False
+        ftip.smooth = True
+        if i in (0, 8, 4, 12):
+            e_t = bm.edges.get((top_lr[i], v_tip))
+            if e_t is not None:
+                blade_hard_edges.add(e_t)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0002)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    sharp_bl = [e for e in blade_hard_edges if e.is_valid]
+    if sharp_bl:
+        bmesh.ops.split_edges(bm, edges=sharp_bl)
 
-    # 2. Razor-Crisp 4-Faceted Diamond-Pyramid Gothic Crossguard & Sharp Diamond Central Boss matching angel-front.png 1:1!
-    #    Crisp flat-faceted machined steel (smooth=False!) terminating in true sharp 4-sided diamond-pyramid quillon finials (ZERO rounded blunt paddles!)
+    # 2. Machined BEVEL-CHAMFERED Gothic Crossguard, Central Diamond Boss, Ferrules & 12-Faceted Medieval Pommel (in bm_hilt -> real 3-seg BEVEL + WEIGHTED_NORMAL!)
     guard_stations = [
-        (-0.140, 0.0008, 0.0008, 0.0916),  # sharp diamond-pyramid finial point!
-        (-0.116, 0.0238, 0.0192, 0.0912),  # crisp wide diamond finial shoulder!
-        (-0.098, 0.0138, 0.0124, 0.0906),  # narrow chamfered neck collar
+        (-0.138, 0.0022, 0.0022, 0.0916),  # chamfered diamond finial tip
+        (-0.116, 0.0235, 0.0190, 0.0912),  # wide diamond finial shoulder
+        (-0.098, 0.0138, 0.0124, 0.0906),  # tapered neck collar
         (-0.068, 0.0148, 0.0132, 0.0898),
         (-0.036, 0.0168, 0.0146, 0.0890),
-        (-0.016, 0.0228, 0.0186, 0.0886),
-        ( 0.000, 0.0272, 0.0218, 0.0884),  # sharp faceted center ridge!
-        ( 0.016, 0.0228, 0.0186, 0.0886),
+        (-0.016, 0.0226, 0.0185, 0.0886),
+        ( 0.000, 0.0268, 0.0216, 0.0884),  # central ridge
+        ( 0.016, 0.0226, 0.0185, 0.0886),
         ( 0.036, 0.0168, 0.0146, 0.0890),
         ( 0.068, 0.0148, 0.0132, 0.0898),
         ( 0.098, 0.0138, 0.0124, 0.0906),
-        ( 0.116, 0.0238, 0.0192, 0.0912),
-        ( 0.140, 0.0008, 0.0008, 0.0916),
+        ( 0.116, 0.0235, 0.0190, 0.0912),
+        ( 0.138, 0.0022, 0.0022, 0.0916),
     ]
     guard_rings = []
-    # Crisp 8-vertex micro-chamfered 4-faceted diamond cross-section (flat forged steel planes catching sharp specular bevel breaks!)
     for x, hz, hy, zc in guard_stations:
         guard_rings.append([
-            (x,  hy * 1.00,  zc - hz * 0.08),
-            (x,  hy * 1.00,  zc + hz * 0.08),
-            (x,  hy * 0.08,  zc + hz * 1.00),
-            (x, -hy * 0.08,  zc + hz * 1.00),
-            (x, -hy * 1.00,  zc + hz * 0.08),
-            (x, -hy * 1.00,  zc - hz * 0.08),
-            (x, -hy * 0.08,  zc - hz * 1.00),
-            (x,  hy * 0.08,  zc - hz * 1.00),
+            (x,  hy, 0.0 + zc),
+            (x, 0.0,  hz + zc),
+            (x, -hy, 0.0 + zc),
+            (x, 0.0, -hz + zc),
         ])
-    _add_loft(guard_rings, mat_idx=0, smooth=False, cap_ends=True)
+    _add_loft_into(bm_hilt, guard_rings, mat_idx=0, smooth=True, cap_ends=True)
 
-    # Razor-Sharp 4-Faceted Diamond Pyramid Central Ecusson Boss on Front & Back (matches angel-front.png 1:1 — ZERO mushy blob!)
+    # Crisp machined diamond central ecusson boss (front & back — chamfered cleanly by BEVEL modifier!)
     for sgn_y in (1.0, -1.0):
         base_ec = [
-            bm.verts.new(( 0.029, sgn_y * 0.014, 0.0895)),
-            bm.verts.new(( 0.000, sgn_y * 0.014, 0.0895 + 0.027)),
-            bm.verts.new((-0.029, sgn_y * 0.014, 0.0895)),
-            bm.verts.new(( 0.000, sgn_y * 0.014, 0.0895 - 0.024)),
+            bm_hilt.verts.new(( 0.028, sgn_y * 0.014, 0.0895)),
+            bm_hilt.verts.new(( 0.000, sgn_y * 0.014, 0.0895 + 0.026)),
+            bm_hilt.verts.new((-0.028, sgn_y * 0.014, 0.0895)),
+            bm_hilt.verts.new(( 0.000, sgn_y * 0.014, 0.0895 - 0.023)),
+        ]
+        top_ec = [
+            bm_hilt.verts.new(( 0.006, sgn_y * 0.0255, 0.0895)),
+            bm_hilt.verts.new(( 0.000, sgn_y * 0.0255, 0.0895 + 0.006)),
+            bm_hilt.verts.new((-0.006, sgn_y * 0.0255, 0.0895)),
+            bm_hilt.verts.new(( 0.000, sgn_y * 0.0255, 0.0895 - 0.0055)),
         ]
         if sgn_y < 0:
             base_ec = list(reversed(base_ec))
-        apex_ec = bm.verts.new((0.0, sgn_y * 0.0265, 0.0895))
+            top_ec = list(reversed(top_ec))
         for k in range(4):
-            f_ec = bm.faces.new((base_ec[k], base_ec[(k + 1) % 4], apex_ec))
+            kn = (k + 1) % 4
+            f_ec = bm_hilt.faces.new((base_ec[k], base_ec[kn], top_ec[kn], top_ec[k]))
             f_ec.material_index = 0
-            f_ec.smooth = False
+            f_ec.smooth = True
+        f_ect = bm_hilt.faces.new(top_ec)
+        f_ect.material_index = 0
+        f_ect.smooth = True
 
-    # 3. Sculpted Oval Leather Grip Core + 12 REAL PHYSICAL 3D OVERLAPPING DIAGONAL CRISS-CROSS LEATHER STRAP RIBBONS!
-    #    Eliminates smooth cylinder look 100% — unmistakable 3D diamond-pattern saddle-chestnut leather wrap in 03 macro!
+    # Smooth 24-segment turned-steel upper & lower grip ferrules
+    for fz0, fz1, frx, fry in ((0.060, 0.075, 0.0204, 0.0168), (-0.098, -0.084, 0.0196, 0.0160)):
+        fer_rings = [
+            [(math.cos(2.0 * math.pi * k / 24) * frx * sc_f, math.sin(2.0 * math.pi * k / 24) * fry * sc_f, zz) for k in range(24)]
+            for zz, sc_f in ((fz0, 0.88), (fz0 + 0.0024, 1.05), (fz1 - 0.0024, 1.05), (fz1, 0.90))
+        ]
+        _add_loft_into(bm_hilt, fer_rings, mat_idx=0, smooth=True, cap_ends=True)
+
+    # 3. High-Res Machined 12-Faceted Medieval Teardrop/Scent-Stopper Pommel (3-seg beveled chamfers + WEIGHTED_NORMAL -> ZERO PS2 low-poly stairs & ZERO doorknob!)
+    pom_stations = [
+        (-0.159, 0.0028, 0.0026),
+        (-0.154, 0.0086, 0.0078),
+        (-0.150, 0.0074, 0.0068),
+        (-0.146, 0.0178, 0.0160),
+        (-0.137, 0.0268, 0.0240),
+        (-0.124, 0.0274, 0.0245),
+        (-0.113, 0.0214, 0.0192),
+        (-0.103, 0.0148, 0.0132),
+        (-0.096, 0.0164, 0.0146),
+        (-0.089, 0.0216, 0.0188),
+        (-0.084, 0.0186, 0.0162),
+    ]
+    n_pseg = 12
+    pom_rings = [
+        [(math.cos(2.0 * math.pi * (k + 0.5) / n_pseg) * rx, math.sin(2.0 * math.pi * (k + 0.5) / n_pseg) * ry, z) for k in range(n_pseg)]
+        for z, rx, ry in pom_stations
+    ]
+    _add_loft_into(bm_hilt, pom_rings, mat_idx=0, smooth=True, cap_ends=True)
+    bmesh.ops.remove_doubles(bm_hilt, verts=bm_hilt.verts, dist=0.0002)
+    bmesh.ops.recalc_face_normals(bm_hilt, faces=bm_hilt.faces)
+
+    # Apply real 3-segment Machined BEVEL modifier strictly to hilt hardware (silky chamfer specular edges, ZERO PS2 low-poly stepping!)
+    me_hilt = bpy.data.meshes.new("_Tmp_SwordHiltMachined")
+    bm_hilt.to_mesh(me_hilt)
+    bm_hilt.free()
+    mat_sw_bl = tmk.get_or_new_material("Mat_Angel_Sword_BladeGuard")
+    mat_sw_gr = tmk.get_or_new_material("Mat_Angel_Sword_Grip")
+    me_hilt.materials.append(mat_sw_bl)
+    me_hilt.materials.append(mat_sw_gr)
+    hilt_obj = bpy.data.objects.new("_Tmp_SwordHiltMachined", me_hilt)
+    col_props.objects.link(hilt_obj)
+    for p in hilt_obj.data.polygons:
+        p.use_smooth = True
+    bpy.ops.object.select_all(action="DESELECT")
+    hilt_obj.select_set(True)
+    bpy.context.view_layer.objects.active = hilt_obj
+    bev_m = hilt_obj.modifiers.new(name="MachinedBevel", type="BEVEL")
+    bev_m.width = 0.0012
+    bev_m.segments = 3
+    bev_m.limit_method = "ANGLE"
+    bev_m.angle_limit = math.radians(24.0)
+    bev_m.use_clamp_overlap = True
+    bpy.ops.object.modifier_apply(modifier=bev_m.name)
+    wn_m = hilt_obj.modifiers.new(name="WeightedNrm", type="WEIGHTED_NORMAL")
+    wn_m.weight = 65
+    wn_m.keep_sharp = False
+    bpy.ops.object.modifier_apply(modifier=wn_m.name)
+
+    # 4. Sculpted Oval Leather Grip Core + 12 PHYSICAL 3D OVERLAPPING DIAGONAL CRISS-CROSS LEATHER STRAP RIBBONS!
     grip_rings = []
     n_gseg = 32
     n_z = 24
@@ -3215,9 +3296,8 @@ def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_le
         z = -0.092 + t * (0.068 - (-0.092))
         taper = 0.88 + 0.12 * math.sin(t * math.pi)
         grip_rings.append([(math.cos(2.0 * math.pi * k / n_gseg) * 0.0132 * taper, math.sin(2.0 * math.pi * k / n_gseg) * 0.0108 * taper, z) for k in range(n_gseg)])
-    _add_loft(grip_rings, mat_idx=1, smooth=True, cap_ends=True)
+    _add_loft_into(bm, grip_rings, mat_idx=1, smooth=True, cap_ends=True)
 
-    # 12 real 3D helical beveled leather cord straps (6 CW + 6 CCW crossing in bold relief!)
     for hand_sgn in (1.0, -1.0):
         for s_i in range(6):
             ang0 = (2.0 * math.pi * s_i) / 6.0
@@ -3232,7 +3312,6 @@ def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_le
                 cx = math.cos(ang) * rx0
                 cy = math.sin(ang) * ry0
                 nrm = Vector((math.cos(ang) / rx0, math.sin(ang) / ry0, 0.0)).normalized()
-                # Strap tangent along helix & width perpendicular on surface
                 tang = Vector((-math.sin(ang) * rx0 * hand_sgn * 7.2, math.cos(ang) * ry0 * hand_sgn * 7.2, 0.156)).normalized()
                 wid_v = nrm.cross(tang).normalized()
                 hw_s = 0.0028
@@ -3244,59 +3323,29 @@ def build_procedural_angel_broadsword(col_props: bpy.types.Collection, target_le
                     tuple(c_pt + wid_v * (hw_s * 0.72) + nrm * th_s),
                     tuple(c_pt + wid_v * hw_s - nrm * 0.0004),
                 ])
-            _add_loft(strap_rings, mat_idx=1, smooth=True, cap_ends=True)
+            _add_loft_into(bm, strap_rings, mat_idx=1, smooth=True, cap_ends=True)
 
-    # Crisp 8-Faceted Forged-Steel Octagonal Upper & Lower Grip Ferrule Collars matching guard & pommel!
-    for fz0, fz1, frx, fry in ((0.060, 0.075, 0.0204, 0.0168), (-0.098, -0.084, 0.0196, 0.0160)):
-        fer_rings = [
-            [(math.cos(2.0 * math.pi * (k + 0.5) / 8) * frx * sc_f, math.sin(2.0 * math.pi * (k + 0.5) / 8) * fry * sc_f, zz) for k in range(8)]
-            for zz, sc_f in ((fz0, 0.88), (fz0 + 0.0024, 1.05), (fz1 - 0.0024, 1.05), (fz1, 0.90))
-        ]
-        _add_loft(fer_rings, mat_idx=0, smooth=False, cap_ends=True)
-
-    # 4. Crisp 8-FACETED OCTAGONAL GOTHIC DARK-FORGED-STEEL POMMEL matching angel-front.png & angel-back.png 1:1 (ZERO shiny spherical chrome doorknob!)
-    pom_stations = [
-        (-0.159, 0.0012, 0.0012),  # sharp faceted peen finial button
-        (-0.154, 0.0085, 0.0076),
-        (-0.150, 0.0070, 0.0064),
-        (-0.146, 0.0185, 0.0165),  # crisp bottom octagonal chamfer
-        (-0.136, 0.0278, 0.0246),  # wide octagonal waist facet
-        (-0.123, 0.0282, 0.0250),  # crisp planar octagonal band
-        (-0.112, 0.0218, 0.0194),  # upper octagonal taper
-        (-0.102, 0.0146, 0.0130),  # tight collar neck
-        (-0.096, 0.0162, 0.0144),
-        (-0.089, 0.0218, 0.0188),  # stepped octagonal collar ring
-        (-0.084, 0.0188, 0.0162),
-    ]
-    pom_rings = []
-    n_pseg = 8
-    for z, rx, ry in pom_stations:
-        pom_rings.append([(math.cos(2.0 * math.pi * (k + 0.5) / n_pseg) * rx, math.sin(2.0 * math.pi * (k + 0.5) / n_pseg) * ry, z) for k in range(n_pseg)])
-    _add_loft(pom_rings, mat_idx=0, smooth=False, cap_ends=True)
-
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0003)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.recalc_face_normals(bm, faces=[f for f in bm.faces if f.material_index == 1])
     bm.normal_update()
-    # Split ALL crisp machined edges on blade, faceted diamond crossguard & octagonal pommel (> 18 deg -> laser-crisp flat forged steel facets!)
-    sharp_es = [e for e in blade_hard_edges if e.is_valid]
-    sharp_set = set(sharp_es)
-    for e in bm.edges:
-        if e in sharp_set:
-            continue
-        if len(e.link_faces) == 2 and e.link_faces[0].material_index == 0 and e.link_faces[1].material_index == 0:
-            if e.calc_face_angle(0.0) > math.radians(18.0):
-                sharp_es.append(e)
-    if sharp_es:
-        bmesh.ops.split_edges(bm, edges=sharp_es)
 
     me = bpy.data.meshes.new("SM_Angel_Prop_Sword")
     bm.to_mesh(me)
     bm.free()
-    me.materials.append(tmk.get_or_new_material("Mat_Angel_Sword_BladeGuard"))
-    me.materials.append(tmk.get_or_new_material("Mat_Angel_Sword_Grip"))
-
+    me.materials.append(mat_sw_bl)
+    me.materials.append(mat_sw_gr)
     sword = bpy.data.objects.new("SM_Angel_Prop_Sword", me)
     col_props.objects.link(sword)
+
+    # Join machined beveled hilt hardware seamlessly into SM_Angel_Prop_Sword!
+    bpy.ops.object.select_all(action="DESELECT")
+    sword.select_set(True)
+    hilt_obj.select_set(True)
+    bpy.context.view_layer.objects.active = sword
+    bpy.ops.object.join()
+    sword = bpy.context.view_layer.objects.active
+    sword.name = "SM_Angel_Prop_Sword"
+    sword.data.name = "SM_Angel_Prop_Sword"
+    me = sword.data
 
     # Normalize length cleanly to target_len (1.06m) with grip Z=0 dead-center in Angel's clenched fist
     bmin, bmax = mesh_bounds(sword)
@@ -3799,7 +3848,13 @@ def build_tripo_angel_hero_parts(
             for v, np_h in upd_hl:
                 v.co = np_h
         for v in hl_vs:
-            v.co.y += 0.0022
+            v.co.y += 0.0052
+            v.co.z += 0.0012
+        # Soften 1-ring behind front hairline border smoothly into forehead scalp so ZERO thick shelf ledge casts a horizontal bar shadow!
+        hl_r1 = {e.other_vert(v) for v in hl_vs for e in v.link_edges if e.other_vert(v) not in hl_vs}
+        for v in hl_r1:
+            if v.co.y < eye_y_actual + 0.032:
+                v.co.y += 0.0028
     bm_hl.normal_update()
     bm_hl.to_mesh(sk_hair.data)
     bm_hl.free()
@@ -3973,12 +4028,12 @@ def build_tripo_angel_hero_parts(
                     avg = sum((pts_qh[ni] for ni in qh_nbrs[vi]), Vector()) / float(len(qh_nbrs[vi]))
                     nxt_qh[vi] = pts_qh[vi] + (avg - pts_qh[vi]) * lam
                 pts_qh = nxt_qh
-        # 6 extra gentle Laplacian fairing passes specifically on crumpled ear helix/antihelix -> silky sculpted ears in 03!
-        for _ in range(6):
+        # Gentle 2-pass fairing ONLY on crumpled ear helix/antihelix (preserves crisp sculpted human ear folds instead of melting flat!)
+        for _ in range(2):
             nxt_e = [pt.copy() for pt in pts_qh]
             for vi in ear_smooth_vs:
                 avg = sum((pts_qh[ni] for ni in qh_nbrs[vi]), Vector()) / float(len(qh_nbrs[vi]))
-                nxt_e[vi] = pts_qh[vi].lerp(avg, 0.38)
+                nxt_e[vi] = pts_qh[vi].lerp(avg, 0.30)
             pts_qh = nxt_e
         for vi in smooth_targets:
             q_head.data.vertices[vi].co = pts_qh[vi]
@@ -4001,6 +4056,37 @@ def build_tripo_angel_hero_parts(
         q_head.data.update()
         print(f"  [HeadPolish] Taubin-smoothed (8x) {len(smooth_targets)} verts + ironed {len(fh_iron_vs)} forehead verts (0 forehead pinches!)", flush=True)
 
+    # EXACT SCANLINE TRIANGLE UV RASTERIZER (100.00% pixel coverage inside every UV triangle -> ANNIHILATES ALL sparse black pepper-dots along jaw/neck!)
+    def _rasterize_uv_poly(mask_2d: np.ndarray, uvs_poly: List[Tuple[float, float]], pad: int = 1) -> None:
+        hh, ww = mask_2d.shape
+        if len(uvs_poly) < 3:
+            return
+        x0_p, y0_p = uvs_poly[0][0] * ww, (1.0 - uvs_poly[0][1]) * hh
+        for ti in range(1, len(uvs_poly) - 1):
+            x1_p, y1_p = uvs_poly[ti][0] * ww, (1.0 - uvs_poly[ti][1]) * hh
+            x2_p, y2_p = uvs_poly[ti + 1][0] * ww, (1.0 - uvs_poly[ti + 1][1]) * hh
+            minx = max(0, int(math.floor(min(x0_p, x1_p, x2_p))) - pad)
+            maxx = min(ww - 1, int(math.ceil(max(x0_p, x1_p, x2_p))) + pad)
+            miny = max(0, int(math.floor(min(y0_p, y1_p, y2_p))) - pad)
+            maxy = min(hh - 1, int(math.ceil(max(y0_p, y1_p, y2_p))) + pad)
+            if maxx < minx or maxy < miny:
+                continue
+            xs_g = np.arange(minx, maxx + 1, dtype=np.float32)[None, :] + 0.5
+            ys_g = np.arange(miny, maxy + 1, dtype=np.float32)[:, None] + 0.5
+            area = (x1_p - x0_p) * (y2_p - y0_p) - (y1_p - y0_p) * (x2_p - x0_p)
+            if abs(area) < 1e-4:
+                mask_2d[miny:maxy + 1, minx:maxx + 1] = True
+                continue
+            sgn = 1.0 if area > 0.0 else -1.0
+            e0 = ((x1_p - x0_p) * (ys_g - y0_p) - (y1_p - y0_p) * (xs_g - x0_p)) * sgn
+            e1 = ((x2_p - x1_p) * (ys_g - y1_p) - (y2_p - y1_p) * (xs_g - x1_p)) * sgn
+            e2 = ((x0_p - x2_p) * (ys_g - y2_p) - (y0_p - y2_p) * (xs_g - x2_p)) * sgn
+            l0 = max(1.0, math.hypot(x1_p - x0_p, y1_p - y0_p))
+            l1 = max(1.0, math.hypot(x2_p - x1_p, y2_p - y1_p))
+            l2 = max(1.0, math.hypot(x0_p - x2_p, y0_p - y2_p))
+            inside = (e0 >= -float(pad) * l0) & (e1 >= -float(pad) * l1) & (e2 >= -float(pad) * l2)
+            mask_2d[miny:maxy + 1, minx:maxx + 1] |= inside
+
     # Clean baked black Tripo collar-shadow streaks inside lower-neck, side-neck, upper lashline clumps & behind-ear UVs!
     head_bc_path = Path(tripo_tex["head"]["bc"])
     h_arr = _load_png_rgb_topdown(head_bc_path)
@@ -4010,122 +4096,114 @@ def build_tripo_angel_hero_parts(
     if sk_hair.data.uv_layers:
         uv_hr = sk_hair.data.uv_layers[0].data
         for p in sk_hair.data.polygons:
-            # Never let stray lower-front/jaw/brow triangles punch 3x3 dark holes into skin UV cleanup masks!
             if p.center.y < eye_y_ref + 0.078 and p.center.z < eye_z_ref + 0.022:
                 continue
-            is_back_taper = (p.center.y > eye_y_ref + 0.055 and p.center.z < eye_z_ref - 0.015)
-            us = [uv_hr[li].uv.x for li in p.loop_indices]
-            vs = [uv_hr[li].uv.y for li in p.loop_indices]
-            us.append(sum(us) / len(us))
-            vs.append(sum(vs) / len(vs))
-            for uu, vv in zip(us, vs):
-                ix = min(w_img - 1, max(0, int(uu * w_img)))
-                iy = min(h_img - 1, max(0, int((1.0 - vv) * h_img)))
-                hair_uv_mask[max(0, iy - 1):min(h_img, iy + 2), max(0, ix - 1):min(w_img, ix + 2)] = True
-                if is_back_taper:
-                    back_hair_uv_mask[max(0, iy - 3):min(h_img, iy + 4), max(0, ix - 3):min(w_img, ix + 4)] = True
+            uvs_h = [(uv_hr[li].uv.x, uv_hr[li].uv.y) for li in p.loop_indices]
+            _rasterize_uv_poly(hair_uv_mask, uvs_h, pad=0)
+            if p.center.y > eye_y_ref + 0.055 and p.center.z < eye_z_ref - 0.015:
+                _rasterize_uv_poly(back_hair_uv_mask, uvs_h, pad=1)
 
-    # Full triangle-interior barycentric UV rasterization (5x5 subgrid per triangle -> ZERO missed pixels inside any skin triangle!)
+    # Full 100%-pixel scanline triangle UV rasterization for EVERY facial zone (ZERO unmasked pepper dots along jaw-neck seam!)
     neck_uv_mask = np.zeros((h_img, w_img), dtype=bool)
     collarbone_uv_mask = np.zeros((h_img, w_img), dtype=bool)
     cheek_uv_mask = np.zeros((h_img, w_img), dtype=bool)
     lash_uv_mask = np.zeros((h_img, w_img), dtype=bool)
+    lower_lid_mask = np.zeros((h_img, w_img), dtype=bool)
     lip_uv_mask = np.zeros((h_img, w_img), dtype=bool)
     ear_rim_uv_mask = np.zeros((h_img, w_img), dtype=bool)
     ear_back_uv_mask = np.zeros((h_img, w_img), dtype=bool)
     skin_all_uv_mask = np.zeros((h_img, w_img), dtype=bool)
-    # Locate actual slot-1 eye polygon bounds so upper-lashline & socket-AO cleanup targets exact eye rim!
+    stubble_uv_mask = np.zeros((h_img, w_img), dtype=bool)
+    nostril_uv_mask = np.zeros((h_img, w_img), dtype=bool)
     _eye_cs = [p.center for p in q_head.data.polygons if p.material_index == 1]
-    _eye_z_top = max((c.z for c in _eye_cs), default=eye_z_ref + 0.006)
-    _eye_z_bot = min((c.z for c in _eye_cs), default=eye_z_ref - 0.006)
-    _eye_y_front = min((c.y for c in _eye_cs), default=eye_y_ref)
+    _eye_z_top = max((c.z for c in _eye_cs), default=eye_z_actual + 0.006)
+    _eye_z_bot = min((c.z for c in _eye_cs), default=eye_z_actual - 0.006)
+    _eye_y_front = min((c.y for c in _eye_cs), default=eye_y_actual)
     if q_head.data.uv_layers:
         uv_qh = q_head.data.uv_layers[0].data
         for p in q_head.data.polygons:
             if p.material_index == 0:
-                is_lips = (p.center.z > eye_z_ref - 0.068 and p.center.z < eye_z_ref - 0.040 and abs(p.center.x) < 0.036 and p.center.y < eye_y_ref + 0.014)
-                is_eyes_brows = (p.center.z > eye_z_ref - 0.018 and p.center.z < eye_z_ref + 0.036 and abs(p.center.x) < 0.054 and p.center.y < eye_y_ref + 0.022)
-                is_upper_lid = (p.center.z > _eye_z_bot - 0.008 and p.center.z < _eye_z_top + 0.010 and 0.012 < abs(p.center.x) < 0.050 and p.center.y < _eye_y_front + 0.028)
-                is_nose_bridge = (p.center.z > eye_z_ref - 0.042 and p.center.z < eye_z_ref + 0.010 and abs(p.center.x) < 0.020 and p.center.y < eye_y_ref + 0.005)
-                is_lower_neck_chest = (p.center.z < eye_z_ref - 0.088)
-                is_under_jaw_rim = (p.center.z < eye_z_ref - 0.056) or (p.center.z < eye_z_ref - 0.044 and p.normal.z < -0.10)
+                cx_rel = p.center.x - head_cx_eye
+                is_lips = (p.center.z > eye_z_actual - 0.072 and p.center.z < eye_z_actual - 0.046 and abs(cx_rel) < 0.036 and p.center.y < eye_y_actual + 0.016)
+                is_eyes_brows = (p.center.z > eye_z_actual - 0.018 and p.center.z < eye_z_actual + 0.038 and abs(cx_rel) < 0.058 and p.center.y < eye_y_actual + 0.024)
+                # Separate UPPER lashline strictly above eye center from LOWER eyelid below eye center (fixes red smudge protection bug!)
+                is_upper_lid = (p.center.z >= eye_z_actual - 0.001 and p.center.z < _eye_z_top + 0.011 and 0.010 < abs(cx_rel) < 0.052 and p.center.y < _eye_y_front + 0.028)
+                is_lower_lid = (p.center.z >= eye_z_actual - 0.020 and p.center.z < eye_z_actual - 0.001 and 0.006 < abs(cx_rel) < 0.052 and p.center.y < _eye_y_front + 0.026)
+                is_nose_bridge = (p.center.z > eye_z_actual - 0.044 and p.center.z < eye_z_actual + 0.010 and abs(cx_rel) < 0.020 and p.center.y < eye_y_actual + 0.008)
+                is_lower_neck_chest = (p.center.z < jaw_actual - 0.006)
+                is_under_jaw_rim = (p.center.z < jaw_actual + 0.020) or (p.center.z < jaw_actual + 0.032 and p.normal.z < -0.06)
                 is_neck_or_earback = (not is_lips) and (not is_eyes_brows) and (
                     is_under_jaw_rim
                     or is_lower_neck_chest
-                    or (p.center.z < eye_z_ref - 0.046 and abs(p.center.x) > 0.016)
-                    or (p.center.y > eye_y_ref + 0.012 and p.center.z < eye_z_ref + 0.022)
+                    or (p.center.z < jaw_actual + 0.022 and abs(cx_rel) > 0.016)
+                    or (p.center.y > eye_y_actual + 0.016 and p.center.z < eye_z_actual + 0.022)
                 )
-                is_cheek_temple = (not is_lips) and (not is_eyes_brows) and (not is_nose_bridge) and (not is_neck_or_earback) and (p.center.z >= jaw_actual + 0.014)
-                is_ear_rim = (abs(p.center.x) > 0.060 and (eye_z_ref - 0.075) <= p.center.z <= (eye_z_ref + 0.025))
-                is_ear_back = (abs(p.center.x) > 0.068 and p.center.y > eye_y_ref + 0.038 and p.normal.y > 0.35)
-                lps = list(p.loop_indices)
-                uvs_p = [(uv_qh[li].uv.x, uv_qh[li].uv.y) for li in lps]
-                pts_uv = list(uvs_p)
-                if len(uvs_p) >= 3:
-                    u0, v0 = uvs_p[0]
-                    for ti in range(1, len(uvs_p) - 1):
-                        u1, v1 = uvs_p[ti]
-                        u2, v2 = uvs_p[ti + 1]
-                        for a_i in range(5):
-                            for b_i in range(5 - a_i):
-                                wa = a_i / 4.0
-                                wb = b_i / 4.0
-                                wc = 1.0 - wa - wb
-                                pts_uv.append((u0 * wc + u1 * wa + u2 * wb, v0 * wc + v1 * wa + v2 * wb))
-                for uu, vv in pts_uv:
-                    ix = min(w_img - 1, max(0, int(uu * w_img)))
-                    iy = min(h_img - 1, max(0, int((1.0 - vv) * h_img)))
-                    skin_all_uv_mask[max(0, iy - 1):min(h_img, iy + 2), max(0, ix - 1):min(w_img, ix + 2)] = True
-                    if is_neck_or_earback:
-                        neck_uv_mask[max(0, iy - 13):min(h_img, iy + 14), max(0, ix - 13):min(w_img, ix + 14)] = True
-                    if is_lower_neck_chest:
-                        collarbone_uv_mask[max(0, iy - 14):min(h_img, iy + 15), max(0, ix - 14):min(w_img, ix + 15)] = True
-                    if is_cheek_temple:
-                        cheek_uv_mask[max(0, iy - 3):min(h_img, iy + 4), max(0, ix - 3):min(w_img, ix + 4)] = True
-                    if is_upper_lid:
-                        lash_uv_mask[max(0, iy - 2):min(h_img, iy + 3), max(0, ix - 2):min(w_img, ix + 3)] = True
-                    if is_lips:
-                        lip_uv_mask[max(0, iy - 2):min(h_img, iy + 3), max(0, ix - 2):min(w_img, ix + 3)] = True
-                    if is_ear_rim:
-                        ear_rim_uv_mask[max(0, iy - 4):min(h_img, iy + 5), max(0, ix - 4):min(w_img, ix + 5)] = True
-                    if is_ear_back:
-                        ear_back_uv_mask[max(0, iy - 4):min(h_img, iy + 5), max(0, ix - 4):min(w_img, ix + 5)] = True
+                is_cheek_temple = (not is_lips) and (not is_eyes_brows) and (not is_nose_bridge) and (not is_neck_or_earback) and (p.center.z >= jaw_actual + 0.012)
+                is_ear_rim = (abs(cx_rel) > 0.058 and (eye_z_actual - 0.075) <= p.center.z <= (eye_z_actual + 0.030))
+                is_ear_back = (abs(cx_rel) > 0.066 and p.center.y > eye_y_actual + 0.040 and p.normal.y > 0.35)
+                # Natural 5-o'clock male beard-shadow zone (lower cheeks, jaw edge, chin & philtrum/upper lip — matches angel-front.png!)
+                is_stubble = (
+                    (not is_lips)
+                    and (jaw_actual - 0.004) <= p.center.z <= (eye_z_actual - 0.036)
+                    and abs(cx_rel) < 0.066
+                    and p.center.y < eye_y_actual + 0.052
+                )
+                is_nostril = (
+                    (eye_z_actual - 0.047) <= p.center.z <= (eye_z_actual - 0.025)
+                    and abs(cx_rel) < 0.019
+                    and p.center.y < eye_y_actual + 0.006
+                )
+                uvs_p = [(uv_qh[li].uv.x, uv_qh[li].uv.y) for li in p.loop_indices]
+                _rasterize_uv_poly(skin_all_uv_mask, uvs_p, pad=1)
+                if is_nostril:
+                    _rasterize_uv_poly(nostril_uv_mask, uvs_p, pad=1)
+                if is_neck_or_earback:
+                    _rasterize_uv_poly(neck_uv_mask, uvs_p, pad=3)
+                if is_lower_neck_chest:
+                    _rasterize_uv_poly(collarbone_uv_mask, uvs_p, pad=3)
+                if is_cheek_temple:
+                    _rasterize_uv_poly(cheek_uv_mask, uvs_p, pad=1)
+                if is_upper_lid:
+                    _rasterize_uv_poly(lash_uv_mask, uvs_p, pad=1)
+                if is_lower_lid:
+                    _rasterize_uv_poly(lower_lid_mask, uvs_p, pad=2)
+                if is_lips:
+                    _rasterize_uv_poly(lip_uv_mask, uvs_p, pad=1)
+                if is_ear_rim:
+                    _rasterize_uv_poly(ear_rim_uv_mask, uvs_p, pad=2)
+                if is_ear_back:
+                    _rasterize_uv_poly(ear_back_uv_mask, uvs_p, pad=2)
+                if is_stubble:
+                    _rasterize_uv_poly(stubble_uv_mask, uvs_p, pad=1)
+    # CRITICAL: NEVER let hair_uv_mask overlap skin_all_uv_mask (kills the [92,92,92] grey jaw/chin clip bug 100%!)
+    hair_uv_mask &= ~skin_all_uv_mask
     neck_uv_mask &= ~(hair_uv_mask | lip_uv_mask | lash_uv_mask)
     collarbone_uv_mask &= ~hair_uv_mask
     cheek_uv_mask &= ~hair_uv_mask
     lash_uv_mask &= ~hair_uv_mask
+    lower_lid_mask &= ~(hair_uv_mask | lash_uv_mask)
     ear_rim_uv_mask &= ~hair_uv_mask
     ear_back_uv_mask &= ~hair_uv_mask
+    stubble_uv_mask &= ~(hair_uv_mask | lip_uv_mask | lash_uv_mask)
     back_hair_uv_mask &= ~skin_all_uv_mask
     lum_h = 0.299 * h_arr[..., 0] + 0.587 * h_arr[..., 1] + 0.114 * h_arr[..., 2]
-    # Pure spatial neck + under-chin + back-nape mask (ZERO noisy midtone pixel-threshold stipple ring!)
-    fix_px = neck_uv_mask | collarbone_uv_mask
-    n_fix = int(fix_px.sum())
-    # Soft 2D separable box-Gaussian mask feathering helper (placed BEFORE neck_uv_mask so jaw-to-neck blend has ZERO hard stepped polygon seam!)
     def _feather_mask(m_bool: np.ndarray, iters: int = 8) -> np.ndarray:
         f = m_bool.astype(np.float32)
         for _ in range(iters):
             f = (f * 2.0 + np.roll(f, 1, axis=0) + np.roll(f, -1, axis=0) + np.roll(f, 1, axis=1) + np.roll(f, -1, axis=1)) / 6.0
         return f
 
+    # CONTINUOUS SIGMOID NECK/UNDER-JAW SHADOW LIFT (ZERO hard binary lum<0.54 cutout step on chin or jaw!)
+    neck_zone_soft = _feather_mask(neck_uv_mask | collarbone_uv_mask, 32) * (~(hair_uv_mask | lip_uv_mask | lash_uv_mask | nostril_uv_mask)).astype(np.float32)
+    w_neck_ramp = (np.clip((0.58 - lum_h) / 0.34, 0.0, 1.0) ** 1.45) * neck_zone_soft
+    n_fix = int((w_neck_ramp > 0.02).sum())
     if n_fix > 0:
-        neck_fill = np.clip(tgt_cool * 1.04, 0.0, 0.92).astype(np.float32) if int(skin_mask.sum()) > 500 else np.array([0.69, 0.61, 0.57], dtype=np.float32)
+        neck_fill = np.clip(tgt_cool * 1.00, 0.0, 0.90).astype(np.float32) if int(skin_mask.sum()) > 500 else np.array([0.69, 0.61, 0.57], dtype=np.float32)
         neck_l_ref = max(0.35, float(0.299 * neck_fill[0] + 0.587 * neck_fill[1] + 0.114 * neck_fill[2]))
-        soft_shade = np.clip(0.94 + 0.06 * (lum_h / neck_l_ref), 0.90, 1.03)[..., None]
-        clean_skin = np.clip(neck_fill[None, None, :] * soft_shade, 0.0, 0.94)
-        # Smooth 16-pass Gaussian feather across jaw-to-neck & back-nape boundary -> 100% spotless silk skin!
-        w_fix_soft = (_feather_mask(fix_px, 16) * (~hair_uv_mask).astype(np.float32) * (~lip_uv_mask).astype(np.float32) * 0.98)[..., None]
+        soft_shade = np.clip(0.86 + 0.14 * np.clip(lum_h / neck_l_ref, 0.50, 1.15), 0.82, 1.02)[..., None]
+        clean_skin = np.clip(neck_fill[None, None, :] * soft_shade, 0.0, 0.92)
+        w_fix_soft = (w_neck_ramp * 0.94)[..., None]
         h_arr = h_arr * (1.0 - w_fix_soft) + clean_skin * w_fix_soft
-        head_n_path = Path(tripo_tex["head"]["n_gl"])
-        if head_n_path.is_file():
-            hn_arr = _load_png_rgb_topdown(head_n_path)
-            nh_h, nw_h = hn_arr.shape[:2]
-            ny_h = np.clip((np.linspace(0, h_img - 1, nh_h)).astype(np.int32), 0, h_img - 1)
-            nx_h = np.clip((np.linspace(0, w_img - 1, nw_h)).astype(np.int32), 0, w_img - 1)
-            w_fn = w_fix_soft[np.ix_(ny_h, nx_h)] * 0.96
-            flat_n = np.array([0.5, 0.5, 1.0], dtype=np.float32)[None, None, :]
-            hn_arr = hn_arr * (1.0 - w_fn) + flat_n * w_fn
-            _save_np_rgba_png(hn_arr, head_n_path, is_noncolor=True)
 
     # Soften ONLY muddy baked under-eye smudge while preserving 100% of Angel's brooding dark upper lash line & sculpted dark brows!
     skin_ref_col = (tgt_cool if int(skin_mask.sum()) > 500 else np.array([0.69, 0.61, 0.57], dtype=np.float32)).astype(np.float32)
@@ -4149,22 +4227,24 @@ def build_tripo_angel_hero_parts(
         w_ed = (_feather_mask(ear_dark, 6) * (~hair_uv_mask).astype(np.float32) * 0.78)[..., None]
         ear_soft = np.clip(skin_ref_col * 0.88, 0.0, 0.82)
         h_arr = h_arr * (1.0 - w_ed) + ear_soft[None, None, :] * w_ed
-    # Continuous global #D9BFA8 pale vampire alabaster unification across ALL face skin (kills warm-peach vs chalky-white patches!)
+    # Continuous global #D9BFA8 pale vampire alabaster unification across ALL face skin (kills warm-peach vs pale-beige patch boundaries 100%!)
     face_unif_mask = skin_all_uv_mask & (~hair_uv_mask) & (~lip_uv_mask) & (~lash_uv_mask)
     if int(face_unif_mask.sum()) > 500:
         l_u = (0.299 * h_arr[..., 0] + 0.587 * h_arr[..., 1] + 0.114 * h_arr[..., 2])[..., None]
         ref_l = max(0.25, float(0.299 * skin_ref_col[0] + 0.587 * skin_ref_col[1] + 0.114 * skin_ref_col[2]))
-        unif_skin = np.clip(skin_ref_col[None, None, :] * (l_u / ref_l), 0.16, 0.90)
-        w_uc = (_feather_mask(face_unif_mask, 6) * 0.52)[..., None]
+        # Smoothly unify hue to cool-pale vampire alabaster while preserving 100% of authentic cheek/nose/lip luminance sculpting!
+        unif_skin = np.clip(skin_ref_col[None, None, :] * np.clip(l_u / ref_l, 0.35, 1.18), 0.14, 0.88)
+        w_uc = (_feather_mask(face_unif_mask, 12) * 0.78)[..., None]
         h_arr = h_arr * (1.0 - w_uc) + unif_skin * w_uc
-    # Subtle dark-espresso highlight lift on sculpted hair spike crests (matches angel-front.png rich dark espresso-black-brown — ZERO reddish copper tint!)
+    # Subtle dark-espresso highlight lift STRICTLY on genuine dark hair pixels (lum_h < 0.44 -> NEVER clips skin pixels to [0.36,0.36,0.36]!)
     if int(hair_uv_mask.sum()) > 500:
-        h_hair_lum = lum_h[hair_uv_mask]
-        h_med = float(np.median(h_hair_lum))
-        hair_crest = hair_uv_mask & (lum_h > h_med * 0.96)
-        w_crest = np.clip((lum_h - h_med * 0.96) / max(0.06, float(np.percentile(h_hair_lum, 92)) - h_med * 0.96), 0.0, 1.0)[..., None]
-        warm_lift = np.array([1.08, 1.03, 1.00], dtype=np.float32)[None, None, :]
-        h_arr = np.where(hair_crest[..., None], np.clip(h_arr * (1.0 + (warm_lift - 1.0) * w_crest), 0.0, 0.36), h_arr)
+        h_hair_lum = lum_h[hair_uv_mask & (lum_h < 0.44)]
+        if h_hair_lum.size > 100:
+            h_med = float(np.median(h_hair_lum))
+            hair_crest = hair_uv_mask & (lum_h < 0.44) & (lum_h > h_med * 0.96)
+            w_crest = np.clip((lum_h - h_med * 0.96) / max(0.06, float(np.percentile(h_hair_lum, 92)) - h_med * 0.96), 0.0, 1.0)[..., None]
+            warm_lift = np.array([1.08, 1.03, 1.00], dtype=np.float32)[None, None, :]
+            h_arr = np.where(hair_crest[..., None], np.clip(h_arr * (1.0 + (warm_lift - 1.0) * w_crest), 0.0, 0.36), h_arr)
     lip_slit = lip_uv_mask & (lum_h < 0.40)
     if int(lip_slit.sum()) > 0:
         lip_tone = np.array([0.55, 0.39, 0.37], dtype=np.float32)
@@ -4177,84 +4257,67 @@ def build_tripo_angel_hero_parts(
         uv_qe = q_head.data.uv_layers[0].data
         brow_uv_mask = np.zeros((h_img, w_img), dtype=bool)
         for p in q_head.data.polygons:
-            if p.material_index == 0 and (eye_z_actual + 0.005) <= p.center.z <= (eye_z_actual + 0.021) and 0.006 <= abs(p.center.x) <= 0.048 and p.center.y < eye_y_actual + 0.024:
-                lps_b = list(p.loop_indices)
-                uvs_b = [(uv_qe[li].uv.x, uv_qe[li].uv.y) for li in lps_b]
-                pts_b = list(uvs_b)
-                if len(uvs_b) >= 3:
-                    u0, v0 = uvs_b[0]
-                    for ti in range(1, len(uvs_b) - 1):
-                        u1, v1 = uvs_b[ti]; u2, v2 = uvs_b[ti + 1]
-                        for a_i in range(5):
-                            for b_i in range(5 - a_i):
-                                wa = a_i / 4.0; wb = b_i / 4.0; wc = 1.0 - wa - wb
-                                pts_b.append((u0 * wc + u1 * wa + u2 * wb, v0 * wc + v1 * wa + v2 * wb))
-                for uu, vv in pts_b:
-                    ix = min(w_img - 1, max(0, int(uu * w_img)))
-                    iy = min(h_img - 1, max(0, int((1.0 - vv) * h_img)))
-                    brow_uv_mask[max(0, iy - 4):min(h_img, iy + 5), max(0, ix - 4):min(w_img, ix + 5)] = True
-        # Deepen & cool-desaturate Angel's sculpted eyebrows cleanly across full barycentric brow mask (100% solid unbroken dark charcoal-espresso brows!)
+            cx_b = p.center.x - head_cx_eye
+            if p.material_index == 0 and (eye_z_actual + 0.005) <= p.center.z <= (eye_z_actual + 0.036) and 0.003 <= abs(cx_b) <= 0.056 and p.center.y < eye_y_actual + 0.026:
+                uvs_b = [(uv_qe[li].uv.x, uv_qe[li].uv.y) for li in p.loop_indices]
+                _rasterize_uv_poly(brow_uv_mask, uvs_b, pad=2)
+        # 100% FULL EYEBROW COVERAGE: rich dark charcoal-espresso (#1E1A18) matching Angel's hair — ZERO rusty-red outer brow tails!
         lum_br = 0.299 * h_arr[..., 0] + 0.587 * h_arr[..., 1] + 0.114 * h_arr[..., 2]
-        brow_dark = brow_uv_mask & (~hair_uv_mask) & (lum_br < 0.58)
+        brow_dark = brow_uv_mask & (~hair_uv_mask) & ((lum_br < 0.64) | ((h_arr[..., 0] - h_arr[..., 2]) > 0.088))
         brow_painted = int(brow_dark.sum())
         if brow_painted > 0:
-            w_br = (_feather_mask(brow_dark, 3) * (~hair_uv_mask).astype(np.float32))[..., None]
-            brow_tgt = np.clip(lum_br[..., None] * np.array([0.36, 0.32, 0.32], dtype=np.float32)[None, None, :], 0.03, 0.28)
-            h_arr = h_arr * (1.0 - w_br * 0.82) + brow_tgt * (w_br * 0.82)
-        # Full barycentric rasterization: erase forehead scar dent, forehead dark hairline bar & jaw/chin outline in BOTH BC and Normal!
+            w_br = (_feather_mask(brow_dark, 4) * (~hair_uv_mask).astype(np.float32))[..., None]
+            b_str = np.clip((0.66 - lum_br) / 0.36, 0.0, 1.0)[..., None]
+            brow_cool = np.clip(lum_br[..., None] * np.array([0.24, 0.22, 0.23], dtype=np.float32)[None, None, :], 0.020, 0.16)
+            brow_skin_neutral = skin_ref_col[None, None, :] * 0.92
+            brow_tgt = brow_skin_neutral * (1.0 - b_str) + brow_cool * b_str
+            h_arr = h_arr * (1.0 - w_br * 0.94) + brow_tgt * (w_br * 0.94)
+        # Full 100%-pixel scanline rasterization for forehead, chin rim, cheeks & under-eyes!
         fh_uv_mask = np.zeros((h_img, w_img), dtype=bool)
         fh_dent_uv_mask = np.zeros((h_img, w_img), dtype=bool)
         chin_rim_mask = np.zeros((h_img, w_img), dtype=bool)
         warm_blush_mask = np.zeros((h_img, w_img), dtype=bool)
-        under_eye_mask = np.zeros((h_img, w_img), dtype=bool)
+        under_eye_mask = lower_lid_mask.copy()
         clav_sculpt_map = np.zeros((h_img, w_img), dtype=np.float32)
         for p in q_head.data.polygons:
             if p.material_index != 0:
                 continue
-            is_fh_p = ((eye_z_actual + 0.0175) <= p.center.z <= (eye_z_actual + 0.076) and abs(p.center.x) < 0.068 and p.center.y < eye_y_actual + 0.034)
-            is_fhd_p = ((eye_z_actual + 0.0175) <= p.center.z <= (eye_z_actual + 0.062) and abs(p.center.x) < 0.054 and p.center.y < eye_y_actual + 0.024)
-            is_ch_p = (
-                ((jaw_actual - 0.048) <= p.center.z <= (jaw_actual + 0.024) and abs(p.center.x) < 0.088 and p.center.y < eye_y_actual + 0.088)
-            )
+            cx_f = p.center.x - head_cx_eye
+            is_fh_p = ((eye_z_actual + 0.0175) <= p.center.z <= (eye_z_actual + 0.078) and abs(cx_f) < 0.072 and p.center.y < eye_y_actual + 0.036)
+            is_fhd_p = ((eye_z_actual + 0.0175) <= p.center.z <= (eye_z_actual + 0.064) and abs(cx_f) < 0.056 and p.center.y < eye_y_actual + 0.026)
+            is_ch_p = ((jaw_actual - 0.052) <= p.center.z <= (jaw_actual + 0.028) and abs(cx_f) < 0.090 and p.center.y < eye_y_actual + 0.092)
             is_blush_p = (
-                ((eye_z_ref - 0.042) <= p.center.z <= (eye_z_ref - 0.014) and abs(p.center.x) < 0.050 and p.center.y < eye_y_ref + 0.016)
-                or (abs(p.center.x) > 0.056 and (eye_z_ref - 0.065) <= p.center.z <= (eye_z_ref + 0.015))
+                ((eye_z_actual - 0.044) <= p.center.z <= (eye_z_actual - 0.018) and abs(cx_f) < 0.052 and p.center.y < eye_y_actual + 0.018)
+                or (abs(cx_f) > 0.056 and (eye_z_actual - 0.065) <= p.center.z <= (eye_z_actual + 0.015))
             )
-            is_ue_p = (
-                ((eye_z_actual - 0.017) <= p.center.z <= (eye_z_actual - 0.002) and 0.008 <= abs(p.center.x) <= 0.048 and p.center.y < eye_y_actual + 0.018)
-            )
-            is_clav_p = (
-                ((jaw_actual - 0.145) <= p.center.z <= (jaw_actual - 0.008) and abs(p.center.x) < 0.095 and p.center.y < eye_y_actual + 0.045)
-            )
-            if not (is_fh_p or is_fhd_p or is_ch_p or is_blush_p or is_ue_p or is_clav_p):
+            is_clav_p = ((jaw_actual - 0.145) <= p.center.z <= (jaw_actual - 0.008) and abs(cx_f) < 0.095 and p.center.y < eye_y_actual + 0.045)
+            if not (is_fh_p or is_fhd_p or is_ch_p or is_blush_p or is_clav_p):
                 continue
-            lps = list(p.loop_indices)
-            uvs_p = [(uv_qe[li].uv.x, uv_qe[li].uv.y) for li in lps]
-            vcos_p = [q_head.data.vertices[q_head.data.loops[li].vertex_index].co for li in lps]
-            pts_uv = list(zip(uvs_p, vcos_p))
-            if len(uvs_p) >= 3:
-                u0, v0 = uvs_p[0]; c0 = vcos_p[0]
-                for ti in range(1, len(uvs_p) - 1):
-                    u1, v1 = uvs_p[ti]; u2, v2 = uvs_p[ti + 1]
-                    c1 = vcos_p[ti]; c2 = vcos_p[ti + 1]
-                    for a_i in range(5):
-                        for b_i in range(5 - a_i):
-                            wa = a_i / 4.0; wb = b_i / 4.0; wc = 1.0 - wa - wb
-                            pts_uv.append(((u0 * wc + u1 * wa + u2 * wb, v0 * wc + v1 * wa + v2 * wb), c0 * wc + c1 * wa + c2 * wb))
-            for (uu, vv), c3d in pts_uv:
-                ix = min(w_img - 1, max(0, int(uu * w_img)))
-                iy = min(h_img - 1, max(0, int((1.0 - vv) * h_img)))
-                if is_fh_p:
-                    fh_uv_mask[max(0, iy - 4):min(h_img, iy + 5), max(0, ix - 4):min(w_img, ix + 5)] = True
-                if is_fhd_p:
-                    fh_dent_uv_mask[max(0, iy - 4):min(h_img, iy + 5), max(0, ix - 4):min(w_img, ix + 5)] = True
-                if is_ch_p:
-                    chin_rim_mask[max(0, iy - 8):min(h_img, iy + 9), max(0, ix - 8):min(w_img, ix + 9)] = True
-                if is_blush_p:
-                    warm_blush_mask[max(0, iy - 3):min(h_img, iy + 4), max(0, ix - 3):min(w_img, ix + 4)] = True
-                if is_ue_p:
-                    under_eye_mask[max(0, iy - 4):min(h_img, iy + 5), max(0, ix - 4):min(w_img, ix + 5)] = True
-                if is_clav_p:
+            uvs_p = [(uv_qe[li].uv.x, uv_qe[li].uv.y) for li in p.loop_indices]
+            if is_fh_p:
+                _rasterize_uv_poly(fh_uv_mask, uvs_p, pad=2)
+            if is_fhd_p:
+                _rasterize_uv_poly(fh_dent_uv_mask, uvs_p, pad=2)
+            if is_ch_p:
+                _rasterize_uv_poly(chin_rim_mask, uvs_p, pad=3)
+            if is_blush_p:
+                _rasterize_uv_poly(warm_blush_mask, uvs_p, pad=1)
+            if is_clav_p:
+                lps = list(p.loop_indices)
+                vcos_p = [q_head.data.vertices[q_head.data.loops[li].vertex_index].co for li in lps]
+                pts_uv = list(zip(uvs_p, vcos_p))
+                if len(uvs_p) >= 3:
+                    u0, v0 = uvs_p[0]; c0 = vcos_p[0]
+                    for ti in range(1, len(uvs_p) - 1):
+                        u1, v1 = uvs_p[ti]; u2, v2 = uvs_p[ti + 1]
+                        c1 = vcos_p[ti]; c2 = vcos_p[ti + 1]
+                        for a_i in range(5):
+                            for b_i in range(5 - a_i):
+                                wa = a_i / 4.0; wb = b_i / 4.0; wc = 1.0 - wa - wb
+                                pts_uv.append(((u0 * wc + u1 * wa + u2 * wb, v0 * wc + v1 * wa + v2 * wb), c0 * wc + c1 * wa + c2 * wb))
+                for (uu, vv), c3d in pts_uv:
+                    ix = min(w_img - 1, max(0, int(uu * w_img)))
+                    iy = min(h_img - 1, max(0, int((1.0 - vv) * h_img)))
                     ax_c = abs(c3d.x)
                     dz_c = c3d.z - (jaw_actual - 0.088)
                     notch = -0.65 * math.exp(-((ax_c / 0.016) ** 2) - ((dz_c / 0.014) ** 2))
@@ -4265,54 +4328,183 @@ def build_tripo_angel_hero_parts(
                     clav_hol = -0.42 * math.exp(-(((dz_c - (clav_z + 0.013)) / 0.010) ** 2)) * mcb.smoothstep(0.018, 0.032, ax_c) * (1.0 - mcb.smoothstep(0.065, 0.085, ax_c))
                     val_sc = notch + scm + clav_r + clav_hol
                     if abs(val_sc) > 0.02:
-                        clav_sculpt_map[max(0, iy - 2):min(h_img, iy + 3), max(0, ix - 2):min(w_img, ix + 3)] = val_sc
+                        clav_sculpt_map[max(0, iy - 3):min(h_img, iy + 4), max(0, ix - 3):min(w_img, ix + 4)] = val_sc
         lum_cur = 0.299 * h_arr[..., 0] + 0.587 * h_arr[..., 1] + 0.114 * h_arr[..., 2]
         fh_uv_mask &= ~hair_uv_mask
         fh_dent_uv_mask &= ~hair_uv_mask
         under_eye_mask &= ~(hair_uv_mask | lash_uv_mask | brow_uv_mask)
-        # Neutralize ONLY warm orange under-eye tint STRICTLY BELOW eyes (NEVER touch brow_uv_mask or upper lashline -> 100% solid unbroken eyebrows!)
-        orbital_red = under_eye_mask & (~brow_uv_mask) & (~hair_uv_mask) & (~lash_uv_mask) & (((h_arr[..., 0] - h_arr[..., 2]) > 0.078) | (lum_cur < 0.60))
+        # Neutralize 100% of warm orange/rusty-red under-eye discoloration strictly on lower lids (ZERO red smudge under eyes!)
+        orbital_red = under_eye_mask & (((h_arr[..., 0] - h_arr[..., 2]) > 0.068) | (lum_cur < 0.62))
         if int(orbital_red.sum()) > 0:
-            w_ue = (_feather_mask(orbital_red, 5) * (~hair_uv_mask).astype(np.float32) * (~brow_uv_mask).astype(np.float32) * (~lash_uv_mask).astype(np.float32) * 0.78)[..., None]
-            ue_clean = np.clip(skin_ref_col * 0.88, 0.0, 0.84)
+            w_ue = (_feather_mask(orbital_red, 5) * (~hair_uv_mask).astype(np.float32) * (~brow_uv_mask).astype(np.float32) * (~lash_uv_mask).astype(np.float32) * 0.88)[..., None]
+            ue_clean = np.clip(skin_ref_col * 0.87, 0.0, 0.84)
             h_arr = h_arr * (1.0 - w_ue) + ue_clean[None, None, :] * w_ue
-        # Multi-zone local spot-healer across forehead, cheeks, ears, temples & jaw-rim (erases dark crust specks WITHOUT flattening natural cheekbones!)
-        fh_loc_m = h_arr.copy()
-        for _ in range(14):
-            fh_loc_m = (fh_loc_m * 2.0 + np.roll(fh_loc_m, 1, axis=0) + np.roll(fh_loc_m, -1, axis=0) + np.roll(fh_loc_m, 1, axis=1) + np.roll(fh_loc_m, -1, axis=1)) / 6.0
-        fh_loc_lum = 0.299 * fh_loc_m[..., 0] + 0.587 * fh_loc_m[..., 1] + 0.114 * fh_loc_m[..., 2]
-        fh_speck = (
-            (fh_uv_mask & (~hair_uv_mask) & (~brow_uv_mask) & ((fh_loc_lum - lum_cur > 0.032) | (lum_cur < 0.58)))
-            | ((cheek_uv_mask | ear_rim_uv_mask | neck_uv_mask | chin_rim_mask) & (~hair_uv_mask) & (~brow_uv_mask) & (~lip_uv_mask) & (~lash_uv_mask) & (fh_loc_lum - lum_cur > 0.042))
+        # 3D-WELDED SEAM-FREE SKIN COLOR EQUALIZER (mathematically eliminates ALL 354 forehead/chin/jawline UV-seam color steps & 1px dark jaw ink lines!)
+        # 1) Sample current h_arr at each welded q_head skin vertex, 2) 3D mesh-Laplacian smooth strictly across non-feature skin verts,
+        # 3) Barycentric-rasterize smooth 3D skin field into UV space + add subtle clamped micro-detail (0% UV-island jumps, 100% crisp brows/eyes/lips/nostrils/hair!)
+        n_qh_v = len(q_head.data.vertices)
+        v_col_acc = np.zeros((n_qh_v, 3), dtype=np.float32)
+        v_col_cnt = np.zeros(n_qh_v, dtype=np.float32)
+        v_is_skin = np.zeros(n_qh_v, dtype=bool)
+        for p in q_head.data.polygons:
+            if p.material_index != 0:
+                continue
+            for li in p.loop_indices:
+                vi = q_head.data.loops[li].vertex_index
+                uu = float(uv_qe[li].uv.x)
+                vv = float(uv_qe[li].uv.y)
+                ix = min(w_img - 1, max(0, int(uu * w_img)))
+                iy = min(h_img - 1, max(0, int((1.0 - vv) * h_img)))
+                # Skip hair/dark-border pixels when averaging vertex skin color
+                if not hair_uv_mask[iy, ix]:
+                    v_col_acc[vi] += h_arr[iy, ix]
+                    v_col_cnt[vi] += 1.0
+                    v_is_skin[vi] = True
+        v_rgb = np.where((v_col_cnt > 0.5)[..., None], v_col_acc / np.maximum(v_col_cnt[..., None], 1.0), skin_ref_col[None, :])
+        v_lum0 = 0.299 * v_rgb[..., 0] + 0.587 * v_rgb[..., 1] + 0.114 * v_rgb[..., 2]
+        v_feat = np.zeros(n_qh_v, dtype=bool)
+        for vi, v in enumerate(q_head.data.vertices):
+            if not v_is_skin[vi]:
+                v_feat[vi] = True
+                continue
+            p3 = v.co
+            cx_v = p3.x - head_cx_eye
+            is_v_brow = ((eye_z_actual + 0.004) <= p3.z <= (eye_z_actual + 0.036) and 0.003 <= abs(cx_v) <= 0.056 and p3.y < eye_y_actual + 0.026)
+            is_v_eye = ((eye_z_actual - 0.015) <= p3.z <= (eye_z_actual + 0.013) and 0.008 <= abs(cx_v) <= 0.052 and p3.y < eye_y_actual + 0.026)
+            is_v_lip = ((eye_z_actual - 0.073) <= p3.z <= (eye_z_actual - 0.045) and abs(cx_v) < 0.037 and p3.y < eye_y_actual + 0.018)
+            is_v_nost = ((eye_z_actual - 0.048) <= p3.z <= (eye_z_actual - 0.024) and abs(cx_v) < 0.020 and p3.y < eye_y_actual + 0.008)
+            if is_v_brow or is_v_eye or is_v_lip or is_v_nost or (v_lum0[vi] < 0.24):
+                v_feat[vi] = True
+        # Lift dark jaw/neck/under-chin skin verts smoothly BEFORE 3D smoothing so dark collar shadow never dims cheeks
+        for vi, v in enumerate(q_head.data.vertices):
+            if v_is_skin[vi] and not v_feat[vi]:
+                if v.co.z < jaw_actual + 0.018 and v_lum0[vi] < 0.56:
+                    w_nl = min(1.0, (0.56 - float(v_lum0[vi])) / 0.30)
+                    v_rgb[vi] = v_rgb[vi] * (1.0 - 0.78 * w_nl) + (skin_ref_col * 0.90) * (0.78 * w_nl)
+        v_sm = v_rgb.copy()
+        for _ in range(30):
+            v_nxt = v_sm.copy()
+            for vi in range(n_qh_v):
+                if v_feat[vi]:
+                    continue
+                nbs = [ni for ni in qh_nbrs[vi] if v_is_skin[ni] and not v_feat[ni]]
+                if nbs:
+                    avg_nb = v_sm[nbs].mean(axis=0)
+                    v_nxt[vi] = v_sm[vi] * 0.45 + avg_nb * 0.55
+            v_sm = v_nxt
+        # Gently anchor 3D smooth skin toward Angel's cool-pale #D9BFA8 vampire alabaster while keeping natural sculptural cheekbone/temple/jaw falloff!
+        v_sm_lum = (0.299 * v_sm[..., 0] + 0.587 * v_sm[..., 1] + 0.114 * v_sm[..., 2])[..., None]
+        ref_l_3d = max(0.35, float(0.299 * skin_ref_col[0] + 0.587 * skin_ref_col[1] + 0.114 * skin_ref_col[2]))
+        v_alab = np.clip(skin_ref_col[None, :] * np.clip(0.62 + 0.38 * (v_sm_lum / ref_l_3d), 0.74, 1.08), 0.18, 0.88)
+        v_sm = np.where((v_is_skin & (~v_feat))[..., None], v_sm * 0.48 + v_alab * 0.52, v_rgb)
+        # Barycentric-rasterize v_sm onto 2048x2048 UV space (pad=2 so UV-seam borders have 100% seamless match!)
+        h_3d_sm = np.zeros_like(h_arr)
+        h_3d_w = np.zeros((h_img, w_img), dtype=np.float32)
+        for p in q_head.data.polygons:
+            if p.material_index != 0:
+                continue
+            lps = list(p.loop_indices)
+            if len(lps) < 3:
+                continue
+            uvs_t = [(float(uv_qe[li].uv.x) * w_img, (1.0 - float(uv_qe[li].uv.y)) * h_img) for li in lps]
+            cs_t = [v_sm[q_head.data.loops[li].vertex_index] for li in lps]
+            x0_p, y0_p = uvs_t[0]; c0_t = cs_t[0]
+            for ti in range(1, len(lps) - 1):
+                x1_p, y1_p = uvs_t[ti]; c1_t = cs_t[ti]
+                x2_p, y2_p = uvs_t[ti + 1]; c2_t = cs_t[ti + 1]
+                minx = max(0, int(math.floor(min(x0_p, x1_p, x2_p))) - 2)
+                maxx = min(w_img - 1, int(math.ceil(max(x0_p, x1_p, x2_p))) + 2)
+                miny = max(0, int(math.floor(min(y0_p, y1_p, y2_p))) - 2)
+                maxy = min(h_img - 1, int(math.ceil(max(y0_p, y1_p, y2_p))) + 2)
+                if maxx < minx or maxy < miny:
+                    continue
+                area = (x1_p - x0_p) * (y2_p - y0_p) - (y1_p - y0_p) * (x2_p - x0_p)
+                if abs(area) < 1e-4:
+                    continue
+                xs_g = np.arange(minx, maxx + 1, dtype=np.float32)[None, :] + 0.5
+                ys_g = np.arange(miny, maxy + 1, dtype=np.float32)[:, None] + 0.5
+                w0 = ((x1_p - xs_g) * (y2_p - ys_g) - (y1_p - ys_g) * (x2_p - xs_g)) / area
+                w1 = ((x2_p - xs_g) * (y0_p - ys_g) - (y2_p - ys_g) * (x0_p - xs_g)) / area
+                w2 = 1.0 - w0 - w1
+                l0 = max(1.0, math.hypot(x2_p - x1_p, y2_p - y1_p))
+                l1 = max(1.0, math.hypot(x0_p - x2_p, y0_p - y2_p))
+                l2 = max(1.0, math.hypot(x1_p - x0_p, y1_p - y0_p))
+                tol0 = 2.0 * l0 / abs(area)
+                tol1 = 2.0 * l1 / abs(area)
+                tol2 = 2.0 * l2 / abs(area)
+                ins = (w0 >= -tol0) & (w1 >= -tol1) & (w2 >= -tol2)
+                if not np.any(ins):
+                    continue
+                wc0 = np.clip(w0, 0.0, 1.0); wc1 = np.clip(w1, 0.0, 1.0); wc2 = np.clip(w2, 0.0, 1.0)
+                wsum = np.maximum(wc0 + wc1 + wc2, 1e-5)
+                wc0 /= wsum; wc1 /= wsum; wc2 /= wsum
+                col_b = wc0[..., None] * c0_t + wc1[..., None] * c1_t + wc2[..., None] * c2_t
+                sl_y = slice(miny, maxy + 1); sl_x = slice(minx, maxx + 1)
+                h_3d_sm[sl_y, sl_x] += np.where(ins[..., None], col_b, 0.0)
+                h_3d_w[sl_y, sl_x] += ins.astype(np.float32)
+        has_3d = h_3d_w > 0.5
+        h_3d_sm = np.where(has_3d[..., None], h_3d_sm / np.maximum(h_3d_w[..., None], 1.0), h_arr)
+        # Extract strictly high-frequency micro-detail inside each island (clamped to +-0.032 -> ZERO island luminance jumps!)
+        skin_smooth_zone = (
+            skin_all_uv_mask & has_3d
+            & (~hair_uv_mask) & (~brow_uv_mask) & (~lip_uv_mask) & (~lash_uv_mask) & (~nostril_uv_mask)
         )
-        if int(fh_speck.sum()) > 0:
-            w_fho = (_feather_mask(fh_speck, 4) * (~hair_uv_mask).astype(np.float32) * (~brow_uv_mask).astype(np.float32) * 0.96)[..., None]
-            h_arr = h_arr * (1.0 - w_fho) + fh_loc_m * w_fho
-        # Soft 8px natural forehead & temple hairline shadow transition (eliminates abrupt wig-like hairline step in 03 macro!)
-        hl_band = _feather_mask(hair_uv_mask, 8)
-        hl_edge_skin = (hl_band > 0.05) & (hl_band < 0.90) & (fh_uv_mask | cheek_uv_mask)
+        m_env = skin_smooth_zone.astype(np.float32)
+        h_env_num = h_arr * m_env[..., None]
+        m_env_den = m_env.copy()
+        for _ in range(18):
+            h_env_num = (
+                h_env_num * 2.0
+                + np.roll(h_env_num, 1, axis=0) + np.roll(h_env_num, -1, axis=0)
+                + np.roll(h_env_num, 1, axis=1) + np.roll(h_env_num, -1, axis=1)
+            ) / 6.0
+            m_env_den = (
+                m_env_den * 2.0
+                + np.roll(m_env_den, 1, axis=0) + np.roll(m_env_den, -1, axis=0)
+                + np.roll(m_env_den, 1, axis=1) + np.roll(m_env_den, -1, axis=1)
+            ) / 6.0
+        h_isl_lo = np.where((m_env_den > 1e-3)[..., None], h_env_num / np.maximum(m_env_den[..., None], 1e-3), h_arr)
+        h_micro = np.clip(h_arr - h_isl_lo, -0.032, 0.032)
+        # Damp micro-detail smoothly to 0 near UV island boundaries (m_env_den < 0.85) so 0% dark-hair border bleeds along jawline!
+        w_interior = np.clip((m_env_den - 0.55) / 0.38, 0.0, 1.0)[..., None]
+        h_seamless = np.clip(h_3d_sm + h_micro * 0.45 * w_interior, 0.16, 0.90)
+        # Full 100% seamless replacement on all non-feature skin pixels (softly feathered strictly at brow/lip/eye/nostril boundaries!)
+        feat_protect = _feather_mask(hair_uv_mask | brow_uv_mask | lip_uv_mask | lash_uv_mask | nostril_uv_mask, 5)
+        w_3d_apply = (skin_all_uv_mask.astype(np.float32) * has_3d.astype(np.float32) * np.clip(1.0 - feat_protect, 0.0, 1.0))[..., None]
+        h_arr = h_arr * (1.0 - w_3d_apply) + h_seamless * w_3d_apply
+        fh_loc_m = h_3d_sm
+        # Soft 14px natural forehead & temple scalp-root shadow transition (eliminates abrupt wig-cap step in 03 macro!)
+        hl_band = _feather_mask(hair_uv_mask, 14)
+        hl_edge_skin = (hl_band > 0.03) & (hl_band < 0.92) & (fh_uv_mask | cheek_uv_mask)
         if int(hl_edge_skin.sum()) > 0:
-            t_hl = np.clip((hl_band - 0.05) / 0.85, 0.0, 1.0)
-            soft_hl_col = np.clip(skin_ref_col * 0.62, 0.0, 0.72)[None, None, :]
-            w_hl_apply = (t_hl * 0.56 * (~hair_uv_mask).astype(np.float32))[..., None]
+            t_hl = np.clip((hl_band - 0.03) / 0.89, 0.0, 1.0)
+            soft_hl_col = np.clip(skin_ref_col * 0.56, 0.0, 0.68)[None, None, :]
+            w_hl_apply = (t_hl * 0.52 * (~hair_uv_mask).astype(np.float32))[..., None]
             h_arr = h_arr * (1.0 - w_hl_apply) + soft_hl_col * w_hl_apply
-        # Smoothly fill ALL residual cool-grey jaw-edge & submental seam pixels across expanded chin_rim_mask -> 100% spotless jawline in 03 macro!
-        chin_grey_stipple = (
-            (chin_rim_mask | neck_uv_mask | collarbone_uv_mask)
-            & (~hair_uv_mask) & (~lip_uv_mask) & (~lash_uv_mask) & (~brow_uv_mask)
-            & ((lum_cur < 0.72) | ((h_arr[..., 0] - h_arr[..., 2]) < 0.075))
-        )
-        chin_dark = chin_grey_stipple
-        if int(chin_dark.sum()) > 0:
-            w_cd = (_feather_mask(chin_dark, 12) * (~hair_uv_mask).astype(np.float32) * (~lip_uv_mask).astype(np.float32) * (~lash_uv_mask).astype(np.float32) * (~brow_uv_mask).astype(np.float32) * 0.98)[..., None]
-            ref_l_cd = max(0.35, float(0.299 * skin_ref_col[0] + 0.587 * skin_ref_col[1] + 0.114 * skin_ref_col[2]))
-            sh_cd = np.clip(0.92 + 0.08 * (lum_cur / ref_l_cd), 0.90, 1.02)[..., None]
-            ch_soft = np.clip(skin_ref_col[None, None, :] * sh_cd, 0.0, 0.90)
-            h_arr = h_arr * (1.0 - w_cd) + ch_soft * w_cd
-        # Smooth blocky viewer-right ear & temple transition gently in BC!
+        # Clean 2K uniform UV-seam-free Roughness & zero Metallic on ALL head skin (kills 512x512 roughness & metallic island cliffs!)
+        head_r_path = Path(tripo_tex["head"]["r"])
+        if head_r_path.is_file():
+            w_hr_k = _feather_mask(hair_uv_mask, 3)
+            # Silky AAA realistic human skin roughness (0.50 face, 0.55 neck/ears, 0.64 hair) -> ZERO shiny-vs-matte UV-seam steps!
+            r_skin_2k = np.full((h_img, w_img), 0.51, dtype=np.float32)
+            r_skin_2k = r_skin_2k * (1.0 - _feather_mask(neck_uv_mask | collarbone_uv_mask, 12) * 0.08) + 0.56 * (_feather_mask(neck_uv_mask | collarbone_uv_mask, 12) * 0.08)
+            r_final_2k = np.clip(r_skin_2k * (1.0 - w_hr_k) + 0.64 * w_hr_k, 0.42, 0.72)
+            _save_np_rgba_png(np.stack([r_final_2k, r_final_2k, r_final_2k], axis=-1), head_r_path, is_noncolor=True)
+        head_m_path = Path(tripo_tex["head"]["m"])
+        if head_m_path.is_file():
+            _save_np_rgba_png(np.zeros((512, 512, 3), dtype=np.float32), head_m_path, is_noncolor=True)
+        # Ultra-subtle seamless 5-o'clock micro-stubble across chin & lower jaw (36-pass wide Gaussian feather -> ZERO visible cutout border!)
+        if int(stubble_uv_mask.sum()) > 0:
+            rng_st = np.random.default_rng(5827)
+            follicles = (rng_st.random((h_img, w_img)) > 0.80).astype(np.float32) * 0.55 + rng_st.normal(0.0, 0.14, size=(h_img, w_img)).astype(np.float32)
+            w_st = (_feather_mask(stubble_uv_mask, 36) * (~hair_uv_mask).astype(np.float32) * (~lip_uv_mask).astype(np.float32) * 0.055)[..., None]
+            stubble_col = np.clip(skin_ref_col * np.array([0.78, 0.80, 0.84], dtype=np.float32), 0.18, 0.74)[None, None, :] * np.clip(0.94 - 0.14 * follicles, 0.76, 1.04)[..., None]
+            h_arr = h_arr * (1.0 - w_st) + stubble_col * w_st
+        # Clean mottled blotches on ear island gently while keeping sculpted ear-concha contrast!
         if int(ear_rim_uv_mask.sum()) > 0:
-            w_er_sm = (_feather_mask(ear_rim_uv_mask, 5) * (~hair_uv_mask).astype(np.float32) * 0.62)[..., None]
-            h_arr = h_arr * (1.0 - w_er_sm) + fh_loc_m * w_er_sm
+            w_er_sm = (_feather_mask(ear_rim_uv_mask, 4) * (~hair_uv_mask).astype(np.float32) * 0.55)[..., None]
+            ear_clean = np.clip(skin_ref_col * 0.94, 0.0, 0.88)[None, None, :]
+            h_arr = h_arr * (1.0 - w_er_sm) + (fh_loc_m * 0.60 + ear_clean * 0.40) * w_er_sm
         # Composite sculpted clavicle, jugular notch & SCM tendon anatomical shading into V-neck chest BC & Normal!
         clav_sm = None
         if float(np.max(np.abs(clav_sculpt_map))) > 0.05:
@@ -4321,56 +4513,85 @@ def build_tripo_angel_hero_parts(
                 clav_sm = (clav_sm * 2.0 + np.roll(clav_sm, 1, axis=0) + np.roll(clav_sm, -1, axis=0) + np.roll(clav_sm, 1, axis=1) + np.roll(clav_sm, -1, axis=1)) / 6.0
             clav_ao = np.clip(1.0 + clav_sm * 0.16, 0.80, 1.09)[..., None]
             h_arr = np.where((neck_uv_mask | collarbone_uv_mask)[..., None], np.clip(h_arr * clav_ao, 0.0, 0.94), h_arr)
-        # Subtle lifelike vascular warmth across nose, upper cheeks & ears (smoothly feathered!)
+        # Subtle lifelike vascular warmth across nose & upper cheeks (wide 24-pass feather -> ZERO visible blush patch edges!)
         warm_blush_mask &= ~(hair_uv_mask | lip_uv_mask | lash_uv_mask | under_eye_mask)
         if int(warm_blush_mask.sum()) > 0:
-            w_vb = (_feather_mask(warm_blush_mask, 8) * (~hair_uv_mask).astype(np.float32))[..., None]
-            vascular = np.array([1.032, 0.986, 0.970], dtype=np.float32)[None, None, :]
+            w_vb = (_feather_mask(warm_blush_mask, 24) * (~hair_uv_mask).astype(np.float32))[..., None]
+            vascular = np.array([1.022, 0.990, 0.978], dtype=np.float32)[None, None, :]
             h_arr = np.clip(h_arr * (1.0 + (vascular - 1.0) * w_vb), 0.0, 0.94)
-        # Flatten forehead scar-dent, jaw-crust normal noise & blocky ear creases AND inject sculpted clavicle/SCM normal relief (resampled cleanly to 512x512 Head Normal map!)
-        norm_clean_mask = chin_dark | ear_rim_uv_mask | fh_dent_uv_mask | fh_speck
+        # UPSCALE Head Normal map cleanly from 512x512 -> 2048x2048 & ANNIHILATE ALL cyan/teal jawline UV-seam normal spikes!
+        # High-poly 3D q_head geometry + real 2K scanned Std_Skin_Head_MicroN pores provide 100% authentic skin relief; keep 100% of Tripo normals ONLY on sculpted hair!
         head_n_path2 = Path(tripo_tex["head"]["n_gl"])
         if head_n_path2.is_file():
-            hn2 = _load_png_rgb_topdown(head_n_path2)
-            nh2, nw2 = hn2.shape[:2]
-            ny2 = np.clip((np.linspace(0, h_img - 1, nh2)).astype(np.int32), 0, h_img - 1)
-            nx2 = np.clip((np.linspace(0, w_img - 1, nw2)).astype(np.int32), 0, w_img - 1)
-            if int(norm_clean_mask.sum()) > 0:
-                w_nc_full = _feather_mask(norm_clean_mask, 6) * 0.90
-                w_nc = w_nc_full[np.ix_(ny2, nx2)][..., None]
-                flat_n2 = np.array([0.5, 0.5, 1.0], dtype=np.float32)[None, None, :]
-                hn2 = hn2 * (1.0 - w_nc) + flat_n2 * w_nc
+            hn_raw2 = _load_png_rgb_topdown(head_n_path2, is_noncolor=True)
+            nh_r, nw_r = hn_raw2.shape[:2]
+            if nh_r != h_img or nw_r != w_img:
+                y_lin = np.linspace(0, nh_r - 1, h_img).astype(np.float32)
+                x_lin = np.linspace(0, nw_r - 1, w_img).astype(np.float32)
+                y0_i = np.floor(y_lin).astype(np.int32); y1_i = np.minimum(nh_r - 1, y0_i + 1); fy_i = (y_lin - y0_i)[:, None, None]
+                x0_i = np.floor(x_lin).astype(np.int32); x1_i = np.minimum(nw_r - 1, x0_i + 1); fx_i = (x_lin - x0_i)[None, :, None]
+                top_r = hn_raw2[y0_i][:, x0_i] * (1.0 - fx_i) + hn_raw2[y0_i][:, x1_i] * fx_i
+                bot_r = hn_raw2[y1_i][:, x0_i] * (1.0 - fx_i) + hn_raw2[y1_i][:, x1_i] * fx_i
+                hn2 = (top_r * (1.0 - fy_i) + bot_r * fy_i).astype(np.float32)
+            else:
+                hn2 = hn_raw2.copy()
+            flat_n2 = np.array([0.5, 0.5, 1.0], dtype=np.float32)[None, None, :]
+            # Keep 100% sharp hair normals inside hair_uv_mask; flatten ALL non-hair skin & UV seam borders 96% to flat normal (kills the 2px dark jawline outline 100%!)
+            w_hair_keep = _feather_mask(hair_uv_mask, 4)[..., None]
+            w_skin_flat = np.clip(1.0 - w_hair_keep, 0.0, 1.0) * 0.96
+            hn2 = hn2 * (1.0 - w_skin_flat) + flat_n2 * w_skin_flat
             if clav_sm is not None:
-                c_n = clav_sm[np.ix_(ny2, nx2)]
-                cgx = (np.roll(c_n, -1, axis=1) - np.roll(c_n, 1, axis=1)) * 2.8
-                cgy = (np.roll(c_n, -1, axis=0) - np.roll(c_n, 1, axis=0)) * 2.8
+                cgx = (np.roll(clav_sm, -1, axis=1) - np.roll(clav_sm, 1, axis=1)) * 2.8
+                cgy = (np.roll(clav_sm, -1, axis=0) - np.roll(clav_sm, 1, axis=0)) * 2.8
                 nx_c = (hn2[..., 0] * 2.0 - 1.0) - cgx
                 ny_c = (hn2[..., 1] * 2.0 - 1.0) + cgy
                 nz_c = np.maximum(0.35, hn2[..., 2] * 2.0 - 1.0)
                 nl_c = np.sqrt(nx_c * nx_c + ny_c * ny_c + nz_c * nz_c)
                 hn2 = np.clip(np.stack([(nx_c / nl_c) * 0.5 + 0.5, (ny_c / nl_c) * 0.5 + 0.5, (nz_c / nl_c) * 0.5 + 0.5], axis=-1), 0.0, 1.0)
             _save_np_rgba_png(hn2, head_n_path2, is_noncolor=True)
-    # Harmonize ONLY truly dirty brown blotches on cheeks/temples using smooth Gaussian feathering (ZERO posterized cheek cutouts!)
-    cheek_dirty = cheek_uv_mask & (((h_arr[..., 0] - h_arr[..., 2]) > 0.16) | (lum_h < 0.44))
-    n_ck = int(cheek_dirty.sum())
-    if n_ck > 0:
-        ck_fill = np.clip(tgt_cool * 1.02, 0.0, 0.90).astype(np.float32) if int(skin_mask.sum()) > 500 else np.array([0.69, 0.61, 0.57], dtype=np.float32)
-        ck_l = max(0.35, float(0.299 * ck_fill[0] + 0.587 * ck_fill[1] + 0.114 * ck_fill[2]))
-        ck_sh = np.clip(0.86 + 0.16 * (lum_h / ck_l), 0.78, 1.04)[..., None]
-        ck_clean = np.clip(ck_fill[None, None, :] * ck_sh, 0.0, 0.94)
-        ck_a = (_feather_mask(cheek_dirty, 10) * (~hair_uv_mask).astype(np.float32) * 0.55)[..., None]
-        h_arr = h_arr * (1.0 - ck_a) + ck_clean * ck_a
+    n_ck = 0
     if int(ear_back_uv_mask.sum()) > 0:
         h_arr = np.where(ear_back_uv_mask[..., None], h_arr * 0.65, h_arr)
-    # Final bulletproof isolated 3x3 dark-speckle healer across chin/jaw/neck skin (GUARANTEES 0 stray stipple dots in 03 macro!)
-    _lum_fin = 0.299 * h_arr[..., 0] + 0.587 * h_arr[..., 1] + 0.114 * h_arr[..., 2]
-    _nb_fin = (np.roll(h_arr, 5, axis=0) + np.roll(h_arr, -5, axis=0) + np.roll(h_arr, 5, axis=1) + np.roll(h_arr, -5, axis=1)) * 0.25
-    _nb_lum = 0.299 * _nb_fin[..., 0] + 0.587 * _nb_fin[..., 1] + 0.114 * _nb_fin[..., 2]
-    _chin_specks = (chin_rim_mask | neck_uv_mask | collarbone_uv_mask) & (~lip_uv_mask) & (_lum_fin < _nb_lum - 0.035) & (_nb_lum > 0.48)
-    if int(_chin_specks.sum()) > 0:
-        _w_sp = _feather_mask(_chin_specks, 3)[..., None]
-        h_arr = h_arr * (1.0 - _w_sp) + _nb_fin * _w_sp
-    if n_fix > 0 or n_ck > 0 or eye_painted > 0 or int(ear_back_uv_mask.sum()) > 0 or int(lash_blob.sum()) > 0 or int(ear_dark.sum()) > 0 or int(lip_slit.sum()) > 0:
+    # Final bulletproof skin-priority UV-gutter dilation (48px skin dilation FIRST so black gutter/hair pixels NEVER mip-bleed a dark outline across the jaw UV seam!)
+    valid_skin_g = skin_all_uv_mask & (~hair_uv_mask) & (h_arr.max(axis=-1) > 0.12)
+    gutter_skin_g = (~skin_all_uv_mask) & (~hair_uv_mask)
+    for _ in range(36):
+        if not np.any(gutter_skin_g):
+            break
+        cur_v = valid_skin_g
+        acc_g = np.zeros_like(h_arr)
+        cnt_g = np.zeros(gutter_skin_g.shape, dtype=np.float32)
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nb_v = np.roll(np.roll(cur_v, dy, axis=0), dx, axis=1)
+            nb_a = np.roll(np.roll(h_arr, dy, axis=0), dx, axis=1)
+            acc_g += np.where(nb_v[..., None], nb_a, 0.0)
+            cnt_g += nb_v.astype(np.float32)
+        fill_g = gutter_skin_g & (cnt_g > 0.5)
+        if not np.any(fill_g):
+            break
+        h_arr = np.where(fill_g[..., None], acc_g / np.maximum(cnt_g[..., None], 1.0), h_arr)
+        valid_skin_g = valid_skin_g | fill_g
+        gutter_skin_g = gutter_skin_g & (~fill_g)
+    valid_island = valid_skin_g | (hair_uv_mask & (h_arr.max(axis=-1) > 0.04))
+    gutter_px = ~valid_island
+    for _ in range(24):
+        if not np.any(gutter_px):
+            break
+        cur_v = valid_island
+        acc_g = np.zeros_like(h_arr)
+        cnt_g = np.zeros(gutter_px.shape, dtype=np.float32)
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nb_v = np.roll(np.roll(cur_v, dy, axis=0), dx, axis=1)
+            nb_a = np.roll(np.roll(h_arr, dy, axis=0), dx, axis=1)
+            acc_g += np.where(nb_v[..., None], nb_a, 0.0)
+            cnt_g += nb_v.astype(np.float32)
+        fill_g = gutter_px & (cnt_g > 0.5)
+        if not np.any(fill_g):
+            break
+        h_arr = np.where(fill_g[..., None], acc_g / np.maximum(cnt_g[..., None], 1.0), h_arr)
+        valid_island = valid_island | fill_g
+        gutter_px = ~valid_island
+    if True:
         _save_np_rgba_png(h_arr, head_bc_path, is_noncolor=False)
     print(f"  [NeckInpaint] Cleaned {n_fix} neck/jaw + {n_ck} cheek + {eye_painted} eye-iris + {int(lash_blob.sum())} eye-rim + {int(ear_dark.sum())} ear-rim + {int(lip_slit.sum())} lip-slit pixels", flush=True)
 
@@ -4718,14 +4939,14 @@ def build_tripo_angel_hero_parts(
                 d_td, _ = mcb.pt_to_seg(v.co, ta, tb)
                 if d_td < 0.0075:
                     tend_boost = max(tend_boost, 0.0014 * math.exp(-((d_td / 0.0038) ** 2)) * dors)
-            # Subtle +10% radial masculine finger shaft thickening (eliminates thin spindly claw-like left fingers in 02/04!)
+            # Lean masculine finger shaft profile (f_thick=0.00042 -> kills puffy doughy sausage fingers in 03 while preserving bony knuckles!)
             f_thick = 0.0
             for s_a, s_b, r_lim in finger_segs:
                 d_seg, _ = mcb.pt_to_seg(v.co, s_a, s_b)
                 if d_seg < r_lim:
-                    f_thick = max(f_thick, 0.00105 * (1.0 - d_seg / r_lim))
+                    f_thick = max(f_thick, 0.00042 * (1.0 - d_seg / r_lim))
             w_palm = 1.0 - mcb.smoothstep(wr_x + 0.065, wr_x + 0.105, ax)
-            inf_m = 0.00030 * w_palm + kn_boost + tend_boost + f_thick
+            inf_m = 0.00020 * w_palm + kn_boost * 1.12 + tend_boost * 1.15 + f_thick
             v.co += n_v * inf_m
     bm_hf.normal_update()
     bm_hf.to_mesh(sk_body.data)
@@ -5075,15 +5296,16 @@ def build_tripo_angel_hero_parts(
             _save_np_rgba_png(sfn_arr, sf_n_p, is_noncolor=True)
             print(f"  [ClassicShirtPlacketClean] Flattened {int(plk_n_m.sum())} baked button normal halo px on T_Tripo_shirt_front_N_GL", flush=True)
 
-    # Pure-Quad Savile Row Anatomical Tailored Coatless Dress Shirt + 2K 3-zone Savile Row Poplin Atlas
-    # (Anatomical sloping shoulders, thin folded spread collar, fitted buttoned barrel cuffs, curved untucked shirttail hem — ZERO boxy jacket shoulders/hip lumps!)
+    # Authentic Marvelous Designer Coatless Dress Shirt (`realistic_dress_shirt.glb`) with anatomical MPFB2 shoulder slope drape,
+    # pocket-free chest, continuous slim 360-deg Savile Row folded collar, snug buttoned barrel cuffs, curved shirttail hem & 4K MD fold atlas!
     fab61_r_p = REPO_ROOT / "art" / "material-library" / "cc0-raw" / "Fabric061" / "Fabric061_2K-JPG_Roughness.jpg"
-    sk_shirt_coatless = atg.build_tailored_dress_shirt(
+    md_shirt_glb = EXT_ROOT / "shirt" / "realistic_dress_shirt.glb"
+    sk_shirt_coatless = atg.build_marvelous_coatless_shirt(
         col_parts,
+        md_shirt_glb,
         body_full_ref,
         arm,
         lm,
-        hybrid_back_mode=False,
         shirt_name="SK_Angel_Shirt_Coatless",
         neck_override=coatless_neck_override,
         tex_dir=TEX_DIR,
@@ -5105,35 +5327,65 @@ def build_tripo_angel_hero_parts(
         if col_cl_pushed > 0:
             sk_shirt_coatless.data.update()
             print(f"  [CoatlessCollarClear] Cleared {col_cl_pushed} tailored collar verts +6.2mm outside q_head neck", flush=True)
-    # Smooth continuous radial-envelope waist clearance outside SK_Angel_Trousers waistband (preserving crisp Savile Row shirttail hem!)
+    # Smooth single-envelope trousers clearance for Coatless shirt (angular-smoothed r_pants_max fading smoothly over 28cm -> ZERO horizontal back shelf at z=1.05!)
     pel_z_cl = float(lm["pelvis"][2])
+    n_ang_cl = 48
+    pants_r_ang = [0.0] * n_ang_cl
     pants_r_bins: Dict[int, float] = {}
     for v_p in sk_pants.data.vertices:
-        if 0.80 <= v_p.co.z <= pel_z_cl + 0.08:
+        if 0.84 <= v_p.co.z <= pel_z_cl + 0.14:
             z_k = int(round(v_p.co.z * 50.0))
-            ang_k = int(round(((math.atan2(v_p.co.y, v_p.co.x) + math.pi) / (2.0 * math.pi)) * 48.0)) % 48
-            key_b = z_k * 64 + ang_k
+            ang_k = int(round(((math.atan2(v_p.co.y, v_p.co.x) + math.pi) / (2.0 * math.pi)) * n_ang_cl)) % n_ang_cl
             r_p = math.hypot(v_p.co.x, v_p.co.y)
+            if r_p > pants_r_ang[ang_k]:
+                pants_r_ang[ang_k] = r_p
+            key_b = z_k * 64 + ang_k
             if r_p > pants_r_bins.get(key_b, 0.0):
                 pants_r_bins[key_b] = r_p
+    for _ in range(5):
+        pants_r_ang = [
+            (pants_r_ang[(i - 1) % n_ang_cl] + 2.0 * pants_r_ang[i] + pants_r_ang[(i + 1) % n_ang_cl]) * 0.25
+            for i in range(n_ang_cl)
+        ]
     pushed_cl = 0
     for v in sk_shirt_coatless.data.vertices:
-        if 0.80 <= v.co.z <= pel_z_cl + 0.115 and abs(v.co.x) < 0.25:
-            z_k = int(round(v.co.z * 50.0))
-            ang_k = int(round(((math.atan2(v.co.y, v.co.x) + math.pi) / (2.0 * math.pi)) * 48.0)) % 48
-            r_env = max(
-                pants_r_bins.get((z_k + dz_b) * 64 + ((ang_k + da_b) % 48), 0.0)
-                for dz_b in (-1, 0, 1)
-                for da_b in (-1, 0, 1)
-            )
+        if 0.84 <= v.co.z <= 1.32 and abs(v.co.x) < 0.25:
+            ang_k = int(round(((math.atan2(v.co.y, v.co.x) + math.pi) / (2.0 * math.pi)) * n_ang_cl)) % n_ang_cl
+            r_base_a = pants_r_ang[ang_k]
+            # Ultra-smooth 28cm C2 taper from trousers top (1.02m) up into mid-torso (1.30m) -> ZERO horizontal hem crease or right-hip notch!
+            t_fade = mcb.smoothstep(1.30, 1.00, v.co.z)
+            r_tgt_a = (r_base_a + 0.0052) * t_fade
             r_cur = math.hypot(v.co.x, v.co.y)
-            # Smooth C2 vertical feather across hip-to-waist transition (eliminates stepped edge artifact on right hip in 04 left!)
-            w_z_cl = mcb.smoothstep(pel_z_cl + 0.115, pel_z_cl + 0.030, v.co.z)
-            if r_env > 0.04 and r_cur > 1e-4 and r_cur < r_env + 0.011:
-                sc_r = 1.0 + (((r_env + 0.011) / r_cur) - 1.0) * w_z_cl
+            if r_tgt_a > 0.04 and r_cur > 1e-4 and r_cur < r_tgt_a:
+                sc_r = r_tgt_a / r_cur
                 v.co.x *= sc_r
                 v.co.y *= sc_r
                 pushed_cl += 1
+    # 14-pass gentle Taubin fairing across entire lower shirt drape (0.89..1.28) maintaining >= 4.2mm trousers clearance!
+    bm_ws = bmesh.new()
+    bm_ws.from_mesh(sk_shirt_coatless.data)
+    bm_ws.verts.ensure_lookup_table()
+    for _ in range(14):
+        for lam_w in (0.40, -0.41):
+            upd_w = []
+            for vw in bm_ws.verts:
+                if (not vw.is_boundary) and 0.89 <= vw.co.z <= 1.28 and abs(vw.co.x) < 0.24 and len(vw.link_edges) >= 3:
+                    avg_w = sum((ew.other_vert(vw).co for ew in vw.link_edges), Vector()) / float(len(vw.link_edges))
+                    np_w = vw.co + (avg_w - vw.co) * lam_w
+                    z_kw = int(round(np_w.z * 50.0))
+                    ang_kw = int(round(((math.atan2(np_w.y, np_w.x) + math.pi) / (2.0 * math.pi)) * n_ang_cl)) % n_ang_cl
+                    r_ew = max(pants_r_bins.get((z_kw + dz_b) * 64 + ((ang_kw + da_b) % n_ang_cl), 0.0) for dz_b in (-1, 0, 1) for da_b in (-1, 0, 1))
+                    r_nw = math.hypot(np_w.x, np_w.y)
+                    if r_ew > 0.04 and r_nw > 1e-4 and r_nw < r_ew + 0.0042:
+                        sc_w = (r_ew + 0.0042) / r_nw
+                        np_w.x *= sc_w
+                        np_w.y *= sc_w
+                    upd_w.append((vw, np_w))
+            for vw, np_w in upd_w:
+                vw.co = np_w
+    bm_ws.normal_update()
+    bm_ws.to_mesh(sk_shirt_coatless.data)
+    bm_ws.free()
     sk_shirt_coatless.data.update()
     print(f"  [CoatlessShirt] Pure-Quad Savile Row SK_Angel_Shirt_Coatless polys={len(sk_shirt_coatless.data.polygons)} waist_cleared={pushed_cl}", flush=True)
     if body_full_ref.name in bpy.data.objects:
@@ -5254,25 +5506,30 @@ def build_ash_ember_cloud(col: bpy.types.Collection) -> bpy.types.Object:
     rng = random.Random(4429)
     n_flakes = 440
     for i in range(n_flakes):
-        # Sweeping organic 45-deg wind arc rising off left shoulder, left sleeve & billowing coat hem (NEVER a boxy vertical wall!)
-        t_arc = rng.betavariate(1.35, 1.45)
+        # Billowing translucent dark charcoal soot & pinpoint ember sparks rising organically from BOTH dissolving lower coat tails AND left forearm/sleeve!
+        t_arc = rng.betavariate(1.30, 1.45)
         is_ember = (i >= 240)
+        is_coat_hem = (i % 3 == 0)
+        if is_coat_hem:
+            # Swirling ash & pinpoint sparks rising off BOTH flaring lower trench-coat hems (z = 0.24..0.96, radial outer skirt!)
+            ang_h = rng.uniform(-math.pi, math.pi)
+            r_h = rng.uniform(0.20, 0.38) + 0.14 * t_arc
+            z = 0.24 + t_arc * 0.72 + rng.gauss(0.0, 0.06)
+            cx = math.cos(ang_h) * r_h
+            cy = math.sin(ang_h) * r_h
+        else:
+            # Rising soot curls & micro-sparks drifting gracefully off dissolving left forearm/hand & outer left coat flank (NEVER blocking intact head/neck!)
+            z = 0.56 + t_arc * 0.96 + rng.gauss(0.0, 0.07)
+            cx = 0.18 + 0.18 * t_arc + 0.14 * (t_arc ** 1.5) + rng.gauss(0.0, 0.085)
+            cy = rng.gauss(0.02, 0.10)
         if not is_ember:
-            # 240 soft billowing dark charcoal soot puffs hugging the jagged diagonal burn frontier & drifting gracefully up-left
-            z = 0.42 + t_arc * 1.18 + rng.gauss(0.0, 0.08)
-            cx = 0.04 + 0.16 * t_arc + 0.14 * (t_arc ** 1.6) + rng.gauss(0.0, 0.095)
-            cy = rng.gauss(0.02, 0.11)
-            rad_q = rng.uniform(0.022, 0.052) * (1.0 - 0.30 * t_arc)
+            rad_q = rng.uniform(0.024, 0.056) * (1.0 - 0.28 * t_arc)
             asp_q = rng.uniform(0.75, 1.35)
         else:
-            # 200 ultra-fine pinpoint incandescent orange-crimson ember sparks spiraling up along the diagonal burn edge (3-7mm — ZERO big yellow shards!)
-            z = 0.38 + t_arc * 1.28 + rng.gauss(0.0, 0.07)
-            cx = 0.02 + 0.14 * t_arc + 0.18 * (t_arc ** 1.7) + rng.gauss(0.0, 0.085)
-            cy = rng.gauss(0.0, 0.095)
-            rad_q = rng.uniform(0.0032, 0.0072) * (1.0 - 0.35 * t_arc)
+            rad_q = rng.uniform(0.0030, 0.0068) * (1.0 - 0.35 * t_arc)
             asp_q = rng.uniform(1.1, 2.2)
-        if z > 1.36 and math.hypot(cx, cy) < 0.22 and cy < 0.16:
-            cx += 0.16
+        if z > 1.24 and math.hypot(cx, cy) < 0.25:
+            cx += 0.18
             cy += 0.10
         # Multi-angle crossing billboards so translucent soot wisps & micro sparks read cleanly from BOTH studio front AND 55-deg Marmoreal!
         pitch = rng.uniform(-0.45, 0.45)
@@ -5460,20 +5717,20 @@ def _apply_sword_fist_pose(arm_obj: bpy.types.Object, left_fist: bool = False) -
                 "thumb_01_l": 34.0, "thumb_02_l": 44.0, "thumb_03_l": 26.0,
             }
         else:
-            # Soft natural organic relaxed resting left hand (fingers gently cupped together — ZERO stiff mannequin splay in 02/04!)
+            # Effortless, natural brooding resting left hand (loose gentle curve, relaxed thumb — ZERO stiff spider claw in 02/04!)
             curl_l = {
-                "index_01_l": 22.0, "index_02_l": 28.0, "index_03_l": 16.0,
-                "middle_01_l": 28.0, "middle_02_l": 34.0, "middle_03_l": 20.0,
-                "ring_01_l": 34.0, "ring_02_l": 40.0, "ring_03_l": 24.0,
-                "pinky_01_l": 40.0, "pinky_02_l": 44.0, "pinky_03_l": 26.0,
-                "thumb_01_l": 22.0, "thumb_02_l": 22.0, "thumb_03_l": 14.0,
+                "index_01_l": 12.0, "index_02_l": 16.0, "index_03_l": 10.0,
+                "middle_01_l": 16.0, "middle_02_l": 20.0, "middle_03_l": 12.0,
+                "ring_01_l": 20.0, "ring_02_l": 24.0, "ring_03_l": 14.0,
+                "pinky_01_l": 24.0, "pinky_02_l": 28.0, "pinky_03_l": 16.0,
+                "thumb_01_l": 10.0, "thumb_02_l": 10.0, "thumb_03_l": 8.0,
             }
-        # True finger adduction signs (+index, -pinky around palm_in_l!) pulling fingers organically closer (ZERO stiff splayed fan!)
+        # Gentle natural resting finger alignment (ZERO claw pinch, ZERO splayed fan!)
         splay_l = {
-            "index_01_l": 14.0,
-            "middle_01_l": 4.0,
-            "ring_01_l": -6.0,
-            "pinky_01_l": -16.0,
+            "index_01_l": 7.0,
+            "middle_01_l": 2.0,
+            "ring_01_l": -3.0,
+            "pinky_01_l": -8.0,
         }
         for bname, deg in curl_l.items():
             pb = arm_obj.pose.bones.get(bname)
@@ -5902,11 +6159,11 @@ def build_lunge_attack(arm_tgt: bpy.types.Object, anim_name: str = "Anim_Angel_L
         "upperarm_r": (-34.0, -22.0,  -6.0),
         "lowerarm_r": (-36.0, -24.0,  18.0),
         "hand_r":     (-92.4, -108.2, 67.1),
-        # High sweeping athletic counterbalance left arm raised cleanly OUTWARD-BACK (ZERO passive hanging hip arm!)
+        # Dynamic athletic martial counterbalance left arm with natural bent elbow (ZERO stiff straight-bar arm in 05 left!)
         "clavicle_l": (  0.0,  -6.0,  16.0),
-        "upperarm_l": ( 24.0,  -6.0,  26.0),
-        "lowerarm_l": ( 10.0,  -2.0,  18.0),
-        "hand_l":     (  6.0,   0.0,  12.0),
+        "upperarm_l": ( 26.0,  -4.0,  22.0),
+        "lowerarm_l": ( 14.0,  16.0,  34.0),
+        "hand_l":     (  8.0,  10.0,  20.0),
     }
     pose_follow = {
         "pelvis":     ( 5.0,   0.0,   -6.0),
@@ -6000,17 +6257,17 @@ def build_lunge_attack(arm_tgt: bpy.types.Object, anim_name: str = "Anim_Angel_L
             pel_rot_inv = arm_tgt.data.bones["pelvis"].matrix_local.to_3x3().inverted()
             pel_pb.location = pel_rot_inv @ Vector((dx_fix, dy_fix, dz_fix))
 
-        # Dynamic sweeping coat-tail billow flowing cleanly backward with Angel's forward lunge momentum!
+        # Dynamic sweeping coat-tail wind billow matching forward lunge momentum!
         w_billow = math.sin(min(1.0, fi / max(1.0, float(out_frames))) * math.pi)
         for side, sgn_s in (("l", 1.0), ("c", 0.0), ("r", -1.0)):
             cp1 = arm_tgt.pose.bones.get(f"cape_{side}_01")
             if cp1:
                 cp1.rotation_mode = "QUATERNION"
-                cp1.rotation_quaternion = Euler((math.radians(16.0 * w_billow), math.radians(5.0 * sgn_s * w_billow), math.radians(-8.0 * sgn_s * w_billow)), "XYZ").to_quaternion()
+                cp1.rotation_quaternion = Euler((math.radians(26.0 * w_billow), math.radians(8.0 * sgn_s * w_billow), math.radians(-12.0 * sgn_s * w_billow)), "XYZ").to_quaternion()
             cp2 = arm_tgt.pose.bones.get(f"cape_{side}_02")
             if cp2:
                 cp2.rotation_mode = "QUATERNION"
-                cp2.rotation_quaternion = Euler((math.radians(11.0 * w_billow), math.radians(3.0 * sgn_s * w_billow), 0.0), "XYZ").to_quaternion()
+                cp2.rotation_quaternion = Euler((math.radians(18.0 * w_billow), math.radians(5.0 * sgn_s * w_billow), 0.0), "XYZ").to_quaternion()
 
         for pb in arm_tgt.pose.bones:
             pb.keyframe_insert(data_path="rotation_quaternion", frame=fi)

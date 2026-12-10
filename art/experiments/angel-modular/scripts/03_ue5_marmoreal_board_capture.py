@@ -99,11 +99,11 @@ def main():
         if isinstance(a, (u.DirectionalLight, u.SkyLight, u.PointLight, u.RectLight, u.PostProcessVolume)):
             a.destroy_actor()
 
-    # Primary tabletop directional key angled to cast bold, crisp, unmistakable directional shadows of all 5 miniatures, plinths & swords onto the Lit Marmoreal board!
+    # Primary tabletop directional key aligned cleanly with cast shadows (5.50 intensity -> sculptural faces & dark leather separation, ZERO chalky highlight blowout!)
     key = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-34.0, yaw=-138.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-36.0, yaw=-138.0, roll=0.0)
     )
-    key.light_component.set_editor_property("intensity", 7.20)
+    key.light_component.set_editor_property("intensity", 5.50)
     key.light_component.set_editor_property("light_color", u.Color(255, 248, 240, 255))
     key.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     key.light_component.set_editor_property("cast_shadows", True)
@@ -115,22 +115,22 @@ def main():
     except Exception:
         pass
 
-    # Warm front-low tabletop fill angled gently from front (-20 deg pitch) to lift overhead brow/eye-socket shadow & separate dark leather folds cleanly at 55-deg!
+    # Restrained cool tabletop fill (1.65 instead of 3.60 -> eliminates frontal lighting contradiction & chalky blown-out faces/chests at 55-deg!)
     fill_front = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-20.0, yaw=-78.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-24.0, yaw=-108.0, roll=0.0)
     )
-    fill_front.light_component.set_editor_property("intensity", 3.60)
-    fill_front.light_component.set_editor_property("light_color", u.Color(246, 248, 255, 255))
+    fill_front.light_component.set_editor_property("intensity", 1.65)
+    fill_front.light_component.set_editor_property("light_color", u.Color(238, 244, 255, 255))
     fill_front.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     fill_front.light_component.set_editor_property("cast_shadows", False)
 
-    # Gentle upward board-bounce fill (+26 deg pitch) so downward 55-deg lighting NEVER crushes eye sockets into black voids!
+    # Subtle board-bounce fill (0.42) so eye sockets stay readable without flattening downward shading!
     up_fill = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 200), u.Rotator(pitch=26.0, yaw=-95.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 200), u.Rotator(pitch=24.0, yaw=-110.0, roll=0.0)
     )
     up_fill.set_actor_label("Board_UpwardFaceFill")
-    up_fill.light_component.set_editor_property("intensity", 0.78)
-    up_fill.light_component.set_editor_property("light_color", u.Color(246, 244, 240, 255))
+    up_fill.light_component.set_editor_property("intensity", 0.42)
+    up_fill.light_component.set_editor_property("light_color", u.Color(242, 240, 238, 255))
     up_fill.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     up_fill.light_component.set_editor_property("cast_shadows", False)
 
@@ -139,16 +139,16 @@ def main():
     if cube_ib is not None:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_SPECIFIED_CUBEMAP)
         sky.light_component.set_editor_property("cubemap", cube_ib)
-        sky.light_component.set_editor_property("intensity", 2.05)
+        sky.light_component.set_editor_property("intensity", 1.68)
     else:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_CAPTURED_SCENE)
-        sky.light_component.set_editor_property("intensity", 2.05)
+        sky.light_component.set_editor_property("intensity", 1.68)
     sky.light_component.set_editor_property("real_time_capture", False)
 
     rim = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-22.0, yaw=58.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-24.0, yaw=52.0, roll=0.0)
     )
-    rim.light_component.set_editor_property("intensity", 6.80)
+    rim.light_component.set_editor_property("intensity", 4.60)
     rim.light_component.set_editor_property("light_color", u.Color(232, 242, 255, 255))
     rim.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     rim.light_component.set_editor_property("cast_shadows", False)

@@ -1089,7 +1089,7 @@ def _restore_trousers_upper_back_pbr(
             if is_lit_lo:
                 lit_lower_mask[iy, ix] = True
             if is_back_up:
-                wb = _smoothstep(0.52, 0.60, co.z) * _smoothstep(pel_y - 0.015, pel_y + 0.032, co.y)
+                wb = _smoothstep(0.48, 0.66, co.z) * _smoothstep(pel_y - 0.015, pel_y + 0.032, co.y)
                 y0, y1 = max(0, iy - 3), min(h, iy + 4)
                 x0, x1 = max(0, ix - 3), min(w, ix + 4)
                 if wb > 0.01:
@@ -1117,8 +1117,8 @@ def _restore_trousers_upper_back_pbr(
         return
     lum = 0.299 * arr[..., 0] + 0.587 * arr[..., 1] + 0.114 * arr[..., 2]
     lit_px = lit_lower_mask & (lum > 0.06) & (lum < 0.28)
-    med_leg = float(np.median(lum[lit_px])) if int(lit_px.sum()) > 200 else 0.145
-    med_leg = max(0.135, min(0.195, med_leg * 1.12))
+    med_leg = float(np.median(lum[lit_px])) if int(lit_px.sum()) > 200 else 0.130
+    med_leg = max(0.095, min(0.140, med_leg * 0.94))
 
     # Load real scanned CC0 Leather030 textures (tiled 4x across 2K UV -> authentic micro-pebbled leather matching calves!)
     yy, xx = np.mgrid[0:h, 0:w]
@@ -1132,13 +1132,13 @@ def _restore_trousers_upper_back_pbr(
         peb_c = 0.04 * np.sin(xx * 0.28) * np.cos(yy * 0.28)
 
     w_b = np.clip(back_mask, 0.0, 1.0)
-    # Smooth seamless worn-leather upper-back trousers matching lower calves 1:1 (ZERO speckled coat-hidden thigh patch in 04 left!)
-    tgt_lum = np.clip(med_leg * (1.14 + 0.24 * crease_ao_map - 0.32 * seam_ao_map) + peb_c * 0.14, 0.085, 0.285)
-    charcoal_rgb = tgt_lum[..., None] * np.array([1.01, 0.97, 0.98], dtype=np.float32)
+    # Seamless worn dark charcoal-black leather matching lower sculpted calves 1:1 (ZERO bright blotchy specular spots in 04 left!)
+    tgt_lum = np.clip(med_leg * (0.94 + 0.14 * crease_ao_map - 0.24 * seam_ao_map) + peb_c * 0.08, 0.055, 0.175)
+    charcoal_rgb = tgt_lum[..., None] * np.array([1.00, 0.98, 0.99], dtype=np.float32)
     arr_out = arr * (1.0 - w_b[..., None] * 0.96) + charcoal_rgb * (w_b[..., None] * 0.96)
     _save_np_rgba_png(np.clip(arr_out, 0.0, 1.0), bc_path, is_noncolor=False)
 
-    # Restore matte-satin pebbled Roughness (resample masks cleanly to match r_arr resolution even when R is 512x512 vs 2K BC!)
+    # Restore uniform matte-satin pebbled Roughness (0.72..0.90 -> ZERO blotchy bright specular patches on seat/upper thighs!)
     if r_path.is_file():
         r_arr = _load_png_rgb_topdown(r_path)
         rh_r, rw_r = r_arr.shape[:2]
@@ -1152,13 +1152,13 @@ def _restore_trousers_upper_back_pbr(
             lr = _load_png_rgb_topdown(l30_r_path)
             lrh, lrw, _ = lr.shape
             lrg = lr[(yy_r * 4) % lrh, (xx_r * 4) % lrw, 0]
-            r_tgt = np.clip(0.64 + lrg * 0.22 + 0.06 * seam_r - 0.08 * crease_r, 0.56, 0.86)
+            r_tgt = np.clip(0.74 + lrg * 0.14 + 0.05 * seam_r - 0.04 * crease_r, 0.70, 0.90)
         else:
-            r_tgt = np.clip(0.72 - 0.08 * crease_r + 0.08 * seam_r, 0.56, 0.86)
+            r_tgt = np.clip(0.78 - 0.04 * crease_r + 0.06 * seam_r, 0.70, 0.90)
         r_ch = r_arr[..., 1] * (1.0 - wb_r * 0.96) + r_tgt * (wb_r * 0.96)
         _save_np_rgba_png(np.stack([r_ch, r_ch, r_ch], axis=-1).astype(np.float32), r_path, is_noncolor=True)
 
-    # Restore crisp matte-satin CC0 Leather030 grain + smooth upper-thigh crease Normal map (seamlessly matching lower legs in 04 left!)
+    # Restore subtle matte-satin CC0 Leather030 grain + smooth upper-thigh crease Normal map (seamlessly matching lower legs in 04 left!)
     if n_path.is_file():
         n_arr = _load_png_rgb_topdown(n_path)
         nh_n, nw_n = n_arr.shape[:2]
@@ -1175,12 +1175,12 @@ def _restore_trousers_upper_back_pbr(
             ln_t[..., 1] = 1.0 - ln_t[..., 1]  # DX -> GL
         else:
             ln_t = np.full((nh_n, nw_n, 3), [0.5, 0.5, 1.0], dtype=np.float32)
-        h_f = 0.5 + 0.28 * crease_n - 0.34 * seam_n
-        fgx = (np.roll(h_f, -1, axis=1) - np.roll(h_f, 1, axis=1)) * 3.0
-        fgy = (np.roll(h_f, -1, axis=0) - np.roll(h_f, 1, axis=0)) * 3.0
-        nx = (ln_t[..., 0] * 2.0 - 1.0) * 0.78 - fgx
-        ny = (ln_t[..., 1] * 2.0 - 1.0) * 0.78 + fgy
-        nz = np.maximum(0.35, ln_t[..., 2] * 2.0 - 1.0)
+        h_f = 0.5 + 0.20 * crease_n - 0.24 * seam_n
+        fgx = (np.roll(h_f, -1, axis=1) - np.roll(h_f, 1, axis=1)) * 2.2
+        fgy = (np.roll(h_f, -1, axis=0) - np.roll(h_f, 1, axis=0)) * 2.2
+        nx = (ln_t[..., 0] * 2.0 - 1.0) * 0.52 - fgx
+        ny = (ln_t[..., 1] * 2.0 - 1.0) * 0.52 + fgy
+        nz = np.maximum(0.45, ln_t[..., 2] * 2.0 - 1.0)
         nl = np.sqrt(nx * nx + ny * ny + nz * nz)
         synth_n = np.stack([(nx / nl) * 0.5 + 0.5, (ny / nl) * 0.5 + 0.5, (nz / nl) * 0.5 + 0.5], axis=-1).astype(np.float32)
         n_out = np.clip(n_arr * (1.0 - wb_n[..., None] * 0.94) + synth_n * (wb_n[..., None] * 0.94), 0.0, 1.0)
