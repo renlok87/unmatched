@@ -931,24 +931,40 @@ def build_marvelous_coatless_shirt(
         n_sll = np.clip(flat_1k + (n_sll - flat_1k) * 1.28, 0.04, 0.96)
         n_slr = np.clip(flat_1k + (n_slr - flat_1k) * 1.28, 0.04, 0.96)
 
-        # Refined curved Savile Row back shoulder yoke seam (gentle tailored stitch -0.09 -> ZERO rigid horizontal slab!) + crisp cuff band stitch!
+        # Refined Savile Row Back Tailoring: subtle curved double-stitched back shoulder yoke, soft center-back inverted box pleat tapering out at mid-back, soft waist darts & armhole seams (photo-real fine linen, ZERO dark painted racing stripes in 04L!)
         yy_b, xx_b = np.mgrid[0:1024, 0:1024].astype(np.float32)
-        in_bk_x = (xx_b > 180) & (xx_b < 880)
-        yoke_curve = 264.0 + 14.0 * ((xx_b - 512.0) / 360.0) ** 2
-        yoke_d1 = (yy_b - yoke_curve) / 4.2
-        yoke_ny = np.where(in_bk_x, -0.09 * yoke_d1 * np.exp(-0.5 * yoke_d1 * yoke_d1), 0.0)
-        n_back[..., 1] = np.clip(n_back[..., 1] + yoke_ny, 0.06, 0.94)
-        # Single subtle Savile Row center-back inverted box pleat below yoke
-        below_yoke = np.clip((yy_b - 285.0) / 48.0, 0.0, 1.0) * np.clip((900.0 - yy_b) / 110.0, 0.0, 1.0)
-        pl_l_d = (xx_b - 486.0) / 5.5
-        pl_r_d = (xx_b - 538.0) / 5.5
-        box_pl_nx = (-0.09 * pl_l_d * np.exp(-0.5 * pl_l_d * pl_l_d) - 0.09 * pl_r_d * np.exp(-0.5 * pl_r_d * pl_r_d)) * below_yoke
-        n_back[..., 0] = np.clip(n_back[..., 0] + box_pl_nx, 0.06, 0.94)
+        in_bk_x = (xx_b > 175) & (xx_b < 865)
+        yoke_curve = 258.0 + 16.0 * ((xx_b - 512.0) / 360.0) ** 2
+        yoke_d1 = (yy_b - yoke_curve) / 5.2
+        yoke_ny = np.where(in_bk_x, -0.18 * yoke_d1 * np.exp(-0.5 * yoke_d1 * yoke_d1), 0.0)
+        n_back[..., 1] = np.clip(n_back[..., 1] + yoke_ny, 0.05, 0.95)
+        # Soft organic Savile Row center-back box pleat tapering gracefully out above lower back (yy_b=270..650 -> natural fabric drape, ZERO dark racing stripes!)
+        below_yoke = np.clip((yy_b - 270.0) / 36.0, 0.0, 1.0) * np.clip((650.0 - yy_b) / 160.0, 0.0, 1.0)
+        pl_l_d = (xx_b - 486.0) / 7.2
+        pl_r_d = (xx_b - 538.0) / 7.2
+        box_pl_nx = (-0.14 * pl_l_d * np.exp(-0.5 * pl_l_d * pl_l_d) + 0.14 * pl_r_d * np.exp(-0.5 * pl_r_d * pl_r_d)) * below_yoke
+        dart_w = np.clip((yy_b - 410.0) / 75.0, 0.0, 1.0) * np.clip((790.0 - yy_b) / 120.0, 0.0, 1.0)
+        dt_l = (xx_b - 338.0) / 8.5
+        dt_r = (xx_b - 686.0) / 8.5
+        dart_nx = (-0.09 * dt_l * np.exp(-0.5 * dt_l * dt_l) + 0.09 * dt_r * np.exp(-0.5 * dt_r * dt_r)) * dart_w
+        # Subtle curved armhole seams framing both scapulae
+        arm_w = np.clip((yy_b - 190.0) / 40.0, 0.0, 1.0) * np.clip((520.0 - yy_b) / 70.0, 0.0, 1.0)
+        am_l = (xx_b - (196.0 + 26.0 * ((yy_b - 340.0) / 170.0) ** 2)) / 5.5
+        am_r = (xx_b - (828.0 - 26.0 * ((yy_b - 340.0) / 170.0) ** 2)) / 5.5
+        arm_nx = (-0.12 * am_l * np.exp(-0.5 * am_l * am_l) + 0.12 * am_r * np.exp(-0.5 * am_r * am_r)) * arm_w
+        n_back[..., 0] = np.clip(n_back[..., 0] + box_pl_nx + dart_nx + arm_nx, 0.05, 0.95)
         # Crisp barrel cuff band topstitch & vertical cuff placket welt on sleeve normals (y ~ 78..88!)
         cuff_st_d = (yy_b - 82.0) / 2.8
-        cuff_st_ny = -0.26 * cuff_st_d * np.exp(-0.5 * cuff_st_d * cuff_st_d)
+        cuff_st_ny = -0.32 * cuff_st_d * np.exp(-0.5 * cuff_st_d * cuff_st_d)
         n_sll[..., 1] = np.clip(n_sll[..., 1] + cuff_st_ny, 0.05, 0.95)
         n_slr[..., 1] = np.clip(n_slr[..., 1] + cuff_st_ny, 0.05, 0.95)
+        # Subtle realistic tailored seam shadow AO (never harsh black painted lines!)
+        seam_ao_bk = np.ones((1024, 1024), dtype=np.float32)
+        seam_ao_bk -= np.where(in_bk_x, 0.060 * np.exp(-0.5 * (yoke_d1 * 1.15) ** 2), 0.0)
+        seam_ao_bk -= (0.048 * np.exp(-0.5 * (pl_l_d * 1.1) ** 2) + 0.048 * np.exp(-0.5 * (pl_r_d * 1.1) ** 2)) * below_yoke
+        seam_ao_bk += 0.028 * np.exp(-(((xx_b - 512.0) / 18.0) ** 2)) * below_yoke
+        seam_ao_bk -= (0.026 * np.exp(-0.5 * dt_l * dt_l) + 0.026 * np.exp(-0.5 * dt_r * dt_r)) * dart_w
+        seam_ao_bk -= (0.038 * np.exp(-0.5 * am_l * am_l) + 0.038 * np.exp(-0.5 * am_r * am_r)) * arm_w
 
         atlas_n = np.full((2048, 2048, 3), [0.5, 0.5, 1.0], dtype=np.float32)
         atlas_n[1024:2048, 0:1024, :] = n_front
@@ -956,7 +972,7 @@ def build_marvelous_coatless_shirt(
         atlas_n[0:1024, 0:1024, :] = n_sll
         atlas_n[0:1024, 1024:2048, :] = n_slr
 
-        # Visible medium-scale woven cotton-linen twill fabric grain (2x scale so warp/weft reads crisply at full-body distance!)
+        # Silky fine Savile Row woven cotton poplin weave (ZERO coarse burlap bump grid in 04L!)
         fab_weave = np.zeros((2048, 2048), dtype=np.float32)
         yy_w, xx_w = np.mgrid[0:2048, 0:2048]
         if fab61_r_src is not None and fab61_r_src.is_file():
@@ -968,30 +984,31 @@ def build_marvelous_coatless_shirt(
             bpy.data.images.remove(f_img)
             fg = f_buf.reshape((fh, fw, 4))[..., 0]
             fg_m = float(fg.mean())
-            fab_weave = (fg[(yy_w * 2) % fh, (xx_w * 2) % fw] - fg_m) * 0.95
+            fab_weave = (fg[(yy_w * 4) % fh, (xx_w * 4) % fw] - fg_m) * 0.28
         twill_h = (
-            0.028 * np.sin((xx_w.astype(np.float32) + yy_w.astype(np.float32)) * 1.15)
-            + 0.016 * np.cos((xx_w.astype(np.float32) - yy_w.astype(np.float32)) * 1.65)
-            + fab_weave * 0.22
+            0.008 * np.sin((xx_w.astype(np.float32) + yy_w.astype(np.float32)) * 2.15)
+            + 0.005 * np.cos((xx_w.astype(np.float32) - yy_w.astype(np.float32)) * 2.65)
+            + fab_weave * 0.14
         ).astype(np.float32)
-        tw_gx = (np.roll(twill_h, -1, axis=1) - np.roll(twill_h, 1, axis=1)) * 1.20
-        tw_gy = (np.roll(twill_h, -1, axis=0) - np.roll(twill_h, 1, axis=0)) * 1.20
-        atlas_n[..., 0] = np.clip(atlas_n[..., 0] - tw_gx, 0.06, 0.94)
-        atlas_n[..., 1] = np.clip(atlas_n[..., 1] - tw_gy, 0.06, 0.94)
+        tw_gx = (np.roll(twill_h, -1, axis=1) - np.roll(twill_h, 1, axis=1)) * 0.28
+        tw_gy = (np.roll(twill_h, -1, axis=0) - np.roll(twill_h, 1, axis=0)) * 0.28
+        atlas_n[..., 0] = np.clip(atlas_n[..., 0] - tw_gx, 0.05, 0.95)
+        atlas_n[..., 1] = np.clip(atlas_n[..., 1] - tw_gy, 0.05, 0.95)
 
-        # Balanced realistic woven cotton fold-AO matching Classic inner shirt #4A4A50 charcoal 1:1 (ZERO over-dark navy crush!)
+        # Balanced realistic woven cotton fold-AO + crisp Savile Row back yoke/box-pleat/armhole seam contrast matching Classic #4A4A50!
         nx_a = atlas_n[..., 0] * 2.0 - 1.0
         ny_a = atlas_n[..., 1] * 2.0 - 1.0
         slope_a = np.sqrt(nx_a * nx_a + ny_a * ny_a)
-        fold_ao = np.clip(1.06 - 0.64 * np.clip(slope_a, 0.0, 0.56) + 0.24 * ny_a - 0.08 * nx_a, 0.58, 1.24)
+        fold_ao = np.clip(1.06 - 0.62 * np.clip(slope_a, 0.0, 0.56) + 0.24 * ny_a - 0.08 * nx_a, 0.58, 1.24)
+        fold_ao[1024:2048, 1024:2048] *= np.clip(seam_ao_bk, 0.72, 1.12)
 
         rng_md = np.random.default_rng(7339)
-        slub = rng_md.normal(0.0, 0.014, size=(2048, 2048)).astype(np.float32)
+        slub = rng_md.normal(0.0, 0.007, size=(2048, 2048)).astype(np.float32)
 
-        # True tailored #4A4A50 medium-charcoal woven cotton-linen matching Classic inner shirt 1:1!
+        # True tailored #4A4A50 medium-charcoal fine Savile Row poplin matching Classic inner shirt 1:1!
         sh_base = np.array([0.335, 0.338, 0.356], dtype=np.float32)
-        atlas_bc = np.clip(sh_base[None, None, :] * (fold_ao + fab_weave * 0.62 + twill_h * 0.72 + slub)[..., None], 0.16, 0.50)
-        atlas_r = np.clip(0.80 + 0.14 * slope_a + fab_weave * 0.24, 0.68, 0.97)
+        atlas_bc = np.clip(sh_base[None, None, :] * (fold_ao + fab_weave * 0.16 + twill_h * 0.22 + slub)[..., None], 0.16, 0.50)
+        atlas_r = np.clip(0.82 + 0.12 * slope_a + fab_weave * 0.10, 0.72, 0.96)
 
         _save_bottomup_png(atlas_bc, tex_dir / "T_Angel_Coatless_Shirt_BC.png", is_noncolor=False)
         _save_bottomup_png(atlas_n, tex_dir / "T_Angel_Coatless_Shirt_N.png", is_noncolor=True)
@@ -1357,10 +1374,22 @@ def build_marvelous_coatless_shirt(
         if 0.068 <= ax_v <= 0.275 and v.co.z > neck_z_t - 0.16:
             bi = min(23, max(0, int((ax_v - 0.055) / 0.220 * 24)))
             if sh_z_bins_md[bi] > 0.5:
-                # Preserve heroic tailored male shoulder breadth (+1.85cm above raw skin skeleton — matches Classic coat shoulders!)
-                z_cap = sh_z_bins_md[bi] + 0.0185
+                # Organic athletic Savile Row shoulder breadth (smooth rounded deltoid cap -> ZERO boxy square corners in 04L & ZERO narrow sloped shoulders in 01L!)
+                z_cap = sh_z_bins_md[bi] + 0.0195
                 if v.co.z > z_cap:
                     v.co.z = v.co.z * 0.15 + z_cap * 0.85
+                if 0.140 <= ax_v <= 0.255 and v.co.z > 1.37:
+                    w_sh_w = _smoothstep(0.140, 0.195, ax_v) * (1.0 - _smoothstep(0.215, 0.255, ax_v)) * _smoothstep(1.37, 1.44, v.co.z)
+                    v.co.x += math.copysign(0.0065 * w_sh_w, v.co.x)
+                    v.co.z += 0.0030 * w_sh_w
+        # Subtle organic 3D back shoulder yoke step & soft upper-back box pleat relief tapering out cleanly above mid-back!
+        if v.co.y > 0.045 and abs(v.co.x) < 0.19 and 1.22 <= v.co.z <= 1.49:
+            yoke_z_m = 1.425 + 0.012 * ((v.co.x / 0.18) ** 2)
+            dy_yk = 0.0012 * _smoothstep(yoke_z_m - 0.008, yoke_z_m + 0.008, v.co.z)
+            w_pl_z = _smoothstep(yoke_z_m + 0.006, yoke_z_m - 0.022, v.co.z) * _smoothstep(1.22, 1.32, v.co.z)
+            ax_b3 = abs(v.co.x)
+            dy_pl = (0.0014 * math.exp(-(((ax_b3 - 0.015) / 0.011) ** 2)) - 0.0010 * math.exp(-((ax_b3 / 0.009) ** 2))) * w_pl_z
+            v.co.y += dy_yk + dy_pl
     # Enforce clean masculine cylindrical volume around BOTH elbows/forearms (kills pinched viewer's-left elbow dent in 04L!)
     for is_l_ef in (True, False):
         sh_ef = sh_l_t if is_l_ef else sh_r_t
