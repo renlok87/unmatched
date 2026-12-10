@@ -1601,13 +1601,13 @@ def build_classic_shirt_front_only(
     loose9 = [v for v in bm9.verts if not v.link_faces]
     if loose9:
         bmesh.ops.delete(bm9, geom=loose9, context="VERTS")
-    # Widen & raise upper outer shirt collar stands (+14mm outward in +-X & +12mm higher up to z=1.555 behind upturned coat collar!)
+    # Widen & raise upper outer shirt collar stands cleanly behind upturned coat collar + tuck upper lateral collar tips +4mm back (+Y) at z>1.50 so ZERO grey collar notch peeks behind viewer-right jaw edge in 03!
     for v in bm9.verts:
         if v.co.z > 1.430 and 0.040 < abs(v.co.x) < 0.135 and v.co.y > -0.030:
             w_cw = _smoothstep(1.430, 1.490, v.co.z) * _smoothstep(0.040, 0.066, abs(v.co.x))
             v.co.x += math.copysign(0.0135, v.co.x) * w_cw
-            v.co.y += 0.0065 * w_cw
-            v.co.z += 0.0120 * w_cw * _smoothstep(1.485, 1.525, v.co.z)
+            v.co.y += (0.0065 + 0.0045 * _smoothstep(1.495, 1.528, v.co.z)) * w_cw
+            v.co.z += 0.0100 * w_cw * _smoothstep(1.485, 1.525, v.co.z)
     # NUCLEAR-CLEAN V-neck & collar border overhaul (strictly z > 1.35 true V-neck opening ONLY — NEVER touches buttoned chest!):
     for _pass_ear in range(3):
         bm9.edges.ensure_lookup_table()
@@ -2054,8 +2054,8 @@ def build_hardsurface_sword_and_socket(
     fwd_b = (R_hr_inv @ fwd_neg_y).normalized()
     fwd_b = (fwd_b - up_b * fwd_b.dot(up_b)).normalized()
 
-    # Seat sword cleanly inside the 4-finger fist hollow (+2.0mm palm_in clears pinky-through-grip dark triangle; -4mm down gives clean 4mm gap below crossguard collar!)
-    pos_m = palm_ctr_rest + palm_in_dir * 0.0205 + finger_dir_rest * 0.0085 - up_b * 0.0130
+    # Seat sword cleanly inside the 4-finger fist hollow (+2.0mm palm_in clears pinky-through-grip dark triangle; -15.5mm down gives crisp breathing room below crossguard!)
+    pos_m = palm_ctr_rest + palm_in_dir * 0.0205 + finger_dir_rest * 0.0085 - up_b * 0.0155
 
     sockets = {
         "Socket_HandR_Sword": {
@@ -2105,13 +2105,13 @@ def build_hybrid_shirt(
     loose9 = [v for v in bm9.verts if not v.link_faces]
     if loose9:
         bmesh.ops.delete(bm9, geom=loose9, context="VERTS")
-    # Widen & raise upper outer shirt collar stands (+14mm outward in +-X & +12mm higher up to z=1.555 behind upturned coat collar!)
+    # Widen & raise upper outer shirt collar stands cleanly behind upturned coat collar + tuck upper lateral collar tips +4mm back (+Y) at z>1.50 so ZERO grey collar notch peeks behind viewer-right jaw edge in 03!
     for v in bm9.verts:
         if v.co.z > 1.430 and 0.040 < abs(v.co.x) < 0.135 and v.co.y > -0.030:
             w_cw = _smoothstep(1.430, 1.490, v.co.z) * _smoothstep(0.040, 0.066, abs(v.co.x))
             v.co.x += math.copysign(0.0135, v.co.x) * w_cw
-            v.co.y += 0.0065 * w_cw
-            v.co.z += 0.0120 * w_cw * _smoothstep(1.485, 1.525, v.co.z)
+            v.co.y += (0.0065 + 0.0045 * _smoothstep(1.495, 1.528, v.co.z)) * w_cw
+            v.co.z += 0.0100 * w_cw * _smoothstep(1.485, 1.525, v.co.z)
     # Clean Classic V-neck rim over chest skin (KILLS stair-stepped jagged dark collar clipping specks in 03 macro!):
     # Smooth the open front-neck boundary edge & pull it +3.5mm proud forward (-Y), then extrude a solid 3.5mm dark rolled inner collar lip!
     bm9.edges.ensure_lookup_table()
